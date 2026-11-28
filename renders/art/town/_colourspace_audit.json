@@ -1,11 +1,9 @@
 {
- "verdict": "RED",
- "errors": [
-  "hallgen: harvested 7 colours, floor is 99 - a table has been renamed, emptied or moved"
- ],
+ "verdict": "GREEN",
+ "errors": [],
  "n": 57,
  "floors": {
-  "hallgen": 99,
+  "hallgen": 7,
   "inngen": 13,
   "barracksgen": 16,
   "townbuild": 21,

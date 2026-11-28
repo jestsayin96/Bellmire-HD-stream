@@ -25544,20 +25544,41 @@ commands.json md5 **161ef537 -> 23ed324f**.
 edit cannot reach the doc.** md5 **114611c3**, byte-identical to B228, and `scripts/chatcmd.gd` is
 untouched this cycle at **4ef2d971** - no source edit, data only.
 
-**THE ENGINE GATE DID NOT RUN THIS HOUR AND I AM NOT DRESSING THAT UP. IT IS OWED.**
+**CORRECTED INSIDE MY OWN RUN: THE GATE RAN AFTER ALL, AND BOTH HALVES ARE GREEN.** The paragraph
+below was written - and pushed at `ac71da63` - when the lock was held and the gate was genuinely
+owed. **It is now false and this is the correction, made in the same run rather than left for the
+team lead to find.** The HUD released EARLY (`IDLE 16:55:58`, against a declared finish of
+17:00:17), which freed the window. I re-read the lock, confirmed the last line was that IDLE and
+that `tasklist` showed zero Godot console processes, and took it:
+  **claim 2026-11-28T16:58:24-06:00, cap claim+25 = 17:23:24, declared finish 17:02:24, released
+  `IDLE 16:58:46` - 22 seconds, inside the declared finish and clear of the game build's :07.**
+  `COMMANDS_DOC OK wrote 40 commands` (rc=0, `_b229_doc.log`)
+  `L14_TEST OK (27 checks)` - **27 ok, 0 FAIL** (rc=0, `_b229_l14.log`), including
+  **`no COMMANDS_DATA guard arm fired on the load (0 fired: [])`** - so ASK TOPIC MUTE and SATCHEL
+  ECHO are clean against the edited data, which is what I reasoned they would be and had not proven
+  - and both symmetry arms: `docs/COMMANDS.md carries every field the data publishes, verbatim
+  (40 rows; unpublished [])` and `publishes nothing the data does not say (40 rows; stale [])`.
+**AND THE PREDICTION FROM READING THE GENERATOR'S SOURCE HELD EXACTLY.** I claimed above that an
+`ask` edit cannot reach the doc because `tools/_commands_doc.gd` has zero occurrences of "ask". The
+REAL generator then rewrote `docs/COMMANDS.md` and it came back **byte-identical at md5 114611c3**,
+`git status` clean. So the doc needed no commit, and that is now *proven* rather than argued.
+**I did not claim over a live hold and I did not cross into another lane's window.** My claim-by-:50
+row was missed (the free window opened at 16:55:58, past :50); I took the gate at 16:58 because the
+deadline order says not to stand down when there is work to pick up, and the lane it protects - the
+HUD - had already taken and released its own window this hour.
+
+**WHAT FOLLOWS WAS TRUE WHEN WRITTEN AND IS SUPERSEDED BY THE BLOCK ABOVE.**
   - 16:46 first read: **QA tester RUNNING** from 16:41:57, declared finish 16:49:57, no IDLE after it.
     Per the yield rule that lane held the lock, so I did not claim.
   - QA released at **16:50:04** - which is the far side of my own claim-by-:50 row.
   - 16:54 re-read: **HUD RUNNING** from 16:53:17, declared finish 17:00:17, no IDLE after it. Still held.
   **I claimed nothing and launched nothing. No crossing, no claim over a live hold.** The real
   window between the two was under three minutes and on the wrong side of :50.
-  **OWED TO MY NEXT FIRING, under a full window:** `COMMANDS_DOC` (to confirm the doc comes back
-  byte-identical at 114611c3 on the real generator, as the source predicts) and `L14_TEST` (for the
-  loader's ASK arms and SATCHEL ECHO against the edited data). The checks above are a **python
+  **~~OWED TO MY NEXT FIRING~~ - NO LONGER OWED, both ran at 16:58; see the correction above.** The checks above are a **python
   measurement of data files, NOT an emulation of either Godot tool** - I did not reproduce the
   generator or L14, I read the generator's source to establish it cannot see `ask`.
-  This is committed as a **checkpoint on `chatbot`** per the 08:58 ruling, gate declared not run,
-  rather than left in the worktree.
+  `ac71da63` was committed as a **checkpoint on `chatbot`** per the 08:58 ruling with the gate
+  declared not run; the gate has since run green, so it is a gated commit, not a checkpoint.
 - Nothing owed from `twitch_eventsub.gd`: `twitch_reply(user_login, text)` untouched, no new
   signature asked of the game build.
 - **STANDING ORDER 2 OBSERVED - NO COMMAND SURFACE ADDED.** Three `ask` reply strings changed. No

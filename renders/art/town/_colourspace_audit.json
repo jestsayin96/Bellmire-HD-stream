@@ -9,6 +9,14 @@
   "townbuild": 21,
   "townlib": 0
  },
+ "harvested": {
+  "barracksgen": 16,
+  "hallgen": 7,
+  "inngen": 13,
+  "townbuild": 21,
+  "townlib": 0
+ },
+ "sum_floors": 57,
  "note": "REPORT, NOT A GATE - no threshold exists that passes a flame and fails the gable board. by_eye values are already linear and a high sRGB is not a fault for them.",
  "rows": [
   {

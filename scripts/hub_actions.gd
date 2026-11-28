@@ -129,7 +129,10 @@ func _on_done(res: int, code: int, _h: PackedStringArray, body: PackedByteArray)
     if closed:
         closed = false
         print("HUB ACTIONS: the order desk is open")
-    var j: Variant = JSON.parse_string(body.get_string_from_utf8())
+    var txt := body.get_string_from_utf8()
+    if txt.strip_edges() == "":
+        return                       # S181: a PATCH answer (return=minimal) is empty - parsing it logged an ERROR per row
+    var j: Variant = JSON.parse_string(txt)
     if typeof(j) != TYPE_ARRAY:
         return                       # a PATCH answer (return=minimal) - nothing to read
     for row in j:

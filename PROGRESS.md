@@ -24510,3 +24510,9 @@ Blender MCP (localhost:9876) refused connection a fourth consecutive firing (U21
 - The proof is the function: old `_trim_index` scanned range(0, max(1, size-1)); with cap 1 and ents=[LEVEL UP pri2, routine pri0] that is range(0,1) -> index 0 -> the LEVEL UP is trimmed from the picture while still in its dwell (old logic on that case returns idx=0, printed by tools/_u230_trim.gd). Fix: scan every entry, strict '<' keeps ties on the oldest (equal-priority behaviour unchanged). Test: case A -> 1, all-equal -> 0, mixed -> 1, [routine, pri2] -> 0: `U230_TRIM_OK`. Headless parse clean, 0 SCRIPT ERROR / Parse Error (logs_u229/_u230_parse.log, _u230_trim.log).
 - Not done / honest: no windowed cap=1 render of the fixed behaviour (not looked at a picture of the fix itself); _l74_test.gd (crit survives trim) not re-run - pri 3 is still never the strict minimum, so it cannot regress, but not measured. Next firing: windowed 150% with the card up (cap 1) to see it.
 - Files touched: feed_hud.gd (mine), tools probes. Decision for Mr. E: none. Not ticked - team lead ticks.
+
+## U231 - HUD 17:52 CT 28 Nov: STALE `_trim_index` DOCBLOCK FIXED (feed_hud.gd, comments only)
+- Item: team lead's 16:58 HUD row - the `##` docblock above `_trim_index` (and the matching comment in `_rebuild`) still said "never the newest"; U230 changed that. Both now say the newest is trimmed only when strictly lower in priority than every other entry. No code change.
+- Lock: R working copy last line IDLE 17:50:59 (chat bot B230), tasklist Godot=0. Claimed 17:53:11, IDLE 17:54:03 (52 s), headless parse only: rc 0, 0 SCRIPT ERROR / Parse Error (_u231_parse.log).
+- Not looked at a picture: comment-only edit, nothing renders differently. Still owed from U230: a windowed cap=1 (card up, 150%) render of the fixed trim. Next firing, with the standing town-level display item after it.
+- Decision for Mr. E: none. Not ticked - the team lead ticks.

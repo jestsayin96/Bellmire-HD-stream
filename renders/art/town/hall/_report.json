@@ -43,17 +43,18 @@
    "glb": "assets/buildings/town_hall_t1.glb",
    "glb_bytes": 719116,
    "glb_mb": 0.686,
+   "gate_culled_materials": 12,
    "solidity_front": {
-    "silhouette_px": 102562,
-    "hole_px": 6637,
-    "hole_frac": 0.0608,
+    "silhouette_px": 102551,
+    "hole_px": 6648,
+    "hole_frac": 0.0609,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 365580,
+     "opaque_px": 365569,
      "border_alpha_px": 0,
-     "subject_moved_px": 176242,
+     "subject_moved_px": 176230,
      "hero_moved_px": 13956,
      "hero_h_px": 204,
      "hero_w_px": 240
@@ -75,9 +76,9 @@
      "hero_w_px": 356
     },
     "back": {
-     "opaque_px": 365719,
+     "opaque_px": 365699,
      "border_alpha_px": 0,
-     "subject_moved_px": 160097,
+     "subject_moved_px": 160075,
      "hero_moved_px": 13224,
      "hero_h_px": 188,
      "hero_w_px": 253
@@ -126,8 +127,9 @@
    "glb": "assets/buildings/town_hall_t2.glb",
    "glb_bytes": 1494604,
    "glb_mb": 1.425,
+   "gate_culled_materials": 23,
    "solidity_front": {
-    "silhouette_px": 176544,
+    "silhouette_px": 176474,
     "hole_px": 2779,
     "hole_frac": 0.0155,
     "red_on_empty": false
@@ -136,31 +138,31 @@
     "front": {
      "opaque_px": 439967,
      "border_alpha_px": 0,
-     "subject_moved_px": 282539,
+     "subject_moved_px": 282486,
      "hero_moved_px": 7829,
      "hero_h_px": 181,
      "hero_w_px": 201
     },
     "three_quarter": {
-     "opaque_px": 246942,
+     "opaque_px": 246906,
      "border_alpha_px": 0,
-     "subject_moved_px": 144084,
-     "hero_moved_px": 3342,
+     "subject_moved_px": 144054,
+     "hero_moved_px": 3343,
      "hero_h_px": 97,
      "hero_w_px": 83
     },
     "side": {
-     "opaque_px": 334543,
+     "opaque_px": 334361,
      "border_alpha_px": 0,
-     "subject_moved_px": 230024,
-     "hero_moved_px": 6129,
+     "subject_moved_px": 229756,
+     "hero_moved_px": 6128,
      "hero_h_px": 99,
      "hero_w_px": 243
     },
     "back": {
      "opaque_px": 438377,
      "border_alpha_px": 0,
-     "subject_moved_px": 261055,
+     "subject_moved_px": 260997,
      "hero_moved_px": 7096,
      "hero_h_px": 143,
      "hero_w_px": 124
@@ -228,8 +230,9 @@
    "glb": "assets/buildings/town_hall_t3.glb",
    "glb_bytes": 2411832,
    "glb_mb": 2.3,
+   "gate_culled_materials": 15,
    "solidity_front": {
-    "silhouette_px": 223578,
+    "silhouette_px": 223560,
     "hole_px": 11760,
     "hole_frac": 0.05,
     "red_on_empty": false
@@ -238,7 +241,7 @@
     "front": {
      "opaque_px": 437614,
      "border_alpha_px": 0,
-     "subject_moved_px": 319308,
+     "subject_moved_px": 319375,
      "hero_moved_px": 3272,
      "hero_h_px": 101,
      "hero_w_px": 68
@@ -252,17 +255,17 @@
      "hero_w_px": 67
     },
     "side": {
-     "opaque_px": 394087,
+     "opaque_px": 394076,
      "border_alpha_px": 0,
-     "subject_moved_px": 299483,
-     "hero_moved_px": 3579,
+     "subject_moved_px": 299480,
+     "hero_moved_px": 3581,
      "hero_h_px": 75,
      "hero_w_px": 175
     },
     "back": {
-     "opaque_px": 446069,
+     "opaque_px": 445765,
      "border_alpha_px": 0,
-     "subject_moved_px": 311392,
+     "subject_moved_px": 311303,
      "hero_moved_px": 3237,
      "hero_h_px": 96,
      "hero_w_px": 114

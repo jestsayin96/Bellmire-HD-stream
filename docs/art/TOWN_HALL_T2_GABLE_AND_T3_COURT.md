@@ -166,3 +166,82 @@ LICENCE: unchanged. Medieval Village MegaKit [Standard], Quaternius, CC0 1.0,
 recorded in `docs/art/ASSET_SOURCES.md`. Modules placed unmodified on the kit's
 2 m grid; the thatch, bench, lamp, banners and all gable framing are
 procedurally generated here and are therefore original.
+
+---
+
+## 28 NOV, ~15:35-15:50 CT - THE GABLE WAS WOUND INSIDE OUT, AND THE COURT WAS ALREADY FIXED
+
+Written by the art lane at the 15:34 CT firing. Both numbers below are measured
+off the committed artefacts, not carried from the row that sent me here.
+
+### THE T3 COURT IS CLOSED. THE 14:58 ROW IS STALE ON THIS POINT.
+`town_hall_t3.glb` blob `5ecfd82f` is the SAME blob in my worktree, in `HEAD`,
+on `origin/art`, on `origin/main` and in the main repo's checkout. Measured
+straight out of that file's own accessors and node transforms:
+
+    FOOTPRINT 13.802 m x 15.706 m   against a plot of 13.80 x 15.70
+
+The 19.784 m depth and the railing across the road are gone - fixed in 706c4d4a
+and shipped. **I also looked at `hall_level9.png`: the road beside the hall is
+clear and nothing crosses it.** Nothing was rebuilt for t3 this run and its
+bytes are untouched.
+
+### THE T2 GABLE: THE STATED CAUSE WAS WRONG AND I RED-PROVED IT BEFORE FIXING ANYTHING
+The row said the gable was flat white because it was untextured, and that it was
+t2-specific because t1's gable was fine. Measured off the shipped GLBs:
+
+* `gable` carries `MI_Plaster` with a real `baseColorTexture` on
+  `T_Plaster_BaseColor`, and a real `TEXCOORD_0` spanning 4.23 x 7.57 UV units.
+* Its sampler is `wrapS=REPEAT wrapT=REPEAT`, so the out-of-range UVs are not
+  being clamped. (That was my own first hypothesis and it is WRONG.)
+* It uses **glTF material index 1 - the very same material** as
+  `Wall_UnevenBrick_Straight_inst`, which renders correctly right beside it.
+* Rendered in Blender, t1's and t2's gables measure the same to three decimals
+  (lum_mean 0.1326 vs 0.1322, lum_std 0.0066 vs 0.0080). **Not t2-specific.**
+
+So the material was innocent and a material fix would have been a change that
+looks like a fix and is not one.
+
+### WHAT IT ACTUALLY WAS
+The control that isolated it is the house's own tier 3: it builds its gable from
+the PACK's `Roof_Front_Brick8` infill panel and renders fully textured in
+`hall_level9.png`, while t1 and t2 build a bespoke procedural prism. Asking the
+geometry directly, off the committed `town_hall_t2.glb`:
+
+    gable            8 tris   winding points OUTWARD=0  INWARD=8
+    gable.001        8 tris   winding points OUTWARD=0  INWARD=8
+    gable_timber    12 tris   winding points OUTWARD=12 INWARD=0   (fine)
+    lamp_box        12 tris   winding points OUTWARD=12 INWARD=0   (fine)
+
+**The gable prism was wound inside out on every tier this lane has ever shipped,
+and the stored NORMALs agreed with the winding.** All five faces of the hand
+written face list were reversed; `L.box` is correct, which is why every other
+procedural piece was fine. Blender renders double-sided, so the near face still
+showed and every gate went green; Godot's `StandardMaterial3D` culls back faces,
+so in game the near face was culled and the end read as a flat pale triangle.
+
+### THE REAL FAULT WAS IN MY HARNESS, NOT IN THE MESH
+No gate this lane owns could have caught this. Blank, border, subject-moved,
+hero-seen, see-through and the texture probes were all taken DOUBLE-SIDED - the
+render that proves the piece is fine was taken with the one setting that hides
+the defect. Two things changed:
+
+1. `assert_outward(ob, what)` - every face of a convex procedural piece must
+   wind away from its centre, asserted at build time. It goes RED ON EMPTY: a
+   mesh with no faces fails rather than passing vacuously. **It must never be
+   pointed at imported pack geometry** - the centroid test is only sound for a
+   convex piece and reports hundreds of false inward faces on a concave roof
+   shell.
+2. `cull_backfaces()` - from now on the contact sheet renders with backface
+   culling, so the gate sees what Godot sees. It is called AFTER the GLB export
+   on purpose: `use_backface_culling` exports as `doubleSided: false`, so
+   setting it earlier would change the shipped asset as well as the gate, and
+   the rule here is one change at a time. **The GLB is unaffected** - verified,
+   t3's bytes are identical and t1/t2 differ only in the reversed indices.
+
+### WHAT IS STILL NOT PROVEN
+I have proven the winding is now outward in the exported files and that the
+culled render is correct. **I have NOT seen it in Godot** - that needs a town
+render, which is the game build's lane. If the in-game gable is still flat after
+`town_hall_t1/t2.glb` are re-imported, this diagnosis is wrong and I want to be
+told so.

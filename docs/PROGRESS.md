@@ -5103,3 +5103,32 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 2316; DEATH_TEST OK 36 of 36; S171_TIERS OK changes=151
   cried=118; DELVE_TEST OK (9001 frames, 0 SCRIPT ERROR); TOWNWALK in_solid=0/17193 raid_in_solid=0/3785 PASS.
   0 SCRIPT ERROR in all seven logs (_s179b_*.log, _s179_shot.log). No Twitch test, ZERO BITS.
+
+## D-cycle - S181 THE ORDER DESK RED-PROVED AGAINST THE REAL hub_actions TABLE, 2026-11-28 16:08-16:3x CST (game build)
+- ROW (14:58 TAKE THIS NEXT): "BARRACKS TIER SWAP, THEN ACTION-QUEUE POLLING". Barracks shipped at S180 (51931ff1), so
+  this run is the polling half - the live red-proof S170 owed once the table existed (DDL 03:53, grants 05:18).
+- NEW tools/_hub_actions_live.gd: HubActions against the REAL public.hub_actions (bellmire-hub), service key from
+  user://supabase.json, never printed. SAFE BY CONSTRUCTION: the desk's _process poll is OFF and the poll select is
+  narrowed to two SYNTHETIC ids (900000001 hero / 900000002 no hero), so no real viewer row is seen, decided or expired;
+  both rows are deleted at the end and the delete is verified. The table held 0 rows before and 0 after (measured).
+  `HUB_LIVE OK 8 of 8`: insert 201 -> both queued -> the desk's OWN _on_done decided both -> A ran THROUGH chat_line as
+  !reroll -> the desk's OWN _send PATCHed back: A done "s181_test_a needs 120 gold to reroll - you have 40." (the rule
+  decided, not the desk), B refused "No hero yet - type !enlist in chat first." RED ARM: a second PATCH on A carrying
+  status=eq.queued could NOT overwrite it (still done) - a row is decided once. Round trip 2.6-2.9 s.
+- REAL DEFECT FOUND BY THE LIVE RUN AND FIXED: every PATCH answer (Prefer return=minimal) is an EMPTY body, and
+  _on_done fed it to JSON.parse_string, logging "ERROR: Parse JSON failed" once per decided row in the live game.
+  Now returns on an empty body first. Second live run: zero such lines.
+- MY OWN FAULT, SAID PLAINLY: the FIRST parse gate this run was launched WITHOUT JESTS_NO_TWITCH, so for its 300 frames
+  the bot joined #jestsayin96 (read-only IRC), EventSub subscribed 7 of 7, and the snapshot + desk started. MEASURED
+  HARMLESS: nothing was posted (no send line in the log), public.snapshot's newest row is unchanged at 21:11:49 UTC, and
+  hub_actions stayed empty. Every later run this cycle set JESTS_NO_TWITCH=1 and printed the guard line.
+- FOR THE QA TESTER (sup-nov28-1516): the engine side of the round trip is proven; theirs needs the GAME RUNNING (the
+  real poll is 5 s, first poll 25 s after start). reroll against a hero with < 120 gold answers "done" with a "needs
+  gold" result - that is a correct round trip, not a failure.
+- GATES (verdict lines, JESTS_NO_TWITCH=1, logs _s181b_*.log): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error;
+  HUB_LIVE OK 8 of 8; HUB_ACTIONS_TEST OK 16 of 16; TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 1990;
+  DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR.
+  TOWNWALK: NO VERDICT LINE - RED BY COORDINATION 15, SAID PLAINLY. It ran with 0 SCRIPT ERROR to T=40s
+  (in_solid=0/6583, stuck_on_route=0) and was then killed by MY OWN 600 s subprocess wrapper; it ran ~4x slower than
+  S179's. This cycle's code cannot reach it (HubActions only starts when JESTS_NO_TWITCH is unset), but the verdict is
+  owed: re-run townwalk with no wrapper cap under 25 min next firing. No Twitch test, ZERO BITS.

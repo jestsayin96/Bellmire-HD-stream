@@ -25455,3 +25455,4 @@ both edits push *toward* the page, which is the directive's own direction.
 - No new data file. Nothing reads `town_life` yet: game build wiring would be a ticker over the three pools.
 - Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
 - Next content: C-259.
+- 28 Nov 16:5x CT HUB H40: dev material out of the public tree. web/tools/_room_h33.js.txt + hub_actions_schema.sql -> docs/hub/ (renames, 0 content change). web/ now has 7 files in tools/, none dev-only. app.js/style.css/index.html byte-identical to origin/main (blob compare below). Published-vs-branch delta measured before the move: origin/gh-pages^{tree} == origin/hub:web == 30d0b45a (zero). Nothing claimed READY TO PUBLISH; the move only removes two files from the served tree.

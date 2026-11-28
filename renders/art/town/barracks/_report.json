@@ -17,75 +17,75 @@
    ],
    "core_dims_m": [
     7.5373,
-    4.26,
+    4.4,
     6.2007
    ],
    "dims_m": [
     7.5373,
-    5.4328,
+    5.5028,
     6.2109
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
     0.0,
-    -0.5864
+    -0.5514
    ],
    "door_xy_after_recentre": [
     -0.0122,
     -2.0
    ],
-   "n_obj": 33,
-   "n_tri": 1887,
+   "n_obj": 45,
+   "n_tri": 1959,
    "n_rack_obj": 10,
    "n_walk_obj": 0,
    "export_note": "jpeg q82",
-   "n_images_in_file": 0,
+   "n_images_in_file": 5,
    "glb": "assets/buildings/town_barracks_t1.glb",
-   "glb_bytes": 1078500,
-   "glb_mb": 1.029,
+   "glb_bytes": 1097516,
+   "glb_mb": 1.047,
    "rack_seen_front": {
-    "px": 7131,
+    "px": 7139,
     "h_px": 124,
     "w_px": 140,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 99030,
-    "hole_px": 4623,
-    "hole_frac": 0.0446,
+    "silhouette_px": 99163,
+    "hole_px": 4592,
+    "hole_frac": 0.0443,
     "red_on_empty": false
    },
    "see_through_cap": 0.18,
    "views": {
     "front": {
-     "opaque_px": 273100,
+     "opaque_px": 275218,
      "border_alpha_px": 0,
-     "subject_moved_px": 148575,
-     "hero_moved_px": 8997,
+     "subject_moved_px": 149166,
+     "hero_moved_px": 8983,
      "hero_h_px": 163,
-     "hero_w_px": 189
+     "hero_w_px": 168
     },
     "three_quarter": {
-     "opaque_px": 204199,
+     "opaque_px": 204176,
      "border_alpha_px": 0,
-     "subject_moved_px": 94831,
-     "hero_moved_px": 5733,
+     "subject_moved_px": 94657,
+     "hero_moved_px": 5705,
      "hero_h_px": 130,
      "hero_w_px": 119
     },
     "side": {
-     "opaque_px": 394805,
+     "opaque_px": 393304,
      "border_alpha_px": 0,
-     "subject_moved_px": 194605,
-     "hero_moved_px": 19442,
-     "hero_h_px": 168,
-     "hero_w_px": 463
+     "subject_moved_px": 193987,
+     "hero_moved_px": 19109,
+     "hero_h_px": 166,
+     "hero_w_px": 456
     },
     "back": {
-     "opaque_px": 272884,
+     "opaque_px": 274971,
      "border_alpha_px": 0,
-     "subject_moved_px": 134877,
-     "hero_moved_px": 8212,
+     "subject_moved_px": 135257,
+     "hero_moved_px": 8214,
      "hero_h_px": 157,
      "hero_w_px": 161
     }
@@ -107,75 +107,75 @@
    ],
    "core_dims_m": [
     8.2498,
-    9.85,
+    9.99,
     11.1375
    ],
    "dims_m": [
     14.3909,
-    10.045,
+    10.115,
     11.1637
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
     3.0705,
-    -0.0975
+    -0.0625
    ],
    "door_xy_after_recentre": [
     0.0,
     -4.0
    ],
-   "n_obj": 97,
-   "n_tri": 9408,
+   "n_obj": 109,
+   "n_tri": 9480,
    "n_rack_obj": 16,
    "n_walk_obj": 0,
    "export_note": "jpeg q82",
-   "n_images_in_file": 0,
+   "n_images_in_file": 5,
    "glb": "assets/buildings/town_barracks_t2.glb",
-   "glb_bytes": 1289540,
-   "glb_mb": 1.23,
+   "glb_bytes": 1308340,
+   "glb_mb": 1.248,
    "rack_seen_front": {
-    "px": 4109,
+    "px": 4108,
     "h_px": 75,
     "w_px": 156,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 75607,
-    "hole_px": 14948,
-    "hole_frac": 0.1651,
+    "silhouette_px": 76102,
+    "hole_px": 14937,
+    "hole_frac": 0.1641,
     "red_on_empty": false
    },
    "see_through_cap": 0.18,
    "views": {
     "front": {
-     "opaque_px": 239682,
+     "opaque_px": 242336,
      "border_alpha_px": 0,
-     "subject_moved_px": 118704,
-     "hero_moved_px": 3343,
+     "subject_moved_px": 119625,
+     "hero_moved_px": 3342,
      "hero_h_px": 92,
      "hero_w_px": 112
     },
     "three_quarter": {
-     "opaque_px": 206679,
+     "opaque_px": 207292,
      "border_alpha_px": 0,
-     "subject_moved_px": 92918,
-     "hero_moved_px": 1970,
+     "subject_moved_px": 93501,
+     "hero_moved_px": 1973,
      "hero_h_px": 76,
-     "hero_w_px": 61
+     "hero_w_px": 60
     },
     "side": {
-     "opaque_px": 465823,
+     "opaque_px": 464033,
      "border_alpha_px": 0,
-     "subject_moved_px": 263200,
-     "hero_moved_px": 5524,
+     "subject_moved_px": 262296,
+     "hero_moved_px": 5477,
      "hero_h_px": 107,
-     "hero_w_px": 238
+     "hero_w_px": 252
     },
     "back": {
-     "opaque_px": 238920,
+     "opaque_px": 241726,
      "border_alpha_px": 0,
-     "subject_moved_px": 113233,
-     "hero_moved_px": 3193,
+     "subject_moved_px": 114347,
+     "hero_moved_px": 3190,
      "hero_h_px": 94,
      "hero_w_px": 111
     }
@@ -197,34 +197,34 @@
    ],
    "core_dims_m": [
     9.3583,
-    12.02,
+    12.16,
     11.154
    ],
    "dims_m": [
     17.1792,
-    12.382,
+    12.452,
     11.3391
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
     3.9104,
-    -0.181
+    -0.146
    ],
    "door_xy_after_recentre": [
     0.0,
     -5.0
    ],
-   "n_obj": 152,
-   "n_tri": 36790,
+   "n_obj": 164,
+   "n_tri": 36862,
    "n_rack_obj": 22,
    "n_walk_obj": 10,
    "export_note": "jpeg q82",
-   "n_images_in_file": 0,
+   "n_images_in_file": 6,
    "glb": "assets/buildings/town_barracks_t3.glb",
-   "glb_bytes": 1775092,
-   "glb_mb": 1.693,
+   "glb_bytes": 1793940,
+   "glb_mb": 1.711,
    "rack_seen_front": {
-    "px": 3506,
+    "px": 3535,
     "h_px": 75,
     "w_px": 173,
     "red_on_empty": false
@@ -232,48 +232,48 @@
    "walk_x_m": 3.5749,
    "roof_eave_x_m": 4.1249,
    "walk_seen_three_quarter": {
-    "px": 5554,
+    "px": 5426,
     "h_px": 119,
     "w_px": 310,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 69904,
-    "hole_px": 11332,
-    "hole_frac": 0.1395,
+    "silhouette_px": 70300,
+    "hole_px": 11298,
+    "hole_frac": 0.1385,
     "red_on_empty": false
    },
    "see_through_cap": 0.3,
    "views": {
     "front": {
-     "opaque_px": 230050,
+     "opaque_px": 231446,
      "border_alpha_px": 0,
-     "subject_moved_px": 110624,
-     "hero_moved_px": 2342,
+     "subject_moved_px": 111254,
+     "hero_moved_px": 2338,
      "hero_h_px": 85,
-     "hero_w_px": 55
+     "hero_w_px": 53
     },
     "three_quarter": {
-     "opaque_px": 197658,
+     "opaque_px": 198017,
      "border_alpha_px": 0,
-     "subject_moved_px": 88238,
+     "subject_moved_px": 88455,
      "hero_moved_px": 1597,
      "hero_h_px": 70,
      "hero_w_px": 68
     },
     "side": {
-     "opaque_px": 439479,
+     "opaque_px": 438198,
      "border_alpha_px": 0,
-     "subject_moved_px": 252385,
-     "hero_moved_px": 4420,
+     "subject_moved_px": 251214,
+     "hero_moved_px": 4337,
      "hero_h_px": 91,
-     "hero_w_px": 255
+     "hero_w_px": 254
     },
     "back": {
-     "opaque_px": 232879,
+     "opaque_px": 234161,
      "border_alpha_px": 0,
-     "subject_moved_px": 110411,
-     "hero_moved_px": 2358,
+     "subject_moved_px": 110826,
+     "hero_moved_px": 2357,
      "hero_h_px": 81,
      "hero_w_px": 87
     }
@@ -297,8 +297,8 @@
  ],
  "sheet": {
   "path": "renders/art/town/barracks/_tiers_side_by_side.png",
-  "opaque_px": 394202,
-  "subject_moved_px": 267108,
+  "opaque_px": 395508,
+  "subject_moved_px": 268410,
   "border_alpha_px": 0,
   "label_px": {
    "barracks_t1": 2240,
@@ -307,38 +307,38 @@
   },
   "silhouette": {
    "barracks_t1": {
-    "px": 30520,
+    "px": 30647,
     "h_px": 196,
-    "w_px": 234
+    "w_px": 233
    },
    "barracks_t2": {
-    "px": 74842,
-    "h_px": 361,
+    "px": 75639,
+    "h_px": 360,
     "w_px": 373
    },
    "barracks_t3": {
-    "px": 96289,
+    "px": 96972,
     "h_px": 373,
-    "w_px": 486
+    "w_px": 487
    }
   },
   "rack_seen": {
    "barracks_t1": {
-    "px": 1865,
+    "px": 1886,
     "h_px": 66,
-    "w_px": 57,
+    "w_px": 58,
     "red_on_empty": false
    },
    "barracks_t2": {
-    "px": 2969,
-    "h_px": 67,
-    "w_px": 110,
+    "px": 2995,
+    "h_px": 68,
+    "w_px": 111,
     "red_on_empty": false
    },
    "barracks_t3": {
-    "px": 3261,
+    "px": 3308,
     "h_px": 75,
-    "w_px": 206,
+    "w_px": 210,
     "red_on_empty": false
    }
   },

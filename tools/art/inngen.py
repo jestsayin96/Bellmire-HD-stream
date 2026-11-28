@@ -258,11 +258,15 @@ def hook_lantern(objs, x, y, z0, flip=1.0):
     objs.append(L.make("hook_arm", L.xform(v, loc=(x, y - flip * 0.23, z0 + 2.42)), f, mi))
     v, f = L.box(0.05, 0.05, 0.20)
     objs.append(L.make("hook_drop", L.xform(v, loc=(x, y - flip * 0.44, z0 + 2.32)), f, mi))
-    v, f = L.box(0.24, 0.24, 0.30)
-    objs.append(L.make("lantern_box", L.xform(v, loc=(x, y - flip * 0.44, z0 + 2.07)), f, mi))
     mg = L.mat_glow("lantern_flame", FLAME, 3.2)
-    v, f = L.box(0.14, 0.14, 0.18)
-    objs.append(L.make("lantern_flame", L.xform(v, loc=(x, y - flip * 0.44, z0 + 2.07)), f, mg))
+    # *** THE SAME SEALED-FLAME FAULT AS THE HALL'S LAMP, FOUND IN THE SAME
+    # PASS: a solid 0.24 box with the 0.14 flame cube concentric inside it. ***
+    # It is the piece content's t2 line is NAMED for and it has never lit.
+    # Proven by `_lampprobe.py` on the hall's identical head - moved_px 0 with
+    # the lamp plainly in frame - and fixed through the one shared head in
+    # `townlib` so it cannot come back in only one of the two families.
+    T.open_lantern_head(objs, x, y - flip * 0.44, z0 + 2.07,
+                        0.24, 0.24, 0.30, mi, mg, 0.14)
 
 
 def bell(objs, x, y, z0):

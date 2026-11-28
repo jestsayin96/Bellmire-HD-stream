@@ -7388,7 +7388,22 @@
       "A lost dog, brown, answers to nothing. Last seen at the bakery.",
       "The tithe-clerk sits till dusk. He does not sit after dusk.",
       "Fish at the ford and grain at the granary. Queue where the queue is.",
-      "The guild has paid out in full this week. Say thank you to the living."
+      "The guild has paid out in full this week. Say thank you to the living.",
+      "The Hall has a new roof. The old one is now a woodshed roof.",
+      "Two bakers on the high street now. They are not speaking.",
+      "The tithe-clerk has a clerk. The clerk has a stool.",
+      "Cobbles on the market road, all the way to the well. Mind the gap by the chandler.",
+      "Stone houses, east side. Thatch on the west, for now.",
+      "The ferry runs on the hour. The ferryman does not.",
+      "The inn has a sign again. It says INN, in case anyone was unsure.",
+      "Wall-wardens in matching cloaks. Grey. Do not ask what the old ones were.",
+      "The bell tower has a second bell. Hear the difference, and be glad of it.",
+      "A tanner has taken the lease by the river. Walk upwind.",
+      "Lamps on every corner of the high street. The lamplighter wants a raise.",
+      "Bellmire has a mason's guild now. Three masons. One apprentice. A guild.",
+      "Bread is a copper the loaf and the loaf is the size it should be.",
+      "Visitors at the gate today, from three towns. They asked for the inn by name.",
+      "The wall has a walkway wide enough to pass a friend on. Do not push."
     ],
     "market": [
       "Two coppers the carp, and the carp is grinning.",
@@ -7456,7 +7471,22 @@
       "Leather straps, new and mended, and the cobbler's boy asleep behind them.",
       "Smoked eel on a string, a copper the length of your hand.",
       "Honey in clay pots. Bring the pot back, get a copper.",
-      "Ironmonger's seconds: good nails, bent heads, half price."
+      "Ironmonger's seconds: good nails, bent heads, half price.",
+      "Candles by the dozen, tallow and wax. Wax is for the Hall.",
+      "Wool from the high farms, carded and clean. Feel it.",
+      "Hinges, latches and a good lock, made on the spot by the ironmonger's son.",
+      "Salt fish, pickled eel, and a jar of something the fishwife won't name.",
+      "Whetstones. A sharp blade is a short fight.",
+      "Rope, hemp, three lengths. Measured by the arm and honest about it.",
+      "Apples from the south slope. Crisp. One bad, put it back.",
+      "Glazed pots from the new kiln. Ring one. Hear that? That's no crack.",
+      "Dyed cloth, madder red and woad blue. The colours hold in the rain.",
+      "Pepper, by the pinch, from the caravan. Do not sneeze on the scales.",
+      "Good leather belts, stamped with the bell. Made here, worn here.",
+      "Spiced cider, hot, a copper the cup. Bring your own cup or buy ours.",
+      "Horseshoes fitted while you wait. Bring the horse.",
+      "A bolt of linen, undyed, from the weaver by the ford. Fair price, fair cloth.",
+      "Seed-cakes, honeyed. The baker's wife says there's no secret. There is a secret."
     ],
     "growth": [
       "The masons raised a new course on the wall today.",
@@ -7524,7 +7554,22 @@
       "The ford has a bridge, and the ferryman a grudge.",
       "Lamp-posts on the high street, one to a house. The lamplighter is delighted.",
       "The inn has added a second floor and a second chimney. Both draw.",
-      "A new bell for the quay, so the barges are counted in."
+      "A new bell for the quay, so the barges are counted in.",
+      "A second storey on the Moot Hall, and a stair that does not creak.",
+      "The market road is cobbled. The carters complain of the noise and use it anyway.",
+      "A stone wall where the palisade stood. The old posts went for firewood.",
+      "New houses on the west lane, plastered white. The rain will tell.",
+      "The windmill has new sails. They turn on a wind the old ones missed.",
+      "A proper stable at the inn, with a loft. The horses are not grateful.",
+      "A walled yard for the barracks. The recruits are no longer drilled in the road.",
+      "The chapel has a glazed window. One. It is very blue.",
+      "A second market day, and a second row of stalls to hold it.",
+      "The workshop has a chimney that draws and a forge that does not smoke the street.",
+      "Paving on the square, laid in a pattern. Someone will say it is a bell.",
+      "A watch-tower at the east gate, with a bell of its own and a man to ring it.",
+      "The wells are lined in stone now. The water tastes of water.",
+      "The inn has a hearth the length of a cart. Folk travel to sit at it.",
+      "A cloth-hall by the river, and weavers in it. Bellmire sells cloth now, not just buys it."
     ]
   },
   "propositions": {
@@ -19545,5 +19590,6 @@
       "after_death": "You fell. The kit held. Go and get your purse back, slowly."
     }
   },
-  "_note_c257": "C-257: onramp is the Systems 14-17 word set (welcome, starter kit, 16 town jobs, fishing bridge, training ground, loop hints). Additive. Nothing reads it yet; the game build wires it."
+  "_note_c257": "C-257: onramp is the Systems 14-17 word set (welcome, starter kit, 16 town jobs, fishing bridge, training ground, loop hints). Additive. Nothing reads it yet; the game build wires it.",
+  "_note_c258": "C-258: +15 lines each to town_life.crier (67 -> 82), town_life.market (66 -> 81) and town_life.growth (66 -> 81), weighted to the prosperous end of the climb so the ticker does not describe a tier-12 Bellmire as patched. Additive. Nothing reads town_life yet; game build wiring would be a ticker drawing from these three pools."
 }

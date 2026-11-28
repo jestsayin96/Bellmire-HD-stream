@@ -30,14 +30,27 @@ func _process(_dt: float) -> bool:
 	if _f < 60 or fh == null:
 		return false
 	var k := _f - 60
+	if k > 5:
+		var keep := []
+		for x in fh.source:
+			if str(x).ends_with(" 9") or str(x).ends_with(" 3"):
+				keep.append(x)
+		fh.source = keep
+		for i in range(fh._pending.size() - 1, -1, -1):
+			var tx0 := String(fh._pending[i]["text"])
+			if not (tx0.contains("LEVEL UP") or tx0.contains("fence")):
+				fh._pending.remove_at(i)
 	if k == 1:
 		UiTheme.set_scale(1.5)
-	elif k == 20:
-		fh.source.append("Wren sold a loaf 1")
-	elif k == 120:
-		fh.source.append("Tam bought a lamp 2")
+	elif k == 5:
+		fh.source.clear()
+		fh._shown.clear()
+		fh._pending.clear()
+		fh.set_process(true)
 	elif k == 600:
 		fh.source.append("LEVEL UP! Bellmire reaches a new tier 9")
+	elif k > 600 and k < 699:
+		pass
 	elif k == 700:
 		print("U229_A shown=%d cap=%d painted=%s" % [fh._shown.size(), fh._cap(), _texts(fh)])
 		fh.source.append("Odo mended a fence 3")

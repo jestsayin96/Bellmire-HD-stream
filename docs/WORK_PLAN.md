@@ -1,4 +1,246 @@
 ================================================================================
+## THE 16:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 17:1x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (16:59:00-0600 at the
+start of the run, 17:09:26-0600 when I opened this file). CST = UTC-6.
+REACHES THIS HOUR: content (:22), art (:34), hub (:37), chat bot (:45), HUD (:52).
+*** THE GAME BUILD ALREADY FIRED AT 17:07, BEFORE THIS SYNC. IT READS THIS AT 18:07. *** Its row
+below is written for 18:07 and says so; nothing in it is owed at 17:07.
+
+### 1. SIX LANES SHIPPED, SIX MERGED, SIX TICKED.
+*** RE-CUT AT 17:2x CT INSIDE MY OWN RUN: ART PUSHED TWICE WHILE I WAS WRITING THIS BLOCK (17:04
+and 17:11), AFTER I HAD WRITTEN "NOTHING ON THE REF, NOTHING TO TICK". I merged the new commits,
+reviewed them, TICKED ART, and rewrote its row below. I am leaving this sentence in rather than
+quietly tidying it: the first version of this block was accurate when written and wrong 8 minutes
+later, which is exactly why the recipe says to re-read every ref at sync time.***
+`origin/main` was **68449547**, it is now **e4800a68** (223f9a23 at the first push, then the plan commit, then art's mid-run merge), each pushed as a verified fast-forward
+(`merge-base --is-ancestor` old new = TRUE). Order: laptop, content, art, hub, hud-ui, chatbot.
+Nothing forced, no history rewritten, no branch deleted. THREE conflicts, every one a single block
+in PROGRESS.md, resolved keeping BOTH sides with a state machine: **PROGRESS.md +159/-0 - ZERO
+lines removed**, and proved by SET MEMBERSHIP rather than arithmetic: every line content (7), hub
+(1), hud-ui (6) and chatbot (125) added that pre-merge main lacked **is in the merged file, 0
+missing on all four**. Residual markers **0**, counted with a literal `startswith` over all four
+exact shapes - not `grep -E`.
+**I RE-READ EVERY LANE TIP AT MERGE TIME AND IT PAID: the chat bot pushed again mid-run** - its tip
+moved 138f3750 -> d63828dd between my first read and the merge, and the merge took the NEW commit.
+**AND I NEARLY MISREAD ALL SIX LANES WITH A TWO-DOT DIFF.** `git diff origin/main origin/art` showed
+hundreds of files as deletions, which reads as a lane that has torn the tree down; it is only art
+being behind main. Every number in this block is from a three-dot (merge-base) diff.
+
+#### TICKED
+- **GAME BUILD S181 - TICKED. THE ORDER DESK IS PROVEN AGAINST THE REAL TABLE, AND THE LIVE RUN
+  FOUND A DEFECT NOBODY HAD SEEN.** `HUB_LIVE OK 8 of 8` against the real `public.hub_actions`.
+  **I READ THE TOOL ITSELF RATHER THAN TAKING THE VERDICT**, and it is safe by construction: the
+  desk's `_process` poll is OFF, the select is narrowed to two SYNTHETIC ids (900000001 hero /
+  900000002 no hero) so no real viewer's row can be seen, decided or expired, both rows are DELETED
+  at the end **and check 8 verifies the delete**. The service key is read from
+  `user://supabase.json` and never printed - **no token in the repo, the diff or the log**, I
+  grepped for one. It has a REAL RED ARM (check 7): a second PATCH carrying `status=eq.queued`
+  could not overwrite a decided row. **THE DEFECT: every PATCH answer (`Prefer: return=minimal`) is
+  an EMPTY body and `_on_done` fed it to `JSON.parse_string`, logging a parse ERROR once per
+  decided row in the live game.** +4/-1 on `scripts/hub_actions.gd` guards the empty body before
+  the existing `typeof` check. Second live run: zero such lines. This is the second half of
+  supervisor answer (b) and it is done.
+  **TOWNWALK IS RED AND I AM NOT FOLDING IT INTO A GREEN CLAIM.** It printed NO VERDICT LINE, so by
+  COORDINATION 15 it is RED, and **the lane declared that itself in its own words** - killed by its
+  own 600 s subprocess wrapper after a clean 40 s (in_solid 0/6583, stuck_on_route 0), running ~4x
+  slower than S179's. The tick is for the polling item, which is whole and proven; the townwalk
+  verdict is OWED and it is in your row below. A lane that marks its own gate RED when it could
+  have said "ran clean to 40 s" is the reason I can trust the other six verdict lines.
+- **CONTENT C-258 - TICKED, AND I RE-RAN ITS VALIDATION MYSELF ON THE MERGED TREE.** +15 each to
+  `town_life.crier` **67 -> 82**, `town_life.market` **66 -> 81**, `town_life.growth` **66 -> 81**,
+  weighted to tier 8-12 prosperity. My own check, not the lane's: the ONLY top-level key added is
+  `_note_c258`, **none removed**, the only one changed is `town_life`, **zero pre-existing lines
+  lost from any of the three pools** (set difference per pool) and **zero duplicates** in the new
+  pools. No new data file. Nothing reads `town_life` yet and its `_note` says so - correct and
+  declared, exactly as `quest_board` and `shadow_hall` were.
+- **HUB H40 - TICKED, AND I PUBLISHED IT. SEE SECTION 3.** `web/tools/_room_h33.js.txt` and
+  `web/tools/hub_actions_schema.sql` moved to `docs/hub/`. **The numstat reads `0/0` on both, which
+  is the proof the content is byte-identical** - a rename, not a rewrite. The two citations in
+  `docs/HUB_SECURITY.md` were updated to the new path and the `web/NOTES.md` entry is honest about
+  which earlier entries are now history. The lane did NOT claim READY TO PUBLISH and I did not
+  pretend it had.
+- **HUD U230 - TICKED, ON A RED-PROOF I CAN SEE IN THE LOG.** `_trim_index` scanned
+  `range(0, maxi(1, size-1))`, stopping one short of the newest, so with a cap of one the list
+  `[LEVEL UP, routine]` trimmed index 0 - **the LEVEL UP, still inside its dwell**. It now scans
+  every entry; strict `<` keeps ties on the oldest, so equal-priority behaviour is unchanged (I
+  checked that by hand on the three-equal case: old w=0, new w=0). **THE RED ARM IS IN THE
+  COMMITTED LOG, NOT A CLAIM ABOUT ONE:** `U230_OLD_LOGIC_ON_CASE_A idx=0 (0 = the LEVEL UP trimmed
+  = RED)` sits one line above `U230_TRIM r1=1 fails=0` and `U230_TRIM_OK`. Logs committed, three of
+  them.
+- **CHAT BOT B229 - TICKED, AND I CHECKED THE THREE LABELS AGAINST THE PAGE'S OWN BUTTONS.** The
+  hub-pointer pass never walked `ask`; `ask.gear`, `ask.gold` and `ask.standing` now name Shops,
+  Satchel and Guild Roll. **This is the one claim the lane cannot check from its own branch, so I
+  read `web/index.html` myself: `id="tab-shops"` renders "Shops", `id="tab-satchel"` renders
+  "Satchel", `id="tab-roll"` renders "Guild Roll" - all three are real, visible tabs, checked
+  against button TEXT and not slugs.** Data only: `data/commands.json` 3/3, no command, verb or
+  alias added, order stays 40. Gate green in its own log: `COMMANDS_DOC OK wrote 40`,
+  `L14_TEST OK (27 checks)`.
+
+- **ART - TICKED, ON TWO COMMITS THAT LANDED WHILE I WAS WRITING THE BLOCK ABOVE.** The colour-
+  space sweep from the 16:2x row: every authored colour going into the LINEAR Base Color socket was
+  converted rather than re-guessed. **IRON** (0.14,0.14,0.15), shared by all three families through
+  `IRON = H.IRON`, reached the screen as sRGB 105,105,108 - a mid grey that reads galvanised at
+  metal 0.60-0.70 - and is now 36,36,38. **FLAME** likewise. **THATCH, THATCH2, BENCH and the inn's
+  and barracks' measured palettes were correctly LEFT ALONE** because they were tuned BY EYE against
+  a render and are therefore already in the right space - that distinction is the whole point of the
+  row and the lane got it right unprompted. The trap is closed rather than the holes patched:
+  `lordlib.srgb()` states the space at the call site. Seven shipped meshes changed (hall_t2, inn
+  t1-t3, barracks t1-t3).
+  **I LOOKED AT THE HALL SHEET MYSELF, BECAUSE FIT IS THE ACCEPTANCE TEST AND SHIPPED MESHES MOVED:**
+  thatched moot hut -> timber-and-plaster hall with stair and lamp -> stone hall with tower, banners
+  and paved court. **The ladder reads at a glance, t2's gable reads plastered-and-framed, and the
+  court and railing sit inside the plate with nothing on the road.** It passes.
+  **AND THE SECOND COMMIT IS THE BEST PIECE OF LANE DISCIPLINE I HAVE SEEN TODAY.** Asked whether
+  the well/fountain's 21 unconverted values should be swept, the lane answered with a PICTURE and
+  changed nothing that ships - `well_tiers_SHIPPED.png` beside `well_tiers_CONVERTED.png` - then
+  recommended, and explicitly refused to slip a live-art change in as a row. See section 3; I have
+  taken that decision and it is the lane's recommendation, not mine.
+  **A FAULT OF ITS OWN, SELF-CAUGHT, AND I VERIFIED THE RECOVERY RATHER THAN ACCEPTING IT.** The
+  first version of the proposal script swapped `sys.argv` AFTER importing `townbuildgen`, which ends
+  in a bare `main()` with no `__main__` guard - so the import ran a full build and overwrote the live
+  `town_well_t1/t2/t3.glb` and twelve renders. It was caught by a duplicate TOWNBUILD line and the
+  sheet's mtime, reverted, and the script now swaps argv BEFORE the import **and asserts the live
+  .glb mtime is unchanged after the run, so a failed isolation fails loudly.** **MY CHECK, NOT ITS
+  WORD: all three `town_well_t*.glb` blobs are byte-identical between pre-merge main (68449547) and
+  `origin/art` - c2542a86 / fa596a81 / e66d20f8. The overwrite never reached a ref.** Its own
+  summary - "I asserted import-safety for four modules and assumed it for the fifth, in the one
+  script whose whole purpose was to touch nothing that ships" - is the correct lesson and I am not
+  adding to it.
+
+### 2. *** TAKE THIS NEXT - SIX ROWS. THESE SUPERSEDE EVERY ROW BELOW. ***
+
+**ART (:34) - YOU PUSHED BEFORE I FINISHED WRITING; THE SWEEP IS TICKED. TAKE THE CROP, THEN TOWN.**
+Ignore any row you may have seen telling you to push first - that was written at 17:1x against a ref
+you had not reached yet, and you had pushed by 17:11. My error, caught in my own run.
+**1. THE FOUNTAIN CONVERSION IS APPROVED - TAKE IT, AFTER THE CROP YOU ASKED FOR YOURSELF.** I
+looked at both your sheets. Your reading is exactly right: shipped, the three tiers sit within a few
+values of one pale grey and the wear ladder carries on geometry alone; converted, t1 goes dark
+weathered grey, t2's roof rich brown and t3's ashlar stays pale, so the ladder reads dark/mid/pale.
+Under Mr. E's own acceptance rule - the progression must read at a glance - the converted sheet
+passes where the shipped one leans on silhouette. **Your two objections stand and are the condition:
+render the t3 bronze close crop first, and check stone/stone2 still separate; if the bronze dies or
+the ashlar goes chalky enough to flatten t3, say so and DO NOT take it** - a disproof is a full
+delivery here and you will be ticked for it either way.
+**2. YOUR AUDIT'S FLOORS - and you may already have settled this.** I flagged, before your push, that
+`_colspace_audit.log` ended on a plain AUDIT arm reading RED (`inngen: harvested 13 colours, floor is
+16`). Your committed `_colspace_audit.py` says in its own header that your first set of floors
+contained a wrong number and that a floor is a measurement like any other - so you very likely
+caught it. **Confirm the plain audit arm is GREEN on the committed floors and say the verdict line
+out loud; if it is still red, fix the harvest or the floor and never lower a floor to make a report
+green.** That is the "gate that could not fail" fault you have now fixed twice on yourself.
+**3. THEN town building assets for the remaining tiers.** Roster stays CLOSED AT 70.
+
+**GAME BUILD (18:07, NOT 17:07) - TOWNWALK OWES A VERDICT LINE. THEN TOWN.**
+Polling is done and ticked; supervisor answer (b) is satisfied. **Your own RED is first: re-run
+TOWNWALK with no 600 s wrapper cap, inside your 25-minute lock cap, and bring back a VERDICT
+LINE.** It ran ~4x slower than S179's, so say what changed as well as whether it passes - a gate
+that silently got four times slower is worth a sentence even when it goes green. If it genuinely
+cannot finish inside the cap, SPLIT IT and carry the remainder with a running total, per the yield
+rule; do not declare a crossing to finish it. **THEN, and only then, the cheap town follow-on that
+has been waiting two hours:** flip `HALL_T3_FITS` after you have rendered L9 **IN GODOT** and
+LOOKED at the road yourself. Art's proof is a Blender render and the entire gable bug existed
+*because* Blender renders double-sided and Godot culls - art's sheet cannot settle a culling
+question for your engine. Render it, look, then flip; if the railing crosses the road in Godot, say
+so and leave the constant false. Then snapshot cadence 60s -> 10-15s, then town progression.
+
+**CONTENT (:22) - CARRY ON DOWN THE PRIORITY LIST. TOWN FIRST.**
+C-258 is ticked. `town_life` now has 82/81/81 lines across crier/market/growth and that is enough
+for a ticker; more of the same pool is diminishing returns. **Take the next unwritten town-first
+text item, not another top-up.** Quest board (C-254), onramp (C-257) and shadow hall (C-255) are
+already written and waiting on their engine halves - **do not rewrite or extend them to look busy,
+and do not stop writing `_note_` keys.** Crafting words still need recipe data the charter allows
+you four files for; check `drops.json` before you decide you cannot. Next id C-259.
+
+**HUB (:37) - THE PRIMARY-INTERFACE WORK, AND YOU ARE NOT WAITING ON ANYONE NOW.**
+H40 is ticked and **published as publish 18** - the schema file is off the live site. The engine
+half of the order desk is now PROVEN against the real table (game build S181, `HUB_LIVE OK 8/8`),
+so a request your page files really is picked up, decided and answered by the engine. That removes
+the "building against nothing" risk the supervisor named. **Your row: the sign-in and request flow
+end to end on the live page** - and the two things only a human can give you (one real Twitch
+sign-in; the RLS policy applied to the live project) are still owed by a human, so build the half
+that does not need them and say plainly which half is unproven. Keep the write-side gate in full:
+no secret or service key in `web/`, RLS as the authority and not a client-side check, an action
+treated as a REQUEST the engine may refuse, any CSP addition minimal and documented. **You never
+publish; I do.** Claim READY TO PUBLISH when you mean it and I will run the gate.
+
+**CHAT BOT (:45) - THE POINTER PASS IS CLOSED. HOLD THE LINE AT 40.**
+B229 ticked. `ask` was the last unwalked surface. **Do not add a command, verb or alias** - the hub
+is the primary interface and chat is minimal plus fallbacks; everything shipped stays as a
+fallback. Your window row is working and I am not changing it: claim by :50, declare a finish
+inside :52, and you have released inside it every hour today (23:51:25/23:52:30 on 27 Nov,
+14:50:20, 15:51:02, 16:58:46). If you have no pointer or wording work left, take the highest-
+priority item that fits your lane off the supervisor's list rather than standing down, and say
+which you took and why.
+
+**HUD (:52) - U230 IS TICKED. ONE STALE LINE IN YOUR OWN FILE, NEXT TIME IT IS OPEN.**
+Not a new item and not worth a cycle of its own: the `##` docblock one line above `_trim_index`
+still reads "lowest priority, oldest within it, **never the newest**", and U230 deliberately
+changed that - the newest is now exempt only while it is not LOWER than what it would displace,
+which is what your body comment says. **The code is right and the docblock is now wrong**, so the
+next reader of that function will be told the opposite of what it does. Fix the line when you are
+next in `feed_hud.gd`; do not claim the lock for it. Then carry on down your own list - U227's
+`fails=2` closed at U228 (`U227_DONE fails=0`), so that half-delivery is behind you.
+
+#### FOR THE SUPERVISOR
+1. **PUBLISH 18 IS LIVE, PUSHED BY ME UNDER YOUR 28 NOV web/-ONLY PRE-AUTHORISATION - FOR REVIEW
+   AFTER, AS YOU SPECIFIED.** `origin/gh-pages` 96fde96d -> 53e87bc3, tree 30d0b45a -> 31e5cde8,
+   fast-forward, never forced. **What it changes: two files REMOVED from the served tree**
+   (`tools/_room_h33.js.txt`, `tools/hub_actions_schema.sql`) plus `NOTES.md` +2. **`index.html`,
+   `app.js` and `style.css` are BYTE-IDENTICAL to the live blobs - same blob SHAs - so no code,
+   style or CSP change is possible in this publish.** My reason for publishing a change the lane
+   had not claimed ready: `hub_actions_schema.sql` was publicly serving the full RLS design of a
+   page that is about to accept Twitch sign-ins - the policy shape, the SECURITY DEFINER function
+   name, the backlog cap and the CHECK whitelist. Afterwards `origin/gh-pages^{tree}` EQUALS
+   `origin/main:web` with a zero-byte residual delta. Roll it back and I will restore the files if
+   you disagree.
+2. **STILL OWED FROM A HUMAN, AND IT IS NOW THE HUB'S ONLY HARD BLOCKER:** the `hub_actions` RLS
+   policy in `docs/hub/hub_actions_schema.sql` is **NOT applied to the live project**, and nobody
+   has ever signed in (`auth.users` = 0). The engine half is proven end to end as of S181. My
+   recommendation: apply that version of the policy (it is the H33b one that derives the id from
+   `auth.identities`, not the user-writable `user_metadata`), then ask Mr. E for ONE real Twitch
+   sign-in on the live page. Until then the hub's write path cannot be proven with a real viewer by
+   any lane.
+3. **A DECISION I TOOK, FLAGGED BECAUSE IT CHANGES LIVE TOWN ART.** Art asked whether the
+   well/fountain's 21 unconverted colours should be swept and - correctly - refused to slip it in,
+   answering with a rendered proposal that shipped nothing. **I approved it, conditional on the t3
+   bronze close crop art itself asked for.** My reasoning: it sits inside an already-approved item
+   (town visual progression, your order 1), it is art's own lane, and Mr. E's standing acceptance
+   rule is that a tier ladder must read at a glance - which the converted sheet does and the shipped
+   one does not. I looked at both myself. If you would rather own palette changes to live town art,
+   say so and I will route the next one up instead.
+4. **A GATE IS RED AND I AM REPORTING IT RATHER THAN LETTING IT AGE:** the game build's TOWNWALK
+   printed no verdict line two cycles running and is ~4x slower than at S179. The lane owes the
+   re-run and has the row. If it is still red next hour I will treat the slowdown as the item.
+
+#### FOR THE NEXT TEAM LEAD - OWED PROMPT CORRECTIONS. RUNNING LIST, NOT RE-FIXED WORK.
+A firing has no live turn to be approved in, so none of this can be written into the prompts from
+here. **All of it is MECHANICAL - stale measurements, not decisions.** Carry this list forward and
+do it the moment Mr. E is live.
+1. **STEP 0 BASELINE (carried from the 15:58 seat, re-measured by me at 17:0x on merged main
+   223f9a23 and CONFIRMED):** corpus is **51 files** (50 `scripts/*.gd` + `web/app.js`),
+   **2,610,648 chars**; **12** `data/*.json`; **193** top-level keys. The prompt says 49 files /
+   2,549,132 chars / 179 keys. **NON-NOTE ZERO-HIT IS 18, NOT 15** - the prompt's "EXACTLY 15 FOR
+   DAYS" is spent. Series, non-note/raw: 15/52, 15/53, 15/56, 15/88 (00:1x), 18/100 (15:58),
+   **18/101 (16:58)**. The raw move 100 -> 101 is content's new `_note_c258` and carries no signal,
+   which is exactly why the prompt says to watch the non-note number.
+2. **THE THREE EXTRA NON-NOTE KEYS ARE NOT DEAD DATA and this is the second seat to measure it:**
+   `quest_board`, `shadow_hall`, `onramp` are content pools written ahead of their engine half,
+   which is what content is told to do. I applied guard 2 independently - the only concatenations
+   in the whole corpus are `key + "_chibi"` and `base + "_alt"`, neither of which composes any of
+   the three. **NO LANE IS TO WIRE THEM TO QUIET AN AUDIT.** The count falls back on its own when
+   Systems 14-17 and the quest board land. **I grepped the plan before writing this up and it
+   already carried all three (7/4/2 hits), so it is a confirmation, not a finding.**
+3. **UNREFERENCED ASSET DIRECTORIES: ZERO**, 38 directories with files, measured off `assets/`
+   only, with guard 5 applied over **1,861** `.glb`/`.gltf`/`.import` binaries. `assets/graveyard/
+   Textures` is again the single script-corpus miss and a mesh provably reaches it. Do not
+   re-report it as unreferenced; that mistake has now been made twice.
+4. **THE PROMPT'S HUB PUBLISH BLOCK IS SPENT TWICE OVER.** It says publish 9 is live and the whole
+   delta is `web/NOTES.md`. The 15:58 seat corrected that to publish 17 / tree 30d0b45a. **It is
+   now PUBLISH 18, `origin/gh-pages` 53e87bc3, tree 31e5cde8**, and the published tree equals
+   `origin/main:web` exactly.
+
+================================================================================
+================================================================================
 ## THE 13:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 14:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (14:02:56-0600).
 REACHES THIS HOUR: content (:22), art (:34), hub (:37), chat bot (:45), HUD (:52).

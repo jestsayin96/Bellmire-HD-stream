@@ -77,19 +77,44 @@ TAU = math.pi * 2.0
 # Slots are shared across tiers so the three read as one family. The WEAR lives
 # in the colour as well as in the geometry: tier 1 stone is grey-brown and
 # desaturated, tier 3 stone is pale cut ashlar. Never give a whole set one wear.
+#
+# *** THESE ARE sRGB SWATCHES AND AS OF 28 Nov 2026 17:5x CT THEY SAY SO. ***
+# Every value here was PICKED as an sRGB colour and handed straight to the
+# Principled Base Color socket, which is LINEAR - so the whole town square
+# reached the screen about two stops light. That is the fault class `L.srgb`
+# exists for, and it had already been found by eye three times in this house
+# (`gable_board`, `BANNER`, `inngen.BRONZE`). Converting at the CALL SITE keeps
+# the authored numbers readable and gives the socket what it actually wants.
+#
+# TAKEN ON THE TEAM LEAD'S APPROVAL AND ONLY AFTER MY OWN TWO CONDITIONS WERE
+# SHOT AND LOOKED AT - renders/art/town/_t3crop/_t3crop_2x2.png + _t3crop.json:
+#   - THE BRONZE DOES NOT DIE, IT ARRIVES. The spouts were shot with the camera
+#     UNDER the upper bowl's overhang, the only angle that can see them at all
+#     (docs/art/WELL_TIER3_OCCLUSION_AND_GROUND.md); a crop from the ladder
+#     sheet's own high 3/4 shows bowl shadow in both arms and would have passed
+#     with the subject absent. The nozzles go from near-neutral putty (median
+#     sRGB 117,108,88, R-B 29) to a true dark bronze (86,69,46, R-B 40), and
+#     ~6.5k nozzle pixels MOVED in both arms, so neither picture was blind.
+#   - STONE AND STONE2 SEPARATE MORE, NOT LESS. Median-luminance gap, measured
+#     on the render and not on the swatch: kerb-against-basin 1.0 -> 7.0, spout
+#     crop 0.6 -> 8.4. The ashlar does not go chalky; it IS chalky shipped (one
+#     pale grey at 208/207) and this is what stops it.
+# SAID PLAINLY: the gap is 7 values, not 30. It is a real gain at desk distance
+# and the tier still leans on silhouette at stream distance. Do not read the
+# conversion as more than it is.
 PAL = {
-    1: {'stone': (0.33, 0.31, 0.27), 'stone2': (0.28, 0.26, 0.23),
-        'wood':  (0.40, 0.37, 0.31), 'iron': (0.20, 0.19, 0.18),
-        'rope':  (0.52, 0.46, 0.33), 'water': (0.16, 0.22, 0.22),
-        'trim':  (0.30, 0.27, 0.22)},
-    2: {'stone': (0.46, 0.44, 0.40), 'stone2': (0.40, 0.38, 0.35),
-        'wood':  (0.44, 0.31, 0.17), 'iron': (0.13, 0.13, 0.14),
-        'rope':  (0.40, 0.33, 0.24), 'water': (0.18, 0.28, 0.30),
-        'trim':  (0.33, 0.21, 0.12)},
-    3: {'stone': (0.68, 0.66, 0.60), 'stone2': (0.60, 0.58, 0.53),
-        'wood':  (0.55, 0.40, 0.22), 'iron': (0.45, 0.32, 0.13),   # bronze
-        'rope':  (0.44, 0.36, 0.26), 'water': (0.26, 0.47, 0.52),
-        'trim':  (0.52, 0.37, 0.15)},
+    1: {'stone': L.srgb(0.33, 0.31, 0.27), 'stone2': L.srgb(0.28, 0.26, 0.23),
+        'wood':  L.srgb(0.40, 0.37, 0.31), 'iron': L.srgb(0.20, 0.19, 0.18),
+        'rope':  L.srgb(0.52, 0.46, 0.33), 'water': L.srgb(0.16, 0.22, 0.22),
+        'trim':  L.srgb(0.30, 0.27, 0.22)},
+    2: {'stone': L.srgb(0.46, 0.44, 0.40), 'stone2': L.srgb(0.40, 0.38, 0.35),
+        'wood':  L.srgb(0.44, 0.31, 0.17), 'iron': L.srgb(0.13, 0.13, 0.14),
+        'rope':  L.srgb(0.40, 0.33, 0.24), 'water': L.srgb(0.18, 0.28, 0.30),
+        'trim':  L.srgb(0.33, 0.21, 0.12)},
+    3: {'stone': L.srgb(0.68, 0.66, 0.60), 'stone2': L.srgb(0.60, 0.58, 0.53),
+        'wood':  L.srgb(0.55, 0.40, 0.22), 'iron': L.srgb(0.45, 0.32, 0.13),  # bronze
+        'rope':  L.srgb(0.44, 0.36, 0.26), 'water': L.srgb(0.26, 0.47, 0.52),
+        'trim':  L.srgb(0.52, 0.37, 0.15)},
 }
 
 # Mouth: R_IN 0.34 clears the 0.17-radius bucket with room to swing.

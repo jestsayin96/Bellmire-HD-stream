@@ -24489,3 +24489,11 @@ Blender MCP (localhost:9876) refused connection a fourth consecutive firing (U21
 - Looked at renders/cycles/20261128_u228/s150.png (worst by the numbers): band, 12-cell bar, "19 to go", ONE Chronicle line inside the sheet, nothing clipped. Counter (painted=1) and picture agree.
 - Why I did not "fix" it: trimming `_shown` to cap would permanently lose hidden lines the card or a scale step brings back (the L74 design). Mr. E decision: none.
 - Residual (not chased): painted=1 vs cap=2 at 150% is the height-fit trim (U114/L71), intended.
+
+## U229 - HUD 15:52 CT 28 Nov: CODE-READ CLOSE OF U227's OPEN QUESTION + ONE UNPROVEN SUSPECT CARRIED (no edit, no lock, no Godot)
+- Item: standing L74 (feed under load). U227 left open: is a pri-2 line ever displaced by a newer routine line inside its dwell?
+- Lock: R's working copy read 15:52: last line IDLE 15:51:02 (chat bot B228), tasklist Godot=0. I claimed NOTHING and launched nothing - this firing is a read.
+- ANSWER FROM `_evict_index` (feed_hud.gd:586): a shown line is evictable only after max(DWELL[pri], read time), or by a STRICTLY HIGHER priority after DWELL_FLOOR. A routine line (pri 0) can never evict a pri-2 line inside its 12 s dwell. Admission-side displacement: NO.
+- SUSPECT (code-read only, NOT measured): the PAINT-side trim. `_trim_index` (:~605) drops the lowest-priority entry but exempts the NEWEST line. At 150% the card/height budget fits ONE line (U228: painted=1, cap=2), so if a routine line is admitted after a LEVEL UP (an evictable other line exists), the routine line is the exempt newest and the LEVEL UP is the one trimmed from the picture while still inside its dwell. `_shown` keeps it; the viewer does not see it.
+- Next firing: windowed probe at 150% - admit LEVEL UP, then one routine line, count painted and check the LEVEL UP is among them. If it is hidden, the fix is mine (`_trim_index` exemption only when the newest is >= the trimmed priority) and tiny. Not claimed as a defect until measured.
+- Files touched: none of the seven. Decision for Mr. E: none. Not ticked - the team lead ticks.

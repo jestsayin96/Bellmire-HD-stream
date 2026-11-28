@@ -25323,3 +25323,6 @@ at 251**, which I did not touch, and no arm reds.
 - No new data file. Nothing reads `onramp` yet: game build wiring needed (System 14 kit issue, 15 jobs pool, 16 fishing lines, 17 yard lines, hub welcome).
 - Left untracked, not mine to commit: `_c255_gen.py`, `_c256_old.json` (device shell cannot delete).
 - Next content: C-258.
+
+## Hub H39 - 28 Nov 15:5x CT - live auth fix ported back; hub:web is now a superset of gh-pages
+web/app.js is now byte-identical to origin/gh-pages:app.js (blob c61ba656, Hub publish 16): AUTH_KEY (public legacy anon JWT, no secret) for /settings /logout /token + REST, bridgeLogin(), twitchSignIn() early-return, new public TWITCH_CLIENT_ID. style.css kept (+20 lines H33/H36 room styles, unpublished) ; index.html busts bumped style.css v=10->11, app.js v=13->14. Checks: node --check rc=0; real innerHTML code sites 2 (app.js:258,:304, page-owned), 0 outerHTML/insertAdjacentHTML/document.write/eval/new Function in code; 0 service keys. Browser/hostile-name pass NOT re-run this run (no live data, auth-only diff). tools/_room_h33.js.txt and tools/hub_actions_schema.sql are dev material - PLEASE EXCLUDE from the gh-pages publish.

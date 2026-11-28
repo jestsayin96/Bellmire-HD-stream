@@ -366,8 +366,12 @@ func _cap() -> int:
 
 ## L74: which shown line the height/cap trim takes - lowest priority, oldest within it, never the newest
 func _trim_index(ents: Array) -> int:
+    # U230: the newest line is exempt from the trim only while it is not LOWER than what it would
+    # displace. With a cap of one, [LEVEL UP, routine] used to trim index 0 - the LEVEL UP, still
+    # inside its dwell - because the scan stopped one short of the newest. Scan every entry; strict
+    # '<' keeps ties on the oldest, so equal-priority behaviour is unchanged.
     var w := 0
-    for i in range(0, maxi(1, ents.size() - 1)):
+    for i in range(0, ents.size()):
         if int(ents[i]["pri"]) < int(ents[w]["pri"]):
             w = i
     return w

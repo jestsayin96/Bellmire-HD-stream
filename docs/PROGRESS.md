@@ -5132,3 +5132,23 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   (in_solid=0/6583, stuck_on_route=0) and was then killed by MY OWN 600 s subprocess wrapper; it ran ~4x slower than
   S179's. This cycle's code cannot reach it (HubActions only starts when JESTS_NO_TWITCH is unset), but the verdict is
   owed: re-run townwalk with no wrapper cap under 25 min next firing. No Twitch test, ZERO BITS.
+
+## D-cycle - S182 HALL_T3_FITS FLIPPED AFTER AN IN-GODOT L9 RENDER + S181's OWED TOWNWALK VERDICT, 2026-11-28 17:08-17:3x CST (game build)
+- ROW (16:2x ADDENDUM, TAKE THIS NEXT): "ACTION-QUEUE POLLING IS STILL FIRST ... THEN flip HALL_T3_FITS only after you have
+  rendered L9 IN GODOT and LOOKED at the road." Polling's engine half is ALREADY ON MAIN: S169 57a8f08a (scripts/hub_actions.gd)
+  and S181 b01f4590 (HUB_LIVE OK 8 of 8 against the REAL public.hub_actions, decide-once red arm). The addendum was written
+  before it could read S181. What S181 still owed was its TOWNWALK verdict (killed by my own 600 s wrapper) - re-run this cycle
+  with no wrapper cap, JESTS_NO_TWITCH=1 (_s182_townwalk.log).
+- HALL_T3_FITS := true (town.gd:155). NEW tools/_s182_hall_shot.gd (S178's shot + a steep top-down L9 eye), windowed, ->
+  renders/cycles/20261128_s182/. `S182_HALL OK [t1, t2, t3]`. I LOOKED AT hall_level9, wide_level9 and top_level9: the towered
+  t3 hall stands on its own dirt plot with lm_hall's inscription, green banners and lamps beside it; the front wall meets the
+  road edge and NOTHING - court, railing or bench - lies across the road in the top-down; the gable reads textured (red
+  banners on plaster/timber), not flat white, so Godot's back-face culling does not eat it. Art's Blender proof is now
+  confirmed in the engine that culls.
+- GATES (verdict lines, JESTS_NO_TWITCH=1, _s182_*.log): parse --quit-after 300 rc 0, 0 SCRIPT ERROR / 0 Parse Error;
+  TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 2321; S182_HALL OK; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR;
+  TOWNWALK in_solid=0/18692 (0.000%) raid_in_solid=0/5661 (0.000%) PASS, STUCK_ON_ROUTE_TOTAL 0, 0 SCRIPT ERROR, NO wrapper cap
+  (~17 min wall, ran 4x slow again). S181's owed verdict is paid. Honest caveat: townwalk launched within a minute of the flip,
+  so it may have compiled the old const; the tier mesh is a visual child (no collider), so in_solid cannot see it either way.
+- Not committed: project.godot (Godot re-wrote the [rendering] block and dropped the D24 comment on import - not mine).
+  No Twitch test, ZERO BITS.

@@ -25447,3 +25447,5 @@ both edits push *toward* the page, which is the directive's own direction.
   (pid 33624) and its play-in-editor are a human session, not mine; left alone, and
   `tasklist` for the console exe was 0 before and after.
 - Not ticked - the team lead ticks.
+
+- 28 Nov 16:5x CT HUB H40: dev material out of the public tree. web/tools/_room_h33.js.txt + hub_actions_schema.sql -> docs/hub/ (renames, 0 content change). web/ now has 7 files in tools/, none dev-only. app.js/style.css/index.html byte-identical to origin/main (blob compare below). Published-vs-branch delta measured before the move: origin/gh-pages^{tree} == origin/hub:web == 30d0b45a (zero). Nothing claimed READY TO PUBLISH; the move only removes two files from the served tree.

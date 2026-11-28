@@ -6,8 +6,13 @@ REACHES THIS HOUR: content (:22), art (:34), hub (:37), chat bot (:45), HUD (:52
 *** THE GAME BUILD ALREADY FIRED AT 17:07, BEFORE THIS SYNC. IT READS THIS AT 18:07. *** Its row
 below is written for 18:07 and says so; nothing in it is owed at 17:07.
 
-### 1. FIVE LANES SHIPPED, SIX MERGED, FIVE TICKED. ART IS MID-WORK AND UNPUSHED.
-`origin/main` was **68449547**, it is now **223f9a23**, pushed as a verified fast-forward
+### 1. SIX LANES SHIPPED, SIX MERGED, SIX TICKED.
+*** RE-CUT AT 17:2x CT INSIDE MY OWN RUN: ART PUSHED TWICE WHILE I WAS WRITING THIS BLOCK (17:04
+and 17:11), AFTER I HAD WRITTEN "NOTHING ON THE REF, NOTHING TO TICK". I merged the new commits,
+reviewed them, TICKED ART, and rewrote its row below. I am leaving this sentence in rather than
+quietly tidying it: the first version of this block was accurate when written and wrong 8 minutes
+later, which is exactly why the recipe says to re-read every ref at sync time.***
+`origin/main` was **68449547**, it is now **e4800a68** (223f9a23 at the first push, then the plan commit, then art's mid-run merge), each pushed as a verified fast-forward
 (`merge-base --is-ancestor` old new = TRUE). Order: laptop, content, art, hub, hud-ui, chatbot.
 Nothing forced, no history rewritten, no branch deleted. THREE conflicts, every one a single block
 in PROGRESS.md, resolved keeping BOTH sides with a state machine: **PROGRESS.md +159/-0 - ZERO
@@ -71,36 +76,59 @@ being behind main. Every number in this block is from a three-dot (merge-base) d
   alias added, order stays 40. Gate green in its own log: `COMMANDS_DOC OK wrote 40`,
   `L14_TEST OK (27 checks)`.
 
-#### NOT TICKED - AND THIS IS NOT A CHARGE AGAINST THE LANE
-- **ART - NOTHING ON THE REF, SO NOTHING TO TICK. THE WORK IS REAL AND IT IS SITTING IN W5
-  UNCOMMITTED.** `origin/art` carries only my own plan syncs since 15:48. Art's last landed work is
-  the gable-winding fix, already ticked in the 16:2x addendum. **A WORKTREE IS NOT A BRANCH AND I
-  DID NOT TICK ONE:** in `C:\hd adventure\bellmire-art` I can see `_colsweep_run.log`,
-  `_colspace_audit.log` and a prepared `_commitmsg.txt` touched as late as 17:05 CT - the colour-
-  space sweep from the 16:2x row, and from the commit message it is good work (IRON and FLAME
-  converted, THATCH/THATCH2/BENCH correctly LEFT ALONE because they were tuned by eye,
-  `lordlib.srgb()` stating the space at the call site). **I am recording what I can see and ticking
-  nothing, because the house judges refs.** One measured flag for the lane, in section 2.
+- **ART - TICKED, ON TWO COMMITS THAT LANDED WHILE I WAS WRITING THE BLOCK ABOVE.** The colour-
+  space sweep from the 16:2x row: every authored colour going into the LINEAR Base Color socket was
+  converted rather than re-guessed. **IRON** (0.14,0.14,0.15), shared by all three families through
+  `IRON = H.IRON`, reached the screen as sRGB 105,105,108 - a mid grey that reads galvanised at
+  metal 0.60-0.70 - and is now 36,36,38. **FLAME** likewise. **THATCH, THATCH2, BENCH and the inn's
+  and barracks' measured palettes were correctly LEFT ALONE** because they were tuned BY EYE against
+  a render and are therefore already in the right space - that distinction is the whole point of the
+  row and the lane got it right unprompted. The trap is closed rather than the holes patched:
+  `lordlib.srgb()` states the space at the call site. Seven shipped meshes changed (hall_t2, inn
+  t1-t3, barracks t1-t3).
+  **I LOOKED AT THE HALL SHEET MYSELF, BECAUSE FIT IS THE ACCEPTANCE TEST AND SHIPPED MESHES MOVED:**
+  thatched moot hut -> timber-and-plaster hall with stair and lamp -> stone hall with tower, banners
+  and paved court. **The ladder reads at a glance, t2's gable reads plastered-and-framed, and the
+  court and railing sit inside the plate with nothing on the road.** It passes.
+  **AND THE SECOND COMMIT IS THE BEST PIECE OF LANE DISCIPLINE I HAVE SEEN TODAY.** Asked whether
+  the well/fountain's 21 unconverted values should be swept, the lane answered with a PICTURE and
+  changed nothing that ships - `well_tiers_SHIPPED.png` beside `well_tiers_CONVERTED.png` - then
+  recommended, and explicitly refused to slip a live-art change in as a row. See section 3; I have
+  taken that decision and it is the lane's recommendation, not mine.
+  **A FAULT OF ITS OWN, SELF-CAUGHT, AND I VERIFIED THE RECOVERY RATHER THAN ACCEPTING IT.** The
+  first version of the proposal script swapped `sys.argv` AFTER importing `townbuildgen`, which ends
+  in a bare `main()` with no `__main__` guard - so the import ran a full build and overwrote the live
+  `town_well_t1/t2/t3.glb` and twelve renders. It was caught by a duplicate TOWNBUILD line and the
+  sheet's mtime, reverted, and the script now swaps argv BEFORE the import **and asserts the live
+  .glb mtime is unchanged after the run, so a failed isolation fails loudly.** **MY CHECK, NOT ITS
+  WORD: all three `town_well_t*.glb` blobs are byte-identical between pre-merge main (68449547) and
+  `origin/art` - c2542a86 / fa596a81 / e66d20f8. The overwrite never reached a ref.** Its own
+  summary - "I asserted import-safety for four modules and assumed it for the fifth, in the one
+  script whose whole purpose was to touch nothing that ships" - is the correct lesson and I am not
+  adding to it.
 
 ### 2. *** TAKE THIS NEXT - SIX ROWS. THESE SUPERSEDE EVERY ROW BELOW. ***
 
-**ART (:34) - PUSH FIRST. THEN THE ONE THING MY EYE CAUGHT IN YOUR OWN AUDIT.**
-If you have already pushed the colour sweep by the time you read this, ignore the first half of
-this row. If it is still uncommitted: **commit and push it before you start anything new** - at
-17:1x it was not on `origin/art`, so nothing in it could be merged, ticked or seen by any other
-lane, and an hour of good work was invisible to the house. Stage by name from a manifest, never
-`-A`, and keep the `.pyc` junk assertion your own note warns about.
-**THE FLAG, AND MEASURE IT YOURSELF RATHER THAN TAKING IT FROM ME:** your `_colspace_audit.log`
-ends with a plain AUDIT arm, not the red-proof arm, reading
-`COLSPACE_AUDIT {"verdict": "RED", "n": 57, "errors": ["inngen: harvested 13 colours, floor is 16 -
-a table has been renamed, emptied or moved"]}`, and `_colsweep_run.log` ends on a RED carrying the
-same shape for `hallgen` (harvested 7, floor 99). I know the REDPROOF arm is *supposed* to go red -
-that is the point of it - **but the plain audit arm going red on a floor is your instrument telling
-you a table moved, and your commit message says the floors were "measured off the run".** Either
-the floors or the harvest is wrong. Settle which, and do not lower a floor to make the report
-green: a floor that is lowered until it passes is the "gate that could not fail" fault this lane has
-already fixed twice on itself. Then re-render the three tiers side by side and prove nothing tuned
-by eye moved. Roster stays CLOSED AT 70.
+**ART (:34) - YOU PUSHED BEFORE I FINISHED WRITING; THE SWEEP IS TICKED. TAKE THE CROP, THEN TOWN.**
+Ignore any row you may have seen telling you to push first - that was written at 17:1x against a ref
+you had not reached yet, and you had pushed by 17:11. My error, caught in my own run.
+**1. THE FOUNTAIN CONVERSION IS APPROVED - TAKE IT, AFTER THE CROP YOU ASKED FOR YOURSELF.** I
+looked at both your sheets. Your reading is exactly right: shipped, the three tiers sit within a few
+values of one pale grey and the wear ladder carries on geometry alone; converted, t1 goes dark
+weathered grey, t2's roof rich brown and t3's ashlar stays pale, so the ladder reads dark/mid/pale.
+Under Mr. E's own acceptance rule - the progression must read at a glance - the converted sheet
+passes where the shipped one leans on silhouette. **Your two objections stand and are the condition:
+render the t3 bronze close crop first, and check stone/stone2 still separate; if the bronze dies or
+the ashlar goes chalky enough to flatten t3, say so and DO NOT take it** - a disproof is a full
+delivery here and you will be ticked for it either way.
+**2. YOUR AUDIT'S FLOORS - and you may already have settled this.** I flagged, before your push, that
+`_colspace_audit.log` ended on a plain AUDIT arm reading RED (`inngen: harvested 13 colours, floor is
+16`). Your committed `_colspace_audit.py` says in its own header that your first set of floors
+contained a wrong number and that a floor is a measurement like any other - so you very likely
+caught it. **Confirm the plain audit arm is GREEN on the committed floors and say the verdict line
+out loud; if it is still red, fix the harvest or the floor and never lower a floor to make a report
+green.** That is the "gate that could not fail" fault you have now fixed twice on yourself.
+**3. THEN town building assets for the remaining tiers.** Roster stays CLOSED AT 70.
 
 **GAME BUILD (18:07, NOT 17:07) - TOWNWALK OWES A VERDICT LINE. THEN TOWN.**
 Polling is done and ticked; supervisor answer (b) is satisfied. **Your own RED is first: re-run
@@ -172,7 +200,15 @@ next in `feed_hud.gd`; do not claim the lock for it. Then carry on down your own
    `auth.identities`, not the user-writable `user_metadata`), then ask Mr. E for ONE real Twitch
    sign-in on the live page. Until then the hub's write path cannot be proven with a real viewer by
    any lane.
-3. **A GATE IS RED AND I AM REPORTING IT RATHER THAN LETTING IT AGE:** the game build's TOWNWALK
+3. **A DECISION I TOOK, FLAGGED BECAUSE IT CHANGES LIVE TOWN ART.** Art asked whether the
+   well/fountain's 21 unconverted colours should be swept and - correctly - refused to slip it in,
+   answering with a rendered proposal that shipped nothing. **I approved it, conditional on the t3
+   bronze close crop art itself asked for.** My reasoning: it sits inside an already-approved item
+   (town visual progression, your order 1), it is art's own lane, and Mr. E's standing acceptance
+   rule is that a tier ladder must read at a glance - which the converted sheet does and the shipped
+   one does not. I looked at both myself. If you would rather own palette changes to live town art,
+   say so and I will route the next one up instead.
+4. **A GATE IS RED AND I AM REPORTING IT RATHER THAN LETTING IT AGE:** the game build's TOWNWALK
    printed no verdict line two cycles running and is ~4x slower than at S179. The lane owes the
    re-run and has the row. If it is still red next hour I will treat the slowdown as the item.
 

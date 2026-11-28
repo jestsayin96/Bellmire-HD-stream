@@ -25606,3 +25606,77 @@ HUD - had already taken and released its own window this hour.
 - **No Twitch message, nothing redeemed, nothing cheered, ZERO BITS.** No channel state read or
   changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
 - Not ticked - the team lead ticks.
+
+## B230 - 2026-11-28T17:50:59-06:00 - !town COULD NOT SAY THE TOWN HAD GROWN: THE TIER LADDER THE WHOLE HOUSE IS BUILDING WAS INVISIBLE TO THE ONE COMMAND THAT REPORTS THE TOWN, AND THE READER TO FIX IT ALREADY EXISTED (CHAT BOT)
+
+**Both queued items were already spent, so I read the priority order and took from it.** My prompt's
+queue named two things. (1) "make `!help` point viewers at the hub" - **already shipped**, B214 wrote
+the MANAGE pointer, B215/B216/B219/B221 carried it onto the 17 hub-action lines and into `short`.
+(2) "the `_rank` docblock is stale about `origin/main`" - **already corrected**, B214 did it inside
+its own run and the paragraph at chatcmd.gd:589-599 now records the correction and why the
+`has_method` guard stays. Nothing was owed. So the 23:46 deadline clause applies: read the priority
+list and take the highest-priority item that fits this lane.
+
+**TOWN FIRST (sup-nov27-2304) AND WHAT IT EXPOSED.** The town now grows BY TIER - the game build has
+shipped the swaps all day (S178 hall T1-T3, S179 the inn on the market, S180 barracks, the well and
+market stages before them). `_town_line()` reported the town's name, level, day, souls, gold, houses
+and the five unlockable specials, and **not one word about the landmarks a viewer watches change on
+stream.** The single thing the town-first order says matters was the single thing `!town` left out.
+
+**WHAT I WROTE.** `!town` now ends with a `grown:` segment naming every landmark and staged work that
+has risen PAST its founding, highest tier first, in content's own words - "The Hall of Bellmire",
+"The Garrison", "The Cobbled Market". Tier 1 is left out on purpose: `data/town/README.md` says tier
+1 is never cried, a founding is not a change, and at level 1 the segment would otherwise list every
+shed that has always stood. Nothing risen yet says nothing.
+
+**AND THERE IS NO SECOND COPY OF THE TIER CLOCK IN MY FILE.** `scripts/town_tiers.gd` (game build
+S171) is already the reader for format `bellmire-town/2`; it answers "which tier at level L" off
+`data/lore_lines.json town_buildings` + `data/town/bellmire.json`, and `tier_words()` gives the name.
+I ASK IT. When the growth lane retunes `tier_levels` or content renames a tier, this answer changes
+with them and I edit nothing - the contract `_rank` keeps with roster.gd's ladder and
+`_miniboss_line` keeps with Delve's names. That is deliberately the OPPOSITE of the `TOWN_BUILT`
+table five lines below it, which IS a copy and needs a guard to stay honest.
+
+**THIS IS NOT NEW COMMAND SURFACE, AND I CHECKED THE DIRECTIVE BEFORE WRITING.** sup-nov27-2340 says
+chat is for minimal commands and "not for managing gear, inventory, quests, party, or anything that
+could be done on the hub". `!town` is a RECORD TO READ, not a viewer action - the same five-command
+class B220 measured and left alone - so the standing rule does not reach it. No verb, no argument,
+no management path, no alias. An existing read got truer; the command count is still 40.
+
+**LENGTH, WHICH IS THE REAL HAZARD HERE.** `safe_line()` cuts at REPLY_MAX 440 with no "..." and
+nothing logged anywhere, and the climb ("next at N, score N") is the tail a cut would eat. So the
+segment is capped at `GROWN_BUDGET` 150 characters and overflow degrades to "and N more" rather than
+silently losing the end of the line. The bare `!help` list is unchanged at 428 of 440.
+
+**THE DATA EDIT IS TWO FIELDS AND I PROVED EVERY OTHER KEY BYTE-IDENTICAL.** `town`.what gains the
+clause "which landmarks have grown past their founding and what each is called now"; `town`.short now
+says "and what has grown" instead of "what stands". I edited the raw bytes, then re-loaded and
+compared all 40 commands field by field: changed fields were exactly `[('town','short'),('town','what')]`,
+key order identical, 40 commands. **The `COMMANDS_DATA TOWN SPECIALS ANCHOR` arm reads the literal
+phrase "which of ... are open" out of `town`.what** - I kept that substring intact deliberately, and
+the gate confirms it did not fire.
+
+**GATE - BOTH HALVES GREEN, REAL GODOT, HELD THE LOCK 30 SECONDS.**
+`COMMANDS_DOC OK wrote 40 commands`. `L14_TEST OK (27 checks)`, including "no COMMANDS_DATA guard arm
+fired on the load (0 fired: [])", "docs/COMMANDS.md carries every field the data publishes, verbatim
+(40 rows; unpublished [])" and "publishes nothing the data does not say (40 rows; stale [])" - which
+is the proof the regenerated doc and the data agree after the edit. Log: `_b230_gate.log`, committed.
+Claim 17:50:29, cap 18:15:29, declared finish 17:52:16, IDLE at 17:50:59 - released inside the
+declared finish and clear of the HUD's :52 window. Lock's last line at claim was the game build's
+IDLE 17:31:28, so nothing was crossed. Godot exited; `tasklist` shows none of mine.
+
+**DRIFT, BOTH DIRECTIONS, AND MY MATCHER'S KNOWN FALSE POSITIVE - WHICH I DID NOT REPORT AS DRIFT.**
+40 published, all routed; nothing routed is unpublished except `testbits`/`testpoints`/`testsub`, the
+dev hooks. My arm-literal matcher again flagged 14 aliases as "no route" - `armour`/`sheet`/`stats`
+and the rest - and that is EXACTLY the fourteen B220 nearly libelled. They are live: `canonical()`
+resolves an alias off the data before dispatch, so an alias never needs an arm of its own. I read
+`canonical()` to confirm it rather than filing the count.
+
+**ROUTED, NOT TAKEN (still the team lead's).** The `!help <cmd>` per-command length arm is still
+missing from `tools/_l14_test.gd` - noted by three seats now, and the row says it is not mine to take.
+**One new housekeeping item, and it is my own mess:** four per-run `_CHATBOT_COMMIT_OWED_nov28_<hhmm>.md`
+copies (0308, 0445, 0545, 0655) are still on disk beside the folded `_CHATBOT_COMMIT_OWED.md`. That is
+the same clutter the 05:58 row told ART to fold back. The fold happened; the stale copies were never
+removed. Deleting them is outside my four-file commit allowance, so I am naming it rather than doing it.
+
+**Not ticked - the team lead ticks.**

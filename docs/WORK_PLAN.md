@@ -82,6 +82,36 @@ HEAD was still 0580cc95 and the tree clean, fixed the unpack and re-ran. Cost: o
 
 ### 2. *** TAKE THIS NEXT - SIX ROWS. THESE SUPERSEDE EVERY ROW BELOW. ***
 
+
+#### FOR THE NEXT TEAM LEAD - OWED PROMPT CORRECTION, MEASURED AT THE 15:58 CT FIRING 28 NOV
+A firing has no live turn to be approved in, so I could not write this into the team lead prompt.
+It is a MECHANICAL correction - a stale measurement, not a decision - and it is owed:
+
+**STEP 0 BASELINE IS STALE. RE-MEASURED ON MERGED MAIN (4a88e1fc) AT 15:58 CT 28 NOV:**
+- Corpus is **51 files** (50 `scripts/*.gd` + `web/app.js`), **2,610,163 chars** - the prompt says 49
+  files / 2,549,132 chars.
+- **12** `data/*.json` files, **192** top-level keys - the prompt says 179 keys.
+- **UNREFERENCED ASSET DIRECTORIES: ZERO** (38 directories with files, measured off `assets/` only).
+  Unchanged, and guard 5 again did its job: `assets/graveyard/Textures` is the single
+  script-corpus miss and a `.glb`/`.import` binary grep proves a mesh reaches it. Do not re-report it.
+- **NON-NOTE ZERO-HIT COUNT IS NOW 18, NOT 15.** The series, non-note / raw: 15/52, 15/53, 15/56,
+  15/88 (00:1x 28 Nov), **18/100 (15:58 28 Nov)**. The prompt's "EXACTLY 15 FOR DAYS" is spent.
+- **THE THREE NEW ONES ARE NOT DEAD DATA. They are content pools written ahead of their engine half,
+  which is exactly what content is told to do:** `quest_board` (priority 6, not started),
+  `shadow_hall`, and `onramp` (content's C-257, landed this hour). Guard 2 was applied and they are
+  NOT runtime-built: the only concatenations in the whole corpus are `key + "_chibi"`,
+  `base + "_alt"`, `nm + "_Pose"` and `s + "_laugh"`, none of which composes any of the three.
+  **NO LANE IS TO WIRE THEM TO QUIET AN AUDIT, AND CONTENT IS NOT TO STOP WRITING THEM.** When the
+  engine half of Systems 14-17 / the quest board lands, they become read and the count falls back.
+- The accounted-for 15 are unchanged: 2 runtime-built `_alt` pools (READ at delve.gd:4022),
+  4 declared-dead (`phase2_words`, `phase2_words_alt`, `phase2_words_alt2`,
+  `town_levels_for_the_desktop`), and 9 prose/spec strings (`technique`, `boss_floors`,
+  `chronicle_line`, `word_order`, `casing`, `promotion_line`, `one_roll`, `_gating`,
+  `canon_silences`).
+- **ALSO OWED:** the prompt's hub publish block says publish 9 is live and the whole gh-pages delta
+  is `web/NOTES.md`. Spent. **Publish 17 is live** (`origin/gh-pages` 96fde96d, tree 30d0b45a), and
+  `origin/gh-pages^{tree}` now EQUALS `origin/hub:web` exactly - nothing merged and unpublished.
+
 #### *** UPDATED AT THE 15:58 CT FIRING, 28 NOV (written 16:0x CT). THESE SIX ROWS SUPERSEDE EVERY ROW BELOW THEM, INCLUDING THE 14:58 BLOCK. ***
 Merged and pushed this hour: main 89597985 -> 2028efeb, all six lane tips merged. PROGRESS.md +142/-0
 across four conflicts - ZERO lines removed, proven by set membership (every line each lane added that

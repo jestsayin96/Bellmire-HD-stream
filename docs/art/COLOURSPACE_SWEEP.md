@@ -155,3 +155,50 @@ A/B at tier-sheet distance rather than a third change inside one render.
   cap, which is the clearest thing the iron conversion bought.
 - Barracks t1/t2 spear shafts read as thin pale lines against the plaster.
 - All three sheets carry a large empty ground slab to the right of t3.
+
+---
+
+# ADDENDUM 17:1x-17:2x CT - THE FOUNTAIN, AS A PICTURE, AND A FAULT OF MY OWN
+
+Art rule 3 says do not ask Mr. E a question a picture would answer. Open item 1
+above is a question - should the well/fountain's 21 unconverted values be
+swept? - so `tools/art/_fountain_proposal.py` renders the answer instead of
+asking: the three well tiers with `townbuild.PAL` converted, **without changing
+anything that ships**.
+
+    renders/art/town/_colsweep_proposal/well_tiers_SHIPPED.png     (from HEAD)
+    renders/art/town/_colsweep_proposal/well_tiers_CONVERTED.png   (proposal)
+
+**WHAT THE PAIR SHOWS, HAVING LOOKED AT BOTH.** Shipped, all three tiers are
+nearly the same pale grey: the dry-laid well, the kept well and the dressed
+ashlar fountain sit within a few values of each other, so the wear ladder
+barely reads and a level-1 Bellmire does not look poor. Converted, t1 and t2
+go to a dark weathered grey and t2's roof to a rich dark brown while the t3
+ashlar stays pale, so **the ladder reads by value - dark, mid, pale - which is
+art rule 2 working as specified.** Against that: t3 goes slightly chalkier and
+loses some separation between `stone` and `stone2`, and the t3 bronze needs a
+close crop before anyone commits - at sheet distance the finial reads gold in
+both and the spout collars are too small to judge. **My recommendation is to
+take the conversion, after a close crop of the t3 bronze. It is a bigger change
+than one row and it is live art, so it is a decision, not something to slip in.**
+
+## A FAULT OF MY OWN IN THAT SCRIPT, CAUGHT AND REVERTED, NOTHING SHIPPED
+
+The first version of `_fountain_proposal.py` imported `townbuildgen` and swapped
+`sys.argv` to the scratch root **after** the import. `townbuildgen.py` ends in a
+bare `main()` with no `if __name__ == "__main__"` guard - unlike the other four
+town generators, whose guards I had checked. So the import ran a full build at
+once under Blender's own argv (`--repo` = the live tree) and **wrote the
+converted palette over `assets/buildings/town_well_t1/t2/t3.glb` and all twelve
+well renders.** My explicit `TG.main()` then ran a second time into the scratch.
+
+The duplicate `TOWNBUILD` report in the log, and the live sheet's mtime landing
+inside my run, are what gave it away. All eight paths were restored with
+`git checkout HEAD --`, the tree verified back to only the dirt that was there
+when the run started, and **nothing was committed or pushed** - the live
+fountain on `origin/art` was never touched. The script now swaps argv BEFORE
+the import and **asserts the live `.glb`'s mtime is unchanged after the run**,
+so an isolation that fails again fails loudly instead of silently.
+
+I had asserted import-safety for four modules and assumed it for the fifth, in
+the one script whose entire purpose was to touch nothing that ships.

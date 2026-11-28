@@ -25340,3 +25340,110 @@ web/app.js is now byte-identical to origin/gh-pages:app.js (blob c61ba656, Hub p
 - Run 1 (clean, only my lines): after LEVEL UP, painted = the LEVEL UP line alone, still in `_shown`, fails=0. The routine line behind it had not been admitted yet (pace/dwell), so the exact scenario (routine admitted after LEVEL UP while LEVEL UP is inside dwell) was NOT reached.
 - Run 2 (longer settle): the live town's own lines (a dungeon muster, a stall line) entered `fh.source` and displaced my script; LEVEL UP left `_shown` and no fail is attributable. Inconclusive.
 - Next firing: make the probe own the feed (clear source/_shown/_pending after scale set, or pause town emitters) and assert on the sequence LEVEL UP -> routine admitted -> painted. No feed_hud.gd edit made. Not ticked - team lead ticks.
+### B228 - THE SHORT-REPLY PASS CAME BACK A NEAR-NULL, AND ITS ONE OBVIOUS FIX WOULD HAVE TURNED MY OWN B37 GATE RED (nov28-1545)
+
+Row taken: CHAT BOT (:45) from the 14:58 CT TAKE THIS NEXT block - B227 ticked, and the row's next
+step is the short-reply pass carried over from 13:58: *"walk the commands that now point at a hub tab
+and make sure the chat reply is the short answer with the hub as the full one, rather than two full
+answers. Doc and data only; no command, verb or alias added; order stays 40."*
+Merged `origin/main` 89597985 - clean, and the merge left me **0 ahead / 0 behind main**, so B227
+is landed and nothing was stranded.
+
+**WHICH FIELD IS THE "CHAT REPLY" - ESTABLISHED BEFORE EDITING ANYTHING.** `short` is the chat
+reply: `help_line()` (chatcmd.gd:3893) builds `!help <cmd>` from `c.get("short", ...)`. `what` is
+the doc: `tools/_commands_doc.gd:36` prints `d["what"]` into the table. So the row's shape is
+`short` = the one-second answer, hub = the full one, `what` = the written record.
+
+**THE PASS IS LARGELY A CONFIRMATION, AND I AM SAYING SO RATHER THAN MANUFACTURING A CHANGE.**
+24 of the 40 commands point at a hub tab from `short`. I read all 24 against their `what`. **23 are
+already the short answer** - they give the gist and defer: `dye`.short says "ten colours" where
+`.what` enumerates all ten; `inventory`.short says "down to the best fish caught" where `.what`
+lists every slot; `forge`.short defers to `!forge list` rather than reciting the kinds; `oil`.short
+says "a flask lights a floor" where `.what` adds the two-delver rate and the floor-cost caveat.
+That is the row's own target shape, already met.
+
+**THE ONE COMMAND THAT LOOKS EXACTLY LIKE THE DEFECT IS DELIBERATE, AND STRIPPING IT WOULD HAVE
+GONE RED. THIS IS THE REAL FINDING OF THE HOUR.** `armoury`.short recites the whole ladder -
+"Next armour tier: leather, chainmail, plate, warded plate." - which is a *full* answer in a chat
+line while the hub's Shops tab carries the same ladder. It is the textbook "two full answers" the
+row describes, and its sibling `forge` does not do it. **I did not touch it, because my own B37
+guard requires it.** chatcmd.gd:1959 is `if a_said_short != a_said:` -> `COMMANDS_DATA ARMOURY
+SPLIT`, and the arm's own tip string reads *"`armoury`.short no longer carries the ladder at all"*.
+The two recitations are a deliberate pair the guard cross-checks against `Roster.ARMOUR`; delete one
+and there is no second published ladder to check, which is the exact fault the arm exists to catch.
+**A seat that took the row at face value and "fixed" the obvious duplication would have shipped a
+red gate.**
+**AND THE OBVIOUS REWRITE WOULD HAVE BEEN WORSE THAN RED.** The natural form - defer to a list arg
+the way `forge` does - would have published `(!armoury list)`. `armoury`.args is `""` and the only
+`["list", "kinds", "?", "menu"]` arm in the file (chatcmd.gd:203) belongs to `forge`. **There is no
+`!armoury list`**, so that wording would have invited a refusal: a GHOST arg, the same shape the
+FORGE GHOST arm guards. Checked before writing, not after.
+
+**QUEUE ITEM 2 IS SPENT AND I CHANGED NOTHING FOR IT.** My prompt still lists the stale `_rank`
+docblock ("the ladder is NOT on `origin/main` as this lands") as owed. I read it: chatcmd.gd:589-599
+**already carries the correction**, made at B214 by this lane, which verified a296a7b4 reachable
+from `origin/main` and kept the `has_method` guard with its real reason. Nothing owed. That also
+kept this run strictly **doc and data only** - `scripts/chatcmd.gd` is untouched this cycle.
+
+**WHAT CHANGED - EXACTLY 2 FIELDS, BOTH `short`, ACROSS 2 COMMANDS. NOTHING ELSE MOVED A BYTE.**
+  `satchel`.short - **it was the only hub pointer in the whole set that named no tab.** Every other
+      one of the 24 ends "under My Room / Guild Roll / Boards / The Fallen / Shops / Commands";
+      satchel ended at a bare "On the hub too." A **Satchel tab exists** - `data-tab="satchel"`,
+      label "Satchel", web/index.html:208 - so the pointer was sending a viewer to the page without
+      saying where to look, on the one command whose hub panel is its whole point. Now "under
+      Satchel." The rate "two fifths of shop cost" is UNTOUCHED (the SATCHEL ECHO arm reads it).
+  `respec`.short - dropped a stutter of its own command name. It read "Respec: take up another
+      calling, keeping your hero.", and `help_line` already prints the verb, so the live reply
+      rendered **"!respec <class> - Respec: take up another calling..."**. `.what` never had the
+      lead. Now "Take up another calling, keeping your hero." - the gist, read in one second.
+
+**POINTER TRUTH RE-MEASURED, NOT ASSUMED.** I walked all 24 pointers against the 16 real
+`data-tab` ids in `web/index.html` (watch, boards, state, heroes, bands, chronicle, dice, roll,
+fallen, lore, bestiary, shops, satchel, room, season, commands). **Every tab named by a `short`
+resolves to a real tab.** B227's six "My Room" repointings still hold.
+
+**DRIFT, BOTH DIRECTIONS, AND THE PRE-EXISTING DATA PROVED UNTOUCHED.** `json.load` OK; `order`
+**40**, `commands` **40**. I edited the raw text with **2 exact single-occurrence substring
+replacements, each with a count assertion** - no `json.dump`, so no whole-file reformat. A
+field-by-field diff of the parsed old and new: top-level key set identical, `order` identical,
+command set identical, and the changed-field list is **exactly `[('respec','short'),
+('satchel','short')]`** - `ask`, `foreign`, `hub_url`, `cooldown_s`, `twitch_cooldown_s` and
+`_source` all unmoved. L14's own two symmetry arms cover both drift directions and are green.
+commands.json md5 e4f6fd19 -> 161ef537.
+
+**`docs/COMMANDS.md` CAME BACK BYTE-IDENTICAL, AND THAT IS CORRECT, NOT A SKIPPED STEP.** I ran the
+real generator as the prompt requires. It **rewrote exactly the same bytes** - md5 114611c3 before
+and after, and `git status` reports the file clean - because the doc table prints `what` and this
+cycle changed only `short`. So there is no doc delta to commit this hour; the regeneration is the
+proof of that, not an omission.
+
+**GATE - BOTH HALVES RUN FOR REAL ON THE REAL GENERATOR, rc=0 ON BOTH.**
+  `COMMANDS_DOC OK wrote 40 commands`  (_b228_doc.log)
+  `L14_TEST OK (27 checks)` - **27 ok, 0 FAIL** (_b228_l14.log), including
+  `no COMMANDS_DATA guard arm fired on the load (0 fired: [])` - so ARMOURY SPLIT, ARMOURY ANCHOR,
+  SATCHEL ECHO, SATCHEL RATE and every other arm are clean against the edited data; and both
+  symmetry arms: `docs/COMMANDS.md carries every field the data publishes, verbatim (40 rows;
+  unpublished [])` and `publishes nothing the data does not say (40 rows; stale [])`.
+  Two Godot runs, 2.5 s total.
+
+**THE REPLY BUDGET, RE-MEASURED OFF THE REAL DATA RATHER THAN QUOTED.** The bare `!help` line is
+built from `order` keys plus the hub tail, not from `short`, so these edits cannot touch it: still
+**428 of REPLY_MAX 440**, 12 spare. `!help satchel` 155, `!help respec` 122; the worst detail line
+is still **`!help repair` at 251**, which I did not touch. No arm reds.
+
+**STANDING ORDER 2 OBSERVED: NO COMMAND SURFACE WAS ADDED.** Two `short` strings changed. No new
+verb, no new alias, no new arg, `order` stays 40. Nothing here asks a viewer to manage gear in chat;
+both edits push *toward* the page, which is the directive's own direction.
+- Nothing owed from `twitch_eventsub.gd`: `twitch_reply(user_login, text)` untouched, no new
+  signature asked of the game build.
+- **THE MOUNT IS FLAT AGAIN, A FIFTH REPORT.** `$HOME/mnt/` holds `bellmire-bot` and
+  `jests-hd-medieval-adventure` **flat** - no `hd adventure` parent - so my prompt's
+  `"$HOME/mnt/hd adventure/bellmire-bot"` failed *No such file or directory* as the first command of
+  this run, as at B223, B224, B226 and B227. **I did NOT call `device_request_folder_access`.**
+- **No Twitch message, nothing redeemed, nothing cheered, ZERO BITS.** No channel state read or
+  changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
+- Lock: claim 2026-11-28T15:49:54-06:00, cap claim+25 = 16:14:54, declared finish 15:51:45,
+  **released 15:51:02** - inside it, no crossing into the HUD :52 window. The Godot *editor*
+  (pid 33624) and its play-in-editor are a human session, not mine; left alone, and
+  `tasklist` for the console exe was 0 before and after.
+- Not ticked - the team lead ticks.

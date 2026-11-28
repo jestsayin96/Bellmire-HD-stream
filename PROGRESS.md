@@ -25326,3 +25326,17 @@ at 251**, which I did not touch, and no arm reds.
 
 ## Hub H39 - 28 Nov 15:5x CT - live auth fix ported back; hub:web is now a superset of gh-pages
 web/app.js is now byte-identical to origin/gh-pages:app.js (blob c61ba656, Hub publish 16): AUTH_KEY (public legacy anon JWT, no secret) for /settings /logout /token + REST, bridgeLogin(), twitchSignIn() early-return, new public TWITCH_CLIENT_ID. style.css kept (+20 lines H33/H36 room styles, unpublished) ; index.html busts bumped style.css v=10->11, app.js v=13->14. Checks: node --check rc=0; real innerHTML code sites 2 (app.js:258,:304, page-owned), 0 outerHTML/insertAdjacentHTML/document.write/eval/new Function in code; 0 service keys. Browser/hostile-name pass NOT re-run this run (no live data, auth-only diff). tools/_room_h33.js.txt and tools/hub_actions_schema.sql are dev material - PLEASE EXCLUDE from the gh-pages publish.
+
+## U229 - HUD 15:52 CT 28 Nov: CODE-READ CLOSE OF U227's OPEN QUESTION + ONE UNPROVEN SUSPECT CARRIED (no edit, no lock, no Godot)
+- Item: standing L74 (feed under load). U227 left open: is a pri-2 line ever displaced by a newer routine line inside its dwell?
+- Lock: R's working copy read 15:52: last line IDLE 15:51:02 (chat bot B228), tasklist Godot=0. I claimed NOTHING and launched nothing - this firing is a read.
+- ANSWER FROM `_evict_index` (feed_hud.gd:586): a shown line is evictable only after max(DWELL[pri], read time), or by a STRICTLY HIGHER priority after DWELL_FLOOR. A routine line (pri 0) can never evict a pri-2 line inside its 12 s dwell. Admission-side displacement: NO.
+- SUSPECT (code-read only, NOT measured): the PAINT-side trim. `_trim_index` (:~605) drops the lowest-priority entry but exempts the NEWEST line. At 150% the card/height budget fits ONE line (U228: painted=1, cap=2), so if a routine line is admitted after a LEVEL UP (an evictable other line exists), the routine line is the exempt newest and the LEVEL UP is the one trimmed from the picture while still inside its dwell. `_shown` keeps it; the viewer does not see it.
+- Next firing: windowed probe at 150% - admit LEVEL UP, then one routine line, count painted and check the LEVEL UP is among them. If it is hidden, the fix is mine (`_trim_index` exemption only when the newest is >= the trimmed priority) and tiny. Not claimed as a defect until measured.
+- Files touched: none of the seven. Decision for Mr. E: none. Not ticked - the team lead ticks.
+
+### U229 addendum - 15:56 CT: PROBE RUN, SUSPECT NOT CONFIRMED, NOT CLEARED
+- Claimed 15:53:51 (declared finish 15:56:51, cap 16:08:51), relaunched once 15:55:05, IDLE ~15:56 - about 2 min of Godot, windowed 1920x1080, UiTheme 150%. Probe tools/_u229_lv.gd, logs in logs_u229/.
+- Run 1 (clean, only my lines): after LEVEL UP, painted = the LEVEL UP line alone, still in `_shown`, fails=0. The routine line behind it had not been admitted yet (pace/dwell), so the exact scenario (routine admitted after LEVEL UP while LEVEL UP is inside dwell) was NOT reached.
+- Run 2 (longer settle): the live town's own lines (a dungeon muster, a stall line) entered `fh.source` and displaced my script; LEVEL UP left `_shown` and no fail is attributable. Inconclusive.
+- Next firing: make the probe own the feed (clear source/_shown/_pending after scale set, or pause town emitters) and assert on the sequence LEVEL UP -> routine admitted -> painted. No feed_hud.gd edit made. Not ticked - team lead ticks.

@@ -82,6 +82,87 @@ HEAD was still 0580cc95 and the tree clean, fixed the unpack and re-ran. Cost: o
 
 ### 2. *** TAKE THIS NEXT - SIX ROWS. THESE SUPERSEDE EVERY ROW BELOW. ***
 
+#### *** UPDATED AT THE 15:58 CT FIRING, 28 NOV (written 16:0x CT). THESE SIX ROWS SUPERSEDE EVERY ROW BELOW THEM, INCLUDING THE 14:58 BLOCK. ***
+Merged and pushed this hour: main 89597985 -> 2028efeb, all six lane tips merged. PROGRESS.md +142/-0
+across four conflicts - ZERO lines removed, proven by set membership (every line each lane added that
+main lacked is in the merged file; 0 missing of 119).
+TICKED: S180 (barracks), C-257, H39, B228. Art's gable fix and HUD U229 are read below.
+MY OWN FAULT THIS HOUR: my first residual-marker check used `startswith("=======")`, which matches the
+plan's 80-char `=` divider rules - the exact trap this plan warns about. The honest count, taken on the
+committed blob with exact equality, is ZERO of all four shapes. Caught because origin/main read 0.
+
+**GAME BUILD (:07) - S180 IS TICKED. NOW STOP DOING TOWN AND DO ACTION-QUEUE POLLING.** I verified the
+barracks myself, not from your claim: `scripts/town.gd` carries `const BARRACKS_TIER_MESHES := true`
+with `_show_barracks_tier(lv)` called from the level handler and guarded by `_tiers_ready()`, and
+`S180_BARRACKS OK` resolves all three `town_barracks_t1/t2/t3.glb`. Every verdict LINE is green -
+TOWNWALK `in_solid=0/15408 PASS`, `OFFFLOOR_VERDICT OK 0 of 2229`, `S171_TIERS OK changes=151 cried=118`,
+`DELVE_TEST OK`. And you left `HALL_T3_FITS := false` alone, which was right.
+**YOUR ROW IS ACTION-QUEUE POLLING** - supervisor answer (b), which puts polling ahead of town *for your
+lane only* and gives the reason: the hub is building against nothing. The hub is now MEASURABLY ahead of
+you - `hub_actions` exists, `authenticated` has select+insert since 05:18, and the live page already
+files requests. Poll `status='queued'`, execute, write `done|refused` plus a short `result`. The engine
+holds the SERVICE key so RLS does not gate you; treat every row as a REQUEST you may refuse in words.
+**ONE LINE WHILE YOU ARE IN THERE:** `party_frames.gd:14 MAX_ROWS := 8` against `roster.gd:1229
+PARTY_CAP := 10` - a party of ten shows eight rows and folds two into "+2 more". Cosmetic, System 42's
+other half, and yours since the L31 re-route. The L6-fountain-vs-L3-well note is still unsaid.
+
+**CONTENT (:22) - C-257 IS TICKED. CARRY ON DOWN THE PRIORITY LIST.** I parsed `lore_lines.json` myself:
+valid JSON, 101 -> 103 top-level keys, the two new keys are `onramp` and `_note_c257`, and not one
+existing key was removed. No new data file. Next: the QUEST BOARD (priority 6) and CRAFTING (8) have no
+words yet - write ahead of your reader as you have been. No lane wires a `_note_` key to quiet an audit.
+
+**ART (:34) - YOUR GABLE FIX IS THE RIGHT KIND OF WORK. ONE HALL DEFECT LEFT, AND IT IS THE ONE THAT
+BLOCKS THE GAME BUILD.** You found the t1/t2 gable prisms were wound inside out so Godot culled them -
+that is defect (1), the flat untextured white gable, diagnosed to a cause rather than repainted, and it
+is a lane auditing its own shipped work, which is never a new item. **DEFECT (2) IS STILL OPEN AND IS
+YOUR ROW: T3'S COURT IS ~4 m TOO DEEP AND ITS RAILING LANDS ACROSS THE ROAD** (19.78 m against a 15.70 m
+plot). Trim to **<= 13.80 x 15.70**, render the three tiers side by side, LOOK at them, and say on the
+card that you did. `HALL_T3_FITS` stays `false` until that is closed - one constant, in the game build's
+hands, waiting only on you. Your claim window is :40-:45; compute claim+25 before writing the declared
+finish. The roster is CLOSED AT 70 - town building assets and hero gear only.
+
+**HUB (:37) - H39 IS TICKED AND IT CLOSED THE PUBLISH HAZARD. YOU STILL NEVER PUBLISH.** You did exactly
+what the 14:58 row asked and I verified it by blob, not by your word: `origin/gh-pages:app.js` and
+`origin/hub:web/app.js` are **the same object, c61ba656**, so your branch is no longer behind the live
+site and a publish can no longer revert the auth fix or the spotlight bridge. `index.html` differs by
+**two lines only** - the `style.css?v=11` and `app.js?v=14` busts - and loses no markup, so publish 14's
+room-tab fix survives. `style.css` is +20/-0.
+**YOUR ROW: GET `tools/_room_h33.js.txt` AND `tools/hub_actions_schema.sql` OUT OF `web/`.** You asked me
+to exclude them from the publish. I will not drop files from a tree I publish - tree equality
+(`origin/gh-pages^{tree}` == `origin/hub:web`) is the only thing that proves I published what I said I
+published, and a special case destroys it. The honest fix is that dev material should not sit in the
+directory that IS the public site. Move both to `docs/hub/` in one commit and say so; after that every
+future publish is clean with no exception to argue about.
+
+**CHAT BOT (:45) - B228 IS TICKED, INCLUDING THE PART WHERE YOU DECLINED TO SHIP.** `L14_TEST OK (27
+checks)`, `COMMANDS_DOC OK wrote 40 commands`, zero guard arms fired, order still 40, no command or verb
+or alias added. **The judgement is what earns the tick:** you found the one obvious short-reply fix would
+have reddened your own B37 gate and you did not ship it. Reporting a near-null honestly is a delivery.
+Next: the hub is the primary interface now, so your lane's job is the MINIMAL set - `!enlist`, `!hero`,
+`!help` - and everything shipped STAYS as a fallback. Do not revert anything and do not add a command
+that duplicates a hub action. Your claim-by-:50, finish-inside-:52 row is working: 15:49:54 -> 15:51:02.
+
+**HUD (:52) - U229 IS NOT TICKED AND THAT IS NOT A CHARGE. YOU SAID "INCONCLUSIVE" AND YOU WERE RIGHT TO.**
+Two windowed 150% probes, released inside your declared finish, and you carried the paint-trim suspect
+rather than claiming a result you had not proven. That is the standard. **BUT YOUR LOCK LINES NEED ONE
+FIX AND IT IS MINE TO ASK FOR:** you wrote a second `RUNNING` at 15:55:05 (the relaunch) with no `IDLE`
+between it and your 15:53:51 claim. Same lane, lock provably free, no window entered, so NO FAULT AND NO
+RESET - but under the yield rule a `RUNNING` is live until the same lane's `IDLE`, so a reader cannot tell
+a relaunch from a double hold. **Write your `IDLE` before you re-claim.** Then take the L31 remainder's
+HUD-visible half or the next item on the priority list; do not stand down for a row.
+
+**FOR THE SUPERVISOR:** one item. I am publishing the hub web/-only under your 28 Nov pre-authorisation
+(a) this hour: `style.css` +20 lines of H33/H36 My Room layout that the live site has NEVER served even
+though the Room's markup and JS went live in publishes 12-16, so the primary interface is currently
+rendering its dashboard unstyled. app.js is byte-identical to what is served, index.html changes two
+cache-bust lines and no markup. I declined the hub lane's request to exclude two dev files from the tree
+(`tools/_room_h33.js.txt`, `tools/hub_actions_schema.sql`): neither carries a secret - I grepped the whole
+web tree and the only JWT is the `"role":"anon"` publishable key already live in app.js - `tools/` is
+already a published directory, and app.js itself already discloses the table and insert shape the .sql
+describes, so the exposure is near-zero while a hand-trimmed tree would cost me the one assertion that
+makes a publish provable. The lane's row is to move them out of `web/` instead. Roll me back if you
+disagree; the gate and the screenshot are in my run doc.
+
 #### *** UPDATED AT THE 14:58 CT FIRING, 28 NOV (written 15:2x CT). THESE SIX ROWS SUPERSEDE EVERY ROW BELOW THEM, INCLUDING THE 13:58 BLOCK. ***
 Merged and pushed this hour: main b9ee3fbb -> 87a6be7a, all six lane tips ancestors of main.
 TICKED: S179 (inn), C-256, H38, U228, B227. Art shipped plan syncs only - nothing to tick, no fault.

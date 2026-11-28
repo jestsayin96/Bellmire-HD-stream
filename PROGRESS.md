@@ -25447,3 +25447,126 @@ both edits push *toward* the page, which is the directive's own direction.
   (pid 33624) and its play-in-editor are a human session, not mine; left alone, and
   `tasklist` for the console exe was 0 before and after.
 - Not ticked - the team lead ticks.
+
+### B229 - THE POINTER PASS NEVER WALKED `ask`, AND THOSE ARE THE ANSWERS GIVEN TO VIEWERS WHO DO NOT KNOW THE COMMANDS - THREE NOW NAME THE HUB. PLUS THE ONE OBVIOUS FIX TO THE 12-CHAR `!help` CLIFF WOULD BLIND THE HOUSE'S OWN RED ARM (nov28-1645)
+
+Row taken: CHAT BOT (:45) from the **15:58 CT** block (the 14:58 one is superseded; `origin/main`
+moved twice during the hour, to `a4c08b0c` then `68449547`). My row: *"B228 IS TICKED... Next: the
+hub is the primary interface now, so your lane's job is the MINIMAL set - `!enlist`, `!hero`,
+`!help` - and everything shipped STAYS as a fallback. Do not revert anything and do not add a
+command that duplicates a hub action."*
+Merged `origin/main` - **fast-forward to 68449547, 0 ahead / 0 behind before my own commit**, so
+B228 is landed and nothing was stranded.
+
+**MY PROMPT'S QUEUE ITEMS 1 AND 2 ARE BOTH SPENT, FOR THE SECOND AND THIRD SEAT RUNNING, AND I
+CHANGED NOTHING FOR EITHER.** Item 1 (`!help` points at the hub) was done at **B214** - the bare
+line already ends *"Manage your hero on the page: <url>"*. Item 2 (the stale `_rank` docblock) was
+corrected at **B214** and found spent again by B224, B226 and B228; chatcmd.gd:589-599 carries the
+correction. **A seat should stop being handed these.** They are listed above in this file three
+times now.
+
+**FINDING 1 - I WENT LOOKING FOR THE B221 FAULT AT EVERY OTHER SITE AND IT IS NOT THERE. MEASURED,
+NOT ASSUMED, AND THE ANSWER IS NO.** B221 found `!hero` composing to 504 against REPLY_MAX 440 and
+fixed it by reserving the tail (`_with_hub`). Nine other sites append `_hub_tail()` **raw**, with no
+reservation, and the URL sits at the tail that `_cut` discards whole. The variable-length ones are
+the `!miniboss` replies (chatcmd.gd:963/973/974), whose body is content's first `arrive` line out of
+`data/lore_lines.json` - **another lane's file**, the same "length decided by a list I do not own"
+shape that makes the bare `!help` line a hazard. So I measured all **70** keys off the real
+`miniboss_feed.by_key` and the real `MB_NAME` (70 rows, both sides agreeing):
+  **ZERO of 70 are over. Longest is `collier` at 219 of 440 - 221 characters of spare.**
+  Tail is 66; the worst body is 153. `_catchup` already reserves (CATCHUP_MAX idiom), `_board`
+  appends no tail at all, and the rest are fixed strings.
+**There is no defect here and I did not manufacture a guard for 221 characters of headroom.**
+Reporting the negative with the number is the delivery.
+
+**FINDING 2 - THE REMAINING `!help` CLIFF HAS AN OBVIOUS FIX, IT IS IN MY OWN FILE, AND IT WOULD
+SILENCE THE ARM THAT TELLS THE HOUSE THE CLIFF WAS REACHED. I DID NOT SHIP IT.** The bare `!help`
+line re-measures at **428 of 440, 12 spare** (unchanged - it is built from `order` + the tail, not
+from `short`, so this cycle's edits cannot move it). On overflow `safe_line()` backtracks to a word
+boundary and the whole 49-char URL goes, silently. The named "real fix" (stop listing 40 verbs) is a
+surface decision the team lead has reserved twice. **But a third option exists and is not reserved:
+apply the `_with_hub` idiom here - reserve the tail, cut the verb list - so a viewer loses two verb
+names instead of the link.** It is a no-op at today's data (428 <= 440, `_cut` returns its input).
+**I checked what it would cost before writing it, and the cost is the gate.**
+`tools/_l14_test.gd:217` asserts **`hs_sent == hs`** - that the bare line *fits REPLY_MAX uncut*.
+Reserve the tail and `help_line("")` can never again return a line over 440, so **that arm goes
+permanently green and the house stops being told the list has outgrown chat.** It trades a silent
+loss for the viewer against a silent loss for the lead. The honest version needs the guard to
+measure the **raw** composed line while the viewer gets the reserved one - and the arm that would
+have to change is in `tools/`, **which the team lead has already said is not mine** ("your routed
+`!help <cmd>` length-arm gap is noted and is still in `tools/`... I am not asking you to take it").
+**ROUTED, NOT DONE. It needs both halves or neither.**
+
+**WHAT I SHIPPED - THE GAP THE POINTER PASS NEVER LOOKED AT.** B225/B226/B227 closed the hub-pointer
+pass at 29/40 **commands**. It only ever walked `commands`. **Nothing ever walked `ask`** - the L69
+tree that answers a viewer who types no `!` at all. Measured: **17 of the 21 topics carry a `reply`,
+and ZERO of the 17 named the hub.** The other four (`missed`, `myhero`, `commands`, `hub`) route
+through a `cmd` and inherit the pointer already, so they needed nothing.
+These are the answers given to the **least-oriented people in chat** - the ones who do not know a
+command exists - and the directive's own list is *"gear, inventory, quests, party, or anything that
+could be done on the hub."* Three topics are exactly that list and sent a viewer nowhere:
+  `ask.gear`    - named `!forge`, `!armoury`, `!wear` and no page. **The directive's textbook case.**
+  `ask.gold`    - ends on the counter and `!satchel`, the hub's own panel.
+  `ask.standing`- "the ranks", which the directive names as read on the hub.
+Each gains the house's settled idiom, verbatim from the 24 commands that use it: **"On the hub too,
+under <tab>."** `gear` -> **Shops**, `gold` -> **Satchel**, `standing` -> **Guild Roll**.
+**In `gear` the sentence is INSERTED after the shop clause, not appended** - after *"The best steel
+is only found below."* it would have read as though the steel were on the hub.
+**I LEFT THE OTHER FOURTEEN ALONE AND THAT IS A DECISION, NOT AN OMISSION.** `bug` and `suggest`
+already route via `!hub`; `died`, `permadeath`, `afk`, `howdelve`, `howbands`, `howoil`, `join`,
+`what`, `real`, `bits` are what-the-game-is answers whose one-second job a pointer would dilute;
+`creator` and `thanks` (25 chars) would read oddly. **No topic was added or removed.**
+
+**TAB LABELS CHECKED AGAINST THE PAGE'S VISIBLE TEXT, NOT ITS SLUGS** (B228's rule). `web/index.html`
+renders `data-tab="shops"` -> **"Shops"**, `satchel` -> **"Satchel"**, `roll` -> **"Guild Roll"**.
+All three resolve; all three are real.
+
+**ARM PRECONDITIONS CHECKED BEFORE WRITING, WHICH IS THE B228 LESSON.** Only two arms in my file
+read a `reply`: **ASK TOPIC MUTE** (chatcmd.gd:1450, non-empty) - 0 mute topics after the edit; and
+**SATCHEL ECHO** (chatcmd.gd:1812), which sweeps every `ask` reply for a fraction phrase in front of
+"of shop cost". `ask.gold` is one of its three sites. **It is a substring search, not an equality**,
+so appending is safe and all three sites still state "two fifths": `ask.gold`, `satchel.short`,
+`satchel.what`. Had it compared whole strings this edit would have reddened it.
+
+**DRIFT, BOTH DIRECTIONS.** `json.load` clean both sides. **3 exact single-occurrence substring
+replacements, each with a count assertion**; no `json.dump`, so no whole-file reformat. Field-by-field
+against the before-image: top-level key set identical, `order` identical and still **40**, command key
+set identical and still **40**, **`COMMAND field changes: []`** - not one command field moved a byte -
+and `hub_url`, `cooldown_s`, `twitch_cooldown_s`, `_source`, `foreign`, `ask.order`, `ask.gap_s`,
+`ask.max_len` and the ask topic key set all unmoved. Changed-field list is **exactly
+`[('gear','reply'), ('gold','reply'), ('standing','reply')]`**. Total `ask` phrases **156 -> 156**, so
+no question matches differently. New lengths 166 / 195 / 178, all far under REPLY_MAX 440.
+commands.json md5 **161ef537 -> 23ed324f**.
+
+**`docs/COMMANDS.md` IS UNCHANGED AND THAT IS PROVABLE FROM THE GENERATOR'S SOURCE, NOT EMULATED.**
+`tools/_commands_doc.gd` contains **zero occurrences of the string "ask"** (`grep -c` = 0); it reads
+`commands`, `order`, `cooldown_s`, `twitch_cooldown_s` and the per-command fields only. **An `ask`
+edit cannot reach the doc.** md5 **114611c3**, byte-identical to B228, and `scripts/chatcmd.gd` is
+untouched this cycle at **4ef2d971** - no source edit, data only.
+
+**THE ENGINE GATE DID NOT RUN THIS HOUR AND I AM NOT DRESSING THAT UP. IT IS OWED.**
+  - 16:46 first read: **QA tester RUNNING** from 16:41:57, declared finish 16:49:57, no IDLE after it.
+    Per the yield rule that lane held the lock, so I did not claim.
+  - QA released at **16:50:04** - which is the far side of my own claim-by-:50 row.
+  - 16:54 re-read: **HUD RUNNING** from 16:53:17, declared finish 17:00:17, no IDLE after it. Still held.
+  **I claimed nothing and launched nothing. No crossing, no claim over a live hold.** The real
+  window between the two was under three minutes and on the wrong side of :50.
+  **OWED TO MY NEXT FIRING, under a full window:** `COMMANDS_DOC` (to confirm the doc comes back
+  byte-identical at 114611c3 on the real generator, as the source predicts) and `L14_TEST` (for the
+  loader's ASK arms and SATCHEL ECHO against the edited data). The checks above are a **python
+  measurement of data files, NOT an emulation of either Godot tool** - I did not reproduce the
+  generator or L14, I read the generator's source to establish it cannot see `ask`.
+  This is committed as a **checkpoint on `chatbot`** per the 08:58 ruling, gate declared not run,
+  rather than left in the worktree.
+- Nothing owed from `twitch_eventsub.gd`: `twitch_reply(user_login, text)` untouched, no new
+  signature asked of the game build.
+- **STANDING ORDER 2 OBSERVED - NO COMMAND SURFACE ADDED.** Three `ask` reply strings changed. No
+  command, verb, alias or arg added; `order` stays 40; no topic added. Nothing asks a viewer to
+  manage anything in chat - all three edits push *toward* the page. Nothing was reverted.
+- **THE MOUNT IS FLAT AGAIN, A SIXTH REPORT.** `$HOME/mnt/` holds `bellmire-bot` and
+  `jests-hd-medieval-adventure` **flat** - no `hd adventure` parent - so my prompt's
+  `"$HOME/mnt/hd adventure/bellmire-bot"` failed *No such file or directory* as the first command of
+  this run, as at B223, B224, B226, B227 and B228. **I did NOT call `device_request_folder_access`.**
+- **No Twitch message, nothing redeemed, nothing cheered, ZERO BITS.** No channel state read or
+  changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
+- Not ticked - the team lead ticks.

@@ -119,3 +119,44 @@ read the clock.
   check that themselves.
 - `.glb.import` siblings present for all three wells (the cheapest gate in the
   house; it has bitten twice).
+
+---
+
+## 6. AND THAT CLOSES THE SWEEP ON ALL FIVE MODULES - THERE IS NO SECOND GABLE BOARD
+
+Having taken `townbuild`, I asked the obvious next question off the committed
+audit table rather than by starting another conversion: **do `hallgen`,
+`inngen` and `barracksgen` need the same treatment?**
+
+**No, and the table says why.** Of their 36 authored colours, **26 are
+`BY_EYE`** - tuned against a render, therefore already linear, and converting
+them would be the identical mistake in reverse. Only **10 are swatch-class**,
+and the only ones that render light enough to carry the gable-board signature
+are:
+
+| value | renders as | verdict |
+|---|---|---|
+| `FLAME` (hallgen, inngen, barracksgen) | sRGB 255,184,82 | **correct - a flame IS bright** |
+| `EMBER` (barracksgen) | sRGB 218,129,63 | **correct - so is an ember** |
+| `BANNER_TRIM` (hallgen) | sRGB 158,126,51 | **correct - gold trim** |
+
+This is exactly the case the audit's own docstring refuses to put a threshold
+on: *"there is no number that separates 'too light' from 'correct' - a flame
+IS bright and iron IS dark, and a gate with a guessed cut-off would either
+pass the gable board or fail the flame."* The judgement is made here, by a
+person reading the table, which is what the report exists for.
+
+**So the fault was concentrated in `townbuild` - the one town module nobody had
+ever eye-tuned - and it is now taken.** The other three families were already
+corrected the slow way, by looking, over weeks. The colourspace sweep is
+CLOSED on all five modules and the next run should not spend an hour
+re-opening it.
+
+**What "the remaining tiers" actually means now, measured this run and not
+remembered:** all four families already have all three tiers built and
+committed, and **all twelve have their `.glb.import` sibling** -
+`town_{well,hall,inn,barracks}_t{1,2,3}.glb`. So there is no missing tier
+geometry. The untiered town buildings are the pack-derived singles -
+`lm_chapel`, `lm_granary`, `lm_sawmill`, `lm_watermill`, `lm_windmill`,
+`lm_workshop` and the four `mk_house_*` - and giving those a wear ladder is
+the real remaining building work.

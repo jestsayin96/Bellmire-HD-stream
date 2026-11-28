@@ -544,6 +544,36 @@ def gable_frame(objs, ex, ez, rz, fy, mat, full):
                (side * ex_f * 0.46, fy, tie_z + 0.15 + post_h * 0.31))
 
 
+def assert_outward(ob, what):
+    """Every face of a CONVEX procedural piece must wind away from its centre.
+
+    THIS IS THE GATE THE GABLE NEEDED AND DID NOT HAVE. A winding fault is
+    invisible to every gate this lane owns, because Blender shades back faces
+    and Godot culls them - so the render that proves the piece is fine is taken
+    with the very setting that hides the defect. A picture cannot answer this
+    one; the geometry has to be asked directly.
+
+    WHAT IT CANNOT SEE, SAID PLAINLY: the centroid test is only sound for a
+    CONVEX piece. Run against a concave shell - the pack's own tiled roof, say
+    - it reports hundreds of "inward" faces that are perfectly correct, so it
+    must never be pointed at imported pack geometry. It is for the boxes and
+    prisms this file builds, which are convex by construction.
+    AND IT GOES RED ON EMPTY: a mesh with no polygons would pass a bare
+    "no inward faces" test perfectly, so zero faces is a failure."""
+    me = ob.data
+    if not me.polygons:
+        raise SystemExit("assert_outward(%s): mesh has NO FACES - a gate over "
+                         "zero faces reads green and means nothing" % what)
+    cen = sum((v.co for v in me.vertices), Vector()) / len(me.vertices)
+    bad = [p.index for p in me.polygons if p.normal.dot(p.center - cen) < 0.0]
+    if bad:
+        raise SystemExit(
+            "assert_outward(%s): %d of %d faces wind INWARD (%s) - Godot culls "
+            "back faces and this ships as a flat untextured panel"
+            % (what, len(bad), len(me.polygons), bad[:8]))
+    return len(me.polygons)
+
+
 def gable(objs, roof, thick=0.26, frame="full"):
     """FILL THE GABLE ENDS. The second thing the picture caught and no gate did.
 
@@ -567,8 +597,28 @@ def gable(objs, roof, thick=0.26, frame="full"):
         y1 = side * (ln / 2.0) + thick / 2.0
         v = [Vector((-ex, y0, ez)), Vector((ex, y0, ez)), Vector((0.0, y0, rz)),
              Vector((-ex, y1, ez)), Vector((ex, y1, ez)), Vector((0.0, y1, rz))]
+        # *** THE PRISM WAS WOUND INSIDE OUT ON EVERY TIER I HAVE SHIPPED, AND
+        # *** MY HARNESS STRUCTURALLY COULD NOT SEE IT. *** Measured 28 Nov off
+        # the committed `town_hall_t2.glb` itself: all 8 gable triangles wound
+        # INWARD, stored NORMALs agreeing with the winding, while every other
+        # procedural group in the same file (gable_timber, lamp_box, 12/12) and
+        # the pack's own walls wound outward. Blender renders double-sided, so
+        # blank, border, subject-moved, hero-seen and the texture probes were
+        # all GREEN over it; Godot culls back faces, so in game the near face
+        # vanished and the gable read as a FLAT UNTEXTURED PALE TRIANGLE on the
+        # road-facing end of tiers 1 AND 2. The 14:58 row called it t2-specific
+        # and blamed the material; the material is innocent - `gable` carries
+        # the very same glTF material index (mat[1] MI_Plaster) as
+        # `Wall_UnevenBrick_Straight_inst`, which renders correctly beside it.
+        # The proof that isolates it is the house's own tier 3, which uses the
+        # PACK's gable infill and renders fully textured in `hall_level9.png`.
+        # Faces are reversed here rather than re-derived by hand because this
+        # very function already shipped one inverted-sign fault (see
+        # gable_frame), and then the result is MEASURED, not trusted.
         f = [(0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5)]
+        f = [tuple(reversed(t)) for t in f]
         ob = L.make("gable", v, f, m)
+        assert_outward(ob, "gable")
         uv_world_project(ob)
         objs.append(ob)
         gable_frame(objs, ex, ez, rz, side * (ln / 2.0 + thick / 2.0 + 0.025),
@@ -998,6 +1048,27 @@ def build(key, px):
     return objs, meta
 
 
+def cull_backfaces():
+    """Make the GATE SEE WHAT GODOT SEES. Called AFTER the GLB is exported.
+
+    Every render this ladder has ever taken was double-sided, because that is
+    Blender's default - so a mesh wound inside out photographed perfectly and
+    shipped, and the defect only appeared on stream. Godot's StandardMaterial3D
+    culls back faces by default; from here the contact sheet does too, and an
+    inverted piece shows up as a hole in the picture a human looks at.
+
+    IT IS DELIBERATELY AFTER THE EXPORT. `use_backface_culling` is written into
+    glTF as `doubleSided: false`, so setting it before the export would change
+    the shipped asset as well as the gate - two changes in one pass, and the
+    rule here is one at a time. The GLB is byte-for-byte unaffected by this."""
+    n = 0
+    for m in bpy.data.materials:
+        if not m.use_backface_culling:
+            m.use_backface_culling = True
+            n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=W5)
@@ -1039,6 +1110,8 @@ def main():
             if meta["glb_bytes"] < 2000:
                 rep["errors"].append("%s GLB SUSPICIOUSLY SMALL: %d bytes"
                                      % (key, meta["glb_bytes"]))
+
+        meta["gate_culled_materials"] = cull_backfaces()
 
         mn, mx, _ = G.world_bounds(objs)
         hero, _all = T.add_hero(dx=mx.x + 0.9)

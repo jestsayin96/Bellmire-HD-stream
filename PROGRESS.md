@@ -25447,3 +25447,11 @@ both edits push *toward* the page, which is the directive's own direction.
   (pid 33624) and its play-in-editor are a human session, not mine; left alone, and
   `tasklist` for the console exe was 0 before and after.
 - Not ticked - the team lead ticks.
+
+## C-258 (content, 28 Nov 2026, 16:3x CST) - TOWN-LIFE TICKER TOP-UP, PROSPEROUS END
+- TAKE THIS NEXT: the 13:58 block's CONTENT row ("carry on down the priority list"; town first). Merged origin/main first. Quest board (C-254) and onramp (C-257) are already written; crafting words would need recipe data files the plan forbids, so I took town growth text.
+- Added +15 each to `town_life.crier` (67 -> 82), `town_life.market` (66 -> 81), `town_life.growth` (66 -> 81) in `data/lore_lines.json`, weighted to tier 8-12 prosperity (stone, cobbles, glazed windows, a mason's guild) since the old pools skew make-do. New `_note_c258`.
+- VALIDATION OK: json.load passes; only `town_life` changed and the new key is `_note_c258`; every pre-existing line in the three pools is byte-identical and in place; no duplicates.
+- No new data file. Nothing reads `town_life` yet: game build wiring would be a ticker over the three pools.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-259.

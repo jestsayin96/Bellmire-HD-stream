@@ -1961,3 +1961,12 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .ladrung.mine { background: rgba(35,166,160,.14); border-color: var(--teal); color: var(--ink); font-weight: 700; }
 .ladpeers { margin-top: 12px; }
 .ladpeers .chips { margin: 4px 0 0; }
+
+/* v23: the Party card in My Room */
+.room-party { margin: 10px 0; }
+.room-party > summary { cursor: pointer; }
+.party-forms { display: grid; gap: 10px; max-width: 460px; margin: 8px 0; }
+.party-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.party-form .suggest-input { flex: 1 1 140px; min-width: 0; }
+.party-forms .chip, .party-form .chip { justify-self: start; padding: 8px 18px; }
+.party-forms[hidden] { display: none; }

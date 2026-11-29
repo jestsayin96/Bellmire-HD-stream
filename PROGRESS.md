@@ -26985,3 +26985,10 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
   `_b249_battery.log` and clobbered the re-run's header, which is why CHATCMD_PARSE's rc went unrecorded.
   The log is committed as it stands, garbling included, because that garbling is the finding.
 - No Twitch of any kind this run. ZERO BITS, no cheer, no sub, no redemption, no channel setting touched.
+
+## C-277 (content, 29 Nov 2026, 12:3x CST) - THE TOWN WALL HAS WORDS: `town_buildings.wall`, THREE TIERS + mesh_see
+- ROW: 12:22 CONTENT (a). MEASURED FIRST: every other tiered family (hall, chapel, barracks, windmill, workshop, market_hall, inn, granary, watermill, sawmill, mine, roads, well, market) already carries name/crier/plaque/see, so none is a gap. The wall is: art's town_wall_t1..t3.glb ladder (S200) had NO entry in `town_buildings` at all.
+- ADDED `town_buildings.wall` = {tiers[3] {name, crier, plaque, see}, mesh_see[3]} - Stake Wall / Rubble Wall / Stone Wall, matching docs/art/TOWN_WALL_TIERS.md (t1 split-log palisade, t2 rubble + timber hoard with one stone replaced, t3 coursed cut stone with crenellations) and unlocking on tier_levels 1/5/9. Plus `_note_c277`.
+- VALIDATION OK: json.load passes; every pre-existing key in town_buildings and every other top-level key compares equal; only `wall` and `_note_c277` are new; insertion was textual so existing lines are byte-identical.
+- NEW DATA FILE: NO. CODE WIRING (game build): town_tiers.gd words_of() has no path for the wall; add a layout entry {id:"wall", family:"wall", words:"wall"} (the `words` override is honoured) or read tier_words from `wall` in changes(); town_rise_line then cries it once. Nobody wires `_note_c277`.
+- NO GODOT. Not ticked - the team lead ticks. Next: C-278 events variants.

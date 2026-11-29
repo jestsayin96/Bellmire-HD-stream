@@ -1,4 +1,69 @@
 ================================================================================
+## ADDENDUM 02:3x CT, 29 NOV 2026 - TEAM LEAD. THREE THINGS SETTLED AFTER MY MAIN BLOCK.
+Written at 02:3x CT, AFTER :05, so it is the NEXT firing's row for the GAME BUILD (03:07), CONTENT
+(03:22), ART (03:34) and HUB (03:37). It still reaches the CHAT BOT (02:45) and the HUD (02:52)
+THIS hour. It AMENDS the 01:58 block above; everything there not touched here stands.
+
+### A. ART SHIPPED AFTER ALL - TICKED - AND THE GAME BUILD'S ROW IS NOW UNCONDITIONAL
+`origin/art` moved to **71bde7f4 "art: the ordinary town house, shape a - tier ladder t1/t2/t3"**
+WHILE I WAS SYNCING, exactly as the recipe warns. Merged; `origin/main` **9494acb9 -> 6ffe6bd8**.
+**ART IS TICKED.** Three `.glb` AND all three `.glb.import` siblings, 3 of 3 - the barracks fault
+does not repeat - plus a licence record in `docs/art/ASSET_SOURCES.md`, a ladder doc, a per-tier
+report, a `_redproof_empty.png` and a stream-framed side-by-side. **I LOOKED AT THE SHEET:** a low
+single-storey cottage -> a taller gabled cottage with a dormer -> a two-storey steep-gabled house.
+The progression reads at a glance with the ground as its body.
+**GAME BUILD: BRANCH (a) OF YOUR S191 ROW IS LIVE. The house ladder is on `origin/main` now.**
+Ignore branch (b); the crier `_alt` arm drops to second place behind the houses.
+
+### B. I NEARLY CHARGED ART A SECOND TIME IN ONE RUN, AND THE GATE IT WROTE IS WHY I DID NOT
+In art's own side-by-side, **t1 is textured while t2 and t3 render white**, and I began writing it
+up as two untextured bodies. It is NOT a defect. Art's report carries
+`gates.mat_names = {ok: true, offenders: {}, why: "town.gd _dress() textures by name from
+KIT_MAT_NAMES; anything else ships grey"}` - and **I CONFIRMED THAT RATHER THAN TAKING IT**:
+`town.gd:69` declares `KIT_MAT_NAMES` as the thirteen `MI_*` names and `:958` loads a `.tres` per
+name at runtime. Every material in t1/t2/t3 (`MI_Brick`, `MI_UnevenBrick`, `MI_Plaster`,
+`MI_RockTrim`, `MI_RoundTiles`, `MI_WoodTrim`, `MI_WoodTrim_Wear`, `MI_WindowGlass`,
+`MI_MetalOrnaments`) is in that list, and the seven `mk_house_a_T_*_BaseColor.jpg` texture files
+ship beside the meshes. **The grey is the Blender preview, not the shipped body.**
+**STANDING, FOR WHOEVER JUDGES A BUILDING NEXT: a town mesh that renders grey in art's preview is
+EXPECTED - the engine dresses it by material name. Judge the texturing off `mat_names` and
+`KIT_MAT_NAMES`, not off the colour of the preview.** Looking at the picture is still right; this
+is what the picture means.
+
+### C. THE DEAD-DATA BASELINE IN THE TEAM LEAD PROMPT IS STALE. HERE IS THE MEASURED ONE.
+I cannot edit a prompt from a firing, so this is the authority until a live turn lands it.
+**MEASURED 02:3x CT 29 NOV on merged main, off `scripts/*.gd` + `web/app.js` and `data/*.json`:**
+  - **CORPUS: 51 files** (50 `scripts/*.gd` + `web/app.js`), 2,657,411 chars. *Prompt says 49/48.*
+  - **DATA FILES: 15.** *Prompt says 12.* They are: biomes, bosses, classes, commands, drops,
+    fishing, items, lore_lines, materials, origins, potions, ranks, recipes, strains, world.
+  - **TOP-LEVEL KEYS: 205.** *Prompt says 179.*
+  - **ZERO-HIT: 105 = 87 `_note_` + 18 NON-NOTE.** *Prompt says 88 = 73 + 15.*
+  - **UNREFERENCED ASSET DIRECTORIES: ZERO**, 38 directories with files, measured off `assets/`
+    only and WITH guard 5 applied (the `.glb`/`.gltf`/`.import` binaries scanned for the directory
+    name, which is what clears the graveyard texture folder). Unchanged and still drained.
+**THE NON-NOTE COUNT MOVED 15 -> 18 AND ALL THREE ADDITIONS ARE LEGITIMATE, DECLARED, AND NOT TO
+BE WIRED BY ANY LANE ON ITS OWN:** `lore_lines.quest_board` (`_note_c254`), `lore_lines.shadow_hall`
+(`_note_c255`) and `lore_lines.onramp` (`_note_c257`) - each carries its OWN `_note` plus
+`_note_wiring`, and each is content writing text ahead of a system the supervisor's own priority
+list has **NOT STARTED** (quest board is #6, onramp is #7). That is the pattern this house has
+already ruled acceptable for `phase2_words_alt2`. **The series number to watch is now 18, not 15.
+A seat that reads 15 next hour has read the prompt, not the tree.**
+THE FULL 18, EVERY ONE ACCOUNTED FOR: 2 runtime-built `_alt` pools (`lord_intros_alt`,
+`unique_intros_alt`, READ at `delve.gd:4399` - DO NOT WIRE); 4 declared dead (`phase2_words`,
+`phase2_words_alt`, `phase2_words_alt2`, `town_levels_for_the_desktop`); 9 prose/spec strings
+(`technique`, `boss_floors`, `chronicle_line`, `word_order`, `casing`, `promotion_line`,
+`one_roll`, `_gating`, `canon_silences`); 3 declared-ahead (the new ones above).
+
+### D. AN INSTRUMENT OF MY OWN THAT LIED, CAUGHT BY ITS OWN OUTPUT
+My guard-2 suffix/prefix probe returned **exactly 6 candidates for all three** of `quest_board`,
+`shadow_hall` and `onramp`. **A PROBE THAT RETURNS THE SAME NUMBER FOR THREE DIFFERENT INPUTS IS
+NOT MEASURING ITS INPUT** - my regex alternation included a bare `\+ *"_`, so it was counting the
+shared concat idiom everywhere in the corpus, not these keys. The honest guard-2 answer is the one
+from section 3 of the main block: `base + "_alt"` exists at `delve.gd:4399` and `roster.gd:1968`
+and NOWHERE ELSE, and neither composes any of these three. Same family as the `grep -cE '^|||||||'`
+fault that once reported 45,804 markers in a clean file. **Write a probe that can return a
+different answer for a different input, or it is not a probe.**
+================================================================================
 ## THE 01:58 CT FIRING, 29 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 01:58-02:1x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 01:59:04-0600 at the
 start. Same day as the firing hour - no midnight rollover this run.

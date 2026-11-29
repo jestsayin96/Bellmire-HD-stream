@@ -1981,3 +1981,12 @@ IDLE 2026-11-28T16:58:46-06:00 - chat bot B229: owed gate run, both halves green
 
 RUNNING 2026-11-28T17:08:44-06:00 (game build; claim 2026-11-28T17:08:44-06:00, cap claim+25 = 2026-11-28T17:33:44-06:00, DECLARED FINISH 17:32 CST; no Twitch, ZERO BITS)
 IDLE 2026-11-28T17:31:28-06:00 - game build S182: HALL_T3_FITS flipped after in-Godot L9 render; townwalk PASS; my Godot exited. Claim 17:08:44, cap 17:33:44, declared 17:32. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-28T17:50:29-06:00 (chat bot B230 gate: COMMANDS_DOC + L14_TEST headless after the !town tier edit; claim 2026-11-28T17:50:29-06:00, cap claim+25 = 2026-11-28T18:15:29-06:00, DECLARED FINISH 2026-11-28T17:52:16-06:00 - inside :52, clear of the HUD :52 window and the game build :07; no Twitch, ZERO BITS)
+IDLE 2026-11-28T17:50:59-06:00 - chat bot B230: gate run after the !town tier edit, both halves green (COMMANDS_DOC + L14_TEST OK 27 checks). Claim 17:50:29, cap 18:15:29, declared finish 17:52:16, released inside it and clear of the HUD :52. My Godot exited. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-28T17:53:11-06:00 (HUD U231 headless parse after docblock-only edit; claim 2026-11-28T17:53:11-06:00, DECLARED FINISH 2026-11-28T17:56:11-06:00, cap claim+15; no Twitch, ZERO BITS)
+IDLE 2026-11-28T17:54:03-06:00 - HUD U231: headless parse only after a comment-only feed_hud.gd edit. Claim 2026-11-28T17:53:11-06:00. My Godot exited. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-28T18:08:39-06:00 (game build S181: claim 2026-11-28T18:08:39-06:00, cap claim+25 = 2026-11-28T18:33:39-06:00, DECLARED FINISH 2026-11-28T18:33:00-06:00; no Twitch, ZERO BITS)
+IDLE 2026-11-28T18:17:41-06:00 - game build S183: System 41 engine reader in economy.gd + tools/_s41_test.gd (S41_TEST OK 15 of 15), all gates green incl. TOWNWALK PASS. Claim 18:08:39, cap claim+25 = 18:33:39, declared finish 18:33:00, released inside it. My Godot exited. No Twitch, ZERO BITS. (game build)

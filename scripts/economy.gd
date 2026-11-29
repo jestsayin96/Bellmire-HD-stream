@@ -1028,3 +1028,83 @@ static func repair(r: Roster, user_id: String) -> Dictionary:
     r.changed.emit(user_id)
     return {"ok": true, "cost": total, "fixed": fixed,
         "line": "The smith mends %s's %s for %d gold. Good as new." % [h["name"], " and ".join(fixed), total]}
+
+## ---------------------------------------------- S183: SYSTEM 41 - materials, drops and recipes
+## The three files are CONTENT'S (data/materials.json, drops.json, recipes.json); this is the
+## engine's reader and its RULES, nothing more: no second copy of a number. Static and pure, so
+## the delve, the smithy and the hub's order desk all ask the SAME function and can never
+## disagree. An action is a request: craft_refusal() is what the engine says before anything is
+## spent, and "" is the only yes. Gold and smithy_level are content's opening bid - tune THERE.
+## Not wired into play yet (S183 is the reader + its gate, tools/_s41_test.gd); the delve roll and
+## the hero's stash are the next slice.
+static var _s41: Dictionary = {}
+
+static func s41() -> Dictionary:
+    if _s41.is_empty():
+        for k: String in ["materials", "drops", "recipes"]:
+            var d: Variant = null
+            var f := FileAccess.open("res://data/%s.json" % k, FileAccess.READ)
+            if f:
+                d = JSON.parse_string(f.get_as_text())
+            _s41[k] = d if d is Dictionary else {}
+    return _s41
+
+static func materials() -> Dictionary:
+    return (s41()["materials"] as Dictionary).get("materials", {})
+
+static func recipes() -> Dictionary:
+    return (s41()["recipes"] as Dictionary).get("recipes", {})
+
+## one entry list ([{material, chance, qty:[lo,hi]}]) rolled once -> {material: qty}
+static func roll_drops(entries: Array, rng: RandomNumberGenerator) -> Dictionary:
+    var out := {}
+    for e: Variant in entries:
+        if not (e is Dictionary) or not materials().has(String(e.get("material", ""))):
+            continue
+        if rng.randf() >= float(e.get("chance", 0.0)):
+            continue
+        var q: Array = e.get("qty", [1, 1])
+        var n := rng.randi_range(int(q[0]), int(q[q.size() - 1]))
+        if n > 0:
+            var m := String(e["material"])
+            out[m] = int(out.get(m, 0)) + n
+    return out
+
+static func miniboss_drops(mb_key: String, rng: RandomNumberGenerator) -> Dictionary:
+    return roll_drops((s41()["drops"] as Dictionary).get("miniboss", {}).get(mb_key, []), rng)
+
+static func fishing_drops(item_id: String, rng: RandomNumberGenerator) -> Dictionary:
+    return roll_drops((s41()["drops"] as Dictionary).get("fishing", {}).get(item_id, []), rng)
+
+## a delve's haul ({good: amount}) -> materials: each floor_haul row rolls once if its good came home
+static func haul_drops(haul: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+    var out := {}
+    var fh: Dictionary = (s41()["drops"] as Dictionary).get("floor_haul", {})
+    for m: String in fh:
+        var row: Dictionary = fh[m]
+        if float(haul.get(String(row.get("good", "")), 0.0)) < 1.0:
+            continue
+        var got := roll_drops([{"material": m, "chance": row.get("chance", 0.0), "qty": row.get("qty", [1, 1])}], rng)
+        for k: String in got:
+            out[k] = int(out.get(k, 0)) + int(got[k])
+    return out
+
+## THE ENGINE'S RULE. "" = may craft; anything else is the worded refusal, and nothing is spent.
+static func craft_refusal(recipe_key: String, mats: Dictionary, gold: int, smithy_level: int) -> String:
+    var r: Dictionary = recipes().get(recipe_key, {})
+    if r.is_empty():
+        return "The smith has no pattern for that."
+    var need_lv := int(r.get("smithy_level", 1))
+    if smithy_level < need_lv:
+        return "That wants a level %d smithy; Bellmire's is level %d." % [need_lv, smithy_level]
+    var short: Array = []
+    var need: Dictionary = r.get("materials", {})
+    for m: String in need:
+        var have := int(mats.get(m, 0))
+        if have < int(need[m]):
+            short.append("%d more %s" % [int(need[m]) - have, String(materials().get(m, {}).get("name", m))])
+    if not short.is_empty():
+        return "Not enough to work with: %s." % ", ".join(short)
+    if gold < int(r.get("gold", 0)):
+        return "The smith wants %d gold for the work; you have %d." % [int(r.get("gold", 0)), gold]
+    return ""

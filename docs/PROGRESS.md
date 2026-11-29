@@ -5152,3 +5152,31 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   so it may have compiled the old const; the tier mesh is a visual child (no collider), so in_solid cannot see it either way.
 - Not committed: project.godot (Godot re-wrote the [rendering] block and dropped the D24 comment on import - not mine).
   No Twitch test, ZERO BITS.
+
+## D-cycle - S183 SYSTEM 41 ENGINE READER (materials / drops / recipes) + ITS GATE, 2026-11-28 18:08-18:3x CST (game build)
+- ROW (17:58 TAKE THIS NEXT): "SNAPSHOT FREQUENCY 60 s -> 10-15 s ... THEN System 41 wiring ... Still open: party_frames MAX_ROWS".
+  BOTH ONE-LINERS WERE ALREADY SHIPPED AT S168 (efb39a0b, `git log -S`): snapshot_pub.gd:21 `const EVERY := 15.0` and
+  party_frames.gd:14 `const MAX_ROWS := Roster.PARTY_CAP`. Nothing owed on either; the row is stale on both. Took System 41.
+- economy.gd (backup economy.gd.bak_s183): STATIC, pure reader of content's three files - `s41()` (cached load),
+  `materials()`, `recipes()`, `roll_drops(entries, rng)`, `miniboss_drops(mb_key, rng)`, `fishing_drops(item, rng)`,
+  `haul_drops(haul, rng)`, and THE ENGINE'S RULE `craft_refusal(recipe, mats, gold, smithy_level)` -> "" or a worded refusal,
+  nothing spent. One function so the delve, the smithy and the hub's order desk can never disagree. NOT WIRED INTO PLAY YET:
+  no live behaviour changes this cycle. NEXT SLICE: roll miniboss_drops on a kill in delve.gd, haul_drops at homecoming, a
+  per-hero materials stash in roster.gd, then snapshot_pub publishing stash + recipes for the hub's Crafting Table.
+- NEW tools/_s41_test.gd: `S41_TEST OK 15 of 15`. Counts are asserted (11 materials, 30 recipes, 20 miniboss rows - an
+  empty dict FAILS, not passes). RED ARM: an empty stash must refuse. ITS FIRST RUN WAS RED 14/15 AND THE FAULT WAS MINE:
+  I read items.json `equipment` as flat; it is nested by category (equipment.weapons.<key>). Fixed the TEST, not the data;
+  all 30 outputs resolve.
+- FOR CONTENT (data, not mine): drops.json floor_haul `timber` keys on good "wood", but delve.gd's haul is
+  {ore, stone, gear, potion} - a delve NEVER brings wood home, so timber can never drop from a haul, and timber feeds most
+  tier-1 recipes. Either the timber row keys on a good the delve hauls, or timber comes from the town's lumberjacks
+  (Economy stock "wood") - content's call; I wired neither.
+- MY OWN SLIP: the bare parse gate (`--headless --quit-after 300`) ran WITHOUT JESTS_NO_TWITCH=1, so town.gd:398's branch was
+  live for ~300 frames. Checked rather than assumed: the bot only speaks in reply to a command; public.snapshot last write
+  15:11:49 CT (before my claim, so no publish from me - FIRST is 20 s); public.hub_actions 0 rows. State as found.
+  The --script gates never start Twitch (town.gd:392).
+- Not committed: project.godot and 16 town_hall_*.jpg.import (Godot re-import noise, not mine).
+- GATES (verdict lines, build/_s183_logs/): parse --quit-after 300 rc 0, 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
+  OFFFLOOR_VERDICT OK 0 of 2191; S41_TEST OK 15 of 15; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR;
+  TOWNWALK in_solid=0/18031 (0.000%) raid_in_solid=0/5791 (0.000%) PASS, 0 SCRIPT ERROR (~3 min wall this time).
+  No Twitch test, ZERO BITS. Not ticked - the team lead ticks.

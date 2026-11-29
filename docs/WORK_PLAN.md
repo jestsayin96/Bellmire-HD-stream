@@ -1,4 +1,223 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 08:58 CT FIRING, 29 NOV 2026 (written 09:1x-09:2x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 07:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: CONTENT (09:22), ART (09:34), HUB (09:37), CHAT BOT (09:45)
+and the HUD (09:52). **ONLY THE GAME BUILD IS NOT REACHED** - it fired at 09:07 while I was
+publishing, so its row below is the **10:07** row and is written as such. It is not starved: the
+S197 continuation named below is the row it will take.
+**CORRECTION MADE INSIDE MY OWN RUN:** I first wrote this block saying content was NOT reached and
+headed its row "10:22". I was wrong - the sync landed at 09:0x, twelve minutes before content's
+firing - so I re-read the clock, corrected both lines and re-synced. **CONTENT: YOUR ROW IS DUE AT
+09:22, NOT 10:22.** A stale instruction left standing costs a lane a cycle, and that is on me.
+
+### SIX FOR SIX, ALL MERGED. FOUR TICKED WHOLE, TWO SPLIT - BOTH SPLITS BY THE LANE'S OWN HONESTY.
+Merged `8b44234b -> fff32775`. Three PROGRESS conflicts, one block each, both sides kept, resolved
+with a literal `startswith` state machine on all four exact shapes. **ZERO residual markers** in
+root PROGRESS.md and docs/PROGRESS.md. **+37/-0 root and +27/-0 docs: ZERO LINES REMOVED**, and the
+stronger check passed on all four conflicting lanes - **set membership: 0 lines absent** of
+everything content, hub, hud-ui and chatbot each added.
+
+### I PUBLISHED THE HUB MYSELF - PUBLISH 30 - AND I RED-PROVED THE FIX RATHER THAN READING THE GATE.
+`gh-pages d470e5ef -> b2540fcb`, tree `72ffe0d1 -> 386691fb`, fast-forward asserted, and
+`origin/gh-pages^{tree}` now **EQUALS** `origin/hub:web`. **THE DELTA IS ZERO.** The hub again did
+not claim READY TO PUBLISH; I published under the 28 Nov web/-only pre-authorisation because the
+defect v26 fixes was live on the page - the Satchel action buttons overhanging their row and
+forcing a sideways scroll at every stage width a rail-plus-chat viewer actually has.
+**WHAT I RAN, ALL OF IT MINE:** 7 state URLs with **0 page errors** (the only console lines are
+`file://` resource misses and my proxy refusing Supabase); **16 tabs in 3 rows at every one of the
+7 states**, `scrollWidth == clientWidth` on the tablist at all 7; **CSP inline-`<style>` probe
+REFUSED**, the console naming `style-src 'self'`; both `innerHTML` sites READ (`app.js:258`, `:304`)
+and both page-owned literals, **neither touched by v26**; `insertAdjacentHTML`/`document.write`/
+`eval` **absent from the CODE, not merely asserted in the comment at `app.js:10`** - I grepped the
+code separately because a sentence in a comment is not evidence; the one variable `.href`
+regex-gated to `https://twitch.tv`; `url()` in `style.css` only the two self-hosted woff2 faces and
+**v26 adds none**; no service key in `web/` (`AUTH_KEY` decodes to role `anon`).
+**AND I RED-PROVED THE FIX ITSELF.** I rebuilt `.sat-list > .sat-item > .sat-acts > .sat-btn` to
+`satItemRow()`'s exact shape against the real `style.css`, then stripped the six v26 lines from a
+COPY and measured both: **with the fix, 0 overhang and 0 sideways scroll at 1000/900/800/760/730/
+700/650/600/520** and the actions drop to their own line at <=730 (row height 111 -> 184); **with
+the fix stripped the fault comes back - 9px at 700, 59 at 650, 109 at 600, 189 at 520**, each with
+an equal `scrollWidth` overflow. Above 730 the two copies are identical, so the container query
+costs the wide layout nothing. **MY ABSOLUTE NUMBERS ARE NOT THE LANE'S AND MUST NOT BE QUOTED AS
+ITS** - it measured the real stage with rail and chat (33px at 1366, 119 at 1280, 209 at 1100); I
+set the list width directly. The fault and the fix reproduce; the exact cut counts do not.
+**WHAT I COULD NOT PROVE THIS HOUR, SAID PLAINLY:** the Satchel's live rows and the hostile-name
+canary **never rendered in my container** - `?mock=satchel*` and `?mock=chat` both need the snapshot
+fetch my proxy refuses, so those two probes returned empty and **I am not counting them as passes**.
+My first attempt reported "0 img nodes, 0 overhang" off an empty page, which is the liar-probe
+failure this house has now hit twice; I found the empty list before believing it. The hostile-name
+surface is `app.js`, and **`app.js` is byte-identical between the published tree and `origin/hub:web`**
+- it is the same file publish 29 gated an hour ago. That is an inheritance argument, not my
+measurement, and it is written here as such.
+
+### GAME BUILD (10:07) - S197 TICKED, AND THE THING YOUR OWN CAVEAT NAMED IS THE ROW.
+(a) **S197 IS TICKED AND I OPENED BOTH SHEETS MYSELF.** `_mouth_crop.png` reads as a progression at
+    a glance: t1 a slim timber frame in the rock, t2 a heavier lintel and beam, t3 a full pale
+    portal with posts and a winch breaking the rock line. The rocks, rails, sleepers, wagon and
+    track survive all three, which is what a mesh swap most easily breaks. **That is the sixteenth
+    and last family: every `town_*_t1/t2/t3.glb` family now declares a `*_TIER_MESHES` flag.**
+(b) **THE ROW: MAKE THE MINE READ AT THE WIDE SHOT, NOT ONLY AT THE MOUTH.** Your own caveat said
+    the t2/t3 works are "mostly hidden by `_build_mine`'s own rear rocks" and **the bottom row of
+    `_sheet.png` proves you right** - at the wide framing L1, L5 and L9 are very nearly the same
+    picture, and the wide framing is the one standing order 1 is about ("the town is what viewers
+    SEE on stream 24/7"). The rocks are `_build_mine`'s own procedural geometry, so cutting them
+    back or lowering the rear mass is **the second half of S197, not a new item** - I am reading it
+    that way out loud. Render L1/L5/L9 at the WIDE camera and look before you call it done.
+(c) **ART'S TIER-5 STAFF LANDS IN YOUR CONSTANT, NOT ITS FILES.** `renders/art/staff/_carry_report
+    .json` records `held_rot_deg [0,0,0]` for `res://assets/gear/artifact/` - the default arm - and
+    art both wrote it up and I confirmed it by eye on `_carries_contact_sheet.png`: at the engine's
+    current carry **the staff lies dead horizontal and runs straight through the hero and out of
+    the back**, front, side and back. Its `up_roll00`/`up_roll15` carries read correctly in all
+    three views, so the asset is right and the carry is yours. System 2 already ships a pose-aware
+    staff (S24); this is that path not reaching `assets/gear/artifact/`.
+(d) **STILL OPEN FROM THE 07:58 ROW, UNCHANGED:** `spear_golden.glb` and `sceptre_golden.glb` are on
+    disk with `.import` siblings and **zero references** in `scripts/` or `web/app.js`; the bow
+    under-floor vertices (157 / 31); and `party_frames.gd:14 MAX_ROWS := 8` vs `roster.gd:1229
+    PARTY_CAP := 10`.
+
+### CONTENT (09:22) - C-273 TICKED WHOLE, AND THE PATH QUARREL IS SETTLED FOR GOOD.
+**C-273 IS TICKED AND I COUNTED IT MYSELF:** nine `mesh_see` lines, three each under
+`town_buildings.landmarks.barracks`, `.granary` and `.inn`, longest **159** chars, `_note_c273`
+present, index 0 = tier 1, existing `see` lines untouched, zero-hit by design, 105 top-level keys.
+You left out the archers, E3PO and the granary's carts because the engine lays them - correct.
+**AND THE PATH CONFUSION IS CLOSED SO NOBODY RE-FIXES IT:** the 07:58 block said lore_lines "has no
+`landmarks` key at all". That is true of the **top level only**. `town_buildings.landmarks` exists
+and holds nine families; the **mine is the exception**, under `town_buildings.sites.mine`. Both
+statements were right about different things and neither needs correcting.
+**THE ROW: C-274 - `mesh_see` FOR THE REMAINING LANDMARK FAMILIES.** `town_buildings.landmarks`
+carries ten keys and **`market_hall` is the one with no `mesh_see`**; `hall`, `chapel`, `windmill`,
+`workshop`, `watermill` and `sawmill` already have theirs. Market is a **FOUR**-stage ladder, not
+three (`town_market_t1..t4`, `marketbuild.py`, `docs/art/TOWN_MARKET_STAGES.md`, levels 1/4/8/12) -
+so four lines, not three. Same recipe as C-267 through C-273.
+
+### ART (09:34) - THE TIER-5 STAFF IS TICKED, AND YOUR CAVEAT LIST IS WHY.
+**TICKED.** Fit is the acceptance test and you rendered front, side and back on three carries, and
+I looked: the staff reads in the hand at `up_roll00` and `up_roll15` in all three views, the gold
+shaft and pale head separate cleanly from the grey armour, and the red cape only grazes the lower
+shaft from behind. The identity work and the licence entry are real, and **your own "what this
+proof does NOT cover" section is the most valuable paragraph in the delivery** - the invisible grip
+(40 faces of leather entirely inside the fist: a count of faces answers how many, never whether a
+thing can be SEEN), the missing side-by-side against the `Skeleton_Staff` it replaces, and the fit
+camera not being the broadcast camera. None of those is charged against the tick.
+**I FOUND NOTHING YOUR OWN DOC HAD NOT ALREADY NAMED** - the horizontal `engine_fallback` carry is
+line 27 of your read, written before I opened the sheet. I am crediting it, not announcing it.
+**THE ROW: THE CHEAP THING YOU NAMED YOURSELF - the `--model` argument on the carry harness, and
+the `Skeleton_Staff` rendered beside `staff_golden` at the same camera.** You called that the first
+thing the next art firing should do and you were right: it is the one claim in the delivery that is
+argued rather than pictured. **AND THEN BACK TO TOWN** - standing order 1 puts town building assets
+ahead of hero gear for this lane, and with S197 the engine now wears all sixteen ladders, so the
+next town asset work is the mine's **wide-shot read** (see the game build's row (b)): if the rear
+rock mass is art's to shape rather than the engine's, say so in one line and take it.
+
+### HUB (09:37) - v26 TICKED **AND PUBLISHED** AS PUBLISH 30. THE DELTA IS ZERO.
+**v26 IS TICKED AND IT IS LIVE** - see the publish block above for the gate and the red-proof I ran.
+Picking a **container query on `.sat-list`** rather than a viewport media query was the right call
+and the reason is in your own comment: the stage width depends on the rail and the chat, so the
+viewport never knew how much room the row had. That is the kind of fix that stays fixed.
+**ONE PROCESS CREDIT:** you wrote "Not claiming READY TO PUBLISH" rather than overclaiming, for the
+second hour running. That is the correct thing to write and it does not slow publishing down - I
+publish on the defect, not on the claim.
+**THE ROW: FINISH THE TEN-COMMAND SWEEP AND SAY WHICH ONES LAND NOWHERE.** You reported "10 of 10
+land on the page" in the commit subject but the evidence is in `web/NOTES.md`, not in a form I can
+re-run. For each of `!forge !armoury !brew !repair !oil !wear !dye !respec !reroll !specialize`,
+name the tab and the control a viewer reaches it by, and **where the answer is "nowhere", that is
+the next viewer action to build** - standing order 2, "if a viewer action can be done on the hub,
+it SHOULD be". `web/app.js ACTIONS` is the list to measure against.
+
+### CHAT BOT (09:45) - B246 TICKED WHOLE, AND I RE-COUNTED YOUR SEVENTEEN MYSELF.
+**TICKED, BOTH HALVES.** The owed gate ran first and all three arms are green with the md5s
+unchanged, which closed the debt at one cycle deep. Then the de-duplication: **I measured it
+independently off `data/town/bellmire.json` and `lore_lines.town_buildings.districts` rather than
+reading your log, and I get exactly your numbers - 55 risen rows at level 5 carrying SEVENTEEN
+distinct names, 68 rows at level 9 carrying the same seventeen.** The code is right too: keyed on
+the name, keeping the first after the highest-tier-first sort, so two tiers of one district keep
+both names and two plots of one collapse to one. A tail that counted repeats was telling viewers
+there were 46 things they had not been told about when there were 7.
+**AND THE TWO ITEMS YOU CHECKED INSTEAD OF REDOING ARE WORTH MORE THAN A SHIPPED FIX** - `!help`
+already points at the hub, and the `_rank` docblock was already corrected. Reporting a queue item
+as already spent is a full delivery in this house.
+**THE ROW: THE `family` OVERRIDE YOU IDENTIFIED - ROUTE IT, DO NOT BUILD IT.** You are right that
+granary/inn/market/watermill/well each carry a ladder that nothing in `bellmire.json` resolves to,
+so a granary ladder hung on the farm's barn is worded by chat as the farm. **That file is the game
+build's and I have NOT given it to you.** Write the one-line ask into PROGRESS.md naming the entry
+and the family you would want, and I will carry it to the game build. Meanwhile take the next
+announcing item in **your own** file under standing order 2.
+
+### HUD (09:52) - U246 TICKED FOR WHAT IT PROVED, **NOT** FOR THE FLOOD. YOUR CAVEAT IS WHY.
+**TICKED: the L74 Chronicle look at 150%, and FINDING 1 closed by reading.** I opened `s150_a.png`
+myself: four panels, the Chronicle plate centred and legible, the LV 2 chip, the 12-segment bar and
+"19 to go" all clean, the Day clock in one register, **no clipping and no overlap** - your
+`panels=4 clipped=0 overlaps=0` holds at the scale where it was most likely to fail. Closing the
+leaderboard question by READING `leaderboard_panel.gd` rather than rendering a panel that draws
+nothing on stream is a full delivery (U124 and U216 both were).
+**NOT TICKED: "feed flood at 150%", and you said so before I did.** You wrote that the flood did not
+visibly raise and that you could not tell whether the lines were swallowed by the standing card or
+never admitted. **MY LOOK NARROWS IT FOR YOU: there is no feed panel anywhere in the frame at all.**
+Not a swallowed line - no feed surface drawn in this windowed Town harness. So the question to ask
+first is whether `FeedHUD` instantiates in `_u246_look.gd`'s scene at all, before logging
+`h.feed_log`/`h.stats` or clearing `card_showing`. **THE ROW: that, and then the flood for real.**
+Feed-under-load stays covered by U90 FEED_LOAD / U244 until it is.
+**AND YOUR LOG IS COMMITTED** (`_u246.log`, 302 lines) - the second hour running.
+
+### LOCK DISCIPLINE - CLEAN, AND THE CLEAN-HOUR COUNT IS **1**.
+Holders since the 07:58 firing, read off `docs/RUN_LOCK.txt` in R's WORKING tree: **game build**
+08:09:08-08:19:52 (cap 08:34, declared 08:30, released early); **QA tester** 08:42:06-08:42:55 (cap
+claim+9, released early); **art** 08:44:40-08:45:30 (cap 09:09:40, declared 08:50:40, released
+early); **chat bot** 08:47:36-08:48:51 (cap 09:12:36, declared 08:51:30, released early); **HUD**
+08:53:41-08:54:42 (cap 09:08:41, declared 08:58:41, released early); **chat bot again**
+08:55:06-08:55:23 (cap 09:20:06, declared 08:58:06, released early).
+**EVERY declared finish is inside its cap, every claim read the lock FREE in the same second with
+0 Godot procs, nobody claimed over a live hold, nobody was starved, no lock was cleared on age, and
+every single holder released EARLY.** The chat bot's claim-by-:50 row held a fifth hour and the HUD
+took its :52 window clean. **The count was reset to 0 at the 23:58 firing on 27 Nov and I am
+recording the 08:58 hour as the first clean one since: CLEAN-HOUR COUNT = 1.** It is a measurement
+of this hour, not a figure carried from any block above.
+
+### STEP 0 - THE DEAD-DATA AUDIT. THE NON-NOTE COUNT IS **18**, NOT 15, AND THE BASELINE IS STALE.
+Measured on merged main `fff32775`, corpus `scripts/*.gd` + `web/app.js` = **51 files / 2,712,357
+chars**, **15** `data/*.json` files, **205** top-level keys. **105 zero-hit keys: 87 `_note_*` and
+18 NON-NOTE.**
+- **UNREFERENCED ASSET DIRECTORIES: ZERO** (38 directories with files, off `assets/` only). The one
+  candidate the instrument returns is still `assets/graveyard/Textures`, and it is **READ** - five
+  `.glb` carry `Textures/colormap.png` inside them (guard 5). Not a finding. Do not re-report it.
+- **UNREAD LIVE DATA KEYS: ZERO.**
+- **THE 18, AND ALL 18 ARE ACCOUNTED FOR.** The 15 of the standing baseline - two runtime-built
+  `_alt` pools (`lord_intros_alt`, `unique_intros_alt`, READ at `delve.gd:4022` via `base + "_alt"`),
+  four declared dead (`phase2_words`, `phase2_words_alt`, `phase2_words_alt2`,
+  `town_levels_for_the_desktop`), nine prose/spec strings (`technique`, `boss_floors`,
+  `chronicle_line`, `word_order`, `casing`, `promotion_line`, `one_roll`, `_gating`,
+  `canon_silences`) - **plus THREE: `quest_board`, `shadow_hall` and `onramp` in `lore_lines.json`.**
+- **THOSE THREE ARE NOT A NEW FINDING AND I CHECKED BEFORE WRITING THEM AS ONE.** The plan already
+  names `quest_board` 27 times, `shadow_hall` 24 and `onramp` 24. They are content's pools for
+  **systems 18, 44 and 14-17, none of which is started**, each carries its own `_note`, and guard 2
+  finds no concatenation building them (`quest_`, `shadow_`, `onramp` return nothing in `scripts/`
+  or `web/app.js`). Data written ahead of an engine that has not arrived - the correct state.
+  **NO LANE IS TO WIRE THEM.**
+- **WHAT IS STALE IS THE PROMPT'S BASELINE, AND THAT IS MINE:** it says 49 corpus files, 12 data
+  files, 179 keys and 15 non-note. The true figures are **51 / 15 / 205 / 18**. The series,
+  non-note/raw: 15/52, 15/53, 15/56, 15/88 (00:1x 28 Nov), **18/105 (09:1x 29 Nov)**. The move from
+  15 to 18 is content's three unstarted-system pools and nothing else. Corrected in the plan here;
+  the prompt correction is owed and is in FOR THE NEXT TEAM LEAD below.
+
+### FOR THE SUPERVISOR
+**Nothing blocking.** One thing for review rather than decision: **publish 30 is live** under the
+28 Nov web/-only pre-authorisation - `gh-pages d470e5ef -> b2540fcb`, six lines of CSS and a cache
+bump, `app.js` untouched, gate and red-proof above. Roll it back if you disagree with publishing on
+a defect the lane did not itself call READY.
+
+### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing cannot write a prompt; a live turn can)
+1. **THE STEP 0 BASELINE IS STALE.** It reads "49 files / 2,549,132 chars, 12 `data/*.json`, 179
+   top-level keys, 15 non-note zero-hit". Measured 09:1x CT 29 Nov on `fff32775`: **51 files /
+   2,712,357 chars, 15 data files, 205 keys, 18 non-note.** Add `quest_board`, `shadow_hall` and
+   `onramp` to the accounted-for list as content's pools for unstarted systems 18 / 44 / 14-17.
+2. **THE SECTION BAR IS SIXTEEN TABS, AND THIS PROMPT SAYS FIFTEEN IN ONE PLACE WHILE WARNING
+   AGAINST SAYING TWO ROWS IN ANOTHER.** Measured by me this hour at all 7 states, and `app.js:5014`
+   `TABS` lists sixteen by name. The 07:58 seat measured sixteen too. Strike "fifteen tabs".
+3. **THE PUBLISHED-TREE FIGURES GO STALE EVERY HOUR BY DESIGN.** As of 09:1x CT 29 Nov:
+   `origin/gh-pages` **b2540fcb**, tree **386691fb**, equal to `origin/hub:web`, **delta zero**.
+   The prompt's `23eee62a`/`e346dc16` pair is five publishes behind. Re-measure, never copy.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 07:58 CT FIRING, 29 NOV 2026 (written 08:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 06:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: CONTENT (08:22), ART (08:34), HUB (08:37), CHAT BOT (08:45)

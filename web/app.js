@@ -337,6 +337,7 @@ function render(p) {
   $("townName").textContent = t.name ? String(t.name) : "the Guild Hall";
   renderTown(t);
   renderBoards(arr(p.heroes), arr(p.fallen));
+  try { renderLadder(p); } catch (e) { /* the ladder must never break the rest of the page */ }
   renderHeroes(arr(p.heroes));
   try { renderRail(p); } catch (e) { /* the rail must never break the rest of the page */ }
   renderBands(p.parties != null ? p.parties : p.bands);
@@ -686,6 +687,111 @@ function renderBoards(heroes, fallen) {
     : spec.title + ", counting " + counted + ".";
 }
 
+
+// ---------------------------------------------------------------- System 43: the Guild ladder
+// The S..F letter the engine already scores (roster.gd letter_score / letter_rank, published as
+// `rank_feed` by_key). READ-ONLY: no action is enqueued, nothing is computed here that the engine
+// has not published except the progress-bar ratio. A letter only ever SELECTS from the LADDER_LETTERS
+// whitelist (a snapshot value is never a class, id, URL, src or style); hero names and every
+// number reach the DOM through el()/textContent; the bar fill is a CSSOM custom property holding
+// a clamped number. A missing or malformed feed hides the block - nothing is invented.
+const LADDER_LETTERS = ["S", "A", "B", "C", "D", "E", "F"];
+const LADDER_PARTS = [["solo_deepest", "Deepest solo floor"], ["kills", "Kills"], ["minibosses", "Minibosses slain"],
+                      ["lords", "Lords felled"], ["gear", "Gear (weapon + armour)"]];
+const LADDER_PEERS = 8, LADDER_ROWS = 400;
+const ownNum = (o, k) => (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k)) ? Math.max(0, Math.floor(n0(o[k]))) : 0;
+const ladderLetter = (v) => (typeof v === "string" && LADDER_LETTERS.includes(v)) ? v : "";
+function ladderClean(raw) {
+  if (!raw || typeof raw !== "object" || String(raw.v) !== "1") return null;
+  const rungs = [];
+  for (const r of arr(raw.ladder)) {
+    const l = ladderLetter(r && r.letter);
+    if (l && !rungs.some((x) => x.letter === l)) rungs.push({ letter: l, at: ownNum(r, "at") });
+  }
+  if (rungs.length < 2) return null;
+  rungs.sort((a, b) => b.at - a.at);
+  const counts = {}; for (const l of LADDER_LETTERS) counts[l] = ownNum(raw.counts, l);
+  const w = {}; for (const [k] of LADDER_PARTS) w[k] = ownNum(raw.weights, k);
+  const by = new Map();
+  const bk = raw.by_key && typeof raw.by_key === "object" ? raw.by_key : {};
+  for (const name of Object.keys(bk).slice(0, LADDER_ROWS)) {
+    const row = bk[name], letter = ladderLetter(row && row.letter);
+    if (!letter) continue;
+    const parts = {}; for (const [k] of LADDER_PARTS) parts[k] = ownNum(row.parts, k);
+    by.set(cleanName(name).toLowerCase(), { name: cleanName(name), letter, score: ownNum(row, "score"), parts,
+      next: ladderLetter(row.next), need: ownNum(row, "need"), band: arr(row.band).map(ladderLetter).filter(Boolean) });
+  }
+  return { rungs, counts, w, by };
+}
+function ladderRung(rung, count, me) {
+  const inBand = !!me && me.band.includes(rung.letter);
+  const li = el("li", "ladrung" + (me && me.letter === rung.letter ? " mine" : inBand ? " inband" : ""));
+  li.append(el("span", "ladletter", rung.letter), el("span", "ladat", rung.at ? "from " + num(rung.at) + " pts" : "everyone starts here"),
+            el("span", "ladcount", count === 1 ? "1 hero" : num(count) + " heroes"));
+  return li;
+}
+function renderLadder(p) {
+  const box = $("ladder");
+  if (!box) return;
+  box.replaceChildren();
+  const L = ladderClean(p && p.rank_feed);
+  if (!L) { box.classList.add("hide"); return; }
+  box.classList.remove("hide");
+  box.append(el("h3", "ladtitle", "The Guild ladder"));
+  const pinned = getMyHero();
+  const me = pinned ? L.by.get(pinned.toLowerCase()) : null;
+  if (me) {
+    const card = el("div", "ladme");
+    card.append(el("span", "ladbig", me.letter));
+    const body = el("div", "ladmebody");
+    body.append(el("p", "ladwho", me.name + " is ranked " + me.letter + "-rank"));
+    body.append(el("p", "ladscore", num(me.score) + " guild points"));
+    const cur = L.rungs.find((r) => r.letter === me.letter), nxt = L.rungs.find((r) => r.letter === me.next);
+    if (nxt && cur && nxt.at > cur.at) {
+      const ratio = Math.max(0.03, Math.min(1, (me.score - cur.at) / (nxt.at - cur.at)));
+      const track = el("div", "xptrack ladtrack"), fill = el("span", "xpfill");
+      fill.style.setProperty("--xp", ratio);
+      track.append(fill);
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", num(me.need) + " points to " + me.next + "-rank");
+      body.append(track, el("p", "ladnext", num(me.need) + " more points to " + me.next + "-rank (at " + num(nxt.at) + ")"));
+    } else {
+      body.append(el("p", "ladnext", "The top of the ladder. There is no higher letter."));
+    }
+    card.append(body);
+    box.append(card);
+    const dl = el("dl", "ladparts");
+    for (const [k, label] of LADDER_PARTS) {
+      const n = me.parts[k], pts = n * L.w[k];
+      dl.append(el("dt", "", label), el("dd", "", num(n) + (L.w[k] ? " × " + L.w[k] + " = " + num(pts) + " pts" : "")));
+    }
+    box.append(dl);
+    if (me.band.length) {
+      const lo = me.band[0], hi = me.band[me.band.length - 1];
+      box.append(el("p", "note quiet", "The open queue puts you with " + (lo === hi ? lo : lo + " to " + hi) + "-rank delvers. Private parties skip the band."));
+    }
+  } else {
+    box.append(el("p", "note quiet", pinned
+      ? "Your pinned hero is not on the ladder right now (fallen, or not raised yet)."
+      : "Pin your hero in the Heroes tab to see your own letter and what it takes to climb."));
+  }
+  const ol = el("ol", "ladrungs");
+  for (const r of L.rungs) ol.append(ladderRung(r, L.counts[r.letter], me));
+  box.append(ol);
+  if (me) {
+    const peers = [...L.by.values()].filter((h) => h.letter === me.letter).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    if (peers.length > 1) {
+      const wrap = el("div", "ladpeers");
+      wrap.append(el("p", "eyebrow", "Also ranked " + me.letter));
+      const row = el("div", "chips");
+      for (const h of peers.slice(0, LADDER_PEERS)) row.append(el("span", "chip" + (h === me ? " on" : ""), h.name + " · " + num(h.score)));
+      wrap.append(row);
+      if (peers.length > LADDER_PEERS) wrap.append(el("p", "note quiet", "and " + (peers.length - LADDER_PEERS) + " more."));
+      box.append(wrap);
+    }
+  }
+}
+
 // ============================================================ HEROES (unchanged look, safe render)
 // ============================================================ MY HERO (H11)
 // A viewer with no login can mark ONE hero as theirs so it is easy to find each
@@ -706,7 +812,11 @@ function storeMyHero(name) {
 }
 function setMyHero(name) {                       // store + repaint the heroes section
   storeMyHero(name);
-  if (last) renderHeroes(arr((MOCK ? withMock(last.payload) : last.payload).heroes));
+  if (last) {
+    const lp = MOCK ? withMock(last.payload) : last.payload;
+    renderHeroes(arr(lp.heroes));
+    try { renderLadder(lp); } catch (e) { /* never break the heroes repaint */ }
+  }
 }
 function isMyHero(h) { const m = getMyHero().toLowerCase(); return !!m && String((h && h.name) || "").toLowerCase() === m; }
 
@@ -5253,6 +5363,18 @@ function withMock(p) {
     }
   }
   if (MOCK === "roll") out.rolls = MOCK_ROLLS;
+  if (MOCK === "ladder" || MOCK === "ladder0") {   // System 43: hostile names, a bad letter, a __proto__ key on purpose; pin "Mockhero" to see your own card
+    const mkp = (a, b, c, d, e) => ({ solo_deepest: a, kills: b, minibosses: c, lords: d, gear: e });
+    out.rank_feed = { v: 1, weights: { solo_deepest: 12, kills: 1, minibosses: 15, lords: 60, gear: 10 },
+      ladder: [{ letter: "S", at: 1500 }, { letter: "A", at: 900 }, { letter: "B", at: 520 }, { letter: "C", at: 280 }, { letter: "D", at: 120 }, { letter: "E", at: 40 }, { letter: "F", at: 0 }, { letter: "<b>Z</b>", at: 5 }],
+      counts: { S: 0, A: 1, B: 2, C: 3, D: 1, E: 0, F: 4 },
+      by_key: MOCK === "ladder0" ? {} : {
+        "Mockhero": { letter: "C", score: 331, parts: mkp(7, 40, 3, 1, 14), next: "B", need: 189, band: ["D", "C", "B"] },
+        "<img src=x onerror=alert(1)>": { letter: "C", score: 300, parts: mkp(5, 60, 2, 1, 7), next: "B", need: 220, band: ["D", "C", "B"] },
+        "Brum the Cooper": { letter: "C", score: 290, parts: mkp(5, 30, 2, 1, 7), next: "B", need: 230, band: ["D", "C", "B"] },
+        "__proto__": { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] },
+        "Bad Letter": { letter: "<script>", score: 99999, parts: {}, next: "", need: 0, band: [] } } };
+  }
   if (MOCK === "bands") out.parties = MOCK_PARTIES;
   if (MOCK === "v6") {   // v6: mana bars + a boss-fight chip; hostile strings on purpose (the bad miniboss key must be dropped, the bad name shown as text)
     const bad = "<img src=x onerror=alert(1)>";

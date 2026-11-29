@@ -788,3 +788,6 @@ Read off the live project with read-only SQL, not off the schema file:
   RLS remains the authority; the pre-check is courtesy only.
 - NOT verified: the updateUser({data:{provider_id}}) spoof test with a second account (needs a real second Twitch session).
 - No CSP change. No secret in web/ (the key in app.js is the anon-role publishable JWT).
+
+## System 43 ladder (app.js v21, 29 Nov 2026 03:40 CT)
+`rank_feed` is untrusted like every snapshot value. Letters are checked against the LADDER_LETTERS whitelist and only ever chosen, never used as a class/id/URL/src/style; hero names pass cleanName() and reach the DOM only through el()/textContent; numbers are coerced with n0() and floored/clamped; by_key is read into a Map (a "__proto__" key cannot pollute) and capped at 400 rows; the progress bar sets a clamped number through the CSSOM custom property --xp. No new origin, no CSP change, no write. innerHTML sites unchanged (still the two page-owned ones).

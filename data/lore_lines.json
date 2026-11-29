@@ -18114,6 +18114,34 @@
     "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note.",
     "_note_c271": "C-271. landmarks.sawmill.mesh_see and landmarks.watermill.mesh_see: what town_sawmill_t1..t3 and town_watermill_t1..t3 actually show, index 0 = tier 1, read from the headers of tools/art/sawmillgen.py and docs/art/TOWN_WATERMILL_LADDER.md. Existing `see` lines and sites.sawmill untouched. Left out because the engine or terrain supplies them: the planks and log piles, the stream and log pond (sawmill); the wheel itself, the bridge, the carts and the mill pond (watermill). House shape d's t1 now shows its gable to the street; house_shapes.mesh_see.d[0] already says the door is at the gable, so it is left as written. Zero-hit by design; wire nothing from this note.",
     "_note_c272": "C-272. sites.mine.mesh_see: what town_mine_t1..t3 actually show, index 0 = tier 1, read from the header of tools/art/minegen.py and renders/art/town/mine/_report.json. The row named landmarks.mine; the mine's tiers live under sites.mine (landmarks has no mine), so the lines sit beside them. Left out because the engine lays them at runtime: the rock shoulders and crag, rails, sleepers, wagon, pebbles, dirt track, and the miner. Existing see lines untouched. Zero-hit by design; wire nothing from this note.",
+    "wall": {
+      "tiers": [
+        {
+          "name": "The Stake Wall",
+          "crier": "A wall of split logs on a bank of earth. Pointed, lashed and honest.",
+          "plaque": "Stakes by the hundred.",
+          "see": "Split logs set upright on an earth bank, lashed at the top, each cut to a point."
+        },
+        {
+          "name": "The Rubble Wall",
+          "crier": "Stone to the walkway now, and timber above. One stake was left, to remember by.",
+          "plaque": "Rubble below. Timber above.",
+          "see": "Undressed stone to walking height, a timber hoard above it, one new stone among the old."
+        },
+        {
+          "name": "The Stone Wall",
+          "crier": "The wall is cut stone, course on course, with a walk on top. The watch has somewhere to stand.",
+          "plaque": "Dressed and laid.",
+          "see": "Coursed cut stone in even lifts, a string course, crenellations along the top."
+        }
+      ],
+      "mesh_see": [
+        "A palisade of split logs on an earth bank, lashed with cord, every top cut to a point. Some leaning, one mended. Lower than a stone wall and it knows it.",
+        "Rubble to the height of a walking man, no two stones alike, a timber hoard above it on a weathered frame. One pale stone where a stake was.",
+        "Eight even lifts of cut stone with a string course between, crenellations along the top, one merlon and then another. Plain, tall, and finished."
+      ]
+    },
+    "_note_c277": "C-277 (29 Nov 2026, 12:3x CST). The town wall had a three-tier mesh ladder (art, S200, town_wall_t1..t3.glb, docs/art/TOWN_WALL_TIERS.md) and no words at all. Tier unlocks follow tier_levels (1, 5, 9). Same shape as sites.mine and landmarks.*: tiers[3] {name, crier, plaque, see} plus mesh_see[3]. Tier 1 crier is never spoken (founding). READ BY: nothing yet. WIRING FOR THE GAME BUILD: town_tiers.gd words_of() resolves a plain entry to a district node, so add a layout entry {id:'wall', family:'wall', words:'wall'} (the `words` override is already honoured) or call tier_words with that path from changes(); town_rise_line then cries it once. Do not wire this note.",
     "_note_c273": "C-273. landmarks.barracks/granary/inn.mesh_see: what town_<family>_t1..t3 show, index 0 = tier 1, read from the headers of tools/art/barracksgen.py, granarygen.py, inngen.py and each renders/art/town/<family>/_report.json. The row named these under landmarks and they are there. Left out because the engine or runtime lays them: archers and E3PO (NPCs, not mesh), the granary's carts and yard sacks (town.gd runtime yard), interiors. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

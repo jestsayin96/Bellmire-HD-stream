@@ -282,6 +282,23 @@ static func town_progress(levels: Array, score: int) -> Dictionary:
 		"at_cur": at_cur, "at_next": at_next, "frac": frac, "maxed": maxed,
 		"to_next": 0 if maxed else maxi(0, at_next - score)}
 
+## U240: content's per-tier captions (data/lore_lines.json growth_tiers.card / card_short), cached. Returns
+## {"card": [...], "short": [...]}; both empty when the file or keys are missing, so the band keeps the tier name.
+static var _captions: Dictionary = {}
+static func town_captions() -> Dictionary:
+	if _captions.is_empty():
+		_captions = {"card": [], "short": []}
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f != null:
+			var j: Variant = JSON.parse_string(f.get_as_text())
+			if j is Dictionary and (j as Dictionary).get("growth_tiers") is Dictionary:
+				var g: Dictionary = (j as Dictionary)["growth_tiers"]
+				if g.get("card") is Array:
+					_captions["card"] = g["card"]
+				if g.get("card_short") is Array:
+					_captions["short"] = g["card_short"]
+	return _captions
+
 ## L65.2 CHROME: the one panel frame. kind: "parch" (light) or "plate" (dark).
 static func frame(kind := "parch", margin_h := SP_3, margin_v := SP_2) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()

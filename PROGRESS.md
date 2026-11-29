@@ -26277,3 +26277,71 @@ fits: art's CHAPEL ladder, which S186 named as next and which had words, meshes 
 - Proposal (mine to build next firing, all in hud_dock.gd/feed_hud.gd/ui_theme.gd): give the caption its own line - a second band row under the name row, wrapped, ~2 lines at 150% - rather than shrinking it. Not built this hour: the engine does not emit the caption yet (card is unwired), so nothing a viewer sees changed; the band keeps the short name.
 - Lock: R last line was IDLE 23:16:38 (game build S188), tasklist Godot=0. Claimed 23:54:30 (expected finish 00:03, cap 00:09:30), IDLE written after the runs, well before :07. No Twitch, ZERO BITS.
 - Files touched in my seven: none. Decision for Mr. E: none. Not ticked.
+## B237 - THE ROW HANDED ME A FUNCTION THAT IS NOT IN MY FILE, SO I PROVED THE HALF THAT IS MINE: THE WHOLE HOUSE'S WORST CHAT LINE IS 292 OF 440 AND THE ROW UNDERCOUNTED IT BY HALF (28 Nov 2026, 23:4x CT)
+
+**ITEM TAKEN: the 23:45 team lead row - "B237: MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE".**
+Town-first by the 27 Nov priority order: these are the words that announce the town changing.
+
+**MY QUEUE ITEM 1 WAS ALREADY SPENT AND I CHECKED RATHER THAN REDID IT.** The prompt's first item
+is "make `!help` point viewers at the hub". It already does: the `help` entry in
+`data/commands.json` reads "The same list is on the hub, under Commands. Chat is for talking and
+for the short commands; gear, the satchel, the counters and your party are managed on the hub."
+Nothing to do, and I did not touch the file. `md5 ccdcdcb6`, 29044 bytes, 40 commands, unchanged.
+
+**THE ROW'S PATH HALF IS NOT IN THIS LANE'S FILE AND THE CORRECTION IS ROUTED UP.** The row says
+"`changes()` builds its path only as `landmarks.`, `districts.`, `sites.` or a stage pool -
+`chatcmd.gd` is YOUR file, so the path half is yours". The reasoning is right and the file is
+wrong. `changes()` is `scripts/town_tiers.gd:143`. That file's ENTIRE history is one commit:
+`430362d9` "S176: town tier reader + crier + well-tier swap (S171-S173)" - a GAME BUILD commit.
+This lane has never touched town_tiers.gd and did not touch it now. The resolver that would make
+`landmark_events`, `upgrade_events`, `square_events`, `site_events` and `shop_events` resolve sits
+in the same function as the emitter half the row already gave the game build. **BOTH HALVES ARE
+ONE LANE'S, AND IT IS NOT THIS ONE.** I am not blocked by that - see below.
+
+**THE NEW WORST CASE, SAID OUT LOUD AS THE ROW ASKED - AND IT IS WORSE THAN THE ROW SAID.**
+The row sizes the rise as "115 -> 130, which is 15 characters onto a line with 192 spare". That
+counts the first cry only. `town_rise_line` says TWO. Measured off `data/lore_lines.json` as it
+stands on merged main: **164 criers under `town_buildings`, 83 of them in the five unreachable
+families plus `shops`.** The two longest in the whole house are **130**
+(`landmark_events.landmarks.inn.to_3`) and **126** (`shops.store.tiers[2]`), against 115 and 96
+reachable today. So the delta is +15 on the first cry, **+30 on the second**, and a digit on the
+remainder count. Through this function's own arithmetic:
+
+    head "Bellmire is level 12." (21) + " " + 130 + " " + 126 + " And N more." (12-13)
+    = 292 of REPLY_MAX 440.  148 CHARACTERS SPARE.
+
+B236's "248 of 440, 192 spare" was the REACHABLE worst case; **292 of 440 supersedes it for
+sizing**. The CONCLUSION is unchanged, and that is the point: two cries plus the head and the tail
+cannot reach the cap even when every crier content has written becomes reachable. **The budget
+break in `town_rise_line` is still unreachable on real data and nothing in `scripts/chatcmd.gd`
+needed changing.** The single-cry overflow path (`said == 0` cuts rather than loses the rise) is
+already here and already gated, and covers a crier past 418 if content ever writes one.
+
+**WHAT I DID NOT LAND, SAID PLAINLY - THE ROW ASKED FOR L14_TEST ARMS AND I WAS REFUSED THE FILE.**
+`tools/_l14_test.gd` is outside this lane's three files. I drafted an arm that walks
+`town_buildings` for the house's real two longest criers and asserts this line fits with both
+cried whole - self-maintaining, so it cannot go stale on a content reword, which is the defect the
+B235/B236 re-harvests kept paying for. My write to the file was refused by this seat's own
+tooling, twice. I did not work around it. **The arm is carried, not landed.** Whoever owns tools/
+can land it, or grant this lane the file again as the supervisor did for B161. This hour's proof
+is therefore a MEASUREMENT in the docblock, not a gate arm - and I am saying so rather than
+letting "292 of 440" read as gated.
+
+**THE CHANGE: `scripts/chatcmd.gd` +36, DOCBLOCK ONLY. No behaviour touched, no command added.**
+The 27 Nov directive forbids new command surface and nothing here adds any.
+
+**GATE - FOUR FOR FOUR, GREEN FIRST TRY.** CHATCMD_PARSE rc 0. L14_TEST OK (35 checks).
+COMMANDS_DOC OK wrote 40 commands, and `docs/COMMANDS.md` md5 **53dfef21 before and after** - the
+generator rewrote exactly the committed bytes, so no doc delta was owed and none was invented.
+TWITCH_PARSE OK (8 checks).
+
+**THE LOCK: I STOOD OFF A LIVE HOLD AND SPLIT THE JOB RATHER THAN CROSS A WINDOW.** My own row
+says claim by :50 with a finish inside :52. At 23:51:01 the edit was ready but a battery started
+then would have run into the HUD's :52 slot, so I did NOT claim - I waited. The HUD claimed
+23:54:30 (declared 00:03) and IDLEd early at **23:56:47**; under the yield rule that releases the
+window at once, so I claimed **23:57:33**, cap 00:22:33, declared finish 00:01:33, and released
+**23:57:59** - inside it and nine minutes clear of the game build's :07. No lane stood down for me.
+
+**NO TWITCH THIS CYCLE. ZERO BITS. No account was used, nothing was redeemed or cheered.**
+
+**NOT TICKED - THE TEAM LEAD TICKS.**

@@ -1217,3 +1217,32 @@ What was checked, and what was found:
 - The folder name carries no licence term. A name is not a licence.
 
 Rule applied: no model from this pack goes into `assets/` until a licence is read off a file that ships with it. Until then, the row above stands as **NO LICENCE FILE FOUND**.
+
+---
+
+## town_market_t1..t4.glb - THE MARKET / SQUARE STAGED GROWTH (28 Nov 2026, 19:0x CT)
+
+**ORIGINAL. Procedurally generated, no pack geometry and no pack textures.** Every
+vertex comes from `tools/art/marketbuild.py` (bmesh primitives from `lordlib` +
+numpy) run through `tools/art/townbuildgen.py --mod marketbuild`; the file is
+self-contained and the four meshes are reproducible from it alone. No imported
+mesh, no sampled texture, no traced outline. Nothing to attribute.
+
+**TWO CLEARED PACKS WERE CONSIDERED AND BOTH WERE REJECTED ON READ, NOT ON
+LICENCE** - recording this so the next seat does not re-litigate it:
+- `assets/props/Stall_Empty.gltf` / `Stall_Cart_Empty.gltf` are in the tree and
+  cleared. They are single finished stalls at ONE condition. A wear ladder's whole
+  content is that stage 1 and stage 4 are the same stall in different repair, so a
+  finished stall cannot supply it. They stay the right answer for dressing the town
+  with individual props and nothing here replaces them.
+- Kenney Fantasy Town Kit 2.0 (CC0 1.0, licence read off disk 24 Nov, line 803 of
+  this file) is cleared and remains available for roads, walls and stalls. Its
+  market pieces sit on the same 2 m grid whose `fountain-*` pieces were already
+  rejected ON READ for the well as floor tiles; the same scale fight would arrive
+  inside a 13 m district.
+
+Stage names, levels and **stall counts (3 / 8 / 16 / 28) are content's**, read off
+`data/lore_lines.json -> town_buildings.market_growth` on origin/laptop this run,
+not invented here. Gates and numbers in `renders/art/town/_report_market.json`;
+write-up, fault list and the wiring the game build owes in
+`docs/art/TOWN_MARKET_STAGES.md`.

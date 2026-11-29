@@ -618,6 +618,36 @@ static func _below(state: String) -> bool:
 ## re-measuring the head and the three tails below.
 const MOUTH_BUDGET := 300       # characters the muster's name list may spend of REPLY_MAX
 
+## ============== B248: THE "AND N MORE." SWEEP - ALL FOUR SITES, NOTHING LEFT TO FIX ==============
+## B246 and B247 each fixed the same defect one function apart: a remainder printed off a list that
+## could hold repeats, so the number counted repeats rather than things a viewer had not been told.
+## The 10:45 row asked for every other site of that shape, each proven distinct or fixed. FOUR
+## EXIST IN THIS FILE AND ALL FOUR ARE NOW PROVEN. No count in this file is wrong today.
+##   1. `_grown_bits` -> the "grown:" climb (:1450). FIXED IN B246 - de-duplicated on the name, and
+##      the climb counts `g_left` over the DE-DUPLICATED array, so the tail is exact.
+##   2. `town_rise_line` (:1397). FIXED IN B247 - one cry once, remainder over the distinct set.
+##   3. `_bits_cut(named, BUILT_BUDGET)` (:1446). PROVEN DISTINCT AT THE SOURCE, not by a guard
+##      added here. `named` maps `growth.stats()["specials"]`, and `growth.gd:173` builds that array
+##      with `for key in specials` over a DICTIONARY (`growth.gd:42`, key -> {plot, node}).
+##      Dictionary keys are unique, so no key can appear twice and `named` cannot hold a repeat.
+##      Keys this file cannot name are dropped BEFORE the array, and the remainder is counted off
+##      `named` and never off `specials`, so the drop cannot inflate it either.
+##   4. `_bits_cut(names, MOUTH_BUDGET)` (:660). PROVEN EXACT, AND DE-DUPLICATING IT WOULD BE A
+##      BUG. `names` is appended once per uid with no `continue` above it, so
+##      `names.size() == uids.size()` and the head's true count and the tail agree by construction.
+##      Two entries CAN read alike - two heroes sharing a name, or two unnamed ones both reading
+##      "someone" - but those are two real people standing at the mouth. A repeat here is a second
+##      viewer, not a double-count, and it keeps its own place in the line.
+## OUT OF SCOPE, CHECKED ANYWAY: `_rank`'s "%d points. %d more for %s." (:822) is a points-to-next
+## figure off two integers, not a list remainder, and takes no list at all.
+## ONE RESIDUAL COUPLING, NAMED BECAUSE THE PROOF IS NOT IN THIS LANE'S CODE: `_list_cut` summarises
+## `roster.brews_line()`, which emits "%d Mending" off the scalar `potions` field and then one bit
+## per key of the `brews` dictionary. Those keys are unique, so the COUNT is always exact. The two
+## bits read differently today only because data/potions.json names the `mending` key "Draught of
+## Mending"; were CONTENT to rename it to plain "Mending", a satchel would read "3 Mending, 2
+## Mending". That is a cosmetic repeat with a TRUE count - not this defect family - so no guard is
+## added for it, but a later seat should know that one line is held apart by a content file.
+
 ## whole bits while they fit a budget, then ", +N more". TAKES THE ARRAY, NEVER A JOINED LINE:
 ## it splits nothing, so a comma inside one bit cannot be read as two bits and the count is
 ## always the real one. That is the difference from `_list_cut`, which is safe only on a list

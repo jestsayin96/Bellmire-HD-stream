@@ -45,6 +45,15 @@ import lordlib as L
 import townbuild as TB
 import townlib as T          # ladder_gate - see its docstring
 
+# *** --mod / --tag ADDED 28 Nov 18:4x CT FOR THE MARKET LADDER AND THE WELL'S
+# OWN ARTEFACTS ARE UNTOUCHED BY DEFAULT. *** This file hardcoded `townbuild`
+# and wrote `_report.json` + `_tiers_side_by_side.png` at the town root. Adding
+# the market's four stages to TB.ORDER would have CLOBBERED the well ladder's
+# shipped GREEN report with a different item's numbers - a destructive edit
+# dressed as a feature. So the module and the output stem are arguments: no
+# --mod means townbuild and no --tag means the exact same filenames as before.
+TAG = ""
+
 W5 = r"C:\hd adventure\bellmire-art"
 HERO = os.path.join(W5, "addons", "kaykit_character_pack_adventures",
                     "Characters", "gltf", "Knight.glb")
@@ -200,7 +209,52 @@ def main():
     ap.add_argument("--repo", default=W5)
     ap.add_argument("--resx", type=int, default=900)
     ap.add_argument("--resy", type=int, default=760)
+    ap.add_argument("--mod", default="townbuild",
+                    help="builders module: ORDER/BUILDERS/CANON/PAL (+GROWTH, SHEET_TITLE)")
+    ap.add_argument("--tag", default="",
+                    help="output stem: _report<tag>.json / _tiers_side_by_side<tag>.png")
+    ap.add_argument("--rx", type=int, default=1680, help="SHEET width")
+    ap.add_argument("--ry", type=int, default=760, help="SHEET height")
+    # The sheet camera was hardcoded at az 24 / el 11, which suits a 7 m well
+    # ladder seen from the kerb. Across 37 m of market it is nearly side-on:
+    # rank after rank of awning edges, with the cobbles, the lanes, the
+    # crier's step, the shopfronts and the caravan yard all hidden behind the
+    # front row. A market is read from ABOVE, which is also how the stream
+    # sees the town. Defaults unchanged, so the well's sheet is untouched.
+    ap.add_argument("--sheet-az", type=float, default=24.0)
+    ap.add_argument("--sheet-el", type=float, default=11.0)
+    # *** AND THE OVERHEAD SHEET IS A SECOND PICTURE, NOT A NEW CAMERA FOR THE
+    # GATED ONE - BECAUSE `ladder_gate` IS CALIBRATED AT el 11 AND I PROVED IT
+    # BREAKS ABOVE THAT. *** Shooting the market ladder at el 38 made the gate
+    # go RED twice, and BOTH were the instrument, not the art:
+    #   SHEET TOO SMALL TO READ - the floor is `h_px / resy` against 0.16,
+    #     derived in townlib from well and hall sheets shot near the kerb. At
+    #     el 38 a tier's PIXEL height is height*cos(el) + depth*sin(el), so the
+    #     shallow stage 1 (2.96 m deep) shrinks while nothing about the camera
+    #     changed.
+    #   TIERS NOT AT ONE SCALE - the check divides h_px by HEIGHT IN METRES and
+    #     calls it px/m. At el 38 that quotient is dominated by DEPTH: stage 1
+    #     read 65.7 and stage 3 143.4 off ONE ortho camera at ONE scale. A
+    #     2.18x "spread" on a sheet that is provably one scale.
+    # The right fix is to project the expected extent with the elevation, and
+    # that is a change to a SHARED instrument three shipped ladders are gated
+    # on; its floor was derived from known-good and known-bad samples shot at
+    # el 11 and would have to be re-derived from samples re-shot. I am not
+    # doing that at the end of an hour and I am not loosening a tolerance to
+    # get green either. So the GATED sheet stays at the camera the gate was
+    # calibrated for, and the overhead goes beside it, measured for blank,
+    # border and subject-seen but NOT ladder-gated, and judged BY EYE - which
+    # is what the row's acceptance test ("the progression reads at a glance")
+    # has always actually been.
+    ap.add_argument("--overhead-az", type=float, default=0.0)
+    ap.add_argument("--overhead-el", type=float, default=0.0,
+                    help="second, UNGATED sheet elevation; 0 = do not shoot one")
     a = ap.parse_args(sys.argv[sys.argv.index("--") + 1:])
+    global TB, TAG
+    if a.mod != "townbuild":
+        import importlib
+        TB = importlib.import_module(a.mod)
+    TAG = ("_" + a.tag) if a.tag else ""
     root = os.path.join(a.repo, "renders", "art", "town")
     glbdir = os.path.join(a.repo, "assets", "buildings")
     os.makedirs(glbdir, exist_ok=True)
@@ -226,7 +280,16 @@ def main():
 
         hero_meshes, hero_all = add_hero(dx=mx.x + 0.55)
         gmat = L.mat_solid("gnd", (0.21, 0.20, 0.18), 0.95, 0.0)
-        gnd = ground(max(2.0, (mx - mn).length), gmat)
+        # *** GROUND OFF THE FOOTPRINT, NOT THE DIAGONAL. *** This was
+        # `(mx - mn).length`, and `ground()` then multiplies by 2.6: for the
+        # 2.5 m well that is a sane 11 m apron, but for the market's 14.7 x
+        # 9.3 x 4.4 district it is a 46 m slab, the camera frames THE SLAB,
+        # and the subject became a speck in the middle of an empty grey field
+        # with the Knight too small to see - which is exactly how the first
+        # market pass tripped HERO REFERENCE NOT SEEN on five views. Raising
+        # the resolution made the gate pass and did NOT make the picture good;
+        # the picture is what said so. Derived from the larger plan dimension.
+        gnd = ground(max(2.0, max(mx.x - mn.x, mx.y - mn.y) * 0.42), gmat)
         bpy.context.view_layer.update()
         allm = objs + hero_meshes + [gnd]
         mn2, mx2, pts = G.world_bounds(allm)
@@ -282,7 +345,7 @@ def main():
 
     # --------------------------------------- THE SHEET: three tiers, ONE camera
     G.purge()
-    RX, RY = 1680, 760
+    RX, RY = a.rx, a.ry
     scene, eng = scene_setup(RX, RY)
     placed, spans, x = {}, [], 0.0
     for key in TB.ORDER:
@@ -300,12 +363,16 @@ def main():
     bpy.context.view_layer.update()
     hmn, hmx, _ = G.world_bounds(hero_meshes)
     total = hmx.x
+    subj = [o for v in placed.values() for o in v]
     gmat = L.mat_solid("gnd", (0.21, 0.20, 0.18), 0.95, 0.0)
-    gv, gf = L.box(total + 1.6, 4.2, 0.12)
+    # GROUND DEPTH IS MEASURED, NOT 4.2. A fixed 4.2 m fitted the well (1.7 m
+    # deep); the market's stage 4 is 9 m deep and the four stages would have
+    # stood on a strip narrower than themselves, floating at the front and back.
+    smn, smx, _sp = G.world_bounds(subj + hero_meshes)
+    gv, gf = L.box(total + 1.6, max(4.2, (smx.y - smn.y) + 1.6), 0.12)
     gnd = L.make("ground", gv, gf, gmat)
     gnd.location = (total / 2.0, 0.0, -0.06)
     bpy.context.view_layer.update()
-    subj = [o for v in placed.values() for o in v]
     allm = subj + hero_meshes + [gnd]
     mn2, mx2, pts = G.world_bounds(allm)
     center = (mn2 + mx2) / 2.0
@@ -314,8 +381,9 @@ def main():
     cam_d = bpy.data.cameras.new("cam"); cam_d.type = 'ORTHO'
     cam = bpy.data.objects.new("cam", cam_d)
     bpy.context.collection.objects.link(cam); scene.camera = cam
-    aim_cam(scene, cam, cam_d, pts, center, radius, 24.0, 11.0, RX, RY, pad=1.05)
-    sheet = os.path.join(root, "_tiers_side_by_side.png")
+    aim_cam(scene, cam, cam_d, pts, center, radius,
+            a.sheet_az, a.sheet_el, RX, RY, pad=1.05)
+    sheet = os.path.join(root, "_tiers_side_by_side%s.png" % TAG)
     scene.render.filepath = sheet
     bpy.ops.render.render(write_still=True)
 
@@ -328,7 +396,7 @@ def main():
         for o in hero_meshes:
             o.hide_render = True
         gnd.hide_render = True
-        p = os.path.join(root, "_sil_%s.png" % key)
+        p = os.path.join(root, "_sil_%s.png" % key)   # removed after measuring
         scene.render.filepath = p
         bpy.ops.render.render(write_still=True)
         arr = G.read_png(p)
@@ -348,15 +416,15 @@ def main():
     gnd.hide_render = False
 
     sheet_px = alpha_px(sheet)
-    scene.render.filepath = os.path.join(root, "_sheet_nosubj.png")
+    scene.render.filepath = os.path.join(root, "_sheet_nosubj%s.png" % TAG)
     for o in subj:
         o.hide_render = True
     bpy.ops.render.render(write_still=True)
-    sheet_moved = moved_px(sheet, os.path.join(root, "_sheet_nosubj.png"))
+    sheet_moved = moved_px(sheet, os.path.join(root, "_sheet_nosubj%s.png" % TAG))
     for o in subj:
         o.hide_render = False
     try:
-        os.remove(os.path.join(root, "_sheet_nosubj.png"))
+        os.remove(os.path.join(root, "_sheet_nosubj%s.png" % TAG))
     except Exception:
         pass
 
@@ -365,7 +433,8 @@ def main():
     from bpy_extras.object_utils import world_to_camera_view as w2c
     buf = G.read_png(sheet)
     h, w = buf.shape[0], buf.shape[1]
-    G.draw_text(buf, "BELLMIRE TOWN SQUARE - THE WELL, TIER 1 TO 3. ONE PIVOT, ONE CAMERA, ONE SCALE.",
+    G.draw_text(buf, getattr(TB, "SHEET_TITLE",
+                "BELLMIRE TOWN SQUARE - THE WELL, TIER 1 TO 3. ONE PIVOT, ONE CAMERA, ONE SCALE."),
                 14, 12, scale=2)
     G.draw_text(buf, "HERO = KAYKIT KNIGHT, IDLE FRAME 1. HEAD BONE 1.2274, HIPS 0.3916 - MEASURED THIS RUN.",
                 14, 34, scale=2)
@@ -376,7 +445,13 @@ def main():
         t = "%s  %s" % (TB.CANON[key][0].upper(), TB.CANON[key][2].upper())
         tw = 6 * 2 * len(t)
         x0 = max(6, min(w - tw - 6, px - tw // 2))
-        y0 = h - 70 + i * 20                       # SEPARATE ROW PER TIER
+        # ROW PER TIER, COUNTED FROM THE BOTTOM. The old form was
+        # `h - 70 + i * 20`, which hardcoded THREE rows: with the market's four
+        # stages the last caption landed at h-10 and its 14-px box ran off the
+        # bottom of the buffer, so `buf[y0:y0+14]` would have measured a short
+        # slice and the LABEL gate would have scored it from pixels that are
+        # not in the picture. Anchored to h-30 so the last row always fits.
+        y0 = h - 30 - (len(spans) - 1 - i) * 20
         G.draw_text(buf, t, x0, y0, scale=2)
         boxes.append((key, x0, y0, tw, 14))
     lab = {}
@@ -407,7 +482,63 @@ def main():
     report["errors"].extend(T.ladder_gate(
         sil, list(TB.ORDER),
         {k: v["dims"][2] for k, v in report["tiers"].items()},
-        RY, growth="free"))
+        RY, growth=getattr(TB, "GROWTH", "free")))
+
+    # ---------------- THE OVERHEAD SHEET. UNGATED, AND THE ARGS SAY WHY.
+    oh = {}
+    if a.overhead_el > 0:
+        aim_cam(scene, cam, cam_d, pts, center, radius,
+                a.overhead_az, a.overhead_el, RX, RY, pad=1.05)
+        opath = os.path.join(root, "_tiers_overhead%s.png" % TAG)
+        scene.render.filepath = opath
+        bpy.ops.render.render(write_still=True)
+        for o in subj:
+            o.hide_render = True
+        npath = os.path.join(root, "_oh_nosubj%s.png" % TAG)
+        scene.render.filepath = npath
+        bpy.ops.render.render(write_still=True)
+        omoved = moved_px(opath, npath)
+        for o in subj:
+            o.hide_render = False
+        buf2 = G.read_png(opath)
+        h2, w2 = buf2.shape[0], buf2.shape[1]
+        G.draw_text(buf2, getattr(TB, "SHEET_TITLE", "") +
+                    "  OVERHEAD, AS THE STREAM SEES THE TOWN. NOT LADDER-GATED.",
+                    14, 12, scale=2)
+        oboxes = []
+        for i, (key, x0w, x1w) in enumerate(spans):
+            co = w2c(scene, cam, Vector(((x0w + x1w) / 2.0, 0.0, 0.0)))
+            px = int(co.x * w2)
+            t = "%s  %s" % (TB.CANON[key][0].upper(), TB.CANON[key][2].upper())
+            tw = 6 * 2 * len(t)
+            x0 = max(6, min(w2 - tw - 6, px - tw // 2))
+            y0 = h2 - 30 - (len(spans) - 1 - i) * 20
+            G.draw_text(buf2, t, x0, y0, scale=2)
+            oboxes.append((key, x0, y0, tw, 14))
+        olab = {k: int((buf2[y:y + bh, x:x + bw, 3] > 0.03).sum())
+                for k, x, y, bw, bh in oboxes}
+        G.write_png(opath, buf2)
+        oh = {"path": os.path.relpath(opath, a.repo).replace("\\", "/"),
+              "az": a.overhead_az, "el": a.overhead_el,
+              "opaque_px": alpha_px(opath), "subject_moved_px": omoved,
+              "border_alpha_px": border_px(opath), "label_px": olab,
+              "ladder_gated": False,
+              "why_ungated": "ladder_gate's scale floor and px/m check are "
+                             "calibrated at el 11; above that a tier's pixel "
+                             "height is height*cos(el)+depth*sin(el) and both "
+                             "read the footprint as a scale error. Judged by eye."}
+        if omoved < 4000:
+            report["errors"].append("OVERHEAD SHEET SUBJECTS NOT SEEN: %d px" % omoved)
+        if oh["border_alpha_px"] > 0:
+            report["errors"].append("OVERHEAD SHEET BORDER %d - clipped"
+                                    % oh["border_alpha_px"])
+        if not olab or min(olab.values()) == 0:
+            report["errors"].append("OVERHEAD SHEET LABEL EMPTY: %s" % olab)
+        try:
+            os.remove(npath)
+        except Exception:
+            pass
+    report["overhead_sheet"] = oh
 
     report["sheet"] = {"path": os.path.relpath(sheet, a.repo).replace("\\", "/"),
                        "opaque_px": sheet_px, "subject_moved_px": sheet_moved,
@@ -416,7 +547,7 @@ def main():
                        "spans": [[s[0], round(s[1], 3), round(s[2], 3)] for s in spans]}
     report["engine"] = eng
     report["verdict"] = "GREEN" if not report["errors"] else "RED"
-    with open(os.path.join(root, "_report.json"), "w") as f:
+    with open(os.path.join(root, "_report%s.json" % TAG), "w") as f:
         json.dump(report, f, indent=1)
     print("TOWNBUILD " + json.dumps(report))
 

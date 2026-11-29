@@ -312,6 +312,306 @@
       "gold": 75,
       "smithy_level": 3,
       "tier": 2
+    },
+    "w_blade_emberline": {
+      "output": "w_blade_emberline",
+      "materials": {
+        "guild_steel_ingot": 2,
+        "ember_coal": 2,
+        "iron_ore": 2
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_blade_lamplit": {
+      "output": "w_blade_lamplit",
+      "materials": {
+        "guild_steel_ingot": 2,
+        "lamp_glass": 1,
+        "rune_slate": 2
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_blade_lamp_etched_dagger": {
+      "output": "w_blade_lamp_etched_dagger",
+      "materials": {
+        "guild_steel_ingot": 1,
+        "lamp_glass": 2,
+        "tanned_hide": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_blade_bellsteel_knife": {
+      "output": "w_blade_bellsteel_knife",
+      "materials": {
+        "bellsteel_bar": 2,
+        "tanned_hide": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_axe_runed_hewer": {
+      "output": "w_axe_runed_hewer",
+      "materials": {
+        "guild_steel_ingot": 2,
+        "rune_slate": 2,
+        "hazel_heartwood": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_axe_emberhaft": {
+      "output": "w_axe_emberhaft",
+      "materials": {
+        "ember_coal": 2,
+        "hazel_heartwood": 2,
+        "iron_ore": 2
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_axe_lamp_etched_greataxe": {
+      "output": "w_axe_lamp_etched_greataxe",
+      "materials": {
+        "guild_steel_ingot": 2,
+        "lamp_glass": 2,
+        "hazel_heartwood": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_axe_bellyard_greataxe": {
+      "output": "w_axe_bellyard_greataxe",
+      "materials": {
+        "bellsteel_bar": 2,
+        "timber": 2,
+        "iron_ore": 2
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_arcane_runewrapped_staff": {
+      "output": "w_arcane_runewrapped_staff",
+      "materials": {
+        "rune_slate": 2,
+        "hazel_heartwood": 2,
+        "linen_thread": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_arcane_emberwand": {
+      "output": "w_arcane_emberwand",
+      "materials": {
+        "ember_coal": 2,
+        "hazel_heartwood": 1,
+        "linen_thread": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_arcane_lamp_chased_mace": {
+      "output": "w_arcane_lamp_chased_mace",
+      "materials": {
+        "lamp_glass": 2,
+        "bell_bronze": 2,
+        "hazel_heartwood": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_arcane_rune_banded_mace": {
+      "output": "w_arcane_rune_banded_mace",
+      "materials": {
+        "rune_slate": 2,
+        "bell_bronze": 1,
+        "iron_ore": 2
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_ranged_runed_arbalest": {
+      "output": "w_ranged_runed_arbalest",
+      "materials": {
+        "rune_slate": 2,
+        "guild_steel_ingot": 1,
+        "hazel_heartwood": 2,
+        "waxed_cord": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_ranged_emberbolt": {
+      "output": "w_ranged_emberbolt",
+      "materials": {
+        "ember_coal": 2,
+        "guild_steel_ingot": 1,
+        "hazel_heartwood": 1,
+        "waxed_cord": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_open_runed_wraps": {
+      "output": "w_open_runed_wraps",
+      "materials": {
+        "rune_slate": 2,
+        "linen_thread": 3,
+        "tanned_hide": 1
+      },
+      "gold": 200,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "a_runed_vestment": {
+      "output": "a_runed_vestment",
+      "materials": {
+        "rune_slate": 2,
+        "linen_thread": 3,
+        "wool_cloth": 2
+      },
+      "gold": 220,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "a_emberleather": {
+      "output": "a_emberleather",
+      "materials": {
+        "ember_coal": 2,
+        "tanned_hide": 4,
+        "waxed_cord": 1
+      },
+      "gold": 220,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "a_plate_of_the_wall": {
+      "output": "a_plate_of_the_wall",
+      "materials": {
+        "bellsteel_bar": 3,
+        "guild_steel_ingot": 2,
+        "tanned_hide": 2
+      },
+      "gold": 220,
+      "smithy_level": 4,
+      "tier": 3
+    },
+    "w_blade_wyrmfang": {
+      "output": "w_blade_wyrmfang",
+      "materials": {
+        "dragon_tooth": 1,
+        "wyrm_scale": 1,
+        "guild_steel_ingot": 3
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_blade_sunderfang": {
+      "output": "w_blade_sunderfang",
+      "materials": {
+        "dragon_tooth": 1,
+        "bellsteel_bar": 2,
+        "ember_coal": 2
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_axe_dragontooth_axe": {
+      "output": "w_axe_dragontooth_axe",
+      "materials": {
+        "dragon_tooth": 2,
+        "hazel_heartwood": 2,
+        "bellsteel_bar": 1
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_arcane_dragontooth_staff": {
+      "output": "w_arcane_dragontooth_staff",
+      "materials": {
+        "dragon_tooth": 1,
+        "hazel_heartwood": 3,
+        "rune_slate": 2
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_arcane_dragontooth_mace": {
+      "output": "w_arcane_dragontooth_mace",
+      "materials": {
+        "dragon_tooth": 1,
+        "bell_bronze": 2,
+        "rune_slate": 1
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_ranged_dragontooth_arbalest": {
+      "output": "w_ranged_dragontooth_arbalest",
+      "materials": {
+        "dragon_tooth": 1,
+        "hazel_heartwood": 2,
+        "waxed_cord": 2,
+        "bellsteel_bar": 1
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "w_open_dragontooth_staff_open": {
+      "output": "w_open_dragontooth_staff_open",
+      "materials": {
+        "dragon_tooth": 1,
+        "hazel_heartwood": 3,
+        "linen_thread": 2
+      },
+      "gold": 600,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "a_wyrmhide_coat": {
+      "output": "a_wyrmhide_coat",
+      "materials": {
+        "wyrm_scale": 3,
+        "tanned_hide": 3,
+        "waxed_cord": 2
+      },
+      "gold": 660,
+      "smithy_level": 4,
+      "tier": 4
+    },
+    "a_warded_plate_a": {
+      "output": "a_warded_plate_a",
+      "materials": {
+        "wyrm_scale": 2,
+        "bellsteel_bar": 3,
+        "guild_steel_ingot": 2
+      },
+      "gold": 660,
+      "smithy_level": 4,
+      "tier": 4
     }
-  }
+  },
+  "_note_c260": "C-260 (content, 28 Nov 2026): tiers 3-4 added, 27 recipes, every remaining forged-route piece of tier 3 (very rare) and tier 4 (legendary). All smithy_level 4 because SHOP_MAX_LEVEL is 4 today; a legendary should want a level above the very-rare one, so game build may raise tier 4 to 5 if a fifth smithy level is ever added. gold is an opening bid (tier 3 about 200, tier 4 about 600) to tune. Tier 5 and artifacts are found, never crafted, and nothing here is."
 }

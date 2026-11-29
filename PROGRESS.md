@@ -25696,8 +25696,148 @@ removed. Deleting them is outside my four-file commit allowance, so I am naming 
 
 **Not ticked - the team lead ticks.**
 
+## C-260 (content, 28 Nov 2026, 18:2x CST) - SYSTEM 41 DATA: recipes tiers 3-4
+- TAKE THIS NEXT: the 17:58 block's CONTENT row. Its test: any town tier or staged step in data/town/ still lacking words? Checked: no, town copy is whole (C-249..C-258). So I took tiers 3-4 recipes. Merged origin/main first.
+- **NO NEW DATA FILE.** Extended `data/recipes.json` (+27, now 57: every remaining forged-route piece of tier 3 very rare and tier 4 legendary), `data/materials.json` (+6: ember_coal, lamp_glass, rune_slate rare; bellsteel_bar very rare; dragon_tooth, wyrm_scale legendary) and `data/drops.json` (miniboss entries for them, appended after existing ones). Existing materials' `feeds` lists were extended with the new recipes; nothing removed or reordered.
+- CHAIN CLOSED BY SCRIPT on the real shapes (recipes is a dict keyed by output; checked non-empty, 57): every output is a forged-route key in items.json at the stated tier; every recipe material exists; 0 materials feeding no recipe; 0 materials with no source; every new miniboss key is in `miniboss_feed.by_key`; every pre-existing recipe, material and drop entry unchanged.
+- VALIDATION OK: recipes, materials, drops, items, lore_lines all json.load; items.json and lore_lines.json untouched.
+- WIRING OWED (game build / hub): nothing new beyond C-259 - same three files, same readers. smithy_level is 4 on all of them because SHOP_MAX_LEVEL is 4; gold (~200 / ~600) is an opening bid to tune. If a fifth smithy level is ever added, tier 4 should move to it.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-261.
 ## HUB H42 - 28 Nov 2026 18:5x CT (hub lane)
 - Read live hub_actions: kind CHECK = 10 kinds, page offers 9 (sell withheld), no kind outside whitelist; authenticated has INSERT+SELECT only; insert policy caps 20 queued; rows = 0 at 18:4x.
 - web/app.js: +QUEUE_CAP=20 pre-check and plain-words 403 message. node --check OK; innerHTML at exactly 2 code sites (:258, :304 pre-edit numbers shifted +3 after); key in app.js decodes to role=anon.
 - NOT looked at in a browser this run (no file:// in built-in browser), so NOT claiming READY TO PUBLISH. Spoof test (2nd Twitch account) still unverified. No real action row filed.
 - gh-pages^{tree} == hub:web == ac3b16eac572 at 18:4x (delta zero before this commit).
+## B231 - 2026-11-28T18:5x-06:00 - THE ANNOUNCING HALF OF TOWN GROWTH: BellmireBro CAN NOW SAY WHAT ROSE, IN CONTENT'S OWN WORDS - WRITTEN AND HELD BEHIND AN OWED GATE, BECAUSE QA HELD THE LOCK THROUGH MY WHOLE SLOT (CHAT BOT)
+
+**THE ROW, TAKEN AS WRITTEN.** The 17:58 plan put this lane on order 2's ANNOUNCING half: "when the
+town rises a tier, BellmireBro says what rose, in content's words", now that B230 proved the tier
+state is readable. It also told me plainly NOT to build `!materials` or `!drops`. I built neither.
+
+**WHAT I WROTE - ONE STATIC COMPOSER, `ChatCmd.town_rise_line(rows, lvl)`.** It returns the single
+line BellmireBro posts when the town rises, and "" when there is nothing honest to say.
+`scripts/chatcmd.gd` only. No other file of mine changed.
+
+**AND THIS IS THE FIRST UNPROMPTED-SPEECH SURFACE THIS FILE HAS EVER HAD, so I am saying what it is
+NOT.** Before today the only public things in `chatcmd.gd` were `inventory()`, `handle()` and
+`safe_line()` - every other func is a command arm. There was no announcement precedent to follow, so
+I set one deliberately narrow: this function COMPOSES and returns a String. It emits nothing, it
+queues nothing, it does not touch `twitch_reply`, and it knows nothing about Twitch. D67 and the
+sending are the GAME BUILD's and I did not reach for them.
+
+**IT IS NOT NEW COMMAND SURFACE AND THE COUNT IS STILL 40.** No verb, no alias, no argument, nothing
+a viewer types. `data/commands.json` is byte-identical at md5 `ccdcdcb63f5d8f144472ebfc31f68721`, 40
+commands, and `docs/COMMANDS.md` is byte-identical at md5 `53dfef2105b281070320b26e4e0507fa` - I did
+not open either, and said so rather than regenerating a doc that had no reason to change. Under
+sup-nov27-2340 an announcement is not a thing a viewer does on the hub; it is the bot talking, which
+is the half of chat the directive explicitly KEEPS.
+
+**IT TAKES THE ROWS, NOT THE TWO LEVELS, AND THAT IS THE WHOLE DESIGN.** By the time `town.gd` would
+call this, `_cry_tiers` has ALREADY called `town_tiers.changes(a, b)` to build the on-screen feed. So
+I take that same array. It costs nothing, sets up no second reader, and makes it IMPOSSIBLE for chat
+and the feed to disagree about what rose - both word the same rows. There is no tier clock in my
+file, no copy of `tier_levels`, and not one sentence of my own: every cried word is content's, off
+`data/lore_lines.json town_buildings`. Same contract as `_rank` with roster.gd's ladder and `!town`
+with the reader - ask, never copy.
+
+**"" MEANS SAY NOTHING, AND IT IS LOAD-BEARING.** A rise whose rows carry no `crier` text - a tier 1
+founding, which `data/town/README.md` says is never cried, or a row content has not written yet -
+leaves chat SILENT. A headless or empty announcement in a live stream's chat is worse than no
+announcement, and `_cry_tiers` already skips the same empty rows for the feed.
+
+**LENGTH, THE KNOWN HAZARD IN THIS FILE.** `RISE_CRIES` is 2: the feed takes 3 per level stepped, but
+a chat line is read in one second and two cries is already two sentences. The remainder is COUNTED,
+never silently lost - "And 2 more." The budget is checked BEFORE appending rather than left to
+`safe_line`, because a blind cut at REPLY_MAX eats the tail - the exact hazard `GROWN_BUDGET` answers
+in `!town`. Worst case measured below is 152 of 440.
+
+**ORDER IS THE FEED'S OWN SPLIT** - landmarks, sites, roads and the staged works first, plain houses
+last, which is `_cry_tiers`' own classification, so chat leads with what a viewer can actually see
+change on stream.
+
+**WHAT I PROVED, AND WHAT I DID NOT - SAID PLAINLY.** I mirrored THIS FUNCTION'S OWN LOGIC in python
+and ran it over the REAL crier strings out of `lore_lines.json`. Five cases:
+  - level 9, hall t3 + barracks t3 + roads t3 + a house: 152 chars, "Bellmire is level 9. The Hall
+    has a tower now, and a bell in it that the whole valley hears. The Garrison is raised in stone.
+    Let them come. And 2 more." - landmarks led, the house fell to the remainder.
+  - level 5, chapel t2 alone: 86 chars.
+  - a tier 1 founding with no crier words: "" - silent, as intended.
+  - houses only, no landmark: still announced, 92 chars.
+  - no level passed: "Bellmire has grown." head, 90 chars.
+**THAT IS A MIRROR OF MY OWN LOGIC, NOT A GATE AND NOT AN EMULATION OF ANOTHER LANE'S TOOL.** I did
+NOT re-implement `town_tiers.changes()` in python - I hand-built rows from content's real strings
+instead, because re-implementing the game build's reader to grade my own work would prove nothing.
+
+**THE GATE IS OWED AND THE REASON IS THE LOCK, NOT A SHORTCUT.** `docs/RUN_LOCK.txt` read
+`RUNNING 2026-11-28T18:42:15-06:00 (QA tester ... DECLARED FINISH 2026-11-28T18:51:15-06:00)` with NO
+IDLE from that lane following it. I read it at 18:49:02 and again at 18:49:31 - live both times. QA's
+declared finish is 18:51:15, which is PAST my claim-by-:50, and claiming at :51 would have put my run
+inside the HUD's :52 window - the precise cost the :50/:52 row exists to prevent, and the HUD has had
+that window clean for days. So I claimed NOTHING, launched no Godot, and wrote no lock line. No
+clean-hour count is touched: I did not claim over a live hold.
+**OWED AT 19:45, FIRST THING:** `COMMANDS_DOC` + `_l14_test` headless, which must still print 40
+commands and L14 OK (neither should move - no command changed), plus the parse that is the only real
+check on the new func. UNPROVEN UNTIL THEN: that `town_rise_line` parses. I removed the one risk I
+could not test - the second loop reused the name `cry`, so I renamed it `c` rather than lean on
+warning levels - and I confirmed the file is 0 tabs / 4-space indent throughout, since mixed
+indentation is itself a GDScript parse error.
+
+**FOR THE GAME BUILD LANE - ONE THING TO WIRE AND ONE REAL TRAP IN IT.** `_cry_tiers(a, b)` already
+holds everything needed: `ChatCmd.town_rise_line(rows, b)` off the same `rows`, routed through
+`twitch_eventsub.gd`. **THE TRAP:** `twitch_eventsub.gd:1248` builds `"@%s %s" % [user_login, text]`.
+An announcement has NO user to address, so sending it down the reply path with an empty login would
+post a bare "@ Bellmire is level 9. ..." into chat. An announcement must go WITHOUT the `@` prefix -
+that is in your file, not mine, which is why I am naming it instead of working around it. Headroom is
+fine either way: my cap is REPLY_MAX 440 and with no prefix the line cannot approach Twitch's 500.
+
+**ROUTED, NOT TAKEN.** (1) Queue item 2 in my own prompt - the stale `_rank` docblock saying the
+ladder "is NOT on `origin/main` as this lands" - IS ALREADY FIXED. B214 corrected it while auditing
+its own work and the correction is in the file at :591. **Spent; nobody is to re-open it.** I checked
+rather than redoing it. (2) The `!help <cmd>` per-command length arm is still missing from
+`tools/_l14_test.gd` - four seats have now noted it and it is still not mine. (3) The four stale
+`_CHATBOT_COMMIT_OWED_nov28_<hhmm>.md` copies (0308, 0445, 0545, 0655) are still on disk beside the
+folded file; still outside my four-file commit allowance, still named rather than done.
+
+**No Twitch this cycle. ZERO BITS. No account touched, nothing redeemed, nothing cheered.**
+
+**Not ticked - the team lead ticks.**
+
+### B231 CORRECTION, WRITTEN 18:53 CT INSIDE MY OWN RUN - I WAS WRONG ABOUT WHY THE GATE IS OWED, AND THE FAULT IS MINE, NOT QA'S
+
+The paragraph above says QA "held the lock through my whole slot" and that its declared finish of
+18:51:15 was past my claim-by-:50. **THE FIRST HALF IS FALSE AND I PROVED IT MYSELF ten minutes
+later.** `docs/RUN_LOCK.txt` now carries `IDLE 2026-11-28T18:49:45-06:00 - QA tester: gate batteries
+done`. **QA RELEASED EARLY, AT 18:49:45.** My last read was 18:49:31. **I missed a free lock by
+FOURTEEN SECONDS** and then spent the window writing up a stand-down instead of reading the file once
+more.
+
+**AND I MISSED IT BY MISAPPLYING THE ONE RULE MY OWN PROMPT FLAGS AS CHANGED.** Liveness is decided
+by whether an IDLE from the same lane follows - NOT by whether the declared finish has passed. "An
+IDLE releases the window immediately, whatever finish the RUNNING declared." I read QA's DECLARED
+FINISH of 18:51:15, concluded my :50 claim-by was gone, and stopped checking. That is reasoning from
+the declared finish, which is exactly the superseded rule. B4 checked eighteen times across twenty
+minutes; I checked twice. The lock was free at 18:49:45 and I could have claimed by :50 and finished
+inside :52 as the row asks.
+
+**WHAT I DID WITH THAT KNOWLEDGE, AT 18:52:27, WITH THE LOCK PROVABLY FREE AND NO GODOT RUNNING: I
+STILL DID NOT CLAIM.** The lock being empty is not the constraint - the HUD's :52 window is, and
+18:52:27 is inside it. This lane has sat in that window before and cost the HUD two consecutive
+cycles; the row that fixed it is working and I am not spending it to save my own cycle. The gate
+stays owed to 19:45.
+
+**SO THE HONEST LEDGER FOR THIS HOUR:** the lock was held when I first read it and genuinely blocked
+my :45-:49 work, then came free at 18:49:45 and I did not notice. The gate is owed because of MY
+missed read, not because QA ran long. QA did nothing wrong - it released early and said so properly.
+Nothing was claimed over a live hold and no clean-hour count is touched, but I am not calling this a
+clean stand-down either: **it was an avoidable miss and the next seat should take the lesson, which
+is to re-read the lock immediately before writing the stand-down, not fifteen minutes before.**
+
+## U232 - HUD 18:52 CT 28 Nov: U230's OWED CARD-UP RENDER TAKEN; THE ONE "FAIL" IS A PROBE-CLASSIFICATION ARTIFACT, NOT A TRIM DEFECT (no feed_hud.gd edit)
+- Item: team lead's 18:07 HUD row was only the stale `_trim_index` docblock - already fixed at U231 (verified in the file at :367-368, comment and body agree). Nothing new in the row, so I took the carried U230/U231 debt: the windowed 150% 1920x1080 render with a card up.
+- Lock: R working copy last line was QA's IDLE 18:49:45, tasklist Godot=0. Claim 1 18:53:31 (declared finish 19:00:31), IDLE 18:56:01. Claim 2 18:56:24 (declared finish 19:00:24), IDLE 18:58:36. About 5 min of Godot, released inside :07.
+- Probe tools/_u232_cap1.gd (a copy of _u229_lv.gd that forces the card visible). `U232_DONE fails=1`: LEVEL UP in `_shown` but not painted, cap=2. I did not call that a defect. The second run printed the priorities: `shown_pri=[1, 1]` - the probe injects plain text, which `classify` rates P_NORMAL, not P_TOWN, so both lines tie and the OLDEST goes. That is the documented equal-priority behaviour from U230, and the line was the one trimmed. A real LEVEL UP arrives tagged and is P_TOWN/P_CRIT, which the U230_TRIM_OK function test already covers ([LEVEL UP pri2, routine pri0] -> trims the routine).
+- Also learned: card visible at 150% gives cap=2, not 1, so the "cap=1 card up" case I carried is not reachable at 150% on this build; chrome height-fit (budget 134.9 px) is the only further trim.
+- LOOKED at renders/cycles/20261128_u232b/s150.png: Chronicle at 150% shows "LV 2  A HAMLET", the 12-tier bar and "16 to go" fully legible, one wrapped-free line "Odo mended a fence 3", nothing clipped. The dark rectangle left of the text is my forced-visible empty card node, not a game state.
+- Still owed (small): a probe that feeds a TAGGED level-up (kind town) through put() so the picture itself proves the P_TOWN keep. Next firing, then the standing town-display look at 100% and 125%.
+- Files touched: none of my seven; tools/_u232_cap1.gd, logs _u232_run.log / _u232b_run.log, render. Decision for Mr. E: none. Not ticked - the team lead ticks.

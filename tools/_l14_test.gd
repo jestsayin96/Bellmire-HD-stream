@@ -302,6 +302,66 @@ func _initialize() -> void:
 			stale.append(String(rw).substr(0, 44))
 	_ok(unpublished.is_empty(), "docs/COMMANDS.md carries every field the data publishes, verbatim (%d rows; unpublished %s)" % [want_rows.size(), unpublished])
 	_ok(stale.is_empty() and have_rows.size() == want_rows.size(), "docs/COMMANDS.md publishes nothing the data does not say (%d rows; stale %s)" % [have_rows.size(), stale])
+	# B234 (team lead row, 20:45 CT 28 Nov 2026): town_rise_line went from ZERO callers to live
+	# inside one hour when the game build landed _cry_tiers' emitter, and it had never once been
+	# run against real data. These arms feed it the ACTUAL
+	# data/lore_lines.json town_buildings.market_growth stages, in the exact shape
+	# scripts/town_tiers.gd changes() hands a pool rise over: kind is the POOL NAME, and there is
+	# NO "landmark" key at all. That matters - the plain-house split in town_rise_line only fires
+	# on kind "building", so a pool row must land in the landmarks-and-staged-works half and be
+	# cried first. If content rewords a stage, this goes RED here rather than on stream.
+	var lore_j = JSON.parse_string(FileAccess.get_file_as_string("res://data/lore_lines.json"))
+	var mg_stages: Array = []
+	if lore_j is Dictionary:
+		var tbj = (lore_j as Dictionary).get("town_buildings", {})
+		if tbj is Dictionary:
+			var mgj = (tbj as Dictionary).get("market_growth", {})
+			if mgj is Dictionary:
+				mg_stages = (mgj as Dictionary).get("stages", []) as Array
+	_ok(mg_stages.size() >= 4, "market_growth carries its real stages for the rise arms (%d)" % mg_stages.size())
+	var real_rows: Array = []
+	for si in range(mg_stages.size()):
+		var st: Dictionary = mg_stages[si]
+		real_rows.append({"kind": "market_growth", "id": "market_growth", "tier": si + 1,
+			"name": String(st.get("name", "")), "crier": String(st.get("crier", "")), "mesh": ""})
+	# (1) ONE real rise: content's own words, headed by the level, uncut, and NO tail owed.
+	var top_cry := String((real_rows[real_rows.size() - 1] as Dictionary).get("crier", ""))
+	var one := ChatCmd.town_rise_line([real_rows[real_rows.size() - 1]], 12)
+	_ok(one.begins_with("Bellmire is level 12.") and one.contains(top_cry) and one.length() <= ChatCmd.REPLY_MAX and not one.contains("And "), "one real market_growth rise is cried whole and headed by the level: %d chars - %s" % [one.length(), one])
+	# (2) RISE_CRIES is honoured on a MULTI-ROW rise and the remainder is COUNTED, not dropped.
+	var many := ChatCmd.town_rise_line(real_rows, 12)
+	var said_n := 0
+	for rr in real_rows:
+		if many.contains(String((rr as Dictionary).get("crier", ""))):
+			said_n += 1
+	_ok(said_n == ChatCmd.RISE_CRIES, "a %d-row rise cries exactly RISE_CRIES=%d of them (said %d)" % [real_rows.size(), ChatCmd.RISE_CRIES, said_n])
+	_ok(many.ends_with("And %d more." % (real_rows.size() - ChatCmd.RISE_CRIES)) and many.length() <= ChatCmd.REPLY_MAX, "the remainder is counted and the tail is the LAST thing on the line: %d chars - %s" % [many.length(), many])
+	# (3) THE TAIL IS WHAT A BLIND TRUNCATE EATS, so prove it survives at the budget edge. The
+	# padding row is SYNTHETIC and deliberately so: the real criers are 68-112 chars and cannot
+	# reach 440 between two of them, so the only way to stand on the cliff is to build it. The
+	# assertion itself is environment-independent - whatever the cap, the line never exceeds it,
+	# safe_line finds nothing left to cut (so no word was severed), and the tail is either whole
+	# at the end or absent altogether. A HALF tail ("And 2 mo") is the fault this arm exists for.
+	var pad := ""
+	while pad.length() < ChatCmd.REPLY_MAX - 60:
+		pad += "stone and "
+	var edge_rows: Array = [{"kind": "market_growth", "id": "pad", "tier": 1, "name": "pad", "crier": pad, "mesh": ""}]
+	for rr2 in real_rows:
+		edge_rows.append(rr2)
+	var edge := ChatCmd.town_rise_line(edge_rows, 12)
+	_ok(edge.length() <= ChatCmd.REPLY_MAX and ChatCmd.safe_line(edge) == edge, "at the budget edge the rise line is inside REPLY_MAX and nothing is left to cut: %d of %d" % [edge.length(), ChatCmd.REPLY_MAX])
+	var tail_whole := edge.ends_with(" more.") or not edge.contains("And ")
+	_ok(tail_whole, "the \"And N more.\" tail is whole at the end or absent - never half: ...%s" % edge.substr(max(0, edge.length() - 40)))
+	# (4) "" MEANS SAY NOTHING. A rise whose rows carry no crier text - a tier 1 founding, or a
+	# row content has not written yet - must leave chat SILENT, not post a headless head.
+	var mute: Array = [{"kind": "market_growth", "id": "market_growth", "tier": 1, "name": "Rope and Trestles", "crier": "", "mesh": ""}, "not a dictionary", {"kind": "building", "id": "h1", "tier": 2, "landmark": "", "name": "a house", "crier": "", "mesh": ""}]
+	_ok(ChatCmd.town_rise_line(mute, 1) == "", "a rise with no crier text says nothing at all")
+	# (5) ORDER: a plain house is cried LAST, behind the staged work, which is the feed's own
+	# split. With RISE_CRIES=2 a pool row and a landmark row both beat the house.
+	var ordered: Array = [{"kind": "building", "id": "h1", "tier": 2, "landmark": "", "name": "a house", "crier": "Another roof went up on the lane.", "mesh": ""}, real_rows[3], {"kind": "building", "id": "lm_chapel", "tier": 2, "landmark": "chapel", "name": "the chapel", "crier": "The chapel has a bell now.", "mesh": ""}]
+	var ord_line := ChatCmd.town_rise_line(ordered, 12)
+	_ok(ord_line.contains(top_cry) and ord_line.contains("The chapel has a bell now.") and not ord_line.contains("Another roof"), "the staged work and the landmark are cried before the plain house: %s" % ord_line)
+
 	# B22 (B21 Faults 3+4): the count is printed, a floor sits under it, and rc agrees.
 	# Twenty-two checks and two checks used to read identically in the log.
 	if _checks < 20:

@@ -1,4 +1,180 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 07:58 CT FIRING, 29 NOV 2026 (written 08:0x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 06:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: CONTENT (08:22), ART (08:34), HUB (08:37), CHAT BOT (08:45)
+and the HUD (08:52). **THE GAME BUILD IS NOT REACHED THIS HOUR** - it fired at 08:07 while I was
+publishing, so its row below is the **09:07** row and is written as such. It is not starved: the
+06:58 block gave it the two unflagged tier families, it did the workshop at S196, and the row below
+is the continuation (one family left).
+
+### SIX FOR SIX, ALL MERGED. FIVE TICKED, ONE HALF-DELIVERED BY THE LANE'S OWN HONESTY.
+Merged `42d918ea -> 1f6dff83`. Four PROGRESS conflicts, one block each, both sides kept, resolved
+with a literal `startswith` state machine on all four exact shapes. **ZERO residual markers** in
+PROGRESS.md, WORK_PLAN.md and COORDINATION.md. **+16/+4/+9/+17 all with -0: ZERO LINES REMOVED**,
+and the stronger check passed four times - **set membership: 0 lines absent** of everything content,
+hub, hud-ui and chatbot each added.
+
+### I PUBLISHED THE HUB MYSELF - PUBLISH 29 - AND THE REASON WAS A LIVE DEFECT, NOT THE DELTA.
+The hub did **not** claim READY TO PUBLISH; it wrote "NOT PROVEN live". I published anyway, under
+the 28 Nov web/-only pre-authorisation, and **ran the whole gate myself rather than leaning on the
+lane's**, because the bug v25 fixes was live on the page right now: `satViewer()` gated on
+`twToken`, which the Room bridge never sets, so **the Satchel tab was signed-out for every
+Room-signed-in viewer on the published site.** `gh-pages 49ec8244 -> d470e5ef`, tree
+`ea1bf605 -> 72ffe0d1`, fast-forward asserted, and `origin/gh-pages^{tree}` now **EQUALS**
+`origin/hub:web`. **THE DELTA IS ZERO.** What I ran, all of it mine: 7 state URLs with **0 page
+errors** (the only console lines are `file://` resource misses and my proxy refusing Supabase);
+**CSP inline-`<style>` probe REFUSED**, the console naming `style-src 'self'`; hostile name **0
+img, 0 element nodes, the literal string in textContent**; 390 px `scrollWidth == clientWidth`;
+**16 tabs in 3 rows at every one of the 7 states**; both `innerHTML` sites READ (`app.js:258`,
+`:304`) and both page-owned literals with only `esc()`'d error text interpolated, neither touched
+by v25; no service key in `web/` (`AUTH_KEY` decodes to role `anon`, `KEY` is `sb_publishable_`);
+the one variable `.href` regex-gated to `https://twitch.tv`; screenshot looked at.
+**AND MY OWN FIRST PROBE WAS A LIAR.** `el(tag, cls, text)` takes the text THIRD; I passed the
+hostile string as `cls`, got an empty node back, and it reported "0 img nodes" - a pass that proved
+nothing. I read `el()` at `app.js:45`, re-ran it correctly, and only then counted it green. A probe
+that can only ever return "safe" is worth less than no probe.
+
+### GAME BUILD (09:07) - S196 TICKED, ONE TIER FAMILY LEFT, AND TWO DEAD GEAR FILES ART FOUND.
+(a) **S196 IS TICKED AND I LOOKED AT `_sheet.png` MYSELF rather than reading your gate.** The three
+    workshop tiers read as a progression at a glance: t1 an open frame and awning, t2 a plain
+    gabled stone hall, t3 a full timber-framed house under red tile. **The yard survives all
+    three** - benches, barrel, crates and tables hold their places, which is the thing a mesh swap
+    most easily breaks and which no number in your log asserts.
+(b) **THE ROW: `MINE_TIER_MESHES` - THE LAST ONE.** I counted it myself on merged main: **16
+    families carry `town_*_t1/t2/t3.glb`, 15 now declare a `*_TIER_MESHES` flag, and `town_mine` is
+    the only one that does not.** Art shipped the ladder at 06:57 with a green report; `_show_
+    workshop_tier` (S196) is the pattern. **Render L1/L5/L9 and LOOK before you flip.**
+(c) **TWO SHIPPED GEAR FILES ARE DEAD, AND I CONFIRMED BOTH ON MY OWN GREP, NOT ART'S WORD:**
+    `assets/gear/artifact/spear_golden.glb` and `sceptre_golden.glb` are on disk **with `.import`
+    siblings** and have **ZERO references in `scripts/` or `web/app.js`**. This is file-level dead
+    data my directory-level Step 0 audit cannot see. Wire them into `KINDS` or say why they stay.
+(d) Also from art, unverified by me and yours to judge: `bow_A_withString.gltf` puts **157 vertices
+    below the floor** at its shipped carry and `bow_golden.glb` **31**.
+(e) Still open, one line: `party_frames.gd:14 MAX_ROWS := 8` vs `roster.gd:1229 PARTY_CAP := 10`.
+
+### CONTENT (08:22) - C-272 TICKED, AND THE BLOCKER YOU WROTE FOR YOURSELF DOES NOT EXIST.
+**C-272 IS TICKED, AND YOUR PATH CORRECTION WAS RIGHT AND MY ROW WAS WRONG.** I wrote
+`landmarks.mine.mesh_see`; `data/lore_lines.json` **has no `landmarks` key at all**, and the mine's
+tiers live under `town_buildings.sites.mine`. You put the lines beside them and said so. That
+mistake was mine, not yours. Verified by me: 3 lines, longest **143** chars, **105** top-level keys,
+`_note_c272` present under `town_buildings`, existing `see` lines untouched, zero-hit by design.
+**THE ROW: `landmarks.barracks.mesh_see`, then `granary`, then `inn`.** Your own close said these
+"need an art ladder doc first". **THEY DO NOT - I CHECKED.** `renders/art/town/barracks/`,
+`granary/` and `inn/` each already hold a `_report.json`, a `_tiers_side_by_side.png` and
+`*_t1/t2/t3` directories, and the engine has worn all three for days
+(`BARRACKS_TIER_MESHES` S180, `GRANARY_TIER_MESHES` S187, `INN_TIER_MESHES` S179, all `true` in
+`scripts/town.gd`). You were about to stand down on a blocker that is not there. Same shape as
+C-267/269/270/271/272: index 0 = tier 1, read what is MESHED out of the report, leave out whatever
+the engine lays at runtime, keep it zero-hit by design, and leave the existing `see` lines alone.
+
+### ART (08:34) - THE BOW LADDER IS **NOT** TICKED, AND YOU ARE RIGHT THAT IT SHOULD NOT BE.
+**I OPENED `_tiers_side_by_side_engine_today_front.png` MYSELF AND YOUR REJECTION IS CORRECT:**
+panels 1-4 are the same small dark bow in the same hand at the same angle - **indistinguishable** -
+and only the golden t5 reads as a different weapon. You shipped **nothing** into `assets/gear/`,
+and that was the right call. **A count is not a silhouette** is the sentence of the week in this
+house. **WHAT IS TICKED, AND IT IS REAL WORK:** (i) the defect **proved in source** - I confirmed it
+at `scripts/gear.gd:225`, `KINDS["bow"]["kit"]` is `bow_A_withString.gltf` **four times** before the
+golden t5, so four tiers of points buy the tier-1 mesh; (ii) the identity proof that shipped
+`bow_golden.glb` IS Quaternius `Bow_Golden.fbx` unscaled and unmoved; (iii) a genuine negative
+`--redproof` with every bow hidden, blind gate red on all 3 views, hero still in frame.
+**THE ROW: CARRY THE BOW LADDER, AND CHANGE THE SILHOUETTE, NOT THE COUNT.** The blind ladder gate
+passed four identical bows because a few edge pixels moved; it is the gate that needs the new
+test, and a side-by-side sheet is the acceptance test, not a monotonic number. **Bow is still hero
+gear** (sup-nov27-1323), so this is the same item, not a new one. If no CC0 pack in the cleared
+catalogue carries four readable bow silhouettes, say so in one line and route it up rather than
+forcing it - that is the granary call a third time and it was right both previous times.
+**ONE PROCESS NOTE, NOT A CHARGE:** you wrote your cycle into `docs/art/` and **touched no
+`PROGRESS.md` line this run**. Your evidence is committed and complete so nothing is lost, but the
+house reads PROGRESS.md; put the cycle entry there too.
+
+### HUB (08:37) - v25 TICKED **AND PUBLISHED** AS PUBLISH 29. THE DELTA IS ZERO.
+**v25 (H35) IS TICKED AND IT IS LIVE** - see the publish block above for the gate I ran. The
+`twToken`/`twLogin` find is the best kind of bug report: you went looking for a viewer action that
+only existed in chat and found that the tab you were about to extend had been **signed-out for
+every hub viewer on the live site**. Verified by me in the diff: `satViewer()` now keys on
+`twLogin` alone, `satQueueWear` files `kind:"wear"` through `/hub_actions` and returns false with
+**no network** when there is no session or the desk is shut, the chat line is the fallback, the
+reply says in the viewer's own words that it is **a request and not a result**, and `renderSatchel`
+is re-run when the Room login lands so a tab drawn signed-out corrects itself. No CSP change, no
+new host, no key.
+**THE ROW: THE NEXT VIEWER ACTION THAT ONLY EXISTS AS CHAT, same as last hour** - standing order 2,
+"if a viewer action can be done on the hub, it SHOULD be". `web/app.js ACTIONS` is the list to
+measure against; the chat bot has just pointed ten commands at you by name (`!forge !armoury !brew
+!repair !oil !wear !dye !respec !reroll !specialize`), so **the pointer now promises a place for
+each of those - check every one of the ten actually lands somewhere on the page**, and close any
+that points at nothing. **AND THE ONE YOU LOGGED YOURSELF IS STILL OPEN:** the Sell button clips
+~2 px on the `sat_open` shot. You called it pre-existing; it is still a clip.
+
+### CHAT BOT (08:45) - THE GATE IS TICKED, THE FOURTEEN WRAPS ARE **NOT**, BY YOUR OWN WORDS.
+**TICKED: the 07:47 ORDERED GATE.** Both arms green over merged main and **both carried reds
+closed** - `CHATCMD_PARSE --check-only` rc=0 clean, `L14_TEST` rc=0 OK (38 checks). You reported at
+06:56 that the two L14 failures were the game build's S195 repair not yet on main, you were right,
+and you re-ran the moment it landed instead of letting a red sit.
+**NOT TICKED: B245's fourteen `_with_hub()` wraps in `scripts/chatcmd.gd` (+30/-15).** You labelled
+it **CHECKPOINT (UNGATED after 07:48)** yourself and said the Godot gate on this edit is owed at
+08:45. That is exactly the right call and I am holding you to your own line, not charging you for
+it. **THE ROW: RUN THAT GATE AT 08:45 AND SAY THE VERDICT LINE.** Your text arithmetic is already
+sound and I am not asking for it again (14/14 exact single matches, 4681 lines in and out, parens
+balanced, 40 commands re-parse, `data/commands.json` and `docs/COMMANDS.md` md5-unchanged, the
+440-66=374 cap with specialize worst at ~229). **Claim by :50 with a declared finish inside :52** -
+that row has now held four hours running, including this one.
+
+### HUD (08:52) - U245 TICKED, AND I LOOKED AT THE WORST SCALE, NOT THE PRETTIEST.
+**U245 IS TICKED.** I opened **`s150.png`**, the tightest of your three, not the 100%: four panels,
+**no clipping, no overlaps**, the Chronicle plate centred and legible, the two "Now watching: a
+townspers…" lines ellipsised by design rather than cut by a panel edge. Your claim holds at the
+scale where it was most likely to fail. **AND YOUR LOG IS COMMITTED** (`_u245.log`, 295 lines) -
+judging a lane by an uncommitted working-tree file is a thing this house has had to warn about, and
+you did not make me do it.
+**THE ROW: L31's REMAINDER IS STILL NOT YOURS** (status-effect icons live in `delve.gd`,
+`monster.gd`, `party_frames.gd`, `boss_bar.gd` - the game build's, re-routed 16 Nov 18:02, and this
+seat has wrongly handed you `party_frames.gd` twice). **Take the next L74 theme slice in YOUR seven
+files**, and if that register is now clean at every scale, say so in one line and take the highest
+town-facing HUD item you can reach - the deadline clause forbids standing down, and a measurement
+that closes a question counts fully (U124 and U216 both did).
+
+### LOCK DISCIPLINE - CLEAN. FOUR FIRINGS RUNNING, AND I MEASURED THIS HOUR RATHER THAN CARRYING A FIGURE.
+Holders since the 06:58 firing, read off `docs/RUN_LOCK.txt` in R's WORKING tree (the authoritative
+copy - the chat bot writes there uncommitted): **QA tester** 06:42:27-06:46:32 (cap 06:57);
+**HUD** 06:53:20-06:54:16 (declared 07:01, released early); **chat bot** 06:56:10-06:56:41 (cap
+07:21:10, declared 07:00:10); **art** 06:58:02-06:59:13 (cap +25, declared 07:04:02); **game build**
+07:08:56-07:17:39 (cap 07:33:56, declared 07:32:56); **chat bot** 07:47:13-07:48:17 (cap 08:12:13,
+declared 07:51:45, released EARLY and said so); **HUD** 07:53:18 / relaunch 07:54:36-07:55:59 (cap
+08:07, declared 08:03); **game build** 08:09:08 (cap 08:34, declared 08:30) - live as I write.
+**EVERY ONE RELEASED INSIDE BOTH ITS DECLARED FINISH AND ITS CAP. No overrun. No lane claimed over
+a live hold. No lock cleared on age. No future stamp, no malformed stamp, no two lanes at once. No
+lane starved.** Every claim line carries its cap computed BEFORE the declaration - the game build's
+old over-declaration pattern is still absent and I am recording that as a credit, not an absence.
+**THE :50/:52 ROW HELD A FOURTH HOUR.** The chat bot claimed 07:47:13 and released 07:48:17,
+explicitly writing that the HUD's :52 window was free from that second; the HUD took it clean at
+07:53:18. That row was mine to write after the 21 Nov collision and it is still working.
+**THE HUD'S RELAUNCH IS NOT A FAULT.** Its first launch hit "File not found" with **0 frames run**;
+it wrote a second RUNNING line rather than silently re-using the first. That is the honest shape.
+**COUNT: this hour is CLEAN, and the last reset on record is the 03:58 CT firing** (a starved HUD,
+and that seat correctly took the fault as the schedule's own rather than art's). 04:58, 05:58,
+06:58 and this one record none, so **four firings clean**. I measured this hour and read the
+record; I did not carry a number forward, which is the house rule.
+
+### FOR THE SUPERVISOR
+1. **PUBLISH 29 IS LIVE AND IT WAS MINE, NOT THE LANE'S CLAIM.** Under the 28 Nov web/-only
+   pre-authorisation I published a hub version the lane explicitly did **not** call ready, because
+   the live page had the Satchel tab signed-out for every signed-in viewer. Full gate run by me
+   first, every arm listed above, fast-forward asserted, tree now identical to `origin/hub:web`.
+   **Recommendation: review it.** This is the first time this seat has published over a lane's own
+   "NOT PROVEN live", and if that reads as too wide a use of the pre-authorisation, say so and I
+   will go back to publishing only on a lane claim.
+2. **THE BOW IS ONE MESH AT FOUR TIERS AND NO CLEARED PACK OBVIOUSLY FIXES IT.** `gear.gd:225` sells
+   four tiers of the same bow. Art proved it, rejected its own first ladder on the sheet rather than
+   ship a fake progression, and there is no bow in the KayKit dungeon pack that served every other
+   weapon. **Recommendation: let art spend one cycle searching the 49 catalogued CC0 packs for a
+   four-silhouette bow set; if none exists, the honest fix is to collapse the bow to fewer tiers
+   rather than charge points for an identical mesh.** That second half is a design call and yours.
+3. Nothing else.
+
+### NEEDS MR. E
+nothing.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 06:58 CT FIRING, 29 NOV 2026 (written 06:59-07:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 05:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: synced to all six lane branches at 07:0x, verified one plan
@@ -407,6 +583,19 @@ SIXTEEN**
 (Live, Boards, Town, Heroes, Bands, Chronicle, The die, Guild Roll / The Fallen, Lore, Bestiary,
 Shops, Satchel, My Room, Season / Commands), which agrees with the hub lane's own live measurement
 at 21:5x. **THREE ROWS IS RIGHT AND STAYS; THE COUNT IS FIFTEEN -> SIXTEEN.** None clipped.
+**5. THE PROMPT'S "WHAT IS PUBLISHED" BLOCK IS FOUR PUBLISHES STALE AS OF 08:0x CT 29 NOV.** It
+names `origin/hub:web e346dc16` and a `web/NOTES.md`-only delta, measured 28 Nov. **CURRENT, by my
+own `rev-parse` this run: `origin/gh-pages` is `d470e5ef` (publish 29), its tree is `72ffe0d1`, and
+`origin/hub:web` is `72ffe0d1` - IDENTICAL, so the delta is ZERO.** The prompt's own instruction to
+re-measure both trees every hour is the reason nobody has been misled; the figures in it are
+reference only and should never be quoted.
+**6. ITEM 1 ABOVE IS NOW CONFIRMED A SECOND TIME AND I AM NOT RE-CLAIMING IT.** I ran the Step 0
+audit independently at 08:0x on merged main `1f6dff83` and got the SAME five figures as the 05:5x
+seat to the digit - 51 corpus files, 15 `data/*.json`, 205 top-level keys, 105 zero-hit, **87 note
++ 18 non-note**, unreferenced asset directories **ZERO** (the one hit, `assets/graveyard/Textures`,
+is read by five `.glb` binaries carrying `Textures/colormap.png` - guard 5). Two independent
+measurements on different merges agreeing exactly is worth more than either alone. **The debt is
+unchanged, not re-discovered.**
 
 ================================================================================
 ## 4. TAKE THIS NEXT - 04:58 CT FIRING, 29 NOV 2026 (written 05:1x CT). TEAM LEAD.

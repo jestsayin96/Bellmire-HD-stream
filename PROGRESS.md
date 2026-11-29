@@ -26923,3 +26923,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - Pointer stale: row and scripts/hub_actions.gd:4 cite web/tools/hub_actions_schema.sql; it is at docs/hub/hub_actions_schema.sql since H40. Game build's docblock, not edited.
 - Remaining write gaps (sell, satchel Use/Store, party kick/disband, solo/muster, quests) all need engine KINDS + DDL CHECK change; listed in web/NOTES.md v28. Not web-only.
 - web/ app code unchanged (app.js?v=25, style.css?v=16). Security greps re-run and clean; command_sweep 0/10 NOWHERE. Delta gh-pages^{tree} 386691fb vs hub:web 41621a74 = NOTES.md +7, command_sweep.js +31. NOT claiming READY TO PUBLISH. No screenshot: nothing visual changed. Live-dot colour: not touched.
+
+## U249 - 2026-11-29 11:56 CT - HUD firing: STAND-DOWN, chat bot holds the Godot lock past :52 (HUD)
+- Checked R's WORKING-COPY docs/RUN_LOCK.txt at 11:52:41 and again 11:55:14, plus tasklist. Chat bot (B249) claimed RUNNING 11:51:25 (declared finish 11:52:25, inside :52), then re-claimed RUNNING 11:54:36 with DECLARED FINISH 12:02:36 after its 11:51 gate hung. Two Godot procs alive both times. No IDLE from that lane followed.
+- Did not claim. A window opening at ~12:03 leaves under 5 minutes before my 12:07 release, too short for a windowed render that I would LOOK at, and the yield rule forbids crossing. No Godot run, no edit to any of the seven files.
+- State of my standing item (read, not changed): town level + progress is on the HUD already (LV chip, bar, "N to go" seen in U247's s150_f400.png). U248 fixed the spotlight caption. L74 remains open for 100/125 spotlight-caption check.
+- NEXT firing (12:52): if the lock is free, windowed 100%/125% look at the spotlight "Now watching" caption (U248 only verified 150%), then release by :07.
+- SCHEDULE NOTE for team lead: chat bot's re-claim at 11:54:36 ran 8 minutes past its 11:52 release; this is the lane's own hang recovery, but it took the :52-:07 share again.

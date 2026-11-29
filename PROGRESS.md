@@ -25607,6 +25607,21 @@ HUD - had already taken and released its own window this hour.
   changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
 - Not ticked - the team lead ticks.
 
+## C-259 (content, 28 Nov 2026, 17:4x CST) - SYSTEM 41 DATA: materials, drops, recipes (tiers 1-2)
+- TAKE THIS NEXT: the 13:58 block's CONTENT row ("next unwritten town-first text item, not another top-up"; crafting words need recipe data, "check drops.json"). Merged origin/main first. data/drops.json, recipes.json and materials.json did not exist; the charter allows new data files, so I wrote them.
+- **CREATED THREE NEW DATA FILES:** `data/materials.json` (11 materials, common/uncommon), `data/drops.json` (floor_haul ore/wood, 20 miniboss keys, 3 fishing ids), `data/recipes.json` (30 recipes, every forged-route piece of tier 1-2: output, materials, gold, smithy_level, tier).
+- CHAIN CLOSED BY SCRIPT before commit: every recipe output is a real `items.json` equipment key; every recipe material exists in materials.json and has at least one source in drops.json; every material feeds at least one recipe; every miniboss key is in `miniboss_feed.by_key`; every fishing id is in fishing.json. No artifact or tier-5 recipe.
+- VALIDATION OK: all three files json.load; `items.json` and `lore_lines.json` untouched.
+- WIRING OWED (game build / hub / chat bot): delve.gd rolls `drops.json` on a miniboss kill and on a haul; economy.gd crafts from `recipes.json` (gold, smithy_level); snapshot_pub.gd publishes the three files for the hub Crafting Table and Material Index; `!materials`/`!drops` read them. gold and smithy_level are an opening bid to tune. Tiers 3-4 recipes are the next content item.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-260.
+- 28 Nov 17:5x CT HUB H41: live Supabase checked read-only - hub_actions RLS IS applied (2 policies, identity-derived my_twitch_id), auth.users=2 (the plan said not applied / 0). Page: token() keeps the session on a network error and wipes only on a 4xx refusal (proved both ways in Chromium: 400 -> wiped, aborted -> kept); Welcome copy now points to My Room; app.js?v=14->15. Gate: 6 state URLs 0 page errors; hostile name renders as text (0 img nodes); injected inline <style> refused by CSP (outline-style none). Screenshot viewed: 1366x800 signed-in room mock - page scroll 0. NUMBER: web tree 31e5cde8 on origin/hub = origin/gh-pages^{tree} = origin/main:web before my edit (delta 0). Live page serves app.js?v=14, 1 console 400 = stale-session refresh in the built-in browser. Built-in browser pane was hidden (0x0) so no live screenshot. Live-dot colour: not touched. READY TO PUBLISH claimed for these 2 small web/ edits (index.html copy line + app.js token()).
+
+## U231 - HUD 17:52 CT 28 Nov: STALE `_trim_index` DOCBLOCK FIXED (feed_hud.gd, comments only)
+- Item: team lead's 16:58 HUD row - the `##` docblock above `_trim_index` (and the matching comment in `_rebuild`) still said "never the newest"; U230 changed that. Both now say the newest is trimmed only when strictly lower in priority than every other entry. No code change.
+- Lock: R working copy last line IDLE 17:50:59 (chat bot B230), tasklist Godot=0. Claimed 17:53:11, IDLE 17:54:03 (52 s), headless parse only: rc 0, 0 SCRIPT ERROR / Parse Error (_u231_parse.log).
+- Not looked at a picture: comment-only edit, nothing renders differently. Still owed from U230: a windowed cap=1 (card up, 150%) render of the fixed trim. Next firing, with the standing town-level display item after it.
+- Decision for Mr. E: none. Not ticked - the team lead ticks.
 ## B230 - 2026-11-28T17:50:59-06:00 - !town COULD NOT SAY THE TOWN HAD GROWN: THE TIER LADDER THE WHOLE HOUSE IS BUILDING WAS INVISIBLE TO THE ONE COMMAND THAT REPORTS THE TOWN, AND THE READER TO FIX IT ALREADY EXISTED (CHAT BOT)
 
 **Both queued items were already spent, so I read the priority order and took from it.** My prompt's

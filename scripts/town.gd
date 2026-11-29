@@ -149,9 +149,10 @@ var _well_path := ""
 const HALL_TIER_MESHES := true    # S178: flipped after the L1/L5/L9 render
 ## S178: tier 3's paved court runs ~4 m past lm_hall's plot and its iron railing lands ACROSS THE
 ## ROAD (renders/cycles/20261128_s178/hall_level9.png; docs/art/TOWN_TIER_FIT_SPEC.md predicted it).
-## Until art trims t3 to the 13.80 x 15.70 plot, tier 3 is played by lm_hall.glb - which art derived
-## t3 from - with its own dressing. Flip to true only after a render of a trimmed t3.
-const HALL_T3_FITS := false
+## Art measured t3 at 13.802 x 15.706 against the 13.80 x 15.70 plot and fixed the gable winding.
+## S182: flipped after an IN-GODOT render at L9 (renders/cycles/20261128_s182/hall_level9, wide_level9,
+## top_level9): t3 stands on its own plot, nothing crosses the road, the gable reads textured.
+const HALL_T3_FITS := true
 var _hall_node: Node3D = null      # S178: the lm_hall.glb instance (its meshes hide under a tier)
 var _hall_dress: Array = []        # S178: inscription, wall banners, lamps, flagpole sized to lm_hall
 var _hall_mesh: Node3D = null

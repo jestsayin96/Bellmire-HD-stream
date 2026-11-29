@@ -1,0 +1,664 @@
+===== IMPORT
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (3 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | ChatCmd[39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (6 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | town_house_a_t1.glb[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | town_house_a_t2.glb[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | town_house_a_t3.glb[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | iotex.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | iotex.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | iotex.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (3 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparing scenes for reload (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analyzing scene [empty][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparation done.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | town_house_a_t1.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  25% ] [90m[1mreimport[22m | town_house_a_t2.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  50% ] [90m[1mreimport[22m | town_house_a_t3.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  75% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (3 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+
+===== IMPORT rc=0
+===== PARSE
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+SNAPSHOT on: https://paaukwaffaamazgrndbv.supabase.co every 15 s
+HUB ACTIONS on: polling every 5 s
+TWITCH_EVENTSUB bot token valid (bellmirebro), 230 min left
+TWITCH_EVENTSUB seeded subs pane with 4 subscriber(s)
+TWITCH joined #jestsayin96
+TWITCH_EVENTSUB seeded subs pane with 4 subscriber(s)
+TWITCH_EVENTSUB welcome, session AgoQhhCY, keepalive 10 s
+RIG: no clip 'Idle_B' on Rogue - playing its idle
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+
+===== PARSE rc=0
+===== SHOT
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon RX 9070 XT
+
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+SHAPE_A plain plots=21
+HOUSE_A plot pos=(-67.42731, 0.707933, -93.54586) district=garrison
+SAVED street_level1 lv=1 house=res://assets/buildings/town_house_a_t1.glb
+S185_MARKET carve=[(3.45, 1.98)] rebakes=1
+SAVED street_level5 lv=5 house=res://assets/buildings/town_house_a_t2.glb
+S185_MARKET carve=[(5.35, 3.412417)] rebakes=2
+SAVED street_level9 lv=9 house=res://assets/buildings/town_house_a_t3.glb
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=3
+RIG: no clip 'Interact' on Worker_Male - playing its idle
+SAVED high_level1 lv=1 house=res://assets/buildings/town_house_a_t1.glb
+S185_MARKET carve=[(3.45, 1.98)] rebakes=4
+SAVED high_level5 lv=5 house=res://assets/buildings/town_house_a_t2.glb
+S185_MARKET carve=[(5.35, 3.412417)] rebakes=5
+RIG: no clip 'Idle_B' on Rogue - playing its idle
+SAVED high_level9 lv=9 house=res://assets/buildings/town_house_a_t3.glb
+SWAPPED by level=[22, 22, 22] own_plot_swapped=[true, true, true]
+S191_HOUSE_A OK ["res://assets/buildings/town_house_a_t1.glb", "res://assets/buildings/town_house_a_t2.glb", "res://assets/buildings/town_house_a_t3.glb"]
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+
+===== SHOT rc=0
+===== OFFFLOOR
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FEED Hero0 and 7 others descend below, the door kept behind them and chalk in the pocket.
+FEED They carry 24 flasks of oil between them.
+L28C_EMITTERS floor 1 mess: 2 (cap 12), creatures 0; lights 61 (shadowed 1)
+L28D_DECALS floor 1 mess: 18 (cap 24)
+FEED Floor 1 - a tomb, remade as a mess hall: 1 hollowed bog frog, 2 giant rats.
+FEED A second bench, built facing the first - and the first is not empty.
+FEED Hero2 casts Smite at giant rat.
+FEED Hero2 casts Bolt at giant rat.
+FEED Hero1 searches (Investigation 14) and turns up 12 gold on floor 1.
+FEED Floor 1 is swept. The town will want to hear.
+FEED Hero0 and 7 others take a breather, and press on deeper.
+L28C_EMITTERS floor 2 grassland: 2 (cap 12), creatures 0; lights 63 (shadowed 1)
+L28D_DECALS floor 2 grassland: 18 (cap 24)
+FEED Floor 2 - a workshop, remade as a sunken meadow: 1 puglin, 3 bog frogs.
+FEED Hero6 casts Frost at bog frog.
+FEED Hero2 casts Smite at bog frog.
+FEED Hero6's bolt leaves the fingers and does not arrive (10 vs DC 11).
+FEED Hero2 casts Bolt at bog frog.
+FEED Hero2 leans on smite and it will not hold (1 vs DC 11).
+FEED Hero6 casts Frost at bog frog.
+FEED Hero2 casts Bolt at bog frog.
+FEED Hero7 rolls a 20 - and the bog frog is gone.
+FEED Hero1 casts Bolt at puglin.
+FEED Hero5 rolls a 20 - and the puglin is gone.
+FEED Hero1 searches (Investigation 11) and turns up 22 gold on floor 2.
+FEED The lamp is turned down. The stair is climbed.
+FEED Hero1 searches the chest - Successfully found loot!! 34 gold (Investigation 14 vs DC 11).
+FEED Hero0 and 7 others take a breather, and press on deeper.
+L28C_EMITTERS floor 3 confection: 3 (cap 12), creatures 0; lights 52 (shadowed 1)
+L28D_DECALS floor 3 confection: 18 (cap 24)
+FEED Floor 3 - a tomb, remade as the confection: 1 hollowed bone bowman, 1 giant rat, 1 cave bat, 1 hollowed puglin.
+FEED Hero6 turns on the wounded hollowed bone bowman to finish it.
+FEED Hero1 turns on the wounded hollowed bone bowman to finish it.
+FEED Hero2 turns on the wounded hollowed bone bowman to finish it.
+FEED Hero3 turns on the wounded hollowed bone bowman to finish it.
+FEED Hero1 casts Bolt at giant rat.
+FEED Hero2 casts Bolt at giant rat.
+FEED Hero6 casts Frost at hollowed puglin.
+FEED Hero1 searches (Investigation 18) and turns up 39 gold on floor 3.
+FEED The fishwife saves the better half of the catch and says it was going spare.
+FEED Hero1 finds a vial of Mirewine.
+FEED Hero1 searches the chest - Successfully found loot!! 35 gold (Investigation 20 vs DC 11).
+FEED Hero0 and 7 others take a breather, and press on deeper.
+L28C_EMITTERS floor 4 flooded: 2 (cap 12), creatures 1; lights 47 (shadowed 1)
+L28D_DECALS floor 4 flooded: 18 (cap 24)
+FEED Floor 4 - a worked seam, remade as a flooded gallery: 1 risen bones, 1 skeleton minion, 1 drowned skeleton minion, 1 slime, 1 cave bat.
+FEED The oil is running low.
+FEED The slime divides.
+FEED Hero2's smite does not answer the call (8 vs DC 12).
+FEED Hero6's frost comes out thin as water (1 vs DC 12).
+FEED Hero1 searches (Investigation 7) and turns up 26 gold on floor 4.
+FEED Blades wiped, breaths caught. The door stands open.
+FEED Hero1 searches the chest - ...no loot... (Investigation 8 vs DC 12).
+FEED Battered, the party climbs back out from floor 4.
+FEED Hero0 and 7 others come home to Bellmire with 168 gold, 6 ore, 4 stone, 3 pieces of salvaged gear and 3 potions. 18 kills between them.
+FEED Hero1 is fitted with Reed-Cloth Robe. (+10 hp)
+OFFFLOOR 0 of 1931 samples; INPROP 0; MON_INPROP 0 of 251; floor reached 4 frames 6320 obstacles 37
+OFFFLOOR_VERDICT OK 0 of 1931 samples off the floor (home)
+
+===== OFFFLOOR rc=0
+===== TWITCH
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS 1 command -> chat_line
+PASS 2 ping -> pong
+PASS 3 plain chat ignored
+PASS 4 bot ignored
+PASS 5 cooldown
+PASS 6 split packet
+PASS 7 four per frame
+PASS 7b rest next frame
+TWITCH_PARSE OK (8 checks)
+
+===== TWITCH rc=0
+===== TOWNWALK
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+NAV ready=true bake_ms=907 obstructions=2952 solids=1473 plots=66 road_dropped=188 people=164
+HOUSES_ON_ROAD 0
+DOORS 66 door_off_ground=0 door_leg_through_other_house=0
+RIG: no clip 'Idle_B' on Chef_Male - playing its idle
+FEED 4 bandits are riding on the west road!
+FEED Initiative: the raiders 14, the watch 12 - the raiders strike first.
+RAID started raiders=4
+T=10s walking=92 still=0 (posted=0) inside=72 in_solid=0/700 stuck_on_route=0
+FEED A building is burning!
+T=20s walking=49 still=27 (posted=17) inside=88 in_solid=0/1474 stuck_on_route=0
+FEED Ysolde Coalfoot goes down and claws back up. (CON save 21)
+T=30s walking=43 still=27 (posted=18) inside=94 in_solid=0/2069 stuck_on_route=0
+FEED A building is burning!
+FEED Ysolde Coalfoot is killed by a bandit.
+FEED The townsfolk raise the ruin again.
+T=40s walking=38 still=28 (posted=18) inside=97 in_solid=0/2605 stuck_on_route=0
+FEED The attack is driven off. The gates hold.
+T=50s walking=63 still=31 (posted=17) inside=69 in_solid=0/3109 stuck_on_route=0
+T=60s walking=128 still=27 (posted=17) inside=8 in_solid=0/4300 stuck_on_route=0
+FEED The new frame slips. The townsfolk will try again. (8 vs DC 12)
+T=70s walking=129 still=27 (posted=18) inside=7 in_solid=0/6391 stuck_on_route=0
+T=80s walking=132 still=28 (posted=18) inside=3 in_solid=0/8471 stuck_on_route=0
+T=90s walking=118 still=35 (posted=20) inside=10 in_solid=0/10326 stuck_on_route=0
+FEED Bran the Younger settles in Bellmire, looking for work.
+T=100s walking=106 still=48 (posted=25) inside=10 in_solid=0/12163 stuck_on_route=0
+RIG: no clip '2H_Melee_Attack_Chop' on Worker_Female - playing its idle
+FEED The townsfolk raise the ruin again.
+T=110s walking=106 still=49 (posted=25) inside=9 in_solid=0/13963 stuck_on_route=0
+T=120s walking=108 still=46 (posted=26) inside=10 in_solid=0/15818 stuck_on_route=0
+STUCK_ON_ROUTE_TOTAL 0 over 120 s (raw still-with-a-route-now 4)  watchdog fires=1 close=0 repath=1 nudge=0 giveup=0
+TOWNWALK in_solid=0/15818 (0.000%) raid_in_solid=0/8330 (0.000%) PASS
+BAD []
+STUCK_EX []
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:973)
+       [1] _ready (res://scripts/town.gd:527)
+
+===== TOWNWALK rc=0
+===== DELVE
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FEED JestFan and 3 others descend the guild stair. Somebody left a loaf on the rail.
+FEED They carry 8 flasks of oil between them.
+L28C_EMITTERS floor 1 mess: 2 (cap 12), creatures 0; lights 61 (shadowed 1)
+L28D_DECALS floor 1 mess: 18 (cap 24)
+FEED Floor 1 - a tomb, remade as a mess hall: 1 hollowed slime, 2 slimes.
+FEED Grave goods laid out for the living: boots, bread, a lamp.
+FEED MossyMage rolls a 20 for initiative and is moving before anything else.
+T10s floor=1 state=fight foes=3 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED MossyMage casts Bolt at slime.
+FEED DawnCleric casts Smite at slime.
+FEED The slime divides.
+T20s floor=1 state=fight foes=2 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED DawnCleric casts Smite at slime.
+FEED DawnCleric mutters smite twice. Neither takes (9 vs DC 10).
+FEED MossyMage's chain arrives, but something else wore it in (6 vs DC 10).
+T30s floor=1 state=fight foes=2 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED DawnCleric casts Smite at hollowed slime.
+FEED MossyMage casts Fire at hollowed slime.
+FEED MossyMage searches (Investigation 6) and turns up 8 gold on floor 1.
+FEED Floor 1 finished, and the architect takes a note.
+T40s floor=1 state=search foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+T50s floor=1 state=search foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED MossyMage searches the chest - Successfully found loot!! 16 gold (Investigation 13 vs DC 10).
+T60s floor=1 state=search foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED JestFan and 3 others take a breather, and press on deeper.
+T70s floor=1 state=descend foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+T80s floor=1 state=descend foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+T90s floor=1 state=descend foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+T100s floor=1 state=descend foes=0 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+L28C_EMITTERS floor 2 grassland: 2 (cap 12), creatures 0; lights 63 (shadowed 1)
+L28D_DECALS floor 2 grassland: 18 (cap 24)
+FEED Floor 2 - a workshop, remade as a sunken meadow: 1 skeleton minion, 2 bog frogs, 1 puglin.
+FEED The oil is running low.
+T110s floor=2 state=fight foes=4 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED DawnCleric casts Smite at puglin.
+FEED MossyMage casts Bolt at puglin.
+T120s floor=2 state=fight foes=3 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+T130s floor=2 state=fight foes=3 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED DawnCleric casts Smite at bog frog.
+FEED DawnCleric's bolt unravels mid-word - wild magic (10 vs DC 11).
+FEED JestFan rolls a 20 - and the bog frog is gone.
+T140s floor=2 state=fight foes=2 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+FEED DawnCleric casts Smite at skeleton minion.
+FEED MossyMage casts Bolt at skeleton minion.
+FEED MossyMage casts chain and gets only a smell of scorched hair (6 vs DC 11).
+T150s floor=2 state=fight foes=1 ["JestFan 103/103", "MossyMage 73/73", "DawnCleric 91/91", "BigAxe 119/119"]
+DELVE_TEST OK ran 9001 frames, floor reached 2, state fight (capped at 9001 frames); engine error lines are still read off the log
+
+===== DELVE rc=0
+===== ALLDONE

@@ -224,7 +224,14 @@ func _push_town(delta: float) -> void:
         cs.set_town({})
         return
     var had := cs.band_h()
-    cs.set_town(UiTheme.town_progress(lv as Array, int((eco as Object).call("town_score"))))
+    var tp := UiTheme.town_progress(lv as Array, int((eco as Object).call("town_score")))
+    var caps := UiTheme.town_captions()
+    var ti := int(tp.get("level", 1)) - 1
+    if ti >= 0 and ti < (caps["card"] as Array).size():
+        tp["caption"] = String((caps["card"] as Array)[ti])
+    if ti >= 0 and ti < (caps["short"] as Array).size():
+        tp["caption_short"] = String((caps["short"] as Array)[ti])
+    cs.set_town(tp)
     if absf(cs.band_h() - had) > 0.5:
         _place_chrome()
         _rebuild()

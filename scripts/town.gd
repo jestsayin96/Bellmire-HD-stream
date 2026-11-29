@@ -240,6 +240,51 @@ var _windmill_node: Node3D = null
 var _windmill_hub: Node3D = null
 var _windmill_mesh: Node3D = null
 var _windmill_path := ""
+## S191: the ordinary shape-"a" house wears art's tier ladder (assets/buildings/town_house_a_t1..t3.glb,
+## housegen.py, docs/art/TOWN_HOUSE_A_LADDER.md; shared footprint-centre pivot, base at z 0, no tier
+## deeper than mk_house_a, so HOUSES.a.depth stands). On every plain shape-"a" plot (no landmark, not
+## the inn's tavern) the tier mesh is a CHILD of the house node at its own origin - growth.gd's
+## visibility on the house still governs, and the variety scale is KEPT (an ordinary house, not a 1:1
+## landmark). _dress(mesh, livery) runs on each tier, so the district roof tint lands on t1's salvaged
+## tile ridge too. Tier = tier_of on a synthetic {family: "house_a", level: 1} (the shared 1/5/9
+## clock). Shapes b, c and d got their own ladders at S192/S193. OFF = mk_house_a.glb on every plot.
+const HOUSE_A_TIER_MESHES := true     # S191: ON - rendered at L1/L5/L9 and looked at
+var house_a_tier_on := HOUSE_A_TIER_MESHES
+var _house_a_path := ""               # the tier every plain shape-a plot wears now
+var house_a_swapped := 0              # how many plots wear it (read by the S191 shot)
+## S192: shape "b" wears art's ladder the same way (assets/buildings/town_house_b_t1..t3.glb,
+## housegen.py shape b, renders/art/town/house_b/_report.json: footprint 5.51 x 7.59 = mk_house_b's own,
+## base at z 0, so HOUSES.b.depth 9.1 stands). Same shared 1/5/9 clock, same child-at-own-origin,
+## same _dress per tier, through the same swap as shape a. OFF = mk_house_b.glb on every plot.
+const HOUSE_B_TIER_MESHES := true     # S192: ON - rendered at L1/L5/L9 and looked at
+var house_b_tier_on := HOUSE_B_TIER_MESHES
+var _house_b_path := ""
+var house_b_swapped := 0
+## S193: shapes "c" and "d" wear art's ladder the same way (town_house_c_t1..t3.glb, town_house_d_t1..t3.glb,
+## housegen.py; renders/art/town/house_c|d/_report.json: t2/t3 footprints equal mk_house_c's 9.95 x 10.33
+## and mk_house_d's 8.25 x 11.85, t1 smaller, every tier base at z 0, so HOUSES.c/d depth stand).
+## Same shared 1/5/9 clock, same child-at-own-origin, same _dress, same _swap_house_shape().
+## With these all four ordinary shapes grow. OFF = the shape's mk_house_<x>.glb on every plot.
+const HOUSE_C_TIER_MESHES := true     # S193: ON - rendered at L1/L5/L9 and looked at
+var house_c_tier_on := HOUSE_C_TIER_MESHES
+var _house_c_path := ""
+var house_c_swapped := 0
+const HOUSE_D_TIER_MESHES := true     # S193: ON - rendered at L1/L5/L9 and looked at
+var house_d_tier_on := HOUSE_D_TIER_MESHES
+var _house_d_path := ""
+var house_d_swapped := 0
+## S194: the sawmill wears art's tier meshes (assets/buildings/town_sawmill_t1..t3.glb,
+## sawmillgen.py; words town_buildings.sites.sawmill). Art FRONT-ANCHORED the ladder on lm_sawmill's
+## own pivot (street wall fixed on all three tiers, the shed grows backwards, t3 lands on lm_sawmill's
+## 8.013 m), so the lumberjack's work site - derived from the door in _build_sawmill - never moves.
+## As the granary: the tier mesh is a CHILD of the lm_sawmill node at its origin, the lm children hide,
+## and the yard's log piles and stumps (siblings, not children) stay. No layout entry, so tier =
+## tier_of on a synthetic {family: "sawmill", level: 1} (the shared 1/5/9 clock). OFF = lm_sawmill.glb.
+const SAWMILL_TIER_MESHES := true     # S194: ON - rendered at L1/L5/L9 and looked at
+var sawmill_tier_on := SAWMILL_TIER_MESHES
+var _sawmill_node: Node3D = null
+var _sawmill_mesh: Node3D = null
+var _sawmill_path := ""
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1185,6 +1230,11 @@ func show_level(lv: int, quiet := false) -> void:
     _show_chapel_tier(lv)             # S188: and for the chapel
     _show_watermill_tier(lv)          # S189: and for the town's watermill (the wheel is untouched)
     _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
+    _show_sawmill_tier(lv)            # S194: and for the sawmill (the yard is untouched)
+    _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
+    _show_house_b_tier(lv)            # S192: and for every ordinary shape-b house
+    _show_house_c_tier(lv)            # S193: and shape c
+    _show_house_d_tier(lv)            # S193: and shape d
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1438,6 +1488,32 @@ func _show_granary_tier(lv: int) -> void:
     _granary_mesh.scale = Vector3(1.0 / gs.x, 1.0 / gs.y, 1.0 / gs.z)
     _granary_node.add_child(_granary_mesh)
 
+## S194: swap the sawmill to its tier mesh for this level (see SAWMILL_TIER_MESHES).
+func _show_sawmill_tier(lv: int) -> void:
+    if not sawmill_tier_on or not is_instance_valid(_sawmill_node) or not _tiers_ready():
+        return
+    var e := {"family": "sawmill", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _sawmill_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _sawmill_mesh != null:
+        _sawmill_mesh.queue_free()
+        _sawmill_mesh = null
+    _sawmill_path = path
+    for c in _sawmill_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _sawmill_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_sawmill's own pivot; undo any scale on the landmark node
+    var ss: Vector3 = _sawmill_node.scale
+    _sawmill_mesh.scale = Vector3(1.0 / ss.x, 1.0 / ss.y, 1.0 / ss.z)
+    _sawmill_node.add_child(_sawmill_mesh)
+
 ## S189: swap the town watermill to its tier mesh for this level (see WATERMILL_TIER_MESHES).
 ## Same recipe as the granary; the wheel is a sibling of _watermill_node and is never hidden here.
 func _show_watermill_tier(lv: int) -> void:
@@ -1495,6 +1571,94 @@ func _show_windmill_tier(lv: int) -> void:
     var ms: Vector3 = _windmill_node.scale
     _windmill_mesh.scale = Vector3(1.0 / ms.x, 1.0 / ms.y, 1.0 / ms.z)
     _windmill_node.add_child(_windmill_mesh)
+
+## S191: swap every plain shape-a house to its tier mesh for this level (see HOUSE_A_TIER_MESHES).
+## One path for the whole town (the shared clock), so it only re-instances when the tier changes.
+func _show_house_a_tier(lv: int) -> void:
+    if not house_a_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_a", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_a_path:
+        return
+    var n := _swap_house_shape("a", path)
+    if n < 0:
+        return
+    _house_a_path = path
+    house_a_swapped = n
+
+## S192: the same for every plain shape-b house (see HOUSE_B_TIER_MESHES).
+func _show_house_b_tier(lv: int) -> void:
+    if not house_b_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_b", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_b_path:
+        return
+    var n := _swap_house_shape("b", path)
+    if n < 0:
+        return
+    _house_b_path = path
+    house_b_swapped = n
+
+## S193: the same for every plain shape-c and shape-d house (see HOUSE_C/D_TIER_MESHES).
+func _show_house_c_tier(lv: int) -> void:
+    if not house_c_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_c", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_c_path:
+        return
+    var n := _swap_house_shape("c", path)
+    if n < 0:
+        return
+    _house_c_path = path
+    house_c_swapped = n
+
+func _show_house_d_tier(lv: int) -> void:
+    if not house_d_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_d", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_d_path:
+        return
+    var n := _swap_house_shape("d", path)
+    if n < 0:
+        return
+    _house_d_path = path
+    house_d_swapped = n
+
+## S191/S192: put `path` on every plain plot of `shape` (no landmark, not the inn's tavern) as a
+## child of the house at its own origin, or restore the base mesh when path is "". Returns the
+## number of plots that wear it, or -1 (nothing touched) when the path does not load.
+func _swap_house_shape(shape: String, path: String) -> int:
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return -1
+    var n := 0
+    for pl in plots:
+        if String(pl.get("shape", "")) != shape or pl.has("landmark"):
+            continue
+        if inn_tier_on and String(pl.get("shop", "")) == "tavern":
+            continue                  # the inn ladder owns that house (S179)
+        var house = pl.get("node", null)
+        if not (is_instance_valid(house) and house is Node3D):
+            continue
+        var old = pl.get("tier_mesh", null)
+        if is_instance_valid(old):
+            (old as Node).queue_free()
+        pl.erase("tier_mesh")
+        for c in (house as Node3D).get_children():
+            if c is Node3D:
+                (c as Node3D).visible = path == ""
+        if path == "":
+            continue
+        var m: Node3D = (ps as PackedScene).instantiate()
+        (house as Node3D).add_child(m)
+        _dress(m, String(livery_of.get(pl.get("district", ""), "red")))
+        pl["tier_mesh"] = m
+        n += 1
+    return n
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:
@@ -2759,6 +2923,7 @@ func _build_sawmill(wood: Material) -> void:
     h.rotation.y = atan2(f.x, f.z)
     add_child(h)
     _dress(h, "green")
+    _sawmill_node = h                                # S194: the tier mesh hangs under it
     _objs.append([pos, 9.0])
     var dl: Vector3 = _house_door.get("lm_sawmill", Vector3(0, 0, dep * 0.5))
     var dw := h.transform * dl

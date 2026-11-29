@@ -108,16 +108,80 @@ static func since_cmd(uid: String) -> float:
 static func _band(r: String) -> String:
     return "very rare" if r == "epic" else r
 
+## ---- B240: THE OVERFLOW IN MY OWN SHIPPED LINE, CAPPED AT THE SEGMENT THAT CAUSES IT
+## (row of 02:58 CT, 29 Nov: "FIX THE OVERFLOW YOU FOUND IN YOUR OWN SHIPPED REPLY").
+## B239 measured `!inventory` and found it can pass REPLY_MAX TODAY, with nobody laden oddly:
+## `roster.brews_line()` joins one bit PER DISTINCT BREW HELD, and data/potions.json carries 232
+## of them. I measured the join off the real file this cycle: a hero holding one of each is
+## 4707 CHARACTERS of brew list alone, against a body budget of 374. `_with_hub` already
+## guarantees the 66-char hub pointer survives the cut - but the cut still lands in the middle of
+## the satchel and takes the oil, the gold and the catch with it. The pointer surviving is not the
+## same as the line being readable.
+## THE FIX IS A BUDGET PER SEGMENT, NOT A SHORTER SENTENCE, AND IT SUMMARISES RATHER THAN TRUNCATES:
+## whole bits while they fit, then the count of what is left, so a laden hero reads
+## "3 Mending, 2 Hearthdraught, +41 more" instead of a sentence that stops mid-name. The brews are
+## the list the row names. `worn_line()` takes the same treatment from the same helper for the same
+## reason - BUT NOT WITH THE SAME TOOL, AND THE REASON IS A NAME IN SOMEBODY ELSE'S FILE.
+## `worn_line()` is BOUNDED (5 accessory slots in data/items.json - ring, amulet, cloak, boots,
+## gloves - plus hat, banner, pet and a dye) but its bound is 256 characters, which is two thirds
+## of the body on its own, so capping only the brews would have left the next laden hero cut by the
+## other list. I CHECKED THE NAMES BEFORE SPLITTING ON THEM AND THE CHECK CAUGHT ME: of the 810
+## accessory and cosmetic names in data/items.json, ONE carries a comma and a space - "Wrong Hand,
+## Right Oath". The engine joins worn gear on ", " too, so a split cannot tell that name from two
+## items: a hero wearing it would have read "Wrong Hand, +4 more" and a count one too high. So the
+## worn list gets `_cut` instead - a plain cap at a word boundary, which drops the trailing comma
+## and never states a number it cannot know. The brews DO get the count, because all 232 potion
+## names are comma-free (checked this cycle, not assumed). No new verb, no new argument, no data
+## change, and data/items.json is the CONTENT writer's file - this is not a request to rename
+## anything there, the cap simply does not depend on it.
+## THE ARITHMETIC, MEASURED OFF data/potions.json AND data/items.json THIS CYCLE, worst case:
+##   25 name + 2 + 33 longest title + 9 + 26 longest weapon + 11 + 28 longest armour + 3
+##   + 80 worn (capped by _cut) + 5 + 110 brews (capped by _list_cut) + ~27 oil/gold = 359 of the
+##   374 body. Before this cycle those two segments could contribute 4707 and 256.
+## The absolute hypothetical - that title AND that weapon AND that armour AND a full satchel AND
+## seven-digit gold AND a legendary catch on the same hero - still reaches about 440 through the
+## catch tail, and there `_with_hub` does what it was built for and the pointer survives. What is
+## closed is the case that happens: holding a lot of brews no longer costs a viewer the rest of
+## their own sheet. NOBODY IS TO RAISE THESE TWO NUMBERS without re-measuring both files.
+const BREWS_BUDGET := 110       # characters the satchel's brew list may spend of the inventory line
+const WORN_BUDGET := 80         # and the worn accessories and cosmetics beside it
+
+## a comma-joined list kept to a budget: whole bits while they fit, then "+N more".
+## ONLY SAFE ON A LIST WHOSE OWN NAMES CARRY NO ", " - the split cannot tell one name with a comma
+## in it from two names. All 232 potion names in data/potions.json are comma-free, which is why
+## the brews are summarised and the worn gear is not (see the block above). Under budget it returns
+## its input untouched, so a hero with two brews reads exactly what they read before this landed.
+static func _list_cut(line: String, budget: int) -> String:
+    if line.length() <= budget:
+        return line
+    var bits := line.split(", ", false)
+    var kept: Array[String] = []
+    var used := 0
+    for b in bits:
+        var bit := String(b)
+        var cost := bit.length() + (2 if not kept.is_empty() else 0)
+        var left_after := bits.size() - kept.size() - 1
+        var tail := "" if left_after <= 0 else ", +%d more" % left_after
+        if used + cost + tail.length() > budget:
+            break
+        kept.append(bit)
+        used += cost
+    var left := bits.size() - kept.size()
+    if kept.is_empty():
+        # even one bit does not fit the budget: say the count and nothing else
+        return "%d brews" % bits.size()
+    return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
 ## what a hero has on them: steel, armour, potions, oil, gold, and the fish
 func inventory(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     if h.is_empty():
         return "No hero yet - type !enlist to join the valley."
     var armour := roster.armour_name(h)
-    var worn := roster.worn_line(h)
+    var worn := _cut(roster.worn_line(h), WORN_BUDGET)
     var title := roster.title_of(h)
     var line := "%s%s carries %s and wears %s%s  |  %s, %d oil, %d gold" % [
-        h["name"], (", " + title) if title != "" else "", roster.weapon_name(h), armour, (" + " + worn) if worn != "" else "", roster.brews_line(h), int(h.get("oil", 0)), int(h.get("gold", 0))]
+        h["name"], (", " + title) if title != "" else "", roster.weapon_name(h), armour, (" + " + worn) if worn != "" else "", _list_cut(roster.brews_line(h), BREWS_BUDGET), int(h.get("oil", 0)), int(h.get("gold", 0))]
     if catches_of.is_valid():
         var cs: Array = catches_of.call(String(h["name"]))
         if not cs.is_empty():
@@ -491,6 +555,91 @@ const LINE_WORDS := ["first", "second", "third", "fourth", "fifth", "sixth",
 static func _below(state: String) -> bool:
     return state.to_lower().contains("below")
 
+## ---- B241: THE SWEEP THE ROW ASKED FOR (03:45 CT firing, 29 Nov: "sweep the rest of your own
+## replies the way you swept this one"), AND IT FOUND ONE MORE COMMAND THAT CAN PASS REPLY_MAX.
+## WORST CASE PER COMMAND, MEASURED OFF THE REAL DATA FILES THIS CYCLE, AGAINST REPLY_MAX 440.
+## Twitch display names cap at 25; `_hub_tail()` is 66 and `_with_hub` therefore cuts a body at 374.
+##   `!muster`   - **THE FIND. 483 AT SIXTEEN NAMES, AND SIXTEEN IS REACHABLE.** See below.
+##   `!memorial` - 12 head + 5 fallen at 44 ("<25> (lv999, floor 999)") + 4 separators at 5
+##     + 114 for the first epitaph ("  |  " + 25 + ": " + 82, the longest of the 1,120 in
+##     data/lore_lines.json `epitaphs`) = 366. 74 SPARE. The 5 is roster.fallen.slice(0, 5).
+##   `!patrons`  - 18 head + 5 rows at 28 ("N. " + 25) + 4 separators at 3 = 170. 270 SPARE.
+##   `!board`/`!deepest`/`!gold`/`!kills`/`!level` - 17 head ("Deepest delvers: ") + 5 rows at 56
+##     ("N. " + 25 name + " the " + 11 "Grandmaster", the longest of roster.gd RANKS, + " (9999999)"
+##     + " +" for the dead) + 4 separators at 3 = 309. 131 SPARE. Bounded by leaderboard(kind, 5).
+##   `!town`     - 62 + 26 + 88 (999 houses + all five TOWN_BUILT names, 68 + 8 separators)
+##     + 169 (GROWN_BUDGET 150 + "grown: " + " and 99 more") + 25 + 20 for four "  |  " = 390.
+##     50 SPARE, and the one segment that grows with content is already budgeted.
+##   `!miniboss` - 45 head ("<name>, once the <trade>") + 2 + 125 look + 66 tail = 238. 202 SPARE.
+##     125 is the longest brace-free `arrive` line _miniboss_look can choose across all 70 keys
+##     in data/lore_lines.json `miniboss_feed.by_key` - I measured the CHOSEN line per key, not
+##     the longest line in the file, because the chooser takes the first brace-free one.
+##   the L69 ask path - 195 longest `reply` of the 21 topics in data/commands.json + 66 = 261.
+##     179 SPARE. (`ask.max_len` guards the data side; this is the sent line.)
+##   `!help <command>` - 251 worst (`repair`, this lane's own `short`), then forge 209, party 182.
+##   `!help` bare - **172 of 440, 268 SPARE, AND NO LONGER GROWS WITH THE SET (B242).** It read
+##     428 of 440 with 12 spare while it listed all forty verbs. The team lead took the surface
+##     decision this lane reported at B214 and ordered the cut; B242 made it, so the one live
+##     hazard in the set is CLOSED rather than guarded. It no longer reads `order` at all.
+##   `!inventory`, `!hero`, `!weapon`, `!armour`, `!rank`, `!party`, `!solo`, `!catchup` were
+##     measured at B221/B239/B240 and are not re-measured here. `!catchup` reserves its own tail
+##     under CATCHUP_MAX 320. The fixed-text pointers (`!satchel`, `!caravan`, `!festival`,
+##     `!bestiary`, `!hub`) are literals plus 66 and none passes 300.
+##
+## THE FIND, AND IT IS A SECOND WRITER I DID NOT OWN THE CONST FOR:
+## `_muster` joins ONE NAME PER ENTRY in `delve_queue`, and I had been reading `QUEUE_MAX := 10`
+## as the bound. IT IS NOT THE BOUND. `_delve` checks QUEUE_MAX on the CHAT path only;
+## **scripts/town.gd:6122 appends to `chat.delve_queue` directly for a channel-point-redeemed
+## errand ("W-LIVE: a point-redeemed errand comes straight here, not through !delve") and checks
+## nothing but `has(uid)`.** So on a stream where viewers redeem that reward the queue goes past
+## ten, and at SIXTEEN the line is 27 head + 16 names at 25 + 15 separators at 2 + 1 + 25 tail
+## = 483 against REPLY_MAX 440 (measured, not reasoned - I counted the literal). safe_line()'s
+## `_cut` then takes the END of it, and the end is
+## " You are seventh in line." - the ONE PIECE OF THE ANSWER THAT IS THE ASKER'S OWN. The
+## bystander's list survives and the asker's place in it is what gets dropped.
+## This is the same defect class as B240 and B221, found the same way: by checking the other
+## writer instead of trusting a const in my own file. town.gd is the GAME BUILD's and I have not
+## touched it - the cap below does not depend on it, and nothing there needs to change.
+## THE TOOL IS NOT `_list_cut`, AND THE REASON IS THE SAME CHECK THAT CAUGHT ME AT B240.
+## `_list_cut` splits a joined line on ", " and cannot tell one name with a comma in it from two.
+## A hero's name is `display` written straight into the dict at roster.gd:278 - it is NOT passed
+## through `safe_word`, so this lane cannot prove it is comma-free the way it proved all 232
+## potion names are. `_bits_cut` below takes the ARRAY instead and never splits anything, so the
+## count it states is right whatever a viewer is called. It is the budget loop `_town_line`
+## already uses for `grown`, named and reusable; I have NOT folded `_list_cut` into it this hour
+## because that helper is shipped and proven and re-proving it needs a battery I did not have the
+## window for. Fold them in one commit when there is one: `_list_cut` becomes split-then-delegate.
+## AFTER THE CAP: 27 + 278 + 1 + 25 = 331 of 440 at ANY queue length, so the asker's line survives
+## BY ARITHMETIC and not by luck. 278 is what the budget actually yields - the most whole 25-char
+## names that fit 300 alongside the ", +N more" - and I measured the capped line at 1, 3, 10, 16
+## and 40 entries: 77, 131, 321, 330, 331. A two-name muster reads EXACTLY as it did before this
+## landed. 300 is a budget, not a count - whole names while they fit, then "+N more", and
+## the true total still stands in the head where it always did. NOBODY IS TO RAISE IT without
+## re-measuring the head and the three tails below.
+const MOUTH_BUDGET := 300       # characters the muster's name list may spend of REPLY_MAX
+
+## whole bits while they fit a budget, then ", +N more". TAKES THE ARRAY, NEVER A JOINED LINE:
+## it splits nothing, so a comma inside one bit cannot be read as two bits and the count is
+## always the real one. That is the difference from `_list_cut`, which is safe only on a list
+## whose own names are known comma-free. Under budget the join is returned whole.
+static func _bits_cut(bits: Array, budget: int) -> String:
+    var kept: Array[String] = []
+    var used := 0
+    for b in bits:
+        var bit := String(b)
+        var cost := bit.length() + (2 if not kept.is_empty() else 0)
+        var left_after := bits.size() - kept.size() - 1
+        var tail := "" if left_after <= 0 else ", +%d more" % left_after
+        if used + cost + tail.length() > budget:
+            break
+        kept.append(bit)
+        used += cost
+    var left := bits.size() - kept.size()
+    if kept.is_empty():
+        # not even one name fits the budget: the head already carries the true count
+        return "+%d more" % bits.size()
+    return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
 func _muster(user_id: String) -> String:
     var uids: Array = []
     for uid in delve_queue:
@@ -508,7 +657,7 @@ func _muster(user_id: String) -> String:
         names.append(nm if nm != "" else "someone")
         if String(uids[i]) == user_id:
             mine = i
-    var out := "At the dungeon mouth (%d): %s." % [uids.size(), ", ".join(names)]
+    var out := "At the dungeon mouth (%d): %s." % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
     if mine >= 0 and mine < LINE_WORDS.size():
         out += " You are %s in line." % LINE_WORDS[mine]
     elif mine >= 0:
@@ -961,6 +1110,42 @@ func _economy():
 ## `_miniboss_line` keeps with Delve's names, and the opposite of the TOWN_BUILT table below, which
 ## is a copy and needs a guard to stay honest.
 const TownTiers := preload("res://scripts/town_tiers.gd")
+## ---- B243: THE LAST UNBUDGETED DATA-DRIVEN SEGMENT IN THE SET, BOUNDED BY ARITHMETIC
+## (row of 04:58 CT, 29 Nov: "audit the remaining command outputs for any OTHER line whose length
+## grows with the data rather than with the request. Measure, report the list, cap only what is
+## actually close.")
+## THE AUDIT IS IN THE SUMMARY; THIS IS THE ONE THING IT FOUND WORTH CHANGING.
+## `!town` is the longest line in the set and B241 measured it at 390 of REPLY_MAX 440. I
+## re-measured it this cycle and the true worst is 391 - B241's figure stands, and the worst case
+## is the MAXED town, not a mid-climb one: at level 12 `economy.gd` TOWN_LEVELS[11] names the town
+## "a city in all but charter" (25 chars, the longest of the twelve) AND `next_at` is 0, so the
+## tail becomes the fixed "nothing left to grow into". The prettiest frame is not the tightest -
+## the same lesson the HUD published at U242 the same hour, found independently here.
+## THE DEFECT: of the five segments in this line, `grown` has had GROWN_BUDGET since B198 for one
+## stated reason - "the climb below is what a cut would eat" - and the SPECIALS list beside it,
+## which grows the same way, never had one. `safe_line`'s `_cut` keeps the FRONT, so an overflow
+## eats the tail, and the tail is `next at N, score N`: the one part of the answer that tells a
+## viewer what the town is climbing toward. Identical harm, identical mechanism, no budget.
+## HOW CLOSE IT ACTUALLY IS, AND I CHECKED BOTH SIDES RATHER THAN ASSUMING: `named` is built from
+## `growth.stats()["specials"]` mapped through this file's own TOWN_BUILT, and unmapped keys are
+## dropped. `growth.gd:_pick_specials` emits exactly five - market_hall, stables, guild, bathhouse,
+## mage_tower - and TOWN_BUILT maps exactly those five. ZERO DRIFT either way, verified this cycle.
+## So nothing the GAME BUILD lane ships can lengthen this segment on its own; only an edit to the
+## const in THIS file can. That is why it is a guard and not an emergency: from the true worst,
+## THREE more names fit and the FOURTH overflows ("the tannery", 11 chars, as the measure).
+## The game build is shipping a town special most cycles under priority #1, so four is inside the
+## deadline, and the next lane to map a sixth building would have had nothing to warn it.
+## A COMMENT IS NOT A GUARD - this run found two comments in this house that lied about their own
+## code - so the bound is arithmetic: `_bits_cut` (B241, takes the ARRAY and splits nothing, so a
+## building name with a comma in it cannot be miscounted) holds the segment to BUILT_BUDGET.
+## IT IS BYTE-IDENTICAL TODAY AND THAT IS DELIBERATE: the five real names join to 75 characters,
+## the budget is 84, so `_bits_cut` keeps all five whole and returns the same string this line has
+## always sent. Nothing a viewer reads changes this cycle. A sixth name summarises as
+## ", +1 more" - the count is STATED, never silently dropped, and the full sheet is the hub's
+## Town tab under standing order 2. The worst line is then 400 of 440 at ANY number of specials
+## instead of unbounded. NOBODY IS TO RAISE 84 without re-measuring the head, the gold digits and
+## the grown budget together - the 391 above is all five stacked.
+const BUILT_BUDGET := 84        # characters the named-specials list may spend of the `!town` line
 const GROWN_BUDGET := 150       # characters the grown segment may spend of REPLY_MAX
 
 var _tt = null                  # the reader, set up once; `false` once setup has failed
@@ -1189,7 +1374,7 @@ func _town_line() -> String:
         if houses > 0:
             b = "%d houses" % houses
         if not named.is_empty():
-            b += ", " + ", ".join(named)
+            b += ", " + _bits_cut(named, BUILT_BUDGET)
         bits.append(b)
     # what has RISEN past its founding - the thing a viewer is watching change on stream.
     # Length-capped: safe_line() cuts at REPLY_MAX with no "..." and nothing logged, and the
@@ -4200,7 +4385,11 @@ static func canonical(word: String) -> String:
 ## "it would need to more than double" margin is now thinner than it reads - 251 doubled is 502,
 ## over the 440 cap - while still leaving 189 spare. Re-measure it; do not quote it.
 ## No arm is owed here; the bare-list arm at tools/_l14_test.gd:217 is the one that guards the
-## growing side, and that side is the live hazard: the bare list is 428 of 440 with 12 to spare.
+## No arm is owed here. B242 CUT THE BARE LIST ENTIRELY on the team lead's order, so the growing
+## side this paragraph called "the live hazard" no longer exists: the bare line is 172 of 440 with
+## 268 spare and does not read `order`, so no command can lengthen it. The arm at
+## tools/_l14_test.gd:217 still guards the cap; the arm at :202 asserts the retired invariant and
+## is named in the B242 block below as the one RED this lane cannot fix.
 static func help_line(arg := "") -> String:
     var cs: Dictionary = commands().get("commands", {})
     if arg != "":
@@ -4216,26 +4405,52 @@ static func help_line(arg := "") -> String:
         # on stream it goes in the Chronicle: the first sentence, the cost, an example (all of it in docs/COMMANDS.md)
         var first := String(c.get("short", String(c["what"]).split(". ")[0].trim_suffix(".") + "."))
         return "!%s %s%s - %s %s. e.g. %s" % [k, c.get("args", ""), al, first, c.get("cost", "free"), c.get("example", "!" + k)]
-    var bits: Array = []
-    for k in commands().get("order", cs.keys()):
-        bits.append("!" + String(k))
-    ## B214 (DIRECTIVE sup-nov27-2340, "the hub is the primary interface, not chat"): this tail
-    ## used to read "All of it:", which named the page without saying what it is FOR. The directive
-    ## is that a viewer EQUIPS, SELLS, DYES, STORES, ACCEPTS QUESTS, MANAGES PARTY and READS THE
-    ## LADDER there, and that chat is the fallback. So the pointer now says MANAGE, which is the
-    ## one word that moves a viewer off chat and onto the page.
-    ## AND IT IS AS LONG AS IT CAN BE, WHICH IS NOT A STYLE CHOICE: measured off the real data at
-    ## B214, the bare list is 409 of REPLY_MAX 440 with 40 commands and only 31 characters spare,
-    ## so every wording that NAMED the verbs ("gear, satchel, quests, party, the ladder") came out
-    ## 459-471 and would have been CUT - and _cut backtracks to a word boundary, so the thing lost
-    ## is the whole 49-char URL and the viewer is left with a pointer to nothing. This wording is
-    ## 428 of 440. THE HEADROOM IS NOW 12 CHARACTERS: ONE more command of average length overflows
-    ## it. The arm at tools/_l14_test.gd:217 turns that into a RED the moment it happens, and the
-    ## real fix when it does is NOT a shorter sentence - it is to stop listing all 40 verbs in the
-    ## most-typed line in the set, which is the directive's own logic. That is a surface decision
-    ## and it is the team lead's to route, not mine to take: reported, not done.
+    ## B242 (team lead row 04:0x CT 29 Nov, applying DIRECTIVE sup-nov27-2340 "the hub is the
+    ## primary interface, not chat"): THE BARE LIST OF ALL FORTY VERBS IS GONE FROM THIS LINE.
+    ## B214 measured it at 428 of REPLY_MAX 440 with TWELVE characters spare and said the real fix
+    ## was not a shorter sentence but to STOP LISTING EVERY VERB in the most-typed line in the set -
+    ## a surface decision, reported and deliberately not taken by this lane. The team lead took it
+    ## and ordered the cut: name the three MINIMAL commands the directive defines (`!enlist`,
+    ## `!hero`, `!help`) and point at the hub for the rest.
+    ## MEASURED OFF THE REAL data/commands.json THIS CYCLE: 172 of 440, 268 SPARE (was 428/12).
+    ## AND THE CLIFF IS GONE RATHER THAN WIDENED, WHICH IS THE POINT: this line no longer reads
+    ## `order` at all, so adding a command cannot lengthen it BY ANY AMOUNT. The old line grew
+    ## len(name)+2 per command and was eight commands from cutting its own URL off; this one is
+    ## constant but for the URL itself.
+    ## NOTHING IS UNREACHABLE AND NOTHING SHIPPED IS REVERTED: `!help <command>` still answers for
+    ## all 40 - the detail branch above is UNTOUCHED - and the full sheet is the hub's Commands tab,
+    ## which reads this same data/commands.json. Every verb stays live as a fallback.
+    ## "Commands:" IS KEPT ON PURPOSE: tools/_l14_test.gd:194 asserts `!commands` contains it, so
+    ## dropping the word would have reddened a second arm for nothing.
+    ## *** TWO ARMS GO RED AND NEITHER IS THIS LANE'S TO FIX. REPORTED, NOT DONE. ***
+    ## I PREDICTED ONE AND THE BATTERY FOUND TWO, so this paragraph is corrected from the real log
+    ## (_b242_battery.log) rather than from what I expected: L14_TEST FAIL 2 of 35 checks.
+    ## (1) :202 ("!help names every command") walks every key and asserts the BARE line contains
+    ##     "!"+k. That invariant is EXACTLY what this order retires, so the arm now asserts the
+    ##     defect instead of guarding it. Re-point it at the DETAIL line - assert `!help <k>`
+    ##     answers for every k, which is the property the order actually preserves and which this
+    ##     change leaves true for all 40.
+    ## (2) :231, the RED-PROVE, asserts "one char over the cap costs MORE than one char". It pads
+    ##     the bare line with "x" to REPLY_MAX+1 and expects `_cut` to backtrack to a word
+    ##     boundary. THAT IS AN ARTIFACT OF THE PROXY PADDING, NOT A DEFECT, AND I MEASURED THE
+    ##     MECHANISM: `_cut` (:1580) only backtracks when `sp > int(n / 2)` - the half-way guard
+    ##     that exists so ONE long token cannot eat the whole line. Padding a 172-char line to 441
+    ##     makes the URL plus 269 "x" one 318-char token, leaving the last space at index 122
+    ##     against n/2 = 220, so the backtrack is CORRECTLY REFUSED and the cut costs exactly 1.
+    ##     At 428 chars the last space fell at ~378 > 220, which is why this arm read 63 before.
+    ##     Its own comment claims the assertion is "deliberately environment-independent"; it is
+    ##     not - it depends on the line being long enough that the padding lands past the halfway
+    ##     mark. The arm should pad with " x" (a space before each filler) so the boundary it is
+    ##     testing for actually exists, or assert against a fixture rather than the live line.
+    ##     Its failure message prints "costs 1 chars, not 1", which is the tell.
+    ## tools/ is outside this lane's three files and the refusal was recorded and ACCEPTED ("do not
+    ## attempt `tools/_l14_test.gd` again"), so BOTH retargets belong to the QA tester at :41.
+    ## THE CAP ITSELF IS STILL GUARDED AND GREEN: the arm at :217 passes at 172 of 440, headroom
+    ## 268 (was 12), and the real overflow path it watched cannot be reached any more because this
+    ## line no longer reads `order`. Nothing about the SHIPPED line is red - both failures are
+    ## assertions about a line shape the order deliberately replaced.
     var tail := hub_url()
-    return "Commands: %s  |  !help <command> for more.%s" % [" ".join(bits), "" if tail == "" else "  Manage your hero on the page: " + tail]
+    return "Commands: !enlist to take the oath. !hero for your own line. !help <command> for any other.%s" % ["" if tail == "" else "  Manage your hero on the page: " + tail]
 
 ## ---- L69: THE BOT CARRIES THE CHAT. A viewer who does not know the commands still
 ## gets an answer: a line with no "!" is flattened to words and matched against the

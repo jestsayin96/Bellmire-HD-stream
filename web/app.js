@@ -337,6 +337,7 @@ function render(p) {
   $("townName").textContent = t.name ? String(t.name) : "the Guild Hall";
   renderTown(t);
   renderBoards(arr(p.heroes), arr(p.fallen));
+  try { renderLadder(p); } catch (e) { /* the ladder must never break the rest of the page */ }
   renderHeroes(arr(p.heroes));
   try { renderRail(p); } catch (e) { /* the rail must never break the rest of the page */ }
   renderBands(p.parties != null ? p.parties : p.bands);
@@ -686,6 +687,111 @@ function renderBoards(heroes, fallen) {
     : spec.title + ", counting " + counted + ".";
 }
 
+
+// ---------------------------------------------------------------- System 43: the Guild ladder
+// The S..F letter the engine already scores (roster.gd letter_score / letter_rank, published as
+// `rank_feed` by_key). READ-ONLY: no action is enqueued, nothing is computed here that the engine
+// has not published except the progress-bar ratio. A letter only ever SELECTS from the LADDER_LETTERS
+// whitelist (a snapshot value is never a class, id, URL, src or style); hero names and every
+// number reach the DOM through el()/textContent; the bar fill is a CSSOM custom property holding
+// a clamped number. A missing or malformed feed hides the block - nothing is invented.
+const LADDER_LETTERS = ["S", "A", "B", "C", "D", "E", "F"];
+const LADDER_PARTS = [["solo_deepest", "Deepest solo floor"], ["kills", "Kills"], ["minibosses", "Minibosses slain"],
+                      ["lords", "Lords felled"], ["gear", "Gear (weapon + armour)"]];
+const LADDER_PEERS = 8, LADDER_ROWS = 400;
+const ownNum = (o, k) => (o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k)) ? Math.max(0, Math.floor(n0(o[k]))) : 0;
+const ladderLetter = (v) => (typeof v === "string" && LADDER_LETTERS.includes(v)) ? v : "";
+function ladderClean(raw) {
+  if (!raw || typeof raw !== "object" || String(raw.v) !== "1") return null;
+  const rungs = [];
+  for (const r of arr(raw.ladder)) {
+    const l = ladderLetter(r && r.letter);
+    if (l && !rungs.some((x) => x.letter === l)) rungs.push({ letter: l, at: ownNum(r, "at") });
+  }
+  if (rungs.length < 2) return null;
+  rungs.sort((a, b) => b.at - a.at);
+  const counts = {}; for (const l of LADDER_LETTERS) counts[l] = ownNum(raw.counts, l);
+  const w = {}; for (const [k] of LADDER_PARTS) w[k] = ownNum(raw.weights, k);
+  const by = new Map();
+  const bk = raw.by_key && typeof raw.by_key === "object" ? raw.by_key : {};
+  for (const name of Object.keys(bk).slice(0, LADDER_ROWS)) {
+    const row = bk[name], letter = ladderLetter(row && row.letter);
+    if (!letter) continue;
+    const parts = {}; for (const [k] of LADDER_PARTS) parts[k] = ownNum(row.parts, k);
+    by.set(cleanName(name).toLowerCase(), { name: cleanName(name), letter, score: ownNum(row, "score"), parts,
+      next: ladderLetter(row.next), need: ownNum(row, "need"), band: arr(row.band).map(ladderLetter).filter(Boolean) });
+  }
+  return { rungs, counts, w, by };
+}
+function ladderRung(rung, count, me) {
+  const inBand = !!me && me.band.includes(rung.letter);
+  const li = el("li", "ladrung" + (me && me.letter === rung.letter ? " mine" : inBand ? " inband" : ""));
+  li.append(el("span", "ladletter", rung.letter), el("span", "ladat", rung.at ? "from " + num(rung.at) + " pts" : "everyone starts here"),
+            el("span", "ladcount", count === 1 ? "1 hero" : num(count) + " heroes"));
+  return li;
+}
+function renderLadder(p) {
+  const box = $("ladder");
+  if (!box) return;
+  box.replaceChildren();
+  const L = ladderClean(p && p.rank_feed);
+  if (!L) { box.classList.add("hide"); return; }
+  box.classList.remove("hide");
+  box.append(el("h3", "ladtitle", "The Guild ladder"));
+  const pinned = getMyHero();
+  const me = pinned ? L.by.get(pinned.toLowerCase()) : null;
+  if (me) {
+    const card = el("div", "ladme");
+    card.append(el("span", "ladbig", me.letter));
+    const body = el("div", "ladmebody");
+    body.append(el("p", "ladwho", me.name + " is ranked " + me.letter + "-rank"));
+    body.append(el("p", "ladscore", num(me.score) + " guild points"));
+    const cur = L.rungs.find((r) => r.letter === me.letter), nxt = L.rungs.find((r) => r.letter === me.next);
+    if (nxt && cur && nxt.at > cur.at) {
+      const ratio = Math.max(0.03, Math.min(1, (me.score - cur.at) / (nxt.at - cur.at)));
+      const track = el("div", "xptrack ladtrack"), fill = el("span", "xpfill");
+      fill.style.setProperty("--xp", ratio);
+      track.append(fill);
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", num(me.need) + " points to " + me.next + "-rank");
+      body.append(track, el("p", "ladnext", num(me.need) + " more points to " + me.next + "-rank (at " + num(nxt.at) + ")"));
+    } else {
+      body.append(el("p", "ladnext", "The top of the ladder. There is no higher letter."));
+    }
+    card.append(body);
+    box.append(card);
+    const dl = el("dl", "ladparts");
+    for (const [k, label] of LADDER_PARTS) {
+      const n = me.parts[k], pts = n * L.w[k];
+      dl.append(el("dt", "", label), el("dd", "", num(n) + (L.w[k] ? " × " + L.w[k] + " = " + num(pts) + " pts" : "")));
+    }
+    box.append(dl);
+    if (me.band.length) {
+      const lo = me.band[0], hi = me.band[me.band.length - 1];
+      box.append(el("p", "note quiet", "The open queue puts you with " + (lo === hi ? lo : lo + " to " + hi) + "-rank delvers. Private parties skip the band."));
+    }
+  } else {
+    box.append(el("p", "note quiet", pinned
+      ? "Your pinned hero is not on the ladder right now (fallen, or not raised yet)."
+      : "Pin your hero in the Heroes tab to see your own letter and what it takes to climb."));
+  }
+  const ol = el("ol", "ladrungs");
+  for (const r of L.rungs) ol.append(ladderRung(r, L.counts[r.letter], me));
+  box.append(ol);
+  if (me) {
+    const peers = [...L.by.values()].filter((h) => h.letter === me.letter).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    if (peers.length > 1) {
+      const wrap = el("div", "ladpeers");
+      wrap.append(el("p", "eyebrow", "Also ranked " + me.letter));
+      const row = el("div", "chips");
+      for (const h of peers.slice(0, LADDER_PEERS)) row.append(el("span", "chip" + (h === me ? " on" : ""), h.name + " · " + num(h.score)));
+      wrap.append(row);
+      if (peers.length > LADDER_PEERS) wrap.append(el("p", "note quiet", "and " + (peers.length - LADDER_PEERS) + " more."));
+      box.append(wrap);
+    }
+  }
+}
+
 // ============================================================ HEROES (unchanged look, safe render)
 // ============================================================ MY HERO (H11)
 // A viewer with no login can mark ONE hero as theirs so it is easy to find each
@@ -706,7 +812,11 @@ function storeMyHero(name) {
 }
 function setMyHero(name) {                       // store + repaint the heroes section
   storeMyHero(name);
-  if (last) renderHeroes(arr((MOCK ? withMock(last.payload) : last.payload).heroes));
+  if (last) {
+    const lp = MOCK ? withMock(last.payload) : last.payload;
+    renderHeroes(arr(lp.heroes));
+    try { renderLadder(lp); } catch (e) { /* never break the heroes repaint */ }
+  }
 }
 function isMyHero(h) { const m = getMyHero().toLowerCase(); return !!m && String((h && h.name) || "").toLowerCase() === m; }
 
@@ -5253,6 +5363,19 @@ function withMock(p) {
     }
   }
   if (MOCK === "roll") out.rolls = MOCK_ROLLS;
+  if (MOCK === "ladder" || MOCK === "ladder0") {   // System 43: hostile names, a bad letter, a __proto__ key on purpose; pin "Mockhero" to see your own card
+    const mkp = (a, b, c, d, e) => ({ solo_deepest: a, kills: b, minibosses: c, lords: d, gear: e });
+    out.rank_feed = { v: 1, weights: { solo_deepest: 12, kills: 1, minibosses: 15, lords: 60, gear: 10 },
+      ladder: [{ letter: "S", at: 1500 }, { letter: "A", at: 900 }, { letter: "B", at: 520 }, { letter: "C", at: 280 }, { letter: "D", at: 120 }, { letter: "E", at: 40 }, { letter: "F", at: 0 }, { letter: "<b>Z</b>", at: 5 }],
+      counts: { S: 0, A: 1, B: 2, C: 3, D: 1, E: 0, F: 4 },
+      by_key: MOCK === "ladder0" ? {} : {
+        "Mockhero": { letter: "C", score: 331, parts: mkp(7, 40, 3, 1, 14), next: "B", need: 189, band: ["D", "C", "B"] },
+        "<img src=x onerror=alert(1)>": { letter: "C", score: 300, parts: mkp(5, 60, 2, 1, 7), next: "B", need: 220, band: ["D", "C", "B"] },
+        "Brum the Cooper": { letter: "C", score: 290, parts: mkp(5, 30, 2, 1, 7), next: "B", need: 230, band: ["D", "C", "B"] },
+        "Bad Letter": { letter: "<script>", score: 99999, parts: {}, next: "", need: 0, band: [] } } };
+    // An object literal "__proto__" key sets the prototype and is never an own key; defineProperty makes it a real own key, as JSON.parse does on the live path.
+    if (MOCK === "ladder") Object.defineProperty(out.rank_feed.by_key, "__proto__", { value: { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] }, enumerable: true, configurable: true, writable: true });
+  }
   if (MOCK === "bands") out.parties = MOCK_PARTIES;
   if (MOCK === "v6") {   // v6: mana bars + a boss-fight chip; hostile strings on purpose (the bad miniboss key must be dropped, the bad name shown as text)
     const bad = "<img src=x onerror=alert(1)>";
@@ -5799,6 +5922,7 @@ function finderOpen(r) {
   ];
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
+  let partyNode = null, partyOpen = true, statAnchor = null;   // the Party card is built once per sign-in (so typing survives the poll); statAnchor = the button whose answer the status line sits under
 
   const say = (m, bad) => {
     stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : "");
@@ -5962,7 +6086,7 @@ function finderOpen(r) {
       e.preventDefault();
       const a = ACTIONS[+sel.value] || ACTIONS[0], vals = {}; for (const k in inputs) vals[k] = inputs[k].value;
       if (a.confirm && !armed) { armed = true; go.textContent = "Press again: once and for good"; return; }
-      armed = false; go.textContent = "File request"; send(a, vals);
+      armed = false; go.textContent = "File request"; statAnchor = null; placeStat(); send(a, vals);
     });
     f.go = go;
     f.append(sel, slot, go, dl);
@@ -5991,6 +6115,81 @@ function finderOpen(r) {
       ul.append(li);
     });
     box.append(ul);
+    return box;
+  }
+
+  // ---- PARTY (supervisor order 2: if a viewer action can be done on the hub, it should be).
+  // A dedicated card over the same queue: invite / join / leave are the three party kinds the order desk and the
+  // database CHECK allow today. Kick, disband, solo and the open muster are NOT queue kinds yet, so the card says
+  // they stay in chat rather than offering a button that could only be refused. Every button files a REQUEST;
+  // the card shows the engine's own answer from the status column and never claims a party change itself.
+  const LOGIN_RE = /^[A-Za-z0-9_]{1,25}$/;   // a Twitch login; a typo is caught here, but the engine still decides
+  const PARTY_KINDS = ["party_invite", "party_join", "party_leave"];
+  const partyAction = (kind) => ACTIONS.find((a) => a.kind === kind);
+  // The band this viewer is delving in RIGHT NOW, read from the snapshot's parties. A party that has been gathered
+  // but not yet sent down is not published, so its absence here claims nothing about the party itself.
+  function myBand() {
+    const h = myHeroRow(), me = [who().toLowerCase()]; if (h) me.push(nameOf(h).toLowerCase());
+    const ps = normalizeParties(last && last.payload && last.payload.parties);
+    return ps.find((p) => p.members.some((m) => m.name && me.indexOf(m.name.toLowerCase()) >= 0)) || null;
+  }
+  function partyPanel() {
+    const box = el("details", "room-party"); box.open = partyOpen;
+    box.addEventListener("toggle", () => { partyOpen = box.open; });
+    box.append(el("summary", "room-h", "Your party"));
+    const live = el("div", "room-band"), acts = el("div", "party-forms"), recentBox = el("div", "party-recent");
+    const dl = el("datalist"); dl.id = "roomPartyWho";
+    const go = (kind, raw, btn) => {
+      const a = partyAction(kind); if (!a) return;
+      let v = clean(raw, 60).replace(/^@/, "").replace(/\s+/g, "");
+      statAnchor = btn; placeStat();
+      if (a.args.length && !LOGIN_RE.test(v)) { say("Type a Twitch name: letters, numbers and underscores only.", true); return; }
+      send(a, a.args.length ? { who: v } : {});
+    };
+    const nameForm = (kind, lab, btnTxt) => {
+      const f = el("form", "party-form"); f.setAttribute("aria-label", lab);
+      const i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 40; i.autocomplete = "off"; i.setAttribute("aria-label", lab); i.setAttribute("list", "roomPartyWho");
+      const b = el("button", "chip on", btnTxt); b.type = "submit";
+      f.append(el("label", "sat-lab", lab + " "), i, b);
+      f.addEventListener("submit", (e) => { e.preventDefault(); go(kind, i.value, b); });
+      return f;
+    };
+    const leave = el("button", "chip", "Leave your party"); leave.type = "button";
+    let armed = 0;   // leaving needs a second press (no browser dialog), and the arm lapses on its own
+    leave.addEventListener("click", () => {
+      if (!armed) { leave.textContent = "Press again to leave"; armed = setTimeout(() => { armed = 0; leave.textContent = "Leave your party"; }, 6000); return; }
+      clearTimeout(armed); armed = 0; leave.textContent = "Leave your party"; go("party_leave", "", leave);
+    });
+    acts.append(nameForm("party_invite", "Invite a viewer", "Send invite"), nameForm("party_join", "Join a leader's party", "Ask to join"), leave,
+      el("p", "note", "Kick, disband, going down alone (!solo) and the open muster are chat commands for now: the order desk does not take them yet."), dl);
+    box.refresh = () => {
+      live.replaceChildren();
+      const b = myBand();
+      if (b) { live.append(el("p", "note", "Your band is below right now:"), partyCard(b)); }
+      else live.append(el("p", "note", "No band of yours is delving right now. A party you have gathered but not yet sent down is not shown here yet; type !party in chat to see it."));
+      acts.hidden = desk === "closed";
+      dl.replaceChildren();
+      const me = who().toLowerCase(), seen = {};
+      arr(last && last.payload && last.payload.heroes).slice(0, 120).forEach((h) => {
+        const n = h ? clean(nameOf(h), 40) : "";
+        if (n && LOGIN_RE.test(n) && n.toLowerCase() !== me && !seen[n.toLowerCase()] && Object.keys(seen).length < 60) { seen[n.toLowerCase()] = 1; const o = el("option"); o.value = n; dl.append(o); }
+      });
+      recentBox.replaceChildren();
+      const mine = rows.filter((r) => r && PARTY_KINDS.indexOf(r.kind) >= 0).slice(0, 5);
+      if (mine.length) {
+        recentBox.append(el("h3", "room-h", "Your recent party requests"));
+        const ul = el("ul", "room-list");
+        mine.forEach((r) => {
+          const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown", ago = ageTxt(r.created_at);
+          const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
+          const li = el("li", "room-row room-" + st); li.append(el("b", "", (partyAction(r.kind) || {}).label || "Party request"), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+          if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+          ul.append(li);
+        });
+        recentBox.append(ul);
+      }
+    };
+    box.append(live, acts, recentBox);
     return box;
   }
   let sheetOpen = false;
@@ -6022,13 +6221,14 @@ function finderOpen(r) {
   // straight under "File request", so on a short window the answer is never scrolled away from the press.
   // With no form (signed out, desk closed) it goes back to its home above the body.
   function placeStat() {
-    if (formNode && root.contains(formNode) && formNode.go) { if (stat.previousElementSibling !== formNode.go) formNode.go.after(stat); }
+    const anchor = statAnchor && root.contains(statAnchor) ? statAnchor : (formNode && root.contains(formNode) && formNode.go ? formNode.go : null);
+    if (anchor) { if (stat.previousElementSibling !== anchor) anchor.after(stat); }
     else if (stat.parentNode !== root.parentNode || stat.nextElementSibling !== root) root.before(stat);
   }
   function paint() { paintBody(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
-    if (!session) formNode = null;
+    if (!session) { formNode = null; partyNode = null; statAnchor = null; }
     if (authOn === null && !session) { root.append(el("p", "note", "Checking whether sign-in is open…")); return; }
     if (!session) {
       root.append(el("p", "", "Sign in with your Twitch account to open your room: your hero, your gear and your requests to the town, all in one place."));
@@ -6048,6 +6248,8 @@ function finderOpen(r) {
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
+    if (!partyNode) partyNode = partyPanel();
+    partyNode.refresh(); root.append(partyNode);
     if (h) root.append(mySheet(h), myBag(h));
     root.append(recent());
   }

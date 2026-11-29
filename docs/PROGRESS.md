@@ -5266,3 +5266,54 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
 - NOT EXERCISED: signed-in H42 queue cap (not owed to a scheduled run; stated, not hidden). Live-data arm unprovable (no real snapshot).
 - Screenshots looked at: shot__open_1_mock_crowd.png (rail, 200 heroes, hostile card, no clip), shot__state_stale_payload_1.png (stale banner, rail empty-state). Nothing wrong seen; the Welcome panel pushes the stage content below the fold on a 900px screen (known, H32 ruled it stays).
 - Live dot colour: not touched this run (unchanged).
+
+## D-cycle - S193 HOUSE SHAPES "c" AND "d" WEAR ART'S LADDER: ALL FOUR ORDINARY SHAPES NOW GROW, 2026-11-29 04:08-04:3x CST (game build)
+Item: the 03:58 TAKE THIS NEXT game-build row (written for 05:07; read and taken at 04:07 because the 02:58 row was already S192).
+- (c) THE CHRONICLE QUESTION FIRST - IT IS THE SHOT HARNESS, CLOSED. `_s192_house_shot.gd` calls
+  `town.show_level(lv, true)` directly, which only swaps meshes. The live path is
+  `economy.check_town_level()` (economy.gd:161), which sets town_level/town_name FIRST, then calls
+  show_level, then on the way up appends the content crier line per tier crossed to the feed. So a
+  real climb re-cries; the harness never runs that path, so its band keeps the founding sentence.
+- WIRED: town.gd `HOUSE_C_TIER_MESHES` / `HOUSE_D_TIER_MESHES` (both ON), `_show_house_c_tier` /
+  `_show_house_d_tier` through the existing `_swap_house_shape()` - no new design, third and fourth
+  instance. Called from show_level beside S192. Art's reports: t2/t3 footprints EQUAL mk_house_c
+  (9.95 x 10.33) and mk_house_d (8.25 x 11.85), t1 smaller, base z 0 on every tier, so HOUSES.c/d depth stand.
+- R's import cache lacked the six c/d meshes (art imported in its own tree): first parse printed 6
+  "Failed loading resource" lines and the swap's -1 guard held (nothing touched, no crash).
+  `--headless --import`: 0 errors, 6 of 6 .scn present. Re-parse: 0 errors.
+- TEST: tools/_s193_house_shot.gd (the S192 shot, verdict tag + dir only).
+  `S193_HOUSE_C OK [town_house_c_t1, t2, t3]` SWAPPED [11, 11, 11] own_plot_swapped [true x3]
+  `S193_HOUSE_D OK [town_house_d_t1, t2, t3]` SWAPPED [13, 13, 13] own_plot_swapped [true x3]
+- LOOKED (renders/cycles/20261129_s193/): c and d both turf-roofed cottages at L1, half-timbered
+  stone-footed tiled townhouses at L9; seated on the ground, no clipping into neighbours or road.
+## D-cycle - S194 THE SAWMILL WEARS ART'S LADDER, 2026-11-29 05:08-05:1x CST (game build)
+Item: the 04:58 TAKE THIS NEXT game-build row (d), read at 05:08. Art's gable-fronted d t1 had NOT
+landed (origin/art tip is a plan sync; art's slot is 05:34), so under the row's own "DO NOT WAIT - take
+the next unwired town tier mesh": measured, the only two unwired ladders on disk are SAWMILL and
+WORKSHOP (assets/buildings/town_{sawmill,workshop}_t1..t3.glb, every .glb with its .import sibling;
+no SAWMILL_/WORKSHOP_TIER_MESHES in town.gd). Took the sawmill - art built it first and content has
+three tiers of words for it under town_buildings.sites.sawmill.
+- WIRED: town.gd `SAWMILL_TIER_MESHES` (ON), `_show_sawmill_tier()` - the granary recipe verbatim
+  (synthetic {family: "sawmill", level: 1}, tiers.mesh_for, child of the landmark node at its pivot,
+  lm children hidden, scale undone), called from show_level after the windmill; `_sawmill_node = h`
+  set in `_build_sawmill()`. Art front-anchored the ladder on lm_sawmill's pivot, so the door-derived
+  lumberjack site and the yard (log piles/stumps are siblings, not children) do not move.
+- Gates: parse 0 errors; `OFFFLOOR_VERDICT OK 0 of 2081`; `TWITCH_PARSE OK (8 checks)`;
+  `TOWNWALK in_solid=0/17317 (0.000%) raid_in_solid=0/4648 (0.000%) PASS`;
+  `DELVE_TEST OK ran 9001 frames`, 0 SCRIPT ERROR in all five logs.
+- TEST: tools/_s194_sawmill_shot.gd (the S187 shot, retagged), windowed 1920x1080, flag forced true:
+  `S194_SAWMILL OK [town_sawmill_t1, t2, t3]`. Built with the flag OFF first, rendered, looked, then
+  flipped ON and the gates above ran on the ON tree.
+- LOOKED (renders/cycles/20261129_s194/): L1 a thatched half-timbered shed; L5 stone ground floor
+  under a red tile roof; L9 longer, lantern at the door, the wheel on the gable end in the wide shot.
+  Seated on the ground, door to the yard path, log piles untouched. The progression reads as one
+  building growing.
+- NEXT: the workshop ladder (last unwired tier mesh on disk), or re-shoot shape d when art's gable t1 lands.
+## U242 - HUD, 04:52 CT 29 Nov. LIVE town_captions path seen windowed on merged main (00b3d329); it FOUND A REAL CLIP U240'S INJECTED PROBE COULD NOT
+Row: U240 ticked, owed ONE windowed look on the merged tree at the live `town_captions -> set_town` path (no injection). Lock FREE (IDLE 04:50:37, no Godot), claimed 04:53:01, probe `tools/_u242_look.gd` drives `economy.renown` so the real `_push_town` runs. 5 frames, 100/125/150, L12/L6/L1.
+- LV12 @150%: short caption "Dense, walled, busy." (live card_short, 20 chars) was elided to "DENSE, WALLED, B..." - "TOWN FULL" holds the right end. U240's injected "A guild post, a lamp." was shorter, so its "no ellipsis" held only for that string. Worst case is the maxed tier, not a shorter caption.
+- FIX (hud_dock.gd `_town_band`, +8 lines): when a maxed town's label cannot fit at the 72% floor with the bar at its floor, the right-end note becomes "FULL". Re-shot 150%: "DENSE, WALLED, BUSY." whole, bar and FULL on the band. 125%: unchanged ("TOWN FULL" kept, caption whole). Parse: 0 SCRIPT/Parse errors.
+- L6 @150% "A bell, and a ringer." and L1(got L2) read fine by the log values; I looked at the 150% L12 and 125% L12 frames (the two tightest).
+- NOT a defect: worktree import cache is partial (granary/watermill/windmill/house .scn ERRORs) - known, R is fine.
+- Merge: W2 fast-forwarded to origin/main 00b3d329 (63+3 untracked asset copies byte-identical to main's removed, none differed).
+- Locks: 04:53:01-04:54:39 and 04:55:2x-04:56:22, both inside cap. Next firing: L74 (feed + theme under load) at 100/125/150.

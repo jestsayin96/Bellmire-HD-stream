@@ -357,14 +357,38 @@ class ChronicleScroll extends Control:
 		var nsz := font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
 		# U224: at 150% the full tier name ("A MARKET-DAY TOWN") was elided to "A MARKET..." - give the name its
 		# room first by narrowing the tier bar, down to a floor, before the name is ever trimmed
-		var nw := font.get_string_size(String(town.get("name", "")).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		# U240: the content writer's caption for this tier (growth_tiers.card, <=50 chars) and its short twin
+		# (card_short, <=22). Chosen BEFORE the bar is sized: the full caption wins if it fits the 72%-floor font
+		# in the room left when the bar is at its narrowest, else the short one; the tier name is the fallback when
+		# no caption was handed in. Ellipsis stays the last resort below.
+		var lab := String(town.get("name", "")).to_upper()
+		var cap_full := String(town.get("caption", "")).to_upper()
+		var cap_short := String(town.get("caption_short", "")).to_upper()
+		if cap_full != "" or cap_short != "":
+			var fl := maxi(12, int(float(fs) * 0.72))
+			var room_min := r.end.x - nsz.x - _p(20.0) - (plate.end.x + _p(10.0)) - _p(70.0)
+			if cap_full != "" and font.get_string_size(cap_full, HORIZONTAL_ALIGNMENT_LEFT, -1, fl).x <= room_min:
+				lab = cap_full
+			elif cap_short != "":
+				lab = cap_short
+			else:
+				lab = cap_full
+		# U242: the LIVE short caption for LV 12 ("Dense, walled, busy.") was elided to "DENSE, WALLED, B..." at 150%
+		# because "TOWN FULL" holds the right end. When the label cannot fit at the 72% floor with the bar at its floor,
+		# a maxed town says "FULL" instead - the bar already says the rest.
+		if bool(town.get("maxed", false)):
+			var room_fl := r.end.x - nsz.x - _p(90.0) - (plate.end.x + _p(10.0))
+			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x > room_fl:
+				note = "FULL"
+				nsz = font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
+		var nw := font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var bar_cap := r.end.x - nsz.x - _p(20.0) - (plate.end.x + _p(10.0)) - nw
 		bar.size.x = clampf(bar_cap, _p(70.0), bar_w)
 		bar.position.x = r.end.x - bar.size.x
 		bar.position.x -= nsz.x + _p(10.0)
 		draw_string(font, Vector2(r.end.x - nsz.x, base), note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, UiTheme.TEAL_ON_PARCH)
 		# the town's name between plate and bar, trimmed to fit
-		var nm := String(town.get("name", "")).to_upper()
+		var nm := lab
 		var nx := plate.end.x + _p(10.0)
 		var room := bar.position.x - _p(10.0) - nx
 		# U226: the bar is at its floor and the name still does not fit (150%, "A MARKET-DAY TOWN"): step the

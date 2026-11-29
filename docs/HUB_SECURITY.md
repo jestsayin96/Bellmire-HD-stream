@@ -775,3 +775,16 @@ so the page never sends it. So the "RLS not applied" line in H33b is OUT OF DATE
 NOT verified: the `updateUser({data:{provider_id}})` spoof test with a second account, and a real insert from a signed-in browser.
 Page change: `token()` in app.js wipes the stored session only when the sign-in server REFUSES the refresh token (HTTP 4xx); a timeout or
 dropped connection keeps it. No new origin, no CSP change, no new innerHTML, no secret (AUTH_KEY decodes to role `anon`).
+
+## H42 (28 Nov 2026, 18:5x CT) - My Room write path checked against the LIVE table
+Read off the live project with read-only SQL, not off the schema file:
+- `hub_actions_kind_check` allows: wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join, party_leave.
+  The page offers 9 of those 10; `sell` stays withheld because the engine refuses it in words. No page kind is outside the whitelist.
+- Policies: `hub_actions_select_own` (twitch_id = private.my_twitch_id()); `hub_actions_insert_own` (own twitch_id, status queued,
+  result null, fewer than 20 own queued rows). No update or delete policy. Grants to `authenticated`: INSERT, SELECT only.
+- `twitch_id` is a column DEFAULT (private.my_twitch_id()); the page never sends it, so a viewer cannot name another viewer's id.
+- args CHECK: jsonb object, <= 600 bytes. The page caps each value at 60 chars, at most 2 values.
+- Page change: a local pre-check at 20 queued rows and a plain-words message for a 403 (the live policy refuses the 21st).
+  RLS remains the authority; the pre-check is courtesy only.
+- NOT verified: the updateUser({data:{provider_id}}) spoof test with a second account (needs a real second Twitch session).
+- No CSP change. No secret in web/ (the key in app.js is the anon-role publishable JWT).

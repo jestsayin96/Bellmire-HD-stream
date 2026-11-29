@@ -25695,3 +25695,9 @@ the same clutter the 05:58 row told ART to fold back. The fold happened; the sta
 removed. Deleting them is outside my four-file commit allowance, so I am naming it rather than doing it.
 
 **Not ticked - the team lead ticks.**
+
+## HUB H42 - 28 Nov 2026 18:5x CT (hub lane)
+- Read live hub_actions: kind CHECK = 10 kinds, page offers 9 (sell withheld), no kind outside whitelist; authenticated has INSERT+SELECT only; insert policy caps 20 queued; rows = 0 at 18:4x.
+- web/app.js: +QUEUE_CAP=20 pre-check and plain-words 403 message. node --check OK; innerHTML at exactly 2 code sites (:258, :304 pre-edit numbers shifted +3 after); key in app.js decodes to role=anon.
+- NOT looked at in a browser this run (no file:// in built-in browser), so NOT claiming READY TO PUBLISH. Spoof test (2nd Twitch account) still unverified. No real action row filed.
+- gh-pages^{tree} == hub:web == ac3b16eac572 at 18:4x (delta zero before this commit).

@@ -296,6 +296,20 @@ var workshop_tier_on := WORKSHOP_TIER_MESHES
 var _workshop_node: Node3D = null
 var _workshop_mesh: Node3D = null
 var _workshop_path := ""
+## S197: the mine wears art's tier ladder (assets/buildings/town_mine_t1..t3.glb, tools/art/minegen.py;
+## words town_buildings.sites.mine). Art built it on _build_mine's own anchor `best` (the mouth, fixed
+## on all three tiers; front +Z = face; portal face at +0.30 = the engine's own frame line) and the
+## works grow BACKWARDS and up. _build_mine has no landmark node, so it makes one (_mine_node) at the
+## anchor; the procedural mouth plug, two posts and lintel are the parts the mesh replaces and hide
+## (_mine_proc). The rocks, rails, sleepers, wagon, pebbles and track are NOT in the mesh and stay.
+## The mouth lamp shows only at t3 ("lit"; t1/t2 are unlit by art's spec) or with no mesh. OFF = boxes.
+const MINE_TIER_MESHES := true        # S197: ON - rendered at L1/L5/L9 and looked at
+var mine_tier_on := MINE_TIER_MESHES
+var _mine_node: Node3D = null
+var _mine_mesh: Node3D = null
+var _mine_path := ""
+var _mine_proc: Array = []
+var _mine_glow: Node3D = null
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1243,6 +1257,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
     _show_sawmill_tier(lv)            # S194: and for the sawmill (the yard is untouched)
     _show_workshop_tier(lv)           # S196: and for the workshop (the yard is untouched)
+    _show_mine_tier(lv)               # S197: and for the mine (rocks, rails and wagon are untouched)
     _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
     _show_house_b_tier(lv)            # S192: and for every ordinary shape-b house
     _show_house_c_tier(lv)            # S193: and shape c
@@ -1551,6 +1566,32 @@ func _show_workshop_tier(lv: int) -> void:
     var ks: Vector3 = _workshop_node.scale
     _workshop_mesh.scale = Vector3(1.0 / ks.x, 1.0 / ks.y, 1.0 / ks.z)
     _workshop_node.add_child(_workshop_mesh)
+
+## S197: swap the mine mouth to its tier mesh for this level (see MINE_TIER_MESHES).
+func _show_mine_tier(lv: int) -> void:
+    if not mine_tier_on or not is_instance_valid(_mine_node) or not _tiers_ready():
+        return
+    var e := {"family": "mine", "level": 1}
+    var t: int = tiers.tier_of(e, lv)
+    var path: String = tiers.mesh_for(e, t)
+    if path == _mine_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _mine_mesh != null:
+        _mine_mesh.queue_free()
+        _mine_mesh = null
+    _mine_path = path
+    for c in _mine_proc:
+        if is_instance_valid(c):
+            (c as Node3D).visible = path == ""
+    if is_instance_valid(_mine_glow):
+        _mine_glow.visible = path == "" or path.ends_with("_t3.glb")
+    if path == "":
+        return
+    _mine_mesh = (ps as PackedScene).instantiate()
+    _mine_node.add_child(_mine_mesh)
 
 ## S189: swap the town watermill to its tier mesh for this level (see WATERMILL_TIER_MESHES).
 ## Same recipe as the granary; the wheel is a sibling of _watermill_node and is never hidden here.
@@ -3069,13 +3110,20 @@ func _build_mine(wood: Material) -> void:
     # the dark mouth and its timber frame
     var dark := StandardMaterial3D.new()
     dark.albedo_color = Color(0.02, 0.02, 0.02)
-    _box(Vector3(3.0, 3.4, 4.0), Vector3(best.x, g + 1.7, best.z) - face * 1.6, dark, yaw)
+    _mine_proc.clear()                               # S197: the parts the tier mesh replaces
+    _mine_proc.append(_box(Vector3(3.0, 3.4, 4.0), Vector3(best.x, g + 1.7, best.z) - face * 1.6, dark, yaw))
     for sgn in [-1.0, 1.0]:
         var pp := best + side * (1.75 * float(sgn)) + face * 0.3
-        _box(Vector3(0.35, 3.8, 0.35), Vector3(pp.x, g + 1.9, pp.z), wood, yaw)
+        _mine_proc.append(_box(Vector3(0.35, 3.8, 0.35), Vector3(pp.x, g + 1.9, pp.z), wood, yaw))
     var lp := best + face * 0.3
-    _box(Vector3(4.1, 0.4, 0.45), Vector3(lp.x, g + 3.85, lp.z), wood, yaw)
+    _mine_proc.append(_box(Vector3(4.1, 0.4, 0.45), Vector3(lp.x, g + 3.85, lp.z), wood, yaw))
     _glow(best + face * 1.2 + Vector3(0, g + 3.2, 0), Color(1.0, 0.7, 0.4), 1.0, 8.0)
+    _mine_glow = get_child(get_child_count() - 1) as Node3D
+    _mine_node = Node3D.new()                        # S197: the tier mesh's pivot = art's mouth anchor
+    _mine_node.name = "MineTier"
+    _mine_node.position = Vector3(best.x, g, best.z)
+    _mine_node.rotation.y = yaw
+    add_child(_mine_node)
     # rails out of the mouth, a cart, and spoil heaps
     var iron := StandardMaterial3D.new()
     iron.albedo_color = Color(0.25, 0.24, 0.23)

@@ -26465,3 +26465,12 @@ Row: 23:58 TAKE THIS NEXT, GAME BUILD - the watermill (S189) and its SECOND, `pa
 - NEW DATA FILE: none. VALIDATION OK (json.load; every pre-existing key unchanged, additive text insertion).
 - WIRING OWED: none required. mesh_see is for any caption reading what a tier shows; to_2_alt / to_3_alt are optional variants if the event picker rotates _alt keys. Engine draws full sails on windmill t1 (art's finding): game build, not words.
 - NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-268.
+
+## U239 - HUD 01:52 CT 29 Nov: CHRONICLE BAND NAME-SLOT CEILING NOW MEASURED AT ALL THREE SCALES (U238's derived numbers replaced; no seven-file edit)
+- Ran tools/_u238_ceiling.gd windowed 1920x1080, rc clean, U238_DONE (log: _u239_ceiling.log). 13 captions, longest 80 chars (all `see` strings + 71-char sample).
+  - 100%: ceiling 36 chars at full size, 49 at the 72% floor; 0 of 13 captions fit full, 1 fits floor.
+  - 125%: ceiling 15 full, 35 floor (U238's interpolated 28/40 was WRONG, too generous); 0 fit either way.
+  - 150%: ceiling 16 full, 22 floor; 0 fit.
+- CONSEQUENCE FOR CONTENT: no existing caption fits a single name slot at any scale, and "write to <=22" is the only single-slot rule that survives 150% (125% floor is 35, so 22 is the binding number). Wrapped second row is still my answer for the long ones.
+- Not built this firing: window too short to build, gate and look before :07 (the lock was released early, 01:56). NEXT FIRING: build the wrapped caption row in hud_dock.gd, gate windowed, look at 150% (tightest).
+- Lock: R last line IDLE 01:19:22 game build, tasklist Godot=0 at claim 01:54:34; IDLE written ~01:56. Files touched in my seven: none. Decision for Mr. E: none. Not ticked.

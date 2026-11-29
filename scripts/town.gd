@@ -240,6 +240,18 @@ var _windmill_node: Node3D = null
 var _windmill_hub: Node3D = null
 var _windmill_mesh: Node3D = null
 var _windmill_path := ""
+## S191: the ordinary shape-"a" house wears art's tier ladder (assets/buildings/town_house_a_t1..t3.glb,
+## housegen.py, docs/art/TOWN_HOUSE_A_LADDER.md; shared footprint-centre pivot, base at z 0, no tier
+## deeper than mk_house_a, so HOUSES.a.depth stands). On every plain shape-"a" plot (no landmark, not
+## the inn's tavern) the tier mesh is a CHILD of the house node at its own origin - growth.gd's
+## visibility on the house still governs, and the variety scale is KEPT (an ordinary house, not a 1:1
+## landmark). _dress(mesh, livery) runs on each tier, so the district roof tint lands on t1's salvaged
+## tile ridge too. Tier = tier_of on a synthetic {family: "house_a", level: 1} (the shared 1/5/9
+## clock). Shapes b/c/d have no ladder and are untouched. OFF = mk_house_a.glb on every plot.
+const HOUSE_A_TIER_MESHES := true     # S191: ON - rendered at L1/L5/L9 and looked at
+var house_a_tier_on := HOUSE_A_TIER_MESHES
+var _house_a_path := ""               # the tier every plain shape-a plot wears now
+var house_a_swapped := 0              # how many plots wear it (read by the S191 shot)
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1185,6 +1197,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_chapel_tier(lv)             # S188: and for the chapel
     _show_watermill_tier(lv)          # S189: and for the town's watermill (the wheel is untouched)
     _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
+    _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1495,6 +1508,43 @@ func _show_windmill_tier(lv: int) -> void:
     var ms: Vector3 = _windmill_node.scale
     _windmill_mesh.scale = Vector3(1.0 / ms.x, 1.0 / ms.y, 1.0 / ms.z)
     _windmill_node.add_child(_windmill_mesh)
+
+## S191: swap every plain shape-a house to its tier mesh for this level (see HOUSE_A_TIER_MESHES).
+## One path for the whole town (the shared clock), so it only re-instances when the tier changes.
+func _show_house_a_tier(lv: int) -> void:
+    if not house_a_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_a", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_a_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    _house_a_path = path
+    house_a_swapped = 0
+    for pl in plots:
+        if String(pl.get("shape", "")) != "a" or pl.has("landmark"):
+            continue
+        if inn_tier_on and String(pl.get("shop", "")) == "tavern":
+            continue                  # the inn ladder owns that house (S179)
+        var house = pl.get("node", null)
+        if not (is_instance_valid(house) and house is Node3D):
+            continue
+        var old = pl.get("tier_mesh", null)
+        if is_instance_valid(old):
+            (old as Node).queue_free()
+        pl.erase("tier_mesh")
+        for c in (house as Node3D).get_children():
+            if c is Node3D:
+                (c as Node3D).visible = path == ""
+        if path == "":
+            continue
+        var m: Node3D = (ps as PackedScene).instantiate()
+        (house as Node3D).add_child(m)
+        _dress(m, String(livery_of.get(pl.get("district", ""), "red")))
+        pl["tier_mesh"] = m
+        house_a_swapped += 1
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:

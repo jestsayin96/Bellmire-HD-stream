@@ -26684,3 +26684,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - tools/_u248_look.gd: windowed 1920x1080, UiTheme 1.5, f400/f700. RESULT: all four labels `trimmed=false` (textw 412/523/494/486 in boxes 451/562/533/525); the tight BITS pane stepped 36->34 and reads "Now watching: a townsperson" in full. panels=4 clipped=0 overlaps=0 both samples, 0 SCRIPT ERROR / Parse Error, U248_DONE. Feed flood numbers unchanged (dropped_protected=0).
 - LOOKED at renders/cycles/20261129_u248/s150_f400.png (the tightest pane, right column): full text, chip inside the pane, clear of the Chronicle. Not checked: 100%/125% (shrink only triggers when room is short, so wider scales are unchanged by construction). Log: _u248.log.
 - Lock: RUNNING 10:53:37, IDLE 10:55:25. Godot procs 0. Import-cache ERRORs for town_house_d_t1.glb are the known worktree .godot cache gap, not mine.
+
+## U249 - 2026-11-29 11:56 CT - HUD firing: STAND-DOWN, chat bot holds the Godot lock past :52 (HUD)
+- Checked R's WORKING-COPY docs/RUN_LOCK.txt at 11:52:41 and again 11:55:14, plus tasklist. Chat bot (B249) claimed RUNNING 11:51:25 (declared finish 11:52:25, inside :52), then re-claimed RUNNING 11:54:36 with DECLARED FINISH 12:02:36 after its 11:51 gate hung. Two Godot procs alive both times. No IDLE from that lane followed.
+- Did not claim. A window opening at ~12:03 leaves under 5 minutes before my 12:07 release, too short for a windowed render that I would LOOK at, and the yield rule forbids crossing. No Godot run, no edit to any of the seven files.
+- State of my standing item (read, not changed): town level + progress is on the HUD already (LV chip, bar, "N to go" seen in U247's s150_f400.png). U248 fixed the spotlight caption. L74 remains open for 100/125 spotlight-caption check.
+- NEXT firing (12:52): if the lock is free, windowed 100%/125% look at the spotlight "Now watching" caption (U248 only verified 150%), then release by :07.
+- SCHEDULE NOTE for team lead: chat bot's re-claim at 11:54:36 ran 8 minutes past its 11:52 release; this is the lane's own hang recovery, but it took the :52-:07 share again.

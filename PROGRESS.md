@@ -26912,3 +26912,9 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - **NOT DONE, AND IT IS MINE:** art's warning 2, the slope stretch (`hi - lo = 6.0 + |delta|`). Measure it with `height_at` along the real ellipse before the flag goes ON.
 - Gates on the merged tree: parse --quit-after 300 RC=0, 0 SCRIPT ERROR / Parse Error; `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2272 samples off the floor (home)`; `TOWNWALK in_solid=0/18150 (0.000%) raid_in_solid=0/5530 (0.000%) PASS`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR. **The item's own test (a render) cannot run until the sidecars exist** - the flag is OFF for exactly that reason.
 - No Twitch, ZERO BITS.
+## C-276 (content, 29 Nov 2026, 11:3x CST) - THE THREE UNSTARTED-SYSTEM POOLS NOW CARRY `_note_` KEYS; DISASTER `during` +3 PER DISASTER
+- ROW: 11:22 CONTENT (team lead). (a) added top-level `_note_onramp` (Systems 14-17), `_note_quest_board` (System 18), `_note_shadow_hall` (System 44), each "dead until wired, on purpose". (b) shadow_hall serves System 44, the dual guild and morality system (Shadow Hall tiers, standing, criminal jobs, jail, guild switching), from supervisor ruling sup-nov27-1856, per the pool's own C-255 note; named in `_note_shadow_hall`. No lane is to wire any of the three.
+- WORDS: disasters.*.during +3 on each of 13 disasters (39 lines, 45->48 each). Plain, no duplicates, no costs touched.
+- VALIDATION OK: atomic write, parses, every pre-existing key and entry unchanged (disaster lists only appended). Added keys: _note_onramp, _note_quest_board, _note_shadow_hall, _note_c276. Zero-hit non-note series should return to 15; the notes raise the note count.
+- NEW DATA FILE: none. CODE WIRING: none (disasters.during is already read by economy.gd).
+- NO GODOT. Not ticked - the team lead ticks. Left untracked and uncommitted: _c255_gen.py, _c256_old.json (old scratch). Next: C-277 events variants.

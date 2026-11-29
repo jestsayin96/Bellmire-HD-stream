@@ -27082,3 +27082,5 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - VALIDATION OK: json.load passes before and after; every other top-level key and every other town_buildings key compares equal; inside `wall` only the two lines above differ; new keys are exactly `wall_works` and `_note_c279`; crier <140 chars, plaque <40.
 - NEW DATA FILE: NO. CODE WIRING (game build): none new this cycle; `wall_works` is queued like the wall tiers (words_of path `wall_works.gate` / `wall_works.tower` once town_tiers has a layout entry for them). Nobody wires `_note_c279`.
 - NO GODOT. Not ticked - the team lead ticks. Next: C-280 events variants.
+## HUB 2026-11-29T14:4x-CT - v31: v30 town-tiers renderer gated, no app change (web/NOTES.md only)
+- Number: 9 of 9 state URLs 0 page errors; ?mock=town-tiers draws 5 of 10 mock entries, 0 <img> from the hostile name; no overflow at 390/1366. Live data NOT proven - engine still publishes no town.tiers (snapshot_pub.gd). Not claiming READY TO PUBLISH.

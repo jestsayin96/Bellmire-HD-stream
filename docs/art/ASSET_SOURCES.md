@@ -1279,3 +1279,46 @@ overflow lip) and the t3 plinth and door bands (`granarygen`'s own helpers).
 **THE WHEEL IS NOT IN ANY OF THESE FILES.** `town.gd:_watermill_at()` builds it
 in GDScript from Godot primitives after instancing the glb. Nothing wheel-shaped
 is sourced, derived or authored here. See `docs/art/TOWN_WATERMILL_LADDER.md`.
+
+---
+
+## town_windmill_t1 / t2 / t3 (29 Nov 2026, art lane)
+
+**Pack modules used** - Medieval Village MegaKit [Standard], Quaternius,
+**CC0 1.0 Universal**, no attribution required, commercial use permitted:
+`Wall_UnevenBrick_Straight`, `Wall_UnevenBrick_Door_Round`,
+`Wall_UnevenBrick_Window_Thin_Round`, `Window_Thin_Round1`,
+`WindowShutters_Thin_Round_Open`, `WindowShutters_Thin_Round_Closed`,
+`Corner_Exterior_Wood` (t2), `Corner_Exterior_Brick` (t3),
+`DoorFrame_Round_Brick`, `Door_8_Round`, `Roof_Tower_RoundTiles` (t3).
+
+**Derivation is reproducible from `tools/art/windmillgen.py`.** The tiers are
+placed on lm_windmill's own measured contract, every number read off
+`renders/art/town/_glbprobe_all_buildings.json` and restated in the generator's
+header: body 2 x 2 modules (4.0 x 4.0 m), street wall y -2.0, door bay x -1.0
+(bay index 0), authored leaf `Door_8_Round` x -1.0632..0.0884 /
+y -2.0918..-1.8923, overhang 0.7135, plot x +-2.8253 / y +-2.7135, model top
+16.1578, three storeys of 3.1227.
+
+**`Roof_Tower_RoundTiles` is the pack's ONLY tower cap** (confirmed by listing
+all 176 `.gltf` module names in the pack directory, not from memory). It is
+spent on t3, the showpiece tier.
+
+**ORIGINAL, procedurally generated, no pack geometry involved:** the mule's
+trodden ring and thrown rim, the hand mill (bedstone, runner stone, eye,
+spindle, sweep beam and its brace), the stone pad and kerb, the roofed
+horse-mill walk (six ring posts, plates, mono-pitch board deck with one board
+missing and one post out of plumb), t2's vertical board skirt and four corner
+posts, t2's railed reefing stage, t2's boarded cap and its battens, the sacks,
+and (via `granarygen`) the t3 plinth and door ironwork.
+
+**NOTE ON A MODULE DELIBERATELY NOT USED:** `Wall_Plaster_WoodGrid` is the
+pack's only wood-faced wall and would have been the obvious cladding for t2's
+"timber windmill". It is **not used**, because it is one of the unbacked
+lattice openings tracked in `docs/art/TOWN_OPENING_LIST.md` (hole fraction
+0.2157-0.3153). t2's timber is authored instead.
+
+**Nothing from town.gd's sail build is in any committed file.** The sails drawn
+in `renders/art/town/windmill/_engine_sails_sheet.png` are a render-only proxy
+built from town.gd's own constants, created after the glb export and deleted
+before the next tier.

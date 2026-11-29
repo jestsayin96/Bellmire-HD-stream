@@ -1155,3 +1155,8 @@ Hostile-name test not owed (web/ unchanged). Live-dot colour unchanged. NOT clai
 - Seen in the screenshot, not fixed: the status line sits ABOVE "Signed in as", so on a short window it can be off-screen from the button. Candidate for next run.
 - NOT proven: real Twitch sign-in / live RLS count (nobody can sign in unattended). The server-side cap itself was proven by the 12:4x run's SQL.
 - Measured: gh-pages^{tree} f20fc004 vs origin/hub:web c19b8ea8 differ by web/NOTES.md only (+10). This commit adds a real app.js change.
+
+## v19 (29 Nov 01:5x CT) - the room: pick, don't type; requests say what and how long
+- respec 'calling' and buy 'counter' are now <select>s fed by page-owned constants (CALLINGS, COUNTERS), so a typo can no longer become an engine refusal. Engine still validates.
+- the recent-requests list shows the human action label and an age ('12 s ago') from created_at (display only), instead of the raw kind. Status words still come only from the engine's status column.
+- Checked in headless Chromium with a mocked session + intercepted Supabase (NO live data): hostile login '<img onerror>' and arg '<b>x</b>' render as text; ?state=empty/fail/stale ?mock=chronicle/crowd ?open=1 0 page errors; inline <style> injection refused by CSP style-src 'self'. innerHTML sites unchanged (app.js two page-owned).

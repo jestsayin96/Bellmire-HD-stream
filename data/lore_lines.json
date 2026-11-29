@@ -16851,6 +16851,11 @@
             "plaque": "Grain in, bread out.",
             "see": "A tall stone-based mill, full sails, a granary beside it and a cart queue."
           }
+        ],
+        "mesh_see": [
+          "Two stones on a small pad under a low board roof, a mule's trodden ring behind. No tower, no door.",
+          "A three-storey brick tower in a timber skirt, a reefing stage, a boarded cap, sacks at the door.",
+          "A tall stone mill on a cut-stone plinth, three storeys, every shutter open, an iron-banded door."
         ]
       },
       "workshop": {
@@ -16874,6 +16879,11 @@
             "plaque": "Made here. Marked here.",
             "see": "A big stone workshop hall, chimneys, a shopfront with wares hung out, a covered yard."
           }
+        ],
+        "mesh_see": [
+          "An open lean-to forge, a glowing coal bed under a daub hood, a sign post either side. No walls, no door.",
+          "Three roofed shops in a row, a door and a sign to each, three slim flues trailing smoke. No glow.",
+          "One big stone hall of two storeys, three chimneys, a lit shopfront with wares out, a covered yard."
         ]
       },
       "market_hall": {
@@ -17521,6 +17531,10 @@
             "crier": "The windmill is turning. The hand mill is kept for the days the wind is not.",
             "plaque": "Grain in, flour out."
           },
+          "to_2_alt": {
+            "crier": "The windmill is turning. The mule has the day off and does not trust it.",
+            "plaque": "Grain in, flour out."
+          },
           "to_3": {
             "crier": "The Great Mill runs on both wind and water. The loaf is cheaper. The baker is suspicious of it.",
             "plaque": "Bread for the valley."
@@ -17533,6 +17547,10 @@
           },
           "to_3": {
             "crier": "The Guildhall of Crafts has its seal and its ledger. A bad weld now has a name against it.",
+            "plaque": "Made well, or not here."
+          },
+          "to_3_alt": {
+            "crier": "The Guildhall of Crafts is open. Three chimneys, one seal, and every weld signed.",
             "plaque": "Made well, or not here."
           }
         },
@@ -17943,7 +17961,8 @@
         }
       }
     },
-    "_note_c263": "C-263: landmarks.sawmill (family id = lm_sawmill minus lm_, district mill, tiers on the shared 1/5/9 clock) plus landmark_events.landmarks.sawmill to_2/to_3. Names and 'see' measurements are art's own register for the pit saw / sawmill / lumberworks (3.2 m and 4.4 m wheels). bellmire.json site_001 already carries lm_sawmill, so town_tiers.gd should read it with no new key. Words only; no wiring is owed by this note."
+    "_note_c263": "C-263: landmarks.sawmill (family id = lm_sawmill minus lm_, district mill, tiers on the shared 1/5/9 clock) plus landmark_events.landmarks.sawmill to_2/to_3. Names and 'see' measurements are art's own register for the pit saw / sawmill / lumberworks (3.2 m and 4.4 m wheels). bellmire.json site_001 already carries lm_sawmill, so town_tiers.gd should read it with no new key. Words only; no wiring is owed by this note.",
+    "_note_c267": "C-267: landmarks.windmill.mesh_see and landmarks.workshop.mesh_see (3 lines each, index 0 = tier 1) say what art's meshes ACTUALLY show, from windmillgen.py and workshopgen.py captions; the older `see` lines are untouched. Findings: windmill t3 `see` names a granary and a cart queue the mesh does not carry (lm_granary is its own landmark, the queue is town.gd yard dressing); windmill landmark_events to_2 says the hand mill is kept, but t2 has no hand mill, so to_2_alt drops it. workshop to_3_alt names the three chimneys the mesh carries. Workshop t1-t3 and windmill t1-t2 criers already agree with the meshes. Art notes the engine draws full sails at windmill t1 where there should be none: that is a game-build matter, not words. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

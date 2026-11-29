@@ -864,6 +864,16 @@ func _now_watching(k: String) -> void:
 		else:
 			lo = maxf(lo, cbox.end.x - pr.position.x + m)
 	var room := maxf(40.0, hi - lo)
+	# U248: at 150% "Now watching: a townspers..." was ellipsised. Step the font down (same idea as the
+	# kind chip below) until the whole line fits the room, floor px(16); only then does the ellipsis cut.
+	var lfont := lb.get_theme_font("font")
+	var lfs := fs
+	while lfs > UiTheme.px(16) and lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26)) > room:
+		lfs -= 1
+	if lfs != fs:
+		lb.add_theme_font_size_override("font_size", lfs)
+		want = lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26))
+		label_h = lb.get_combined_minimum_size().y
 	lb.size = Vector2(minf(want, room), label_h)
 	# left column flush to the inner edge; right column flush so its right edge meets the outer
 	var x := lo if left_col else maxf(lo, hi - lb.size.x)

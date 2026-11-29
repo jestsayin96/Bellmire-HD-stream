@@ -2105,3 +2105,13 @@ IDLE 2026-11-29T02:57:51-06:00 - HUD U240 re-run done, tasklist Godot* = 0. No T
 RUNNING 2026-11-29T03:08:15-06:00 (game build: claim 2026-11-29T03:08:15-06:00, cap claim+25 = 03:33, DECLARED FINISH 03:30 - inside :40. Lock read FREE, last line IDLE HUD 02:57:51. No Twitch, ZERO BITS) (game build)
 
 IDLE 2026-11-29T03:20:17-06:00 - game build S192: shape-b house ladder wired + shape-a re-shot, pushed 12f1fc6a. Battery green, tasklist Godot* = 0. Claimed 03:08:15, cap 03:33:15, declared 03:30 - released inside it. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-29T03:47:55-06:00 (art: Godot --import to generate the three town_house_c_t*.glb.import siblings; claim 2026-11-29T03:47:55-06:00, cap claim+25 = 04:12:55, DECLARED FINISH 03:57:55 - inside :07. Lock read FREE, last line IDLE game build 03:20:17. No Twitch, ZERO BITS) (art)
+
+IDLE 2026-11-29T03:49:40-06:00 - art: the three town_house_c_t*.glb.import siblings generated, 3 of 3, 0 ERROR lines in the import log. Claimed 03:47:55, cap 04:12:55, declared 03:57:55 - released inside it. No Twitch, ZERO BITS. (art)
+
+RUNNING 2026-11-29T03:53:10-06:00 (art: Godot --import for the three town_house_d_t*.glb.import siblings; claim 2026-11-29T03:53:10-06:00, cap claim+25 = 04:18:10, DECLARED FINISH 03:58:10 - before the game build's :07. Lock read FREE, last line IDLE art 03:49:40. No Twitch, ZERO BITS) (art)
+
+IDLE 2026-11-29T03:56:20-06:00 - art: the three town_house_d_t*.glb.import siblings generated, 3 of 3, 0 ERROR lines. Claimed 03:53:10, cap 04:18:10, declared 03:58:10 - released inside it, before the game build's :07. No Twitch, ZERO BITS. (art)
+
+RUNNING 2026-11-29T04:08:38-06:00 (game build: S-next per TAKE THIS NEXT; claim 2026-11-29T04:08:38-06:00, cap claim+25 = 04:33:38, DECLARED FINISH 04:30:38 - before :40. Lock read FREE, last line IDLE art 03:56:20, 0 Godot procs. No Twitch, ZERO BITS) (game build)

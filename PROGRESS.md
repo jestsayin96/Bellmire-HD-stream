@@ -26704,3 +26704,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - tools/_u251_look.gd (windowed, 125%, flag ON + 2-entry mock): parse clean, 0 SCRIPT ERROR, panels=4 clipped=0 overlaps=0. LOOKED at renders/cycles/20261129_u251/s125_f400.png: chip reads, BUT the harness window was only 1152x648 (root size not honoured) = a worst case, and two chips squeeze the caption to "A WELL, A FE..." (elided). So NOT ready to switch on.
 - NEXT: when the flag is ever enabled, cap the chip to ONE entry (the highest-priority, e.g. WALL) whenever the short caption would elide; re-render at 1920x1080 100/125/150%. Flag stays OFF; nothing user-visible changed.
 - Lock: art held 13:53:20 (declared finish 13:57, took the :52 window before I claimed; I waited, no crossing); claimed 13:59:15, IDLE 14:01:01. Godot procs 0. Log _u251.log committed.
+
+## U252 - 2026-11-29 14:58 CT - TOWN FIRST: tier chip yields to the caption; harness now a true 1920x1080 (HUD)
+- ROW: team lead 13:58 HUD (a): cap the chip so the short caption never elides, re-render at true 1920x1080. Engine `tiers` array still not landed, so `HudDock.TIER_ROW_ON` stays **false** - nothing user-visible changed.
+- EDIT hud_dock.gd `_town_band`: when the flag is on, the chip is tried as all entries, then the first entry only, and DROPPED entirely if the caption (short twin / name) would still elide at the 72% floor font. tools/_u252_look.gd: DisplayServer.window_set_size + `--resolution 1920x1080` - frames verified 1920x1080 (U251's were 1152x648).
+- LOOKED at renders/cycles/20261129_u252/s150_f400.png (worst case): first try (one-chip cap only) still elided "A WELL, A FE..." with "WALL T2"; so the chip now yields and the caption reads in full "A WELL, A FEW ROOFS." at 150%. Cost: at 150% the chip is not shown. 100/125 frames saved (panels=4 clipped=0 overlaps=0 at all three); 100% re-run after the final edit.
+- Parse clean, 0 SCRIPT ERROR. Logs _u252.log (first try), _u252b.log (final) committed.
+- Lock: free at claim (chat bot IDLE 14:52:03). Claims 14:53:19-IDLE 14:55:44 and 14:56:05-IDLE 14:57:53, both inside cap. Godot procs 0.

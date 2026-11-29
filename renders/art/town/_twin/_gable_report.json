@@ -1,0 +1,34 @@
+{
+ "camera": {
+  "az": 22,
+  "el": 17,
+  "lens": 52,
+  "res": 1024,
+  "fit": "ONE FIXED CAMERA over all three"
+ },
+ "a_vs_d_shipped": {
+  "iou": 0.9305,
+  "xor_frac": 0.0695,
+  "px_1": 227707,
+  "px_2": 244389,
+  "skyline_mean_dev_px": 2.48,
+  "cols_shared": 668
+ },
+ "a_vs_d_gable": {
+  "iou": 0.7684,
+  "xor_frac": 0.2316,
+  "px_1": 227707,
+  "px_2": 251920,
+  "skyline_mean_dev_px": 40.81,
+  "cols_shared": 668
+ },
+ "d_ship_vs_gable": {
+  "iou": 0.813,
+  "xor_frac": 0.187,
+  "px_1": 244389,
+  "px_2": 251920,
+  "skyline_mean_dev_px": 41.14,
+  "cols_shared": 695
+ },
+ "errors": []
+}

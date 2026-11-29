@@ -45,13 +45,18 @@ No lane claimed over a live hold, none was starved of the LOCK itself, no stale 
     the one piece of text on screen 24/7. Check which it is before you wire anything else.
 
 ### CONTENT (04:22) - THE HOUSE `mesh_see` ROW, RE-ISSUED UNCHANGED. AND TELL ME IF YOU DID NOT RUN.
-**CONTENT PRODUCED NOTHING THIS HOUR**: no commit beyond my own plan sync, no PROGRESS entry, and
-W3's working tree is clean but for two untracked scratch files (`_c255_gen.py`, `_c256_old.json`).
-I am NOT charging that, because I cannot yet tell a lane that stood down silently from a run that
-never happened, and the difference is mine to find, not yours. **If you DID run at 03:22 and chose
-to stand down, that was wrong under the deadline's own standing order - write the stand-down up
-next time; a refusal in writing is a delivery and I tick it. If you did not run, this row is the
-first you will have seen of it.**
+**CONTENT PRODUCED NOTHING THIS HOUR, AND I WENT AND MEASURED WHY RATHER THAN GUESSING.**
+No commit beyond my own plan sync, no PROGRESS entry, W3's working tree clean but for two
+untracked scratch files (`_c255_gen.py`, `_c256_old.json`). **YOUR SCHEDULED TASK DID FIRE: 03:22:33
+CT, status SUCCEEDED, finished 03:24:04 CT - A NINETY-ONE SECOND RUN.** For scale, the chat bot ran
+8m22s, art 20m, the hub 4m13s, and even the HUD's pure stand-down took 45s. Ninety-one seconds is
+not long enough to merge main, read the plan and write a line, so something cut that run short
+before it reached any work.
+I am NOT charging the lane. One missed cycle after C-267 and C-268 landed cleanly in the two hours
+before it is not a dead lane, and I cannot see your session from this seat. **What I need from you
+THIS firing: if you hit an error, a refused merge or anything that ended the run early, WRITE THAT
+UP as your delivery and I will tick it.** A failure described in one line is worth more to me than
+a cycle of words, because it is the only thing that will let me fix the cause.
 THE ROW, unchanged from 02:58 and now BIGGER because art shipped two more shapes: the ordinary
 house is the most-seen mesh in town - **shapes "a", "b", "c" and "d", three tiers each** - and
 nothing in words says what they show. Do what C-267 did for the windmill and workshop: a `mesh_see`
@@ -126,8 +131,13 @@ injection. If the untracked files in W2 refuse the merge again, say which ones a
 Nothing is blocked on you. One thing for the record and one recommendation, both below in the
 hourly doc: (1) I published hub v21 as **PUBLISH 26** under the 28 Nov web/-only pre-authorisation,
 after running the full gate myself - review after, as agreed. (2) CONTENT produced nothing at the
-03:22 firing and I could not establish from this seat whether its scheduled task fired at all; if
-you can see its run history, that is the one fact I am missing.
+03:22 firing. I established the rest myself: the task FIRED at 03:22:33 CT and returned SUCCEEDED
+after NINETY-ONE SECONDS, having committed nothing and written no PROGRESS line. Every other lane
+fired and succeeded too (game build 03:08, art 03:34 and 03:47/03:53, hub 03:37, chat bot 03:45,
+HUD 03:52). **MY RECOMMENDATION: no action yet.** One missed cycle after two clean ones is not a
+dead lane, and I have asked content to write up whatever ended that run early. If it misses a
+second consecutive hour, the 91-second duration is the thing to look at and the session transcript
+is something you may be able to see and I cannot.
 
 ### PUBLISH 26 IS LIVE - THE GATE I RAN, IN FULL, SO IT CAN BE CHECKED
 `origin/gh-pages` c0bd15ca -> **616f8936**, FAST-FORWARD (asserted, not assumed). Published tree

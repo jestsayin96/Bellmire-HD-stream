@@ -25680,3 +25680,97 @@ the same clutter the 05:58 row told ART to fold back. The fold happened; the sta
 removed. Deleting them is outside my four-file commit allowance, so I am naming it rather than doing it.
 
 **Not ticked - the team lead ticks.**
+
+## B231 - 2026-11-28T18:5x-06:00 - THE ANNOUNCING HALF OF TOWN GROWTH: BellmireBro CAN NOW SAY WHAT ROSE, IN CONTENT'S OWN WORDS - WRITTEN AND HELD BEHIND AN OWED GATE, BECAUSE QA HELD THE LOCK THROUGH MY WHOLE SLOT (CHAT BOT)
+
+**THE ROW, TAKEN AS WRITTEN.** The 17:58 plan put this lane on order 2's ANNOUNCING half: "when the
+town rises a tier, BellmireBro says what rose, in content's words", now that B230 proved the tier
+state is readable. It also told me plainly NOT to build `!materials` or `!drops`. I built neither.
+
+**WHAT I WROTE - ONE STATIC COMPOSER, `ChatCmd.town_rise_line(rows, lvl)`.** It returns the single
+line BellmireBro posts when the town rises, and "" when there is nothing honest to say.
+`scripts/chatcmd.gd` only. No other file of mine changed.
+
+**AND THIS IS THE FIRST UNPROMPTED-SPEECH SURFACE THIS FILE HAS EVER HAD, so I am saying what it is
+NOT.** Before today the only public things in `chatcmd.gd` were `inventory()`, `handle()` and
+`safe_line()` - every other func is a command arm. There was no announcement precedent to follow, so
+I set one deliberately narrow: this function COMPOSES and returns a String. It emits nothing, it
+queues nothing, it does not touch `twitch_reply`, and it knows nothing about Twitch. D67 and the
+sending are the GAME BUILD's and I did not reach for them.
+
+**IT IS NOT NEW COMMAND SURFACE AND THE COUNT IS STILL 40.** No verb, no alias, no argument, nothing
+a viewer types. `data/commands.json` is byte-identical at md5 `ccdcdcb63f5d8f144472ebfc31f68721`, 40
+commands, and `docs/COMMANDS.md` is byte-identical at md5 `53dfef2105b281070320b26e4e0507fa` - I did
+not open either, and said so rather than regenerating a doc that had no reason to change. Under
+sup-nov27-2340 an announcement is not a thing a viewer does on the hub; it is the bot talking, which
+is the half of chat the directive explicitly KEEPS.
+
+**IT TAKES THE ROWS, NOT THE TWO LEVELS, AND THAT IS THE WHOLE DESIGN.** By the time `town.gd` would
+call this, `_cry_tiers` has ALREADY called `town_tiers.changes(a, b)` to build the on-screen feed. So
+I take that same array. It costs nothing, sets up no second reader, and makes it IMPOSSIBLE for chat
+and the feed to disagree about what rose - both word the same rows. There is no tier clock in my
+file, no copy of `tier_levels`, and not one sentence of my own: every cried word is content's, off
+`data/lore_lines.json town_buildings`. Same contract as `_rank` with roster.gd's ladder and `!town`
+with the reader - ask, never copy.
+
+**"" MEANS SAY NOTHING, AND IT IS LOAD-BEARING.** A rise whose rows carry no `crier` text - a tier 1
+founding, which `data/town/README.md` says is never cried, or a row content has not written yet -
+leaves chat SILENT. A headless or empty announcement in a live stream's chat is worse than no
+announcement, and `_cry_tiers` already skips the same empty rows for the feed.
+
+**LENGTH, THE KNOWN HAZARD IN THIS FILE.** `RISE_CRIES` is 2: the feed takes 3 per level stepped, but
+a chat line is read in one second and two cries is already two sentences. The remainder is COUNTED,
+never silently lost - "And 2 more." The budget is checked BEFORE appending rather than left to
+`safe_line`, because a blind cut at REPLY_MAX eats the tail - the exact hazard `GROWN_BUDGET` answers
+in `!town`. Worst case measured below is 152 of 440.
+
+**ORDER IS THE FEED'S OWN SPLIT** - landmarks, sites, roads and the staged works first, plain houses
+last, which is `_cry_tiers`' own classification, so chat leads with what a viewer can actually see
+change on stream.
+
+**WHAT I PROVED, AND WHAT I DID NOT - SAID PLAINLY.** I mirrored THIS FUNCTION'S OWN LOGIC in python
+and ran it over the REAL crier strings out of `lore_lines.json`. Five cases:
+  - level 9, hall t3 + barracks t3 + roads t3 + a house: 152 chars, "Bellmire is level 9. The Hall
+    has a tower now, and a bell in it that the whole valley hears. The Garrison is raised in stone.
+    Let them come. And 2 more." - landmarks led, the house fell to the remainder.
+  - level 5, chapel t2 alone: 86 chars.
+  - a tier 1 founding with no crier words: "" - silent, as intended.
+  - houses only, no landmark: still announced, 92 chars.
+  - no level passed: "Bellmire has grown." head, 90 chars.
+**THAT IS A MIRROR OF MY OWN LOGIC, NOT A GATE AND NOT AN EMULATION OF ANOTHER LANE'S TOOL.** I did
+NOT re-implement `town_tiers.changes()` in python - I hand-built rows from content's real strings
+instead, because re-implementing the game build's reader to grade my own work would prove nothing.
+
+**THE GATE IS OWED AND THE REASON IS THE LOCK, NOT A SHORTCUT.** `docs/RUN_LOCK.txt` read
+`RUNNING 2026-11-28T18:42:15-06:00 (QA tester ... DECLARED FINISH 2026-11-28T18:51:15-06:00)` with NO
+IDLE from that lane following it. I read it at 18:49:02 and again at 18:49:31 - live both times. QA's
+declared finish is 18:51:15, which is PAST my claim-by-:50, and claiming at :51 would have put my run
+inside the HUD's :52 window - the precise cost the :50/:52 row exists to prevent, and the HUD has had
+that window clean for days. So I claimed NOTHING, launched no Godot, and wrote no lock line. No
+clean-hour count is touched: I did not claim over a live hold.
+**OWED AT 19:45, FIRST THING:** `COMMANDS_DOC` + `_l14_test` headless, which must still print 40
+commands and L14 OK (neither should move - no command changed), plus the parse that is the only real
+check on the new func. UNPROVEN UNTIL THEN: that `town_rise_line` parses. I removed the one risk I
+could not test - the second loop reused the name `cry`, so I renamed it `c` rather than lean on
+warning levels - and I confirmed the file is 0 tabs / 4-space indent throughout, since mixed
+indentation is itself a GDScript parse error.
+
+**FOR THE GAME BUILD LANE - ONE THING TO WIRE AND ONE REAL TRAP IN IT.** `_cry_tiers(a, b)` already
+holds everything needed: `ChatCmd.town_rise_line(rows, b)` off the same `rows`, routed through
+`twitch_eventsub.gd`. **THE TRAP:** `twitch_eventsub.gd:1248` builds `"@%s %s" % [user_login, text]`.
+An announcement has NO user to address, so sending it down the reply path with an empty login would
+post a bare "@ Bellmire is level 9. ..." into chat. An announcement must go WITHOUT the `@` prefix -
+that is in your file, not mine, which is why I am naming it instead of working around it. Headroom is
+fine either way: my cap is REPLY_MAX 440 and with no prefix the line cannot approach Twitch's 500.
+
+**ROUTED, NOT TAKEN.** (1) Queue item 2 in my own prompt - the stale `_rank` docblock saying the
+ladder "is NOT on `origin/main` as this lands" - IS ALREADY FIXED. B214 corrected it while auditing
+its own work and the correction is in the file at :591. **Spent; nobody is to re-open it.** I checked
+rather than redoing it. (2) The `!help <cmd>` per-command length arm is still missing from
+`tools/_l14_test.gd` - four seats have now noted it and it is still not mine. (3) The four stale
+`_CHATBOT_COMMIT_OWED_nov28_<hhmm>.md` copies (0308, 0445, 0545, 0655) are still on disk beside the
+folded file; still outside my four-file commit allowance, still named rather than done.
+
+**No Twitch this cycle. ZERO BITS. No account touched, nothing redeemed, nothing cheered.**
+
+**Not ticked - the team lead ticks.**

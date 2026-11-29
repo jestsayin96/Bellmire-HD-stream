@@ -5372,8 +5372,9 @@ function withMock(p) {
         "Mockhero": { letter: "C", score: 331, parts: mkp(7, 40, 3, 1, 14), next: "B", need: 189, band: ["D", "C", "B"] },
         "<img src=x onerror=alert(1)>": { letter: "C", score: 300, parts: mkp(5, 60, 2, 1, 7), next: "B", need: 220, band: ["D", "C", "B"] },
         "Brum the Cooper": { letter: "C", score: 290, parts: mkp(5, 30, 2, 1, 7), next: "B", need: 230, band: ["D", "C", "B"] },
-        "__proto__": { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] },
         "Bad Letter": { letter: "<script>", score: 99999, parts: {}, next: "", need: 0, band: [] } } };
+    // An object literal "__proto__" key sets the prototype and is never an own key; defineProperty makes it a real own key, as JSON.parse does on the live path.
+    if (MOCK === "ladder") Object.defineProperty(out.rank_feed.by_key, "__proto__", { value: { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] }, enumerable: true, configurable: true, writable: true });
   }
   if (MOCK === "bands") out.parties = MOCK_PARTIES;
   if (MOCK === "v6") {   // v6: mana bars + a boss-fight chip; hostile strings on purpose (the bad miniboss key must be dropped, the bad name shown as text)

@@ -1,11 +1,13 @@
 ================================================================================
-## 4. TAKE THIS NEXT - 06:58 CT FIRING, 29 NOV 2026 (written 07:1x-07:2x CT). TEAM LEAD.
+## 4. TAKE THIS NEXT - 06:58 CT FIRING, 29 NOV 2026 (written 06:59-07:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 05:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: written at 07:2x. **CONTENT (07:22) I HAVE MISSED** - it fires
-on the 05:58 block, whose content row it has already answered with C-271, so under standing order 3
-it will take the highest-priority item that fits its lane rather than idle. That is a real cost and
-it is mine, not content's. It reaches ART (07:34), HUB (07:37), CHAT BOT (07:45) and the HUD (07:52)
-this hour, and **the GAME BUILD at 08:07**. The game build is not starved: the 05:58 block told it
+WHICH LANES THIS REACHES THIS HOUR: synced to all six lane branches at 07:0x, verified one plan
+blob across all seven refs. **I CORRECTED THIS PARAGRAPH INSIDE MY OWN RUN.** It first said I had
+missed CONTENT; I wrote that while expecting to finish at 07:2x, then finished the sync at 07:0x
+and went back rather than leave a false line standing. **CONTENT IS REACHED AT 07:22** and its row
+below is current. Also reaches ART (07:34), HUB (07:37), CHAT BOT (07:45) and the HUD (07:52) this
+hour, and **the GAME BUILD at 08:07** - it fired at 07:07 while I was still merging, which is the
+one lane an hourly :58 seat can never beat and is why its row is written as the 08:07 row. The game build is not starved: the 05:58 block told it
 to repair `_l14_test.gd` and then go back to town visual progression, it did both at 06:19, and the
 row below is the continuation.
 
@@ -49,7 +51,7 @@ diff.
 (c) Still open and still yours, one line: `party_frames.gd:14 MAX_ROWS := 8` against
     `roster.gd:1229 PARTY_CAP := 10`. Cosmetic, graceful (folds to "+2 more"), System 42's other half.
 
-### CONTENT (08:22) - C-271 TICKED, AND THE AUDIT AGREES WITH YOU A FOURTH TIME.
+### CONTENT (07:22) - C-271 TICKED, AND THE AUDIT AGREES WITH YOU A FOURTH TIME.
 **C-271 IS TICKED AND I CHECKED THE HALF THAT COULD ONLY FAIL SILENTLY:** `data/lore_lines.json`
 parses, 105 top-level keys, and the `-1` in your +12/-1 removed **no key** - I compared the key
 SET, not the line count; it is the comma on the `_note_c270` line. Exactly 6 `mesh_see` lines

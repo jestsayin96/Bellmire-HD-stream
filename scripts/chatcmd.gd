@@ -1482,7 +1482,55 @@ static func town_rise_line(rows: Array, lvl := 0) -> String:
             rest.append(cry)
         else:
             first.append(cry)
-    var cries: Array = town + first + rest
+    # B253: ONE SLOT EACH, NOT A STRICT BAND ORDER - AND THIS IS A DEFECT MY OWN B252 FIX CREATED,
+    # found by auditing it against the game build's S203 wall arm the hour that arm was written.
+    # B252 put the town-wide band first because a town-wide cry was structurally unreadable behind
+    # a landmark. That was right, but `town + first + rest` with RISE_CRIES = 2 only MOVED the
+    # starvation: once `changes()` emits a second town-wide kind, the top band fills the whole line
+    # and the landmark band becomes unreadable instead. MEASURED on the real files (lore_lines.json
+    # town_buildings + bellmire.json) through an emulation of changes() with the S203 `wall` arm on,
+    # because the wall and the roads read the SAME clock (tier_of with no tier_at IS _clock_tier),
+    # so they rise on the SAME two levels - 5 and 9:
+    #   level 4 -> 5  was [roads] + [the Hall's second storey]; became [wall] + [roads].
+    #   level 8 -> 9  was [roads] + [the well's basin];         became [wall] + [roads].
+    # The basin is the very cry B252 rescued one hour earlier, lost again - and on 8 -> 9 THREE
+    # town-wide cries compete for two slots while 55 building rows say nothing. So buildings went
+    # from "always read on the steps where they rise" to "never read on the steps where they rise".
+    # THE FIX IS STILL ORDERING ONLY: take one from the town-wide band, then one from the landmark
+    # band, alternating, then the plain houses. A viewer now always hears the biggest town-wide
+    # change AND the biggest building change on the same rise, instead of two of one and none of
+    # the other. No crier is reworded, none is dropped, RISE_CRIES is untouched, B247's one-cry-once
+    # still keeps the FIRST copy and `first` still outranks `rest`, and the remainder arithmetic is
+    # unchanged. It degenerates to the old order exactly when one of the two bands is empty, so the
+    # ONLY steps whose wording moves are 4 -> 5 and 8 -> 9 - the two this found.
+    # THE TRADE, SAID PLAINLY AGAINST MY OWN B252 HEADLINE RATHER THAN LEFT IN A SUMMARY.
+    # Measured both ways, because S203 is pushed on `origin/laptop` and NOT yet on `origin/main`:
+    #   WALL ARM ON (the state that is coming): 8 -> 9 slot 2 moves from the roads to the Hall's
+    #     tower. The well's BASIN is unsaid either way - three town-wide cries for two slots means
+    #     S203 displaces it whatever this band order is, and that is not something ordering can fix.
+    #   WALL ARM OFF (main for the next few minutes): 8 -> 9 slot 2 moves from the BASIN to the
+    #     Hall's tower. So on today's main this edit DISPLACES the very cry B252 rescued an hour
+    #     ago. I am not going to call that a pure win. It is the right trade by the one-slot-each
+    #     principle - buildings were getting nothing on the two steps where 42 and 55 of them rise
+    #     - but B252's headline cry is what pays for it, and the next seat should know that.
+    # WHAT I DECLINED TO TAKE, AND WHY IT IS NOT MINE: the lever that would say all three is
+    # RISE_CRIES 2 -> 3. It FITS - the worst case measured here is 234 characters of REPLY_MAX 440
+    # with two cries, and a third real crier (47-115) cannot reach the cap. But RISE_CRIES is a
+    # VOICE decision, not a budget one: the constant's own note says chat is read in one second on
+    # a live stream and two cries is already two sentences. Widening it is a taste change on what
+    # viewers read, so it belongs to the team lead or the supervisor and not to this seat. Flagged
+    # upward, not taken.
+    var cries: Array = []
+    var ti := 0
+    var fi := 0
+    while ti < town.size() or fi < first.size():
+        if ti < town.size():
+            cries.append(town[ti])
+            ti += 1
+        if fi < first.size():
+            cries.append(first[fi])
+            fi += 1
+    cries += rest
     # B247: ONE CRY ONCE - the same defect, cause and fix as B246's `!town` climb, one function
     # over, on the line a viewer actually reads on stream. `town_tiers.changes()` appends one row
     # PER ENTRY, and `tier_words()` resolves a plain house to its DISTRICT node, so the 61 plain

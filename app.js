@@ -5372,8 +5372,9 @@ function withMock(p) {
         "Mockhero": { letter: "C", score: 331, parts: mkp(7, 40, 3, 1, 14), next: "B", need: 189, band: ["D", "C", "B"] },
         "<img src=x onerror=alert(1)>": { letter: "C", score: 300, parts: mkp(5, 60, 2, 1, 7), next: "B", need: 220, band: ["D", "C", "B"] },
         "Brum the Cooper": { letter: "C", score: 290, parts: mkp(5, 30, 2, 1, 7), next: "B", need: 230, band: ["D", "C", "B"] },
-        "__proto__": { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] },
         "Bad Letter": { letter: "<script>", score: 99999, parts: {}, next: "", need: 0, band: [] } } };
+    // An object literal "__proto__" key sets the prototype and is never an own key; defineProperty makes it a real own key, as JSON.parse does on the live path.
+    if (MOCK === "ladder") Object.defineProperty(out.rank_feed.by_key, "__proto__", { value: { letter: "A", score: 940, parts: mkp(9, 100, 6, 4, 20), next: "S", need: 560, band: ["B", "A", "S"] }, enumerable: true, configurable: true, writable: true });
   }
   if (MOCK === "bands") out.parties = MOCK_PARTIES;
   if (MOCK === "v6") {   // v6: mana bars + a boss-fight chip; hostile strings on purpose (the bad miniboss key must be dropped, the bad name shown as text)
@@ -5921,6 +5922,7 @@ function finderOpen(r) {
   ];
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
+  let partyNode = null, partyOpen = true, statAnchor = null;   // the Party card is built once per sign-in (so typing survives the poll); statAnchor = the button whose answer the status line sits under
 
   const say = (m, bad) => {
     stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : "");
@@ -6084,7 +6086,7 @@ function finderOpen(r) {
       e.preventDefault();
       const a = ACTIONS[+sel.value] || ACTIONS[0], vals = {}; for (const k in inputs) vals[k] = inputs[k].value;
       if (a.confirm && !armed) { armed = true; go.textContent = "Press again: once and for good"; return; }
-      armed = false; go.textContent = "File request"; send(a, vals);
+      armed = false; go.textContent = "File request"; statAnchor = null; placeStat(); send(a, vals);
     });
     f.go = go;
     f.append(sel, slot, go, dl);
@@ -6113,6 +6115,81 @@ function finderOpen(r) {
       ul.append(li);
     });
     box.append(ul);
+    return box;
+  }
+
+  // ---- PARTY (supervisor order 2: if a viewer action can be done on the hub, it should be).
+  // A dedicated card over the same queue: invite / join / leave are the three party kinds the order desk and the
+  // database CHECK allow today. Kick, disband, solo and the open muster are NOT queue kinds yet, so the card says
+  // they stay in chat rather than offering a button that could only be refused. Every button files a REQUEST;
+  // the card shows the engine's own answer from the status column and never claims a party change itself.
+  const LOGIN_RE = /^[A-Za-z0-9_]{1,25}$/;   // a Twitch login; a typo is caught here, but the engine still decides
+  const PARTY_KINDS = ["party_invite", "party_join", "party_leave"];
+  const partyAction = (kind) => ACTIONS.find((a) => a.kind === kind);
+  // The band this viewer is delving in RIGHT NOW, read from the snapshot's parties. A party that has been gathered
+  // but not yet sent down is not published, so its absence here claims nothing about the party itself.
+  function myBand() {
+    const h = myHeroRow(), me = [who().toLowerCase()]; if (h) me.push(nameOf(h).toLowerCase());
+    const ps = normalizeParties(last && last.payload && last.payload.parties);
+    return ps.find((p) => p.members.some((m) => m.name && me.indexOf(m.name.toLowerCase()) >= 0)) || null;
+  }
+  function partyPanel() {
+    const box = el("details", "room-party"); box.open = partyOpen;
+    box.addEventListener("toggle", () => { partyOpen = box.open; });
+    box.append(el("summary", "room-h", "Your party"));
+    const live = el("div", "room-band"), acts = el("div", "party-forms"), recentBox = el("div", "party-recent");
+    const dl = el("datalist"); dl.id = "roomPartyWho";
+    const go = (kind, raw, btn) => {
+      const a = partyAction(kind); if (!a) return;
+      let v = clean(raw, 60).replace(/^@/, "").replace(/\s+/g, "");
+      statAnchor = btn; placeStat();
+      if (a.args.length && !LOGIN_RE.test(v)) { say("Type a Twitch name: letters, numbers and underscores only.", true); return; }
+      send(a, a.args.length ? { who: v } : {});
+    };
+    const nameForm = (kind, lab, btnTxt) => {
+      const f = el("form", "party-form"); f.setAttribute("aria-label", lab);
+      const i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 40; i.autocomplete = "off"; i.setAttribute("aria-label", lab); i.setAttribute("list", "roomPartyWho");
+      const b = el("button", "chip on", btnTxt); b.type = "submit";
+      f.append(el("label", "sat-lab", lab + " "), i, b);
+      f.addEventListener("submit", (e) => { e.preventDefault(); go(kind, i.value, b); });
+      return f;
+    };
+    const leave = el("button", "chip", "Leave your party"); leave.type = "button";
+    let armed = 0;   // leaving needs a second press (no browser dialog), and the arm lapses on its own
+    leave.addEventListener("click", () => {
+      if (!armed) { leave.textContent = "Press again to leave"; armed = setTimeout(() => { armed = 0; leave.textContent = "Leave your party"; }, 6000); return; }
+      clearTimeout(armed); armed = 0; leave.textContent = "Leave your party"; go("party_leave", "", leave);
+    });
+    acts.append(nameForm("party_invite", "Invite a viewer", "Send invite"), nameForm("party_join", "Join a leader's party", "Ask to join"), leave,
+      el("p", "note", "Kick, disband, going down alone (!solo) and the open muster are chat commands for now: the order desk does not take them yet."), dl);
+    box.refresh = () => {
+      live.replaceChildren();
+      const b = myBand();
+      if (b) { live.append(el("p", "note", "Your band is below right now:"), partyCard(b)); }
+      else live.append(el("p", "note", "No band of yours is delving right now. A party you have gathered but not yet sent down is not shown here yet; type !party in chat to see it."));
+      acts.hidden = desk === "closed";
+      dl.replaceChildren();
+      const me = who().toLowerCase(), seen = {};
+      arr(last && last.payload && last.payload.heroes).slice(0, 120).forEach((h) => {
+        const n = h ? clean(nameOf(h), 40) : "";
+        if (n && LOGIN_RE.test(n) && n.toLowerCase() !== me && !seen[n.toLowerCase()] && Object.keys(seen).length < 60) { seen[n.toLowerCase()] = 1; const o = el("option"); o.value = n; dl.append(o); }
+      });
+      recentBox.replaceChildren();
+      const mine = rows.filter((r) => r && PARTY_KINDS.indexOf(r.kind) >= 0).slice(0, 5);
+      if (mine.length) {
+        recentBox.append(el("h3", "room-h", "Your recent party requests"));
+        const ul = el("ul", "room-list");
+        mine.forEach((r) => {
+          const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown", ago = ageTxt(r.created_at);
+          const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
+          const li = el("li", "room-row room-" + st); li.append(el("b", "", (partyAction(r.kind) || {}).label || "Party request"), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+          if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+          ul.append(li);
+        });
+        recentBox.append(ul);
+      }
+    };
+    box.append(live, acts, recentBox);
     return box;
   }
   let sheetOpen = false;
@@ -6144,13 +6221,14 @@ function finderOpen(r) {
   // straight under "File request", so on a short window the answer is never scrolled away from the press.
   // With no form (signed out, desk closed) it goes back to its home above the body.
   function placeStat() {
-    if (formNode && root.contains(formNode) && formNode.go) { if (stat.previousElementSibling !== formNode.go) formNode.go.after(stat); }
+    const anchor = statAnchor && root.contains(statAnchor) ? statAnchor : (formNode && root.contains(formNode) && formNode.go ? formNode.go : null);
+    if (anchor) { if (stat.previousElementSibling !== anchor) anchor.after(stat); }
     else if (stat.parentNode !== root.parentNode || stat.nextElementSibling !== root) root.before(stat);
   }
   function paint() { paintBody(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
-    if (!session) formNode = null;
+    if (!session) { formNode = null; partyNode = null; statAnchor = null; }
     if (authOn === null && !session) { root.append(el("p", "note", "Checking whether sign-in is open…")); return; }
     if (!session) {
       root.append(el("p", "", "Sign in with your Twitch account to open your room: your hero, your gear and your requests to the town, all in one place."));
@@ -6170,6 +6248,8 @@ function finderOpen(r) {
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
+    if (!partyNode) partyNode = partyPanel();
+    partyNode.refresh(); root.append(partyNode);
     if (h) root.append(mySheet(h), myBag(h));
     root.append(recent());
   }

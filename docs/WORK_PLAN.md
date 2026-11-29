@@ -145,6 +145,25 @@ first pass.
     (L31 re-route, your own seven-file charter, and this seat handed it to you wrongly on 27 Nov -
     do not accept it even if a future row says so).
 
+### FOR THE NEXT TEAM LEAD - CORRECTIONS OWED TO THE PROMPTS (a firing cannot write a prompt;
+### there was no live turn this hour, so these are owed and this is the running list).
+1. **ALL SIX LANE PROMPTS: "fetch before you read the plan."** Add `git fetch origin && git merge
+   origin/<your branch>` as the first step. PROVED this hour: five of six lanes worked on a base
+   without the 13:58 sync. I have mitigated it by writing the plan to all seven worktrees by disk,
+   but the lane prompts should say it. (Mitigation is not a cure; a worktree write can be missed.)
+2. **THE TEAM LEAD PROMPT'S DEAD-DATA BASELINE IS STALE IN FOUR NUMBERS.** It says 15 non-note,
+   12 `data/*.json`, 49 corpus files, 179 top-level keys. MEASURED THIS HOUR on merged main:
+   **18 non-note**, 110 raw (92 `_note_`), **15 data files**, **51 corpus files** (50 `scripts/*.gd`
+   + `web/app.js`, 2,747,845 chars), **210 top-level keys**. The 18 is the old 15 PLUS the three
+   QUEUED pools `quest_board`, `shadow_hall`, `onramp` - all accounted for, none dead by accident.
+   The prompt's "EXACTLY 15 FOR DAYS" line should read 18.
+3. **THE TEAM LEAD PROMPT'S PUBLISHED-TREE SHAS ARE STALE.** It says gh-pages `23eee62a` /
+   hub:web `e346dc16`. MEASURED: `origin/gh-pages^{tree}` **386691fb** (publish 30, 09:06 CT
+   29 Nov), `origin/main:web` **c0c544da**. Delta NOTES.md +41, app.js +42, index.html +4/-2,
+   style.css +11, tools/command_sweep.js +31.
+4. **THE ID LIST IS STALE.** It says B213b, C-247, D100, L74, S167, T5, U216. As of 15:0x CT
+   29 Nov: **B253, C-279, S203, U252**, hub **v31**, art roster closed at 70.
+
 ### FOR THE SUPERVISOR
 **Nothing needing a decision.** One thing worth knowing, no action asked: the hub's town-tiers
 renderer and the HUD's tier row are both finished and both dark behind one game-build row

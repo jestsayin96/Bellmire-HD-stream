@@ -162,10 +162,15 @@ REPO = arg("--repo", r"C:\hd adventure\bellmire-art")
 PX   = int(arg("--px", "1024"))
 ONLY = arg("--only")
 NOGLB = flag("--noglb")
+NOCHIM = flag("--nochimney")   # ablation only: build t2 with no chimney, to tell a
+                               # hole in the roof apart from the chimney's own shadow.
+                               # Never used for a shipped export.
 
-BASE   = os.path.join(REPO, "assets", "buildings", "mk_house_a.glb")
+SHAPE  = arg("--shape", "a")
+
 OUTDIR = os.path.join(REPO, "assets", "buildings")
-RDIR   = os.path.join(REPO, "renders", "art", "town", "house_a")
+BASE   = os.path.join(OUTDIR, "mk_house_%s.glb" % SHAPE)
+RDIR   = os.path.join(REPO, "renders", "art", "town", "house_%s" % SHAPE)
 os.makedirs(RDIR, exist_ok=True)
 
 # town.gd KIT_MAT_NAMES - the ONLY names _dress() can texture.
@@ -173,17 +178,56 @@ KIT_MATS = {"MI_Brick","MI_UnevenBrick","MI_Plaster","MI_RockTrim","MI_RoundTile
             "MI_WoodTrim","MI_WoodTrim_Wear","MI_WindowGlass","MI_MetalOrnaments",
             "MI_Vine","MI_Cobble","MI_Grass","MI_Dirt"}
 
-# mk_house_a's own measured numbers (renders/art/town/_houseprobe.json)
-A_FOOT   = (8.2498, 9.6827)
-A_HEIGHT = 11.136
-T2_CUT   = 2.95      # new wall top for t2. FINDING TWELVE: at 3.60 with a 0.80 roof
-                     # squash t2 stood 8.84 against t3's 11.14 and the two read as the
-                     # SAME HOUSE on the side-by-side sheet - a 2.3 m difference on an
-                     # 11 m building is not a glance. The acceptance test is "the
-                     # progression reads at a glance", which height ORDER does not prove.
-T2_ROOF_Z = 0.62     # vertical squash of the reused tiled roof at t2
+# ---------------------------------------------------------------- per-shape table
+# EVERY NUMBER IS THAT SHAPE'S OWN, off renders/art/town/_houseprobe.json. A
+# constant inherited from another shape is the trap this table exists to close:
+# shape "a" is 8.25 x 9.68 x 11.14 and shape "b" is 5.51 x 7.59 x 13.09 - the
+# NARROWEST AND TALLEST of the four - so a's t1 at 6.00 x 7.00 would not even FIT
+# on b's plot (6.00 > 5.5131), and a's T2_CUT of 2.95 on a 13 m townhouse leaves
+# a one-storey stub. t1 dims are chosen to sit inside the shape's own footprint
+# with the thatch oversail (OV) included: W + 2*OV <= foot_x, D + 2*OV <= foot_y.
+SHAPES = {
+  "a": {"foot": (8.2498, 9.6827), "height": 11.136,
+        "t2_cut": 2.95,   # FINDING TWELVE: at 3.60 with a 0.80 roof squash t2 stood
+                          # 8.84 against t3's 11.14 and the two read as the SAME HOUSE
+                          # on the side-by-side sheet - a 2.3 m difference on an 11 m
+                          # building is not a glance. The acceptance test is "the
+                          # progression reads at a glance", which height ORDER does
+                          # not prove. SHIPPED AT THIS VALUE; do not retune it here.
+        "t2_roof_z": 0.62,
+        "t1": {"W": 6.00, "D": 7.00, "WALL": 2.20, "RIDGE": 4.05, "OV": 0.42}},
+  "b": {"foot": (5.5131, 7.5883), "height": 13.0869,
+        # FINDING B-ONE: b IS THE TALL NARROW TOWNHOUSE AND ITS t2 CUT IS NOT a'S.
+        # b's stone footing (MI_RockTrim) is 0..3.009 and its timber (MI_WoodTrim
+        # + _Wear) runs 2.877..12.570, so a cut AT the stone band top - a's 2.95 -
+        # would clip away essentially ALL the timber and leave content's "TIMBER
+        # houses in a row" reading as a stone box. Cut at 5.90 instead: the stone
+        # footing plus a full storey of timber above it, which is what the eight
+        # district t2 lines actually describe. Measured, not assumed - the
+        # `t2_timber_read` gate below reports the viewer-facing wall area per
+        # material at the chosen cut, and I render both candidates.
+        "t2_cut": 5.90,
+        "t2_roof_z": 0.62,
+        # 4.40 + 2*0.40 = 5.20 <= 5.5131 wide; 6.20 + 2*0.40 = 7.00 <= 7.5883 deep.
+        # Narrower and deeper than a's hut because b's plot is, and a hut that
+        # overhangs its plot puts its wall in the carriageway (town.gd _rect()).
+        "t1": {"W": 4.40, "D": 6.20, "WALL": 2.30, "RIDGE": 4.35, "OV": 0.40}},
+}
+if SHAPE not in SHAPES:
+    raise SystemExit("no measured constants for shape %r - probe it with "
+                     "tools/art/_houseprobe.py and add a row to SHAPES first. "
+                     "A ladder built on another shape's numbers is not a ladder." % SHAPE)
+CFG       = SHAPES[SHAPE]
+A_FOOT    = CFG["foot"]          # this shape's footprint cap, not shape a's
+A_HEIGHT  = CFG["height"]
+T2_CUT    = CFG["t2_cut"]
+T2_ROOF_Z = CFG["t2_roof_z"]
+T1        = CFG["t1"]
 
-REPORT = {"base": {"glb": "mk_house_a.glb", "footprint": list(A_FOOT), "height": A_HEIGHT},
+REPORT = {"shape": SHAPE,
+          "base": {"glb": "mk_house_%s.glb" % SHAPE, "footprint": list(A_FOOT),
+                   "height": A_HEIGHT},
+          "t2_cut": T2_CUT, "t2_roof_z": T2_ROOF_Z, "t1_dims": dict(T1),
           "tiers": {}, "gates": {}, "errors": []}
 
 # ---------------------------------------------------------------- helpers
@@ -266,6 +310,7 @@ def measure():
     dg = bpy.context.evaluated_depsgraph_get()
     lo = [1e9]*3; hi = [-1e9]*3; tris = 0; topf = -1e9
     mz = {}; mp = collections.Counter(); ma = collections.Counter()
+    mw_area = collections.Counter()   # viewer-facing WALL area per material
     for o in meshes():
         oe = o.evaluated_get(dg); me = oe.to_mesh(); mw = oe.matrix_world
         tris += sum(max(0, len(p.vertices)-2) for p in me.polygons)
@@ -285,11 +330,33 @@ def measure():
             # TOP-DOWN projected area: what the town camera actually sees of this
             # material from above. The shoelace sum on x/y, fanned over the poly.
             acc = 0.0
+            # and the FULL 3D area + normal, so the same fan gives the
+            # VIEWER-FACING WALL area as well as the top-down one.
+            n3 = [0.0, 0.0, 0.0]; a3 = 0.0
             for t_i in range(1, len(ws)-1):
                 ax = ws[t_i].x - ws[0].x; ay = ws[t_i].y - ws[0].y
                 bx = ws[t_i+1].x - ws[0].x; by = ws[t_i+1].y - ws[0].y
                 acc += abs(ax*by - ay*bx) * 0.5
+                u = ws[t_i] - ws[0]; v = ws[t_i+1] - ws[0]
+                cr = u.cross(v)
+                a3 += cr.length * 0.5
+                n3[0] += cr.x; n3[1] += cr.y; n3[2] += cr.z
             ma[nm] += acc
+            # FINDING B-TWO: "is this tier timber or stone?" is a VIEWER'S
+            # question and POLY COUNT CANNOT ANSWER IT. Shape a's shipped t2
+            # carries 14,096 MI_RockTrim polys against 3,764 timber ones, which
+            # reads as "a stone box" if you trust the count - but RockTrim is a
+            # heavily subdivided footing and timber is flat planking, so the
+            # counts are about tessellation, not about what anyone sees. The
+            # honest measure is the area that FACES A STREET-LEVEL VIEWER:
+            # each polygon's area times the horizontal part of its normal, which
+            # projects it onto the vertical planes a walker looks at and drops
+            # roofs and floors out of the sum. Same family of mistake as the
+            # head-glow number that was 156 when the honest answer was zero.
+            nl = (n3[0]*n3[0] + n3[1]*n3[1] + n3[2]*n3[2]) ** 0.5
+            if nl > 1e-12 and a3 > 0.0:
+                horiz = ((n3[0]*n3[0] + n3[1]*n3[1]) ** 0.5) / nl
+                mw_area[nm] += a3 * horiz
         # the top of the building EXCLUDING roof furniture. A chimney is content's
         # own t2 noun ("smoke from every chimney") and must be allowed to stand
         # above the tiles without reding the livery gate.
@@ -299,7 +366,9 @@ def measure():
                 topf = max(topf, (mw2 @ v.co).z)
             oe2.to_mesh_clear()
         oe.to_mesh_clear()
-    return {"lo": lo, "hi": hi, "tris": tris, "top_excl_furniture": round(topf, 4), "mat_area_xy": {k: round(v, 3) for k, v in sorted(ma.items())},
+    return {"lo": lo, "hi": hi, "tris": tris, "top_excl_furniture": round(topf, 4),
+            "mat_area_xy": {k: round(v, 3) for k, v in sorted(ma.items())},
+            "mat_area_wall": {k: round(v, 3) for k, v in sorted(mw_area.items())},
             "mat_z": {k: [round(v[0],3), round(v[1],3)] for k,v in sorted(mz.items())},
             "mat_polys": dict(mp)}
 
@@ -327,11 +396,32 @@ def clip_above(o, z):
     me.update()
 
 def roof_objs():
-    """Objects that are mostly roof tiles - the livery surface."""
+    """THE ROOF ASSEMBLY - everything that must travel with the roof when t2
+    drops and squashes it, rather than being clipped off at the wall cut.
+
+    *** FINDING B-THREE: THE MAJORITY-TILES TEST ALONE PUT A HOLE IN THE t2 ROOF,
+    *** AND ONLY LOOKING FOUND IT. *** The first b/t2 passed all eight gates and
+    the side render showed a dark notch in the tiles beside the chimney. The
+    cause: mk_house_b's roof is `Roof_RoundTiles_4x6.001` (z 8.853..13.087, 1800
+    of 2520 polys tiled) PLUS `Roof_Front_Brick4.001/.002` (z 9.237..12.306, 252
+    polys, **ZERO tile polys**) which close the roof's front gables. Majority-
+    tiles kept the first and clipped the other two away entirely, so the roof
+    shipped with its gable ends missing - open into the interior from the town
+    camera's own angle. Every gate stayed green: the tile area was untouched
+    (56.8 m2), the livery still reached the top, the footprint shrank rather than
+    grew, nothing was blank and nothing was clipped at the FRAME. The gates
+    measure the tiles; they cannot see a hole next to the tiles.
+    So the assembly is now the union of (a) majority-tile objects and (b)
+    anything the kit itself names `Roof_*`, which is the kit's own convention
+    across all four shapes. RED ON EMPTY: if this returns nothing there is no
+    roof to move and t2 is not buildable."""
     out = []
     for o in meshes():
         tot = len(o.data.polygons)
         if tot == 0:
+            continue
+        if o.name.split("__")[-1].startswith("Roof_"):
+            out.append(o)
             continue
         n = 0
         for p in o.data.polygons:
@@ -342,6 +432,8 @@ def roof_objs():
                 n += 1
         if n * 2 > tot:
             out.append(o)
+    if not out:
+        REPORT["errors"].append("roof_objs() found NO roof assembly - t2 cannot be built")
     return out
 
 def import_base():
@@ -410,8 +502,9 @@ def build_t2():
     m = measure()
     top = m["hi"][2]
     # a chimney with somewhere for content's smoke to come from
-    box("Chimney_Brick", (0.70, 0.70, 2.10), (A_FOOT[0]*0.22, -0.9, top - 0.55), mat("MI_Brick"))
-    box("Chimney_Cap", (0.86, 0.86, 0.16), (A_FOOT[0]*0.22, -0.9, top + 0.62), mat("MI_RockTrim"))
+    if not NOCHIM:
+        box("Chimney_Brick", (0.70, 0.70, 2.10), (A_FOOT[0]*0.22, -0.9, top - 0.55), mat("MI_Brick"))
+        box("Chimney_Cap", (0.86, 0.86, 0.16), (A_FOOT[0]*0.22, -0.9, top + 0.62), mat("MI_RockTrim"))
     # NO SHUTTERS ARE AUTHORED HERE. Content's t2 asks for shutters and the kit
     # ALREADY HAS THEM: mk_house_a ships WindowShutters_{Thin,Wide}_{Flat,Round}_
     # {Open,Closed} as their own objects, and they sit below the T2_CUT, so the
@@ -443,10 +536,10 @@ def build_t1():
     meeting at a ridge - with real gable ends, and the pitch is steep (thatch is
     not a shallow roof)."""
     wipe()
-    W, D = 6.00, 7.00          # inside mk_house_a's 8.2498 x 9.6827
-    WALL = 2.20
-    RIDGE = 4.05               # a STEEP thatch pitch - about 41 degrees
-    OV = 0.42                   # thatch oversails; it has no crisp eaves line
+    W, D = T1["W"], T1["D"]    # inside THIS shape's own footprint - see SHAPES
+    WALL = T1["WALL"]
+    RIDGE = T1["RIDGE"]        # a STEEP thatch pitch - thatch is not shallow
+    OV = T1["OV"]              # thatch oversails; it has no crisp eaves line
     hw, hd = W*0.5, D*0.5
     daub, wood = mat("MI_Dirt"), mat("MI_WoodTrim_Wear")
     thatch, tiles, plaster = mat("MI_Grass"), mat("MI_RoundTiles"), mat("MI_Plaster")
@@ -575,7 +668,38 @@ def gates(tiers):
     red("height_ladder", okh, {"heights": h,
         "why": "content: low huts -> timber houses -> tall stone-footed houses"})
 
-    # 6. a Door_ marker on every tier
+    # 6. THE TIMBER READ - content's t2 is TIMBER in all eight districts, t3 is
+    # STONE/TALL. Measured as viewer-facing wall area (see FINDING B-TWO), never
+    # as poly count. RED ON EMPTY: a tier with no measurable wall area at all is
+    # not a pass, it is a broken measurement.
+    TIMBER = ("MI_WoodTrim", "MI_WoodTrim_Wear")
+    STONE  = ("MI_RockTrim", "MI_Brick", "MI_UnevenBrick")
+    tr = {}; okt = True
+    for t, m in tiers.items():
+        wa = m.get("mat_area_wall") or {}
+        tot = sum(wa.values())
+        tim = sum(wa.get(k, 0.0) for k in TIMBER)
+        sto = sum(wa.get(k, 0.0) for k in STONE)
+        frac = (tim / tot) if tot > 0 else None
+        # the gate proper is only RED ON EMPTY - the balance itself is REPORTED
+        # for the eye, because "does this read as timber" is settled by the
+        # picture and this number is the suspect.
+        good = tot > 1.0 and frac is not None
+        if t == "t2":
+            good = good and tim > 0.0
+        tr[t] = {"wall_area_m2": round(tot, 2), "timber_m2": round(tim, 2),
+                 "stone_m2": round(sto, 2),
+                 "timber_frac": (round(frac, 3) if frac is not None else None),
+                 "ok": good}
+        okt = okt and good
+    red("t2_timber_read", okt, {"per_tier": tr,
+        "threshold": "RED ON EMPTY only: wall area > 1 m2 on every tier and t2 "
+                     "carries SOME timber. The balance is reported, not thresholded - "
+                     "the side-by-side picture is the acceptance test.",
+        "why": "content's t2 is 'timber houses' in all eight districts and t3 is "
+               "stone-footed/tall; measured as viewer-facing wall area, not polys"})
+
+    # 7. a Door_ marker on every tier
     dm = {t: tiers[t].get("doors", []) for t in tiers}
     okd = all(len(v) >= 1 for v in dm.values())
     red("door_marker", okd, {"per_tier": dm, "why": "town.gd:2221 walks for Door_* to place the doorway"})
@@ -686,7 +810,7 @@ def main():
         m["footprint"] = [round(m["hi"][0]-m["lo"][0], 4), round(m["hi"][1]-m["lo"][1], 4)]
         tiers[t] = m
         if not NOGLB:
-            dest = os.path.join(OUTDIR, "town_house_a_%s.glb" % t)
+            dest = os.path.join(OUTDIR, "town_house_%s_%s.glb" % (SHAPE, t))
             # FINDING FIFTEEN: the first export shipped TEXTURES - 2.4 MB of
             # sidecar .jpg per-tier copies of mk_house_a's own maps, and fatter
             # glbs than the base model. Both are dead weight AND off-convention:
@@ -704,7 +828,7 @@ def main():
         setup_world(aspect=1.0)
         for tag, az, el in (("front", 28, 20), ("side", 104, 16)):
             c = aim_camera("c_%s" % tag, m["lo"], m["hi"], az, el)
-            p = shoot(os.path.join(RDIR, "house_a_%s_%s.png" % (t, tag)), c)
+            p = shoot(os.path.join(RDIR, "house_%s_%s_%s.png" % (SHAPE, t, tag)), c)
             m.setdefault("shots", {})[tag] = check_png(p)
         REPORT["tiers"][t] = {k: v for k, v in m.items() if k != "mat_z"}
         REPORT["tiers"][t]["mat_z"] = m["mat_z"]
@@ -727,7 +851,7 @@ def main():
         xs = {"t1": -11.0, "t2": 0.0, "t3": 11.5}
         for t in ("t1", "t2", "t3"):
             before = set(bpy.context.scene.objects)
-            bpy.ops.import_scene.gltf(filepath=os.path.join(OUTDIR, "town_house_a_%s.glb" % t))
+            bpy.ops.import_scene.gltf(filepath=os.path.join(OUTDIR, "town_house_%s_%s.glb" % (SHAPE, t)))
             fresh = [o for o in bpy.context.scene.objects if o not in before]
             for o in fresh:
                 if o.parent is None:
@@ -755,7 +879,7 @@ def main():
         m = {"lo": subj_lo, "hi": subj_hi}
         for tag, az, el in (("stream", 22, 17), ("second", 70, 26), ("over", 10, 58)):
             c = aim_camera("lad_%s" % tag, m["lo"], m["hi"], az, el, pad=1.12)
-            p = shoot(os.path.join(RDIR, "house_a_ladder_%s.png" % tag), c)
+            p = shoot(os.path.join(RDIR, "house_%s_ladder_%s.png" % (SHAPE, tag)), c)
             REPORT.setdefault("ladder", {})[tag] = check_png(p)
 
     REPORT["gates"] = gates(tiers)

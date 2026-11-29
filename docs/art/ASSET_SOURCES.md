@@ -1537,3 +1537,46 @@ The meshes carry **material names only** (`MI_*`, town.gd's `KIT_MAT_NAMES`) and
 rely on the project's own shared `.tres` materials, whose texture provenance is
 the Medieval Village MegaKit entry already logged above. t1's thatch uses
 `MI_Grass` and its daub `MI_Dirt`, both already in that set.
+
+## THE ORDINARY TOWN HOUSE, SHAPE "b" - TIER LADDER (29 Nov 2026, art lane)
+
+`assets/buildings/town_house_b_t{1,2,3}.glb` derive from
+`assets/buildings/mk_house_b.glb`, itself from the Medieval Village MegaKit
+[Standard], **Quaternius, CC0 1.0 Universal**, licence text read off disk at
+`_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt`
+and already logged above. No new pack was opened, downloaded or measured.
+
+mk_house_b measured off the evaluated depsgraph this run
+(`renders/art/town/_houseprobe.json`): footprint 5.5131 x 7.5883, height
+13.0869, 79 nodes, 29,644 tris, door marker `Door_4_Round.001`. It is the
+NARROWEST AND TALLEST of the four house shapes - shape "a" is 8.2498 x 9.6827 x
+11.136 - so none of shape a's constants carry over and the generator now refuses
+a shape it has no measured row for rather than borrowing another's.
+
+| tier | derivation | original or derived |
+|---|---|---|
+| t3 | `mk_house_b.glb` **unchanged in geometry**, re-pivoted to the shared footprint-centre origin and re-exported. No vertex authored. | derived, CC0 source |
+| t2 | the same mesh **reduced**: non-roof geometry clipped at z = 5.90 and the model's own roof assembly translated onto the new wall top and scaled 0.62 in z. Plus a chimney and cap (two boxes, procedural) - mk_house_b ships no chimney of its own. | derived, CC0 source; chimney original |
+| t1 | **authored from nothing** - daub walls, corner posts, gable ends, a two-slope thatch solid, a salvaged tile ridge, a tile apron, a plank door and a patch board, all built with bmesh from explicit vertices. No pack geometry is present in this file. | **original (procedural)** |
+
+**THE DERIVATION IS REPRODUCIBLE FROM `tools/art/housegen.py` ALONE**, the
+standard the tier-5 spear set: `--shape b` names the source glb, the clip
+height (`T2_CUT = 5.90`), the roof squash (`T2_ROOF_Z = 0.62`), the t1 hut
+dimensions and the shared pivot rule, so every tier regenerates from the CC0
+original by one command.
+
+**WHY b's CUT IS 5.90 AND NOT a's 2.95, MEASURED NOT ASSUMED.** b's stone
+footing (`MI_RockTrim`) is z 0..3.009 and its timber (`MI_WoodTrim` +
+`MI_WoodTrim_Wear`) runs 2.877..12.570. A cut at a's 2.95 would have clipped
+away essentially all the timber and left content's "TIMBER houses in a row"
+reading as a stone box. At 5.90 the tier keeps the stone footing plus a full
+storey of timber above it. Measured as VIEWER-FACING WALL AREA (polygon area
+times the horizontal component of its normal - poly count cannot answer a
+viewer's question): b/t2 is 238.2 m2 timber against 103.8 m2 stone, 45.1% of
+all wall area timber.
+
+The meshes carry **material names only** (`MI_*`, town.gd's `KIT_MAT_NAMES`) and
+rely on the project's own shared `.tres` materials, whose texture provenance is
+the Medieval Village MegaKit entry already logged above. t1's thatch uses
+`MI_Grass` and its daub `MI_Dirt`, both already in that set. No tier ships a
+sidecar texture, by the family's convention (`export_image_format='NONE'`).

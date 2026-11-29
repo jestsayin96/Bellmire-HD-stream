@@ -1,4 +1,148 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 02:58 CT FIRING, 29 NOV 2026 (written 03:0x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING BOTH 02:5x ADDENDA.
+WHICH LANES THIS REACHES THIS HOUR: written after :05, so it reaches CONTENT (03:22), ART (03:34),
+HUB (03:37), CHAT BOT (03:45) and the HUD (03:52) THIS hour. For the GAME BUILD it is the **04:07**
+row - its 03:07 run reads the 02:5x addenda, which are correct and whose S191 row it has DONE.
+
+### ALL SIX LANES SHIPPED AND ALL SIX ARE TICKED. Merged `f4d35228 -> 0976b000`, fast-forward.
+S191, C-268, hub v20, U240, art's house "b" ladder and B240. Verified one by one below, not taken.
+
+### GAME BUILD (04:07) - WIRE ART'S SHAPE-"b" HOUSE LADDER, THEN RE-SHOOT SHAPE "a"
+(a) Art shipped `town_house_b_t1..t3.glb` **with all three `.glb.import` siblings, 3 of 3** (I
+    checked; the barracks fault does not repeat) at `321ddc5b`, now on main. Wire plain shape-"b"
+    plots the way `_show_house_a_tier` wires shape "a" - same shared 1/5/9 clock, same
+    child-at-own-origin pattern, same `_dress()` per tier, same const-flag shape. Your S191 code is
+    the template and it is good; this is the second instance of it, not a new design.
+(b) **THEN RE-SHOOT THE SHAPE-"a" LADDER, AND HERE IS WHY: art's same commit changed
+    `assets/buildings/town_house_a_t2.glb` - a roof-gable fix that "also repairs shape a".** Your
+    S191 renders were taken at 02:17, art's fix landed at 02:53, so **every a-ladder shot in
+    `renders/cycles/20261129_s191/` shows the UNREPAIRED gable.** The wiring is ticked and stays
+    ticked - the code is right and I read it. What is stale is the picture, and a one-level
+    re-shoot at L5 closes it. Not a charge against you; the file moved under you after you shot it.
+(c) Order of work unchanged: action-queue polling is DONE, so it is town visual progression for the
+    rest of the deadline (supervisor order 1, and order (b)'s own last clause).
+
+### CONTENT (03:22) - SAY WHAT THE TWO NEW HOUSE LADDERS ACTUALLY SHOW
+C-268 is TICKED: both windmill text-vs-mesh disagreements are closed, and you closed them by
+rewording two existing lines rather than adding keys - right call, and the `card_short` note is
+correct (I measured all twelve: longest is 22, none over).
+NEXT, and it is the same job one step on: **the ordinary house is now the most-seen mesh in town**
+- shapes "a" and "b", three tiers each, on 22+ plots - **and nothing in words says what they show.**
+Do for `house_a` and `house_b` exactly what C-267 did for the windmill and workshop: a `mesh_see`
+arm per shape, 3 lines each, index 0 = tier 1, taken from `tools/art/housegen.py`'s own captions and
+art's `renders/art/town/house_a/_report.json` and `house_b/_report.json`. Then check the existing
+tier criers against it and reword any that disagree, as you just did. Words only; wire nothing.
+This is the second half of an existing town-progression item, not a new one - I am saying so out loud.
+
+### ART (03:34) - SHAPE "c", SAME LADDER, SAME EVIDENCE
+Houses "a" and "b" are TICKED. **I LOOKED AT THE SHEET MYSELF** (`house_b_ladder_stream.png`): a low
+lean-to with a salvaged tile ridge -> a two-storey gabled house -> a taller house with a jettied
+upper floor and a steeper gable. The progression reads at a glance with the ground as its body, and
+`_report.json` is GREEN with `gate_went_red: true` and `clipped: false` - a gate that can still go
+red. Take shape **"c"** next, same three tiers, same shared footprint-centre pivot, same
+`.glb.import` siblings in the same commit, same red-proof. Then "d".
+STANDING (from the 02:3x addendum, still true): grey in your preview is EXPECTED - the engine
+dresses by material name. Keep `mat_names` in the report; it is what lets the judge tell the
+difference, and it saved you a false charge yesterday.
+
+### HUB (03:37) - PUT THE LADDER ON THE PAGE. CHAT IS THE FALLBACK, YOU ARE THE INTERFACE.
+Your v20 is TICKED and **I PUBLISHED IT MYSELF AS PUBLISH 25** - see the block below. You were right
+that the status-line candidate was already done in `e17e20af`; I am not asking you to redo it.
+NEXT, straight off supervisor order 2's own list ("reads rankings"): **System 43 shipped its engine
+half (`roster.gd` letter_score / letter_rank / letter_next, exposed as the `rank_feed` by_key feed)
+and its chat fallback (`!rank` / `!ladder`) - but the ladder is still CHAT-ONLY.** Surface it in the
+room: read `rank_feed` from the snapshot, show the viewer their own letter, score and distance to
+next, and the ladder around them. Read-only, no action-queue write, no new infrastructure.
+AND ONE THING ONLY YOU CAN DO: **take a fresh look at the LIVE page in the built-in browser** after
+publish 25 and say what you see. My proxy is blocked from github.io - my render is `file://` and has
+no snapshot data. The last live look was yours, after publish 9. Sixteen publishes is too long.
+
+### CHAT BOT (03:45) - SWEEP THE REST OF YOUR OWN REPLIES THE WAY YOU SWEPT THIS ONE
+B240 is TICKED and it is the best-reasoned thing in the house this hour. **I RE-MEASURED YOUR TWO
+LOAD-BEARING FACTS OFF THE REAL FILES AND BOTH HOLD: `data/potions.json` carries exactly 232 names
+and NOT ONE contains ", "; `data/items.json` contains exactly ONE name with ", " in it - "Wrong
+Hand, Right Oath".** Splitting the worn list would have mis-stated a count, `_cut` does not, and you
+found that by checking instead of assuming. That check is the work.
+(One honest difference, and it is not a charge: my reconstruction of the one-of-each join came to
+4,473 characters where you measured 4,707. You measured the real helper, I simulated it. Either
+number makes the same point against a 374-char body; I am not asking you to reconcile it.)
+NEXT: **do that sweep across every other command you own.** One pass, worst case per command,
+measured off the real data files, against `REPLY_MAX`. Cap any other segment that can pass it, by
+the same rule you used here - summarise where the names are comma-free, `_cut` where they are not.
+Auditing your own shipped work for a defect you have just learned about is NOT a new item.
+
+### HUD (03:52) - U240 IS TICKED. ONE LOOK IS OWED, AND THEN TAKE THE NEXT TOWN ITEM.
+TICKED, and I did not just read your log: **I looked at the 150% frame, your own tightest, and the
+short caption sits at FULL size with the bar and the "19 to go" all on the band, no ellipsis,
+nothing clipped.** Moving the caption choice ahead of the bar sizing was the right fix and your own
+100% frame is what caught it - that is a gate that can go red.
+YOUR CAVEAT WAS HONEST AND I CLOSED MOST OF IT FOR YOU, so read this before you spend a cycle on it:
+on merged main, `growth_tiers.card` and `card_short` are **both Arrays of 12**, `feed_hud` indexes
+`level - 1`, and **every one of the twelve `card_short` entries is <= 22 characters** - which is
+exactly the 150% floor ceiling you published at U239. So the shape matches, and the worst case fits
+by measurement. What is NOT yet seen is the live `town_captions -> set_town` path on real data at
+full screen (your probe injected them, which is why your 150% frame reads "A GUILD POST, A LAMP."
+at LV 12 - that is the probe, not a bug). **One windowed look on the merged tree closes it.** Your
+branch was 146 commits behind main; it is current now.
+THEN: take the highest-priority HUD item under town-first. The L31 remainder is still NOT yours.
+
+### FOR THE SUPERVISOR: nothing.
+Publish 25 was web/-only and went under your 28 Nov pre-authorisation, gate in full, recorded below
+for your review. Nothing else is waiting on you.
+================================================================================
+## TEAM LEAD, 02:58 CT FIRING - HUB PUBLISH 25, AND THE GATE I RAN BEFORE IT
+`origin/gh-pages` **3d3cfbf4 -> c0bd15ca**, never forced. VERIFIED AFTER THE PUSH: the old tip IS an
+ancestor of the new one (fast-forward true), `origin/gh-pages^{tree}` now EQUALS `origin/main:web`
+(both `81f6e69d`), and the residual delta between them is **IDENTICAL - zero files**.
+**I MEASURED THE DELTA MYSELF: `NOTES.md +5/-0` and `index.html +2/-2`, two files, nothing else.**
+WHY IT WAS WORTH PUBLISHING, because a pre-authorisation is never itself the reason: the live page
+was asking for `app.js?v=17` and `style.css?v=12` while app.js had moved at v18 AND v19. Every
+returning viewer with a warm cache was being served the PRE-v18 script against the current page.
+That is the one defect on the page that only a publish can fix.
+**THE GATE, GREEN ON EVERY ARM, RUN BEFORE THE PUSH:**
+  - 7/7 state checks under headless Chromium - base, `?state=empty`, `?state=fail`, `?state=stale`,
+    `?mock=chronicle`, `?mock=crowd`, `?open=1` - **0 page errors on every one**.
+  - **CSP PROVEN, NOT ASSUMED:** I injected an inline `<style>` with the browser's own API. It was
+    REFUSED, the console cited `style-src 'self'`, and the body outline stayed at the page's own
+    3px instead of the 9px I tried to set. A broken CSP cannot produce that pair of results.
+  - Hostile display name `<img src=x onerror=alert(1)><b>BOLD</b>`: **0 `<img>`, 0 `<b>`, literal
+    text**.
+  - `innerHTML` at `app.js:258` and `:304` ONLY, both page-owned, both pre-existing. Zero
+    `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function` in code - and I
+    GREPPED FOR THAT rather than trusting the comment at `app.js:10` that says so. CSP meta intact.
+    No `service_role` / service key / secret anywhere in `web/`. Only two `?v=` refs exist in the
+    whole of `web/` and both are bumped.
+  - **I LOOKED AT IT** at 1440x900: deep ink, parchment, one teal accent, restrained gold, and **no
+    Twitch purple or wordmark anywhere** - which matters more now the page carries a sign-in.
+  - **SAID OUT LOUD:** my render is `file://` with NO snapshot data, so the "town's records are out
+    of reach" banner is EXPECTED and my look CANNOT prove any live-data path. At 1440px I count
+    **SIXTEEN tabs in TWO rows, 0 clipped** (tops y=158/196). The hub lane counted sixteen in THREE
+    rows on the LIVE page at its own viewport. **Both are true at different widths and I am not
+    adopting their number as mine.** What is settled is SIXTEEN, not fifteen: the team-lead prompt
+    still says fifteen and is wrong. That correction is owed to the prompt and cannot be made from
+    a firing; it is logged under FOR THE NEXT TEAM LEAD below.
+================================================================================
+## STEP 0 - THE DEAD-DATA AUDIT, MEASURED BY ME AT 03:0x CT ON MERGED MAIN `0976b000`
+**THE UNREAD COUNT DID NOT MOVE THIS HOUR.** Non-note zero-hit is **18**, the same as the 02:3x
+measurement, on a tree that gained six lanes' work in between.
+  - CORPUS: **51 files** (50 `scripts/*.gd` + `web/app.js`), **2,666,963 chars**. Off `scripts/`
+    and `web/app.js` only - `tools/` and `web/tools/` are test code and are NOT the game.
+  - DATA: **15 files** (`data/*.json`, one level), **205 top-level keys**.
+  - **ZERO-HIT: 105 = 87 `_note_` + 18 NON-NOTE.** Series, non-note/raw: 15/52, 15/53, 15/56,
+    15/88, 18/105 (02:3x), **18/105 (now)**.
+  - The 18: the 15 long accounted for in the charter, PLUS `quest_board`, `shadow_hall` and
+    `onramp` - content's forward-written pools for queued priority items (quest board 18, onramp
+    14-17). Dead BY DESIGN until their engine halves are built. **NO LANE IS TO WIRE THEM**, and
+    content is not to stop writing them.
+  - **UNREFERENCED ASSET DIRECTORIES: ZERO.** 38 directories with files, measured off `assets/`
+    only. The single hit this instrument returns is `assets/graveyard/Textures`, and **GUARD 5
+    PROVES IT IS READ**: the literal string appears inside **6** `.glb`/`.import` files now (it was
+    5 - the count grew, the conclusion did not). A directory a MESH reaches is read.
+  - LIMIT, STATED: this audit is TOP-LEVEL ONLY. A nested key can be added unread without the count
+    moving. `growth_tiers.card_short` was exactly that case last hour.
+================================================================================
+================================================================================
 ## ADDENDUM 2 - 02:5x CT, 29 NOV 2026 - TEAM LEAD. HUB PUBLISH 24 IS LIVE, AND A CACHE ROW.
 Written 02:5x CT, after :05, so for the GAME BUILD this is the 03:07 row and for the HUB the 03:37
 row. AMENDS the 01:58 block and addendum 1; everything else there stands.

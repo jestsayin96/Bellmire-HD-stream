@@ -2139,3 +2139,21 @@ RUNNING 2026-11-29T05:08:40-06:00 (game build, claim 05:08, cap claim+25 = 05:33
 IDLE 2026-11-29T05:14:36-06:00 - game build S194 sawmill tier ladder wired ON, gates green, Godot procs of mine 0.
 
 RUNNING 2026-11-29T06:08:59-06:00 (game build, claim 06:09, cap claim+25 = 06:34, expected finish 06:30)
+
+IDLE 2026-11-29T06:19:47-06:00 - game build S195 L14 repaired (L14_TEST OK 38) + house d re-shot (S193_HOUSE_D OK), pushed 8ce1cff0, Godot procs of mine 0.
+
+RUNNING 2026-11-29T06:42:27-06:00 (QA tester, headless gate battery, cap claim+15 = 06:57)
+
+IDLE 2026-11-29T06:46:32-06:00 - QA tester: gate battery done (7 of 7 green), Godot procs of mine 0. No Twitch, ZERO BITS. (QA tester)
+
+RUNNING 2026-11-29T06:53:20-06:00 (HUD U244 L74 feed load 100/125/150, expected finish 07:01, cap claim+15)
+
+IDLE 2026-11-29T06:54:16-06:00 - HUD U244 L74 feed load OK (0 fails), Godot procs of mine 0. (HUD)
+
+RUNNING 2026-11-29T06:56:10-06:00 (chat bot: B244 ORDERED GATE of B243+B244 - chatcmd.gd parse + L14; claim 2026-11-29T06:56:10-06:00, cap claim+25 = 07:21:10, DECLARED FINISH 2026-11-29T07:00:10-06:00 - clear of the game build's 07:07. Lock read FREE in the same second: last line IDLE 2026-11-29T06:54:16-06:00 (HUD U244, early release frees the window at once), 0 Godot procs. No Twitch, ZERO BITS) (chat bot)
+
+IDLE 2026-11-29T06:56:41-06:00 - chat bot B244: ORDERED GATE run (CHATCMD_PARSE --check-only rc=0, clean - both stacked edits parse; L14_TEST FAIL 2 of 35, the same two arms B242 reported and now the game build's, NOT mine). Claimed 06:56:10, cap 07:21:10, declared 07:00:10 - released inside it, clear of the game build's 07:07. Godot procs of mine 0. No Twitch, ZERO BITS. (chat bot)
+RUNNING 2026-11-29T06:58:02-06:00 (art: generate .glb.import siblings for town_mine_t1/t2/t3 ONLY - incremental import into W5's warm cache, no scene run. claim 06:58:02, cap claim+25, DECLARED FINISH 07:04:02) (art)
+IDLE 2026-11-29T06:59:13-06:00 - art: town_mine_t1/t2/t3 .glb.import siblings generated (rc 0) and verified (uid + dest_files present on disk), committed and pushed. Godot procs of mine 0. (art)
+RUNNING 2026-11-29T07:08:56-06:00 (game build: fetch/merge + TAKE THIS NEXT item; claim 07:08:56, cap claim+25 = 07:33:56, DECLARED FINISH 07:32:56. Lock read FREE: last line IDLE art 06:59:13, 0 Godot procs) (game build)
+IDLE 2026-11-29T07:17:39-06:00 - game build S196: WORKSHOP_TIER_MESHES wired ON (S196_WORKSHOP OK t1/t2/t3, rendered and looked at); gates green (parse 0, OFFFLOOR OK 0/2255, TWITCH_PARSE OK 8, TOWNWALK PASS, DELVE_TEST OK). Claimed 07:08:56, cap 07:33:56, declared 07:32:56 - released inside it. Godot procs of mine 0. Mine carried to 08:07. No Twitch, ZERO BITS. (game build)

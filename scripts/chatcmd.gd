@@ -911,6 +911,68 @@ func _grown_bits(lvl: int) -> Array:
         out.append(String((r as Dictionary)["name"]))
     return out
 
+## B231 (sup-nov27-2340 order 2, which puts this lane on "BellmireBro ANNOUNCING"): the ONE line
+## BellmireBro posts in chat when the town rises a tier - what rose, in content's words.
+##
+## THIS IS NOT COMMAND SURFACE AND THE COUNT IS STILL 40. No verb, no alias, no argument, nothing
+## a viewer types; data/commands.json gains no row and docs/COMMANDS.md is untouched. It is the
+## announcing half of the very rise town.gd:_cry_tiers already puts on the on-screen feed.
+##
+## IT TAKES THE ROWS, NOT THE TWO LEVELS, AND THAT IS THE WHOLE DESIGN. By the time town.gd would
+## call this it has ALREADY called town_tiers.changes(a, b) for the feed, so handing the array over
+## costs nothing, sets up no second reader, and makes it IMPOSSIBLE for chat and the feed to
+## disagree about what rose - both word the same rows. There is no tier clock in here, no copy of
+## tier_levels, no name and no sentence of my own: every cried word is content's, off
+## data/lore_lines.json town_buildings, exactly as B230 left `!town`.
+##
+## ORDER IS THE FEED'S OWN SPLIT: landmarks, sites, roads and the staged works first, plain houses
+## last. "" MEANS SAY NOTHING, and that is load-bearing - a rise whose rows carry no crier text (a
+## tier 1 founding, which data/town/README.md says is never cried, or a row content has not written
+## yet) must leave chat silent rather than post an empty or headless announcement.
+const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
+                                # per level stepped; chat is read in one second on a live stream
+                                # and two cries is already two sentences. The remainder is counted,
+                                # never dropped silently.
+static func town_rise_line(rows: Array, lvl := 0) -> String:
+    var first: Array = []
+    var rest: Array = []
+    for r in rows:
+        if not (r is Dictionary):
+            continue
+        var d := r as Dictionary
+        var cry := String(d.get("crier", "")).strip_edges()
+        if cry == "":
+            continue
+        if String(d.get("kind", "")) == "building" and String(d.get("landmark", "")) == "":
+            rest.append(cry)
+        else:
+            first.append(cry)
+    var cries: Array = first + rest
+    if cries.is_empty():
+        return ""
+    var head := ("Bellmire is level %d." % lvl) if lvl > 0 else "Bellmire has grown."
+    var out := head
+    var said := 0
+    for c in cries:
+        if said >= RISE_CRIES:
+            break
+        # the "And N more." tail is what a blind cut would eat, so the budget is checked here
+        # rather than left to safe_line, the same hazard GROWN_BUDGET answers in `!town`
+        if out.length() + 1 + String(c).length() > REPLY_MAX:
+            break
+        out += " " + String(c)
+        said += 1
+    if said == 0:
+        # one cry longer than the whole line budget: cut it rather than lose the rise entirely
+        out = head + " " + _cut(String(cries[0]), REPLY_MAX - head.length() - 1)
+        said = 1
+    var left: int = cries.size() - said
+    if left > 0:
+        var more := " And %d more." % left
+        if out.length() + more.length() <= REPLY_MAX:
+            out += more
+    return safe_line(out)
+
 ## economy and the growth the Roster's own parent holds.
 func _town_state() -> Dictionary:
     if town_of.is_valid():

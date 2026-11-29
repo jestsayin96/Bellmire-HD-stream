@@ -26,7 +26,11 @@
         "w_arcane_vestry_mace",
         "w_ranged_hunters_crossbow",
         "w_open_banded_staff",
-        "w_open_ferry_knuckles"
+        "w_open_ferry_knuckles",
+        "w_blade_emberline",
+        "w_axe_emberhaft",
+        "w_axe_bellyard_greataxe",
+        "w_arcane_rune_banded_mace"
       ]
     },
     "timber": {
@@ -54,7 +58,8 @@
         "w_arcane_vestry_mace",
         "w_arcane_bellfounder_mace",
         "w_ranged_hunters_crossbow",
-        "w_open_walking_quarterstaff"
+        "w_open_walking_quarterstaff",
+        "w_axe_bellyard_greataxe"
       ]
     },
     "tanned_hide": {
@@ -83,7 +88,13 @@
         "w_open_ferry_knuckles",
         "a_tanners_jerkin",
         "a_padded_gambeson",
-        "a_militia_hauberk"
+        "a_militia_hauberk",
+        "w_blade_lamp_etched_dagger",
+        "w_blade_bellsteel_knife",
+        "w_open_runed_wraps",
+        "a_emberleather",
+        "a_plate_of_the_wall",
+        "a_wyrmhide_coat"
       ]
     },
     "reed_bundle": {
@@ -129,7 +140,8 @@
       "feeds": [
         "a_reed_robe",
         "a_padded_gambeson",
-        "a_guild_vestments"
+        "a_guild_vestments",
+        "a_runed_vestment"
       ]
     },
     "bone_shard": {
@@ -188,7 +200,17 @@
         "w_ranged_guild_arbalest",
         "w_ranged_twin_stave",
         "w_ranged_reedcutter",
-        "a_militia_hauberk"
+        "a_militia_hauberk",
+        "w_blade_emberline",
+        "w_blade_lamplit",
+        "w_blade_lamp_etched_dagger",
+        "w_axe_runed_hewer",
+        "w_axe_lamp_etched_greataxe",
+        "w_ranged_runed_arbalest",
+        "w_ranged_emberbolt",
+        "a_plate_of_the_wall",
+        "w_blade_wyrmfang",
+        "a_warded_plate_a"
       ]
     },
     "bell_bronze": {
@@ -207,7 +229,10 @@
         }
       ],
       "feeds": [
-        "w_arcane_bellfounder_mace"
+        "w_arcane_bellfounder_mace",
+        "w_arcane_lamp_chased_mace",
+        "w_arcane_rune_banded_mace",
+        "w_arcane_dragontooth_mace"
       ]
     },
     "hazel_heartwood": {
@@ -238,7 +263,19 @@
         "w_ranged_twin_stave",
         "w_ranged_reedcutter",
         "w_open_banded_staff",
-        "w_open_ferry_knuckles"
+        "w_open_ferry_knuckles",
+        "w_axe_runed_hewer",
+        "w_axe_emberhaft",
+        "w_axe_lamp_etched_greataxe",
+        "w_arcane_runewrapped_staff",
+        "w_arcane_emberwand",
+        "w_arcane_lamp_chased_mace",
+        "w_ranged_runed_arbalest",
+        "w_ranged_emberbolt",
+        "w_axe_dragontooth_axe",
+        "w_arcane_dragontooth_staff",
+        "w_ranged_dragontooth_arbalest",
+        "w_open_dragontooth_staff_open"
       ]
     },
     "linen_thread": {
@@ -259,7 +296,12 @@
       "feeds": [
         "w_arcane_ashen_staff",
         "w_arcane_reed_wand",
-        "a_guild_vestments"
+        "a_guild_vestments",
+        "w_arcane_runewrapped_staff",
+        "w_arcane_emberwand",
+        "w_open_runed_wraps",
+        "a_runed_vestment",
+        "w_open_dragontooth_staff_open"
       ]
     },
     "waxed_cord": {
@@ -280,8 +322,182 @@
       "feeds": [
         "w_ranged_guild_arbalest",
         "w_ranged_twin_stave",
-        "w_ranged_reedcutter"
+        "w_ranged_reedcutter",
+        "w_ranged_runed_arbalest",
+        "w_ranged_emberbolt",
+        "a_emberleather",
+        "w_ranged_dragontooth_arbalest",
+        "a_wyrmhide_coat"
+      ]
+    },
+    "ember_coal": {
+      "name": "Ember Coal",
+      "rarity": "rare",
+      "tier": 3,
+      "text": "Mine coal that never quite goes out. Carried in an iron pot, never a pocket.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "collier"
+        },
+        {
+          "kind": "miniboss",
+          "key": "pitman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "stoker"
+        }
+      ],
+      "feeds": [
+        "w_blade_emberline",
+        "w_axe_emberhaft",
+        "w_arcane_emberwand",
+        "w_ranged_emberbolt",
+        "a_emberleather",
+        "w_blade_sunderfang"
+      ]
+    },
+    "lamp_glass": {
+      "name": "Lamp Glass",
+      "rarity": "rare",
+      "tier": 3,
+      "text": "Chimney glass, clear and thick. It has held a flame through a long night and kept it.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "blower"
+        },
+        {
+          "kind": "miniboss",
+          "key": "snuffer"
+        },
+        {
+          "kind": "miniboss",
+          "key": "tapster"
+        }
+      ],
+      "feeds": [
+        "w_blade_lamplit",
+        "w_blade_lamp_etched_dagger",
+        "w_axe_lamp_etched_greataxe",
+        "w_arcane_lamp_chased_mace"
+      ]
+    },
+    "rune_slate": {
+      "name": "Rune Slate",
+      "rarity": "rare",
+      "tier": 3,
+      "text": "Grey slate cut with marks nobody in town reads. The mason keeps them facing down.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "dauber"
+        },
+        {
+          "kind": "miniboss",
+          "key": "sealer"
+        },
+        {
+          "kind": "miniboss",
+          "key": "tallyman"
+        }
+      ],
+      "feeds": [
+        "w_blade_lamplit",
+        "w_axe_runed_hewer",
+        "w_arcane_runewrapped_staff",
+        "w_arcane_rune_banded_mace",
+        "w_ranged_runed_arbalest",
+        "w_open_runed_wraps",
+        "a_runed_vestment",
+        "w_arcane_dragontooth_staff",
+        "w_arcane_dragontooth_mace"
+      ]
+    },
+    "bellsteel_bar": {
+      "name": "Bellsteel Bar",
+      "rarity": "very rare",
+      "tier": 3,
+      "text": "Bell bronze folded into guild steel. It is paid for by the pound and counted twice.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "moulder"
+        },
+        {
+          "kind": "miniboss",
+          "key": "rammer"
+        },
+        {
+          "kind": "miniboss",
+          "key": "quartermaster"
+        }
+      ],
+      "feeds": [
+        "w_blade_bellsteel_knife",
+        "w_axe_bellyard_greataxe",
+        "a_plate_of_the_wall",
+        "w_blade_sunderfang",
+        "w_axe_dragontooth_axe",
+        "w_ranged_dragontooth_arbalest",
+        "a_warded_plate_a"
+      ]
+    },
+    "dragon_tooth": {
+      "name": "Dragon Tooth",
+      "rarity": "legendary",
+      "tier": 4,
+      "text": "A tooth as long as a forearm. The foreman kept his in a drawer, under the ledger.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "pledgeman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "reeve"
+        },
+        {
+          "kind": "miniboss",
+          "key": "overlooker"
+        }
+      ],
+      "feeds": [
+        "w_blade_wyrmfang",
+        "w_blade_sunderfang",
+        "w_axe_dragontooth_axe",
+        "w_arcane_dragontooth_staff",
+        "w_arcane_dragontooth_mace",
+        "w_ranged_dragontooth_arbalest",
+        "w_open_dragontooth_staff_open"
+      ]
+    },
+    "wyrm_scale": {
+      "name": "Wyrm Scale",
+      "rarity": "legendary",
+      "tier": 4,
+      "text": "One plate, black-green, edges like a cut pan. Nothing in town will mark it.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "sluicekeeper"
+        },
+        {
+          "kind": "miniboss",
+          "key": "dredger"
+        },
+        {
+          "kind": "miniboss",
+          "key": "panner"
+        }
+      ],
+      "feeds": [
+        "w_blade_wyrmfang",
+        "a_wyrmhide_coat",
+        "a_warded_plate_a"
       ]
     }
-  }
+  },
+  "_note_c260": "C-260: six tier 3-4 materials added (ember_coal, lamp_glass, rune_slate rare; bellsteel_bar very rare; dragon_tooth, wyrm_scale legendary). Existing materials' 'feeds' lists were extended with the 27 new recipes; nothing was removed or reordered. Legendary materials drop only from miniboss kills at a low chance. No artifact material exists."
 }

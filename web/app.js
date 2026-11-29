@@ -5773,6 +5773,7 @@ function finderOpen(r) {
   const ORIGIN = "https://paaukwaffaamazgrndbv.supabase.co";
   const AUTH = ORIGIN + "/auth/v1", REST = ORIGIN + "/rest/v1";
   const SKEY = "bellmire.auth", VKEY = "bellmire.pkce", POLL_MS = 10000, SEND_GAP_MS = 4000;
+  const QUEUE_CAP = 20;   // mirrors the live insert policy (count of own queued rows < 20); RLS is still the authority
   const root = $("roomBody"), stat = $("roomStatus");
   if (!root) return;
 
@@ -5893,15 +5894,17 @@ function finderOpen(r) {
   async function send(a, vals) {
     if (busy) return;
     if (Date.now() - lastSend < SEND_GAP_MS) { say("One moment between requests.", true); return; }
+    // The live policy (hub_actions_insert_own) refuses a 21st waiting request. Say so in words instead of "server 403".
+    if (rows.filter((r) => r && r.status === "queued").length >= QUEUE_CAP) { say("You already have " + QUEUE_CAP + " requests waiting for the town. Let some finish first.", true); return; }
     const args = {};
     for (const [k] of a.args) { const v = clean(vals[k], 60); if (!v) { say("Fill in every box first.", true); return; } args[k] = v; }
     busy = true; lastSend = Date.now(); say("Sending your request…");
     try {
       const r = await rest("/hub_actions", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ kind: a.kind, args, viewer_login: who() }) });
-      if (!r.ok) throw new Error(r.status === 404 ? "closed" : "server " + r.status);
+      if (!r.ok) throw new Error(r.status === 404 ? "closed" : r.status === 403 ? "refused" : "server " + r.status);
       say("Request filed. It is a request, not a result: changes take effect in 15–30 seconds in-game, and only if the town accepts it. Watch the list below.");
       pull();
-    } catch (e) { say(e.message === "closed" ? "The order desk is not open yet." : "Could not file that request (" + clean(e.message, 40) + ").", true); }
+    } catch (e) { say(e.message === "closed" ? "The order desk is not open yet." : e.message === "refused" ? "The inn would not take that request (too many waiting, or your sign-in needs refreshing). Wait a moment, or sign in again." : "Could not file that request (" + clean(e.message, 40) + ").", true); }
     finally { busy = false; }
   }
 

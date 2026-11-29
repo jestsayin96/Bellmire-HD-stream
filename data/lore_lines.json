@@ -10822,7 +10822,7 @@
       }
     ],
     "card": [
-      "Four huts, a cart and a cookfire. Nobody has left yet.",
+      "Four huts, a cart, a cookfire. Nobody has left.",
       "A well, a few roofs, and a reason to stay.",
       "The guild post has a door, and a lamp over it.",
       "Chickens in the lane. Smoke from every chimney.",
@@ -10830,11 +10830,13 @@
       "A bell with no clapper, and somebody to ring it.",
       "Forge-glow after dark. The mill wheel turns.",
       "A guard on the yard, a Commander on the wall.",
-      "Paved square, full stalls. The caravans know the road.",
-      "Fresh stone where the fields stopped. The gate is kept.",
-      "Walls walked, towers manned. Every quarter flies its banner.",
-      "Dense streets, a ring of homes outside the wall, traffic at every gate."
+      "Paved square, full stalls. Caravans know the road.",
+      "Fresh stone where the fields stopped. Gate kept.",
+      "Walls walked, towers manned. Banners up.",
+      "Dense streets, homes past the wall, busy gates."
     ],
+    "card_short": ["Four huts and a fire.", "A well, a few roofs.", "A guild post, a lamp.", "Chickens in the lane.", "Stalls on the square.", "A bell, and a ringer.", "Forge lit. Mill turns.", "A guard on the yard.", "Paved. Caravans come.", "Stone laid. Gate kept.", "Walls walked. Banners.", "Dense, walled, busy."],
+    "_note_c266": "C-266. card_short = the same twelve captions at 22 characters or fewer, one per tier in card order, for the Chronicle band name slot at 150% (HUD U237: 290 px room, about 12.7 px a character at the 72% floor, so 22 is the ceiling). card itself is trimmed to 50 characters or fewer for the 100% slot (427 px room, about 8.3 px a character at floor). Only the five over-budget card lines were edited; the other seven are byte-identical. Ceiling was derived from U237 numbers; the HUD had not yet published its own figure.",
     "fall_to": [
       "Bellmire is a crossing again. The huts are still standing.",
       "Bellmire is a hamlet again. The well still gives water.",

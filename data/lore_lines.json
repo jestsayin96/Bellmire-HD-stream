@@ -16890,8 +16890,55 @@
             "see": "A large inn of stone and beam, a wide hearth in view, a stable, lamps either side of the door."
           }
         ]
+      },
+      "granary": {
+        "district": "mill",
+        "tiers": [
+          {
+            "name": "The Grain Loft",
+            "crier": "Sacks in a loft over the barn. The mice have the key.",
+            "plaque": "Keep it dry.",
+            "see": "A loft over a timber barn, sacks under thatch, a ladder."
+          },
+          {
+            "name": "The Granary",
+            "crier": "The granary has its own roof and a lock. The grain is counted now, which is new.",
+            "plaque": "Counted in. Counted out.",
+            "see": "A stone-footed store on staddles, a tile roof, a barred door."
+          },
+          {
+            "name": "The Great Granary",
+            "crier": "The Great Granary could hold a bad year. Nobody says so aloud, and everybody sleeps better.",
+            "plaque": "Full against the lean year.",
+            "see": "A tall brick and stone store, a tiled roof, iron-bound doors, carts at the loading door."
+          }
+        ]
+      },
+      "watermill": {
+        "district": "mill",
+        "tiers": [
+          {
+            "name": "The Race and Wheel",
+            "crier": "A wheel in the stream and a lean-to over the stone. It turns when the water does.",
+            "plaque": "Mind the wheel.",
+            "see": "An open wheel on a stream, a timber lean-to, a millstone inside."
+          },
+          {
+            "name": "The Watermill",
+            "crier": "The watermill has walls and a sluice. The miller sleeps through the noise now.",
+            "plaque": "Sluice open at dawn.",
+            "see": "A stone and timber mill house, a wooden wheel, a sluice gate, a mill pond."
+          },
+          {
+            "name": "The Mill on the Ford",
+            "crier": "The mill on the ford grinds day and night. The river is the only one working harder.",
+            "plaque": "The wheel does not rest.",
+            "see": "A stone mill with an iron-shod wheel, a stone weir, a bridge, carts waiting."
+          }
+        ]
       }
     },
+    "_note_c262": "C-262: the chapel row (20:22) was ALREADY WRITTEN - landmarks.chapel.tiers (The Chapel / The Chapel and Bell-Tower / The Temple of the Scar), landmark_events.landmarks.chapel to_2/to_3 and districts.temple, all matching art's three names. The hall, inn, barracks and chapel ladders carry no *_growth pool: town_tiers.gd reads them off landmarks.<family>.tiers (family = landmark id minus lm_) on the shared tier_levels 1/5/9 clock, so a chapel needs no new key. Only the well and the market are staged pools. This block adds the NEXT ladders' words ahead of art: landmarks.granary and landmarks.watermill (family ids match lm_granary / lm_watermill), with landmark_events to_2/to_3 for each. Dead until a bellmire.json building carries landmark lm_granary or lm_watermill.",
     "well_to_fountain": {
       "_note": "System 15-17 town-square centrepiece. level = the town level it appears at.",
       "stages": [
@@ -17453,6 +17500,26 @@
           "to_3": {
             "crier": "The Inn of the Bell has a cellar, a cook and a stable boy. The bell over the door is polished. The door does not shut before dawn.",
             "plaque": "The bell is rung for arrivals."
+          }
+        },
+        "granary": {
+          "to_2": {
+            "crier": "The granary has a lock and a keeper. The keeper has a ledger, and the ledger has sums in it.",
+            "plaque": "Sacks counted."
+          },
+          "to_3": {
+            "crier": "The Great Granary is full to the rafters. A bad year can come now, and Bellmire will eat through it.",
+            "plaque": "Opened in lean years only."
+          }
+        },
+        "watermill": {
+          "to_2": {
+            "crier": "The wheel has a mill house round it. The miller sleeps in the dry now.",
+            "plaque": "Sluice at dawn."
+          },
+          "to_3": {
+            "crier": "The mill on the ford runs day and night. The weir is stone, the wheel is shod in iron, and the miller has hired a boy.",
+            "plaque": "Grain in by the bridge."
           }
         }
       }

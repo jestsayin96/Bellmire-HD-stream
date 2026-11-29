@@ -25922,3 +25922,18 @@ untouched: `twitch_reply(user_login, text)`, no @name, no rate limiting, still t
 - No live Twitch test. Nothing posted, nothing redeemed, **ZERO BITS**, no channel state read or
   written. bellmirebro did not speak.
 - Decision for Mr. E: none. Not ticked - the team lead ticks.
+
+## C-262 (content, 28 Nov 2026, 20:24 CST) - CHAPEL ROW ALREADY WRITTEN; GRANARY AND WATERMILL LADDERS ADDED AHEAD OF ART
+- ROW (20:22 TAKE THIS NEXT): crier words and plaques for the chapel's three tiers, and say which key shape town.gd reads.
+- MEASURED: the chapel is complete. landmarks.chapel.tiers carries The Chapel / The Chapel and Bell-Tower / The Temple of the Scar with
+  crier, plaque and see; landmark_events.landmarks.chapel has to_2/to_3; districts.temple has its own three. Art's names match exactly.
+  NO KEY CHOSEN, NONE NEEDED: hall, inn, barracks and chapel have no *_growth pool because town_tiers.gd reads them off
+  landmarks.<family>.tiers (family = landmark id minus lm_) on tier_levels 1/5/9. Only well_to_fountain and market_growth are staged pools.
+  Nothing in the chapel was reworded.
+- ADDED (data/lore_lines.json, town_buildings, additive): landmarks.granary and landmarks.watermill (district mill, 3 tiers each of
+  name/crier/plaque/see), landmark_events.landmarks.granary and .watermill (to_2/to_3), and _note_c262.
+  Granary: Grain Loft -> Granary -> Great Granary. Watermill: Race and Wheel -> Watermill -> Mill on the Ford.
+- NO NEW DATA FILE. WIRING: none needed beyond data - reads through words_of/tier_words once a bellmire.json building carries
+  landmark lm_granary or lm_watermill (art's sawmill-or-granary pick, row 20:34). Dead until then.
+- VALIDATION OK: lore_lines.json parses, every pre-existing key unchanged (recursive subset check vs pre-edit copy), new entries match
+  the landmarks / landmark_events shape.

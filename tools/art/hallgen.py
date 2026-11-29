@@ -427,8 +427,8 @@ def wall_box(objs, w_mods, d_mods, storeys, picker, corner):
             place(picker('N', i, s), (x, D / 2.0, z), math.pi, objs)
         for j in range(d_mods):
             y = -D / 2.0 + GRID / 2.0 + j * GRID
-            place(picker('W', j, s), (-W / 2.0, y, z), math.pi / 2.0, objs)
-            place(picker('E', j, s), (W / 2.0, y, z), -math.pi / 2.0, objs)
+            place(picker('W', j, s), (-W / 2.0, y, z), -math.pi / 2.0, objs)
+            place(picker('E', j, s), (W / 2.0, y, z), math.pi / 2.0, objs)
         for sx in (-1, 1):
             for sy in (-1, 1):
                 place(corner, (sx * W / 2.0, sy * D / 2.0, z), 0.0, objs)

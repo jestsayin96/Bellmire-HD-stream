@@ -16936,6 +16936,29 @@
             "see": "A stone mill with an iron-shod wheel, a stone weir, a bridge, carts waiting."
           }
         ]
+      },
+      "sawmill": {
+        "district": "mill",
+        "tiers": [
+          {
+            "name": "The Pit Saw",
+            "crier": "Two men, one saw, a hole in the ground. The planks come out slow and straight.",
+            "plaque": "Top sawyer and pit man.",
+            "see": "A cribbed pit, a long hand saw, a plank lean-to with no walls, a stack of logs."
+          },
+          {
+            "name": "The Sawmill",
+            "crier": "The sawmill has a wheel on the flume and a saw that does not tire. Planks by the cartload, and nobody's back aches.",
+            "plaque": "Mind the blade.",
+            "see": "A brick saw house, a tiled roof, a 3.2 m wheel on the flume, a carriage rail inside."
+          },
+          {
+            "name": "The Lumberworks",
+            "crier": "The Lumberworks never stops. Logs go in at one end and wagons leave from the other.",
+            "plaque": "Cut true. Stack dry.",
+            "see": "Twelve metres of shed, a 4.4 m wheel on the flume, a wagon backed to the loading door."
+          }
+        ]
       }
     },
     "_note_c262": "C-262: the chapel row (20:22) was ALREADY WRITTEN - landmarks.chapel.tiers (The Chapel / The Chapel and Bell-Tower / The Temple of the Scar), landmark_events.landmarks.chapel to_2/to_3 and districts.temple, all matching art's three names. The hall, inn, barracks and chapel ladders carry no *_growth pool: town_tiers.gd reads them off landmarks.<family>.tiers (family = landmark id minus lm_) on the shared tier_levels 1/5/9 clock, so a chapel needs no new key. Only the well and the market are staged pools. This block adds the NEXT ladders' words ahead of art: landmarks.granary and landmarks.watermill (family ids match lm_granary / lm_watermill), with landmark_events to_2/to_3 for each. Dead until a bellmire.json building carries landmark lm_granary or lm_watermill.",
@@ -16981,7 +17004,7 @@
     },
     "market_growth": {
       "_note": "District growth as the market grows. level = town level.",
-    "_note_c261": "C-261: a plaque per stage, the way the landmarks carry one. Plain words, read on the hub or at the stall. Crier lines were already here and are unchanged.",
+      "_note_c261": "C-261: a plaque per stage, the way the landmarks carry one. Plain words, read on the hub or at the stall. Crier lines were already here and are unchanged.",
       "stages": [
         {
           "level": 1,
@@ -17521,6 +17544,16 @@
             "crier": "The mill on the ford runs day and night. The weir is stone, the wheel is shod in iron, and the miller has hired a boy.",
             "plaque": "Grain in by the bridge."
           }
+        },
+        "sawmill": {
+          "to_2": {
+            "crier": "The pit is filled in. A wheel turns the saw now, and the sawyers are learning to stand upright.",
+            "plaque": "The wheel does the work."
+          },
+          "to_3": {
+            "crier": "The sawmill has grown into the Lumberworks. A wagon waits at the door, and it is never the same wagon twice.",
+            "plaque": "Wagons loaded daily."
+          }
         }
       }
     },
@@ -17878,7 +17911,8 @@
           }
         }
       }
-    }
+    },
+    "_note_c263": "C-263: landmarks.sawmill (family id = lm_sawmill minus lm_, district mill, tiers on the shared 1/5/9 clock) plus landmark_events.landmarks.sawmill to_2/to_3. Names and 'see' measurements are art's own register for the pit saw / sawmill / lumberworks (3.2 m and 4.4 m wheels). bellmire.json site_001 already carries lm_sawmill, so town_tiers.gd should read it with no new key. Words only; no wiring is owed by this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

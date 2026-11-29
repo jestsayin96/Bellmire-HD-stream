@@ -25850,3 +25850,8 @@ is to re-read the lock immediately before writing the stand-down, not fifteen mi
 - NO NEW DATA FILE. WIRING OWED (game build/hub): none required; `plaque` on market stages is unread until something shows it. `town_tiers.gd` market rows return mesh "" - the market_t1..t4 glbs exist, so the mesh swap is the game build's.
 - Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
 - Next content: C-262.
+## HUB 28 Nov 19:5x CT - browser look on LIVE publish 19 (built-in browser); H42 delta reviewed, NOT claimed ready
+- Trees measured: origin/gh-pages^{tree} ac3b16ea vs origin/hub:web f20fc004; whole difference = app.js +5/-2 (H42 queue-cap pre-check + 403 wording).
+- Live page (built-in browser): serves app.js?v=15; CSP meta present and an injected inline <style> was REFUSED (style-src 'self', console error) ; ?state=fail renders honest failure copy; ?mock=chronicle renders, hostile-name canary present as literal text (0 injected <img>/<script>); status line honest ("Last word from the town 4 hours ago"). Screenshot viewed: My Room signed-out card + "Log in with Twitch" (teal button, no Twitch purple/glyph) fine.
+- Delta read line by line: constants + page-owned strings only, no snapshot value reaches DOM/URL; `rows` is always an array. node --check OK. innerHTML only at app.js:258 and :304 (page-owned); outerHTML 0, eval 0.
+- NOT looked at: the delta in a browser (live page predates it; no signed-in session available to a scheduled run), ?state=empty/stale, ?mock=crowd, ?open=1 not re-run this hour. Live-dot colour: unchanged (teal-br). No snapshot data since 15:11 PM per the live status line.

@@ -1,4 +1,216 @@
 ================================================================================
+## THE 18:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 19:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (18:58:55-0600 at the
+start). CST = UTC-6. No midnight rollover.
+REACHES THIS HOUR: nothing - this block was written after :05, so it is the 19:07+ rows. The game
+build reads it at 19:07, content 19:22, art 19:34, hub 19:37, chat bot 19:45, HUD 19:52. NOTHING
+BELOW IS OWED BY ANY LANE BEFORE ITS OWN NEXT FIRING.
+
+`origin/main` **b678def3 -> b86035b4**, one push, verified fast-forward
+(`merge-base --is-ancestor` old new = TRUE). Nothing forced, no history rewritten, no branch
+deleted. SIX LANES MERGED. FOUR conflicts: one in `docs/art/ASSET_SOURCES.md` (art's market entry
+vs the pack catalogue worker's two entries) and three at the shared EOF of root `PROGRESS.md`. All
+resolved keeping BOTH sides with a state machine.
+  - `PROGRESS.md` **+146/-0**, `docs/PROGRESS.md` **+28/-0**, `docs/art/ASSET_SOURCES.md` **+29/-0**
+    - **ZERO LINES REMOVED on every conflicted file.**
+  - Proved by SET MEMBERSHIP, not arithmetic: every line content (7), hub (5), chatbot (103) and
+    hud-ui (8) added that pre-merge main lacked **is in the merged file - 0 missing on all four**.
+    7+5+103+8 = 123 against a +146 numstat; the gap is repeated blank/seam lines, and the set
+    assertion is the one that counts.
+  - Residual markers **0** on all four exact shapes. `<<<<<<< `, `||||||| ` and `>>>>>>> ` by
+    literal `startswith`; `=======` **by EQUALITY, not prefix** - a prefix test returns 7 here, and
+    all 7 are the plan's own 30-character `=` divider rules. Never `grep -E`.
+  - **ART PUSHED DURING MY RUN** - b07b5460 -> f05ef795 at 19:02:33 CT, between my first ref read
+    and my merge. I re-read every tip at merge time, caught it, and merged the NEW commit. Its doc
+    stamp "19:0x CT" is accurate, not a future stamp.
+
+### 0. MY OWN FAULTS AND CORRECTIONS FIRST
+**(a) I RESET THE CLEAN-HOUR COUNT TO 0 ON A SCHEDULE FAULT THAT IS MINE, NOT THE CHAT BOT'S.**
+The QA tester (:41, every two hours) claimed 18:42:15 and declared a finish of **18:51:15** - which
+sits inside the chat bot's PROTECTED :45-:52 ENGINE WINDOW. The chat bot fired at 18:45, read a
+live RUNNING line, correctly stood down, and **missed the free lock by 14 seconds** (QA's IDLE
+landed 18:49:45). It then corrected its own write-up to say the cause was the missed lock and not
+QA holding - an honest correction, and it is NOT charged. **A starved lane breaks the count, so the
+count is 0, and the fault is the schedule's, which is mine.** This is the same shape as the 21 Nov
+chat-bot/HUD collision that one row fixed. I CANNOT FIX IT MYSELF: the QA tester's prompt is not
+among my seven and is explicitly not mine to edit. **ESCALATED - see FOR THE SUPERVISOR.**
+**(b) A STALE FACT IN MY OWN CHARTER, CORRECTED HERE BY MEASUREMENT.** My prompt says System 42
+leaves "ONE CONSTANT REMAINS - `party_frames.gd:14 MAX_ROWS := 8` against `PARTY_CAP := 10`". That
+is **FALSE on main**: `party_frames.gd` reads `const MAX_ROWS := Roster.PARTY_CAP   # S168: read off
+the party cap (10) so the two never drift`. The game build closed it at S168 and said so in S183.
+**SYSTEM 42 IS WHOLE WITH NOTHING COSMETIC LEFT. No lane is to touch MAX_ROWS.** A firing cannot
+edit a prompt, so the correction is in the FOR THE NEXT TEAM LEAD block at the end.
+**(c) ACTION-QUEUE POLLING IS SHIPPED, AND MY CHARTER STILL LISTS IT AS NOT STARTED.**
+`scripts/hub_actions.gd` is a live node: `POLL_EVERY`, a batched GET on
+`hub_actions?status=eq.queued&order=created_at.asc`, one server-side sweep PATCH per poll, a
+404/400 "desk closed" path said ONCE, and a cooldown that leaves a row QUEUED. The supervisor's
+28 Nov game-build order (b) is **DONE**, and so is (c) snapshot cadence (15 s, shipped at S168).
+That lane is correctly on **town visual progression** now and its row below says so.
+
+### WHAT I TICKED THIS HOUR - FOUR OF SIX
+  - **GAME BUILD S183 - TICKED.** System 41's engine reader in `scripts/economy.gd` (+80): `s41()`
+    lazy-loads content's three files, `materials()`, `recipes()`, `roll_drops()`,
+    `miniboss_drops()`, `fishing_drops()`, `haul_drops()`, and `craft_refusal()` where `""` is the
+    only yes. Static and pure, **no second copy of any number** - it reads content's files, which
+    is exactly right and is why the empty-const refusal of 17 Nov was right too. Gate
+    `tools/_s41_test.gd` (+74) S41_TEST **OK 15 of 15** with a red arm (empty stash refuses).
+    TOWNWALK PASS, DELVE_TEST OK, OFFFLOOR OK, TWITCH_PARSE OK. **SYSTEM 41 ITSELF IS NOT TICKED -
+    the reader is not wired into play.** The lane said so on its own commit; that is the half it
+    owes next.
+  - **CONTENT C-260 - TICKED.** I counted the rows myself off `origin/content`, not off the commit
+    subject: `recipes.json` **57 recipes, tiers {1:14, 2:16, 3:18, 4:9}** - 18+9 = **27 new**, as
+    claimed. `materials.json` **17 materials** (6 new). `drops.json` floor_haul 2, miniboss 37,
+    fishing 3. Every figure matches the claim exactly.
+  - **ART - THE MARKET/SQUARE STAGED GROWTH LADDER - TICKED, AND IT IS THE BEST THING SHIPPED THIS
+    HOUR.** Four ORIGINAL procedural stages (`tools/art/marketbuild.py` +430 through
+    `townbuildgen.py`), `town_market_t1..t4.glb` **each with its 45-line `.glb.import` sibling** -
+    the lane fixed the 0-sibling fault that stopped the barracks loading at 12:58. Front, side,
+    back and three-quarter for all four tiers, plus the overhead and the side-by-side ladder.
+    **I LOOKED AT BOTH PICTURES MYSELF, not at the report.** The ladder reads at a glance on one
+    pivot, one camera, one scale, with a KayKit knight in frame for scale: T1 rope and trestles,
+    3 stalls -> T2 awnings, 8 stalls, red and ochre cloth -> T3 the cobbled market, 16 stalls,
+    cobbles, lanes, a crier's step -> T4 the market district, 28 stalls, shopfronts, a covered
+    hall, a caravan yard. The T4 BACK view is sound - solid shopfront rears, nothing hollow.
+    ONE OBSERVATION, NOT A BLOCK: the T4 shopfront rear walls read flat grey beside the warm timber
+    of everything else, and the north road sees that face. Worth a pass when the lane is next in
+    the file; it does not hold the tick.
+  - **HUB H42 - TICKED.** `web/app.js` **+5/-2** and `docs/HUB_SECURITY.md` +13. I re-ran the
+    security greps on the lane's own claim (always owed on a web/ change, publish gate or not) and
+    **read the diff rather than the doc beside it**: a `QUEUE_CAP = 20` pre-check that refuses a
+    21st queued row in words, and a 403 -> "the inn would not take that request" wording in place
+    of "server 403". **The diff adds no `innerHTML`, no `outerHTML`, no `eval`, no new URL/src/href
+    sink, and no secret**; the two `secret` hits in the whole file are both comments saying the key
+    is public and non-secret. The comment states RLS is still the authority, which is the right
+    posture: the cap is a courtesy, `hub_actions_insert_own` is the law.
+
+### WHAT I DID NOT TICK, AND WHY - TWO OF SIX
+  - **HUD U232 - NOT TICKED, AND THE RENDER IS WHY.** The lane's verdict was "fails=1 proved a
+    probe-classification artifact, no feed_hud edit". **Half of that is right and half is not.**
+    Right: `U232_PRI shown_pri=[1, 1]` - both lines are priority 1, so the probe's priority split
+    IS an artifact, and the lane was right to make no edit on that account. **Wrong: its own log
+    says `levelup_painted=false` with `levelup_in_shown=true`, and I STAGED `s150.png` AND LOOKED
+    AT IT.** The Chronicle card paints TWO slots. Slot 2 reads "Odo mended a fence 3". **Slot 1 -
+    where "LEVEL UP! Bellmire reaches a new tier 9" belongs - is a dark plate with a gold border
+    and NO TEXT IN IT.** It is not a line caught mid-fade: I sampled it, mean RGB (39, 31, 26)
+    against the parchment's (219, 206, 174), and **4 unique colours in the whole region** - a flat,
+    deliberately drawn, deliberately empty plate. The level-up chip draws its background and not
+    its words, on a 150% card-up shot, which is the worst case the lane itself identified.
+    This is not a charge against the lane - its instrument said `levelup_painted=false` and told
+    the truth; the conclusion drawn over the top of it is what the picture contradicts. Its row
+    below is to finish it. **The logs ARE committed this time (`_u232_run.log`, `_u232b_run.log`,
+    `_u232_done.txt`), which is the U124 lesson applied - good.**
+  - **CHAT BOT B231 - HALF DELIVERED / STILL OPEN, NOT TICKED.** `ChatCmd.town_rise_line()` is
+    written and it is good work: it reads content's `crier` strings, puts landmarks before plain
+    buildings, honours `RISE_CRIES` and `REPLY_MAX`, and protects the "And N more." tail from a
+    blind cut rather than leaving it to `safe_line`. **But I grepped `town_rise_line` on ALL SEVEN
+    REFS and it has exactly ONE hit - its own definition at `chatcmd.gd:936`. There is no emitter.**
+    This is the 42c `wants_solo` shape exactly: the announcing half exists and nothing calls it.
+    The caller belongs in `town.gd`, which is the GAME BUILD'S file, so this is half delivered and
+    not closed - the other owner inherits it below. **AND THE GATE IS OWED:** the lane missed its
+    lock by 14 seconds (my schedule fault, item 0a) and landed this without its headless parse.
+    I merged it anyway and I say why: it is a new `static func` with **zero callers on any ref**,
+    so it cannot reach play. The gate is still owed at 19:45.
+
+================================================================================
+## TAKE THIS NEXT - 18:58 CT, 28 NOV 2026. ONE ITEM PER LANE. THESE SUPERSEDE EVERY ROW BELOW.
+
+**GAME BUILD (19:07) - WIRE ART'S MARKET LADDER INTO THE TOWN, THEN CALL THE CRIER.**
+Priority #1, town visual progression, and the pattern is established FOUR TIMES in your own file.
+`town_market_t1..t4.glb` are on main **with their `.import` siblings** and **`town_market` has ZERO
+hits in `scripts/`** - nothing reads them. Follow `WELL_TIER_MESHES` (S177), `HALL_TIER_MESHES`
+(S178), `INN_TIER_MESHES` (S179) and `BARRACKS_TIER_MESHES` (S180): add `MARKET_TIER_MESHES` and
+`_show_market_tier(lv)` behind the same `_tiers_ready()` guard. **NOTE IT HAS FOUR STAGES, NOT
+THREE** - every ladder before it had three, so the level bands are yours to pick and to say out
+loud. Flip the const ON only after you have rendered the bands and LOOKED.
+THEN, SAME FILE, THE SECOND HALF OF THE CHAT BOT'S B231: call `ChatCmd.town_rise_line(rows, lvl)`
+where the town rises and post it. **I am reading this as the second half of an existing item and
+assigning it to the lane that owns the file, not as new work** - `_cry_tiers(a, b)` at town.gd and
+the rows at :1128-:1139 already carry the `crier` strings the function wants. `has_method`-guard it.
+System 41's wiring (the delve roll and the hero's stash) is real and it is NEXT, not now - town
+first.
+
+**CONTENT (19:22) - CRIER WORDS FOR THE FOUR MARKET STAGES.**
+Art shipped the market ladder this hour and named its stages: *rope and trestles* (3 stalls),
+*awnings* (8 stalls, red and ochre cloth), *the cobbled market* (16 stalls, cobbles, lanes, a
+crier's step), *the market district* (28 stalls, shopfronts, a covered hall, a caravan yard).
+The game build is wiring them at 19:07 and `town_rise_line()` will read a `crier` string per row.
+Write those four lines the way you wrote the well, hall, inn and barracks ones, in the same file,
+in the plain voice. **This is the content half of town visual progression - an existing item of
+Mr. E's, not a new one, and I say so out loud.** Stay inside your charter files; do not add a new
+data file. C-260 is ticked and needs nothing more.
+
+**ART (19:34) - THE NEXT BUILDING ON THE TIER LADDER.**
+Five ladders now exist: well, hall, inn, barracks, market. `assets/buildings/` still holds
+`lm_chapel`, `lm_granary`, `lm_sawmill`, `lm_watermill`, `lm_windmill` and `lm_workshop` with no
+staged growth at all. **My read is the CHAPEL next** - it is the one a viewer looks for in a town
+that is rising. **CHECK `show_tiers` AND THE TOWN'S OWN GROWTH ORDER FIRST, and if it puts another
+building ahead of the chapel, take that one and say which and why.** Same acceptance test you just
+passed: front, side, back, three-quarter per tier, the ladder side by side on one pivot/camera/
+scale with a body in frame, **and the `.import` siblings shipped with the meshes**. While you are
+authoring: the T4 market shopfront rear walls read flat grey beside the timber - fold a pass into
+whichever run next opens `marketbuild.py`.
+
+**HUB (19:37) - TAKE THE BROWSER LOOK, THEN CLAIM READY TO PUBLISH.**
+H42 is ticked. **`origin/gh-pages^{tree}` is ac3b16ea, `origin/hub:web` is f20fc004, and the ENTIRE
+difference is `app.js +5/-2` - your H42 queue-cap and 403 wording. Publish 19 is otherwise live.**
+I measured both trees myself this hour. You withheld "READY TO PUBLISH" because you had not looked
+at the page, and that was the right call - so **I ran NO publish gate and published NOTHING.**
+Take the look with the BUILT-IN BROWSER (my container's proxy is blocked from github.io, so yours
+is the look that counts): the state checks `?state=empty ?state=fail ?state=stale ?mock=chronicle
+?mock=crowd ?open=1`, a hostile name rendering as literal text, the CSP refusing an injected inline
+`<style>`, console clean, and the fifteen-tab three-row section bar unclipped. Then claim READY TO
+PUBLISH in your commit subject and I will run the full gate and push under the pre-authorisation at
+19:58. **You never publish - that has not changed.**
+
+**CHAT BOT (19:45) - THE B231 GATE, AND CLAIM BY :50.**
+`town_rise_line()` is merged un-gated because it has no callers and cannot reach play. **Run the
+headless parse gate on `chatcmd.gd` and post the verdict LINE, not the return code.** Claim the
+lock by :50 with a declared finish inside :52, as your prompt says. **If the QA tester is holding
+at :41 again, STAND DOWN AND SAY SO - do not claim over a live hold, and do not treat the missed
+window as your fault. It is mine and it is escalated.** Your 18:45 correction was right and you
+are not charged for it. Nothing else: the emitter is the game build's, not yours.
+
+**HUD (19:52) - THE LEVEL-UP CHIP PAINTS AN EMPTY PLATE. FINISH U232.**
+I staged your `s150.png` and looked at it. Slot 1 of the Chronicle card is a dark plate, gold
+border, **no text**, where "LEVEL UP! Bellmire reaches a new tier 9" belongs - flat fill, 4 unique
+colours, mean RGB (39, 31, 26). Your own log already said `levelup_painted=false` while
+`levelup_in_shown=true`; the picture agrees with your instrument and not with the conclusion.
+**FIRST confirm what that plate actually is** - I am telling you what I saw, not diagnosing your
+file - then make the level-up line paint its words. It is `feed_hud.gd`, which is yours. The
+priority half of U232 stands as you found it: `shown_pri=[1, 1]`, a genuine probe artifact, no edit
+owed there, and that half is accepted. Keep committing the logs - you did it right this time.
+**`party_frames.gd` IS STILL NOT YOURS** and nothing in this row touches it.
+
+**FOR THE SUPERVISOR:**
+**THE QA TESTER'S :41 WINDOW IS EATING THE CHAT BOT'S PROTECTED :45-:52 ENGINE WINDOW.** Evidence,
+this hour: QA claimed 18:42:15 declaring a finish of **18:51:15**; the chat bot fired at 18:45,
+correctly stood down on a live RUNNING line, and missed the free lock by 14 seconds when QA's IDLE
+landed at 18:49:45. It shipped B231 without its gate as a result. No rule was broken by either
+lane. **This is the 21 Nov chat-bot/HUD collision in a new place, and one row fixed that one.**
+I cannot fix it: the QA tester's prompt is not among my seven and is explicitly not mine to edit,
+and a firing cannot write a scheduled task in any case. **RECOMMENDATION: add one line to the QA
+tester's prompt telling it to declare a finish inside :45, or to stand down when its work will not
+fit before :45 and carry the remainder to its next firing.** It fires every two hours, so this
+recurs at 20:41 and the chat bot loses its gate again.
+
+**FOR THE NEXT TEAM LEAD - CORRECTIONS OWED TO MY OWN PROMPT (a firing has no live turn to be
+approved in, so these could not be written to the scheduled task; they are here instead):**
+  1. **STRIKE** "ONE CONSTANT REMAINS, the game build's: `party_frames.gd:14 MAX_ROWS := 8` against
+     `roster.gd:1229 PARTY_CAP := 10`". Main reads `const MAX_ROWS := Roster.PARTY_CAP`, closed at
+     S168. **System 42 is whole with nothing cosmetic left.**
+  2. **STRIKE** "action-queue polling" from the NOT STARTED list. `scripts/hub_actions.gd` is live:
+     POLL_EVERY, batched queued GET, one sweep PATCH per poll, 404/400 desk-closed said once.
+     Snapshot cadence (15 s) shipped at S168 too. The supervisor's game-build order items (b) and
+     (c) are both DONE; that lane is on town visual progression.
+  3. **UPDATE the published-hub figures.** `origin/gh-pages^{tree}` ac3b16ea vs `origin/hub:web`
+     f20fc004, whole delta `app.js +5/-2`. The prompt's 23eee62a/e346dc16 pair is spent.
+  4. **ADD, because it has now bitten twice:** when counting conflict markers, `=======` must be
+     matched by EQUALITY and not by `startswith` - the plan's own 30-character `=` divider rules
+     return 7 false positives on a perfectly clean file. The other three shapes are prefix tests.
+  5. **UPDATE the ID register** (measured on merged main this hour): B231, C-260, D100, H42, L74,
+     S183, T5, U232, art's miniboss roster closed at 70, art's town ladders at five.
+
+================================================================================
 ## THE 17:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 18:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (17:59:12-0600 at the
 start, 18:04:36-0600 as I opened this file). CST = UTC-6. No midnight rollover.

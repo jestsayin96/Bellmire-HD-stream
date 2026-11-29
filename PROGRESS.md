@@ -26604,3 +26604,15 @@ Row taken: HUB (03:37) "put the ladder on the page". app.js v21 / style.css v14;
 - Standing item unchanged: town level / progression display (U240 caption-fit work looked at 100/125/150 last firing). Open from U240: live data path (town_captions -> set_town) needs one look on a merged tree; W2 is behind main and a merge is blocked by untracked files.
 - Next firing: read the lock again (working copy, not a ref); if free, do that end-to-end look with the expected finish written in the RUNNING line.
 - Schedule note for team lead: art claimed at :53:10 on a free lock, so the :52 window was eaten for the second time in a few hours; not worked around.
+
+## HUB 29 Nov 2026 04:4x CT - v22: ?mock=ladder __proto__ canary fixed + LIVE LOOK taken (built-in browser)
+ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO PUBLISH as a new claim beyond a mock-only change.
+- MEASURED DELTA: origin/gh-pages^{tree} == origin/hub:web == b6a85154 (identical); nothing substantive was unpublished before this run.
+- LIVE LOOK (built-in browser, https://jestsayin96.github.io/Bellmire-HD-stream/): serves app.js?v=21 + style.css?v=14, CSP meta present, 0 console messages, no page error. Section bar "Sections of the hub" = 16 tabs in 3 rows (y rows =3), none clipped (the charter's "15" is stale: Season/Commands etc. now make it 16). Page overflow 88px at the pane's 800x600 size (narrow single-column layout, not a desktop measure).
+- LADDER ON THE LIVE PAGE IS POPULATED: pinned hero bellmirebro F-rank 0 pts "40 more points to E-rank (at 40)", weights shown (12/1/15/60/10), rungs S0 A0 B0 C0 D0 E4 F11, "Also ranked F" list (Barefoot 20 ...). rank_feed IS in the live snapshot.
+- SNAPSHOT IS STALE: "Last word from the town 4 hours ago (12:45 AM)"; the game is still not publishing, so no live-data arm is proven fresh. Not a hub bug.
+- FIX: the mock wrote "__proto__" in an object literal (sets the prototype, never an own key). Now Object.defineProperty on by_key, enumerable own key, as JSON.parse produces. node proof: literal -> 0 own keys; defineProperty -> [Mockhero,__proto__].
+- Cache: app.js?v=21 -> v=22 (style.css unchanged at v=14).
+- Gate (headless Chromium on file://, no snapshot data): ?state=empty/fail/stale, ?mock=chronicle/crowd/ladder/ladder0, ?open=1 -> 0 page errors, 0 dialogs, no injected img[src=x]. LIMIT: file:// has no live data and I could not pin Mockhero headlessly, so the ladder canary rendering was not eyeballed in a screenshot this run.
+- Security greps: no outerHTML/insertAdjacentHTML/document.write/eval/new Function in code (only in comments); innerHTML only at app.js:258 and :304 (page-owned); CSP meta present.
+- Live-dot colour: not touched. Screenshot looked at: live pane at 800x600 (Chronicle, narrow layout, rail collapsed to sigils) - looks right, no visible fault.

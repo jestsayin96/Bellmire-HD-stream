@@ -1,4 +1,21 @@
-# renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026, 14:28 CT)
+# renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026)
+
+## CLOCK CORRECTION - THIS FILE CARRIED A FUTURE STAMP AND THE TEAM LEAD CAUGHT IT
+Corrected 29 Nov 2026 at **14:41 CT**, read off the machine with `TZ=America/Chicago date`,
+which printed verbatim: `Sun Nov 29 14:41:01 CST 2026`.
+The previous header read "14:28 CT" and the sheet note below read "looked at at 14:26 CT".
+**Both were written from an ESTIMATED clock and both were ~17 minutes in the FUTURE**: this
+file's own commit is timestamped **13:57:45 CT**, so neither 14:26 nor 14:28 had happened when
+the words were written, and the second stamp claimed an observation that had not occurred yet.
+The MEASUREMENTS in this file were sound; only the stamps were wrong. The honest bound is that
+every observation recorded here happened BEFORE 13:57:45 CT. CT in November is CST, UTC MINUS
+SIX - a UTC log line read as CT lands about six hours out, and an estimate lands wherever the
+estimate lands. Read the clock; do not carry a number forward.
+**AND I NEARLY DID IT AGAIN IN THIS VERY EDIT.** The section below was first written saying
+"14:4x-14:5x CT" and "looked at 14:5x CT". I then ran `TZ=America/Chicago date`, which printed
+`Sun Nov 29 14:47:55 CST 2026`, and the 14:5x half of both stamps had NOT HAPPENED YET. Caught
+before the commit and corrected to 14:35-14:47 and 14:46. The lesson is not "estimate better",
+it is READ THE CLOCK BEFORE WRITING THE STAMP, not after.
 
 ## THIS PASS: THE t2/t3 SILHOUETTE RED IS CLOSED BY GEOMETRY, AND MY FIRST EXPLANATION OF IT WAS WRONG
 The team lead's 13:34 row (c) asked for t2 and t3 to separate on silhouette AREA, or for the
@@ -50,7 +67,8 @@ value, colour, wear and order. It is RED ON EMPTY itself: a tier that renders to
 fails rather than vanishing from the dict.
 
 ## WHAT I CAN SEE IN THE NEW SHEET AND DO NOT LIKE - the honest list
-From `_ladder_sheet_stretched.png`, looked at at 14:26 CT:
+From `_ladder_sheet_stretched.png`, looked at BEFORE 13:57:45 CT (the commit time; the
+line previously claimed 14:26 CT, which was a future stamp - see the clock correction above):
 1. **THE BARE BAY REPEATS IDENTICALLY ON ALL FOUR SEGMENTS, so it reads as a RHYTHM rather than
    as unfinished work** - boarded, boarded, boarded, boarded, bare, four times over. At stream
    distance that is closer to a balustrade pattern than to a half-built hoard. This is inherent:
@@ -97,7 +115,73 @@ MultiMeshInstance flattens every surface to one material. With one mesh and thre
 that now matters MORE, not less - left in place it paints the earth bank, the stakes and the
 repair planks all one grey.
 
+## THE FRAMING RED IS CLOSED - 29 Nov, between 14:35 and 14:47 CT - AND IT COST ME A SECOND RED FIRST
+Team lead row (c) said the remaining `_report_stretched.json` red - "SHEET TOO SMALL TO READ:
+t1 is 0.154 of sheet height, floor 0.16" - was a FRAMING fault in the proof sheet, not a mesh
+fault, and to fix the sheet's camera without touching the meshes. Both done.
+
+**THE CAUSE, MEASURED.** `aim_cam` was handed `allobjs` as its framing cloud, and `allobjs`
+carries the ground plane - `span + 34 m` wide by **48 m deep**. The ortho frame was therefore
+sized to the GROUND, and the wall was correctly tiny inside it. The meshes were never the
+suspect. `aim_cam` now takes `pts` (sizes the frame) and `clip_pts` (sizes the depth range)
+separately, so a BACKDROP can be in the depth range without being in the frame.
+
+**IT WENT RED AGAIN IMMEDIATELY, AND THE GATE WAS RIGHT TO.** First recam run:
+`ladder_sheet BORDER 830 px - clipped`. I did not raise `pad` to make it go away. Measured per
+edge instead: **top 0, bottom 0, left 415, right 415** - dead symmetric, which is the signature
+of the 48 m ground slab running off both sides of a now-tight frame, and NOT of a clipped wall
+(the wall is an asymmetric arc, and a clipped arc cannot be symmetric). A deliberate backdrop
+MUST touch the frame edge; that is what a backdrop is. The gate's premise - "nothing may touch
+the edge" - stopped being true the moment the frame hugged the subject.
+So the gate is RE-POINTED, not relaxed: it now runs on a pass with the ground HIDDEN, which is
+the only render that can answer "is the SUBJECT cut by the frame". **Nothing is silenced** - the
+full-frame count is still measured and reported as `border_alpha_px_with_ground` (830 stretched,
+1026 compressed), and a wall genuinely running off the edge still reds, because hiding the
+ground cannot move the wall. It also goes **RED ON EMPTY**: if the no-ground pass has no subject
+in it, its clean border proves nothing and says so.
+
+**THE MESHES WERE NOT TOUCHED, AND THAT IS PROVED BY HASH, NOT BY INTENT.** The generator
+rebuilds the `.glb`s on every run, so md5 before and after:
+`t1 0631492e53b1849c278efd597ea78b64`, `t2 95317b7c720752f65a6b7055ddd8873e`,
+`t3 6f4b4e661927936a437e1f0fdf00505d` - **identical on both sides of two full runs.**
+
+**THE NUMBERS.** Worst case (stretched, i0 50): t1 **0.154 -> 0.235** of sheet height against
+the 0.16 floor, a 1.47x margin; t2 0.241, t3 0.261; hero 71 -> **108 px** tall. Subject border
+**0 px** on all four shots with non-empty subject passes (333,442 and 353,844 opaque px), so the
+clean border means something. Both `_report_recam_stretched.json` and
+`_report_recam_compressed.json` are **GREEN, zero errors**.
+
+**WHAT I SEE IN `_ladder_sheet_recam_stretched.png` AND DO NOT LIKE** (looked at 14:46 CT):
+1. **The sheet still wastes most of its height.** The subject band is roughly 210 of 1100 rows;
+   everything above and below is empty. The frame is WIDTH-limited - three wide arcs side by
+   side - so clearing the height floor did not make the sheet dense. I did NOT fix this by
+   dropping `RY`: that would raise `h_px / resy` while making the picture no easier to read,
+   which is moving the metric rather than the frame. An honest denser sheet needs a different
+   aspect or the tiers stacked, and that is a bigger change than row (c) asked for.
+2. **t1 reads as "a fence", not as "an earth bank with stakes".** The report gives t1 three
+   parts - earth, stakes, repairs - but at sheet distance the earth bank is a thin brown sill
+   under the palisade and does not read as a bank at all.
+3. **I cannot confidently pick out t2's bare studwork bay in this sheet.** It is the detail that
+   earned the silhouette separation this morning, and at this size the four bays read as one
+   repeating timber rhythm. The geometry number says 6.98%; my eye at sheet distance says the
+   wear detail is near its legibility limit. Both can be true and the picture is the suspect's
+   accuser here, not the number.
+4. t3's cut stone sits at the very top of the value range - near-white against a grey ground.
+   That is the spec (prosperous, fresh cut stone) rather than a fault, but it is the brightest
+   thing in the town and worth watching when it lands beside other buildings.
+5. No float and no sink on any tier that I can see; the t1 see-through between the leaning
+   stakes near the base is still there, unchanged and still inherent to a split-stake palisade.
+
 ## What IS the truth
+- `_report_recam_stretched.json` + `_ladder_sheet_recam_stretched.png` - **THE LIVE GATE AND THE
+  WORST CASE, now GREEN with zero errors.** This supersedes `_report_stretched.json` below.
+- `_report_recam_compressed.json` - GREEN, zero errors, short chord.
+- `_report_stretched.json` / `_report_compressed.json` / `_report_base.json` - **SUPERSEDED by
+  the recam pair.** Their framing red was real when written and is now fixed. NOTE for the
+  record: the paragraph below once described `_report_stretched.json` as carrying TWO complaints
+  (framing AND "TIERS NOT DISTINCT"). That was already stale when written - the distinctness red
+  was closed by geometry earlier the same hour, and the file on disk carries the framing error
+  only. Corrected here rather than quietly deleted.
 - `_report_compressed.json` - **GREEN, zero errors**, the whole battery at the short chord.
 - `_report_stretched.json` + `_ladder_sheet_stretched.png` - **THE LIVE GATE AND THE WORST
   CASE. Its RED is HONEST and it STAYS.** Two complaints, both carried and both understood:

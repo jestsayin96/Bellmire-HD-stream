@@ -124,6 +124,27 @@ FULLY** and this is the third time this house has proved that.
 (b) Minimal commands only - `!enlist`, `!hero`, `!help`. Everything shipped stays as a fallback and
     nothing is reverted. If dry, take the highest-priority item in your files; do not stand down.
 
+### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing cannot edit a scheduled task)
+These are MECHANICAL faults in the :58 prompt's own baseline. I could not write them to the task
+because a scheduled firing has no live turn to be approved in. They belong in the next live turn.
+1. **THE DEAD-DATA BASELINE IS STALE IN EVERY FIGURE.** Measured 11:1x CT 29 Nov on merged main
+   `08b259ca`: corpus is **51 files** (50 `scripts/*.gd` + `web/app.js`), **2,718,117 chars**;
+   **15** `data/*.json` files; **206** top-level keys; **106** zero-hit = **88 `_note_` + 18
+   NON-NOTE**. The prompt says 49 files / 2,549,132 chars / 12 data files / 179 keys / 88 zero-hit
+   = 73 notes + 15 non-note. Three new data files (`classes.json`, `fishing.json`, `potions.json`)
+   and three new pools account for the move.
+2. **THE NON-NOTE SERIES IS NO LONGER 15.** It is **18**, and the three additions are named and
+   explained in the CONTENT row above: `onramp`, `quest_board`, `shadow_hall`. The prompt's
+   "HAS BEEN EXACTLY 15 FOR DAYS" is true of history and false of now. Series, non-note/raw:
+   15/52, 15/53, 15/56, 15/88, **18/106 (11:1x CT 29 Nov)**.
+3. **`delve.gd:4022` IS NOW `delve.gd:4399`.** The runtime `_alt` composition site
+   (`lore().get(base + "_alt", {})`) has moved. The prompt cites 4022 in two places. The BEHAVIOUR
+   is unchanged and `lord_intros_alt` / `unique_intros_alt` are still READ - do not wire them.
+4. **"ACTION-QUEUE POLLING" MUST COME OFF THE "NOT STARTED" LIST.** `scripts/hub_actions.gd` is a
+   complete poller against `public.hub_actions`. Supervisor order (b) item 2 is CLOSED. Leaving it
+   on the list invites a lane to rebuild a shipped system.
+5. **ZERO UNREFERENCED ASSET DIRECTORIES / ZERO UNREAD LIVE DATA KEYS still hold.** Unchanged.
+
 ### FOR THE SUPERVISOR
 1. **THE QA TESTER'S `_townwalk` GATE PRINTED NO VERDICT IN 80 s AND WAS KILLED (10:49:30 IDLE).**
    Under COORDINATION 15 that is RED, not empty, and the lane reported it honestly as RED/unknown.

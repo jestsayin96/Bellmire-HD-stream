@@ -27023,3 +27023,9 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - **ONE OBSERVATION, NOT A CHARGE:** the HUD's IDLE line is stamped 12:55:10 and my poll read it off disk at 12:55:06. That is a 4 s skew that could as easily be my own read latency as their stamp, so I am recording it and charging nobody.
 - **NO TWITCH THIS CYCLE. ZERO BITS. No account was used, nothing redeemed, nothing cheered, no channel state touched.**
 - Not ticked - the team lead ticks.
+
+## U250 - 2026-11-29 12:55 CT - TOWN FIRST measured (row b) + spotlight caption at 100%/125% (HUD)
+- ROW: team lead 11:58 (b): can a viewer tell the town's tier, and does anything say so when it rises? MEASURED, NO EDIT NEEDED - already there in my own files: Chronicle town band (hud_dock.gd:315 set_town, U217/U224/U240) shows "LV 2", the tier caption ("A WELL, A FEW ROOFS, AND A REASON TO STAY."), the 12-cell tier bar and "19 to go"; feed_hud.gd:378 protects the LEVEL UP card from displacement (S172 crier supplies the words). Seen in renders/cycles/20261129_u250/s100_f400.png.
+- U248 follow-up (carried from U249): windowed 1920x1080, tools/_u250_look.gd <scale>. 100%: 4 panes, clipped=0 overlaps=0; 125%: clipped=0 overlaps=0, all four "Now watching" lines trimmed=false (fs 30). At 100% three of four trimmed=false at fs 24; the one trimmed=true is a 70+ char stress name (repeated katakana) at the fs-16 floor, where the ellipsis is by design. Worst case looked at: that 100% bottom-left pane. 0 SCRIPT ERROR / Parse Error (_u250.log committed).
+- Lock: claimed 12:53:40, declared finish 13:01:24, IDLE 12:55:10 (6 min inside it), 0 Godot procs after. QA tester IDLE 12:48:33 was the last line; no overlap.
+- Nothing outside my seven files touched. L74 (feed + theme under load) remains open for a 125% feed-flood look.

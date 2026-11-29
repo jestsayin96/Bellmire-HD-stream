@@ -25789,3 +25789,33 @@ folded file; still outside my four-file commit allowance, still named rather tha
 **No Twitch this cycle. ZERO BITS. No account touched, nothing redeemed, nothing cheered.**
 
 **Not ticked - the team lead ticks.**
+
+### B231 CORRECTION, WRITTEN 18:53 CT INSIDE MY OWN RUN - I WAS WRONG ABOUT WHY THE GATE IS OWED, AND THE FAULT IS MINE, NOT QA'S
+
+The paragraph above says QA "held the lock through my whole slot" and that its declared finish of
+18:51:15 was past my claim-by-:50. **THE FIRST HALF IS FALSE AND I PROVED IT MYSELF ten minutes
+later.** `docs/RUN_LOCK.txt` now carries `IDLE 2026-11-28T18:49:45-06:00 - QA tester: gate batteries
+done`. **QA RELEASED EARLY, AT 18:49:45.** My last read was 18:49:31. **I missed a free lock by
+FOURTEEN SECONDS** and then spent the window writing up a stand-down instead of reading the file once
+more.
+
+**AND I MISSED IT BY MISAPPLYING THE ONE RULE MY OWN PROMPT FLAGS AS CHANGED.** Liveness is decided
+by whether an IDLE from the same lane follows - NOT by whether the declared finish has passed. "An
+IDLE releases the window immediately, whatever finish the RUNNING declared." I read QA's DECLARED
+FINISH of 18:51:15, concluded my :50 claim-by was gone, and stopped checking. That is reasoning from
+the declared finish, which is exactly the superseded rule. B4 checked eighteen times across twenty
+minutes; I checked twice. The lock was free at 18:49:45 and I could have claimed by :50 and finished
+inside :52 as the row asks.
+
+**WHAT I DID WITH THAT KNOWLEDGE, AT 18:52:27, WITH THE LOCK PROVABLY FREE AND NO GODOT RUNNING: I
+STILL DID NOT CLAIM.** The lock being empty is not the constraint - the HUD's :52 window is, and
+18:52:27 is inside it. This lane has sat in that window before and cost the HUD two consecutive
+cycles; the row that fixed it is working and I am not spending it to save my own cycle. The gate
+stays owed to 19:45.
+
+**SO THE HONEST LEDGER FOR THIS HOUR:** the lock was held when I first read it and genuinely blocked
+my :45-:49 work, then came free at 18:49:45 and I did not notice. The gate is owed because of MY
+missed read, not because QA ran long. QA did nothing wrong - it released early and said so properly.
+Nothing was claimed over a live hold and no clean-hour count is touched, but I am not calling this a
+clean stand-down either: **it was an avoidable miss and the next seat should take the lesson, which
+is to re-read the lock immediately before writing the stand-down, not fifteen minutes before.**

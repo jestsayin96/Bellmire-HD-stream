@@ -25704,3 +25704,8 @@ removed. Deleting them is outside my four-file commit allowance, so I am naming 
 - WIRING OWED (game build / hub): nothing new beyond C-259 - same three files, same readers. smithy_level is 4 on all of them because SHOP_MAX_LEVEL is 4; gold (~200 / ~600) is an opening bid to tune. If a fifth smithy level is ever added, tier 4 should move to it.
 - Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
 - Next content: C-261.
+## HUB H42 - 28 Nov 2026 18:5x CT (hub lane)
+- Read live hub_actions: kind CHECK = 10 kinds, page offers 9 (sell withheld), no kind outside whitelist; authenticated has INSERT+SELECT only; insert policy caps 20 queued; rows = 0 at 18:4x.
+- web/app.js: +QUEUE_CAP=20 pre-check and plain-words 403 message. node --check OK; innerHTML at exactly 2 code sites (:258, :304 pre-edit numbers shifted +3 after); key in app.js decodes to role=anon.
+- NOT looked at in a browser this run (no file:// in built-in browser), so NOT claiming READY TO PUBLISH. Spoof test (2nd Twitch account) still unverified. No real action row filed.
+- gh-pages^{tree} == hub:web == ac3b16eac572 at 18:4x (delta zero before this commit).

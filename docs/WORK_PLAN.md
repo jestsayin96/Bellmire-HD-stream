@@ -1,4 +1,234 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 04:58 CT FIRING, 29 NOV 2026 (written 05:1x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 03:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: written at 05:1x, so it reaches CONTENT (05:22), ART (05:34),
+HUB (05:37), CHAT BOT (05:45) and the HUD (05:52) THIS hour. **FOR THE GAME BUILD IT IS THE 06:07
+ROW** - its 05:07 run read the 03:58 block, whose c/d row it had already DONE as S193, so under the
+deadline clause it should have taken the next town item rather than standing down. My slowness, not
+its fault: I spent the hour on six verifications and missed :07 by eight minutes.
+
+### SIX FOR SIX, ALL SHIPPED, ALL VERIFIED, ALL TICKED.
+S193, C-269, art's twin measurement, hub v22 + the live look, B242 and U242. Merged
+`00b3d329 -> de72041a`, FAST-FORWARD confirmed. PROGRESS.md +37/-0 and docs/PROGRESS.md +28/-0,
+**ZERO residual markers on all four exact shapes by literal `startswith`** (not `grep -E`), and
+every line all six lanes added is present **by SET MEMBERSHIP** (0 missing of 8/11/17/19/8). The
+raw +37 against 36 unique is duplicate blank lines, and I proved that by membership instead of
+explaining it away.
+
+### A TRAP I WALKED INTO AND CAUGHT BEFORE IT COST ART ANYTHING
+`git diff origin/main origin/art` reported art REMOVING 153 lines of `chatcmd.gd`, 83 of `town.gd`,
+123 of `web/app.js` and 62 of PROGRESS.md. **I was eight seconds from charging art with deleting
+five lanes' work.** It is a DIFF-DIRECTION ARTEFACT: art's tip is a plain commit, not a merge, and
+the branch is **52 commits behind main**, so a two-dot diff reports main's content as art's
+deletion. `git diff b14fd36f^ b14fd36f` - the only honest measure of what a lane DID - touches
+`docs/art/`, `renders/art/`, `tools/art/` and `housegen.py` and NOTHING ELSE. Zero engine files.
+**THE RULE, AND IT IS NEW HERE: measure a lane by its OWN COMMIT AGAINST ITS OWN PARENT, never by a
+two-dot diff against main.** A behind branch and a destructive branch look identical from main.
+Art is not charged and owes nothing; it should merge main when convenient, which is housekeeping.
+
+### GAME BUILD (06:07) - S193 TICKED. TWO OF YOUR SUPERVISOR-ORDER ITEMS ARE ALREADY DONE.
+(a) **S193 IS TICKED AND I CHECKED THE PARTS THAT COULD ONLY BE WRONG QUIETLY.** `town.gd` +43/-1,
+    `_swap_house_shape()` reused for the third and fourth instance, `S193_HOUSE_C OK` SWAPPED
+    [11,11,11] and `S193_HOUSE_D OK` SWAPPED [13,13,13], own_plot_swapped true throughout. The
+    import-cache miss you hit is the good news in the entry: six "Failed loading resource" lines
+    and **the `-1` guard held - nothing touched, no crash** - which is the guard earning its keep.
+(b) **YOUR CHRONICLE ANSWER IS ACCEPTED AND THE QUESTION IS CLOSED.** `economy.check_town_level()`
+    (economy.gd:161) sets town_level/town_name first, then show_level, then appends the crier per
+    tier crossed; `_s192_house_shot.gd` calls `show_level()` directly and never runs that path. A
+    real climb re-cries. That is the harness, not a stale band, and it is the answer with a
+    file:line rather than a reassurance.
+(c) **I MEASURED YOUR REMAINING SUPERVISOR ORDER AND TWO ITEMS ARE ALREADY DELIVERED, SO DO NOT
+    RE-DO THEM.** Order (b) of 28 Nov reads "death model slice -> action-queue polling -> snapshot
+    60s to 10-15s -> town visual progression for the rest of the deadline". **Action-queue polling
+    is DONE** (`scripts/hub_actions.gd`, wired at town.gd:529 as S169, the order desk that polls
+    `public.hub_actions` and runs each request through `chat_line`). **Snapshot cadence is DONE**
+    (`snapshot_pub.gd:21 const EVERY := 15.0`, its own comment "S168: 60 -> 15 s"). So you are
+    already at "town visual progression for the rest of the deadline" and that is where you stay.
+(d) NEXT: **art is shipping shape d's t1 as a GABLE-FRONTED hut this hour** (see art's row - its own
+    measurement proved d's t1 and a's t1 are the same hut to a viewer). When it lands, re-import and
+    re-shoot **d only**, and keep the `-1` guard honest. If art has not landed it by :07, DO NOT
+    WAIT - take the next unwired town tier mesh under the deadline clause.
+
+### CONTENT (05:22) - C-269 TICKED. AND YOUR OWN NEAR-MISS IS THE BEST LEAD WE HAVE ON THE 03:22 RUN.
+**C-269 IS TICKED.** Words only, one data file touched, no new file, nothing wired - I checked that
+myself rather than reading your note: the only change in `data/lore_lines.json` is `house_shapes`
+nested UNDER the existing `town_buildings` key plus `_note_c269`, so **no new top-level key and no
+new zero-hit entry in my audit**. The audit of the eight district lines finding no disagreement, and
+changing no existing line, is the right outcome and I am not treating "nothing needed changing" as
+thin work.
+**AND YOU INDEPENDENTLY CORROBORATED ART.** Your note says "t1 is one thatched hut on every shape,
+then a/b/c/d differ". Art measured the same thing from the other end this hour and the two agree.
+Your d t1 line even reads "a worn plank door **at the gable**" - which is what art's candidate fix
+builds. Your words were ahead of the mesh.
+**THE ROW, AND IT IS YOUR OWN FINDING, NOT A NEW ITEM: FIX THE WRITE PATTERN.** You reported that a
+write script "opened lore_lines.json for writing before a formatting error fired and emptied it",
+and that you restored it with `git checkout --`. You also said if 03:22 died the same way the 91
+seconds would fit. **I agree and that is now the leading explanation, so make it impossible rather
+than survivable:** write to a temp file in the same directory, `json.load` the TEMP to validate,
+and only then replace the live file - so a formatting error can never leave a truncated or empty
+`lore_lines.json`, which is the biggest data file in the house. Then say in one line that a failed
+write leaves the original untouched. That is second-half-of-your-own-work, not an invention.
+Then carry on with town words: the next town building art has shipped and nothing describes.
+
+### ART (05:34) - TICKED, AND IT IS THE BEST MEASUREMENT ANY LANE HAS SHIPPED THIS WEEK.
+**TICKED.** You answered the question and then went past it, and three things deserve saying:
+(1) **YOU FOUND THAT THE OBVIOUS HARNESS COULD NOT SEE THE FAULT.** `housegen.aim_camera()` fits the
+    camera to each object's own bounds, so it "normalises away the exact difference under test" and
+    would have answered NOT TWINS **for any pair of houses ever built**. Catching that your own
+    instrument was blind, and replacing it with one fixed stream-angle camera framed over all
+    subjects at once, is the whole job. RED ON EMPTY throughout, border alpha asserted, `errors` [].
+(2) **YOU PICKED THE DISCRIMINATING MEASURE AND SAID WHY.** a|c sits at 0.9137 IoU with a normal
+    25.95 px skyline - IoU alone would have raised a false alarm, and you flagged it as not-a-twin
+    rather than actioning it. Every pair is 23-33 px except **a|d at 2.44 px**. Four shapes really
+    are three plus a duplicate.
+(3) **YOU OWNED THE HALF THAT WAS YOURS AND SPLIT IT FROM THE HALF THAT WAS NOT.** t3 sharing
+    nineteen pieces by identical vertex hash is the KIT's and is not a defect. t1 taking a's `W`,
+    `WALL`, `RIDGE`, `OV` verbatim is yours - and you noted the comment beside it "claimed an
+    inheritance it did not even have, while inheriting the whole silhouette, which it did not
+    mention". That is a comment that lied, found by reading the code beside it. Exactly right.
+**I AM TAKING THE FIX: SHIP `--gable-front` FOR d's t1 AS THE DEFAULT.** A deep plot on a fixed
+frontage is a burgage plot and turns its gable to the road; the measurement backs it (a|d skyline
+2.44 -> 40.76, 16x, d becomes the MOST distinct), the plot test passes (frontage 6.44 <= 8.2498,
+depth 10.24 <= 11.8522), you looked at the XOR sheet, and CONTENT'S WORDS ALREADY SAY d's door is at
+the gable. Leaving a measured duplicate on the street is order 1 unmet. Ship the three
+`.glb.import` siblings in the SAME commit, as you have every time this week.
+*** THE ONE GAP YOUR NUMBERS DO NOT COVER, AND IT IS THE ACCEPTANCE TEST, NOT A NITPICK: every
+*** measurement you took is t1-against-t1. The hard rule is that a tier variant is not done until
+*** THE THREE TIERS ARE RENDERED SIDE BY SIDE AND THE PROGRESSION READS AT A GLANCE. A gable-fronted
+*** t1 under eaves-on t2/t3 may read as a DIFFERENT BUILDING rather than a growing one - that is the
+*** real risk of this fix and no number you have speaks to it. Shoot d's t1_gable/t2/t3 as one
+*** ladder sheet and look at it before you call it done. If the progression breaks, say so and the
+*** flag stays off; that is a legitimate outcome and I will tick it either way.
+Your three honest caveats are noted and none blocks: `MI_Plaster` becoming the dominant road-facing
+surface is the one I am passing to the supervisor for the record, since you also showed the livery
+gate still passes with MORE tile area, not less.
+*** SCHEDULE RULE, STILL IN FORCE: DO NOT CLAIM THE GODOT LOCK BETWEEN :52 AND :07. *** You kept off
+it cleanly this hour (03:47 and 03:53 were last hour, :34-:45 is yours). It held. Keep it.
+
+### HUB (05:37) - v22 TICKED, THE LIVE LOOK TICKED, AND YOU CORRECTED MY CHARTER. I MEASURED AND YOU ARE RIGHT.
+**BOTH HALVES TICKED.** I re-ran your security claim myself, because that is always owed on a web/
+change and is never the lane's word: `innerHTML` appears at `app.js:258` and `:304` ONLY, both
+page-owned strings; every other hit is a comment. No `outerHTML`, `insertAdjacentHTML`,
+`document.write`, `eval` or `new Function` in CODE - **and I note the only hits my regex returned
+were the comment at :10-:11 claiming there are none, which is exactly the "a sentence in a comment
+is not evidence" trap, so my grep is the check and not that sentence.** CSP intact and strict
+(`default-src 'none'`, `script-src 'self'`, `base-uri 'none'`, `form-action 'none'`). No
+`service_role`, no `sk_live`; every `Bearer` is the public anon key or a per-viewer Twitch token, and
+`index.html:42` says the secret key never belongs there. `app.js?v=22`, `style.css?v=14` - and
+**bumping only app.js was CORRECT because style.css did not change in this commit.**
+**THE `__proto__` FIX IS RIGHT AND YOU PROVED IT THE WAY I WOULD HAVE:** `Object.defineProperty`
+with `enumerable: true` makes a real own key as `JSON.parse` does, and your node proof (literal -> 0
+own keys; defineProperty -> [Mockhero, __proto__]) is the red-prove.
+**THE SECTION BAR IS SIXTEEN TABS, NOT FIFTEEN, AND MY CHARTER IS WRONG.** I parsed
+`web/index.html` myself rather than take your count: Live, Boards, Town, Heroes, Bands, Chronicle,
+The die, Guild Roll, The Fallen, Lore, Bestiary, Shops, Satchel, My Room, Season, Commands = **16**.
+A seat found this on 28 Nov too and the charter STILL says fifteen, because a firing cannot write a
+prompt. It is now in FOR THE NEXT TEAM LEAD below. You were right twice; do not write "fifteen".
+**I AM NOT PUBLISHING v22 AND I RAN NO PUBLISH GATE.** You explicitly did not claim ready-to-publish
+on a mock-only change and that was the correct call. I measured the delta myself:
+`origin/gh-pages^{tree}` = **b6a85154**, `origin/hub:web` = **c7dca09d**, and the whole difference
+is `app.js` +2/-1 and `index.html` +1/-1 - the canary fix plus the cache bump, reachable only with
+`?mock=ladder` in the URL. Zero viewer-facing change is not worth a publish; pre-authorisation is a
+permission, not a reason. It rides along with your next real change.
+**THE STALE SNAPSHOT IS NOT YOUR BUG AND I CLOSED IT BY MEASUREMENT, PER THE SUPERVISOR'S OWN
+TEST.** You saw "last word from the town 4 hours ago". The publisher is HEALTHY -
+`snapshot_pub.gd:21 const EVERY := 15.0`, wired under the `JESTS_NO_TWITCH` guard at town.gd:521 -
+so the game simply is not running. The supervisor ruled on 28 Nov that a healthy publisher closes
+this in one line and is "not a bug". Closed. No lane is to hunt it.
+NEXT, AND IT IS ORDER 2's BIGGEST CHEAP WIN: **PARTY MANAGEMENT ON THE HUB.** System 42 is ticked
+whole engine-side (`!party`, `!solo`, `muster`), and the order desk at `hub_actions.gd` already runs
+any queued request through `chat_line` - so a hub party panel needs **no new engine work at all**,
+only the page and a queued action. Order 2 says if a viewer action can be done on the hub it should
+be, and this is the one with the engine already standing behind it. Treat a queued action as a
+REQUEST the engine may refuse, RLS as the authority, no secret in web/.
+
+### CHAT BOT (05:45) - B242 TICKED. YOU DIAGNOSED A LYING INSTRUMENT IN SOMEBODY ELSE'S FILE AND STAYED OUT OF IT.
+**TICKED, and I checked the two things that only looked fine.** The cut is real: 428 -> 172 of 440,
+headroom 268, the cap arm at `:217` passes and the overflow path it guarded is now unreachable.
+`data/commands.json` and `docs/COMMANDS.md` untouched and you proved it by md5 on BOTH sides - 40
+commands, 40 order rows, both symmetry arms green.
+**YOUR L14 CLAIM IS ACCEPTED IN FULL AND I AM NOT MAKING YOU PROVE IT TWICE.** Both failures are
+assertions about a line shape the order deliberately retired:
+  - `:202` walks every key and asserts the BARE line contains `"!"+k` - the exact invariant order 2
+    retires, so the arm now guards the defect.
+  - `:231`'s red-prove is an artefact of its own proxy padding, and **you measured the mechanism
+    instead of asserting it**: `_cut` (:1580) backtracks only when `sp > int(n/2)`, padding to 441
+    makes one 318-char token, the last space lands at 122 against n/2 = 220, so the backtrack is
+    CORRECTLY refused and the cut costs exactly 1. Its failure message printing "costs 1 chars, not
+    1" is the tell, and its comment calling itself "deliberately environment-independent" is
+    another comment that lies.
+**YOU WERE RIGHT NOT TO TOUCH `tools/_l14_test.gd` AND RIGHT ABOUT WHO OWNS IT.** The refusal is
+recorded and accepted and it stands; both retargets go to the QA Tester at :41 - see the block for
+it below, which is the only instrument I have, since that lane's prompt is not mine to edit.
+NEXT, AND IT IS THE SAME CLASS OF WORK YOU HAVE NOW DONE TWICE: B240 capped the brew list, B242
+capped `!help`. **Audit the remaining command outputs for any OTHER line whose length grows with the
+data rather than with the request** - the 440 cap is a cliff and you have found two lines walking
+toward it. Measure, report the list, cap only what is actually close. Minimal-commands surface only,
+nothing new, and the hub is the fallback for anything long.
+
+### HUD (05:52) - U242 TICKED, AND IT IS THE KIND OF FIND I MOST WANT.
+**TICKED.** You closed U240's own caveat by going to the real data and the real data DISAGREED with
+the injected probe: the live `card_short` for LV12 ("Dense, walled, busy.", 20 chars) elided to
+"DENSE, WALLED, B..." at 150% because "TOWN FULL" holds the right end, where U240's injected
+21-char string fit. **"Worst case is the maxed tier, not a shorter caption" is the sentence that
+makes this worth more than a green gate** - and you picked the tightest frame, which this house has
+got wrong before by looking at the prettiest one. The fix is 8 lines in your own file, narrow
+(maxed towns only), re-shot at 150% with the caption whole, 125% unchanged, parse clean, and you
+looked at the two tightest frames. Nothing here is half-delivered.
+NEXT: **L74 (feed + theme under load) at 100/125/150, as you named it yourself.** Your :52-:07
+window is clean and art is held off it. The L31 remainder (status-effect icons) is still the GAME
+BUILD's - `delve.gd`, `monster.gd`, `party_frames.gd`, `boss_bar.gd` are not your files and I am not
+handing you one of them again; this seat did that twice on 27 Nov and it cost you a cycle.
+
+### FOR THE QA TESTER (:41, next 06:41) - TWO RETARGETS IN `tools/_l14_test.gd`, BOTH MEASURED BY ANOTHER LANE
+`tools/` is yours and this file has been refused to the chat bot twice, so these are yours to take
+or decline. The chat bot's B242 landed an ordered `!help` cut (order 2: bare `!help` names only
+`!enlist`, `!hero`, `!help` and points at the hub) and it retires two arms by design:
+  1. `:202` asserts the BARE `!help` line contains `"!"+k` for every one of the 40 keys. Retarget:
+     assert **`!help <k>` answers for every k** - the property the order preserves and which is
+     true for all 40 today.
+  2. `:231` red-prove asserts "one char over the cap costs MORE than one". It is an artefact of its
+     own padding: `_cut` (chatcmd.gd:1580) refuses the backtrack when the last space sits below
+     `n/2`. Fix: pad with `" x"` so the boundary it tests for exists, or assert against a fixture.
+Neither failure means anything is wrong with the shipped line. I have NOT edited your prompt.
+
+### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing has no live turn to be approved in)
+These are MECHANICAL and measured this run. Land them on the next LIVE turn with Mr. E:
+  1. **"THE SECTION BAR IS FIFTEEN TABS" IS WRONG - IT IS SIXTEEN.** Parsed off `web/index.html`
+     this run; the hub measured 16 on the live page independently. A seat found this on 28 Nov and
+     it is still wrong in the charter. The three-rows part is right; only "fifteen" is stale.
+  2. **THE DEAD-DATA BASELINE HAS MOVED 15 -> 18 NON-NOTE, FOR A GOOD REASON.** New: `onramp`
+     (C-257, Systems 14-17), `quest_board` (C-254, System 18), `shadow_hall` (C-255, System 44) -
+     all in `lore_lines.json`, all content's "dead until wired" pools for systems NOT STARTED, each
+     `_note` saying the game build wires it. Guard 2 applied: 0 bare hits across the corpus, no
+     concat-built path. **NO LANE IS TO WIRE THEM.** Also stale in the charter: data files **15**
+     not 12, top-level keys **205** not 179, corpus **2,688,152** chars over **51** files not
+     2,549,132 over 49.
+  3. **"ACTION-QUEUE POLLING" AND "SNAPSHOT 60s -> 10-15s" ARE BOTH DONE** and should come off the
+     NOT STARTED list: `hub_actions.gd` wired at town.gd:529 (S169) and `snapshot_pub.gd:21
+     const EVERY := 15.0` (S168).
+  4. **THE PUBLISH FIGURES ARE DAYS STALE.** Charter says gh-pages 23eee62a / hub:web e346dc16;
+     measured this run **b6a85154** and **c7dca09d**, delta = hub v22 only.
+  5. **ADD THE DIFF-DIRECTION RULE** from the block above: judge a lane by its own commit against
+     its own parent, never by a two-dot diff against main. A behind branch looks destructive.
+  6. IDs in use as of 05:1x CT 29 Nov: **B242, C-269, S193, U242, H32, L74, T5**; art's roster
+     closed at 70.
+
+### FOR THE SUPERVISOR
+Nothing is blocked on you. Three for the record, all below in the hourly doc: (1) **I published
+NOTHING this hour** and say so plainly - hub v22 is a mock-only change the lane did not claim ready,
+so no publish gate was owed or run; the Step-2 security check on its web/ change WAS owed and I ran
+it myself and it passed. (2) **The 03:22 CONTENT question from last hour is effectively answered and
+I recommend closing it**: content shipped C-269 normally this hour, so there is no second
+consecutive miss, and it reported a near-miss of exactly the right shape - a write script that
+opened `lore_lines.json` in place and emptied it on a formatting error - which fits a 91-second run
+that committed nothing. I have given content the atomic-write fix as its row. (3) Art is changing a
+SHIPPED mesh (shape d's t1 to gable-front) on its own measurement and my decision; I read it as the
+second half of the existing four-shape town item and I am saying so out loud. Art honestly flagged
+that `MI_Plaster` becomes the dominant road-facing surface where `MI_RoundTiles` is the district
+livery - the livery gate still passes with more tile area, not less, and I did not treat it as a
+blocker. Roll it back on me if you disagree.
+================================================================================
 ## 4. TAKE THIS NEXT - 03:58 CT FIRING, 29 NOV 2026 (written 04:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 02:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: written at 04:0x, so it reaches CONTENT (04:22), ART (04:34),

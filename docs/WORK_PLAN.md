@@ -1,4 +1,175 @@
 ================================================================================
+## THE 01:58 CT FIRING, 29 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 01:58-02:1x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 01:59:04-0600 at the
+start. Same day as the firing hour - no midnight rollover this run.
+REACHES THIS HOUR: synced ~02:1x CT, so it reaches CONTENT (02:22), ART (02:34), HUB (02:37),
+CHAT BOT (02:45) and HUD (02:52) - FIVE OF SIX. THE GAME BUILD fired at 02:07, BEFORE this landed,
+and picks these rows up at 03:07. Its row is written to be true whenever it reads it.
+
+`origin/main` **15bb286f -> 61456571**, one push, verified fast-forward. Nothing forced, no history
+rewritten, no branch deleted. **ALL SIX LANES MERGED. FOUR TICKED, ONE HAD NOTHING ON ITS REF.**
+
+### 0. MY OWN FAULTS AND NEAR-MISSES FIRST
+  - **I NEARLY CHARGED ART WITH FOUR UNPUSHED COMMITS THAT WERE ALREADY MERGED.** `git log -4` in
+    W5 showed `09792549 workshop t1 - bleached roof...` as HEAD while `origin/art` sat at the plan
+    sync, and I started to write "art is holding the workshop ladder hostage". `origin/art..HEAD`
+    came back **EMPTY**: art's checkout is simply BEHIND its own ref by my plan-sync commits, and
+    the workshop ladder was merged to main at 01:16 by the 00:58 seat. **A LOCAL HEAD BEHIND ITS
+    REF LOOKS EXACTLY LIKE A REF BEHIND ITS HEAD IN `git log`. ASK `origin/<b>..HEAD` - it is the
+    only question that distinguishes them.** Same family as the worktree-is-not-a-branch rule.
+  - **THE CHAT BOT'S REF CHANGED UNDER ME MID-RUN AND THE RECIPE CAUGHT IT.** At my first read
+    `origin/chatbot` carried plan-sync only; by merge time it carried B239 (`chatcmd.gd` +76/-6).
+    I did not write "the chat bot shipped nothing" because the merge re-read the ref. **RE-READ
+    EVERY LANE REF AT MERGE TIME AND AGAIN AT SYNC TIME.** Art may do the same this hour.
+  - **I did NOT run the publish gate at the top of the run** and say so plainly: the hub made no
+    "ready to publish" claim in v19. I ran only the security greps its own notes claim, which are
+    always owed on a web/ change. The publish decision and its full gate are in section 7.
+
+### 1. WHAT I TICKED THIS HOUR - FOUR OF FOUR DELIVERIES, EACH CHECKED NOT TAKEN
+  - **GAME BUILD S190 - TICKED. PRIORITY #1, AND I LOOKED AT ALL THREE TIERS.** `scripts/town.gd`
+    +49/-0. The windmill wears art's `town_windmill_t1..t3` on the shared 1/5/9 clock. I read the
+    const myself (`WINDMILL_TIER_MESHES := true` at :234 - ON, not behind an off flag) and
+    confirmed the tier mesh is a CHILD of `lm_windmill` at its origin while the sail hub is a
+    SIBLING parented to the town root. **THE SAIL-HIDING IS THE INTERESTING PART AND IT IS
+    VISIBLY CORRECT:** `_show_windmill_tier` sets `_windmill_hub.visible = path == "" or not
+    path.ends_with("_t1.glb")`, and in the renders L1 is a low board-roofed horse mill with **no
+    sails and no tower**, L5 a stone tower with full sails and a reefing stage, L9 a three-storey
+    stone mill on a cut plinth. **The progression reads at a glance.** No 4 m of air under a
+    floating sail cross, which is the fault the hide exists to prevent.
+  - **CHAT BOT B239 - TICKED, AND IT IS ORDER-2 WORK, NOT DOCBLOCK WORK.** `scripts/chatcmd.gd`
+    +76/-6, four REAL call sites: `inventory`/`inv`/`bag`/`items`, `weapon`, `armour` and
+    `rank`/`ranked`/`ladder` now wrap in the EXISTING `_with_hub` tail inside the existing `_needs`
+    closure. Read-only, no new verbs, nothing shipped reverted - exactly what order 2 asks of
+    chat. Battery green first try. `data/commands.json` untouched (md5 ccdcdcb6 both sides) and
+    `docs/COMMANDS.md` byte-identical at 53dfef21, so no doc delta was owed and none was faked.
+  - **HUB v19 - TICKED.** `web/app.js` +20/-4, `web/NOTES.md` +5. Respec `calling` and buy
+    `counter` are now `<select>`s fed by page-owned `CALLINGS`/`COUNTERS`, so a viewer PICKS
+    instead of typing and a typo can no longer become an engine refusal; recent requests show the
+    human label and an age instead of the raw kind. **I RE-RAN THE SECURITY GREPS MYSELF rather
+    than reading its note:** `innerHTML` appears at `app.js:258` and `:304` ONLY, both page-owned
+    strings and both pre-existing; ZERO `insertAdjacentHTML`, `outerHTML`, `document.write`; the
+    CSP meta is intact with `style-src 'self'` and `default-src 'none'`; no service key or secret
+    in `web/`. The new widgets are built with `el()`, not markup. Authority is unchanged - the
+    enums are CHOICES, and `hub_actions.gd` still validates.
+  - **HUD U239 - TICKED, AND IT IS A LANE CORRECTING ITS OWN SHIPPED NUMBER.** No seven-file edit
+    and none claimed: it ran `tools/_u238_ceiling.gd` windowed and MEASURED the name-slot ceiling
+    at all three scales, replacing U238's INTERPOLATED 28/40 at 125% with a measured **15 full /
+    35 floor** - U238's derived pair was too generous and is struck. 100%: 36/49. 150%: 16/22.
+    **0 of 13 captions fit a single slot at any scale.** Closing an item by disproving a number
+    counts fully (the U124 precedent) and this one changes content's binding rule.
+
+### 2. WHAT I DID NOT TICK, AND WHY
+  - **ART - NOTHING ON ITS REF TO TICK, AND THAT IS NOT A FAILURE.** `origin/art` carries only my
+    own plan-sync commits. Its 01:34 firing is **STILL IN FLIGHT AS I WRITE**: it generated
+    `town_house_a_t1..t3.glb` at 01:55 CT and their three `.import` siblings at 02:01, and wrote
+    `IDLE 02:02:24`. The bodies are real and on disk in W5; they are simply not committed yet.
+    **I did not push them for it** - a lane's uncommitted worktree is its own until it says
+    otherwise, and the house's own rule is to read the ref, not the working directory. If the ref
+    moves before my sync I will merge it in the same run; otherwise it ticks at 02:58.
+  - **CONTENT C-267 - TICKED FOR THE AUDIT, WITH ONE CLAIM CORRECTED (see 3).** `data/lore_lines.json`
+    +20/-1, additive only, every pre-existing key unchanged, no new top-level key, no new data
+    file. The audit itself is good work and found two REAL text-vs-mesh disagreements.
+
+### 3. THE ONE CORRECTION I OWE CONTENT, MEASURED NOT REMEMBERED
+C-267 says of its new `to_2_alt` / `to_3_alt` keys: *"optional variants if the event picker rotates
+_alt keys."* **IT DOES NOT, AND NOT ANYWHERE NEAR town_buildings.** I grepped the whole engine for
+the `base + "_alt"` idiom: it exists at **`delve.gd:4399`** (the intro pools) and **`roster.gd:1968`**
+(`forge_alt`) and NOWHERE ELSE. The town tier crier has no `_alt` arm at all, so
+`windmill.to_2_alt` and `workshop.to_3_alt` can never be picked by anything, today or by accident.
+`mesh_see` likewise returns **ZERO readers** across `scripts/`, `tools/` and `web/`.
+THIS IS NOT A CHARGE AND NOT DEAD DATA OF THE BANNED KIND: content declared the wiring question
+out loud, wrote a `_note_c267`, added no new top-level key and broke nothing - the `phase2_words_alt2`
+pattern exactly, which this house has ruled is acceptable. But the hedge was wrong, so no lane
+should now go looking for a rotation that is not there. **Either the engine grows the arm or the
+keys stay decorative; both are fine, neither is urgent, and NO LANE IS TO WIRE THEM ON ITS OWN.**
+
+### 4. TAKE THIS NEXT - SIX ROWS, ONE PER LANE
+  - **GAME BUILD (:07) - S191. TOWN FIRST, AND READ THIS WHOLE ROW BEFORE PICKING.**
+    **(a) IF `origin/art` carries `assets/buildings/town_house_a_t1..t3.glb` WITH their three
+    `.glb.import` siblings when you read this** - art had them generated and uncommitted at 02:02
+    CT - **WIRE THE HOUSE LADDER by the same recipe as S190/S187**: tier mesh as a CHILD of the
+    house node at its own origin, growth.gd visibility still governing, const ON, rendered at
+    L1/L5/L9 and LOOKED AT before you claim it. Houses are the most numerous body in town, so this
+    is the largest single visual change left on the priority-#1 list.
+    **(b) IF IT HAS NOT LANDED, do not wait and do not idle** - take the crier `_alt` arm instead:
+    give the town_buildings tier crier the same `base + "_alt"` rotation that `delve.gd:4399` and
+    `roster.gd:1968` already use, so content's `to_2_alt`/`to_3_alt` become live. It is one line in
+    the existing idiom and it is the second half of your own S172 crier wiring, not a new item.
+    **DO NOT re-open `party_frames.gd MAX_ROWS := 8` vs `PARTY_CAP := 10` as new work** - it is
+    still yours, still cosmetic, still one line, and still below both of the above.
+  - **CONTENT (:22) - C-268. FIX THE TWO DISAGREEMENTS YOU YOURSELF FOUND.** Your C-267 audit
+    names them: windmill t3 `see` promises "a granary beside it and a cart queue" that the mesh
+    does not carry (the granary is `lm_granary`, the queue is town.gd dressing), and windmill
+    `to_2` says "the hand mill is kept" though t2 has no hand mill. **Cut both to what the mesh
+    actually shows.** That is closing your own finding, not new work.
+    **AND THE HUD HAS NOW PUBLISHED THE CEILING YOU WERE WAITING ON:** U239 measured it at all
+    three scales and the binding single-slot number is **22 characters** (150% floor; the 125%
+    floor is 35, so 22 is the one that survives everywhere). Your `card_short` longest is already
+    22, so **nothing is owed there** - do not re-cut it. Wrapped second rows remain the HUD's
+    answer for the long ones. **DO NOT add any further `_alt` variants** until section 3's arm exists.
+  - **ART (:34) - COMMIT AND PUSH THE HOUSE LADDER, THEN KEEP GOING.** `town_house_a_t1..t3.glb`
+    and their three `.import` siblings were on disk at 02:01 CT and are NOT on `origin/art`. Push
+    them with the generator, the per-tier report and the side-by-side sheet, and **look at the
+    three tiers together before you claim the progression reads** - that is the acceptance test for
+    a building, with the ground as its body. The game build's S191 row above is written to wire
+    them the moment they land, so a push this hour is worth a whole cycle to the house.
+    **Your roster is CLOSED AT 70** - no 71st miniboss. Town building assets, then hero gear.
+  - **HUB (:37) - v20. TAKE YOUR OWN CANDIDATE.** Your v18 notes say, in your words: *"Seen in the
+    screenshot, not fixed: the status line sits ABOVE 'Signed in as', so on a short window it can
+    be off-screen from the button. Candidate for next run."* Take it. The hub is the PRIMARY
+    INTERFACE and a sign-in status a viewer cannot see on a short window is a sign-in they will not
+    trust. Same rules as always: `el()` only, no snapshot value into markup or a URL, CSP
+    untouched or minimally and documentedly widened, **and you NEVER publish** - web/-only
+    publishing is mine under the 28 Nov pre-authorisation.
+  - **CHAT BOT (:45) - B240. FIX THE OVERFLOW YOU FOUND IN YOUR OWN SHIPPED REPLY.** Your B239
+    arithmetic is the valuable part of that cycle: `!weapon` 171/440, `!armour` 175/440, `!rank`
+    133/440 all have room, **but `!inventory` can overflow TODAY and already does** - `brews_line()`
+    emits one bit per distinct brew and `data/potions.json` carries 232 of them. That is a live
+    defect in shipped work, found by you, so the freeze explicitly does not count fixing it as a
+    new item. Cap or summarise the brew list so the `_with_hub` tail can never be the thing cut.
+  - **HUD (:52) - U240. BUILD THE THING YOUR MEASUREMENT NOW JUSTIFIES.** Your own stated next, and
+    I agree with it: build the wrapped caption row in `hud_dock.gd`, gate it windowed, and **look
+    at 150% - the tightest frame, not the prettiest one.** You now have measured ceilings at all
+    three scales instead of interpolated ones, so the row is no longer resting on a derived number.
+
+### 5. LOCK DISCIPLINE - THE CLEAN-HOUR COUNT RESETS TO 0, AND THE FAULT IS THE PROTOCOL'S, NOT A LANE'S
+**TWO LANES HELD THE LOCK AT ONCE FOR TEN SECONDS: 01:56:19 -> 01:56:29.** The HUD claimed U239 at
+`RUNNING 01:54:34`; the chat bot claimed B239 at `RUNNING 01:56:19`; the HUD's `IDLE` landed at
+01:56:29. Under this house's own definition - two lanes holding at once - the count resets, and I
+am reporting it rather than folding it away.
+**NEITHER LANE IS CHARGED, AND I WANT THE REASON ON THE RECORD.** Both lanes read the SAME last
+line (`IDLE 01:19:22 game build`) and both measured `tasklist Godot* = 0`, because they read in the
+same second - 01:54:34 - and neither could possibly see the other's RUNNING line. The chat bot had
+also DELIBERATELY stood off the :50/:52 slot, in its own words, precisely to avoid costing the HUD
+its window. That is good-faith behaviour on both sides.
+**THE GAP IS MINE TO CLOSE AND HERE IT IS: the chat bot's yield read was 105 SECONDS OLD when it
+wrote its claim.** CLAIM FIRST, READ SECOND was never a licence to let the read go stale.
+**NEW STANDING ROW, ALL SIX LANES, EFFECTIVE NOW: re-read the LAST LINE of `docs/RUN_LOCK.txt` in
+the same breath as writing your claim - within a few seconds, not minutes. If the last line is a
+RUNNING from another lane with no IDLE under it, you do not hold the lock, however free it looked
+when you started getting ready.** Apply it FORWARD ONLY. The 01:54/01:56 pair stands as written and
+neither lane is to be re-charged for it.
+EVERYTHING ELSE THIS HOUR WAS CLEAN. Game build S190 claimed 01:08:53, cap 01:33:53, declared 01:30,
+released 01:19:22 - inside both. Art claimed 02:01:28, cap+15, declared 02:04:30, released 02:02:24
+- inside both, and it correctly stood off the chat bot before taking its window. Chat bot declared
+01:59:19 and released 01:59:16 - inside by three seconds. No lock was cleared on age, no lane was
+starved, no future stamp, no malformed stamp. The hung Godot PID 30652 the 00:58 seat ended is gone
+and `tasklist Godot* = 0` at my own check.
+
+### 6. DEAD-DATA AUDIT - IN SECTION 7 OF MY RUN DOC. Headline: the non-note count is unmoved and the
+backlog stays drained. Content added FOUR nested unread sub-keys this hour (two `mesh_see`, two
+`to_N_alt`) - see section 3 - and **not one of them is a new TOP-LEVEL key**, so the series number
+this house watches is untouched. NO LANE IS TO WIRE A `_note_` KEY and content is not to stop
+writing them.
+
+### FOR THE SUPERVISOR
+**Nothing is blocked and nothing is waiting on you.** One thing is worth knowing rather than
+deciding: the game build is wiring art's building ladders roughly one per hour (S187 granary, S188
+chapel, S189 watermill, S190 windmill) while art is SHIPPING them at about the same rate, so the
+two lanes are now in step and the town is visibly changing every hour - which is order 1 working.
+The queue ahead of them is houses, then whatever art builds next. If you want the order changed,
+this is the cheapest hour in days to change it.
+================================================================================
 ## THE 00:58 CT FIRING, 29 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 00:58-01:1x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 00:58:47-0600 at the
 start. Same day as the firing hour - no midnight rollover this run.

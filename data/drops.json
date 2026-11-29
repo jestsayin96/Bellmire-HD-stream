@@ -127,6 +127,14 @@
           1,
           1
         ]
+      },
+      {
+        "material": "ember_coal",
+        "chance": 0.3,
+        "qty": [
+          1,
+          1
+        ]
       }
     ],
     "bellman": [
@@ -218,6 +226,176 @@
           1
         ]
       }
+    ],
+    "collier": [
+      {
+        "material": "ember_coal",
+        "chance": 0.6,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "pitman": [
+      {
+        "material": "ember_coal",
+        "chance": 0.5,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "blower": [
+      {
+        "material": "lamp_glass",
+        "chance": 0.6,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "snuffer": [
+      {
+        "material": "lamp_glass",
+        "chance": 0.6,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "tapster": [
+      {
+        "material": "lamp_glass",
+        "chance": 0.3,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "dauber": [
+      {
+        "material": "rune_slate",
+        "chance": 0.5,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "sealer": [
+      {
+        "material": "rune_slate",
+        "chance": 0.5,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ],
+    "tallyman": [
+      {
+        "material": "rune_slate",
+        "chance": 0.4,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "moulder": [
+      {
+        "material": "bellsteel_bar",
+        "chance": 0.35,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "rammer": [
+      {
+        "material": "bellsteel_bar",
+        "chance": 0.3,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "quartermaster": [
+      {
+        "material": "bellsteel_bar",
+        "chance": 0.25,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "pledgeman": [
+      {
+        "material": "dragon_tooth",
+        "chance": 0.08,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "reeve": [
+      {
+        "material": "dragon_tooth",
+        "chance": 0.08,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "overlooker": [
+      {
+        "material": "dragon_tooth",
+        "chance": 0.1,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "sluicekeeper": [
+      {
+        "material": "wyrm_scale",
+        "chance": 0.08,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "dredger": [
+      {
+        "material": "wyrm_scale",
+        "chance": 0.08,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "panner": [
+      {
+        "material": "wyrm_scale",
+        "chance": 0.1,
+        "qty": [
+          1,
+          1
+        ]
+      }
     ]
   },
   "fishing": {
@@ -251,5 +429,6 @@
         ]
       }
     ]
-  }
+  },
+  "_note_c260": "C-260: miniboss entries appended for the six tier 3-4 materials (rare/very rare 0.25-0.6, legendary 0.08-0.1). Existing entries unchanged; new entries appended after them."
 }

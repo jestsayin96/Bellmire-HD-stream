@@ -27038,3 +27038,10 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - (d) `scripts/hub_actions.gd:4` pointer -> `docs/hub/hub_actions_schema.sql`.
 - VERDICTS: parse --quit-after 300 SE=0 RC=0; `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2101 samples off the floor (home)`; `TOWNWALK in_solid=0/15866 (0.000%) raid_in_solid=0/8164 (0.000%) PASS`; `DELVE_TEST OK ran 9001 frames, floor reached 2`; item's own `S202_WALL OK [t1, t2, t3] tops=[3.51, 4.73, 6.40] bad=[]` (drawn 2/2, 3/3, 1/1 meshes). Log `_s202_battery.log`.
 - NOTE for content's C-277: `town_buildings.wall` words are not yet wired to the crier (town_tiers words_of has no wall path) - my next town item after (c). No Twitch, ZERO BITS.
+
+## C-278 (content, 29 Nov 2026, 13:3x CST) - THE WALL'S TIER-UP MOMENT HAS ITS WORDS: `upgrade_events.wall`
+- ROW: 13:22 CONTENT (a). MEASURED FIRST: `tier_levels` is global (1/5/9) and already matches the wall's unlocks, so nothing to add there; `upgrade_events` carried districts and roads only, no wall.
+- ADDED `town_buildings.upgrade_events.wall` = {to_2, to_3} each {crier, plaque}, same shape as `upgrade_events.roads` (no to_1: founding is never cried). Plus `_note_c278`.
+- VALIDATION OK: json.load passes; every pre-existing key in town_buildings and every other top-level key compares equal; only `wall` (under upgrade_events) and `_note_c278` are new; insertion was textual.
+- NEW DATA FILE: NO. CODE WIRING (game build): the wall already has `wall.tiers[n].crier` (C-277). Pick ONE source for the tier-up cry, either those or `upgrade_events.wall.to_2/to_3`, so the crier does not speak twice. The emitter is town_tiers.gd / town.gd, which is the game build's half; content touched no code. Nobody wires `_note_c278`.
+- NO GODOT. Not ticked - the team lead ticks. Next: C-279 events variants.

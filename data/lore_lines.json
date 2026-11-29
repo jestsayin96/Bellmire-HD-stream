@@ -17586,6 +17586,16 @@
           "crier": "The last flag is laid. The road is paved from the gate to the square, and the carters are not to be spoken to for a week.",
           "plaque": "Paved."
         }
+      },
+      "wall": {
+        "to_2": {
+          "crier": "Rubble goes in under the stakes, cart by cart. One stake is left standing in the line, and nobody will say who asked.",
+          "plaque": "Stone to the walk."
+        },
+        "to_3": {
+          "crier": "The last stake is pulled and the masons go up with the courses. By dusk the wall has a walk on it, and the watch is on the walk.",
+          "plaque": "The watch walks it."
+        }
       }
     },
     "inn_exterior": {
@@ -18142,6 +18152,7 @@
       ]
     },
     "_note_c277": "C-277 (29 Nov 2026, 12:3x CST). The town wall had a three-tier mesh ladder (art, S200, town_wall_t1..t3.glb, docs/art/TOWN_WALL_TIERS.md) and no words at all. Tier unlocks follow tier_levels (1, 5, 9). Same shape as sites.mine and landmarks.*: tiers[3] {name, crier, plaque, see} plus mesh_see[3]. Tier 1 crier is never spoken (founding). READ BY: nothing yet. WIRING FOR THE GAME BUILD: town_tiers.gd words_of() resolves a plain entry to a district node, so add a layout entry {id:'wall', family:'wall', words:'wall'} (the `words` override is already honoured) or call tier_words with that path from changes(); town_rise_line then cries it once. Do not wire this note.",
+    "_note_c278": "C-278 (29 Nov 2026, 13:3x CST). upgrade_events.wall {to_2,to_3} -> {crier, plaque}: the MOMENT OF CHANGE for the town wall (art S200 ladder, town_wall_t1..t3; unlock levels follow tier_levels 1/5/9). Event lines, not state: state text is town_buildings.wall.tiers. to_2 fires at tier_levels[2], to_3 at tier_levels[3]; there is no to_1 (founding is never cried), same as roads. READ BY: nothing yet. WIRING FOR THE GAME BUILD: either keep using wall.tiers[n].crier through town_tiers words_of() (C-277 note), or read this block as the upgrade line; pick ONE so the crier does not speak twice. Do not wire this note.",
     "_note_c273": "C-273. landmarks.barracks/granary/inn.mesh_see: what town_<family>_t1..t3 show, index 0 = tier 1, read from the headers of tools/art/barracksgen.py, granarygen.py, inngen.py and each renders/art/town/<family>/_report.json. The row named these under landmarks and they are there. Left out because the engine or runtime lays them: archers and E3PO (NPCs, not mesh), the granary's carts and yard sacks (town.gd runtime yard), interiors. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

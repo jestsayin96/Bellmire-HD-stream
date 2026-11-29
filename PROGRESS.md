@@ -26985,3 +26985,9 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
   `_b249_battery.log` and clobbered the re-run's header, which is why CHATCMD_PARSE's rc went unrecorded.
   The log is committed as it stands, garbling included, because that garbling is the finding.
 - No Twitch of any kind this run. ZERO BITS, no cheer, no sub, no redemption, no channel setting touched.
+
+## HUB v29 - 2026-11-29T12:38:44-06:00 - TOWN TIERS: NOT PUBLISHED, AND THAT LIST IS THE DELIVERABLE (HUB)
+- ROW: TAKE THIS NEXT 11:58 block, HUB (a): measure what snapshot_pub.gd publishes about town tiers; build if published, else deliver the list.
+- MEASURED: _town_block publishes 12 fields (name, level, souls, day, treasury, renown, next_level_at, score, raids_turned, day_phase, weather, shops) and NO per-building tier. Panel blocked on a game-build row: additive `tiers` array [{id,name,tier}] from town_tiers.tier_of. Detail in web/NOTES.md v29.
+- (b) done: command_sweep.js named in NOTES.md as deliberately published.
+- Merged origin/hub and origin/main into hub (clean). web/ app code unchanged. Checks: node --check ok; innerHTML sites 2 (:258, :304); CSP meta 1; no secret strings; command_sweep 0 of 10 NOWHERE. NOT claiming READY TO PUBLISH. Live-data arm unproven (no snapshot since 27 Nov).

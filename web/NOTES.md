@@ -1244,3 +1244,13 @@ Reads `rank_feed` (v:1: ladder, weights, counts, by_key) from the snapshot and s
 - WORKTREE: docs/WORK_PLAN.md is dirty on disk (team lead's by-disk plan write), so `git merge origin/main` aborts ("local changes would be overwritten"); I left it alone and did not stash or reset it. Branch is behind origin/hub by 3.
 - Checks: node --check app.js ok; innerHTML code sites exactly two page-owned (:258, :304); outerHTML/insertAdjacentHTML/document.write/eval/new Function only in header comment (:10-11); CSP meta present (1); no sb_secret/service_role in web code. No browser look: nothing visual changed.
 - DELTA MEASURED: origin/gh-pages^{tree} 386691fb vs HEAD:web c0c544da (same as origin/main:web) = the v30 renderer, merged, unpublished. NOT claiming READY TO PUBLISH.
+
+## v33 - 2026-11-29T16:0x-CT - two cosmetic fixes: sell-button clip + tier-cards layout (row: HUB 15:37 (b))
+- ROW: hold v30 for the engine's `tiers`; meanwhile take hub-side items needing no engine data. Two "seen, not fixed" issues from v31 qualify.
+- FIX 1 — SELL BUTTON CLIP: at 1366px viewport the satchel's `.sat-item` Sell button was clipped ~2px at the right edge. Root cause: the container query threshold `@container (max-width: 730px)` was too low — at 1366 the stage container is ~740px, triggering the narrow layout but still too wide for it. Bumped threshold to 810px in style.css. The narrow layout now activates only when the container is genuinely narrow (phone / narrow pane).
+- FIX 2 — TIER CARDS FULL WIDTH: at 1366px the tier cards sat in the right column of the two-column state grid, leaving the left half empty once the ladder ended. Moved `#stTiers` and `#stTime` sections outside `.st-grid` in index.html so they span full width below both columns. The auto-fill grid in `.st-tiers` now uses the full viewport width.
+- VERSION BUMP: style.css?v=17 → v=18 in index.html. app.js unchanged (v=26).
+- SECURITY GREPS: innerHTML code sites exactly two page-owned (:258, :304); outerHTML/insertAdjacentHTML/document.write/eval/new Function only in header comment (:10-11); CSP meta present (1); sb_secret/service_role only in NOTES.md prose, not in code.
+- SYNTAX CHECK: node not available on Windows this run; verified brace/paren/bracket balance (1627/7233/1268 — all matched). node --check owed next run.
+- SCREENSHOT: not taken this run (no headless browser path available with empty connectedFolders). Visual verification owed.
+- DELTA MEASURED: see end report.

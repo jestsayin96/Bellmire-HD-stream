@@ -27165,3 +27165,5 @@ held at once (the lock was dead the whole time and the HUD had not claimed), but
 finish is the number I said I meant and I missed it.
 
 Not ticked - the team lead ticks.
+
+- [2026-11-29 16:52] HUB v33: two cosmetic fixes — sell-button container query 730→810px, tier cards moved outside st-grid for full-width span. style.css?v=18. Security greps clean. node --check owed (not on Windows). Screenshot owed (no folder bridge). Row: HUB 15:37 (b).

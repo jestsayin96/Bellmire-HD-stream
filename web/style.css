@@ -1417,6 +1417,12 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sat-btn:hover { border-color: var(--teal, #3aa6a0); }
 .sat-btn:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
 .sat-btn.stone { margin-top: 6px; }
+/* v26: the row needs ~706px for its seven columns. Below that (a narrow stage: rail + chat open on a 1100-1366 screen) the actions drop to their own line instead of overhanging the row or forcing a sideways scroll. Measured 29 Nov: Sell 33px past the row at 1366, 119 at 1280, 209 at 1100. The container is the list, not the viewport, because the stage width depends on the rail and chat. */
+.sat-list { container-type: inline-size; }
+@container (max-width: 730px) {
+  .sat-item { grid-template-columns: 18px minmax(6rem, 1fr) 4.5rem 4.5rem 4.5rem 5rem; }
+  .sat-item .sat-acts { grid-column: 1 / -1; justify-content: flex-start; padding-left: 26px; }
+}
 @media (max-width: 640px) {
   .sat-item { grid-template-columns: 18px 1fr auto; }
   .sat-slot, .sat-num { text-align: left; }

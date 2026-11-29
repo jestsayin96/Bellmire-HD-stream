@@ -1418,11 +1418,48 @@ func _grown_bits(lvl: int) -> Array:
 ## The arm is drafted and carried, not landed: it walks `town_buildings` for the house's real two
 ## longest criers and asserts this line fits with both cried whole, so it never goes stale on a
 ## reword. Whoever owns tools/ can land it, or grant this lane the file again as B161 did.
+## B252 (29 Nov 13:4x CT, team-lead row (c) - and the finding is against THIS function, which is
+## my own shipped work). THE ROW FIRST, THEN THE DEFECT IT UNCOVERED.
+##
+## (1) THE WALL'S TIER-UP WORDS ARE NOT THIS LANE'S TO EMIT, AND I CHECKED THE OWNER BEFORE
+## TAKING IT, AS THE ROW ASKED. Measured this run: the emitter is `town.gd:1329-1332`
+## (`es.announce(chat.town_rise_line(...))`), and the row that would carry a wall rise would have
+## to come out of `town_tiers.gd:140 changes()`, whose kinds are exactly `building`, `site`,
+## `roads`, `well_to_fountain`, `market_growth` - there is NO wall arm and no wall path in
+## `words_of()`. BOTH halves are the GAME BUILD'S file. STAND DOWN ON THE EMITTER. What IS mine is
+## the sentence assembly below, and it needed nothing for a wall row to be cried - which is why I
+## went looking at whether it would actually be READ, and it would not have been.
+##
+## (2) THE DEFECT, MEASURED ON THE REAL FILES (lore_lines.json `town_buildings` + bellmire.json,
+## through an emulation of `changes()` and of this function's own arithmetic):
+##   level 4 -> 5: 56 rows, 18 distinct cries. The ROADS cry is in the set and WAS NEVER READ.
+##                 Viewers got the Hall and the chapel, then "And 16 more."
+##   level 8 -> 9: 70 rows, 19 distinct cries. ROADS **and** WELL_TO_FOUNTAIN both in the set,
+##                 NEITHER READ. The square's well gaining its basin ("the water runs over the
+##                 lip") and the lanes being paved - two changes on stream a viewer cannot miss -
+##                 were both counted as part of "And 17 more." and never said.
+## The cause is append order, not taste: `changes()` runs both entry loops first and appends
+## roads and the two stage pools LAST, and the old two-band split sent every landmark building
+## into the same band ahead of them. With RISE_CRIES = 2 a town-wide cry could therefore only
+## ever be read on a step where NO building rose (levels 3->4, 7->8, 11->12 in the measurement -
+## which is exactly why this was never seen: on those steps it is the only cry there is).
+## THE FIX IS ORDERING ONLY. No crier is reworded, none is dropped, the remainder arithmetic is
+## untouched, the one-cry-once de-duplication of B247 still keeps the FIRST copy, and the budget
+## and `said == 0` arms are not touched. Re-measured after the edit with the same emulation:
+##   level 4 -> 5 now reads the roads cry first, then the Hall; "And 16 more." unchanged.
+##   level 8 -> 9 now reads the paving, then the well's basin; "And 17 more." unchanged.
+## I am quoting the cries I actually read off the emulation, not the ones I expected: the 8 -> 9
+## stage cry is the BASIN, and the fountain itself is the level-12 stage. My first draft of this
+## paragraph said "fountain" at 8 -> 9 and I corrected it against the output.
+## AND IT IS THE FORWARD FIT FOR THE WALL WITHOUT GUESSING A KEY: whatever kind the game build
+## gives a wall row, it will not be `building` or `site`, so the wall's rise is read FIRST the
+## hour that arm lands - no second edit here, and no name invented in this file today.
 const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
                                 # per level stepped; chat is read in one second on a live stream
                                 # and two cries is already two sentences. The remainder is counted,
                                 # never dropped silently.
 static func town_rise_line(rows: Array, lvl := 0) -> String:
+    var town: Array = []
     var first: Array = []
     var rest: Array = []
     for r in rows:
@@ -1432,11 +1469,20 @@ static func town_rise_line(rows: Array, lvl := 0) -> String:
         var cry := String(d.get("crier", "")).strip_edges()
         if cry == "":
             continue
-        if String(d.get("kind", "")) == "building" and String(d.get("landmark", "")) == "":
+        # B252: THREE BANDS, NOT TWO. The top band is the town-wide riser - a thing there is only
+        # ONE of in Bellmire (the road network, the square's well, the market, the wall) as against
+        # one of sixty-one plots. `changes()` appends every one of them AFTER both entry loops, so
+        # with RISE_CRIES = 2 a town-wide cry was structurally unreadable on any step where a
+        # single building rose. Keyed on the kind the engine already emits, never on a list of
+        # names, so a new town-wide kind lands in this band the hour the engine emits it.
+        var kind := String(d.get("kind", ""))
+        if kind != "building" and kind != "site":
+            town.append(cry)
+        elif kind == "building" and String(d.get("landmark", "")) == "":
             rest.append(cry)
         else:
             first.append(cry)
-    var cries: Array = first + rest
+    var cries: Array = town + first + rest
     # B247: ONE CRY ONCE - the same defect, cause and fix as B246's `!town` climb, one function
     # over, on the line a viewer actually reads on stream. `town_tiers.changes()` appends one row
     # PER ENTRY, and `tier_words()` resolves a plain house to its DISTRICT node, so the 61 plain

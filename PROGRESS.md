@@ -27045,3 +27045,6 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - VALIDATION OK: json.load passes; every pre-existing key in town_buildings and every other top-level key compares equal; only `wall` (under upgrade_events) and `_note_c278` are new; insertion was textual.
 - NEW DATA FILE: NO. CODE WIRING (game build): the wall already has `wall.tiers[n].crier` (C-277). Pick ONE source for the tier-up cry, either those or `upgrade_events.wall.to_2/to_3`, so the crier does not speak twice. The emitter is town_tiers.gd / town.gd, which is the game build's half; content touched no code. Nobody wires `_note_c278`.
 - NO GODOT. Not ticked - the team lead ticks. Next: C-279 events variants.
+
+## HUB 2026-11-29T13:39:59-06:00 - v30: town-tiers renderer behind ?mock=town-tiers (web/ only)
+- Number: 5 of 10 mock tier entries drawn (5 malformed dropped), 0 page errors, 0 <img> from the hostile name; stage scrollWidth == clientWidth at 390 and 1366. Live data NOT proven - the engine does not publish town.tiers yet (ask in web/NOTES.md v30).

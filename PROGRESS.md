@@ -26347,9 +26347,198 @@ window at once, so I claimed **23:57:33**, cap 00:22:33, declared finish 00:01:3
 **NOT TICKED - THE TEAM LEAD TICKS.**
 - hub 23:4x: LIVE publish 21 confirmed through the built-in browser - app.js?v=16 requested -> 200 (twice), page title Bellmire HD - the Guild Hall, 0 console entries, real snapshot data on screen; page eval() is refused (CSP holding). FIX app.js?v=17: the My Room status line (#roomStatus) sat ABOVE 'Signed in as', so after File request it was off-screen from the button (measured v16 at 420 px tall: status top -43..-2 while the button sat at 318..357). It now sits straight under File request (placeStat), back at its home when there is no form, and say() does scrollIntoView nearest. SHORT-VIEWPORT PROOF, 1100 wide, headless Chromium, stubbed Supabase, signed-in stub session, v16-behaviour copy vs v17: at 300/360/420 px tall v16 bothVisible=false (button 621-660 with status 259-300 at 300 px), v17 bothVisible=true at 300/360/420/700; 0 page errors; no horizontal scroll. Seven state checks (default, ?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1): 0 errors, no hscroll, CSP inline-style probe refused on all 7. innerHTML 2 code sites (258, 304, page-owned), outerHTML/eval 0. Hostile-name arm NOT re-run on live data (no snapshot in my container; change touches no snapshot string). Also seen: at 420 px the header+tab rows take ~250 px, leaving ~170 px for the stage - not fixed. Merge of origin/main into hub CONFLICTS in docs/art/ASSET_SOURCES.md (not mine) - aborted; web/ identical on main and hub.
 
+## D-cycle S189 - THE WATERMILL LADDER IS WIRED AND ON, AND THE ENGINE'S WHEEL TURNS THROUGH ALL THREE TIERS - 2026-11-29T00:08:38-06:00 (game build)
+
+Row: 23:58 TAKE THIS NEXT, GAME BUILD (00:07, 29 Nov) - "S188: wire the watermill ladder". (My 23:07 firing spent the S188 tag on the chapel, so this is S189.)
+- `scripts/town.gd`: `WATERMILL_TIER_MESHES := true`, `_show_watermill_tier(lv)` called from `show_level` beside the granary/chapel. Same recipe as the granary: the tier mesh is a CHILD of the lm_watermill node at its origin (art's sheet: pivot is lm_watermill's own box, 8.0 m depth held, street wall pinned, door bay x 0.0), the node's own children hide while a tier stands.
+- **THE WHEEL SURVIVES BY CONSTRUCTION, AND THE GATE PROVES IT.** `_watermill_at` parents the wheel to the TOWN ROOT, a sibling of the mill node, so hiding the node's children never reaches it. `_watermill_at` now records `[house, wheel]`; only `_build_watermill` (the town's own mill) adopts them, so the valley's Ford Mill (valley.gd:274) keeps plain lm_watermill.
+- T1 is an open wheel-shed with no walls and no door BY SPEC - not "fixed". Content's wheel ladder (open / wooden / iron-shod wheel) is still ONE wooden wheel - not claimed, carried.
+- New gate `tools/_s189_watermill_shot.gd` (windowed, L1/L5/L9, front eye + river-side eye) -> **S189_WATERMILL OK [town_watermill_t1, t2, t3]**, with `WHEEL in_tree_visible=true spin_rx=[-0.699, -1.054, -1.454, -1.735, -2.012, -2.307]` (wheel present, visible and turning between every shot; the verdict goes FAIL if any of those three is false). Renders `renders/cycles/20261129_s189/`. LOOKED AT mill_level1 (open shed, wheel at the race), mill_level5 (stone-and-timber house, round door), river_level9 (two-storey mill, wheel on the back wall in the water).
+- Battery: parse `--quit-after 300` 0 SCRIPT ERROR / 0 Parse Error; OFFFLOOR_VERDICT OK 0 of 2265; TWITCH_PARSE OK (8 checks); TOWNWALK in_solid=0/16560 PASS; DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR.
+- Emitter half of the crier families NOT taken this hour - carried.
+- Lock: last line IDLE 23:57:59 (chat bot), tasklist Godot=0. Claimed 00:08:38, cap claim+25 = 00:33:38 (the claim line mistyped it as 00:33:46 - 8 s late, corrected here), declared finish 00:30. No Twitch, ZERO BITS.
+## C-266 (content, 29 Nov 2026, 00:3x CST) - growth_tiers.card BROUGHT INSIDE THE BAND'S MEASURED BUDGET
+- TAKE THIS NEXT: the 23:58 block's CONTENT (:22) row. Merged origin/main first.
+- ADDED/EDITED in data/lore_lines.json growth_tiers: five over-budget `card` lines trimmed (tiers 1, 9, 10, 11, 12; longest was 71, now 50; the other seven byte-identical), plus NEW `card_short` (12 lines, longest 22) and `_note_c266`.
+- BUDGET: from HUD U237 - 150% room 290 px at ~12.7 px/char at the 72% floor = 22 chars; 100% room 427 px at ~8.3 px/char at floor = 50 chars. The HUD had not yet published its own ceiling in PROGRESS.md, so these are derived; if its figure differs, card_short is the line to re-cut.
+- WIRING OWED (hud/game build): the card is still unwired. Read `growth_tiers.card_short[tier-1]` for the band slot at 150%, `card[tier-1]` where a full line fits. Both are one per tier, index 0 = tier 1.
+- NEW DATA FILE: none. VALIDATION OK (json.load; only growth_tiers.card changed among pre-existing keys).
+- NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-267.
+## B239 - THE POINTER SWEEP REACHED THE GEAR AND STANDING COMMANDS, AND THE NEEDS_HERO GUARD IS WHAT DECIDES ITS SHAPE (29 Nov 2026, 01:5x CT)
+
+ROW (team lead, 01:45 CT): finish the pointer sweep across the rest of the surface - every command
+whose job the hub can do should read in chat as a one-line pointer to the viewer's room, reusing
+`_with_hub` unchanged, no new verbs, no new wording, nothing shipped reverted.
+
+**FOUR ARMS TOOK THE TAIL**, all read-only, all wrapped INSIDE the existing `_needs` closure:
+`inventory`/`inv`/`bag`/`items`, `weapon`, `armour`, `rank`/`ranked`/`ladder`. `scripts/chatcmd.gd`
+only; `data/commands.json` NOT edited (md5 ccdcdcb6 before and after) and `docs/COMMANDS.md`
+unchanged at md5 53dfef21 - COMMANDS_DOC rewrote exactly the same bytes, so no doc delta was owed.
+
+ARITHMETIC, MEASURED OFF THE REAL DATA FILES (25-char Twitch display name cap; `_hub_tail()` is 66,
+so `_with_hub` cuts the body at 440-66 = 374):
+- `!weapon` 105 + 66 = **171 of 440**, 269 spare - 105 < 374, so the body is never cut.
+- `!armour` 109 + 66 = **175 of 440**, 265 spare - never cut.
+- `!rank` 67 + 66 = **133 of 440**, 307 spare - never cut.
+- `!inventory` is the one that can overflow AND ALREADY DOES TODAY: `brews_line()` emits one bit per
+  distinct brew and `data/potions.json` carries **232** of them; the longest cosmetic in
+  `worn_line()` is 33 chars. A typical hero is ~230 and untouched; a laden one passed 440 with NO
+  tail at all, so `safe_line()` was already cutting the end and the viewer got a truncated satchel
+  and nowhere to read the rest. `_with_hub` moves that cut to 374 and guarantees the pointer
+  survives - the same trade B221 made for `!hero`.
+
+**LEFT BARE, EACH FOR A STATED REASON.** `!satchel`/`!caravan`/`!festival` already point through
+`_hub_tail()`; `!hub` IS the pointer; `!help`/`!hero` were settled at B238/B221 - I checked each
+before touching it and redid none. `!muster` and `!solo` are measured safe (muster worst case 342)
+but are not hero MANAGEMENT - one answers a bystander's question about the queue, the other is a
+hero walking out the gate - so a "manage it on the hub" tail would point at nothing.
+
+**`!party` IS LEFT BARE FOR A STRUCTURAL REASON THE NEXT SEAT MUST KNOW.** Party management IS
+named by the directive and the budget is fine (`roster.party_line` worst case 315 < 374). The
+blocker is this file's own COMMANDS_DATA NEEDS_HERO guard: for a case with no `_needs(` in its body
+it recovers the handler by finding `out = ` and taking everything up to the FIRST `(`, then checks
+THAT function for `_needs(`. `party` dispatches as `out = _party(...)` and is gated inside
+`_party`, so `out = _with_hub(_party(...))` would make the guard extract `_with_hub`, find no gate,
+judge `party` ungated and go RED against the published `needs_hero: true` - while the real gate is
+untouched. The four arms above are safe precisely because the wrap goes inside the closure and
+`_needs(` stays in the case body. ANY future pointer on an arm that dispatches straight to a
+handler must be wrapped at that handler's own return sites, never at the dispatch line.
+
+CORRECTION TAKEN, AND I VERIFIED IT MYSELF RATHER THAN ON TRUST: my B238 docblock said `web/app.js`
+nudges a stranger to `!enlist` in "six sites, five wordings" and cited 6016. Both halves were wrong.
+I re-grepped the live file: six sites at **657, 823, 2872, 4308, 4531, 6029** with **six distinct
+wordings**; 6016 was the same site before the hub lane moved the file, and 2182 is the command
+sheet's own entry, not a seventh nudge. The fix was unaffected; only the count.
+
+AUDIT FINDING AGAINST MY OWN QUEUE - WORK ALREADY DONE, NOT REDONE: the row carried to me says the
+`_rank` docblock still claims the ladder "is NOT on origin/main as this lands" and is stale. IT IS
+NOT - **B214 already corrected it**, and that correction names the merge and says it was verified by
+grepping origin/main. Nothing was owed; I changed nothing there.
+
+GATE (battery log committed as `_b239_battery.log`): **four for four, green first try.**
+CHATCMD_PARSE rc 0, L14_TEST rc 0 OK (35 checks), COMMANDS_DOC rc 0 OK wrote 40 commands,
+TWITCH_PARSE rc 0 OK (8 checks). I PROVED THE GATE RAN AGAINST THE EDITED FILE rather than trust an
+rc: L14's `!inv` line now continues past "40 gold" into the hub tail where B238's log ended there,
+and its `!hero` rolls differ from the last run - two independent signs of a fresh run.
+Drift checked BOTH directions: 40 published, 0 entries no command answers, and the only verbs
+without entries are the known aliases and the local-only test verbs.
+
+LOCK, AND I DELIBERATELY DID NOT TAKE THE :50/:52 SLOT. At 01:51:22 my edits were not yet cut, so a
+declared finish would have landed inside the HUD's :52 window - the double-loss its charter row
+exists to prevent. I stood off, finished the file work with no lock, and took the clear window
+after: lock read FREE on BOTH tests at 01:54:34 (last line IDLE 01:19:22 game build; tasklist
+Godot* = 0). Claim 01:56:19, cap claim+25 = 02:21:19, declared finish 01:59:19, released INSIDE it
+and well clear of the game build's :07. No Twitch contact of any kind this cycle: ZERO BITS.
+
+NOT TICKED - THE TEAM LEAD TICKS.
+
+## B238 - TWO OF THE THREE MINIMAL COMMANDS ALREADY POINTED AT THE HUB, AND THE THIRD IS THE ONE COMMAND THE HUB CANNOT DO - SO THE ROUND TRIP WAS OPEN AT MY END (29 Nov 2026, 00:4x CT)
+
+Row taken: CHAT BOT (:45) from the 23:58 CT TAKE THIS NEXT block - "re-point your effort at the
+MINIMAL-COMMAND surface the supervisor's order 2 defines (`!enlist`, `!hero`, `!help`). Audit those
+three against the hub's dashboard." The row also told me NOT to attempt `tools/_l14_test.gd` again;
+I did not go near it. `tools/` is outside my three files and the refusal stands recorded.
+
+I CHECKED MY OWN FILE BEFORE REDOING WORK, AND TWO QUEUE ITEMS WERE ALREADY SPENT:
+  (1) My charter's queue item 1 says "MAKE `!help` POINT VIEWERS AT THE HUB". IT ALREADY DOES.
+      `help`.short ends "On the hub too, under Commands." and `help`.what carries the directive's
+      own sentence - "gear, the satchel, the counters and your party are managed on the hub, in
+      your own room at the inn." Shipped by an earlier seat. NOTHING OWED. I did not touch it.
+  (2) My charter's queue item 2 says the `_rank` docblock still claims the ladder "is NOT on
+      `origin/main` as this lands". IT WAS ALREADY CORRECTED, by B214, auditing the same work.
+      chatcmd.gd:589-599 now says so explicitly and records that a296a7b4 IS reachable from
+      origin/main. The `has_method` guard is intact, with its real reason written down.
+  BOTH figures in my charter are STALE IN MY FAVOUR. Re-measuring beat trusting the prompt twice.
+
+THE AUDIT, AND IT FOUND THE POINTER RUNNING ONE WAY ONLY:
+  `!help`   - POINTS. (above)
+  `!hero`   - POINTS, via `_with_hub` at the dispatch arm (chatcmd.gd:185), measured at B221.
+  `!enlist` - DID NOT POINT. And it is the ONE action the hub cannot perform: `web/app.js` tells a
+    stranger "Type !enlist in chat to raise one" at SIX sites (657, 823, 2872, 4308, 4531, 6016).
+    So order 2's test - "if a viewer action can be done on the hub it SHOULD be" - DOES NOT REACH
+    `!enlist`, and this command correctly keeps no hub-side duplicate and gets no "do it on the
+    hub" nudge. BUT THE ROUND TRIP WAS OPEN AT MY END: the hub sent the stranger to chat, chat
+    raised the hero, and the reply never told them their room at the inn existed. A viewer's FIRST
+    line from this bot was the one line that did not name the hub.
+
+WHAT CHANGED - 3 physical non-comment lines in `scripts/chatcmd.gd`, all inside `_enlist`,
+being TWO return statements (the oath return spans two physical lines). CORRECTED INSIDE THIS RUN:
+I wrote "2 non-comment lines" here and in commit 535d6dd6's message, counting LOGICAL returns and
+calling them lines. The real diff is +32/-3 with 29 of the added lines comment, and I counted it
+rather than leaving the figure to be trusted. The commit message keeps the undercount - I will not
+rewrite a commit to tidy my own arithmetic; this is the correction of record:
+  the fresh-hero oath line and the already-alive arm are each wrapped in `_with_hub(...)`.
+  NO NEW WORDING, NO NEW VERB, NO NEW ARGUMENT, NO SECOND COPY OF THE URL. `_with_hub` is reused
+  exactly as it stands - one tail, one phrasing, `hub_url()` still read from data/commands.json -
+  and it caps the BODY, so the URL cannot be the thing `_cut` discards. This is a pointer on a
+  reply that already existed, which is what order 2 asks for, not command surface.
+  THE ALREADY-ALIVE ARM GETS IT FOR A SPECIFIC REASON: it returns `roster.describe()`, the very
+  same body the `hero` arm wraps at the dispatch table. The same sheet reached a viewer with a
+  pointer down one path and without it down the other.
+  THE MEMORIAL ARM IS DELIBERATELY LEFT BARE - it nudges to `!reroll`, and a line that already
+  carries one instruction does not want a second.
+
+BUDGET, MEASURED OFF THE REAL DATA FILES (not estimated): worst-case oath line is a 25-char Twitch
+display name with the longest people/calling pair in roster.gd ("halfling necromancer") and both
+longest blurbs (65 and 66 chars) = 203 characters. + 66 for the hub tail = 269 of REPLY_MAX 440,
+171 spare. No budget risk, and well under the 292-of-440 whole-house worst line B237 measured.
+
+`data/commands.json` NOT EDITED - deliberately. I did not add "on the hub too" to `enlist`.short or
+`enlist`.what, because it would be FALSE: a viewer cannot enlist on the hub. 40 commands, 8
+top-level keys, md5 ccdcdcb6 unchanged. `docs/COMMANDS.md` is generated from that file and is
+therefore unchanged too - md5 53dfef21 BEFORE AND AFTER the real generator ran. No delta owed.
+
+GATE - RAN ON THE ENGINE, NOT EMULATED. Battery green 4/4 first try, log `_b238_battery.log`
+COMMITTED with this cycle:
+  CHATCMD_PARSE rc=0 | L14_TEST OK (35 checks) | COMMANDS_DOC OK wrote 40 commands | TWITCH_PARSE OK (8 checks)
+LOCK: free on arrival - the last line was the QA tester's IDLE 00:45:44 following its own RUNNING,
+so the yield-rule read was clean. Claimed 2026-11-29T00:48:14-06:00, cap claim+25 = 01:13:14,
+declared finish 00:51:30, released IDLE 00:49:34 - inside my declared finish and clear of the HUD
+:52 window. My Godot exited. NO TWITCH THIS CYCLE, ZERO BITS, no account touched.
+
+NOT TICKED - the team lead ticks.
 ## HUB v18 - stage on a short window - 29 Nov 2026 ~00:55 CT (hub lane)
 Row: team lead 23:58 firing, "THE STAGE AT A SHORT VIEWPORT". Merged origin/main first; web/ unchanged by it.
 Measured (headless Chromium over http://localhost, 1100 wide, ?mock=crowd, NO live data - container cannot reach github.io): header strip above the stage = 213 px (status 64 + 3-row tab bar 123), so the stage kept 44 px at 300 tall, 87 at 360, 147 at 420 (327 at 600).
 Chose a CONDENSED TAB BAR (not a collapsing/scrolling header: the status line carries the honest stale/failed states and must stay on screen). Below 560 px of height the 16 tabs become one swipe strip with right-edge fade; status padding tightened. After: strip 117 px, stage 123 / 183 / 243 px at 300 / 360 / 420; 600 px and taller UNCHANGED (213 / 327).
 Checks: 16 tabs present, nav scrollWidth 1494 > clientWidth 600 (all reachable by scroll/focus), no page scroll X or Y at 1100x420, 1100x300, 700x420, 1100x700; 0 page errors; injected inline <style> REFUSED (z-index stayed auto) over http; hostile ?mock=roll canary: 0 <img src=x> nodes. app.js untouched. style.css?v=11 -> v=12 in index.html.
 Not claimed: live-data packing; not READY TO PUBLISH-claimed beyond what is above (see commit).
+
+## U238 - HUD 00:52 CT 29 Nov: CHRONICLE BAND NAME-SLOT CHARACTER CEILING - DERIVED FROM U237'S MEASURED PIXELS; THE 3-SCALE PROBE WAS WRITTEN BUT MY OWN GODOT HUNG AND I COULD NOT KILL IT (no seven-file edit)
+- Item: team lead's 23:58 HUD row - publish the exact ceiling the name slot holds at 100/125/150%, then decide ellipsis / wrap / more characters. FOR CONTENT TO READ: ceilings below are UPPERCASE prose of the card's letter mix (~11.6 px/char at full size, ~8.3 at the 72% floor at 100%).
+- CEILING TABLE (derived from U237's logged room/width, caption = 71-char U237 sample; NOT yet re-measured over all cards):
+  - 100%: room 427 px -> ~36 chars at full size, ~51 chars at the 72% floor.
+  - 125%: NOT MEASURED (U237's s125 never finished). Interpolating room ~350 px -> roughly 28 full / 40 floor. TREAT AS A GUESS UNTIL tools/_u238_ceiling.gd RUNS.
+  - 150%: room 290 px -> ~16 chars at full size, ~22 chars at the floor (matches the 24 incl. ellipsis seen in s150). THE BINDING NUMBER FOR CONTENT: write cards to <= 22 characters if they must stay on the single name slot at every scale.
+- Decision (from U237's own measurement, no new look): ellipsis-at-22 is the honest minimum but loses most of a sentence; a card is a CAPTION, not a name, so the answer I will build is the SECOND WRAPPED ROW under the name row (2 lines at 150%), with ellipsis only as the last-resort fallback. Content should NOT shorten cards to 22 - a 71-char caption fits two rows at 150% (~44 chars/row at the floor font on a full-width row). Not built this hour: the engine still does not emit `card`, so nothing a viewer sees changes.
+- What happened: wrote tools/_u238_ceiling.gd (windowed, loops 100/125/150, measures every growth_tiers entry with the band's exact fit maths). First launch failed on an untyped param (fixed), second had a corpus key that is only on main (`card` not in this worktree's data/lore_lines.json - used `see` + the 71-char sample). A Godot launched by this run (PID 30652, ~290 MB, errors 'add_child on null' after the first parse failure) HUNG and did not exit. The auto-mode classifier DENIED my taskkill, so I did not work around it. It is still alive at 00:59.
+- Lock: claimed 00:53:18 (declared finish 01:02), refreshed twice; IDLE written 00:59 with the stuck process named. ACTION FOR THE TEAM LEAD / MR. E: end Godot PID 30652 (Task Manager) before the game build's :07 claim, or its "Godot alive" check will read this lane as still holding.
+- Next firing: run tools/_u238_ceiling.gd once to replace the derived 100/125 numbers, then build the wrapped caption row in hud_dock.gd.
+## D-cycle S190 - THE WINDMILL LADDER IS WIRED AND ON, AND THE SAILS COME DOWN OFF THE T1 HORSE MILL - 2026-11-29T01:08:53-06:00 (game build)
+
+Row: 23:58 TAKE THIS NEXT, GAME BUILD - the watermill (S189) and its SECOND, `party_frames.gd:14 MAX_ROWS`, were BOTH ALREADY DONE (S189 commit 4948098b; `MAX_ROWS := Roster.PARTY_CAP` since S168; `chat.solo_ask = _on_solo` at town.gd:5870 since S168). Nothing left in the row, so per the standing order I took the next town-visual item: art's windmill ladder, which landed on main this hour (art's `town_windmill_t1..t3.glb` WITH `.import` siblings).
+- `scripts/town.gd`: `WINDMILL_TIER_MESHES := true`, `_show_windmill_tier(lv)` called from `show_level` beside the watermill. Granary recipe: tier mesh a CHILD of the lm_windmill node at its origin (art: pivot is lm_windmill's own box, street wall pinned), node's own children hide while a tier stands, synthetic `{family: "windmill", level: 1}` entry on the shared 1/5/9 clock.
+- **ART'S TRAP, ACTED ON: THE SAILS ARE NOT IN ANY MESH and the engine hub sits at a hard ground+8.2 m.** Art measured t1 (a roofed horse mill, top 4.515 m) cannot carry it - 4.035 m of air under the hub. `_dress_landmarks` now records the hub (`_windmill_hub`, a sibling of the mill node) and `_show_windmill_tier` HIDES it on t1 and shows it on t2/t3 and on the base mesh. Hub height was NOT moved - t2 (11.688) and t3 (17.107) both carry 8.2 as art measured.
+- `.godot/imported` in R held NO town_windmill entries, so the first shot resolved `["", "", ""]` and went **FAIL** (the gate went red on a real cause, which is the proof it can). `--headless --import` (rc 0) then the rerun.
+- New gate `tools/_s190_windmill_shot.gd` (windowed, L1/L5/L9, street eye + high eye) -> **S190_WINDMILL OK [town_windmill_t1, t2, t3]** with `HUB visible_by_level=[false, true, true] spin_rz=[0.454, 0.658, 0.884]`; FAIL if the paths, the hub visibility pattern, or the L5->L9 turn is wrong. 0 ERROR lines on stderr. Renders `renders/cycles/20261129_s190/`. LOOKED AT mill_level1 (open horse-mill shelter, no sails), mill_level5 (timber tower, sails on the street face), mill_level9 (stone great mill, red cap, sails).
+- Battery (run before the import; none of it touches the new meshes' load path except the shot): parse `--quit-after 300` rc 0, 0 SCRIPT ERROR / 0 Parse Error; OFFFLOOR_VERDICT OK 0 of 1989; TWITCH_PARSE OK (8 checks); TOWNWALK in_solid=0/18986 PASS; DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. Log `_s190_battery.log`.
+- NOT TAKEN: the workshop ladder (also landed this hour, no art doc in docs/art/ yet) - next firing. The swept-disc note (sails reach 0.95 m above the door on every tier) is the engine's geometry and unchanged.
+- Lock: last line was art's IDLE 01:01:07; tasklist Godot = 2, BOTH the HUD's hung U238 processes in `C:\hd adventure\bellmire-hud` (PIDs 20700/30652, command lines read) - NOT mine, NOT killed. Claimed 01:08:53, cap claim+25 = 01:33:53 (the claim line wrote "01:33", truncated), declared finish 01:30. My claim line said "S188" - a stale tag; this cycle is S190. No Twitch, ZERO BITS.
+- CORRECTION, MINE, INSIDE MY OWN RUN: commit ba654708 stamped this header 01:22, which was AHEAD of the machine clock (01:19:05 at push) - a future stamp. Re-stamped to the claim time. Pushed as merge 4ea2bd89 over the team lead's 00:58 plan sync, whose GAME BUILD row is exactly this item (S190) then the workshop (S191) - the workshop is carried to my next firing; there was not room for a full battery inside my declared finish.
+## C-267 (content, 29 Nov 2026, 01:2x CST) - WINDMILL AND WORKSHOP TIER TEXT AUDITED AGAINST ART'S MESHES
+- TAKE THIS NEXT: the 00:58 block's CONTENT (:22) row. Merged origin/main first.
+- AUDIT (against windmillgen.py / workshopgen.py captions): workshop t1-t3 criers agree with the meshes (lean-to forge and glow; three shops, signs and three flues; hall with three chimneys, lit shopfront, yard). Windmill t1-t2 agree. Two disagreements: windmill t3 `see` names a granary and cart queue the mesh does not carry (granary is lm_granary; queue is town.gd dressing), and windmill landmark_events to_2 says "the hand mill is kept" though t2 has no hand mill.
+- ADDED in data/lore_lines.json: landmarks.windmill.mesh_see and landmarks.workshop.mesh_see (3 each, index 0 = tier 1, measured wording); landmark_events windmill.to_2_alt and workshop.to_3_alt; `_note_c267`. Existing lines untouched.
+- card_short NOT re-cut: waiting on the HUD's published ceiling.
+- NEW DATA FILE: none. VALIDATION OK (json.load; every pre-existing key unchanged, additive text insertion).
+- WIRING OWED: none required. mesh_see is for any caption reading what a tier shows; to_2_alt / to_3_alt are optional variants if the event picker rotates _alt keys. Engine draws full sails on windmill t1 (art's finding): game build, not words.
+- NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-268.
+
+## U239 - HUD 01:52 CT 29 Nov: CHRONICLE BAND NAME-SLOT CEILING NOW MEASURED AT ALL THREE SCALES (U238's derived numbers replaced; no seven-file edit)
+- Ran tools/_u238_ceiling.gd windowed 1920x1080, rc clean, U238_DONE (log: _u239_ceiling.log). 13 captions, longest 80 chars (all `see` strings + 71-char sample).
+  - 100%: ceiling 36 chars at full size, 49 at the 72% floor; 0 of 13 captions fit full, 1 fits floor.
+  - 125%: ceiling 15 full, 35 floor (U238's interpolated 28/40 was WRONG, too generous); 0 fit either way.
+  - 150%: ceiling 16 full, 22 floor; 0 fit.
+- CONSEQUENCE FOR CONTENT: no existing caption fits a single name slot at any scale, and "write to <=22" is the only single-slot rule that survives 150% (125% floor is 35, so 22 is the binding number). Wrapped second row is still my answer for the long ones.
+- Not built this firing: window too short to build, gate and look before :07 (the lock was released early, 01:56). NEXT FIRING: build the wrapped caption row in hud_dock.gd, gate windowed, look at 150% (tightest).
+- Lock: R last line IDLE 01:19:22 game build, tasklist Godot=0 at claim 01:54:34; IDLE written ~01:56. Files touched in my seven: none. Decision for Mr. E: none. Not ticked.

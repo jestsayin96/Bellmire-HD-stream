@@ -1420,6 +1420,81 @@ Method: folder walked with `find` (27 files); zip listed with `unzip -Z1`; no fi
 
 ---
 
+## town_windmill_t1 / t2 / t3 (29 Nov 2026, art lane)
+
+**Pack modules used** - Medieval Village MegaKit [Standard], Quaternius,
+**CC0 1.0 Universal**, no attribution required, commercial use permitted:
+`Wall_UnevenBrick_Straight`, `Wall_UnevenBrick_Door_Round`,
+`Wall_UnevenBrick_Window_Thin_Round`, `Window_Thin_Round1`,
+`WindowShutters_Thin_Round_Open`, `WindowShutters_Thin_Round_Closed`,
+`Corner_Exterior_Wood` (t2), `Corner_Exterior_Brick` (t3),
+`DoorFrame_Round_Brick`, `Door_8_Round`, `Roof_Tower_RoundTiles` (t3).
+
+**Derivation is reproducible from `tools/art/windmillgen.py`.** The tiers are
+placed on lm_windmill's own measured contract, every number read off
+`renders/art/town/_glbprobe_all_buildings.json` and restated in the generator's
+header: body 2 x 2 modules (4.0 x 4.0 m), street wall y -2.0, door bay x -1.0
+(bay index 0), authored leaf `Door_8_Round` x -1.0632..0.0884 /
+y -2.0918..-1.8923, overhang 0.7135, plot x +-2.8253 / y +-2.7135, model top
+16.1578, three storeys of 3.1227.
+
+**`Roof_Tower_RoundTiles` is the pack's ONLY tower cap** (confirmed by listing
+all 176 `.gltf` module names in the pack directory, not from memory). It is
+spent on t3, the showpiece tier.
+
+**ORIGINAL, procedurally generated, no pack geometry involved:** the mule's
+trodden ring and thrown rim, the hand mill (bedstone, runner stone, eye,
+spindle, sweep beam and its brace), the stone pad and kerb, the roofed
+horse-mill walk (six ring posts, plates, mono-pitch board deck with one board
+missing and one post out of plumb), t2's vertical board skirt and four corner
+posts, t2's railed reefing stage, t2's boarded cap and its battens, the sacks,
+and (via `granarygen`) the t3 plinth and door ironwork.
+
+**NOTE ON A MODULE DELIBERATELY NOT USED:** `Wall_Plaster_WoodGrid` is the
+pack's only wood-faced wall and would have been the obvious cladding for t2's
+"timber windmill". It is **not used**, because it is one of the unbacked
+lattice openings tracked in `docs/art/TOWN_OPENING_LIST.md` (hole fraction
+0.2157-0.3153). t2's timber is authored instead.
+
+**Nothing from town.gd's sail build is in any committed file.** The sails drawn
+in `renders/art/town/windmill/_engine_sails_sheet.png` are a render-only proxy
+built from town.gd's own constants, created after the glb export and deleted
+before the next tier.
+
+## THE WORKSHOP TIER LADDER - `town_workshop_t1..t3` (29 Nov 2026, art lane)
+
+Built by `tools/art/workshopgen.py`. The derivation is reproducible from that
+file alone: every pack module is named in a builder, placed on the kit's own
+2 m grid through `chapelgen.bay_loc`, and nothing is edited, retopologised or
+re-textured.
+
+| Asset | Author | Licence | Licence file, read off disk | What this ladder uses |
+|---|---|---|---|---|
+| Medieval Village MegaKit [Standard] | Quaternius | **CC0 1.0 Universal** | `_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt` (read verbatim 24 Nov, entry ~line 703 of this file) | 14 modules, used **UNMODIFIED**: `Wall_UnevenBrick_{Straight, Door_Round, Window_Wide_Round, Window_Thin_Round}`, `Corner_Exterior_Wood`, `Corner_Exterior_Brick`, `DoorFrame_Round_Brick`, `Door_2_Round`, `Window_Wide_Round1`, `Window_Thin_Round1`, `WindowShutters_{Wide_Round_Open, Thin_Round_Open}`, `Roof_RoundTiles_8x12`, `Roof_Front_Brick8` |
+| KayKit Adventurers (hero, RENDER ONLY) | Kay Lousberg | CC0 1.0 | recorded earlier in this file | the knight stands in the sheet for scale. He is NOT in any exported `.glb`. |
+
+**PROCEDURAL AND THEREFORE ORIGINAL** - no pack geometry is involved in any of
+these, they are `bmesh`/`lordlib` boxes and cones built from measured numbers:
+the t1 stone pad and kerb, the six-post mono-pitch lean-to (boards, plates,
+the out-of-plumb post and its nailed brace), the anvil and its stump, hammer
+and haft, the stone hearth and its emissive coal bed, the timber-and-daub
+smoke hood, the **sign gantry at x +-2.4** (see below), t2's three pitched
+shop roofs and gable boards, the slim brick flues and t3's three chimneys,
+t3's shopfront awning / rail / hung wares / counter, and t3's covered yard
+(piers, beam, lean-to roof, trestle). `granarygen.plinth` and
+`granarygen.door_bands` and `hallgen.lamp` are this house's own prior
+procedural work, already recorded.
+
+**WHY THE PACK'S `Prop_Chimney` IS NOT USED AND A PROCEDURAL FLUE IS.** The
+module is a single 1.0 x 0.95 m stack sized for a two-storey hall, and
+content's words want *three* slim flues on a one-storey row at t2 and
+*chimneys*, plural, at t3. Substituting three of the pack's stacks would have
+put 1 m chimneys on a 3.1 m shop. The flues are therefore original geometry,
+not a pack derivation, and are claimed as such.
+
+**NOTHING IN ANY PACK WAS DOWNLOADED FOR THIS ITEM.** Both packs named above
+were already on disk and already licence-verified in this file; no new pack
+was fetched, so no new licence page needed reading this run.
 ## PACK CATALOGUE - Animals_Pack_by_Quaternius (29 Nov 2026, pack-catalogue firing)
 
 | Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution | Cleared for use |
@@ -1434,3 +1509,31 @@ Method: folder walked with `find` (27 files); zip listed with `unzip -Z1`; no fi
 **Consequence.** A pack's author name is not its licence, and a folder name is not its licence, exactly as the 20 Nov gate and the `medieval_pack_CC0` trap already say. Until a licence file is found in this pack, or Mr. E rules on it, nothing from it goes into `assets/`. Quaternius's own blanket licence is the likely answer, but it is not read here and not assumed here.
 
 Method: folder walked with `find`; zip listed with Python `zipfile` (names only, nothing extracted); text search with `grep`; binary search with `strings`. No file was copied into `assets/`, re-exported, or modified.
+
+
+## The ordinary town house, shape "a" - tier ladder (art lane, 29 Nov 2026, 01:3x-02:xx CT)
+
+**No new source was introduced by this run and nothing was redistributed.**
+
+`assets/buildings/town_house_a_t{1,2,3}.glb` derive from
+`assets/buildings/mk_house_a.glb`, which is **already recorded above**: Medieval
+Village MegaKit [Standard], **Quaternius, CC0 1.0 Universal**, licence text read
+off disk at
+`_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt`.
+No new pack was opened, downloaded or measured for this item.
+
+| tier | derivation | original or derived |
+|---|---|---|
+| t3 | `mk_house_a.glb` **unchanged in geometry**, re-pivoted to the shared footprint-centre origin and re-exported. No vertex authored. | derived, CC0 source |
+| t2 | the same mesh **reduced**: non-roof geometry clipped at z = 2.95 and the model's own tiled roof translated onto the new wall top and scaled 0.62 in z. Plus a chimney and cap (two boxes, procedural). | derived, CC0 source; chimney original |
+| t1 | **authored from nothing** - daub walls, corner posts, gable ends, a two-slope thatch solid, a salvaged tile ridge, a tile apron, a plank door and a patch board, all built with bmesh from explicit vertices. No pack geometry is present in this file. | **original (procedural)** |
+
+**THE DERIVATION IS REPRODUCIBLE FROM `tools/art/housegen.py` ALONE** - the
+standard the tier-5 spear set. The file names the source glb, the clip height
+(`T2_CUT = 2.95`), the roof squash (`T2_ROOF_Z = 0.62`) and the shared pivot
+rule, so every tier can be regenerated from the CC0 original by one command.
+
+The meshes carry **material names only** (`MI_*`, town.gd's `KIT_MAT_NAMES`) and
+rely on the project's own shared `.tres` materials, whose texture provenance is
+the Medieval Village MegaKit entry already logged above. t1's thatch uses
+`MI_Grass` and its daub `MI_Dirt`, both already in that set.

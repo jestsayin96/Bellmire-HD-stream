@@ -184,9 +184,9 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "enlist":   out = _enlist(user_id, display, arg, arg2)
         "hero":     out = _needs(user_id, func(): return _with_hub(roster.describe(user_id) + _dur_tail(user_id)))
         "inventory", "inv", "bag", "items":
-                    out = _needs(user_id, func(): return inventory(user_id))
-        "weapon":   out = _needs(user_id, func(): return _weapon_line(user_id))
-        "armour":   out = _needs(user_id, func(): return _armour_line(user_id))
+                    out = _needs(user_id, func(): return _with_hub(inventory(user_id)))
+        "weapon":   out = _needs(user_id, func(): return _with_hub(_weapon_line(user_id)))
+        "armour":   out = _needs(user_id, func(): return _with_hub(_armour_line(user_id)))
         "delve":    out = _delve(user_id)
         "muster", "mustered":
                     out = _muster(user_id)
@@ -195,7 +195,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "solo", "alone":
                     out = _solo(user_id)
         "rank", "ranked", "ladder":
-                    out = _needs(user_id, func(): return _rank(user_id))
+                    out = _needs(user_id, func(): return _with_hub(_rank(user_id)))
         "fish":     out = _needs(user_id, func():
                         wants_fish.emit(user_id)
                         return "%s heads for the docks with a rod." % roster.get_hero(user_id)["name"])
@@ -377,6 +377,43 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> Str
         _:
             return _spot(uid, "points", Spotlight.POINTS_S, "redeemed Spotlight")
 
+## ---- B238: THE AUDIT OF THE THREE MINIMAL COMMANDS (row of 23:58 CT, 28 Nov; DIRECTIVE
+## sup-nov27-2340 "the hub is the primary interface, not chat"). I audited `!enlist`, `!hero` and
+## `!help` against the hub's own dashboard and found TWO of the three already pointing and the
+## THIRD pointing the wrong way round.
+##   `!help` - POINTS ALREADY. `help`.short ends "On the hub too, under Commands." and `help`.what
+##     carries the directive's own sentence ("gear, the satchel, the counters and your party are
+##     managed on the hub, in your own room at the inn"). Nothing owed; the queue row that asked
+##     for this was asking for work already shipped, and I checked the file before redoing it.
+##   `!hero` - POINTS ALREADY, through `_with_hub` at the dispatch arm (B221 measured it).
+##   `!enlist` - DID NOT POINT, AND IT IS THE ONE COMMAND THE HUB CANNOT DO. `web/app.js` tells a
+##     stranger "Type !enlist in chat to raise one" in SIX separate places with SIX DISTINCT
+##     WORDINGS (657, 823, 2872, 4308, 4531, 6029). CORRECTED AT B239, AND THE CORRECTION IS THE
+##     TEAM LEAD'S (row of 01:45 CT, 29 Nov): this block first said "six sites, five wordings" and
+##     cited 6016. BOTH halves were wrong. I re-grepped the live `web/app.js` myself rather than
+##     take the row on trust: the sixth site is at 6029, not 6016 - 6016 was the same site before
+##     the hub lane moved the file - and the six sentences are all different from one another
+##     ("No heroes yet.", "No living heroes yet.", the two signed-in-as refusals at 2872 and 4308,
+##     the season line at 4531, and the roll line at 6029). 2182 is NOT a seventh site: it is the
+##     command sheet's own `enlist` entry, not a nudge. THE FIX BELOW IS UNAFFECTED - only the
+##     count was off. So the directive's test ("if a viewer action can be
+##     done on the hub it SHOULD be") does NOT reach `!enlist`: enlisting is the one action the hub
+##     routes INTO chat, which is why this command keeps no hub-side duplicate and gets no
+##     "do it on the hub" nudge. BUT THE ROUND TRIP WAS OPEN AT THIS END: the hub sent the stranger
+##     to chat, chat raised the hero, and the reply never told them their room at the inn existed.
+##     A viewer's FIRST line from this bot was the one line that did not name the hub.
+## THE FIX IS THE EXISTING IDIOM AND NO NEW WORDING. `_with_hub` is reused UNCHANGED - one tail,
+## one phrasing, one copy of the URL (still `hub_url()` out of data/commands.json), and it caps the
+## BODY so the URL cannot be the thing `_cut` discards. THIS IS NOT NEW COMMAND SURFACE: no verb,
+## no argument, no hub-side duplicate - it is a pointer on a reply that already existed, which is
+## what order 2 asks for. Measured off the real data files, worst case: a 25-char display name with
+## the longest people/calling pair ("halfling necromancer") and both longest blurbs is 203
+## characters, + 66 for the tail = 269 of REPLY_MAX 440, 171 spare. No budget risk.
+## THE ALREADY-ALIVE ARM GETS IT TOO, for one reason: it returns `roster.describe()`, the very same
+## body the `hero` arm wraps in `_with_hub` at the dispatch table. The same sheet reached a viewer
+## with a pointer down one path and without it down the other. The memorial arm is deliberately
+## LEFT BARE - it nudges to `!reroll`, and a line that already carries one instruction does not
+## want a second.
 func _enlist(user_id: String, display: String, cls: String, species := "") -> String:
     # L5: !enlist <class> <species>, either way round ("!enlist dwarf knight" too)
     if Roster.SPECIES.has(cls) and (species == "" or Roster.CLASSES.has(species)):
@@ -387,15 +424,15 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
         return "No such people in the valley. Try: %s." % ", ".join(Roster.SPECIES.keys())
     var h := roster.get_hero(user_id)
     if not h.is_empty() and roster.is_alive(user_id):
-        return roster.describe(user_id)
+        return _with_hub(roster.describe(user_id))
     if not h.is_empty():
         return "%s lies in the memorial. !reroll to raise a new hero." % h["name"]
     if display == "":
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
     var sp := Roster.species_of(nh)
-    return "%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
-        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]]
+    return _with_hub("%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
+        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]])
 
 func _delve(user_id: String) -> String:
     var gate := _needs(user_id, func(): return "ok")
@@ -699,6 +736,68 @@ static func _hub_tail() -> String:
 ## since L68 (see `var body := CATCHUP_MAX - tail.length()` and `_cut(out, body) + tail`). This is
 ## that same idiom, named, for the one other site that can overflow. The wording is UNCHANGED.
 ## No-op when the body already fits: _cut returns its input untouched at or under the budget.
+##
+## ---- B239: THE POINTER SWEEP, ACROSS THE REST OF THE SURFACE (row of 01:45 CT, 29 Nov; same
+## DIRECTIVE sup-nov27-2340). B238 audited the three minimal commands; the row then asked the same
+## question of everything else this lane ships. The directive's own sentence names what the hub
+## does - "gear, inventory, quests, party, or anything that could be done on the hub" - so the
+## commands whose WHOLE JOB is showing a viewer their own kit or their own standing are the ones
+## that should end by naming the room where that sheet actually lives. FOUR ARMS TAKE THE TAIL
+## THIS CYCLE, all read-only, all through `_with_hub` UNCHANGED - no new verb, no new argument, no
+## new wording, and nothing shipped is reverted: every one of these stays a working fallback, which
+## is what order 2 asks for.
+##   `inventory`/`inv`/`bag`/`items`, `weapon`, `armour`, `rank`/`ranked`/`ladder`.
+## THE ARITHMETIC, MEASURED OFF THE REAL DATA FILES, NOT ASSUMED. Twitch display names cap at 25.
+## `_hub_tail()` is 66 characters, so `_with_hub` cuts the BODY at REPLY_MAX 440 - 66 = 374.
+##   `!weapon`  - 25 name + 26 longest weapon name in data/items.json ("Charcoal-Burner's
+##     Greataxe", of 107) + 9 "very rare" + 11 "plain steel" + 1 tier + 4 dice_str ("%dd%d") + 29
+##     literal = 105. 105 + 66 = 171 of 440. 269 SPARE, and 105 is under 374 so the body is NEVER
+##     cut: the pointer costs this command nothing.
+##   `!armour`  - 25 + 28 longest armour name ("Apprentice's Threadbare Robe", of 33) + 9 + 14
+##     "scarwoven mail" + 1 tier + 2 AC + 30 literal = 109. 109 + 66 = 175 of 440. 265 SPARE,
+##     likewise never cut.
+##   `!rank`    - 25 + 2 letter + 4 score + 4 need + 2 letter + 30 literal = 67. 67 + 66 = 133 of
+##     440. 307 SPARE, never cut. (The ladder itself is still the ENGINE'S - this command computes
+##     nothing, and the has_method guard below stays.)
+##   `!inventory` - THE ONE THAT CAN OVERFLOW, AND IT ALREADY DOES TODAY, WHICH IS THE WHOLE
+##     ARGUMENT FOR THE TAIL. brews_line() joins one bit PER DISTINCT BREW HELD and
+##     data/potions.json carries 232 of them (longest "The Wallwright's Last Mortar", 28); worn_line
+##     joins every accessory and cosmetic, and the longest cosmetic name is 33 ("Kindling Banner
+##     (first-beam gold)"). A typical hero lands near 230 characters and is untouched. A heavily
+##     laden one passes 440 WITH NO TAIL AT ALL TODAY, so safe_line()'s `_cut` already takes the
+##     end of it and the viewer gets a truncated satchel and no idea where to read the rest.
+##     `_with_hub` moves that cut from 440 to 374 and GUARANTEES the 66-char pointer survives it.
+##     That is the same trade B221 made for `!hero` (describe() reaching 504) and it is the right
+##     way round: when chat cannot hold the sheet, the line's last job is to say where the sheet is.
+## WHAT I DID NOT TOUCH, AND WHY - EACH FOR A STATED REASON, NOT FOR LACK OF TIME:
+##   `!satchel`/`!sell`/`!prices`, `!caravan`, `!festival` POINT ALREADY, through `_hub_tail()`
+##     directly. `!hub`/`!site`/`!guildhall` IS the pointer. `!help` and `!hero` were settled at
+##     B238/B221. I checked each before touching it; none was redone.
+##   `!muster` and `!solo` ARE LEFT BARE ON PURPOSE. Both are measured safe (muster worst case 10
+##     names at 25 + head + the full-muster tail = 342, under 374), so this is a judgement and not
+##     a budget refusal: neither is hero MANAGEMENT. !muster answers a bystander's question about
+##     the queue at the dungeon mouth and !solo is a hero walking out the gate - the hub manages
+##     neither, so a "manage it on the hub" pointer would be pointing at nothing.
+##   `!party` IS LEFT BARE, AND HERE THE REASON IS A STRUCTURAL ONE THE NEXT SEAT MUST KNOW
+##     BEFORE IT REACHES FOR THIS. Party management IS named by the directive and the budget is
+##     fine (roster.party_line worst case is 25 + 10 names at 25 + 21 literal + 18 separators = 315,
+##     under 374). THE BLOCKER IS THIS FILE'S OWN COMMANDS_DATA NEEDS_HERO GUARD. That guard reads
+##     the dispatch table, and for a case with no `_needs(` in its body it recovers the handler by
+##     finding "out = " and taking everything up to the FIRST "(" - then checks THAT function's body
+##     for `_needs(`. `party` dispatches as `out = _party(user_id, arg, arg2)` and is gated INSIDE
+##     `_party`. So writing `out = _with_hub(_party(...))` makes the guard extract `_with_hub`,
+##     find no `_needs(` in it, judge `party` UNGATED, and go RED against the published
+##     `needs_hero: true` - while the command's real gate is untouched. The four arms above are
+##     safe from this precisely because they keep `_needs(` in the case body and the wrap goes
+##     INSIDE the closure, which is the shape the `hero` arm has had since B221. ANY future pointer
+##     on an arm that dispatches straight to a handler must be wrapped at that handler's OWN return
+##     sites, never at the dispatch line. I am not reaching into `_party`'s twelve returns for a
+##     tail this hour; it is a real item and it is stated here rather than silently skipped.
+## ONE AUDIT FINDING, AGAINST MY OWN QUEUE: the row carried to me says the `_rank` docblock still
+## claims the ladder "is NOT on origin/main as this lands" and that the comment is stale. IT IS NOT
+## STALE - B214 ALREADY CORRECTED IT, in the docblock that now stands above `_rank`, and that
+## correction names the merge and says it was verified by grepping origin/main. Nothing was owed
+## there and I changed nothing. I checked before rewriting a comment that had already been fixed.
 static func _with_hub(body: String) -> String:
     var t := _hub_tail()
     return _cut(body, REPLY_MAX - t.length()) + t

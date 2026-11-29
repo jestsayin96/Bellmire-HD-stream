@@ -209,6 +209,37 @@ var _chapel_node: Node3D = null
 var _chapel_dress: Array = []
 var _chapel_mesh: Node3D = null
 var _chapel_path := ""
+## S189: the watermill wears art's tier meshes (assets/buildings/town_watermill_t1..t3.glb,
+## watermillgen.py, docs/art/TOWN_WATERMILL_LADDER.md). Art's pivot IS lm_watermill's own (plot
+## +-4.12 x +-4.85, the same box), the street wall is pinned and the door bay never moves, and all
+## three hold the 8.0 m depth so the wheel stays on the back wall - so, as the granary, the tier
+## mesh is a CHILD of the lm_watermill node at its origin. THE WHEEL IS NOT IN ANY MESH: it is
+## built by _watermill_at as a SIBLING of the mill node (parented to the town root), so hiding the
+## node's own children never touches it. T1 has no door and no walls by spec - not a fault.
+## Tier = tier_of on a synthetic {family: "watermill", level: 1} entry (the shared 1/5/9 clock).
+## Only the town's own mill (_build_watermill) wears it; the valley's Ford Mill keeps lm_watermill.
+const WATERMILL_TIER_MESHES := true   # S189: ON - rendered at L1/L5/L9 with the wheel turning
+var watermill_tier_on := WATERMILL_TIER_MESHES
+var _watermill_node: Node3D = null
+var _watermill_wheel: Node3D = null
+var _watermill_mesh: Node3D = null
+var _watermill_path := ""
+var _watermill_last: Array = []       # [house, wheel] of the most recent _watermill_at
+## S190: the windmill wears art's tier meshes (assets/buildings/town_windmill_t1..t3.glb,
+## windmillgen.py, docs/art/TOWN_WINDMILL_LADDER.md). Art's pivot IS lm_windmill's own (plot
+## x +-2.8253, y +-2.7135, street wall pinned), so - as the granary - the tier mesh is a CHILD of
+## the lm_windmill node at its origin and growth.gd's visibility on that node still governs.
+## THE SAILS ARE NOT IN ANY MESH: _dress_landmarks builds the hub as a SIBLING of the mill node
+## (parented to the town root) at ground + 8.2 m. Art measured t2 (top 11.688) and t3 (17.107)
+## carry that hub and t1 (a roofed horse mill, top 4.515) does NOT - 4.035 m of air under it - so
+## the hub HIDES while t1 stands and shows on t2/t3. Tier = tier_of on a synthetic
+## {family: "windmill", level: 1} entry (the shared 1/5/9 clock). OFF = lm_windmill.glb + sails.
+const WINDMILL_TIER_MESHES := true    # S190: ON - rendered at L1/L5/L9 and looked at
+var windmill_tier_on := WINDMILL_TIER_MESHES
+var _windmill_node: Node3D = null
+var _windmill_hub: Node3D = null
+var _windmill_mesh: Node3D = null
+var _windmill_path := ""
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1152,6 +1183,8 @@ func show_level(lv: int, quiet := false) -> void:
     _show_barracks_tier(lv)           # S180: and for the barracks
     _show_granary_tier(lv)            # S187: and for the granary
     _show_chapel_tier(lv)             # S188: and for the chapel
+    _show_watermill_tier(lv)          # S189: and for the town's watermill (the wheel is untouched)
+    _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1404,6 +1437,64 @@ func _show_granary_tier(lv: int) -> void:
     var gs: Vector3 = _granary_node.scale
     _granary_mesh.scale = Vector3(1.0 / gs.x, 1.0 / gs.y, 1.0 / gs.z)
     _granary_node.add_child(_granary_mesh)
+
+## S189: swap the town watermill to its tier mesh for this level (see WATERMILL_TIER_MESHES).
+## Same recipe as the granary; the wheel is a sibling of _watermill_node and is never hidden here.
+func _show_watermill_tier(lv: int) -> void:
+    if not watermill_tier_on or not is_instance_valid(_watermill_node) or not _tiers_ready():
+        return
+    var e := {"family": "watermill", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _watermill_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _watermill_mesh != null:
+        _watermill_mesh.queue_free()
+        _watermill_mesh = null
+    _watermill_path = path
+    for c in _watermill_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _watermill_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_watermill's own pivot; undo any scale on the landmark node
+    var ws: Vector3 = _watermill_node.scale
+    _watermill_mesh.scale = Vector3(1.0 / ws.x, 1.0 / ws.y, 1.0 / ws.z)
+    _watermill_node.add_child(_watermill_mesh)
+
+## S190: swap the windmill to its tier mesh for this level (see WINDMILL_TIER_MESHES).
+## Same recipe as the granary; the sail hub is a sibling of _windmill_node and only its
+## visibility is set here - off on t1 (no tower to carry it), on for t2/t3 and for the base mesh.
+func _show_windmill_tier(lv: int) -> void:
+    if not windmill_tier_on or not is_instance_valid(_windmill_node) or not _tiers_ready():
+        return
+    var e := {"family": "windmill", "level": 1}
+    var t: int = tiers.tier_of(e, lv)
+    var path: String = tiers.mesh_for(e, t)
+    if is_instance_valid(_windmill_hub):
+        _windmill_hub.visible = path == "" or not path.ends_with("_t1.glb")
+    if path == _windmill_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _windmill_mesh != null:
+        _windmill_mesh.queue_free()
+        _windmill_mesh = null
+    _windmill_path = path
+    for c in _windmill_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _windmill_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_windmill's own pivot; undo any scale on the landmark node
+    var ms: Vector3 = _windmill_node.scale
+    _windmill_mesh.scale = Vector3(1.0 / ms.x, 1.0 / ms.y, 1.0 / ms.z)
+    _windmill_node.add_child(_windmill_mesh)
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:
@@ -2456,6 +2547,8 @@ func _dress_landmarks() -> void:
                 hub.position = Vector3(hp.x, g + 8.2, hp.z)
                 hub.rotation.y = yaw
                 add_child(hub)
+                _windmill_node = plot.get("node", null)   # S190: the tier mesh hangs under it
+                _windmill_hub = hub                        # S190: hidden on the t1 horse mill
                 var sail := StandardMaterial3D.new()
                 sail.albedo_color = Color(0.74, 0.66, 0.52)
                 sail.roughness = 0.95
@@ -2549,6 +2642,9 @@ func _build_watermill() -> void:
         var pos := _watermill_at(float(xx))
         if pos != Vector3.ZERO:
             landmarks["lm_watermill"] = [pos, Vector3(0, 0, 1)]
+            if _watermill_last.size() == 2:          # S189: the town's own mill wears the ladder
+                _watermill_node = _watermill_last[0]
+                _watermill_wheel = _watermill_last[1]
             return
 
 ## a watermill on the far (south) bank at x: house, plinth, turning wheel.
@@ -2621,6 +2717,7 @@ func _watermill_at(x: float) -> Vector3:
     wheel.add_child(axle)
     _spinners.append([spin, Vector3(1, 0, 0), -0.6])
     _objs.append([pos, maxf(dep, _width_of("lm_watermill")) * 0.6 + 2.0])
+    _watermill_last = [h, wheel]
     return pos
 
 ## ---------------------------------------------------------------- outworks

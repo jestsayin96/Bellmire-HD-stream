@@ -1244,8 +1244,20 @@ func _on_twitch_reply(user_login: String, text: String) -> void:
         _say_log("TWITCH_EVENTSUB chat skipped (queue full, dropped oldest) @%s: %s" % [String(dropped[0]), String(dropped[1])])
     _chat_q.append([user_login, t, Time.get_unix_time_from_system()])
 
+## S184: a line for the whole room, not an answer to one viewer (the town rising - ChatCmd.
+## town_rise_line). Same queue, pacing, stale drop and dry-run hold as a reply; an empty login is
+## what marks it, so chat_line_for posts it with no "@" prefix.
+func announce(text: String) -> void:
+    var t := text.strip_edges()
+    if t == "":
+        return
+    if _chat_q.size() >= CHAT_QUEUE_MAX:
+        var dropped: Array = _chat_q.pop_front()
+        _say_log("TWITCH_EVENTSUB chat skipped (queue full, dropped oldest) @%s: %s" % [String(dropped[0]), String(dropped[1])])
+    _chat_q.append(["", t, Time.get_unix_time_from_system()])
+
 func chat_line_for(user_login: String, text: String) -> String:
-    var m := "@%s %s" % [user_login, text]
+    var m := text if user_login == "" else "@%s %s" % [user_login, text]
     if m.length() > CHAT_MAX_LEN:
         m = m.left(CHAT_MAX_LEN - 3) + "..."
     return m

@@ -180,6 +180,22 @@ var _barracks_node: Node3D = null
 var _barracks_dress: Array = []
 var _barracks_mesh: Node3D = null
 var _barracks_path := ""
+## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
+## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
+## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
+## bands are L1-3 -> t1, L4-7 -> t2, L8-11 -> t3, L12+ -> t4, read off stage_index(), never a
+## second copy. The well owns the square's centre, so the market stands on the stall ring slot
+## with the most room to the nearest house, its front (+Z) to the well; that slot's stall prop
+## hides under it (its nav carve and merchant post stay). OFF = the procedural stall ring, unchanged.
+const MARKET_TIER_MESHES := false     # S184: OFF until the L1/L4/L8/L12 render is looked at
+var market_tier_on := MARKET_TIER_MESHES
+var _market_slot := -1
+var _market_slot_at := Vector3.ZERO
+var _market_slot_yaw := 0.0
+var _market_slot_prop: Node3D = null
+var _market_mesh: Node3D = null
+var _market_path := ""
+var _stall_nodes: Array = []   # S184: the stall ring's prop nodes, in _stalls order
 var _scar := Vector3.ZERO      # centre of the wild-magic scar (dungeon mouth beyond it)
 var _north_from := Vector3.ZERO  # where the Delvers' Road leaves the ring
 var _scar_info := {}
@@ -1102,6 +1118,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_hall_tier(lv)               # S178: same rule for the Chief's Hall
     _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
     _show_barracks_tier(lv)           # S180: and for the barracks
+    _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
     if not quiet and lv > _tiers_level:
@@ -1138,6 +1155,13 @@ func _cry_tiers(a: int, b: int) -> void:
             break
         feed.append(String(r["crier"]))
         n += 1
+    # S184: the chat bot's B231 half - one line for the room in content's crier words. Only live
+    # play has a TwitchEventSub child (the gates never start Twitch), and its queue does the pacing.
+    var es := get_node_or_null("TwitchEventSub")
+    if es != null and es.has_method("announce") and chat != null and chat.has_method("town_rise_line"):
+        var line := String(chat.call("town_rise_line", rows, b))
+        if line != "":
+            es.call("announce", line)
 
 ## S173: lazy reader shared by the crier and the well (one setup, never repeated on failure)
 var _tiers_tried := false
@@ -1288,6 +1312,65 @@ func _show_barracks_tier(lv: int) -> void:
         return
     _barracks_mesh = (ps as PackedScene).instantiate()
     _barracks_node.add_child(_barracks_mesh)
+
+## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
+func _pick_market_slot() -> bool:
+    if _market_slot >= 0:
+        return true
+    if _stalls.is_empty() or _market_pos == Vector3.ZERO:
+        return false
+    var best := -1
+    var room := -1.0
+    for i in range(_stalls.size()):
+        var sp: Vector3 = _stalls[i][0]
+        var near := INF
+        for pl in plots:
+            var nd = pl.get("node", null)
+            if is_instance_valid(nd) and nd is Node3D:
+                var q: Vector3 = (nd as Node3D).global_position
+                near = minf(near, Vector2(q.x - sp.x, q.z - sp.z).length())
+        if near > room:
+            room = near
+            best = i
+    if best < 0:
+        return false
+    _market_slot = best
+    var at: Vector3 = _stalls[best][0]
+    _market_slot_at = Vector3(at.x, height_at(at.x, at.z), at.z)
+    _market_slot_yaw = float(_stalls[best][1])
+    if best < _stall_nodes.size() and is_instance_valid(_stall_nodes[best]):
+        _market_slot_prop = _stall_nodes[best]
+    print("S184_MARKET slot=%d at=%s room=%.1f m" % [best, str(_market_slot_at), room])
+    return true
+
+## S184: swap the market slot to its stage mesh for this level (see MARKET_TIER_MESHES).
+func _show_market_tier(lv: int) -> void:
+    if not market_tier_on or not _tiers_ready() or not _pick_market_slot():
+        return
+    var ib: int = tiers.stage_index("market_growth", lv)
+    var path := ""
+    for k in range(mini(ib, 4), 0, -1):
+        var p: String = "res://assets/buildings/town_market_t%d.glb" % k
+        if tiers._has_mesh(p):
+            path = p
+            break
+    if path == _market_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return                         # unloadable: keep whatever stands now
+    if _market_mesh != null:
+        _market_mesh.queue_free()
+        _market_mesh = null
+    _market_path = path
+    if is_instance_valid(_market_slot_prop):
+        _market_slot_prop.visible = path == ""
+    if path == "":
+        return
+    _market_mesh = (ps as PackedScene).instantiate()
+    _market_mesh.position = _market_slot_at
+    _market_mesh.rotation.y = _market_slot_yaw
+    add_child(_market_mesh)
 
 ## ---------------------------------------------------------------- dressing
 func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
@@ -1483,7 +1566,9 @@ func _dress_square() -> void:
         var sp := c + dir * 13.5
         var face := atan2(-dir.x, -dir.z)        # front (+Z) toward the well
         var stall := "Stall_Empty" if i % 2 == 0 else "Stall_Cart_Empty"
-        _props_made += int(_spawn(PROPS, stall, sp, face))
+        var made_stall := _spawn(PROPS, stall, sp, face)
+        _props_made += int(made_stall)
+        _stall_nodes.append(get_child(get_child_count() - 1) if made_stall else null)
         _stalls.append([sp, face])
         _objs.append([sp, 2.6])
         var goods := ["Barrel_Apples", "FarmCrate_Apple", "FarmCrate_Carrot", "Crate_Wooden", "Barrel"]

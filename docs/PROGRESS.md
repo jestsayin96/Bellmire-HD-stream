@@ -5180,3 +5180,33 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   OFFFLOOR_VERDICT OK 0 of 2191; S41_TEST OK 15 of 15; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR;
   TOWNWALK in_solid=0/18031 (0.000%) raid_in_solid=0/5791 (0.000%) PASS, 0 SCRIPT ERROR (~3 min wall this time).
   No Twitch test, ZERO BITS. Not ticked - the team lead ticks.
+
+## D-cycle - S184 THE MARKET'S FOUR-STAGE LADDER WIRED (OFF, RENDERED, LOOKED) + THE TOWN-RISE LINE POSTED TO CHAT, 2026-11-28 19:08-19:3x CST (game build)
+- ROW (18:58 TAKE THIS NEXT): "WIRE ART'S MARKET LADDER INTO THE TOWN, THEN CALL THE CRIER." Both halves done in town.gd.
+- MARKET (town.gd, backup town.gd.bak_s184): `MARKET_TIER_MESHES` + `market_tier_on` + `_pick_market_slot()` + `_show_market_tier(lv)`
+  behind `_tiers_ready()`, called from show_level beside the other four. THE BANDS, SAID OUT LOUD: they are CONTENT'S clock,
+  lore_lines town_buildings.market_growth levels 1 / 4 / 8 / 12, read through `tiers.stage_index("market_growth", lv)` (the well's
+  rule, no second copy): L1-3 -> t1, L4-7 -> t2, L8-11 -> t3, L12+ -> t4. PLACEMENT: the well owns the square's centre, so the
+  market stands on the stall-ring slot with the most room to the nearest house (slot 2, 21.1 m clear), front to the well, at the
+  shared footprint-centre pivot; that slot's stall prop hides under it (its nav carve and merchant post stay). Unloadable -> stays.
+- NEW tools/_s184_market_shot.gd (windowed, forces market_tier_on): `S184_MARKET OK [t1, t2, t3, t4]`, 0 ERROR lines.
+  FIRST RUN loaded nothing - R's import cache had no town_market_*.scn (art imported in ITS worktree). `--headless --import` in R
+  fixed it; the unloadable path kept the stall exactly as designed, no crash. I LOOKED at market_level1/8/12 and top_level12
+  (renders/cycles/20261128_s184/): t1's trestles read on the square; t4's 28 stalls and hall stand on the cobbles, clear of every
+  house and of the road, front to the crowd.
+- WHY THE CONST STAYS OFF, MY CALL AND SAID PLAINLY: the tier mesh is a visual child with NO nav carve (like hall/barracks), but
+  unlike them it stands on the OPEN square where the crowd, the festival and the merchants mill - in market_level12 townsfolk are
+  standing inside the stall rows. A 14.7 x 9.3 m district people walk through is worse on stream than the stall ring. NEXT SLICE:
+  carve the stage's footprint into TownNav (per stage, or t4's at setup), re-run TOWNWALK, then flip.
+- CRIER (B231's second half): twitch_eventsub.gd NEW `announce(text)` - same queue, pacing, stale drop and dry-run hold as a reply;
+  an empty login marks it and chat_line_for posts it with no "@". town.gd `_cry_tiers` now calls `chat.town_rise_line(rows, b)`
+  (has_method-guarded) and hands the line to TwitchEventSub.announce. Only live play has that node; the gates never start Twitch.
+  Content's four market crier lines ALREADY EXIST in market_growth.stages[*].crier, so content's 19:22 row has them written.
+- Not committed: project.godot and the town_hall_*.jpg.import re-import noise (not mine).
+- GATES (verdict lines, JESTS_NO_TWITCH=1, build/_s184_logs/): import ran; parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error;
+  TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 1930; S184_MARKET OK [t1..t4]; DELVE_TEST OK ran 9001 frames, floor reached 2,
+  0 SCRIPT ERROR. TOWNWALK: NO VERDICT LINE - RED BY COORDINATION 15, SAID PLAINLY. It ran 0 SCRIPT ERROR to T=40s
+  (in_solid=0, stuck_on_route=0) at the ~4x-slow rate S181/S182 saw (7200 frames would end ~19:43), and I STOPPED IT at ~19:30 to
+  release inside claim+25. This cycle cannot reach it: MARKET_TIER_MESHES is false and announce() needs a TwitchEventSub node the
+  --script gates never create. The verdict is owed next firing, with the nav carve that will flip the market ON.
+  No Twitch test, ZERO BITS. Not ticked - the team lead ticks.

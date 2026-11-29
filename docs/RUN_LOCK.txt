@@ -1990,3 +1990,18 @@ IDLE 2026-11-28T17:54:03-06:00 - HUD U231: headless parse only after a comment-o
 
 RUNNING 2026-11-28T18:08:39-06:00 (game build S181: claim 2026-11-28T18:08:39-06:00, cap claim+25 = 2026-11-28T18:33:39-06:00, DECLARED FINISH 2026-11-28T18:33:00-06:00; no Twitch, ZERO BITS)
 IDLE 2026-11-28T18:17:41-06:00 - game build S183: System 41 engine reader in economy.gd + tools/_s41_test.gd (S41_TEST OK 15 of 15), all gates green incl. TOWNWALK PASS. Claim 18:08:39, cap claim+25 = 18:33:39, declared finish 18:33:00, released inside it. My Godot exited. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-28T18:42:15-06:00 (QA tester: gate batteries headless; claim 2026-11-28T18:42:15-06:00, DECLARED FINISH 2026-11-28T18:51:15-06:00; no Twitch, ZERO BITS)
+IDLE 2026-11-28T18:49:45-06:00 - QA tester: gate batteries done; my Godot exited (none running). Claim 18:42:15. No Twitch, ZERO BITS. (QA tester)
+
+RUNNING 2026-11-28T18:53:31-06:00 (HUD U232 windowed 150% cap-1 render of fixed _trim_index; claim 2026-11-28T18:53:31-06:00, DECLARED FINISH 2026-11-28T19:00:31-06:00, cap claim+15; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T18:56:01-06:00 - HUD U232: windowed 150% card-up probe done (tools/_u232_cap1.gd, U232_DONE fails=1). Claim 2026-11-28T18:53:31-06:00. My Godot exited. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-28T18:56:24-06:00 (HUD U232b windowed re-run with priority print; claim 2026-11-28T18:56:24-06:00, DECLARED FINISH 2026-11-28T19:00:24-06:00, cap claim+15; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T18:58:36-06:00 - HUD U232b: probe re-run done, U232_DONE fails=1 proved a probe-classification artifact (both lines pri=1). Claim 2026-11-28T18:56:24-06:00. My Godot exited. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-28T18:59:17-06:00 (art: headless import scan to generate .glb.import siblings for the four town_market_t*.glb; claim 2026-11-28T18:59:17-06:00, cap claim+15 = 2026-11-28T19:14:17-06:00, DECLARED FINISH 2026-11-28T19:04:17-06:00 - clear of the game build :07; no Twitch, ZERO BITS)
+IDLE 2026-11-28T19:00:47-06:00 - art: headless --import on the art worktree generated the four town_market_t1..t4.glb.import siblings (verified on disk). Claim 2026-11-28T18:59:17-06:00, cap 19:14:17, declared finish 19:04:17, released inside it and clear of the game build :07. My Godot exited. No Twitch, ZERO BITS. (art)
+RUNNING 2026-11-28T19:08:30-06:00 (game build: claim 2026-11-28T19:08:30-06:00, cap claim+25 = 19:33:30, DECLARED FINISH 19:32:30; fetch/merge + next town item; no Twitch, ZERO BITS) (game build)

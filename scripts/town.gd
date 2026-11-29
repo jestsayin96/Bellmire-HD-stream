@@ -195,6 +195,8 @@ var _market_slot_yaw := 0.0
 var _market_slot_prop: Node3D = null
 var _market_mesh: Node3D = null
 var _market_path := ""
+var _market_rect: Array = []          # S185: the stage's footprint in _solid_rects (carved into the nav)
+var market_rebakes := 0
 var _stall_nodes: Array = []   # S184: the stall ring's prop nodes, in _stalls order
 var _scar := Vector3.ZERO      # centre of the wild-magic scar (dungeon mouth beyond it)
 var _north_from := Vector3.ZERO  # where the Delvers' Road leaves the ring
@@ -1366,11 +1368,34 @@ func _show_market_tier(lv: int) -> void:
     if is_instance_valid(_market_slot_prop):
         _market_slot_prop.visible = path == ""
     if path == "":
+        _market_carve()
         return
     _market_mesh = (ps as PackedScene).instantiate()
     _market_mesh.position = _market_slot_at
     _market_mesh.rotation.y = _market_slot_yaw
     add_child(_market_mesh)
+    _market_carve()
+
+## S185: the stage is a district people walk AROUND, not through. Swap its footprint in _solid_rects
+## (the settle sees it at once) and, once the town's nav exists, rebake it so routes go round too.
+func _market_carve() -> void:
+    if not _market_rect.is_empty():
+        _solid_rects.erase(_market_rect)
+        _market_rect = []
+    if _market_mesh == null:
+        return
+    var n0 := _solid_rects.size()
+    _solid_of(_market_mesh)
+    if _solid_rects.size() > n0:
+        _market_rect = _solid_rects.back()
+    _sgrid_key = ""
+    _sgrid_f = -100000
+    if nav != null and is_instance_valid(nav):
+        nav.queue_free()
+        nav = null
+        _bake_nav()
+        market_rebakes += 1
+    print("S185_MARKET carve=%s rebakes=%d" % [str(_market_rect.slice(3, 4)), market_rebakes])
 
 ## ---------------------------------------------------------------- dressing
 func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,

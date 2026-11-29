@@ -5818,7 +5818,12 @@ function finderOpen(r) {
     if (!session) return "";
     if (session.expires_at - nowS() > 60) return session.access_token;
     try { adopt(await authCall("/token?grant_type=refresh_token", { refresh_token: session.refresh_token })); return session.access_token; }
-    catch (e) { saveSession(null); return ""; }
+    catch (e) {
+      // Only a server REFUSAL of the refresh token ends the session. A dropped connection or timeout keeps it,
+      // so a network blip never signs a viewer out; the next call simply tries the refresh again.
+      if (/^sign-in server 4\d\d$/.test(String(e && e.message))) saveSession(null);
+      return "";
+    }
   }
 
   // ---- PKCE

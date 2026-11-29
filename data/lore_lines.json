@@ -17157,6 +17157,11 @@
             "plaque": "Counted in. Counted out.",
             "see": "A stone-faced entrance, a headframe, a smelter yard."
           }
+        ],
+        "mesh_see": [
+          "Two leaning props and a sagging lintel over a scrape in the hill. No hoist, no hut, no light: the mouth is dark and the beam is low.",
+          "A squared portal of dressed timber, a windlass over the mouth, a plank tool hut set back, one ore bin. Still no lamp.",
+          "A stone-faced portal, a four-legged headframe 7.1 m high with a sheave on top, a winding house behind it, two bins, a brazier lit at the mouth."
         ]
       },
       "range": {
@@ -18024,7 +18029,8 @@
     },
     "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note.",
     "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note.",
-    "_note_c271": "C-271. landmarks.sawmill.mesh_see and landmarks.watermill.mesh_see: what town_sawmill_t1..t3 and town_watermill_t1..t3 actually show, index 0 = tier 1, read from the headers of tools/art/sawmillgen.py and docs/art/TOWN_WATERMILL_LADDER.md. Existing `see` lines and sites.sawmill untouched. Left out because the engine or terrain supplies them: the planks and log piles, the stream and log pond (sawmill); the wheel itself, the bridge, the carts and the mill pond (watermill). House shape d's t1 now shows its gable to the street; house_shapes.mesh_see.d[0] already says the door is at the gable, so it is left as written. Zero-hit by design; wire nothing from this note."
+    "_note_c271": "C-271. landmarks.sawmill.mesh_see and landmarks.watermill.mesh_see: what town_sawmill_t1..t3 and town_watermill_t1..t3 actually show, index 0 = tier 1, read from the headers of tools/art/sawmillgen.py and docs/art/TOWN_WATERMILL_LADDER.md. Existing `see` lines and sites.sawmill untouched. Left out because the engine or terrain supplies them: the planks and log piles, the stream and log pond (sawmill); the wheel itself, the bridge, the carts and the mill pond (watermill). House shape d's t1 now shows its gable to the street; house_shapes.mesh_see.d[0] already says the door is at the gable, so it is left as written. Zero-hit by design; wire nothing from this note.",
+    "_note_c272": "C-272. sites.mine.mesh_see: what town_mine_t1..t3 actually show, index 0 = tier 1, read from the header of tools/art/minegen.py and renders/art/town/mine/_report.json. The row named landmarks.mine; the mine's tiers live under sites.mine (landmarks has no mine), so the lines sit beside them. Left out because the engine lays them at runtime: the rock shoulders and crag, rails, sleepers, wagon, pebbles, dirt track, and the miner. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

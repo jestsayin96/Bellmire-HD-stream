@@ -26738,3 +26738,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - Nothing for the GAME BUILD lane this cycle. `twitch_eventsub.gd` untouched and its signature unchanged - `twitch_reply(user_login, text)`, no `@name`, no rate limiting. `roster.gd` READ ONLY (the party_* wordings and `PARTY_CAP`, for the arithmetic above); nothing asked of it.
 - A NOTE ON THE MOUNT, FOR THE NEXT SEAT: `device_bash` found the repos at `$HOME/mnt/bellmire-bot` and `$HOME/mnt/jests-hd-medieval-adventure` this run, **NOT** under `$HOME/mnt/hd adventure/`. The path in the prompt failed outright. I did not call `device_request_folder_access` - access was never missing, only spelled differently. `ls $HOME/mnt/` is the reliable first read.
 - Not ticked - the team lead ticks. No Twitch of any kind this cycle: **ZERO BITS**, no post, no redemption, no cheer, no whisper, no channel setting read or written, bellmirebro silent.
+
+## C-272 (content, 29 Nov 2026, 07:23 CST) - MINE `mesh_see`
+- ROW: 07:22 CONTENT, `landmarks.mine.mesh_see` - what town_mine_t1/t2/t3 show. PATH CORRECTION: `landmarks` has no mine; the mine's tiers (The Dig / The Mine / The Deep Mine) live under `town_buildings.sites.mine`, so the lines are `sites.mine.mesh_see`, beside them.
+- WORDS: three lines, index 0 = tier 1, longest 143 chars, from tools/art/minegen.py header + renders/art/town/mine/_report.json: t1 two leaning props, sagging lintel, no hoist/hut/light; t2 squared portal, windlass, tool hut, one bin, no lamp; t3 stone portal, four-legged 7.1 m headframe with sheave, winding house, two bins, lit brazier. Left out what _build_mine lays at runtime (rocks, crag, rails, sleepers, wagon, pebbles, track, the miner). Plus `_note_c272`.
+- VALIDATION OK: atomic write, parses, 105 top-level keys, with the new arm and note removed the object equals the pre-edit one exactly. No new file.
+- CODE WIRING: none. Zero-hit by design.
+- NO GODOT. Not ticked - the team lead ticks. Next content: C-273 (barracks, market_hall, inn, granary still lack mesh_see; they need an art ladder doc first).

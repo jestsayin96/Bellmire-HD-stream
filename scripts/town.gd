@@ -180,6 +180,21 @@ var _barracks_node: Node3D = null
 var _barracks_dress: Array = []
 var _barracks_mesh: Node3D = null
 var _barracks_path := ""
+## S187: the granary wears art's tier meshes (assets/buildings/town_granary_t1..t3.glb,
+## granarygen.py; words landmarks.granary). Art's pivot is FRONT-ANCHORED on lm_granary's own
+## front wall line and all three tiers fit inside its 8 m footprint, so - as the barracks - the
+## tier mesh is a CHILD of the lm_granary node at its origin and growth.gd's visibility on that
+## node still governs. The granary has no layout entry, so tier = tier_of on a synthetic
+## {family: "granary", level: 1} entry (the shared 1/5/9 clock, as the inn). The forecourt sacks
+## and crate stand outside the footprint and stay. OFF = lm_granary.glb, unchanged.
+## Bellmire's mill district fits only the windmill (bellmire.json has no lm_granary), so the
+## granary a viewer actually sees is the FARMSTEAD BARN - the same lm_granary.glb at its own
+## pivot - and the ladder hangs there. A placed lm_granary landmark takes precedence.
+const GRANARY_TIER_MESHES := true     # S187: ON - rendered at L1/L5/L9 and looked at
+var granary_tier_on := GRANARY_TIER_MESHES
+var _granary_node: Node3D = null
+var _granary_mesh: Node3D = null
+var _granary_path := ""
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -425,7 +440,7 @@ func _ready() -> void:
             es.name = "TwitchEventSub"
             add_child(es)
             es.call_deferred("setup", self)
-            # W1a: the viewer hub's snapshot - one Supabase row every 60 s (key in
+            # W1a: the viewer hub's snapshot - one Supabase row every 15 s since S168 (key in
             # user://supabase.json; no key = off, quietly). Under the same guard (S43 hazard e):
             # a gate must never post a 300-frame town to the live hub.
             var snap := SnapshotPublisher.new()
@@ -1121,6 +1136,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_hall_tier(lv)               # S178: same rule for the Chief's Hall
     _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
     _show_barracks_tier(lv)           # S180: and for the barracks
+    _show_granary_tier(lv)            # S187: and for the granary
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1315,6 +1331,32 @@ func _show_barracks_tier(lv: int) -> void:
         return
     _barracks_mesh = (ps as PackedScene).instantiate()
     _barracks_node.add_child(_barracks_mesh)
+
+## S187: swap the granary to its tier mesh for this level (see GRANARY_TIER_MESHES).
+func _show_granary_tier(lv: int) -> void:
+    if not granary_tier_on or not is_instance_valid(_granary_node) or not _tiers_ready():
+        return
+    var e := {"family": "granary", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _granary_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _granary_mesh != null:
+        _granary_mesh.queue_free()
+        _granary_mesh = null
+    _granary_path = path
+    for c in _granary_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _granary_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_granary's own pivot; undo any scale on the landmark node
+    var gs: Vector3 = _granary_node.scale
+    _granary_mesh.scale = Vector3(1.0 / gs.x, 1.0 / gs.y, 1.0 / gs.z)
+    _granary_node.add_child(_granary_mesh)
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:
@@ -2425,6 +2467,7 @@ func _dress_landmarks() -> void:
                 _timber_stack(p + side * (_width_of(key) * 0.5 + 2.6), yaw, wood)
                 _livery_banner(front + side * 2.4 + f * 0.25, yaw, lv, g + 4.8)
             "lm_granary":
+                _granary_node = plot.get("node", null)    # S187: the tier mesh hangs under it
                 for i in range(5):
                     _yard("Bag", front + f * 1.6, side, f, -3.0 + float(i) * 1.5, 0.0, float(i))
                 _yard("FarmCrate_Empty", front + f * 1.6, side, f, 3.8, 0.4)
@@ -3478,6 +3521,8 @@ func _build_farms() -> void:
             barn.rotation.y = atan2(to_road.x, to_road.z)
             add_child(barn)
             _dress(barn, "red")
+            if not is_instance_valid(_granary_node):
+                _granary_node = barn    # S187: the town's only granary when the mill hex has no room for one
             # haystacks
             for k in range(4):
                 var sp := hp + sd * (float(sgn) * rng.randf_range(6.0, 9.0)) + fw * rng.randf_range(-8.0, 8.0)

@@ -26120,3 +26120,35 @@ after arm (5), replacing nothing:
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - **No live Twitch test. No account used. ZERO BITS.**
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+
+## D-cycle S187 - THE GRANARY LADDER IS WIRED AND ON, HUNG ON THE FARMSTEAD BARN BECAUSE BELLMIRE NEVER PLACES THE lm_granary LANDMARK - 2026-11-28T22:17:29-06:00 (game build)
+
+Row: 21:58 TAKE THIS NEXT, GAME BUILD - wire the granary ladder; fix the stale "60 s" comment.
+
+- `town.gd`: `GRANARY_TIER_MESHES := true`, `_show_granary_tier(lv)` beside the barracks' in
+  `show_level`. Same shape as S180 (tier mesh a CHILD of the granary node at its origin, the
+  node's own mesh children hidden, scale undone; art's pivot is front-anchored on lm_granary's
+  own street wall and all three tiers fit its 8 m footprint, granarygen.py :88-117). Tier =
+  `tiers.tier_of({family: "granary", level: 1}, lv)` on the shared 1/5/9 clock, as the inn.
+- **FINDING, MEASURED: Bellmire never plants `lm_granary`.** `_plant_landmarks` gives the mill
+  district two keys but its centre has room for one, so only `lm_windmill` stands, and
+  `data/town/bellmire.json` has NO lm_granary entry (landmarks present: barracks, chapel, hall,
+  windmill, workshop; sites: farm, lm_sawmill, mine, range). The granary a viewer actually SEES
+  is the farmstead barn (`town.gd` farm site, `HOUSES["lm_granary"]` at its own pivot), so the
+  ladder hangs there; a placed landmark takes precedence if a future layout has room for one.
+  The first shot printed `FAIL no lm_granary node`, and that is how this was found.
+- **IMPORT CACHE: R's `.godot/imported` held ZERO `town_granary_t*` entries** (art imported in
+  its own worktree), so `mesh_for` returned "" at all three levels on the second shot. One
+  `--headless --import` in R created all three `.scn` and the third shot resolved t1/t2/t3.
+  Any lane rendering this needs the same import.
+- `town.gd:428` comment now says 15 s since S168 (code unchanged - it was already 15.0).
+- **NOT DONE, SAID HERE:** (a) the crier. `_cry_tiers` reads `tiers.changes()`, which walks the
+  layout file, and the layout has no granary, so content's granary `crier` lines are not yet
+  cried on a level-up. Same gap the inn has. (b) art's t3 cart ("carts at the loading door") is
+  left for the runtime yard, as art asked; not added this cycle.
+- New gate `tools/_s187_granary_shot.gd` (windowed, L1/L5/L9, two eyes) -> 
+  **S187_GRANARY OK [town_granary_t1, t2, t3]**. Renders in `renders/cycles/20261128_s187/`,
+  LOOKED AT: L1 thatched loft over a timber barn with a ladder, L5 tiled store on staddles with a
+  barred door, L9 tall two-storey brick-and-stone on a plinth; same street wall on the farm track
+  at every tier, nothing through the farmhouse, forecourt sacks outside the walls.
+- No Twitch. ZERO BITS. Not ticked - the team lead ticks.

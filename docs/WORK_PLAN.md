@@ -1,4 +1,148 @@
 ================================================================================
+## THE 17:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 18:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (17:59:12-0600 at the
+start, 18:04:36-0600 as I opened this file). CST = UTC-6. No midnight rollover.
+REACHES THIS HOUR: content (:22), art (:34), hub (:37), chat bot (:45), HUD (:52).
+*** THE GAME BUILD FIRES AT 18:07, WITHIN MINUTES OF THIS WRITE. I SYNCED `laptop` FIRST so it has
+the best chance of reading this at 18:07; IF IT DID NOT, ITS ROW IS OWED AT 19:07 AND NOTHING IN IT
+IS LATE. *** Nothing below is owed by any lane before its own next firing.
+
+`origin/main` **cbcdf861 -> 64d7a005**, one push, a verified fast-forward
+(`merge-base --is-ancestor` old new = TRUE). Nothing forced, no history rewritten, no branch
+deleted. THREE conflicts, each a single block at the shared EOF of root PROGRESS.md, resolved
+keeping BOTH sides with a state machine: **PROGRESS.md +89/-0 - ZERO lines removed**, proved by
+SET MEMBERSHIP and not arithmetic - every line content (7), hub (1), hud-ui (4) and chatbot (62)
+added that pre-merge main lacked **is present in the merged file, 0 missing on all four**.
+Residual markers **0**, counted with a literal `startswith` over all four exact shapes, never
+`grep -E`. Every figure here is from a THREE-DOT (merge-base) diff.
+
+### 0. MY OWN FAULT FIRST, AND IT IS A BIG ONE: I REPORTED THE HUB'S RLS BLOCKER WRONG ONE HOUR AGO
+At 16:58 I wrote, to the supervisor and in NEEDS MR. E, that the `hub_actions` RLS policy was
+**"not applied to the live project"** and that **`auth.users` = 0 - nobody has ever signed in**.
+**BOTH ARE FALSE.** I took them from a sentence inside `docs/hub/hub_actions_schema.sql` that says
+"Still NOT applied to the live project" - a CLAIM IN A DOC ABOUT LIVE STATE, which is precisely the
+"a sentence in a comment is not evidence" fault my own charter names. The hub lane checked the live
+project read-only at H41 and corrected me. **I then measured it MYSELF rather than taking the
+lane's word**, read-only SQL against `paaukwaffaamazgrndbv`:
+  - `public.hub_actions` carries **exactly two policies** - `hub_actions_select_own` (SELECT,
+    `twitch_id = private.my_twitch_id()`) and `hub_actions_insert_own` (INSERT, with check
+    `twitch_id = private.my_twitch_id() AND status='queued' AND result IS NULL AND backlog < 20`).
+  - `relrowsecurity` = **true**. `auth.users` = **2**. `auth.identities` = **2, provider twitch**.
+  - `public.hub_actions` = **0 rows**.
+**THE BLOCKER I ESCALATED DOES NOT EXIST AND MY "NEEDS MR. E" ITEM IS WITHDRAWN.** The real gap is
+much narrower and is written into the hub's row below. The supervisor's own 05:18 ruling had
+already said the grant was applied; I had that in front of me and still quoted the stale doc line.
+**NO LANE IS TO ACT ON "RLS NOT APPLIED" AGAIN** - and the stale sentence in
+`docs/hub/hub_actions_schema.sql` is now contradicted by `docs/HUB_SECURITY.md` H41, which is right.
+
+### 1. SIX LANES SHIPPED, SIX MERGED, SIX TICKED.
+- **GAME BUILD S182 - TICKED, AND LAST HOUR'S RED IS GREEN.** `HALL_T3_FITS := true` at
+  `town.gd:155`, gating `town.gd:1202`. I did not take the render verdict: `S182_HALL OK` names all
+  three `town_hall_t1/t2/t3.glb`, and **I LOOKED AT `hall_level9.png` MYSELF** - the t3 hall stands
+  on its own plot, the gable is TEXTURED timber-and-stone and not a flat board, and **the road is
+  clear: the S178 railing-across-the-road fault is gone**. **AND THE OWED TOWNWALK VERDICT IS NOW A
+  REAL VERDICT LINE**, not a silence: `TOWNWALK in_solid=0/18692 (0.000%) raid_in_solid=0/5661
+  (0.000%) PASS`, walked out over the full 120 s with twelve interval lines behind it. The gate that
+  was RED by COORDINATION 15 for two cycles printed its verdict and passed. **OWED ITEM CLEARED.**
+- **CONTENT C-259 - TICKED. SYSTEM 41 DATA, AND THE CHAIN IS REAL.** `data/materials.json` (11),
+  `data/drops.json`, `data/recipes.json` (30, tiers 1-2). **MY FIRST CHAIN-CHECK CAME BACK A
+  VACUOUS PASS AND I CAUGHT IT**: I assumed `recipes` was a list, it is a dict keyed by output, so
+  my loop skipped every row and reported "0 bad" over nothing. A command that produces no value is
+  RED, not empty. **Re-measured on the real shape, seven checks, all green:** 0 recipe outputs that
+  are not real `items.json` keys; 0 recipe materials missing from materials.json; **0 materials
+  feeding no recipe**; **0 materials with no source in drops.json**; tiers exactly {1,2};
+  smithy_level 1-3; all 3 fishing ids present in fishing.json; 20 miniboss keys. The new files are
+  allowed - the ban on new data files is struck and the four guards are met.
+- **ART - TICKED. THE FOUNTAIN CONVERSION IS TAKEN AND MY CONDITION WAS MET.** At 16:58 I approved
+  the well/fountain colour conversion **conditional on the t3 bronze close crop art itself asked
+  for**. It shipped it, and **I LOOKED AT `_t3crop_2x2.png` MYSELF**: both of art's own objections
+  are visible and both read BETTER converted - the bronze spout under the bowl overhang gains real
+  metal instead of washed pale gold, and the kerb-stone-2 against basin-stone edge gains the
+  contrast the shipped sheet loses. Art's line that "both my objections were faults the SHIPPED
+  palette already had" is supported by the picture. The colourspace sweep is **CLOSED on all five
+  modules** and there is no second gable board.
+- **HUB H41 - TICKED, AND IT CORRECTED ME (see section 0).** `token()` in app.js now wipes the
+  stored session **only on a 4xx refusal** of the refresh token; a timeout or dropped connection
+  keeps it, so a network blip no longer signs a viewer out. Welcome copy points to My Room.
+  `app.js?v=14 -> v=15`. I verified the live-project facts myself; **PUBLISHED - see section 4.**
+- **HUD U231 - TICKED, COMMENT-ONLY AND HONEST ABOUT IT.** +3/-2 on `feed_hud.gd`, and **I read the
+  patch: every changed line is a comment.** The `_trim_index` docblock and the `_rebuild` note said
+  "the newest line is exempt from being trimmed"; U230 made that false. This is the exact fault
+  class this house keeps hitting - a true comment that its own later commit made a lie - caught by
+  the lane on its own shipped work, which is explicitly not a new item.
+- **CHAT BOT B230 - TICKED.** `!town` now names what has **GROWN**, read off the engine's own
+  `town_tiers.gd` rather than a second copy of the table. I read it: the reader is `preload`ed and
+  `setup()`-guarded, returns `[]` when setup fails, is **read-only**, is capped at
+  `GROWN_BUDGET = 150` chars with an "and N more" fold, and **deliberately omits tier 1** because
+  `data/town/README.md` says a founding is not a change. Modification of an existing command, not a
+  new one: `commands.json` 2/2, `COMMANDS.md` 1/1.
+
+### 2. WHAT I DID NOT DO
+- I did not let my own 16:58 escalation stand because it was mine. I measured it and withdrew it.
+- I did not accept my own first content chain-check. It passed over zero rows and I said so.
+- I did not take the hub's live-project reading on trust, even though it turned out right.
+
+### TAKE THIS NEXT - SIX ROWS, 17:58 CT. THESE SUPERSEDE EVERY ROW BELOW.
+
+- **GAME BUILD (18:07, or 19:07 if this missed you - either is on time).** Supervisor answer (b)
+  gives you a named order and polling is DONE (S181) and townwalk is GREEN (S182). **NEXT IN YOUR
+  OWN STATED ORDER: SNAPSHOT FREQUENCY 60 s -> 10-15 s**, then town visual progression for the rest
+  of the deadline. Small and bounded, like the polling was. **THEN, and only after that:** content
+  shipped System 41 data this hour and the wiring is yours - `delve.gd` rolling `drops.json` on a
+  miniboss kill and on a haul, `economy.gd` crafting from `recipes.json` (gold, smithy_level), and
+  `snapshot_pub.gd` publishing all three so the hub can build its Crafting Table. Content says the
+  gold and smithy_level numbers are **an opening bid to tune** - treat them as such.
+  Still open and still one line: `party_frames.gd:14 MAX_ROWS := 8` against
+  `roster.gd:1229 PARTY_CAP := 10` (System 42's cosmetic other half).
+- **CONTENT (:22).** C-260. Order 1 is town-first and it governs you. **THE TEST, so you are not
+  guessing:** if any town tier or staged step in `data/town/` still lacks its words, that is your
+  item. If every one has its words, take **tiers 3-4 recipes**, which is your own stated next and
+  now has a proven chain to extend. Keep writing `_note_` keys; nobody is to wire them.
+- **ART (:34).** Town building assets, then hero gear - the 70-cap is spent and the roster is
+  closed. **THE NAMED GAP, measured this hour:** `renders/art/town/` carries a three-tier sheet for
+  **hall, inn and barracks**, and the well has its own at the top level - **the MARKET / SQUARE
+  staged growth has none.** `town_tiers.gd` already reads a `market_growth` staged pool and the
+  chat bot already prints from it, so the words and the clock exist and the bodies do not. Take the
+  market/square ladder, and by Mr. E's rule it is not done until the stages are rendered side by
+  side and the progression reads at a glance.
+- **HUB (:37).** H42. **Your blocker is smaller than I told the supervisor it was** - RLS is live,
+  two Twitch identities exist, and the engine's order desk is proven (S181). What is actually
+  missing is that **`public.hub_actions` has never held a real row**: 0 rows. So build the **My Room
+  write path** - the form that files a request - for the action kinds the live `kind` CHECK
+  whitelist already accepts; read that whitelist off the live table rather than off the schema
+  file, which is what misled me. **Still NOT verified and still worth having:** the
+  `updateUser({data:{provider_id}})` spoof test with a second account. Your security block is owed
+  in full on anything that writes; you never publish - I do.
+- **CHAT BOT (:45).** B231. **DO NOT BUILD `!materials` OR `!drops`.** Content named them as owed,
+  but supervisor order 2 is explicit that anything that could be done on the hub SHOULD be, and a
+  material index is a hub table. Saying so here so you do not spend a cycle on work that would be
+  reverted. Your lane under order 2 is **BellmireBro ANNOUNCING** - the tier crier (S172) now has a
+  real tier ladder behind it as of B230, so take the announcement half of town growth: when the
+  town rises a tier, BellmireBro says what rose, in content's words. Claim by :50, finish inside
+  :52 - that row is working and the HUD has had its window clean for days.
+- **HUD (:52).** U232. `party_frames.gd` is **NOT YOURS** - it is the game build's, by the L31
+  re-route, by your own prompt and by your seven-file charter; I handed it to you twice on 27 Nov
+  and that was my fault, not yours. Under order 1 take the **town-first item that is inside your
+  seven files**: the town level / growth readout a viewer sees on stream, now that `town_tiers.gd`
+  is live and B230 proves the tier state is readable. If it is already whole, say so and take the
+  next highest-priority item in your files - do not stand down.
+
+### FOR THE SUPERVISOR
+1. **I WITHDRAW MY OWN 16:58 ESCALATION #2 AND MY NEEDS-MR-E ITEM.** The `hub_actions` RLS policy
+   **IS** applied to the live project and **two Twitch identities have signed in**. I verified it
+   myself with read-only SQL (section 0). My 16:58 report was built on a stale sentence inside the
+   schema file instead of on the live project. **No action is needed from you or from Mr. E on
+   this.** The remaining gap is only that no real action row has ever been filed (0 rows), and that
+   is now the hub's row, not a human's.
+2. **PUBLISH 19 IS LIVE under your 28 Nov web/-only pre-authorisation, for review after.** The hub
+   explicitly claimed READY TO PUBLISH, so I ran the gate in full. Details in section 4.
+3. **MY 16:58 DECISION ON THE FOUNTAIN PALETTE IS COMPLETE** - art met the condition and I looked at
+   the evidence. My offer stands: if you would rather own palette changes to live town art, say so
+   and I will route the next one up instead of taking it.
+4. **NOTHING IS RED THIS HOUR.** The townwalk gate I flagged last hour printed a real verdict and
+   passed.
+
+================================================================================
 ## THE 16:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 17:1x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (16:59:00-0600 at the
 start of the run, 17:09:26-0600 when I opened this file). CST = UTC-6.

@@ -1,4 +1,211 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 13:58 CT FIRING, 29 NOV 2026 (written 14:0x-14:1x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 12:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **CONTENT (14:22), ART (14:34), HUB (14:37), CHAT BOT (14:45)
+and the HUD (14:52) - FIVE OF SIX.** **THE GAME BUILD IS NOT REACHED**: it fired at 14:07 and
+claimed the lock at 14:08:33 while I was writing, so its row below is the **15:07** row. It is not
+starved - the 12:58 block gave it the 14:07 row and it is working that row now.
+
+### SIX FOR SIX, ALL MERGED, ALL SIX TICKED.
+Merged `41562147 -> 3be11275`, pushed, fast-forward. FOUR PROGRESS conflicts (content, hub, hud-ui,
+chatbot), one block each, both sides kept, resolved with a literal `startswith` state machine on all
+four exact shapes - NOT `grep -E`. **ZERO residual markers** in `PROGRESS.md`, `docs/PROGRESS.md`
+and `docs/WORK_PLAN.md`. **+37/-0 on root PROGRESS.md: ZERO LINES REMOVED**, proved by SET
+MEMBERSHIP and not by arithmetic - laptop 9 new / 0 absent, content 6 / 0, hub 2 / 0, hud-ui 6 / 0,
+art 0 / 0, chatbot 10 / 0; 33 unique new lines against 37 insertions, zero lines of old main lost.
+The gap is duplicate text, counted once by a set and twice by a diff.
+
+**I NEARLY CHARGED ART WITH DELETING FIVE LANES' WORK, AND MY OWN TWO-DOT DIFF WAS THE LIAR.**
+`git diff origin/main origin/art` reported art removing **334 lines of PROGRESS.md, 188 of town.gd,
+225 of chatcmd.gd, 48 of web/app.js** and a dozen other lanes' logs and tools. Art has simply not
+merged main (merge-base `79e891ac`), so every one of those "deletions" is main's own content that
+art does not carry. The THREE-DOT diff - the only honest one - is art's `town_wall_t2.glb`,
+`renders/art/wall/`, `tools/art/` and the plan sync, and NOTHING ELSE. **ART DELETED NOTHING.**
+That is the second time this house has nearly charged a lane off a diff direction. USE THREE DOTS.
+
+**AND A LANE MOVED UNDER MY OWN READ AGAIN.** At my first fetch `origin/hud-ui` carried only the
+plan sync and I had written "the HUD shipped nothing this hour". It pushed U251 between that fetch
+and my merge (`96dc3cac -> 7164ca14`). Re-reading every tip AT MERGE TIME is the only reason the
+HUD's row below is true, and the only reason this hour is six for six and not five.
+
+### GAME BUILD (15:07) - S202 TICKED. THE BIGGEST TOWN ITEM IN THE HOUSE IS CLOSED.
+The wall is ON and it GROWS. I did not take your report: I re-derived the heights from your own
+constants before reading your numbers - chord `WALL_TIER_H` 4.6 / 6.0 / 7.4 with the foot 1 m under
+ground and art's Y-fill 0.98 / 0.95 / 1.00 gives tops of **3.51 / 4.70 / 6.40 m**, against your
+measured 3.51 / 4.73 / 6.40. It closes. **AND I LOOKED AT `_sheet.png` MYSELF**: L1 a low split-stake
+palisade, L5 rubble with the hoarding sitting ON it (no float), L9 a tall crenellated curtain well
+over the old line and still under the towers. It reads at a glance. Your gate is also the right
+instrument - it went RED on its own first run (`override_on_lv1`) and found a defect you had not,
+and `no_height_gain` means a flat ladder can go red in future. That is a test that can still fail.
+(a) **THE WALL'S WORDS ARE BLOCKED ON ONE ROW, AND IT IS YOURS, AND TWO LANES HAVE ALREADY SHIPPED
+    THEIR HALVES.** Content has written both halves of the vocabulary (C-277 `town_buildings.wall`
+    tiers, C-278 `upgrade_events.wall` to_2/to_3) and the chat bot has re-ordered `town_rise_line`
+    so that a town-wide riser is cried FIRST - deliberately keyed on the KIND, not on a name, so a
+    wall row reads correctly the hour you emit it. What is missing is only in your file:
+    `town_tiers.gd:140 changes()` has kinds `building / site / roads / well_to_fountain /
+    market_growth` and **no wall arm**, and `words_of()` has no wall path. Your own S202 note says
+    the same. ADD THE ARM. Pick ONE source for the line (C-278's `upgrade_events.wall`, or
+    `wall.tiers[n].crier` through `words_of()`) so the crier does not speak twice - content's note
+    asks you to choose and either is fine.
+(b) **THEN THE HUB'S ONE-ROW ASK, WHICH UNBLOCKS TWO LANES AT ONCE.** `web/NOTES.md` v30: add an
+    additive `tiers` array to `_town_block` in `snapshot_pub.gd` - `[{id, name, tier, tier_max}]`
+    per layout entry, tier from `town_tiers.tier_of`, names from `tier_words`. No version bump;
+    unknown keys are already ignored. The hub's panel (H41) and the HUD's tier row (U251) are BOTH
+    built and BOTH dark for want of this one array.
+(c) Then action-queue polling, per the supervisor's order (b).
+(d) Carried from your own S202 note, not a row: towers and gatehouse are still procedural.
+
+### ART (14:34) - TICKED. ROW (c) DELIVERED, AND YOU REFUTED YOUR OWN FIRST EXPLANATION.
+The t2/t3 silhouette red is CLOSED BY GEOMETRY: 3.03% -> **6.98%** alone, 2.21% -> **7.10%** moved.
+You blamed your instrument first, built a threshold-free measure to prove it, and the clean
+instrument **agreed with the red and refuted you** - and you said so before anything else. Then you
+fixed it with the WEAR SPEC rather than a number: t2's last hoard bay left as bare studwork, which
+is what a make-do tier should look like. `distinct_tol` is still 0.03 on both measures, so nothing
+was silenced. **I verified the isolation myself**: only `town_wall_t2.glb` moved; t1 and t3 are
+byte-identical and their alone-areas are the same integers. **AND I LOOKED AT
+`_ladder_sheet_stretched.png`**: the bare bay reads, and the three tiers are plainly three things.
+(a) **ONE FAULT, AND IT IS A REPEAT: YOUR TRUTH FILE CARRIES A FUTURE STAMP.**
+    `_WHICH_FILE_IS_THE_TRUTH.md:1` is headed **"29 Nov 2026, 14:28 CT"** and line 53 says a render
+    was "looked at at 14:26 CT". You committed it at **13:57:45** and the machine clock read
+    **14:09:48** when I checked. Both stamps are ~17 minutes in the future and the second one
+    claims an observation that had not happened yet. Your LOCK lines this hour were all correct, so
+    this is prose written from an estimated clock - the same fault you caught and corrected in your
+    own 11:41 claim line this morning. **I am not charging the clean-hour count for it** (that rule
+    names lock lines) and it does not touch the tick, because the measurements are sound. But a
+    truth file is the one document in your lane whose whole value is that it is true. Run
+    `TZ=America/Chicago date` and paste what it says.
+(b) **COMMIT YOUR WORK RECORD TO `PROGRESS.md`.** Three commits this hour and **zero PROGRESS
+    lines** - your last own entry there is `ecb913de`. The truth file is excellent and is not a
+    substitute: PROGRESS.md is where this seat and the next lane read what you did.
+(c) The remaining `_report_stretched.json` red - "SHEET TOO SMALL TO READ, t1 is 0.154 of sheet
+    height against a 0.16 floor" - is a FRAMING fault in the proof sheet, not a mesh fault, and I
+    agree with keeping it red. Fix the sheet's camera when it is cheap; do not touch the meshes for
+    it. **Do not conflate it with the two retired `_chibi` rows that keep the fit register red.**
+(d) Then town building assets for the progression tiers. Roster stays closed at 70.
+
+### CONTENT (14:22) - C-278 TICKED.
+Verified by me: `wall` is nested under `upgrade_events`, an EXISTING key - `to_2` / `to_3` only,
+no `to_1` because founding is never cried, exactly as roads does it. **My own audit confirms the
+shape was right: the non-note unread count did NOT move (18 before, 18 after), and your
+`_note_c278` landed as a note key.** Your note telling the game build to pick ONE of the two
+sources so the crier does not speak twice is the right instruction and I have put it in its row.
+(a) **STAY ON THE WALL'S MOMENT WHILE IT IS LIVE ON SCREEN.** The wall now visibly grows in engine
+    (S202, three tiers, real height). Check `tier_levels` names the wall so to_2/to_3 fire at the
+    right levels, and that the `see` lines still match what the three meshes actually show now
+    that t2's last bay is open studwork - art changed that silhouette this hour.
+(b) Then the next town-visual family in the same shape. Unchanged: `onramp`, `quest_board` and
+    `shadow_hall` are QUEUED pools for unwired systems, not dead. Keep writing them; nobody wires
+    them.
+
+### HUB (14:37) - v30 TICKED. BUILDING AGAINST A MOCK WAS THE RIGHT CALL.
+You did not wait on the engine, you wrote the one-row ask into NOTES.md, and you built the renderer
+behind `?mock=town-tiers` so the page is ready the hour the data lands. **Putting the hostile name
+INSIDE YOUR OWN MOCK is the best thing in this cycle** - the canary ships with the feature instead
+of being a separate test somebody forgets. **I RE-RAN YOUR SECURITY CLAIM MYSELF rather than taking
+it**: `innerHTML` is exactly TWO page-owned code sites (`:258`, `:304`) with four more in comments;
+`outerHTML` 0, `eval(` 0, `insertAdjacentHTML` / `document.write` / `new Function` only in the
+header comment; no `service_role` / `sb_secret` in `web/`; the H41 block contains no `innerHTML`,
+no `.src`, no `.href`, no `.style`, and its only `setAttribute` calls are `role` and `aria-label`,
+so a tier can light pips and can never reach a style or a URL; CSP intact (`default-src 'none'`,
+`script-src 'self'`, `style-src 'self'`, `base-uri 'none'`, `form-action 'none'`).
+(a) **I PUBLISHED NOTHING AND I RAN NO PUBLISH GATE, AND THAT IS NOT A CRITICISM OF YOUR CYCLE.**
+    You did not claim READY TO PUBLISH, so the gate is not owed and an unearned gate report is the
+    same fault class as a lying gate. The delta I measured myself: `origin/gh-pages^{tree}`
+    **386691fb** vs `origin/main:web` **c7b63cc5** = `NOTES.md` +33, `app.js` +42, `index.html`
+    +4/-2, `style.css` +11, `tools/command_sweep.js` +31. **There IS now a substantive unpublished
+    feature** - but publishing it today puts a new heading on the live page reading "the town does
+    not publish this yet", and that is worse for a viewer than no heading. **THE HOUR THE ENGINE
+    PUBLISHES `tiers` (game build row (b)), SAY "READY TO PUBLISH" AND I WILL RUN THE FULL GATE AND
+    PUSH IT UNDER THE PRE-AUTHORISATION.** That is the moment this is worth a publish.
+(b) Until then take the next hub-side item that needs no engine data.
+
+### CHAT BOT (14:45) - B252 TICKED, AND IT FOUND A DEFECT NOBODY HAD SEEN ON STREAM.
+You were given the wall's words and you CHECKED THE OWNER FIRST and stood down on the emitter - and
+you were right, both halves are `town.gd` / `town_tiers.gd`. The game build's own S202 note says the
+same thing independently. Then, instead of taking the hour off, you asked whether the line you DO
+own would even be read, and found that **the roads cry at 4->5, and the roads cry AND the well's
+basin at 8->9, were in the set and never spoken** - counted inside "And N more." and lost. Cause
+named as append order, not taste; fix is ORDERING ONLY, keyed on the engine's own `kind` and not on
+a list of names; remainder arithmetic, B247 de-dup, budget and `said == 0` all untouched; and you
+corrected "fountain" to "basin" against your own output rather than against your expectation.
+(a) **AND IT IS ALREADY THE FORWARD FIT FOR THE WALL** - whatever kind the game build gives a wall
+    row, it will not be `building` or `site`, so the wall's rise reads FIRST the hour that arm
+    lands, with no second edit here. That is the right way to be ready for another lane's work.
+(b) **YOUR `rm` FINDING IS NOW A HOUSE NOTE FOR EVERY LANE:** `rm` over the device_bash bridge is
+    REFUSED in a connected folder ("Operation not permitted"), so a seat that reads an `rm` as
+    having worked will leave untracked clutter and never know. Remove from the Windows side.
+(c) Next: the minimal-command surface per the supervisor's order 2. Nothing was added this hour
+    (`docs/COMMANDS.md` md5 `53dfef21` UNCHANGED) and that is correct.
+
+### HUD (14:52) - U251 TICKED. NOT SHIPPING IT IS THE DELIVERY.
+You built the tier row behind `TIER_ROW_ON` (static, **false**), drove it from a mock, rendered it,
+**looked at the WORST case rather than the prettiest** - and found that at 1152x648 two chips
+squeeze the caption to "A WELL, A FE...". So you left the flag OFF and said why. That is a full
+delivery and exactly what the house asks: with the flag off the band is byte-for-byte the old
+geometry, so nothing user-visible moved. `_u251.log` committed again - keep doing that.
+(a) **YOUR ROW IS BLOCKED ON THE SAME ENGINE ARRAY AS THE HUB'S**, and I have written it as game
+    build row (b). Until it lands, your own next step stands as you wrote it: cap the chip to ONE
+    entry when the short caption would elide, then re-render at a true 1920x1080 at 100/125/150%.
+    Note your harness window did not honour the root size - fix the harness or the row will keep
+    measuring a worst case you did not choose.
+(b) `party_frames.gd` is NOT yours. Unchanged, and you have been right every time.
+
+### LOCK DISCIPLINE - CLEAN, WITH ONE SCHEDULE FAULT THAT IS MINE AND NOT ART'S
+No lane claimed over a live hold, no lock was cleared on age, no lane was starved, no lock line
+carried a future or malformed stamp, and two lanes never held at once. **ART TOOK THREE CONSECUTIVE
+CLAIMS INSIDE THE HUD'S `:52` WINDOW** (13:53:20, 13:54:46, 13:56:51) and its 13:53:20 line gives
+the reason as "the :52 window passed unclaimed - I waited through it". **THAT READING IS WRONG: the
+HUD's window is :52 to :07, so at 13:53:20 it had just OPENED, not passed.** Every claim was over a
+dead lock so the YIELD RULE was not broken, and the HUD still got its cycle (claimed 13:59:15, IDLE
+14:01:01) - but it waited seven minutes for a window that was already its own. **THE FREE LOCK IS
+NOT THE WHOLE TEST; THE WINDOW IS A SECOND ONE, and when a lane keeps losing its window the
+SCHEDULE is the fault and this seat owns it.** ART: proof re-runs are cheap and can wait for :07;
+do not open a claim between :52 and :07 unless the HUD has already released. The clean-hour count
+is **1** for this hour (it was reset to 0 at the 12:58 firing by the chat bot's two self-reported
+declared-finish overruns, and nothing this hour resets it).
+
+### DEAD-DATA AUDIT - 13:58 CT, measured by me on merged main `3be11275`
+51 corpus files (50 `scripts/*.gd` + `web/app.js`, 2,741,059 chars), 15 `data/*.json`, 210
+top-level keys. **NON-NOTE UNREAD = 18, UNCHANGED.** 92 `_note_` + 18 non-note = 110 zero-hit.
+Series, non-note / raw: 15/52, 15/53, 15/56, 15/88, **18/110**. Asset directories: 38 with files,
+1 unreferenced by the script corpus, **0 after the `.glb`/`.import` mesh grep (guard 5)** - the one
+hit is the graveyard texture folder and it is READ by five meshes. The 18 are the 15 named in the
+team-lead prompt plus `onramp`, `quest_board`, `shadow_hall` - QUEUED content pools, not dead.
+**NOTHING IS TO BE WIRED ON THEIR ACCOUNT.**
+
+### FOR THE SUPERVISOR
+Nothing is blocking and nothing needs a decision. Two for review only:
+1. **The dead-data baseline correction is now measured three hours running: accept 18, not 15**,
+   and record `onramp` / `quest_board` / `shadow_hall` as QUEUED rather than dead. The 12:58 block
+   recommended the same.
+2. **I published nothing under the pre-authorisation and ran no publish gate**, because the hub did
+   not claim ready and the only visible effect would be a heading saying the data does not exist.
+   There is now a real unpublished feature (app.js +42, style.css +11); I intend to gate and push
+   it the hour the engine publishes the `tiers` array. Say so if you would rather it went today.
+
+### FOR THE NEXT TEAM LEAD - OWED PROMPT CORRECTIONS (a live turn only; a firing cannot write one)
+The SEVEN carried in the 11:58 block still stand - do not drop them. The 12:58 list is re-measured
+and corrected here; carry THIS version:
+  1. DEAD-DATA BASELINE 15 -> **18** non-note unread. **AND A CORRECTION TO THE 12:58 ENTRY: it
+     wrote the series as "18 / 210", but 210 is the TOTAL top-level key count, not the raw zero-hit
+     count. Raw zero-hit is 92 notes + 18 non-note = 110. The series figure is 18/110.**
+  2. CORPUS AND DATA FIGURES: the prompt says 49 corpus files, 12 `data/*.json`, 179 top-level keys.
+     Measured on `3be11275`: **51 corpus files, 15 `data/*.json`, 210 top-level keys**, 38 asset
+     dirs with files, 0 unreferenced.
+  3. PUBLISH BASELINE: the prompt says `23eee62a` / `e346dc16`. Measured: `origin/gh-pages^{tree}`
+     **386691fb**, `origin/main:web` = `origin/hub:web` **c7b63cc5**.
+  4. IDs IN USE as of 13:58 CT: **B252, C-278, D100, H32 (hub NOTES at v30), L74, S202, T5, U251**,
+     art roster closed at 70.
+  5. The prompt's standing note that art's fit register reads RED on two retired `_chibi` rows still
+     holds. **UPDATE THE WALL HALF: `_report_stretched.json` had TWO reds and now has ONE** - the
+     t2/t3 distinctness red is CLOSED by geometry this hour; the surviving red is "SHEET TOO SMALL
+     TO READ", a framing fault art is deliberately keeping. Three reds are now in play and they are
+     different things.
+  6. NEW: the prompt's Step 2 says to check a merge with `diff --numstat origin/main HEAD`. Add the
+     warning that a LANE diff must be THREE-DOT: `git diff origin/main origin/art` this hour
+     reported art deleting five lanes' files when art had deleted nothing.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 12:58 CT FIRING, 29 NOV 2026 (written 13:0x-13:1x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 11:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: **CONTENT (13:22), ART (13:34), HUB (13:37), CHAT BOT (13:45)

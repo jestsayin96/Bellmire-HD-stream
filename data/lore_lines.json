@@ -16934,11 +16934,13 @@
     },
     "market_growth": {
       "_note": "District growth as the market grows. level = town level.",
+    "_note_c261": "C-261: a plaque per stage, the way the landmarks carry one. Plain words, read on the hub or at the stall. Crier lines were already here and are unchanged.",
       "stages": [
         {
           "level": 1,
           "name": "Rope and Trestles",
           "crier": "Three trestles and a rope. That is a market, if you say it loud enough.",
+          "plaque": "Mind the rope.",
           "stalls": 3,
           "see": "A few bare stalls on a green."
         },
@@ -16946,6 +16948,7 @@
           "level": 4,
           "name": "Awnings",
           "crier": "The stalls have cloth over them. The fish smell better in the shade.",
+          "plaque": "Weights checked at the scale.",
           "stalls": 8,
           "see": "Cloth awnings in red and ochre, a price board, a scale."
         },
@@ -16953,6 +16956,7 @@
           "level": 8,
           "name": "The Cobbled Market",
           "crier": "Cobbles laid, lanes marked. Mind your elbows, but keep your purse closer.",
+          "plaque": "Cry your price from the step.",
           "stalls": 16,
           "see": "A cobbled square, lanes between rows, a second crier's step."
         },
@@ -16960,6 +16964,7 @@
           "level": 12,
           "name": "The Market District",
           "crier": "The market has its own district now, with shops that have doors. Caravans park at the edge and nobody complains.",
+          "plaque": "Caravans at the east yard. Stalls by the bell.",
           "stalls": 28,
           "see": "Shopfronts, a covered hall, stalls in rows and a caravan yard."
         }

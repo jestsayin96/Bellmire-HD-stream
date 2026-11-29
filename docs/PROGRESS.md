@@ -5211,6 +5211,31 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   --script gates never create. The verdict is owed next firing, with the nav carve that will flip the market ON.
   No Twitch test, ZERO BITS. Not ticked - the team lead ticks.
 
+## D-cycle - S185 THE MARKET DISTRICT IS CARVED INTO THE NAV (CONST STILL OFF) + S184'S OWED TOWNWALK VERDICT, 2026-11-28 20:08-20:2x CST (game build)
+- ROW: the 18:58 TAKE THIS NEXT block is still the newest; its game-build row (market ladder + crier) shipped at S184. This is
+  S184's own named next slice (town visual progression, priority 4): carve the stage's footprint, re-run TOWNWALK, then flip.
+- OWED VERDICT, PAID: plain tools/_townwalk.gd on the S184 tree -> `TOWNWALK in_solid=0/17228 (0.000%) raid_in_solid=0/4347
+  (0.000%) PASS`, STUCK_ON_ROUTE_TOTAL 0 over 120 s, 0 SCRIPT ERROR. It ran headless at full speed (~2 min), NOT the ~4x-slow rate
+  S181-S184 saw, so S184's "owed" was a clock problem, not a walking one.
+- CARVE (town.gd, backup town.gd.bak_s185): NEW `_market_carve()` called from `_show_market_tier` on every stage swap (and on the
+  swap back to the stall). It swaps the stage's footprint in `_solid_rects` (through the existing `_solid_of`, so the settle sees it
+  at once) and, once `nav` exists, frees it and calls `_bake_nav()` again. `_market_rect`, `market_rebakes` new. Reached ONLY when
+  market_tier_on is true, so with MARKET_TIER_MESHES false the town is byte-for-byte the S184 behaviour.
+  Measured footprints (half-extents): t1 2.20 x 1.58 m, t4 7.47 x 4.75 m. COST, SAID PLAINLY: a bake is ~920-950 ms, so each of the
+  three stage changes is a ~1 s hitch, and the boot does TWO bakes (the first show_level runs after _bake_nav). Fix that before or
+  with the flip: let the boot carve skip the rebake and fall into the first bake.
+- NEW tools/_s185_marketwalk.gd: TOWNWALK with market_tier_on forced, raised to level 12 at frame 1 so the LIVE rebake is measured.
+  FIRST RUN printed `S185_MARKETWALK FAIL ... rebakes=2` - MY test expected one rebake and the boot does one too; the town was fine
+  (TOWNWALK PASS 0/20987, raid 0/3013, giveup=2). Corrected the verdict to boot==1 and raise==+1 (it can still go red: no mesh ->
+  path "", no carve -> rect empty, either FAILs). SECOND RUN: `TOWNWALK in_solid=0/22849 (0.000%) raid_in_solid=0/3513 (0.000%)
+  PASS`, STUCK 0, giveup 0, `S185_MARKETWALK OK path=res://assets/buildings/town_market_t4.glb carve=[(7.467072, 4.75)] rebakes=2
+  (boot 1)`, 0 SCRIPT ERROR.
+- WHY THE CONST STAYS OFF ONE MORE FIRING: I have the walk numbers but have NOT rendered the carved district with the crowd round it,
+  and I will not flip what I have not looked at. NEXT FIRING: kill the boot double-bake, re-run _s184_market_shot.gd at L1/4/8/12,
+  look, flip MARKET_TIER_MESHES true, re-gate. THEN art's chapel ladder (town_chapel_t1..t3 landed 20:01 WITH .import siblings).
+- GATES (JESTS_NO_TWITCH=1, build/_s185_logs/): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
+  OFFFLOOR_VERDICT OK 0 of 2230; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR; TOWNWALK PASS (above, both trees).
+- Not committed: the town_hall_*.jpg.import re-import noise and project.godot (not mine). No Twitch test, ZERO BITS. Not ticked.
 ## H-cycle - HUB STATE CHECKS ON origin/hub web/ (the four named on 28 Nov 19:5x), 2026-11-28 20:4x CST (hub)
 - ROW: TAKE THIS NEXT 20:37 HUB - ?state=empty, ?state=stale, ?mock=crowd, ?open=1, bar unclipped, console clean, then claim READY TO PUBLISH.
 - TREES, measured by me: origin/gh-pages^{tree} ac3b16ea; origin/hub:web f20fc004 (HEAD:web identical after merging origin/main); delta app.js +5/-2 only. NO web/ file changed this run.

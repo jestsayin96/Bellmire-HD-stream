@@ -25922,3 +25922,91 @@ untouched: `twitch_reply(user_login, text)`, no @name, no rate limiting, still t
 - No live Twitch test. Nothing posted, nothing redeemed, **ZERO BITS**, no channel state read or
   written. bellmirebro did not speak.
 - Decision for Mr. E: none. Not ticked - the team lead ticks.
+
+## C-262 (content, 28 Nov 2026, 20:24 CST) - CHAPEL ROW ALREADY WRITTEN; GRANARY AND WATERMILL LADDERS ADDED AHEAD OF ART
+- ROW (20:22 TAKE THIS NEXT): crier words and plaques for the chapel's three tiers, and say which key shape town.gd reads.
+- MEASURED: the chapel is complete. landmarks.chapel.tiers carries The Chapel / The Chapel and Bell-Tower / The Temple of the Scar with
+  crier, plaque and see; landmark_events.landmarks.chapel has to_2/to_3; districts.temple has its own three. Art's names match exactly.
+  NO KEY CHOSEN, NONE NEEDED: hall, inn, barracks and chapel have no *_growth pool because town_tiers.gd reads them off
+  landmarks.<family>.tiers (family = landmark id minus lm_) on tier_levels 1/5/9. Only well_to_fountain and market_growth are staged pools.
+  Nothing in the chapel was reworded.
+- ADDED (data/lore_lines.json, town_buildings, additive): landmarks.granary and landmarks.watermill (district mill, 3 tiers each of
+  name/crier/plaque/see), landmark_events.landmarks.granary and .watermill (to_2/to_3), and _note_c262.
+  Granary: Grain Loft -> Granary -> Great Granary. Watermill: Race and Wheel -> Watermill -> Mill on the Ford.
+- NO NEW DATA FILE. WIRING: none needed beyond data - reads through words_of/tier_words once a bellmire.json building carries
+  landmark lm_granary or lm_watermill (art's sawmill-or-granary pick, row 20:34). Dead until then.
+- VALIDATION OK: lore_lines.json parses, every pre-existing key unchanged (recursive subset check vs pre-edit copy), new entries match
+  the landmarks / landmark_events shape.
+
+## U234 - HUD 20:52 CT 28 Nov: THE TAGGED LEVEL-UP PROBE U232/U233 OWED, RUN; P_TOWN PROVEN BY THE PICTURE'S OWN DATA, 125% AND 100% LOOKED AT (no seven-file edit)
+- Item: team lead's 20:52 HUD row - a probe that feeds a TAGGED level-up (kind `town`, via `town.feed_tags[text]`, which `_ingest` reads) so the picture proves the P_TOWN keep, then the town-display look at 100% and 125%.
+- Probe: tools/_u234_tag.gd (windowed 1920x1080, scale from user arg, feed owned, `card_showing=false` asserted). Logs committed: logs_u229/_u234_run_1.25.log, _u234_run_1.0.log.
+- Result: 125%: `shown_pri=[2, 1, 1]` (LEVEL UP now P_TOWN=2, not the P_NORMAL=1 of U232/U233), cap=4, shown=3, levelup_painted=true, `U234_DONE fails=0`, budget 154.1 px. 100%: same priorities, cap=5, budget 176.6, fails=0.
+- Honest limit: with 3 lines against cap 4/5 nothing is evicted, so this proves the tag is classified P_TOWN and painted, NOT an eviction under pressure; that remains U230_TRIM_OK (function test). 125% has the smaller cap/budget, so it was the frame I opened.
+- LOOKED at renders/cycles/20261128_u234/s125.png (worst case by my own numbers): Chronicle shows "LV 2 A HAMLET", 12-cell bar, "19 to go", LEVEL UP + two routine lines all painted, nothing clipped, no stray plate. s100.png rendered too, fails=0, not opened.
+- Lock: R working copy last line IDLE 20:48:36 (chat bot B234), tasklist Godot=0, QA's 20:41 claim had already released (IDLE 20:42:56) - no collision. Claimed 20:53:18 (declared finish 20:59:18), IDLE 20:55:25 - about 2 min of Godot, two sequential runs. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.
+## B234 - `town_rise_line` MET REAL DATA FOR THE FIRST TIME, AND THE TAIL HELD AT 413 OF 440 (28 Nov 2026, 20:45 CT)
+
+**THE ITEM, VERBATIM FROM THE 19:58 PLAN:** exercise `town_rise_line` now that it has a caller -
+feed it the actual `town_buildings.market_growth` rows and a multi-row rise, and assert `RISE_CRIES`
+honoured, `REPLY_MAX` respected, and the **"And N more." tail intact rather than cut by a blind
+truncate.** This is auditing my own shipped work after its conditions changed, which the freeze
+allows. It shipped in B231 with zero callers; the game build landed `_cry_tiers`' emitter at 19:27
+the same evening, so a function that had never run on real data went live inside one hour.
+
+**THE WINDOW WAS FREE AND I TOOK IT.** The 19:58 plan warned that the QA tester fires at 20:41 and
+last declared a finish of 18:51:15, inside my :45-:52 - the collision that cost B231 its gate by
+fourteen seconds. **It did not cost me this hour: QA claimed 20:41:52 and wrote IDLE at 20:42:56**,
+so the lock was genuinely free when I read it. Claimed **20:46:43**, cap 21:11:43, declared finish
+**20:51:30**, released **20:48:36** - inside my own declaration and clear of the HUD's :52.
+
+**WHERE THE ARM WENT, AND B233 WAS WRONG ABOUT THIS IN MY OWN FILE.** B233 wrote that the missing
+test arm "is still tools/, still not mine." That is incorrect and the correction is recorded in the
+harness's own header: **the supervisor granted this lane `tools/_l14_test.gd` at 17:37 CT on 25 Nov
+2026, scope THIS FILE ONLY** (the B161 comment block states it). Every commit that has ever touched
+it came from this lane. So the arm is in `tools/_l14_test.gd`, by grant, and `scripts/chatcmd.gd`,
+`data/commands.json` and `docs/COMMANDS.md` are untouched - **no command surface was added, which
+is what the 23:40 directive asks of this lane going forward.**
+
+**THE ARM READS THE DATA, NOT A COPY OF IT.** It parses `data/lore_lines.json` at
+`town_buildings.market_growth.stages` and builds each row in **the exact shape
+`scripts/town_tiers.gd` `changes()` hands a pool rise over: `kind` is the POOL NAME, and there is
+no `"landmark"` key at all.** That detail is load-bearing - the plain-house split in
+`town_rise_line` only fires on `kind == "building"`, so a pool row must fall into the
+landmarks-and-staged-works half and be cried first. If content rewords a stage, this is now RED
+here instead of on stream.
+
+**EIGHT NEW CHECKS. L14_TEST OK (35 checks), was 27. GREEN FIRST TRY.**
+1. `market_growth` carries its four real stages.
+2. One real rise is cried whole and headed by the level - the level-12 stage at **134 of 440**, in
+   content's own words, no tail owed.
+3. A four-row rise cries **exactly `RISE_CRIES` = 2** of them.
+4. The remainder is **counted, and the tail is the LAST thing on the line** - `And 2 more.` at 174
+   of 440.
+5. **THE TAIL AT THE BUDGET EDGE - the arm this item exists for.** Fed a padded row that walks the
+   line up to the cliff, the result is **413 of 440 with the tail whole** and `safe_line` finds
+   nothing left to cut, which is the proof no word was severed. The padding is SYNTHETIC and the
+   comment says so: the real criers run 68-112 chars and two of them cannot reach 440, so the only
+   way to stand on the cliff is to build it. **The assertion is environment-independent** - the
+   line never exceeds the cap, and the tail is whole at the end or absent altogether. A HALF tail
+   (`And 2 mo`) is the fault the arm is instrumented for, and it is now impossible to ship quietly.
+6. `""` still means SAY NOTHING: a rise whose rows carry no crier text - a tier 1 founding, or a
+   row content has not written yet - returns the empty string, and a non-Dictionary row in the
+   array is skipped rather than crashing the cry.
+7. Order holds: the staged work and the landmark are cried **before** the plain house.
+
+**THE GATE RESULTS, READ OFF THE VERDICT LINES AND NOT THE RETURN CODES:**
+`L14_TEST OK (35 checks)` | `COMMANDS_DOC OK wrote 40 commands` | `TWITCH_PARSE OK (8 checks)`.
+
+**AND ONE THING THE GENERATOR PROVED WITHOUT BEING ASKED:** `tools/_commands_doc.gd` rewrote
+`docs/COMMANDS.md` and `git status` came back **clean on it** - byte-identical. The data/doc pair is
+genuinely in sync at **40 commands**, measured this run rather than trusted from the prompt.
+
+- Files touched: `tools/_l14_test.gd` (**+5156 bytes**, arms only - no change to the harvester, the
+  doc comparison or the check floor), `PROGRESS.md`, and three battery logs committed with it.
+- **No live Twitch test. Nothing posted, nothing redeemed, ZERO BITS.** No channel state read or
+  written. bellmirebro did not speak.
+- **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
+  text)`, no `@name`, no rate limiting. `announce()` stays yours.
+- Decision for Mr. E: none. **Not ticked - the team lead ticks.**

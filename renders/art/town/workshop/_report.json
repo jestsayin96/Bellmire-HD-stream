@@ -62,7 +62,7 @@
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_workshop_t1.glb",
-   "glb_bytes": 77348,
+   "glb_bytes": 77536,
    "glb_mb": 0.074,
    "anvil_seen": {
     "px": 2344,
@@ -78,7 +78,7 @@
     ]
    },
    "coals_seen": {
-    "px": 371,
+    "px": 372,
     "h_px": 22,
     "w_px": 61,
     "red_on_empty": false,
@@ -91,7 +91,7 @@
     ]
    },
    "hood_seen": {
-    "px": 10390,
+    "px": 10385,
     "h_px": 253,
     "w_px": 366,
     "red_on_empty": false,
@@ -104,7 +104,7 @@
     ]
    },
    "gantry_seen": {
-    "px": 6561,
+    "px": 6550,
     "h_px": 232,
     "w_px": 538,
     "red_on_empty": false,
@@ -117,7 +117,7 @@
     ]
    },
    "leanto_seen": {
-    "px": 43675,
+    "px": 43661,
     "h_px": 292,
     "w_px": 609,
     "red_on_empty": false,
@@ -221,7 +221,7 @@
     ]
    },
    "light_seen": {
-    "px": 201,
+    "px": 238,
     "h_px": 41,
     "w_px": 40,
     "red_on_empty": false,
@@ -234,7 +234,7 @@
     ]
    },
    "dress_seen": {
-    "px": 951,
+    "px": 939,
     "h_px": 137,
     "w_px": 208,
     "red_on_empty": false,
@@ -271,7 +271,7 @@
     "three_quarter": {
      "opaque_px": 153039,
      "border_alpha_px": 0,
-     "subject_moved_px": 45772,
+     "subject_moved_px": 45758,
      "hero_moved_px": 4552,
      "hero_h_px": 116,
      "hero_w_px": 109
@@ -279,7 +279,7 @@
     "side": {
      "opaque_px": 316127,
      "border_alpha_px": 0,
-     "subject_moved_px": 96155,
+     "subject_moved_px": 96156,
      "hero_moved_px": 11947,
      "hero_h_px": 156,
      "hero_w_px": 416
@@ -462,7 +462,7 @@
     ]
    },
    "gables_seen": {
-    "px": 57648,
+    "px": 58242,
     "h_px": 325,
     "w_px": 881,
     "red_on_empty": false,
@@ -553,9 +553,9 @@
     ]
    },
    "dress_seen": {
-    "px": 1832,
-    "h_px": 110,
-    "w_px": 142,
+    "px": 2078,
+    "h_px": 139,
+    "w_px": 325,
     "red_on_empty": false,
     "hero_h_px": 84,
     "h_floor_derived": 16,
@@ -725,7 +725,7 @@
     ]
    },
    "gantry_seen": {
-    "px": 6143,
+    "px": 6141,
     "h_px": 169,
     "w_px": 247,
     "red_on_empty": false,
@@ -855,7 +855,7 @@
     ]
    },
    "dress_seen": {
-    "px": 3523,
+    "px": 3529,
     "h_px": 151,
     "w_px": 336,
     "red_on_empty": false,
@@ -982,7 +982,7 @@
  "sheet": {
   "path": "renders/art/town/workshop/_tiers_side_by_side.png",
   "opaque_px": 436766,
-  "subject_moved_px": 332592,
+  "subject_moved_px": 332601,
   "border_alpha_px": 0,
   "label_px": {
    "workshop_t1": 3540,

@@ -417,7 +417,83 @@ func _town_block(e: Economy) -> Dictionary:
     # D64: each shop's level and the best rarity it may sell (additive; v unchanged)
     if e.has_method("shop_level"):
         out["shops"] = _shelves(e)
+    # S204: how far each part of the town has grown (hub H41 #stTiers, HUD U251 tier row).
+    # Additive, no PAYLOAD_V bump - the hub ignores keys it does not know.
+    var tr := _tier_rows(int(e.town_level))
+    if not tr.is_empty():
+        out["tiers"] = tr
     return out
+
+## S204: the town's per-part tiers, read off the SAME reader the crier and the meshes use
+## (scripts/town_tiers.gd), so the hub, the HUD and the stream can never disagree.
+## Rows: {part, name, tier, tier_max} - "part", NOT "id": W1a check 9 keeps every "id" key out of the
+## blob so no Twitch id can ever ride along, and the hub reads only name/tier/tier_max. tier 0 = not standing yet (named by its tier-1 words).
+## Order: the wall, the landmark buildings and sites in layout order, then the square's well,
+## the market and the roads. Plain houses are NOT listed one by one (61 identical rows would
+## bury the list the hub caps at 40); a site family that repeats (three farms) is listed once,
+## at its highest tier. Names are content's words, capped at the hub's own 60 (TIER_NAME_MAX).
+const TIER_NAME_MAX := 60          # the hub cleans and caps a tier name at 60
+var _tiers_reader = null
+var _tiers_tried := false
+func _tier_rows(lvl: int) -> Array:
+    if _tiers_reader == null and not _tiers_tried:
+        _tiers_tried = true
+        var t = preload("res://scripts/town_tiers.gd").new()
+        if t.setup():
+            _tiers_reader = t
+    var tt = _tiers_reader
+    if tt == null:
+        return []
+    var rows: Array = []
+    var seen: Dictionary = {}           # family -> index in rows
+    var add := func(id: String, fam: String, name: String, tier: int, tmax: int) -> void:
+        if name == "":
+            return
+        var row := {"part": id, "name": name.left(TIER_NAME_MAX), "tier": tier, "tier_max": tmax}
+        if seen.has(fam):
+            var i: int = seen[fam]
+            if tier > int(rows[i]["tier"]):
+                rows[i] = row
+            return
+        seen[fam] = rows.size()
+        rows.append(row)
+    var nm := func(e: Dictionary, t: int, kind: String) -> String:
+        return String(tt.tier_words(e, maxi(t, 1), kind).get("name", ""))
+    var we := {"family": "wall", "level": 1}
+    var wt := int(tt.tier_of(we, lvl))
+    var wall = tt.tb.get("wall", {})
+    if wall is Dictionary and (wall as Dictionary).get("tiers") is Array:
+        var wl: Array = wall["tiers"]
+        var wn := ""
+        if wl.size() >= maxi(wt, 1) and wl[maxi(wt, 1) - 1] is Dictionary:
+            wn = String(wl[maxi(wt, 1) - 1].get("name", ""))
+        add.call("wall", "wall", wn, wt, tt.TIERS)
+    for kind in ["building", "site"]:
+        var arr = tt.layout.get(kind + "s", [])
+        if not (arr is Array):
+            continue
+        for e in arr:
+            if not (e is Dictionary) or String(e.get("landmark", "")) == "":
+                continue
+            var t := int(tt.tier_of(e, lvl))
+            add.call(String(e.get("id", "")), tt.family_of(e, kind), nm.call(e, t, kind), t, tt.TIERS)
+    for pool in ["well_to_fountain", "market_growth"]:
+        var pd = tt.tb.get(pool, {})
+        if not (pd is Dictionary) or not ((pd as Dictionary).get("stages") is Array):
+            continue
+        var n := int(tt.stage_index(pool, lvl))
+        var st: Dictionary = tt.stage_of(pool, lvl)
+        if st.is_empty() and not (pd["stages"] as Array).is_empty() and pd["stages"][0] is Dictionary:
+            st = pd["stages"][0]
+        add.call(pool, pool, String(st.get("name", "")), n, (pd["stages"] as Array).size())
+    var rd = tt.tb.get("roads", {})
+    if rd is Dictionary and (rd as Dictionary).get("tiers") is Array:
+        var rl: Array = rd["tiers"]
+        var rt := int(tt._clock_tier(lvl))
+        var k := maxi(rt, 1)
+        if rl.size() >= k and rl[k - 1] is Dictionary:
+            add.call("roads", "roads", String(rl[k - 1].get("name", "")), rt, rl.size())
+    return rows.slice(0, 40)
 
 ## H29.6: every shop open at the town's growth tier, with what is on its shelf RIGHT NOW.
 ## The shelf rule is the content writer's, verbatim from items.json trade_stock._note: a

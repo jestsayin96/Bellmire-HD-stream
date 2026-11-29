@@ -130,6 +130,134 @@ var _wall_info := {}
 var wall_parts: Array = []     # wall blocks, merlons, towers, gate arches (D3: palisade -> stone)
 var growth = null              # scripts/growth.gd - what the town level shows (D3)
 var _sound_level := 0          # S1: the last level shown (the fanfare plays only going up)
+var tiers = null               # S172: scripts/town_tiers.gd, the bellmire-town/2 reader (words only, for now)
+var _tiers_level := 1          # S172: the last level the tier crier diffed from
+const TIER_CRIES_PER_LEVEL := 3 # S172: at most this many building lines per level-up, so the feed is not flooded
+## S173: the square's well wears art's tier meshes (assets/buildings/town_well_t1..t3.glb,
+## docs/art/TOWN_WELL_TIERS.md). OFF until a gated seat has rendered it: flip to true only after
+## LOOKING at the square at levels 1, 3 and 6+ against a hero. Off = the procedural well, unchanged.
+const WELL_TIER_MESHES := true    # S177: flipped after the L1/L3/L6 render
+const WELL_TIER_SCALE := 1.0   # art fit the meshes 1:1 to the Knight body; re-check at the render
+var _well_parts: Array = []    # S173: the procedural well's nodes, hidden while a tier mesh stands
+var _well_at := Vector3.ZERO   # S173: the well's ground point (ring on the pivot, per art's contract)
+var _well_mesh: Node3D = null
+var _well_path := ""
+## S178: the Chief's Hall wears art's tier meshes (assets/buildings/town_hall_t1..t3.glb,
+## docs/art/TOWN_HALL_LADDER.md - one shared pivot, so the swap happens at the lm_hall node's own
+## origin, as a CHILD of it, and growth.gd's visibility on that node still governs). The tier is
+## town_tiers.tier_of() on the layout's lm_hall entry. OFF = lm_hall.glb, unchanged.
+const HALL_TIER_MESHES := true    # S178: flipped after the L1/L5/L9 render
+## S178: tier 3's paved court runs ~4 m past lm_hall's plot and its iron railing lands ACROSS THE
+## ROAD (renders/cycles/20261128_s178/hall_level9.png; docs/art/TOWN_TIER_FIT_SPEC.md predicted it).
+## Art measured t3 at 13.802 x 15.706 against the 13.80 x 15.70 plot and fixed the gable winding.
+## S182: flipped after an IN-GODOT render at L9 (renders/cycles/20261128_s182/hall_level9, wide_level9,
+## top_level9): t3 stands on its own plot, nothing crosses the road, the gable reads textured.
+const HALL_T3_FITS := true
+var _hall_node: Node3D = null      # S178: the lm_hall.glb instance (its meshes hide under a tier)
+var _hall_dress: Array = []        # S178: inscription, wall banners, lamps, flagpole sized to lm_hall
+var _hall_mesh: Node3D = null
+var _hall_path := ""
+## S179: the inn wears art's tier meshes (assets/buildings/town_inn_t1..t3.glb, inngen.py; words
+## landmarks.inn). The layout has no inn plot, so the inn is the MARKET TAVERN - the first
+## SHOP_PLAN tavern, which already carries the tables and the seats. The tier mesh stands at that
+## house's own pivot and yaw, as a CHILD with the house's variety scale undone (art is 1:1);
+## the house hides under it. Tier = town_tiers.tier_of on a synthetic {level: 1} entry with
+## family "inn" (the clock 1/5/9). OFF = the house, unchanged. A var so a shot tool can force it.
+const INN_TIER_MESHES := true     # S179: flipped after the L1/L5/L9 render
+var inn_tier_on := INN_TIER_MESHES
+var _inn_plot: Dictionary = {}
+var _inn_mesh: Node3D = null
+var _inn_path := ""
+## S180: the barracks wears art's tier meshes (assets/buildings/town_barracks_t1..t3.glb,
+## barracksgen.py; one shared core-centre pivot, so - as the hall - the tier mesh is a CHILD of the
+## lm_barracks node at its origin and growth.gd's visibility on that node still governs). Tier =
+## tier_of() on the layout's lm_barracks entry. lm_barracks' own drill yard and wall liveries were
+## placed for its 14 m block, and t2/t3 carry their own yard, dummies and flags, so that dressing
+## stands only while lm_barracks does. OFF = lm_barracks.glb, unchanged. A var so a shot tool can force it.
+const BARRACKS_TIER_MESHES := true     # S180: flipped after the L1/L5/L9 render
+var barracks_tier_on := BARRACKS_TIER_MESHES
+var _barracks_node: Node3D = null
+var _barracks_dress: Array = []
+var _barracks_mesh: Node3D = null
+var _barracks_path := ""
+## S187: the granary wears art's tier meshes (assets/buildings/town_granary_t1..t3.glb,
+## granarygen.py; words landmarks.granary). Art's pivot is FRONT-ANCHORED on lm_granary's own
+## front wall line and all three tiers fit inside its 8 m footprint, so - as the barracks - the
+## tier mesh is a CHILD of the lm_granary node at its origin and growth.gd's visibility on that
+## node still governs. The granary has no layout entry, so tier = tier_of on a synthetic
+## {family: "granary", level: 1} entry (the shared 1/5/9 clock, as the inn). The forecourt sacks
+## and crate stand outside the footprint and stay. OFF = lm_granary.glb, unchanged.
+## Bellmire's mill district fits only the windmill (bellmire.json has no lm_granary), so the
+## granary a viewer actually sees is the FARMSTEAD BARN - the same lm_granary.glb at its own
+## pivot - and the ladder hangs there. A placed lm_granary landmark takes precedence.
+const GRANARY_TIER_MESHES := true     # S187: ON - rendered at L1/L5/L9 and looked at
+var granary_tier_on := GRANARY_TIER_MESHES
+var _granary_node: Node3D = null
+var _granary_mesh: Node3D = null
+var _granary_path := ""
+## S188: the chapel wears art's tier meshes (assets/buildings/town_chapel_t1..t3.glb, chapelgen.py,
+## docs/art/TOWN_CHAPEL_LADDER.md). Art's pivot IS lm_chapel's own (t3's nave centre), the street
+## wall and the door (model x -1.0) are fixed on all three tiers and the nave grows backwards, so -
+## as the barracks - the tier mesh is a CHILD of the lm_chapel node at its origin and growth.gd's
+## visibility on that node still governs. Tier = tier_of() on the layout's lm_chapel entry (b002).
+## t2/t3 hang their own bell in their own belfry, and t1 has no tower, so the procedural bell
+## (hung at g+11.4 for lm_chapel's tower) hides while a tier mesh stands. The door glow, reading
+## stand, candle-stands and the grave garden stand outside the footprint and stay. OFF = lm_chapel.glb.
+const CHAPEL_TIER_MESHES := true      # S188: ON - rendered at L1/L5/L9 and looked at
+var chapel_tier_on := CHAPEL_TIER_MESHES
+var _chapel_node: Node3D = null
+var _chapel_dress: Array = []
+var _chapel_mesh: Node3D = null
+var _chapel_path := ""
+## S189: the watermill wears art's tier meshes (assets/buildings/town_watermill_t1..t3.glb,
+## watermillgen.py, docs/art/TOWN_WATERMILL_LADDER.md). Art's pivot IS lm_watermill's own (plot
+## +-4.12 x +-4.85, the same box), the street wall is pinned and the door bay never moves, and all
+## three hold the 8.0 m depth so the wheel stays on the back wall - so, as the granary, the tier
+## mesh is a CHILD of the lm_watermill node at its origin. THE WHEEL IS NOT IN ANY MESH: it is
+## built by _watermill_at as a SIBLING of the mill node (parented to the town root), so hiding the
+## node's own children never touches it. T1 has no door and no walls by spec - not a fault.
+## Tier = tier_of on a synthetic {family: "watermill", level: 1} entry (the shared 1/5/9 clock).
+## Only the town's own mill (_build_watermill) wears it; the valley's Ford Mill keeps lm_watermill.
+const WATERMILL_TIER_MESHES := true   # S189: ON - rendered at L1/L5/L9 with the wheel turning
+var watermill_tier_on := WATERMILL_TIER_MESHES
+var _watermill_node: Node3D = null
+var _watermill_wheel: Node3D = null
+var _watermill_mesh: Node3D = null
+var _watermill_path := ""
+var _watermill_last: Array = []       # [house, wheel] of the most recent _watermill_at
+## S190: the windmill wears art's tier meshes (assets/buildings/town_windmill_t1..t3.glb,
+## windmillgen.py, docs/art/TOWN_WINDMILL_LADDER.md). Art's pivot IS lm_windmill's own (plot
+## x +-2.8253, y +-2.7135, street wall pinned), so - as the granary - the tier mesh is a CHILD of
+## the lm_windmill node at its origin and growth.gd's visibility on that node still governs.
+## THE SAILS ARE NOT IN ANY MESH: _dress_landmarks builds the hub as a SIBLING of the mill node
+## (parented to the town root) at ground + 8.2 m. Art measured t2 (top 11.688) and t3 (17.107)
+## carry that hub and t1 (a roofed horse mill, top 4.515) does NOT - 4.035 m of air under it - so
+## the hub HIDES while t1 stands and shows on t2/t3. Tier = tier_of on a synthetic
+## {family: "windmill", level: 1} entry (the shared 1/5/9 clock). OFF = lm_windmill.glb + sails.
+const WINDMILL_TIER_MESHES := true    # S190: ON - rendered at L1/L5/L9 and looked at
+var windmill_tier_on := WINDMILL_TIER_MESHES
+var _windmill_node: Node3D = null
+var _windmill_hub: Node3D = null
+var _windmill_mesh: Node3D = null
+var _windmill_path := ""
+## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
+## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
+## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
+## bands are L1-3 -> t1, L4-7 -> t2, L8-11 -> t3, L12+ -> t4, read off stage_index(), never a
+## second copy. The well owns the square's centre, so the market stands on the stall ring slot
+## with the most room to the nearest house, its front (+Z) to the well; that slot's stall prop
+## hides under it (its nav carve and merchant post stay). OFF = the procedural stall ring, unchanged.
+const MARKET_TIER_MESHES := true      # S186: ON - stage footprint carved into the nav (S185), founding carve before the one boot bake
+var market_tier_on := MARKET_TIER_MESHES
+var _market_slot := -1
+var _market_slot_at := Vector3.ZERO
+var _market_slot_yaw := 0.0
+var _market_slot_prop: Node3D = null
+var _market_mesh: Node3D = null
+var _market_path := ""
+var _market_rect: Array = []          # S185: the stage's footprint in _solid_rects (carved into the nav)
+var market_rebakes := 0
+var _stall_nodes: Array = []   # S184: the stall ring's prop nodes, in _stalls order
 var _scar := Vector3.ZERO      # centre of the wild-magic scar (dungeon mouth beyond it)
 var _north_from := Vector3.ZERO  # where the Delvers' Road leaves the ring
 var _scar_info := {}
@@ -357,13 +485,19 @@ func _ready() -> void:
             es.name = "TwitchEventSub"
             add_child(es)
             es.call_deferred("setup", self)
-            # W1a: the viewer hub's snapshot - one Supabase row every 60 s (key in
+            # W1a: the viewer hub's snapshot - one Supabase row every 15 s since S168 (key in
             # user://supabase.json; no key = off, quietly). Under the same guard (S43 hazard e):
             # a gate must never post a 300-frame town to the live hub.
             var snap := SnapshotPublisher.new()
             snap.name = "SnapshotPublisher"
             add_child(snap)
             snap.call_deferred("setup", self)
+            # S169: the hub's order desk (sup-nov27-2340) - polls public.hub_actions and runs each
+            # request through chat_line, so it obeys every chat rule. Same key, same guard.
+            var desk := HubActions.new()
+            desk.name = "HubActions"
+            add_child(desk)
+            desk.call_deferred("setup", self)
         else:
             print("JESTS_NO_TWITCH set - Twitch chat, EventSub and the hub snapshot NOT started")
         var board := LeaderboardPanel.new()
@@ -403,6 +537,7 @@ func _ready() -> void:
     _pick_towers()
     _build()
     _close_crevices()                                 # D91d: before the navmesh sees the props
+    _show_market_tier(1)                              # S186: carve the founding stage BEFORE the one bake
     if OS.get_environment("JESTS_NO_NAV") != "1":     # test hook: old street routing
         _bake_nav()
     _spawn_people()
@@ -1042,6 +1177,20 @@ func show_level(lv: int, quiet := false) -> void:
     if growth != null:
         growth.show_level(lv, quiet)
     _show_garrison(lv, quiet)
+    _show_well_tier(lv)               # S173: quiet too, so a save loaded at level 7 shows its well
+    _show_hall_tier(lv)               # S178: same rule for the Chief's Hall
+    _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
+    _show_barracks_tier(lv)           # S180: and for the barracks
+    _show_granary_tier(lv)            # S187: and for the granary
+    _show_chapel_tier(lv)             # S188: and for the chapel
+    _show_watermill_tier(lv)          # S189: and for the town's watermill (the wheel is untouched)
+    _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
+    _show_market_tier(lv)             # S184: and for the market (four stages)
+    # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
+    # AFTER economy's own level line; founding (quiet) and falling back are never cried.
+    if not quiet and lv > _tiers_level:
+        _cry_tiers.call_deferred(_tiers_level, lv)
+    _tiers_level = lv
     # S1: a new level is a fanfare for the whole stream (flat, not in the world):
     # level_up, then quest_complete under the Chronicle line. Only on the way up.
     if not quiet and _sound_level > 0 and lv > _sound_level:
@@ -1049,6 +1198,385 @@ func show_level(lv: int, quiet := false) -> void:
         get_tree().create_timer(1.6, true, false, true).timeout.connect(func() -> void:
             Sfx.play("quest_complete", -4.0))
     _sound_level = lv
+
+## S172: cry what rose between two town levels - landmarks, sites, roads and the well first,
+## then houses, capped at TIER_CRIES_PER_LEVEL per level stepped. Words only: no mesh is swapped
+## here until a gated, rendered session does it.
+func _cry_tiers(a: int, b: int) -> void:
+    if not _tiers_ready():
+        return
+    var rows: Array = tiers.changes(a, b)
+    var first: Array = []
+    var rest: Array = []
+    for r in rows:
+        if String(r.get("crier", "")) == "":
+            continue
+        if String(r.get("kind", "")) == "building" and String(r.get("landmark", "")) == "":
+            rest.append(r)
+        else:
+            first.append(r)
+    var cap: int = TIER_CRIES_PER_LEVEL * maxi(1, b - a)
+    var n := 0
+    for r in first + rest:
+        if n >= cap:
+            break
+        feed.append(String(r["crier"]))
+        n += 1
+    # S184: the chat bot's B231 half - one line for the room in content's crier words. Only live
+    # play has a TwitchEventSub child (the gates never start Twitch), and its queue does the pacing.
+    var es := get_node_or_null("TwitchEventSub")
+    if es != null and es.has_method("announce") and chat != null and chat.has_method("town_rise_line"):
+        var line := String(chat.call("town_rise_line", rows, b))
+        if line != "":
+            es.call("announce", line)
+
+## S173: lazy reader shared by the crier and the well (one setup, never repeated on failure)
+var _tiers_tried := false
+func _tiers_ready() -> bool:
+    if tiers == null and not _tiers_tried:
+        _tiers_tried = true
+        var t = preload("res://scripts/town_tiers.gd").new()
+        if t.setup():
+            tiers = t
+    return tiers != null
+
+## S173: swap the square's well to the tier mesh for this level - the same stage -> mesh rule as
+## town_tiers.changes() (highest town_well_t<k> that exists, k <= the well_to_fountain stage).
+## Mesh only: never moves the spawn point, never applies a base offset (t1/t2 sink their lining
+## below ground on purpose). No mesh found -> the procedural well stays.
+func _show_well_tier(lv: int) -> void:
+    if not WELL_TIER_MESHES or _well_parts.is_empty() or not _tiers_ready():
+        return
+    var ib: int = tiers.stage_index("well_to_fountain", lv)
+    var path := ""
+    for k in range(mini(ib, 3), 0, -1):
+        var p: String = "res://assets/buildings/town_well_t%d.glb" % k
+        if tiers._has_mesh(p):
+            path = p
+            break
+    if path == _well_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return                         # unloadable: keep whatever stands now
+    if _well_mesh != null:
+        _well_mesh.queue_free()
+        _well_mesh = null
+    _well_path = path
+    for nd in _well_parts:
+        (nd as Node3D).visible = path == ""
+    if path == "":
+        return
+    _well_mesh = (ps as PackedScene).instantiate()
+    _well_mesh.position = _well_at
+    if WELL_TIER_SCALE != 1.0:
+        _well_mesh.scale = Vector3.ONE * WELL_TIER_SCALE
+    add_child(_well_mesh)
+
+## S178: swap the Chief's Hall to its tier mesh for this level. tier_of() on the layout entry, then
+## mesh_for()'s fallback (highest existing tier <= t). The tier mesh is a child of the lm_hall node
+## at its origin; lm_hall's own meshes hide under it. lm_hall's dressing (inscription, wall banners,
+## lamps, flagpole) was placed for lm_hall's 13.8 m front, so it stands only beside tier 3, which
+## art derived from lm_hall at the same width. No mesh / unloadable -> lm_hall stays as it was.
+func _show_hall_tier(lv: int) -> void:
+    if not HALL_TIER_MESHES or not is_instance_valid(_hall_node) or not _tiers_ready():
+        return
+    var e: Dictionary = {}
+    for b in tiers.layout.get("buildings", []):
+        if b is Dictionary and String(b.get("landmark", "")) == "lm_hall":
+            e = b
+            break
+    if e.is_empty():
+        return
+    var t: int = tiers.tier_of(e, lv)
+    var path: String = tiers.mesh_for(e, t)
+    if path.ends_with("_t3.glb") and not HALL_T3_FITS:
+        path = ""                      # lm_hall stands for tier 3 until t3 fits its plot
+    if path == _hall_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _hall_mesh != null:
+        _hall_mesh.queue_free()
+        _hall_mesh = null
+    _hall_path = path
+    for c in _hall_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    var full := path == "" or path.ends_with("_t3.glb")
+    for nd in _hall_dress:
+        if is_instance_valid(nd) and nd is Node3D:
+            (nd as Node3D).visible = full
+    if path == "":
+        return
+    _hall_mesh = (ps as PackedScene).instantiate()
+    _hall_node.add_child(_hall_mesh)
+
+## S179: swap the market tavern's house to the inn tier mesh for this level (see INN_TIER_MESHES).
+func _show_inn_tier(lv: int) -> void:
+    if not inn_tier_on or not _tiers_ready():
+        return
+    if _inn_plot.is_empty():
+        for pl in plots:
+            if String(pl.get("shop", "")) == "tavern" and is_instance_valid(pl.get("node", null)):
+                _inn_plot = pl
+                break
+    if _inn_plot.is_empty():
+        return
+    var house: Node3D = _inn_plot["node"]
+    var e := {"family": "inn", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _inn_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _inn_mesh != null:
+        _inn_mesh.queue_free()
+        _inn_mesh = null
+    _inn_path = path
+    for c in house.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _inn_mesh = (ps as PackedScene).instantiate()
+    # a child, so growth.gd's visibility on the house still governs; the house's variety scale
+    # is undone so the inn stands at art's 1:1
+    var hs: Vector3 = house.scale
+    _inn_mesh.scale = Vector3(1.0 / hs.x, 1.0 / hs.y, 1.0 / hs.z)
+    house.add_child(_inn_mesh)
+
+## S180: swap the barracks to its tier mesh for this level (see BARRACKS_TIER_MESHES).
+func _show_barracks_tier(lv: int) -> void:
+    if not barracks_tier_on or not is_instance_valid(_barracks_node) or not _tiers_ready():
+        return
+    var e: Dictionary = {}
+    for b in tiers.layout.get("buildings", []):
+        if b is Dictionary and String(b.get("landmark", "")) == "lm_barracks":
+            e = b
+            break
+    if e.is_empty():
+        return
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _barracks_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _barracks_mesh != null:
+        _barracks_mesh.queue_free()
+        _barracks_mesh = null
+    _barracks_path = path
+    for c in _barracks_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    for nd in _barracks_dress:
+        if is_instance_valid(nd) and nd is Node3D:
+            (nd as Node3D).visible = path == ""
+    if path == "":
+        return
+    _barracks_mesh = (ps as PackedScene).instantiate()
+    _barracks_node.add_child(_barracks_mesh)
+
+## S188: swap the chapel to its tier mesh for this level (see CHAPEL_TIER_MESHES).
+func _show_chapel_tier(lv: int) -> void:
+    if not chapel_tier_on or not is_instance_valid(_chapel_node) or not _tiers_ready():
+        return
+    var e: Dictionary = {}
+    for b in tiers.layout.get("buildings", []):
+        if b is Dictionary and String(b.get("landmark", "")) == "lm_chapel":
+            e = b
+            break
+    if e.is_empty():
+        return
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _chapel_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _chapel_mesh != null:
+        _chapel_mesh.queue_free()
+        _chapel_mesh = null
+    _chapel_path = path
+    for c in _chapel_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    for nd in _chapel_dress:
+        if is_instance_valid(nd) and nd is Node3D:
+            (nd as Node3D).visible = path == ""
+    if path == "":
+        return
+    _chapel_mesh = (ps as PackedScene).instantiate()
+    _chapel_node.add_child(_chapel_mesh)
+
+## S187: swap the granary to its tier mesh for this level (see GRANARY_TIER_MESHES).
+func _show_granary_tier(lv: int) -> void:
+    if not granary_tier_on or not is_instance_valid(_granary_node) or not _tiers_ready():
+        return
+    var e := {"family": "granary", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _granary_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _granary_mesh != null:
+        _granary_mesh.queue_free()
+        _granary_mesh = null
+    _granary_path = path
+    for c in _granary_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _granary_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_granary's own pivot; undo any scale on the landmark node
+    var gs: Vector3 = _granary_node.scale
+    _granary_mesh.scale = Vector3(1.0 / gs.x, 1.0 / gs.y, 1.0 / gs.z)
+    _granary_node.add_child(_granary_mesh)
+
+## S189: swap the town watermill to its tier mesh for this level (see WATERMILL_TIER_MESHES).
+## Same recipe as the granary; the wheel is a sibling of _watermill_node and is never hidden here.
+func _show_watermill_tier(lv: int) -> void:
+    if not watermill_tier_on or not is_instance_valid(_watermill_node) or not _tiers_ready():
+        return
+    var e := {"family": "watermill", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _watermill_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _watermill_mesh != null:
+        _watermill_mesh.queue_free()
+        _watermill_mesh = null
+    _watermill_path = path
+    for c in _watermill_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _watermill_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_watermill's own pivot; undo any scale on the landmark node
+    var ws: Vector3 = _watermill_node.scale
+    _watermill_mesh.scale = Vector3(1.0 / ws.x, 1.0 / ws.y, 1.0 / ws.z)
+    _watermill_node.add_child(_watermill_mesh)
+
+## S190: swap the windmill to its tier mesh for this level (see WINDMILL_TIER_MESHES).
+## Same recipe as the granary; the sail hub is a sibling of _windmill_node and only its
+## visibility is set here - off on t1 (no tower to carry it), on for t2/t3 and for the base mesh.
+func _show_windmill_tier(lv: int) -> void:
+    if not windmill_tier_on or not is_instance_valid(_windmill_node) or not _tiers_ready():
+        return
+    var e := {"family": "windmill", "level": 1}
+    var t: int = tiers.tier_of(e, lv)
+    var path: String = tiers.mesh_for(e, t)
+    if is_instance_valid(_windmill_hub):
+        _windmill_hub.visible = path == "" or not path.ends_with("_t1.glb")
+    if path == _windmill_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _windmill_mesh != null:
+        _windmill_mesh.queue_free()
+        _windmill_mesh = null
+    _windmill_path = path
+    for c in _windmill_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    if path == "":
+        return
+    _windmill_mesh = (ps as PackedScene).instantiate()
+    # art is 1:1 on lm_windmill's own pivot; undo any scale on the landmark node
+    var ms: Vector3 = _windmill_node.scale
+    _windmill_mesh.scale = Vector3(1.0 / ms.x, 1.0 / ms.y, 1.0 / ms.z)
+    _windmill_node.add_child(_windmill_mesh)
+
+## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
+func _pick_market_slot() -> bool:
+    if _market_slot >= 0:
+        return true
+    if _stalls.is_empty() or _market_pos == Vector3.ZERO:
+        return false
+    var best := -1
+    var room := -1.0
+    for i in range(_stalls.size()):
+        var sp: Vector3 = _stalls[i][0]
+        var near := INF
+        for pl in plots:
+            var nd = pl.get("node", null)
+            if is_instance_valid(nd) and nd is Node3D:
+                var q: Vector3 = (nd as Node3D).global_position
+                near = minf(near, Vector2(q.x - sp.x, q.z - sp.z).length())
+        if near > room:
+            room = near
+            best = i
+    if best < 0:
+        return false
+    _market_slot = best
+    var at: Vector3 = _stalls[best][0]
+    _market_slot_at = Vector3(at.x, height_at(at.x, at.z), at.z)
+    _market_slot_yaw = float(_stalls[best][1])
+    if best < _stall_nodes.size() and is_instance_valid(_stall_nodes[best]):
+        _market_slot_prop = _stall_nodes[best]
+    print("S184_MARKET slot=%d at=%s room=%.1f m" % [best, str(_market_slot_at), room])
+    return true
+
+## S184: swap the market slot to its stage mesh for this level (see MARKET_TIER_MESHES).
+func _show_market_tier(lv: int) -> void:
+    if not market_tier_on or not _tiers_ready() or not _pick_market_slot():
+        return
+    var ib: int = tiers.stage_index("market_growth", lv)
+    var path := ""
+    for k in range(mini(ib, 4), 0, -1):
+        var p: String = "res://assets/buildings/town_market_t%d.glb" % k
+        if tiers._has_mesh(p):
+            path = p
+            break
+    if path == _market_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return                         # unloadable: keep whatever stands now
+    if _market_mesh != null:
+        _market_mesh.queue_free()
+        _market_mesh = null
+    _market_path = path
+    if is_instance_valid(_market_slot_prop):
+        _market_slot_prop.visible = path == ""
+    if path == "":
+        _market_carve()
+        return
+    _market_mesh = (ps as PackedScene).instantiate()
+    _market_mesh.position = _market_slot_at
+    _market_mesh.rotation.y = _market_slot_yaw
+    add_child(_market_mesh)
+    _market_carve()
+
+## S185: the stage is a district people walk AROUND, not through. Swap its footprint in _solid_rects
+## (the settle sees it at once) and, once the town's nav exists, rebake it so routes go round too.
+func _market_carve() -> void:
+    if not _market_rect.is_empty():
+        _solid_rects.erase(_market_rect)
+        _market_rect = []
+    if _market_mesh == null:
+        return
+    var n0 := _solid_rects.size()
+    _solid_of(_market_mesh)
+    if _solid_rects.size() > n0:
+        _market_rect = _solid_rects.back()
+    _sgrid_key = ""
+    _sgrid_f = -100000
+    if nav != null and is_instance_valid(nav):
+        nav.queue_free()
+        nav = null
+        _bake_nav()
+        market_rebakes += 1
+    print("S185_MARKET carve=%s rebakes=%d" % [str(_market_rect.slice(3, 4)), market_rebakes])
 
 ## ---------------------------------------------------------------- dressing
 func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
@@ -1244,7 +1772,9 @@ func _dress_square() -> void:
         var sp := c + dir * 13.5
         var face := atan2(-dir.x, -dir.z)        # front (+Z) toward the well
         var stall := "Stall_Empty" if i % 2 == 0 else "Stall_Cart_Empty"
-        _props_made += int(_spawn(PROPS, stall, sp, face))
+        var made_stall := _spawn(PROPS, stall, sp, face)
+        _props_made += int(made_stall)
+        _stall_nodes.append(get_child(get_child_count() - 1) if made_stall else null)
         _stalls.append([sp, face])
         _objs.append([sp, 2.6])
         var goods := ["Barrel_Apples", "FarmCrate_Apple", "FarmCrate_Carrot", "Crate_Wooden", "Barrel"]
@@ -1306,6 +1836,8 @@ func _box(size: Vector3, pos: Vector3, mat: Material, yaw: float = 0.0) -> MeshI
 
 func _build_well(c: Vector3) -> void:
     var g := height_at(c.x, c.z)
+    var first_child := get_child_count()     # S173: everything added below is the procedural well
+    _well_at = Vector3(c.x, g, c.z)
     var ring := MeshInstance3D.new()
     var cm := CylinderMesh.new()
     cm.top_radius = 1.45
@@ -1341,6 +1873,8 @@ func _build_well(c: Vector3) -> void:
     roof.material_override = _roof.get("red", wood)
     roof.position = Vector3(c.x, g + 3.4, c.z)
     add_child(roof)
+    for i in range(first_child, get_child_count()):
+        _well_parts.append(get_child(i))
 
 func _dress_streets() -> void:
     ## Props go against the FACADE, never in the carriageway - the same
@@ -1924,6 +2458,8 @@ func _dress_landmarks() -> void:
                         break
         match key:
             "lm_hall":
+                _hall_node = plot.get("node", null)
+                var hc0 := get_child_count()
                 # the inscription over the Chief's Hall, word for word from canon
                 var ins := Label3D.new()
                 ins.text = "MEASURE THE GRAIN. COUNT THE FLASKS. KEEP THE DOOR."
@@ -1940,7 +2476,10 @@ func _dress_landmarks() -> void:
                     _livery_banner(front + side * (float(sgn) * 3.0) + f * 0.25, yaw, lv, g + 5.5)
                     _glow(front + side * (float(sgn) * 1.6) + f * 0.6 + Vector3(0, g + 2.6, 0), Color(1.0, 0.75, 0.45), 0.8, 7.0)
                 _flagpole(p + side * (-_width_of(key) * 0.5 - 2.5) + f * 2.0, lv, 13.0, wood)
+                for i in range(hc0, get_child_count()):
+                    _hall_dress.append(get_child(i))
             "lm_chapel":
+                _chapel_node = plot.get("node", null)    # S188: the tier mesh hangs under it
                 _glow(front + f * 2.6 + Vector3(0, g + 2.6, 0), Color(1.0, 0.85, 0.6), 1.0, 8.0)
                 # the reading stand at the door with its candle, a candle-stand either side
                 var bs := _yard("BookStand", front + f * 3.4, side, f, 2.0, 0.0, PI)
@@ -1964,13 +2503,31 @@ func _dress_landmarks() -> void:
                 bell.material_override = bronze
                 bell.position = Vector3(tp.x, g + 11.4, tp.z)
                 add_child(bell)
+                _chapel_dress.append(bell)    # S188: hidden while a tier mesh (with its own belfry) stands
                 # small kept garden of graves beside the nave
-                for i in range(6):
-                    var gp := p - side * (_width_of(key) * 0.5 + 3.0) + f * (float(i % 3) * 2.6 - 2.6) - side * (float(i / 3) * 2.2)
-                    if is_clear(gp, 0.6, true):
-                        _box(Vector3(0.7, 1.0, 0.18), Vector3(gp.x, height_at(gp.x, gp.z) + 0.45, gp.z), _stone(), yaw)
-                        _objs.append([gp, 0.8])
+                # S143: the original single-side 3x2 grid was measured to place ZERO graves
+                # (every cell failed is_clear), so the garden never stood. Try the far side
+                # of the nave too (three rows each side), and keep the first six clear spots.
+                for gsd in [-1.0, 1.0]:
+                    for i in range(9):
+                        if _grave_spots.size() >= 6:
+                            break
+                        var gsf: float = float(gsd)
+                        var gp: Vector3 = p - side * gsf * (_width_of(key) * 0.5 + 3.0) + f * (float(i % 3) * 2.6 - 2.6) - side * gsf * (float(i / 3) * 2.2)
+                        var gk := "%+d" % int(gsf)
+                        if not is_clear(gp, 0.6, true):
+                            _grave_census[gk + " blocked"] = int(_grave_census.get(gk + " blocked", 0)) + 1
+                        elif road_dist(gp) <= 1.2:
+                            _grave_census[gk + " road"] = int(_grave_census.get(gk + " road", 0)) + 1
+                        else:
+                            _grave_census[gk + " placed"] = int(_grave_census.get(gk + " placed", 0)) + 1
+                        if is_clear(gp, 0.6, true) and road_dist(gp) > 1.2:
+                            _box(Vector3(0.7, 1.0, 0.18), Vector3(gp.x, height_at(gp.x, gp.z) + 0.45, gp.z), _stone(), yaw)
+                            _objs.append([gp, 0.8])
+                            _grave_spots.append(gp)    # S143 / System 14: the keeper's round
             "lm_barracks":
+                _barracks_node = plot.get("node", null)
+                var bc0 := get_child_count()
                 # drill yard in front: dummies, racks, archery butts
                 var yard := front + f * 5.0
                 for i in range(4):
@@ -1981,6 +2538,8 @@ func _dress_landmarks() -> void:
                 _livery_banner(front + side * 3.2 + f * 0.25, yaw, lv, g + 5.0)
                 _livery_banner(front - side * 3.2 + f * 0.25, yaw, lv, g + 5.0)
                 _objs.append([yard, 7.0])
+                for i in range(bc0, get_child_count()):
+                    _barracks_dress.append(get_child(i))    # S180: hidden under a tier mesh
             "lm_windmill":
                 # hub on the street face of the tower, four sails turning
                 var hub := Node3D.new()
@@ -1988,6 +2547,8 @@ func _dress_landmarks() -> void:
                 hub.position = Vector3(hp.x, g + 8.2, hp.z)
                 hub.rotation.y = yaw
                 add_child(hub)
+                _windmill_node = plot.get("node", null)   # S190: the tier mesh hangs under it
+                _windmill_hub = hub                        # S190: hidden on the t1 horse mill
                 var sail := StandardMaterial3D.new()
                 sail.albedo_color = Color(0.74, 0.66, 0.52)
                 sail.roughness = 0.95
@@ -2048,6 +2609,7 @@ func _dress_landmarks() -> void:
                 _timber_stack(p + side * (_width_of(key) * 0.5 + 2.6), yaw, wood)
                 _livery_banner(front + side * 2.4 + f * 0.25, yaw, lv, g + 4.8)
             "lm_granary":
+                _granary_node = plot.get("node", null)    # S187: the tier mesh hangs under it
                 for i in range(5):
                     _yard("Bag", front + f * 1.6, side, f, -3.0 + float(i) * 1.5, 0.0, float(i))
                 _yard("FarmCrate_Empty", front + f * 1.6, side, f, 3.8, 0.4)
@@ -2080,6 +2642,9 @@ func _build_watermill() -> void:
         var pos := _watermill_at(float(xx))
         if pos != Vector3.ZERO:
             landmarks["lm_watermill"] = [pos, Vector3(0, 0, 1)]
+            if _watermill_last.size() == 2:          # S189: the town's own mill wears the ladder
+                _watermill_node = _watermill_last[0]
+                _watermill_wheel = _watermill_last[1]
             return
 
 ## a watermill on the far (south) bank at x: house, plinth, turning wheel.
@@ -2152,6 +2717,7 @@ func _watermill_at(x: float) -> Vector3:
     wheel.add_child(axle)
     _spinners.append([spin, Vector3(1, 0, 0), -0.6])
     _objs.append([pos, maxf(dep, _width_of("lm_watermill")) * 0.6 + 2.0])
+    _watermill_last = [h, wheel]
     return pos
 
 ## ---------------------------------------------------------------- outworks
@@ -3101,6 +3667,8 @@ func _build_farms() -> void:
             barn.rotation.y = atan2(to_road.x, to_road.z)
             add_child(barn)
             _dress(barn, "red")
+            if not is_instance_valid(_granary_node):
+                _granary_node = barn    # S187: the town's only granary when the mill hex has no room for one
             # haystacks
             for k in range(4):
                 var sp := hp + sd * (float(sgn) * rng.randf_range(6.0, 9.0)) + fw * rng.randf_range(-8.0, 8.0)
@@ -4820,7 +5388,7 @@ func _spawn_people() -> void:
         for k in range(int(row[6])):
             var v := Townsfolk.new()
             v.role = role
-            v.model = row[2]
+            v.model = Townsfolk.body_for(role, row[2], k)
             v.tint = Color(float(row[3]), float(row[4]), float(row[5]))
             v.person_name = "%s %s" % [FIRST[rng.randi() % FIRST.size()], LAST[rng.randi() % LAST.size()]]
             v.town = self
@@ -5012,6 +5580,26 @@ func _near_market(rng: RandomNumberGenerator, r := 9.0) -> Vector3:
         q = _market_pos + Vector3(cos(a), 0, sin(a)) * rng.randf_range(4.0, r + 6.0)
     return q
 
+## S143 / System 14: the graveyard keeper tends the chapel's kept graves.
+## Driven by its own script (scripts/grave_keeper.gd) - Kenney rig, own clips.
+var _grave_spots: Array = []
+var _grave_census := {}         # S143b: per-side tally of the garden's 18 tries, for the gate
+var grave_keeper: Node3D = null
+const GRAVE_KEEPER := preload("res://scripts/grave_keeper.gd")
+
+func _spawn_grave_keeper() -> void:
+    if _grave_spots.size() < 2 or grave_keeper != null:
+        return
+    var k := Node3D.new()
+    k.set_script(GRAVE_KEEPER)
+    k.set("town", self)
+    k.set("spots", _grave_spots.duplicate())
+    var p0: Vector3 = _grave_spots[0]
+    k.position = Vector3(p0.x + 1.0, height_at(p0.x + 1.0, p0.z), p0.z)
+    k.name = "GraveKeeper"
+    add_child(k)
+    grave_keeper = k
+
 func _more_folk(rng: RandomNumberGenerator) -> void:
     var tavern := _shop_door("tavern")
     var store := _shop_door("store")
@@ -5071,6 +5659,7 @@ func _more_folk(rng: RandomNumberGenerator) -> void:
         if String(pl.get("landmark", "")) == "lm_chapel":
             priest.face_yaw = float(pl["yaw"])
     _put_folk(priest, chapel[0])
+    _spawn_grave_keeper()              # S143 / System 14
     # 7. the WATCH: pairs walking a beat round the ring road and out to the gates
     var beat: Array = []
     if _wall_info.has("gates"):
@@ -5324,6 +5913,10 @@ func _start_guild() -> void:
         feed.append(line)
         print("FEED ", line))
     chat.wants_delve.connect(_on_delve)
+    if chat.has_signal("wants_solo"):     # S166: the chat bot's !solo half emits this
+        chat.connect("wants_solo", func(u: String) -> void: _on_solo(u))
+    if "solo_ask" in chat:                # S168: the answering half - the town words its own refusals
+        chat.solo_ask = _on_solo
     chat.wants_fish.connect(_on_fish)
     chat.wants_shop.connect(_on_shop)
     chat.catches_of = func(who: String) -> Array:
@@ -5432,10 +6025,15 @@ func _on_fish(uid: String) -> void:
         var fh: Dictionary = roster.get_hero(uid) if roster else {}
         if not fh.is_empty():
             ang.hook_bonus = roster.mod(fh, "dex") + (roster.prof(fh) if String(fh.get("class", "")) in ["ranger", "druid"] else 0)
+            ang.luck += Roster.rep_tier(fh, "fishmonger")     # S152 System 39: silent, never announced
         ang.target = end + fw * 7.0 + Vector3(1.0, 0, 0)
         ang.target.y = WATER_Y
         ang.caught.connect(func(item: Dictionary, who: String) -> void:
             _on_caught(item, who)
+            if String(item.get("cat", "")) == "fish":      # S152 System 39: a fish, never a boot
+                var rh: Dictionary = roster.get_hero(uid) if roster else {}
+                if not rh.is_empty():
+                    Roster.rep_add(rh, "fishmonger")
             if int(item.get("strike", 0)) == 20:
                 feed.append("%s rolls a 20 on the strike - a perfect hook!" % who)
                 tag_feed("find", [who])
@@ -5503,19 +6101,25 @@ func _begin_delve() -> void:
     delve.town = self
     delve.roster = roster
     add_child(delve)
-    for uid in _at_mouth:
+    # S165 (System 42a, engine belt-and-braces): the scar takes the first PARTY_CAP by arrival;
+    # the rest stay at the mouth for the next muster. Everything below reads `going`, never
+    # _at_mouth, so a hero who reaches the mouth while this delve is below is left waiting -
+    # not hidden, not counted, and not freed as a "non-survivor" when it ends.
+    var going: Array = _at_mouth.slice(0, Roster.PARTY_CAP)
+    _at_mouth = _at_mouth.slice(Roster.PARTY_CAP)
+    for uid in going:
         if heroes.has(uid):
             (heroes[uid] as Node3D).visible = false
     # old rule: the party draws half a set of gear each from the rack (+2 to
     # every blow), or goes without and the town notes the want
-    if economy.take("gear", float(_at_mouth.size()) * 0.5):
+    if economy.take("gear", float(going.size()) * 0.5):
         delve.kit_bonus = 2.0
         _stock_piles()
-    for uid in _at_mouth:
+    for uid in going:
         chat.away[uid] = "below, in the scar"
-    delve.start(_at_mouth.duplicate())
+    delve.start(going.duplicate())
     delve.ended.connect(func(survivors: Array) -> void:
-        for uid in _at_mouth:
+        for uid in going:
             chat.away.erase(uid)
             chat.delve_queue.erase(uid)
             if heroes.has(uid):
@@ -5555,9 +6159,115 @@ func _begin_delve() -> void:
                 tag_feed("festival", home_names)
             elif randf() < 0.4:
                 start_festival("hero", home_names)
-        _at_mouth.clear()
         delve.queue_free()
-        delve = null)
+        delve = null
+        # S165: whoever was left at the mouth (over the cap, or arrived while this party was
+        # below) gets their own muster now, timer from zero
+        _at_mouth = _at_mouth.filter(func(u): return heroes.has(u))
+        if not _at_mouth.is_empty():
+            _muster_t = 0.0
+            _since_last = 0.0)
+
+
+## S166 System 42c (DIRECTIVE sup-nov27-1844): !solo - one hero goes down ALONE and AT ONCE.
+## A solo delve SKIPS THE QUEUE ENTIRELY: it never enters chat.delve_queue or _at_mouth, its
+## road state is not "on the road to the scar" (the string _viewer_muster counts), and it runs
+## in its OWN Delve on its own lane, so it neither waits for the open muster nor blocks it -
+## town.delve (the open party) and any number of solo delves run side by side. Lanes go
+## NEGATIVE (-1, -2, ...) because adventurers.gd counts the town band's lanes up from 1.
+## Balance: nothing is split - every share rule in delve.gd divides by the alive party, and a
+## party of one takes the whole purse and every XP itself; it is harder because there is no
+## healer, no second sword and no one to pull it back up. kit draws half a set like anyone.
+## Returns "" when the hero sets off, or the one-line reason it cannot - the chat bot's reply.
+const SOLO_AWAY := "on the road to the scar, alone"
+var solo_delves := {}          # uid -> Delve (live solo delves)
+var _solo_walking := {}        # uid -> true while walking to the mouth
+var _solo_lane := 0
+
+func solo_refusal(uid: String) -> String:
+    if roster == null or roster.get_hero(uid).is_empty():
+        return "You have no hero yet - !enlist first."
+    if not roster.is_alive(uid):
+        return "Your hero is not on their feet yet."
+    if not _scar_info.has("post"):
+        return "The scar is not open yet."
+    if solo_delves.has(uid) or _solo_walking.has(uid):
+        return "You are already going down alone."
+    if _at_mouth.has(uid) or chat.delve_queue.has(uid) or String(chat.away.get(uid, "")).contains("scar"):
+        return "You are already bound for the scar with the muster - you cannot also go alone."
+    if delve != null and delve.party.any(func(m): return String(m.get("uid", "")) == uid):
+        return "You are below with the party already."
+    return ""
+
+func _on_solo(uid: String) -> String:
+    if not heroes.has(uid) and roster != null and roster.is_alive(uid) and not roster.get_hero(uid).is_empty():
+        _raise(uid)
+    var why := solo_refusal(uid)
+    if why != "" or not heroes.has(uid):
+        return why if why != "" else "Your hero is not in the valley."
+    var b: HeroBody = heroes[uid]
+    _solo_walking[uid] = true
+    chat.away[uid] = SOLO_AWAY
+    var post: Vector3 = _scar_info["post"]
+    var mouth: Vector3 = _scar_info["mouth"]
+    var gate: Vector3 = _scar_info.get("gate", post)
+    var fw: Vector3 = _scar_info["fwd"]
+    feed.append("%s sets out for the scar alone." % b.person_name)
+    tag_feed("delve", [b.person_name])
+    print("FEED ", feed.back())
+    b.go(gate, "delve", func() -> void:
+        b._route = [post - fw * 3.0, mouth + fw * 3.0]
+        b.stay = false
+        b._route_done = func() -> void:
+            _solo_enter(uid))
+    return ""
+
+## the solo hero reaches the mouth and goes straight in - no muster, no wait
+func _solo_enter(uid: String) -> void:
+    _solo_walking.erase(uid)
+    if solo_delves.has(uid) or not heroes.has(uid) or not roster.is_alive(uid):
+        chat.away.erase(uid)
+        return
+    var d := Delve.new()
+    d.town = self
+    d.roster = roster
+    _solo_lane -= 1
+    d.lane = _solo_lane
+    d.solo = true                  # S167 System 43: its floors feed the hero's solo_deepest
+    add_child(d)
+    solo_delves[uid] = d
+    (heroes[uid] as Node3D).visible = false
+    if economy.take("gear", 0.5):
+        d.kit_bonus = 2.0
+        _stock_piles()
+    chat.away[uid] = "below, in the scar, alone"
+    feed.append("%s goes down into the scar alone." % (heroes[uid] as HeroBody).person_name)
+    tag_feed("delve", [(heroes[uid] as HeroBody).person_name])
+    print("FEED ", feed.back())
+    d.start([uid])
+    d.ended.connect(func(survivors: Array) -> void:
+        solo_delves.erase(uid)
+        chat.away.erase(uid)
+        if heroes.has(uid):
+            var hb: HeroBody = heroes[uid]
+            if survivors.has(uid):
+                hb.visible = true
+                var mo: Vector3 = _scar_info.get("mouth", _market_pos)
+                var fw: Vector3 = _scar_info.get("fwd", Vector3(0, 0, 1))
+                var p := mo + fw * 2.5
+                p.y = height_at(p.x, p.z)
+                hb.global_position = p
+                hb.rotation.y = atan2(fw.x, fw.z)
+                hb.refresh()
+                var a := randf() * TAU
+                hb.stay = false
+                hb.go(_market_pos + Vector3(cos(a), 0, sin(a)) * 6.0, "home", func() -> void:
+                    hb.stay = true)
+            else:
+                people.erase(hb)
+                hb.queue_free()
+                heroes.erase(uid)
+        d.queue_free())
 
 
 func _nearest_road(p: Vector3) -> Vector2i:
@@ -6314,7 +7024,7 @@ func arrive(role: String, blurb: String) -> Townsfolk:
     rng.randomize()
     var v := Townsfolk.new()
     v.role = role
-    v.model = row[2]
+    v.model = Townsfolk.body_for(role, row[2], rng.randi())
     v.tint = Color(float(row[3]), float(row[4]), float(row[5]))
     v.person_name = "%s %s" % [FIRST[rng.randi() % FIRST.size()], LAST[rng.randi() % LAST.size()]]
     v.town = self

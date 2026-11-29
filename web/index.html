@@ -58,7 +58,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -159,7 +159,7 @@
     <button type="button" class="watchbtn" id="watchBtn">Night watch</button>
     <button type="button" class="watchbtn chatbtn-narrow" id="chatNarrowBtn" aria-controls="chatcol" aria-expanded="false">Guild chat</button>
     <button type="button" class="watchbtn hide" id="welcomeBtn">What is Bellmire?</button>
-    <a href="https://docs.google.com/forms/d/19bMpRDF6awFj8fdCZiSARBj5byV3txgtww9PVlxEwhY/viewform" target="_blank" rel="noopener noreferrer" class="watchbtn" id="suggestBtn">Suggestion Box</a>
+    <a href="#suggestions" class="watchbtn" id="suggestBtn">Suggestion Box</a>
     <span class="watchhint" id="watchHint">A dim, quiet page for a second screen.</span>
   </div>
 
@@ -206,6 +206,7 @@
     <button type="button" role="tab" id="tab-bestiary"  data-tab="bestiary"  aria-controls="bestiary"  aria-selected="false" tabindex="-1">Bestiary</button>
     <button type="button" role="tab" id="tab-shops"     data-tab="shops"     aria-controls="shops"     aria-selected="false" tabindex="-1">Shops</button>
     <button type="button" role="tab" id="tab-satchel"   data-tab="satchel"   aria-controls="satchel"   aria-selected="false" tabindex="-1">Satchel</button>
+    <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
   </nav>
@@ -219,7 +220,7 @@
        open for a local check. It is an ordinary block in the flow: never a gate, never an overlay. -->
   <section class="welcome hide" id="welcome" aria-labelledby="welcomeTitle">
     <h2 id="welcomeTitle">Welcome to Bellmire</h2>
-    <p>Bellmire is a real town, and it is being run right now, live on stream. Its heroes are the people watching: they take a name, march down the scar, win loot, and sometimes die, and the town writes every bit of it down. This page is the town&rsquo;s ledger, read fresh every minute. Look at anything here; to act, you speak in Twitch chat.</p>
+    <p>Bellmire is a real town, and it is being run right now, live on stream. Its heroes are the people watching: they take a name, march down the scar, win loot, and sometimes die, and the town writes every bit of it down. This page is the town&rsquo;s ledger, read fresh every minute. Look at anything here; to act, sign in under My Room and file a request (the chat commands still work too).</p>
     <div class="wl-live" id="welcomeLive" role="status" aria-live="polite"></div>
     <ul class="doors">
       <li><button type="button" class="door" data-door="commands"><span class="door-k">Get a hero</span><span class="door-d">The chat commands that give you a name and a place in the town.</span></button></li>
@@ -368,6 +369,7 @@
     </section>
     <section class="plain" id="fallen" role="tabpanel" aria-labelledby="tab-fallen" tabindex="0">
       <h2 class="title light">The Fallen <small>remembered</small></h2>
+      <div class="bagsbox" id="bagsBox" aria-live="polite"></div>
       <div class="fallen" id="fallenList"></div>
     </section>
 
@@ -404,7 +406,7 @@
       <p class="eyebrow">What Bellmire has learned of what lies below</p>
       <div class="chips" id="bestiaryChips" role="group" aria-label="Filter the Bestiary"></div>
       <div id="bestiaryBody" role="region" aria-label="Bestiary entries" tabindex="0"></div>
-      <p class="note">A beast is marked <b>Met</b> once the town's remembered Chronicle names it; until then it is only a rumour, and its details stay veiled. Tells and full descriptions are not in the town's published words yet.</p>
+      <p class="note">A chamber-holder stays a silhouette and <b>???</b> until your hero faces it: facing it gives the name, surviving it shows how it fights, killing it shows its spoils, and five kills write the full entry. Every other beast is marked <b>Met</b> once the town's remembered Chronicle names it; until then it is only a rumour.</p>
     </section>
 
     <!-- Shops (H29): every shop and the blacksmith, the trader's caravan and the orders waiting.
@@ -440,6 +442,14 @@
       <div id="satBody" role="region" aria-label="Your satchel, vault and orders" tabindex="0"></div>
     </section>
 
+    <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
+      <h2 class="title">Your Room at the Inn</h2>
+      <p class="eyebrow">Your hero, your gear and your requests to the town</p>
+      <p class="chatstatus" id="roomStatus" role="status" aria-live="polite"></p>
+      <div id="roomBody" role="region" aria-label="Your room at the inn" tabindex="0"></div>
+    </section>
+
     <!-- Season (H31): standings over the season from the snapshot (heroes + fallen). Read-only; every name through el(). -->
     <section class="panel" id="season" role="tabpanel" aria-labelledby="tab-season" tabindex="0">
       <h2 class="title">The Season</h2>
@@ -450,9 +460,40 @@
 
   </main>
 
+  <!-- Suggestion Box: viewers submit bugs and suggestions. Data goes to Supabase (suggestions table,
+       anonymous insert via RLS, no read). Mr. E reviews them in the Supabase dashboard. The form
+       uses fetch() (governed by connect-src, not form-action), so form-action 'none' stays. No new
+       CSP origin needed — the same Supabase host the snapshot reads from. Client-side: 60-second
+       cooldown, 10-2000 char body, category required. -->
+  <section class="suggest-section" id="suggestions">
+    <h2 class="suggest-title">Suggestion Box</h2>
+    <p class="suggest-sub">Found a bug? Got an idea? Drop it here and Mr. E will see it.</p>
+    <form class="suggest-form" id="suggestForm" aria-label="Submit a suggestion">
+      <div class="suggest-row">
+        <label class="suggest-label" for="sugCat">Category</label>
+        <select class="suggest-input suggest-select" id="sugCat" required>
+          <option value="" disabled selected>Pick one</option>
+          <option value="bug">Bug report</option>
+          <option value="suggestion">Suggestion</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="suggest-row">
+        <label class="suggest-label" for="sugBody">Description</label>
+        <textarea class="suggest-input suggest-textarea" id="sugBody" required minlength="10" maxlength="2000" rows="4" placeholder="What happened, or what would you like to see?"></textarea>
+      </div>
+      <div class="suggest-row">
+        <label class="suggest-label" for="sugUser">Twitch username <span class="suggest-opt">(optional)</span></label>
+        <input class="suggest-input" id="sugUser" type="text" maxlength="100" placeholder="So we can follow up in chat">
+      </div>
+      <button type="button" class="suggest-send" id="sugSend">Send</button>
+      <p class="suggest-status" id="sugStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
   <footer>
     The page asks the town for news every minute while you have it open. The town only sends news while the stream's game is running.
-    <br>Bellmire HD &middot; JestSayin &middot; <a href="https://docs.google.com/forms/d/19bMpRDF6awFj8fdCZiSARBj5byV3txgtww9PVlxEwhY/viewform" target="_blank" rel="noopener noreferrer" class="footer-link">Suggestion Box</a>
+    <br>Bellmire HD &middot; JestSayin &middot; <a href="#suggestions" class="footer-link">Suggestion Box</a>
   </footer>
       </div>
     </div>
@@ -485,6 +526,6 @@
   </div>
 </div>
 
-<script src="app.js" defer></script>
+<script src="app.js?v=17" defer></script>
 </body>
 </html>

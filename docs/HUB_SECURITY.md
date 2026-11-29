@@ -725,3 +725,66 @@ Supervisor sign-off (2026-11-16 20:05 CT, docs/WORK_PLAN.md) with four condition
 
 ## H32 pass 5 (polish) - no security surface change
 Added a skip link (constant href "#stageScroll"), three key shortcuts ("[", "]", "g") that only toggle page-owned layout state or focus the rail, a scrollIntoView on the active tab (an id from the TABS constant) and CSS. No snapshot value reaches a selector, URL, src, href or style; no new innerHTML; no new storage key; CSP meta unchanged.
+
+## System 41 section 1 - chamber-holder Bestiary (2026-11-27)
+New surface: <img src="icons/beasts/<key>.webp"> where <key> comes ONLY from the generated BEAST_DEX constant (web/tools/make_bestiary.py); a snapshot value can only select which listed key is drawn (hero.beasts keys are looked up with hasOwnProperty, never concatenated into a path). Snapshot strings (mechanic, drops, counts) reach the DOM through el()/textContent; verified with a hostile mechanic and drop name. Silhouette is CSS only. No new innerHTML, storage key or CSP change (img-src 'self' already allows it). Undiscovered beasts' names are excluded from the finder.
+
+## H33 - the room at the inn: Supabase Auth (Twitch) + the hub_actions queue (28 Nov 2026)
+
+The hub now signs viewers in and WRITES. Everything above still holds; this adds to it.
+
+- **No CSP change.** Sign-in is a top-level navigation to `<supabase>/auth/v1/authorize?provider=twitch&flow_type=pkce...`
+  (navigation is not governed by connect-src) and the code exchange, refresh, logout and settings probe are `fetch` calls to
+  the one Supabase origin connect-src already lists. No SDK, no new script, no new origin. The CSP meta is byte-identical.
+- **Keys.** Only the publishable key and the viewer's own session reach web/. The session ({access_token, refresh_token,
+  expires_at, user}) is kept in `localStorage["bellmire.auth"]` (per-viewer convenience, wrapped in try/catch) and the PKCE
+  verifier in `sessionStorage`. The token is never rendered, logged or put in a URL. Residual risk: an XSS would read it -
+  which is why the strict CSP and the el()-only rule are the wall. No service key, no secret, ever.
+- **Flow.** PKCE (S256), so no token ever appears in the URL; `?code=` is stripped with `history.replaceState` on return.
+  The sign-in button is shown only when `/auth/v1/settings` reports `external.twitch === true`; otherwise the page says
+  sign-in is not switched on. It never offers a button that leads to a Supabase error page.
+- **RLS is the authority** (policy assumed, in `docs/hub/hub_actions_schema.sql`, NOT yet applied to the live project):
+  `hub_actions` has RLS on; authenticated users may SELECT only rows whose `twitch_id` equals their own Twitch id, read from `auth.identities` by a SECURITY DEFINER function `private.my_twitch_id()`, and INSERT only with that same `twitch_id`, `status='queued'`, `result is null`, under a
+  20-queued-rows backlog cap; there is NO update or delete policy, and anon has none. `kind` is a CHECK whitelist and `args`
+  is size-bounded in the database, so a page that is tampered with still cannot file anything the table forbids. The page
+  sends a `viewer_login` for display only; the engine must key on `twitch_id`, never on that string.
+- **An action is a request.** The page shows queued/done/refused only from the `status` column the engine writes, maps any
+  other value to "Unknown", and says in words that a filed request is not a result. The "15-30 seconds" note is carried.
+- **DOM.** Display name, snapshot hero fields, queue `kind`/`args`/`result` all go through `el()`/textContent; verified with a
+  hostile display name (`<img src=x onerror=alert(1)>`) and a hostile engine `result` string - both render as text, zero
+  injected elements, no dialog. No innerHTML added (the two page-owned sites are unchanged). No browser dialog is used;
+  "specialize" asks for a second press instead.
+- **Login button.** The page's own teal chip reading "Log in with Twitch". No purple, no glyph, no wordmark.
+- **Needs doing outside web/** (not this lane): enable the Twitch provider + redirect URL allow-list in Supabase; apply the
+  schema; the game engine polls `status='queued'` with the service key and writes `status`/`result`.
+
+### H33b - RLS identity source corrected (28 Nov 2026, 01:5x CT)
+Self-caught flaw in the H33 proposal: it compared `twitch_id` to `auth.jwt() -> 'user_metadata' ->> 'provider_id'`. `user_metadata`
+is user-writable (`auth.updateUser`), so a signed-in viewer could set it to another viewer's Twitch id and read or file as them.
+`docs/hub/hub_actions_schema.sql` now derives the id from `auth.identities` through `private.my_twitch_id()` (SECURITY DEFINER,
+empty search_path, execute granted to `authenticated` only, returns only the caller's own id). `twitch_id` default and both
+policies use it. **Still NOT applied to the live project** (not this lane); whoever applies it must apply THIS version, and should
+test with a second account that `updateUser({data:{provider_id:'x'}})` changes nothing. No web/*.js, CSS or CSP change.
+
+### H41 - live policy verified read-only; refresh no longer drops a session on a network error (28 Nov 2026, 17:5x CT)
+Read-only SQL against the live project (pg_policies, information_schema, auth tables; nothing written): `hub_actions` carries exactly the two
+policies in `docs/hub/hub_actions_schema.sql` (`hub_actions_select_own` SELECT, `hub_actions_insert_own` INSERT, both `authenticated`),
+the insert check requires `twitch_id = private.my_twitch_id()`, `status='queued'`, `result IS NULL` and a backlog under 20, and
+`private.my_twitch_id()` is the SECURITY DEFINER / empty-search_path version reading `auth.identities`. `twitch_id` defaults to that function,
+so the page never sends it. So the "RLS not applied" line in H33b is OUT OF DATE: it IS applied. `auth.users` = 2 (both Twitch identities).
+NOT verified: the `updateUser({data:{provider_id}})` spoof test with a second account, and a real insert from a signed-in browser.
+Page change: `token()` in app.js wipes the stored session only when the sign-in server REFUSES the refresh token (HTTP 4xx); a timeout or
+dropped connection keeps it. No new origin, no CSP change, no new innerHTML, no secret (AUTH_KEY decodes to role `anon`).
+
+## H42 (28 Nov 2026, 18:5x CT) - My Room write path checked against the LIVE table
+Read off the live project with read-only SQL, not off the schema file:
+- `hub_actions_kind_check` allows: wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join, party_leave.
+  The page offers 9 of those 10; `sell` stays withheld because the engine refuses it in words. No page kind is outside the whitelist.
+- Policies: `hub_actions_select_own` (twitch_id = private.my_twitch_id()); `hub_actions_insert_own` (own twitch_id, status queued,
+  result null, fewer than 20 own queued rows). No update or delete policy. Grants to `authenticated`: INSERT, SELECT only.
+- `twitch_id` is a column DEFAULT (private.my_twitch_id()); the page never sends it, so a viewer cannot name another viewer's id.
+- args CHECK: jsonb object, <= 600 bytes. The page caps each value at 60 chars, at most 2 values.
+- Page change: a local pre-check at 20 queued rows and a plain-words message for a 403 (the live policy refuses the 21st).
+  RLS remains the authority; the pre-check is courtesy only.
+- NOT verified: the updateUser({data:{provider_id}}) spoof test with a second account (needs a real second Twitch session).
+- No CSP change. No secret in web/ (the key in app.js is the anon-role publishable JWT).

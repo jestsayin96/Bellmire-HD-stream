@@ -820,3 +820,291 @@ func _counter_watch() -> void:
         feed.append("%s stands at the smithy with %d gold for %s steel, but a level %d smithy sells nothing past %s - %s is the best it will make." \
             % [nm, int(h.get("gold", 0)), rarity_of(nxt), lv, rarity_of(cap), String(best["name"])])
         _tag("shop", [nm])
+
+# ---- SYSTEM 38 (S151): TAVERN GAMES - the house-game logic behind `!dice` ----
+## Mr. E's directive (27 Nov 02:18 CT, claude/sup-nov27-0218): one roll per command, no doubling
+## down, no side bets. The tavern building already stands; this is a function on it, not a building.
+##   tavern_dice(h, 0)        bare `!dice` - a roll for fun, no gold moves
+##   tavern_dice(h, amt)      against the house: both roll a d20, BEAT the house to win. A win pays
+##                            double the stake less the house's 10% cut of that pot; a loss leaves the
+##                            stake with the tavern. A TIE IS THE HOUSE'S ("beat the house roll").
+##                            Gold the tavern keeps LEAVES THE ECONOMY (a System 20 sink) - it is
+##                            counted in tavern_take and never reaches the treasury; what it pays on
+##                            a win is counted in tavern_paid. The house edge (ties, and the cut)
+##                            makes take - paid the net gold sunk, positive over any long run.
+##   tavern_duel(a, b, amt)   viewer against viewer: both stake, higher roll takes the pot, NO cut,
+##                            ties re-roll (bounded) so a duel always ends in one command.
+## Stakes: min DICE_MIN, max dice_max_bet() which scales with the town level. Each call returns a
+## Dictionary - ok, why (on a refusal), rolls, delta(s) and a plain `text` line - so the chat bot's
+## `!dice` only renders it; this file owns the rules and moves the gold.
+const DICE_MIN := 1
+const DICE_MAX_PER_LEVEL := 25    # a crossing stakes 25g at most; a city in all but charter 300g
+const DICE_HOUSE_CUT := 0.10
+const DICE_TIE_REROLLS := 8
+var dice_rng := RandomNumberGenerator.new()
+var tavern_take := 0              # gold the house has kept and sunk (lost stakes + its cut)
+var tavern_paid := 0              # gold the house has paid out on wins (the stake it matched)
+var tavern_games := 0
+var tavern_duels := 0
+
+func dice_max_bet() -> int:
+    return DICE_MAX_PER_LEVEL * maxi(1, town_level)
+
+func _dice_stake_ok(h: Dictionary, amount: int) -> String:
+    if amount < DICE_MIN:
+        return "min"
+    if amount > dice_max_bet():
+        return "max"
+    if int(h.get("gold", 0)) < amount:
+        return "gold"
+    return ""
+
+func _dice_refusal(h: Dictionary, why: String, amount: int) -> String:
+    var nm := String(h.get("name", "A hero"))
+    match why:
+        "min":
+            return "%s - the least the tavern takes is %d gold." % [nm, DICE_MIN]
+        "max":
+            return "%s - %s plays for %d gold at most. The stakes rise as the town does." \
+                % [nm, town_name, dice_max_bet()]
+        "gold":
+            return "%s puts down %d gold they do not have - %d in the purse." % [nm, amount, int(h.get("gold", 0))]
+        "dead":
+            return "%s is in no state to throw dice." % nm
+        "self":
+            return "%s cannot dice against themselves." % nm
+    return "%s cannot play that." % nm
+
+func tavern_dice(h: Dictionary, amount := 0) -> Dictionary:
+    var nm := String(h.get("name", "A hero"))
+    if not bool(h.get("alive", true)):
+        return {"ok": false, "why": "dead", "text": _dice_refusal(h, "dead", amount)}
+    var you := dice_rng.randi_range(1, 20)
+    if amount <= 0:
+        return {"ok": true, "fun": true, "you": you, "delta": 0,
+            "text": "%s throws the tavern dice for luck: %d." % [nm, you]}
+    var why := _dice_stake_ok(h, amount)
+    if why != "":
+        return {"ok": false, "why": why, "text": _dice_refusal(h, why, amount)}
+    var house := dice_rng.randi_range(1, 20)
+    tavern_games += 1
+    var delta := 0
+    var text := ""
+    if you > house:
+        var cut := int(ceil(float(amount * 2) * DICE_HOUSE_CUT))
+        delta = amount - cut                      # stake back + stake won, less the cut of the pot
+        tavern_take += cut
+        tavern_paid += amount                     # the house matched the stake
+        text = "%s rolls %d to the house's %d and wins - %d gold after the house's cut." % [nm, you, house, amount * 2 - cut]
+    else:
+        delta = -amount
+        tavern_take += amount
+        text = "%s rolls %d to the house's %d%s - the tavern keeps %d gold." \
+            % [nm, you, house, " (the house wins ties)" if you == house else "", amount]
+    h["gold"] = int(h.get("gold", 0)) + delta
+    Roster.rep_add(h, "innkeeper")            # S152 System 39: a staked game, silent
+    return {"ok": true, "fun": false, "you": you, "house": house, "delta": delta, "text": text}
+
+func tavern_duel(a: Dictionary, b: Dictionary, amount: int) -> Dictionary:
+    if is_same(a, b):
+        return {"ok": false, "why": "self", "text": _dice_refusal(a, "self", amount)}
+    for p in [a, b]:
+        if not bool(p.get("alive", true)):
+            return {"ok": false, "why": "dead", "who": String(p.get("name", "")), "text": _dice_refusal(p, "dead", amount)}
+        var why := _dice_stake_ok(p, amount)
+        if why != "":
+            return {"ok": false, "why": why, "who": String(p.get("name", "")), "text": _dice_refusal(p, why, amount)}
+    var ra := 0
+    var rb := 0
+    var throws := 0
+    while ra == rb and throws <= DICE_TIE_REROLLS:
+        ra = dice_rng.randi_range(1, 20)
+        rb = dice_rng.randi_range(1, 20)
+        throws += 1
+    if ra == rb:
+        rb = ra - 1 if ra > 1 else ra + 1        # bounded: the last tie is broken, never left open
+    var win: Dictionary = a if ra > rb else b   # ra != rb is guaranteed above
+    var lose: Dictionary = b if ra > rb else a
+    win["gold"] = int(win.get("gold", 0)) + amount
+    lose["gold"] = int(lose.get("gold", 0)) - amount
+    tavern_duels += 1
+    Roster.rep_add(a, "innkeeper")            # S152 System 39: both players did business here
+    Roster.rep_add(b, "innkeeper")
+    var na := String(a.get("name", "A hero"))
+    var nb := String(b.get("name", "A hero"))
+    return {"ok": true, "a": ra, "b": rb, "throws": throws, "winner": String(win.get("name", "")),
+        "pot": amount * 2, "delta_a": amount if is_same(win, a) else -amount, "delta_b": amount if is_same(win, b) else -amount,
+        "text": "%s rolls %d, %s rolls %d%s - %s takes the pot of %d gold." \
+            % [na, ra, nb, rb, " after a tie" if throws > 1 else "", String(win.get("name", "")), amount * 2]}
+
+## S151: a duel takes BOTH purses, so the challenged must agree - otherwise `!dice 300 someone` would
+## gamble away a viewer's gold without them. tavern_challenge posts the offer (stakes checked now,
+## no gold moves); tavern_accept(b) settles it through tavern_duel, re-checking both purses then. One
+## open offer per challenged hero (a new one replaces it); offers lapse after DICE_OFFER_MS.
+const DICE_OFFER_MS := 60000
+var _dice_offers: Array = []      # [{a, b, amt, at}]
+
+func tavern_challenge(a: Dictionary, b: Dictionary, amount: int, now_ms := -1) -> Dictionary:
+    if is_same(a, b):
+        return {"ok": false, "why": "self", "text": _dice_refusal(a, "self", amount)}
+    for p in [a, b]:
+        if not bool(p.get("alive", true)):
+            return {"ok": false, "why": "dead", "who": String(p.get("name", "")), "text": _dice_refusal(p, "dead", amount)}
+        var why := _dice_stake_ok(p, amount)
+        if why != "":
+            return {"ok": false, "why": why, "who": String(p.get("name", "")), "text": _dice_refusal(p, why, amount)}
+    var t := now_ms if now_ms >= 0 else Time.get_ticks_msec()
+    for i in range(_dice_offers.size() - 1, -1, -1):
+        if is_same(_dice_offers[i]["b"], b):
+            _dice_offers.remove_at(i)
+    _dice_offers.append({"a": a, "b": b, "amt": amount, "at": t})
+    return {"ok": true, "pending": true, "text": "%s lays %d gold on the table and dares %s to throw. (!dice accept)" \
+        % [String(a.get("name", "A hero")), amount, String(b.get("name", "A hero"))]}
+
+func tavern_accept(b: Dictionary, now_ms := -1) -> Dictionary:
+    var t := now_ms if now_ms >= 0 else Time.get_ticks_msec()
+    for i in range(_dice_offers.size() - 1, -1, -1):
+        var o: Dictionary = _dice_offers[i]
+        if t - int(o["at"]) > DICE_OFFER_MS:
+            _dice_offers.remove_at(i)
+            continue
+        if is_same(o["b"], b):
+            _dice_offers.remove_at(i)
+            return tavern_duel(o["a"], b, int(o["amt"]))
+    return {"ok": false, "why": "none", "text": "%s has no dare on the table." % String(b.get("name", "A hero"))}
+
+## ---------------------------------------------- S162: the smithy's repair (RULING sup-nov27-0209)
+## The death model's gold sink. A piece's repair cost is the ruling's formula verbatim:
+##   base_cost * rarity_multiplier * (1 - current_durability / 100)
+## REPAIR_BASE is one flat base per piece (not the purchase price - the tier already IS the rarity,
+## and multiplying the price by it again would count the rarity twice). REPAIR_MULT is indexed by
+## tier exactly like RARITY above: 0 none (bare hands / rags - nothing to mend), 1 common .. 5
+## legendary (the found-only scarforged / scarwoven). The ruling says "common = cheap, legendary =
+## expensive" and gives no numbers, so these are the game build's opening figures and are the team
+## lead's / Mr. E's to retune: a broken common piece costs 40g, a broken legendary one 600g.
+## Durability and the threshold maths live in roster.gd (S161) and are NOT re-built here.
+const REPAIR_BASE := 40
+const REPAIR_MULT := [0.0, 1.0, 2.0, 4.0, 8.0, 15.0]
+const REPAIR_SLOTS := ["weapon", "armour"]
+
+## List price (before the guild's rate) to mend one slot back to 100. 0 = nothing to mend.
+static func repair_list_cost(h: Dictionary, slot: String) -> int:
+    var tier := clampi(int(h.get(slot, 0)), 0, REPAIR_MULT.size() - 1)
+    var dur := clampi(int(h.get("dur_" + slot, 100)), 0, 100)
+    if tier <= 0 or dur >= 100:
+        return 0
+    return maxi(1, int(ceil(float(REPAIR_BASE) * float(REPAIR_MULT[tier]) * (1.0 - float(dur) / 100.0))))
+
+## What this hero would pay for every worn slot, after the guild's rate at the forge
+## (Roster.cost_for - the same rate every other smith purchase goes through).
+static func repair_quote(r: Roster, h: Dictionary) -> Dictionary:
+    var out := {"total": 0, "slots": {}}
+    for slot: String in REPAIR_SLOTS:
+        var list := repair_list_cost(h, slot)
+        if list <= 0:
+            continue
+        var c := r.cost_for(h, list)
+        out["slots"][slot] = c
+        out["total"] = int(out["total"]) + c
+    return out
+
+## The ruling's repair: takes the hero id, checks durability on each piece, charges gold,
+## restores durability to 100. All or nothing - a hero who cannot pay for the whole job is
+## told the price and nothing is taken. Returns {ok, cost, fixed:[slots], line}.
+static func repair(r: Roster, user_id: String) -> Dictionary:
+    var h := r.get_hero(user_id)
+    if h.is_empty():
+        return {"ok": false, "cost": 0, "fixed": [], "line": "no hero"}
+    var q := repair_quote(r, h)
+    var total := int(q["total"])
+    if total <= 0:
+        return {"ok": true, "cost": 0, "fixed": [], "line": "%s's gear is whole - the smith has nothing to mend." % h["name"]}
+    if not r.spend(h, total):
+        return {"ok": false, "cost": total, "fixed": [],
+            "line": "%s needs %d gold to have the smith mend their gear - you have %d." % [h["name"], total, int(h.get("gold", 0))]}
+    var fixed: Array = (q["slots"] as Dictionary).keys()
+    for slot: String in fixed:
+        h["dur_" + slot] = 100
+    r.changed.emit(user_id)
+    return {"ok": true, "cost": total, "fixed": fixed,
+        "line": "The smith mends %s's %s for %d gold. Good as new." % [h["name"], " and ".join(fixed), total]}
+
+## ---------------------------------------------- S183: SYSTEM 41 - materials, drops and recipes
+## The three files are CONTENT'S (data/materials.json, drops.json, recipes.json); this is the
+## engine's reader and its RULES, nothing more: no second copy of a number. Static and pure, so
+## the delve, the smithy and the hub's order desk all ask the SAME function and can never
+## disagree. An action is a request: craft_refusal() is what the engine says before anything is
+## spent, and "" is the only yes. Gold and smithy_level are content's opening bid - tune THERE.
+## Not wired into play yet (S183 is the reader + its gate, tools/_s41_test.gd); the delve roll and
+## the hero's stash are the next slice.
+static var _s41: Dictionary = {}
+
+static func s41() -> Dictionary:
+    if _s41.is_empty():
+        for k: String in ["materials", "drops", "recipes"]:
+            var d: Variant = null
+            var f := FileAccess.open("res://data/%s.json" % k, FileAccess.READ)
+            if f:
+                d = JSON.parse_string(f.get_as_text())
+            _s41[k] = d if d is Dictionary else {}
+    return _s41
+
+static func materials() -> Dictionary:
+    return (s41()["materials"] as Dictionary).get("materials", {})
+
+static func recipes() -> Dictionary:
+    return (s41()["recipes"] as Dictionary).get("recipes", {})
+
+## one entry list ([{material, chance, qty:[lo,hi]}]) rolled once -> {material: qty}
+static func roll_drops(entries: Array, rng: RandomNumberGenerator) -> Dictionary:
+    var out := {}
+    for e: Variant in entries:
+        if not (e is Dictionary) or not materials().has(String(e.get("material", ""))):
+            continue
+        if rng.randf() >= float(e.get("chance", 0.0)):
+            continue
+        var q: Array = e.get("qty", [1, 1])
+        var n := rng.randi_range(int(q[0]), int(q[q.size() - 1]))
+        if n > 0:
+            var m := String(e["material"])
+            out[m] = int(out.get(m, 0)) + n
+    return out
+
+static func miniboss_drops(mb_key: String, rng: RandomNumberGenerator) -> Dictionary:
+    return roll_drops((s41()["drops"] as Dictionary).get("miniboss", {}).get(mb_key, []), rng)
+
+static func fishing_drops(item_id: String, rng: RandomNumberGenerator) -> Dictionary:
+    return roll_drops((s41()["drops"] as Dictionary).get("fishing", {}).get(item_id, []), rng)
+
+## a delve's haul ({good: amount}) -> materials: each floor_haul row rolls once if its good came home
+static func haul_drops(haul: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+    var out := {}
+    var fh: Dictionary = (s41()["drops"] as Dictionary).get("floor_haul", {})
+    for m: String in fh:
+        var row: Dictionary = fh[m]
+        if float(haul.get(String(row.get("good", "")), 0.0)) < 1.0:
+            continue
+        var got := roll_drops([{"material": m, "chance": row.get("chance", 0.0), "qty": row.get("qty", [1, 1])}], rng)
+        for k: String in got:
+            out[k] = int(out.get(k, 0)) + int(got[k])
+    return out
+
+## THE ENGINE'S RULE. "" = may craft; anything else is the worded refusal, and nothing is spent.
+static func craft_refusal(recipe_key: String, mats: Dictionary, gold: int, smithy_level: int) -> String:
+    var r: Dictionary = recipes().get(recipe_key, {})
+    if r.is_empty():
+        return "The smith has no pattern for that."
+    var need_lv := int(r.get("smithy_level", 1))
+    if smithy_level < need_lv:
+        return "That wants a level %d smithy; Bellmire's is level %d." % [need_lv, smithy_level]
+    var short: Array = []
+    var need: Dictionary = r.get("materials", {})
+    for m: String in need:
+        var have := int(mats.get(m, 0))
+        if have < int(need[m]):
+            short.append("%d more %s" % [int(need[m]) - have, String(materials().get(m, {}).get("name", m))])
+    if not short.is_empty():
+        return "Not enough to work with: %s." % ", ".join(short)
+    if gold < int(r.get("gold", 0)):
+        return "The smith wants %d gold for the work; you have %d." % [int(r.get("gold", 0)), gold]
+    return ""

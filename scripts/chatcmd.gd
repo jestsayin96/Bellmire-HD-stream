@@ -15,6 +15,14 @@ extends Node
 
 signal say(line: String, colour: Color)
 signal wants_delve(user_id: String)
+## S42c (DIRECTIVE sup-nov27-1844): !solo - one hero goes down ALONE, skipping the muster.
+## town.gd:5363 ALREADY LISTENS FOR THIS, behind `if chat.has_signal("wants_solo")`, and its
+## `_on_solo(uid)` does the work. BUT THE SIGNAL IS NOT THE WHOLE HANDOFF - see `solo_ask`
+## below. `_on_solo` RETURNS the refusal line and its own comment at town.gd:5626 calls that
+## "the chat bot's reply", yet a Godot signal hands nothing back to whoever emitted it, and the
+## connect site is `func(u: String) -> void: _on_solo(u)`. That return is DISCARDED. So this
+## signal starts a lone descent; it cannot tell the viewer why one was refused.
+signal wants_solo(user_id: String)
 signal wants_fish(user_id: String)
 signal wants_shop(user_id: String, kind: String)
 ## T1 contract (supervisor, Nov 12): every answer a viewer's command produces, PLAIN - no "@name ",
@@ -24,7 +32,12 @@ signal wants_shop(user_id: String, kind: String)
 signal twitch_reply(user_login: String, text: String)
 
 const COOLDOWN := 1.5          # seconds per viewer, anti-spam
-const QUEUE_MAX := 6
+## S42a (Mr. E, 27 Nov 18:44 - DIRECTIVE sup-nov27-1844): TEN, not six. This constant is the
+## ONLY cap on how many heroes go down together: town.gd `_begin_delve` takes the WHOLE of
+## `_at_mouth`, and nothing reaches `_at_mouth` that was not first let through the gate below.
+## Raise it and the party grows; the published word in `muster`.what must move with it, and the
+## MUSTER COUNT arm further down this file is what makes that a gate rather than a hope.
+const QUEUE_MAX := 10
 
 ## B104: THE COUNTER SET - every command that puts a viewer in front of a shopkeeper. A hero on
 ## the scar road or below it is refused with where they are instead of being dragged back to a
@@ -68,6 +81,16 @@ var town_of: Callable
 var spot: Callable
 ## T1: the eventsub hands chat its _do_bits_tier(uid, bits) so !testbits fires town-wide effects
 var bits_tier_fn: Callable
+## S42c: THE ANSWERING HALF OF `wants_solo`, AND IT IS THE GAME BUILD'S ONE LINE TO SET -
+## `chat.solo_ask = _on_solo` beside the existing connect at town.gd:5363. The town hands chat
+## its _on_solo(uid) -> "" when the hero sets off, or the one-line reason a lone descent is
+## refused. ONLY THE TOWN CAN WORD THOSE REFUSALS: "The scar is not open yet", "You are already
+## going down alone" and "You are below with the party already" are read off `_scar_info`,
+## `solo_delves` and `delve`, and chat holds none of the three. Chat holds `delve_queue` and
+## `away`, which is a SUBSET of what the town knows - and the B11/B17 note further down this
+## file is that a subset is never a second source of truth. So while this is unset, !solo
+## emits the signal and says only what is true whichever way the town goes.
+var solo_ask: Callable
 ## L18: when each viewer last used a command (Time ticks, ms) - the director favours
 ## the freshest chatters and their name glows for a few seconds (HeroBody.glow)
 static var last_cmd := {}
@@ -146,16 +169,33 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         _last[user_id] = now
         last_cmd[user_id] = now
         return _reply(user_id, display, login, "%s is %s." % [h["name"], away[user_id]])
+    ## B157 GUARD NOTE - READ THIS BEFORE YOU ADD A DICTIONARY LITERAL IN THIS FUNCTION.
+    ## tools/_l14_test.gd harvests the verbs ChatCmd answers by matching lines at EXACTLY eight
+    ## spaces of indent that look like `"word":` or `"a", "b":`. It pattern-matches, it does not
+    ## parse, and it cannot tell a match label from a dictionary key. So a dict literal written at
+    ## this depth with a lowercase string key - `        "gold": 140,` - is harvested as a command
+    ## verb named `gold`, and the gate then goes RED demanding an entry in data/commands.json for a
+    ## command that does not exist. THE GATE IS NOT BROKEN AND THE CHANGE IS NOT WRONG: the
+    ## instrument is reading a shape it was never told about. Nest the literal one level deeper, or
+    ## build it outside this match block, and the red goes away. Do not add an entry to
+    ## data/commands.json to silence it - that would publish a verb no viewer can call.
+    ## Measured at B156 against synthetic lines; no entry in commands.json today is of this origin.
     match verb:
         "enlist":   out = _enlist(user_id, display, arg, arg2)
-        "hero":     out = _needs(user_id, func(): return roster.describe(user_id) + _hub_tail())
+        "hero":     out = _needs(user_id, func(): return _with_hub(roster.describe(user_id) + _dur_tail(user_id)))
         "inventory", "inv", "bag", "items":
-                    out = _needs(user_id, func(): return inventory(user_id))
-        "weapon":   out = _needs(user_id, func(): return _weapon_line(user_id))
-        "armour":   out = _needs(user_id, func(): return _armour_line(user_id))
+                    out = _needs(user_id, func(): return _with_hub(inventory(user_id)))
+        "weapon":   out = _needs(user_id, func(): return _with_hub(_weapon_line(user_id)))
+        "armour":   out = _needs(user_id, func(): return _with_hub(_armour_line(user_id)))
         "delve":    out = _delve(user_id)
-        "muster", "party", "mustered":
+        "muster", "mustered":
                     out = _muster(user_id)
+        "party", "parties":
+                    out = _party(user_id, arg, arg2)
+        "solo", "alone":
+                    out = _solo(user_id)
+        "rank", "ranked", "ladder":
+                    out = _needs(user_id, func(): return _with_hub(_rank(user_id)))
         "fish":     out = _needs(user_id, func():
                         wants_fish.emit(user_id)
                         return "%s heads for the docks with a rod." % roster.get_hero(user_id)["name"])
@@ -168,6 +208,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _needs(user_id, func():
                         wants_shop.emit(user_id, "armorer")
                         return roster.buy_armour(user_id))
+        "repair":   out = _repair(user_id)
         "brew":     out = _brew(user_id, arg, arg2)
         "wear":     out = _needs(user_id, func(): return roster.wear(user_id, rest))
         "dye":      out = _needs(user_id, func(): return roster.dye(user_id, arg))
@@ -175,11 +216,15 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _oil(user_id, arg)
         "reroll":   out = _reroll(user_id, display)
         "respec":   out = _needs(user_id, func(): return roster.respec(user_id, arg))
+        "paths":    out = _needs(user_id, func(): return roster.paths_line(user_id))
+        "specialize":
+                    out = _needs(user_id, func(): return roster.specialize(user_id, arg))
         "memorial": out = _memorial()
         "deepest":  out = _board("deepest")
         "richest":  out = _board("gold")
         "guild", "ranks":
                     out = _board("standing")
+        "rep":      out = _needs(user_id, func(): return Roster.rep_line(roster.get_hero(user_id)))
         "deadliest": out = _board("kills")
         "patrons", "benefactors":
                     out = _patrons()
@@ -192,6 +237,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _caravan_line()
         "festival", "feast":
                     out = _festival_line()
+        "dice":    out = _needs(user_id, func(): return _dice_line(user_id, arg, arg2))
         "town", "bellmire":
                     out = _town_line()
         "bestiary", "beasts", "monsters":
@@ -241,6 +287,17 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
 ## crowd ours out inside the line cap. Echo only what the GAME made or what Twitch gave us.
 const REPLY_MAX := 440          # characters leaving for chat. Twitch's own cap is 500 and the
                                 # desktop's twitch_eventsub.gd puts its prefix in front of this.
+                                # B172: the headroom is MEASURED, not assumed, and it is 18 chars.
+                                # twitch_eventsub.gd:1248 builds `"@%s %s" % [user_login, text]`,
+                                # so the prefix costs login + 2. _reply() below hands that file a
+                                # login through safe_word(.., 40), so the worst line Twitch can be
+                                # asked to take is 40 + 2 + 440 = 482. It fits, with 18 to spare.
+                                # WHAT THAT MAKES UNSAFE, SO NOBODY FINDS IT THE HARD WAY: 440 is
+                                # only safe while that 40 holds. Raising REPLY_MAX above 458, or
+                                # lifting the login cap in _reply, puts the SENT message over 500
+                                # and Twitch drops it - and the drop happens in the GAME BUILD's
+                                # file, not here, so this lane would not see it fail. Change
+                                # either number and re-derive the sum; do not nudge one alone.
 const VIEWER_MAX := 24          # of a viewer's OWN word, where one must be quoted at all
 
 ## C0 and C1 controls, DEL, and the invisible marks that can hide text or turn a line round
@@ -320,6 +377,43 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> Str
         _:
             return _spot(uid, "points", Spotlight.POINTS_S, "redeemed Spotlight")
 
+## ---- B238: THE AUDIT OF THE THREE MINIMAL COMMANDS (row of 23:58 CT, 28 Nov; DIRECTIVE
+## sup-nov27-2340 "the hub is the primary interface, not chat"). I audited `!enlist`, `!hero` and
+## `!help` against the hub's own dashboard and found TWO of the three already pointing and the
+## THIRD pointing the wrong way round.
+##   `!help` - POINTS ALREADY. `help`.short ends "On the hub too, under Commands." and `help`.what
+##     carries the directive's own sentence ("gear, the satchel, the counters and your party are
+##     managed on the hub, in your own room at the inn"). Nothing owed; the queue row that asked
+##     for this was asking for work already shipped, and I checked the file before redoing it.
+##   `!hero` - POINTS ALREADY, through `_with_hub` at the dispatch arm (B221 measured it).
+##   `!enlist` - DID NOT POINT, AND IT IS THE ONE COMMAND THE HUB CANNOT DO. `web/app.js` tells a
+##     stranger "Type !enlist in chat to raise one" in SIX separate places with SIX DISTINCT
+##     WORDINGS (657, 823, 2872, 4308, 4531, 6029). CORRECTED AT B239, AND THE CORRECTION IS THE
+##     TEAM LEAD'S (row of 01:45 CT, 29 Nov): this block first said "six sites, five wordings" and
+##     cited 6016. BOTH halves were wrong. I re-grepped the live `web/app.js` myself rather than
+##     take the row on trust: the sixth site is at 6029, not 6016 - 6016 was the same site before
+##     the hub lane moved the file - and the six sentences are all different from one another
+##     ("No heroes yet.", "No living heroes yet.", the two signed-in-as refusals at 2872 and 4308,
+##     the season line at 4531, and the roll line at 6029). 2182 is NOT a seventh site: it is the
+##     command sheet's own `enlist` entry, not a nudge. THE FIX BELOW IS UNAFFECTED - only the
+##     count was off. So the directive's test ("if a viewer action can be
+##     done on the hub it SHOULD be") does NOT reach `!enlist`: enlisting is the one action the hub
+##     routes INTO chat, which is why this command keeps no hub-side duplicate and gets no
+##     "do it on the hub" nudge. BUT THE ROUND TRIP WAS OPEN AT THIS END: the hub sent the stranger
+##     to chat, chat raised the hero, and the reply never told them their room at the inn existed.
+##     A viewer's FIRST line from this bot was the one line that did not name the hub.
+## THE FIX IS THE EXISTING IDIOM AND NO NEW WORDING. `_with_hub` is reused UNCHANGED - one tail,
+## one phrasing, one copy of the URL (still `hub_url()` out of data/commands.json), and it caps the
+## BODY so the URL cannot be the thing `_cut` discards. THIS IS NOT NEW COMMAND SURFACE: no verb,
+## no argument, no hub-side duplicate - it is a pointer on a reply that already existed, which is
+## what order 2 asks for. Measured off the real data files, worst case: a 25-char display name with
+## the longest people/calling pair ("halfling necromancer") and both longest blurbs is 203
+## characters, + 66 for the tail = 269 of REPLY_MAX 440, 171 spare. No budget risk.
+## THE ALREADY-ALIVE ARM GETS IT TOO, for one reason: it returns `roster.describe()`, the very same
+## body the `hero` arm wraps in `_with_hub` at the dispatch table. The same sheet reached a viewer
+## with a pointer down one path and without it down the other. The memorial arm is deliberately
+## LEFT BARE - it nudges to `!reroll`, and a line that already carries one instruction does not
+## want a second.
 func _enlist(user_id: String, display: String, cls: String, species := "") -> String:
     # L5: !enlist <class> <species>, either way round ("!enlist dwarf knight" too)
     if Roster.SPECIES.has(cls) and (species == "" or Roster.CLASSES.has(species)):
@@ -330,15 +424,15 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
         return "No such people in the valley. Try: %s." % ", ".join(Roster.SPECIES.keys())
     var h := roster.get_hero(user_id)
     if not h.is_empty() and roster.is_alive(user_id):
-        return roster.describe(user_id)
+        return _with_hub(roster.describe(user_id))
     if not h.is_empty():
         return "%s lies in the memorial. !reroll to raise a new hero." % h["name"]
     if display == "":
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
     var sp := Roster.species_of(nh)
-    return "%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
-        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]]
+    return _with_hub("%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
+        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]])
 
 func _delve(user_id: String) -> String:
     var gate := _needs(user_id, func(): return "ok")
@@ -388,7 +482,10 @@ func _delve(user_id: String) -> String:
 ## to LEAVE OUT a hero already below. That is an exclusion, not a second source of membership
 ## - no name enters the muster from away, so there is nothing left to reconcile.
 ## Needs no hero of its own: a bystander may ask who is going down.
-const LINE_WORDS := ["first", "second", "third", "fourth", "fifth", "sixth"]
+## S42a: ten place-words for a muster of ten. With six here the seventh viewer through the
+## tenth was told only "Your name is in." and lost their place in the line.
+const LINE_WORDS := ["first", "second", "third", "fourth", "fifth", "sixth",
+                     "seventh", "eighth", "ninth", "tenth"]
 
 ## is this away-state a hero already underground, rather than one waiting to go down?
 static func _below(state: String) -> bool:
@@ -421,6 +518,133 @@ func _muster(user_id: String) -> String:
     else:
         out += " !delve to go with them."
     return out
+
+## ---------------------------------------------- S42b: THE PARTY COMMAND SURFACE (System 42b)
+## THE ENGINE HALF IS THE GAME BUILD'S S165 AND IT IS NINE FUNCTIONS IN scripts/roster.gd:
+## party_of:1234, party_members:1241, party_create:1245, party_invite:1256, party_join:1272,
+## party_leave:1288, party_kick:1298, party_disband:1309 and the printer party_line:1315, with
+## PARTY_CAP := 10 at :1227. (The name is `party_line`. There is no `party_list` in this
+## codebase - the plan cited one at 21:58 and corrected itself in the same run.)
+## EVERY LINE A VIEWER READS HERE IS THE ENGINE'S OWN RETURN. This function routes a subcommand
+## and resolves a name; it words nothing the engine already words. The cap, the refusals and the
+## counts stay on one side of the wall, so `!party` can never promise a seat roster.gd refuses.
+##
+## `party` WAS AN ALIAS OF `muster` UNTIL THIS LANDING. The two are taken apart in the SAME
+## window, which the plan required in those words at 21:58 - "it must happen in the SAME window
+## so `!party` never means two things to a viewer". `muster` keeps `mustered`; !muster is still
+## the open queue at the dungeon mouth, and !party is now the sitting-together party.
+##
+## NAMES, NOT UIDS. roster.party_invite/join/kick each take a UID and check `get_hero(who)`,
+## while their own published lines say "!party invite <name>" and "!party join <name>". A viewer
+## cannot type a uid, so the resolve happens HERE.
+## NO NEW SCANNER: B211 did this research an hour before the engine landed and it was right -
+## `_hero_named(nm)` at :774 is already this file's name scan (the `!dice [stake] [name]`
+## precedent), and `roster.fresh()` writes `"id": user_id` INTO the hero dict at roster.gd:278,
+## so the uid comes straight back out of it. B212 first shipped a second scanner of its own,
+## `_uid_named`, which walked `roster.heroes` a third time for a value the existing helper
+## already carries; it is gone, and this is the one-liner that replaced it. One scanner.
+func _uid_named(who: String) -> String:
+    return String(_hero_named(who).get("id", ""))
+
+## B157 GUARD, AND IT IS WHY THERE IS NO `match` IN THIS FUNCTION. tools/_l14_test.gd harvests
+## the verbs ChatCmd answers by matching lines at EXACTLY eight spaces of indent that look like
+## `"word":` or `"a", "b":`, and it cannot tell a match label from anything else at that depth.
+## A `match sub:` here would put `"list":`, `"start":`, `"kick":` and the rest at eight spaces,
+## and the gate would go RED demanding data/commands.json entries for subcommands no viewer ever
+## types with a `!`. if/elif keeps the subcommand words out of the harvest entirely.
+func _party(user_id: String, sub: String, who: String) -> String:
+    ## THE LIVING-HERO GATE, AND MY OWN COMMANDS_DATA NEEDS_HERO ARM IS WHY IT IS HERE. B212 first
+    ## shipped this function ungated while `party` published `needs_hero: true`, and the guard went
+    ## RED on the load naming the exact disagreement - the arm follows `out = _party(` into this
+    ## body and asks whether it contains `_needs(`. The published flag is the TRUE one: !party is
+    ## your own party, not a bystander's question like !muster, so the flag stays true and the gate
+    ## comes to meet it. A dead viewer is turned away here and !reroll is exempt from this guard for
+    ## exactly that reason; the party outlives the reroll, because `roster.parties` is keyed by UID
+    ## and `fresh()` re-keys the new hero to the same UID, so nobody loses their seat by dying.
+    var gate := _needs(user_id, func(): return "ok")
+    if gate != "ok":
+        return gate
+    if sub == "":
+        # bare !party. roster.party_line's own refusal reads "You are not in a party. !party to
+        # start one." - so bare !party has to BE the thing that starts one, or the published
+        # word sends a viewer to a command that only ever repeats the refusal back at them.
+        if roster.party_of(user_id) != "":
+            return roster.party_line(user_id)
+        return roster.party_create(user_id)
+    if sub in ["list", "who", "members"]:
+        return roster.party_line(user_id)
+    if sub in ["start", "create", "new"]:
+        return roster.party_create(user_id)
+    if sub in ["leave", "quit"]:
+        return roster.party_leave(user_id)
+    if sub in ["disband", "end"]:
+        return roster.party_disband(user_id)
+    if sub in ["invite", "join", "kick", "boot"]:
+        if who == "":
+            return "Name a hero: !party %s <name>." % ("kick" if sub == "boot" else sub)
+        var uid := _uid_named(who)
+        if uid == "":
+            return "No hero named %s." % safe_word(who)      # D70.4: their own word, capped
+        if sub == "invite":
+            return roster.party_invite(user_id, uid)
+        if sub == "join":
+            return roster.party_join(user_id, uid)
+        return roster.party_kick(user_id, uid)
+    return "!party, or !party invite/join/leave/list/kick/disband."
+
+## S42c: !solo - one hero goes down alone, at once, without joining the muster. The two halves
+## of the handoff are documented at `wants_solo` and `solo_ask` at the top of this file.
+func _solo(user_id: String) -> String:
+    var gate := _needs(user_id, func(): return "ok")
+    if gate != "ok":
+        return gate
+    if solo_ask.is_valid():
+        # the town answers for itself: "" when the hero sets off, else the reason it refused
+        var why := String(solo_ask.call(user_id))
+        if why != "":
+            return why
+        return "%s turns for the scar alone." % roster.get_hero(user_id)["name"]
+    # UNWIRED. The signal does the work and hands nothing back, so this says only what holds
+    # whichever way the town goes. The ONE refusal chat can see honestly is checked first: a
+    # name in delve_queue is bound for the scar with the muster, and town.solo_refusal turns
+    # that hero away for exactly that reason. The rest - the scar not open, already down alone,
+    # already below with the party - are the town's to say, and it cannot say them through a
+    # signal. "Sent word" is true in every case; "sets out alone" would not be.
+    if user_id in delve_queue:
+        return "%s is bound for the scar with the muster - not alone as well." \
+            % roster.get_hero(user_id)["name"]
+    wants_solo.emit(user_id)
+    return "Sent word. Watch the feed."
+
+## S43 (DIRECTIVE sup-nov27-1856): !rank - the S-F adventurer ladder, READ ONLY. The letter is the
+## ENGINE'S to compute and this command never recomputes it: roster.gd:1362-1425 (game build S167)
+## holds LETTER_W, LETTER_RANKS, letter_score(), letter_rank() and letter_next(), and a second copy
+## of those weights living in this file would drift the hour the engine retuned one of them. So
+## this asks the sheet-holder and only words the answer. The directive asks !rank for three things
+## and this says exactly those three: the letter, the composite score, and what the next letter
+## still wants.
+## GUARDED BY has_method, DELIBERATELY - AND THE REASON HAS CHANGED SINCE THIS SHIPPED, SO THE
+## GUARD STAYS AND THIS PARAGRAPH IS CORRECTED (B214, auditing my own work). It used to read that
+## the ladder "is on `origin/laptop` at a296a7b4 and is NOT on `origin/main` as this lands". THAT
+## IS NO LONGER TRUE AND IT WAS TRUE FOR ABOUT FIVE MINUTES: a296a7b4 is reachable from
+## `origin/main`, where `scripts/roster.gd:1392/1408/1412` carry letter_score(), letter_rank() and
+## letter_next(). I verified that by grepping origin/main itself, not by trusting a row.
+## THE GUARD IS NOT REMOVED, because its job was never "main is behind" - it is that this file
+## must not take the whole handler down for every viewer who typed !rank if the sheet-holder ever
+## stops answering those three calls. A one-line degrade is the right failure either way - the
+## same shape town.gd:5363 used on me, guarding `wants_solo` with has_signal while the other half
+## was in flight.
+func _rank(user_id: String) -> String:
+    if not roster.has_method("letter_rank"):
+        return "The Guild has not posted the ladder yet."
+    var h := roster.get_hero(user_id)
+    var letter := String(roster.letter_rank(h))
+    var score := int(roster.letter_score(h))
+    var nx: Dictionary = roster.letter_next(h)
+    if nx.is_empty():
+        return "%s stands %s. %d points. Nothing stands above it." % [h["name"], letter, score]
+    return "%s stands %s. %d points. %d more for %s." \
+        % [h["name"], letter, score, int(nx["need"]), String(nx["letter"])]
 
 # Oil is the cheapest thing on the board and the one most worth buying. A
 # viewer who keeps three flasks in the satchel will out-live a better-armed
@@ -466,7 +690,7 @@ func _reroll(user_id: String, display: String) -> String:
 
 func _memorial() -> String:
     if roster.fallen.is_empty():
-        return "Nobody has died yet. Give it time."
+        return "Nobody has fallen yet. Give it time."
     var bits := []
     for f: Dictionary in roster.fallen.slice(0, 5):
         bits.append("%s (lv%d, floor %d)" % [f["name"], int(f["level"]), int(f["deepest"])])
@@ -496,6 +720,120 @@ static func hub_url() -> String:
 static func _hub_tail() -> String:
     var u := hub_url()
     return "" if u == "" else "  |  Full sheet: " + u
+
+## B221: THE POINTER IS THE DIRECTIVE'S OWN SURFACE (sup-nov27-2340, "the hub is the primary
+## interface, not chat") AND IT SITS AT THE TAIL - which is the FIRST thing safe_line()'s _cut
+## discards, and _cut backtracks to a word boundary, so what is lost is the WHOLE 49-char URL and
+## the viewer is left pointing at nothing. Measured at B221 off the real data files: `!hero` is
+## `describe() + _dur_tail() + _hub_tail()`, and describe() alone reaches 335 characters on a
+## high-level hero (25-char Twitch display name, "Charcoal-Burner's Greataxe" - the longest weapon
+## name in data/items.json at 26 - Grandmaster, scarwoven mail), with _dur_tail adding up to 103
+## more when BOTH slots are worn and swinging soft. 335 + 103 + 66 = 504 against REPLY_MAX 440.
+## A merely MODEST hero (12-char name, one slot worn) came in at 434 - SIX characters of spare.
+## `!hero` is one of the three commands the directive KEEPS in chat, so the one line that must
+## survive is the one that was being dropped.
+## THIS IS NOT A NEW IDIOM AND NOT NEW SURFACE: `_catchup` has reserved its tail and cut its BODY
+## since L68 (see `var body := CATCHUP_MAX - tail.length()` and `_cut(out, body) + tail`). This is
+## that same idiom, named, for the one other site that can overflow. The wording is UNCHANGED.
+## No-op when the body already fits: _cut returns its input untouched at or under the budget.
+##
+## ---- B239: THE POINTER SWEEP, ACROSS THE REST OF THE SURFACE (row of 01:45 CT, 29 Nov; same
+## DIRECTIVE sup-nov27-2340). B238 audited the three minimal commands; the row then asked the same
+## question of everything else this lane ships. The directive's own sentence names what the hub
+## does - "gear, inventory, quests, party, or anything that could be done on the hub" - so the
+## commands whose WHOLE JOB is showing a viewer their own kit or their own standing are the ones
+## that should end by naming the room where that sheet actually lives. FOUR ARMS TAKE THE TAIL
+## THIS CYCLE, all read-only, all through `_with_hub` UNCHANGED - no new verb, no new argument, no
+## new wording, and nothing shipped is reverted: every one of these stays a working fallback, which
+## is what order 2 asks for.
+##   `inventory`/`inv`/`bag`/`items`, `weapon`, `armour`, `rank`/`ranked`/`ladder`.
+## THE ARITHMETIC, MEASURED OFF THE REAL DATA FILES, NOT ASSUMED. Twitch display names cap at 25.
+## `_hub_tail()` is 66 characters, so `_with_hub` cuts the BODY at REPLY_MAX 440 - 66 = 374.
+##   `!weapon`  - 25 name + 26 longest weapon name in data/items.json ("Charcoal-Burner's
+##     Greataxe", of 107) + 9 "very rare" + 11 "plain steel" + 1 tier + 4 dice_str ("%dd%d") + 29
+##     literal = 105. 105 + 66 = 171 of 440. 269 SPARE, and 105 is under 374 so the body is NEVER
+##     cut: the pointer costs this command nothing.
+##   `!armour`  - 25 + 28 longest armour name ("Apprentice's Threadbare Robe", of 33) + 9 + 14
+##     "scarwoven mail" + 1 tier + 2 AC + 30 literal = 109. 109 + 66 = 175 of 440. 265 SPARE,
+##     likewise never cut.
+##   `!rank`    - 25 + 2 letter + 4 score + 4 need + 2 letter + 30 literal = 67. 67 + 66 = 133 of
+##     440. 307 SPARE, never cut. (The ladder itself is still the ENGINE'S - this command computes
+##     nothing, and the has_method guard below stays.)
+##   `!inventory` - THE ONE THAT CAN OVERFLOW, AND IT ALREADY DOES TODAY, WHICH IS THE WHOLE
+##     ARGUMENT FOR THE TAIL. brews_line() joins one bit PER DISTINCT BREW HELD and
+##     data/potions.json carries 232 of them (longest "The Wallwright's Last Mortar", 28); worn_line
+##     joins every accessory and cosmetic, and the longest cosmetic name is 33 ("Kindling Banner
+##     (first-beam gold)"). A typical hero lands near 230 characters and is untouched. A heavily
+##     laden one passes 440 WITH NO TAIL AT ALL TODAY, so safe_line()'s `_cut` already takes the
+##     end of it and the viewer gets a truncated satchel and no idea where to read the rest.
+##     `_with_hub` moves that cut from 440 to 374 and GUARANTEES the 66-char pointer survives it.
+##     That is the same trade B221 made for `!hero` (describe() reaching 504) and it is the right
+##     way round: when chat cannot hold the sheet, the line's last job is to say where the sheet is.
+## WHAT I DID NOT TOUCH, AND WHY - EACH FOR A STATED REASON, NOT FOR LACK OF TIME:
+##   `!satchel`/`!sell`/`!prices`, `!caravan`, `!festival` POINT ALREADY, through `_hub_tail()`
+##     directly. `!hub`/`!site`/`!guildhall` IS the pointer. `!help` and `!hero` were settled at
+##     B238/B221. I checked each before touching it; none was redone.
+##   `!muster` and `!solo` ARE LEFT BARE ON PURPOSE. Both are measured safe (muster worst case 10
+##     names at 25 + head + the full-muster tail = 342, under 374), so this is a judgement and not
+##     a budget refusal: neither is hero MANAGEMENT. !muster answers a bystander's question about
+##     the queue at the dungeon mouth and !solo is a hero walking out the gate - the hub manages
+##     neither, so a "manage it on the hub" pointer would be pointing at nothing.
+##   `!party` IS LEFT BARE, AND HERE THE REASON IS A STRUCTURAL ONE THE NEXT SEAT MUST KNOW
+##     BEFORE IT REACHES FOR THIS. Party management IS named by the directive and the budget is
+##     fine (roster.party_line worst case is 25 + 10 names at 25 + 21 literal + 18 separators = 315,
+##     under 374). THE BLOCKER IS THIS FILE'S OWN COMMANDS_DATA NEEDS_HERO GUARD. That guard reads
+##     the dispatch table, and for a case with no `_needs(` in its body it recovers the handler by
+##     finding "out = " and taking everything up to the FIRST "(" - then checks THAT function's body
+##     for `_needs(`. `party` dispatches as `out = _party(user_id, arg, arg2)` and is gated INSIDE
+##     `_party`. So writing `out = _with_hub(_party(...))` makes the guard extract `_with_hub`,
+##     find no `_needs(` in it, judge `party` UNGATED, and go RED against the published
+##     `needs_hero: true` - while the command's real gate is untouched. The four arms above are
+##     safe from this precisely because they keep `_needs(` in the case body and the wrap goes
+##     INSIDE the closure, which is the shape the `hero` arm has had since B221. ANY future pointer
+##     on an arm that dispatches straight to a handler must be wrapped at that handler's OWN return
+##     sites, never at the dispatch line. I am not reaching into `_party`'s twelve returns for a
+##     tail this hour; it is a real item and it is stated here rather than silently skipped.
+## ONE AUDIT FINDING, AGAINST MY OWN QUEUE: the row carried to me says the `_rank` docblock still
+## claims the ladder "is NOT on origin/main as this lands" and that the comment is stale. IT IS NOT
+## STALE - B214 ALREADY CORRECTED IT, in the docblock that now stands above `_rank`, and that
+## correction names the merge and says it was verified by grepping origin/main. Nothing was owed
+## there and I changed nothing. I checked before rewriting a comment that had already been fixed.
+static func _with_hub(body: String) -> String:
+    var t := _hub_tail()
+    return _cut(body, REPLY_MAX - t.length()) + t
+
+## S162 slice 3 (RULING sup-nov27-0209): the smith mends what the dungeon wore.
+## The engine owns all of it - Economy.repair charges the gold, restores the piece and writes the
+## line. This lane holds NO copy of the price, the formula or the threshold: a second copy of a
+## number is the defect, not the surface.
+func _repair(user_id: String) -> String:
+    return _needs(user_id, func(): return String(Economy.repair(roster, user_id).get("line", "")))
+
+## The ruling: "show durability if below 100%". Whole gear says nothing - a sheet that reports
+## 100% twice costs a line of chat every time anybody asks for it. Worn gear says how worn, and
+## what the smith wants for it, read from Economy.repair_quote at the moment of asking.
+func _dur_tail(user_id: String) -> String:
+    var h := roster.get_hero(user_id)
+    if h.is_empty():
+        return ""
+    var parts: Array[String] = []
+    for slot: String in ["weapon", "armour"]:
+        var d := roster.durability(h, slot)
+        if d >= 100:
+            continue
+        var state := ""
+        if d <= 0:
+            state = ", broken"
+        elif roster.dur_factor(h, slot) < 1.0:
+            state = ", swinging soft"
+        parts.append("%s %d%%%s" % [slot, d, state])
+    if parts.is_empty():
+        return ""
+    var tail := "  |  worn: " + ", ".join(parts)
+    var total := int(Economy.repair_quote(roster, h).get("total", 0))
+    if total > 0:
+        tail += " - the smith wants %d gold (!repair)" % total
+    return tail
 
 func _hub() -> String:
     var u := hub_url()
@@ -552,6 +890,263 @@ const TOWN_BUILT := {"market_hall": "the market hall", "stables": "the stables",
                      "mage_tower": "the mage tower"}
 
 ## the town's standing, or {} when nothing is standing. An override wins; otherwise the
+## S38 (B198): `!dice` - the tavern's dice game. THE RULES LIVE IN economy.gd AND THEY STAY THERE.
+## This arm resolves WHO is playing and renders the engine's own `text`; it computes no payout,
+## moves no gold and re-states no rule. Three shapes, and the engine's own contract decides each:
+##   `!dice`            -> tavern_dice(h)        a throw for luck, no stake, nothing moves
+##   `!dice <amt>`      -> tavern_dice(h, amt)   against the house
+##   `!dice accept`     -> tavern_accept(h)      settle a dare already on the table
+##   `!dice <amt> <who>` -> tavern_challenge(h, other, amt)
+## WHY A CHALLENGE AND NOT A DUEL: tavern_duel takes BOTH purses, so S151 put an offer in front of
+## it - the challenged hero must type `!dice accept`. Calling tavern_duel from here would gamble a
+## viewer's gold without them, which is exactly what the engine lane refused to allow.
+## A refusal (min, max, gold, dead, self, none) already arrives as a finished line in `text`, so
+## there is nothing for this lane to phrase. The one line that IS this lane's own is the unparsable
+## stake, because the engine is never reached with it.
+func _dice_line(user_id: String, arg: String, arg2: String) -> String:
+    var e = _economy()
+    if e == null:
+        return "There is no tavern standing yet."
+    var h := roster.get_hero(user_id)
+    if arg == "accept":
+        return String(e.tavern_accept(h).get("text", ""))
+    if arg == "":
+        return String(e.tavern_dice(h).get("text", ""))
+    if not arg.is_valid_int():
+        return "%s - a stake is a number of gold. !dice 20, or !dice 20 <name> to dare someone." % String(h.get("name", "A hero"))
+    var amt := int(arg)
+    if arg2 == "":
+        return String(e.tavern_dice(h, amt).get("text", ""))
+    var other := _hero_named(arg2)
+    if other.is_empty():
+        return "No hero named %s." % safe_word(arg2)
+    return String(e.tavern_challenge(h, other, amt).get("text", ""))
+
+## the living hero whose name a viewer typed, or {} - the roster is the only register of names
+func _hero_named(nm: String) -> Dictionary:
+    if roster == null or nm == "":
+        return {}
+    for k in roster.heroes:
+        var c: Dictionary = roster.heroes[k]
+        if String(c.get("name", "")).to_lower() == nm:
+            return c
+    return {}
+
+## the economy standing beside the roster in the town, or null. _town_state() below digs the same
+## node out for its own reasons; this returns the node itself, because the tavern is CALLED, not read.
+func _economy():
+    if roster == null:
+        return null
+    var t := roster.get_parent()
+    if t == null:
+        return null
+    return t.get("economy")
+
+## ---- TOWN-FIRST (priority order sup-nov27-2304, Mr. E direct: "the town is what viewers SEE on
+## stream 24/7 ... if the town doesn't change and grow visually, nothing else matters").
+## THE TOWN NOW GROWS BY TIER AND !town COULD NOT SAY SO. The game build shipped the tier swaps
+## (S178 hall T1-T3, S179 the inn on the market, S180 barracks) and `_town_line()` reported level,
+## day, souls, gold, houses and the five unlockable specials - not one word about the landmarks a
+## viewer WATCHES change. The one thing the town-first order says matters was the one thing this
+## answer left out.
+## THIS IS NOT NEW COMMAND SURFACE, and the hub-is-primary directive (sup-nov27-2340) is why it is
+## allowed: `!town` is a RECORD TO READ, not a viewer action, so the standing rule ("if a viewer
+## ACTION can be done on the hub, it SHOULD be") does not reach it. No verb, no argument, no
+## management. An existing read gets truer.
+## THERE IS NO SECOND COPY OF THE TIER CLOCK HERE. scripts/town_tiers.gd (game build S171) is the
+## reader for format "bellmire-town/2" and already answers "which tier at level L" and "what is it
+## called at that tier" off data/lore_lines.json `town_buildings` + data/town/bellmire.json. This
+## ASKS IT. When the growth lane retunes tier_levels or content renames a tier, this answer changes
+## with them and I edit nothing - the same contract `_rank` keeps with roster.gd's ladder and
+## `_miniboss_line` keeps with Delve's names, and the opposite of the TOWN_BUILT table below, which
+## is a copy and needs a guard to stay honest.
+const TownTiers := preload("res://scripts/town_tiers.gd")
+const GROWN_BUDGET := 150       # characters the grown segment may spend of REPLY_MAX
+
+var _tt = null                  # the reader, set up once; `false` once setup has failed
+
+## the set-up tier reader, or null. Content and the layout are read off disk once per run.
+func _tiers():
+    if _tt == null:
+        var r = TownTiers.new()
+        _tt = r if r.setup() else false
+    if _tt:
+        return _tt
+    return null
+
+## The landmarks and staged works that have GROWN PAST THEIR FOUNDING at town level `lvl`, highest
+## tier first, in the words content gives them.
+## TIER 1 IS LEFT OUT DELIBERATELY: data/town/README.md says tier 1 is never cried, it is a
+## founding and not a change, and a level-1 town would otherwise have !town list every shed that
+## has always stood. Nothing risen yet means nothing said - which is the honest line.
+func _grown_bits(lvl: int) -> Array:
+    var tt = _tiers()
+    if tt == null or lvl <= 0:
+        return []
+    var rows: Array = []
+    for kind in ["building", "site"]:
+        var arr = tt.layout.get(kind + "s", [])
+        if not (arr is Array):
+            continue
+        for e in (arr as Array):
+            if not (e is Dictionary):
+                continue
+            var t := int(tt.tier_of(e, lvl))
+            if t < 2:
+                continue
+            var nm := String((tt.tier_words(e, t, kind) as Dictionary).get("name", ""))
+            if nm != "":
+                rows.append({"t": t, "name": nm})
+    # the well and the market keep their own staged clocks, not the three-tier one
+    for pool in ["well_to_fountain", "market_growth"]:
+        var i := int(tt.stage_index(pool, lvl))
+        if i >= 2:
+            var nm := String((tt.stage_of(pool, lvl) as Dictionary).get("name", ""))
+            if nm != "":
+                rows.append({"t": i, "name": nm})
+    rows.sort_custom(func(a, b): return int(a["t"]) > int(b["t"]))
+    var out: Array = []
+    for r in rows:
+        out.append(String((r as Dictionary)["name"]))
+    return out
+
+## B231 (sup-nov27-2340 order 2, which puts this lane on "BellmireBro ANNOUNCING"): the ONE line
+## BellmireBro posts in chat when the town rises a tier - what rose, in content's words.
+##
+## THIS IS NOT COMMAND SURFACE AND THE COUNT IS STILL 40. No verb, no alias, no argument, nothing
+## a viewer types; data/commands.json gains no row and docs/COMMANDS.md is untouched. It is the
+## announcing half of the very rise town.gd:_cry_tiers already puts on the on-screen feed.
+##
+## IT TAKES THE ROWS, NOT THE TWO LEVELS, AND THAT IS THE WHOLE DESIGN. By the time town.gd would
+## call this it has ALREADY called town_tiers.changes(a, b) for the feed, so handing the array over
+## costs nothing, sets up no second reader, and makes it IMPOSSIBLE for chat and the feed to
+## disagree about what rose - both word the same rows. There is no tier clock in here, no copy of
+## tier_levels, no name and no sentence of my own: every cried word is content's, off
+## data/lore_lines.json town_buildings, exactly as B230 left `!town`.
+##
+## ORDER IS THE FEED'S OWN SPLIT: landmarks, sites, roads and the staged works first, plain houses
+## last. "" MEANS SAY NOTHING, and that is load-bearing - a rise whose rows carry no crier text (a
+## tier 1 founding, which data/town/README.md says is never cried, or a row content has not written
+## yet) must leave chat silent rather than post an empty or headless announcement.
+##
+## B235 (auditing my own work, 28 Nov 21:4x CT): THE LANDMARK SHAPE HAS NOW BEEN RUN AGAINST REAL
+## DATA, AND A TEAM LEAD ROW SAID IT NEVER HAD. It had, once - _l14_test.gd arm (5), landed in
+## B234's own commit 82cb467b, feeds a kind "building" row WITH a landmark id and asserts it beats
+## the plain house. What was true is that THAT row's crier was SYNTHETIC, hand-written in the test;
+## no arm had ever read a word content actually wrote under town_buildings.landmarks. So I harvested
+## all 9 families (hall, chapel, barracks, windmill, workshop, market_hall, inn, granary, watermill)
+## in the exact shape town_tiers.changes() hands a landmark rise over - kind "building", landmark
+## "lm_<family>", tier 1 criers blanked the way a founding is - and ran all 18 cried rows through
+## this function. MEASURED: one rise 106 chars, all 18 rows 180 chars with "And 16 more." last, the
+## two longest real criers together 223 chars of REPLY_MAX 440, safe_line idempotent on every line,
+## and the landmarks cried ahead of a plain house every time. NOTHING IN HERE NEEDED CHANGING - the
+## split on line 946 routes a non-empty landmark to the first half, which is what it was written to
+## do. The real criers run 47-96 chars, so two of them plus the head cannot reach the cap and the
+## budget break is unreachable on real landmark data; the synthetic padding arm in the test is the
+## only thing that can stand on that cliff, which is exactly why it is synthetic.
+##
+## B236 (28 Nov 22:4x CT): RE-MEASURED, BECAUSE CONTENT'S C-263 MOVED THE DATA UNDER B235 IN THE
+## SAME HOUR AND B235'S FIGURES ARE NOW WRONG. town_buildings.landmarks is TEN families, not nine -
+## sawmill joined - and 30 tier rows, not 27, of which 20 are cried once changes() blanks the ten
+## tier-1 foundings (was 18 of 27). THE NUMBERS TO QUOTE, AND "223 of 440" IS RETIRED: the longest
+## reachable crier is the sawmill tier 2 at 115 chars (content's new row, where the longest B235
+## could see was 96), the second is the inn tier 3 at 96, so the two longest together are 211 and
+## the whole worst-case line - "Bellmire is level 12." + both + " And N more." - is 248 of
+## REPLY_MAX 440, leaving 192 characters of headroom. The real reachable criers now run 47-115,
+## not 47-96. THE B235 CONCLUSION STILL HOLDS AND THAT IS THE POINT: two cries plus the head and
+## the tail cannot reach the cap, so the budget break on line 977 is still unreachable on real
+## landmark data and nothing in here needed changing a second time.
+##
+## ONE CORRECTION OWED UPWARD: the 22:0x team lead row calls that 115 "the longest crier in the
+## house". It is not. The longest crier anywhere under town_buildings is 130
+## (landmark_events.landmarks.inn.to_3), then 126 (shops.store.tiers[2]), 122 (square_events.
+## well.to_9), 121 (upgrade_events.roads.to_3). NONE OF THEM CAN REACH THIS FUNCTION: grep finds
+## ZERO readers of landmark_events, upgrade_events, site_events, square_events or shop_events in
+## any .gd, and changes() builds its path only as "landmarks.", "districts.", "sites." or a stage
+## pool, never "shops.". So 115 is the longest crier this function can ever be handed, which is
+## the claim that matters here - but a seat sizing a budget off "longest in the house" would be
+## sizing it off 130, and 164 criers under town_buildings are written with 60-odd of them wired
+## to nothing at all. That second half is the CONTENT writer's to answer, not mine.
+##
+## B237 (team lead row, 23:45 CT 28 Nov 2026 - "MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE").
+## TWO THINGS, AND THE FIRST IS A CORRECTION OWED UPWARD BEFORE ANY OF THE SECOND.
+##
+## (1) THE PATH HALF IS NOT IN THIS FILE. The row says "`changes()` builds its path only as
+## `landmarks.`, `districts.`, `sites.` or a stage pool - `chatcmd.gd` is YOUR file, so the path
+## half is yours". The premise is wrong about WHERE `changes()` lives. It is `scripts/town_tiers.gd`
+## line 143, and that file's ENTIRE history is one commit - `430362d9` "S176: town tier reader +
+## crier + well-tier swap" - a GAME BUILD commit. This lane has never touched town_tiers.gd and
+## does not touch it now. The resolver that would make `landmark_events`, `upgrade_events`,
+## `square_events`, `site_events` and `shop_events` resolve sits in the same file and the same
+## function as the emitter half the row already gave the game build, so BOTH HALVES ARE ONE LANE'S
+## AND IT IS NOT THIS ONE. Nothing here is blocked by that: the chat path below is already proven
+## against the words those families hold, so it lights up the hour the engine resolves them.
+##
+## (2) THE NEW WORST CASE, SAID OUT LOUD AS THE ROW ASKED - AND THE ROW UNDERCOUNTS IT.
+## The row sizes the rise as "115 -> 130, which is 15 characters onto a line with 192 spare".
+## The SECOND cry grows too, and by twice as much: 164 criers exist under `town_buildings`, 83 of
+## them in the five unreachable families plus `shops`, and the two longest in the whole house are
+## 130 (`landmark_events.landmarks.inn.to_3`) and 126 (`shops.store.tiers[2]`) - against 115 and
+## 96 reachable today. So the delta is +15 on the first cry, +30 on the second, and one more digit
+## on the remainder count. Measured on the real file against this function's own arithmetic:
+##   head "Bellmire is level 12." (21) + " " + 130 + " " + 126 + " And N more." (12-13)
+##   = 292 of REPLY_MAX 440. 148 CHARACTERS SPARE.
+## B236's "248 of 440, 192 spare" was the REACHABLE worst case and it is now superseded for
+## sizing purposes by 292 of 440 - but the CONCLUSION is unchanged and that is the whole point:
+## two cries plus the head and the tail still cannot reach the cap even when every crier content
+## has written becomes reachable. THE BUDGET BREAK ON RISE_CRIES IS STILL UNREACHABLE ON REAL
+## DATA AND NOTHING IN THIS FILE IS OWED A CHANGE. If content ever writes a single crier past
+## 418, the `said == 0` arm below cuts it rather than losing the rise - that path is already here
+## and already gated.
+## WHAT IS NOT DONE, SAID PLAINLY: the row asked for new `L14_TEST` arms. `tools/_l14_test.gd` is
+## outside this lane's three files, and this seat was refused write access to it when it tried.
+## The arm is drafted and carried, not landed: it walks `town_buildings` for the house's real two
+## longest criers and asserts this line fits with both cried whole, so it never goes stale on a
+## reword. Whoever owns tools/ can land it, or grant this lane the file again as B161 did.
+const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
+                                # per level stepped; chat is read in one second on a live stream
+                                # and two cries is already two sentences. The remainder is counted,
+                                # never dropped silently.
+static func town_rise_line(rows: Array, lvl := 0) -> String:
+    var first: Array = []
+    var rest: Array = []
+    for r in rows:
+        if not (r is Dictionary):
+            continue
+        var d := r as Dictionary
+        var cry := String(d.get("crier", "")).strip_edges()
+        if cry == "":
+            continue
+        if String(d.get("kind", "")) == "building" and String(d.get("landmark", "")) == "":
+            rest.append(cry)
+        else:
+            first.append(cry)
+    var cries: Array = first + rest
+    if cries.is_empty():
+        return ""
+    var head := ("Bellmire is level %d." % lvl) if lvl > 0 else "Bellmire has grown."
+    var out := head
+    var said := 0
+    for c in cries:
+        if said >= RISE_CRIES:
+            break
+        # the "And N more." tail is what a blind cut would eat, so the budget is checked here
+        # rather than left to safe_line, the same hazard GROWN_BUDGET answers in `!town`
+        if out.length() + 1 + String(c).length() > REPLY_MAX:
+            break
+        out += " " + String(c)
+        said += 1
+    if said == 0:
+        # one cry longer than the whole line budget: cut it rather than lose the rise entirely
+        out = head + " " + _cut(String(cries[0]), REPLY_MAX - head.length() - 1)
+        said = 1
+    var left: int = cries.size() - said
+    if left > 0:
+        var more := " And %d more." % left
+        if out.length() + more.length() <= REPLY_MAX:
+            out += more
+    return safe_line(out)
+
 ## economy and the growth the Roster's own parent holds.
 func _town_state() -> Dictionary:
     if town_of.is_valid():
@@ -596,6 +1191,26 @@ func _town_line() -> String:
         if not named.is_empty():
             b += ", " + ", ".join(named)
         bits.append(b)
+    # what has RISEN past its founding - the thing a viewer is watching change on stream.
+    # Length-capped: safe_line() cuts at REPLY_MAX with no "..." and nothing logged, and the
+    # climb below is what a cut would eat, so this segment never spends more than GROWN_BUDGET.
+    var grown := _grown_bits(int(s.get("level", 1)))
+    if not grown.is_empty():
+        var g := ""
+        var g_left := 0
+        for nm in grown:
+            var add := String(nm)
+            if g != "":
+                add = ", " + add
+            if g.length() + add.length() > GROWN_BUDGET:
+                g_left += 1
+            else:
+                g += add
+        if g != "":
+            if g_left > 0:
+                g += " and %d more" % g_left
+            bits.append("grown: " + g)
+
     # the climb is only worth printing while there is one left to make
     var nxt := int(s.get("next_at", 0))
     if nxt > 0:
@@ -801,7 +1416,18 @@ static func _wear_over(acc: Dictionary, cos: Dictionary, top: int) -> int:
 static func _weight(row: Variant) -> int:
     return int(CATCHUP_WEIGHT.get(String((row as Dictionary).get("kind", "")), 1))
 
-## cut to n characters on a word, never mid-word and never trailing a comma or a dash
+## cut to n characters on a word where there IS a word to cut on, and never trailing a comma
+## or a dash.
+## B176 CORRECTION TO THIS LINE'S OWN PROMISE, measured not assumed: "never mid-word" is FALSE
+## and was false when it was written. The `sp > int(n / 2)` guard below only steps back to a
+## space when that space sits in the SECOND half of the head; a head whose last space is at or
+## before n/2 keeps its full n characters and CUTS MID-WORD. For REPLY_MAX that needs a 220-char
+## unbroken run and never happens. For safe_word it happens EVERY TIME: safe_word's input is one
+## viewer token with no space in it at all, so rfind(" ") is -1, -1 is not > 12, and a 25-char
+## word is cut to a bare 24 characters mid-word. THAT IS THE RIGHT BEHAVIOUR - there is no word
+## boundary in a single token to cut on, and half a nonsense word is the correct answer - so
+## NOBODY IS TO "FIX" THE GUARD. What was wrong is this comment, which promised a property the
+## code does not have and would have had the next lane hunting a defect that is not there.
 static func _cut(s: String, n: int) -> String:
     if n <= 0:
         return ""
@@ -919,6 +1545,56 @@ static var _cmds: Dictionary = {}
 ## unchanged; where an arm sits in a loop (the enlist pair, the three flat prices) the same tag
 ## can appear more than once, and the loud line beside it names which row fired. Nothing here
 ## restates a published word, price or list - only the tag.
+## B182: A GREEN PARSE IS NOT A GREEN ARM, AND THREE FIRINGS OF THIS LANE READ IT AS ONE.
+## Every arm below is reached from commands(), and commands() runs when SOMETHING ASKS FOR THE
+## DATA. A `--headless --path . --quit-after 300` parse asks for nothing: it compiles this file
+## and exits. B182 measured it both ways in one battery - the pre-fix `brew`.cost span injected
+## back in, which tools/_l14_test.gd and tools/_twitch_parse.gd both answer with BREW SPAN LOW
+## and BREW SPAN HIGH - and the parse fired ZERO COMMANDS_DATA lines on the INJECTED bytes and
+## zero on the clean ones. Counted per run, not sampled: parse 0 and 0, _twitch_parse 6 and 2,
+## _l14_test 7 and 3.
+## SO: the parse is a real gate and it is the only gate for a parse error or a script error, and
+## it stays. It is NOT EVIDENCE ABOUT ANY ARM IN THIS FILE, in either direction. An arm is green
+## only when a run that LOADED the data says so - tools/_l14_test.gd (which also fails on a
+## non-empty guard_faults()), tools/_twitch_parse.gd, tools/_commands_doc.gd.
+## B176, B180 and B181 each cited the parse as the run that carried a COMMANDS_DATA verdict.
+## Their verdicts were right - the same arms were green or red under the scripts in the same
+## batteries - but the run they named could not have produced them, and a future firing that
+## reds an arm and sees a clean parse would conclude the arm is dead. NOBODY IS TO RED-PROVE OR
+## GREEN-PROVE AN ARM OFF A PARSE. The docstring under this block is unchanged in meaning: zero
+## COMMANDS_DATA lines is still the healthy reading - but only from a run that loaded the data.
+## B183 CORRECTION, AND THE SENTENCE BEING CORRECTED IS MY OWN LANE'S, COMMITTED ONE FIRING AGO
+## AT 7418fa3a. B182's block above said a `--headless --quit-after 300` parse fires ZERO
+## COMMANDS_DATA lines, that it is "NOT EVIDENCE ABOUT ANY ARM IN THIS FILE, in either
+## direction", and that nobody is to red- or green-prove an arm off a parse. THAT IS FALSE AND
+## IT IS STRUCK. The parse DOES load this data and DOES fire these arms.
+## MEASURED, PER SECTION, B183: a CLEAN parse fired 2 COMMANDS_DATA lines (the MINIBOSS UNNAMED
+## pair) in 25.6s rc=0, and the SAME parse on one injected field - `forge`.example "!forge spear"
+## -> "!forge fnord" - fired 4 in 24.2s rc=0, INCLUDING EXAMPLE GHOST. An arm was red-proven on a
+## parse, which B182's block says cannot happen. Two archived pure-parse logs in this worktree
+## said the same before anything was re-run: _b172_parse.log and _b176_parse.log, 2 COMMANDS_DATA
+## lines each and zero gate verdicts in either.
+## SO B176's AND B180's VERDICTS READ OFF THE PARSE WERE RIGHT, and B182's retraction of them was
+## the error, not the readings.
+## B184 SHUT THE ONE QUESTION B183 LEFT OPEN HERE, AND THIS SENTENCE IS THE STRIKE OF IT. B183's
+## block said B182's BREW SPAN inject printing nothing was "a narrow, open question about that one
+## arm's path". IT IS NOT OPEN. B184 put BOTH injects in ONE file and ran ONE parse, so the two
+## possible answers were separated in a single load instead of compared across two runs:
+## `brew`.cost "others 12-500 gold" -> "others 40-480 gold" (B181's exact pre-fix span) AND
+## `forge`.example "!forge spear" -> "!forge fnord" (B183's exact inject) together, injected md5
+## 23a141aab5ed313aa6dd7d0752fd57f8. ONE `--headless --quit-after 300` parse, rc=0, 164 lines,
+## 0 Parse Error, 0 SCRIPT ERROR, and EIGHT COMMANDS_DATA lines - BREW SPAN LOW "published 40,
+## cheapest row pennymend 12", BREW SPAN HIGH "published 480, dearest row kingsmend 500", EXAMPLE
+## GHOST on the forge row, and the game build's MINIBOSS UNNAMED pair. THE BREW SPAN ARM IS ON NO
+## DIFFERENT PATH FROM EXAMPLE GHOST: both fired off one load of one file on one parse. B182's
+## inject was genuine and its arms were genuinely firing; what printed nothing was its per-section
+## slicing of one combined battery log - the cause B183 named as likeliest, now measured instead of
+## guessed. The parse loads this data and fires these arms, measured three firings running:
+## B183 clean 2 / injected 4, B184 injected 8. NOBODY IS TO WIDEN THIS BACK OUT AGAIN.
+## WHAT STANDS FROM B182's BLOCK: the three scripts load the data deliberately and are the
+## cheapest place to prove an arm (1.6s against 25s), and tools/_l14_test.gd is the only gate that
+## FAILS on a non-empty guard_faults(), so it is the one that turns a fired arm into an exit code.
+## Prove an arm under whichever gate you ran; do not discard a parse's COMMANDS_DATA lines.
 static var _guard_faults: Array[String] = []
 ## The tags of every guard arm that fired on the last load of data/commands.json, in the order
 ## they fired. Empty is the healthy reading, the same convention as a battery grepping for zero
@@ -1229,8 +1905,8 @@ static func commands() -> Dictionary:
         #   the two longest hand-written lists in this file. A calling added to roster.gd tomorrow
         #   is EXACTLY how `greataxe` (S20) and `sceptre` (D94b) reached the smithy unpublished.
         #   `muster`.what publishes "takes six from chat", and QUEUE_MAX above is what actually
-        #   turns the seventh viewer away. Change either and nothing else in the house notices.
-        # ALL THREE READ CORRECT TODAY - 15/15, 6/6, six vs 6 - and that is the point: they agree
+        #   turns the eleventh viewer away. Change either and nothing else in the house notices.
+        # ALL THREE READ CORRECT TODAY - 15/15, 6/6, ten vs 10 - and that is the point: they agree
         # by coincidence, not by construction, and this is what makes them stay agreed. Not fatal,
         # the shape every guard above uses: a battery greps COMMANDS_DATA; no line is healthy.
         var ew: String = String(((cmd_d.get("enlist", {}) as Dictionary)).get("what", ""))
@@ -1298,28 +1974,72 @@ static func commands() -> Dictionary:
         # guard going blind); and LOOK_S becomes FRACTIONAL, where a whole-second sentence cannot
         # state it truthfully and an int compare would pass 10.5 as 10. Not fatal - a battery greps
         # COMMANDS_DATA; no line is the healthy reading.
-        var lw: String = String(((cmd_d.get("look", {}) as Dictionary)).get("what", ""))
-        var l_anchor := "-second pane"
-        var l_at: int = lw.find(l_anchor)
-        var l_said: int = -1
-        if l_at > 0:
-            var l_i: int = l_at
-            while l_i > 0 and "0123456789".contains(lw.substr(l_i - 1, 1)):
-                l_i -= 1
-            if l_i < l_at:
-                l_said = int(lw.substr(l_i, l_at - l_i))
+        # B179: THE SECOND FIELD, AND IT WENT UNREAD FOR 144 CYCLES. B178 proved this guard read
+        # ONE of the two places this lane publishes the pane length: `look`.short says "A 10 s
+        # spotlight pane" and NO ARM READ IT. docs/COMMANDS.md carries every published field
+        # verbatim (_l14_test.gd:303-304), so short could have said 12 while the pane ran 10 with
+        # every gate in this lane green. `miniboss` is the only other command that publishes a
+        # number in two fields and it has carried MINIBOSS FIELDS since B51; this is that arm for
+        # the other one, and the ordering is deliberately the same - FIELDS before the engine
+        # compare, because two of my own sentences disagreeing is a worse fault than either one
+        # disagreeing with LOOK_S and it must not be reported as the milder thing.
+        # WHY A SCANNER AND NOT A SECOND LITERAL ANCHOR: the two fields spell one number two ways
+        # today ("10-second pane" and "10 s"), so a literal per field goes blind the moment either
+        # is reworded into the other's spelling - which is a REWORD, the exact thing ANCHOR exists
+        # to catch, being allowed through. The scan takes a digit run followed by "second" or by a
+        # bare "s", and nothing else: both spellings today, a swap between them tomorrow, and
+        # "63 elites" or "(teal)" never.
+        # WHAT CHANGED IN ANCHOR, SAID PLAINLY: it fired when `look`.what lost the phrase; it now
+        # fires when NEITHER field states a length. That is weaker on `what` alone and stronger on
+        # the pair - the published number is unchecked only when no field carries one, and whichever
+        # field does carry one is still compared against LOOK_S below.
+        var l_d: Dictionary = (cmd_d.get("look", {}) as Dictionary)
+        var l_seen: Array[String] = []
+        var l_vals: Array[int] = []
+        for l_f in ["what", "short"]:
+            var l_s: String = String(l_d.get(l_f, "")).to_lower()
+            var l_v: int = -1
+            var l_i: int = 0
+            while l_i < l_s.length():
+                if not "0123456789".contains(l_s.substr(l_i, 1)):
+                    l_i += 1
+                    continue
+                var l_j: int = l_i
+                while l_j < l_s.length() and "0123456789".contains(l_s.substr(l_j, 1)):
+                    l_j += 1
+                var l_rest: String = l_s.substr(l_j)
+                if l_rest.begins_with("-") or l_rest.begins_with(" "):
+                    l_rest = l_rest.substr(1)
+                var l_hit := false
+                if l_rest.begins_with("second"):
+                    l_hit = true
+                elif l_rest.begins_with("s"):
+                    var l_c: String = l_rest.substr(1, 1)
+                    l_hit = l_c == "" or not "abcdefghijklmnopqrstuvwxyz".contains(l_c)
+                if l_hit:
+                    l_v = int(l_s.substr(l_i, l_j - l_i))
+                    break
+                l_i = l_j
+            if l_v >= 0:
+                l_seen.append(String(l_f))
+                l_vals.append(l_v)
+        var l_said: int = (l_vals[0] if not l_vals.is_empty() else -1)
         var l_real: float = float(Spotlight.LOOK_S)
         if l_said < 0:
             _guard_faults.append("LOOK ANCHOR")
-            push_error("COMMANDS_DATA LOOK ANCHOR: `look`.what no longer says \"<number>-second pane\" - the published length of the free look can no longer be checked against Spotlight.LOOK_S (%s)" % str(l_real))
-            printerr("COMMANDS_DATA LOOK ANCHOR - `look`.what lost its \"<number>-second pane\" phrase; the pane length is now unchecked")
+            push_error("COMMANDS_DATA LOOK ANCHOR: neither `look`.what nor `look`.short states a pane length any more (no \"<number> second\" or \"<number> s\" phrase in either) - the published length of the free look can no longer be checked against Spotlight.LOOK_S (%s)" % str(l_real))
+            printerr("COMMANDS_DATA LOOK ANCHOR - no `look` field states a pane length; the pane length is now unchecked")
+        elif l_vals.size() == 2 and l_vals[0] != l_vals[1]:
+            _guard_faults.append("LOOK FIELDS")
+            push_error("COMMANDS_DATA LOOK FIELDS: `look`.what publishes a %d-second pane and `look`.short publishes %d - my own two declarations disagree, so !look answers one length and docs/COMMANDS.md prints the other (fields carrying a length: %s)" % [l_vals[0], l_vals[1], l_seen])
+            printerr("COMMANDS_DATA LOOK FIELDS - what %d, short %d" % [l_vals[0], l_vals[1]])
         elif l_real != floorf(l_real):
             _guard_faults.append("LOOK FRACTION")
-            push_error("COMMANDS_DATA LOOK FRACTION: Spotlight.LOOK_S is %s, which no whole-second sentence can state - `look`.what publishes %d-second and the pane is neither" % [str(l_real), l_said])
+            push_error("COMMANDS_DATA LOOK FRACTION: Spotlight.LOOK_S is %s, which no whole-second sentence can state - `look`.%s publishes %d second and the pane is neither" % [str(l_real), l_seen[0], l_said])
             printerr("COMMANDS_DATA LOOK FRACTION - LOOK_S %s is not whole seconds; published %d" % [str(l_real), l_said])
         elif float(l_said) != l_real:
             _guard_faults.append("LOOK SECONDS")
-            push_error("COMMANDS_DATA LOOK SECONDS: `look`.what publishes a %d-second pane and Spotlight.LOOK_S holds it for %s - docs/COMMANDS.md promises a look the spotlight does not give" % [l_said, str(l_real)])
+            push_error("COMMANDS_DATA LOOK SECONDS: `look`.%s publishes a %d-second pane and Spotlight.LOOK_S holds it for %s - docs/COMMANDS.md promises a look the spotlight does not give" % [l_seen[0], l_said, str(l_real)])
             printerr("COMMANDS_DATA LOOK SECONDS - published %d, enforced %s" % [l_said, str(l_real)])
         # B36: THE NEXT NUMERIC CLAIM, AND THE FIRST ONE WITH TWO AUTHORITIES.
         # B35 took `look` because it had ONE declaration and named `satchel` as the obvious next
@@ -1727,6 +2447,75 @@ static func commands() -> Dictionary:
             _guard_faults.append("BREW COST")
             push_error("COMMANDS_DATA BREW COST: `brew`.cost publishes %d gold for the no-name buy and Roster.POTION_COST charges %d - docs/COMMANDS.md prices a brew at money the apothecary does not take" % [b_said_cost, Roster.POTION_COST])
             printerr("COMMANDS_DATA BREW COST - published %d, charged %d" % [b_said_cost, Roster.POTION_COST])
+        # B181: THE SECOND HALF OF `brew`.cost HAS NEVER BEEN READ BY ANYTHING, AND IT IS WRONG
+        # AT BOTH ENDS TODAY. `brew`.cost publishes TWO prices in one string - "Mending 35;
+        # others <low>-<high> gold" - and every arm above it reads only the FIRST, the number
+        # beside BREW_DEFAULT, against Roster.POTION_COST. The `others` SPAN had no arm at all.
+        # B83's own walk in this file says "brew 35 and 40-480 ... every one of them already sits
+        # under an arm". THAT IS FALSE ON THE SPAN, and I am correcting that sentence by closing
+        # the hole rather than by rewording it. B179 found the same per-field blindness on `look`
+        # and wrote the lesson out: WALK FIELDS, NOT COMMANDS. This is one step deeper again - the
+        # second CLAUSE of a field whose first clause was guarded, which is how eleven arms on
+        # `brew` all stayed green over a span wrong by 28 gold at the floor and 20 at the top.
+        # WHAT IT COSTS A VIEWER, MEASURED OFF buy_brew (roster.gd:1201) AND NOT GUESSED: that
+        # function accepts ANY key in data/potions.json and charges that row's `cost`. A row's
+        # `tier` only DELAYS a brew until the town rises, it never makes one unsellable, and no
+        # row carries a found-only flag - so the shop's real span is the cheapest and dearest of
+        # every row but the default. A viewer who reads the published top, saves it and walks to
+        # the counter for the dearest brew is short by the difference and is refused at the till.
+        # That is the fault WEAR SPAN HIGH was written for, in a different shop, and this arm is
+        # modelled on that one deliberately.
+        # THE ANCHOR IS "others ", NOT " gold". `wear`.cost is a bare span, so WEAR SPAN can read
+        # backwards from " gold"; `brew`.cost carries a number BEFORE its span, so reading back
+        # from " gold" yields "mending 35; others 40", which is not an int, and the arm would have
+        # reported an ANCHOR fault forever instead of a span. Read forward from "others ".
+        var b_sp_low := -1
+        var b_sp_high := -1
+        var b_oat: int = b_cost_s.find("others ")
+        if b_oat >= 0:
+            var b_tail: String = b_cost_s.substr(b_oat + 7)
+            var b_gat: int = b_tail.find(" gold")
+            if b_gat > 0:
+                var b_pair: PackedStringArray = b_tail.substr(0, b_gat).split("-", false)
+                if b_pair.size() == 2 and b_pair[0].strip_edges().is_valid_int() and b_pair[1].strip_edges().is_valid_int():
+                    b_sp_low = int(b_pair[0].strip_edges())
+                    b_sp_high = int(b_pair[1].strip_edges())
+        # the span the APOTHECARY actually charges, over every row but the no-name default
+        var b_min := -1
+        var b_max := -1
+        var b_cheap := ""
+        var b_dear := ""
+        for b_k2 in b_rows:
+            if String(b_k2) == BREW_DEFAULT:
+                continue
+            var b_r2: Dictionary = b_rows[b_k2] as Dictionary
+            if not b_r2.has("cost"):
+                continue
+            var b_c2: int = int(b_r2["cost"])
+            if b_min < 0 or b_c2 < b_min:
+                b_min = b_c2
+                b_cheap = String(b_k2)
+            if b_c2 > b_max:
+                b_max = b_c2
+                b_dear = String(b_k2)
+        if b_rows.size() < 2:
+            # no span exists to publish, and an apothecary with one brew is the bigger fault
+            _guard_faults.append("BREW SPAN AUTHORITY")
+            push_error("COMMANDS_DATA BREW SPAN AUTHORITY: data/potions.json carries %d brew row(s), so `brew`.cost publishes an `others` span over a shelf holding nothing but the no-name default" % [b_rows.size()])
+            printerr("COMMANDS_DATA BREW SPAN AUTHORITY - %d brew row(s); the published span is unanchored" % b_rows.size())
+        elif b_sp_low < 0:
+            _guard_faults.append("BREW SPAN ANCHOR")
+            push_error("COMMANDS_DATA BREW SPAN ANCHOR: `brew`.cost no longer carries an \"others <low>-<high> gold\" span in words this guard can read (it reads \"%s\") - the cheapest and dearest brew the apothecary sells can no longer be checked against data/potions.json, and that span is what a viewer budgets from" % b_cost_s)
+            printerr("COMMANDS_DATA BREW SPAN ANCHOR - `brew`.cost lost its \"others <low>-<high> gold\" span; the published range is now unchecked")
+        else:
+            if b_sp_low != b_min:
+                _guard_faults.append("BREW SPAN LOW")
+                push_error("COMMANDS_DATA BREW SPAN LOW: `brew`.cost publishes %d gold as the cheapest brew beside the no-name default and the cheapest row in data/potions.json is `%s` at %d - docs/COMMANDS.md states the floor of the apothecary's counter and it is the wrong floor" % [b_sp_low, b_cheap, b_min])
+                printerr("COMMANDS_DATA BREW SPAN LOW - published %d, cheapest row `%s` %d" % [b_sp_low, b_cheap, b_min])
+            if b_sp_high != b_max:
+                _guard_faults.append("BREW SPAN HIGH")
+                push_error("COMMANDS_DATA BREW SPAN HIGH: `brew`.cost publishes %d gold as the dearest brew the apothecary sells and `%s` in data/potions.json costs %d - a viewer who saves the published top and walks to the counter is %d gold short, and buy_brew refuses them at the till" % [b_sp_high, b_dear, b_max, b_max - b_sp_high])
+                printerr("COMMANDS_DATA BREW SPAN HIGH - published %d, dearest row `%s` %d" % [b_sp_high, b_dear, b_max])
         if not b_ghost.is_empty():
             _guard_faults.append("BREW GHOST")
             push_error("COMMANDS_DATA BREW GHOST: `brew`.what names %d brew(s) the apothecary does not accept, so the doc invites a refusal: %s" % [b_ghost.size(), b_ghost])
@@ -1758,6 +2547,16 @@ static func commands() -> Dictionary:
         ## wrote the line) - forge 60/160/420/1100, armoury 50/150/400/1000, brew 35 and 40-480,
         ## oil 12, wear 30-520, dye 25, reroll 120, respec 200, look 10, miniboss 36 - and every
         ## one of them already sits under an arm. No published number in this file is unwatched.
+        ## B179 CORRECTS THAT LAST SENTENCE, AND IT IS THIS FILE'S OWN SENTENCE ABOUT ITSELF.
+        ## It is TRUE PER COMMAND AND WAS FALSE PER FIELD. Re-walked at today's bytes: 32 commands,
+        ## 27 numeral occurrences across `short`/`what`/`cost`/`args`/`example`; ten commands
+        ## publish a numeral (armoury, brew, dye, forge, look, miniboss, oil, reroll, respec, wear)
+        ## and every one of those ten COMMANDS sat under an arm - while `look`.short, a second
+        ## field of an already-guarded command, sat under none until the LOOK FIELDS arm above.
+        ## What aged is the GRANULARITY, not the count: B83 wrote the walk at 31 commands and the
+        ## 32nd publishes no numeral. READ IT AS: no published number is unwatched IN THE FIELD THE
+        ## ARM READS. A seat looking for the next hole should walk FIELDS, not commands - two
+        ## commands publish a number twice (`look`, `miniboss`) and both are now armed on the pair.
         for pr in [["oil", Roster.OIL_COST, "Roster.OIL_COST", "a flask of lamp oil (buy_oil)"],
                    ["reroll", Roster.REROLL_COST, "Roster.REROLL_COST", "a living hero's re-throw (reroll)"],
                    ["respec", Roster.RESPEC_COST, "Roster.RESPEC_COST", "a change of calling (respec)"]]:
@@ -1835,6 +2634,44 @@ static func commands() -> Dictionary:
                 _guard_faults.append("DYE COST")
                 push_error("COMMANDS_DATA DYE COST: `dye`.cost publishes %d gold for a dyeing and the dyer charges %d, read from data/items.json `dye_cost` (raw value `%s`) - docs/COMMANDS.md prices the dyer at money the town does not take, and a viewer finds out by paying" % [dy_said, dy_real, str(dy_raw)])
                 printerr("COMMANDS_DATA DYE COST - published %d, charged %d (items.json `dye_cost` = %s)" % [dy_said, dy_real, str(dy_raw)])
+
+        # ---- B209: THE REPAIR SPAN. THE FIRST PRICE ON MY SURFACE THAT IS A FORMULA. --
+        # `repair`.cost publishes the two ENDS of Economy's repair table - the cheapest whole job
+        # (a broken common piece) and the dearest (a broken legendary one) - because the middle is
+        # a formula and a formula cannot be published to chat. The PRICE loop above cannot carry
+        # this: it reads ONE number against ONE constant, and this is two numbers against an
+        # arithmetic over two constants. Authority: Economy.REPAIR_BASE * Economy.REPAIR_MULT[t]
+        # at dur 0, tier 1 and tier REPAIR_MULT.size()-1, which is repair_list_cost's own
+        # arithmetic with the (1 - dur/100) factor at its maximum. I do NOT restate 40 or 600 on
+        # this side. The guild rate (Roster.cost_for) is NOT in the span and must not be - it is
+        # per hero, and a published price cannot name every hero's rate.
+        var rp_cost: String = String(((cmd_d.get("repair", {}) as Dictionary)).get("cost", ""))
+        var rp_said: Array[int] = []
+        var rp_dig := ""
+        for rp_i in rp_cost.length():
+            var rp_c := rp_cost[rp_i]
+            if rp_c >= "0" and rp_c <= "9":
+                rp_dig += rp_c
+            else:
+                if rp_dig != "" and rp_cost.substr(rp_i).begins_with(" gold"):
+                    rp_said.append(int(rp_dig))
+                rp_dig = ""
+        var rp_mult: Array = Economy.REPAIR_MULT
+        var rp_low := maxi(1, int(ceil(float(Economy.REPAIR_BASE) * float(rp_mult[1]))))
+        var rp_high := maxi(1, int(ceil(float(Economy.REPAIR_BASE) * float(rp_mult[rp_mult.size() - 1]))))
+        if rp_said.size() < 2:
+            _guard_faults.append("REPAIR ANCHOR")
+            push_error("COMMANDS_DATA REPAIR ANCHOR: `repair`.cost carries %d number(s) before \"gold\" and the span needs two - the published cost of a mending can no longer be checked against Economy.REPAIR_BASE * REPAIR_MULT (%d to %d)" % [rp_said.size(), rp_low, rp_high])
+            printerr("COMMANDS_DATA REPAIR ANCHOR - `repair`.cost lost an end of its span; the smith's price is now unchecked")
+        else:
+            if rp_said[0] != rp_low:
+                _guard_faults.append("REPAIR SPAN LOW")
+                push_error("COMMANDS_DATA REPAIR SPAN LOW: `repair`.cost publishes %d gold as the cheapest whole mending and Economy charges %d for a broken tier-1 piece (REPAIR_BASE %d * REPAIR_MULT[1] %s) - docs/COMMANDS.md tells a viewer the floor of the smith's counter and it is the wrong floor" % [rp_said[0], rp_low, Economy.REPAIR_BASE, str(rp_mult[1])])
+                printerr("COMMANDS_DATA REPAIR SPAN LOW - published %d, charged %d" % [rp_said[0], rp_low])
+            if rp_said[rp_said.size() - 1] != rp_high:
+                _guard_faults.append("REPAIR SPAN HIGH")
+                push_error("COMMANDS_DATA REPAIR SPAN HIGH: `repair`.cost publishes %d gold as the dearest whole mending and Economy charges %d for a broken tier-%d piece (REPAIR_BASE %d * REPAIR_MULT[%d] %s) - a viewer saving for the worst case is saving the wrong number" % [rp_said[rp_said.size() - 1], rp_high, rp_mult.size() - 1, Economy.REPAIR_BASE, rp_mult.size() - 1, str(rp_mult[rp_mult.size() - 1])])
+                printerr("COMMANDS_DATA REPAIR SPAN HIGH - published %d, charged %d" % [rp_said[rp_said.size() - 1], rp_high])
 
         # ---- B43: THE PUBLISHED DYE COLOURS. A LIST, NOT A NUMBER. ----------------------
         # The team lead's row asked for the NEXT CLASS of thing on my surface that nothing
@@ -2239,10 +3076,20 @@ static func commands() -> Dictionary:
             _guard_faults.append("MINIBOSS FIELDS")
             push_error("COMMANDS_DATA MINIBOSS FIELDS: `miniboss`.what publishes %d elites and `miniboss`.short publishes %d - my own two declarations disagree, so !miniboss answers one number and docs/COMMANDS.md prints the other" % [mb_said[0], mb_said[1]])
             printerr("COMMANDS_DATA MINIBOSS FIELDS - what %d, short %d" % [mb_said[0], mb_said[1]])
-        elif mb_said[0] != mb_live.size():
+        elif mb_said[0] != Delve.MB_NAME.size():
+            # B206: THIS ARM USED TO COMPARE AGAINST `mb_live.size()` - content's
+            # `miniboss_feed.by_key`. THAT WAS THE WRONG ANCHOR AND IT COST A CYCLE. by_key is
+            # CONTENT'S side and `MB_NAME` is THE ENGINE'S, and content legitimately lands a feed
+            # row an hour before the engine lands the name - it did exactly that twice on 27 Nov.
+            # Whenever it does, a guard anchored on by_key demands a published number the engine
+            # cannot answer, which is the number this lane's own row forbids it to publish. At
+            # B205 this arm fired for precisely that reason while nothing was wrong.
+            # THE HONEST COMPARATOR IS WHAT THE ENGINE CAN ANSWER: `Delve.MB_NAME`. The by_key
+            # figure stays in the message because the gap between the two is the thing a reader
+            # needs to see, but it no longer decides the fault - MINIBOSS UNNAMED owns that gap.
             _guard_faults.append("MINIBOSS COUNT")
-            push_error("COMMANDS_DATA MINIBOSS COUNT: `miniboss` publishes %d elites and content writes feed rows for %d - docs/COMMANDS.md counts the chambers wrong and a viewer finds out by asking for one that is not there" % [mb_said[0], mb_live.size()])
-            printerr("COMMANDS_DATA MINIBOSS COUNT - published %d, feed rows %d" % [mb_said[0], mb_live.size()])
+            push_error("COMMANDS_DATA MINIBOSS COUNT: `miniboss` publishes %d elites and `Delve.MB_NAME` carries %d names (content writes feed rows for %d) - docs/COMMANDS.md counts the chambers wrong and a viewer finds out by asking for one the nameplate cannot name" % [mb_said[0], Delve.MB_NAME.size(), mb_live.size()])
+            printerr("COMMANDS_DATA MINIBOSS COUNT - published %d, MB_NAME names %d, feed rows %d" % [mb_said[0], Delve.MB_NAME.size(), mb_live.size()])
         if not mb_unnamed.is_empty():
             _guard_faults.append("MINIBOSS UNNAMED")
             push_error("COMMANDS_DATA MINIBOSS UNNAMED: %d body(s) content writes a feed for carry no `Delve.MB_NAME` row, so the nameplate falls back to the capitalised trade and !miniboss answers the trade word the rename exists to remove - nothing crashes and nothing reads wrong in a log, which is why this is a fault and not a warning: %s" % [mb_unnamed.size(), mb_unnamed])
@@ -3022,6 +3869,132 @@ static func commands() -> Dictionary:
                     _guard_faults.append("SHOP CAP CEILING")
                     push_error("COMMANDS_DATA SHOP CAP CEILING: `%s`.what publishes level %d as the best a smithy reaches and economy.gd's SHOP_MAX_LEVEL is %d (\"%s\") - the doc either promises a tier no building can stock or hides one a grown town can, and D66's raise_shop() moves this number" % [sc_key, sc_top, sc_max, String(sc_rar[sc_max])])
                     printerr("COMMANDS_DATA SHOP CAP CEILING - `%s`.what tops out at level %d, SHOP_MAX_LEVEL is %d" % [sc_key, sc_top, sc_max])
+        # ---- B183: THE EXAMPLE IS THE ONE PUBLISHED FIELD A VIEWER TYPES VERBATIM, AND SEVEN OF
+        # THE EIGHT THAT CARRY AN ARGUMENT WERE WATCHED BY NOTHING. Every arm above this one asks
+        # whether a published WORD is true. `example` is stronger than a word: `help_line()` puts
+        # it on the end of the !help <command> detail line as "e.g. !wear corgi", so it is an
+        # INSTRUCTION, and a viewer reading it types it. If its argument no longer resolves, the
+        # bot answers its own published example with a refusal - and `wear`'s refusal is literally
+        # "No such thing for sale in Bellmire. !help wear lists them", which sends the viewer back
+        # to the line that just lied to them. A loop with no log anywhere.
+        # I MEASURED THE COVERAGE BEFORE WRITING THIS AND IT WAS 1 OF 8: `get("example")` is read
+        # in exactly two places in this file - the DYE EXAMPLE GHOST arm, and help_line() itself,
+        # which publishes it. So `dye teal` was checked and `forge spear`, `enlist knight dwarf`,
+        # `respec cleric`, `brew quickwater 2`, `wear corgi`, `miniboss Ordrik` and `help forge`
+        # were not. The other 24 examples are a bare `!<verb>` with no argument; those are covered
+        # by the VERB arm below and have nothing else to check.
+        # EVERY ONE OF THE SEVEN IS CORRECT TODAY - I resolved all seven by hand against their
+        # authorities this hour before writing a line of this, so this arm lands GREEN and is not
+        # a bug report dressed as a guard. Two were nearly a fault and the reason both pass is
+        # worth writing down, because it is thin:
+        #   `wear corgi` resolves ONLY through item_key's name path - items.json has NO `corgi`
+        #   key, it has `pet_corgi` ("a corgi") and `pet_corgi_pup` ("a corgi pup"), and item_key
+        #   trims a leading "a " off the NAME and matches. If that row's name ever stops being
+        #   exactly "a corgi", the word falls through to the substring branch, BOTH pet rows
+        #   contain "corgi", two hits is no hit, and the example dies. The live pet pool is being
+        #   changed by another lane THIS DAY (the pet selection ruling), so this is not a
+        #   hypothetical.
+        #   `miniboss Ordrik` resolves only because Ordrik is an MB_NAME *value* on `beadle`, and
+        #   the C-130 rename that put it there is still pending Mr. E's final say.
+        # THE ARM RESOLVES, IT DOES NOT PATTERN-MATCH. Each of the seven is handed to THE SAME
+        # FUNCTION THE LIVE COMMAND USES - Gear.KINDS, Roster.CLASSES/SPECIES, Roster.potions(),
+        # Roster.item_key(), _miniboss_find(), the command table itself - so the arm cannot drift
+        # from the behaviour it is guarding. It restates no published word: every word it tests is
+        # read out of data/commands.json at load.
+        # NOT FATAL, like every arm here: the commands answer either way and killing the bot over
+        # a stale example would be the larger fault. A battery greps COMMANDS_DATA; no line is the
+        # healthy reading. THE SENTENCE THAT STOOD HERE IS STRUCK BY B185 FOR THE SAME REASON AS
+        # B182's block above: it said this arm "only fires on a run that LOADS the data
+        # (_l14_test, _twitch_parse, _commands_doc)", pointing at a block that is itself struck.
+        # A `--headless --quit-after 300` PARSE LOADS THIS DATA AND FIRES THIS ARM - B183 red-proved
+        # EXAMPLE GHOST on a parse (clean 2 COMMANDS_DATA lines, injected 4) and B184 fired it again
+        # among eight on one parse. The three scripts are still the CHEAPEST place to prove an arm
+        # (1.6s against 25s), which is the true half of what this sentence was reaching for.
+        var ex_verb: Array[String] = []
+        var ex_ghost: Array[String] = []
+        var ex_missing: Array[String] = []
+        var ex_checked: int = 0
+        for ex_k_v in cmd_d.keys():
+            var ex_k: String = String(ex_k_v)
+            if typeof(cmd_d[ex_k_v]) != TYPE_DICTIONARY:
+                continue
+            var ex_c: Dictionary = cmd_d[ex_k_v] as Dictionary
+            var ex_s: String = String(ex_c.get("example", "")).strip_edges()
+            if ex_s == "":
+                ex_missing.append(ex_k)
+                continue
+            if not ex_s.begins_with("!"):
+                ex_verb.append("`%s`.example \"%s\" does not open with a !, so a viewer copying it types a line the bot never sees" % [ex_k, ex_s])
+                continue
+            var ex_w: PackedStringArray = ex_s.substr(1).split(" ", false)
+            if ex_w.is_empty():
+                ex_verb.append("`%s`.example is a bare ! with no verb" % ex_k)
+                continue
+            var ex_v: String = String(ex_w[0]).to_lower()
+            var ex_al_v: Variant = ex_c.get("aliases", [])
+            var ex_al: Array = (ex_al_v as Array) if typeof(ex_al_v) == TYPE_ARRAY else []
+            if ex_v != ex_k.to_lower() and not ex_al.has(ex_v):
+                ex_verb.append("`%s`.example types !%s, which is neither the key nor one of its published aliases %s" % [ex_k, ex_v, str(ex_al)])
+            var ex_rest: String = ""
+            if ex_w.size() > 1:
+                ex_rest = " ".join(Array(ex_w).slice(1)).strip_edges()
+            if ex_rest == "":
+                continue
+            var ex_one: String = String(ex_w[1]).to_lower()
+            match ex_k:
+                "forge":
+                    ex_checked += 1
+                    if not Gear.KINDS.has(ex_one):
+                        ex_ghost.append("`forge`.example asks the smith for \"%s\" and Gear.KINDS does not accept it, so roster.gd refuses the line this file published" % ex_one)
+                "respec":
+                    ex_checked += 1
+                    if not Roster.CLASSES.has(ex_one):
+                        ex_ghost.append("`respec`.example names the calling \"%s\" and Roster.CLASSES has no such row, so the respec is refused" % ex_one)
+                "specialize":
+                    ex_checked += 1
+                    var ex_roads: Array = []
+                    for ex_cl: String in Roster.SPECS:
+                        ex_roads.append_array((Roster.SPECS[ex_cl] as Dictionary).keys())
+                    if not ex_roads.has(ex_one):
+                        ex_ghost.append("`specialize`.example names the road \"%s\" and no Roster.SPECS row carries it, so roster.gd refuses the line this file published" % ex_one)
+                "enlist":
+                    ex_checked += 1
+                    if not Roster.CLASSES.has(ex_one):
+                        ex_ghost.append("`enlist`.example names the calling \"%s\" and Roster.CLASSES has no such row" % ex_one)
+                    if ex_w.size() > 2 and not Roster.SPECIES.has(String(ex_w[2]).to_lower()):
+                        ex_ghost.append("`enlist`.example names the people \"%s\" and Roster.SPECIES has no such row" % String(ex_w[2]).to_lower())
+                "brew":
+                    ex_checked += 1
+                    if not (Roster.potions().get("potions", {}) as Dictionary).has(ex_one):
+                        ex_ghost.append("`brew`.example names the brew \"%s\" and data/potions.json carries no such row, so buy_brew has nothing to sell" % ex_one)
+                    if ex_w.size() > 2 and not String(ex_w[2]).is_valid_int():
+                        ex_ghost.append("`brew`.example trails \"%s\" where buy_brew reads a count" % String(ex_w[2]))
+                "wear":
+                    ex_checked += 1
+                    if Roster.item_key(ex_rest) == "":
+                        ex_ghost.append("`wear`.example asks for \"%s\" and Roster.item_key() resolves it to nothing - the counter answers \"No such thing for sale in Bellmire. !help wear lists them\" to the viewer who read it off !help wear" % ex_rest)
+                "miniboss":
+                    ex_checked += 1
+                    if _miniboss_find(ex_rest) == "":
+                        ex_ghost.append("`miniboss`.example asks for \"%s\" and _miniboss_find() resolves it to no body, so the answer is \"No such one holds a chamber\"" % ex_rest)
+                "help":
+                    ex_checked += 1
+                    if not cmd_d.has(ex_one):
+                        ex_ghost.append("`help`.example asks for !help %s and no command answers that word, so the detail line a viewer is pointed at does not exist" % ex_one)
+                _:
+                    pass
+        if not ex_missing.is_empty():
+            _guard_faults.append("EXAMPLE MISSING")
+            push_error("COMMANDS_DATA EXAMPLE MISSING: %d command(s) publish no `example`, so help_line() falls back to a bare \"!<key>\" and the !help detail line stops showing a viewer how to type the arguments it just named: %s" % [ex_missing.size(), ex_missing])
+            printerr("COMMANDS_DATA EXAMPLE MISSING - %d command(s) carry no `example`: %s" % [ex_missing.size(), ex_missing])
+        if not ex_verb.is_empty():
+            _guard_faults.append("EXAMPLE VERB")
+            push_error("COMMANDS_DATA EXAMPLE VERB: %d published example(s) open with a word this bot does not route, so a viewer copying the line gets the typo nudge or silence: %s" % [ex_verb.size(), ex_verb])
+            printerr("COMMANDS_DATA EXAMPLE VERB - %d example(s) name an unroutable verb: %s" % [ex_verb.size(), ex_verb])
+        if not ex_ghost.is_empty():
+            _guard_faults.append("EXAMPLE GHOST")
+            push_error("COMMANDS_DATA EXAMPLE GHOST: %d published example(s) carry an argument the live command refuses - the bot answers its own instruction with a refusal and logs nothing: %s" % [ex_ghost.size(), ex_ghost])
+            printerr("COMMANDS_DATA EXAMPLE GHOST - %d example(s) the command refuses: %s" % [ex_ghost.size(), ex_ghost])
         _cmds = parsed
         # ---- B138: THE ONE THING THIS FILE PUBLISHES THAT IT NEVER MEASURED - THE LENGTH OF ITS
         # OWN ANSWER. Every arm above checks whether a published WORD is true. None checks whether
@@ -3045,9 +4018,23 @@ static func commands() -> Dictionary:
         # neither `short` nor `what` is SKIPPED, not measured - help_line() would fault on it and
         # the NO WHAT arm above already names it; crashing the loader here would turn a reported
         # fault into a dead bot.
-        var hl_cap := 480            # mirror of twitch_eventsub.gd CHAT_MAX_LEN
+        # B180: THE CLIFF THIS ARM WATCHED WAS THE WRONG ONE, AND IT COULD NEVER BE REACHED.
+        # safe_line() above caps EVERY answer at REPLY_MAX through _cut before it is emitted
+        # (line 303: `var line := safe_line(out)`, then twitch_reply.emit on the next line), and
+        # _cut does NOT append "..." - it backs up to the last space past n/2 and strips a
+        # trailing comma or dash, so the tail goes with no marker and no log, and the line still
+        # reads as a finished sentence. The game build's cut is therefore UNREACHABLE: the worst
+        # message that file can be handed is 27 + 440 = 467, under its 480. So the old budget of
+        # 453 (480 - 27) sat THIRTEEN CHARACTERS ABOVE the cut that actually happens, and a reply
+        # of 441..453 characters was truncated in THIS file, silently, while this arm reported
+        # nothing over budget - the exact fault it was written to catch, one cliff too late.
+        # THE THRESHOLD IS NOW THE SMALLER OF THE TWO, so the arm fires on whichever cut comes
+        # first and no longer needs another lane's number to be right. The mirror is kept as the
+        # SECOND cliff and is dead while REPLY_MAX <= 453; if the game build ever lowers
+        # CHAT_MAX_LEN below 467 it becomes the tighter one again and mini() picks it up.
+        var hl_cap := 480            # mirror of twitch_eventsub.gd CHAT_MAX_LEN (the second cliff)
         var hl_pre := 1 + 25 + 1     # "@" + the longest login Twitch issues + " "
-        var hl_budget: int = hl_cap - hl_pre
+        var hl_budget: int = mini(REPLY_MAX, hl_cap - hl_pre)
         var hl_over: Array[String] = []
         var hl_rows: Array = [["!help", help_line("")]]
         var hl_cs: Dictionary = (parsed as Dictionary).get("commands", {})
@@ -3065,8 +4052,8 @@ static func commands() -> Dictionary:
                 hl_over.append("%s is %d chars, %d over" % [String(hl_r[0]), hl_len, hl_len - hl_budget])
         if not hl_over.is_empty():
             _guard_faults.append("HELP LINE CUT")
-            push_error("COMMANDS_DATA HELP LINE CUT: %d reply(s) this file publishes are longer than the %d characters that survive a worst-case \"@<login> \" prefix under a %d-char cap, so chat cuts the tail and appends \"...\" with nothing logged anywhere - the hub URL is what sits at that tail: %s" % [hl_over.size(), hl_budget, hl_cap, hl_over])
-            printerr("COMMANDS_DATA HELP LINE CUT - %d reply(s) over the %d-char budget and silently truncated on stream: %s" % [hl_over.size(), hl_budget, hl_over])
+            push_error("COMMANDS_DATA HELP LINE CUT: %d reply(s) this file publishes are longer than %d characters, which is the FIRST cut on the way to chat - safe_line() caps at REPLY_MAX %d with no \"...\" and nothing logged anywhere, and the game build's %d-char cap would leave %d after a worst-case \"@<login> \" prefix - so chat loses the tail, and the hub URL is what sits at that tail: %s" % [hl_over.size(), hl_budget, REPLY_MAX, hl_cap, hl_cap - hl_pre, hl_over])
+            printerr("COMMANDS_DATA HELP LINE CUT - %d reply(s) over the %d-char first cut (REPLY_MAX %d, prefix-adjusted cap %d) and silently truncated on stream: %s" % [hl_over.size(), hl_budget, REPLY_MAX, hl_cap - hl_pre, hl_over])
     return _cmds
 
 ## B101: a whole number written out in words, or -1 when this guard cannot read it. The satchel
@@ -3157,6 +4144,23 @@ static func cooldown() -> float:
     var v: float = float(commands().get("cooldown_s", COOLDOWN))
     return v if v > 0.0 else COOLDOWN
 
+## B169: READ THIS BEFORE YOU WRITE A PLURAL GUARD ARM - THERE IS NOTHING TO GUARD.
+## The alias column has FOUR loader arms (ALIAS UNUSABLE / SHADOW / CLASH / DEAD, :1044-1060,
+## B108) and `guard_faults()` is read by tools/_l14_test.gd:163, so any alias fault fails a
+## gate. The PLURAL fallback below (L69) has no arm, and I went looking for the fault that
+## would earn it. There is none, and this is a PROOF rather than a sample, which is why no arm
+## is owed: the plural path is only reached for a word `commands` does not hold and no
+## `aliases` list holds, and its FIRST cut is one character, so for any published word w the
+## form w+"s" cuts back to w itself and resolves to w's OWN command before any other key is
+## walked. A published word's plural therefore cannot land on another command. I measured it
+## too, both directions over all 63 published words (32 keys + 31 aliases): plurals routing to
+## the wrong command ZERO. The one shape the cuts CAN differ on is w+"es", whose cut-1 stem is
+## w+"e" - that needs two published words one trailing "e" apart on different commands, which
+## the namespace does not hold and which would be an ALIAS SHADOW the moment it did.
+## NOT A DEFECT EITHER, recorded in the `max_len` precedent so nobody "fixes" it: 13 of the 32
+## commands carry no `short` field. That is BY DESIGN - help_line() (:3205) falls back to the
+## first sentence of `what`, and the fallback fires only on an ABSENT key, never an empty one
+## (no command carries an empty `short`; checked). Do not backfill `short` to silence it.
 ## an alias -> its command ("inv" -> "inventory"); anything else unchanged
 static func canonical(word: String) -> String:
     var cs: Dictionary = commands().get("commands", {})
@@ -3178,6 +4182,25 @@ static func canonical(word: String) -> String:
     return word
 
 ## !help: the short list; !help <command>: that one in detail
+## B176, A NULL REPORTED AS A NULL so no lane measures it twice. B173/B174/B175 armed the BARE
+## !help line because it is the widest thing this lane sends and it grows with every command.
+## Its sibling - the `!help <command>` DETAIL line built two blocks below - was never measured,
+## and the obvious guess is that the longest of them is close behind. IT IS NOT.
+## *** B224, AUDITING MY OWN WORK: EVERY NUMBER BELOW THIS LINE WAS MEASURED AT 32 COMMANDS AND
+## THE SET IS NOW 40. THE VERDICT STILL HOLDS; THE FIGURES DID NOT, AND A LANE THAT TRUSTED THEM
+## WOULD HAVE BEEN 71 CHARACTERS WRONG ABOUT ITS OWN WORST CASE. Re-measured at B224 off the real
+## data/commands.json by the same format string, all 40: longest 251 chars (!help repair), then
+## forge 209, party 180, wear 166, armoury 164, enlist 152; shortest 58 (!richest) - unmoved.
+## NONE is over REPLY_MAX and the worst has 189 CHARACTERS OF HEADROOM (not the 260 written here
+## before). The STRUCTURAL argument is unchanged and is why this is still a null: this line
+## carries ONE command's fields, so adding a command adds a NEW line and never lengthens an
+## existing one - only a long `short`, `aliases` or `example` on a SINGLE command can do that.
+## WHAT MOVED IS THE WORST CASE ITSELF, NOT THE RULE: the old worst (!help forge, 180) was
+## overtaken by !help repair at 251, a command whose `short` this lane wrote. So the old
+## "it would need to more than double" margin is now thinner than it reads - 251 doubled is 502,
+## over the 440 cap - while still leaving 189 spare. Re-measure it; do not quote it.
+## No arm is owed here; the bare-list arm at tools/_l14_test.gd:217 is the one that guards the
+## growing side, and that side is the live hazard: the bare list is 428 of 440 with 12 to spare.
 static func help_line(arg := "") -> String:
     var cs: Dictionary = commands().get("commands", {})
     if arg != "":
@@ -3196,8 +4219,23 @@ static func help_line(arg := "") -> String:
     var bits: Array = []
     for k in commands().get("order", cs.keys()):
         bits.append("!" + String(k))
+    ## B214 (DIRECTIVE sup-nov27-2340, "the hub is the primary interface, not chat"): this tail
+    ## used to read "All of it:", which named the page without saying what it is FOR. The directive
+    ## is that a viewer EQUIPS, SELLS, DYES, STORES, ACCEPTS QUESTS, MANAGES PARTY and READS THE
+    ## LADDER there, and that chat is the fallback. So the pointer now says MANAGE, which is the
+    ## one word that moves a viewer off chat and onto the page.
+    ## AND IT IS AS LONG AS IT CAN BE, WHICH IS NOT A STYLE CHOICE: measured off the real data at
+    ## B214, the bare list is 409 of REPLY_MAX 440 with 40 commands and only 31 characters spare,
+    ## so every wording that NAMED the verbs ("gear, satchel, quests, party, the ladder") came out
+    ## 459-471 and would have been CUT - and _cut backtracks to a word boundary, so the thing lost
+    ## is the whole 49-char URL and the viewer is left with a pointer to nothing. This wording is
+    ## 428 of 440. THE HEADROOM IS NOW 12 CHARACTERS: ONE more command of average length overflows
+    ## it. The arm at tools/_l14_test.gd:217 turns that into a RED the moment it happens, and the
+    ## real fix when it does is NOT a shorter sentence - it is to stop listing all 40 verbs in the
+    ## most-typed line in the set, which is the directive's own logic. That is a surface decision
+    ## and it is the team lead's to route, not mine to take: reported, not done.
     var tail := hub_url()
-    return "Commands: %s  |  !help <command> for more.%s" % [" ".join(bits), "" if tail == "" else "  All of it: " + tail]
+    return "Commands: %s  |  !help <command> for more.%s" % [" ".join(bits), "" if tail == "" else "  Manage your hero on the page: " + tail]
 
 ## ---- L69: THE BOT CARRIES THE CHAT. A viewer who does not know the commands still
 ## gets an answer: a line with no "!" is flattened to words and matched against the
@@ -3282,6 +4320,31 @@ func _ask_line(user_id: String, display: String, login: String, msg: String) -> 
 ## another app's command (data/commands.json "foreign"): one of theirs, one of their
 ## prefixes (fightoverlay's "v"), or a near miss of one of theirs - Bellmire stays silent.
 ## near_too = false: exact or prefix only (a Bellmire name may sit NEAR theirs: stats ~ vstats)
+## B171 MEASURED, NOT SAMPLED - AND IT IS A FINDING, NOT A NULL. ESCALATED, NOT TAKEN.
+## _l14_test pins this silence on 18 hand-picked words. Over the FULL one-edit neighbourhood of
+## all 63 published words (32 keys + 31 aliases), 648 realistic typos - single-character
+## DELETIONS and ADJACENT TRANSPOSITIONS, the two things a viewer actually does - TWELVE are
+## strictly NEARER to a Bellmire command than to the foreign word that silences them, so the
+## farther claim wins:
+##   basts beass bests easts  -> 1 edit from !beasts, silenced 2 from boss/class/mass
+##   cmmands comands commads command commans commnds ommands
+##                         -> 1 edit from !commands, silenced 2 from fightoverlay's vcommands
+##   rerll                 -> 1 edit from !reroll,  silenced 2 from roll
+## `!command` is the one that matters: the singular of the most-typed command in the set, and
+## Bellmire says NOTHING to it. I checked the real router rather than an emulation of it -
+## canonical() (:133) runs BEFORE the match block and _closest() only in the fallback (:227),
+## and the L69 plural cut rescues NONE of the twelve, because no stem of theirs resolves
+## ("comands" -> "comand"/"coman", absent). The cause is the radius: foreign() takes `near`
+## from the TYPO's length, so a 7-char word is claimed at edit distance 2 while the Bellmire
+## command it is 1 from never gets to answer.
+## I AM NOT CHANGING IT. The silence is Mr. E's rule of 11 Nov, written into `foreign._why` in
+## data/commands.json in terms - "never nudges a word that is ... a near miss of one of theirs"
+## - and a viewer-visible rule is not this lane's to re-cut. THE DECISION, in one line, for
+## whoever owns it: in _closest(), silence only when the foreign match is at least as near as
+## the best Bellmire match. That still answers no foreign word and still stays silent on every
+## word nearer to theirs - it only stops the farther claim from winning. 1609 of the synthetic
+## all-26-letter substitutions invert too, but that number is my own generator inflating itself
+## and I am not quoting it as the fault; the twelve above are the measurement.
 static func foreign(word: String, near_too := true) -> bool:
     var near := 2 if word.length() <= 4 else 3
     var fs: Dictionary = commands().get("foreign", {})

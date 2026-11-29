@@ -4329,3 +4329,940 @@ BEFORE TOUCHING ANYTHING, and the shipped carry clears the floor in every pose. 
 - No live Twitch test: no account used, 0 bits, nothing redeemed or cheered; the parse boot joined #jestsayin96 read-only
   and bellmirebro posted nothing. Not ticked - the team lead ticks. Claim 18:08:28, cap claim+25 = 18:33:28 computed
   first, declared 18:32.
+
+## C-cycle - C-204 the ask-table draft, parked in-bounds (content), 2026-11-25 03:2x-03:4x CT
+- Row taken: TAKE THIS NEXT 02:58 CT block, CONTENT: the 11 new `/ask` topics in `data/commands.json` (supervisor directive sec. 2).
+- NOT EDITED `data/commands.json`: it is the chat bot lane's file and is not one of content's four owned files; the standing
+  charter says edit only those four and the plan row did not override it in a way I could verify from this lane. Said plainly
+  rather than quietly crossing the boundary. Mr. E / the team lead can say "content may edit commands.json" and the next seat lands it.
+- DELIVERED in-bounds: `_note_c204` in `data/lore_lines.json` holds the complete draft (11 keys, replies verbatim from the directive,
+  phrases = directive samples plus word-boundary variants; bare "streamer" avoided as too common). Paste-ready: `DRAFT_JSON=` tail.
+- Art's 62nd body: none on origin/art (last ORDER add `timberman`, feed already C-203). No feed row owed.
+- VALIDATION OK: items/lore_lines/bosses/potions all parse; lore_lines gained exactly `_note_c204`, every pre-existing key equal and order kept.
+- CODE WIRING: none. `_note_c204` is an expected zero-hit key. The chat bot / owner of commands.json copies the draft into `/ask/topics` + `/ask/order`.
+
+## H-cycle - HUB standing re-verify (the :37 row: re-verify own security claims on origin/hub, never publish), 2026-11-25 05:38 CT
+- Row taken: TAKE THIS NEXT 03:58 CT block, HUB (:37): "re-verify your own security claims on origin/hub ... or stand down in writing". No web/ change; I do not publish.
+- web/ IDENTICAL to origin/hub: `git diff --stat origin/hub HEAD -- web/` empty; tree 3d910499e2890e00c850bb2e2bcc14ffb3324e67 on both (matches team lead's 3d910499).
+- innerHTML/outerHTML/insertAdjacentHTML/document.write/eval/new Function in app.js: exactly TWO hits, app.js:255 and :301, both page-owned (comments say so); zero of the rest. index.html comment ("only innerHTML ... two page-owned sites") still TRUE.
+- CSP meta unchanged vs origin/hub (default-src 'none'; connect-src supabase + twitch id/api + wss irc; script/style/font 'self'; img-src 'self' data:; base-uri/form-action 'none').
+- gh-pages tree c03fa129 vs hub web tree 3d910499: still different = the Suggestion Box delta (3 files +17/-1 per team lead). Unpublished; supervisor's call.
+- Hostile-name test not owed (web/ unchanged). Not claiming READY TO PUBLISH as a new claim; the existing delta is already routed up.
+- Untracked: _hub_ready_shot.png, web/tools/__pycache__/ (delete refused on this machine; named, left alone).
+
+## D-cycle - S131: THE FIFTH LINK IS GUARDED - tools/_s51_names.gd NOW FAILS ANY MB_NAME KEY THAT NO THEME TABLE CAN SELECT. 2026-11-25T07:15-06:00 (game build)
+- Row taken: TAKE THIS NEXT 06:58 CT block (landed on origin/main 0744e88b during this run; my first fetch at 07:08 still read the 05:58 block, a second fetch at 07:09 brought it in). GAME BUILD: "GUARD THE FIFTH LINK".
+- Added `_theme_faults(names, base, more)` to tools/_s51_names.gd (the key-set gate). It reads the LIVE `DungeonHD.THEME_MINIBOSS` (14 base, one per theme) AND `THEME_MINIBOSS_MORE` (the art rows) as the engine holds them - stronger than a brace-matched text parse, since it is the very value `miniboss_for` draws from. Both tables count: the 14 original bodies live only in the base map, so an arm over THEME_MINIBOSS_MORE alone would have fired 14 false reds.
+- Both set differences printed on merged main 0744e88b: `S131 theme arm: drawable 62 ; MB_NAME - theme = [] ; theme - MB_NAME = []`. MB_NAME - theme FAILS; theme - MB_NAME fails only if that key is FED (a held, unfed body in a row is the cascade's correct waiting state).
+- RED-PROOF on a COPY: `THEME_MINIBOSS_MORE.duplicate(true)` with collier erased from wood -> `MB_NAME - theme = ["collier"]`, asserted equal to exactly ["collier"]; a further check proves the live wood row still holds collier.
+- Battery (build/_s131_battery.log): parse --quit-after 300 rc 0, 0 SCRIPT ERROR / 0 Parse Error; S51_NAMES OK 179 checks (176 + 3); TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 2449 samples off the floor (home); DELVE_TEST OK ran 9001 frames, floor reached 2; TOWNWALK in_solid=0/17969 (0.000%) raid_in_solid=0/5031 (0.000%) PASS.
+- No game code changed. No live Twitch test: no account used, ZERO bits, nothing redeemed or cheered. Not ticked - the team lead ticks. Claim 07:08:16, cap claim+25 = 07:33:16 computed first, declared 07:30:16.
+
+## D-cycle - S132: L31 REMAINDER RE-PROVED, NOT REBUILT - AND THE ONE OPEN QUALIFIER (THE COUNTDOWN) NOW HAS A RED-PROVED ARM. 2026-11-25T08:17-06:00 (game build)
+- Row: TAKE THIS NEXT 07:58 CT 25 Nov - "L31 REMAINDER - THE STATUS-EFFECT ICONS ... if you find it already wired, say so and re-prove it."
+- MEASURED FIRST: IT IS ALREADY WIRED AND TICKED. S118 shipped (a) duration on the chip (party_frames.gd:215, delve.gd st_secs, statuses() 5-tuple) and
+  (b) `_give` reads `was` -> `_on_apply`; the 18:58 lead ticked it 24 Nov and the plan's own 9565 row says "L31 IS WHOLE". The monster half is
+  CLOSED BY DISPROOF (monster.gd holds no condition state). NOTHING REBUILT. This row handed back shipped work; I say so rather than build a copy.
+- THE ONE CHANGE: the tick's own written qualifier - "every row reads 30s ... it does not prove varying seconds tick down." tools/_l31_icons.gd
+  (backup .bak_s132) now seeds DISTINCT durations (40, 38 ... 12) and adds L31_COUNTDOWN: ticks the engine's own m["st"] clock
+  (Delve._status_tick, the call _fight_body makes each frame) by 7 s, rebuilds the REAL PartyFrames._row, and requires every m["st"] chip to read
+  its seconds minus 7, every state's "word Ns" text to be on the rebuilt row, and >1 distinct seconds value. venom/slow are their own fields
+  ticked inline in _fight_body, so they are required drawn but not counted (13 of 15 counted) - said, not hidden.
+- GREEN (1920x1080): `L31_FIT chips_past_bar=0` / `L31_COUNTDOWN tick=7.0 counted=13 stale=0 undrawn=0 distinct_secs=15` / `L31_ICONS OK 15`.
+- RED-PROVED: L31_REDPROOF=1 ticks by zero -> `L31_COUNTDOWN tick=0.0 counted=0 stale=13 undrawn=0 distinct_secs=15` / `L31_ICONS FAIL 15`.
+- LOOKED at renders/cycles/l31/l31_icons_1080.png (written by the red-proof run, which captures BEFORE the tick, so same picture): every chip
+  carries its own seconds - poisoned 40s, burning 38s ... scar-touched 12s - icon + word + seconds, wrapped inside the 400 px frame, none cut.
+- Battery (build/_s132_battery*.log): parse --quit-after 300 rc=0, 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
+  OFFFLOOR_VERDICT OK 0 of 2149; DELVE_TEST OK ran 9001 frames; TOWNWALK in_solid=0/17616 PASS. tasklist Godot* = 0 at release.
+- No Twitch test, ZERO bits. WORK_PLAN not ticked.
+## C-209 (content, 25 Nov 2026 08:2x CST) - AUDIT: NUMBERS IN SHIPPED PROSE THAT A BODY OR MECHANIC MUST HONOUR. NO FILE CHANGED.
+TAKE THIS NEXT (07:58 CT block) gave CONTENT the :22 row: sweep shipped lore and command text for counts asserted in prose, list file and line, change nothing without a row. The collier "four pale plugs" text (lore_lines.json 14852, 14932 note; commands.json `miniboss`) is untouched, as instructed.
+Method: regex sweep of number words/digits within two words of a count noun across lore_lines, bosses, items, potions and (read-only) commands; noise (one hand, one step, idioms) discarded by hand. Line numbers are lore_lines.json unless named. NOT geometry-verified: I never run Godot or Blender, and the art source has no single canon table to grep, so each row is "text asserts N, art/engine must show or enforce N".
+A. BODY-COUNT PROMISES (art owns the geometry; the collier four-vs-three finding says these are gates):
+  - collier: 14850 "Eight stakes" ; 14851 "Four small mouths" ; 14852 "four pale plugs" ; 14865 act "Three dark mouths and one red" (arithmetic of 14852: 4 mouths, plug 3 seated).
+  - crimp: 14771 "nine sockets cut in rows" ; 14772 "Four old pegs" (+ "One peg in it is pale" on the same row: 4 grey + 1 pale of 9).
+  - beadle: 13850 "Four brass pegs on the board" ; act "One peg spent".
+  - stopper: 14313 "Five pale pegs stand on the rim. One drops every notch" ; act "One peg left standing" (five must be countable at stream scale or the DEADLINE reads wrong).
+  - fenman: 13779 "Five small lights" ; arrive.8 "Five lights hang off him" ; fall.4 "Five lights on the floor" (three lines, one count).
+  - leech: 13827 "Five cupping horns hang at his thigh".
+  - ratcatcher: 13711 "Five tails hang in it already" (cage contents).
+  - rammer: 13886 "Three timber legs and a frame" ; fall.4 "leans on one leg".
+  - scraper: 14095 "Five on every face" (cuts on the plinth, each = a round he can wipe).
+  - jointer: 13508 "works with three arms" ; "Two lamps at two heights".
+  - blower: arrive.4 "one band fuller every stroke" (a visible band step, not a count).
+  - straker note c195 "wheel and four strakes" (note key, not shown).
+B. MECHANIC COUNTS (code must honour):
+  - bosses.json lesser_uniques.141 "nine small flames ring it, and they gutter one at a time as it is struck" (nine-step state) ; .19 "three steps, three blows, three paces back" ; .82 "one flame for every blow it has not yet taken" ; .16 "two cold crowns" ; .43 "two fires in one crown".
+  - commands.json `oil` cost "12 gold a flask" and what "one flask lights a floor for two delvers" (must equal the oil price and party-of-two rule in code; price words were audited C-103 for potions only).
+  - e3po.town_talk "Bellmire has two bells" and e3po.tier_up_alt2.City in all but Charter.1 "Seven bells now" (13033-area pools): pick one canon for bell count - these two cannot both be true if the bell is a single object; "Seven bells" in a tier line also names a number tied to town level.
+  - town_life.crier "Eight bells and all well" is a ship's-watch idiom, fine.
+  - propositions.entries.2 "no one in Bellmire owes a copper" - mechanic is a debt wipe; fine if it clears all debts.
+C. ITEM FLAVOUR COUNTS (cosmetic, only wrong if an icon is drawn): items.json archer_gloves "Three fingers stitched, two bare" ; splintwrap_gloves / title_splintwrap "Two fingers of cane" ; fletcher_tabs "Two fingers" ; gaoler_amulet / title_gaoler "Three keys, two locks" ; flask_amulet "Seven little flasks on a cord" ; w_arcane_rune_banded_mace "Three bands on the head" ; toll_ring "Two coins". Art's icons.py draws the glove cuts (GLOVE_CUTS) - a glove icon with the wrong finger count would contradict its flavour.
+D. THE ONE THAT MATTERS MOST: the tallyman/drover-style "five of N" lines in A are written against art canon at the time I wrote them; I did not re-measure bodies this firing. If art changes any of them (collier pass 10 may), the matching feed lines are the ones to touch, and I will do it on a row.
+No new keys, no edits. All four owned files byte-identical to origin/main (git diff clean in W3 apart from this doc).
+Next content: C-210.
+
+## C-211 (content, 25 Nov 2026 11:3x CST) - AUDIT STEP 2 (BODY COUNTS RE-READ OFF ART'S SOURCE) AND THE COLLIER DIFF, PREPARED, NOT SHIPPED. NO data/ FILE CHANGED.
+TAKE THIS NEXT (10:58 CT block) gave CONTENT the :22 row: extend C-209 one step, do NOT ship the collier text, stand down in writing if exhausted.
+CONFLICT I MET AND DID NOT RESOLVE ON MY OWN: a project doc `sup-nov25-1100-RULING-collier-plug-count-text-change...` (11:00 CT) rules (A) and says "content: ship the prepared diff, do not hold". The plan block, written later in the file but earlier in the clock, says the opposite and says do not let a later row talk me into it. I took the plan block, because a firing cannot confirm who wrote a project doc, and the cost of waiting one hour is nil (text is cheap and reversible, the ruling's own words). THE TEAM LEAD SHOULD FOLD THE RULING INTO THE NEXT TAKE-THIS-NEXT BLOCK; then the diff below ships next firing as C-212.
+THE PREPARED DIFF (lore_lines.json miniboss_feed.by_key.collier; commands.json holds no "four" text - grep clean). The body shows THREE vents at 360p, so the count words go and the mechanic words stay:
+  arrive.3  "Four small mouths are cut in the earth on the near side. Each has a dull red eye in it. They are breathing."
+        ->  "Small mouths are cut in the earth on the near side. Each has a dull red eye in it. They are breathing."
+  arrive.4  "A rack of four pale plugs stands beside the vents, new-split wood, clean as bread. One for every mouth."
+        ->  "A rack of pale plugs stands beside the vents, new-split wood, clean as bread. One for every mouth."
+  act.6     "{name} seats the third plug. Three dark mouths and one red. The man grips his haft."
+        ->  "{name} seats another plug. One more red eye goes out. The man grips his haft."
+  note c205 wording to be amended in the same change. Eight stakes (arrive.2) UNCHANGED - art source has eight. Arrays stay 9/8/4/8; no key added or removed. "One for every mouth" keeps the promise honest at any count.
+AUDIT STEP 2, section D of C-209 (re-measure A rows against art source, tools/art/minibosses.py, read-only): the 14 newest bodies' count phrases were regex-listed from the real by_key (62 keys).
+  - crimp: "nine sockets" = range(9) at :22037; "four old pegs" = the four-entry tuple at :22042 (bone, "a count of what this one has already taken"). Text and body AGREE. The "one peg is pale" row is the fifth, live peg - not a mismatch.
+  - collier: stakes eight, plug bundle four (:22648 docstring "its four pale plugs"). The FOUR PLUGS are not the faulty promise; the four VENTS are what reads three. So the diff above keeps no number for either, which is the safe side, but if the supervisor prefers the narrower fix (only the vents), arrive.4 can keep "four pale plugs" - say so on the row.
+  - nightman "one light", stiltman "one leg": singular states, no count to honour.
+  Nothing else in the newest 14 asserts a body count. Items 12 older bodies in C-209 A were not re-measured this firing (not touched by art since); I am not claiming them verified.
+A regex over the feed found nothing a parser would not; counts above were read by line, not trusted from the regex.
+Next content: C-212 (ship the diff once the plan block carries the ruling).
+
+## C-212 (content, 25 Nov 2026 12:3x CST) - THE COLLIER TEXT DIFF IS SHIPPED. ONE FILE, THREE STRINGS, ONE NOTE.
+TAKE THIS NEXT (11:58 CT block) gave CONTENT the :22 row: ship the prepared collier diff now, on the supervisor's 11:00 CT ruling (A) "Content: ship the prepared diff. Do not hold for further approval." The ruling is in the plan, so the C-211 hold is over.
+FILE: data/lore_lines.json, miniboss_feed.by_key.collier. STRINGS CHANGED (exactly three, verified by a deep diff of old vs new JSON):
+  arrive.3  "Four small mouths are cut..."  ->  "Small mouths are cut in the earth on the near side. Each has a dull red eye in it. They are breathing."
+  arrive.4  "A rack of four pale plugs..."  ->  "A rack of pale plugs stands beside the vents, new-split wood, clean as bread. One for every mouth."
+  act.6     "{name} seats the third plug. Three dark mouths and one red. ..."  ->  "{name} seats another plug. One more red eye goes out. The man grips his haft."
+The count words went and the mechanic words stayed ("One for every mouth" holds at any count), so the line agrees with a body that shows three vents at 360p without a number to be wrong. Eight stakes (arrive.2) unchanged. Arrays stay 9/8/4/8; by_key stays 62 keys; nothing added or removed.
+NOTE: added `_note_c212` beside `_note_c205`. I did NOT amend `_note_c205` (additive-only rule); it stays byte-identical as history and c212 says it is superseded on the plug count. Expected zero-hit key, no lane to wire it.
+VALIDATION OK: json.load passes; every pre-existing key present; the only changed values are the three strings above. commands.json holds no "four" text (C-211 grep) and is not mine.
+CODE WIRING: none. Text only, same keys, same shape.
+Next content: C-213.
+
+## D-cycle - S137: THE UACP SKIN OVERRIDE IS ON (supervisor ruling B, 25 Nov 13:52 CT) AND PROVED ON A PICTURE WITH ITS CONTROL BESIDE IT. 2026-11-25T14:08-06:00 (game build)
+- THE FLIP: scripts/townsfolk.gd `UACP_SKIN` Color(0,0,0,0) -> Color(246/255, 195/255, 159/255, 1). The colour is NOT invented:
+  it is KayKit's own skin, measured as the modal texel under the *_Head UVs in the pack textures (Knight (247,197,162),
+  Barbarian (247,196,161), Mage face (245,188,151); Rogue's head is mostly hair). REVERSIBLE in one line - Color(0,0,0,0)
+  puts every UACP body back on Quaternius' pack-native dark skin; the comment at the const says so.
+- tools/_s136_uacp_wire.gd: its OK line said "skin default pack-native" unconditionally - it would have lied after the flip.
+  It now prints OVERRIDE / pack-native off the switch. No check changed.
+- NEW tools/_s137_skin_lineup.gd (windowed): KayKit Rogue/Knight/Mage + 6 UACP bodies, back row = CONTROL (pack-native),
+  front row = override ON. Shots renders/cycles/s137/lineup_close.png (13 m) and lineup_rts.png (~24 m town pitch).
+  tools/_s137_town_shot.gd = the S136 in-town frame with the override live -> renders/cycles/s137/in_town_skin_on.png.
+- WHAT I SAW: close up, the ON row's faces, arms and bare torsos (Viking pair) read flesh beside the KayKit heads; the control
+  row's black heads/hands are exactly the S135 look. At the RTS pitch the difference is the whole point: the ON row reads as
+  ONE house with the KayKit three, the OFF row reads as black silhouettes with white eye marks. MY SENTENCE: at the distance
+  the player sees them, the two families now read as one house style; the UACP skin is a touch paler/less pink than KayKit's
+  painted faces close up, which I do not count against it. The in-town frame catches the miller (Chef_Male) from BEHIND in
+  whites - it proves nothing broke in town, it is NOT evidence about the skin, and I say so rather than lean on it.
+- VERDICT LINES: parse 0 SCRIPT ERROR / 0 Parse Error. S137_LINEUP OK 6 Skin surfaces overridden on 6 UACP bodies, control row
+  pack-native, switch ON. S137_TOWN uacp walkers=18, shot rc=0. S136_WIRE OK 6 uacp townsfolk at k 0.5728 ... skin OVERRIDE
+  (alpha 1). OFFFLOOR_VERDICT OK 0 of 2247. TWITCH_PARSE OK (8 checks). TOWNWALK in_solid=0/17406 raid_in_solid=0/5115 PASS.
+  DELVE_TEST OK ran 9001 frames, 0 ERROR lines.
+- No Twitch test, zero bits, no cheer, no redemption, no chat line.
+
+## C-214 (content, 25 Nov 2026 15:2x CST) - C-213's PREPARED DIFFS LANDED. ONE FILE, FOUR STRINGS, ONE NOTE.
+ITEM: TAKE THIS NEXT (14:58 CT block, `>>> CONTENT (:22)`): land C-213's second half in the shape C-212 landed in. Additive only, one new `_note_` key, every other value byte-identical.
+CELL-BY-CELL (data/lore_lines.json, miniboss_feed.by_key; a structural diff against the pre-edit file lists exactly these five and nothing else):
+1. changer.arrive[1]  "A tall man standing inside a three-armed turnstile, and a pale drum on the post behind him." -> "A tall man standing at a turnstile post, and a pale drum on the top of it behind him."
+2. changer.arrive[2]  "He does not chase anyone. He works the arms, and the arms work the room." -> "He does not chase anyone. He works the post, and the post works the room."
+3. changer.arrive[8]  "Good wool, clean plates on the bar ends, and a man who has done this every day for years." -> "Good wool, a clean plate under the post, and a man who has done this every day for years."
+4. dyer.arrive[1]     "Three cloths hang to dry. A fourth is in the vat." -> "Three cloths hang to dry. The vat is steaming."
+5. miniboss_feed._note_c214  ADDED (the only new key). _note_c212 gained a trailing comma, no value change.
+HELD ON PURPOSE: changer arrive.7, act.0, act.6, broken.0-3, fall.0/3/6 still name bars or arms. They promise the jam counterplay, an open mechanic question (lead / Mr. E / code lane); rewording them would guess a mechanic. The changer is therefore still half-reworded by design, and the note says so.
+VALIDATION OK: all four owned files json.load; array lengths unchanged (changer 9/7/4/8, dyer 9/8); 62 by_key keys; items/bosses/potions untouched.
+Lock: none taken, I never run Godot. Git via the Blender bridge.
+NO CODE WIRING. `_note_c214` is an expected zero-hit key; NO LANE IS TO WIRE IT.
+Next content: C-215, on a row; else the standing backlog.
+
+## D-cycle - S139: SYSTEM 13 STEP 2, THE PET WIRING HALF. THE LOOK IS MEASURED AND ROUTED UP, NOT SETTLED. 2026-11-25T16:08-06:00 (game build)
+ITEM: TAKE THIS NEXT (15:58 CT block, `>>> GAME BUILD (:07)`): prove the pet follows the hero across a floor transition,
+survives a death and a revive, does not break OFFFLOOR/TOWNWALK; name the one-line shape a style fix would take, measure the
+mismatch in numbers and in the picture, route the look up.
+- NO GAME SOURCE CHANGED. scripts/hero_pet.gd and gear.gd dress_cosmetics already carry all five cases; this cycle proves it.
+- NEW tools/_s139_pet_wiring.gd (windowed). A KayKit Knight inside a host Node3D exactly as HeroBody holds its model, pet hung
+  by the REAL Gear.dress_cosmetics(cos.pet = pet_corgi, shipped), plus a UAA Fox on HeroPet directly:
+  A heel 4 m walk; B floor = the body teleported as delve._next_floor moves it (x+700, DELVE_Y -400); C death = Death_A
+  played, body stays (delve: Rig.play Death_A, b.fallen = true); D revive = death save stands them up, then re-dressed TWICE;
+  E re-roll = the fallen body freed.
+- VERDICT LINES: S139_PET_WIRING OK heel, floor change, death, revive re-dress and re-roll all hold. (A 0.25 m off spot, both
+  pets; B 0.00 m off, dy 0.00, 3 frames after the jump - HeroPet's d>12 snap; C pet valid, visible, beside the body; D exactly
+  1 HeroPet after two re-dresses, new pet starts at heel; E the freed body took its pet with it.)
+- WHAT THIS DOES NOT PROVE: it is the HeroPet/Gear path in a probe scene, not a pet riding a live delve through _next_floor.
+  A dead hero's body is not moved to the next floor (_next_floor walks _alive() only), so a fallen hero's pet stays with the
+  corpse on the old floor and is freed with it - which is what I would want, but it is inference from the code, not a run.
+- PICTURE: renders/cycles/s139/heel.png, death.png. In death.png the corgi sits half under the fallen Knight: the heel spot is
+  taken off the body ROOT, and Death_A throws the mesh forward of the root. Cosmetic, logged, not touched.
+- THE LOOK, MEASURED (S139_STYLE lines, same run):
+    knight(host)        tris 6952  surfaces 15  textured 15  mean albedo (1.00,1.00,1.00) sat 0.00  (KayKit palette atlas)
+    pet_corgi (shipped) tris  508  surfaces  1  textured  1  mean albedo (0.91,0.91,0.91) sat 0.00
+    fox_uaa             tris 1848  surfaces  5  textured  0  mean albedo (0.41,0.36,0.32) sat 0.23  (flat material colours)
+  In the picture (s138/pets.png beside s139): the KayKit hero and the shipped corgi/red fox are chunky chibi - big head, stub
+  legs; the UAA fox/husky/shiba are realistic-proportion quadrupeds with long thin legs. That proportion gap is the mismatch;
+  the flat-vs-atlas material difference is secondary and barely reads at RTS pitch.
+- THE ONE-LINE REVERSIBLE SHAPE A STYLE FIX WOULD TAKE (NOT APPLIED): hero_pet.gd:22 `m.scale = Vector3.ONE * scale_f` ->
+  `m.scale = Vector3(scale_f * 1.3, scale_f * 0.8, scale_f * 1.3)` gated on the model path containing "/uaa/" (a chibi squash);
+  or, with no code at all, keep the UAA dogs out of items.json and ship only the farm-kit pets. Both are art direction, so the
+  call goes UP (Mr. E / art), not to this lane.
+- GATES: parse 0 SCRIPT ERROR / 0 Parse Error. TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 1954. TOWNWALK in_solid=0/18007
+  raid_in_solid=0/5522 PASS. DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR / 0 ERROR lines.
+- No Twitch test, zero bits, no cheer, no redemption, no chat line.
+- ADDENDUM (16:2x CT, after reading the lead's 15:58 pets.png note; no Godot, lock already IDLE): routing BOTH faults up,
+  as asked, with renders/cycles/s138/pets.png attached and "three of five clash, two do not" as the statement:
+  (a) STYLE: the two that sit right are the shipped controls (corgi, red fox - chibi, KayKit-like); the three that clash are
+      the UAA fox/husky/shiba. ONE CORRECTION TO THE NOTE, BY MEASUREMENT: the UAA bodies are NOT photo-textured -
+      S139_STYLE fox_uaa reports textured=0 of 5 surfaces (flat material colours, mean albedo sat 0.23). What clashes is
+      PROPORTION (realistic long-legged quadrupeds beside chibi heroes), not texture.
+  (b) SCALE, which S138 measured and I failed to SAY: S138_PETS heights corgi 0.75 m, red fox 0.94 m, fox_uaa 0.40 m,
+      husky 0.80 m, shiba 0.62 m. The ankle-height one is fox_uaa at scale 0.15 - my chosen probe scale, not an import
+      fault; the one-line fix shape is that probe/items.json scale (0.15 -> ~0.28 for ~0.75 m). Not applied: UAA pets are
+      not in items.json yet, and whether they ship at all is the look call.
+
+## D-cycle - S139b: THE PET RIDES A LIVE DELVE THROUGH _next_floor, A DEATH-SAVE REVIVE AND A REAL DEATH - THE GAP S139 NAMED, CLOSED BY A RUN. 2026-11-25T17:2x-06:00 (game build)
+ITEM: the TAKE THIS NEXT row still reads SYSTEM 13 STEP 2 (the 15:58 block; no newer game-build row). S139 (43f83784 + addendum
+73d2ab7c, in main, not yet ticked) already did step 2 in a PROBE SCENE and wrote down what it did not prove: "not a pet riding a
+live delve through _next_floor ... inference from the code, not a run". This cycle is that run. NO GAME SOURCE CHANGED.
+- NEW tools/_s139_pet_wire.gd (windowed; distinct from S139's _s139_pet_wiring.gd). A REAL Roster + Delve (max_floors 3), four
+  fresh heroes; A (knight) and B (barbarian) carry cos.pet = pet_corgi (shipped), C/D none so B's death does not trip the
+  retreat. Pets are hung by the real path (HeroBody.refresh -> Gear.rank_trim -> dress_cosmetics). Checks 45 frames after every
+  real _next_floor; on floor 2 drives A to 0 hp through the REAL Delve._hero_hit with the rng seeded to a natural 20 (the death
+  save stand-up) and B to 0 hp with its save spent (the real Death_A / fallen / roster.kill path); after-check 75 frames later.
+- VERDICT LINE: S139_PET_WIRE OK checks=25 fails=0 floors=3 state=home frames=20511. 0 SCRIPT ERROR / 0 Parse Error / 0 ERROR.
+    floor 1: A pet 1.27 m flat, B 1.39 m, dy 0.00 both   floor 2: A 1.23 m, B 1.50 m, dy 0.00   floor 3: A 1.27 m, dy 0.00
+    (the 1.2-1.5 m is HeroPet's own heel spot, 0.75 side + 0.55 back, plus the catch-up lag - not drift)
+    revive: "PetProbeA rolls a 20 on the death save - and gets up swinging." - same pet node, at heel afterwards
+    death:  "PetProbeB the barbarian falls on floor 2" - its pet stays 1.05 m from the corpse, no error, and is NOT carried to
+            floor 3 (_next_floor walks _alive() only) - S139's inference is now observed
+    one pet per body on every check; same node all run (no re-dress duplicated it).
+  FIVE runs of this probe, all shown: run 1 FAIL (two heroes, death arm on floor 1, the party retreated home before the
+  after-check); runs 2 and 3 OK checks=23 but the camera sat behind a wall / too close (re-aimed, no logic change); run 4 FAIL
+  (random fight held floor 1 past the 9001-frame cap); run 5 the verdict above (cap 24000). None was a pet fault.
+- PICTURE: renders/cycles/s139/floor2_pet.png (party at the floor-2 stair foot, overhead from behind). HONEST READ: the four
+  heroes, their rings and names read; I cannot pick the corgi out of the crowd at that pitch - it is 0.75 m and sits under the
+  party's own heads. The numbers above are the proof; the picture proves the floor and the party, not the dog. S139's heel.png
+  is still the pet picture.
+- THE LOOK: unchanged and still UP (S139 addendum: proportion, 3 of 5 clash; one-line reversible shape hero_pet.gd:22 chibi
+  squash gated on "/uaa/", or keep UAA dogs out of items.json). Not touched.
+- GATES (this tree, merged origin/main 17:09): parse 0 SCRIPT ERROR / 0 Parse Error. TWITCH_PARSE OK (8 checks).
+  OFFFLOOR_VERDICT OK 0 of 2200 samples. TOWNWALK in_solid=0/17994 raid_in_solid=0/3637 PASS. DELVE_TEST OK ran 9001 frames,
+  floor reached 2. All five logs 0 SCRIPT ERROR / 0 ERROR lines.
+- No Twitch test, zero bits, no cheer, no redemption, no chat line.
+- ADDENDUM 17:2x CT - A FAULT OF MINE, AND THE LEAD'S 16:58 ROW, BOTH READ LATE. The 16:58 row (synced to laptop at 17:1x, merged
+  by me only at push time) ticks S139 and asks FIRST to commit S139's evidence logs. My S139b runs wrote to _s139_run.log and
+  _s139_parse.log - THE SAME NAMES - and my clean-up then deleted them. So S139's original run/parse logs are GONE, by my hand.
+  The four S139 gate logs (_s139_g_twitch/offfloor/townwalk/delve.log, 16:1x CT) survived and are committed now as they were.
+  REPLACEMENT, LABELLED AS A RE-RUN, NOT THE ORIGINAL: _s139_run_rerun.log (tools/_s139_pet_wiring.gd, unchanged harness, this
+  tree, 17:23 CT) -> "S139_PET_WIRING OK heel, floor change, death, revive re-dress and re-roll all hold", same five passes,
+  same S139_STYLE numbers to the digit; heel 0.24 m where the original said 0.25 m. _s139_parse_rerun.log 0 SCRIPT ERROR /
+  0 Parse Error. heel.png/death.png from the re-run were NOT committed - the committed originals are the ones the lead judged.
+  My own S139b verdict log went with the same clean-up; re-run to _s139b_run.log (committed) - its verdict line is below.
+  Lesson, mine: a new probe gets its OWN log names, and nothing is deleted from R's root that I did not create this firing.
+- NEXT (per the 16:58 row): the next unstarted system in Mr. E's 5-80 order, named by number. Not started this firing - the
+  window went on S139b and this repair.
+- S139b RE-RUN VERDICT (_s139b_run.log, 17:24-17:27 CT): S139_PET_WIRE OK checks=25 fails=0 floors=3 state=search frames=24001
+  (cap reached on floor 3, after every arm). Floor 1 A 1.24 / B 1.26 m, floor 2 A 1.25 / B 1.17 m, floor 3 A 1.30 m, dy 0.00
+  throughout; revive by natural-20 death save; B's pet 0.93 m from its corpse. 0 SCRIPT ERROR / 0 Parse Error / 0 ERROR.
+  floor2_pet.png restored to the committed 17:18 shot (the one I looked at).
+
+## D-cycle - S140: SYSTEM 13, THE SUPERVISOR'S 17:37 PET RULING. THE THREE CLASHING BODIES WERE NEVER IN THE LIVE POOL - (a) NEEDS NO CHANGE, MEASURED. 2026-11-25T18:08-06:00 (game build)
+ITEM: TAKE THIS NEXT (17:58 CT block, `>>> GAME BUILD (:07)`): (a) keep the two pets that match, drop fox/husky/shiba from the
+live pool; (b) propose replacements from a licence-checked pack; (c) propose the fox scale number.
+- NO GAME SOURCE AND NO DATA CHANGED. Measured off the merged tree (python over data/items.json, every dict with kind=pet):
+  36 pet rows, 9 bodies x 4 rows each - Corgi, Pug, Duck, Red, Pig, Sheep, Horse, Cow, Llama (all assets/animals/*.glb).
+  ROWS ON assets/animals/uaa/: ZERO. The UAA Fox, Husky and ShibaInu were only ever bodies in MY probes (tools/_s138_pet_probe.gd,
+  tools/_s139_pet_wiring.gd); no items.json row, so no !wear, ever reached them. (a) is ALREADY TRUE in the live pool. The pool
+  is content's file (items.json); nothing for this lane to drop. The ruling is now a standing constraint: no pet row on /uaa/.
+- A CORRECTION TO MY OWN S138/S139 WORDS, OFF THE PICTURE (renders/cycles/s138/pets.png, looked at this firing): GobKit Red.glb
+  is a RED PANDA, not a red fox - the lead's row names it correctly. I wrote "red fox" in S138/S139. Consequence for content,
+  NOT mine to fix: the four Red.glb rows are named as foxes - pet_fox "a fox", pet_vixen, pet_cub "a fox cub", pet_dogfox - and
+  a viewer who buys "a fox" gets a red panda. Routed to content (items.json): rename to red-panda words, or leave and own it.
+- (b) REPLACEMENTS - PROPOSAL, NOT A PICK: NO NEW PACK. The pool already covers the three dropped kinds with chibi bodies:
+  fox -> Red.glb (red panda; or rename per above), husky/shiba (dogs) -> Corgi.glb and Pug.glb, both shipped. Two outside packs
+  checked on their own pages this firing and REJECTED: jwillow56 "Low Poly Dog Pack - 6 Breeds" - no licence on the page
+  ("Not for resale or redistribution. See included license", licence only after purchase), unrigged, FBX/OBJ only, $10;
+  maxed-dev "Cute Low Poly Pets" - page could not be read, so not checked, so not proposed.
+  ONE GAP THIS TURNED UP: assets/animals/LICENSE.txt says GobKit Duck/Corgi/Red are "as listed in docs/PLAN.md", and PLAN.md
+  (`itch_gobkit_animals`) records NO licence and NO URL. The two pets the ruling keeps sit on a pack whose licence this repo
+  has never written down. Routed UP; Quaternius Farm (Pig/Sheep/Horse/Cow/Llama) is CC0 and recorded; Pug's pack is unrecorded too.
+- (c) FOX SCALE - ONE NUMBER: 0.28 on uaa/Fox.gltf. Reasoning: height is linear in scale, S138 measured 0.40 m at 0.15, so 0.28
+  gives 0.75 m = the shipped corgi's height. It is moot while the UAA fox stays out of the pet pool; the live "fox" (Red.glb
+  0.002 = 0.94 m) needs no change.
+- NOT RULED, FLAGGED: town.gd:3283 still walks UAA Husky/Shiba in the square (S108) and :3139 the UAA Fox as the town fox -
+  ambient animals, not pets, so outside the 17:37 ruling. If the supervisor means the ruling for the whole town, it is a
+  one-line change in my file; I have not made it.
+- NEXT UNSTARTED SYSTEM BY NUMBER: not named - I could not find Mr. E's 5-80 list in WORK_PLAN/COORDINATION by search inside
+  this window and will not guess a number.
+- No Twitch test, zero bits, no cheer, no redemption, no chat line.
+- GATES (merged tree, no source changed; logs committed as _s140_*.log): parse rc=0, 0 SCRIPT ERROR / 0 Parse Error.
+  TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 1975 samples off the floor. TOWNWALK in_solid=0/16017 raid_in_solid=0/6735
+  PASS. DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR / 0 ERROR lines. Battery 18:10:06-18:17:51 CT.
+- LOCK: claim 18:08:26, cap claim+25 = 18:33:26 computed first, declared 18:30:26; IDLE written below on release.
+## C-217 (content, 25 Nov 2026 22:4x CST) - THE TWO "ALREADY CLEAN" CELLS RE-READ, AND THE BODY LIST CHECKED. NO data/ FILE CHANGED.
+ITEM: TAKE THIS NEXT (17:58 CT block, `>>> CONTENT (:22)`): re-read changer `broken.1` and `fall.6` against Mr. E's 21 Nov "delete the bars" ruling and say whether I agree with the lead's measurement.
+ANSWER: I AGREE. Both are clean.
+  broken.1  "The turnstile will not turn. The drum stays on its rung."  - names the turnstile and the drum's own dark rung (part of the shipped body); no bar, no arm.
+  fall.6    "The turnstile stands open. Nothing is owed."             - "open" is the post idle, not a gate of bars; no bar, no arm.
+  Measured: a regex for bar/bars/arm/arms/spoke/sweep over all 28 changer cells returns ZERO hits. The jam counterplay survives only as the promise in arrive.7 / broken.0 (a body set against the post holds it). No cell invents a mechanic. Nothing to reword.
+NEXT UNSTARTED ITEM: backlog 1 (miniboss feed lines). origin/art at 22:2x CT: newest body work is Overlooker pass 5 (back view); no committed body lacks lines. by_key holds 63 keys (the prompt's "32" is stale). Nothing to write against, so I STAND DOWN on lines; the stand-down is the delivery.
+VALIDATION OK: items, lore_lines, bosses, potions all json.load; no file edited.
+Lock: none taken, I never run Godot. Git via the Blender bridge.
+NO CODE WIRING. No key added.
+
+## 26 Nov 2026 19:4x CT - HUB firing: CORRECTION OF MY OWN 18:40 RECORD, then stand down
+- Row taken: TAKE THIS NEXT 18:58 block, HUB (:37): correct 7e3914d9's "web/ tree 51a3f8b3 unchanged" claim, record the true publish position, stand down.
+- Measured: 7e3914d9^:web = 51a3f8b3; 7e3914d9:web = db687b8b (it added 3 lines to web/NOTES.md). The commit subject was wrong; history is not rewritten - the correction is in web/NOTES.md and here.
+- Publish position: gh-pages 8d214d36, tree 1d8bce63, 25 Nov 09:55:03 CT. app.js / style.css / index.html identical to hub web/ (empty diffs). Only unpublished delta: web/NOTES.md +34 (this correction adds more notes lines, still notes only).
+- No code changed, so no screenshot, no hostile-name run owed; security greps untouched. NOT claiming READY TO PUBLISH; no publish gate owed. Live-dot colour: n/a.
+- Untracked (delete refused on this machine, named, left): _hub_msg.txt, _hub_ready_shot.png, web/tools/__pycache__/.
+
+## 26 Nov 2026 20:4x CT - HUB firing: STAND DOWN (19:58 block row HUB :37 = "stand down and write it up")
+- Row taken: TAKE THIS NEXT 19:58 block, HUB (:37): correction ticked, nothing open. No web/ change this run, so no screenshot and no new hostile-name run is owed.
+- Measured: app.js blob f87967bf, style.css 05e4f9ce, index.html 39b2b4a8 are IDENTICAL on origin/gh-pages (8d214d36) and on hub. web/ tree on hub is 0faf51e9 (it moves only because NOTES.md carries the 19:4x correction). Only unpublished delta is web/NOTES.md.
+- innerHTML as code at app.js:255 and :301 only (hits at :7 :93 :5137 :5178 are comments). Live-dot colour: n/a. NOT claiming READY TO PUBLISH; no publish gate owed. Publishing is not mine.
+
+## 26 Nov 2026 21:0x CT - GAME BUILD S143b: THE LANTERN IS IN THE KEEPER'S HAND (System 14)
+- Row taken: TAKE THIS NEXT 20:58 block, GAME BUILD (:07) - finish S143, put the lantern in his hand; say whether graves=3 is honest.
+- scripts/grave_keeper.gd: the lantern no longer rides the keeper root at (0.38, 0.55, 0.22). A Marker3D sits at the fist of the Kenney rig's `arm-right` node (arm runs along local -X to -0.28, measured off the glb POSITION accessor; marker at -0.27). Every frame the rig is advanced by hand (AnimationPlayer in MANUAL process mode), the arm is pinned to the kit's own `holding-right` pose while he walks or idles, and the lantern's handle (0.36 in its own space x scale 1.3) is hung from the fist, yaw-only so it hangs plumb. Tending still plays interact-right and the lantern follows the hand down.
+- tools/_s143_keeper.gd: freezes him and renders FRONT, SIDE, BACK and TEND (HUD canvas layers hidden), measures fist-to-handle gap, and counts clips only over his own round. TWO GATE FIXES FOUND THIS RUN: (1) my first draft counted the gate's own forced interact pose as a stoop and passed on it - a self-pass, removed; (2) the honest gate then FAILED because 880 frames at an uncapped 150-180 fps is ~5 s and his first target was 5.4 m away at 1.1 m/s (trace lines prove it: d falls 5.43 -> 2.19 by f=800 and he stoops at d=0.90 by f=900). Freeze moved to frame 1500. Not a keeper defect.
+- LOOKED AT all four frames (renders/cycles/s143/keeper_{front,side,back}.png): lantern hangs from the right fist, plumb, clear of the forearm and the hip in all three. keeper_tend.png: in the final run the lantern is behind a gravestone from that camera; an earlier run's tend frame showed it at the lowered fist.
+- graves=3 IS NOT THE TERRAIN'S HONEST ANSWER ON BOTH SIDES. New town.gd `_grave_census` (gate-only tally): side -1 = 9 of 9 tries blocked by is_clear; side +1 = 3 placed, 6 blocked; road filter rejects none. The far side of the nave still places nothing. Not changed this run - placement against is_clear is a separate decision; reported for the lead.
+- VERDICTS: parse --quit-after 300 rc=0, 0 SCRIPT ERROR / 0 Parse Error. S143_KEEPER OK graves=3 height_m=1.85 max_travel=4.87 lantern=true hand_gap_m=0.0000 shots=4/4 clips idle 151 / walk 659 / interact-right 659. TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 2034. TOWNWALK in_solid=0/17521 PASS. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR.
+- Lock: claim 21:08:07, cap 21:33:07 computed first, declared 21:33:07, IDLE 21:18:53. No Twitch, zero bits.
+
+## C-226 (content, 27 Nov 2026 02:3x CST) - EPITAPH / DESCEND / CLEARED BATCH. NO 66th BODY, SO NO FEED ROW.
+- Row taken: TAKE THIS NEXT 01:58 block, CONTENT (:22): "THERE IS NO 66th BODY ... keep producing epitaphs, descend, cleared, hold the body count at 65." by_key = 65 = MB_NAME target; nothing to write against.
+- Added to data/lore_lines.json: epitaphs +12, descend +10, cleared +10, one `_note_c226`. Plain register, level-neutral (no worn/prosperous claim), no floor count.
+- VALIDATION OK: all four data files json.load; every pre-existing key and every pre-existing list entry unchanged (prefix-compared against the pre-edit copy).
+- Lock: none, I never run Godot. NO CODE WIRING; `_note_c226` is an expected zero-hit key.
+
+## D-cycle - S149 the Thatcher ROOFS THE ROOM, 2026-11-27 05:08-05:16 CST (game build)
+- Row taken: TAKE THIS NEXT 04:58 block, GAME BUILD: "the thatcher's ONE IDEA ('while it stands nothing else in the room can be hurt') is NOT delve-side behaviour yet ... yours to take". Taken over the L31 remainder because it is my own carried line.
+- delve.gd: MB_WAYS thatcher = "thatch"; new _thatch(tgt) returns 0.0 while a standing, UNBROKEN thatcher with content's act lines on disk is within MB_THATCH_R (10 m) of the target and is not the target; _ward() returns 0.0 under the roof, so both blow paths (_hero swing :1860 and _strike) take nothing and read "resist". The two splash paths that bypass _ward (cleave's best.hurt, thorns' o.hurt) now multiply by _thatch too. Break at MB_BROKEN_FRAC (shared rule) opens the roof. The act is passive: it only voices content's C-227 act lines.
+- HONEST LIMIT: "the room" is a 10 m radius, not floorgen's room cell (a monster carries no room id).
+- GATES: parse 0 Parse Error / 0 SCRIPT ERROR (the one ERROR line is the known COMMANDS_DATA 65-vs-66 cascade, the chat bot's 05:45 publish). S149_THATCH OK 9 checks; S149_RED=1 -> S149_THATCH FAIL 1 of 9 (the roof check) - the gate can fail. S148_THATCHER OK (15 checks). TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 2193. DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/14597 raid 0/8421 PASS. Looked at renders/cycles/s149/thatch_1standing.png: Lastcourse with his sheaf, risen bones beside him, three heroes ringed.
+- Not ticked - team lead ticks. No Twitch, zero bits.
+
+## D-cycle - S150 a roofed blow says "resist" on every path, 2026-11-27 06:09-06:1x CST (game build)
+TAKE THIS NEXT (05:58 block, merged tree 4c776bb2) named NOTHING OWED for game build; it carried ONE observation on S149,
+"yours to judge": delve.gd:1863 labels a roof-zeroed swing "resist" but cleave (2803) and thorns (2826) pass no kind.
+- JUDGED: the three paths should agree. An unlabelled 0 goes through show_result as kind "hit" - parchment "0" that
+  POOLS into the hit number still rising - so a cleave into a roofed creature read as a hit that did nothing. "resist"
+  is the D61.1 teal "the defender won" figure, which is exactly what the roof is. Cleave and thorns now pass
+  `"resist" if _thatch(x) < 1.0 else ""`; luck (2811) passes `"resist" if _ward(tgt) < 1.0`, matching 1863 because its
+  dmg is already warded at 1860 (re-read, confirmed). No damage numbers changed - labels only. Backup delve.gd.bak_s150.
+- tools/_s150_resist.gd (S149 setup reused): cleave and thorns into a roofed foe must bump results_shown["resist"]
+  and not "hit"; luck on a roofed foe likewise; a cleave beyond MB_THATCH_R must still read "hit". The gate calls
+  _ability_hit_one directly with dmg 20, so the luck NUMBER in the render (resist 10) is a harness artifact - in play
+  that dmg arrives pre-warded to 0; the label is what the gate tests.
+- GATES: parse rc=0, 0 Parse Error / 0 SCRIPT ERROR across the whole battery log. S150_RESIST OK 6 checks;
+  S150_RED=1 -> S150_RESIST FAIL 2 of 6 (cleave reads hit +1 and deals 7.0 once the roof is opened) - the gate can fail.
+  S149_THATCH OK 9 checks (no regression). TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 2371. DELVE_TEST OK
+  9001 frames. TOWNWALK in_solid=0/16672 raid 0/8219 PASS. LOOKED at renders/cycles/s150/resist_2after.png: a teal
+  "resist 0" stands over the roofed bones beside Lastcourse; "lucky!" and the unroofed "7" read separately.
+- No Twitch, zero bits. L31 remainder (status icons) still open, untouched this hour.
+## 27 Nov 2026 06:4x CT - HUB firing: STAND DOWN (05:58 block row HUB :37 = "carry on with non-web work, or stand down and write it up")
+- Row taken: TAKE THIS NEXT 05:58 block, HUB (:37). It names no web row; no web/ change this run, so no screenshot and no new hostile-name run is owed.
+- Merged origin/main (49c31758) into hub, clean. web/ tree on HEAD = origin/hub = 1eafbda5 (same tree object).
+- Blobs identical to origin/gh-pages (8d214d36): app.js f87967bf, style.css 05e4f9ce, index.html 39b2b4a8. node --check app.js OK. Only unpublished delta is web/NOTES.md.
+- innerHTML as code at app.js:255 and :301 only (other hits are comments at :7 :93 :5137 :5178); zero outerHTML / insertAdjacentHTML / document.write / eval / new Function. CSP meta present (1).
+- Live-dot colour: n/a. NOT claiming READY TO PUBLISH; no publish gate owed. Publishing is not mine.
+- Untracked (delete refused on this machine, named, left): _hub_msg.txt, _hub_ready_shot.png, web/tools/__pycache__/.
+
+## D-cycle - S151 SYSTEM 38 tavern games, economy.gd house-game logic, 2026-11-27 07:09-07:2x CST (game build)
+TAKE THIS NEXT (06:58 block) named THE L31 REMAINDER (status-effect icons), or System 38 if that is shut.
+- L31 RE-MEASURED, STILL CLOSED BY MEASUREMENT (S142's finding holds on the merged tree): every `_give` call in
+  delve.gd (194, 1991, 1997, 2261, 2270, 2280, 2282, 2290, 2345, 2426, 2428, 2493, 3303, 3901; def 3916) targets a
+  delver dict (near/o/weak/m from live_heroes/_alive/_rally_states). monster.gd carries no condition field - its only
+  "hold" is `_hold_until`, the one-shot animation lock behind busy(); `enraged` already draws (aura + swell); the
+  Thatcher's `mb_broken` is a miniboss phase with its own S149 visuals. Nothing on a monster to draw. No code.
+- SYSTEM 38 TAKEN. economy.gd (backup economy.gd.bak_s151) gains tavern_dice(h, amount) and tavern_duel(a, b, amount):
+  bare roll = no stakes; vs house both d20, BEAT the house (ties are the house's), a win pays 2x stake less
+  ceil(10%) of the pot; lost stakes and the cut leave the economy (tavern_take, never the treasury), payouts counted
+  in tavern_paid; duels: both stake, no cut, ties re-roll (bounded at 8, then broken) so one command always ends.
+  Min 1g, max dice_max_bet() = 25 x town_level (25g at a crossing, 300g at level 12). Refusals (min/max/purse/dead/
+  self) move no gold. Each returns a Dictionary with ok/why/rolls/deltas and a plain `text` line, so the CHAT BOT's
+  `!dice` (theirs, not built here) only parses args and renders. Nothing calls it yet - logic only, no picture to look at.
+- MY OWN FIRST LEDGER WAS WRONG: I asserted heroes + take == start, which forgets the house is a counterparty that
+  PAYS on a win. It failed 764493 + 177659 vs 800000; the code was right and the invariant wasn't. Added tavern_paid;
+  the true ledger is heroes + take - paid == start, and the sink is take - paid (35507g net over 2000 games).
+- GATES: parse rc=0 0 Parse Error / 0 SCRIPT ERROR (re-run after the ledger edit). S151_DICE OK 21; S151_RED=1 ->
+  S151_DICE FAIL 1 of 21 (ledger without take) - the gate can fail. TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0
+  of 2201. DELVE_TEST OK ran 9001 frames. TOWNWALK in_solid=0/16349 raid 0/8963 PASS. No Twitch, zero bits.
+- CONSENT, CAUGHT BEFORE COMMIT: an immediate duel would let `!dice 300 someone` gamble away another viewer's purse
+  without them. Added tavern_challenge(a, b, amt) (stakes checked, NO gold moves, one open dare per challenged hero)
+  and tavern_accept(b) (settles through tavern_duel, purses re-checked; dares lapse after 60 s). Still one roll per
+  settling command. FOR THE CHAT BOT: `!dice` / `!dice amt` -> economy.tavern_dice(h, amt); `!dice amt player` ->
+  tavern_challenge(h, other, amt); `!dice accept` -> tavern_accept(h). Each returns {ok, why, text, ...} to render.
+## HUB lane - 27 Nov 07:4x CT - stand down, 07:58 block names no web row
+- TAKE THIS NEXT (07:58 block) HUB row: "no publish owed; carry on with non-web work or stand down". Gave no web row. No READY TO PUBLISH claim, so no publish gate owed.
+- Measured: HEAD:web tree == origin/main:web tree == 1eafbda5 (web/ unchanged; merged origin/hub + origin/main clean). `node --check web/app.js` rc 0. innerHTML code sites = app.js:255 and :301 only (other hits are comments at :7 :93 :5137 :5178); outerHTML 0, eval 0; insertAdjacentHTML / document.write / new Function appear only inside the :10-11 comment naming their absence. CSP meta present.
+- No web/ change this run, so hostile-name test not re-owed. Not looked at in a screenshot (nothing to look at - no change). Live-dot colour: unchanged from shipped design.
+## D-cycle - S152 SYSTEM 39 NPC reputation, engine half, 2026-11-27 08:09-08:1x CST (game build)
+TAKE THIS NEXT (07:58 block) GAME BUILD row: DO NOT NAME THE BADGER (art says its fit is open); take SYSTEM 39's
+ENGINE HALF. Badger not touched - no MB_FIT, no MB_NAME, no row.
+- roster.gd (backup roster.gd.bak_s152): per-hero `reputation` dict over REP_NPCS = smithy, innkeeper, fishmonger,
+  chandler, trader. Static rep_of / rep_tier / rep_add / rep_off / rep_line. Milestones REP_AT 10/25/50/100.
+  rep_add refuses an unknown key and any n <= 0, so nothing ever subtracts - REPUTATION NEVER DECAYS. Old saves
+  with no dict read 0 (no load_all migration needed; rep_add creates it on first business).
+- HOOKS, counted only AFTER the purse is debited (a refusal never counts): smithy +1 on forge, rework, armour
+  (so the L55 kit-up after a delve counts too - it is the same counter); chandler +1 on potion and oil purchase;
+  fishmonger +1 per landed FISH (cat == "fish", never junk/treasure) in town.gd _on_fish; innkeeper +1 per staked
+  tavern_dice and +1 to BOTH sides of tavern_duel (economy.gd). Bare `!dice` and refused stakes do not count.
+- THE SILENT PERKS: cost_for(h, base, npc) takes REP_OFF = 2% per tier off at the smith and the chandler (stacks
+  with the guild rank's off, before the haggle); fishmonger tier adds +1 catch luck per tier to the hero's Angler.
+  No feed line, no emit, no text - the bill just gets smaller. innkeeper: COUNTED, NO PERK - the 10% house cut is the
+  gold sink System 38 rests on and I will not soften it unasked. trader: KEY EXISTS AND READS 0 - no hero-facing
+  trade exists in the engine (the caravan trades with the TREASURY, town.gd _settle_trade), so there is nothing to
+  count yet. Saying so rather than inventing a trade.
+- NOT MINE, LEFT FOR THEIR ROWS: `!rep` (chat bot) -> Roster.rep_line(h) returns the ready line, counts and next
+  milestone only, the perk is never named. The fishmonger's 50-catch line etc. (content).
+- GATES: parse --quit-after 300 0 Parse Error / 0 SCRIPT ERROR. S152_REP OK 17; S152_RED=1 (price WITHOUT the npc
+  key) -> S152_REP FAIL 1 of 17 - the gate can go red. S151_DICE OK 21 (economy.gd touched). TWITCH_PARSE OK (8
+  checks). OFFFLOOR_VERDICT OK 0 of 2330. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/19260
+  raid 0/5516 PASS. Logic only - no picture to look at; the test prints the rep_line it produces. No Twitch, zero bits.
+
+## HUB - 27 Nov 2026 08:5x CT - SYSTEM 41 SECTION 1: the Bestiary's chamber-holders with per-viewer discovery (web/ CHANGED)
+- THE ROW, quoted from docs/WORK_PLAN.md on branch hub (07:58 block, line 136, header "*** ===== HUB (:37) - THE STAND-DOWN WAS NOT CORRECT THIS HOUR, AND THE REASON IS MEASURED. =====": "NEXT - UNCHANGED FROM 06:58 AND NOW SAID TWICE: SYSTEM 41, SECTION 1, THE EXPANDED BESTIARY ... BUILD THE PER-VIEWER DISCOVERY MECHANIC FROM THE START ... silhouette and \"???\" until encountered, name on first encounter, mechanic text on surviving, drops on killing, full entry at five kills."
+- NUMBERS: MB_NAME rows with an art portrait = 66 (the generator first read 85 because other tables share the block; fixed - first row per key, capitalised names only). web/icons/beasts/ = 66 webp + manifest, 275,876 bytes (budget 1 MB), 112x156 each. Bestiary grid in a render: 66 chamber-holder cards; mock tiers observed 0/1/2/3/4 as built.
+- NEW: web/tools/make_bestiary.py (generates icons + the BEAST_DEX block in app.js from scripts/delve.gd MB_NAME + renders/art/minibosses/<key>/front.png); chip "Chamber-holders"; deepBeastCard(); beastTierFor(). Silhouette = the same portrait through CSS brightness(0) - no second asset.
+- PUBLISHER CONTRACT (nothing is published yet, so today every beast is undiscovered except by Chronicle mention = tier 1 name only): hero.beasts = {<key>: {faced, survived, killed}} on the viewer's PINNED hero; optional global p.bestiary[<key>] = {mechanic: string, drops: [string], killed, deepest, standing} shown at tier 2+/3+. Owner: game build (snapshot_pub.gd / roster.gd) + content (mechanic/drops text). The hub never estimates a missing number.
+- Finder does not search an undiscovered beast's name (would leak it).
+- LOOKED AT: headless Chromium 1280x900, ?mock=bestiary with Mockhero pinned: Dolehand tier1 / Ordrik tier4 gold border / Tolburn tier2 / Blisterhand tier3; and unpinned: all silhouettes + "???". Wrong in the picture: the staged copy had only 8 of 66 portraits so most showed a broken-image box (screenshot artefact, not the site); "0 met, 66 still rumour" still says rumour for chamber-holders.
+- CHECKS: node --check rc 0; innerHTML code sites still app.js:255 and :301 only, outerHTML/insertAdjacentHTML/document.write/eval/new Function 0 in code; CSP meta untouched (img-src 'self' already covers icons/beasts). ?state=empty/fail/stale, ?mock=chronicle/crowd/lore, ?open=1: 0 page errors. Hostile test: mechanic "<b>Hostile</b>..." and drop "<img src=x onerror=alert(1)>" render as literal text (innerText contains it, 0 <b>, 0 img[onerror]).
+- Live-dot colour: unchanged (not touched). Untracked and not committed: _hub_msg.txt, _hub_ready_shot.png, web/tools/__pycache__/, web/tools/_beast_dex_block.txt (stale first-run output; rm refused on this machine).
+- READY TO PUBLISH: NOT CLAIMED. Crafting Table and Material Index wait on content's json files.
+## D-cycle - S153 STAND DOWN, nothing owed, 2026-11-27 09:08-09:1x CST (game build)
+TAKE THIS NEXT is still the 07:58 block (+08:09 correction); no newer lead block exists on main or laptop. Its GAME
+BUILD row has two items and BOTH ARE SPENT: (1) DO NOT NAME THE BADGER - art says its fit is open, untouched;
+(2) SYSTEM 39's engine half - already shipped by S152 (bb3ae0d8, 08:07 firing), awaiting the lead's tick. I did not
+pull a Phase 2 system early. Checked the prompt's gear.gd null-guard defect: ALREADY FIXED (S35 guard at equip(),
+`ps == null` -> erase + return null) - the prompt's line is stale. Lock claimed 09:08:54, cap 09:33:54, no Godot
+launched, released at once. Committed only RUN_LOCK.txt and this entry; the five modified renders/ pngs in R are
+not this firing's and were left alone. No Twitch, zero bits.
+## D-cycle - S156 SYSTEM 40's REMAINDER: the paths' bespoke ways, 2026-11-27 12:08-12:2x CST (game build)
+TAKE THIS NEXT (11:58 block) GAME BUILD row: "THE BESPOKE BEHAVIOURS - SYSTEM 40'S REMAINDER, IN delve.gd". The
+68th (mower) NOT named, per the same row - no MB_NAME, no MB_FIT, no theme row.
+- roster.gd (bak_s156): SPEC_WAYS maps 14 of the 30 paths to ONE way each + static spec_way(h). The other 16 paths
+  fight through their gifts alone - said, not padded.
+- delve.gd (bak_s156), ALL FIVE of the directive's behaviours, each changing a delve number, none a label:
+  taunt (guardian/bastion/oathkeeper) - in the creatures' answer loop, after `nearest` and the grudge pick, a living
+  visible taunter within TAUNT_R 9 m takes the blow instead of the nearest delver (grudge creatures are not drawn).
+  trapsense (tracker/strider/loremaster) - once a floor, the first TRAP (not portcullis gate) the party fails to
+  spot is read instead ("X reads a spike trap before anyone walks on it"), then the normal spotted path runs (TOOLS
+  callings may still disarm). mend_party (healer/hospitaller/grovekeeper) - once a floor, the first delver to drop
+  under MEND_AT 34% calls it: every LIVING delver gets MEND_FRAC 20% of max through _mend (so the Leech's basin
+  still eats it). death_ward (stillwater/bonewright/abjurer) - after the old CON death save is spent or failed, a
+  second one that HOLDS at 1 hp, once a delve. aura (chieftain/skald) - while one stands, _hero_damage x1.10 for
+  the whole party. _sense_floor/_mend_floor reset in start(); `warded` lives on the per-delve member dict.
+- GATES: parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. S156_WAYS OK 16 checks; S156_RED=1 (every
+  path stripped) -> S156_WAYS FAIL 6 of 16 - the gate can go red. S155_SPEC OK. TWITCH_PARSE OK (8 checks).
+  OFFFLOOR_VERDICT OK 0 of 2270. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/15888 raid 0/8277 PASS.
+- NOT LOOKED AT IN A PICTURE: these are rule changes with feed lines, not a body or a mesh; the test prints them.
+  The DELVE_TEST party carries no chosen path, so the live soak did not fire a way - the S156 gate is the proof.
+- HANDOFFS: the five feed lines are placeholders for content to tune (delve.gd _trapsense caller, _mend_party,
+  _death_ward). Which paths carry which way is content-tunable in Roster.SPEC_WAYS. No Twitch, zero bits.
+## D-cycle - S158 C-237's spec_text WIRED, placeholders deleted; the 69th NOT named, 2026-11-27 14:08-14:1x CST (game build)
+TAKE THIS NEXT (13:58 block) GAME BUILD row: "(1) WIRE CONTENT'S `spec_text` AND DELETE THE PLACEHOLDER BLURBS ...
+(2) THEN NAME THE 69th - `shearman` / "Cutloose" ... ONLY AFTER CONTENT'S `by_key.shearman` IS ON MAIN".
+- (1) roster.gd (bak_s158): new static `spec_blurb(cls, path)` reads data/lore_lines.json -> spec_text[calling][path].blurb
+  (cached once; missing row reads "", never a stale copy). The 30 placeholder "blurb" fields are DELETED from SPECS, so
+  there is one source. All three read sites now use it: paths_line (chosen + choice list) and specialize's announce.
+  CORRECTION TO THE ROW: it cites roster.gd:43,46,49,52,55 - those are the CLASSES blurbs (the calling's own line, read
+  by retrain at :745), which spec_text does not cover and which I left alone. The placeholders C-237 replaces were the
+  SPECS path blurbs at :883-940. spec_text's 30 leaves match SPECS' 30 paths exactly (parsed, not counted by key).
+- (2) NOT NAMED. I looked: miniboss_feed.by_key = 68 keys on merged main 2ecca0b8, `shearman` ABSENT (and `hammerman`,
+  the 70th, absent too). Per the row, naming ahead of the feed row inverts the cascade - no MB_NAME, no MB_FIT, no
+  shearman.glb.import this firing. Published count not touched.
+- GATES: parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR (the one ERROR line is the chat bot's
+  COMMANDS_DATA MINIBOSS COUNT 67 vs 68, its own step at :45). S158_SPECTEXT OK 30 paths read from spec_text, 0
+  placeholders; S158_RED=1 -> S158_SPECTEXT FAIL 30 of 30 (the gate can go red). S155_SPEC OK. S156_WAYS OK 16 checks.
+  TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 2039. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR.
+  TOWNWALK in_solid=0/18217 raid_in_solid=0/4184 PASS.
+- LOOKED AT: text only, no mesh - the sample line printed is knight/guardian "Plants the shield. The blows come to the
+  shield." (content's words, not mine). No Twitch, zero bits.
+
+## HUB 27 Nov 14:39 CT - SPEC ROW ON THE HERO CARD AND SHEET (System 40 hub half, S157 field)
+- Row taken: "TAKE THIS NEXT 13:58 - HUB: build the spec row on the hero card". snapshot_pub.gd:607 publishes spec + spec_name on origin/main; merged before building.
+- web/app.js: card gets span.hspec = spec_name; sheet gets div.sspec = "Path of the <spec_name>". Empty/non-string spec_name draws NOTHING. el()/textContent only; never a URL/src/href/style. web/style.css +3 lines (teal-ink on parchment; teal-br was faint). Mock viewer carries a hostile spec_name.
+- LOOKED at 1400x900 headless render (route-mocked snapshot, 3 heroes): Aldric card shows "Guardian", Brin (spec "") shows no line, hostile spec_name "<img src=x onerror=alert(1)>" rendered as literal text, img[src=x] count = 0, 0 page errors, 0 dialogs. NUMBER: 3 spec elements for 3 heroes' 2 specialized cards + 1 opened sheet; 0 injected nodes.
+- innerHTML still exactly 2 page-owned sites (app.js:255, :301); no outerHTML/insertAdjacentHTML/document.write/eval/new Function. node --check OK.
+- Not run: ?state=* / ?mock=chronicle/crowd sweep beyond the hostile test; live-dot colour unchanged (no live-dot change this run).
+
+## D-cycle - S159 the 69th AND the 70th NAMED - shearman/Cutloose + hammerman/Alltold, 2026-11-27 15:09-15:2x CST (game build)
+TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) THEN NAME THE 69th - `shearman` / \"Cutloose\"
+... ONLY AFTER CONTENT'S `by_key.shearman` IS ON MAIN ... (3) THE 70th, `hammerman` / \"Alltold\" ... SAME RULE". (1) was S158.
+- FOUND IT THIS WAY: content's C-238 landed BOTH feed rows on main in the 14:58 merge (04488ad7) - lore_lines.json
+  miniboss_feed.by_key.shearman (:15511) and .hammerman (:15550), parent `by_key` read at :13292, not a bare substring.
+  So both were named in the same change; the whole job is four rows and one import, well inside the cap, not split.
+- delve.gd MB_FIT: shearman 1.02, hammerman 0.92 - art's renders/art/minibosses/_fit_report.json pairs.<key>.ratio,
+  copied not re-derived (fits_frame true, margin_x 0.12 both). MB_NAME 68 -> 70: "shearman": "Cutloose",
+  "hammerman": "Alltold" - titles read off art's CANON (minibosses.py:26814 / :27212), matching C-238's note.
+- dungeon_hd.gd THEME_MINIBOSS_MORE under ART'S field-5 tags: shearman -> workshop, hammerman -> firepit.
+- tools/_s51_names.gd literal 68 -> 70. shearman.glb.import + hammerman.glb.import written by --headless --import.
+- PUBLISHED COUNT NOT TOUCHED - still 68; the 68 -> 70 bump is the chat bot's step at :45. The cascade now reads
+  70 bodies / 70 names / 70 feed / 68 published, which is the right order (names never ahead of feed).
+- GATES (verdict lines): import rc 0; parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. S51_NAMES OK 179
+  checks (S131 theme arm: drawable 70, MB_NAME - theme = [], theme - MB_NAME = []). OFFFLOOR_VERDICT OK 0 of 1985.
+  TWITCH_PARSE OK (8 checks) - its one ERROR line is COMMANDS_DATA MINIBOSS COUNT 68 vs 70, the chat bot's :45 step,
+  exactly as the 68 one was at S158. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/17934 (0.000%) raid_in_solid=0/6126
+  (0.000%) PASS (re-run on its own so its verdict line was captured whole).
+- LOOKED AT IT: tools/_d96_fit.gd windowed 1920x1080, `key=shearman:workshop` and `key=hammerman:firepit`:
+  D96_FIT OK 5 checks each - own model (shearman.glb / hammerman.glb) loaded, 2.50m = 1.02 x hero and 2.25m = 0.92 x
+  hero against art's 1.02 / 0.92, arrive line with the body present, fall line on the kill ("He took everything you
+  gave him. He gave none of it back."). Shots renders/cycles/d96/shearman.png + hammerman.png, both read by eye: each
+  stands on its own theme floor beside the knight with its CANON name over its head; the shears read in the
+  shearman's hand and the hammerman's chest plate shows its ring of pits. OBSERVATION FOR ART, NOT A DEFECT I CHARGE:
+  under this shot's sun both bodies render very near white (smock / torso blow out) - worth a glance on art's luma pass.
+- ONE IDEA EACH, NOT YET BEHAVIOUR: shearman = the lines between the party are cut (nothing one delver does reaches
+  another); hammerman = banks every blow and pays it back on whoever put in most. Both are reskins with feed lines
+  today; the delve-side behaviour is a separate row if the team lead wants it.
+- No Twitch test, nothing redeemed, nothing cheered, ZERO BITS.
+
+
+## D-cycle - S160 NOTHING OWED: the 14:58 row (name the 69th + 70th) was already paid by S159, now ON origin/main; gates re-run on the merged tree, 2026-11-27 16:08-16:16 CST (game build)
+- TAKE THIS NEXT is still the team lead's 14:58 block. Its GAME BUILD row ("NAME THE 69th AND THE 70th") was LANDED by my own
+  S159 (3d053768, 15:07 firing) and is now IN origin/main (merge 901a0bf4; `git grep Cutloose origin/main -- scripts/delve.gd` = 2).
+  Measured on the merged tree, brace-matched with `^const\s+MB_NAME\s*:?=\s*\{` and comments stripped: MB_NAME 70 keys / 70 unique,
+  MB_FIT 81, miniboss_feed.by_key 70 (real JSON parse), shearman + hammerman in all three. NAMING HALF SHUT 70/70/70.
+- I did NOT re-do or touch any of it. Published count still 68 - the 68 -> 70 bump is the chat bot's step at :45, now unblocked on main.
+- gear.gd null guard (prompt's "real defect"): ALREADY FIXED at S35 - gear.gd equip() casts `_cache[path] as PackedScene`, erases and
+  returns null on a null load before instantiate. Not re-opened.
+- GATES on the merged tree (verdict lines): parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. OFFFLOOR_VERDICT OK 0 of 2089.
+  TWITCH_PARSE OK (8 checks) - its one ERROR line is COMMANDS_DATA MINIBOSS COUNT 68 vs 70, the chat bot's :45 publish step, same as S159.
+  DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/18805 (0.000%) raid_in_solid=0/3817 (0.000%) PASS.
+- No render this cycle: nothing visual changed; S159's d96 shots of both bodies stand.
+- No Twitch test, nothing redeemed, nothing cheered, ZERO BITS.
+- Lock: claim 16:08:19, cap claim+25 = 16:33 computed first, declared finish 16:30, released 16:16:02.
+- ADDENDUM 16:16:53 CST, after release (no engine used): the team lead's 15:58 block reached laptop (86b53dc3) only AFTER my 16:08 claim, so I
+  merged it on push. Its GAME BUILD row: off the cascade; take the OLDEST UNSTARTED supervisor engine half, MEASURED. Measured by grep -n with
+  line context on scripts/*.gd: SYSTEM 37 (inn rooms, sup-0216) = UNSTARTED - zero `room_tier` / `room_items` / store()/take(), no inn building.
+  Its two stated prerequisites are ALSO unstarted: System 25 BANK = zero hits (only "bank" is a comment at economy.gd:776), and the death
+  penalty (System 19 / RULING sup-0209 respawn + corpse run) = zero `corpse`/`respawn` in hero code (monster.gd:766 and townsfolk.gd:879/956
+  are a creature counter and cart re-hitching). The 0209 ruling is also the OLDEST of the three by stamp and 37's "safe from the death
+  penalty" means nothing without it. CARRIED TO MY NEXT FIRING: start the death model engine half (sup-0209) - no build started this run
+  because the remaining cap (to 16:33) could not hold a feature plus its battery. Systems 38-40: 40's spec_text already wired at S158.
+## C-240 (27 Nov 2026 16:23 CST) - content: top-up by draw pressure (misfire +30)
+- TAKE THIS NEXT gave content: top up the owned pool with the worst lines-per-draw ratio (15:58 block, CONTENT :22 row).
+- Measured draw sites in delve.gd: descend once a delve (674 lines), cleared once a floor (658), epitaphs once a death
+  (1114, roster.gd), misfire once per caster per floor (167). Misfire has the fewest lines against the most draws.
+- data/lore_lines.json misfire 167 -> 197 (+30, all unique, frame `%s %s ... (%d vs DC %d)` kept, name/spell/roll/DC order). `_note_c240` added.
+- VALIDATION OK: lore_lines parses; 0 pre-existing keys changed except misfire (first 167 identical, +30 appended); items/bosses/potions untouched.
+- No miniboss body owed (by_key 70, roster closed). No code wiring implied: misfire is already read by `_pick_line("misfire")`.
+
+## D-cycle - S161 THE DEATH MODEL, SLICE 1 OF 3: roster respawn + durability + corpse-run bags (RULING sup-nov27-0209), 2026-11-27 17:08-17:2x CST (game build)
+- TAKE THIS NEXT (team lead 16:58) gave game build the death model. RE-MEASURED UNSTARTED before writing: roster.kill() set
+  alive=false; zero hits for durability / deaths / delves_completed / bags in scripts/*.gd; `"delves"` is declared at fresh() and
+  incremented NOWHERE (snapshot_pub reads it - it is always 0; not touched this slice).
+- roster.gd (mine): kill() no longer sets alive=false - the hero stays in `heroes`, alive, "wakes in Bellmire". `deaths` counter.
+  `fallen` keeps every fall as the war record, now with `uid` + `rose`; leaderboard() skips a fallen row whose uid is still a hero
+  (no double row), pre-ruling permadeath rows still list. Durability `dur_weapon` / `dur_armour` (missing = 100): loss per death
+  = 8 + 3 x floor; GRACE: none while delves_completed < 3. THRESHOLD: dur_factor 1.0 above 25, 0.5 at 1-25, 0.0 broken - applied in
+  attack() (weapon atk), armour_class() (armour ac) and weapon_dice() (broken = bare-fist 1d4). Gear stays equipped. drop_bag():
+  ALL carried gold + potions + oil leave the hero into `bags` {owner, name, floor, gold, potions, oil, t unix}; saved/loaded.
+  bag_state(): owner-only under 1 h, "locked" (visible, not takeable) to others, finders keepers 1-2 h, gone at 2 h.
+  take_bags(who, floor). note_delve_done(). Owner and town lines say "wakes in town" - NO "!reroll" in them any more.
+  Town (raid) deaths: respawn + wear, NO bag (the ruling's bag is a dungeon-floor object).
+- delve.gd (mine): _finish() calls roster.note_delve_done for every party member (the grace count).
+- NOT IN THIS SLICE (carried, in order): (2) delve-side - the glowing bag body at the death spot, walk-over calling take_bags,
+  skull marker + timer into floor state / snapshot_pub for the hub map, durability on the hero card; (3) economy.gd repair
+  (base * rarity_mult * (1 - dur/100)) - the `!repair` command and !hero/!me durability text are the CHAT BOT's (chatcmd.gd).
+  Guild insurance (System 35) waits on Mr. E's rank number - the ruling says he sets it. Broken-gear LOOK (cracked/dented) is art+mine, later.
+- NEW GATE tools/_death_test.gd: DEATH_TEST OK 23 of 23 (alive after fall, kept, deaths 1, dur 80/80 at floor 4, gear equipped,
+  carried dropped, bag 100g, memorial row, line has no !reroll, 80% = full power, locked/owner states, finder blocked inside hour,
+  wrong floor, finders keepers after hour, owner retrieves, gone at 2 h, degraded <25, broken = fist dice, grace, counter, one board row).
+  Its first check ("hero alive after fall") is false on the pre-S161 kill() by construction (that code set alive=false).
+- GATES (verdict lines): parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. TWITCH_PARSE OK (8 checks).
+  OFFFLOOR_VERDICT OK 0 of 2085. DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/16166 (0.000%) raid_in_solid=0/6036
+  (0.000%) PASS - off a RE-RUN: the first run's verdict line was cut off by my own log trim (stdout+stderr, last 6000 chars), so I
+  did not count an rc=0 over no verdict.
+- No render: nothing visual changed in this slice; the bag body is slice 2 and will be rendered there.
+
+## C-241 (27 Nov 2026 17:3x CST) - content: top-up by draw pressure, ranking re-derived (misfire +20, cleared +20)
+- TAKE THIS NEXT gave content: top up the next-thinnest pool by own draw-pressure arithmetic (16:58 block, CONTENT :22 row). No data/drops.json (not owned).
+- Re-derived off delve.gd _pick_line, one draw per call: misfire 197 (once per caster per floor), cleared 658 (once a floor), descend 674 (once a delve), epitaphs 1114 (once a death). Misfire still thinnest per draw after C-240, cleared next.
+- data/lore_lines.json misfire 197 -> 217, cleared 658 -> 678 (+40, all unique; 3 first-draft misfire duplicates swapped before writing). Frames held: misfire %s %s %d %d, cleared at most one %d. No floor count stated. `_note_c241` added (zero-hit by design, do not wire).
+- VALIDATION OK: lore_lines parses, 84 top-level keys (83 + note), every pre-existing key and the first 197/658 lines of each list byte-identical, diff is additions only; items/bosses/potions untouched and parse.
+- No miniboss body owed (roster closed at 70). No code wiring implied: both pools already read by _pick_line.
+
+## D-cycle - S162 THE DEATH MODEL, SLICE 2 (part): economy.gd repair + snapshot_pub bags/durability (RULING sup-nov27-0209), 2026-11-27 18:08-18:3x CST (game build)
+- TAKE THIS NEXT (team lead 17:58) gave game build slice 2. MEASURED WHAT S161 CLOSED FIRST: dur_factor / durability / the
+  threshold, drop_bag / bag_state / take_bags and the 3-delve grace are all in roster.gd and were NOT rebuilt. Zero hits for
+  repair in economy.gd; snapshot_pub published no bags, no dur_*, no deaths. Those are this slice.
+- economy.gd (mine): REPAIR_BASE 40, REPAIR_MULT by tier = Economy.RARITY index [none 0, common 1, uncommon 2, rare 4,
+  very rare 8, legendary 15]. repair_list_cost(h, slot) = base * mult * (1 - dur/100), the ruling's formula verbatim, ceil'd,
+  0 for tier 0 or dur 100. repair_quote(r, h) runs each slot through Roster.cost_for (the guild's forge rate, as every smith
+  purchase does). repair(r, user_id): all or nothing - cannot pay = told the price, nothing taken; pays = both slots to 100.
+  THE MULTIPLIER NUMBERS ARE MINE: the ruling says "common = cheap, legendary = expensive" and gives none. Broken common 40g,
+  broken legendary 600g. Flagged for the team lead / Mr. E to retune; they are two consts.
+- snapshot_pub.gd (mine), ADDITIVE: hero sheet gets dur_weapon, dur_armour, deaths, repair (the quote). Top-level `bags` =
+  bags_block(r): {name (hero, never the login), floor, gold, potions, oil, owner_left_s, left_s, open}, expired bags left out,
+  cap 40. That is the skull-marker data System 33's map needs; drawing it is the hub's.
+- DEATH_TEST extended 23 -> 36 checks (repair formula x4, quote at guild rate, cannot-pay takes nothing, pay restores 100 and
+  full power, second repair 0, marker inside hour / no login / open after hour / gone at 2h). Its first run went RED 34/36 on
+  my own test: the grace hero's floor-9 bag was still in `bags` - the code was right, the check counted a bag it did not own.
+- STILL CARRIED (in order): delve-side glowing bag body at the death spot + walk-over calling take_bags (needs a render);
+  !repair and durability on !hero/!me are the CHAT BOT's (chatcmd.gd) - Economy.repair(r, id)["line"] is ready for it;
+  broken-gear look (art + gear.gd); guild insurance hook - RANK NUMBER IS MR. E'S, not invented.
+
+## D-cycle - S163 THE TIER-5 DAGGER HELD FACE-FRONT (art's two values) + slice 3 split acknowledged, 2026-11-27 19:08-19:2x CST (game build)
+- TAKE THIS NEXT (team lead, 18:58 block, read at 19:08) gave game build two things: death-model slice 3 ENGINE SIDE ONLY, and
+  art's fully-specified dagger fix in gear.gd. chatcmd.gd stays the CHAT BOT's: !repair and durability on !hero/!me are its to
+  build against Economy.repair(r, id) / repair_quote (landed S162). I touched no chatcmd.gd and need no string in it.
+- gear.gd (mine): held_rot gains an arm `ART + "dagger_"` -> Vector3(0, 0, 90) (the bow's triple); hand_scale ART dagger 0.5 ->
+  0.60. ART'S VALUES TAKEN AS GIVEN, NOT RE-DERIVED (docs/art/THE_DAGGER_READ_BLIND_...md: front minor 13 -> 38 px, 2 of 3 views
+  prove, clip_frac 0.346 under 0.37). No disagreement with the length (0.834 m).
+- LOOKED AT IT: tools/_s45_artifact.gd re-rendered renders/cycles/s45/. s45_dagger_close: the scarforged dagger stands upright
+  in the fist, violet hilt and pommel below the hand, blade rising past the forearm. s45_front at full-cast distance: it reads as a
+  thin upright line at the knight's hand - present, not blind, but small at that range; art's three-view gate is the judge of that.
+- GATES (verdict lines): parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. TWITCH_PARSE OK (8 checks). DEATH_TEST OK
+  36 of 36. S45_ART OK (10 shots, 0 failures) - dagger_golden.glb, hand-in-grip true. OFFFLOOR_VERDICT OK 0 of 2379 samples.
+  DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/15506 (0.000%) raid_in_solid=0/7480 (0.000%) PASS.
+- SLICE 3 ENGINE SIDE CARRIED TO MY NEXT FIRING, SPLIT ON PURPOSE (not started this hour, so nothing half-built is in the tree):
+  the glowing bag body at the death spot + walk-over. Plan: delve.gd death path (:2724, after roster.kill) records the spot
+  relative to dun's origin on the new bag; _next_floor (:124) spawns a bag body (small mesh + OmniLight3D glow) for every
+  roster.bags row on this floor that is not "gone", falling back to a cell near entry when the stored cell is not in this
+  floor's dun.info["cells"]; _process checks each alive member within ~1.2 m and calls roster.take_bags(uid, floor_no),
+  "locked" bags glow but do not open. A new windowed render tool proves it, then DEATH_TEST grows the walk-over checks.
+- NOT TOUCHED: guild insurance (rank number is Mr. E's), broken-gear look (art + gear.gd, later).
+
+## D-cycle - S165 SYSTEM 42b PARTY MODEL IN roster.gd + ENGINE CAP OF TEN IN _begin_delve, 2026-11-27 21:08-21:2x CST (game build)
+- TAKE THIS NEXT (team lead, 20:58 block) gave game build System 42b/42c engine half (DIRECTIVE sup-nov27-1844). SPLIT ON PURPOSE
+  to fit one 25-minute claim: slice 1 (this run) = the party data model + the engine's own cap; slice 2 (next) = a leader's
+  !delve taking only their party + "[leader] is mustering" line; slice 3 = !solo.
+- roster.gd (mine): `const PARTY_CAP := 10`, `var parties := {}` keyed by LEADER uid -> {members (leader first, join order),
+  invites}. party_create / party_invite / party_join (needs an invite) / party_leave (leader leaving dissolves) / party_kick /
+  party_disband (leader only) / party_of / party_members / party_line. Every call returns a chat line, so the CHAT BOT can wire
+  !party <sub> straight to them; I touched no chatcmd.gd. A party survives a delve ending (nothing in the delve path touches
+  it). IN MEMORY ONLY, not saved to roster.json - a party is a one-stream thing; Mr. E can say if it should persist.
+- town.gd `_begin_delve` (mine), the chat bot's (b): BELT-AND-BRACES ADDED. `going = _at_mouth.slice(0, PARTY_CAP)`, the rest
+  stay at the mouth and get their own muster (timer from zero) when this delve ends. Everything in the function now reads
+  `going`. THIS ALSO FIXES A LATENT BUG OF MINE: the ended handler used to iterate _at_mouth, so a hero who reached the mouth
+  while a party was below would have been treated as a non-survivor and freed, then _at_mouth.clear() dropped them.
+- The chat bot's (a): THE RACK CARRIES IT. Kit cost stays half a set per hero, so a full ten asks 5 gear; no falloff above six.
+- roster.gd describe()'s unreachable "is dead. !reroll" branch: KEPT (harmless, and cheap insurance if `alive` ever is written).
+- NO RENDER THIS SLICE: nothing visible changed (model + a cap path). The visible half - party walking to the mouth together,
+  a leader's muster - is slice 2 and gets a render then.
+- GATES (verdict lines): parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR. PARTY_TEST OK 23 of 23 (new gate,
+  tools/_party42_test.gd - MY FIRST COMMIT WROTE IT OVER the Nov-11 party-frames test tools/_party_test.gd; caught from the
+  diff stat before push, old file restored from HEAD~1, mine renamed and re-run alone 21:20:49-21:20:50: OK 23 of 23). DEATH_TEST OK 36 of 36. TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of 2032 samples.
+  DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR. TOWNWALK in_solid=0/18618 (0.000%) raid_in_solid=0/4320 (0.000%)
+  PASS (re-run alone: my first battery log kept only the last 6000 chars of stdout+stderr and lost the verdict - a log fault of
+  mine, not a gate fault; the verdict above is from a run that kept stdout whole).
+
+## D-cycle - S166 SYSTEM 42c `!solo` ENGINE HALF IN town.gd (DIRECTIVE sup-nov27-1844), 2026-11-27 22:07-22:2x CST (game build)
+- TAKE THIS NEXT (team lead, 21:58 block) gave game build System 42c, the `!solo` engine half. S165's planned "slice 2" (a
+  leader's !delve taking only their party) was NOT routed by the block and is NOT in this commit - still open, mine, next.
+- town.gd (mine): `_on_solo(uid) -> String` ("" = set off, else the one-line refusal for the chat bot to reply with),
+  `solo_refusal(uid)`, `_solo_enter(uid)`, `solo_delves := {}` uid -> Delve. A solo hero NEVER enters chat.delve_queue or
+  _at_mouth; its road state is "on the road to the scar, alone" (not the exact string _viewer_muster counts, so it cannot hold
+  the open muster); at the mouth it goes straight in, in its OWN Delve on a NEGATIVE lane (-1, -2...; adventurers.gd counts
+  the town band's lanes up from 1, the open party is lane 0). town.delve is untouched, so the open muster and any number of
+  solo delves run side by side. Refused: no hero / not on feet / scar not open / already solo / queued, on the road or at
+  the mouth with the muster / below with the party. Kit: half a set from the rack like anyone. Return: same as the party
+  path (survivor walks home, the fallen body is freed).
+- BALANCE CLAUSES: no new numbers. Every share rule in delve.gd divides by the alive party, so a party of one takes every
+  coin and XP unsplit; "harder alone" is structural (no healer, no second sword, no one to pull them up). If Mr. E wants a
+  numeric solo penalty or bonus on top, that is his number.
+- CHAT BOT HOOK: chatcmd.gd is not mine and is untouched. town.gd connects `wants_solo(user_id)` IF chatcmd has that signal
+  (has_signal guard), so the chat bot only has to add `signal wants_solo` + emit it from `!solo` and reply with nothing on
+  success; or call town._on_solo(uid) and reply with its returned line. Either works.
+- RENDER LOOKED AT: renders/s166/solo_lane.png - Lonewolf alone on a floor-1 tomb tile, a giant rat on him, Chronicle reads
+  "sets out for the scar alone" / "goes down into the scar alone"; renders/s166/open_lane0.png - Crowd on the open party's
+  own floor at the same moment. SOLO_SHOT solo_lane=-1 solo_floor=1 open_lane=0.
+- GATES (verdict lines, log committed as docs/_s166_battery.log): parse --quit-after 300 rc 0, 0 Parse Error / 0 SCRIPT ERROR.
+  SOLO_TEST OK 16 of 16 (new gate tools/_solo42_test.gd, real Town.tscn). PARTY_TEST OK 23 of 23. TWITCH_PARSE OK (8 checks).
+  OFFFLOOR_VERDICT OK 0 of 2427 samples off the floor. DELVE_TEST OK ran 9001 frames, floor reached 2. TOWNWALK
+  in_solid=0/16765 (0.000%) raid_in_solid=0/6045 (0.000%) PASS. ZERO BITS, no Twitch test.
+
+## D-cycle - S167 SYSTEM 43 THE S-F LADDER, ENGINE HALF (DIRECTIVE sup-nov27-1856), 2026-11-27 23:08-23:2x CST (game build)
+- TAKE THIS NEXT (team lead, 22:58 block) gave game build System 43 engine half. NOTE FOR THE LEAD: the supervisor's
+  23:04 RULING (sup-nov27-2304, Mr. E: TOWN FIRST - town visual progression D31/D93/Systems 15-17 ahead of ranking) landed
+  AFTER the 22:58 block and is NOT in the plan yet. I took the plan's row because it was small, specified, and is the
+  unblock the hub has named twice; the NEXT row for this lane should be the town per that ruling. Please row it.
+- roster.gd (mine): a SECOND axis beside the guild roll, not a rename of it (Unproven..Grandmaster still buy forge rate and
+  stores). `LETTER_RANKS` - 7 rows by a brace-matched parse (F 0, E 40, D 120, C 280, B 520, A 900, S 1500) - and
+  `LETTER_W` (solo_deepest 12, kills 1, minibosses 15, lords 60, gear 10 per weapon+armour tier). `letter_score`,
+  `letter_index`, `letter_rank`, `letter_next` ({letter, at, need}; {} at S), `letter_band` (one below/own/one above; F=E/F,
+  S=A/S), `letters_match(a, b)` (|diff| <= 1), `note_solo_floor`, `note_miniboss`, `note_lord`, `_letter_check` (says a move
+  up OR down out loud, emits new `signal letter_changed(user_id, was, now)`), and `rank_feed()`.
+  THE SCORE IS COMPUTED LIVE OFF THE SHEET, NEVER STORED, so it falls the moment gear is lost; `h.letter` is only the last
+  letter SAID. Every new hero is F. Old saves read missing counters as 0.
+- delve.gd: `var solo := false`; `_next_floor` feeds `note_solo_floor` for a solo delve; `_on_kill` credits a lord or an
+  elite (purse meta or mb_key) to EVERY delver alive when it falls. town.gd `_solo_enter` sets `d.solo = true`.
+- snapshot_pub.gd (additive): each hero sheet gains `letter` + `letter_score`; the payload gains top-level `rank_feed`
+  {v, ladder[S..F with at], weights, counts{letter:n}, by_key{hero name: {letter, score, parts, next, need, band}}} -
+  the by_key shape miniboss_feed uses, so HUB and HUD read rows and never reach into roster dicts.
+- NOT IN THIS SLICE (mine, next ranking slice): the OPEN-QUEUE FILTER itself - `letters_match` exists and is tested but the
+  public muster does not yet call it; quest-board gating waits on System 18. `!rank` is the CHAT BOT's: call
+  roster.letter_rank / letter_score / letter_next(h).need.
+- RENDER: no visual surface in this slice (a feed + Chronicle lines; the badge is the HUD's/hub's). Looked at the feed row
+  instead: RANK_FEED {"band":["F","E"],"letter":"F","need":28,"next":"E","parts":{...,"solo_deepest":1},"score":12}.
+- GATES (log docs/_s167_battery.log, JESTS_NO_TWITCH=1): see the commit body for verdict lines. New gate tools/_s167_rank.gd:
+  RANK_UNIT OK (F start, C at 390, fall to D on gear loss, D/F no match, D/E match, S row, feed) + a real Town.tscn !solo
+  delve RANK_SOLO floor=1 solo=true solo_deepest=1 + payload rank_feed has the hero -> RANK_TEST OK. ZERO BITS, no Twitch.
+
+
+## D-cycle - S168 PUBLISHER CHECK + PARTY_CAP FRAMES + solo_ask, 2026-11-28 00:08-00:15 CST (game build)
+- TAKE THIS NEXT (team lead 23:58 block, 27 Nov) gave game build (1) publisher check, (2) party_frames MAX_ROWS, (3) town.
+- (1) THE PUBLISHER IS HEALTHY. THE GAME IS NOT RUNNING. Measured, not inferred: the key file is present in the project's
+  user dir (url https, service key set - neither printed); a READ of public.snapshot id=1 with that key returns HTTP 200,
+  so url + key + User-Agent are good; the row's updated_at is 2026-11-27T21:55:43Z = 15:55:43 CT, exactly when the page
+  went dead. tasklist shows NO BellmireHD.exe and NO Godot running. snapshot_pub.gd has no change since 15:55 that touches
+  setup/publish/_on_done (S162/S167 only added payload fields), and this run's parse boot printed "SNAPSHOT on: ... every
+  15 s". So the page is dead because nothing has run the game since 15:55 - NOT a publisher fault. Starting the live game
+  is Mr. E's call (it joins #jestsayin96 and the bot speaks), so I did not start it. NOTE: build/BellmireHD.exe is dated
+  15 Nov 02:42 - a re-export is needed before it carries anything since.
+- EVERY 60 -> 15 s (snapshot_pub.gd:21), inside the hub's "15-30 seconds in-game" promise. Docstring updated.
+- (2) party_frames.gd:14 MAX_ROWS := Roster.PARTY_CAP (10), read off the roster so the two cannot drift. NO RENDER TAKEN AND
+  I SAY WHY: ON_STREAM is false (D46), so the board does not draw on stream; the constant governs the fold only.
+- (3, the one-liner) town.gd beside the wants_solo connect: `chat.solo_ask = _on_solo` (guarded `"solo_ask" in chat`). A
+  refused !solo now reads the town's own reason instead of "Sent word. Watch the feed."
+- A NEAR-MISS OF MY OWN, CAUGHT: I queued tools/_w1a_test.gd WITHOUT `-- --offline`; its live arm overwrites the hub's one
+  row with test heroes. I killed it at engine start (log shows the banner only) and re-read the row: still 21:55:43Z,
+  untouched. Re-ran with --offline.
+- W1A_TEST FAILED 1 - check 3 "heroes = the living two" - AND IT FAILS IDENTICALLY ON HEAD WITHOUT MY EDIT (swapped the file
+  back and re-ran). Pre-existing, likely the S162 respawn death model leaving r.kill's hero alive. Mine to fix next cycle.
+- Gates: parse rc 0, 0 SCRIPT ERROR / 0 Parse Error. OFFFLOOR_VERDICT OK 0 of 2352. TWITCH_PARSE OK (8 checks). TOWNWALK
+  in_solid=0/17356 (0.000%) raid_in_solid=0/5099 (0.000%) PASS. DELVE_TEST OK ran 9001 frames, floor reached 2.
+  SOLO_TEST OK 16 of 16. PARTY_TEST OK 23 of 23. No Twitch test, ZERO BITS. Item (3) town progression not started.
+
+## D-cycle - S169 HUB ORDER DESK, ENGINE HALF (action-queue polling, sup-nov27-2340) + W1A_TEST stale premise, 2026-11-28 01:08-01:2x CST (game build)
+- TAKE THIS NEXT: the 00:58 block's game-build row is for 02:07, so this run read the 23:58 row, minus the four items S168
+  closed. ORDER (1) DEATH MODEL: MEASURED, NOT REBUILT - slice 3's engine side (bag body + walk-over) is already on main as
+  S164 c853f79e (delve.gd:2754). What stays open is NOT game-build engine work: !repair / durability text (chat bot,
+  Economy.repair ready), guild insurance (Mr. E's rank number), broken-gear look (art). The one red gate it left was mine:
+  W1A_TEST check 3 asserted "the living two" after r.kill - a PRE-RULING premise; under sup-0209 the rogue rises. Check 3 now
+  asserts all three heroes with the rogue's deaths == 1, check 10 round-trips without assuming order. The publisher was right.
+- ORDER (2) ACTION-QUEUE POLLING - NEW scripts/hub_actions.gd (class HubActions), started in town.gd beside the
+  SnapshotPublisher under the same JESTS_NO_TWITCH guard, same user://supabase.json key (never printed). Built to the hub's
+  web/tools/hub_actions_schema.sql: polls status=queued oldest first, 5 rows per 5 s, PATCHes status+result+updated_at with
+  `&status=eq.queued` so a row is only ever decided once. THE AUTHORITY: every accepted row becomes the chat line the viewer
+  could have typed (!wear / !dye / !forge|!armoury|!brew|!repair|!oil / !respec / !reroll / !specialize / !party invite|join|
+  leave) and runs through town.chat_line - the ONE entry chat uses - so every cost, gate and cooldown holds; nothing posts to
+  Twitch, the town's answer goes into `result` (cap 200). Args are scrubbed to [a-z0-9 -_'] so no "!" can be smuggled.
+  refused = bad id / unknown kind / bad args / no hero / `sell` (the engine has no sell verb; chat's !sell only prints prices).
+  A chat-cooldown hit leaves the row QUEUED; anything queued past 10 min is swept to `expired`. A 404/400 (THE TABLE DOES NOT
+  EXIST YET) closes the desk, prints ONCE, retries every 300 s - no hourly error.
+- FOR THE HUB: H33's respec form sends no box, and chat's !respec needs the new calling - so a hub respec today is answered
+  "No such calling. Try: ...". The poller accepts args.calling (or class/path) the moment the form sends one.
+- NOT RUN LIVE: the table does not exist, and applying the DDL is the supervisor's decision, not mine.
+- snapshot_pub.gd header sentence repaired ("Every EVERY seconds (15) ONE row ...").
+- GATES (verdict lines): --import rc 0; parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error. HUB_ACTIONS_TEST OK 16 of 16
+  (new; offline only). W1A_TEST OK (offline only). DEATH_TEST OK 36 of 36. TWITCH_PARSE OK (8 checks). OFFFLOOR_VERDICT OK 0 of
+  2114. TOWNWALK in_solid=0/17492 (0.000%) raid_in_solid=0/3854 (0.000%) PASS. DELVE_TEST OK ran 9001 frames, floor reached 2,
+  0 SCRIPT ERROR. No render: nothing visual changed. No Twitch test, ZERO BITS.
+- NEXT (3): town visual progression - define and write down the layout format FIRST.
+
+## D-cycle - S170 hub_actions DDL BLOCKED BY PERMISSION + TOWN LAYOUT FORMAT "bellmire-town/2" WRITTEN DOWN, 2026-11-28 02:08-02:2x CST (game build)
+- TAKE THIS NEXT (01:58 block), game build row (02:07): apply web/tools/hub_actions_schema.sql (the H33b
+  private.my_twitch_id() / auth.identities version from main) to Supabase and red-prove S169 against the real table.
+- PUBLISHER, ONE LINE (measured off Supabase project bellmire-hub): public.snapshot newest row 06:45:37 UTC
+  = 00:45 CT, 28 Nov - the publisher lands rows when the game runs; a stale page means the game is not running.
+- DDL NOT APPLIED. I read the main file's bytes (private.my_twitch_id(), SECURITY DEFINER, search_path '', both
+  policies keyed on it) and submitted exactly that as migration `h33b_hub_actions`; THE SESSION'S PERMISSION
+  LAYER DENIED THE MIGRATION as a destructive/unwanted action. I did not route around it. public.hub_actions
+  still does not exist (to_regclass null), so the poller stays closed (prints once, retries every 300 s) and the
+  live red-proof is not run. auth.users = 0 and auth.identities has no provider rows yet, so the second-account
+  updateUser escalation test also has no accounts to run with even once the table exists.
+  -> MR. E: apply the file from the Supabase SQL editor himself, or allow this lane's migration call; then the
+  red-proof runs next firing.
+- ORDER (4) TOWN VISUAL PROGRESSION, FORMAT FIRST: the /1 layout format already existed (data/town/README.md,
+  D93) but had NO notion of tiers. Wrote "bellmire-town/2" into data/town/README.md - strictly additive over /1:
+  tier clock read from lore_lines town_buildings.tier_levels (not copied); per-entry optional tier_at; `family`
+  -> res://assets/buildings/town_<family>_t<t>.glb with highest-existing fallback down to the /1 mesh, so art can
+  ship one tier at a time; `words` -> dotted path into town_buildings (landmarks./districts./sites. defaults),
+  naming the reader for C-248/C-249's tiers[] {name,crier,plaque,see}; THE PIVOT CONTRACT (shared origin at
+  footprint centre, off [0,0], half = largest tier, a swap never moves pos/yaw/door) - matching art's
+  TOWN_HALL_TIERS_DESIGN town_hall_t1..t3 recommendation; roads tier town-wide on the clock; square centrepiece
+  on well_to_fountain's own five stage levels. Doc only; nothing reads /2 yet.
+- NEXT: (a) the DDL + red-proof the moment permission exists; (b) _d93_validate learns tier_at ordering and the
+  largest-tier footprint rule; (c) the /2 loader + tier swap in town.gd.
+- GATES (verdict lines, merged tree): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks).
+  Offfloor/townwalk/delve not re-run: no .gd or data file changed this cycle (README + PROGRESS + RUN_LOCK only). No Twitch test, ZERO BITS.
+
+## D-cycle - S179 THE INN GROWS: town_inn_t1/t2/t3 on the market tavern, 2026-11-28 14:08-14:2x CT (game build)
+- ROW (13:58 TAKE THIS NEXT): "THE INN SWAP, THEN BARRACKS". Inn done; barracks carried to 15:07 (no time to
+  render AND re-gate a second swap inside claim+25).
+- WHERE THE INN STANDS, MEASURED: bellmire.json (/1, the generator export) has NO inn entry - 5 landmarks, none an
+  inn, and content's landmarks.inn says only district "homes_s". The engine already has an inn-in-all-but-name:
+  SHOP_PLAN's first "tavern" (market), the plot with the tables, stools, chairs and seats (tavern_at). So the inn
+  is THAT plot: town.gd _show_inn_tier() finds the first plot with shop == "tavern", resolves the tier with
+  town_tiers.tier_of/mesh_for on {family: "inn", level: 1} (clock 1/5/9 from the data), and hangs the tier mesh
+  as a CHILD of the house node with the house's variety scale undone (art is 1:1), hiding the house's meshes.
+  Child, so growth.gd's visibility on that house still governs. Unloadable / missing -> the house stays.
+  INN_TIER_MESHES := true (flipped after the render); var inn_tier_on mirrors it so a shot tool can force it.
+  D93 NOTE: when the authored /2 layout lands, the inn wants its own entry (family "inn", half = t3's 15.32 x
+  12.02 incl. the stable range) - the tavern plot is a stand-in until then, and I say so here rather than in code.
+- THE GATE CAUGHT A REAL THING FIRST: run 1 read `S179_INN FAIL ["", "", ""]` - R's .godot/imported had no .scn
+  for any town_inn_t* (siblings present, never imported in this worktree), and the null guard held (no crash,
+  the house stayed). --headless --import: 0 ERROR lines, 36 town_inn entries in the cache. Run 2:
+  `S179_INN OK [town_inn_t1, town_inn_t2, town_inn_t3]`.
+- I LOOKED (renders/cycles/20261128_s179/_sheet.png, inn_level1/5/9, wide_level1/5/9): L1 a low thatched ale
+  house beside the tavern tables; L5 two storeys of timber with the stable range; L9 stone below, beam above,
+  chimneys, lit lamps. The ladder reads; the tables and the seats are untouched; nothing on the road.
+  TWO THINGS FOR ART, BOTH SAID PLAINLY: (1) the inn's big GABLE END facing the street renders FLAT UNTEXTURED
+  WHITE at t2 and t3 - the same defect as hall t2's gable, very likely the same cause in hallgen/inngen;
+  (2) t2 -> t3 is a modest step at stream distance (same height, as inngen.py's own header warns). The L5
+  neighbour house growth raises at the inn's right stands close against the stable range but not through it.
+- L6 fountain vs L3 well (13:58 row, owed one line): not re-measured this cycle; carried.
+- GATES (verdict lines, merged tree, inn ON): parse --quit-after 300: 0 SCRIPT ERROR / 0 Parse Error;
+  TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 2316; DEATH_TEST OK 36 of 36; S171_TIERS OK changes=151
+  cried=118; DELVE_TEST OK (9001 frames, 0 SCRIPT ERROR); TOWNWALK in_solid=0/17193 raid_in_solid=0/3785 PASS.
+  0 SCRIPT ERROR in all seven logs (_s179b_*.log, _s179_shot.log). No Twitch test, ZERO BITS.
+
+## D-cycle - S181 THE ORDER DESK RED-PROVED AGAINST THE REAL hub_actions TABLE, 2026-11-28 16:08-16:3x CST (game build)
+- ROW (14:58 TAKE THIS NEXT): "BARRACKS TIER SWAP, THEN ACTION-QUEUE POLLING". Barracks shipped at S180 (51931ff1), so
+  this run is the polling half - the live red-proof S170 owed once the table existed (DDL 03:53, grants 05:18).
+- NEW tools/_hub_actions_live.gd: HubActions against the REAL public.hub_actions (bellmire-hub), service key from
+  user://supabase.json, never printed. SAFE BY CONSTRUCTION: the desk's _process poll is OFF and the poll select is
+  narrowed to two SYNTHETIC ids (900000001 hero / 900000002 no hero), so no real viewer row is seen, decided or expired;
+  both rows are deleted at the end and the delete is verified. The table held 0 rows before and 0 after (measured).
+  `HUB_LIVE OK 8 of 8`: insert 201 -> both queued -> the desk's OWN _on_done decided both -> A ran THROUGH chat_line as
+  !reroll -> the desk's OWN _send PATCHed back: A done "s181_test_a needs 120 gold to reroll - you have 40." (the rule
+  decided, not the desk), B refused "No hero yet - type !enlist in chat first." RED ARM: a second PATCH on A carrying
+  status=eq.queued could NOT overwrite it (still done) - a row is decided once. Round trip 2.6-2.9 s.
+- REAL DEFECT FOUND BY THE LIVE RUN AND FIXED: every PATCH answer (Prefer return=minimal) is an EMPTY body, and
+  _on_done fed it to JSON.parse_string, logging "ERROR: Parse JSON failed" once per decided row in the live game.
+  Now returns on an empty body first. Second live run: zero such lines.
+- MY OWN FAULT, SAID PLAINLY: the FIRST parse gate this run was launched WITHOUT JESTS_NO_TWITCH, so for its 300 frames
+  the bot joined #jestsayin96 (read-only IRC), EventSub subscribed 7 of 7, and the snapshot + desk started. MEASURED
+  HARMLESS: nothing was posted (no send line in the log), public.snapshot's newest row is unchanged at 21:11:49 UTC, and
+  hub_actions stayed empty. Every later run this cycle set JESTS_NO_TWITCH=1 and printed the guard line.
+- FOR THE QA TESTER (sup-nov28-1516): the engine side of the round trip is proven; theirs needs the GAME RUNNING (the
+  real poll is 5 s, first poll 25 s after start). reroll against a hero with < 120 gold answers "done" with a "needs
+  gold" result - that is a correct round trip, not a failure.
+- GATES (verdict lines, JESTS_NO_TWITCH=1, logs _s181b_*.log): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error;
+  HUB_LIVE OK 8 of 8; HUB_ACTIONS_TEST OK 16 of 16; TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 1990;
+  DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR.
+  TOWNWALK: NO VERDICT LINE - RED BY COORDINATION 15, SAID PLAINLY. It ran with 0 SCRIPT ERROR to T=40s
+  (in_solid=0/6583, stuck_on_route=0) and was then killed by MY OWN 600 s subprocess wrapper; it ran ~4x slower than
+  S179's. This cycle's code cannot reach it (HubActions only starts when JESTS_NO_TWITCH is unset), but the verdict is
+  owed: re-run townwalk with no wrapper cap under 25 min next firing. No Twitch test, ZERO BITS.
+
+## D-cycle - S182 HALL_T3_FITS FLIPPED AFTER AN IN-GODOT L9 RENDER + S181's OWED TOWNWALK VERDICT, 2026-11-28 17:08-17:3x CST (game build)
+- ROW (16:2x ADDENDUM, TAKE THIS NEXT): "ACTION-QUEUE POLLING IS STILL FIRST ... THEN flip HALL_T3_FITS only after you have
+  rendered L9 IN GODOT and LOOKED at the road." Polling's engine half is ALREADY ON MAIN: S169 57a8f08a (scripts/hub_actions.gd)
+  and S181 b01f4590 (HUB_LIVE OK 8 of 8 against the REAL public.hub_actions, decide-once red arm). The addendum was written
+  before it could read S181. What S181 still owed was its TOWNWALK verdict (killed by my own 600 s wrapper) - re-run this cycle
+  with no wrapper cap, JESTS_NO_TWITCH=1 (_s182_townwalk.log).
+- HALL_T3_FITS := true (town.gd:155). NEW tools/_s182_hall_shot.gd (S178's shot + a steep top-down L9 eye), windowed, ->
+  renders/cycles/20261128_s182/. `S182_HALL OK [t1, t2, t3]`. I LOOKED AT hall_level9, wide_level9 and top_level9: the towered
+  t3 hall stands on its own dirt plot with lm_hall's inscription, green banners and lamps beside it; the front wall meets the
+  road edge and NOTHING - court, railing or bench - lies across the road in the top-down; the gable reads textured (red
+  banners on plaster/timber), not flat white, so Godot's back-face culling does not eat it. Art's Blender proof is now
+  confirmed in the engine that culls.
+- GATES (verdict lines, JESTS_NO_TWITCH=1, _s182_*.log): parse --quit-after 300 rc 0, 0 SCRIPT ERROR / 0 Parse Error;
+  TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 2321; S182_HALL OK; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR;
+  TOWNWALK in_solid=0/18692 (0.000%) raid_in_solid=0/5661 (0.000%) PASS, STUCK_ON_ROUTE_TOTAL 0, 0 SCRIPT ERROR, NO wrapper cap
+  (~17 min wall, ran 4x slow again). S181's owed verdict is paid. Honest caveat: townwalk launched within a minute of the flip,
+  so it may have compiled the old const; the tier mesh is a visual child (no collider), so in_solid cannot see it either way.
+- Not committed: project.godot (Godot re-wrote the [rendering] block and dropped the D24 comment on import - not mine).
+  No Twitch test, ZERO BITS.
+
+## D-cycle - S183 SYSTEM 41 ENGINE READER (materials / drops / recipes) + ITS GATE, 2026-11-28 18:08-18:3x CST (game build)
+- ROW (17:58 TAKE THIS NEXT): "SNAPSHOT FREQUENCY 60 s -> 10-15 s ... THEN System 41 wiring ... Still open: party_frames MAX_ROWS".
+  BOTH ONE-LINERS WERE ALREADY SHIPPED AT S168 (efb39a0b, `git log -S`): snapshot_pub.gd:21 `const EVERY := 15.0` and
+  party_frames.gd:14 `const MAX_ROWS := Roster.PARTY_CAP`. Nothing owed on either; the row is stale on both. Took System 41.
+- economy.gd (backup economy.gd.bak_s183): STATIC, pure reader of content's three files - `s41()` (cached load),
+  `materials()`, `recipes()`, `roll_drops(entries, rng)`, `miniboss_drops(mb_key, rng)`, `fishing_drops(item, rng)`,
+  `haul_drops(haul, rng)`, and THE ENGINE'S RULE `craft_refusal(recipe, mats, gold, smithy_level)` -> "" or a worded refusal,
+  nothing spent. One function so the delve, the smithy and the hub's order desk can never disagree. NOT WIRED INTO PLAY YET:
+  no live behaviour changes this cycle. NEXT SLICE: roll miniboss_drops on a kill in delve.gd, haul_drops at homecoming, a
+  per-hero materials stash in roster.gd, then snapshot_pub publishing stash + recipes for the hub's Crafting Table.
+- NEW tools/_s41_test.gd: `S41_TEST OK 15 of 15`. Counts are asserted (11 materials, 30 recipes, 20 miniboss rows - an
+  empty dict FAILS, not passes). RED ARM: an empty stash must refuse. ITS FIRST RUN WAS RED 14/15 AND THE FAULT WAS MINE:
+  I read items.json `equipment` as flat; it is nested by category (equipment.weapons.<key>). Fixed the TEST, not the data;
+  all 30 outputs resolve.
+- FOR CONTENT (data, not mine): drops.json floor_haul `timber` keys on good "wood", but delve.gd's haul is
+  {ore, stone, gear, potion} - a delve NEVER brings wood home, so timber can never drop from a haul, and timber feeds most
+  tier-1 recipes. Either the timber row keys on a good the delve hauls, or timber comes from the town's lumberjacks
+  (Economy stock "wood") - content's call; I wired neither.
+- MY OWN SLIP: the bare parse gate (`--headless --quit-after 300`) ran WITHOUT JESTS_NO_TWITCH=1, so town.gd:398's branch was
+  live for ~300 frames. Checked rather than assumed: the bot only speaks in reply to a command; public.snapshot last write
+  15:11:49 CT (before my claim, so no publish from me - FIRST is 20 s); public.hub_actions 0 rows. State as found.
+  The --script gates never start Twitch (town.gd:392).
+- Not committed: project.godot and 16 town_hall_*.jpg.import (Godot re-import noise, not mine).
+- GATES (verdict lines, build/_s183_logs/): parse --quit-after 300 rc 0, 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
+  OFFFLOOR_VERDICT OK 0 of 2191; S41_TEST OK 15 of 15; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR;
+  TOWNWALK in_solid=0/18031 (0.000%) raid_in_solid=0/5791 (0.000%) PASS, 0 SCRIPT ERROR (~3 min wall this time).
+  No Twitch test, ZERO BITS. Not ticked - the team lead ticks.
+
+## D-cycle - S184 THE MARKET'S FOUR-STAGE LADDER WIRED (OFF, RENDERED, LOOKED) + THE TOWN-RISE LINE POSTED TO CHAT, 2026-11-28 19:08-19:3x CST (game build)
+- ROW (18:58 TAKE THIS NEXT): "WIRE ART'S MARKET LADDER INTO THE TOWN, THEN CALL THE CRIER." Both halves done in town.gd.
+- MARKET (town.gd, backup town.gd.bak_s184): `MARKET_TIER_MESHES` + `market_tier_on` + `_pick_market_slot()` + `_show_market_tier(lv)`
+  behind `_tiers_ready()`, called from show_level beside the other four. THE BANDS, SAID OUT LOUD: they are CONTENT'S clock,
+  lore_lines town_buildings.market_growth levels 1 / 4 / 8 / 12, read through `tiers.stage_index("market_growth", lv)` (the well's
+  rule, no second copy): L1-3 -> t1, L4-7 -> t2, L8-11 -> t3, L12+ -> t4. PLACEMENT: the well owns the square's centre, so the
+  market stands on the stall-ring slot with the most room to the nearest house (slot 2, 21.1 m clear), front to the well, at the
+  shared footprint-centre pivot; that slot's stall prop hides under it (its nav carve and merchant post stay). Unloadable -> stays.
+- NEW tools/_s184_market_shot.gd (windowed, forces market_tier_on): `S184_MARKET OK [t1, t2, t3, t4]`, 0 ERROR lines.
+  FIRST RUN loaded nothing - R's import cache had no town_market_*.scn (art imported in ITS worktree). `--headless --import` in R
+  fixed it; the unloadable path kept the stall exactly as designed, no crash. I LOOKED at market_level1/8/12 and top_level12
+  (renders/cycles/20261128_s184/): t1's trestles read on the square; t4's 28 stalls and hall stand on the cobbles, clear of every
+  house and of the road, front to the crowd.
+- WHY THE CONST STAYS OFF, MY CALL AND SAID PLAINLY: the tier mesh is a visual child with NO nav carve (like hall/barracks), but
+  unlike them it stands on the OPEN square where the crowd, the festival and the merchants mill - in market_level12 townsfolk are
+  standing inside the stall rows. A 14.7 x 9.3 m district people walk through is worse on stream than the stall ring. NEXT SLICE:
+  carve the stage's footprint into TownNav (per stage, or t4's at setup), re-run TOWNWALK, then flip.
+- CRIER (B231's second half): twitch_eventsub.gd NEW `announce(text)` - same queue, pacing, stale drop and dry-run hold as a reply;
+  an empty login marks it and chat_line_for posts it with no "@". town.gd `_cry_tiers` now calls `chat.town_rise_line(rows, b)`
+  (has_method-guarded) and hands the line to TwitchEventSub.announce. Only live play has that node; the gates never start Twitch.
+  Content's four market crier lines ALREADY EXIST in market_growth.stages[*].crier, so content's 19:22 row has them written.
+- Not committed: project.godot and the town_hall_*.jpg.import re-import noise (not mine).
+- GATES (verdict lines, JESTS_NO_TWITCH=1, build/_s184_logs/): import ran; parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error;
+  TWITCH_PARSE OK (8 checks); OFFFLOOR_VERDICT OK 0 of 1930; S184_MARKET OK [t1..t4]; DELVE_TEST OK ran 9001 frames, floor reached 2,
+  0 SCRIPT ERROR. TOWNWALK: NO VERDICT LINE - RED BY COORDINATION 15, SAID PLAINLY. It ran 0 SCRIPT ERROR to T=40s
+  (in_solid=0, stuck_on_route=0) at the ~4x-slow rate S181/S182 saw (7200 frames would end ~19:43), and I STOPPED IT at ~19:30 to
+  release inside claim+25. This cycle cannot reach it: MARKET_TIER_MESHES is false and announce() needs a TwitchEventSub node the
+  --script gates never create. The verdict is owed next firing, with the nav carve that will flip the market ON.
+  No Twitch test, ZERO BITS. Not ticked - the team lead ticks.
+
+## D-cycle - S185 THE MARKET DISTRICT IS CARVED INTO THE NAV (CONST STILL OFF) + S184'S OWED TOWNWALK VERDICT, 2026-11-28 20:08-20:2x CST (game build)
+- ROW: the 18:58 TAKE THIS NEXT block is still the newest; its game-build row (market ladder + crier) shipped at S184. This is
+  S184's own named next slice (town visual progression, priority 4): carve the stage's footprint, re-run TOWNWALK, then flip.
+- OWED VERDICT, PAID: plain tools/_townwalk.gd on the S184 tree -> `TOWNWALK in_solid=0/17228 (0.000%) raid_in_solid=0/4347
+  (0.000%) PASS`, STUCK_ON_ROUTE_TOTAL 0 over 120 s, 0 SCRIPT ERROR. It ran headless at full speed (~2 min), NOT the ~4x-slow rate
+  S181-S184 saw, so S184's "owed" was a clock problem, not a walking one.
+- CARVE (town.gd, backup town.gd.bak_s185): NEW `_market_carve()` called from `_show_market_tier` on every stage swap (and on the
+  swap back to the stall). It swaps the stage's footprint in `_solid_rects` (through the existing `_solid_of`, so the settle sees it
+  at once) and, once `nav` exists, frees it and calls `_bake_nav()` again. `_market_rect`, `market_rebakes` new. Reached ONLY when
+  market_tier_on is true, so with MARKET_TIER_MESHES false the town is byte-for-byte the S184 behaviour.
+  Measured footprints (half-extents): t1 2.20 x 1.58 m, t4 7.47 x 4.75 m. COST, SAID PLAINLY: a bake is ~920-950 ms, so each of the
+  three stage changes is a ~1 s hitch, and the boot does TWO bakes (the first show_level runs after _bake_nav). Fix that before or
+  with the flip: let the boot carve skip the rebake and fall into the first bake.
+- NEW tools/_s185_marketwalk.gd: TOWNWALK with market_tier_on forced, raised to level 12 at frame 1 so the LIVE rebake is measured.
+  FIRST RUN printed `S185_MARKETWALK FAIL ... rebakes=2` - MY test expected one rebake and the boot does one too; the town was fine
+  (TOWNWALK PASS 0/20987, raid 0/3013, giveup=2). Corrected the verdict to boot==1 and raise==+1 (it can still go red: no mesh ->
+  path "", no carve -> rect empty, either FAILs). SECOND RUN: `TOWNWALK in_solid=0/22849 (0.000%) raid_in_solid=0/3513 (0.000%)
+  PASS`, STUCK 0, giveup 0, `S185_MARKETWALK OK path=res://assets/buildings/town_market_t4.glb carve=[(7.467072, 4.75)] rebakes=2
+  (boot 1)`, 0 SCRIPT ERROR.
+- WHY THE CONST STAYS OFF ONE MORE FIRING: I have the walk numbers but have NOT rendered the carved district with the crowd round it,
+  and I will not flip what I have not looked at. NEXT FIRING: kill the boot double-bake, re-run _s184_market_shot.gd at L1/4/8/12,
+  look, flip MARKET_TIER_MESHES true, re-gate. THEN art's chapel ladder (town_chapel_t1..t3 landed 20:01 WITH .import siblings).
+- GATES (JESTS_NO_TWITCH=1, build/_s185_logs/): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
+  OFFFLOOR_VERDICT OK 0 of 2230; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR; TOWNWALK PASS (above, both trees).
+- Not committed: the town_hall_*.jpg.import re-import noise and project.godot (not mine). No Twitch test, ZERO BITS. Not ticked.
+## D-cycle - S186 THE MARKET LADDER IS ON: BOOT DOUBLE-BAKE KILLED, RENDERED, LOOKED, MARKET_TIER_MESHES FLIPPED, 2026-11-28 21:08-21:2x CST (game build)
+- ROW: TAKE THIS NEXT 21:07 GAME BUILD - townwalk verdict, nav carve, then flip. The carve and the verdict were S185 (20:08); this
+  firing did the remaining slice S185 named: kill the boot double-bake, re-render L1/4/8/12, look, flip, re-gate.
+- town.gd (backup town.gd.bak_s186): `_show_market_tier(1)` now runs right after `_close_crevices()` and BEFORE the one boot
+  `_bake_nav()`, so the founding stage's footprint is in `_solid_rects` when the bake reads them and the later founding
+  show_level(1) from economy is a no-op (same path). Measured: `S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0` at boot -
+  ONE bake at boot, not two. A save loaded above L1 still pays one rebake (~1 s) at load; a live stage change still pays one.
+- `const MARKET_TIER_MESHES := true`, its comment now names what is true (S185 carve + the founding carve before the one bake).
+- tools/_s185_marketwalk.gd verdict corrected to boot==0 and raise==+1 (it still FAILs on no mesh / no carve / a boot rebake).
+  tools/_s184_market_shot.gd output dir -> renders/cycles/20261128_s186/ (so S184's shots stand).
+- LOOKED: market_level12.png and top_level12.png (t4 district, 28 stalls on its slot at (60.7, -59.9); the crowd and the crier stand
+  round it, none inside) and market_level1.png. The four stages resolved t1..t4 in order.
+- GATES (JESTS_NO_TWITCH=1, build/_s186_logs/): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; `S184_MARKET OK [t1,t2,t3,t4]`;
+  `S185_MARKETWALK OK path=res://assets/buildings/town_market_t4.glb carve=[(7.467072, 4.75)] rebakes=1 (boot 0)` with
+  `TOWNWALK in_solid=0/22540 PASS` raid 0/4500 (STUCK_ON_ROUTE_TOTAL 2, giveup 0 - pedlar at (25,-101), E3PO at (0,-3), both far from
+  the market); plain `TOWNWALK in_solid=0/15437 (0.000%) raid_in_solid=0/7920 PASS` STUCK 0 (market ON by default now);
+  `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 1937`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR.
+- NEXT: art's CHAPEL ladder (town_chapel_t1..t3 with .import siblings on main) - the sixth ladder; then the sawmill (t1..t3 landed
+  20:56 with siblings). No Twitch test, ZERO BITS. Not ticked.
+## H-cycle - HUB STATE CHECKS ON origin/hub web/ (the four named on 28 Nov 19:5x), 2026-11-28 20:4x CST (hub)
+- ROW: TAKE THIS NEXT 20:37 HUB - ?state=empty, ?state=stale, ?mock=crowd, ?open=1, bar unclipped, console clean, then claim READY TO PUBLISH.
+- TREES, measured by me: origin/gh-pages^{tree} ac3b16ea; origin/hub:web f20fc004 (HEAD:web identical after merging origin/main); delta app.js +5/-2 only. NO web/ file changed this run.
+- INSTRUMENT: headless Chromium in the cloud container over http.server on staged copies of app.js/index.html/style.css/Gloock fonts (no icons dir). Supabase snapshot stubbed to [] via page.route, all other Supabase/Twitch aborted. NOT the live page; NOT live data (no snapshot has been real since 15:55 CT 27 Nov).
+- RESULTS at 1440x900: empty -> "Nobody is on the roll yet..." rail empty-state, no page scroll. stale (3 h old stub row) -> "Last word from the town 3 hours ago ... probably not running", amber .stale box. crowd -> rail 60 entries, Heroes 200. open=1&mock=crowd -> 2 sheets open, 66 cards. state=fail -> "Couldn't reach the town's records (test: no answer). The page will try again". All: pageScroll 0, hscroll 0, no clipped tab.
+- THE BAR: 16 TABS, not 15 (satchel, room, commands exist). Rows by width: 1920/1440 = 2 rows (y136/174); 1280 = 3 rows; 1024 = 4 rows. The "15 tabs in three rows" figure is stale; none clipped at any width.
+- CONSOLE: only errors were net::ERR_FAILED from my own route.abort of non-snapshot hosts. No SCRIPT/page errors.
+- SECURITY: innerHTML in app.js code at exactly :258 and :304 (page-owned); outerHTML/insertAdjacentHTML/document.write/eval/new Function absent from code (comment mentions only). ?mock=sheets&open=all hostile name "<img src=x onerror=alert(1)>" renders as literal text, 0 img[src=x]. CSP proof: injecting an inline <style> logged "Applying inline style violates ... style-src 'self'" - CSP holds.
+- NOT EXERCISED: signed-in H42 queue cap (not owed to a scheduled run; stated, not hidden). Live-data arm unprovable (no real snapshot).
+- Screenshots looked at: shot__open_1_mock_crowd.png (rail, 200 heroes, hostile card, no clip), shot__state_stale_payload_1.png (stale banner, rail empty-state). Nothing wrong seen; the Welcome panel pushes the stage content below the fold on a 900px screen (known, H32 ruled it stays).
+- Live dot colour: not touched this run (unchanged).

@@ -7,9 +7,11 @@ extends Node
 # Keyed by Twitch USER-ID, never display name: viewers rename themselves and a
 # name key would orphan their hero. The id arrives in the IRC tags as `user-id`.
 #
-# PERMADEATH. When a hero dies they move to `fallen` for the memorial and the
-# leaderboards, and the viewer rolls a fresh one. That is what makes buying
-# armour matter.
+# S161 / RULING sup-nov27-0209 (Mr. E): RESPAWN WITH CORPSE RUN. Permadeath is struck.
+# A hero who falls wakes in town - same hero, gear, level. Death costs gear
+# durability (threshold: >25 full, 1-25 half, 0 broken) and drops carried gold and
+# consumables in a bag on the floor (`bags`, 1 h owner-only, then finders keepers,
+# gone at 2 h). `fallen` stays as the war record (`!memorial`), not a graveyard.
 #
 # No Twitch dependency in here on purpose - this is pure data and rules so it
 # can be driven from a fake chat feed and tested headless.
@@ -222,6 +224,15 @@ const RESPEC_COST := 200
 var heroes := {}        # user_id -> hero dictionary
 var patrons := {}       # user_id -> {name, given} - who has given to the valley
 var fallen := []        # newest first; the memorial
+var bags := []          # S161: corpse-run bags {owner, name, floor, gold, potions, oil, t}
+
+# S161 death model numbers (RULING sup-nov27-0209)
+const DUR_DEGRADED_AT := 25      # above this, full power
+const DUR_GRACE_DELVES := 3      # first 3 delves: no durability loss on death
+const DUR_BASE_LOSS := 8         # every death
+const DUR_PER_FLOOR := 3         # plus this per floor of depth
+const BAG_OWNER_S := 3600        # owner-only retrieval window
+const BAG_LIFE_S := 7200         # then anyone; gone after this
 var rng := RandomNumberGenerator.new()
 
 signal changed(user_id: String)
@@ -230,6 +241,7 @@ signal announced(line: String, colour: Color)
 ## kind: "fell" | "rank" | "learned" | "lord" | "rare". text is GAME-generated only (no hero name,
 ## no viewer string).
 signal hero_moment(user_id: String, kind: String, text: String)
+signal letter_changed(user_id: String, was: String, now: String)   # S167 System 43
 ## D70.2 remainder: RARE is a find from the top of the ladder - a runed/dragontooth/scarforged
 ## weapon or plate/warded/scarwoven armour (tier >= RARE_TIER). It is told when the hero COMES HOME
 ## with it (Delve._finish -> came_home), not when it is prised loose - a hero who dies below did not
@@ -333,8 +345,18 @@ func prof(h: Dictionary) -> int:
     return 2 + int(floor((float(int(h.get("level", 1))) - 1.0) / 4.0))
 
 # 10 + DEX + armour, and +2 for a shield in the off hand, as 5E does it.
+## S161: the threshold model. 1.0 above 25%, 0.5 at 1-25%, 0.0 broken. Missing = 100.
+func dur_factor(h: Dictionary, slot: String) -> float:
+    var d := int(h.get("dur_" + slot, 100))
+    if d > DUR_DEGRADED_AT:
+        return 1.0
+    return 0.5 if d > 0 else 0.0
+
+func durability(h: Dictionary, slot: String) -> int:
+    return int(h.get("dur_" + slot, 100))
+
 func armour_class(h: Dictionary) -> int:
-    var ac := 10 + mod(h, "dex") + int(ARMOUR[int(h.get("armour", 0))].get("ac", 0))
+    var ac := 10 + mod(h, "dex") + int(round(float(ARMOUR[int(h.get("armour", 0))].get("ac", 0)) * dur_factor(h, "armour")))
     var off := String(CLASSES[String(h["class"])].get("offhand", ""))
     if off.begins_with("shield"):
         ac += 2
@@ -420,7 +442,7 @@ func regen_mana(h: Dictionary, delta: float) -> void:
 func attack(h: Dictionary) -> float:
     var prim: String = String(CLASSES[h["class"]].get("primary", "str"))
     return float(CLASSES[h["class"]]["atk"]) + float(mod(h, prim)) * 1.6 \
-         + float(WEAPONS[int(h["weapon"])]["atk"])
+         + float(WEAPONS[int(h["weapon"])]["atk"]) * dur_factor(h, "weapon")
 
 func speed(h: Dictionary) -> float:
     return float(CLASSES[h["class"]]["spd"]) + float(mod(h, "dex")) * 0.15 + acc_bonus(h, "speed")
@@ -438,6 +460,8 @@ func heal_power(h: Dictionary) -> float:
 
 ## L9: a weapon's damage dice by tier (bare hands 1d4 ... scarforged 2d8)
 func weapon_dice(h: Dictionary) -> Array:
+    if dur_factor(h, "weapon") <= 0.0:
+        return WEAPONS[0].get("dice", [1, 4])     # S161: broken - bare-fist damage
     return WEAPONS[clampi(int(h.get("weapon", 0)), 0, WEAPONS.size() - 1)].get("dice", [1, 4])
 
 func dice_str(h: Dictionary) -> String:
@@ -485,9 +509,68 @@ func haggle(h: Dictionary, list_price: int) -> int:
 # Every purchase in the game goes through here, so the guild's rate goes here
 # too rather than being sprinkled over each shop. Charisma haggles; rank is
 # the guild telling the smith what this one pays.
-func cost_for(h: Dictionary, base: int) -> int:
-    var off := float(rank_row(h).get("off", 0.0))
+func cost_for(h: Dictionary, base: int, npc := "") -> int:
+    var off := float(rank_row(h).get("off", 0.0)) + (rep_off(h, npc) if npc != "" else 0.0)
     return maxi(1, int(round(float(base) * price_mult(h) * (1.0 - off))))
+
+## S152 - SYSTEM 39, NPC REPUTATION (engine half). Each hero keeps a `reputation` dict, one count
+## per townsperson they deal with, raised on every completed piece of business (never on a
+## refusal or a purse that came up short). Standing crosses REP_AT milestones and each one is
+## SILENT: no feed line, no popup, no emit - the smith's bill is simply smaller next time and the
+## fishmonger's tips put a hero on better water. REPUTATION NEVER DECAYS: nothing here subtracts.
+##   smithy     - +1 per weapon forged, reworked or armour fitted; REP_OFF off the forge per tier
+##   chandler   - +1 per potion or oil purchase; REP_OFF off the chandler per tier
+##   fishmonger - +1 per fish landed (town.gd _on_fish); +1 catch luck per tier
+##   innkeeper  - +1 per staked game or duel at the tavern (economy.gd); counted, no perk yet -
+##                the house cut is the gold sink System 38 rests on and is not mine to soften
+##   trader     - the key exists and reads 0: no hero-facing trade exists in the engine yet, so
+##                there is nothing to count. Counted the day a hero can trade.
+## Static so economy.gd (which holds no Roster) can count the tavern through the same function.
+const REP_NPCS := ["smithy", "innkeeper", "fishmonger", "chandler", "trader"]
+const REP_AT := [10, 25, 50, 100]
+const REP_OFF := 0.02
+
+static func rep_of(h: Dictionary, npc: String) -> int:
+    var r: Variant = h.get("reputation", {})
+    return int((r as Dictionary).get(npc, 0)) if typeof(r) == TYPE_DICTIONARY else 0
+
+static func rep_tier(h: Dictionary, npc: String) -> int:
+    var n := rep_of(h, npc)
+    var t := 0
+    for at: int in REP_AT:
+        if n >= at:
+            t += 1
+    return t
+
+## Raise one count. Returns the new count. Unknown npc keys are refused (returns -1) so a typo
+## at a call site cannot quietly open a sixth ledger.
+static func rep_add(h: Dictionary, npc: String, n := 1) -> int:
+    if not npc in REP_NPCS or n <= 0:
+        return -1
+    if typeof(h.get("reputation")) != TYPE_DICTIONARY:
+        h["reputation"] = {}
+    var r: Dictionary = h["reputation"]
+    r[npc] = int(r.get(npc, 0)) + n
+    return int(r[npc])
+
+static func rep_off(h: Dictionary, npc: String) -> float:
+    if npc != "smithy" and npc != "chandler":
+        return 0.0
+    return REP_OFF * float(rep_tier(h, npc))
+
+## For the chat bot's `!rep`: every townsperson, the count and the next milestone. The perk
+## itself is never named - the milestones are silent by design.
+static func rep_line(h: Dictionary) -> String:
+    var parts: Array = []
+    for npc: String in REP_NPCS:
+        var n := rep_of(h, npc)
+        var nxt := -1
+        for at: int in REP_AT:
+            if n < at:
+                nxt = at
+                break
+        parts.append("%s %d%s" % [npc, n, (" (next %d)" % nxt) if nxt > 0 else ""])
+    return "%s's standing - %s." % [String(h.get("name", "A hero")), ", ".join(parts)]
 
 func spend(h: Dictionary, cost: int) -> bool:
     if int(h["gold"]) < cost:
@@ -511,10 +594,11 @@ func buy_weapon(user_id: String, kind := "") -> String:
                 return "%s already carries %s %s." % [h["name"], _an(weapon_name(h)), weapon_name(h)]
             if bool(WEAPONS[int(h["weapon"])].get("found", false)):
                 return "No smith in Bellmire will put a hammer to scarforged steel."
-            var rework := haggle(h, cost_for(h, int(int(WEAPONS[int(h["weapon"])]["cost"]) / REWORK_DIVISOR)))
+            var rework := haggle(h, cost_for(h, int(int(WEAPONS[int(h["weapon"])]["cost"]) / REWORK_DIVISOR), "smithy"))
             if not spend(h, rework):
                 return "%s needs %d gold to have it reworked into a %s - you have %d." % [h["name"], rework, kind, int(h["gold"])]
             h["wkind"] = kind
+            rep_add(h, "smithy")
             _stamp(h)
             changed.emit(user_id)
             return "The smith reworks %s's steel into %s %s.%s" % [h["name"], _an(weapon_name(h)), weapon_name(h), last_haggle]
@@ -531,13 +615,14 @@ func buy_weapon(user_id: String, kind := "") -> String:
     if kind != "":
         peek["wkind"] = kind
     var label := weapon_name(peek)
-    var price := haggle(h, cost_for(h, int(w["cost"])))
+    var price := haggle(h, cost_for(h, int(w["cost"]), "smithy"))
     if not spend(h, price):
         return "%s needs %d gold for %s %s - you have %d." \
             % [h["name"], price, _an(label), label, int(h["gold"])]
     h["weapon"] = nxt
     if kind != "":
         h["wkind"] = kind
+    rep_add(h, "smithy")
     _stamp(h)
     changed.emit(user_id)
     return "%s takes up %s %s. (+%d atk, %dd%d) %s%s" % [h["name"], _an(label), label, int(w["atk"]), int(w["dice"][0]), int(w["dice"][1]), forge_flavour(nxt), last_haggle]
@@ -594,11 +679,12 @@ func buy_armour(user_id: String) -> String:
         return "%s wants %s, but Bellmire has no one who can make it yet." \
             % [h["name"], ARMOUR[nxt]["name"]]
     var a: Dictionary = ARMOUR[nxt]
-    var aprice := haggle(h, cost_for(h, int(a["cost"])))
+    var aprice := haggle(h, cost_for(h, int(a["cost"]), "smithy"))
     if not spend(h, aprice):
         return "%s needs %d gold for %s - you have %d." \
             % [h["name"], aprice, a["name"], int(h["gold"])]
     h["armour"] = nxt
+    rep_add(h, "smithy")
     _stamp(h)
     changed.emit(user_id)
     return "%s is fitted with %s. (+%d hp)%s" % [h["name"], armour_name(h), int(a["hp"]), last_haggle]
@@ -606,10 +692,11 @@ func buy_armour(user_id: String) -> String:
 func buy_potion(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
-    var pprice := haggle(h, cost_for(h, POTION_COST * n))
+    var pprice := haggle(h, cost_for(h, POTION_COST * n, "chandler"))
     if not spend(h, pprice):
         return "%s needs %d gold - you have %d." % [h["name"], pprice, int(h["gold"])]
     h["potions"] = int(h["potions"]) + n
+    rep_add(h, "chandler")
     changed.emit(user_id)
     return "%s buys %d %s. Now carrying %d.%s" % [h["name"], n,
         "potion" if n == 1 else "potions", int(h["potions"]), last_haggle]
@@ -620,11 +707,12 @@ func buy_potion(user_id: String, n := 1) -> String:
 func buy_oil(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
-    var oprice := haggle(h, cost_for(h, OIL_COST * n))
+    var oprice := haggle(h, cost_for(h, OIL_COST * n, "chandler"))
     if not spend(h, oprice):
         return "%s needs %d gold for oil - you have %d." \
             % [h["name"], oprice, int(h["gold"])]
     h["oil"] = int(h.get("oil", 0)) + n
+    rep_add(h, "chandler")
     changed.emit(user_id)
     return "%s buys %d flask%s of oil. Now carrying %d.%s" \
         % [h["name"], n, "" if n == 1 else "s", int(h.get("oil", 0)), last_haggle]
@@ -666,6 +754,8 @@ func respec(user_id: String, cls: String, prepaid := false) -> String:
         return "No such calling. Try: %s" % ", ".join(CLASSES.keys())
     if cls == h["class"]:
         return "%s is already a %s." % [h["name"], cls]
+    if spec_of(h) != "":     # S155: a path is permanent, so the calling under it is too
+        return "%s walks the %s's road for good - the calling cannot be changed now." % [h["name"], calling_of(h)]
     if not prepaid and not spend(h, cost_for(h, RESPEC_COST)):
         return "%s needs %d gold to retrain - you have %d." \
             % [h["name"], RESPEC_COST, int(h["gold"])]
@@ -703,6 +793,10 @@ func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> vo
             announced.emit("%s learns %s - %s." % [h["name"], ability_word(key), ability_blurb(key)],
                 Color(0.70, 0.92, 1.0))
             hero_moment.emit(user_id, "learned", "your hero reached level %d and learned %s." % [int(h["level"]), ability_word(key)])
+        if int(h["level"]) == SPEC_AT and spec_of(h) == "" and SPECS.has(String(h["class"])):
+            announced.emit("%s may choose a path now - !paths to read both roads." % h["name"],
+                Color(0.98, 0.80, 0.40))
+            hero_moment.emit(user_id, "path_open", "your hero reached level %d and may choose a path (!paths)." % SPEC_AT)
     # A promotion is a story beat, so it is said out loud like a level-up.
     var rank_now := rank_of(h)
     if rank_now != rank_was:
@@ -710,6 +804,7 @@ func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> vo
             % [h["name"], rank_now], Color(0.98, 0.90, 0.52))
         hero_moment.emit(user_id, "rank", "your hero was raised to %s of the Bellmire Guild." % rank_now)
         _e3po("rank_up")       # D37: the Commander of the Guards notes the promotion
+    _letter_check(user_id, h)  # S167: the S-F letter rides every award (kills, gear-bought gold, floors)
     changed.emit(user_id)
 
 ## D70.2: the hero is home from below. If they carried something rare up, tell the owner ONCE.
@@ -795,6 +890,195 @@ const ABILITY_WORDS := {
     "scarborn":     ["Scarborn", "the scar's own are death to the undead"],
 }
 
+## ---- S155: SYSTEM 40 - CLASS SPECIALIZATION (Mr. E 27 Nov 02:18, engine half).
+## At SPEC_AT a hero may choose ONE of two paths for their calling, and it is PERMANENT - the
+## moment the hero becomes the viewer's own. The directive named five classes; roster.gd has
+## FIFTEEN, so per its own caveat the tree adapts: every calling splits two ways. Two path
+## names in the directive collide with existing CLASS keys ("Ranger", "Warden") and were renamed
+## (Tracker, Oathkeeper) so a calling and a path can never read as the same word.
+## Each path hands over one gift at SPEC_AT, a second at 15, a third at 20 (SPEC_GIFTS_AT).
+## Every gift is an EXISTING ability key that already resolves in delve.gd through
+## _ability_mult / _ability_hit / _soak (via abilities_of), and none repeats the calling's own
+## kit - so no gift is a label with no effect behind it. Names and blurbs are tunable content.
+## The chat commands (!paths / !specialize) are the chat bot's; they call paths_line/specialize.
+const SPEC_AT := 10
+const SPEC_GIFTS_AT := [10, 15, 20]
+const SPECS := {
+    "knight": {
+        "guardian": {"name": "Guardian", "gifts": ["thorns", "riposte", "resolve"]},
+        "crusader": {"name": "Crusader", "gifts": ["smite", "rage", "backstab"]},
+    },
+    "warden": {
+        "bastion": {"name": "Bastion", "gifts": ["bulwark", "riposte", "resolve"]},
+        "reaver": {"name": "Reaver", "gifts": ["rage", "backstab", "smite"]},
+    },
+    "barbarian": {
+        "berserker": {"name": "Berserker", "gifts": ["flurry", "backstab", "drain"]},
+        "chieftain": {"name": "Chieftain", "gifts": ["hex", "resolve", "bulwark"]},
+    },
+    "rogue": {
+        "shadow": {"name": "Shadow", "gifts": ["riposte", "hex", "rage"]},
+        "tracker": {"name": "Tracker", "gifts": ["deadeye", "cleave", "resolve"]},
+    },
+    "duelist": {
+        "blademaster": {"name": "Blademaster", "gifts": ["flurry", "rage", "cleave"]},
+        "swashbuckler": {"name": "Swashbuckler", "gifts": ["deadeye", "resolve", "thorns"]},
+    },
+    "ranger": {
+        "sharpshooter": {"name": "Sharpshooter", "gifts": ["backstab", "rage", "resolve"]},
+        "strider": {"name": "Strider", "gifts": ["thorns", "bulwark", "riposte"]},
+    },
+    "mage": {
+        "evoker": {"name": "Evoker", "gifts": ["cleave", "rage", "deadeye"]},
+        "abjurer": {"name": "Abjurer", "gifts": ["bulwark", "drain", "resolve"]},
+    },
+    "sage": {
+        "healer": {"name": "Healer", "gifts": ["resolve", "bulwark", "smite"]},
+        "battlemage": {"name": "Battlemage", "gifts": ["cleave", "hex", "rage"]},
+    },
+    "cleric": {
+        "templar": {"name": "Templar", "gifts": ["cleave", "rage", "riposte"]},
+        "hospitaller": {"name": "Hospitaller", "gifts": ["resolve", "thorns", "drain"]},
+    },
+    "paladin": {
+        "oathkeeper": {"name": "Oathkeeper", "gifts": ["thorns", "resolve", "riposte"]},
+        "avenger": {"name": "Avenger", "gifts": ["rage", "backstab", "cleave"]},
+    },
+    "necromancer": {
+        "deathcaller": {"name": "Deathcaller", "gifts": ["arcane_surge", "cleave", "rage"]},
+        "bonewright": {"name": "Bonewright", "gifts": ["bulwark", "thorns", "resolve"]},
+    },
+    "monk": {
+        "ironfist": {"name": "Ironfist", "gifts": ["rage", "backstab", "cleave"]},
+        "stillwater": {"name": "Stillwater", "gifts": ["bulwark", "resolve", "thorns"]},
+    },
+    "druid": {
+        "wildheart": {"name": "Wildheart", "gifts": ["flurry", "cleave", "backstab"]},
+        "grovekeeper": {"name": "Grovekeeper", "gifts": ["bulwark", "drain", "resolve"]},
+    },
+    "warlock": {
+        "hexblade": {"name": "Hexblade", "gifts": ["riposte", "backstab", "cleave"]},
+        "pactbinder": {"name": "Pactbinder", "gifts": ["arcane_surge", "deadeye", "rage"]},
+    },
+    "bard": {
+        "skald": {"name": "Skald", "gifts": ["rage", "cleave", "resolve"]},
+        "loremaster": {"name": "Loremaster", "gifts": ["hex", "deadeye", "drain"]},
+    },
+}
+
+## S158: the path's blurb is CONTENT'S, not ours - data/lore_lines.json -> spec_text[calling][path].blurb
+## (C-237, keyed exactly as SPECS). The placeholder blurbs that lived in SPECS are deleted, so there is
+## one source. Read once and cached; a missing file or row reads "" rather than a stale copy.
+static var _spec_text_cache: Dictionary = {}
+static var _spec_text_loaded := false
+static func spec_blurb(cls: String, path: String) -> String:
+    if not _spec_text_loaded:
+        _spec_text_loaded = true
+        var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+        if f != null:
+            var d = JSON.parse_string(f.get_as_text())
+            if d is Dictionary and (d as Dictionary).get("spec_text") is Dictionary:
+                _spec_text_cache = (d as Dictionary)["spec_text"]
+    var by_path = _spec_text_cache.get(cls, {})
+    if not (by_path is Dictionary):
+        return ""
+    var row = (by_path as Dictionary).get(path, {})
+    if not (row is Dictionary):
+        return ""
+    return String((row as Dictionary).get("blurb", ""))
+
+static func spec_of(h: Dictionary) -> String:
+    var s := String(h.get("spec", ""))
+    return s if (SPECS.get(String(h.get("class", "")), {}) as Dictionary).has(s) else ""
+
+static func spec_row(h: Dictionary) -> Dictionary:
+    var s := spec_of(h)
+    if s == "":
+        return {}
+    return (SPECS[String(h.get("class", ""))] as Dictionary)[s]
+
+## what the hero is CALLED - the path's name once chosen ("Guardian", not "knight")
+static func calling_of(h: Dictionary) -> String:
+    var row := spec_row(h)
+    return String(row["name"]) if not row.is_empty() else String(h.get("class", ""))
+
+## the gifts the path has handed over by this level (in unlock order)
+static func spec_gifts(h: Dictionary) -> Array:
+    var out: Array = []
+    var row := spec_row(h)
+    if row.is_empty():
+        return out
+    var lvl := int(h.get("level", 1))
+    var g: Array = row["gifts"]
+    for i in mini(g.size(), SPEC_GIFTS_AT.size()):
+        if lvl >= int(SPEC_GIFTS_AT[i]):
+            out.append(String(g[i]))
+    return out
+
+## S156: SYSTEM 40's REMAINDER - the bespoke behaviours. Each path whose blurb promises a way of
+## fighting carries ONE way, live in delve.gd from the moment the path is chosen (SPEC_AT):
+##   taunt      - creatures within TAUNT_R go for this hero instead of the nearest
+##   trapsense  - once a floor, the first trap the party meets is read before it is walked on
+##   mend_party - once a floor, when a delver drops under a third, the whole party is mended
+##   death_ward - a second death save in the same delve
+##   aura       - while this hero stands, the whole party's blows land harder
+## Paths not listed here fight through their gifts alone.
+const SPEC_WAYS := {
+    "guardian": "taunt", "bastion": "taunt", "oathkeeper": "taunt",
+    "tracker": "trapsense", "strider": "trapsense", "loremaster": "trapsense",
+    "healer": "mend_party", "hospitaller": "mend_party", "grovekeeper": "mend_party",
+    "stillwater": "death_ward", "bonewright": "death_ward", "abjurer": "death_ward",
+    "chieftain": "aura", "skald": "aura",
+}
+
+static func spec_way(h: Dictionary) -> String:
+    return String(SPEC_WAYS.get(spec_of(h), ""))
+
+## for !paths: both roads for this hero's calling, and what each gives first
+func paths_line(user_id: String) -> String:
+    var h := get_hero(user_id)
+    if h.is_empty():
+        return "No hero yet - type !enlist to join the valley."
+    var opts: Dictionary = SPECS.get(String(h["class"]), {})
+    if opts.is_empty():
+        return "%s's calling has no paths yet." % h["name"]
+    if spec_of(h) != "":
+        return "%s walks the %s's road for good - %s" % [h["name"], calling_of(h), spec_blurb(String(h["class"]), spec_of(h))]
+    var parts: Array = []
+    for k: String in opts:
+        var row: Dictionary = opts[k]
+        parts.append("%s: %s (first gift %s)" % [row["name"], spec_blurb(String(h["class"]), k), ability_word(String((row["gifts"] as Array)[0]))])
+    var when := ("at level %d" % SPEC_AT) if int(h["level"]) < SPEC_AT else "now"
+    return "%s the %s may choose %s, and only once - %s" % [h["name"], h["class"], when, "  |  ".join(parts)]
+
+## for !specialize <path>. PERMANENT: a second call is refused, and so is a retrain afterwards.
+func specialize(user_id: String, path: String) -> String:
+    var h := get_hero(user_id)
+    if h.is_empty():
+        return "No hero yet - type !enlist to join the valley."
+    if not bool(h.get("alive", true)):
+        return "%s is dead. !reroll to raise a new hero." % h["name"]
+    if spec_of(h) != "":
+        return "%s is already a %s, and that is for good." % [h["name"], calling_of(h)]
+    var opts: Dictionary = SPECS.get(String(h["class"]), {})
+    var key := path.strip_edges().to_lower()
+    if not opts.has(key):
+        var names: Array = []
+        for k: String in opts:
+            names.append(String(opts[k]["name"]))
+        return "The %s's roads are %s." % [h["class"], " or ".join(names)]
+    if int(h["level"]) < SPEC_AT:
+        return "%s must reach level %d to choose a path (level %d now)." % [h["name"], SPEC_AT, int(h["level"])]
+    h["spec"] = key
+    var said: Array = []
+    for g: String in spec_gifts(h):
+        said.append("%s - %s" % [ability_word(g), ability_blurb(g)])
+    announced.emit("%s takes the %s's road. %s" % [h["name"], calling_of(h), spec_blurb(String(h["class"]), key)],
+        Color(0.98, 0.80, 0.40))
+    hero_moment.emit(user_id, "specialized", "your hero became a %s." % calling_of(h))
+    changed.emit(user_id)
+    return "%s is a %s now, for good. Learns %s." % [h["name"], calling_of(h), "; ".join(said)]
+
 static func ability_word(key: String) -> String:
     return String((ABILITY_WORDS.get(key, [key, ""]) as Array)[0])
 
@@ -816,6 +1100,9 @@ static func abilities_of(h: Dictionary) -> Array:
                 var k := String((src as Dictionary)[at])
                 if not out.has(k):
                     out.append(k)
+    for g: String in spec_gifts(h):     # S155: the chosen path's gifts so far
+        if not out.has(g):
+            out.append(g)
     return out
 
 ## what a level-up hands over at THIS level, so the announcement can name it
@@ -825,16 +1112,35 @@ static func unlocked_at(h: Dictionary, level: int) -> Array:
         var d: Dictionary = src
         if d.has(level):
             out.append(String(d[level]))
+    # S155: a chosen path's second and third gifts arrive on the level-up (the first arrives
+    # with the choice itself, in specialize())
+    var row := spec_row(h)
+    if not row.is_empty() and level != SPEC_AT:
+        var i := SPEC_GIFTS_AT.find(level)
+        if i >= 0 and i < (row["gifts"] as Array).size():
+            out.append(String(row["gifts"][i]))
     return out
 
 func kill(user_id: String, killed_by: String, floor_no: int, day: int) -> String:
+    # S161 / RULING sup-nov27-0209: a fall is no longer the end. The hero stays in
+    # `heroes`, alive, and wakes in town; the fall is recorded, gear is worn, and
+    # what was carried is left on the floor in a bag for the corpse run.
     var h := get_hero(user_id)
     if h.is_empty() or not bool(h["alive"]):
         return ""
-    h["alive"] = false
-    _rare_finds.erase(user_id)      # D70.2: the dead do not come home with anything
+    _rare_finds.erase(user_id)      # D70.2: the fallen do not come home with anything
     Sfx.sting()
+    h["deaths"] = int(h.get("deaths", 0)) + 1
+    var worn := 0
+    if int(h.get("delves_completed", 0)) >= DUR_GRACE_DELVES:
+        worn = DUR_BASE_LOSS + DUR_PER_FLOOR * maxi(0, floor_no)
+        for slot in ["weapon", "armour"]:
+            h["dur_" + slot] = maxi(0, int(h.get("dur_" + slot, 100)) - worn)
+    var bag := {}
+    if floor_no > 0:
+        bag = drop_bag(user_id, floor_no)
     fallen.push_front({
+        "uid": user_id, "rose": true,
         "name": h["name"], "class": h["class"], "level": int(h["level"]),
         "deepest": max(int(h["deepest"]), floor_no), "kills": int(h["kills"]),
         "killed_by": killed_by, "day": day,
@@ -844,17 +1150,178 @@ func kill(user_id: String, killed_by: String, floor_no: int, day: int) -> String
         fallen.resize(200)
     changed.emit(user_id)
     _e3po("viewer_down")       # D37: a viewer's hero fell - E3PO notes it
+    var tail := ""
+    if not bag.is_empty() and (int(bag["gold"]) > 0 or int(bag["potions"]) > 0 or int(bag["oil"]) > 0):
+        tail += " Your bag (%dg) lies on floor %d - !delve within the hour to fetch it." % [int(bag["gold"]), floor_no]
+    if worn > 0:
+        tail += " Gear worn to %d%%%s." % [durability(h, "weapon"), " - BROKEN, see the smith" if durability(h, "weapon") <= 0 or durability(h, "armour") <= 0 else ""]
     # D70.2: tell the OWNER, by login, in one line. killed_by is a monster/raider name the game made.
-    hero_moment.emit(user_id, "fell", ("your hero fell defending Bellmire, cut down by %s at level %d. !reroll to rise again." % [killed_by, int(h["level"])]) if floor_no <= 0 else ("your hero fell on floor %d to %s at level %d. !reroll to rise again." % [floor_no, killed_by, int(h["level"])]))
+    hero_moment.emit(user_id, "fell", (("your hero was cut down defending Bellmire by %s, and wakes in town." % killed_by) if floor_no <= 0 else ("your hero fell on floor %d to %s and wakes in town." % [floor_no, killed_by])) + tail)
     # A hero cut down in the town by a raider was being announced as "falls on
     # floor 0", because this line assumed every death happens underground.
-    # Raids account for 3-5 deaths per ten days, so that nonsense was on screen
-    # regularly. Above ground gets its own wording.
     if floor_no <= 0:
-        return "%s the %s is cut down defending Bellmire by %s. Level %d, %d kills. !reroll to rise again." \
-            % [h["name"], h["class"], killed_by, int(h["level"]), int(h["kills"])]
-    return "%s the %s falls on floor %d to %s. Level %d, %d kills. !reroll to rise again." \
-        % [h["name"], h["class"], floor_no, killed_by, int(h["level"]), int(h["kills"])]
+        return "%s the %s is cut down defending Bellmire by %s - and rises again. Fallen %d %s." \
+            % [h["name"], h["class"], killed_by, int(h["deaths"]), "time" if int(h["deaths"]) == 1 else "times"]
+    return "%s the %s falls on floor %d to %s - and wakes in Bellmire. Fallen %d %s." \
+        % [h["name"], h["class"], floor_no, killed_by, int(h["deaths"]), "time" if int(h["deaths"]) == 1 else "times"]
+
+## S161: carried gold and consumables leave the hero and lie on the floor. Banked gold
+## (System 25, not built yet) would be exempt; equipped gear never drops.
+func drop_bag(user_id: String, floor_no: int) -> Dictionary:
+    var h := get_hero(user_id)
+    if h.is_empty():
+        return {}
+    var bag := {"owner": user_id, "name": String(h["name"]), "floor": floor_no,
+        "gold": int(h.get("gold", 0)), "potions": int(h.get("potions", 0)),
+        "oil": int(h.get("oil", 0)), "t": int(Time.get_unix_time_from_system())}
+    h["gold"] = 0
+    h["potions"] = 0
+    h["oil"] = 0
+    bags.append(bag)
+    return bag
+
+## S161: a bag's state for `who` right now: "owner" (theirs, inside the hour),
+## "anyone" (past the hour, finders keepers), "locked" (someone else's, inside the
+## hour - visible, not takeable) or "gone" (past two hours).
+func bag_state(bag: Dictionary, who: String, now := -1) -> String:
+    var t := now if now >= 0 else int(Time.get_unix_time_from_system())
+    var age := t - int(bag.get("t", t))
+    if age >= BAG_LIFE_S:
+        return "gone"
+    if String(bag.get("owner", "")) == who:
+        return "owner" if age < BAG_OWNER_S else "anyone"
+    return "anyone" if age >= BAG_OWNER_S else "locked"
+
+## S161: `who` walks over the bags on `floor_no`; takes every one they may take and
+## returns the total. Expired bags are swept. The delve-side walk-over is the next slice.
+func take_bags(who: String, floor_no: int, now := -1) -> Dictionary:
+    var h := get_hero(who)
+    var got := {"gold": 0, "potions": 0, "oil": 0, "bags": 0}
+    var keep := []
+    for bag: Dictionary in bags:
+        var st := bag_state(bag, who, now)
+        if st == "gone":
+            continue
+        if int(bag["floor"]) == floor_no and not h.is_empty() and st in ["owner", "anyone"]:
+            for k in ["gold", "potions", "oil"]:
+                got[k] = int(got[k]) + int(bag[k])
+                h[k] = int(h.get(k, 0)) + int(bag[k])
+            got["bags"] = int(got["bags"]) + 1
+            continue
+        keep.append(bag)
+    bags = keep
+    if int(got["bags"]) > 0:
+        changed.emit(who)
+    return got
+
+## S161: delves finished, for the grace period (first 3 delves wear no gear).
+func note_delve_done(user_id: String) -> void:
+    var h := get_hero(user_id)
+    if not h.is_empty():
+        h["delves_completed"] = int(h.get("delves_completed", 0)) + 1
+
+# ------------------------------------------------------- S165: parties (System 42b, engine half)
+# DIRECTIVE sup-nov27-1844. A party is keyed by its LEADER's uid. It survives a delve ending and
+# lasts until the leader disbands it or leaves (a leader leaving dissolves it). Members are uids in
+# join order, leader first. Invites are uids the leader named; join needs an invite. In memory only:
+# a party is a sitting-together thing for one stream, not a save row (say so if Mr. E wants it kept).
+# Every call returns a line for chat; the command surface (chatcmd.gd) is the CHAT BOT's.
+const PARTY_CAP := 10           # Mr. E 18:44: no more than ten go down together
+var parties := {}               # leader uid -> {"members": [uid...], "invites": [uid...]}
+
+func _pname(uid: String) -> String:
+    var h := get_hero(uid)
+    return String(h.get("name", uid)) if not h.is_empty() else uid
+
+func party_of(uid: String) -> String:
+    ## the leader uid of the party uid is in, or "" when none
+    for lead in parties:
+        if (parties[lead]["members"] as Array).has(uid):
+            return String(lead)
+    return ""
+
+func party_members(uid: String) -> Array:
+    var lead := party_of(uid)
+    return (parties[lead]["members"] as Array).duplicate() if lead != "" else []
+
+func party_create(uid: String) -> String:
+    if get_hero(uid).is_empty():
+        return "You have no hero yet."
+    var lead := party_of(uid)
+    if lead == uid:
+        return "You already lead a party."
+    if lead != "":
+        return "You are already in %s's party. !party leave first." % _pname(lead)
+    parties[uid] = {"members": [uid], "invites": []}
+    return "%s gathers a party. !party invite <name> to bring friends." % _pname(uid)
+
+func party_invite(uid: String, who: String) -> String:
+    if party_of(uid) != uid:
+        return "Only a party's leader can invite. !party to start one."
+    if get_hero(who).is_empty():
+        return "No hero by that name."
+    if who == uid:
+        return "You are already in your own party."
+    var p: Dictionary = parties[uid]
+    if (p["members"] as Array).size() >= PARTY_CAP:
+        return "Your party is full - ten is the most the scar takes together."
+    if party_of(who) != "":
+        return "%s is already in a party." % _pname(who)
+    if not (p["invites"] as Array).has(who):
+        (p["invites"] as Array).append(who)
+    return "%s invites %s. !party join %s to accept." % [_pname(uid), _pname(who), _pname(uid)]
+
+func party_join(uid: String, lead: String) -> String:
+    if get_hero(uid).is_empty():
+        return "You have no hero yet."
+    if not parties.has(lead):
+        return "No party led by that name."
+    if party_of(uid) != "":
+        return "You are already in a party. !party leave first."
+    var p: Dictionary = parties[lead]
+    if not (p["invites"] as Array).has(uid):
+        return "%s has not invited you." % _pname(lead)
+    if (p["members"] as Array).size() >= PARTY_CAP:
+        return "%s's party is full." % _pname(lead)
+    (p["invites"] as Array).erase(uid)
+    (p["members"] as Array).append(uid)
+    return "%s joins %s's party (%d of %d)." % [_pname(uid), _pname(lead), (p["members"] as Array).size(), PARTY_CAP]
+
+func party_leave(uid: String) -> String:
+    var lead := party_of(uid)
+    if lead == "":
+        return "You are not in a party."
+    if lead == uid:
+        parties.erase(uid)
+        return "%s leaves, and the party breaks up." % _pname(uid)
+    (parties[lead]["members"] as Array).erase(uid)
+    return "%s leaves %s's party." % [_pname(uid), _pname(lead)]
+
+func party_kick(uid: String, who: String) -> String:
+    if party_of(uid) != uid:
+        return "Only a party's leader can do that."
+    if who == uid:
+        return "You cannot kick yourself. !party disband ends the party."
+    var m: Array = parties[uid]["members"]
+    if not m.has(who):
+        return "%s is not in your party." % _pname(who)
+    m.erase(who)
+    return "%s is turned out of %s's party." % [_pname(who), _pname(uid)]
+
+func party_disband(uid: String) -> String:
+    if party_of(uid) != uid:
+        return "Only a party's leader can do that."
+    parties.erase(uid)
+    return "%s disbands the party." % _pname(uid)
+
+func party_line(uid: String) -> String:
+    var lead := party_of(uid)
+    if lead == "":
+        return "You are not in a party. !party to start one."
+    var names: Array = []
+    for m in parties[lead]["members"]:
+        names.append(_pname(String(m)))
+    return "%s's party (%d of %d): %s." % [_pname(lead), names.size(), PARTY_CAP, ", ".join(names)]
 
 # --------------------------------------------------------------- leaderboard
 # ------------------------------------------------------- the guild roll
@@ -892,6 +1359,140 @@ func rank_row(h: Dictionary) -> Dictionary:
 func rank_of(h: Dictionary) -> String:
     return String(rank_row(h)["title"])
 
+# ------------------------------------------------ S167 SYSTEM 43: the S-F ladder
+# DIRECTIVE sup-nov27-1856. A SECOND axis beside the guild roll above, not a rename of it: the
+# roll's titles (Unproven..Grandmaster) still buy the forge rate and the stores; the LETTER is the
+# adventurer's ranking, and it is what quest boards and the open queue gate on. Every new hero is
+# F. The score is a composite and it is computed LIVE off the sheet, never stored - so it CAN go
+# down: a hero who loses gear to a death or to wear drops the gear term at once.
+#   solo_deepest - the deepest floor reached ALONE (!solo). The primary driver: it proves the
+#                  player, not the party, so it carries the heaviest weight.
+#   kills        - every kill, 1 each.
+#   minibosses   - the elites put down while this hero stood in the party.
+#   lords        - the eight lords put down while this hero stood in the party.
+#   gear         - weapon tier + armour tier, as carried right now.
+const LETTER_W := {"solo_deepest": 12, "kills": 1, "minibosses": 15, "lords": 60, "gear": 10}
+const LETTER_RANKS := [
+    {"letter": "F", "at": 0},
+    {"letter": "E", "at": 40},
+    {"letter": "D", "at": 120},
+    {"letter": "C", "at": 280},
+    {"letter": "B", "at": 520},
+    {"letter": "A", "at": 900},
+    {"letter": "S", "at": 1500},
+]
+
+func letter_parts(h: Dictionary) -> Dictionary:
+    return {
+        "solo_deepest": int(h.get("solo_deepest", 0)), "kills": int(h.get("kills", 0)),
+        "minibosses": int(h.get("minibosses", 0)), "lords": int(h.get("lords", 0)),
+        "gear": int(h.get("weapon", 0)) + int(h.get("armour", 0)),
+    }
+
+func letter_score(h: Dictionary) -> int:
+    var parts := letter_parts(h)
+    var sc := 0
+    for k: String in LETTER_W:
+        sc += int(parts[k]) * int(LETTER_W[k])
+    return sc
+
+## 0 = F .. 6 = S
+func letter_index(h: Dictionary) -> int:
+    var sc := letter_score(h)
+    var idx := 0
+    for i in range(LETTER_RANKS.size()):
+        if sc >= int(LETTER_RANKS[i]["at"]):
+            idx = i
+    return idx
+
+func letter_rank(h: Dictionary) -> String:
+    return String(LETTER_RANKS[letter_index(h)]["letter"])
+
+## {} at S; otherwise the next letter, its threshold and the points still owed.
+func letter_next(h: Dictionary) -> Dictionary:
+    var i := letter_index(h)
+    if i >= LETTER_RANKS.size() - 1:
+        return {}
+    var nx: Dictionary = LETTER_RANKS[i + 1]
+    return {"letter": String(nx["letter"]), "at": int(nx["at"]), "need": int(nx["at"]) - letter_score(h)}
+
+## The open queue's band: one letter below, the hero's own, one above (S: A/S, F: E/F).
+func letter_band(h: Dictionary) -> Array:
+    var i := letter_index(h)
+    var out := []
+    for j in range(maxi(0, i - 1), mini(LETTER_RANKS.size() - 1, i + 1) + 1):
+        out.append(String(LETTER_RANKS[j]["letter"]))
+    return out
+
+## Open-queue matching: two heroes may share a PUBLIC delve only within one letter. Private
+## parties bypass this by not asking it.
+func letters_match(a: Dictionary, b: Dictionary) -> bool:
+    return absi(letter_index(a) - letter_index(b)) <= 1
+
+func note_solo_floor(user_id: String, floor_no: int) -> void:
+    var h := get_hero(user_id)
+    if h.is_empty(): return
+    if floor_no > int(h.get("solo_deepest", 0)):
+        h["solo_deepest"] = floor_no
+        _letter_check(user_id, h)
+
+func note_miniboss(user_id: String) -> void:
+    var h := get_hero(user_id)
+    if h.is_empty(): return
+    h["minibosses"] = int(h.get("minibosses", 0)) + 1
+    _letter_check(user_id, h)
+
+func note_lord(user_id: String) -> void:
+    var h := get_hero(user_id)
+    if h.is_empty(): return
+    h["lords"] = int(h.get("lords", 0)) + 1
+    _letter_check(user_id, h)
+
+## The letter is recomputed on every record call (award, a floor alone, an elite, a lord) and
+## said out loud when it moves - up OR down. `letter` on the sheet is only the last one SAID.
+func _letter_check(user_id: String, h: Dictionary) -> void:
+    var now := letter_rank(h)
+    var was := String(h.get("letter", "F"))
+    h["letter"] = now
+    if now == was:
+        return
+    var was_i := 0
+    for i in range(LETTER_RANKS.size()):
+        if String(LETTER_RANKS[i]["letter"]) == was:
+            was_i = i
+    var up := letter_index(h) > was_i
+    if up:
+        announced.emit("%s is ranked %s by the Adventurer's Guild." % [h["name"], now], Color(0.98, 0.90, 0.52))
+        hero_moment.emit(user_id, "rank", "your hero is now %s-rank." % now)
+    else:
+        announced.emit("%s slips to %s-rank." % [h["name"], now], Color(0.85, 0.70, 0.55))
+        hero_moment.emit(user_id, "rank", "your hero slipped to %s-rank." % now)
+    letter_changed.emit(user_id, was, now)
+
+## The by_key feed for the HUB and HUD (published the way miniboss_feed is: read rows, never
+## reach into roster dicts). Keyed by the hero's display name, which the payload already carries.
+func rank_feed() -> Dictionary:
+    var by_key := {}
+    var counts := {}
+    for r: Dictionary in LETTER_RANKS:
+        counts[String(r["letter"])] = 0
+    for id: String in heroes:
+        var h: Dictionary = heroes[id]
+        if not bool(h.get("alive", false)):
+            continue
+        var l := letter_rank(h)
+        counts[l] = int(counts[l]) + 1
+        var nx := letter_next(h)
+        by_key[String(h.get("name", "?"))] = {
+            "letter": l, "score": letter_score(h), "parts": letter_parts(h),
+            "next": String(nx.get("letter", "")), "need": int(nx.get("need", 0)),
+            "band": letter_band(h),
+        }
+    var ladder := []
+    for i in range(LETTER_RANKS.size() - 1, -1, -1):
+        ladder.append({"letter": String(LETTER_RANKS[i]["letter"]), "at": int(LETTER_RANKS[i]["at"])})
+    return {"v": 1, "ladder": ladder, "weights": LETTER_W, "counts": counts, "by_key": by_key}
+
 func leaderboard(kind := "deepest", n := 10) -> Array:
     var rows := []
     for id: String in heroes:
@@ -903,6 +1504,8 @@ func leaderboard(kind := "deepest", n := 10) -> Array:
             "deepest": int(h["deepest"]), "gold": int(h["gold"]),
             "kills": int(h["kills"]), "level": int(h["level"])})
     for f: Dictionary in fallen:
+        if heroes.has(String(f.get("uid", ""))):
+            continue          # S161: a fall the hero rose from is a war record, not a board row
         rows.append({"name": f["name"], "alive": false, "rank": rank_of(f),
             "standing": standing(f),
             "deepest": int(f["deepest"]), "gold": 0,
@@ -1064,7 +1667,7 @@ func describe(user_id: String) -> String:
     return ("%s the %s, %s, level %d  |  AC %d  HP %d  prof %s  to-hit %s  |  %s" +
             "  |  saves %s  |  %s, %s  |  %d potions, %d oil, %d gold" +
             "  |  deepest floor %d, %d kills") \
-        % [h["name"], "%s %s" % [species_of(h), h["class"]], rank_of(h), int(h["level"]),
+        % [h["name"], "%s %s" % [species_of(h), calling_of(h)], rank_of(h), int(h["level"]),
            armour_class(h), int(max_hp(h)), sign_str(prof(h)),
            sign_str(attack_bonus(h)), _stat_line(h["stats"]), save_line(h),
            "%s (%s)" % [weapon_name(h), dice_str(h)], ARMOUR[int(h["armour"])]["name"],
@@ -1090,7 +1693,7 @@ func save_all() -> void:
         push_warning("roster: cannot write %s" % SAVE_PATH)
         return
     f.store_string(JSON.stringify({"heroes": heroes, "fallen": fallen,
-        "patrons": patrons}, "  "))
+        "patrons": patrons, "bags": bags}, "  "))
     f.close()
 
 func load_all() -> void:
@@ -1112,6 +1715,7 @@ func load_all() -> void:
         if not h.has("oil"):
             h["oil"] = 2
     fallen = d.get("fallen", [])
+    bags = d.get("bags", [])
     patrons = d.get("patrons", {})
 
 

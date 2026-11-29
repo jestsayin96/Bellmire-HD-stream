@@ -17,6 +17,9 @@
 
 const URL_SNAPSHOT = "https://paaukwaffaamazgrndbv.supabase.co/rest/v1/snapshot?select=payload,updated_at";
 const KEY = "sb_publishable_q2Kn3weLLeYYXGAiow_4vw_3serNQlc";
+// The auth endpoints (settings, token, authorize) need the legacy anon JWT, not the publishable key.
+// The REST endpoints (snapshot, suggestions, hub_actions) accept either. Both are public/non-secret.
+const AUTH_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBhYXVrd2FmZmFhbWF6Z3JuZGJ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0NTEyMjksImV4cCI6MjExMDAyNzIyOX0.LVJczQ48ucqawKmb0y-PjBvZyop9tO9R_9s2RcxZXpI";
 const REFRESH_MS = 60000;      // the game publishes every 60 s
 const STALE_MIN = 5;           // past this, the town has gone quiet (the game is likely off)
 const TIMEOUT_MS = 12000;      // a fetch that hangs is a failed fetch
@@ -341,6 +344,7 @@ function render(p) {
   try { renderState(t, p); } catch (e) { /* the new tab must never break the rest of the page */ }
   renderRoll(arr(p.guild_roll));
   renderFallen(arr(p.fallen));
+  try { renderBags(p.bags); } catch (e) { /* the bag map must never break the rest of the page */ }
   renderCommands(p.commands);
   renderRolls(p.rolls);
   renderLore();
@@ -962,6 +966,9 @@ function heroCard(h, isOpen, isMine) {
   meta.append(what, quick);
   idb.append(meta);
   if (h.title) idb.append(el("span", "htitle", h.title));
+  // S157 / System 40: the specialization's display name; "" (unspecialized) draws nothing
+  const specTxt = typeof h.spec_name === "string" ? h.spec_name.trim() : "";
+  if (specTxt) idb.append(el("span", "hspec", specTxt));
   const coa = coat(h.name, "md");
   coa.classList.add("hcoa");
   sum.append(sg, idb, coa);
@@ -1091,6 +1098,8 @@ function heroSheet(h, mode) {
   const lv = pickNum(h.level);
   const callingTxt = `${cap(h.species)} ${cap(h.class)}`.trim() || "Adventurer";
   who.append(el("div", "scall", callingTxt + (lv != null && lv > 0 ? ", level " + num(lv) : "") + (h.rank ? "  \u00b7  " + h.rank : "")));
+  const sheetSpec = typeof h.spec_name === "string" ? h.spec_name.trim() : "";
+  if (sheetSpec) who.append(el("div", "sspec", "Path of the " + sheetSpec));
   sid.append(who);
   if (!fallen) {
     // H11: pin this hero as "mine" so it is easy to find next visit
@@ -1190,6 +1199,16 @@ function heroSheet(h, mode) {
   const svTxt = h.saves ? String(h.saves) : "";
   sv.append(kv("Saves", svTxt ? svTxt : el("span", "gapnote", "not published")));
   if (!svTxt) gaps.push("saving throws");
+  // S162 wear and repair: numbers only (pickNum), so nothing here is a snapshot string. 0-100 durability,
+  // the fall counter, and the smithy's price to mend both. Missing keys read as "not published".
+  if (!fallen) {
+    const dw = pickNum(h.dur_weapon), da = pickNum(h.dur_armour), nd = pickNum(h.deaths), rp = pickNum(h.repair);
+    const wear = (v) => v == null ? el("span", "gapnote", "not published") : Math.max(0, Math.min(100, Math.round(v))) + "% sound";
+    sv.append(kv("Weapon wear", wear(dw)), kv("Armour wear", wear(da)));
+    sv.append(kv("Falls", nd == null ? el("span", "gapnote", "not published") : (nd > 0 ? "Fell " + num(nd) + (nd === 1 ? " time" : " times") : "Never fallen")));
+    sv.append(kv("Repair price", rp == null ? el("span", "gapnote", "not published") : (rp > 0 ? num(rp) + " gold at the smithy" : "Nothing to mend")));
+    if (dw == null && da == null) gaps.push("gear wear and repair price");
+  }
   cb.append(sv);
   sheet.append(cb);
 
@@ -1331,6 +1350,60 @@ function fallenRow(label, value, cls) {
   const row = el("div", "gfact" + (cls ? " " + cls : ""));
   row.append(el("span", "gk", label), el("span", "gv", value));
   return row;
+}
+// S162 / System 33: the corpse-run bags, drawn as skull markers grouped by floor (the hub has no
+// tile map, so the floors ARE the map: shallow to deep). Every number goes through pickNum and is
+// clamped; every string through ctrlStrip + el(). `open` is only ever true when it is the boolean
+// true. Nothing from the snapshot becomes markup, a URL or a style.
+function bagLeft(s) {
+  if (s == null) return "unknown";
+  const m = Math.floor(s / 60);
+  if (m < 1) return "under a minute";
+  return m >= 60 ? Math.floor(m / 60) + "h " + (m % 60) + "m" : m + " min";
+}
+function renderBags(raw) {
+  const box = $("bagsBox");
+  if (!box) return;
+  box.replaceChildren();
+  if (!Array.isArray(raw)) { box.append(el("p", "empty", "Corpse bags: not published yet.")); return; }
+  const rows = [];
+  for (const b of raw.slice(0, 40)) {
+    if (b == null || typeof b !== "object") continue;
+    const nz = (v) => { const x = pickNum(v); return x != null && x >= 0 ? Math.min(Math.round(x), 999999999) : null; };
+    rows.push({ name: ctrlStrip(nameOf(b)).slice(0, 40) || "Someone", floor: nz(b.floor), gold: nz(b.gold), potions: nz(b.potions),
+      oil: nz(b.oil), ownerLeft: nz(b.owner_left_s), left: nz(b.left_s), open: b.open === true });
+  }
+  const head = el("h3", "st-h", "Bags left below ");
+  head.append(el("small", null, rows.length ? rows.length + (rows.length === 1 ? " bag" : " bags") : ""));
+  box.append(head);
+  if (!rows.length) { box.append(el("p", "empty", "No one has left a bag in the dark. The floors are clear.")); return; }
+  const floors = new Map();
+  for (const r of rows) { const k = r.floor == null ? -1 : r.floor; if (!floors.has(k)) floors.set(k, []); floors.get(k).push(r); }
+  const list = el("ol", "bagmap");
+  for (const k of Array.from(floors.keys()).sort((a, b) => a - b)) {
+    const li = el("li", "bagfloor");
+    li.append(el("span", "bagfl", k < 0 ? "Floor ?" : "Floor " + num(k)));
+    const marks = el("ul", "bagmarks");
+    for (const r of floors.get(k)) {
+      const m = el("li", "bagmark" + (r.open ? " open" : ""));
+      m.append(icon("death", "bagskull"));
+      const body = el("span", "bagbody");
+      body.append(el("b", null, r.name + "'s bag"));
+      const loot = [];
+      if (r.gold) loot.push(num(r.gold) + " gold");
+      if (r.potions) loot.push(num(r.potions) + (r.potions === 1 ? " potion" : " potions"));
+      if (r.oil) loot.push(num(r.oil) + " oil");
+      body.append(el("span", "bagloot", loot.length ? loot.join(" · ") : "nothing of note"));
+      body.append(el("span", "bagstate", r.open
+        ? "Open to anyone" + (r.left != null ? " · gone in " + bagLeft(r.left) : "")
+        : "Owner only" + (r.ownerLeft != null ? " · open in " + bagLeft(r.ownerLeft) : "")));
+      m.append(body);
+      marks.append(m);
+    }
+    li.append(marks);
+    list.append(li);
+  }
+  box.append(list);
 }
 function renderFallen(fs) {
   $("nFallen").textContent = fs.length ? fs.length : "";
@@ -2703,7 +2776,7 @@ function openGuildChat() {
 // baked in as a const and not overridable at runtime. Clicking the button runs the
 // device grant below (per the Twitch docs); nothing contacts Twitch before the click.
 // The empty-id branch in twitchSignIn() is kept as a defensive fallback only.
-const TWITCH_CLIENT_ID = "mpblygfdxvdpnr0dvi3andjlvb4y0r";  // Bellmire Hub Login: PUBLIC client, device-code grant, chat scopes only. Not overridable at runtime.
+const TWITCH_CLIENT_ID = "vycakn50ijzi1qrcbzqo0xc9kh1h8h";  // Bellmire Guild Chat: PUBLIC client, device-code grant, chat scopes only. Not overridable at runtime.
 const TW_DEVICE = "https://id.twitch.tv/oauth2/device";
 const TW_TOKEN = "https://id.twitch.tv/oauth2/token";
 const TW_USERS = "https://api.twitch.tv/helix/users";
@@ -2722,9 +2795,12 @@ function signinSay(html, cls) {
 }
 
 async function twitchSignIn() {
+  // If the viewer has both spotlight AND a chat token, nothing more to do.
+  // If they only have the spotlight (from the Supabase bridge) but no token, run Device Code
+  // so they can also type in the guild chat.
+  if (twLogin && twToken) { highlightMyHero(twLogin); return; }
   if (twPolling) return;
   if (!TWITCH_CLIENT_ID) {
-    // defensive fallback: if the id were ever blanked, explain instead of calling Twitch
     signinSay("Twitch sign-in isn't set up yet — it needs Mr. E to register the app and add its client id. Until then, type your hero's name in the box below.", "gated");
     return;
   }
@@ -2734,12 +2810,9 @@ async function twitchSignIn() {
     const res = await fetch(TW_DEVICE, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
     if (!res.ok) throw new Error("Twitch said " + res.status);
     const d = await res.json();
-    // show the user code + where to enter it (textContent / createElement only)
     const strong = el("b", null, String(d.user_code || "").toUpperCase());
     const uri = String(d.verification_uri || "https://www.twitch.tv/activate");
     const link = el("a", "signinlink", uri.replace(/^https?:\/\//, ""));
-    // the link href is a Twitch verification URL from Twitch's own response, not snapshot data;
-    // still, only allow the known activate host to be clickable, else show it as text.
     if (/^https:\/\/(www\.)?twitch\.tv\//.test(uri)) { link.href = uri; link.target = "_blank"; link.rel = "noopener noreferrer"; }
     signinSay([document.createTextNode("Go to "), link, document.createTextNode(" and enter the code "), strong], "code");
     pollForToken(String(d.device_code || ""), Math.max(5, n0(d.interval) || 5), Date.now() + (n0(d.expires_in) || 600) * 1000);
@@ -3090,6 +3163,159 @@ function sigil(name, size) {
   return svg;
 }
 
+// BEAST_DEX:BEGIN (generated by web/tools/make_bestiary.py - do not edit by hand)
+// 67 chamber-holders; thumbnails 112x156 webp, 274896 bytes
+const BEAST_DEX = [
+  ["almoner", "Dolehand"],
+  ["badger", "Forestall"],
+  ["beadle", "Ordrik"],
+  ["bellman", "Tolburn"],
+  ["blower", "Deadair"],
+  ["boiler", "Scaldmere"],
+  ["changer", "Evenhand"],
+  ["collier", "Halfblow"],
+  ["comfitmaker", "Brindle"],
+  ["cook", "Blisterhand"],
+  ["crimp", "Oneshort"],
+  ["dauber", "Wetwall"],
+  ["dredger", "Finepass"],
+  ["drillmaster", "Karvok"],
+  ["drover", "Yokebane"],
+  ["dyer", "Venomshade"],
+  ["fanner", "Blastmere"],
+  ["fenman", "Bogwarden"],
+  ["ferryman", "Slackwater"],
+  ["fuller", "Wrynn"],
+  ["gaoler", "Shacklemaw"],
+  ["greener", "Corrodan"],
+  ["harrowman", "Overturn"],
+  ["hooper", "Hoopfast"],
+  ["hurdleman", "Bramblejaw"],
+  ["iceman", "Hoarback"],
+  ["jointer", "Halvrek"],
+  ["leech", "Gulworth"],
+  ["loader", "Millstone"],
+  ["mealman", "Whitedamp"],
+  ["moulder", "Ashform"],
+  ["nightman", "Nightwork"],
+  ["overlooker", "Velrick"],
+  ["panner", "Onceround"],
+  ["paviser", "Shieldmaw"],
+  ["pitman", "Underfoot"],
+  ["pledgeman", "Heldfast"],
+  ["porter", "Drudgewall"],
+  ["pressman", "Crushwright"],
+  ["quartermaster", "Wardgrim"],
+  ["rammer", "Breachar"],
+  ["ratcatcher", "Skivven"],
+  ["reeve", "Lockwarden"],
+  ["relief", "Watchturn"],
+  ["roper", "Drawtight"],
+  ["scraper", "Scourstone"],
+  ["scrapwright", "Ironhyde"],
+  ["sealer", "Leadbite"],
+  ["sexton", "Gravrik"],
+  ["sluicekeeper", "Rothenwell"],
+  ["snarer", "Griplash"],
+  ["snuffer", "Duskhollow"],
+  ["sower", "Thorncast"],
+  ["stackman", "Huskpile"],
+  ["stiltman", "Downfast"],
+  ["stoker", "Cindrak"],
+  ["stopper", "Chokewell"],
+  ["straker", "Everyhand"],
+  ["strickler", "Murkspit"],
+  ["tallyman", "Velmok"],
+  ["tanner", "Flenscar"],
+  ["tapster", "Dregsallow"],
+  ["thatcher", "Lastcourse"],
+  ["timberman", "Deadfall"],
+  ["tither", "Tenthpart"],
+  ["weigher", "Trueweight"],
+  ["winder", "Haulback"],
+];
+// BEAST_DEX:END
+
+// ---- System 41 section 1: the chamber-holders, with PER-VIEWER DISCOVERY. SECURITY: the key and the portrait path come ONLY from
+// BEAST_DEX above (page constants, generated); a snapshot value never builds a path - it can only choose which listed key is drawn,
+// and every string a snapshot sends (mechanic, drops) is text through el(). Tiers, as Mr. E specified:
+//   0 undiscovered: silhouette + "???"   1 faced: name   2 survived: mechanic   3 killed: drops   4 five kills: the full entry
+// The viewer's record is read from THEIR pinned hero: hero.beasts = {<key>: {faced, survived, killed}} (publisher contract, read
+// defensively; today the publisher sends none). The browser's own remembered Chronicle can lift a beast to tier 1 (named) and no
+// further - a headline is not a fight. Global p.bestiary[<key>] numbers/text are shown only at tier 2+.
+const BEAST_FULL_KILLS = 5;
+function viewerBeastRec(p, key) {
+  const mine = getMyHero().toLowerCase();
+  if (!mine || !p) return null;
+  for (const h of arr(p.heroes)) {
+    if (!h || String(h.name || "").toLowerCase() !== mine) continue;
+    const bs = h.beasts && typeof h.beasts === "object" ? h.beasts : null;
+    if (!bs || !Object.prototype.hasOwnProperty.call(bs, key) || !bs[key] || typeof bs[key] !== "object") return null;
+    return bs[key];
+  }
+  return null;
+}
+function beastTierFor(b, p, rows) {
+  if (b.kind !== "deep") return 4;
+  const rec = viewerBeastRec(p, b.mb);
+  const f = rec ? beastNum(rec.faced) : null, sv = rec ? beastNum(rec.survived) : null, k = rec ? beastNum(rec.killed) : null;
+  let t = 0;
+  if (f) t = 1;
+  if (sv) t = 2;
+  if (k) t = 3;
+  if (k >= BEAST_FULL_KILLS) t = 4;
+  if (t === 0 && beastMentions(rows || chronMem, b.terms).n) t = 1;
+  return t;
+}
+const BEAST_TIER_FLAG = ["Undiscovered", "Faced", "Survived", "Killed", "Full entry"];
+function beastPortrait(b, tier) {
+  const img = document.createElement("img");
+  img.className = "beast-pic" + (tier ? "" : " beast-sil");
+  img.src = "icons/beasts/" + b.mb + ".webp";       // b.mb is a BEAST_DEX constant, never a snapshot value
+  img.alt = tier ? b.name : "";
+  img.width = 112; img.height = 156; img.loading = "lazy"; img.decoding = "async";
+  return img;
+}
+function deepBeastCard(b, p, rows, stats) {
+  const tier = beastTierFor(b, p, rows);
+  const card = el("article", "beast deep tier-" + tier + (tier ? " met" : " rumour"));
+  card.tabIndex = 0;
+  card.append(beastPortrait(b, tier));
+  const hb = el("div", "beast-hb");
+  hb.append(el("h3", "beast-name", tier ? b.name : "???"));
+  hb.append(el("span", "beast-kind", "Chamber-holder"));
+  card.append(hb);
+  card.append(el("span", "beast-flag" + (tier ? " met" : ""), BEAST_TIER_FLAG[tier]));
+  const rec = viewerBeastRec(p, b.mb);
+  if (tier === 0) { card.append(el("p", "beast-veil", "A shape in the dark. Face it and the guild learns its name.")); return card; }
+  if (tier === 1) { card.append(el("p", "beast-veil", "Named, not understood. Survive an encounter to learn how it fights.")); }
+  if (tier >= 2) {
+    const m = stats && typeof stats.mechanic === "string" ? stats.mechanic : "";
+    card.append(el("p", m ? "beast-intro" : "beast-veil", m || "How it fights has not been written down yet."));
+  }
+  if (tier >= 3) {
+    const d = stats && Array.isArray(stats.drops) ? stats.drops.filter((x) => typeof x === "string").slice(0, 12) : [];
+    card.append(el("p", "beast-camp", d.length ? "Drops: " + d.join(", ") : "What it drops has not been written down yet."));
+  } else if (tier >= 1) {
+    card.append(el("p", "beast-veil", "Its spoils stay hidden until you kill it."));
+  }
+  const facts = el("dl", "beast-facts");
+  const add = (k, v) => { facts.append(el("dt", "", k), el("dd", "", v)); };
+  if (rec) {
+    const f = beastNum(rec.faced), k = beastNum(rec.killed);
+    if (f != null) add("You faced it", num(f) + (f === 1 ? " time" : " times"));
+    if (k != null) add("You killed it", num(k) + (k === 1 ? " time" : " times") + (tier < 4 ? " (" + num(Math.max(0, BEAST_FULL_KILLS - k)) + " more for the full entry)" : ""));
+  }
+  if (tier >= 2 && stats) {
+    const k = beastNum(stats.killed), d = beastNum(stats.deepest);
+    if (k != null) add("Heroes it has killed", num(k));
+    if (d != null) add("Deepest push against it", num(d));
+    if (typeof stats.standing === "boolean") add("Today", stats.standing ? "It stands" : "It is down");
+  }
+  if (facts.firstChild) card.append(facts);
+  return card;
+}
+
 const BEAST_RUMOURS = [
   "Whispers only. The guild has not stood before it.",
   "Heard of, never met - and the town would keep it so.",
@@ -3097,9 +3323,9 @@ const BEAST_RUMOURS = [
   "The sigil is all the guild has drawn of it so far.",
   "Spoken of low, behind the hand. Not yet faced.",
 ];
-const BEAST_KINDS = { lord: "A deep lord", named: "A named one", kin: "A kin of the deep" };
+const BEAST_KINDS = { deep: "A chamber-holder", lord: "A deep lord", named: "A named one", kin: "A kin of the deep" };
 let beastFilter = "all";
-const BEAST_CHIPS = [["all", "All"], ["lord", "Deep lords"], ["named", "Named ones"], ["kin", "Kin of the deep"]];
+const BEAST_CHIPS = [["all", "All"], ["deep", "Chamber-holders"], ["lord", "Deep lords"], ["named", "Named ones"], ["kin", "Kin of the deep"]];
 const MOCK_BEAST_CHRON = [
   { t: "boss", s: "The Hollow King came up the stair and the guild met it at the door.", at: new Date(Date.now() - 50 * 60000).toISOString() },
   { t: "boss", s: "Heroes fell to the Hollow King before the watch drove it back.", at: new Date(Date.now() - 7 * 3600000).toISOString() },
@@ -3182,6 +3408,7 @@ function beastBook() {
     for (const t of beastTerms(c.name)) f.terms.push(t);
   }
   for (const f of fam.values()) beasts.push(f);
+  for (const d of BEAST_DEX) beasts.push({ kind: "deep", key: "mb:" + d[0], mb: d[0], name: d[1], terms: beastTerms(d[1]), intro: "" });
   return beasts;
 }
 function renderBestiary(p) {
@@ -3207,14 +3434,14 @@ function renderBestiary(p) {
   const statOf = (key) => (snap && Object.prototype.hasOwnProperty.call(snap, key) && snap[key] && typeof snap[key] === "object") ? snap[key] : null;
   const beasts = beastBook();
   const shown = beasts.filter((b) => beastFilter === "all" || b.kind === beastFilter);
-  const metN = shown.filter((b) => beastMentions(rows, b.terms).n).length;
-  const note = el("p", "beast-count", num(metN) + " met, " + num(shown.length - metN) + " still rumour");
+  const metN = shown.filter((b) => b.kind === "deep" ? beastTierFor(b, p, rows) > 0 : beastMentions(rows, b.terms).n > 0).length;   // same test each card uses for Met/Rumour (a lord is only met if the Chronicle names it)
+  const note = el("p", "beast-count", num(metN) + " met, " + num(shown.length - metN) + " not yet met");
   box.append(note);
   const grid = el("div", "beast-grid");
   // met first, then rumours; stable inside each group
-  const ordered = shown.map((b, i) => ({ b, i, met: beastMentions(rows, b.terms).n ? 0 : 1 })).sort((x, y) => x.met - y.met || x.i - y.i);
+  const ordered = shown.map((b, i) => ({ b, i, met: beastTierFor(b, p, rows) ? 0 : 1 })).sort((x, y) => x.met - y.met || x.i - y.i);
   for (const o of ordered) {
-    try { const bc = beastCard(o.b, rows, statOf(o.b.key)); bc.dataset.bi = String(beasts.indexOf(o.b)); grid.append(bc); } catch (e) { /* one bad entry never blanks the book */ }
+    try { const bc = o.b.kind === "deep" ? deepBeastCard(o.b, p, rows, statOf(o.b.mb)) : beastCard(o.b, rows, statOf(o.b.key)); bc.dataset.bi = String(beasts.indexOf(o.b)); grid.append(bc); } catch (e) { /* one bad entry never blanks the book */ }
   }
   box.append(grid);
 }
@@ -4668,7 +4895,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","season","commands"];
+const TABS = ["watch","boards","state","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -4984,9 +5211,21 @@ const MOCK_JOURNAL = [
 function withMock(p) {
   const out = Object.assign({}, p);
   if (MOCK === "chronicle") out.chronicle = MOCK_CHRONICLE;
+  if (MOCK === "bags") {   // S162: corpse-run bags across floors, one open, hostile name on purpose
+    out.bags = [
+      { name: "<img src=x onerror=alert(1)>", floor: 4, gold: 212, potions: 2, oil: 1, owner_left_s: 1800, left_s: 5400, open: false },
+      { name: "Brum the Cooper", floor: 4, gold: 0, potions: 0, oil: 0, owner_left_s: 0, left_s: 900, open: true },
+      { name: "Pip", floor: 2, gold: 31, potions: 1, oil: 0, owner_left_s: 0, left_s: 3700, open: true }];
+  }
   if (MOCK === "bestiary") {         // H19: one met lord with real numbers, rumours, hostile name
     out.chronicle = MOCK_BEAST_CHRON;
-    out.bestiary = { hollow_king: { faced: 3, killed: 2, deepest: 7, standing: true } };
+    out.bestiary = { hollow_king: { faced: 3, killed: 2, deepest: 7, standing: true },
+      beadle: { mechanic: "It counts the party aloud and strikes whoever it counts last.", drops: ["Beadle's hat", "Beadle's ring"], killed: 41, deepest: 9, standing: true },
+      cook: { mechanic: "<b>Hostile</b> mechanic text stays literal.", drops: ["<img src=x onerror=alert(1)>"], killed: 3 } };
+    // System 41: one viewer's own record, one beast at every discovery tier (the viewer pins "Mockhero" to see it)
+    out.heroes = arr(out.heroes).concat([{ name: "Mockhero", class: "knight", level: 5, beasts: {
+      beadle: { faced: 9, survived: 6, killed: 5 }, cook: { faced: 4, survived: 2, killed: 1 }, bellman: { faced: 2, survived: 1, killed: 0 },
+      almoner: { faced: 1, survived: 0, killed: 0 } } }]);
   }
   if (MOCK === "sheets") {            // H20: bare L1 hero, kitted veteran, a fallen hero; hostile strings throughout
     out.heroes = MOCK_SHEET_HEROES; out.fallen = MOCK_SHEET_FALLEN; out.parties = MOCK_SHEET_PARTIES; out.chronicle = MOCK_SHEET_CHRON;
@@ -5071,7 +5310,7 @@ function withMock(p) {
     else if (MOCK === "satchel2") carry = { weight: 112, cap: 150, band: "heavily encumbered" };
     const me = { name: "mockviewer", class: "knight", species: "human", level: 4, rank: "Delver", standing: 12, ac: 15, hp: 30, gold: 120,
       kills: 3, deepest: 2, delves: 2, xp: 40, to_hit: 4, prof: 2, saves: "STR +4", stats: { str: 14, dex: 12, con: 13, int: 9, wis: 11, cha: 8 },
-      satchel: items, carry, where: "walking to The Smithy " + bad,
+      spec: "guardian", spec_name: "Guardian " + bad, dur_weapon: 42, dur_armour: 87.6, deaths: 3, repair: 118, satchel: items, carry, where: "walking to The Smithy " + bad,
       vault: MOCK === "satchel0" ? { slots: 12, items: [] } : { slots: 12, items: [{ name: bad + " Hoard", slot: "gem", weight: 0, sell: 500 }, { name: "Spare boots", slot: "armour", weight: 4, sell: 12 }] } };
     out.heroes = [me].concat(arr(p.heroes));
     out.orders = [{ who: "mockviewer", item: bad + " Helm", shop: "The Smithy", walker: "mockviewer" }, { who: "someone-else", item: "Loaf", shop: "The Provisioner" }];
@@ -5305,6 +5544,7 @@ function finderSearch(q) {
   }
   try {
     beastBook().forEach((b, i) => {
+      if (b.kind === "deep" && !beastTierFor(b, p, chronMem)) return;   // an undiscovered beast's name is not searchable
       let k = finderRank(b.name, q);
       for (const t of arr(b.terms)) { const kk = finderRank(t, q); if (kk >= 0 && (k < 0 || kk < k)) k = kk; }
       if (k >= 0) add("lord", { text: b.name, sub: BEAST_KINDS[b.kind] || "", i }, k);
@@ -5452,4 +5692,391 @@ function finderOpen(r) {
       if (f) { try { f.focus(); } catch (e) {} ev.preventDefault(); }
     }
   });
+})();
+
+// ===========================================================================
+// Suggestion Box (supervisor directive, 25 Nov 2026).
+// POSTs to Supabase's suggestions table via the REST API with the same
+// publishable key the snapshot uses. Anonymous INSERT is allowed by RLS;
+// no SELECT/UPDATE/DELETE. Client-side: 60-second cooldown between sends,
+// body length 10-2000, category required. No new CSP origin needed.
+// ===========================================================================
+(function () {
+  var form = document.getElementById("suggestForm");
+  if (!form) return;
+  var catEl  = document.getElementById("sugCat");
+  var bodyEl = document.getElementById("sugBody");
+  var userEl = document.getElementById("sugUser");
+  var btn    = document.getElementById("sugSend");
+  var stat   = document.getElementById("sugStatus");
+  var URL_SUG = "https://paaukwaffaamazgrndbv.supabase.co/rest/v1/suggestions";
+  var cooldown = false;
+
+  function setStatus(msg, ok) {
+    stat.textContent = msg;
+    stat.className = "suggest-status " + (ok ? "ok" : "err");
+  }
+
+  btn.addEventListener("click", async function () {
+    if (cooldown) { setStatus("Please wait a minute between submissions.", false); return; }
+    var cat  = catEl.value;
+    var body = bodyEl.value.trim();
+    var user = userEl.value.trim();
+    if (!cat) { setStatus("Pick a category.", false); catEl.focus(); return; }
+    if (body.length < 10) { setStatus("Description needs at least 10 characters.", false); bodyEl.focus(); return; }
+    if (body.length > 2000) { setStatus("Description is too long (2000 max).", false); bodyEl.focus(); return; }
+
+    btn.disabled = true;
+    setStatus("Sending…", true);
+    try {
+      var res = await fetch(URL_SUG, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: KEY,
+          Authorization: "Bearer " + KEY,
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify({ category: cat, body: body, username: user || "" })
+      });
+      if (!res.ok) throw new Error("server " + res.status);
+      setStatus("Sent! Thank you — Mr. E will see this.", true);
+      bodyEl.value = "";
+      catEl.value = "";
+      userEl.value = "";
+      cooldown = true;
+      setTimeout(function () { cooldown = false; btn.disabled = false; }, 60000);
+    } catch (e) {
+      setStatus("Could not send — try again in a moment.", false);
+      btn.disabled = false;
+    }
+  });
+})();
+
+// ===========================================================================
+// H33 - THE ROOM AT THE INN (sup-nov27-2340). The hub is the primary interface:
+// a viewer signs in with Twitch THROUGH SUPABASE AUTH (PKCE, no SDK, no new
+// script origin, no CSP change: the redirect is a navigation and the token
+// exchange goes to the supabase origin connect-src already allows), sees their
+// own hero, and files REQUESTS into the hub_actions queue that the game engine
+// polls. SECURITY, in addition to every invariant at the top of this file:
+//   - only the publishable key and the viewer's OWN session ever reach this file;
+//   - RLS is the authority (docs/HUB_SECURITY.md "H33"): this page never decides
+//     whose rows a viewer may touch, the database policy does;
+//   - an action is a REQUEST. The page shows queued / done / refused ONLY from the
+//     status column the engine writes, and never claims an outcome itself;
+//   - every string from the session, the snapshot or the queue (login, display
+//     name, engine messages, args) reaches the DOM through el() only. The token
+//     is never rendered, logged or put in a URL.
+// ===========================================================================
+(function roomAtTheInn() {
+  const ORIGIN = "https://paaukwaffaamazgrndbv.supabase.co";
+  const AUTH = ORIGIN + "/auth/v1", REST = ORIGIN + "/rest/v1";
+  const SKEY = "bellmire.auth", VKEY = "bellmire.pkce", POLL_MS = 10000, SEND_GAP_MS = 4000;
+  const QUEUE_CAP = 20;   // (the poll asks for 30 rows so 20 waiting ones can actually be seen; the list shows 15) mirrors the live insert policy (count of own queued rows < 20); RLS is still the authority
+  const root = $("roomBody"), stat = $("roomStatus");
+  if (!root) return;
+
+  // The kinds a viewer may file. Page-owned whitelist: the engine validates again and may refuse.
+  // Mirrors the 13 management commands + party named in the chat bot's B213b audit.
+  // Page-owned enums: a viewer PICKS these instead of typing them, so a typo can never become a refused request.
+  // The engine still validates (hub_actions.gd COUNTERS / respec); these are choices, not authority.
+  const COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
+  const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
+  const ACTIONS = [
+    { kind: "wear",        group: "Gear",     label: "Wear / swap an item",         args: [["item", "Item name"]] },
+    { kind: "dye",         group: "Gear",     label: "Dye an item",                 args: [["item", "Item name"], ["colour", "Colour"]] },
+    // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
+    // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
+    // row here when the engine grows a sell verb.
+    { kind: "buy",         group: "Shops",    label: "Buy at a counter",            args: [["counter", "Counter", COUNTERS], ["item", "Item name"]] },
+    { kind: "respec",      group: "Hero",     label: "Respec (change calling)",     args: [["calling", "New calling", CALLINGS]] },
+    { kind: "reroll",      group: "Hero",     label: "Reroll",                      args: [] },
+    { kind: "specialize",  group: "Hero",     label: "Specialize (once, for good)", args: [["path", "Path"]], confirm: true },
+    { kind: "party_invite",group: "Party",    label: "Invite to your party",        args: [["who", "Viewer name"]] },
+    { kind: "party_join",  group: "Party",    label: "Join a party",                args: [["who", "Leader's name"]] },
+    { kind: "party_leave", group: "Party",    label: "Leave your party",            args: [] },
+  ];
+  const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
+  let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
+
+  const say = (m, bad) => {
+    stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : "");
+    // "nearest" moves the page only when the line is partly off-screen (a very short window), never when it already shows.
+    if (m) { try { stat.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  };
+  const clean = (s, n) => ctrlStrip(s).slice(0, n || 60);
+
+  // ---- session store (per-viewer convenience; wrapped, may be unavailable)
+  function loadSession() { try { const s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s && s.access_token && s.refresh_token ? s : null; } catch (e) { return null; } }
+  function saveSession(s) { session = s; try { if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); } catch (e) {} }
+  const nowS = () => Math.floor(Date.now() / 1000);
+  function adopt(j) {
+    if (!j || typeof j.access_token !== "string" || typeof j.refresh_token !== "string") throw new Error("no session");
+    saveSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: nowS() + (+j.expires_in || 3600), user: j.user || (session && session.user) || null });
+  }
+  async function authCall(path, body) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    try {
+      const r = await fetch(AUTH + path, { method: "POST", headers: { "Content-Type": "application/json", apikey: AUTH_KEY }, body: JSON.stringify(body), signal: ctl.signal });
+      if (!r.ok) throw new Error("sign-in server " + r.status);
+      return await r.json();
+    } finally { clearTimeout(t); }
+  }
+  async function token() {
+    if (!session) return "";
+    if (session.expires_at - nowS() > 60) return session.access_token;
+    try { adopt(await authCall("/token?grant_type=refresh_token", { refresh_token: session.refresh_token })); return session.access_token; }
+    catch (e) {
+      // Only a server REFUSAL of the refresh token ends the session. A dropped connection or timeout keeps it,
+      // so a network blip never signs a viewer out; the next call simply tries the refresh again.
+      if (/^sign-in server 4\d\d$/.test(String(e && e.message))) saveSession(null);
+      return "";
+    }
+  }
+
+  // ---- PKCE
+  const b64u = (buf) => btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  async function login() {
+    try {
+      const v = b64u(crypto.getRandomValues(new Uint8Array(48)));
+      const ch = b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
+      try { sessionStorage.setItem(VKEY, v); } catch (e) { say("This browser will not let the page remember a sign-in step (private window?). Try a normal window.", true); return; }
+      const back = location.origin + location.pathname;
+      location.assign(AUTH + "/authorize?provider=twitch&flow_type=pkce&code_challenge=" + ch + "&code_challenge_method=s256&redirect_to=" + encodeURIComponent(back));
+    } catch (e) { say("Could not start sign-in in this browser.", true); }
+  }
+  async function finishLogin() {
+    const q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error_description");
+    if (!code && !err) return;
+    for (const k of ["code", "error", "error_code", "error_description"]) q.delete(k);
+    try { history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash); } catch (e) {}
+    setActiveTab("room");
+    if (err) { say("Sign-in was not completed: " + clean(err, 120), true); return; }
+    let v = ""; try { v = sessionStorage.getItem(VKEY) || ""; sessionStorage.removeItem(VKEY); } catch (e) {}
+    if (!v) { say("That sign-in link was not started from this browser. Press the sign-in button again.", true); return; }
+    try { adopt(await authCall("/token?grant_type=pkce", { auth_code: clean(code, 200), code_verifier: v })); say("Signed in."); }
+    catch (e) { say("Sign-in did not finish (" + clean(e.message, 60) + "). Press the button to try again.", true); }
+  }
+  async function logout() {
+    const t = session && session.access_token; saveSession(null); rows = []; clearInterval(pollT); pollT = 0;
+    if (t) { try { await fetch(AUTH + "/logout", { method: "POST", headers: { apikey: AUTH_KEY, Authorization: "Bearer " + t } }); } catch (e) {} }
+    paint();
+  }
+  async function probeAuth() {
+    try {
+      const r = await fetch(AUTH + "/settings", { headers: { apikey: AUTH_KEY } });
+      const j = r.ok ? await r.json() : null;
+      authOn = j && j.external ? !!j.external.twitch : false;
+    } catch (e) { authOn = null; }
+  }
+
+  // ---- identity: display only. The engine and RLS key on the verified Twitch id, never this string.
+  function who() {
+    const u = session && session.user, m = (u && u.user_metadata) || {};
+    return clean(m.preferred_username || m.user_name || m.name || m.full_name || "viewer", 40);
+  }
+  const myHeroRow = () => {
+    const w = who().toLowerCase(), hs = arr(last && last.payload && last.payload.heroes);
+    return hs.find((h) => h && nameOf(h).toLowerCase() === w) || null;
+  };
+
+  // ---- the order desk (hub_actions)
+  async function rest(path, opt) {
+    const t = await token(); if (!t) throw new Error("signed out");
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    try { return await fetch(REST + path, Object.assign({ signal: ctl.signal }, opt, { headers: Object.assign({ apikey: AUTH_KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" }, opt && opt.headers) })); }
+    finally { clearTimeout(tm); }
+  }
+  async function pull() {
+    if (!session) return;
+    try {
+      const r = await rest("/hub_actions?select=id,kind,args,status,result,created_at&order=created_at.desc&limit=30");
+      if (r.status === 404 || r.status === 400) { desk = "closed"; rows = []; }
+      else if (r.status === 401) { saveSession(null); }
+      else if (!r.ok) { desk = "error"; }
+      else { const j = await r.json(); rows = Array.isArray(j) ? j : []; desk = "open"; }
+    } catch (e) { if (desk !== "closed") desk = "error"; }
+    paint();
+  }
+  async function send(a, vals) {
+    if (busy) return;
+    if (Date.now() - lastSend < SEND_GAP_MS) { say("One moment between requests.", true); return; }
+    // The live policy (hub_actions_insert_own) refuses a 21st waiting request. Say so in words instead of "server 403".
+    if (rows.filter((r) => r && r.status === "queued").length >= QUEUE_CAP) { say("You already have " + QUEUE_CAP + " requests waiting for the town. Let some finish first.", true); return; }
+    const args = {};
+    for (const [k] of a.args) { const v = clean(vals[k], 60); if (!v) { say("Fill in every box first.", true); return; } args[k] = v; }
+    busy = true; lastSend = Date.now(); say("Sending your request…");
+    try {
+      const r = await rest("/hub_actions", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ kind: a.kind, args, viewer_login: who() }) });
+      if (!r.ok) throw new Error(r.status === 404 ? "closed" : r.status === 403 ? "refused" : "server " + r.status);
+      say("Request filed. It is a request, not a result: changes take effect in 15–30 seconds in-game, and only if the town accepts it. Watch the list below.");
+      pull();
+    } catch (e) { say(e.message === "closed" ? "The order desk is not open yet." : e.message === "refused" ? "The inn would not take that request (too many waiting, or your sign-in needs refreshing). Wait a moment, or sign in again." : "Could not file that request (" + clean(e.message, 40) + ").", true); }
+    finally { busy = false; }
+  }
+
+  // ---- painting. Everything below builds nodes with el(); nothing is markup.
+  const arguments_opts = (a, k) => { const d = a.args.find((x) => x[0] === k); return d && Array.isArray(d[2]) ? d[2] : null; };
+  function actionForm() {
+    const f = el("form", "room-form"); f.setAttribute("aria-label", "File a request with the inn");
+    const sel = el("select", "suggest-input suggest-select"); sel.id = "roomKind"; sel.setAttribute("aria-label", "What do you want done");
+    let g = "", og = null;
+    ACTIONS.forEach((a, i) => { if (a.group !== g) { g = a.group; og = el("optgroup"); og.label = g; sel.append(og); } const o = el("option", "", a.label); o.value = String(i); og.append(o); });
+    const slot = el("div", "room-args");
+    const inputs = {};
+    const draw = () => {
+      slot.replaceChildren(); for (const k in inputs) delete inputs[k];
+      const a = ACTIONS[+sel.value] || ACTIONS[0];
+      a.args.forEach(([k, lab]) => {
+        const opts = arguments_opts(a, k);
+        const l = el("label", "sat-lab", lab + " "); let i;
+        if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
+        else { i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; }
+        i.setAttribute("aria-label", lab);
+        inputs[k] = i; l.append(i); slot.append(l);
+        // wear / dye: the item box is bound to ONE persistent datalist of THIS viewer's own satchel names
+        // (a suggestion, not a rule - the engine still decides). Names are snapshot strings: option.value, never markup.
+        if (k === "item" && (a.kind === "wear" || a.kind === "dye")) i.setAttribute("list", "roomItems");
+      });
+    };
+    const dl = el("datalist"); dl.id = "roomItems";
+    f.refreshItems = () => {
+      const h = myHeroRow(), names = [];
+      if (h) for (const r of satchelRows(h)) { const n = clean(r.name, 60); if (n && names.indexOf(n) < 0) names.push(n); }
+      dl.replaceChildren();
+      names.slice(0, 40).forEach((n) => { const o = el("option"); o.value = n; dl.append(o); });
+    };
+    // a satchel row's Wear / Dye button pre-fills the form (still a request; the viewer presses File request)
+    f.fill = (kind, item) => {
+      const ix = ACTIONS.findIndex((a) => a.kind === kind); if (ix < 0) return;
+      sel.value = String(ix); sel.dispatchEvent(new Event("change"));
+      if (inputs.item) { inputs.item.value = clean(item, 60); inputs.item.focus(); }
+    };
+    f.refreshItems();
+    sel.addEventListener("change", draw); draw();
+    const go = el("button", "chip on", "File request"); go.type = "submit";
+    let armed = false;   // a once-and-for-good request needs a second press (no browser dialog)
+    sel.addEventListener("change", () => { armed = false; go.textContent = "File request"; });
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = ACTIONS[+sel.value] || ACTIONS[0], vals = {}; for (const k in inputs) vals[k] = inputs[k].value;
+      if (a.confirm && !armed) { armed = true; go.textContent = "Press again: once and for good"; return; }
+      armed = false; go.textContent = "File request"; send(a, vals);
+    });
+    f.go = go;
+    f.append(sel, slot, go, dl);
+    return f;
+  }
+  // "12 s ago" from the queue's own created_at. Display only; never trusted for anything.
+  function ageTxt(t) {
+    const ms = Date.parse(t); if (!isFinite(ms)) return "";
+    const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+    return s < 90 ? s + " s ago" : s < 5400 ? Math.round(s / 60) + " min ago" : "";
+  }
+  function recent() {
+    const box = el("div", "room-recent");
+    box.append(el("h3", "room-h", "Your recent requests"));
+    if (desk === "closed") { box.append(el("p", "note", "The order desk is not open yet. Nothing can be filed until the town opens it.")); return box; }
+    if (desk === "error") box.append(el("p", "note", "Could not read your requests just now. Trying again."));
+    if (!rows.length) { if (desk === "open") box.append(el("p", "note", "Nothing filed yet.")); return box; }
+    const ul = el("ul", "room-list");
+    rows.slice(0, 15).forEach((r) => {
+      const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
+      const li = el("li", "room-row room-" + st);
+      const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
+      const def = ACTIONS.find((x) => x.kind === r.kind), ago = ageTxt(r.created_at);
+      li.append(el("b", "", def ? def.label : clean(r.kind, 20)), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+      if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+      ul.append(li);
+    });
+    box.append(ul);
+    return box;
+  }
+  let sheetOpen = false;
+  let formNode = null;   // built once per sign-in so the 10 s poll never wipes what the viewer is typing
+  function mySheet(h) {
+    const box = el("details", "room-sheet"); box.open = sheetOpen;
+    box.addEventListener("toggle", () => { sheetOpen = box.open; });
+    box.append(el("summary", "room-h", "Your character sheet"));
+    try { box.append(heroSheet(h)); } catch (e) { box.append(el("p", "note", "The sheet could not be drawn this time.")); }
+    return box;
+  }
+  function myBag(h) {
+    const rs = satchelRows(h).filter((r) => r.note !== "equipped");
+    const box = el("div", "room-bag"); box.append(el("h3", "room-h", "Your satchel"));
+    if (!rs.length) { box.append(el("p", "note", "Nothing in the satchel (or the town has not published it yet).")); return box; }
+    const ul = el("ul", "room-list");
+    rs.slice(0, 40).forEach((r) => {
+      const li = el("li", "room-row"); li.append(el("b", "", r.name), document.createTextNode(r.qty > 1 ? "  \u00d7" + r.qty : "  "));
+      [["wear", "Wear"], ["dye", "Dye"]].forEach(([k, lab]) => {
+        const b = el("button", "linkbtn room-quick", lab); b.type = "button"; b.setAttribute("aria-label", lab + " " + r.name);
+        b.addEventListener("click", () => { if (formNode) formNode.fill(k, r.name); });
+        li.append(document.createTextNode(" "), b);
+      });
+      ul.append(li);
+    });
+    box.append(ul); return box;
+  }
+  // The status line belongs NEXT TO the button it describes: while the request form is on screen it sits
+  // straight under "File request", so on a short window the answer is never scrolled away from the press.
+  // With no form (signed out, desk closed) it goes back to its home above the body.
+  function placeStat() {
+    if (formNode && root.contains(formNode) && formNode.go) { if (stat.previousElementSibling !== formNode.go) formNode.go.after(stat); }
+    else if (stat.parentNode !== root.parentNode || stat.nextElementSibling !== root) root.before(stat);
+  }
+  function paint() { paintBody(); placeStat(); }
+  function paintBody() {
+    root.replaceChildren();
+    if (!session) formNode = null;
+    if (authOn === null && !session) { root.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      root.append(el("p", "", "Sign in with your Twitch account to open your room: your hero, your gear and your requests to the town, all in one place."));
+      if (authOn === false) { root.append(el("p", "note", "Sign-in is not switched on yet. When it is, the button will appear here. Chat commands still work as before.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      root.append(b, el("p", "note quiet", "This page never sees your Twitch password. It learns your Twitch name and nothing else, and you can sign out at any time."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    const out = el("button", "linkbtn", "Sign out"); out.type = "button"; out.addEventListener("click", logout);
+    top.append(document.createTextNode("  ·  "), out); root.append(top);
+    const h = myHeroRow(), card = el("div", "room-hero");
+    if (h) { const lv = pickNum(h.level); card.append(el("b", "", nameOf(h)), el("span", "", "  " + ((cap(h.species) + " " + cap(h.class)).trim() || "hero") + (lv ? " · level " + lv : ""))); }
+    else card.append(el("span", "note", "No hero under your name on the roll right now. Type !enlist in chat to raise one."));
+    root.append(card);
+    root.append(el("p", "note", "Changes take effect in 15–30 seconds in-game."));
+    // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
+    // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
+    if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
+    if (h) root.append(mySheet(h), myBag(h));
+    root.append(recent());
+  }
+  function sync() {
+    const on = $("room") && $("room").classList.contains("active");
+    if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
+    if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
+  }
+
+  // Bridge the Supabase session into the Heroes tab's spotlight (H6) and satchel.
+  // The Room (H33) and Heroes (H6) used separate auth flows; H6's Device Code client
+  // was deleted when the Confidential app replaced it. When the Room has a live session,
+  // expose the viewer's Twitch login to the global twLogin so highlightMyHero() and the
+  // satchel work without a second sign-in. Guild chat still needs a Twitch OAuth token
+  // (twToken) for PRIVMSG, so it stays read-only until a Public app is re-registered.
+  function bridgeLogin() {
+    if (session && !twLogin) {
+      const login = who().toLowerCase();
+      if (login && login !== "viewer") {
+        twLogin = login;
+        highlightMyHero(login);
+      }
+    } else if (!session && twLogin) {
+      twLogin = null;    // signed out of the Room — clear the spotlight too
+    }
+  }
+
+  session = loadSession();
+  paint();
+  Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
+  new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
 })();

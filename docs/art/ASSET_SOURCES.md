@@ -15,7 +15,6 @@ Downloaded 2026-11-16 by the supervisor lane for D94 / D95.
 | Medieval Weapons Pack (Sept 2018) | Quaternius | CC0 1.0 | opengameart.org/content/lowpoly-medieval-weapons | 24 models: Claymore, Scythe, Spear, Shield_Heater x2, Shield_Round x2, Shield_Celtic_Golden, Bow_Evil, 4 swords, 2 daggers, 3 axes, 2 hammers | FBX / OBJ / BLEND |
 | LowPoly RPG Characters (Nov 2020) | Quaternius | CC0 1.0 | opengameart.org/content/lowpoly-rpg-characters | 12: Cleric, Monk, Ranger, Rogue, Warrior, Wizard + their held weapons | FBX / OBJ / BLEND |
 | KayKit Character Animations 1.0 | Kay Lousberg | CC0 1.0 | opengameart.org/content/kaykit-character-animations | Animation library + PrototypePete rig | FBX / glTF / DAE |
-| 19 Low-Poly Fantasy Weapons | (OGA upload) | CC0 | opengameart.org/content/19-low-poly-fantasy-weapons | 19 weapons in one blend | BLEND |
 | Low poly medieval weapons | (OGA upload) | CC0 | opengameart.org/content/low-poly-medieval-weapons | Club, Dagger, Katana, LongSword, ShortSword, SimpleAxe, Spear | OBJ / BLEND |
 
 ## REJECTED on licence — do not use
@@ -850,6 +849,106 @@ Method: directory listed recursively and zip central directory read with Python 
 Method: directory listed recursively; licence-like names searched in the folder and in the zip; every file's text searched for licence terms with `grep -ril`, which returned nothing. No `.obj` or `.mtl` was opened as a licence source.
 
 
+## PACK CATALOGUE - modular_village_collection (25 Nov 2026, pack-catalogue firing)
+
+| Field | Value |
+|---|---|
+| Pack directory | `C:\hd adventure\_packs\modular_village_collection\` (sibling `modular_village_collection.zip`, 648,523 bytes, checked by central-directory read with Python `zipfile`, not extracted: 143 entries, identical to the folder, zip comment empty) |
+| Author | Not stated in any file in the pack |
+| Licence | **NO LICENCE FILE FOUND** - no LICENSE / License.txt / README / credits / terms / EULA / html / pdf / url file in the directory or the zip. A case-insensitive text search of every file for `licen*`, `CC0`, `creative commons`, `public domain`, `attribution`, `copyright` and `credit` returned no hits. The folder name carries no licence claim. Nothing guessed. |
+| File count | 143 on disk: 142 x `.obj` and 1 x `.mtl` (`Materials_Modular_Village.mtl`), all under `Modular Village/`. No textures, no images. |
+| Contents | Modular village kit: stucco and stone walls, doorways, windows, roof pieces and eaves, canopies, wood and cobble floors, waterwheel and flume sections, and props (barrels, crates, wells, street lamp, ladder, broom, sign). |
+| Commercial use | Not determinable from the pack |
+| Attribution | Not determinable from the pack |
+| Cleared for use | **NO.** Unlicensed and gated. Do not import, convert or redistribute any file from this pack until an author licence is found. This entry confirms against the disk the 20 Nov licence-gate listing, which had named the pack without a read. |
+
+Method: directory listed recursively and extension-counted with `find`; the sibling zip read by central directory; a case-insensitive grep of every file's text for licence terms returned nothing. No `.obj` was opened as a licence source; the `.mtl` material values were checked and carry no terms.
+
+
+## PACK CATALOGUE - quaternius_medieval_weapons_2018_CC0 (25 Nov 2026, pack-catalogue firing)
+
+| Field | Value |
+|---|---|
+| Pack directory | `C:\hd adventure\_packs\quaternius_medieval_weapons_2018_CC0\` (inner folder `Medieval Weapons Pack - Sept 2018\`; sibling `quaternius_medieval_weapons_2018_CC0.zip`, 3,741,460 bytes, checked by central-directory read with Python `zipfile`, not extracted: 101 entries = 97 files + 4 folder entries, zip comment empty, identical to the folder) |
+| Author | Quaternius (named in the table above from the source page; the pack's own files do not state it) |
+| Licence | **NO LICENCE FILE FOUND.** No LICENSE / License.txt / readme / credits / terms / copying / html / pdf / url file anywhere in the folder or the zip. A case-insensitive text search of every file in the folder for `licen*`, `CC0`, `creative commons`, `public domain`, `attribution`, `copyright` and `credit` returned no hits. The folder name carries `CC0`, but a folder name is not a licence (see the 20 Nov naming-trap note). The `CC0 1.0` entry in the table above is the supervisor's record from the source page, not a licence read from this pack, so it is not treated as cleared. Nothing guessed. |
+| File count | 97 on disk: 24 x `.blend` (`Blends/`), 24 x `.fbx` (`FBX/`), 24 x `.obj` + 24 x `.mtl` (`OBJ/`), 1 x `Preview.png`. No textures on disk. |
+| Contents | Medieval weapons and shields, 24 models: Arrow, Axe, Axe_Double, Axe_Small, Bow_Evil, Bow_Golden, Bow_Wooden, Bow_Wooden2, Claymore, Dagger, Dagger_2, Hammer_Double, Hammer_Small, Scythe, Shield_Celtic_Golden, Shield_Heater, Shield_Heater_2, Shield_Round, Shield_Round_2, Spear, Sword, Sword_2, Sword_Big, Sword_Golden. |
+| Commercial use | Not determinable from the pack |
+| Attribution | Not determinable from the pack |
+| Cleared for use | **NO.** Unlicensed and gated. Do not import, convert or redistribute any file from this pack until a licence file or an author licence is found on disk. This firing confirms against the disk the 20 Nov licence-gate listing, which had named the pack without a read. |
+
+Method: folder walked recursively with `find` and extension-counted; sibling zip read by central directory; licence-like filenames searched at every depth; case-insensitive grep of every file's text for licence terms returned nothing. No `.obj`, `.mtl` or `.fbx` was opened as a licence source. Only the `.mtl` header was looked at, to confirm it is a Blender export and carries no terms.
+
+## PACK CATALOGUE - rocks (25 Nov 2026, pack-catalogue firing)
+
+| Field | Value |
+|---|---|
+| Pack directory | `C:\hd adventure\_packs\rocks\` (sibling `rocks.7z`, 77,656,287 bytes, not opened) |
+| Author | Nobiax (named in the licence text as "Provided by Nobiax"; Yughues credited as the OpenGameArt/ShareCG handle) |
+| Licence | **CC0 1.0 Universal (Public Domain Dedication)**, read verbatim from `readme.txt` (885 bytes, SHA-256 `04bd29b2a8d12f4b86700c69a8d9ddf933ec8a43913017950c9948afe34bfcc2`). The file states the work is dedicated to the public domain, "You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission." |
+| File count | 32 on disk across 6 directories: 5 x rock folders (`01`-`05`), each holding `diffuse.tga`, `normal.tga`, `specular.tga`, `preview.jpg`, `rock_0N.obj` and `rock_0N.fbx` (30 files), plus root `preview.jpg` and `readme.txt`. The `05` folder's FBX is named `rock_05..fbx` (double dot) - rename on import. |
+| Contents | Five rock models with their own diffuse, normal and specular maps. Recorded so a later reader can find it by contents. |
+| Commercial use | **Permitted.** CC0 1.0 grants it outright. |
+| Attribution | **Not required.** The readme asks for a link to the result ("Please, give me a link of the result at nobiax.deviantart.com ... or on Youtube"). That is a request, not a condition of the grant, so it is recorded here and not enforced. |
+| Forbidden-family check | None of CC-BY-NC, CC-BY-ND, CC-BY-SA apply. |
+| Cleared for use | **YES - CC0 1.0.** Licence gate satisfied. The 20 Nov licence-gate list named `rocks` as having no licence file; that was wrong: `readme.txt` is present at the pack root and was read in full this firing. Any file that enters `assets/` still needs its own row. |
+
+Method: folder walked recursively with `find` (32 files, 6 directories); `readme.txt` read in full with `cat -A` to see line endings and hidden text, and hashed. Sibling `rocks.7z` not opened. No model or texture was opened as a licence source.
+
+## PACK CATALOGUE - ultimate_animated_character_pack (25 Nov 2026, pack-catalogue firing)
+
+| Field | Value |
+|---|---|
+| Pack directory | `C:\hd adventure\_packs\ultimate_animated_character_pack\` (inner folder `Ultimate Animated Character Pack - Nov 2019\`; sibling `ultimate_animated_character_pack.zip`, 48,430,012 bytes, checked by central-directory read with Python `zipfile`, not extracted: 213 entries = 209 files + 4 folder entries, zip comment empty, same contents as the folder) |
+| Author | Not stated by the pack itself. The 2019 name and the `Blends/`, `FBX/`, `OBJ/` layout match the Quaternius character set, but no author line was found in any file read, so nothing is attributed here |
+| Licence | **NO LICENCE FILE FOUND.** No LICENSE / License / copying / readme / credits / terms / eula / about / txt / md / html / pdf / url file in the folder or the zip, at any depth. The folder holds only `.blend`, `.fbx`, `.obj`, `.mtl` and one `Preview.png`. A case-insensitive text search of every `.obj` and `.mtl` for `licen`, `creative commons`, `CC0`, `CC-BY`, `copyright`, `public domain`, `attribution`, `quaternius` and `author` returned no hits. The 20 Nov licence-gate list also named this pack without a read; that is confirmed here. No licence is recorded from memory or from the source page. Nothing guessed. |
+| File count | 209 on disk: 52 x `.blend` (`Blends/`), 52 x `.fbx` (`FBX/`), 52 x `.obj` + 52 x `.mtl` (`OBJ/`), 1 x `Preview.png` (1920 x 1080 RGBA). No textures on disk. 4 subfolders. |
+| Contents | Animated base and character models (BaseCharacter, BlueSoldier_Female/Male, Casual2_Female and similar). Recorded so a later reader can find it by contents. |
+| Commercial use | Not determinable from the pack |
+| Attribution | Not determinable from the pack |
+| Cleared for use | **NO.** Unlicensed and gated. Do not import, convert or redistribute any file from this pack until a licence file or an author licence is found on disk. |
+
+Method: folder walked with `find` (209 files, 5 directories including root), extension-counted; sibling zip read by central directory; licence-like names searched at every depth; case-insensitive grep of the `.obj` and `.mtl` text for licence terms returned nothing. The `.mtl` header was read only to confirm it is a Blender export. No `.blend`, `.fbx` or `.obj` body was opened as a licence source. Selection note: every other directory in `_packs` already has a catalogue entry; this pack appeared only in the 20 Nov gate list, so it was the next one unverified.
+
+## PACK CATALOGUE - 19_fantasy_weapons_CC0.blend (26 Nov 2026, pack-catalogue firing)
+
+| Field | Value |
+|---|---|
+| Pack location | `C:\hd adventure\_packs\19_fantasy_weapons_CC0.blend` (loose single file, 653,584 bytes, Blender 2.7x-era header `BLENDER_v271`. Not a directory, and it has no sibling `.zip` or folder. It was the only item in `_packs` with no catalogue entry, so it was the next one unverified) |
+| Author | Not stated in the file. The top table of this document credits "(OGA upload)", and that is not verified against anything on disk |
+| Licence | **NO LICENCE FILE FOUND.** No LICENSE, readme, credits or terms file exists beside the blend in `_packs`. A binary scan of the whole `.blend` for `licen[cs]e`, `creative commons`, `CC0`, `CC-BY`, `public domain`, `attribution`, `copyright`, `opengameart`, `author`, `readme`, `credit`, `terms`, `kenney`, `kaykit`, `quaternius` returned no licence text. The only hit was the Blender struct field `author[80]`, which is not a licence. No text datablock is present. **The CC0 entry in the top table is therefore unverified against the file, and this entry does not confirm it.** Nothing is guessed. |
+| File count | 1 file. Inside it: 19 weapon objects (Axe, Bardiche, Battleaxe, Bow, Broadsword, Buckler, Dagger, Glaive, Greatsword, Halberd, Katana, Longsword, Mace, Rapier, Saber, Scimitar, Shortsword, Spear, Warhammer), plus a `Weapons` collection and a `Camera`. The mesh datablocks are 26, materials 3 (`Material`, `Material.001`, `Material.002`), images 1 (`longsword_normal.png`, which is an external-path reference and not embedded). |
+| Commercial use | Not determinable from the pack |
+| Attribution | Not determinable from the pack |
+| Cleared for use | **NO.** Unlicensed on disk and gated. Do not import, convert, or ship any mesh from this file until a licence file or an author licence is found on disk. |
+
+Method: file size and magic header read with `od`. Binary scan run with Python `re` (case-insensitive, read-only) over the whole file for licence terms and a broad set of licence-adjacent words. Datablock names extracted from the binary by prefix (`OB`, `ME`, `MA`, `TE`, `IM`, `TXT`, `SC`, `WO`, `CA`, `LA`). The file was not opened in Blender and nothing was written to it. No other file was read as a licence source.
+
+Selection note: every real directory in `_packs` already has a catalogue entry (checked by name against this file), so the only unverified item was this loose blend. The `_extracted_rpg_items` and `_generated` folders are our own working directories (see the LICENCE GATE section), not third-party packs.
+
+## PACK CATALOGUE - _extracted_rpg_items (27 Nov 2026, pack-catalogue firing)
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution |
+|---|---|---|---|---|---|---|
+| _extracted_rpg_items (an FBX-only extraction of "Ultimate RPG Items Pack - Aug 2019", whose source is `_packs\quaternius_ultimate_rpg_items_CC0\`, verified above) | Quaternius (patreon.com/quaternius) | **CC0 1.0 Universal** (inherited from the source pack) | **NONE inside this folder.** Licence read in full from the source: `_packs\quaternius_ultimate_rpg_items_CC0\Ultimate RPG Items Pack - Aug 2019\License.txt` ("LowPoly Models by @Quaternius ... CC0 1.0 Universal ... https://creativecommons.org/publicdomain/zero/1.0/") | 106 `.fbx`, 0 other files | permitted (CC0 1.0) | not required by CC0; credit kept (Quaternius) |
+
+- Checked: walked every file under `_packs\_extracted_rpg_items\` (106 files, all `.fbx`, all under `Ultimate RPG Items Pack - Aug 2019\FBX\`). Set-compared against the source pack's `FBX\` folder: 106 names in each, identical, none extra, none missing.
+- Why a row at all: the folder name is not in the log, so a reader could mistake its FBX files for an unlogged download. They are the same CC0 geometry as the row above, not a new source.
+- No licence file in this folder. Per the rule, it is recorded as such here rather than guessed; the licence is taken from the source pack's `License.txt`, which is the only copy on disk.
+- Not in `_packs\_generated\` (art-lane output, not a third-party download): it holds lane-made `.glb`, textures and `refs\` images, with no licence claim. Not catalogued here.
+- Status: **CLEARED for use (CC0 1.0), by inheritance from `quaternius_ultimate_rpg_items_CC0`.** Any FBX that enters `assets/` still needs its own row.
+
+## Pack catalogue - 2026-11-27 (PACK CATALOGUE worker)
+
+### `_packs/3d_crystals_new/` - NO LICENCE FILE FOUND - NOT CLEARED FOR USE
+- Directory checked: `_packs/3d_crystals_new/` (5 files) and `_packs/3d_crystals_new.zip` (5 entries, zip comment empty). Neither holds a licence, readme, terms or credits file.
+- Files: `174.jpg`, `174_norm.jpg`, `crystal.jpg`, `crystal_simple_norm.jpg` (images, 0.46-1.56 MB each), `crystals.blend` (4.0 MB Blender scene).
+- Licence type: **unknown**. Author and source: **unknown** (no pack name, author or URL found on disk).
+- Byte-level search of `crystals.blend` and the four JPGs for licence, copyright, CC and attribution strings returned nothing. The .blend may be compressed, so this search is not conclusive.
+- Commercial use: **not established**. Attribution: **not established**.
+- Decision: per the rule, recorded as NO LICENCE FILE FOUND and not guessed. Do not load, convert or ship anything from this pack until a licence is found or the author confirms one.
+- Catalogue note: the pack is not in the tables above. Whether any file in the repo uses it was not checked.
 ## System - the tier-5 SPEAR (art lane, 27 Nov 2026, 23:4x CT)
 
 `assets/gear/artifact/spear_golden.glb` is **derived from
@@ -1090,6 +1189,34 @@ Same texture trade as the hall and the inn (base colour only, JPEG q82 at
 Reproducible from `tools/art/barracksgen.py` alone. Gates in
 `renders/art/town/barracks/_report.json`, sheet at
 `renders/art/town/barracks/_tiers_side_by_side.png`.
+## 28 Nov 2026 - PACK CATALOGUE: Stone_coffin (licence read off disk)
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution |
+|---|---|---|---|---|---|---|
+| Stone_coffin | Nobiax (OGA handle yughues) | **CC0 1.0 Universal** | `_packs/Stone_coffin/readme.txt` | 5 (`Stone_coffin.FBX`, `Stone_coffin.obj`, `diffuse.tga`, `preview.jpg`, `readme.txt`) | Permitted, no permission needed | Not required. The readme asks for a link to any result; that is a courtesy request, not a licence condition |
+
+**Cleared for use: YES (CC0).** This pack was on the 20 Nov gated list as "no licence file found". That was
+a file-name test. The readme carries the full CC0 1.0 deed in its text, which is a licence statement, so the
+gate is resolved for this pack. Read on disk this run, not off a search snippet. Verification only: nothing was
+copied into `assets/`.
+
+---
+
+## PACK CATALOGUE WORKER - 28 Nov 2026 - `low-poly_RPG_item_collection_2`
+
+Scheduled catalogue pass. One pack per firing. The licence was looked for on disk and
+inside the files; nothing was imported, copied into `assets/`, or re-exported.
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution | Cleared for use |
+|---|---|---|---|---|---|---|---|
+| low-poly RPG item collection 2 (`_packs/low-poly_RPG_item_collection_2/`) | not named in any file | **NO LICENCE FILE FOUND** | none | 27 (17 PNG, 8 OBJ, 1 BLEND, 1 3DS) | not established | not established | **NO - import gated** |
+
+What was checked, and what was found:
+- The folder holds no `License`, `LICENSE`, `COPYING`, `readme` or other text file. It has no zip sibling either.
+- Text search of the 8 OBJ files and the binary BLEND and 3DS files for licence, copyright, CC, public-domain, attribution, and vendor names: **no hits**. The OBJ header only names the Blender source file (`rpg items 2.blend`, Blender v2.76).
+- The folder name carries no licence term. A name is not a licence.
+
+Rule applied: no model from this pack goes into `assets/` until a licence is read off a file that ships with it. Until then, the row above stands as **NO LICENCE FILE FOUND**.
 
 ---
 
@@ -1279,6 +1406,17 @@ overflow lip) and the t3 plinth and door bands (`granarygen`'s own helpers).
 **THE WHEEL IS NOT IN ANY OF THESE FILES.** `town.gd:_watermill_at()` builds it
 in GDScript from Godot primitives after instancing the glb. Nothing wheel-shaped
 is sourced, derived or authored here. See `docs/art/TOWN_WATERMILL_LADDER.md`.
+## PACK CATALOGUE - low-poly_RPG_item_collection_2 - CORRECTION (28 Nov 2026, late, pack-catalogue firing)
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution | Cleared for use |
+|---|---|---|---|---|---|---|---|
+| low-poly RPG item collection 2 (`_packs/low-poly_RPG_item_collection_2/` + sibling `low-poly_RPG_item_collection_2.zip`, 6,039,493 bytes) | not named in any file | **NO LICENCE FILE FOUND** | none, in the folder or the zip | Folder: 27 files (17 PNG, 8 OBJ, 1 BLEND, 1 3DS). Zip: 27 entries, the same set. | not established | not established | **NO - import gated** |
+
+**Correction to the entry above.** It says this pack "has no zip sibling either". That was wrong: `low-poly_RPG_item_collection_2.zip` is present beside the folder. Its contents were listed with `unzip -Z1` and match the folder file for file. No entry in it is a licence, copyright, EULA, readme or terms file. The licence status is unchanged.
+
+**Side-check on the other gated packs.** Each of the 15 packs on the 20 Nov gated list that still has no licence file in its folder was checked for a sibling zip. All 15 have one, and none of the 15 zips holds a licence-named entry (names checked with `zipfile`, nothing extracted): `3d_crystals_new`, `Animals_Pack_by_Quaternius`, `Castle`, `dragon_oga`, `dungeon_collection_2`, `dungeon_collection_for_assetforge`, `free_mine_assets`, `golem_clean_blend`, `handpainted_weapons`, `low-poly_RPG_item_collection_3`, `medieval_pack_CC0`, `modular_terrain_collections`, `modular_village_collection`, `quaternius_medieval_weapons_2018_CC0`, `ultimate_animated_character_pack`. This is a name check only. A licence stated inside a readme-less binary, or in a comment in an OBJ or BLEND, is not ruled out by it. Those 15 stay import-gated until a licence file is found, or until Mr. E rules on them.
+
+Method: folder walked with `find` (27 files); zip listed with `unzip -Z1`; no file was extracted, copied into `assets/`, or re-exported.
 
 ---
 
@@ -1357,6 +1495,21 @@ not a pack derivation, and are claimed as such.
 **NOTHING IN ANY PACK WAS DOWNLOADED FOR THIS ITEM.** Both packs named above
 were already on disk and already licence-verified in this file; no new pack
 was fetched, so no new licence page needed reading this run.
+## PACK CATALOGUE - Animals_Pack_by_Quaternius (29 Nov 2026, pack-catalogue firing)
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution | Cleared for use |
+|---|---|---|---|---|---|---|---|
+| Animals Pack by Quaternius (`_packs/Animals_Pack_by_Quaternius/` + sibling `Animals_Pack_by_Quaternius.zip`, 787,893 bytes) | Quaternius (named on the pack's folder path only; no licence file says so) | **NO LICENCE FILE FOUND** | none, in the folder or the zip | Folder: 21 files (6 `.blend`, 5 `.fbx`, 5 `.obj` + 5 `.mtl`, 1 `FishTexture.png`). Zip: 21 files, the same set, under `Animals Pack by Quaternius/`. | not established | not established | **NO - import gated** |
+
+**What was checked, this run:**
+- Folder and zip walked in full. No file named `licen*`, `copying`, `readme`, `terms`, `eula`, `credit`, `.txt`, `.md`, `.html` or `.pdf` exists in either. The zip's entry list is identical to the folder's.
+- Text formats (`.obj`, `.mtl`, `.fbx`) searched for `licen`, `CC0`, `creative commons`, `quaternius asset`, `public domain`, `copyright`: no match.
+- Binaries (`.blend`) searched with `strings`: one hit, `Chick.blend`, reads `...ome Appliances pack by @Quaternius`. That is a stray string from another pack's library path, not a licence grant, and it names no licence. It is **not** used as evidence.
+
+**Consequence.** A pack's author name is not its licence, and a folder name is not its licence, exactly as the 20 Nov gate and the `medieval_pack_CC0` trap already say. Until a licence file is found in this pack, or Mr. E rules on it, nothing from it goes into `assets/`. Quaternius's own blanket licence is the likely answer, but it is not read here and not assumed here.
+
+Method: folder walked with `find`; zip listed with Python `zipfile` (names only, nothing extracted); text search with `grep`; binary search with `strings`. No file was copied into `assets/`, re-exported, or modified.
+
 
 ## The ordinary town house, shape "a" - tier ladder (art lane, 29 Nov 2026, 01:3x-02:xx CT)
 

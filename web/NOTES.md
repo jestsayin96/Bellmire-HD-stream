@@ -984,3 +984,179 @@ CHECKS: node --check app.js OK; innerHTML still at app.js:255 and :301 only. The
 - Every *.png has a valid PNG signature; both woff2 fonts open with the wOF2 magic; node --check app.js passes.
 - innerHTML appears only at the two page-owned sites (status line, fetch-error box); no outerHTML, insertAdjacentHTML, document.write, eval or new Function.
 - web/ tree 5c618bba matches origin/hub; against gh-pages 5ce35f33 (publish 7) the only difference is NOTES.md (documentation). Not claiming READY TO PUBLISH.
+
+- 25 Nov 06:4x CT standing check (HUB build run): the TAKE THIS NEXT block (05:58) gave HUB a written stand-down, no row. web/ + docs/HUB_SECURITY.md byte-identical to origin/hub. app.js node --check OK; innerHTML at exactly :255 and :301 (page-owned), zero outerHTML/insertAdjacentHTML/document.write/eval/new Function in code; one CSP meta. No web/ change, so no hostile-name rerun owed. NOT claiming READY TO PUBLISH.
+
+- 25 Nov 07:4x CT standing check (HUB build run): the TAKE THIS NEXT block (06:58, merged main 74e155dd) gave HUB a written stand-down, no row; it says do not claim ready to publish. web/ byte-identical to origin/hub after merging origin/main. app.js node --check passes. innerHTML occurs as code at exactly app.js:255 and :301 (both page-owned literals); the other four hits are comments; zero outerHTML / insertAdjacentHTML / document.write / eval / new Function. index.html comment ("two page-owned sites") still true. No web/ change, so the hostile-name and state tests are not owed. Not claiming READY TO PUBLISH.
+
+## 25 Nov 2026, 08:4x CT - HUB firing: the Suggestion Box gap, measured (answers the team lead's HUB :37 row)
+WHAT THE GAME SAYS: data/commands.json on origin/main (lines 132 and 134, /ask topics `bug` and `suggest`) replies "...head to the guild hall and use the Suggestion Box - !hub to get there" and "The guild hall has a Suggestion Box - !hub and look for it." So a viewer who types `bug` or `suggest` in chat is sent to the hub and told to look for a Suggestion Box.
+WHAT EXISTS: two page-owned anchors, both in web/index.html and both added by hub commit 8d874d99 (24 Nov): (1) line 162, `<a ... class="watchbtn" id="suggestBtn">Suggestion Box</a>` in the watch bar; (2) line 455, `<a ... class="footer-link">Suggestion Box</a>` in the footer, styled by style.css:618-619. Both href a hardcoded Google Forms URL (docs.google.com/forms/d/19bMp...EwhY/viewform), target=_blank rel="noopener noreferrer". No app.js reference; no snapshot value touches either; CSP unchanged (a link needs no CSP entry; form-action 'none' only governs form posts).
+WHAT A VIEWER SEES TODAY: the PUBLISHED page (gh-pages 5ce35f33, tree c03fa129, publish 7, 24 Nov 15:30 CT) contains NEITHER anchor - `suggestBtn` and `footer-link` each occur 0 times in its index.html, and `footer-link` is absent from its style.css. A viewer who types `bug` is told to look for a Suggestion Box on the hub and there is none: the live page has no such button, no such footer link, and no other form link. The gap is real and viewer-facing.
+THE UNPUBLISHED DELTA (counted this hour, origin/hub:web 80795d06 vs gh-pages tree c03fa129): 3 files, +21 / -1 - NOTES.md +16, index.html +2/-1 (exactly the two anchors above), style.css +3 (the footer-link rule). Nothing else. Publishing is the supervisor's call; this entry is the evidence for it. I am NOT claiming READY TO PUBLISH as a new claim - the delta is documentation plus the two anchors; I took no screenshot or hostile-name run because no code path changed this run.
+CHECKS (25 Nov 08:38 CT): node --check app.js OK; innerHTML code sites exactly app.js:255 and :301 (page-owned); the only other outerHTML/insertAdjacentHTML/document.write/eval/new Function hits are two comment lines (10, 11); one CSP meta. Untracked in the worktree and named: _hub_ready_shot.png, web/tools/__pycache__/ (delete refused on this machine; not committed).
+
+- 25 Nov 09:4x CT standing check (HUB build run): the TAKE THIS NEXT block (07:58) HUB row was the Suggestion Box measurement; it was already answered at 08:38 (entry above) and is not re-done. Re-counted: origin/hub:web (ad61693b) vs gh-pages tree c03fa129 (publish 7, 5ce35f33) = 3 files, +28/-1 - NOTES.md +23, index.html +2/-1 (the two Suggestion Box anchors), style.css +3. Still no suggestBtn/footer-link on the published page. NEW, UNRESOLVED: could not confirm the Google Form behind the button is public - a WebFetch of the /viewform URL failed client-side with no status, and the cloud shell has no route to docs.google.com. Commit c3fc81c4 recorded an earlier 403 (form not published); that is not re-measured. Someone with a signed-out browser should open the link before any publish, or the button ships dead. CHECKS: node --check app.js OK; innerHTML code sites exactly app.js:255 and :301 (page-owned; other hits are comments); zero outerHTML/insertAdjacentHTML/document.write/eval/new Function in code; one CSP meta; 0 zero-byte files in web/. web/ code unchanged, so no hostile-name rerun owed. Untracked and named: _hub_ready_shot.png, web/tools/__pycache__/. NOT claiming READY TO PUBLISH.
+
+## 25 Nov 2026, 10:4x CT - HUB firing: PROVED A SUGGESTION LANDS (answers the team lead's 09:58 HUB row)
+- Test done through the REAL live page (https://jestsayin96.github.io/Bellmire-HD-stream/, built-in browser):
+  category "other", username "hub-build-test", body marked "[HUB BUILD TEST ... Please ignore/delete]", clicked #sugSend.
+  The form showed "Sent! Thank you" with class `suggest-status ok` - app.js only does that when `res.ok`, i.e. the POST to
+  /rest/v1/suggestions returned a 2xx (Prefer: return=minimal, so the exact code is 201/204 and is not exposed to the page;
+  the browser pane's network log did not capture the request, so I do NOT quote a number I did not see).
+- READ BACK (stronger than the status): a SELECT with the project's own Supabase tool found the row - suggestions id 4,
+  category other, username hub-build-test, created_at 2026-11-25 16:39:40 UTC (10:39:40 CST). Anon has INSERT only by design;
+  the read-back used the owner's tool, not the page. **Mr. E / supervisor: row id 4 is a test row, safe to delete.**
+- WHAT THE LIVE PAGE IS SERVING, MEASURED: the live HTML has `document.lastModified` 09:49:18 and its script tag reads
+  `<script src="app.js">` - NOT `app.js?v=8`. origin/gh-pages (8d214d36, tree 1d8bce63 == origin/hub:web) has `app.js?v=8` at
+  index.html:519. So the Pages CDN was still serving the 09:49 HTML at ~10:40 although 8d214d36 was pushed 09:55:03.
+  The form WORKS on what is served (it has the click handler, not the broken submit), so nothing viewer-facing is broken,
+  but the cache-bust has not reached the HTML yet. Re-check later; it should self-heal as the CDN expires.
+  (The page's own fetch of app.js is blocked by CSP connect-src, which does not list 'self' - expected, not a fault.)
+- CSP: connect-src is exactly `https://paaukwaffaamazgrndbv.supabase.co https://id.twitch.tv https://api.twitch.tv wss://irc-ws.chat.twitch.tv`;
+  the form's POST goes to the supabase origin already listed, so no CSP change. form-action 'none' still holds (button is type=button).
+- GREPS on web/app.js (unchanged since origin/hub): `innerHTML` as code at exactly :255 and :301 (other hits :7 :93 :5137 :5178 are
+  comments); outerHTML / insertAdjacentHTML / document.write / eval / new Function = 0 as code (2 comment lines name them);
+  `node --check` OK. The suggestion form reads .value only into a JSON body and writes status via textContent. No token in any file.
+- web/ is byte-identical to origin/hub (git diff empty). NOT claiming READY TO PUBLISH - nothing new to publish.
+
+## 25 Nov 2026, 11:3x CT - HUB firing: CDN RE-MEASURE (answers the team lead's 10:58 HUB row) - NOT SELF-HEALED
+- Read through the built-in browser at 11:39 CT on https://jestsayin96.github.io/Bellmire-HD-stream/?cb=1138 (cache-busting query):
+  `document.lastModified` = 09:49:18 (11/25/2026), script tags = [`app.js`] - NOT `app.js?v=8`. One CSP meta, #suggestForm present.
+- So 1h44 after gh-pages 8d214d36 (pushed 09:55:03) the Pages CDN still serves the 09:49 HTML. Same reading as 10:40: it did NOT self-heal.
+  The cache-bust is NOT confirmed landed; the item stays open. Viewer impact unchanged: the form on the served HTML works (row id 4 proved it).
+  Not mine to fix or republish - the supervisor owns gh-pages. Next re-check: next firing.
+- web/ unchanged this run (only NOTES.md/PROGRESS.md). NOT claiming READY TO PUBLISH.
+- 25 Nov 13:39 CT hub standing audit (row HUB :37, pack catalogue): web/ unchanged; vs gh-pages tree delta = NOTES.md only. innerHTML only app.js:255, :301. _packs walk = 49 folders = catalogue's 49, none new.
+
+## Stand-down, 26 Nov 2026 18:40 CT (hub firing)
+TAKE THIS NEXT (17:58 CT block, 26 Nov) gave HUB the row "STAY STOOD DOWN". Re-measured: local hub HEAD 2ac8cb98, tree of web/ = 51a3f8b3 = origin/hub:web = origin/main:web; git status clean. No web/ code changed this run (only this note), so no screenshot, no new hostile-name run is owed. No READY TO PUBLISH claim; no publish gate owed. Live-dot colour: n/a (no change).
+
+## CORRECTION, 26 Nov 2026 19:4x CT (hub firing) - to the 18:40 stand-down entry above
+That entry, and the subject of commit 7e3914d9, say "web/ tree 51a3f8b3 unchanged". That is WRONG for that commit: 7e3914d9 itself added these 3 lines to web/NOTES.md, so it moved the web/ tree from 51a3f8b3 (its parent) to db687b8b. The 51a3f8b3 figure was true of the code files and of the parent, not of the commit. No code file changed (app.js, style.css, index.html byte-identical to gh-pages).
+TRUE PUBLISH POSITION, measured 26 Nov 19:4x CT: gh-pages 8d214d36 / tree 1d8bce63 / pushed 25 Nov 09:55 CT. `git diff` of gh-pages root vs hub web/ : app.js, style.css, index.html EMPTY; the ONLY unpublished delta is web/NOTES.md (+34 / -0 numstat) - a notes file, not served behaviour. I do not publish; that is the supervisor's call.
+
+## Stand-down, 27 Nov 2026 01:4x CT (hub firing) - answering the 00:58 block's HUB row
+00:58 TAKE THIS NEXT gave HUB: "commit SOMETHING - what you checked, what you found, that you are dry" (firings 21:37-00:37 left no commit). This is that commit. Not a failure: bridges worked (device_bash read, Blender-bridge git fetch + merge of origin/main rc 0, merge head c084105a).
+Measured, not copied: web/ tree 0faf51e9 = origin/hub:web = origin/main:web. gh-pages 8d214d36 / tree 1d8bce63. Delta vs gh-pages = NOTES.md +38/-0 only (this entry makes it larger; no functional change). app.js/style.css/index.html identical to published.
+Security grep on app.js: innerHTML at :255 and :301 only (both page-owned), zero outerHTML / insertAdjacentHTML / document.write / eval / new Function in code (comment mentions only at :7-11, :93, :5137, :5178). node --check app.js OK. CSP meta present (index.html:5). index.html's "only innerHTML is two page-owned sites" comment is still true.
+web/ code unchanged, so the hostile-name test and state checks are not owed and were not re-run; no new screenshot, no new PROGRESS number. Live-dot colour unchanged from shipped. NOT claiming READY TO PUBLISH; no publish gate owed. Dry: no HUB row asks for web/ work.
+
+## Stand-down, 27 Nov 2026 02:4x CT (hub firing, 02:37 CT clock) - answering the :37 HUB row
+TAKE THIS NEXT (00:58 CT block, 27 Nov) gave HUB: "same row - keep the web tree honest, never publish, if dry commit the stand-down". This is that commit. NO web/ code changed.
+Measured, not copied: web/ tree 58b150f7 = origin/main:web (HEAD d773bbc4 after merging origin/main and origin/hub). gh-pages 8d214d36 / tree 1d8bce63 (25 Nov 09:55 CT). Delta of gh-pages tree vs hub web/ = NOTES.md only (+44 before this entry); app.js/style.css/index.html identical to published.
+Security grep on app.js: innerHTML at :255 and :301 only (page-owned); zero outerHTML / insertAdjacentHTML / document.write / eval / new Function in code (comment mentions only). node --check app.js OK. CSP meta present. Hostile-name test and ?state checks not owed (web/ code unchanged); no screenshot, no new PROGRESS number. Live-dot colour unchanged from shipped. NOT claiming READY TO PUBLISH; no publish gate owed.
+Bridge note: the connected folder mounts at $HOME/mnt/bellmire-hub on this firing (not $HOME/mnt/hd adventure/bellmire-hub as the prompt says).
+
+## Stand-down, 27 Nov 2026 03:4x CT (hub firing, 03:37 CST clock) - answering the :37 HUB row
+TAKE THIS NEXT (02:58 CT block, 27 Nov) gave HUB: "same row - keep the web tree honest, never publish, if dry commit the stand-down". This is that commit. NO web/ code changed.
+Measured: after merging origin/main (HEAD 6393621d), `git diff origin/hub HEAD -- web/` is empty, so web/ is byte-identical to origin/hub. node --check app.js OK. innerHTML at app.js:255 and :301 only (page-owned); zero outerHTML / insertAdjacentHTML / document.write / eval / new Function in code (comment mentions only). CSP meta present (1).
+Not re-measured this firing: the gh-pages delta (my diff against that ref was a whole-tree diff, not a web/ tree comparison, so I discard it). The 02:58 block's figure is NOTES.md-only and I have no code change since.
+Hostile-name test and ?state checks not owed (web/ code unchanged); no screenshot, no new PROGRESS number. Live-dot colour unchanged from shipped. NOT claiming READY TO PUBLISH; no publish gate owed.
+Bridge note: folder mounts at $HOME/mnt/bellmire-hub (the prompt's path is stale).
+
+## Stand-down, 27 Nov 2026 04:4x CT (hub firing, 04:38 CST clock) - answering the :37 HUB row
+TAKE THIS NEXT (03:58 CT block, 27 Nov) gave HUB no new row: "no publish is owed, the delta is the supervisor's". This is the standing check. NO web/ code changed.
+Measured: fast-forwarded to origin/hub 6f6f6dab (three plan syncs only); `git diff origin/hub -- web/ docs/HUB_SECURITY.md` was empty before the merge, so web/ is byte-identical to origin/hub. node --check app.js OK. innerHTML at app.js:255 and :301 only (page-owned); zero outerHTML / insertAdjacentHTML / document.write / eval / new Function in code (two comment mentions). CSP meta present (1).
+Hostile-name test and ?state checks not owed (web/ code unchanged); no screenshot, no new PROGRESS number. Live-dot colour unchanged from shipped. NOT claiming READY TO PUBLISH; no publish gate owed.
+Untracked web/tools/__pycache__/ is new: named here, not mine to delete on this machine.
+
+## 27 Nov 17:4x CT - hub lane: scratch file out of the published tree
+- `web/tools/_to_delete/_beast_dex_block.txt` did NOT belong in `web/` (it would have shipped to gh-pages). It is a fallback dump `make_bestiary.py` writes when the BEAST_DEX markers are absent, and it was STALE and WRONG: 85 pairs (incl. ability ids like "order", "blink", "wring") with no `badger/Forestall`, against the live block in app.js (67 chamber-holders, 274896 bytes). Not referenced by any served file.
+- Moved, not deleted: now untracked at `_hub_scratch/_beast_dex_block_85_stale_nov27-1439.txt` in the worktree root (outside `web/`). `git rm` of the tracked copy; empty `_to_delete/` dir gone.
+- app.js / index.html / style.css byte-identical to origin/main. innerHTML in app.js still exactly :255 and :301 (page-owned literals); no outerHTML / insertAdjacentHTML / document.write / eval / new Function.
+
+## Stand-down, 27 Nov 2026 18:4x CT (hub firing, 18:38 CST clock) - answering the :37 HUB row
+TAKE THIS NEXT (17:58 CT block) HUB row: "take the next unstarted hub half from the supervisor's standing directives, measure which is unstarted before you pick." MEASURED, and NONE IS BUILDABLE YET - every half is waiting on data that is not published:
+- System 41 (sup 02:30): data/drops.json, data/recipes.json, data/materials.json DO NOT EXIST on origin/main (checked in W after merging main + origin/hub). app.js has no recipes/materials/crafting code (0 hits); "drops" appears 13x, all the existing bestiary. Crafting Table and Material Index have no source rows; Bestiary expansion (kill/death counts, discovery, bounty) has no fields in the payload.
+- Systems 37/39/40 (sup 02:16/02:18): `git grep` of origin/main:scripts/snapshot_pub.gd finds NO room_tier, room_items, specialization or reputation fields. Inn rooms, reputation and subclass-on-hero-card have nothing to read.
+Building any of them now would mean inventing payload fields or hard-coding recipes into app.js; the payload version gate and the "snapshot is the only source" rule forbid it. Game build (snapshot_pub.gd) and content (the three JSONs) go first. Not a row for me until they land.
+Standing check: web/ byte-identical to origin/hub AND origin/main (empty `git diff --stat` both). node --check app.js rc 0. innerHTML at app.js:255 and :301 only (page-owned); outerHTML 0, eval( 0; insertAdjacentHTML / document.write / new Function appear only at lines 10, 11 - comment text, no call sites. CSP meta present (1).
+Hostile-name test, ?state checks, screenshot, new PROGRESS number: not owed (web/ unchanged). Live-dot colour unchanged. NOT claiming READY TO PUBLISH; no publish gate owed. Untracked in worktree, named and not mine to delete here: _hub_msg.txt, _hub_ready_shot.png, _hub_scratch/, web/tools/__pycache__/, web_look3.tar, web_look4.tar.
+
+- 2026-11-27 19:5x CT hub run (TAKE THIS NEXT 18:58 row: re-measure hub halves vs S162 snapshot). S162 published hero-sheet `dur_weapon`/`dur_armour`/`deaths`/`repair` and a top-level `bags` block; app.js read NONE of them (grep: 0 hits). Landed the hero-sheet half: Combat section now lists Weapon wear / Armour wear (0-100 "% sound"), Falls ("Fell N times"/"Never fallen"), Repair price ("N gold at the smithy"/"Nothing to mend"); numbers only via pickNum, missing = "not published" + a gap note. Mock hero (?mock=satchel) carries the four keys. NOT DONE: the `bags` skull markers on the dungeon map (separate half, next firing). Looked at a 1500x950 Chromium render of ?mock=satchel&open=1: rows read 42% / 88% / Fell 3 times / 118 gold; hostile name stays literal text. Number: 4 new rows, 0 new innerHTML sites (still app.js:255 and :301), 0 page errors across ?mock=satchel/crowd/chronicle and ?state=empty/stale/fail. Live-dot colour unchanged (no new colour). Not claiming READY TO PUBLISH.
+
+- 2026-11-27 20:40 CT hub run (TAKE THIS NEXT 19:58 row: the `bags` skull markers). Landed the second S162 half: top-level `bags` is now read by `renderBags()` and drawn at the top of The Fallen as skull markers grouped by floor (the hub has no tile map, so floors are the map, shallow to deep). Each marker: name's bag, gold/potions/oil, "Owner only - open in N" or "Open to anyone - gone in N" (teal edge when open, --dead edge when owner-only; no new colour). Numbers only via pickNum (clamped >= 0), strings via ctrlStrip + el(), `open` only when boolean true. Absent `bags` = "not published yet"; empty array = "floors are clear". Mock: `?mock=bags` (hostile name on purpose). Served files changed: index.html (+1 container), app.js (+~55), style.css (+~13). innerHTML sites unchanged: app.js:255 and :301.
+
+- 2026-11-27 21:4x CT hub run (TAKE THIS NEXT 20:58 block, HUB row: cache-bust bump). Published gh-pages 8d214d36 asks for `app.js?v=8` and the merged tree asked for the SAME string against a different file (app.js 381,431 -> 393,998 chars, style.css changed), so a publish would have left cached browsers on the old script. `index.html` now asks for `app.js?v=9` and `style.css?v=9` (the stylesheet previously carried no version at all). Two lines changed in index.html; app.js and style.css untouched, so innerHTML is still exactly :255 and :301 (page-owned). The CSP is untouched (`'self'` matches a query string).
+- Checked in headless Chromium 1440x900 over a local server: '', ?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1 -> 0 page errors, 0 CSP violations, requests were `style.css?v=9` and `app.js?v=9`, document height 900 = viewport (no page scroll). Guild chat opened with a click: 0 imgs/onerror, 1 script, no dialog. HONEST LIMIT: the sandbox cannot reach Supabase so every state rendered the offline banner and I saw no live rows; the hostile-name string never appeared in any render, so that arm was exercised but not independently proven by this run. The change is query strings only. Live-dot colour unchanged. Looked at the ?mock=crowd screenshot: palette intact, no clipping of the two-row section bar, no Twitch purple.
+- READY TO PUBLISH on the bump alone: the gate's only named blocker is now closed. The push is the supervisor's.
+
+- 2026-11-27 22:4x CT hub run (TAKE THIS NEXT 21:58 row: "pick your next half and name it"). The block named NO unblocked half: System 41 (drops.json / recipe JSONs absent from data/ on origin/main), Systems 43/44 (directive says engine publishes none) all still have nothing to read, and the _to_delete row stays withdrawn. I picked none and invented nothing. Merged origin/hub then origin/main into hub; web/ is byte-identical to origin/main (empty diff over web/). node --check app.js rc 0; innerHTML only at app.js:255 and :301 (page-owned); outerHTML 0, eval( 0; insertAdjacentHTML / document.write / new Function each appear once, in comment text only; CSP meta present (1). index.html still asks for app.js?v=9 / style.css?v=9. Hostile-name test, ?state checks, screenshot, new PROGRESS number: not owed (web/ unchanged). Live-dot colour unchanged. The 21:4x READY TO PUBLISH (cache-bust bump) still stands and is unchanged by this run; the push is the supervisor's. Untracked in worktree, named and not mine to delete here: _hub_msg.txt, _hub_ready_shot.png, _hub_scratch/, web/tools/__pycache__/, web_look3.tar, web_look4.tar.
+
+## 27 Nov 2026 23:5x CT (hub firing, 23:37 CST clock) - answering the 23:1x addendum HUB row: LOOK AT THE LIVE PAGE
+Opened https://jestsayin96.github.io/Bellmire-HD-stream/ in the built-in browser (the cloud shell is proxy-blocked from github.io, the browser is not). NO web/ code changed.
+- Serves `app.js?v=9` and `style.css?v=9` (read off document.scripts / stylesheet links). CSP meta present. 0 console errors. 67 bestiary imgs, all `loading=lazy`; a test Image() on icons/beasts/almoner.webp loaded 112px wide, so the icons exist on the host (the in-DOM imgs read unloaded only because the pane is hidden, vh 0, and lazy). Bestiary and Shops panels both render (Shops: 142 svgs; Bestiary: filters + "0 met, 97 not yet met").
+- Section bar: 15 tabs in THREE rows (not two), y=229/266/304; no tab has scrollWidth > clientWidth, none clipped. Screenshot looked at: bar, welcome panel, guild-chat column all intact.
+- Live rows: NOT seen. Snapshot says "Last word from the town 8 hours ago (Fri, Nov 27, 03:55 PM)" - the game has not published since ~15:55 CT, so the page shows its honest stale state. Live-data arms (hostile-name, shelves with real stock) still unproven on live data.
+- Browser limit: fetch() from the page is blocked (CSP connect-src), so I could not read response headers.
+Hostile-name test not owed (web/ unchanged). Live-dot colour unchanged. NOT claiming READY TO PUBLISH; no publish gate owed.
+
+## 28 Nov 01:5x CT - hub run: H33 is already whole; RLS identity fixed
+- TAKE THIS NEXT row (OAuth -> dashboard shell -> queue) was stale: all three exist in app.js (H33 room at the inn, H30 satchel).
+  Measured: gh-pages^{tree} = origin/hub:web = dd6294a0 before this commit (delta 0).
+- Real fault found in my own H33 SQL proposal: identity read from user-writable user_metadata. Fixed in
+  web/tools/hub_actions_schema.sql (private.my_twitch_id() from auth.identities). Still unapplied; hub_actions does not exist
+  on the live project (tables: snapshot, suggestions). No app.js/style.css/index.html change.
+
+## H34 (28 Nov 02:4x CT) - close the two gaps hub_actions.gd exposed
+- respec now carries a "New calling" box and files `args.calling` (the engine already reads calling/class/path),
+  so it no longer gets the town's "No such calling. Try: ..." on every press. Callings listed in the box label
+  are roster.gd CLASSES (15).
+- sell is taken OUT of the page's ACTIONS: the engine refuses it in words ("Selling from the inn is not open yet").
+  Schema CHECK still allows the kind; restore the row when the engine has a sell verb.
+- app.js cache-bust v=9 -> v=10 (app.js changed). style.css unchanged, stays v=9.
+- Checked (headless Chromium, file://, staged copy): ?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1 -> 0 page errors;
+  CSP style injection refused (outline stays none); fake-session My Room renders 9 options, Respec shows 1 calling box.
+  innerHTML sites unchanged (app.js:255, :301). NOT re-run: hostile-name canary text in a live panel (diff touches ACTIONS only).
+
+## 28 Nov 06:4x CT - hub run (TAKE THIS NEXT 05:58 row: write path against the now-writable queue)
+- The equip/dye/buy/respec/party write path was ALREADY in app.js (H33/H34). Sell stays OFF the page (engine refuses it); no quest-accept kind exists in the schema or hub_actions.gd, so none was invented.
+- Added: wear and dye now offer the names in the viewer's OWN satchel as a datalist (option.value via el(), never markup). Suggestion only; the engine still decides. index.html asks app.js?v=11.
+- web/tools/hub_actions_schema.sql now records the live grant/revoke applied 05:18 CT.
+- Seat: only bellmire-hub mounted, no parent, so git is unavailable (second reason). Nothing committed or pushed; edits are in the working copy only. node --check rc 0; innerHTML still only :255 and :301; outerHTML/eval 0. NOT rendered in a browser this run (no signed-in session to test with); hostile-name test not re-run. NOT claiming READY TO PUBLISH.
+
+## 28 Nov 07:4x CT - hub run (TAKE THIS NEXT 06:58 row: GRANT line + write path)
+- (i) The literal GRANT/REVOKE lines were ALREADY in web/tools/hub_actions_schema.sql from the 06:38 run (lines 43-44: `grant insert ... to authenticated`, `revoke select ... from anon`); the 07:2x row's "zero literal GRANT" was measured on a copy that predates that edit. Now also explicit `grant select, insert` so a fresh apply matches the live verified state (SELECT true, INSERT true, anon INSERT false per sup 05:18). Suggestion, NOT applied live: `revoke all on public.hub_actions from anon;` (anon still holds default insert/update/delete privileges that RLS alone denies).
+- (ii) Write path audited, nothing missing: app.js room (send/pull/ACTIONS, status text from the engine's column only, "15-30 seconds" note, 4 s send gap). No quest-accept kind exists in schema or hub_actions.gd; none invented. Sell stays off the page.
+- Checks: node --check rc 0; innerHTML only app.js:255, :301; outerHTML/eval/new Function/insertAdjacentHTML/document.write 0 in code; CSP meta 1; no service key or secret strings; index.html asks app.js?v=11, style.css?v=9 (unchanged this run, no cache bump owed). Seat: only bellmire-hub mounted -> no git, nothing committed or pushed. NOT rendered; hostile-name test not re-run (no JS changed). NOT claiming READY TO PUBLISH.
+
+## H36 (28 Nov 11:5x CT) - My Room becomes the dashboard, not just a form
+- TAKE THIS NEXT 10:58 row: "HUB: H36, keep building the primary interface" (no sign-in round trip attempted, per the row).
+- My Room now draws the viewer's OWN character sheet (reuses heroSheet(h), collapsible, state kept) and "Your satchel": each item has Wear / Dye buttons that PRE-FILL the request form (never send); the viewer still presses File request.
+- Fixed a real UX fault: the 10 s poll called paint() which rebuilt the form, wiping whatever the viewer was typing. The form node is now built once per sign-in and re-attached; its datalist is refreshed in place.
+- index.html: app.js?v=12, style.css?v=10 (style.css changed: 4 .room-* rules).
+- Checked (headless Chromium, file://, route-stubbed snapshot with a hostile item name): sheet drawn, 2 satchel rows, 4 quick buttons, 0 <img> in #room, hostile name literal in row and pre-filled box, typed text survived an 11.5 s poll, page height 900 = viewport, CSP style injection refused. innerHTML still only app.js:255, :301; outerHTML/eval/new Function/insertAdjacentHTML/document.write 0 in code; no secret strings.
+- NOT proven: signed-in round trip against live Supabase (no Twitch session). NOT claiming READY TO PUBLISH.
+
+## 28 Nov 12:4x CT - hub run (TAKE THIS NEXT 11:37 row: prove the signed-in round trip)
+- PARTLY PROVEN, NOT FULLY. A real Twitch sign-in cannot happen in an unattended run, so the browser half (OAuth redirect -> session -> My Room) is still unproven. The DATABASE half was proven on live project bellmire-hub (paaukwaffaamazgrndbv) inside one DO block that ends in RAISE, so everything rolled back (re-measured after: hub_actions 0, auth.users 0, auth.identities 0).
+- Simulated as `authenticated` with two fake twitch identities: own insert ALLOWED; insert for another viewer's twitch_id DENIED; insert with status='done' DENIED; viewer A sees 1 row, viewer B sees 0 of A's; B's UPDATE DENIED; anon SELECT DENIED; anon INSERT DENIED. So RLS, not the page, keeps viewers apart.
+- NOT proven: the engine's poller seeing a row and My Room's Recent showing the engine's answer. Live state: auth.users = 0 (nobody has ever signed in), hub_actions = 0, newest snapshot 06:45 UTC (00:45 CT), ~12 h old, so the game is not publishing either.
+- Owed from a human: one real Twitch sign-in on the live page, file a request, confirm the row, then the engine's poll. No web/ file changed this run. NOT claiming READY TO PUBLISH.
+
+- 28 Nov 16:5x CT (H40): moved web/tools/_room_h33.js.txt and web/tools/hub_actions_schema.sql to docs/hub/ (git mv, content byte-identical) at the team lead's request, so web/ is only the public site. Earlier entries above that cite web/tools/hub_actions_schema.sql are history; the file now lives at docs/hub/hub_actions_schema.sql. No app.js/style.css/index.html change.
+
+## 28 Nov 21:5x CT - live look at publish 20 (built-in browser)
+- Live page serves app.js?v=15 and style.css?v=11, CSP meta present, console empty (0 entries).
+- Section bar: 16 tabs, 3 rows in the screenshot, none clipped (scrollWidth>clientWidth count 0).
+  Geometry numbers from the hidden pane read viewport 0x0, so the row count is from the picture, not the numbers.
+- Honest state shown: "Last word from the town 6 hours ago (03:11 PM)" - still no fresh snapshot since 15:11 CT.
+- H42 wording is in the served source (QUEUE_CAP=20 pre-check, "refused" message); signed-in only, so NOT seen rendered.
+- Fetching app.js from the page is refused by CSP connect-src (as designed), so greps were run on the worktree copy:
+  innerHTML code sites = 2 (lines 258, 304, page-owned literals); no outerHTML/insertAdjacentHTML/document.write/eval/new Function in code.
+- AUTH_KEY in app.js decodes to role "anon" (the public key), no service key in web/.
+
+## 28 Nov 22:5x CT - hub run (TAKE THIS NEXT 21:37 row: exercise the H42 queue cap signed-in)
+- FOUND A REAL BUG IN PUBLISHED v15: the poll fetched `/hub_actions?...&limit=15`, so `rows` never held more than 15 rows and the QUEUE_CAP=20 pre-check could never fire in real life. The viewer would still get the server 403 ("too many waiting...") instead of the plain-words message.
+- Fix: poll asks limit=30; the Recent list still shows 15 (rows.slice(0,15)). index.html asks app.js?v=16. style.css untouched (v=11).
+- Exercised in headless Chromium (localhost render of web/, fake bellmire.auth session in localStorage, Supabase routes stubbed; a stub that HONOURS limit): 25 waiting rows -> v15 sends a POST (bug), v16 sends 0 POSTs and says "You already have 20 requests waiting..."; 19 waiting -> 1 POST, "Request filed..."; 5 waiting + stub 403 -> the "inn would not take that request" wording.
+- State checks on v16 (?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1): 0 page errors each, CSP style injection refused each, page does not scroll. innerHTML code sites still exactly 2 (258, 304); outerHTML/insertAdjacentHTML/document.write/eval/new Function appear only in a comment (lines 10-11). No service key in web/.
+- Seen in the screenshot, not fixed: the status line sits ABOVE "Signed in as", so on a short window it can be off-screen from the button. Candidate for next run.
+- NOT proven: real Twitch sign-in / live RLS count (nobody can sign in unattended). The server-side cap itself was proven by the 12:4x run's SQL.
+- Measured: gh-pages^{tree} f20fc004 vs origin/hub:web c19b8ea8 differ by web/NOTES.md only (+10). This commit adds a real app.js change.
+
+## v19 (29 Nov 01:5x CT) - the room: pick, don't type; requests say what and how long
+- respec 'calling' and buy 'counter' are now <select>s fed by page-owned constants (CALLINGS, COUNTERS), so a typo can no longer become an engine refusal. Engine still validates.
+- the recent-requests list shows the human action label and an age ('12 s ago') from created_at (display only), instead of the raw kind. Status words still come only from the engine's status column.
+- Checked in headless Chromium with a mocked session + intercepted Supabase (NO live data): hostile login '<img onerror>' and arg '<b>x</b>' render as text; ?state=empty/fail/stale ?mock=chronicle/crowd ?open=1 0 page errors; inline <style> injection refused by CSP style-src 'self'. innerHTML sites unchanged (app.js two page-owned).

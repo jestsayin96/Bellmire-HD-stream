@@ -86,6 +86,9 @@ const STALE_S := 40.0
 const LOG_MAX := 900
 const RE_TOWN := "town level|grows into|falls back to|caravan|festival|bounty|raised to level|granary|coffer|hunger"
 const RE_CRIT := "\\b(dies|died|has fallen|fallen|slain|killed|falls|lord|boss|raid|raiders|raiding|besiege|besieged|ablaze|warband|scar)\\b"
+## U202: a staked tavern game (economy.gd tavern_dice / tavern_duel / _dice_refusal / tavern_accept). The viewer who typed
+## !dice is waiting on this exact line, so it must outlive a busy scene - same class as a named hero's own action.
+const RE_TAVERN := "to the house's|the tavern keeps|takes the pot|to throw\\. \\(!dice|gold at most|gold they do not have|the least the tavern takes|has no dare on the table"
 const RE_LOW := "picks up|gathers|finds a|sips|drinks|eats|sweeps|chops|fetches|fills|hauls|mends|sells a|buys a|harvest"
 var feed_log: Array = []        # every ADMIT / MERGE / DROP, with the clock, priority and text
 var stats := {"seen": 0, "admitted": 0, "merged": 0, "dropped": 0, "dropped_protected": 0,
@@ -98,6 +101,7 @@ var _last_admit := -1.0
 var _re_town: RegEx
 var _re_crit: RegEx
 var _re_low: RegEx
+var _re_tavern: RegEx
 ## L39 (Mr. E, Nov 13): "the letters are super huge". The on-stream Chronicle line was the
 ## L15 reading size (28 px at 1080p) - right for the bottom-left panel at full screen, far
 ## too big for a box at the centre of the grid. The FONT shrinks first; HudDock.centre is
@@ -190,11 +194,40 @@ func _place_chrome() -> void:
 ## U40: the open vellum with a breathing gap under the scroll rail and above the lower rail. A full stack
 ## used to start FLUSH under the top rail at 100% grid (a flush line reads as clipped on stream).
 func _vellum() -> Rect2:
-    var sr := (_panel as HudDock.ChronicleScroll).sheet_rect()
+    var cs := _panel as HudDock.ChronicleScroll
+    var sr := cs.sheet_rect()
     var pad := float(UiTheme.px(6))
     if sr.size.y <= pad * 3.0:
         return sr
+    # U217: the town band takes its height off the top of the vellum; the lines start under it
+    var band := cs.band_h()
+    if band > 0.0 and sr.size.y - band > pad * 3.0:
+        return Rect2(sr.position.x, sr.position.y + band + pad, sr.size.x, sr.size.y - band - pad * 1.5)
     return Rect2(sr.position.x, sr.position.y + pad, sr.size.x, sr.size.y - pad * 1.5)
+
+## U217: push the town's level + movement toward the next tier into the Chronicle's town band (2x/second)
+var _town_t := 0.0
+func _push_town(delta: float) -> void:
+    _town_t -= delta
+    if _town_t > 0.0 or not (_panel is HudDock.ChronicleScroll):
+        return
+    _town_t = 0.5
+    var cs := _panel as HudDock.ChronicleScroll
+    var eco: Variant = get_parent().get("economy") if get_parent() != null else null
+    if eco == null or not is_instance_valid(eco):
+        cs.set_town({})
+        return
+    # a script const is not a property: read it off the script (Economy.TOWN_LEVELS)
+    var scr: Variant = (eco as Object).get_script()
+    var lv: Variant = (scr as Script).get_script_constant_map().get("TOWN_LEVELS") if scr is Script else null
+    if not (lv is Array) or (lv as Array).is_empty():
+        cs.set_town({})
+        return
+    var had := cs.band_h()
+    cs.set_town(UiTheme.town_progress(lv as Array, int((eco as Object).call("town_score"))))
+    if absf(cs.band_h() - had) > 0.5:
+        _place_chrome()
+        _rebuild()
 
 ## L36: at full screen the Chronicle is the bottom-left panel and the chat box the bottom-right one;
 ## from 125% up their widths meet. While chat is up and they would share columns, the panel rides
@@ -314,6 +347,7 @@ func _process(delta: float) -> void:
         restyle()
     if _chrome:
         _place_chrome()
+        _push_town(delta)
     else:
         _clear_of_chat()
     # L32b calm pacing, now L67: classify what arrived, merge repeats, admit by priority at
@@ -330,10 +364,15 @@ func _cap() -> int:
         show = mini(_chrome_lines(), 5) + (2 if card_showing() else 0)   # L71: fewer, whole entries; height-fit trims further
     return maxi(1, show - 2 if card_showing() else show)
 
-## L74: which shown line the height/cap trim takes - lowest priority, oldest within it, never the newest
+## L74: which shown line the height/cap trim takes - lowest priority, oldest within it. U230: the newest line
+## is no longer exempt outright; it is trimmed only when strictly LOWER in priority than every other entry.
 func _trim_index(ents: Array) -> int:
+    # U230: the newest line is exempt from the trim only while it is not LOWER than what it would
+    # displace. With a cap of one, [LEVEL UP, routine] used to trim index 0 - the LEVEL UP, still
+    # inside its dwell - because the scan stopped one short of the newest. Scan every entry; strict
+    # '<' keeps ties on the oldest, so equal-priority behaviour is unchanged.
     var w := 0
-    for i in range(0, maxi(1, ents.size() - 1)):
+    for i in range(0, ents.size()):
         if int(ents[i]["pri"]) < int(ents[w]["pri"]):
             w = i
     return w
@@ -344,7 +383,7 @@ func _rebuild() -> void:
     var lines: Array = []
     # L74: when the box holds fewer lines than are up (a scale step, the card), the line that
     # goes is the lowest-priority one, oldest first - never simply the oldest. A P_CRIT line keeps
-    # its place; only the newest line is exempt from being the one trimmed.
+    # its place; the newest is trimmed only if strictly lower than all the rest (U230).
     var ents: Array = _shown.duplicate()
     while ents.size() > _cap():
         ents.remove_at(_trim_index(ents))
@@ -417,9 +456,19 @@ func _chrome_h() -> float:
     return 200.0
 
 func _stack_h(lines: Array, font: Font, fs: int, w: float) -> float:
+    # U181: a Label adds its theme's line_spacing (3 px by default) under EVERY text line it draws,
+    # and Font.get_multiline_string_size does not. U180 measured the stack 6-8 px short of the
+    # real VBox at 100%, so the newest line overran the vellum bottom. Count the visual lines
+    # (height / font height) and charge the spacing for each, plus the VBox separation.
+    var ls := float(_box.get_theme_constant("line_spacing", "Label"))
+    var lh := maxf(font.get_height(fs), 1.0)
     var h := 0.0
     for t in lines:
-        h += font.get_multiline_string_size(String(t), HORIZONTAL_ALIGNMENT_LEFT, w, fs).y + 1.0
+        # AUTOWRAP_WORD_SMART also breaks INSIDE a word wider than the box (a 60-char unbroken name
+        # drew 5 lines at 150% while the default flags measured 1): measure with the same flags.
+        var sz := font.get_multiline_string_size(String(t), HORIZONTAL_ALIGNMENT_LEFT, w, fs, -1,
+                TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+        h += sz.y + ls * maxf(1.0, roundf(sz.y / lh)) + 1.0
     return h
 
 ## L71: the HUD's own tightening of the Chronicle's WORDING. Roll detail is kept ("Perception 20
@@ -620,6 +669,7 @@ func classify(text: String, tag: Dictionary) -> int:
         _re_town = RegEx.create_from_string(RE_TOWN)
         _re_crit = RegEx.create_from_string(RE_CRIT)
         _re_low = RegEx.create_from_string(RE_LOW)
+        _re_tavern = RegEx.create_from_string(RE_TAVERN)
     var kind := String(tag.get("kind", ""))
     if kind in ["raid", "death", "lord", "boss"]:
         return P_CRIT
@@ -630,6 +680,8 @@ func classify(text: String, tag: Dictionary) -> int:
     var low := text.to_lower()
     if _re_town.search(low) != null:
         return P_TOWN
+    if _re_tavern.search(low) != null:
+        return P_TOWN                       # U202: a dice result is the answer to a viewer's command
     if _re_crit.search(low) != null:
         return P_CRIT
     if _re_low.search(low) != null:

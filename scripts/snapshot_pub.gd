@@ -1,6 +1,6 @@
 class_name SnapshotPublisher
 extends Node
-## W1a: the viewer hub's data. Every 60 s ONE row of the Supabase table public.snapshot
+## W1a: the viewer hub's data. Every EVERY seconds (15) ONE row of the Supabase table public.snapshot
 ## (id = 1) is overwritten with a jsonb blob: the town, the guild roll, the fallen, every
 ## hero's sheet / inventory / gear and the command list (data/commands.json). One row,
 ## upserted - the table never grows and nothing has to be cleaned up.
@@ -18,7 +18,7 @@ signal published(code: int)
 
 const KEY_FILE := "user://supabase.json"
 const TABLE_PATH := "/rest/v1/snapshot?on_conflict=id"
-const EVERY := 60.0
+const EVERY := 15.0                 # S168: 60 -> 15 s (team lead 23:58 row) - the hub's 15-30 s promise
 const FIRST := 20.0                 # first beat after start: the roster and town are up
 const TIMEOUT := 20.0
 const USER_AGENT := "BellmireHD/1.0"
@@ -173,6 +173,7 @@ func build_payload() -> Dictionary:
         "shops": [],
         "caravan": _caravan_block(),
         "orders": _orders(),
+        "bags": [],
     }
     # H29.6: the hub reads p.shops at the TOP of the payload (web/app.js renderShops); the
     # town block's copy stays for anything that already reads it there.
@@ -186,6 +187,7 @@ func build_payload() -> Dictionary:
                 "kills": int(f.get("kills", 0)), "killed_by": String(f.get("killed_by", "")),
                 "day": int(f.get("day", 0)), "epitaph": String(f.get("epitaph", ""))})
         out["fallen"] = dead
+        out["bags"] = bags_block(r)
         var sheets: Array = []
         scan_heroes()
         var delv := _delvers()
@@ -195,7 +197,32 @@ func build_payload() -> Dictionary:
                 sheets.append(_sheet(r, h, id, delv))
         sheets.sort_custom(func(a, b): return int(a["standing"]) > int(b["standing"]))
         out["heroes"] = sheets
+        out["rank_feed"] = r.rank_feed()   # S167 System 43: by_key ladder feed for hub + HUD
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
+    return out
+
+# ---------------------------------------------------------------- S162 the corpse-run bags
+
+const BAGS_MAX := 40
+
+## S162 (additive): System 33's skull markers - every corpse-run bag still on a floor, for the
+## hub's dungeon map (RULING sup-nov27-0209). The owner's LOGIN is never published, only the
+## hero's name. owner_left_s counts down the owner-only hour (0 once it is finders keepers);
+## left_s counts down to the despawn. `open` is true once anyone may take it. Expired bags are
+## left out (roster.take_bags sweeps them). An empty array until a hero falls below.
+static func bags_block(r: Roster, now := -1) -> Array:
+    var t := now if now >= 0 else int(Time.get_unix_time_from_system())
+    var out: Array = []
+    for bag: Dictionary in r.bags:
+        var age := t - int(bag.get("t", t))
+        if age >= Roster.BAG_LIFE_S:
+            continue
+        out.append({"name": clean_name(str(bag.get("name", "?"))), "floor": int(bag.get("floor", 0)),
+            "gold": int(bag.get("gold", 0)), "potions": int(bag.get("potions", 0)), "oil": int(bag.get("oil", 0)),
+            "owner_left_s": maxi(0, Roster.BAG_OWNER_S - age), "left_s": maxi(0, Roster.BAG_LIFE_S - age),
+            "open": age >= Roster.BAG_OWNER_S})
+        if out.size() >= BAGS_MAX:
+            break
     return out
 
 # ---------------------------------------------------------------- T5 the viewer's roll
@@ -601,7 +628,13 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     var row := {
         "name": String(h.get("name", "?")), "class": String(h.get("class", "")),
         "species": Roster.species_of(h), "level": int(h.get("level", 1)), "xp": int(h.get("xp", 0)),
+        # S157 (additive): System 40's hub half. `spec` is the path STEM ("guardian"), "" until the
+        # hero specializes; `spec_name` is its display name ("Guardian"), "" until then. Both come
+        # straight off Roster.spec_of / spec_row - one source, so an invalid stored spec reads "".
+        "spec": Roster.spec_of(h), "spec_name": String(Roster.spec_row(h).get("name", "")),
         "rank": r.rank_of(h), "standing": r.standing(h), "title": r.title_of(h),
+        # S167 (additive): System 43's S-F letter beside the guild-roll title above.
+        "letter": r.letter_rank(h), "letter_score": r.letter_score(h),
         "ac": r.armour_class(h), "hp": int(r.max_hp(h)), "max_hp": int(r.max_hp(h)),
         "xp_next": int(r._xp_needed(int(h.get("level", 1)))), "prof": r.prof(h),
         "to_hit": r.attack_bonus(h), "stats": stats, "saves": r.save_line(h),
@@ -609,6 +642,11 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         "potions": int(h.get("potions", 0)), "brews": r.brews_line(h), "oil": int(h.get("oil", 0)),
         "gold": int(h.get("gold", 0)), "worn": r.worn_line(h),
         "kills": int(h.get("kills", 0)), "deepest": int(h.get("deepest", 0)), "delves": int(h.get("delves", 0)),
+        # S162 (additive): the death model's hero-card half (RULING sup-nov27-0209). dur_* are
+        # 0-100 (missing = 100, new), `deaths` is the fall counter - "Fell 47 times. Still here."
+        # repair is the smithy's price to mend both, after the guild's rate; 0 = nothing to mend.
+        "dur_weapon": r.durability(h, "weapon"), "dur_armour": r.durability(h, "armour"),
+        "deaths": int(h.get("deaths", 0)), "repair": int(Economy.repair_quote(r, h)["total"]),
         # D57 (v3, additive): the Satchel. `satchel` is what the hub renders; `sellable`
         # and `sell_prices` are the same rows as parallel arrays for any other client.
         # An older hub ignores all three and draws the sheet exactly as before.

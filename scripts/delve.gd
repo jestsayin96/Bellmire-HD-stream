@@ -38,6 +38,7 @@ var turn_back_at := 0.35         # mean hp fraction at which the party retreats
 var start_floor := 1
 var npc_party := false           # the town's own band: no viewer gold
 var lane := 0                    # parallel delves sit side by side, 700 m apart
+var solo := false                # S167 System 43: a !solo delve (town._solo_enter sets it) - its floors feed solo_deepest
 
 ## D37: E3PO voice hook. The town-held Notables carries _e3po_say. In a live
 ## delve `town` is the Town node; in a bare test rig it may be a stub without a
@@ -51,6 +52,8 @@ func _e3po(cat: String, sub := "") -> void:
 
 func start(uids: Array) -> void:
 	_rng.randomize()
+	_sense_floor = -1              # S156: the paths' once-a-floor ways start fresh each delve
+	_mend_floor = -1
 	for uid in uids:
 		var h: Dictionary = roster.get_hero(uid)
 		if h.is_empty() or not bool(h["alive"]):
@@ -123,6 +126,9 @@ func _next_floor() -> void:
 	_nav_reset()
 	_back_to = ""                  # D83: whatever pulled them back into a fight was on the last floor
 	floor_no += 1
+	if solo and roster and roster.has_method("note_solo_floor"):
+		for m in party:
+			roster.note_solo_floor(String(m["uid"]), floor_no)
 	if dun:
 		dun.queue_free()
 	dun = DungeonHD.new()
@@ -201,6 +207,7 @@ func _next_floor() -> void:
 	_initiative()
 	_lamp_lit = false
 	_light_check()
+	_lay_bags()                       # S164: corpse-run bags left on this floor lie by the way in
 	state = "fight"
 
 ## ---------------------------------------------------------------- L29c: set pieces
@@ -426,6 +433,17 @@ const MB_FIT := {
 	"dredger": 0.98,   # S122: art's _fit_report.json pairs.dredger.ratio (57th, Finepass in CANON minibosses.py:20871, h 2.39 / hero 2.45, tag confection - field 5, fits_frame true, 3/3 proving views, air_px_min 160), copied not re-derived; dredger.glb + .import on main, content's C-199 by_key.dredger landed, so MB_NAME row written in the same change
 	"harrowman": 1.0,   # S123: art's _fit_report.json pairs.harrowman.ratio (58th, Overturn in CANON minibosses.py:21156, h 2.45 / hero 2.45, tag grassland - field 5, fits_frame true, 3/3 proving views, air_px_min 67), copied not re-derived; harrowman.glb + .import on main, content's C-200 by_key.harrowman landed, so MB_NAME row written in the same change
 	"pledgeman": 1.05,   # S124: art's _fit_report.json pairs.pledgeman.ratio (59th, Heldfast in CANON minibosses.py:21464, h 2.58 / hero 2.45, tag treasury - field 5, fits_frame true, 3/3 proving views, air_px_min 136), copied not re-derived; pledgeman.glb + .import on main, content's C-201 by_key.pledgeman landed, so MB_NAME row written in the same change
+	"timberman": 1.24,   # S127: art's _fit_report.json pairs.timberman.ratio (61st, Deadfall in CANON minibosses.py:22232, h 3.05 / hero 2.45, tag crypt - field 5, fits_frame true but margin_x 0.12 - the TALLEST body in the register and the least room of any), copied not re-derived; timberman.glb + .import on main, content's C-203 by_key.timberman landed, so MB_NAME row written in the same change
+	"collier": 0.86,   # S129: art's _fit_report.json pairs.collier.ratio (62nd, Halfblow in CANON minibosses.py:22643, h 2.10 / hero 2.45, tag wood - field 5, fits_frame true, margin_x 0.12, 3/3 proving views), copied not re-derived; collier.glb + .import on main, content's C-205 by_key.collier landed, so MB_NAME row written in the same change
+	"overlooker": 0.98,   # S141: art's _fit_report.json pairs.overlooker.ratio (63rd, Velrick in CANON minibosses.py:23819, h 2.40 / hero 2.45, tag workshop - field 5, fits_frame true, margin_x 0.12, 3/3 proving views), copied not re-derived; overlooker.glb + .import on main, content's C-216 by_key.overlooker landed (9/8/4/8), so MB_NAME row written in the same change
+	"thatcher": 1.04,   # S148: art's _fit_report.json pairs.thatcher.ratio (66th, Lastcourse in CANON minibosses.py:25131, h 2.54 / hero 2.45, tag flooded - field 5, fits_frame true, margin_x 0.12, 3/3 proving views), copied not re-derived. Pass 7 changed colour only.
+	"badger": 0.99,   # S154: art's _fit_report.json pairs.badger.ratio (67th, Forestall in CANON minibosses.py:25806, h 2.43 / hero 2.45, tag mess - field 5, fits_frame true, margin_x 0.12, pair_w 3.17), copied not re-derived
+	"shearman": 1.02,   # S159: art's _fit_report.json pairs.shearman.ratio (69th, Cutloose in CANON minibosses.py:26814, h 2.51, tag workshop - field 5, fits_frame true, margin_x 0.12), copied not re-derived; content's C-238 by_key.shearman landed on main (14:58 merge), so MB_NAME row written in the same change
+	"hammerman": 0.92,   # S159: art's _fit_report.json pairs.hammerman.ratio (70th and last, Alltold in CANON minibosses.py:27212, h 2.26, tag firepit - field 5, fits_frame true, margin_x 0.12), copied not re-derived; content's C-238 by_key.hammerman landed on main (14:58 merge), so MB_NAME row written in the same change
+	"mower": 1.03,   # S157: art's _fit_report.json pairs.mower.ratio (68th, Oneswath in CANON minibosses.py:26388, h 2.52 / hero 2.45, tag grassland - field 5, fits_frame true, margin_x 0.12, 3/3 proving views front/side/back), copied not re-derived; content's C-236 by_key.mower landed, so MB_NAME row written in the same change
+	"mealman": 0.97,   # S145: art's _fit_report.json pairs.mealman.ratio (65th, Whitedamp in CANON minibosses.py:24699, h 2.37 / hero 2.45, tag mess - field 5, fits_frame true, margin_x 0.12, 3/3 proving views), copied not re-derived. Content's by_key.mealman has NOT landed, so miniboss_for holds it out and NO MB_NAME row is written yet
+	"fanner": 0.95,   # S144: art's _fit_report.json pairs.fanner.ratio (64th, Blastmere in CANON minibosses.py:24245, h 2.33 / hero 2.45, tag firepit - field 5, fits_frame true, margin_x 0.12, 3/3 proving views), copied not re-derived; fanner.glb on main. The register reads RED on fanner's missing self_seen cell (art pass 4), not on this pair. Held off floors by miniboss_for until content's C-222 by_key.fanner lands
+	"crimp": 0.99,   # S126: art's _fit_report.json pairs.crimp.ratio (60th, Oneshort in CANON minibosses.py:21826, h 2.42 / hero 2.45, tag barracks - field 5, fits_frame true, 3/3 proving views), copied not re-derived; crimp.glb + .import on main. MB_NAME row added at S126b once content's C-202 by_key.crimp landed
 	"roper": 1.0,   # S101: art's _fit_report.json pairs.roper.ratio (49th, Drawtight in CANON, h 2.46 / hero 2.45, tag grassland - field 5, fits_frame true, 3/3 proving views), copied not re-derived. MB_NAME row added at S102 once content C-177 wrote the feed
 }
 ## S51: MR. E's 19 Nov directive (supervisor doc sup-nov19-2150): the minibosses keep their
@@ -468,7 +486,18 @@ const MB_NAME := {
 	"weigher": "Trueweight",   # S121: content's C-198 by_key.weigher landed (9/8/4/8, _note_c198 "Trueweight") and art's CANON title (minibosses.py:20600), both read - the close S120 specified
 	"dredger": "Finepass",   # S122: content's C-199 by_key.dredger landed (9/8/4/8, _note_c199 "Finepass") and art's CANON title (minibosses.py:20871), both read
 	"harrowman": "Overturn",   # S123: content's C-200 by_key.harrowman landed (9/8/4/8, _note_c200 "Overturn") and art's CANON title (minibosses.py:21156), both read
-	"pledgeman": "Heldfast"}   # S124: content's C-201 by_key.pledgeman landed (9/8/4/8, _note_c201 "Heldfast", fall lines "Heldfast is down") and art's CANON title (minibosses.py:21464), both read
+	"pledgeman": "Heldfast",   # S124: content's C-201 by_key.pledgeman landed (9/8/4/8, _note_c201 "Heldfast", fall lines "Heldfast is down") and art's CANON title (minibosses.py:21464), both read
+	"crimp": "Oneshort",   # S126: content's C-202 by_key.crimp landed (9/8/4/8, _note_c202 "Oneshort", fall lines "Oneshort is down") and art's CANON title (minibosses.py:21826), both read
+	"timberman": "Deadfall",   # S127: content's C-203 by_key.timberman landed (9/8/4/8) and art's CANON title (minibosses.py:22232), both read
+	"collier": "Halfblow",   # S129: content's C-205 by_key.collier landed (9/8/4/8, fall lines name Halfblow) and art's CANON title (minibosses.py:22643), both read
+	"overlooker": "Velrick",   # S141: content's C-216 by_key.overlooker landed (9/8/4/8, _note_c216) and art's CANON title (minibosses.py:23819), both read - the 63rd, closing the cascade's first open link
+	"fanner": "Blastmere",   # S144: art's CANON title (minibosses.py:24245, docs/art/FANNER_THE_64th.md) - the 64th, named in the hour the team lead opened it; content's by_key.fanner (C-222) not yet landed, so the body stays held by miniboss_for
+	"mealman": "Whitedamp",   # S146: art's CANON title (minibosses.py:24699, docs/art/MEALMAN_THE_65th.md) and content's C-225 by_key.mealman (9/8/4/8), both read - the 65th, shutting the cascade at 65 names / 65 feed keys
+	"thatcher": "Lastcourse",   # S148: art's CANON title (minibosses.py:25131, docs/art/THATCHER_THE_66th.md) and content's C-227 by_key.thatcher (act/arrive/broken/fall), both read - the 66th, shutting the cascade at 66 names / 66 feed keys
+	"badger": "Forestall",   # S154: art's CANON title (minibosses.py:25806) - the 67th, named on the 09:58 row after the team lead ticked art's fit on his own look; content's by_key.badger not yet landed, so miniboss_for holds the body until fed (fanner precedent, S144)
+	"mower": "Oneswath",   # S157: art's CANON title (minibosses.py:26388, "THE MOWER - Oneswath") and content's C-236 by_key.mower (landed 12:23:17 CT), both read - the 68th, MB_NAME 67 -> 68
+	"shearman": "Cutloose",   # S159: art's CANON title (minibosses.py:26814) and content's C-238 by_key.shearman, both read - the 69th, MB_NAME 68 -> 69
+	"hammerman": "Alltold"}   # S159: art's CANON title (minibosses.py:27212) and content's C-238 by_key.hammerman, both read - the 70th and last, MB_NAME 69 -> 70
 static func miniboss_name(key: String) -> String:
 	return String(MB_NAME.get(key, key.capitalize()))
 static var miniboss_no_model: Array = []
@@ -1244,6 +1273,7 @@ func _process(delta: float) -> void:
 		"search":
 			# L49: the floor is clear - someone is going through the chests before they move on
 			_traps_tick()
+			_bags_tick()
 			_setpieces_tick()           # L29c: a seeker walking to a chest can trip an ambush
 			_search_tick(delta)
 		"descend":
@@ -1252,6 +1282,7 @@ func _process(delta: float) -> void:
 			# traps were walked within reach of, but only 2 were ever MET. They are live now
 			# wherever the party is moving.
 			_traps_tick()
+			_bags_tick()                # S164: and so is a corpse-run bag lying on the way
 			_setpieces_tick()           # L29c: ambushes trigger on the walk too, not just mid-fight
 			var ex: Vector3 = dun.info["exit"] + dun.global_position
 			var all_there := true
@@ -1427,6 +1458,7 @@ func _losing(alive: Array, foes: Array) -> bool:
 func _fight(delta: float) -> void:
 	_check_lamp()
 	_traps_tick()
+	_bags_tick()                            # S164: a delver walking over a corpse-run bag
 	_setpieces_tick()                       # L29c: AMBUSH triggers as the party walks past
 	_miniboss_rally_tick()                  # L29c r4: half-hp rally on the mini-boss
 	_blows_tick(delta)
@@ -1885,6 +1917,13 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				if float(m["hp"]) / float(m["max"]) < float(near["hp"]) / float(near["max"]):
 					near = m
 			nd = _flat((near["body"] as Node3D).global_position, mon.global_position)
+		# S156: a taunting path (Guardian, Bastion, Oathkeeper) draws it off whoever is nearest
+		if not ways.has("grudge"):
+			var tn := _taunter(mon.global_position, alive)
+			if not tn.is_empty() and not is_same(tn, near):
+				near = tn
+				nd = _flat((near["body"] as Node3D).global_position, mon.global_position)
+				spec_log["taunt"] += 1
 		var r := REACH + mon._height() * 0.2
 		var shots := float(ways.get("ranged", 0.0))
 		if shots > 0.0:
@@ -2005,6 +2044,17 @@ func _on_kill(tgt: Monster, by: Dictionary = {}) -> void:
 	# D70.2: the delver whose blow felled a LORD is told so, by login (roster.felled_lord)
 	if not by.is_empty() and dun != null and dun.lord == tgt and roster.has_method("felled_lord"):
 		roster.felled_lord(String(by["uid"]), String(tgt.def.get("name", "a lord")), floor_no)
+	# S167 System 43: the ladder counts a lord or an elite for EVERY delver standing when it falls
+	# (checked before the purse meta is spent below).
+	if roster and roster.has_method("note_lord"):
+		var is_lord := dun != null and dun.lord == tgt
+		var is_mb := tgt.has_meta("l29c_miniboss_purse") or String(tgt.get_meta("mb_key", "")) != ""
+		if is_lord or is_mb:
+			for m in _alive():
+				if is_lord:
+					roster.note_lord(String(m["uid"]))
+				else:
+					roster.note_miniboss(String(m["uid"]))
 	var ways: Dictionary = tgt.def.get("ways", {})
 	if ways.has("splits"):
 		var n := int(ways["splits"])
@@ -2115,6 +2165,7 @@ const MB_WAYS := {
 	"snuffer": "snuff", "gaoler": "hook", "tallyman": "strip", "porter": "bar",
 	"sluicekeeper": "flood", "snarer": "snare", "bellman": "blink", "boiler": "set",
 	"beadle": "order", "rammer": "drop", "fuller": "wring", "pitman": "pit",
+	"thatcher": "thatch",
 }
 ## S78: the Fuller KEEPS EVERY BLOW (content's C-126 words, verbatim: "Every blow you land goes into
 ## the cloth. It keeps them. It gives them all back at once."). Each act it counts the hp it lost
@@ -2307,6 +2358,8 @@ func _mb_way_tick(mon: Monster, alive: Array, near: Dictionary, delta: float) ->
 			_order_uid = String(called.get("uid", ""))
 			_order_mon = mon
 			near = called                             # the act line names the hero it called
+		"thatch":
+			pass                                      # S149: the roof is passive (see _thatch); the act only voices it
 	var line := _miniboss_say_for(key, "act", near)
 	if line != "":
 		_say(line)
@@ -2481,8 +2534,32 @@ func _lord_tick(mon: Monster, ways: Dictionary, alive: Array, near: Dictionary, 
 			_say("%s is enraged." % String(mon.def.get("name", "It")))
 			FeedHUD.card_on(town, String(mon.def.get("name", "It")), "Enraged.", Color(1.0, 0.25, 0.15))
 
+## S149: the Thatcher ROOFS THE ROOM (art's idea, THATCHER_THE_66th.md: "while it stands nothing else
+## in the room can be hurt"; content's C-227 act line: "The blow goes into straw and stops."). While a
+## standing, UNBROKEN Thatcher whose act lines are on disk is within MB_THATCH_R of a creature, every
+## blow on that creature goes into the thatch and does nothing - the Thatcher itself is never roofed,
+## so the party must take it first (or break it: at MB_BROKEN_FRAC a tie is cut and the roof opens).
+## HONEST LIMIT: "the room" is a radius, not the floor's room cell - floorgen has no room id on a monster.
+const MB_THATCH_R := 10.0
+func _thatch(tgt: Monster) -> float:
+	if dun == null or not is_instance_valid(tgt):
+		return 1.0
+	for mv in dun.monsters:
+		if mv == tgt or not is_instance_valid(mv):
+			continue
+		var t: Monster = mv
+		if t.state == Monster.S.DEAD or String(t.get_meta("mb_key", "")) != "thatcher" or bool(t.get_meta("mb_broken", false)):
+			continue
+		if t.hp / maxf(1.0, t.max_hp) <= MB_BROKEN_FRAC or miniboss_lines("thatcher", "act").is_empty():
+			continue
+		if _flat(t.global_position, tgt.global_position) < MB_THATCH_R:
+			return 0.0
+	return 1.0
+
 ## a lord warded by what it called takes only that share while any of it stands
 func _ward(tgt: Monster) -> float:
+	if _thatch(tgt) == 0.0:
+		return 0.0                                    # S149: under the Thatcher's roof
 	var ways: Dictionary = tgt.def.get("ways", {})
 	if ways.has("ward") and not _live_called(tgt).is_empty():
 		return float(ways["ward"])
@@ -2635,6 +2712,8 @@ func _hero_hit(m: Dictionary) -> void:
 	if float(m["hp"]) > 0.0 and float(m["hp"]) < float(m["max"]) * 0.25 and int(m.get("hurt_bark", -1)) != floor_no:
 		m["hurt_bark"] = floor_no
 		_bark(m, "hurt")
+	if float(m["hp"]) > 0.0 and float(m["hp"]) < float(m["max"]) * MEND_AT:
+		_mend_party()                 # S156: a Healer's path answers once a floor
 	var b: HeroBody = m["body"]
 	if is_instance_valid(b) and b.is_inside_tree():
 		Rig.play(b._anim, "Hit_A")
@@ -2656,13 +2735,132 @@ func _hero_hit(m: Dictionary) -> void:
 			m["hp"] = 1.0
 			_say("%s should be dead - and stands back up (%d)." % [m["h"]["name"], s])
 			return
+	if _death_ward(m):                # S156: a warded path gets a second one, and it holds
+		return
 	Rig.play(b._anim, "Death_A")
 	_vox(m, "death", 3.0)             # S2
 	b.fallen = true
 	var line := roster.kill(String(m["uid"]), "the dark below", floor_no, 0)
 	_say(line)
+	# S164: what they carried drops where they fell, a body on the floor the rest walk past
+	if roster != null and not roster.bags.is_empty():
+		var nb: Dictionary = roster.bags.back()
+		if String(nb.get("owner", "")) == String(m["uid"]) and int(nb.get("floor", 0)) == floor_no:
+			_bag_body(nb, b.global_position)
 
 var max_floors := 99      # test hook; canon never states one
+
+## ---------------------------------------------------------------- S164: the corpse-run bags
+## RULING sup-nov27-0209, slice 3 engine side. Roster owns the bags (drop_bag / bag_state /
+## take_bags, S161); this is the BODY on the floor and the WALK-OVER. A bag left on a floor by
+## an earlier delve is laid on the walk in from the stairs (floors are remade, so the spot it
+## fell on is gone - the floor NUMBER is what it keeps); a bag dropped mid-floor lies where
+## its owner fell. A delver who comes within BAG_REACH takes every bag on the floor they may
+## (theirs inside the hour, anyone's after it); someone else's inside the hour stays put,
+## seen and said once. Empty bags get no body - there is nothing to fetch.
+const BAG_REACH := 2.2
+const BAG_MODEL := "res://assets/props/Bag.gltf"
+const BAG_SKULL := "res://assets/dungeon/Skull.glb"
+var bag_nodes: Array = []          # [{node, bag}] on the current floor
+var bags_taken: Array = []         # test hook: [{uid, floor, gold, potions, oil, bags}]
+var _bag_seen := {}                # "uid|owner" -> true: a locked bag is said once a floor
+
+static func _bag_worth(bag: Dictionary) -> bool:
+	return int(bag.get("gold", 0)) > 0 or int(bag.get("potions", 0)) > 0 or int(bag.get("oil", 0)) > 0
+
+func _lay_bags() -> void:
+	bag_nodes.clear()
+	_bag_seen.clear()
+	if roster == null or dun == null or dun.info.is_empty():
+		return
+	var e: Vector3 = dun.info["entry"]
+	var x: Vector3 = dun.info["exit"]
+	var dir := Vector3(x.x - e.x, 0, x.z - e.z)
+	var k := 0
+	for bag: Dictionary in roster.bags:
+		if int(bag.get("floor", 0)) != floor_no or roster.bag_state(bag, "") == "gone" or not _bag_worth(bag):
+			continue
+		# a few metres in along the way to the stairs down, nudged to the nearest clear reachable cell
+		var along := minf(6.0 + 1.5 * float(k), dir.length() * 0.4)
+		var at: Vector3 = e + (dir.normalized() * along if dir.length() > 0.1 else Vector3.ZERO)
+		at = dun._out_of_props(at) + Vector3(float(k % 3) - 1.0, 0, 0) * 0.5
+		_bag_body(bag, at + dun.global_position)
+		k += 1
+
+## the body: a sack with a skull beside it, set on the floor (batch_piece seats it on its base)
+func _bag_body(bag: Dictionary, at: Vector3) -> Node3D:
+	if dun == null or not _bag_worth(bag):
+		return null
+	var n := Node3D.new()
+	n.name = "CorpseBag_" + String(bag.get("name", "?")).validate_node_name()
+	var sack := DungeonHD.batch_piece(BAG_MODEL)
+	if sack != null:
+		sack.scale = Vector3.ONE * 0.8
+		n.add_child(sack)
+	var sk := DungeonHD.batch_piece(BAG_SKULL)
+	if sk != null:
+		sk.scale = Vector3.ONE * 0.55
+		sk.position = Vector3(0.45, 0, 0.15)
+		sk.rotation_degrees.y = _rng.randf_range(-40.0, 40.0)
+		n.add_child(sk)
+	dun.add_child(n)
+	n.global_position = Vector3(at.x, dun.global_position.y, at.z)
+	n.rotation_degrees.y = _rng.randf_range(0.0, 360.0)
+	n.set_meta("bag_owner", String(bag.get("owner", "")))
+	bag_nodes.append({"node": n, "bag": bag})
+	return n
+
+func _bags_tick() -> void:
+	if bag_nodes.is_empty() or roster == null:
+		return
+	for m in _alive():
+		var b: Node3D = m["body"]
+		var uid := String(m["uid"])
+		for bn: Dictionary in bag_nodes:
+			var node: Node3D = bn["node"]
+			if not is_instance_valid(node) or _flat(b.global_position, node.global_position) > BAG_REACH:
+				continue
+			var bag: Dictionary = bn["bag"]
+			var st := roster.bag_state(bag, uid)
+			if st == "locked":
+				var key := uid + "|" + String(bag.get("owner", ""))
+				if not _bag_seen.has(key):
+					_bag_seen[key] = true
+					_say("%s passes %s's bag. Not theirs to take - not yet." % [m["h"]["name"], bag.get("name", "someone")])
+				continue
+			if st not in ["owner", "anyone"]:
+				continue
+			var got: Dictionary = roster.take_bags(uid, floor_no)
+			if int(got["bags"]) <= 0:
+				continue
+			var rec := got.duplicate()
+			rec["uid"] = uid
+			rec["floor"] = floor_no
+			bags_taken.append(rec)
+			var own := String(bag.get("owner", "")) == uid
+			var bits := ["%dg" % int(got["gold"])]
+			if int(got["potions"]) > 0:
+				bits.append("%d potion%s" % [int(got["potions"]), "" if int(got["potions"]) == 1 else "s"])
+			if int(got["oil"]) > 0:
+				bits.append("%d flask%s of oil" % [int(got["oil"]), "" if int(got["oil"]) == 1 else "s"])
+			_say(("%s finds their own bag where they fell, and takes back %s." if own else "%s turns over a dead delver's bag. Finders keepers: %s.") % [m["h"]["name"], ", ".join(bits)])
+			_bags_sweep()
+			return
+
+## drop every body whose bag is no longer in the roster (taken, or swept as expired)
+func _bags_sweep() -> void:
+	var keep: Array = []
+	for bn: Dictionary in bag_nodes:
+		var live := false
+		for rb in roster.bags:
+			if is_same(rb, bn["bag"]):
+				live = true
+				break
+		if live and is_instance_valid(bn["node"]):
+			keep.append(bn)
+		elif is_instance_valid(bn["node"]):
+			(bn["node"] as Node3D).queue_free()
+	bag_nodes = keep
 
 func _finish() -> void:
 	for m in party:
@@ -2670,6 +2868,8 @@ func _finish() -> void:
 		if is_instance_valid(bb) and bb.has_method("compact"):
 			bb.compact(false)
 	state = "home"
+	for m in party:                   # S161: the grace-period count (first 3 delves wear no gear)
+		roster.note_delve_done(String(m["uid"]))
 	var out: Array = []
 	for m in _alive():
 		out.append(m["uid"])
@@ -2759,7 +2959,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 					best = o
 			if best != null:
 				var was_dead := best.state == Monster.S.DEAD
-				best.hurt(dmg * 0.35)
+				best.hurt(dmg * 0.35 * _thatch(best), false, "resist" if _thatch(best) < 1.0 else "")   # S149: the cleave does not get under the roof; S150: and says so, as the swing does (1863)
 				if not was_dead and best.state == Monster.S.DEAD:
 					_kills += 1
 					_on_kill(best, m)
@@ -2767,7 +2967,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 		"luck":     # L48: halfling luck - now and then the blow lands twice
 			if is_instance_valid(tgt) and tgt.state != Monster.S.DEAD and _rng.randf() < 0.12:
 				var was2 := tgt.state == Monster.S.DEAD
-				tgt.hurt(dmg * 0.5)
+				tgt.hurt(dmg * 0.5, false, "resist" if _ward(tgt) < 1.0 else "")   # S150: dmg is already warded (1860); label it as 1863 does
 				_float_text(m, "lucky!", Color(0.95, 0.85, 0.40), 56, 2.6)
 				if not was2 and tgt.state == Monster.S.DEAD:
 					_kills += 1
@@ -2782,7 +2982,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 				var o: Monster = f
 				if o != tgt and is_instance_valid(o) and o.state != Monster.S.DEAD and _flat(o.global_position, tgt.global_position) < 2.5:
 					var was := o.state == Monster.S.DEAD
-					o.hurt(dmg * 0.5)
+					o.hurt(dmg * 0.5 * _thatch(o), false, "resist" if _thatch(o) < 1.0 else "")   # S149; S150: labelled like the swing (1863)
 					if not was and o.state == Monster.S.DEAD:
 						_kills += 1
 						_on_kill(o, m)
@@ -3087,7 +3287,7 @@ func _hero_damage(h: Dictionary, crit: bool) -> float:
 	var md := roster.mod(h, prim)
 	var flat := roster.attack(h) * 0.75 + kit_bonus + roster.acc_bonus(h, "dmg") - float(n) * float(s + 1) * 0.5 - float(md)
 	var dice := _dice(n, s) + (_dice(n, s) if crit else 0)
-	return maxf(1.0, float(dice + md) + flat)
+	return maxf(1.0, (float(dice + md) + flat) * _aura_mult())     # S156: a Chieftain or Skald standing
 
 ## a creature's blow on 2d6: the same 0.6-1.0 of its base, mean 0.8, now dice;
 ## a natural 20 doubles it
@@ -3167,6 +3367,75 @@ const TRAPS := {
 	"Portcullis":    {"noun": "a portcullis", "what": "the portcullis crashes down!", "dice": [2, 8], "sfx": "hit", "name": "a portcullis"},
 	"SwarmTrap":     {"noun": "a grated floor", "what": "the bars drop open - something is coming up through them!", "dice": [1, 1], "sfx": "swing", "name": "a swarm grate"},
 }
+## ---- S156: SYSTEM 40's REMAINDER - the paths' bespoke ways (Roster.SPEC_WAYS). Each is a
+## number that changes in the delve, never a label: who the creature hits, whether a trap goes
+## off, how much life the party has, whether a hero dies, how hard every blow lands.
+const TAUNT_R := 9.0          # a taunter this close to a creature takes its blow instead
+const MEND_AT := 0.34         # a delver under a third of their life calls the mend
+const MEND_FRAC := 0.20       # ...which gives every living delver a fifth of their life
+const AURA_MULT := 1.10       # while a Chieftain or Skald stands, every blow lands a tenth harder
+var spec_log := {"taunt": 0, "trapsense": 0, "mend_party": 0, "death_ward": 0}
+var _sense_floor := -1
+var _mend_floor := -1
+
+func _way_holders(way: String) -> Array:
+	var out: Array = []
+	for m in party:
+		if float(m.get("hp", 0.0)) > 0.0 and Roster.spec_way(m["h"]) == way:
+			out.append(m)
+	return out
+
+func _taunter(at: Vector3, alive: Array) -> Dictionary:
+	var best: Dictionary = {}
+	var bd := TAUNT_R
+	for m in alive:
+		if float(m.get("hp", 0.0)) <= 0.0 or has_st(m, "invisible") or Roster.spec_way(m["h"]) != "taunt":
+			continue
+		if not (m.get("body") is Node3D) or not is_instance_valid(m["body"]):
+			continue
+		var d := _flat((m["body"] as Node3D).global_position, at)
+		if d < bd:
+			bd = d
+			best = m
+	return best
+
+## once a floor: the name of the delver who read the trap, or "" if no one can
+func _trapsense() -> String:
+	if _sense_floor == floor_no:
+		return ""
+	var hs := _way_holders("trapsense")
+	if hs.is_empty():
+		return ""
+	_sense_floor = floor_no
+	spec_log["trapsense"] += 1
+	return String(hs[0]["h"]["name"])
+
+func _mend_party() -> bool:
+	if _mend_floor == floor_no:
+		return false
+	var hs := _way_holders("mend_party")
+	if hs.is_empty():
+		return false
+	_mend_floor = floor_no
+	spec_log["mend_party"] += 1
+	for o in party:
+		if float(o.get("hp", 0.0)) > 0.0:
+			_mend(o, float(o["max"]) * MEND_FRAC)
+	_say("%s the %s calls the party in close and mends them all." % [hs[0]["h"]["name"], Roster.calling_of(hs[0]["h"])])
+	return true
+
+func _death_ward(m: Dictionary) -> bool:
+	if Roster.spec_way(m["h"]) != "death_ward" or bool(m.get("warded", false)):
+		return false
+	m["warded"] = true
+	m["hp"] = 1.0
+	spec_log["death_ward"] += 1
+	_say("%s goes down - and the %s's ward will not let them stay down." % [m["h"]["name"], Roster.calling_of(m["h"])])
+	return true
+
+func _aura_mult() -> float:
+	return AURA_MULT if not _way_holders("aura").is_empty() else 1.0
+
 var trap_log := {"spotted": 0, "disarmed": 0, "sprung": 0, "saved": 0, "damage": 0.0}
 
 func trap_dc() -> int:
@@ -3206,6 +3475,11 @@ func _meet_trap(m: Dictionary, tr: Dictionary, force_spot := -1) -> void:
 	var spotted := pd != 1 and (pd == 20 or per >= dc)
 	if force_spot >= 0:
 		spotted = force_spot == 1
+	if not spotted and force_spot < 0:
+		var reader := _trapsense()          # S156: a Tracker reads the first one a floor
+		if reader != "":
+			spotted = true
+			_say("%s reads %s before anyone walks on it." % [reader, spec["name"]])
 	if spotted:
 		trap_log["spotted"] += 1
 		if String(h["class"]) in TOOLS:

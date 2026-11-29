@@ -11,38 +11,38 @@
  "t2_cut": 4.3,
  "t2_roof_z": 0.62,
  "t1_dims": {
-  "W": 6.0,
-  "D": 8.0,
+  "W": 9.4,
+  "D": 5.6,
   "WALL": 2.2,
-  "RIDGE": 4.05,
+  "RIDGE": 4.4,
   "OV": 0.42
  },
  "tiers": {
   "t1": {
    "lo": [
-    -3.4200000762939453,
-    -4.574999809265137,
+    -3.2200002670288086,
+    -5.274999618530273,
     0.0
    ],
    "hi": [
-    3.4200000762939453,
-    4.574999809265137,
-    4.360000133514404
+    3.2200002670288086,
+    5.274999618530273,
+    4.710000038146973
    ],
    "tris": 244,
-   "top_excl_furniture": 4.36,
+   "top_excl_furniture": 4.71,
    "mat_area_xy": {
-    "MI_Dirt": 13.44,
-    "MI_Grass": 120.931,
-    "MI_Plaster": 7.04,
-    "MI_RoundTiles": 19.295,
+    "MI_Dirt": 14.4,
+    "MI_Grass": 131.891,
+    "MI_Plaster": 4.928,
+    "MI_RoundTiles": 24.191,
     "MI_WoodTrim_Wear": 1.093
    },
    "mat_area_wall": {
-    "MI_Dirt": 126.715,
-    "MI_Grass": 65.93,
-    "MI_Plaster": 32.072,
-    "MI_RoundTiles": 7.005,
+    "MI_Dirt": 134.991,
+    "MI_Grass": 108.418,
+    "MI_Plaster": 27.18,
+    "MI_RoundTiles": 8.637,
     "MI_WoodTrim_Wear": 15.746
    },
    "mat_polys": {
@@ -55,18 +55,18 @@
    "doors": [
     "Door_2_Round"
    ],
-   "height": 4.36,
+   "height": 4.71,
    "footprint": [
-    6.84,
-    9.15
+    6.44,
+    10.55
    ],
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_d_t1.glb",
-   "glb_bytes": 24468,
+   "glb_bytes": 24764,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 228965,
+     "opaque_px": 207003,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -74,7 +74,7 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 212750,
+     "opaque_px": 245599,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -87,15 +87,15 @@
     ],
     "MI_Grass": [
      1.86,
-     4.05
+     4.4
     ],
     "MI_Plaster": [
      2.15,
-     4.05
+     4.4
     ],
     "MI_RoundTiles": [
      2.42,
-     4.36
+     4.71
     ],
     "MI_WoodTrim_Wear": [
      0.0,
@@ -349,13 +349,13 @@
    "per_tier": {
     "t1": {
      "polys": 42,
-     "tile_area_xy_m2": 19.295,
+     "tile_area_xy_m2": 24.191,
      "z": [
       2.42,
-      4.36
+      4.71
      ],
-     "tier_top_excl_chimney": 4.36,
-     "tier_top_all": 4.36,
+     "tier_top_excl_chimney": 4.71,
+     "tier_top_all": 4.71,
      "gap_below_top": 0.0,
      "ok": true
     },
@@ -391,8 +391,8 @@
    "ok": true,
    "per_tier": {
     "t1": {
-     "w": 6.84,
-     "d": 9.15,
+     "w": 6.44,
+     "d": 10.55,
      "ok": true
     },
     "t2": {
@@ -439,7 +439,7 @@
   "height_ladder": {
    "ok": true,
    "heights": {
-    "t1": 4.36,
+    "t1": 4.71,
     "t2": 8.072,
     "t3": 11.143
    },
@@ -449,8 +449,8 @@
    "ok": true,
    "per_ladder": {
     "t2_over_t3": 0.724,
-    "t1_over_t2": 0.54,
-    "gap_t1_t2": 3.712,
+    "t1_over_t2": 0.583,
+    "gap_t1_t2": 3.362,
     "gap_t2_t3": 3.071,
     "shipped_reference": {
      "a_t2_over_t3": 0.644,
@@ -463,10 +463,10 @@
    "ok": true,
    "per_tier": {
     "t1": {
-     "wall_area_m2": 247.47,
+     "wall_area_m2": 294.97,
      "timber_m2": 15.75,
      "stone_m2": 0.0,
-     "timber_frac": 0.064,
+     "timber_frac": 0.053,
      "ok": true
     },
     "t2": {
@@ -529,11 +529,11 @@
  "ladder_layout": {
   "x": {
    "t1": -11.25,
-   "t2": -0.7,
-   "t3": 10.54
+   "t2": -0.9,
+   "t3": 10.34
   },
   "widths": [
-   6.84,
+   6.44,
    8.25,
    8.25
   ],
@@ -544,7 +544,7 @@
   "stream": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 66827,
+   "opaque_px": 68091,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -552,7 +552,7 @@
   "second": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 70544,
+   "opaque_px": 72068,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -560,7 +560,7 @@
   "over": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 105378,
+   "opaque_px": 106365,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -578,22 +578,5 @@
  },
  "blanks": [],
  "clipped": [],
- "verdict": "GREEN",
- "twin_finding_29nov_0500CT": {
-  "question": "team lead 04:34 CT: is d's t1 top 4.36 / t3 top 11.1431 - identical to a's - d's own plan or a's envelope inherited?",
-  "answer_t3": "THE PACK'S, NOT INHERITED CODE. mk_house_a.glb and mk_house_d.glb share 19 pieces of geometry by identical vertex hash at identical z bands (ground 0..3.1227, upper 3.123..6.2457, roof 6.1142..10.63). The MegaKit is modular with fixed storey datums, so two of its houses necessarily top out together. Not a defect.",
-  "answer_t1": "MINE, AND IT IS A REAL FAULT. d's row took a's W/WALL/RIDGE/OV verbatim and changed only D 7.00->8.00. Silhouette IoU a vs d at the stream camera (az22/el17, ONE FIXED CAMERA over both - not aim_camera, which fits per object and would normalise the difference away) is 0.9307 with a skyline deviation of 2.44 px on 1024. Every other shipped t1 pair sits at 23-33 px. a|d is an order of magnitude closer than anything else in the set: the four shapes are three plus a duplicate.",
-  "row_comment_struck": "d's SHAPES comment said 'WALL and RIDGE are a's, so the thatch pitch is a's'. FALSE on its own terms: pitch is (RIDGE-WALL)/(D/2), so d's is 24.8 deg against a's 27.9. It claimed an inheritance it did not have while inheriting the silhouette, which it did not mention.",
-  "fix_proposed": "housegen.py --gable-front (OFF BY DEFAULT). d holds the deepest plot of the four on the same width - a burgage plot - so it turns its gable to the road. t1_gable W9.40 D5.60 WALL2.20 RIDGE4.40 OV0.42, yawed +90. Measured a|d_gable: IoU 0.7684, skyline 40.76 px (2.44 -> 40.76, 16x).",
-  "not_shipped_this_run": "a new .glb needs a Godot run for its .glb.import sibling; the lock windows open to me (:34-:45) had passed and :52-:07 is the HUD's. Lock NOT taken. assets/buildings untouched; candidate built into a scratch repo. Ships next firing with its import sibling.",
-  "evidence": [
-   "renders/art/town/_twin/_twin_report.json",
-   "renders/art/town/_twin/_matrix_report.json",
-   "renders/art/town/_twin/_gable_report.json",
-   "renders/art/town/_twin/twin_sheet_a_vs_d.png",
-   "renders/art/town/_twin/gable_sheet.png",
-   "docs/art/HOUSE_D_IS_HOUSE_A_THE_TWIN_MEASUREMENT.md"
-  ],
-  "errors_on_all_three_probe_runs": []
- }
+ "verdict": "GREEN"
 }

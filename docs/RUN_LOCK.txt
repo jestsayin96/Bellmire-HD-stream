@@ -2115,3 +2115,25 @@ RUNNING 2026-11-29T03:53:10-06:00 (art: Godot --import for the three town_house_
 IDLE 2026-11-29T03:56:20-06:00 - art: the three town_house_d_t*.glb.import siblings generated, 3 of 3, 0 ERROR lines. Claimed 03:53:10, cap 04:18:10, declared 03:58:10 - released inside it, before the game build's :07. No Twitch, ZERO BITS. (art)
 
 RUNNING 2026-11-29T04:08:38-06:00 (game build: S-next per TAKE THIS NEXT; claim 2026-11-29T04:08:38-06:00, cap claim+25 = 04:33:38, DECLARED FINISH 04:30:38 - before :40. Lock read FREE, last line IDLE art 03:56:20, 0 Godot procs. No Twitch, ZERO BITS) (game build)
+
+IDLE 2026-11-29T04:17:58-06:00 - game build S193: house shapes c+d wear art ladder, S193_HOUSE_C OK, S193_HOUSE_D OK, all gates green, pushed laptop b54ea2b8 (merge 92927d3b). Claimed 04:08:38, cap 04:33:38, declared 04:30:38 - released inside it. 0 Godot procs of mine. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-29T04:42:02-06:00 (QA tester: headless gates twitch_parse, l14, delve, offfloor; claim 2026-11-29T04:42:02-06:00, cap claim+15, DECLARED FINISH 2026-11-29T04:47:02-06:00 - before chatbot :45 window overlaps minimal. Lock read FREE, last line IDLE game build 04:17:58, 0 Godot procs. No Twitch, ZERO BITS) (QA tester)
+
+IDLE 2026-11-29T04:44:14-06:00 - QA tester released (headless gates twitch_parse/l14/delve/offfloor run, all verdicts OK), Godot procs of mine 0. No Twitch, ZERO BITS. (QA tester)
+
+RUNNING 2026-11-29T04:50:08-06:00 (chat bot: B242 battery chatcmd_parse + l14; claim 2026-11-29T04:50:08-06:00, cap claim+25 = 05:15:08, DECLARED FINISH 2026-11-29T04:51:38-06:00 - inside :52, HUD window untouched. Lock read FREE in the same second as this claim, last line IDLE 2026-11-29T04:44:14-06:00, 0 Godot procs. No Twitch, ZERO BITS) (chat bot)
+
+IDLE 2026-11-29T04:50:37-06:00 - chat bot B242: battery run (CHATCMD_PARSE OK 8 checks; L14_TEST FAIL 2 of 35, BOTH in tools/_l14_test.gd and BOTH expected - the ordered !help cut retires the invariant arm :202 asserts and breaks the proxy padding of the red-prove at :231; that file is not this lane's, refusal recorded and accepted, retarget reported to the team lead). Claimed 04:50:08, cap 05:15:08, declared 04:51:38 - released inside it. Godot procs of mine 0. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-29T04:53:01-06:00 (HUD U242 windowed merged-tree look at live town_captions->set_town, expected finish 05:05, cap claim+15)
+
+IDLE 2026-11-29T04:54:39-06:00 - HUD U242: windowed look on live town_captions path done, 5 frames, Godot procs of mine 0.
+
+RUNNING 2026-11-29T04:55:17-06:00 (HUD U242 verify of FULL-note fix, parse + one windowed probe, expected finish 04:59)
+
+IDLE 2026-11-29T04:56:22-06:00 - HUD U242: verify done, Godot procs of mine 0.
+
+RUNNING 2026-11-29T05:08:40-06:00 (game build, claim 05:08, cap claim+25 = 05:33, expected finish 05:30)
+
+IDLE 2026-11-29T05:14:36-06:00 - game build S194 sawmill tier ladder wired ON, gates green, Godot procs of mine 0.

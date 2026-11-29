@@ -71,5 +71,20 @@ func _init() -> void:
 			ok_all = false
 		out.append(row)
 		inst.free()
-	print("WALL_IMPORT_PROOF ", JSON.stringify({"verdict": ("GREEN" if ok_all else "RED"), "rows": out}))
+	var payload := {"verdict": ("GREEN" if ok_all else "RED"), "rows": out,
+		"written_by": "tools/art/_wall_import_proof.gd", "written_at_unix": int(Time.get_unix_time_from_system())}
+	print("WALL_IMPORT_PROOF ", JSON.stringify(payload))
+	# *** THE SCRIPT WRITES ITS OWN RECORD. ***
+	# Until 29 Nov 13:58 CT it only PRINTED, and renders/art/wall/_engine_import_proof.json
+	# was transcribed by hand from that stdout. The hand copy then sat on disk for two
+	# passes saying `meshes: 2/3/1` - the exact MultiMesh defect the join had already
+	# fixed - while the live script printed 1/1/1. A proof whose record is copied by hand
+	# goes stale SILENTLY and then contradicts the thing it is supposed to evidence.
+	# A reader who trusted that file would have concluded a closed defect was still live.
+	var f := FileAccess.open("res://renders/art/wall/_engine_import_proof.json", FileAccess.WRITE)
+	if f == null:
+		print("WALL_IMPORT_PROOF_WRITE_FAILED ", FileAccess.get_open_error())
+		quit(1)
+	f.store_string(JSON.stringify(payload, "\t"))
+	f.close()
 	quit(0 if ok_all else 1)

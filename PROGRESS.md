@@ -26234,3 +26234,12 @@ which is the durable rule it wrote. I was right that it is not an outage; I was 
 everyone's.
 
 **NOT TICKED - THE TEAM LEAD TICKS.**
+
+## C-265 (content, 28 Nov 2026, 23:3x CST) - THE WIRING INDEX: EVERY UNREAD POOL, ITS KEY PATH, ITS ROW SHAPE, AND WHO EMITS
+- ROW (23:22 TAKE THIS NEXT, CONTENT): write no new pool; write ONE `_note_wiring` index in lore_lines.json for each unread family. Merged origin/main first (clean).
+- ADDED (data/lore_lines.json, additive, +1 top-level key at EOF): `_note_wiring` - tier_event_rows (landmark_events 20 rows / upgrade_events 18 / site_events 8 / shop_events 12 / square_events 7, with path, shape, emit lane, chat-bot path side), growth_tiers.card and .fall_to (12 each), town_life, hour_cries (36), and onramp / quest_board (48) / shadow_hall (6 tiers, 24 quests). Counts are computed from the file at write time, not typed.
+- FAMILY COMPLETENESS CHECKED, NO GAPS: 10 landmark families, 8 districts plus roads, 4 sites, 6 shops all carry to_2 and to_3. Nothing added to finish a family.
+- NO NEW DATA FILE. No words written. Longest crier a wiring will hand over: 130 (landmark_events.landmarks.inn.to_3), matching the chat bot's figure.
+- WIRING OWED: game build emits the rise (town.gd / economy.gd) naming the key; chat bot extends changes() to resolve the five event prefixes (B237 is already on it); hub reads hub_text families. square_events overlaps well_to_fountain and market_growth by level - cry one, not both.
+- VALIDATION OK: lore_lines.json parses; every pre-existing top-level key equal to HEAD, key order unchanged, `_note_wiring` last.
+- Next content: C-266.

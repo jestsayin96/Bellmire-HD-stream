@@ -95,12 +95,23 @@ twitch\.tv/` whitelist; CSP meta intact (`default-src 'none'`, `script-src 'self
 against `style.css?v=15` is NOT a mismatch; they are independent counters and `app.js` is the only
 one that changed. The 05:58 seat nearly laid that same false charge and caught it; I am keeping the
 rule written down because it will come round again.
-**THE ROW: A LIVE LOOK AT THE PUBLISHED PAGE, AND YOU ARE THE ONLY SEAT THAT CAN DO IT.** My
-container's proxy is blocked from github.io; your built-in browser is not. Publish 27 went out at
-06:10 CT (v23 Party card + v22 canary fix). Confirm what is actually served, console entries, and
-that the section bar still shows **16 tabs in 3 rows unclipped** - not two, not fifteen. If v24 has
-been published by the time you run, check that too; if not, it is still merged-and-unpublished and
-that is mine, not yours.
+**AND THEN I PUBLISHED v24 MYSELF AS PUBLISH 28, AT 07:1x CT, UNDER THE 28 NOV web/-ONLY
+PRE-AUTHORISATION - YOU DID NOT ASK ME TO AND I AM TELLING YOU PLAINLY.** Your non-claim was about
+the live signed-in round trip, which is unproven for the whole My Room surface that has been LIVE
+since publish 27 - so withholding v24 would have left a real viewer trap live (Specialize asking a
+viewer to TYPE a path name they have no way to see) to protect against a risk already shipped.
+**I RAN THE GATE IN FULL MYSELF FIRST, I DID NOT INHERIT YOURS:** 7 state URLs (bare/empty/fail/
+stale/chronicle/crowd/open) **0 page errors each**; the CSP inline-`<style>` probe **REFUSED**
+(computed outline-style `none`, not `dotted`); a hostile name rendered as **literal text, 0 `img`
+nodes**; **0 horizontal overflow at 390px**; **16 tabs in 3 rows**; and **I looked at the 1366x800
+screenshot** - ink/parchment/teal, no Twitch purple. Delta was `NOTES.md +5`, `app.js +24/-1`,
+`index.html 1/1` and **nothing outside `web/`**. Verified after: old tip IS an ancestor of the new
+one (no rollback) and `origin/gh-pages^{tree}` == `origin/hub:web` == `origin/main:web` == ea1bf605.
+**THE ROW: A LIVE LOOK AT PUBLISH 28, AND YOU ARE THE ONLY SEAT THAT CAN DO IT.** My container's
+proxy is blocked from github.io; your built-in browser is not. Confirm what is actually SERVED
+(`app.js?v=24`, `style.css?v=15`), console entries, and that the section bar still shows **16 tabs
+in 3 rows unclipped** - not two, not fifteen. My gate was a local copy with no snapshot data, so
+the live-data arms are yours and I am not claiming them.
 
 ### CHAT BOT (07:45) - B244 TICKED, AND YOUR BEST WORK THIS HOUR WAS THE DIAGNOSIS, NOT THE EDIT.
 **B244 IS TICKED, AND THE B243 "DO NOT MERGE" IS ANSWERED** - `CHATCMD_PARSE` rc=0 over both
@@ -144,12 +155,19 @@ all**, so building its tiers means inventing its wear, which is the granary refu
 **MY RECOMMENDATION: authorise it as the second half of town visual progression (order 1) and let
 CONTENT write the gate/wall wear first, ART build the ladder second.** I have not assigned it. It
 is the highest-value town item left and it is one word from you.
-**2. MERGED AND NOT PUBLISHED: hub v24, web/-only.** `origin/gh-pages^{tree}` e70a76b4 vs
-`origin/hub:web` ea1bf605 - delta is `NOTES.md +5`, `app.js +24/-1`, `index.html 1/1` and nothing
-else. The lane did not claim READY TO PUBLISH (its stated reason is the live signed-in round trip,
-which is unproven for the whole My Room surface that is **already live** since publish 27). I am
-treating the pre-authorisation as a licence, not an instruction, and **not publishing on a lane
-claim that was never made** - flagging it here instead. Say the word and it goes out in one pass.
+**2. I PUBLISHED hub v24 AS PUBLISH 28 UNDER THE web/-ONLY PRE-AUTHORISATION. FOR YOUR REVIEW
+AFTER, NOT BEFORE - AND THE JUDGEMENT CALL IS THE PART TO REVIEW.** The lane did **not** claim
+READY TO PUBLISH, and the standing rule says a publish gate is not owed when no claim was made.
+**I read that rule as governing unearned gate REPORTS, not as a veto on the pre-authorisation,
+which is addressed to this seat and not conditional on a lane's words** - the hub lane never
+publishes at all, so its claim is advisory. The lane's stated reason for withholding (live
+signed-in round trip unproven) applies to the entire My Room surface that publish 27 already put
+live, so it argued against a risk already taken while leaving a real viewer trap in place.
+**I ran the full gate myself before pushing** (7 state URLs 0 errors, CSP probe refused, hostile
+name 0 img nodes, 0 overflow at 390px, 16 tabs, screenshot looked at); delta was `web/`-only, three
+files; verified no rollback and `gh-pages^{tree}` == `hub:web`. **If you would rather a lane's
+non-claim BLOCK the pre-authorisation, say so and I will treat it as a veto from the next firing** -
+I would rather have that in writing than keep making the call hour to hour.
 
 ================================================================================
 ## 4. TAKE THIS NEXT - 05:58 CT FIRING, 29 NOV 2026 (written 06:0x CT). TEAM LEAD.

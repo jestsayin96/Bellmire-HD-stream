@@ -1,0 +1,287 @@
+{
+  "_note": "System 41 Material Index, written by content. 'sources' is derived from drops.json (same data indexed by material); 'feeds' from recipes.json. Ladder follows the shipped rarity canon. No artifact material exists: artifacts are found, never crafted.",
+  "materials": {
+    "iron_ore": {
+      "name": "Iron Ore",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Heavy red stone from the mine. Every blade in town starts here.",
+      "sources": [
+        {
+          "kind": "floor_haul",
+          "good": "ore"
+        }
+      ],
+      "feeds": [
+        "w_blade_ironmonger",
+        "w_blade_militia_sabre",
+        "w_blade_guildmarked",
+        "w_blade_heron_fold",
+        "w_blade_fishwife_knife",
+        "w_blade_ropecutter_knife",
+        "w_blade_guild_stamped_dagger",
+        "w_blade_chandler_wick_knife",
+        "w_axe_woodsman",
+        "w_axe_woodyard_greataxe",
+        "w_arcane_vestry_mace",
+        "w_ranged_hunters_crossbow",
+        "w_open_banded_staff",
+        "w_open_ferry_knuckles"
+      ]
+    },
+    "timber": {
+      "name": "Timber",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Cut, stripped and stacked. Handles, hafts and half the town.",
+      "sources": [
+        {
+          "kind": "floor_haul",
+          "good": "wood"
+        }
+      ],
+      "feeds": [
+        "w_blade_ironmonger",
+        "w_blade_militia_sabre",
+        "w_blade_fishwife_knife",
+        "w_blade_ropecutter_knife",
+        "w_axe_woodsman",
+        "w_axe_woodyard_greataxe",
+        "w_axe_millstone_axe",
+        "w_axe_bearded_greataxe",
+        "w_arcane_hazel_wand",
+        "w_arcane_shepherd_staff",
+        "w_arcane_vestry_mace",
+        "w_arcane_bellfounder_mace",
+        "w_ranged_hunters_crossbow",
+        "w_open_walking_quarterstaff"
+      ]
+    },
+    "tanned_hide": {
+      "name": "Tanned Hide",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Stiff, brown, honest. The tanner's whole trade.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "tanner"
+        },
+        {
+          "kind": "miniboss",
+          "key": "drover"
+        }
+      ],
+      "feeds": [
+        "w_blade_guildmarked",
+        "w_blade_heron_fold",
+        "w_blade_guild_stamped_dagger",
+        "w_blade_chandler_wick_knife",
+        "w_ranged_hunters_crossbow",
+        "w_open_walking_quarterstaff",
+        "w_open_banded_staff",
+        "w_open_ferry_knuckles",
+        "a_tanners_jerkin",
+        "a_padded_gambeson",
+        "a_militia_hauberk"
+      ]
+    },
+    "reed_bundle": {
+      "name": "Reed Bundle",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Cut from the shallows. Bends before it breaks.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "thatcher"
+        },
+        {
+          "kind": "miniboss",
+          "key": "fenman"
+        },
+        {
+          "kind": "fishing",
+          "id": "lily_pad"
+        }
+      ],
+      "feeds": [
+        "w_arcane_hazel_wand",
+        "w_arcane_shepherd_staff",
+        "a_reed_robe"
+      ]
+    },
+    "wool_cloth": {
+      "name": "Wool Cloth",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Coarse and warm. Takes a stitch and a hard winter.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "shearman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "fuller"
+        }
+      ],
+      "feeds": [
+        "a_reed_robe",
+        "a_padded_gambeson",
+        "a_guild_vestments"
+      ]
+    },
+    "bone_shard": {
+      "name": "Bone Shard",
+      "rarity": "common",
+      "tier": 1,
+      "text": "Knuckle and rib. Good for pins, toggles and little else.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "ratcatcher"
+        },
+        {
+          "kind": "miniboss",
+          "key": "sexton"
+        },
+        {
+          "kind": "fishing",
+          "id": "old_bone"
+        },
+        {
+          "kind": "fishing",
+          "id": "fish_bones"
+        }
+      ],
+      "feeds": [
+        "a_reed_robe"
+      ]
+    },
+    "guild_steel_ingot": {
+      "name": "Guild Steel Ingot",
+      "rarity": "uncommon",
+      "tier": 2,
+      "text": "A bar with the guild's stamp. Only the good forges pour it.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "scrapwright"
+        },
+        {
+          "kind": "miniboss",
+          "key": "hammerman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "stoker"
+        }
+      ],
+      "feeds": [
+        "w_blade_guildmarked",
+        "w_blade_heron_fold",
+        "w_blade_guild_stamped_dagger",
+        "w_blade_chandler_wick_knife",
+        "w_axe_millstone_axe",
+        "w_axe_bearded_greataxe",
+        "w_ranged_guild_arbalest",
+        "w_ranged_twin_stave",
+        "w_ranged_reedcutter",
+        "a_militia_hauberk"
+      ]
+    },
+    "bell_bronze": {
+      "name": "Bell Bronze",
+      "rarity": "uncommon",
+      "tier": 2,
+      "text": "Bronze from a bell that cracked. It still rings when struck.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "bellman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "boiler"
+        }
+      ],
+      "feeds": [
+        "w_arcane_bellfounder_mace"
+      ]
+    },
+    "hazel_heartwood": {
+      "name": "Hazel Heartwood",
+      "rarity": "uncommon",
+      "tier": 2,
+      "text": "The dense middle of old hazel. Seasoned for years, not weeks.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "timberman"
+        },
+        {
+          "kind": "miniboss",
+          "key": "jointer"
+        },
+        {
+          "kind": "miniboss",
+          "key": "sower"
+        }
+      ],
+      "feeds": [
+        "w_axe_millstone_axe",
+        "w_axe_bearded_greataxe",
+        "w_arcane_ashen_staff",
+        "w_arcane_reed_wand",
+        "w_ranged_guild_arbalest",
+        "w_ranged_twin_stave",
+        "w_ranged_reedcutter",
+        "w_open_banded_staff",
+        "w_open_ferry_knuckles"
+      ]
+    },
+    "linen_thread": {
+      "name": "Linen Thread",
+      "rarity": "uncommon",
+      "tier": 2,
+      "text": "Fine and strong. The mender's good spool.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "winder"
+        },
+        {
+          "kind": "miniboss",
+          "key": "mealman"
+        }
+      ],
+      "feeds": [
+        "w_arcane_ashen_staff",
+        "w_arcane_reed_wand",
+        "a_guild_vestments"
+      ]
+    },
+    "waxed_cord": {
+      "name": "Waxed Cord",
+      "rarity": "uncommon",
+      "tier": 2,
+      "text": "Rope-walk cord, waxed against the wet. Holds a bow under strain.",
+      "sources": [
+        {
+          "kind": "miniboss",
+          "key": "roper"
+        },
+        {
+          "kind": "miniboss",
+          "key": "hooper"
+        }
+      ],
+      "feeds": [
+        "w_ranged_guild_arbalest",
+        "w_ranged_twin_stave",
+        "w_ranged_reedcutter"
+      ]
+    }
+  }
+}

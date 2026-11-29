@@ -256,6 +256,44 @@ def lerp_list(a, b, n):
 
 
 # ------------------------------------------------------------------ materials
+def srgb(r, g, b):
+    """An sRGB-PICKED swatch -> the LINEAR triple Base Color actually wants.
+
+    *** THIS EXISTS BECAUSE THE HAZARD IS A CLASS, NOT A NUMBER. ***
+    `mat_solid` writes straight into the Principled **Base Color** socket and
+    `mat_glow` into **Emission Color**; BOTH ARE LINEAR. A value chosen as
+    though it were an sRGB swatch therefore reaches the screen about two stops
+    LIGHT, and the error is silent because the render still looks like a
+    render. It has now bitten this lane three times and each time it was found
+    by LOOKING, never by the numbers:
+      - `gable_board` (0.44, 0.36, 0.26) reached the screen as sRGB 177,162,139
+        and the game build read it on stream as a flat untextured WHITE gable;
+      - `BANNER` at (0.42, 0.10, 0.09) was a dusty pink, not a deep red;
+      - `BRONZE` in `inngen` at 0.45 "rendered pale cream, not bronze".
+    Patching the three did not remove the trap. Declaring a swatch through this
+    function does: the call site now SAYS which space its numbers are in, so a
+    reader can no longer guess wrong and neither can the next author.
+
+    A value that was tuned BY EYE against a render is already a linear value -
+    it is whatever made the picture right - and must NOT be passed through
+    here. Those stay bare tuples and say so at their definition.
+    """
+    def c(u):
+        u = float(u)
+        return u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4
+    return (c(r), c(g), c(b))
+
+
+def linear_to_srgb8(rgb):
+    """The inverse, in 0-255, so a sweep can PRINT what a value reaches the
+    screen as instead of asserting it. Used by the colour-space audit in
+    `hallgen`; kept here beside its own forward direction."""
+    def c(u):
+        u = max(0.0, min(1.0, float(u)))
+        return u * 12.92 if u <= 0.0031308 else 1.055 * u ** (1 / 2.4) - 0.055
+    return tuple(int(round(c(u) * 255)) for u in rgb[:3])
+
+
 def _set_input(node, names, value):
     for nm in names:
         if nm in node.inputs:

@@ -176,6 +176,25 @@ def scene_setup(resx, resy):
     return scene, eng
 
 
+
+def _now_ct():
+    """THE REPORT'S OWN STAMP, READ OFF THE CLOCK - NEVER TYPED.
+
+    This file shipped a hardcoded `"28 Nov 2026 01:0x CT"` and every report
+    written after it carried that stamp, including the 17:5x colourspace
+    rebuild: a report that lies about when it was produced is the same fault
+    class as a future stamp, and the house has already been bitten by stamps
+    typed by hand. cruzader's local zone IS Central, so the fallback is correct
+    on this machine; the ZoneInfo arm is there so it stays correct anywhere.
+    """
+    from datetime import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        n = datetime.now(ZoneInfo("America/Chicago"))
+    except Exception:
+        n = datetime.now()                      # cruzader is Central
+    return n.strftime("%d %b %Y %H:%M CT")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=W5)
@@ -185,7 +204,7 @@ def main():
     root = os.path.join(a.repo, "renders", "art", "town")
     glbdir = os.path.join(a.repo, "assets", "buildings")
     os.makedirs(glbdir, exist_ok=True)
-    report = {"when_ct": "28 Nov 2026 01:0x CT", "tiers": {}, "errors": []}
+    report = {"when_ct": _now_ct(), "tiers": {}, "errors": []}
 
     # ---------------------------------------------------- per tier: glb + views
     for key in TB.ORDER:

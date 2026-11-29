@@ -843,6 +843,74 @@ func _economy():
         return null
     return t.get("economy")
 
+## ---- TOWN-FIRST (priority order sup-nov27-2304, Mr. E direct: "the town is what viewers SEE on
+## stream 24/7 ... if the town doesn't change and grow visually, nothing else matters").
+## THE TOWN NOW GROWS BY TIER AND !town COULD NOT SAY SO. The game build shipped the tier swaps
+## (S178 hall T1-T3, S179 the inn on the market, S180 barracks) and `_town_line()` reported level,
+## day, souls, gold, houses and the five unlockable specials - not one word about the landmarks a
+## viewer WATCHES change. The one thing the town-first order says matters was the one thing this
+## answer left out.
+## THIS IS NOT NEW COMMAND SURFACE, and the hub-is-primary directive (sup-nov27-2340) is why it is
+## allowed: `!town` is a RECORD TO READ, not a viewer action, so the standing rule ("if a viewer
+## ACTION can be done on the hub, it SHOULD be") does not reach it. No verb, no argument, no
+## management. An existing read gets truer.
+## THERE IS NO SECOND COPY OF THE TIER CLOCK HERE. scripts/town_tiers.gd (game build S171) is the
+## reader for format "bellmire-town/2" and already answers "which tier at level L" and "what is it
+## called at that tier" off data/lore_lines.json `town_buildings` + data/town/bellmire.json. This
+## ASKS IT. When the growth lane retunes tier_levels or content renames a tier, this answer changes
+## with them and I edit nothing - the same contract `_rank` keeps with roster.gd's ladder and
+## `_miniboss_line` keeps with Delve's names, and the opposite of the TOWN_BUILT table below, which
+## is a copy and needs a guard to stay honest.
+const TownTiers := preload("res://scripts/town_tiers.gd")
+const GROWN_BUDGET := 150       # characters the grown segment may spend of REPLY_MAX
+
+var _tt = null                  # the reader, set up once; `false` once setup has failed
+
+## the set-up tier reader, or null. Content and the layout are read off disk once per run.
+func _tiers():
+    if _tt == null:
+        var r = TownTiers.new()
+        _tt = r if r.setup() else false
+    if _tt:
+        return _tt
+    return null
+
+## The landmarks and staged works that have GROWN PAST THEIR FOUNDING at town level `lvl`, highest
+## tier first, in the words content gives them.
+## TIER 1 IS LEFT OUT DELIBERATELY: data/town/README.md says tier 1 is never cried, it is a
+## founding and not a change, and a level-1 town would otherwise have !town list every shed that
+## has always stood. Nothing risen yet means nothing said - which is the honest line.
+func _grown_bits(lvl: int) -> Array:
+    var tt = _tiers()
+    if tt == null or lvl <= 0:
+        return []
+    var rows: Array = []
+    for kind in ["building", "site"]:
+        var arr = tt.layout.get(kind + "s", [])
+        if not (arr is Array):
+            continue
+        for e in (arr as Array):
+            if not (e is Dictionary):
+                continue
+            var t := int(tt.tier_of(e, lvl))
+            if t < 2:
+                continue
+            var nm := String((tt.tier_words(e, t, kind) as Dictionary).get("name", ""))
+            if nm != "":
+                rows.append({"t": t, "name": nm})
+    # the well and the market keep their own staged clocks, not the three-tier one
+    for pool in ["well_to_fountain", "market_growth"]:
+        var i := int(tt.stage_index(pool, lvl))
+        if i >= 2:
+            var nm := String((tt.stage_of(pool, lvl) as Dictionary).get("name", ""))
+            if nm != "":
+                rows.append({"t": i, "name": nm})
+    rows.sort_custom(func(a, b): return int(a["t"]) > int(b["t"]))
+    var out: Array = []
+    for r in rows:
+        out.append(String((r as Dictionary)["name"]))
+    return out
+
 ## economy and the growth the Roster's own parent holds.
 func _town_state() -> Dictionary:
     if town_of.is_valid():
@@ -887,6 +955,26 @@ func _town_line() -> String:
         if not named.is_empty():
             b += ", " + ", ".join(named)
         bits.append(b)
+    # what has RISEN past its founding - the thing a viewer is watching change on stream.
+    # Length-capped: safe_line() cuts at REPLY_MAX with no "..." and nothing logged, and the
+    # climb below is what a cut would eat, so this segment never spends more than GROWN_BUDGET.
+    var grown := _grown_bits(int(s.get("level", 1)))
+    if not grown.is_empty():
+        var g := ""
+        var g_left := 0
+        for nm in grown:
+            var add := String(nm)
+            if g != "":
+                add = ", " + add
+            if g.length() + add.length() > GROWN_BUDGET:
+                g_left += 1
+            else:
+                g += add
+        if g != "":
+            if g_left > 0:
+                g += " and %d more" % g_left
+            bits.append("grown: " + g)
+
     # the climb is only worth printing while there is one left to make
     var nxt := int(s.get("next_at", 0))
     if nxt > 0:

@@ -364,7 +364,8 @@ func _cap() -> int:
         show = mini(_chrome_lines(), 5) + (2 if card_showing() else 0)   # L71: fewer, whole entries; height-fit trims further
     return maxi(1, show - 2 if card_showing() else show)
 
-## L74: which shown line the height/cap trim takes - lowest priority, oldest within it, never the newest
+## L74: which shown line the height/cap trim takes - lowest priority, oldest within it. U230: the newest line
+## is no longer exempt outright; it is trimmed only when strictly LOWER in priority than every other entry.
 func _trim_index(ents: Array) -> int:
     # U230: the newest line is exempt from the trim only while it is not LOWER than what it would
     # displace. With a cap of one, [LEVEL UP, routine] used to trim index 0 - the LEVEL UP, still
@@ -382,7 +383,7 @@ func _rebuild() -> void:
     var lines: Array = []
     # L74: when the box holds fewer lines than are up (a scale step, the card), the line that
     # goes is the lowest-priority one, oldest first - never simply the oldest. A P_CRIT line keeps
-    # its place; only the newest line is exempt from being the one trimmed.
+    # its place; the newest is trimmed only if strictly lower than all the rest (U230).
     var ents: Array = _shown.duplicate()
     while ents.size() > _cap():
         ents.remove_at(_trim_index(ents))

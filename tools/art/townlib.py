@@ -84,6 +84,52 @@ def add_hero(dx):
     return keep, list(new)
 
 
+def open_lantern_head(objs, x, y, z, sx, sy, sz, mi, mg, fs):
+    """AN IRON LANTERN HEAD THE FLAME CAN ACTUALLY BE SEEN THROUGH.
+
+    *** THIS EXISTS BECAUSE THE HALL'S LAMP AND THE INN'S LANTERN BOTH SEALED
+    *** THEIR FLAME INSIDE A SOLID IRON CUBE, AND HAVE DONE SINCE THEY SHIPPED.
+    Found 28 Nov ~17:0x CT while sweeping `FLAME` for colour space. Both built
+    the head the same way: a solid opaque box, and a smaller emissive cube
+    CONCENTRIC WITH IT - 55 mm of iron on every side of the hall's flame,
+    50 mm of the inn's. `tools/art/_lampprobe.py` asked the viewer's question
+    rather than trusting the arithmetic: render the lamp with the flame
+    emitting and again with it pure black, through one camera, and count the
+    pixels that MOVED. **lamp_px 37006, moved_px 0.** Not one pixel. The
+    emission colour had never reached a screen, so recolouring it - which is
+    what I was in the middle of doing - would have been a fix to a surface
+    nobody can see. That is pass 11 exactly, and the probe is kept beside this
+    function so the next person can re-ask it in one command.
+
+    Both families get ONE head, here, rather than two inline repairs, because
+    the fault was already duplicated once and an inline fix would leave it
+    able to come back in whichever family got missed.
+
+    PLAINNESS IS THE VOICE: this is what an iron lantern IS - a base plate to
+    stand the flame on, a hood over it so rain does not put it out, and four
+    corner posts holding the hood up. Nothing decorative. The flame shows
+    between the posts from every side, which is the entire point.
+    The silhouette grows only by the hood's 45 mm overhang; the head is
+    otherwise the size it has always been, so no tier's mass changes.
+    """
+    hx, hy, hz = sx / 2.0, sy / 2.0, sz / 2.0
+    plate, post, hood = 0.035, 0.022, 0.045
+    v, f = L.box(sx, sy, plate)
+    objs.append(L.make("lantern_base", L.xform(
+        v, loc=(x, y, z - hz + plate / 2.0)), f, mi))
+    v, f = L.box(sx + hood, sy + hood, hood)
+    objs.append(L.make("lantern_hood", L.xform(
+        v, loc=(x, y, z + hz - hood / 2.0)), f, mi))
+    for sgx in (-1.0, 1.0):
+        for sgy in (-1.0, 1.0):
+            v, f = L.box(post, post, sz)
+            objs.append(L.make("lantern_post", L.xform(
+                v, loc=(x + sgx * (hx - post / 2.0),
+                        y + sgy * (hy - post / 2.0), z)), f, mi))
+    v, f = L.box(fs, fs, fs * 1.2)
+    objs.append(L.make("lantern_flame", L.xform(v, loc=(x, y, z)), f, mg))
+
+
 def ground_plane(sx, sy, cx=0.0, mat=None):
     if mat is None:
         mat = L.mat_solid("gnd", (0.21, 0.20, 0.18), 0.95, 0.0)

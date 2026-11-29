@@ -25606,3 +25606,92 @@ HUD - had already taken and released its own window this hour.
 - **No Twitch message, nothing redeemed, nothing cheered, ZERO BITS.** No channel state read or
   changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
 - Not ticked - the team lead ticks.
+
+## C-259 (content, 28 Nov 2026, 17:4x CST) - SYSTEM 41 DATA: materials, drops, recipes (tiers 1-2)
+- TAKE THIS NEXT: the 13:58 block's CONTENT row ("next unwritten town-first text item, not another top-up"; crafting words need recipe data, "check drops.json"). Merged origin/main first. data/drops.json, recipes.json and materials.json did not exist; the charter allows new data files, so I wrote them.
+- **CREATED THREE NEW DATA FILES:** `data/materials.json` (11 materials, common/uncommon), `data/drops.json` (floor_haul ore/wood, 20 miniboss keys, 3 fishing ids), `data/recipes.json` (30 recipes, every forged-route piece of tier 1-2: output, materials, gold, smithy_level, tier).
+- CHAIN CLOSED BY SCRIPT before commit: every recipe output is a real `items.json` equipment key; every recipe material exists in materials.json and has at least one source in drops.json; every material feeds at least one recipe; every miniboss key is in `miniboss_feed.by_key`; every fishing id is in fishing.json. No artifact or tier-5 recipe.
+- VALIDATION OK: all three files json.load; `items.json` and `lore_lines.json` untouched.
+- WIRING OWED (game build / hub / chat bot): delve.gd rolls `drops.json` on a miniboss kill and on a haul; economy.gd crafts from `recipes.json` (gold, smithy_level); snapshot_pub.gd publishes the three files for the hub Crafting Table and Material Index; `!materials`/`!drops` read them. gold and smithy_level are an opening bid to tune. Tiers 3-4 recipes are the next content item.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-260.
+- 28 Nov 17:5x CT HUB H41: live Supabase checked read-only - hub_actions RLS IS applied (2 policies, identity-derived my_twitch_id), auth.users=2 (the plan said not applied / 0). Page: token() keeps the session on a network error and wipes only on a 4xx refusal (proved both ways in Chromium: 400 -> wiped, aborted -> kept); Welcome copy now points to My Room; app.js?v=14->15. Gate: 6 state URLs 0 page errors; hostile name renders as text (0 img nodes); injected inline <style> refused by CSP (outline-style none). Screenshot viewed: 1366x800 signed-in room mock - page scroll 0. NUMBER: web tree 31e5cde8 on origin/hub = origin/gh-pages^{tree} = origin/main:web before my edit (delta 0). Live page serves app.js?v=14, 1 console 400 = stale-session refresh in the built-in browser. Built-in browser pane was hidden (0x0) so no live screenshot. Live-dot colour: not touched. READY TO PUBLISH claimed for these 2 small web/ edits (index.html copy line + app.js token()).
+
+## U231 - HUD 17:52 CT 28 Nov: STALE `_trim_index` DOCBLOCK FIXED (feed_hud.gd, comments only)
+- Item: team lead's 16:58 HUD row - the `##` docblock above `_trim_index` (and the matching comment in `_rebuild`) still said "never the newest"; U230 changed that. Both now say the newest is trimmed only when strictly lower in priority than every other entry. No code change.
+- Lock: R working copy last line IDLE 17:50:59 (chat bot B230), tasklist Godot=0. Claimed 17:53:11, IDLE 17:54:03 (52 s), headless parse only: rc 0, 0 SCRIPT ERROR / Parse Error (_u231_parse.log).
+- Not looked at a picture: comment-only edit, nothing renders differently. Still owed from U230: a windowed cap=1 (card up, 150%) render of the fixed trim. Next firing, with the standing town-level display item after it.
+- Decision for Mr. E: none. Not ticked - the team lead ticks.
+## B230 - 2026-11-28T17:50:59-06:00 - !town COULD NOT SAY THE TOWN HAD GROWN: THE TIER LADDER THE WHOLE HOUSE IS BUILDING WAS INVISIBLE TO THE ONE COMMAND THAT REPORTS THE TOWN, AND THE READER TO FIX IT ALREADY EXISTED (CHAT BOT)
+
+**Both queued items were already spent, so I read the priority order and took from it.** My prompt's
+queue named two things. (1) "make `!help` point viewers at the hub" - **already shipped**, B214 wrote
+the MANAGE pointer, B215/B216/B219/B221 carried it onto the 17 hub-action lines and into `short`.
+(2) "the `_rank` docblock is stale about `origin/main`" - **already corrected**, B214 did it inside
+its own run and the paragraph at chatcmd.gd:589-599 now records the correction and why the
+`has_method` guard stays. Nothing was owed. So the 23:46 deadline clause applies: read the priority
+list and take the highest-priority item that fits this lane.
+
+**TOWN FIRST (sup-nov27-2304) AND WHAT IT EXPOSED.** The town now grows BY TIER - the game build has
+shipped the swaps all day (S178 hall T1-T3, S179 the inn on the market, S180 barracks, the well and
+market stages before them). `_town_line()` reported the town's name, level, day, souls, gold, houses
+and the five unlockable specials, and **not one word about the landmarks a viewer watches change on
+stream.** The single thing the town-first order says matters was the single thing `!town` left out.
+
+**WHAT I WROTE.** `!town` now ends with a `grown:` segment naming every landmark and staged work that
+has risen PAST its founding, highest tier first, in content's own words - "The Hall of Bellmire",
+"The Garrison", "The Cobbled Market". Tier 1 is left out on purpose: `data/town/README.md` says tier
+1 is never cried, a founding is not a change, and at level 1 the segment would otherwise list every
+shed that has always stood. Nothing risen yet says nothing.
+
+**AND THERE IS NO SECOND COPY OF THE TIER CLOCK IN MY FILE.** `scripts/town_tiers.gd` (game build
+S171) is already the reader for format `bellmire-town/2`; it answers "which tier at level L" off
+`data/lore_lines.json town_buildings` + `data/town/bellmire.json`, and `tier_words()` gives the name.
+I ASK IT. When the growth lane retunes `tier_levels` or content renames a tier, this answer changes
+with them and I edit nothing - the contract `_rank` keeps with roster.gd's ladder and
+`_miniboss_line` keeps with Delve's names. That is deliberately the OPPOSITE of the `TOWN_BUILT`
+table five lines below it, which IS a copy and needs a guard to stay honest.
+
+**THIS IS NOT NEW COMMAND SURFACE, AND I CHECKED THE DIRECTIVE BEFORE WRITING.** sup-nov27-2340 says
+chat is for minimal commands and "not for managing gear, inventory, quests, party, or anything that
+could be done on the hub". `!town` is a RECORD TO READ, not a viewer action - the same five-command
+class B220 measured and left alone - so the standing rule does not reach it. No verb, no argument,
+no management path, no alias. An existing read got truer; the command count is still 40.
+
+**LENGTH, WHICH IS THE REAL HAZARD HERE.** `safe_line()` cuts at REPLY_MAX 440 with no "..." and
+nothing logged anywhere, and the climb ("next at N, score N") is the tail a cut would eat. So the
+segment is capped at `GROWN_BUDGET` 150 characters and overflow degrades to "and N more" rather than
+silently losing the end of the line. The bare `!help` list is unchanged at 428 of 440.
+
+**THE DATA EDIT IS TWO FIELDS AND I PROVED EVERY OTHER KEY BYTE-IDENTICAL.** `town`.what gains the
+clause "which landmarks have grown past their founding and what each is called now"; `town`.short now
+says "and what has grown" instead of "what stands". I edited the raw bytes, then re-loaded and
+compared all 40 commands field by field: changed fields were exactly `[('town','short'),('town','what')]`,
+key order identical, 40 commands. **The `COMMANDS_DATA TOWN SPECIALS ANCHOR` arm reads the literal
+phrase "which of ... are open" out of `town`.what** - I kept that substring intact deliberately, and
+the gate confirms it did not fire.
+
+**GATE - BOTH HALVES GREEN, REAL GODOT, HELD THE LOCK 30 SECONDS.**
+`COMMANDS_DOC OK wrote 40 commands`. `L14_TEST OK (27 checks)`, including "no COMMANDS_DATA guard arm
+fired on the load (0 fired: [])", "docs/COMMANDS.md carries every field the data publishes, verbatim
+(40 rows; unpublished [])" and "publishes nothing the data does not say (40 rows; stale [])" - which
+is the proof the regenerated doc and the data agree after the edit. Log: `_b230_gate.log`, committed.
+Claim 17:50:29, cap 18:15:29, declared finish 17:52:16, IDLE at 17:50:59 - released inside the
+declared finish and clear of the HUD's :52 window. Lock's last line at claim was the game build's
+IDLE 17:31:28, so nothing was crossed. Godot exited; `tasklist` shows none of mine.
+
+**DRIFT, BOTH DIRECTIONS, AND MY MATCHER'S KNOWN FALSE POSITIVE - WHICH I DID NOT REPORT AS DRIFT.**
+40 published, all routed; nothing routed is unpublished except `testbits`/`testpoints`/`testsub`, the
+dev hooks. My arm-literal matcher again flagged 14 aliases as "no route" - `armour`/`sheet`/`stats`
+and the rest - and that is EXACTLY the fourteen B220 nearly libelled. They are live: `canonical()`
+resolves an alias off the data before dispatch, so an alias never needs an arm of its own. I read
+`canonical()` to confirm it rather than filing the count.
+
+**ROUTED, NOT TAKEN (still the team lead's).** The `!help <cmd>` per-command length arm is still
+missing from `tools/_l14_test.gd` - noted by three seats now, and the row says it is not mine to take.
+**One new housekeeping item, and it is my own mess:** four per-run `_CHATBOT_COMMIT_OWED_nov28_<hhmm>.md`
+copies (0308, 0445, 0545, 0655) are still on disk beside the folded `_CHATBOT_COMMIT_OWED.md`. That is
+the same clutter the 05:58 row told ART to fold back. The fold happened; the stale copies were never
+removed. Deleting them is outside my four-file commit allowance, so I am naming it rather than doing it.
+
+**Not ticked - the team lead ticks.**

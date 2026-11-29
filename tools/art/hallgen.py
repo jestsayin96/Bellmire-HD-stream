@@ -111,21 +111,75 @@ ORDER = ("hall_t1", "hall_t2", "hall_t3")
 
 # Authored-colour slots for the procedural pieces only. The pack modules keep
 # Quaternius' own materials; nothing here repaints them.
+# *** THE COLOUR-SPACE SWEEP. Base Color AND Emission Color ARE LINEAR. ***
+# The 16:2x row: "every authored colour in hallgen.py goes into the Principled
+# Base Color socket, which is LINEAR, so an sRGB-picked swatch renders about
+# two stops light. Sweep the rest, CONVERT RATHER THAN RE-GUESS."
+#
+# Two classes, and which class a value is in is the whole of the sweep:
+#
+#  (a) TUNED BY EYE AGAINST A RENDER -> already a linear value, because it is
+#      whatever made the picture right. Converting one of these would be
+#      re-guessing a number somebody already looked at. LEFT EXACTLY AS IS,
+#      and `L.srgb()` is deliberately not called on them.
+#  (b) PICKED AS A SWATCH, never checked close up -> converted through
+#      `L.srgb()`, which now states the space at the call site so the next
+#      author cannot make the same mistake silently.
+#
+# (a) - LEFT ALONE. The thatch pair and the bench wood were tuned by eye.
+# THATCH2 is a 0.75x shade OF THATCH (ratios 0.766 / 0.750 / 0.733): it was
+# seen in the same render, and converting the shade while leaving the base
+# would pull the two apart and break a relationship nobody asked me to touch.
 THATCH = (0.47, 0.36, 0.15)       # weathered straw - warmer than my first cut
 THATCH2 = (0.36, 0.27, 0.11)      # the shaded course and the ridge roll
 BENCH = (0.33, 0.29, 0.22)
-IRON = (0.14, 0.14, 0.15)
-FLAME = (1.0, 0.72, 0.32)
-# *** THESE ARE LINEAR, NOT sRGB, AND THAT HAS BITTEN ONCE ALREADY. ***
-# `mat_solid` writes straight into the Principled Base Color socket, which is
-# LINEAR. A value picked as though it were an sRGB swatch therefore renders
-# about two stops light: the gable board sat at (0.44, 0.36, 0.26) and reached
-# the screen as sRGB 177,162,139 - the "flat untextured white" triangle the
-# game build saw on stream. The thatch and bench values below were tuned by
-# eye against a render, so they are left exactly as they are; only the banner,
-# which nobody had ever looked at close up, is restated as a true deep red.
+#
+# (b) - CONVERTED. Measured before touching, with `L.linear_to_srgb8`:
+#   IRON  (0.14, 0.14, 0.15) reached the screen as sRGB **105,105,108** - a MID
+#     GREY. At metal 0.60-0.70 a mid-grey metallic lobe reads as galvanised
+#     sheet or aluminium, not as the black wrought iron a lamp bracket, a
+#     barrel hoop, a brazier bowl and a flag finial are made of. It is the
+#     gable board's own fault one stop less severe (177 vs 105) and nobody had
+#     called it for the same reason: small pieces, never looked at close up.
+#     Converted it renders as sRGB 36,36,38.
+#   FLAME (1.00, 0.72, 0.32) reached the screen as sRGB **255,221,153** - a
+#     pale cream. Emission Color is linear too, so the pick was wrong in the
+#     same way. *** AND MY PREDICTION HERE WAS WRONG AND THE RENDER SAID SO.
+#     *** I wrote that the converted value would "read hot orange, because red
+#     clips first", predicting sRGB 255,184,82. Measured off the probe's own
+#     pixels it reaches the screen at **sRGB 234,206,174, saturation 0.26** -
+#     a warm CREAM, not an orange. The arithmetic was right about the socket
+#     and wrong about the screen: at emission strength 3.2 the view transform
+#     desaturates the bright end, so the hue is squeezed out above the colour's
+#     head. The conversion still stands - the authored number now means what
+#     it says - but THE REMAINING VARIABLE IS THE STRENGTH, NOT THE COLOUR,
+#     and 3.2 is left alone this pass because it needs its own A/B at tier-
+#     sheet distance rather than a third change inside one render. When a
+#     number and a picture disagree the picture is the evidence; this comment
+#     is corrected rather than deleted so the next pass starts from the
+#     measurement and not from my guess.
+#   *** IRON AND FLAME ARE MEASURED SEPARATELY ON THE SAME RENDER PASS *** -
+#     they are different pixels of the same prop, so one pass can still tell
+#     which change did what, which is the house rule and not a shortcut past it.
+IRON = L.srgb(0.14, 0.14, 0.15)
+FLAME = L.srgb(1.00, 0.72, 0.32)
+# Already class (b), converted BY HAND at the 14:34 pass before `L.srgb`
+# existed. *** I TRIED RESTATING THEM AS `L.srgb(0.42, 0.10, 0.09)` AND BACKED
+# IT OUT. *** The exact conversion is (0.147319, 0.010023, 0.008540) against
+# the hand-rounded (0.1500, 0.0120, 0.0100), which renders 107,26,23 instead of
+# 108,29,25 - a real 1-3/255 move, sub-perceptual but NOT "unchanged", which is
+# what my first comment here claimed before I checked it. The banners are not
+# the subject of this pass's render, so they keep the values that were looked
+# at. Tidiness is not a reason to move a shipped colour by an amount I would
+# then have to prove.
 BANNER = (0.1500, 0.0120, 0.0100)       # = sRGB 0.42, 0.10, 0.09
 BANNER_TRIM = (0.3400, 0.2100, 0.0330)  # = sRGB 0.62, 0.50, 0.20
+# *** STILL OPEN, MEASURED AND NOT CHANGED THIS PASS - see the summary. ***
+# `bench_stone` (0.30, 0.29, 0.26) renders sRGB 149,147,139 and `BENCH` renders
+# 155,147,129: the wood and the stone of the SAME bench do not separate from
+# each other at all. But BENCH is a class (a) value and its companion is not,
+# so fixing the stone alone changes a pair in a render I am also changing the
+# lamp in. It goes in its own pass with its own render, not this one.
 
 DROP_INPUTS = ("Normal",)
 FLATTEN_INPUTS = ("Roughness", "Metallic", "Specular IOR Level")
@@ -643,11 +697,13 @@ def lamp(objs, x, y, z0):
     mi = L.mat_solid("lamp_iron", IRON, 0.45, 0.65)
     v, f = L.box(0.08, 0.08, 1.05)
     objs.append(L.make("lamp_post", L.xform(v, loc=(x, y, z0 + 0.52)), f, mi))
-    v, f = L.box(0.26, 0.26, 0.30)
-    objs.append(L.make("lamp_box", L.xform(v, loc=(x, y, z0 + 1.18)), f, mi))
     mg = L.mat_glow("lamp_flame", FLAME, 3.2)
-    v, f = L.box(0.15, 0.15, 0.18)
-    objs.append(L.make("lamp_flame", L.xform(v, loc=(x, y, z0 + 1.18)), f, mg))
+    # *** WAS A SOLID 0.26 BOX WITH THE 0.15 FLAME CUBE SEALED INSIDE IT. ***
+    # `_lampprobe.py` rendered this lamp with the flame emitting and with it
+    # pure black and counted the pixels that moved: lamp_px 37006, MOVED 0.
+    # The lamp has never glowed in any render this lane shipped, so content's
+    # t2 line "a lamp at the door" was carried by a dark post and a dark box.
+    T.open_lantern_head(objs, x, y, z0 + 1.18, 0.26, 0.26, 0.30, mi, mg, 0.15)
 
 
 def banner(objs, x, y, z_top, w, h, rz):

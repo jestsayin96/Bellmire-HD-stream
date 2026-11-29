@@ -765,3 +765,13 @@ is user-writable (`auth.updateUser`), so a signed-in viewer could set it to anot
 empty search_path, execute granted to `authenticated` only, returns only the caller's own id). `twitch_id` default and both
 policies use it. **Still NOT applied to the live project** (not this lane); whoever applies it must apply THIS version, and should
 test with a second account that `updateUser({data:{provider_id:'x'}})` changes nothing. No web/*.js, CSS or CSP change.
+
+### H41 - live policy verified read-only; refresh no longer drops a session on a network error (28 Nov 2026, 17:5x CT)
+Read-only SQL against the live project (pg_policies, information_schema, auth tables; nothing written): `hub_actions` carries exactly the two
+policies in `docs/hub/hub_actions_schema.sql` (`hub_actions_select_own` SELECT, `hub_actions_insert_own` INSERT, both `authenticated`),
+the insert check requires `twitch_id = private.my_twitch_id()`, `status='queued'`, `result IS NULL` and a backlog under 20, and
+`private.my_twitch_id()` is the SECURITY DEFINER / empty-search_path version reading `auth.identities`. `twitch_id` defaults to that function,
+so the page never sends it. So the "RLS not applied" line in H33b is OUT OF DATE: it IS applied. `auth.users` = 2 (both Twitch identities).
+NOT verified: the `updateUser({data:{provider_id}})` spoof test with a second account, and a real insert from a signed-in browser.
+Page change: `token()` in app.js wipes the stored session only when the sign-in server REFUSES the refresh token (HTTP 4xx); a timeout or
+dropped connection keeps it. No new origin, no CSP change, no new innerHTML, no secret (AUTH_KEY decodes to role `anon`).

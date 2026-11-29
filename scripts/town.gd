@@ -252,6 +252,14 @@ const HOUSE_A_TIER_MESHES := true     # S191: ON - rendered at L1/L5/L9 and look
 var house_a_tier_on := HOUSE_A_TIER_MESHES
 var _house_a_path := ""               # the tier every plain shape-a plot wears now
 var house_a_swapped := 0              # how many plots wear it (read by the S191 shot)
+## S192: shape "b" wears art's ladder the same way (assets/buildings/town_house_b_t1..t3.glb,
+## housegen.py shape b, renders/art/town/house_b/_report.json: footprint 5.51 x 7.59 = mk_house_b's own,
+## base at z 0, so HOUSES.b.depth 9.1 stands). Same shared 1/5/9 clock, same child-at-own-origin,
+## same _dress per tier, through the same swap as shape a. OFF = mk_house_b.glb on every plot.
+const HOUSE_B_TIER_MESHES := true     # S192: ON - rendered at L1/L5/L9 and looked at
+var house_b_tier_on := HOUSE_B_TIER_MESHES
+var _house_b_path := ""
+var house_b_swapped := 0
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1198,6 +1206,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_watermill_tier(lv)          # S189: and for the town's watermill (the wheel is untouched)
     _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
     _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
+    _show_house_b_tier(lv)            # S192: and for every ordinary shape-b house
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1518,13 +1527,36 @@ func _show_house_a_tier(lv: int) -> void:
     var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
     if path == _house_a_path:
         return
-    var ps = load(path) if path != "" else null
-    if path != "" and not (ps is PackedScene):
+    var n := _swap_house_shape("a", path)
+    if n < 0:
         return
     _house_a_path = path
-    house_a_swapped = 0
+    house_a_swapped = n
+
+## S192: the same for every plain shape-b house (see HOUSE_B_TIER_MESHES).
+func _show_house_b_tier(lv: int) -> void:
+    if not house_b_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_b", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_b_path:
+        return
+    var n := _swap_house_shape("b", path)
+    if n < 0:
+        return
+    _house_b_path = path
+    house_b_swapped = n
+
+## S191/S192: put `path` on every plain plot of `shape` (no landmark, not the inn's tavern) as a
+## child of the house at its own origin, or restore the base mesh when path is "". Returns the
+## number of plots that wear it, or -1 (nothing touched) when the path does not load.
+func _swap_house_shape(shape: String, path: String) -> int:
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return -1
+    var n := 0
     for pl in plots:
-        if String(pl.get("shape", "")) != "a" or pl.has("landmark"):
+        if String(pl.get("shape", "")) != shape or pl.has("landmark"):
             continue
         if inn_tier_on and String(pl.get("shop", "")) == "tavern":
             continue                  # the inn ladder owns that house (S179)
@@ -1544,7 +1576,8 @@ func _show_house_a_tier(lv: int) -> void:
         (house as Node3D).add_child(m)
         _dress(m, String(livery_of.get(pl.get("district", ""), "red")))
         pl["tier_mesh"] = m
-        house_a_swapped += 1
+        n += 1
+    return n
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:

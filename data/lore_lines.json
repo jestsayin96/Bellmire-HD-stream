@@ -10820,7 +10820,36 @@
         "crier": "Bellmire is a city in all but the charter - and the scar is deeper than it has ever been.",
         "see": "Dense districts, a second ring of homes outside the wall, traffic at every gate."
       }
-    ]
+    ],
+    "card": [
+      "Four huts, a cart and a cookfire. Nobody has left yet.",
+      "A well, a few roofs, and a reason to stay.",
+      "The guild post has a door, and a lamp over it.",
+      "Chickens in the lane. Smoke from every chimney.",
+      "Stalls on the square. Strangers with coin.",
+      "A bell with no clapper, and somebody to ring it.",
+      "Forge-glow after dark. The mill wheel turns.",
+      "A guard on the yard, a Commander on the wall.",
+      "Paved square, full stalls. The caravans know the road.",
+      "Fresh stone where the fields stopped. The gate is kept.",
+      "Walls walked, towers manned. Every quarter flies its banner.",
+      "Dense streets, a ring of homes outside the wall, traffic at every gate."
+    ],
+    "fall_to": [
+      "Bellmire is a crossing again. The huts are still standing.",
+      "Bellmire is a hamlet again. The well still gives water.",
+      "Bellmire is a guild post again. The door is kept.",
+      "Bellmire is a village again. The lane is quieter.",
+      "Bellmire is a market-day town again. Fewer stalls, same square.",
+      "Bellmire is a chapel town again. The bell rings for fewer.",
+      "Craft Row is half dark. The smiths bank the forges.",
+      "The garrison thins. The yard is kept, the wall is walked by fewer.",
+      "Bellmire is a market town again. The caravans still come.",
+      "Bellmire is a walled heart again. The gatehouse holds.",
+      "Bellmire is a walled town again. Let them come.",
+      "The city in all but charter holds. It is a little less crowded."
+    ],
+    "_note_c264": "C-264 (28 Nov): card = 12 standing captions for the Chronicle town card, one per level, present tense (the climbing crier in tiers[] is an EVENT; this is the state). fall_to = 12 crier lines for DROPPING to level N (index level-1), replacing the code-composed 'Bellmire falls back to %s'. Both lists align 1:1 with tiers[] and TOWN_LEVELS. Dead until wired: game build reads growth_tiers.card in the Chronicle card and growth_tiers.fall_to in economy.gd check_town_level's else branch."
   },
   "townsfolk": {
     "_note": "C-48 / WORK_PLAN C5 - the townsfolk as a community (words half of D36). Dead until wired; content worker never touches code. Additive. KEY SHAPE: names{given_f,given_m,family,by_names} -> a townsperson = one given name (given_f or given_m by body) + EITHER one family OR one by_name (never both); trades{<trade_key>:{label,from_tier,bark[],morning[],midday[],evening[],night[]}} -> bind a trade whose from_tier <= current growth tier (1-12, see growth_tiers.tiers); speak bark[] as an ambient shout, and morning/midday/evening/night[] as the activity line for that part of the day; react{raid,disaster,festival,caravan,growth,hunger,hero_falls,hero_rich}[] -> a generic spoken line for any townsperson when the game raises that event; remember[] -> entries {when,n,[kind],lines[]} held back until the condition token is true (see _conditions); cast[] -> 10 fully written named townsfolk (id,name,trade,from_tier,bio, bark[] EXTRA to the trade's own bark[] so the cast speaks both, morning/midday/evening/night one activity line each, react{8 events: one line each}, remember[2] same shape as the top-level remember) to bind as notables if the game wants authored characters. No line states a dungeon floor count.",

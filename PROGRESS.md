@@ -27000,3 +27000,8 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - VALIDATION OK: json.load passes; every pre-existing key in town_buildings and every other top-level key compares equal; only `wall` and `_note_c277` are new; insertion was textual so existing lines are byte-identical.
 - NEW DATA FILE: NO. CODE WIRING (game build): town_tiers.gd words_of() has no path for the wall; add a layout entry {id:"wall", family:"wall", words:"wall"} (the `words` override is honoured) or read tier_words from `wall` in changes(); town_rise_line then cries it once. Nobody wires `_note_c277`.
 - NO GODOT. Not ticked - the team lead ticks. Next: C-278 events variants.
+## HUB v29 - 2026-11-29T12:38:44-06:00 - TOWN TIERS: NOT PUBLISHED, AND THAT LIST IS THE DELIVERABLE (HUB)
+- ROW: TAKE THIS NEXT 11:58 block, HUB (a): measure what snapshot_pub.gd publishes about town tiers; build if published, else deliver the list.
+- MEASURED: _town_block publishes 12 fields (name, level, souls, day, treasury, renown, next_level_at, score, raids_turned, day_phase, weather, shops) and NO per-building tier. Panel blocked on a game-build row: additive `tiers` array [{id,name,tier}] from town_tiers.tier_of. Detail in web/NOTES.md v29.
+- (b) done: command_sweep.js named in NOTES.md as deliberately published.
+- Merged origin/hub and origin/main into hub (clean). web/ app code unchanged. Checks: node --check ok; innerHTML sites 2 (:258, :304); CSP meta 1; no secret strings; command_sweep 0 of 10 NOWHERE. NOT claiming READY TO PUBLISH. Live-data arm unproven (no snapshot since 27 Nov).

@@ -1357,3 +1357,30 @@ not a pack derivation, and are claimed as such.
 **NOTHING IN ANY PACK WAS DOWNLOADED FOR THIS ITEM.** Both packs named above
 were already on disk and already licence-verified in this file; no new pack
 was fetched, so no new licence page needed reading this run.
+
+## The ordinary town house, shape "a" - tier ladder (art lane, 29 Nov 2026, 01:3x-02:xx CT)
+
+**No new source was introduced by this run and nothing was redistributed.**
+
+`assets/buildings/town_house_a_t{1,2,3}.glb` derive from
+`assets/buildings/mk_house_a.glb`, which is **already recorded above**: Medieval
+Village MegaKit [Standard], **Quaternius, CC0 1.0 Universal**, licence text read
+off disk at
+`_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt`.
+No new pack was opened, downloaded or measured for this item.
+
+| tier | derivation | original or derived |
+|---|---|---|
+| t3 | `mk_house_a.glb` **unchanged in geometry**, re-pivoted to the shared footprint-centre origin and re-exported. No vertex authored. | derived, CC0 source |
+| t2 | the same mesh **reduced**: non-roof geometry clipped at z = 2.95 and the model's own tiled roof translated onto the new wall top and scaled 0.62 in z. Plus a chimney and cap (two boxes, procedural). | derived, CC0 source; chimney original |
+| t1 | **authored from nothing** - daub walls, corner posts, gable ends, a two-slope thatch solid, a salvaged tile ridge, a tile apron, a plank door and a patch board, all built with bmesh from explicit vertices. No pack geometry is present in this file. | **original (procedural)** |
+
+**THE DERIVATION IS REPRODUCIBLE FROM `tools/art/housegen.py` ALONE** - the
+standard the tier-5 spear set. The file names the source glb, the clip height
+(`T2_CUT = 2.95`), the roof squash (`T2_ROOF_Z = 0.62`) and the shared pivot
+rule, so every tier can be regenerated from the CC0 original by one command.
+
+The meshes carry **material names only** (`MI_*`, town.gd's `KIT_MAT_NAMES`) and
+rely on the project's own shared `.tres` materials, whose texture provenance is
+the Medieval Village MegaKit entry already logged above. t1's thatch uses
+`MI_Grass` and its daub `MI_Dirt`, both already in that set.

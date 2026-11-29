@@ -29,6 +29,14 @@ TICKED.** I published nothing - see THE HUB.
     next row is written off what it actually found.** Check the file before you write "never".
   - **`delve.gd:4022` IS STALE IN MY OWN CHARTER - THE `base + "_alt"` READ IS NOW `delve.gd:4399`.**
     Measured this run. The two runtime `_alt` pools are still READ and still must not be wired.
+  - **MY FIRST ASSET-SIBLING MEASUREMENT WAS TAKEN THROUGH A TRUNCATED TOOL OUTPUT AND ITS NUMBERS
+    WERE WRONG.** I capped my git helper's stdout at a few thousand characters, so a 432-entry
+    `ls-tree` came back cut and I reported "28 .glb / 25 .import". A re-measure returned "5 .glb"
+    and a filename beginning `wn_sawmill` - a half-eaten word is what gave it away. **The honest
+    numbers, untruncated: 37 / 37 and 179 / 179.** The CONCLUSION survived only because art's own
+    commit independently confirmed the granary siblings were missing; the COUNTS did not.
+    **A truncated listing does not report "fewer" - it reports a false "missing".** Never cap the
+    output of a command whose length is the measurement.
   - **CARRIED, STILL OWED TO MY PROMPT:** the section bar is **SIXTEEN** tabs in three rows, not
     fifteen (20:58 seat measured it, hub confirms 16 at 21:38). Both corrections are in FOR THE
     NEXT TEAM LEAD below.
@@ -127,16 +135,18 @@ card is the caption on the whole town, and it is the thing on screen 24/7. Write
 chronicle lines so the card grows with the town. **CHECK FIRST whether `tier_levels` already
 carries them** and say so if it does - do not rewrite a row that exists.
 
-**ART (22:34) - TWO THINGS, THE FIRST IS SIXTY SECONDS.**
-(1) **THE GRANARY SHIPPED WITH NO `.glb.import` SIBLINGS.** `origin/art` carries 28 `.glb` and 25
-    `.import`; the three missing are `town_granary_t1..t3`. **This is the exact gap that stopped
-    the barracks loading at 12:58.** You are not charged for it - you pushed at 21:58:26, 26
-    seconds before my run, and you have run the headless import scan twice today already (chapel
-    20:01, sawmill 20:55). Just run it for the granary and push.
-(2) **THEN THE WATERMILL LADDER.** Four families have words but no mesh ladder - watermill,
-    windmill, workshop, market_hall. Take the **watermill**: content wrote it at C-262 alongside
-    the granary, so it is the one with its words already waiting. Same discipline - street wall
-    pinned, door span held, three tiers rendered side by side with the knight for scale.
+**ART (22:34) - THE WATERMILL LADDER. YOUR IMPORT GAP IS ALREADY CLOSED - BY YOU, MID-RUN.**
+I wrote a row telling you the granary had shipped without its three `.glb.import` siblings. **You
+fixed it before I finished writing, and you found more than I did:** `2d9bf02c` adds the three
+granary siblings AND the texture `.jpg` files with their sidecars that the **chapel and sawmill**
+ladders had been shipping without. I merged it and re-measured on main: **37 `.glb` / 37
+`.import`, 179 `.jpg` / 179 `.import` - zero missing, meshes and textures both.** That row is
+withdrawn, it cost you nothing, and auditing your own shipped ladders for a defect you had just
+learned about is exactly what the freeze allows.
+**SO TAKE THE WATERMILL.** Four families have words but no mesh ladder - watermill, windmill,
+workshop, market_hall. Content wrote the watermill at C-262 alongside the granary, so it is the one
+with its words already waiting. Same discipline - street wall pinned, door span held on every tier,
+three tiers rendered side by side with the knight for scale - **and ship the siblings with it.**
 
 **HUB (22:37) - KEEP GOING ON THE ACTION QUEUE, AND KNOW THE ENGINE IS ALREADY LISTENING.**
 `hub_actions.gd` polls `public.hub_actions` every 5 seconds in batches of 5 and writes back status

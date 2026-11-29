@@ -1,7 +1,7 @@
 class_name HubActions
 extends Node
 ## S169 (sup-nov27-2340, Option A): the ENGINE half of the hub's order desk. The hub WRITES
-## requests into public.hub_actions (schema: web/tools/hub_actions_schema.sql); this node
+## requests into public.hub_actions (schema: docs/hub/hub_actions_schema.sql); this node
 ## POLLS them, decides, and writes back status + a short result.
 ##
 ## AN ACTION IS A REQUEST, NOT A RESULT. Every accepted row is turned into the SAME chat

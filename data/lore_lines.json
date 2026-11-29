@@ -19726,5 +19726,132 @@
     }
   },
   "_note_c257": "C-257: onramp is the Systems 14-17 word set (welcome, starter kit, 16 town jobs, fishing bridge, training ground, loop hints). Additive. Nothing reads it yet; the game build wires it.",
-  "_note_c258": "C-258: +15 lines each to town_life.crier (67 -> 82), town_life.market (66 -> 81) and town_life.growth (66 -> 81), weighted to the prosperous end of the climb so the ticker does not describe a tier-12 Bellmire as patched. Additive. Nothing reads town_life yet; game build wiring would be a ticker drawing from these three pools."
+  "_note_c258": "C-258: +15 lines each to town_life.crier (67 -> 82), town_life.market (66 -> 81) and town_life.growth (66 -> 81), weighted to the prosperous end of the climb so the ticker does not describe a tier-12 Bellmire as patched. Additive. Nothing reads town_life yet; game build wiring would be a ticker drawing from these three pools.",
+  "_note_wiring": {
+    "_what": "C-265 wiring index. Every content pool the engine does not read yet: exact key path, row shape, and which lane emits. Written for the game build and chat bot to take in one pass. No new words, no new file. All counts measured off this file at write time.",
+    "_lanes": "EMIT = game build (engine detects the change and names the key). PATH = chat bot (chatcmd.gd changes() resolves the key to a line). HUB = hub lane (web/app.js). Nobody wires _note_ keys or phase2_words_alt2.",
+    "_state": "As of the 28 Nov 23:2x merge, grep finds no loader for any family below; chatcmd.gd names some only in docblock comments. growth_tiers.tiers[].crier IS read (economy.gd _crier_for) and is not listed.",
+    "tier_event_rows": {
+      "shape": "{\"crier\": str, \"plaque\": str}. crier = the one line cried when the change lands. plaque = a 1-4 word sign for the new state. Key suffix to_N means 'arrived at stage N'. There is no to_1: stage 1 is the founding and is blanked by town_tiers.changes().",
+      "landmark_events": {
+        "path": "town_buildings.landmark_events.landmarks.<family>.to_2|to_3",
+        "families": [
+          "hall",
+          "chapel",
+          "barracks",
+          "windmill",
+          "workshop",
+          "market_hall",
+          "inn",
+          "granary",
+          "watermill",
+          "sawmill"
+        ],
+        "measured": "20 rows, longest crier 130",
+        "emit": "town.gd, when lm_<family> rises a tier. Family = plot id minus 'lm_'.",
+        "path_side": "chatcmd.gd changes() builds only 'landmarks.' today; needs the landmark_events prefix."
+      },
+      "upgrade_events": {
+        "path": "town_buildings.upgrade_events.districts.<district>.to_2|to_3 and town_buildings.upgrade_events.roads.to_2|to_3",
+        "districts": [
+          "keep",
+          "temple",
+          "garrison",
+          "mill",
+          "craft",
+          "market",
+          "homes_s",
+          "homes_w"
+        ],
+        "measured": "18 rows, longest crier 121",
+        "emit": "town.gd, when a district or the roads tier. District ids are the 'district' field on each town_buildings.landmarks.<family> row (mill is shared by windmill, granary, watermill, sawmill).",
+        "path_side": "chatcmd.gd changes(): needs 'districts.' and 'roads.' under upgrade_events."
+      },
+      "site_events": {
+        "path": "town_buildings.site_events.sites.<site>.to_2|to_3",
+        "sites": [
+          "sawmill",
+          "mine",
+          "range",
+          "farm"
+        ],
+        "measured": "8 rows, longest crier 115",
+        "emit": "town.gd, when a working site (town_buildings.sites) rises.",
+        "path_side": "chatcmd.gd changes(): needs 'sites.' under site_events."
+      },
+      "shop_events": {
+        "path": "town_buildings.shop_events.shops.<shop>.to_2|to_3",
+        "shops": [
+          "blacksmith",
+          "blacksmith_2",
+          "apothecary",
+          "armorer",
+          "store",
+          "tavern"
+        ],
+        "measured": "12 rows, longest crier 118",
+        "emit": "town.gd or economy.gd, when a shop level rises. blacksmith_2 is the second smithy.",
+        "path_side": "chatcmd.gd changes(): needs 'shops.' under shop_events."
+      },
+      "square_events": {
+        "path": "town_buildings.square_events.well.to_3|to_6|to_9|to_12 and town_buildings.square_events.market.to_4|to_8|to_12",
+        "measured": "7 rows, longest crier 122",
+        "emit": "town.gd, keyed to TOWN level (not a tier of one building). Well changes at 3/6/9/12, market at 4/8/12.",
+        "path_side": "chatcmd.gd changes(): needs 'well.' and 'market.' under square_events. These match well_to_fountain.stages and market_growth.stages (already read) by level, so do not cry both for the same level."
+      }
+    },
+    "growth_tiers": {
+      "card": {
+        "path": "growth_tiers.card[town_level-1]",
+        "shape": "12 plain strings, present-tense standing caption",
+        "measured": "12 rows",
+        "emit": "none - it is a state, not an event. Read where the Chronicle town card draws its caption.",
+        "reader": "HUD / hub card; web/app.js:2942 reads growth_tiers.tiers only."
+      },
+      "fall_to": {
+        "path": "growth_tiers.fall_to[new_town_level-1]",
+        "shape": "12 strings, cried when the town drops TO that level",
+        "measured": "12 rows",
+        "emit": "economy.gd check_town_level else-branch, which today composes 'Bellmire falls back to %s' in code. Keep the format string as the fallback."
+      }
+    },
+    "town_life_and_cries": {
+      "town_life": {
+        "path": "town_life.crier | town_life.market | town_life.growth",
+        "shape": "flat lists of strings, ticker lines",
+        "measured": {
+          "crier": 82,
+          "market": 81,
+          "growth": 81
+        },
+        "emit": "web/app.js and tools/refresh_lore.py mention it; game build decides the ticker draw."
+      },
+      "hour_cries": {
+        "path": "town_buildings.hour_cries",
+        "measured": "hour_cries[1|2|3][dawn|noon|dusk|night] -> 3 lines each, 36 lines",
+        "emit": "game build, ambient crier by hour of day and town tier (tier keys follow tier_levels: 1 at level 1, 2 at level 5, 3 at level 9). No reader."
+      }
+    },
+    "pools_by_system": {
+      "onramp": {
+        "path": "onramp.welcome|starter_kit|town_jobs|fishing|training_ground|loop_hints",
+        "shape": "lists of strings with {name} {giver} {job} {pay} {fish} {weapon} {armor} tokens; hub_card is {title, body}; loop_hints is six single strings keyed no_gear,no_gold,has_gold,untrained,ready,after_death",
+        "emit": "chat bot (welcome, enlist, jobs, fishing lines in chat) and hub (first_hub, hub_card, loop_hints)."
+      },
+      "quest_board": {
+        "path": "quest_board.quests[], quest_board.board_lines, quest_board.hub_text",
+        "shape": "quests: 48 rows {id,category,rank,title,note,mechanic,mechanic_state,params,reward_band}. board_lines: posted/claimed/abandoned/done/rotation lists with {title} {name}. hub_text: single strings.",
+        "measured": "48 quests",
+        "emit": "game build owns the board, mechanics and rotation; chat bot says board_lines; hub shows hub_text. mechanic_state says which mechanics exist in code today."
+      },
+      "shadow_hall": {
+        "path": "shadow_hall.tiers[6], standing{6}, quests[24], crime_chronicle, jail, npc_refusal, detection, guild_switch, bounty, hub_text",
+        "shape": "tiers rows {level,name,crier,plaque,see,unlock}; standing keyed honored..banished with {label,chronicle,hub,greet} ({hero} token); the rest are keyed lists of strings",
+        "measured": "6 tiers, 24 quests",
+        "emit": "game build (crime, jail, detection, bounty events) and hub (hub_text, standing labels)."
+      }
+    },
+    "order_of_value": "1 tier_event_rows (about 60 criers a viewer cannot see, the town is what is on stream) 2 growth_tiers.fall_to and card 3 the rest.",
+    "family_completeness": "Checked, no gaps: landmark_events covers all 10 landmark families, upgrade_events all 8 districts plus roads, site_events all 4 sites, shop_events all 6 shops, each at to_2 and to_3. Nothing was added to finish a family."
+  }
 }

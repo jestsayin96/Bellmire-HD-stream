@@ -247,7 +247,7 @@ var _windmill_path := ""
 ## visibility on the house still governs, and the variety scale is KEPT (an ordinary house, not a 1:1
 ## landmark). _dress(mesh, livery) runs on each tier, so the district roof tint lands on t1's salvaged
 ## tile ridge too. Tier = tier_of on a synthetic {family: "house_a", level: 1} (the shared 1/5/9
-## clock). Shapes b/c/d have no ladder and are untouched. OFF = mk_house_a.glb on every plot.
+## clock). Shapes b, c and d got their own ladders at S192/S193. OFF = mk_house_a.glb on every plot.
 const HOUSE_A_TIER_MESHES := true     # S191: ON - rendered at L1/L5/L9 and looked at
 var house_a_tier_on := HOUSE_A_TIER_MESHES
 var _house_a_path := ""               # the tier every plain shape-a plot wears now
@@ -260,6 +260,19 @@ const HOUSE_B_TIER_MESHES := true     # S192: ON - rendered at L1/L5/L9 and look
 var house_b_tier_on := HOUSE_B_TIER_MESHES
 var _house_b_path := ""
 var house_b_swapped := 0
+## S193: shapes "c" and "d" wear art's ladder the same way (town_house_c_t1..t3.glb, town_house_d_t1..t3.glb,
+## housegen.py; renders/art/town/house_c|d/_report.json: t2/t3 footprints equal mk_house_c's 9.95 x 10.33
+## and mk_house_d's 8.25 x 11.85, t1 smaller, every tier base at z 0, so HOUSES.c/d depth stand).
+## Same shared 1/5/9 clock, same child-at-own-origin, same _dress, same _swap_house_shape().
+## With these all four ordinary shapes grow. OFF = the shape's mk_house_<x>.glb on every plot.
+const HOUSE_C_TIER_MESHES := true     # S193: ON - rendered at L1/L5/L9 and looked at
+var house_c_tier_on := HOUSE_C_TIER_MESHES
+var _house_c_path := ""
+var house_c_swapped := 0
+const HOUSE_D_TIER_MESHES := true     # S193: ON - rendered at L1/L5/L9 and looked at
+var house_d_tier_on := HOUSE_D_TIER_MESHES
+var _house_d_path := ""
+var house_d_swapped := 0
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1207,6 +1220,8 @@ func show_level(lv: int, quiet := false) -> void:
     _show_windmill_tier(lv)           # S190: and for the windmill (sails hide on the t1 horse mill)
     _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
     _show_house_b_tier(lv)            # S192: and for every ordinary shape-b house
+    _show_house_c_tier(lv)            # S193: and shape c
+    _show_house_d_tier(lv)            # S193: and shape d
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1546,6 +1561,33 @@ func _show_house_b_tier(lv: int) -> void:
         return
     _house_b_path = path
     house_b_swapped = n
+
+## S193: the same for every plain shape-c and shape-d house (see HOUSE_C/D_TIER_MESHES).
+func _show_house_c_tier(lv: int) -> void:
+    if not house_c_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_c", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_c_path:
+        return
+    var n := _swap_house_shape("c", path)
+    if n < 0:
+        return
+    _house_c_path = path
+    house_c_swapped = n
+
+func _show_house_d_tier(lv: int) -> void:
+    if not house_d_tier_on or not _tiers_ready():
+        return
+    var e := {"family": "house_d", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _house_d_path:
+        return
+    var n := _swap_house_shape("d", path)
+    if n < 0:
+        return
+    _house_d_path = path
+    house_d_swapped = n
 
 ## S191/S192: put `path` on every plain plot of `shape` (no landmark, not the inn's tavern) as a
 ## child of the house at its own origin, or restore the base mesh when path is "". Returns the

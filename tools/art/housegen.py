@@ -170,6 +170,47 @@ SHAPE  = arg("--shape", "a")
 # CANDIDATE PASS ONLY - never used for a shipped export. --t2cut renders a t2 at a
 # cut other than the shape's own SHAPES value so two candidates can be LOOKED AT
 # side by side, and --tag keeps those frames from overwriting the shipped ones.
+# CANDIDATE PASS ONLY - OFF BY DEFAULT, so this file with no flags reproduces
+# exactly what is shipped in assets/buildings. --gable-front rebuilds the t1 hut
+# with its RIDGE RUNNING INTO THE PLOT and its GABLE END to the road, instead of
+# eaves-on. It exists because of a measured fault in my own shipped work, below.
+#
+# *** FINDING D-ONE: SHAPE d's t1 AND SHAPE a's t1 ARE THE SAME HUT TO A VIEWER,
+# *** AND I SHIPPED BOTH. MEASURED, NOT EYEBALLED. ***
+# The team lead asked (plan, TAKE THIS NEXT, ART, 04:34 CT 29 Nov) whether d's
+# t1 top of 4.36 and t3 top of 11.1431 - identical to a's to four decimals - are
+# d's own plan or a's envelope inherited. tools/art/_twin_probe.py answers both
+# halves by measurement, through ONE FIXED CAMERA at the stream angle (az 22,
+# el 17) framed over BOTH shapes at once. NOT aim_camera(): that fits each
+# object to its own bounds and would have normalised away the very size
+# difference under test - an instrument that cannot see the fault it is pointed
+# at. Silhouette IoU, a vs d, renders/art/town/_twin/_twin_report.json:
+#     t1  IoU 0.9281   skyline mean deviation  2.78 px on 1024   <-- TWINS
+#     t2  IoU 0.6779   skyline mean deviation 95.89 px           <-- distinct
+#     t3  IoU 0.8632   skyline mean deviation 19.80 px           <-- near-twins
+# THE TWO CAUSES ARE DIFFERENT AND ONLY ONE OF THEM IS MINE:
+#  t3 IS THE PACK'S, NOT INHERITED CODE. mk_house_a.glb and mk_house_d.glb share
+#  NINETEEN pieces of geometry BY IDENTICAL VERTEX HASH - Roof_Front_Brick6.002,
+#  Door_2_Round.001, Corner_Exterior_Brick.004, the window and shutter set - each
+#  at the same z band in both files (ground 0..3.1227, upper 3.123..6.2457, roof
+#  6.1142..10.63). The MegaKit is MODULAR with fixed storey datums, so two of its
+#  houses necessarily top out together. That is upstream of this table and it is
+#  also true of real timber-framed streets; it is not a defect to code around.
+#  t1 IS MINE. d's row took a's W, WALL, RIDGE and OV verbatim and changed only
+#  D, 7.00 -> 8.00. The row's own comment says "WALL and RIDGE are a's, so the
+#  thatch pitch is a's" - and that sentence is WRONG as well as unwise: the ridge
+#  runs along X and the roof spans D, so the pitch is (RIDGE-WALL)/(D/2) and d's
+#  is 24.8 deg against a's 27.9. The comment claimed an inheritance it did not
+#  even have. What it DID inherit is the whole silhouette: 1 m of extra depth at
+#  az 22 buys 7.6% more pixels and 2.78 px of skyline, which is not a glance.
+# THE FIX IS FORM, NOT A NUMBER. d holds the deepest plot of the four (11.85
+# against a's 9.68) on the SAME width (8.2498 on both, also the kit's). A deep
+# plot on a fixed frontage is a burgage plot, and a burgage plot turns its GABLE
+# to the street - narrow front, long body running back. That reads as a
+# different building from the stream camera instead of as a's hut grown 7%, it
+# uses the one dimension d actually has more of, and it is what the plot shape
+# means. Nudging D or RIDGE would only move the number this probe measures.
+GABLE_FRONT = flag("--gable-front")
 T2CUT_OVERRIDE = arg("--t2cut")
 TAG = arg("--tag", "")
 
@@ -274,8 +315,25 @@ SHAPES = {
         "t2_roof_z": 0.62,
         # 6.00 + 2*0.42 = 6.84 <= 8.2498 wide; 8.00 + 2*0.42 = 8.84 <= 11.8522 deep.
         # a's hut width exactly, since d's plot is a's width; deeper because d's
-        # plot is deeper. WALL and RIDGE are a's, so the thatch pitch is a's.
-        "t1": {"W": 6.00, "D": 8.00, "WALL": 2.20, "RIDGE": 4.05, "OV": 0.42}},
+        # plot is deeper. *** THE NEXT SENTENCE IS THE ONE FINDING D-ONE STRUCK:
+        # it used to read "WALL and RIDGE are a's, so the thatch pitch is a's".
+        # The pitch is (RIDGE-WALL)/(D/2), so it is 24.8 deg here against a's
+        # 27.9 - the claim was false - and the silhouette was inherited anyway
+        # (IoU 0.9281). SHIPPED AT THESE NUMBERS; the replacement is below. ***
+        "t1": {"W": 6.00, "D": 8.00, "WALL": 2.20, "RIDGE": 4.05, "OV": 0.42},
+        # --gable-front only. W is the RIDGE LENGTH (runs into the plot) and D is
+        # the ROOF SPAN (the road frontage), because the builder runs its ridge
+        # along X and spans in Y, then this variant yaws the finished hut +90 so
+        # the gable faces the road. So the plot test swaps too:
+        #   frontage  D + 2*OV = 5.60 + 0.84 = 6.44 <= 8.2498  (x, along the road)
+        #   depth     W + 2*OV = 9.40 + 0.84 = 10.24 <= 11.8522 (y, into the plot)
+        # RIDGE 4.40 on a 2.80 half-span is a 38.2 deg thatch pitch - steeper than
+        # a's 27.9, which is what a narrow gable wants and what makes the road
+        # elevation a tall triangle instead of a broad eaves line. The TOP barely
+        # moves (4.40 against a's 4.36) and that is deliberate: every hut in a
+        # village is one storey, so the thing that must differ is FORM, not
+        # height, and the t1<t2<t3 ladder gate is untouched (4.40 < 8.07 < 11.14).
+        "t1_gable": {"W": 9.40, "D": 5.60, "WALL": 2.20, "RIDGE": 4.40, "OV": 0.42}},
 }
 if SHAPE not in SHAPES:
     raise SystemExit("no measured constants for shape %r - probe it with "
@@ -286,7 +344,7 @@ A_FOOT    = CFG["foot"]          # this shape's footprint cap, not shape a's
 A_HEIGHT  = CFG["height"]
 T2_CUT    = (float(T2CUT_OVERRIDE) if T2CUT_OVERRIDE else CFG["t2_cut"])
 T2_ROOF_Z = CFG["t2_roof_z"]
-T1        = CFG["t1"]
+T1        = CFG["t1_gable"] if (GABLE_FRONT and "t1_gable" in CFG) else CFG["t1"]
 
 REPORT = {"shape": SHAPE,
           "base": {"glb": "mk_house_%s.glb" % SHAPE, "footprint": list(A_FOOT),
@@ -720,16 +778,55 @@ def build_t1():
     # FINDING FOUR - the salvaged tile ridge. This is what the district livery
     # tint lands on at town levels 1-4; without it the colour blanks on 61 houses.
     box("Ridge_RoundTiles", (W + 0.52, 0.72, 0.24), (0.0, 0.0, RIDGE + 0.04), tiles)
-    for k, xx in enumerate((-2.0, -0.95, 0.15, 1.25, 2.25)):
+    # The five salvaged tiles were spaced for a 6 m ridge. On the gable-front
+    # variant the ridge is 9.4 m, so a fixed -2.0..2.25 would bunch them in the
+    # middle third and leave two thirds of the ridge bare. Spread them over the
+    # ridge ACTUALLY BUILT instead - same five tiles, same look, any W.
+    # *** AND THE SPREAD IS GATED TOO, BECAUSE I ALMOST SHIPPED IT UNGATED AND
+    # *** MY OWN DOC WOULD HAVE BEEN LYING. *** I wrote "OFF BY DEFAULT, so this
+    # file with no flags reproduces exactly what is shipped" and then changed
+    # this loop for every shape. On the shipped W=6.00 the spread puts the five
+    # tiles at +-2.81/+-1.405/0 where the shipped mesh has them at -2.00, -0.95,
+    # 0.15, 1.25, 2.25. That is a silent change to shapes a, b, c and d. An
+    # off-by-default flag that edits the default is not off by default.
+    if GABLE_FRONT:
+        span = (W + 0.52) * 0.5 - 0.45
+        xs = [(-span + 2.0 * span * (k / 4.0)) if span > 0 else 0.0 for k in range(5)]
+    else:
+        xs = [-2.0, -0.95, 0.15, 1.25, 2.25]
+    for k, xx in enumerate(xs):
         box("Ridge_Tile_%d" % k, (0.78, 0.80, 0.16),
             (xx, 0.02 if k % 2 else -0.03, RIDGE + 0.19 + (0.04 if k % 2 else 0.0)), tiles)
-    # a tile apron held over the door - the "patched" read, and more tint area
-    box("Apron_RoundTiles", (2.35, 0.78, 0.16), (0.0, -hd - 0.34, WALL + 0.30), tiles)
 
-    # a plank door - town.gd:2221 walks for a child named Door_* to place the doorway
-    box("Door_2_Round", (1.08, 0.14, 1.80), (0.0, -hd - 0.09, 0.90), wood)
-    # make-do: a board nailed over a hole in the daub
-    box("Patch_Board", (1.25, 0.10, 0.60), (-1.70, -hd - 0.12, 1.50), wood)
+    # WHICH FACE THE DOOR GOES IN. Eaves-on (the shipped default) puts it in the
+    # long -Y wall. Gable-front puts it in the -X GABLE wall, which after the
+    # +90 yaw below becomes the road face. Getting this wrong is FINDING
+    # FOURTEEN again - right numbers, wrong plane - so the apron, the door and
+    # the patch board all move together and all have their x/y sizes swapped.
+    if GABLE_FRONT:
+        # a tile apron held over the door - the "patched" read, and more tint area
+        box("Apron_RoundTiles", (0.78, 2.35, 0.16), (-hw - 0.34, 0.0, WALL + 0.30), tiles)
+        # town.gd:2221 walks for a child named Door_* to place the doorway
+        box("Door_2_Round", (0.14, 1.08, 1.80), (-hw - 0.09, 0.0, 0.90), wood)
+        # make-do: a board nailed over a hole in the daub
+        box("Patch_Board", (0.10, 1.25, 0.60), (-hw - 0.12, -1.70, 1.50), wood)
+    else:
+        box("Apron_RoundTiles", (2.35, 0.78, 0.16), (0.0, -hd - 0.34, WALL + 0.30), tiles)
+        box("Door_2_Round", (1.08, 0.14, 1.80), (0.0, -hd - 0.09, 0.90), wood)
+        box("Patch_Board", (1.25, 0.10, 0.60), (-1.70, -hd - 0.12, 1.50), wood)
+
+    if GABLE_FRONT:
+        # YAW THE WHOLE HUT +90 ABOUT WORLD Z so the ridge runs into the plot and
+        # the -X gable (with the door) turns to face the road at -Y.
+        # (x, y) -> (-y, x). BOTH parts are needed: rotating each object about
+        # its OWN origin spins the geometry but leaves every box sitting where it
+        # was, which would scatter the hut. The prisms carry explicit verts at
+        # location (0,0,0), so for them the location term is a no-op and only the
+        # rotation applies - which is correct, not an oversight.
+        for o in meshes():
+            x, y, z = o.location
+            o.location = (-y, x, z)
+            o.rotation_euler[2] += math.pi * 0.5
     return normalise(0.0, 0.0)
 
 # ---------------------------------------------------------------- gates

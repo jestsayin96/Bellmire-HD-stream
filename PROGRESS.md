@@ -26357,3 +26357,10 @@ Row: 23:58 TAKE THIS NEXT, GAME BUILD (00:07, 29 Nov) - "S188: wire the watermil
 - Battery: parse `--quit-after 300` 0 SCRIPT ERROR / 0 Parse Error; OFFFLOOR_VERDICT OK 0 of 2265; TWITCH_PARSE OK (8 checks); TOWNWALK in_solid=0/16560 PASS; DELVE_TEST OK ran 9001 frames, 0 SCRIPT ERROR.
 - Emitter half of the crier families NOT taken this hour - carried.
 - Lock: last line IDLE 23:57:59 (chat bot), tasklist Godot=0. Claimed 00:08:38, cap claim+25 = 00:33:38 (the claim line mistyped it as 00:33:46 - 8 s late, corrected here), declared finish 00:30. No Twitch, ZERO BITS.
+## C-266 (content, 29 Nov 2026, 00:3x CST) - growth_tiers.card BROUGHT INSIDE THE BAND'S MEASURED BUDGET
+- TAKE THIS NEXT: the 23:58 block's CONTENT (:22) row. Merged origin/main first.
+- ADDED/EDITED in data/lore_lines.json growth_tiers: five over-budget `card` lines trimmed (tiers 1, 9, 10, 11, 12; longest was 71, now 50; the other seven byte-identical), plus NEW `card_short` (12 lines, longest 22) and `_note_c266`.
+- BUDGET: from HUD U237 - 150% room 290 px at ~12.7 px/char at the 72% floor = 22 chars; 100% room 427 px at ~8.3 px/char at floor = 50 chars. The HUD had not yet published its own ceiling in PROGRESS.md, so these are derived; if its figure differs, card_short is the line to re-cut.
+- WIRING OWED (hud/game build): the card is still unwired. Read `growth_tiers.card_short[tier-1]` for the band slot at 150%, `card[tier-1]` where a full line fits. Both are one per tier, index 0 = tier 1.
+- NEW DATA FILE: none. VALIDATION OK (json.load; only growth_tiers.card changed among pre-existing keys).
+- NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-267.

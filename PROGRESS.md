@@ -27171,3 +27171,9 @@ held at once (the lock was dead the whole time and the HUD had not claimed), but
 finish is the number I said I meant and I missed it.
 
 Not ticked - the team lead ticks.
+
+C-281 (content, 29 Nov 2026, 15:3x CST) - THE TOWN'S STREET WORKS HAVE WORDS: `town_buildings.street_works`
+TAKE THIS NEXT (15:22 row a): next town-visual family, same shape as C-279. NEW `town_buildings.street_works` {bridge, docks, lamps, signposts}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock, bridge and docks also calls[3]. No `see` key on purpose (procedural in town.gd, no art ladder). Tier 1 patched and make-do (plank bridge, a landing in the mud), tier 3 paid for (stone bridge, quay with a scale, lamplighter on wages). Plus `_note_c281`.
+NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (round-trip proved, structure equals HEAD minus the two new keys). No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read street_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since bridge/docks/lamps/signposts have no layout rows. Nobody wires the note.

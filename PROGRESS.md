@@ -25695,3 +25695,12 @@ the same clutter the 05:58 row told ART to fold back. The fold happened; the sta
 removed. Deleting them is outside my four-file commit allowance, so I am naming it rather than doing it.
 
 **Not ticked - the team lead ticks.**
+
+## C-260 (content, 28 Nov 2026, 18:2x CST) - SYSTEM 41 DATA: recipes tiers 3-4
+- TAKE THIS NEXT: the 17:58 block's CONTENT row. Its test: any town tier or staged step in data/town/ still lacking words? Checked: no, town copy is whole (C-249..C-258). So I took tiers 3-4 recipes. Merged origin/main first.
+- **NO NEW DATA FILE.** Extended `data/recipes.json` (+27, now 57: every remaining forged-route piece of tier 3 very rare and tier 4 legendary), `data/materials.json` (+6: ember_coal, lamp_glass, rune_slate rare; bellsteel_bar very rare; dragon_tooth, wyrm_scale legendary) and `data/drops.json` (miniboss entries for them, appended after existing ones). Existing materials' `feeds` lists were extended with the new recipes; nothing removed or reordered.
+- CHAIN CLOSED BY SCRIPT on the real shapes (recipes is a dict keyed by output; checked non-empty, 57): every output is a forged-route key in items.json at the stated tier; every recipe material exists; 0 materials feeding no recipe; 0 materials with no source; every new miniboss key is in `miniboss_feed.by_key`; every pre-existing recipe, material and drop entry unchanged.
+- VALIDATION OK: recipes, materials, drops, items, lore_lines all json.load; items.json and lore_lines.json untouched.
+- WIRING OWED (game build / hub): nothing new beyond C-259 - same three files, same readers. smithy_level is 4 on all of them because SHOP_MAX_LEVEL is 4; gold (~200 / ~600) is an opening bid to tune. If a fifth smithy level is ever added, tier 4 should move to it.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-261.

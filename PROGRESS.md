@@ -26792,3 +26792,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - CODE WIRING: none. Zero-hit by design.
 - NO GODOT. Not ticked - the team lead ticks. Next content: C-274 (market_hall still lacks mesh_see if it has an art ladder; check renders/art/town/market_hall first).
 - 2026-11-29 08:5x CT HUB v26: Satchel Sell/actions overhang fixed (CSS container query, style.css?v=16). Measured Sell overhang 33px at 1366, 119 at 1280, 209 at 1100; after 0 at all six widths, scrollWidth==clientWidth. Ten chat-pointer commands: 10 of 10 land (5 own actions + 5 counters). gh-pages^{tree} == origin/hub:web == 72ffe0d1 at start (delta zero). Untracked files named, not deleted: _hub_msg.txt _hub_ready_shot.png _hub_scratch/ web_look3.tar web_look4.tar.
+
+## U246 - 29 Nov 2026 08:52 firing (HUD): L74 slice - Chronicle + feed flood at 150%, one frame
+- TAKE THIS NEXT (08:0x block, HUD 08:52 row): next L74 theme slice in my seven files; L31 remainder NOT mine (delve/monster/party_frames/boss_bar).
+- FINDING 1 (closed by reading): the "populate leaderboard" next-step from U245 is moot - leaderboard_panel.gd header (L58/L63) says it draws NOTHING on stream; Satchel is dormant. No leaderboard to look at; no edit.
+- Harness tools/_u246_look.gd: windowed 1920x1080 Town, UiTheme 1.5, 26 mixed lines + 1 crit + town line appended to FeedHUD.source, two samples. RESULT: `U246 a panels=4 clipped=0 overlaps=0`, `U246 b panels=4 clipped=0 overlaps=0`, U246_DONE. Frames: renders/cycles/20261129_u246/s150_a.png, s150_b.png. Log: _u246.log.
+- LOOKED AT s150_a and s150_b: tags, Now-watching chips, Chronicle (LV 2 chip, 12-seg bar, 19 to go), Day clock one register, no clip/overlap.
+- CAVEAT (honest): the flood did NOT visibly raise in either frame - the Chronicle body still shows the level-2 card text. So this harness did not exercise the feed under load; I appended to h.source exactly as U90 does but did not log feed_log/stats, so I cannot say whether the lines were swallowed by the standing card or never admitted. Feed-under-load remains covered by U90 FEED_LOAD / U244, not by this run. Next firing: log h.feed_log + h.stats and clear the card (card_showing) before the flood.
+- No edit to any of the seven files. Lock: claimed 08:53:41 (declared 08:58:41, cap 09:08:41), released IDLE 08:54:42. Godot procs 0.

@@ -356,14 +356,37 @@ class ChronicleScroll extends Control:
 		# entry after the level plate; if all of them take more than 34% of the band only the first is kept.
 		var plate_end := plate.end.x
 		var bt: Array = town.get("built_tiers", []) if HudDock.TIER_ROW_ON else []
+		var cfs := maxi(12, int(float(fs) * 0.8))
+		var txt := ""
 		if bt.size() > 0:
-			var cfs := maxi(12, int(float(fs) * 0.8))
 			var parts: Array = []
 			for e in bt:
 				parts.append("%s T%d" % [String(e.get("k", "")).to_upper(), int(e.get("t", 1))])
-			var txt := "  -  ".join(parts)
+			txt = "  -  ".join(parts)
 			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(14.0) > r.size.x * 0.34:
 				txt = String(parts[0])
+			# U252: keep only the first entry when the caption (short twin, else tier name) would elide at the
+			# 72% floor font with the bar at its floor (the room test the caption chooser below uses); and if even
+			# ONE chip still elides it, draw no chip at all - the caption outranks the chip (U251: 150%, 1920x1080).
+			var cap_chk := String(town.get("caption_short", "")).to_upper()
+			if cap_chk == "":
+				cap_chk = String(town.get("caption", "")).to_upper()
+			if cap_chk == "":
+				cap_chk = String(town.get("name", "")).to_upper()
+			var nfs_chk := maxi(13, UiTheme.px(18))
+			var note_chk := "TOWN FULL" if bool(town.get("maxed", false)) else "%d to go" % int(town.get("to_next", 0))
+			var nsz_chk := font.get_string_size(note_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs_chk)
+			var cap_w := font.get_string_size(cap_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x
+			var fits := false
+			for cand in [txt, String(parts[0])]:
+				var ce := plate_end + _p(6.0) + font.get_string_size(String(cand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(12.0)
+				if cap_w <= r.end.x - nsz_chk.x - _p(20.0) - (ce + _p(10.0)) - _p(70.0):
+					txt = String(cand)
+					fits = true
+					break
+			if not fits:
+				txt = ""
+		if bt.size() > 0 and txt != "":
 			var csz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
 			var chip := Rect2(Vector2(plate_end + _p(6.0), r.position.y + r.size.y * 0.12), Vector2(csz.x + _p(12.0), r.size.y * 0.76))
 			draw_rect(chip, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, 0.85))

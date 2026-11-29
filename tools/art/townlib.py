@@ -215,10 +215,25 @@ def border_px(p):
     return int((e > 0.03).sum())
 
 
-def aim_cam(cam, cam_d, pts, center, radius, az, el, resx, resy, pad=1.08):
+def aim_cam(cam, cam_d, pts, center, radius, az, el, resx, resy, pad=1.08,
+            clip_pts=None):
     """Frame from the MEASURED point cloud. TRAP 1: clip_start/clip_end come
     off the measured depth span, never off defaults - a default clip_end of 100
-    renders an empty transparent image AND REPORTS SUCCESS."""
+    renders an empty transparent image AND REPORTS SUCCESS.
+
+    `pts` SIZES THE FRAME; `clip_pts` (default: `pts`) SIZES THE DEPTH RANGE.
+    They are separate because a BACKDROP must be in the depth range without
+    being in the frame. 29 Nov ~14:4x CT: the wall ladder sheet failed its own
+    SHEET TOO SMALL floor (t1 0.154 against 0.16) and the cause was not the
+    meshes - it was that `pts` carried the 48 m-deep ground plane, so the frame
+    was sized to the GROUND and the wall was correctly tiny inside it. Passing
+    the subject as `pts` and the whole scene as `clip_pts` makes the picture
+    bigger WITHOUT touching a mesh and WITHOUT lowering resy (which would raise
+    h_px/resy while making the picture no easier to read - that would be
+    silencing the instrument, not fixing the frame).
+    WHAT THIS CANNOT SEE: whether the subject you passed as `pts` is the
+    subject you MEANT. Frame the ladder but forget the hero and the hero
+    quietly leaves the sheet while every number here still reads fine."""
     a, e = math.radians(az), math.radians(el)
     d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e),
                 math.sin(e))).normalized()
@@ -232,7 +247,7 @@ def aim_cam(cam, cam_d, pts, center, radius, az, el, resx, resy, pad=1.08):
     wide = max(abs((p - center).dot(right)) for p in pts) * 2.0
     tall = max(abs((p - center).dot(up)) for p in pts) * 2.0
     cam_d.ortho_scale = max(wide, tall * (resx / float(resy))) * pad
-    dep = [(p - cam.location).dot(fwd) for p in pts]
+    dep = [(p - cam.location).dot(fwd) for p in (clip_pts or pts)]
     cam_d.clip_start = max(0.01, min(dep) - radius * 0.5)
     cam_d.clip_end = max(dep) + radius * 2.0 + 5.0
 

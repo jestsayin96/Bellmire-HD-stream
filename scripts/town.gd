@@ -308,6 +308,23 @@ var mine_tier_on := MINE_TIER_MESHES
 var _mine_node: Node3D = null
 var _mine_mesh: Node3D = null
 var _mine_path := ""
+## S200: the town wall wears art's tier ladder (assets/buildings/town_wall_t1..t3.glb,
+## tools/art/wallgen.py, docs/art/TOWN_WALL_TIERS.md). Art authored each tier INSIDE _build_wall's
+## own unit box (the default BoxMesh, AABB -0.5..0.5, measured 10:40 29 Nov), so the chord transforms
+## are reused untouched: the tier Mesh replaces the BoxMesh on the block MultiMesh, the stone
+## material_override is DROPPED for it (left on, it paints all three tiers one grey), and the
+## procedural merlons hide (the tiers carry their own). OFF until art's .import siblings land and the
+## wall is rendered and looked at - with no sidecar mesh_for returns "" and the box wall stands.
+## KNOWN, NOT FIXED HERE: the block's height is hi - lo = 6.0 + |terrain delta| along the chord, so on
+## a slope the tier stretches (1 m delta = 17% taller stakes). Measure it with height_at on the real
+## ellipse when the wall goes ON.
+const WALL_TIER_MESHES := false       # S200: OFF - no .import siblings yet, never rendered
+var wall_tier_on := WALL_TIER_MESHES
+var _wall_blocks_mmi: MultiMeshInstance3D = null
+var _wall_merl_mmi: MultiMeshInstance3D = null
+var _wall_bx: Array[Transform3D] = []
+var _wall_stone: Material = null
+var _wall_path := ""
 var _mine_proc: Array = []
 var _mine_rear: Array = []                       # S199: crag + inner rear shoulders that bury the t2/t3 works
 var _mine_glow: Node3D = null
@@ -1259,6 +1276,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_sawmill_tier(lv)            # S194: and for the sawmill (the yard is untouched)
     _show_workshop_tier(lv)           # S196: and for the workshop (the yard is untouched)
     _show_mine_tier(lv)               # S197: and for the mine (rocks, rails and wagon are untouched)
+    _show_wall_tier(lv)               # S200: and for the town wall (OFF until rendered)
     _show_house_a_tier(lv)            # S191: and for every ordinary shape-a house
     _show_house_b_tier(lv)            # S192: and for every ordinary shape-b house
     _show_house_c_tier(lv)            # S193: and shape c
@@ -1567,6 +1585,50 @@ func _show_workshop_tier(lv: int) -> void:
     var ks: Vector3 = _workshop_node.scale
     _workshop_mesh.scale = Vector3(1.0 / ks.x, 1.0 / ks.y, 1.0 / ks.z)
     _workshop_node.add_child(_workshop_mesh)
+
+## S200: swap the town wall's blocks to the tier mesh for this level (see WALL_TIER_MESHES).
+## The tier .glb is a scene: its first MeshInstance3D's mesh goes on the MultiMesh, with that node's
+## own transform (art's inverse scale about the box centre) baked into every chord transform.
+func _show_wall_tier(lv: int) -> void:
+    if not wall_tier_on or not is_instance_valid(_wall_blocks_mmi) or not _tiers_ready():
+        return
+    var e := {"family": "wall", "level": 1}
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _wall_path:
+        return
+    var mesh: Mesh = BoxMesh.new()
+    var local := Transform3D.IDENTITY
+    if path != "":
+        var ps = load(path)
+        if not (ps is PackedScene):
+            return
+        var root: Node = (ps as PackedScene).instantiate()
+        var found: MeshInstance3D = null
+        var stack: Array = [root]
+        while not stack.is_empty() and found == null:
+            var nd: Node = stack.pop_front()
+            if nd is MeshInstance3D and (nd as MeshInstance3D).mesh != null:
+                found = nd
+            else:
+                stack.append_array(nd.get_children())
+        if found == null:
+            root.free()
+            return
+        mesh = found.mesh
+        var n: Node = found
+        while n != null and n != root:      # the node's transform in the scene root's space
+            if n is Node3D:
+                local = (n as Node3D).transform * local
+            n = n.get_parent()
+        root.free()
+    _wall_path = path
+    var mm := _wall_blocks_mmi.multimesh
+    mm.mesh = mesh
+    for i in range(mini(_wall_bx.size(), mm.instance_count)):
+        mm.set_instance_transform(i, _wall_bx[i] * local)
+    _wall_blocks_mmi.material_override = _wall_stone if path == "" else null
+    if is_instance_valid(_wall_merl_mmi):
+        _wall_merl_mmi.visible = path == ""
 
 ## S197: swap the mine mouth to its tier mesh for this level (see MINE_TIER_MESHES).
 func _show_mine_tier(lv: int) -> void:
@@ -2412,6 +2474,12 @@ func _build_wall() -> void:
         mmi.material_override = stone
         add_child(mmi)
         wall_parts.append(mmi)
+        if mm == blocks:
+            _wall_blocks_mmi = mmi        # S200: kept for the tier swap
+        else:
+            _wall_merl_mmi = mmi
+    _wall_bx = bx
+    _wall_stone = stone
     # towers: at both ends of every gap, plus every ~45 m along the wall
     var gates: Array = []
     var since := 0

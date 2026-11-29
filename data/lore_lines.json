@@ -16935,7 +16935,14 @@
             "plaque": "Honest weights. Honest coin.",
             "see": "A long timber-and-stone market hall, lamps along the beams, shops at both ends."
           }
-        ]
+        ],
+        "mesh_see": [
+          "Two barked poles and a lashed rope, three trestles of plank on crossed sticks, a few sacks and a crate slumped beside them.",
+          "A boarded counter under a lean-to of faded red and ochre cloth, eight stalls in a row, a price board and a scale on a post.",
+          "Cobbles laid, lanes cut between the rows, sixteen stalls with squared, braced frames and ridged roofs, a stone kerb under each counter.",
+          "Shopfronts with doors and shutters, a covered hall, twenty-eight stalls in rows, painted trim, a caravan yard with a cart and stacked crates."
+        ],
+        "_note_c274": "C-274: four mesh_see lines for market_hall, one per town_market_t1..t4 mesh. NOTE market_hall.tiers has THREE entries but the market mesh ladder has FOUR stages (levels 1/4/8/12, matching town_buildings.market_growth.stages), so index 0 = market_growth stage 1 and index 3 = stage 4, NOT tier index. Read from tools/art/marketbuild.py and docs/art/TOWN_MARKET_STAGES.md. Left out: the crier's step on stage 3 (art's own sheet says it cannot be picked out in any view). Zero-hit by design, like the other mesh_see arms."
       },
       "inn": {
         "district": "homes_s",

@@ -16851,6 +16851,11 @@
             "plaque": "The wall is walked. The gate is kept.",
             "see": "A stone barracks and a gravelled yard, archers on the roof, E3PO's post on the wall."
           }
+        ],
+        "mesh_see": [
+          "A low plaster hut under sagging thatch. A rack of three spears, one out of its slot and leaning. A brazier by the door.",
+          "A two-storey plaster barracks under tile, shutters on both floors, a fenced dirt yard, two straw dummies, a flag. Six spears, all in their slots.",
+          "Brick through both storeys, tiled. A gravelled yard, three dummies, two flags, a railed roof walk, a sentry post on the wall, a wagon. Eight spears and a bill."
         ]
       },
       "windmill": {
@@ -16953,6 +16958,11 @@
             "plaque": "Sit. Eat. Sleep.",
             "see": "A large inn of stone and beam, a wide hearth in view, a stable, lamps either side of the door."
           }
+        ],
+        "mesh_see": [
+          "A low plaster house under sagging thatch, a painted board, a bench and a barrel by the door.",
+          "Two storeys of plaster under tile, shuttered windows, an open stable and a trough in the yard, a lantern on a hook.",
+          "Brick below, plaster above, tiled. A bell over the door, a lamp either side, two chimneys, a stable, a paved cart-yard."
         ]
       },
       "granary": {
@@ -16976,6 +16986,11 @@
             "plaque": "Full against the lean year.",
             "see": "A tall brick and stone store, a tiled roof, iron-bound doors, carts at the loading door."
           }
+        ],
+        "mesh_see": [
+          "A plaster barn on bare dirt under sagging thatch. A timber hoist over the door, a ladder leaning, sacks at its foot. A plain door, no lock.",
+          "A brick store raised on staddle stones, open air beneath. Tile roof, the door barred with iron, wide windows open, thin vents shut.",
+          "Two storeys of brick on a cut-stone plinth, tiled. Twin iron-bound doors, a row of thin vents above. No lamp on any tier. The carts are the yard's."
         ]
       },
       "watermill": {
@@ -18030,7 +18045,8 @@
     "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note.",
     "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note.",
     "_note_c271": "C-271. landmarks.sawmill.mesh_see and landmarks.watermill.mesh_see: what town_sawmill_t1..t3 and town_watermill_t1..t3 actually show, index 0 = tier 1, read from the headers of tools/art/sawmillgen.py and docs/art/TOWN_WATERMILL_LADDER.md. Existing `see` lines and sites.sawmill untouched. Left out because the engine or terrain supplies them: the planks and log piles, the stream and log pond (sawmill); the wheel itself, the bridge, the carts and the mill pond (watermill). House shape d's t1 now shows its gable to the street; house_shapes.mesh_see.d[0] already says the door is at the gable, so it is left as written. Zero-hit by design; wire nothing from this note.",
-    "_note_c272": "C-272. sites.mine.mesh_see: what town_mine_t1..t3 actually show, index 0 = tier 1, read from the header of tools/art/minegen.py and renders/art/town/mine/_report.json. The row named landmarks.mine; the mine's tiers live under sites.mine (landmarks has no mine), so the lines sit beside them. Left out because the engine lays them at runtime: the rock shoulders and crag, rails, sleepers, wagon, pebbles, dirt track, and the miner. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
+    "_note_c272": "C-272. sites.mine.mesh_see: what town_mine_t1..t3 actually show, index 0 = tier 1, read from the header of tools/art/minegen.py and renders/art/town/mine/_report.json. The row named landmarks.mine; the mine's tiers live under sites.mine (landmarks has no mine), so the lines sit beside them. Left out because the engine lays them at runtime: the rock shoulders and crag, rails, sleepers, wagon, pebbles, dirt track, and the miner. Existing see lines untouched. Zero-hit by design; wire nothing from this note.",
+    "_note_c273": "C-273. landmarks.barracks/granary/inn.mesh_see: what town_<family>_t1..t3 show, index 0 = tier 1, read from the headers of tools/art/barracksgen.py, granarygen.py, inngen.py and each renders/art/town/<family>/_report.json. The row named these under landmarks and they are there. Left out because the engine or runtime lays them: archers and E3PO (NPCs, not mesh), the granary's carts and yard sacks (town.gd runtime yard), interiors. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

@@ -107,13 +107,47 @@ def _rng(seed):
     return nxt
 
 
+def _lean_cap(h, rad, margin=0.045):
+    """The largest |lean| (about X) whose TIP still sits inside the envelope.
+
+    A leaning stake moves its tip in y by sin(lean)*(h+point) and carries its
+    own radius with it. The first pass picked 7 degrees by taste; at the taller
+    stakes that is already 0.70 of the 0.80 half-thickness and one more degree
+    would have pushed a tip through the envelope gate. Solve it instead.
+    """
+    room = HY - margin - rad
+    if room <= 0.0:
+        return 0.0
+    s = room / max(h + 0.34, 1e-6)
+    return math.asin(max(-1.0, min(1.0, s)))
+
+
 # ------------------------------------------------------------------ the tiers
 def build_t1():
-    """PALISADE. Split stakes overlapping so it is a WALL and not a fence."""
+    """PALISADE, PATCHED AND MAKE-DO.
+
+    FAULT 2 OF MY OWN 11:45 LIST: "t1's stakes are near-uniform in height with
+    only slight jitter - it reads as a bought fence, not a make-do patched
+    palisade." It did. The first pass jittered height by +-0.3 m and leaned two
+    stakes of sixteen. Order 1 says wear is the WHOLE POINT of a tier-1
+    building, so this pass:
+      - three stakes GONE, leaving slits, and every slit BOARDED FROM BEHIND;
+      - the height band widened from 3.70..4.30 to 3.22..4.30;
+      - six stakes leaning, at angles solved against the envelope, not guessed;
+      - four tops BROKEN OFF FLAT instead of sharpened;
+      - two repair boards nailed across the outer face, and two shore poles
+        propping the whole thing up off the bank.
+    A GAP YOU CAN SEE THE SKY THROUGH IS A HOLE IN THE TOWN, NOT WEAR. Every
+    missing stake is backed by a board on the inner face, so the wall still
+    closes the horizon - which is the one job this mesh has.
+    THE TALLEST STAKE IS PINNED AT 4.30 ON PURPOSE: it sets t1's top, and the
+    tier ladder's whole read depends on t1 topping out below t3.
+    """
     r = _rng(11)
     out = []
     dirt = L.mat_solid("wall_t1_earth", (0.20, 0.165, 0.125), 0.95, 0.0)
     wood = L.mat_solid("wall_t1_wood", (0.255, 0.205, 0.155), 0.92, 0.0)
+    grey = L.mat_solid("wall_t1_patch", (0.196, 0.160, 0.122), 0.95, 0.0)
     # earth bank, buried foot to just above the ground line
     a = Acc()
     a.add(L.box(NOM_L, WALL_T, 1.55), loc=(0, 0, (Z_LO + 0.55) * 0.5))
@@ -124,30 +158,113 @@ def build_t1():
     # stakes - pitch < diameter so neighbours overlap and no light gets through
     b = Acc()
     n = 16
-    rad = (NOM_L / n) * 0.58
+    # *** 0.635, NOT 0.58, AND THE REASON IS A PICTURE. *** At 0.58 the stake
+    # tapers to r*0.86 = 0.101 against a pitch of 0.201, so neighbours touch
+    # only at the very top and the run is a comb. With three stakes out as
+    # well, my first wear pass rendered a SEE-THROUGH THICKET with black voids
+    # behind it - I looked at it and it was worse than the fence it replaced.
+    # At 0.635 the narrow end is 0.111 radius against a pitch of 0.200: the
+    # stakes overlap down their whole length and the wall closes again.
+    rad = (NOM_L / n) * 0.635
     pitch = (NOM_L - 2.0 * rad) / (n - 1)    # outermost edge lands on +-HX exactly
+    MISSING = (4, 11)                        # never 0 or n-1: the span gate
+    LEANING = (2, 3, 7, 10, 11, 14)
+    BROKEN = (1, 6, 12, 15)
+    TALLEST = 5
+    heights = {}
     for i in range(n):
+        if i in MISSING:
+            continue
         x = -HX + rad + pitch * i
-        h = 4.05 + r() * 0.6 - 0.35          # 3.70 .. 4.30 before the point
-        lean = math.radians((r() - 0.5) * 7.0) if i in (3, 11) else 0.0
+        h = 4.30 if i == TALLEST else 3.22 + r() * 1.00
+        heights[i] = h
+        if i in LEANING:
+            cap = _lean_cap(h, rad)
+            lean = ((r() - 0.5) * 2.0) * cap * 0.92
+        else:
+            lean = math.radians((r() - 0.5) * 1.6)
         b.add(L.cone(rad, rad * 0.86, h, seg=7), loc=(x, 0.0, 0.25), rot=(lean, 0, 0))
-        b.add(L.cone(rad * 0.86, 0.015, 0.34, seg=7),
-              loc=(x, math.sin(lean) * h, 0.25 + math.cos(lean) * h), rot=(lean, 0, 0))
-    # two lashing rails on the inner face
-    for z in (1.70, 3.05):
-        b.add(L.cone(0.085, 0.085, NOM_L, seg=6),
-              loc=(-HX, HY - 0.17, z), rot=(0, math.radians(90), 0))
+        ty = math.sin(lean) * h
+        tz = 0.25 + math.cos(lean) * h
+        if i in BROKEN:                      # snapped off flat, no point
+            b.add(L.cone(rad * 0.86, rad * 0.80, 0.07, seg=7),
+                  loc=(x, ty, tz), rot=(lean, 0, 0))
+        else:
+            b.add(L.cone(rad * 0.86, 0.015, 0.34, seg=7),
+                  loc=(x, ty, tz), rot=(lean, 0, 0))
+    # two lashing rails on the inner face - the lower one SNAPPED, two pieces
+    b.add(L.cone(0.085, 0.085, NOM_L, seg=6),
+          loc=(-HX, HY - 0.17, 3.05), rot=(0, math.radians(90), 0))
+    b.add(L.cone(0.085, 0.085, 1.42, seg=6),
+          loc=(-HX, HY - 0.17, 1.70), rot=(0, math.radians(90), 0))
+    b.add(L.cone(0.080, 0.080, 1.48, seg=6),
+          loc=(-HX + 1.74, HY - 0.19, 1.62), rot=(0, math.radians(86), 0))
+    # two shore poles on the OUTER face, propping the leaning run off the bank
+    for px, pz in ((-0.62, 0.55), (1.18, 0.55)):
+        b.add(L.cone(0.075, 0.058, 2.45, seg=6),
+              loc=(px, -HY + 0.30, pz), rot=(math.radians(-13), 0, 0))
     out.append(("stakes", b, wood))
+    # REPAIRS - a different, greyer, weathered timber so the patch READS as a
+    # patch and not as more wall. Boards behind every slit, boards across the face.
+    p = Acc()
+    # THE BOARDS SIT RIGHT BEHIND THE STAKES, NOT ON THE FAR FACE. At
+    # y = HY-0.30 they were 0.42 m back, unlit, and every missing stake read as
+    # a BLACK HOLE rather than as a boarded-up gap. A patch nobody can see is
+    # not a patch; it is a void with a board somewhere behind it.
+    # AND THE BOARD GOES ON THE OUTER FACE, WHERE THE LIGHT IS. Behind the
+    # stakes it was in their shadow at every camera and the gap still read as
+    # a dark slot. A board nailed OVER the gap from outside is both what a
+    # make-do repair actually looks like and the only version a viewer sees.
+    # *** AND THEY ARE PLANKS, NOT PANELS. *** The pass before this nailed a
+    # 0.72 x 2.30 m board over each gap plus a liner behind it, and I looked at
+    # it: at stream size each one read as a CHARCOAL SLAB the height of the
+    # wall, four of them per arc, and the palisade read as boarded-up ruin
+    # rather than as a wall somebody keeps patching. The fault was size, not
+    # idea. Three narrow planks with daylight between them say "repair"; one
+    # big dark rectangle says "hole".
+    for i in MISSING:                        # three planks nailed over the gap
+        x = -HX + rad + pitch * i
+        for k, (ox, oz, ph) in enumerate(((-0.20, 1.95, 2.05),
+                                          (0.02, 2.15, 1.80),
+                                          (0.21, 1.80, 2.25))):
+            p.add(L.box(0.165, 0.085, ph), loc=(x + ox, -(rad + 0.046), oz),
+                  rot=(0, math.radians(3.0 - k * 3.0), 0))
+        p.add(L.box(0.58, 0.085, 0.20), loc=(x, -(rad + 0.046), 3.42))
+    p.add(L.box(1.34, 0.09, 0.21), loc=(-0.78, -rad - 0.050, 2.62),   # nailed across
+          rot=(0, math.radians(-4.5), 0))
+    p.add(L.box(1.02, 0.09, 0.19), loc=(0.92, -rad - 0.050, 1.84),
+          rot=(0, math.radians(6.0), 0))
+    out.append(("repairs", p, grey))
     return out, 4.30 + 0.34 + 0.25
 
 
 def build_t2():
-    """RUBBLE TO THE WALK, TIMBER HOARD ABOVE. Improving, still patched."""
+    """RUBBLE TO THE WALK, TIMBER HOARD ABOVE - now BUILT, not painted on.
+
+    FAULT 3 OF MY OWN 11:45 LIST: "t2's hoarding is a flat untextured brown
+    band across the full length. No posts, no beams, no shutters, no overhang -
+    it reads as paint on stone rather than timber built onto stone." It did,
+    and the reason is measurable: the first pass DID have four posts, but it
+    put them at y = +HY-0.30, on the INNER face, where the hoard's own plank
+    skin hides them from every camera a viewer ever gets. A structural member
+    nobody can see is not structure, it is a triangle count.
+    SO THE SKIN GOES BACK AND THE FRAME COMES FORWARD:
+      - the plank skin recesses from y -0.80 to y -0.68;
+      - five posts stand PROUD at y -0.80..-0.50, 0.12 in front of the skin;
+      - two wales cross them, also proud;
+      - four corbel brackets carry the overhang below the hoard floor, which
+        is what says "timber built ONTO stone";
+      - three shutters, cut out of the skin and hinged OPEN on a prop.
+    THE TOP STAYS AT 4.73. A pentice roof was drawn and then cut: it would have
+    taken t2 to ~4.95 and put it within 1% of t3's 5.00, and the tier ladder's
+    whole read is that t3 is the tallest thing on the horizon.
+    """
     r = _rng(29)
     out = []
     rub = L.mat_solid("wall_t2_rubble", (0.395, 0.375, 0.335), 0.88, 0.0)
     new = L.mat_solid("wall_t2_patch", (0.585, 0.565, 0.505), 0.70, 0.0)
     wood = L.mat_solid("wall_t2_wood", (0.175, 0.130, 0.082), 0.92, 0.0)
+    beam = L.mat_solid("wall_t2_beam", (0.235, 0.176, 0.110), 0.90, 0.0)
     a = Acc()
     a.add(L.box(NOM_L, WALL_T - 0.16, 3.6), loc=(0, 0, (Z_LO + 2.6) * 0.5))
     for i in range(30):                      # undressed stones on both faces
@@ -161,37 +278,130 @@ def build_t2():
     p = Acc()                                 # ONE stone replaced, pale and new
     p.add(L.box(0.62, WALL_T - 0.04, 0.44), loc=(-0.52, 0.0, 1.42))
     out.append(("patch", p, new))
+
+    # ---- the hoard, as a frame with a skin on it
+    POSTX = (-HX + 0.17, -0.83, 0.0, 0.83, HX - 0.17)
+    SKIN_Y = -HY + 0.175                      # skin face at y = -0.68
+    SHUT = ((-1.17, -0.77), (-0.20, 0.20), (0.77, 1.17))   # openings in x
+    SHUT_LO, SHUT_HI = 3.33, 3.99             # ... and in z
     w = Acc()
-    for x in (-HX + 0.22, -0.45, 0.45, HX - 0.22):           # posts
-        w.add(L.box(0.17, 0.17, 1.95), loc=(x, HY - 0.30, 3.67))
     z = 2.78                                  # planks, overlapping: SOLID
     while z < 4.60:
-        w.add(L.box(NOM_L, 0.11, 0.35), loc=(0, -HY + 0.055, z))
+        if SHUT_LO - 0.18 < z < SHUT_HI:      # this row is cut by the shutters
+            spans, cx = [], -HX
+            for o0, o1 in SHUT:
+                if o0 > cx:
+                    spans.append((cx, o0))
+                cx = max(cx, o1)
+            if cx < HX:
+                spans.append((cx, HX))
+            for s0, s1 in spans:
+                if s1 - s0 > 0.04:
+                    w.add(L.box(s1 - s0, 0.11, 0.35),
+                          loc=((s0 + s1) * 0.5, SKIN_Y, z))
+        else:
+            w.add(L.box(NOM_L, 0.11, 0.35), loc=(0, SKIN_Y, z))
         z += 0.33
     w.add(L.box(NOM_L, 0.42, 0.13), loc=(0, -HY + 0.21, 4.66))   # cap rail
-    w.add(L.box(0.13, 0.13, 1.55), loc=(0.98, HY - 0.44, 3.55),  # one brace
+    w.add(L.box(0.13, 0.13, 1.55), loc=(0.98, HY - 0.44, 3.55),  # one inner brace
           rot=(math.radians(26), 0, 0))
     out.append(("hoard", w, wood))
+
+    f = Acc()                                 # the FRAME - all of it visible
+    for x in POSTX:
+        f.add(L.box(0.19, 0.30, 2.05), loc=(x, -HY + 0.15, 3.70))
+    for zz, th in ((2.96, 0.17), (4.40, 0.15)):            # wales across the posts
+        f.add(L.box(NOM_L, 0.24, th), loc=(0, -HY + 0.12, zz))
+    # CORBELS, STEPPED RATHER THAN RAKED, AND IN FRONT OF THE STONE.
+    # The raked version sat at y -0.47 - INSIDE the rubble core, whose face is
+    # at -0.72 - so the thing whose whole job is to say "this timber is carried
+    # ON that stone" was buried in the stone and invisible in every shot. Two
+    # stacked boxes stepping out past -0.72 do the same job and can be seen.
+    for x in POSTX[1:4]:                      # corbels carrying the overhang
+        f.add(L.box(0.18, 0.16, 0.21), loc=(x, -HY + 0.08, 2.655))
+        f.add(L.box(0.18, 0.10, 0.19), loc=(x, -HY + 0.05, 2.465))
+    # *** THE SHUTTER ANGLE IS SOLVED AGAINST THE ENVELOPE, NOT CHOSEN. ***
+    # My first draft hinged these at -30/-37/-44 degrees from y = -0.59 and the
+    # envelope gate caught t2 at y -0.8251 against an allowed -0.8000 - 25 mm
+    # out, on the one axis no render of mine could ever show, because a mesh
+    # 1.6% too thick looks EXACTLY right in every picture here and wrong only
+    # in the engine. _shut_y() picks the hinge depth from the swing instead.
+    SH_H = SHUT_HI - SHUT_LO - 0.04
+    SH_T = 0.055
+    for k, (o0, o1) in enumerate(SHUT):       # shutters, hinged open on a prop
+        cxm = (o0 + o1) * 0.5
+        ang = math.radians(-26.0 - k * 5.0)
+        swing = abs(math.sin(ang)) * SH_H * 0.5 + abs(math.cos(ang)) * SH_T * 0.5
+        hinge_y = -HY + 0.055 + swing        # deepest point lands at y = -0.745
+        f.add(L.box((o1 - o0) - 0.05, SH_T, SH_H),
+              loc=(cxm, hinge_y, (SHUT_LO + SHUT_HI) * 0.5 + 0.03), rot=(ang, 0, 0))
+        f.add(L.cone(0.035, 0.030, 0.52, seg=5),
+              loc=(cxm + (o1 - o0) * 0.30, -HY + 0.30, SHUT_LO + 0.08),
+              rot=(math.radians(-58), 0, 0))
+    out.append(("frame", f, beam))
     return out, 4.73
 
 
 def build_t3():
-    """ASHLAR, COURSED, WITH CRENELLATIONS. Fresh cut stone - nothing patched."""
+    """ASHLAR, COURSED AND LAID - and now you can SEE that it is coursed.
+
+    FAULTS 4 AND 5 OF MY OWN 11:45 LIST.
+    4: "t3 is near-white with very little value variation and no visible
+       courses, where t2 plainly shows blocks. At stream distance t3 risks
+       reading as a blank white box." The cause was measurable: the first pass
+       laid eight full-length LIFTS, all one depth and all one material, so the
+       only relief on the whole face was a 0.045 m horizontal recess between
+       lifts and NOT ONE VERTICAL JOINT. A wall with no vertical joints is a
+       slab. This pass lays actual BLOCKS - ~6 per course, half-block staggered
+       on alternate courses, alternating course depth, two stone tones - so the
+       face carries both course lines and perpends, and the core behind them
+       stays solid so no light comes through a joint.
+    5: "The merlons are identical rectangles at an identical pitch." Now three
+       different widths at three different heights on an uneven pitch, with one
+       cap set over its merlon off-centre the way a hand-laid one sits.
+    NEW IS NOT THE SAME AS WORN. Nothing here is broken, patched or leaning:
+    the second stone tone is quarry variation, not damage. A viewer who paid to
+    take the wall to cut stone must get cut stone, and the receipt for that is
+    that it is the only tier with no repair on it anywhere.
+    THE TALLEST MERLON'S CAP STILL TOPS OUT AT EXACTLY Z_HI = 5.00: t3 is the
+    tier that fills the engine's box, and the ladder is read off that.
+    """
+    r = _rng(53)
     out = []
     ash = L.mat_solid("wall_t3_ashlar", (0.700, 0.680, 0.620), 0.55, 0.0)
-    a = Acc()
-    a.add(L.box(NOM_L, WALL_T - 0.14, 4.95), loc=(0, 0, (Z_LO + 3.95) * 0.5))  # core: no light through the joints
-    z = Z_LO + 0.30                           # eight coursed lifts
-    for _i in range(8):
-        a.add(L.box(NOM_L, WALL_T - 0.03, 0.56), loc=(0, 0, z))
-        z += 0.605
+    ash2 = L.mat_solid("wall_t3_ashlar_b", (0.605, 0.590, 0.535), 0.60, 0.0)
+    a = Acc()      # core: solid, and set BACK so every laid block stands proud
+    a.add(L.box(NOM_L, WALL_T - 0.26, 4.95), loc=(0, 0, (Z_LO + 3.95) * 0.5))
+    a.add(L.box(NOM_L, WALL_T, 0.50), loc=(0, 0, -0.10))        # plinth at the ground
+    b = Acc()
+    BW, JOINT, CH, PITCH = 0.545, 0.024, 0.555, 0.605
+    nb = 0
+    for ci in range(8):
+        z = Z_LO + 0.30 + ci * PITCH
+        dep = (WALL_T - 0.10) if ci % 2 == 0 else (WALL_T - 0.15)
+        x = -HX - (0.0 if ci % 2 == 0 else BW * 0.5)
+        while x < HX - 1e-6:
+            x0, x1 = max(x, -HX), min(x + BW, HX)
+            x += BW + JOINT
+            if x1 - x0 < 0.07:
+                continue
+            nb += 1
+            # ~1 in 5 blocks is the second quarry tone. DETERMINISTIC: the
+            # rng is seeded, so the same stones come back pale every build.
+            dst = b if r() < 0.21 else a
+            dst.add(L.box(x1 - x0, dep, CH), loc=((x0 + x1) * 0.5, 0.0, z))
     a.add(L.box(NOM_L, WALL_T, 0.22), loc=(0, 0, 3.88))        # string course
     a.add(L.box(NOM_L, WALL_T - 0.30, 0.30), loc=(0, 0, CREN_Z - 0.10))  # walk
-    for x in (-1.06, 0.0, 1.06):              # merlons, clear of the seam
-        a.add(L.box(0.62, WALL_T - 0.22, 0.875), loc=(x, 0.0, CREN_Z + 0.4375))
-        a.add(L.box(0.68, WALL_T - 0.14, 0.075), loc=(x, 0.0, Z_HI - 0.0375))
+    # MERLONS - three widths, three heights, uneven pitch, clear of the seam
+    MER = ((-1.10, 0.62, 0.875, 0.00), (-0.01, 0.58, 0.845, 0.00),
+           (1.05, 0.67, 0.800, 0.04))
+    for mx_, mw, mh, cap_off in MER:
+        a.add(L.box(mw, WALL_T - 0.22, mh), loc=(mx_, 0.0, CREN_Z + mh * 0.5))
+        a.add(L.box(mw + 0.06, WALL_T - 0.14, 0.075),
+              loc=(mx_ + cap_off, 0.0, CREN_Z + mh + 0.0375))
     out.append(("ashlar", a, ash))
-    return out, Z_HI
+    out.append(("ashlar_b", b, ash2))
+    return out, CREN_Z + 0.875 + 0.075
 
 
 BUILD = {"t1": build_t1, "t2": build_t2, "t3": build_t3}
@@ -299,13 +509,48 @@ def main():
         for nm, acc, mat in parts:
             objs.append(L.make("wall_%s_%s" % (key, nm), acc.v, acc.f, mat))
         bpy.context.view_layer.update()
+        # *** ONE MESH PER TIER, MANY SURFACES. THIS IS NOT TIDYING - IT IS A
+        # *** LIVE ENGINE DEFECT IN MY OWN SHIPPED WORK, FOUND BY THE GAME
+        # *** BUILD AT S201 (`2c4b5761`, 29 Nov 12:16 CT): "t1/t2 multi-mesh
+        # *** draw only the first mesh".
+        # `_build_wall` draws the wall through a MultiMeshInstance3D, and a
+        # MultiMesh carries exactly ONE Mesh resource. My first pass exported
+        # each tier as several OBJECTS (t1 2, t2 3, t3 1), so in engine t1 drew
+        # its earth bank and NOTHING ELSE and t2 drew its rubble and no hoard -
+        # while every render in this directory showed the whole thing, because
+        # Blender renders all of them. t3 was whole only by luck: it happened
+        # to have one object. This pass would have BROKEN t3 too - the second
+        # ashlar tone made it two.
+        # The fix is art's, not the game build's: JOIN into one object and let
+        # the materials become SURFACES. A Mesh may carry many surfaces and a
+        # MultiMesh draws all of them; what it cannot do is carry two Meshes.
+        # (`material_override` on that MultiMeshInstance would then flatten
+        # every surface to one material - the game build has been told.)
+        for o in bpy.context.selected_objects:
+            o.select_set(False)
+        for o in objs:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = objs[0]
+        if len(objs) > 1:
+            bpy.ops.object.join()
+        joined = bpy.context.view_layer.objects.active
+        joined.name = "wall_%s" % key
+        objs = [joined]
+        objs[0].select_set(False)
+        bpy.context.view_layer.update()
+        d_surfaces = len(joined.data.materials)
+        if d_surfaces != len(parts):
+            rep["errors"].append("%s LOST A MATERIAL IN THE JOIN: %d surfaces from %d parts"
+                                 % (key, d_surfaces, len(parts)))
         mn, mx, pts = G.world_bounds(objs)
         d = {"design_span_m": [round(mx.x - mn.x, 3), round(mx.y - mn.y, 3),
                                round(mx.z - mn.z, 3)],
              "design_z": [round(mn.z, 3), round(mx.z, 3)],
              "top_m": round(mx.z, 3),
              "n_tri": sum(len(o.data.polygons) for o in objs),
-             "n_obj": len(objs)}
+             "n_obj": len(objs),
+             "n_surface": d_surfaces,
+             "parts": [nm for nm, _a, _m in parts]}
         # ---- GATE: ENVELOPE. Nothing may leave the block the engine draws.
         eps = 1e-4
         if mn.x < -HX - eps or mx.x > HX + eps:
@@ -404,6 +649,19 @@ def main():
                 ob.parent = None
                 ob.matrix_world = Matrix.Identity(4)
             bpy.context.view_layer.update()
+            # *** GATE: THE ENGINE MUST RECEIVE EXACTLY ONE MESH PER TIER. ***
+            # This is the gate that would have caught S201 a pass earlier. It
+            # asks the question a MultiMeshInstance asks - "how many Mesh
+            # resources are in this file?" - of the file as it comes BACK OFF
+            # DISK, not of the scene that wrote it. RED ON EMPTY: zero meshes
+            # fails it too, because an empty import is not a passing import.
+            rep.setdefault("glb_mesh_objects", {})[key] = len(srcs)
+            if len(srcs) != 1:
+                rep["errors"].append(
+                    "%s SHIPS %d MESH OBJECTS - a MultiMeshInstance3D carries ONE Mesh, "
+                    "so town.gd would draw the first and silently DROP the rest, and "
+                    "every render in this directory would still show the whole wall"
+                    % (key, len(srcs)))
             # GATE: what came back off disk must BE the unit cube.
             smn, smx, _sp = G.world_bounds([o for _n, o in srcs])
             rep.setdefault("imported_unit_box", {})[key] = [

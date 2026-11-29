@@ -1796,3 +1796,18 @@ transform (`aniso 1.000`), not assumed to have survived it.
 
 Fit proof, the honest fault list and what the gate cannot see:
 `docs/art/THE_TIER5_STAFF_READ.md` and `renders/art/staff/`.
+
+## `assets/buildings/town_wall_t1.glb` / `_t2.glb` / `_t3.glb` - 100% ORIGINAL, NO PACK USED
+**MINE, ALL OF IT.** The town wall tier ladder is generated procedurally by
+`tools/art/wallgen.py` on top of `lordlib`'s own box / cone / sphere primitives.
+**No pack mesh, no pack texture and no pack material is involved**, so there is no
+licence to inherit and nothing to attribute. Recorded here anyway, because "no
+source" is a claim like any other and a reader should not have to infer it from
+the absence of an entry.
+REPRODUCIBLE END TO END from that one file: every stake radius, course pitch,
+merlon width and material value is a named constant or a seeded `_rng` draw in
+`wallgen.py`, and the whole ladder re-exports with
+`blender -b -noaudio -P tools/art/wallgen.py -- --tag stretched --i0 50`.
+Materials are flat solid colours (`L.mat_solid`), authored to a VALUE ladder -
+t1 0.36, t2 0.43, t3 0.59 measured off the render - because at stream distance
+hue and detail are gone and only value is left.

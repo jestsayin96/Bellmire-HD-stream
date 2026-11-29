@@ -5344,3 +5344,32 @@ Row (TAKE THIS NEXT, 07:58 block, GAME BUILD 09:07 row (b)): `MINE_TIER_MESHES`,
 - With this, all 16 families with `town_*_t1..t3` declare a `*_TIER_MESHES` flag. Not done this run
   (carried, from the same row): (c) spear_golden/sceptre_golden dead gear files, (d) bow floor
   offenders, (e) party_frames MAX_ROWS.
+
+## D-cycle - S198 THE TWO DEAD _GOLDEN GEAR FILES ARE WORN AT TIER 5, AND A THIRD ONE THE ROW MISSED, 2026-11-29 09:08-09:2x CST (game build)
+Row (TAKE THIS NEXT, 08:58 block, GAME BUILD 09:07 row). (b) `MINE_TIER_MESHES` was ALREADY DONE by S197
+(bfd9efb7, 08:09) - the row was written before that merged. (e) `party_frames.gd:14 MAX_ROWS` ALREADY
+reads `Roster.PARTY_CAP` (S168), and `chat.solo_ask = _on_solo` is ALREADY at town.gd:6171 (S168) -
+both carried items are closed; please strike them. Took (c).
+- gear.gd KINDS: `spear` kit[4] halberd -> `ART + spear_golden.glb`; `sceptre` kit[4] hammer_B ->
+  `ART + sceptre_golden.glb`. Carry = art's authored one, NOT a new arm: art's `_carry_report.json`
+  for both reads the engine default (held_rot 0, hand_scale 0.6 via `begins_with(ART)`), the spear was
+  authored to 3.50 units for exactly 0.6, and the sceptre's engine_fallback carry clips 0. (I first
+  added a 0.45 sceptre arm on my own guess and took it out again after reading art's report.)
+- EDGE_MATS += `sceptre_gold`, `sceptre_stone` (art's sceptre names its own materials; the pack's
+  words missed them, so the stuff tint reached the gold). Spear's mats are already pack names.
+- `tools/_s198_golden.gd` (clone of _s45_artifact.gd): **S198_GOLD OK (5 shots, 0 failures)**; both
+  resolve via wkind (no named tier-5 spear/sceptre exists), hand-in-grip true, spear 2.73 m, sceptre
+  1.66 m at the tier-5 x1.3. LOOKED at renders/cycles/s198/ front, side, both closes.
+- **WHAT THE PICTURE SHOWS: the gold does NOT read gold - both pieces are pale pink-violet**, and the
+  EDGE_MATS fix did not change that, so the wash is the scarforged GLOW (violet, glow 1.3), not the
+  albedo tint. That is the same path every S45 _Golden piece takes, so it is the house tier-5 look,
+  not a regression from this wiring - but art's ruling (ARTIFACT_GOLD_VS_SCARRED.md) wanted the gold
+  kept. Carried, mine to measure next: render sword_golden through the same rig and see whether all
+  seven S45 pieces wash the same way.
+- **A THIRD DEAD FILE THE ROW DID NOT COUNT: `assets/gear/artifact/staff_golden.glb`** - `.import`
+  sibling present, zero hits in scripts/ and web/app.js. Not wired this run: staff tiers 1-3 stand
+  UP (held_rot 0,0,90) and art's staff carry report shows up_roll15 clip 11 vs engine_fallback 0, so
+  it needs a carry decision, not a one-line swap. Carried.
+- Not done: (d) bow floor offenders.
+- Gates: parse 0 errors (x2); OFFFLOOR_VERDICT OK 0 of 2148, and 0 of 1955 re-run on the final code; TWITCH_PARSE OK (8 checks); TOWNWALK
+  in_solid=0/17528 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.

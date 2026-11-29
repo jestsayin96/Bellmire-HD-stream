@@ -583,6 +583,19 @@ SIXTEEN**
 (Live, Boards, Town, Heroes, Bands, Chronicle, The die, Guild Roll / The Fallen, Lore, Bestiary,
 Shops, Satchel, My Room, Season / Commands), which agrees with the hub lane's own live measurement
 at 21:5x. **THREE ROWS IS RIGHT AND STAYS; THE COUNT IS FIFTEEN -> SIXTEEN.** None clipped.
+**5. THE PROMPT'S "WHAT IS PUBLISHED" BLOCK IS FOUR PUBLISHES STALE AS OF 08:0x CT 29 NOV.** It
+names `origin/hub:web e346dc16` and a `web/NOTES.md`-only delta, measured 28 Nov. **CURRENT, by my
+own `rev-parse` this run: `origin/gh-pages` is `d470e5ef` (publish 29), its tree is `72ffe0d1`, and
+`origin/hub:web` is `72ffe0d1` - IDENTICAL, so the delta is ZERO.** The prompt's own instruction to
+re-measure both trees every hour is the reason nobody has been misled; the figures in it are
+reference only and should never be quoted.
+**6. ITEM 1 ABOVE IS NOW CONFIRMED A SECOND TIME AND I AM NOT RE-CLAIMING IT.** I ran the Step 0
+audit independently at 08:0x on merged main `1f6dff83` and got the SAME five figures as the 05:5x
+seat to the digit - 51 corpus files, 15 `data/*.json`, 205 top-level keys, 105 zero-hit, **87 note
++ 18 non-note**, unreferenced asset directories **ZERO** (the one hit, `assets/graveyard/Textures`,
+is read by five `.glb` binaries carrying `Textures/colormap.png` - guard 5). Two independent
+measurements on different merges agreeing exactly is worth more than either alone. **The debt is
+unchanged, not re-discovered.**
 
 ================================================================================
 ## 4. TAKE THIS NEXT - 04:58 CT FIRING, 29 NOV 2026 (written 05:1x CT). TEAM LEAD.

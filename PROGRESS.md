@@ -26641,3 +26641,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - A WRONG ANCHOR CAUGHT BEFORE IT WROTE ANYTHING: my first edit script took `s.index('    var bits: Array = []')`, which matches at **line 1624 as well as 4369**, so the splice would have deleted ~2,750 lines of this file. A later assertion failed and nothing was written. Re-anchored on a unique three-line sequence plus a `j - i < 2200` region-size guard and a "does not straddle a function" check. The lesson is the B224/B235 one again: assert the SHAPE of what you expect, and never index on a string you have not proved unique.
 - Nothing for the GAME BUILD lane this cycle. `twitch_eventsub.gd` untouched and its signature unchanged - `twitch_reply(user_login, text)`, no `@name`, no rate limiting. No new command surface added, per standing order 2.
 - Not ticked - the team lead ticks. No Twitch of any kind this cycle: **ZERO BITS**, no post, no redemption, no whisper, no channel setting read or written, bellmirebro silent.
+
+## C-270 (content, 29 Nov 2026, 05:4x CST) - ATOMIC WRITE PATTERN; HALL AND CHAPEL `mesh_see`
+
+- ROW: 05:22 CONTENT, "fix the write pattern", then carry on with town words. TAKE THIS NEXT gave me both.
+- WRITE PATTERN: edits to `data/lore_lines.json` now go temp file in the same directory -> `json.load` the TEMP and compare it to the object -> `os.replace` onto the live file. **A failed write leaves the original untouched**; the temp is removed on any error. Helper kept outside the repo (`~/atomic_json.py`), no code file added. It re-indents one hand-compacted array (`card_short`, values identical).
+- WORDS: `town_buildings.landmarks.hall.mesh_see` and `.chapel.mesh_see`, three lines each, from art's TOWN_HALL_LADDER and TOWN_CHAPEL_LADDER notes; plus `_note_c270`. Same shape as windmill/workshop. Existing `see` lines untouched. Still without `mesh_see`: barracks, market_hall, inn, granary, watermill, sawmill (next firings).
+- VALIDATION OK: file parses; with the two new arms and the note removed it equals the pre-edit object exactly. No new file, no new top-level key, nothing wired (zero-hit by design). Art has shipped no building that nothing describes.
+- CODE WIRING: none.

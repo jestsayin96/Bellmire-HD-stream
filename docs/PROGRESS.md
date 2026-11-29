@@ -5266,3 +5266,23 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
 - NOT EXERCISED: signed-in H42 queue cap (not owed to a scheduled run; stated, not hidden). Live-data arm unprovable (no real snapshot).
 - Screenshots looked at: shot__open_1_mock_crowd.png (rail, 200 heroes, hostile card, no clip), shot__state_stale_payload_1.png (stale banner, rail empty-state). Nothing wrong seen; the Welcome panel pushes the stage content below the fold on a 900px screen (known, H32 ruled it stays).
 - Live dot colour: not touched this run (unchanged).
+
+## D-cycle - S193 HOUSE SHAPES "c" AND "d" WEAR ART'S LADDER: ALL FOUR ORDINARY SHAPES NOW GROW, 2026-11-29 04:08-04:3x CST (game build)
+Item: the 03:58 TAKE THIS NEXT game-build row (written for 05:07; read and taken at 04:07 because the 02:58 row was already S192).
+- (c) THE CHRONICLE QUESTION FIRST - IT IS THE SHOT HARNESS, CLOSED. `_s192_house_shot.gd` calls
+  `town.show_level(lv, true)` directly, which only swaps meshes. The live path is
+  `economy.check_town_level()` (economy.gd:161), which sets town_level/town_name FIRST, then calls
+  show_level, then on the way up appends the content crier line per tier crossed to the feed. So a
+  real climb re-cries; the harness never runs that path, so its band keeps the founding sentence.
+- WIRED: town.gd `HOUSE_C_TIER_MESHES` / `HOUSE_D_TIER_MESHES` (both ON), `_show_house_c_tier` /
+  `_show_house_d_tier` through the existing `_swap_house_shape()` - no new design, third and fourth
+  instance. Called from show_level beside S192. Art's reports: t2/t3 footprints EQUAL mk_house_c
+  (9.95 x 10.33) and mk_house_d (8.25 x 11.85), t1 smaller, base z 0 on every tier, so HOUSES.c/d depth stand.
+- R's import cache lacked the six c/d meshes (art imported in its own tree): first parse printed 6
+  "Failed loading resource" lines and the swap's -1 guard held (nothing touched, no crash).
+  `--headless --import`: 0 errors, 6 of 6 .scn present. Re-parse: 0 errors.
+- TEST: tools/_s193_house_shot.gd (the S192 shot, verdict tag + dir only).
+  `S193_HOUSE_C OK [town_house_c_t1, t2, t3]` SWAPPED [11, 11, 11] own_plot_swapped [true x3]
+  `S193_HOUSE_D OK [town_house_d_t1, t2, t3]` SWAPPED [13, 13, 13] own_plot_swapped [true x3]
+- LOOKED (renders/cycles/20261129_s193/): c and d both turf-roofed cottages at L1, half-timbered
+  stone-footed tiled townhouses at L9; seated on the ground, no clipping into neighbours or road.

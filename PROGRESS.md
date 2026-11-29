@@ -27084,3 +27084,9 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - NO GODOT. Not ticked - the team lead ticks. Next: C-280 events variants.
 ## HUB 2026-11-29T14:4x-CT - v31: v30 town-tiers renderer gated, no app change (web/NOTES.md only)
 - Number: 9 of 9 state URLs 0 page errors; ?mock=town-tiers draws 5 of 10 mock entries, 0 <img> from the hostile name; no overflow at 390/1366. Live data NOT proven - engine still publishes no town.tiers (snapshot_pub.gd). Not claiming READY TO PUBLISH.
+## U252 - 2026-11-29 14:58 CT - TOWN FIRST: tier chip yields to the caption; harness now a true 1920x1080 (HUD)
+- ROW: team lead 13:58 HUD (a): cap the chip so the short caption never elides, re-render at true 1920x1080. Engine `tiers` array still not landed, so `HudDock.TIER_ROW_ON` stays **false** - nothing user-visible changed.
+- EDIT hud_dock.gd `_town_band`: when the flag is on, the chip is tried as all entries, then the first entry only, and DROPPED entirely if the caption (short twin / name) would still elide at the 72% floor font. tools/_u252_look.gd: DisplayServer.window_set_size + `--resolution 1920x1080` - frames verified 1920x1080 (U251's were 1152x648).
+- LOOKED at renders/cycles/20261129_u252/s150_f400.png (worst case): first try (one-chip cap only) still elided "A WELL, A FE..." with "WALL T2"; so the chip now yields and the caption reads in full "A WELL, A FEW ROOFS." at 150%. Cost: at 150% the chip is not shown. 100/125 frames saved (panels=4 clipped=0 overlaps=0 at all three); 100% re-run after the final edit.
+- Parse clean, 0 SCRIPT ERROR. Logs _u252.log (first try), _u252b.log (final) committed.
+- Lock: free at claim (chat bot IDLE 14:52:03). Claims 14:53:19-IDLE 14:55:44 and 14:56:05-IDLE 14:57:53, both inside cap. Godot procs 0.

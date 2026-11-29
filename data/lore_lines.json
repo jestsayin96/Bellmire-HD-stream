@@ -18311,7 +18311,87 @@
         ]
       }
     },
-    "_note_c281": "C-281 (29 Nov 2026, 15:3x CST). NEW town_buildings.street_works {bridge, docks, lamps, signposts}, see its own _note. Nested under town_buildings, so it adds NO new dead top-level key. Wiring if wanted (game build, optional): town_tiers words_of could take family 'bridge'/'docks'/'lamps'/'signposts' and read street_works.<id>.tiers[t-1].crier on the same 1/5/9 clock with founding silent; there are no layout entries or tier meshes for these yet, so a family string on a synthetic entry would be needed. Nobody wires this note."
+    "_note_c281": "C-281 (29 Nov 2026, 15:3x CST). NEW town_buildings.street_works {bridge, docks, lamps, signposts}, see its own _note. Nested under town_buildings, so it adds NO new dead top-level key. Wiring if wanted (game build, optional): town_tiers words_of could take family 'bridge'/'docks'/'lamps'/'signposts' and read street_works.<id>.tiers[t-1].crier on the same 1/5/9 clock with founding silent; there are no layout entries or tier meshes for these yet, so a family string on a synthetic entry would be needed. Nobody wires this note.",
+    "market_works": {
+      "_note": "C-282 / town-first: WORDS for the market square's four procedural features, the same shape and the same 1/5/9 clock as wall_works and street_works. scales = the town weighing station (fair trade enforcement), awning = the market roof and covering, loading_yard = where carts unload goods for the stalls, crier_post = the town crier's station in the market. None has art tier meshes, so there is NO `see` key on purpose - add one only when art ships a ladder. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is rough and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "scales": {
+        "tiers": [
+          {
+            "name": "The Beam",
+            "crier": "A plank on a fulcrum and a bag of stones. Close enough for turnips.",
+            "plaque": "Weigh your own."
+          },
+          {
+            "name": "The Market Scales",
+            "crier": "Iron scales on a stone block, and a clerk who checks them every morning. The merchants stopped arguing.",
+            "plaque": "Checked at dawn."
+          },
+          {
+            "name": "The Assay Post",
+            "crier": "Sealed weights, a brass beam and the town mark stamped on the block. A short measure has a name against it now.",
+            "plaque": "Sealed and stamped."
+          }
+        ]
+      },
+      "awning": {
+        "tiers": [
+          {
+            "name": "The Poles",
+            "crier": "Four poles and a cloth between them. It keeps the rain off the cheese, mostly.",
+            "plaque": "Mind the drip."
+          },
+          {
+            "name": "The Market Roof",
+            "crier": "A timber frame over the stalls and a canvas that holds. The fish is dry and the bread is dry and the fishmonger has stopped complaining.",
+            "plaque": "Dry goods."
+          },
+          {
+            "name": "The Market Hall Roof",
+            "crier": "A tiled roof on stone pillars, open on all sides. The market trades rain or shine and the tile does not leak.",
+            "plaque": "Open rain or shine."
+          }
+        ]
+      },
+      "loading_yard": {
+        "tiers": [
+          {
+            "name": "The Mud Patch",
+            "crier": "Carts stop where the ruts end and unload into the mud. The mud does not care.",
+            "plaque": "Unload here."
+          },
+          {
+            "name": "The Yard",
+            "crier": "Gravel in the yard and a rail to tie to. The carters have somewhere to put a wheel down without sinking.",
+            "plaque": "Tie up. Unload. Clear out."
+          },
+          {
+            "name": "The Loading Bay",
+            "crier": "A flagged yard with a hoist and a bay for three carts. The clerk counts the barrels before the carter does.",
+            "plaque": "Counted in."
+          }
+        ]
+      },
+      "crier_post": {
+        "tiers": [
+          {
+            "name": "The Stump",
+            "crier": "A tree stump at the crossroads. The crier stands on it and shouts. Some hear.",
+            "plaque": "Stand here. Shout."
+          },
+          {
+            "name": "The Crier's Step",
+            "crier": "A stone step with a rail and a bell. The crier rings first and waits for quiet, which takes a while.",
+            "plaque": "One bell for news."
+          },
+          {
+            "name": "The Herald's Post",
+            "crier": "A covered post with the town arms, a bell and a board for proclamations. The herald reads in the morning and pins the rest.",
+            "plaque": "Read at dawn. Pinned by noon."
+          }
+        ]
+      }
+    },
+    "_note_c282": "C-282 / town-first: market_works adds four procedural market-square features (scales, awning, loading_yard, crier_post) under town_buildings, same shape as wall_works and street_works. tiers[3] on the shared 1/5/9 clock, {name, crier, plaque}, no see key (procedural, no art tier meshes). Dead until wired, on purpose. Nobody wires the note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

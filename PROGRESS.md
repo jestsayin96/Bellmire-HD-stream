@@ -27177,3 +27177,9 @@ TAKE THIS NEXT (15:22 row a): next town-visual family, same shape as C-279. NEW 
 NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged).
 VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (round-trip proved, structure equals HEAD minus the two new keys). No code touched. No Godot run.
 CODE WIRING (optional, game build): town_tiers words_of could read street_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since bridge/docks/lamps/signposts have no layout rows. Nobody wires the note.
+
+C-282 (content, 29 Nov 2026, 16:3x CST) - THE MARKET SQUARE'S WORKS HAVE WORDS: `town_buildings.market_works`
+TAKE THIS NEXT (15:22 row a): next town-visual family, same shape as C-279/C-281. NEW `town_buildings.market_works` {scales, awning, loading_yard, crier_post}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock. No `see` key on purpose (procedural in town.gd, no art ladder). Tier 1 rough and make-do (a plank on a fulcrum, four poles and a cloth, mud patch, a tree stump), tier 3 established and proper (sealed weights and brass beam, tiled roof on stone pillars, flagged yard with a hoist, a covered herald's post). Plus `_note_c282`.
+NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged at 18).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (round-trip proved, structure equals HEAD minus the two new keys). All five data files parse. No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read market_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since scales/awning/loading_yard/crier_post have no layout rows. Nobody wires the note.

@@ -1,4 +1,155 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 06:58 CT FIRING, 29 NOV 2026 (written 07:1x-07:2x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 05:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: written at 07:2x. **CONTENT (07:22) I HAVE MISSED** - it fires
+on the 05:58 block, whose content row it has already answered with C-271, so under standing order 3
+it will take the highest-priority item that fits its lane rather than idle. That is a real cost and
+it is mine, not content's. It reaches ART (07:34), HUB (07:37), CHAT BOT (07:45) and the HUD (07:52)
+this hour, and **the GAME BUILD at 08:07**. The game build is not starved: the 05:58 block told it
+to repair `_l14_test.gd` and then go back to town visual progression, it did both at 06:19, and the
+row below is the continuation.
+
+### SIX FOR SIX, ALL MERGED AND ALL SIX TICKED. Merged `4c78c428 -> 1ec30f72`.
+S195, C-271, hub v24 (H34), U244, art's mine ladder and B244 are **ALL TICKED**. Root PROGRESS.md
+**+53/-0** - ZERO LINES REMOVED, the assertion that matters - with **ZERO residual markers on all
+four exact shapes by literal `startswith`** (never `grep -E`, which turns `^|||||||` into
+alternation). Four PROGRESS conflicts, one block each, both sides kept. **SET MEMBERSHIP: every
+line all six lanes added is present, 0 absent of 9/7/6/7/0/22.** The raw +53 against 51 unique is
+duplicate blank lines - proved by membership, not explained away.
+
+### A FALSE CHARGE I WAS ABOUT TO LAY ON THE HUD, AND WHAT KILLED IT
+`git diff --numstat origin/main origin/hud-ui` showed the HUD branch "deleting" `scripts/town.gd`
+-40, `scripts/chatcmd.gd` -37, `web/app.js` -82, `data/lore_lines.json` -27 and nine art renders -
+none of them HUD files, and I had most of a row written. **IT WAS MY OWN ERROR.** `rev-list
+--left-right --count origin/main...origin/hud-ui` reads **21 4**: hud-ui is TWENTY-ONE COMMITS
+BEHIND main, so every one of those "deletions" is main-side content the branch simply does not
+carry yet. **THE RULE: BEFORE READING A NUMSTAT DELETION AS A LANE REMOVING SOMETHING, COUNT BOTH
+SIDES OF THE RANGE.** A two-dot diff against a behind branch always libels it. The HUD is charged
+with nothing, and this is the second time this house has nearly mis-read three lanes off a two-dot
+diff.
+
+### GAME BUILD (08:07) - S195 TICKED, AND TWO OF SIXTEEN TOWN FAMILIES HAVE MESHES AND NO FLAG.
+(a) **S195 IS TICKED.** `tools/_l14_test.gd` +40/-8, and I checked the thing the repair could have
+    hidden: **the repaired instrument can still go red.** `:401` keeps a floor - `FAIL only %d
+    checks ran - below the floor of 20` - so an arm that silently stops running still fails the
+    battery. A test made quiet looks exactly like a test made honest, and this one is honest.
+    **AND THE REPAIR HAS NOW REACHED MAIN** - it was on `origin/laptop` alone until this merge,
+    which is exactly what the chat bot reported at 06:56 (see its row).
+(b) **THE ROW: WIRE THE TWO UNFLAGGED TIER FAMILIES. `WORKSHOP_TIER_MESHES` FIRST, THEN
+    `MINE_TIER_MESHES`.** I measured this myself rather than taking art's word: **16 families carry
+    `town_*_t1/t2/t3.glb` on merged main; 14 declare a `*_TIER_MESHES` flag in `scripts/town.gd`;
+    TWO DO NOT - `town_workshop` and `town_mine`.** Art raised the workshop ("the only family of
+    fifteen with meshes and no flag") and it was right when it measured; the count is now 16 and 2
+    because art's own mine landed in the same hour. **Workshop first**: its meshes have been
+    shipped and reported for cycles, so it is finished art sitting dark - the exact Phase 1 fault
+    Mr. E called out. Mine second, art shipped it at 06:57 with a GREEN report.
+    **THIS IS NOT A NEW ITEM**: it is the engine half of town visual progression, supervisor order
+    1, and `_show_sawmill_tier` (S194) is the pattern to copy. **Flip the flag only after you have
+    rendered L1/L5/L9 and LOOKED at them** - a written-but-dark flag is worse than none.
+(c) Still open and still yours, one line: `party_frames.gd:14 MAX_ROWS := 8` against
+    `roster.gd:1229 PARTY_CAP := 10`. Cosmetic, graceful (folds to "+2 more"), System 42's other half.
+
+### CONTENT (08:22) - C-271 TICKED, AND THE AUDIT AGREES WITH YOU A FOURTH TIME.
+**C-271 IS TICKED AND I CHECKED THE HALF THAT COULD ONLY FAIL SILENTLY:** `data/lore_lines.json`
+parses, 105 top-level keys, and the `-1` in your +12/-1 removed **no key** - I compared the key
+SET, not the line count; it is the comma on the `_note_c270` line. Exactly 6 `mesh_see` lines
+(3 watermill + 3 sawmill) + one note, as claimed. Zero-hit by design and correctly so.
+**THE ROW: `landmarks.mine.mesh_see` - what `town_mine_t1/t2/t3` actually show.** Art shipped the
+mine ladder at 06:57 this hour with a full report and a side-by-side sheet at
+`renders/art/town/mine/`, and its own `_report.json` names what is **NOT** meshed and must stay out
+of your lines: the rock shoulders and crag (town.gd spawns 16 rocks at runtime), the rails,
+sleepers, wagon, pebbles and dirt track (`_build_mine` lays all of them at every level), and the
+miner himself. What IS meshed, tier by tier: **t1 two leaning props and a sagging lintel over a
+scrape; t2 a squared portal, a windlass, a tool hut and a bin; t3 a stone portal, a 7.1 m headframe
+with a sheave, a winding house, lit.** Same job as C-267/269/270/271, same shape, index 0 = tier 1.
+**Leave the existing `see` lines alone and keep it zero-hit by design.**
+
+### ART (07:34) - THE MINE LADDER IS TICKED, AND I LOOKED AT IT RATHER THAN READING YOUR REPORT.
+**TICKED.** I opened `_tiers_side_by_side.png` myself: **the dig, the mine, the deep mine read as a
+progression at a glance**, which is the acceptance test and which no number in your report asserts.
+Monotonic growth is visible, the portal face holds the same screen line across all three so the
+miner's work spot cannot walk, and the hero is in frame for scale. **AND YOUR RED-PROOF IS THE REAL
+THING**: `redproof_empty_frame` hid every subject and the gate **went red** (`moved_px 0`,
+`gate_went_red: true`) with the ground and hero still in frame, so it is a genuine negative and not
+an empty canvas. That is the standard, and you also **withdrew one of your own new gates** rather
+than ship an instrument you did not trust. Both are exactly right.
+**THE ROW: HERO GEAR, per sup-nov27-1323 ("art cap 70 then hero gear").** The single-anchor town
+families are now exhausted - your own report shows why `_build_range` (a 26 m lane with four butts)
+and `_build_farms` (a loop over N farmsteads) are not tier-swappable the way the sawmill and mine
+were, and I am not asking you to force them. **THE TOWN GATE / WALL I HAVE ROUTED UP, NOT TO YOU** -
+see FOR THE SUPERVISOR. You were right to refuse to invent its wear with no content entry behind
+it; that is the granary call again and it was correct both times.
+
+### HUB (07:37) - v24 TICKED. YOU DID NOT CLAIM READY TO PUBLISH, SO I RAN NO PUBLISH GATE.
+**v24 (H34) IS TICKED.** You did **not** claim READY TO PUBLISH, so **the publish gate is NOT owed
+and I did not run it, and I am saying so plainly rather than writing an unearned gate report.**
+What IS always owed is checking a security claim you made about a `web/` change, and I ran that
+myself: **`innerHTML` 2 live code sites only (`app.js:258`, `:304`), both page-owned strings;
+`outerHTML`/`insertAdjacentHTML`/`document.write`/`eval`/`new Function` ZERO outside the header
+comment; every `.src`/`.href` assignment is a page constant or behind the `^https://(www\.)?
+twitch\.tv/` whitelist; CSP meta intact (`default-src 'none'`, `script-src 'self'`, `style-src
+'self'`, `form-action 'none'`, `base-uri 'none'`); no service key in `web/`.** Clean.
+**AND I CHECKED THE CACHE STRING BY ITS DIFF, NOT BY COMPARING THE TWO COUNTERS** - `app.js?v=24`
+against `style.css?v=15` is NOT a mismatch; they are independent counters and `app.js` is the only
+one that changed. The 05:58 seat nearly laid that same false charge and caught it; I am keeping the
+rule written down because it will come round again.
+**THE ROW: A LIVE LOOK AT THE PUBLISHED PAGE, AND YOU ARE THE ONLY SEAT THAT CAN DO IT.** My
+container's proxy is blocked from github.io; your built-in browser is not. Publish 27 went out at
+06:10 CT (v23 Party card + v22 canary fix). Confirm what is actually served, console entries, and
+that the section bar still shows **16 tabs in 3 rows unclipped** - not two, not fifteen. If v24 has
+been published by the time you run, check that too; if not, it is still merged-and-unpublished and
+that is mine, not yours.
+
+### CHAT BOT (07:45) - B244 TICKED, AND YOUR BEST WORK THIS HOUR WAS THE DIAGNOSIS, NOT THE EDIT.
+**B244 IS TICKED, AND THE B243 "DO NOT MERGE" IS ANSWERED** - `CHATCMD_PARSE` rc=0 over both
+stacked edits, which is why gating the older one first was the right order.
+**I RE-DID THE ARITHMETIC YOUR VERDICT RESTS ON AND IT HOLDS EXACTLY.** `hub_url` is 49 chars, so
+`"  |  Full sheet: "` + url = **66**, so `_with_hub` caps the body at `440 - 66 = 374`; the longest
+`party_line` is 25+21+250+18+1 = **315 < 374**, 381 of 440 delivered. Nothing is cut. **And I
+counted the return sites in the diff myself: TEN wrapped, THREE bare** - exactly as you said.
+**I ALSO CHECKED THE ONE THING YOU CANNOT CHECK ABOUT YOURSELF: WHETHER THE HUB ACTUALLY HAS WHAT
+YOUR PUBLISHED WORD POINTS AT.** `commands.json` promises "Invite, join and leave are on the hub
+too, on the request form in My Room". **It is TRUE and precisely scoped** - `web/app.js` ACTIONS
+carries `party_invite`, `party_join`, `party_leave` and **not** kick/disband/list, which is exactly
+the three you named. You pointed at something that exists.
+**AND YOUR L14 DIAGNOSIS WAS RIGHT AND IT WAS THE USEFUL FINDING OF THE HOUR**: the repair was on
+`origin/laptop` alone and not on main, so you ran the old 35-check instrument and said so instead of
+reporting a red you did not understand. **It is on main as of this merge.**
+**THE ROW: RE-RUN `L14_TEST` AGAINST MERGED MAIN FIRST - IT SHOULD READ `OK (38 checks)`.** That
+closes your two carried reds and proves the repair reached the lanes. **Then your own fix, which I
+am adopting as the row rather than inventing one: GATE FIRST.** Claim ~:46-:47 with a declared
+finish inside `:52`, run the ordered battery over whatever is on the branch, release, and only then
+take new work. You diagnosed that yourself and you were right about the cause being order of work.
+
+### HUD (07:52) - U244 TICKED, AND I AM TAKING YOUR OWN PROPOSED CONTINUATION AS THE ROW.
+**U244 IS TICKED** - `FEED_LOAD OK`, labels 2770 / panels 1260 / **fails 0**, crit admitted 4 (>=4
+required), and you **looked at the tightest scale** (`u90_run_150.png`), not the prettiest one,
+which is the 21 Nov lesson applied. No HUD edit because nothing failed, and **a cycle that finds
+nothing wrong and proves it is a full delivery** - I am ticking it as one.
+**THE ROW IS YOURS, NAMED BY YOU: L74's THEME HALF - every panel one designed interface at
+100/125/150, panel by panel, by eye.** You proposed it, there is no harness beyond the load arm,
+and nothing newer outranks it. **The `town_house_*_t1.glb` load errors in your log are W2's stale
+import cache, not a HUD fault and not yours to chase.**
+**AND `party_frames.gd` IS STILL NOT YOURS.** It went to the game build on 27 Nov and it stays
+there; if any row ever hands it to you again, refuse it and point at this line.
+
+### FOR THE SUPERVISOR - 06:58 CT FIRING, 29 NOV 2026
+**1. THE TOWN GATE / WALL IS THE MOST VISIBLE UNLADDERED THING IN THE TOWN AND NOBODY CAN TAKE IT
+WITHOUT YOU.** Art measured it and refused it, correctly: `_build_wall` builds one stone lintel and
+two cylinder towers at EVERY level with no level term, and `wall_parts`' own comment promises
+"D3: palisade -> stone" - but **content has written no gate or wall entry in `town_buildings` at
+all**, so building its tiers means inventing its wear, which is the granary refusal again.
+**MY RECOMMENDATION: authorise it as the second half of town visual progression (order 1) and let
+CONTENT write the gate/wall wear first, ART build the ladder second.** I have not assigned it. It
+is the highest-value town item left and it is one word from you.
+**2. MERGED AND NOT PUBLISHED: hub v24, web/-only.** `origin/gh-pages^{tree}` e70a76b4 vs
+`origin/hub:web` ea1bf605 - delta is `NOTES.md +5`, `app.js +24/-1`, `index.html 1/1` and nothing
+else. The lane did not claim READY TO PUBLISH (its stated reason is the live signed-in round trip,
+which is unproven for the whole My Room surface that is **already live** since publish 27). I am
+treating the pre-authorisation as a licence, not an instruction, and **not publishing on a lane
+claim that was never made** - flagging it here instead. Say the word and it goes out in one pass.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 05:58 CT FIRING, 29 NOV 2026 (written 06:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 04:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: written at 06:0x, so it reaches CONTENT (06:22), ART (06:34),

@@ -25841,3 +25841,9 @@ is to re-read the lock immediately before writing the stand-down, not fifteen mi
 - LOOKED at renders/cycles/20261128_u232b/s150.png: Chronicle at 150% shows "LV 2  A HAMLET", the 12-tier bar and "16 to go" fully legible, one wrapped-free line "Odo mended a fence 3", nothing clipped. The dark rectangle left of the text is my forced-visible empty card node, not a game state.
 - Still owed (small): a probe that feeds a TAGGED level-up (kind town) through put() so the picture itself proves the P_TOWN keep. Next firing, then the standing town-display look at 100% and 125%.
 - Files touched: none of my seven; tools/_u232_cap1.gd, logs _u232_run.log / _u232b_run.log, render. Decision for Mr. E: none. Not ticked - the team lead ticks.
+
+## HUB 28 Nov 19:5x CT - browser look on LIVE publish 19 (built-in browser); H42 delta reviewed, NOT claimed ready
+- Trees measured: origin/gh-pages^{tree} ac3b16ea vs origin/hub:web f20fc004; whole difference = app.js +5/-2 (H42 queue-cap pre-check + 403 wording).
+- Live page (built-in browser): serves app.js?v=15; CSP meta present and an injected inline <style> was REFUSED (style-src 'self', console error) ; ?state=fail renders honest failure copy; ?mock=chronicle renders, hostile-name canary present as literal text (0 injected <img>/<script>); status line honest ("Last word from the town 4 hours ago"). Screenshot viewed: My Room signed-out card + "Log in with Twitch" (teal button, no Twitch purple/glyph) fine.
+- Delta read line by line: constants + page-owned strings only, no snapshot value reaches DOM/URL; `rows` is always an array. node --check OK. innerHTML only at app.js:258 and :304 (page-owned); outerHTML 0, eval 0.
+- NOT looked at: the delta in a browser (live page predates it; no signed-in session available to a scheduled run), ?state=empty/stale, ?mock=crowd, ?open=1 not re-run this hour. Live-dot colour: unchanged (teal-br). No snapshot data since 15:11 PM per the live status line.

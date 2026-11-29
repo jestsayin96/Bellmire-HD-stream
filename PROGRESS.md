@@ -26685,3 +26685,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - L14 note carried, unchanged: the two reds B242 reported in `tools/_l14_test.gd` (`:202`, `:231`) are still open and still that file's own premises. **This edit touches neither** - it changes no `!help` text and no command set. They remain the QA tester's retargets at `:41`.
 - Nothing for the GAME BUILD lane this cycle. `twitch_eventsub.gd` untouched, signature unchanged - `twitch_reply(user_login, text)`, no `@name`, no rate limiting. `growth.gd`, `economy.gd`, `roster.gd` READ ONLY this cycle, nothing asked of them: the five specials agree with my const today and the cap does not depend on their file.
 - Not ticked - the team lead ticks. No Twitch of any kind: **ZERO BITS**, no post, no redemption, no whisper, no channel setting read or written, bellmirebro silent.
+## C-271 (content, 29 Nov 2026, 06:3x CST) - SAWMILL AND WATERMILL `mesh_see`
+
+- ROW: 06:22 CONTENT, "keep going on town words" - the building art shipped that `town_buildings` does not describe. Sawmill ladder was the named gap; the watermill had art's ladder doc and the same gap, so I took both.
+- WORDS: `town_buildings.landmarks.sawmill.mesh_see` and `.watermill.mesh_see`, three lines each (index 0 = tier 1), from `tools/art/sawmillgen.py` header and `docs/art/TOWN_WATERMILL_LADDER.md`; plus `_note_c271`. Longest line 160 chars. Left out what the engine or terrain supplies (planks, pond, stream; the wheel, bridge, carts). House d's t1 gable face needed no new line: `house_shapes.mesh_see.d[0]` already puts the door at the gable.
+- Still without `mesh_see`: barracks, market_hall, inn, granary (no art ladder doc yet for these).
+- VALIDATION OK: atomic write, file parses, 105 top-level keys, and with the two new arms and the note removed it equals the pre-edit object exactly. No new file, no new top-level key.
+- CODE WIRING: none. Zero-hit by design.
+- NO GODOT. Not ticked - the team lead ticks. Next content: C-272.

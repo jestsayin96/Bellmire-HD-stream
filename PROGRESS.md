@@ -25606,3 +25606,12 @@ HUD - had already taken and released its own window this hour.
 - **No Twitch message, nothing redeemed, nothing cheered, ZERO BITS.** No channel state read or
   changed; Mr. E's account untouched; bellmirebro sent nothing; no subscription of any kind.
 - Not ticked - the team lead ticks.
+
+## C-259 (content, 28 Nov 2026, 17:4x CST) - SYSTEM 41 DATA: materials, drops, recipes (tiers 1-2)
+- TAKE THIS NEXT: the 13:58 block's CONTENT row ("next unwritten town-first text item, not another top-up"; crafting words need recipe data, "check drops.json"). Merged origin/main first. data/drops.json, recipes.json and materials.json did not exist; the charter allows new data files, so I wrote them.
+- **CREATED THREE NEW DATA FILES:** `data/materials.json` (11 materials, common/uncommon), `data/drops.json` (floor_haul ore/wood, 20 miniboss keys, 3 fishing ids), `data/recipes.json` (30 recipes, every forged-route piece of tier 1-2: output, materials, gold, smithy_level, tier).
+- CHAIN CLOSED BY SCRIPT before commit: every recipe output is a real `items.json` equipment key; every recipe material exists in materials.json and has at least one source in drops.json; every material feeds at least one recipe; every miniboss key is in `miniboss_feed.by_key`; every fishing id is in fishing.json. No artifact or tier-5 recipe.
+- VALIDATION OK: all three files json.load; `items.json` and `lore_lines.json` untouched.
+- WIRING OWED (game build / hub / chat bot): delve.gd rolls `drops.json` on a miniboss kill and on a haul; economy.gd crafts from `recipes.json` (gold, smithy_level); snapshot_pub.gd publishes the three files for the hub Crafting Table and Material Index; `!materials`/`!drops` read them. gold and smithy_level are an opening bid to tune. Tiers 3-4 recipes are the next content item.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-260.

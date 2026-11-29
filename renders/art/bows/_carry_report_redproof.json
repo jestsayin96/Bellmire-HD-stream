@@ -1,0 +1,625 @@
+{
+ "hero_h": 2.45,
+ "handslot": [
+  -0.491,
+  -0.1069,
+  0.6406
+ ],
+ "redproof": true,
+ "gate_went_red": true,
+ "control_note": "clip is judged against the shipped controls in this same report, not against zero: a held shaft grazing the forearm is normal in this game",
+ "rows": [
+  {
+   "label": "control_t1_t4_shipped",
+   "model": "assets/gear/bow_A_withString.gltf",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.92,
+   "roll_applied": 0.0,
+   "raw_long_axis": "X",
+   "raw_len": 1.9575,
+   "length_in_hand": 1.801,
+   "reach_above_fist": 0.9,
+   "tip_z": 1.541,
+   "verts": 787,
+   "checked": 649,
+   "clip": 63,
+   "clip_pct": 9.7,
+   "ground": 157,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\control_t1_t4_shipped\\engine_today"
+  },
+  {
+   "label": "control_t1_t4_shipped",
+   "model": "assets/gear/bow_A_withString.gltf",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "X",
+   "raw_len": 1.9575,
+   "length_in_hand": 1.174,
+   "reach_above_fist": 0.028,
+   "tip_z": 0.668,
+   "verts": 787,
+   "checked": 587,
+   "clip": 295,
+   "clip_pct": 50.3,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\control_t1_t4_shipped\\inherited_golden"
+  },
+  {
+   "label": "tier1",
+   "model": "assets/gear/bows/bow_tier1.glb",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.62,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.224,
+   "reach_above_fist": 0.087,
+   "tip_z": 0.727,
+   "verts": 1268,
+   "checked": 1028,
+   "clip": 521,
+   "clip_pct": 50.7,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier1\\engine_today"
+  },
+  {
+   "label": "tier1",
+   "model": "assets/gear/bows/bow_tier1.glb",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.184,
+   "reach_above_fist": 0.592,
+   "tip_z": 1.233,
+   "verts": 1268,
+   "checked": 1006,
+   "clip": 420,
+   "clip_pct": 41.7,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier1\\inherited_golden"
+  },
+  {
+   "label": "tier2",
+   "model": "assets/gear/bows/bow_tier2.glb",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.62,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.224,
+   "reach_above_fist": 0.087,
+   "tip_z": 0.727,
+   "verts": 1340,
+   "checked": 1028,
+   "clip": 521,
+   "clip_pct": 50.7,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier2\\engine_today"
+  },
+  {
+   "label": "tier2",
+   "model": "assets/gear/bows/bow_tier2.glb",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.184,
+   "reach_above_fist": 0.592,
+   "tip_z": 1.233,
+   "verts": 1340,
+   "checked": 1006,
+   "clip": 420,
+   "clip_pct": 41.7,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier2\\inherited_golden"
+  },
+  {
+   "label": "tier3",
+   "model": "assets/gear/bows/bow_tier3.glb",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.62,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.224,
+   "reach_above_fist": 0.087,
+   "tip_z": 0.727,
+   "verts": 1484,
+   "checked": 1172,
+   "clip": 593,
+   "clip_pct": 50.6,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier3\\engine_today"
+  },
+  {
+   "label": "tier3",
+   "model": "assets/gear/bows/bow_tier3.glb",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 1.9737,
+   "length_in_hand": 1.184,
+   "reach_above_fist": 0.592,
+   "tip_z": 1.233,
+   "verts": 1484,
+   "checked": 1150,
+   "clip": 549,
+   "clip_pct": 47.7,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier3\\inherited_golden"
+  },
+  {
+   "label": "tier4",
+   "model": "assets/gear/bows/bow_tier4.glb",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.62,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 2.0033,
+   "length_in_hand": 1.242,
+   "reach_above_fist": 0.087,
+   "tip_z": 0.727,
+   "verts": 1604,
+   "checked": 1292,
+   "clip": 638,
+   "clip_pct": 49.4,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier4\\engine_today"
+  },
+  {
+   "label": "tier4",
+   "model": "assets/gear/bows/bow_tier4.glb",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 2.0033,
+   "length_in_hand": 1.202,
+   "reach_above_fist": 0.601,
+   "tip_z": 1.242,
+   "verts": 1604,
+   "checked": 1270,
+   "clip": 549,
+   "clip_pct": 43.2,
+   "ground": 0,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\tier4\\inherited_golden"
+  },
+  {
+   "label": "control_t5_golden",
+   "model": "assets/gear/artifact/bow_golden.glb",
+   "carry": "engine_today",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 2.1743,
+   "length_in_hand": 1.305,
+   "reach_above_fist": 0.652,
+   "tip_z": 1.293,
+   "verts": 1526,
+   "checked": 1218,
+   "clip": 451,
+   "clip_pct": 37.0,
+   "ground": 31,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\control_t5_golden\\engine_today"
+  },
+  {
+   "label": "control_t5_golden",
+   "model": "assets/gear/artifact/bow_golden.glb",
+   "carry": "inherited_golden",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "raw_long_axis": "Z",
+   "raw_len": 2.1743,
+   "length_in_hand": 1.305,
+   "reach_above_fist": 0.652,
+   "tip_z": 1.293,
+   "verts": 1526,
+   "checked": 1218,
+   "clip": 451,
+   "clip_pct": 37.0,
+   "ground": 31,
+   "hard_gates_ok": false,
+   "blanks": [],
+   "blind_views": [
+    "front",
+    "side",
+    "back"
+   ],
+   "frame_clipped": [],
+   "views": {
+    "front": {
+     "moved": 0,
+     "opaque": 92853,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "side": {
+     "moved": 0,
+     "opaque": 79783,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    },
+    "back": {
+     "moved": 0,
+     "opaque": 93663,
+     "model_verts_outside_frame": 0,
+     "frame_outside": 0
+    }
+   },
+   "outdir": "renders\\art\\bows\\control_t5_golden\\inherited_golden"
+  }
+ ]
+}

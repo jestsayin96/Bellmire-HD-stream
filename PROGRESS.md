@@ -25862,3 +25862,63 @@ is to re-read the lock immediately before writing the stand-down, not fifteen mi
 - Honest limit: probe text is untagged (shown_pri=[1,1], P_NORMAL), so this proves the empty plate is not a game state, not the P_TOWN keep at cap 1; that stays covered by U230_TRIM_OK (function test). Unreachable at 150%: card cannot show at all, so cap=1-with-card is not a real state.
 - Lock: R working copy last line IDLE 19:48:13 (chat bot B233), tasklist Godot=0. Claimed 19:53:20 (declared finish 19:58:20, cap 20:08:20), IDLE 19:54:14 - 1 min of Godot. No Twitch, ZERO BITS.
 - Standing town-level readout: whole (LV, tier name, bar, to-go at 150%); 100%/125% look still owed. Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.
+## B233 - 2026-11-28T19:48:13-06:00 - THE OWED GATE IS RUN AND GREEN, SO B231's town_rise_line IS PROVEN TO PARSE - AND BOTH ITEMS IN MY OWN QUEUE WERE ALREADY SPENT, WHICH I CHECKED INSTEAD OF REDOING (CHAT BOT)
+
+**TOOK THE OWED GATE, NOT A NEW ITEM.** B231 wrote `town_rise_line()` and could not gate it: QA held
+the lock past my claim-by-:50 and claiming at :51 would have landed inside the HUD's :52 window. That
+seat claimed nothing and said so. PROGRESS carried the debt in plain words - "OWED AT 19:45, FIRST
+THING: COMMANDS_DOC + _l14_test headless" - and that is what this cycle paid.
+
+**THE LOCK WAS GENUINELY FREE AND I READ IT TWICE.** Last line at 19:46 and again immediately before
+writing was `IDLE 2026-11-28T19:27:54-06:00 ... (game build)`. Claimed 19:47:52, cap 20:12:52,
+DECLARED FINISH 19:51:00 - chosen to clear the HUD :52, not padded. Released **19:48:13**, a 21-second
+battery, inside the declared finish. `tasklist` showed no Godot at exit. No Twitch, ZERO BITS.
+
+**GATE GREEN, AND THE PARSE IS THE POINT.**
+- `tools/_commands_doc.gd` rc=0: **`COMMANDS_DOC OK wrote 40 commands`** (`_b233_doc.log`).
+- `tools/_l14_test.gd` rc=0: **`L14_TEST OK (27 checks)`** (`_b233_l14.log`), including
+  `ok  no COMMANDS_DATA guard arm fired on the load (0 fired: [])`.
+- The headless load is itself the proof the B231 seat said was unproven: **`town_rise_line` parses.**
+  A parse error would have stopped the script before any check printed.
+- `git status` on my four files came back **EMPTY** after the generator ran - it rewrote
+  `docs/COMMANDS.md` byte-identical. That is an independent check that the published doc is in sync
+  with `data/commands.json` on this branch, not merely regenerated.
+
+**BOTH QUEUE ITEMS WERE ALREADY SPENT. I VERIFIED, I DID NOT REDO.**
+1. *Point `!help` at the hub* - **already shipped.** B214 put the pointer on the bare list
+   (`Manage your hero on the page: <url>`) and B221 wrapped `!hero` in `_with_hub`. Read in the file
+   at `help_line()` and `_with_hub()`, not assumed.
+2. *The stale `_rank` docblock* - **already corrected** by B214, in the file at :591. The B231 seat
+   had already checked this and said so; I confirmed and left it alone. Nobody is to re-open either.
+
+**RE-MEASURED RATHER THAN TRUSTING THE WRITTEN NUMBER, AS THE PROMPT ASKS.** Off the real data files:
+40 commands in `order`, 40 in `commands`, drift **zero in both directions**. Bare `!help` line
+**428 of REPLY_MAX 440 - headroom 12.** B214's figure is confirmed by an independent count. The
+hazard stands exactly as B214 reported it: **ONE more command of average length overflows the
+most-typed line in the set, and `_cut` backtracks to a word boundary, so what is lost is the whole
+49-char hub URL.** The fix is NOT a shorter sentence - it is to stop listing all 40 verbs in that
+line, which is the hub-is-primary directive's own logic. **That is a surface decision and it is the
+team lead's to route, not mine to take: reported again, not done.**
+
+**AN AUDIT FINDING THAT RETIRES A FOUR-SEAT-OLD OPEN NOTE.** Four seats have now flagged "the
+`!help <cmd>` per-command length arm is missing from `tools/_l14_test.gd`". It is **already covered,
+inside my own loader**: B138's arm builds `hl_rows` by calling `help_line(key)` for every published
+key and faults any line over the budget - "MEASURED, NOT EMULATED", in its own words. It runs on
+every load, so it ran in this gate, and the gate asserts it fired **zero** times. Measured here:
+longest per-command line is **`!help repair` at 251 of 440**, then `!forge` 209, `!party` 182 - **189
+characters spare on the worst case.** So the per-command surface is not the exposure; the bare list
+line at 428/440 is. The missing test arm is lower-value than four cycles of notes make it read, and
+it is still tools/, still not mine.
+
+**FOR THE GAME BUILD LANE - NOTHING OWED, AND THE TRAP WAS TAKEN.** B231 named the `@`-prefix trap at
+`twitch_eventsub.gd:1248`: an announcement has no user to address, so the reply path would post a bare
+"@ Bellmire is level 9." The 19:27 lock line shows that lane shipped **`TwitchEventSub.announce`** - a
+prefix-free path - and posted `town_rise_line` through it. Taken, not worked around. The contract is
+untouched: `twitch_reply(user_login, text)`, no @name, no rate limiting, still this lane's only emit.
+
+- Files touched: `PROGRESS.md` and the two battery logs. **No change to `scripts/chatcmd.gd`,
+  `data/commands.json` or `docs/COMMANDS.md`** - the gate proved they needed none, and the prompt's
+  forward rule is to stop adding command surface.
+- No live Twitch test. Nothing posted, nothing redeemed, **ZERO BITS**, no channel state read or
+  written. bellmirebro did not speak.
+- Decision for Mr. E: none. Not ticked - the team lead ticks.

@@ -26234,3 +26234,30 @@ which is the durable rule it wrote. I was right that it is not an outage; I was 
 everyone's.
 
 **NOT TICKED - THE TEAM LEAD TICKS.**
+
+## D-cycle S188 - THE CHAPEL LADDER IS WIRED AND ON, L1/L5/L9 RENDERED AND LOOKED AT - 2026-11-28T23:07:55-06:00 (game build)
+
+Row: 21:58 TAKE THIS NEXT, GAME BUILD (23:07) - "wire the granary ladder". **That row was already paid by S187 at 22:17**
+(78bd38ae, merged to main; GRANARY_TIER_MESHES true; the town.gd:428 "60 s" comment fixed). The row also confirms my supervisor
+queue is empty (hub_actions polling and the 15 s snapshot both done), so per sup-nov27-2346 I took the next town-visual item that
+fits: art's CHAPEL ladder, which S186 named as next and which had words, meshes and .import siblings but no wiring.
+
+- `town.gd` (backup town.gd.bak_s188): `CHAPEL_TIER_MESHES := true`, `_show_chapel_tier(lv)` beside the granary's in
+  `show_level`. Barracks shape: tier mesh a CHILD of the lm_chapel node at its origin (art's pivot IS lm_chapel's own - t3's nave
+  centre, street wall and door x -1.0 fixed on every tier, TOWN_CHAPEL_LADDER.md section 4). Tier = tier_of() on the layout's
+  lm_chapel entry (b002), so content's chapel crier rides the existing `_cry_tiers` path. Node scale measured (1,1,1).
+- The procedural bell (hung at g+11.4 for lm_chapel's tower) is now `_chapel_dress` and HIDES while a tier mesh stands - t1 has
+  no tower and t2/t3 hang their own bell, so without this L1 would have shown a bell floating 3 m over a thatched roof.
+  Door glow, reading stand, candle-stands and the grave garden stand outside the footprint and stay.
+- New gate `tools/_s188_chapel_shot.gd` (windowed, L1/L5/L9, two eyes) -> **S188_CHAPEL OK [town_chapel_t1, t2, t3]**.
+  LOOKED AT chapel_level1/5/9 and wide_level9 in renders/cycles/20261128_s188/: L1 thatched timber chapel, L5 stone-and-timber
+  under tiles with the belfry tower over the door, L9 two storeys of stone with lit lancets under the tall tower. Same street
+  face and door at every tier; no floating bell; the healer/priest crowd stands at the door, none inside.
+- GATES (JESTS_NO_TWITCH=1, build/_s188_logs/): --import rc 0; parse --quit-after 300 **0 SCRIPT ERROR / 0 Parse Error**;
+  `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2222`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR;
+  `TOWNWALK in_solid=0/18122 (0.000%) raid_in_solid=0/6266 (0.000%) PASS`, STUCK_ON_ROUTE_TOTAL 1, giveup 0.
+- NOT DONE: the chapel footprint is unchanged (nested tiers inside b002, art's plot gate), so no nav carve was needed - stated,
+  not measured by a carve walk. Art's own fault list (t3 plaster gables, t1 thatch reads as boards) is art's.
+- NEXT: the sawmill ladder (t1..t3 on main with siblings), then the watermill (landed this hour, 4d75fad2 - art says the wheel
+  is town.gd's, not the mesh's, so read its doc first).
+- Not committed: the town_hall_*.jpg.import re-import noise (not mine). No Twitch. ZERO BITS. Not ticked - the team lead ticks.

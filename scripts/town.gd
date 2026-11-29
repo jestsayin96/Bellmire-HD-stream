@@ -195,6 +195,20 @@ var granary_tier_on := GRANARY_TIER_MESHES
 var _granary_node: Node3D = null
 var _granary_mesh: Node3D = null
 var _granary_path := ""
+## S188: the chapel wears art's tier meshes (assets/buildings/town_chapel_t1..t3.glb, chapelgen.py,
+## docs/art/TOWN_CHAPEL_LADDER.md). Art's pivot IS lm_chapel's own (t3's nave centre), the street
+## wall and the door (model x -1.0) are fixed on all three tiers and the nave grows backwards, so -
+## as the barracks - the tier mesh is a CHILD of the lm_chapel node at its origin and growth.gd's
+## visibility on that node still governs. Tier = tier_of() on the layout's lm_chapel entry (b002).
+## t2/t3 hang their own bell in their own belfry, and t1 has no tower, so the procedural bell
+## (hung at g+11.4 for lm_chapel's tower) hides while a tier mesh stands. The door glow, reading
+## stand, candle-stands and the grave garden stand outside the footprint and stay. OFF = lm_chapel.glb.
+const CHAPEL_TIER_MESHES := true      # S188: ON - rendered at L1/L5/L9 and looked at
+var chapel_tier_on := CHAPEL_TIER_MESHES
+var _chapel_node: Node3D = null
+var _chapel_dress: Array = []
+var _chapel_mesh: Node3D = null
+var _chapel_path := ""
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
 ## is content's own clock, lore_lines town_buildings.market_growth, levels 1 / 4 / 8 / 12 - so the
@@ -1137,6 +1151,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
     _show_barracks_tier(lv)           # S180: and for the barracks
     _show_granary_tier(lv)            # S187: and for the granary
+    _show_chapel_tier(lv)             # S188: and for the chapel
     _show_market_tier(lv)             # S184: and for the market (four stages)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
@@ -1331,6 +1346,38 @@ func _show_barracks_tier(lv: int) -> void:
         return
     _barracks_mesh = (ps as PackedScene).instantiate()
     _barracks_node.add_child(_barracks_mesh)
+
+## S188: swap the chapel to its tier mesh for this level (see CHAPEL_TIER_MESHES).
+func _show_chapel_tier(lv: int) -> void:
+    if not chapel_tier_on or not is_instance_valid(_chapel_node) or not _tiers_ready():
+        return
+    var e: Dictionary = {}
+    for b in tiers.layout.get("buildings", []):
+        if b is Dictionary and String(b.get("landmark", "")) == "lm_chapel":
+            e = b
+            break
+    if e.is_empty():
+        return
+    var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
+    if path == _chapel_path:
+        return
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return
+    if _chapel_mesh != null:
+        _chapel_mesh.queue_free()
+        _chapel_mesh = null
+    _chapel_path = path
+    for c in _chapel_node.get_children():
+        if c is Node3D:
+            (c as Node3D).visible = path == ""
+    for nd in _chapel_dress:
+        if is_instance_valid(nd) and nd is Node3D:
+            (nd as Node3D).visible = path == ""
+    if path == "":
+        return
+    _chapel_mesh = (ps as PackedScene).instantiate()
+    _chapel_node.add_child(_chapel_mesh)
 
 ## S187: swap the granary to its tier mesh for this level (see GRANARY_TIER_MESHES).
 func _show_granary_tier(lv: int) -> void:
@@ -2341,6 +2388,7 @@ func _dress_landmarks() -> void:
                 for i in range(hc0, get_child_count()):
                     _hall_dress.append(get_child(i))
             "lm_chapel":
+                _chapel_node = plot.get("node", null)    # S188: the tier mesh hangs under it
                 _glow(front + f * 2.6 + Vector3(0, g + 2.6, 0), Color(1.0, 0.85, 0.6), 1.0, 8.0)
                 # the reading stand at the door with its candle, a candle-stand either side
                 var bs := _yard("BookStand", front + f * 3.4, side, f, 2.0, 0.0, PI)
@@ -2364,6 +2412,7 @@ func _dress_landmarks() -> void:
                 bell.material_override = bronze
                 bell.position = Vector3(tp.x, g + 11.4, tp.z)
                 add_child(bell)
+                _chapel_dress.append(bell)    # S188: hidden while a tier mesh (with its own belfry) stands
                 # small kept garden of graves beside the nave
                 # S143: the original single-side 3x2 grid was measured to place ZERO graves
                 # (every cell failed is_clear), so the garden never stood. Try the far side

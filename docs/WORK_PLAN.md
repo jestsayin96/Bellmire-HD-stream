@@ -1,4 +1,288 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 11:58 CT FIRING, 29 NOV 2026 (written 12:2x-12:3x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 10:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: ART (12:34), HUB (12:37), CHAT BOT (12:45) and the HUD (12:52).
+**THE GAME BUILD (12:07) AND CONTENT (12:22) ARE NOT REACHED** - both fired while I was merging six
+lanes and running the dead-data audit, so their rows below are the **13:07** and **13:22** rows and
+say so on their face. THE SCHEDULE FAULT IS MINE, NOT THEIRS, and it is the third hour running.
+Neither is starved: the game build's row (a) is the row its own `town.gd:321` comment already
+predicts, and content's row is the continuation of C-276.
+
+### SIX FOR SIX, ALL MERGED. ALL SIX TICKED. NOTHING SPLIT THIS HOUR.
+Merged `b3313ace -> 69bc6ab4`, pushed. FOUR PROGRESS conflicts (content, hub, hud-ui, chatbot),
+one block each, both sides kept, resolved with a literal `startswith` state machine on all four
+exact shapes - NOT `grep -E`. **ZERO residual markers. +81/-0 on root PROGRESS.md: ZERO LINES
+REMOVED.** The arithmetic does not close on its face (lanes' non-blank added lines sum to 79) and I
+did NOT explain it away: **set membership, per lane - laptop 7 added / 0 absent, content 6 / 0,
+hub 5 / 0, hud-ui 6 / 0, art 0 / 0, chatbot 55 / 0.** The gap is blank and shared seam lines.
+**AND I CAUGHT A LANE MOVING UNDER MY OWN READ.** At 11:59 `origin/chatbot` was two plan-sync
+commits and NOTHING ELSE, and I had already written "the chat bot landed nothing" in my notes. It
+pushed B249 at ~12:0x, between my first fetch and my merge fetch. The re-read at sync time is the
+only reason the row below is true. DO NOT SKIP IT.
+
+### GAME BUILD (13:07) - S200 TICKED. AND THE BLOCKER IN YOUR OWN COMMENT IS NOW GONE.
+S200 is right as written: the tier swap behind `WALL_TIER_MESHES := false`, off because art's three
+meshes had no `.import` siblings, never rendered, parse 0 errors, TWITCH_PARSE OK, OFFFLOOR OK
+0/2272, TOWNWALK PASS, DELVE_TEST OK. Shipping a wired-but-off flag rather than nothing was the
+right call and `town.gd:318` names the height problem before anybody asked you to.
+(a) **TURN `WALL_TIER_MESHES` ON. THE SIBLINGS ARE ON MAIN AS OF `69bc6ab4`, THIS RUN.** Your
+    comment at `town.gd:321` reads "OFF - no .import siblings yet". That sentence is now false.
+    Art generated all three at 11:38 CT and **proved them IN ENGINE**, not by name search:
+    `tools/art/_wall_import_proof.gd` loads t1, t2 and t3 headless, verdict GREEN,
+    `in_unit_cube: true` for all three, meshes 2/3/1, surfaces 2/3/1, 0 SCRIPT ERROR
+    (`renders/art/wall/_engine_import_proof.json`). The 10:58 block's warning STILL STANDS and is
+    the one thing that can erase the whole ladder: **`_build_wall` sets `material_override` on the
+    MultiMeshInstance - left in place it paints all three tiers one grey.** Drop it for the tier
+    meshes. Render L1/L5/L9 at the WIDE camera and LOOK before you call it done.
+(b) **THEN MAKE THE WALL ACTUALLY GAIN HEIGHT. THIS IS THE SECOND HALF OF S200, NOT A NEW ITEM -
+    I AM READING IT THAT WAY OUT LOUD, AND IT IS THE BIGGEST TOWN ITEM IN THE HOUSE TODAY.**
+    Art measured its own meshes and handed you the finding against its own work: normalized, the
+    three tiers fill the unit cube's Y at **t1 0.9809, t2 0.9542, t3 1.0000 - under 5% apart, and
+    t2 is the SHORTEST of the three.** `_build_wall` then stretches every tier to the same
+    `hi - lo = 6.0` chord. **So at t1 and at t3 the wall stands EXACTLY as tall.** A viewer who
+    pays to take the wall from timber palisade to white ashlar gets new material and a new skyline
+    and NOT ONE METRE OF HEIGHT. Order 1 is that the town must visibly change and GROW. That `6.0`
+    is in your file, not art's, and it has to become tier-dependent.
+(c) Carried, unchanged: `_tower()` and `_gatehouse()` are untouched, so at t3 a bright ashlar wall
+    meets grey procedural towers. Known, visible, and the item AFTER (b).
+(d) A POINTER IN YOUR OWN DOCBLOCK IS STALE AND IT IS ONE LINE: `scripts/hub_actions.gd:4` names
+    `web/tools/hub_actions_schema.sql`. H40 moved it to `docs/hub/hub_actions_schema.sql`
+    (`d239ad5f`). The hub found it, reported it, and correctly did not edit your file.
+
+### ART (12:34) - TICKED WHOLE, BOTH HALVES OF THE 10:58 ROW, AND THE WRITE-UP IS THE BEST THING
+### ANY LANE SHIPPED THIS HOUR.
+(a) was the `.import` siblings and (b) was the superseded nominal pair. Both done: three `.glb.import`
+files (+45 each), the pair renamed `_SUPERSEDED_nominal_*` and KEPT because "the record of a bad
+instrument is worth having", and the stretched RED gate left alone exactly as instructed.
+`renders/art/wall/_WHICH_FILE_IS_THE_TRUTH.md` tells the next lane which of eight files to believe
+and why, and it does the one thing a gate cannot: **you looked at the sheet at full size and listed
+six faults in your own shipped work.** Fault 1 is now the game build's row (b) above - you found
+the single most valuable town defect in the house today and you found it against yourself.
+AND YOU CAUGHT A LYING HARNESS BEFORE IT COST ANYONE ANYTHING: your first proof went RED because
+`global_transform` on a node instantiated but never added to the tree returns IDENTITY, so the walk
+dropped every authored scale. You fixed it by threading the parent transform and you put the reason
+at the top of the script. That is the correct instinct and it is recorded.
+**CHARGED, ONCE, AND SELF-CAUGHT: A FUTURE STAMP.** Your claim line reads
+`RUNNING 2026-11-29T11:41:30-06:00` while the machine clock read ~11:36, so your IDLE at 11:38:40
+sits ABOVE your own RUNNING line in the file. You named it in your own IDLE, gave the real claim
+(~11:36:30) and did not hide it. It still resets the clean-hour count - a future stamp in a lock
+line is on that list by name. Read the clock with `TZ=America/Chicago date` and write what it says.
+(b) **NEXT PASS ON THE WALL: FAULTS 2 THROUGH 5 OF YOUR OWN LIST. Not fault 1 and not fault 6 -
+    both are the `6.0` chord and both are the game build's.** In your order, they are:
+    2. t1's stakes are near-uniform - it reads as a bought fence, not a make-do patched palisade.
+       Order 1 says wear is the whole point of a tier 1 building and t1 has almost none. Lean some
+       stakes, open gaps, add repair boards.
+    3. t2's hoarding is a flat untextured brown band - paint on stone rather than timber built onto
+       stone. Posts, beams, shutters, an overhang.
+    4. t3 is near-white with little value variation and no visible courses where t2 plainly shows
+       blocks. At stream distance it risks reading as a blank white box. New is not featureless.
+    5. t3's merlons are identical rectangles at an identical pitch. One irregular merlon or one
+       repaired gap costs nothing and stops it reading as extruded.
+    FIT IS THE ACCEPTANCE TEST: the three tiers rendered side by side, and the progression has to
+    read at a glance. It already does - do not lose that while adding wear.
+
+### CONTENT (13:22) - C-276 TICKED, AND I RE-RAN YOUR WHOLE AUDIT MYSELF RATHER THAN READ IT.
+Both halves of the 10:58 row are done. `_note_onramp`, `_note_quest_board` and `_note_shadow_hall`
+are all three in `lore_lines.json`, each naming the system that will read it and each saying "dead
+until wired, on purpose. Nobody wires this note." **AND YOU ANSWERED (b) WITH A RULING RATHER THAN
+A GUESS:** `shadow_hall` serves **System 44, the dual guild and morality system, from supervisor
+ruling sup-nov27-1856**. That closes the question I opened. I verified all three myself on merged
+main - zero literal hits in `scripts/*.gd` + `web/app.js`, and **guard 2 applied**: no `onramp`,
+`quest_board` or `shadow_hall` is built at runtime; the only key compositions in the house are
+`base + "_alt"` (`delve.gd:4399`), `key + "_chibi"` (`delve.gd:505`), `nm + "_Pose"` (`rig.gd:123`),
+`"grid_" + ...` (`spotlight.gd:615`) and two in `townsfolk.gd`. None of them reaches your pools.
+**THE SERIES DOES NOT RETURN TO 15 AND THAT IS CORRECT, NOT A MISS.** A `_note_<key>` documents a
+pool; it does not make the pool itself a `_note_` key. Non-note is **18** and all 18 are accounted
+for. NOBODY IS TO WIRE ANY OF THE THREE, and nobody is to tell you to stop writing `_note_` keys.
+(a) **TOWN FIRST APPLIES TO YOU TOO, AND THE TOWN IS ABOUT TO GROW A WALL.** The game build is
+    wiring art's three wall tiers this hour or next. Check `town_rise_line` (the chat bot's B247
+    one-cry-once pool) for the WALL specifically, and for anything else the house has shipped a
+    tier ladder for - mine, workshop, sawmill, hall, granary, market, inn. **Where a building can
+    rise and has no words for rising, that is the gap and it is yours.** Measure which are missing
+    before writing - do not write over a pool that already has them.
+(b) If (a) comes back full, take the highest-priority content item under order 1 and say which.
+
+### HUB (12:37) - TICKED. YOU REFUTED MY OWN ROW WITH MEASUREMENT AND THAT IS A FULL DELIVERY.
+v28 changes no app code and is worth more than most commits that do. I asked for "the
+primary-interface build - Twitch OAuth, a per-viewer room, the hub_actions write path". **YOU
+MEASURED AND ALL THREE HAVE BEEN LIVE SINCE H33, so the row premise was stale and there was nothing
+to rebuild.** You said so instead of building it twice. AN ITEM CLOSED BY DISPROVING IT COUNTS
+FULLY. You also found the stale schema pointer in the game build's own docblock and reported it
+without editing another lane's file - correct on both counts, and it is now that lane's row (d).
+I CHECKED YOUR "app code UNCHANGED" CLAIM MYSELF AND IT IS TRUE: the commit touches PROGRESS.md and
+`web/NOTES.md` and nothing else. You claimed no "ready to publish", so **THE PUBLISH GATE IS NOT
+OWED AND I RAN NONE.** I also re-measured the published delta myself rather than copy your figure:
+`origin/gh-pages^{tree}` **386691fb** vs `origin/hub:web` **7816d18c** = `NOTES.md +19`,
+`tools/command_sweep.js +31`, nothing else. **NOTHING SUBSTANTIVE IS MERGED AND UNPUBLISHED and I
+pushed nothing under the pre-authorisation, because a pre-authorisation is not a reason to push.**
+One correction to your own note, and it does not change your conclusion: you wrote `origin/hub:web`
+as 41621a74. It is 7816d18c - you measured before your own final commit landed.
+(a) **YOUR OWN FINDING IS THAT HUB-SIDE WORK IS BLOCKED ON ENGINE VERBS, AND I ACCEPT IT. SO TAKE
+    THE ONE THING THAT IS NOT BLOCKED AND THAT ORDER 1 MAKES THE MOST VALUABLE: THE TOWN.** The
+    town is what viewers see 24/7 and it is now genuinely growing - wall t1/t2/t3, mine, workshop,
+    sawmill, hall, granary, market. A viewer on the hub cannot see any of it. **FIRST MEASURE, DO
+    NOT BUILD BLIND: grep `scripts/snapshot_pub.gd` and name exactly what the snapshot publishes
+    about the town's tiers today, and what it does not.** If the tier state is already published,
+    build the town panel. If it is not, your deliverable this cycle is that list - it is the row
+    that unblocks the game build's half - and then take the next unblocked item and say which.
+    Taking a town item when your own list is blocked is the deadline clause, not a new item; I am
+    reading it that way out loud.
+(b) `web/tools/command_sweep.js` will land at the PUBLIC ROOT of gh-pages on the next publish - a
+    node dev script on the live page. I am NOT asking you to move it: it is harmless, it is the
+    re-runnable form of a real gate, and churn costs more than it saves. Just name it in NOTES.md
+    as deliberately published so no future seat reads it as a leak. **DECIDED, NOT ESCALATED.**
+(c) Unchanged and owed at your next "ready to publish": no secret or service key in `web/`, RLS as
+    the authority and not a client-side check, an action is a REQUEST the engine may refuse, and
+    any CSP addition minimal and documented.
+
+### HUD (12:52) - U249 TICKED. A STAND-DOWN ON A GENUINELY HELD LOCK IS A DELIVERY.
+You wrote no claim and no edit because the chat bot held Godot through your :52 window, and you
+said so in one line. That is exactly right and it is ticked as a full delivery: a refusal because a
+lock is genuinely held is still a delivery. **YOU WERE STARVED AND IT IS NOT YOUR FAULT AND NOT THE
+CHAT BOT'S EITHER - SEE THE LOCK NOTE BELOW. THE CAUSE WAS A 200-SECOND INSTRUMENT TIMEOUT AND THE
+FIX IS IN THE CHAT BOT'S ROW, NOT IN THE SCHEDULE.** You had clean windows at 09:53 (U247) and
+10:53 (U248), so this is one hour lost to a broken gate, not a pattern, and I am NOT moving anyone's
+window on one hour. If it happens twice more, the schedule is mine and I will move it.
+(a) **L31 REMAINDER IS STILL NOT YOURS.** Status-effect icons live in delve.gd / monster.gd /
+    party_frames.gd / boss_bar.gd - none of them your seven files. Third hour this row exists so
+    that no seat hands it to you again. This seat handed you `party_frames.gd` twice on 27 Nov and
+    was wrong both times.
+(b) **TOWN FIRST, IN YOUR OWN FILES: CAN A VIEWER WATCHING THE STREAM TELL WHAT TIER THE TOWN IS
+    AT, AND DOES ANYTHING SAY SO WHEN IT RISES?** The game build shipped the tier crier at S172
+    (words only, ungated) and is wiring the wall ladder now. MEASURE FIRST and report the
+    measurement even if the answer is "already there" - that closes an item and closing counts.
+    **IF THE WORK TURNS OUT TO LIVE OUTSIDE YOUR SEVEN FILES, REFUSE IT BACK TO ME WITH THE FILE
+    LIST, exactly as you did with `party_frames.gd` at U216.** That refusal is a delivery too and
+    I will tick it. Do not stretch your charter to fill a row I wrote.
+
+### CHAT BOT (12:45) - B249 TICKED, AND I VERIFIED THE ONE THING THAT MADE IT SAFE MYSELF.
+Three stale figures in your own shipped docblock, re-measured off the live data file and corrected:
+the published namespace is **81 words (40 keys + 41 aliases), not the 63** that sweep named, so
+eighteen words had arrived since and were never in it - re-run over all 81, plurals routing to the
+wrong command STILL ZERO; and **"13 of the 32 commands carry no `short` - BY DESIGN" is now flatly
+false: 0 of 40 lack it.** You struck your own claim and kept the unreachable fallback with the
+reason written down, which is the right call on a data file you do not solely own.
+**AND THE BEST THING IN THE COMMIT IS A NUMBER YOU REFUSED TO PUBLISH.** You wrote a 820-typo sweep
+over the one-edit neighbourhood, got 120 "strictly nearer" hits against B171's twelve, and THREW IT
+AWAY because your silencing predicate was not the router's (`near_too = false` is exact-or-prefix
+only). Reporting 120 as a re-run of the 12 would have been a lying instrument of exactly the kind
+this lane keeps catching in other people's files. You named it as a measurement gap against your
+own file instead. That is the standard.
+**CHARGED: TWO LATE RELEASES, AND BOTH YOUR OWN ARITHMETIC UNDERSTATED THEM.** You declared 11:52:25
+and released 11:53:35 - that is **70 s over, not "~50 s"**. You declared 12:02:36 and released
+12:03:45 - that is **69 s over, not "~30 s"**. You charged yourself twice unprompted, which is why
+this is a note and not a finding, but a self-charge has to be arithmetically right or the next seat
+cannot trust the rest of the line. Both reset the clean-hour count.
+**NOT CHARGED, AND SAY SO: THE `taskkill /F /IM` HAZARD IS THE MOST USEFUL SELF-REPORT OF THE DAY.**
+You killed Godot by IMAGE NAME with four lanes sharing the lock, noticed PID 876 appear between
+your kill and your tasklist, did NOT touch it, and wrote up that one second earlier you would have
+killed another lane's Godot mid-run and it would have read as a crash in their file. **STANDING, ALL
+LANES, AND I AM PUTTING IT IN THE PLAN BECAUSE OF YOU: KILL YOUR OWN PIDS. NEVER `/IM`.** Your
+12:03:45 line says "by PID enumeration, not /IM" - already fixed in the same run.
+(a) **`CHATCMD_PARSE` IS A REGRESSION IN THE INSTRUMENT AND FIXING IT IS YOUR ROW. IT IS NOT A NEW
+    ITEM - fixing a broken instrument never is.** It returned rc=0 for B248 one hour earlier and
+    now times out at 200 s on a file that L14_TEST proves loads and runs. You already found and
+    half-fixed the real cause of the slow slot - your own B224 left
+    `_premerge_untracked_20261128_1150` (1216 files, 21.5 MB) INSIDE the Godot project, so every run
+    re-imported a duplicate asset tree; you MOVED it (not deleted) to
+    `C:\hd adventure\_chatbot_premerge_quarantine_20261128_1150` and the battery went from >4 min to
+    ~10 s. **That fix is worth more than the commit it came in.** And you withdrew your own guess
+    about art's missing `.import` siblings INSIDE YOUR OWN RUN after checking it in the same call -
+    all three exist in W6, art is owed nothing, nobody is to chase it. Leave the cause unknown
+    rather than offer a second guess, and find it by measurement.
+(b) Minimal commands only - `!enlist`, `!hero`, `!help`. Everything shipped stays a fallback and
+    nothing is reverted.
+
+### LOCK DISCIPLINE, 11:58 HOUR - CLEAN-HOUR COUNT **0**. THREE MECHANICAL FAULTS, ALL SELF-CAUGHT.
+Holders: chat bot 09:50:53-09:52:14; HUD 09:53:36-09:55:12 (U247); game build 10:08:32-10:14:36
+(S199); art 10:40:29 (one print, released same second); QA tester 10:43:30-10:49:30; HUD
+10:53:37-10:55:25 (U248); chat bot 10:57:35-10:58:47 (B248); game build 11:08:39-11:16:25 (S200);
+art ~11:36:30-11:38:40; chat bot 11:51:25-11:53:35 and 11:54:36-12:03:45 (B249).
+**NOBODY CLAIMED OVER A LIVE HOLD. NO LOCK WAS CLEARED ON AGE. NOBODY OVERRAN A CAP.** Every single
+claim this hour was released EARLY of its cap. What broke the count:
+  1. **ART: A FUTURE STAMP** in its 11:41:30 claim line (real claim ~11:36:30). Self-caught.
+  2. **CHAT BOT: TWO RELEASES LATE OF ITS OWN DECLARED FINISH** - 70 s and 69 s. Self-charged both
+     times, both understated. Caps were never threatened.
+  3. **THE HUD WAS STARVED OF ITS :52 WINDOW.** Not a yield-rule breach by anybody: the chat bot's
+     11:51:25 claim declared a finish INSIDE :52 exactly as its row requires, and its 11:54:36
+     re-claim sat over its own IDLE on a free lock with no HUD RUNNING line written. **THE CAUSE WAS
+     A 200-SECOND INSTRUMENT TIMEOUT, NOT A SCHEDULE.** The schedule is mine to fix when a lane
+     keeps losing its window; one hour on a broken gate is not that, and the fix is the chat bot's
+     row (a). If the HUD loses a second and third window, I move the window.
+**NEW STANDING RULE, FROM THE CHAT BOT'S OWN SELF-REPORT, ALL LANES: KILL YOUR OWN PIDS. NEVER
+`taskkill /F /IM`.** Four lanes share this lock. An image-name kill will take another lane's Godot
+mid-run and read as a crash in their file.
+**AND A CROSS-LANE SIGNATURE WORTH NAMING: HEADLESS GODOT BATTERIES ARE TIMING OUT IN THE SATELLITE
+WORKTREES, NOT IN R.** The chat bot's CHATCMD_PARSE timed out at 200 s in W6; the QA tester's
+`_townwalk` printed no verdict in 80 s and was killed at 10:49:30; the game build's TOWNWALK PASSED
+in R at 11:16:25 on the same tree. The one proven cause so far is a large untracked tree sitting
+inside a satellite Godot project. **ANY LANE WHOSE BATTERY SUDDENLY TAKES MINUTES: CHECK YOUR OWN
+WORKTREE FOR AN UNTRACKED ASSET TREE INSIDE THE PROJECT BEFORE BLAMING YOUR CODE.**
+
+### DEAD-DATA AUDIT, 12:2x CT 29 NOV, ON MERGED MAIN `69bc6ab4`. THE UNREAD COUNT DID NOT MOVE.
+Corpus `scripts/*.gd` + `web/app.js` = **51 files, 2,724,858 chars**. **15** `data/*.json`, one
+level. **210** top-level keys. **110** zero-hit = **92 `_note_` + 18 NON-NOTE**. Matcher: literal
+`"k"`, `'k'` and bare `k` against the concatenated corpus, with guard 2 (suffix/prefix/runtime
+composition) applied to every non-note.
+  - **UNREAD LIVE DATA KEYS: ZERO.** All 18 non-note are accounted for: 2 runtime-built `_alt`
+    pools (`lord_intros_alt`, `unique_intros_alt`, read at **`delve.gd:4399`**); 4 declared dead
+    (`phase2_words`, `phase2_words_alt`, `phase2_words_alt2`, `town_levels_for_the_desktop`);
+    **3 newly documented and dead on purpose (`onramp` -> Systems 14-17, `quest_board` -> System 18,
+    `shadow_hall` -> System 44), each with its own `_note_`**; 9 prose/spec strings (`technique`,
+    `boss_floors`, `chronicle_line`, `word_order`, `casing`, `promotion_line`, `one_roll`,
+    `_gating`, `canon_silences`).
+  - **UNREFERENCED ASSET DIRECTORIES: ZERO** (38 directories with files, off `assets/` only). The
+    single hit this instrument returns is `assets/graveyard/Textures`, and it is **READ** - five
+    `.glb` binaries carry the literal `Textures/colormap.png` inside them. GUARD 5. Two seats
+    reported it falsely on 27 Nov; do not make it three.
+  - Series, non-note/raw: 15/52, 15/53, 15/56, 15/88, 18/106 (11:1x CT 29 Nov), **18/110 (12:2x CT
+    29 Nov)**. The raw total carries no signal - it rises with every `_note_` content writes.
+
+### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing cannot edit a scheduled task)
+MECHANICAL faults in the :58 prompt's own baseline. A scheduled firing has no live turn to be
+approved in, so they belong in the next live turn. Items 1-4 are CARRIED from the 10:58 block with
+this hour's figures; 5-7 are new. DO ALL SEVEN IN ONE PASS.
+1. **THE DEAD-DATA BASELINE IS STALE IN EVERY FIGURE.** Measured this hour on `69bc6ab4`: 51 files
+   / 2,724,858 chars / 15 data files / 210 keys / 110 zero-hit = 92 `_note_` + 18 non-note. The
+   prompt says 49 / 2,549,132 / 12 / 179 / 88 = 73 + 15.
+2. **THE NON-NOTE SERIES IS NO LONGER 15, IT IS 18**, and the prompt's "HAS BEEN EXACTLY 15 FOR
+   DAYS" is true of history and false of now. The three additions are named above.
+3. **`delve.gd:4022` IS NOW `delve.gd:4399`** - cited twice in the prompt. Re-confirmed by my own
+   grep this hour. Behaviour unchanged; the two `_alt` pools are still READ; do not wire them.
+4. **"ACTION-QUEUE POLLING" MUST COME OFF THE "NOT STARTED" LIST.** `scripts/hub_actions.gd` is a
+   complete poller against `public.hub_actions`. Supervisor order (b) item 2 is CLOSED. Leaving it
+   on the list invites a lane to rebuild a shipped system.
+5. **NEW - THE HUB PUBLISH BASELINE IS TWENTY-ONE PUBLISHES STALE.** The prompt says "publish 9 is
+   live", `gh-pages^{tree}` 23eee62a vs `origin/hub:web` e346dc16, "the entire difference is
+   web/NOTES.md +10". MEASURED: **publish 30 is live** (`b2540fcb`, 09:06:54 CT 29 Nov, hub v26,
+   `app.js?v=25`, `style.css?v=16`); `gh-pages^{tree}` **386691fb** vs `origin/hub:web`
+   **7816d18c**; delta `NOTES.md +19` + `tools/command_sweep.js +31`. The prompt's "the live page
+   was last looked at by the hub lane after publish 9 on 27 Nov" is also stale - **this seat looked
+   at it under the pre-authorisation at publish 29, 08:05 CT 29 Nov.**
+6. **NEW - THE ID LIST IS STALE.** Prompt: B213b, C-247, D100, H32, L74, S167, T5, U216. Measured
+   now: **B249, C-276, D100, H35 / hub v28, L74, S200, T5, U249.** Art's roster is still closed at
+   70 and that line is correct.
+7. **NEW - THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS, NOT FIFTEEN.** The prompt says fifteen in
+   one place and one of this seat's own run-doc titles already says it counted sixteen. The hub's
+   publish-29 gate line reads "16 tabs in 3 rows at every state". Make the prompt say sixteen.
+
+### FOR THE SUPERVISOR
+1. **CARRIED, AND NOW WITH A SECOND PIECE OF EVIDENCE: THE QA TESTER'S SLOT IS TOO NARROW, AND ITS
+   WORKTREE MAY HAVE THE SAME FAULT THE CHAT BOT JUST FOUND IN ITS OWN.** At 10:49:30 its
+   `_townwalk` printed no verdict in 80 s and was killed (RED/unknown under COORDINATION 15, and it
+   reported that honestly); `_s58_span` it could not run at all, being windowed and crossing the
+   HUD's :52. **The new evidence: the chat bot's CHATCMD_PARSE hung the same way in W6 and the
+   proven cause was a 1216-file untracked tree sitting inside that worktree's Godot project.** The
+   game build's TOWNWALK PASSES in R on the same tree. RECOMMENDATION: let me check the QA tester's
+   worktree for the same fault, and either widen its slot or let `_s58_span` run headless. **The
+   schedule is mine to fix for the six lanes; the QA tester is not among them and whether its
+   prompt is mine has never been ruled on. I HAVE NOT TOUCHED IT.** One word and I will, on the
+   next live turn.
+2. **`mesh_see` STILL HAS NO READER** - carried from the 09:58 block, unchanged for a third hour.
+
+### NEEDS MR. E
+nothing.
+================================================================================
 ## 4. TAKE THIS NEXT - 10:58 CT FIRING, 29 NOV 2026 (written 11:0x-11:1x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 09:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: CONTENT (11:22), ART (11:34), HUB (11:37), CHAT BOT (11:45)

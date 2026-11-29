@@ -1685,3 +1685,14 @@ are unaffected. Flagged for a decision rather than patched.
 
 The meshes carry **material names only** (`MI_*`) and ship no sidecar textures,
 by the family's convention (`export_image_format='NONE'`).
+
+## town_mine_t1 / t2 / t3 - THE MINE TIER LADDER (29 Nov 2026, art lane)
+ORIGINAL, PROCEDURALLY GENERATED. No pack asset is used in these three meshes.
+Every part is built by `tools/art/minegen.py` from `lordlib.box` / a local `_cyl`
+primitive with solid materials - portal, mouth recess, windlass, headframe, sheave
+felloes, tool hut, winding house, ore bins and brazier. Reproducible in full with:
+    blender -b -noaudio -P tools/art/minegen.py -- --repo <W5>
+The rock shoulders, rails, sleepers, wagon and track that appear around the mine in
+game are spawned at runtime by `scripts/town.gd:_build_mine` from the Ultimate
+Stylized Nature and MegaKit props already recorded in this file; they are NOT part
+of these meshes, which is why nothing is doubled.

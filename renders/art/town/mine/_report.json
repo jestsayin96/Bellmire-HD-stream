@@ -1,0 +1,431 @@
+{
+ "when_ct": "29 Nov 2026 06:3x-07:xx CST",
+ "tiers": {
+  "mine_t1": {
+   "tier": 1,
+   "dims_m": [
+    4.02,
+    3.62,
+    3.9555
+   ],
+   "bounds_lo": [
+    -2.01,
+    -0.3,
+    -0.0055
+   ],
+   "bounds_hi": [
+    2.01,
+    3.32,
+    3.95
+   ],
+   "base_z_m": -0.0055,
+   "portal_face_y_m": -0.3,
+   "n_obj": 11,
+   "n_tri": 66,
+   "n_portal_obj": 6,
+   "n_hoist_obj": 0,
+   "n_hut_obj": 0,
+   "n_bin_obj": 0,
+   "n_light_obj": 0,
+   "n_plug_obj": 5,
+   "opening_blockers": [],
+   "front_keep_clear_offenders": [],
+   "plan_radius_m": 3.6431,
+   "plan_radius_worst_obj": "mouth_back",
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_mine_t1.glb",
+   "glb_bytes": 17128,
+   "glb_mb": 0.016,
+   "plug_seen_front": {
+    "px": 62581,
+    "h_px": 313,
+    "w_px": 591,
+    "red_on_empty": false,
+    "hero_h_px": 195,
+    "h_floor_derived": 58
+   },
+   "hoist_seen_three_quarter": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 153,
+    "h_floor_derived": 68
+   },
+   "dress_seen_three_quarter": {
+    "px": 16560,
+    "h_px": 233,
+    "w_px": 283,
+    "red_on_empty": false,
+    "hero_h_px": 153,
+    "h_floor_derived": 45
+   },
+   "mouth_bbox_m3": 32.028,
+   "mouth_part_volume_m3": 3.9904,
+   "mouth_fill_frac": 0.1246,
+   "mouth_max_fill_frac": 0.35,
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true
+   },
+   "solidity_front": {
+    "silhouette_px": 57341,
+    "hole_px": 2246,
+    "hole_frac": 0.0377,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.78,
+   "views": {
+    "front": {
+     "opaque_px": 216144,
+     "border_alpha_px": 0,
+     "subject_moved_px": 86339,
+     "hero_moved_px": 12128,
+     "hero_h_px": 195,
+     "hero_w_px": 155
+    },
+    "three_quarter": {
+     "opaque_px": 171501,
+     "border_alpha_px": 0,
+     "subject_moved_px": 56981,
+     "hero_moved_px": 8080,
+     "hero_h_px": 153,
+     "hero_w_px": 174
+    },
+    "side": {
+     "opaque_px": 326431,
+     "border_alpha_px": 0,
+     "subject_moved_px": 129443,
+     "hero_moved_px": 27758,
+     "hero_h_px": 212,
+     "hero_w_px": 506
+    },
+    "back": {
+     "opaque_px": 213859,
+     "border_alpha_px": 0,
+     "subject_moved_px": 85501,
+     "hero_moved_px": 11366,
+     "hero_h_px": 180,
+     "hero_w_px": 164
+    }
+   }
+  },
+  "mine_t2": {
+   "tier": 2,
+   "dims_m": [
+    10.96,
+    4.8987,
+    4.255
+   ],
+   "bounds_lo": [
+    -5.8,
+    -0.3,
+    -0.005
+   ],
+   "bounds_hi": [
+    5.16,
+    4.5987,
+    4.25
+   ],
+   "base_z_m": -0.005,
+   "portal_face_y_m": -0.3,
+   "n_obj": 27,
+   "n_tri": 180,
+   "n_portal_obj": 3,
+   "n_hoist_obj": 9,
+   "n_hut_obj": 5,
+   "n_bin_obj": 5,
+   "n_light_obj": 0,
+   "n_plug_obj": 5,
+   "opening_blockers": [],
+   "front_keep_clear_offenders": [],
+   "plan_radius_m": 7.4019,
+   "plan_radius_worst_obj": "hut_roof",
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_mine_t2.glb",
+   "glb_bytes": 43604,
+   "glb_mb": 0.042,
+   "plug_seen_front": {
+    "px": 15701,
+    "h_px": 146,
+    "w_px": 251,
+    "red_on_empty": false,
+    "hero_h_px": 99,
+    "h_floor_derived": 29
+   },
+   "hoist_seen_three_quarter": {
+    "px": 4687,
+    "h_px": 153,
+    "w_px": 164,
+    "red_on_empty": false,
+    "hero_h_px": 92,
+    "h_floor_derived": 41
+   },
+   "dress_seen_three_quarter": {
+    "px": 10905,
+    "h_px": 150,
+    "w_px": 359,
+    "red_on_empty": false,
+    "hero_h_px": 92,
+    "h_floor_derived": 27
+   },
+   "mouth_bbox_m3": 32.028,
+   "mouth_part_volume_m3": 3.9904,
+   "mouth_fill_frac": 0.1246,
+   "mouth_max_fill_frac": 0.35,
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true
+   },
+   "solidity_front": {
+    "silhouette_px": 30339,
+    "hole_px": 4069,
+    "hole_frac": 0.1183,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.66,
+   "views": {
+    "front": {
+     "opaque_px": 121025,
+     "border_alpha_px": 0,
+     "subject_moved_px": 42705,
+     "hero_moved_px": 3264,
+     "hero_h_px": 99,
+     "hero_w_px": 61
+    },
+    "three_quarter": {
+     "opaque_px": 131701,
+     "border_alpha_px": 0,
+     "subject_moved_px": 35959,
+     "hero_moved_px": 2875,
+     "hero_h_px": 92,
+     "hero_w_px": 81
+    },
+    "side": {
+     "opaque_px": 478905,
+     "border_alpha_px": 0,
+     "subject_moved_px": 149891,
+     "hero_moved_px": 22029,
+     "hero_h_px": 175,
+     "hero_w_px": 369
+    },
+    "back": {
+     "opaque_px": 117505,
+     "border_alpha_px": 0,
+     "subject_moved_px": 41919,
+     "hero_moved_px": 3046,
+     "hero_h_px": 89,
+     "hero_w_px": 69
+    }
+   }
+  },
+  "mine_t3": {
+   "tier": 3,
+   "dims_m": [
+    12.36,
+    5.4,
+    8.6946
+   ],
+   "bounds_lo": [
+    -7.2,
+    -0.3,
+    -0.005
+   ],
+   "bounds_hi": [
+    5.16,
+    5.1,
+    8.6896
+   ],
+   "base_z_m": -0.005,
+   "portal_face_y_m": -0.3,
+   "n_obj": 67,
+   "n_tri": 414,
+   "n_portal_obj": 6,
+   "n_hoist_obj": 35,
+   "n_hut_obj": 8,
+   "n_bin_obj": 10,
+   "n_light_obj": 1,
+   "n_plug_obj": 5,
+   "opening_blockers": [],
+   "front_keep_clear_offenders": [],
+   "plan_radius_m": 8.8233,
+   "plan_radius_worst_obj": "wind_roof",
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_mine_t3.glb",
+   "glb_bytes": 105112,
+   "glb_mb": 0.1,
+   "plug_seen_front": {
+    "px": 12313,
+    "h_px": 144,
+    "w_px": 211,
+    "red_on_empty": false,
+    "hero_h_px": 89,
+    "h_floor_derived": 26
+   },
+   "hoist_seen_three_quarter": {
+    "px": 13190,
+    "h_px": 284,
+    "w_px": 305,
+    "red_on_empty": false,
+    "hero_h_px": 84,
+    "h_floor_derived": 37
+   },
+   "dress_seen_three_quarter": {
+    "px": 21724,
+    "h_px": 201,
+    "w_px": 490,
+    "red_on_empty": false,
+    "hero_h_px": 84,
+    "h_floor_derived": 25
+   },
+   "mouth_bbox_m3": 32.028,
+   "mouth_part_volume_m3": 3.9904,
+   "mouth_fill_frac": 0.1246,
+   "mouth_max_fill_frac": 0.35,
+   "sheave_solidity_side": {
+    "silhouette_px": 4801,
+    "hole_px": 4482,
+    "hole_frac": 0.4828,
+    "red_on_empty": false
+   },
+   "sheave_min_hole_frac": 0.3,
+   "light_seen_front": {
+    "px": 77,
+    "h_px": 9,
+    "w_px": 9,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 49232,
+    "hole_px": 9261,
+    "hole_frac": 0.1583,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.62,
+   "views": {
+    "front": {
+     "opaque_px": 132796,
+     "border_alpha_px": 0,
+     "subject_moved_px": 60903,
+     "hero_moved_px": 2703,
+     "hero_h_px": 89,
+     "hero_w_px": 56
+    },
+    "three_quarter": {
+     "opaque_px": 143567,
+     "border_alpha_px": 0,
+     "subject_moved_px": 57737,
+     "hero_moved_px": 2458,
+     "hero_h_px": 84,
+     "hero_w_px": 74
+    },
+    "side": {
+     "opaque_px": 466727,
+     "border_alpha_px": 0,
+     "subject_moved_px": 209745,
+     "hero_moved_px": 17159,
+     "hero_h_px": 156,
+     "hero_w_px": 306
+    },
+    "back": {
+     "opaque_px": 126226,
+     "border_alpha_px": 0,
+     "subject_moved_px": 61204,
+     "hero_moved_px": 2535,
+     "hero_h_px": 111,
+     "hero_w_px": 226
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "monotonic",
+ "why_monotonic": "unlike the sawmill, this family DOES grow in height and that is the point: a sagging lintel at 3.6 m, a windlass drum at 2.6 m over the same portal, then a 7.1 m headframe with a sheave on top. If the silhouettes are not monotonic the ladder has not been built, so growth is GATED rather than waived.",
+ "chosen_over": {
+  "workshop": "NOT art work and NOT re-made here: town_workshop_t1/t2/t3 are ALREADY SHIPPED on origin/main with a report and a side-by-side sheet, and town.gd declares no WORKSHOP_TIER_MESHES. It is the only family of fifteen with meshes and no flag. That is a WIRING row for the game build and it is in the summary.",
+  "range_and_farm": "content has written tiers for both, so the sawmill's test does not separate them. What does: _build_range is a 26 m shooting lane with four separate butts and _build_farms is a loop over N farmsteads, while _build_mine is ONE structure on ONE anchor with ONE facing and its own _site() registration - the only one of the three a tier mesh can be swapped onto the way the sawmill's was.",
+  "the_town_gate": "the most visible unladdered thing in the town and I did NOT take it: _build_wall builds one stone lintel and two cylinder towers at EVERY level with no level term, while wall_parts' own comment promises 'D3: palisade -> stone'. But content has written no gate or wall entry in town_buildings at all, so building it would be inventing its wear - exactly what sawmillgen refused for the granary. One line in the summary for the supervisor."
+ },
+ "contract": {
+  "mouth_face_y_m": -0.3,
+  "clear_w_m": 3.0,
+  "clear_h_m": 3.4,
+  "post_x_m": 1.75,
+  "lintel_z_m": 3.85,
+  "plot_radius_m": 9.0,
+  "keep_clear_x_m": 2.5,
+  "source": "every number read off scripts/town.gd _build_mine on origin/main this run: the plug _box(3.0,3.4,4.0), the posts at +-side*1.75 + face*0.3, the lintel _box(4.1,0.4,0.45) at z g+3.85, the clearance _objs.append([best, 9.0]) and the work site _site(best + face*3.0, best - face*1.2).",
+  "why_mouth_anchored": "town.gd derives the miner's work spot from the anchor. A mouth that moved on a tier swap would move the man and re-cut his path at level-up, so the opening is fixed and the works grow backwards and upwards."
+ },
+ "see_through_cap": {
+  "mine_t1": 0.78,
+  "mine_t2": 0.66,
+  "mine_t3": 0.62
+ },
+ "not_meshed_on_purpose": [
+  "the rock shoulders and the crag above the mouth - town.gd spawns 16 Rock_Medium_1/2/3 round the anchor at runtime, and baking them would double them exactly as baking the sawmill's plank stacks would have.",
+  "the rails, sleepers, the wagon, the pebbles and the dirt track up from the east road - _build_mine lays all of them at every level, in front of the mouth, which is why the FRONT KEEP-CLEAR gate exists.",
+  "the miner - town.gd spawns townsfolk; what is meshed is the work, not the man."
+ ],
+ "redproof_empty_frame": {
+  "opaque_px_subject_hidden": 273421,
+  "moved_px_against_itself": 0,
+  "gate_went_red": true,
+  "why": "a frame with every subject hidden MUST fail the subject-moved gate; if it passes, the gate cannot see an absent subject and the sheet's green means nothing. The ground and the hero are still in this frame on purpose - that is what makes it a real negative and not an empty canvas."
+ },
+ "sheet": {
+  "path": "renders/art/town/mine/_tiers_side_by_side.png",
+  "opaque_px": 324670,
+  "subject_moved_px": 179014,
+  "border_alpha_px": 0,
+  "label_px": {
+   "mine_t1": 2684,
+   "mine_t2": 2648,
+   "mine_t3": 3604
+  },
+  "silhouette": {
+   "mine_t1": {
+    "px": 23520,
+    "h_px": 155,
+    "w_px": 171
+   },
+   "mine_t2": {
+    "px": 41335,
+    "h_px": 177,
+    "w_px": 376
+   },
+   "mine_t3": {
+    "px": 80471,
+    "h_px": 337,
+    "w_px": 465
+   }
+  },
+  "spans": [
+   [
+    "mine_t1",
+    0.0,
+    4.02
+   ],
+   [
+    "mine_t2",
+    6.22,
+    17.18
+   ],
+   [
+    "mine_t3",
+    19.38,
+    31.74
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

@@ -26017,3 +26017,4 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - NO NEW DATA FILE. WIRING: none beyond data - town_tiers.gd reads landmarks.<family>.tiers; bellmire.json site_001 already carries lm_sawmill. No *_growth key needed (same shape as C-262 note).
 - VALIDATION OK: lore_lines.json parses; recursive subset check vs pre-edit copy passed (every pre-existing key unchanged); new entries match the granary/watermill shape.
 - Next content: C-264.
+- hub 21:5x: live look at publish 20 - v=15/v=11 served, 16 tabs in 3 rows unclipped, console 0 entries, snapshot 6 h old. web/ unchanged; no READY TO PUBLISH claim.

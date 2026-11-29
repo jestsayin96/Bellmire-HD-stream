@@ -1136,3 +1136,13 @@ Hostile-name test not owed (web/ unchanged). Live-dot colour unchanged. NOT clai
 - Owed from a human: one real Twitch sign-in on the live page, file a request, confirm the row, then the engine's poll. No web/ file changed this run. NOT claiming READY TO PUBLISH.
 
 - 28 Nov 16:5x CT (H40): moved web/tools/_room_h33.js.txt and web/tools/hub_actions_schema.sql to docs/hub/ (git mv, content byte-identical) at the team lead's request, so web/ is only the public site. Earlier entries above that cite web/tools/hub_actions_schema.sql are history; the file now lives at docs/hub/hub_actions_schema.sql. No app.js/style.css/index.html change.
+
+## 28 Nov 21:5x CT - live look at publish 20 (built-in browser)
+- Live page serves app.js?v=15 and style.css?v=11, CSP meta present, console empty (0 entries).
+- Section bar: 16 tabs, 3 rows in the screenshot, none clipped (scrollWidth>clientWidth count 0).
+  Geometry numbers from the hidden pane read viewport 0x0, so the row count is from the picture, not the numbers.
+- Honest state shown: "Last word from the town 6 hours ago (03:11 PM)" - still no fresh snapshot since 15:11 CT.
+- H42 wording is in the served source (QUEUE_CAP=20 pre-check, "refused" message); signed-in only, so NOT seen rendered.
+- Fetching app.js from the page is refused by CSP connect-src (as designed), so greps were run on the worktree copy:
+  innerHTML code sites = 2 (lines 258, 304, page-owned literals); no outerHTML/insertAdjacentHTML/document.write/eval/new Function in code.
+- AUTH_KEY in app.js decodes to role "anon" (the public key), no service key in web/.

@@ -1322,3 +1322,38 @@ lattice openings tracked in `docs/art/TOWN_OPENING_LIST.md` (hole fraction
 in `renders/art/town/windmill/_engine_sails_sheet.png` are a render-only proxy
 built from town.gd's own constants, created after the glb export and deleted
 before the next tier.
+
+## THE WORKSHOP TIER LADDER - `town_workshop_t1..t3` (29 Nov 2026, art lane)
+
+Built by `tools/art/workshopgen.py`. The derivation is reproducible from that
+file alone: every pack module is named in a builder, placed on the kit's own
+2 m grid through `chapelgen.bay_loc`, and nothing is edited, retopologised or
+re-textured.
+
+| Asset | Author | Licence | Licence file, read off disk | What this ladder uses |
+|---|---|---|---|---|
+| Medieval Village MegaKit [Standard] | Quaternius | **CC0 1.0 Universal** | `_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt` (read verbatim 24 Nov, entry ~line 703 of this file) | 14 modules, used **UNMODIFIED**: `Wall_UnevenBrick_{Straight, Door_Round, Window_Wide_Round, Window_Thin_Round}`, `Corner_Exterior_Wood`, `Corner_Exterior_Brick`, `DoorFrame_Round_Brick`, `Door_2_Round`, `Window_Wide_Round1`, `Window_Thin_Round1`, `WindowShutters_{Wide_Round_Open, Thin_Round_Open}`, `Roof_RoundTiles_8x12`, `Roof_Front_Brick8` |
+| KayKit Adventurers (hero, RENDER ONLY) | Kay Lousberg | CC0 1.0 | recorded earlier in this file | the knight stands in the sheet for scale. He is NOT in any exported `.glb`. |
+
+**PROCEDURAL AND THEREFORE ORIGINAL** - no pack geometry is involved in any of
+these, they are `bmesh`/`lordlib` boxes and cones built from measured numbers:
+the t1 stone pad and kerb, the six-post mono-pitch lean-to (boards, plates,
+the out-of-plumb post and its nailed brace), the anvil and its stump, hammer
+and haft, the stone hearth and its emissive coal bed, the timber-and-daub
+smoke hood, the **sign gantry at x +-2.4** (see below), t2's three pitched
+shop roofs and gable boards, the slim brick flues and t3's three chimneys,
+t3's shopfront awning / rail / hung wares / counter, and t3's covered yard
+(piers, beam, lean-to roof, trestle). `granarygen.plinth` and
+`granarygen.door_bands` and `hallgen.lamp` are this house's own prior
+procedural work, already recorded.
+
+**WHY THE PACK'S `Prop_Chimney` IS NOT USED AND A PROCEDURAL FLUE IS.** The
+module is a single 1.0 x 0.95 m stack sized for a two-storey hall, and
+content's words want *three* slim flues on a one-storey row at t2 and
+*chimneys*, plural, at t3. Substituting three of the pack's stacks would have
+put 1 m chimneys on a 3.1 m shop. The flues are therefore original geometry,
+not a pack derivation, and are claimed as such.
+
+**NOTHING IN ANY PACK WAS DOWNLOADED FOR THIS ITEM.** Both packs named above
+were already on disk and already licence-verified in this file; no new pack
+was fetched, so no new licence page needed reading this run.

@@ -1354,6 +1354,28 @@ static func town_rise_line(rows: Array, lvl := 0) -> String:
         else:
             first.append(cry)
     var cries: Array = first + rest
+    # B247: ONE CRY ONCE - the same defect, cause and fix as B246's `!town` climb, one function
+    # over, on the line a viewer actually reads on stream. `town_tiers.changes()` appends one row
+    # PER ENTRY, and `tier_words()` resolves a plain house to its DISTRICT node, so the 61 plain
+    # plots of bellmire.json share EIGHT district criers - and not one entry in that file carries
+    # `tier_at`, so every plot steps on the same clock and a single rise emits each district's
+    # sentence once per plot. Measured on the real files through this function's own arithmetic:
+    #   level 4 -> 5: 48 criers, SEVENTEEN distinct, tail read "And 46 more." (15 unsaid)
+    #   level 8 -> 9: 61 criers, SEVENTEEN distinct, tail read "And 59 more." (15 unsaid)
+    # The printed head was right both times - the REMAINDER was counting repeats, telling viewers
+    # there were 59 things they had not been told about when there were 15. Keyed on the CRIER
+    # text and keeping the first, so `first` still outranks `rest` and a district that rose at two
+    # tiers keeps both sentences; two plots of one district at one tier collapse to the one
+    # sentence content wrote. No crier is reworded and nothing new is cried.
+    var once: Array = []
+    var cried := {}
+    for c in cries:
+        var s := String(c)
+        if cried.has(s):
+            continue
+        cried[s] = true
+        once.append(s)
+    cries = once
     if cries.is_empty():
         return ""
     var head := ("Bellmire is level %d." % lvl) if lvl > 0 else "Bellmire has grown."

@@ -17963,7 +17963,33 @@
     },
     "_note_c263": "C-263: landmarks.sawmill (family id = lm_sawmill minus lm_, district mill, tiers on the shared 1/5/9 clock) plus landmark_events.landmarks.sawmill to_2/to_3. Names and 'see' measurements are art's own register for the pit saw / sawmill / lumberworks (3.2 m and 4.4 m wheels). bellmire.json site_001 already carries lm_sawmill, so town_tiers.gd should read it with no new key. Words only; no wiring is owed by this note.",
     "_note_c267": "C-267: landmarks.windmill.mesh_see and landmarks.workshop.mesh_see (3 lines each, index 0 = tier 1) say what art's meshes ACTUALLY show, from windmillgen.py and workshopgen.py captions; the older `see` lines are untouched. Findings: windmill t3 `see` names a granary and a cart queue the mesh does not carry (lm_granary is its own landmark, the queue is town.gd yard dressing); windmill landmark_events to_2 says the hand mill is kept, but t2 has no hand mill, so to_2_alt drops it. workshop to_3_alt names the three chimneys the mesh carries. Workshop t1-t3 and windmill t1-t2 criers already agree with the meshes. Art notes the engine draws full sails at windmill t1 where there should be none: that is a game-build matter, not words. Zero-hit by design; wire nothing from this note.",
-    "_note_c268": "C-268: closed the two disagreements C-267 found, by rewording two existing lines at the team lead's row (own-finding fix). windmill tiers[2].see no longer names a granary or cart queue (lm_granary and the queue are not in the mesh); landmark_events windmill to_2.crier no longer says the hand mill is kept (t2 has no hand mill). Both now say only what mesh_see already says. card_short untouched: HUD U239 measured 22 and the longest is 22. No new _alt keys (the tier crier has no _alt arm). Zero-hit by design; wire nothing from this note."
+    "_note_c268": "C-268: closed the two disagreements C-267 found, by rewording two existing lines at the team lead's row (own-finding fix). windmill tiers[2].see no longer names a granary or cart queue (lm_granary and the queue are not in the mesh); landmark_events windmill to_2.crier no longer says the hand mill is kept (t2 has no hand mill). Both now say only what mesh_see already says. card_short untouched: HUD U239 measured 22 and the longest is 22. No new _alt keys (the tier crier has no _alt arm). Zero-hit by design; wire nothing from this note.",
+    "house_shapes": {
+      "_note": "C-269. What the four ordinary-house meshes (town_house_{a,b,c,d}_t1..t3) actually show, one arm per shape, index 0 = tier 1, measured off renders/art/town/house_*/_report.json and the ladder_stream shots. Same job as landmarks.<key>.mesh_see. Shape is a plot, not a district: any district's houses can be any shape, so district `see` lines stay shape-neutral. Tier 1 is the same low thatched hut on every shape (same walls, same door, no glass); the shapes part ways from tier 2 on. Zero-hit by design; wire nothing from this note.",
+      "mesh_see": {
+        "a": [
+          "A low thatched hut, daub walls, a worn plank door, one patched ridge. No glass.",
+          "A timber house on a stone footing, tiled gable, shutters, a chimney that smokes.",
+          "A tall steep-gabled house, plaster and timber, glazed lattice upstairs, the upper floor leaning out."
+        ],
+        "b": [
+          "A narrow thatched hut, deep and low, a worn plank door. No glass.",
+          "A narrow two-storey timber house on a stone foot, shutters upstairs, a chimney.",
+          "A tall thin townhouse, three storeys of timber and plaster, the top floor jettied out, glazed."
+        ],
+        "c": [
+          "A broad low thatched hut on a big plot, a worn plank door. No glass.",
+          "A wide one-storey house, stone footing, arched shutters, a steep tiled roof, a chimney.",
+          "A wide two-storey house under a steep gable, arched windows on both floors, a stone chimney."
+        ],
+        "d": [
+          "A long low thatched hut, a worn plank door at the gable. No glass.",
+          "A long timber house on a stone foot, shutters down the flank, a chimney at the ridge.",
+          "A long tall house, lattice and arched windows in the gable end, tiled roof, a chimney."
+        ]
+      }
+    },
+    "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

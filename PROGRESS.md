@@ -26158,3 +26158,12 @@ Row: 21:58 TAKE THIS NEXT, GAME BUILD - wire the granary ladder; fix the stale "
 - NO NEW DATA FILE. WIRING OWED (game build): Chronicle town card should read growth_tiers.card[level-1]; economy.gd check_town_level else-branch should use growth_tiers.fall_to[town_level-1] via the same loader as _crier_for, falling back to the existing format string.
 - VALIDATION OK: lore_lines.json parses; recursive subset check vs HEAD passed (every pre-existing key unchanged, top-level key order identical); diff +30/-1 (the -1 is the comma on the previous closing line).
 - Next content: C-265.
+
+## U236 - HUD 22:52 CT 28 Nov: CRIER-OVER-THE-MARKET-SKYLINE LOOK, 150% AND 100%, BOTH LOOKED AT (no seven-file edit)
+- Item: team lead's 22:52 HUD row (worst case over the new town backdrop) plus the two limits U235 left owing: crier line never spoken, s100 never opened.
+- Probe: tools/_u236_look.gd (U235 + the longest crier in lore_lines.json, 130 chars, "The Inn of the Bell has a cellar...", appended at k=300). Windowed 1920x1080, market_tier_on true + show_level(12). Parse gate clean first. Logs: logs_u229/_u236_run_1.5.log, _u236_run_1.0.log. fails=0 at both, market_path=town_market_t4.glb.
+- 100% (cap 5, budget 176.6): LOOKED. LEVEL UP + 3 routine/crier lines painted; the 130-char crier wraps to 3 lines and its last word "dawn." sits just above the bottom rail - tight, unclipped. Card opaque parchment over the crowded square, reads cleanly.
+- 150% (cap 2, budget 134.9): LOOKED. LEVEL UP + one routine line fill the plate; LV 2 / A HAMLET / bar / "19 to go" clean. FINDING: the crier did NOT paint (pending=2, crier_painted=false) - at 150% two lines hold the cap and the crier waits in the queue. Not a clip, a queue wait; by design (LEVEL UP is pri 2). NOT answered: how long the crier waits at 150% before it paints. Owed next firing.
+- Still true from U235: the Chronicle readout says LV 2 while the mesh is forced to L12 (card reads game state), so this is card-over-skyline, not an L12 readout.
+- Lock: R last line IDLE 22:49:37 (chat bot B236), tasklist Godot=0. Claimed 22:53:40 (declared finish 23:01, cap 23:08), IDLE 22:56:20 - about 3 min of Godot. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked.

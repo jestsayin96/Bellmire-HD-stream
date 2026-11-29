@@ -26695,3 +26695,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - HOUSE d: `--headless --import` rc 0 (8 s); `_s193_house_shot.gd -- --shape=d` -> `S193_HOUSE_D OK [t1, t2, t3]`, SWAPPED [13,13,13], own_plot_swapped all true, 0 SCRIPT ERROR. LOOKED AT d_street_level1 and d_street_level9: t1 now presents art's GABLE triangle to the street camera (green roof, timber shell), L9 the tall stone-and-timber jettied townhouse. The ladder reads. Seen in passing, not mine: the Chronicle still says "a hamlet now" at L9 (U243 already raised it - a harness that sets level without regenerating the line, or a real keying gap; not measured this cycle).
 - LOCK: read R's working copy - last line IDLE 05:14:36 (mine), tasklist Godot* 0. Claimed 06:08:59, cap claim+25 = 06:33:59, declared finish 06:30. Released below.
 - No Twitch of any kind: ZERO BITS, no redemption, no post. Not ticked - the team lead ticks.
+## C-271 (content, 29 Nov 2026, 06:3x CST) - SAWMILL AND WATERMILL `mesh_see`
+
+- ROW: 06:22 CONTENT, "keep going on town words" - the building art shipped that `town_buildings` does not describe. Sawmill ladder was the named gap; the watermill had art's ladder doc and the same gap, so I took both.
+- WORDS: `town_buildings.landmarks.sawmill.mesh_see` and `.watermill.mesh_see`, three lines each (index 0 = tier 1), from `tools/art/sawmillgen.py` header and `docs/art/TOWN_WATERMILL_LADDER.md`; plus `_note_c271`. Longest line 160 chars. Left out what the engine or terrain supplies (planks, pond, stream; the wheel, bridge, carts). House d's t1 gable face needed no new line: `house_shapes.mesh_see.d[0]` already puts the door at the gable.
+- Still without `mesh_see`: barracks, market_hall, inn, granary (no art ladder doc yet for these).
+- VALIDATION OK: atomic write, file parses, 105 top-level keys, and with the two new arms and the note removed it equals the pre-edit object exactly. No new file, no new top-level key.
+- CODE WIRING: none. Zero-hit by design.
+- NO GODOT. Not ticked - the team lead ticks. Next content: C-272.

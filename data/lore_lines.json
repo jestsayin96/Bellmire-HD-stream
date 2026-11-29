@@ -16999,6 +16999,11 @@
             "plaque": "The wheel does not rest.",
             "see": "A stone mill with an iron-shod wheel, a stone weir, a bridge, carts waiting."
           }
+        ],
+        "mesh_see": [
+          "A dark stone pad under a board lean-to on six posts, open on every side, a bedstone and a runner stone in plain sight. No wall, no door, no light.",
+          "A one-storey brick mill house, wood corners, shutters open, one plank door, a sluice gate at the race. The wheel is the engine's.",
+          "A two-storey brick mill on a cut-stone plinth, dressed corners, an iron-banded door, a stepped stone weir behind, a lamp lit. The wheel is the engine's."
         ]
       },
       "sawmill": {
@@ -17022,6 +17027,11 @@
             "plaque": "Cut true. Stack dry.",
             "see": "Twelve metres of shed, a 4.4 m wheel on the flume, a wagon backed to the loading door."
           }
+        ],
+        "mesh_see": [
+          "A small plaster tool store under thatch, shutters closed, and behind it no shed: an open crib pit, a log on trestles, a frame saw, a plank roof on four posts.",
+          "A brick saw house under tile, shutters open, a 3.2 m wheel and a timber flume on the east wall, one plank door at the street.",
+          "A long brick shed under tile, dressed brick at every corner, a 4.4 m wheel on a longer flume, four lit windows, a lamp at the loading door, a wagon at the back."
         ]
       }
     },
@@ -18013,7 +18023,8 @@
       }
     },
     "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note.",
-    "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note."
+    "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note.",
+    "_note_c271": "C-271. landmarks.sawmill.mesh_see and landmarks.watermill.mesh_see: what town_sawmill_t1..t3 and town_watermill_t1..t3 actually show, index 0 = tier 1, read from the headers of tools/art/sawmillgen.py and docs/art/TOWN_WATERMILL_LADDER.md. Existing `see` lines and sites.sawmill untouched. Left out because the engine or terrain supplies them: the planks and log piles, the stream and log pond (sawmill); the wheel itself, the bridge, the carts and the mill pond (watermill). House shape d's t1 now shows its gable to the street; house_shapes.mesh_see.d[0] already says the door is at the gable, so it is left as written. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

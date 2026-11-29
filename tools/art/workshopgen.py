@@ -257,6 +257,21 @@ TIMBER_T1 = TIMBER[1]
 STONE = {1: (0.235, 0.228, 0.212), 2: Gr.STONE[2], 3: Gr.STONE[3]}
 DARK = Gr.DARK
 IRON = H.IRON
+# *** PASS 4 SHIPPED A TIER-1 THAT READ AS A BLACK VOID, AND ONLY THE DEAD-
+# *** FRONT RENDER COULD SAY SO. *** TIMBER[1] is (0.168, 0.126, 0.086) - a
+# fair dark weathered wood in open light, but the lean-to's boards and the
+# hanging sign boards are in their OWN shade, and there they land near black.
+# Against the sheet's pale ground that is not "weathered", it is a HOLE: the
+# shed read as a gallows frame with a dark gap under it. Every gate passed -
+# blank, border, subject-seen, leanto-seen, solidity, open-front - because
+# NONE OF THEM MEASURES VALUE. They ask whether a thing is there and how big
+# it is, never whether it separates from what is behind it.
+# The fix is also the true thing: a roof's boards face the sky and bleach,
+# while posts stay dark and damp at the foot. So the ROOF and the SIGN BOARDS
+# get a sun-bleached grey-brown and the POSTS keep TIMBER[1]. Wear is kept -
+# the gap, the missing board and the out-of-plumb braced post are all still
+# there - it is the VALUE that changes, not the condition.
+BLEACHED = (0.345, 0.300, 0.232)
 COAL_RGB = (0.055, 0.040, 0.034)
 EMBER_RGB = (1.0, 0.36, 0.08)
 BRICK_RGB = (0.300, 0.176, 0.140)
@@ -339,6 +354,7 @@ def leanto(objs, W, D, tier=1):
     every board, ONE BOARD MISSING, and one post out of plumb with a nailed-on
     brace. A tier-1 Bellmire is patched and make-do."""
     mt = L.mat_solid("leanto_timber", TIMBER_T1, 0.95, 0.0)
+    mbd = L.mat_solid("leanto_board", BLEACHED, 0.93, 0.0)
     made = []
     front_y, back_y = -D / 2.0, D / 2.0
     xs = (-W / 2.0 + 0.30, 0.0, W / 2.0 - 0.30)
@@ -390,7 +406,7 @@ def leanto(objs, W, D, tier=1):
             v, rot=(-pitch, 0.0, 0.0),
             loc=(bx, (front_y + back_y) / 2.0,
                  PAD_H + (LEANTO_FRONT_Z + LEANTO_BACK_Z) / 2.0 + 0.19)),
-            f, mt))
+            f, mbd))
     objs.extend(made)
     return made
 
@@ -450,7 +466,7 @@ def coal_bed(objs, x, y, tier=1):
     solid box measured 37,006 lamp pixels and ZERO moved."""
     ms = L.mat_solid("hearth_stone", STONE[1], 0.82, 0.0)
     mc = L.mat_solid("hearth_coal", COAL_RGB, 0.90, 0.0)
-    mg = L.mat_glow("hearth_ember", EMBER_RGB, 5.2)
+    mg = L.mat_glow("hearth_ember", EMBER_RGB, 9.0)
     made, coals = [], []
     HW, HD, HH = 1.50, 1.05, 0.58
     # four cheeks, so the hearth is a BOWL and not a plinth with a lid
@@ -492,7 +508,7 @@ def forge_light(objs, x, y, z0):
     spills UP and OUT of the hearth mouth, so it is an UPRIGHT card standing
     at the mouth, 0.38 m tall, plus a shallow one over the bed itself."""
     made = []
-    mg = L.mat_glow("forge_glow", EMBER_RGB, 7.0)
+    mg = L.mat_glow("forge_glow", EMBER_RGB, 12.0)
     v, f = L.box(0.78, 0.04, 0.38)
     made.append(L.make("forge_glow_mouth", L.xform(
         v, loc=(x, y - 0.50, z0 + 0.46)), f, mg))
@@ -557,7 +573,7 @@ def sign_gantry(objs, boards, D, tier=1):
     contract line at FRONT_Y - GANTRY_FWD = -6.30 for EVERY tier."""
     mt = L.mat_solid("gantry_timber", TIMBER[min(3, tier)], 0.92, 0.0)
     mi = L.mat_solid("gantry_iron", IRON, 0.42, 0.68)
-    mb = L.mat_solid("gantry_board", TIMBER[min(3, max(1, tier))], 0.88, 0.0)
+    mb = L.mat_solid("gantry_board", BLEACHED, 0.88, 0.0)
     made = []
     fy = -D / 2.0 - GANTRY_FWD
     for sx in (-BANNER_X, BANNER_X):

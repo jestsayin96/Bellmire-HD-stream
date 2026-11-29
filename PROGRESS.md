@@ -26010,3 +26010,10 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+
+## C-263 (content, 28 Nov 2026, 21:3x CST) - THE SAWMILL'S THREE TIERS, IN ART'S OWN WORDS
+- ROW (21:22 TAKE THIS NEXT): landmarks.sawmill with plaque per tier and to_2/to_3 events. Merged origin/main first. Measured: no sawmill key existed.
+- ADDED (data/lore_lines.json, town_buildings, additive): landmarks.sawmill (district mill; The Pit Saw / The Sawmill / The Lumberworks, each name/crier/plaque/see, 'see' carries art's 3.2 m and 4.4 m wheels), landmark_events.landmarks.sawmill to_2/to_3, _note_c263.
+- NO NEW DATA FILE. WIRING: none beyond data - town_tiers.gd reads landmarks.<family>.tiers; bellmire.json site_001 already carries lm_sawmill. No *_growth key needed (same shape as C-262 note).
+- VALIDATION OK: lore_lines.json parses; recursive subset check vs pre-edit copy passed (every pre-existing key unchanged); new entries match the granary/watermill shape.
+- Next content: C-264.

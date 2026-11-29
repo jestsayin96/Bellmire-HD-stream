@@ -4284,13 +4284,19 @@ function satIsMock() { return !!(MOCK && /^satchel/.test(MOCK)); }
 function satViewer() {                          // the signed-in login, or "" - never a guess
   if (MOCK === "satchelout") return "";
   if (satIsMock()) return "mockviewer";
-  return twToken && twLogin ? twLogin : "";
+  // The Room bridge (bridgeLogin) sets twLogin from the hub session but never twToken, so gating on both left every
+  // Room-signed-in viewer looking signed out here. twLogin alone is the identity; sending to chat still needs twToken.
+  return twLogin ? twLogin : "";
 }
+// Set by the My Room module (H33): files a `wear` REQUEST in the hub queue and resolves to true when the inn took it.
+// Returns false at once (no network) when the viewer has no hub session or the desk is not open - the chat line is then the fallback.
+let satQueueWear = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
   if (satIsMock()) { satSay("Mock - would send: " + cmd, ""); return true; }
-  if (!(twToken && twLogin)) { satSay("Sign in with Twitch (under Heroes) first.", "warn"); return false; }
+  if (verb === "wear" && satQueueWear && satQueueWear(satArg(name))) return true;   // hub first, chat is the fallback (sup-nov27-2340)
+  if (!(twToken && twLogin)) { satSay("The page cannot type into Twitch chat for you yet. Type this in chat instead: " + cmd, "warn"); return false; }
   if (!chatWS || chatWS.readyState !== 1) {
     if (!chatOpened) openGuildChat();           // opens the socket H6/H8 already use; nothing new is contacted
     satSay("Connecting to the guild hall - press it again in a moment.", "warn");
@@ -6044,14 +6050,28 @@ function finderOpen(r) {
     const args = {};
     for (const [k] of a.args) { const v = clean(vals[k], 60); if (!v) { say("Fill in every box first.", true); return; } args[k] = v; }
     busy = true; lastSend = Date.now(); say("Sending your request…");
+    let filed = false;
     try {
       const r = await rest("/hub_actions", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ kind: a.kind, args, viewer_login: who() }) });
       if (!r.ok) throw new Error(r.status === 404 ? "closed" : r.status === 403 ? "refused" : "server " + r.status);
       say("Request filed. It is a request, not a result: changes take effect in 15–30 seconds in-game, and only if the town accepts it. Watch the list below.");
+      filed = true;
       pull();
     } catch (e) { say(e.message === "closed" ? "The order desk is not open yet." : e.message === "refused" ? "The inn would not take that request (too many waiting, or your sign-in needs refreshing). Wait a moment, or sign in again." : "Could not file that request (" + clean(e.message, 40) + ").", true); }
     finally { busy = false; }
+    return filed;
   }
+  // The Satchel tab's Wear button files through the queue when this viewer has a hub session and the desk is open.
+  // It only ever files kind "wear" with a name already stripped by satArg; the engine and RLS still decide.
+  satQueueWear = (name) => {
+    if (!session || desk !== "open" || !name) return false;
+    const a = ACTIONS.find((x) => x.kind === "wear"); if (!a) return false;
+    send(a, { item: name }).then((ok) => {
+      if (ok) satSay("Wear request filed with the inn. It is a request, not a result: changes take effect in 15-30 seconds in-game, and only if the town accepts it. My Room lists it.", "ok");
+      else satSay(clean(stat.textContent, 160) || "The inn did not take that request.", "warn");
+    });
+    return true;
+  };
 
   // ---- painting. Everything below builds nodes with el(); nothing is markup.
   const arguments_opts = (a, k) => { const d = a.args.find((x) => x[0] === k); return d && Array.isArray(d[2]) ? d[2] : null; };
@@ -6294,6 +6314,7 @@ function finderOpen(r) {
       if (login && login !== "viewer") {
         twLogin = login;
         highlightMyHero(login);
+        try { if (lastSatP) renderSatchel(lastSatP); } catch (e) {}   // the Satchel tab was drawn signed-out before this login arrived
       }
     } else if (!session && twLogin) {
       twLogin = null;    // signed out of the Room — clear the spotlight too

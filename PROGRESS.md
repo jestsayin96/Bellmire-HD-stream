@@ -26663,3 +26663,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - Errors in log are the known W2 import-cache town_house_*_t1.glb load failures (not HUD, not mine).
 - Godot lock: first launch 07:53:18 hit "File not found" (my script was written to the wrong filesystem, 0 frames run); relaunched 07:54:36 as a new RUNNING line; RELEASED IDLE 07:55:59 (declared 08:03, cap 08:07). Godot procs 0. Chat bot released 07:48:17 before my window - :52 was free, schedule fine.
 - Next: L74 closed on its theme half unless the lead names something newer; if nothing is named, populate leaderboard + feed with live data and look at them at 150% in one frame.
+
+## U246 - 29 Nov 2026 08:52 firing (HUD): L74 slice - Chronicle + feed flood at 150%, one frame
+- TAKE THIS NEXT (08:0x block, HUD 08:52 row): next L74 theme slice in my seven files; L31 remainder NOT mine (delve/monster/party_frames/boss_bar).
+- FINDING 1 (closed by reading): the "populate leaderboard" next-step from U245 is moot - leaderboard_panel.gd header (L58/L63) says it draws NOTHING on stream; Satchel is dormant. No leaderboard to look at; no edit.
+- Harness tools/_u246_look.gd: windowed 1920x1080 Town, UiTheme 1.5, 26 mixed lines + 1 crit + town line appended to FeedHUD.source, two samples. RESULT: `U246 a panels=4 clipped=0 overlaps=0`, `U246 b panels=4 clipped=0 overlaps=0`, U246_DONE. Frames: renders/cycles/20261129_u246/s150_a.png, s150_b.png. Log: _u246.log.
+- LOOKED AT s150_a and s150_b: tags, Now-watching chips, Chronicle (LV 2 chip, 12-seg bar, 19 to go), Day clock one register, no clip/overlap.
+- CAVEAT (honest): the flood did NOT visibly raise in either frame - the Chronicle body still shows the level-2 card text. So this harness did not exercise the feed under load; I appended to h.source exactly as U90 does but did not log feed_log/stats, so I cannot say whether the lines were swallowed by the standing card or never admitted. Feed-under-load remains covered by U90 FEED_LOAD / U244, not by this run. Next firing: log h.feed_log + h.stats and clear the card (card_showing) before the flood.
+- No edit to any of the seven files. Lock: claimed 08:53:41 (declared 08:58:41, cap 09:08:41), released IDLE 08:54:42. Godot procs 0.

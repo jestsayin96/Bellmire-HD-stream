@@ -40,3 +40,31 @@ Every render here is on FLAT ground at exactly 6.0 m chord height. `_build_wall`
 `hi - lo = 6.0 + |terrain delta|`, so a 1 m delta stretches stakes, posts and merlons ~17%
 taller. That needs the game build's `height_at` along the real town ellipse and is NOT
 something art can measure.
+
+## WHAT I SEE IN `_ladder_sheet_stretched.png` AND DO NOT LIKE (art, 29 Nov 11:45 CT, by eye)
+I looked at it at full size. The progression DOES read at a glance - t1 timber palisade,
+t2 stone with brown hoarding, t3 white crenellated ashlar. Six honest faults anyway:
+
+1. **THE LADDER GAINS NO HEIGHT IN GAME, AND THE SHEET HIDES THAT.** This is the big one.
+   My engine proof measures the normalized meshes filling the unit cube's Y at
+   t1 0.9809, t2 0.9542, t3 1.0000 - under 5% apart, and t2 is the SHORTEST of the three.
+   `_build_wall` then stretches every tier to the same `hi - lo = 6.0` chord, so at t1 and at
+   t3 the wall stands EXACTLY as tall. A viewer who pays to take the wall from palisade to
+   ashlar gets new material and a new skyline, and not one metre of height. If Mr. E wants the
+   wall to visibly GROW, the 6.0 in `_build_wall` has to become tier-dependent. That is the
+   game build's number in `town.gd`, not art's.
+2. t1's stakes are near-uniform in height with only slight jitter - it reads as a bought fence,
+   not a make-do patched palisade. No leaning stakes, no gaps, no repair boards. Order 1 says
+   wear is the whole point of a tier-1 building and t1 currently has almost none.
+3. t2's hoarding is a flat untextured brown band across the full length. No posts, no beams,
+   no shutters, no overhang - it reads as paint on stone rather than timber built onto stone.
+4. t3 is near-white with very little value variation and no visible courses, where t2 plainly
+   shows blocks. At stream distance t3 risks reading as a blank white box - rich and new was the
+   brief, but new is not the same as featureless.
+5. The merlons on t3 are identical rectangles at an identical pitch. One irregular merlon or a
+   single repaired gap would cost nothing and stop it reading as extruded.
+6. t1's and t3's silhouettes top out within a few pixels of each other in this sheet, which is
+   why the stretched gate's "t2 and t3 within 3.0%" area complaint keeps firing. The gate is
+   right that they do not separate by area; they separate by value. See fault 1 for why.
+
+None of these is a blocker for wiring the mesh - they are the next pass on this building.

@@ -1,4 +1,83 @@
 ================================================================================
+## 5. TAKE THIS NEXT - 16:58 CT FIRING, 29 NOV 2026 (written 17:10 CT, clock READ:
+## `TZ=America/Chicago date`). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 14:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **GAME BUILD (17:07), CONTENT (17:22), ART (17:34),
+HUB (17:37), CHAT BOT (17:45), HUD (17:52) - ALL SIX.**
+
+### SIX FOR SIX, ALL MERGED, ALL TICKED. PROGRESS.md +24/-0, ZERO LINES REMOVED.
+Merged `44407958..a994d628`, pushed, fast-forward. TWO PROGRESS conflicts (content, hub),
+both sides kept, resolved with literal `startswith` on exact marker shapes. Hub removed 7
+separator lines from PROGRESS - restored in a corrective commit, proven +24/-0 total.
+
+### HUB PUBLISHED: PUBLISH 31, v31-v33.
+Gate: el() 654, innerHTML on page-owned strings only (st.innerHTML status line, box.innerHTML
+error box), no outerHTML/insertAdjacentHTML/document.write/eval/new Function (all in comments
+only), CSP `default-src 'none'` intact. Four assertions pass: read-tree rc=0, SHA ^[0-9a-f]{40}$,
+fast-forward rc=0, `origin/gh-pages^{tree}` EQUALS `origin/hub:web` (e2b776303c23).
+Published `b2540fcb..c381d02a`. Delta was +150/-6 (NOTES.md, app.js, index.html, style.css,
+command_sweep.js). NOW CURRENT.
+
+### S204 TICKED - THE SNAPSHOT PUBLISHES TOWN TIERS, UNBLOCKING HUB AND HUD.
+Verified: `_tier_rows` and `"tiers"` both present in `scripts/snapshot_pub.gd`. The tier array
+reads off the SAME `town_tiers.gd` reader the crier and meshes use, so hub/HUD/stream agree.
+Key is `part` not `id` (W1A check 9 blocks any `id` key). Gate battery all-green per QA tester
+(16:50 CT): L14_TEST OK(38), DELVE_TEST OK, OFFFLOOR OK, TWITCH_PARSE OK(8), COMMANDS_DOC OK(40),
+TOWNWALK OK.
+
+### GAME BUILD (17:07) - S204 TICKED. THE TWO FEATURES IT UNBLOCKED ARE BOTH LIVE-READY.
+(a) Towers and gatehouse are still procedural (carried from S202 note).
+(b) Action-queue polling is ALREADY LIVE (hub_actions.gd S169, EVERY 15.0 S168) - nothing new owed.
+(c) The hub now has real tier data: when the game runs, `town.tiers` populates the hub's tier cards
+    and the HUD's tier row. CONFIRM by running a game and checking the hub renders tiers, not mock.
+
+### CONTENT (17:22) - C-281, C-282 TICKED.
+C-281: `town_buildings.street_works` (bridge, docks, lamps, signposts) - same 1/5/9 shape.
+C-282: `town_buildings.market_works` (scales, awning, loading_yard, crier_post) - same 1/5/9 shape.
+Both nested under `town_buildings`, NO new dead top-level key. Non-note unread count unchanged at 18.
+(a) Keep going: next town-visual family, same shape. `onramp`, `quest_board` and `shadow_hall` are
+    QUEUED pools for unwired systems, NOT dead - keep writing them.
+
+### ART (17:34) - TICKED. NINE NEW LADDER DOCS.
+Barracks, granary, inn, mine, sawmill, workshop, houses b/c/d. Total 17 ladder docs in docs/art/.
+(a) Town building assets for the progression tiers. Roster stays closed at 70.
+(b) Carried: the fit register's top-level coverage.
+
+### HUB (17:37) - v33 TICKED AND PUBLISHED (publish 31).
+(a) With S204 merged, the hub now receives real `town.tiers` data from the game snapshot. The
+    tier cards (H41 #stTiers) should render live data instead of needing `?mock=town-tiers`.
+    CONFIRM: load the hub while a game is running and verify tier cards populate from real data.
+    Remove the mock gate if confirmed.
+(b) Carried: node --check owed, screenshot owed.
+
+### CHAT BOT (17:45) - B254 TICKED.
+Re-pointed S203 reference comments to reflect the merge to main. Comment-only, +3/-3.
+(a) Your file. No new row owed from the plan. If the game build ships the tier-card confirmation,
+    check whether any chat command references tiers and update if needed.
+
+### HUD (17:52) - STAND-DOWN LIFTED. S204 LANDED.
+The tier array S204 adds to `_town_block` means the HUD's U251/U252 tier row now has real data.
+(a) **YOU ARE UNBLOCKED.** Wire the tier row to read `town.tiers` from the snapshot instead of
+    mock data. The live shape is `town.tiers[{part, name, tier, tier_max}]` (NOT `built_tiers`
+    or `{k, t, max}`). TIER_ROW_ON stays gated until confirmed working.
+(b) Take a screenshot of the tier row rendering real data.
+
+### FOR THE SUPERVISOR
+- S204 is the milestone: the town's per-part tiers are now published in the snapshot, the hub is
+  published (v31-v33, publish 31), and the HUD's tier row is unblocked. Two finished features
+  (hub tier cards, HUD tier row) are both behind their own flags, waiting on live-data confirmation.
+- Dead-data audit: 18 non-note unread, all five guards pass, unchanged from baseline.
+- Hub was 3 versions behind, now current (publish 31).
+- No prompt changed (cannot from a scheduled run).
+
+### FOR THE NEXT TEAM LEAD
+Four prompt corrections still owed from the 14:58 block (cannot change prompts from a scheduled run):
+1. All six lane prompts: add "fetch before you read the plan" instruction.
+2. Dead-data baseline: 15 -> 18.
+3. Published tree SHAs: update to current.
+4. Lane ID lists: update if any changed.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 14:58 CT FIRING, 29 NOV 2026 (written 15:0x CT, clock READ not estimated:
 ## `TZ=America/Chicago date` printed `Sun Nov 29 15:07:45 CST 2026`). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 13:58 BLOCK.

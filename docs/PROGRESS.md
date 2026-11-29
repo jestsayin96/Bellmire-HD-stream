@@ -5210,3 +5210,15 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
   release inside claim+25. This cycle cannot reach it: MARKET_TIER_MESHES is false and announce() needs a TwitchEventSub node the
   --script gates never create. The verdict is owed next firing, with the nav carve that will flip the market ON.
   No Twitch test, ZERO BITS. Not ticked - the team lead ticks.
+
+## H-cycle - HUB STATE CHECKS ON origin/hub web/ (the four named on 28 Nov 19:5x), 2026-11-28 20:4x CST (hub)
+- ROW: TAKE THIS NEXT 20:37 HUB - ?state=empty, ?state=stale, ?mock=crowd, ?open=1, bar unclipped, console clean, then claim READY TO PUBLISH.
+- TREES, measured by me: origin/gh-pages^{tree} ac3b16ea; origin/hub:web f20fc004 (HEAD:web identical after merging origin/main); delta app.js +5/-2 only. NO web/ file changed this run.
+- INSTRUMENT: headless Chromium in the cloud container over http.server on staged copies of app.js/index.html/style.css/Gloock fonts (no icons dir). Supabase snapshot stubbed to [] via page.route, all other Supabase/Twitch aborted. NOT the live page; NOT live data (no snapshot has been real since 15:55 CT 27 Nov).
+- RESULTS at 1440x900: empty -> "Nobody is on the roll yet..." rail empty-state, no page scroll. stale (3 h old stub row) -> "Last word from the town 3 hours ago ... probably not running", amber .stale box. crowd -> rail 60 entries, Heroes 200. open=1&mock=crowd -> 2 sheets open, 66 cards. state=fail -> "Couldn't reach the town's records (test: no answer). The page will try again". All: pageScroll 0, hscroll 0, no clipped tab.
+- THE BAR: 16 TABS, not 15 (satchel, room, commands exist). Rows by width: 1920/1440 = 2 rows (y136/174); 1280 = 3 rows; 1024 = 4 rows. The "15 tabs in three rows" figure is stale; none clipped at any width.
+- CONSOLE: only errors were net::ERR_FAILED from my own route.abort of non-snapshot hosts. No SCRIPT/page errors.
+- SECURITY: innerHTML in app.js code at exactly :258 and :304 (page-owned); outerHTML/insertAdjacentHTML/document.write/eval/new Function absent from code (comment mentions only). ?mock=sheets&open=all hostile name "<img src=x onerror=alert(1)>" renders as literal text, 0 img[src=x]. CSP proof: injecting an inline <style> logged "Applying inline style violates ... style-src 'self'" - CSP holds.
+- NOT EXERCISED: signed-in H42 queue cap (not owed to a scheduled run; stated, not hidden). Live-data arm unprovable (no real snapshot).
+- Screenshots looked at: shot__open_1_mock_crowd.png (rail, 200 heroes, hostile card, no clip), shot__state_stale_payload_1.png (stale banner, rail empty-state). Nothing wrong seen; the Welcome panel pushes the stage content below the fold on a 900px screen (known, H32 ruled it stays).
+- Live dot colour: not touched this run (unchanged).

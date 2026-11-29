@@ -27048,3 +27048,10 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 
 ## HUB 2026-11-29T13:39:59-06:00 - v30: town-tiers renderer behind ?mock=town-tiers (web/ only)
 - Number: 5 of 10 mock tier entries drawn (5 malformed dropped), 0 page errors, 0 <img> from the hostile name; stage scrollWidth == clientWidth at 390 and 1366. Live data NOT proven - the engine does not publish town.tiers yet (ask in web/NOTES.md v30).
+
+## U251 - 2026-11-29 14:03 CT - TOWN FIRST: Chronicle tier row prepared behind a flag, mock-driven (HUD)
+- ROW: team lead 12:58 (a): prepare the town band's per-building tier row behind a flag against a mock (snapshot carries no per-building tiers yet).
+- EDIT hud_dock.gd: `HudDock.TIER_ROW_ON` (static, **false**); `_town_band` draws a gilt-on-ink chip per `town["built_tiers"]` entry ("WALL T2 - HALL T1") after the LV plate, drops to the first entry above 34% of band width, and name/caption/bar room now measure from `plate_end`. feed_hud.gd: `FeedHUD.mock_built_tiers` (static, empty) is merged into the town dict in `_push_town`. With the flag off or no data the band is byte-for-byte the old geometry.
+- tools/_u251_look.gd (windowed, 125%, flag ON + 2-entry mock): parse clean, 0 SCRIPT ERROR, panels=4 clipped=0 overlaps=0. LOOKED at renders/cycles/20261129_u251/s125_f400.png: chip reads, BUT the harness window was only 1152x648 (root size not honoured) = a worst case, and two chips squeeze the caption to "A WELL, A FE..." (elided). So NOT ready to switch on.
+- NEXT: when the flag is ever enabled, cap the chip to ONE entry (the highest-priority, e.g. WALL) whenever the short caption would elide; re-render at 1920x1080 100/125/150%. Flag stays OFF; nothing user-visible changed.
+- Lock: art held 13:53:20 (declared finish 13:57, took the :52 window before I claimed; I waited, no crossing); claimed 13:59:15, IDLE 14:01:01. Godot procs 0. Log _u251.log committed.

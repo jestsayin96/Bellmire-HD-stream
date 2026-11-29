@@ -46,6 +46,8 @@ const TEXT_MASK := L_FLOAT | L_HTAG | L_MTAG | L_FTAG | LANES_MASK
 ## how wide the chrome bar's right end is held for the clock / the chat box (px)
 static var reserve_right := 0.0
 ## L40: the town, remembered so the static put() can ask where the Chronicle box is
+## U251: the town band's per-building tier chips (mock-driven; OFF until the snapshot carries tiers)
+static var TIER_ROW_ON := false
 static var _town: Node = null
 static var _installed: SceneTree = null
 
@@ -349,6 +351,25 @@ class ChronicleScroll extends Control:
 		draw_rect(plate, Color(GOLD.r, GOLD.g, GOLD.b, 0.9), false, maxf(1.0, _p(1.0)))
 		var base := r.position.y + (r.size.y + tsz.y * 0.62) * 0.5
 		draw_string(font, Vector2(plate.position.x + _p(7.0), base), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTheme.WORD_HI)
+		# U251: the TIER ROW, behind HudDock.TIER_ROW_ON (OFF). town["built_tiers"] = [{"k": "WALL", "t": 2, "max": 3}, ...]
+		# is a MOCK until the snapshot carries per-building tiers (hub measured it absent). One gilt-on-ink chip per
+		# entry after the level plate; if all of them take more than 34% of the band only the first is kept.
+		var plate_end := plate.end.x
+		var bt: Array = town.get("built_tiers", []) if HudDock.TIER_ROW_ON else []
+		if bt.size() > 0:
+			var cfs := maxi(12, int(float(fs) * 0.8))
+			var parts: Array = []
+			for e in bt:
+				parts.append("%s T%d" % [String(e.get("k", "")).to_upper(), int(e.get("t", 1))])
+			var txt := "  -  ".join(parts)
+			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(14.0) > r.size.x * 0.34:
+				txt = String(parts[0])
+			var csz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
+			var chip := Rect2(Vector2(plate_end + _p(6.0), r.position.y + r.size.y * 0.12), Vector2(csz.x + _p(12.0), r.size.y * 0.76))
+			draw_rect(chip, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, 0.85))
+			draw_rect(chip, Color(GOLD.r, GOLD.g, GOLD.b, 0.7), false, maxf(1.0, _p(1.0)))
+			draw_string(font, Vector2(chip.position.x + _p(6.0), r.position.y + (r.size.y + csz.y * 0.62) * 0.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiTheme.WORD_HI)
+			plate_end = chip.end.x
 		# the right end: the 12-tier bar, then what is still needed
 		var bar_w := clampf(r.size.x * 0.34, _p(120.0), _p(300.0))
 		var bar := Rect2(r.end.x - bar_w, r.position.y + r.size.y * 0.18, bar_w, r.size.y * 0.64)
@@ -366,7 +387,7 @@ class ChronicleScroll extends Control:
 		var cap_short := String(town.get("caption_short", "")).to_upper()
 		if cap_full != "" or cap_short != "":
 			var fl := maxi(12, int(float(fs) * 0.72))
-			var room_min := r.end.x - nsz.x - _p(20.0) - (plate.end.x + _p(10.0)) - _p(70.0)
+			var room_min := r.end.x - nsz.x - _p(20.0) - (plate_end + _p(10.0)) - _p(70.0)
 			if cap_full != "" and font.get_string_size(cap_full, HORIZONTAL_ALIGNMENT_LEFT, -1, fl).x <= room_min:
 				lab = cap_full
 			elif cap_short != "":
@@ -377,19 +398,19 @@ class ChronicleScroll extends Control:
 		# because "TOWN FULL" holds the right end. When the label cannot fit at the 72% floor with the bar at its floor,
 		# a maxed town says "FULL" instead - the bar already says the rest.
 		if bool(town.get("maxed", false)):
-			var room_fl := r.end.x - nsz.x - _p(90.0) - (plate.end.x + _p(10.0))
+			var room_fl := r.end.x - nsz.x - _p(90.0) - (plate_end + _p(10.0))
 			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x > room_fl:
 				note = "FULL"
 				nsz = font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
 		var nw := font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var bar_cap := r.end.x - nsz.x - _p(20.0) - (plate.end.x + _p(10.0)) - nw
+		var bar_cap := r.end.x - nsz.x - _p(20.0) - (plate_end + _p(10.0)) - nw
 		bar.size.x = clampf(bar_cap, _p(70.0), bar_w)
 		bar.position.x = r.end.x - bar.size.x
 		bar.position.x -= nsz.x + _p(10.0)
 		draw_string(font, Vector2(r.end.x - nsz.x, base), note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, UiTheme.TEAL_ON_PARCH)
 		# the town's name between plate and bar, trimmed to fit
 		var nm := lab
-		var nx := plate.end.x + _p(10.0)
+		var nx := plate_end + _p(10.0)
 		var room := bar.position.x - _p(10.0) - nx
 		# U226: the bar is at its floor and the name still does not fit (150%, "A MARKET-DAY TOWN"): step the
 		# name's font down, never below 72%, before any letters are trimmed

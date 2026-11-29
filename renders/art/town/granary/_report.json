@@ -1,0 +1,505 @@
+{
+ "when_ct": "28 Nov 2026 21:3x-22:xx CST",
+ "tiers": {
+  "granary_t1": {
+   "nave_m": [
+    6.0,
+    4.0
+   ],
+   "storeys": 1,
+   "door_x": -2.0,
+   "ground": "dirt",
+   "n_leaves": 1,
+   "roof_shift_y": 0.2,
+   "roof_module_span_y": null,
+   "height_m": 5.9827,
+   "front_line_y_m": -4.0,
+   "dims_m": [
+    8.1869,
+    6.108,
+    6.3287
+   ],
+   "bounds_lo": [
+    -4.0928,
+    -4.854,
+    -0.0033
+   ],
+   "bounds_hi": [
+    4.0941,
+    1.254,
+    6.3254
+   ],
+   "base_dz_m": -0.0033,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 59,
+   "n_tri": 11461,
+   "n_dress_obj": 2,
+   "n_light_obj": 0,
+   "n_loft_obj": 24,
+   "n_staddle_obj": 0,
+   "n_iron_obj": 0,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [
+    [
+     -2.0427,
+     -0.9272
+    ]
+   ],
+   "model_top_m": 8.013,
+   "top_over_model_m": -1.6876,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_granary_t1.glb",
+   "glb_bytes": 1367100,
+   "glb_mb": 1.304,
+   "loft_seen_front": {
+    "px": 4987,
+    "h_px": 117,
+    "w_px": 115,
+    "red_on_empty": false,
+    "hero_h_px": 121,
+    "h_floor_derived": 60
+   },
+   "iron_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 121,
+    "h_floor_derived": 36
+   },
+   "staddles_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 156,
+    "h_floor_derived": 34
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 156,
+    "h_floor_derived": 28
+   },
+   "dress_seen_three_quarter": {
+    "px": 1125,
+    "h_px": 68,
+    "w_px": 178,
+    "red_on_empty": false,
+    "hero_h_px": 104,
+    "h_floor_derived": 46
+   },
+   "solidity_front": {
+    "silhouette_px": 54315,
+    "hole_px": 207,
+    "hole_frac": 0.0038,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.26,
+   "views": {
+    "front": {
+     "opaque_px": 180781,
+     "border_alpha_px": 0,
+     "subject_moved_px": 89450,
+     "hero_moved_px": 5400,
+     "hero_h_px": 121,
+     "hero_w_px": 140
+    },
+    "three_quarter": {
+     "opaque_px": 159535,
+     "border_alpha_px": 0,
+     "subject_moved_px": 70005,
+     "hero_moved_px": 3662,
+     "hero_h_px": 104,
+     "hero_w_px": 89
+    },
+    "side": {
+     "opaque_px": 419335,
+     "border_alpha_px": 0,
+     "subject_moved_px": 205303,
+     "hero_moved_px": 12094,
+     "hero_h_px": 156,
+     "hero_w_px": 406
+    },
+    "back": {
+     "opaque_px": 187357,
+     "border_alpha_px": 0,
+     "subject_moved_px": 86265,
+     "hero_moved_px": 5144,
+     "hero_h_px": 119,
+     "hero_w_px": 140
+    }
+   }
+  },
+  "granary_t2": {
+   "nave_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 1,
+   "door_x": -2.0,
+   "ground": "staddles",
+   "n_leaves": 1,
+   "roof_module_span_y": [
+    -4.854,
+    4.8288
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 8.9627,
+   "front_line_y_m": -4.0,
+   "dims_m": [
+    8.2498,
+    9.6827,
+    8.9627
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -4.854,
+    0.0
+   ],
+   "bounds_hi": [
+    4.1249,
+    4.8287,
+    8.9627
+   ],
+   "base_dz_m": 0.0,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 62,
+   "n_tri": 16316,
+   "n_dress_obj": 4,
+   "n_light_obj": 0,
+   "n_loft_obj": 0,
+   "n_staddle_obj": 24,
+   "n_iron_obj": 6,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [
+    [
+     -2.0427,
+     -0.9272
+    ]
+   ],
+   "model_top_m": 8.013,
+   "top_over_model_m": 0.9497,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_granary_t2.glb",
+   "glb_bytes": 1712672,
+   "glb_mb": 1.633,
+   "loft_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 121,
+    "h_floor_derived": 60
+   },
+   "iron_seen_front": {
+    "px": 3130,
+    "h_px": 83,
+    "w_px": 87,
+    "red_on_empty": false,
+    "hero_h_px": 121,
+    "h_floor_derived": 36
+   },
+   "staddles_seen_side": {
+    "px": 3435,
+    "h_px": 38,
+    "w_px": 369,
+    "red_on_empty": false,
+    "hero_h_px": 118,
+    "h_floor_derived": 25
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 118,
+    "h_floor_derived": 21
+   },
+   "dress_seen_three_quarter": {
+    "px": 1745,
+    "h_px": 71,
+    "w_px": 105,
+    "red_on_empty": false,
+    "hero_h_px": 93,
+    "h_floor_derived": 41
+   },
+   "underfloor_gap": {
+    "gap_rows": 33,
+    "gap_row_frac": 0.3511,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 172186,
+    "hole_px": 9486,
+    "hole_frac": 0.0522,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.3,
+   "views": {
+    "front": {
+     "opaque_px": 243046,
+     "border_alpha_px": 0,
+     "subject_moved_px": 133000,
+     "hero_moved_px": 5302,
+     "hero_h_px": 121,
+     "hero_w_px": 111
+    },
+    "three_quarter": {
+     "opaque_px": 187844,
+     "border_alpha_px": 0,
+     "subject_moved_px": 96730,
+     "hero_moved_px": 2979,
+     "hero_h_px": 93,
+     "hero_w_px": 85
+    },
+    "side": {
+     "opaque_px": 386062,
+     "border_alpha_px": 0,
+     "subject_moved_px": 243507,
+     "hero_moved_px": 7009,
+     "hero_h_px": 118,
+     "hero_w_px": 297
+    },
+    "back": {
+     "opaque_px": 242859,
+     "border_alpha_px": 0,
+     "subject_moved_px": 124926,
+     "hero_moved_px": 5007,
+     "hero_h_px": 119,
+     "hero_w_px": 134
+    }
+   }
+  },
+  "granary_t3": {
+   "nave_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 2,
+   "door_x": -2.0,
+   "ground": "plinth",
+   "n_leaves": 2,
+   "roof_module_span_y": [
+    -4.854,
+    4.8288
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 12.0854,
+   "front_line_y_m": -4.0,
+   "dims_m": [
+    8.2498,
+    9.6827,
+    12.0854
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -4.854,
+    0.0
+   ],
+   "bounds_hi": [
+    4.1249,
+    4.8287,
+    12.0854
+   ],
+   "base_dz_m": 0.0,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 88,
+   "n_tri": 52880,
+   "n_dress_obj": 8,
+   "n_light_obj": 0,
+   "n_loft_obj": 0,
+   "n_staddle_obj": 0,
+   "n_iron_obj": 26,
+   "n_plinth_obj": 2,
+   "door_leaf_x": [
+    [
+     -2.0427,
+     -0.9272
+    ],
+    [
+     -0.0427,
+     1.0728
+    ]
+   ],
+   "model_top_m": 8.013,
+   "top_over_model_m": 4.0724,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_granary_t3.glb",
+   "glb_bytes": 1783780,
+   "glb_mb": 1.701,
+   "loft_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 117,
+    "h_floor_derived": 58
+   },
+   "iron_seen_front": {
+    "px": 3636,
+    "h_px": 87,
+    "w_px": 159,
+    "red_on_empty": false,
+    "hero_h_px": 117,
+    "h_floor_derived": 35
+   },
+   "staddles_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 118,
+    "h_floor_derived": 25
+   },
+   "plinth_seen_side": {
+    "px": 16744,
+    "h_px": 82,
+    "w_px": 445,
+    "red_on_empty": false,
+    "hero_h_px": 118,
+    "h_floor_derived": 21
+   },
+   "dress_seen_three_quarter": {
+    "px": 4321,
+    "h_px": 200,
+    "w_px": 159,
+    "red_on_empty": false,
+    "hero_h_px": 92,
+    "h_floor_derived": 41
+   },
+   "solidity_front": {
+    "silhouette_px": 107551,
+    "hole_px": 116,
+    "hole_frac": 0.0011,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.2,
+   "views": {
+    "front": {
+     "opaque_px": 275250,
+     "border_alpha_px": 0,
+     "subject_moved_px": 177821,
+     "hero_moved_px": 5164,
+     "hero_h_px": 117,
+     "hero_w_px": 201
+    },
+    "three_quarter": {
+     "opaque_px": 216616,
+     "border_alpha_px": 0,
+     "subject_moved_px": 129269,
+     "hero_moved_px": 3044,
+     "hero_h_px": 92,
+     "hero_w_px": 78
+    },
+    "side": {
+     "opaque_px": 443341,
+     "border_alpha_px": 0,
+     "subject_moved_px": 308450,
+     "hero_moved_px": 8486,
+     "hero_h_px": 118,
+     "hero_w_px": 283
+    },
+    "back": {
+     "opaque_px": 274601,
+     "border_alpha_px": 0,
+     "subject_moved_px": 171029,
+     "hero_moved_px": 4770,
+     "hero_h_px": 117,
+     "hero_w_px": 108
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "monotonic",
+ "why_monotonic": "unlike the well (whose t3 fountain is legitimately shorter) and unlike the sawmill (which grows by area at a constant 8.013 m), this ladder grows in BOTH height and richness every step: dirt -> 0.75 m staddles -> 0.95 m plinth and 1 -> 1 -> 2 storeys. So monotonic is the honest declaration here and handing the sheet 'free' would be hiding behind the looser rule.",
+ "chosen_over": {
+  "watermill": "BOTH families now have content's words, so the sawmill run's tie-break ('the granary has no words') is spent and this run does not reuse it. The order comes off town.gd: LANDMARKS plants the mill district with ['lm_windmill', 'lm_granary'] and the watermill is in NO district roster - _build_watermill() puts it on the far bank OUTSIDE THE WALL, with a second instance as valley.gd's Ford Mill. The granary mesh is also reused as the barn of every farm steading (town.gd:3098) and bellmire.json carries three farm sites at level 1, so a granary tier swap is seen in four places from level 1 against the watermill's one.",
+  "clock_checked": "town_buildings.tier_levels is {1:1,2:5,3:9} - the SHARED clock, identical for both - and growth.gd UNLOCK names neither. Checked rather than assumed; the order is in LANDMARKS and nowhere else.",
+  "the_mark_against_it": "the granary has NO _site() registration and no _house_door entry - it is instantiated inline. The sawmill run was right about that. It is an argument about wiring, not about what a viewer sees, and it is in the summary as a wiring note rather than left to be found."
+ },
+ "contract": {
+  "front_line_y_m": -4.0,
+  "door_x_m": -2.0,
+  "authored_leaf_x_m": [
+   -2.0427,
+   -0.9272
+  ],
+  "plot_x_half": 4.1249,
+  "plot_y": [
+   -4.854,
+   4.8288
+  ],
+  "gable_overhang_m": 0.854,
+  "model_top_m": 8.013,
+  "why_0854_not_08288": "sawmillgen discovered Roof_RoundTiles_6x8 is ASYMMETRIC (-4.8540 / +4.8288 measured this run in Blender) and took the 0.8288 end. lm_granary places the module unrotated over a body at +-4.0, so its 4.854 end is the FRONT and 0.854 is this model's own front overhang. Taking 0.8288 here would move the roof 25 mm off the model it replaces and gate 2 would fire.",
+  "why_t3_grows_up": "the row says 'growing backwards'; the street wall is fixed absolutely and t1->t2 does grow backwards, but t3 grows UP. (a) content's own t3 word is 'tall'. (b) a 10 m body on the fixed line reaches y +6.8976 with its roof, a total depth of 11.75 m against HOUSES['lm_granary']['depth'] = 8.0, which feeds _depth_of -> the forecourt, the prop-exclusion radius and the farm barn. If footprint growth is wanted instead, the change is d_mods=5 in granary_t3 and the depth it needs is 11.75."
+ },
+ "see_through_cap": {
+  "granary_t1": 0.26,
+  "granary_t2": 0.3,
+  "granary_t3": 0.2
+ },
+ "not_meshed_on_purpose": [
+  "THE CARTS. Content's t3 names 'carts at the loading door' and they are not here because they do not fit, measured: Prop_Wagon is 1.95 x 4.02 m, the t3 body fills x -3..+3 of a +-4.1249 plot (1.12 m each side) and the back margin behind an 8 m body is 0.83 m. There is nowhere inside lm_granary's footprint to park a 4 m cart that is not INSIDE the granary's brick walls - which is where the sawmill's wagon legitimately sits, because a saw shed is open and a granary is not. The cart belongs in town.gd's runtime yard, which already dresses this landmark with five Bag and a FarmCrate_Empty (town.gd:2050). One-line wiring note in the summary.",
+  "the sacks inside the store, and the grain - interior, and this is an exterior ladder. The t1 sacks ARE meshed because content puts them under the thatch of an open loft, where the street sees them.",
+  "the mice."
+ ],
+ "sheet": {
+  "path": "renders/art/town/granary/_tiers_side_by_side.png",
+  "opaque_px": 420944,
+  "subject_moved_px": 321284,
+  "border_alpha_px": 0,
+  "label_px": {
+   "granary_t1": 3084,
+   "granary_t2": 3448,
+   "granary_t3": 3644
+  },
+  "silhouette": {
+   "granary_t1": {
+    "px": 51140,
+    "h_px": 249,
+    "w_px": 328
+   },
+   "granary_t2": {
+    "px": 78994,
+    "h_px": 351,
+    "w_px": 375
+   },
+   "granary_t3": {
+    "px": 118311,
+    "h_px": 458,
+    "w_px": 376
+   }
+  },
+  "spans": [
+   [
+    "granary_t1",
+    0.0,
+    8.187
+   ],
+   [
+    "granary_t2",
+    12.687,
+    20.937
+   ],
+   [
+    "granary_t3",
+    25.437,
+    33.686
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

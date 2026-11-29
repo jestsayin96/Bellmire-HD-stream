@@ -108,16 +108,80 @@ static func since_cmd(uid: String) -> float:
 static func _band(r: String) -> String:
     return "very rare" if r == "epic" else r
 
+## ---- B240: THE OVERFLOW IN MY OWN SHIPPED LINE, CAPPED AT THE SEGMENT THAT CAUSES IT
+## (row of 02:58 CT, 29 Nov: "FIX THE OVERFLOW YOU FOUND IN YOUR OWN SHIPPED REPLY").
+## B239 measured `!inventory` and found it can pass REPLY_MAX TODAY, with nobody laden oddly:
+## `roster.brews_line()` joins one bit PER DISTINCT BREW HELD, and data/potions.json carries 232
+## of them. I measured the join off the real file this cycle: a hero holding one of each is
+## 4707 CHARACTERS of brew list alone, against a body budget of 374. `_with_hub` already
+## guarantees the 66-char hub pointer survives the cut - but the cut still lands in the middle of
+## the satchel and takes the oil, the gold and the catch with it. The pointer surviving is not the
+## same as the line being readable.
+## THE FIX IS A BUDGET PER SEGMENT, NOT A SHORTER SENTENCE, AND IT SUMMARISES RATHER THAN TRUNCATES:
+## whole bits while they fit, then the count of what is left, so a laden hero reads
+## "3 Mending, 2 Hearthdraught, +41 more" instead of a sentence that stops mid-name. The brews are
+## the list the row names. `worn_line()` takes the same treatment from the same helper for the same
+## reason - BUT NOT WITH THE SAME TOOL, AND THE REASON IS A NAME IN SOMEBODY ELSE'S FILE.
+## `worn_line()` is BOUNDED (5 accessory slots in data/items.json - ring, amulet, cloak, boots,
+## gloves - plus hat, banner, pet and a dye) but its bound is 256 characters, which is two thirds
+## of the body on its own, so capping only the brews would have left the next laden hero cut by the
+## other list. I CHECKED THE NAMES BEFORE SPLITTING ON THEM AND THE CHECK CAUGHT ME: of the 810
+## accessory and cosmetic names in data/items.json, ONE carries a comma and a space - "Wrong Hand,
+## Right Oath". The engine joins worn gear on ", " too, so a split cannot tell that name from two
+## items: a hero wearing it would have read "Wrong Hand, +4 more" and a count one too high. So the
+## worn list gets `_cut` instead - a plain cap at a word boundary, which drops the trailing comma
+## and never states a number it cannot know. The brews DO get the count, because all 232 potion
+## names are comma-free (checked this cycle, not assumed). No new verb, no new argument, no data
+## change, and data/items.json is the CONTENT writer's file - this is not a request to rename
+## anything there, the cap simply does not depend on it.
+## THE ARITHMETIC, MEASURED OFF data/potions.json AND data/items.json THIS CYCLE, worst case:
+##   25 name + 2 + 33 longest title + 9 + 26 longest weapon + 11 + 28 longest armour + 3
+##   + 80 worn (capped by _cut) + 5 + 110 brews (capped by _list_cut) + ~27 oil/gold = 359 of the
+##   374 body. Before this cycle those two segments could contribute 4707 and 256.
+## The absolute hypothetical - that title AND that weapon AND that armour AND a full satchel AND
+## seven-digit gold AND a legendary catch on the same hero - still reaches about 440 through the
+## catch tail, and there `_with_hub` does what it was built for and the pointer survives. What is
+## closed is the case that happens: holding a lot of brews no longer costs a viewer the rest of
+## their own sheet. NOBODY IS TO RAISE THESE TWO NUMBERS without re-measuring both files.
+const BREWS_BUDGET := 110       # characters the satchel's brew list may spend of the inventory line
+const WORN_BUDGET := 80         # and the worn accessories and cosmetics beside it
+
+## a comma-joined list kept to a budget: whole bits while they fit, then "+N more".
+## ONLY SAFE ON A LIST WHOSE OWN NAMES CARRY NO ", " - the split cannot tell one name with a comma
+## in it from two names. All 232 potion names in data/potions.json are comma-free, which is why
+## the brews are summarised and the worn gear is not (see the block above). Under budget it returns
+## its input untouched, so a hero with two brews reads exactly what they read before this landed.
+static func _list_cut(line: String, budget: int) -> String:
+    if line.length() <= budget:
+        return line
+    var bits := line.split(", ", false)
+    var kept: Array[String] = []
+    var used := 0
+    for b in bits:
+        var bit := String(b)
+        var cost := bit.length() + (2 if not kept.is_empty() else 0)
+        var left_after := bits.size() - kept.size() - 1
+        var tail := "" if left_after <= 0 else ", +%d more" % left_after
+        if used + cost + tail.length() > budget:
+            break
+        kept.append(bit)
+        used += cost
+    var left := bits.size() - kept.size()
+    if kept.is_empty():
+        # even one bit does not fit the budget: say the count and nothing else
+        return "%d brews" % bits.size()
+    return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
 ## what a hero has on them: steel, armour, potions, oil, gold, and the fish
 func inventory(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     if h.is_empty():
         return "No hero yet - type !enlist to join the valley."
     var armour := roster.armour_name(h)
-    var worn := roster.worn_line(h)
+    var worn := _cut(roster.worn_line(h), WORN_BUDGET)
     var title := roster.title_of(h)
     var line := "%s%s carries %s and wears %s%s  |  %s, %d oil, %d gold" % [
-        h["name"], (", " + title) if title != "" else "", roster.weapon_name(h), armour, (" + " + worn) if worn != "" else "", roster.brews_line(h), int(h.get("oil", 0)), int(h.get("gold", 0))]
+        h["name"], (", " + title) if title != "" else "", roster.weapon_name(h), armour, (" + " + worn) if worn != "" else "", _list_cut(roster.brews_line(h), BREWS_BUDGET), int(h.get("oil", 0)), int(h.get("gold", 0))]
     if catches_of.is_valid():
         var cs: Array = catches_of.call(String(h["name"]))
         if not cs.is_empty():

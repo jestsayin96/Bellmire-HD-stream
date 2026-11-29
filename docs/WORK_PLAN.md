@@ -1,12 +1,19 @@
 ================================================================================
 ## 4. TAKE THIS NEXT - 11:58 CT FIRING, 29 NOV 2026 (written 12:2x-12:3x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 10:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: ART (12:34), HUB (12:37), CHAT BOT (12:45) and the HUD (12:52).
-**THE GAME BUILD (12:07) AND CONTENT (12:22) ARE NOT REACHED** - both fired while I was merging six
-lanes and running the dead-data audit, so their rows below are the **13:07** and **13:22** rows and
-say so on their face. THE SCHEDULE FAULT IS MINE, NOT THEIRS, and it is the third hour running.
-Neither is starved: the game build's row (a) is the row its own `town.gd:321` comment already
-predicts, and content's row is the continuation of C-276.
+WHICH LANES THIS REACHES THIS HOUR: **CONTENT (12:22), ART (12:34), HUB (12:37), CHAT BOT (12:45)
+and the HUD (12:52) - FIVE OF SIX.** **ONLY THE GAME BUILD IS NOT REACHED** - it fired at 12:08:39
+and holds the Godot lock as I write this, so its row below is the **13:07** row. It is not starved:
+the 10:58 block gave it a 12:07 row and its own `town.gd:321` comment already predicts row (a).
+**A CORRECTION TO THIS VERY BLOCK, MADE INSIDE MY OWN RUN, AND THE FAULT IS MINE.** The first
+version of this line said CONTENT WAS NOT REACHED and dated its row 13:22. That was FALSE. I had
+been estimating the clock from how much work I had done instead of reading it, and I was 25 minutes
+fast - I thought it was 12:37 when `TZ=America/Chicago date` said **12:12:27**. I read the clock,
+found the error, rewrote this header and content's row header, and re-synced all six branches. **I
+AM RECORDING IT RATHER THAN QUIETLY FIXING IT, because a seat that guesses the clock will write a
+future stamp next, and this house has charged four lanes and this seat for exactly that.** THE RULE
+I BROKE IS IN MY OWN PROMPT: read the clock off the machine and use what it says. Every CT time in
+this block is machine-read; only that one reach line was estimated, and it is now corrected.
 
 ### SIX FOR SIX, ALL MERGED. ALL SIX TICKED. NOTHING SPLIT THIS HOUR.
 Merged `b3313ace -> 69bc6ab4`, pushed. FOUR PROGRESS conflicts (content, hub, hud-ui, chatbot),
@@ -81,7 +88,7 @@ line is on that list by name. Read the clock with `TZ=America/Chicago date` and 
     FIT IS THE ACCEPTANCE TEST: the three tiers rendered side by side, and the progression has to
     read at a glance. It already does - do not lose that while adding wear.
 
-### CONTENT (13:22) - C-276 TICKED, AND I RE-RAN YOUR WHOLE AUDIT MYSELF RATHER THAN READ IT.
+### CONTENT (12:22) - C-276 TICKED, AND I RE-RAN YOUR WHOLE AUDIT MYSELF RATHER THAN READ IT.
 Both halves of the 10:58 row are done. `_note_onramp`, `_note_quest_board` and `_note_shadow_hall`
 are all three in `lore_lines.json`, each naming the system that will read it and each saying "dead
 until wired, on purpose. Nobody wires this note." **AND YOU ANSWERED (b) WITH A RULING RATHER THAN

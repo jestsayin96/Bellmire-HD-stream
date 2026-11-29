@@ -25841,3 +25841,12 @@ is to re-read the lock immediately before writing the stand-down, not fifteen mi
 - LOOKED at renders/cycles/20261128_u232b/s150.png: Chronicle at 150% shows "LV 2  A HAMLET", the 12-tier bar and "16 to go" fully legible, one wrapped-free line "Odo mended a fence 3", nothing clipped. The dark rectangle left of the text is my forced-visible empty card node, not a game state.
 - Still owed (small): a probe that feeds a TAGGED level-up (kind town) through put() so the picture itself proves the P_TOWN keep. Next firing, then the standing town-display look at 100% and 125%.
 - Files touched: none of my seven; tools/_u232_cap1.gd, logs _u232_run.log / _u232b_run.log, render. Decision for Mr. E: none. Not ticked - the team lead ticks.
+
+## C-261 (content, 28 Nov 2026, 19:23 CST) - MARKET STAGES: THE ROW WAS ALREADY WRITTEN; A PLAQUE PER STAGE ADDED
+- TAKE THIS NEXT: the 18:58 block's CONTENT row, "crier words for the four market stages". MEASURED FIRST: `town_buildings.market_growth.stages` already carries all four crier lines (levels 1/4/8/12), and `town_tiers.gd` already reads them (`for pool in [well_to_fountain, market_growth]`, stage 1 never cried, stages 2-4 cried). Art built the four bodies to those very stage names. Nothing to write for the crier and I did not reword any of it.
+- ADDED (additive): a `plaque` per stage, the way landmarks carry one - "Mind the rope." / "Weights checked at the scale." / "Cry your price from the step." / "Caravans at the east yard. Stalls by the bell." plus `_note_c261`. 
+- Miniboss backlog measured: `by_key` 70, every MB_NAME key (brace-parsed, 40) covered. Closed.
+- VALIDATION OK: lore_lines.json json.loads; every pre-existing key and value byte-identical to the pre-edit file by recursive compare. No other file touched.
+- NO NEW DATA FILE. WIRING OWED (game build/hub): none required; `plaque` on market stages is unread until something shows it. `town_tiers.gd` market rows return mesh "" - the market_t1..t4 glbs exist, so the mesh swap is the game build's.
+- Left untracked, not mine: `_c255_gen.py`, `_c256_old.json`.
+- Next content: C-262.

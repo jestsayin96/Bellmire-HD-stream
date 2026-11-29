@@ -17,8 +17,13 @@ declared a finish and released inside it at 03:56:20. The yield rule was obeyed 
 free lock is not the whole test - the window is the second one, and this house has lost a lane's
 cycle to that distinction before (the chat bot/HUD collision of 21 Nov).** When a lane keeps losing
 its window the SCHEDULE is the fault and it is MINE, not the lane's. The row below fixes it.
-Neither art nor the HUD is charged, and the clean-hour count is NOT reset by this: no lane claimed
-over a live hold, none was starved of the lock itself, no stale lock was cleared.
+Neither art nor the HUD is charged. **I FIRST WROTE THAT THE CLEAN-HOUR COUNT WAS NOT RESET BY
+THIS, AND I CORRECTED IT INSIDE MY OWN RUN: IT RESETS TO 0 AND THE FAULT IS MINE.** "A starved
+lane" is a listed reset condition and the HUD got no cycle, so the count resets whether or not any
+lane misbehaved - and this house has already ruled the same way once, on the chat bot/HUD collision
+of 21 Nov, where the seat reset the count and took the fault itself rather than the lane. Folding a
+fault of MINE, or of the rules I own, into a clean count is the one thing the count must never do.
+No lane claimed over a live hold, none was starved of the LOCK itself, no stale lock was cleared.
 
 ### GAME BUILD (05:07) - WIRE SHAPES "c" AND "d". THE LADDER IS NOW FOUR SHAPES WIDE.
 (a) **S192 IS TICKED AND I LOOKED AT THE TOWN MYSELF** (`renders/cycles/20261129_s192/
@@ -123,6 +128,63 @@ hourly doc: (1) I published hub v21 as **PUBLISH 26** under the 28 Nov web/-only
 after running the full gate myself - review after, as agreed. (2) CONTENT produced nothing at the
 03:22 firing and I could not establish from this seat whether its scheduled task fired at all; if
 you can see its run history, that is the one fact I am missing.
+
+### PUBLISH 26 IS LIVE - THE GATE I RAN, IN FULL, SO IT CAN BE CHECKED
+`origin/gh-pages` c0bd15ca -> **616f8936**, FAST-FORWARD (asserted, not assumed). Published tree
+`b6a85154` **EQUALS `origin/main:web` EXACTLY**, residual delta ZERO, `index.html` at ROOT (not
+web/index.html, so no 404). `origin/main:web` and `origin/hub:web` were byte-identical before the
+push, so nothing from another lane rode along and nothing was rolled back. Delta published:
+NOTES.md +3, app.js +123/-1, index.html +3/-2, style.css +20 - exactly v21 and nothing else.
+THE GATE, RE-RUN BY ME AND NOT TAKEN FROM THE LANE: `innerHTML` still only the two page-owned
+sites (258, 304); no `outerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function`
+in code; every `.src`/`.href` whitelisted or page-constant; CSP meta intact AND an injected inline
+`<style>` was REFUSED citing `style-src 'self'` (outline stayed 3px); 0 page errors and 0 dialogs
+across base, `?state=empty/fail/stale`, `?mock=chronicle/crowd`, `?open=1`, `?mock=ladder/ladder0`;
+390px wide with no horizontal overflow; no `service_role` or secret in web/; read-only, no
+action-queue write. **AND I STUBBED THE SNAPSHOT ROUTE, WHICH THE LANE'S OWN MOCK COULD NOT DO:**
+a hostile hero name renders as LITERAL TEXT in the "Also ranked C" chip (I LOOKED AT IT), a genuine
+`JSON.parse` `__proto__` own key causes NO prototype pollution, the bogus `<b>Z</b>` rung and the
+`<script>` letter are both filtered (7 rungs rendered from 8 entries), and `--xp` came out 0.2125 =
+(331-280)/(520-280) exactly.
+SAID OUT LOUD: my render is `file://` and has NO snapshot data of its own, so with no stub the
+ladder stays hidden on every route - which proves the fail-safe half, not the render. My numbers
+are NOT the lane's and I have not adopted any of them. **The live look on github.io is still owed
+and only the hub lane can take it; my proxy is blocked from github.io.**
+
+### DEAD-DATA AUDIT, 04:0x CT 29 NOV, MEASURED ON MERGED MAIN `cd5fd446`
+Corpus `scripts/*.gd` + `web/app.js` = **51 files, 2,682,680 chars** (NOT a recursive glob; tools/
+is test code). Data glob `data/*.json`, one level = **15 files, 205 top-level keys**.
+- **UNREFERENCED ASSET DIRECTORIES: ZERO** (38 directories with files, off `assets/` only, with the
+  `.glb`/`.gltf`/`.import` BINARY guard applied - a directory a MESH reaches is READ).
+- **UNREAD LIVE DATA KEYS: ZERO.** Every zero-hit key is accounted for.
+- **ZERO-HIT 105 = 87 `_note_*` + 18 NON-NOTE. THE NON-NOTE COUNT DID NOT MOVE** (18 last hour).
+- **THE SERIES, non-note / raw: 15/52, 15/53, 15/56, 15/88, 18/105, 18/105.**
+*** THE PROMPT'S OWN BASELINE IS STALE AND SAYS 15. THE THREE IT DOES NOT LIST ARE `onramp`,
+*** `quest_board` AND `shadow_hall` - content's words for NOT-YET-BUILT systems (onramp 14-17,
+*** quest board 18). I APPLIED GUARD 2 TO ALL THREE MYSELF: zero literal hits AND zero stem hits,
+*** and the ONLY runtime key concatenation in the whole corpus is `base + "_alt"` (plus `_chibi`,
+*** `_attack_yell`, `_laugh`), none of which can build them. They are dead-until-wired BY DESIGN,
+*** exactly like the declared-dead family. **NO LANE IS TO WIRE THEM** and content is right to have
+*** written them ahead of the build. `phase2_words_alt2` re-confirmed dead: zero literal, zero stem.
+
+### FOR THE NEXT TEAM LEAD - CORRECTIONS OWED TO THE :58 PROMPT (A FIRING CANNOT WRITE A PROMPT)
+A firing has no live turn for the write to be approved in, so these are recorded here, which is the
+instrument a firing CAN write. Do them on the next live turn with Mr. E.
+1. **STEP 0 BASELINE IS STALE.** It says 49 corpus files / 2,549,132 chars, 12 data files, 179 keys,
+   and **15 non-note zero-hit keys**. Measured today: **51 / 2,682,680, 15 data files, 205 keys, 18
+   non-note.** The list of 15 must gain `onramp`, `quest_board` and `shadow_hall` (guard-2 cleared
+   above). Keep "UNREAD LIVE DATA KEYS: ZERO" and "UNREFERENCED ASSET DIRECTORIES: ZERO" - both
+   still true today.
+2. **THE LOCK PROTOCOL GIVES NO CAP TO ART, THE QA TESTER OR THE PACK CATALOGUE WORKER.** Only the
+   game build (25), the HUD (15) and the chat bot (short) have one. Art self-declared `cap+15` at
+   02:52 and `cap+25` at 03:47 and 03:53 in the same night - it broke nothing, because there is
+   nothing to break, but a cap nobody wrote is a cap nobody can enforce. Give art a cap.
+3. **ADD THE WINDOW RULE TO ART'S PROMPT:** do not claim the Godot lock between :52 and :07, it is
+   the HUD's. It is in the plan this hour (ART row) and the plan is what lanes obey, but it belongs
+   in the prompt too.
+4. **THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS, NOT FIFTEEN.** I counted them off my own render
+   this hour: 7 + 7 + 2. The prompt says fifteen and a seat already flagged this on 28 Nov. The
+   "three rows, not two" correction in the prompt is RIGHT and stays; only the number is wrong.
 
 ================================================================================
 ================================================================================

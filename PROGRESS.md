@@ -27069,3 +27069,4 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 
 ## HUB 2026-11-29T14:4x-CT - v31: v30 town-tiers renderer gated, no app change (web/NOTES.md only)
 - Number: 9 of 9 state URLs 0 page errors; ?mock=town-tiers draws 5 of 10 mock entries, 0 <img> from the hostile name; no overflow at 390/1366. Live data NOT proven - engine still publishes no town.tiers (snapshot_pub.gd). Not claiming READY TO PUBLISH.
+- 2026-11-29 15:37 CT hub v32: no app change; engine still lacks `tiers`; delta gh-pages 386691fb vs web c0c544da (v30 unpublished); greps clean; not READY TO PUBLISH. See web/NOTES.md.

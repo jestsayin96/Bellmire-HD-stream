@@ -25832,3 +25832,12 @@ missed read, not because QA ran long. QA did nothing wrong - it released early a
 Nothing was claimed over a live hold and no clean-hour count is touched, but I am not calling this a
 clean stand-down either: **it was an avoidable miss and the next seat should take the lesson, which
 is to re-read the lock immediately before writing the stand-down, not fifteen minutes before.**
+
+## U232 - HUD 18:52 CT 28 Nov: U230's OWED CARD-UP RENDER TAKEN; THE ONE "FAIL" IS A PROBE-CLASSIFICATION ARTIFACT, NOT A TRIM DEFECT (no feed_hud.gd edit)
+- Item: team lead's 18:07 HUD row was only the stale `_trim_index` docblock - already fixed at U231 (verified in the file at :367-368, comment and body agree). Nothing new in the row, so I took the carried U230/U231 debt: the windowed 150% 1920x1080 render with a card up.
+- Lock: R working copy last line was QA's IDLE 18:49:45, tasklist Godot=0. Claim 1 18:53:31 (declared finish 19:00:31), IDLE 18:56:01. Claim 2 18:56:24 (declared finish 19:00:24), IDLE 18:58:36. About 5 min of Godot, released inside :07.
+- Probe tools/_u232_cap1.gd (a copy of _u229_lv.gd that forces the card visible). `U232_DONE fails=1`: LEVEL UP in `_shown` but not painted, cap=2. I did not call that a defect. The second run printed the priorities: `shown_pri=[1, 1]` - the probe injects plain text, which `classify` rates P_NORMAL, not P_TOWN, so both lines tie and the OLDEST goes. That is the documented equal-priority behaviour from U230, and the line was the one trimmed. A real LEVEL UP arrives tagged and is P_TOWN/P_CRIT, which the U230_TRIM_OK function test already covers ([LEVEL UP pri2, routine pri0] -> trims the routine).
+- Also learned: card visible at 150% gives cap=2, not 1, so the "cap=1 card up" case I carried is not reachable at 150% on this build; chrome height-fit (budget 134.9 px) is the only further trim.
+- LOOKED at renders/cycles/20261128_u232b/s150.png: Chronicle at 150% shows "LV 2  A HAMLET", the 12-tier bar and "16 to go" fully legible, one wrapped-free line "Odo mended a fence 3", nothing clipped. The dark rectangle left of the text is my forced-visible empty card node, not a game state.
+- Still owed (small): a probe that feeds a TAGGED level-up (kind town) through put() so the picture itself proves the P_TOWN keep. Next firing, then the standing town-display look at 100% and 125%.
+- Files touched: none of my seven; tools/_u232_cap1.gd, logs _u232_run.log / _u232b_run.log, render. Decision for Mr. E: none. Not ticked - the team lead ticks.

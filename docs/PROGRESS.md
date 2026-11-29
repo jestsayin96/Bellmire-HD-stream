@@ -5286,3 +5286,11 @@ Item: the 03:58 TAKE THIS NEXT game-build row (written for 05:07; read and taken
   `S193_HOUSE_D OK [town_house_d_t1, t2, t3]` SWAPPED [13, 13, 13] own_plot_swapped [true x3]
 - LOOKED (renders/cycles/20261129_s193/): c and d both turf-roofed cottages at L1, half-timbered
   stone-footed tiled townhouses at L9; seated on the ground, no clipping into neighbours or road.
+## U242 - HUD, 04:52 CT 29 Nov. LIVE town_captions path seen windowed on merged main (00b3d329); it FOUND A REAL CLIP U240'S INJECTED PROBE COULD NOT
+Row: U240 ticked, owed ONE windowed look on the merged tree at the live `town_captions -> set_town` path (no injection). Lock FREE (IDLE 04:50:37, no Godot), claimed 04:53:01, probe `tools/_u242_look.gd` drives `economy.renown` so the real `_push_town` runs. 5 frames, 100/125/150, L12/L6/L1.
+- LV12 @150%: short caption "Dense, walled, busy." (live card_short, 20 chars) was elided to "DENSE, WALLED, B..." - "TOWN FULL" holds the right end. U240's injected "A guild post, a lamp." was shorter, so its "no ellipsis" held only for that string. Worst case is the maxed tier, not a shorter caption.
+- FIX (hud_dock.gd `_town_band`, +8 lines): when a maxed town's label cannot fit at the 72% floor with the bar at its floor, the right-end note becomes "FULL". Re-shot 150%: "DENSE, WALLED, BUSY." whole, bar and FULL on the band. 125%: unchanged ("TOWN FULL" kept, caption whole). Parse: 0 SCRIPT/Parse errors.
+- L6 @150% "A bell, and a ringer." and L1(got L2) read fine by the log values; I looked at the 150% L12 and 125% L12 frames (the two tightest).
+- NOT a defect: worktree import cache is partial (granary/watermill/windmill/house .scn ERRORs) - known, R is fine.
+- Merge: W2 fast-forwarded to origin/main 00b3d329 (63+3 untracked asset copies byte-identical to main's removed, none differed).
+- Locks: 04:53:01-04:54:39 and 04:55:2x-04:56:22, both inside cap. Next firing: L74 (feed + theme under load) at 100/125/150.

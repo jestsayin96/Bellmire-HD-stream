@@ -373,6 +373,14 @@ class ChronicleScroll extends Control:
 				lab = cap_short
 			else:
 				lab = cap_full
+		# U242: the LIVE short caption for LV 12 ("Dense, walled, busy.") was elided to "DENSE, WALLED, B..." at 150%
+		# because "TOWN FULL" holds the right end. When the label cannot fit at the 72% floor with the bar at its floor,
+		# a maxed town says "FULL" instead - the bar already says the rest.
+		if bool(town.get("maxed", false)):
+			var room_fl := r.end.x - nsz.x - _p(90.0) - (plate.end.x + _p(10.0))
+			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x > room_fl:
+				note = "FULL"
+				nsz = font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
 		var nw := font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var bar_cap := r.end.x - nsz.x - _p(20.0) - (plate.end.x + _p(10.0)) - nw
 		bar.size.x = clampf(bar_cap, _p(70.0), bar_w)

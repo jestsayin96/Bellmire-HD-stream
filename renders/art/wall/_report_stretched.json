@@ -1,26 +1,32 @@
 {
  "errors": [
-  "SHEET TOO SMALL TO READ: t1 is 0.155 of sheet height, floor 0.16 (all tiers {'t1': 0.155, 't2': 0.161, 't3': 0.171})",
-  "TIERS NOT DISTINCT: t2 and t3 within 3.0% (61639 vs 62331 px)"
+  "SHEET TOO SMALL TO READ: t1 is 0.154 of sheet height, floor 0.16 (all tiers {'t1': 0.154, 't2': 0.157, 't3': 0.171})",
+  "TIERS NOT DISTINCT: t2 and t3 within 3.0% (60727 vs 62102 px)"
  ],
  "tiers": {
   "t1": {
    "design_span_m": [
     3.25,
     1.6,
-    5.886
+    5.89
    ],
    "design_z": [
     -1.0,
-    4.886
+    4.89
    ],
-   "top_m": 4.886,
-   "n_tri": 590,
-   "n_obj": 2,
+   "top_m": 4.89,
+   "n_tri": 638,
+   "n_obj": 1,
+   "n_surface": 3,
+   "parts": [
+    "earth",
+    "stakes",
+    "repairs"
+   ],
    "unit_span": [
     1.0,
     1.0,
-    0.9809
+    0.9816
    ],
    "unit_box": [
     [
@@ -31,18 +37,18 @@
     [
      0.5,
      0.5,
-     0.4809
+     0.4816
     ]
    ],
    "reconstructed_m": [
     3.25,
     1.6,
-    5.886
+    5.89
    ],
    "glb": "assets/buildings/town_wall_t1.glb",
    "glb_ok": true,
-   "glb_mb": 0.065,
-   "import_sibling": false
+   "glb_mb": 0.07,
+   "import_sibling": true
   },
   "t2": {
    "design_span_m": [
@@ -55,8 +61,15 @@
     4.725
    ],
    "top_m": 4.725,
-   "n_tri": 270,
-   "n_obj": 3,
+   "n_tri": 399,
+   "n_obj": 1,
+   "n_surface": 4,
+   "parts": [
+    "rubble",
+    "patch",
+    "hoard",
+    "frame"
+   ],
    "unit_span": [
     1.0,
     1.0,
@@ -81,8 +94,8 @@
    ],
    "glb": "assets/buildings/town_wall_t2.glb",
    "glb_ok": true,
-   "glb_mb": 0.031,
-   "import_sibling": false
+   "glb_mb": 0.045,
+   "import_sibling": true
   },
   "t3": {
    "design_span_m": [
@@ -95,8 +108,13 @@
     5.0
    ],
    "top_m": 5.0,
-   "n_tri": 102,
+   "n_tri": 372,
    "n_obj": 1,
+   "n_surface": 2,
+   "parts": [
+    "ashlar",
+    "ashlar_b"
+   ],
    "unit_span": [
     1.0,
     1.0,
@@ -121,8 +139,8 @@
    ],
    "glb": "assets/buildings/town_wall_t3.glb",
    "glb_ok": true,
-   "glb_mb": 0.012,
-   "import_sibling": false
+   "glb_mb": 0.04,
+   "import_sibling": true
   }
  },
  "L_spread": {
@@ -181,6 +199,11 @@
   "measured_at": "2026-11-29T10:40:29-06:00 CT, Godot 4.7.2 headless"
  },
  "engine": "BLENDER_EEVEE",
+ "glb_mesh_objects": {
+  "t1": 1,
+  "t2": 1,
+  "t3": 1
+ },
  "imported_unit_box": {
   "t1": [
    [
@@ -191,7 +214,7 @@
    [
     0.5,
     0.5,
-    0.4809
+    0.4816
    ]
   ],
   "t2": [
@@ -231,17 +254,17 @@
    "border_alpha_px": 0,
    "silhouette": {
     "t1": {
-     "px": 55983,
-     "h_px": 171,
-     "w_px": 543
+     "px": 50422,
+     "h_px": 169,
+     "w_px": 542
     },
     "t2": {
-     "px": 61639,
-     "h_px": 177,
+     "px": 60727,
+     "h_px": 173,
      "w_px": 543
     },
     "t3": {
-     "px": 62331,
+     "px": 62102,
      "h_px": 188,
      "w_px": 454
     }
@@ -249,7 +272,7 @@
   },
   "wide": {
    "path": "renders/art/wall/_wide_stretched.png",
-   "opaque_px": 290979,
+   "opaque_px": 289591,
    "border_alpha_px": 0
   }
  },
@@ -297,7 +320,7 @@
  },
  "silhouette_el0": {
   "t1": {
-   "px": 48036,
+   "px": 44626,
    "h_px": 149,
    "w_px": 619
   },
@@ -307,15 +330,15 @@
    "w_px": 687
   },
   "t3": {
-   "px": 49986,
+   "px": 49748,
    "h_px": 152,
    "w_px": 348
   }
  },
  "value_ladder": {
-  "t1": 0.3774,
-  "t2": 0.4312,
-  "t3": 0.595
+  "t1": 0.3608,
+  "t2": 0.4313,
+  "t3": 0.59
  },
  "hero_ratio": {
   "t1": {

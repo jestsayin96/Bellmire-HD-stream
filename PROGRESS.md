@@ -26120,3 +26120,9 @@ after arm (5), replacing nothing:
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - **No live Twitch test. No account used. ZERO BITS.**
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+## C-264 (content, 28 Nov 2026, 22:3x CST) - THE TOWN LEVEL CHRONICLE LADDER: STANDING CAPTIONS AND FALL-BACK LINES
+- ROW (22:22 TAKE THIS NEXT, CONTENT): per-level chronicle lines so the card grows with the town; CHECK FIRST whether they exist. Merged origin/main first. CHECKED: the CLIMBING crier already exists for all 12 levels (growth_tiers.tiers[].crier, read at economy.gd _crier_for) - not rewritten. tier_levels is only the 1-3 landmark-tier map. What was missing: (a) a standing caption per level (the crier is an event, the card is a state), (b) any words for the town FALLING a level - economy.gd composes "Bellmire falls back to %s" in code.
+- ADDED (data/lore_lines.json, growth_tiers, additive): card[12] (present-tense caption per level, patched at 1, prosperous at 12), fall_to[12] (crier for dropping TO level N, index level-1), _note_c264. All <=110 chars.
+- NO NEW DATA FILE. WIRING OWED (game build): Chronicle town card should read growth_tiers.card[level-1]; economy.gd check_town_level else-branch should use growth_tiers.fall_to[town_level-1] via the same loader as _crier_for, falling back to the existing format string.
+- VALIDATION OK: lore_lines.json parses; recursive subset check vs HEAD passed (every pre-existing key unchanged, top-level key order identical); diff +30/-1 (the -1 is the comma on the previous closing line).
+- Next content: C-265.

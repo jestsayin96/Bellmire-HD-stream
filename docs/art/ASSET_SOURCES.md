@@ -1735,3 +1735,64 @@ wrap, the two iron limb bands and the two horn nock tips are `bmesh` cones
 placed from the stave's own measured cross-section, with radii derived from the
 stave's thin-axis span. Materials are solid colours set in the generator; no
 pack texture is used and no sidecar image ships.
+
+## The TIER-5 ARTIFACT STAFF - `assets/gear/artifact/staff_golden.glb` (art lane, 29 Nov 2026, 08:3x-09:0x CT)
+
+**WHAT IT REPLACES, AND WHY IT HAD TO EXIST.** Measured off `scripts/gear.gd`
+this run, not remembered: `const SKA := "res://addons/kaykit_character_pack_skeletons/Assets/gltf/"`
+is the **enemy skeleton character pack**, and BOTH `"staff"` kit[4] and
+`"quarterstaff"` kit[4] are `SKA + "Skeleton_Staff.gltf"`. A viewer who spends
+months of points on a legendary staff is handed **the skeleton's own staff**,
+whose material is literally named `skeleton` and is shared with the enemy body.
+`assets/gear/artifact/` held nine golden meshes and no staff.
+
+**THE SOURCE IS A CLEARED PACK, NOT A NEW IMPORT.**
+`_packs\quaternius_rpg_characters_CC0\RPG Characters - Nov 2020\FBX\Only Weapons\Wizard_Staff.fbx`
+- Quaternius, **CC0 1.0 Universal**, `License.txt` read in full off disk by the
+pack-catalogue firing on 24 Nov (see the PACK CATALOGUE entry for
+`quaternius_rpg_characters_CC0` above, status **CLEARED**). No attribution is
+required by CC0; credit is kept anyway ("LowPoly Models by @Quaternius").
+Nothing is redistributed AS an asset.
+
+**WHY THIS SOURCE AND NOT THE OTHER ONE - THE MEASUREMENT DECIDED IT.** Rule 3
+says use the packs before generating. The packs were walked for
+staff/staves/rod/wizard/mage/crozier/cane: **79 hits**, of which only two are
+staves not already spent on tiers 1-4. `tools/art/_staffprobe.py` measured both
+against the mesh they replace and three SHIPPED artifact controls
+(`renders/art/staff/_probe.json`, 0 reds, every candidate imported with real
+geometry):
+
+| candidate | tris | length | x | y | verdict |
+|---|---|---|---|---|---|
+| `Wizard_Staff.fbx` | 1286 | 2.6024 | 0.3737 | 0.3737 | **RADIAL - chosen** |
+| `Cleric_Staff.fbx` | 1704 | 2.9323 | 0.7957 | 0.0790 | flat 10:1 - rejected |
+| `Skeleton_Staff.gltf` (current t5) | 1519 | 2.1018 | 0.5978 | 0.7533 | enemy asset |
+
+The cleric staff is **ten times wider than it is thick**, which is the wand's
+own fault that `_sceptregen.py` already diagnosed and paid for: a silhouette
+that depends on which way the head faces reads front and back and **vanishes
+side on**. The wizard staff is radially symmetric to four decimal places, so no
+viewing angle can hide its head. That symmetry is re-asserted after the
+transform (`aniso 1.000`), not assumed to have survived it.
+
+**WHAT IS THEIRS AND WHAT IS MINE.** All of it reversible from
+`tools/art/_staffgen.py`; the numbers are named constants in that file.
+  - **THEIRS** - the mesh. 1286 source triangles, **topology unmodified**.
+  - **MINE** - uniform rescale 0.7685 (2.6024 -> 2.000 units, derived: `hand_scale()`
+    has no arm for `ART + "staff_"` and falls through `begins_with(ART)` to 0.6,
+    so 2.000 lands at 1.20 m); re-origin to the grip at 10.71% below the pivot
+    (the shipped `sceptre_golden`'s own proportion, -0.214 of 2.000); shaft axis
+    centred on x=y=0; and the **three-material partition and every material
+    value**. Quaternius ships no _Golden staff, so unlike the tier-5 spear there
+    is **no Quaternius golden substitution to inherit** - the gold is mine and is
+    declared as mine. Values are the shipped `sceptre_golden`'s, so the piece
+    joins the arcane tier-5 family rather than inventing a gold.
+  - The partition is driven by measured geometry, not taste: median face radius
+    0.0374 is the shaft, the head is the upper run fatter than 1.6x that
+    (threshold 0.0598, head begins z 1.269), the grip is the 0.33 band a fist
+    actually covers. Counts **437 gold / 40 grip / 222 stone** - an empty bucket
+    is a hard FAIL in the generator, because a three-material artifact is a
+    claim and zero faces means nothing is behind it.
+
+Fit proof, the honest fault list and what the gate cannot see:
+`docs/art/THE_TIER5_STAFF_READ.md` and `renders/art/staff/`.

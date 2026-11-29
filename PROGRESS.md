@@ -27029,3 +27029,10 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - U248 follow-up (carried from U249): windowed 1920x1080, tools/_u250_look.gd <scale>. 100%: 4 panes, clipped=0 overlaps=0; 125%: clipped=0 overlaps=0, all four "Now watching" lines trimmed=false (fs 30). At 100% three of four trimmed=false at fs 24; the one trimmed=true is a 70+ char stress name (repeated katakana) at the fs-16 floor, where the ellipsis is by design. Worst case looked at: that 100% bottom-left pane. 0 SCRIPT ERROR / Parse Error (_u250.log committed).
 - Lock: claimed 12:53:40, declared finish 13:01:24, IDLE 12:55:10 (6 min inside it), 0 Godot procs after. QA tester IDLE 12:48:33 was the last line; no overlap.
 - Nothing outside my seven files touched. L74 (feed + theme under load) remains open for a 125% feed-flood look.
+
+## C-278 (content, 29 Nov 2026, 13:3x CST) - THE WALL'S TIER-UP MOMENT HAS ITS WORDS: `upgrade_events.wall`
+- ROW: 13:22 CONTENT (a). MEASURED FIRST: `tier_levels` is global (1/5/9) and already matches the wall's unlocks, so nothing to add there; `upgrade_events` carried districts and roads only, no wall.
+- ADDED `town_buildings.upgrade_events.wall` = {to_2, to_3} each {crier, plaque}, same shape as `upgrade_events.roads` (no to_1: founding is never cried). Plus `_note_c278`.
+- VALIDATION OK: json.load passes; every pre-existing key in town_buildings and every other top-level key compares equal; only `wall` (under upgrade_events) and `_note_c278` are new; insertion was textual.
+- NEW DATA FILE: NO. CODE WIRING (game build): the wall already has `wall.tiers[n].crier` (C-277). Pick ONE source for the tier-up cry, either those or `upgrade_events.wall.to_2/to_3`, so the crier does not speak twice. The emitter is town_tiers.gd / town.gd, which is the game build's half; content touched no code. Nobody wires `_note_c278`.
+- NO GODOT. Not ticked - the team lead ticks. Next: C-279 events variants.

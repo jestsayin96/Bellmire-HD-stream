@@ -26873,3 +26873,9 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - VALIDATION OK: atomic write, parses, every pre-existing entry unchanged, only `_note_c275` added besides the appended lines. No new file.
 - CODE WIRING: none; the three pools are already read.
 - NO GODOT. Not ticked - the team lead ticks. Next: C-276 disaster/event variants.
+
+## U248 - 2026-11-29 10:55 CT - spotlight.gd: "Now watching" caption fits instead of ellipsising (HUD)
+- ROW: team lead 10:52 - the truncation U247 saw ("Now watching: a townspers..." at 150%). EDIT scripts/spotlight.gd `_now_watching`: after `room` is known, step the label font down (floor px(16)) until the whole line fits; the ellipsis only cuts below that floor.
+- tools/_u248_look.gd: windowed 1920x1080, UiTheme 1.5, f400/f700. RESULT: all four labels `trimmed=false` (textw 412/523/494/486 in boxes 451/562/533/525); the tight BITS pane stepped 36->34 and reads "Now watching: a townsperson" in full. panels=4 clipped=0 overlaps=0 both samples, 0 SCRIPT ERROR / Parse Error, U248_DONE. Feed flood numbers unchanged (dropped_protected=0).
+- LOOKED at renders/cycles/20261129_u248/s150_f400.png (the tightest pane, right column): full text, chip inside the pane, clear of the Chronicle. Not checked: 100%/125% (shrink only triggers when room is short, so wider scales are unchanged by construction). Log: _u248.log.
+- Lock: RUNNING 10:53:37, IDLE 10:55:25. Godot procs 0. Import-cache ERRORs for town_house_d_t1.glb are the known worktree .godot cache gap, not mine.

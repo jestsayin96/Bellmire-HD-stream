@@ -1192,6 +1192,13 @@ func _tiers():
 ## TIER 1 IS LEFT OUT DELIBERATELY: data/town/README.md says tier 1 is never cried, it is a
 ## founding and not a change, and a level-1 town would otherwise have !town list every shed that
 ## has always stood. Nothing risen yet means nothing said - which is the honest line.
+## B246 (auditing my own shipped line, standing order 1 - the town first): the rows are per
+## LAYOUT ENTRY and the names are per DISTRICT, so the list repeated itself and the tail lied.
+## Measured on the real data at every town level 1-12: 55 rows risen at level 5 carry SEVENTEEN
+## distinct names (38 duplicates), 68 rows at level 9 carry the same seventeen (51 duplicates).
+## The segment spent its 150-char budget saying one district three times and then "and 46 more";
+## de-duplicated it says ten distinct risen things and "and 7 more", and at level 9 "and 61 more"
+## becomes the true "and 10 more". No name is lost - the budget reaches further now, not less far.
 func _grown_bits(lvl: int) -> Array:
     var tt = _tiers()
     if tt == null or lvl <= 0:
@@ -1218,9 +1225,21 @@ func _grown_bits(lvl: int) -> Array:
             if nm != "":
                 rows.append({"t": i, "name": nm})
     rows.sort_custom(func(a, b): return int(a["t"]) > int(b["t"]))
+    # B246: ONE NAME ONCE. Content words a DISTRICT, not a plot, so the sixty-one house entries of
+    # bellmire.json share eight district nodes between them and every house in a row returns the
+    # same name. Un-de-duplicated this printed "Merchants' Row, Merchants' Row, Merchants' Row" and
+    # then counted the rest as "and 46 more" - a number that counted the repeats rather than the
+    # things a viewer had not been told about. Keyed on the NAME and keeping the first, which is
+    # the highest tier after the sort: two tiers of one district carry different names and both
+    # survive, two plots of one district at one tier collapse to the one word content gave them.
     var out: Array = []
+    var said := {}
     for r in rows:
-        out.append(String((r as Dictionary)["name"]))
+        var nm := String((r as Dictionary)["name"])
+        if said.has(nm):
+            continue
+        said[nm] = true
+        out.append(nm)
     return out
 
 ## B231 (sup-nov27-2340 order 2, which puts this lane on "BellmireBro ANNOUNCING"): the ONE line

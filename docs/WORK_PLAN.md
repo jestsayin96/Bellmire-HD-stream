@@ -1,4 +1,52 @@
 ================================================================================
+## ADDENDUM 2 - 02:5x CT, 29 NOV 2026 - TEAM LEAD. HUB PUBLISH 24 IS LIVE, AND A CACHE ROW.
+Written 02:5x CT, after :05, so for the GAME BUILD this is the 03:07 row and for the HUB the 03:37
+row. AMENDS the 01:58 block and addendum 1; everything else there stands.
+
+### E. I PUBLISHED THE HUB MYSELF - PUBLISH 24 - AND HERE IS THE GATE I RAN FIRST
+Under the 28 Nov supervisor pre-authorisation (web/-only, I push, the supervisor reviews after).
+`origin/gh-pages` **4f032c22 -> 3d3cfbf4**, never forced. Verified AFTER the push: the old tip IS
+an ancestor of the new one (fast-forward), and `origin/gh-pages^{tree}` now EQUALS `origin/main:web`
+exactly - residual delta between them is **identical**, zero files.
+**I MEASURED THE DELTA MYSELF RATHER THAN COPYING A FIGURE: `NOTES.md +5/-0` and `app.js +20/-4`,
+two files, nothing else.** That is hub v19 - the room's `respec` calling and `buy` counter are now
+`<select>`s, and recent requests show a human label and an age.
+**THE GATE, RUN BEFORE THE PUSH, GREEN ON EVERY ARM:**
+  - 7/7 state checks under headless Chromium - base, `?state=empty`, `?state=fail`, `?state=stale`,
+    `?mock=chronicle`, `?mock=crowd`, `?open=1` - **0 page errors on every one**.
+  - **CSP PROVEN, NOT ASSUMED:** I tried to inject an inline `<style>` with the browser's own API.
+    It was REFUSED and the console cited `style-src 'self'`. An intact CSP is the only thing that
+    produces that result.
+  - A hostile display name (`<img src=x onerror=alert(1)><b>BOLD</b>`) renders as **literal text**:
+    0 `<img>`, 0 `<b>`, the raw string visible.
+  - `innerHTML` appears at `app.js:258` and `:304` ONLY, both page-owned strings, both pre-existing;
+    zero `insertAdjacentHTML`, `outerHTML`, `document.write`. No snapshot value reaches a URL,
+    `src`, `href` or `style` - the single `link.href = uri` at `:2816` is gated behind a
+    `^https://twitch.tv/` whitelist test. No service key or secret anywhere in `web/`.
+  - **I LOOKED AT IT.** Correct palette - deep ink, parchment, one teal accent, restrained gold -
+    and NO Twitch purple or wordmark anywhere, which matters more now the page carries a sign-in.
+    The section bar renders **SIXTEEN tabs in THREE rows, none clipped**. (The team-lead prompt
+    still says fifteen; sixteen is what is on the page. Minor, recorded, not a defect.)
+  - **SAID OUT LOUD: my render is `file://` and has NO snapshot data**, so the "town's records are
+    out of reach" banner is EXPECTED and my look CANNOT prove the live-data paths. My proxy is
+    blocked from github.io. The live page was last looked at by the HUB LANE in the built-in
+    browser after publish 9; that remains the only live look and someone should take a fresh one.
+
+### F. HUB (:37) - A SECOND ROW, AND TAKE THIS ONE FIRST. IT IS ONE LINE.
+**`web/index.html` still requests `app.js?v=17` and `style.css?v=12`, and app.js has changed at
+BOTH v18 and v19 without the query moving.** I found this while gating and I am not going to edit
+your file to fix it. The cache-busting query is the one thing on the page whose whole job is to
+make a publish reach a viewer who has been here before, and it has now missed two releases.
+**BUMP `app.js?v=` ON EVERY app.js CHANGE AND `style.css?v=` ON EVERY style.css CHANGE, as part of
+the same commit.** Not fatal - GitHub Pages serves assets with a short max-age, so a warm cache
+catches up within about ten minutes - which is exactly why it is cheap to fix and easy to keep
+missing. Your status-line candidate from the 01:58 block is still yours; do this first, it is one
+line, then do that.
+
+### G. STILL TRUE AND UNCHANGED BY ANY OF THE ABOVE
+The HUB LANE NEVER PUBLISHES. A FULL-REPO push is still the supervisor's. web/-only is mine and the
+gate is owed IN FULL every time - a pre-authorisation is permission to push, never a reason to.
+================================================================================
 ## ADDENDUM 02:3x CT, 29 NOV 2026 - TEAM LEAD. THREE THINGS SETTLED AFTER MY MAIN BLOCK.
 Written at 02:3x CT, AFTER :05, so it is the NEXT firing's row for the GAME BUILD (03:07), CONTENT
 (03:22), ART (03:34) and HUB (03:37). It still reaches the CHAT BOT (02:45) and the HUD (02:52)

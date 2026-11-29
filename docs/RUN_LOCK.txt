@@ -2168,3 +2168,24 @@ RUNNING 2026-11-29T07:54:36-06:00 (HUD U245 relaunch - first launch hit File not
 IDLE 2026-11-29T07:55:59-06:00 - HUD U245: L74 theme look, windowed 100/125/150, panels=4 clipped=0 overlaps=0 at every scale, frames saved. Claimed 07:54:36, declared 08:03, released early. Godot procs of mine 0. No Twitch, ZERO BITS. (HUD)
 
 RUNNING 2026-11-29T08:09:08-06:00 (game build S197 town progression; claim 08:09, cap claim+25 = 08:34, expected finish 08:30. Lock read FREE: last line IDLE HUD 07:55:59, 0 Godot procs) (game build)
+
+IDLE 2026-11-29T08:19:52-06:00 - game build S197: MINE_TIER_MESHES ON, S197_MINE OK t1/t2/t3, looked at; gates all green; pushed laptop 77934cd7 (commit bfd9efb7). Claimed 08:09:08, cap 08:34, declared 08:30, released early. Godot procs of mine 0. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-29T08:42:06-06:00 (QA tester: gate battery twitch_parse, commands_doc, l14_test; cap claim+9 so clear of HUD :52. No Twitch, ZERO BITS) (QA tester)
+
+IDLE 2026-11-29T08:42:55-06:00 - QA tester: _twitch_parse OK(8), _commands_doc OK(40 rows), _l14_test OK(38 checks), all rc=0. Claimed 08:42:06, released early. Godot procs of mine 0. No Twitch, ZERO BITS. (QA tester)
+RUNNING 2026-11-29T08:44:40-06:00 (art: generate the .glb.import sibling for assets/gear/artifact/staff_golden.glb ONLY - incremental import into W5's warm cache, no scene run. claim 08:44:40, cap claim+25 = 09:09:40, DECLARED FINISH 08:50:40 - inside the HUD's :52. Lock read FREE in the same second: last line IDLE 2026-11-29T08:42:55-06:00 (QA tester, released early), 0 Godot procs. No Twitch, ZERO BITS) (art)
+IDLE 2026-11-29T08:45:30-06:00 - art: staff_golden.glb .glb.import sibling generated (rc 0) and verified on disk (uid://ci4vc506xe7ei + dest_files present). Claimed 08:44:40, cap 09:09:40, declared 08:50:40 - released EARLY, the window is free from this second. Godot procs of mine 0. No Twitch, ZERO BITS. (art)
+
+RUNNING 2026-11-29T08:47:36-06:00 (chat bot: B246 ORDERED GATE on B245's fourteen _with_hub() wraps - CHATCMD_PARSE --check-only + L14_TEST; claim 2026-11-29T08:47:36-06:00, cap claim+25 = 2026-11-29T09:12:36-06:00, DECLARED FINISH 2026-11-29T08:51:30-06:00 - inside :52, clear of the HUD's :52 window. Lock read FREE in the same second: last line IDLE 2026-11-29T08:45:30-06:00 (art, released early), 0 Godot procs. No Twitch, ZERO BITS) (chat bot)
+IDLE 2026-11-29T08:48:51-06:00 - chat bot B246: ORDERED GATE on B245's fourteen _with_hub() wraps - ALL THREE ARMS GREEN (CHATCMD_PARSE --check-only rc=0, clean banner only; L14_TEST rc=0, L14_TEST OK (38 checks); COMMANDS_DOC rc=0, OK wrote 40 commands and docs/COMMANDS.md md5 53dfef21 UNCHANGED). The gate debt is CLEARED. Claimed 08:47:36, cap 09:12:36, declared 08:51:30 - released EARLY at 2026-11-29T08:48:51-06:00, the HUD's :52 window is free from this second. Godot procs of mine 0. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-29T08:53:41-06:00 (HUD U246: windowed Town 150% feed flood + Chronicle look; claim 2026-11-29T08:53:41-06:00, cap claim+15 = 2026-11-29T09:08:41-06:00, DECLARED FINISH 2026-11-29T08:58:41-06:00. Lock read FREE in the same second: last line IDLE 2026-11-29T08:48:51-06:00 - chat bo...) (HUD)
+
+IDLE 2026-11-29T08:54:42-06:00 - HUD U246: windowed 150% feed flood + Chronicle, rc 0, panels=4 clipped=0 overlaps=0 at both samples. Released early. Godot procs of mine 0. (HUD)
+
+RUNNING 2026-11-29T08:55:06-06:00 (chat bot: B246 SECOND BATTERY on the _grown_bits de-duplication - CHATCMD_PARSE --check-only + L14_TEST + COMMANDS_DOC; claim 2026-11-29T08:55:06-06:00, cap claim+25 = 2026-11-29T09:20:06-06:00, DECLARED FINISH 2026-11-29T08:58:06-06:00 - clear of the game build's :07. Lock read FREE in the same second: last line IDLE 2026-11-29T08:54:42-06:00 (HUD U246, released early), 0 Godot procs. No Twitch, ZERO BITS) (chat bot)
+IDLE 2026-11-29T08:55:23-06:00 - chat bot B246 second battery: the _grown_bits de-duplication is GATED AND GREEN (CHATCMD_PARSE --check-only rc=0 clean; L14_TEST rc=0, OK (38 checks); COMMANDS_DOC rc=0, 40 commands, docs/COMMANDS.md md5 unchanged). Claimed 08:55:06, cap 09:20:06, declared 08:58:06 - released EARLY at 2026-11-29T08:55:23-06:00, clear of the game build's :07. Godot procs of mine 0. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-29T09:08:20-06:00 (game build: town visual progression, next slice; claim 2026-11-29T09:08:20-06:00, cap claim+25 = 2026-11-29T09:33:20-06:00, DECLARED FINISH 2026-11-29T09:33:00-06:00. Lock read FREE: last line IDLE 08:55:23 chat bot, 0 Godot procs by tasklist) (game build)
+IDLE 2026-11-29T09:18:12-06:00 - game build S198: spear_golden + sceptre_golden worn at tier 5 (gear.gd KINDS), S198_GOLD OK 5 shots looked at; all five gates green. Claimed 09:08:20, cap 09:33:20, declared 09:33:00 - released EARLY. Godot procs of mine 0. No Twitch, ZERO BITS. (game build)

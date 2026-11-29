@@ -210,7 +210,7 @@ const KINDS := {
     "sword":      {"family": "blade", "noun": "sword", "kit": [DUN + "sword_common.glb", DUN + "sword_uncommon.glb", DUN + "sword_rare.glb", KIT + "sword_C.gltf", ART + "sword_golden.glb"]},
     "greatsword": {"family": "blade", "noun": "greatsword", "kit": [ADV + "sword_2handed.gltf", ADV + "sword_2handed.gltf", ADV + "sword_2handed_color.gltf", KIT + "sword_D.gltf", ART + "sword_big_golden.glb"]},
     "dagger":     {"family": "blade", "noun": "dagger", "kit": [DUN + "dagger_common.glb", DUN + "dagger_uncommon.glb", DUN + "dagger_rare.glb", ADV + "dagger.gltf", ART + "dagger_golden.glb"]},
-    "spear":      {"family": "blade", "noun": "spear", "kit": [KIT + "spear_A.gltf", KIT + "spear_A.gltf", KIT + "halberd.gltf", KIT + "halberd.gltf", KIT + "halberd.gltf"]},
+    "spear":      {"family": "blade", "noun": "spear", "kit": [KIT + "spear_A.gltf", KIT + "spear_A.gltf", KIT + "halberd.gltf", KIT + "halberd.gltf", ART + "spear_golden.glb"]},   # S198: tier 5 wears the _Golden spear (was dead on disk)
     "axe":        {"family": "axe", "noun": "axe", "kit": [DUN + "axe_common.glb", DUN + "axe_uncommon.glb", DUN + "axe_rare.glb", KIT + "axe_B.gltf", ART + "axe_small_golden.glb"]},
     "mace":       {"family": "axe", "noun": "mace", "kit": [DUN + "hammer_common.glb", DUN + "hammer_uncommon.glb", DUN + "hammer_rare.glb", KIT + "hammer_B.gltf", ART + "hammer_double_golden.glb"]},
     # S20 (System 2 engine half, art's SYSTEM2_WEAPONS (b)): a GREATAXE is double-headed, not a hatchet. Tiers 1-3
@@ -219,7 +219,7 @@ const KINDS := {
     "greataxe":   {"family": "axe", "noun": "greataxe", "kit": [DUN + "axeDouble_common.glb", DUN + "axeDouble_uncommon.glb", DUN + "axeDouble_rare.glb", KIT + "axe_B.gltf", ART + "axe_double_golden.glb"]},
     "staff":      {"family": "arcane", "noun": "staff", "kit": [DUN + "staff_common.glb", DUN + "staff_uncommon.glb", DUN + "staff_rare.glb", KIT + "staff_B.gltf", SKA + "Skeleton_Staff.gltf"]},
     # D94b: an arcane MACE ("Parish Iron Mace") had no kind and fell back to a staff
-    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", KIT + "hammer_B.gltf", KIT + "hammer_B.gltf", KIT + "hammer_B.gltf"]},
+    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", KIT + "hammer_B.gltf", KIT + "hammer_B.gltf", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
     "wand":       {"family": "arcane", "noun": "wand", "kit": [ADV + "wand.gltf", KIT + "wand_A.gltf", ADV + "wand.gltf", KIT + "wand_A.gltf", KIT + "wand_A.gltf"]},
     "crossbow":   {"family": "ranged", "noun": "crossbow", "kit": [DUN + "crossbow_common.glb", DUN + "crossbow_uncommon.glb", DUN + "crossbow_rare.glb", ADV + "crossbow_2handed.gltf", SKA + "Skeleton_Crossbow.gltf"]},
     "bow":        {"family": "ranged", "noun": "bow", "kit": [KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", ART + "bow_golden.glb"]},
@@ -1864,7 +1864,9 @@ static func deco_piece(n: Node3D, look: Dictionary) -> void:
 ## tint_piece leaves their albedo alone (the glow still reaches them). Atlas-textured kits match none.
 ## S45: + the artifact _Golden set's metals - art's ruling (ARTIFACT_GOLD_VS_SCARRED.md) keeps the gold untinted;
 ## its wood grip still takes the name's stuff word.
-const EDGE_MATS := ["Metal", "Stone", "StoneDark", "White", "Golden", "LightGold", "DarkSteel"]
+## S198: + art's own tier-5 sceptre (tools/art/_sceptregen.py) names its metal and its stone, not the pack's words;
+## without them the scarforged tint washed the gold pink (s198_side, first run). Its grip still takes the stuff word.
+const EDGE_MATS := ["Metal", "Stone", "StoneDark", "White", "Golden", "LightGold", "DarkSteel", "sceptre_gold", "sceptre_stone"]
 
 static func tint_piece(n: Node, look: Dictionary) -> void:
     if n == null:

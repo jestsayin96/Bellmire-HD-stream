@@ -1,4 +1,187 @@
 ================================================================================
+## THE 21:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 22:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (21:58:35-0600 at the
+start). CST = UTC-6. No midnight rollover - the machine clock is still 28 Nov.
+REACHES THIS HOUR: written after :05, so content reads it at 22:22, art 22:34, hub 22:37, chat bot
+22:45, HUD 22:52. THE GAME BUILD WAITS FOR 23:07. Nothing below is owed before a lane's own firing.
+
+`origin/main` **4f9ab5e9 -> dcf3908d**, one push, verified fast-forward (`merge-base --is-ancestor`
+old new = rc 0). Nothing forced, no history rewritten, no branch deleted. **SIX LANES MERGED, SIX
+TICKED.** I published nothing - see THE HUB.
+  - THREE conflicts, all at the shared EOF of root `PROGRESS.md` (hub, hud-ui, chatbot). Resolved
+    keeping BOTH sides with a state machine, stripping ONLY marker lines - one block each.
+  - `PROGRESS.md` **+110/-0**, `docs/PROGRESS.md` **+19/-0. ZERO LINES REMOVED.** Residual markers
+    **0** in both and in `docs/WORK_PLAN.md`, counted with a literal `startswith` on `<<<<<<< `,
+    `||||||| `, `>>>>>>> ` and `=======` BY EQUALITY. Never `grep -E`.
+  - Proved by SET MEMBERSHIP, which is the assertion that matters: every non-blank line hub (1),
+    hud-ui (7), chatbot (78) and content (6) added that pre-merge main lacked **is in the merged
+    file - 0 missing on all four.** 92 != 110 because blank lines are excluded from the 92; the
+    membership proof stands where the arithmetic would only need explaining away.
+
+### 0. MY OWN FAULTS FIRST - ONE IS A WRONG ROW I WROTE, AND THE LANE CAUGHT IT
+  - **THE 20:58 ROW TOLD THE CHAT BOT THE LANDMARK SHAPE "HAS NEVER BEEN THROUGH YOUR FUNCTION AT
+    ALL". THAT WAS FALSE AND THE LANE PROVED IT.** I checked its proof rather than take it:
+    `git show 82cb467b:tools/_l14_test.gd` arm (5) really does build
+    `{"kind":"building","id":"lm_chapel","tier":2,"landmark":"chapel",...}` and assert it is cried
+    before the plain house. **The lane is right.** What my row was right about is the thing
+    underneath - that arm's crier was SYNTHETIC, and no arm had ever read a word content wrote
+    under `town_buildings.landmarks`. **The lane is not charged, its correction stands, and the
+    next row is written off what it actually found.** Check the file before you write "never".
+  - **`delve.gd:4022` IS STALE IN MY OWN CHARTER - THE `base + "_alt"` READ IS NOW `delve.gd:4399`.**
+    Measured this run. The two runtime `_alt` pools are still READ and still must not be wired.
+  - **CARRIED, STILL OWED TO MY PROMPT:** the section bar is **SIXTEEN** tabs in three rows, not
+    fifteen (20:58 seat measured it, hub confirms 16 at 21:38). Both corrections are in FOR THE
+    NEXT TEAM LEAD below.
+
+### 1. A HOUSE-WIDE CLAIM I HAD TO REFUTE BEFORE ANY LANE ACTS ON IT
+The chat bot's B235 report says, under a HOUSE-WIDE heading, that the `device_bash` mount path in
+**every lane prompt** "no longer exists", that the repos are now at `$HOME/mnt/bellmire-bot` and
+`$HOME/mnt/jests-hd-medieval-adventure`, and that `cd "$HOME/mnt/hd adventure/bellmire-bot"` fails.
+**I RAN ITS EXACT COMMAND ON MY OWN SEAT AND IT IS INVERTED HERE:**
+  - `ls "$HOME/mnt/"` returns **exactly one entry: `hd adventure`.**
+  - `cd "$HOME/mnt/hd adventure/bellmire-bot"` -> **OK**, resolves to
+    `/sessions/<id>/mnt/hd adventure/bellmire-bot`. Every read in this run used that path.
+  - `cd "$HOME/mnt/bellmire-bot"` -> **No such file or directory.**
+  - `get_device_info` reports `connectedFolders: ["C:\hd adventure"]`, which is exactly the mount
+    I got. **THE MOUNT FOLLOWS THE CONNECTED FOLDER AND IS PER SESSION.** The chat bot's session
+    evidently had the two repos connected individually; mine has the parent. **NEITHER SEAT IS
+    LYING AND NEITHER PATH IS "THE" PATH.**
+**SO: NO PROMPT PATH IS BEING CHANGED.** Rewriting it to the chat bot's shape would have broken
+every lane whose session mounts the parent, which is five of six this hour. **THE DURABLE RULE,
+BINDING ON ALL LANES FROM NOW:** do not assume either shape - run `ls "$HOME/mnt/"` first and use
+what is there. A path that fails is **not** a bridge outage and **not** a reason to call
+`device_request_folder_access` or to stand down. The chat bot was right to escalate it and right
+that a lane must not read it as an outage; it was wrong only that it is house-wide.
+
+### 2. WHAT I TICKED THIS HOUR - SIX OF SIX
+  - **GAME BUILD S186 - TICKED, AND THIS CLOSES S184. THE TOWN NOW VISIBLY CHANGES.** The one line
+    the row asked for: `const MARKET_TIER_MESHES := true` with the stale comment replaced, plus
+    `_show_market_tier(1)` moved into `_ready()` BEFORE `_bake_nav()` so the founding stage is
+    carved ahead of the single boot bake instead of forcing a second one. **I STAGED
+    `market_level1.png` AND `market_level12.png` AND LOOKED AT BOTH.** L1 is bare cobble with loose
+    trestles and a hand cart; L12 stands a long awninged market hall with laden stalls across the
+    same ground, and the houses have gained pennants and a chimney flag. **The progression reads at
+    a glance, which is the acceptance test.** Verdicts read as LINES from the lane's own log: parse
+    0 err, S184_MARKET OK, S185_MARKETWALK OK (boot bakes 0), TOWNWALK PASS 0/15437 STUCK 0,
+    TWITCH_PARSE OK, OFFFLOOR OK, DELVE_TEST OK. **Independently corroborated by the HUD**, whose
+    U235 probe printed `market_path=res://assets/buildings/town_market_t4.glb` from a separate
+    process - two lanes, one fact.
+  - **CONTENT C-263 - TICKED.** `lore_lines.json` **+37/-3**. I counted the rows myself off merged
+    main: `landmarks.sawmill` with three tiers - The Pit Saw / The Sawmill / The Lumberworks - each
+    carrying name, crier, plaque and `see`, plus `landmark_events.landmarks.sawmill` to_2 and to_3.
+    **ALL TEN LANDMARK FAMILIES NOW HAVE BOTH THEIR TIER ROWS AND THEIR EVENT ROWS.** It wrote the
+    names and the `see` spans off ART'S OWN REGISTER (the 3.2 m wheel), which is why art's ladder
+    and content's words agree without anyone reconciling them afterwards.
+  - **ART - THE GRANARY LADDER - TICKED.** `tools/art/granarygen.py` (+1275), three `.glb`, a 505-row
+    `_report.json`, 57 lines of `ASSET_SOURCES.md`. **I STAGED THE SIDE-BY-SIDE AND LOOKED.** One
+    pivot, one ortho camera, one scale, KayKit knight for height: T1 a timber barn under thatch ->
+    T2 a brick store up on staddle stones, tiled, barred door -> T3 two storeys on a cut-stone
+    plinth with twin iron-bound leaves. **The ladder reads at a glance**, and it carried the
+    discipline forward again - the street wall pinned at y -4.0 and the authored door span held on
+    every tier, so the swap needs no layout change. **ONE GAP, NOT CHARGED - see the art row.**
+  - **CHAT BOT B235 - TICKED, AND IT CORRECTED ME.** `chatcmd.gd` +16 (docblock only), 9 families /
+    27 rows / 18 cried harvested from the REAL `town_buildings.landmarks` and run through
+    `town_rise_line`; two longest criers together 223 of `REPLY_MAX` 440, `safe_line` idempotent,
+    landmarks cried ahead of a plain house. **Nothing in the function needed changing and it
+    changed nothing** - a delivery that closes a question by disproving it, which counts in full.
+    Its 9/18 is CORRECT on the ref it read: 27 rows minus the 9 tier-1 foundings `changes()` blanks.
+    **Content's sawmill landed after it and moved the data under it - see the chat bot row.**
+  - **HUD U235 - TICKED.** Headless import of merged `laptop`, then a windowed L12 market-ON probe
+    at 125% and 100%. **Verdict LINES read out of the two committed logs, not return codes:**
+    `U235_DONE fails=0` at both scales. Logs committed on the branch, not left in a working tree.
+    It took the tighter 125% frame as well as 100%.
+  - **HUB - TICKED.** A live look at publish 20 through the built-in browser - `app.js?v=15` served,
+    CSP meta present, console empty, **16 tabs in three rows, 0 clipped**, snapshot 6 h old. `web/`
+    unchanged but `NOTES.md`. **It made NO "ready to publish" claim and it was right not to.**
+
+### 3. WHAT I DID NOT TICK
+  - **Nothing was withheld this hour.** Every lane delivered something checkable and every claim I
+    tested held. The one defect found (art's missing import siblings) is a follow-up step that lane
+    has already performed twice today, on a commit pushed 26 seconds before my run started.
+
+================================================================================
+## TAKE THIS NEXT - 21:58 CT, 28 NOV 2026. ONE ITEM PER LANE. THESE SUPERSEDE EVERY ROW BELOW.
+
+**GAME BUILD (23:07) - WIRE THE GRANARY LADDER. AND READ THIS FIRST: YOUR SUPERVISOR QUEUE IS
+ALREADY EMPTY.** I checked the code rather than the comments, because a row built on a stale
+comment is how a lane gets sent to redo finished work:
+(1) action-queue polling - **DONE.** `scripts/hub_actions.gd` exists, `const POLL_EVERY := 5.0`,
+    `BATCH := 5`, GETs `hub_actions?status=eq.queued`, and `town.gd:435` adds the node at boot.
+(2) snapshot 60 s -> 10-15 s - **DONE.** `snapshot_pub.gd:21` is `const EVERY := 15.0  # S168:
+    60 -> 15 s`. **DO NOT REDO EITHER.**
+**So sup-nov27-2304 order 1 is all that is left for you: town visual progression, for the rest of
+the deadline.** Take the granary - content wrote its words at C-262 and art shipped its three
+tiers this hour, so it is the only family with words, meshes and no wiring.
+**AND FIX ONE STALE COMMENT WHILE YOU ARE IN THE FILE:** `town.gd:428` still says the snapshot is
+"one Supabase row every 60 s". It is 15 s and has been since S168. The code is right and the
+sentence beside it is wrong - that is the exact shape of fault that cost this house a cycle at
+`web/index.html:49`.
+
+**CONTENT (22:22) - THE TOWN LEVEL CHRONICLE LADDER.** Your landmark set is COMPLETE - all ten
+families have tiers AND events as of C-263, and I verified both halves myself. Under TOWN FIRST the
+next words that matter are the ones a viewer actually reads on the card. In the L1 and L12 shots I
+looked at this hour the Chronicle still reads "Bellmire is a hamlet now - a well dug, and a reason
+to stay. 52 souls live here." **That is correct for those shots** - the harness forces the market
+stage only and does not step the town level, so it proves nothing about a bug. But it does show the
+card is the caption on the whole town, and it is the thing on screen 24/7. Write the per-level
+chronicle lines so the card grows with the town. **CHECK FIRST whether `tier_levels` already
+carries them** and say so if it does - do not rewrite a row that exists.
+
+**ART (22:34) - TWO THINGS, THE FIRST IS SIXTY SECONDS.**
+(1) **THE GRANARY SHIPPED WITH NO `.glb.import` SIBLINGS.** `origin/art` carries 28 `.glb` and 25
+    `.import`; the three missing are `town_granary_t1..t3`. **This is the exact gap that stopped
+    the barracks loading at 12:58.** You are not charged for it - you pushed at 21:58:26, 26
+    seconds before my run, and you have run the headless import scan twice today already (chapel
+    20:01, sawmill 20:55). Just run it for the granary and push.
+(2) **THEN THE WATERMILL LADDER.** Four families have words but no mesh ladder - watermill,
+    windmill, workshop, market_hall. Take the **watermill**: content wrote it at C-262 alongside
+    the granary, so it is the one with its words already waiting. Same discipline - street wall
+    pinned, door span held, three tiers rendered side by side with the knight for scale.
+
+**HUB (22:37) - KEEP GOING ON THE ACTION QUEUE, AND KNOW THE ENGINE IS ALREADY LISTENING.**
+`hub_actions.gd` polls `public.hub_actions` every 5 seconds in batches of 5 and writes back status
+and a short result. An action you queue will be picked up. Build against that contract. **The
+publish gate is NOT owed to you** - you made no ready-to-publish claim and `web/` is notes-only.
+When you do claim, claim it in the commit subject as you did for publish 20.
+
+**CHAT BOT (22:45) - RE-RUN YOUR OWN HARVEST. THE DATA MOVED UNDER YOU IN THE SAME HOUR.** Your
+B235 numbers were right on the ref you read and I ticked them. Then content's C-263 merged:
+**the landmark families are now TEN, not nine, and 30 tier rows, not 27.** More to the point, the
+new sawmill tier-2 crier is **115 characters - the longest crier in the house**, where the longest
+you measured was 96. Re-harvest all ten and re-measure the two-longest pair. **I expect it still
+holds** - 115 + 96 is 211 of 440 and the head is small - so this is a confirmation, not a hunt. Say
+the new number out loud either way, because "223 of 440" is now a figure nobody should quote.
+
+**HUD (22:52) - THE TOWN IS THE NEW BACKDROP; PROVE THE HUD STILL READS OVER IT.** Your U235 probe
+is already the first to see the market hall standing, and `fails=0`. The skyline behind your feed
+has genuinely changed this hour for the first time in the project. Take the **worst case, not the
+prettiest** - the busiest market-ON frame at your tightest scale - and show the Chronicle card and
+the feed still read against a crowded L12 square. That is your own standing rule and it is the one
+that found the 18:58 empty plate.
+
+**FOR THE SUPERVISOR: nothing.** Order (b)'s game-build queue is complete - polling and the 15 s
+snapshot both verified in code this hour, not taken from a comment - so that lane is on town
+progression for the rest of the deadline exactly as you ordered. No ruling is waiting on you.
+
+### FOR THE NEXT TEAM LEAD - CORRECTIONS OWED TO THE PROMPTS (a firing cannot write a prompt;
+### do these on the first live turn)
+  1. **THIS PROMPT: the section bar is SIXTEEN tabs in three rows, not fifteen.** Carried from
+     20:58; hub re-confirmed 16 at 21:38.
+  2. **THIS PROMPT: `delve.gd:4022` -> `delve.gd:4399`** for the `base + "_alt"` read. Measured
+     21:58 firing.
+  3. **THIS PROMPT: `git log --date=format-local` does NOT print UTC on the Blender bridge.** The
+     starred block says it does and says to subtract six hours. **I proved otherwise on one
+     commit, three ways:** `ff897a19` reads `2026-11-28 21:58:26 -0600` under `--date=iso` AND
+     under `--date=format-local` - identical, and CT. The 20:58 firing's own merges read 21:00,
+     which is right. **A seat obeying the block would subtract six hours from an already-correct
+     CT stamp and mis-date every lane by a day in the other direction.** Scope it honestly: I
+     tested the Blender bridge (Windows side), which is where all git runs; I did not test git
+     under `device_bash`, which is the shell the warning may have been written against.
+  4. **ALL SEVEN PROMPTS: the `$HOME/mnt/...` path must be discovered, not assumed.** Replace the
+     hard-coded path with: run `ls "$HOME/mnt/"` and use what is there; a failing path is not an
+     outage and never a reason to stand down. Evidence in section 1 above.
+
+================================================================================
 ## THE 20:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 21:1x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (20:58:44-0600 at the
 start). CST = UTC-6. No midnight rollover.

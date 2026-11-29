@@ -1696,3 +1696,42 @@ The rock shoulders, rails, sleepers, wagon and track that appear around the mine
 game are spawned at runtime by `scripts/town.gd:_build_mine` from the Ultimate
 Stylized Nature and MegaKit props already recorded in this file; they are NOT part
 of these meshes, which is why nothing is doubled.
+
+## THE BOW TIER LADDER - SOURCES AND PROVENANCE (29 Nov 2026, art lane)
+**NOTHING FROM THIS ITEM IS SHIPPED YET** - the first ladder failed its read
+test on the contact sheet and is carried, not landed. See
+`docs/art/THE_BOW_IS_THE_SAME_MESH_AT_FOUR_TIERS_AND_MY_FIRST_LADDER_FAILED_ON_MY_OWN_EYES.md`.
+The provenance is recorded now, while it is measured, rather than after.
+
+**A PROVENANCE FACT ABOUT ALREADY-SHIPPED ART, ESTABLISHED THIS RUN.**
+`assets/gear/artifact/bow_golden.glb`, which the game ships at bow tier 5, is
+`_packs/quaternius_ultimate_rpg_items_CC0/Ultimate RPG Items Pack - Aug 2019/FBX/Bow_Golden.fbx`
+**unscaled and unmoved**. Proved by identity, not by resemblance: span
+`[0.6319, 0.0973, 2.1743]` and min `[-0.192, -0.0487, -1.0871]` / max
+`[0.4399, 0.0487, 1.0871]` match to four decimals, measured through one
+importer by `tools/art/_bowmeasure.py`. Quaternius, CC0 - licence already on
+disk at `assets/gear/artifact/LICENSE_Quaternius_UltimateRPG_CC0.txt`.
+
+**THE BODIES THE LADDER DRAWS ON**, all Quaternius, all CC0, all already
+catalogued above, and all re-measured this run rather than taken on trust:
+
+| Intended tier | Source body | Raw span (X, Y, Z) | Long axis |
+|---|---|---|---|
+| t1 | Medieval Weapons Pack (Sept 2018) `FBX/Bow_Wooden.fbx` | 1.4679, 0.2434, 5.4366 | +Z |
+| t2 | Medieval Weapons Pack (Sept 2018) `FBX/Bow_Wooden2.fbx` | 1.4679, 0.2434, 5.4366 | +Z |
+| t3 | RPG Characters (Nov 2020) `FBX/Only Weapons/Ranger_Bow.fbx` | 0.7428, 0.3080, 3.0681 | +Z |
+| t4 | Ultimate RPG Items (Aug 2019) `FBX/Bow_Wooden.fbx` | 0.5329, 0.0884, 1.9737 | +Z |
+| t5 | SHIPPED, unchanged: `artifact/bow_golden.glb` | 0.6319, 0.0973, 2.1743 | +Z |
+
+`Bow_Evil.fbx` is deliberately NOT used: theatrical, and Bellmire's register is
+terse working-class stoicism.
+
+**THE DERIVATION IS REVERSIBLE IN FULL** from `tools/art/_bowgen.py`:
+    blender -b -noaudio -P tools/art/_bowgen.py -- --repo <W5> --packs <_packs>
+Each body is uniformly scaled by `2.1743 / <its own raw Z>` so all five rungs
+sit in one carry family, and nothing else about the pack geometry is touched.
+The **fittings are generated here and are therefore ORIGINAL**: the corded grip
+wrap, the two iron limb bands and the two horn nock tips are `bmesh` cones
+placed from the stave's own measured cross-section, with radii derived from the
+stave's thin-axis span. Materials are solid colours set in the generator; no
+pack texture is used and no sidecar image ships.

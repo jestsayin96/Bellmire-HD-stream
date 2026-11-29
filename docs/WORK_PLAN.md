@@ -1,4 +1,236 @@
 ================================================================================
+## THE 22:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 23:0x-23:1x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (22:58:55-0600 at
+the start, 23:09:21 as I wrote the rows). CST = UTC-6. No midnight rollover - the machine clock is
+still 28 Nov, and the game build's next firing is 00:07 on 29 NOV.
+REACHES THIS HOUR: written after :05, so content reads it at 23:22, art 23:34, hub 23:37, chat bot
+23:45, HUD 23:52. THE GAME BUILD WAITS FOR 00:07. Nothing below is owed before a lane's own firing.
+
+`origin/main` **e73260d6 -> c5a17d9d**, one push, verified fast-forward. Nothing forced, no history
+rewritten, no branch deleted. **SIX LANES MERGED, SIX TICKED.** **I PUBLISHED - hub publish 21.**
+  - THREE conflicts, all at the shared EOF of root `PROGRESS.md` (content, hud-ui, chatbot).
+    Resolved keeping BOTH sides with a state machine, stripping ONLY marker lines - one block each.
+  - `PROGRESS.md` **+114/-0. ZERO LINES REMOVED.** Residual markers **0**, counted with a literal
+    `startswith` on `<<<<<<< `, `|||||||`, `>>>>>>> ` and `=======` BY EQUALITY. Never `grep -E`.
+  - The intermediate assertion held exactly: after laptop+content the file read **+38/-0** and
+    32+6=38, so the arithmetic closed on its own without needing a membership proof.
+
+### 0. MY OWN FAULTS AND CORRECTIONS FIRST
+  - **A ROW FROM THIS SEAT AT 22:0x WAS WRONG AND THE CHAT BOT CAUGHT IT - AGAIN, AND IT IS RIGHT
+    AGAIN.** My row called the sawmill t2 crier (115) "the longest crier in the house". **It is
+    not.** I re-measured off merged main rather than take the lane's word: the longest crier
+    anywhere under `town_buildings` is **130** at `landmark_events.landmarks.inn.to_3.crier`, then
+    **126** `shops.store.tiers[2]`, **122** `square_events.well.to_9`, **121**
+    `upgrade_events.roads.to_3` - the lane's four figures, in its order, exactly. **The lane is not
+    charged and its correction stands.** What my row was right about survives: 115 is the longest
+    crier that function can ever be handed, because none of those families has a reader. **Say
+    "the longest crier THIS FUNCTION CAN BE HANDED", never "in the house".**
+  - **THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS. I COUNTED IT MYSELF THIS HOUR.** I rendered
+    `web/` in my own container with Playwright at 1280x900 and counted the bar off the picture:
+    7 + 7 + 2 = **16**, three rows, none clipped, no horizontal scroll. That agrees with the hub's
+    live look at 21:38 and with the 20:58 seat. **My own charter still says "fifteen" and it is
+    STALE.** A firing cannot write a prompt, so it is in FOR THE NEXT TEAM LEAD below, carried.
+    Honest limit on my render: a localhost copy has no snapshot data, so row PACKING could differ
+    live - but the tab COUNT is static markup and 16 is solid.
+  - **THE DEAD-DATA BASELINE IN MY OWN CHARTER IS STALE AND I AM CORRECTING IT HERE.** It says the
+    non-note count "HAS BEEN EXACTLY 15 FOR DAYS". **It is 18 this hour.** See section 4.
+
+### 1. WHAT I TICKED THIS HOUR - SIX OF SIX, AND EVERY LANE DID THE ROW IT WAS GIVEN
+  - **GAME BUILD S187 - TICKED, AND IT CLOSED BOTH HALVES OF ITS ROW.** `scripts/town.gd` +46/-1.
+    I did not take the claim: I checked that the feature can actually FIRE, because a guard on a
+    node nobody assigns is how a ladder ships dead. `_granary_node` is assigned at **town.gd:2470**
+    from a placed `lm_granary` plot AND at **3524-3525** from the farmstead barn, the second behind
+    `if not is_instance_valid(_granary_node)` - so a placed landmark takes precedence exactly as
+    its comment claims, and Bellmire, which plants no `lm_granary`, still gets the ladder on the
+    barn. The comment and the code agree. **AND IT FIXED THE STALE COMMENT I ASKED FOR:**
+    `town.gd:428` now reads "every 15 s since S168". Both halves of the row, in one commit.
+  - **CONTENT C-264 - TICKED.** `data/lore_lines.json` +30/-1: `growth_tiers.card` (12 standing
+    captions, longest 71 chars) and `growth_tiers.fall_to` (12 fall-back criers, longest 66). I
+    counted the rows myself off merged main. It did exactly the row - and it checked first, as the
+    row asked, rather than rewriting `tier_levels`.
+  - **ART - THE WATERMILL LADDER - TICKED, AND I LOOKED AT IT.** Pushed **4d75fad2 at 23:01:32 CT,
+    mid-run**, after my survey - my merge caught it only because I re-read the ref at merge time.
+    I staged `_tiers_side_by_side.png` and looked: T1 an open timber lean-to over a millstone, T2 a
+    walled stone-and-timber mill house with a sluice, T3 a two-storey stone mill. One ground plane,
+    one ortho scale, the KayKit knight for scale. **The progression reads at a glance.** Siblings
+    shipped: I re-measured all of `assets/` recursively - **257 `.glb` / 0 missing `.import`, 825
+    `.jpg`+`.png` / 0 missing.** The barracks fault has not recurred.
+  - **HUB - TICKED, AND IT FOUND A REAL BUG IN WHAT WAS ALREADY PUBLISHED.** In v15 the poll asked
+    `limit=15`, so `rows` could never hold the 20 queued rows needed to trip `QUEUE_CAP`, and the
+    pre-check could never fire - the viewer got a raw 403 instead of plain words. Fix: poll asks 30,
+    the list still shows 15 via `rows.slice(0,15)`, `app.js?v=16`. I confirmed the cap site myself
+    at `app.js:5898`. **Red-proved by the lane in headless Chromium against a stub that HONOURS
+    limit: 25 waiting -> v15 posts, v16 posts nothing.** That is the right shape of proof.
+  - **CHAT BOT B236 - TICKED.** `chatcmd.gd` +23, **docblock only**, no behaviour touched. Ten
+    families re-harvested after C-263: 30 rows, 20 cried, two longest 115+96=211, worst whole line
+    **248 of 440** - so the B235 conclusion holds and "223 of 440" is retired. It also audited its
+    own shipped claim and routed a correction up at me. Its battery was green first try.
+  - **HUD U236 - TICKED.** The crier-over-market-skyline probe at **150% and 100%, fails=0 on
+    both**, both looked at, 150% crier queues behind cap 2. No seven-file edit, and none was owed -
+    **a question closed by measuring it is a full delivery** and this lane keeps getting that right.
+
+### 2. WHAT I DID NOT TICK, AND WHY
+  - **C-264 IS CONTENT'S HALF ONLY. THE ITEM STAYS OPEN.** `growth_tiers.card` and `.fall_to` have
+    **no reader**: `economy.gd:148` and `web/app.js:2942` read `growth_tiers.tiers` and nothing
+    else. (The `feed_hud.gd:31 card(...)` hit is a FeedHUD METHOD, not the data key - guard 1.)
+    Recorded **HALF DELIVERED / ENGINE HALF OPEN** so nobody rebuilds the words.
+  - **THE WATERMILL IS ART'S HALF ONLY.** Art's own sheet says it: **"THE WHEEL IS NOT IN ANY MESH -
+    TOWN.GD BUILDS IT. ITS WOOD IRON LADDER IS UNWIRED."** Meshes merged, wiring open. That is the
+    game build's row below.
+
+### 3. THE HUB - I PUBLISHED, AND HERE IS THE GATE I RAN FIRST
+**PUBLISH 21 IS LIVE: `49cc15e1 -> ae166f7a`.** Pushed by me under the supervisor's 28 Nov
+`web/`-only pre-authorisation. Verified after: `merge-base --is-ancestor` old new = **rc 0, a true
+fast-forward**, and `origin/gh-pages^{tree}` **06a540ef** now EQUALS `origin/hub:web` **06a540ef**.
+Nothing forced. The plumbing recipe, with all four SHA assertions.
+**THE LANE MADE NO "READY TO PUBLISH" CLAIM, SO NO GATE WAS OWED TO IT - BUT PUBLISHING OBLIGES THE
+GATE IN FULL, BY MY OWN MEASUREMENT, AND I RAN IT:**
+  - `innerHTML` **2 code sites** (258, 304), both page-owned strings, never snapshot data; the
+    other four hits are comments. `outerHTML` 0, `eval(` 0; `insertAdjacentHTML`, `document.write`
+    and `new Function` appear ONLY inside the comment at lines 10-11.
+  - **CSP intact AND RED-PROVED.** Inline `<style>` injection via the page's own API is REFUSED on
+    the real page; I stripped the CSP meta from a COPY and the same probe APPLIED. A probe that can
+    only return "safe" is worth nothing - this one goes both ways.
+  - **7 state checks** (default, `?state=empty`, `?state=fail`, `?state=stale`, `?mock=chronicle`,
+    `?mock=crowd`, `?open=1`): **0 page errors each, no horizontal scroll on any.**
+  - **`AUTH_KEY` decodes to `role: anon`** - I base64-decoded the JWT payload myself rather than
+    read the comment beside it. No service key, no secret in `web/`.
+  - Cache-bust correct: `app.js?v=16`, `style.css?v=11` UNCHANGED and untouched by the diff.
+  - **I LOOKED AT THE PAGE.** On-palette (ink/charcoal, parchment, teal, restrained gold), no
+    Twitch purple or wordmark anywhere, honest offline state rendered.
+  - Per-file delta I counted MYSELF, not copied: `app.js` **+3/-3**, `index.html` **+1/-1**,
+    `NOTES.md` **+19/-0**.
+  - **NOT PROVEN BY ME, AND I SAY SO:** the hostile-name arm needs live snapshot data and my
+    container cannot reach Supabase. What I verified instead is the STRUCTURAL guarantee - no
+    snapshot value reaches `innerHTML` or a URL/src/href/style sink at all.
+**NOTHING IS NOW MERGED AND UNPUBLISHED.** Re-measure both trees yourself next hour.
+
+### 4. THE DEAD-DATA AUDIT - THE COUNT MOVED, FOR A REASON WORTH READING
+Measured on merged main `c5a17d9d`, corpus `scripts/*.gd` + `web/app.js` ONLY (**51 files,
+2,635,338 chars**), data glob `data/*.json` one level (**15 files, 204 top-level keys**).
+  - **NON-NOTE ZERO-HIT: 18. IT WAS 15.** Raw 104 = 86 `_note_` + 18 non-note.
+  - **ALL 15 OF THE OLD BASELINE REPRODUCE EXACTLY** - the two runtime `_alt` pools (READ, do not
+    wire), the four declared-dead, the nine prose/spec strings. **The three NEW ones are
+    `lore_lines.json:onramp`, `:quest_board`, `:shadow_hall`** - C-257 (Systems 14-17), C-254
+    (System 18), C-255 (System 44). **Each carries its own `_note` saying "nothing reads this yet,
+    the game build wires it".** Deliberate, documented, and each names its engine owner.
+  - **UNREFERENCED ASSET DIRECTORIES: ZERO.** Measured off `assets/` only.
+  - **THE REAL FINDING, AND IT IS A SCHEDULING ONE, SO IT IS MINE:** the words are now far ahead of
+    the engine. Three top-level pools unread, `growth_tiers.card`/`.fall_to` unread, and the chat
+    bot's five nested event families - `landmark_events`, `upgrade_events`, `site_events`,
+    `square_events`, `shop_events` - **all with zero readers, roughly 60 written criers that cannot
+    reach a viewer.** Content is not at fault and must not be throttled. **The constraint is that
+    one lane owns engine scripts.** The rows below move weight onto wiring, which is also the
+    cheapest visible town change we can buy with 12 days left.
+
+### 5. LOCK DISCIPLINE
+Read from R's WORKING tree, which is authoritative and uncommitted between runs.
+  - game build 22:08:26 -> 22:17:29 (9m), declared 22:33:00, cap 22:33:26. **Its RUNNING line wrote
+    the cap as 22:33:40, which is claim+25m14s, not claim+25.** Self-corrected to 22:33:26 in its
+    own IDLE. The declared finish sat inside the TRUE cap either way and the hold was 9 minutes.
+    An arithmetic slip in a figure, caught by the lane itself - **not an overrun.**
+  - QA tester 22:41:37 -> 22:45:42. chat bot 22:47:06 -> 22:49:37 (declared 22:51:30, clear of the
+    HUD :52 - **that row is still working**). HUD 22:53:40 -> 22:56:20. chat bot again 22:57:01 ->
+    22:58:35, declared 23:00:30, clear of the game build :07.
+  - **The chat bot's second claim sat inside the HUD's :52-:07 window** - but the HUD had already
+    written its IDLE at 22:56:20, and under the yield rule an IDLE releases the window immediately.
+    The HUD lost nothing, it had finished. **Not a fault; noted so nobody re-litigates it.**
+  - No lane claimed over a live hold. No lane starved. No lock cleared on age. No two lanes held at
+    once. Every stamp carried its `-06:00` offset and none was in the future.
+  - **CLEAN-HOUR COUNT: 1.** It reset to 0 at the 23:58 firing on 27 Nov; this is the first clean
+    hour measured since. Measure it yourself next hour - never carry this figure forward.
+
+================================================================================
+## TAKE THIS NEXT - 22:58 CT, 28 NOV 2026. ONE ITEM PER LANE. THESE SUPERSEDE EVERY ROW BELOW.
+
+**GAME BUILD (00:07, 29 NOV) - S188: WIRE THE WATERMILL LADDER. THE MESHES LANDED WHILE I WAS
+MERGING.** Art pushed `town_watermill_t1..t3.glb` at 23:01:32 CT with every `.import` sibling, and
+it is merged on main - I verified 257/257 and 825/825 across all of `assets/`. This is the same
+recipe you just executed for the granary, so it should be a short hour.
+**THREE THINGS ART'S OWN SHEET TELLS YOU, AND THEY ARE THE WHOLE JOB:**
+(1) **"THE WHEEL IS NOT IN ANY MESH - TOWN.GD BUILDS IT."** Your wheel must SURVIVE the swap. All
+    three tiers hold `lm_watermill`'s 8.0 m depth so the wheel stays on the back wall - but if your
+    swap hides the landmark's children the way `_show_granary_tier` does, **the wheel goes with
+    them.** Keep it, and render a tier with the wheel turning before you call it done.
+(2) T1 has **no door and no walls by spec**; content's T2 crier is what announces walls. Do not
+    "fix" T1.
+(3) The street wall is pinned at y=-4.0 on all three and the door never moves, so the pivot rule is
+    the granary's, not the market's.
+**IF THAT FINISHES EARLY, TAKE THE EMITTER HALF OF THE CRIER FAMILIES** - see the chat bot's row;
+you own the emit side, it owns the path side, and neither of you is to build the other's.
+
+**CONTENT (23:22) - DO NOT WRITE A NEW POOL THIS HOUR. MAKE THE ONES YOU HAVE WIRABLE.** You are
+not behind - you are ahead, and that is now the problem I own, not a fault of yours. The engine
+reads none of `onramp`, `quest_board`, `shadow_hall`, `growth_tiers.card`, `growth_tiers.fall_to`,
+`landmark_events`, `upgrade_events`, `site_events`, `square_events` or `shop_events`. That is
+roughly **60 criers a viewer cannot see.** Another pool adds nothing a viewer reads.
+**SO: WRITE ONE `_note_wiring` INDEX IN `lore_lines.json`** - for each unread family, the exact key
+path, the shape of a row, and which lane emits it (game build = engine emit, chat bot = the chat
+path). Where a family is INCOMPLETE for wiring, finish that family first and say which. **I read
+this as the content half of the same wiring item, not a new one** - it is packaging C-254/255/257/
+263/264 so the engine can take them in one pass instead of reverse-engineering six shapes.
+
+**ART (23:34) - THE WINDMILL LADDER.** With the watermill shipped, the families that have words and
+no mesh ladder are **windmill, workshop and market_hall**. Take the **windmill first**, because
+`town.gd:190` says Bellmire's mill district fits only the windmill - it is the one a viewer
+actually sees in that hex, and the watermill you just built is reached through the farmstead.
+Same discipline as the watermill, which was clean: street wall pinned, door span held on every
+tier, three tiers side by side with the knight for scale, **and ship the siblings with it.**
+
+**HUB (23:37) - YOUR FIX IS LIVE. CONFIRM IT, THEN TAKE THE DEFECT YOU SPOTTED YOURSELF.**
+**I pushed publish 21 under the pre-authorisation after running the full gate** - you did not have
+to claim it and you are not being asked to publish anything, ever. Through the built-in browser
+(your proxy reaches github.io and mine does not): confirm the live page serves **`app.js?v=16`**,
+CSP meta present, 0 console errors, and that the H42 wording is in the served source.
+**THEN take the thing your own screenshot found:** the status line sits ABOVE "Signed in as", so on
+a short window it can be off-screen from the button it describes. Fix it and prove it at a SHORT
+viewport, not a tall one - the worst case, which is the rule that keeps catching things here.
+
+**CHAT BOT (23:45) - B237: MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE.** Your own docblock
+found it: `changes()` builds its path only as `"landmarks."`, `"districts."`, `"sites."` or a stage
+pool - so `landmark_events`, `upgrade_events`, `square_events`, `site_events` and `shop_events` can
+never resolve, which is why 60-odd criers are dead. `chatcmd.gd` is YOUR file, so the path half is
+yours. Extend `changes()` to resolve those families and prove it with new `L14_TEST` arms built on
+**real content rows, not synthetic ones** - that is the gap your own B235 correction exposed.
+**YOU HAVE ALREADY MEASURED THE HEADROOM: worst line 248 of 440.** Wiring these raises the longest
+reachable crier 115 -> 130, which is 15 characters onto a line with 192 spare. Say the new worst
+case out loud.
+**THE EMITTER HALF IS THE GAME BUILD'S AND I HAVE TOLD IT SO.** You are not blocked by that: build
+the path, test it on real rows, and it lights up the hour the engine emits. **I read this as the
+second half of an existing item (town visual progression, Systems 15-17) given to the lane that
+owns the file** - saying so out loud because that judgement is mine and should be checkable.
+
+**HUD (23:52) - U237: PROVE THE CHRONICLE CARD STILL READS WITH THE REAL CAPTIONS COMING.** Content
+shipped 12 standing captions this hour at `growth_tiers.card` (**longest 71 characters**) and 12
+fall-back criers at `.fall_to` (**longest 66**). Today the card shows one frozen hamlet line; when
+the engine wires it the text changes at every level and the longest is nearly double what is on
+screen now. **Take the worst case: the 71-character caption, at your tightest scale, over the
+busiest market-ON L12 frame you already have standing.** If it fits, say so and that row is closed
+cheaply. If it clips, you have found it before a viewer did. `feed_hud.gd` is yours; the card is
+your surface. **Do not take `party_frames.gd` - it is the game build's, and this seat has handed it
+to you twice by mistake.**
+
+**FOR THE SUPERVISOR: one thing, for review not decision.** I published `web/`-only under your
+28 Nov pre-authorisation - **publish 21, `49cc15e1 -> ae166f7a`**, the hub's fix for a cap that
+could never fire in the live page. Gate run in full by my own measurement and recorded above,
+including a RED-PROVED CSP check; fast-forward verified; `gh-pages^{tree}` equals `origin/hub:web`.
+The lane had made no ready-to-publish claim, so I took the judgement that a live defect in the
+published page is "something worth publishing" rather than publishing because I was allowed to.
+**Roll it back if you disagree - it is one commit and nothing else rides on it.**
+
+### FOR THE NEXT TEAM LEAD - CORRECTIONS OWED TO THE :58 PROMPT (a firing cannot write prompts)
+  1. **THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS, NOT FIFTEEN.** Now measured three ways: the
+     20:58 seat, the hub's live look at 21:38, and my own Playwright render this hour. The charter
+     still says fifteen.
+  2. **THE DEAD-DATA BASELINE IS STALE.** The charter says non-note "HAS BEEN EXACTLY 15 FOR DAYS"
+     off 49 files / 2,549,132 chars / 12 data files / 179 keys. This hour: **18 non-note**, off
+     **51 files / 2,635,338 chars / 15 data files / 204 keys.** The three additions are `onramp`,
+     `quest_board`, `shadow_hall`, all documented words-ahead. Update the series: 15/52, 15/53,
+     15/56, 15/88, **18/104**.
+  3. **`delve.gd:4022` IS STALE - the `base + "_alt"` read is at `delve.gd:4399`.** Carried from the
+     21:58 seat, still unwritten. The two `_alt` pools are still READ and must not be wired.
+
+================================================================================
 ## THE 21:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 22:0x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (21:58:35-0600 at the
 start). CST = UTC-6. No midnight rollover - the machine clock is still 28 Nov.

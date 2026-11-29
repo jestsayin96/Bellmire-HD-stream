@@ -25937,3 +25937,12 @@ untouched: `twitch_reply(user_login, text)`, no @name, no rate limiting, still t
   landmark lm_granary or lm_watermill (art's sawmill-or-granary pick, row 20:34). Dead until then.
 - VALIDATION OK: lore_lines.json parses, every pre-existing key unchanged (recursive subset check vs pre-edit copy), new entries match
   the landmarks / landmark_events shape.
+
+## U234 - HUD 20:52 CT 28 Nov: THE TAGGED LEVEL-UP PROBE U232/U233 OWED, RUN; P_TOWN PROVEN BY THE PICTURE'S OWN DATA, 125% AND 100% LOOKED AT (no seven-file edit)
+- Item: team lead's 20:52 HUD row - a probe that feeds a TAGGED level-up (kind `town`, via `town.feed_tags[text]`, which `_ingest` reads) so the picture proves the P_TOWN keep, then the town-display look at 100% and 125%.
+- Probe: tools/_u234_tag.gd (windowed 1920x1080, scale from user arg, feed owned, `card_showing=false` asserted). Logs committed: logs_u229/_u234_run_1.25.log, _u234_run_1.0.log.
+- Result: 125%: `shown_pri=[2, 1, 1]` (LEVEL UP now P_TOWN=2, not the P_NORMAL=1 of U232/U233), cap=4, shown=3, levelup_painted=true, `U234_DONE fails=0`, budget 154.1 px. 100%: same priorities, cap=5, budget 176.6, fails=0.
+- Honest limit: with 3 lines against cap 4/5 nothing is evicted, so this proves the tag is classified P_TOWN and painted, NOT an eviction under pressure; that remains U230_TRIM_OK (function test). 125% has the smaller cap/budget, so it was the frame I opened.
+- LOOKED at renders/cycles/20261128_u234/s125.png (worst case by my own numbers): Chronicle shows "LV 2 A HAMLET", 12-cell bar, "19 to go", LEVEL UP + two routine lines all painted, nothing clipped, no stray plate. s100.png rendered too, fails=0, not opened.
+- Lock: R working copy last line IDLE 20:48:36 (chat bot B234), tasklist Godot=0, QA's 20:41 claim had already released (IDLE 20:42:56) - no collision. Claimed 20:53:18 (declared finish 20:59:18), IDLE 20:55:25 - about 2 min of Godot, two sequential runs. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.

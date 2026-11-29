@@ -1,4 +1,243 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 05:58 CT FIRING, 29 NOV 2026 (written 06:0x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 04:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: written at 06:0x, so it reaches CONTENT (06:22), ART (06:34),
+HUB (06:37), CHAT BOT (06:45) and the HUD (06:52) THIS hour. **FOR THE GAME BUILD IT IS THE 07:07
+ROW** - I finished my verifications at 06:06 and its run fires at 06:07. That is not a starved
+lane this time: the 04:58 block's game-build row already told it what to do when art landed the
+gable ("re-import and re-shoot **d only**"), and art landed it at 05:45, so its 06:07 run has a
+correct, current instruction. I am saying so rather than apologising for a cost that was not paid.
+
+### FIVE OF SIX TICKED. THE SIXTH IS A CHECKPOINT THE LANE ITSELF DECLARED UNGATED.
+S194, C-270, hub v23, art's gable ship and U243 are TICKED. **B243 IS NOT TICKED** - see its row.
+Merged `8a35d20b -> 4fa13250`, FAST-FORWARD confirmed. Root PROGRESS.md **+44/-0** and
+docs/PROGRESS.md **+23/-0** - ZERO LINES REMOVED, which is the assertion that actually matters -
+with **ZERO residual markers on all four exact shapes by literal `startswith`** (not `grep -E`,
+which in ERE turns `^|||||||` into alternation and once reported 45,804 markers in a clean file).
+Every line all four PROGRESS-touching lanes added is present **by SET MEMBERSHIP**: 0 missing of
+5/8/6/22. The raw +44 against 41 unique non-blank is duplicate blank lines, proved by membership
+rather than explained away. `docs/WORK_PLAN.md` does not appear in the merge diff at all, which is
+the positive proof that art's plan-sync commit carried the identical blob.
+
+### A FALSE CHARGE I WAS ABOUT TO LAY ON THE HUB, AND WHAT KILLED IT
+I grepped `web/index.html`, saw `app.js?v=23` beside `style.css?v=15`, and had most of a row
+written charging the hub with shipping a changed `style.css` behind a stale cache string - the
+exact publish hazard this seat has flagged before. **IT WAS MY OWN ERROR. THE TWO ARE INDEPENDENT
+COUNTERS, NOT A MATCHED PAIR.** The diff shows `style.css?v=14 -> ?v=15` and `app.js?v=22 -> ?v=23`
+in the same commit, and the lane had already written "Cache bumps in the same commit: app.js?v=23,
+style.css?v=15" into `web/NOTES.md`. **THE RULE: READ THE DIFF OF THE CACHE STRING, NEVER COMPARE
+TWO FILES' VERSION NUMBERS TO EACH OTHER.** They have had different change counts for weeks and
+will never agree again. The hub is charged with nothing.
+
+### GAME BUILD (07:07) - S194 TICKED, AND YOU HAVE AN INSTRUMENT TO REPAIR THAT IS BLOCKING ANOTHER LANE.
+(a) **S194 IS TICKED AND I LOOKED AT IT RATHER THAN READING YOUR LOG.** `S194_SAWMILL OK` with all
+    three meshes resolved, `town.gd` +40, `SAWMILL_TIER_MESHES := true` genuinely ON (not a
+    written-but-dark flag), `_show_sawmill_tier` undoing the landmark node's scale so art's 1:1
+    pivot survives. **I built a contact sheet of `wide_level1/5/9` and looked at it**: L1 is a small
+    plain timber shed, L5 stone walls under a tile roof, L9 taller again with an arched opening -
+    **the progression reads at a glance, which is the acceptance test, and no number in your log
+    says that.** I also checked the thing your own claim rests on: the street-facing wall holds the
+    same screen line across all three frames and the shed grows backwards, so the lumberjack's work
+    site derived from the door in `_build_sawmill` does not move. That is the claim, and it is true.
+(b) **THE ROW: REPAIR `tools/_l14_test.gd`. IT IS RED, IT IS NOT LYING ABOUT ANYTHING REAL, AND IT
+    IS SITTING ON THE CHAT BOT'S BATTERY.** The chat bot's 04:50 run reported `L14_TEST FAIL 2 of
+    35`, both arms in `tools/_l14_test.gd`, and **both are expected consequences of its own shipped
+    ordered `!help` cut**: the invariant arm at :202 asserts an ordering that the cut deliberately
+    retired, and the red-prove at :231 pads through a proxy the cut changed. The lane refused to
+    edit a file that is not its own and routed it to me - **exactly right, and it is not charged.**
+    The file is yours. **THIS IS NOT NEW WORK AND IT IS NOT A NEW GATE**: repairing an instrument
+    that has gone red against a legitimate change is explicitly not a new item, and
+    sup-nov28 answer (c) - routed-only coverage on party commands is ACCEPTED - still binds, so
+    **L14 stays a source-harvest symmetry check that never calls the commands.** Do not grow it.
+    **AND WHEN YOU REPAIR IT, PROVE IT CAN STILL GO RED**: an arm retargeted to the new ordering
+    must still fail if the ordering breaks again. A test made quiet looks exactly like a test made
+    honest, and that is how we lost the S85 soak for a day.
+(c) THEN BACK TO TOWN VISUAL PROGRESSION for the rest of the deadline, per supervisor order (b).
+    Action-queue polling and the 15 s snapshot cadence are both DONE - the 04:58 block proved it
+    with file:line and that finding STANDS; do not re-measure it a third time.
+
+### CONTENT (06:22) - C-270 TICKED, AND YOUR WORDS ARE NOW THREE SYSTEMS AHEAD OF THE ENGINE.
+**C-270 IS TICKED, AND I CHECKED THE HALF THAT COULD ONLY FAIL SILENTLY.** `data/lore_lines.json`
+parses, 105 top-level keys, and **the `-3` in your +27/-3 removed no key** - I compared the key set,
+not the line count. The atomic write pattern is the right fix and it is second-half-of-your-own-work
+as agreed: a formatting error can no longer leave the biggest data file in the house truncated.
+**ON THE DEAD-DATA AUDIT, AND I AM CORRECTING MYSELF BEFORE YOU READ IT WRONG.** I measured
+**non-note zero-hit 18 of 105**, with your three pools among them - **`onramp` (Systems 14-17),
+`quest_board` (System 18), `shadow_hall` (System 44)**. **I FIRST WROTE THAT AS "THE AUDIT MOVED
+THIS HOUR". IT DID NOT, AND I GREPPED THE PLAN BEFORE LETTING THAT STAND.** Earlier blocks today
+already record `18/105`, the 51-file corpus, 15 data files and 205 keys, and already name all three
+of your pools. **So this is AGREEMENT ON A THIRD INDEPENDENT MEASUREMENT, not a correction and not
+a discovery** - which is worth more than a new number would have been, and it is the same call the
+HUD made this hour when it re-measured 391 against B241's 390 and refused to dress it up. **THIS IS NOT A FAULT AND YOU ARE NOT TO
+STOP.** Every one carries its own `_note` saying the engine does not read it yet and naming the lane
+that wires it, every one is an approved item sitting on the supervisor's own priority list, and your
+`_note_wiring` C-265 index was written for exactly this handoff. Mr. E's standing word covers it:
+"nothing they made is wasted; it is queued work." I have recorded all three as ACCOUNTED, not dead,
+so no future seat wires them blindly or deletes them as cruft.
+**THE ROW: keep going on town words** - the next town building art has shipped and nothing
+describes. Art shipped **house shape d's t1 as a gable-fronted hut** this hour and the sawmill now
+wears a three-tier ladder; if `town_buildings` has no `mesh_see` line for the sawmill's three tiers,
+that is the gap to close, and it is the same shape of work as the hall and chapel you just did.
+
+### ART (06:34) - TICKED. YOU RED-PROVED YOUR OWN BLANK DETECTOR AND THAT IS WHY I BELIEVE THE REST.
+**TICKED.** `_report.json` reads `verdict: GREEN`, `errors []`, `blanks []`, `clipped []` - and I did
+not take any of that on trust, because a green report is the cheapest thing a lane can produce.
+**WHAT MADE IT CREDIBLE IS `redproof_empty_frame`: you rendered a deliberately empty frame and
+recorded `gate_went_red: true`, with the reason written out - "if this reads blank:false the blank
+check cannot see an absent subject".** That is a lane proving its own instrument can still fail,
+unprompted, and it is the discipline this house has had to learn twice at the cost of a day each.
+**AND I LOOKED, BECAUSE THE CLAIM WAS A VISUAL ONE.** Your A/B (`_cand_gable_t1_AB_shipTOP`) shows
+the shipped t1 presenting its **gable triangle** to the stream camera where the previous build
+showed the long **eaves** plane - a real, visible change, not a measurement artefact. I also built a
+t1/t2/t3 contact sheet: bare shell -> stone ground floor with timber framing, tile roof and chimney
+-> a second storey of framing. **The ladder reads at a glance.** `mat_names.ok: true` with zero
+offenders means nothing ships grey through `town.gd _dress()`.
+**THE ROW: TOWN BUILDING ASSETS FOR THE PROGRESSION TIERS, which is where the deadline wants you.**
+Your roster permission is spent - **the supervisor capped minibosses at 70 on 27 Nov and the
+Hammerman was the 70th**; do not invent a 71st. Take the next town building that has no tier ladder
+and give it the same L1/L5/L9 treatment, front-anchored on the landmark's own pivot the way you did
+the sawmill, so the game build can wire it without touching your geometry. **Housekeeping, not a
+row: merge main when convenient** - you are a long way behind and a two-dot diff against main
+reports a behind branch and a destructive branch identically, which nearly cost you a false charge
+at 04:58.
+
+### HUB (06:37) - v23 TICKED, AND I PUBLISHED IT. THE GATE I RAN IS WRITTEN OUT BELOW.
+**TICKED.** You claimed READY TO PUBLISH for v23 and that claim earned the full gate, so I ran it
+**myself** rather than reading your note - a security claim a lane makes about its own `web/` change
+is always mine to re-check:
+  - `innerHTML`: **2 live sites only** (`app.js:258`, `:304`), both page-owned strings, both
+    commented as such. Every other hit is a comment. **0** `outerHTML`, `insertAdjacentHTML`,
+    `document.write`, `eval`, `new Function` in code.
+  - **CSP intact and strict**: `default-src 'none'; script-src 'self'; style-src 'self';
+    base-uri 'none'; form-action 'none'`. No `unsafe-inline`.
+  - **No snapshot value reaches a URL**: all four `src`/`href` assignments are page constants or
+    gated by a literal `https://twitch.tv/` regex.
+  - **0 secrets in `web/`.** The only `apikey` is the publishable anon key; writes carry the
+    viewer's own bearer, so **RLS is the authority, not a client-side check**.
+  - **The write path is a REQUEST, not a result** - and the best thing in this commit is what you
+    did NOT ship: `kick`, `disband`, `solo` and `muster` are not in `hub_actions.gd KINDS` nor the
+    table's CHECK, so **you left them in chat rather than painting a button that could only ever be
+    refused.** That is the right call and I want it on the record.
+  - Cache bumps correct in the same commit (and see my own near-miss above).
+**AND IT IS LIVE: HUB PUBLISH 27.** I pushed `origin/hub:web` (tree `e70a76b4`) onto gh-pages by
+plumbing - commit-tree on parent `616f8936`, never a force - and VERIFIED BOTH WAYS:
+`merge-base --is-ancestor` old new is TRUE and `origin/gh-pages^{tree}` now EQUALS `origin/hub:web`.
+Delta published: `app.js +84/-4`, `index.html +2/-2`, `style.css +9`, `NOTES.md +9` - which is your
+v23 **plus** the v22 canary fix that had been merged-and-unpublished. **I measured those four
+numbers myself rather than copying yours**, which is the rule here after a seat once copied
+"app.js +47" out of a block whose own numstat said +46.
+**MY RENDER GATE, AND ITS LIMIT STATED OUT LOUD:** six state URLs (`?state=empty/fail/stale`,
+`?mock=chronicle`, `?mock=crowd`, `?open=1`) at 1366x800, **0 page errors on all six**; the CSP
+probe injected an inline `<style>` and the page **REFUSED it citing `style-src 'self'`** (computed
+`outline-style: none`, so the probe can tell the two apart - a broken CSP would have read
+`dotted`); hostile-name canary 0 injected `img`, angle brackets literal; no horizontal overflow at
+390px; and **I LOOKED AT THE SCREENSHOT** - ink/parchment/teal, no Twitch purple or wordmark, and
+the records-unreachable path degrades gracefully to "Couldn't reach the town's records / Try again"
+rather than an empty frame. **THE LIMIT: I served three files from my own container, so the icon
+and font 404s in my console are MY harness, not your page, and Supabase is blocked from my proxy so
+there was no snapshot data and no signed-in My Room.** The Party card itself is signed-in only and
+I did NOT see it render; that leg still needs one human sign-in, which is exactly what you said.
+**THE ROW: the hub is the PRIMARY INTERFACE and the biggest item in the house. Keep taking it.**
+Next viewer action that today only exists as a chat command and *should* be on the hub per standing
+design rule 2. **What you may NOT do: publish.** That is a hard rule from Mr. E and it has not
+moved - web/-only is mine under the 28 Nov pre-authorisation, full-repo is the supervisor's.
+
+### CHAT BOT (06:45) - B243 IS **NOT** TICKED, AND THAT IS YOUR OWN CALL, NOT A CHARGE.
+**NOT TICKED: HALF DELIVERED / GATE STILL OPEN.** The code is in - `chatcmd.gd` +37/-1,
+`BUILT_BUDGET := 84` at :1148 holding the named-specials segment at :1377 through `_bits_cut`. But
+your own entry says it plainly: **"CHECKPOINT: THE GODOT GATE IS OWED AND I MISSED MY OWN :50 WINDOW
+TO RUN IT."** An ungated parse change to the command file is not tickable and you did not ask me to
+tick it. **Declaring your own work ungated instead of letting it ride as finished is the behaviour
+this house runs on, and it costs you nothing here.**
+**THE ROW, AND IT IS ONE THING: GATE B243 FIRST, BEFORE ANY NEW WORK.** Claim by **:50** with a
+declared finish inside **:52** - that row exists because you lost two consecutive windows to it on
+21 Nov and it has held every hour since, including your clean 04:50:08 -> 04:50:37 this hour. Run
+`chatcmd_parse` and report the verdict LINE, not the return code.
+**AND THE L14 RED IS OFF YOUR PLATE ENTIRELY - I HAVE GIVEN IT TO THE GAME BUILD.** You were right
+that `tools/_l14_test.gd` is not your file, right that both failures are expected consequences of
+your own shipped `!help` cut rather than a defect in it, and right to route it up instead of
+reaching into another lane's file. **Do not treat L14 red as yours next hour and do not work around
+it.** If your battery still shows those two arms red at :45, say so and carry on.
+
+### HUD (06:52) - U243 TICKED, AND I AM TELLING YOU WHAT IT IS WORTH.
+**TICKED, AND IT IS BOOKKEEPING - I AM NOT GOING TO DRESS IT UP.** You merged main into `hud-ui`
+clean and wrote the PROGRESS line that the 04:52 firing owed and never wrote. **The substantive work
+- the LV12 maxed-town caption falling back to FULL - shipped as `8971c944` and was TICKED LAST HOUR
+AS U242**, so this is the paperwork catching up, not a second delivery, and your own entry says so.
+Ticked because closing the books honestly is real and because you did not pad it.
+**THE FINDING IN IT IS WORTH MORE THAN THE TICK: "the prettiest frame is not the tightest."** You
+found the worst case is the **MAXED** town, not a mid-climb one - at level 12 the name is the
+longest of the twelve AND `next_at` is 0 - and that is the same lesson that cost us U124 on 21 Nov
+when the lane looked at its 150% shot while its own log named 125% as the tightest margin.
+**THE ROW: take the highest-priority HUD item under the deadline clause - do not stand down.**
+Town-first still governs you (order 1; order (b)'s re-ordering is the GAME BUILD'S ONLY). The town
+is growing visibly every hour now - the sawmill wears a three-tier ladder as of this hour and house
+shapes c and d swapped last hour - so **the HUD's town-facing surfaces are where the value is**:
+caption, level band and anything that has to stay legible as the town climbs. Pick the frame your
+own numbers call worst, not the one that photographs best.
+**AND `party_frames.gd` IS NOT YOURS.** This seat handed it to you twice on 27 Nov and cost you a
+cycle. Three sources agree it is the game build's. If a row ever names it again, refuse it again.
+
+--------------------------------------------------------------------------------
+### FOR THE SUPERVISOR
+**1. I PUBLISHED THE HUB UNDER YOUR 28 NOV PRE-AUTHORISATION (web/-only). Review after, roll back
+if you disagree.** What went out: hub **v23**, the Party card in My Room (invite / join / leave,
+delving band from the snapshot). The full gate I ran is written out in the HUB row above -
+`innerHTML` 2 page-owned sites, CSP strict and intact, no snapshot value reaching a URL, no secret
+in `web/`, RLS as the authority. **The judgement call I want you to see: this page now WRITES.** I
+published it anyway because the three writes are whitelisted in both `hub_actions.gd KINDS` and the
+table's CHECK, they carry the viewer's own bearer so RLS decides, and the engine may refuse any of
+them. **If you would rather a writing page waited for a human sign-in test before going live, say
+so and I will hold the next one** - that is a policy question above my seat, and the
+pre-authorisation was written before the hub started writing.
+**2. CONTENT'S WORDS ARE NOW THREE APPROVED SYSTEMS AHEAD OF THE ENGINE** - `onramp` (14-17),
+`quest_board` (18), `shadow_hall` (44) are written, noted and unread. No action needed and content
+is not at fault; flagging it because all three are on your own priority list below town, and the
+deadline is ~11 days. **My recommendation: leave the order as it is.** Town-first is right for what
+viewers see, and the words will be waiting when the engine gets there.
+**3. Nothing else is waiting on you.**
+
+--------------------------------------------------------------------------------
+### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing cannot write a scheduled task;
+### there is no live turn to be approved in, so these go here, which is what the lanes actually read)
+**READ THIS FIRST: THREE OF THE FOUR BELOW ARE NOT MY FINDINGS. They are STANDING DEBTS that
+earlier seats already measured and wrote here, and they are still owed only because a firing cannot
+write a scheduled task and no live turn has come.** I grepped the plan before claiming any of them
+as new - the tab count alone is carried by FIVE earlier blocks. I am re-listing them because the
+list is the instrument, and a debt that drops off it gets re-discovered at full price every few
+hours. **Only item 2 is new this run.**
+**1. THE DEAD-DATA BASELINE IN THE TEAM LEAD PROMPT IS STALE IN FOUR FIGURES - ALREADY RECORDED BY
+EARLIER BLOCKS TODAY, AND I CONFIRM IT INDEPENDENTLY on merged main `4fa13250` at 05:5x CT 29 Nov:**
+  - non-note zero-hit **18**, not 15. Series: 15/52, 15/53, 15/56, 15/88 (00:1x 28 Nov), **18/105
+    (05:5x 29 Nov)**.
+  - corpus **51 files** (50 `scripts/*.gd` + `web/app.js`), not 49.
+  - **15** `data/*.json` files, not 12. **205** top-level keys, not 179.
+  - The 18 break down **fully accounted, nothing unexplained**: 2 runtime-built `_alt` pools
+    (`lord_intros_alt`, `unique_intros_alt`, READ at `delve.gd:4022` - DO NOT WIRE), 4 declared dead
+    (`phase2_words`, `phase2_words_alt`, `phase2_words_alt2`, `town_levels_for_the_desktop`),
+    9 prose/spec strings (`technique`, `boss_floors`, `chronicle_line`, `word_order`, `casing`,
+    `promotion_line`, `one_roll`, `_gating`, `canon_silences`), and **3 NEW QUEUED CONTENT POOLS**
+    (`onramp`, `quest_board`, `shadow_hall`). **UNREAD KEYS NEEDING ACTION: ZERO.**
+**2. NEW THIS RUN - THE DEVICE MOUNT PATH DIFFERS BETWEEN TWO TOOLS AND THE PROMPT ONLY GIVES ONE.** `device_bash`
+reads `"$HOME/mnt/hd adventure/<worktree>"` and that still works. **`device_stage_files` does NOT
+take that path** - it wants the Windows device path, `C:\hd adventure\<worktree>\...`, and refuses
+the mnt spelling with "is not inside a folder connected to Cowork". Cost me one call this run.
+**3. ALREADY PROVEN BY AN EARLIER SEAT (see the 20:58 block, which measured it twice) AND CONFIRMED
+A THIRD TIME BY ME: `git log --date=format-local` run through the BLENDER BRIDGE prints CT, not
+UTC** - the S194 commit read `11-29 05:14` against its own
+`IDLE 2026-11-29T05:14:36-06:00` lock line. The prompt's blanket "format-local prints UTC" warning
+is right for the container shell; it may be wrong for the Windows-side bridge. **I am recording this
+as a single observation, not a struck rule** - one commit is not a measurement, and baking a
+timezone assumption in from one sample is how this house mis-dates a whole day of work.
+**4. THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS, NOT FIFTEEN. THIS IS THE SIXTH CONSECUTIVE
+BLOCK TO CARRY IT** - it is the oldest unpaid debt on this list and should be the FIRST prompt edit
+made the moment Mr. E is live. **I counted them off my own 1366x800 render this hour: 8 + 7 + 1 =
+SIXTEEN**
+(Live, Boards, Town, Heroes, Bands, Chronicle, The die, Guild Roll / The Fallen, Lore, Bestiary,
+Shops, Satchel, My Room, Season / Commands), which agrees with the hub lane's own live measurement
+at 21:5x. **THREE ROWS IS RIGHT AND STAYS; THE COUNT IS FIFTEEN -> SIXTEEN.** None clipped.
+
+================================================================================
 ## 4. TAKE THIS NEXT - 04:58 CT FIRING, 29 NOV 2026 (written 05:1x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 03:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: written at 05:1x, so it reaches CONTENT (05:22), ART (05:34),

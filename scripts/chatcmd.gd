@@ -701,6 +701,33 @@ func _uid_named(who: String) -> String:
 ## A `match sub:` here would put `"list":`, `"start":`, `"kick":` and the rest at eight spaces,
 ## and the gate would go RED demanding data/commands.json entries for subcommands no viewer ever
 ## types with a `!`. if/elif keeps the subcommand words out of the harvest entirely.
+## B243 (29 Nov 2026): THE HUB POINTER THIS COMMAND HAS BEEN PROMISING AND NOT GIVING. B239 left
+## `!party` bare and said why - the structural hazard in my own COMMANDS_DATA NEEDS_HERO arm, which
+## follows `out = _party(` into this body and asks whether it holds `_needs(`. Wrapping the DISPATCH
+## line would have made it extract `_with_hub`, find no gate, and go RED against the published
+## `needs_hero: true` while the real gate sat untouched. So the wrap went where B239 said it must:
+## THIS FUNCTION'S OWN RETURN SITES. The dispatch line is byte-identical and the case body still
+## holds no `_needs(`, so the arm still extracts `_party`, still finds the gate below, and still
+## reads `party` as gated - verified against the pre-edit file before and after, same 70 cases and
+## zero disagreements.
+## WHY THIS WAS OWED AND NOT INVENTED: data/commands.json has been publishing the hub for this
+## command all along - `what` ends "Invite, join and leave are on the hub too, on the request form
+## in My Room" and `short` ends "On the hub too, under My Room" - while the LIVE REPLY named no hub
+## at all. The doc promised a place and the line a viewer actually reads pointed nowhere. Party
+## management is named by the directive (sup-nov27-2340) in its own list of what belongs on the hub,
+## so this is that directive's surface and NOT a new command: no new verb, no new argument, no new
+## wording, one reused `_hub_tail()` and one copy of the URL.
+## TEN RETURN SITES CARRY THE TAIL, THREE STAY BARE ON PURPOSE. The ten are the ones that show or
+## change party STATE, plus the usage line - which is the single best place for it, being the one
+## reply that lists the management verbs. Bare: the `_needs` gate refusal (the hub CANNOT enlist -
+## B238 settled that enlisting is the one action the hub routes INTO chat, so pointing a stranger
+## there points at nothing), "Name a hero" and "No hero named" (a correction with no sheet behind it
+## gets no pointer - the same reasoning B239 used to leave !muster and !solo bare).
+## NOTHING IS EVER CUT BY THIS. `_with_hub` caps the body at REPLY_MAX 440 - 66 = 374, so overflow
+## is impossible by construction, and the longest party reply does not even reach the cap:
+## roster.party_line is "%s's party (%d of %d): %s." = 25 lead name + 21 literal + ten names at 25
+## (PARTY_CAP is 10, roster.gd:1229) + 18 separators + 1 = 315, under 374, so the sheet is whole and
+## the tail costs it nothing. Every other party return is a one-clause confirmation far shorter.
 func _party(user_id: String, sub: String, who: String) -> String:
     ## THE LIVING-HERO GATE, AND MY OWN COMMANDS_DATA NEEDS_HERO ARM IS WHY IT IS HERE. B212 first
     ## shipped this function ungated while `party` published `needs_hero: true`, and the guard went
@@ -718,16 +745,16 @@ func _party(user_id: String, sub: String, who: String) -> String:
         # start one." - so bare !party has to BE the thing that starts one, or the published
         # word sends a viewer to a command that only ever repeats the refusal back at them.
         if roster.party_of(user_id) != "":
-            return roster.party_line(user_id)
-        return roster.party_create(user_id)
+            return _with_hub(roster.party_line(user_id))
+        return _with_hub(roster.party_create(user_id))
     if sub in ["list", "who", "members"]:
-        return roster.party_line(user_id)
+        return _with_hub(roster.party_line(user_id))
     if sub in ["start", "create", "new"]:
-        return roster.party_create(user_id)
+        return _with_hub(roster.party_create(user_id))
     if sub in ["leave", "quit"]:
-        return roster.party_leave(user_id)
+        return _with_hub(roster.party_leave(user_id))
     if sub in ["disband", "end"]:
-        return roster.party_disband(user_id)
+        return _with_hub(roster.party_disband(user_id))
     if sub in ["invite", "join", "kick", "boot"]:
         if who == "":
             return "Name a hero: !party %s <name>." % ("kick" if sub == "boot" else sub)
@@ -735,11 +762,11 @@ func _party(user_id: String, sub: String, who: String) -> String:
         if uid == "":
             return "No hero named %s." % safe_word(who)      # D70.4: their own word, capped
         if sub == "invite":
-            return roster.party_invite(user_id, uid)
+            return _with_hub(roster.party_invite(user_id, uid))
         if sub == "join":
-            return roster.party_join(user_id, uid)
-        return roster.party_kick(user_id, uid)
-    return "!party, or !party invite/join/leave/list/kick/disband."
+            return _with_hub(roster.party_join(user_id, uid))
+        return _with_hub(roster.party_kick(user_id, uid))
+    return _with_hub("!party, or !party invite/join/leave/list/kick/disband.")
 
 ## S42c: !solo - one hero goes down alone, at once, without joining the muster. The two halves
 ## of the handoff are documented at `wants_solo` and `solo_ask` at the top of this file.
@@ -940,8 +967,9 @@ static func _hub_tail() -> String:
 ##     safe from this precisely because they keep `_needs(` in the case body and the wrap goes
 ##     INSIDE the closure, which is the shape the `hero` arm has had since B221. ANY future pointer
 ##     on an arm that dispatches straight to a handler must be wrapped at that handler's OWN return
-##     sites, never at the dispatch line. I am not reaching into `_party`'s twelve returns for a
-##     tail this hour; it is a real item and it is stated here rather than silently skipped.
+##     sites, never at the dispatch line. THAT RULE STANDS AND IS THE REASON THIS WORKED - B243
+##     took the item up and wrapped `_party`'s own return sites, leaving the dispatch line alone;
+##     the guard is still green and the paragraph below `_party` records the measurement.
 ## ONE AUDIT FINDING, AGAINST MY OWN QUEUE: the row carried to me says the `_rank` docblock still
 ## claims the ladder "is NOT on origin/main as this lands" and that the comment is stale. IT IS NOT
 ## STALE - B214 ALREADY CORRECTED IT, in the docblock that now stands above `_rank`, and that

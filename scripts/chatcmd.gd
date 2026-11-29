@@ -1,4 +1,57 @@
 ## PORTED VERBATIM from the old game (trial-and-error, read only). Pure data + rules, no Twitch connection.
+## ---- B250: THE GATE ARM THAT GUARDS THIS FILE HAS NEVER ONCE READ IT, AND THE ARM IS MINE.
+## The row of 12:2x CT (29 Nov) sent me after `CHATCMD_PARSE` as "a regression in the instrument"
+## because it returned rc=0 at B248 (10:57) and then timed out at 200 s at B249 (11:51). I went
+## looking for what broke between those two runs. NOTHING BROKE. THE ARM WAS EMPTY THE WHOLE TIME,
+## and the timeout is the first honest thing it has ever done.
+## THE ARGV, read out of my own committed logs rather than remembered:
+##   Godot_v4.7.2-stable_win64_console.exe --headless --path <W6> --check-only res://scripts/chatcmd.gd
+## `--check-only` IS DOCUMENTED AS "only parse for errors and quit (use with --script)". THERE IS
+## NO `--script` IN THAT LINE - the path is a BARE POSITIONAL. So Godot was handed a flag that
+## checks whatever `--script` names, and `--script` named nothing. It printed its banner, had
+## nothing to check, and exited 0.
+## WHAT I FIRST WROTE HERE WAS TOO STRONG AND MY OWN CONTROL REFUTED IT INSIDE THE SAME RUN.
+## Twenty minutes before the battery I wrote in this block that `_b246_battery.log` and
+## `_b248_battery.log` recording "rc=0, CLEAN - the 4.7.2 banner and nothing else" PROVED those
+## greens were empty, and that the old argv would return rc=0 on a deliberately broken file. BOTH
+## HALVES ARE STRUCK, because I measured them and they are not true:
+##   - ARM A (the CORRECTED argv on this real file) ALSO prints the banner and NOTHING ELSE, with
+##     rc=0 and empty stderr. So banner-only output is EXACTLY what a genuine clean check looks
+##     like. It never proved emptiness and I was reading it as proof in both directions.
+##   - ARM C (the OLD bare-positional argv on a copy carrying a planted syntax error) DID NOT
+##     return rc=0. It TIMED OUT AT 45 s - it does not return on a broken file either.
+## SO THE HONEST VERDICT IS NARROWER THAN THE ONE I REACHED FOR. The old greens at B244/B246/B248
+## are UNVERIFIABLE, NOT PROVEN EMPTY: a no-op and a real clean parse are indistinguishable in that
+## log, which is itself the defect - the arm as run could not be told apart from doing nothing. I
+## am not upgrading "I cannot tell" into "it did nothing" to make a better story of it.
+## WHAT IS ACTUALLY PROVEN, AND ALL OF IT BY MEASUREMENT THIS CYCLE:
+##   1. The old argv is NOT the documented form - `--check-only` with no `--script`.
+##   2. The old argv does not return at all today, on a clean file (200 s, B249) or on a broken one
+##      (45 s, arm C). Whatever it falls through to, it is not a parse that terminates.
+##   3. The CORRECTED argv GOES RED and names the line: rc=1, "Parse Error: Expected initializer
+##      expression for constant", at `_b250_control.gd:68`, the exact line the error was planted on.
+##      THAT IS THE POSITIVE CONTROL THIS ARM HAS NEVER HAD IN ITS LIFE.
+##   4. The corrected argv then returns rc=0 on this real file - the first green here that means
+##      anything, because arm 3 shows a red was available to it.
+## WHAT ALWAYS GATED THIS FILE REGARDLESS: `L14_TEST`, which LOADS ChatCmd and exercises 93 verbs
+## and `!help` over all 40 commands. A file that loads and runs has parsed. That is strictly
+## stronger than `--check-only`, so nothing shipped is in doubt - the file was always gated, just
+## not by the arm whose name said so.
+## WHY IT HANGS NOW RATHER THAN EXITING 0: unknown, and I am leaving it unknown rather than
+## guessing twice in one day. A bare positional with no `--script` is undefined input; what Godot
+## falls through to doing with it plainly changed when main's project state did. THE CAUSE DOES NOT
+## MATTER TO THE FIX, because the argv was wrong in both directions of that change.
+## THE FIX AND THE STANDARD IT MUST MEET. The arm takes the documented form:
+##   --headless --path <W6> --check-only --script res://scripts/chatcmd.gd
+## AND IT IS NOT TO BE TRUSTED UNTIL IT HAS BEEN SEEN TO GO RED. A gate that cannot fail is not a
+## gate, which is the whole lesson of the four cycles above. The positive control is a COPY of this
+## file with one deliberate syntax error, checked by the same argv: the arm must return non-zero
+## and name the line. Only then does a green on the real file mean anything. B250 ran exactly that
+## pair; the result is in `_b250_battery.log` and the PROGRESS entry, and arm C came back a TIMEOUT
+## rather than the rc=0 I predicted, which is recorded above rather than quietly dropped.
+## STANDING, FOR THE NEXT SEAT IN THIS LANE: never record an instrument as green on rc alone. Make
+## it say something true about the file - a count, a line number, a verdict string - or prove it
+## can go red. rc=0 out of a tool that printed nothing is a tool that did nothing.
 class_name ChatCmd
 extends Node
 

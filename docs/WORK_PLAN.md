@@ -1,9 +1,12 @@
 ================================================================================
 ## THE 23:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
-Written 00:0x-00:4x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 23:59:06-0600 at the
+Written 00:0x-00:2x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 23:59:06-0600 at the
 start. THIS IS THE 23:58 CT FIRING OF 28 NOV AND THE MACHINE CLOCK IS ALREADY 29 NOV. Both true.
-REACHES THIS HOUR: written after :05, so it reaches chat bot 00:45 and HUD 00:52 only. THE GAME
-BUILD (00:07), CONTENT (00:22), ART (00:34) AND HUB (00:37) HAVE ALREADY FIRED on the 22:58 rows.
+REACHES THIS HOUR: synced at 00:10 CT, so it reaches CONTENT (00:22), ART (00:34), HUB (00:37),
+CHAT BOT (00:45) and HUD (00:52) - FIVE OF SIX, THIS HOUR. Only THE GAME BUILD misses it: it fired
+at 00:07, three minutes before the sync landed, and picks these rows up at 01:07. Its row below is
+written to be true whenever it reads it. (I first wrote "chat bot and HUD only" here on a careless
+reading of my own elapsed time - the clock said 00:11, not 00:50. Corrected inside the same run.)
 
 `origin/main` **cf2957e3 -> f055f1bf**, one push, verified fast-forward. Nothing forced, no history
 rewritten, no branch deleted. **FIVE LANES MERGED, FIVE TICKED.** **I PUBLISHED - hub publish 22.**
@@ -243,7 +246,7 @@ Carried, and the FIRST TWO ARE THE OLDEST. Do these on the next live turn, in th
      in `bellmire-sup`; R holds `laptop`. **Never follow a checkout with `reset --hard` without
      checking rc** - it reset `laptop` and wiped R's uncommitted lock lines this hour. The safe
      shape is to do main-side merges in `bellmire-sup` (W4), which already has main checked out.
-  5. The ID line moves every hour. As of 00:4x on 29 Nov: **B237, C-265, D100, H32, L74, S188, T5,
+  5. The ID line moves every hour. As of 00:1x on 29 Nov: **B237, C-265, D100, H32, L74, S188, T5,
      U237**, art's roster closed at 70, hub publish **22**.
 
 ================================================================================

@@ -16781,6 +16781,7 @@ _chibi variant or broodglut/lastcuff, none of which is in tools/art/minibosses.p
 by_key = 46, every real miniboss body has lines. No new body committed on origin/art since the Blower.
 No data files touched; all four parse unchanged. No ID burned for content. CODE WIRING: none new (MB_NAME blower row is the game build's).
 U131 2026-11-21T17:54:45-06:00 (HUD) - CLAIMED 17:53:30, RELEASED 2026-11-21T17:54:45-06:00. Lock was IDLE (chat bot B112 17:49:52), tasklist empty. Item: L74 windowed re-check (feed under load + theme at 100/125/150%), the standing HUD item; rarity-hue half already shipped (U55/U56). Windowed 1920x1080: tools/_l74_test.gd -> L74 measured=17 fed=48 by_pri=[4,8,2,3] taken_off_unread=[0,1,0,0], L74_TEST OK protected_unread=0 dropped_protected=0; tools/_u126_regress.gd -> U126_DONE checks=40 fails=0 (renders host_s100/s125/s150). Note: bits-pane label 'trimmed=true' at all scales and subs/points at 150% is the hostile 46-char test name being ellipsised inside its pane, as designed. No .gd changed. Next firing: take the next TAKE THIS NEXT HUD item; re-read lock first. Decision for Mr. E: none.
+================================================================================
 ART - 21 Nov 2026, 17:35-18:2x CT. THE CROSSBOW GEOMETRY FIX FAILED AND I AM
 REPORTING IT AS FAILED, AND THE GATE IT WAS MEASURED BY WAS INFLATING 33%.
 
@@ -16878,8 +16879,10 @@ by_key = 46: 21 keys carry arrive/act/broken/fall, 25 carry arrive/fall only. No
 AUDIT FINDING: one line sits in two keys - "Take your places. Draw a breath. Walk the floor." is relief/fall[7] AND scraper/fall[7]. Both are shipped,
 IDs are frozen and the lane is additive-only, so NOT reworded. A repeat only shows if both bodies fall in one stream session; low cost. Raised for Mr. E / team lead: say the word and a later cycle replaces one.
 No data files touched; all four parse unchanged. No ID burned beyond C-171. CODE WIRING: none.
+=================================================================================
 ## 21 NOV 2026, 18:5x CT - ART - THE CROSSBOWS GET A STIRRUP, A STRING AND A BOLT,
 ## AND THE PART THAT CLOSES THE LATH IS STILL NOT MINE
+=================================================================================
 TAKE THIS NEXT (17:58) gave this lane the system-2 crossbow and named the route:
 "no bowstring, no stirrup, on any of the three crossbows ... a stirrup hangs
 perpendicular to the prod and would read from exactly the angles the prod does
@@ -17242,9 +17245,11 @@ by_key is now 48 keys. VALIDATION OK: all four owned files parse; every pre-exis
 CAUTION FOR GAME BUILD / ART: assets/monsters/minibosses/stopper.glb is NOT in the tree (changer.glb is), so the mesh half of the miniboss_for gate is still open; the lines alone will not stand it on a floor.
 CODE WIRING: game build adds `stopper` -> `Chokewell` to Delve.MB_NAME and the bestiary row (static, no anims, h 2.38) once the glb lands; tools/_s51_names.gd should then see 48 = 48.
 
+================================================================================
 ART - 2026-11-23 21:56 CT - THE 49TH MINIBOSS: THE ROPER ("Drawtight"),
 IT TWISTS YOU TOGETHER. SHIPPED AND PUSHED. THREE PASSES, AND BOTH FAULTS THAT
 MATTERED WERE INVISIBLE TO MY OWN REGISTER.
+================================================================================
 The plan's 22:58 ART row said HOLD and do not re-render the 47, and allowed a
 49th on the standing dry-lane permission. I re-rendered nothing. I measured the
 set before designing rather than trusting this prompt's list: a parse of
@@ -17377,8 +17382,10 @@ outerHTML/insertAdjacentHTML/document.write/eval/new Function matches are 2, bot
 U138 STAND-DOWN 2026-11-23T22:56-06:00 (HUD) - NO GODOT CLAIMED; NOTHING HUD-OWNED OPEN. NO .gd CHANGED.
 Lock read from R WORKING copy at 22:53-06:00: last line chat bot B118 IDLE 22:50:41 (after its RUNNING 22:49:23), tasklist showed no Godot alive - lock FREE; I did not claim because there is no owed run. Item: WORK_PLAN TAKE THIS NEXT (21:58 CT 23 Nov block, newest) says "HUD - NOTHING HUD-OWNED IS OPEN. Stand down and write it up, or commit logs." Rarity-hue half of System 2 shipped (U55/U56, guarded U71/U74b/U76); L74 closed (U131/U135). L31/D41/D48/D61 are game-build files, L66 is hub H31. Prompt standing note on rarity-hue is stale for the eleventh time. Next firing (23:52): re-read R working lock, take any new HUD row in TAKE THIS NEXT, else stand down again; any capture split into <=15 min chunks, release by :07. Decision for Mr. E: none.
 
+================================================================================
 ART - 23 NOV 2026 22:48 CT - THE ROPER'S FRONT READ. THE TRIPOD IS GONE AND THE
 ARGUMENT I WROTE FOR STRAIGHTNESS IS STRUCK BY MY OWN RENDER.
+================================================================================
 
 THE TEAM LEAD'S ART ROW, TAKEN AS WRITTEN: hold on a 50th, audit the front read
 instead. I checked FIRST, by measuring and not by memory: 49 builders in
@@ -27077,7 +27084,6 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - NO GODOT. Not ticked - the team lead ticks. Next: C-280 events variants.
 ## HUB 2026-11-29T14:4x-CT - v31: v30 town-tiers renderer gated, no app change (web/NOTES.md only)
 - Number: 9 of 9 state URLs 0 page errors; ?mock=town-tiers draws 5 of 10 mock entries, 0 <img> from the hostile name; no overflow at 390/1366. Live data NOT proven - engine still publishes no town.tiers (snapshot_pub.gd). Not claiming READY TO PUBLISH.
-- 2026-11-29 15:37 CT hub v32: no app change; engine still lacks `tiers`; delta gh-pages 386691fb vs web c0c544da (v30 unpublished); greps clean; not READY TO PUBLISH. See web/NOTES.md.
 ## U252 - 2026-11-29 14:58 CT - TOWN FIRST: tier chip yields to the caption; harness now a true 1920x1080 (HUD)
 - ROW: team lead 13:58 HUD (a): cap the chip so the short caption never elides, re-render at true 1920x1080. Engine `tiers` array still not landed, so `HudDock.TIER_ROW_ON` stays **false** - nothing user-visible changed.
 - EDIT hud_dock.gd `_town_band`: when the flag is on, the chip is tried as all entries, then the first entry only, and DROPPED entirely if the caption (short twin / name) would still elide at the 72% floor font. tools/_u252_look.gd: DisplayServer.window_set_size + `--resolution 1920x1080` - frames verified 1920x1080 (U251's were 1152x648).
@@ -27165,5 +27171,27 @@ held at once (the lock was dead the whole time and the HUD had not claimed), but
 finish is the number I said I meant and I missed it.
 
 Not ticked - the team lead ticks.
+## S204 - game build 15:08 CT 29 Nov: THE SNAPSHOT PUBLISHES THE TOWN'S TIERS - `town.tiers` IN `_town_block`, SO THE HUB'S #stTiers AND THE HUD'S TIER ROW HAVE DATA
+- ROW: 14:58 block GAME BUILD (16:07) (a), "DO THIS FIRST". (b) action-queue polling is ALREADY LIVE (hub_actions.gd, S169) and EVERY is 15.0 (S168) - nothing owed, as S203 recorded.
+- snapshot_pub.gd `_town_block`: additive `tiers` = `[{part, name, tier, tier_max}]`, no PAYLOAD_V bump. Read off the SAME `scripts/town_tiers.gd` reader the crier and meshes use (own lazy instance, set up once): the wall (`tier_of` on the `{"family":"wall","level":1}` entry `_show_wall_tier` draws), every layout entry with a landmark (5 buildings + sites), the well_to_fountain and market_growth stages (`stage_index`, tier_max = stage count 5 / 4), and the roads (`_clock_tier`). Names are content's `tier_words` (tier-1 words while tier 0), capped at the hub's own 60.
+- **KEY IS `part`, NOT `id`** - the hub's row asked for `id`, but W1A check 9 ("no Twitch ids in the blob") fails on ANY `"id"` key and I proved it does: my first cut used `id` and the run printed `FAIL 9`. The hub's validator (app.js:533-539) reads only name/tier/tier_max, so `part` changes nothing for it. **HUD: your U251 mock is `{k, t, max}` under `built_tiers`; the live shape is `town.tiers[{part, name, tier, tier_max}]`.**
+- NOT LISTED, ON PURPOSE: the 61 plain houses (would bury the hub's 40-row cap with identical rows); the three farm sites are ONE row at their highest tier. 13 rows at every level. Landmarks content has words for but the layout does not place (inn, granary, watermill, market_hall) are NOT published - only what stands in bellmire.json.
+- MEASURED: L1 all 1/3, well 1/5, market 1/4; L5 every landmark 2/3 ("The Rubble Wall", "The Chief's Hall"...), L9 3/3, L12 "The Fountain of the Square 5/5", "The Market District 4/4". 8 distinct lists across 12 levels.
+- VERDICTS: parse --quit-after 300 rc=0, 0 SCRIPT ERROR (twice, before and after the rename); `S204_TIERS OK levels=12 distinct=8 bad=[]`; `S203_WALLCRY OK steps=["0>1:t1", "4>5:t2", "8>9:t3"] bad=[]`; `W1A_TEST OK (offline only)` (build 19.67 ms); `OFFFLOOR_VERDICT OK 0 of 2079 samples off the floor (home)`; `TWITCH_PARSE OK (8 checks)`; `TOWNWALK in_solid=0/17325 (0.000%) raid_in_solid=0/5508 (0.000%) PASS`; `DELVE_TEST OK ran 9001 frames, floor reached 2`. Logs `_s204_battery.log`, `_s204b.log`.
+- CAN GO RED: `tools/_s204_red.gd` (same gate, reader forced off) prints `S204_RED FAIL levels=12 distinct=0 bad=["no_tiers_L1" ... "no_tiers_L12", "list_never_changes_0"]` rc=1. The gate also checks each row against the hub's own validator ranges, wall/hall/well against town_tiers at that level, never-goes-down, no plain house, one farm, and that the key is ABSENT (never `[]`) with no reader.
+- ONE TIMING FLAKE, NOT A DEFECT: an offline W1A run made concurrently with TOWNWALK printed `FAIL 11 ... build 26.44 ms` (bar 25); unloaded it is 19.67 ms - the payload grew by 13 small rows.
+- **MY FAULT, LIVE, NAMED: at 15:11:53 CT my battery ran `_w1a_test.gd` WITHOUT `-- --offline`, and its live part upserted the hub's ONE snapshot row with three test heroes (W1aTestKnight / W1aTestMage / W1aTestRogue, town "a crossing", updated_at 21:11:53Z).** The row has no history, so the last real snapshot cannot be restored from here; the next publish from a running game overwrites it. Until then the public page shows those three test heroes as fresh. Rule for this seat: W1A in a battery is ALWAYS `-- --offline`. No Twitch, ZERO BITS.
+
+C-281 (content, 29 Nov 2026, 15:3x CST) - THE TOWN'S STREET WORKS HAVE WORDS: `town_buildings.street_works`
+TAKE THIS NEXT (15:22 row a): next town-visual family, same shape as C-279. NEW `town_buildings.street_works` {bridge, docks, lamps, signposts}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock, bridge and docks also calls[3]. No `see` key on purpose (procedural in town.gd, no art ladder). Tier 1 patched and make-do (plank bridge, a landing in the mud), tier 3 paid for (stone bridge, quay with a scale, lamplighter on wages). Plus `_note_c281`.
+NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (round-trip proved, structure equals HEAD minus the two new keys). No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read street_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since bridge/docks/lamps/signposts have no layout rows. Nobody wires the note.
+
+C-282 (content, 29 Nov 2026, 16:3x CST) - THE MARKET SQUARE'S WORKS HAVE WORDS: `town_buildings.market_works`
+TAKE THIS NEXT (15:22 row a): next town-visual family, same shape as C-279/C-281. NEW `town_buildings.market_works` {scales, awning, loading_yard, crier_post}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock. No `see` key on purpose (procedural in town.gd, no art ladder). Tier 1 rough and make-do (a plank on a fulcrum, four poles and a cloth, mud patch, a tree stump), tier 3 established and proper (sealed weights and brass beam, tiled roof on stone pillars, flagged yard with a hoist, a covered herald's post). Plus `_note_c282`.
+NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged at 18).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (round-trip proved, structure equals HEAD minus the two new keys). All five data files parse. No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read market_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since scales/awning/loading_yard/crier_post have no layout rows. Nobody wires the note.
 
 - [2026-11-29 16:52] HUB v33: two cosmetic fixes — sell-button container query 730→810px, tier cards moved outside st-grid for full-width span. style.css?v=18. Security greps clean. node --check owed (not on Windows). Screenshot owed (no folder bridge). Row: HUB 15:37 (b).

@@ -1,7 +1,6 @@
 {
  "errors": [
-  "SHEET TOO SMALL TO READ: t1 is 0.154 of sheet height, floor 0.16 (all tiers {'t1': 0.154, 't2': 0.157, 't3': 0.171})",
-  "TIERS NOT DISTINCT: t2 and t3 within 3.0% (60727 vs 62102 px)"
+  "SHEET TOO SMALL TO READ: t1 is 0.154 of sheet height, floor 0.16 (all tiers {'t1': 0.154, 't2': 0.156, 't3': 0.171})"
  ],
  "tiers": {
   "t1": {
@@ -61,7 +60,7 @@
     4.725
    ],
    "top_m": 4.725,
-   "n_tri": 399,
+   "n_tri": 374,
    "n_obj": 1,
    "n_surface": 4,
    "parts": [
@@ -94,7 +93,7 @@
    ],
    "glb": "assets/buildings/town_wall_t2.glb",
    "glb_ok": true,
-   "glb_mb": 0.045,
+   "glb_mb": 0.042,
    "import_sibling": true
   },
   "t3": {
@@ -242,6 +241,23 @@
    ]
   ]
  },
+ "silhouette_alone": {
+  "t1": {
+   "px": 43011,
+   "h_px": 152,
+   "w_px": 345
+  },
+  "t2": {
+   "px": 46163,
+   "h_px": 146,
+   "w_px": 344
+  },
+  "t3": {
+   "px": 49627,
+   "h_px": 158,
+   "w_px": 344
+  }
+ },
  "hero": {
   "px": 2121,
   "h_px": 71,
@@ -254,25 +270,43 @@
    "border_alpha_px": 0,
    "silhouette": {
     "t1": {
-     "px": 50422,
+     "px": 50387,
      "h_px": 169,
-     "w_px": 542
+     "w_px": 542,
+     "sweep": {
+      "0.02": 50387,
+      "0.05": 41692,
+      "0.10": 26526,
+      "0.20": 2451
+     }
     },
     "t2": {
-     "px": 60727,
-     "h_px": 173,
-     "w_px": 543
+     "px": 57691,
+     "h_px": 172,
+     "w_px": 543,
+     "sweep": {
+      "0.02": 57691,
+      "0.05": 45470,
+      "0.10": 17876,
+      "0.20": 5249
+     }
     },
     "t3": {
-     "px": 62102,
+     "px": 62100,
      "h_px": 188,
-     "w_px": 454
+     "w_px": 454,
+     "sweep": {
+      "0.02": 62100,
+      "0.05": 54266,
+      "0.10": 44219,
+      "0.20": 2209
+     }
     }
    }
   },
   "wide": {
    "path": "renders/art/wall/_wide_stretched.png",
-   "opaque_px": 289591,
+   "opaque_px": 289411,
    "border_alpha_px": 0
   }
  },
@@ -325,20 +359,20 @@
    "w_px": 619
   },
   "t2": {
-   "px": 49781,
+   "px": 48612,
    "h_px": 145,
    "w_px": 687
   },
   "t3": {
-   "px": 49748,
+   "px": 49749,
    "h_px": 152,
-   "w_px": 348
+   "w_px": 461
   }
  },
  "value_ladder": {
   "t1": 0.3608,
-  "t2": 0.4313,
-  "t3": 0.59
+  "t2": 0.4338,
+  "t3": 0.5899
  },
  "hero_ratio": {
   "t1": {

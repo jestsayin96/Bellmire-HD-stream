@@ -1,0 +1,67 @@
+RC=0
+00:00.016  color_management | Using OCIO=C:\Program Files\Blender Foundation\Blender 5.2\5.2\datafiles\colormanagement\config.ocio
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+13:48:10 | INFO: Starting glTF 2.0 export
+13:48:10 | INFO: Extracting primitive: wall_t1_earth
+13:48:10 | INFO: Primitives created: 3
+13:48:10 | INFO: Finished glTF 2.0 export in 0.03486037254333496 s
+
+13:48:10 | INFO: Starting glTF 2.0 export
+13:48:10 | INFO: Extracting primitive: wall_t2_rubble
+13:48:10 | INFO: Primitives created: 4
+13:48:10 | INFO: Finished glTF 2.0 export in 0.004712104797363281 s
+
+13:48:10 | INFO: Starting glTF 2.0 export
+13:48:10 | INFO: Extracting primitive: wall_t3_ashlar
+13:48:10 | INFO: Primitives created: 2
+13:48:10 | INFO: Finished glTF 2.0 export in 0.003179311752319336 s
+
+13:48:10 | INFO: Data are loaded, start creating Blender stuff
+13:48:10 | INFO: Blender create Mesh node wall_t1_earth
+13:48:10 | INFO: glTF import finished in 0.01s
+13:48:10 | INFO: Data are loaded, start creating Blender stuff
+13:48:10 | INFO: Blender create Mesh node wall_t2_rubble
+13:48:10 | INFO: glTF import finished in 0.00s
+13:48:10 | INFO: Data are loaded, start creating Blender stuff
+13:48:10 | INFO: Blender create Mesh node wall_t3_ashlar
+13:48:10 | INFO: glTF import finished in 0.00s
+13:48:10 | INFO: Data are loaded, start creating Blender stuff
+13:48:10 | INFO: Blender create Mesh node Cube.125
+13:48:10 | INFO: Blender create Mesh node Cube.126
+13:48:10 | INFO: Blender create Mesh node PrototypePete_body.020
+13:48:10 | INFO: Blender create Mesh node PrototypePete_head.001
+13:48:10 | INFO: Blender create Mesh node Cube.128
+13:48:10 | INFO: Blender create Mesh node Cube.127
+13:48:10 | INFO: Blender create Mesh node Cube.003
+13:48:10 | INFO: Blender create Mesh node Cylinder.280
+13:48:10 | INFO: Blender create Mesh node Cylinder.005
+13:48:10 | INFO: Blender create Mesh node Cylinder.010
+13:48:10 | INFO: Blender create Mesh node Cylinder.022
+13:48:10 | INFO: Blender create Mesh node Cube.11839
+13:48:10 | INFO: Blender create Mesh node Cube.12993
+13:48:10 | INFO: Blender create Mesh node Cube.124
+13:48:10 | INFO: Blender create Mesh node Plane.004
+13:48:11 | INFO: glTF import finished in 0.50s
+00:03.360  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ladder_sheet_compressed.png'
+00:03.563  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_wide_compressed.png'
+00:03.782  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_without_t1_compressed.png'
+00:04.188  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_without_t2_compressed.png'
+00:04.594  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_without_t3_compressed.png'
+00:04.938  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_alone_t1_compressed.png'
+00:05.110  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_alone_t2_compressed.png'
+00:05.297  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_alone_t3_compressed.png'
+00:05.563  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_without_hero_compressed.png'
+00:05.907  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ratio_el0_compressed.png'
+00:06.078  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ratio_el0_nohero_compressed.png'
+00:06.328  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ratio_el0_not1_compressed.png'
+00:06.657  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ratio_el0_not2_compressed.png'
+00:07.000  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\wall\_ratio_el0_not3_compressed.png'
+WALLGEN {"verdict": "GREEN", "errors": [], "tiers": {"t1": [[3.25, 1.6, 5.89], [1.0, 1.0, 0.9816], 4.89, 638, 0.07], "t2": [[3.25, 1.6, 5.725], [1.0, 1.0, 0.9542], 4.725, 374, 0.042], "t3": [[3.25, 1.6, 6.0], [1.0, 1.0, 1.0], 5.0, 372, 0.04]}, "L_spread": {"m=0.45": {"ax": 85.5, "az": 64.8, "n": 158, "L_min": 2.828, "L_mean": 3.252, "L_max": 3.648, "x_stretch_min": 0.87, "x_stretch_max": 1.122}, "m=0.60": {"ax": 109.6, "az": 82.1, "n": 201, "L_min": 2.816, "L_mean": 3.261, "L_max": 3.676, "x_stretch_min": 0.866, "x_stretch_max": 1.131}, "m=0.80": {"ax": 141.8, "az": 105.1, "n": 259, "L_min": 2.8, "L_mean": 3.261, "L_max": 3.69, "x_stretch_min": 0.862, "x_stretch_max": 1.135}, "m=1.00": {"ax": 174.0, "az": 128.1, "n": 318, "L_min": 2.782, "L_mean": 3.252, "L_max": 3.688, "x_stretch_min": 0.856, "x_stretch_max": 1.135}}, "hero": {"px": 2790, "h_px": 81, "w_px": 100}, "sil": {"t1": {"px": 50227, "h_px": 193, "w_px": 522, "sweep": {"0.02": 50227, "0.05": 41592, "0.10": 30744, "0.20": 4096}}, "t2": {"px": 56661, "h_px": 201, "w_px": 546, "sweep": {"0.02": 56661, "0.05": 42877, "0.10": 18806, "0.20": 6430}}, "t3": {"px": 61712, "h_px": 217, "w_px": 416, "sweep": {"0.02": 61712, "0.05": 53460, "0.10": 42884, "0.20": 2065}}}}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit
+
+--STDERR--
+
+DONE

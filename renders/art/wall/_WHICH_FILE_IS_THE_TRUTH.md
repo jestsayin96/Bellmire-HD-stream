@@ -1,3 +1,77 @@
+# renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026, 14:28 CT)
+
+## THIS PASS: THE t2/t3 SILHOUETTE RED IS CLOSED BY GEOMETRY, AND MY FIRST EXPLANATION OF IT WAS WRONG
+The team lead's 13:34 row (c) asked for t2 and t3 to separate on silhouette AREA, or for the
+truth file to say why 3% is right and KEEP THE RED. The red is now gone, and it was earned.
+
+**I FIRST BLAMED MY OWN INSTRUMENT AND THE CLEAN INSTRUMENT REFUTED ME. SAID FIRST BECAUSE IT
+IS THE PART I GOT WRONG.** `moved_box` thresholds at a hard-coded `> 0.02`, and the same two
+shipped PNGs read **2.21% apart at 0.02, 11.57% at 0.05 and 54.77% at 0.10** - one verdict per
+threshold. I took that to mean the red was an artefact of faint cast shadow (t2's timber hoard
+throws a broader, softer shadow than t3's ashlar) and that the walls were well separated. So I
+built the measure that has no threshold in it at all - each tier ALONE on transparent film,
+through the SAME camera, counting coverage alpha (`townlib.alpha_box`). **It came back
+t2 48122 px vs t3 49627 px = 3.03%, agreeing with the red, not with me.** The shadow story was
+true of the WIDTH only (the moved box read t3 454 px wide against t2 543; measured alone all
+three are 344 px wide, identical, because the arcs are identical). It was false of the AREA.
+
+**THE REAL CAUSE, AND IT CLOSES BY HAND ARITHMETIC.** t2 was a SOLID rectangle 3.25 m wide to
+z 4.73 -> 15.37 m2. t3 is a taller rectangle to z 4.05 plus a crenellation band only 57.5%
+solid -> 3.25*4.05 + 1.87*0.95 = 14.94 m2. **A shorter solid wall and a taller pierced one come
+to the same area**, 2.8% apart on paper against 3.03% measured. Nothing was wrong with the
+instrument's answer; the two tiers really did cancel.
+
+**THE FIX IS THE WEAR SPEC, NOT A NUMBER.** A hoard planked end to end with every shutter hung
+is a FINISHED timber gallery, and t2 is the make-do tier. The frame now stands across the whole
+segment with the boarding reaching four bays of five; **the last bay is bare studwork** - posts,
+wales and corbels with daylight through them, no shutter (there is no skin to cut one from) and
+no cap rail over it (a cap rail caps a skin). One change, to t2 only.
+
+**MEASURED ON BOTH INSTRUMENTS, AND THE CHANGE IS PROVABLY ISOLATED TO t2:**
+| pair | alone before | alone after | moved@0.02 before | moved@0.02 after |
+|---|---|---|---|---|
+| t2/t3 | 3.03% RED | **6.98%** | 2.21% RED | **7.10%** |
+**t1 and t3 are untouched: `town_wall_t1.glb` md5 `0631492e53` and `town_wall_t3.glb`
+`6f4b4e6619` are BYTE-IDENTICAL to the pre-change build**, and their alone areas are the same
+integer (43011, 49627). Only `town_wall_t2.glb` moved (`a9cb36decb` -> `95317b7c72`). The
+baseline run that produced the "before" column reproduced the shipped numbers exactly
+(50422 / 60727 / 62102), so the instrument additions disturbed nothing.
+
+**NOTHING WAS SILENCED.** `distinct_tol` is still 0.03 on BOTH measures - the new one is held to
+the same 3%, so it can only ever ADD a red. The 0.02 moved measure and its error branch are
+untouched. The threshold sweep is now recorded per tier in the report as EVIDENCE only; it
+changes no verdict. The remaining stretched-sheet red, "t1 is 0.154 of sheet height, floor
+0.16", is unchanged, still about THIS SHEET'S framing rather than the asset, and still stands.
+
+**WHAT THE NEW MEASURE CANNOT SEE** (trap 5 of this house): a thing rendered alone answers how
+BIG it is and says NOTHING about whether it can be SEEN. It must never be read as visibility.
+Visibility stays with `moved_box` and its RED ON EMPTY, which is untouched. It is also blind to
+value, colour, wear and order. It is RED ON EMPTY itself: a tier that renders to zero alpha
+fails rather than vanishing from the dict.
+
+## WHAT I CAN SEE IN THE NEW SHEET AND DO NOT LIKE - the honest list
+From `_ladder_sheet_stretched.png`, looked at at 14:26 CT:
+1. **THE BARE BAY REPEATS IDENTICALLY ON ALL FOUR SEGMENTS, so it reads as a RHYTHM rather than
+   as unfinished work** - boarded, boarded, boarded, boarded, bare, four times over. At stream
+   distance that is closer to a balustrade pattern than to a half-built hoard. This is inherent:
+   the engine draws ONE mesh through a MultiMesh N times, so per-segment variation is impossible
+   from here. It is the same defect as the patch stone repeating identically four times. **I am
+   naming it rather than claiming the bay reads as I intended.**
+2. t2's hoard now reads LIGHTER and less substantial than before. The ladder still reads
+   (timber comb -> stone + timber -> all stone) but t2 gained airiness, not mass.
+3. **t3 is still paper-white** and its course lines barely separate - the worst remaining read
+   on the tier viewers pay most for. Untouched this pass on purpose: one change at a time, and
+   the row asked for silhouette.
+4. t3's merlons are still thin little teeth, and the crenellation rhythm visibly crowds at every
+   segment seam.
+5. t2's rubble face is still nearly the same value as t3's ashlar at this distance, despite the
+   value ladder reading 0.4226 / 0.5801.
+6. t1's earth bank still reads as a shadow at the foot, not as a bank.
+
+---
+
+## THE 12:51 CT FILE, KEPT - still true except where the table above supersedes it
+
 # renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026, 12:51 CT)
 
 ## THE HEADLINE OF THIS PASS: A LIVE ENGINE DEFECT IN MY OWN SHIPPED MESHES, AND IT IS FIXED

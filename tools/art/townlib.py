@@ -168,6 +168,47 @@ def moved_box(p1, p2):
             "w_px": int(xs.max() - xs.min() + 1)}
 
 
+def alpha_box(p, thr=0.5):
+    """SHAPE, with NO difference threshold anywhere in it.
+
+    WHY THIS EXISTS, AND WHAT IT IS NOT. `moved_box` answers the VIEWER'S
+    question - "did this thing change the picture" - and it is the right
+    instrument for SEEN. It is the wrong instrument for "are these two tiers
+    the same shape", because a moved pixel includes the tier's CAST SHADOW and
+    every faint ambient pixel just over the 0.02 cut. Measured on the shipped
+    29 Nov wall sheet, the t2/t3 area gap is 2.21% at 0.02, 11.57% at 0.05 and
+    54.77% at 0.10 - the SAME TWO IMAGES, one verdict per threshold. A number
+    whose verdict flips on an undeclared constant cannot carry a 3% decision.
+    So shape is measured here instead: the tier ALONE on transparent film,
+    through the SAME camera, counting coverage alpha. There is no threshold to
+    tune - 0.5 is the coverage half-point, not a tuned constant.
+
+    WHAT THIS CANNOT SEE, SAID BEFORE THE NUMBERS. Trap 5 of this house: a
+    thing rendered alone answers how BIG it is and says NOTHING about whether
+    it can be SEEN. This number must never be read as visibility. Visibility
+    stays with `moved_box` and its RED ON EMPTY, which is untouched.
+    It also says nothing about value, colour, wear, or order.
+    """
+    a = G.read_png(p)
+    m = a[:, :, 3] > thr
+    n = int(m.sum())
+    if n == 0:
+        return {"px": 0, "h_px": 0, "w_px": 0}
+    ys, xs = np.where(m)
+    return {"px": n, "h_px": int(ys.max() - ys.min() + 1),
+            "w_px": int(xs.max() - xs.min() + 1)}
+
+
+def moved_sweep(p1, p2, ths=(0.02, 0.05, 0.10, 0.20)):
+    """The same moved-pixel count at several cuts - EVIDENCE, not a gate.
+
+    Recorded so that a reader can see for themselves how much of a moved area
+    is faint tail. It changes no verdict and silences nothing."""
+    a, b = G.read_png(p1), G.read_png(p2)
+    d = np.abs(a - b).max(axis=2)
+    return {("%.2f" % t): int((d > t).sum()) for t in ths}
+
+
 def border_px(p):
     a = G.read_png(p)
     e = np.concatenate([a[0, :, 3], a[-1, :, 3], a[:, 0, 3], a[:, -1, 3]])

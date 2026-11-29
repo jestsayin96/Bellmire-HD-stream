@@ -1,0 +1,8 @@
+RC=0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WALL_IMPORT_PROOF {"rows":[{"hi":[0.5,0.4816,0.5],"in_unit_cube":true,"lo":[-0.5,-0.5,-0.5],"load":"OK","meshes":1,"pass":true,"path":"res://assets/buildings/town_wall_t1.glb","size":[1.0,0.9816,1.0],"subject_present":true,"surfaces":3,"tier":"t1"},{"hi":[0.5,0.4542,0.5],"in_unit_cube":true,"lo":[-0.5,-0.5,-0.5],"load":"OK","meshes":1,"pass":true,"path":"res://assets/buildings/town_wall_t2.glb","size":[1.0,0.9542,1.0],"subject_present":true,"surfaces":4,"tier":"t2"},{"hi":[0.5,0.5,0.5],"in_unit_cube":true,"lo":[-0.5,-0.5,-0.5],"load":"OK","meshes":1,"pass":true,"path":"res://assets/buildings/town_wall_t3.glb","size":[1.0,1.0,1.0],"subject_present":true,"surfaces":2,"tier":"t3"}],"verdict":"GREEN","written_at_unix":1795982211,"written_by":"tools/art/_wall_import_proof.gd"}
+
+--ERR--
+
+DONE

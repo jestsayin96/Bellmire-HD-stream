@@ -5906,6 +5906,19 @@ function finderOpen(r) {
   // The engine still validates (hub_actions.gd COUNTERS / respec); these are choices, not authority.
   const COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
   const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
+  // !paths on the hub: the two roads each calling may take at SPEC_AT, mirroring Roster.SPECS (scripts/roster.gd) by
+  // stem + display name. A page-owned lookup keyed by the viewer's own class; the engine still validates and may refuse.
+  const SPEC_AT = 10;
+  const PATHS = Object.assign(Object.create(null), {
+    knight: [["guardian", "Guardian"], ["crusader", "Crusader"]], warden: [["bastion", "Bastion"], ["reaver", "Reaver"]],
+    barbarian: [["berserker", "Berserker"], ["chieftain", "Chieftain"]], rogue: [["shadow", "Shadow"], ["tracker", "Tracker"]],
+    duelist: [["blademaster", "Blademaster"], ["swashbuckler", "Swashbuckler"]], ranger: [["sharpshooter", "Sharpshooter"], ["strider", "Strider"]],
+    mage: [["evoker", "Evoker"], ["abjurer", "Abjurer"]], sage: [["healer", "Healer"], ["battlemage", "Battlemage"]],
+    cleric: [["templar", "Templar"], ["hospitaller", "Hospitaller"]], paladin: [["oathkeeper", "Oathkeeper"], ["avenger", "Avenger"]],
+    necromancer: [["deathcaller", "Deathcaller"], ["bonewright", "Bonewright"]], monk: [["ironfist", "Ironfist"], ["stillwater", "Stillwater"]],
+    druid: [["wildheart", "Wildheart"], ["grovekeeper", "Grovekeeper"]], warlock: [["hexblade", "Hexblade"], ["pactbinder", "Pactbinder"]],
+    bard: [["skald", "Skald"], ["loremaster", "Loremaster"]],
+  });
   const ACTIONS = [
     { kind: "wear",        group: "Gear",     label: "Wear / swap an item",         args: [["item", "Item name"]] },
     { kind: "dye",         group: "Gear",     label: "Dye an item",                 args: [["item", "Item name"], ["colour", "Colour"]] },
@@ -6049,13 +6062,22 @@ function finderOpen(r) {
     ACTIONS.forEach((a, i) => { if (a.group !== g) { g = a.group; og = el("optgroup"); og.label = g; sel.append(og); } const o = el("option", "", a.label); o.value = String(i); og.append(o); });
     const slot = el("div", "room-args");
     const inputs = {};
+    let drawnCls = "";   // the class the path picker was drawn for (specialize only)
+    const myPaths = () => { const h = myHeroRow(), c = h ? String(h.class || "").toLowerCase() : ""; return { cls: c, list: PATHS[c] || null }; };
     const draw = () => {
       slot.replaceChildren(); for (const k in inputs) delete inputs[k];
       const a = ACTIONS[+sel.value] || ACTIONS[0];
       a.args.forEach(([k, lab]) => {
         const opts = arguments_opts(a, k);
         const l = el("label", "sat-lab", lab + " "); let i;
-        if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
+        const mp = a.kind === "specialize" && k === "path" ? myPaths() : null;
+        if (mp) drawnCls = mp.cls;
+        if (mp && mp.list) {
+          // your own calling's two roads, by display name; the value is the stem the engine matches. Free text stays the fallback.
+          i = el("select", "suggest-input suggest-select"); mp.list.forEach(([stem, nm]) => { const op = el("option", "", nm); op.value = stem; i.append(op); });
+          const h = myHeroRow(), lv = h ? pickNum(h.level) : 0;
+          slot.append(el("p", "note", "Roads open at level " + SPEC_AT + (lv && lv < SPEC_AT ? " (you are level " + lv + ")" : "") + ", and the choice is for good."));
+        } else if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
         else { i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; }
         i.setAttribute("aria-label", lab);
         inputs[k] = i; l.append(i); slot.append(l);
@@ -6068,6 +6090,7 @@ function finderOpen(r) {
     f.refreshItems = () => {
       const h = myHeroRow(), names = [];
       if (h) for (const r of satchelRows(h)) { const n = clean(r.name, 60); if (n && names.indexOf(n) < 0) names.push(n); }
+      const a0 = ACTIONS[+sel.value]; if (a0 && a0.kind === "specialize" && myPaths().cls !== drawnCls) draw();   // class arrived or changed (snapshot / respec)
       dl.replaceChildren();
       names.slice(0, 40).forEach((n) => { const o = el("option"); o.value = n; dl.append(o); });
     };

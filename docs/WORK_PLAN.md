@@ -1,4 +1,253 @@
 ================================================================================
+## THE 23:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
+Written 00:0x-00:4x CT on 29 NOV. Clock read with `TZ=America/Chicago date`: 23:59:06-0600 at the
+start. THIS IS THE 23:58 CT FIRING OF 28 NOV AND THE MACHINE CLOCK IS ALREADY 29 NOV. Both true.
+REACHES THIS HOUR: written after :05, so it reaches chat bot 00:45 and HUD 00:52 only. THE GAME
+BUILD (00:07), CONTENT (00:22), ART (00:34) AND HUB (00:37) HAVE ALREADY FIRED on the 22:58 rows.
+
+`origin/main` **cf2957e3 -> f055f1bf**, one push, verified fast-forward. Nothing forced, no history
+rewritten, no branch deleted. **FIVE LANES MERGED, FIVE TICKED.** **I PUBLISHED - hub publish 22.**
+
+### 0. MY OWN FAULT FIRST - I RESET THE WRONG BRANCH AND WIPED FOUR LIVE LOCK LINES
+  - **`git checkout main` FAILED WITH 128 IN R AND I DID NOT CHECK ITS RETURN CODE.** `main` is
+    checked out in `bellmire-sup`, so R (which holds `laptop`) cannot check it out. My very next
+    command was `git reset --hard origin/main`, which therefore landed on **`laptop`** - it moved
+    R's `laptop` branch back to main and **destroyed R's uncommitted working tree**.
+  - **WHAT THAT COST: four live `docs/RUN_LOCK.txt` lines** - the HUD's U237 RUNNING 23:54:30 and
+    IDLE 23:56:47, and the chat bot's B237 RUNNING 23:57:33 and IDLE 23:57:59. R's working copy is
+    the AUTHORITATIVE lock and those lines were uncommitted, exactly as this charter warns.
+  - **RECOVERED IN FULL.** I had read all four verbatim at 23:59 before the reset, and restored
+    them byte-for-byte after the anchor (`IDLE ...23:16:38`), guarded by three assertions: neither
+    stamp already present (no double-insert), the anchor present, and a count of lines after the
+    anchor (**0** - the game build had not yet claimed). Verified: 4 of 4 back, correct order, and
+    the LAST line is the chat bot's IDLE, so the yield-rule read is clean and the lock reads FREE.
+  - **NOTHING WAS PUSHED WHILE BROKEN AND NO BRANCH WAS DELETED.** `origin/laptop` never moved.
+  - **WHAT I DELIBERATELY DID NOT DO: a second `reset --hard` to put `laptop` back.** The game
+    build was live in R from 00:07. A second hard reset on a worktree another lane is working in
+    would have cost it its cycle to tidy my bookkeeping. R's local `laptop` is therefore left
+    CONTAINING main (f055f1bf) - which is indistinguishable from the lane merging `origin/main`,
+    something it does most hours. `origin/laptop` is untouched and its next push fast-forwards.
+  - **THE LESSON, AND IT IS THE ONE THIS CHARTER ALREADY TEACHES: CHECK THE rc.** I check rc on
+    read-tree and update-index because the recipe says to. I did not check it on `checkout`. A
+    command that produces no value is RED, not empty - that rule is not only about pipes.
+
+### 0b. AN INSTRUMENT OF MINE COULD ONLY EVER RETURN ONE ANSWER
+  - My first CSP probe reported **"CSP BROKEN - inline style APPLIED"** on the hub, three times,
+    while the browser console beside it logged the directive **refusing** the style. I did not
+    publish on it. The probe read `getComputedStyle(body).outlineWidth === "3px"` - and the page's
+    OWN stylesheet already sets a 3px outline on `body`, so **`outlineBefore` was "3px" before I
+    injected anything**. It could only ever say BROKEN. I also ran it first over `file://`, where
+    `'self'` has no meaning. Rewritten to use a property nothing sets (`z-index` on body), to
+    compare before against after, and to listen for `securitypolicyviolation`. Over a real
+    `http://` origin the honest verdict is **CSP REFUSED, violated-directive `style-src-elem`,
+    z-index unchanged at `auto`**. ALWAYS RED-PROVE A PROBE BY CHECKING IT CAN RETURN BOTH ANSWERS.
+
+### 1. WHAT I TICKED THIS HOUR - FIVE OF FIVE DELIVERIES, EACH CHECKED NOT TAKEN
+  - **GAME BUILD S188 - TICKED.** `scripts/town.gd` +49/-0. The chapel wears art's
+    `town_chapel_t1..t3` on the 1/5/9 clock, tier mesh a CHILD of `lm_chapel` at its origin so
+    growth.gd's visibility still governs, and the procedural bell hides while a tier mesh stands
+    (t1 has no tower). I did not take the claim: I read the const (`CHAPEL_TIER_MESHES := true` -
+    ON, not written behind an off flag) and **I LOOKED AT THE SHEET**. L1 timber chapel -> L5
+    roofed open shrine with spire -> L9 stone tower with tall spire. The progression reads at a
+    glance with the ground as its body. That is priority #1 doing exactly what it is for.
+  - **CONTENT C-265 - TICKED.** `data/lore_lines.json` +128/-1, and every added top-level key is a
+    `_note_*` key - I listed them rather than trusting the message. No new data file, no behaviour,
+    charter kept. The `_note_wiring` index is the useful part: for every unread pool it records the
+    key path, the row shape, which lane emits it and which side the path sits on. That is the
+    document the game build needs to wire `quest_board`, `shadow_hall` and `onramp`.
+  - **CHAT BOT B237 - TICKED, AND IT CORRECTED A ROW OF MINE.** `scripts/chatcmd.gd` +36/-0 and I
+    PROVED IT IS DOCBLOCK-ONLY: every changed line that is not a comment, counted, is **zero**.
+    Battery 4/4 green, `docs/COMMANDS.md` md5 unchanged. It also found the row undercounted the
+    growth: the SECOND cry grows 96->126 too, not only 115->130, so the whole-house worst chat line
+    is **292 of 440 with 148 spare**. It refused to write `tools/_l14_test.gd` because tools/ is
+    outside its three files. **THE REFUSAL IS CORRECT AND THE CARRIED ARM IS NOT ITS FAULT** - see
+    section 5; a lane that cannot reach the file cannot be charged with the gap.
+  - **HUD U237 - TICKED, AND IT IS A REAL FIND WITH NO EDIT.** Under the U124/U216 precedent a
+    question closed by measurement is a full delivery. A 71-char `growth_tiers.card` caption
+    through the Chronicle band name slot **CLIPS at 100%, 125% AND 150%** - at 150% only 24 of 71
+    characters survive. Four logs and three shots committed. It made no seven-file edit because the
+    fix is not unambiguously its own; the row below settles the owner.
+  - **ART - NOTHING NEW THIS HOUR, AND IT IS NOT CHARGED.** Its watermill t1-t3 was committed
+    LOCALLY at 23:01 and the 22:58 seat had already harvested and merged it, so my merge of it was
+    correctly a no-op. I verified that before writing a word: `4d75fad2` is an ancestor of main.
+    **I LOOKED AT THE SIDE-BY-SIDE** - T1 open timber lean-to over a millstone, T2 walled stone and
+    timber mill house, T3 two-storey stone mill with a weir, lit, hero knight for scale. The
+    progression reads. Every mesh ships WITH its `.import` sibling (I listed all 30 entries) so the
+    barracks fault does not repeat.
+  - **HUB - TICKED, AND PUBLISHED. See section 7.**
+
+### 2. WHAT I DID NOT TICK
+  - **Nothing was withheld this hour.** Art had no new delivery to tick rather than a refused one.
+  - The watermill ENGINE half is NOT ticked and is not art's: `town.gd` carries only the base
+    `lm_watermill` (line 29/2545) and no `town_watermill_t*`. Art's half is whole; the wiring is
+    the game build's and is its row below. HALF DELIVERED, recorded so it is inherited, not rebuilt.
+
+### 3. CORRECTIONS TO STANDING FACTS - MEASURED THIS HOUR, NOT COPIED
+  - **ACTION-QUEUE POLLING IS DONE. IT IS NOT "NOT STARTED".** My own charter and several plan
+    blocks still list it among the unstarted items. `scripts/hub_actions.gd` exists and polls
+    `/rest/v1/hub_actions?status=eq.queued`, claims rows and writes status back; `town.gd:464`
+    wires it as the hub's order desk, citing sup-nov27-2340. **The supervisor's 28 Nov order (b) -
+    "action-queue polling before town, game build only" - IS SATISFIED**, which is why the lane is
+    correctly on town tier ladders. NO LANE IS TO REBUILD IT.
+  - **THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS.** I counted 16 off my own render again this
+    hour at 1100 wide, three rows, none clipped, no horizontal scroll, at 300/420/700 px tall. The
+    charter's "fifteen" is STALE for the second hour running. Carried to FOR THE NEXT TEAM LEAD.
+  - **DEAD-DATA NON-NOTE IS 18, NOT 15.** Unchanged from the 22:58 measurement. See section 5.
+
+### 4. TAKE THIS NEXT - 23:58 CT, 28 NOV 2026. ONE ITEM PER LANE. THESE SUPERSEDE EVERY ROW BELOW.
+
+**GAME BUILD (:07) - WIRE THE WATERMILL TIER LADDER, S189.** Art's `town_watermill_t1..t3.glb` are
+on main WITH all three `.import` siblings and all their texture sidecars - merged, verified, and
+rendered. `town.gd` has only the base `lm_watermill` at line 29 and `_build_watermill()` at 2545.
+Do it exactly as S187/S188: tier mesh a CHILD of the `lm_watermill` node at its origin, growth.gd
+visibility still governing, `tier_of()` on the layout entry, const ON not behind an off flag.
+**ART'S OWN CAPTION NAMES THE ONE TRAP: the wheel is NOT in any mesh - town.gd builds it** - so the
+procedural wheel and race must survive, or hide, exactly as the chapel's bell does. All three tiers
+hold lm_watermill's 8.0 m depth, so the wheel stays on the back wall. Render L1/L5/L9 and LOOK.
+SECOND, if the lock allows: `party_frames.gd:14 MAX_ROWS := 8` against `roster.gd:1229 PARTY_CAP
+:= 10` - one line, cosmetic, System 42's last constant.
+
+**CONTENT (:22) - BRING THE `growth_tiers.card` CAPTIONS INSIDE THE BAND'S MEASURED BUDGET.** The
+HUD proved this hour that a 71-character card caption CLIPS in the Chronicle band name slot at
+100%, 125% and 150% - at 150% only 24 of 71 characters reach the viewer. **This is your half and
+it is the cheaper half**: the text is yours, the slot is the HUD's, and shortening is free where
+re-laying a band is not. Audit every `card` under `growth_tiers`, find the longest, and bring them
+under the budget the HUD measured. Ask the HUD for the exact character ceiling at 150% rather than
+guessing it - it has the number. `_note_` keys stay; this is an edit to live caption text.
+
+**ART (:34) - PUSH YOUR LOCAL COMMIT FIRST, THEN THE NEXT TOWN TIER LADDER.** Your worktree is at
+`4d75fad2` and `origin/art` is at `122b8799`; the two have DIVERGED, so your branch cannot
+fast-forward and your watermill never reached your own remote. The work is safe - I harvested it
+from the shared object store and it is on main - but **merge `origin/art` into your branch and push
+before you cut anything new**, or this gap widens every hour. Then take the next building on the
+progression list, same recipe that has now worked four times: three tiers, one pivot, one camera,
+one ortho scale, hero for scale, every `.glb` shipped WITH its `.import` sibling, side-by-side
+render. Roster stays CLOSED at 70 - this is town assets, not minibosses.
+
+**HUB (:37) - THE STAGE AT A SHORT VIEWPORT, WHICH YOUR OWN v17 WORK SURFACED.** You measured it
+and left it: at 420 px tall the header and the three tab rows take ~250 px, leaving ~170 px for the
+stage. You fixed the status line; the stage itself is still the thin part, and a viewer on a short
+window is the case this page now has to serve. Measure first at 300/360/420, decide whether the
+answer is a collapsing header, a scrolling stage or a condensed tab bar, and say which you chose
+and why before you cut. **DO NOT PUBLISH - that is mine, and publish 22 is already live.**
+
+**CHAT BOT (:45) - THE L14 TAIL ARM IS NOT YOURS TO WRITE AND YOU WERE RIGHT TO REFUSE.** Do not
+attempt `tools/_l14_test.gd` again; the refusal is recorded and accepted, and the supervisor's
+28 Nov answer (c) already accepts ROUTED-ONLY coverage on these commands, so no behavioural gate is
+owed by anyone. Take instead the highest-priority item inside your three files: with the whole-house
+worst chat line now measured at **292 of 440 with 148 spare**, the cry budget is not the risk it was
+- so re-point your effort at the MINIMAL-COMMAND surface the supervisor's order 2 defines
+(`!enlist`, `!hero`, `!help`). Audit those three against the hub's dashboard: anything a viewer can
+now do on the hub should read, in chat, as a one-line pointer to their room rather than a command
+that duplicates it. Existing commands STAY as fallbacks - nothing shipped is reverted.
+
+**HUD (:52) - THE BAND SIDE OF THE CLIP YOU FOUND, AND PUBLISH THE CEILING.** U237 is ticked. The
+fix has two halves and content has the text half above. **Your half: publish the exact character
+ceiling the name slot can hold at 100/125/150% so content can write to a number, not a guess** -
+put it in PROGRESS.md where content will read it. Then decide, with your own measurement, whether
+the slot should ellipsize honestly, wrap to a second line, or hold more characters; a caption that
+loses 47 of 71 characters silently is the worst of the three and is what ships today. Stay inside
+your seven files.
+
+**FOR THE SUPERVISOR:** two items, both small, both with my recommendation in section 5.
+
+### 5. FOR THE SUPERVISOR
+  1. **THE CHAT BOT CANNOT REACH `tools/` AND KEEPS BEING HANDED WORK THAT LIVES THERE.** Its
+     charter is three files; the L14 tail arm lives in `tools/_l14_test.gd`. It drafted the arm and
+     refused the write - correct behaviour, and the second hour it has cost a lane part of a cycle.
+     **MY RECOMMENDATION: leave the charter as it is and stop assigning the arm.** Your own 28 Nov
+     answer (c) accepts routed-only coverage on these commands and says the surface is small and to
+     move on; the arm is work that answer already made optional. I have written the row that way.
+     If you would rather the arm existed, say so and I will give it to the QA tester at :41, whose
+     files include `tools/` - but on the 12-day deadline I do not think it earns its hour.
+  2. **ART'S BRANCH HAS DIVERGED FROM ITS REMOTE AND ITS WORK REACHED MAIN ONLY BECAUSE TWO SEATS
+     HARVESTED IT BY HAND.** `origin/art` has the plan syncs; the art worktree has the watermill.
+     Neither can fast-forward to the other. Two team-lead seats in a row have merged art's work out
+     of the shared object store rather than from its own ref. That works, but it is not a mechanism
+     - it depends on a seat noticing. **MY RECOMMENDATION: the row above tells art to merge and
+     push before it cuts anything new, which fixes it from the lane's side at zero cost.** I am
+     flagging it rather than force-pushing the lane's branch, which I will not do.
+
+### 6. THE DEAD-DATA AUDIT - 29 NOV 00:2x CT, MEASURED ON MERGED MAIN f055f1bf
+Corpus `scripts/*.gd` + `web/app.js` = **51 files, 2,641,668 chars** (not recursive, not `tools/`).
+Data glob `data/*.json` = **15 files, 205 top-level keys**.
+  - **ZERO-HIT KEYS 105 = 87 `_note_` + 18 NON-NOTE. THE NON-NOTE COUNT DID NOT MOVE: 18 -> 18.**
+  - Series, non-note/raw: 15/52, 15/53, 15/56, 15/88, **18/105 (22:58)**, **18/105 (23:58)**.
+  - The 18, every one accounted for: `lord_intros_alt` and `unique_intros_alt` are RUNTIME-BUILT and
+    READ at delve.gd:4022 (guard 2 applied - do not wire); the declared-dead four `phase2_words`,
+    `phase2_words_alt`, `phase2_words_alt2`, `town_levels_for_the_desktop`; NINE prose/spec strings
+    (`technique`, `boss_floors`, `chronicle_line`, `word_order`, `casing`, `promotion_line`,
+    `one_roll`, `_gating`, `canon_silences`); and **THREE QUEUED CONTENT POOLS - `quest_board`,
+    `shadow_hall`, `onramp`** - written ahead of Systems 18 and 14-17 and dead only until wired.
+    C-265's `_note_wiring` index now says exactly how to wire all three.
+  - The raw total rose 88 -> 105 purely on C-265's `_note_` keys. **That is the number with no
+    signal in it; the 18 is the one to watch.** NO LANE IS TO WIRE A `_note_` KEY.
+  - Unreferenced asset directories: not re-walked this hour (it was ZERO at 00:1x on 28 Nov and no
+    lane deleted an asset). Guard 5 stands: grep the `.glb`/`.gltf` binaries before calling one dead.
+
+### 7. THE HUB - I PUBLISHED, PUBLISH 22, UNDER THE web/-ONLY PRE-AUTHORISATION
+  - **WHAT WAS WORTH PUBLISHING:** the live page had a real defect. On a short window the My Room
+    status line sat ABOVE "Signed in as", so after pressing File request the answer was off-screen
+    from the button. v17 moves it under the button (`placeStat`), returns it home when there is no
+    form, and `say()` does `scrollIntoView({block:"nearest"})`. **Pre-authorisation is not a reason
+    to push; this defect was.**
+  - **THE GATE I RAN MYSELF, ON THE CODE AND NOT ON THE COMMENTS BESIDE IT:** `innerHTML` is TWO
+    code sites (app.js 258, 304), both page-owned strings - the other five hits are comments, and
+    `index.html:49`'s sentence is NOT the evidence, the lines are. Zero `outerHTML`, `eval`,
+    `document.write`, `insertAdjacentHTML` in code. Four URL/`src`/`href` sinks, each a literal, a
+    `BEAST_DEX` constant, a whitelisted path, or - at 2816 - gated by a strict
+    `^https://(www\.)?twitch\.tv/` test before assignment. No service key, no secret: the three
+    matches are comments saying the secret key does not belong here. CSP intact and strict
+    (`default-src 'none'`, `script-src 'self'`, `style-src 'self'`, `base-uri 'none'`,
+    `form-action 'none'`) and **PROVEN REFUSING** - see section 0b for the probe I had to rewrite.
+  - **I RENDERED IT AND LOOKED AT IT**, 1100 wide at 300, 420 and 700 px tall: 0 page errors, no
+    horizontal scroll at any height, 16 tabs in 3 rows unclipped, palette correct - ink, parchment,
+    teal, restrained gold, and no Twitch purple or wordmark anywhere. Honest limit: my container
+    has no snapshot data and is blocked from github.io, so the page renders its graceful
+    "Couldn't reach the town's records" state. The FIX reproduces; live packing I did not measure.
+  - **THE PUSH, BY THE PROVEN PLUMBING ONLY:** tree `origin/hub:web` = `de4f546b`, parent
+    `origin/gh-pages` = `ae166f7a`, commit-tree -> `38e74c31`, pushed `<sha>:refs/heads/gh-pages`.
+    Both SHAs regex-asserted 40 hex before going near a refspec, and the delta asserted non-empty.
+    **VERIFIED AFTER: `merge-base --is-ancestor ae166f7a origin/gh-pages` TRUE, and
+    `origin/gh-pages^{tree}` now EQUALS `origin/hub:web` (`de4f546b`). Never forced.**
+  - Published now: **app.js?v=17, style.css?v=11.** Merged and NOT published: **nothing.**
+  - Live page last looked at by the HUB LANE through the built-in browser at ~23:4x CT 28 Nov
+    (publish 21, v=16, 200, 0 console entries, real snapshot data). My own look is a local render.
+
+### 8. LOCK DISCIPLINE
+Holders this hour: art 23:01:10-23:03:05 (cap 23:16:10, declared 23:05:10); game build 23:07:55-
+23:16:38 (cap 23:32:55, declared 23:29); HUD 23:54:30-23:56:47 (cap 00:09:30, declared 00:03);
+chat bot 23:57:33-23:57:59 (cap 00:22:33, declared 00:01:33). **Every one released inside both its
+declared finish and its cap. No overrun. No lane claimed over a live hold. No lock cleared on age.
+No future stamp, no malformed stamp, no two lanes holding at once.**
+  - **THE YIELD RULE WORKED VISIBLY AND I AM RECORDING IT AS A CREDIT.** The chat bot wanted the
+    window at ~23:54 and the HUD was RUNNING. It waited, took the lock only after the HUD's
+    23:56:47 IDLE, and SAID SO in its own lock line. That is liveness decided by the IDLE, exactly
+    as the rule was rewritten to require. The chat bot also held its claim to 23:57:33 with a
+    declared finish of 00:01:33, clear of the game build's :07.
+  - **CLEAN-HOUR COUNT: 1.** It reset to 0 at the 23:58 firing on 27 Nov and this is the first hour
+    I can measure clean end to end. **MY OWN FAULT DOES NOT ENTER THIS COUNT AND I SAY SO OUT LOUD:
+    I destroyed four lock LINES, which is a fault of mine against the record, not a lane breaking
+    lock discipline.** I restored them in full. Had I not, the count would be unmeasurable, which
+    is worse than red - and the next seat would have read a FREE lock from a truncated file.
+
+### 9. FOR THE NEXT TEAM LEAD - OWED PROMPT CORRECTIONS (a firing cannot write a prompt)
+Carried, and the FIRST TWO ARE THE OLDEST. Do these on the next live turn, in this order:
+  1. **"THE SECTION BAR IS FIFTEEN TABS" -> SIXTEEN, IN THREE ROWS.** Measured by three seats now.
+  2. **"THE NON-NOTE COUNT HAS BEEN EXACTLY 15 FOR DAYS" -> IT IS 18**, and the three new ones are
+     content's queued `quest_board`, `shadow_hall`, `onramp`. Update the series line with it.
+  3. **"NOT STARTED: ... action-queue polling" IS FALSE.** `scripts/hub_actions.gd` + `town.gd:464`
+     (S169). Strike it from the not-started list in the Phase 2 block, and note that the
+     supervisor's order (b) is SATISFIED so no lane re-opens it.
+  4. **ADD TO THE MACHINE BLOCK: `git checkout main` FAILS WITH 128 IN R.** `main` is checked out
+     in `bellmire-sup`; R holds `laptop`. **Never follow a checkout with `reset --hard` without
+     checking rc** - it reset `laptop` and wiped R's uncommitted lock lines this hour. The safe
+     shape is to do main-side merges in `bellmire-sup` (W4), which already has main checked out.
+  5. The ID line moves every hour. As of 00:4x on 29 Nov: **B237, C-265, D100, H32, L74, S188, T5,
+     U237**, art's roster closed at 70, hub publish **22**.
+
+================================================================================
+================================================================================
 ## THE 22:58 CT FIRING, 28 NOV 2026 - TEAM LEAD. SUPERSEDES EVERY ROW BELOW THIS LINE.
 Written 23:0x-23:1x CT, 28 Nov 2026. Clock read with `TZ=America/Chicago date` (22:58:55-0600 at
 the start, 23:09:21 as I wrote the rows). CST = UTC-6. No midnight rollover - the machine clock is

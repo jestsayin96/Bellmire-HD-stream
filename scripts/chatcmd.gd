@@ -929,6 +929,22 @@ func _grown_bits(lvl: int) -> Array:
 ## last. "" MEANS SAY NOTHING, and that is load-bearing - a rise whose rows carry no crier text (a
 ## tier 1 founding, which data/town/README.md says is never cried, or a row content has not written
 ## yet) must leave chat silent rather than post an empty or headless announcement.
+##
+## B235 (auditing my own work, 28 Nov 21:4x CT): THE LANDMARK SHAPE HAS NOW BEEN RUN AGAINST REAL
+## DATA, AND A TEAM LEAD ROW SAID IT NEVER HAD. It had, once - _l14_test.gd arm (5), landed in
+## B234's own commit 82cb467b, feeds a kind "building" row WITH a landmark id and asserts it beats
+## the plain house. What was true is that THAT row's crier was SYNTHETIC, hand-written in the test;
+## no arm had ever read a word content actually wrote under town_buildings.landmarks. So I harvested
+## all 9 families (hall, chapel, barracks, windmill, workshop, market_hall, inn, granary, watermill)
+## in the exact shape town_tiers.changes() hands a landmark rise over - kind "building", landmark
+## "lm_<family>", tier 1 criers blanked the way a founding is - and ran all 18 cried rows through
+## this function. MEASURED: one rise 106 chars, all 18 rows 180 chars with "And 16 more." last, the
+## two longest real criers together 223 chars of REPLY_MAX 440, safe_line idempotent on every line,
+## and the landmarks cried ahead of a plain house every time. NOTHING IN HERE NEEDED CHANGING - the
+## split on line 946 routes a non-empty landmark to the first half, which is what it was written to
+## do. The real criers run 47-96 chars, so two of them plus the head cannot reach the cap and the
+## budget break is unreachable on real landmark data; the synthetic padding arm in the test is the
+## only thing that can stand on that cliff, which is exactly why it is synthetic.
 const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
                                 # per level stepped; chat is read in one second on a live stream
                                 # and two cries is already two sentences. The remainder is counted,

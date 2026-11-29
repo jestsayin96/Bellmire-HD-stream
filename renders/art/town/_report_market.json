@@ -1,0 +1,260 @@
+{
+ "when_ct": "28 Nov 2026 18:54 CT",
+ "tiers": {
+  "market_t1": {
+   "title": "Rope and Trestles",
+   "tier": 1,
+   "n_parts": 42,
+   "n_vert": 720,
+   "n_mesh_merged": 4,
+   "dims": [
+    4.1999,
+    2.9638,
+    2.3118
+   ],
+   "base_dz_m": -0.012,
+   "centre_dx_dy": [
+    0.0014,
+    -0.0263
+   ],
+   "glb": "assets/buildings/town_market_t1.glb",
+   "glb_bytes": 70672,
+   "views": {
+    "front": {
+     "opaque_px": 417228,
+     "border_alpha_px": 0,
+     "subject_moved_px": 119440,
+     "hero_moved_px": 142706
+    },
+    "three_quarter": {
+     "opaque_px": 263940,
+     "border_alpha_px": 0,
+     "subject_moved_px": 71406,
+     "hero_moved_px": 73732
+    },
+    "side": {
+     "opaque_px": 438832,
+     "border_alpha_px": 0,
+     "subject_moved_px": 68517,
+     "hero_moved_px": 174854
+    },
+    "back": {
+     "opaque_px": 418586,
+     "border_alpha_px": 0,
+     "subject_moved_px": 112169,
+     "hero_moved_px": 142990
+    }
+   }
+  },
+  "market_t2": {
+   "title": "Awnings",
+   "tier": 2,
+   "n_parts": 143,
+   "n_vert": 1922,
+   "n_mesh_merged": 9,
+   "dims": [
+    6.7,
+    3.76,
+    2.3631
+   ],
+   "base_dz_m": -0.0005,
+   "centre_dx_dy": [
+    -0.01,
+    -0.2
+   ],
+   "glb": "assets/buildings/town_market_t2.glb",
+   "glb_bytes": 174760,
+   "views": {
+    "front": {
+     "opaque_px": 497251,
+     "border_alpha_px": 0,
+     "subject_moved_px": 410356,
+     "hero_moved_px": 70853
+    },
+    "three_quarter": {
+     "opaque_px": 300180,
+     "border_alpha_px": 0,
+     "subject_moved_px": 240848,
+     "hero_moved_px": 37214
+    },
+    "side": {
+     "opaque_px": 497546,
+     "border_alpha_px": 0,
+     "subject_moved_px": 343763,
+     "hero_moved_px": 89199
+    },
+    "back": {
+     "opaque_px": 568823,
+     "border_alpha_px": 0,
+     "subject_moved_px": 449822,
+     "hero_moved_px": 70729
+    }
+   }
+  },
+  "market_t3": {
+   "title": "The Cobbled Market",
+   "tier": 3,
+   "n_parts": 832,
+   "n_vert": 8260,
+   "n_mesh_merged": 8,
+   "dims": [
+    10.5,
+    6.6248,
+    2.9855
+   ],
+   "base_dz_m": -0.0005,
+   "centre_dx_dy": [
+    0.0,
+    0.0044
+   ],
+   "glb": "assets/buildings/town_market_t3.glb",
+   "glb_bytes": 719044,
+   "views": {
+    "front": {
+     "opaque_px": 475335,
+     "border_alpha_px": 0,
+     "subject_moved_px": 393705,
+     "hero_moved_px": 32738
+    },
+    "three_quarter": {
+     "opaque_px": 310830,
+     "border_alpha_px": 0,
+     "subject_moved_px": 248175,
+     "hero_moved_px": 16687
+    },
+    "side": {
+     "opaque_px": 406269,
+     "border_alpha_px": 0,
+     "subject_moved_px": 291980,
+     "hero_moved_px": 38750
+    },
+    "back": {
+     "opaque_px": 477589,
+     "border_alpha_px": 0,
+     "subject_moved_px": 398108,
+     "hero_moved_px": 31796
+    }
+   }
+  },
+  "market_t4": {
+   "title": "The Market District",
+   "tier": 4,
+   "n_parts": 1403,
+   "n_vert": 13930,
+   "n_mesh_merged": 8,
+   "dims": [
+    14.7341,
+    9.3,
+    4.3588
+   ],
+   "base_dz_m": -0.0088,
+   "centre_dx_dy": [
+    0.854,
+    0.1
+   ],
+   "glb": "assets/buildings/town_market_t4.glb",
+   "glb_bytes": 1194076,
+   "views": {
+    "front": {
+     "opaque_px": 495459,
+     "border_alpha_px": 0,
+     "subject_moved_px": 435664,
+     "hero_moved_px": 17458
+    },
+    "three_quarter": {
+     "opaque_px": 307563,
+     "border_alpha_px": 0,
+     "subject_moved_px": 265320,
+     "hero_moved_px": 8008
+    },
+    "side": {
+     "opaque_px": 418760,
+     "border_alpha_px": 0,
+     "subject_moved_px": 337558,
+     "hero_moved_px": 16772
+    },
+    "back": {
+     "opaque_px": 434275,
+     "border_alpha_px": 0,
+     "subject_moved_px": 380611,
+     "hero_moved_px": 13848
+    }
+   }
+  }
+ },
+ "errors": [],
+ "overhead_sheet": {
+  "path": "renders/art/town/_tiers_overhead_market.png",
+  "az": 26.0,
+  "el": 38.0,
+  "opaque_px": 562422,
+  "subject_moved_px": 408913,
+  "border_alpha_px": 0,
+  "label_px": {
+   "market_t1": 3272,
+   "market_t2": 3024,
+   "market_t3": 3784,
+   "market_t4": 3844
+  },
+  "ladder_gated": false,
+  "why_ungated": "ladder_gate's scale floor and px/m check are calibrated at el 11; above that a tier's pixel height is height*cos(el)+depth*sin(el) and both read the footprint as a scale error. Judged by eye."
+ },
+ "sheet": {
+  "path": "renders/art/town/_tiers_side_by_side_market.png",
+  "opaque_px": 687420,
+  "subject_moved_px": 591068,
+  "border_alpha_px": 0,
+  "label_px": {
+   "market_t1": 3272,
+   "market_t2": 3024,
+   "market_t3": 3784,
+   "market_t4": 3664
+  },
+  "silhouette": {
+   "market_t1": {
+    "px": 8641,
+    "h_px": 168,
+    "w_px": 295
+   },
+   "market_t2": {
+    "px": 64245,
+    "h_px": 224,
+    "w_px": 488
+   },
+   "market_t3": {
+    "px": 158231,
+    "h_px": 305,
+    "w_px": 789
+   },
+   "market_t4": {
+    "px": 320296,
+    "h_px": 440,
+    "w_px": 1088
+   }
+  },
+  "spans": [
+   [
+    "market_t1",
+    0.0,
+    4.2
+   ],
+   [
+    "market_t2",
+    4.65,
+    11.35
+   ],
+   [
+    "market_t3",
+    11.8,
+    22.3
+   ],
+   [
+    "market_t4",
+    22.75,
+    37.484
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

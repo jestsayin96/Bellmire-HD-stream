@@ -578,5 +578,22 @@
  },
  "blanks": [],
  "clipped": [],
- "verdict": "GREEN"
+ "verdict": "GREEN",
+ "twin_finding_29nov_0500CT": {
+  "question": "team lead 04:34 CT: is d's t1 top 4.36 / t3 top 11.1431 - identical to a's - d's own plan or a's envelope inherited?",
+  "answer_t3": "THE PACK'S, NOT INHERITED CODE. mk_house_a.glb and mk_house_d.glb share 19 pieces of geometry by identical vertex hash at identical z bands (ground 0..3.1227, upper 3.123..6.2457, roof 6.1142..10.63). The MegaKit is modular with fixed storey datums, so two of its houses necessarily top out together. Not a defect.",
+  "answer_t1": "MINE, AND IT IS A REAL FAULT. d's row took a's W/WALL/RIDGE/OV verbatim and changed only D 7.00->8.00. Silhouette IoU a vs d at the stream camera (az22/el17, ONE FIXED CAMERA over both - not aim_camera, which fits per object and would normalise the difference away) is 0.9307 with a skyline deviation of 2.44 px on 1024. Every other shipped t1 pair sits at 23-33 px. a|d is an order of magnitude closer than anything else in the set: the four shapes are three plus a duplicate.",
+  "row_comment_struck": "d's SHAPES comment said 'WALL and RIDGE are a's, so the thatch pitch is a's'. FALSE on its own terms: pitch is (RIDGE-WALL)/(D/2), so d's is 24.8 deg against a's 27.9. It claimed an inheritance it did not have while inheriting the silhouette, which it did not mention.",
+  "fix_proposed": "housegen.py --gable-front (OFF BY DEFAULT). d holds the deepest plot of the four on the same width - a burgage plot - so it turns its gable to the road. t1_gable W9.40 D5.60 WALL2.20 RIDGE4.40 OV0.42, yawed +90. Measured a|d_gable: IoU 0.7684, skyline 40.76 px (2.44 -> 40.76, 16x).",
+  "not_shipped_this_run": "a new .glb needs a Godot run for its .glb.import sibling; the lock windows open to me (:34-:45) had passed and :52-:07 is the HUD's. Lock NOT taken. assets/buildings untouched; candidate built into a scratch repo. Ships next firing with its import sibling.",
+  "evidence": [
+   "renders/art/town/_twin/_twin_report.json",
+   "renders/art/town/_twin/_matrix_report.json",
+   "renders/art/town/_twin/_gable_report.json",
+   "renders/art/town/_twin/twin_sheet_a_vs_d.png",
+   "renders/art/town/_twin/gable_sheet.png",
+   "docs/art/HOUSE_D_IS_HOUSE_A_THE_TWIN_MEASUREMENT.md"
+  ],
+  "errors_on_all_three_probe_runs": []
+ }
 }

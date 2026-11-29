@@ -1,0 +1,1583 @@
+{
+ "question": "did shape d inherit shape a's envelope, and does the street read as four shapes from the stream camera (az22/el17)",
+ "camera": {
+  "az": 22,
+  "el": 17,
+  "lens": 52,
+  "res": 1024,
+  "fit": "ONE FIXED CAMERA over the union frame of both shapes - NOT aim_camera(), which fits per object and would normalise away the size difference under test"
+ },
+ "cause": {
+  "a": {
+   "glb": "mk_house_a.glb",
+   "lo": [
+    -4.1249,
+    -4.854,
+    -0.0071
+   ],
+   "hi": [
+    4.1249,
+    4.8288,
+    11.136
+   ],
+   "dims": [
+    8.2498,
+    9.6827,
+    11.1431
+   ],
+   "objects": {
+    "Corner_Exterior_Brick.001": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.002": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.003": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.004": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Wood.001": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.002": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.003": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.004": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Door_2_Round.001": {
+     "verts": 4366,
+     "polys": 6188,
+     "sig": "9f8882c3e6e22068",
+     "z": [
+      0.0283,
+      2.3558
+     ]
+    },
+    "DoorFrame_Round_Brick.001": {
+     "verts": 1617,
+     "polys": 2046,
+     "sig": "81f3ba828cb4a1fa",
+     "z": [
+      -0.0017,
+      2.5845
+     ]
+    },
+    "Roof_Front_Brick6.001": {
+     "verts": 524,
+     "polys": 328,
+     "sig": "35a1009b43bb9c23",
+     "z": [
+      6.1142,
+      10.63
+     ]
+    },
+    "Roof_Front_Brick6.002": {
+     "verts": 524,
+     "polys": 328,
+     "sig": "35a1009b43bb9c23",
+     "z": [
+      6.1142,
+      10.63
+     ]
+    },
+    "Roof_RoundTiles_6x8.001": {
+     "verts": 4150,
+     "polys": 3796,
+     "sig": "a442498c98f9f203",
+     "z": [
+      5.4639,
+      11.136
+     ]
+    },
+    "Wall_Plaster_Straight.001": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.002": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.003": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Flat.001": {
+     "verts": 120,
+     "polys": 96,
+     "sig": "89f92d4d87b9e299",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Flat.002": {
+     "verts": 120,
+     "polys": 96,
+     "sig": "89f92d4d87b9e299",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Flat.003": {
+     "verts": 120,
+     "polys": 96,
+     "sig": "89f92d4d87b9e299",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.001": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.002": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.003": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.004": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.001": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.002": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.003": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.004": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_UnevenBrick_Door_Round.001": {
+     "verts": 142,
+     "polys": 136,
+     "sig": "1cd6a95689ced6e6",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.001": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.002": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.003": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.004": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.005": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.006": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.007": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.008": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.009": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.001": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.002": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.003": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.004": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Window_Thin_Round1.001": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.002": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.003": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.004": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Wide_Flat1.001": {
+     "verts": 317,
+     "polys": 160,
+     "sig": "09130f321480ba21",
+     "z": [
+      4.0672,
+      5.6473
+     ]
+    },
+    "Window_Wide_Flat1.002": {
+     "verts": 317,
+     "polys": 160,
+     "sig": "09130f321480ba21",
+     "z": [
+      4.0672,
+      5.6473
+     ]
+    },
+    "Window_Wide_Flat1.003": {
+     "verts": 317,
+     "polys": 160,
+     "sig": "09130f321480ba21",
+     "z": [
+      4.0672,
+      5.6473
+     ]
+    },
+    "Window_Wide_Round1.001": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "Window_Wide_Round1.002": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "Window_Wide_Round1.003": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "Window_Wide_Round1.004": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "WindowShutters_Thin_Round_Closed.001": {
+     "verts": 220,
+     "polys": 112,
+     "sig": "7583a87664315d06",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.001": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.002": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.003": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Wide_Flat_Closed.001": {
+     "verts": 240,
+     "polys": 120,
+     "sig": "45318d73ecd8f810",
+     "z": [
+      4.2162,
+      5.6403
+     ]
+    },
+    "WindowShutters_Wide_Flat_Closed.002": {
+     "verts": 240,
+     "polys": 120,
+     "sig": "45318d73ecd8f810",
+     "z": [
+      4.2162,
+      5.6403
+     ]
+    },
+    "WindowShutters_Wide_Flat_Open.001": {
+     "verts": 240,
+     "polys": 120,
+     "sig": "988e6247d084d2d3",
+     "z": [
+      4.2162,
+      5.6403
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.001": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.002": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.003": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.004": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    }
+   }
+  },
+  "d": {
+   "glb": "mk_house_d.glb",
+   "lo": [
+    -4.1249,
+    -5.9546,
+    -0.0071
+   ],
+   "hi": [
+    4.1249,
+    5.8976,
+    11.136
+   ],
+   "dims": [
+    8.2498,
+    11.8522,
+    11.1431
+   ],
+   "objects": {
+    "Corner_Exterior_Brick.001": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.002": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.003": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Brick.004": {
+     "verts": 2424,
+     "polys": 3102,
+     "sig": "2fecc031a85e2116",
+     "z": [
+      -0.0071,
+      3.0085
+     ]
+    },
+    "Corner_Exterior_Wood.001": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.002": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.003": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Corner_Exterior_Wood.004": {
+     "verts": 24,
+     "polys": 12,
+     "sig": "e0950b7b4726a77b",
+     "z": [
+      3.123,
+      6.123
+     ]
+    },
+    "Door_2_Round.001": {
+     "verts": 4366,
+     "polys": 6188,
+     "sig": "9f8882c3e6e22068",
+     "z": [
+      0.0283,
+      2.3558
+     ]
+    },
+    "DoorFrame_Round_Brick.001": {
+     "verts": 1617,
+     "polys": 2046,
+     "sig": "81f3ba828cb4a1fa",
+     "z": [
+      -0.0017,
+      2.5845
+     ]
+    },
+    "Prop_Chimney.001": {
+     "verts": 524,
+     "polys": 618,
+     "sig": "56f59edd14626595",
+     "z": [
+      6.246,
+      9.4239
+     ]
+    },
+    "Roof_Front_Brick6.001": {
+     "verts": 524,
+     "polys": 328,
+     "sig": "35a1009b43bb9c23",
+     "z": [
+      6.1142,
+      10.63
+     ]
+    },
+    "Roof_Front_Brick6.002": {
+     "verts": 524,
+     "polys": 328,
+     "sig": "35a1009b43bb9c23",
+     "z": [
+      6.1142,
+      10.63
+     ]
+    },
+    "Roof_RoundTiles_6x10.001": {
+     "verts": 4645,
+     "polys": 4300,
+     "sig": "49d47dfd286a264f",
+     "z": [
+      5.4639,
+      11.136
+     ]
+    },
+    "Wall_Plaster_Straight.001": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.002": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.003": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.004": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.005": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.006": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.007": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.008": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Straight.009": {
+     "verts": 138,
+     "polys": 86,
+     "sig": "c938404adcf59e34",
+     "z": [
+      3.1209,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Flat.001": {
+     "verts": 120,
+     "polys": 96,
+     "sig": "89f92d4d87b9e299",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.001": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.002": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_Window_Wide_Round.003": {
+     "verts": 148,
+     "polys": 124,
+     "sig": "40fc7d82544623a4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.001": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.002": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_Plaster_WoodGrid.003": {
+     "verts": 397,
+     "polys": 248,
+     "sig": "8637063741e952c4",
+     "z": [
+      3.123,
+      6.2457
+     ]
+    },
+    "Wall_UnevenBrick_Door_Round.001": {
+     "verts": 142,
+     "polys": 136,
+     "sig": "1cd6a95689ced6e6",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.001": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.002": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.003": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.004": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.005": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Straight.006": {
+     "verts": 76,
+     "polys": 56,
+     "sig": "270e910bc8edeac7",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.001": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.002": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.003": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.004": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.005": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Thin_Round.006": {
+     "verts": 165,
+     "polys": 158,
+     "sig": "3f74cc1766388f5a",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Wide_Round.001": {
+     "verts": 130,
+     "polys": 116,
+     "sig": "d543d91337d8f5f2",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Wide_Round.002": {
+     "verts": 130,
+     "polys": 116,
+     "sig": "d543d91337d8f5f2",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Wall_UnevenBrick_Window_Wide_Round.003": {
+     "verts": 130,
+     "polys": 116,
+     "sig": "d543d91337d8f5f2",
+     "z": [
+      0.0,
+      3.1227
+     ]
+    },
+    "Window_Thin_Round1.001": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.002": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.003": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.004": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.005": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Thin_Round1.006": {
+     "verts": 583,
+     "polys": 418,
+     "sig": "500983df14109efb",
+     "z": [
+      1.016,
+      2.6207
+     ]
+    },
+    "Window_Wide_Flat1.001": {
+     "verts": 317,
+     "polys": 160,
+     "sig": "09130f321480ba21",
+     "z": [
+      4.0672,
+      5.6473
+     ]
+    },
+    "Window_Wide_Round1.001": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      1.016,
+      2.7418
+     ]
+    },
+    "Window_Wide_Round1.002": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      1.016,
+      2.7418
+     ]
+    },
+    "Window_Wide_Round1.003": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      1.016,
+      2.7418
+     ]
+    },
+    "Window_Wide_Round1.004": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "Window_Wide_Round1.005": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "Window_Wide_Round1.006": {
+     "verts": 492,
+     "polys": 354,
+     "sig": "c53c7b535833cacf",
+     "z": [
+      4.139,
+      5.8648
+     ]
+    },
+    "WindowShutters_Thin_Round_Closed.001": {
+     "verts": 220,
+     "polys": 112,
+     "sig": "7583a87664315d06",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Closed.002": {
+     "verts": 220,
+     "polys": 112,
+     "sig": "7583a87664315d06",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.001": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.002": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.003": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Thin_Round_Open.004": {
+     "verts": 222,
+     "polys": 112,
+     "sig": "83569f7c6fd72500",
+     "z": [
+      1.0932,
+      2.6117
+     ]
+    },
+    "WindowShutters_Wide_Flat_Open.001": {
+     "verts": 240,
+     "polys": 120,
+     "sig": "988e6247d084d2d3",
+     "z": [
+      4.2162,
+      5.6403
+     ]
+    },
+    "WindowShutters_Wide_Round_Closed.001": {
+     "verts": 274,
+     "polys": 136,
+     "sig": "7005e7c70138945b",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.001": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      1.0932,
+      2.7404
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.002": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      1.0932,
+      2.7404
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.003": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      1.0932,
+      2.7404
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.004": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    },
+    "WindowShutters_Wide_Round_Open.005": {
+     "verts": 272,
+     "polys": 136,
+     "sig": "aef4885b1ad4418a",
+     "z": [
+      4.2162,
+      5.8634
+     ]
+    }
+   }
+  },
+  "shared_geometry": [
+   {
+    "sig": "09130f321480ba21",
+    "in_a": "Window_Wide_Flat1.003",
+    "in_d": "Window_Wide_Flat1.001",
+    "verts": 317,
+    "z_a": [
+     4.0672,
+     5.6473
+    ],
+    "z_d": [
+     4.0672,
+     5.6473
+    ]
+   },
+   {
+    "sig": "1cd6a95689ced6e6",
+    "in_a": "Wall_UnevenBrick_Door_Round.001",
+    "in_d": "Wall_UnevenBrick_Door_Round.001",
+    "verts": 142,
+    "z_a": [
+     0.0,
+     3.1227
+    ],
+    "z_d": [
+     0.0,
+     3.1227
+    ]
+   },
+   {
+    "sig": "270e910bc8edeac7",
+    "in_a": "Wall_UnevenBrick_Straight.009",
+    "in_d": "Wall_UnevenBrick_Straight.006",
+    "verts": 76,
+    "z_a": [
+     0.0,
+     3.1227
+    ],
+    "z_d": [
+     0.0,
+     3.1227
+    ]
+   },
+   {
+    "sig": "2fecc031a85e2116",
+    "in_a": "Corner_Exterior_Brick.004",
+    "in_d": "Corner_Exterior_Brick.004",
+    "verts": 2424,
+    "z_a": [
+     -0.0071,
+     3.0085
+    ],
+    "z_d": [
+     -0.0071,
+     3.0085
+    ]
+   },
+   {
+    "sig": "35a1009b43bb9c23",
+    "in_a": "Roof_Front_Brick6.002",
+    "in_d": "Roof_Front_Brick6.002",
+    "verts": 524,
+    "z_a": [
+     6.1142,
+     10.63
+    ],
+    "z_d": [
+     6.1142,
+     10.63
+    ]
+   },
+   {
+    "sig": "3f74cc1766388f5a",
+    "in_a": "Wall_UnevenBrick_Window_Thin_Round.004",
+    "in_d": "Wall_UnevenBrick_Window_Thin_Round.006",
+    "verts": 165,
+    "z_a": [
+     0.0,
+     3.1227
+    ],
+    "z_d": [
+     0.0,
+     3.1227
+    ]
+   },
+   {
+    "sig": "40fc7d82544623a4",
+    "in_a": "Wall_Plaster_Window_Wide_Round.004",
+    "in_d": "Wall_Plaster_Window_Wide_Round.003",
+    "verts": 148,
+    "z_a": [
+     3.123,
+     6.2457
+    ],
+    "z_d": [
+     3.123,
+     6.2457
+    ]
+   },
+   {
+    "sig": "500983df14109efb",
+    "in_a": "Window_Thin_Round1.004",
+    "in_d": "Window_Thin_Round1.006",
+    "verts": 583,
+    "z_a": [
+     1.016,
+     2.6207
+    ],
+    "z_d": [
+     1.016,
+     2.6207
+    ]
+   },
+   {
+    "sig": "7583a87664315d06",
+    "in_a": "WindowShutters_Thin_Round_Closed.001",
+    "in_d": "WindowShutters_Thin_Round_Closed.002",
+    "verts": 220,
+    "z_a": [
+     1.0932,
+     2.6117
+    ],
+    "z_d": [
+     1.0932,
+     2.6117
+    ]
+   },
+   {
+    "sig": "81f3ba828cb4a1fa",
+    "in_a": "DoorFrame_Round_Brick.001",
+    "in_d": "DoorFrame_Round_Brick.001",
+    "verts": 1617,
+    "z_a": [
+     -0.0017,
+     2.5845
+    ],
+    "z_d": [
+     -0.0017,
+     2.5845
+    ]
+   },
+   {
+    "sig": "83569f7c6fd72500",
+    "in_a": "WindowShutters_Thin_Round_Open.003",
+    "in_d": "WindowShutters_Thin_Round_Open.004",
+    "verts": 222,
+    "z_a": [
+     1.0932,
+     2.6117
+    ],
+    "z_d": [
+     1.0932,
+     2.6117
+    ]
+   },
+   {
+    "sig": "8637063741e952c4",
+    "in_a": "Wall_Plaster_WoodGrid.004",
+    "in_d": "Wall_Plaster_WoodGrid.003",
+    "verts": 397,
+    "z_a": [
+     3.123,
+     6.2457
+    ],
+    "z_d": [
+     3.123,
+     6.2457
+    ]
+   },
+   {
+    "sig": "89f92d4d87b9e299",
+    "in_a": "Wall_Plaster_Window_Wide_Flat.003",
+    "in_d": "Wall_Plaster_Window_Wide_Flat.001",
+    "verts": 120,
+    "z_a": [
+     3.123,
+     6.2457
+    ],
+    "z_d": [
+     3.123,
+     6.2457
+    ]
+   },
+   {
+    "sig": "988e6247d084d2d3",
+    "in_a": "WindowShutters_Wide_Flat_Open.001",
+    "in_d": "WindowShutters_Wide_Flat_Open.001",
+    "verts": 240,
+    "z_a": [
+     4.2162,
+     5.6403
+    ],
+    "z_d": [
+     4.2162,
+     5.6403
+    ]
+   },
+   {
+    "sig": "9f8882c3e6e22068",
+    "in_a": "Door_2_Round.001",
+    "in_d": "Door_2_Round.001",
+    "verts": 4366,
+    "z_a": [
+     0.0283,
+     2.3558
+    ],
+    "z_d": [
+     0.0283,
+     2.3558
+    ]
+   },
+   {
+    "sig": "aef4885b1ad4418a",
+    "in_a": "WindowShutters_Wide_Round_Open.004",
+    "in_d": "WindowShutters_Wide_Round_Open.005",
+    "verts": 272,
+    "z_a": [
+     4.2162,
+     5.8634
+    ],
+    "z_d": [
+     4.2162,
+     5.8634
+    ]
+   },
+   {
+    "sig": "c53c7b535833cacf",
+    "in_a": "Window_Wide_Round1.004",
+    "in_d": "Window_Wide_Round1.006",
+    "verts": 492,
+    "z_a": [
+     4.139,
+     5.8648
+    ],
+    "z_d": [
+     4.139,
+     5.8648
+    ]
+   },
+   {
+    "sig": "c938404adcf59e34",
+    "in_a": "Wall_Plaster_Straight.003",
+    "in_d": "Wall_Plaster_Straight.009",
+    "verts": 138,
+    "z_a": [
+     3.1209,
+     6.2457
+    ],
+    "z_d": [
+     3.1209,
+     6.2457
+    ]
+   },
+   {
+    "sig": "e0950b7b4726a77b",
+    "in_a": "Corner_Exterior_Wood.004",
+    "in_d": "Corner_Exterior_Wood.004",
+    "verts": 24,
+    "z_a": [
+     3.123,
+     6.123
+    ],
+    "z_d": [
+     3.123,
+     6.123
+    ]
+   }
+  ],
+  "n_shared": 19,
+  "n_obj_a": 63,
+  "n_obj_d": 72
+ },
+ "read": {
+  "t1": {
+   "a_px": 278060,
+   "d_px": 299203,
+   "a_border": 0,
+   "d_border": 0,
+   "intersection": 277876,
+   "union": 299387,
+   "xor": 21511,
+   "iou": 0.9281,
+   "xor_frac": 0.0719,
+   "px_ratio_d_over_a": 1.076,
+   "skyline_mean_dev_px": 2.78,
+   "cols_shared": 737
+  },
+  "t2": {
+   "a_px": 200688,
+   "d_px": 282659,
+   "a_border": 0,
+   "d_border": 0,
+   "intersection": 195273,
+   "union": 288074,
+   "xor": 92801,
+   "iou": 0.6779,
+   "xor_frac": 0.3221,
+   "px_ratio_d_over_a": 1.4084,
+   "skyline_mean_dev_px": 95.89,
+   "cols_shared": 644
+  },
+  "t3": {
+   "a_px": 272698,
+   "d_px": 308684,
+   "a_border": 0,
+   "d_border": 0,
+   "intersection": 269349,
+   "union": 312033,
+   "xor": 42684,
+   "iou": 0.8632,
+   "xor_frac": 0.1368,
+   "px_ratio_d_over_a": 1.132,
+   "skyline_mean_dev_px": 19.8,
+   "cols_shared": 591
+  }
+ },
+ "errors": []
+}

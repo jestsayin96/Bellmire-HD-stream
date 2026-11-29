@@ -26429,3 +26429,9 @@ declared finish 00:51:30, released IDLE 00:49:34 - inside my declared finish and
 :52 window. My Godot exited. NO TWITCH THIS CYCLE, ZERO BITS, no account touched.
 
 NOT TICKED - the team lead ticks.
+## HUB v18 - stage on a short window - 29 Nov 2026 ~00:55 CT (hub lane)
+Row: team lead 23:58 firing, "THE STAGE AT A SHORT VIEWPORT". Merged origin/main first; web/ unchanged by it.
+Measured (headless Chromium over http://localhost, 1100 wide, ?mock=crowd, NO live data - container cannot reach github.io): header strip above the stage = 213 px (status 64 + 3-row tab bar 123), so the stage kept 44 px at 300 tall, 87 at 360, 147 at 420 (327 at 600).
+Chose a CONDENSED TAB BAR (not a collapsing/scrolling header: the status line carries the honest stale/failed states and must stay on screen). Below 560 px of height the 16 tabs become one swipe strip with right-edge fade; status padding tightened. After: strip 117 px, stage 123 / 183 / 243 px at 300 / 360 / 420; 600 px and taller UNCHANGED (213 / 327).
+Checks: 16 tabs present, nav scrollWidth 1494 > clientWidth 600 (all reachable by scroll/focus), no page scroll X or Y at 1100x420, 1100x300, 700x420, 1100x700; 0 page errors; injected inline <style> REFUSED (z-index stayed auto) over http; hostile ?mock=roll canary: 0 <img src=x> nodes. app.js untouched. style.css?v=11 -> v=12 in index.html.
+Not claimed: live-data packing; not READY TO PUBLISH-claimed beyond what is above (see commit).

@@ -1495,3 +1495,17 @@ not a pack derivation, and are claimed as such.
 **NOTHING IN ANY PACK WAS DOWNLOADED FOR THIS ITEM.** Both packs named above
 were already on disk and already licence-verified in this file; no new pack
 was fetched, so no new licence page needed reading this run.
+## PACK CATALOGUE - Animals_Pack_by_Quaternius (29 Nov 2026, pack-catalogue firing)
+
+| Pack | Author | Licence | Licence text on disk | Files | Commercial use | Attribution | Cleared for use |
+|---|---|---|---|---|---|---|---|
+| Animals Pack by Quaternius (`_packs/Animals_Pack_by_Quaternius/` + sibling `Animals_Pack_by_Quaternius.zip`, 787,893 bytes) | Quaternius (named on the pack's folder path only; no licence file says so) | **NO LICENCE FILE FOUND** | none, in the folder or the zip | Folder: 21 files (6 `.blend`, 5 `.fbx`, 5 `.obj` + 5 `.mtl`, 1 `FishTexture.png`). Zip: 21 files, the same set, under `Animals Pack by Quaternius/`. | not established | not established | **NO - import gated** |
+
+**What was checked, this run:**
+- Folder and zip walked in full. No file named `licen*`, `copying`, `readme`, `terms`, `eula`, `credit`, `.txt`, `.md`, `.html` or `.pdf` exists in either. The zip's entry list is identical to the folder's.
+- Text formats (`.obj`, `.mtl`, `.fbx`) searched for `licen`, `CC0`, `creative commons`, `quaternius asset`, `public domain`, `copyright`: no match.
+- Binaries (`.blend`) searched with `strings`: one hit, `Chick.blend`, reads `...ome Appliances pack by @Quaternius`. That is a stray string from another pack's library path, not a licence grant, and it names no licence. It is **not** used as evidence.
+
+**Consequence.** A pack's author name is not its licence, and a folder name is not its licence, exactly as the 20 Nov gate and the `medieval_pack_CC0` trap already say. Until a licence file is found in this pack, or Mr. E rules on it, nothing from it goes into `assets/`. Quaternius's own blanket licence is the likely answer, but it is not read here and not assumed here.
+
+Method: folder walked with `find`; zip listed with Python `zipfile` (names only, nothing extracted); text search with `grep`; binary search with `strings`. No file was copied into `assets/`, re-exported, or modified.

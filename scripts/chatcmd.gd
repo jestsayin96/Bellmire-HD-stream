@@ -1504,11 +1504,11 @@ static func town_rise_line(rows: Array, lvl := 0) -> String:
     # unchanged. It degenerates to the old order exactly when one of the two bands is empty, so the
     # ONLY steps whose wording moves are 4 -> 5 and 8 -> 9 - the two this found.
     # THE TRADE, SAID PLAINLY AGAINST MY OWN B252 HEADLINE RATHER THAN LEFT IN A SUMMARY.
-    # Measured both ways, because S203 is pushed on `origin/laptop` and NOT yet on `origin/main`:
-    #   WALL ARM ON (the state that is coming): 8 -> 9 slot 2 moves from the roads to the Hall's
+    # Measured both ways when S203 was on `origin/laptop` only (now merged to main, 29 Nov 14:58 CT):
+    #   WALL ARM ON (the current state on main): 8 -> 9 slot 2 moves from the roads to the Hall's
     #     tower. The well's BASIN is unsaid either way - three town-wide cries for two slots means
     #     S203 displaces it whatever this band order is, and that is not something ordering can fix.
-    #   WALL ARM OFF (main for the next few minutes): 8 -> 9 slot 2 moves from the BASIN to the
+    #   WALL ARM OFF (main before the 14:58 merge): 8 -> 9 slot 2 moves from the BASIN to the
     #     Hall's tower. So on today's main this edit DISPLACES the very cry B252 rescued an hour
     #     ago. I am not going to call that a pure win. It is the right trade by the one-slot-each
     #     principle - buildings were getting nothing on the two steps where 42 and 55 of them rise

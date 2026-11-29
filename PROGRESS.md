@@ -26896,3 +26896,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
   - **`COMMANDS_DOC`: rc=0, `COMMANDS_DOC OK wrote 40 commands`**, and `docs/COMMANDS.md` md5 **`53dfef21` UNCHANGED** - the real generator rewrote exactly the bytes already on disk, so the published surface provably did not move.
   - Log **`_b248_battery.log`, committed** (`5f1a9100`) - not left in the worktree. **Released EARLY at 10:58:47**, 1m48s inside the declaration.
 - **NOT TICKED - THE TEAM LEAD TICKS.** Commits on `chatbot`: **`429422a7`** (the sweep docblock + this entry) and **`5f1a9100`** (the gate log). Nothing is owed to the GAME BUILD lane in `twitch_eventsub.gd` this cycle.
+## HUB lane - 29 Nov 2026 10:4x CT - TEAM LEAD ROW (finish the ten-command sweep): 0 OF 10 LAND NOWHERE, AND IT IS NOW A SCRIPT YOU CAN RE-RUN
+- ROW TAKEN: "FINISH THE TEN-COMMAND SWEEP AND SAY WHICH ONES LAND NOWHERE" (WORK_PLAN HUB 09:37).
+- **THE NUMBER: 0 of 10 land nowhere; 10 of 10 land on the My Room tab.** Re-run: `cd web && node tools/command_sweep.js` (exit 0). !wear/!dye = Gear group, !respec/!reroll/!specialize = Hero group, !forge/!armoury/!brew/!repair/!oil = the five counters of Shops > "Buy at a counter", all in the "What do you want done" menu. Measured on BOTH sides: app.js ACTIONS+COUNTERS and scripts/hub_actions.gd KINDS+COUNTERS (read-only).
+- RED-PROOF: with `oil` removed from a copy of app.js the tool prints `NOWHERE !oil hub=false engine=true`, `1 of 10`, rc=1.
+- Not offered on purpose: `sell` (engine refuses it in words). Nothing to build from this list.
+- web/ app code UNCHANGED (only web/tools/command_sweep.js + NOTES.md added). node --check ok, innerHTML still two sites, no secrets in web/. Delta measured: origin/gh-pages tree 386691fb == origin/hub:web 386691fb, delta ZERO. No live-dot change. Supabase/snapshot arms not exercised this run (no web/ change), so no live-data claim. NOT claiming READY TO PUBLISH.
+- Untracked scratch I added: web/../_hub_scratch/rp/ (red-proof copy). Delete is refused on this machine; named here.
+- PROMPT/REALITY MISMATCH TO REPORT: this prompt's device path says "$HOME/mnt/hd adventure/bellmire-hub"; the mount on this run was "$HOME/mnt/bellmire-hub". The prompt's "15 tabs" is 16 (app.js TABS).

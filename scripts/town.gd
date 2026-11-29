@@ -187,7 +187,7 @@ var _barracks_path := ""
 ## second copy. The well owns the square's centre, so the market stands on the stall ring slot
 ## with the most room to the nearest house, its front (+Z) to the well; that slot's stall prop
 ## hides under it (its nav carve and merchant post stay). OFF = the procedural stall ring, unchanged.
-const MARKET_TIER_MESHES := false     # S184: OFF until the L1/L4/L8/L12 render is looked at
+const MARKET_TIER_MESHES := true      # S186: ON - stage footprint carved into the nav (S185), founding carve before the one boot bake
 var market_tier_on := MARKET_TIER_MESHES
 var _market_slot := -1
 var _market_slot_at := Vector3.ZERO
@@ -477,6 +477,7 @@ func _ready() -> void:
     _pick_towers()
     _build()
     _close_crevices()                                 # D91d: before the navmesh sees the props
+    _show_market_tier(1)                              # S186: carve the founding stage BEFORE the one bake
     if OS.get_environment("JESTS_NO_NAV") != "1":     # test hook: old street routing
         _bake_nav()
     _spawn_people()

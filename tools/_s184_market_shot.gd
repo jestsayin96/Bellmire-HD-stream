@@ -2,7 +2,7 @@ extends SceneTree
 ## S184: the market at town levels 1, 4, 8 and 12 (content's market_growth clock) from two eyes, with
 ## market_tier_on forced true (MARKET_TIER_MESHES stays as committed). Verdict: S184_MARKET OK only if the
 ## four levels resolved town_market_t1..t4 in that order; anything else (flag ignored, no slot, a stage
-## missing) prints S184_MARKET FAIL. Windowed. -> renders/cycles/20261128_s184/
+## missing) prints S184_MARKET FAIL. Windowed. -> renders/cycles/20261128_s186/
 var _t: Node3D
 var _cam: Camera3D
 var _f := 0
@@ -13,7 +13,7 @@ var _paths: Array = []
 func _initialize() -> void:
 	_t = (load("res://Town.tscn") as PackedScene).instantiate()
 	root.add_child(_t)
-	_dir = ProjectSettings.globalize_path("res://renders/cycles/20261128_s184/")
+	_dir = ProjectSettings.globalize_path("res://renders/cycles/20261128_s186/")
 	DirAccess.make_dir_recursive_absolute(_dir)
 
 func _eye(at: Vector3, from: Vector3) -> void:

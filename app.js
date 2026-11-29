@@ -5773,7 +5773,7 @@ function finderOpen(r) {
   const ORIGIN = "https://paaukwaffaamazgrndbv.supabase.co";
   const AUTH = ORIGIN + "/auth/v1", REST = ORIGIN + "/rest/v1";
   const SKEY = "bellmire.auth", VKEY = "bellmire.pkce", POLL_MS = 10000, SEND_GAP_MS = 4000;
-  const QUEUE_CAP = 20;   // mirrors the live insert policy (count of own queued rows < 20); RLS is still the authority
+  const QUEUE_CAP = 20;   // (the poll asks for 30 rows so 20 waiting ones can actually be seen; the list shows 15) mirrors the live insert policy (count of own queued rows < 20); RLS is still the authority
   const root = $("roomBody"), stat = $("roomStatus");
   if (!root) return;
 
@@ -5883,7 +5883,7 @@ function finderOpen(r) {
   async function pull() {
     if (!session) return;
     try {
-      const r = await rest("/hub_actions?select=id,kind,args,status,result,created_at&order=created_at.desc&limit=15");
+      const r = await rest("/hub_actions?select=id,kind,args,status,result,created_at&order=created_at.desc&limit=30");
       if (r.status === 404 || r.status === 400) { desk = "closed"; rows = []; }
       else if (r.status === 401) { saveSession(null); }
       else if (!r.ok) { desk = "error"; }
@@ -5961,7 +5961,7 @@ function finderOpen(r) {
     if (desk === "error") box.append(el("p", "note", "Could not read your requests just now. Trying again."));
     if (!rows.length) { if (desk === "open") box.append(el("p", "note", "Nothing filed yet.")); return box; }
     const ul = el("ul", "room-list");
-    rows.forEach((r) => {
+    rows.slice(0, 15).forEach((r) => {
       const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
       const li = el("li", "room-row room-" + st);
       const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";

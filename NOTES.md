@@ -1136,3 +1136,22 @@ Hostile-name test not owed (web/ unchanged). Live-dot colour unchanged. NOT clai
 - Owed from a human: one real Twitch sign-in on the live page, file a request, confirm the row, then the engine's poll. No web/ file changed this run. NOT claiming READY TO PUBLISH.
 
 - 28 Nov 16:5x CT (H40): moved web/tools/_room_h33.js.txt and web/tools/hub_actions_schema.sql to docs/hub/ (git mv, content byte-identical) at the team lead's request, so web/ is only the public site. Earlier entries above that cite web/tools/hub_actions_schema.sql are history; the file now lives at docs/hub/hub_actions_schema.sql. No app.js/style.css/index.html change.
+
+## 28 Nov 21:5x CT - live look at publish 20 (built-in browser)
+- Live page serves app.js?v=15 and style.css?v=11, CSP meta present, console empty (0 entries).
+- Section bar: 16 tabs, 3 rows in the screenshot, none clipped (scrollWidth>clientWidth count 0).
+  Geometry numbers from the hidden pane read viewport 0x0, so the row count is from the picture, not the numbers.
+- Honest state shown: "Last word from the town 6 hours ago (03:11 PM)" - still no fresh snapshot since 15:11 CT.
+- H42 wording is in the served source (QUEUE_CAP=20 pre-check, "refused" message); signed-in only, so NOT seen rendered.
+- Fetching app.js from the page is refused by CSP connect-src (as designed), so greps were run on the worktree copy:
+  innerHTML code sites = 2 (lines 258, 304, page-owned literals); no outerHTML/insertAdjacentHTML/document.write/eval/new Function in code.
+- AUTH_KEY in app.js decodes to role "anon" (the public key), no service key in web/.
+
+## 28 Nov 22:5x CT - hub run (TAKE THIS NEXT 21:37 row: exercise the H42 queue cap signed-in)
+- FOUND A REAL BUG IN PUBLISHED v15: the poll fetched `/hub_actions?...&limit=15`, so `rows` never held more than 15 rows and the QUEUE_CAP=20 pre-check could never fire in real life. The viewer would still get the server 403 ("too many waiting...") instead of the plain-words message.
+- Fix: poll asks limit=30; the Recent list still shows 15 (rows.slice(0,15)). index.html asks app.js?v=16. style.css untouched (v=11).
+- Exercised in headless Chromium (localhost render of web/, fake bellmire.auth session in localStorage, Supabase routes stubbed; a stub that HONOURS limit): 25 waiting rows -> v15 sends a POST (bug), v16 sends 0 POSTs and says "You already have 20 requests waiting..."; 19 waiting -> 1 POST, "Request filed..."; 5 waiting + stub 403 -> the "inn would not take that request" wording.
+- State checks on v16 (?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1): 0 page errors each, CSP style injection refused each, page does not scroll. innerHTML code sites still exactly 2 (258, 304); outerHTML/insertAdjacentHTML/document.write/eval/new Function appear only in a comment (lines 10-11). No service key in web/.
+- Seen in the screenshot, not fixed: the status line sits ABOVE "Signed in as", so on a short window it can be off-screen from the button. Candidate for next run.
+- NOT proven: real Twitch sign-in / live RLS count (nobody can sign in unattended). The server-side cap itself was proven by the 12:4x run's SQL.
+- Measured: gh-pages^{tree} f20fc004 vs origin/hub:web c19b8ea8 differ by web/NOTES.md only (+10). This commit adds a real app.js change.

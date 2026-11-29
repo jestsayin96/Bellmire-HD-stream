@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon RX 9070 XT
+
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+WINDMILL_NODE pos=(-120.7135, -0.188061, 18.18) hub=(-118.1635, 8.011939, 18.18)
+SAVED mill_level1 lv=1 mill=res://assets/buildings/town_windmill_t1.glb
+S185_MARKET carve=[(3.45, 1.98)] rebakes=1
+SAVED mill_level5 lv=5 mill=res://assets/buildings/town_windmill_t2.glb
+S185_MARKET carve=[(5.35, 3.412417)] rebakes=2
+SAVED mill_level9 lv=9 mill=res://assets/buildings/town_windmill_t3.glb
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=3
+RIG: no clip 'Idle_B' on Rogue - playing its idle
+SAVED high_level1 lv=1 mill=res://assets/buildings/town_windmill_t1.glb
+S185_MARKET carve=[(3.45, 1.98)] rebakes=4
+SAVED high_level5 lv=5 mill=res://assets/buildings/town_windmill_t2.glb
+S185_MARKET carve=[(5.35, 3.412417)] rebakes=5
+SAVED high_level9 lv=9 mill=res://assets/buildings/town_windmill_t3.glb
+HUB visible_by_level=[false, true, true] spin_rz=[0.454, 0.658, 0.884]
+S190_WINDMILL OK ["res://assets/buildings/town_windmill_t1.glb", "res://assets/buildings/town_windmill_t2.glb", "res://assets/buildings/town_windmill_t3.glb"]
+
+=== STDERR ERROR LINES
+
+=== SHOT rc=0
+=== ALLDONE

@@ -318,7 +318,12 @@ var _mine_path := ""
 ## KNOWN, NOT FIXED HERE: the block's height is hi - lo = 6.0 + |terrain delta| along the chord, so on
 ## a slope the tier stretches (1 m delta = 17% taller stakes). Measure it with height_at on the real
 ## ellipse when the wall goes ON.
-const WALL_TIER_MESHES := false       # S200: OFF - no .import siblings yet, never rendered
+## S201: RENDERED AND STILL OFF. The sidecars landed and the wall was looked at (renders/cycles/20261129_s201):
+## t1 and t2 are SEVERAL meshes each (t1 earth + stakes, t2 hoard + patch + rubble) and _show_wall_tier
+## puts only the FIRST on the MultiMesh - L1 drew a bare earth kerb, L5 a floating hoarding. t3 (one
+## mesh) is right. Fix: one MultiMesh per mesh node, all sharing the chord transforms. Slope stretch
+## measured: max terrain delta 0.12 m over 236 blocks, and _wall_tier_xf now holds tiers at 6.0.
+const WALL_TIER_MESHES := false       # S201: OFF - multi-mesh tiers draw one mesh only (see above)
 var wall_tier_on := WALL_TIER_MESHES
 var _wall_blocks_mmi: MultiMeshInstance3D = null
 var _wall_merl_mmi: MultiMeshInstance3D = null
@@ -1625,10 +1630,25 @@ func _show_wall_tier(lv: int) -> void:
     var mm := _wall_blocks_mmi.multimesh
     mm.mesh = mesh
     for i in range(mini(_wall_bx.size(), mm.instance_count)):
-        mm.set_instance_transform(i, _wall_bx[i] * local)
+        mm.set_instance_transform(i, _wall_tier_xf(_wall_bx[i], path != "") * local)
     _wall_blocks_mmi.material_override = _wall_stone if path == "" else null
     if is_instance_valid(_wall_merl_mmi):
         _wall_merl_mmi.visible = path == ""
+
+## S201: art's warning 2. A chord block is hi - lo = WALL_H + 1 + |terrain delta| tall, so on a slope a
+## tier mesh would stretch (stakes, posts, merlons all taller). For a tier the block keeps its foot at
+## lo and its height at the authored WALL_H + 1: the high end sinks |delta| into the ground instead
+## of stretching. The box wall (tier == false) keeps the stretch it has always had.
+func _wall_tier_xf(xf: Transform3D, tier: bool) -> Transform3D:
+    if not tier:
+        return xf
+    var h := xf.basis.y.length()
+    var hf := WALL_H + 1.0
+    if h <= hf + 0.001:
+        return xf
+    var lo := xf.origin.y - h * 0.5
+    var b := Basis(xf.basis.x, xf.basis.y * (hf / h), xf.basis.z)
+    return Transform3D(b, Vector3(xf.origin.x, lo + hf * 0.5, xf.origin.z))
 
 ## S197: swap the mine mouth to its tier mesh for this level (see MINE_TIER_MESHES).
 func _show_mine_tier(lv: int) -> void:

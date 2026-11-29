@@ -26010,3 +26010,5 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+
+- hub 21:5x: live look at publish 20 - v=15/v=11 served, 16 tabs in 3 rows unclipped, console 0 entries, snapshot 6 h old. web/ unchanged; no READY TO PUBLISH claim.

@@ -1,0 +1,1029 @@
+{
+ "when_ct": "29 Nov 2026 00:3x-01:xx CST",
+ "tiers": {
+  "workshop_t1": {
+   "nave_m": [
+    5.6,
+    5.6
+   ],
+   "storeys": 0,
+   "door_x": null,
+   "ground": "dressed stone pad",
+   "n_leaves": 0,
+   "walls": "none - content's t1 is a lean-to",
+   "height_m": 4.95,
+   "front_line_y_m": -6.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen via watermillgen and KEPT because it catches a builder computing dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 5 (the banner support) are what can fail.",
+   "dims_m": [
+    6.34,
+    6.095,
+    4.9807
+   ],
+   "bounds_lo": [
+    -3.17,
+    -6.385,
+    0.0
+   ],
+   "bounds_hi": [
+    3.17,
+    -0.29,
+    4.9807
+   ],
+   "base_dz_m": 0.0,
+   "front_edge_y_m": -6.385,
+   "n_obj": 56,
+   "n_tri": 392,
+   "n_by_group": {
+    "anvil": 7,
+    "coals": 8,
+    "hood": 12,
+    "gantry": 6,
+    "leanto": 17,
+    "pad": 2,
+    "gables": 0,
+    "flues": 0,
+    "shopfront": 0,
+    "yard": 0,
+    "plinth": 0,
+    "iron": 0,
+    "light": 2,
+    "dress": 2
+   },
+   "door_leaf_x": [],
+   "door_leaf_y": [],
+   "model_top_m": 12.2474,
+   "top_over_model_m": -7.2667,
+   "banner_support_top_z": {
+    "x-2.4": 4.9807,
+    "x+2.4": 4.9807
+   },
+   "banner_support_needed_z": 4.8,
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_workshop_t1.glb",
+   "glb_bytes": 77348,
+   "glb_mb": 0.074,
+   "anvil_seen": {
+    "px": 2344,
+    "h_px": 67,
+    "w_px": 128,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 20,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "coals_seen": {
+    "px": 371,
+    "h_px": 22,
+    "w_px": 61,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 7,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     34.0
+    ]
+   },
+   "hood_seen": {
+    "px": 10390,
+    "h_px": 253,
+    "w_px": 366,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 44,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gantry_seen": {
+    "px": 6561,
+    "h_px": 232,
+    "w_px": 538,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 80,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "leanto_seen": {
+    "px": 43675,
+    "h_px": 292,
+    "w_px": 609,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 80,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "pad_seen": {
+    "px": 10901,
+    "h_px": 152,
+    "w_px": 361,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 20,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gables_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 147,
+    "h_floor_derived": 51,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "flues_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 116,
+    "h_floor_derived": 46,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "shopfront_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 147,
+    "h_floor_derived": 41,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "yard_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 156,
+    "h_floor_derived": 46,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "plinth_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 156,
+    "h_floor_derived": 28,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "iron_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 147,
+    "h_floor_derived": 41,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "light_seen": {
+    "px": 201,
+    "h_px": 41,
+    "w_px": 40,
+    "red_on_empty": false,
+    "hero_h_px": 147,
+    "h_floor_derived": 11,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "dress_seen": {
+    "px": 951,
+    "h_px": 137,
+    "w_px": 208,
+    "red_on_empty": false,
+    "hero_h_px": 116,
+    "h_floor_derived": 23,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "open_front": {
+    "open_rows": 65,
+    "open_row_frac": 0.5752,
+    "band_note": "rows 45%-86% down the silhouette: under the eave and above the pad. The 30% start watermillgen used would sit in this shed's ROOF, because the 4.95 m sign post makes the silhouette much taller than the shed - the band is moved for that reason and not to make a number pass.",
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 47816,
+    "hole_px": 23647,
+    "hole_frac": 0.3309,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.55,
+   "views": {
+    "front": {
+     "opaque_px": 194097,
+     "border_alpha_px": 0,
+     "subject_moved_px": 67489,
+     "hero_moved_px": 7457,
+     "hero_h_px": 147,
+     "hero_w_px": 144
+    },
+    "three_quarter": {
+     "opaque_px": 153039,
+     "border_alpha_px": 0,
+     "subject_moved_px": 45772,
+     "hero_moved_px": 4552,
+     "hero_h_px": 116,
+     "hero_w_px": 109
+    },
+    "side": {
+     "opaque_px": 316127,
+     "border_alpha_px": 0,
+     "subject_moved_px": 96155,
+     "hero_moved_px": 11947,
+     "hero_h_px": 156,
+     "hero_w_px": 416
+    },
+    "back": {
+     "opaque_px": 213822,
+     "border_alpha_px": 0,
+     "subject_moved_px": 79256,
+     "hero_moved_px": 7209,
+     "hero_h_px": 141,
+     "hero_w_px": 167
+    }
+   }
+  },
+  "workshop_t2": {
+   "nave_m": [
+    8.0,
+    12.0
+   ],
+   "storeys": 1,
+   "door_x": 1.0,
+   "ground": "dirt",
+   "n_leaves": 3,
+   "walls": "uneven brick, one storey, three shops",
+   "height_m": 7.3227,
+   "front_line_y_m": -6.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen via watermillgen and KEPT because it catches a builder computing dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 5 (the banner support) are what can fail.",
+   "dims_m": [
+    9.1263,
+    12.735,
+    7.3244
+   ],
+   "bounds_lo": [
+    -4.5631,
+    -6.385,
+    -0.0017
+   ],
+   "bounds_hi": [
+    4.5632,
+    6.35,
+    7.3227
+   ],
+   "base_dz_m": -0.0017,
+   "front_edge_y_m": -6.385,
+   "n_obj": 77,
+   "n_tri": 29116,
+   "n_by_group": {
+    "anvil": 0,
+    "coals": 0,
+    "hood": 0,
+    "gantry": 6,
+    "leanto": 0,
+    "pad": 0,
+    "gables": 21,
+    "flues": 9,
+    "shopfront": 0,
+    "yard": 0,
+    "plinth": 0,
+    "iron": 0,
+    "light": 0,
+    "dress": 6
+   },
+   "door_leaf_x": [
+    [
+     -3.0427,
+     -1.9272
+    ],
+    [
+     -1.0427,
+     0.0728
+    ],
+    [
+     0.9573,
+     2.0728
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -6.1272,
+     -5.8663
+    ],
+    [
+     -6.1272,
+     -5.8663
+    ],
+    [
+     -6.1272,
+     -5.8663
+    ]
+   ],
+   "model_top_m": 12.2474,
+   "top_over_model_m": -4.9247,
+   "banner_support_top_z": {
+    "x-2.4": 5.9977,
+    "x+2.4": 5.9977
+   },
+   "banner_support_needed_z": 4.8,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_workshop_t2.glb",
+   "glb_bytes": 1320556,
+   "glb_mb": 1.259,
+   "anvil_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 15,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "coals_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 6,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     34.0
+    ]
+   },
+   "hood_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 34,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gantry_seen": {
+    "px": 6054,
+    "h_px": 179,
+    "w_px": 233,
+    "red_on_empty": false,
+    "hero_h_px": 114,
+    "h_floor_derived": 62,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "leanto_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 62,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "pad_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 15,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gables_seen": {
+    "px": 57648,
+    "h_px": 325,
+    "w_px": 881,
+    "red_on_empty": false,
+    "hero_h_px": 114,
+    "h_floor_derived": 39,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "flues_seen": {
+    "px": 3927,
+    "h_px": 77,
+    "w_px": 173,
+    "red_on_empty": false,
+    "hero_h_px": 84,
+    "h_floor_derived": 33,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "shopfront_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 31,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "yard_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 98,
+    "h_floor_derived": 29,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "plinth_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 98,
+    "h_floor_derived": 17,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "iron_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 31,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "light_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 114,
+    "h_floor_derived": 9,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "dress_seen": {
+    "px": 1832,
+    "h_px": 110,
+    "w_px": 142,
+    "red_on_empty": false,
+    "hero_h_px": 84,
+    "h_floor_derived": 16,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "solidity_front": {
+    "silhouette_px": 77478,
+    "hole_px": 15108,
+    "hole_frac": 0.1632,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.3,
+   "views": {
+    "front": {
+     "opaque_px": 243126,
+     "border_alpha_px": 0,
+     "subject_moved_px": 121627,
+     "hero_moved_px": 4350,
+     "hero_h_px": 114,
+     "hero_w_px": 128
+    },
+    "three_quarter": {
+     "opaque_px": 172608,
+     "border_alpha_px": 0,
+     "subject_moved_px": 87464,
+     "hero_moved_px": 2457,
+     "hero_h_px": 84,
+     "hero_w_px": 81
+    },
+    "side": {
+     "opaque_px": 298678,
+     "border_alpha_px": 0,
+     "subject_moved_px": 178106,
+     "hero_moved_px": 6631,
+     "hero_h_px": 98,
+     "hero_w_px": 252
+    },
+    "back": {
+     "opaque_px": 241350,
+     "border_alpha_px": 0,
+     "subject_moved_px": 112366,
+     "hero_moved_px": 3880,
+     "hero_h_px": 106,
+     "hero_w_px": 83
+    }
+   }
+  },
+  "workshop_t3": {
+   "nave_m": [
+    8.0,
+    12.0
+   ],
+   "storeys": 2,
+   "door_x": 1.0,
+   "ground": "cut-stone plinth",
+   "n_leaves": 1,
+   "walls": "uneven brick on brick corners, two storeys",
+   "roof_module_span_y": [
+    -7.0151,
+    7.1171
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 13.1971,
+   "front_line_y_m": -6.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen via watermillgen and KEPT because it catches a builder computing dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 5 (the banner support) are what can fail.",
+   "dims_m": [
+    9.952,
+    14.1322,
+    13.1968
+   ],
+   "bounds_lo": [
+    -4.976,
+    -7.0151,
+    0.0
+   ],
+   "bounds_hi": [
+    4.976,
+    7.1171,
+    13.1968
+   ],
+   "base_dz_m": 0.0,
+   "front_edge_y_m": -7.0151,
+   "n_obj": 155,
+   "n_tri": 52218,
+   "n_by_group": {
+    "anvil": 0,
+    "coals": 0,
+    "hood": 0,
+    "gantry": 6,
+    "leanto": 0,
+    "pad": 0,
+    "gables": 0,
+    "flues": 9,
+    "shopfront": 22,
+    "yard": 13,
+    "plinth": 2,
+    "iron": 13,
+    "light": 8,
+    "dress": 12
+   },
+   "door_leaf_x": [
+    [
+     0.9573,
+     2.0728
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -6.1272,
+     -5.8663
+    ]
+   ],
+   "model_top_m": 12.2474,
+   "top_over_model_m": 0.9494,
+   "banner_support_top_z": {
+    "x-2.4": 13.1968,
+    "x+2.4": 13.1968
+   },
+   "banner_support_needed_z": 4.8,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_workshop_t3.glb",
+   "glb_bytes": 1984912,
+   "glb_mb": 1.893,
+   "anvil_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 14,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "coals_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 6,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     34.0
+    ]
+   },
+   "hood_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 31,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gantry_seen": {
+    "px": 6143,
+    "h_px": 169,
+    "w_px": 247,
+    "red_on_empty": false,
+    "hero_h_px": 105,
+    "h_floor_derived": 57,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "leanto_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 57,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "pad_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 14,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "gables_seen": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 105,
+    "h_floor_derived": 36,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "flues_seen": {
+    "px": 2072,
+    "h_px": 54,
+    "w_px": 128,
+    "red_on_empty": false,
+    "hero_h_px": 77,
+    "h_floor_derived": 30,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "shopfront_seen": {
+    "px": 12430,
+    "h_px": 101,
+    "w_px": 273,
+    "red_on_empty": false,
+    "hero_h_px": 105,
+    "h_floor_derived": 29,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "yard_seen": {
+    "px": 26408,
+    "h_px": 153,
+    "w_px": 429,
+    "red_on_empty": false,
+    "hero_h_px": 91,
+    "h_floor_derived": 27,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "plinth_seen": {
+    "px": 14799,
+    "h_px": 72,
+    "w_px": 485,
+    "red_on_empty": false,
+    "hero_h_px": 91,
+    "h_floor_derived": 16,
+    "asked_from": "side",
+    "asked_az_el": [
+     90.0,
+     6.0
+    ]
+   },
+   "iron_seen": {
+    "px": 726,
+    "h_px": 76,
+    "w_px": 64,
+    "red_on_empty": false,
+    "hero_h_px": 105,
+    "h_floor_derived": 29,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "light_seen": {
+    "px": 126,
+    "h_px": 11,
+    "w_px": 21,
+    "red_on_empty": false,
+    "hero_h_px": 105,
+    "h_floor_derived": 8,
+    "asked_from": "front",
+    "asked_az_el": [
+     0.0,
+     10.0
+    ]
+   },
+   "dress_seen": {
+    "px": 3523,
+    "h_px": 151,
+    "w_px": 336,
+    "red_on_empty": false,
+    "hero_h_px": 77,
+    "h_floor_derived": 15,
+    "asked_from": "three_quarter",
+    "asked_az_el": [
+     38.0,
+     14.0
+    ]
+   },
+   "solidity_front": {
+    "silhouette_px": 134086,
+    "hole_px": 309,
+    "hole_frac": 0.0023,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.22,
+   "views": {
+    "front": {
+     "opaque_px": 300360,
+     "border_alpha_px": 0,
+     "subject_moved_px": 197798,
+     "hero_moved_px": 3737,
+     "hero_h_px": 105,
+     "hero_w_px": 187
+    },
+    "three_quarter": {
+     "opaque_px": 216106,
+     "border_alpha_px": 0,
+     "subject_moved_px": 134593,
+     "hero_moved_px": 2106,
+     "hero_h_px": 77,
+     "hero_w_px": 72
+    },
+    "side": {
+     "opaque_px": 400222,
+     "border_alpha_px": 0,
+     "subject_moved_px": 288527,
+     "hero_moved_px": 5293,
+     "hero_h_px": 91,
+     "hero_w_px": 240
+    },
+    "back": {
+     "opaque_px": 299877,
+     "border_alpha_px": 0,
+     "subject_moved_px": 191573,
+     "hero_moved_px": 3520,
+     "hero_h_px": 195,
+     "hero_w_px": 89
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "monotonic",
+ "why_monotonic": "every step grows in BOTH height and richness: an open lean-to whose tallest member is its 4.95 m sign post -> a three-shop row at ~7.3 m to the flue pots -> a two-storey hall on a 0.95 m cut-stone plinth at 13.20 m. THE t1 FIGURE IS A THIN POST AND IS DECLARED AS SUCH: the shed roof itself is only ~3.84 m, so what carries the t1 -> t2 read at a glance is the SILHOUETTE ladder, not the height ladder. ladder_gate measures both, which is why this is said here rather than left for the sheet to imply.",
+ "finding_1_the_engine_hangs_a_banner_this_mesh_must_support": {
+  "where": "town.gd:2041-2047, the lm_workshop dressing arm, ends _livery_banner(front + side*2.4 + f*0.25, yaw, lv, g + 4.8); _livery_banner puts a 1.1 x 2.6 m cloth with its top at top_y and an iron trim bar AT top_y = ground + 4.8.",
+  "the_fault_it_would_have_shipped": "a tier-1 smith's shed ~3.84 m tall leaves that banner and its trim bar floating about a metre above the roof with nothing behind them, at EVERY plot this landmark lands on.",
+  "the_art_side_answer": "every tier carries a sign gantry - a timber post at BOTH x -2.4 and +2.4, 0.30 m proud of the front face, rising to 4.95 m with a cross-arm AT 4.80. Both sides are built because town.gd's `side` sign is yaw-derived per plot and is not knowable from the art side.",
+  "and_it_is_gated": "gate 5 measures, per tier, the tallest mesh standing within 0.35 m of x +-2.4 at or proud of the front face, and reds if it does not reach 4.80. RED ON EMPTY if nothing is there at all.",
+  "it_is_also_contents_own_noun": "t2's see line is 'a sign over each door', so the gantry is not a fixture invented for the engine's convenience.",
+  "no_gd_change_is_required_by_this": true
+ },
+ "finding_2_the_wood_pile_and_workbench_are_the_engines": {
+  "the_props": "the same arm yards Workbench, Workbench_Drawers, Crate_Wooden and Barrel at front + f*3.2, i.e. 3.2 m forward of the front face - OUTSIDE this plot's -7.0151 roof edge, so measured: no collision with any tier.",
+  "the_pile": "_timber_stack(p + side*(_width_of(key)*0.5 + 2.6)) with _width_of('lm_workshop') = 9.952 stands at x +-7.576, clear of this plot's +-4.976.",
+  "so_what_is_not_built": "content's t2 names 'a stacked wood pile' AND THE ENGINE ALREADY BUILDS IT. No tier authors one; a second pile inside the footprint is the watermill's second-wheel fault. Not claimed, not built."
+ },
+ "finding_3_gr_place_roof_cannot_land_this_family": {
+  "what": "granarygen.place_roof targets body_front_y - GABLE_OVERHANG with GABLE_OVERHANG hard-coded to 0.854, lm_granary's own figure.",
+  "why_it_is_wrong_here": "lm_workshop's Roof_RoundTiles_8x12 overhangs the front wall by 1.0151 (roof front edge +7.0151 against a body front at +6.0). Calling Gr's lander would have pulled the roof 161 mm streetward and shipped it as a silent facade drift that a body gate would then have been blamed for.",
+  "the_fix": "this file carries its own place_roof taking the overhang as an ARGUMENT. Caught by READING the helper, before the first render. The next family in this series will hit it too.",
+  "back_overhang_for_the_record": 1.1171
+ },
+ "contract": {
+  "front_line_y_m": -6.0,
+  "door_x_m": 1.0,
+  "door_bay_index": 2,
+  "leaf_module": "Door_2_Round (NOT Door_4_Round)",
+  "authored_leaf_x_m": [
+   0.9573,
+   2.0728
+  ],
+  "authored_leaf_y_m": [
+   -6.1272,
+   -5.8663
+  ],
+  "plot_x_half": 4.976,
+  "plot_y": [
+   -7.0151,
+   7.1171
+  ],
+  "gable_overhang_m": 1.0151,
+  "model_top_m": 12.2474,
+  "wall_top_m": 6.2457,
+  "body_depth_m": 12.0,
+  "body_width_m": 8.0,
+  "why_door_x_is_plus_one": "lm_workshop's DoorFrame_Round_Brick.015 spans x 0.1959..1.799, centre 0.99745 -> bay centre +1.0. On W_MODS 4 (bay centres -3,-1,+1,+3) that is bay index 2 - not the watermill's 1.",
+  "why_leaf_takes_no_offset": "lm_workshop's Door_2_Round.002 spans x 0.9573..2.0728 = granarygen's measured unrotated span (-0.0427..1.0728) PLUS EXACTLY 1.0. Gate 3c asserts that arithmetic rather than trusting it.",
+  "why_t3_grows_up": "town.gd's depth 12.0 feeds _depth_of, which sets the forecourt the engine's four yard props stand in, and _width_of 9.952 places the timber stack. t3 lands at 13.20 m against lm_workshop's own 12.2474 - the 0.95 m difference is EXACTLY its plinth, so the hall itself is the model's own two-storey height."
+ },
+ "light_spec": {
+  "workshop_t1": true,
+  "workshop_t2": false,
+  "workshop_t3": true
+ },
+ "light_spec_argument": "INVERTED FROM THE WATERMILL'S. t1 lit because content's own noun is 'a glowing coal bed' - the only tier whose light content names at all. t2 dark because content gives it 'trailing smoke' and not glow, and the forges are under roofs now. t3 lit, AND THIS ONE IS ARGUED FROM MR. E'S WEAR RULE RATHER THAN FROM A CRIER, which is a weaker warrant and is said so: a guildhall with wares hung out is open for trade. If that reading is wrong the fix is one line in LIGHT_SPEC and no geometry moves.",
+ "see_through_cap": {
+  "workshop_t1": 0.55,
+  "workshop_t2": 0.3,
+  "workshop_t3": 0.22
+ },
+ "see_through_cap_note": "t1's 0.55 is LOOSE ON PURPOSE and is therefore a WEAK gate: an open-sided lean-to is mostly holes, which is content's whole t1 claim. What carries t1 is the `seen` moved-pixel test on the anvil, the coal bed and the lean-to frame, plus the open-front row count. t2's 0.30 is LOOSER THAN t3's 0.22 BECAUSE the gaps between its three shop gables are real holes and are meant to be.",
+ "what_content_names_and_this_mesh_does_not_carry": [
+  "'a stacked wood pile' (t2) - the engine builds it. FINDING 2.",
+  "the smith 'who has opinions about it' (t1 crier) - a body, not a building, and not on this row.",
+  "'the marks on the walls are theirs' (t3 crier) - guild marks read at desk distance on an icon, not at stream distance on a 13 m hall. The three sign boards and the hung wares carry the 'made here, marked here' read; the marks are NOT claimed.",
+  "the INTERIOR forges of t2 and t3 - exterior ladder. t1's forge IS meshed, because content's t1 has no walls and the street looks straight in under the eave."
+ ],
+ "lattice": "lm_workshop carries FIVE Wall_Plaster_WoodGrid. NO tier here places it; the upper bays take backed windows under the companion rule. This does not fix the landmark - that defect is still open and still this lane's.",
+ "sheet": {
+  "path": "renders/art/town/workshop/_tiers_side_by_side.png",
+  "opaque_px": 436766,
+  "subject_moved_px": 332592,
+  "border_alpha_px": 0,
+  "label_px": {
+   "workshop_t1": 3540,
+   "workshop_t2": 3472,
+   "workshop_t3": 3948
+  },
+  "silhouette": {
+   "workshop_t1": {
+    "px": 25638,
+    "h_px": 198,
+    "w_px": 259
+   },
+   "workshop_t2": {
+    "px": 89670,
+    "h_px": 295,
+    "w_px": 412
+   },
+   "workshop_t3": {
+    "px": 161373,
+    "h_px": 500,
+    "w_px": 472
+   }
+  },
+  "spans": [
+   [
+    "workshop_t1",
+    0.0,
+    6.34
+   ],
+   [
+    "workshop_t2",
+    10.84,
+    19.966
+   ],
+   [
+    "workshop_t3",
+    24.466,
+    34.418
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

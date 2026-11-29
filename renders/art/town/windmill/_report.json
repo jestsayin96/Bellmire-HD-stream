@@ -1,0 +1,872 @@
+{
+ "when_ct": "28 Nov 2026 23:3x-00:xx CST",
+ "tiers": {
+  "windmill_t1": {
+   "nave_m": [
+    5.0,
+    4.0
+   ],
+   "storeys": 0,
+   "door_x": null,
+   "ground": "trodden earth and a small stone pad",
+   "n_leaves": 0,
+   "walls": "none - content's t1 is a hand mill, not a tower",
+   "height_m": 4.35,
+   "t1_is_a_roofed_horse_mill": "the shelter spans the walking circle, the stones sit at its centre and the mule passes under the eave - content's 'a mule walking the circle' read properly, which passes 1 and 2 did not.",
+   "front_line_y_m": -2.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the front-most geometry) are the gates that can fail.",
+   "dims_m": [
+    5.402,
+    5.2385,
+    4.5173
+   ],
+   "bounds_lo": [
+    -2.701,
+    -2.7135,
+    -0.0023
+   ],
+   "bounds_hi": [
+    2.701,
+    2.525,
+    4.515
+   ],
+   "base_dz_m": -0.0023,
+   "front_edge_y_m": -2.7135,
+   "n_obj": 71,
+   "n_tri": 468,
+   "n_dress_obj": 2,
+   "n_light_obj": 0,
+   "n_handmill_obj": 6,
+   "n_leanto_obj": 23,
+   "n_ring_obj": 40,
+   "n_stage_obj": 0,
+   "n_cap_obj": 0,
+   "n_sacks_obj": 0,
+   "n_iron_obj": 0,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [],
+   "door_leaf_y": [],
+   "model_top_m": 16.1578,
+   "top_over_model_m": -11.6428,
+   "front_edge_declared_m": -2.7135,
+   "front_edge_tol_m": 0.02,
+   "overhang_measured_m": 0.7135,
+   "sail_gate": {
+    "engine_source": "town.gd:1984-2041, read not remembered",
+    "sail_radius_m": 7.2008,
+    "swept_plane_y_m": [
+     -3.03,
+     -2.81
+    ],
+    "hub_axis": {
+     "x": 0.0,
+     "z": 8.2,
+     "y": -2.55
+    },
+    "n_vertices_tested": 652,
+    "n_objects_intruding": 0,
+    "intruding": [],
+    "nearest_approach_m": 0.0965,
+    "nearest_approach_note": "signed distance to the swept slab for the nearest vertex inside the disc radius: positive either side of the slab, negative inside it. lm_windmill's own plot gives 0.0965 m.",
+    "nearest_at": [
+     "wm_leanto_board",
+     [
+      -2.701,
+      -2.7135,
+      4.3446
+     ]
+    ],
+    "min_required_m": 0.02,
+    "red_on_empty": false,
+    "what_this_cannot_see": "it tests MY vertices against the engine's CONSTANTS. It cannot see a town.gd change to those constants, and it says nothing about whether the hub has a tower behind it - that is hub_supported, a separate gate."
+   },
+   "hub_supported": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 4.515,
+    "needs_z_m": 8.55,
+    "supported": false,
+    "shortfall_m": 4.035
+   },
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_windmill_t1.glb",
+   "glb_bytes": 90488,
+   "glb_mb": 0.086,
+   "handmill_seen_front": {
+    "px": 3021,
+    "h_px": 127,
+    "w_px": 185,
+    "red_on_empty": false,
+    "hero_h_px": 161,
+    "h_floor_derived": 35,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": 46953,
+    "h_px": 330,
+    "w_px": 610,
+    "red_on_empty": false,
+    "hero_h_px": 161,
+    "h_floor_derived": 72,
+    "asked_from": "front"
+   },
+   "ring_seen_three_quarter": {
+    "px": 11606,
+    "h_px": 142,
+    "w_px": 205,
+    "red_on_empty": false,
+    "hero_h_px": 129,
+    "h_floor_derived": 6,
+    "asked_from": "three_quarter"
+   },
+   "stage_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 161,
+    "h_floor_derived": 12,
+    "asked_from": "front"
+   },
+   "cap_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 161,
+    "h_floor_derived": 48,
+    "asked_from": "front"
+   },
+   "sacks_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 161,
+    "h_floor_derived": 19,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 161,
+    "h_floor_derived": 48,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 161,
+    "h_floor_derived": 6,
+    "asked_from": "front"
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 197,
+    "h_floor_derived": 27,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 1565,
+    "h_px": 29,
+    "w_px": 112,
+    "red_on_empty": false,
+    "hero_h_px": 129,
+    "h_floor_derived": 6,
+    "asked_from": "three_quarter"
+   },
+   "open_front": {
+    "open_rows": 123,
+    "open_row_frac": 0.8786,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 31199,
+    "hole_px": 29521,
+    "hole_frac": 0.4862,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.7,
+   "engine_sails_render": {
+    "path": "renders/art/town/windmill/windmill_t1/_engine_sails.png",
+    "opaque_px": 273358,
+    "tier_top_z_m": 4.515,
+    "tier_top_minus_sail_tip_m": 3.515,
+    "lowest_sail_tip_z_m": 1.0,
+    "hub_z_m": 8.2,
+    "hub_air_under_it_m": 3.685,
+    "reads_as": "*** THE SAILS FLOAT: the hub sits at 8.20 m and this tier tops out at 4.51 m, so there is 3.69 m of air under it. The blades do sweep past the tier - they reach down to 1.00 m - but nothing holds them. ***",
+    "proxy_note": "built from town.gd's constants for RENDERING ONLY - after the glb export, deleted before the next tier, never in any committed file."
+   },
+   "views": {
+    "front": {
+     "opaque_px": 192185,
+     "border_alpha_px": 0,
+     "subject_moved_px": 56762,
+     "hero_moved_px": 9172,
+     "hero_h_px": 161,
+     "hero_w_px": 180
+    },
+    "three_quarter": {
+     "opaque_px": 153340,
+     "border_alpha_px": 0,
+     "subject_moved_px": 38536,
+     "hero_moved_px": 5619,
+     "hero_h_px": 129,
+     "hero_w_px": 115
+    },
+    "side": {
+     "opaque_px": 306432,
+     "border_alpha_px": 0,
+     "subject_moved_px": 88188,
+     "hero_moved_px": 14719,
+     "hero_h_px": 197,
+     "hero_w_px": 448
+    },
+    "back": {
+     "opaque_px": 209202,
+     "border_alpha_px": 0,
+     "subject_moved_px": 70506,
+     "hero_moved_px": 8673,
+     "hero_h_px": 156,
+     "hero_w_px": 185
+    }
+   }
+  },
+  "windmill_t2": {
+   "nave_m": [
+    4.0,
+    4.0
+   ],
+   "storeys": 3,
+   "door_x": -1.0,
+   "ground": "dirt",
+   "n_leaves": 1,
+   "walls": "uneven brick on wood corners, three storeys, board-skirted",
+   "n_skirt_obj": 43,
+   "height_m": 11.5681,
+   "front_line_y_m": -2.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the front-most geometry) are the gates that can fail.",
+   "dims_m": [
+    5.07,
+    5.07,
+    11.6898
+   ],
+   "bounds_lo": [
+    -2.535,
+    -2.535,
+    -0.0017
+   ],
+   "bounds_hi": [
+    2.535,
+    2.535,
+    11.6881
+   ],
+   "base_dz_m": -0.0017,
+   "front_edge_y_m": -2.535,
+   "n_obj": 181,
+   "n_tri": 8988,
+   "n_dress_obj": 4,
+   "n_light_obj": 0,
+   "n_handmill_obj": 0,
+   "n_leanto_obj": 0,
+   "n_ring_obj": 0,
+   "n_stage_obj": 37,
+   "n_cap_obj": 50,
+   "n_sacks_obj": 4,
+   "n_iron_obj": 0,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [
+    [
+     -1.0632,
+     0.0884
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -2.0918,
+     -1.8923
+    ]
+   ],
+   "model_top_m": 16.1578,
+   "top_over_model_m": -4.4697,
+   "front_edge_declared_m": -2.5,
+   "front_edge_tol_m": 0.1,
+   "overhang_measured_m": 0.535,
+   "sacks_front_y_m": -2.5217,
+   "sail_gate": {
+    "engine_source": "town.gd:1984-2041, read not remembered",
+    "sail_radius_m": 7.2008,
+    "swept_plane_y_m": [
+     -3.03,
+     -2.81
+    ],
+    "hub_axis": {
+     "x": 0.0,
+     "z": 8.2,
+     "y": -2.55
+    },
+    "n_vertices_tested": 11009,
+    "n_objects_intruding": 0,
+    "intruding": [],
+    "nearest_approach_m": 0.275,
+    "nearest_approach_note": "signed distance to the swept slab for the nearest vertex inside the disc radius: positive either side of the slab, negative inside it. lm_windmill's own plot gives 0.0965 m.",
+    "nearest_at": [
+     "wm_stage_rail.001",
+     [
+      -2.5,
+      -2.535,
+      3.5977
+     ]
+    ],
+    "min_required_m": 0.02,
+    "red_on_empty": false,
+    "what_this_cannot_see": "it tests MY vertices against the engine's CONSTANTS. It cannot see a town.gd change to those constants, and it says nothing about whether the hub has a tower behind it - that is hub_supported, a separate gate."
+   },
+   "hub_supported": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 11.6881,
+    "needs_z_m": 8.55,
+    "supported": true,
+    "shortfall_m": 0.0
+   },
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_windmill_t2.glb",
+   "glb_bytes": 1293840,
+   "glb_mb": 1.234,
+   "handmill_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 166,
+    "h_floor_derived": 36,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 166,
+    "h_floor_derived": 74,
+    "asked_from": "front"
+   },
+   "ring_seen_three_quarter": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 132,
+    "h_floor_derived": 6,
+    "asked_from": "three_quarter"
+   },
+   "stage_seen_front": {
+    "px": 13119,
+    "h_px": 231,
+    "w_px": 488,
+    "red_on_empty": false,
+    "hero_h_px": 166,
+    "h_floor_derived": 13,
+    "asked_from": "front"
+   },
+   "cap_seen_front": {
+    "px": 26261,
+    "h_px": 535,
+    "w_px": 274,
+    "red_on_empty": false,
+    "hero_h_px": 166,
+    "h_floor_derived": 49,
+    "asked_from": "front"
+   },
+   "sacks_seen_front": {
+    "px": 3460,
+    "h_px": 57,
+    "w_px": 111,
+    "red_on_empty": false,
+    "hero_h_px": 166,
+    "h_floor_derived": 19,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 166,
+    "h_floor_derived": 49,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 166,
+    "h_floor_derived": 6,
+    "asked_from": "front"
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 155,
+    "h_floor_derived": 21,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 3561,
+    "h_px": 246,
+    "w_px": 116,
+    "red_on_empty": false,
+    "hero_h_px": 132,
+    "h_floor_derived": 52,
+    "asked_from": "three_quarter"
+   },
+   "solidity_front": {
+    "silhouette_px": 146894,
+    "hole_px": 1815,
+    "hole_frac": 0.0122,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.21,
+   "engine_sails_render": {
+    "path": "renders/art/town/windmill/windmill_t2/_engine_sails.png",
+    "opaque_px": 330108,
+    "tier_top_z_m": 11.6881,
+    "tier_top_minus_sail_tip_m": 10.6881,
+    "lowest_sail_tip_z_m": 1.0,
+    "hub_z_m": 8.2,
+    "hub_air_under_it_m": 0.0,
+    "reads_as": "the tower carries the hub: wall reaches 11.69 m against a hub at 8.20 m",
+    "proxy_note": "built from town.gd's constants for RENDERING ONLY - after the glb export, deleted before the next tier, never in any committed file."
+   },
+   "views": {
+    "front": {
+     "opaque_px": 302840,
+     "border_alpha_px": 0,
+     "subject_moved_px": 199623,
+     "hero_moved_px": 9428,
+     "hero_h_px": 166,
+     "hero_w_px": 118
+    },
+    "three_quarter": {
+     "opaque_px": 232605,
+     "border_alpha_px": 0,
+     "subject_moved_px": 138586,
+     "hero_moved_px": 6014,
+     "hero_h_px": 132,
+     "hero_w_px": 117
+    },
+    "side": {
+     "opaque_px": 369631,
+     "border_alpha_px": 0,
+     "subject_moved_px": 244134,
+     "hero_moved_px": 16517,
+     "hero_h_px": 155,
+     "hero_w_px": 393
+    },
+    "back": {
+     "opaque_px": 302853,
+     "border_alpha_px": 0,
+     "subject_moved_px": 191532,
+     "hero_moved_px": 8686,
+     "hero_h_px": 161,
+     "hero_w_px": 159
+    }
+   }
+  },
+  "windmill_t3": {
+   "nave_m": [
+    4.0,
+    4.0
+   ],
+   "storeys": 3,
+   "door_x": -1.0,
+   "ground": "cut-stone plinth",
+   "n_leaves": 1,
+   "walls": "uneven brick on brick corners, three storeys",
+   "height_m": 17.1078,
+   "front_line_y_m": -2.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the front-most geometry) are the gates that can fail.",
+   "dims_m": [
+    5.6505,
+    5.4271,
+    17.1069
+   ],
+   "bounds_lo": [
+    -2.8253,
+    -2.7135,
+    0.0
+   ],
+   "bounds_hi": [
+    2.8253,
+    2.7135,
+    17.1069
+   ],
+   "base_dz_m": 0.0,
+   "front_edge_y_m": -2.7135,
+   "n_obj": 70,
+   "n_tri": 51822,
+   "n_dress_obj": 6,
+   "n_light_obj": 0,
+   "n_handmill_obj": 0,
+   "n_leanto_obj": 0,
+   "n_ring_obj": 0,
+   "n_stage_obj": 0,
+   "n_cap_obj": 1,
+   "n_sacks_obj": 0,
+   "n_iron_obj": 13,
+   "n_plinth_obj": 2,
+   "door_leaf_x": [
+    [
+     -1.0632,
+     0.0884
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -2.0918,
+     -1.8923
+    ]
+   ],
+   "model_top_m": 16.1578,
+   "top_over_model_m": 0.9491,
+   "front_edge_declared_m": -2.7135,
+   "front_edge_tol_m": 0.02,
+   "overhang_measured_m": 0.7135,
+   "sail_gate": {
+    "engine_source": "town.gd:1984-2041, read not remembered",
+    "sail_radius_m": 7.2008,
+    "swept_plane_y_m": [
+     -3.03,
+     -2.81
+    ],
+    "hub_axis": {
+     "x": 0.0,
+     "z": 8.2,
+     "y": -2.55
+    },
+    "n_vertices_tested": 46784,
+    "n_objects_intruding": 0,
+    "intruding": [],
+    "nearest_approach_m": 0.0965,
+    "nearest_approach_note": "signed distance to the swept slab for the nearest vertex inside the disc radius: positive either side of the slab, negative inside it. lm_windmill's own plot gives 0.0965 m.",
+    "nearest_at": [
+     "Roof_Tower_RoundTiles_inst",
+     [
+      -2.602,
+      -2.7135,
+      10.1172
+     ]
+    ],
+    "min_required_m": 0.02,
+    "red_on_empty": false,
+    "what_this_cannot_see": "it tests MY vertices against the engine's CONSTANTS. It cannot see a town.gd change to those constants, and it says nothing about whether the hub has a tower behind it - that is hub_supported, a separate gate."
+   },
+   "hub_supported": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 17.1069,
+    "needs_z_m": 8.55,
+    "supported": true,
+    "shortfall_m": 0.0
+   },
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_windmill_t3.glb",
+   "glb_bytes": 1594124,
+   "glb_mb": 1.52,
+   "handmill_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 139,
+    "h_floor_derived": 30,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 139,
+    "h_floor_derived": 62,
+    "asked_from": "front"
+   },
+   "ring_seen_three_quarter": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 122,
+    "h_floor_derived": 6,
+    "asked_from": "three_quarter"
+   },
+   "stage_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 139,
+    "h_floor_derived": 11,
+    "asked_from": "front"
+   },
+   "cap_seen_front": {
+    "px": 46397,
+    "h_px": 722,
+    "w_px": 266,
+    "red_on_empty": false,
+    "hero_h_px": 139,
+    "h_floor_derived": 41,
+    "asked_from": "front"
+   },
+   "sacks_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 139,
+    "h_floor_derived": 16,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": 2923,
+    "h_px": 102,
+    "w_px": 95,
+    "red_on_empty": false,
+    "hero_h_px": 139,
+    "h_floor_derived": 41,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 139,
+    "h_floor_derived": 6,
+    "asked_from": "front"
+   },
+   "plinth_seen_side": {
+    "px": 8641,
+    "h_px": 76,
+    "w_px": 265,
+    "red_on_empty": false,
+    "hero_h_px": 113,
+    "h_floor_derived": 15,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 5183,
+    "h_px": 354,
+    "w_px": 109,
+    "red_on_empty": false,
+    "hero_h_px": 122,
+    "h_floor_derived": 48,
+    "asked_from": "three_quarter"
+   },
+   "solidity_front": {
+    "silhouette_px": 139175,
+    "hole_px": 96,
+    "hole_frac": 0.0007,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.18,
+   "engine_sails_render": {
+    "path": "renders/art/town/windmill/windmill_t3/_engine_sails.png",
+    "opaque_px": 304932,
+    "tier_top_z_m": 17.1069,
+    "tier_top_minus_sail_tip_m": 16.1069,
+    "lowest_sail_tip_z_m": 1.0,
+    "hub_z_m": 8.2,
+    "hub_air_under_it_m": 0.0,
+    "reads_as": "the tower carries the hub: wall reaches 17.11 m against a hub at 8.20 m",
+    "proxy_note": "built from town.gd's constants for RENDERING ONLY - after the glb export, deleted before the next tier, never in any committed file."
+   },
+   "views": {
+    "front": {
+     "opaque_px": 266178,
+     "border_alpha_px": 0,
+     "subject_moved_px": 180617,
+     "hero_moved_px": 7064,
+     "hero_h_px": 139,
+     "hero_w_px": 114
+    },
+    "three_quarter": {
+     "opaque_px": 247824,
+     "border_alpha_px": 0,
+     "subject_moved_px": 151436,
+     "hero_moved_px": 5262,
+     "hero_h_px": 122,
+     "hero_w_px": 98
+    },
+    "side": {
+     "opaque_px": 234617,
+     "border_alpha_px": 0,
+     "subject_moved_px": 155649,
+     "hero_moved_px": 7989,
+     "hero_h_px": 113,
+     "hero_w_px": 266
+    },
+    "back": {
+     "opaque_px": 266095,
+     "border_alpha_px": 0,
+     "subject_moved_px": 174355,
+     "hero_moved_px": 6700,
+     "hero_h_px": 140,
+     "hero_w_px": 151
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "monotonic",
+ "why_monotonic": "every step grows in BOTH height and richness: two stones under a roofed mule walk at 4.44 m -> a three-storey timber tower with a reefing stage and a boarded cap at 11.69 m -> the same tower in stone under the pack's tiled tower cap on a 0.95 m cut-stone plinth at 17.11 m. Unlike the well, whose t3 fountain is legitimately shorter, there is no reason to hand this sheet the looser 'free' rule.",
+ "the_sails_are_not_in_the_mesh": {
+  "where_they_are": "town.gd:1984-2041 builds them in GDScript after instancing the glb, for the key lm_windmill only: a hub at p + f*2.55 and ground + 8.2 m, four arms on rotation.z = i*PI/2, each with a 0.22x7.2x0.18 BoxMesh spar at local (0,3.6,0.35), a 1.4x5.0x0.03 cloth at (0.8,4.4,0.40), six 1.7x0.08x0.08 lattice bars and a 0.08x5.2x0.08 rail, plus a 0.35 r x 0.9 CylinderMesh hub cap, spinning at 0.45 rad/s in _spinners.",
+  "why_no_tier_meshes_them": "they are built from the PLOT and the GROUND, not from the mesh. Sails in the mesh would be a second set inside the engine's. The mesh is the mill TOWER.",
+  "the_defect_this_exposes": "*** THE HUB HEIGHT IS A HARD 8.2 m AT EVERY TIER. *** Content's t1 is 'a hand mill under a lean-to, a mule walking the circle' - a 2.95 m shed and NOT A WINDMILL. So at tier 1 the engine hangs four 7.2 m sails in the sky, attached to nothing, 5.25 m above the lean-to's ridge. It is RENDERED in _engine_sails.png and on the sheet rather than merely asserted. The fix is a town.gd change - gate the sail build on the tier - and town.gd is the GAME BUILD lane's file. Named in the summary; NOT claimed here.",
+  "and_the_margin_is_96_5_mm": "the swept disc lies in the plane y -3.03..-2.81 (Godot z +2.81..+3.03) and lm_windmill's own plot box stops at -2.7135, so a tier that respects the plot clears the sails by 0.0965 m and no more. The plot gate is therefore also the sail gate TODAY - but it is an AABB gate, and a tier granted a plot exemption later would lose the protection silently. Hence sail_gate(), which tests every evaluated vertex and reports the measured margin.",
+  "why_town_gd_skips_this_landmarks_banners": "town.gd:1917 reads `if key != \"lm_windmill\":` before planting the flanking banners. The reason is the same disc: a banner in the forecourt stands in it. This file puts nothing in front of the tower either, which is why content's t2 sacks are placed INSIDE the plane at y >= -2.30 and gated there."
+ },
+ "contract": {
+  "front_line_y_m": -2.0,
+  "door_x_m": -1.0,
+  "door_bay_index": 0,
+  "leaf_module": "Door_8_Round (NOT Door_4_Round)",
+  "authored_leaf_x_m": [
+   -1.0632,
+   0.0884
+  ],
+  "authored_leaf_y_m": [
+   -2.0918,
+   -1.8923
+  ],
+  "plot_x_half": 2.8253,
+  "plot_y": [
+   -2.7135,
+   2.7135
+  ],
+  "overhang_m": 0.7135,
+  "model_top_m": 16.1578,
+  "model_wall_top_m": 9.3681,
+  "model_roof_base_m": 8.797,
+  "body_m": [
+   4.0,
+   4.0
+  ],
+  "storey_m": 3.1227,
+  "town_gd_declared_depth_m": 6.0,
+  "why_door_x_is_minus_one": "lm_windmill's Wall_UnevenBrick_Door_Round.014 spans x -2.000..0.000, bay centre -1.0 - NOT the watermill's 0.0. On W_MODS 2 that is bay index 0.",
+  "why_the_depth_is_less_load_bearing_here": "town.gd HOUSES['lm_windmill'].depth = 6.0 is generous padding over the 4.19 m skin-to-skin body and feeds only the forecourt and the prop exclusion radius. The sail hub does NOT read it - it is a hard f*2.55 - so unlike the watermill, where depth placed the wheel, the number that must not move here is the STREET FACE.",
+  "why_t2_is_held_at_2_50": "t2's reefing stage and boarded cap are the two pieces most likely to be widened later for looks. Held at 2.50 they keep 0.31 m on the sail plane instead of lm_windmill's own 0.0965 m.",
+  "why_t3_grows_up": "content's t3 is 'a tall stone-based mill', and the footprint is what keeps the engine's sails off the building. t3 lands at 17.11 m against lm_windmill's own 16.1578 - the 0.95 m difference is exactly its plinth, so the tower itself is the model's own three-storey height."
+ },
+ "see_through_cap": {
+  "windmill_t1": 0.7,
+  "windmill_t2": 0.21,
+  "windmill_t3": 0.18
+ },
+ "see_through_cap_note": "t1's 0.56 is LOOSE ON PURPOSE and is therefore a WEAK gate: an open-sided lean-to over a stone is mostly holes, which is content's own t1. What carries t1 is the `seen` moved-pixel tests on the hand mill, the ring and the frame, and the open-front band - not solidity.",
+ "the_timber_of_t2_is_authored_and_here_is_why": "the MegaKit's 176 modules carry exactly TWO wall families, Wall_Plaster_* and Wall_UnevenBrick_*. There is no timber or plank wall module at all. Its one wood-faced wall, Wall_Plaster_WoodGrid, is one of the UNBACKED LATTICE openings docs/art/TOWN_OPENING_LIST.md tracks (hole 0.2157-0.3153), so cladding t2 in it would ship the defect this lane is holding open. t2's timber is therefore procedural - board skirt, four corner posts, railed reefing stage, boarded cap - over the pack's uneven brick on Corner_Exterior_Wood. Procedural, therefore original.",
+ "not_meshed_on_purpose": [
+  "THE SAILS, at every tier - the engine builds them. See the_sails_are_not_in_the_mesh above. This is the big one, and at t1 the engine is WRONG.",
+  "THE MULE of content's t1. A mule is a creature, creatures are bestiary work, and town.gd already dresses landmarks with runtime animals via _dress(). A mule frozen into a building glb would be a second mule the moment the engine placed one - the watermill's wheel fault in a different coat. What IS meshed is the evidence of the mule: the trodden circle, which is the half a viewer reads from the street.",
+  "THE GRANARY of content's t3 ('a granary beside it'). The granary is its OWN landmark, lm_granary, which already has a shipped t1-t3 ladder and which town.gd plants in this same mill district (LANDMARKS['mill'] = [lm_windmill, lm_granary]). One inside this footprint would be a second granary.",
+  "THE CART QUEUE of content's t3. granarygen measured Prop_Wagon at 1.95 x 4.02 m against a plot half-width of 2.8253, and the forecourt is the one place nothing may stand because the sails sweep it. Runtime yard dressing, not mesh.",
+  "the millstones INSIDE the t2/t3 tower - interior, and this is an exterior ladder. The t1 stones ARE meshed because content's t1 has no walls and the street sees straight in."
+ ],
+ "sheet": {
+  "path": "renders/art/town/windmill/_tiers_side_by_side.png",
+  "opaque_px": 392448,
+  "subject_moved_px": 304030,
+  "border_alpha_px": 0,
+  "label_px": {
+   "windmill_t1": 2844,
+   "windmill_t2": 3258,
+   "windmill_t3": 3088
+  },
+  "silhouette": {
+   "windmill_t1": {
+    "px": 22649,
+    "h_px": 216,
+    "w_px": 279
+   },
+   "windmill_t2": {
+    "px": 98563,
+    "h_px": 484,
+    "w_px": 268
+   },
+   "windmill_t3": {
+    "px": 124423,
+    "h_px": 693,
+    "w_px": 289
+   }
+  },
+  "engine_sails_drawn": true,
+  "silhouette_note": "the ladder silhouettes are measured with the sail proxies HIDDEN - otherwise all three would include the same 14.5 m disc and the ladder would read flat. The visible sheet shows them.",
+  "spans": [
+   [
+    "windmill_t1",
+    0.0,
+    5.402
+   ],
+   [
+    "windmill_t2",
+    9.602,
+    14.672
+   ],
+   [
+    "windmill_t3",
+    18.872,
+    24.523
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "sail_sheet": {
+  "path": "renders/art/town/windmill/_engine_sails_sheet.png",
+  "opaque_px": 518734,
+  "sail_proxy_px": 167969,
+  "border_alpha_px": 0,
+  "hub_supported_by_tier": {
+   "windmill_t1": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 4.515,
+    "needs_z_m": 8.55,
+    "supported": false,
+    "shortfall_m": 4.035
+   },
+   "windmill_t2": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 11.6881,
+    "needs_z_m": 8.55,
+    "supported": true,
+    "shortfall_m": 0.0
+   },
+   "windmill_t3": {
+    "engine_hub_z_m": 8.2,
+    "tier_top_z_m": 17.1069,
+    "needs_z_m": 8.55,
+    "supported": true,
+    "shortfall_m": 0.0
+   }
+  },
+  "note": "render-only proxies built from town.gd's constants. No committed glb contains a sail; the tier exports happen before any proxy is built."
+ },
+ "verdict": "GREEN"
+}

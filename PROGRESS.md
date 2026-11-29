@@ -26791,3 +26791,4 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - VALIDATION OK: atomic write, parses, 105 top-level keys, with new arms and note removed the object equals the pre-edit one exactly. No new file.
 - CODE WIRING: none. Zero-hit by design.
 - NO GODOT. Not ticked - the team lead ticks. Next content: C-274 (market_hall still lacks mesh_see if it has an art ladder; check renders/art/town/market_hall first).
+- 2026-11-29 08:5x CT HUB v26: Satchel Sell/actions overhang fixed (CSS container query, style.css?v=16). Measured Sell overhang 33px at 1366, 119 at 1280, 209 at 1100; after 0 at all six widths, scrollWidth==clientWidth. Ten chat-pointer commands: 10 of 10 land (5 own actions + 5 counters). gh-pages^{tree} == origin/hub:web == 72ffe0d1 at start (delta zero). Untracked files named, not deleted: _hub_msg.txt _hub_ready_shot.png _hub_scratch/ web_look3.tar web_look4.tar.

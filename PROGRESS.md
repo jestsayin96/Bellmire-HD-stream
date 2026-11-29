@@ -27029,3 +27029,6 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - U248 follow-up (carried from U249): windowed 1920x1080, tools/_u250_look.gd <scale>. 100%: 4 panes, clipped=0 overlaps=0; 125%: clipped=0 overlaps=0, all four "Now watching" lines trimmed=false (fs 30). At 100% three of four trimmed=false at fs 24; the one trimmed=true is a 70+ char stress name (repeated katakana) at the fs-16 floor, where the ellipsis is by design. Worst case looked at: that 100% bottom-left pane. 0 SCRIPT ERROR / Parse Error (_u250.log committed).
 - Lock: claimed 12:53:40, declared finish 13:01:24, IDLE 12:55:10 (6 min inside it), 0 Godot procs after. QA tester IDLE 12:48:33 was the last line; no overlap.
 - Nothing outside my seven files touched. L74 (feed + theme under load) remains open for a 125% feed-flood look.
+
+## HUB 2026-11-29T13:39:59-06:00 - v30: town-tiers renderer behind ?mock=town-tiers (web/ only)
+- Number: 5 of 10 mock tier entries drawn (5 malformed dropped), 0 page errors, 0 <img> from the hostile name; stage scrollWidth == clientWidth at 390 and 1366. Live data NOT proven - the engine does not publish town.tiers yet (ask in web/NOTES.md v30).

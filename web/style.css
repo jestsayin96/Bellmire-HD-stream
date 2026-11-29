@@ -1976,3 +1976,14 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .party-form .suggest-input { flex: 1 1 140px; min-width: 0; }
 .party-forms .chip, .party-form .chip { justify-self: start; padding: 8px 18px; }
 .party-forms[hidden] { display: none; }
+
+/* H41: per-building tier pips (the town's own list; tier chooses how many known pips are lit) */
+.st-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.tier-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; }
+.tier-row.built { background: rgba(233,214,168,.09); border: 1px solid rgba(198,146,47,.4); }
+.tier-row.unbuilt { background: transparent; border: 1px dashed rgba(233,214,168,.28); }
+.tier-row.unbuilt .bld-ic, .tier-row.unbuilt .bld-name { opacity: .55; }
+.tier-row.built .bld-ic { color: var(--teal-br); }
+.tier-pips { display: flex; gap: 5px; margin: 2px 0; }
+.pip { width: 18px; height: 6px; border-radius: 3px; border: 1px solid rgba(233,214,168,.4); background: transparent; }
+.pip.on { background: var(--gold); border-color: var(--gold); }

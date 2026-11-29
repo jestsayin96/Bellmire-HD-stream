@@ -86,6 +86,9 @@ a reproducible derivation, to the tier-5 spear's standard.
       by its name - names are how the lattice got in. Includes the companion
       rule, the forbidden lattice, and the 258x corner saving.
       NOT a render, so NOT a fit proof.
-- [ ] Pivot confirmed on a built tier - spec'd off the nave (finding 3 +
+- [x] Pivot confirmed on a built tier - FRONT-ANCHORED, not core-centred,
+      and gated. See `TOWN_CHAPEL_LADDER.md` section 4
+- [ ] (superseded) Pivot confirmed on a built tier - spec'd off the nave (finding 3 +
       the plot's own `off [0.0, 1.92]`), unbuilt
-- [ ] `chapelgen.py`, three tiers, side-by-side sheet, looked at
+- [x] **`chapelgen.py`, three tiers, side-by-side sheet, LOOKED AT - 28 Nov
+      20:1x CST, verdict GREEN, errors []. See `TOWN_CHAPEL_LADDER.md`.**

@@ -120,7 +120,9 @@ window grid. The name is the whole trap.
 - [x] Per-pack red-on-empty added, and it fired on its first run
 - [x] Castle gated out on licence, with the reason written at the line
 - [x] Looked at the 4-up sheet; picture and numbers agree
-- [ ] Lit material pass - OWED, blocks tier material choice
+- [x] Lit material pass - CLOSED by the build itself: the four tier renders are
+      lit, and they settled the material question the probe sheet could not -
+      the long walls were showing their PLASTER face (TOWN_CHAPEL_LADDER.md s2)
 - [ ] `Church1_blend` Collada/blend load path - the cleared chapel source
 - [ ] Pivot confirmed on a built tier
-- [ ] `chapelgen.py`, three tiers, side-by-side sheet, looked at
+- [x] `chapelgen.py`, three tiers, side-by-side sheet, looked at - GREEN

@@ -26047,3 +26047,12 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - What happened: wrote tools/_u238_ceiling.gd (windowed, loops 100/125/150, measures every growth_tiers entry with the band's exact fit maths). First launch failed on an untyped param (fixed), second had a corpus key that is only on main (`card` not in this worktree's data/lore_lines.json - used `see` + the 71-char sample). A Godot launched by this run (PID 30652, ~290 MB, errors 'add_child on null' after the first parse failure) HUNG and did not exit. The auto-mode classifier DENIED my taskkill, so I did not work around it. It is still alive at 00:59.
 - Lock: claimed 00:53:18 (declared finish 01:02), refreshed twice; IDLE written 00:59 with the stuck process named. ACTION FOR THE TEAM LEAD / MR. E: end Godot PID 30652 (Task Manager) before the game build's :07 claim, or its "Godot alive" check will read this lane as still holding.
 - Next firing: run tools/_u238_ceiling.gd once to replace the derived 100/125 numbers, then build the wrapped caption row in hud_dock.gd.
+
+## U239 - HUD 01:52 CT 29 Nov: CHRONICLE BAND NAME-SLOT CEILING NOW MEASURED AT ALL THREE SCALES (U238's derived numbers replaced; no seven-file edit)
+- Ran tools/_u238_ceiling.gd windowed 1920x1080, rc clean, U238_DONE (log: _u239_ceiling.log). 13 captions, longest 80 chars (all `see` strings + 71-char sample).
+  - 100%: ceiling 36 chars at full size, 49 at the 72% floor; 0 of 13 captions fit full, 1 fits floor.
+  - 125%: ceiling 15 full, 35 floor (U238's interpolated 28/40 was WRONG, too generous); 0 fit either way.
+  - 150%: ceiling 16 full, 22 floor; 0 fit.
+- CONSEQUENCE FOR CONTENT: no existing caption fits a single name slot at any scale, and "write to <=22" is the only single-slot rule that survives 150% (125% floor is 35, so 22 is the binding number). Wrapped second row is still my answer for the long ones.
+- Not built this firing: window too short to build, gate and look before :07 (the lock was released early, 01:56). NEXT FIRING: build the wrapped caption row in hud_dock.gd, gate windowed, look at 150% (tightest).
+- Lock: R last line IDLE 01:19:22 game build, tasklist Godot=0 at claim 01:54:34; IDLE written ~01:56. Files touched in my seven: none. Decision for Mr. E: none. Not ticked.

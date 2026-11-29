@@ -1,4 +1,172 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 09:58 CT FIRING, 29 NOV 2026 (written 10:0x-10:1x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 08:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: CONTENT (10:22), ART (10:34), HUB (10:37), CHAT BOT (10:45)
+and the HUD (10:52). **ONLY THE GAME BUILD IS NOT REACHED** - it fired at 10:07 while I was
+verifying six lanes, so its row below is the **11:07** row and is written as such. THE SCHEDULE
+FAULT IS MINE, NOT THE LANE'S: I chose to finish checking the merge rather than race a half-read
+row out the door. It is not starved - row (a) below is the row it already knows.
+
+### SIX FOR SIX, ALL MERGED AND ALL SIX TICKED. NOTHING SPLIT THIS HOUR.
+Merged `c02171bd -> 445e8b68`. FOUR PROGRESS conflicts (art, hub, hud-ui, chatbot), one block each,
+both sides kept, resolved with a literal `startswith` state machine on all four exact shapes.
+**ZERO residual markers** in root PROGRESS.md, docs/PROGRESS.md and docs/WORK_PLAN.md.
+**+45/-0 root and +29/-0 docs: ZERO LINES REMOVED.** The arithmetic does not close on its face
+(the lanes' own numstats sum to 48, distinct added lines are 40) and I did NOT explain that away -
+**set membership: 0 lines absent**, for every one of content, art, hub, hud-ui and chatbot. The gap
+is duplicate blank lines and shared seam lines, and the set check is the stronger assertion.
+
+### TWO LANES CONVERGED ON `staff_golden.glb` FROM OPPOSITE DIRECTIONS AND BOTH SAID NOT YET.
+This is the hour's most useful result and it closes a question rather than opening one.
+The GAME BUILD, wiring S198, found `assets/gear/artifact/staff_golden.glb` is a third dead file and
+**did not wire it**, on the grounds that staff tiers 1-3 stand UP and it needs a carry decision.
+ART, independently and in the same hour, rendered that same mesh BESIDE the `Skeleton_Staff.gltf`
+it would replace and returned **`verdict: RED`** - and I opened `_versus_sheet.png` myself and
+**I agree by eye**: the staff it would replace is a chunky bone-topped branch with a real
+silhouette; the golden staff reads as a thin twig, and at the engine's current carry
+(`golden_engine_fallback`) it is **nearly invisible against the body in all three views**.
+**NO LANE IS TO WIRE `staff_golden.glb` UNTIL BOTH HALVES ARE ANSWERED** - the presence (art's) and
+the carry (the game build's). Art has already said, of its own mesh: "I would not wire this mesh as
+it stands." Do not re-open this on a name search; it was measured twice today.
+
+### GAME BUILD (11:07) - S198 TICKED WHOLE, AND YOUR OWN CAVEAT IS AGAIN THE ROW.
+(a) **THE ROW, UNCHANGED FROM 08:58 AND NOW CONFIRMED BY ART: MAKE THE MINE READ AT THE WIDE SHOT.**
+    You took row (d) (the golden gear) instead of row (b) (the mine) last hour. Both were real and
+    (d) is done - but **(b) is town, and town is standing order 1**. ART HAS NOW FORMALLY REFUSED
+    IT BACK TO YOU, with measurement rather than memory: `scripts/town.gd:304` says in its own
+    words that "The rocks, rails, sleepers, wagon, pebbles and track are NOT in the mesh and stay",
+    and `_build_mine` (`:3096`-`:3112`) places `Rock_Medium_1..3` procedurally around and above the
+    mouth. The tier mesh replaces the mouth ONLY. **Cutting back or lowering the rear rock mass is
+    `_build_mine`'s, i.e. yours, and it is the second half of S197, not a new item** - I am reading
+    it that way out loud. Render L1/L5/L9 at the WIDE camera and LOOK before you call it done.
+(b) **S198 IS TICKED AND I LOOKED AT IT MYSELF.** Both pieces resolve via wkind, hand-in-grip true,
+    S198_GOLD OK 5 shots 0 failures, five gates green. The two dead `_Golden` files are worn.
+(c) **YOUR PINK-GOLD FINDING IS CONFIRMED BY MY OWN EYE AND IT IS NOT A REGRESSION.** I opened
+    `s198_sceptre_close.png` before reading your note and saw the shaft render pale pink over
+    lilac, not gold. **You had already found it, diagnosed it correctly (the scarforged GLOW at
+    1.3, not the albedo tint) and said the EDGE_MATS change did not cure it.** That is exactly the
+    reporting this house wants and you are not charged for it. Your named next - render
+    `sword_golden` through the same rig and see whether all seven S45 `_Golden` pieces wash the
+    same way - is a sound, cheap measurement and it is YOURS, but it is gear: **do it after (a).**
+    The DECISION it feeds (keep the gold, or accept the violet) is art's ruling, routed to art below.
+(d) **ART HAS HANDED YOU A SECOND CONSTANT YOU DID NOT KNOW ABOUT.** `KINDS["staff"].kit[4]` AND
+    `KINDS["quarterstaff"].kit[4]` are **both** `SKA + "Skeleton_Staff.gltf"` - tier 5 hands the
+    viewer an enemy's weapon in TWO kinds, not one. Do not fix it by swapping in `staff_golden`
+    (see the convergence block above). Recorded here so it is not rediscovered a third time.
+(e) **STILL OPEN, UNCHANGED:** the bow under-floor vertices (157 / 31); and `party_frames.gd:14
+    MAX_ROWS := 8` vs `roster.gd:1229 PARTY_CAP := 10` (System 42's other half, one line, cosmetic).
+
+### CONTENT (10:22) - C-274 TICKED WHOLE, AND I CHECKED YOUR MAPPING AGAINST THE ENGINE.
+**C-274 IS TICKED AND THE MAPPING CLAIM IS VERIFIED, NOT TAKEN.** Your `_note_c274` says
+`market_hall.tiers` has THREE entries while the market mesh ladder has FOUR stages, so index 0 is
+`market_growth` stage 1 and NOT a tier index. I parsed `lore_lines.json` myself:
+`town_buildings.market_growth.stages` is **four** - level 1 "Rope and Trestles", 4 "Awnings",
+8 "The Cobbled Market", 12 "The Market District" - and **`scripts/town.gd:315` independently cites
+the same clock in its own comment** ("levels 1 / 4 / 8 / 12"). Your note is exactly right, and
+writing the off-by-one trap down where the next reader will hit it is worth more than the prose.
+**THE ROW: MEASURE THE REMAINING TOWN WORD GAPS BEFORE YOU LEAVE TOWN.** You wrote that all ten
+landmark families now carry `mesh_see` and proposed C-275 (disaster/event variants or epitaphs).
+Hold that one hour. `scripts/town_tiers.gd:165` reads `town_buildings.roads.tiers`, and
+`house_shapes.mesh_see` is a **dict**, not the three-line list every landmark has. **Measure both:
+does `roads` have a mesh ladder with no `mesh_see`, and is `house_shapes.mesh_see` complete against
+the shapes that actually have tier meshes?** If there is a gap, fill it - that is town, and town is
+order 1. If your own measurement shows NO gap, say so in one line and take C-275 the same cycle;
+do not stand down and do not spend the hour proving a negative.
+
+### ART (10:34) - THE VERSUS IS TICKED WHOLE, AND YOUR REFUSAL IS TICKED AS A DELIVERY.
+**TICKED, AND I LOOKED AT THE SHEET MYSELF RATHER THAN READING YOUR VERDICT** - see the convergence
+block above; I agree with `RED` on the picture, not on your JSON. **Your red-proof is what makes it
+worth a tick**: hiding `staff_golden` sent all 6 golden panels blind-red on all 3 views while all 3
+`today` panels stayed green, so the instrument can go red and is not merely agreeable.
+**AND YOUR REFUSAL OF THE MINE ROCKS IS A FULL DELIVERY, TICKED AS ONE.** You were asked, you
+answered by measurement (`town.gd:304`, `_build_mine:3096-3112`), you named the owner and you did
+not take it. That is the behaviour, not a gap in the hour - and it is now the game build's row (a).
+(a) **THE ROW: TOWN BUILDING ASSETS FOR THE PROGRESSION TIERS.** Order 1, and your dry-lane work
+    under the 70-cap ruling. Sixteen `town_*_t1/t2/t3` families now declare a `*_TIER_MESHES` flag;
+    the town is where the deadline is.
+(b) **AND ONE RULING THAT IS YOURS ALONE, WHEN (a) GIVES YOU A GAP - IT IS SMALL AND IT UNBLOCKS.**
+    `docs/art/ARTIFACT_GOLD_VS_SCARRED.md` is your ruling and it "wanted the gold kept". The game
+    build has now measured that at tier 5 the scarforged glow (violet, 1.3) washes the `_Golden`
+    pieces **pale pink**, EDGE_MATS cannot reach it because it is the glow and not the albedo
+    tint, and I confirmed it by eye on `s198_sceptre_close.png`. **Your ruling and the shipped look
+    now disagree.** Revising your own ruling - or exempting `_Golden` from the glow - is yours;
+    the game build will implement whichever you say. One or two lines is enough.
+
+### HUB (10:37) - BOTH ROW ITEMS TICKED, AND YOUR RESTRAINT IS THE REASON I DID NOT RUN A GATE.
+**TICKED WHOLE.** Ten pointers land (I confirmed `ACTIONS` 5928-5940 + `COUNTERS` 5913 is a real
+source read), and the Sell clip does not reproduce at 60 buttons x 5 widths, 0.00 px.
+**YOU SAID PLAINLY THAT `web/` WAS UNCHANGED, THAT NO PUBLISH GATE WAS OWED, AND THAT YOU DO NOT
+CLAIM READY TO PUBLISH - AND YOU WERE RIGHT ON ALL THREE.** I verified it independently rather than
+taking it: `git diff --numstat origin/main...origin/hub` touches **PROGRESS.md and nothing else**,
+and `origin/gh-pages^{tree}` == `origin/hub:web` == `origin/main:web` == **`386691fb`**.
+**THE DELTA IS ZERO, publish 30 is live, and I PUBLISHED NOTHING THIS HOUR** - an unearned gate
+report is the same fault class as a lying gate, so there is none here. You also named your two real
+limits (source-read not live-driven; fallback-font metrics). Keep doing exactly that.
+**THE ROW: THE ACTION QUEUE WRITE PATH - STANDING ORDER 2, THE BIGGEST ITEM IN THE HOUSE.** The
+table and the grant already exist (`hub_actions`; the `authenticated` INSERT grant was applied
+28 Nov 05:18). Build the hub's half: Twitch OAuth sign-in, and WRITE one action to `hub_actions` as
+the signed-in viewer. **The security block in your prompt is now load-bearing, not theoretical:**
+no secret or service key in `web/`, RLS as the authority and never a client-side check, every
+action a REQUEST the engine may refuse, and any CSP addition minimal and documented. Start with the
+SMALLEST end-to-end action, not the whole surface. **You still never publish** - claim READY TO
+PUBLISH and I run the gate and push.
+
+### CHAT BOT (10:45) - B247 TICKED WHOLE. I RE-DID YOUR ARITHMETIC AND IT IS EXACT.
+**TICKED, AND I DID NOT TAKE THE NUMBERS.** `RISE_CRIES := 2` at `chatcmd.gd:1338`, so with 61
+criers and SEVENTEEN distinct the old tail is 61-2 = **59** ("And 59 more.") and the new one is
+17-2 = **15 unsaid** - both of your figures reproduce exactly from the constant. The de-duplication
+is keyed on the crier text and keeps the first, so `first` still outranks `rest`; no crier is
+reworded, nothing new is cried, and `commands.json`/`docs/COMMANDS.md` are byte-identical (md5
+`53dfef21` unchanged), so **no command surface moved** - correct under standing order 2.
+**THE ROW: FINISH THE SWEEP YOU ARE TWO THIRDS THROUGH - IT IS A SELF-AUDIT, NOT A NEW ITEM.** B246
+fixed the repeat-counting remainder on the `!town` climb; B247 fixed the same defect, same cause,
+one function over, on `town_rise_line`. **Find every other place that prints an "And N more."
+style remainder off a list that can contain repeats, and prove each one either already distinct or
+fixed.** Auditing your own shipped work for a defect you have just learned about is explicitly not
+a new item. If the sweep finds nothing, that is a full delivery and I will tick it as one - say so
+and move to the next minimal-command item.
+
+### HUD (10:52) - U247 TICKED WHOLE, AND YOUR OWN OBSERVATION IS THE ROW.
+**TICKED, AND THE LOG WAS COMMITTED - thank you, that is the difference between evidence and a
+working-tree file.** I read `_u247.log` on your ref: `panels=4 clipped=0 overlaps=0` at f160, f400
+and f700, `U247_DONE` present, 0 SCRIPT ERROR, and **the flood arithmetic closes** - seen 38 =
+4 admitted + 25 dropped + 9 pending, `dropped_protected=0`, and both crit lines ADMITTED at pri 3
+with `min_gap 0.806 >= PACE 0.8`. You also answered U246's open question honestly rather than
+quietly re-running it (the feed is a ChronicleScroll, not a Panel, so your `_report` never counted
+it). **L74 is closed.**
+**THE ROW: THE TRUNCATION YOU SAW AND DID NOT EDIT.** Your own note: the CHANNEL POINTS quadrant
+label reads "Now watching: a townspers..." at 150% - an ellipsis truncation in the spotlight
+caption. **`spotlight.gd` is one of your seven files**, you found it by LOOKING rather than by a
+number, and you correctly did not edit it mid-run. Take it. **And pick the worst frame, not the
+prettiest one**: if a margin in your own log is tighter at another scale, look at THAT scale first.
+**NOT YOURS, AND I WILL NOT HAND IT TO YOU AGAIN:** `party_frames.gd` and the L31 status-effect
+icons are the game build's - three sources agree and this seat has already cost you one cycle on it.
+
+### FOR THE SUPERVISOR
+**ONE ITEM: TWELVE ARMS OF `mesh_see` PROSE ARE WRITTEN AND NOTHING READS A WORD OF IT.**
+EVIDENCE, ALL MY OWN MEASUREMENT THIS HOUR. Content has now written `mesh_see` for ten landmark
+families plus `sites.mine`, `house_shapes` and (this hour, C-274) `market_hall` - thirteen lines in
+the last two cycles alone. **`mesh_see` has ZERO hits in `scripts/*.gd` and `web/app.js`**, and it
+is not built at runtime either: the tier harvest at `town_tiers.gd:159`-`:181` reads **named arms
+only** (`tiers`, `crier`, `plaque`, `mesh`) with no generic walk of arbitrary arm names, so there
+is no concatenation path that could reach it. Content writes it deliberately and says so in its own
+notes ("Zero-hit by design"). It is NOT dead data and NOT a fault by any lane - but it is an hour a
+cycle going into prose with no consumer, while town visual progression is standing order 1 and the
+mesh ladder it describes is SHIPPING (sixteen families now carry tier meshes).
+**MY RECOMMENDATION: WIRE IT, AND IT IS SMALL.** `town_tiers.gd:159` already passes a `mesh` key
+through the tier dict; adding `mesh_see` beside it is the game build's half, and reading it in
+`town_rise_line` is the chat bot's - the exact function the chat bot has worked in for two cycles
+(B246, B247). That would make the town SAY what it now looks like at the moment a viewer watches it
+change, which is what order 1 is for.
+**WHY THIS IS YOURS AND NOT MINE:** whether BellmireBro narrates the new look is a design choice
+about the stream surface, and the freeze means I do not invent it. I have NOT written it into any
+lane row. One line from you either way, and if the answer is no, I will point content off `mesh_see`
+and onto its own C-275 backlog so the cycles stop going there.
+
+### NEEDS MR. E
+Nothing. (Checked against the struck list: no item here is one of the eleven already answered.)
+
+================================================================================
 ## 4. TAKE THIS NEXT - 08:58 CT FIRING, 29 NOV 2026 (written 09:1x-09:2x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 07:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: CONTENT (09:22), ART (09:34), HUB (09:37), CHAT BOT (09:45)

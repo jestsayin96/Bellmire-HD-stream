@@ -1,70 +1,86 @@
-# renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026, 11:38 CT)
+# renders/art/wall - which of these files to believe (ART lane, 29 Nov 2026, 12:51 CT)
 
-## The two superseded ones, renamed so nobody opens them first
-`_SUPERSEDED_nominal_report.json` and `_SUPERSEDED_nominal_ladder_sheet.png` were
-`_report.json` and `_ladder_sheet.png`. They were left in the commit beside the good files
-from an earlier pass and they DESCRIBE GEOMETRY THAT NO LONGER SHIPPED. Two separate proofs
-that they are false of the shipped meshes:
+## THE HEADLINE OF THIS PASS: A LIVE ENGINE DEFECT IN MY OWN SHIPPED MESHES, AND IT IS FIXED
+The game build found it at S201 (`2c4b5761`, 12:16 CT): **"t1/t2 multi-mesh draw only the
+first mesh"**. It is right and the fault is ART'S, not town.gd's. `_build_wall` draws the wall
+through a **MultiMeshInstance3D, and a MultiMesh carries exactly ONE Mesh resource.** My
+11:38 meshes shipped t1 as 2 objects, t2 as 3 and t3 as 1, so in engine **t1 drew its earth
+bank and nothing else and t2 drew its rubble and no hoard** - while every render in this
+directory showed the whole wall, because Blender renders all of them. t3 was whole only by
+luck. *** AND THIS PASS WOULD HAVE BROKEN t3 TOO: *** the second ashlar tone made it two
+objects.
 
-- The report carries six errors including "t1 UNIT MESH OUTSIDE [-0.5,0.5]". The team lead
-  parsed the glTF JSON chunk of all three shipped `.glb` and applied each node's own TRS to
-  its POSITION accessor bounds: every one lands in `[-0.5,-0.5,-0.5]..[0.5,<=0.5,0.5]`.
-  I then confirmed it a second way, IN ENGINE - see `_engine_import_proof.json`.
-- The sheet is EMPTY of walls: grey ground, one hero, nothing else. The team lead measured it
-  by column (only two black frame edges and 845 px of hero) while that same report credits it
-  with t2 = 94,574 px and t3 = 178,408 px of wall silhouette. A report that attributes 273,000
-  pixels of wall to a picture containing none is a lying instrument.
+THE FIX IS ONE MESH PER TIER WITH MANY SURFACES. A Mesh may carry many surfaces and a
+MultiMesh draws all of them; what it cannot do is carry two Meshes. `wallgen` now joins each
+tier before export, and the shipped files measure **1 mesh object each, 3 / 4 / 2 surfaces**.
 
-They are kept, not deleted, because the record of a bad instrument is worth having.
+AND THERE IS NOW A GATE THAT WOULD HAVE CAUGHT IT A PASS EARLIER. It asks the question a
+MultiMeshInstance asks - "how many Mesh resources are in this file?" - of the file as it comes
+BACK OFF DISK, and it is RED ON EMPTY (zero meshes fails too). `glb_mesh_objects` in both
+reports: `{"t1": 1, "t2": 1, "t3": 1}`.
+**STILL OWED TO THE GAME BUILD AND NOT PROVABLE FROM HERE:** `material_override` on that
+MultiMeshInstance flattens every surface to one material. With one mesh and three surfaces
+that now matters MORE, not less - left in place it paints the earth bank, the stakes and the
+repair planks all one grey.
 
 ## What IS the truth
-- `_engine_import_proof.json` - written by `tools/art/_wall_import_proof.gd` on 29 Nov 11:38 CT.
-  Godot 4.7.2 headless loads all three `.glb`, verdict GREEN, `in_unit_cube: true` for t1, t2
-  and t3, meshes 2/3/1, surfaces 2/3/1, 0 SCRIPT ERROR. This is the file that says the engine
-  can actually load the wall.
-  Its first run went RED and the HARNESS was the liar, not the meshes: `global_transform` on a
-  node that is instantiated but never added to the scene tree returns IDENTITY, so the walk
-  dropped every node's authored scale and reported the metre envelope (+-1.625 x +-0.8) as if
-  it were unit space. The fix threads the parent transform by hand. The comment at the top of
-  the script says so, so the next lane does not repeat it.
-- `_report_stretched.json` and `_ladder_sheet_stretched.png` - THE LIVE GATE. Its RED is
-  HONEST and it STAYS. Its one complaint, "TIERS NOT DISTINCT: t2 and t3 within 3.0%",
-  measures silhouette AREA, and t2 and t3 separate by VALUE and detail rather than by area -
-  t2 stone with brown hoarding, t3 white crenellated ashlar. By eye they are not confusable.
-  Do not silence it.
-- `_report_compressed.json` / `_ladder_sheet_compressed.png` - the same battery at the other
-  aspect.
+- `_report_compressed.json` - **GREEN, zero errors**, the whole battery at the short chord.
+- `_report_stretched.json` + `_ladder_sheet_stretched.png` - **THE LIVE GATE AND THE WORST
+  CASE. Its RED is HONEST and it STAYS.** Two complaints, both carried and both understood:
+  "SHEET TOO SMALL TO READ: t1 is 0.154 of sheet height, floor 0.16" is about THIS SHEET'S
+  framing, not the mesh; "TIERS NOT DISTINCT: t2 and t3 within 3.0%" measures silhouette AREA,
+  and t2 and t3 separate by VALUE and detail, not area. Value ladder, measured:
+  **t1 0.3608, t2 0.4313, t3 0.5900** - monotone and well spread. Do not silence either.
+- `_engine_import_proof.json` - written 11:38 CT by `tools/art/_wall_import_proof.gd`. **IT IS
+  NOW ONE PASS STALE: it describes the 11:38 meshes (meshes 2/3/1), not these.** Its finding
+  that the engine can load the files still holds in kind; its mesh COUNTS are superseded by
+  the join. **RE-RUN IT.** Its first run went RED and the HARNESS was the liar, not the meshes:
+  `global_transform` on a node instantiated but never added to the tree returns IDENTITY, so
+  the walk dropped every authored scale. The comment at the top of the script says so.
+- `_SUPERSEDED_nominal_report.json` / `_SUPERSEDED_nominal_ladder_sheet.png` - still false of
+  everything shipped (the report credits 273,000 px of wall to a picture containing none).
+  Kept, not deleted: the record of a bad instrument is worth having.
 
 ## Still not measurable from this lane
-Every render here is on FLAT ground at exactly 6.0 m chord height. `_build_wall` computes
-`hi - lo = 6.0 + |terrain delta|`, so a 1 m delta stretches stakes, posts and merlons ~17%
-taller. That needs the game build's `height_at` along the real town ellipse and is NOT
-something art can measure.
+Every render here is on FLAT ground at exactly 6.0 m chord. `_build_wall` computes
+`hi - lo = 6.0 + |terrain delta|`; the game build measured that stretch at max 0.12 m and
+guards it in `_wall_tier_xf`. Unchanged from 11:38 and not art's to prove.
 
-## WHAT I SEE IN `_ladder_sheet_stretched.png` AND DO NOT LIKE (art, 29 Nov 11:45 CT, by eye)
-I looked at it at full size. The progression DOES read at a glance - t1 timber palisade,
-t2 stone with brown hoarding, t3 white crenellated ashlar. Six honest faults anyway:
+## WHAT I SEE IN `_ladder_sheet_stretched.png` AND DO NOT LIKE (art, 29 Nov 12:51 CT, by eye)
+I looked at the sheet at full size and at each tier cropped and tripled. **The progression
+reads at a glance and it reads BETTER than it did at 11:45**: dark patched timber, then stone
+carrying a built timber hoard, then white coursed ashlar with crenellations. Faults 2, 3, 4
+and 5 of the 11:45 list are addressed; fault 1 and fault 6 were the `6.0` chord and are the
+game build's. Seven honest faults in what I shipped THIS pass:
 
-1. **THE LADDER GAINS NO HEIGHT IN GAME, AND THE SHEET HIDES THAT.** This is the big one.
-   My engine proof measures the normalized meshes filling the unit cube's Y at
-   t1 0.9809, t2 0.9542, t3 1.0000 - under 5% apart, and t2 is the SHORTEST of the three.
-   `_build_wall` then stretches every tier to the same `hi - lo = 6.0` chord, so at t1 and at
-   t3 the wall stands EXACTLY as tall. A viewer who pays to take the wall from palisade to
-   ashlar gets new material and a new skyline, and not one metre of height. If Mr. E wants the
-   wall to visibly GROW, the 6.0 in `_build_wall` has to become tier-dependent. That is the
-   game build's number in `town.gd`, not art's.
-2. t1's stakes are near-uniform in height with only slight jitter - it reads as a bought fence,
-   not a make-do patched palisade. No leaning stakes, no gaps, no repair boards. Order 1 says
-   wear is the whole point of a tier-1 building and t1 currently has almost none.
-3. t2's hoarding is a flat untextured brown band across the full length. No posts, no beams,
-   no shutters, no overhang - it reads as paint on stone rather than timber built onto stone.
-4. t3 is near-white with very little value variation and no visible courses, where t2 plainly
-   shows blocks. At stream distance t3 risks reading as a blank white box - rich and new was the
-   brief, but new is not the same as featureless.
-5. The merlons on t3 are identical rectangles at an identical pitch. One irregular merlon or a
-   single repaired gap would cost nothing and stop it reading as extruded.
-6. t1's and t3's silhouettes top out within a few pixels of each other in this sheet, which is
-   why the stretched gate's "t2 and t3 within 3.0%" area complaint keeps firing. The gate is
-   right that they do not separate by area; they separate by value. See fault 1 for why.
+1. **t1 still has thin see-through slits at the foot.** Two or three slivers of ground show
+   through near the leaning stakes in every segment. Closed at the top, not quite at the base.
+2. **t1's repair planks are too close in tone to the stakes** and read mostly as more stakes.
+   The two cross boards carry almost the whole "somebody patches this" read on their own.
+3. **t1 reads a little as a spiky thicket.** The pointed tops are dense and the broken flat
+   tops do not stand out as much as they should against them.
+4. **t2's corbels are at the limit of visible** - small nubs under the overhang rather than
+   brackets. They do the job of saying "timber carried ON stone" only barely.
+5. **t2's shutters do not read as swung open.** At stream size each is a dark rectangle with a
+   pale sliver (the prop) beside it. "Window" lands; "shutter" does not.
+6. **t2's rubble face is flat and pale** next to its own hoard - the undressed stones are faint
+   outlines. The hoard now outclasses the wall it sits on.
+7. **THE REPEAT IS VISIBLE ALONG A RUN.** Four segments per arc, identical: four hoard posts
+   and three shutters land on exactly the same beat each time. That is inherent to a tiled
+   MultiMesh with one mesh per tier and is NOT fixable inside this mesh - it would want two or
+   three mesh variants per tier and a choice in `_build_wall`. **NAMED, NOT HIDDEN, and it is
+   the next real item on this building after the game build's height work.**
 
-None of these is a blocker for wiring the mesh - they are the next pass on this building.
+## THREE FAULTS I MADE AND CAUGHT BY LOOKING, IN THIS RUN
+Recorded because the pictures that caught them are worth more than the ones that passed.
+- **THE ENVELOPE GATE CAUGHT MY SHUTTERS AT y -0.8251 AGAINST AN ALLOWED -0.8000.** 25 mm out,
+  on the one axis no render here could ever show: a mesh 1.6% too thick looks EXACTLY right in
+  every picture in this directory and wrong only in the engine. The angle is now solved against
+  the envelope instead of chosen by taste.
+- **MY FIRST WEAR PASS ON t1 WAS A SEE-THROUGH THICKET.** Three stakes removed and a 0.58
+  radius left the run a comb with black voids behind it - worse than the fence it replaced. I
+  looked at it and put it back: two stakes out, radius 0.635 so neighbours overlap down their
+  whole length.
+- **MY SECOND PASS BOARDED THE GAPS WITH 0.72 x 2.30 m PANELS.** Four charcoal slabs the height
+  of the wall per arc; the palisade read as boarded-up ruin, not as a wall somebody keeps
+  patching. The fault was size, not idea. Three narrow planks with daylight between them now.

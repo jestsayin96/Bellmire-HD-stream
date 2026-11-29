@@ -5,19 +5,25 @@
    "design_span_m": [
     3.25,
     1.6,
-    5.886
+    5.89
    ],
    "design_z": [
     -1.0,
-    4.886
+    4.89
    ],
-   "top_m": 4.886,
-   "n_tri": 590,
-   "n_obj": 2,
+   "top_m": 4.89,
+   "n_tri": 638,
+   "n_obj": 1,
+   "n_surface": 3,
+   "parts": [
+    "earth",
+    "stakes",
+    "repairs"
+   ],
    "unit_span": [
     1.0,
     1.0,
-    0.9809
+    0.9816
    ],
    "unit_box": [
     [
@@ -28,18 +34,18 @@
     [
      0.5,
      0.5,
-     0.4809
+     0.4816
     ]
    ],
    "reconstructed_m": [
     3.25,
     1.6,
-    5.886
+    5.89
    ],
    "glb": "assets/buildings/town_wall_t1.glb",
    "glb_ok": true,
-   "glb_mb": 0.065,
-   "import_sibling": false
+   "glb_mb": 0.07,
+   "import_sibling": true
   },
   "t2": {
    "design_span_m": [
@@ -52,8 +58,15 @@
     4.725
    ],
    "top_m": 4.725,
-   "n_tri": 270,
-   "n_obj": 3,
+   "n_tri": 399,
+   "n_obj": 1,
+   "n_surface": 4,
+   "parts": [
+    "rubble",
+    "patch",
+    "hoard",
+    "frame"
+   ],
    "unit_span": [
     1.0,
     1.0,
@@ -78,8 +91,8 @@
    ],
    "glb": "assets/buildings/town_wall_t2.glb",
    "glb_ok": true,
-   "glb_mb": 0.031,
-   "import_sibling": false
+   "glb_mb": 0.045,
+   "import_sibling": true
   },
   "t3": {
    "design_span_m": [
@@ -92,8 +105,13 @@
     5.0
    ],
    "top_m": 5.0,
-   "n_tri": 102,
+   "n_tri": 372,
    "n_obj": 1,
+   "n_surface": 2,
+   "parts": [
+    "ashlar",
+    "ashlar_b"
+   ],
    "unit_span": [
     1.0,
     1.0,
@@ -118,8 +136,8 @@
    ],
    "glb": "assets/buildings/town_wall_t3.glb",
    "glb_ok": true,
-   "glb_mb": 0.012,
-   "import_sibling": false
+   "glb_mb": 0.04,
+   "import_sibling": true
   }
  },
  "L_spread": {
@@ -178,6 +196,11 @@
   "measured_at": "2026-11-29T10:40:29-06:00 CT, Godot 4.7.2 headless"
  },
  "engine": "BLENDER_EEVEE",
+ "glb_mesh_objects": {
+  "t1": 1,
+  "t2": 1,
+  "t3": 1
+ },
  "imported_unit_box": {
   "t1": [
    [
@@ -188,7 +211,7 @@
    [
     0.5,
     0.5,
-    0.4809
+    0.4816
    ]
   ],
   "t2": [
@@ -217,7 +240,7 @@
   ]
  },
  "hero": {
-  "px": 2791,
+  "px": 2790,
   "h_px": 81,
   "w_px": 100
  },
@@ -228,17 +251,17 @@
    "border_alpha_px": 0,
    "silhouette": {
     "t1": {
-     "px": 55590,
-     "h_px": 196,
-     "w_px": 521
+     "px": 50278,
+     "h_px": 193,
+     "w_px": 522
     },
     "t2": {
-     "px": 60203,
-     "h_px": 206,
-     "w_px": 521
+     "px": 59323,
+     "h_px": 202,
+     "w_px": 546
     },
     "t3": {
-     "px": 62069,
+     "px": 61714,
      "h_px": 217,
      "w_px": 416
     }
@@ -246,7 +269,7 @@
   },
   "wide": {
    "path": "renders/art/wall/_wide_compressed.png",
-   "opaque_px": 313828,
+   "opaque_px": 312285,
    "border_alpha_px": 0
   }
  },
@@ -294,25 +317,25 @@
  },
  "silhouette_el0": {
   "t1": {
-   "px": 47514,
+   "px": 44303,
    "h_px": 170,
-   "w_px": 562
+   "w_px": 569
   },
   "t2": {
-   "px": 49197,
+   "px": 49196,
    "h_px": 166,
    "w_px": 835
   },
   "t3": {
-   "px": 49501,
+   "px": 49199,
    "h_px": 174,
    "w_px": 549
   }
  },
  "value_ladder": {
-  "t1": 0.3638,
-  "t2": 0.4247,
-  "t3": 0.5883
+  "t1": 0.3467,
+  "t2": 0.4212,
+  "t3": 0.5801
  },
  "hero_ratio": {
   "t1": {

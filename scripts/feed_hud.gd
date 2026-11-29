@@ -207,6 +207,8 @@ func _vellum() -> Rect2:
 
 ## U217: push the town's level + movement toward the next tier into the Chronicle's town band (2x/second)
 var _town_t := 0.0
+## U251: mock per-building tiers for the Chronicle's tier row (shown only when HudDock.TIER_ROW_ON)
+static var mock_built_tiers: Array = []
 func _push_town(delta: float) -> void:
     _town_t -= delta
     if _town_t > 0.0 or not (_panel is HudDock.ChronicleScroll):
@@ -231,6 +233,8 @@ func _push_town(delta: float) -> void:
         tp["caption"] = String((caps["card"] as Array)[ti])
     if ti >= 0 and ti < (caps["short"] as Array).size():
         tp["caption_short"] = String((caps["short"] as Array)[ti])
+    if not mock_built_tiers.is_empty():
+        tp["built_tiers"] = mock_built_tiers   # U251: MOCK until the snapshot carries per-building tiers
     cs.set_town(tp)
     if absf(cs.band_h() - had) > 0.5:
         _place_chrome()

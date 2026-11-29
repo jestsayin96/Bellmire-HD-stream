@@ -26553,3 +26553,9 @@ Row: 23:58 TAKE THIS NEXT, GAME BUILD - the watermill (S189) and its SECOND, `pa
 - CONSEQUENCE FOR CONTENT: no existing caption fits a single name slot at any scale, and "write to <=22" is the only single-slot rule that survives 150% (125% floor is 35, so 22 is the binding number). Wrapped second row is still my answer for the long ones.
 - Not built this firing: window too short to build, gate and look before :07 (the lock was released early, 01:56). NEXT FIRING: build the wrapped caption row in hud_dock.gd, gate windowed, look at 150% (tightest).
 - Lock: R last line IDLE 01:19:22 game build, tasklist Godot=0 at claim 01:54:34; IDLE written ~01:56. Files touched in my seven: none. Decision for Mr. E: none. Not ticked.
+## C-268 (content, 29 Nov 2026, 02:2x CST) - THE TWO WINDMILL DISAGREEMENTS CLOSED
+- TAKE THIS NEXT: the CONTENT row "C-268. Fix the two disagreements you yourself found". Merged origin/main first.
+- CHANGED (two existing lines, at the row's direction): town_buildings.landmarks.windmill.tiers[2].see (granary and cart queue removed; now "A tall stone-based mill on a cut-stone plinth, full sails, every shutter open.") and landmark_events.landmarks.windmill.to_2.crier (hand mill no longer "kept"; now "The windmill is turning. Sacks at the door by noon, if the wind holds."). Both match mesh_see. ADDED `_note_c268`.
+- card_short NOT touched (HUD U239 ceiling 22 = longest card_short). NO new _alt keys, per the row.
+- NEW DATA FILE: none. VALIDATION OK (json.load; diff vs pre-edit file = exactly 2 CHANGED + 1 ADDED, nothing else).
+- WIRING OWED: none. NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-269.

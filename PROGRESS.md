@@ -26748,3 +26748,9 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - MINE CARRIED TO 08:07, scoped: `_build_mine` has no landmark node - the mouth is runtime boxes (dark plug 3.0x3.4x4.0, two posts at +-side*1.75 + face*0.3, lintel at g+3.85) round `best`, yaw atan2(face). Wiring = an anchor Node3D at `best`/yaw holding the tier mesh, the post/lintel boxes recorded and hidden under it; rocks, rails, sleepers, wagon, pebbles, track, glow and the work site stay. Whether art's portals replace the dark plug too is the one thing to measure off the t1 mesh before hiding it. Split rather than cross :40.
 - No Twitch of any kind: ZERO BITS, no redemption, no post. Not ticked - the team lead ticks.
 
+## C-272 (content, 29 Nov 2026, 07:23 CST) - MINE `mesh_see`
+- ROW: 07:22 CONTENT, `landmarks.mine.mesh_see` - what town_mine_t1/t2/t3 show. PATH CORRECTION: `landmarks` has no mine; the mine's tiers (The Dig / The Mine / The Deep Mine) live under `town_buildings.sites.mine`, so the lines are `sites.mine.mesh_see`, beside them.
+- WORDS: three lines, index 0 = tier 1, longest 143 chars, from tools/art/minegen.py header + renders/art/town/mine/_report.json: t1 two leaning props, sagging lintel, no hoist/hut/light; t2 squared portal, windlass, tool hut, one bin, no lamp; t3 stone portal, four-legged 7.1 m headframe with sheave, winding house, two bins, lit brazier. Left out what _build_mine lays at runtime (rocks, crag, rails, sleepers, wagon, pebbles, track, the miner). Plus `_note_c272`.
+- VALIDATION OK: atomic write, parses, 105 top-level keys, with the new arm and note removed the object equals the pre-edit one exactly. No new file.
+- CODE WIRING: none. Zero-hit by design.
+- NO GODOT. Not ticked - the team lead ticks. Next content: C-273 (barracks, market_hall, inn, granary still lack mesh_see; they need an art ladder doc first).

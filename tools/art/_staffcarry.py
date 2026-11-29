@@ -1,6 +1,7 @@
 """_staffcarry - RENDER THE TIER-5 ARTIFACT STAFF'S CANDIDATE CARRIES ON A POSED BODY.
 
   blender -b -noaudio -P tools/art/_staffcarry.py -- --repo <repo> --gear <gear.gd>
+                       [--model <rel path>] [--res <res:// path>] [--outroot <dir>]
 
 `--gear` is a dump of `origin/main:scripts/gear.gd`, NOT this worktree's copy:
 branch `art` is behind main, and the carry must be read off the engine the game
@@ -41,8 +42,8 @@ import minibossfit as MF     # noqa: E402
 import weaponfit as WF       # noqa: E402
 import gearcarry as GC       # noqa: E402
 
-MODEL = os.path.join("assets", "gear", "artifact", "staff_golden.glb")
-RES = "res://assets/gear/artifact/staff_golden.glb"
+DEFAULT_MODEL = os.path.join("assets", "gear", "artifact", "staff_golden.glb")
+DEFAULT_RES = "res://assets/gear/artifact/staff_golden.glb"
 OUTROOT = os.path.join("renders", "art", "staff")
 
 # The candidates BEYOND the engine's own fallback. A sceptre is carried
@@ -64,9 +65,38 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True)
     ap.add_argument("--gear", required=True)
+    # --model/--res: the carry this harness scores was only ever derivable for
+    # ONE hard-coded path, so the thing the tier-5 staff REPLACES could not be
+    # put through the same instrument. The team lead named that as the cheapest
+    # thing owed on the delivery and it is. The two must move together: a mesh
+    # scored against another path's gear.gd arms would be a number about nothing.
+    ap.add_argument("--model", default=DEFAULT_MODEL,
+                    help="repo-relative mesh to carry (default: staff_golden.glb)")
+    ap.add_argument("--res", default=None,
+                    help="the res:// path gear.gd keys the carry by; REQUIRED "
+                         "whenever --model is given, since both of gear.gd's "
+                         "accessors key on the path and not on the mesh")
+    ap.add_argument("--outroot", default=None,
+                    help="where the renders go (default renders/art/staff); a "
+                         "second model writing into the first one's directory "
+                         "would overwrite a shipped proof")
     a = ap.parse_args(argv)
 
-    eng = GC.carry(a.gear, RES)
+    if (a.model != DEFAULT_MODEL) != (a.res not in (None, DEFAULT_RES)):
+        raise SystemExit("STAFFCARRY FAIL - --model and --res must move "
+                         "together. gear.gd keys held_rot AND hand_scale by the "
+                         "res:// PATH, so scoring mesh %r against path %r would "
+                         "be a carry for a different thing entirely."
+                         % (a.model, a.res or DEFAULT_RES))
+    model = a.model
+    res = a.res or DEFAULT_RES
+    outroot = a.outroot or (OUTROOT if model == DEFAULT_MODEL else
+                            os.path.join("renders", "art", "staff",
+                                         os.path.splitext(os.path.basename(model))[0]))
+    if not os.path.exists(os.path.join(a.repo, model)):
+        raise SystemExit("STAFFCARRY FAIL - %s is not on disk." % model)
+
+    eng = GC.carry(a.gear, res)
     carries = [("engine_fallback", [float(v) for v in eng["held_rot_deg"]],
                 eng["hand_scale"])]
     for nm, hr, hs in EXTRA:
@@ -122,7 +152,7 @@ def main():
     bmn, bmx, bpts = G.world_bounds(body)
 
     before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(a.repo, MODEL))
+    bpy.ops.import_scene.gltf(filepath=os.path.join(a.repo, model))
     new = [o for o in bpy.data.objects if o not in before]
     mesh = [o for o in new if o.type == 'MESH']
     root = [o for o in new if o.parent is None]
@@ -144,7 +174,14 @@ def main():
     # shaft lying forward and the engine's identity carry looked the SAME as
     # the upright one (reach 0.107 vs 0.101) - two carries 90 degrees apart
     # that could not both be right. That near-equality is what gave it away.
-    if not (sz > sx * 3 and sz > sy * 3):
+    axis_ok = (sz > sx * 3 and sz > sy * 3)
+    if not axis_ok and model != DEFAULT_MODEL:
+        print("STAFFCARRY NOTE - %s is NOT built on +Z (span x %.3f y %.3f "
+              "z %.3f). Reported, not fatal: a model from another pack means "
+              "something different by the same held_rot, and that difference "
+              "is part of what it was pointed at to show."
+              % (model, sx, sy, sz))
+    elif not axis_ok:
         raise SystemExit("STAFFCARRY FAIL - reimported shaft is not on +Z "
                          "(span x %.3f y %.3f z %.3f), so it is not built like "
                          "the golden set and every held_rot below would mean "
@@ -176,7 +213,7 @@ def main():
         zs = [p.z for p in wv]
         allpts = bpts + wv
 
-        outdir = os.path.join(a.repo, OUTROOT, name)
+        outdir = os.path.join(a.repo, outroot, name)
         os.makedirs(outdir, exist_ok=True)
         rows, blanks, framed, blind = {}, [], [], []
         for vname, az in WF.VIEWS:
@@ -212,7 +249,7 @@ def main():
                         blanks=blanks, blind_views=blind, frame_clipped=framed,
                         views=rows, outdir=os.path.relpath(outdir, a.repo)))
 
-    rep = dict(model=MODEL, res_path=RES, hero_h=round(hinfo["h"], 3),
+    rep = dict(model=model, res_path=res, hero_h=round(hinfo["h"], 3),
                handslot=[round(v, 4) for v in slot],
                raw_len_y=round(raw_len, 3),
                engine_carry_read_off_main=eng,
@@ -220,7 +257,7 @@ def main():
                             "SHIPPED staff_rare clips 22.7%, staff_B 5.8%, so "
                             "clip==0 is not the bar",
                carries=out)
-    d = os.path.join(a.repo, OUTROOT)
+    d = os.path.join(a.repo, outroot)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "_carry_report.json"), "w") as f:
         json.dump(rep, f, indent=1)

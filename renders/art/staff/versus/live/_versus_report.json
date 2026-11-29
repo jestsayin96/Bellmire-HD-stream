@@ -1,0 +1,270 @@
+{
+ "mode": "live",
+ "subject": "assets\\gear\\artifact\\staff_golden.glb",
+ "replaces": "addons\\kaykit_character_pack_skeletons\\Assets\\gltf\\Skeleton_Staff.gltf",
+ "hero_h": 2.45,
+ "handslot": [
+  -0.491,
+  -0.1069,
+  0.6406
+ ],
+ "engine_carry_read_off_main": {
+  "staff_golden": {
+   "res_path": "res://assets/gear/artifact/staff_golden.glb",
+   "held_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held_rot_arm": "default",
+   "held_rot_arm_index": 4,
+   "held_rot_arms": 5,
+   "hand_scale": 0.6,
+   "hand_scale_arm": "begins 'res://assets/gear/artifact/'",
+   "hand_scale_arm_index": 5,
+   "hand_scale_arms": 10,
+   "consts": {
+    "ADV": "res://addons/kaykit_character_pack_adventures/Assets/gltf/",
+    "KIT": "res://assets/gear/",
+    "DUN": "res://assets/gear/dungeon/",
+    "ART": "res://assets/gear/artifact/"
+   }
+  },
+  "Skeleton_Staff": {
+   "res_path": "res://addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Staff.gltf",
+   "held_rot_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held_rot_arm": "default",
+   "held_rot_arm_index": 4,
+   "held_rot_arms": 5,
+   "hand_scale": 1.0,
+   "hand_scale_arm": "default",
+   "hand_scale_arm_index": 9,
+   "hand_scale_arms": 10,
+   "consts": {
+    "ADV": "res://addons/kaykit_character_pack_adventures/Assets/gltf/",
+    "KIT": "res://assets/gear/",
+    "DUN": "res://assets/gear/dungeon/",
+    "ART": "res://assets/gear/artifact/"
+   }
+  }
+ },
+ "at_identity_carry_world": {
+  "gold": {
+   "span_xyz": [
+    2.001,
+    0.477,
+    0.287
+   ],
+   "verts": 1268,
+   "long_axis_world": "x",
+   "note": "world-space span at held_rot (0,0,0) scale 1.0, NOT the model's own axes"
+  },
+  "skel": {
+   "span_xyz": [
+    2.023,
+    0.762,
+    0.598
+   ],
+   "verts": 1879,
+   "long_axis_world": "x",
+   "note": "world-space span at held_rot (0,0,0) scale 1.0, NOT the model's own axes"
+  }
+ },
+ "panels": [
+  {
+   "name": "today",
+   "why": "Skeleton_Staff.gltf at the carry origin/main gives it TODAY - KINDS['staff'].kit[4] and KINDS['quarterstaff'].kit[4]",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 1.0,
+   "roll_applied": 0.0,
+   "verts": 1879,
+   "checked": 1771,
+   "clip": 414,
+   "ground": 0,
+   "span_xyz": [
+    2.023,
+    0.762,
+    0.598
+   ],
+   "length_in_hand": 0.598,
+   "reach_above_fist": 0.458,
+   "tip_z": 1.098,
+   "clip_pct": 23.4
+  },
+  {
+   "name": "golden_engine_fallback",
+   "why": "staff_golden.glb at the carry origin/main would give it today with the kit path swapped and nothing else changed",
+   "held_rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "verts": 1268,
+   "checked": 1159,
+   "clip": 0,
+   "ground": 0,
+   "span_xyz": [
+    1.201,
+    0.286,
+    0.172
+   ],
+   "length_in_hand": 0.172,
+   "reach_above_fist": 0.086,
+   "tip_z": 0.727,
+   "clip_pct": 0.0
+  },
+  {
+   "name": "golden_up_roll00",
+   "why": "staff_golden.glb at the carry the 29 Nov delivery recommends - needs a held_rot row in gear.gd, which is the GAME BUILD's change",
+   "held_rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "hand_scale": 0.6,
+   "roll_applied": 0.0,
+   "verts": 1268,
+   "checked": 1159,
+   "clip": 102,
+   "ground": 0,
+   "span_xyz": [
+    0.171,
+    0.17,
+    1.2
+   ],
+   "length_in_hand": 1.2,
+   "reach_above_fist": 1.072,
+   "tip_z": 1.712,
+   "clip_pct": 8.8
+  }
+ ],
+ "views": {
+  "today": {
+   "front": {
+    "moved": 12425,
+    "opaque": 102642,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "side": {
+    "moved": 9063,
+    "opaque": 79984,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "back": {
+    "moved": 11198,
+    "opaque": 103657,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   }
+  },
+  "golden_engine_fallback": {
+   "front": {
+    "moved": 2610,
+    "opaque": 94585,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "side": {
+    "moved": 1124,
+    "opaque": 79783,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "back": {
+    "moved": 2440,
+    "opaque": 95397,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   }
+  },
+  "golden_up_roll00": {
+   "front": {
+    "moved": 1989,
+    "opaque": 93329,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "side": {
+    "moved": 2023,
+    "opaque": 79783,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   },
+   "back": {
+    "moved": 848,
+    "opaque": 94171,
+    "weapon_verts_outside_frame": 0,
+    "frame_outside_all": 0,
+    "blind": false
+   }
+  },
+  "_iou": {
+   "front": {
+    "today_vs_golden_engine_fallback": 0.1575,
+    "today_vs_golden_up_roll00": 0.0001,
+    "golden_engine_fallback_vs_golden_up_roll00": 0.0
+   },
+   "side": {
+    "today_vs_golden_engine_fallback": 0.0924,
+    "today_vs_golden_up_roll00": 0.0057,
+    "golden_engine_fallback_vs_golden_up_roll00": 0.0
+   },
+   "back": {
+    "today_vs_golden_engine_fallback": 0.1586,
+    "today_vs_golden_up_roll00": 0.0,
+    "golden_engine_fallback_vs_golden_up_roll00": 0.0
+   }
+  }
+ },
+ "sheet": "renders\\art\\staff\\versus\\live\\_versus_sheet.png",
+ "sheet_px": [
+  2304,
+  2304
+ ],
+ "sheet_differing_px": 304966,
+ "iou_same_threshold": 0.9,
+ "wear": {
+  "front": {
+   "incumbent_moved": 12425,
+   "artifact_moved": 1989,
+   "presence_ratio": 0.16
+  },
+  "side": {
+   "incumbent_moved": 9063,
+   "artifact_moved": 2023,
+   "presence_ratio": 0.223
+  },
+  "back": {
+   "incumbent_moved": 11198,
+   "artifact_moved": 848,
+   "presence_ratio": 0.076
+  }
+ },
+ "reds": [
+  "WEAR/front FAIL - the tier-5 artifact moves 1989 px where the enemy stick it replaces moves 12425: presence ratio 0.160. The viewer is paying months of points for a SMALLER object.",
+  "WEAR/side FAIL - the tier-5 artifact moves 2023 px where the enemy stick it replaces moves 9063: presence ratio 0.223. The viewer is paying months of points for a SMALLER object.",
+  "WEAR/back FAIL - the tier-5 artifact moves 848 px where the enemy stick it replaces moves 11198: presence ratio 0.076. The viewer is paying months of points for a SMALLER object."
+ ],
+ "clip_control_note": "clip is REPORTED not gated: shipped staff_rare clips 22.7% of checked verts at its own engine carry, staff_B 5.8% (_scale_sweep.json)",
+ "verdict": "RED"
+}

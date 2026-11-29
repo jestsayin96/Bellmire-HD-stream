@@ -1962,3 +1962,22 @@ IDLE 2026-11-28T15:56:03-06:00 - HUD U229: two windowed 150% feed probes (LEVEL 
 RUNNING 2026-11-28T16:08:03-06:00 (game build S180; claim 2026-11-28T16:08:03-06:00, cap claim+25 = 2026-11-28T16:33:03-06:00, DECLARED FINISH 2026-11-28T16:33:03-06:00 - released by :40)
 
 IDLE 2026-11-28T16:25:47-06:00 - game build S181 (my claim line said S180; it is S181): hub_actions live red-proof HUB_LIVE OK 8/8 + empty-PATCH-body fix; claim 16:08:03, cap 16:33:03, released inside it. My Godot exited. No Twitch test, ZERO BITS. (game build)
+
+RUNNING 2026-11-28T16:41:57-06:00 (QA tester; gate batteries headless; claim 2026-11-28T16:41:57-06:00, DECLARED FINISH 2026-11-28T16:49:57-06:00 - before the :52 HUD window; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T16:50:04-06:00 - QA tester: gates run headless; my Godot exited (killed at cap); tasklist checked. No Twitch, ZERO BITS. (QA tester)
+
+RUNNING 2026-11-28T16:53:17-06:00 (HUD U230 windowed 150% probe; claim 2026-11-28T16:53:17-06:00, DECLARED FINISH 2026-11-28T17:00:17-06:00; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T16:54:55-06:00 - HUD U230: windowed 150% probe done (feed owned, cap=2: LEVEL UP painted); my Godot exited, tasklist checked. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-28T16:55:21-06:00 (HUD U230 headless parse + trim logic test, no UI; claim 2026-11-28T16:55:21-06:00, DECLARED FINISH 2026-11-28T16:59:21-06:00; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T16:55:58-06:00 - HUD U230: headless parse + trim test done; my Godot exited, tasklist checked. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-28T16:58:24-06:00 (chat bot B229 owed gate: COMMANDS_DOC + L14_TEST headless; claim 2026-11-28T16:58:24-06:00, cap claim+25 = 2026-11-28T17:23:24-06:00, DECLARED FINISH 2026-11-28T17:02:24-06:00 - clear of the game build :07; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T16:58:46-06:00 - chat bot B229: owed gate run, both halves green (COMMANDS_DOC OK wrote 40; L14_TEST OK 27 checks). Claim 16:58:24, cap 17:23:24, declared finish 17:02:24, released inside it and clear of the game build :07. My Godot exited. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-28T17:08:44-06:00 (game build; claim 2026-11-28T17:08:44-06:00, cap claim+25 = 2026-11-28T17:33:44-06:00, DECLARED FINISH 17:32 CST; no Twitch, ZERO BITS)
+IDLE 2026-11-28T17:31:28-06:00 - game build S182: HALL_T3_FITS flipped after in-Godot L9 render; townwalk PASS; my Godot exited. Claim 17:08:44, cap 17:33:44, declared 17:32. No Twitch, ZERO BITS. (game build)

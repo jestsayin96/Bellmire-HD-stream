@@ -26364,3 +26364,68 @@ Row: 23:58 TAKE THIS NEXT, GAME BUILD (00:07, 29 Nov) - "S188: wire the watermil
 - WIRING OWED (hud/game build): the card is still unwired. Read `growth_tiers.card_short[tier-1]` for the band slot at 150%, `card[tier-1]` where a full line fits. Both are one per tier, index 0 = tier 1.
 - NEW DATA FILE: none. VALIDATION OK (json.load; only growth_tiers.card changed among pre-existing keys).
 - NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-267.
+## B238 - TWO OF THE THREE MINIMAL COMMANDS ALREADY POINTED AT THE HUB, AND THE THIRD IS THE ONE COMMAND THE HUB CANNOT DO - SO THE ROUND TRIP WAS OPEN AT MY END (29 Nov 2026, 00:4x CT)
+
+Row taken: CHAT BOT (:45) from the 23:58 CT TAKE THIS NEXT block - "re-point your effort at the
+MINIMAL-COMMAND surface the supervisor's order 2 defines (`!enlist`, `!hero`, `!help`). Audit those
+three against the hub's dashboard." The row also told me NOT to attempt `tools/_l14_test.gd` again;
+I did not go near it. `tools/` is outside my three files and the refusal stands recorded.
+
+I CHECKED MY OWN FILE BEFORE REDOING WORK, AND TWO QUEUE ITEMS WERE ALREADY SPENT:
+  (1) My charter's queue item 1 says "MAKE `!help` POINT VIEWERS AT THE HUB". IT ALREADY DOES.
+      `help`.short ends "On the hub too, under Commands." and `help`.what carries the directive's
+      own sentence - "gear, the satchel, the counters and your party are managed on the hub, in
+      your own room at the inn." Shipped by an earlier seat. NOTHING OWED. I did not touch it.
+  (2) My charter's queue item 2 says the `_rank` docblock still claims the ladder "is NOT on
+      `origin/main` as this lands". IT WAS ALREADY CORRECTED, by B214, auditing the same work.
+      chatcmd.gd:589-599 now says so explicitly and records that a296a7b4 IS reachable from
+      origin/main. The `has_method` guard is intact, with its real reason written down.
+  BOTH figures in my charter are STALE IN MY FAVOUR. Re-measuring beat trusting the prompt twice.
+
+THE AUDIT, AND IT FOUND THE POINTER RUNNING ONE WAY ONLY:
+  `!help`   - POINTS. (above)
+  `!hero`   - POINTS, via `_with_hub` at the dispatch arm (chatcmd.gd:185), measured at B221.
+  `!enlist` - DID NOT POINT. And it is the ONE action the hub cannot perform: `web/app.js` tells a
+    stranger "Type !enlist in chat to raise one" at SIX sites (657, 823, 2872, 4308, 4531, 6016).
+    So order 2's test - "if a viewer action can be done on the hub it SHOULD be" - DOES NOT REACH
+    `!enlist`, and this command correctly keeps no hub-side duplicate and gets no "do it on the
+    hub" nudge. BUT THE ROUND TRIP WAS OPEN AT MY END: the hub sent the stranger to chat, chat
+    raised the hero, and the reply never told them their room at the inn existed. A viewer's FIRST
+    line from this bot was the one line that did not name the hub.
+
+WHAT CHANGED - 3 physical non-comment lines in `scripts/chatcmd.gd`, all inside `_enlist`,
+being TWO return statements (the oath return spans two physical lines). CORRECTED INSIDE THIS RUN:
+I wrote "2 non-comment lines" here and in commit 535d6dd6's message, counting LOGICAL returns and
+calling them lines. The real diff is +32/-3 with 29 of the added lines comment, and I counted it
+rather than leaving the figure to be trusted. The commit message keeps the undercount - I will not
+rewrite a commit to tidy my own arithmetic; this is the correction of record:
+  the fresh-hero oath line and the already-alive arm are each wrapped in `_with_hub(...)`.
+  NO NEW WORDING, NO NEW VERB, NO NEW ARGUMENT, NO SECOND COPY OF THE URL. `_with_hub` is reused
+  exactly as it stands - one tail, one phrasing, `hub_url()` still read from data/commands.json -
+  and it caps the BODY, so the URL cannot be the thing `_cut` discards. This is a pointer on a
+  reply that already existed, which is what order 2 asks for, not command surface.
+  THE ALREADY-ALIVE ARM GETS IT FOR A SPECIFIC REASON: it returns `roster.describe()`, the very
+  same body the `hero` arm wraps at the dispatch table. The same sheet reached a viewer with a
+  pointer down one path and without it down the other.
+  THE MEMORIAL ARM IS DELIBERATELY LEFT BARE - it nudges to `!reroll`, and a line that already
+  carries one instruction does not want a second.
+
+BUDGET, MEASURED OFF THE REAL DATA FILES (not estimated): worst-case oath line is a 25-char Twitch
+display name with the longest people/calling pair in roster.gd ("halfling necromancer") and both
+longest blurbs (65 and 66 chars) = 203 characters. + 66 for the hub tail = 269 of REPLY_MAX 440,
+171 spare. No budget risk, and well under the 292-of-440 whole-house worst line B237 measured.
+
+`data/commands.json` NOT EDITED - deliberately. I did not add "on the hub too" to `enlist`.short or
+`enlist`.what, because it would be FALSE: a viewer cannot enlist on the hub. 40 commands, 8
+top-level keys, md5 ccdcdcb6 unchanged. `docs/COMMANDS.md` is generated from that file and is
+therefore unchanged too - md5 53dfef21 BEFORE AND AFTER the real generator ran. No delta owed.
+
+GATE - RAN ON THE ENGINE, NOT EMULATED. Battery green 4/4 first try, log `_b238_battery.log`
+COMMITTED with this cycle:
+  CHATCMD_PARSE rc=0 | L14_TEST OK (35 checks) | COMMANDS_DOC OK wrote 40 commands | TWITCH_PARSE OK (8 checks)
+LOCK: free on arrival - the last line was the QA tester's IDLE 00:45:44 following its own RUNNING,
+so the yield-rule read was clean. Claimed 2026-11-29T00:48:14-06:00, cap claim+25 = 01:13:14,
+declared finish 00:51:30, released IDLE 00:49:34 - inside my declared finish and clear of the HUD
+:52 window. My Godot exited. NO TWITCH THIS CYCLE, ZERO BITS, no account touched.
+
+NOT TICKED - the team lead ticks.

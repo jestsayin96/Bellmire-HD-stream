@@ -377,6 +377,35 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> Str
         _:
             return _spot(uid, "points", Spotlight.POINTS_S, "redeemed Spotlight")
 
+## ---- B238: THE AUDIT OF THE THREE MINIMAL COMMANDS (row of 23:58 CT, 28 Nov; DIRECTIVE
+## sup-nov27-2340 "the hub is the primary interface, not chat"). I audited `!enlist`, `!hero` and
+## `!help` against the hub's own dashboard and found TWO of the three already pointing and the
+## THIRD pointing the wrong way round.
+##   `!help` - POINTS ALREADY. `help`.short ends "On the hub too, under Commands." and `help`.what
+##     carries the directive's own sentence ("gear, the satchel, the counters and your party are
+##     managed on the hub, in your own room at the inn"). Nothing owed; the queue row that asked
+##     for this was asking for work already shipped, and I checked the file before redoing it.
+##   `!hero` - POINTS ALREADY, through `_with_hub` at the dispatch arm (B221 measured it).
+##   `!enlist` - DID NOT POINT, AND IT IS THE ONE COMMAND THE HUB CANNOT DO. `web/app.js` tells a
+##     stranger "Type !enlist in chat to raise one" in FIVE separate places (657, 823, 2872, 4308,
+##     4531, 6016 - six sites, five wordings). So the directive's test ("if a viewer action can be
+##     done on the hub it SHOULD be") does NOT reach `!enlist`: enlisting is the one action the hub
+##     routes INTO chat, which is why this command keeps no hub-side duplicate and gets no
+##     "do it on the hub" nudge. BUT THE ROUND TRIP WAS OPEN AT THIS END: the hub sent the stranger
+##     to chat, chat raised the hero, and the reply never told them their room at the inn existed.
+##     A viewer's FIRST line from this bot was the one line that did not name the hub.
+## THE FIX IS THE EXISTING IDIOM AND NO NEW WORDING. `_with_hub` is reused UNCHANGED - one tail,
+## one phrasing, one copy of the URL (still `hub_url()` out of data/commands.json), and it caps the
+## BODY so the URL cannot be the thing `_cut` discards. THIS IS NOT NEW COMMAND SURFACE: no verb,
+## no argument, no hub-side duplicate - it is a pointer on a reply that already existed, which is
+## what order 2 asks for. Measured off the real data files, worst case: a 25-char display name with
+## the longest people/calling pair ("halfling necromancer") and both longest blurbs is 203
+## characters, + 66 for the tail = 269 of REPLY_MAX 440, 171 spare. No budget risk.
+## THE ALREADY-ALIVE ARM GETS IT TOO, for one reason: it returns `roster.describe()`, the very same
+## body the `hero` arm wraps in `_with_hub` at the dispatch table. The same sheet reached a viewer
+## with a pointer down one path and without it down the other. The memorial arm is deliberately
+## LEFT BARE - it nudges to `!reroll`, and a line that already carries one instruction does not
+## want a second.
 func _enlist(user_id: String, display: String, cls: String, species := "") -> String:
     # L5: !enlist <class> <species>, either way round ("!enlist dwarf knight" too)
     if Roster.SPECIES.has(cls) and (species == "" or Roster.CLASSES.has(species)):
@@ -387,15 +416,15 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
         return "No such people in the valley. Try: %s." % ", ".join(Roster.SPECIES.keys())
     var h := roster.get_hero(user_id)
     if not h.is_empty() and roster.is_alive(user_id):
-        return roster.describe(user_id)
+        return _with_hub(roster.describe(user_id))
     if not h.is_empty():
         return "%s lies in the memorial. !reroll to raise a new hero." % h["name"]
     if display == "":
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
     var sp := Roster.species_of(nh)
-    return "%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
-        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]]
+    return _with_hub("%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
+        nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]])
 
 func _delve(user_id: String) -> String:
     var gate := _needs(user_id, func(): return "ok")

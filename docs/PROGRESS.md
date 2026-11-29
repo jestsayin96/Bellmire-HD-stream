@@ -5373,3 +5373,26 @@ both carried items are closed; please strike them. Took (c).
 - Not done: (d) bow floor offenders.
 - Gates: parse 0 errors (x2); OFFFLOOR_VERDICT OK 0 of 2148, and 0 of 1955 re-run on the final code; TWITCH_PARSE OK (8 checks); TOWNWALK
   in_solid=0/17528 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.
+
+## D-cycle - S199 THE MINE READS AT THE WIDE SHOT - OUR OWN REAR ROCKS STAND DOWN WHILE A TIER MESH SHOWS, 2026-11-29 10:08-10:2x CST (game build)
+Row (TAKE THIS NEXT, 09:58 block, GAME BUILD 10:07 row (b)): the second half of S197, read that way by the lead.
+- town.gd `_build_mine`: the 16-rock loop is unchanged (same rng draws, same seed 77, same positions),
+  but the crag (i >= 12) and every shoulder with |sx| < 5.5 m - the ones standing behind the works'
+  footprint - now go into `_mine_rear` (9 rocks). `_show_mine_tier` hides them whenever a tier mesh
+  shows and shows them again when none does (flag off / load failure = the S197 boxes AND the full
+  rock face, exactly as before). The outer shoulders (|sx| >= 5.5) stay and still frame the mouth.
+  None of these rocks is solid (`_spawn_raw` default), so nav/solid_at are untouched.
+- `tools/_s199_mine_wide.gd` (S197's shot + a rear check): **S199_MINE OK t1/t2/t3 in order, rear=9
+  hidden_per_level=[9, 9, 9]** - goes RED if nothing is tracked (rear=0) or any level leaves a rock up.
+  Rendered and LOOKED at the WIDE framing (renders/cycles/20261129_s199/wide_level1/5/9 beside
+  S197's wide_level9): before, L9 was a rock pile with a sliver of frame; now L1 is a slim timber
+  frame between two boulders, L5 a heavier squared portal, L9 a tall headframe with its sheave and
+  the pale stone portal standing clear. The three levels are now different pictures at the wide shot.
+- **WHAT THE PICTURE STILL SHOWS:** the t2 tool hut/windlass is small at this distance - the L5 change
+  is carried mostly by the portal; and with the crag gone the mine reads as works between boulders
+  rather than a hole in a hillside. If art wants a rock face that sits BEHIND the headframe rather
+  than over it, that is a shaping question for art; the engine side is done.
+- Gates: parse 0 errors; OFFFLOOR_VERDICT OK 0 of 2229; TWITCH_PARSE OK (8 checks); TOWNWALK
+  in_solid=0/18877 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.
+- Not done (carried from the same row): (c) staff_golden carry for assets/gear/artifact/, (d) bow floor
+  offenders. (MAX_ROWS and solo_ask were closed at S168 - S198 said so.)

@@ -309,6 +309,7 @@ var _mine_node: Node3D = null
 var _mine_mesh: Node3D = null
 var _mine_path := ""
 var _mine_proc: Array = []
+var _mine_rear: Array = []                       # S199: crag + inner rear shoulders that bury the t2/t3 works
 var _mine_glow: Node3D = null
 ## S184: the market wears art's FOUR-stage ladder (assets/buildings/town_market_t1..t4.glb,
 ## marketbuild.py, docs/art/TOWN_MARKET_STAGES.md; one shared footprint-centre pivot). The stage
@@ -1588,6 +1589,9 @@ func _show_mine_tier(lv: int) -> void:
             (c as Node3D).visible = path == ""
     if is_instance_valid(_mine_glow):
         _mine_glow.visible = path == "" or path.ends_with("_t3.glb")
+    for r in _mine_rear:
+        if is_instance_valid(r):
+            (r as Node3D).visible = path == ""
     if path == "":
         return
     _mine_mesh = (ps as PackedScene).instantiate()
@@ -3073,6 +3077,7 @@ func _build_mine(wood: Material) -> void:
     var ge := _gate(1.0)
     var rng := RandomNumberGenerator.new()
     rng.seed = 77
+    _mine_rear.clear()
     # walk out from the east gate until the ground has risen into a hillside
     var best := Vector3.ZERO
     var a := deg_to_rad(-38.0)
@@ -3106,7 +3111,11 @@ func _build_mine(wood: Material) -> void:
         var rp := best + side * sx - face * back
         var sc := rng.randf_range(1.8, 3.2)
         var nm: String = ["Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3"][rng.randi() % 3]
-        _spawn_raw(NATURE, nm, Vector3(rp.x, height_at(rp.x, rp.z) - 0.8 + lift, rp.z), rng.randf_range(0, TAU), sc)
+        var rk := _spawn_raw(NATURE, nm, Vector3(rp.x, height_at(rp.x, rp.z) - 0.8 + lift, rp.z), rng.randf_range(0, TAU), sc)
+        # S199: the crag and the shoulders standing behind the works' footprint hide the t2/t3 hoist,
+        # hut, headframe and winding house at the wide shot; they stand down while a tier mesh shows.
+        if rk != null and (i >= 12 or absf(sx) < 5.5):
+            _mine_rear.append(rk)
     # the dark mouth and its timber frame
     var dark := StandardMaterial3D.new()
     dark.albedo_color = Color(0.02, 0.02, 0.02)

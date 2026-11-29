@@ -26654,3 +26654,12 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - Errors in log are the known W2 import-cache `town_house_*_t1.glb` load failures (not HUD).
 - Godot lock: claimed 06:53:20 (last line was IDLE QA 06:46:32, tasklist Godot 0), declared finish 07:01, RELEASED 06:54:16 (inside window, 0 Godot procs). Schedule: chat bot did not touch :52.
 - Next: L74's theme half (every panel one designed interface at 100/125/150) has no harness beyond this; take a panel-by-panel look next firing if the lead names nothing newer.
+
+## U245 - HUD 29 Nov 07:52 CT firing: L74 THEME HALF - EVERY PANEL ONE DESIGNED INTERFACE AT 100/125/150, WINDOWED 1920x1080 - NO HUD EDIT, NOTHING FAILED
+- TAKE THIS NEXT gave the HUD "L74's theme half" (06:58 block, HUD 07:52 row). New harness tools/_u245_look.gd: windowed Town.tscn, UiTheme.set_scale 1.0/1.25/1.5, walks every visible PanelContainer/Panel, logs rects, flags off-screen clips and partial overlaps, saves a frame per scale.
+- RESULT: `U245 scale=1.0 panels=4 clipped=0 overlaps=0`, `scale=1.25 ... 0 0`, `scale=1.5 ... 0 0`, U245_DONE. Frames committed: renders/cycles/20261129_u245/s100.png, s125.png, s150.png. Log committed: _u245.log.
+- LOOKED AT s150.png (widest chips, so tightest): DIRECTOR / BITS / SUBSCRIBER / CHANNEL POINTS tags, "Now watching" chips, Chronicle scroll (LV 2 chip + 12-seg bar + "19 to go" + body text) and the 1x Day clock all share one parchment/brown/teal register, one type scale, no clipping, no overlap. Only ellipsis: "Now watching: a townspers..." on the two left/bottom ambient chips - spotlight.gd L21 trims the chip so it stops short of the Chronicle scroll (chip ends x~560, scroll starts x~587), so it is the guard working, not a fault. No edit.
+- Caveat on what the harness cannot see: Panel-count 4 means only PanelContainer/Panel nodes; the leaderboard and feed lines are not populated in an idle Town, so they were covered by U244's FEED_LOAD, not here.
+- Errors in log are the known W2 import-cache town_house_*_t1.glb load failures (not HUD, not mine).
+- Godot lock: first launch 07:53:18 hit "File not found" (my script was written to the wrong filesystem, 0 frames run); relaunched 07:54:36 as a new RUNNING line; RELEASED IDLE 07:55:59 (declared 08:03, cap 08:07). Godot procs 0. Chat bot released 07:48:17 before my window - :52 was free, schedule fine.
+- Next: L74 closed on its theme half unless the lead names something newer; if nothing is named, populate leaderboard + feed with live data and look at them at 150% in one frame.

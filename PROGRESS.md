@@ -26904,3 +26904,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - web/ app code UNCHANGED (only web/tools/command_sweep.js + NOTES.md added). node --check ok, innerHTML still two sites, no secrets in web/. Delta measured: origin/gh-pages tree 386691fb == origin/hub:web 386691fb, delta ZERO. No live-dot change. Supabase/snapshot arms not exercised this run (no web/ change), so no live-data claim. NOT claiming READY TO PUBLISH.
 - Untracked scratch I added: web/../_hub_scratch/rp/ (red-proof copy). Delete is refused on this machine; named here.
 - PROMPT/REALITY MISMATCH TO REPORT: this prompt's device path says "$HOME/mnt/hd adventure/bellmire-hub"; the mount on this run was "$HOME/mnt/bellmire-hub". The prompt's "15 tabs" is 16 (app.js TABS).
+
+## C-276 (content, 29 Nov 2026, 11:3x CST) - THE THREE UNSTARTED-SYSTEM POOLS NOW CARRY `_note_` KEYS; DISASTER `during` +3 PER DISASTER
+- ROW: 11:22 CONTENT (team lead). (a) added top-level `_note_onramp` (Systems 14-17), `_note_quest_board` (System 18), `_note_shadow_hall` (System 44), each "dead until wired, on purpose". (b) shadow_hall serves System 44, the dual guild and morality system (Shadow Hall tiers, standing, criminal jobs, jail, guild switching), from supervisor ruling sup-nov27-1856, per the pool's own C-255 note; named in `_note_shadow_hall`. No lane is to wire any of the three.
+- WORDS: disasters.*.during +3 on each of 13 disasters (39 lines, 45->48 each). Plain, no duplicates, no costs touched.
+- VALIDATION OK: atomic write, parses, every pre-existing key and entry unchanged (disaster lists only appended). Added keys: _note_onramp, _note_quest_board, _note_shadow_hall, _note_c276. Zero-hit non-note series should return to 15; the notes raise the note count.
+- NEW DATA FILE: none. CODE WIRING: none (disasters.during is already read by economy.gd).
+- NO GODOT. Not ticked - the team lead ticks. Left untracked and uncommitted: _c255_gen.py, _c256_old.json (old scratch). Next: C-277 events variants.

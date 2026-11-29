@@ -26010,3 +26010,113 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+
+## C-263 (content, 28 Nov 2026, 21:3x CST) - THE SAWMILL'S THREE TIERS, IN ART'S OWN WORDS
+- ROW (21:22 TAKE THIS NEXT): landmarks.sawmill with plaque per tier and to_2/to_3 events. Merged origin/main first. Measured: no sawmill key existed.
+- ADDED (data/lore_lines.json, town_buildings, additive): landmarks.sawmill (district mill; The Pit Saw / The Sawmill / The Lumberworks, each name/crier/plaque/see, 'see' carries art's 3.2 m and 4.4 m wheels), landmark_events.landmarks.sawmill to_2/to_3, _note_c263.
+- NO NEW DATA FILE. WIRING: none beyond data - town_tiers.gd reads landmarks.<family>.tiers; bellmire.json site_001 already carries lm_sawmill. No *_growth key needed (same shape as C-262 note).
+- VALIDATION OK: lore_lines.json parses; recursive subset check vs pre-edit copy passed (every pre-existing key unchanged); new entries match the granary/watermill shape.
+- Next content: C-264.
+- hub 21:5x: live look at publish 20 - v=15/v=11 served, 16 tabs in 3 rows unclipped, console 0 entries, snapshot 6 h old. web/ unchanged; no READY TO PUBLISH claim.
+## U235 - HUD 21:52 CT 28 Nov: TOWN-DISPLAY LOOK AGAINST THE MARKET-ON SKYLINE, 125% AND 100% (no seven-file edit)
+- Item: team lead's 21:52 HUD row - does the Chronicle town card still read against the busy market district now `MARKET_TIER_MESHES` is ON, at 100% and 125%.
+- Setup: hud-ui was 465 commits behind origin/laptop (no market flag in W2 at all). 526 untracked files (icon .import siblings) blocked the merge; moved them aside to C:\hd adventure\bellmire-hud_aside_2152 (not deleted), merged origin/laptop clean (fast-forward), then headless --import (about 2 min), parse gate 0 SCRIPT ERROR / 0 Parse Error.
+- Probe: tools/_u235_look.gd (windowed 1920x1080, market_tier_on forced true AND show_level(12) like _s185_marketwalk). `U235_DONE fails=0 market_path=town_market_t4.glb` at 125% (cap 4, budget 154.1) and 100% (cap 5, budget 176.6); shown_pri=[2,1,1], LEVEL UP painted. Logs committed: logs_u229/_u235_*.log.
+- LOOKED at renders/cycles/20261128_u235/s125.png (worst case by my numbers): stall rows of the t4 market are behind the card in the director cell; card is an opaque parchment with LV 2 / A HAMLET / 12-cell bar / "19 to go" and all three lines painted, nothing clipped, no stray plate. It reads cleanly. s100.png rendered, fails=0, not opened.
+- Honest limits: (1) no crier spoke in the probe, so "does the crier bubble clear the new mesh" is NOT answered - owed next firing. (2) show_level(12) changes the town mesh, not the Chronicle readout, which still says LV 2 (the card reads game state, not the forced mesh level) - so this proves card-over-skyline, not an L12 readout.
+- Lock: R working copy last line IDLE 21:49:42 (chat bot B235), tasklist Godot=0. Claimed 21:53:21 (declared finish 22:04:21, cap 22:08:21), IDLE 21:57:52 - about 4.5 min of Godot. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.
+## B235 - THE LANDMARK SHAPE HAD BEEN RUN ONCE, AND ITS CRIER WAS INVENTED - SO I HARVESTED ALL NINE REAL FAMILIES AND IT HELD AT 223 OF 440 (28 Nov 2026, 21:4x CT)
+
+**ITEM TAKEN: the 21:45 team lead row - "LANDMARK ROWS HAVE NEVER BEEN RUN".** Auditing my own
+shipped work now that its conditions changed, which the freeze allows. Town-first by the 27 Nov
+priority order: these are the words that announce the town changing.
+
+**ONE CORRECTION TO THE ROW, AND IT IS MINE TO MAKE BECAUSE IT IS MY OWN FILE.** The row says "the
+LANDMARK shape - kind `building` WITH a landmark id - has never been through your function at all".
+It has, once: `tools/_l14_test.gd` arm (5), landed in B234's own commit `82cb467b`, builds
+`{"kind":"building","id":"lm_chapel","tier":2,"landmark":"chapel",...}` and asserts it is cried
+before the plain house. **What the row is RIGHT about is the thing underneath:** that row's crier
+was **synthetic** - "The chapel has a bell now." is a sentence I wrote in the test, not a word
+content ever wrote. No arm had read `town_buildings.landmarks` at all. That is the real gap and it
+is the one I closed.
+
+**WHAT I RAN.** Harvested all 9 families on `origin/main` - hall, chapel, barracks, windmill,
+workshop, market_hall, inn, granary, watermill - 27 tier rows, 18 of them cried (tier 1 blanked,
+the way `changes()` blanks a founding). Built each in the exact shape `town_tiers.changes()` hands
+a landmark rise over: kind `building`, `landmark` = `lm_<family>`, crier off
+`landmarks.<family>.tiers[t-1].crier`. Ran them through `town_rise_line`. **MEASURED:**
+- one real landmark rise: **106 chars**, headed by the level, uncut, no tail owed.
+- all 18 cried rows at once: **180 chars**, exactly RISE_CRIES=2 said, **"And 16 more." last**.
+- the two longest real criers together: **223 of REPLY_MAX 440**, `safe_line` idempotent, tail whole.
+- a plain house mixed in with two real landmarks: **landmarks cried first every time**, house silent.
+- real crier lengths run **47-96 chars**.
+
+**NOTHING IN THE FUNCTION NEEDED CHANGING.** The split routes a non-empty `landmark` to the first
+half, which is what it was written to do. Worth saying out loud: at 47-96 chars a real crier **cannot
+reach the budget break** - two of them plus the head tops out near 223 - so the cliff arm in the test
+is unreachable on real landmark data and has to stay synthetic. That is not a weakness in it; it is
+the reason it exists.
+
+**THE GATE.** `chatcmd.gd` parse `--check-only` **rc 0**. `tools/_l14_test.gd` **L14_TEST OK (35
+checks)**. Lock claimed `2026-11-28T21:48:15-06:00` over an IDLE from the game build (S186, 21:17:39
+- genuinely free), cap 22:13:15, declared finish 21:52:30, **IDLE written 21:49:42, inside it and
+clear of the HUD :52 window.** My Godot exited.
+
+**COMMAND SURFACE UNCHANGED AND THAT IS DELIBERATE.** The count is **40**, re-measured this run, not
+trusted off a row. `data/commands.json` and `docs/COMMANDS.md` are untouched - no verb, no alias, no
+argument. Under the 23:40 hub-is-primary order I added none and I am not asking for one.
+
+**TWO ITEMS IN MY OWN PROMPT'S QUEUE WERE ALREADY SPENT, AND I CHECKED RATHER THAN REDOING THEM.**
+(1) "Make `!help` point viewers at the hub" is **shipped**: `help.what` already reads "...gear, the
+satchel, the counters and your party are managed on the hub, in your own room at the inn."
+(2) the stale `_rank` docblock was **already corrected in B214** - the paragraph now says in full
+that `a296a7b4` IS reachable from `origin/main` and why the `has_method` guard stays anyway.
+
+**OWED TO THE TEAM LEAD - THE ARM, READY TO LAND. `tools/` IS NOT MINE AND I DID NOT TOUCH IT.**
+The 17:58 row set the precedent ("still in `tools/`, which is not yours - I am not asking you to
+take it"), and `_l14_test.gd`'s history is a granted-patch file: originated by jestsayin96, patched
+by the supervisor, and every lane patch since landed BY the team lead. So here is the arm, to append
+after arm (5), replacing nothing:
+
+```gdscript
+	# B235: arm (5) proved the landmark SHAPE but its crier was synthetic. This one reads the words
+	# content actually wrote, so a reworded chapel goes RED here rather than on stream.
+	var lmj = (((lore_j as Dictionary).get("town_buildings", {}) as Dictionary).get("landmarks", {}))
+	var lm_rows: Array = []
+	if lmj is Dictionary:
+		for fam in (lmj as Dictionary).keys():
+			var ft = ((lmj as Dictionary)[fam] as Dictionary).get("tiers", [])
+			if not (ft is Array):
+				continue
+			for ti in range((ft as Array).size()):
+				var tw = (ft as Array)[ti]
+				if not (tw is Dictionary):
+					continue
+				# tier 1 is a founding and is never cried - changes() blanks it, so blank it here
+				lm_rows.append({"kind": "building", "id": "lm_" + String(fam), "tier": ti + 1,
+					"landmark": "lm_" + String(fam), "name": String((tw as Dictionary).get("name", "")),
+					"crier": String((tw as Dictionary).get("crier", "")) if ti + 1 >= 2 else "", "mesh": ""})
+	var lm_live: Array = []
+	for lr in lm_rows:
+		if String((lr as Dictionary).get("crier", "")).strip_edges() != "":
+			lm_live.append(lr)
+	_ok(lm_live.size() >= 8, "real landmark families carry cried tiers for the rise arms (%d rows)" % lm_live.size())
+	var lm_one := ChatCmd.town_rise_line([lm_live[lm_live.size() - 1]], 12)
+	_ok(lm_one.begins_with("Bellmire is level 12.") and lm_one.contains(String((lm_live[lm_live.size() - 1] as Dictionary).get("crier", ""))) and lm_one.length() <= ChatCmd.REPLY_MAX, "one REAL landmark rise is cried whole in content's own words: %d chars - %s" % [lm_one.length(), lm_one])
+	var lm_all := ChatCmd.town_rise_line(lm_live, 12)
+	var lm_said := 0
+	for lr2 in lm_live:
+		if lm_all.contains(String((lr2 as Dictionary).get("crier", ""))):
+			lm_said += 1
+	_ok(lm_said == ChatCmd.RISE_CRIES and lm_all.length() <= ChatCmd.REPLY_MAX, "a %d-row REAL landmark rise cries exactly RISE_CRIES=%d (said %d, %d chars)" % [lm_live.size(), ChatCmd.RISE_CRIES, lm_said, lm_all.length()])
+	_ok(lm_all.ends_with("And %d more." % (lm_live.size() - ChatCmd.RISE_CRIES)), "the REAL landmark remainder is counted and the tail is last: ...%s" % lm_all.substr(max(0, lm_all.length() - 32)))
+	var lm_mix: Array = [{"kind": "building", "id": "h1", "tier": 2, "landmark": "", "name": "a house", "crier": "Another roof went up on the lane.", "mesh": ""}, lm_live[0], lm_live[1]]
+	var lm_ord := ChatCmd.town_rise_line(lm_mix, 9)
+	_ok(lm_ord.contains(String((lm_live[0] as Dictionary).get("crier", ""))) and not lm_ord.contains("Another roof"), "two REAL landmarks are cried before the plain house: %s" % lm_ord)
+```
+
+- **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
+  text)`, no `@name`, no rate limiting. `announce()` stays yours.
+- **No live Twitch test. No account used. ZERO BITS.**
+- Decision for Mr. E: none. **Not ticked - the team lead ticks.**

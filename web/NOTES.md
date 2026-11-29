@@ -1203,3 +1203,15 @@ Reads `rank_feed` (v:1: ladder, weights, counts, by_key) from the snapshot and s
 - RED-PROVED on a copy: removing "oil" from the hub COUNTERS makes it print `NOWHERE !oil hub=false engine=true`, "1 of 10 land NOWHERE", rc=1. The real tree: rc=0.
 - Honest limits: the tool proves a control EXISTS on both sides, not that the engine's answer is good. Not offered on purpose: `sell` (engine refuses it in words), the `armory` spelling (alias only). The Satchel tab also has a Wear button that files the same `wear` request.
 - Checks: node --check app.js ok; innerHTML still exactly two page-owned sites (:258, :304); the only hits for outerHTML/insertAdjacentHTML/document.write/eval/new Function are the header comment at app.js:10-11; no secret/service key strings in web/. web/ app code unchanged, so no new gate owed and NOT claiming READY TO PUBLISH.
+
+## v28 - 2026-11-29T11:38:23-06:00 - no app change: the write-path gap list, measured against the engine (row: HUB 11:37 "primary-interface build")
+- ROW PREMISE STALE, MEASURED: the row asks for Twitch OAuth, a per-viewer room and the hub_actions write path. All three have been live since H33 (My Room, PKCE via Supabase Auth, POST /hub_actions) and the engine poller exists. Nothing to rebuild.
+- ROW/ENGINE POINTER STALE: the row and the docblock at scripts/hub_actions.gd:4 name `web/tools/hub_actions_schema.sql`. H40 moved it to `docs/hub/hub_actions_schema.sql` (d239ad5f). Docblock is the game build's file; reported, not edited.
+- WHAT A VIEWER STILL CANNOT DO ON THE HUB, because the engine KINDS (hub_actions.gd:37: wear dye sell buy respec reroll specialize party_invite party_join party_leave) and the table's kind CHECK do not allow it. Each needs game build (KINDS + translate) AND a DDL change to the CHECK; none is web-only:
+  1. sell (kind exists, engine answers "not open yet" - hub hides it); satchel Use and Store (chat only)
+  2. party kick / disband (!party has six subcommands, three are on the hub)
+  3. solo / muster (acts of play; B213b keeps them in chat on purpose)
+  4. accept a quest, read a quest board: no quest data in the snapshot (grep scripts/snapshot_pub.gd: none) and no kind. System 18 unstarted.
+- So the next hub-side work is blocked on engine verbs, not on this lane. Whoever adds a kind: ACTIONS in app.js gets one row (+ command_sweep.js picks it up), and the DDL CHECK must change first or the insert is refused.
+- app.js / style.css / index.html UNCHANGED (still app.js?v=25, style.css?v=16). Checks re-run: node --check ok; innerHTML code sites exactly two (:258, :304); outerHTML/insertAdjacentHTML/document.write/eval/new Function only in the header comment (:10-11); CSP meta present; AUTH_KEY is the anon JWT, no sb_secret/service_role in web/; command_sweep 0 of 10 NOWHERE. Not claiming READY TO PUBLISH.
+- Measured delta: origin/gh-pages^{tree} 386691fb vs origin/hub:web 41621a74 = NOTES.md +7, tools/command_sweep.js +31, nothing else. Nothing substantive unpublished.

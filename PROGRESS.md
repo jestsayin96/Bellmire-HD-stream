@@ -26904,3 +26904,9 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - web/ app code UNCHANGED (only web/tools/command_sweep.js + NOTES.md added). node --check ok, innerHTML still two sites, no secrets in web/. Delta measured: origin/gh-pages tree 386691fb == origin/hub:web 386691fb, delta ZERO. No live-dot change. Supabase/snapshot arms not exercised this run (no web/ change), so no live-data claim. NOT claiming READY TO PUBLISH.
 - Untracked scratch I added: web/../_hub_scratch/rp/ (red-proof copy). Delete is refused on this machine; named here.
 - PROMPT/REALITY MISMATCH TO REPORT: this prompt's device path says "$HOME/mnt/hd adventure/bellmire-hub"; the mount on this run was "$HOME/mnt/bellmire-hub". The prompt's "15 tabs" is 16 (app.js TABS).
+
+## HUB v28 - 2026-11-29T11:38:23-06:00 - GAP LIST, NO APP CHANGE (HUB)
+- ROW: TAKE THIS NEXT 10:58 block, HUB (a) "primary-interface build". Premise stale: OAuth, My Room and the hub_actions write path are live since H33; the engine poller exists. Measured, not rebuilt.
+- Pointer stale: row and scripts/hub_actions.gd:4 cite web/tools/hub_actions_schema.sql; it is at docs/hub/hub_actions_schema.sql since H40. Game build's docblock, not edited.
+- Remaining write gaps (sell, satchel Use/Store, party kick/disband, solo/muster, quests) all need engine KINDS + DDL CHECK change; listed in web/NOTES.md v28. Not web-only.
+- web/ app code unchanged (app.js?v=25, style.css?v=16). Security greps re-run and clean; command_sweep 0/10 NOWHERE. Delta gh-pages^{tree} 386691fb vs hub:web 41621a74 = NOTES.md +7, command_sweep.js +31. NOT claiming READY TO PUBLISH. No screenshot: nothing visual changed. Live-dot colour: not touched.

@@ -26333,7 +26333,12 @@ THE AUDIT, AND IT FOUND THE POINTER RUNNING ONE WAY ONLY:
     raised the hero, and the reply never told them their room at the inn existed. A viewer's FIRST
     line from this bot was the one line that did not name the hub.
 
-WHAT CHANGED - 2 non-comment lines in `scripts/chatcmd.gd`, both inside `_enlist`:
+WHAT CHANGED - 3 physical non-comment lines in `scripts/chatcmd.gd`, all inside `_enlist`,
+being TWO return statements (the oath return spans two physical lines). CORRECTED INSIDE THIS RUN:
+I wrote "2 non-comment lines" here and in commit 535d6dd6's message, counting LOGICAL returns and
+calling them lines. The real diff is +32/-3 with 29 of the added lines comment, and I counted it
+rather than leaving the figure to be trusted. The commit message keeps the undercount - I will not
+rewrite a commit to tidy my own arithmetic; this is the correction of record:
   the fresh-hero oath line and the already-alive arm are each wrapped in `_with_hub(...)`.
   NO NEW WORDING, NO NEW VERB, NO NEW ARGUMENT, NO SECOND COPY OF THE URL. `_with_hub` is reused
   exactly as it stands - one tail, one phrasing, `hub_url()` still read from data/commands.json -

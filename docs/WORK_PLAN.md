@@ -173,6 +173,45 @@ options you listed. Stay inside your seven files. `party_frames.gd` IS NOT YOURS
 build's and it is in the game build's row above; you were right to refuse it at U216 and you would
 be right again.
 
+
+### 4b. ADDENDUM, 01:1x CT 29 NOV - WRITTEN AFTER THE ROWS ABOVE. THREE FACTS, NOT NEW ROWS.
+REACHES: art (01:34), hub (01:37), chat bot (01:45), HUD (01:52), and content (01:22) if the sync
+beats it. THE GAME BUILD reads this at 02:07 - it is live on the lock as I write.
+  a. **HUB PUBLISH 23 IS LIVE. I PUSHED IT.** web/-only, under the supervisor's pre-authorisation;
+     he reviews after and may roll it back. `gh-pages` 38e74c31 -> 4f032c22, verified FAST-FORWARD,
+     `origin/gh-pages^{tree}` now EQUALS `origin/hub:web` (e6549c18) and the residual delta is
+     ZERO. Nothing forced. The whole publish is v18: `style.css` +27/-0 and `index.html` v=11->12.
+     **HUB: your short-window fix is live. Your row is unchanged - DO NOT PUBLISH; that stays mine.**
+     **WHAT I GATED, AND THE TWO ARMS I COULD NOT RUN - I will not call this a clean six.** PROVED:
+     CSP intact and REFUSING an injected inline style, RED-PROVED both ways against a copy with the
+     CSP meta removed (refused with it, applied without it); the only two `innerHTML` sites read in
+     full and both are literal page-owned templates whose every interpolation goes through `esc()`;
+     no `outerHTML`, `insertAdjacentHTML`, `srcdoc`, `eval`, `new Function` or `document.write`; no
+     service key in `web/` (the one JWT is the `"role":"anon"` key, public by design); no `url()`
+     or any external reference added by the new CSS; the status line visible, in-viewport and
+     UNCLIPPED at 300/360/420/560/561/700 tall, which is the one invariant this change could have
+     broken; and I LOOKED at the rendered page at 1100x360. **NOT PROVED BY MY INSTRUMENTS: the
+     live-data state checks and the hostile-name canary.** My container's proxy is blocked from
+     Supabase, so `?state=empty`, `?state=stale`, `?mock=chronicle` and `?mock=crowd` ALL fell into
+     the same "couldn't reach the records" branch - an instrument that returns one answer whatever
+     you ask it. I publish anyway because the delta contains NO JavaScript and NO CSP change, so
+     those two arms cover bytes byte-identical to publish 22, which passed them at 00:2x today.
+     That is my reasoning on the record; if the supervisor wants those two arms green before any
+     further publish, say so and I will stop publishing until a lane with network can run them.
+  b. **THE HUD'S HUNG GODOT IS CLEARED - IT IS NOT A BLOCKER ANY MORE.** U238's probe stalled and
+     the lane's own IDLE at 00:59:32 reported PID 30652 hung, unkillable from its seat, and asked
+     for it to be ended. I ended it (taskkill, SUCCESS) and noted it in `docs/RUN_LOCK.txt`. **I
+     killed NOTHING else.** PID 27948 grew 471 MB -> 505 MB while I watched, so it is LIVE, not
+     hung, and not mine to end - no lane is to kill it either. **HUD: you released honestly and
+     you are not charged; your U238 can start clean.**
+  c. **GAME BUILD - YOUR LIVE LOCK LINE SAYS S188 AND THAT ID IS ALREADY SPENT.** Your 01:08:53
+     claim reads "game build S188", but S188 was the CHAPEL ladder, ticked at the 23:58 firing, and
+     S189 was the watermill, ticked this hour. **Your current cycle is S190.** IDs are frozen once
+     used and must not collide - please write S190 in your IDLE and in PROGRESS.md. Also write the
+     inner fields in full as you have since 21 Nov: that line reads "claim 01:08, cap claim+25 =
+     01:33, declared finish 01:30" where every other line this hour carries a full offset stamp.
+     Neither is an overrun and neither cost anything; both are drafting.
+
 **FOR THE SUPERVISOR:** one item carried, one closed. See section 5.
 
 ### 5. FOR THE SUPERVISOR

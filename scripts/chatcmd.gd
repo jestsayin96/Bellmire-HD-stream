@@ -1110,6 +1110,42 @@ func _economy():
 ## `_miniboss_line` keeps with Delve's names, and the opposite of the TOWN_BUILT table below, which
 ## is a copy and needs a guard to stay honest.
 const TownTiers := preload("res://scripts/town_tiers.gd")
+## ---- B243: THE LAST UNBUDGETED DATA-DRIVEN SEGMENT IN THE SET, BOUNDED BY ARITHMETIC
+## (row of 04:58 CT, 29 Nov: "audit the remaining command outputs for any OTHER line whose length
+## grows with the data rather than with the request. Measure, report the list, cap only what is
+## actually close.")
+## THE AUDIT IS IN THE SUMMARY; THIS IS THE ONE THING IT FOUND WORTH CHANGING.
+## `!town` is the longest line in the set and B241 measured it at 390 of REPLY_MAX 440. I
+## re-measured it this cycle and the true worst is 391 - B241's figure stands, and the worst case
+## is the MAXED town, not a mid-climb one: at level 12 `economy.gd` TOWN_LEVELS[11] names the town
+## "a city in all but charter" (25 chars, the longest of the twelve) AND `next_at` is 0, so the
+## tail becomes the fixed "nothing left to grow into". The prettiest frame is not the tightest -
+## the same lesson the HUD published at U242 the same hour, found independently here.
+## THE DEFECT: of the five segments in this line, `grown` has had GROWN_BUDGET since B198 for one
+## stated reason - "the climb below is what a cut would eat" - and the SPECIALS list beside it,
+## which grows the same way, never had one. `safe_line`'s `_cut` keeps the FRONT, so an overflow
+## eats the tail, and the tail is `next at N, score N`: the one part of the answer that tells a
+## viewer what the town is climbing toward. Identical harm, identical mechanism, no budget.
+## HOW CLOSE IT ACTUALLY IS, AND I CHECKED BOTH SIDES RATHER THAN ASSUMING: `named` is built from
+## `growth.stats()["specials"]` mapped through this file's own TOWN_BUILT, and unmapped keys are
+## dropped. `growth.gd:_pick_specials` emits exactly five - market_hall, stables, guild, bathhouse,
+## mage_tower - and TOWN_BUILT maps exactly those five. ZERO DRIFT either way, verified this cycle.
+## So nothing the GAME BUILD lane ships can lengthen this segment on its own; only an edit to the
+## const in THIS file can. That is why it is a guard and not an emergency: from the true worst,
+## THREE more names fit and the FOURTH overflows ("the tannery", 11 chars, as the measure).
+## The game build is shipping a town special most cycles under priority #1, so four is inside the
+## deadline, and the next lane to map a sixth building would have had nothing to warn it.
+## A COMMENT IS NOT A GUARD - this run found two comments in this house that lied about their own
+## code - so the bound is arithmetic: `_bits_cut` (B241, takes the ARRAY and splits nothing, so a
+## building name with a comma in it cannot be miscounted) holds the segment to BUILT_BUDGET.
+## IT IS BYTE-IDENTICAL TODAY AND THAT IS DELIBERATE: the five real names join to 75 characters,
+## the budget is 84, so `_bits_cut` keeps all five whole and returns the same string this line has
+## always sent. Nothing a viewer reads changes this cycle. A sixth name summarises as
+## ", +1 more" - the count is STATED, never silently dropped, and the full sheet is the hub's
+## Town tab under standing order 2. The worst line is then 400 of 440 at ANY number of specials
+## instead of unbounded. NOBODY IS TO RAISE 84 without re-measuring the head, the gold digits and
+## the grown budget together - the 391 above is all five stacked.
+const BUILT_BUDGET := 84        # characters the named-specials list may spend of the `!town` line
 const GROWN_BUDGET := 150       # characters the grown segment may spend of REPLY_MAX
 
 var _tt = null                  # the reader, set up once; `false` once setup has failed
@@ -1338,7 +1374,7 @@ func _town_line() -> String:
         if houses > 0:
             b = "%d houses" % houses
         if not named.is_empty():
-            b += ", " + ", ".join(named)
+            b += ", " + _bits_cut(named, BUILT_BUDGET)
         bits.append(b)
     # what has RISEN past its founding - the thing a viewer is watching change on stream.
     # Length-capped: safe_line() cuts at REPLY_MAX with no "..." and nothing logged, and the

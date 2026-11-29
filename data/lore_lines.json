@@ -10835,7 +10835,20 @@
       "Walls walked, towers manned. Banners up.",
       "Dense streets, homes past the wall, busy gates."
     ],
-    "card_short": ["Four huts and a fire.", "A well, a few roofs.", "A guild post, a lamp.", "Chickens in the lane.", "Stalls on the square.", "A bell, and a ringer.", "Forge lit. Mill turns.", "A guard on the yard.", "Paved. Caravans come.", "Stone laid. Gate kept.", "Walls walked. Banners.", "Dense, walled, busy."],
+    "card_short": [
+      "Four huts and a fire.",
+      "A well, a few roofs.",
+      "A guild post, a lamp.",
+      "Chickens in the lane.",
+      "Stalls on the square.",
+      "A bell, and a ringer.",
+      "Forge lit. Mill turns.",
+      "A guard on the yard.",
+      "Paved. Caravans come.",
+      "Stone laid. Gate kept.",
+      "Walls walked. Banners.",
+      "Dense, walled, busy."
+    ],
     "_note_c266": "C-266. card_short = the same twelve captions at 22 characters or fewer, one per tier in card order, for the Chronicle band name slot at 150% (HUD U237: 290 px room, about 12.7 px a character at the 72% floor, so 22 is the ceiling). card itself is trimmed to 50 characters or fewer for the 100% slot (427 px room, about 8.3 px a character at floor). Only the five over-budget card lines were edited; the other seven are byte-identical. Ceiling was derived from U237 numbers; the HUD had not yet published its own figure.",
     "fall_to": [
       "Bellmire is a crossing again. The huts are still standing.",
@@ -16782,6 +16795,11 @@
             "plaque": "MEASURE THE GRAIN. COUNT THE FLASKS. KEEP THE DOOR.",
             "see": "A stone hall with a tower, banners on the gable, a paved court and a guard at the steps."
           }
+        ],
+        "mesh_see": [
+          "A small plaster hall with timber trim, a sagging thatch ridge, one plank door, a bench against the wall.",
+          "A brick-footed hall, plaster above, a round-tiled gable, an outside stair to the upper room, a chimney, a lamp at the door.",
+          "A broad hall under tile with a tower and spire at one end, banners hung on the front, a paved court behind an iron railing."
         ]
       },
       "chapel": {
@@ -16805,6 +16823,11 @@
             "plaque": "Lamps lit for the ones below.",
             "see": "A tall stone temple, a high tower, lit windows, a long graveyard with a gate."
           }
+        ],
+        "mesh_see": [
+          "A small timber chapel under thatch, shutters closed, a plank door left of centre, one candle in the window. No bell, no cross.",
+          "A stone chapel under tile, a short tower with its bell in the belfry, a lamp either side of the door left of centre.",
+          "A tall stone temple, a high tower with its bell, lit windows down the nave, two lamps burning at the door. The gable ends are timber and plaster."
         ]
       },
       "barracks": {
@@ -17989,7 +18012,8 @@
         ]
       }
     },
-    "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note."
+    "_note_c269": "C-269: house_shapes.mesh_see added (words only, nothing wired). Audit of the eight district `see` and crier tier lines against the house meshes found no disagreement: t1 thatch and huts, t2 timber with tiled roof and chimney, t3 plaster, glass and stone footing all match what art built. No existing line changed. Zero-hit by design; wire nothing from this note.",
+    "_note_c270": "C-270. landmarks.hall.mesh_see and landmarks.chapel.mesh_see: what town_hall_t1..t3 and town_chapel_t1..t3 actually show, index 0 = tier 1, read from docs/art/TOWN_HALL_LADDER.md and TOWN_CHAPEL_LADDER.md. Same job as windmill/workshop mesh_see (C-267) and house_shapes.mesh_see (C-269). The existing `see` lines are untouched. Graves, the guard at the steps and the lit-window mood belong to the game and not the mesh, so mesh_see leaves them out. Zero-hit by design; wire nothing from this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

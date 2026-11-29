@@ -2103,3 +2103,5 @@ RUNNING 2026-11-29T02:57:15-06:00 (HUD U240 re-run: one windowed probe after mov
 IDLE 2026-11-29T02:57:51-06:00 - HUD U240 re-run done, tasklist Godot* = 0. No Twitch, ZERO BITS. (HUD)
 
 RUNNING 2026-11-29T03:08:15-06:00 (game build: claim 2026-11-29T03:08:15-06:00, cap claim+25 = 03:33, DECLARED FINISH 03:30 - inside :40. Lock read FREE, last line IDLE HUD 02:57:51. No Twitch, ZERO BITS) (game build)
+
+IDLE 2026-11-29T03:20:17-06:00 - game build S192: shape-b house ladder wired + shape-a re-shot, pushed 12f1fc6a. Battery green, tasklist Godot* = 0. Claimed 03:08:15, cap 03:33:15, declared 03:30 - released inside it. No Twitch, ZERO BITS. (game build)

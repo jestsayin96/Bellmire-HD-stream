@@ -26754,3 +26754,7 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - VALIDATION OK: atomic write, parses, 105 top-level keys, with the new arm and note removed the object equals the pre-edit one exactly. No new file.
 - CODE WIRING: none. Zero-hit by design.
 - NO GODOT. Not ticked - the team lead ticks. Next content: C-273 (barracks, market_hall, inn, granary still lack mesh_see; they need an art ladder doc first).
+## H35 - HUB v25 (29 Nov 2026 07:4x CT): SATCHEL TAB WORKS FOR ROOM-SIGNED-IN VIEWERS; WEAR FILES THROUGH THE QUEUE (HUB)
+- ROW: team lead 06:37 "next viewer action that only exists as chat". Found satViewer() needed twToken which the Room never sets, so the Satchel was signed-out for every hub viewer. Fixed; Wear now a queue request (chat fallback). web/app.js + index.html (app.js?v=25) + NOTES.md only.
+- MEASURED: gh-pages^{tree} == origin/hub:web == ea1bf605 at start (delta zero). Playwright localhost, stubbed Supabase: open desk -> 1 POST wear; closed desk -> 0 POST + chat line; hostile name text; 7 state URLs 0 errors; CSP probe refused; 390px ok. Looked at sat_open screenshot: Sell button clipped ~2px (pre-existing). NOT PROVEN live. Live-dot colour not touched.
+- PROMPT-VS-REALITY: device path is $HOME/mnt/bellmire-hub (not .../hd adventure/...); 16 tabs not 15; published figures in prompt (e346dc16) stale.

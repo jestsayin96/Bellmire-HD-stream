@@ -265,24 +265,24 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         return "%s heads for the docks with a rod." % roster.get_hero(user_id)["name"])
         "forge":    out = _needs(user_id, func():
                         if arg in ["list", "kinds", "?", "menu"]:
-                            return roster.forge_menu(user_id)
+                            return _with_hub(roster.forge_menu(user_id))
                         wants_shop.emit(user_id, "blacksmith")
-                        return roster.buy_weapon(user_id, arg))
+                        return _with_hub(roster.buy_weapon(user_id, arg)))
         "armoury", "armory":
                     out = _needs(user_id, func():
                         wants_shop.emit(user_id, "armorer")
-                        return roster.buy_armour(user_id))
+                        return _with_hub(roster.buy_armour(user_id)))
         "repair":   out = _repair(user_id)
         "brew":     out = _brew(user_id, arg, arg2)
-        "wear":     out = _needs(user_id, func(): return roster.wear(user_id, rest))
-        "dye":      out = _needs(user_id, func(): return roster.dye(user_id, arg))
+        "wear":     out = _needs(user_id, func(): return _with_hub(roster.wear(user_id, rest)))
+        "dye":      out = _needs(user_id, func(): return _with_hub(roster.dye(user_id, arg)))
         "oil", "lamp", "torch":
                     out = _oil(user_id, arg)
         "reroll":   out = _reroll(user_id, display)
-        "respec":   out = _needs(user_id, func(): return roster.respec(user_id, arg))
+        "respec":   out = _needs(user_id, func(): return _with_hub(roster.respec(user_id, arg)))
         "paths":    out = _needs(user_id, func(): return roster.paths_line(user_id))
         "specialize":
-                    out = _needs(user_id, func(): return roster.specialize(user_id, arg))
+                    out = _needs(user_id, func(): return _with_hub(roster.specialize(user_id, arg)))
         "memorial": out = _memorial()
         "deepest":  out = _board("deepest")
         "richest":  out = _board("gold")
@@ -829,7 +829,7 @@ func _oil(user_id: String, arg: String) -> String:
     var n := 1
     if arg != "" and arg.is_valid_int():
         n = clampi(int(arg), 1, 10)
-    return _needs(user_id, func(): return roster.buy_oil(user_id, n))
+    return _needs(user_id, func(): return _with_hub(roster.buy_oil(user_id, n)))
 
 ## B38: the no-name default was the bare literal "mending" inside _brew, and BOTH `brew`.short
 ## and `brew`.what publish it as a promise. A promise with no constant behind it cannot be
@@ -847,10 +847,10 @@ func _brew(user_id: String, arg: String, arg2 := "") -> String:
         if arg2 != "" and arg2.is_valid_int():
             n = clampi(int(arg2), 1, 10)
         if key == "":
-            return _needs(user_id, func(): return roster.buy_brew(user_id, arg, n))
+            return _needs(user_id, func(): return _with_hub(roster.buy_brew(user_id, arg, n)))
     if key == BREW_DEFAULT:
-        return _needs(user_id, func(): return roster.buy_potion(user_id, n))
-    return _needs(user_id, func(): return roster.buy_brew(user_id, key, n))
+        return _needs(user_id, func(): return _with_hub(roster.buy_potion(user_id, n)))
+    return _needs(user_id, func(): return _with_hub(roster.buy_brew(user_id, key, n)))
 
 # !reroll does double duty: raise a new hero if dead, reroll stats if alive
 func _reroll(user_id: String, display: String) -> String:
@@ -860,9 +860,9 @@ func _reroll(user_id: String, display: String) -> String:
     if not roster.is_alive(user_id):
         roster.heroes.erase(user_id)
         var nh := roster.fresh(user_id, display if display != "" else String(h["name"]))
-        return "%s rises as a %s. The valley remembers the last one." \
-            % [nh["name"], nh["class"]]
-    return roster.reroll(user_id)
+        return _with_hub("%s rises as a %s. The valley remembers the last one." \
+            % [nh["name"], nh["class"]])
+    return _with_hub(roster.reroll(user_id))
 
 func _memorial() -> String:
     if roster.fallen.is_empty():
@@ -984,7 +984,7 @@ static func _with_hub(body: String) -> String:
 ## line. This lane holds NO copy of the price, the formula or the threshold: a second copy of a
 ## number is the defect, not the surface.
 func _repair(user_id: String) -> String:
-    return _needs(user_id, func(): return String(Economy.repair(roster, user_id).get("line", "")))
+    return _needs(user_id, func(): return _with_hub(String(Economy.repair(roster, user_id).get("line", ""))))
 
 ## The ruling: "show durability if below 100%". Whole gear says nothing - a sheet that reports
 ## 100% twice costs a line of chat every time anybody asks for it. Worn gear says how worn, and

@@ -1417,9 +1417,9 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sat-btn:hover { border-color: var(--teal, #3aa6a0); }
 .sat-btn:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
 .sat-btn.stone { margin-top: 6px; }
-/* v26: the row needs ~706px for its seven columns. Below that (a narrow stage: rail + chat open on a 1100-1366 screen) the actions drop to their own line instead of overhanging the row or forcing a sideways scroll. Measured 29 Nov: Sell 33px past the row at 1366, 119 at 1280, 209 at 1100. The container is the list, not the viewport, because the stage width depends on the rail and chat. */
+/* v26/v33: the row needs ~706px for its seven columns. Below that (a narrow stage: rail + chat open on a 1100-1366 screen) the actions drop to their own line instead of overhanging the row or forcing a sideways scroll. v26 measured 29 Nov: Sell 33px past the row at 1366, 119 at 1280, 209 at 1100. v33 bumped 730->810 to cover 1366: at that viewport the stage container is ~740px, just above the old threshold. The container is the list, not the viewport, because the stage width depends on the rail and chat. */
 .sat-list { container-type: inline-size; }
-@container (max-width: 730px) {
+@container (max-width: 810px) {
   .sat-item { grid-template-columns: 18px minmax(6rem, 1fr) 4.5rem 4.5rem 4.5rem 5rem; }
   .sat-item .sat-acts { grid-column: 1 / -1; justify-content: flex-start; padding-left: 26px; }
 }
@@ -1976,3 +1976,14 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .party-form .suggest-input { flex: 1 1 140px; min-width: 0; }
 .party-forms .chip, .party-form .chip { justify-self: start; padding: 8px 18px; }
 .party-forms[hidden] { display: none; }
+
+/* H41: per-building tier pips (the town's own list; tier chooses how many known pips are lit) */
+.st-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.tier-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; }
+.tier-row.built { background: rgba(233,214,168,.09); border: 1px solid rgba(198,146,47,.4); }
+.tier-row.unbuilt { background: transparent; border: 1px dashed rgba(233,214,168,.28); }
+.tier-row.unbuilt .bld-ic, .tier-row.unbuilt .bld-name { opacity: .55; }
+.tier-row.built .bld-ic { color: var(--teal-br); }
+.tier-pips { display: flex; gap: 5px; margin: 2px 0; }
+.pip { width: 18px; height: 6px; border-radius: 3px; border: 1px solid rgba(233,214,168,.4); background: transparent; }
+.pip.on { background: var(--gold); border-color: var(--gold); }

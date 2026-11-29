@@ -525,6 +525,37 @@ function renderState(t, p) {
       roster.append(bld(c[0], c[2], built, tr && tr.see ? String(tr.see) : "", built ? "standing" : "not yet raised"));
     }
   }
+  // ---- H41 how far each part has grown: the town's own per-building tier list (t.tiers), if it sends one.
+  // Each entry is validated to a bounded shape: a cleaned name and an integer tier 0..9. Tier only ever
+  // picks HOW MANY known pips are lit (class names), never a style or a URL. Absent = honest note, no guess.
+  const tl2 = $("stTiers"), tg2 = $("stTiersTag"); tl2.replaceChildren();
+  const tierRows = [];
+  for (const b of arr(t.tiers).slice(0, 40)) {
+    const o = b && typeof b === "object" ? b : null;
+    const name = o ? cleanName(o.name).trim().slice(0, 60) : "";
+    const tr = o ? Math.floor(+o.tier) : NaN;
+    if (!name || !Number.isFinite(tr) || tr < 0 || tr > 9) continue;
+    const mx = o && Number.isFinite(Math.floor(+o.tier_max)) && +o.tier_max >= tr && +o.tier_max <= 9 ? Math.floor(+o.tier_max) : Math.max(3, tr);
+    tierRows.push({ name, tr, mx });
+  }
+  if (!tierRows.length) {
+    tg2.textContent = "the town does not publish this yet";
+  } else {
+    tg2.textContent = "as the town reports it";
+    for (const r of tierRows) {
+      const li = el("li", "tier-row " + (r.tr > 0 ? "built" : "unbuilt"));
+      li.append(icon(buildingIcon(r.name), "bld-ic"));
+      const body = el("div", "bld-body");
+      body.append(el("span", "bld-name", r.name));
+      const pips = el("span", "tier-pips");
+      pips.setAttribute("role", "img");
+      pips.setAttribute("aria-label", r.tr > 0 ? "Tier " + r.tr + " of " + r.mx : "Not yet raised");
+      for (let i = 1; i <= r.mx; i++) pips.append(el("span", "pip" + (i <= r.tr ? " on" : "")));
+      body.append(pips, el("span", "bld-tag", r.tr > 0 ? (r.tr >= r.mx ? "fully grown" : "tier " + r.tr + " of " + r.mx) : "not yet raised"));
+      li.append(body);
+      tl2.append(li);
+    }
+  }
   // ---- H18.3 what has befallen it: the browser's own Chronicle history, town-scale only
   const tl = $("stTime"), ttag = $("stTimeTag"); tl.replaceChildren();
   chronMemEnsure();
@@ -5444,6 +5475,17 @@ function withMock(p) {
     out.heroes = [me].concat(arr(p.heroes));
     out.orders = [{ who: "mockviewer", item: bad + " Helm", shop: "The Smithy", walker: "mockviewer" }, { who: "someone-else", item: "Loaf", shop: "The Provisioner" }];
     out.v = "5";
+  }
+  if (MOCK === "town-tiers") {      // H41: per-building tiers, as the engine WILL send them (not published yet - mock only)
+    out.town = Object.assign({}, p.town, {
+      name: "Bellmire", level: 6, souls: 48, day: 17, treasury: 1280, renown: 64, raids_turned: 5, score: 120, next_level_at: 300,
+      tiers: [
+        { id: "wall", name: "The Wall", tier: 2, tier_max: 3 }, { id: "well", name: "The Well", tier: 3, tier_max: 3 },
+        { id: "market", name: "Market Square", tier: 1, tier_max: 3 }, { id: "hall", name: "The Hall", tier: 0, tier_max: 3 },
+        { id: "x", name: "<img src=x onerror=alert(1)> Granary", tier: 1, tier_max: 3 },
+        { id: "bad", name: "Bad tier", tier: 99 }, { id: "neg", name: "Negative", tier: -1 }, { name: "", tier: 2 }, 7, null,
+      ],
+    });
   }
   if (MOCK === "town") {            // H18: a town with every new field, hostile strings included
     out.town = Object.assign({}, p.town, {

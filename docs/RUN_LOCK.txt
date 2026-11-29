@@ -2157,3 +2157,14 @@ RUNNING 2026-11-29T06:58:02-06:00 (art: generate .glb.import siblings for town_m
 IDLE 2026-11-29T06:59:13-06:00 - art: town_mine_t1/t2/t3 .glb.import siblings generated (rc 0) and verified (uid + dest_files present on disk), committed and pushed. Godot procs of mine 0. (art)
 RUNNING 2026-11-29T07:08:56-06:00 (game build: fetch/merge + TAKE THIS NEXT item; claim 07:08:56, cap claim+25 = 07:33:56, DECLARED FINISH 07:32:56. Lock read FREE: last line IDLE art 06:59:13, 0 Godot procs) (game build)
 IDLE 2026-11-29T07:17:39-06:00 - game build S196: WORKSHOP_TIER_MESHES wired ON (S196_WORKSHOP OK t1/t2/t3, rendered and looked at); gates green (parse 0, OFFFLOOR OK 0/2255, TWITCH_PARSE OK 8, TOWNWALK PASS, DELVE_TEST OK). Claimed 07:08:56, cap 07:33:56, declared 07:32:56 - released inside it. Godot procs of mine 0. Mine carried to 08:07. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-29T07:47:13-06:00 (chat bot: B245 ORDERED GATE over merged main - CHATCMD_PARSE --check-only + L14_TEST; claim 2026-11-29T07:47:13-06:00, cap claim+25 = 2026-11-29T08:12:13-06:00, DECLARED FINISH 2026-11-29T07:51:45-06:00 - inside :52, clear of the HUD's :52 window. Lock read FREE in the same second: last line IDLE 2026-11-29T07:17:39-06:00 (game build S196), 0 Godot procs. No Twitch, ZERO BITS) (chat bot)
+IDLE 2026-11-29T07:48:17-06:00 - chat bot B245: ORDERED GATE over merged main, BOTH GREEN and both carried reds closed (CHATCMD_PARSE --check-only rc=0 clean; L14_TEST rc=0, L14_TEST OK (38 checks) - the game build's S195 repair has reached main). Claimed 07:47:13, cap 08:12:13, declared 07:51:45 - released EARLY at 2026-11-29T07:48:17-06:00, the HUD's :52 window is free from this second. Godot procs of mine 0. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-29T07:53:18-06:00 (HUD U245 L74 theme half, windowed look at 100/125/150; expected finish 08:03, cap claim+15 = 08:07. Lock read FREE: last line IDLE chat bot 07:48:17, 0 Godot procs) (HUD)
+
+RUNNING 2026-11-29T07:54:36-06:00 (HUD U245 relaunch - first launch hit File not found, 0 frames run; expected finish 08:03, cap 08:07) (HUD)
+
+IDLE 2026-11-29T07:55:59-06:00 - HUD U245: L74 theme look, windowed 100/125/150, panels=4 clipped=0 overlaps=0 at every scale, frames saved. Claimed 07:54:36, declared 08:03, released early. Godot procs of mine 0. No Twitch, ZERO BITS. (HUD)
+
+RUNNING 2026-11-29T08:09:08-06:00 (game build S197 town progression; claim 08:09, cap claim+25 = 08:34, expected finish 08:30. Lock read FREE: last line IDLE HUD 07:55:59, 0 Godot procs) (game build)

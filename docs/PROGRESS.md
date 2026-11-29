@@ -5317,3 +5317,30 @@ Row: U240 ticked, owed ONE windowed look on the merged tree at the live `town_ca
 - NOT a defect: worktree import cache is partial (granary/watermill/windmill/house .scn ERRORs) - known, R is fine.
 - Merge: W2 fast-forwarded to origin/main 00b3d329 (63+3 untracked asset copies byte-identical to main's removed, none differed).
 - Locks: 04:53:01-04:54:39 and 04:55:2x-04:56:22, both inside cap. Next firing: L74 (feed + theme under load) at 100/125/150.
+
+## D-cycle - S197 THE MINE WEARS ART'S LADDER - THE LAST OF SIXTEEN TIER FAMILIES, AND ITS WORKS ARE SWALLOWED BY OUR OWN ROCKS, 2026-11-29 08:09-08:2x CST (game build)
+Row (TAKE THIS NEXT, 07:58 block, GAME BUILD 09:07 row (b)): `MINE_TIER_MESHES`, the last family.
+- `_build_mine` has no landmark node, so it now makes one: `MineTier` at the anchor `best` (ground g),
+  yaw = the mouth's own yaw - art built minegen.py on exactly that pivot (front +Z = face, portal at
+  +0.30). The four procedural boxes the mesh replaces (mouth plug, two posts, lintel) go in
+  `_mine_proc` and hide when a tier mesh shows. Rocks, crag, rails, sleepers, wagon, pebbles, track
+  are NOT in the mesh (art's header) and are untouched. The mouth lamp shows only at t3 ("lit") or
+  with no mesh - t1/t2 are unlit by art's spec. `_show_mine_tier` beside `_show_workshop_tier` in
+  `show_level`; same guard recipe (non-PackedScene = no swap, boxes stay). Flag ON.
+- R's import cache had NO `town_mine_t*` entries (first parse logged "Failed loading resource");
+  `--headless --import` fixed it. The `.import` siblings were committed; only the cache was missing.
+- `tools/_s197_mine_shot.gd` (copy of S196's): **S197_MINE OK** t1/t2/t3 in order at L1/L5/L9.
+  Rendered and LOOKED (`renders/cycles/20261129_s197/_sheet.png`, `_mouth_crop.png`): the portal is a
+  visible progression - two leaning props and a sagging lintel, then a squared timber portal, then a
+  pale stone portal. The rails, wagon and spoil hold their places at all three.
+- **WHAT THE PICTURE SHOWS THAT NO NUMBER DOES: the t2/t3 works are mostly HIDDEN.** Art grew the
+  windlass, tool hut, headframe and winding house BACKWARDS from the mouth, and `_build_mine` puts
+  16 Rock_Medium shoulders 2.5-6.5 m behind it plus a crag lifted 3.6 m - the same volume. At L9 only
+  a sliver of headframe shows above the rocks. The swap is still strictly better than the boxes, so
+  it ships ON, but the growth is undersold. Carried: thin or push back the rear rocks (i >= 12 crag
+  and the back-most shoulders) when a tier mesh is on, render again. Engine side, mine to do.
+- Gates: parse 0 errors (after import); OFFFLOOR_VERDICT OK 0 of 2174; TWITCH_PARSE OK (8 checks);
+  TOWNWALK in_solid=0/15901 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.
+- With this, all 16 families with `town_*_t1..t3` declare a `*_TIER_MESHES` flag. Not done this run
+  (carried, from the same row): (c) spear_golden/sceptre_golden dead gear files, (d) bow floor
+  offenders, (e) party_frames MAX_ROWS.

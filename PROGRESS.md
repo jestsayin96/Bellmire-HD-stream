@@ -26018,3 +26018,11 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
 - VALIDATION OK: lore_lines.json parses; recursive subset check vs pre-edit copy passed (every pre-existing key unchanged); new entries match the granary/watermill shape.
 - Next content: C-264.
 - hub 21:5x: live look at publish 20 - v=15/v=11 served, 16 tabs in 3 rows unclipped, console 0 entries, snapshot 6 h old. web/ unchanged; no READY TO PUBLISH claim.
+## U235 - HUD 21:52 CT 28 Nov: TOWN-DISPLAY LOOK AGAINST THE MARKET-ON SKYLINE, 125% AND 100% (no seven-file edit)
+- Item: team lead's 21:52 HUD row - does the Chronicle town card still read against the busy market district now `MARKET_TIER_MESHES` is ON, at 100% and 125%.
+- Setup: hud-ui was 465 commits behind origin/laptop (no market flag in W2 at all). 526 untracked files (icon .import siblings) blocked the merge; moved them aside to C:\hd adventure\bellmire-hud_aside_2152 (not deleted), merged origin/laptop clean (fast-forward), then headless --import (about 2 min), parse gate 0 SCRIPT ERROR / 0 Parse Error.
+- Probe: tools/_u235_look.gd (windowed 1920x1080, market_tier_on forced true AND show_level(12) like _s185_marketwalk). `U235_DONE fails=0 market_path=town_market_t4.glb` at 125% (cap 4, budget 154.1) and 100% (cap 5, budget 176.6); shown_pri=[2,1,1], LEVEL UP painted. Logs committed: logs_u229/_u235_*.log.
+- LOOKED at renders/cycles/20261128_u235/s125.png (worst case by my numbers): stall rows of the t4 market are behind the card in the director cell; card is an opaque parchment with LV 2 / A HAMLET / 12-cell bar / "19 to go" and all three lines painted, nothing clipped, no stray plate. It reads cleanly. s100.png rendered, fails=0, not opened.
+- Honest limits: (1) no crier spoke in the probe, so "does the crier bubble clear the new mesh" is NOT answered - owed next firing. (2) show_level(12) changes the town mesh, not the Chronicle readout, which still says LV 2 (the card reads game state, not the forced mesh level) - so this proves card-over-skyline, not an L12 readout.
+- Lock: R working copy last line IDLE 21:49:42 (chat bot B235), tasklist Godot=0. Claimed 21:53:21 (declared finish 22:04:21, cap 22:08:21), IDLE 21:57:52 - about 4.5 min of Godot. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.

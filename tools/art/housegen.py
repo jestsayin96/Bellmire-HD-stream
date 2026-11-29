@@ -167,6 +167,11 @@ NOCHIM = flag("--nochimney")   # ablation only: build t2 with no chimney, to tel
                                # Never used for a shipped export.
 
 SHAPE  = arg("--shape", "a")
+# CANDIDATE PASS ONLY - never used for a shipped export. --t2cut renders a t2 at a
+# cut other than the shape's own SHAPES value so two candidates can be LOOKED AT
+# side by side, and --tag keeps those frames from overwriting the shipped ones.
+T2CUT_OVERRIDE = arg("--t2cut")
+TAG = arg("--tag", "")
 
 OUTDIR = os.path.join(REPO, "assets", "buildings")
 BASE   = os.path.join(OUTDIR, "mk_house_%s.glb" % SHAPE)
@@ -212,6 +217,43 @@ SHAPES = {
         # Narrower and deeper than a's hut because b's plot is, and a hut that
         # overhangs its plot puts its wall in the carriageway (town.gd _rect()).
         "t1": {"W": 4.40, "D": 6.20, "WALL": 2.30, "RIDGE": 4.35, "OV": 0.40}},
+  "c": {"foot": (9.952, 10.3322), "height": 12.2545,
+        # FINDING C-ONE: c IS THE WIDE STEEP-ROOFED STONE HOUSE AND ITS ROOF IS
+        # TALLER THAN ITS WALLS. Measured off renders/art/town/_houseprobe_c_cut.json:
+        # every NON-ROOF object on c tops out at 6.246, and there is NO geometry at
+        # all between 6.246 and 9.424 - so cuts of 6.30, 6.80, 7.40, 8.00 and 8.60
+        # all clip exactly nothing and produce the SAME t2. The roof assembly runs
+        # 5.466..12.247, i.e. 6.78 m of roof on 6.25 m of wall.
+        # WHY NOT b'S 5.90: with the walls whole to 5.865 and the roof squashed at
+        # 0.62 (= 4.20 m, the ~40 deg tile pitch a and b both shipped), t2 lands at
+        # 10.10 against t3's 12.25 - a RATIO OF 0.82, where shape a shipped 0.644
+        # and shape b shipped 0.705. FINDING TWELVE is this exact fault on shape a:
+        # 8.84 against 11.14 "read as the SAME HOUSE on the side-by-side sheet".
+        # The height_ladder gate only tests ORDER, so 0.82 would have passed green.
+        # WHY NOT SQUASH THE ROOF HARDER INSTEAD: 0.62 on c's 6.78 m roof over a
+        # 4.98 m half-width is 40 deg, which is what a (39.8) and b (42.7) shipped.
+        # Dropping to 0.42 to buy the separation would put c's t2 at 30 deg - a
+        # visibly shallower roof than its own t3, so the tier would change the
+        # BUILDING'S KIND, not its condition. The walls are what a reduction takes.
+        # SO: cut at 4.50. t2 lands near 8.70, ratio ~0.71 - shape b's own shipped
+        # figure - and the full glazed band 1.065..5.742 loses its upper row to the
+        # clip, which is the point: t2 is a one-storey house, t3 is two.
+        "t2_cut": 4.50,
+        "t2_roof_z": 0.62,
+        # FINDING C-FIVE: I SIZED THE HUT TO THE PLOT AND IT STOPPED READING AS A
+        # HUT. The first t1 was 7.00 x 7.80 - "c has the widest plot so its hut is
+        # the widest hut" - and on the side-by-side sheet it came out 7.90 wide by
+        # 4.71 tall, a width/height of 1.68 against shape a's 1.57 and shape b's
+        # 1.12. From the stream camera's own elevation a roof that wide with a
+        # 0.45 oversail hides its own walls, and the tier read as a LEAN-TO or a
+        # market stall, not as content's "low thatch house". Every gate was green
+        # through it: height ordered, footprint inside the base, pivot centred,
+        # 42 tile polys, door present, nothing blank, nothing clipped.
+        # A hut does not have to fill its plot. A modest hut on the biggest plot in
+        # town is the HONEST level-1 reading - patched and make-do on good ground -
+        # so the width comes back into a's family and the plot keeps its margin.
+        # 6.20 + 2*0.42 = 7.04 <= 9.952 wide; 7.00 + 2*0.42 = 7.84 <= 10.3322 deep.
+        "t1": {"W": 6.20, "D": 7.00, "WALL": 2.30, "RIDGE": 4.40, "OV": 0.42}},
 }
 if SHAPE not in SHAPES:
     raise SystemExit("no measured constants for shape %r - probe it with "
@@ -220,7 +262,7 @@ if SHAPE not in SHAPES:
 CFG       = SHAPES[SHAPE]
 A_FOOT    = CFG["foot"]          # this shape's footprint cap, not shape a's
 A_HEIGHT  = CFG["height"]
-T2_CUT    = CFG["t2_cut"]
+T2_CUT    = (float(T2CUT_OVERRIDE) if T2CUT_OVERRIDE else CFG["t2_cut"])
 T2_ROOF_Z = CFG["t2_roof_z"]
 T1        = CFG["t1"]
 
@@ -434,6 +476,40 @@ def roof_objs():
             out.append(o)
     if not out:
         REPORT["errors"].append("roof_objs() found NO roof assembly - t2 cannot be built")
+        return out
+
+    # *** FINDING C-TWO: THE ROOF ASSEMBLY WAS RIGHT AND STILL LEFT A HOLE, AND
+    # *** AGAIN ONLY LOOKING FOUND IT. *** c's first t2 passed every gate - 2992
+    # tile polys, no blank, no frame clip, door present, footprint inside the base
+    # - and the SIDE render showed a ragged opening in the tiles beside the
+    # chimney, straight through into the interior.
+    # The cause is not the tile test this time, it is the WALL CLIP. mk_house_c
+    # carries `Prop_Chimney.001`, 618 polys of MI_RockTrim at z 6.246..9.424 -
+    # ENTIRELY ABOVE the wall top (6.246) and passing through the roof. It is not
+    # named Roof_* and it has no tiles, so it stayed in the wall set, and
+    # clip_above(o, 4.50) did not trim it, it ANNIHILATED it: the object has no
+    # geometry below the cut at all. The roof kept the hole the chimney used to
+    # fill and the chimney itself was gone.
+    # THE RULE: anything whose own minimum z is at or above the roof assembly's
+    # minimum z lives in the ROOF ZONE, not the wall zone. The wall clip can only
+    # delete such an object whole and leave whatever it plugged standing open, so
+    # it travels with the roof and takes the roof's own z map - which keeps its
+    # intersection with the tiles exact, because both are mapped by one affine
+    # function of z.
+    # Measured across all four shapes before it was written: a and b have NO such
+    # object (so neither shipped with this hole), c and d each have exactly this
+    # chimney. d is the next ladder, so this is not a one-shape patch.
+    rmin = min(min((o.matrix_world @ v.co).z for v in o.data.vertices) for o in out)
+    have = set(out)
+    for o in meshes():
+        if o in have:
+            continue
+        if min((o.matrix_world @ v.co).z for v in o.data.vertices) >= rmin:
+            out.append(o)
+            REPORT.setdefault("roof_zone_props", []).append(
+                {"name": o.name, "polys": len(o.data.polygons),
+                 "why": "min z >= roof min %.3f - the wall clip would delete it "
+                        "whole and leave its roof penetration open" % rmin})
     return out
 
 def import_base():
@@ -501,8 +577,48 @@ def build_t2():
     apply_all()
     m = measure()
     top = m["hi"][2]
-    # a chimney with somewhere for content's smoke to come from
-    if not NOCHIM:
+    # a chimney with somewhere for content's smoke to come from - BUT ONLY IF THE
+    # KIT HAS NOT ALREADY GIVEN US ONE. This is the shutters reasoning exactly: now
+    # that a roof-zone Prop_Chimney travels with the roof instead of being clipped
+    # away, authoring a box as well would put a SECOND chimney on the same roof -
+    # the workshop's wood-pile fault, which is the one content keeps catching.
+    # Measured, not assumed by shape: the test is whether the roof assembly that
+    # actually travelled contains a chimney, so a and b still get their authored
+    # box and c and d keep the kit's own.
+    kit_chimney = [o for o in roofs if "Chimney" in o.name.split("__")[-1]]
+    REPORT.setdefault("chimney", {})["kit"] = [o.name for o in kit_chimney]
+    REPORT["chimney"]["authored"] = bool(not NOCHIM and not kit_chimney)
+    if kit_chimney and not NOCHIM:
+        # FINDING C-THREE, AND I ONLY SAW IT BECAUSE I LOOKED AT THE FIX. Carrying
+        # Prop_Chimney with the roof closed the hole and the render proved it - but
+        # the same 0.62 squash that keeps its plug exact also took a 3.18 m chimney
+        # down to 1.97 m, and on the side frame it clears the tiles by about 0.3 m.
+        # A stack that barely breaks the roof line reads as a VENT, and content
+        # asks for "smoke from every chimney" in all eight districts.
+        # This is NOT the second chimney the shutters rule forbids: it is the SAME
+        # chimney, extended upward on its own measured footprint. Nothing is placed
+        # at an invented x - the box is built from the kit object's own bbox after
+        # the roof map, so it cannot drift off its plug the way an A_FOOT-relative
+        # guess would.
+        cl = [1e9]*3; ch = [-1e9]*3
+        for o in kit_chimney:
+            for v in o.data.vertices:
+                w = o.matrix_world @ v.co
+                for i in range(3):
+                    cl[i] = min(cl[i], w[i]); ch[i] = max(ch[i], w[i])
+        cw, cd = (ch[0]-cl[0]), (ch[1]-cl[1])
+        cx, cy = (ch[0]+cl[0])/2.0, (ch[1]+cl[1])/2.0
+        EXT = 1.20
+        box("Chimney_Stack", (cw*0.92, cd*0.92, EXT), (cx, cy, ch[2] + EXT/2.0 - 0.05),
+            mat("MI_RockTrim"))
+        box("Chimney_Cap", (cw*1.10, cd*1.10, 0.16), (cx, cy, ch[2] + EXT + 0.03),
+            mat("MI_RockTrim"))
+        REPORT["chimney"]["extended"] = {
+            "on": [o.name for o in kit_chimney],
+            "kit_top_after_roof_map": round(ch[2], 3),
+            "extension_m": EXT, "new_top": round(ch[2] + EXT + 0.11, 3),
+            "xy_from": "the kit chimney's own bbox, not A_FOOT"}
+    if not NOCHIM and not kit_chimney:
         box("Chimney_Brick", (0.70, 0.70, 2.10), (A_FOOT[0]*0.22, -0.9, top - 0.55), mat("MI_Brick"))
         box("Chimney_Cap", (0.86, 0.86, 0.16), (A_FOOT[0]*0.22, -0.9, top + 0.62), mat("MI_RockTrim"))
     # NO SHUTTERS ARE AUTHORED HERE. Content's t2 asks for shutters and the kit
@@ -668,6 +784,29 @@ def gates(tiers):
     red("height_ladder", okh, {"heights": h,
         "why": "content: low huts -> timber houses -> tall stone-footed houses"})
 
+    # 5b. SEPARATION - AND THIS GATE EXISTS BECAUSE 5 CANNOT SEE THE FAULT IT WAS
+    # WRITTEN FOR. height_ladder tests ORDER only, and FINDING TWELVE is a shape-a
+    # t2 that was correctly ordered (8.84 < 11.14) and "read as the SAME HOUSE on
+    # the side-by-side sheet". Order passes green on a t2 one centimetre under its
+    # own t3. What the eye actually judges is the RATIO, so the ratio is reported
+    # here next to the two ladders that have shipped and been looked at:
+    #   shape a  t2/t3 = 7.1738 / 11.1431 = 0.644
+    #   shape b  t2/t3 = 9.2319 / 13.0940 = 0.705
+    # NOT THRESHOLDED, and deliberately so - I would be inventing the number. It is
+    # RED ON EMPTY (a ratio computed over a missing tier is not a pass) and it puts
+    # the figure in front of the judge, which is what the reference values are for.
+    sep = {}
+    if h.get("t1") and h.get("t2") and h.get("t3"):
+        sep = {"t2_over_t3": round(h["t2"]/h["t3"], 3),
+               "t1_over_t2": round(h["t1"]/h["t2"], 3),
+               "gap_t1_t2": round(h["t2"]-h["t1"], 3),
+               "gap_t2_t3": round(h["t3"]-h["t2"], 3),
+               "shipped_reference": {"a_t2_over_t3": 0.644, "b_t2_over_t3": 0.705}}
+    red("ladder_separation", bool(sep), {"per_ladder": sep,
+        "why": "height_ladder tests ORDER and FINDING TWELVE was correctly ordered "
+               "and still read as one house. RED ON EMPTY only - the side-by-side "
+               "sheet is the acceptance test and this number is the suspect."})
+
     # 6. THE TIMBER READ - content's t2 is TIMBER in all eight districts, t3 is
     # STONE/TALL. Measured as viewer-facing wall area (see FINDING B-TWO), never
     # as poly count. RED ON EMPTY: a tier with no measurable wall area at all is
@@ -828,7 +967,7 @@ def main():
         setup_world(aspect=1.0)
         for tag, az, el in (("front", 28, 20), ("side", 104, 16)):
             c = aim_camera("c_%s" % tag, m["lo"], m["hi"], az, el)
-            p = shoot(os.path.join(RDIR, "house_%s_%s_%s.png" % (SHAPE, t, tag)), c)
+            p = shoot(os.path.join(RDIR, "%shouse_%s_%s_%s.png" % (TAG, SHAPE, t, tag)), c)
             m.setdefault("shots", {})[tag] = check_png(p)
         REPORT["tiers"][t] = {k: v for k, v in m.items() if k != "mat_z"}
         REPORT["tiers"][t]["mat_z"] = m["mat_z"]
@@ -848,7 +987,34 @@ def main():
     # actually ship, not the scene that made them.
     if len(tiers) == 3 and not NOGLB:
         wipe(); setup_world(aspect=0.52)
-        xs = {"t1": -11.0, "t2": 0.0, "t3": 11.5}
+        # FINDING C-FOUR: THE SHEET'S OWN LAYOUT WAS HARDCODED AND IT HID THE
+        # LADDER ON A WIDE SHAPE. xs was {-11.0, 0.0, 11.5}, chosen when the only
+        # shapes were a (8.25 wide) and b (5.51). c is 9.95 wide, so those same
+        # three slots left 1.55 m of air between t2 and t3, the silhouettes merged
+        # from the stream camera, and the 34 m ground slab was too short for the
+        # row - t1's eave hung off the end of it. Nothing went red: the sheet was
+        # full of geometry, nothing was blank and nothing touched the frame edge.
+        # The side-by-side sheet IS the acceptance test, so a sheet that crowds a
+        # wide shape can lose a ladder that is actually fine. Spacing and slab are
+        # now DERIVED from each tier's own measured footprint, with a constant gap
+        # of air, so d (wider again) gets the same reading this does.
+        GAP = 3.0
+        ws = [tiers[t]["footprint"][0] for t in ("t1", "t2", "t3")]
+        total = sum(ws) + 2 * GAP
+        xs = {}; cur = -total / 2.0
+        for t, w in zip(("t1", "t2", "t3"), ws):
+            xs[t] = cur + w / 2.0
+            cur += w + GAP
+        maxd = max(tiers[t]["footprint"][1] for t in ("t1", "t2", "t3"))
+        # NOT under REPORT["ladder"] - that dict is iterated as "every entry is a
+        # shot", so parking a layout record in it threw KeyError: 'blank' AFTER all
+        # four frames had been written. BLENDER STILL EXITED rc 0 ON THAT
+        # TRACEBACK, so the only thing that caught it was the report being older
+        # than the PNGs beside it. A return code is not a gate on this bridge.
+        REPORT["ladder_layout"] = {
+            "x": {k: round(v, 2) for k, v in xs.items()},
+            "widths": [round(w, 2) for w in ws], "gap_m": GAP,
+            "why": "derived from measured footprints; hardcoded slots crowded c"}
         for t in ("t1", "t2", "t3"):
             before = set(bpy.context.scene.objects)
             bpy.ops.import_scene.gltf(filepath=os.path.join(OUTDIR, "town_house_%s_%s.glb" % (SHAPE, t)))
@@ -857,7 +1023,8 @@ def main():
                 if o.parent is None:
                     o.location.x += xs[t]
                 o.name = "%s__%s" % (t, o.name)
-        box("Ground", (34.0, 15.0, 0.3), (0.0, 0.0, -0.15), mat("MI_Dirt"))
+        box("Ground", (total + 2 * GAP, maxd + 2 * GAP, 0.3), (0.0, 0.0, -0.15),
+            mat("MI_Dirt"))
         # FINDING THIRTEEN: framing off the FULL bounds let the ground slab set the
         # bounding sphere, so the three houses sat in the middle quarter of an
         # otherwise empty frame. The subject is the houses; the ground is a prop.
@@ -900,7 +1067,12 @@ def main():
         for tag, s in (d.get("shots") or {}).items():
             allshots.append(("%s/%s" % (t, tag), s))
     for tag, s in (REPORT.get("ladder") or {}).items():
+        if not (isinstance(s, dict) and "blank" in s):
+            REPORT["errors"].append("ladder entry %r is not a shot record" % tag)
+            continue
         allshots.append(("ladder/%s" % tag, s))
+    if not allshots:
+        REPORT["errors"].append("RED ON EMPTY: no shot records to check at all")
     REPORT["blanks"] = [n for n, s in allshots if s["blank"]]
     REPORT["clipped"] = [n for n, s in allshots if s["clipped"]]
     REPORT["verdict"] = ("GREEN" if (all(v.get("ok") for v in gs.values())

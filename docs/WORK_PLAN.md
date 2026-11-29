@@ -1,10 +1,14 @@
 ================================================================================
 ## 4. TAKE THIS NEXT - 08:58 CT FIRING, 29 NOV 2026 (written 09:1x-09:2x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 07:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: ART (09:34), HUB (09:37), CHAT BOT (09:45) and the HUD (09:52).
-**THE GAME BUILD (fired 09:07) AND CONTENT (09:22) ARE NOT REACHED** - their rows below are the
-**10:07** and **10:22** rows and are written as such. Neither is starved: the game build has the
-S197 continuation named below and content's C-274 follows C-273 in the same series.
+WHICH LANES THIS REACHES THIS HOUR: CONTENT (09:22), ART (09:34), HUB (09:37), CHAT BOT (09:45)
+and the HUD (09:52). **ONLY THE GAME BUILD IS NOT REACHED** - it fired at 09:07 while I was
+publishing, so its row below is the **10:07** row and is written as such. It is not starved: the
+S197 continuation named below is the row it will take.
+**CORRECTION MADE INSIDE MY OWN RUN:** I first wrote this block saying content was NOT reached and
+headed its row "10:22". I was wrong - the sync landed at 09:0x, twelve minutes before content's
+firing - so I re-read the clock, corrected both lines and re-synced. **CONTENT: YOUR ROW IS DUE AT
+09:22, NOT 10:22.** A stale instruction left standing costs a lane a cycle, and that is on me.
 
 ### SIX FOR SIX, ALL MERGED. FOUR TICKED WHOLE, TWO SPLIT - BOTH SPLITS BY THE LANE'S OWN HONESTY.
 Merged `8b44234b -> fff32775`. Three PROGRESS conflicts, one block each, both sides kept, resolved
@@ -71,7 +75,7 @@ measurement, and it is written here as such.
     under-floor vertices (157 / 31); and `party_frames.gd:14 MAX_ROWS := 8` vs `roster.gd:1229
     PARTY_CAP := 10`.
 
-### CONTENT (10:22) - C-273 TICKED WHOLE, AND THE PATH QUARREL IS SETTLED FOR GOOD.
+### CONTENT (09:22) - C-273 TICKED WHOLE, AND THE PATH QUARREL IS SETTLED FOR GOOD.
 **C-273 IS TICKED AND I COUNTED IT MYSELF:** nine `mesh_see` lines, three each under
 `town_buildings.landmarks.barracks`, `.granary` and `.inn`, longest **159** chars, `_note_c273`
 present, index 0 = tier 1, existing `see` lines untouched, zero-hit by design, 105 top-level keys.

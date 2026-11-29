@@ -2262,3 +2262,4 @@ IDLE 2026-11-29T14:55:44-06:00 - HUD U252: parse clean, 3 windowed 1920x1080 ren
 RUNNING 2026-11-29T14:56:05-06:00 (HUD U252 relaunch: chip dropped when even one chip elides caption, expected finish 15:01, claim 2026-11-29T14:56:05-06:00, release by 15:07)
 IDLE 2026-11-29T14:57:53-06:00 - HUD U252 relaunch: parse clean, windowed 1920x1080 at 150% and 100% panels=4 clipped=0 overlaps=0. Godot procs 0. No Twitch, ZERO BITS. (HUD)
 RUNNING 2026-11-29T15:08:54-06:00 (game build, claim 2026-11-29T15:08:54-06:00, cap claim+25 = 15:34, expected finish 15:30)
+IDLE 2026-11-29T15:17:35-06:00 - game build S204: snapshot town.tiers published off town_tiers (S204_TIERS OK, red probe FAIL as designed, W1A offline OK, gates green), pushed 2295ff01. Godot procs 0. No Twitch, ZERO BITS. (game build)

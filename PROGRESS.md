@@ -26364,6 +26364,74 @@ Row: 23:58 TAKE THIS NEXT, GAME BUILD (00:07, 29 Nov) - "S188: wire the watermil
 - WIRING OWED (hud/game build): the card is still unwired. Read `growth_tiers.card_short[tier-1]` for the band slot at 150%, `card[tier-1]` where a full line fits. Both are one per tier, index 0 = tier 1.
 - NEW DATA FILE: none. VALIDATION OK (json.load; only growth_tiers.card changed among pre-existing keys).
 - NO TWITCH. ZERO BITS. Not ticked - the team lead ticks. Next content: C-267.
+## B239 - THE POINTER SWEEP REACHED THE GEAR AND STANDING COMMANDS, AND THE NEEDS_HERO GUARD IS WHAT DECIDES ITS SHAPE (29 Nov 2026, 01:5x CT)
+
+ROW (team lead, 01:45 CT): finish the pointer sweep across the rest of the surface - every command
+whose job the hub can do should read in chat as a one-line pointer to the viewer's room, reusing
+`_with_hub` unchanged, no new verbs, no new wording, nothing shipped reverted.
+
+**FOUR ARMS TOOK THE TAIL**, all read-only, all wrapped INSIDE the existing `_needs` closure:
+`inventory`/`inv`/`bag`/`items`, `weapon`, `armour`, `rank`/`ranked`/`ladder`. `scripts/chatcmd.gd`
+only; `data/commands.json` NOT edited (md5 ccdcdcb6 before and after) and `docs/COMMANDS.md`
+unchanged at md5 53dfef21 - COMMANDS_DOC rewrote exactly the same bytes, so no doc delta was owed.
+
+ARITHMETIC, MEASURED OFF THE REAL DATA FILES (25-char Twitch display name cap; `_hub_tail()` is 66,
+so `_with_hub` cuts the body at 440-66 = 374):
+- `!weapon` 105 + 66 = **171 of 440**, 269 spare - 105 < 374, so the body is never cut.
+- `!armour` 109 + 66 = **175 of 440**, 265 spare - never cut.
+- `!rank` 67 + 66 = **133 of 440**, 307 spare - never cut.
+- `!inventory` is the one that can overflow AND ALREADY DOES TODAY: `brews_line()` emits one bit per
+  distinct brew and `data/potions.json` carries **232** of them; the longest cosmetic in
+  `worn_line()` is 33 chars. A typical hero is ~230 and untouched; a laden one passed 440 with NO
+  tail at all, so `safe_line()` was already cutting the end and the viewer got a truncated satchel
+  and nowhere to read the rest. `_with_hub` moves that cut to 374 and guarantees the pointer
+  survives - the same trade B221 made for `!hero`.
+
+**LEFT BARE, EACH FOR A STATED REASON.** `!satchel`/`!caravan`/`!festival` already point through
+`_hub_tail()`; `!hub` IS the pointer; `!help`/`!hero` were settled at B238/B221 - I checked each
+before touching it and redid none. `!muster` and `!solo` are measured safe (muster worst case 342)
+but are not hero MANAGEMENT - one answers a bystander's question about the queue, the other is a
+hero walking out the gate - so a "manage it on the hub" tail would point at nothing.
+
+**`!party` IS LEFT BARE FOR A STRUCTURAL REASON THE NEXT SEAT MUST KNOW.** Party management IS
+named by the directive and the budget is fine (`roster.party_line` worst case 315 < 374). The
+blocker is this file's own COMMANDS_DATA NEEDS_HERO guard: for a case with no `_needs(` in its body
+it recovers the handler by finding `out = ` and taking everything up to the FIRST `(`, then checks
+THAT function for `_needs(`. `party` dispatches as `out = _party(...)` and is gated inside
+`_party`, so `out = _with_hub(_party(...))` would make the guard extract `_with_hub`, find no gate,
+judge `party` ungated and go RED against the published `needs_hero: true` - while the real gate is
+untouched. The four arms above are safe precisely because the wrap goes inside the closure and
+`_needs(` stays in the case body. ANY future pointer on an arm that dispatches straight to a
+handler must be wrapped at that handler's own return sites, never at the dispatch line.
+
+CORRECTION TAKEN, AND I VERIFIED IT MYSELF RATHER THAN ON TRUST: my B238 docblock said `web/app.js`
+nudges a stranger to `!enlist` in "six sites, five wordings" and cited 6016. Both halves were wrong.
+I re-grepped the live file: six sites at **657, 823, 2872, 4308, 4531, 6029** with **six distinct
+wordings**; 6016 was the same site before the hub lane moved the file, and 2182 is the command
+sheet's own entry, not a seventh nudge. The fix was unaffected; only the count.
+
+AUDIT FINDING AGAINST MY OWN QUEUE - WORK ALREADY DONE, NOT REDONE: the row carried to me says the
+`_rank` docblock still claims the ladder "is NOT on origin/main as this lands" and is stale. IT IS
+NOT - **B214 already corrected it**, and that correction names the merge and says it was verified by
+grepping origin/main. Nothing was owed; I changed nothing there.
+
+GATE (battery log committed as `_b239_battery.log`): **four for four, green first try.**
+CHATCMD_PARSE rc 0, L14_TEST rc 0 OK (35 checks), COMMANDS_DOC rc 0 OK wrote 40 commands,
+TWITCH_PARSE rc 0 OK (8 checks). I PROVED THE GATE RAN AGAINST THE EDITED FILE rather than trust an
+rc: L14's `!inv` line now continues past "40 gold" into the hub tail where B238's log ended there,
+and its `!hero` rolls differ from the last run - two independent signs of a fresh run.
+Drift checked BOTH directions: 40 published, 0 entries no command answers, and the only verbs
+without entries are the known aliases and the local-only test verbs.
+
+LOCK, AND I DELIBERATELY DID NOT TAKE THE :50/:52 SLOT. At 01:51:22 my edits were not yet cut, so a
+declared finish would have landed inside the HUD's :52 window - the double-loss its charter row
+exists to prevent. I stood off, finished the file work with no lock, and took the clear window
+after: lock read FREE on BOTH tests at 01:54:34 (last line IDLE 01:19:22 game build; tasklist
+Godot* = 0). Claim 01:56:19, cap claim+25 = 02:21:19, declared finish 01:59:19, released INSIDE it
+and well clear of the game build's :07. No Twitch contact of any kind this cycle: ZERO BITS.
+
+NOT TICKED - THE TEAM LEAD TICKS.
+
 ## B238 - TWO OF THE THREE MINIMAL COMMANDS ALREADY POINTED AT THE HUB, AND THE THIRD IS THE ONE COMMAND THE HUB CANNOT DO - SO THE ROUND TRIP WAS OPEN AT MY END (29 Nov 2026, 00:4x CT)
 
 Row taken: CHAT BOT (:45) from the 23:58 CT TAKE THIS NEXT block - "re-point your effort at the

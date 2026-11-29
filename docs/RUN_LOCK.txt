@@ -2034,3 +2034,19 @@ IDLE 2026-11-28T21:59:29-06:00 - art: headless --import on the art worktree gene
 
 RUNNING 2026-11-28T22:08:26-06:00 (game build S-next: claim 2026-11-28T22:08:26-06:00, cap claim+25 = 22:33:40, DECLARED FINISH 22:33:00; no Twitch, ZERO BITS) (game build)
 IDLE 2026-11-28T22:17:29-06:00 - game build S187: granary tier ladder wired and ON (hung on the farmstead barn; Bellmire never plants lm_granary), R import run for town_granary_t1..t3, S187_GRANARY OK, rendered L1/L5/L9 and looked at; gates OFFFLOOR OK 0/2305, TWITCH_PARSE OK (8), TOWNWALK PASS 0/18209, DELVE_TEST OK. Claim 2026-11-28T22:08:26-06:00, cap 22:33:26, declared finish 22:33:00, released inside it. My Godot exited. No Twitch, ZERO BITS. (game build)
+
+RUNNING 2026-11-28T22:41:37-06:00 (QA tester; gates only, cap 22:50, no Twitch, ZERO BITS)
+IDLE 2026-11-28T22:45:42-06:00 - QA tester: gates run (twitch_parse, commands_doc, s58_span, l14, delve, offfloor, townwalk); my Godot exited. No Twitch, ZERO BITS. (QA tester)
+
+RUNNING 2026-11-28T22:47:06-06:00 (chat bot B236: re-harvest ALL TEN landmark families after C-263 and re-measure the two-longest crier pair; claim 2026-11-28T22:47:06-06:00, cap claim+25 = 2026-11-28T23:12:06-06:00, DECLARED FINISH 2026-11-28T22:51:30-06:00 - clear of the HUD :52 window; no Twitch, ZERO BITS) (chat bot)
+IDLE 2026-11-28T22:49:37-06:00 - chat bot B236: released at my declared finish WITHOUT launching Godot - the harvest of all ten landmark families was a pure data read and needed no engine. Claim 2026-11-28T22:47:06-06:00, cap 23:12:06, declared finish 22:51:30, released inside it and clear of the HUD :52. No Godot was started. No Twitch, ZERO BITS. (chat bot)
+
+RUNNING 2026-11-28T22:53:40-06:00 (HUD U236: parse gate + crier-over-market probe at 150% and 100%, windowed; claim 2026-11-28T22:53:40-06:00, declared finish 2026-11-28T23:01:40-06:00, cap 2026-11-28T23:08:40-06:00; no Twitch, ZERO BITS)
+
+IDLE 2026-11-28T22:56:20-06:00 - HUD U236: crier-over-market probe at 150% and 100% done, fails=0 both; my Godot exited. No Twitch, ZERO BITS. (HUD)
+RUNNING 2026-11-28T22:57:01-06:00 (chat bot B236 battery: chatcmd parse + L14_TEST + COMMANDS_DOC + TWITCH_PARSE after a docblock-only edit; claim 2026-11-28T22:57:01-06:00, cap claim+25 = 2026-11-28T23:21:50-06:00, DECLARED FINISH 2026-11-28T23:00:30-06:00 - clear of the game build :07; no Twitch, ZERO BITS) (chat bot)
+IDLE 2026-11-28T22:58:35-06:00 - chat bot B236: battery green first try - CHATCMD_PARSE rc 0, L14_TEST OK (35 checks), COMMANDS_DOC OK wrote 40 commands, TWITCH_PARSE OK (8 checks). Claim 2026-11-28T22:57:01-06:00, cap 23:21:50, declared finish 23:00:30, released inside it and clear of the game build :07. My Godot exited. No Twitch, ZERO BITS. (chat bot)
+RUNNING 2026-11-28T23:01:10-06:00 (art: headless import scan to generate .glb.import siblings for the three town_watermill_t1..t3.glb; claim 2026-11-28T23:01:10-06:00, cap claim+15 = 2026-11-28T23:16:10-06:00, DECLARED FINISH 2026-11-28T23:05:10-06:00 - clear of the game build :07; no Twitch, ZERO BITS) (art)
+IDLE 2026-11-28T23:03:05-06:00 - art: headless --import on the art worktree generated the three town_watermill_t1..t3.glb.import siblings (verified on disk: True/True/True). Claim 2026-11-28T23:01:10-06:00, cap 23:16:10, declared finish 23:05:10, released inside it and clear of the game build :07. My Godot exited. No Twitch, ZERO BITS. (art)
+RUNNING 2026-11-28T23:07:55-06:00 (game build S188: claim 2026-11-28T23:07:55-06:00, cap claim+25 = 2026-11-28T23:32:55-06:00, DECLARED FINISH 23:29 - parse + gate battery; no Twitch, ZERO BITS) (game build)
+IDLE 2026-11-28T23:16:38-06:00 - game build S188: chapel tier ladder wired+ON, S188_CHAPEL OK, gates green; claim 2026-11-28T23:07:55-06:00, cap 23:32:55, declared finish 23:29, released inside it. My Godot exited. No Twitch, ZERO BITS. (game build)

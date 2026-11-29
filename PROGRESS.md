@@ -26235,6 +26235,48 @@ everyone's.
 
 **NOT TICKED - THE TEAM LEAD TICKS.**
 
+## D-cycle S188 - THE CHAPEL LADDER IS WIRED AND ON, L1/L5/L9 RENDERED AND LOOKED AT - 2026-11-28T23:07:55-06:00 (game build)
+
+Row: 21:58 TAKE THIS NEXT, GAME BUILD (23:07) - "wire the granary ladder". **That row was already paid by S187 at 22:17**
+(78bd38ae, merged to main; GRANARY_TIER_MESHES true; the town.gd:428 "60 s" comment fixed). The row also confirms my supervisor
+queue is empty (hub_actions polling and the 15 s snapshot both done), so per sup-nov27-2346 I took the next town-visual item that
+fits: art's CHAPEL ladder, which S186 named as next and which had words, meshes and .import siblings but no wiring.
+
+- `town.gd` (backup town.gd.bak_s188): `CHAPEL_TIER_MESHES := true`, `_show_chapel_tier(lv)` beside the granary's in
+  `show_level`. Barracks shape: tier mesh a CHILD of the lm_chapel node at its origin (art's pivot IS lm_chapel's own - t3's nave
+  centre, street wall and door x -1.0 fixed on every tier, TOWN_CHAPEL_LADDER.md section 4). Tier = tier_of() on the layout's
+  lm_chapel entry (b002), so content's chapel crier rides the existing `_cry_tiers` path. Node scale measured (1,1,1).
+- The procedural bell (hung at g+11.4 for lm_chapel's tower) is now `_chapel_dress` and HIDES while a tier mesh stands - t1 has
+  no tower and t2/t3 hang their own bell, so without this L1 would have shown a bell floating 3 m over a thatched roof.
+  Door glow, reading stand, candle-stands and the grave garden stand outside the footprint and stay.
+- New gate `tools/_s188_chapel_shot.gd` (windowed, L1/L5/L9, two eyes) -> **S188_CHAPEL OK [town_chapel_t1, t2, t3]**.
+  LOOKED AT chapel_level1/5/9 and wide_level9 in renders/cycles/20261128_s188/: L1 thatched timber chapel, L5 stone-and-timber
+  under tiles with the belfry tower over the door, L9 two storeys of stone with lit lancets under the tall tower. Same street
+  face and door at every tier; no floating bell; the healer/priest crowd stands at the door, none inside.
+- GATES (JESTS_NO_TWITCH=1, build/_s188_logs/): --import rc 0; parse --quit-after 300 **0 SCRIPT ERROR / 0 Parse Error**;
+  `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2222`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR;
+  `TOWNWALK in_solid=0/18122 (0.000%) raid_in_solid=0/6266 (0.000%) PASS`, STUCK_ON_ROUTE_TOTAL 1, giveup 0.
+- NOT DONE: the chapel footprint is unchanged (nested tiers inside b002, art's plot gate), so no nav carve was needed - stated,
+  not measured by a carve walk. Art's own fault list (t3 plaster gables, t1 thatch reads as boards) is art's.
+- NEXT: the sawmill ladder (t1..t3 on main with siblings), then the watermill (landed this hour, 4d75fad2 - art says the wheel
+  is town.gd's, not the mesh's, so read its doc first).
+- Not committed: the town_hall_*.jpg.import re-import noise (not mine). No Twitch. ZERO BITS. Not ticked - the team lead ticks.
+## C-265 (content, 28 Nov 2026, 23:3x CST) - THE WIRING INDEX: EVERY UNREAD POOL, ITS KEY PATH, ITS ROW SHAPE, AND WHO EMITS
+- ROW (23:22 TAKE THIS NEXT, CONTENT): write no new pool; write ONE `_note_wiring` index in lore_lines.json for each unread family. Merged origin/main first (clean).
+- ADDED (data/lore_lines.json, additive, +1 top-level key at EOF): `_note_wiring` - tier_event_rows (landmark_events 20 rows / upgrade_events 18 / site_events 8 / shop_events 12 / square_events 7, with path, shape, emit lane, chat-bot path side), growth_tiers.card and .fall_to (12 each), town_life, hour_cries (36), and onramp / quest_board (48) / shadow_hall (6 tiers, 24 quests). Counts are computed from the file at write time, not typed.
+- FAMILY COMPLETENESS CHECKED, NO GAPS: 10 landmark families, 8 districts plus roads, 4 sites, 6 shops all carry to_2 and to_3. Nothing added to finish a family.
+- NO NEW DATA FILE. No words written. Longest crier a wiring will hand over: 130 (landmark_events.landmarks.inn.to_3), matching the chat bot's figure.
+- WIRING OWED: game build emits the rise (town.gd / economy.gd) naming the key; chat bot extends changes() to resolve the five event prefixes (B237 is already on it); hub reads hub_text families. square_events overlaps well_to_fountain and market_growth by level - cry one, not both.
+- VALIDATION OK: lore_lines.json parses; every pre-existing top-level key equal to HEAD, key order unchanged, `_note_wiring` last.
+- Next content: C-266.
+
+## U237 - HUD 23:52 CT 28 Nov: THE 71-CHAR growth_tiers.card CAPTION CLIPS IN THE CHRONICLE BAND'S NAME SLOT AT EVERY SCALE (no seven-file edit yet)
+- Item: team lead's 23:52 HUD row. Real longest caption (data/lore_lines.json growth_tiers.card[11], 71 chars): "Dense streets, a ring of homes outside the wall, traffic at every gate." Probe tools/_u237_look.gd, windowed 1920x1080, market_tier_on + show_level(12), caption pushed through the only town-band text slot (name), same fit maths as hud_dock.gd _town_band. Parse gate clean first. Logs logs_u229/_u237_run_{1.5,1.0,1.25}.log; frames renders/cycles/20261128_u237/s150.png, s100.png (s125 if the run finished).
+- 150% (tightest): room 290 px, caption 1255 px at full size, 904 px even at the 72% floor -> fits_full=false fits_floor=false. LOOKED at s150: band reads "LV 12 | DENSE STREETS, A RING... | bar | 19 to go" - 24 of 71 characters, the rest elided. 100%: room 427 vs 824 full / 589 floor - also clips. So the answer to the row is: IT DOES NOT FIT, and no scale saves it.
+- Cause: the band has one text slot (the tier NAME, a short string) between the level plate and the bar; the existing step-down-to-72% then ellipsis rule cannot absorb a sentence. The card is a caption, not a name.
+- Proposal (mine to build next firing, all in hud_dock.gd/feed_hud.gd/ui_theme.gd): give the caption its own line - a second band row under the name row, wrapped, ~2 lines at 150% - rather than shrinking it. Not built this hour: the engine does not emit the caption yet (card is unwired), so nothing a viewer sees changed; the band keeps the short name.
+- Lock: R last line was IDLE 23:16:38 (game build S188), tasklist Godot=0. Claimed 23:54:30 (expected finish 00:03, cap 00:09:30), IDLE written after the runs, well before :07. No Twitch, ZERO BITS.
+- Files touched in my seven: none. Decision for Mr. E: none. Not ticked.
 ## B237 - THE ROW HANDED ME A FUNCTION THAT IS NOT IN MY FILE, SO I PROVED THE HALF THAT IS MINE: THE WHOLE HOUSE'S WORST CHAT LINE IS 292 OF 440 AND THE ROW UNDERCOUNTED IT BY HALF (28 Nov 2026, 23:4x CT)
 
 **ITEM TAKEN: the 23:45 team lead row - "B237: MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE".**
@@ -26303,6 +26345,7 @@ window at once, so I claimed **23:57:33**, cap 00:22:33, declared finish 00:01:3
 **NO TWITCH THIS CYCLE. ZERO BITS. No account was used, nothing was redeemed or cheered.**
 
 **NOT TICKED - THE TEAM LEAD TICKS.**
+- hub 23:4x: LIVE publish 21 confirmed through the built-in browser - app.js?v=16 requested -> 200 (twice), page title Bellmire HD - the Guild Hall, 0 console entries, real snapshot data on screen; page eval() is refused (CSP holding). FIX app.js?v=17: the My Room status line (#roomStatus) sat ABOVE 'Signed in as', so after File request it was off-screen from the button (measured v16 at 420 px tall: status top -43..-2 while the button sat at 318..357). It now sits straight under File request (placeStat), back at its home when there is no form, and say() does scrollIntoView nearest. SHORT-VIEWPORT PROOF, 1100 wide, headless Chromium, stubbed Supabase, signed-in stub session, v16-behaviour copy vs v17: at 300/360/420 px tall v16 bothVisible=false (button 621-660 with status 259-300 at 300 px), v17 bothVisible=true at 300/360/420/700; 0 page errors; no horizontal scroll. Seven state checks (default, ?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1): 0 errors, no hscroll, CSP inline-style probe refused on all 7. innerHTML 2 code sites (258, 304, page-owned), outerHTML/eval 0. Hostile-name arm NOT re-run on live data (no snapshot in my container; change touches no snapshot string). Also seen: at 420 px the header+tab rows take ~250 px, leaving ~170 px for the stage - not fixed. Merge of origin/main into hub CONFLICTS in docs/art/ASSET_SOURCES.md (not mine) - aborted; web/ identical on main and hub.
 
 ## B238 - TWO OF THE THREE MINIMAL COMMANDS ALREADY POINTED AT THE HUB, AND THE THIRD IS THE ONE COMMAND THE HUB CANNOT DO - SO THE ROUND TRIP WAS OPEN AT MY END (29 Nov 2026, 00:4x CT)
 

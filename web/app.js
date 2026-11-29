@@ -5796,7 +5796,11 @@ function finderOpen(r) {
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
 
-  const say = (m, bad) => { stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : ""); };
+  const say = (m, bad) => {
+    stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : "");
+    // "nearest" moves the page only when the line is partly off-screen (a very short window), never when it already shows.
+    if (m) { try { stat.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  };
   const clean = (s, n) => ctrlStrip(s).slice(0, n || 60);
 
   // ---- session store (per-viewer convenience; wrapped, may be unavailable)
@@ -5951,6 +5955,7 @@ function finderOpen(r) {
       if (a.confirm && !armed) { armed = true; go.textContent = "Press again: once and for good"; return; }
       armed = false; go.textContent = "File request"; send(a, vals);
     });
+    f.go = go;
     f.append(sel, slot, go, dl);
     return f;
   }
@@ -5997,7 +6002,15 @@ function finderOpen(r) {
     });
     box.append(ul); return box;
   }
-  function paint() {
+  // The status line belongs NEXT TO the button it describes: while the request form is on screen it sits
+  // straight under "File request", so on a short window the answer is never scrolled away from the press.
+  // With no form (signed out, desk closed) it goes back to its home above the body.
+  function placeStat() {
+    if (formNode && root.contains(formNode) && formNode.go) { if (stat.previousElementSibling !== formNode.go) formNode.go.after(stat); }
+    else if (stat.parentNode !== root.parentNode || stat.nextElementSibling !== root) root.before(stat);
+  }
+  function paint() { paintBody(); placeStat(); }
+  function paintBody() {
     root.replaceChildren();
     if (!session) formNode = null;
     if (authOn === null && !session) { root.append(el("p", "note", "Checking whether sign-in is open…")); return; }

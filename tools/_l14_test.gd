@@ -197,11 +197,27 @@ func _initialize() -> void:
 		_ok(out.contains(pair[1]), "%s -> %s" % [pair[0], out.substr(0, 90)])
 	cc._last.clear()
 	var hs := cc.handle("u1", "Ash", "!help")
-	var all_in := true
-	for k in cs:
-		if not hs.contains("!" + k):
-			all_in = false
-	_ok(all_in, "!help names every command")
+	# S195 (game build, team lead 05:58 row): B242 RETIRED "the bare !help line names every
+	# command" on the team lead's order (hub is the primary interface; the bare line names the
+	# three minimal commands and points at the hub). The old arm asserted exactly the shape that
+	# order removed. RETARGETED to the property the order PRESERVES: every command in the data
+	# still answers `!help <k>` with its own detail line, and the bare line names the minimal
+	# three. Still a source/data symmetry check - it calls help_line, never the commands.
+	var reach := func(keys: Array) -> Array:
+		var bad: Array = []
+		for k in keys:
+			var d := ChatCmd.help_line(String(k))
+			if not d.begins_with("!" + String(k) + " ") or d.contains("!help lists them all"):
+				bad.append(k)
+		return bad
+	var unreach: Array = reach.call(cs.keys())
+	_ok(cs.size() >= 20 and unreach.is_empty(), "every command in the data answers !help <command> (%d commands; unreachable %s)" % [cs.size(), unreach])
+	var minimal_ok := hs.contains("!enlist") and hs.contains("!hero") and hs.contains("!help")
+	_ok(minimal_ok, "the bare !help line names the minimal three (!enlist !hero !help): %s" % hs.substr(0, 90))
+	# RED-PROVE: the same predicate, fed one key the data does not hold, MUST flag it - so the
+	# retargeted arm can still go red if a command ever loses its detail line.
+	var bogus: Array = reach.call(["zz_not_a_command"])
+	_ok(bogus == ["zz_not_a_command"], "red-prove: a key with no detail line IS flagged unreachable (%s)" % [bogus])
 	# B173/B174: THE BARE !help LINE IS THE WIDEST THING THIS LANE SENDS, AND IT GROWS WITH
 	# THE COMMAND SET. It is built from `order`, so every command added to data/commands.json
 	# makes it len(name)+2 chars longer, and when it passes REPLY_MAX safe_line CUTS IT - in
@@ -224,12 +240,28 @@ func _initialize() -> void:
 	# NOTE the padding here is a PROXY: the real line overflows in the MIDDLE, by a command
 	# being added, not at the end. The assertion is deliberately environment-independent -
 	# "one over costs more than one" - so it holds whether or not hub_url() is set here.
-	var over := hs
-	while over.length() < ChatCmd.REPLY_MAX + 1:
+	# S195: THE PADDING PROXY IS REPLACED BY A FIXTURE. B242 measured why the old arm went red:
+	# padding the (now 172-char) live line with "x" made the URL plus the padding ONE token, so
+	# the last space fell below n/2 and _cut's half-way guard CORRECTLY refused to backtrack.
+	# The comment claimed environment independence and it was not. The fixture below is the
+	# shape the arm means - words, then a 49-char URL-sized final token, exactly one over the
+	# cap - built here, so it no longer moves when the live line does.
+	var url_tok := "https://example.invalid/" + "u".repeat(25)
+	var over := "Commands:"
+	while over.length() + 4 + 1 + url_tok.length() <= ChatCmd.REPLY_MAX + 1:
+		over += " !abc"
+	while over.length() + 1 + url_tok.length() < ChatCmd.REPLY_MAX + 1:
 		over += "x"
+	over += " " + url_tok
 	var over_sent := ChatCmd.safe_line(over)
 	var lost := over.length() - over_sent.length()
-	_ok(over_sent.length() <= ChatCmd.REPLY_MAX and lost > 1, "one char over the cap costs %d chars, not 1 - the cut falls back to a word boundary (%d -> %d)" % [lost, over.length(), over_sent.length()])
+	_ok(over.length() == ChatCmd.REPLY_MAX + 1 and over_sent.length() <= ChatCmd.REPLY_MAX and lost > 1, "one char over the cap costs %d chars, not 1 - the cut falls back to a word boundary (%d -> %d)" % [lost, over.length(), over_sent.length()])
+	# CONTRAST, so the predicate is shown to distinguish: one unbroken token past half-way is
+	# the case the guard exists for, and there the cut MUST cost exactly 1. If this ever reads
+	# lost > 1 the predicate above has stopped measuring the word-boundary fall-back.
+	var flat := "Commands: " + "y".repeat(ChatCmd.REPLY_MAX + 1 - 10)
+	var flat_lost := flat.length() - ChatCmd.safe_line(flat).length()
+	_ok(flat.length() == ChatCmd.REPLY_MAX + 1 and flat_lost == 1, "contrast: one long token over the cap costs exactly 1 (%d) - the half-way guard refuses the backtrack" % flat_lost)
 	cc._last.clear()
 	var out := cc.handle("u1", "Ash", "!forg")
 	_ok(out.contains("did you mean !forge"), "a typo is nudged: %s" % out)

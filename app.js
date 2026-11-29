@@ -5779,14 +5779,18 @@ function finderOpen(r) {
 
   // The kinds a viewer may file. Page-owned whitelist: the engine validates again and may refuse.
   // Mirrors the 13 management commands + party named in the chat bot's B213b audit.
+  // Page-owned enums: a viewer PICKS these instead of typing them, so a typo can never become a refused request.
+  // The engine still validates (hub_actions.gd COUNTERS / respec); these are choices, not authority.
+  const COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
+  const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
   const ACTIONS = [
     { kind: "wear",        group: "Gear",     label: "Wear / swap an item",         args: [["item", "Item name"]] },
     { kind: "dye",         group: "Gear",     label: "Dye an item",                 args: [["item", "Item name"], ["colour", "Colour"]] },
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
-    { kind: "buy",         group: "Shops",    label: "Buy at a counter",            args: [["counter", "Counter (forge, armoury, brew, repair, oil)"], ["item", "Item name"]] },
-    { kind: "respec",      group: "Hero",     label: "Respec (change calling)",     args: [["calling", "New calling (knight, warden, barbarian, rogue, duelist, ranger, mage, sage, cleric, paladin, necromancer, monk, druid, warlock or bard)"]] },
+    { kind: "buy",         group: "Shops",    label: "Buy at a counter",            args: [["counter", "Counter", COUNTERS], ["item", "Item name"]] },
+    { kind: "respec",      group: "Hero",     label: "Respec (change calling)",     args: [["calling", "New calling", CALLINGS]] },
     { kind: "reroll",      group: "Hero",     label: "Reroll",                      args: [] },
     { kind: "specialize",  group: "Hero",     label: "Specialize (once, for good)", args: [["path", "Path"]], confirm: true },
     { kind: "party_invite",group: "Party",    label: "Invite to your party",        args: [["who", "Viewer name"]] },
@@ -5913,6 +5917,7 @@ function finderOpen(r) {
   }
 
   // ---- painting. Everything below builds nodes with el(); nothing is markup.
+  const arguments_opts = (a, k) => { const d = a.args.find((x) => x[0] === k); return d && Array.isArray(d[2]) ? d[2] : null; };
   function actionForm() {
     const f = el("form", "room-form"); f.setAttribute("aria-label", "File a request with the inn");
     const sel = el("select", "suggest-input suggest-select"); sel.id = "roomKind"; sel.setAttribute("aria-label", "What do you want done");
@@ -5924,7 +5929,11 @@ function finderOpen(r) {
       slot.replaceChildren(); for (const k in inputs) delete inputs[k];
       const a = ACTIONS[+sel.value] || ACTIONS[0];
       a.args.forEach(([k, lab]) => {
-        const l = el("label", "sat-lab", lab + " "); const i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; i.setAttribute("aria-label", lab);
+        const opts = arguments_opts(a, k);
+        const l = el("label", "sat-lab", lab + " "); let i;
+        if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
+        else { i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; }
+        i.setAttribute("aria-label", lab);
         inputs[k] = i; l.append(i); slot.append(l);
         // wear / dye: the item box is bound to ONE persistent datalist of THIS viewer's own satchel names
         // (a suggestion, not a rule - the engine still decides). Names are snapshot strings: option.value, never markup.
@@ -5959,6 +5968,12 @@ function finderOpen(r) {
     f.append(sel, slot, go, dl);
     return f;
   }
+  // "12 s ago" from the queue's own created_at. Display only; never trusted for anything.
+  function ageTxt(t) {
+    const ms = Date.parse(t); if (!isFinite(ms)) return "";
+    const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+    return s < 90 ? s + " s ago" : s < 5400 ? Math.round(s / 60) + " min ago" : "";
+  }
   function recent() {
     const box = el("div", "room-recent");
     box.append(el("h3", "room-h", "Your recent requests"));
@@ -5970,7 +5985,8 @@ function finderOpen(r) {
       const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
       const li = el("li", "room-row room-" + st);
       const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
-      li.append(el("b", "", clean(r.kind, 20)), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown")));
+      const def = ACTIONS.find((x) => x.kind === r.kind), ago = ageTxt(r.created_at);
+      li.append(el("b", "", def ? def.label : clean(r.kind, 20)), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
       if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
       ul.append(li);
     });

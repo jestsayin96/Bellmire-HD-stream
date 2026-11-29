@@ -555,6 +555,92 @@ const LINE_WORDS := ["first", "second", "third", "fourth", "fifth", "sixth",
 static func _below(state: String) -> bool:
     return state.to_lower().contains("below")
 
+## ---- B241: THE SWEEP THE ROW ASKED FOR (03:45 CT firing, 29 Nov: "sweep the rest of your own
+## replies the way you swept this one"), AND IT FOUND ONE MORE COMMAND THAT CAN PASS REPLY_MAX.
+## WORST CASE PER COMMAND, MEASURED OFF THE REAL DATA FILES THIS CYCLE, AGAINST REPLY_MAX 440.
+## Twitch display names cap at 25; `_hub_tail()` is 66 and `_with_hub` therefore cuts a body at 374.
+##   `!muster`   - **THE FIND. 483 AT SIXTEEN NAMES, AND SIXTEEN IS REACHABLE.** See below.
+##   `!memorial` - 12 head + 5 fallen at 44 ("<25> (lv999, floor 999)") + 4 separators at 5
+##     + 114 for the first epitaph ("  |  " + 25 + ": " + 82, the longest of the 1,120 in
+##     data/lore_lines.json `epitaphs`) = 366. 74 SPARE. The 5 is roster.fallen.slice(0, 5).
+##   `!patrons`  - 18 head + 5 rows at 28 ("N. " + 25) + 4 separators at 3 = 170. 270 SPARE.
+##   `!board`/`!deepest`/`!gold`/`!kills`/`!level` - 17 head ("Deepest delvers: ") + 5 rows at 56
+##     ("N. " + 25 name + " the " + 11 "Grandmaster", the longest of roster.gd RANKS, + " (9999999)"
+##     + " +" for the dead) + 4 separators at 3 = 309. 131 SPARE. Bounded by leaderboard(kind, 5).
+##   `!town`     - 62 + 26 + 88 (999 houses + all five TOWN_BUILT names, 68 + 8 separators)
+##     + 169 (GROWN_BUDGET 150 + "grown: " + " and 99 more") + 25 + 20 for four "  |  " = 390.
+##     50 SPARE, and the one segment that grows with content is already budgeted.
+##   `!miniboss` - 45 head ("<name>, once the <trade>") + 2 + 125 look + 66 tail = 238. 202 SPARE.
+##     125 is the longest brace-free `arrive` line _miniboss_look can choose across all 70 keys
+##     in data/lore_lines.json `miniboss_feed.by_key` - I measured the CHOSEN line per key, not
+##     the longest line in the file, because the chooser takes the first brace-free one.
+##   the L69 ask path - 195 longest `reply` of the 21 topics in data/commands.json + 66 = 261.
+##     179 SPARE. (`ask.max_len` guards the data side; this is the sent line.)
+##   `!help <command>` - 251 worst (`repair`, this lane's own `short`), then forge 209, party 182.
+##   `!help` bare - **428 of 440, 12 SPARE, RE-MEASURED AND UNCHANGED AT 40 COMMANDS.** This is
+##     the one live hazard in the set and it is ALREADY GUARDED (tools/_l14_test.gd:217) and
+##     ALREADY REPORTED as the team lead's surface decision at B214. Nothing is owed here and I
+##     did not re-cut it: one more command of average length overflows it, and the answer is to
+##     stop listing all forty verbs, which is surface and not mine to take.
+##   `!inventory`, `!hero`, `!weapon`, `!armour`, `!rank`, `!party`, `!solo`, `!catchup` were
+##     measured at B221/B239/B240 and are not re-measured here. `!catchup` reserves its own tail
+##     under CATCHUP_MAX 320. The fixed-text pointers (`!satchel`, `!caravan`, `!festival`,
+##     `!bestiary`, `!hub`) are literals plus 66 and none passes 300.
+##
+## THE FIND, AND IT IS A SECOND WRITER I DID NOT OWN THE CONST FOR:
+## `_muster` joins ONE NAME PER ENTRY in `delve_queue`, and I had been reading `QUEUE_MAX := 10`
+## as the bound. IT IS NOT THE BOUND. `_delve` checks QUEUE_MAX on the CHAT path only;
+## **scripts/town.gd:6122 appends to `chat.delve_queue` directly for a channel-point-redeemed
+## errand ("W-LIVE: a point-redeemed errand comes straight here, not through !delve") and checks
+## nothing but `has(uid)`.** So on a stream where viewers redeem that reward the queue goes past
+## ten, and at SIXTEEN the line is 27 head + 16 names at 25 + 15 separators at 2 + 1 + 25 tail
+## = 483 against REPLY_MAX 440 (measured, not reasoned - I counted the literal). safe_line()'s
+## `_cut` then takes the END of it, and the end is
+## " You are seventh in line." - the ONE PIECE OF THE ANSWER THAT IS THE ASKER'S OWN. The
+## bystander's list survives and the asker's place in it is what gets dropped.
+## This is the same defect class as B240 and B221, found the same way: by checking the other
+## writer instead of trusting a const in my own file. town.gd is the GAME BUILD's and I have not
+## touched it - the cap below does not depend on it, and nothing there needs to change.
+## THE TOOL IS NOT `_list_cut`, AND THE REASON IS THE SAME CHECK THAT CAUGHT ME AT B240.
+## `_list_cut` splits a joined line on ", " and cannot tell one name with a comma in it from two.
+## A hero's name is `display` written straight into the dict at roster.gd:278 - it is NOT passed
+## through `safe_word`, so this lane cannot prove it is comma-free the way it proved all 232
+## potion names are. `_bits_cut` below takes the ARRAY instead and never splits anything, so the
+## count it states is right whatever a viewer is called. It is the budget loop `_town_line`
+## already uses for `grown`, named and reusable; I have NOT folded `_list_cut` into it this hour
+## because that helper is shipped and proven and re-proving it needs a battery I did not have the
+## window for. Fold them in one commit when there is one: `_list_cut` becomes split-then-delegate.
+## AFTER THE CAP: 27 + 278 + 1 + 25 = 331 of 440 at ANY queue length, so the asker's line survives
+## BY ARITHMETIC and not by luck. 278 is what the budget actually yields - the most whole 25-char
+## names that fit 300 alongside the ", +N more" - and I measured the capped line at 1, 3, 10, 16
+## and 40 entries: 77, 131, 321, 330, 331. A two-name muster reads EXACTLY as it did before this
+## landed. 300 is a budget, not a count - whole names while they fit, then "+N more", and
+## the true total still stands in the head where it always did. NOBODY IS TO RAISE IT without
+## re-measuring the head and the three tails below.
+const MOUTH_BUDGET := 300       # characters the muster's name list may spend of REPLY_MAX
+
+## whole bits while they fit a budget, then ", +N more". TAKES THE ARRAY, NEVER A JOINED LINE:
+## it splits nothing, so a comma inside one bit cannot be read as two bits and the count is
+## always the real one. That is the difference from `_list_cut`, which is safe only on a list
+## whose own names are known comma-free. Under budget the join is returned whole.
+static func _bits_cut(bits: Array, budget: int) -> String:
+    var kept: Array[String] = []
+    var used := 0
+    for b in bits:
+        var bit := String(b)
+        var cost := bit.length() + (2 if not kept.is_empty() else 0)
+        var left_after := bits.size() - kept.size() - 1
+        var tail := "" if left_after <= 0 else ", +%d more" % left_after
+        if used + cost + tail.length() > budget:
+            break
+        kept.append(bit)
+        used += cost
+    var left := bits.size() - kept.size()
+    if kept.is_empty():
+        # not even one name fits the budget: the head already carries the true count
+        return "+%d more" % bits.size()
+    return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
 func _muster(user_id: String) -> String:
     var uids: Array = []
     for uid in delve_queue:
@@ -572,7 +658,7 @@ func _muster(user_id: String) -> String:
         names.append(nm if nm != "" else "someone")
         if String(uids[i]) == user_id:
             mine = i
-    var out := "At the dungeon mouth (%d): %s." % [uids.size(), ", ".join(names)]
+    var out := "At the dungeon mouth (%d): %s." % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
     if mine >= 0 and mine < LINE_WORDS.size():
         out += " You are %s in line." % LINE_WORDS[mine]
     elif mine >= 0:

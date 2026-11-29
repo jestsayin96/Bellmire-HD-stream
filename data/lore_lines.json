@@ -18136,7 +18136,7 @@
           "name": "The Rubble Wall",
           "crier": "Stone to the walkway now, and timber above. One stake was left, to remember by.",
           "plaque": "Rubble below. Timber above.",
-          "see": "Undressed stone to walking height, a timber hoard above it, one new stone among the old."
+          "see": "Undressed stone to walking height, a timber hoard above it boarded four bays of five and the last left bare studwork, shutters propped open, one new stone among the old."
         },
         {
           "name": "The Stone Wall",
@@ -18147,13 +18147,67 @@
       ],
       "mesh_see": [
         "A palisade of split logs on an earth bank, lashed with cord, every top cut to a point. Some leaning, one mended. Lower than a stone wall and it knows it.",
-        "Rubble to the height of a walking man, no two stones alike, a timber hoard above it on a weathered frame. One pale stone where a stake was.",
+        "Rubble to the height of a walking man, no two stones alike. A timber hoard on a weathered frame above it, boarded four bays of five, the last bay bare posts with daylight through. Shutters propped open. One pale stone where a stake was.",
         "Eight even lifts of cut stone with a string course between, crenellations along the top, one merlon and then another. Plain, tall, and finished."
       ]
     },
     "_note_c277": "C-277 (29 Nov 2026, 12:3x CST). The town wall had a three-tier mesh ladder (art, S200, town_wall_t1..t3.glb, docs/art/TOWN_WALL_TIERS.md) and no words at all. Tier unlocks follow tier_levels (1, 5, 9). Same shape as sites.mine and landmarks.*: tiers[3] {name, crier, plaque, see} plus mesh_see[3]. Tier 1 crier is never spoken (founding). READ BY: nothing yet. WIRING FOR THE GAME BUILD: town_tiers.gd words_of() resolves a plain entry to a district node, so add a layout entry {id:'wall', family:'wall', words:'wall'} (the `words` override is already honoured) or call tier_words with that path from changes(); town_rise_line then cries it once. Do not wire this note.",
     "_note_c278": "C-278 (29 Nov 2026, 13:3x CST). upgrade_events.wall {to_2,to_3} -> {crier, plaque}: the MOMENT OF CHANGE for the town wall (art S200 ladder, town_wall_t1..t3; unlock levels follow tier_levels 1/5/9). Event lines, not state: state text is town_buildings.wall.tiers. to_2 fires at tier_levels[2], to_3 at tier_levels[3]; there is no to_1 (founding is never cried), same as roads. READ BY: nothing yet. WIRING FOR THE GAME BUILD: either keep using wall.tiers[n].crier through town_tiers words_of() (C-277 note), or read this block as the upgrade line; pick ONE so the crier does not speak twice. Do not wire this note.",
-    "_note_c273": "C-273. landmarks.barracks/granary/inn.mesh_see: what town_<family>_t1..t3 show, index 0 = tier 1, read from the headers of tools/art/barracksgen.py, granarygen.py, inngen.py and each renders/art/town/<family>/_report.json. The row named these under landmarks and they are there. Left out because the engine or runtime lays them: archers and E3PO (NPCs, not mesh), the granary's carts and yard sacks (town.gd runtime yard), interiors. Existing see lines untouched. Zero-hit by design; wire nothing from this note."
+    "_note_c273": "C-273. landmarks.barracks/granary/inn.mesh_see: what town_<family>_t1..t3 show, index 0 = tier 1, read from the headers of tools/art/barracksgen.py, granarygen.py, inngen.py and each renders/art/town/<family>/_report.json. The row named these under landmarks and they are there. Left out because the engine or runtime lays them: archers and E3PO (NPCs, not mesh), the granary's carts and yard sacks (town.gd runtime yard), interiors. Existing see lines untouched. Zero-hit by design; wire nothing from this note.",
+    "wall_works": {
+      "_note": "C-279 / town-first: WORDS for the wall's two procedural features, the gate and the corner tower (town.gd _gatehouse / _tower; no art tier meshes exist for either, so there is NO `see` key on purpose - add one only when art ships a ladder). Each is tiers[3] keyed to tier_levels 1/5/9 like the wall itself, {name, crier, plaque}; gate also carries calls[3] = what the watch says at the gate, one short line per tier. Tier 1 crier is never spoken (founding). READ BY: nothing yet. Dead until wired, on purpose.",
+      "gate": {
+        "tiers": [
+          {
+            "name": "The Stake Gate",
+            "crier": "A gap in the stakes with a bar across it. The watch sleeps next to the bar.",
+            "plaque": "Bar it at dusk.",
+            "calls": [
+              "Name and business.",
+              "Mind the ruts."
+            ]
+          },
+          {
+            "name": "The Timber Gate",
+            "crier": "The gate has an oak frame now and a hinge that does not shriek. The watch has a bench.",
+            "plaque": "Oak and iron. Knock.",
+            "calls": [
+              "State your business. Wipe your boots.",
+              "Carts to the left."
+            ]
+          },
+          {
+            "name": "The Stone Gate",
+            "crier": "Dressed stone over the road, a slot for the portcullis and a lamp on either side. Carters slow down out of habit.",
+            "plaque": "Open at dawn.",
+            "calls": [
+              "Welcome to Bellmire. Peace-tie the blade.",
+              "Carts left, riders right."
+            ]
+          }
+        ]
+      },
+      "tower": {
+        "tiers": [
+          {
+            "name": "The Lookout",
+            "crier": "A platform on four posts at the corner of the stakes. One lad, one horn.",
+            "plaque": "One horn. One blast."
+          },
+          {
+            "name": "The Watchtower",
+            "crier": "The corner post has a roof and a rail. The watch rings a bell now, not a horn.",
+            "plaque": "One bell for wolves. Two for fire."
+          },
+          {
+            "name": "The Wall Tower",
+            "crier": "The towers stand over the curtain and the watch can see the far road. Nothing comes up it unseen.",
+            "plaque": "Seen from here."
+          }
+        ]
+      }
+    },
+    "_note_c279": "C-279 (29 Nov 2026, 14:xx CST). (a) wall.tiers[1].see and wall.mesh_see[1] CORRECTED IN PLACE against art's d58100e1: t2's last hoard bay is now bare studwork and the shutters are propped open (wallgen.py build_t2). These are my own C-277 lines and the team lead's 14:22 row (a) asked for the check; the old text is recorded in PROGRESS.md C-279. tier_levels is global 1/5/9 and already names the wall's unlocks, so no change there. (b) NEW town_buildings.wall_works {gate, tower}, see its own _note. Nobody wires this note."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

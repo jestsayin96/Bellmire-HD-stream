@@ -1309,18 +1309,24 @@ func _cry_tiers(a: int, b: int) -> void:
     if not _tiers_ready():
         return
     var rows: Array = tiers.changes(a, b)
+    var town: Array = []
     var first: Array = []
     var rest: Array = []
     for r in rows:
         if String(r.get("crier", "")) == "":
             continue
-        if String(r.get("kind", "")) == "building" and String(r.get("landmark", "")) == "":
+        var k := String(r.get("kind", ""))
+        if k != "building" and k != "site":
+            town.append(r)      # S203: wall / roads / well / market - one of each in Bellmire
+        elif k == "building" and String(r.get("landmark", "")) == "":
             rest.append(r)
         else:
             first.append(r)
     var cap: int = TIER_CRIES_PER_LEVEL * maxi(1, b - a)
     var n := 0
-    for r in first + rest:
+    # S203: town-wide risers first, the same three bands as chatcmd B252 - changes() appends them
+    # after both entry loops, so with the cap a wall or road cry was cut whenever a landmark rose.
+    for r in town + first + rest:
         if n >= cap:
             break
         feed.append(String(r["crier"]))

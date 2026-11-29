@@ -158,6 +158,27 @@ func changes(a: int, b: int) -> Array:
                     "name": String(w.get("name", "")),
                     "crier": String(w.get("crier", "")) if ta >= 1 else "",
                     "mesh": mesh_for(e, tbb, kind)})
+    # S203: the town wall (C-277 tiers + C-278 upgrade_events.wall). The tier is read off the SAME
+    # entry town.gd _show_wall_tier draws ({"family": "wall", "level": 1}), so the cry and the mesh
+    # can never disagree. ONE source for the cry, as content asked: upgrade_events.wall.to_<t> (the
+    # moment line), falling back to wall.tiers[t-1].crier only if content has no event line.
+    # Founding (tier 1) is never cried.
+    var we := {"family": "wall", "level": 1}
+    var wa := tier_of(we, a)
+    var wb := tier_of(we, b)
+    if wb > wa and tb.get("wall") is Dictionary:
+        var wt = (tb["wall"] as Dictionary).get("tiers", [])
+        var ww: Dictionary = wt[wb - 1] if wt is Array and (wt as Array).size() >= wb and wt[wb - 1] is Dictionary else {}
+        var cry := ""
+        var ue = tb.get("upgrade_events", {})
+        if ue is Dictionary and (ue as Dictionary).get("wall") is Dictionary:
+            var ev = (ue["wall"] as Dictionary).get("to_%d" % wb, {})
+            if ev is Dictionary:
+                cry = String(ev.get("crier", ""))
+        if cry == "":
+            cry = String(ww.get("crier", ""))
+        out.append({"kind": "wall", "id": "wall", "tier": wb, "name": String(ww.get("name", "")),
+            "crier": cry if wa >= 1 else "", "mesh": mesh_for(we, wb)})
     # roads step town-wide on the clock unless a road carries tier_at
     var rt := _clock_tier(a)
     var rb := _clock_tier(b)

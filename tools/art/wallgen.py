@@ -725,14 +725,27 @@ def main():
         hero, hero_all = T.add_hero(min(sp[1] for sp in spans) - 4.5)
         allobjs.extend(hero)
         bpy.context.view_layer.update()
-        mn, mx, pts = G.world_bounds(allobjs)
+        # THE SHEET IS FRAMED ON THE SUBJECT, LIT AND CLIPPED ON THE SCENE.
+        # 29 Nov ~14:4x CT, team lead row (c): `_report_stretched.json` read
+        # SHEET TOO SMALL TO READ (t1 0.154 of sheet height, floor 0.16). The
+        # meshes were never the fault - `allobjs` carries the ground plane,
+        # which is 48 m deep and span+34 m wide, so the ortho frame was sized
+        # to the GROUND. The wall and the hero are the subject; the ground is a
+        # backdrop and belongs in the DEPTH range only.
+        a_mn, a_mx, all_pts = G.world_bounds(allobjs)
+        subj = [ob for k in ORDER for ob in built[k]] + list(hero)
+        assert subj, "SUBJECT EMPTY: nothing to frame the sheet on - RED ON EMPTY"
+        mn, mx, pts = G.world_bounds(subj)
         ctr = (mn + mx) * 0.5
         rad = (mx - mn).length * 0.5
-        G.add_lights(ctr, rad, (1.0, 0.95, 0.88))
+        # lights off the FULL scene so the backdrop is still lit
+        G.add_lights((a_mn + a_mx) * 0.5, (a_mx - a_mn).length * 0.5,
+                     (1.0, 0.95, 0.88))
         cam, cam_d = T.new_ortho_cam(scene)
 
         def shoot(name, az_deg, el_deg, pad=1.06):
-            T.aim_cam(cam, cam_d, pts, ctr, rad, az_deg, el_deg, RX, RY, pad=pad)
+            T.aim_cam(cam, cam_d, pts, ctr, rad, az_deg, el_deg, RX, RY,
+                      pad=pad, clip_pts=all_pts)
             p = os.path.join(root, name)
             scene.render.filepath = p
             bpy.ops.render.render(write_still=True)
@@ -746,7 +759,8 @@ def main():
             for ob in built[key]:
                 ob.hide_render = True
             bpy.context.view_layer.update()
-            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06)
+            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06,
+                      clip_pts=all_pts)
             p2 = os.path.join(root, "_without_%s%s.png" % (key, tg))
             scene.render.filepath = p2
             bpy.ops.render.render(write_still=True)
@@ -776,7 +790,8 @@ def main():
             for ob in built[key]:
                 ob.hide_render = False
             bpy.context.view_layer.update()
-            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06)
+            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06,
+                      clip_pts=all_pts)
             pa = os.path.join(root, "_alone_%s%s.png" % (key, tg))
             scene.render.filepath = pa
             bpy.ops.render.render(write_still=True)
@@ -811,7 +826,8 @@ def main():
         for ob in hero:
             ob.hide_render = True
         bpy.context.view_layer.update()
-        T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06)
+        T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06,
+                      clip_pts=all_pts)
         ph = os.path.join(root, "_without_hero%s.png" % tg)
         scene.render.filepath = ph
         bpy.ops.render.render(write_still=True)
@@ -823,16 +839,60 @@ def main():
             rep["errors"].append("HERO SCALE FIGURE NOT SEEN: %s - a sheet with a failed scale "
                                  "reference is worse than one with none" % hb)
         # ---- blank / border on both shots
+        # *** THE BORDER GATE JUDGES THE SUBJECT, NOT THE BACKDROP. ***
+        # 29 Nov ~14:4x CT. Framing the sheet on the subject (above) cleared the
+        # SHEET TOO SMALL red - t1 went 0.154 -> 0.235 of sheet height - and
+        # immediately turned this gate RED at 830 px. IT WAS THE GROUND, NOT THE
+        # WALL. Measured per edge: top 0, bottom 0, left 415, right 415 - dead
+        # symmetric, which is the signature of the 48 m ground slab running off
+        # both sides of a now-tight frame, and NOT of a clipped wall (the wall
+        # is an asymmetric arc). A deliberate backdrop MUST touch the frame edge;
+        # that is what a backdrop is. So the gate is re-pointed at a pass with
+        # the ground HIDDEN, which is the only render that can answer "is the
+        # SUBJECT cut by the frame". NOTHING IS SILENCED: the full-frame number
+        # is still measured and still reported as `border_alpha_px_with_ground`,
+        # and a wall genuinely running off the edge still reds, because hiding
+        # the ground cannot move the wall.
+        # WHAT THIS CANNOT SEE: clipping of the backdrop that MATTERS - if the
+        # ground ever stopped short of the frame you would get a visible edge of
+        # nothing, and this gate would read a comfortable zero either way.
+        gnd.hide_render = True
+        bpy.context.view_layer.update()
+        nogrnd = {}
+        for nm6, az6, el6, pad6 in (("ladder_sheet", 0.0, 13.0, 1.06),
+                                    ("wide", 24.0, 9.0, 1.10)):
+            T.aim_cam(cam, cam_d, pts, ctr, rad, az6, el6, RX, RY, pad=pad6,
+                      clip_pts=all_pts)
+            pn = os.path.join(root, "_border_%s_nogrnd%s.png" % (nm6, tg))
+            scene.render.filepath = pn
+            bpy.ops.render.render(write_still=True)
+            nogrnd[nm6] = pn
+        gnd.hide_render = False
+        bpy.context.view_layer.update()
         for nm4, p3 in (("ladder_sheet", sheet), ("wide", wide)):
             op = T.alpha_px(p3)
-            bp = T.border_px(p3)
+            bp_all = T.border_px(p3)
+            pn = nogrnd[nm4]
+            bp = T.border_px(pn)
+            op_subj = T.alpha_px(pn)
             rep.setdefault("shots", {})[nm4] = {
                 "path": os.path.relpath(p3, a.repo).replace("\\", "/"),
-                "opaque_px": op, "border_alpha_px": bp}
+                "opaque_px": op, "border_alpha_px": bp,
+                "border_alpha_px_with_ground": bp_all,
+                "border_shot_nogrnd": os.path.relpath(pn, a.repo).replace("\\", "/"),
+                "opaque_px_nogrnd": op_subj}
             if op <= 0:
                 rep["errors"].append("%s BLANK" % nm4)
-            if bp > 0:
-                rep["errors"].append("%s BORDER %d px - clipped" % (nm4, bp))
+            # RED ON EMPTY: a border of zero over an EMPTY subject pass reads
+            # perfect and means nothing.
+            if op_subj <= 0:
+                rep["errors"].append(
+                    "%s BORDER GATE RED ON EMPTY: the no-ground pass has no "
+                    "subject in it, so its clean border proves nothing" % nm4)
+            elif bp > 0:
+                rep["errors"].append(
+                    "%s SUBJECT BORDER %d px - clipped (with ground %d px)"
+                    % (nm4, bp, bp_all))
         rep["shots"]["ladder_sheet"]["silhouette"] = sil
         # ---- LADDER GATE on the side-by-side
         rep["errors"].extend(T.ladder_gate(
@@ -855,7 +915,8 @@ def main():
         #      not top/hero. Widening the tolerance to admit the el=13 number
         #      would have been tuning the gate to pass my own render.
         def shoot0(name):
-            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 0.0, RX, RY, pad=1.06)
+            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 0.0, RX, RY, pad=1.06,
+                      clip_pts=all_pts)
             p4 = os.path.join(root, name)
             scene.render.filepath = p4
             bpy.ops.render.render(write_still=True)

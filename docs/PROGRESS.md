@@ -5286,6 +5286,29 @@ Item: the 03:58 TAKE THIS NEXT game-build row (written for 05:07; read and taken
   `S193_HOUSE_D OK [town_house_d_t1, t2, t3]` SWAPPED [13, 13, 13] own_plot_swapped [true x3]
 - LOOKED (renders/cycles/20261129_s193/): c and d both turf-roofed cottages at L1, half-timbered
   stone-footed tiled townhouses at L9; seated on the ground, no clipping into neighbours or road.
+## D-cycle - S194 THE SAWMILL WEARS ART'S LADDER, 2026-11-29 05:08-05:1x CST (game build)
+Item: the 04:58 TAKE THIS NEXT game-build row (d), read at 05:08. Art's gable-fronted d t1 had NOT
+landed (origin/art tip is a plan sync; art's slot is 05:34), so under the row's own "DO NOT WAIT - take
+the next unwired town tier mesh": measured, the only two unwired ladders on disk are SAWMILL and
+WORKSHOP (assets/buildings/town_{sawmill,workshop}_t1..t3.glb, every .glb with its .import sibling;
+no SAWMILL_/WORKSHOP_TIER_MESHES in town.gd). Took the sawmill - art built it first and content has
+three tiers of words for it under town_buildings.sites.sawmill.
+- WIRED: town.gd `SAWMILL_TIER_MESHES` (ON), `_show_sawmill_tier()` - the granary recipe verbatim
+  (synthetic {family: "sawmill", level: 1}, tiers.mesh_for, child of the landmark node at its pivot,
+  lm children hidden, scale undone), called from show_level after the windmill; `_sawmill_node = h`
+  set in `_build_sawmill()`. Art front-anchored the ladder on lm_sawmill's pivot, so the door-derived
+  lumberjack site and the yard (log piles/stumps are siblings, not children) do not move.
+- Gates: parse 0 errors; `OFFFLOOR_VERDICT OK 0 of 2081`; `TWITCH_PARSE OK (8 checks)`;
+  `TOWNWALK in_solid=0/17317 (0.000%) raid_in_solid=0/4648 (0.000%) PASS`;
+  `DELVE_TEST OK ran 9001 frames`, 0 SCRIPT ERROR in all five logs.
+- TEST: tools/_s194_sawmill_shot.gd (the S187 shot, retagged), windowed 1920x1080, flag forced true:
+  `S194_SAWMILL OK [town_sawmill_t1, t2, t3]`. Built with the flag OFF first, rendered, looked, then
+  flipped ON and the gates above ran on the ON tree.
+- LOOKED (renders/cycles/20261129_s194/): L1 a thatched half-timbered shed; L5 stone ground floor
+  under a red tile roof; L9 longer, lantern at the door, the wheel on the gable end in the wide shot.
+  Seated on the ground, door to the yard path, log piles untouched. The progression reads as one
+  building growing.
+- NEXT: the workshop ladder (last unwired tier mesh on disk), or re-shoot shape d when art's gable t1 lands.
 ## U242 - HUD, 04:52 CT 29 Nov. LIVE town_captions path seen windowed on merged main (00b3d329); it FOUND A REAL CLIP U240'S INJECTED PROBE COULD NOT
 Row: U240 ticked, owed ONE windowed look on the merged tree at the live `town_captions -> set_town` path (no injection). Lock FREE (IDLE 04:50:37, no Godot), claimed 04:53:01, probe `tools/_u242_look.gd` drives `economy.renown` so the real `_push_town` runs. 5 frames, 100/125/150, L12/L6/L1.
 - LV12 @150%: short caption "Dense, walled, busy." (live card_short, 20 chars) was elided to "DENSE, WALLED, B..." - "TOWN FULL" holds the right end. U240's injected "A guild post, a lamp." was shorter, so its "no ellipsis" held only for that string. Worst case is the maxed tier, not a shorter caption.

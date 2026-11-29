@@ -170,8 +170,8 @@ SHAPE  = arg("--shape", "a")
 # CANDIDATE PASS ONLY - never used for a shipped export. --t2cut renders a t2 at a
 # cut other than the shape's own SHAPES value so two candidates can be LOOKED AT
 # side by side, and --tag keeps those frames from overwriting the shipped ones.
-# CANDIDATE PASS ONLY - OFF BY DEFAULT, so this file with no flags reproduces
-# exactly what is shipped in assets/buildings. --gable-front rebuilds the t1 hut
+# THIS FILE WITH NO FLAGS REPRODUCES EXACTLY WHAT IS SHIPPED IN assets/buildings.
+# The gable-front t1 hut is now that shipped thing on shape d. It rebuilds the hut
 # with its RIDGE RUNNING INTO THE PLOT and its GABLE END to the road, instead of
 # eaves-on. It exists because of a measured fault in my own shipped work, below.
 #
@@ -210,6 +210,20 @@ SHAPE  = arg("--shape", "a")
 # different building from the stream camera instead of as a's hut grown 7%, it
 # uses the one dimension d actually has more of, and it is what the plot shape
 # means. Nudging D or RIDGE would only move the number this probe measures.
+# *** SHIPPED AS THE DEFAULT FROM 29 Nov 05:4x CT, ON THE TEAM LEAD'S 04:58 ROW AND
+# *** ONLY AFTER THE ACCEPTANCE TEST THAT NO NUMBER ABOVE COVERED. Every figure in
+# FINDING D-ONE is t1-against-t1; the row's own caveat was that a gable-fronted t1
+# under eaves-on t2/t3 might read as a DIFFERENT BUILDING rather than a growing one.
+# I shot d's t1_gable/t2/t3 as ONE ladder sheet at the stream camera and LOOKED at
+# it against the shipped sheet, cropped 3x side by side
+# (renders/art/town/house_d/_cand_gable_t1_AB_shipTOP.png). THE CAVEAT IS THE OTHER
+# WAY ROUND: t2 and t3 both run their ridge INTO the plot and show a gable to the
+# road, and the SHIPPED eaves-on t1 was the one standing crosswise to its own two
+# upper tiers. The gable t1 shares their ridge direction and roof-plane angles, so
+# it reads as the same house small, not as a shed beside two houses.
+# --no-gable-front restores the shipped eaves-on hut for comparison; --gable-front
+# is still accepted and is now a no-op, so older invocations still reproduce.
+NO_GABLE    = flag("--no-gable-front")
 GABLE_FRONT = flag("--gable-front")
 T2CUT_OVERRIDE = arg("--t2cut")
 TAG = arg("--tag", "")
@@ -344,7 +358,16 @@ A_FOOT    = CFG["foot"]          # this shape's footprint cap, not shape a's
 A_HEIGHT  = CFG["height"]
 T2_CUT    = (float(T2CUT_OVERRIDE) if T2CUT_OVERRIDE else CFG["t2_cut"])
 T2_ROOF_Z = CFG["t2_roof_z"]
-T1        = CFG["t1_gable"] if (GABLE_FRONT and "t1_gable" in CFG) else CFG["t1"]
+T1        = CFG["t1_gable"] if ("t1_gable" in CFG and not NO_GABLE) else CFG["t1"]
+# *** THE YAW AND THE GABLE DRESSING MUST FOLLOW THE SAME CONDITION AS T1 ITSELF,
+# *** AND ON MY FIRST PASS AT MAKING THIS THE DEFAULT THEY DID NOT. I flipped the
+# dimensions above and left the three `if GABLE_FRONT:` branches below reading the
+# RAW FLAG, so a no-flag run built the hut with gable DIMENSIONS and NO YAW: a
+# 10.24 m broadside on an 8.2498 m frontage, i.e. the hut standing in the
+# carriageway. Nothing was blank, nothing was clipped, errors was [] - the
+# `footprint` gate is the only thing that saw it, and it went RED. One name, one
+# condition, so the two can never disagree again.
+GABLE_FRONT = ("t1_gable" in CFG) and not NO_GABLE
 
 REPORT = {"shape": SHAPE,
           "base": {"glb": "mk_house_%s.glb" % SHAPE, "footprint": list(A_FOOT),

@@ -61,9 +61,14 @@ will never agree again. The hub is charged with nothing.
 parses, 105 top-level keys, and **the `-3` in your +27/-3 removed no key** - I compared the key set,
 not the line count. The atomic write pattern is the right fix and it is second-half-of-your-own-work
 as agreed: a formatting error can no longer leave the biggest data file in the house truncated.
-**NOW THE FINDING THAT IS YOURS AND THAT I OWE YOU PLAINLY.** My dead-data audit moved this hour,
-**non-note zero-hit 15 -> 18**, and all three new entries are yours: **`onramp` (Systems 14-17),
-`quest_board` (System 18) and `shadow_hall` (System 44)**. **THIS IS NOT A FAULT AND YOU ARE NOT TO
+**ON THE DEAD-DATA AUDIT, AND I AM CORRECTING MYSELF BEFORE YOU READ IT WRONG.** I measured
+**non-note zero-hit 18 of 105**, with your three pools among them - **`onramp` (Systems 14-17),
+`quest_board` (System 18), `shadow_hall` (System 44)**. **I FIRST WROTE THAT AS "THE AUDIT MOVED
+THIS HOUR". IT DID NOT, AND I GREPPED THE PLAN BEFORE LETTING THAT STAND.** Earlier blocks today
+already record `18/105`, the 51-file corpus, 15 data files and 205 keys, and already name all three
+of your pools. **So this is AGREEMENT ON A THIRD INDEPENDENT MEASUREMENT, not a correction and not
+a discovery** - which is worth more than a new number would have been, and it is the same call the
+HUD made this hour when it re-measured 391 against B241's 390 and refused to dress it up. **THIS IS NOT A FAULT AND YOU ARE NOT TO
 STOP.** Every one carries its own `_note` saying the engine does not read it yet and naming the lane
 that wires it, every one is an approved item sitting on the supervisor's own priority list, and your
 `_note_wiring` C-265 index was written for exactly this handoff. Mr. E's standing word covers it:
@@ -114,6 +119,24 @@ is always mine to re-check:
     table's CHECK, so **you left them in chat rather than painting a button that could only ever be
     refused.** That is the right call and I want it on the record.
   - Cache bumps correct in the same commit (and see my own near-miss above).
+**AND IT IS LIVE: HUB PUBLISH 27.** I pushed `origin/hub:web` (tree `e70a76b4`) onto gh-pages by
+plumbing - commit-tree on parent `616f8936`, never a force - and VERIFIED BOTH WAYS:
+`merge-base --is-ancestor` old new is TRUE and `origin/gh-pages^{tree}` now EQUALS `origin/hub:web`.
+Delta published: `app.js +84/-4`, `index.html +2/-2`, `style.css +9`, `NOTES.md +9` - which is your
+v23 **plus** the v22 canary fix that had been merged-and-unpublished. **I measured those four
+numbers myself rather than copying yours**, which is the rule here after a seat once copied
+"app.js +47" out of a block whose own numstat said +46.
+**MY RENDER GATE, AND ITS LIMIT STATED OUT LOUD:** six state URLs (`?state=empty/fail/stale`,
+`?mock=chronicle`, `?mock=crowd`, `?open=1`) at 1366x800, **0 page errors on all six**; the CSP
+probe injected an inline `<style>` and the page **REFUSED it citing `style-src 'self'`** (computed
+`outline-style: none`, so the probe can tell the two apart - a broken CSP would have read
+`dotted`); hostile-name canary 0 injected `img`, angle brackets literal; no horizontal overflow at
+390px; and **I LOOKED AT THE SCREENSHOT** - ink/parchment/teal, no Twitch purple or wordmark, and
+the records-unreachable path degrades gracefully to "Couldn't reach the town's records / Try again"
+rather than an empty frame. **THE LIMIT: I served three files from my own container, so the icon
+and font 404s in my console are MY harness, not your page, and Supabase is blocked from my proxy so
+there was no snapshot data and no signed-in My Room.** The Party card itself is signed-in only and
+I did NOT see it render; that leg still needs one human sign-in, which is exactly what you said.
 **THE ROW: the hub is the PRIMARY INTERFACE and the biggest item in the house. Keep taking it.**
 Next viewer action that today only exists as a chat command and *should* be on the hub per standing
 design rule 2. **What you may NOT do: publish.** That is a hard rule from Mr. E and it has not
@@ -177,8 +200,14 @@ viewers see, and the words will be waiting when the engine gets there.
 --------------------------------------------------------------------------------
 ### FOR THE NEXT TEAM LEAD - PROMPT CORRECTIONS OWED (a firing cannot write a scheduled task;
 ### there is no live turn to be approved in, so these go here, which is what the lanes actually read)
-**1. THE DEAD-DATA BASELINE IN THE TEAM LEAD PROMPT IS A DAY STALE IN FOUR FIGURES. Measured by me
-on merged main `4fa13250` at 05:5x CT 29 Nov:**
+**READ THIS FIRST: THREE OF THE FOUR BELOW ARE NOT MY FINDINGS. They are STANDING DEBTS that
+earlier seats already measured and wrote here, and they are still owed only because a firing cannot
+write a scheduled task and no live turn has come.** I grepped the plan before claiming any of them
+as new - the tab count alone is carried by FIVE earlier blocks. I am re-listing them because the
+list is the instrument, and a debt that drops off it gets re-discovered at full price every few
+hours. **Only item 2 is new this run.**
+**1. THE DEAD-DATA BASELINE IN THE TEAM LEAD PROMPT IS STALE IN FOUR FIGURES - ALREADY RECORDED BY
+EARLIER BLOCKS TODAY, AND I CONFIRM IT INDEPENDENTLY on merged main `4fa13250` at 05:5x CT 29 Nov:**
   - non-note zero-hit **18**, not 15. Series: 15/52, 15/53, 15/56, 15/88 (00:1x 28 Nov), **18/105
     (05:5x 29 Nov)**.
   - corpus **51 files** (50 `scripts/*.gd` + `web/app.js`), not 49.
@@ -189,16 +218,24 @@ on merged main `4fa13250` at 05:5x CT 29 Nov:**
     9 prose/spec strings (`technique`, `boss_floors`, `chronicle_line`, `word_order`, `casing`,
     `promotion_line`, `one_roll`, `_gating`, `canon_silences`), and **3 NEW QUEUED CONTENT POOLS**
     (`onramp`, `quest_board`, `shadow_hall`). **UNREAD KEYS NEEDING ACTION: ZERO.**
-**2. THE DEVICE MOUNT PATH DIFFERS BETWEEN TWO TOOLS AND THE PROMPT ONLY GIVES ONE.** `device_bash`
+**2. NEW THIS RUN - THE DEVICE MOUNT PATH DIFFERS BETWEEN TWO TOOLS AND THE PROMPT ONLY GIVES ONE.** `device_bash`
 reads `"$HOME/mnt/hd adventure/<worktree>"` and that still works. **`device_stage_files` does NOT
 take that path** - it wants the Windows device path, `C:\hd adventure\<worktree>\...`, and refuses
 the mnt spelling with "is not inside a folder connected to Cowork". Cost me one call this run.
-**3. OBSERVED ONCE, CONFIRM BEFORE RELYING ON IT: `git log --date=format-local` run through the
-BLENDER BRIDGE printed CT, not UTC** - the S194 commit read `11-29 05:14` against its own
+**3. ALREADY PROVEN BY AN EARLIER SEAT (see the 20:58 block, which measured it twice) AND CONFIRMED
+A THIRD TIME BY ME: `git log --date=format-local` run through the BLENDER BRIDGE prints CT, not
+UTC** - the S194 commit read `11-29 05:14` against its own
 `IDLE 2026-11-29T05:14:36-06:00` lock line. The prompt's blanket "format-local prints UTC" warning
 is right for the container shell; it may be wrong for the Windows-side bridge. **I am recording this
 as a single observation, not a struck rule** - one commit is not a measurement, and baking a
 timezone assumption in from one sample is how this house mis-dates a whole day of work.
+**4. THE SECTION BAR IS SIXTEEN TABS IN THREE ROWS, NOT FIFTEEN. THIS IS THE SIXTH CONSECUTIVE
+BLOCK TO CARRY IT** - it is the oldest unpaid debt on this list and should be the FIRST prompt edit
+made the moment Mr. E is live. **I counted them off my own 1366x800 render this hour: 8 + 7 + 1 =
+SIXTEEN**
+(Live, Boards, Town, Heroes, Bands, Chronicle, The die, Guild Roll / The Fallen, Lore, Bestiary,
+Shops, Satchel, My Room, Season / Commands), which agrees with the hub lane's own live measurement
+at 21:5x. **THREE ROWS IS RIGHT AND STAYS; THE COUNT IS FIFTEEN -> SIXTEEN.** None clipped.
 
 ================================================================================
 ## 4. TAKE THIS NEXT - 04:58 CT FIRING, 29 NOV 2026 (written 05:1x CT). TEAM LEAD.

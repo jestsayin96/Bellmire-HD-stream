@@ -1636,3 +1636,52 @@ rely on the project's own shared `.tres` materials, whose texture provenance is
 the Medieval Village MegaKit entry already logged above. t1's thatch uses
 `MI_Grass` and its daub `MI_Dirt`, both already in that set. No tier ships a
 sidecar texture, by the family's convention (`export_image_format='NONE'`).
+
+## THE ORDINARY TOWN HOUSE, SHAPE "d" - TIER LADDER (29 Nov 2026, art lane)
+
+`assets/buildings/town_house_d_t{1,2,3}.glb` derive from
+`assets/buildings/mk_house_d.glb`, itself from the Medieval Village MegaKit
+[Standard], **Quaternius, CC0 1.0 Universal**, licence text read off disk at
+`_packs\Medieval_Village_MegaKit\Medieval Village MegaKit[Standard]\License_Standard.txt`
+and already logged above. No new pack was opened or downloaded; the base glb
+and its seven sidecar maps were already on disk from the 15 Nov export.
+
+mk_house_d measured off the evaluated depsgraph this run
+(`renders/art/town/_houseprobe_d_cut.json`): footprint 8.2498 x 11.8522, height
+11.1431, door marker `Door_2_Round.001`. It is shape **a's width on the DEEPEST
+plot of the four**, with a's height and a's roof assembly (`Roof_RoundTiles_6x10.001`,
+`Roof_Front_Brick6.001/.002`, roof min 5.464, roof top 11.136). Like c, and
+unlike a and b, it carries the kit's own `Prop_Chimney.001`.
+
+| tier | derivation | original or derived |
+|---|---|---|
+| t3 | `mk_house_d.glb` **unchanged in geometry**, re-pivoted to the shared footprint-centre origin and re-exported. No vertex authored. | derived, CC0 source |
+| t2 | the same mesh **reduced**: non-roof geometry clipped at z = 4.30 and the roof assembly, **including `Prop_Chimney.001`**, translated onto the new wall top and scaled 0.62 in z, plus a 1.20 m stack and cap on the chimney's own measured bbox. | derived, CC0 source; the stack extension original |
+| t1 | **authored from nothing** with bmesh from explicit vertices - daub walls, corner posts, gable ends, a two-slope thatch solid, a salvaged tile ridge, a tile apron, a plank door and a patch board. No pack geometry. | **original (procedural)** |
+
+**THE DERIVATION IS REPRODUCIBLE FROM `tools/art/housegen.py` ALONE**: `--shape d`
+names the source glb, `T2_CUT = 4.30`, `T2_ROOF_Z = 0.62`, the t1 hut dimensions
+and the shared pivot rule.
+
+**WHY d's CUT IS 4.30 AND NOT a's 2.95**, although the two shapes share a height
+and a roof: a AUTHORED a chimney box of its own, d keeps the kit's, so the tier
+top is reached differently. The measured outcome - and it corrected a prediction
+of mine, which the generator comment now records - is that on d the extended kit
+chimney tops out at 8.065 against the squashed roof's 7.817, so **the chimney
+sets d's tier top**: t2 = 8.0723 against t3's 11.1431, a ratio of **0.724**,
+beside b's shipped 0.705 and c's 0.711. On c the roof wins instead (8.704 over
+the chimney's 8.264). Viewer-facing wall area at the cut, read off
+`renders/art/town/house_d/_report.json` and not estimated: d/t2 is 272.64 m2
+timber against 139.13 m2 stone, 38.3% of all wall area timber, against t3's
+42.5% (453.13 m2 timber, 137.97 m2 stone).
+
+**A KNOWN DEFECT, NAMED NOT HIDDEN.** The kit's `Prop_Chimney` does not fully
+close its own opening in the tile plane on c and d: a small gap shows beside the
+chimney on the side view. It is the PACK's, not the reduction's - it is visible
+on t3, which is unmodified pack geometry - and it cannot be closed inside the
+tier generator without authoring vertices into t3 and breaking the "unchanged in
+geometry" contract this record rests on. Shapes a and b ship no kit chimney and
+are unaffected. Flagged for a decision rather than patched.
+
+The meshes carry **material names only** (`MI_*`) and ship no sidecar textures,
+by the family's convention (`export_image_format='NONE'`).

@@ -254,6 +254,28 @@ SHAPES = {
         # so the width comes back into a's family and the plot keeps its margin.
         # 6.20 + 2*0.42 = 7.04 <= 9.952 wide; 7.00 + 2*0.42 = 7.84 <= 10.3322 deep.
         "t1": {"W": 6.20, "D": 7.00, "WALL": 2.30, "RIDGE": 4.40, "OV": 0.42}},
+  "d": {"foot": (8.2498, 11.8522), "height": 11.1431,
+        # d is shape a's WIDTH on the DEEPEST plot of the four (11.85 against a's
+        # 9.68), with a's own height and a's own roof assembly - roof min 5.464,
+        # roof top 11.136 on both. Its walls stop at 6.246 like c's, and like c it
+        # carries the kit's Prop_Chimney.001 at 6.246..9.424, which the roof-zone
+        # rule added in FINDING C-TWO now carries instead of annihilating.
+        # THE CUT IS d'S OWN, NOT a'S 2.95. a could cut that low because it
+        # AUTHORED a chimney box of its own on top; d keeps the kit chimney, so
+        # the arithmetic differs, AND I GOT IT WRONG BEFORE THE RUN CORRECTED ME:
+        # I predicted the squashed roof would set the tier top at cut + 3.517 =
+        # 7.82, ratio 0.702. It does not. The extended kit chimney tops out at
+        # 8.065 against the roof's 7.817, so on d THE CHIMNEY SETS THE TIER TOP
+        # and the measured t2 is 8.0723, ratio 0.724. (On c the roof wins: 8.704
+        # against the chimney's 8.264.) 0.724 still sits with b's 0.705 and c's
+        # 0.711, so the cut stands - but the reason in this comment is the
+        # measurement, not my arithmetic.
+        "t2_cut": 4.30,
+        "t2_roof_z": 0.62,
+        # 6.00 + 2*0.42 = 6.84 <= 8.2498 wide; 8.00 + 2*0.42 = 8.84 <= 11.8522 deep.
+        # a's hut width exactly, since d's plot is a's width; deeper because d's
+        # plot is deeper. WALL and RIDGE are a's, so the thatch pitch is a's.
+        "t1": {"W": 6.00, "D": 8.00, "WALL": 2.20, "RIDGE": 4.05, "OV": 0.42}},
 }
 if SHAPE not in SHAPES:
     raise SystemExit("no measured constants for shape %r - probe it with "

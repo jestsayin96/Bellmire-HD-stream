@@ -26918,3 +26918,8 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - VALIDATION OK: atomic write, parses, every pre-existing key and entry unchanged (disaster lists only appended). Added keys: _note_onramp, _note_quest_board, _note_shadow_hall, _note_c276. Zero-hit non-note series should return to 15; the notes raise the note count.
 - NEW DATA FILE: none. CODE WIRING: none (disasters.during is already read by economy.gd).
 - NO GODOT. Not ticked - the team lead ticks. Left untracked and uncommitted: _c255_gen.py, _c256_old.json (old scratch). Next: C-277 events variants.
+## HUB v28 - 2026-11-29T11:38:23-06:00 - GAP LIST, NO APP CHANGE (HUB)
+- ROW: TAKE THIS NEXT 10:58 block, HUB (a) "primary-interface build". Premise stale: OAuth, My Room and the hub_actions write path are live since H33; the engine poller exists. Measured, not rebuilt.
+- Pointer stale: row and scripts/hub_actions.gd:4 cite web/tools/hub_actions_schema.sql; it is at docs/hub/hub_actions_schema.sql since H40. Game build's docblock, not edited.
+- Remaining write gaps (sell, satchel Use/Store, party kick/disband, solo/muster, quests) all need engine KINDS + DDL CHECK change; listed in web/NOTES.md v28. Not web-only.
+- web/ app code unchanged (app.js?v=25, style.css?v=16). Security greps re-run and clean; command_sweep 0/10 NOWHERE. Delta gh-pages^{tree} 386691fb vs hub:web 41621a74 = NOTES.md +7, command_sweep.js +31. NOT claiming READY TO PUBLISH. No screenshot: nothing visual changed. Live-dot colour: not touched.

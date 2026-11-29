@@ -322,14 +322,16 @@ var _mine_path := ""
 ## t1 and t2 are SEVERAL meshes each (t1 earth + stakes, t2 hoard + patch + rubble) and _show_wall_tier
 ## puts only the FIRST on the MultiMesh - L1 drew a bare earth kerb, L5 a floating hoarding. t3 (one
 ## mesh) is right. Fix: one MultiMesh per mesh node, all sharing the chord transforms. Slope stretch
-## measured: max terrain delta 0.12 m over 236 blocks, and _wall_tier_xf now holds tiers at 6.0.
-const WALL_TIER_MESHES := false       # S201: OFF - multi-mesh tiers draw one mesh only (see above)
+## measured: max terrain delta 0.12 m over 236 blocks, and _wall_tier_xf holds each tier at its own height (S202 WALL_TIER_H).
+## S202: ON. Every mesh of every tier is drawn (_wall_extra), and the wall gains height per tier.
+const WALL_TIER_MESHES := true        # S202: ON - all meshes drawn, rendered at L1/L5/L9 and looked at
 var wall_tier_on := WALL_TIER_MESHES
 var _wall_blocks_mmi: MultiMeshInstance3D = null
 var _wall_merl_mmi: MultiMeshInstance3D = null
 var _wall_bx: Array[Transform3D] = []
 var _wall_stone: Material = null
 var _wall_path := ""
+var _wall_extra: Array[MultiMeshInstance3D] = []   # S202: meshes 2..n of a tier
 var _mine_proc: Array = []
 var _mine_rear: Array = []                       # S199: crag + inner rear shoulders that bury the t2/t3 works
 var _mine_glow: Node3D = null
@@ -1592,60 +1594,90 @@ func _show_workshop_tier(lv: int) -> void:
     _workshop_node.add_child(_workshop_mesh)
 
 ## S200: swap the town wall's blocks to the tier mesh for this level (see WALL_TIER_MESHES).
-## The tier .glb is a scene: its first MeshInstance3D's mesh goes on the MultiMesh, with that node's
-## own transform (art's inverse scale about the box centre) baked into every chord transform.
+## S202: a tier .glb is a scene of SEVERAL meshes (t1 earth + stakes, t2 hoard + patch + rubble, t3
+## one). The first goes on the block MultiMesh; every other mesh gets its own MultiMeshInstance3D
+## (_wall_extra) sharing the same chord transforms, each with its own node's local transform (art's
+## inverse scale about the box centre). No material_override on any of them.
 func _show_wall_tier(lv: int) -> void:
     if not wall_tier_on or not is_instance_valid(_wall_blocks_mmi) or not _tiers_ready():
         return
     var e := {"family": "wall", "level": 1}
     var path: String = tiers.mesh_for(e, tiers.tier_of(e, lv))
     if path == _wall_path:
+        # S202: growth.show_level (D3 palisade -> stone) repaints EVERY wall_parts node, the block
+        # MultiMesh included, on every level BEFORE this runs - so a level-up inside one tier would
+        # paint the tier one flat colour again. Take the override back off for a tier.
+        if path != "":
+            _wall_blocks_mmi.material_override = null
         return
-    var mesh: Mesh = BoxMesh.new()
-    var local := Transform3D.IDENTITY
+    var meshes: Array = []          # [Mesh, Transform3D local]
     if path != "":
         var ps = load(path)
         if not (ps is PackedScene):
             return
         var root: Node = (ps as PackedScene).instantiate()
-        var found: MeshInstance3D = null
         var stack: Array = [root]
-        while not stack.is_empty() and found == null:
+        while not stack.is_empty():
             var nd: Node = stack.pop_front()
             if nd is MeshInstance3D and (nd as MeshInstance3D).mesh != null:
-                found = nd
-            else:
-                stack.append_array(nd.get_children())
-        if found == null:
-            root.free()
-            return
-        mesh = found.mesh
-        var n: Node = found
-        while n != null and n != root:      # the node's transform in the scene root's space
-            if n is Node3D:
-                local = (n as Node3D).transform * local
-            n = n.get_parent()
+                var local := Transform3D.IDENTITY
+                var n: Node = nd
+                while n != null and n != root:      # the node's transform in the scene root's space
+                    if n is Node3D:
+                        local = (n as Node3D).transform * local
+                    n = n.get_parent()
+                meshes.append([(nd as MeshInstance3D).mesh, local])
+            stack.append_array(nd.get_children())
         root.free()
+        if meshes.is_empty():
+            return
+    else:
+        meshes.append([BoxMesh.new(), Transform3D.IDENTITY])
     _wall_path = path
-    var mm := _wall_blocks_mmi.multimesh
-    mm.mesh = mesh
-    for i in range(mini(_wall_bx.size(), mm.instance_count)):
-        mm.set_instance_transform(i, _wall_tier_xf(_wall_bx[i], path != "") * local)
-    _wall_blocks_mmi.material_override = _wall_stone if path == "" else null
+    var hf := _wall_tier_h(path)
+    for x in _wall_extra:
+        if is_instance_valid(x):
+            x.queue_free()
+    _wall_extra.clear()
+    for m in range(meshes.size()):
+        var mmi: MultiMeshInstance3D = _wall_blocks_mmi
+        if m > 0:
+            mmi = MultiMeshInstance3D.new()
+            var nm := MultiMesh.new()
+            nm.transform_format = MultiMesh.TRANSFORM_3D
+            mmi.multimesh = nm
+            add_child(mmi)
+            _wall_extra.append(mmi)
+        var mm := mmi.multimesh
+        mm.mesh = meshes[m][0]
+        if m > 0:
+            mm.instance_count = _wall_bx.size()
+        var local: Transform3D = meshes[m][1]
+        for i in range(mini(_wall_bx.size(), mm.instance_count)):
+            mm.set_instance_transform(i, _wall_tier_xf(_wall_bx[i], hf) * local)
+        mmi.material_override = _wall_stone if path == "" else null
     if is_instance_valid(_wall_merl_mmi):
         _wall_merl_mmi.visible = path == ""
 
+## S202: THE WALL GAINS HEIGHT WITH ITS TIER. Art's three meshes fill the unit box's Y to within 5%
+## (t1 0.98, t2 0.95, t3 1.00), and every block was stretched to the same WALL_H + 1 = 6.0 chord, so
+## t1 and t3 stood exactly as tall. The block height (foot 1 m below ground) is now per tier: a low
+## stake palisade, the old 6.0 rubble wall, a tall ashlar curtain still under the 7.6 m towers.
+const WALL_TIER_H := [4.6, 6.0, 7.4]
+func _wall_tier_h(path: String) -> float:
+    for k in range(WALL_TIER_H.size(), 0, -1):
+        if path.ends_with("_t%d.glb" % k):
+            return WALL_TIER_H[k - 1]
+    return 0.0                      # the box wall: keep the chord as built
+
 ## S201: art's warning 2. A chord block is hi - lo = WALL_H + 1 + |terrain delta| tall, so on a slope a
-## tier mesh would stretch (stakes, posts, merlons all taller). For a tier the block keeps its foot at
-## lo and its height at the authored WALL_H + 1: the high end sinks |delta| into the ground instead
-## of stretching. The box wall (tier == false) keeps the stretch it has always had.
-func _wall_tier_xf(xf: Transform3D, tier: bool) -> Transform3D:
-    if not tier:
+## tier mesh would stretch. For a tier the block keeps its foot at lo and takes the tier's own height
+## hf (S202: per tier, see WALL_TIER_H): the high end sinks |delta| into the ground instead of
+## stretching. The box wall (hf == 0) keeps the stretch it has always had.
+func _wall_tier_xf(xf: Transform3D, hf: float) -> Transform3D:
+    if hf <= 0.0:
         return xf
     var h := xf.basis.y.length()
-    var hf := WALL_H + 1.0
-    if h <= hf + 0.001:
-        return xf
     var lo := xf.origin.y - h * 0.5
     var b := Basis(xf.basis.x, xf.basis.y * (hf / h), xf.basis.z)
     return Transform3D(b, Vector3(xf.origin.x, lo + hf * 0.5, xf.origin.z))

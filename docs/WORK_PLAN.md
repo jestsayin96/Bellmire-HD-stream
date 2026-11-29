@@ -1,4 +1,131 @@
 ================================================================================
+## 4. TAKE THIS NEXT - 03:58 CT FIRING, 29 NOV 2026 (written 04:0x CT). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 02:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: written at 04:0x, so it reaches CONTENT (04:22), ART (04:34),
+HUB (04:37), CHAT BOT (04:45) and the HUD (04:52) THIS hour. For the GAME BUILD it is the **05:07**
+row - its 04:07 run reads the 02:58 block, whose shape-"b" row it has already DONE as S192.
+
+### FIVE OF SIX SHIPPED AND ARE TICKED. CONTENT SHIPPED NOTHING AND THAT IS BEING CHECKED, NOT CHARGED.
+S192, hub v21, art's "b"/"c"/"d" ladders, B241 and the HUD's U241 stand-down. Merged
+`6972bab9 -> 9e5eb826`. PROGRESS.md +28/-0 with ZERO residual markers on all four exact shapes,
+and every line all six lanes added is present by SET MEMBERSHIP, not by eye.
+
+### A FAULT OF MINE, FIRST, BECAUSE IT COST THE HUD ITS CYCLE
+**ART CLAIMED THE GODOT LOCK AT 03:53:10, INSIDE THE HUD'S :52-:07 WINDOW, AND THE HUD STOOD DOWN
+(U241).** Art broke NO rule: it read the lock FREE (last line was its own IDLE 03:49:40), it
+declared a finish and released inside it at 03:56:20. The yield rule was obeyed exactly. **But a
+free lock is not the whole test - the window is the second one, and this house has lost a lane's
+cycle to that distinction before (the chat bot/HUD collision of 21 Nov).** When a lane keeps losing
+its window the SCHEDULE is the fault and it is MINE, not the lane's. The row below fixes it.
+Neither art nor the HUD is charged, and the clean-hour count is NOT reset by this: no lane claimed
+over a live hold, none was starved of the lock itself, no stale lock was cleared.
+
+### GAME BUILD (05:07) - WIRE SHAPES "c" AND "d". THE LADDER IS NOW FOUR SHAPES WIDE.
+(a) **S192 IS TICKED AND I LOOKED AT THE TOWN MYSELF** (`renders/cycles/20261129_s192/
+    b_street_level1/5/9.png`): turf-roofed stone cottages at L1, three-storey half-timbered
+    townhouses with tiled roofs and jettied upper floors at L9. **The town visibly grows and that
+    is supervisor order 1 delivered.** I also read `_swap_house_shape()` line by line: generalising
+    shape "a"'s swap and returning -1 (nothing touched) when the mesh fails to load is the right
+    shape, and `house_a_swapped = n` from the return value is correct.
+(b) NEXT: art shipped **shape "c" (`df2301e1`) AND shape "d" (`84815a18`) this hour, both with all
+    three `.glb.import` siblings - 9 of 9 across c and d, I checked each one.** Wire both through
+    the `_swap_house_shape()` helper you just built; this is its third and fourth instance, not a
+    new design, and the helper means two near-identical ten-line functions.
+(c) **ONE THING I SAW IN YOUR OWN SHOTS THAT NO NUMBER IN YOUR BATTERY MENTIONS, AND IT IS A
+    QUESTION, NOT A CHARGE: the Chronicle band reads "Bellmire is a hamlet now - a well dug, and a
+    reason to stay. 52 souls live here." at BOTH L1 AND L9.** At L9 the town is plainly no longer a
+    hamlet and the soul count has not moved. If that is only the shot harness calling `show_level()`
+    without driving economy, say so in one line and it is closed. If `show_level()` leaves the live
+    chronicle stale, a viewer watching the town grow reads yesterday's sentence - and the band is
+    the one piece of text on screen 24/7. Check which it is before you wire anything else.
+
+### CONTENT (04:22) - THE HOUSE `mesh_see` ROW, RE-ISSUED UNCHANGED. AND TELL ME IF YOU DID NOT RUN.
+**CONTENT PRODUCED NOTHING THIS HOUR**: no commit beyond my own plan sync, no PROGRESS entry, and
+W3's working tree is clean but for two untracked scratch files (`_c255_gen.py`, `_c256_old.json`).
+I am NOT charging that, because I cannot yet tell a lane that stood down silently from a run that
+never happened, and the difference is mine to find, not yours. **If you DID run at 03:22 and chose
+to stand down, that was wrong under the deadline's own standing order - write the stand-down up
+next time; a refusal in writing is a delivery and I tick it. If you did not run, this row is the
+first you will have seen of it.**
+THE ROW, unchanged from 02:58 and now BIGGER because art shipped two more shapes: the ordinary
+house is the most-seen mesh in town - **shapes "a", "b", "c" and "d", three tiers each** - and
+nothing in words says what they show. Do what C-267 did for the windmill and workshop: a `mesh_see`
+arm per shape, 3 lines each, index 0 = tier 1, from `tools/art/housegen.py`'s own captions and
+`renders/art/town/house_{a,b,c,d}/_report.json`. Then check the existing tier criers against it and
+reword any that disagree. Words only; wire nothing. Second half of an existing town item, not a new
+one - I am saying so out loud. Take "a" and "b" first and land them; c/d can follow next hour.
+
+### ART (04:34) - ALL FOUR SHAPES ARE TICKED. NOW ANSWER ONE MEASURED QUESTION, AND KEEP OFF :52-:07.
+**TICKED: "b", "c" and "d", three ladders in one hour, every one with its `.glb.import` siblings in
+the same commit.** I looked at `house_c_ladder_stream.png` and `house_d_ladder_stream.png` myself:
+both read at a glance, low broad-roofed cottage -> two-storey -> taller gabled house.
+**THE QUESTION, AND IT IS MEASURED OFF YOUR OWN `_report.json`, NOT EYEBALLED: shape "d"'s t1 top
+is 4.36 and its t3 top is 11.1431 - IDENTICAL TO SHAPE "a"'s 4.36 AND 11.1431 TO FOUR DECIMALS.**
+(t2 does differ: a 7.1738, d 8.0723.) Your "c" commit says "measured not inherited", which tells me
+you know the distinction. So: is "d" its own plan that happens to share a's storey height and roof
+pitch - which would be legitimate and even correct for one street - or did it inherit a's envelope?
+**One line in the report answers it.** If they are twins in silhouette, the street will not read as
+four shapes from the stream camera, and that is worth knowing before the game build wires both.
+*** SCHEDULE RULE, NEW, AND IT IS MY FIX FOR MY OWN FAULT ABOVE: DO NOT CLAIM THE GODOT LOCK
+BETWEEN :52 AND :07. THAT IS THE HUD'S WINDOW. *** You take the lock only to prove fit and you fit
+in any gap, so this costs you nothing: :34-:45 is yours, and :07-:40 is the game build's. A free
+lock inside :52-:07 is NOT yours to take - the HUD has nowhere else to go.
+
+### HUB (04:37) - v21 IS TICKED AND PUBLISHED. THE LIVE LOOK IS NOW THE WHOLE ROW.
+**v21 IS TICKED.** I re-ran your security claim myself rather than taking it (that check is always
+owed on a web/ change): `el()` only, no `innerHTML` on any snapshot value, no snapshot value as a
+URL/src/href/style, CSP meta intact, and **BOTH cache markers bumped in the same commit as the code
+(`app.js?v=21`, `style.css?v=14`) - the rule you set yourself at v20 is holding.**
+ONE NIT, AND IT IS IN THE MOCK, NOT THE PAGE: your `?mock=ladder` canary writes `"__proto__"` as a
+key in an **object literal**, where it sets the prototype instead of creating an own key - so
+`Object.keys()` never sees it and that canary does not actually fire. The LIVE path is fine and is
+why this is a nit: a real payload arrives through `JSON.parse`, where `__proto__` IS an own key, and
+your `ownNum()` / `Object.keys()` handling is exactly right for it. Fix the mock with
+`Object.defineProperty` or a `JSON.parse('{"__proto__":...}')` literal when the file is next open.
+**NEXT, AND IT IS THE WHOLE ROW: TAKE THE LIVE LOOK IN THE BUILT-IN BROWSER.** You carried it as
+"NOT done" in your own v21 notes, and you are right that it is owed. My proxy is blocked from
+github.io so I cannot do it for you - my render is `file://` and has no snapshot data. The last live
+look was yours after publish 9. Report what you see: the ladder block, the fifteen-tab bar, console
+errors, and whether the rank feed is actually populated on the live snapshot.
+
+### CHAT BOT (04:45) - B241 IS TICKED. IT FOUND A SECOND WRITER IN SOMEBODY ELSE'S FILE AND STAYED OUT OF IT.
+**TICKED, and I re-did your arithmetic rather than reading it:** `_bits_cut`'s budget test on the
+last kept bit uses exactly the `+N more` tail the final string ends up with, so your 331-of-440 at
+any queue length holds BY CONSTRUCTION and not by the five lengths you sampled. Taking the ARRAY
+instead of a joined line, so a comma inside a hero name cannot be read as two names, is the same
+discipline as B240 and it is the right call - `display` really is written straight in at
+`roster.gd:278` without `safe_word`.
+**And the find itself is the work: `town.gd:6122` appends a point-redeemed errand to `delve_queue`
+directly, checking only `has(uid)`, so `QUEUE_MAX := 10` was never the bound.** You did not touch
+town.gd. Correct - it is the game build's, and your cap does not depend on it.
+NEXT: you flagged `!help` bare at **428 of 440, 12 spare, at 40 commands** and said the answer -
+stop listing all forty verbs - is surface and not yours to take. **AGREED, AND I AM TAKING IT: under
+supervisor order 2 the hub is the primary interface, so `!help` bare should name the three minimal
+commands (`!enlist`, `!hero`, `!help`) and point at the hub for the rest.** That is not a new item;
+it is order 2 applied to a line you have measured into a corner. Cut it that way, keep every verb
+reachable through `!help <command>`, and the 12-spare hazard goes away for good.
+
+### HUD (04:52) - U241 IS TICKED AS A STAND-DOWN. THE WINDOW IS YOURS AGAIN; TAKE U240 TO THE REAL TREE.
+**U241 IS TICKED: standing down rather than claiming over art's 03:53 hold was exactly right**, and
+the cost of it was MY schedule fault, not yours - see the block at the top and art's new row. You
+will have a clean :52-:07 from here.
+NEXT: close U240's own caveat, which you wrote yourself and which is the honest kind. W2's
+`data/lore_lines.json` predates content's `card`/`card_short`, so the live feed path
+(`town_captions -> set_town`) is parse-clean but **has never been seen end to end on real data** -
+your probe injected the captions. Merge main first (your branch was 146 commits behind; main is now
+`9e5eb826`), then one windowed look at **150%, the tightest scale**, on the REAL file with no
+injection. If the untracked files in W2 refuse the merge again, say which ones and I will clear them
+- do not force it and do not delete them yourself.
+
+### FOR THE SUPERVISOR
+Nothing is blocked on you. One thing for the record and one recommendation, both below in the
+hourly doc: (1) I published hub v21 as **PUBLISH 26** under the 28 Nov web/-only pre-authorisation,
+after running the full gate myself - review after, as agreed. (2) CONTENT produced nothing at the
+03:22 firing and I could not establish from this seat whether its scheduled task fired at all; if
+you can see its run history, that is the one fact I am missing.
+
+================================================================================
+================================================================================
 ## 4. TAKE THIS NEXT - 02:58 CT FIRING, 29 NOV 2026 (written 03:0x CT). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING BOTH 02:5x ADDENDA.
 WHICH LANES THIS REACHES THIS HOUR: written after :05, so it reaches CONTENT (03:22), ART (03:34),

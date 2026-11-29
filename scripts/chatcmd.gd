@@ -577,11 +577,10 @@ static func _below(state: String) -> bool:
 ##   the L69 ask path - 195 longest `reply` of the 21 topics in data/commands.json + 66 = 261.
 ##     179 SPARE. (`ask.max_len` guards the data side; this is the sent line.)
 ##   `!help <command>` - 251 worst (`repair`, this lane's own `short`), then forge 209, party 182.
-##   `!help` bare - **428 of 440, 12 SPARE, RE-MEASURED AND UNCHANGED AT 40 COMMANDS.** This is
-##     the one live hazard in the set and it is ALREADY GUARDED (tools/_l14_test.gd:217) and
-##     ALREADY REPORTED as the team lead's surface decision at B214. Nothing is owed here and I
-##     did not re-cut it: one more command of average length overflows it, and the answer is to
-##     stop listing all forty verbs, which is surface and not mine to take.
+##   `!help` bare - **172 of 440, 268 SPARE, AND NO LONGER GROWS WITH THE SET (B242).** It read
+##     428 of 440 with 12 spare while it listed all forty verbs. The team lead took the surface
+##     decision this lane reported at B214 and ordered the cut; B242 made it, so the one live
+##     hazard in the set is CLOSED rather than guarded. It no longer reads `order` at all.
 ##   `!inventory`, `!hero`, `!weapon`, `!armour`, `!rank`, `!party`, `!solo`, `!catchup` were
 ##     measured at B221/B239/B240 and are not re-measured here. `!catchup` reserves its own tail
 ##     under CATCHUP_MAX 320. The fixed-text pointers (`!satchel`, `!caravan`, `!festival`,
@@ -4350,7 +4349,11 @@ static func canonical(word: String) -> String:
 ## "it would need to more than double" margin is now thinner than it reads - 251 doubled is 502,
 ## over the 440 cap - while still leaving 189 spare. Re-measure it; do not quote it.
 ## No arm is owed here; the bare-list arm at tools/_l14_test.gd:217 is the one that guards the
-## growing side, and that side is the live hazard: the bare list is 428 of 440 with 12 to spare.
+## No arm is owed here. B242 CUT THE BARE LIST ENTIRELY on the team lead's order, so the growing
+## side this paragraph called "the live hazard" no longer exists: the bare line is 172 of 440 with
+## 268 spare and does not read `order`, so no command can lengthen it. The arm at
+## tools/_l14_test.gd:217 still guards the cap; the arm at :202 asserts the retired invariant and
+## is named in the B242 block below as the one RED this lane cannot fix.
 static func help_line(arg := "") -> String:
     var cs: Dictionary = commands().get("commands", {})
     if arg != "":
@@ -4366,26 +4369,52 @@ static func help_line(arg := "") -> String:
         # on stream it goes in the Chronicle: the first sentence, the cost, an example (all of it in docs/COMMANDS.md)
         var first := String(c.get("short", String(c["what"]).split(". ")[0].trim_suffix(".") + "."))
         return "!%s %s%s - %s %s. e.g. %s" % [k, c.get("args", ""), al, first, c.get("cost", "free"), c.get("example", "!" + k)]
-    var bits: Array = []
-    for k in commands().get("order", cs.keys()):
-        bits.append("!" + String(k))
-    ## B214 (DIRECTIVE sup-nov27-2340, "the hub is the primary interface, not chat"): this tail
-    ## used to read "All of it:", which named the page without saying what it is FOR. The directive
-    ## is that a viewer EQUIPS, SELLS, DYES, STORES, ACCEPTS QUESTS, MANAGES PARTY and READS THE
-    ## LADDER there, and that chat is the fallback. So the pointer now says MANAGE, which is the
-    ## one word that moves a viewer off chat and onto the page.
-    ## AND IT IS AS LONG AS IT CAN BE, WHICH IS NOT A STYLE CHOICE: measured off the real data at
-    ## B214, the bare list is 409 of REPLY_MAX 440 with 40 commands and only 31 characters spare,
-    ## so every wording that NAMED the verbs ("gear, satchel, quests, party, the ladder") came out
-    ## 459-471 and would have been CUT - and _cut backtracks to a word boundary, so the thing lost
-    ## is the whole 49-char URL and the viewer is left with a pointer to nothing. This wording is
-    ## 428 of 440. THE HEADROOM IS NOW 12 CHARACTERS: ONE more command of average length overflows
-    ## it. The arm at tools/_l14_test.gd:217 turns that into a RED the moment it happens, and the
-    ## real fix when it does is NOT a shorter sentence - it is to stop listing all 40 verbs in the
-    ## most-typed line in the set, which is the directive's own logic. That is a surface decision
-    ## and it is the team lead's to route, not mine to take: reported, not done.
+    ## B242 (team lead row 04:0x CT 29 Nov, applying DIRECTIVE sup-nov27-2340 "the hub is the
+    ## primary interface, not chat"): THE BARE LIST OF ALL FORTY VERBS IS GONE FROM THIS LINE.
+    ## B214 measured it at 428 of REPLY_MAX 440 with TWELVE characters spare and said the real fix
+    ## was not a shorter sentence but to STOP LISTING EVERY VERB in the most-typed line in the set -
+    ## a surface decision, reported and deliberately not taken by this lane. The team lead took it
+    ## and ordered the cut: name the three MINIMAL commands the directive defines (`!enlist`,
+    ## `!hero`, `!help`) and point at the hub for the rest.
+    ## MEASURED OFF THE REAL data/commands.json THIS CYCLE: 172 of 440, 268 SPARE (was 428/12).
+    ## AND THE CLIFF IS GONE RATHER THAN WIDENED, WHICH IS THE POINT: this line no longer reads
+    ## `order` at all, so adding a command cannot lengthen it BY ANY AMOUNT. The old line grew
+    ## len(name)+2 per command and was eight commands from cutting its own URL off; this one is
+    ## constant but for the URL itself.
+    ## NOTHING IS UNREACHABLE AND NOTHING SHIPPED IS REVERTED: `!help <command>` still answers for
+    ## all 40 - the detail branch above is UNTOUCHED - and the full sheet is the hub's Commands tab,
+    ## which reads this same data/commands.json. Every verb stays live as a fallback.
+    ## "Commands:" IS KEPT ON PURPOSE: tools/_l14_test.gd:194 asserts `!commands` contains it, so
+    ## dropping the word would have reddened a second arm for nothing.
+    ## *** TWO ARMS GO RED AND NEITHER IS THIS LANE'S TO FIX. REPORTED, NOT DONE. ***
+    ## I PREDICTED ONE AND THE BATTERY FOUND TWO, so this paragraph is corrected from the real log
+    ## (_b242_battery.log) rather than from what I expected: L14_TEST FAIL 2 of 35 checks.
+    ## (1) :202 ("!help names every command") walks every key and asserts the BARE line contains
+    ##     "!"+k. That invariant is EXACTLY what this order retires, so the arm now asserts the
+    ##     defect instead of guarding it. Re-point it at the DETAIL line - assert `!help <k>`
+    ##     answers for every k, which is the property the order actually preserves and which this
+    ##     change leaves true for all 40.
+    ## (2) :231, the RED-PROVE, asserts "one char over the cap costs MORE than one char". It pads
+    ##     the bare line with "x" to REPLY_MAX+1 and expects `_cut` to backtrack to a word
+    ##     boundary. THAT IS AN ARTIFACT OF THE PROXY PADDING, NOT A DEFECT, AND I MEASURED THE
+    ##     MECHANISM: `_cut` (:1580) only backtracks when `sp > int(n / 2)` - the half-way guard
+    ##     that exists so ONE long token cannot eat the whole line. Padding a 172-char line to 441
+    ##     makes the URL plus 269 "x" one 318-char token, leaving the last space at index 122
+    ##     against n/2 = 220, so the backtrack is CORRECTLY REFUSED and the cut costs exactly 1.
+    ##     At 428 chars the last space fell at ~378 > 220, which is why this arm read 63 before.
+    ##     Its own comment claims the assertion is "deliberately environment-independent"; it is
+    ##     not - it depends on the line being long enough that the padding lands past the halfway
+    ##     mark. The arm should pad with " x" (a space before each filler) so the boundary it is
+    ##     testing for actually exists, or assert against a fixture rather than the live line.
+    ##     Its failure message prints "costs 1 chars, not 1", which is the tell.
+    ## tools/ is outside this lane's three files and the refusal was recorded and ACCEPTED ("do not
+    ## attempt `tools/_l14_test.gd` again"), so BOTH retargets belong to the QA tester at :41.
+    ## THE CAP ITSELF IS STILL GUARDED AND GREEN: the arm at :217 passes at 172 of 440, headroom
+    ## 268 (was 12), and the real overflow path it watched cannot be reached any more because this
+    ## line no longer reads `order`. Nothing about the SHIPPED line is red - both failures are
+    ## assertions about a line shape the order deliberately replaced.
     var tail := hub_url()
-    return "Commands: %s  |  !help <command> for more.%s" % [" ".join(bits), "" if tail == "" else "  Manage your hero on the page: " + tail]
+    return "Commands: !enlist to take the oath. !hero for your own line. !help <command> for any other.%s" % ["" if tail == "" else "  Manage your hero on the page: " + tail]
 
 ## ---- L69: THE BOT CARRIES THE CHAT. A viewer who does not know the commands still
 ## gets an answer: a line with no "!" is flattened to words and matched against the

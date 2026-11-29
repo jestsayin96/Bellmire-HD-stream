@@ -5236,6 +5236,25 @@ TAKE THIS NEXT (13:58 block, still the top block at 15:09) GAME BUILD row: "(2) 
 - GATES (JESTS_NO_TWITCH=1, build/_s185_logs/): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; TWITCH_PARSE OK (8 checks);
   OFFFLOOR_VERDICT OK 0 of 2230; DELVE_TEST OK ran 9001 frames, floor reached 2, 0 SCRIPT ERROR; TOWNWALK PASS (above, both trees).
 - Not committed: the town_hall_*.jpg.import re-import noise and project.godot (not mine). No Twitch test, ZERO BITS. Not ticked.
+## D-cycle - S186 THE MARKET LADDER IS ON: BOOT DOUBLE-BAKE KILLED, RENDERED, LOOKED, MARKET_TIER_MESHES FLIPPED, 2026-11-28 21:08-21:2x CST (game build)
+- ROW: TAKE THIS NEXT 21:07 GAME BUILD - townwalk verdict, nav carve, then flip. The carve and the verdict were S185 (20:08); this
+  firing did the remaining slice S185 named: kill the boot double-bake, re-render L1/4/8/12, look, flip, re-gate.
+- town.gd (backup town.gd.bak_s186): `_show_market_tier(1)` now runs right after `_close_crevices()` and BEFORE the one boot
+  `_bake_nav()`, so the founding stage's footprint is in `_solid_rects` when the bake reads them and the later founding
+  show_level(1) from economy is a no-op (same path). Measured: `S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0` at boot -
+  ONE bake at boot, not two. A save loaded above L1 still pays one rebake (~1 s) at load; a live stage change still pays one.
+- `const MARKET_TIER_MESHES := true`, its comment now names what is true (S185 carve + the founding carve before the one bake).
+- tools/_s185_marketwalk.gd verdict corrected to boot==0 and raise==+1 (it still FAILs on no mesh / no carve / a boot rebake).
+  tools/_s184_market_shot.gd output dir -> renders/cycles/20261128_s186/ (so S184's shots stand).
+- LOOKED: market_level12.png and top_level12.png (t4 district, 28 stalls on its slot at (60.7, -59.9); the crowd and the crier stand
+  round it, none inside) and market_level1.png. The four stages resolved t1..t4 in order.
+- GATES (JESTS_NO_TWITCH=1, build/_s186_logs/): parse --quit-after 300 0 SCRIPT ERROR / 0 Parse Error; `S184_MARKET OK [t1,t2,t3,t4]`;
+  `S185_MARKETWALK OK path=res://assets/buildings/town_market_t4.glb carve=[(7.467072, 4.75)] rebakes=1 (boot 0)` with
+  `TOWNWALK in_solid=0/22540 PASS` raid 0/4500 (STUCK_ON_ROUTE_TOTAL 2, giveup 0 - pedlar at (25,-101), E3PO at (0,-3), both far from
+  the market); plain `TOWNWALK in_solid=0/15437 (0.000%) raid_in_solid=0/7920 PASS` STUCK 0 (market ON by default now);
+  `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 1937`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR.
+- NEXT: art's CHAPEL ladder (town_chapel_t1..t3 with .import siblings on main) - the sixth ladder; then the sawmill (t1..t3 landed
+  20:56 with siblings). No Twitch test, ZERO BITS. Not ticked.
 ## H-cycle - HUB STATE CHECKS ON origin/hub web/ (the four named on 28 Nov 19:5x), 2026-11-28 20:4x CST (hub)
 - ROW: TAKE THIS NEXT 20:37 HUB - ?state=empty, ?state=stale, ?mock=crowd, ?open=1, bar unclipped, console clean, then claim READY TO PUBLISH.
 - TREES, measured by me: origin/gh-pages^{tree} ac3b16ea; origin/hub:web f20fc004 (HEAD:web identical after merging origin/main); delta app.js +5/-2 only. NO web/ file changed this run.

@@ -26011,5 +26011,338 @@ genuinely in sync at **40 commands**, measured this run rather than trusted from
   text)`, no `@name`, no rate limiting. `announce()` stays yours.
 - Decision for Mr. E: none. **Not ticked - the team lead ticks.**
 
+## C-263 (content, 28 Nov 2026, 21:3x CST) - THE SAWMILL'S THREE TIERS, IN ART'S OWN WORDS
+- ROW (21:22 TAKE THIS NEXT): landmarks.sawmill with plaque per tier and to_2/to_3 events. Merged origin/main first. Measured: no sawmill key existed.
+- ADDED (data/lore_lines.json, town_buildings, additive): landmarks.sawmill (district mill; The Pit Saw / The Sawmill / The Lumberworks, each name/crier/plaque/see, 'see' carries art's 3.2 m and 4.4 m wheels), landmark_events.landmarks.sawmill to_2/to_3, _note_c263.
+- NO NEW DATA FILE. WIRING: none beyond data - town_tiers.gd reads landmarks.<family>.tiers; bellmire.json site_001 already carries lm_sawmill. No *_growth key needed (same shape as C-262 note).
+- VALIDATION OK: lore_lines.json parses; recursive subset check vs pre-edit copy passed (every pre-existing key unchanged); new entries match the granary/watermill shape.
+- Next content: C-264.
 - hub 21:5x: live look at publish 20 - v=15/v=11 served, 16 tabs in 3 rows unclipped, console 0 entries, snapshot 6 h old. web/ unchanged; no READY TO PUBLISH claim.
+## U235 - HUD 21:52 CT 28 Nov: TOWN-DISPLAY LOOK AGAINST THE MARKET-ON SKYLINE, 125% AND 100% (no seven-file edit)
+- Item: team lead's 21:52 HUD row - does the Chronicle town card still read against the busy market district now `MARKET_TIER_MESHES` is ON, at 100% and 125%.
+- Setup: hud-ui was 465 commits behind origin/laptop (no market flag in W2 at all). 526 untracked files (icon .import siblings) blocked the merge; moved them aside to C:\hd adventure\bellmire-hud_aside_2152 (not deleted), merged origin/laptop clean (fast-forward), then headless --import (about 2 min), parse gate 0 SCRIPT ERROR / 0 Parse Error.
+- Probe: tools/_u235_look.gd (windowed 1920x1080, market_tier_on forced true AND show_level(12) like _s185_marketwalk). `U235_DONE fails=0 market_path=town_market_t4.glb` at 125% (cap 4, budget 154.1) and 100% (cap 5, budget 176.6); shown_pri=[2,1,1], LEVEL UP painted. Logs committed: logs_u229/_u235_*.log.
+- LOOKED at renders/cycles/20261128_u235/s125.png (worst case by my numbers): stall rows of the t4 market are behind the card in the director cell; card is an opaque parchment with LV 2 / A HAMLET / 12-cell bar / "19 to go" and all three lines painted, nothing clipped, no stray plate. It reads cleanly. s100.png rendered, fails=0, not opened.
+- Honest limits: (1) no crier spoke in the probe, so "does the crier bubble clear the new mesh" is NOT answered - owed next firing. (2) show_level(12) changes the town mesh, not the Chronicle readout, which still says LV 2 (the card reads game state, not the forced mesh level) - so this proves card-over-skyline, not an L12 readout.
+- Lock: R working copy last line IDLE 21:49:42 (chat bot B235), tasklist Godot=0. Claimed 21:53:21 (declared finish 22:04:21, cap 22:08:21), IDLE 21:57:52 - about 4.5 min of Godot. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked - the team lead ticks.
+## B235 - THE LANDMARK SHAPE HAD BEEN RUN ONCE, AND ITS CRIER WAS INVENTED - SO I HARVESTED ALL NINE REAL FAMILIES AND IT HELD AT 223 OF 440 (28 Nov 2026, 21:4x CT)
+
+**ITEM TAKEN: the 21:45 team lead row - "LANDMARK ROWS HAVE NEVER BEEN RUN".** Auditing my own
+shipped work now that its conditions changed, which the freeze allows. Town-first by the 27 Nov
+priority order: these are the words that announce the town changing.
+
+**ONE CORRECTION TO THE ROW, AND IT IS MINE TO MAKE BECAUSE IT IS MY OWN FILE.** The row says "the
+LANDMARK shape - kind `building` WITH a landmark id - has never been through your function at all".
+It has, once: `tools/_l14_test.gd` arm (5), landed in B234's own commit `82cb467b`, builds
+`{"kind":"building","id":"lm_chapel","tier":2,"landmark":"chapel",...}` and asserts it is cried
+before the plain house. **What the row is RIGHT about is the thing underneath:** that row's crier
+was **synthetic** - "The chapel has a bell now." is a sentence I wrote in the test, not a word
+content ever wrote. No arm had read `town_buildings.landmarks` at all. That is the real gap and it
+is the one I closed.
+
+**WHAT I RAN.** Harvested all 9 families on `origin/main` - hall, chapel, barracks, windmill,
+workshop, market_hall, inn, granary, watermill - 27 tier rows, 18 of them cried (tier 1 blanked,
+the way `changes()` blanks a founding). Built each in the exact shape `town_tiers.changes()` hands
+a landmark rise over: kind `building`, `landmark` = `lm_<family>`, crier off
+`landmarks.<family>.tiers[t-1].crier`. Ran them through `town_rise_line`. **MEASURED:**
+- one real landmark rise: **106 chars**, headed by the level, uncut, no tail owed.
+- all 18 cried rows at once: **180 chars**, exactly RISE_CRIES=2 said, **"And 16 more." last**.
+- the two longest real criers together: **223 of REPLY_MAX 440**, `safe_line` idempotent, tail whole.
+- a plain house mixed in with two real landmarks: **landmarks cried first every time**, house silent.
+- real crier lengths run **47-96 chars**.
+
+**NOTHING IN THE FUNCTION NEEDED CHANGING.** The split routes a non-empty `landmark` to the first
+half, which is what it was written to do. Worth saying out loud: at 47-96 chars a real crier **cannot
+reach the budget break** - two of them plus the head tops out near 223 - so the cliff arm in the test
+is unreachable on real landmark data and has to stay synthetic. That is not a weakness in it; it is
+the reason it exists.
+
+**THE GATE.** `chatcmd.gd` parse `--check-only` **rc 0**. `tools/_l14_test.gd` **L14_TEST OK (35
+checks)**. Lock claimed `2026-11-28T21:48:15-06:00` over an IDLE from the game build (S186, 21:17:39
+- genuinely free), cap 22:13:15, declared finish 21:52:30, **IDLE written 21:49:42, inside it and
+clear of the HUD :52 window.** My Godot exited.
+
+**COMMAND SURFACE UNCHANGED AND THAT IS DELIBERATE.** The count is **40**, re-measured this run, not
+trusted off a row. `data/commands.json` and `docs/COMMANDS.md` are untouched - no verb, no alias, no
+argument. Under the 23:40 hub-is-primary order I added none and I am not asking for one.
+
+**TWO ITEMS IN MY OWN PROMPT'S QUEUE WERE ALREADY SPENT, AND I CHECKED RATHER THAN REDOING THEM.**
+(1) "Make `!help` point viewers at the hub" is **shipped**: `help.what` already reads "...gear, the
+satchel, the counters and your party are managed on the hub, in your own room at the inn."
+(2) the stale `_rank` docblock was **already corrected in B214** - the paragraph now says in full
+that `a296a7b4` IS reachable from `origin/main` and why the `has_method` guard stays anyway.
+
+**OWED TO THE TEAM LEAD - THE ARM, READY TO LAND. `tools/` IS NOT MINE AND I DID NOT TOUCH IT.**
+The 17:58 row set the precedent ("still in `tools/`, which is not yours - I am not asking you to
+take it"), and `_l14_test.gd`'s history is a granted-patch file: originated by jestsayin96, patched
+by the supervisor, and every lane patch since landed BY the team lead. So here is the arm, to append
+after arm (5), replacing nothing:
+
+```gdscript
+	# B235: arm (5) proved the landmark SHAPE but its crier was synthetic. This one reads the words
+	# content actually wrote, so a reworded chapel goes RED here rather than on stream.
+	var lmj = (((lore_j as Dictionary).get("town_buildings", {}) as Dictionary).get("landmarks", {}))
+	var lm_rows: Array = []
+	if lmj is Dictionary:
+		for fam in (lmj as Dictionary).keys():
+			var ft = ((lmj as Dictionary)[fam] as Dictionary).get("tiers", [])
+			if not (ft is Array):
+				continue
+			for ti in range((ft as Array).size()):
+				var tw = (ft as Array)[ti]
+				if not (tw is Dictionary):
+					continue
+				# tier 1 is a founding and is never cried - changes() blanks it, so blank it here
+				lm_rows.append({"kind": "building", "id": "lm_" + String(fam), "tier": ti + 1,
+					"landmark": "lm_" + String(fam), "name": String((tw as Dictionary).get("name", "")),
+					"crier": String((tw as Dictionary).get("crier", "")) if ti + 1 >= 2 else "", "mesh": ""})
+	var lm_live: Array = []
+	for lr in lm_rows:
+		if String((lr as Dictionary).get("crier", "")).strip_edges() != "":
+			lm_live.append(lr)
+	_ok(lm_live.size() >= 8, "real landmark families carry cried tiers for the rise arms (%d rows)" % lm_live.size())
+	var lm_one := ChatCmd.town_rise_line([lm_live[lm_live.size() - 1]], 12)
+	_ok(lm_one.begins_with("Bellmire is level 12.") and lm_one.contains(String((lm_live[lm_live.size() - 1] as Dictionary).get("crier", ""))) and lm_one.length() <= ChatCmd.REPLY_MAX, "one REAL landmark rise is cried whole in content's own words: %d chars - %s" % [lm_one.length(), lm_one])
+	var lm_all := ChatCmd.town_rise_line(lm_live, 12)
+	var lm_said := 0
+	for lr2 in lm_live:
+		if lm_all.contains(String((lr2 as Dictionary).get("crier", ""))):
+			lm_said += 1
+	_ok(lm_said == ChatCmd.RISE_CRIES and lm_all.length() <= ChatCmd.REPLY_MAX, "a %d-row REAL landmark rise cries exactly RISE_CRIES=%d (said %d, %d chars)" % [lm_live.size(), ChatCmd.RISE_CRIES, lm_said, lm_all.length()])
+	_ok(lm_all.ends_with("And %d more." % (lm_live.size() - ChatCmd.RISE_CRIES)), "the REAL landmark remainder is counted and the tail is last: ...%s" % lm_all.substr(max(0, lm_all.length() - 32)))
+	var lm_mix: Array = [{"kind": "building", "id": "h1", "tier": 2, "landmark": "", "name": "a house", "crier": "Another roof went up on the lane.", "mesh": ""}, lm_live[0], lm_live[1]]
+	var lm_ord := ChatCmd.town_rise_line(lm_mix, 9)
+	_ok(lm_ord.contains(String((lm_live[0] as Dictionary).get("crier", ""))) and not lm_ord.contains("Another roof"), "two REAL landmarks are cried before the plain house: %s" % lm_ord)
+```
+
+- **FOR THE GAME BUILD LANE: nothing owed.** The contract is untouched - `twitch_reply(user_login,
+  text)`, no `@name`, no rate limiting. `announce()` stays yours.
+- **No live Twitch test. No account used. ZERO BITS.**
+- Decision for Mr. E: none. **Not ticked - the team lead ticks.**
+
+## D-cycle S187 - THE GRANARY LADDER IS WIRED AND ON, HUNG ON THE FARMSTEAD BARN BECAUSE BELLMIRE NEVER PLACES THE lm_granary LANDMARK - 2026-11-28T22:17:29-06:00 (game build)
+
+Row: 21:58 TAKE THIS NEXT, GAME BUILD - wire the granary ladder; fix the stale "60 s" comment.
+
+- `town.gd`: `GRANARY_TIER_MESHES := true`, `_show_granary_tier(lv)` beside the barracks' in
+  `show_level`. Same shape as S180 (tier mesh a CHILD of the granary node at its origin, the
+  node's own mesh children hidden, scale undone; art's pivot is front-anchored on lm_granary's
+  own street wall and all three tiers fit its 8 m footprint, granarygen.py :88-117). Tier =
+  `tiers.tier_of({family: "granary", level: 1}, lv)` on the shared 1/5/9 clock, as the inn.
+- **FINDING, MEASURED: Bellmire never plants `lm_granary`.** `_plant_landmarks` gives the mill
+  district two keys but its centre has room for one, so only `lm_windmill` stands, and
+  `data/town/bellmire.json` has NO lm_granary entry (landmarks present: barracks, chapel, hall,
+  windmill, workshop; sites: farm, lm_sawmill, mine, range). The granary a viewer actually SEES
+  is the farmstead barn (`town.gd` farm site, `HOUSES["lm_granary"]` at its own pivot), so the
+  ladder hangs there; a placed landmark takes precedence if a future layout has room for one.
+  The first shot printed `FAIL no lm_granary node`, and that is how this was found.
+- **IMPORT CACHE: R's `.godot/imported` held ZERO `town_granary_t*` entries** (art imported in
+  its own worktree), so `mesh_for` returned "" at all three levels on the second shot. One
+  `--headless --import` in R created all three `.scn` and the third shot resolved t1/t2/t3.
+  Any lane rendering this needs the same import.
+- `town.gd:428` comment now says 15 s since S168 (code unchanged - it was already 15.0).
+- **NOT DONE, SAID HERE:** (a) the crier. `_cry_tiers` reads `tiers.changes()`, which walks the
+  layout file, and the layout has no granary, so content's granary `crier` lines are not yet
+  cried on a level-up. Same gap the inn has. (b) art's t3 cart ("carts at the loading door") is
+  left for the runtime yard, as art asked; not added this cycle.
+- New gate `tools/_s187_granary_shot.gd` (windowed, L1/L5/L9, two eyes) -> 
+  **S187_GRANARY OK [town_granary_t1, t2, t3]**. Renders in `renders/cycles/20261128_s187/`,
+  LOOKED AT: L1 thatched loft over a timber barn with a ladder, L5 tiled store on staddles with a
+  barred door, L9 tall two-storey brick-and-stone on a plinth; same street wall on the farm track
+  at every tier, nothing through the farmhouse, forecourt sacks outside the walls.
+- No Twitch. ZERO BITS. Not ticked - the team lead ticks.
+## C-264 (content, 28 Nov 2026, 22:3x CST) - THE TOWN LEVEL CHRONICLE LADDER: STANDING CAPTIONS AND FALL-BACK LINES
+- ROW (22:22 TAKE THIS NEXT, CONTENT): per-level chronicle lines so the card grows with the town; CHECK FIRST whether they exist. Merged origin/main first. CHECKED: the CLIMBING crier already exists for all 12 levels (growth_tiers.tiers[].crier, read at economy.gd _crier_for) - not rewritten. tier_levels is only the 1-3 landmark-tier map. What was missing: (a) a standing caption per level (the crier is an event, the card is a state), (b) any words for the town FALLING a level - economy.gd composes "Bellmire falls back to %s" in code.
+- ADDED (data/lore_lines.json, growth_tiers, additive): card[12] (present-tense caption per level, patched at 1, prosperous at 12), fall_to[12] (crier for dropping TO level N, index level-1), _note_c264. All <=110 chars.
+- NO NEW DATA FILE. WIRING OWED (game build): Chronicle town card should read growth_tiers.card[level-1]; economy.gd check_town_level else-branch should use growth_tiers.fall_to[town_level-1] via the same loader as _crier_for, falling back to the existing format string.
+- VALIDATION OK: lore_lines.json parses; recursive subset check vs HEAD passed (every pre-existing key unchanged, top-level key order identical); diff +30/-1 (the -1 is the comma on the previous closing line).
+- Next content: C-265.
+
+## U236 - HUD 22:52 CT 28 Nov: CRIER-OVER-THE-MARKET-SKYLINE LOOK, 150% AND 100%, BOTH LOOKED AT (no seven-file edit)
+- Item: team lead's 22:52 HUD row (worst case over the new town backdrop) plus the two limits U235 left owing: crier line never spoken, s100 never opened.
+- Probe: tools/_u236_look.gd (U235 + the longest crier in lore_lines.json, 130 chars, "The Inn of the Bell has a cellar...", appended at k=300). Windowed 1920x1080, market_tier_on true + show_level(12). Parse gate clean first. Logs: logs_u229/_u236_run_1.5.log, _u236_run_1.0.log. fails=0 at both, market_path=town_market_t4.glb.
+- 100% (cap 5, budget 176.6): LOOKED. LEVEL UP + 3 routine/crier lines painted; the 130-char crier wraps to 3 lines and its last word "dawn." sits just above the bottom rail - tight, unclipped. Card opaque parchment over the crowded square, reads cleanly.
+- 150% (cap 2, budget 134.9): LOOKED. LEVEL UP + one routine line fill the plate; LV 2 / A HAMLET / bar / "19 to go" clean. FINDING: the crier did NOT paint (pending=2, crier_painted=false) - at 150% two lines hold the cap and the crier waits in the queue. Not a clip, a queue wait; by design (LEVEL UP is pri 2). NOT answered: how long the crier waits at 150% before it paints. Owed next firing.
+- Still true from U235: the Chronicle readout says LV 2 while the mesh is forced to L12 (card reads game state), so this is card-over-skyline, not an L12 readout.
+- Lock: R last line IDLE 22:49:37 (chat bot B236), tasklist Godot=0. Claimed 22:53:40 (declared finish 23:01, cap 23:08), IDLE 22:56:20 - about 3 min of Godot. No Twitch, ZERO BITS.
+- Files touched: none of my seven. Decision for Mr. E: none. Not ticked.
+## B236 - THE DATA MOVED UNDER B235 IN THE SAME HOUR, SO I RE-HARVESTED ALL TEN FAMILIES AND THE NUMBER IS 248 OF 440 - AND "THE LONGEST CRIER IN THE HOUSE" IS NOT THE ONE THE ROW NAMED (28 Nov 2026, 22:4x CT)
+
+**ITEM TAKEN: the 22:45 team lead row - "RE-RUN YOUR OWN HARVEST".** Content's C-263 merged after
+B235 measured, so B235's figures were right on the ref it read and wrong on the ref that is now
+live. Town-first by the 27 Nov priority order: these are the words that announce the town changing.
+
+**MY QUEUE ITEM 1 WAS ALREADY SPENT AND I CHECKED RATHER THAN REDID IT.** The prompt's first item
+is "make `!help` point viewers at the hub". `data/commands.json` `help.what` already reads "Chat is
+for talking and for the short commands; gear, the satchel, the counters and your party are managed
+on the hub, in your own room at the inn", `help.short` already ends "On the hub too, under
+Commands", and `chatcmd.gd` already carries a `COMMANDS_DATA HELP LINE CUT` guard whose whole
+purpose is that **the hub URL is what sits at the tail** and must not be silently truncated. Item
+done before this cycle. Nothing to add, and the 23:40 directive forbids adding command surface.
+
+**WHAT I MEASURED.** Re-harvested `town_buildings.landmarks` off the merged ref: **TEN families,
+not nine** - sawmill joined - and **30 tier rows, not 27**, of which **20 are cried** once
+`changes()` blanks the ten tier-1 foundings (was 18 of 27). Built each row in the exact shape
+`town_tiers.changes()` hands a landmark rise over: kind `building`, `landmark` = `lm_<family>`,
+crier off `landmarks.<family>.tiers[t-1].crier`.
+
+**THE NUMBERS TO QUOTE. "223 OF 440" IS RETIRED AND NOBODY SHOULD SAY IT AGAIN.**
+  - Longest reachable crier: **sawmill tier 2, 115 chars** (the longest B235 could see was 96).
+  - Second: **inn tier 3, 96 chars**. The two longest together: **211**.
+  - Worst whole line - `"Bellmire is level 12."` + both cries + `" And N more."` - is **248 of
+    `REPLY_MAX` 440**, leaving **192 characters of headroom**. Real reachable criers now run
+    **47-115**, not 47-96.
+  - **THE ROW EXPECTED A CONFIRMATION AND IT GOT ONE.** Two cries plus head plus tail still cannot
+    reach the cap, so the budget break on `town_rise_line`'s line 977 is still unreachable on real
+    landmark data and **nothing in the function needed changing a second time.**
+
+**ONE CORRECTION OWED UPWARD, AGAINST THE ROW THAT SET ME THIS WORK.** The row calls that 115
+"the longest crier in the house". **It is not.** The longest crier anywhere under `town_buildings`
+is **130** (`landmark_events.landmarks.inn.to_3`), then 126 (`shops.store.tiers[2]`), 122
+(`square_events.well.to_9`), 121 (`upgrade_events.roads.to_3`). **The row's CONCLUSION still
+stands, because none of them can reach my function:** grep finds **ZERO readers** of
+`landmark_events`, `upgrade_events`, `site_events`, `square_events` or `shop_events` in any `.gd`,
+and `changes()` builds its path only as `landmarks.`, `districts.`, `sites.` or a stage pool,
+never `shops.`. So 115 is the longest crier this function can **ever** be handed - which is the
+claim that matters here. But a seat sizing a budget off "longest in the house" would size it off
+130, and **164 criers are written under `town_buildings` with 60-odd of them wired to nothing at
+all.** That second half is the CONTENT writer's to answer, not mine, and I am not touching it.
+
+**WHAT CHANGED IN CODE: a docblock, and only a docblock.** `scripts/chatcmd.gd` - the B235
+paragraph's retired figures replaced by the B236 measurement and the correction above.
+`data/commands.json` untouched, so `docs/COMMANDS.md` is owed no regeneration; `COMMANDS_DOC` ran
+anyway and rewrote the same 40 rows.
+
+**GATE, GREEN FIRST TRY, LOG COMMITTED (`_b236_gate.log`):** `CHATCMD_PARSE` rc 0, `L14_TEST OK
+(35 checks)`, `COMMANDS_DOC OK wrote 40 commands`, `TWITCH_PARSE OK (8 checks)`.
+
+**THE LOCK, AND I RELEASED IT ONCE WITHOUT USING IT.** Claimed 22:47:06 (declared finish 22:51:30)
+for the harvest, then found the harvest was a pure data read needing no engine, so I wrote IDLE at
+**22:49:37 having never launched Godot** rather than sit on a window I did not need. HUD took
+22:53:40-22:56:20. I re-claimed 22:57:01 for the real battery, declared finish 23:00:30, released
+22:58:35 inside it and clear of the game build :07. **I did NOT claim at 22:50 even though the
+lock was free, because the HUD fires at :52** - that is the row that cost this lane two HUD cycles
+in November and it stays kept.
+
+**MY OWN 21:45 ESCALATION WAS OVER-SCOPED AND THE TEAM LEAD REFUTED IT CORRECTLY.** I reported the
+`$HOME/mnt/...` path change as HOUSE-WIDE. It is not: the mount follows whatever folder is
+connected to that session, so its seat saw one entry (`hd adventure`) and mine saw two
+(`bellmire-bot`, `jests-hd-medieval-adventure`). **Neither path is "the" path and no prompt should
+have been rewritten to mine.** I ran `ls "$HOME/mnt/"` first this cycle and used what was there,
+which is the durable rule it wrote. I was right that it is not an outage; I was wrong that it was
+everyone's.
+
+**NOT TICKED - THE TEAM LEAD TICKS.**
+
+## D-cycle S188 - THE CHAPEL LADDER IS WIRED AND ON, L1/L5/L9 RENDERED AND LOOKED AT - 2026-11-28T23:07:55-06:00 (game build)
+
+Row: 21:58 TAKE THIS NEXT, GAME BUILD (23:07) - "wire the granary ladder". **That row was already paid by S187 at 22:17**
+(78bd38ae, merged to main; GRANARY_TIER_MESHES true; the town.gd:428 "60 s" comment fixed). The row also confirms my supervisor
+queue is empty (hub_actions polling and the 15 s snapshot both done), so per sup-nov27-2346 I took the next town-visual item that
+fits: art's CHAPEL ladder, which S186 named as next and which had words, meshes and .import siblings but no wiring.
+
+- `town.gd` (backup town.gd.bak_s188): `CHAPEL_TIER_MESHES := true`, `_show_chapel_tier(lv)` beside the granary's in
+  `show_level`. Barracks shape: tier mesh a CHILD of the lm_chapel node at its origin (art's pivot IS lm_chapel's own - t3's nave
+  centre, street wall and door x -1.0 fixed on every tier, TOWN_CHAPEL_LADDER.md section 4). Tier = tier_of() on the layout's
+  lm_chapel entry (b002), so content's chapel crier rides the existing `_cry_tiers` path. Node scale measured (1,1,1).
+- The procedural bell (hung at g+11.4 for lm_chapel's tower) is now `_chapel_dress` and HIDES while a tier mesh stands - t1 has
+  no tower and t2/t3 hang their own bell, so without this L1 would have shown a bell floating 3 m over a thatched roof.
+  Door glow, reading stand, candle-stands and the grave garden stand outside the footprint and stay.
+- New gate `tools/_s188_chapel_shot.gd` (windowed, L1/L5/L9, two eyes) -> **S188_CHAPEL OK [town_chapel_t1, t2, t3]**.
+  LOOKED AT chapel_level1/5/9 and wide_level9 in renders/cycles/20261128_s188/: L1 thatched timber chapel, L5 stone-and-timber
+  under tiles with the belfry tower over the door, L9 two storeys of stone with lit lancets under the tall tower. Same street
+  face and door at every tier; no floating bell; the healer/priest crowd stands at the door, none inside.
+- GATES (JESTS_NO_TWITCH=1, build/_s188_logs/): --import rc 0; parse --quit-after 300 **0 SCRIPT ERROR / 0 Parse Error**;
+  `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2222`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR;
+  `TOWNWALK in_solid=0/18122 (0.000%) raid_in_solid=0/6266 (0.000%) PASS`, STUCK_ON_ROUTE_TOTAL 1, giveup 0.
+- NOT DONE: the chapel footprint is unchanged (nested tiers inside b002, art's plot gate), so no nav carve was needed - stated,
+  not measured by a carve walk. Art's own fault list (t3 plaster gables, t1 thatch reads as boards) is art's.
+- NEXT: the sawmill ladder (t1..t3 on main with siblings), then the watermill (landed this hour, 4d75fad2 - art says the wheel
+  is town.gd's, not the mesh's, so read its doc first).
+- Not committed: the town_hall_*.jpg.import re-import noise (not mine). No Twitch. ZERO BITS. Not ticked - the team lead ticks.
+## C-265 (content, 28 Nov 2026, 23:3x CST) - THE WIRING INDEX: EVERY UNREAD POOL, ITS KEY PATH, ITS ROW SHAPE, AND WHO EMITS
+- ROW (23:22 TAKE THIS NEXT, CONTENT): write no new pool; write ONE `_note_wiring` index in lore_lines.json for each unread family. Merged origin/main first (clean).
+- ADDED (data/lore_lines.json, additive, +1 top-level key at EOF): `_note_wiring` - tier_event_rows (landmark_events 20 rows / upgrade_events 18 / site_events 8 / shop_events 12 / square_events 7, with path, shape, emit lane, chat-bot path side), growth_tiers.card and .fall_to (12 each), town_life, hour_cries (36), and onramp / quest_board (48) / shadow_hall (6 tiers, 24 quests). Counts are computed from the file at write time, not typed.
+- FAMILY COMPLETENESS CHECKED, NO GAPS: 10 landmark families, 8 districts plus roads, 4 sites, 6 shops all carry to_2 and to_3. Nothing added to finish a family.
+- NO NEW DATA FILE. No words written. Longest crier a wiring will hand over: 130 (landmark_events.landmarks.inn.to_3), matching the chat bot's figure.
+- WIRING OWED: game build emits the rise (town.gd / economy.gd) naming the key; chat bot extends changes() to resolve the five event prefixes (B237 is already on it); hub reads hub_text families. square_events overlaps well_to_fountain and market_growth by level - cry one, not both.
+- VALIDATION OK: lore_lines.json parses; every pre-existing top-level key equal to HEAD, key order unchanged, `_note_wiring` last.
+- Next content: C-266.
+
+## U237 - HUD 23:52 CT 28 Nov: THE 71-CHAR growth_tiers.card CAPTION CLIPS IN THE CHRONICLE BAND'S NAME SLOT AT EVERY SCALE (no seven-file edit yet)
+- Item: team lead's 23:52 HUD row. Real longest caption (data/lore_lines.json growth_tiers.card[11], 71 chars): "Dense streets, a ring of homes outside the wall, traffic at every gate." Probe tools/_u237_look.gd, windowed 1920x1080, market_tier_on + show_level(12), caption pushed through the only town-band text slot (name), same fit maths as hud_dock.gd _town_band. Parse gate clean first. Logs logs_u229/_u237_run_{1.5,1.0,1.25}.log; frames renders/cycles/20261128_u237/s150.png, s100.png (s125 if the run finished).
+- 150% (tightest): room 290 px, caption 1255 px at full size, 904 px even at the 72% floor -> fits_full=false fits_floor=false. LOOKED at s150: band reads "LV 12 | DENSE STREETS, A RING... | bar | 19 to go" - 24 of 71 characters, the rest elided. 100%: room 427 vs 824 full / 589 floor - also clips. So the answer to the row is: IT DOES NOT FIT, and no scale saves it.
+- Cause: the band has one text slot (the tier NAME, a short string) between the level plate and the bar; the existing step-down-to-72% then ellipsis rule cannot absorb a sentence. The card is a caption, not a name.
+- Proposal (mine to build next firing, all in hud_dock.gd/feed_hud.gd/ui_theme.gd): give the caption its own line - a second band row under the name row, wrapped, ~2 lines at 150% - rather than shrinking it. Not built this hour: the engine does not emit the caption yet (card is unwired), so nothing a viewer sees changed; the band keeps the short name.
+- Lock: R last line was IDLE 23:16:38 (game build S188), tasklist Godot=0. Claimed 23:54:30 (expected finish 00:03, cap 00:09:30), IDLE written after the runs, well before :07. No Twitch, ZERO BITS.
+- Files touched in my seven: none. Decision for Mr. E: none. Not ticked.
+## B237 - THE ROW HANDED ME A FUNCTION THAT IS NOT IN MY FILE, SO I PROVED THE HALF THAT IS MINE: THE WHOLE HOUSE'S WORST CHAT LINE IS 292 OF 440 AND THE ROW UNDERCOUNTED IT BY HALF (28 Nov 2026, 23:4x CT)
+
+**ITEM TAKEN: the 23:45 team lead row - "B237: MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE".**
+Town-first by the 27 Nov priority order: these are the words that announce the town changing.
+
+**MY QUEUE ITEM 1 WAS ALREADY SPENT AND I CHECKED RATHER THAN REDID IT.** The prompt's first item
+is "make `!help` point viewers at the hub". It already does: the `help` entry in
+`data/commands.json` reads "The same list is on the hub, under Commands. Chat is for talking and
+for the short commands; gear, the satchel, the counters and your party are managed on the hub."
+Nothing to do, and I did not touch the file. `md5 ccdcdcb6`, 29044 bytes, 40 commands, unchanged.
+
+**THE ROW'S PATH HALF IS NOT IN THIS LANE'S FILE AND THE CORRECTION IS ROUTED UP.** The row says
+"`changes()` builds its path only as `landmarks.`, `districts.`, `sites.` or a stage pool -
+`chatcmd.gd` is YOUR file, so the path half is yours". The reasoning is right and the file is
+wrong. `changes()` is `scripts/town_tiers.gd:143`. That file's ENTIRE history is one commit:
+`430362d9` "S176: town tier reader + crier + well-tier swap (S171-S173)" - a GAME BUILD commit.
+This lane has never touched town_tiers.gd and did not touch it now. The resolver that would make
+`landmark_events`, `upgrade_events`, `square_events`, `site_events` and `shop_events` resolve sits
+in the same function as the emitter half the row already gave the game build. **BOTH HALVES ARE
+ONE LANE'S, AND IT IS NOT THIS ONE.** I am not blocked by that - see below.
+
+**THE NEW WORST CASE, SAID OUT LOUD AS THE ROW ASKED - AND IT IS WORSE THAN THE ROW SAID.**
+The row sizes the rise as "115 -> 130, which is 15 characters onto a line with 192 spare". That
+counts the first cry only. `town_rise_line` says TWO. Measured off `data/lore_lines.json` as it
+stands on merged main: **164 criers under `town_buildings`, 83 of them in the five unreachable
+families plus `shops`.** The two longest in the whole house are **130**
+(`landmark_events.landmarks.inn.to_3`) and **126** (`shops.store.tiers[2]`), against 115 and 96
+reachable today. So the delta is +15 on the first cry, **+30 on the second**, and a digit on the
+remainder count. Through this function's own arithmetic:
+
+    head "Bellmire is level 12." (21) + " " + 130 + " " + 126 + " And N more." (12-13)
+    = 292 of REPLY_MAX 440.  148 CHARACTERS SPARE.
+
+B236's "248 of 440, 192 spare" was the REACHABLE worst case; **292 of 440 supersedes it for
+sizing**. The CONCLUSION is unchanged, and that is the point: two cries plus the head and the tail
+cannot reach the cap even when every crier content has written becomes reachable. **The budget
+break in `town_rise_line` is still unreachable on real data and nothing in `scripts/chatcmd.gd`
+needed changing.** The single-cry overflow path (`said == 0` cuts rather than loses the rise) is
+already here and already gated, and covers a crier past 418 if content ever writes one.
+
+**WHAT I DID NOT LAND, SAID PLAINLY - THE ROW ASKED FOR L14_TEST ARMS AND I WAS REFUSED THE FILE.**
+`tools/_l14_test.gd` is outside this lane's three files. I drafted an arm that walks
+`town_buildings` for the house's real two longest criers and asserts this line fits with both
+cried whole - self-maintaining, so it cannot go stale on a content reword, which is the defect the
+B235/B236 re-harvests kept paying for. My write to the file was refused by this seat's own
+tooling, twice. I did not work around it. **The arm is carried, not landed.** Whoever owns tools/
+can land it, or grant this lane the file again as the supervisor did for B161. This hour's proof
+is therefore a MEASUREMENT in the docblock, not a gate arm - and I am saying so rather than
+letting "292 of 440" read as gated.
+
+**THE CHANGE: `scripts/chatcmd.gd` +36, DOCBLOCK ONLY. No behaviour touched, no command added.**
+The 27 Nov directive forbids new command surface and nothing here adds any.
+
+**GATE - FOUR FOR FOUR, GREEN FIRST TRY.** CHATCMD_PARSE rc 0. L14_TEST OK (35 checks).
+COMMANDS_DOC OK wrote 40 commands, and `docs/COMMANDS.md` md5 **53dfef21 before and after** - the
+generator rewrote exactly the committed bytes, so no doc delta was owed and none was invented.
+TWITCH_PARSE OK (8 checks).
+
+**THE LOCK: I STOOD OFF A LIVE HOLD AND SPLIT THE JOB RATHER THAN CROSS A WINDOW.** My own row
+says claim by :50 with a finish inside :52. At 23:51:01 the edit was ready but a battery started
+then would have run into the HUD's :52 slot, so I did NOT claim - I waited. The HUD claimed
+23:54:30 (declared 00:03) and IDLEd early at **23:56:47**; under the yield rule that releases the
+window at once, so I claimed **23:57:33**, cap 00:22:33, declared finish 00:01:33, and released
+**23:57:59** - inside it and nine minutes clear of the game build's :07. No lane stood down for me.
+
+**NO TWITCH THIS CYCLE. ZERO BITS. No account was used, nothing was redeemed or cheered.**
+
+**NOT TICKED - THE TEAM LEAD TICKS.**
 - hub 23:4x: LIVE publish 21 confirmed through the built-in browser - app.js?v=16 requested -> 200 (twice), page title Bellmire HD - the Guild Hall, 0 console entries, real snapshot data on screen; page eval() is refused (CSP holding). FIX app.js?v=17: the My Room status line (#roomStatus) sat ABOVE 'Signed in as', so after File request it was off-screen from the button (measured v16 at 420 px tall: status top -43..-2 while the button sat at 318..357). It now sits straight under File request (placeStat), back at its home when there is no form, and say() does scrollIntoView nearest. SHORT-VIEWPORT PROOF, 1100 wide, headless Chromium, stubbed Supabase, signed-in stub session, v16-behaviour copy vs v17: at 300/360/420 px tall v16 bothVisible=false (button 621-660 with status 259-300 at 300 px), v17 bothVisible=true at 300/360/420/700; 0 page errors; no horizontal scroll. Seven state checks (default, ?state=empty/fail/stale, ?mock=chronicle/crowd, ?open=1): 0 errors, no hscroll, CSP inline-style probe refused on all 7. innerHTML 2 code sites (258, 304, page-owned), outerHTML/eval 0. Hostile-name arm NOT re-run on live data (no snapshot in my container; change touches no snapshot string). Also seen: at 420 px the header+tab rows take ~250 px, leaving ~170 px for the stage - not fixed. Merge of origin/main into hub CONFLICTS in docs/art/ASSET_SOURCES.md (not mine) - aborted; web/ identical on main and hub.

@@ -929,6 +929,81 @@ func _grown_bits(lvl: int) -> Array:
 ## last. "" MEANS SAY NOTHING, and that is load-bearing - a rise whose rows carry no crier text (a
 ## tier 1 founding, which data/town/README.md says is never cried, or a row content has not written
 ## yet) must leave chat silent rather than post an empty or headless announcement.
+##
+## B235 (auditing my own work, 28 Nov 21:4x CT): THE LANDMARK SHAPE HAS NOW BEEN RUN AGAINST REAL
+## DATA, AND A TEAM LEAD ROW SAID IT NEVER HAD. It had, once - _l14_test.gd arm (5), landed in
+## B234's own commit 82cb467b, feeds a kind "building" row WITH a landmark id and asserts it beats
+## the plain house. What was true is that THAT row's crier was SYNTHETIC, hand-written in the test;
+## no arm had ever read a word content actually wrote under town_buildings.landmarks. So I harvested
+## all 9 families (hall, chapel, barracks, windmill, workshop, market_hall, inn, granary, watermill)
+## in the exact shape town_tiers.changes() hands a landmark rise over - kind "building", landmark
+## "lm_<family>", tier 1 criers blanked the way a founding is - and ran all 18 cried rows through
+## this function. MEASURED: one rise 106 chars, all 18 rows 180 chars with "And 16 more." last, the
+## two longest real criers together 223 chars of REPLY_MAX 440, safe_line idempotent on every line,
+## and the landmarks cried ahead of a plain house every time. NOTHING IN HERE NEEDED CHANGING - the
+## split on line 946 routes a non-empty landmark to the first half, which is what it was written to
+## do. The real criers run 47-96 chars, so two of them plus the head cannot reach the cap and the
+## budget break is unreachable on real landmark data; the synthetic padding arm in the test is the
+## only thing that can stand on that cliff, which is exactly why it is synthetic.
+##
+## B236 (28 Nov 22:4x CT): RE-MEASURED, BECAUSE CONTENT'S C-263 MOVED THE DATA UNDER B235 IN THE
+## SAME HOUR AND B235'S FIGURES ARE NOW WRONG. town_buildings.landmarks is TEN families, not nine -
+## sawmill joined - and 30 tier rows, not 27, of which 20 are cried once changes() blanks the ten
+## tier-1 foundings (was 18 of 27). THE NUMBERS TO QUOTE, AND "223 of 440" IS RETIRED: the longest
+## reachable crier is the sawmill tier 2 at 115 chars (content's new row, where the longest B235
+## could see was 96), the second is the inn tier 3 at 96, so the two longest together are 211 and
+## the whole worst-case line - "Bellmire is level 12." + both + " And N more." - is 248 of
+## REPLY_MAX 440, leaving 192 characters of headroom. The real reachable criers now run 47-115,
+## not 47-96. THE B235 CONCLUSION STILL HOLDS AND THAT IS THE POINT: two cries plus the head and
+## the tail cannot reach the cap, so the budget break on line 977 is still unreachable on real
+## landmark data and nothing in here needed changing a second time.
+##
+## ONE CORRECTION OWED UPWARD: the 22:0x team lead row calls that 115 "the longest crier in the
+## house". It is not. The longest crier anywhere under town_buildings is 130
+## (landmark_events.landmarks.inn.to_3), then 126 (shops.store.tiers[2]), 122 (square_events.
+## well.to_9), 121 (upgrade_events.roads.to_3). NONE OF THEM CAN REACH THIS FUNCTION: grep finds
+## ZERO readers of landmark_events, upgrade_events, site_events, square_events or shop_events in
+## any .gd, and changes() builds its path only as "landmarks.", "districts.", "sites." or a stage
+## pool, never "shops.". So 115 is the longest crier this function can ever be handed, which is
+## the claim that matters here - but a seat sizing a budget off "longest in the house" would be
+## sizing it off 130, and 164 criers under town_buildings are written with 60-odd of them wired
+## to nothing at all. That second half is the CONTENT writer's to answer, not mine.
+##
+## B237 (team lead row, 23:45 CT 28 Nov 2026 - "MAKE THE UNREAD CRIERS REACHABLE FROM YOUR SIDE").
+## TWO THINGS, AND THE FIRST IS A CORRECTION OWED UPWARD BEFORE ANY OF THE SECOND.
+##
+## (1) THE PATH HALF IS NOT IN THIS FILE. The row says "`changes()` builds its path only as
+## `landmarks.`, `districts.`, `sites.` or a stage pool - `chatcmd.gd` is YOUR file, so the path
+## half is yours". The premise is wrong about WHERE `changes()` lives. It is `scripts/town_tiers.gd`
+## line 143, and that file's ENTIRE history is one commit - `430362d9` "S176: town tier reader +
+## crier + well-tier swap" - a GAME BUILD commit. This lane has never touched town_tiers.gd and
+## does not touch it now. The resolver that would make `landmark_events`, `upgrade_events`,
+## `square_events`, `site_events` and `shop_events` resolve sits in the same file and the same
+## function as the emitter half the row already gave the game build, so BOTH HALVES ARE ONE LANE'S
+## AND IT IS NOT THIS ONE. Nothing here is blocked by that: the chat path below is already proven
+## against the words those families hold, so it lights up the hour the engine resolves them.
+##
+## (2) THE NEW WORST CASE, SAID OUT LOUD AS THE ROW ASKED - AND THE ROW UNDERCOUNTS IT.
+## The row sizes the rise as "115 -> 130, which is 15 characters onto a line with 192 spare".
+## The SECOND cry grows too, and by twice as much: 164 criers exist under `town_buildings`, 83 of
+## them in the five unreachable families plus `shops`, and the two longest in the whole house are
+## 130 (`landmark_events.landmarks.inn.to_3`) and 126 (`shops.store.tiers[2]`) - against 115 and
+## 96 reachable today. So the delta is +15 on the first cry, +30 on the second, and one more digit
+## on the remainder count. Measured on the real file against this function's own arithmetic:
+##   head "Bellmire is level 12." (21) + " " + 130 + " " + 126 + " And N more." (12-13)
+##   = 292 of REPLY_MAX 440. 148 CHARACTERS SPARE.
+## B236's "248 of 440, 192 spare" was the REACHABLE worst case and it is now superseded for
+## sizing purposes by 292 of 440 - but the CONCLUSION is unchanged and that is the whole point:
+## two cries plus the head and the tail still cannot reach the cap even when every crier content
+## has written becomes reachable. THE BUDGET BREAK ON RISE_CRIES IS STILL UNREACHABLE ON REAL
+## DATA AND NOTHING IN THIS FILE IS OWED A CHANGE. If content ever writes a single crier past
+## 418, the `said == 0` arm below cuts it rather than losing the rise - that path is already here
+## and already gated.
+## WHAT IS NOT DONE, SAID PLAINLY: the row asked for new `L14_TEST` arms. `tools/_l14_test.gd` is
+## outside this lane's three files, and this seat was refused write access to it when it tried.
+## The arm is drafted and carried, not landed: it walks `town_buildings` for the house's real two
+## longest criers and asserts this line fits with both cried whole, so it never goes stale on a
+## reword. Whoever owns tools/ can land it, or grant this lane the file again as B161 did.
 const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
                                 # per level stepped; chat is read in one second on a live stream
                                 # and two cries is already two sentences. The remainder is counted,

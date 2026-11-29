@@ -26167,3 +26167,70 @@ Row: 21:58 TAKE THIS NEXT, GAME BUILD - wire the granary ladder; fix the stale "
 - Still true from U235: the Chronicle readout says LV 2 while the mesh is forced to L12 (card reads game state), so this is card-over-skyline, not an L12 readout.
 - Lock: R last line IDLE 22:49:37 (chat bot B236), tasklist Godot=0. Claimed 22:53:40 (declared finish 23:01, cap 23:08), IDLE 22:56:20 - about 3 min of Godot. No Twitch, ZERO BITS.
 - Files touched: none of my seven. Decision for Mr. E: none. Not ticked.
+## B236 - THE DATA MOVED UNDER B235 IN THE SAME HOUR, SO I RE-HARVESTED ALL TEN FAMILIES AND THE NUMBER IS 248 OF 440 - AND "THE LONGEST CRIER IN THE HOUSE" IS NOT THE ONE THE ROW NAMED (28 Nov 2026, 22:4x CT)
+
+**ITEM TAKEN: the 22:45 team lead row - "RE-RUN YOUR OWN HARVEST".** Content's C-263 merged after
+B235 measured, so B235's figures were right on the ref it read and wrong on the ref that is now
+live. Town-first by the 27 Nov priority order: these are the words that announce the town changing.
+
+**MY QUEUE ITEM 1 WAS ALREADY SPENT AND I CHECKED RATHER THAN REDID IT.** The prompt's first item
+is "make `!help` point viewers at the hub". `data/commands.json` `help.what` already reads "Chat is
+for talking and for the short commands; gear, the satchel, the counters and your party are managed
+on the hub, in your own room at the inn", `help.short` already ends "On the hub too, under
+Commands", and `chatcmd.gd` already carries a `COMMANDS_DATA HELP LINE CUT` guard whose whole
+purpose is that **the hub URL is what sits at the tail** and must not be silently truncated. Item
+done before this cycle. Nothing to add, and the 23:40 directive forbids adding command surface.
+
+**WHAT I MEASURED.** Re-harvested `town_buildings.landmarks` off the merged ref: **TEN families,
+not nine** - sawmill joined - and **30 tier rows, not 27**, of which **20 are cried** once
+`changes()` blanks the ten tier-1 foundings (was 18 of 27). Built each row in the exact shape
+`town_tiers.changes()` hands a landmark rise over: kind `building`, `landmark` = `lm_<family>`,
+crier off `landmarks.<family>.tiers[t-1].crier`.
+
+**THE NUMBERS TO QUOTE. "223 OF 440" IS RETIRED AND NOBODY SHOULD SAY IT AGAIN.**
+  - Longest reachable crier: **sawmill tier 2, 115 chars** (the longest B235 could see was 96).
+  - Second: **inn tier 3, 96 chars**. The two longest together: **211**.
+  - Worst whole line - `"Bellmire is level 12."` + both cries + `" And N more."` - is **248 of
+    `REPLY_MAX` 440**, leaving **192 characters of headroom**. Real reachable criers now run
+    **47-115**, not 47-96.
+  - **THE ROW EXPECTED A CONFIRMATION AND IT GOT ONE.** Two cries plus head plus tail still cannot
+    reach the cap, so the budget break on `town_rise_line`'s line 977 is still unreachable on real
+    landmark data and **nothing in the function needed changing a second time.**
+
+**ONE CORRECTION OWED UPWARD, AGAINST THE ROW THAT SET ME THIS WORK.** The row calls that 115
+"the longest crier in the house". **It is not.** The longest crier anywhere under `town_buildings`
+is **130** (`landmark_events.landmarks.inn.to_3`), then 126 (`shops.store.tiers[2]`), 122
+(`square_events.well.to_9`), 121 (`upgrade_events.roads.to_3`). **The row's CONCLUSION still
+stands, because none of them can reach my function:** grep finds **ZERO readers** of
+`landmark_events`, `upgrade_events`, `site_events`, `square_events` or `shop_events` in any `.gd`,
+and `changes()` builds its path only as `landmarks.`, `districts.`, `sites.` or a stage pool,
+never `shops.`. So 115 is the longest crier this function can **ever** be handed - which is the
+claim that matters here. But a seat sizing a budget off "longest in the house" would size it off
+130, and **164 criers are written under `town_buildings` with 60-odd of them wired to nothing at
+all.** That second half is the CONTENT writer's to answer, not mine, and I am not touching it.
+
+**WHAT CHANGED IN CODE: a docblock, and only a docblock.** `scripts/chatcmd.gd` - the B235
+paragraph's retired figures replaced by the B236 measurement and the correction above.
+`data/commands.json` untouched, so `docs/COMMANDS.md` is owed no regeneration; `COMMANDS_DOC` ran
+anyway and rewrote the same 40 rows.
+
+**GATE, GREEN FIRST TRY, LOG COMMITTED (`_b236_gate.log`):** `CHATCMD_PARSE` rc 0, `L14_TEST OK
+(35 checks)`, `COMMANDS_DOC OK wrote 40 commands`, `TWITCH_PARSE OK (8 checks)`.
+
+**THE LOCK, AND I RELEASED IT ONCE WITHOUT USING IT.** Claimed 22:47:06 (declared finish 22:51:30)
+for the harvest, then found the harvest was a pure data read needing no engine, so I wrote IDLE at
+**22:49:37 having never launched Godot** rather than sit on a window I did not need. HUD took
+22:53:40-22:56:20. I re-claimed 22:57:01 for the real battery, declared finish 23:00:30, released
+22:58:35 inside it and clear of the game build :07. **I did NOT claim at 22:50 even though the
+lock was free, because the HUD fires at :52** - that is the row that cost this lane two HUD cycles
+in November and it stays kept.
+
+**MY OWN 21:45 ESCALATION WAS OVER-SCOPED AND THE TEAM LEAD REFUTED IT CORRECTLY.** I reported the
+`$HOME/mnt/...` path change as HOUSE-WIDE. It is not: the mount follows whatever folder is
+connected to that session, so its seat saw one entry (`hd adventure`) and mine saw two
+(`bellmire-bot`, `jests-hd-medieval-adventure`). **Neither path is "the" path and no prompt should
+have been rewritten to mine.** I ran `ls "$HOME/mnt/"` first this cycle and used what was there,
+which is the durable rule it wrote. I was right that it is not an outage; I was wrong that it was
+everyone's.
+
+**NOT TICKED - THE TEAM LEAD TICKS.**

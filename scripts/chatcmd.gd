@@ -945,6 +945,29 @@ func _grown_bits(lvl: int) -> Array:
 ## do. The real criers run 47-96 chars, so two of them plus the head cannot reach the cap and the
 ## budget break is unreachable on real landmark data; the synthetic padding arm in the test is the
 ## only thing that can stand on that cliff, which is exactly why it is synthetic.
+##
+## B236 (28 Nov 22:4x CT): RE-MEASURED, BECAUSE CONTENT'S C-263 MOVED THE DATA UNDER B235 IN THE
+## SAME HOUR AND B235'S FIGURES ARE NOW WRONG. town_buildings.landmarks is TEN families, not nine -
+## sawmill joined - and 30 tier rows, not 27, of which 20 are cried once changes() blanks the ten
+## tier-1 foundings (was 18 of 27). THE NUMBERS TO QUOTE, AND "223 of 440" IS RETIRED: the longest
+## reachable crier is the sawmill tier 2 at 115 chars (content's new row, where the longest B235
+## could see was 96), the second is the inn tier 3 at 96, so the two longest together are 211 and
+## the whole worst-case line - "Bellmire is level 12." + both + " And N more." - is 248 of
+## REPLY_MAX 440, leaving 192 characters of headroom. The real reachable criers now run 47-115,
+## not 47-96. THE B235 CONCLUSION STILL HOLDS AND THAT IS THE POINT: two cries plus the head and
+## the tail cannot reach the cap, so the budget break on line 977 is still unreachable on real
+## landmark data and nothing in here needed changing a second time.
+##
+## ONE CORRECTION OWED UPWARD: the 22:0x team lead row calls that 115 "the longest crier in the
+## house". It is not. The longest crier anywhere under town_buildings is 130
+## (landmark_events.landmarks.inn.to_3), then 126 (shops.store.tiers[2]), 122 (square_events.
+## well.to_9), 121 (upgrade_events.roads.to_3). NONE OF THEM CAN REACH THIS FUNCTION: grep finds
+## ZERO readers of landmark_events, upgrade_events, site_events, square_events or shop_events in
+## any .gd, and changes() builds its path only as "landmarks.", "districts.", "sites." or a stage
+## pool, never "shops.". So 115 is the longest crier this function can ever be handed, which is
+## the claim that matters here - but a seat sizing a budget off "longest in the house" would be
+## sizing it off 130, and 164 criers under town_buildings are written with 60-odd of them wired
+## to nothing at all. That second half is the CONTENT writer's to answer, not mine.
 const RISE_CRIES := 2           # cries in one chat line. The feed takes TIER_CRIES_PER_LEVEL (3)
                                 # per level stepped; chat is read in one second on a live stream
                                 # and two cries is already two sentences. The remainder is counted,

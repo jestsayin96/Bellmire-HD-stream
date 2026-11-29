@@ -254,7 +254,10 @@ def build_t2():
       - two wales cross them, also proud;
       - four corbel brackets carry the overhang below the hoard floor, which
         is what says "timber built ONTO stone";
-      - three shutters, cut out of the skin and hinged OPEN on a prop.
+      - two shutters, cut out of the skin and hinged OPEN on a prop;
+      - and the LAST BAY IS NOT BOARDED AT ALL - bare studwork, which is
+        the tier-2 wear story and, measured, the thing that separates t2
+        from t3 in silhouette. See UNBOARDED below for the numbers.
     THE TOP STAYS AT 4.73. A pentice roof was drawn and then cut: it would have
     taken t2 to ~4.95 and put it within 1% of t3's 5.00, and the tier ladder's
     whole read is that t3 is the tallest thing on the horizon.
@@ -282,14 +285,36 @@ def build_t2():
     # ---- the hoard, as a frame with a skin on it
     POSTX = (-HX + 0.17, -0.83, 0.0, 0.83, HX - 0.17)
     SKIN_Y = -HY + 0.175                      # skin face at y = -0.68
-    SHUT = ((-1.17, -0.77), (-0.20, 0.20), (0.77, 1.17))   # openings in x
+    SHUT = ((-1.17, -0.77), (-0.20, 0.20))                 # openings in x
+    # *** THE RIGHT-HAND BAY IS NOT BOARDED YET. ***
+    # This is the wear spec, and it is also the reason t2 and t3 would not
+    # separate. MEASURED, not guessed: rendered ALONE on transparent film
+    # through one camera, t2 was 48122 px and t3 49627 - 3.03% apart against a
+    # 3% floor, and the hand arithmetic says why. t2 was a SOLID rectangle
+    # 3.25 wide to z 4.73 (15.37 m2); t3 is a taller rectangle to 4.05 plus a
+    # band only 57.5% solid (14.94 m2). A shorter solid wall and a taller
+    # pierced one come to the same area, so the two tiers cancelled.
+    # The fix is not a number. A hoard that is fully planked end to end, with
+    # every shutter hung, is a FINISHED timber gallery - and tier 2 is the
+    # make-do tier. The frame is up across the whole segment and the boarding
+    # has reached four bays of five. The last bay is bare studwork: posts,
+    # wales and corbels standing with daylight through them, and no shutter
+    # there because there is no skin to cut one out of.
+    UNBOARDED = (0.52, HX)        # x span with no plank skin
+    UNBOARDED_Z = 3.31            # ... above this height; the lower courses
+                                  # went on first, as boarding actually does
     SHUT_LO, SHUT_HI = 3.33, 3.99             # ... and in z
     w = Acc()
     z = 2.78                                  # planks, overlapping: SOLID
     while z < 4.60:
+        cuts = []
         if SHUT_LO - 0.18 < z < SHUT_HI:      # this row is cut by the shutters
+            cuts.extend(SHUT)
+        if z > UNBOARDED_Z:                   # ... and by the unboarded bay
+            cuts.append(UNBOARDED)
+        if cuts:
             spans, cx = [], -HX
-            for o0, o1 in SHUT:
+            for o0, o1 in sorted(cuts):
                 if o0 > cx:
                     spans.append((cx, o0))
                 cx = max(cx, o1)
@@ -302,7 +327,11 @@ def build_t2():
         else:
             w.add(L.box(NOM_L, 0.11, 0.35), loc=(0, SKIN_Y, z))
         z += 0.33
-    w.add(L.box(NOM_L, 0.42, 0.13), loc=(0, -HY + 0.21, 4.66))   # cap rail
+    # CAP RAIL ONLY OVER THE BOARDED LENGTH. A cap rail caps a skin; carried
+    # on across the bare bay it put a finished edge on an unfinished hoard.
+    _cap_x0, _cap_x1 = -HX, UNBOARDED[0]
+    w.add(L.box(_cap_x1 - _cap_x0, 0.42, 0.13),
+          loc=((_cap_x0 + _cap_x1) * 0.5, -HY + 0.21, 4.66))
     w.add(L.box(0.13, 0.13, 1.55), loc=(0.98, HY - 0.44, 3.55),  # one inner brace
           rot=(math.radians(26), 0, 0))
     out.append(("hoard", w, wood))
@@ -722,12 +751,62 @@ def main():
             scene.render.filepath = p2
             bpy.ops.render.render(write_still=True)
             mb2 = T.moved_box(sheet, p2)
+            mb2["sweep"] = T.moved_sweep(sheet, p2)
             sil[key] = mb2
             for ob in built[key]:
                 ob.hide_render = False
             bpy.context.view_layer.update()
             if mb2["px"] <= 0:
                 rep["errors"].append("TIER NOT SEEN ON THE SHEET: %s moved 0 px - RED ON EMPTY" % key)
+        # ---- SHAPE, THRESHOLD-FREE. Each tier ALONE on transparent film
+        # through the SAME camera (not re-aimed: one pivot, one scale). This
+        # exists because the 0.02 moved-pixel area that produced the standing
+        # "t2 and t3 within 3.0%" red is THRESHOLD-DOMINATED - the same two
+        # images read 2.21% apart at 0.02, 11.57% at 0.05 and 54.77% at 0.10.
+        # The faint tail is cast shadow, and t2's timber hoarding throws a
+        # broader, softer one than t3's ashlar, so the two areas meet at 0.02
+        # because of the LIGHTING, not because of the walls.
+        # THE 0.02 MEASURE AND ITS RED ARE UNTOUCHED BELOW. Nothing here
+        # replaces it, lowers it, or removes an error from it.
+        sil_alone = {}
+        _restore = [(ob, ob.hide_render) for ob in allobjs]
+        for key in ORDER:
+            for ob in allobjs:
+                ob.hide_render = True
+            for ob in built[key]:
+                ob.hide_render = False
+            bpy.context.view_layer.update()
+            T.aim_cam(cam, cam_d, pts, ctr, rad, 0.0, 13.0, RX, RY, pad=1.06)
+            pa = os.path.join(root, "_alone_%s%s.png" % (key, tg))
+            scene.render.filepath = pa
+            bpy.ops.render.render(write_still=True)
+            sil_alone[key] = T.alpha_box(pa)
+        for ob, hr in _restore:
+            ob.hide_render = hr
+        bpy.context.view_layer.update()
+        rep["silhouette_alone"] = sil_alone
+        # RED ON EMPTY: a tier that renders to nothing must fail, not vanish.
+        for key in ORDER:
+            if sil_alone.get(key, {}).get("px", 0) <= 0:
+                rep["errors"].append(
+                    "SHAPE RED ON EMPTY: %s rendered alone is 0 px - the camera "
+                    "or the hide/restore is wrong, not the mesh" % key)
+        if len(sil_alone) != len(ORDER):
+            rep["errors"].append("SHAPE RED ON EMPTY: only %d of %d tiers measured alone"
+                                 % (len(sil_alone), len(ORDER)))
+        # Distinctness on the clean measure. Same 3% tolerance as the moved
+        # one - NOT loosened - so this can only ever ADD a red, never remove one.
+        for _i in range(len(ORDER)):
+            for _j in range(_i + 1, len(ORDER)):
+                _A = sil_alone.get(ORDER[_i], {}).get("px", 0)
+                _B = sil_alone.get(ORDER[_j], {}).get("px", 0)
+                if max(_A, _B) <= 0:
+                    continue
+                if abs(_A - _B) / float(max(_A, _B)) < 0.03:
+                    rep["errors"].append(
+                        "SHAPES NOT DISTINCT (alone, threshold-free): %s and %s "
+                        "within 3.0%% (%d vs %d px)" % (ORDER[_i], ORDER[_j], _A, _B))
+
         # ---- HERO SEEN, measured separately
         for ob in hero:
             ob.hide_render = True

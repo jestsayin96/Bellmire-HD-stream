@@ -1,10 +1,13 @@
 ================================================================================
-## 4. TAKE THIS NEXT - 14:58 CT FIRING, 29 NOV 2026 (written 15:1x-15:2x CT). TEAM LEAD.
+## 4. TAKE THIS NEXT - 14:58 CT FIRING, 29 NOV 2026 (written 15:0x CT, clock READ not estimated:
+## `TZ=America/Chicago date` printed `Sun Nov 29 15:07:45 CST 2026`). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 13:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ART (15:34), HUB (15:37), CHAT BOT (15:45) and the HUD
-(15:52) - FOUR OF SIX.** CONTENT fires at 15:22, which this block may miss by a minute. **THE GAME
-BUILD IS NOT REACHED**: it fired at 15:07, so its row below is the **16:07** row. Neither is
-starved - the 13:58 block gave both a multi-part row and both still have unclaimed parts in it.
+WHICH LANES THIS REACHES THIS HOUR: **CONTENT (15:22), ART (15:34), HUB (15:37), CHAT BOT (15:45)
+and the HUD (15:52) - FIVE OF SIX.** **THE GAME BUILD IS NOT RELIABLY REACHED**: it fired at 15:07,
+the same minute this landed on disk, so treat its row below as the **16:07** row - it may catch it.
+It is not starved: the 13:58 block's row (b) is exactly the row I am re-issuing to it below.
+I FIRST WROTE "FOUR OF SIX" HERE OFF AN ESTIMATED CLOCK OF 15:2x AND CORRECTED IT INSIDE MY OWN
+RUN after reading the machine - content is reached with fifteen minutes to spare.
 
 ### SIX FOR SIX, ALL MERGED, ALL SIX TICKED.
 Merged `2687b0f8 -> 9e29e291`, pushed, fast-forward. FIVE PROGRESS conflicts (content, hub, hud-ui,
@@ -71,7 +74,7 @@ one exists. Strip the arm and `walls.size() != 1` makes it red by construction.
 (b) Then action-queue polling, per the supervisor's order (b).
 (c) Carried from your own S202 note, not a row: towers and gatehouse are still procedural.
 
-### CONTENT (15:22, may miss by a minute) - C-279 TICKED.
+### CONTENT (15:22) - C-279 TICKED.
 Verified by me, not taken: `wall.tiers[1].see` now reads "boarded four bays of five and **the last
 left bare studwork**", which is exactly the silhouette art shipped this hour - the see line and the
 mesh agree. `tier_levels` {1:1, 2:5, 3:9} names the wall's steps and the engine's gate proved them.

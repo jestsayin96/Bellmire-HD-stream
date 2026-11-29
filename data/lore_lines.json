@@ -1205,7 +1205,13 @@
     "They leave the daylight at the third turn.",
     "The rope is paid out behind them.",
     "Water drips somewhere below. They follow it down.",
-    "The door shuts behind. They do not look back."
+    "The door shuts behind. They do not look back.",
+    "The stair is steep and nobody speaks of it.",
+    "Lamp lit, strap tight, down they go.",
+    "The last of the daylight stays on the step above.",
+    "Somebody counts the turns under their breath.",
+    "The air changes at the bottom of the flight.",
+    "They go down in the order they came up."
   ],
   "cleared": [
     "Floor %d cleared.",
@@ -1969,7 +1975,13 @@
     "Floor %d is done. The lamp is trimmed.",
     "The party shares the water on floor %d, small sips.",
     "Floor %d is quiet. Someone checks the stair.",
-    "Boots are retied on floor %d. Then the next flight."
+    "Boots are retied on floor %d. Then the next flight.",
+    "Floor %d is clear. They sit where they stand.",
+    "The lamp is refilled on floor %d, no word spoken.",
+    "Floor %d: blood on the stones, and the stair still ahead.",
+    "Someone binds a cut on floor %d. The rest keep watch.",
+    "They take stock on floor %d. Not much, but it is theirs.",
+    "Floor %d holds its breath. So do they."
   ],
   "lord_intros": {
     "hollow_king": "The braziers in the hall burn blue, and then burn cold.",
@@ -5470,7 +5482,17 @@
     "Said little. Was there when it counted.",
     "Went in first so the others need not.",
     "Left a loaf on the sill. It was taken.",
-    "Walked the stair twice more than asked."
+    "Walked the stair twice more than asked.",
+    "Kept the lamp lit past the hour it was paid for.",
+    "Salted the road before the frost. Nobody thanked him.",
+    "Taught the boy to tie a knot that holds.",
+    "Did the dull work so the rest could be brave.",
+    "Was owed a coin. Never asked for it.",
+    "Stood the second watch without being told.",
+    "Patched every cloak but their own.",
+    "Hauled the cart out of the ford twice.",
+    "Knew every stair by its creak.",
+    "Went down for the wage. Stayed for the others."
   ],
   "forge": {
     "1": "Bellmire iron: honest, dull, and better than bare hands.",
@@ -19965,5 +19987,6 @@
     },
     "order_of_value": "1 tier_event_rows (about 60 criers a viewer cannot see, the town is what is on stream) 2 growth_tiers.fall_to and card 3 the rest.",
     "family_completeness": "Checked, no gaps: landmark_events covers all 10 landmark families, upgrade_events all 8 districts plus roads, site_events all 4 sites, shop_events all 6 shops, each at to_2 and to_3. Nothing was added to finish a family."
-  }
+  },
+  "_note_c275": "C-275. Town word gaps measured, none found: roads.tiers carry `see` at all 3 tiers, house_shapes.mesh_see covers a-d x3, well_to_fountain stages carry `see` (5 stages, 3 meshes), landmarks 10 of 10 carry mesh_see, range and farm have no tier mesh. Then top-up: epitaphs +10, descend +6, cleared +6 (%d kept). Notes are zero-hit by design."
 }

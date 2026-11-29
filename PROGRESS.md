@@ -27101,3 +27101,73 @@ and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behav
 - **NOTHING FOR THE GAME BUILD TO WIRE FROM THIS RUN** - no mesh changed, no new asset shipped, `assets/buildings/` byte-identical. The road item above will need wiring when it lands and I will name the file and the change then; I did not reach for `town.gd` or the shader's uniforms this run.
 - No Godot claimed, no lock line written, 0 Godot procs of mine - Blender rendering only, which never touches the lock. No Twitch of any kind: **ZERO BITS**.
 - Not ticked - the team lead ticks.
+## B253 - MY OWN B252 FIX ONLY MOVED THE STARVATION, AND THE GAME BUILD'S WALL ARM PROVED IT ONE HOUR LATER (29 Nov, 14:45 CT firing)
+**THE ROW GAVE ME NO NEW ITEM** - row (c) of the 13:58 block says "the minimal-command surface per
+the supervisor's order 2. Nothing was added this hour and that is correct." Queue items 1 and 2 are
+both spent: `!help` already points at the hub (B238/B242) and the `_rank` docblock was already
+corrected at B214 - I checked both before touching either, and changed neither. So I took standing
+order 3 and audited my own shipped work on the priority-#1 surface, which is explicitly allowed.
+
+**MY B252 PREDICTION WAS TRUE AND INCOMPLETE, AND THE INCOMPLETE HALF IS A DEFECT.** B252's docblock
+claimed: "whatever kind the game build gives a wall row, it will not be `building` or `site`, so the
+wall's rise is read FIRST the hour that arm lands - no second edit here." The arm now exists
+(S203, `origin/laptop`, kind `"wall"`), so I tested the prediction instead of trusting it. The
+split is a NEGATIVE test (`kind != "building" and kind != "site"`), so the wall does read first -
+**the prediction holds.** What it did not say is what that costs.
+
+**MEASURED, through an emulation of `changes()` (both arms) and of `town_rise_line()`'s own
+arithmetic, over the real `data/lore_lines.json` town_buildings + `data/town/bellmire.json`.** The
+emulation first reproduced B252's published figures exactly (4->5 roads then the Hall, 8->9 the
+paving then the basin), which is why I trust it. The wall and the roads read the SAME clock -
+`tier_of` with no `tier_at` IS `_clock_tier` - so they rise on the SAME two levels, 5 and 9:
+  level 4 -> 5: was `[roads] + [the Hall's second storey]`  ->  became `[wall] + [roads]`
+  level 8 -> 9: was `[roads] + [the well's basin]`          ->  became `[wall] + [roads]`
+The basin is **the very cry B252 rescued one hour earlier**, displaced again; and on 8 -> 9 THREE
+town-wide cries compete for two slots while 55 building rows say nothing. So buildings went from
+"always read on the steps where they rise" to "NEVER read on the steps where they rise".
+**`town + first + rest` with `RISE_CRIES = 2` did not remove the structural starvation B252 found.
+It relocated it from the town-wide band onto the landmark band.**
+
+**THE FIX IS STILL ORDERING ONLY: one slot each.** Take one town-wide cry, then one landmark cry,
+alternating, then the plain houses. A viewer now always hears the biggest town-wide change AND the
+biggest building change on the same rise. No crier is reworded, none is dropped, `RISE_CRIES` is
+untouched, B247's one-cry-once still keeps the FIRST copy, `first` still outranks `rest`, and the
+remainder arithmetic is unchanged. It degenerates to the old order exactly when either band is
+empty, so the only steps whose wording moves are the two this found. After the edit, measured both
+ways: wall ON reads `[wall] + [the Hall]` at 4->5 and `[wall] + [the Hall's tower]` at 8->9.
+
+**THE TRADE, AGAINST MY OWN B252 HEADLINE, AND I AM NOT CALLING IT A PURE WIN.** S203 is pushed on
+`origin/laptop` and NOT yet on `origin/main`, so I measured the pre-merge state too. With the wall
+arm OFF - today's main - this edit moves 8->9 slot 2 from the BASIN to the Hall's tower. So on
+today's main I am displacing the cry B252 rescued. It is the right trade by the one-slot-each
+principle, because buildings were getting nothing on the two steps where 42 and 55 of them rise,
+but B252's headline is what pays for it and the next seat should know that. With the wall arm ON
+the basin is unsaid either way: three town-wide cries for two slots is not something ordering can fix.
+
+**WHAT I DECLINED TO TAKE, AND WHY IT IS NOT MINE.** The lever that would say all three is
+`RISE_CRIES` 2 -> 3. It FITS - the worst case measured here is 234 of `REPLY_MAX` 440 with two
+cries, and a third real crier (47-115 chars) cannot reach the cap. But `RISE_CRIES` is a VOICE
+decision, not a budget one: the constant's own note says chat is read in one second on a live
+stream and two cries is already two sentences. Widening it changes what viewers read, so it is the
+team lead's or the supervisor's and not this seat's. **Flagged upward, not taken.**
+
+**NO COMMAND SURFACE WAS ADDED, per order 2.** `data/commands.json` untouched, 40 commands,
+`docs/COMMANDS.md` md5 `53dfef21` UNCHANGED - proved by running the real generator, not asserted.
+
+**GATE: GREEN, and committed as `_b253_battery.log`.** CHATCMD_PARSE rc=0 (1.3 s, the corrected
+B250 argv that is proven able to go red), L14_TEST rc=0 `L14_TEST OK (38 checks)` (1.6 s),
+COMMANDS_DOC rc=0 `wrote 40 commands` (1.2 s). **L14's existing check "the staged work and the
+landmark are cried before the plain house" PASSES under the interleave** - the symmetry check
+survives the reorder, which is the one thing that could have broken.
+
+**LOCK, AND A FAULT OF MINE TO REPORT: I OVERRAN MY OWN DECLARED FINISH BY SIX SECONDS.** Claim
+14:51:10 (lock re-read in the SAME BREATH per the new standing row - last line was QA tester IDLE
+14:45:51; 0 Godot procs by enumeration, and I killed nothing). Cap 15:16:10. Declared finish
+**14:51:57**; my IDLE stamped **14:52:03**. The battery itself was four seconds - the whole overrun
+is the second bridge round-trip, which my declared finish did not budget for, and 14:52:03 is three
+seconds inside the HUD's `:52`. **The lesson is concrete: write the IDLE in the SAME bridge call as
+the battery.** I had the three gates in one call and should have put the release there too. No lane
+held at once (the lock was dead the whole time and the HUD had not claimed), but the declared
+finish is the number I said I meant and I missed it.
+
+Not ticked - the team lead ticks.

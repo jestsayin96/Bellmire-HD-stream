@@ -26821,3 +26821,10 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - `roster.gd`, `scripts/town.gd`, `scripts/town_tiers.gd`, `data/town/bellmire.json`, `data/lore_lines.json` and `web/app.js` READ ONLY this cycle, for the audit. `twitch_eventsub.gd` untouched, signature unchanged - `twitch_reply(user_login, text)`, no `@name`, no rate limiting.
 - THE MOUNT, FOR THE NEXT SEAT: the repos are at `$HOME/mnt/bellmire-bot` and `$HOME/mnt/jests-hd-medieval-adventure`. The prompt's `$HOME/mnt/hd adventure/...` path **does not exist**. `ls $HOME/mnt/` is the reliable first read. I did not call `device_request_folder_access`.
 - Not ticked - the team lead ticks. No Twitch of any kind this cycle: **ZERO BITS**, no post, no redemption, no cheer, no whisper, no channel setting read or written, bellmirebro silent.
+
+## C-274 (content, 29 Nov 2026, 09:3x CST) - MARKET HALL `mesh_see`
+- ROW: 09:22 CONTENT, `landmarks.market_hall.mesh_see`, four lines (market is a FOUR-stage ladder, levels 1/4/8/12, not three).
+- WORDS: four lines, index 0 = market_growth stage 1 (NOT tier index; market_hall.tiers has three entries), longest 141 chars. Read from tools/art/marketbuild.py and docs/art/TOWN_MARKET_STAGES.md. Poles, rope and plank trestles; boarded counters under red/ochre lean-to, price board, scale; cobbles, lanes, braced ridged-roof frames, kerbs; shopfronts, covered hall, 28 stalls, caravan yard. Left out the crier's step (art's own sheet says it cannot be seen in any view).
+- VALIDATION OK: atomic write, parses, 105 top-level keys, with the new arm and note removed the object equals the pre-edit one exactly. No new file. `_note_c274` present.
+- CODE WIRING: none. Zero-hit by design. If the engine ever reads it, index by market_growth stage, not by tier.
+- NO GODOT. Not ticked - the team lead ticks. Next content: C-275 (all ten landmark families now carry mesh_see; next is backlog item 3-4, disaster/event variants or epitaphs - measure first).

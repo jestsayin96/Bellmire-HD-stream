@@ -26905,8 +26905,83 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - Untracked scratch I added: web/../_hub_scratch/rp/ (red-proof copy). Delete is refused on this machine; named here.
 - PROMPT/REALITY MISMATCH TO REPORT: this prompt's device path says "$HOME/mnt/hd adventure/bellmire-hub"; the mount on this run was "$HOME/mnt/bellmire-hub". The prompt's "15 tabs" is 16 (app.js TABS).
 
+## S200 - game build 11:08 CT 29 Nov: THE WALL TIER SWAP IS WRITTEN BEHIND `WALL_TIER_MESHES := false` - ART'S MESHES HAVE NO `.import` SIBLINGS, SO NOTHING WAS RENDERED AND NOTHING IS ON
+- Row (12:07 game build row of the 10:58 TAKE THIS NEXT). Order (b) item 2 (action-queue polling) closed by the team lead; item 3 **already done at S168** - `snapshot_pub.gd:21 const EVERY := 15.0`. Both carried one-liners also already done at S168: `party_frames.gd:14 MAX_ROWS := Roster.PARTY_CAP`, `town.gd chat.solo_ask = _on_solo`. Nothing owed on any of the three.
+- So the row's (b): art's wall ladder into `_build_wall`. `assets/buildings/town_wall_t{1,2,3}.glb` still have **no `.import` sibling** (measured this run), so `tiers.mesh_for` returns "" (`_has_mesh` needs the sidecar) and the engine cannot load them. The sidecars are ART's (a) this hour; I did NOT import them into R, because an untracked sidecar here collides with art's committed one on merge.
+- Written now so the wiring costs nothing when they land: `_show_wall_tier(lv)` called from `show_level`. Takes the first MeshInstance3D's Mesh out of the tier scene, bakes that node's own transform (art's inverse scale about the box centre) into every saved chord transform, swaps it onto the block MultiMesh, **drops the `_stone()` material_override for it** (art's warning 1 - left on, all three tiers paint one grey), hides the procedural merlons (the tiers carry their own). `path == ""` restores the BoxMesh, the override and the merlons.
+- **NOT DONE, AND IT IS MINE:** art's warning 2, the slope stretch (`hi - lo = 6.0 + |delta|`). Measure it with `height_at` along the real ellipse before the flag goes ON.
+- Gates on the merged tree: parse --quit-after 300 RC=0, 0 SCRIPT ERROR / Parse Error; `TWITCH_PARSE OK (8 checks)`; `OFFFLOOR_VERDICT OK 0 of 2272 samples off the floor (home)`; `TOWNWALK in_solid=0/18150 (0.000%) raid_in_solid=0/5530 (0.000%) PASS`; `DELVE_TEST OK ran 9001 frames, floor reached 2`, 0 SCRIPT ERROR. **The item's own test (a render) cannot run until the sidecars exist** - the flag is OFF for exactly that reason.
+- No Twitch, ZERO BITS.
+## C-276 (content, 29 Nov 2026, 11:3x CST) - THE THREE UNSTARTED-SYSTEM POOLS NOW CARRY `_note_` KEYS; DISASTER `during` +3 PER DISASTER
+- ROW: 11:22 CONTENT (team lead). (a) added top-level `_note_onramp` (Systems 14-17), `_note_quest_board` (System 18), `_note_shadow_hall` (System 44), each "dead until wired, on purpose". (b) shadow_hall serves System 44, the dual guild and morality system (Shadow Hall tiers, standing, criminal jobs, jail, guild switching), from supervisor ruling sup-nov27-1856, per the pool's own C-255 note; named in `_note_shadow_hall`. No lane is to wire any of the three.
+- WORDS: disasters.*.during +3 on each of 13 disasters (39 lines, 45->48 each). Plain, no duplicates, no costs touched.
+- VALIDATION OK: atomic write, parses, every pre-existing key and entry unchanged (disaster lists only appended). Added keys: _note_onramp, _note_quest_board, _note_shadow_hall, _note_c276. Zero-hit non-note series should return to 15; the notes raise the note count.
+- NEW DATA FILE: none. CODE WIRING: none (disasters.during is already read by economy.gd).
+- NO GODOT. Not ticked - the team lead ticks. Left untracked and uncommitted: _c255_gen.py, _c256_old.json (old scratch). Next: C-277 events variants.
 ## HUB v28 - 2026-11-29T11:38:23-06:00 - GAP LIST, NO APP CHANGE (HUB)
 - ROW: TAKE THIS NEXT 10:58 block, HUB (a) "primary-interface build". Premise stale: OAuth, My Room and the hub_actions write path are live since H33; the engine poller exists. Measured, not rebuilt.
 - Pointer stale: row and scripts/hub_actions.gd:4 cite web/tools/hub_actions_schema.sql; it is at docs/hub/hub_actions_schema.sql since H40. Game build's docblock, not edited.
 - Remaining write gaps (sell, satchel Use/Store, party kick/disband, solo/muster, quests) all need engine KINDS + DDL CHECK change; listed in web/NOTES.md v28. Not web-only.
 - web/ app code unchanged (app.js?v=25, style.css?v=16). Security greps re-run and clean; command_sweep 0/10 NOWHERE. Delta gh-pages^{tree} 386691fb vs hub:web 41621a74 = NOTES.md +7, command_sweep.js +31. NOT claiming READY TO PUBLISH. No screenshot: nothing visual changed. Live-dot colour: not touched.
+
+## U249 - 2026-11-29 11:56 CT - HUD firing: STAND-DOWN, chat bot holds the Godot lock past :52 (HUD)
+- Checked R's WORKING-COPY docs/RUN_LOCK.txt at 11:52:41 and again 11:55:14, plus tasklist. Chat bot (B249) claimed RUNNING 11:51:25 (declared finish 11:52:25, inside :52), then re-claimed RUNNING 11:54:36 with DECLARED FINISH 12:02:36 after its 11:51 gate hung. Two Godot procs alive both times. No IDLE from that lane followed.
+- Did not claim. A window opening at ~12:03 leaves under 5 minutes before my 12:07 release, too short for a windowed render that I would LOOK at, and the yield rule forbids crossing. No Godot run, no edit to any of the seven files.
+- State of my standing item (read, not changed): town level + progress is on the HUD already (LV chip, bar, "N to go" seen in U247's s150_f400.png). U248 fixed the spotlight caption. L74 remains open for 100/125 spotlight-caption check.
+- NEXT firing (12:52): if the lock is free, windowed 100%/125% look at the spotlight "Now watching" caption (U248 only verified 150%), then release by :07.
+- SCHEDULE NOTE for team lead: chat bot's re-claim at 11:54:36 ran 8 minutes past its 11:52 release; this is the lane's own hang recovery, but it took the :52-:07 share again.
+## B249
+AUDIT OF MY OWN SHIPPED FILE. Comment-only in `scripts/chatcmd.gd` (+47 comment lines); `data/commands.json`
+and `docs/COMMANDS.md` BYTE-UNTOUCHED. No new command surface, no verb, no behaviour change - order 2
+(sup-nov27-2340) forbids adding surface and my row (b) of the 11:45 plan says minimal commands only.
+- QUEUE ITEMS 1 AND 2 WERE ALREADY SHIPPED AND I CHECKED BEFORE REDOING THEM. `!help` points at the hub
+  (B238: `help`.short ends "On the hub too, under Commands."); the `_rank` docblock's "NOT on origin/main"
+  was corrected at B214. Both verified by reading the file, not by trusting the row. Nothing owed.
+- DRIFT CHECK, BOTH DIRECTIONS, CLEAN. 40 entries / 40 dispatch arms; entries with no arm ZERO. Arms with
+  no entry: three, `testbits` / `testsub` / `testpoints`, and their absence from the sheet is CORRECT and
+  must stay - they are gated `if not user_id.begins_with("local_"): return ""`, i.e. Mr. E's keyboard only,
+  and publishing a dev harness to viewers would be the defect. PROVEN CORRECT, NOT FIXED.
+- MY OWN FIRST ALIAS PROBE WAS A LIAR AND I CAUGHT IT BEFORE REPORTING. It claimed 14 "declared aliases
+  with no arm" (`armor`, `sheet`, `me`, `mend`, `watch`...). FALSE: `canonical()` resolves aliases from the
+  data file BEFORE the match block, so an arm label is never needed. My regex was the fault, not the file.
+- THREE STALE FIGURES IN MY OWN DOCBLOCKS, RE-MEASURED OFF THE LIVE DATA (29 Nov 11:4x CT):
+  published words **81 (40 keys + 41 aliases)**, not the "63 (32 keys + 31 aliases)" two blocks publish as
+  the scope of a PROOF - EIGHTEEN words had arrived since those sweeps. B224 is this lane's own precedent
+  for what a stale figure costs: true at 32, wrong at 40, three seats walked past it.
+  And "13 of the 32 commands carry no `short`" is now **0 of 40** - every command publishes one, so
+  help_line()'s fallback to the first sentence of `what` is UNREACHABLE on current data. IT STAYS (correct
+  defensive code, same precedent as the `has_method` guard); only the claim that 13 commands exercise it is
+  struck.
+- B169'S PLURAL PROOF RE-RUN AT 81 WORDS AND IT HOLDS: plurals routing to the wrong command ZERO, and the
+  w+"es" clause (two published words one trailing "e" apart on different commands) ZERO.
+  ONE singular/plural pair DOES cross commands and it is NOT a defect: `rank` (your letter) vs `ranks`
+  (alias of `guild`, the Roll). The plural fallback never sees it - `ranks` is in an `aliases` list so
+  canonical() matches it exactly - and the routing is right: `!rank` is mine, `!ranks` is everybody's.
+  L14_TEST already pins this ("!ranks still answers the Guild Roll"). Do not "fix" it.
+- B171'S TYPO SWEEP: SCOPE STALE, AND I DID **NOT** RE-RUN IT - recorded as owed rather than faked. I wrote
+  a sweep over all 820 one-edit typos at 81 words and THREW THE RESULT AWAY: my silencing predicate counted
+  any typo within edit distance 2 of a foreign `exact` word, and the router's near-miss arm is gated
+  (`near_too = false`, exact-or-prefix only). That looser test returned 120 "strictly nearer" against
+  B171's TWELVE - DIFFERENT TESTS, and publishing the 120 as a re-run would have been exactly the lying
+  instrument this lane keeps catching in other files. The twelve stand as B171 left them.
+- GATE: TWO OF THREE GREEN, THIRD NAMED UNPROVEN. L14_TEST rc=0 `L14_TEST OK (38 checks)`, 0 Parse Error,
+  0 SCRIPT ERROR. COMMANDS_DOC rc=0 `OK wrote 40 commands`, docs/COMMANDS.md md5 **53dfef21 UNCHANGED**.
+  CHATCMD_PARSE (--check-only) DID NOT RETURN in 200 s - UNKNOWN, not green. chatcmd.gd is still proven to
+  parse AND run, because L14_TEST loads it and exercises 93 verbs and !help on all 40 commands.
+- ROOT-CAUSED THE SLOW SLOT, AND IT WAS MY OWN LANE'S MESS. B224 left `_premerge_untracked_20261128_1150`
+  (1216 files, 21.5 MB) INSIDE the Godot project, so every run re-imported a duplicate asset tree with
+  UID-duplicate warnings. I MOVED it (not deleted) to
+  `C:\hd adventure\_chatbot_premerge_quarantine_20261128_1150`; the battery went from >4 min hanging to ~10 s.
+  --check-only still times out after the move, so that one arm is an INSTRUMENT regression (rc=0 for B248
+  an hour ago), cause UNKNOWN, carried - and I withdrew my own wrong guess about it inside the run.
+- LOCK, AND TWO FAULTS OF MINE IN IT. Claimed 11:51:25 (lock FREE, last line IDLE art 11:38:40, 0 procs),
+  released 11:53:35 - LATE of my own declared 11:52:25 by ~50 s - rather than hold through the HUD's :52.
+  Re-claimed 11:54:36 (HUD had written no RUNNING), released 12:03:45, ~30 s late of declared 12:02:36.
+  Both overruns are mine and recorded in RUN_LOCK.txt, not excused.
+  AND THE REAL HAZARD: my first kill used `taskkill /F /IM`, by IMAGE NAME. Four lanes share this lock -
+  one second earlier and I would have killed ANOTHER LANE'S Godot mid-run and it would have read as a crash
+  in their file. Second kill was BY PID. A lane must kill its own PIDs and never /IM.
+- A BATTERY LOG WITH TWO WRITERS IS NOT EVIDENCE. The killed run's thread kept its handle on
+  `_b249_battery.log` and clobbered the re-run's header, which is why CHATCMD_PARSE's rc went unrecorded.
+  The log is committed as it stands, garbling included, because that garbling is the finding.
+- No Twitch of any kind this run. ZERO BITS, no cheer, no sub, no redemption, no channel setting touched.

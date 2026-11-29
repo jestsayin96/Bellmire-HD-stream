@@ -7873,7 +7873,10 @@
         "The mountain mutters. The dogs have gone under the cart-sheds and will not come out.",
         "Grey on every sill, grey on every hat. The sweeps have given up.",
         "Ash in the well-bucket, ash in the soup. The market opens anyway.",
-        "Roofs are raked clean of ash before the next rain makes it cement."
+        "Roofs are raked clean of ash before the next rain makes it cement.",
+        "The ash lies on the market stalls and the stallholders sweep it into piles.",
+        "The mountain mutters all night. Nobody sleeps well, and nobody says so.",
+        "A dull red line shows on the ridge after dark."
       ],
       "pass": "The mountain settles. Ash greys every roof, but the air clears.",
       "cost": "A buried harvest and sickened livestock; the worst-hit district must be rebuilt.",
@@ -7989,7 +7992,10 @@
         "A shutter burns off its hinge and drops. Nobody looks up from the line.",
         "The well at the corner is dry by noon. The river line begins.",
         "The line passes buckets hand to hand until the hands are raw.",
-        "Somebody keeps the tally of lost tools aloud, to keep from counting anything worse."
+        "Somebody keeps the tally of lost tools aloud, to keep from counting anything worse.",
+        "Buckets pass hand to hand along the lane, and nobody asks whose roof it is.",
+        "The smell of smoke is in the bread.",
+        "Someone stands on a roof with a wet sack and keeps standing there."
       ],
       "pass": "The fire is out. A row of workshops is char and cinder.",
       "cost": "Buildings in one district burned down and rebuilt from nothing; the smiths sit idle until then.",
@@ -8105,7 +8111,10 @@
         "A child is sent for water and comes back with a cupful. It is enough, today.",
         "The weathervane points at nothing. It has pointed at nothing for a week.",
         "The water-carts go round twice a day, and the Watch walks beside them.",
-        "Cracks in the field-clay you could lose a boot in."
+        "Cracks in the field-clay you could lose a boot in.",
+        "The well bucket comes up half full and is shared three ways.",
+        "Even the frogs have gone quiet.",
+        "The reeds at the Ford rattle where they used to whisper."
       ],
       "pass": "Rain, at last. The river climbs, and Bellmire drinks easy again.",
       "cost": "A harvest cut to nothing and thinning livestock; morale sinks until the wells fill.",
@@ -8221,7 +8230,10 @@
         "Seed-grain sits in the chapel under lock. Nobody argues about it.",
         "The old eat second, and last. They have asked for it that way.",
         "The ration-board is chalked fresh each morning, shorter each time.",
-        "Somebody gives a child their own crust and pretends to be full."
+        "Somebody gives a child their own crust and pretends to be full.",
+        "The baker bakes less and charges the same, and the queue is orderly.",
+        "Thin dogs sit outside the butcher's and are not chased off.",
+        "The pot on the chapel step is stirred longer and filled less."
       ],
       "pass": "The first harvest comes in, and Bellmire eats again.",
       "cost": "The town shrinks as the weak are lost; no growth until the barns refill.",
@@ -8337,7 +8349,10 @@
         "The ale-wife leaves the cask on the green and takes the coin off a board.",
         "Nobody shakes hands. Nobody says why.",
         "The apothecary sends the boy for more feverfew and the boy comes back with less.",
-        "Folk keep to their own doorsteps and talk across the street."
+        "Folk keep to their own doorsteps and talk across the street.",
+        "Doors are marked with chalk and left alone.",
+        "The healer's lamp burns all night.",
+        "Sheets hang over the lane to air, and children are kept in."
       ],
       "pass": "The fever burns itself out. Bellmire counts its dead and opens the windows.",
       "cost": "The population falls, and a quarantine freezes trade and work while it lasts.",
@@ -8453,7 +8468,10 @@
         "The bell rings itself in the tower, and nobody is near it.",
         "The ropes on the barn doors hold. The barn does not.",
         "Thatch goes by overhead in sheets, and someone's chickens go with it.",
-        "The bell-rope whips about in the tower with nobody on it."
+        "The bell-rope whips about in the tower with nobody on it.",
+        "Shutters bang all night. By morning half are gone.",
+        "The rain comes sideways and the bell rings itself.",
+        "Roof slates go past like thrown plates."
       ],
       "pass": "The storm blows through. Bellmire is sodden and battered, but standing.",
       "cost": "Roofs and buildings torn across the town, fields flooded, and days of repair.",
@@ -8569,7 +8587,10 @@
         "A cart is set down in the field, upright, with its load. The horse is not found.",
         "It takes the third house from the corner and leaves the fourth. The family in the fourth sits very still.",
         "The Watch runs the line it cut and shouts names at every wreck.",
-        "A cow walks out of the dust, unhurt, and nobody wants to say anything about it."
+        "A cow walks out of the dust, unhurt, and nobody wants to say anything about it.",
+        "The sky goes the colour of a bruise and the animals go quiet first.",
+        "A cart lifts off the road and comes down in a field.",
+        "The noise is like a mill-wheel the size of the sky."
       ],
       "pass": "The wind lifts and is gone, leaving a straight scar of wreckage.",
       "cost": "A random line of buildings flattened, and livestock scattered or lost.",
@@ -8685,7 +8706,10 @@
         "A crack runs up the wall of the chapel and stops at the window.",
         "The dogs knew first. They are still barking.",
         "The chapel bell sways and rings once on its own, and everyone looks up.",
-        "A crack runs down the market wall, and the Watch chalks a line at its end."
+        "A crack runs down the market wall, and the Watch chalks a line at its end.",
+        "Crockery walks across the shelf and falls off the end.",
+        "A crack runs up the chapel wall and everyone looks at it.",
+        "The well water goes cloudy and stays that way."
       ],
       "pass": "The shaking stops. Bellmire checks its walls, and its dead.",
       "cost": "Walls and buildings cracked or down town-wide; the scar may gape a little deeper.",
@@ -8801,7 +8825,10 @@
         "The glow in the east does not go out. The shepherds are sent for.",
         "The cows will not drink the pond. The pond is warm.",
         "The ground is warm for three fields round the fall, and the grass is scorched.",
-        "The Watch holds the crater road and charges nobody a toll. Yet."
+        "The Watch holds the crater road and charges nobody a toll. Yet.",
+        "A smoking stone sits in the field and nobody wants to be the first to touch it.",
+        "The sky was bright for a moment and the dogs have not stopped barking.",
+        "The ground is warm where it fell."
       ],
       "pass": "The fires burn out. A crater smokes where the orchard used to stand.",
       "cost": "An outlying district or the orchard is destroyed - but the crater yields scarglass worth a fortune.",
@@ -8917,7 +8944,10 @@
         "A spoon rings against a cup of its own accord, and rings on.",
         "The mage drops his book and does not pick it up. His hands are shaking.",
         "The Watch stays out of arm's reach of the wall nearest the scar.",
-        "Somebody's spoon will not stay on the table, and no one is surprised."
+        "Somebody's spoon will not stay on the table, and no one is surprised.",
+        "The wind has a taste, and it is not weather.",
+        "Scar-light flickers on the hill and the cattle will not go near it.",
+        "Shutters are nailed over, and the lamps burn low."
       ],
       "pass": "The scar quiets. The magic settles, mostly, and the town tallies what changed.",
       "cost": "Spellcasters are useless while it lasts; random buildings warp, and a few folk are scar-touched for good or ill.",
@@ -9033,7 +9063,10 @@
         "Barrels float down the lane in a row, like a procession.",
         "The ferryman rows to the front door of the chandler's and takes on the stock.",
         "The cellar-stores are carried upstairs by hand, barrel by barrel.",
-        "The Ford is a lake, and a boat crosses it, and the boatman wants paying."
+        "The Ford is a lake, and a boat crosses it, and the boatman wants paying.",
+        "The river is in the lane. Boots are carried, not worn.",
+        "Barrels float out of the cellar and are fetched back with hooks.",
+        "The Ford is gone. The ferryman is busy."
       ],
       "pass": "The water drops back, leaving mud in every doorway - but the town held.",
       "cost": "Riverside buildings and stores ruined; the Ford and its trade shut until the river falls.",
@@ -9149,7 +9182,10 @@
         "The field is walked end to end and all of it is the same.",
         "The reeve burns the first row himself, and nobody else is asked.",
         "Black smoke from the field-edge fires lies along the valley all day.",
-        "The millers refuse any grain they have not rubbed between their own fingers."
+        "The millers refuse any grain they have not rubbed between their own fingers.",
+        "The leaves curl and darken, row by row.",
+        "Fields are burned at the edges so it will not spread.",
+        "The potato clamp is opened and closed again without a word."
       ],
       "pass": "The blight burns out at the field edge. What is left of the harvest comes in early.",
       "cost": "Most of the standing harvest is lost; food prices climb and the stores do not refill this season.",
@@ -9265,7 +9301,10 @@
         "Frost on the inside of the shutters. The fire is not enough.",
         "The ford-ice sings in the night, long and low, and then it is quiet.",
         "Fires are banked high and the neighbours sleep three to a room.",
-        "The Watch stamps on the bridge in the dark and counts doors with smoke at the chimney."
+        "The Watch stamps on the bridge in the dark and counts doors with smoke at the chimney.",
+        "The well rope freezes stiff and has to be thawed to be used.",
+        "Breath hangs in the lane. Nobody lingers.",
+        "Ice forms inside the water-barrel, an inch each night."
       ],
       "pass": "The thaw comes. The Ford runs again, and Bellmire counts who it kept.",
       "cost": "Livestock lost and work stopped: building, trade and the fields all halt until the thaw.",
@@ -19988,5 +20027,9 @@
     "order_of_value": "1 tier_event_rows (about 60 criers a viewer cannot see, the town is what is on stream) 2 growth_tiers.fall_to and card 3 the rest.",
     "family_completeness": "Checked, no gaps: landmark_events covers all 10 landmark families, upgrade_events all 8 districts plus roads, site_events all 4 sites, shop_events all 6 shops, each at to_2 and to_3. Nothing was added to finish a family."
   },
-  "_note_c275": "C-275. Town word gaps measured, none found: roads.tiers carry `see` at all 3 tiers, house_shapes.mesh_see covers a-d x3, well_to_fountain stages carry `see` (5 stages, 3 meshes), landmarks 10 of 10 carry mesh_see, range and farm have no tier mesh. Then top-up: epitaphs +10, descend +6, cleared +6 (%d kept). Notes are zero-hit by design."
+  "_note_c275": "C-275. Town word gaps measured, none found: roads.tiers carry `see` at all 3 tiers, house_shapes.mesh_see covers a-d x3, well_to_fountain stages carry `see` (5 stages, 3 meshes), landmarks 10 of 10 carry mesh_see, range and farm have no tier mesh. Then top-up: epitaphs +10, descend +6, cleared +6 (%d kept). Notes are zero-hit by design.",
+  "_note_onramp": "C-276. `onramp` is read by Systems 14-17 (new-player onramp: welcome, starter kit, town jobs, fishing bridge, training ground). Those systems are not started. Dead until wired, on purpose. Nobody wires this note.",
+  "_note_quest_board": "C-276. `quest_board` is read by System 18 (the Guild quest board). Not started. Dead until wired, on purpose. Quests marked needs_build stay out of the live draw until their mechanic exists. Nobody wires this note.",
+  "_note_shadow_hall": "C-276. `shadow_hall` serves System 44, the dual guild and morality system (Shadow Hall, town standing, criminal jobs, jail, guild switching) from supervisor ruling sup-nov27-1856. Not started. Dead until wired, on purpose. Nobody wires this note.",
+  "_note_c276": "C-276. Notes added for the three unstarted-system pools (onramp, quest_board, shadow_hall) so the dead-data audit accounts for them. Then top-up: disasters.*.during +3 each (13 disasters, 39 lines). Notes are zero-hit by design."
 }

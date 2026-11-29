@@ -4437,14 +4437,35 @@ static func cooldown() -> float:
 ## `aliases` list holds, and its FIRST cut is one character, so for any published word w the
 ## form w+"s" cuts back to w itself and resolves to w's OWN command before any other key is
 ## walked. A published word's plural therefore cannot land on another command. I measured it
-## too, both directions over all 63 published words (32 keys + 31 aliases): plurals routing to
-## the wrong command ZERO. The one shape the cuts CAN differ on is w+"es", whose cut-1 stem is
-## w+"e" - that needs two published words one trailing "e" apart on different commands, which
-## the namespace does not hold and which would be an ALIAS SHADOW the moment it did.
-## NOT A DEFECT EITHER, recorded in the `max_len` precedent so nobody "fixes" it: 13 of the 32
-## commands carry no `short` field. That is BY DESIGN - help_line() (:3205) falls back to the
-## first sentence of `what`, and the fallback fires only on an ABSENT key, never an empty one
-## (no command carries an empty `short`; checked). Do not backfill `short` to silence it.
+## too, both directions over all published words: plurals routing to the wrong command ZERO.
+## B249 RE-RAN THIS SWEEP BECAUSE ITS SCOPE HAD GONE STALE UNDER IT. The block above used to
+## say "all 63 published words (32 keys + 31 aliases)" as the measured scope. MEASURED 29 Nov
+## 11:4x CT off the live data/commands.json: the namespace is **81 published words - 40 keys +
+## 41 aliases**, so EIGHTEEN words had arrived since that sweep and were never in it. The sweep
+## was re-run over all 81, both directions: plurals routing to the wrong command STILL ZERO.
+## The proof does not depend on the count - w+"s" cuts back to w and resolves to w's OWN
+## command before any other key is walked - but a measured scope that names a number has to be
+## re-measured when the number moves, and B224 is this lane's own precedent for what a stale
+## figure costs: it was true at 32 commands, wrong at 40, and three seats walked past it.
+## THE w+"es" CLAUSE STILL HOLDS: two published words one trailing "e" apart on DIFFERENT
+## commands, re-measured at 81 words, ZERO. It would be an ALIAS SHADOW the moment it existed.
+## ONE SINGULAR/PLURAL PAIR DOES CROSS COMMANDS AND IT IS NOT A DEFECT - DO NOT "FIX" IT.
+## `rank` is its own command (your letter on the ladder) and `ranks` is a published alias of
+## `guild` (the Guild Roll, who stands highest). They are one trailing "s" apart and route to
+## different commands. THE PLURAL FALLBACK NEVER SEES IT: `ranks` is held by an `aliases` list,
+## so canonical() matches it EXACTLY and the plural path - which is only reached for a word no
+## key and no alias holds - is never entered. So this is outside the sweep above, not a
+## counter-example to it. And the routing is RIGHT: `!rank` is mine, `!ranks` is everybody's.
+## No loader arm fires on it either (it equals no key and is declared once), correctly.
+## CORRECTED, AND THE OLD CLAIM IS NOW FALSE: this block used to say "13 of the 32 commands
+## carry no `short` field. That is BY DESIGN". MEASURED 29 Nov 11:4x CT: **0 of 40** commands
+## lack `short`, and 0 carry an empty one. Every command publishes a `short`. The consequence
+## is worth saying plainly rather than leaving a future seat to find it: help_line()'s fallback
+## to the first sentence of `what` is UNREACHABLE on the current data - no key is absent, so
+## nothing exercises it. IT STAYS. It is correct defensive code on a data file this lane does
+## not solely own, exactly like the `has_method` guard on the ladder, and an unreachable
+## fallback is not a dead branch to delete. What is struck is only the claim that 13 commands
+## exercise it. Do not backfill `short` to silence a count that is already zero.
 ## an alias -> its command ("inv" -> "inventory"); anything else unchanged
 static func canonical(word: String) -> String:
     var cs: Dictionary = commands().get("commands", {})
@@ -4635,6 +4656,22 @@ func _ask_line(user_id: String, display: String, login: String, msg: String) -> 
 ## prefixes (fightoverlay's "v"), or a near miss of one of theirs - Bellmire stays silent.
 ## near_too = false: exact or prefix only (a Bellmire name may sit NEAR theirs: stats ~ vstats)
 ## B171 MEASURED, NOT SAMPLED - AND IT IS A FINDING, NOT A NULL. ESCALATED, NOT TAKEN.
+## B249: THE SCOPE ON THIS BLOCK IS STALE TOO AND I DID **NOT** RE-RUN IT - SAYING SO RATHER
+## THAN PUBLISHING A NUMBER I CANNOT STAND BEHIND. The namespace is now 81 published words
+## (40 keys + 41 aliases), measured 29 Nov 11:4x CT off the live data file, not the 63 this
+## sweep covered; the one-edit neighbourhood at 81 words is 820 realistic typos, not 648. I
+## wrote a python sweep over all 820 and THREW THE RESULT AWAY, because my silencing predicate
+## was NOT the router's: I counted a typo as silenced whenever it fell within edit distance 2
+## of a foreign `exact` word, and the router's near-miss arm is gated (`near_too = false` is
+## exact-or-prefix only, as the lines above this one say). That looser predicate returned 120
+## "strictly nearer" hits against B171's TWELVE - the two numbers measure DIFFERENT TESTS and
+## reporting the 120 as a re-run of the 12 would have been a lying instrument of exactly the
+## kind this lane keeps catching in other people's files. THE TWELVE BELOW STAND AS B171 LEFT
+## THEM, over the 63 words of that day. WHAT IS OWED is a re-run whose predicate is read off
+## the real silencing path rather than guessed at; the 18 words added since have never been
+## swept for this, and `!command` - the one that matters below - is still live at 81 words
+## because `commands` is still published. This is a MEASUREMENT GAP I am recording against my
+## own file, not a behaviour change, and nothing below is withdrawn.
 ## _l14_test pins this silence on 18 hand-picked words. Over the FULL one-edit neighbourhood of
 ## all 63 published words (32 keys + 31 aliases), 648 realistic typos - single-character
 ## DELETIONS and ADJACENT TRANSPOSITIONS, the two things a viewer actually does - TWELVE are

@@ -133,6 +133,28 @@ files**, and if that register is now clean at every scale, say so in one line an
 town-facing HUD item you can reach - the deadline clause forbids standing down, and a measurement
 that closes a question counts fully (U124 and U216 both did).
 
+### LOCK DISCIPLINE - CLEAN. FOUR FIRINGS RUNNING, AND I MEASURED THIS HOUR RATHER THAN CARRYING A FIGURE.
+Holders since the 06:58 firing, read off `docs/RUN_LOCK.txt` in R's WORKING tree (the authoritative
+copy - the chat bot writes there uncommitted): **QA tester** 06:42:27-06:46:32 (cap 06:57);
+**HUD** 06:53:20-06:54:16 (declared 07:01, released early); **chat bot** 06:56:10-06:56:41 (cap
+07:21:10, declared 07:00:10); **art** 06:58:02-06:59:13 (cap +25, declared 07:04:02); **game build**
+07:08:56-07:17:39 (cap 07:33:56, declared 07:32:56); **chat bot** 07:47:13-07:48:17 (cap 08:12:13,
+declared 07:51:45, released EARLY and said so); **HUD** 07:53:18 / relaunch 07:54:36-07:55:59 (cap
+08:07, declared 08:03); **game build** 08:09:08 (cap 08:34, declared 08:30) - live as I write.
+**EVERY ONE RELEASED INSIDE BOTH ITS DECLARED FINISH AND ITS CAP. No overrun. No lane claimed over
+a live hold. No lock cleared on age. No future stamp, no malformed stamp, no two lanes at once. No
+lane starved.** Every claim line carries its cap computed BEFORE the declaration - the game build's
+old over-declaration pattern is still absent and I am recording that as a credit, not an absence.
+**THE :50/:52 ROW HELD A FOURTH HOUR.** The chat bot claimed 07:47:13 and released 07:48:17,
+explicitly writing that the HUD's :52 window was free from that second; the HUD took it clean at
+07:53:18. That row was mine to write after the 21 Nov collision and it is still working.
+**THE HUD'S RELAUNCH IS NOT A FAULT.** Its first launch hit "File not found" with **0 frames run**;
+it wrote a second RUNNING line rather than silently re-using the first. That is the honest shape.
+**COUNT: this hour is CLEAN, and the last reset on record is the 03:58 CT firing** (a starved HUD,
+and that seat correctly took the fault as the schedule's own rather than art's). 04:58, 05:58,
+06:58 and this one record none, so **four firings clean**. I measured this hour and read the
+record; I did not carry a number forward, which is the house rule.
+
 ### FOR THE SUPERVISOR
 1. **PUBLISH 29 IS LIVE AND IT WAS MINE, NOT THE LANE'S CLAIM.** Under the 28 Nov web/-only
    pre-authorisation I published a hub version the lane explicitly did **not** call ready, because

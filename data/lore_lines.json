@@ -18748,7 +18748,52 @@
         ]
       }
     },
-    "_note_c287": "C-287 / town-first: hour_cries expanded from 3 to 6 lines per time-of-day per tier (36 new lines, 72 total). More variety for the stream crier. Same shape, appended to each array. hour_cries is not yet wired by any .gd script; wiring owed when the crier speaks by time of day."
+    "_note_c287": "C-287 / town-first: hour_cries expanded from 3 to 6 lines per time-of-day per tier (36 new lines, 72 total). More variety for the stream crier. Same shape, appended to each array. hour_cries is not yet wired by any .gd script; wiring owed when the crier speaks by time of day.",
+    "stables": {
+      "_note": "C-288 / town-first: WORDS for the Town Stables, the special building at b016 (garrison district, special_level 7). The stables unlock the mounted watch - cavalry rides from here once the town reaches level 7. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b016 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Town Stables",
+          "crier": "The stables are raised. Four stalls, a yard and a fence. The Watch rides from here now.",
+          "plaque": "Shod, fed and saddled.",
+          "see": "A timber stable block with four open stalls, a hay loft, a mounting block, a fence and a trough in the yard."
+        }
+      ]
+    },
+    "guild": {
+      "_note": "C-288 / town-first: WORDS for the Delvers' Guild, the special building at b029 (keep district, special_level 9). The guild is the heroes' own hall - where delvers sign on and gear is reckoned. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b029 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Delvers' Guild",
+          "crier": "The Guild stands. Delvers sign the book, stow their gear and walk to the scar together.",
+          "plaque": "Sign the book. Keep your blade.",
+          "see": "A stone-footed hall with a timber upper storey, a painted sign, a noticeboard, a bench and a lamp at the door."
+        }
+      ]
+    },
+    "mage_tower": {
+      "_note": "C-288 / town-first: WORDS for the Mage's Tower, the special building at b019 (temple district, special_level 11). The tower is the town's resident mage - counsel, wards and things best left alone. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b019 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Mage's Tower",
+          "crier": "The tower is lit. A mage has taken the upper room and nobody asks what the smoke is.",
+          "plaque": "Knock twice. Wait.",
+          "see": "A narrow stone tower of three storeys, a slate roof, a lit window at the top, a heavy door and a faint smell of sulphur."
+        }
+      ]
+    },
+    "bathhouse": {
+      "_note": "C-288 / town-first: WORDS for the Bathhouse, the special building at b045 (craft district, special_level 9). A town bathhouse - warmth, clean water and gossip. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b045 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Bathhouse",
+          "crier": "The bathhouse opens. Hot water, a stone tub and a door that shuts. The town smells better already.",
+          "plaque": "Wash before you trade.",
+          "see": "A stone building with a chimney for the boiler, a vented roof, a painted door, steam from the louvres."
+        }
+      ]
+    },
+    "_note_c288": "C-288 / town-first: WORDS for the four unwired special buildings (stables level 7, guild level 9, bathhouse level 9, mage_tower level 11). One tier each - the transformation from a regular house. Each needs a words key added to its plot in bellmire.json to be read by town_tiers.gd words_of(). market_hall (the fifth special) already has words at town_buildings.landmarks.market_hall via its lm_ landmark key. Dead until wired, on purpose."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

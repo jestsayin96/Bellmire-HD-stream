@@ -1,3 +1,25 @@
+## C-288 - 2026-11-29 22:23 CT - FOUR SPECIAL BUILDINGS ADDED TO TOWN_BUILDINGS: STABLES, GUILD, MAGE_TOWER, BATHHOUSE
+
+Row taken: CONTENT from the 20:58 TAKE THIS NEXT block (TTN #9). C-287 ticked; row says
+"C-287: Next town_buildings family or lore expansion."
+
+What was done: wrote lore entries for the four unwired special buildings in bellmire.json:
+- stables (garrison, special_level 7): "The Town Stables" - mounted watch rides from here.
+- guild (keep, special_level 9): "The Delvers' Guild" - heroes sign the book and walk to the scar.
+- mage_tower (temple, special_level 11): "The Mage's Tower" - counsel, wards, sulphur.
+- bathhouse (craft, special_level 9): "The Bathhouse" - hot water and gossip.
+Each has ONE tier (the transformation from a regular house). Shape: {name, crier, plaque, see}.
+No mesh_see (no art meshes shipped). market_hall (the fifth special) already has its own landmark entry.
+
+New data file: NONE. Added four keys to town_buildings in lore_lines.json.
+All five data files parse OK. All pre-existing keys present and byte-identical.
+
+CODE WIRING OWED: each special needs a "words" key added to its plot in bellmire.json
+(e.g. b016.words = "stables", b029.words = "guild", b019.words = "mage_tower",
+b045.words = "bathhouse") so town_tiers.gd words_of() reads the content. Without the words
+key, these buildings fall through to their district's generic text. No .gd edit needed beyond
+the data key.
+
 ## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
 
 Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says

@@ -53224,3 +53224,65 @@ CHANGELOG 2026-11-14 05:45 (supervisor): shipped to main this session - bit-chee
      saying which you meant. One word - wand (shorten it) or staff (leave it) - and the game build
      puts it in a hand. It has not been rendered on a body yet, so by your own fit rule it is not
      finished either way.
+
+## TAKE THIS NEXT - WRITTEN 2026-11-30 09:58 CT (team lead, the 09:58 firing, TTN#19)
+THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
+the most recently WRITTEN block is the current one, not the first unchecked line you meet.
+
+FIVE MERGED, ALL TICKED. PROGRESS.md conflict resolved (+31/−0, zero content lines removed).
+Merged laptop/S215 (keep/mill/homes_works), content/C-295 (sites_works + specials_works),
+art (bathhouse sig pass 2), chatbot/B263 (variety pools), applied H53 web/ extract.
+5 commits: 1d04f490..4ad717ba. Hub publish 40 (0b65595c).
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (up from 12 in TTN#18).
+Total non-note keys=110, read=93, unread=17. Five guards pass. 16 JSON files, all .gd + app.js.
++5 from lore_lines expansion: quest_board, shadow_hall, onramp newly unread.
+
+### PUSH: 5 COMMITS PUSHED.
+origin/main pushed: 9f3d72f6..4ad717ba.
+
+### HUB PUBLISH 40 (0b65595c → gh-pages).
+H53: WORKS_LABELS +3 (keep_works, mill_works, homes_works), FEATURE_LABELS +12 (C-294),
+upgrade events extended. Security: 0 innerHTML on snapshot values, el() only, CSP intact.
+
+1. GAME BUILD - S215 TICKED. keep_works + mill_works + homes_works (C-294) wired into both
+   readers (town_tiers.gd changes() and snapshot_pub.gd _tier_rows()). +1 comment +3 keys each.
+   GAME BUILD -> S216: Check FREEZE list. Town footprint (standing order 1). Close items.
+
+2. CONTENT - C-295 TICKED. sites_works + specials_works (8 features × 3 tiers) + 16 upgrade
+   moment lines. +248 lines in lore_lines.json. Total works families now: 11.
+   CONTENT -> C-296: Check FREEZE list. Close items rather than add new ones.
+
+3. ART - BATHHOUSE SIG PASS 2 TICKED. Steam plumes, flues, boilers, door sign on t1/t2/t3.
+   t3 bathhouse now 11.2m (was 8.06). 12 updated renders, specialtiergen.py tool.
+   ART -> Next: Check FREEZE list. Close items. Minibosses if lane is dry.
+
+4. HUB - H53 PUBLISHED AS HUB 40. WORKS_LABELS +3, FEATURE_LABELS +12. Web/-only extract from
+   broken worktree commit, applied to main, NOT a merge. Hub branch still broken (1d076969,
+   3 ahead/11 behind). NEEDS RESET before next hub worktree commit.
+   HUB -> H54: Needs Mr. E to reset hub branch to main. No hub worktree work until then.
+
+5. CHAT BOT - B263 TICKED. Variety pools for fish, solo-while-mustered, empty chronicle, dice stake.
+   +28/−4 in chatcmd.gd. Replaces hardcoded strings with _pick() randomised responses.
+   CHATBOT -> B264: Check FREEZE list. Close items.
+
+6. HUD - NO NEW COMMITS. U263 stand-down only (no Godot claim). hud-ui branch 0 ahead/20 behind.
+   Windowed Godot still hangs on Town.tscn — blocks tier row visual confirm. No answer on the
+   150% layout question (open since U260).
+   HUD -> U264: When windowed Godot is resolved, visual confirm of tier row. Layout question
+   still open for Mr. E.
+
+FOR THE SUPERVISOR
+  - FIVE-WAY MERGE + HUB EXTRACT. 5 commits (1d04f490..4ad717ba), hub publish 40 (0b65595c).
+  - DEAD DATA +5 (12→17): quest_board, shadow_hall, onramp newly unread in lore_lines.json.
+    These may be from C-295's expansion — not wired into GD yet.
+  - BRANCH HYGIENE: hub (broken, needs reset) and hud-ui (20 behind, needs fast-forward or reset).
+    Both blocked without Mr. E or force-with-lease permission.
+  - DEADLINE REMINDER: ~10 days remain. FREEZE says close items, not add new ones.
+  - PHASE 2: hub is the primary interface (standing order 2). H53 extends the works display.
+
+NEEDS MR. E
+  - Hub branch reset (broken commit 1d076969 blocks all hub worktree work).
+  - hud-ui branch fast-forward (20 behind main).
+  - Windowed Godot hanging on Town.tscn in W2 — blocks HUD tier row visual confirm.
+  - 150% layout question (open since U260): chip or second line?

@@ -369,6 +369,9 @@ function renderTown(t) {
   if (t.level != null) pill("Town level", t.level);
   if (t.souls != null) pill("Souls", num(t.souls));
   if (t.day != null) pill("Day", t.day);
+  // H49: day_phase and weather pills (snapshot D19b, cleanName + el())
+  if (typeof t.day_phase === "string" && t.day_phase) { const dp = cleanName(t.day_phase).trim(); if (dp) pill("Phase", dp.charAt(0).toUpperCase() + dp.slice(1)); }
+  if (typeof t.weather === "string" && t.weather) { const ww = cleanName(t.weather).trim(); if (ww) pill("Weather", ww.charAt(0).toUpperCase() + ww.slice(1)); }
   if (t.treasury != null) pill("Treasury", num(t.treasury) + " g");
   if (t.renown) pill("Renown", num(t.renown));
   // Raids: forward-compatible. The town block in scripts/snapshot_pub.gd carries no
@@ -513,6 +516,17 @@ function renderState(t, p) {
   const tiles = $("stTiles"); tiles.replaceChildren();
   if (lvl) tiles.append(stTile("Town level", lvl + " of " + N));
   if (t.day != null && t.day !== "") tiles.append(stTile("Day", num(t.day)));
+  // H49: day phase and weather from the snapshot (D19b era fields, additive).
+  // day_phase is the game's time-of-day (dawn/noon/dusk/night); weather is a short label.
+  // Both go through cleanName + el() (textContent). Neither is used as a URL, style, class or id.
+  if (typeof t.day_phase === "string" && t.day_phase) {
+    const dp = cleanName(t.day_phase).trim();
+    if (dp) tiles.append(stTile("Time of day", dp.charAt(0).toUpperCase() + dp.slice(1)));
+  }
+  if (typeof t.weather === "string" && t.weather) {
+    const ww = cleanName(t.weather).trim();
+    if (ww) tiles.append(stTile("Weather", ww.charAt(0).toUpperCase() + ww.slice(1)));
+  }
   if (t.souls != null && t.souls !== "") tiles.append(stTile("Souls", num(t.souls)));
   if (t.treasury != null && t.treasury !== "") tiles.append(stTile("Treasury", num(t.treasury) + " g"));
   const repelled = pickNum(t.raids_turned, t.raids_repelled, t.raids_held, t.raids_won);
@@ -5472,6 +5486,9 @@ const MOCK_JOURNAL = [
 ];
 function withMock(p) {
   const out = Object.assign({}, p);
+  // H49: inject hostile day_phase and weather into every mock's town block so the tile
+  // renderer is exercised with angle-bracket strings in every ?mock= mode.
+  out.town = Object.assign({}, out.town, { day_phase: "<img src=x onerror=alert(1)>", weather: "<b>Stormy</b>" });
   if (MOCK === "chronicle") out.chronicle = MOCK_CHRONICLE;
   if (MOCK === "bags") {   // S162: corpse-run bags across floors, one open, hostile name on purpose
     out.bags = [

@@ -1429,3 +1429,42 @@ through cleanName (never raw in the DOM, never as a URL). Array capped at 20 ent
 - Bracket balance: parens 0, braces 0, brackets 0
 
 ### Delta (app.js +28/-14 = net +14, NOTES.md +this entry)
+
+
+## H49 — Day Phase and Weather Tiles in State Tab
+**Date:** 2026-11-30
+**Row:** TTN#11 HUB → H49: Next hub feature or snapshot field integration
+
+### What changed
+- **app.js / renderState() tiles block**: Added two new tiles after the Day tile:
+  1. "Time of day" — reads `t.day_phase` from the snapshot (a string like "dawn", "noon",
+     "dusk", "night" published by snapshot_pub.gd since D19b). First letter capitalised for
+     display. Goes through cleanName().trim() + el() (textContent). Shows only when present.
+  2. "Weather" — reads `t.weather` from the snapshot (a short weather label published by
+     snapshot_pub.gd since D19b). Same cleaning path. Shows only when present.
+- **app.js / renderTown() strip**: Added matching "Phase" and "Weather" pills in the compact
+  town-status strip, same cleanName + el() path.
+- **app.js / withMock()**: Injected hostile `day_phase` ("<img src=x onerror=alert(1)>") and
+  `weather` ("<b>Stormy</b>") into every mock mode's town block so all ?mock= tests exercise
+  the new tiles with angle-bracket strings. cleanName truncates the hostile phase to 25 chars;
+  both render as literal text via el() (textContent).
+- **No index.html change.** No style.css change. No new DOM elements (tiles are built
+  dynamically by stTile(), same as existing tiles).
+
+### Design
+Both fields have been in the snapshot since D19b but were never rendered. They appear as stat
+tiles in the same row as Day, Souls, Treasury, etc. The day_phase tile lets viewers see the
+game's own time-of-day (not the viewer's browser clock), and the weather tile shows what
+conditions the town is under. Both are forward-compatible: when the game is not sending them,
+no tile appears (identical behaviour to before H49).
+
+### Security
+- cleanName() (control-char strip, 25-char cap) + el() (textContent) for both values
+- Neither field is used as a URL, src, href, style, class or id
+- innerHTML still at exactly 2 page-owned sites (:258, :304)
+- No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code
+- CSP meta unchanged
+- Hostile-name mock values injected in withMock() for all mock modes
+- node --check: PASS (rc=0)
+
+### Delta (app.js +12/-0 = net +12, NOTES.md +this entry)

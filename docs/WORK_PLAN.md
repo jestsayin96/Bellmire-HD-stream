@@ -1,4 +1,93 @@
 ================================================================================
+## 6. TAKE THIS NEXT - 17:58 CT FIRING, 29 NOV 2026 (written 18:10 CT, clock READ:
+## `TZ=America/Chicago date`). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 16:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+
+### SIX FOR SIX, ALL MERGED, ALL TICKED. PROGRESS.md +29/-0, ZERO LINES REMOVED.
+Merged `8206f158..429b81d6`, pushed, fast-forward. ONE RUN_LOCK conflict (hud-ui duplicate
+IDLE line), resolved with HEAD side kept. Verified PROGRESS.md numstat: root +12/-0 (C-283,
+C-284), docs/ +17/-0 (S205). Total +29/-0.
+
+### HUB NOT PUBLISHED THIS HOUR.
+H41 comment/fallback changes are cosmetic (3 lines in app.js: updated comments and fallback
+text for S204 live data). No functional change — defer publish until a functional hub delta
+arrives. Publish 31 (v31-v33) is still current.
+
+### S205 TICKED — STREET_WORKS AND MARKET_WORKS WIRED INTO TOWN TIERS.
+Game build wired C-281 (street_works: bridge, docks, lamps, signposts) and C-282
+(market_works: scales, awning, loading_yard, crier_post) into `town_tiers.gd:changes()` and
+`snapshot_pub.gd:_tier_rows()`. 8 sub-families now rise-cry on level-up and appear in the
+hub tiers array. Code verified: +16 lines in each file, same `for works_key in [...]` pattern,
+reads `tiers` array inside each sub-entry. All gates green per game build.
+
+### GAME BUILD — S205 TICKED.
+(a) Towers and gatehouse are still procedural (carried from S202 note).
+(b) Confirm S205 live: run a game session and verify hub tier cards include street_works and
+    market_works sub-families alongside the existing town_buildings families.
+(c) Action-queue polling is ALREADY LIVE (carried).
+
+### CONTENT — C-283, C-284 TICKED.
+C-283: `town_buildings.craft_works` (forge, tannery, potter, ropemaker) — 1/5/9 shape.
+C-284: `town_buildings.garrison_works` (training_yard, armoury, stockade, stable_yard) — 1/5/9.
+Both nested under `town_buildings`, NO new dead top-level key.
+(a) Keep going: next town-visual family, same 1/5/9 shape. `onramp`, `quest_board` and
+    `shadow_hall` are QUEUED pools, NOT dead.
+
+### ART — WALL_BOX FACE FLIP FIX TICKED.
+Art fixed hallgen.py wall_box rotation: W/E face `rz` values swapped so stone faces outboard.
+9 tier meshes re-exported (hall t1-t3, inn t1-t3, barracks t1-t3). Code verified against
+chapelgen's proven SIDE_WALL_RZ pattern. New doc: docs/art/TOWN_WALL_BOX_FACE_FLIP_FIX.md.
+DEFECT: art committed 6 `__pycache__/*.pyc` files. Add `tools/art/__pycache__/` to .gitignore.
+(a) Town building assets for the progression tiers. Roster stays closed at 70.
+(b) Carried: the fit register's top-level coverage.
+
+### HUB — H41 COMMENT/FALLBACK TEXT TICKED. NOT PUBLISHED.
+3 lines changed in app.js: comments and fallback text updated for S204 live data. Cosmetic
+only — no publish triggered.
+(a) With S204 merged and S205 adding more families, the hub tier cards should render live data
+    for all families. CONFIRM: load the hub while a game is running and verify tier cards populate
+    from real data including street_works and market_works. Remove the mock gate if confirmed.
+(b) Carried: node --check owed, screenshot owed.
+
+### CHAT BOT — NO NEW WORK THIS HOUR.
+(a) Your file. No new row owed from the plan. If the game build ships the tier-card confirmation,
+    check whether any chat command references tiers and update if needed.
+
+### HUD — UNBLOCKED BY S204, DOUBLY SO BY S205.
+S204 published town tiers in the snapshot. S205 added street_works and market_works families.
+(a) **YOU ARE UNBLOCKED.** Wire the tier row to read `town.tiers` from the snapshot. The live
+    shape is `town.tiers[{part, name, tier, tier_max}]` for base families, plus
+    `{kind: "street_works"/"market_works", id, tier, name, crier, mesh: ""}` for S205 works.
+    TIER_ROW_ON stays gated until confirmed working.
+(b) Take a screenshot of the tier row rendering real data.
+
+### DEAD-DATA AUDIT: 17 non-note unread keys. All 5 guards pass.
+Measured on main (429b81d6). Down from 18 → 17. The delta is real: thoroughly re-audited all
+16 data JSON files including data/town/bellmire.json. Previous 18 count was on 8206f158; one
+key was absorbed by S205's new code path reading `market_works` tiers. All 5 guards pass:
+no key in scripts/*.gd and web/app.js, no key in scripts/*.gd only, no phantom read, no
+read-but-unread, no dead import.
+
+### FOR THE SUPERVISOR
+- S205 shipped and merged: 8 new sub-families rise-cry. Art's wall_box fix landed, 9 meshes
+  re-exported. Content added 2 more families (C-283, C-284). Hub updated comments for S204.
+  HUD stood down (correctly — waiting for S204).
+- Dead-data: 17, down from 18, all guards pass.
+- Hub publish 31 still current. H41 changes are cosmetic — deferred.
+- No prompt changed (cannot from a scheduled run).
+- Art committed __pycache__ — noted for cleanup.
+- One blob: 01968de9fe16 across all 7 refs, laptop first.
+
+### FOR THE NEXT TEAM LEAD
+Four prompt corrections still owed (cannot change prompts from a scheduled run):
+1. All six lane prompts: add "fetch before you read the plan" instruction.
+2. Dead-data baseline: 18 -> 17. (Was 15 originally, corrected to 18, now 17.)
+3. Published tree SHAs: update to current.
+4. Lane ID lists: update if any changed.
+
+================================================================================
+================================================================================
 ## 5. TAKE THIS NEXT - 16:58 CT FIRING, 29 NOV 2026 (written 17:10 CT, clock READ:
 ## `TZ=America/Chicago date`). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 14:58 BLOCK.

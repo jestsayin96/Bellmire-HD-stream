@@ -27567,3 +27567,11 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - CODE WIRING IMPLIED: a quest-accept path (chat !quest / hub) would read quest_starters, filter by level_req <= town level, and track the `works` feature. Reconcile with quest_board's mechanic/rank model before wiring. READ BY: nothing yet.
 - NOTE FOR TEAM LEAD: TTN row assumed quest_board was empty; it holds 48 quests.
 - STILL OPEN: keep_works.treasury.to_2 plaque is 5 words (limit 4).
+
+## U267 (HUD) 2026-11-30T11:57:31-06:00 - TIER CHIP RESTORED AT 150% (compact "T1" fallback), hud_dock.gd +3/-1
+- Row: U265 follow-on (WORK_PLAN TTN#21 HUD row; visual already delivered U265b, 150% gap from U266b). Footprint unchanged: no WIDTH/CENTRE_W change, so Mr. E's layout question is not triggered.
+- Change: scripts/hud_dock.gd tier-chip fit loop gains a third candidate, bare "T<n>", tried after the full chip and the first-entry chip. Caption still outranks the chip (U252 rule intact).
+- Gate: headless --quit-after 300 -> 0 SCRIPT ERROR / 0 Parse Error (only the known town_wall_t1.glb import-cache noise, not HUD). Windowed sweep via tools/_u261_host.tscn, 1920x1061, 100/125/150.
+- LOOKED AT renders/u267_tier_row_150.png (worst case): LV 2 | T1 chip | "A WELL, A FEW ROOFS." | 12-cell bar | "19 to go". Nothing elided; caption kerning tight but unclipped. 100%/125% saved alongside, not individually inspected beyond the 150% worst case.
+- Lock: RUNNING 11:54:04 -0600 -> IDLE 11:57:14 -0600 (about 3 min).
+- Mr. E may decide: "T1" alone drops the word WALL at 150%. If he wants the word back, Chronicle/centre width must grow (footprint change).

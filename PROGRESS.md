@@ -1,3 +1,19 @@
+## C-291 - 2026-11-30 01:30 CT - SPECIAL_TIERS: THREE-TIER LADDERS AND UPGRADE LINES FOR STABLES, GUILD, BATHHOUSE, MAGE TOWER
+
+Row taken: CONTENT from TTN #11 (00:58 firing): "C-291: next lore expansion or data wiring". Town first.
+
+WHAT WAS ADDED - town_buildings.special_tiers (stables, guild, bathhouse, mage_tower):
+  Each has tiers[3] {name, crier, plaque} (t1 patched and borrowed, t3 established) and
+  events{to_2,to_3}{crier,plaque}. `see` only on stables tiers (art shipped town_stables_t1..t3.glb).
+  Extends the single-tier C-288 words. Plain voice, criers max 88 chars. _note_c291 added.
+  Nested under town_buildings - NO new top-level key.
+
+GATES: json.load PASS; every pre-existing key (top level and town_buildings) equal; CRLF preserved,
+  text-inserted so no other bytes moved.
+NO NEW DATA FILE CREATED. READ BY: nothing yet.
+CODE WIRING IMPLIED: town_tiers.gd words_of() for the four special plots could index tiers[] by town
+  tier and fire events.to_2/to_3 on tier change, same as landmark_events. Not wired by content.
+
 ## C-288 - 2026-11-29 22:23 CT - FOUR SPECIAL BUILDINGS ADDED TO TOWN_BUILDINGS: STABLES, GUILD, MAGE_TOWER, BATHHOUSE
 
 Row taken: CONTENT from the 20:58 TAKE THIS NEXT block (TTN #9). C-287 ticked; row says

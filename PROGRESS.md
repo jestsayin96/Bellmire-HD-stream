@@ -27561,3 +27561,12 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - Left alone: unstaged renders/u261_tier_row_*.png modifications and untracked town_windmill_t2 textures in this worktree are not HUD work; only PROGRESS.md committed.
 - Open for Mr. E (carried from U267): at 150% the chip reads bare "T1" (word WALL dropped). Restoring it needs Chronicle/centre width growth (footprint change). Default: leave as is.
 - NEXT: U269 = whatever the next TTN gives the HUD; if none, candidate is a windowed 100/125/150 sweep of the Chronicle at a higher town level (LV 5+) to check bar/note width.
+
+
+## U269 (HUD) 2026-11-30T14:04:58-06:00 - HIGH-LEVEL CHRONICLE SWEEP ATTEMPTED, NOT VALID; NO HUD FILE CHANGED
+- Row: TTN#23 HUD row = "U268: tier row visual confirm once windowed Godot unblocks; continue 150% layout fixes". Tier row already confirmed (U265b/U267), so I took U268's candidate: windowed sweep of the Chronicle band at LV 5/8/12 x 100/125/150.
+- Windowed Godot works (1920x1061). Added tools/_u269_host.gd/.tscn which injects a fabricated town dict via ChronicleScroll.set_town().
+- RESULT INVALID: looked at the 150% frame (u269_lv8_150): it still shows LV 2 / T1 / "A WELL, A FEW ROOFS." because feed_hud._push_town (0.5s timer) overwrote the injected dict before the frame was drawn. So LV 8 / LV 12 layout is UNVERIFIED. Renders deleted, not committed.
+- Gate: headless --quit-after 300 call timed out on the bridge (no result); windowed runs showed only the known town_mine_t1/town_wall_t1.glb import-cache errors, 0 HUD script errors after fixing my own host typing.
+- NEXT: U270 = drive the band via FeedHud.mock_built_tiers plus a mocked economy.town_score (or pause the 0.5s push) so the real path draws LV 8/12; then look at the 150% frame.
+- Lock: RUNNING 13:53:37 -0600 -> IDLE 14:04:58 -0600.

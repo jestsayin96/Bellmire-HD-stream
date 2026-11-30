@@ -27317,3 +27317,19 @@ CHECK FOR OWNERS: chip text reads "BOOI T1" - the part key coming from town_tier
 misspelt or odd name (expected something like a real building part). Game build to confirm the key.
 Console noise (not HUD): town_house_c_t1.glb / town_house_d_t1.glb missing from .godot/imported in W2.
 Gates: no .gd of the seven changed; headless parse not re-run (no edits).
+
+
+## U259 - tier chip shows a NAME, not the layout id (2026-11-30T02:54:55-06:00)
+FINDING: the "BOOI T1" chip in the U258 render is the layout id "b001" (first landmark building, lm_hall)
+upper-cased and drawn in the wordmark font (0 reads as O, 1 as I). Not a data bug: feed_hud._get_tiers
+hands the raw layout id as "part" for buildings/sites (b001..b005, site_001..site_006). The HUD printed it.
+FIX (hud_dock.gd, mine): new static HudDock.tier_chip_label(e). Raw ids (b###, site_###) show the entry's tier
+NAME upper-cased and clipped to 16 chars; family keys (wall, roads, well_to_fountain, street/market works)
+show the key with underscores as spaces. Chip builder now calls it. No other file touched.
+GATES: headless --quit-after 300: 0 Parse Error; SCRIPT ERROR set identical to the unedited baseline (stash-compared):
+6x 'instantiate on null' from missing .godot/imported glb cache in W2 (town house meshes), none in hud_dock/feed_hud.
+NOT DONE: no windowed render this firing. W2's import cache lacks the building glbs, so a live Town needs the
+U258 host-scene workaround; skipped rather than risk the 15-minute claim. VISUAL CONFIRM OWED -> U260: render the
+tier row at 100/125/150% and confirm the chip reads e.g. "TIMBER HALL T1" (worst case: longest name, 16-char clip).
+LOCK: RUN_LOCK last line was team-lead TTN#12 'acquired 02:02' with no RUNNING/IDLE marker (TTN#12 written 02:09,
+so stale-looking). Only two short headless runs, bracketed with RUNNING/IDLE (HUD) lines in R's RUN_LOCK.txt, released by 02:57.

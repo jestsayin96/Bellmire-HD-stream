@@ -361,7 +361,7 @@ class ChronicleScroll extends Control:
 		if bt.size() > 0:
 			var parts: Array = []
 			for e in bt:
-				parts.append("%s T%d" % [String(e.get("part", "")).to_upper(), int(e.get("tier", 1))])
+				parts.append("%s T%d" % [HudDock.tier_chip_label(e), int(e.get("tier", 1))])
 			txt = "  -  ".join(parts)
 			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(14.0) > r.size.x * 0.34:
 				txt = String(parts[0])
@@ -1016,3 +1016,16 @@ class FightBanner extends CanvasLayer:
 				if b is Control and (b as Control).visible:
 					y = maxf(y, (b as Control).position.y + (b as Control).size.y * (b as Control).scale.y + float(UiTheme.px(8)))
 			_plate.position = Vector2(roundf((HudDock.screen().x - s.x) * 0.5), roundf(y))
+
+## U259: the tier chip must read like a name, never an internal id. Layout ids ("b001", "site_002") drew as
+## "BOOI" in the wordmark font; for those, show the building's tier NAME (clipped). Family keys
+## ("wall", "roads", "well_to_fountain") keep their key, underscores to spaces.
+static func tier_chip_label(e: Dictionary) -> String:
+	var part := String(e.get("part", ""))
+	var nm := String(e.get("name", "")).strip_edges()
+	var raw_id := part.begins_with("site_") or (part.length() >= 2 and part[0] == "b" and part.substr(1).is_valid_int())
+	if raw_id and nm != "":
+		if nm.length() > 16:
+			nm = nm.substr(0, 15).rstrip(" '-") + "…"
+		return nm.to_upper()
+	return part.replace("_", " ").to_upper()

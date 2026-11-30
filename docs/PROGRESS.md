@@ -1,5 +1,21 @@
 # PROGRESS
 
+## C-286 (29 Nov 2026 19:23 CST) - content: commons_works added to town_buildings
+Row (TAKE THIS NEXT, 18:58 block, CONTENT row): C-286, next town_buildings family.
+- Added `commons_works` to `town_buildings` in `lore_lines.json`. Same 1/5/9 shape as the other
+  *_works families. Four procedural features: **stocks** (the town punishment post), **watering_trough**
+  (the shared horse and livestock trough), **notice_board** (the board for proclamations and
+  ordinances), **wash_house** (the communal laundry by the stream). Each has 3 tiers with
+  {name, crier, plaque}, no `see` key (procedural, no art tier meshes). Tier 1 is rough and
+  make-do, tier 3 is established and paid for.
+- Added `_note_c286` marker.
+- NO new data file created. All content in lore_lines.json.
+- Gates: parse 0 errors (json.load on all 15 data files). Every pre-existing top-level key and
+  every pre-existing town_buildings sub-key byte-identical to origin/main.
+- Not done: wiring commons_works into the works_key loop in town_tiers.gd and snapshot_pub.gd.
+  That is the game build's job (same pattern as S205/S206/S207).
+
+
 ## S205 — Wire street_works and market_works into town tiers (2026-11-29 17:20 CT)
 
 **What**: Wired 8 new sub-families from content data into the town tier system:

@@ -5617,3 +5617,15 @@ OFFFLOOR_VERDICT OK 0 of 2032 samples off the floor (home).
 TWITCH_PARSE OK (8 checks).
 TOWNWALK in_solid=0/15018 (0.000%) raid_in_solid=0/10567 (0.000%) PASS.
 DELVE_TEST OK ran 9001 frames, floor reached 2.
+
+### D-S219 — 2026-11-30T12:09:01-06:00 — Special tier mesh import + townwalk verification (TTN#21 GAME BUILD row)
+Town visual progression: ran Godot --headless --import to generate .import files for 16 special
+building meshes (stables/guild/bathhouse/mage_tower, base + t1/t2/t3 each). Without these files,
+_has_mesh() returned false and mesh_for() fell through to "", so special tier meshes never loaded.
+48 files committed: 16 .glb.import, 16 extracted Image.jpg textures, 16 Image.jpg.import.
+Parse: 0 SCRIPT ERROR, 0 Parse Error (RC=0).
+OFFFLOOR_VERDICT OK 0 of 1918 samples off the floor (home).
+TWITCH_PARSE OK (8 checks).
+TOWNWALK partial (T=50s of 120s, killed for lock deadline): in_solid=0/8009 (0.000%) at every
+10s checkpoint (T=10/20/30/40/50), stuck_on_route=0 at all checkpoints. PASS through 50s.
+DELVE_TEST not run this firing (time constraint).

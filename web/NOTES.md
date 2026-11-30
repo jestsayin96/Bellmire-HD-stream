@@ -1296,3 +1296,31 @@ SECURITY CHECK:
 - No functional change to what viewers see (publish 31 still current). Mock-only delta.
 - Security: no innerHTML, no snapshot field used as URL/src/href/style. el() path only.
 - DELTA: gh-pages vs hub:web = 3+6 lines in app.js (3 comment/fallback, 6 new mock entries).
+
+
+## H44: harbour_works/commons_works wired into tier cards — 29 Nov 2026, 20:39 CT
+
+- Tier cards now group by works family. Entries with a `kind` field (e.g. "harbour_works",
+  "commons_works") render under a labelled family subheader. Core buildings (no kind) render
+  first, then each family in snapshot order. The `kind` value ONLY selects a page-owned label
+  from WORKS_LABELS — it never reaches the DOM as text.
+- Added crier text display: each tier card can now show a one-line crier below the name,
+  sourced from `o.crier`, validated through cleanName().trim().slice(0,140), rendered via
+  el() (textContent). No innerHTML, no URL, no style.
+- Added 4 commons_works mock entries to the `?mock=town-tiers` fixture: stocks (tier 2/3),
+  watering_trough (tier 2/3), notice_board (tier 1/3), wash_house (tier 2/3). Same shape as
+  existing harbour_works entries.
+- Extended BUILDING_ICON_KEYS with harbour/commons building keywords: crane/wharf/landing→ford,
+  chandlery→stall, boathouse/lean-to→hut, stocks/pillory→wall, wash/trough/cistern/puddle/
+  pool/stones→well, notice/board/nail→town. All map to existing ICON_SET glyphs.
+- Added CSS: `.tier-family` subheader (gold uppercase label, border-top separator) and
+  `.tier-crier` (italic, soft ink colour).
+- Slice limit raised from 40 to 60 entries to accommodate 6 works families.
+- Security: el() path only for all new DOM. innerHTML still at 2 page-owned sites only.
+  CSP unchanged. No snapshot field used as URL/src/href/style. Hostile-name canary intact.
+
+SECURITY CHECK:
+- el() count: 657; innerHTML only at :258 (status line) and :304 (error box), page-owned only.
+- No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code.
+- CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
+- Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.

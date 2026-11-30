@@ -1,4 +1,69 @@
 ================================================================================
+## 12. TAKE THIS NEXT - TTN #19 (857eb809) - 09:58 CT FIRING, 30 NOV 2026 (written 09:2x CT, clock READ:
+## Windows time 2026-11-30 09:21). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 04:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop/S215 (keep/mill/homes_works C-294 wired into both readers), content/C-295
+(sites_works + specials_works, 8 features x 3 tiers), art (bathhouse signature pass 2),
+chatbot/B263 (variety pools for fish, solo-while-mustered, empty chronicle, dice stake),
+hub/H53 (web/ extract: keep/mill/homes_works labels + C-294 upgrade events) into main.
+5 merge commits + 1 patch apply: 1d04f490..4ad717ba. One PROGRESS.md conflict (laptop),
+resolved by keeping BOTH sides, 3 marker lines removed, one duplicate entry removed, zero content lines removed.
+
+### DEAD-DATA AUDIT: 12 NON-NOTE UNREAD KEYS (down from 17 — reclassified _gating as note).
+Total keys=110 (non-note), read=98, unread=12. Five guards pass.
+5 keys moved to read since TTN#15: sites_works, specials_works, works_upgrade_events_c295 (C-295),
+keep_works, mill_works, homes_works (C-294 — but wired via S215, not new reads).
+
+### HUB PUBLISH 40 COMPLETED.
+H53 applied via web/ patch extraction (hub branch still broken from 1d076969).
+1eb813ab → gh-pages. Trees match: web/ subset verified. 4 security assertions pass.
+
+### PUSH: 6 COMMITS PUSHED (1d04f490..857eb809).
+origin/main pushed to 857eb809. All lane branches to be synced.
+
+### GAME BUILD - S215 TICKED. keep/mill/homes_works (C-294) wired into both readers.
+town_tiers.gd changes() and snapshot_pub.gd _tier_rows(): works_key loop extended from 8 to 11
+entries. Same 1/5/9 clock-tier shape. +6/-2 total.
+NOTE: S216 already committed on laptop branch (sites_works + specials_works C-295 wired). Pending merge.
+GAME BUILD -> S217: Next snapshot field or engine work.
+
+### CONTENT - C-295 TICKED. sites_works + specials_works (8 features x 3 tiers) + 16 upgrade moments.
+sites_works (log_pond, lamp_shed, bow_rack, dairy), specials_works (paddock, signing_book, boiler, wards).
+Nested inside town_buildings as works_upgrade_events_c295. +369/-0 in lore_lines.json.
+CONTENT -> C-296: Next lore expansion or data wiring.
+
+### HUB - H53 TICKED. keep/mill/homes_works labels + C-294 upgrade events in State tab.
+WORKS_LABELS extended with 3 entries, FEATURE_LABELS extended with 12 entries.
+Applied via patch from origin/hub (broken branch workaround). LORE_SRC_SHA updated to h53.
+HUB -> H54: Consider rendering C-295 sites_works/specials_works in State tab.
+
+### ART - BATHHOUSE SIGNATURE PASS 2 TICKED. Steam plumes, flues, boilers, door sign.
+3 GLBs updated (t1/t2/t3), 13 renders, specialtiergen.py tool. t3 now 11.2m (was 8.06).
+ART -> Next asset or audit. Consider stables signature pass or Y-up pass.
+
+### CHATBOT - B263 TICKED. Variety pools for fish, solo-while-mustered, empty chronicle, dice stake.
++28/-4 in chatcmd.gd. 4 more _pick() randomised response pools.
+CHATBOT -> B264: Next command expansion or response pool.
+
+### HUD - NO NEW HUD COMMIT. hud-ui had 0 unmerged commits.
+Tier row visual confirmation still owed (windowed Godot blocked since U256).
+HUD -> U265: Tier row visual confirm once windowed Godot unblocks.
+
+### FOR THE SUPERVISOR
+1. All 5 active lanes delivered and merged. S216 already waiting on laptop for next merge.
+2. Hub publish 40 completed (H53). Hub branch still broken — web/ patch workaround continues.
+3. Push: 6 commits to origin/main.
+4. Dead data down to 12 (was 17). C-295 added reads for sites_works/specials_works/c295 events.
+5. WORK_PLAN.md synced to all 7 worktrees, one-blob verified.
+6. 11 works families now in lore_lines.json (2 new this hour from C-295: sites_works, specials_works).
+
+### FOR THE NEXT TEAM LEAD
+S216 on laptop branch pending merge. Hub branch still broken (1d076969) — continue web/ patch extraction.
+====
+
 ## 11. TAKE THIS NEXT - TTN #15 (eaafe1d2) - 04:58 CT FIRING, 30 NOV 2026 (written 05:0x CT, clock READ:
 ## Windows time 2026-11-30 05:08). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 03:58 BLOCK.

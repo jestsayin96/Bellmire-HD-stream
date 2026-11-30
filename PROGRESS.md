@@ -27239,3 +27239,9 @@ Same shape as all prior *_works. NEW `town_buildings.garrison_works` {training_y
 NEW DATA FILE: NONE. Nested under town_buildings, same non-note unread count (18).
 VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical. All five data files parse. No code touched. No Godot run.
 CODE WIRING (optional, game build): town_tiers words_of could read garrison_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since training_yard/armoury/stockade/stable_yard have no layout rows. Nobody wires the note.
+
+## D207 — S207: wire harbour_works into works_key loop (29 Nov 2026, 19:12 CT)
+- Merged origin/content (C-285) into laptop to pick up harbour_works data (crane, chandlery, wharf, boathouse).
+- Added "harbour_works" to the works_key loop in snapshot_pub.gd (line 498) and town_tiers.gd (line 192), extending from 4 to 5 works pools. Comment line added for S207 provenance.
+- S207_WORKS OK — 5 works families, 20 sub-families confirmed. harbour_works=[boathouse, chandlery, crane, wharf].
+- Parse check: 0 Parse Errors in GDScript source. TWITCH_PARSE OK (8 checks).

@@ -18,7 +18,7 @@
    "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the front-most geometry) are the gates that can fail.",
    "dims_m": [
     5.402,
-    5.2385,
+    5.306,
     4.5173
    ],
    "bounds_lo": [
@@ -28,14 +28,14 @@
    ],
    "bounds_hi": [
     2.701,
-    2.525,
+    2.5925,
     4.515
    ],
    "base_dz_m": -0.0023,
    "front_edge_y_m": -2.7135,
-   "n_obj": 71,
-   "n_tri": 468,
-   "n_dress_obj": 2,
+   "n_obj": 84,
+   "n_tri": 880,
+   "n_dress_obj": 15,
    "n_light_obj": 0,
    "n_handmill_obj": 6,
    "n_leanto_obj": 23,
@@ -64,7 +64,7 @@
      "z": 8.2,
      "y": -2.55
     },
-    "n_vertices_tested": 652,
+    "n_vertices_tested": 1118,
     "n_objects_intruding": 0,
     "intruding": [],
     "nearest_approach_m": 0.0965,
@@ -91,30 +91,30 @@
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_windmill_t1.glb",
-   "glb_bytes": 90488,
-   "glb_mb": 0.086,
+   "glb_bytes": 144904,
+   "glb_mb": 0.138,
    "handmill_seen_front": {
-    "px": 3021,
+    "px": 3184,
     "h_px": 127,
     "w_px": 185,
     "red_on_empty": false,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 35,
     "asked_from": "front"
    },
    "leanto_seen_front": {
-    "px": 46953,
+    "px": 46712,
     "h_px": 330,
     "w_px": 610,
     "red_on_empty": false,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 72,
     "asked_from": "front"
    },
    "ring_seen_three_quarter": {
-    "px": 11606,
-    "h_px": 142,
-    "w_px": 205,
+    "px": 11307,
+    "h_px": 143,
+    "w_px": 204,
     "red_on_empty": false,
     "hero_h_px": 129,
     "h_floor_derived": 6,
@@ -125,7 +125,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 12,
     "asked_from": "front"
    },
@@ -134,7 +134,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 48,
     "asked_from": "front"
    },
@@ -143,7 +143,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 19,
     "asked_from": "front"
    },
@@ -152,7 +152,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 48,
     "asked_from": "front"
    },
@@ -161,7 +161,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 161,
+    "hero_h_px": 160,
     "h_floor_derived": 6,
     "asked_from": "front"
    },
@@ -170,14 +170,14 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 197,
-    "h_floor_derived": 27,
+    "hero_h_px": 168,
+    "h_floor_derived": 23,
     "asked_from": "side"
    },
    "dress_seen_three_quarter": {
-    "px": 1565,
-    "h_px": 29,
-    "w_px": 112,
+    "px": 2498,
+    "h_px": 68,
+    "w_px": 150,
     "red_on_empty": false,
     "hero_h_px": 129,
     "h_floor_derived": 6,
@@ -189,15 +189,15 @@
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 31199,
-    "hole_px": 29521,
-    "hole_frac": 0.4862,
+    "silhouette_px": 32557,
+    "hole_px": 28163,
+    "hole_frac": 0.4638,
     "red_on_empty": false
    },
    "see_through_cap": 0.7,
    "engine_sails_render": {
     "path": "renders/art/town/windmill/windmill_t1/_engine_sails.png",
-    "opaque_px": 273358,
+    "opaque_px": 273687,
     "tier_top_z_m": 4.515,
     "tier_top_minus_sail_tip_m": 3.515,
     "lowest_sail_tip_z_m": 1.0,
@@ -208,34 +208,34 @@
    },
    "views": {
     "front": {
-     "opaque_px": 192185,
+     "opaque_px": 193176,
      "border_alpha_px": 0,
-     "subject_moved_px": 56762,
-     "hero_moved_px": 9172,
-     "hero_h_px": 161,
+     "subject_moved_px": 57475,
+     "hero_moved_px": 9165,
+     "hero_h_px": 160,
      "hero_w_px": 180
     },
     "three_quarter": {
-     "opaque_px": 153340,
+     "opaque_px": 153562,
      "border_alpha_px": 0,
-     "subject_moved_px": 38536,
-     "hero_moved_px": 5619,
+     "subject_moved_px": 38410,
+     "hero_moved_px": 5584,
      "hero_h_px": 129,
      "hero_w_px": 115
     },
     "side": {
-     "opaque_px": 306432,
+     "opaque_px": 305001,
      "border_alpha_px": 0,
-     "subject_moved_px": 88188,
-     "hero_moved_px": 14719,
-     "hero_h_px": 197,
-     "hero_w_px": 448
+     "subject_moved_px": 87862,
+     "hero_moved_px": 14531,
+     "hero_h_px": 168,
+     "hero_w_px": 447
     },
     "back": {
-     "opaque_px": 209202,
+     "opaque_px": 210186,
      "border_alpha_px": 0,
-     "subject_moved_px": 70506,
-     "hero_moved_px": 8673,
+     "subject_moved_px": 70884,
+     "hero_moved_px": 8677,
      "hero_h_px": 156,
      "hero_w_px": 185
     }
@@ -257,25 +257,25 @@
    "front_line_gate_is_tautological_by_construction": true,
    "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the front-most geometry) are the gates that can fail.",
    "dims_m": [
-    5.07,
-    5.07,
+    5.4897,
+    5.2044,
     11.6898
    ],
    "bounds_lo": [
-    -2.535,
+    -2.7995,
     -2.535,
     -0.0017
    ],
    "bounds_hi": [
-    2.535,
-    2.535,
+    2.6902,
+    2.6694,
     11.6881
    ],
    "base_dz_m": -0.0017,
    "front_edge_y_m": -2.535,
-   "n_obj": 181,
-   "n_tri": 8988,
-   "n_dress_obj": 4,
+   "n_obj": 204,
+   "n_tri": 9812,
+   "n_dress_obj": 27,
    "n_light_obj": 0,
    "n_handmill_obj": 0,
    "n_leanto_obj": 0,
@@ -315,7 +315,7 @@
      "z": 8.2,
      "y": -2.55
     },
-    "n_vertices_tested": 11009,
+    "n_vertices_tested": 11851,
     "n_objects_intruding": 0,
     "intruding": [],
     "nearest_approach_m": 0.275,
@@ -342,15 +342,15 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 5,
    "glb": "assets/buildings/town_windmill_t2.glb",
-   "glb_bytes": 1293840,
-   "glb_mb": 1.234,
+   "glb_bytes": 1397328,
+   "glb_mb": 1.333,
    "handmill_seen_front": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 166,
-    "h_floor_derived": 36,
+    "hero_h_px": 157,
+    "h_floor_derived": 34,
     "asked_from": "front"
    },
    "leanto_seen_front": {
@@ -358,8 +358,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 166,
-    "h_floor_derived": 74,
+    "hero_h_px": 157,
+    "h_floor_derived": 70,
     "asked_from": "front"
    },
    "ring_seen_three_quarter": {
@@ -367,35 +367,35 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 132,
+    "hero_h_px": 125,
     "h_floor_derived": 6,
     "asked_from": "three_quarter"
    },
    "stage_seen_front": {
-    "px": 13119,
-    "h_px": 231,
-    "w_px": 488,
+    "px": 11846,
+    "h_px": 238,
+    "w_px": 464,
     "red_on_empty": false,
-    "hero_h_px": 166,
-    "h_floor_derived": 13,
+    "hero_h_px": 157,
+    "h_floor_derived": 12,
     "asked_from": "front"
    },
    "cap_seen_front": {
-    "px": 26261,
-    "h_px": 535,
-    "w_px": 274,
+    "px": 23983,
+    "h_px": 482,
+    "w_px": 303,
     "red_on_empty": false,
-    "hero_h_px": 166,
-    "h_floor_derived": 49,
+    "hero_h_px": 157,
+    "h_floor_derived": 47,
     "asked_from": "front"
    },
    "sacks_seen_front": {
-    "px": 3460,
-    "h_px": 57,
-    "w_px": 111,
+    "px": 3140,
+    "h_px": 54,
+    "w_px": 106,
     "red_on_empty": false,
-    "hero_h_px": 166,
-    "h_floor_derived": 19,
+    "hero_h_px": 157,
+    "h_floor_derived": 18,
     "asked_from": "front"
    },
    "iron_seen_front": {
@@ -403,8 +403,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 166,
-    "h_floor_derived": 49,
+    "hero_h_px": 157,
+    "h_floor_derived": 47,
     "asked_from": "front"
    },
    "light_seen_front": {
@@ -412,7 +412,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 166,
+    "hero_h_px": 157,
     "h_floor_derived": 6,
     "asked_from": "front"
    },
@@ -421,29 +421,29 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 155,
+    "hero_h_px": 154,
     "h_floor_derived": 21,
     "asked_from": "side"
    },
    "dress_seen_three_quarter": {
-    "px": 3561,
-    "h_px": 246,
-    "w_px": 116,
+    "px": 4053,
+    "h_px": 350,
+    "w_px": 250,
     "red_on_empty": false,
-    "hero_h_px": 132,
-    "h_floor_derived": 52,
+    "hero_h_px": 125,
+    "h_floor_derived": 50,
     "asked_from": "three_quarter"
    },
    "solidity_front": {
-    "silhouette_px": 146894,
-    "hole_px": 1815,
-    "hole_frac": 0.0122,
+    "silhouette_px": 135697,
+    "hole_px": 2070,
+    "hole_frac": 0.015,
     "red_on_empty": false
    },
    "see_through_cap": 0.21,
    "engine_sails_render": {
     "path": "renders/art/town/windmill/windmill_t2/_engine_sails.png",
-    "opaque_px": 330108,
+    "opaque_px": 338008,
     "tier_top_z_m": 11.6881,
     "tier_top_minus_sail_tip_m": 10.6881,
     "lowest_sail_tip_z_m": 1.0,
@@ -454,36 +454,36 @@
    },
    "views": {
     "front": {
-     "opaque_px": 302840,
+     "opaque_px": 284119,
      "border_alpha_px": 0,
-     "subject_moved_px": 199623,
-     "hero_moved_px": 9428,
-     "hero_h_px": 166,
-     "hero_w_px": 118
+     "subject_moved_px": 182969,
+     "hero_moved_px": 8673,
+     "hero_h_px": 157,
+     "hero_w_px": 120
     },
     "three_quarter": {
-     "opaque_px": 232605,
+     "opaque_px": 225274,
      "border_alpha_px": 0,
-     "subject_moved_px": 138586,
-     "hero_moved_px": 6014,
-     "hero_h_px": 132,
-     "hero_w_px": 117
+     "subject_moved_px": 130068,
+     "hero_moved_px": 5524,
+     "hero_h_px": 125,
+     "hero_w_px": 109
     },
     "side": {
-     "opaque_px": 369631,
+     "opaque_px": 372893,
      "border_alpha_px": 0,
-     "subject_moved_px": 244134,
-     "hero_moved_px": 16517,
-     "hero_h_px": 155,
-     "hero_w_px": 393
+     "subject_moved_px": 240794,
+     "hero_moved_px": 15074,
+     "hero_h_px": 154,
+     "hero_w_px": 387
     },
     "back": {
-     "opaque_px": 302853,
+     "opaque_px": 284136,
      "border_alpha_px": 0,
-     "subject_moved_px": 191532,
-     "hero_moved_px": 8686,
-     "hero_h_px": 161,
-     "hero_w_px": 159
+     "subject_moved_px": 175691,
+     "hero_moved_px": 8117,
+     "hero_h_px": 155,
+     "hero_w_px": 164
     }
    }
   },
@@ -518,9 +518,9 @@
    ],
    "base_dz_m": 0.0,
    "front_edge_y_m": -2.7135,
-   "n_obj": 70,
-   "n_tri": 51822,
-   "n_dress_obj": 6,
+   "n_obj": 122,
+   "n_tri": 53390,
+   "n_dress_obj": 58,
    "n_light_obj": 0,
    "n_handmill_obj": 0,
    "n_leanto_obj": 0,
@@ -559,7 +559,7 @@
      "z": 8.2,
      "y": -2.55
     },
-    "n_vertices_tested": 46784,
+    "n_vertices_tested": 48488,
     "n_objects_intruding": 0,
     "intruding": [],
     "nearest_approach_m": 0.0965,
@@ -586,14 +586,14 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_windmill_t3.glb",
-   "glb_bytes": 1594124,
-   "glb_mb": 1.52,
+   "glb_bytes": 1793052,
+   "glb_mb": 1.71,
    "handmill_seen_front": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 139,
+    "hero_h_px": 140,
     "h_floor_derived": 30,
     "asked_from": "front"
    },
@@ -602,8 +602,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 139,
-    "h_floor_derived": 62,
+    "hero_h_px": 140,
+    "h_floor_derived": 63,
     "asked_from": "front"
    },
    "ring_seen_three_quarter": {
@@ -620,17 +620,17 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 139,
+    "hero_h_px": 140,
     "h_floor_derived": 11,
     "asked_from": "front"
    },
    "cap_seen_front": {
-    "px": 46397,
+    "px": 46384,
     "h_px": 722,
     "w_px": 266,
     "red_on_empty": false,
-    "hero_h_px": 139,
-    "h_floor_derived": 41,
+    "hero_h_px": 140,
+    "h_floor_derived": 42,
     "asked_from": "front"
    },
    "sacks_seen_front": {
@@ -638,17 +638,17 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 139,
+    "hero_h_px": 140,
     "h_floor_derived": 16,
     "asked_from": "front"
    },
    "iron_seen_front": {
-    "px": 2923,
-    "h_px": 102,
-    "w_px": 95,
+    "px": 2942,
+    "h_px": 118,
+    "w_px": 224,
     "red_on_empty": false,
-    "hero_h_px": 139,
-    "h_floor_derived": 41,
+    "hero_h_px": 140,
+    "h_floor_derived": 42,
     "asked_from": "front"
    },
    "light_seen_front": {
@@ -656,12 +656,12 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 139,
+    "hero_h_px": 140,
     "h_floor_derived": 6,
     "asked_from": "front"
    },
    "plinth_seen_side": {
-    "px": 8641,
+    "px": 7418,
     "h_px": 76,
     "w_px": 265,
     "red_on_empty": false,
@@ -670,8 +670,8 @@
     "asked_from": "side"
    },
    "dress_seen_three_quarter": {
-    "px": 5183,
-    "h_px": 354,
+    "px": 6530,
+    "h_px": 385,
     "w_px": 109,
     "red_on_empty": false,
     "hero_h_px": 122,
@@ -679,9 +679,9 @@
     "asked_from": "three_quarter"
    },
    "solidity_front": {
-    "silhouette_px": 139175,
-    "hole_px": 96,
-    "hole_frac": 0.0007,
+    "silhouette_px": 141569,
+    "hole_px": 361,
+    "hole_frac": 0.0025,
     "red_on_empty": false
    },
    "see_through_cap": 0.18,
@@ -700,32 +700,32 @@
     "front": {
      "opaque_px": 266178,
      "border_alpha_px": 0,
-     "subject_moved_px": 180617,
-     "hero_moved_px": 7064,
-     "hero_h_px": 139,
+     "subject_moved_px": 181273,
+     "hero_moved_px": 6925,
+     "hero_h_px": 140,
      "hero_w_px": 114
     },
     "three_quarter": {
      "opaque_px": 247824,
      "border_alpha_px": 0,
-     "subject_moved_px": 151436,
-     "hero_moved_px": 5262,
+     "subject_moved_px": 152522,
+     "hero_moved_px": 5199,
      "hero_h_px": 122,
-     "hero_w_px": 98
+     "hero_w_px": 102
     },
     "side": {
      "opaque_px": 234617,
      "border_alpha_px": 0,
-     "subject_moved_px": 155649,
-     "hero_moved_px": 7989,
+     "subject_moved_px": 157260,
+     "hero_moved_px": 8023,
      "hero_h_px": 113,
-     "hero_w_px": 266
+     "hero_w_px": 285
     },
     "back": {
      "opaque_px": 266095,
      "border_alpha_px": 0,
-     "subject_moved_px": 174355,
-     "hero_moved_px": 6700,
+     "subject_moved_px": 174997,
+     "hero_moved_px": 6753,
      "hero_h_px": 140,
      "hero_w_px": 151
     }
@@ -792,28 +792,28 @@
  ],
  "sheet": {
   "path": "renders/art/town/windmill/_tiers_side_by_side.png",
-  "opaque_px": 392448,
-  "subject_moved_px": 304030,
+  "opaque_px": 393469,
+  "subject_moved_px": 305776,
   "border_alpha_px": 0,
   "label_px": {
    "windmill_t1": 2844,
-   "windmill_t2": 3258,
+   "windmill_t2": 3243,
    "windmill_t3": 3088
   },
   "silhouette": {
    "windmill_t1": {
-    "px": 22649,
-    "h_px": 216,
-    "w_px": 279
+    "px": 23061,
+    "h_px": 215,
+    "w_px": 278
    },
    "windmill_t2": {
-    "px": 98563,
+    "px": 98260,
     "h_px": 484,
     "w_px": 268
    },
    "windmill_t3": {
-    "px": 124423,
-    "h_px": 693,
+    "px": 124442,
+    "h_px": 692,
     "w_px": 289
    }
   },
@@ -828,20 +828,20 @@
    [
     "windmill_t2",
     9.602,
-    14.672
+    15.092
    ],
    [
     "windmill_t3",
-    18.872,
-    24.523
+    19.292,
+    24.942
    ]
   ]
  },
  "engine": "BLENDER_EEVEE",
  "sail_sheet": {
   "path": "renders/art/town/windmill/_engine_sails_sheet.png",
-  "opaque_px": 518734,
-  "sail_proxy_px": 167969,
+  "opaque_px": 519813,
+  "sail_proxy_px": 167128,
   "border_alpha_px": 0,
   "hub_supported_by_tier": {
    "windmill_t1": {

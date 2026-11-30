@@ -222,6 +222,23 @@ const NO_NAMED_HERO := [
     "Nobody here answers to %s.",
     "%s is not on the roster.",
 ]
+const ALREADY_QUEUED := [
+    "%s is already waiting at the dungeon mouth.",
+    "%s has already put a name down. The muster waits.",
+    "%s is on the muster. The door has not opened yet.",
+    "%s stands at the dungeon mouth already.",
+]
+const BARE_HANDS := [
+    "%s fights with bare hands. The smith sells steel - !forge.",
+    "%s carries no steel. The smith sells it - !forge.",
+    "%s has empty hands. !forge, and the smith will fix that.",
+    "%s goes in with bare hands. Steel is at the smith - !forge.",
+]
+const NO_MINIBOSS := [
+    "Nothing is written down about what holds the chambers.",
+    "No record names what holds the chambers.",
+    "The chambers keep their holders unwritten.",
+]
 const NO_TAVERN := [
     "There is no tavern standing yet.",
     "No tavern has been raised yet.",
@@ -713,7 +730,7 @@ func _delve(user_id: String) -> String:
         var qn := String(roster.get_hero(user_id)["name"])
         if away.has(user_id):
             return "%s is %s." % [qn, away[user_id]]
-        return "%s is already waiting at the dungeon mouth." % qn
+        return _pick(ALREADY_QUEUED) % qn
     if delve_queue.size() >= QUEUE_MAX:
         return "The muster is full - %s waits for the next party." \
             % roster.get_hero(user_id)["name"]
@@ -1246,7 +1263,7 @@ func _weapon_line(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     var wp := Gear.weapon_piece(roster.weapon_piece_id(h))
     if wp.is_empty() or int(h.get("weapon", 0)) <= 0:
-        return "%s fights with bare hands. The smith sells steel - !forge." % h["name"]
+        return _pick(BARE_HANDS) % h["name"]
     return "%s carries %s  |  %s, %s (tier %d)  |  %s" % [
         h["name"], wp["name"], _band(String(wp.get("rarity", "common"))),
         wp.get("tier_name", "steel"), int(wp.get("tier", h.get("weapon", 0))), roster.dice_str(h)]
@@ -1902,7 +1919,7 @@ static func _miniboss_find(q: String) -> String:
 func _miniboss_line(q: String) -> String:
     var names := miniboss_names()
     if names.is_empty():
-        return "Nothing is written down about what holds the chambers." + _hub_tail()
+        return _pick(NO_MINIBOSS) + _hub_tail()
     var keys := names.keys()
     keys.sort()
     if q.strip_edges() == "":

@@ -1468,3 +1468,51 @@ no tile appears (identical behaviour to before H49).
 - node --check: PASS (rc=0)
 
 ### Delta (app.js +12/-0 = net +12, NOTES.md +this entry)
+
+## H50 — Special Buildings Tier Cards in State Tab
+**Date:** 2026-11-30
+**Row:** TTN#12 HUB → H50: Next hub feature. Consider adding district_life rendering now that S210 ships it.
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `special_tiers` data (C-291) to LORE_FROZEN — 4 special
+  buildings (stables, guild, bathhouse, mage_tower), each with 3 tiers of name/crier/plaque.
+  This is the LORE_FROZEN fallback until the game build wires `t.special_tiers` into the live
+  snapshot. LORE_SRC_SHA updated from "h47_dlife" to "h50_specials".
+- **app.js / SPECIAL_LABELS + SPECIAL_ICONS**: New page-owned display-name and icon maps
+  for the 4 special buildings, inserted after DISTRICT_LABELS (same pattern).
+- **app.js / renderState()**: New rendering block between district life and chronicle sections.
+  Reads `t.special_tiers` (snapshot-first) > `LORE_FROZEN.special_tiers` (fallback).
+  Tier selection: `lvl < 5 → 0, lvl < 9 → 1, else → 2` (0-indexed into tiers[3]).
+  Each building rendered as `<li class="sp-row">` with icon, name, crier, plaque, tier pips,
+  and tier tag. All values through cleanName() + el() (textContent), never innerHTML.
+- **index.html**: New section between district life and chronicle:
+  `<h3>The town's own halls</h3>` + `<ul id="stSpecials">`.
+- **style.css**: 6 new rules for `.st-specials`, `.sp-row`, `.sp-crier`, `.sp-plaque`.
+  Appended at end after district life styles.
+- **app.js / withMock()**: New `?mock=special-tiers` fixture with hostile XSS strings:
+  `<img src=x onerror=alert(1)> Stables`, `test<script>crier`, `test&plaque`,
+  `<b>hostile</b> see text`. Uses global MOCK variable (not search.get).
+
+### Design
+C-291 added 3-tier ladders for 4 special buildings (stables, guild, bathhouse, mage_tower)
+to lore_lines.json. These are "dead data" until wired into the hub. H50 follows the same
+tier-card pattern as the existing works families (H43–H44) — icon + name + crier/plaque +
+tier pips showing progress toward fully grown. The section heading says "The town's own
+halls" to distinguish these special civic buildings from the works-family trades. Tier
+selection matches the works tier cards: 3 tiers mapped by town level.
+
+District life rendering (H47/H48) was already done when TTN#12 suggested it, so H50
+takes the next dead data item instead: special_tiers.
+
+### Security
+- cleanName() (control-char strip, 60-char name / 140-char crier / 80-char plaque cap) +
+  el() (textContent) for all snapshot values. NEVER innerHTML.
+- No field used as URL, src, href, style, class or id.
+- innerHTML still at exactly 2 page-owned sites (:258, :304)
+- CSP meta unchanged
+- Hostile-name mock `?mock=special-tiers` confirms all hostile strings render as text
+- XSS test at tier 0 (level 3): <img> tag renders as "&lt;img" text, 0 img elements,
+  <script> tag renders as text, 0 script elements. cleanName truncation + el() textContent.
+- node --check: PASS (rc=0)
+
+### Delta (app.js ~+70, index.html +2, style.css +6, NOTES.md +this entry)

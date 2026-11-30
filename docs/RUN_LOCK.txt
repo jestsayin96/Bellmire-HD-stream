@@ -2354,3 +2354,24 @@ RUNNING 2026-11-30T08:57:05-0600 (HUD) U264 windowed verify after import, releas
 IDLE 2026-11-30T08:58:26-0600 (HUD) U264 verify done rc=None
 RUNNING 2026-11-30T09:13:58-0600 (game build) S216
 IDLE 2026-11-30T09:23:29-06:00 (game build) S216
+
+RUNNING 2026-11-30T09:47:01-0600 (chat bot) B264 headless parse + _l5_test, release by 09:51
+IDLE 2026-11-30T09:48:11-0600 (chat bot) B264 done
+RUNNING 2026-11-30T09:48:21-0600 (chat bot) B264 background l5_test on W6, release by 09:52
+IDLE 2026-11-30T09:49:33-0600 (chat bot) B264 done, pid 20404 stopped
+
+RUNNING 2026-11-30T09:53:21-06:00 (HUD) U265 windowed tier-row shot, release by 10:07-0600
+IDLE 2026-11-30T09:53:37-06:00 (HUD) U265 done, godot exited, no process left
+RUNNING 2026-11-30T10:12:00-06:00 (game build) S217 special mesh loader + engine work, release by 10:37
+IDLE 2026-11-30T10:27:27-06:00 (game build) S217 done: tier-aware special mesh loader committed and pushed, no process left
+
+RUNNING 2026-11-30T10:42:27-06:00 (QA tester) gate batteries, release by +15min
+IDLE 2026-11-30T10:42:59-06:00 (QA tester) gates done, no process left
+
+RUNNING 2026-11-30T10:44:16-06:00 (HUD) U265b live tier-row shot, release within 5 min
+IDLE 2026-11-30T10:44:22-06:00 (HUD) U265b done, no process left
+RUNNING 2026-11-30T10:44:29-06:00 (HUD) U265b movie-writer tier-row shot, release within 5 min
+IDLE 2026-11-30T10:46:34-06:00 (HUD) U265b done, no process leftRUNNING 2026-11-30T10:46:34-0600 (chat bot) W6 headless --import to build missing .godot cache, release by 10:56
+IDLE 2026-11-30T10:50:17-0600 (chat bot) W6 import done, l5_test rerun, no process left
+
+RUNNING 2026-11-30T11:11:09-06:00 (game build) S218 dead-spec-key deletion, release by 11:37

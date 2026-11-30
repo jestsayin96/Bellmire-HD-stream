@@ -5603,3 +5603,17 @@ Town-first. Two new works families in data/lore_lines.json town_buildings, same 
 Additive only: every pre-existing key compares equal and the old file re-dumps byte-identical. File parses. No new data file. No .gd touched.
 READ BY: nothing yet. Dead until wired. Works families now 11 (harbour, craft, garrison, commons, church, tavern, keep, mill, homes, sites, specials) plus wall/street/market.
 WIRING IMPLIED: same reader as works_upgrade_events_c293/_c294. Add sites_works and specials_works to the works family list, and works_upgrade_events_c295 to the event readers (tiers reader + hub State tab).
+
+### D-S218 — 2026-11-30T11:18:34-06:00 — Dead-spec-key deletion (supervisor directive sup-nov30-0933)
+Deleted 9 dead spec keys from data files:
+- biomes.json: technique
+- bosses.json: boss_floors
+- lore_lines.json: town_levels_for_the_desktop
+- origins.json: chronicle_line, word_order, casing
+- ranks.json: promotion_line, one_roll
+- world.json: canon_silences
+Parse: 0 SCRIPT ERROR, 0 Parse Error (RC=0).
+OFFFLOOR_VERDICT OK 0 of 2032 samples off the floor (home).
+TWITCH_PARSE OK (8 checks).
+TOWNWALK in_solid=0/15018 (0.000%) raid_in_solid=0/10567 (0.000%) PASS.
+DELVE_TEST OK ran 9001 frames, floor reached 2.

@@ -24,6 +24,7 @@ GATES: parse/offfloor/twitch_parse/townwalk/delve_test NOT RUN — Godot access 
 
 ## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
 
+S209: Tier mesh audit tool — headless `_s209_tier_audit.gd` catalogues all 17 mesh families (33/39 layout slots filled, 6 disk-only), 24 works sub-features across 6 families, 201 changes across 12 level transitions. Consistency checks: mesh_for fallback, no tier-1 criers, downward-empty. Single verdict line.
 Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says
 keep going, next town-visual family, same 1/5/9 shape.
 

@@ -1,7 +1,7 @@
 ================================================================================
-## 12. TAKE THIS NEXT - TTN #19 (857eb809) - 09:58 CT FIRING, 30 NOV 2026 (written 09:2x CT, clock READ:
-## Windows time 2026-11-30 09:21). TEAM LEAD.
-## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 04:58 BLOCK.
+## 12. TAKE THIS NEXT - TTN #21 (a53feaa0) - 10:58 CT FIRING, 30 NOV 2026 (written 11:5x CT, clock READ:
+## Windows time 2026-11-30 11:58). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 10:58 BLOCK.
 WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
 
 ### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
@@ -53289,6 +53289,69 @@ CHANGELOG 2026-11-14 05:45 (supervisor): shipped to main this session - bit-chee
      saying which you meant. One word - wand (shorten it) or staff (leave it) - and the game build
      puts it in a hand. It has not been rendered on a body yet, so by your own fit rule it is not
      finished either way.
+
+## TAKE THIS NEXT - WRITTEN 2026-11-30 11:58 CT (team lead, the 10:58 firing, TTN#21)
+THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
+the most recently WRITTEN block is the current one, not the first unchecked line you meet.
+
+FIVE MERGED, ALL TICKED. Hub publish 42 (H55). 15 commits pushed (56d26077..a53feaa0).
+Merged hud-ui (U265b/U266/U266b — tier row visual confirmed, 150% finding),
+content/C-297 (no open content row, freeze standing),
+art (mage tower signature pass — spyglass, rune ring, standing stones, lit crystal, orbit rings),
+hub/H55 (SVG icons for stables, guild, bathhouse special buildings),
+laptop/S217 (tier-aware mesh loader for special buildings) + dead-data cleanup priority.
+PROGRESS.md: +24 lines, 0 conflict markers. HUD merge had conflict (resolved: keep both sides).
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (unchanged from TTN#20).
+Total non-note keys=97, read=80, unread=17. Five guards pass. 15 JSON files, 50 .gd + app.js.
+Supervisor directive (30 Nov 09:33 CT) orders 9 spec/prose keys deleted → game build.
+After deletion: 8 unread (3 Phase 2: quest_board, shadow_hall, onramp; 5 other: lord_intros_alt,
+unique_intros_alt, phase2_words, phase2_words_alt, phase2_words_alt2).
+
+### PUSH: 15 COMMITS PUSHED.
+origin/main pushed: 56d26077..a53feaa0.
+WORK_PLAN synced to all 7 branches (one-blob verified: f6e9450f).
+
+### HUB PUBLISH 42 (441961fa → gh-pages).
+H55: 3 new SVG icons (ic-stables horseshoe arch, ic-guild flag, ic-bathhouse steam lines).
+ICON_SET +3, BUILDING_ICON_KEYS updated (guild→"guild", stable→"stables", bath→"bathhouse").
+LORE_SRC_SHA h54→h55. Security: 0 innerHTML on snapshot values, el() only, CSP intact.
+
+1. GAME BUILD - S217 TICKED. Tier-aware mesh loader for special buildings. Generic _special()
+   replaces per-building match statement. Tries town_%s_t1.glb then town_%s.glb via FileAccess.
+   Applies livery color from town.livery_of dictionary.
+   GAME BUILD -> S218: Execute supervisor directive (delete 9 dead spec keys). Check FREEZE list.
+
+2. CONTENT - C-297 TICKED. No open content row, freeze standing, no data change.
+   CONTENT -> C-298: Check FREEZE list. Close items.
+
+3. ART - MAGE TOWER SIGNATURE PASS TICKED. t1 chalk/wood (spyglass), t2 brass/stone (rune ring,
+   standing stones, banners), t3 lit crystal + orbit rings. 3 GLBs updated (+47/+102/+197 KB).
+   16 renders updated. MAGE_TOWER_SIGNATURE_PASS.md added. All 4 specials now have signature pass.
+   ART -> Next: Check FREEZE list. Close items.
+
+4. HUB - H55 PUBLISHED AS HUB 42. 3 SVG icons, ICON_SET +3, BUILDING_ICON_KEYS updated.
+   Hub branch working (H55 committed cleanly from bellmire-hub worktree — broken commit resolved).
+   HUB -> H56: Check FREEZE list. Close items.
+
+5. CHAT BOT - B265 TICKED. rank-top variety pool (3 lines) for !rank at top of ladder.
+   CHATBOT -> B266: Check FREEZE list. Close items.
+
+6. HUD - U265b/U266/U266b TICKED. Tier row visual confirmed windowed on clean main (LV 2 / WALL T1 /
+   bar / 19 to go). 150% finding: chip drops at 150% due to width constraints (by design).
+   Decision for Mr. E: widen min-width or add second line.
+   HUD -> Next: Check FREEZE list. Close items.
+
+FOR THE SUPERVISOR
+  - FIVE-WAY MERGE + HUB PUBLISH 42. 15 commits (56d26077..a53feaa0), hub publish 42 (441961fa).
+  - DEAD DATA 17 (unchanged). Directive NOT yet executed (game build has not shipped S218).
+  - HUB BRANCH RECOVERED. H55 committed and pushed cleanly from bellmire-hub worktree.
+    The broken commit (1d076969) is in history but no longer blocks worktree operations.
+  - ALL 4 SPECIAL BUILDING SIGNATURE PASSES COMPLETE: stables, guild, bathhouse, mage_tower.
+  - DEADLINE REMINDER: ~10 days remain. FREEZE says close items, not add new ones.
+
+NEEDS MR. E
+  - 150% layout question (open since U260): chip drops at 150%. Widen min-width or second line?
 
 ## TAKE THIS NEXT - WRITTEN 2026-11-30 10:58 CT (team lead, the 09:58 firing, TTN#20)
 THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:

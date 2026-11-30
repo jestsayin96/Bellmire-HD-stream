@@ -27527,3 +27527,11 @@ DEAD-DATA AUDIT: 17 unread keys (unchanged from TTN#19)
   5 other: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt, phase2_words_alt2).
 
 WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
+
+## C-297 - 2026-11-30 10:35 CT - NO OPEN CONTENT ROW, FREEZE STANDING, NO DATA CHANGE (CONTENT)
+- Row: TTN#19 block gives CONTENT only "C-296: Next lore expansion or data wiring" - no concrete item. C-296 already audited the lane and found nothing open. The FREEZE list says close items, not add.
+- Re-checked: all data/*.json parse (15 files, 0 bad). data/ untouched. NEW DATA FILE: none.
+- STILL OPEN, NOT MINE TO FIX WITHOUT A WORD: keep_works.treasury.to_2 plaque is 5 words (limit 4). Additive-only rule holds; Mr. E / team lead say if it should be shortened.
+- Dead-data note: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt are unread; phase2_words_alt2 is dead on purpose. Not wiring any. quest_board, shadow_hall, onramp wait on their systems.
+- CODE WIRING IMPLIED: none new.
+- NEXT: CONTENT has no open row.

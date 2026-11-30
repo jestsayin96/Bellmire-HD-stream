@@ -199,6 +199,39 @@ static func _band(r: String) -> String:
 const BREWS_BUDGET := 110       # characters the satchel's brew list may spend of the inventory line
 const WORN_BUDGET := 80         # and the worn accessories and cosmetics beside it
 
+## B255: RESPONSE VARIETY POOLS. Every viewer who has not enlisted, whose hero is dead, or who
+## asks about an empty town gets one of these instead of the same line every time. The pools
+## are small and the voice is PLAIN - short declaratives, no flourish, no comedy. Each pool
+## entry must work as a standalone line a viewer reads in isolation. The pick is `randi() %`
+## so it is instant and needs no state. No new command, no new surface - this is the RESPONSE
+## half of "command or response expansion".
+const NO_HERO := [
+    "No hero yet - type !enlist to join the valley.",
+    "You have no hero. !enlist to raise one.",
+    "The valley does not know you yet. !enlist.",
+    "No name on the roster. !enlist to take the oath.",
+]
+const HERO_DEAD := [
+    "%s is dead. !reroll to raise a new hero.",
+    "%s fell and the memorial keeps the name. !reroll for another.",
+    "%s is gone. !reroll to raise a new one.",
+]
+const NO_TOWN := [
+    "Bellmire is not standing yet. Nothing has been founded.",
+    "Nothing stands here yet. No one has founded anything.",
+    "The valley is empty. Bellmire has not been raised.",
+]
+const NO_FALLEN := [
+    "Nobody has fallen yet. Give it time.",
+    "The memorial is empty. No one has died yet.",
+    "No names on the stone. It will not stay that way.",
+]
+
+## picks one line from a pool at random; instant, no state
+static func _pick(pool: Array) -> String:
+    return pool[randi() % pool.size()]
+
+
 ## a comma-joined list kept to a budget: whole bits while they fit, then "+N more".
 ## ONLY SAFE ON A LIST WHOSE OWN NAMES CARRY NO ", " - the split cannot tell one name with a comma
 ## in it from two names. All 232 potion names in data/potions.json are comma-free, which is why
@@ -229,7 +262,7 @@ static func _list_cut(line: String, budget: int) -> String:
 func inventory(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     if h.is_empty():
-        return "No hero yet - type !enlist to join the valley."
+        return _pick(NO_HERO)
     var armour := roster.armour_name(h)
     var worn := _cut(roster.worn_line(h), WORN_BUDGET)
     var title := roster.title_of(h)
@@ -460,9 +493,9 @@ func _reply(user_id: String, display: String, login: String, out: String) -> Str
 # a command that requires a living hero
 func _needs(user_id: String, fn: Callable) -> String:
     if roster.get_hero(user_id).is_empty():
-        return "No hero yet - type !enlist to join the valley."
+        return _pick(NO_HERO)
     if not roster.is_alive(user_id):
-        return "%s is dead. !reroll to raise a new hero." % roster.get_hero(user_id)["name"]
+        return _pick(HERO_DEAD) % roster.get_hero(user_id)["name"]
     return String(fn.call())
 
 ## L17: a spotlight pane on a hero (the Spotlight sets `spot`; without it, nothing)
@@ -939,7 +972,7 @@ func _brew(user_id: String, arg: String, arg2 := "") -> String:
 func _reroll(user_id: String, display: String) -> String:
     var h := roster.get_hero(user_id)
     if h.is_empty():
-        return "No hero yet - type !enlist to join the valley."
+        return _pick(NO_HERO)
     if not roster.is_alive(user_id):
         roster.heroes.erase(user_id)
         var nh := roster.fresh(user_id, display if display != "" else String(h["name"]))
@@ -949,7 +982,7 @@ func _reroll(user_id: String, display: String) -> String:
 
 func _memorial() -> String:
     if roster.fallen.is_empty():
-        return "Nobody has fallen yet. Give it time."
+        return _pick(NO_FALLEN)
     var bits := []
     for f: Dictionary in roster.fallen.slice(0, 5):
         bits.append("%s (lv%d, floor %d)" % [f["name"], int(f["level"]), int(f["deepest"])])
@@ -1604,7 +1637,7 @@ func _town_state() -> Dictionary:
 func _town_line() -> String:
     var s := _town_state()
     if s.is_empty():
-        return "Bellmire is not standing yet. Nothing has been founded."
+        return _pick(NO_TOWN)
     var bits: Array[String] = []
     bits.append("Bellmire stands as %s  |  level %d, day %d" % [
         String(s.get("name", "a crossing")), int(s.get("level", 1)), int(s.get("day", 1))])
@@ -1936,7 +1969,7 @@ func _catchup_now(user_id: String, h: Dictionary) -> String:
 func _catchup(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     if h.is_empty():
-        return "No hero yet - type !enlist and there will be something to tell."
+        return _pick(NO_HERO)
     var name := String(h["name"])
     var mine: Array = []
     for row in _chron_rows():

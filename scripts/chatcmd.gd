@@ -291,6 +291,20 @@ const NO_FALLEN := [
     "The memorial is empty. No one has died yet.",
     "No names on the stone. It will not stay that way.",
 ]
+## the heads of the patrons' board - plain thanks, three ways. Each ends at a colon.
+const PATRON_HEADS := [
+    "Bellmire thanks:",
+    "Those who gave to Bellmire:",
+    "The town owes these:",
+]
+
+## where a hero stands now, three ways. Each takes level, gold, then the floor clause.
+const CATCHUP_NOW := [
+    "Stands level %d, %d gold, %s.",
+    "Level %d. %d gold. %s.",
+    "Holds level %d and %d gold, %s.",
+]
+
 const NO_PATRONS := [
     "Nobody has given to the valley yet.",
     "The donation board is bare.",
@@ -1188,7 +1202,7 @@ func _patrons() -> String:
     for row: Dictionary in rows:
         i += 1
         bits.append("%d. %s" % [i, row["name"]])
-    return "Bellmire thanks:  " + "   ".join(bits)
+    return _pick(PATRON_HEADS) + "  " + "   ".join(bits)
 
 ## ---- L68: what the game has become. The hub is the one place a viewer can read
 ## the whole of it, so every one of these ends by pointing there. The URL lives in
@@ -2212,7 +2226,7 @@ func _catchup_now(user_id: String, h: Dictionary) -> String:
         return _pick(DEAD_NOW)
     var deepest := int(h.get("deepest", 0))
     var where := "deepest floor %d" % deepest if deepest > 0 else "not been down yet"
-    return "Stands level %d, %d gold, %s." % [int(h.get("level", 1)), int(h.get("gold", 0)), where]
+    return _pick(CATCHUP_NOW) % [int(h.get("level", 1)), int(h.get("gold", 0)), where]
 
 ## !catchup / !mystory / !since
 func _catchup(user_id: String) -> String:

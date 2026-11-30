@@ -1385,3 +1385,47 @@ Each district gets one ambient line drawn from a pool of 3 per tier. The tier ma
 - Hostile-name test unaffected (district_life has no viewer input path)
 
 ### Delta (app.js +31/-2, index.html +2, style.css +5 = net +36)
+
+## H48 — Snapshot-First Hour Cries + District Life
+**Date:** 2026-11-30
+**Row:** TTN#10 HUB → H48: Wire hour_cries + district_life to read from snapshot
+
+### What changed
+- **app.js / renderState() — hour_cries block (H46→H48)**: Now checks three sources in order:
+  1. `t.hour_cry` — single pre-resolved string from the game (cleanName + trim + slice to 140 chars)
+  2. `t.hour_cries` — full `{ "1": { "dawn": [...] } }` structure from the snapshot
+  3. LORE_FROZEN.hour_cries — page-owned fallback (the H46 original)
+  Game's `t.time_slot` (dawn/noon/dusk/night, regex-validated) overrides browser local hour when present.
+- **app.js / renderState() — district_life block (H47→H48)**: Now checks three sources in order:
+  1. `t.district_whispers` — resolved array of `{id, line}` from the game (each cleaned + sliced)
+  2. `t.district_life` — full `{ "keep": { "1": [...] } }` structure from the snapshot
+  3. LORE_FROZEN.district_life — page-owned fallback (the H47 original)
+  Unknown district IDs fall back to `cleanName(did)` as the display label (safe, never a URL).
+- **No index.html change.** No style.css change. No new DOM elements.
+- **Forward-compatible**: until S210 ships (game build adds these to snapshot_pub.gd), the
+  LORE_FROZEN fallback fires every time — identical behaviour to H46/H47. The moment the game
+  build publishes these fields in the snapshot, the hub lights them up with no page change.
+
+### Design
+The snapshot is the authority when it speaks; LORE_FROZEN is the honest fallback. This follows
+the established pattern (tiers, buildings, etc.): the hub never makes a claim the game hasn't
+sent, but it shows something useful while the game is silent.
+
+For hour_cries, the game may send its own time-of-day (t.time_slot) so the hub shows the
+game's clock, not the viewer's local browser time. The slot name is regex-validated to one of
+four known values; anything else falls back to browser time.
+
+For district_whispers (resolved array), unknown district IDs get a cleaned display label
+through cleanName (never raw in the DOM, never as a URL). Array capped at 20 entries.
+
+### Security
+- el() only for all data values (createElement + textContent; never innerHTML)
+- All snapshot strings go through cleanName().trim().slice(0, 140) before el()
+- t.time_slot validated by /^(dawn|noon|dusk|night)$/ — never reaches DOM
+- t.district_whispers[].id validated by DISTRICT_LABELS lookup or cleanName fallback
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Hostile-name test unaffected (snapshot strings are all textContent)
+- Bracket balance: parens 0, braces 0, brackets 0
+
+### Delta (app.js +28/-14 = net +14, NOTES.md +this entry)

@@ -476,19 +476,36 @@ function renderState(t, p) {
       cardEl.hidden = !cardEl.textContent;
     }
   }
-  // H46: hour cry — a tier- and time-sensitive crier line from hour_cries
+  // H46/H48: hour cry — tier- and time-sensitive crier line.
+  // H48: prefer snapshot data over LORE_FROZEN. Three shapes accepted from the game:
+  //   t.hour_cry  — single pre-resolved string (game picked tier + time)
+  //   t.hour_cries — full { "1": { "dawn": [...], ... }, ... } structure
+  //   (absent)    — fall back to LORE_FROZEN.hour_cries
+  // Game's time slot (t.time_slot) overrides browser local hour when present.
+  // All snapshot strings go through cleanName + el() (never innerHTML).
   const cryEl = $("stCry");
   if (cryEl) {
-    const hcData = LORE_FROZEN && LORE_FROZEN.hour_cries;
-    // Map town level to hour_cries tier key: 1-4 → "1", 5-8 → "2", 9-12 → "3"
-    const hcTier = !lvl ? "" : lvl < 5 ? "1" : lvl < 9 ? "2" : "3";
-    // Map browser's local hour to a time slot
-    const hr = new Date().getHours();
-    const slot = hr < 6 ? "night" : hr < 12 ? "dawn" : hr < 18 ? "noon" : "dusk";
-    const pool = hcData && hcTier && hcData[hcTier] && arr(hcData[hcTier][slot]);
-    // Pick deterministically by day-of-year so it rotates daily, not every refresh
-    const doy = Math.floor(Date.now() / 86400000);
-    const cry = pool.length ? String(pool[doy % pool.length]) : "";
+    let cry = "";
+    if (typeof t.hour_cry === "string" && t.hour_cry) {
+      // Game sent a single resolved line — use it directly
+      cry = cleanName(t.hour_cry).trim().slice(0, 140);
+    } else {
+      // Full structure: snapshot > LORE_FROZEN
+      const hcData = (t.hour_cries && typeof t.hour_cries === "object") ? t.hour_cries
+                   : (LORE_FROZEN && LORE_FROZEN.hour_cries);
+      const hcTier = !lvl ? "" : lvl < 5 ? "1" : lvl < 9 ? "2" : "3";
+      // Game's time slot wins over browser local hour
+      let slot;
+      if (typeof t.time_slot === "string" && /^(dawn|noon|dusk|night)$/.test(t.time_slot)) {
+        slot = t.time_slot;
+      } else {
+        const hr = new Date().getHours();
+        slot = hr < 6 ? "night" : hr < 12 ? "dawn" : hr < 18 ? "noon" : "dusk";
+      }
+      const pool = hcData && hcTier && hcData[hcTier] && arr(hcData[hcTier][slot]);
+      const doy = Math.floor(Date.now() / 86400000);
+      cry = pool.length ? String(pool[doy % pool.length]) : "";
+    }
     cryEl.textContent = cry;
     cryEl.hidden = !cry;
   }
@@ -605,29 +622,54 @@ function renderState(t, p) {
       for (const r of tierRows.filter((r) => r.kind === fam)) tl2.append(tierLi(r));
     }
   }
-  // ---- H47: district life flavour — a tier-aware ambient line for each district
-  const dlData = LORE_FROZEN && LORE_FROZEN.district_life;
+  // ---- H47/H48: district life flavour — tier-aware ambient lines for each district.
+  // H48: prefer snapshot data over LORE_FROZEN. Two shapes accepted from the game:
+  //   t.district_whispers — resolved array: [{id:"keep", line:"..."}, ...]
+  //   t.district_life     — full { "keep": { "1": [...], ... }, ... } structure
+  //   (absent)            — fall back to LORE_FROZEN.district_life
+  // All snapshot strings go through cleanName + el() (never innerHTML).
   const dlList = $("stDistricts"); dlList.replaceChildren();
   const dlTag = $("stDistrictsTag");
-  if (dlData && lvl) {
-    const dlTier = lvl < 5 ? "1" : lvl < 9 ? "2" : "3";
-    const doy = Math.floor(Date.now() / 86400000);
+  const DL_IDS = ["keep", "temple", "garrison", "mill", "craft", "market", "homes_s", "homes_w"];
+  if (lvl) {
     let count = 0;
-    for (const did of ["keep", "temple", "garrison", "mill", "craft", "market", "homes_s", "homes_w"]) {
-      const pool = dlData[did] && arr(dlData[did][dlTier]);
-      if (!pool.length) continue;
-      const line = String(pool[(doy + count) % pool.length]);
-      if (!line) continue;
-      const li = el("li", "dl-row");
-      const label = DISTRICT_LABELS[did] || did;
-      li.append(el("span", "dl-name", label));
-      li.append(el("span", "dl-line", line));
-      dlList.append(li);
-      count++;
+    // Shape 1: game sends pre-resolved array
+    const whispers = arr(t.district_whispers).slice(0, 20);
+    if (whispers.length) {
+      for (const w of whispers) {
+        if (!w || typeof w !== "object") continue;
+        const did = typeof w.id === "string" ? w.id.slice(0, 40) : "";
+        const line = typeof w.line === "string" ? cleanName(w.line).trim().slice(0, 140) : "";
+        if (!did || !line) continue;
+        const li = el("li", "dl-row");
+        li.append(el("span", "dl-name", DISTRICT_LABELS[did] || cleanName(did).trim().slice(0, 40)));
+        li.append(el("span", "dl-line", line));
+        dlList.append(li);
+        count++;
+      }
+    } else {
+      // Shape 2: full structure — snapshot > LORE_FROZEN
+      const dlData = (t.district_life && typeof t.district_life === "object") ? t.district_life
+                   : (LORE_FROZEN && LORE_FROZEN.district_life);
+      if (dlData) {
+        const dlTier = lvl < 5 ? "1" : lvl < 9 ? "2" : "3";
+        const doy = Math.floor(Date.now() / 86400000);
+        for (const did of DL_IDS) {
+          const pool = dlData[did] && arr(dlData[did][dlTier]);
+          if (!pool.length) continue;
+          const line = String(pool[(doy + count) % pool.length]);
+          if (!line) continue;
+          const li = el("li", "dl-row");
+          li.append(el("span", "dl-name", DISTRICT_LABELS[did] || did));
+          li.append(el("span", "dl-line", line));
+          dlList.append(li);
+          count++;
+        }
+      }
     }
     dlTag.textContent = count ? "whispers from the quarters" : "";
   } else {
-    dlTag.textContent = lvl ? "" : "the town has not yet named its quarters";
+    dlTag.textContent = "the town has not yet named its quarters";
   }
   // ---- H18.3 what has befallen it: the browser's own Chronicle history, town-scale only
   const tl = $("stTime"), ttag = $("stTimeTag"); tl.replaceChildren();

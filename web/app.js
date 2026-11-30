@@ -5484,6 +5484,8 @@ function withMock(p) {
         { id: "market", name: "Market Square", tier: 1, tier_max: 3 }, { id: "hall", name: "The Hall", tier: 0, tier_max: 3 },
         { id: "x", name: "<img src=x onerror=alert(1)> Granary", tier: 1, tier_max: 3 },
         { id: "bad", name: "Bad tier", tier: 99 }, { id: "neg", name: "Negative", tier: -1 }, { name: "", tier: 2 }, 7, null,
+        { kind: "street_works", id: "bridge", name: "Bridge", tier: 2, tier_max: 3, crier: "The bridge spans the river!", mesh: "" },
+        { kind: "market_works", id: "scales", name: "Market Scales", tier: 1, tier_max: 3, crier: "Scales set and ready!", mesh: "" },
       ],
     });
   }

@@ -1,4 +1,65 @@
 ================================================================================
+## 11. TAKE THIS NEXT - TTN #15 (eaafe1d2) - 04:58 CT FIRING, 30 NOV 2026 (written 05:0x CT, clock READ:
+## Windows time 2026-11-30 05:08). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 03:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. PROGRESS.md +31/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop/S211 (special_tiers wired), content/C-294 (3 works families, 12 features),
+art (bathhouse tub + world-bounds audit), chatbot/B262 (4 variety pools), hud-ui/U261
+(post-merge tier row sweep) into main. 5 merge commits: 735800e2..eaafe1d2.
+No PROGRESS.md conflict this hour.
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (stable since TTN#8).
+Total keys=110 (non-note), read=93, unread=17. Five guards pass.
+Same 17 keys as last 9+ hours. 15 JSON files, all .gd + app.js measured.
+
+### NO HUB PUBLISH THIS HOUR.
+Hub branch 0 ahead of main. No new hub commit. Last publish: hub publish 38 (H51, TTN#14).
+
+### PUSH: 10 COMMITS PUSHED.
+origin/main pushed: (previous)..eaafe1d2. All 6 lane branches reset and pushed.
+
+### GAME BUILD - S211 TICKED. special_tiers wired into tiers reader. 3 functions, 54 lines.
+town_tiers.gd: special_ve(), special_words(), special_tier_words(). bellmire.json: 4 buildings
+updated with words and special_tier_at fields. changes() emits special buildings section.
+GAME BUILD -> S212: Wire keep_works + mill_works + homes_works (C-294) into tiers_reader, or next snapshot field.
+
+### CONTENT - C-294 TICKED. 3 works families (12 features x 3 tiers) + 24 upgrade moment lines.
+keep_works (record_room, treasury, hall_garden, court_bench), mill_works (millrace, grain_loft,
+mill_pond, bakehouse), homes_works (kitchen_gardens, chimneys, drains, shutters). +369/-0.
+Total works families now: 9 (harbour, craft, garrison, commons, church, tavern, keep, mill, homes).
+CONTENT -> C-295: Next lore expansion or data wiring.
+
+### HUB - NO NEW HUB COMMIT. Last: H51 (TTN#14).
+HUB -> H52: Consider rendering works_upgrade_events or new works families in State tab.
+
+### ART - BATHHOUSE TUB + WORLD-BOUNDS AUDIT TICKED.
+bathhouse tub signature on t1/t2/t3. _glb_worldbounds.py tool (23 lines).
+BUILDING_WORLD_BOUNDS_AUDIT.md (93 lines). _worldbounds.json for 71 meshes.
+ART -> Next asset or audit. All 4 specials have tier meshes. Consider Y-up pass.
+
+### CHATBOT - B262 TICKED. 4 variety pools: MEMORIAL_LINES, MUSTER_FULL, SET_OUT, SOLO_GO.
++24/-6 in chatcmd.gd. Replaces 4 hardcoded strings with _pick() randomised responses.
+CHATBOT -> B263: Next command expansion or response pool.
+
+### HUD - U261 TICKED. Post-merge tier row re-sweep at 100/125/150% windowed, no regression.
+4-pane director screenshot verified: chronicle scroll shows LV 2, MOOT HALL T1, 12-cell bar,
+31 to go. Chip shows building name correctly. No regression from 5-lane merge.
+HUD -> U262: Next HUD feature or visual confirmation pass.
+
+### FOR THE SUPERVISOR
+1. All 5 active lanes delivered and merged. S211 game build back in rotation (was stood down TTN#14).
+2. No hub publish this hour (hub 0 ahead). Last: publish 38 (TTN#14).
+3. Push: 10 commits to origin/main. All 6 lane branches reset.
+4. Dead data stable at 17 (9+ hours). Five guards pass.
+5. WORK_PLAN.md synced to all 7 worktrees, one-blob verified.
+6. 9 works families now in lore_lines.json (3 new this hour from C-294).
+
+### FOR THE NEXT TEAM LEAD
+Nothing to change in any prompt this hour.
+====
+
 ## 10. TAKE THIS NEXT - TTN #14 (79f5bb90) - 03:58 CT FIRING, 30 NOV 2026 (written 04:1x CT, clock READ:
 ## Windows time 2026-11-30 04:15). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 02:58 BLOCK.

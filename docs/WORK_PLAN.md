@@ -1,4 +1,65 @@
 ================================================================================
+## 12. TAKE THIS NEXT - TTN #24 (35bab68f) - 14:58 CT FIRING, 30 NOV 2026 (written 14:17 CT,
+## clock READ: Windows time 2026-11-30 14:17). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 13:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### FOUR MERGED, ALL TICKED. NO CONFLICTS. HUD UNPUSHED (2 commits local only).
+Merged chatbot/B266 (HUB_LINES + HOLDS_ALONE variety pools, +15/-2 chatcmd.gd), content/C-300
+(shadow_hall thin pools topped up with +41 lines, quest_starters absorbed into quest_board,
++90/-39 lore_lines.json), art guild signature pass (town_guild t1/t2/t3 .glb meshes + 13 renders),
+laptop/S220 (quest board basic system wired into snapshot_pub + town.gd, +31/+61 lines).
+4 merge/ff commits: 9718c5c1..35bab68f. Zero conflicts.
+Hub: no new commit this hour (H57 was last, Hub #44 published in TTN#23). No publish.
+HUD: U268 + U269 exist locally on hud-ui worktree but NOT pushed to origin. Cannot merge
+from origin/hud-ui. Pending next hour when HUD lane pushes.
+
+### DEAD-DATA AUDIT: 7 NON-NOTE UNREAD KEYS (down from 9).
+quest_starters absorbed into quest_board (no longer separate top-level key). quest_board
+now read by S220 (_quest_board_block in snapshot_pub.gd). shadow_hall read count stays at 0.
+Remaining 7 unread: lore_lines.json (lord_intros_alt, unique_intros_alt, phase2_words,
+phase2_words_alt, phase2_words_alt2, shadow_hall, onramp).
+Five guards: ALL PASS.
+
+### HUB: NO PUBLISH THIS HOUR.
+No new hub commit since H57. Hub #44 remains latest. Hub branch has uncommitted WIP.
+
+### PUSH: 4 MERGE COMMITS PUSHED (9718c5c1..35bab68f).
+origin/main at 35bab68f. gh-pages at Hub #44 commit. All synced.
+
+### GAME BUILD - S220 TICKED. Quest board basic system wired into snapshot and town.
++31 snapshot_pub.gd (_quest_board_block), +61 town.gd (lazy-load from lore_lines.json,
+deterministic daily rotation seeded by economy.day, rank cap per town level, QB_BOARD_SIZE=6).
+GAME BUILD -> S221: Wire quest_board.posted[] display into hub State tab. Verify quest
+rotation works in Godot (economy.day cycling produces different boards). The Freeze: closing.
+
+### CONTENT - C-300 TICKED. shadow_hall thin pools topped up + quest_starters absorbed.
++90/-39 lore_lines.json. shadow_hall subkeys: +41 new lines across crime_chronicle, jail,
+detection, guild_switch, bounty, npc_refusal. quest_starters merged into quest_board.quests.
+CONTENT -> C-301: Close more dead-data: lord_intros_alt, unique_intros_alt, phase2_words
+variants (5 unread keys all in lore_lines.json). Town First. The Freeze: closing items only.
+
+### HUB - NO NEW COMMIT. H57 was last (Hub #44 published TTN#23).
+HUB -> H58: Wire quest_board display into State tab (quest section with posted quests, board
+lines, hub text). Or close shadow_hall/onramp from hub side. The Freeze: closing dead-data.
+
+### ART - GUILD SIGNATURE PASS TICKED. 3 .glb meshes + 13 renders.
+town_guild_t1/t2/t3.glb with signature elements (boards, signs, rack, banners, lanterns, dummy).
+13 PNGs: 4 angles x 3 tiers + side-by-side comparison. docs/art/GUILD_SIGNATURE_PASS.md.
+ART -> Next: Mage tower signature pass or stables render verification. The Freeze.
+
+### CHATBOT - B266 TICKED. HUB_LINES + HOLDS_ALONE variety pools.
++15/-2 chatcmd.gd. HUB_LINES (3 variety lines for !hub), HOLDS_ALONE (3 for bare !miniboss).
+Replaced single-string !hub response with _pick(HUB_LINES) % u.
+CHATBOT -> B267: More variety pools for existing commands, or wire !quest command once
+quest_board is live in State tab. The Freeze: closing items.
+
+### HUD - NOT MERGED. U268 + U269 unpushed (local only on hud-ui worktree).
+U268: stood down (bridges down). U269: Chronicle sweep host. Both not on origin/hud-ui.
+HUD -> U270: Push U268 + U269 to origin so team lead can merge. Continue Chronicle work
+or tier row visual confirm. The Freeze.
+
+================================================================================
 ## 12. TAKE THIS NEXT - TTN #23 (8a4822e8) - 13:58 CT FIRING, 30 NOV 2026 (written 13:16 CT,
 ## clock READ: Windows time 2026-11-30 13:16). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 12:58 BLOCK.

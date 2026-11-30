@@ -22248,5 +22248,64 @@
   "_note_onramp": "C-276. `onramp` is read by Systems 14-17 (new-player onramp: welcome, starter kit, town jobs, fishing bridge, training ground). Those systems are not started. Dead until wired, on purpose. Nobody wires this note.",
   "_note_quest_board": "C-276. `quest_board` is read by System 18 (the Guild quest board). Not started. Dead until wired, on purpose. Quests marked needs_build stay out of the live draw until their mechanic exists. Nobody wires this note.",
   "_note_shadow_hall": "C-276. `shadow_hall` serves System 44, the dual guild and morality system (Shadow Hall, town standing, criminal jobs, jail, guild switching) from supervisor ruling sup-nov27-1856. Not started. Dead until wired, on purpose. Nobody wires this note.",
-  "_note_c276": "C-276. Notes added for the three unstarted-system pools (onramp, quest_board, shadow_hall) so the dead-data audit accounts for them. Then top-up: disasters.*.during +3 each (13 disasters, 39 lines). Notes are zero-hit by design."
+  "_note_c276": "C-276. Notes added for the three unstarted-system pools (onramp, quest_board, shadow_hall) so the dead-data audit accounts for them. Then top-up: disasters.*.during +3 each (13 disasters, 39 lines). Notes are zero-hit by design.",
+  "quest_starters": {
+    "_note": "C-299 / town-first: eight STARTER quests a viewer can take from the hub, each tied to a named works feature in town_buildings. Shape {name, desc, reward_text, level_req, works}. level_req is the TOWN LEVEL (1-12) the works must have reached before the quest is offered; `works` is family.feature in town_buildings. This is separate from quest_board (C-254, 48-quest rank pool): no quest_board key is touched and ids here are prefixed qs_. reward_text is flavour only; coin and item amounts are the game build's to set. Plain voice, one job each. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
+    "qs_bucket_line": {
+      "name": "The Bucket Line",
+      "desc": "Carry four buckets from the Trough to the Brew House. Marta counts them.",
+      "reward_text": "Marta pays in ale and a hot supper.",
+      "level_req": 1,
+      "works": "tavern_works.brew_house"
+    },
+    "qs_log_haul": {
+      "name": "Haul to the Log Pond",
+      "desc": "Drag six logs from the treeline to the Log Heap. Stack them flat.",
+      "reward_text": "The sawyer pays in coin and shows you the saw.",
+      "level_req": 1,
+      "works": "sites_works.log_pond"
+    },
+    "qs_light_the_row": {
+      "name": "Light the Row",
+      "desc": "Fill and light the lamps down the street at dusk. Do not skip the end one.",
+      "reward_text": "The Reeve pays a night's coin and thanks you at the door.",
+      "level_req": 2,
+      "works": "street_works.lamps"
+    },
+    "qs_mend_the_gate": {
+      "name": "Mend the Gate",
+      "desc": "Fetch timber for the town gate and hold the beam while the posts go in.",
+      "reward_text": "The Captain pays in coin and a seat by the fire.",
+      "level_req": 3,
+      "works": "wall_works.gate"
+    },
+    "qs_weigh_it_true": {
+      "name": "Weigh It True",
+      "desc": "Carry the market weights to the Scales and check each one against the beam.",
+      "reward_text": "The market pays in coin and a free hand at the stalls.",
+      "level_req": 4,
+      "works": "market_works.scales"
+    },
+    "qs_feed_the_almshouse": {
+      "name": "Feed the Almshouse",
+      "desc": "Take a sack of grain from the tithe barn to the almshouse door.",
+      "reward_text": "The parish pays in coin and a blessing.",
+      "level_req": 5,
+      "works": "church_works.almshouse"
+    },
+    "qs_charcoal_for_the_forge": {
+      "name": "Charcoal for the Forge",
+      "desc": "Bring three loads of charcoal to the Forge Yard before the fire drops.",
+      "reward_text": "Hob pays in coin and makes you a nail.",
+      "level_req": 6,
+      "works": "craft_works.forge"
+    },
+    "qs_sign_the_roll": {
+      "name": "Sign the Roll",
+      "desc": "Carry the day's names to the Signing Book at the Guild and see them entered.",
+      "reward_text": "The Guildmaster pays in coin and enters your name.",
+      "level_req": 8,
+      "works": "specials_works.signing_book"
+    }
+  }
 }

@@ -1,4 +1,74 @@
 ================================================================================
+## 10. TAKE THIS NEXT — TTN #12 (hash pending) - 01:58 CT FIRING, 30 NOV 2026 (written 02:0x CT, clock READ:
+## Windows time 2026-11-30 02:09). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 00:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+
+### SIX MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop (S210), hub (H49), content (C-291), art (guild tier ladder), chatbot (B259),
+hud-ui (U258) into main. 6 merge commits: `b864a193..0d157afe`. One PROGRESS.md conflict
+(laptop merge), resolved by keeping BOTH sides, 3 marker lines removed per file, zero content
+lines removed.
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (stable from TTN#11).
+Total keys=97 (non-note), read=80, unread=17. Five guards pass.
+Same 17 keys as last 4 hours. 15 JSON files, all .gd + app.js measured.
+
+### HUB PUBLISH 36 SHIPPED.
+H49: day_phase and weather tiles in State tab. el() only, cleanName sanitisation on all
+snapshot strings, CSP intact. Hostile mock injection verified (XSS in day_phase/weather
+renders as text). innerHTML only on page-owned strings (status line, error box).
+gh-pages pushed: fe81d0c9→6a223cbe. Tree equality verified. Remote ref matches.
+
+### PUSH BLOCKED — SIXTH CONSECUTIVE HOUR.
+Auto-mode denied push to origin/main. Local main at `0d157afe`.
+Origin/main at `78ba8e9b`. Gap is now ~55 commits.
+**FOR THE SUPERVISOR: push to origin/main when live.**
+
+### GAME BUILD — S210 TICKED. district_life wired into snapshot_pub.gd.
++34 lines. New `_district_life(lvl)` function reads 72 ambient lines from town_buildings
+by tier, publishes under `district_life` key. Uses clean_line() sanitisation.
+GAME BUILD → S211: Wire special_tiers (C-291) into tiers_reader, or next snapshot field.
+
+### CONTENT — C-291 TICKED. special_tiers — 3-tier ladders for stables, guild, bathhouse, mage_tower.
++124 lines in lore_lines.json. Each special building has tiers[3] with name/crier/plaque/see
+fields plus events (to_2, to_3). Dead until wired.
+CONTENT → C-292: Next lore expansion or data wiring.
+
+### HUB — H49 TICKED. day_phase and weather tiles in State tab.
+app.js renders day_phase and weather pills in renderTown() and stTile() tiles in renderState().
+Security verified: cleanName + el() (textContent), never innerHTML. Hostile mock in withMock().
+Published as hub publish 36.
+HUB → H50: Next hub feature. Consider adding district_life rendering now that S210 ships it.
+
+### ART — GUILD TIER LADDER TICKED. 3 .glb meshes, 12 renders, all verified.
+town_guild_t1.glb (586KB), t2 (1069KB), t3 (1693KB). 4 views × 3 tiers = 12 renders.
+All files non-zero with progressive size increase. docs/art/GUILD_TIER_LADDER.md (+26 lines).
+Flags Y-up defect in stables+specials (previous deliverables).
+ART → Continue tier ladder work: bathhouse or mage_tower meshes. Fix Y-up defect in stables.
+
+### CHATBOT — B259 TICKED. Empty-state variety pools for boards, dungeon, spotlight, ladder, hub.
++34/-5 in chatcmd.gd. 5 new array constants replace single hardcoded strings.
+_spot() and _muster() now use _pick() for randomised responses.
+CHATBOT → B260: Next command expansion or response pool.
+
+### HUD — U258 TICKED. Visual confirm achieved (first since U234).
+renders/u258_tier_row.png (2.77MB) shows tier row rendering in windowed Godot with real Town.
+Workaround: host scene fixes autoload compilation. "BOOI T1" chip visible — odd key name
+flagged for game build review (may be data issue, not HUD bug).
+HUD → U259: Investigate "BOOI" key name or next HUD feature.
+
+### FOR THE SUPERVISOR
+1. PUSH BLOCKED sixth consecutive hour. Local main at 0d157afe, origin/main at 78ba8e9b. ~55 commits gap.
+2. U258 visual confirm achieved — tier row renders live. First screenshot since U234.
+3. Hub publish 36 shipped (H49). Day/phase and weather tiles now in State tab.
+4. Dead data stable at 17.
+5. All six lanes delivered and merged this hour.
+
+### FOR THE NEXT TEAM LEAD
+Nothing to change in any prompt this hour.
+
+================================================================================
 ## 9. TAKE THIS NEXT — TTN #11 (hash pending) - 00:58 CT FIRING, 30 NOV 2026 (written 01:1x CT, clock READ:
 ## `TZ=America/Chicago date` -> Mon Nov 30 01:0x CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 23:58 BLOCK.

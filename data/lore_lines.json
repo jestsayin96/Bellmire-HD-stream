@@ -21554,44 +21554,55 @@
         "theft": [
           "{hero} was caught lifting from {shop}. The guard has {hero}.",
           "{hero} had a hand in {shop}'s till. The watch had {hero}'s collar.",
-          "{shop} saw it. {hero} is in a cell."
+          "{shop} saw it. {hero} is in a cell.",
+          "{hero} was caught with {shop}'s coin in a boot. The guard counted it twice."
         ],
         "sabotage": [
           "{hero} was caught at {shop}'s door with a tool. The guard has {hero}.",
-          "Someone had been at {shop}. They found {hero} by the mud on the boots."
+          "Someone had been at {shop}. They found {hero} by the mud on the boots.",
+          "{hero} was found at {shop} with a crowbar and no reason. The guard has {hero}."
         ],
         "poison": [
           "{hero} was taken at the well with a vial. The town is not pleased.",
-          "The guard caught {hero} in the grain store. Nobody is calling it an accident."
+          "The guard caught {hero} in the grain store. Nobody is calling it an accident.",
+          "{hero} was seen near the stores with a vial. The watch did not need more."
         ],
         "raid": [
           "{hero} was seen fighting with the raiders. The wall has {hero} now.",
-          "{hero} was taken on the wrong side of the gate."
+          "{hero} was taken on the wrong side of the gate.",
+          "{hero} was caught holding the gate for the raiders. The guard has {hero}."
         ],
         "smuggle": [
           "{hero}'s cart was opened at the gate. The guard did not like turnips today.",
-          "{hero} was stopped on the east road with a sack. The sack was opened."
+          "{hero} was stopped on the east road with a sack. The sack was opened.",
+          "{hero} was stopped at the gate. The false-bottomed crate gave it away."
         ]
       },
       "escaped": {
         "theft": [
           "Something is missing from {shop}. Nobody saw who.",
-          "{shop} counted twice and came up short."
+          "{shop} counted twice and came up short.",
+          "{shop} found the lock sprung and the shelf light. Nobody saw who."
         ],
         "sabotage": [
           "{shop} found something broken this morning. Nobody saw who.",
-          "A hinge gave way at {shop}. It had help."
+          "A hinge gave way at {shop}. It had help.",
+          "{shop}'s cart had a cracked axle by morning. The guard is asking who."
         ],
         "poison": [
           "The well tastes wrong. The town is talking.",
-          "The stores are spoiled. The guard doubles the watch."
+          "The stores are spoiled. The guard doubles the watch.",
+          "Half the town is sick. The guard is asking who was at the well."
         ],
         "raid": [
           "The raiders had a friend on the inside. The guard is asking who.",
-          "The gate was open when it should not have been."
+          "The gate was open when it should not have been.",
+          "The raiders knew the way in. Somebody drew them a map."
         ],
         "smuggle": [
-          "A cart went out. A cart came back. The guard saw turnips."
+          "A cart went out. A cart came back. The guard saw turnips.",
+          "A crate crossed the east road in the dark. The guard found only the wheel-marks.",
+          "The gate-sergeant found a coin where a toll should be. He kept quiet."
         ]
       },
       "alert": {
@@ -21603,57 +21614,72 @@
     "jail": {
       "enter": [
         "{hero} is put in a cell. The door is iron. The bench is cold.",
-        "The key turns. {hero} sits."
+        "The key turns. {hero} sits.",
+        "{hero} is walked to the cells. The guard says nothing the whole way."
       ],
       "idle": [
         "A drip. A rat. The guard whistling.",
         "Three minutes is a long time in a cell.",
-        "The bench is the only furniture. {hero} has tried all of it."
+        "The bench is the only furniture. {hero} has tried all of it.",
+        "The cell is four paces long. {hero} has walked it six times.",
+        "Somewhere above, a bell. Nothing else."
       ],
       "confiscate": [
         "Everything {hero} carried goes on the table. Gold to the treasury. Gear to the shops.",
-        "The guard empties {hero}'s pack. The town will use it well."
+        "The guard empties {hero}'s pack. The town will use it well.",
+        "The guard sorts {hero}'s things into two piles. {hero} is not offered either."
       ],
       "release": [
         "The door opens. {hero} walks out lighter.",
-        "{hero} is let out. The guard says nothing. His look says enough."
+        "{hero} is let out. The guard says nothing. His look says enough.",
+        "The guard unlocks the door and looks the other way. {hero} goes."
       ],
       "safe_house": [
         "A word to the right man and the cell is shorter.",
-        "Somebody at the Hall made a call. {hero} walks early."
+        "Somebody at the Hall made a call. {hero} walks early.",
+        "A coin changed hands upstairs. The key turns early for {hero}."
       ],
       "stored_safe": [
-        "Everything in the Hall's boxes stays. Everything in the pack does not."
+        "Everything in the Hall's boxes stays. Everything in the pack does not.",
+        "The Hall's boxes are the Hall's. The guard does not have the key.",
+        "What {hero} left in the Hall is still there. What {hero} carried is not."
       ]
     },
     "npc_refusal": {
       "smith": [
         "I'll not forge for you. I counted my swords.",
-        "Take it elsewhere. My iron is not for you."
+        "Take it elsewhere. My iron is not for you.",
+        "The forge is cold to you. Go away."
       ],
       "tavern": [
         "We're full. We're always full, for you.",
-        "Not here. Marta's orders."
+        "Not here. Marta's orders.",
+        "No ale for you. Marta has not forgotten."
       ],
       "apothecary": [
         "I know who took the shelf. Out.",
-        "No potions for thieves."
+        "No potions for thieves.",
+        "The shelf is empty for you. It was not before you came."
       ],
       "general": [
         "Shop is closed. For you it is closed.",
-        "The counter stays shut. Come back when you have earned it."
+        "The counter stays shut. Come back when you have earned it.",
+        "Nothing for sale today. Not to you."
       ],
       "healer": [
         "I'll not mend you today. Ask the Sexton.",
-        "The healer's hands are full. Of you, especially."
+        "The healer's hands are full. Of you, especially.",
+        "Find someone who will. I will not."
       ],
       "inn": [
         "The room is let. Every room.",
-        "The innkeeper's not in. Not for you."
+        "The innkeeper's not in. Not for you.",
+        "No bed. No floor. Try the stable."
       ],
       "guard": [
         "Move along. Now.",
-        "Do not make me find a reason."
+        "Do not make me find a reason.",
+        "I have my eye on you. Walk on."
       ],
       "rebuild": [
         "Do a good turn and we'll talk.",
@@ -21662,25 +21688,30 @@
       ],
       "returned": [
         "Doors open, slowly. Don't push it.",
-        "Back in good graces. Do not waste it."
+        "Back in good graces. Do not waste it.",
+        "You may come in. Wipe your feet."
       ]
     },
     "detection": {
       "start": [
         "{hero} slips toward {shop}. The street is quiet. Mostly.",
-        "{hero} waits for the lamp-lighter to pass."
+        "{hero} waits for the lamp-lighter to pass.",
+        "{hero} keeps to the wall. {shop} is two doors on."
       ],
       "slipped": [
         "{hero} was out the door before anyone looked up.",
-        "Nobody saw. Nobody ever does, till they do."
+        "Nobody saw. Nobody ever does, till they do.",
+        "{hero} was gone before the dog woke."
       ],
       "close": [
         "{hero} was a breath from caught. A cat saved them.",
-        "A shout. A lantern. {hero} was already gone."
+        "A shout. A lantern. {hero} was already gone.",
+        "A door opened. {hero} was behind the barrel. Just."
       ],
       "spotted": [
         "A cry goes up. {hero} runs.",
-        "The watch turns the corner. {hero} is too slow."
+        "The watch turns the corner. {hero} is too slow.",
+        "A whistle. A lamp. {hero} has been seen."
       ],
       "class": {
         "rogue": "A rogue's hands are quiet.",
@@ -21691,23 +21722,28 @@
     "guild_switch": {
       "join_guild": [
         "{hero} signs the Guild roll. The ink is dry by supper.",
-        "The Guild takes {hero}. A boot-room, a board, a fair day's pay."
+        "The Guild takes {hero}. A boot-room, a board, a fair day's pay.",
+        "{hero} takes the Guild oath. The Guild has a bed and a board for it."
       ],
       "join_shadow": [
         "{hero} goes through the cellar door and does not come back the same way.",
-        "{hero} is a member of the Shadow Hall. It is not written down."
+        "{hero} is a member of the Shadow Hall. It is not written down.",
+        "{hero} takes the cellar stair. Somebody bolts the door behind."
       ],
       "leave_guild": [
         "{hero} hands back the Guild badge. The Guildmaster does not look up.",
-        "The Guild remembers {hero}'s name. It will remember it a while."
+        "The Guild remembers {hero}'s name. It will remember it a while.",
+        "{hero} turns in the badge. The Guildmaster files it and says nothing."
       ],
       "leave_shadow": [
         "{hero} walks out of the Hall. Nobody stops them. Nobody forgets.",
-        "The Hall lets {hero} go. The Hall keeps a ledger."
+        "The Hall lets {hero} go. The Hall keeps a ledger.",
+        "{hero} climbs out of the cellar. The lamp is put out behind."
       ],
       "rejoin": [
         "Back again. That costs. Gold, and a little standing.",
-        "The door opens a crack. The price has gone up."
+        "The door opens a crack. The price has gone up.",
+        "The old door is still there. It is a heavier door now."
       ],
       "remembers": "The guild you left remembers. Coming back costs gold and standing.",
       "both": "No hero stands in both. Pick a door."
@@ -21715,23 +21751,28 @@
     "bounty": {
       "assigned": [
         "The Hall has a name for {hero}. Same rank. Same weight.",
-        "{hero} is given a name. The Hall does not say why."
+        "{hero} is given a name. The Hall does not say why.",
+        "A name is passed to {hero} across the table. Same rank. No reasons."
       ],
       "warning": [
         "A chill. Somebody is looking for you.",
-        "{hero} feels a stare in the dark. Wise heroes listen."
+        "{hero} feels a stare in the dark. Wise heroes listen.",
+        "A shape at the end of the lane. {hero} would be wise to move."
       ],
       "success": [
         "{hero} came out of the scar alone. The mark did not.",
-        "The Hall is one name lighter."
+        "The Hall is one name lighter.",
+        "{hero} did the job. The Hall will not say the name again."
       ],
       "defended": [
         "{hero} was ready. The one who came for them was not.",
-        "An attempt, a fight, a hero still standing. The Guild will hear of it."
+        "An attempt, a fight, a hero still standing. The Guild will hear of it.",
+        "{hero} saw it coming. The one who came did not see the end of it."
       ],
       "failed": [
         "{hero} went in after a name and came out with a limp.",
-        "The mark was better than the Hall said."
+        "The mark was better than the Hall said.",
+        "{hero} reached the mark and lost the fight. The Hall is not pleased."
       ]
     },
     "hub_text": {
@@ -22307,5 +22348,6 @@
       "level_req": 8,
       "works": "specials_works.signing_book"
     }
-  }
+  },
+  "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note."
 }

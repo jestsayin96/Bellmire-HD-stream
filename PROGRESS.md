@@ -1,3 +1,12 @@
+## C-300 - 2026-11-30 13:4x CT - SHADOW HALL THIN POOLS TOPPED UP (CONTENT)
+- Row: TTN#23 CONTENT -> C-300 "write content for shadow_hall or onramp (both unread, closing dead-data)". Both keys were already complete (C-255, C-257); the dead part is the missing reader, not missing words. Under The Freeze I added no new key and instead topped up the thinnest shadow_hall pools.
+- ADDED +41 lines, all appended inside existing lists in shadow_hall: crime_chronicle caught (+1 x5 crimes) and escaped (+1 x4, smuggle +2, 1 -> 3), jail (enter, idle x2, confiscate, release, safe_house +1; stored_safe +2, 1 -> 3), detection x4, guild_switch (5 lists), bounty x5, npc_refusal (7 trades + returned). Tokens {hero} {shop} only. Plain voice.
+- Plus `_note_c300` at top level (zero-hit by design).
+- Additive only: every pre-existing key and list entry compares equal after json round-trip (diff shows ~39 touched lines only because each list's old last entry gains a comma). All data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. Same readers as C-265 _note_wiring: game build for crime/jail/detection/bounty events, hub for hub_text and standing. Nobody wires _note_c300.
+- Clock: Windows time 2026-11-30 13:23 CT at start.
+
 ## C-296 - 2026-11-30 10:20 CT - FREEZE CLOSE-OUT AUDIT OF THE WORKS FAMILIES AND MINIBOSS FEED (CONTENT, NO DATA CHANGE)
 - Row: TTN#19 (09:58 CT), CONTENT -> C-296: "Check FREEZE list. Close items rather than add new ones." Nothing open in lane, so audited rather than invented.
 - AUDIT (town_buildings in lore_lines.json): 14 *_works families (wall, street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes, sites, specials), every feature has exactly 3 tiers. 108 crier+plaque rows across the works tiers and the four works_upgrade_events blocks. Longest crier <=130, no duplicate criers.

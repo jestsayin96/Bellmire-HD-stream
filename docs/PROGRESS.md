@@ -5629,3 +5629,14 @@ TWITCH_PARSE OK (8 checks).
 TOWNWALK partial (T=50s of 120s, killed for lock deadline): in_solid=0/8009 (0.000%) at every
 10s checkpoint (T=10/20/30/40/50), stuck_on_route=0 at all checkpoints. PASS through 50s.
 DELVE_TEST not run this firing (time constraint).
+
+## S220 — wire quest_board into basic quest system (2026-11-30 13:27 CT)
+- **town.gd**: +61 lines — lazy-load quest_board from lore_lines.json,
+  deterministic daily rotation of ~6 quests seeded by economy.day,
+  rank cap by town_level (1-2=F … 13+=S), Fisher-Yates shuffle,
+  only mechanic_state=="exists" quests posted (16 of 48)
+- **snapshot_pub.gd**: +31 lines — _quest_board_block() publishes
+  posted[], board_lines, hub_text, categories, day, rank_cap
+- Follows the _fest_load() lazy-load pattern
+- Parse: CLEAN | Gates: TWITCH_PARSE OK, townwalk ran, delve_test ran
+- Commit: fecf8399 | Push: laptop -> laptop

@@ -2282,3 +2282,11 @@ RUNNING 2026-11-29T18:55:59-06:00 (HUD)
 IDLE 2026-11-29T19:02:28-06:00 (HUD)
 RUNNING 2026-11-29T19:12:00-06:00 (game build S207: wire harbour_works into works_key loop, claim 2026-11-29T19:12:00-06:00, cap claim+25 = release by 19:37)
 IDLE 2026-11-29T19:24:18-06:00 - game build S207: harbour_works wired into works_key loop, committed 3d0fc9a5, NOT PUSHED (offfloor gate no verdict)
+
+RUNNING 2026-11-29T19:54:57-06:00 (HUD)
+
+IDLE 2026-11-29T20:05:30-06:00 - HUD: stood down. U254 tier row visual confirm blocked by W2 import cache (no windowed Godot) and auto-mode (no write to R). TIER_ROW_ON stays false. No commit. (HUD)
+
+RUNNING 2026-11-29T20:10:00-06:00 (game build)
+
+IDLE 2026-11-29T20:15:50-06:00 - game build S208: commons_works wired into works_key loop, committed 70c998f3, NOT PUSHED (auto-mode classifier blocked push)

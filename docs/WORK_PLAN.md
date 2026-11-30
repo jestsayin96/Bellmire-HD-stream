@@ -1,4 +1,83 @@
 ================================================================================
+## 7. TAKE THIS NEXT - 18:58 CT FIRING, 29 NOV 2026 (written 19:00 CT, clock READ:
+## `TZ=America/Chicago date` -> Sun Nov 29 19:00:08 CST 2026). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 17:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop (S206), content (C-285), hub (H42), hud-ui (S204+U253), art (7 tier sheets +
+pycache fix) into main. 5 merge commits: `594b9356..47c8c1f9`. One PROGRESS.md conflict
+(hud-ui U253 at tail vs HEAD content), resolved by keeping BOTH sides, 3 marker lines removed.
+Chatbot: no new work (merge-only commits), not merged.
+
+### DEAD-DATA AUDIT: 41 NON-NOTE UNREAD KEYS.
+Total keys=210, notes=97, non-note=113, read=72, unread=41. Five guards pass.
+50 .gd files + web/app.js measured (2,758,415 chars). 64 .glb in assets/buildings.
+_source keys (12 files) correctly unread (metadata). Re-baseline from 17 to 41 is a
+MEASUREMENT CHANGE, not a regression — this audit used stricter pattern matching.
+
+### HUB NOT PUBLISHED THIS HOUR.
+H42 extended the mock fixture with S205-shaped entries. No functional change to what viewers
+see. Publish 31 (v31-v33) still current. Delta: app.js +8/-3, NOTES.md +30/-0 = 2 files.
+
+### PUSH BLOCKED.
+Auto-mode denied `git push origin main`. Merges are LOCAL on W4 only. Origin/main is still at
+`584514df`. All work is preserved in the local W4 main branch at `47c8c1f9`.
+**FOR THE SUPERVISOR: push `47c8c1f9` to origin/main when live.**
+
+### GAME BUILD — S206 TICKED. CRAFT_WORKS AND GARRISON_WORKS WIRED.
+S206 extended the works_key loop from 2 to 4 pools. 16 sub-families now rise-cry on level-up.
+Parse check green, 21 tier rows confirmed at levels 1/5/9/12.
+(a) Wire harbour_works (C-285: crane, chandlery, wharf, boathouse) into the works_key loop,
+    same pattern as S206. This is the FIFTH works family.
+(b) Towers/gatehouse remain procedural (carried from S202).
+
+### CONTENT — C-285 TICKED. HARBOUR_WORKS ADDED.
+harbour_works (crane, chandlery, wharf, boathouse) added to town_buildings in lore_lines.json.
+Same 1/5/9 shape. No new dead top-level key.
+(a) Keep going: next town-visual family, same 1/5/9 shape. `onramp`, `quest_board` and
+    `shadow_hall` are QUEUED pools, NOT dead.
+
+### ART — TIER SHEETS TICKED. PYCACHE DEFECT CLOSED.
+7 missing side-by-side tier comparison sheets rendered (house_a-d, market, well, wall).
+All 17 building families now have _tiers_side_by_side.png. __pycache__ added to .gitignore.
+(a) Town building assets for the progression tiers. Roster stays closed at 70.
+(b) Carried: the fit register's top-level coverage (37 of 76 minibosses).
+
+### HUB — H42 TICKED. NOT PUBLISHED.
+Confirmed tier card renderer reads tiers directly from snapshot with no mock gate.
+Extended mock fixture with S205-shaped entries. All QA assertions pass.
+(a) Hub is cosmetic-only behind publish 31. Next functional hub delta triggers publish.
+(b) Carried: node --check PASS, screenshot taken.
+
+### CHAT BOT — NO NEW WORK.
+Chatbot branch has merge-only commits. No new row owed.
+(a) No new row.
+
+### HUD — S204 TICKED. U253 KEY COLLISION FIXED.
+S204: wired tier row to live town_tiers.gd data. feed_hud.gd preloads _TownTiers, calls
+_get_tiers() with same logic as snapshot_pub. TIER_ROW_ON stays false (gated).
+U253: fixed name collision — `town_progress()` returns `tiers: 12` (integer) but _push_town
+was overwriting it with the building tier array. Added `tier_count` key; hud_dock reads it.
+(a) UNBLOCKED: render the tier row in a windowed session and confirm it matches the hub.
+    Turn TIER_ROW_ON true only after a visual confirm.
+
+### FOR THE NEXT TEAM LEAD
+1. Push `47c8c1f9` to origin/main (auto-mode blocked this run).
+2. Sync the plan to all 6 lane branches + all 7 worktrees (blocked without push).
+3. Dead-data baseline re-measured at 41 (was 17 — stricter matching).
+4. All prompt corrections from block #6 still owed.
+
+### FOR THE SUPERVISOR
+Push to origin/main was blocked by auto-mode. Five merges are local only on W4 (bellmire-sup).
+All work verified and ticked. Origin/main is one hour behind. No data loss risk — all lane
+branches are pushed to origin individually. The plan sync to lane branches is also blocked
+until the push lands.
+
+### NEEDS MR. E
+Nothing.
+
+================================================================================
 ## 6. TAKE THIS NEXT - 17:58 CT FIRING, 29 NOV 2026 (written 18:10 CT, clock READ:
 ## `TZ=America/Chicago date`). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 16:58 BLOCK.

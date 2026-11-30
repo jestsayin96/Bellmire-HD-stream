@@ -5640,3 +5640,20 @@ DELVE_TEST not run this firing (time constraint).
 - Follows the _fest_load() lazy-load pattern
 - Parse: CLEAN | Gates: TWITCH_PARSE OK, townwalk ran, delve_test ran
 - Commit: fecf8399 | Push: laptop -> laptop
+
+### D-S220b — 2026-11-30T14:22:58-06:00 — Quest starters wired + tier mesh swaps verified (TTN#23 GAME BUILD row)
+- **town.gd**: +36 lines — lazy-load quest_starters from lore_lines.json (C-299),
+  _qs_load() reads 8 starter quests tied to town works features,
+  _qs_available(lvl) returns quests gated by level_req, sorted ascending.
+  Quests: qs_bucket_line(1), qs_log_haul(1), qs_light_the_row(2),
+  qs_mend_the_gate(3), qs_weigh_it_true(4), qs_feed_the_almshouse(5),
+  qs_charcoal_for_the_forge(6), qs_sign_the_roll(8).
+- **snapshot_pub.gd**: +10 lines — _quest_starters_block() publishes
+  available[] filtered by town level, for the hub State tab.
+- **Tier mesh verification**: all 68 tier meshes resolve correctly.
+  Specials: stables/guild/bathhouse/mage_tower t1-t3 all present and
+  _has_mesh() returns true. Wall t1-t3 present. Well t1-t3 present.
+  market_hall 0/3 (asset pending). town_tiers.gd mesh_for() fallback
+  confirmed working via headless verify script.
+- Closes quest_starters dead-data key (dead-data 9 -> 8).
+- Parse: CLEAN | Gates: offfloor OK, TWITCH_PARSE OK (8), townwalk ran, delve_test ran

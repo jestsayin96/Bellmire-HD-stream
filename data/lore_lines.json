@@ -19213,7 +19213,129 @@
         }
       }
     },
-    "_note_c290": "C-290 / town-first: works_upgrade_events — upgrade moment lines for all 7 works families (28 features × 2 upgrades = 56 event entries). Same shape as shop_events/landmark_events. Dead until wired."
+    "_note_c290": "C-290 / town-first: works_upgrade_events — upgrade moment lines for all 7 works families (28 features × 2 upgrades = 56 event entries). Same shape as shop_events/landmark_events. Dead until wired.",
+    "_note_c291": "C-291 / town-first: special_tiers - three-tier ladders (t1 patched, t3 established) plus to_2/to_3 upgrade moment lines for the four special buildings: stables, guild, bathhouse, mage_tower. Shape: special_tiers{id:{tiers[3]{name,crier,plaque[,see]},events{to_2,to_3}}}. `see` only on stables (art has town_stables_t1..t3.glb). Extends C-288 single-tier words. READ BY: nothing yet. Dead until wired, on purpose.",
+    "special_tiers": {
+      "stables": {
+        "tiers": [
+          {
+            "name": "The Town Stables",
+            "crier": "Four stalls, a yard and a fence. The boards are patched and the hay is borrowed.",
+            "plaque": "Shod, fed and saddled.",
+            "see": "A patched timber stable block, four open stalls, a mounting block, a plain fence and a trough."
+          },
+          {
+            "name": "The Watch Stables",
+            "crier": "Eight stalls, a tack room and a farrier's corner. The horses are brushed.",
+            "plaque": "Tack on the left.",
+            "see": "A longer timber stable block, eight stalls, a tiled roof, a tack room door, an anvil and a cobbled yard."
+          },
+          {
+            "name": "The Great Stables",
+            "crier": "Twelve stalls and a stable master with a ledger. Every horse is counted at dusk.",
+            "plaque": "Every horse counted.",
+            "see": "A stone-footed stable hall, twelve stalls, a slate roof, a cobbled riding yard and a hay loft with a crane."
+          }
+        ],
+        "events": {
+          "to_2": {
+            "crier": "The stables have been lengthened. Eight stalls now, and a smith who comes on Thursdays.",
+            "plaque": "Eight stalls."
+          },
+          "to_3": {
+            "crier": "The stable hall is stone to the knee and slate on top. The Watch rides out in a line now.",
+            "plaque": "Ride in a line."
+          }
+        }
+      },
+      "guild": {
+        "tiers": [
+          {
+            "name": "The Delvers' Guild",
+            "crier": "The Guild has a room and a book. The table is borrowed. Sign here.",
+            "plaque": "Sign the book."
+          },
+          {
+            "name": "The Delvers' Guildhall",
+            "crier": "The Guild has the whole hall. Bunks, a contract board and a locker for each name.",
+            "plaque": "Lockers are numbered."
+          },
+          {
+            "name": "The Grand Guildhall",
+            "crier": "The Guildhall has a banner, a hearth and a wall of names. The wall is already half full.",
+            "plaque": "Names on the wall."
+          }
+        ],
+        "events": {
+          "to_2": {
+            "crier": "The Guild has taken the whole hall. Every delver gets a locker and a key.",
+            "plaque": "Mind your key."
+          },
+          "to_3": {
+            "crier": "The Guildhall is finished. The banner is up and the first names are cut into the wall.",
+            "plaque": "Cut your name."
+          }
+        }
+      },
+      "bathhouse": {
+        "tiers": [
+          {
+            "name": "The Bathhouse",
+            "crier": "One tub, one boiler and a door that shuts. Wait your turn.",
+            "plaque": "One at a time."
+          },
+          {
+            "name": "The Public Baths",
+            "crier": "Three tubs, a steam room and a bench for talk. The water is changed daily.",
+            "plaque": "Water changed daily."
+          },
+          {
+            "name": "The Grand Baths",
+            "crier": "A tiled hall with a hot pool and a cold one. Half the town's business is settled here.",
+            "plaque": "Settle it here."
+          }
+        ],
+        "events": {
+          "to_2": {
+            "crier": "The bathhouse has three tubs and a steam room. The queue is shorter. The talk is not.",
+            "plaque": "Three tubs."
+          },
+          "to_3": {
+            "crier": "The baths are tiled, with a hot pool and a cold one. The Chief has been seen in both.",
+            "plaque": "Hot or cold."
+          }
+        }
+      },
+      "mage_tower": {
+        "tiers": [
+          {
+            "name": "The Mage's Tower",
+            "crier": "A mage has the top room. The stair is steep and the smoke is not discussed.",
+            "plaque": "Knock twice."
+          },
+          {
+            "name": "The Wardstone Tower",
+            "crier": "A second mage and a ring of wards on the wall. Do not touch the wall.",
+            "plaque": "Do not touch."
+          },
+          {
+            "name": "The Spire",
+            "crier": "The tower is taller than the chapel now. At night the top window changes colour.",
+            "plaque": "Look, do not stare."
+          }
+        ],
+        "events": {
+          "to_2": {
+            "crier": "The tower has a second mage and a ring of ward-stones. The dogs will not cross the yard.",
+            "plaque": "Wards set."
+          },
+          "to_3": {
+            "crier": "The tower has been raised a full storey. The top window is lit at all hours, and nobody asks.",
+            "plaque": "Higher than the bell."
+          }
+        }
+      }
+    }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

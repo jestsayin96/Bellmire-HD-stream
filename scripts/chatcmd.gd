@@ -261,6 +261,15 @@ const UNKNOWN_HELP := [
     "No !%s here. !help lists them all.",
     "No !%s is written. !help lists them all.",
 ]
+## B268: a typo within reach of a real command. Every line opens "No !word", carries
+## "did you mean !command" and closes on the pointer to !help, so the guard at the
+## feed (begins_with "No !" and contains "did you mean") and the L14 test still hold.
+## Two %s each: the viewer's word first, the nearest command second.
+const NEAR_MISS := [
+    "No !%s here - did you mean !%s? (!help lists them all)",
+    "No !%s is written - did you mean !%s? (!help lists them all)",
+    "No !%s answers here - did you mean !%s? (!help lists them all)",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -645,7 +654,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
             var shown := safe_word(verb)
             if shown == "":
                 return ""
-            out = "No !%s here - did you mean !%s? (!help lists them all)" % [shown, guess]
+            out = _pick(NEAR_MISS) % [shown, guess]
 
     _last[user_id] = now
     last_cmd[user_id] = now

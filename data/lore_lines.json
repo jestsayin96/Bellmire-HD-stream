@@ -18631,6 +18631,86 @@
           }
         ]
       }
+    },
+    "_note_c286": "C-286 / commons_works added 29 Nov 2026 19:23 CST. Same 1/5/9 shape as the other *_works families. Four features: stocks, watering_trough, notice_board, wash_house. Dead until wired by the game build into the works_key loop.",
+    "commons_works": {
+      "_note": "C-286 / town-first: WORDS for the commons' four procedural features, the same shape and the same 1/5/9 clock as wall_works, street_works, market_works, craft_works, garrison_works and harbour_works. stocks = the town punishment post, watering_trough = the shared horse and livestock trough, notice_board = the board for proclamations and ordinances, wash_house = the communal laundry by the stream. None has art tier meshes, so there is NO `see` key on purpose - add one only when art ships a ladder. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is rough and make-do, tier 3 is established and paid for. READ BY: nothing yet. Dead until wired, on purpose.",
+      "stocks": {
+        "tiers": [
+          {
+            "name": "The Post",
+            "crier": "A timber post with an iron ring. The offender stands in the rain and the town walks past.",
+            "plaque": "By order."
+          },
+          {
+            "name": "The Stocks",
+            "crier": "A proper stocks with a board, two holes and a lock. The constable keeps the key on a nail in the gatehouse.",
+            "plaque": "Hold fast."
+          },
+          {
+            "name": "The Pillory",
+            "crier": "A raised platform with a pillory, a stocks and a painted board listing the offences. Bellmire punishes its own and the market traders behave.",
+            "plaque": "Justice seen."
+          }
+        ]
+      },
+      "watering_trough": {
+        "tiers": [
+          {
+            "name": "The Puddle",
+            "crier": "A hollowed log fed by a ditch. The horses drink and the dogs drink and nobody cleans it.",
+            "plaque": "Drink here."
+          },
+          {
+            "name": "The Trough",
+            "crier": "A stone trough with a pipe from the well. A boy fills it at dawn and the teamsters know to stop.",
+            "plaque": "Water for beasts."
+          },
+          {
+            "name": "The Cistern Trough",
+            "crier": "A covered cistern feeds a long stone trough with a drain. The horses drink clean water and the overflow runs to the ditch, not the road.",
+            "plaque": "Fed and drained."
+          }
+        ]
+      },
+      "notice_board": {
+        "tiers": [
+          {
+            "name": "The Nail",
+            "crier": "A nail in a post and a scrap of vellum the rain has half washed away. The literate stop and squint.",
+            "plaque": "Read this."
+          },
+          {
+            "name": "The Board",
+            "crier": "A planed board under a shingle hood. The reeve pins the market days and the constable pins the rest.",
+            "plaque": "Town notices."
+          },
+          {
+            "name": "The Notice Board",
+            "crier": "A wide board in a stone frame with a locked glass front. The town clerk posts the ordinances in a fair hand and travellers stop to read the toll rates.",
+            "plaque": "By law and custom."
+          }
+        ]
+      },
+      "wash_house": {
+        "tiers": [
+          {
+            "name": "The Stones",
+            "crier": "Flat stones at the stream bank and a rope between two trees. The linen dries when the wind remembers.",
+            "plaque": "Wash below."
+          },
+          {
+            "name": "The Wash Pool",
+            "crier": "A walled pool fed from the stream with a stone slab and a roof over half of it. The women of the town know every name in Bellmire.",
+            "plaque": "Rinse and wring."
+          },
+          {
+            "name": "The Wash House",
+            "crier": "A stone building with a hearth for hot water, two pools and a drying loft. The linen comes out white and the gossip comes out faster.",
+            "plaque": "Clean and hung."
+          }
+        ]
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

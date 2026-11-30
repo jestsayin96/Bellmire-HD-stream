@@ -19706,6 +19706,375 @@
           }
         }
       }
+    },
+    "keep_works": {
+      "_note": "C-294 / town-first: keep_works = the Keep district's four procedural features: record_room (the clerks' rolls), treasury (the town's money), hall_garden (the ground in front of the hall), court_bench (where the reeve hears quarrels). Same 1/5/9 clock and shape as the other *_works families. NO `see` key on purpose. Each feature is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "record_room": {
+        "tiers": [
+          {
+            "name": "The Chest",
+            "crier": "One chest under the clerk's bench. The rolls are in it and so is the damp.",
+            "plaque": "Ask the clerk."
+          },
+          {
+            "name": "The Record Room",
+            "crier": "A room with shelves and a lock. The rolls are sorted by year and nobody has to dig.",
+            "plaque": "Filed."
+          },
+          {
+            "name": "The Archive",
+            "crier": "A vaulted archive with a ledger for every ledger. Bellmire can prove what it owns.",
+            "plaque": "Proved and kept."
+          }
+        ]
+      },
+      "treasury": {
+        "tiers": [
+          {
+            "name": "The Strongbox",
+            "crier": "An iron box with one lock. The key hangs on the reeve's belt and he sleeps on it.",
+            "plaque": "Counted twice."
+          },
+          {
+            "name": "The Counting Room",
+            "crier": "A room with a barred window and a scale. The tax is weighed, not guessed.",
+            "plaque": "Weighed."
+          },
+          {
+            "name": "The Treasury",
+            "crier": "A stone vault with two keys held by two men. The town pays its bills on the day they fall due.",
+            "plaque": "Two keys."
+          }
+        ]
+      },
+      "hall_garden": {
+        "tiers": [
+          {
+            "name": "The Dooryard",
+            "crier": "Trodden earth in front of the hall and a bucket of herbs. The reeve waters it himself.",
+            "plaque": "Mind the herbs."
+          },
+          {
+            "name": "The Hall Garden",
+            "crier": "Beds, a path and a bench. The clerks eat their bread outside when it's dry.",
+            "plaque": "Bread on the bench."
+          },
+          {
+            "name": "The Close Garden",
+            "crier": "Clipped hedges, gravel walks and a sundial. Petitioners wait here and are calmer for it.",
+            "plaque": "Wait here."
+          }
+        ]
+      },
+      "court_bench": {
+        "tiers": [
+          {
+            "name": "The Stump",
+            "crier": "The reeve hears quarrels on a stump by the door. Both sides stand. Both sides shout.",
+            "plaque": "One at a time."
+          },
+          {
+            "name": "The Bench",
+            "crier": "A plank bench, a table and a gavel. Cases are heard in order and written down.",
+            "plaque": "Heard and written."
+          },
+          {
+            "name": "The Court",
+            "crier": "A raised dais, a clerk's desk and a gallery. Verdicts are read aloud and the town comes to listen.",
+            "plaque": "Heard in full."
+          }
+        ]
+      }
+    },
+    "mill_works": {
+      "_note": "C-294 / town-first: mill_works = the Mill district's four features: millrace (water to the wheel), grain_loft (grain storage), mill_pond (the dammed water), bakehouse (bread from the mill's flour). Same 1/5/9 clock and shape as the other *_works families. NO `see` key on purpose. Each feature is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "millrace": {
+        "tiers": [
+          {
+            "name": "The Ditch",
+            "crier": "A ditch from the stream to the wheel. It floods in spring and dries in August.",
+            "plaque": "Mind the sluice."
+          },
+          {
+            "name": "The Millrace",
+            "crier": "A lined channel with a wooden gate. The wheel turns when the miller says.",
+            "plaque": "Gate down at dusk."
+          },
+          {
+            "name": "The Great Race",
+            "crier": "A stone-walled race with a spillway and a keeper. The wheel turns in drought and in flood.",
+            "plaque": "Turns all year."
+          }
+        ]
+      },
+      "grain_loft": {
+        "tiers": [
+          {
+            "name": "The Sack Pile",
+            "crier": "Sacks stacked in a corner under a tarp. The mice have been counted and the grain has not.",
+            "plaque": "Under the tarp."
+          },
+          {
+            "name": "The Grain Loft",
+            "crier": "A dry loft with a hoist and a lock. The sacks sit on boards, off the damp.",
+            "plaque": "Off the damp."
+          },
+          {
+            "name": "The Corn Exchange",
+            "crier": "A tall loft with a winch, bins by the sort and a tally clerk. Farmers from three valleys sell here.",
+            "plaque": "Sold by the bushel."
+          }
+        ]
+      },
+      "mill_pond": {
+        "tiers": [
+          {
+            "name": "The Puddle",
+            "crier": "A dam of turf and a pool behind it. The geese like it. The miller keeps his opinion.",
+            "plaque": "Geese on the water."
+          },
+          {
+            "name": "The Mill Pond",
+            "crier": "A timber dam, a spill board and a bank of reeds. The pond stays full through summer.",
+            "plaque": "Fish on Fridays."
+          },
+          {
+            "name": "The Mere",
+            "crier": "A stone dam, a keeper's cottage and a fish stew. The water is deep and still and the swans came uninvited.",
+            "plaque": "Swans. Do not feed."
+          }
+        ]
+      },
+      "bakehouse": {
+        "tiers": [
+          {
+            "name": "The Mud Oven",
+            "crier": "A clay oven behind the mill. One bake a day, and on a bad day it is brown outside and raw in the middle.",
+            "plaque": "Bread at noon."
+          },
+          {
+            "name": "The Bakehouse",
+            "crier": "A brick oven, a kneading board and a baker who rises before the cock. The loaf is round and the same every day.",
+            "plaque": "Warm at dawn."
+          },
+          {
+            "name": "The Great Bakehouse",
+            "crier": "Two ovens, a flour store and apprentices. Bellmire bread goes out in baskets to the whole district.",
+            "plaque": "Bread for all."
+          }
+        ]
+      }
+    },
+    "homes_works": {
+      "_note": "C-294 / town-first: homes_works = the two homes districts' four features: kitchen_gardens, chimneys, drains (lane gutters to sewer), shutters (window cover to glass). Same 1/5/9 clock and shape as the other *_works families. NO `see` key on purpose. Each feature is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "kitchen_gardens": {
+        "tiers": [
+          {
+            "name": "The Bean Row",
+            "crier": "A row of beans and a row of cabbages by every door. Whatever is left goes in the pot.",
+            "plaque": "Eat what you grow."
+          },
+          {
+            "name": "The Kitchen Gardens",
+            "crier": "Fenced beds behind the houses. Onions, leeks and a good deal of mint.",
+            "plaque": "Fenced beds."
+          },
+          {
+            "name": "The Garden Rows",
+            "crier": "Long walled plots with a bean frame and a fruit tree each. Nobody in the homes goes short of greens.",
+            "plaque": "Greens for all."
+          }
+        ]
+      },
+      "chimneys": {
+        "tiers": [
+          {
+            "name": "The Smoke Hole",
+            "crier": "Smoke leaves by a hole in the thatch. The walls are black and the cooks are used to it.",
+            "plaque": "Duck."
+          },
+          {
+            "name": "The Chimneys",
+            "crier": "Wattle-and-daub flues on most houses. The smoke goes up and the thatch stays put.",
+            "plaque": "Swept yearly."
+          },
+          {
+            "name": "The Stack Row",
+            "crier": "Brick stacks along every roofline. A sweep comes round on Mondays and the fires draw clean.",
+            "plaque": "Swept and drawing."
+          }
+        ]
+      },
+      "drains": {
+        "tiers": [
+          {
+            "name": "The Gutter",
+            "crier": "A trench down the middle of the lane. It runs when it rains and stands when it doesn't.",
+            "plaque": "Step over."
+          },
+          {
+            "name": "The Lane Drains",
+            "crier": "Stone-edged gutters that feed a culvert. The lanes are dry underfoot most days.",
+            "plaque": "Dry lanes."
+          },
+          {
+            "name": "The Sewer",
+            "crier": "A covered culvert under the lanes and a grate at each corner. Bellmire does not smell, and visitors say so.",
+            "plaque": "Covered and cleaned."
+          }
+        ]
+      },
+      "shutters": {
+        "tiers": [
+          {
+            "name": "The Rag Hanging",
+            "crier": "A rag or a hide hung over the window gap. It keeps out the rain and not much else.",
+            "plaque": "Hold it shut."
+          },
+          {
+            "name": "The Shutters",
+            "crier": "Plank shutters on iron pins. They close at night and open when the light does.",
+            "plaque": "Latched at dusk."
+          },
+          {
+            "name": "The Glazed Windows",
+            "crier": "Leaded glass in painted frames. The light comes in and the draught stays out.",
+            "plaque": "Light in."
+          }
+        ]
+      }
+    },
+    "_note_c294": "C-294 / town-first: keep_works, mill_works and homes_works - the last three districts with no works family (keep, mill, homes_s/homes_w). 12 features x 3 tiers (36 tier entries) in town_buildings plus 24 to_2/to_3 moment lines in works_upgrade_events_c294. Complements districts and landmarks. READ BY: nothing yet. Dead until wired, on purpose.",
+    "works_upgrade_events_c294": {
+      "_note": "C-294 / town-first: the MOMENT OF CHANGE for keep_works, mill_works and homes_works features. works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}. Same shape as works_upgrade_events.works (C-290) and works_upgrade_events_c293. Event lines, not state. Dead until wired; no floor counts.",
+      "works": {
+        "keep_works": {
+          "record_room": {
+            "to_2": {
+              "crier": "The rolls have a room. Shelves, a lock and a clerk who can find things.",
+              "plaque": "Shelved."
+            },
+            "to_3": {
+              "crier": "The archive is vaulted and dry. Every deed in town has a copy and a number.",
+              "plaque": "Copied and numbered."
+            }
+          },
+          "treasury": {
+            "to_2": {
+              "crier": "The strongbox has a room and a door. The reeve sleeps in his own bed again.",
+              "plaque": "A room of its own."
+            },
+            "to_3": {
+              "crier": "The vault is shut with two keys. It takes two men to open it and neither likes the other.",
+              "plaque": "Two keys, two men."
+            }
+          },
+          "hall_garden": {
+            "to_2": {
+              "crier": "The dooryard has beds now. The bench was carried out by clerks and not carried back.",
+              "plaque": "Beds dug."
+            },
+            "to_3": {
+              "crier": "The close garden is laid out. A gardener, a sundial and a rule about the grass.",
+              "plaque": "Keep off the grass."
+            }
+          },
+          "court_bench": {
+            "to_2": {
+              "crier": "The reeve has a bench. The quarrels are heard in order and the shouting is down by half.",
+              "plaque": "Order kept."
+            },
+            "to_3": {
+              "crier": "The hall has a court. A dais, a gallery and a verdict that stays given.",
+              "plaque": "In session."
+            }
+          }
+        },
+        "mill_works": {
+          "millrace": {
+            "to_2": {
+              "crier": "The ditch is a race. Planks down both sides and a gate the miller can lift alone.",
+              "plaque": "Planked."
+            },
+            "to_3": {
+              "crier": "The race is stone and has a spillway. The wheel has stopped worrying about the weather.",
+              "plaque": "Stone to the wheel."
+            }
+          },
+          "grain_loft": {
+            "to_2": {
+              "crier": "The sacks have a loft. A hoist, a lock and no more mice in the oats.",
+              "plaque": "Hoisted."
+            },
+            "to_3": {
+              "crier": "The loft is a grain exchange. Bins, a tally clerk and farmers who come to haggle and stay for the beer.",
+              "plaque": "Tallied."
+            }
+          },
+          "mill_pond": {
+            "to_2": {
+              "crier": "The dam is timber. The pond holds through summer and the boys have been told to stay out.",
+              "plaque": "Dammed."
+            },
+            "to_3": {
+              "crier": "The pond is a mere. Stone dam, a keeper, and swans that nobody ordered.",
+              "plaque": "Stone dam."
+            }
+          },
+          "bakehouse": {
+            "to_2": {
+              "crier": "The oven is brick. The baker's hands no longer burn and there is a queue at dawn.",
+              "plaque": "Brick oven."
+            },
+            "to_3": {
+              "crier": "The bakehouse has two ovens and apprentices. The queue is gone. The bread is not.",
+              "plaque": "Two ovens."
+            }
+          }
+        },
+        "homes_works": {
+          "kitchen_gardens": {
+            "to_2": {
+              "crier": "The gardens are fenced. The hens stay out and the cabbages stay in.",
+              "plaque": "Fenced."
+            },
+            "to_3": {
+              "crier": "The garden plots are walled. Every house has a fruit tree and every tree has a quarrel.",
+              "plaque": "Walled and planted."
+            }
+          },
+          "chimneys": {
+            "to_2": {
+              "crier": "The first chimneys are up. The roofs smoke at one end now, and the cooks can see.",
+              "plaque": "Flued."
+            },
+            "to_3": {
+              "crier": "Brick stacks on every house. The sweep has a route and a boy to send up.",
+              "plaque": "Brick stacks."
+            }
+          },
+          "drains": {
+            "to_2": {
+              "crier": "The gutters have edges and a culvert. The lanes are dry enough for shoes.",
+              "plaque": "Edged."
+            },
+            "to_3": {
+              "crier": "The drains are covered. The grates are cleaned on Fridays and the street smells of nothing.",
+              "plaque": "Covered."
+            }
+          },
+          "shutters": {
+            "to_2": {
+              "crier": "The window gaps have shutters. A house can be shut at night without a rag and a prayer.",
+              "plaque": "Shuttered."
+            },
+            "to_3": {
+              "crier": "There is glass in the windows. The sun comes in and the draught is shown out.",
+              "plaque": "Glazed."
+            }
+          }
+        }
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

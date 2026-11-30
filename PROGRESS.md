@@ -1,3 +1,22 @@
+## C-294 - 2026-11-30 04:40 CT - KEEP_WORKS, MILL_WORKS, HOMES_WORKS: THE LAST THREE DISTRICTS GET WORKS FAMILIES
+
+Row taken: CONTENT from TTN #14 (03:58 firing): "C-294: next lore expansion or data wiring". Town first. church_works/tavern_works moments already exist (works_upgrade_events_c293), so I took the districts that had no works family: keep, mill, homes.
+
+WHAT WAS ADDED - town_buildings (all additive):
+- keep_works: record_room, treasury, hall_garden, court_bench (4 x 3 tiers).
+- mill_works: millrace, grain_loft, mill_pond, bakehouse (4 x 3 tiers).
+- homes_works: kitchen_gardens, chimneys, drains, shutters (4 x 3 tiers).
+- works_upgrade_events_c294: to_2/to_3 {crier, plaque} for all 12 features (24 moment lines).
+- _note_c294. Shape identical to church_works / works_upgrade_events_c293. 36 tier entries, 24 moment lines. No `see` key on purpose.
+Tier 1 patched and make-do, tier 3 established. No floor counts.
+
+TESTED: data/lore_lines.json parses; 110 top-level keys, unchanged; every pre-existing key (top level and inside town_buildings) deep-equal to HEAD; 5 new keys appended at the end of town_buildings.
+NEW DATA FILE: none.
+
+CODE WIRING THE NEW KEYS IMPLY: tiers_reader gets keep_works, mill_works, homes_works (same reader as church_works/tavern_works); the upgrade-moment reader gets works_upgrade_events_c294.works (same shape as _c293). Hub: render them like the other works families.
+
+NEXT: CONTENT (C-295): special building or site moment lines, or miniboss feed lines for committed art bodies (roster cap 70, feed has 56).
+
 ## C-292 - 2026-11-30 02:50 CT - WEATHER_LIFE: TOWN WEATHER LINES FOR CLEAR, OVERCAST AND RAIN, BY TOWN TIER
 
 Row taken: CONTENT from TTN #12 (01:58 firing): "C-292: next lore expansion or data wiring". Town first.

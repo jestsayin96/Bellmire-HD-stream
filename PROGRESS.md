@@ -27570,3 +27570,13 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - Gate: headless --quit-after 300 call timed out on the bridge (no result); windowed runs showed only the known town_mine_t1/town_wall_t1.glb import-cache errors, 0 HUD script errors after fixing my own host typing.
 - NEXT: U270 = drive the band via FeedHud.mock_built_tiers plus a mocked economy.town_score (or pause the 0.5s push) so the real path draws LV 8/12; then look at the 150% frame.
 - Lock: RUNNING 13:53:37 -0600 -> IDLE 14:04:58 -0600.
+
+
+## U270 (HUD) 2026-11-30T14:56:20-06:00 - PUSHED U268+U269; HIGH-LEVEL CHRONICLE SWEEP NOW VALID
+- Row: TTN#24 HUD -> U270 = push U268+U269 to origin, then Chronicle LV 5/8/12 sweep. Pushed hud-ui fdffb71e..2a203fc8 (0 ahead/behind after push) so the team lead can merge.
+- Fixed U269's invalid sweep: tools/_u269_host.gd now parks FeedHud._town_t at 1e9 so the 0.5s _push_town cannot overwrite the injected dict, and re-runs _place_chrome/_rebuild when band height changes. No HUD game file changed (tools only).
+- Windowed 1920x1061, real path: LV 5/8/12 x 100/125/150 all rendered; LOOKED at the 150% frames of LV 8 (worst: longest caption "A GUARD ON THE YARD." + "108 to go") and LV 12 ("DENSE, WALLED, BUSY." + FULL). Both are inside the band, nothing clipped or overlapping; the LV 8 caption shrinks to fit so it is smaller than LV 12's but still legible. Tier chip is absent at 150% (known, carried from U267).
+- Gate: windowed run log had 0 SCRIPT ERROR / Parse Error lines (only the known town_mine_t1 / town_wall_t1 .glb import-cache errors). Headless --quit-after 300 not re-run (bridge timed out on it in U269; windowed load exercised every HUD script).
+- Renders kept: renders/u269_lv5_150.png, u269_lv8_150.png, u269_lv12_150.png (other scales deleted to save space).
+- Open for Mr. E: LV 8 caption is visibly smaller than LV 12 at 150% (auto-shrink). Fix would shorten captions (content-owned) or widen the Chronicle band (footprint change). Default: leave.
+- Lock: RUNNING 14:56:20 -0600 -> IDLE at commit.

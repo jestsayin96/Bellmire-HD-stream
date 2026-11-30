@@ -47,7 +47,20 @@ func _ready() -> void:
 			if cs == null:
 				print("U269: cs lost")
 				continue
+			var fh: Node = null
+			for c in get_tree().root.find_children("*", "", true, false):
+				if c.has_method("_push_town"):
+					fh = c
+					break
+			if fh != null:
+				fh.set("_town_t", 1.0e9)
+			var had: float = cs.band_h()
 			cs.set_town(tp)
+			if fh != null and absf(cs.band_h() - had) > 0.5:
+				fh._place_chrome()
+				fh._rebuild()
+				cs = _find_cs(get_tree().root)
+				cs.set_town(tp)
 			for i in range(4):
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw

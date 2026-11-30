@@ -27485,3 +27485,9 @@ DEAD-DATA AUDIT: 17 unread keys (up from 12 in TTN#18)
 WORK_PLAN: TTN#19 written, synced to all 7 worktrees (pending verification)
 
 BRANCH NOTE: hub (3 ahead/11 behind, broken), hud-ui (0 ahead/20 behind). Both need resetting.
+
+TTN#19 CORRECTIONS (main session, post-fork):
+  Dead-data: 12 unread (not 17). strains:_gating is a note (starts with _). True count matches TTN#18.
+  Push: origin/main final SHA 6493fe4e (includes WORK_PLAN commit on top of fork's 857eb809).
+  WORK_PLAN: one-blob verified across all 7 worktrees. SHA256 prefix: 944be156c72baf42.
+  S216 committed on laptop branch (sites_works + specials_works C-295 wired into both readers) — pending merge.

@@ -104,6 +104,40 @@ def rail(x0,x1,y,h=1.1):
     for i in range(n+1): post(x0+i*(x1-x0)/n,y,h+0.2,0.07)
     for z in (h,h*0.55): box("Rail",(x0+x1)/2,y,z,x1-x0,0.07,0.09)
 
+ANIM=os.path.join(REPO,"assets","animals")
+_HORSE_CACHE={}
+def animal(name,x,y,rz=0.0,length=2.3,tintc=None):
+    """SIGNATURE PASS: a static horse (Quaternius Animals pack, CC0) baked at rest pose. rz=0 faces front (-Y blender = +Z game).
+    Feet on z=0, centred on x,y. Armature + actions are dropped so the building GLB stays static."""
+    before=set(bpy.data.objects); before_act=set(bpy.data.actions)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(ANIM,name+".glb"))
+    new=[o for o in bpy.data.objects if o not in before]
+    for a in new:
+        if a.type=='ARMATURE':
+            if a.animation_data: a.animation_data.action=None
+            a.data.pose_position='REST'
+    bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+    parts=[]
+    for o in new:
+        if o.type!='MESH' or o.name.startswith('Icosphere'): continue   # the pack ships a stray white ball with the horse
+        eo=o.evaluated_get(dg); me=bpy.data.meshes.new_from_object(eo); no=bpy.data.objects.new("Horse_"+o.name,me)
+        bpy.context.scene.collection.objects.link(no); no.matrix_world=o.matrix_world.copy(); parts.append(no)
+    for o in new: bpy.data.objects.remove(o,do_unlink=True)
+    for a in list(bpy.data.actions):
+        if a not in before_act: bpy.data.actions.remove(a)
+    bpy.context.view_layer.update()
+    mn=[1e9]*3; mx=[-1e9]*3
+    for o in parts:
+        for c in o.bound_box:
+            w=o.matrix_world@Vector(c)
+            for i in range(3): mn[i]=min(mn[i],w[i]); mx[i]=max(mx[i],w[i])
+    cx=(mn[0]+mx[0])/2; cy=(mn[1]+mx[1])/2
+    s=length/max(mx[0]-mn[0],mx[1]-mn[1])
+    from mathutils import Matrix
+    M=Matrix.Translation((x,y,0))@Matrix.Rotation(math.radians(rz),4,'Z')@Matrix.Scale(s,4)@Matrix.Translation((-cx,-cy,-mn[2]))
+    for o in parts: o.matrix_world=M@o.matrix_world
+    bpy.context.view_layer.update(); return parts
+
 def stables_t1():
     """make-do: open lean-to over the rear half, back wall only, tie rail + trough in the yard."""
     clear_scene()
@@ -116,6 +150,7 @@ def stables_t1():
     hay(-2.5,3.0,1.6,0.9,0.7); hay(-1.2,3.2,0.9,0.7,0.5)
     rail(-3.5,3.5,-3.2); trough(2.0,-2.4)
     box("Bucket",-3.9,-2.4,0.15,0.35,0.35,0.3,"MI_WoodTrim_Wear")
+    animal("Horse",-1.2,-2.0,0,2.0)                         # ONE horse, tied at the rail, under no roof
     rename_materials(); door_marker(-4.2,"Door_Stables_T1")
 
 def stables_t2():
@@ -129,8 +164,9 @@ def stables_t2():
     for x in (-1.6,-0.55,0.55,1.6): pass
     for x in (-3,-1,1,3): box("StallDiv",x,2.0,0.55,0.08,3.2,1.1)   # four stalls along the back
     for x in (-3.5,-1.5,0.5,2.5): hay(x+0.9,3.2,1.0,0.8,0.5)
-    rail(-2,2,-3.4,1.0)
-    trough(-2.8,-2.2,1.6)
+    for x in (-2,0,2): animal("Horse",x,2.2,0,2.3)           # three stalled, facing out
+    animal("Horse",-1.9,-5.3,0,2.3); animal("Horse",2.0,-5.2,20,2.3)   # two tied out front, where the road can see them
+    rail(-3,3,-6.4,1.0); trough(0.1,-5.5,1.4)
     put("Roof_RoundTiles_8x8",0,0,H)
     put("Roof_Front_Brick8",0,-4,H,0); put("Roof_Front_Brick8",0,4,H,180)
     put("Prop_Chimney",3,3,H)
@@ -156,6 +192,8 @@ def stables_t3():
     trough(-3.2,-4.9,1.8)
     box("Anvil",4.6,-4.6,0.45,0.5,0.8,0.9,"MI_MetalOrnaments"); box("Forge",5.4,-4.9,0.5,0.9,0.9,1.0,"MI_RockTrim")
     post(-4.3,-6.9,3.6,0.08); post(4.3,-6.9,3.6,0.08)
+    for x in (-2,0,2): animal("Horse",x,2.2,0,2.4)           # three in the stalls
+    animal("Horse",-0.9,-5.6,0,2.4); animal("Horse",1.2,-5.4,15,2.4)   # two in the yard
     rename_materials(); door_marker(-6.9,"Door_Stables_T3")
 
 BUILDERS={"stables_t1":stables_t1,"stables_t2":stables_t2,"stables_t3":stables_t3}

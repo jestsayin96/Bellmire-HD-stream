@@ -245,7 +245,9 @@ func changes(a: int, b: int) -> Array:
     # S206: craft_works (C-283) and garrison_works (C-284) — same shape
     # S207: harbour_works (C-285) — crane, chandlery, wharf, boathouse
     # S208: commons_works (C-286) — stocks, watering_trough, notice_board, wash_house
-    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works"]:
+    # S212: church_works (C-293) — lych_gate, almshouse, lamp_row, tithe_barn
+    #       tavern_works (C-293) — brew_house, bench_yard, skittle_alley, smokehouse
+    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works"]:
         var wd = tb.get(works_key, {})
         if not (wd is Dictionary):
             continue

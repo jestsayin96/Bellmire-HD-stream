@@ -2339,3 +2339,18 @@ RUNNING 2026-11-30T01:09:58-06:00 (game build)
 RUNNING 2026-11-30 07:56:00-06:00 (HUD) U262
 IDLE 2026-11-30T07:53:52-06:00 (HUD) U262 stood down, no Godot claim
 RUNNING 2026-11-30T08:10:00-06:00 (game build) S215
+
+IDLE 2026-11-30T08:25:00-06:00 (game build) S215 — keep/mill/homes works (C-294) wired, committed and pushed
+RUNNING 2026-11-30T08:41:51-0600 (QA tester - parse check)
+IDLE 2026-11-30T08:42:04-0600 (QA tester - parse check)
+RUNNING 2026-11-30T08:47:17-0600 (chat bot) B263 headless parse, done by 08:52
+IDLE 2026-11-30T08:47:19-0600 (chat bot) B263 parse done
+
+RUNNING 2026-11-30T08:53:33-0600 (HUD) U264 windowed Godot hang diagnosis on W2, release by 09:07
+IDLE 2026-11-30T08:53:55-0600 (HUD) U264 done
+RUNNING 2026-11-30T08:54:02-0600 (HUD) U264 headless --import on W2 cache, release by 09:07
+IDLE 2026-11-30T08:57:00-0600 (HUD) U264 import done rc=0
+RUNNING 2026-11-30T08:57:05-0600 (HUD) U264 windowed verify after import, release by 09:00
+IDLE 2026-11-30T08:58:26-0600 (HUD) U264 verify done rc=None
+RUNNING 2026-11-30T09:13:58-0600 (game build) S216
+IDLE 2026-11-30T09:23:29-06:00 (game build) S216

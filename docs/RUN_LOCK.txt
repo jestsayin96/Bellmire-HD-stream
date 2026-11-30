@@ -2281,3 +2281,4 @@ IDLE 2026-11-29T18:46:27-06:00 - QA tester: headless parse + full gate battery c
 RUNNING 2026-11-29T18:55:59-06:00 (HUD)
 IDLE 2026-11-29T19:02:28-06:00 (HUD)
 RUNNING 2026-11-29T19:12:00-06:00 (game build S207: wire harbour_works into works_key loop, claim 2026-11-29T19:12:00-06:00, cap claim+25 = release by 19:37)
+IDLE 2026-11-29T19:24:18-06:00 - game build S207: harbour_works wired into works_key loop, committed 3d0fc9a5, NOT PUSHED (offfloor gate no verdict)

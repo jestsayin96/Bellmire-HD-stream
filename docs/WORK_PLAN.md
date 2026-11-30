@@ -28,7 +28,7 @@ origin/main pushed to 857eb809. All lane branches to be synced.
 town_tiers.gd changes() and snapshot_pub.gd _tier_rows(): works_key loop extended from 8 to 11
 entries. Same 1/5/9 clock-tier shape. +6/-2 total.
 NOTE: S216 already committed on laptop branch (sites_works + specials_works C-295 wired). Pending merge.
-GAME BUILD -> S217: Next snapshot field or engine work.
+GAME BUILD -> S218: DELETE 9 DEAD SPEC KEYS (supervisor directive sup-nov30-0933). Delete these keys from the data files: biomes.json:technique, bosses.json:boss_floors, lore_lines.json:town_levels_for_the_desktop, origins.json:chronicle_line, origins.json:word_order, origins.json:casing, ranks.json:promotion_line, ranks.json:one_roll, world.json:canon_silences. After deletion the dead-data audit must report exactly 3 unread keys (quest_board, shadow_hall, onramp). THIS IS PRIORITY ONE — DO THIS BEFORE ANY OTHER WORK.
 
 ### CONTENT - C-295 TICKED. sites_works + specials_works (8 features x 3 tiers) + 16 upgrade moments.
 sites_works (log_pond, lamp_shed, bow_rack, dairy), specials_works (paddock, signing_book, boiler, wards).

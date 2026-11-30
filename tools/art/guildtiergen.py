@@ -30,7 +30,7 @@ def _args(): return sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [
 def arg(n, d=None):
     a=_args(); return a[a.index(n)+1] if n in a else d
 REPO=arg("--repo", r"C:\hd adventure\bellmire-art"); PX=int(arg("--px","1024")); ONLY=arg("--only")
-OUTDIR=os.path.join(REPO,"assets","buildings"); RDIR=os.path.join(REPO,"renders","art","town","guild_tiers")
+OUTDIR=os.path.join(REPO,"assets","buildings"); RDIR=os.path.join(REPO,"renders","art","town","guild_sig")
 os.makedirs(RDIR,exist_ok=True)
 MEGAKIT=os.path.join(r"C:\hd adventure\_packs\Medieval_Village_MegaKit", r"Medieval Village MegaKit[Standard]\FBX")
 HERO=os.path.join(REPO,"addons","kaykit_character_pack_adventures","Characters","gltf","Knight.glb")
@@ -137,6 +137,7 @@ def guild_t1():
             put("Roof_Wooden_2x1",x,y,H)
     put("Prop_Chimney",2,2,H)
     board(-1.8,-5.0); put("Prop_Crate",2.2,-4.9,0)
+    sig_t1()
     rename_materials(); door_marker(-4.2,"Door_Guild_T1")
 
 def _t2_t3(stone_upper):
@@ -151,6 +152,7 @@ def _t2_t3(stone_upper):
 def guild_t2():
     clear_scene(); _t2_t3(False)
     put("Prop_Chimney",2,2,2*H)
+    sig_t2()
     rename_materials(); door_marker(-4.2,"Door_Guild_T2")
 
 def guild_t3():
@@ -159,7 +161,89 @@ def guild_t3():
     put("Prop_Chimney",2,2,2*H); put("Prop_Chimney2",-2,2,2*H)
     put("Prop_MetalFence_Ornament",-2,-4.7,0,0); put("Prop_MetalFence_Ornament",2,-4.7,0,0)
     post(-3.3,-4.5,4.2,0.07); post(3.3,-4.5,4.2,0.07)
+    sig_t3()
     rename_materials(); door_marker(-4.2,"Door_Guild_T3")
+
+
+# ======== SIGNATURE PASS (30 Nov 2026 CT): the guild is the place that POSTS WORK. Boards, bills, a shingle, a rack.
+def cmat(n,c,emit=0.0):
+    m=bpy.data.materials.get(n)
+    if m is None:
+        m=bpy.data.materials.new(n); m.use_nodes=True
+    bs=m.node_tree.nodes.get("Principled BSDF")
+    if bs:
+        bs.inputs["Base Color"].default_value=(*c,1)
+        if emit>0:
+            try:
+                bs.inputs["Emission Color"].default_value=(*c,1); bs.inputs["Emission Strength"].default_value=emit
+            except Exception: pass
+    return m
+PAPERS=[(.86,.82,.68),(.78,.72,.56),(.90,.88,.78),(.70,.62,.46),(.82,.76,.62),(.92,.90,.82)]
+def bills(x,y,n,y0,w,cols=3,s=1.0,z_gap=0.34,x_gap=0.34):
+    """n pinned bills in a grid on a board facing -y; y is board plane. Plain paper, slightly different each."""
+    k=0
+    for r in range(99):
+        for c in range(cols):
+            if k>=n: return
+            bx=x-(cols-1)*x_gap/2+c*x_gap+((k*37)%5-2)*0.012
+            bz=y0-r*z_gap
+            p=PAPERS[k%len(PAPERS)]
+            m=cmat("MI_Bill%d"%(k%len(PAPERS)),p)
+            b=box("Bill",bx,y-0.04,bz,0.24*s,0.012,(0.30+0.04*(k%3))*s,"MI_Bill%d"%(k%len(PAPERS)))
+            k+=1
+def shingle(x,z,mn="MI_WoodTrim_Wear",w=0.9,h=0.28):
+    """hanging trade sign: bracket out from the wall, plank hung below. Sword-and-nothing: a plain bar and a cross."""
+    box("Bracket",x,-4.25,z+h/2+0.1,0.06,0.55,0.06,"MI_MetalOrnaments")
+    box("ShingleArm",x,-4.5,z+h/2+0.05,0.05,0.05,0.12,"MI_MetalOrnaments")
+    box("Shingle",x,-4.5,z-0.0,w,0.05,h,mn)
+def rack(x,y,n,rz=0):
+    """weapon rack: two posts, a rail, n blades/staves standing in it."""
+    post(x-0.7,y,1.3,0.05,"MI_WoodTrim"); post(x+0.7,y,1.3,0.05,"MI_WoodTrim")
+    box("RackRail",x,y,0.55,1.5,0.07,0.07,"MI_WoodTrim"); box("RackRail",x,y,0.95,1.5,0.07,0.07,"MI_WoodTrim")
+    cmat("MI_Blade",(.62,.64,.68)); 
+    for i in range(n):
+        bx=x-0.55+i*(1.1/max(1,n-1))
+        if i%3==2: box("Staff",bx,y,0.8,0.05,0.05,1.7,"MI_WoodTrim")
+        else:
+            box("Blade",bx,y,0.85,0.06,0.02,1.15,"MI_Blade"); box("Hilt",bx,y,0.30,0.06,0.02,0.12,"MI_MetalOrnaments"); box("Guard",bx,y,0.38,0.22,0.03,0.04,"MI_MetalOrnaments")
+def dummy(x,y):
+    post(x,y,1.7,0.07); box("DummyArm",x,y,1.35,0.9,0.07,0.07,"MI_WoodTrim")
+    cmat("MI_Sack",(.62,.52,.36)); box("DummyBody",x,y,1.1,0.38,0.26,0.6,"MI_Sack"); box("DummyHead",x,y,1.65,0.26,0.26,0.26,"MI_Sack")
+    box("DummyFoot",x,y,0.04,0.7,0.7,0.08,"MI_WoodTrim")
+def lantern(x,y,z,glow=3.0):
+    cmat("MI_LanternGlow",(1.0,.78,.38),glow)
+    box("LanternCase",x,y,z,0.2,0.2,0.3,"MI_MetalOrnaments"); box("LanternLight",x,y,z,0.14,0.14,0.2,"MI_LanternGlow")
+def banner(x,y,z_top,h=1.5,w=0.55,col=(.45,.12,.12)):
+    cmat("MI_GuildBanner",col); box("BannerCloth",x,y,z_top-h/2,w,0.03,h,"MI_GuildBanner")
+    box("BannerBar",x,y,z_top,w+0.1,0.05,0.05,"MI_WoodTrim")
+
+def sig_t1():
+    # make-do: ONE board, three scraps, a hand-lettered plank over the door, a crate. Nothing else.
+    bills(-1.8,-5.0,3,1.75,1.4,cols=3,s=0.9)
+    box("DoorPlank",0,-4.12,2.45,1.3,0.04,0.26,"MI_WoodTrim_Wear")
+    box("PlankLetters",0,-4.15,2.45,0.9,0.01,0.07,"MI_WoodTrim")
+
+def sig_t2():
+    # sound: a roofed board with a full set of bills, a hung sign, a bench, a rack of four.
+    board(-2.0,-5.0,w=2.0,h=1.2,y0=0.9)
+    box("BoardRoof",-2.0,-5.0,2.45,2.3,0.45,0.06,"MI_WoodTrim")
+    bills(-2.0,-5.0,8,1.95,2.0,cols=4,s=0.95)
+    shingle(1.5,2.55)
+    box("Bench",2.3,-4.9,0.42,1.4,0.35,0.07,"MI_WoodTrim"); box("BenchLegL",1.8,-4.9,0.2,0.07,0.3,0.4,"MI_WoodTrim"); box("BenchLegR",2.8,-4.9,0.2,0.07,0.3,0.4,"MI_WoodTrim")
+    rack(3.55,-3.2,4)
+
+def sig_t3():
+    # proud: two bill-walls under a roof, iron-bracket sign, banners, lanterns, rack of six, dummy in the yard.
+    board(-2.4,-5.3,w=2.4,h=1.4,y0=0.9)
+    box("BoardRoof",-2.4,-5.3,2.65,2.7,0.5,0.07,"MI_RockTrim")
+    bills(-2.4,-5.3,12,2.1,2.4,cols=4,s=1.0)
+    board(2.4,-5.3,w=2.4,h=1.4,y0=0.9)
+    box("BoardRoof",2.4,-5.3,2.65,2.7,0.5,0.07,"MI_RockTrim")
+    bills(2.4,-5.3,12,2.1,2.4,cols=4,s=1.0)
+    shingle(0,4.2,"MI_MetalOrnaments",w=1.2,h=0.32)
+    banner(-3.3,-4.55,4.2); banner(3.3,-4.55,4.2)
+    lantern(-0.95,-4.3,2.55); lantern(0.95,-4.3,2.55)
+    rack(-3.55,-1.2,6,0); dummy(3.5,-1.0)
 
 BUILDERS={"guild_t1":guild_t1,"guild_t2":guild_t2,"guild_t3":guild_t3}
 ORDER=("guild_t1","guild_t2","guild_t3")

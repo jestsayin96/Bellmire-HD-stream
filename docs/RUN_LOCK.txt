@@ -2314,3 +2314,25 @@ RUNNING 2026-11-29T21:56:13-06:00 (HUD)
 IDLE 2026-11-29T21:57:56-06:00 - HUD: stood down. U255 — TIER_ROW_ON still gated, windowed Godot still hangs on Town.tscn in W2. Headless clean (rc=0). No alternative HUD task in plan. (HUD)
 RUNNING 2026-11-29T22:19:13-06:00 (game build)
 IDLE 2026-11-29T22:30:06-06:00 (game build) S209 tier mesh audit tool — committed dd888fdf, pushed to laptop
+
+RUNNING 2026-11-29 22:43:59  (QA tester)
+IDLE 2026-11-29 22:46:35 
+RUNNING 2026-11-29 22:46:47 (QA tester)
+IDLE 2026-11-29 22:46:47
+RUNNING 2026-11-29 22:47:10 (QA tester - gate battery)
+IDLE 2026-11-29 22:47:18
+RUNNING 2026-11-29 22:47:31 (QA tester - delve test)
+IDLE 2026-11-29 22:48:42
+RUNNING 2026-11-29 22:49:50 (QA tester - s58_span)
+IDLE 2026-11-29 22:49:52
+RUNNING 2026-11-29 22:56:10-06:00 (HUD)
+IDLE 2026-11-29 23:06:50-06:00 (HUD)
+
+RUNNING 2026-11-29 23:14:00-06:00 (game build)
+IDLE 2026-11-29 23:55:08-0600 (HUD)
+RUNNING 2026-11-30 00:49:21-0600 (HUD)
+IDLE 2026-11-30T00:56:36-06:00 (HUD) — previous firing crashed without IDLE
+RUNNING 2026-11-30T00:56:36-06:00 (HUD)
+IDLE  2026-11-30 00:58 CT  hud (U257 committed ab8398f4)
+IDLE 2026-11-30T01:05:18-06:00 (HUD) — U257 committed, tier row enabled
+RUNNING 2026-11-30T01:09:58-06:00 (game build)

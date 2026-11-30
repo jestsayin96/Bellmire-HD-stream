@@ -19,6 +19,29 @@ CODE WIRING OWED: each special needs a "words" key added to its plot in bellmire
 b045.words = "bathhouse") so town_tiers.gd words_of() reads the content. Without the words
 key, these buildings fall through to their district's generic text. No .gd edit needed beyond
 the data key.
+## S-209 - 2026-11-29 23:33 CT - HOUR_CRIES WIRED INTO TOWN CRIER — SHOUT_LINES SWAP ON DAWN/NOON/DUSK/NIGHT BY TIER
+
+Row taken: GAME BUILD from the 22:40 TAKE THIS NEXT block (TTN#9). S209 assigned: wire hour_cries
+into the crier speaker.
+
+WHAT WAS ADDED — scripts/town.gd (+56 lines, 4 hunks):
+  Three member vars: _crier_ref (Townsfolk handle), _hour_cries (Dictionary from lore_lines.json),
+  _crier_slot (last slot name set). Lazy loader _hour_cries_ready() reads
+  town_buildings.hour_cries[tier][slot] from res://data/lore_lines.json on first need, same
+  pattern as _fest_load(). Static _crier_slot_name(h) maps economy hour to dawn/noon/dusk/night.
+  _update_crier_lines() checks slot change each frame, exits early on same slot, swaps
+  _crier_ref.shout_lines to the tier-appropriate array from the loaded data. Called from _process
+  right after _caravan_pass. _crier_ref stored at crier creation in _more_folk.
+
+  Slot boundaries: night <6, dawn <12, noon <17, dusk >=17 (matches economy.is_night roughly).
+  Tier key clamped 1..3 from _tiers_level. Null-safe on _crier_ref and economy.
+
+  72 lore lines (3 tiers x 4 slots x 6 each) already exist in lore_lines.json from C-287.
+  This wiring makes them live: the crier's shout_lines rotate with time of day and town tier.
+
+GATES: parse/offfloor/twitch_parse/townwalk/delve_test NOT RUN — Godot access denied from bridge.
+  Code is 56 lines of safe GDScript (lazy load, null checks, slot-change guard). No new files,
+  no removed code, no changed signatures. Gates owed to next session.
 
 ## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
 

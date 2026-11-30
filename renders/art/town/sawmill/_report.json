@@ -14,7 +14,7 @@
    "front_line_y_m": -6.0,
    "dims_m": [
     8.1947,
-    9.8718,
+    11.7418,
     6.3165
    ],
    "bounds_lo": [
@@ -24,14 +24,14 @@
    ],
    "bounds_hi": [
     4.0937,
-    3.043,
+    4.913,
     6.3144
    ],
    "base_dz_m": -0.0021,
    "roof_front_edge_y_m": -6.8288,
-   "n_obj": 54,
-   "n_tri": 11397,
-   "n_dress_obj": 2,
+   "n_obj": 73,
+   "n_tri": 11799,
+   "n_dress_obj": 21,
    "n_light_obj": 0,
    "n_wheel_obj": 0,
    "n_saw_obj": 7,
@@ -48,7 +48,7 @@
    ],
    "building_y": [
     -6.8288,
-    3.043
+    4.913
    ],
    "wheel_reach_x_m": 0.0,
    "wheel_reach_y_back_m": 0.0,
@@ -56,31 +56,31 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 5,
    "glb": "assets/buildings/town_sawmill_t1.glb",
-   "glb_bytes": 1355688,
-   "glb_mb": 1.293,
+   "glb_bytes": 1410820,
+   "glb_mb": 1.345,
    "wheel_seen_side": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 117,
-    "h_floor_derived": 64
+    "hero_h_px": 104,
+    "h_floor_derived": 57
    },
    "saw_seen_side": {
-    "px": 4063,
-    "h_px": 135,
-    "w_px": 194,
+    "px": 3386,
+    "h_px": 120,
+    "w_px": 173,
     "red_on_empty": false,
-    "hero_h_px": 117,
-    "h_floor_derived": 11
+    "hero_h_px": 104,
+    "h_floor_derived": 10
    },
    "dress_seen_three_quarter": {
-    "px": 836,
-    "h_px": 49,
-    "w_px": 21,
+    "px": 1644,
+    "h_px": 74,
+    "w_px": 160,
     "red_on_empty": false,
-    "hero_h_px": 93,
-    "h_floor_derived": 41
+    "hero_h_px": 88,
+    "h_floor_derived": 39
    },
    "light_seen_front": {
     "px": -1,
@@ -89,43 +89,43 @@
     "red_on_empty": true
    },
    "solidity_front": {
-    "silhouette_px": 62131,
-    "hole_px": 987,
-    "hole_frac": 0.0156,
+    "silhouette_px": 63364,
+    "hole_px": 1137,
+    "hole_frac": 0.0176,
     "red_on_empty": false
    },
    "see_through_cap": 0.62,
    "views": {
     "front": {
-     "opaque_px": 214423,
+     "opaque_px": 233831,
      "border_alpha_px": 0,
-     "subject_moved_px": 94155,
-     "hero_moved_px": 5275,
-     "hero_h_px": 121,
-     "hero_w_px": 110
+     "subject_moved_px": 97537,
+     "hero_moved_px": 5011,
+     "hero_h_px": 122,
+     "hero_w_px": 106
     },
     "three_quarter": {
-     "opaque_px": 155541,
+     "opaque_px": 155905,
      "border_alpha_px": 0,
-     "subject_moved_px": 63821,
-     "hero_moved_px": 3020,
-     "hero_h_px": 93,
-     "hero_w_px": 86
+     "subject_moved_px": 60598,
+     "hero_moved_px": 2733,
+     "hero_h_px": 88,
+     "hero_w_px": 83
     },
     "side": {
-     "opaque_px": 304181,
+     "opaque_px": 264375,
      "border_alpha_px": 0,
-     "subject_moved_px": 137489,
-     "hero_moved_px": 7065,
-     "hero_h_px": 117,
-     "hero_w_px": 302
+     "subject_moved_px": 112687,
+     "hero_moved_px": 5608,
+     "hero_h_px": 104,
+     "hero_w_px": 271
     },
     "back": {
-     "opaque_px": 229256,
+     "opaque_px": 249305,
      "border_alpha_px": 0,
-     "subject_moved_px": 93235,
-     "hero_moved_px": 5018,
-     "hero_h_px": 142,
+     "subject_moved_px": 94064,
+     "hero_moved_px": 4968,
+     "hero_h_px": 119,
      "hero_w_px": 139
     }
    }
@@ -146,7 +146,7 @@
    "front_line_y_m": -6.0,
    "dims_m": [
     9.6249,
-    9.7288,
+    12.2788,
     8.0144
    ],
    "bounds_lo": [
@@ -156,14 +156,14 @@
    ],
    "bounds_hi": [
     5.5,
-    2.9,
+    5.45,
     8.0127
    ],
    "base_dz_m": -0.0017,
    "roof_front_edge_y_m": -6.8288,
-   "n_obj": 108,
-   "n_tri": 15982,
-   "n_dress_obj": 3,
+   "n_obj": 159,
+   "n_tri": 16624,
+   "n_dress_obj": 54,
    "n_light_obj": 0,
    "n_wheel_obj": 79,
    "n_saw_obj": 0,
@@ -180,10 +180,10 @@
    ],
    "building_y": [
     -6.8288,
-    2.8539
+    5.45
    ],
    "wheel_reach_x_m": 1.3751,
-   "wheel_reach_y_back_m": 0.0461,
+   "wheel_reach_y_back_m": 0.0,
    "wheel_bounds": [
     [
      2.9,
@@ -199,36 +199,36 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_sawmill_t2.glb",
-   "glb_bytes": 1701504,
-   "glb_mb": 1.623,
+   "glb_bytes": 1801648,
+   "glb_mb": 1.718,
    "wheel_seen_side": {
-    "px": 26563,
-    "h_px": 173,
-    "w_px": 581,
+    "px": 19528,
+    "h_px": 147,
+    "w_px": 499,
     "red_on_empty": false,
-    "hero_h_px": 118,
-    "h_floor_derived": 64
+    "hero_h_px": 100,
+    "h_floor_derived": 55
    },
    "saw_seen_side": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 118,
-    "h_floor_derived": 11
+    "hero_h_px": 100,
+    "h_floor_derived": 10
    },
    "dress_seen_three_quarter": {
-    "px": 578,
-    "h_px": 45,
-    "w_px": 32,
+    "px": 507,
+    "h_px": 42,
+    "w_px": 61,
     "red_on_empty": false,
-    "hero_h_px": 86,
-    "h_floor_derived": 38
+    "hero_h_px": 82,
+    "h_floor_derived": 36
    },
    "wheel_solidity_side": {
-    "silhouette_px": 20044,
-    "hole_px": 15160,
-    "hole_frac": 0.4306,
+    "silhouette_px": 14960,
+    "hole_px": 10752,
+    "hole_frac": 0.4182,
     "red_on_empty": false
    },
    "wheel_min_hole_frac": 0.3,
@@ -239,42 +239,42 @@
     "red_on_empty": true
    },
    "solidity_front": {
-    "silhouette_px": 65118,
-    "hole_px": 1691,
-    "hole_frac": 0.0253,
+    "silhouette_px": 66129,
+    "hole_px": 1727,
+    "hole_frac": 0.0255,
     "red_on_empty": false
    },
    "see_through_cap": 0.22,
    "views": {
     "front": {
-     "opaque_px": 199814,
+     "opaque_px": 224003,
      "border_alpha_px": 0,
-     "subject_moved_px": 99227,
-     "hero_moved_px": 4190,
-     "hero_h_px": 107,
-     "hero_w_px": 100
+     "subject_moved_px": 103193,
+     "hero_moved_px": 4139,
+     "hero_h_px": 105,
+     "hero_w_px": 106
     },
     "three_quarter": {
-     "opaque_px": 166847,
+     "opaque_px": 164807,
      "border_alpha_px": 0,
-     "subject_moved_px": 79173,
-     "hero_moved_px": 2555,
-     "hero_h_px": 86,
-     "hero_w_px": 75
+     "subject_moved_px": 73240,
+     "hero_moved_px": 2237,
+     "hero_h_px": 82,
+     "hero_w_px": 79
     },
     "side": {
-     "opaque_px": 388854,
+     "opaque_px": 318422,
      "border_alpha_px": 0,
-     "subject_moved_px": 226375,
-     "hero_moved_px": 6932,
-     "hero_h_px": 118,
-     "hero_w_px": 298
+     "subject_moved_px": 171292,
+     "hero_moved_px": 5064,
+     "hero_h_px": 100,
+     "hero_w_px": 236
     },
     "back": {
-     "opaque_px": 206464,
+     "opaque_px": 230659,
      "border_alpha_px": 0,
-     "subject_moved_px": 95838,
-     "hero_moved_px": 4002,
+     "subject_moved_px": 97501,
+     "hero_moved_px": 3948,
      "hero_h_px": 106,
      "hero_w_px": 125
     }
@@ -311,9 +311,9 @@
    ],
    "base_dz_m": -0.0071,
    "roof_front_edge_y_m": -6.8288,
-   "n_obj": 127,
-   "n_tri": 31570,
-   "n_dress_obj": 4,
+   "n_obj": 175,
+   "n_tri": 31858,
+   "n_dress_obj": 52,
    "n_light_obj": 11,
    "n_wheel_obj": 79,
    "n_saw_obj": 0,
@@ -349,10 +349,10 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_sawmill_t3.glb",
-   "glb_bytes": 1958008,
-   "glb_mb": 1.867,
+   "glb_bytes": 2012660,
+   "glb_mb": 1.919,
    "wheel_seen_side": {
-    "px": 32912,
+    "px": 32916,
     "h_px": 180,
     "w_px": 630,
     "red_on_empty": false,
@@ -368,7 +368,7 @@
     "h_floor_derived": 9
    },
    "dress_seen_three_quarter": {
-    "px": 790,
+    "px": 791,
     "h_px": 46,
     "w_px": 41,
     "red_on_empty": false,
@@ -385,13 +385,13 @@
    "light_seen_front": {
     "px": 590,
     "h_px": 42,
-    "w_px": 71,
+    "w_px": 70,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 73427,
-    "hole_px": 3033,
-    "hole_frac": 0.0397,
+    "silhouette_px": 74843,
+    "hole_px": 3007,
+    "hole_frac": 0.0386,
     "red_on_empty": false
    },
    "see_through_cap": 0.24,
@@ -399,32 +399,32 @@
     "front": {
      "opaque_px": 246247,
      "border_alpha_px": 0,
-     "subject_moved_px": 118491,
-     "hero_moved_px": 4170,
-     "hero_h_px": 105,
+     "subject_moved_px": 118666,
+     "hero_moved_px": 4174,
+     "hero_h_px": 103,
      "hero_w_px": 112
     },
     "three_quarter": {
      "opaque_px": 174083,
      "border_alpha_px": 0,
-     "subject_moved_px": 85868,
-     "hero_moved_px": 2119,
+     "subject_moved_px": 86274,
+     "hero_moved_px": 2123,
      "hero_h_px": 79,
-     "hero_w_px": 70
+     "hero_w_px": 71
     },
     "side": {
      "opaque_px": 315264,
      "border_alpha_px": 0,
-     "subject_moved_px": 196769,
-     "hero_moved_px": 4563,
+     "subject_moved_px": 196976,
+     "hero_moved_px": 4561,
      "hero_h_px": 93,
      "hero_w_px": 222
     },
     "back": {
      "opaque_px": 243962,
      "border_alpha_px": 0,
-     "subject_moved_px": 110554,
-     "hero_moved_px": 3811,
+     "subject_moved_px": 110985,
+     "hero_moved_px": 3805,
      "hero_h_px": 104,
      "hero_w_px": 103
     }
@@ -467,8 +467,8 @@
  ],
  "sheet": {
   "path": "renders/art/town/sawmill/_tiers_side_by_side.png",
-  "opaque_px": 358511,
-  "subject_moved_px": 269652,
+  "opaque_px": 354877,
+  "subject_moved_px": 267091,
   "border_alpha_px": 0,
   "label_px": {
    "sawmill_t1": 3032,
@@ -477,17 +477,17 @@
   },
   "silhouette": {
    "sawmill_t1": {
-    "px": 48327,
-    "h_px": 237,
+    "px": 48735,
+    "h_px": 236,
     "w_px": 332
    },
    "sawmill_t2": {
-    "px": 71400,
+    "px": 71458,
     "h_px": 309,
     "w_px": 375
    },
    "sawmill_t3": {
-    "px": 87629,
+    "px": 87682,
     "h_px": 332,
     "w_px": 427
    }

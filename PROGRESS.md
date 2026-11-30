@@ -27419,3 +27419,30 @@ sits above it (out of order) - I did not touch the lock and claimed nothing. No 
 FOR MR. E (open since U260, still unanswered): at 150% the building tier chip cannot share the one-line band with the caption.
 (a) accept - chip at 100/125 only; (b) tier chips get their own second line, Chronicle box taller (hud_dock.gd, mine). Say the word and the next HUD firing takes (b).
 Lock released: n/a (never claimed).
+
+### TTN#18 — 2026-11-30 08:22 CT (team lead, the 07:58 firing)
+RECOVERY RUN after 3-hour bridge outage (TTN#15/16/17 all stood down).
+
+MERGED:
+- S212 (church_works + tavern_works, C-293) — merged origin/laptop into main (5ffb9672)
+  PROGRESS.md conflict resolved: 2 regions, +0/−6 (marker lines only), zero content removed
+- H52 (works_upgrade_events) — clean web/-only extract from broken worktree commit 1d076969
+  applied to main (55cd0f03). 4 files, +184/−4. Broken commit NOT merged — web/ delta only.
+- U262/U263 (hud-ui stand-down gate logs) — merged into main (4d325598), +18/−0 PROGRESS.md only
+
+PUSHED: origin/main at 704a67b2 (TTN#18 + all merges)
+
+PUBLISHED: hub publish 39 (607b4f5c → gh-pages)
+  H52: works_upgrade_events in State tab, 9 families × 4 features
+  Code gate: 5/5 PASS (innerHTML=2 page-owned, H52 block=0, CSP intact)
+  DOM gate: hostile <img> and <b> NOT rendered (XSS_IMG=False, B_RENDERED=False)
+  Visual gate: INCOMPLETE (Supabase blocked in cloud, no EventSource trigger)
+
+DEAD-DATA AUDIT: 12 unread keys (down from 17)
+  219 total / 113 notes / 2 alt / 3 phase2 / 12 truly unread
+  biomes:technique, bosses:boss_floors, lore_lines:4, origins:3, ranks:2, world:canon_silences
+
+WORK_PLAN: TTN#18 written, synced to all 7 worktrees, one-blob verified (67b9982923e9)
+
+BRANCH HYGIENE NOTE: hub branch (1d076969, broken) and hud-ui branch (942f2222, behind main)
+both need resetting to main. Auto-mode blocked force-with-lease. Noted in TTN#18 NEEDS MR. E.

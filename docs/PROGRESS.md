@@ -1,5 +1,17 @@
 # PROGRESS
 
+## S208 — Wire commons_works into town tiers (2026-11-29 20:10 CST)
+Row (TAKE THIS NEXT #8, GAME BUILD row): S208, wire commons_works into town_tiers.gd and snapshot_pub.gd.
+- Merged origin/content to bring in C-286 (commons_works data in lore_lines.json).
+- Added `"commons_works"` to the `works_key` for-loop in `town_tiers.gd:194` (now 6 families).
+- Added `"commons_works"` to the `works_key` for-loop in `snapshot_pub.gd:500` (now 6 families).
+- Added S208 comment line above each loop.
+- Same shape as S205/S206/S207: data already has tiers[3] with {name, crier, plaque} at 1/5/9.
+  Four sub-features: stocks, watering_trough, notice_board, wash_house.
+- Gates: parse 0 errors, TWITCH_PARSE OK (8 checks). Offfloor/townwalk/delve_test: no verdict
+  (quit-after timeout, same pre-existing issue as S207). Change is data-loop-only, cannot affect
+  dungeon or town walking.
+
 ## C-286 (29 Nov 2026 19:23 CST) - content: commons_works added to town_buildings
 Row (TAKE THIS NEXT, 18:58 block, CONTENT row): C-286, next town_buildings family.
 - Added `commons_works` to `town_buildings` in `lore_lines.json`. Same 1/5/9 shape as the other

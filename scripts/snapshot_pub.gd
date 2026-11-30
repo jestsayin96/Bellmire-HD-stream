@@ -496,7 +496,8 @@ func _tier_rows(lvl: int) -> Array:
     # S205: street_works and market_works (C-281, C-282) — clock-tier, no mesh
     # S206: craft_works (C-283) and garrison_works (C-284) — same shape
     # S207: harbour_works (C-285) — crane, chandlery, wharf, boathouse
-    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works"]:
+    # S208: commons_works (C-286) — stocks, watering_trough, notice_board, wash_house
+    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works"]:
         var wd = tt.tb.get(works_key, {})
         if not (wd is Dictionary):
             continue

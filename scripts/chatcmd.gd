@@ -1267,17 +1267,51 @@ func _game_hour() -> float:
     return float(e.hour())
 
 ## B256: a time-of-day suffix for !town output, or "" during the day
+## B257: tier-aware hour_cries replace the static B256 time-of-day constants.
+## Content's lore_lines.json town_buildings.hour_cries — the same pool S209 wired
+## into the town crier engine — now feeds !town output. The tier matches the town's
+## current tier so a patched hamlet and a prosperous town read differently.
+## Falls back to the B256 statics if hour_cries data is not loaded.
 func _time_flavor() -> String:
     var h := _game_hour()
     if h < 0.0:
         return ""
+    var slot := ""
     if h >= 5.5 and h < 7.0:
-        return _pick(DAWN_LINES)
-    if h >= 17.5 and h < 19.0:
-        return _pick(DUSK_LINES)
-    if h < 5.5 or h >= 19.0:
-        return _pick(NIGHT_LINES)
+        slot = "dawn"
+    elif h >= 17.5 and h < 19.0:
+        slot = "dusk"
+    elif h < 5.5 or h >= 19.0:
+        slot = "night"
+    else:
+        return ""  # daytime — the town speaks for itself
+    # try tier-aware lines from content data
+    var tt = _tiers()
+    if tt != null:
+        var hc = tt.tb.get("hour_cries", {})
+        if hc is Dictionary and not (hc as Dictionary).is_empty():
+            var s := _town_state()
+            var lvl := int(s.get("level", 1))
+            var tier_str := _hour_cries_tier(lvl, tt.tier_levels)
+            var pool = (hc as Dictionary).get(tier_str, {})
+            if pool is Dictionary:
+                var arr = (pool as Dictionary).get(slot, [])
+                if arr is Array and not (arr as Array).is_empty():
+                    return _pick(arr as Array)
+    # fallback to static B256 constants
+    match slot:
+        "dawn": return _pick(DAWN_LINES)
+        "dusk": return _pick(DUSK_LINES)
+        "night": return _pick(NIGHT_LINES)
     return ""
+
+## B257: tier key from town level — "1", "2", or "3" for hour_cries lookup
+static func _hour_cries_tier(lvl: int, levels: Array) -> String:
+    var t := 1
+    for i in range(1, levels.size()):
+        if lvl >= int(levels[i]):
+            t = i + 1
+    return str(t)
 
 ## ---- TOWN-FIRST (priority order sup-nov27-2304, Mr. E direct: "the town is what viewers SEE on
 ## stream 24/7 ... if the town doesn't change and grow visually, nothing else matters").

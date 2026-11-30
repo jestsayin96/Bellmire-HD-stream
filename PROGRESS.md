@@ -27333,3 +27333,20 @@ U258 host-scene workaround; skipped rather than risk the 15-minute claim. VISUAL
 tier row at 100/125/150% and confirm the chip reads e.g. "TIMBER HALL T1" (worst case: longest name, 16-char clip).
 LOCK: RUN_LOCK last line was team-lead TTN#12 'acquired 02:02' with no RUNNING/IDLE marker (TTN#12 written 02:09,
 so stale-looking). Only two short headless runs, bracketed with RUNNING/IDLE (HUD) lines in R's RUN_LOCK.txt, released by 02:57.
+
+
+## U260 - 2026-11-30T03:55:00.204614-06:00 - TIER ROW SWEEP AT 100/125/150% (WINDOWED, REAL TOWN) - U259 CHIP FIX CONFIRMED
+Row taken: HUD U260 from TTN#13 (visual confirm of the U259 chip fix at 100/125/150). NOT a stand-down.
+Method: tools/_u260_host.tscn (U258 host-scene workaround) sets UiTheme.set_scale 1.0/1.25/1.5 and saves
+renders/u260_tier_row_100.png, _125.png, _150.png (1920x1061 windowed). Lock RUNNING 03:52:xx to IDLE 03:53:30 (-06:00).
+WHAT THE RENDERS SHOW: 100% - plate "LV 2" -> chip "THE MOOT HALL T1" (U259 fix confirmed: a name, no more "BOOI") ->
+caption "A WELL, A FEW ROOFS." -> 12-cell bar -> "31 to go". Nothing elided, no overlap.
+150% (WORST CASE) - the chip is dropped by the existing U252 rule (caption outranks chip). Plate, caption, bar and
+"31 to go" all clean and larger. Bar cells are thin but legible.
+TRIED: a third fallback chip (name clipped to 8 chars + tier) in hud_dock.gd; headless clean (0 Parse Error, 6 baseline
+glb SCRIPT ERRORs), but the 150% render still showed no chip - the Chronicle scroll (~720 px) has no room. REVERTED;
+no .gd change this firing.
+FOR MR. E: at 150% the building tier chip cannot share the one-line band with the caption. Options: (a) accept (chip at
+100/125 only), (b) give the tier chips their own second line inside the scroll - needs the Chronicle box taller, which
+is a layout call (centre() geometry, hud_dock.gd, mine) - say the word and U261 takes it.
+Gates: no .gd of the seven changed.

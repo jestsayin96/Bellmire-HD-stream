@@ -347,6 +347,8 @@ var _mine_glow: Node3D = null
 ## hides under it (its nav carve and merchant post stay). OFF = the procedural stall ring, unchanged.
 const MARKET_TIER_MESHES := true      # S186: ON - stage footprint carved into the nav (S185), founding carve before the one boot bake
 var market_tier_on := MARKET_TIER_MESHES
+const SPECIAL_TIER_MESHES := true    # S217: ON - tier meshes for stables/guild/bathhouse/mage_tower
+var special_tier_on := SPECIAL_TIER_MESHES
 var _market_slot := -1
 var _market_slot_at := Vector3.ZERO
 var _market_slot_yaw := 0.0
@@ -1292,6 +1294,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_house_c_tier(lv)            # S193: and shape c
     _show_house_d_tier(lv)            # S193: and shape d
     _show_market_tier(lv)             # S184: and for the market (four stages)
+    _show_special_tier(lv)            # S217: and for every special building (stables/guild/etc)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
     if not quiet and lv > _tiers_level:
@@ -1915,6 +1918,21 @@ func _swap_house_shape(shape: String, path: String) -> int:
         pl["tier_mesh"] = m
         n += 1
     return n
+
+## S217: swap every special building (stables, guild, bathhouse, mage_tower) to its
+## tier mesh for this town level. Each special has its own clock (UNLOCK + 0/2/4).
+func _show_special_tier(lv: int) -> void:
+    if not special_tier_on or not _tiers_ready() or growth == null:
+        return
+    for key in growth.specials:
+        var ul := int(growth.UNLOCK.get(key, 1))
+        # S217: mirror the special_ve defaults: tier_at = [unlock, unlock+2, unlock+4]
+        var ve := {"family": key, "level": ul, "tier_at": [ul, ul + 2, ul + 4]}
+        var t: int = tiers.tier_of(ve, lv)
+        if t <= 0:
+            continue
+        var path: String = tiers.mesh_for(ve, t)
+        growth.swap_special_mesh(key, path)
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:
@@ -4583,6 +4601,103 @@ var _fest_trade_t := 0.0
 var _fest_gap := 999.0           # seconds since the last festival ended
 var _fest_lore := {}
 var _fest_lore_ok := false
+## S220: quest board — lazy-loaded from lore_lines.json quest_board, deterministic
+## daily rotation of ~6 quests seeded by economy.day, filtered by town-level rank cap.
+## Only quests with mechanic_state == "exists" are posted; "needs_build" stay in the pool
+## for content to wire later. One quest per hero at a time (future: hero._qb_active).
+var _qb_data: Dictionary = {}       # the full quest_board dict from lore_lines
+var _qb_loaded := false
+var _qb_posted: Array = []          # today's posted quests (Array of quest dicts)
+var _qb_day := -1                   # the economy.day when _qb_posted was built
+## Rank cap per town level: level 1-2 = F, 3-4 = E, 5-6 = D, 7-8 = C, 9-10 = B, 11-12 = A, 13+ = S
+const QB_RANK_ORDER := ["F", "E", "D", "C", "B", "A", "S"]
+const QB_BOARD_SIZE := 6            # quests posted per rotation
+
+func _qb_load() -> void:
+    if _qb_loaded:
+        return
+    _qb_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary and (d as Dictionary).get("quest_board") is Dictionary:
+            _qb_data = d["quest_board"]
+
+## Town level -> highest quest rank the board will post.
+static func _qb_rank_cap(lvl: int) -> String:
+    var idx := clampi((lvl - 1) / 2, 0, QB_RANK_ORDER.size() - 1)
+    return QB_RANK_ORDER[idx]
+
+## Deterministic daily rotation: pick QB_BOARD_SIZE quests from the "exists" pool,
+## seeded by economy.day, filtered by rank <= rank_cap(town_level).
+## Called once per day change (economy.day != _qb_day).
+func _qb_rotate() -> void:
+    _qb_load()
+    var day := int(economy.day) if economy else 1
+    var lvl := int(economy.town_level) if economy else 1
+    if day == _qb_day and not _qb_posted.is_empty():
+        return
+    _qb_day = day
+    var cap := _qb_rank_cap(lvl)
+    var cap_idx := QB_RANK_ORDER.find(cap)
+    var pool: Array = []
+    var quests = _qb_data.get("quests", [])
+    if quests is Array:
+        for q in quests:
+            if not (q is Dictionary):
+                continue
+            if String((q as Dictionary).get("mechanic_state", "")) != "exists":
+                continue
+            var ri := QB_RANK_ORDER.find(String((q as Dictionary).get("rank", "F")))
+            if ri >= 0 and ri <= cap_idx:
+                pool.append(q)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = hash("qb:%d" % day)
+    # Shuffle pool deterministically, then take the first QB_BOARD_SIZE
+    var shuffled: Array = pool.duplicate()
+    for i in range(shuffled.size() - 1, 0, -1):
+        var j := rng.randi_range(0, i)
+        var tmp = shuffled[i]
+        shuffled[i] = shuffled[j]
+        shuffled[j] = tmp
+    _qb_posted = shuffled.slice(0, mini(QB_BOARD_SIZE, shuffled.size()))
+
+
+## S220: quest starters — lazy-loaded from lore_lines.json quest_starters (C-299).
+## Eight starter quests tied to town works features, gated by town level.
+## Shape per entry: {id, name, desc, reward_text, level_req, works}.
+var _qs_data: Dictionary = {}
+var _qs_loaded := false
+
+func _qs_load() -> void:
+    if _qs_loaded:
+        return
+    _qs_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary and (d as Dictionary).get("quest_starters") is Dictionary:
+            _qs_data = d["quest_starters"]
+
+## Available starter quests at the current town level, sorted by level_req ascending.
+func _qs_available(lvl: int) -> Array:
+    _qs_load()
+    var out: Array = []
+    for key in _qs_data:
+        if key is String and (key as String).begins_with("_"):
+            continue
+        var q = _qs_data[key]
+        if not (q is Dictionary):
+            continue
+        if int((q as Dictionary).get("level_req", 99)) <= lvl:
+            out.append({"id": key, "name": String(q.get("name", "")),
+                "desc": String(q.get("desc", "")),
+                "reward_text": String(q.get("reward_text", "")),
+                "level_req": int(q.get("level_req", 1)),
+                "works": String(q.get("works", ""))})
+    out.sort_custom(func(a, b): return int(a["level_req"]) < int(b["level_req"]))
+    return out
+
 const FEST_GAP := 240.0          # a caused festival (not level/gift) needs this quiet first
 const FEST_LEN := {"market": [55.0, 85.0], "raid": [80.0, 110.0], "level": [100.0, 130.0],
     "hero": [70.0, 95.0], "gift": [160.0, 200.0]}

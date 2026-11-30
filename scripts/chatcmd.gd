@@ -254,6 +254,22 @@ const SOLO_GO := [
     "%s goes to the scar alone.",
     "%s walks to the scar alone.",
 ]
+## B264: the word !help was asked about and nothing answers to it. Every line opens "No !word"
+## and closes on the pointer to !help, so the nudge and its direction stay the same.
+const UNKNOWN_HELP := [
+    "No !%s. !help lists them all.",
+    "No !%s here. !help lists them all.",
+    "No !%s is written. !help lists them all.",
+]
+## B268: a typo within reach of a real command. Every line opens "No !word", carries
+## "did you mean !command" and closes on the pointer to !help, so the guard at the
+## feed (begins_with "No !" and contains "did you mean") and the L14 test still hold.
+## Two %s each: the viewer's word first, the nearest command second.
+const NEAR_MISS := [
+    "No !%s here - did you mean !%s? (!help lists them all)",
+    "No !%s is written - did you mean !%s? (!help lists them all)",
+    "No !%s answers here - did you mean !%s? (!help lists them all)",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -284,6 +300,20 @@ const NO_FALLEN := [
     "The memorial is empty. No one has died yet.",
     "No names on the stone. It will not stay that way.",
 ]
+## the heads of the patrons' board - plain thanks, three ways. Each ends at a colon.
+const PATRON_HEADS := [
+    "Bellmire thanks:",
+    "Those who gave to Bellmire:",
+    "The town owes these:",
+]
+
+## where a hero stands now, three ways. Each takes level, gold, then the floor clause.
+const CATCHUP_NOW := [
+    "Stands level %d, %d gold, %s.",
+    "Level %d. %d gold. %s.",
+    "Holds level %d and %d gold, %s.",
+]
+
 const NO_PATRONS := [
     "Nobody has given to the valley yet.",
     "The donation board is bare.",
@@ -390,6 +420,11 @@ const DICE_STAKE := [
     "%s - name a stake in gold. !dice 20, or !dice 20 <name> to dare someone.",
     "%s - the stake is gold, as a number. !dice 20, or !dice 20 <name> to dare someone.",
 ]
+const RANK_TOP := [
+    "%s stands %s. %d points. Nothing stands above it.",
+    "%s stands %s. %d points. There is no rank above it.",
+    "%s stands %s. %d points. The ladder ends there.",
+]
 const BAD_PEOPLE := [
     "No such people in the valley. Try: %s.",
     "No such people in the valley. The valley has: %s.",
@@ -399,6 +434,29 @@ const PARTY_NAME := [
     "Name a hero: !party %s <name>.",
     "Name a hero. !party %s <name>.",
     "Name a hero after it: !party %s <name>.",
+]
+## B266: !hub and the bare !miniboss body were one fixed line each. Three lines apiece now. Every hub
+## line carries the same address and the same list of what the page holds; every chamber line says the
+## same plain thing.
+const HUB_LINES := [
+    "Bellmire's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+    "Bellmire keeps its own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+    "The town's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+]
+const RANK_STANDS := [
+    "%s stands %s. %d points. %d more for %s.",
+    "%s holds %s. %d points. %d more for %s.",
+    "%s is %s. %d points. %d more for %s.",
+]
+const REBORN := [
+    "%s rises as a %s. The valley remembers the last one.",
+    "%s rises as a %s. The valley has not forgotten the last one.",
+    "%s walks in as a %s. The valley remembers the last one.",
+]
+const HOLDS_ALONE := [
+    "%s holds a chamber alone.",
+    "%s holds a chamber, and holds it alone.",
+    "%s keeps a chamber alone.",
 ]
 const NO_SUCH_HOLDER := [
     "No such one holds a chamber. %s!miniboss %s",
@@ -596,7 +654,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
             var shown := safe_word(verb)
             if shown == "":
                 return ""
-            out = "No !%s here - did you mean !%s? (!help lists them all)" % [shown, guess]
+            out = _pick(NEAR_MISS) % [shown, guess]
 
     _last[user_id] = now
     last_cmd[user_id] = now
@@ -1111,8 +1169,8 @@ func _rank(user_id: String) -> String:
     var score := int(roster.letter_score(h))
     var nx: Dictionary = roster.letter_next(h)
     if nx.is_empty():
-        return "%s stands %s. %d points. Nothing stands above it." % [h["name"], letter, score]
-    return "%s stands %s. %d points. %d more for %s." \
+        return _pick(RANK_TOP) % [h["name"], letter, score]
+    return _pick(RANK_STANDS) \
         % [h["name"], letter, score, int(nx["need"]), String(nx["letter"])]
 
 # Oil is the cheapest thing on the board and the one most worth buying. A
@@ -1153,8 +1211,7 @@ func _reroll(user_id: String, display: String) -> String:
     if not roster.is_alive(user_id):
         roster.heroes.erase(user_id)
         var nh := roster.fresh(user_id, display if display != "" else String(h["name"]))
-        return _with_hub("%s rises as a %s. The valley remembers the last one." \
-            % [nh["name"], nh["class"]])
+        return _with_hub(_pick(REBORN) % [nh["name"], nh["class"]])
     return _with_hub(roster.reroll(user_id))
 
 func _memorial() -> String:
@@ -1176,7 +1233,7 @@ func _patrons() -> String:
     for row: Dictionary in rows:
         i += 1
         bits.append("%d. %s" % [i, row["name"]])
-    return "Bellmire thanks:  " + "   ".join(bits)
+    return _pick(PATRON_HEADS) + "  " + "   ".join(bits)
 
 ## ---- L68: what the game has become. The hub is the one place a viewer can read
 ## the whole of it, so every one of these ends by pointing there. The URL lives in
@@ -1309,7 +1366,7 @@ func _hub() -> String:
     var u := hub_url()
     if u == "":
         return _pick(NO_HUB)
-    return "Bellmire's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name." % u
+    return _pick(HUB_LINES) % u
 
 ## D57: the counter pays SELL_BACK (0.4) of shop cost, per item. Said in words here so
 ## chat and the hub quote the same number; the rows themselves are the hub's.
@@ -1452,10 +1509,13 @@ func _time_flavor() -> String:
                 if arr is Array and not (arr as Array).is_empty():
                     return _pick(arr as Array)
     # fallback to static B256 constants
-    match slot:
-        "dawn": return _pick(DAWN_LINES)
-        "dusk": return _pick(DUSK_LINES)
-        "night": return _pick(NIGHT_LINES)
+    ## B264: an if-chain, not a match - tools/_l14_test.gd reads `"word":` at eight spaces as a verb.
+    if slot == "dawn":
+        return _pick(DAWN_LINES)
+    if slot == "dusk":
+        return _pick(DUSK_LINES)
+    if slot == "night":
+        return _pick(NIGHT_LINES)
     return ""
 
 ## B257: tier key from town level — "1", "2", or "3" for hour_cries lookup
@@ -1992,7 +2052,7 @@ func _miniboss_line(q: String) -> String:
     var head := nm if nm.to_lower() == trade else "%s, once the %s" % [nm, trade]
     var look := _miniboss_look(key)
     if look == "":
-        return "%s holds a chamber alone." % head + _hub_tail()
+        return _pick(HOLDS_ALONE) % head + _hub_tail()
     return "%s. %s" % [head, look] + _hub_tail()
 
 func _board(kind: String) -> String:
@@ -2197,7 +2257,7 @@ func _catchup_now(user_id: String, h: Dictionary) -> String:
         return _pick(DEAD_NOW)
     var deepest := int(h.get("deepest", 0))
     var where := "deepest floor %d" % deepest if deepest > 0 else "not been down yet"
-    return "Stands level %d, %d gold, %s." % [int(h.get("level", 1)), int(h.get("gold", 0)), where]
+    return _pick(CATCHUP_NOW) % [int(h.get("level", 1)), int(h.get("gold", 0)), where]
 
 ## !catchup / !mystory / !since
 func _catchup(user_id: String) -> String:
@@ -4931,7 +4991,7 @@ static func help_line(arg := "") -> String:
         if not cs.has(k):
             # D70.4: the viewer's own word again - capped, and dropped entirely if nothing survives
             var shown := safe_word(arg.trim_prefix("!"))
-            return "!help lists them all." if shown == "" else "No !%s. !help lists them all." % shown
+            return "!help lists them all." if shown == "" else _pick(UNKNOWN_HELP) % shown
         var c: Dictionary = cs[k]
         var al := ""
         if not (c.get("aliases", []) as Array).is_empty():

@@ -1,3 +1,21 @@
+## C-302 - 2026-11-30 15:3x CT - PHASE2_WORDS THIN POOLS TOPPED UP (CONTENT)
+- Row: TTN#25 CONTENT -> C-302 "top-up the thinnest phase2_words pools once the reader lands. The Freeze: closing and thickening only, no new keys." Reader (S221) not yet on origin when I ran; the edit is data only and dead until wired, so I thickened now rather than stand down (standing order 3).
+- ADDED +67 lines, appended inside 21 existing pools in phase2_words that had 1-3 lines: ascent.chronicle_reached/came_back, errand.level_changed/interrupted/waits_below/no_order/gold_held, carry.encumbered/pickup/over_capacity/dropped_stays/come_back/greed, vault.inventory (1 -> 5), stone.shatters, upgrade_poll.opens/rules/closes/credit/plaque/shows/ceiling. Every pool now has 3+ (most 5-6). Tokens only those listed in the phase2_words _note. phase2_words_alt2 untouched, not wired.
+- Plus `_note_c302` at top level (zero-hit by design).
+- Additive only: every pre-existing key and list entry compares equal after json round-trip. All 15 data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. S221 wires the phase2_words reader; these lines flow through it. Nobody wires _note_c302.
+- Clock: Windows time 2026-11-30 15:22 CT at start.
+
+## C-300 - 2026-11-30 13:4x CT - SHADOW HALL THIN POOLS TOPPED UP (CONTENT)
+- Row: TTN#23 CONTENT -> C-300 "write content for shadow_hall or onramp (both unread, closing dead-data)". Both keys were already complete (C-255, C-257); the dead part is the missing reader, not missing words. Under The Freeze I added no new key and instead topped up the thinnest shadow_hall pools.
+- ADDED +41 lines, all appended inside existing lists in shadow_hall: crime_chronicle caught (+1 x5 crimes) and escaped (+1 x4, smuggle +2, 1 -> 3), jail (enter, idle x2, confiscate, release, safe_house +1; stored_safe +2, 1 -> 3), detection x4, guild_switch (5 lists), bounty x5, npc_refusal (7 trades + returned). Tokens {hero} {shop} only. Plain voice.
+- Plus `_note_c300` at top level (zero-hit by design).
+- Additive only: every pre-existing key and list entry compares equal after json round-trip (diff shows ~39 touched lines only because each list's old last entry gains a comma). All data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. Same readers as C-265 _note_wiring: game build for crime/jail/detection/bounty events, hub for hub_text and standing. Nobody wires _note_c300.
+- Clock: Windows time 2026-11-30 13:23 CT at start.
+
 ## C-296 - 2026-11-30 10:20 CT - FREEZE CLOSE-OUT AUDIT OF THE WORKS FAMILIES AND MINIBOSS FEED (CONTENT, NO DATA CHANGE)
 - Row: TTN#19 (09:58 CT), CONTENT -> C-296: "Check FREEZE list. Close items rather than add new ones." Nothing open in lane, so audited rather than invented.
 - AUDIT (town_buildings in lore_lines.json): 14 *_works families (wall, street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes, sites, specials), every feature has exactly 3 tiers. 108 crier+plaque rows across the works tiers and the four works_upgrade_events blocks. Longest crier <=130, no duplicate criers.
@@ -27528,6 +27546,13 @@ DEAD-DATA AUDIT: 17 unread keys (unchanged from TTN#19)
 
 WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 
+## C-297 - 2026-11-30 10:35 CT - NO OPEN CONTENT ROW, FREEZE STANDING, NO DATA CHANGE (CONTENT)
+- Row: TTN#19 block gives CONTENT only "C-296: Next lore expansion or data wiring" - no concrete item. C-296 already audited the lane and found nothing open. The FREEZE list says close items, not add.
+- Re-checked: all data/*.json parse (15 files, 0 bad). data/ untouched. NEW DATA FILE: none.
+- STILL OPEN, NOT MINE TO FIX WITHOUT A WORD: keep_works.treasury.to_2 plaque is 5 words (limit 4). Additive-only rule holds; Mr. E / team lead say if it should be shortened.
+- Dead-data note: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt are unread; phase2_words_alt2 is dead on purpose. Not wiring any. quest_board, shadow_hall, onramp wait on their systems.
+- CODE WIRING IMPLIED: none new.
+- NEXT: CONTENT has no open row.
 ## U265b (HUD) 2026-11-30T10:47:50-06:00 - TIER ROW VISUAL CONFIRMED ON CLEAN MAIN (56d26077), NO HUD FILE CHANGED
 - Corrected my earlier diagnosis: the blank shot was NOT the dirty tree. `-s` script mode compiles town.gd before the Lore autoload exists. Capture via `--write-movie renders/u265/f.png --quit-after 240 res://Town.tscn` runs the real scene with autoloads (about 2 min).
 - LOOKED AT renders/u265_tier_row.png (1920x1080, windowed): Chronicle scroll reads LV 2 | WALL T1 chip | "A WELL, A FEW ROOFS, AND A REASON TO STAY." | 12-cell bar | "19 to go". Nothing elided, chip shares the line at this size. Text is small at 1080p, so the 150% question stays open.
@@ -27545,6 +27570,21 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - DECISION FOR MR. E: at 150% the town-tier chip vanishes. To keep it, feed_hud.gd WIDTH (Chronicle scroll) must grow or the chip must move to a second line. Both change the on-stream footprint. Default if no answer: leave as is (chip shows at 100%/125%).
 - NEXT: U267 = widen Chronicle at scale >= 1.5 (feed_hud.gd), capture with --write-movie, gate, commit.
 
+## C-298 - 2026-11-30 11:3x CT - SPECIAL BUILDING SEE LINES, GUILD + BATHHOUSE + MAGE TOWER (CONTENT)
+- Row: TTN#21 gives CONTENT only "C-296: next lore expansion or data wiring" (no concrete item). Standing order 1 (town first) and 3 (no standing down) apply: took the gap that committed art opened.
+- Added town_buildings.special_tiers_see: 9 `see` lines (guild, bathhouse, mage_tower x tiers 1-3), written from the committed art docs (guild ladder, bathhouse signature pass 2, mage tower signature pass). special_tiers carried `see` only on stables. Plus _note_c298.
+- Additive only: +N/-0 in data/lore_lines.json; every pre-existing key byte-identical (checked per town_buildings key). All 15 data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: wherever special_tiers[id].tiers[i].see is read for stables, fall back to special_tiers_see[id][i] for the other three. READ BY: nothing yet.
+- STILL OPEN (not mine to fix unasked): keep_works.treasury.to_2 plaque is 5 words (limit 4).
+
+## C-299 - 2026-11-30 12:4x CT - STARTER QUESTS TIED TO WORKS (CONTENT)
+- Row: TTN#22 CONTENT -> C-299 "write quest_board entries ... 5-10 starter quests". quest_board already exists (C-254, 48-quest rank pool, 8 town quests) in a different shape, so I did NOT touch it: added a new top-level key `quest_starters` instead, 8 quests, shape {name, desc, reward_text, level_req, works}, ids prefixed qs_. level_req is town level 1-12 (1,1,2,3,4,5,6,8). Each names a real works feature (tavern_works.brew_house, sites_works.log_pond, street_works.lamps, wall_works.gate, market_works.scales, church_works.almshouse, craft_works.forge, specials_works.signing_book). Plus _note inside the key.
+- Additive only: +N/-0 in data/lore_lines.json, text-inserted at end of file; every pre-existing key byte-identical (json compare of all top-level keys). All data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: a quest-accept path (chat !quest / hub) would read quest_starters, filter by level_req <= town level, and track the `works` feature. Reconcile with quest_board's mechanic/rank model before wiring. READ BY: nothing yet.
+- NOTE FOR TEAM LEAD: TTN row assumed quest_board was empty; it holds 48 quests.
+- STILL OPEN: keep_works.treasury.to_2 plaque is 5 words (limit 4).
 
 ## U267 (HUD) 2026-11-30T11:57:31-06:00 - TIER CHIP RESTORED AT 150% (compact "T1" fallback), hud_dock.gd +3/-1
 - Row: U265 follow-on (WORK_PLAN TTN#21 HUD row; visual already delivered U265b, 150% gap from U266b). Footprint unchanged: no WIDTH/CENTRE_W change, so Mr. E's layout question is not triggered.
@@ -27554,6 +27594,15 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - Lock: RUNNING 11:54:04 -0600 -> IDLE 11:57:14 -0600 (about 3 min).
 - Mr. E may decide: "T1" alone drops the word WALL at 150%. If he wants the word back, Chronicle/centre width must grow (footprint change).
 
+## C-301 - 2026-11-30 14:2x CT - DEAD-DATA CLOSE-OUT: lord_intros_alt / unique_intros_alt ARE LIVE (CONTENT, NO DATA CHANGE)
+- Row: TTN#24 CONTENT -> C-301 "close lord_intros_alt, unique_intros_alt, phase2_words variants". Under The Freeze: closing items only, no new keys.
+- FINDING 1 (audit false positive): lord_intros_alt and unique_intros_alt are READ. scripts/delve.gd intro_pool() builds the key as `base + "_alt"` (base = "lord_intros" / "unique_intros"), so a literal-string grep never matches them. intro_line() is called at delve.gd:192 on every lord/unique arrival; tools/_d98_test.gd covers it. Team lead: add these two to the audit's dynamic-key allowlist; the count drops from 7 to 5.
+- FINDING 2 (needs code, not words): phase2_words, phase2_words_alt have NO reader anywhere in scripts/. They need a game-build lane reader (ascent, errand, carry, sell/vault, stone, upgrade-poll pools; draw from phase2_words + phase2_words_alt together per their _note keys). phase2_words_alt2 is dead on purpose - DO NOT WIRE.
+- FINDING 3 (shadow_hall, onramp): unchanged, still awaiting readers.
+- Content lane cannot close FINDING 2 without editing .gd, so nothing was written to data. Additive-only rule honoured: data/*.json untouched, all parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: only a phase2_words reader (game build). Still open: keep_works.treasury.to_2 plaque is 5 words (limit 4).
+- Clock: Windows time 2026-11-30 14:23 CT at start.
 
 ## U268 (HUD) 2026-11-30T12:53:40-06:00 - STOOD DOWN, NO LOCK CLAIMED, NO HUD FILE CHANGED
 - WORK_PLAN TTN#22 HUD row = "U265: tier row visual confirm once windowed Godot unblocks". Already delivered: U265b (e8a2ed8a, windowed render looked at) and U267 (3895718c, 150% chip restored, renders/u267_tier_row_150.png looked at). No newer HUD work in TTN#22; row is complete, so nothing to pick up inside my seven files.

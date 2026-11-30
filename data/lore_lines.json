@@ -5644,16 +5644,6 @@
       "It needs no oil and no whetstone. Keep the sheath anyway. It likes it."
     ]
   },
-  "town_levels_for_the_desktop": {
-    "_note": "For the desktop's town.gd if it wants them (the laptop does not edit town.gd): an announcement when Bellmire reaches a level, in the original's voice.",
-    "1": "Bellmire is a hamlet with a hole in it.",
-    "2": "Bellmire is a village now. The guild post has a door.",
-    "3": "Bellmire stands as a market town. Measure the grain.",
-    "4": "Bellmire grows into a town of note. Count the flasks.",
-    "5": "Bellmire is a walled town. Keep the door.",
-    "6": "Bellmire is a city in all but charter.",
-    "7": "Bellmire is a city. The scar is still deeper than it was."
-  },
   "e3po": {
     "_note": "E3PO - Commander of the Guards. He CANNOT die; badly hurt he withdraws to the barracks, heals, and returns. Immortal, beloved, a little pompous, utterly reliable. For the desktop's raids.gd/town.gd if it wires him (content worker never touches code). Additive; dead until wired.",
     "intro": [
@@ -13534,12 +13524,18 @@
       "chronicle_reached": [
         "Reached floor {floor}. Did not come up.",
         "Reached floor {floor}.",
-        "Got as far as floor {floor}."
+        "Got as far as floor {floor}.",
+        "Made floor {floor}. Did not make the stairs.",
+        "Floor {floor} was the furthest.",
+        "Stopped on floor {floor}."
       ],
       "chronicle_came_back": [
         "Came back from floor {floor}.",
         "Climbed out from floor {floor}.",
-        "Walked out from floor {floor}, and counted the flasks on the way."
+        "Walked out from floor {floor}, and counted the flasks on the way.",
+        "Back from floor {floor}, every one of them.",
+        "Came up from floor {floor} on tired legs.",
+        "Left floor {floor} behind and walked home."
       ],
       "wipe": [
         "Fell on the climb, on floor {floor}. The haul stays where they fell.",
@@ -13596,33 +13592,51 @@
       ],
       "level_changed": [
         "The {building} grew while {name} was away. The order stays as placed.",
-        "{item}, as ordered. Nothing finer, though the shelves are fuller now."
+        "{item}, as ordered. Nothing finer, though the shelves are fuller now.",
+        "The {building} has been raised since {name} ordered. The order is kept as it was.",
+        "Bigger shop, same slip. {name} gets {item} and no more.",
+        "The {building} is finer now. {name} still gets what was ordered."
       ],
       "interrupted": [
         "{name} was turned back on the way to {building}. The order stands.",
-        "The order waits. The {building} does not give it away."
+        "The order waits. The {building} does not give it away.",
+        "{name} never reached the {building}. The slip is still good.",
+        "Turned back short of {building}. The order waits.",
+        "The road to {building} was shut to {name}. The order stands."
       ],
       "waits_below": [
         "{name} is below. The order waits at {building} for the climb out.",
         "An order sits at {building} for {name}, who is still down the scar.",
-        "{item} will be ready when {name} walks out. Gold is held; nothing else moves."
+        "{item} will be ready when {name} walks out. Gold is held; nothing else moves.",
+        "The {building} holds the order. {name} is still down.",
+        "{item} is set aside at {building} until {name} climbs out.",
+        "Nothing moves on the order while {name} is below."
       ],
       "no_order": [
         "{name} came home with gold and bought nothing. Wears what they wore.",
         "Gold in the purse, same kit on the back. {name} has not ordered.",
-        "A full purse is not a new sword. {name} has to go and ask for one."
+        "A full purse is not a new sword. {name} has to go and ask for one.",
+        "{name} has gold and no slip. Same kit as before.",
+        "Nobody has ordered anything. {name} wears the old gear.",
+        "{name} did not go to the shop. The purse is still full."
       ],
       "gold_held": [
         "{n} gold held against {item}. It cannot buy anything else.",
         "That gold is spoken for. {name} has an order out.",
-        "Purse light by {n}. The gold is at {building}, waiting for the slip."
+        "Purse light by {n}. The gold is at {building}, waiting for the slip.",
+        "{n} gold set aside for {item}. It stays set aside.",
+        "{name}'s purse is short {n}. The {building} has it.",
+        "The gold is held at {building} until the order is filled."
       ]
     },
     "carry": {
       "encumbered": [
         "{name} is slowed by the weight.",
         "{name} walks heavier. The pack is winning.",
-        "Everything {name} owns is on their back, and it shows."
+        "Everything {name} owns is on their back, and it shows.",
+        "{name} is slower with the pack on.",
+        "The pack drags at {name}. Every step costs more.",
+        "{name} carries more than is wise."
       ],
       "heavily_encumbered": [
         "{name} can barely walk. Every swing costs.",
@@ -13632,12 +13646,18 @@
       ],
       "pickup": [
         "{name} picks up {item}. It goes in the pack, and into the weight.",
-        "{name} takes {item}. Heavier by what it weighs."
+        "{name} takes {item}. Heavier by what it weighs.",
+        "{name} lifts {item}. The pack is heavier for it.",
+        "{item} goes in the pack. The weight goes with it.",
+        "{name} takes {item} and adjusts the straps."
       ],
       "over_capacity": [
         "Over what the party can lift. The stairs are steep.",
         "Too much for the climb. Something has to stay.",
-        "They stand at the stairs and count what they can lift."
+        "They stand at the stairs and count what they can lift.",
+        "More than the pack will hold. Something stays.",
+        "The load is over. Somebody has to choose.",
+        "The pack will not close. {name} sorts it by weight."
       ],
       "left_behind": [
         "{name} leaves {item} on floor {floor}. Cheapest by the pound.",
@@ -13647,16 +13667,25 @@
       ],
       "dropped_stays": [
         "{item} lies where {name} set it down, on floor {floor}.",
-        "Still there. Nobody else is going to carry it."
+        "Still there. Nobody else is going to carry it.",
+        "{item} stays on floor {floor}. It is a hard thing to leave.",
+        "{name} puts {item} down. It will be there if they come back.",
+        "Left on floor {floor}: {item}."
       ],
       "come_back": [
         "{name} goes back for {item}.",
-        "The party turns round for what it left. The floor has changed."
+        "The party turns round for what it left. The floor has changed.",
+        "{name} climbs down again for {item}.",
+        "Back down for {item}. The way has changed.",
+        "{name} has not forgotten {item}. They go back."
       ],
       "greed": [
         "Strip a floor bare and you climb out under it.",
         "Take what you can carry, not what you can lift.",
-        "A full pack is a slow way home."
+        "A full pack is a slow way home.",
+        "More coin, less breath. Choose.",
+        "Nobody climbs well with a full pack.",
+        "The stairs do not care what is in the pack."
       ]
     },
     "sell": {
@@ -13725,7 +13754,11 @@
         "What {name} put on the shelf is still on the shelf."
       ],
       "inventory": [
-        "Pack {n} of {m}. Carrying {w}. The vault holds {v}."
+        "Pack {n} of {m}. Carrying {w}. The vault holds {v}.",
+        "The pack is {n} of {m}, weight {w}. The vault has {v}.",
+        "Carrying {w}, {n} of {m} slots. The vault: {v}.",
+        "Pack {n} of {m}. Vault: {v}.",
+        "{w} on the back. {n} of {m} used. {v} in the vault."
       ]
     },
     "stone": {
@@ -13739,7 +13772,10 @@
       "shatters": [
         "The stone shatters where {name} stands. {name} is gone from the floor and home in a breath.",
         "{name} cracks the stone. The air folds. {name} stands in the square, shaking.",
-        "The stone breaks underfoot. The floor has one hero fewer."
+        "The stone breaks underfoot. The floor has one hero fewer.",
+        "The stone breaks. {name} is home before the dust settles.",
+        "{name} crushes the stone and is gone. The floor is one hero short.",
+        "A crack, a fold of air, and {name} stands in the square."
       ],
       "one_hero": [
         "One stone, one hero. The rest of the party stays.",
@@ -13764,35 +13800,56 @@
       "opens": [
         "The town is asking. What should Bellmire build next?",
         "A poll opens at the crier's post. The town can raise one thing.",
-        "The crier names the choices and the window they stay open."
+        "The crier names the choices and the window they stay open.",
+        "The poll is open. One thing in Bellmire will be raised.",
+        "The crier posts the choices. The town votes.",
+        "What does the town need next? The poll is open."
       ],
       "rules": [
         "Channel points count as votes. Bits are added by the town's own count.",
         "Cheers and power-ups cast in the window add weight. The tally is posted.",
-        "The rules are read out first: what counts, and when it closes."
+        "The rules are read out first: what counts, and when it closes.",
+        "The crier reads the rules: what counts as a vote, and when it ends.",
+        "Points, bits and cheers all count. The tally is posted.",
+        "Votes are counted until the window shuts."
       ],
       "closes": [
         "The poll closes. {building} wins.",
         "{building} takes it by {n}.",
-        "{building} will be raised. The masons are told."
+        "{building} will be raised. The masons are told.",
+        "Done. {building} is raised.",
+        "The window is shut. {building} wins by {n}.",
+        "The town has chosen {building}. Work begins."
       ],
       "credit": [
         "{who} paid most toward it.",
         "Raised by {who} and others. The Chronicle writes the names.",
-        "{who} put the most in."
+        "{who} put the most in.",
+        "Most of it came from {who}.",
+        "{who} paid the most. The Chronicle has it.",
+        "{who} gave the most and gets the credit."
       ],
       "plaque": [
         "Raised by {who}.",
-        "Lifted this season by {who} and the Hall's regulars."
+        "Lifted this season by {who} and the Hall's regulars.",
+        "A plaque for {who}.",
+        "Raised by {who}. It says so by the door.",
+        "Paid for by {who}. The plaque is nailed up."
       ],
       "shows": [
         "A new level on the {building}: a bigger front, a lit window, new stock.",
         "The scaffolds come down. The {building} is bigger.",
-        "New stock on the shelf at the {building}."
+        "New stock on the shelf at the {building}.",
+        "The {building} has another level. A new window, a bigger door.",
+        "New work on the {building}. The scaffolds are gone.",
+        "The {building} is larger. The shelves are fuller."
       ],
       "ceiling": [
         "A level 1 shop cannot sell the best. Someone has to pay to raise it.",
-        "The ceiling is raised. The shop can stock finer now."
+        "The ceiling is raised. The shop can stock finer now.",
+        "A small shop cannot carry the best. Raise it first.",
+        "Better stock needs a bigger shop. That is what the poll buys.",
+        "The shop's level sets what it can sell. Raise it."
       ]
     }
   },
@@ -20323,6 +20380,24 @@
           }
         }
       }
+    },
+    "_note_c298": "C-298 added 30 Nov 2026 CST. special_tiers_see: one `see` line per tier for guild, bathhouse and mage_tower, matching the committed art (guildtiergen.py ladder, specialtiergen.py ladder, bathhouse signature pass 2, mage tower signature pass). special_tiers carries `see` only on stables; these three had none. Shape: special_tiers_see{id:[t1,t2,t3]}, index 0 = tier 1, same order as special_tiers[id].tiers. Plain description of what stands there, for the State tab and any alt text. READ BY: nothing yet. Dead until wired, on purpose. No line states a dungeon floor count.",
+    "special_tiers_see": {
+      "guild": [
+        "One plaster storey on a timber frame, a plank roof, a notice board and a crate by the door.",
+        "A stone ground floor under a plastered upper storey, a tiled roof and glazed windows.",
+        "A two-storey stone hall with a balcony over the door, two chimneys, iron gates and banner poles."
+      ],
+      "bathhouse": [
+        "A low plaster hut with a plank roof, one cold chimney and a plain board over the door. No steam.",
+        "A brick bathhouse with a tiled roof, a boiler cask piped to the roof and one tall flue giving off steam.",
+        "A wide brick hall with a stone sign and water-drop panel, twin boilers, two tall flues in full steam and an iron fence."
+      ],
+      "mage_tower": [
+        "A two-storey plaster tower with a plank roof, a wooden spyglass at the top sill and a chalk ring on the ground.",
+        "A three-storey brick and plaster tower with a conical roof, a brass spyglass, a rune ring and two standing stones.",
+        "A tall brick tower with a balcony, an iron fence, lit runes, four lettered stones and a crystal over the spire."
+      ]
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
@@ -21546,44 +21621,55 @@
         "theft": [
           "{hero} was caught lifting from {shop}. The guard has {hero}.",
           "{hero} had a hand in {shop}'s till. The watch had {hero}'s collar.",
-          "{shop} saw it. {hero} is in a cell."
+          "{shop} saw it. {hero} is in a cell.",
+          "{hero} was caught with {shop}'s coin in a boot. The guard counted it twice."
         ],
         "sabotage": [
           "{hero} was caught at {shop}'s door with a tool. The guard has {hero}.",
-          "Someone had been at {shop}. They found {hero} by the mud on the boots."
+          "Someone had been at {shop}. They found {hero} by the mud on the boots.",
+          "{hero} was found at {shop} with a crowbar and no reason. The guard has {hero}."
         ],
         "poison": [
           "{hero} was taken at the well with a vial. The town is not pleased.",
-          "The guard caught {hero} in the grain store. Nobody is calling it an accident."
+          "The guard caught {hero} in the grain store. Nobody is calling it an accident.",
+          "{hero} was seen near the stores with a vial. The watch did not need more."
         ],
         "raid": [
           "{hero} was seen fighting with the raiders. The wall has {hero} now.",
-          "{hero} was taken on the wrong side of the gate."
+          "{hero} was taken on the wrong side of the gate.",
+          "{hero} was caught holding the gate for the raiders. The guard has {hero}."
         ],
         "smuggle": [
           "{hero}'s cart was opened at the gate. The guard did not like turnips today.",
-          "{hero} was stopped on the east road with a sack. The sack was opened."
+          "{hero} was stopped on the east road with a sack. The sack was opened.",
+          "{hero} was stopped at the gate. The false-bottomed crate gave it away."
         ]
       },
       "escaped": {
         "theft": [
           "Something is missing from {shop}. Nobody saw who.",
-          "{shop} counted twice and came up short."
+          "{shop} counted twice and came up short.",
+          "{shop} found the lock sprung and the shelf light. Nobody saw who."
         ],
         "sabotage": [
           "{shop} found something broken this morning. Nobody saw who.",
-          "A hinge gave way at {shop}. It had help."
+          "A hinge gave way at {shop}. It had help.",
+          "{shop}'s cart had a cracked axle by morning. The guard is asking who."
         ],
         "poison": [
           "The well tastes wrong. The town is talking.",
-          "The stores are spoiled. The guard doubles the watch."
+          "The stores are spoiled. The guard doubles the watch.",
+          "Half the town is sick. The guard is asking who was at the well."
         ],
         "raid": [
           "The raiders had a friend on the inside. The guard is asking who.",
-          "The gate was open when it should not have been."
+          "The gate was open when it should not have been.",
+          "The raiders knew the way in. Somebody drew them a map."
         ],
         "smuggle": [
-          "A cart went out. A cart came back. The guard saw turnips."
+          "A cart went out. A cart came back. The guard saw turnips.",
+          "A crate crossed the east road in the dark. The guard found only the wheel-marks.",
+          "The gate-sergeant found a coin where a toll should be. He kept quiet."
         ]
       },
       "alert": {
@@ -21595,57 +21681,72 @@
     "jail": {
       "enter": [
         "{hero} is put in a cell. The door is iron. The bench is cold.",
-        "The key turns. {hero} sits."
+        "The key turns. {hero} sits.",
+        "{hero} is walked to the cells. The guard says nothing the whole way."
       ],
       "idle": [
         "A drip. A rat. The guard whistling.",
         "Three minutes is a long time in a cell.",
-        "The bench is the only furniture. {hero} has tried all of it."
+        "The bench is the only furniture. {hero} has tried all of it.",
+        "The cell is four paces long. {hero} has walked it six times.",
+        "Somewhere above, a bell. Nothing else."
       ],
       "confiscate": [
         "Everything {hero} carried goes on the table. Gold to the treasury. Gear to the shops.",
-        "The guard empties {hero}'s pack. The town will use it well."
+        "The guard empties {hero}'s pack. The town will use it well.",
+        "The guard sorts {hero}'s things into two piles. {hero} is not offered either."
       ],
       "release": [
         "The door opens. {hero} walks out lighter.",
-        "{hero} is let out. The guard says nothing. His look says enough."
+        "{hero} is let out. The guard says nothing. His look says enough.",
+        "The guard unlocks the door and looks the other way. {hero} goes."
       ],
       "safe_house": [
         "A word to the right man and the cell is shorter.",
-        "Somebody at the Hall made a call. {hero} walks early."
+        "Somebody at the Hall made a call. {hero} walks early.",
+        "A coin changed hands upstairs. The key turns early for {hero}."
       ],
       "stored_safe": [
-        "Everything in the Hall's boxes stays. Everything in the pack does not."
+        "Everything in the Hall's boxes stays. Everything in the pack does not.",
+        "The Hall's boxes are the Hall's. The guard does not have the key.",
+        "What {hero} left in the Hall is still there. What {hero} carried is not."
       ]
     },
     "npc_refusal": {
       "smith": [
         "I'll not forge for you. I counted my swords.",
-        "Take it elsewhere. My iron is not for you."
+        "Take it elsewhere. My iron is not for you.",
+        "The forge is cold to you. Go away."
       ],
       "tavern": [
         "We're full. We're always full, for you.",
-        "Not here. Marta's orders."
+        "Not here. Marta's orders.",
+        "No ale for you. Marta has not forgotten."
       ],
       "apothecary": [
         "I know who took the shelf. Out.",
-        "No potions for thieves."
+        "No potions for thieves.",
+        "The shelf is empty for you. It was not before you came."
       ],
       "general": [
         "Shop is closed. For you it is closed.",
-        "The counter stays shut. Come back when you have earned it."
+        "The counter stays shut. Come back when you have earned it.",
+        "Nothing for sale today. Not to you."
       ],
       "healer": [
         "I'll not mend you today. Ask the Sexton.",
-        "The healer's hands are full. Of you, especially."
+        "The healer's hands are full. Of you, especially.",
+        "Find someone who will. I will not."
       ],
       "inn": [
         "The room is let. Every room.",
-        "The innkeeper's not in. Not for you."
+        "The innkeeper's not in. Not for you.",
+        "No bed. No floor. Try the stable."
       ],
       "guard": [
         "Move along. Now.",
-        "Do not make me find a reason."
+        "Do not make me find a reason.",
+        "I have my eye on you. Walk on."
       ],
       "rebuild": [
         "Do a good turn and we'll talk.",
@@ -21654,25 +21755,30 @@
       ],
       "returned": [
         "Doors open, slowly. Don't push it.",
-        "Back in good graces. Do not waste it."
+        "Back in good graces. Do not waste it.",
+        "You may come in. Wipe your feet."
       ]
     },
     "detection": {
       "start": [
         "{hero} slips toward {shop}. The street is quiet. Mostly.",
-        "{hero} waits for the lamp-lighter to pass."
+        "{hero} waits for the lamp-lighter to pass.",
+        "{hero} keeps to the wall. {shop} is two doors on."
       ],
       "slipped": [
         "{hero} was out the door before anyone looked up.",
-        "Nobody saw. Nobody ever does, till they do."
+        "Nobody saw. Nobody ever does, till they do.",
+        "{hero} was gone before the dog woke."
       ],
       "close": [
         "{hero} was a breath from caught. A cat saved them.",
-        "A shout. A lantern. {hero} was already gone."
+        "A shout. A lantern. {hero} was already gone.",
+        "A door opened. {hero} was behind the barrel. Just."
       ],
       "spotted": [
         "A cry goes up. {hero} runs.",
-        "The watch turns the corner. {hero} is too slow."
+        "The watch turns the corner. {hero} is too slow.",
+        "A whistle. A lamp. {hero} has been seen."
       ],
       "class": {
         "rogue": "A rogue's hands are quiet.",
@@ -21683,23 +21789,28 @@
     "guild_switch": {
       "join_guild": [
         "{hero} signs the Guild roll. The ink is dry by supper.",
-        "The Guild takes {hero}. A boot-room, a board, a fair day's pay."
+        "The Guild takes {hero}. A boot-room, a board, a fair day's pay.",
+        "{hero} takes the Guild oath. The Guild has a bed and a board for it."
       ],
       "join_shadow": [
         "{hero} goes through the cellar door and does not come back the same way.",
-        "{hero} is a member of the Shadow Hall. It is not written down."
+        "{hero} is a member of the Shadow Hall. It is not written down.",
+        "{hero} takes the cellar stair. Somebody bolts the door behind."
       ],
       "leave_guild": [
         "{hero} hands back the Guild badge. The Guildmaster does not look up.",
-        "The Guild remembers {hero}'s name. It will remember it a while."
+        "The Guild remembers {hero}'s name. It will remember it a while.",
+        "{hero} turns in the badge. The Guildmaster files it and says nothing."
       ],
       "leave_shadow": [
         "{hero} walks out of the Hall. Nobody stops them. Nobody forgets.",
-        "The Hall lets {hero} go. The Hall keeps a ledger."
+        "The Hall lets {hero} go. The Hall keeps a ledger.",
+        "{hero} climbs out of the cellar. The lamp is put out behind."
       ],
       "rejoin": [
         "Back again. That costs. Gold, and a little standing.",
-        "The door opens a crack. The price has gone up."
+        "The door opens a crack. The price has gone up.",
+        "The old door is still there. It is a heavier door now."
       ],
       "remembers": "The guild you left remembers. Coming back costs gold and standing.",
       "both": "No hero stands in both. Pick a door."
@@ -21707,23 +21818,28 @@
     "bounty": {
       "assigned": [
         "The Hall has a name for {hero}. Same rank. Same weight.",
-        "{hero} is given a name. The Hall does not say why."
+        "{hero} is given a name. The Hall does not say why.",
+        "A name is passed to {hero} across the table. Same rank. No reasons."
       ],
       "warning": [
         "A chill. Somebody is looking for you.",
-        "{hero} feels a stare in the dark. Wise heroes listen."
+        "{hero} feels a stare in the dark. Wise heroes listen.",
+        "A shape at the end of the lane. {hero} would be wise to move."
       ],
       "success": [
         "{hero} came out of the scar alone. The mark did not.",
-        "The Hall is one name lighter."
+        "The Hall is one name lighter.",
+        "{hero} did the job. The Hall will not say the name again."
       ],
       "defended": [
         "{hero} was ready. The one who came for them was not.",
-        "An attempt, a fight, a hero still standing. The Guild will hear of it."
+        "An attempt, a fight, a hero still standing. The Guild will hear of it.",
+        "{hero} saw it coming. The one who came did not see the end of it."
       ],
       "failed": [
         "{hero} went in after a name and came out with a limp.",
-        "The mark was better than the Hall said."
+        "The mark was better than the Hall said.",
+        "{hero} reached the mark and lost the fight. The Hall is not pleased."
       ]
     },
     "hub_text": {
@@ -22240,5 +22356,66 @@
   "_note_onramp": "C-276. `onramp` is read by Systems 14-17 (new-player onramp: welcome, starter kit, town jobs, fishing bridge, training ground). Those systems are not started. Dead until wired, on purpose. Nobody wires this note.",
   "_note_quest_board": "C-276. `quest_board` is read by System 18 (the Guild quest board). Not started. Dead until wired, on purpose. Quests marked needs_build stay out of the live draw until their mechanic exists. Nobody wires this note.",
   "_note_shadow_hall": "C-276. `shadow_hall` serves System 44, the dual guild and morality system (Shadow Hall, town standing, criminal jobs, jail, guild switching) from supervisor ruling sup-nov27-1856. Not started. Dead until wired, on purpose. Nobody wires this note.",
-  "_note_c276": "C-276. Notes added for the three unstarted-system pools (onramp, quest_board, shadow_hall) so the dead-data audit accounts for them. Then top-up: disasters.*.during +3 each (13 disasters, 39 lines). Notes are zero-hit by design."
+  "_note_c276": "C-276. Notes added for the three unstarted-system pools (onramp, quest_board, shadow_hall) so the dead-data audit accounts for them. Then top-up: disasters.*.during +3 each (13 disasters, 39 lines). Notes are zero-hit by design.",
+  "quest_starters": {
+    "_note": "C-299 / town-first: eight STARTER quests a viewer can take from the hub, each tied to a named works feature in town_buildings. Shape {name, desc, reward_text, level_req, works}. level_req is the TOWN LEVEL (1-12) the works must have reached before the quest is offered; `works` is family.feature in town_buildings. This is separate from quest_board (C-254, 48-quest rank pool): no quest_board key is touched and ids here are prefixed qs_. reward_text is flavour only; coin and item amounts are the game build's to set. Plain voice, one job each. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
+    "qs_bucket_line": {
+      "name": "The Bucket Line",
+      "desc": "Carry four buckets from the Trough to the Brew House. Marta counts them.",
+      "reward_text": "Marta pays in ale and a hot supper.",
+      "level_req": 1,
+      "works": "tavern_works.brew_house"
+    },
+    "qs_log_haul": {
+      "name": "Haul to the Log Pond",
+      "desc": "Drag six logs from the treeline to the Log Heap. Stack them flat.",
+      "reward_text": "The sawyer pays in coin and shows you the saw.",
+      "level_req": 1,
+      "works": "sites_works.log_pond"
+    },
+    "qs_light_the_row": {
+      "name": "Light the Row",
+      "desc": "Fill and light the lamps down the street at dusk. Do not skip the end one.",
+      "reward_text": "The Reeve pays a night's coin and thanks you at the door.",
+      "level_req": 2,
+      "works": "street_works.lamps"
+    },
+    "qs_mend_the_gate": {
+      "name": "Mend the Gate",
+      "desc": "Fetch timber for the town gate and hold the beam while the posts go in.",
+      "reward_text": "The Captain pays in coin and a seat by the fire.",
+      "level_req": 3,
+      "works": "wall_works.gate"
+    },
+    "qs_weigh_it_true": {
+      "name": "Weigh It True",
+      "desc": "Carry the market weights to the Scales and check each one against the beam.",
+      "reward_text": "The market pays in coin and a free hand at the stalls.",
+      "level_req": 4,
+      "works": "market_works.scales"
+    },
+    "qs_feed_the_almshouse": {
+      "name": "Feed the Almshouse",
+      "desc": "Take a sack of grain from the tithe barn to the almshouse door.",
+      "reward_text": "The parish pays in coin and a blessing.",
+      "level_req": 5,
+      "works": "church_works.almshouse"
+    },
+    "qs_charcoal_for_the_forge": {
+      "name": "Charcoal for the Forge",
+      "desc": "Bring three loads of charcoal to the Forge Yard before the fire drops.",
+      "reward_text": "Hob pays in coin and makes you a nail.",
+      "level_req": 6,
+      "works": "craft_works.forge"
+    },
+    "qs_sign_the_roll": {
+      "name": "Sign the Roll",
+      "desc": "Carry the day's names to the Signing Book at the Guild and see them entered.",
+      "reward_text": "The Guildmaster pays in coin and enters your name.",
+      "level_req": 8,
+      "works": "specials_works.signing_book"
+    }
+  },
+  "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
+  "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note."
 }

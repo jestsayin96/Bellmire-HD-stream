@@ -198,8 +198,51 @@ func build_payload() -> Dictionary:
         sheets.sort_custom(func(a, b): return int(a["standing"]) > int(b["standing"]))
         out["heroes"] = sheets
         out["rank_feed"] = r.rank_feed()   # S167 System 43: by_key ladder feed for hub + HUD
+    out["quest_board"] = _quest_board_block()  # S220: quest board rotation
+    out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
+
+# ---------------------------------------------------------------- S220 the quest board
+
+## S220 (additive): the quest board block for the hub. Rotates daily; only "exists" quests
+## are posted. The hub reads quest_board.posted[], .board_lines, .hub_text, .categories.
+func _quest_board_block() -> Dictionary:
+    if not town:
+        return {}
+    town._qb_rotate()
+    var posted: Array = []
+    for q: Dictionary in town._qb_posted:
+        posted.append({
+            "id": String(q.get("id", "")),
+            "title": String(q.get("title", "")),
+            "note": String(q.get("note", "")),
+            "category": String(q.get("category", "")),
+            "rank": String(q.get("rank", "F")),
+            "reward_band": int(q.get("reward_band", 0)),
+        })
+    var bl: Dictionary = town._qb_data.get("board_lines", {}) if not town._qb_data.is_empty() else {}
+    var ht: Dictionary = town._qb_data.get("hub_text", {}) if not town._qb_data.is_empty() else {}
+    var cats: Dictionary = town._qb_data.get("categories", {}) if not town._qb_data.is_empty() else {}
+    return {
+        "posted": posted,
+        "board_lines": bl,
+        "hub_text": ht,
+        "categories": cats,
+        "day": town._qb_day,
+        "rank_cap": town._qb_rank_cap(int(town.economy.town_level) if town.economy else 1),
+    }
+
+## S220 (additive): quest starters for the hub. Filtered by town level.
+func _quest_starters_block() -> Dictionary:
+    if not town:
+        return {}
+    var lvl := int(town.economy.town_level) if town.economy else 1
+    return {
+        "available": town._qs_available(lvl),
+        "town_level": lvl,
+    }
+
 
 # ---------------------------------------------------------------- S162 the corpse-run bags
 

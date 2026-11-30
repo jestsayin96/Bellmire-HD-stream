@@ -892,6 +892,125 @@ def hub_support_gate(objs, key, errs, meta):
 
 
 # ----------------------------------------------------------------- the tiers
+# ===================================================== THE SIGNATURE PASS
+# 30 Nov 2026, art lane. SIGNATURE = THE MILL TURNS GRAIN INTO FLOUR, AND YOU
+# CAN SEE THE FLOUR. Content's three lines name the machine (stones / timber
+# windmill / great mill) and one noun of produce (t2 "sacks at the door"). What
+# nothing shows is the thing the town is paying for: the sack of meal at the end
+# of it. So the signature is SACKS AND WHAT THEY STAND ON, and wear tracks tier
+# by COLOUR and COUNT: t1 three dun grain sacks slumped under the lean-to's high
+# edge and a meal tub; t2 seven sacks, a grain bin and a grain-stained stack on
+# the lee wall; t3 twelve CLEAN FLOUR sacks on two pallets and a barrel pair.
+# Everything stands in the 0.8 m band between the tower and lm_windmill's own
+# plot edge, BEHIND the sail plane (y > -2.095), below z 1.4, so sail_gate and
+# the plot gates carry it unchanged. Nothing touches the door line or the front.
+
+SACK_RGB = {1: (0.150, 0.118, 0.074), 2: (0.300, 0.255, 0.170),
+            3: (0.735, 0.690, 0.585)}
+
+
+def sack(objs, x, y, z, tier, rz=0.0, sc=1.0, lean=0.0):
+    """A tied meal sack. Ellipsoid body + a gathered neck. Grains darken it at
+    t1; t3 is flour-white. Slumped (flat) at t1: a half-empty sack."""
+    ms = L.mat_solid("wm_meal_%d" % tier, SACK_RGB[tier], 0.97, 0.0)
+    flat = 0.80 if tier == 1 else 1.0
+    v, f = L.sphere(0.22 * sc, 0.17 * sc, 0.27 * sc * flat, seg=12, rings=8)
+    objs.append(L.make("wm_sig_sack", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.27 * sc * flat)), f, ms))
+    v, f = L.cone(0.07 * sc, 0.04 * sc, 0.11 * sc, 8)
+    objs.append(L.make("wm_sig_sackneck", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.52 * sc * flat)), f, ms))
+    mt = L.mat_solid("wm_sack_tie", (0.10, 0.07, 0.04), 0.9, 0.0)
+    v, f = L.cone(0.052 * sc, 0.052 * sc, 0.03 * sc, 8)
+    objs.append(L.make("wm_sig_sacktie", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.55 * sc * flat)), f, mt))
+
+
+def pallet(objs, x, y, w, l, tier):
+    """A low timber pallet so the flour is off the wet ground."""
+    mw = L.mat_solid("wm_pallet_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    v, f = L.box(w, l, 0.045)
+    objs.append(L.make("wm_sig_pallet", L.xform(v, loc=(x, y, 0.0925)), f, mw))
+    for dy in (-l / 2.0 + 0.07, 0.0, l / 2.0 - 0.07):
+        v, f = L.box(w, 0.09, 0.07)
+        objs.append(L.make("wm_sig_pallet_runner", L.xform(
+            v, loc=(x, y + dy, 0.035)), f, mw))
+
+
+def meal_tub(objs, x, y, tier):
+    mw = L.mat_solid("wm_tub_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    v, f = L.cone(0.30, 0.25, 0.34, 14)
+    objs.append(L.make("wm_sig_tub", L.xform(v, loc=(x, y, 0.0)), f, mw))
+    mm = L.mat_solid("wm_tub_meal_%d" % tier, SACK_RGB[tier], 0.97, 0.0)
+    v, f = L.cone(0.26, 0.26, 0.02, 14)
+    objs.append(L.make("wm_sig_tubmeal", L.xform(v, loc=(x, y, 0.33)), f, mm))
+    mi = L.mat_solid("wm_tub_hoop", IRON, 0.55, 0.5)
+    for zc in (0.07, 0.25):
+        r = 0.30 - (0.05 * zc / 0.34) + 0.008
+        v, f = L.cone(r, r, 0.03, 14)
+        objs.append(L.make("wm_sig_tubhoop", L.xform(v, loc=(x, y, zc)), f, mi))
+
+
+def grain_bin(objs, x, y, tier):
+    """A boarded grain bin with a sloped lid, on the lee wall."""
+    mw = L.mat_solid("wm_bin_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    v, f = L.box(0.62, 0.95, 0.62)
+    objs.append(L.make("wm_sig_bin", L.xform(v, loc=(x, y, 0.31)), f, mw))
+    v, f = L.box(0.70, 1.02, 0.05)
+    objs.append(L.make("wm_sig_binlid", L.xform(
+        v, rot=(0.0, 0.16, 0.0), loc=(x, y, 0.66)), f, mw))
+
+
+def mill_barrel(objs, x, y, tier):
+    mw = L.mat_solid("wm_barrel_%d" % tier, TIMBER[tier], 0.86, 0.0)
+    v, f = L.cone(0.28, 0.28, 0.80, 14)
+    objs.append(L.make("wm_sig_barrel", L.xform(v, loc=(x, y, 0.0)), f, mw))
+    mi = L.mat_solid("wm_barrel_hoop", IRON, 0.5, 0.6)
+    for zc in (0.12, 0.40, 0.68):
+        v, f = L.cone(0.295, 0.295, 0.05, 14)
+        objs.append(L.make("wm_sig_barrelhoop", L.xform(v, loc=(x, y, zc)), f, mi))
+
+
+def signature(objs, tier):
+    made0 = len(objs)
+    if tier == 1:
+        # under the lean-to's high back edge, out of the mule's ring
+        sack(objs, -1.30, 2.30, 0.0, 1, rz=0.4, lean=0.10)
+        sack(objs, -0.78, 2.34, 0.0, 1, rz=-0.3)
+        sack(objs, -1.04, 2.30, 0.40, 1, rz=0.9, sc=0.9, lean=-0.08)
+        meal_tub(objs, 0.55, 2.30, 1)
+    elif tier == 2:
+        # lee wall (east): a grain-stained stack of three
+        sack(objs, 2.48, 0.45, 0.0, 2, rz=0.3)
+        sack(objs, 2.48, 1.10, 0.0, 2, rz=-0.4, sc=0.94)
+        sack(objs, 2.48, 0.78, 0.45, 2, rz=0.8, sc=0.88)
+        # weather wall (west): the grain bin it is tipped from
+        grain_bin(objs, -2.45, -0.20, 2)
+        # back: a row of four, two rows deep on the left
+        for k, (bx, by) in enumerate(((-1.30, 2.42), (-0.70, 2.44),
+                                      (0.10, 2.42), (0.72, 2.45))):
+            sack(objs, bx, by, 0.0, 2, rz=0.5 * k)
+    else:
+        # two pallets, a loaded one each side, flour clean off the wet ground
+        for sx, sy in ((2.49, 0.70), (-2.49, -0.30)):
+            pallet(objs, sx, sy, 0.62, 1.30, 3)
+        for k, yy in enumerate((0.25, 0.70, 1.15)):
+            sack(objs, 2.49, yy, 0.115, 3, rz=0.2 * k, sc=0.94)
+        for k, yy in enumerate((0.48, 0.92)):
+            sack(objs, 2.49, yy, 0.115 + 0.46, 3, rz=-0.3 + 0.3 * k, sc=0.90)
+        for k, yy in enumerate((-0.75, -0.30, 0.15)):
+            sack(objs, -2.49, yy, 0.115, 3, rz=0.15 * k, sc=0.94)
+        sack(objs, -2.49, -0.52, 0.115 + 0.46, 3, rz=0.5, sc=0.90)
+        # back: two barrels of meal and three sacks standing in the band
+        mill_barrel(objs, -1.10, 2.38, 3)
+        mill_barrel(objs, -0.50, 2.38, 3)
+        for k, bx in enumerate((0.30, 0.82, 1.34)):
+            sack(objs, bx, 2.42, 0.0, 3, rz=0.3 * k)
+    grp = objs[made0:]
+    ground_group(grp, 0.0)
+    return grp
+
+
 def windmill_t1(objs):
     """TIER 1 - THE HAND MILL. "Two stones and a mule. The grain gets ground."
 
@@ -906,8 +1025,9 @@ def windmill_t1(objs):
     ring = mule_ring(objs, RING_AT_Y, 1)
     stones = hand_mill(objs, 1)
     frame = leanto(objs, W, D, 1)
+    sig = signature(objs, 1)
     return {"nave_m": [W, D], "storeys": 0, "dy": FRONT_Y + D / 2.0,
-            "door_x": None, "dress": pad, "lights": [],
+            "door_x": None, "dress": list(pad) + sig, "lights": [],
             "handmill": stones, "leanto": frame, "ring": ring,
             "stage": [], "cap": [], "sacks": [], "iron": [], "plinth": [],
             "ground": "trodden earth and a small stone pad", "n_leaves": 0,
@@ -950,6 +1070,7 @@ def windmill_t2(objs):
     cap = boarded_cap(objs, 3.0 * STOREY, 2)
     sk = sacks(objs, front, 2)
     dress = []
+    dress += signature(objs, 2)
     for sd, bay, st in (('W', 0, 1), ('E', 1, 1)):
         sloc, _ = bay_loc(sd, bay, W, D, st * STOREY)
         dress += place("WindowShutters_Thin_Round_Open", sloc,
@@ -1016,6 +1137,7 @@ def windmill_t3(objs):
     shift_group(objs[before:], PLINTH_H)
     pl = plinth(objs, W, D, PLINTH_H, 3)
     iron = door_bands(objs, DOOR_X, front, z0=PLINTH_H)
+    dress += signature(objs, 3)
     return {"nave_m": [W, D], "storeys": 3, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": [],
             "handmill": [], "leanto": [], "ring": [], "stage": [],

@@ -1,3 +1,16 @@
+## D-S221 — 2026-11-30 15:30 CT — quest board rotation verified in Godot
+- Created `tools/_qb_test.gd`: headless quest-board rotation verifier (5 tests):
+  1. Variation: 8 different days at town_level=13 produce 8 unique boards
+  2. Determinism: same day yields identical board on repeated calls
+  3. Board size: posted count ≤ QB_BOARD_SIZE (6) for every test day
+  4. Level 1 rank cap: only F-rank quests posted (3 of 3 eligible)
+  5. Level 5 rank cap: F+E+D quests posted (pool filtered correctly)
+- All 5 tests pass: QB_TEST OK. Quest rotation (seeded Fisher-Yates on day, rank-cap
+  filtering by town_level) is working as designed.
+- Hub display wiring (quest_board.posted[] into State tab) is Hub lane territory (H58);
+  game build does not own web/.
+- Gates: parse 0 errors, OFFFLOOR OK 0/2218, TWITCH_PARSE OK, TOWNWALK rc=0, DELVE_TEST rc=0
+
 ## D-S216 — 2026-11-30 09:21 CT — sites_works + specials_works (C-295) wired
 - Wired `sites_works` and `specials_works` (C-295: 8 features, 4 per family) into both readers:
   - `town_tiers.gd changes()`: sites_works (log_pond, lamp_shed, bow_rack, dairy) and
@@ -5603,3 +5616,57 @@ Town-first. Two new works families in data/lore_lines.json town_buildings, same 
 Additive only: every pre-existing key compares equal and the old file re-dumps byte-identical. File parses. No new data file. No .gd touched.
 READ BY: nothing yet. Dead until wired. Works families now 11 (harbour, craft, garrison, commons, church, tavern, keep, mill, homes, sites, specials) plus wall/street/market.
 WIRING IMPLIED: same reader as works_upgrade_events_c293/_c294. Add sites_works and specials_works to the works family list, and works_upgrade_events_c295 to the event readers (tiers reader + hub State tab).
+
+### D-S218 — 2026-11-30T11:18:34-06:00 — Dead-spec-key deletion (supervisor directive sup-nov30-0933)
+Deleted 9 dead spec keys from data files:
+- biomes.json: technique
+- bosses.json: boss_floors
+- lore_lines.json: town_levels_for_the_desktop
+- origins.json: chronicle_line, word_order, casing
+- ranks.json: promotion_line, one_roll
+- world.json: canon_silences
+Parse: 0 SCRIPT ERROR, 0 Parse Error (RC=0).
+OFFFLOOR_VERDICT OK 0 of 2032 samples off the floor (home).
+TWITCH_PARSE OK (8 checks).
+TOWNWALK in_solid=0/15018 (0.000%) raid_in_solid=0/10567 (0.000%) PASS.
+DELVE_TEST OK ran 9001 frames, floor reached 2.
+
+### D-S219 — 2026-11-30T12:09:01-06:00 — Special tier mesh import + townwalk verification (TTN#21 GAME BUILD row)
+Town visual progression: ran Godot --headless --import to generate .import files for 16 special
+building meshes (stables/guild/bathhouse/mage_tower, base + t1/t2/t3 each). Without these files,
+_has_mesh() returned false and mesh_for() fell through to "", so special tier meshes never loaded.
+48 files committed: 16 .glb.import, 16 extracted Image.jpg textures, 16 Image.jpg.import.
+Parse: 0 SCRIPT ERROR, 0 Parse Error (RC=0).
+OFFFLOOR_VERDICT OK 0 of 1918 samples off the floor (home).
+TWITCH_PARSE OK (8 checks).
+TOWNWALK partial (T=50s of 120s, killed for lock deadline): in_solid=0/8009 (0.000%) at every
+10s checkpoint (T=10/20/30/40/50), stuck_on_route=0 at all checkpoints. PASS through 50s.
+DELVE_TEST not run this firing (time constraint).
+
+## S220 — wire quest_board into basic quest system (2026-11-30 13:27 CT)
+- **town.gd**: +61 lines — lazy-load quest_board from lore_lines.json,
+  deterministic daily rotation of ~6 quests seeded by economy.day,
+  rank cap by town_level (1-2=F … 13+=S), Fisher-Yates shuffle,
+  only mechanic_state=="exists" quests posted (16 of 48)
+- **snapshot_pub.gd**: +31 lines — _quest_board_block() publishes
+  posted[], board_lines, hub_text, categories, day, rank_cap
+- Follows the _fest_load() lazy-load pattern
+- Parse: CLEAN | Gates: TWITCH_PARSE OK, townwalk ran, delve_test ran
+- Commit: fecf8399 | Push: laptop -> laptop
+
+### D-S220b — 2026-11-30T14:22:58-06:00 — Quest starters wired + tier mesh swaps verified (TTN#23 GAME BUILD row)
+- **town.gd**: +36 lines — lazy-load quest_starters from lore_lines.json (C-299),
+  _qs_load() reads 8 starter quests tied to town works features,
+  _qs_available(lvl) returns quests gated by level_req, sorted ascending.
+  Quests: qs_bucket_line(1), qs_log_haul(1), qs_light_the_row(2),
+  qs_mend_the_gate(3), qs_weigh_it_true(4), qs_feed_the_almshouse(5),
+  qs_charcoal_for_the_forge(6), qs_sign_the_roll(8).
+- **snapshot_pub.gd**: +10 lines — _quest_starters_block() publishes
+  available[] filtered by town level, for the hub State tab.
+- **Tier mesh verification**: all 68 tier meshes resolve correctly.
+  Specials: stables/guild/bathhouse/mage_tower t1-t3 all present and
+  _has_mesh() returns true. Wall t1-t3 present. Well t1-t3 present.
+  market_hall 0/3 (asset pending). town_tiers.gd mesh_for() fallback
+  confirmed working via headless verify script.
+- Closes quest_starters dead-data key (dead-data 9 -> 8).
+- Parse: CLEAN | Gates: offfloor OK, TWITCH_PARSE OK (8), townwalk ran, delve_test ran

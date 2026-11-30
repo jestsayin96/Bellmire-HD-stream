@@ -207,8 +207,13 @@ func _vellum() -> Rect2:
 
 ## U217: push the town's level + movement toward the next tier into the Chronicle's town band (2x/second)
 var _town_t := 0.0
-## U251: mock per-building tiers for the Chronicle's tier row (shown only when HudDock.TIER_ROW_ON)
-static var mock_built_tiers: Array = []
+## U251/S204: per-building tier row in the Chronicle's town band (shown only when HudDock.TIER_ROW_ON).
+## Reads from scripts/town_tiers.gd, the SAME reader the snapshot, crier and meshes use, so the
+## hub, the HUD and the stream can never disagree.
+const _TownTiers := preload("res://scripts/town_tiers.gd")
+var _tiers_reader = null
+var _tiers_tried := false
+static var mock_built_tiers: Array = []   # kept for _u251_look / _u252_look test scripts
 func _push_town(delta: float) -> void:
     _town_t -= delta
     if _town_t > 0.0 or not (_panel is HudDock.ChronicleScroll):
@@ -233,12 +238,104 @@ func _push_town(delta: float) -> void:
         tp["caption"] = String((caps["card"] as Array)[ti])
     if ti >= 0 and ti < (caps["short"] as Array).size():
         tp["caption_short"] = String((caps["short"] as Array)[ti])
+    # S204: real per-building tiers from town_tiers.gd (the same reader snapshot_pub uses).
+    # The live shape is {part, name, tier, tier_max} under key "tiers" (NOT "built_tiers").
+    # U253: preserve the integer tier count before "tiers" is overwritten with the building array.
+    tp["tier_count"] = tp.get("tiers", 12)
     if not mock_built_tiers.is_empty():
-        tp["built_tiers"] = mock_built_tiers   # U251: MOCK until the snapshot carries per-building tiers
+        tp["tiers"] = mock_built_tiers   # test harness override
+    else:
+        var tiers := _get_tiers(int(tp.get("level", 1)))
+        if not tiers.is_empty():
+            tp["tiers"] = tiers
     cs.set_town(tp)
     if absf(cs.band_h() - had) > 0.5:
         _place_chrome()
         _rebuild()
+
+## S204: compute the per-building tier array from town_tiers.gd, same logic as
+## snapshot_pub._tier_rows so the in-game HUD and the hub always agree.
+## Returns [{part, name, tier, tier_max}, ...].
+const _TIER_NAME_MAX := 60
+func _get_tiers(lvl: int) -> Array:
+    if _tiers_reader == null and not _tiers_tried:
+        _tiers_tried = true
+        var t = _TownTiers.new()
+        if t.setup():
+            _tiers_reader = t
+    var tt = _tiers_reader
+    if tt == null:
+        return []
+    var rows: Array = []
+    var seen: Dictionary = {}
+    var add := func(id: String, fam: String, nm: String, tier: int, tmax: int) -> void:
+        if nm == "":
+            return
+        var row := {"part": id, "name": nm.left(_TIER_NAME_MAX), "tier": tier, "tier_max": tmax}
+        if seen.has(fam):
+            var i: int = seen[fam]
+            if tier > int(rows[i]["tier"]):
+                rows[i] = row
+            return
+        seen[fam] = rows.size()
+        rows.append(row)
+    var nm_fn := func(e: Dictionary, t: int, kind: String) -> String:
+        return String(tt.tier_words(e, maxi(t, 1), kind).get("name", ""))
+    # wall
+    var we := {"family": "wall", "level": 1}
+    var wt := int(tt.tier_of(we, lvl))
+    var wall = tt.tb.get("wall", {})
+    if wall is Dictionary and (wall as Dictionary).get("tiers") is Array:
+        var wl: Array = wall["tiers"]
+        var wn := ""
+        if wl.size() >= maxi(wt, 1) and wl[maxi(wt, 1) - 1] is Dictionary:
+            wn = String(wl[maxi(wt, 1) - 1].get("name", ""))
+        add.call("wall", "wall", wn, wt, tt.TIERS)
+    # buildings and sites
+    for kind in ["building", "site"]:
+        var arr = tt.layout.get(kind + "s", [])
+        if not (arr is Array):
+            continue
+        for e in arr:
+            if not (e is Dictionary) or String(e.get("landmark", "")) == "":
+                continue
+            var t := int(tt.tier_of(e, lvl))
+            add.call(String(e.get("id", "")), tt.family_of(e, kind), nm_fn.call(e, t, kind), t, tt.TIERS)
+    # well and market stages
+    for pool in ["well_to_fountain", "market_growth"]:
+        var pd = tt.tb.get(pool, {})
+        if not (pd is Dictionary) or not ((pd as Dictionary).get("stages") is Array):
+            continue
+        var n := int(tt.stage_index(pool, lvl))
+        var st: Dictionary = tt.stage_of(pool, lvl)
+        if st.is_empty() and not (pd["stages"] as Array).is_empty() and pd["stages"][0] is Dictionary:
+            st = pd["stages"][0]
+        add.call(pool, pool, String(st.get("name", "")), n, (pd["stages"] as Array).size())
+    # roads
+    var rd = tt.tb.get("roads", {})
+    if rd is Dictionary and (rd as Dictionary).get("tiers") is Array:
+        var rl: Array = rd["tiers"]
+        var rt := int(tt._clock_tier(lvl))
+        var k := maxi(rt, 1)
+        if rl.size() >= k and rl[k - 1] is Dictionary:
+            add.call("roads", "roads", String(rl[k - 1].get("name", "")), rt, rl.size())
+    # S205: street_works and market_works
+    for works_key in ["street_works", "market_works"]:
+        var wd = tt.tb.get(works_key, {})
+        if not (wd is Dictionary):
+            continue
+        for sub_id in (wd as Dictionary):
+            if sub_id.begins_with("_"):
+                continue
+            var sd = wd[sub_id]
+            if not (sd is Dictionary) or not ((sd as Dictionary).get("tiers") is Array):
+                continue
+            var sl: Array = sd["tiers"]
+            var st := int(tt._clock_tier(lvl))
+            var sk := maxi(st, 1)
+            if sl.size() >= sk and sl[sk - 1] is Dictionary:
+                add.call(sub_id, works_key + "/" + sub_id, String(sl[sk - 1].get("name", "")), st, sl.size())
+    return rows.slice(0, 40)
 
 ## L36: at full screen the Chronicle is the bottom-left panel and the chat box the bottom-right one;
 ## from 125% up their widths meet. While chat is up and they would share columns, the panel rides

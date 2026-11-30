@@ -750,6 +750,184 @@ def covered_yard(objs, W, D, z0, tier=3):
     return made
 
 
+
+# ------------------------------------------------ the signature pass props
+# 30 Nov 2026. SIGNATURE: THE WORKSHOP MAKES THINGS AND YOU CAN SEE THE WORK.
+# Content names the forge, the sign and the hall; nothing showed the stock the
+# trades work in. Wear tracks tier by COUNT, TIDINESS and COLOUR: t1 a few
+# slumped coal sacks and a water tub, t2 each shop's own stock stood against
+# its wall, t3 stone and timber racked square on bearers off the ground.
+# Everything stands inside the plot, outside the engine's forecourt props
+# (front + f*3.2) and well inside its timber stack (x +-7.576).
+COAL_SACK = {1: (0.050, 0.044, 0.040), 2: (0.075, 0.066, 0.060),
+             3: (0.105, 0.095, 0.088)}
+
+
+def _sack(objs, x, y, z, tier, rz=0.0, sc=1.0, lean=0.0):
+    ms = L.mat_solid("ws_coal_sack_%d" % tier, COAL_SACK[tier], 0.97, 0.0)
+    flat = 0.80 if tier == 1 else 1.0
+    v, f = L.sphere(0.22 * sc, 0.17 * sc, 0.27 * sc * flat, seg=12, rings=8)
+    objs.append(L.make("ws_sig_sack", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.27 * sc * flat)), f, ms))
+    v, f = L.cone(0.07 * sc, 0.04 * sc, 0.11 * sc, 8)
+    objs.append(L.make("ws_sig_sackneck", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.52 * sc * flat)), f, ms))
+    mt = L.mat_solid("ws_sack_tie", (0.20, 0.15, 0.09), 0.9, 0.0)
+    v, f = L.cone(0.052 * sc, 0.052 * sc, 0.03 * sc, 8)
+    objs.append(L.make("ws_sig_sacktie", L.xform(
+        v, rot=(lean, 0.0, rz), loc=(x, y, z + 0.55 * sc * flat)), f, mt))
+
+
+def _quench_tub(objs, x, y, z, tier, h=0.34):
+    mw = L.mat_solid("ws_tub_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    v, f = L.cone(0.30, 0.27, h, 14)
+    objs.append(L.make("ws_sig_tub", L.xform(v, loc=(x, y, z)), f, mw))
+    mq = L.mat_solid("ws_quench_water", (0.045, 0.075, 0.095), 0.06, 0.0)
+    v, f = L.cone(0.255, 0.255, 0.012, 14)
+    objs.append(L.make("ws_sig_water", L.xform(v, loc=(x, y, z + h - 0.03)),
+                       f, mq))
+    mi = L.mat_solid("ws_tub_hoop", IRON, 0.55, 0.5)
+    for zc in (0.06, h - 0.10):
+        r = 0.30 - 0.03 * zc / h + 0.010
+        v, f = L.cone(r, r, 0.03, 14)
+        objs.append(L.make("ws_sig_tubhoop", L.xform(v, loc=(x, y, z + zc)),
+                           f, mi))
+
+
+def _barrel(objs, x, y, z, tier):
+    mw = L.mat_solid("ws_barrel_%d" % tier, TIMBER[tier], 0.86, 0.0)
+    v, f = L.cone(0.28, 0.28, 0.80, 14)
+    objs.append(L.make("ws_sig_barrel", L.xform(v, loc=(x, y, z)), f, mw))
+    mi = L.mat_solid("ws_barrel_hoop", IRON, 0.5, 0.6)
+    for zc in (0.12, 0.40, 0.68):
+        v, f = L.cone(0.295, 0.295, 0.05, 14)
+        objs.append(L.make("ws_sig_barrelhoop", L.xform(
+            v, loc=(x, y, z + zc)), f, mi))
+
+
+def _lean_bar(objs, x, y, z, length, a, tier):
+    mi = L.mat_solid("ws_ironbar", IRON, 0.42, 0.7)
+    v, f = L.box(0.035, 0.035, length)
+    objs.append(L.make("ws_sig_ironbar", L.xform(
+        v, rot=(a, 0.0, 0.0),
+        loc=(x, y - 0.5 * length * math.sin(a), z + 0.5 * length * math.cos(a))),
+        f, mi))
+
+
+def _coal_heap(objs, x, y, z):
+    mc = L.mat_solid("ws_coal_heap", (0.040, 0.036, 0.034), 0.92, 0.0)
+    for dx, dy, r, hz in ((0.0, 0.0, 0.34, 0.20), (0.26, 0.10, 0.22, 0.14),
+                          (-0.24, 0.08, 0.20, 0.12), (0.05, -0.22, 0.20, 0.11)):
+        v, f = L.sphere(r, r, hz, seg=10, rings=6)
+        objs.append(L.make("ws_sig_coal", L.xform(
+            v, loc=(x + dx, y + dy, z + hz * 0.55)), f, mc))
+
+
+def _wheel(objs, x, y, zc, r, tier):
+    mw = L.mat_solid("ws_wheel_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    mi = L.mat_solid("ws_wheel_tyre", IRON, 0.45, 0.6)
+    n = 16
+    seg = 2.0 * r * math.sin(math.pi / n) * 1.06
+    for i in range(n):
+        ph = 2.0 * math.pi * i / n
+        v, f = L.box(0.07, seg, 0.05)
+        objs.append(L.make("ws_sig_tyre", L.xform(
+            v, rot=(ph + math.pi / 2.0, 0.0, 0.0),
+            loc=(x, y + r * math.cos(ph), zc + r * math.sin(ph))), f, mi))
+    for i in range(3):
+        v, f = L.box(0.05, 2.0 * r - 0.08, 0.045)
+        objs.append(L.make("ws_sig_spoke", L.xform(
+            v, rot=(i * math.pi / 3.0, 0.0, 0.0), loc=(x, y, zc)), f, mw))
+    v, f = L.cone(0.075, 0.075, 0.14, 10)
+    objs.append(L.make("ws_sig_hub", L.xform(
+        v, rot=(0.0, math.pi / 2.0, 0.0), loc=(x - 0.07, y, zc)), f, mw))
+
+
+def _planks(objs, x, yc, length, width, layers, tier):
+    """Seasoned planks stickered square on three bearers, off the ground."""
+    mw = L.mat_solid("ws_planks_%d" % tier, TIMBER[tier], 0.88, 0.0)
+    ms = L.mat_solid("ws_sticker_%d" % tier, TIMBER[max(1, tier - 1)], 0.9, 0.0)
+    for dy in (-length / 2.0 + 0.15, 0.0, length / 2.0 - 0.15):
+        v, f = L.box(width + 0.12, 0.10, 0.09)
+        objs.append(L.make("ws_sig_bearer", L.xform(
+            v, loc=(x, yc + dy, 0.045)), f, ms))
+    z = 0.09
+    for i in range(layers):
+        jx = 0.025 * ((i * 7) % 3 - 1) * (1 if tier < 3 else 0.3)
+        jl = 0.04 * ((i * 5) % 3) * (1 if tier < 3 else 0.2)
+        v, f = L.box(width, length - jl, 0.05)
+        objs.append(L.make("ws_sig_plank", L.xform(
+            v, loc=(x + jx, yc - jl / 2.0 * 0.0, z + 0.025)), f, mw))
+        z += 0.05
+        if i < layers - 1:
+            for dy in (-length / 2.0 + 0.2, 0.0, length / 2.0 - 0.2):
+                v, f = L.box(width, 0.04, 0.025)
+                objs.append(L.make("ws_sig_sticker", L.xform(
+                    v, loc=(x, yc + dy, z + 0.0125)), f, ms))
+            z += 0.025
+
+
+def _blocks(objs, x, yc, counts, tier, along="y", bw=0.52, bl=0.58, bh=0.28):
+    """Cut ashlar stacked in diminishing courses, bonded half a block over."""
+    # *** SEEN FROM THE WEST FLANK IN THE FIRST RENDER, t3'S ASHLAR WAS THE SAME
+    # *** PALE GREY AS THE PLINTH IT STANDS BESIDE AND THE STACK VANISHED INTO
+    # *** IT. Cut sandstone is warmer and a shade darker than the plinth course.
+    tint = (1.0, 1.0, 1.0) if tier < 3 else (0.80, 0.72, 0.58)
+    mb = L.mat_solid("ws_ashlar_%d" % tier,
+                     tuple(c * t for c, t in zip(STONE[tier], tint)), 0.8, 0.0)
+    z = 0.0
+    for ci, n in enumerate(counts):
+        for i in range(n):
+            off = (i - (n - 1) / 2.0) * (bl + 0.02)
+            jz = 0.03 * (((ci * 3 + i) % 3) - 1) * (1.0 if tier < 3 else 0.0)
+            v, f = L.box(bw if along == "y" else bl,
+                         bl if along == "y" else bw, bh)
+            loc = ((x, yc + off, z + bh / 2.0) if along == "y"
+                   else (x + off, yc, z + bh / 2.0))
+            objs.append(L.make("ws_sig_ashlar", L.xform(
+                v, rot=(0.0, 0.0, jz), loc=loc), f, mb))
+        z += bh + 0.01
+
+
+def signature(objs, tier):
+    made0 = len(objs)
+    if tier == 1:
+        # on the pad, under the high back edge, clear of anvil and hearth
+        _quench_tub(objs, -1.95, 0.55, PAD_H, 1)
+        _sack(objs, -1.70, 2.00, PAD_H, 1, rz=0.4, lean=0.10)
+        _sack(objs, -1.15, 2.05, PAD_H, 1, rz=-0.3)
+        _sack(objs, -1.45, 1.95, PAD_H + 0.40, 1, rz=0.9, sc=0.9, lean=-0.08)
+        _coal_heap(objs, 1.45, 2.05, PAD_H)
+        for k, bx in enumerate((-0.10, 0.0, 0.10)):
+            _lean_bar(objs, bx, 2.40 + 0.0 * k, PAD_H, 1.45, 0.20 + 0.02 * k, 1)
+        ground_group(objs[made0:], PAD_H)
+    elif tier == 2:
+        # mason, front bay 3: cut stone beside the door row
+        _blocks(objs, 3.12, -6.42, [2, 2, 1], 2, along="x", bw=0.46, bl=0.56)
+        # carpenter, west flank: planks stickered on bearers
+        _planks(objs, -4.50, 0.0, 1.9, 0.62, 6, 2)
+        # smith, east flank: a tyred wheel against the wall, two barrels
+        _wheel(objs, 4.14, -1.30, 0.50, 0.48, 2)
+        _barrel(objs, 4.55, 1.15, 0.0, 2)
+        _barrel(objs, 4.55, 1.85, 0.0, 2)
+        # back: charcoal sacks stood in a row
+        for k, bx in enumerate((-1.30, -0.72, 0.0, 0.62)):
+            _sack(objs, bx, 6.55, 0.0, 2, rz=0.5 * k)
+        ground_group(objs[made0:], 0.0)
+    else:
+        # west flank: ashlar racked in courses, then seasoned planks, both
+        # on bearers, both square
+        _blocks(objs, -4.56, -2.30, [5, 4, 3, 2], 3, bw=0.52, bl=0.58)
+        _planks(objs, -4.56, 2.10, 2.4, 0.62, 8, 3)
+        # back band: two quench barrels, charcoal sacks standing square
+        _barrel(objs, -1.50, 6.65, 0.0, 3)
+        _barrel(objs, -0.90, 6.65, 0.0, 3)
+        for k, bx in enumerate((0.30, 0.82, 1.34)):
+            _sack(objs, bx, 6.60, 0.0, 3, rz=0.3 * k)
+        ground_group(objs[made0:], 0.0)
+    return objs[made0:]
+
+
 # -------------------------------------------------------- the three tiers
 def workshop_t1(objs):
     """TIER 1 - THE SMITH'S SHED. "A forge in a shed, and a smith who has
@@ -771,8 +949,9 @@ def workshop_t1(objs):
     lights = forge_light(objs, 1.05, 0.62, PAD_H)
     boards = []
     gantry = sign_gantry(objs, boards, D, 1)
+    sig = signature(objs, 1)
     return {"nave_m": [W, D], "storeys": 0, "dy": FRONT_Y + D / 2.0,
-            "door_x": None, "dress": boards, "lights": lights,
+            "door_x": None, "dress": boards + sig, "lights": lights,
             "anvil": av, "coals": coals, "hood": hood + hearth,
             "gantry": gantry, "leanto": frame, "pad": pad,
             "gables": [], "flues": [], "shopfront": [], "yard": [],
@@ -822,8 +1001,9 @@ def workshop_t2(objs):
                             for i in range(3)], 2)
     boards = list(dress)
     gantry = sign_gantry(objs, boards, D, 2)
+    sig = signature(objs, 2)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
-            "door_x": DOOR_X, "dress": boards, "lights": [],
+            "door_x": DOOR_X, "dress": boards + sig, "lights": [],
             "anvil": [], "coals": [], "hood": [], "gantry": gantry,
             "leanto": [], "pad": [], "gables": gab, "flues": fl,
             "shopfront": [], "yard": [], "iron": [], "plinth": [],
@@ -897,8 +1077,9 @@ def workshop_t3(objs):
     lights = objs[lbefore:]
     boards = []
     gantry = sign_gantry(objs, boards, D, 3)
+    sig = signature(objs, 3)
     return {"nave_m": [W, D], "storeys": 2, "dy": FRONT_Y + D / 2.0,
-            "door_x": DOOR_X, "dress": dress + boards, "lights": lights,
+            "door_x": DOOR_X, "dress": dress + boards + sig, "lights": lights,
             "anvil": [], "coals": [], "hood": [], "gantry": gantry,
             "leanto": [], "pad": [], "gables": [], "flues": ch,
             "shopfront": sf, "yard": yd, "iron": iron, "plinth": pl,

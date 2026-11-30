@@ -27257,3 +27257,12 @@ C-287 (content, 29 Nov 2026, 21:23 CST) - TOWN-FIRST: HOUR CRIES EXPANDED FROM 3
 NEW DATA FILE: NONE. Expanded existing arrays inside town_buildings.hour_cries.
 VALIDATION OK: lore_lines.json parses; every pre-existing key and line byte-identical. All five data files parse. No code touched. No Godot run.
 CODE WIRING (owed, game build): hour_cries is not yet read by any .gd script. Wiring needed when the crier speaks by time of day. The data is ready: hour_cries[tier][dawn|noon|dusk|night] returns a list of 6 short lines to pick from.
+## U254 — 2026-11-29 21:00 CT — STOOD DOWN (HUD)
+- ROW: team lead 19:58 TTN#8: U254 next HUD feature (TIER_ROW_ON still gated).
+- Import cache: ran `--headless --import` which populated .godot/imported/ (4968 files,
+  up from whatever was there before). Headless parse: clean, 0 SCRIPT ERROR, 0 Parse Error, rc=0.
+- Windowed Godot: timed out at 45s running _u254_look.gd (Town.tscn scene load hangs in
+  windowed mode). The import cache is restored but doesn't unblock windowed rendering.
+- TIER_ROW_ON stays **false** (gated per WORK_PLAN). No code change. No commit (stand-down only).
+- Lock: QA tester IDLE 20:49:42 was last line (free). Claimed 21:00:31, IDLE 21:04:38.
+  Godot procs: 0 after taskkill. Inside :07 cap.

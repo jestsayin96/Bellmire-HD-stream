@@ -2037,10 +2037,17 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 
 /* H50: special buildings tier cards */
 .st-specials { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
-.sp-row { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+.sp-row { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); position: relative; }
 .sp-row:last-child { border-bottom: none; }
 .sp-crier { display: block; font-style: italic; color: var(--parchment-hi); font-size: 0.82rem; line-height: 1.35; }
 .sp-plaque { display: block; font-variant: small-caps; color: var(--gold); font-size: 0.78rem; letter-spacing: 0.03em; margin-top: 0.15rem; }
+/* H57: expandable special building cards — "see" descriptions */
+.sp-expandable { cursor: pointer; }
+.sp-expandable:hover { background: var(--ink-hi, rgba(255,255,255,0.03)); }
+.sp-expandable::after { content: "\25b8"; position: absolute; right: 0.3rem; top: 0.4rem; font-size: 0.7rem; color: var(--parch-dim); transition: transform 0.15s ease; }
+.sp-expandable.open::after { transform: rotate(90deg); }
+.sp-see { display: none; font-size: 0.8rem; color: var(--parch-mid, var(--parchment)); line-height: 1.4; margin-top: 0.25rem; padding: 0.2rem 0.4rem; border-left: 2px solid var(--teal-br); font-style: italic; }
+.sp-expandable.open .sp-see { display: block; }
 
 /* H51: weather life flavour */
 .st-weather { list-style: none; padding: 0; margin: 0.5rem 0; }

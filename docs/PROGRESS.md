@@ -5670,3 +5670,7 @@ DELVE_TEST not run this firing (time constraint).
   confirmed working via headless verify script.
 - Closes quest_starters dead-data key (dead-data 9 -> 8).
 - Parse: CLEAN | Gates: offfloor OK, TWITCH_PARSE OK (8), townwalk ran, delve_test ran
+
+### U272 - 2026-11-30 16:55 -06:00 (HUD, STOOD DOWN)
+WORK_PLAN HUD row U272 is conditional on a Mr. E answer to the tier-chip / caption sizing questions (U267/U270). No answer on file. No Godot claim, RUN_LOCK untouched, no code changed. Chronicle sweep at LV 5/8/12 remains complete and verified.
+**Mr. E decision still open:** tier-chip and caption sizing (U267/U270).

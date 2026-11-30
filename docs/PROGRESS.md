@@ -5503,3 +5503,14 @@ Lock: IDLE 22:49:52 (QA tester). Claimed RUNNING 2026-11-29T22:56:10-06:00.
 - UNBLOCK: next firing can run windowed visual confirms from W2. The 3-hour hang is fixed.
   The tier row visual confirm (TIER_ROW_ON=true, L12/L6/L1 at 100/125/150%) is now achievable.
 - No commit to seven owned files (no code change). Gate log only.
+## C-290 - CONTENT, 00:23 CT 30 Nov. works_upgrade_events — 52 upgrade moment lines for all 7 works families.
+Row: team lead 23:58 CONTENT (C-290): "Next town_buildings family or lore expansion."
+- Added `works_upgrade_events` to `town_buildings` in lore_lines.json.
+- Same shape as shop_events/landmark_events: works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}.
+- 7 works families, 26 features total (wall_works has 2, the other 6 have 4 each), 2 upgrades each = 52 event entries.
+- to_2 fires at tier_levels[2]=5, to_3 fires at tier_levels[3]=9. Event lines, not state descriptions.
+- Tier 1 upgrade lines are absent (founding, never spoken) — same as upgrade_events.
+- All 5 data files parse. 110 top-level keys unchanged. All pre-existing town_buildings keys intact.
+- No new data file created. All content in lore_lines.json.
+- Dead until wired, on purpose. The hub or game build reads works{<family>}{<feature>}.to_2/to_3
+  the same way it reads shop_events.shops or landmark_events.landmarks.

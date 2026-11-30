@@ -18933,7 +18933,287 @@
         ]
       }
     },
-    "_note_c289": "C-289 / town-first: district_life added — 72 ambient flavour lines (3 per district per tier, 8 districts, 3 tiers). Dead until wired. READ BY: nothing yet."
+    "_note_c289": "C-289 / town-first: district_life added — 72 ambient flavour lines (3 per district per tier, 8 districts, 3 tiers). Dead until wired. READ BY: nothing yet.",
+    "works_upgrade_events": {
+      "_note": "C-290 / town-first: the MOMENT OF CHANGE for works features. works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}. Event lines, not state; state text lives in the *_works blocks. Same tier_levels as landmarks. Dead until wired; no floor counts.",
+      "works": {
+        "wall_works": {
+          "gate": {
+            "to_2": {
+              "crier": "The gate has hinges. It opens and shuts and the guard no longer has to stand in it.",
+              "plaque": "Hinged."
+            },
+            "to_3": {
+              "crier": "The gatehouse is finished. Stone arch, iron-banded doors, and a portcullis that has been tested once.",
+              "plaque": "Shut at dusk."
+            }
+          },
+          "tower": {
+            "to_2": {
+              "crier": "The watchtower has a floor and a rail. The lookout no longer holds the post with one hand.",
+              "plaque": "Eyes on the valley."
+            },
+            "to_3": {
+              "crier": "The wall tower is roofed and looped. The watch has a brazier and a view in every direction.",
+              "plaque": "Stood and manned."
+            }
+          }
+        },
+        "street_works": {
+          "bridge": {
+            "to_2": {
+              "crier": "The bridge has rails. The carpenter says they are for carts, not drunks, and nobody argues.",
+              "plaque": "Railed."
+            },
+            "to_3": {
+              "crier": "Stone piers and an oak deck. The first loaded cart crossed it and the bridge did not creak.",
+              "plaque": "Stone and oak."
+            }
+          },
+          "docks": {
+            "to_2": {
+              "crier": "Jetties go out from the bank. A rope and a ring, and the boats sit still.",
+              "plaque": "Tie fast."
+            },
+            "to_3": {
+              "crier": "The quay is paved and bollarded. A boat can moor and a cart can back to it.",
+              "plaque": "Moor here."
+            }
+          },
+          "lamps": {
+            "to_2": {
+              "crier": "Oil lamps on the main street. The lamplighter does the round at dusk and again at midnight.",
+              "plaque": "Lit at dusk."
+            },
+            "to_3": {
+              "crier": "Every lane has a lamp and every lamp has a bracket. The town is walked after dark, on purpose.",
+              "plaque": "No dark corner."
+            }
+          },
+          "signposts": {
+            "to_2": {
+              "crier": "Fingerposts at the crossroads. Three of the four directions are spelled right.",
+              "plaque": "Pointed."
+            },
+            "to_3": {
+              "crier": "Painted street names on every corner. A stranger can find the inn without asking.",
+              "plaque": "Named and known."
+            }
+          }
+        },
+        "market_works": {
+          "scales": {
+            "to_2": {
+              "crier": "Market scales bolted to the post. The weights are stamped and the merchant cannot bring his own.",
+              "plaque": "Weighed fair."
+            },
+            "to_3": {
+              "crier": "The assay post stands. Weights checked at dawn, and the stamps are the same ones the guild uses.",
+              "plaque": "Stamped."
+            }
+          },
+          "awning": {
+            "to_2": {
+              "crier": "A roof over the stalls. Market day no longer ends when the rain starts.",
+              "plaque": "Dry trade."
+            },
+            "to_3": {
+              "crier": "The market hall roof covers every stall. The rain falls on the slates and the coin stays dry.",
+              "plaque": "Covered."
+            }
+          },
+          "loading_yard": {
+            "to_2": {
+              "crier": "Gravel in the yard. The carters no longer push their wheels out of the mud.",
+              "plaque": "Gravelled."
+            },
+            "to_3": {
+              "crier": "Cobbles and a drain. The loading bay takes three carts side by side and none of them sinks.",
+              "plaque": "Cobbled."
+            }
+          },
+          "crier_post": {
+            "to_2": {
+              "crier": "A step and a rail for the crier. He stands above the crowd and the crowd can hear him.",
+              "plaque": "Hear ye."
+            },
+            "to_3": {
+              "crier": "The herald's post has a canopy and a brass bell. The crowd gathers before he speaks.",
+              "plaque": "Bell and voice."
+            }
+          }
+        },
+        "craft_works": {
+          "forge": {
+            "to_2": {
+              "crier": "The forge has a chimney. The smoke goes up instead of sideways and the lane can breathe.",
+              "plaque": "Chimneyed."
+            },
+            "to_3": {
+              "crier": "The smithworks has a water-hammer and a slate roof. The first blade came out straight.",
+              "plaque": "True steel."
+            }
+          },
+          "tannery": {
+            "to_2": {
+              "crier": "The tan yard has a fence. The smell stays in. Mostly.",
+              "plaque": "Fenced."
+            },
+            "to_3": {
+              "crier": "Stone vats and a drying loft. The leather is worked indoors and the town has stopped complaining.",
+              "plaque": "Worked clean."
+            }
+          },
+          "potter": {
+            "to_2": {
+              "crier": "The potter has a wheel. The pots are round now, and the potter says they always were.",
+              "plaque": "Turned."
+            },
+            "to_3": {
+              "crier": "A kiln and a glaze room. The pottery marks its wares and the market knows the stamp.",
+              "plaque": "Fired and stamped."
+            }
+          },
+          "ropemaker": {
+            "to_2": {
+              "crier": "The ropewalk has a shed. The twist is done under cover and the hemp stays dry.",
+              "plaque": "Under cover."
+            },
+            "to_3": {
+              "crier": "The cordage works runs the full length of the lane. Ship rope, cart rope, bell rope, all of it.",
+              "plaque": "Rope for the valley."
+            }
+          }
+        },
+        "garrison_works": {
+          "training_yard": {
+            "to_2": {
+              "crier": "Posts and a rail around the yard. The recruits no longer wander off mid-drill.",
+              "plaque": "Fenced."
+            },
+            "to_3": {
+              "crier": "Sand floor, weapon racks, and a sergeant's platform. The yard runs at the bell.",
+              "plaque": "Drill ground."
+            }
+          },
+          "armoury": {
+            "to_2": {
+              "crier": "Racks and a lock. The arms are counted at dawn and again at dusk.",
+              "plaque": "Counted."
+            },
+            "to_3": {
+              "crier": "The armoury has stone walls and an iron door. The quartermaster sleeps above it.",
+              "plaque": "Sealed and watched."
+            }
+          },
+          "stockade": {
+            "to_2": {
+              "crier": "A roof over the lockup. The prisoner gets a bucket and a blanket. The guard gets a chair.",
+              "plaque": "Roof and bucket."
+            },
+            "to_3": {
+              "crier": "Three cells, a yard, and a duty log. The stockade is built to hold, and it does.",
+              "plaque": "Held."
+            }
+          },
+          "stable_yard": {
+            "to_2": {
+              "crier": "Stalls and a hay rack. The horses have walls between them and have stopped biting.",
+              "plaque": "Stalled."
+            },
+            "to_3": {
+              "crier": "The stable yard is cobbled and drained. Twelve stalls, a tack room, and a boy who sleeps in the loft.",
+              "plaque": "Twelve stalls."
+            }
+          }
+        },
+        "harbour_works": {
+          "crane": {
+            "to_2": {
+              "crier": "A proper crane on the bank. Two men can lift what six could not roll.",
+              "plaque": "Hoisted."
+            },
+            "to_3": {
+              "crier": "The great crane turns on a stone base. It lifts a full load and sets it where the carter points.",
+              "plaque": "Stone and iron."
+            }
+          },
+          "chandlery": {
+            "to_2": {
+              "crier": "The chandler has a shop. Tar, rope, and tallow behind a counter, not a barrel.",
+              "plaque": "Stocked."
+            },
+            "to_3": {
+              "crier": "The chandlery runs the length of the wharf. Lamp oil, sailcloth, and pitch by the barrel.",
+              "plaque": "Outfitted."
+            }
+          },
+          "wharf": {
+            "to_2": {
+              "crier": "Planks on the mud bank. A boat can tie up without sinking into it.",
+              "plaque": "Planked."
+            },
+            "to_3": {
+              "crier": "Stone wharf, iron bollards, and a harbour master who writes down every keel.",
+              "plaque": "Moored and logged."
+            }
+          },
+          "boathouse": {
+            "to_2": {
+              "crier": "A proper shed over the boats. The pitch stays on the hull instead of washing off.",
+              "plaque": "Covered."
+            },
+            "to_3": {
+              "crier": "The boathouse has a slip and a winch. A hull goes in wet and comes out dry and caulked.",
+              "plaque": "Slip and winch."
+            }
+          }
+        },
+        "commons_works": {
+          "stocks": {
+            "to_2": {
+              "crier": "Proper stocks on the green. The holes fit and the lock works. The first occupant tested both.",
+              "plaque": "Fitted."
+            },
+            "to_3": {
+              "crier": "The pillory stands in the square. The carpenter who built it measured his own neck, to be safe.",
+              "plaque": "Stood for all."
+            }
+          },
+          "watering_trough": {
+            "to_2": {
+              "crier": "A stone trough at the crossroads. The horses drink clean and the dogs wait their turn.",
+              "plaque": "Horses first."
+            },
+            "to_3": {
+              "crier": "The cistern trough is fed from the spring. It runs all day and the overflow waters the green.",
+              "plaque": "Spring-fed."
+            }
+          },
+          "notice_board": {
+            "to_2": {
+              "crier": "A proper board on the post. Nails go in straight and the notices face outward.",
+              "plaque": "Read here."
+            },
+            "to_3": {
+              "crier": "The notice board has a frame and a roof over it. The ink does not run and the news stays up.",
+              "plaque": "Posted."
+            }
+          },
+          "wash_house": {
+            "to_2": {
+              "crier": "A roof over the wash pool. The linens dry inside when it rains and nobody has to start over.",
+              "plaque": "Roofed."
+            },
+            "to_3": {
+              "crier": "The wash house has a boiler and a mangle. The sheets come out flat and the women come out dry.",
+              "plaque": "Boiled and pressed."
+            }
+          }
+        }
+      }
+    },
+    "_note_c290": "C-290 / town-first: works_upgrade_events — upgrade moment lines for all 7 works families (28 features × 2 upgrades = 56 event entries). Same shape as shop_events/landmark_events. Dead until wired."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

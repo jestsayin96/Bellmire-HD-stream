@@ -18748,7 +18748,192 @@
         ]
       }
     },
-    "_note_c287": "C-287 / town-first: hour_cries expanded from 3 to 6 lines per time-of-day per tier (36 new lines, 72 total). More variety for the stream crier. Same shape, appended to each array. hour_cries is not yet wired by any .gd script; wiring owed when the crier speaks by time of day."
+    "_note_c287": "C-287 / town-first: hour_cries expanded from 3 to 6 lines per time-of-day per tier (36 new lines, 72 total). More variety for the stream crier. Same shape, appended to each array. hour_cries is not yet wired by any .gd script; wiring owed when the crier speaks by time of day.",
+    "stables": {
+      "_note": "C-288 / town-first: WORDS for the Town Stables, the special building at b016 (garrison district, special_level 7). The stables unlock the mounted watch - cavalry rides from here once the town reaches level 7. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b016 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Town Stables",
+          "crier": "The stables are raised. Four stalls, a yard and a fence. The Watch rides from here now.",
+          "plaque": "Shod, fed and saddled.",
+          "see": "A timber stable block with four open stalls, a hay loft, a mounting block, a fence and a trough in the yard."
+        }
+      ]
+    },
+    "guild": {
+      "_note": "C-288 / town-first: WORDS for the Delvers' Guild, the special building at b029 (keep district, special_level 9). The guild is the heroes' own hall - where delvers sign on and gear is reckoned. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b029 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Delvers' Guild",
+          "crier": "The Guild stands. Delvers sign the book, stow their gear and walk to the scar together.",
+          "plaque": "Sign the book. Keep your blade.",
+          "see": "A stone-footed hall with a timber upper storey, a painted sign, a noticeboard, a bench and a lamp at the door."
+        }
+      ]
+    },
+    "mage_tower": {
+      "_note": "C-288 / town-first: WORDS for the Mage's Tower, the special building at b019 (temple district, special_level 11). The tower is the town's resident mage - counsel, wards and things best left alone. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b019 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Mage's Tower",
+          "crier": "The tower is lit. A mage has taken the upper room and nobody asks what the smoke is.",
+          "plaque": "Knock twice. Wait.",
+          "see": "A narrow stone tower of three storeys, a slate roof, a lit window at the top, a heavy door and a faint smell of sulphur."
+        }
+      ]
+    },
+    "bathhouse": {
+      "_note": "C-288 / town-first: WORDS for the Bathhouse, the special building at b045 (craft district, special_level 9). A town bathhouse - warmth, clean water and gossip. ONE tier (the transformation). No art tier meshes yet, so there is NO mesh_see on purpose. READ BY: nothing yet - needs a words key added to b045 in bellmire.json. Dead until wired, on purpose.",
+      "tiers": [
+        {
+          "name": "The Bathhouse",
+          "crier": "The bathhouse opens. Hot water, a stone tub and a door that shuts. The town smells better already.",
+          "plaque": "Wash before you trade.",
+          "see": "A stone building with a chimney for the boiler, a vented roof, a painted door, steam from the louvres."
+        }
+      ]
+    },
+    "_note_c288": "C-288 / town-first: WORDS for the four unwired special buildings (stables level 7, guild level 9, bathhouse level 9, mage_tower level 11). One tier each - the transformation from a regular house. Each needs a words key added to its plot in bellmire.json to be read by town_tiers.gd words_of(). market_hall (the fifth special) already has words at town_buildings.landmarks.market_hall via its lm_ landmark key. Dead until wired, on purpose.",
+    "district_life": {
+      "_note": "C-289 / town-first: AMBIENT DISTRICT LINES. Short flavour for daily life in each of the eight districts, tier-aware (1/5/9 like the other tier_levels). Three lines per district per tier = 72 total. The hub or crier picks one at random to show beside the district name. Tier 1 is muddy and thin, tier 3 is busy and paid for. Dead until wired, on purpose. READ BY: nothing yet.",
+      "keep": {
+        "1": [
+          "The clerk's ink froze. He wrote with charcoal and nobody noticed.",
+          "One guard at the Hall door. He knows everyone and waves them through.",
+          "The Chief's dog lies across the threshold. Step over it."
+        ],
+        "2": [
+          "A ledger sits open on a desk. The desk has a drawer now, and a lock.",
+          "The clerk counts heads at the gate. He writes slowly and means it.",
+          "Footsteps on flagstone. The Hall has a floor, and you can hear who is coming."
+        ],
+        "3": [
+          "Sealed letters go out with the morning rider. The wax is still warm.",
+          "The steward's boy sweeps the Close at first light. He is thorough about corners.",
+          "A lamp burns in the Hall all night. The Chief reads late."
+        ]
+      },
+      "temple": {
+        "1": [
+          "The bell has no clapper. The sexton hits it with a stone and it carries.",
+          "Herbs dry on the almshouse fence. The sick get broth and a blanket.",
+          "The graveside is unmarked. Somebody put a cairn there anyway."
+        ],
+        "2": [
+          "Candles in jars along the aisle. The wax lasts longer than the wick.",
+          "The almshouse roof holds. The beds are straw, but they are dry straw.",
+          "A boy sweeps the chapel step each morning. He has been told it matters."
+        ],
+        "3": [
+          "The lamps along the Close burn fish oil now. The smell is worth the light.",
+          "The bell has a rope and a schedule. The sexton keeps both.",
+          "The graveyard wall is mortared. Names go on the stones, not just cairns."
+        ]
+      },
+      "garrison": {
+        "1": [
+          "The watch sleeps in shifts under a tarp. Nobody sleeps well.",
+          "One sword between four guards. They share it by the week.",
+          "The training yard is a patch of mud with a post in it."
+        ],
+        "2": [
+          "Boots dry on a rack by the barracks fire. The rack is new.",
+          "The armoury has a padlock. The sergeant wears the key on a cord.",
+          "A roster is nailed to the wall. The names are spelled differently each time."
+        ],
+        "3": [
+          "The watch changes at the bell. The old watch salutes, and the new watch salutes back.",
+          "Arrows are counted out and counted in. The fletcher keeps a tally.",
+          "The yard has sand. Nobody misses the mud."
+        ]
+      },
+      "mill": {
+        "1": [
+          "Flour on everything. The miller's cat is white and was not born so.",
+          "The wheel jams on the hour. The miller hits it with a plank and it turns.",
+          "Grain goes in wet and comes out gritty. It is still ground."
+        ],
+        "2": [
+          "A second stone in the mill. The queue at the door is half what it was.",
+          "The granary has a cat on duty. Mice are fewer. The cat is fatter.",
+          "Sacks are stacked to the beam. The miller counts them by feel in the dark."
+        ],
+        "3": [
+          "The mill runs all day and half the night. The wheel is greased on a schedule.",
+          "Flour is weighed, bagged and stamped. The baker takes delivery at dawn.",
+          "The granary is dry, ratted and locked. The key is with the reeve."
+        ]
+      },
+      "craft": {
+        "1": [
+          "Smoke and sparks. The smith's neighbours have learned to keep buckets full.",
+          "A potter turns a lump on a flat stone. It is roughly a bowl.",
+          "Nails, hinges, a bent hook straightened. That is the day."
+        ],
+        "2": [
+          "An apprentice works the bellows and watches the fire. He has been told not to blink.",
+          "The tanner's yard smells from two streets away. Nobody visits by choice.",
+          "Chisels are sharpened at first light. The noise wakes the lane."
+        ],
+        "3": [
+          "The guild marks its wares. A stamp means somebody stands behind the work.",
+          "Smoke is thinner now. The chimney draws properly and the lane breathes.",
+          "Finished goods hang in the window. The craft quarter sells what it makes."
+        ]
+      },
+      "market": {
+        "1": [
+          "Three stalls on the green. The prices are what the seller says they are.",
+          "A farmer's cart, a sack of turnips, a argument about weight. Market day.",
+          "Somebody is selling eggs from a basket. The hens are under the cart."
+        ],
+        "2": [
+          "Scales at the market gate. The weights are checked once a month.",
+          "Strangers come to trade on market days. They bring salt, and they bring news.",
+          "The awnings go up at dawn and come down at dusk. Rain is somebody else's problem."
+        ],
+        "3": [
+          "A price board at the gate. Chalk on slate, wiped and rewritten each morning.",
+          "Caravans stop overnight. The yard has a trough, a fence and a watchman.",
+          "The counting house lamp burns past midnight on market days."
+        ]
+      },
+      "homes_s": {
+        "1": [
+          "Smoke from every chimney and none of them draw well.",
+          "A child chases a chicken down the lane. The chicken is winning.",
+          "Wash on a line between two huts. It will not dry today."
+        ],
+        "2": [
+          "A fence between neighbours. The first fence was an argument. The second was an agreement.",
+          "Kitchen gardens in the back lots. Cabbages, mostly. Some beans.",
+          "A woman sweeps her threshold and nods to the one across the lane doing the same."
+        ],
+        "3": [
+          "Window boxes along the lane. Somebody planted herbs. Somebody else planted flowers.",
+          "A cobbled path joins the south lanes to the square. Feet stay dry now.",
+          "Children play in the lane after supper. The lamplighter tells them to move."
+        ]
+      },
+      "homes_w": {
+        "1": [
+          "The west huts catch the wind off the river. The doors face away from it.",
+          "A dog barks at the ferry. The ferry has not come today.",
+          "Firewood stacked against every wall. It is never enough."
+        ],
+        "2": [
+          "Shutters on the west lane now. The wind comes through the gaps, not the holes.",
+          "The mill pond is upstream. The wash water is downstream. Everybody knows which is which.",
+          "Somebody has planted a willow by the path. It is thin and leans."
+        ],
+        "3": [
+          "The west lane is sheltered. The willow grew and somebody put a bench under it.",
+          "Smoke from the mill and the smell of bread. The west lane eats well.",
+          "A footbridge links the west lane to the market. The carpenter built it on a Sunday."
+        ]
+      }
+    },
+    "_note_c289": "C-289 / town-first: district_life added — 72 ambient flavour lines (3 per district per tier, 8 districts, 3 tiers). Dead until wired. READ BY: nothing yet."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

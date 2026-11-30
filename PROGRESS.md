@@ -27462,3 +27462,12 @@ clean and larger. Identical to U260: the 5-lane merge did not regress the band. 
 FOR MR. E (still open from U260): at 150% the building tier chip cannot share the one-line band with the caption.
 (a) accept - chip at 100/125 only; (b) give chips their own second line, Chronicle box taller (layout call in hud_dock.gd, mine).
 Say the word and the next HUD firing takes (b).
+
+## U263 - 2026-11-30T07:56:36-06:00 - STAND DOWN, NO GODOT CLAIM (HUD)
+Fired 2 min after U262's stand-down (5b7e84d5). Nothing changed since: no newer TTN, no answer on the open layout question,
+W2 tree still carries uncommitted edits outside my seven files (chatcmd/gear/hub_actions/snapshot_pub/town/town_tiers + deleted tools/_s*),
+so no fast-forward and nothing safe to build on. RUN_LOCK last line was IDLE (HUD) U262; a stray 'RUNNING 07:56:00 (HUD) U262' line
+sits above it (out of order) - I did not touch the lock and claimed nothing. No .gd of the seven changed. Godot not launched.
+FOR MR. E (open since U260, still unanswered): at 150% the building tier chip cannot share the one-line band with the caption.
+(a) accept - chip at 100/125 only; (b) tier chips get their own second line, Chronicle box taller (hud_dock.gd, mine). Say the word and the next HUD firing takes (b).
+Lock released: n/a (never claimed).

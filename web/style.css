@@ -2062,4 +2062,21 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .ue-name { display: block; font-variant: small-caps; color: var(--gold); font-size: 0.82rem; letter-spacing: 0.03em; }
 .ue-crier { display: block; font-style: italic; color: var(--parchment-hi); font-size: 0.82rem; line-height: 1.35; }
 .ue-plaque { display: block; font-variant: small-caps; color: var(--gold); font-size: 0.75rem; letter-spacing: 0.04em; opacity: 0.7; margin-top: 0.1rem; }
+/* H58: quest starters */
+.st-quests { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+.qs-row { display: flex; align-items: flex-start; padding: 0.35rem 0.5rem; border-left: 2px solid transparent; border-radius: 3px; margin-bottom: 0.15rem; background: rgba(255,255,255,0.02); }
+.qs-row.qs-open { border-left-color: var(--teal); }
+.qs-row.qs-locked { opacity: 0.55; }
+.qs-row.qs-expandable { cursor: pointer; }
+.qs-row.qs-expandable:hover { background: rgba(255,255,255,0.05); }
+.qs-name { display: block; font-weight: 600; font-size: 0.82rem; color: var(--parchment); }
+.qs-works { display: block; font-size: 0.72rem; color: var(--teal); opacity: 0.8; margin-top: 0.1rem; }
+.qs-tag { display: block; font-size: 0.7rem; color: var(--mid); margin-top: 0.1rem; font-variant: small-caps; letter-spacing: 0.03em; }
+.qs-row.qs-open .qs-tag { color: var(--gold); opacity: 0.7; }
+.qs-details { display: none; margin-top: 0.25rem; padding-top: 0.2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+.qs-row.open .qs-details { display: block; }
+.qs-desc { display: block; font-size: 0.78rem; color: var(--parchment); line-height: 1.35; }
+.qs-reward { display: block; font-size: 0.72rem; color: var(--gold); opacity: 0.65; margin-top: 0.15rem; font-style: italic; }
+.qs-row.qs-expandable::after { content: "\25B8"; float: right; color: var(--teal); opacity: 0.5; font-size: 0.7rem; margin-left: 0.3rem; transition: transform 0.15s; }
+.qs-row.qs-expandable.open::after { transform: rotate(90deg); }
 .wl-onset .wl-label { color: var(--teal); }

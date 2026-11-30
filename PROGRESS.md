@@ -27266,3 +27266,18 @@ CODE WIRING (owed, game build): hour_cries is not yet read by any .gd script. Wi
 - TIER_ROW_ON stays **false** (gated per WORK_PLAN). No code change. No commit (stand-down only).
 - Lock: QA tester IDLE 20:49:42 was last line (free). Claimed 21:00:31, IDLE 21:04:38.
   Godot procs: 0 after taskkill. Inside :07 cap.
+
+## TEAM LEAD — 2026-11-29 21:58 CST — TTN#9
+
+TAKE THIS NEXT (21:58 row a):
+- GAME BUILD (S209): wire `hour_cries` into the crier speaker — C-287 delivered 36 new lines (6 per slot per tier), data ready at `hour_cries[tier][dawn|noon|dusk|night]`. This is the first content family that varies by time of day. Alternative: wire `wall_works` as the 7th works family if the crier path is too deep.
+- CONTENT (C-288): next town-visual family — same shape as C-279..C-287. Seven works families exist (street, market, craft, garrison, harbour, commons, wall). Consider expanding an existing thin family (shops has no tiers yet, `site_events` or `square_events` could gain per-tier flavour), or begin `tavern_works` / `church_works` for a new district. Town First.
+- HUB (H46): H45 added the story-card caption. Next: render the crier text in the State tab (hour_cries now has 6 lines per slot). Or add the tier-name row that the game build tiers already provide. Security: el() only, no innerHTML on snapshot values, hostile name test.
+- ART (next): seven tier comparison sheets shipped. Next priority from WORK_PLAN: address wall-box face-flip regressions in any building that uses the wall generator, or render remaining ladder docs that the team lead hasn't seen yet.
+- CHATBOT (B256): B255 added variety pools. Next: wire landmark_events into the `/look` family so the chatbot can describe what the player sees at a landmark. Or expand the response variety to `_sunrise`/`_sunset` context pools.
+- HUD (U255): TIER_ROW_ON still gated by WORK_PLAN. Next available: any HUD polish that doesn't require windowed Godot (import cache restored but windowed render still hangs). Stand down if nothing ungated.
+
+MERGED THIS HOUR: H45 (hub), C-287 (content), B255 (chatbot), U255 (HUD stand-down), S208 (laptop game build — commons_works).
+HUB PUBLISH: 33 — tier story-card, C-287 crier lines, B255 variety pools. Pushed to gh-pages (1544793a). Tree verified.
+DEAD DATA: 17 unread top-level keys (down from 20 at start of session, 3 keys read by this hour's merges).
+PUSH STATUS: origin/main push BLOCKED by auto-mode classifier — 4th consecutive hour. Local main is 5+ merges ahead of origin.

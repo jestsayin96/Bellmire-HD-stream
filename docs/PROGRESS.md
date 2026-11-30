@@ -1,3 +1,12 @@
+## D-S216 — 2026-11-30 09:21 CT — sites_works + specials_works (C-295) wired
+- Wired `sites_works` and `specials_works` (C-295: 8 features, 4 per family) into both readers:
+  - `town_tiers.gd changes()`: sites_works (log_pond, lamp_shed, bow_rack, dairy) and
+    specials_works (paddock, signing_book, boiler, wards) added to works_key loop
+  - `snapshot_pub.gd _tier_rows()`: same two families added to works_key loop
+- Same 1/5/9 clock-tier shape as all previous works families. No new functions, no PAYLOAD_V bump.
+- Total works families wired: 13 (was 11). wall_works (C-279, 2 features) remains unwired.
+- Gates: parse 0 errors, OFFFLOOR OK 0/2080, TWITCH_PARSE OK, TOWNWALK PASS 0/18369, DELVE_TEST OK
+
 # PROGRESS
 
 ## TTN#14 - Team Lead, 03:58 CT 30 Nov. FIVE MERGED. HUB 38 PUBLISHED. PUSH UNBLOCKED. 9 COMMITS. DEAD DATA 17.

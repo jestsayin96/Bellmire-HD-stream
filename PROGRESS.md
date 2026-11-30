@@ -27527,3 +27527,9 @@ DEAD-DATA AUDIT: 17 unread keys (unchanged from TTN#19)
   5 other: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt, phase2_words_alt2).
 
 WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
+
+## U265b (HUD) 2026-11-30T10:47:50-06:00 - TIER ROW VISUAL CONFIRMED ON CLEAN MAIN (56d26077), NO HUD FILE CHANGED
+- Corrected my earlier diagnosis: the blank shot was NOT the dirty tree. `-s` script mode compiles town.gd before the Lore autoload exists. Capture via `--write-movie renders/u265/f.png --quit-after 240 res://Town.tscn` runs the real scene with autoloads (about 2 min).
+- LOOKED AT renders/u265_tier_row.png (1920x1080, windowed): Chronicle scroll reads LV 2 | WALL T1 chip | "A WELL, A FEW ROOFS, AND A REASON TO STAY." | 12-cell bar | "19 to go". Nothing elided, chip shares the line at this size. Text is small at 1080p, so the 150% question stays open.
+- Non-HUD noise: missing .godot/imported town_wall_t1.glb scn (import cache stale; art/game-build asset, not mine).
+- Lock: RUNNING/IDLE pairs 10:44 and 10:44-10:46 -0600, each under 3 min.

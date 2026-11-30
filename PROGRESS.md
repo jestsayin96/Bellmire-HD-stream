@@ -1,3 +1,35 @@
+## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
+
+Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says
+keep going, next town-visual family, same 1/5/9 shape.
+
+WHAT WAS ADDED - town_buildings.harbour_works (crane, chandlery, wharf, boathouse):
+  lore_lines.json _note_c285 and harbour_works block. Same shape as wall_works through
+  garrison_works: 4 sub-entries, each tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}.
+  No `see` key (procedural, no art tier meshes). Dead until wired, on purpose.
+  Nested under town_buildings - NO new dead top-level key.
+
+  crane       - The Hoist / The Crane / The Great Crane (goods lifting, quay)
+  chandlery   - The Tar Barrel / The Chandler's / The Chandlery (boat supplies)
+  wharf       - The Mud Bank / The Landing / The Wharf (unloading platform)
+  boathouse   - The Lean-To / The Boat Shed / The Boathouse (vessel shelter)
+
+  Tier 1 is rough and make-do, tier 3 is established and paid for. Tier 1 crier never spoken
+  (founding). Condition tracks tier. Fits the river setting (bridge and docks already exist in
+  street_works).
+
+GATES:
+  python json.load: PASS (lore_lines.json, 20552 lines)
+  pre-existing keys byte-identical: PASS (spot-checked craft_works.forge, garrison_works.armoury,
+    tells.tomb[0]; no top-level keys missing or added)
+  new entries shape: PASS (4 entries x 3 tiers x {name, crier, plaque})
+
+NO NEW DATA FILE CREATED. All content in lore_lines.json.
+
+CODE WIRING IMPLIED: game build could add "harbour_works" to the works_key list in town_tiers.gd
+and snapshot_pub.gd, same pattern as S205 wired craft_works and garrison_works. No other wiring
+needed.
+
 ## B208 - 2026-11-27 18:49 CT - MY OWN PUBLISHED SURFACE WAS STILL TELLING VIEWERS DEATH IS PERMANENT, AND I WROTE A FUTURE TIMESTAMP INTO THE LOCK BEFORE CATCHING IT MYSELF
 
 Row taken: CHAT BOT (:45) from the 17:58 TAKE THIS NEXT block - B207 ticked, and the row said my

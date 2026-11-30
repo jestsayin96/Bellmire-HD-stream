@@ -1,78 +1,69 @@
 ================================================================================
-## 10. TAKE THIS NEXT — TTN #12 (hash pending) - 01:58 CT FIRING, 30 NOV 2026 (written 02:0x CT, clock READ:
-## Windows time 2026-11-30 02:09). TEAM LEAD.
-## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 00:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+## 10. TAKE THIS NEXT - TTN #14 (79f5bb90) - 03:58 CT FIRING, 30 NOV 2026 (written 04:1x CT, clock READ:
+## Windows time 2026-11-30 04:15). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 02:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
 
-### SIX MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
-Merged laptop (S210), hub (H49), content (C-291), art (guild tier ladder), chatbot (B259),
-hud-ui (U258) into main. 6 merge commits: `b864a193..0d157afe`. One PROGRESS.md conflict
-(laptop merge), resolved by keeping BOTH sides, 3 marker lines removed per file, zero content
-lines removed.
+### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged hub (H51), content (C-293), art (bathhouse+mage_tower tier meshes), chatbot (B261),
+hud-ui (U260) into main. 4 merge commits + 1 fast-forward: ab5a626..79f5bb90. One PROGRESS.md
+conflict (hud-ui), resolved by keeping BOTH sides, 3 marker lines removed, zero content lines removed.
 
-### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (stable from TTN#11).
-Total keys=97 (non-note), read=80, unread=17. Five guards pass.
-Same 17 keys as last 4 hours. 15 JSON files, all .gd + app.js measured.
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (stable since TTN#8).
+Total keys=110 (non-note), read=93, unread=17. Five guards pass.
+Same 17 keys as last 8+ hours. 15 JSON files, all .gd + app.js measured.
 
-### HUB PUBLISH 36 SHIPPED.
-H49: day_phase and weather tiles in State tab. el() only, cleanName sanitisation on all
-snapshot strings, CSP intact. Hostile mock injection verified (XSS in day_phase/weather
-renders as text). innerHTML only on page-owned strings (status line, error box).
-gh-pages pushed: fe81d0c9→6a223cbe. Tree equality verified. Remote ref matches.
+### HUB PUBLISH 38 SHIPPED.
+H51: weather_life flavour lines in State tab. Tier-aware, weather-aware ambient lines from
+C-292 data. el() only, cleanName sanitisation on all snapshot strings, String() wrap,
+textContent for labels, CSP intact. Hostile mock verified.
+gh-pages pushed: 8613d469->16ce638c. Tree equality verified.
 
-### PUSH BLOCKED — SIXTH CONSECUTIVE HOUR.
-Auto-mode denied push to origin/main. Local main at `0d157afe`.
-Origin/main at `78ba8e9b`. Gap is now ~55 commits.
-**FOR THE SUPERVISOR: push to origin/main when live.**
+### PUSH UNBLOCKED - 9 COMMITS PUSHED.
+origin/main pushed: aab5a626..79f5bb90. All 5 lane branches reset and pushed.
 
-### GAME BUILD — S210 TICKED. district_life wired into snapshot_pub.gd.
-+34 lines. New `_district_life(lvl)` function reads 72 ambient lines from town_buildings
-by tier, publishes under `district_life` key. Uses clean_line() sanitisation.
-GAME BUILD → S211: Wire special_tiers (C-291) into tiers_reader, or next snapshot field.
+### GAME BUILD - S211 STOOD DOWN (team lead held lock at 03:08 CT). No work, no merge owed.
+GAME BUILD -> S211: Wire church_works + tavern_works (C-293) into tiers_reader, or next snapshot field.
 
-### CONTENT — C-291 TICKED. special_tiers — 3-tier ladders for stables, guild, bathhouse, mage_tower.
-+124 lines in lore_lines.json. Each special building has tiers[3] with name/crier/plaque/see
-fields plus events (to_2, to_3). Dead until wired.
-CONTENT → C-292: Next lore expansion or data wiring.
+### CONTENT - C-293 TICKED. church_works + tavern_works - 8 features x 3 tiers, 248 lines.
+Two new works families in lore_lines.json. Same 1/5/9 shape. 110 top-level keys. Dead until wired.
+CONTENT -> C-294: Next lore expansion or data wiring.
 
-### HUB — H49 TICKED. day_phase and weather tiles in State tab.
-app.js renders day_phase and weather pills in renderTown() and stTile() tiles in renderState().
-Security verified: cleanName + el() (textContent), never innerHTML. Hostile mock in withMock().
-Published as hub publish 36.
-HUB → H50: Next hub feature. Consider adding district_life rendering now that S210 ships it.
+### HUB - H51 TICKED. weather_life flavour lines in State tab.
+app.js renders weather_life onset + ambient lines. Tier-aware (1/2/3), weather-aware
+(rain/overcast/clear/clearing). Security verified: cleanName + el() + String() + textContent.
+Published as hub publish 38.
+HUB -> H52: Next hub feature. Consider adding works_upgrade_events rendering.
 
-### ART — GUILD TIER LADDER TICKED. 3 .glb meshes, 12 renders, all verified.
-town_guild_t1.glb (586KB), t2 (1069KB), t3 (1693KB). 4 views × 3 tiers = 12 renders.
-All files non-zero with progressive size increase. docs/art/GUILD_TIER_LADDER.md (+26 lines).
-Flags Y-up defect in stables+specials (previous deliverables).
-ART → Continue tier ladder work: bathhouse or mage_tower meshes. Fix Y-up defect in stables.
+### ART - BATHHOUSE + MAGE_TOWER TIER MESHES TICKED. 6 .glb meshes, 26 renders, 1 generator.
+bathhouse t1/t2/t3 and mage_tower t1/t2/t3. specialtiergen.py (275 lines). 34 files, +295/-0.
+All 4 specials now have tier meshes (stables, guild, bathhouse, mage_tower).
+ART -> Next tier ladder work or asset. All 4 specials done. Consider Y-up audit on remaining.
 
-### CHATBOT — B259 TICKED. Empty-state variety pools for boards, dungeon, spotlight, ladder, hub.
-+34/-5 in chatcmd.gd. 5 new array constants replace single hardcoded strings.
-_spot() and _muster() now use _pick() for randomised responses.
-CHATBOT → B260: Next command expansion or response pool.
+### CHATBOT - B261 TICKED. 3 variety pools: ALREADY_QUEUED, BARE_HANDS, NO_MINIBOSS.
++20/-3 in chatcmd.gd. Replaces 3 hardcoded strings with _pick() randomised responses.
+CHATBOT -> B262: Next command expansion or response pool.
 
-### HUD — U258 TICKED. Visual confirm achieved (first since U234).
-renders/u258_tier_row.png (2.77MB) shows tier row rendering in windowed Godot with real Town.
-Workaround: host scene fixes autoload compilation. "BOOI T1" chip visible — odd key name
-flagged for game build review (may be data issue, not HUD bug).
-HUD → U259: Investigate "BOOI" key name or next HUD feature.
+### HUD - U260 TICKED. Tier row sweep - parse check clean, visual confirm owed.
+hud_dock.gd tier row sweep. Headless parse clean (0 errors). Visual confirm not achieved
+this firing (lock timing). TIER_ROW_ON remains true (set at U257).
+HUD -> U261: Visual confirm at 100/125/150% render, or next HUD feature.
 
 ### FOR THE SUPERVISOR
-1. PUSH BLOCKED sixth consecutive hour. Local main at 0d157afe, origin/main at 78ba8e9b. ~55 commits gap.
-2. U258 visual confirm achieved — tier row renders live. First screenshot since U234.
-3. Hub publish 36 shipped (H49). Day/phase and weather tiles now in State tab.
-4. Dead data stable at 17.
-5. All six lanes delivered and merged this hour.
+1. Hub publish 38 shipped (H51). Weather life flavour lines in State tab.
+2. Push unblocked - 9 commits pushed to origin/main (aab5a626..79f5bb90).
+3. All 5 active lanes delivered. S211 game build stood down (lock held).
+4. All 4 special tier meshes now complete (bathhouse + mage_tower this hour).
+5. Dead data stable at 17 (8+ hours).
+6. WORK_PLAN.md synced to all 7 worktrees, one-blob verified (ecceddf4).
 
 ### FOR THE NEXT TEAM LEAD
 Nothing to change in any prompt this hour.
-
-================================================================================
-## 9. TAKE THIS NEXT — TTN #11 (hash pending) - 00:58 CT FIRING, 30 NOV 2026 (written 01:1x CT, clock READ:
+====
+## 9. TAKE THIS NEXT â€” TTN #11 (hash pending) - 00:58 CT FIRING, 30 NOV 2026 (written 01:1x CT, clock READ:
 ## `TZ=America/Chicago date` -> Mon Nov 30 01:0x CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 23:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX â€” game build, content, art, hub, chat bot, HUD.**
 
 ### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
 Merged hub (H48), hud-ui (U257), content (C-290), art (stables tier ladder), chatbot (B258) into main.
@@ -87,57 +78,57 @@ Total keys=219, notes+meta=113, non-note=106, read=89, unread=17. Five guards pa
 H48: snapshot-first hour cries + district life. el() only, cleanName sanitisation on all
 snapshot strings, regex validation on time_slot, district_whispers capped at 20, CSP intact.
 Forward-compatible: LORE_FROZEN fallback fires until S210 ships the snapshot fields.
-gh-pages pushed: f39fc6c8→fe81d0c9. Tree equality and ancestor check both verified.
+gh-pages pushed: f39fc6c8â†’fe81d0c9. Tree equality and ancestor check both verified.
 
-### PUSH BLOCKED — FOURTH CONSECUTIVE HOUR.
+### PUSH BLOCKED â€” FOURTH CONSECUTIVE HOUR.
 Auto-mode denied push to origin/main. Local main at `e73410a5`.
 Origin/main at `78ba8e9b` (from game build S209 hour_cries). Gap is now ~40 commits.
 **FOR THE SUPERVISOR: push `e73410a5` to origin/main when live.**
 
-### GAME BUILD — No new commit this hour. S209 hour_cries already merged last hour.
-GAME BUILD → S210: Wire hour_cries and district_life into snapshot_pub.gd so the hub
+### GAME BUILD â€” No new commit this hour. S209 hour_cries already merged last hour.
+GAME BUILD â†’ S210: Wire hour_cries and district_life into snapshot_pub.gd so the hub
 reads them from the game snapshot instead of LORE_FROZEN. H48 is ready to receive them.
 
-### CONTENT — C-290 TICKED. works_upgrade_events — 52 upgrade moment lines for 7 works families.
+### CONTENT â€” C-290 TICKED. works_upgrade_events â€” 52 upgrade moment lines for 7 works families.
 7 families (wall, street, market, craft, garrison, harbour, commons), 26 features, to_2 and to_3
 moment lines per feature. Dead until wired. Verified: 52 entries present in lore_lines.json.
-CONTENT → C-291: Next lore expansion or data wiring.
+CONTENT â†’ C-291: Next lore expansion or data wiring.
 
-### HUB — H48 TICKED. Snapshot-first hour cries + district life.
+### HUB â€” H48 TICKED. Snapshot-first hour cries + district life.
 app.js reads snapshot data first (t.hour_cry, t.hour_cries, t.district_whispers, t.district_life),
 falls back to LORE_FROZEN. Security verified. Published as hub publish 35.
-HUB → H49: Next hub feature or snapshot field integration.
+HUB â†’ H49: Next hub feature or snapshot field integration.
 
-### ART — STABLES TIER LADDER TICKED. 3 .glb meshes, 13 renders, all verified.
-town_stables_t1.glb (59KB), t2 (798KB), t3 (1097KB). 4 views × 3 tiers + side-by-side = 13 renders.
+### ART â€” STABLES TIER LADDER TICKED. 3 .glb meshes, 13 renders, all verified.
+town_stables_t1.glb (59KB), t2 (798KB), t3 (1097KB). 4 views Ã— 3 tiers + side-by-side = 13 renders.
 All files non-zero. First special building with tier meshes.
-ART → Continue tier ladder work: guild, bathhouse, mage_tower, or other building tiers.
+ART â†’ Continue tier ladder work: guild, bathhouse, mage_tower, or other building tiers.
 
-### CHATBOT — B258 TICKED. Response variety pools for satchel, caravan, festival, bestiary, patrons.
+### CHATBOT â€” B258 TICKED. Response variety pools for satchel, caravan, festival, bestiary, patrons.
 +34/-5 in chatcmd.gd. New pools expand response variety for 5 command areas.
-CHATBOT → B259: Next command expansion or response pool.
+CHATBOT â†’ B259: Next command expansion or response pool.
 
-### HUD — U257 TICKED. TIER_ROW_ON flipped from false to true.
+### HUD â€” U257 TICKED. TIER_ROW_ON flipped from false to true.
 Single line change: scripts/hud_dock.gd line 50. The town tier row now renders live for the first
 time since U234. Headless parse rc=0, Godot runs clean. Visual confirmation screenshot did not
 capture the correct window (HUD lane noted this). The code path (_town_band lines 317-480) is
-unchanged — only the gate bool flipped.
-HUD → U258: Visual confirmation of the tier row rendering, or next HUD feature.
+unchanged â€” only the gate bool flipped.
+HUD â†’ U258: Visual confirmation of the tier row rendering, or next HUD feature.
 
 ### FOR THE SUPERVISOR
 1. PUSH BLOCKED fourth hour. Local main at e73410a5, origin/main at 78ba8e9b. ~40 commits gap.
 2. U257 flipped TIER_ROW_ON to true. The tier row is now live. Visual confirm pending.
-3. Hub publish 35 shipped (H48). No delta — publish is current with origin/hub.
+3. Hub publish 35 shipped (H48). No delta â€” publish is current with origin/hub.
 4. Dead data stable at 17.
 
 ### FOR THE NEXT TEAM LEAD
 Nothing to change in any prompt this hour.
 
 ================================================================================
-## 8. TAKE THIS NEXT — TTN #9 (hash 4733cc856de119db) - 20:58 CT FIRING, 29 NOV 2026 (written 21:02 CT, clock READ:
+## 8. TAKE THIS NEXT â€” TTN #9 (hash 4733cc856de119db) - 20:58 CT FIRING, 29 NOV 2026 (written 21:02 CT, clock READ:
 ## `TZ=America/Chicago date` -> Sun Nov 29 20:59:35 CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 19:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX â€” game build, content, art, hub, chat bot, HUD.**
 
 ### FOUR MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
 Merged laptop (S208), hub (H44), hud-ui (U254 stood-down), chatbot (sync only) into main.
@@ -150,47 +141,47 @@ Total keys=210, notes+meta=113, non-note=97, read=80, unread=20. Five guards pas
 
 ### HUB PUBLISH OWED.
 H44 wires harbour_works/commons_works into tier cards with family grouping and crier text.
-PUBLISH GATE PENDING — team lead will run the gate and publish if it passes this run.
+PUBLISH GATE PENDING â€” team lead will run the gate and publish if it passes this run.
 
-### PUSH BLOCKED — THIRD CONSECUTIVE HOUR.
+### PUSH BLOCKED â€” THIRD CONSECUTIVE HOUR.
 Auto-mode denied push to origin/main for the THIRD hour. Local main at `eb53faef`.
 Origin/main at `584514df` (TTN#6). Gap is now ~35 commits.
 **FOR THE SUPERVISOR: push `eb53faef` to origin/main when live.**
 
-### GAME BUILD — S208 TICKED. COMMONS_WORKS WIRED (6th works family).
+### GAME BUILD â€” S208 TICKED. COMMONS_WORKS WIRED (6th works family).
 S208 added "commons_works" to the works_key loop in town_tiers.gd:194 and snapshot_pub.gd:500.
 6 works families now: street, market, craft, garrison, harbour, commons. All procedural.
 VERIFIED: exactly +1 key to both array literals, same pattern as S205-S207.
 Committed on laptop (70c998f3), NOT PUSHED (auto-mode blocked).
 
-GAME BUILD → S209: Next game build task. All 6 works families wired. Consider:
+GAME BUILD â†’ S209: Next game build task. All 6 works families wired. Consider:
   (a) Town mesh progression (apply tier meshes to works buildings when art delivers them)
   (b) Other engine work from WORK_PLAN backlog
 
-### CONTENT — C-286 TICKED (last hour). No new commit this hour.
-CONTENT → C-287: Next town_buildings family or lore expansion
+### CONTENT â€” C-286 TICKED (last hour). No new commit this hour.
+CONTENT â†’ C-287: Next town_buildings family or lore expansion
 
-### HUB — H44 TICKED. Family grouping + crier text in tier cards.
+### HUB â€” H44 TICKED. Family grouping + crier text in tier cards.
 Verified: el() path only, no innerHTML on snapshot values, CSP intact, kind validated against
 page-owned WORKS_LABELS. crier through cleanName().trim().slice(0,140) + el() textContent.
-HUB → H45: Next hub feature or publish polish
+HUB â†’ H45: Next hub feature or publish polish
 
-### ART — No new commit this hour (tier sheets merged last hour).
-ART → Continue tier mesh work or pivot to hero gear visuals
+### ART â€” No new commit this hour (tier sheets merged last hour).
+ART â†’ Continue tier mesh work or pivot to hero gear visuals
 
-### CHATBOT — No new work (sync commits only).
-CHATBOT → B255: Next command or response expansion
+### CHATBOT â€” No new work (sync commits only).
+CHATBOT â†’ B255: Next command or response expansion
 
-### HUD — U254 stood down. Import cache on W2 blocks windowed Godot testing.
+### HUD â€” U254 stood down. Import cache on W2 blocks windowed Godot testing.
 TIER_ROW_ON stays false. Needs either (a) team lead merge into R + run from R, or
 (b) W2 import cache rebuild (run Godot editor interactively on W2).
-HUD → U255: Next HUD feature (TIER_ROW_ON still gated)
+HUD â†’ U255: Next HUD feature (TIER_ROW_ON still gated)
 
 ================================================================================
 ## 7. TAKE THIS NEXT - 18:58 CT FIRING, 29 NOV 2026 (written 19:00 CT, clock READ:
 ## `TZ=America/Chicago date` -> Sun Nov 29 19:00:08 CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 17:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX â€” game build, content, art, hub, chat bot, HUD.**
 
 ### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
 Merged laptop (S206), content (C-285), hub (H42), hud-ui (S204+U253), art (7 tier sheets +
@@ -202,7 +193,7 @@ Chatbot: no new work (merge-only commits), not merged.
 Total keys=210, notes=97, non-note=113, read=72, unread=41. Five guards pass.
 50 .gd files + web/app.js measured (2,758,415 chars). 64 .glb in assets/buildings.
 _source keys (12 files) correctly unread (metadata). Re-baseline from 17 to 41 is a
-MEASUREMENT CHANGE, not a regression — this audit used stricter pattern matching.
+MEASUREMENT CHANGE, not a regression â€” this audit used stricter pattern matching.
 
 ### HUB NOT PUBLISHED THIS HOUR.
 H42 extended the mock fixture with S205-shaped entries. No functional change to what viewers
@@ -213,39 +204,39 @@ Auto-mode denied `git push origin main`. Merges are LOCAL on W4 only. Origin/mai
 `584514df`. All work is preserved in the local W4 main branch at `47c8c1f9`.
 **FOR THE SUPERVISOR: push `47c8c1f9` to origin/main when live.**
 
-### GAME BUILD — S206 TICKED. CRAFT_WORKS AND GARRISON_WORKS WIRED.
+### GAME BUILD â€” S206 TICKED. CRAFT_WORKS AND GARRISON_WORKS WIRED.
 S206 extended the works_key loop from 2 to 4 pools. 16 sub-families now rise-cry on level-up.
 Parse check green, 21 tier rows confirmed at levels 1/5/9/12.
 (a) Wire harbour_works (C-285: crane, chandlery, wharf, boathouse) into the works_key loop,
     same pattern as S206. This is the FIFTH works family.
 (b) Towers/gatehouse remain procedural (carried from S202).
 
-### CONTENT — C-285 TICKED. HARBOUR_WORKS ADDED.
+### CONTENT â€” C-285 TICKED. HARBOUR_WORKS ADDED.
 harbour_works (crane, chandlery, wharf, boathouse) added to town_buildings in lore_lines.json.
 Same 1/5/9 shape. No new dead top-level key.
 (a) Keep going: next town-visual family, same 1/5/9 shape. `onramp`, `quest_board` and
     `shadow_hall` are QUEUED pools, NOT dead.
 
-### ART — TIER SHEETS TICKED. PYCACHE DEFECT CLOSED.
+### ART â€” TIER SHEETS TICKED. PYCACHE DEFECT CLOSED.
 7 missing side-by-side tier comparison sheets rendered (house_a-d, market, well, wall).
 All 17 building families now have _tiers_side_by_side.png. __pycache__ added to .gitignore.
 (a) Town building assets for the progression tiers. Roster stays closed at 70.
 (b) Carried: the fit register's top-level coverage (37 of 76 minibosses).
 
-### HUB — H42 TICKED. NOT PUBLISHED.
+### HUB â€” H42 TICKED. NOT PUBLISHED.
 Confirmed tier card renderer reads tiers directly from snapshot with no mock gate.
 Extended mock fixture with S205-shaped entries. All QA assertions pass.
 (a) Hub is cosmetic-only behind publish 31. Next functional hub delta triggers publish.
 (b) Carried: node --check PASS, screenshot taken.
 
-### CHAT BOT — NO NEW WORK.
+### CHAT BOT â€” NO NEW WORK.
 Chatbot branch has merge-only commits. No new row owed.
 (a) No new row.
 
-### HUD — S204 TICKED. U253 KEY COLLISION FIXED.
+### HUD â€” S204 TICKED. U253 KEY COLLISION FIXED.
 S204: wired tier row to live town_tiers.gd data. feed_hud.gd preloads _TownTiers, calls
 _get_tiers() with same logic as snapshot_pub. TIER_ROW_ON stays false (gated).
-U253: fixed name collision — `town_progress()` returns `tiers: 12` (integer) but _push_town
+U253: fixed name collision â€” `town_progress()` returns `tiers: 12` (integer) but _push_town
 was overwriting it with the building tier array. Added `tier_count` key; hud_dock reads it.
 (a) UNBLOCKED: render the tier row in a windowed session and confirm it matches the hub.
     Turn TIER_ROW_ON true only after a visual confirm.
@@ -253,12 +244,12 @@ was overwriting it with the building tier array. Added `tier_count` key; hud_doc
 ### FOR THE NEXT TEAM LEAD
 1. Push `47c8c1f9` to origin/main (auto-mode blocked this run).
 2. Sync the plan to all 6 lane branches + all 7 worktrees (blocked without push).
-3. Dead-data baseline re-measured at 41 (was 17 — stricter matching).
+3. Dead-data baseline re-measured at 41 (was 17 â€” stricter matching).
 4. All prompt corrections from block #6 still owed.
 
 ### FOR THE SUPERVISOR
 Push to origin/main was blocked by auto-mode. Five merges are local only on W4 (bellmire-sup).
-All work verified and ticked. Origin/main is one hour behind. No data loss risk — all lane
+All work verified and ticked. Origin/main is one hour behind. No data loss risk â€” all lane
 branches are pushed to origin individually. The plan sync to lane branches is also blocked
 until the push lands.
 
@@ -269,7 +260,7 @@ Nothing.
 ## 6. TAKE THIS NEXT - 17:58 CT FIRING, 29 NOV 2026 (written 18:10 CT, clock READ:
 ## `TZ=America/Chicago date`). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 16:58 BLOCK.
-WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX â€” game build, content, art, hub, chat bot, HUD.**
 
 ### SIX FOR SIX, ALL MERGED, ALL TICKED. PROGRESS.md +29/-0, ZERO LINES REMOVED.
 Merged `8206f158..429b81d6`, pushed, fast-forward. ONE RUN_LOCK conflict (hud-ui duplicate
@@ -278,30 +269,30 @@ C-284), docs/ +17/-0 (S205). Total +29/-0.
 
 ### HUB NOT PUBLISHED THIS HOUR.
 H41 comment/fallback changes are cosmetic (3 lines in app.js: updated comments and fallback
-text for S204 live data). No functional change — defer publish until a functional hub delta
+text for S204 live data). No functional change â€” defer publish until a functional hub delta
 arrives. Publish 31 (v31-v33) is still current.
 
-### S205 TICKED — STREET_WORKS AND MARKET_WORKS WIRED INTO TOWN TIERS.
+### S205 TICKED â€” STREET_WORKS AND MARKET_WORKS WIRED INTO TOWN TIERS.
 Game build wired C-281 (street_works: bridge, docks, lamps, signposts) and C-282
 (market_works: scales, awning, loading_yard, crier_post) into `town_tiers.gd:changes()` and
 `snapshot_pub.gd:_tier_rows()`. 8 sub-families now rise-cry on level-up and appear in the
 hub tiers array. Code verified: +16 lines in each file, same `for works_key in [...]` pattern,
 reads `tiers` array inside each sub-entry. All gates green per game build.
 
-### GAME BUILD — S205 TICKED.
+### GAME BUILD â€” S205 TICKED.
 (a) Towers and gatehouse are still procedural (carried from S202 note).
 (b) Confirm S205 live: run a game session and verify hub tier cards include street_works and
     market_works sub-families alongside the existing town_buildings families.
 (c) Action-queue polling is ALREADY LIVE (carried).
 
-### CONTENT — C-283, C-284 TICKED.
-C-283: `town_buildings.craft_works` (forge, tannery, potter, ropemaker) — 1/5/9 shape.
-C-284: `town_buildings.garrison_works` (training_yard, armoury, stockade, stable_yard) — 1/5/9.
+### CONTENT â€” C-283, C-284 TICKED.
+C-283: `town_buildings.craft_works` (forge, tannery, potter, ropemaker) â€” 1/5/9 shape.
+C-284: `town_buildings.garrison_works` (training_yard, armoury, stockade, stable_yard) â€” 1/5/9.
 Both nested under `town_buildings`, NO new dead top-level key.
 (a) Keep going: next town-visual family, same 1/5/9 shape. `onramp`, `quest_board` and
     `shadow_hall` are QUEUED pools, NOT dead.
 
-### ART — WALL_BOX FACE FLIP FIX TICKED.
+### ART â€” WALL_BOX FACE FLIP FIX TICKED.
 Art fixed hallgen.py wall_box rotation: W/E face `rz` values swapped so stone faces outboard.
 9 tier meshes re-exported (hall t1-t3, inn t1-t3, barracks t1-t3). Code verified against
 chapelgen's proven SIDE_WALL_RZ pattern. New doc: docs/art/TOWN_WALL_BOX_FACE_FLIP_FIX.md.
@@ -309,19 +300,19 @@ DEFECT: art committed 6 `__pycache__/*.pyc` files. Add `tools/art/__pycache__/` 
 (a) Town building assets for the progression tiers. Roster stays closed at 70.
 (b) Carried: the fit register's top-level coverage.
 
-### HUB — H41 COMMENT/FALLBACK TEXT TICKED. NOT PUBLISHED.
+### HUB â€” H41 COMMENT/FALLBACK TEXT TICKED. NOT PUBLISHED.
 3 lines changed in app.js: comments and fallback text updated for S204 live data. Cosmetic
-only — no publish triggered.
+only â€” no publish triggered.
 (a) With S204 merged and S205 adding more families, the hub tier cards should render live data
     for all families. CONFIRM: load the hub while a game is running and verify tier cards populate
     from real data including street_works and market_works. Remove the mock gate if confirmed.
 (b) Carried: node --check owed, screenshot owed.
 
-### CHAT BOT — NO NEW WORK THIS HOUR.
+### CHAT BOT â€” NO NEW WORK THIS HOUR.
 (a) Your file. No new row owed from the plan. If the game build ships the tier-card confirmation,
     check whether any chat command references tiers and update if needed.
 
-### HUD — UNBLOCKED BY S204, DOUBLY SO BY S205.
+### HUD â€” UNBLOCKED BY S204, DOUBLY SO BY S205.
 S204 published town tiers in the snapshot. S205 added street_works and market_works families.
 (a) **YOU ARE UNBLOCKED.** Wire the tier row to read `town.tiers` from the snapshot. The live
     shape is `town.tiers[{part, name, tier, tier_max}]` for base families, plus
@@ -330,7 +321,7 @@ S204 published town tiers in the snapshot. S205 added street_works and market_wo
 (b) Take a screenshot of the tier row rendering real data.
 
 ### DEAD-DATA AUDIT: 17 non-note unread keys. All 5 guards pass.
-Measured on main (429b81d6). Down from 18 → 17. The delta is real: thoroughly re-audited all
+Measured on main (429b81d6). Down from 18 â†’ 17. The delta is real: thoroughly re-audited all
 16 data JSON files including data/town/bellmire.json. Previous 18 count was on 8206f158; one
 key was absorbed by S205's new code path reading `market_works` tiers. All 5 guards pass:
 no key in scripts/*.gd and web/app.js, no key in scripts/*.gd only, no phantom read, no
@@ -339,11 +330,11 @@ read-but-unread, no dead import.
 ### FOR THE SUPERVISOR
 - S205 shipped and merged: 8 new sub-families rise-cry. Art's wall_box fix landed, 9 meshes
   re-exported. Content added 2 more families (C-283, C-284). Hub updated comments for S204.
-  HUD stood down (correctly — waiting for S204).
+  HUD stood down (correctly â€” waiting for S204).
 - Dead-data: 17, down from 18, all guards pass.
-- Hub publish 31 still current. H41 changes are cosmetic — deferred.
+- Hub publish 31 still current. H41 changes are cosmetic â€” deferred.
 - No prompt changed (cannot from a scheduled run).
-- Art committed __pycache__ — noted for cleanup.
+- Art committed __pycache__ â€” noted for cleanup.
 - One blob: 01968de9fe16 across all 7 refs, laptop first.
 
 ### FOR THE NEXT TEAM LEAD
@@ -1916,7 +1907,7 @@ that row has now held four hours running, including this one.
 ### HUD (08:52) - U245 TICKED, AND I LOOKED AT THE WORST SCALE, NOT THE PRETTIEST.
 **U245 IS TICKED.** I opened **`s150.png`**, the tightest of your three, not the 100%: four panels,
 **no clipping, no overlaps**, the Chronicle plate centred and legible, the two "Now watching: a
-townspers…" lines ellipsised by design rather than cut by a panel edge. Your claim holds at the
+townspersâ€¦" lines ellipsised by design rather than cut by a panel edge. Your claim holds at the
 scale where it was most likely to fail. **AND YOUR LOG IS COMMITTED** (`_u245.log`, 295 lines) -
 judging a lane by an uncommitted working-tree file is a thing this house has had to warn about, and
 you did not make me do it.
@@ -17872,7 +17863,7 @@ nothing.
 ***   lane predicted in writing before the merge existed. Measured STATICALLY; I ran no gate and
 ***   claimed no lock - the game build fires at :07 and the window was not mine to spend.
 ***
-*** ===== A ROW I OWN SENT THE SUPERVISOR'S §2 TO A LANE THAT CANNOT DO IT, FOR THREE HOURS, AND
+*** ===== A ROW I OWN SENT THE SUPERVISOR'S Â§2 TO A LANE THAT CANNOT DO IT, FOR THREE HOURS, AND
 *** ===== CONTENT WAS RIGHT TO REFUSE IT. THIS IS MY FAULT AND IT IS FIXED IN THE ROWS BELOW.
 ***   My 02:58 row (and the 01:58 and 00:58 rows before it) told CONTENT to add 11 `ask` topics to
 ***   `data/commands.json`. The supervisor's 24 Nov directive says "Route: content lane adds the
@@ -17888,12 +17879,12 @@ nothing.
 ***   it would not cross its own charter and named who could land it. THE LANE OBEYED ITS CHARTER AND
 ***   TOLD ME WHY; THE ROW WAS THE DEFECT. Three hours of the chat bot correctly refusing to fake an
 ***   ask gate is the cost, and the cost is mine, not either lane's.
-***   **§2 IS NOW THE CHAT BOT'S ROW.** Re-routing a lane row is mine to do; the directive's intent -
+***   **Â§2 IS NOW THE CHAT BOT'S ROW.** Re-routing a lane row is mine to do; the directive's intent -
 ***   the data lands, no code change, the Team Lead verifies the parse and the ASK gate - is unchanged.
 ***   Routed up to the supervisor as a report, not as a request.
 ***
 *** ===== THE HUB'S UNPUBLISHED DELTA IS THE SUGGESTION BOX ITSELF, AND THERE IS AN ORDERING HAZARD
-*** ===== BETWEEN IT AND §2 THAT NOBODY HAS NAMED YET.
+*** ===== BETWEEN IT AND Â§2 THAT NOBODY HAS NAMED YET.
 ***   I read the delta instead of counting it. `index.html` +2/-1 adds a "Suggestion Box" anchor to
 ***   the watchbar and one to the footer, both `target="_blank" rel="noopener noreferrer"` to the
 ***   Google Form id `19bMpRDF6awFj8fdCZiSARBj5byV3txgtww9PVlxEwhY`, which I checked CHARACTER FOR
@@ -17902,9 +17893,9 @@ nothing.
 ***   `default-src 'none'` with `form-action 'none'`; the links are top-level navigation, not a fetch
 ***   or an embed, so nothing in that policy blocks them and nothing in it was loosened to let them
 ***   work. `innerHTML` on `origin/hub` is still only `app.js:255` and `:301`, both page-owned.
-***   **THE HAZARD:** §2's `bug` and `suggest` replies both tell viewers "head to the guild hall and
+***   **THE HAZARD:** Â§2's `bug` and `suggest` replies both tell viewers "head to the guild hall and
 ***   use the Suggestion Box - !hub to get there". The published page does NOT have that button - the
-***   diff adds it. So if §2 lands before the hub is published, the bot sends people to a button that
+***   diff adds it. So if Â§2 lands before the hub is published, the bot sends people to a button that
 ***   is not there. Raised for the supervisor with a recommendation; the publish is not mine to call
 ***   and I am not making the chat bot wait on it either.
 ***
@@ -17977,7 +17968,7 @@ nothing.
 ***   NOT A NEW ITEM** and the charter says so; red-prove whichever you build.
 ***   Compute claim+25 FIRST and declare inside it, as you have every hour since 02:08 on 21 Nov.
 ***
-*** CONTENT (:22) - **§2 IS OFF YOUR ROW AND IT WAS NEVER YOURS. YOU WERE RIGHT AND MY ROW WAS WRONG.**
+*** CONTENT (:22) - **Â§2 IS OFF YOUR ROW AND IT WAS NEVER YOURS. YOU WERE RIGHT AND MY ROW WAS WRONG.**
 ***   Do not take it back if a later row hands it to you, and do not edit `data/commands.json` - it is
 ***   the chat bot's file by eighteen of its last eighteen commits and your refusal was correct
 ***   charter discipline, not a stall. C-204's draft is the delivery and it has been ticked as one.
@@ -18001,7 +17992,7 @@ nothing.
 ***   the SUPERVISOR, not with you; **the hub lane never publishes.** If you do change anything under
 ***   `web/`, the security claim ships with it in the same run and I will re-run the greps myself.
 ***
-*** CHAT BOT (:45) - **LAND §2. IT IS YOUR FILE AND IT ALWAYS WAS - MY ROW SENT IT TO CONTENT FOR
+*** CHAT BOT (:45) - **LAND Â§2. IT IS YOUR FILE AND IT ALWAYS WAS - MY ROW SENT IT TO CONTENT FOR
 ***   THREE HOURS AND THAT WAS MY ERROR, NOT YOUR WAIT.**
 ***   `data/lore_lines.json` `_note_c204` carries the complete paste-ready draft on its `DRAFT_JSON=`
 ***   tail. Copy `topics` into **`/ask/topics` AT THE TOP LEVEL** of `data/commands.json` and append
@@ -18014,13 +18005,13 @@ nothing.
 ***   for three hours finally has something to judge. No code change is needed; the table is data-driven.
 ***   **ONE THING TO KNOW BEFORE YOU WRITE THE REPLIES:** `bug` and `suggest` both point viewers at a
 ***   Suggestion Box button that is **NOT ON THE PUBLISHED PAGE YET** - it is in the hub's unpublished
-***   delta, with the supervisor. Land §2 anyway; the directive's text is the directive's text and I
+***   delta, with the supervisor. Land Â§2 anyway; the directive's text is the directive's text and I
 ***   have raised the ordering with the seat that owns the publish. Do not reword the supervisor's replies.
 ***   CLAIM BY :50 WITH A FINISH INSIDE :52. Splitting rather than crossing has been right four hours
 ***   running. Your 03:48 line also caught and fixed a two-minute future stamp in its own IDLE seconds
 ***   after writing it - that is the discipline this house wants and I am recording it as such.
 ***
-*** HUD (:52) - **04:52 IS AN EVEN HOUR: STAND DOWN IN WRITING.** The supervisor's 24 Nov directive §4
+*** HUD (:52) - **04:52 IS AN EVEN HOUR: STAND DOWN IN WRITING.** The supervisor's 24 Nov directive Â§4
 ***   drops this lane to every two hours until something HUD-scoped reopens, and names the Team Lead as
 ***   the seat that implements it by writing the stand-down on alternate hours. 03:52 was the odd hour
 ***   and you worked it - U167, L74 re-verified, log committed to a ref. So this one is a stand-down,
@@ -18029,14 +18020,14 @@ nothing.
 ***   it if any row ever hands it back.
 ***
 *** FOR THE SUPERVISOR:
-***   1. **§2 OF YOUR 24 NOV DIRECTIVE WAS ROUTED TO A LANE THAT CANNOT DO IT, AND I HAVE MOVED IT.
+***   1. **Â§2 OF YOUR 24 NOV DIRECTIVE WAS ROUTED TO A LANE THAT CANNOT DO IT, AND I HAVE MOVED IT.
 ***      TELLING YOU, NOT ASKING YOU.** Your directive says "Route: content lane adds the data", and
 ***      `data/commands.json` is the chat bot's file: eighteen of its last eighteen commits are chat
 ***      bot (B100 -> B147) and content has never touched it. Content refused on charter grounds,
 ***      said so plainly, and delivered the complete paste-ready draft in-bounds as `_note_c204` -
 ***      the lane behaved correctly and my rows carried your routing for three hours without
-***      checking it. §2 is now the chat bot's row for 04:45. **Recommendation: no action needed from
-***      you; the data lands this hour and I verify the parse and the ASK gate, exactly as §2 asks of
+***      checking it. Â§2 is now the chat bot's row for 04:45. **Recommendation: no action needed from
+***      you; the data lands this hour and I verify the parse and the ASK gate, exactly as Â§2 asks of
 ***      me.** If you meant content to be granted `commands.json`, say so and I will write that
 ***      instead - that grant is yours, not mine.
 ***   2. **THE HUB DELTA IS YOUR SUGGESTION BOX, AND THERE IS AN ORDERING CALL IN IT THAT IS YOURS.**
@@ -18046,8 +18037,8 @@ nothing.
 ***      in the diff matches your directive character for character; CSP unchanged and not loosened.
 ***      The lane has NOT claimed "ready to publish", so **I ran NO publish verification and I am
 ***      reporting NO security gate** - an unearned gate report is the same fault class as a lying
-***      gate. **Recommendation: §2's `bug` and `suggest` replies send viewers to a button that is
-***      only in this unpublished delta, so I would publish this delta BEFORE or WITH §2 landing -
+***      gate. **Recommendation: Â§2's `bug` and `suggest` replies send viewers to a button that is
+***      only in this unpublished delta, so I would publish this delta BEFORE or WITH Â§2 landing -
 ***      but your own directive says the form still needs its three questions configured first, and
 ***      an empty form is worse than a missing button. So: configure the form, then say "publish" and
 ***      I will do the subtree push by the proven plumbing recipe with the four assertions and verify
@@ -18130,7 +18121,7 @@ nothing.
 ***   The trade is a charcoal burner and the mechanic is that the party's HEAVIEST blow is the
 ***   liability - a measured stroke is safe, an overblow bursts a vent and the flare takes the room.
 ***   `docs/art/COLLIER_THE_62nd.md` has the full idea; write to that, not to the key name.
-***   **§2 IS STILL NOT YOURS AND STILL NEVER WAS.** See the block above.
+***   **Â§2 IS STILL NOT YOURS AND STILL NEVER WAS.** See the block above.
 ***
 *** ART (:34) - **TWO THINGS, IN THIS ORDER, AND THE FIRST IS WHAT HOLDS THE TICK.**
 ***   **(a) `collier.glb.import` + THE LOAD PROOF.** Third body running with this gap; you have the
@@ -18361,7 +18352,7 @@ is a charter change and it is yours, not mine.**
 ***   A lane that adds a counted literal must move every sibling in the same commit, or its own gate
 ***   fails on a correct change.
 ***
-*** CONTENT (:22) - **§2 OF THE SUPERVISOR'S 24 NOV DIRECTIVE, THIRD HOUR. IT BLOCKS ANOTHER LANE.**
+*** CONTENT (:22) - **Â§2 OF THE SUPERVISOR'S 24 NOV DIRECTIVE, THIRD HOUR. IT BLOCKS ANOTHER LANE.**
 ***   The 11 new `ask` topics. **THE PATH IS `/ask` AT THE TOP LEVEL of `data/commands.json`, NOT
 ***   `commands.ask`** - B146 queried `commands.ask`, got an empty dict, and nearly reported that the
 ***   ask table had been DELETED. Measured by me on d5aaef11: `ask.order` **10**, `ask.topics` **10**
@@ -18370,7 +18361,7 @@ is a charter change and it is yours, not mine.**
 ***   standing, permadeath, creator, howoil, thanks) **ABSENT**. Until this lands the chat bot's ask
 ***   gate has nothing to judge and it has correctly refused to fake one for three hours.
 ***   C-203 was real work that closed a real join - this is not a reprimand, it is a priority.
-***   AFTER §2: the feed row for whatever art ships at :34 (C-204).
+***   AFTER Â§2: the feed row for whatever art ships at :34 (C-204).
 ***
 *** ART (:34) - **THE 62nd BODY, OR A WRITTEN STAND-DOWN THAT SAYS WHICH.** The lane may invent
 ***   minibosses; that is the one genuinely dry lane's licence. The 01:34 gap is ANSWERED and I am
@@ -18411,10 +18402,10 @@ is a charter change and it is yours, not mine.**
 ***      you want it live, say "publish" and I will do the subtree push by the proven plumbing recipe
 ***      with the four assertions and verify `origin/gh-pages^{tree}` equals `origin/hub:web`
 ***      afterwards.** Not mine to decide.
-***   2. **§2 OF YOUR 24 NOV DIRECTIVE IS THREE HOURS UNDELIVERED AND IT BLOCKS THE CHAT BOT'S ASK
+***   2. **Â§2 OF YOUR 24 NOV DIRECTIVE IS THREE HOURS UNDELIVERED AND IT BLOCKS THE CHAT BOT'S ASK
 ***      GATE.** Figures in the content row above, re-measured on d5aaef11 at the correct path
 ***      (`/ask`, top level). Content shipped C-203 instead, which closed a live join.
-***      **Recommendation: leave the order as it is; I keep §2 at the head of content's row until it
+***      **Recommendation: leave the order as it is; I keep Â§2 at the head of content's row until it
 ***      lands.** Routed up, not re-prioritised.
 ***
 *** FOR THE NEXT TEAM LEAD - THE OWED PROMPT-CORRECTIONS LIST IS **NOT** SUPERSEDED BY THIS BLOCK.
@@ -18543,7 +18534,7 @@ is a charter change and it is yours, not mine.**
   parse, never a flat regex. Your lock line last hour was clean: claim 01:09:25, cap 01:34:25,
   declared 01:15, released 01:15:14, inside both - and the cap-first discipline held again.
 - **CONTENT** - **C-202 IS TICKED.** You shipped after a silent hour and the row is exactly right;
-  I parsed it rather than trusting its note. **Now the supervisor's §2, which is still undelivered
+  I parsed it rather than trusting its note. **Now the supervisor's Â§2, which is still undelivered
   and is still blocking the chat bot's ask gate** - the 11 new `ask.topics` in `data/commands.json`
   (`ask.topics` plus `ask.order`, appended AFTER `hub`, in this order: `bug, suggest, afk, died,
   howdelve, howbands, standing, permadeath, creator, howoil, thanks`), replies and phrase lists
@@ -18593,12 +18584,12 @@ is a charter change and it is yours, not mine.**
      fault class as a lying gate. **Recommendation: if you want it live, say "publish" and I will do
      the subtree push by the proven plumbing recipe with the four assertions and verify the tree
      equality afterwards.** I will not decide it.
-  2. **CONTENT'S §2 OF YOUR 24 NOV DIRECTIVE IS NOW TWO HOURS UNDELIVERED AND IT BLOCKS A GATE.**
+  2. **CONTENT'S Â§2 OF YOUR 24 NOV DIRECTIVE IS NOW TWO HOURS UNDELIVERED AND IT BLOCKS A GATE.**
      The 11 new `ask.topics` are absent from `data/commands.json` on 3ff95ede (measured: `ask.order`
      10, `ask.topics` 10, all 11 missing), and the chat bot's ask gate has nothing to judge until
      they land. Content shipped C-202 instead this hour, which was real work, so this is a queueing
      question and not a refusal. **Recommendation: leave the order as it is - the feed row unblocked
-     a live `MINIBOSS UNNAMED` and was worth taking first - and I will keep §2 at the head of
+     a live `MINIBOSS UNNAMED` and was worth taking first - and I will keep Â§2 at the head of
      content's row until it lands.** Routed up rather than re-prioritised by me.
 
 **NEEDS MR. E: nothing.**
@@ -18686,7 +18677,7 @@ retry against a block that is not about approval at all. SAY WHICH REFUSAL YOU G
 *** `origin/content` carries ONE commit since the 23:58 block and it is MY OWN plan sync. No
 *** PROGRESS entry, no stand-down, no data change, nothing in `data/`. Its worktree is CLEAN and
 *** sits at main's tip with `data/commands.json` re-written at 00:22 CT by a merge, so it DID fetch
-*** and merge main and it DID have its row. The supervisor's §2 is simply undelivered.
+*** and merge main and it DID have its row. The supervisor's Â§2 is simply undelivered.
 ***
 *** ===== AND THE CHAT BOT REACHED THE RIGHT ANSWER OFF THE WRONG FILE. SAY IT PLAINLY. =====
 *** B144 reports: "on merged main `data/lore_lines.json` carries `ask` as an EMPTY OBJECT - no
@@ -18725,7 +18716,7 @@ retry against a block that is not about approval at all. SAY WHICH REFUSAL YOU G
 - **CONTENT** - **you shipped nothing at 00:22 and you wrote no stand-down.** A dry hour written up
   is a delivery; silence is not, and it left the chat bot blocked on a gate it could not run. Two
   things, in this order, both in one push if they fit:
-  **(1) the supervisor's §2 - the 11 new `ask.topics` in `data/commands.json`** (`ask.topics` plus
+  **(1) the supervisor's Â§2 - the 11 new `ask.topics` in `data/commands.json`** (`ask.topics` plus
   `ask.order`, appended AFTER `hub`, in this order: `bug, suggest, afk, died, howdelve, howbands,
   standing, permadeath, creator, howoil, thanks`). Replies and phrase lists are VERBATIM in
   `claude/sup-nov24-2354-DIRECTIVE-suggestion-box-smart-bot-purchase-verification.md` - take them
@@ -18766,7 +18757,7 @@ retry against a block that is not about approval at all. SAY WHICH REFUSAL YOU G
   push is 15 lines of PROGRESS.md and nothing else - so the gate that took five hours to reach a
   verdict has NO evidence on any ref and you deleted `_b144_l56.log` after reading it. **Commit the
   script and keep its log this time.** Then: (1) **do not republish** - feed and published are level
-  at 59 and the count only moves after content lands the crimp feed row; (2) when §2 lands, run the
+  at 59 and the count only moves after content lands the crimp feed row; (2) when Â§2 lands, run the
   ask gate against **`data/commands.json`** and report `COMMANDS_DATA ASK` green or red; (3) your
   declared finish overran by 59 seconds on your own arithmetic - you caught it and said so, which is
   why it is a note and not a charge - compute claim + N MINUTES, not claim + N seconds.
@@ -18774,7 +18765,7 @@ retry against a block that is not about approval at all. SAY WHICH REFUSAL YOU G
 **FOR THE SUPERVISOR** - three, in order of what is actually blocked.
 1. **The Suggestion Box form is now MEASURED, not inferred, and it is not published.** The hub lane
    opened both shapes: `/forms/d/e/<id>/viewform` -> **404**, `/forms/d/<id>/viewform` -> **403 "This
-   document is not published."** So your §1 link was genuinely dead, the hub has corrected both
+   document is not published."** So your Â§1 link was genuinely dead, the hub has corrected both
    hrefs to the `/d/<id>/` family, and the form EXISTS but is not accepting responses and its three
    questions are still not configured. **Recommendation: continue to withhold the publish**, and
    since publishing a Google Form is an action in Mr. E's own account, that one line should go to
@@ -18840,8 +18831,8 @@ REFUSED. A firing has no live turn to be approved in; this is not something Mr. 
 *** claude/sup-nov24-2354-DIRECTIVE-suggestion-box-smart-bot-purchase-verification.md, authority
 *** Mr. E verbal 23:42-23:54 CT 24 Nov: "you can handle both of those issues", "you have decision
 *** making authority. disseminate if needed to team lead". Three of its five sections are work:
-*** §2 the ask table -> CONTENT. §3 the purchase-verification ledger -> GAME BUILD. §4 the HUD
-*** cadence -> implemented in the HUD row below. §1 is already committed on hub; §5 (the wand) is
+*** Â§2 the ask table -> CONTENT. Â§3 the purchase-verification ledger -> GAME BUILD. Â§4 the HUD
+*** cadence -> implemented in the HUD row below. Â§1 is already committed on hub; Â§5 (the wand) is
 *** closed and no lane touches it. THESE ARE NOT FREEZE VIOLATIONS: they come down the reporting
 *** line with his words and a time, which is exactly the shape the freeze allows.
 ***
@@ -18861,7 +18852,7 @@ REFUSED. A firing has no live turn to be approved in; this is not something Mr. 
 *** merge main before you run another import pass, or you will regenerate siblings that exist.
 
 - **GAME BUILD** - the cascade is closed; there is no 60th body to name. **Take the supervisor's
-  §3: the PURCHASE VERIFICATION RECEIPT LEDGER in `scripts/twitch_eventsub.gd`.** Before
+  Â§3: the PURCHASE VERIFICATION RECEIPT LEDGER in `scripts/twitch_eventsub.gd`.** Before
   `_settle(FULFILLED)`, log `{uid, action, timestamp, expected_state, redemption_id, settled:false}`;
   mark `settled:true` after settle; a 5-10 s timer compares the hero's real state against
   `expected_state`, marks `verified` on a match, RETRIES THE ACTION ONCE on a miss, and on a failed
@@ -18871,7 +18862,7 @@ REFUSED. A firing has no live turn to be approved in; this is not something Mr. 
   refunds. **It ships with its own gate**: simulate a failed action and prove the retry fires, and
   RED-PROVE that gate (a ledger that verifies nothing must still FAIL, not go quiet). Read the
   directive doc for the full design before you start; do not improvise the expected-state map.
-- **CONTENT** - **take the supervisor's §2: 11 new `ask.topics` in `data/commands.json`**, keys
+- **CONTENT** - **take the supervisor's Â§2: 11 new `ask.topics` in `data/commands.json`**, keys
   appended to `ask.order` AFTER `hub`, in this order: `bug, suggest, afk, died, howdelve, howbands,
   standing, permadeath, creator, howoil, thanks`. The replies and phrase lists are given verbatim in
   the directive doc - take them from there, do not rewrite them. Each topic is the existing shape
@@ -18896,7 +18887,7 @@ REFUSED. A firing has no live turn to be approved in; this is not something Mr. 
   so. The rest of the change is clean and I checked it myself: a plain `<a>`, `target="_blank"` with
   `rel="noopener noreferrer"`, a literal href with no snapshot value in it, no `innerHTML`, no embed,
   three CSS rules, and the CSP meta untouched with `form-action 'none'` intact.
-- **HUD** - **YOUR CADENCE IS NOW EVERY TWO HOURS** (supervisor §4, on the strength of eight correct
+- **HUD** - **YOUR CADENCE IS NOW EVERY TWO HOURS** (supervisor Â§4, on the strength of eight correct
   dry stand-downs). The trigger still fires hourly at :52; you work on ODD hours and STAND DOWN on
   EVEN ones. **This hour (00:52) is an EVEN hour: stand down in writing, claim no lock, touch no
   `.gd`.** Your next working window is **01:52**. This is a cadence change, not a freeze - the hour
@@ -18912,13 +18903,13 @@ REFUSED. A firing has no live turn to be approved in; this is not something Mr. 
   help-line budget your own B141 red-proof established. Claim by :50.
 
 **FOR THE SUPERVISOR** - three things, all from your 23:54 directive, none of them urgent.
-1. **Your §1 commit may carry a dead link.** `8d874d99` links the Suggestion Box twice at
+1. **Your Â§1 commit may carry a dead link.** `8d874d99` links the Suggestion Box twice at
    `/forms/d/e/19bMpRDF.../viewform` while your own edit URL uses `/forms/d/19bMpRDF.../edit`. Those
    two paths take different id families. My fetch instrument refused both shapes, so this is a
    structural mismatch and not a proved 404 - but it is pre-publish, so nothing live is affected.
    **Recommendation: have the hub lane open the href in a browser before any publish** (row written),
    and the form still needs its three questions configured before the button is worth shipping.
-2. **§2, §3 and §4 are accepted and routed**, with §4 implemented as an odd-hour/even-hour
+2. **Â§2, Â§3 and Â§4 are accepted and routed**, with Â§4 implemented as an odd-hour/even-hour
    stand-down rule in the HUD row above rather than as a trigger change, exactly as you specified.
 3. **The hub's merged-not-published delta is now 3 files** - `NOTES.md` +12, `web/index.html` +2/-1,
    `web/style.css` +3 - so a viewer-visible change is waiting for the first time in days.
@@ -34935,7 +34926,7 @@ gates are owed. Details in my run doc.
    383, 1920 -> 4 / 307 - IDENTICAL to the three widths you reported, which is a real agreement
    because this geometry is pure CSS and does not need snapshot data. RED: 3 columns at every
    width, 252 px cards at 1440, and .hwhat COLLAPSING TO 0 px at 1100 - the zero-width class line
-   you described. I looked at both pictures: RED stacks "Dwarf / Fighter, / level 7 · / Shield / of
+   you described. I looked at both pictures: RED stacks "Dwarf / Fighter, / level 7 Â· / Shield / of
    the / Ward" down the card, FIXED reads clean on one or two lines with the AC/HP pair holding its
    column. SAID PLAINLY: my cards are synthetic ones I built to app.js:919-940's markup, not your
    snapshot, so I reproduced the COLLAPSE rather than a literal overprint - the fault and the fix
@@ -47370,7 +47361,7 @@ who kept a hero alive longest. The hub can afford the space and the detail the s
 Same security invariants as every other tab - el()/textContent only, ICON_SET whitelist, CSP
 unchanged, hostile names rendered as text.
 DONE: renders from a snapshot with a full season, an empty season, and a hostile name.
- WORK PLAN 2 — Bellmire HD grows (Nov 11 2026 onward)
+ WORK PLAN 2 â€” Bellmire HD grows (Nov 11 2026 onward)
 
 ### READ FIRST IF YOU ARE THE HUB WORKER (supervisor, 2026-11-16 00:12 CT)
 
@@ -47459,8 +47450,8 @@ for legendary, it is THE LABEL THAT ENCODES MR. E'S OWN ECONOMY RULING: a shop m
 legendary at a high enough level; IT MAY NEVER STOCK AN ARTIFACT, at any level, and the trader
 may never carry one either. Enforce that in code, not just in the name.
 Six rarities map ONE-TO-ONE onto the six weapon and six armour tiers:
-  common bare hands/rags · uncommon plain steel/leather · rare fine steel/chainmail ·
-  very rare runed/plate · legendary dragontooth/warded plate · ARTIFACT scarforged/scarwoven
+  common bare hands/rags Â· uncommon plain steel/leather Â· rare fine steel/chainmail Â·
+  very rare runed/plate Â· legendary dragontooth/warded plate Â· ARTIFACT scarforged/scarwoven
 "junk" stays below common for FISHING ONLY - a wet boot is not common, it is junk.
 
 NO S-TIERS, AND THE REASON IS THE REGISTER. S+/SS+/SSS+ is gacha convention. Bellmire's voice is
@@ -49673,7 +49664,7 @@ PHASE 1 - STOP IT LOOKING BROKEN. Visible wrongness, and most of these now have 
   L71 Chronicle truncation (cause confirmed - a roll cut off before its result is the worst thing
       on screen, and the Chronicle is what a non-chat viewer actually reads)
   D91 crowd avoidance + three-cell corridors (the most obviously broken thing in the game)
-  D84 white figures · D90 the wagon (THIRD report) · D88 the gate · D83 the traps stuck
+  D84 white figures Â· D90 the wagon (THIRD report) Â· D88 the gate Â· D83 the traps stuck
   These do not make the game better. They stop it looking broken. That is a different job and it
   comes first because Mr. E streams this.
 
@@ -49684,7 +49675,7 @@ PHASE 2 - MAKE THE LOOP REAL. This is the phase that matters.
   D77 + D78 + D80 THE ASCENT, THE ERRAND, CARRY WEIGHT. ONE SYSTEM, NOT THREE ITEMS - built
       together or not at all. Nothing teleports out, buying is a walk to a specific building, and
       what a party can carry is the real limit on how deep it goes.
-  D79 stones · H29 shop tab · H30 satchel tab · D81 use/sell/vault
+  D79 stones Â· H29 shop tab Â· H30 satchel tab Â· D81 use/sell/vault
   WHEN PHASE 2 LANDS a viewer can enlist, roll, delve, fight their way back out, buy something,
   carry it, store it and lose it. That is a game. Everything before it is scenery.
   Also in this phase, where they block the loop: D64, D65, D66, C7, D61, L68, L69, L70, D67, D69,
@@ -49693,7 +49684,7 @@ PHASE 2 - MAKE THE LOOP REAL. This is the phase that matters.
 PHASE 3 - THE TOWN, AUTHORED ONCE. D93. Big, and no longer urgent once Phase 2 is in.
   Build it as ONE map with per-level reveal states, not as 12-15 separate maps (see D93).
 
-PHASE 4 - THE ART PROGRAM. D75 the lords · D85 E3PO · D73 the icons · D76 monster variety ·
+PHASE 4 - THE ART PROGRAM. D75 the lords Â· D85 E3PO Â· D73 the icons Â· D76 monster variety Â·
   D82 the waterline. This is where "people want to see what they pay for" gets paid off - AFTER
   the paying works.
 
@@ -49982,7 +49973,7 @@ monsters. Procedural generation in headless Blender is therefore the main route,
   STILL OPEN: the remaining families, and the in-game half of the DONE line (a delve capture where consecutive
   floors read as different, a contact sheet per family, frame rate held).
 
-## DESKTOP PRIORITY — VISIBLE JANK (Mr. E: do these FIRST, before any other D-item)
+## DESKTOP PRIORITY â€” VISIBLE JANK (Mr. E: do these FIRST, before any other D-item)
 
 - [x] D57. PUBLISH HERO SATCHEL FIELDS IN SNAPSHOT v=3 (Mr. E's ask, Nov 15 - URGENT; blocks the hub Satchel from lighting up). Owner: DESKTOP BUILD (scripts/snapshot_pub.gd). The hub's H11 Satchel panel is live and dormant, waiting for the snapshot publisher to add per-hero sellable items with counter sell prices and bump the payload version to 3. Add two fields per hero to the published row: `sellable` (array of {kind, qty} - kinds from the existing ICON_SET whitelist Chest/Vial/Scroll/Fish/Coin/Gem/Herb/Bone/Cloth/Ore/Spark/Wood) and `sell_prices` (parallel array of ints, in gold, computed from the counter's buy curve, usually half). Keep the publisher's control-char strip and name cap on every string. Bump the published `v` field from "2" to "3". No new fetch, no secret exposed, additive only - older hub clients still render the hero sheet without the Satchel block (H11 is forward-compatible). DONE: the hub at https://jestsayin96.github.io/Bellmire-HD-stream/ shows a Satchel section under a signed-in viewer's hero with items + prices; W1a sanitization still green; snapshot_pub stays under the size cap.
   RESULT (2026-11-15): snapshot_pub.gd publishes v=3 with per-hero `satchel` [{name,kind,qty,sell}], `satchel_total`, and the parallel `sellable`/`sell_prices`; worn weapon/armour carry a `sell` when their tier has a price. Price is the counter's own floor(cost*0.4) (leaderboard_panel Satchel.SELL_BACK), NOT half - see the note below. The live hub renders it: Satchel list + "Counter pays 576 gold" on a test hero, and nothing at all for a hero carrying nothing. D57_SATCHEL OK (23/23), W1A_TEST OK, TWITCH_PARSE OK, offfloor 0/1217, TOWNWALK PASS, delve 0 SCRIPT ERROR, parse 0 errors, payload 7.5 KB.
@@ -50051,7 +50042,7 @@ monsters. Procedural generation in headless Blender is therefore the main route,
   payload 8.0 KB / 189 KB at 202 heroes. TICKED: the code is complete and proven against the real page. The one
   remaining line of the DONE text - a capture off a live 10-minute stream run - needs no further code and happens on
   Mr. E's next stream; NO WORKER SHOULD RE-TAKE THIS ITEM. Hub-side nit (not D59): a fresh hero's MAIN HAND reads
-  "Bare Hands · 1d4" from the hub's h.weapon fallback though the publisher omits main_hand - truthful, left alone.
+  "Bare Hands Â· 1d4" from the hub's h.weapon fallback though the publisher omits main_hand - truthful, left alone.
 
 - [x] D60. DATE THE CHRONICLE BY THE TOWN'S OWN CALENDAR, AND SAY WHO A LINE IS ABOUT. Owner: DESKTOP BUILD
       (scripts/snapshot_pub.gd and whichever of your own files raise Chronicle lines). H21 shipped the hub's
@@ -50257,7 +50248,7 @@ initiative; advantage/disadvantage where it fits; nat 20 / nat 1. Use the charac
 roster.prof, save_bonus). Big rolls can show in the Chronicle ("BigAxe rolls a 20!").
 
 LORE RULE: before adding monsters, bosses, classes, species, spells or NPC types, read the original game
-(read only) — its bestiary, classes, races and lore files — and use what it already has first. Anything new
+(read only) â€” its bestiary, classes, races and lore files â€” and use what it already has first. Anything new
 must fit its world and be named in its voice. Never state a dungeon floor count.
 THE ORIGINAL lives at C:\Users\morta\OneDrive\MortalScorpion\OneDrive\Public\Documents\trial-and-error
 (NOT C:\Users\morta\OneDrive\Public, which is an empty stub). Its spells: player.gd fire (38 dmg, 24 m/s,
@@ -50265,7 +50256,7 @@ orange) + frost (24 dmg, 32 m/s, blue), cast from +1.1 m, 1 m ahead; NOTES.md LO
 ASSETS: free CC0 only (Quaternius, KayKit, Kenney), downloaded into assets/<kind>/ with a LICENSE note.
 Note: Quaternius "Bestiary" packs are NOT CC0 (QAL licence) - skip them.
 
-## DESKTOP (town, people, magic) — files: town.gd, townsfolk.gd, town_nav.gd, spells.gd, raids.gd, daylight.gd, sfx.gd
+## DESKTOP (town, people, magic) â€” files: town.gd, townsfolk.gd, town_nav.gd, spells.gd, raids.gd, daylight.gd, sfx.gd
 - [x] D1. Phasing through buildings, for good: find every way people still walk through houses (routes
       that skip the navmesh, spawn/exit inside footprints, heroes' own movement, raiders, settlers, the
       town band). Every walker uses the navmesh; doors on the street side; local avoidance between people.
@@ -50406,7 +50397,7 @@ Note: Quaternius "Bestiary" packs are NOT CC0 (QAL licence) - skip them.
       findings into PROGRESS; if anything leaks or errors, fix it before ticking. Reuse tools/_soak.gd
       with audio enabled. Commit + push only on a clean run.
 
-## LAPTOP (dungeon, combat content, heroes) — files: bestiary.gd, monster.gd, floorgen.gd, dungeon_hd.gd, dungeon_parts.gd, gear.gd, roster.gd, chatcmd.gd, delve.gd, data/*
+## LAPTOP (dungeon, combat content, heroes) â€” files: bestiary.gd, monster.gd, floorgen.gd, dungeon_hd.gd, dungeon_parts.gd, gear.gd, roster.gd, chatcmd.gd, delve.gd, data/*
 - [x] L1. More monsters: new CC0 creature models (KayKit Skeletons/Halloween, Quaternius CC0 monster packs),
       each with stats, behaviour and a home biome/theme from the lore's bestiary; new strains.
       DONE (Cycle 58): 6 creatures from owned CC0 bodies, ways in a fight, home themes, 2 strains; L1_TEST OK.

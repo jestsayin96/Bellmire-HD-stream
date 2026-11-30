@@ -1341,3 +1341,47 @@ SECURITY CHECK:
 - No snapshot field used as URL/src/href/style
 - CSP meta unchanged
 - Data source: LORE_FROZEN (page-owned constant), not snapshot
+
+
+## H46 — Hour Cries in State Tab
+**Date:** 2026-11-29
+**Row:** HUB → H46: render hour_cries in State tab
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `hour_cries` (3 tiers × 4 time slots × 6 lines each = 72 lines) to the frozen lore data. Source: `town_buildings.hour_cries` in lore_lines.json (C-252, expanded C-287).
+- **app.js / renderState()**: Added H46 block after H45's card caption. Maps the town level to an hour_cries tier key (levels 1-4 → "1", 5-8 → "2", 9-12 → "3"), derives a time slot from the browser's local hour (0-5 → night, 6-11 → dawn, 12-17 → noon, 18-23 → dusk), and picks a line deterministically by day-of-epoch so it rotates daily rather than on every refresh. Renders via `textContent` on the new `#stCry` element.
+- **index.html**: Added `<p class="st-cry" id="stCry" hidden></p>` between `#stCard` and `#stLadder`.
+- **style.css**: Added `.st-cry` rule — italic, parchment-hi colour at 75% opacity, 0.82rem.
+
+### Design
+The hour cry is tier-aware and time-aware: a viewer at 2 AM sees a night line, at 10 AM a dawn line. The tier matches the town's current growth stage, so a struggling hamlet gets threadbare lines ("Quiet is all we can afford") and a prosperous town gets confident ones ("The Watch uses them gladly"). The line rotates once per UTC day to avoid staleness without flicker.
+
+### Security
+- textContent only (no innerHTML for any lore/snapshot value)
+- Data source: LORE_FROZEN (page-owned constant), not snapshot
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Hostile-name test unaffected (hour_cries has no viewer input path)
+
+## H47 — District Life Flavour in State Tab
+**Date:** 2026-11-29
+**Row:** HUB → H47: render district_life in State tab
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `district_life` (8 districts × 3 tiers × 3 lines = 72 ambient lines) to the frozen lore data. Source: `town_buildings.district_life` in lore_lines.json (C-289). Updated `LORE_SRC_SHA` from `"h46_hcries"` to `"h47_dlife"`.
+- **app.js / renderState()**: Added `DISTRICT_LABELS` map (8 district IDs → display names) and H47 rendering block between the tier section and H18.3 chronicle. Maps town level to tier key (1-4 → "1", 5-8 → "2", 9-12 → "3"), iterates all 8 districts in a fixed order, picks one line per district by day-of-epoch rotation (offset by district index to vary across districts). Renders via `el()` helper (createElement + textContent) into `#stDistricts`.
+- **index.html**: Added `<h3>` with `#stDistrictsTag` and `<ul id="stDistricts">` between the tier section and the chronicle section ("What has befallen it").
+- **style.css**: Added `.st-districts`, `.dl-row`, `.dl-name`, `.dl-line` rules — flex layout, small-caps district names in gold, italic flavour lines in parchment-hi.
+
+### Design
+Each district gets one ambient line drawn from a pool of 3 per tier. The tier matches the town's growth stage so a struggling hamlet hears "The well coughs mud" while a prosperous town hears "Three mills run day and night". Lines rotate daily via `Math.floor(Date.now() / 86400000)` with a per-district offset so all eight lines don't change together. District IDs are validated against the page-owned `DISTRICT_LABELS` map (never from snapshot). The section heading reads "whispers from the quarters" when lines are present.
+
+### Security
+- el() only for all data values (createElement + textContent; no innerHTML)
+- Data source: LORE_FROZEN (page-owned constant), not snapshot
+- District IDs validated against page-owned DISTRICT_LABELS map
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Hostile-name test unaffected (district_life has no viewer input path)
+
+### Delta (app.js +31/-2, index.html +2, style.css +5 = net +36)

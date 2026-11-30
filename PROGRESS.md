@@ -27533,3 +27533,8 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - LOOKED AT renders/u265_tier_row.png (1920x1080, windowed): Chronicle scroll reads LV 2 | WALL T1 chip | "A WELL, A FEW ROOFS, AND A REASON TO STAY." | 12-cell bar | "19 to go". Nothing elided, chip shares the line at this size. Text is small at 1080p, so the 150% question stays open.
 - Non-HUD noise: missing .godot/imported town_wall_t1.glb scn (import cache stale; art/game-build asset, not mine).
 - Lock: RUNNING/IDLE pairs 10:44 and 10:44-10:46 -0600, each under 3 min.
+
+## U266 (HUD) 2026-11-30T10:53:43-06:00 - STOOD DOWN, NO LOCK CLAIMED, NO HUD FILE CHANGED
+- TOP block (TTN#19) HUD row = "U265: tier row visual confirm". Already delivered by U265b (e8a2ed8a, windowed render looked at). Row is done; no newer HUD row in WORK_PLAN (TTN#20 text not in any synced copy).
+- Open question carried: tier row text is small at 1080p/150% (U265b note). Needs a windowed capture of ~2 min plus a font-size edit in hud_dock.gd; firing reached it with under 8 min of the :52-:07 window left, so it was not started rather than risk the 15-minute cap. No Godot launched, RUN_LOCK untouched (last line IDLE 10:50:17-0600 chat bot).
+- NEXT: U267 = render tier row at 150% via --write-movie (see U265b recipe), enlarge note/chip fonts in hud_dock.gd if cramped, gate, commit.

@@ -6712,7 +6712,36 @@ function finderOpen(r) {
     if (anchor) { if (stat.previousElementSibling !== anchor) anchor.after(stat); }
     else if (stat.parentNode !== root.parentNode || stat.nextElementSibling !== root) root.before(stat);
   }
-  function paint() { paintBody(); placeStat(); }
+  // ---- H56: profile widget in the header (sup-nov28-1514). Always visible,
+  // regardless of which tab is active. Built with el() only: the display name
+  // is the viewer's own metadata from their Supabase Auth session and reaches
+  // the DOM through textContent. No new CSP origin, no innerHTML, no snapshot
+  // field used as a URL/src/href/style. login() and logout() are the Room's
+  // own functions; painting here just reuses the same session state.
+  const pw = $("profileWidget");
+  function paintProfile() {
+    if (!pw) return;
+    pw.replaceChildren();
+    if (authOn === false && !session) return;       // provider not enabled - no tease
+    if (authOn === null && !session) return;         // still probing
+    if (!session) {
+      const b = el("button", "pw-signin", "Sign In");
+      b.type = "button";
+      b.setAttribute("aria-label", "Sign in with Twitch");
+      b.addEventListener("click", login);
+      pw.append(b);
+      return;
+    }
+    // Signed in: show name + sign out. Same who() the Room uses; el()/textContent only.
+    pw.append(el("span", "pw-name", who()));
+    pw.append(el("span", "pw-sep", "\u00b7"));
+    const out = el("button", "pw-signout", "Sign Out");
+    out.type = "button";
+    out.addEventListener("click", logout);
+    pw.append(out);
+  }
+
+  function paint() { paintProfile(); paintBody(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; statAnchor = null; }

@@ -58,7 +58,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -137,6 +137,10 @@
       <h1 class="wordmark">Bellmire<span class="hd">HD</span></h1>
       <p class="sub" id="townName">the Guild Hall</p>
     </div>
+    <!-- H56: profile widget - persistent sign-in/out in the header (sup-nov28-1514).
+         Built in app.js with el() only. The widget uses the same session and
+         login()/logout() the Room already manages. No new CSP origin needed. -->
+    <div id="profileWidget" class="profile-widget" aria-label="Account"></div>
     <ul class="band" aria-hidden="true">
       <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
       <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>

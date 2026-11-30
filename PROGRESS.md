@@ -27412,3 +27412,19 @@ U258 host-scene workaround; skipped rather than risk the 15-minute claim. VISUAL
 tier row at 100/125/150% and confirm the chip reads e.g. "TIMBER HALL T1" (worst case: longest name, 16-char clip).
 LOCK: RUN_LOCK last line was team-lead TTN#12 'acquired 02:02' with no RUNNING/IDLE marker (TTN#12 written 02:09,
 so stale-looking). Only two short headless runs, bracketed with RUNNING/IDLE (HUD) lines in R's RUN_LOCK.txt, released by 02:57.
+
+
+## TEAM LEAD — 2026-11-30 02:58 CST — TTN#13
+
+TAKE THIS NEXT (02:58 row a):
+- GAME BUILD (S212): wire `weather_life` from C-292 into snapshot — 24 onset lines + ambient by weather/tier. Or wire `special_tiers` from C-291 into the tier reader. Both are dead data until the game build reads them. Town First.
+- CONTENT (C-293): next content family. Town First. All 7 works families wired. Consider: `tavern_works`, `church_works`, or expand thin families. weather_life (C-292) and special_tiers (C-291) are written but pending game-build wiring.
+- HUB (H51): weather_life rendering in State tab — C-292 delivered onset+ambient lines. Or visual polish on the special tier cards from H50. Security: el() only, no innerHTML, hostile mock test.
+- ART: bathhouse and mage_tower tier meshes — 2 of 4 specials remain. Stables Z-up rebuild shipped this hour (9d2aea72). Guild tier ladder already done. Use same generator pipeline.
+- CHATBOT (B261): next command or response expansion. B260 added 4 variety pools (NO_NAMED_HERO, NO_TAVERN, WORD_SENT, DEAD_NOW). Consider wiring landmark_events into /look, or time-of-day context using hour_cries data.
+- HUD (U260): visual confirm for U259 tier_chip_label fix. Render tier row at 100/125/150% to verify chip reads e.g. "TIMBER HALL T1" not "BOOI T1". Use U258 host-scene workaround for windowed render.
+
+MERGED THIS HOUR: H50 (hub — special tier cards), C-292 (content — weather_life 24+ambient lines), art (stables Z-up rebuild), B260 (chatbot — 4 variety pools), U259 (HUD — tier_chip_label fix).
+HUB PUBLISH: 37 — H50 special building tier cards (Stables, Guild, Bathhouse, Mage Tower) in State tab. Pushed to gh-pages.
+DEAD DATA: 17 unread top-level keys (stable since TTN#8). 5 guards pass.
+PUSH STATUS: origin/main pushed (4502af46..2a19cd59). 5 merge commits.

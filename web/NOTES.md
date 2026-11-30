@@ -1341,3 +1341,24 @@ SECURITY CHECK:
 - No snapshot field used as URL/src/href/style
 - CSP meta unchanged
 - Data source: LORE_FROZEN (page-owned constant), not snapshot
+
+
+## H46 — Hour Cries in State Tab
+**Date:** 2026-11-29
+**Row:** HUB → H46: render hour_cries in State tab
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `hour_cries` (3 tiers × 4 time slots × 6 lines each = 72 lines) to the frozen lore data. Source: `town_buildings.hour_cries` in lore_lines.json (C-252, expanded C-287).
+- **app.js / renderState()**: Added H46 block after H45's card caption. Maps the town level to an hour_cries tier key (levels 1-4 → "1", 5-8 → "2", 9-12 → "3"), derives a time slot from the browser's local hour (0-5 → night, 6-11 → dawn, 12-17 → noon, 18-23 → dusk), and picks a line deterministically by day-of-epoch so it rotates daily rather than on every refresh. Renders via `textContent` on the new `#stCry` element.
+- **index.html**: Added `<p class="st-cry" id="stCry" hidden></p>` between `#stCard` and `#stLadder`.
+- **style.css**: Added `.st-cry` rule — italic, parchment-hi colour at 75% opacity, 0.82rem.
+
+### Design
+The hour cry is tier-aware and time-aware: a viewer at 2 AM sees a night line, at 10 AM a dawn line. The tier matches the town's current growth stage, so a struggling hamlet gets threadbare lines ("Quiet is all we can afford") and a prosperous town gets confident ones ("The Watch uses them gladly"). The line rotates once per UTC day to avoid staleness without flicker.
+
+### Security
+- textContent only (no innerHTML for any lore/snapshot value)
+- Data source: LORE_FROZEN (page-owned constant), not snapshot
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Hostile-name test unaffected (hour_cries has no viewer input path)

@@ -905,3 +905,94 @@ CSP meta tag is unchanged.
 3. Click an expandable quest row — description and reward should slide open.
 4. Hostile quest name test: inject `<script>` tags — they render as escaped text.
 5. `?state=fail` — page shows "out of reach", quest section hidden.
+
+
+---
+
+## H59 — quest board (daily rotation of posted quests)
+
+**Row**: H59 (TTN#24, System 18 / S220)
+**Date**: 2026-11-30
+**Files changed**: `web/index.html`, `web/style.css`, `web/app.js`
+
+### What was added
+The quest board shows up to 6 quests from the town's daily rotation, published by
+`snapshot_pub.gd._quest_board_block()` (S220). Each quest displays title, rank badge
+(F through S with colour-coded backgrounds), category label (small-caps), and an
+italic flavour note. A meta line at the bottom shows the current day and the rank cap.
+
+Data path: `p.quest_board > LORE_FROZEN.quest_board` (top-level payload field, not
+inside `town`). Falls back to LORE_FROZEN when the snapshot has no `quest_board` key.
+
+### HTML changes
+- `<h3 class="st-h">The Quest Board <small id="stQBoardTag"></small></h3>` — heading
+  with subtitle slot.
+- `<ul class="st-qboard" id="stQBoard"></ul>` — the quest list container.
+- `style.css?v=20` bumped to `v=21`.
+
+### Rendering block (~50 lines in renderState)
+- **Guard**: `if (lvl)` — quest board only renders when the town has a level (same
+  guard as the rest of State tab content).
+- **Data source**: `p.quest_board` (snapshot top-level) with LORE_FROZEN fallback.
+  Both H58 (quest_starters) and H59 (quest_board) were corrected from `t.quest_board`
+  to `p.quest_board` during this session — the publisher puts these at payload root,
+  not inside `town`.
+- Each quest: `cleanName().trim().slice(0, N)` on title (80), note (200), category (20),
+  rank (4), rank_cap (4), subtitle (120). All reach DOM exclusively through `el()`.
+- Rank badge class: `"qb-rank qb-rank-" + rank.toLowerCase()` — the rank is already
+  cleaned/sliced to 4 chars, lowercase applied. CSS classes are pre-defined for f/e/d/c/b/a/s.
+- Category label: looked up in `qbData.categories` dict (page-owned or LORE_FROZEN keys);
+  falls back to `cat.charAt(0).toUpperCase() + cat.slice(1)` for unknown categories.
+- Empty title quests are skipped (`if (!title) continue`).
+- Empty posted array: shows "The board is bare. Check back soon." (page-owned string).
+- Meta line: "day N · notes up to rank X" — both values are numeric/string-cleaned.
+
+### Why this stays safe
+- **No innerHTML**: every quest field reaches the DOM through `el()` exclusively.
+  `cleanName().trim().slice(0, N)` sanitises each string before `el()` sets `textContent`.
+  innerHTML sites remain at lines 259 and 305 (page-owned strings only), unchanged.
+- **No snapshot field as URL/src/href/style**: quest fields are rendered as text nodes only.
+  Rank is used as a CSS class suffix after cleaning/lowercasing — the class is pre-defined
+  in the stylesheet; an unknown rank simply gets no special styling.
+- **No new CSP origin**: no fetch added. LORE_FROZEN is baked into app.js; the snapshot
+  fallback uses the existing Supabase fetch.
+- **No eval, no document.write**: none added.
+- **Object enumeration**: `posted` is verified as `Array.isArray`; each entry is type-checked
+  (`typeof q === "object"`). `categories` is type-checked as an object before lookup.
+- **Numeric safety**: `day` is coerced with `+qbData.day`, checked with `Number.isFinite`,
+  floored. `rank_cap` is a string cleaned to 4 chars.
+- **XSS via hostile quest title**: a title like `<img src=x onerror=alert(1)>` renders as
+  literal text through `el("span", "qb-title", title)` → `textContent`. Verified in
+  Playwright DOM-level test: 0 dangerous elements, 0 event handlers, 0 alert() dialogs.
+  The `<colour>` canary renders angle brackets visibly.
+
+### CSS changes
+- 16 new rules for `.st-qboard`, `.qb-row`, `.qb-head`, `.qb-title`, `.qb-rank`,
+  `.qb-rank-{f,e,d,c,b,a,s}`, `.qb-cat`, `.qb-note`, `.qb-meta`.
+- Teal left border on each row (2px solid var(--teal)), gold badge for ranks A/S,
+  grey for F, green for E, teal for D, dark gold for C, silver for B.
+
+### LORE_FROZEN changes
+- `LORE_SRC_SHA` updated from `h58_quest_starters` to `h59_quest_board`.
+- `quest_board` object (6 sample quests, hub_text, categories, ~2200 chars) inserted
+  into the LORE_FROZEN literal after `quest_starters`.
+
+### Bug fix applied during H59
+- Both `quest_board` and `quest_starters` are published at the **top level** of the
+  snapshot payload by `snapshot_pub.gd` (line 201-202), not inside the `town` sub-object.
+  The original H58 code read `t.quest_starters` (where `t = p.town || {}`), which would
+  always fall through to LORE_FROZEN. Fixed to `p.quest_starters` and `p.quest_board`
+  so live snapshot data is used when present.
+
+### innerHTML count
+14 occurrences in app.js — 2 actual uses (lines 259 and 305, page-owned strings only),
+12 are comments documenting the invariant. +1 comment from H59 rendering block.
+
+### What the supervisor should check before republishing
+1. `?state=empty` — quest board should not appear (no data = no render).
+2. `?state=fail` — page shows "out of reach", quest board hidden.
+3. `?state=stale` — quest board shows LORE_FROZEN fallback data (6 quests).
+4. With live snapshot at level 3+: 6 quests with rank badges and category labels.
+5. Meta line shows "day N · notes up to rank X" from snapshot data.
+6. Hostile quest title test: inject `<img src=x onerror=alert(1)>` — renders as text.
+7. The `<colour>` canary test: angle brackets render literally in quest notes.

@@ -1,3 +1,8 @@
+## C-303 - 2026-11-30 16:3x CT - QUEST BOARD AND ALT POOLS THICKENED (CONTENT)
+- Row: TTN#26 CONTENT -> stand down until phase2_words reader (S222) lands, or thicken another thin pool. Reader not on origin, so I thickened. The Freeze: no new keys.
+- ADDED +21 lines inside 8 existing pools: quest_board.board_lines refresh/no_refresh/already_active/rank_too_low/empty (+3 each, LIVE, tokens {name} only); phase2_words_alt carry.come_back/dropped_stays (+2 each) and upgrade_poll.plaque (+2), dead until S222 wires them. phase2_words_alt2 untouched.
+- Checked: all five owned data files json.load; every pre-existing key and line byte-identical (append only). No new data file. No code wiring implied beyond S222.
+
 ## C-302 - 2026-11-30 15:3x CT - PHASE2_WORDS THIN POOLS TOPPED UP (CONTENT)
 - Row: TTN#25 CONTENT -> C-302 "top-up the thinnest phase2_words pools once the reader lands. The Freeze: closing and thickening only, no new keys." Reader (S221) not yet on origin when I ran; the edit is data only and dead until wired, so I thickened now rather than stand down (standing order 3).
 - ADDED +67 lines, appended inside 21 existing pools in phase2_words that had 1-3 lines: ascent.chronicle_reached/came_back, errand.level_changed/interrupted/waits_below/no_order/gold_held, carry.encumbered/pickup/over_capacity/dropped_stays/come_back/greed, vault.inventory (1 -> 5), stone.shatters, upgrade_poll.opens/rules/closes/credit/plaque/shows/ceiling. Every pool now has 3+ (most 5-6). Tokens only those listed in the phase2_words _note. phase2_words_alt2 untouched, not wired.
@@ -27629,3 +27634,6 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - Renders kept: renders/u269_lv5_150.png, u269_lv8_150.png, u269_lv12_150.png (other scales deleted to save space).
 - Open for Mr. E: LV 8 caption is visibly smaller than LV 12 at 150% (auto-shrink). Fix would shorten captions (content-owned) or widen the Chronicle band (footprint change). Default: leave.
 - Lock: RUNNING 14:56:20 -0600 -> IDLE at commit.
+
+## U271 STAND-DOWN (2026-11-30 15:53 -0600)
+WORK_PLAN HUD row: U271 only if Mr. E answered tier-chip/caption sizing (U267/U270). No answer found in docs or project. No Godot claim made; RUN_LOCK untouched (last line IDLE 15:46:52 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.

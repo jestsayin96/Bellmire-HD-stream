@@ -16391,11 +16391,15 @@
       ],
       "dropped_stays": [
         "{item} waits on floor {floor} for whoever wants it badly enough.",
-        "{item} is where {name} left it. Nobody has come for it."
+        "{item} is where {name} left it. Nobody has come for it.",
+        "{item} stays on floor {floor}. The way is shut behind {name}.",
+        "{name} left {item} on floor {floor}. It is still there."
       ],
       "come_back": [
         "{name} turns round for {item}. The stairs are not kind to that.",
-        "The party goes back for what it dropped. The floor is not the same floor."
+        "The party goes back for what it dropped. The floor is not the same floor.",
+        "{name} goes down again for {item}. It is a long way back.",
+        "The party climbs back for {item}. Nobody wants to, and they do."
       ],
       "greed": [
         "Take the gold. Leave the anvil.",
@@ -16538,7 +16542,9 @@
       ],
       "plaque": [
         "A small plate on the wall: raised by {who}.",
-        "Raised this season. {who} is named."
+        "Raised this season. {who} is named.",
+        "A plate by the door: raised by {who}.",
+        "Raised by {who}. The plate is new and the screws are bright."
       ],
       "shows": [
         "The {building} has new walls and a fuller shelf.",
@@ -21116,23 +21122,38 @@
       ],
       "refresh": [
         "The clerk grumbles and clears the board for {name}.",
-        "{name} asks for fresh notes. The clerk finds some."
+        "{name} asks for fresh notes. The clerk finds some.",
+        "{name} wants other notes. The clerk pulls the old ones down.",
+        "The clerk sighs, tears down the board and starts again for {name}.",
+        "Fresh notes for {name}. The clerk is not happy about it."
       ],
       "no_refresh": [
         "No more fresh notes for {name} today. The clerk is out of patience.",
-        "The clerk has done enough pinning for {name} today."
+        "The clerk has done enough pinning for {name} today.",
+        "The clerk is done pinning for {name}. Come back tomorrow.",
+        "{name} has had the fresh notes. The clerk has no more today.",
+        "The clerk puts the pins away. Not again for {name} today."
       ],
       "already_active": [
         "{name} already holds a note. Finish it, or put it back.",
-        "One note at a time, {name}."
+        "One note at a time, {name}.",
+        "{name} has a note in hand. Finish it first.",
+        "The clerk points at the note {name} is already carrying.",
+        "Not two at once, {name}."
       ],
       "rank_too_low": [
         "That note is above {name}'s rank. The clerk shakes his head.",
-        "The clerk says {name} is not ready for that one."
+        "The clerk says {name} is not ready for that one.",
+        "That one is for a higher rank than {name}. The clerk says so plainly.",
+        "{name} is not ready for that note. The clerk will not hand it over.",
+        "The clerk keeps that note from {name}. Another year, he says."
       ],
       "empty": [
         "The board is bare. Check back soon.",
-        "Nothing pinned. The clerk is out of notes."
+        "Nothing pinned. The clerk is out of notes.",
+        "No notes up. The clerk is out of ink and out of work.",
+        "The board has nothing on it. Try again later.",
+        "Bare nails and a tired clerk."
       ]
     },
     "hub_text": {

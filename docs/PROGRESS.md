@@ -1,4 +1,18 @@
 # PROGRESS
+## D-S210 — Wire district_life into snapshot_pub.gd (2026-11-30 01:20 CST)
+Row (TTN#10, GAME BUILD row): S210, wire district_life into snapshot_pub.gd.
+- Added `_district_life(lvl)` function to `snapshot_pub.gd` after `_tier_rows()`.
+  Reads `town_buildings.district_life` from the same `_tiers_reader` (town_tiers.gd),
+  maps town level to tier via `_clock_tier()`, returns a dict of district_id -> cleaned
+  lines for the current tier. Skips `_` prefixed keys. Cleans each line with `clean_line()`.
+- Added call in `_town_block()`: `out["district_life"] = dlife` (additive, no PAYLOAD_V bump).
+  Hub H47 can now read district_life from the live snapshot instead of LORE_FROZEN.
+- Variable named `dlife` (not `dl`) to avoid collision with daylight's `dl` on line 413.
+- Gates: parse 0 errors, OFFFLOOR_VERDICT OK (0/2298), TWITCH_PARSE OK (8 checks),
+  townwalk RC=0 in_solid=0, DELVE_TEST OK (9001 frames).
+- Note: district_life data (C-289) is on origin/content but not yet on origin/main
+  (team lead push blocked). Code is safe with empty dict fallback — no-op until data merges.
+
 ## D-S208push — Push S208 to origin/laptop (2026-11-29 21:08 CST)
 S208 (wire commons_works, 6th works family) was committed in the prior session but not pushed.
 Pushed 5 commits (C-286 content merge through S208 lock release) to origin/laptop.

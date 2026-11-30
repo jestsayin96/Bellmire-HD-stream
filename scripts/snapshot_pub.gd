@@ -422,6 +422,10 @@ func _town_block(e: Economy) -> Dictionary:
     var tr := _tier_rows(int(e.town_level))
     if not tr.is_empty():
         out["tiers"] = tr
+    # S210: district_life flavour (C-289, hub H47)
+    var dlife := _district_life(int(e.town_level))
+    if not dlife.is_empty():
+        out["district_life"] = dlife
     return out
 
 ## S204: the town's per-part tiers, read off the SAME reader the crier and the meshes use
@@ -513,6 +517,36 @@ func _tier_rows(lvl: int) -> Array:
             if sl.size() >= sk and sl[sk - 1] is Dictionary:
                 add.call(sub_id, works_key + "/" + sub_id, String(sl[sk - 1].get("name", "")), st, sl.size())
     return rows.slice(0, 40)
+
+## S210: district_life — the 8 districts' ambient flavour lines for the CURRENT tier,
+## so the hub can read them from the snapshot instead of LORE_FROZEN.  C-289 wrote the
+## data (8 districts × 3 tiers × 3 lines = 72); hub H47 renders them in the State tab.
+## Same reader as _tier_rows, same tier mapping (_clock_tier).  Additive, no PAYLOAD_V bump.
+func _district_life(lvl: int) -> Dictionary:
+    var tt = _tiers_reader
+    if tt == null:
+        return {}
+    var dl = tt.tb.get("district_life", {})
+    if not (dl is Dictionary) or (dl as Dictionary).is_empty():
+        return {}
+    var tier := maxi(int(tt._clock_tier(lvl)), 1)
+    var tk := str(tier)
+    var out := {}
+    for dist_id in (dl as Dictionary):
+        if dist_id.begins_with("_"):
+            continue
+        var d = dl[dist_id]
+        if d is Dictionary and (d as Dictionary).has(tk):
+            var raw = d[tk]
+            if raw is Array and not (raw as Array).is_empty():
+                var cleaned: Array = []
+                for line in (raw as Array):
+                    var c := clean_line(String(line))
+                    if c != "":
+                        cleaned.append(c)
+                if not cleaned.is_empty():
+                    out[dist_id] = cleaned
+    return out
 
 ## H29.6: every shop open at the town's growth tier, with what is on its shelf RIGHT NOW.
 ## The shelf rule is the content writer's, verbatim from items.json trade_stock._note: a

@@ -27246,3 +27246,9 @@ the bar), but `_push_town` overwrites it with the building tier array. Added
 read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_town`
 → `set_town`) was already complete from U251/U252. `TIER_ROW_ON` stays **false**
 (gated per WORK_PLAN).
+
+## D207 — S207: wire harbour_works into works_key loop (29 Nov 2026, 19:12 CT)
+- Merged origin/content (C-285) into laptop to pick up harbour_works data (crane, chandlery, wharf, boathouse).
+- Added "harbour_works" to the works_key loop in snapshot_pub.gd (line 498) and town_tiers.gd (line 192), extending from 4 to 5 works pools. Comment line added for S207 provenance.
+- S207_WORKS OK — 5 works families, 20 sub-families confirmed. harbour_works=[boathouse, chandlery, crane, wharf].
+- Parse check: 0 Parse Errors in GDScript source. TWITCH_PARSE OK (8 checks).

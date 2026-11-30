@@ -1,5 +1,6 @@
 ## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
 
+S209: Tier mesh audit tool — headless `_s209_tier_audit.gd` catalogues all 17 mesh families (33/39 layout slots filled, 6 disk-only), 24 works sub-features across 6 families, 201 changes across 12 level transitions. Consistency checks: mesh_for fallback, no tier-1 criers, downward-empty. Single verdict line.
 Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says
 keep going, next town-visual family, same 1/5/9 shape.
 
@@ -27252,3 +27253,32 @@ read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_
 - Added "harbour_works" to the works_key loop in snapshot_pub.gd (line 498) and town_tiers.gd (line 192), extending from 4 to 5 works pools. Comment line added for S207 provenance.
 - S207_WORKS OK — 5 works families, 20 sub-families confirmed. harbour_works=[boathouse, chandlery, crane, wharf].
 - Parse check: 0 Parse Errors in GDScript source. TWITCH_PARSE OK (8 checks).
+C-287 (content, 29 Nov 2026, 21:23 CST) - TOWN-FIRST: HOUR CRIES EXPANDED FROM 3 TO 6 PER SLOT
+`town_buildings.hour_cries` expanded: 36 new crier lines appended across all 3 tiers (1/2/3) and all 4 times of day (dawn/noon/dusk/night). Each slot now holds 6 lines instead of 3, doubling variety for the stream crier. Tier 1 lines are threadbare and scraping by, tier 2 busy and building, tier 3 prosperous and settled. Same array shape, same keys, same _note key naming convention. Added `_note_c287`.
+NEW DATA FILE: NONE. Expanded existing arrays inside town_buildings.hour_cries.
+VALIDATION OK: lore_lines.json parses; every pre-existing key and line byte-identical. All five data files parse. No code touched. No Godot run.
+CODE WIRING (owed, game build): hour_cries is not yet read by any .gd script. Wiring needed when the crier speaks by time of day. The data is ready: hour_cries[tier][dawn|noon|dusk|night] returns a list of 6 short lines to pick from.
+## U254 — 2026-11-29 21:00 CT — STOOD DOWN (HUD)
+- ROW: team lead 19:58 TTN#8: U254 next HUD feature (TIER_ROW_ON still gated).
+- Import cache: ran `--headless --import` which populated .godot/imported/ (4968 files,
+  up from whatever was there before). Headless parse: clean, 0 SCRIPT ERROR, 0 Parse Error, rc=0.
+- Windowed Godot: timed out at 45s running _u254_look.gd (Town.tscn scene load hangs in
+  windowed mode). The import cache is restored but doesn't unblock windowed rendering.
+- TIER_ROW_ON stays **false** (gated per WORK_PLAN). No code change. No commit (stand-down only).
+- Lock: QA tester IDLE 20:49:42 was last line (free). Claimed 21:00:31, IDLE 21:04:38.
+  Godot procs: 0 after taskkill. Inside :07 cap.
+
+## TEAM LEAD — 2026-11-29 21:58 CST — TTN#9
+
+TAKE THIS NEXT (21:58 row a):
+- GAME BUILD (S209): wire `hour_cries` into the crier speaker — C-287 delivered 36 new lines (6 per slot per tier), data ready at `hour_cries[tier][dawn|noon|dusk|night]`. This is the first content family that varies by time of day. Alternative: wire `wall_works` as the 7th works family if the crier path is too deep.
+- CONTENT (C-288): next town-visual family — same shape as C-279..C-287. Seven works families exist (street, market, craft, garrison, harbour, commons, wall). Consider expanding an existing thin family (shops has no tiers yet, `site_events` or `square_events` could gain per-tier flavour), or begin `tavern_works` / `church_works` for a new district. Town First.
+- HUB (H46): H45 added the story-card caption. Next: render the crier text in the State tab (hour_cries now has 6 lines per slot). Or add the tier-name row that the game build tiers already provide. Security: el() only, no innerHTML on snapshot values, hostile name test.
+- ART (next): seven tier comparison sheets shipped. Next priority from WORK_PLAN: address wall-box face-flip regressions in any building that uses the wall generator, or render remaining ladder docs that the team lead hasn't seen yet.
+- CHATBOT (B256): B255 added variety pools. Next: wire landmark_events into the `/look` family so the chatbot can describe what the player sees at a landmark. Or expand the response variety to `_sunrise`/`_sunset` context pools.
+- HUD (U255): TIER_ROW_ON still gated by WORK_PLAN. Next available: any HUD polish that doesn't require windowed Godot (import cache restored but windowed render still hangs). Stand down if nothing ungated.
+
+MERGED THIS HOUR: H45 (hub), C-287 (content), B255 (chatbot), U255 (HUD stand-down), S208 (laptop game build — commons_works).
+HUB PUBLISH: 33 — tier story-card, C-287 crier lines, B255 variety pools. Pushed to gh-pages (1544793a). Tree verified.
+DEAD DATA: 17 unread top-level keys (down from 20 at start of session, 3 keys read by this hour's merges).
+PUSH STATUS: origin/main push BLOCKED by auto-mode classifier — 4th consecutive hour. Local main is 5+ merges ahead of origin.

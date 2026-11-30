@@ -390,6 +390,11 @@ const DICE_STAKE := [
     "%s - name a stake in gold. !dice 20, or !dice 20 <name> to dare someone.",
     "%s - the stake is gold, as a number. !dice 20, or !dice 20 <name> to dare someone.",
 ]
+const RANK_TOP := [
+    "%s stands %s. %d points. Nothing stands above it.",
+    "%s stands %s. %d points. There is no rank above it.",
+    "%s stands %s. %d points. The ladder ends there.",
+]
 const BAD_PEOPLE := [
     "No such people in the valley. Try: %s.",
     "No such people in the valley. The valley has: %s.",
@@ -1111,7 +1116,7 @@ func _rank(user_id: String) -> String:
     var score := int(roster.letter_score(h))
     var nx: Dictionary = roster.letter_next(h)
     if nx.is_empty():
-        return "%s stands %s. %d points. Nothing stands above it." % [h["name"], letter, score]
+        return _pick(RANK_TOP) % [h["name"], letter, score]
     return "%s stands %s. %d points. %d more for %s." \
         % [h["name"], letter, score, int(nx["need"]), String(nx["letter"])]
 

@@ -403,18 +403,66 @@ func _special(key: String, score: Callable, used: Dictionary) -> void:
     var nd := _frame(best)
     nd.name = key
     nd.visible = false
-    match key:
-        "market_hall":
-            _market_hall(nd, best)
-        "stables":
-            _stables(nd, best)
-        "guild":
-            _guild(nd, best)
-        "bathhouse":
-            _bathhouse(nd, best)
-        "mage_tower":
-            _mage_tower(nd, best)
-    specials[key] = {"plot": best, "node": nd}
+    # S217: try the tier-1 art mesh first (the building just appeared); fall back to
+    # base mesh, then procedural. town.tiers is NULL here (growth.setup runs before
+    # _tiers_ready), so we use the naming convention directly.
+    var _loaded_mesh := ""
+    var _mesh_node: Node3D = null
+    var _base := "res://assets/buildings/"
+    for candidate in [_base + "town_%s_t1.glb" % key, _base + "town_%s.glb" % key]:
+        if FileAccess.file_exists(candidate + ".import") and ResourceLoader.exists(candidate):
+            var sc: PackedScene = load(candidate)
+            if sc != null:
+                _mesh_node = sc.instantiate()
+                nd.add_child(_mesh_node)
+                var lv_str: String = String(town.livery_of.get(best["district"], "red"))
+                town._dress(_mesh_node, lv_str)
+                _loaded_mesh = candidate
+                break
+    if _loaded_mesh == "":
+        match key:
+            "market_hall":
+                _market_hall(nd, best)
+            "stables":
+                _stables(nd, best)
+            "guild":
+                _guild(nd, best)
+            "bathhouse":
+                _bathhouse(nd, best)
+            "mage_tower":
+                _mage_tower(nd, best)
+    specials[key] = {"plot": best, "node": nd, "mesh": _loaded_mesh, "tier_mesh": _mesh_node}
+
+## S217: swap a special building's art mesh to path (or restore procedural when "").
+## Returns 1 on success, 0 when already at that path, -1 on load failure.
+func swap_special_mesh(key: String, path: String) -> int:
+    if not specials.has(key):
+        return -1
+    var info: Dictionary = specials[key]
+    if String(info.get("mesh", "")) == path:
+        return 0
+    var nd = info.get("node", null)
+    if not (is_instance_valid(nd) and nd is Node3D):
+        return -1
+    var ps = load(path) if path != "" else null
+    if path != "" and not (ps is PackedScene):
+        return -1
+    var old = info.get("tier_mesh", null)
+    if is_instance_valid(old):
+        (old as Node).queue_free()
+    info["tier_mesh"] = null
+    # hide/show base children (procedural geometry or the founding mesh)
+    for c in (nd as Node3D).get_children():
+        if c is Node3D and c != old:
+            (c as Node3D).visible = path == ""
+    if path != "":
+        var mi: Node3D = (ps as PackedScene).instantiate()
+        (nd as Node3D).add_child(mi)
+        var plot: Dictionary = info.get("plot", {})
+        town._dress(mi, String(town.livery_of.get(plot.get("district", ""), "red")))
+        info["tier_mesh"] = mi
+    info["mesh"] = path
+    return 1
 
 var _roofs := {}
 ## the district's roof tiles, laid world-triplanar: a PrismMesh's own UVs

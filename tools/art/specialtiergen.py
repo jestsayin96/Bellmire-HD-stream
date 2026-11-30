@@ -65,6 +65,7 @@ def tint():
             bs.inputs["Base Color"].default_value=(*c,1)
 
 def mat(n):
+    if not isinstance(n,str): return n
     m=bpy.data.materials.get(n)
     if m is None:
         m=bpy.data.materials.new(n); m.use_nodes=True
@@ -193,6 +194,79 @@ def bath_t3():
     flue(2.0,2.0,H+3.8,0.55); flue(-2.0,2.0,H+3.0,0.55); steam(2.0,2.0,H+4.3,5,0.32); steam(-2.0,2.0,H+3.5,3,0.28)
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T3")
 
+# ------------------------------------------------------------------ MAGE TOWER SIGNATURE (30 Nov 2026, ~10:40 CT)
+# "People want to see what they pay for." The tower's SIGNATURE is the study of the sky: a spyglass out of the top
+# window, a ring on the ground, a light on the spire. WEAR TRACKS TIER: t1 a wooden tube and a chalk ring and a rag on a
+# pole; t2 a brass glass, a stone-set ring, standing stones, plain banners, a brass ball on the spire; t3 a long brass
+# glass with a lit lens, a lit ring, four lettered stones, lettered banners, a lit crystal with two orbit rings.
+def cmat(n,rgb,emit=0.0,metal=0.0,rough=0.6):
+    m=bpy.data.materials.get(n)
+    if m is None:
+        m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Base Color"].default_value=(*rgb,1); b.inputs["Metallic"].default_value=metal; b.inputs["Roughness"].default_value=rough
+        if emit>0: b.inputs["Emission Color"].default_value=(*rgb,1); b.inputs["Emission Strength"].default_value=emit
+    return m
+def _link(name,bm,m,loc,rot=(0,0,0),scale=(1,1,1)):
+    me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o)
+    o.location=loc; o.rotation_euler=rot; o.scale=scale; me.materials.append(m)
+    for poly in me.polygons: poly.use_smooth=False
+    return o
+def tube(name,p0,d,length,r,m):
+    d=Vector(d).normalized(); c=Vector(p0)+d*(length/2)
+    bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=14,radius1=r,radius2=r*0.8,depth=length)
+    return _link(name,bm,m,c,d.to_track_quat('Z','Y').to_euler())
+def band(name,p0,d,at,r,m):
+    d=Vector(d).normalized(); c=Vector(p0)+d*at
+    bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=14,radius1=r,radius2=r,depth=0.09)
+    return _link(name,bm,m,c,d.to_track_quat('Z','Y').to_euler())
+def torus(name,x,y,z,R,r,m,rot=(0,0,0)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,major_segments=36,minor_segments=8,location=(x,y,z),rotation=rot)
+    o=bpy.context.active_object; o.name=name; o.data.name=name; o.data.materials.append(m); return o
+def crystal(x,y,z,s,m):
+    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=1,radius=1.0)
+    return _link("Crystal",bm,m,(x,y,z),scale=(0.45*s,0.45*s,0.8*s))
+def ball(x,y,z,r,m):
+    bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r); return _link("Ball",bm,m,(x,y,z))
+def standing_stone(x,y,h,lit=None,tilt=0.0):
+    o=box("Stone",x,y,h/2,0.55,0.4,h,"MI_RockTrim"); o.rotation_euler=(math.radians(tilt),0,math.radians(tilt*0.7))
+    box("StoneCap",x,y,h+0.04,0.62,0.46,0.1,"MI_RockTrim")
+    if lit: box("StoneRune",x,y-0.21,h*0.55,0.14,0.02,h*0.4,lit)
+def banner(x,zc,hgt,col,emb=None):
+    box("BannerRod",x,-3.2,zc+hgt/2+0.05,0.95,0.05,0.05,"MI_WoodTrim")
+    box("Banner",x,-3.22,zc,0.8,0.03,hgt,col)
+    if emb: box("BannerStar",x,-3.25,zc+hgt*0.12,0.3,0.02,0.3,emb)
+def mage_sig(t):
+    top=bounds()[1][2]
+    wood=cmat("MI_WoodTrim",(.38,.26,.15)); brass=cmat("MI_Brass",(.78,.56,.16),metal=0.9,rough=0.35)
+    ring_chalk=cmat("MI_Chalk",(.88,.86,.78),rough=1.0)
+    if t==1:
+        tube("Spyglass",(0,-3.1,H+0.95),(0,-1,0.55),1.3,0.085,wood)                     # a wooden tube out of the upper sill
+        torus("ChalkRing",0,-4.5,0.03,0.75,0.035,ring_chalk)
+        post(-3.5,-3.5,2.6,0.05)
+        box("Rag",-3.2,-3.5,2.35,0.6,0.02,0.34,cmat("MI_Rag",(.42,.36,.33),rough=1.0))     # a sun-faded rag on a pole
+    elif t==2:
+        tube("Spyglass",(0,-3.1,2*H+1.1),(0,-1,0.6),2.0,0.13,brass); band("Band",(0,-3.1,2*H+1.1),(0,-1,0.6),1.0,0.16,brass)
+        stone_ring=cmat("MI_ArcaneDim",(.35,.55,.95),emit=0.8)
+        torus("StoneRing",0,-4.5,0.04,0.78,0.07,cmat("MI_RockTrim",(.45,.43,.40))); torus("RuneRing",0,-4.5,0.075,0.62,0.025,stone_ring)
+        standing_stone(-3.7,-3.7,1.5,None,2.0); standing_stone(3.7,-3.7,1.5,None,-2.0)
+        plum=cmat("MI_Plum",(.30,.14,.38),rough=1.0)
+        banner(-2.0,4.7,1.8,plum); banner(2.0,4.7,1.8,plum)
+        ball(0,0,top+0.18,0.2,brass)                                                      # a brass ball on the spire
+    else:
+        tube("Spyglass",(0,-3.1,2*H+1.1),(0,-1,0.62),2.9,0.17,brass)
+        for a in (0.7,1.6,2.5): band("Band",(0,-3.1,2*H+1.1),(0,-1,0.62),a,0.2,brass)
+        glow=cmat("MI_ArcaneGlow",(.20,.42,1.0),emit=2.2); gold=cmat("MI_RuneGold",(1.0,.70,.15),emit=1.8)
+        d=Vector((0,-1,0.62)).normalized()
+        e=Vector((0,-3.1,2*H+1.1))+d*2.92; ball(e.x,e.y,e.z,0.16,glow)                    # the lens is lit
+        torus("StoneRing",0,-4.35,0.04,0.7,0.08,cmat("MI_RockTrim",(.45,.43,.40))); torus("RuneRing",0,-4.35,0.09,0.55,0.035,glow)
+        for sx in (-1,1):
+            standing_stone(sx*4.0,-3.7,1.9,glow,2.0*sx); standing_stone(sx*4.0,0.6,1.9,glow,-2.0*sx)
+        plum=cmat("MI_Plum",(.30,.14,.38),rough=1.0)
+        banner(-2.0,4.7,2.0,plum,gold); banner(2.0,4.7,2.0,plum,gold)
+        crystal(0,0,top+0.9,1.3,glow)                                                    # a lit crystal on the spire
+        torus("Orbit1",0,0,top+0.9,1.2,0.035,glow,(math.radians(62),0,0)); torus("Orbit2",0,0,top+0.9,1.0,0.03,gold,(math.radians(-48),math.radians(28),math.radians(35)))
+
 # ------------------------------------------------------------------ MAGE TOWER 6x6, tall
 MX=[-2,0,2]; MY=[-2,0,2]
 def mage_t1():
@@ -204,7 +278,7 @@ def mage_t1():
         for y in (-2.25,-0.75,0.75,2.25): put("Roof_Wooden_2x1",x,y,2*H)
     put("Prop_Chimney",2,2,2*H); put("Prop_Crate",2.2,-3.9,0)
     put("WindowShutters_Thin_Round_Closed",0,-3.0,H,0)
-    rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T1")
+    mage_sig(1); rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T1")
 def mage_t2():
     clear_scene()
     shell2("brick",0,3,3,front={0:("Door_Round","Door_8_Round")},sides={0:TH},back={0:TH})
@@ -213,7 +287,7 @@ def mage_t2():
     shell2("plaster",2*H,3,3,front={0:TH},back={0:TH},sides={0:TH}); floors2("Floor_WoodDark",MX,MY,2*H)
     put("Roof_Tower_RoundTiles",0,0,3*H)
     put("Prop_Chimney",2,2,3*H)
-    rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T2")
+    mage_sig(2); rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T2")
 def mage_t3():
     clear_scene()
     shell2("brick",0,3,3,front={0:("Door_Round","Door_8_Round")},sides={0:TH},back={0:TH})
@@ -225,7 +299,7 @@ def mage_t3():
     put("Prop_Chimney",2,2,3*H); 
     for x in (-4,-2,2,4): put("Prop_MetalFence_Ornament",x,-5.0,0,0)
     post(-3.3,-5.0,3.0,0.07); post(3.3,-5.0,3.0,0.07)
-    rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T3")
+    mage_sig(3); rename_materials(); door_marker2(0,-3.2,"Door_MageTower_T3")
 
 ALL={"bathhouse":{"bathhouse_t1":bath_t1,"bathhouse_t2":bath_t2,"bathhouse_t3":bath_t3},"mage_tower":{"mage_tower_t1":mage_t1,"mage_tower_t2":mage_t2,"mage_tower_t3":mage_t3}}
 BUILDERS=ALL[BLD]; ORDER=tuple(BUILDERS)

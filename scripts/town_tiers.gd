@@ -188,7 +188,8 @@ func changes(a: int, b: int) -> Array:
             out.append({"kind": "roads", "id": "roads", "tier": rb, "name": String(rw[rb - 1].get("name", "")),
                 "crier": String(rw[rb - 1].get("crier", "")), "mesh": ""})
     # S205: street_works (C-281) and market_works (C-282) — clock-tier, no mesh, founding silent
-    for works_key in ["street_works", "market_works"]:
+    # S206: craft_works (C-283) and garrison_works (C-284) — same shape
+    for works_key in ["street_works", "market_works", "craft_works", "garrison_works"]:
         var wd = tb.get(works_key, {})
         if not (wd is Dictionary):
             continue

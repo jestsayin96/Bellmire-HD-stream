@@ -19,6 +19,12 @@ level-ups and the hub/HUD display these families in the tiers array.
 
 Updated at the end of every build cycle. Newest entry at the top.
 
+## D-S206 — 29 Nov 2026 18:13 CT — GAME BUILD
+- Confirmed tier data path end-to-end: `_tier_rows` produces 21 rows at levels 1/5/9/12 with correct `{part, name, tier, tier_max}` shape. Wall progresses Stake→Rubble→Stone. Hall progresses Moot→Chief's→Hall of Bellmire. S206_TIERS OK.
+- Wired craft_works (C-283) and garrison_works (C-284) into snapshot_pub.gd `_tier_rows()` and town_tiers.gd `changes()` — extends works_key loop from 2 to 4 pools. Adds 8 sub-families: forge, tannery, potter, ropemaker, training_yard, armoury, stockade, stable_yard. They rise-cry on level-up and appear in hub tiers array. S206_WORKS OK — all 16 sub-families confirmed at level 9.
+- Parse check: 0 Parse Error, rc=0. TWITCH_PARSE OK (8 checks).
+- Towers/gatehouse remain procedural (carried from S202).
+
 ## D-cycle - S59 the Leech's span: stated as a bound, not invented, 2026-11-20 06:08-06:2x CT (game build)
 TAKE THIS NEXT (05:58) gave GAME BUILD: finish S58 - the Leech has no span, so the corridor check exempts it silently.
 - Art has no span for it either (_fit_leech_register.json: creature_h 2.32, no span field). Took the row's second

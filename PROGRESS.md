@@ -27634,3 +27634,6 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - Renders kept: renders/u269_lv5_150.png, u269_lv8_150.png, u269_lv12_150.png (other scales deleted to save space).
 - Open for Mr. E: LV 8 caption is visibly smaller than LV 12 at 150% (auto-shrink). Fix would shorten captions (content-owned) or widen the Chronicle band (footprint change). Default: leave.
 - Lock: RUNNING 14:56:20 -0600 -> IDLE at commit.
+
+## U271 STAND-DOWN (2026-11-30 15:53 -0600)
+WORK_PLAN HUD row: U271 only if Mr. E answered tier-chip/caption sizing (U267/U270). No answer found in docs or project. No Godot claim made; RUN_LOCK untouched (last line IDLE 15:46:52 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.

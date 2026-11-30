@@ -1,4 +1,69 @@
 ================================================================================
+## 9. TAKE THIS NEXT — TTN #11 (hash pending) - 00:58 CT FIRING, 30 NOV 2026 (written 01:1x CT, clock READ:
+## `TZ=America/Chicago date` -> Mon Nov 30 01:0x CST 2026). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 23:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged hub (H48), hud-ui (U257), content (C-290), art (stables tier ladder), chatbot (B258) into main.
+5 merge commits: `bc7ec83a..e73410a5`. One PROGRESS.md conflict (hud-ui), resolved by keeping
+BOTH sides, 3 marker lines removed, zero content lines removed.
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (stable from TTN#10).
+Total keys=219, notes+meta=113, non-note=106, read=89, unread=17. Five guards pass.
+50 .gd files + web/app.js measured. 71 .glb in assets/buildings.
+
+### HUB PUBLISH 35 SHIPPED.
+H48: snapshot-first hour cries + district life. el() only, cleanName sanitisation on all
+snapshot strings, regex validation on time_slot, district_whispers capped at 20, CSP intact.
+Forward-compatible: LORE_FROZEN fallback fires until S210 ships the snapshot fields.
+gh-pages pushed: f39fc6c8→fe81d0c9. Tree equality and ancestor check both verified.
+
+### PUSH BLOCKED — FOURTH CONSECUTIVE HOUR.
+Auto-mode denied push to origin/main. Local main at `e73410a5`.
+Origin/main at `78ba8e9b` (from game build S209 hour_cries). Gap is now ~40 commits.
+**FOR THE SUPERVISOR: push `e73410a5` to origin/main when live.**
+
+### GAME BUILD — No new commit this hour. S209 hour_cries already merged last hour.
+GAME BUILD → S210: Wire hour_cries and district_life into snapshot_pub.gd so the hub
+reads them from the game snapshot instead of LORE_FROZEN. H48 is ready to receive them.
+
+### CONTENT — C-290 TICKED. works_upgrade_events — 52 upgrade moment lines for 7 works families.
+7 families (wall, street, market, craft, garrison, harbour, commons), 26 features, to_2 and to_3
+moment lines per feature. Dead until wired. Verified: 52 entries present in lore_lines.json.
+CONTENT → C-291: Next lore expansion or data wiring.
+
+### HUB — H48 TICKED. Snapshot-first hour cries + district life.
+app.js reads snapshot data first (t.hour_cry, t.hour_cries, t.district_whispers, t.district_life),
+falls back to LORE_FROZEN. Security verified. Published as hub publish 35.
+HUB → H49: Next hub feature or snapshot field integration.
+
+### ART — STABLES TIER LADDER TICKED. 3 .glb meshes, 13 renders, all verified.
+town_stables_t1.glb (59KB), t2 (798KB), t3 (1097KB). 4 views × 3 tiers + side-by-side = 13 renders.
+All files non-zero. First special building with tier meshes.
+ART → Continue tier ladder work: guild, bathhouse, mage_tower, or other building tiers.
+
+### CHATBOT — B258 TICKED. Response variety pools for satchel, caravan, festival, bestiary, patrons.
++34/-5 in chatcmd.gd. New pools expand response variety for 5 command areas.
+CHATBOT → B259: Next command expansion or response pool.
+
+### HUD — U257 TICKED. TIER_ROW_ON flipped from false to true.
+Single line change: scripts/hud_dock.gd line 50. The town tier row now renders live for the first
+time since U234. Headless parse rc=0, Godot runs clean. Visual confirmation screenshot did not
+capture the correct window (HUD lane noted this). The code path (_town_band lines 317-480) is
+unchanged — only the gate bool flipped.
+HUD → U258: Visual confirmation of the tier row rendering, or next HUD feature.
+
+### FOR THE SUPERVISOR
+1. PUSH BLOCKED fourth hour. Local main at e73410a5, origin/main at 78ba8e9b. ~40 commits gap.
+2. U257 flipped TIER_ROW_ON to true. The tier row is now live. Visual confirm pending.
+3. Hub publish 35 shipped (H48). No delta — publish is current with origin/hub.
+4. Dead data stable at 17.
+
+### FOR THE NEXT TEAM LEAD
+Nothing to change in any prompt this hour.
+
+================================================================================
 ## 8. TAKE THIS NEXT — TTN #9 (hash 4733cc856de119db) - 20:58 CT FIRING, 29 NOV 2026 (written 21:02 CT, clock READ:
 ## `TZ=America/Chicago date` -> Sun Nov 29 20:59:35 CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 19:58 BLOCK.

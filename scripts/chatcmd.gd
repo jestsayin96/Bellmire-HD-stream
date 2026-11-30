@@ -270,6 +270,14 @@ const NEAR_MISS := [
     "No !%s is written - did you mean !%s? (!help lists them all)",
     "No !%s answers here - did you mean !%s? (!help lists them all)",
 ]
+## B269: the maxed-town tail of !town. Every line is a fragment of at most 25 characters -
+## the length of the fixed line it replaces - so the B241 worst-case budget (390 of 440,
+## the level-12 town) does not move. No %s: it is a clause in a "  |  " list, not a reply.
+const TOWN_MAXED := [
+    "nothing left to grow into",
+    "the climb is finished",
+    "no higher tier remains",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -1971,7 +1979,7 @@ func _town_line() -> String:
     if nxt > 0:
         bits.append("next at %d, score %d" % [nxt, int(s.get("score", 0))])
     else:
-        bits.append("nothing left to grow into")
+        bits.append(_pick(TOWN_MAXED))
     var time_note := _time_flavor()
     if time_note != "":
         bits.append(time_note)

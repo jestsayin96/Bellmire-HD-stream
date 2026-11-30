@@ -32,8 +32,8 @@
    ],
    "base_dz_m": 0.0,
    "front_edge_y_m": -6.385,
-   "n_obj": 56,
-   "n_tri": 392,
+   "n_obj": 76,
+   "n_tri": 1062,
    "n_by_group": {
     "anvil": 7,
     "coals": 8,
@@ -48,7 +48,7 @@
     "plinth": 0,
     "iron": 0,
     "light": 2,
-    "dress": 2
+    "dress": 22
    },
    "door_leaf_x": [],
    "door_leaf_y": [],
@@ -62,10 +62,10 @@
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_workshop_t1.glb",
-   "glb_bytes": 77536,
-   "glb_mb": 0.074,
+   "glb_bytes": 162112,
+   "glb_mb": 0.155,
    "anvil_seen": {
-    "px": 2344,
+    "px": 2393,
     "h_px": 67,
     "w_px": 128,
     "red_on_empty": false,
@@ -78,7 +78,7 @@
     ]
    },
    "coals_seen": {
-    "px": 372,
+    "px": 367,
     "h_px": 22,
     "w_px": 61,
     "red_on_empty": false,
@@ -91,9 +91,9 @@
     ]
    },
    "hood_seen": {
-    "px": 10385,
+    "px": 10448,
     "h_px": 253,
-    "w_px": 366,
+    "w_px": 365,
     "red_on_empty": false,
     "hero_h_px": 147,
     "h_floor_derived": 44,
@@ -104,7 +104,7 @@
     ]
    },
    "gantry_seen": {
-    "px": 6550,
+    "px": 6533,
     "h_px": 232,
     "w_px": 538,
     "red_on_empty": false,
@@ -117,9 +117,9 @@
     ]
    },
    "leanto_seen": {
-    "px": 43661,
+    "px": 43511,
     "h_px": 292,
-    "w_px": 609,
+    "w_px": 610,
     "red_on_empty": false,
     "hero_h_px": 147,
     "h_floor_derived": 80,
@@ -130,9 +130,9 @@
     ]
    },
    "pad_seen": {
-    "px": 10901,
-    "h_px": 152,
-    "w_px": 361,
+    "px": 10252,
+    "h_px": 88,
+    "w_px": 341,
     "red_on_empty": false,
     "hero_h_px": 147,
     "h_floor_derived": 20,
@@ -234,9 +234,9 @@
     ]
    },
    "dress_seen": {
-    "px": 939,
-    "h_px": 137,
-    "w_px": 208,
+    "px": 2437,
+    "h_px": 151,
+    "w_px": 314,
     "red_on_empty": false,
     "hero_h_px": 116,
     "h_floor_derived": 23,
@@ -247,15 +247,15 @@
     ]
    },
    "open_front": {
-    "open_rows": 65,
-    "open_row_frac": 0.5752,
+    "open_rows": 60,
+    "open_row_frac": 0.531,
     "band_note": "rows 45%-86% down the silhouette: under the eave and above the pad. The 30% start watermillgen used would sit in this shed's ROOF, because the 4.95 m sign post makes the silhouette much taller than the shed - the band is moved for that reason and not to make a number pass.",
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 47816,
-    "hole_px": 23647,
-    "hole_frac": 0.3309,
+    "silhouette_px": 48395,
+    "hole_px": 23068,
+    "hole_frac": 0.3228,
     "red_on_empty": false
    },
    "see_through_cap": 0.55,
@@ -263,32 +263,32 @@
     "front": {
      "opaque_px": 194097,
      "border_alpha_px": 0,
-     "subject_moved_px": 67489,
-     "hero_moved_px": 7457,
+     "subject_moved_px": 67837,
+     "hero_moved_px": 7450,
      "hero_h_px": 147,
      "hero_w_px": 144
     },
     "three_quarter": {
      "opaque_px": 153039,
      "border_alpha_px": 0,
-     "subject_moved_px": 45758,
-     "hero_moved_px": 4552,
+     "subject_moved_px": 45918,
+     "hero_moved_px": 4550,
      "hero_h_px": 116,
      "hero_w_px": 109
     },
     "side": {
      "opaque_px": 316127,
      "border_alpha_px": 0,
-     "subject_moved_px": 96156,
-     "hero_moved_px": 11947,
+     "subject_moved_px": 97567,
+     "hero_moved_px": 11950,
      "hero_h_px": 156,
      "hero_w_px": 416
     },
     "back": {
      "opaque_px": 213822,
      "border_alpha_px": 0,
-     "subject_moved_px": 79256,
-     "hero_moved_px": 7209,
+     "subject_moved_px": 79451,
+     "hero_moved_px": 7211,
      "hero_h_px": 141,
      "hero_w_px": 167
     }
@@ -309,24 +309,24 @@
    "front_line_gate_is_tautological_by_construction": true,
    "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen via watermillgen and KEPT because it catches a builder computing dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 5 (the banner support) are what can fail.",
    "dims_m": [
-    9.1263,
-    12.735,
+    9.715,
+    13.4277,
     7.3244
    ],
    "bounds_lo": [
-    -4.5631,
-    -6.385,
+    -4.87,
+    -6.6583,
     -0.0017
    ],
    "bounds_hi": [
-    4.5632,
-    6.35,
+    4.845,
+    6.7694,
     7.3227
    ],
    "base_dz_m": -0.0017,
-   "front_edge_y_m": -6.385,
-   "n_obj": 77,
-   "n_tri": 29116,
+   "front_edge_y_m": -6.6583,
+   "n_obj": 146,
+   "n_tri": 30008,
    "n_by_group": {
     "anvil": 0,
     "coals": 0,
@@ -341,7 +341,7 @@
     "plinth": 0,
     "iron": 0,
     "light": 0,
-    "dress": 6
+    "dress": 75
    },
    "door_leaf_x": [
     [
@@ -381,14 +381,14 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 5,
    "glb": "assets/buildings/town_workshop_t2.glb",
-   "glb_bytes": 1320556,
-   "glb_mb": 1.259,
+   "glb_bytes": 1463180,
+   "glb_mb": 1.395,
    "anvil_seen": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
+    "hero_h_px": 108,
     "h_floor_derived": 15,
     "asked_from": "front",
     "asked_az_el": [
@@ -401,7 +401,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
+    "hero_h_px": 108,
     "h_floor_derived": 6,
     "asked_from": "front",
     "asked_az_el": [
@@ -414,8 +414,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
-    "h_floor_derived": 34,
+    "hero_h_px": 108,
+    "h_floor_derived": 32,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -423,12 +423,12 @@
     ]
    },
    "gantry_seen": {
-    "px": 6054,
-    "h_px": 179,
-    "w_px": 233,
+    "px": 5416,
+    "h_px": 171,
+    "w_px": 221,
     "red_on_empty": false,
-    "hero_h_px": 114,
-    "h_floor_derived": 62,
+    "hero_h_px": 108,
+    "h_floor_derived": 59,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -440,8 +440,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
-    "h_floor_derived": 62,
+    "hero_h_px": 108,
+    "h_floor_derived": 59,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -453,7 +453,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
+    "hero_h_px": 108,
     "h_floor_derived": 15,
     "asked_from": "front",
     "asked_az_el": [
@@ -462,12 +462,12 @@
     ]
    },
    "gables_seen": {
-    "px": 58242,
-    "h_px": 325,
-    "w_px": 881,
+    "px": 53730,
+    "h_px": 313,
+    "w_px": 543,
     "red_on_empty": false,
-    "hero_h_px": 114,
-    "h_floor_derived": 39,
+    "hero_h_px": 108,
+    "h_floor_derived": 37,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -475,12 +475,12 @@
     ]
    },
    "flues_seen": {
-    "px": 3927,
-    "h_px": 77,
-    "w_px": 173,
+    "px": 3595,
+    "h_px": 74,
+    "w_px": 196,
     "red_on_empty": false,
-    "hero_h_px": 84,
-    "h_floor_derived": 33,
+    "hero_h_px": 80,
+    "h_floor_derived": 32,
     "asked_from": "three_quarter",
     "asked_az_el": [
      38.0,
@@ -492,8 +492,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
-    "h_floor_derived": 31,
+    "hero_h_px": 108,
+    "h_floor_derived": 30,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -505,8 +505,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 98,
-    "h_floor_derived": 29,
+    "hero_h_px": 95,
+    "h_floor_derived": 28,
     "asked_from": "side",
     "asked_az_el": [
      90.0,
@@ -518,7 +518,7 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 98,
+    "hero_h_px": 95,
     "h_floor_derived": 17,
     "asked_from": "side",
     "asked_az_el": [
@@ -531,8 +531,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
-    "h_floor_derived": 31,
+    "hero_h_px": 108,
+    "h_floor_derived": 30,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -544,8 +544,8 @@
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 114,
-    "h_floor_derived": 9,
+    "hero_h_px": 108,
+    "h_floor_derived": 8,
     "asked_from": "front",
     "asked_az_el": [
      0.0,
@@ -553,11 +553,11 @@
     ]
    },
    "dress_seen": {
-    "px": 2078,
-    "h_px": 139,
-    "w_px": 325,
+    "px": 3395,
+    "h_px": 142,
+    "w_px": 310,
     "red_on_empty": false,
-    "hero_h_px": 84,
+    "hero_h_px": 80,
     "h_floor_derived": 16,
     "asked_from": "three_quarter",
     "asked_az_el": [
@@ -566,44 +566,44 @@
     ]
    },
    "solidity_front": {
-    "silhouette_px": 77478,
-    "hole_px": 15108,
-    "hole_frac": 0.1632,
+    "silhouette_px": 71899,
+    "hole_px": 13697,
+    "hole_frac": 0.16,
     "red_on_empty": false
    },
    "see_through_cap": 0.3,
    "views": {
     "front": {
-     "opaque_px": 243126,
+     "opaque_px": 236423,
      "border_alpha_px": 0,
-     "subject_moved_px": 121627,
-     "hero_moved_px": 4350,
-     "hero_h_px": 114,
-     "hero_w_px": 128
+     "subject_moved_px": 112288,
+     "hero_moved_px": 4210,
+     "hero_h_px": 108,
+     "hero_w_px": 76
     },
     "three_quarter": {
-     "opaque_px": 172608,
+     "opaque_px": 168772,
      "border_alpha_px": 0,
-     "subject_moved_px": 87464,
-     "hero_moved_px": 2457,
-     "hero_h_px": 84,
-     "hero_w_px": 81
+     "subject_moved_px": 81192,
+     "hero_moved_px": 2237,
+     "hero_h_px": 80,
+     "hero_w_px": 73
     },
     "side": {
-     "opaque_px": 298678,
+     "opaque_px": 292206,
      "border_alpha_px": 0,
-     "subject_moved_px": 178106,
-     "hero_moved_px": 6631,
-     "hero_h_px": 98,
-     "hero_w_px": 252
+     "subject_moved_px": 166808,
+     "hero_moved_px": 5207,
+     "hero_h_px": 95,
+     "hero_w_px": 229
     },
     "back": {
-     "opaque_px": 241350,
+     "opaque_px": 234822,
      "border_alpha_px": 0,
-     "subject_moved_px": 112366,
-     "hero_moved_px": 3880,
-     "hero_h_px": 106,
-     "hero_w_px": 83
+     "subject_moved_px": 103195,
+     "hero_moved_px": 3557,
+     "hero_h_px": 102,
+     "hero_w_px": 88
     }
    }
   },
@@ -643,8 +643,8 @@
    ],
    "base_dz_m": 0.0,
    "front_edge_y_m": -7.0151,
-   "n_obj": 155,
-   "n_tri": 52218,
+   "n_obj": 218,
+   "n_tri": 52970,
    "n_by_group": {
     "anvil": 0,
     "coals": 0,
@@ -659,7 +659,7 @@
     "plinth": 2,
     "iron": 13,
     "light": 8,
-    "dress": 12
+    "dress": 75
    },
    "door_leaf_x": [
     [
@@ -683,8 +683,8 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_workshop_t3.glb",
-   "glb_bytes": 1984912,
-   "glb_mb": 1.893,
+   "glb_bytes": 2102216,
+   "glb_mb": 2.005,
    "anvil_seen": {
     "px": -1,
     "h_px": -1,
@@ -725,7 +725,7 @@
     ]
    },
    "gantry_seen": {
-    "px": 6141,
+    "px": 6146,
     "h_px": 169,
     "w_px": 247,
     "red_on_empty": false,
@@ -777,8 +777,8 @@
     ]
    },
    "flues_seen": {
-    "px": 2072,
-    "h_px": 54,
+    "px": 2080,
+    "h_px": 53,
     "w_px": 128,
     "red_on_empty": false,
     "hero_h_px": 77,
@@ -790,7 +790,7 @@
     ]
    },
    "shopfront_seen": {
-    "px": 12430,
+    "px": 12427,
     "h_px": 101,
     "w_px": 273,
     "red_on_empty": false,
@@ -803,7 +803,7 @@
     ]
    },
    "yard_seen": {
-    "px": 26408,
+    "px": 26418,
     "h_px": 153,
     "w_px": 429,
     "red_on_empty": false,
@@ -816,7 +816,7 @@
     ]
    },
    "plinth_seen": {
-    "px": 14799,
+    "px": 14316,
     "h_px": 72,
     "w_px": 485,
     "red_on_empty": false,
@@ -829,7 +829,7 @@
     ]
    },
    "iron_seen": {
-    "px": 726,
+    "px": 731,
     "h_px": 76,
     "w_px": 64,
     "red_on_empty": false,
@@ -855,7 +855,7 @@
     ]
    },
    "dress_seen": {
-    "px": 3529,
+    "px": 3522,
     "h_px": 151,
     "w_px": 336,
     "red_on_empty": false,
@@ -868,9 +868,9 @@
     ]
    },
    "solidity_front": {
-    "silhouette_px": 134086,
-    "hole_px": 309,
-    "hole_frac": 0.0023,
+    "silhouette_px": 135351,
+    "hole_px": 373,
+    "hole_frac": 0.0027,
     "red_on_empty": false
    },
    "see_through_cap": 0.22,
@@ -878,34 +878,34 @@
     "front": {
      "opaque_px": 300360,
      "border_alpha_px": 0,
-     "subject_moved_px": 197798,
-     "hero_moved_px": 3737,
+     "subject_moved_px": 197803,
+     "hero_moved_px": 3739,
      "hero_h_px": 105,
      "hero_w_px": 187
     },
     "three_quarter": {
      "opaque_px": 216106,
      "border_alpha_px": 0,
-     "subject_moved_px": 134593,
-     "hero_moved_px": 2106,
+     "subject_moved_px": 134732,
+     "hero_moved_px": 2093,
      "hero_h_px": 77,
-     "hero_w_px": 72
+     "hero_w_px": 65
     },
     "side": {
      "opaque_px": 400222,
      "border_alpha_px": 0,
-     "subject_moved_px": 288527,
-     "hero_moved_px": 5293,
+     "subject_moved_px": 288691,
+     "hero_moved_px": 5292,
      "hero_h_px": 91,
-     "hero_w_px": 240
+     "hero_w_px": 229
     },
     "back": {
      "opaque_px": 299877,
      "border_alpha_px": 0,
-     "subject_moved_px": 191573,
-     "hero_moved_px": 3520,
+     "subject_moved_px": 191730,
+     "hero_moved_px": 3521,
      "hero_h_px": 195,
-     "hero_w_px": 89
+     "hero_w_px": 90
     }
    }
   }
@@ -981,8 +981,8 @@
  "lattice": "lm_workshop carries FIVE Wall_Plaster_WoodGrid. NO tier here places it; the upper bays take backed windows under the companion rule. This does not fix the landmark - that defect is still open and still this lane's.",
  "sheet": {
   "path": "renders/art/town/workshop/_tiers_side_by_side.png",
-  "opaque_px": 436766,
-  "subject_moved_px": 332601,
+  "opaque_px": 431619,
+  "subject_moved_px": 326706,
   "border_alpha_px": 0,
   "label_px": {
    "workshop_t1": 3540,
@@ -991,19 +991,19 @@
   },
   "silhouette": {
    "workshop_t1": {
-    "px": 25638,
-    "h_px": 198,
-    "w_px": 259
+    "px": 25486,
+    "h_px": 197,
+    "w_px": 257
    },
    "workshop_t2": {
-    "px": 89670,
-    "h_px": 295,
-    "w_px": 412
+    "px": 88404,
+    "h_px": 293,
+    "w_px": 408
    },
    "workshop_t3": {
-    "px": 161373,
-    "h_px": 500,
-    "w_px": 472
+    "px": 158211,
+    "h_px": 495,
+    "w_px": 468
    }
   },
   "spans": [
@@ -1015,12 +1015,12 @@
    [
     "workshop_t2",
     10.84,
-    19.966
+    20.555
    ],
    [
     "workshop_t3",
-    24.466,
-    34.418
+    25.055,
+    35.007
    ]
   ]
  },

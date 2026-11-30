@@ -1,3 +1,12 @@
+## C-302 - 2026-11-30 15:3x CT - PHASE2_WORDS THIN POOLS TOPPED UP (CONTENT)
+- Row: TTN#25 CONTENT -> C-302 "top-up the thinnest phase2_words pools once the reader lands. The Freeze: closing and thickening only, no new keys." Reader (S221) not yet on origin when I ran; the edit is data only and dead until wired, so I thickened now rather than stand down (standing order 3).
+- ADDED +67 lines, appended inside 21 existing pools in phase2_words that had 1-3 lines: ascent.chronicle_reached/came_back, errand.level_changed/interrupted/waits_below/no_order/gold_held, carry.encumbered/pickup/over_capacity/dropped_stays/come_back/greed, vault.inventory (1 -> 5), stone.shatters, upgrade_poll.opens/rules/closes/credit/plaque/shows/ceiling. Every pool now has 3+ (most 5-6). Tokens only those listed in the phase2_words _note. phase2_words_alt2 untouched, not wired.
+- Plus `_note_c302` at top level (zero-hit by design).
+- Additive only: every pre-existing key and list entry compares equal after json round-trip. All 15 data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. S221 wires the phase2_words reader; these lines flow through it. Nobody wires _note_c302.
+- Clock: Windows time 2026-11-30 15:22 CT at start.
+
 ## C-300 - 2026-11-30 13:4x CT - SHADOW HALL THIN POOLS TOPPED UP (CONTENT)
 - Row: TTN#23 CONTENT -> C-300 "write content for shadow_hall or onramp (both unread, closing dead-data)". Both keys were already complete (C-255, C-257); the dead part is the missing reader, not missing words. Under The Freeze I added no new key and instead topped up the thinnest shadow_hall pools.
 - ADDED +41 lines, all appended inside existing lists in shadow_hall: crime_chronicle caught (+1 x5 crimes) and escaped (+1 x4, smuggle +2, 1 -> 3), jail (enter, idle x2, confiscate, release, safe_house +1; stored_safe +2, 1 -> 3), detection x4, guild_switch (5 lists), bounty x5, npc_refusal (7 trades + returned). Tokens {hero} {shop} only. Plain voice.

@@ -1,581 +1,242 @@
-"""stablestiergen - STABLES TIER LADDER: t1, t2, t3.
+"""stablestiergen v2 - STABLES TIER LADDER t1,t2,t3 on the CORRECTED Z-UP 2 m GRID (template: guildtiergen.py v2)
 
-  blender -b -noaudio -P tools/art/stablestiergen.py -- --repo <repo> [--px 1024]
-                                                        [--only stables_t1]
+  blender -b -noaudio -P tools/art/stablestiergen.py -- --repo <repo> [--px 1024] [--only stables_t1]
 
-30 Nov 2026, ~00:50 CST. Art lane.
+30 Nov 2026 CST. Art lane. Replaces the v1 stables (5491f74c) which assumed Y-up and rendered as a heap.
 
 WHAT I CHECKED FOR FIRST
-------------------------
-1. garrison_works.stable_yard tiers from lore_lines.json:
-   t1 "The Tie Rail" - a rail and a water trough. Horses stand in the open.
-   t2 "The Stable" - four stalls under a roof, hay in the loft.
-   t3 "The Stable Yard" - cobbled yard, a dozen stalls, a farrier on the corner.
-2. FOOTPRINT from bellmire.json: stables plot 9.48 x 9.94 m.
-3. MATERIAL NAMES: town.gd _dress() replaces by name. Must use KIT_MAT_NAMES.
-4. DOOR MARKER: town.gd finds door by child named Door_*, takes greatest z.
-5. ROOF TINT: MI_RoundTiles carries the district livery.
-6. WEAR IS A VARIABLE (art rule 2):
-   t1 = OPEN. Posts, rail, trough. No walls. Maybe a lean-to shelter. POOR.
-   t2 = ROOFED. Walls on three sides, wooden fence front, tiled roof. SOUND.
-   t3 = PROSPEROUS. Stone walls, cobbled yard, iron fittings, broader. PROUD.
-
-PIVOT CONTRACT: all three tiers share ONE pivot: footprint centre X/Y, ground z=0.
+1. Guild ladder note: MegaKit FBX imports Z-UP in Blender 5.2, walls 2 m wide, 3.12 m tall, outer face -Y.
+   Game front (+Z) == Blender -Y. glTF export maps (x,y,z)->(x,z,-y). Door_* marker at y=-4.2 => glTF z +4.2.
+2. Lore (garrison_works.stable_yard): t1 "The Tie Rail" rail + trough, horses in the open;
+   t2 "The Stable" four stalls under a roof, hay in loft; t3 "The Stable Yard" cobbled yard, a dozen stalls, farrier.
+3. Plot 9.48 x 9.94 m. Body 8 x 8 m (4 wall pieces wide, 4 deep) leaves a front yard margin.
+4. WEAR: t1 open lean-to, poor. t2 plaster, tiled roof, open fenced bays. t3 stone, arched doors, cobbled yard, farrier.
+5. Gate: blank, border, AND too-small (>6%) - and I LOOK at the renders.
 """
-import bpy, bmesh, sys, os, json, math
-from mathutils import Vector, Matrix
+import bpy, bmesh, sys, os, math
+from mathutils import Vector
 import numpy as np
 
-# ---------------------------------------------------------------- args
-def _args():
-    return sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+def _args(): return sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 def arg(n, d=None):
-    a = _args(); return a[a.index(n)+1] if n in a else d
-def flag(n):
-    return n in _args()
-
-REPO = arg("--repo", r"C:\hd adventure\bellmire-art")
-PX   = int(arg("--px", "1024"))
-ONLY = arg("--only")
-
-OUTDIR = os.path.join(REPO, "assets", "buildings")
-RDIR   = os.path.join(REPO, "renders", "art", "town", "stables_tiers")
-os.makedirs(RDIR, exist_ok=True)
-
-MEGAKIT = os.path.join(r"C:\hd adventure\_packs\Medieval_Village_MegaKit",
-                       r"Medieval Village MegaKit[Standard]\FBX")
-
-HERO = os.path.join(REPO, "addons", "kaykit_character_pack_adventures",
-                    "Characters", "gltf", "Knight.glb")
-BODY = {"Knight_Body", "Knight_Head", "Knight_Helmet", "Knight_ArmLeft",
-        "Knight_ArmRight", "Knight_LegLeft", "Knight_LegRight", "Knight_Cape"}
-
-KIT_MATS = {"MI_Brick","MI_UnevenBrick","MI_Plaster","MI_RockTrim","MI_RoundTiles",
-            "MI_WoodTrim","MI_WoodTrim_Wear","MI_WindowGlass","MI_MetalOrnaments",
-            "MI_Vine","MI_Cobble","MI_Grass","MI_Dirt"}
-
-PLOT = {"half_x": 4.74, "half_z": 4.97}  # stables plot
-
-# ---------------------------------------------------------------- helpers
-
+    a=_args(); return a[a.index(n)+1] if n in a else d
+REPO=arg("--repo", r"C:\hd adventure\bellmire-art"); PX=int(arg("--px","1024")); ONLY=arg("--only")
+OUTDIR=os.path.join(REPO,"assets","buildings"); RDIR=os.path.join(REPO,"renders","art","town","stables_tiers")
+os.makedirs(RDIR,exist_ok=True)
+MEGAKIT=os.path.join(r"C:\hd adventure\_packs\Medieval_Village_MegaKit", r"Medieval Village MegaKit[Standard]\FBX")
+HERO=os.path.join(REPO,"addons","kaykit_character_pack_adventures","Characters","gltf","Knight.glb")
+BODY={"Knight_Body","Knight_Head","Knight_Helmet","Knight_ArmLeft","Knight_ArmRight","Knight_LegLeft","Knight_LegRight","Knight_Cape"}
+TINT={"MI_Brick":(.50,.44,.40),"MI_UnevenBrick":(.52,.47,.42),"MI_Plaster":(.86,.80,.68),"MI_RockTrim":(.45,.43,.40),
+"MI_RoundTiles":(.55,.27,.20),"MI_WoodTrim":(.38,.26,.15),"MI_WoodTrim_Wear":(.30,.21,.13),"MI_WindowGlass":(.45,.60,.70),
+"MI_MetalOrnaments":(.16,.16,.18),"MI_Vine":(.2,.4,.15),"MI_Cobble":(.46,.44,.40),"MI_Grass":(.2,.35,.12),"MI_Dirt":(.35,.25,.15),
+"MI_Hay":(.78,.66,.28),"MI_Water":(.25,.38,.5)}
+KIT=set(TINT)
+PLOT=(9.48,9.94)
+H=3.123
+NOCLEAR=False
 def clear_scene():
-    for c in bpy.data.collections:
-        for o in list(c.objects):
-            bpy.data.objects.remove(o, do_unlink=True)
-    for o in list(bpy.data.objects):
-        bpy.data.objects.remove(o, do_unlink=True)
+    if NOCLEAR: return
+    for o in list(bpy.data.objects): bpy.data.objects.remove(o,do_unlink=True)
     for m in list(bpy.data.meshes):
-        if m.users == 0: bpy.data.meshes.remove(m)
-    for m in list(bpy.data.materials):
-        if m.users == 0: bpy.data.materials.remove(m)
-    for i in list(bpy.data.images):
-        if i.users == 0: bpy.data.images.remove(i)
+        if m.users==0: bpy.data.meshes.remove(m)
 
-def import_fbx(name, x=0, y=0, z=0, rz=0, sx=1, sy=1, sz=1):
-    path = os.path.join(MEGAKIT, name + ".fbx")
-    if not os.path.exists(path):
-        print(f"WARNING: {path} not found")
-        return []
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.fbx(filepath=path)
-    new = [o for o in bpy.data.objects if o not in before]
-    rz_rad = math.radians(rz)
+def put(name,x=0,y=0,z=0,rz=0):
+    p=os.path.join(MEGAKIT,name+".fbx"); assert os.path.exists(p),"MISSING PIECE "+name
+    before=set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=p)
+    new=[o for o in bpy.data.objects if o not in before]
     for o in new:
         if o.parent is None:
-            o.location = (o.location.x + x, o.location.y + y, o.location.z + z)
-            if rz != 0:
-                o.rotation_euler.y += rz_rad
-            if sx != 1 or sy != 1 or sz != 1:
-                o.scale = (o.scale.x*sx, o.scale.y*sy, o.scale.z*sz)
-    bpy.context.view_layer.update()
-    return new
+            o.rotation_euler.z+=math.radians(rz); o.location=(x,y,z)
+    bpy.context.view_layer.update(); return new
 
 def rename_materials():
-    for mat in bpy.data.materials:
-        base = mat.name.split(".")[0]
-        if base in KIT_MATS:
-            mat.name = base
+    for m in bpy.data.materials:
+        b=m.name.split(".")[0]
+        if b in KIT: m.name=b
+def tint():
+    for m in bpy.data.materials:
+        c=TINT.get(m.name.split(".")[0])
+        if c is None: continue
+        m.use_nodes=True; nt=m.node_tree; bs=nt.nodes.get("Principled BSDF")
+        if bs:
+            for l in list(bs.inputs["Base Color"].links): nt.links.remove(l)
+            bs.inputs["Base Color"].default_value=(*c,1)
+def mat(n):
+    m=bpy.data.materials.get(n)
+    if m is None: m=bpy.data.materials.new(n); m.use_nodes=True
+    return m
+def box(name,cx,cy,cz,sx,sy,sz,mn="MI_WoodTrim",rz=0):
+    bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1.0); me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o)
+    o.scale=(sx,sy,sz); o.location=(cx,cy,cz); o.rotation_euler.z=math.radians(rz); me.materials.append(mat(mn)); return o
+def post(x,y,h,r=0.08,mn="MI_WoodTrim"): return box("Post",x,y,h/2,2*r,2*r,h,mn)
+def door_marker(y,name):
+    bm=bmesh.new(); bmesh.ops.create_cube(bm,size=0.1); me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); o.location=(0,y,0); o.hide_render=True
 
-def add_door_marker(x, y, z, name="Door_Stables"):
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=0.1)
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.location = (x, y, z)
-    obj.hide_render = True
-    return obj
+XS=(-3,-1,1,3); YS=(-3,-1,1,3)
+def walls(kind,z0=0.0,front=None,back=True,sides=True,thin=()):
+    W="Wall_UnevenBrick" if kind=="brick" else "Wall_Plaster"
+    if front:
+        for x in XS: put(f"{W}_{front.get(x,'Straight')}",x,-4,z0,0)
+    if back:
+        for x in XS: put(f"{W}_Straight",x,4,z0,180)
+    if sides:
+        for y in YS:
+            for sx,rz in ((-4,-90),(4,90)):
+                v="Window_Thin_Round" if y in thin else "Straight"
+                put(f"{W}_{v}",sx,y,z0,rz)
+                if y in thin: put("Window_Thin_Round1",sx,y,z0,rz)
+    cn="Corner_Exterior_Brick" if kind=="brick" else "Corner_Exterior_Wood"
+    cs=[]
+    if back: cs+= [(4,4,180),(-4,4,-90)]
+    if front: cs+= [(-4,-4,0),(4,-4,90)]
+    for cx,cy,r in cs: put(cn,cx,cy,z0,r)
+def floors(name,ys=YS,z0=0.0):
+    for x in XS:
+        for y in ys: put(name,x,y,z0)
 
-def aim_camera(target_centre, distance=15.0, az=22, el=17):
-    cam = bpy.data.cameras.get("Camera")
-    if cam is None:
-        cam = bpy.data.cameras.new("Camera")
-    cam_obj = bpy.data.objects.get("Camera")
-    if cam_obj is None:
-        cam_obj = bpy.data.objects.new("Camera", cam)
-        bpy.context.scene.collection.objects.link(cam_obj)
-    bpy.context.scene.camera = cam_obj
-    az_r = math.radians(az)
-    el_r = math.radians(el)
-    cx, cy, cz = target_centre
-    dx = distance * math.cos(el_r) * math.sin(az_r)
-    dy = distance * math.sin(el_r)
-    dz = distance * math.cos(el_r) * math.cos(az_r)
-    cam_obj.location = (cx + dx, cy + dy, cz + dz)
-    direction = Vector(target_centre) - cam_obj.location
-    rot_quat = direction.to_track_quat('-Z', 'Y')
-    cam_obj.rotation_euler = rot_quat.to_euler()
-    cam.type = 'PERSP'
-    cam.lens = 50
-    return cam_obj
-
-def setup_light():
-    light = bpy.data.lights.get("Sun")
-    if light is None:
-        light = bpy.data.lights.new("Sun", 'SUN')
-    light.energy = 3.0
-    light_obj = bpy.data.objects.get("Sun")
-    if light_obj is None:
-        light_obj = bpy.data.objects.new("Sun", light)
-        bpy.context.scene.collection.objects.link(light_obj)
-    light_obj.rotation_euler = (math.radians(50), math.radians(10), math.radians(30))
-    return light_obj
-
-def setup_render(px=1024):
-    bpy.context.scene.render.engine = 'BLENDER_EEVEE'
-    bpy.context.scene.render.resolution_x = px
-    bpy.context.scene.render.resolution_y = px
-    bpy.context.scene.render.film_transparent = True
-    bpy.context.scene.render.image_settings.file_format = 'PNG'
-    bpy.context.scene.render.image_settings.color_mode = 'RGBA'
-
-def render_to(path):
-    bpy.context.scene.render.filepath = path
-    bpy.ops.render.render(write_still=True)
-    img = bpy.data.images.load(path if path.endswith(".png") else path + ".png")
-    px_data = np.array(img.pixels[:]).reshape(-1, 4)
-    alpha = px_data[:, 3]
-    opaque = int(np.sum(alpha > 0.01))
-    total = len(alpha)
-    w = img.size[0]
-    h = img.size[1]
-    border_opaque = 0
-    for yy in range(h):
-        for xx in range(w):
-            if xx == 0 or xx == w-1 or yy == 0 or yy == h-1:
-                idx = yy * w + xx
-                if alpha[idx] > 0.01:
-                    border_opaque += 1
-    print(f"RENDER: {path}")
-    print(f"  opaque pixels: {opaque:,} / {total:,} ({100*opaque/total:.1f}%)")
-    print(f"  border opaque: {border_opaque}")
-    assert opaque > 100, f"BLANK CHECK FAILED: only {opaque} opaque pixels"
-    assert border_opaque == 0, f"BORDER CHECK FAILED: {border_opaque} opaque border pixels"
-    bpy.data.images.remove(img)
-    return opaque
-
-def add_hero(dx):
-    before = set(bpy.data.objects)
-    bpy.ops.import_scene.gltf(filepath=HERO)
-    new = [o for o in bpy.data.objects if o not in before]
-    meshes = [o for o in new if o.type == 'MESH']
-    arm = next((o for o in new if o.type == 'ARMATURE'), None)
-    if arm is not None and "Idle" in bpy.data.actions:
-        if arm.animation_data is None:
-            arm.animation_data_create()
-        arm.animation_data.action = bpy.data.actions["Idle"]
-        bpy.context.scene.frame_set(1)
-    for o in meshes:
-        if o.name.split(".")[0] not in BODY:
-            o.hide_render = True
-    for o in [o for o in new if o.parent is None]:
-        o.location = (o.location.x + dx, o.location.y, o.location.z)
-    bpy.context.view_layer.update()
-    return new
-
-def make_ground_plane(mat_name, size_x=8.0, size_z=8.0, y_off=-0.01):
-    """Add a ground plane with a kit material for context."""
-    bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=1.0)
-    mesh = bpy.data.meshes.new("GroundPlane")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new("GroundPlane", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.scale = (size_x, size_z, 1.0)
-    obj.location = (0, y_off, 0)
-    obj.rotation_euler = (math.radians(90), 0, 0)
-    mat = bpy.data.materials.get(mat_name)
-    if mat is None:
-        mat = bpy.data.materials.new(mat_name)
-        mat.use_nodes = True
-        bsdf = mat.node_tree.nodes.get("Principled BSDF")
-        if bsdf:
-            if mat_name == "MI_Dirt":
-                bsdf.inputs["Base Color"].default_value = (0.35, 0.25, 0.15, 1.0)
-            elif mat_name == "MI_Cobble":
-                bsdf.inputs["Base Color"].default_value = (0.45, 0.42, 0.38, 1.0)
-            elif mat_name == "MI_Grass":
-                bsdf.inputs["Base Color"].default_value = (0.2, 0.35, 0.12, 1.0)
-    obj.data.materials.append(mat)
-    return obj
-
-def make_post(x, y, z, height=3.0, radius=0.08, mat_name="MI_WoodTrim"):
-    """Procedural wooden post."""
-    bm = bmesh.new()
-    bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=radius, radius2=radius, depth=height)
-    mesh = bpy.data.meshes.new(f"Post_{x:.0f}_{z:.0f}")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(f"Post_{x:.0f}_{z:.0f}", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.location = (x, y + height/2, z)
-    mat = bpy.data.materials.get(mat_name)
-    if mat is None:
-        mat = bpy.data.materials.new(mat_name)
-        mat.use_nodes = True
-        bsdf = mat.node_tree.nodes.get("Principled BSDF")
-        if bsdf:
-            bsdf.inputs["Base Color"].default_value = (0.3, 0.2, 0.1, 1.0)
-    obj.data.materials.append(mat)
-    return obj
-
-def make_rail(x1, z1, x2, z2, y=0.9, mat_name="MI_WoodTrim"):
-    """Procedural wooden rail between two points."""
-    dx = x2 - x1
-    dz = z2 - z1
-    length = math.sqrt(dx*dx + dz*dz)
-    bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
-    mesh = bpy.data.meshes.new(f"Rail")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(f"Rail", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.scale = (length, 0.06, 0.06)
-    obj.location = ((x1+x2)/2, y, (z1+z2)/2)
-    angle = math.atan2(dz, dx)
-    obj.rotation_euler = (0, -angle, 0)
-    mat = bpy.data.materials.get(mat_name)
-    if mat is None:
-        mat = bpy.data.materials.new(mat_name)
-        mat.use_nodes = True
-        bsdf = mat.node_tree.nodes.get("Principled BSDF")
-        if bsdf:
-            bsdf.inputs["Base Color"].default_value = (0.3, 0.2, 0.1, 1.0)
-    obj.data.materials.append(mat)
-    return obj
-
-def make_trough(x, y, z, mat_name="MI_WoodTrim"):
-    """Procedural water trough - a box with hollowed top."""
-    bm = bmesh.new()
-    # Outer box
-    bmesh.ops.create_cube(bm, size=1.0)
-    for v in bm.verts:
-        v.co.x *= 1.2
-        v.co.y *= 0.4
-        v.co.z *= 0.5
-    mesh = bpy.data.meshes.new("Trough")
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new("Trough", mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.location = (x, y + 0.3, z)
-    mat = bpy.data.materials.get(mat_name)
-    if mat is None:
-        mat = bpy.data.materials.new(mat_name)
-        mat.use_nodes = True
-        bsdf = mat.node_tree.nodes.get("Principled BSDF")
-        if bsdf:
-            bsdf.inputs["Base Color"].default_value = (0.3, 0.2, 0.1, 1.0)
-    obj.data.materials.append(mat)
-    return obj
-
-# ---------------------------------------------------------------- builders
+def trough(x,y,l=2.0):
+    box("Trough",x,y,0.35,l,0.5,0.7); box("Water",x,y,0.66,l-0.2,0.34,0.06,"MI_Water")
+def hay(x,y,sx=1.0,sy=0.8,sz=0.6): return box("Hay",x,y,sz/2,sx,sy,sz,"MI_Hay")
+def rail(x0,x1,y,h=1.1):
+    n=int(round((x1-x0)/2.0))
+    for i in range(n+1): post(x0+i*(x1-x0)/n,y,h+0.2,0.07)
+    for z in (h,h*0.55): box("Rail",(x0+x1)/2,y,z,x1-x0,0.07,0.09)
 
 def stables_t1():
-    """T1 - THE TIE RAIL. A rail, posts and a water trough. OPEN.
-    'Horses stand in the open and the rain does not ask permission.'
-    4 posts, 2 rails (one high, one low), a trough. Dirt ground.
-    Small lean-to shelter on ONE side (back posts + a sloped roof piece)."""
+    """make-do: open lean-to over the rear half, back wall only, tie rail + trough in the yard."""
     clear_scene()
-
-    # Ground: dirt
-    make_ground_plane("MI_Dirt", size_x=4.5, size_z=4.5)
-
-    # 4 front posts for the tie rail (the main feature)
-    for xp in [-3.0, -1.0, 1.0, 3.0]:
-        make_post(xp, 0, 3.5, height=2.0)
-
-    # High rail (tie rail proper)
-    make_rail(-3.0, 3.5, 3.0, 3.5, y=1.0)
-
-    # Low rail
-    make_rail(-3.0, 3.5, 3.0, 3.5, y=0.5)
-
-    # Water trough near the rail
-    make_trough(2.0, 0, 2.5)
-
-    # Back shelter: 4 taller posts + a lean-to roof
-    for xp in [-3.0, 3.0]:
-        make_post(xp, 0, -3.5, height=3.5)
-        make_post(xp, 0, -1.0, height=2.5)
-
-    # Lean-to roof: use a Roof_Wooden_2x1 piece from kit if available, else procedural
-    # Try a wooden roof lean-to
-    import_fbx("Roof_Wooden_2x1", x=0.0, y=2.5, z=-2.25)
-
-    # Back fence (simple)
-    import_fbx("Prop_WoodenFence_Single", x=-2.0, z=-3.5)
-    import_fbx("Prop_WoodenFence_Single", x=0.0, z=-3.5)
-    import_fbx("Prop_WoodenFence_Single", x=2.0, z=-3.5)
-
-    # Side fences
-    import_fbx("Prop_WoodenFence_Single", x=-3.5, z=0.0, rz=90)
-    import_fbx("Prop_WoodenFence_Single", x=3.5, z=0.0, rz=90)
-
-    rename_materials()
-    add_door_marker(0.0, 0.0, 4.0, "Door_Stables_T1")
-
+    for x in XS: put("Wall_Plaster_Straight",x,4,0,180)       # back wall only
+    for x in XS:                                              # plain wood lean roof over rear 4 m, high at back
+        for y in (1.2,2.8): put("Roof_Wooden_2x1",x,y,2.4)
+    for x in (-4,4): post(x,0.0,2.6,0.1)
+    for x in (-2,0,2): post(x,0.0,2.6,0.1)
+    box("Beam",0,0,2.6,8.2,0.14,0.16)
+    hay(-2.5,3.0,1.6,0.9,0.7); hay(-1.2,3.2,0.9,0.7,0.5)
+    rail(-3.5,3.5,-3.2); trough(2.0,-2.4)
+    box("Bucket",-3.9,-2.4,0.15,0.35,0.35,0.3,"MI_WoodTrim_Wear")
+    rename_materials(); door_marker(-4.2,"Door_Stables_T1")
 
 def stables_t2():
-    """T2 - THE STABLE. Four stalls under a roof, hay in the loft.
-    'The captain's horse has the end stall.'
-    This is roughly the EXISTING stables mesh: walls on 3 sides, open front,
-    tiled roof. Sound construction."""
+    """sound: plaster on three sides, tiled roof, four stalls with fenced fronts."""
     clear_scene()
-
-    # This is basically the existing build_stables from specialgen.py
-    # Walls on back, left, right. Open front with fence.
-
-    # Back wall
-    import_fbx("Wall_UnevenBrick_Straight", x=-2.0, z=-4.0)
-    import_fbx("Wall_UnevenBrick_Straight", x=2.0, z=-4.0)
-
-    # Left wall
-    import_fbx("Wall_UnevenBrick_Straight", x=-4.0, z=-2.0, rz=90)
-    import_fbx("Wall_UnevenBrick_Straight", x=-4.0, z=2.0, rz=90)
-
-    # Right wall
-    import_fbx("Wall_UnevenBrick_Straight", x=4.0, z=-2.0, rz=-90)
-    import_fbx("Wall_UnevenBrick_Straight", x=4.0, z=2.0, rz=-90)
-
-    # Corners
-    for cx, cz in [(-4.0, -4.0), (4.0, -4.0), (-4.0, 4.0), (4.0, 4.0)]:
-        import_fbx("Corner_Exterior_Brick", x=cx, z=cz)
-
-    # Back door
-    import_fbx("Wall_UnevenBrick_Door_Round", x=0.0, z=-4.0)
-    import_fbx("Door_2_Round", x=0.0, z=-4.0)
-
-    # Front: wooden fence (open stalls)
-    import_fbx("Prop_WoodenFence_Single", x=-3.0, z=4.0)
-    import_fbx("Prop_WoodenFence_Single", x=-1.0, z=4.0)
-    import_fbx("Prop_WoodenFence_Single", x=1.0, z=4.0)
-    import_fbx("Prop_WoodenFence_Single", x=3.0, z=4.0)
-
-    # Roof - tiled
-    import_fbx("Roof_RoundTiles_8x8", x=0.0, y=3.12)
-
-    # Floor
-    import_fbx("Floor_Brick", x=-2.0)
-    import_fbx("Floor_Brick", x=2.0)
-
-    rename_materials()
-    add_door_marker(0.0, 0.0, 4.2, "Door_Stables_T2")
-
+    walls("plaster",0,front={-3:"Straight",3:"Straight"},back=True,sides=True,thin=(1,-1))
+    # open middle front: two posts + lintel
+    for x in (-2,2): post(x,-4,2.6,0.14)
+    box("Lintel",0,-4,2.75,4.2,0.2,0.3)
+    floors("Floor_WoodDark")
+    for x in (-1.6,-0.55,0.55,1.6): pass
+    for x in (-3,-1,1,3): box("StallDiv",x,2.0,0.55,0.08,3.2,1.1)   # four stalls along the back
+    for x in (-3.5,-1.5,0.5,2.5): hay(x+0.9,3.2,1.0,0.8,0.5)
+    rail(-2,2,-3.4,1.0)
+    trough(-2.8,-2.2,1.6)
+    put("Roof_RoundTiles_8x8",0,0,H)
+    put("Roof_Front_Brick8",0,-4,H,0); put("Roof_Front_Brick8",0,4,H,180)
+    put("Prop_Chimney",3,3,H)
+    rename_materials(); door_marker(-4.2,"Door_Stables_T2")
 
 def stables_t3():
-    """T3 - THE STABLE YARD. Cobbled yard, a dozen stalls, farrier on corner.
-    'The garrison rides out on sound horses.'
-    BIGGER footprint, stone walls, cobbled yard, iron fittings, a second wing."""
+    """proud: cut stone all round, arched doors, cobbled yard, iron fence, loft window, farrier at the corner."""
     clear_scene()
+    walls("brick",0,front={-3:"Window_Wide_Round",-1:"Door_Round",1:"Door_Round",3:"Window_Wide_Round"},back=True,sides=True,thin=(1,-1))
+    for x in (-1,1): put("Door_8_Round",x-0.5,-4,0,0)
+    for x in (-3,3): put("Window_Wide_Round1",x,-4,0,0)
+    floors("Floor_UnevenBrick")
+    for sx in (-5.5,0,5.5): pass
+    for x in (-3,-1,1,3):
+        for y in (-5,): put("Floor_UnevenBrick",x,y,0)       # cobbled yard apron
+    for x in (-3,-1,1,3): put("Floor_UnevenBrick",x,-6,0)
+    for x in (-3,-1,1,3): box("StallDiv",x,2.0,0.6,0.1,3.2,1.2)
+    for x in (-3.5,-1.5,0.5,2.5): hay(x+0.9,3.2,1.0,0.8,0.5)
+    put("Roof_RoundTiles_8x8",0,0,H)
+    put("Roof_Front_Brick8",0,-4,H,0); put("Roof_Front_Brick8",0,4,H,180)
+    put("Prop_Chimney",3,3,H); put("Prop_Chimney2",-3,3,H)
+    put("Prop_MetalFence_Ornament",-3,-6.9,0,0); put("Prop_MetalFence_Ornament",3,-6.9,0,0)
+    trough(-3.2,-4.9,1.8)
+    box("Anvil",4.6,-4.6,0.45,0.5,0.8,0.9,"MI_MetalOrnaments"); box("Forge",5.4,-4.9,0.5,0.9,0.9,1.0,"MI_RockTrim")
+    post(-4.3,-6.9,3.6,0.08); post(4.3,-6.9,3.6,0.08)
+    rename_materials(); door_marker(-6.9,"Door_Stables_T3")
 
-    # Main stable block: same as t2 but stone (UnevenBrick) walls
-    # Back wall
-    import_fbx("Wall_UnevenBrick_Straight", x=-2.0, z=-4.0)
-    import_fbx("Wall_UnevenBrick_Straight", x=2.0, z=-4.0)
-    import_fbx("Wall_UnevenBrick_Window_Thin_Round", x=-4.0, z=-4.0)
-    import_fbx("Window_Thin_Round1", x=-4.0, z=-4.0)
+BUILDERS={"stables_t1":stables_t1,"stables_t2":stables_t2,"stables_t3":stables_t3}
+ORDER=("stables_t1","stables_t2","stables_t3")
 
-    # Left wall (longer - main block)
-    import_fbx("Wall_UnevenBrick_Straight", x=-4.5, z=-2.0, rz=90)
-    import_fbx("Wall_UnevenBrick_Straight", x=-4.5, z=2.0, rz=90)
-
-    # Right wall
-    import_fbx("Wall_UnevenBrick_Straight", x=4.5, z=-2.0, rz=-90)
-    import_fbx("Wall_UnevenBrick_Straight", x=4.5, z=2.0, rz=-90)
-
-    # Corners - stone
-    for cx, cz in [(-4.5, -4.0), (4.5, -4.0), (-4.5, 4.0), (4.5, 4.0)]:
-        import_fbx("Corner_Exterior_Brick", x=cx, z=cz)
-
-    # Front: iron fences instead of wooden
-    import_fbx("Prop_MetalFence_Simple", x=-3.0, z=4.0)
-    import_fbx("Prop_MetalFence_Simple", x=-1.0, z=4.0)
-    import_fbx("Prop_MetalFence_Simple", x=1.0, z=4.0)
-    import_fbx("Prop_MetalFence_Simple", x=3.0, z=4.0)
-
-    # Roof - tiled, broader
-    import_fbx("Roof_RoundTiles_8x8", x=0.0, y=3.12)
-
-    # Floor - cobble (using Floor_UnevenBrick as cobble substitute)
-    import_fbx("Floor_UnevenBrick", x=-2.0)
-    import_fbx("Floor_UnevenBrick", x=2.0)
-
-    # Cobbled yard in front
-    import_fbx("Floor_UnevenBrick", x=-2.0, z=4.0)
-    import_fbx("Floor_UnevenBrick", x=2.0, z=4.0)
-
-    # Wagon (farrier's area)
-    import_fbx("Prop_Wagon", x=-3.5, z=3.0)
-
-    # Crate (tack storage)
-    import_fbx("Prop_Crate", x=3.5, z=3.0)
-
-    # Exterior border (stone edging around yard)
-    import_fbx("Prop_ExteriorBorder_Straight1", x=-2.0, z=5.0)
-    import_fbx("Prop_ExteriorBorder_Straight1", x=2.0, z=5.0)
-
-    rename_materials()
-    add_door_marker(0.0, 0.0, 4.5, "Door_Stables_T3")
-
-
-# ---------------------------------------------------------------- export & render
-
-def export_glb(name, outdir=OUTDIR):
-    # Hide ground plane and door markers for export
-    for o in bpy.data.objects:
-        if "GroundPlane" in o.name:
-            o.hide_render = True
-            o.hide_set(True)
-    path = os.path.join(outdir, name + ".glb")
-    bpy.ops.export_scene.gltf(
-        filepath=path,
-        export_format='GLB',
-        use_selection=False,
-        export_apply=True,
-        export_materials='EXPORT',
-        export_image_format='JPEG',
-    )
-    size = os.path.getsize(path)
-    print(f"EXPORTED: {path} ({size:,} bytes)")
-    return path
-
-def measure_bounds():
-    all_meshes = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render]
-    if not all_meshes:
-        return None, None
-    mins = [999, 999, 999]
-    maxs = [-999, -999, -999]
-    for o in all_meshes:
+def meshes(): return [o for o in bpy.data.objects if o.type=='MESH' and not o.hide_render and o.name!="Ground"]
+def bounds():
+    mn=[1e9]*3; mx=[-1e9]*3
+    for o in meshes():
         for c in o.bound_box:
-            wc = o.matrix_world @ Vector(c)
-            for i in range(3):
-                mins[i] = min(mins[i], wc[i])
-                maxs[i] = max(maxs[i], wc[i])
-    dims = [maxs[i] - mins[i] for i in range(3)]
-    centre = [(maxs[i] + mins[i]) / 2 for i in range(3)]
-    return dims, centre
-
-
-BUILDERS = {
-    "stables_t1": stables_t1,
-    "stables_t2": stables_t2,
-    "stables_t3": stables_t3,
-}
-ORDER = ("stables_t1", "stables_t2", "stables_t3")
-
+            w=o.matrix_world@Vector(c)
+            for i in range(3): mn[i]=min(mn[i],w[i]); mx[i]=max(mx[i],w[i])
+    return mn,mx
+def ground(cx,cy,mn_name,sx,sy):
+    bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=1,y_segments=1,size=1.0)
+    me=bpy.data.meshes.new("Ground"); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new("Ground",me); bpy.context.scene.collection.objects.link(o)
+    o.scale=(sx,sy,1); o.location=(cx,cy,-0.03); me.materials.append(mat(mn_name)); return o
+def cam(target,dist,az,el):
+    c=bpy.data.cameras.get("Cam") or bpy.data.cameras.new("Cam"); c.lens=50
+    o=bpy.data.objects.get("Cam") or bpy.data.objects.new("Cam",c)
+    if o.name not in bpy.context.scene.objects: bpy.context.scene.collection.objects.link(o)
+    a=math.radians(az); e=math.radians(el); tx,ty,tz=target
+    o.location=(tx+dist*math.cos(e)*math.sin(a), ty-dist*math.cos(e)*math.cos(a), tz+dist*math.sin(e))
+    o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler(); bpy.context.scene.camera=o
+def light():
+    l=bpy.data.lights.get("Sun") or bpy.data.lights.new("Sun",'SUN'); l.energy=4.0
+    o=bpy.data.objects.get("Sun") or bpy.data.objects.new("Sun",l)
+    if o.name not in bpy.context.scene.objects: bpy.context.scene.collection.objects.link(o)
+    o.rotation_euler=(math.radians(50),math.radians(10),math.radians(-35))
+def setup(px):
+    s=bpy.context.scene; s.render.engine='BLENDER_EEVEE'; s.render.resolution_x=px; s.render.resolution_y=px
+    s.render.film_transparent=True; s.render.image_settings.file_format='PNG'; s.render.image_settings.color_mode='RGBA'
+    w=bpy.data.worlds.new("W") if s.world is None else s.world; s.world=w; w.use_nodes=True
+    bg=w.node_tree.nodes.get("Background")
+    if bg: bg.inputs[0].default_value=(.6,.65,.7,1); bg.inputs[1].default_value=0.8
+def render_to(path,minfrac=0.06):
+    bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
+    img=bpy.data.images.load(path); a=np.array(img.pixels[:]).reshape(img.size[1],img.size[0],4)[:,:,3]
+    opaque=int((a>0.01).sum()); border=int((a[0]>0.01).sum()+(a[-1]>0.01).sum()+(a[:,0]>0.01).sum()+(a[:,-1]>0.01).sum())
+    frac=opaque/a.size; print(f"RENDER {os.path.basename(path)} opaque={opaque} ({100*frac:.1f}%) border={border}")
+    bpy.data.images.remove(img)
+    assert opaque>100,"BLANK"; assert border==0,"BORDER"; assert frac>minfrac,f"TOO SMALL {100*frac:.1f}%"
+def hero(x,y):
+    before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=HERO)
+    new=[o for o in bpy.data.objects if o not in before]
+    arm=next((o for o in new if o.type=='ARMATURE'),None)
+    if arm and "Idle" in bpy.data.actions:
+        arm.animation_data_create(); arm.animation_data.action=bpy.data.actions["Idle"]; bpy.context.scene.frame_set(1)
+    for o in new:
+        if o.type=='MESH' and o.name.split(".")[0] not in BODY: o.hide_render=True
+    for o in new:
+        if o.parent is None: o.location=(o.location.x+x,o.location.y+y,o.location.z)
+    bpy.context.view_layer.update(); return new
+def export(name):
+    p=os.path.join(OUTDIR,name+".glb")
+    bpy.ops.export_scene.gltf(filepath=p,export_format='GLB',use_selection=False,export_apply=True,export_materials='EXPORT',export_image_format='JPEG')
+    print("EXPORTED",p,os.path.getsize(p))
 def main():
-    setup_render(PX)
-    setup_light()
-
-    targets = [ONLY] if ONLY else list(ORDER)
-    all_results = {}
-
-    for key in targets:
-        if key not in BUILDERS:
-            print(f"UNKNOWN: {key}")
-            continue
-        print(f"\n{'='*60}")
-        print(f"BUILDING: town_{key}")
-        print(f"{'='*60}")
-
-        BUILDERS[key]()
-        bpy.context.view_layer.update()
-
-        dims, centre = measure_bounds()
-        if dims is None:
-            print(f"ERROR: no meshes for {key}")
-            continue
-
-        print(f"  DIMS: {dims[0]:.3f} x {dims[1]:.3f} x {dims[2]:.3f} m")
-        print(f"  CENTRE: {centre}")
-        print(f"  PLOT BUDGET: {PLOT['half_x']*2:.2f} x {PLOT['half_z']*2:.2f} m")
-
-        # Export GLB
-        glb_path = export_glb(f"town_{key}")
-        all_results[key] = {"glb": glb_path, "dims": dims, "centre": centre}
-
-        # Render proof shots
-        for view_name, az in [("front", 0), ("side", 90), ("back", 180)]:
-            aim_camera(centre, distance=28.0, az=az, el=17)
-            rpath = os.path.join(RDIR, f"town_{key}_{view_name}.png")
-            try:
-                render_to(rpath)
-            except AssertionError as e:
-                print(f"  RENDER GATE FAILED ({view_name}): {e}")
-
-        # Hero scale shot
-        hero_objs = add_hero(centre[0] + dims[0]/2 + 1.5)
-        aim_camera(centre, distance=30.0, az=22, el=17)
-        rpath = os.path.join(RDIR, f"town_{key}_hero.png")
-        try:
-            render_to(rpath)
-        except AssertionError as e:
-            print(f"  RENDER GATE FAILED (hero): {e}")
-        for o in hero_objs:
-            bpy.data.objects.remove(o, do_unlink=True)
-
-    # Side-by-side: render all three in one frame
-    if len(all_results) == 3:
-        print(f"\n{'='*60}")
-        print("SIDE-BY-SIDE TIER COMPARISON")
-        print(f"{'='*60}")
-        clear_scene()
-        setup_light()
-
-        spacing = 14.0
-        centres = []
-        for idx, key in enumerate(ORDER):
-            BUILDERS[key]()
-            # Move all objects to the right position
-            offset_x = (idx - 1) * spacing
+    global NOCLEAR
+    setup(PX); light(); res={}
+    for key in ([ONLY] if ONLY else ORDER):
+        BUILDERS[key](); tint(); light(); bpy.context.view_layer.update()
+        mn,mx=bounds(); dims=[mx[i]-mn[i] for i in range(3)]
+        cx=(mn[0]+mx[0])/2; cy=(mn[1]+mx[1])/2; cz=(mn[2]+mx[2])/2
+        print(f"{key} x={dims[0]:.2f} (plot {PLOT[0]}) depth={dims[1]:.2f} (plot {PLOT[1]}) h={dims[2]:.2f} min={[round(v,2) for v in mn]} max={[round(v,2) for v in mx]}")
+        export("town_"+key)
+        ground(cx,cy,"MI_Cobble" if key.endswith("3") else "MI_Dirt",sx=5.4,sy=5.8); tint()
+        d=max(dims)*3.0
+        for v,az in (("front",0),("side",90),("back",180)):
+            cam((cx,cy,cz),d,az,18); render_to(os.path.join(RDIR,f"town_{key}_{v}.png"))
+        h=hero(cx+2.6,max(mn[1]+0.8,-5.2)); cam((cx,cy,cz),d*1.08,25,18); render_to(os.path.join(RDIR,f"town_{key}_hero.png"))
+        for o in h: bpy.data.objects.remove(o,do_unlink=True)
+        res[key]=dims
+    if len(res)==3:
+        clear_scene(); light(); gap=15.0; NOCLEAR=True
+        for i,key in enumerate(ORDER):
+            before=set(bpy.data.objects); BUILDERS[key](); tint()
             for o in bpy.data.objects:
-                if o.type == 'MESH' and "Camera" not in o.name and "Sun" not in o.name:
-                    o.location.x += offset_x
-            bpy.context.view_layer.update()
-            dims_i, centre_i = measure_bounds()
-            centres.append(centre_i)
-
-        # Camera for side-by-side
-        mid_centre = [0, centres[1][1] if centres[1] else 2.0, centres[1][2] if centres[1] else 0]
-        aim_camera(mid_centre, distance=75.0, az=15, el=20)
-        rpath = os.path.join(RDIR, "town_stables_tiers_side_by_side.png")
-        try:
-            render_to(rpath)
-            print("SIDE-BY-SIDE RENDER: PASSED")
-        except AssertionError as e:
-            print(f"SIDE-BY-SIDE RENDER GATE FAILED: {e}")
-
-    print("\n" + "="*60)
-    print("STABLES TIER GENERATION COMPLETE")
-    for key, data in all_results.items():
-        print(f"  {key}: dims={[f'{d:.2f}' for d in data['dims']]}")
-    print("Done.")
-
-
-if __name__ == "__main__":
-    main()
+                if o not in before and o.parent is None: o.location.x+=(i-1)*gap
+        bpy.context.view_layer.update(); ground(0,-1,"MI_Dirt",sx=19.5,sy=6); tint()
+        cam((0,-1,H*0.8),66,0,14); render_to(os.path.join(RDIR,"town_stables_tiers_side_by_side.png"),0.04)
+    print("DONE",res)
+main()

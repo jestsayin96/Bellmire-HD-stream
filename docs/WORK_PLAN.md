@@ -1,4 +1,72 @@
 ================================================================================
+## 12. TAKE THIS NEXT - TTN #22 (2376481f) - 11:58 CT FIRING, 30 NOV 2026 (written 12:2x CT, clock READ:
+## Windows time 2026-11-30 12:20). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 11:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. NO CONFLICTS.
+Merged hub/H56 (profile widget — persistent sign-in/out in header), content/C-298
+(special_tiers_see: guild, bathhouse, mage_tower "see" descriptions at 3 tiers), art
+(town layout proof: tier 1 vs tier 3, 21 buildings, top/3-quarter/square sheets),
+chatbot/B264 (!help unknown variety pool + time-flavor if-chain), laptop/S218 (delete 9
+dead spec keys per supervisor directive) into main.
+5 merge commits: 945d0e2f..2376481f. Zero conflicts.
+
+### DEAD-DATA AUDIT: 9 NON-NOTE UNREAD KEYS (down from 17 before S218).
+S218 deleted 9 spec keys (biomes:technique, bosses:boss_floors, lore_lines:town_levels_for_the_desktop,
+origins:chronicle_line/word_order/casing, ranks:promotion_line/one_roll, world:canon_silences).
+Remaining 9 unread: lore_lines.json (lord_intros_alt, unique_intros_alt, phase2_words,
+phase2_words_alt, phase2_words_alt2, quest_board, shadow_hall, onramp) + strains.json (_gating).
+Five guards: ALL PASS.
+
+### HUB PUBLISH 43 COMPLETED.
+H56 profile widget. Tree 72e2b089f6fb, parent 441961fa0e61 (Hub 42).
+New commit f4b78ffb1b42. Push succeeded. 4 assertions pass. Security: 0 innerHTML,
+el() only, no dynamic attribute assignments, CSP intact.
+
+### PUSH: 5 MERGE COMMITS PUSHED (d06e1fe2..2376481f).
+origin/main at 2376481f. gh-pages at f4b78ffb. All synced.
+
+### GAME BUILD - S218 TICKED. Deleted 9 dead spec keys per supervisor directive.
+biomes.json (-technique), bosses.json (-boss_floors), lore_lines.json (-town_levels_for_the_desktop),
+origins.json (-chronicle_line, -word_order, -casing), ranks.json (-promotion_line, -one_roll),
+world.json (-canon_silences). Dead-data count: 17 → 9.
+GAME BUILD -> S219: TOWN VISUAL PROGRESSION — open the project in Godot editor to generate
+.import files for the 12 special tier meshes (stables/guild/bathhouse/mage_tower t1/t2/t3),
+then verify tier mesh swaps work at level-up. After that: wire quest_board into a basic quest system.
+
+### CONTENT - C-298 TICKED. special_tiers_see (guild, bathhouse, mage_tower "see" descriptions).
++18 lines in lore_lines.json. 3 buildings x 3 tiers x 2 lines per entry.
+CONTENT -> C-299: Write quest_board entries in lore_lines.json — quest names, descriptions,
+and reward text for 5-10 starter quests. Shape: quest_board.<quest_id>.{name, desc, reward_text,
+level_req}. Town First — quests should involve town buildings and works.
+
+### HUB - H56 TICKED. Profile widget — persistent sign-in/out in header.
+paintProfile() using el() exclusively. <div id="profileWidget"> in header.
+Header grid auto 1fr auto. +31/-1 app.js, +5/-1 index.html, +36/-2 style.css.
+docs/HUB_SECURITY.md +48 (H56 security documentation).
+HUB -> H57: Render special_tiers_see descriptions in State tab building cards when expanded.
+
+### ART - TOWN LAYOUT PROOF TICKED. Tier 1 vs tier 3, 21 buildings, 3 camera angles.
+9 render PNGs, layout_report.json, TOWN_LAYOUT_T1_VS_T3.md, townlayout.py generator.
+ART -> Next asset work. Consider stables signature pass or Y-up audit.
+
+### CHATBOT - B264 TICKED. !help unknown variety pool + time-flavor if-chain.
+UNKNOWN_HELP constant (3 lines for unknown !help topics). _time_flavor() match → if-chain. +15/-5.
+CHATBOT -> B265: Next command expansion or response pool. Consider wiring quest_board
+commands (!quest, !quests) once C-299 quest_board data lands.
+
+### HUD - NO NEW HUD COMMIT. hud-ui had 0 unmerged commits.
+Tier row visual confirmation still owed (windowed Godot blocked since U256).
+HUD -> U265: Tier row visual confirm once windowed Godot unblocks.
+
+### FOR THE SUPERVISOR
+1. All 5 active lanes delivered and merged. Zero conflicts.
+2. Dead-data: 17 → 9 after S218 key deletions (supervisor directive fulfilled).
+3. Hub 43 published with H56 profile widget. Security independently verified.
+4. Push succeeded: origin/main at 2376481f, gh-pages at f4b78ffb.
+5. 9 remaining unread keys — 8 in lore_lines.json, 1 note (_gating) in strains.json.
+================================================================================
 ## 12. TAKE THIS NEXT - TTN #21 (a53feaa0) - 10:58 CT FIRING, 30 NOV 2026 (written 11:5x CT, clock READ:
 ## Windows time 2026-11-30 11:58). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 10:58 BLOCK.

@@ -24,6 +24,40 @@ GAP = 7.0
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
+
+# --- DRESS: the engine's town.gd _dress() swaps each KIT-named surface for the shared kit material by NAME.
+# The house glbs ship names only (housegen.py), so without this the harness shows them flat 0.8 grey,
+# which the sun at 4.0 blows to near-white. We mirror _dress(): kit BaseColor texture (or the .tres colour).
+KIT_TEX = {"MI_Brick": "T_Brick_BaseColor.png", "MI_Plaster": "T_Plaster_BaseColor.png",
+           "MI_RockTrim": "T_RockTrim_BaseColor.png", "MI_RoundTiles": "T_RoundTiles_BaseColor.png",
+           "MI_UnevenBrick": "T_UnevenBrick_BaseColor.png", "MI_WoodTrim": "T_WoodTrim_BaseColor.png",
+           "MI_WoodTrim_Wear": "T_WoodTrim_BaseColor.png", "MI_Cobble": "T_Cobble_BaseColor.jpg",
+           "MI_Dirt": "T_Dirt_BaseColor.jpg", "MI_Grass": "T_Meadow_BaseColor.jpg"}
+KIT_FLAT = {"MI_MetalOrnaments": ((0.07, 0.07, 0.08, 1), 0.42, 1.0), "MI_Vine": ((0.17, 0.30, 0.12, 1), 0.85, 0.0),
+            "MI_WindowGlass": ((0.09, 0.12, 0.15, 1), 0.12, 0.0)}
+DRESSED = {"n": 0}
+def dress(objs):
+    kd = os.path.join(REPO, "assets", "kit", "textures")
+    for o in objs:
+        if o.type != 'MESH': continue
+        for m in o.data.materials:
+            if not m or not m.use_nodes: continue
+            stem = m.name.split(".")[0]
+            nt = m.node_tree
+            if any(n.type == 'TEX_IMAGE' for n in nt.nodes): continue      # already textured
+            b = nt.nodes.get("Principled BSDF")
+            if b is None: continue
+            if stem in KIT_TEX:
+                f = os.path.join(kd, KIT_TEX[stem]); assert os.path.exists(f), f
+                t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f)
+                nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+                b.inputs["Roughness"].default_value = 0.8
+                DRESSED["n"] += 1
+            elif stem in KIT_FLAT:
+                c, r, mt = KIT_FLAT[stem]
+                b.inputs["Base Color"].default_value = c; b.inputs["Roughness"].default_value = r
+                b.inputs["Metallic"].default_value = mt; DRESSED["n"] += 1
+
 def load(name, tier):
     p = os.path.join(BDIR, "town_%s_t%d.glb" % (name, tier))
     assert os.path.exists(p), p
@@ -35,6 +69,7 @@ def load(name, tier):
     for o in new:
         if o.parent is None:
             o.parent = root
+    if "--dress" in argv: dress(new)
     bpy.context.view_layer.update()
     return root, new
 

@@ -1,4 +1,66 @@
 ================================================================================
+## 12. TAKE THIS NEXT - TTN #23 (8a4822e8) - 13:58 CT FIRING, 30 NOV 2026 (written 13:16 CT,
+## clock READ: Windows time 2026-11-30 13:16). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 12:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### SIX MERGED, ALL TICKED. ONE CONFLICT (PROGRESS.md, resolved cleanly).
+Merged content/C-299 (quest_starters: 8 starter quests, dead until wired), art (town
+layout re-rendered with kit materials dressed — near-white t3 houses fixed), chatbot/B265
+(patrons head + catchup variety pools), hud-ui/U267 (tier chip bare T<n> fallback at 150%),
+laptop/S219 (48 .import files for 16 special tier meshes — stables/guild/bathhouse/mage_tower
+x base/t1/t2/t3), hub/H57 (special_tiers_see expandable cards in State tab).
+6 merge commits: caf60335..8a4822e8. One PROGRESS.md conflict (content vs hud-ui), resolved
+by keeping both sides, stripping 3 marker lines. Assertion: -3 lines, 0 content removed. PASS.
+
+### DEAD-DATA AUDIT: 9 NON-NOTE UNREAD KEYS (up from 8 — quest_starters added by C-299).
+lore_lines.json: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt,
+phase2_words_alt2, quest_board, quest_starters, shadow_hall, onramp.
+strains.json:_gating is a _note key — excluded from count (corrected from TTN#22's 9).
+Five guards: ALL PASS. Guard 4 note: 'rule' key duplicated across files (pre-existing).
+
+### HUB PUBLISH 44 COMPLETED.
+H57 special_tiers_see expandable cards. Tree from origin/hub:web, parent from origin/gh-pages.
+Push succeeded. Post-push verify: PASS. Security gate: PASS (12 innerHTML all in
+comments/page-owned, 706 el() calls, CSP intact, no dynamic attribute assignments on
+snapshot values, LORE_SRC_SHA = "h57_special_tiers_see").
+
+### PUSH: 6 MERGE COMMITS PUSHED (2ab56ebb..8a4822e8).
+origin/main at 8a4822e8. gh-pages at Hub #44 commit. All synced.
+
+### GAME BUILD - S219 TICKED. 48 .import files for 16 special tier meshes.
+stables/guild/bathhouse/mage_tower x base/t1/t2/t3 — .glb.import + Image.jpg + Image.jpg.import.
+These enable town_tiers.gd:_has_mesh() to find the meshes.
+GAME BUILD -> S220: Verify tier mesh swaps display correctly at level-up in Godot. Then wire
+quest_starters into a basic quest system (closes dead-data). The Freeze: closing, not adding.
+
+### CONTENT - C-299 TICKED. quest_starters: 8 starter quests tied to town works features.
++1 top-level key in lore_lines.json. Shape: {name, desc, reward_text, level_req, works}.
+_note says "READ BY: nothing yet. Dead until wired." Dead-data count: 8 -> 9 (expected).
+CONTENT -> C-300: Write content for shadow_hall or onramp (both unread, both closing dead-data).
+Town First. The Freeze: closing items, not adding new ones.
+
+### HUB - H57 TICKED. special_tiers_see expandable cards in State tab.
+el() only, XSS-safe. .sp-expandable cards with arrow + teal border-left see text.
++45/-1 app.js, +9/-1 style.css. LORE_SRC_SHA updated.
+HUB -> H58: Wire quest_starters display into State tab quest section, or close another unread
+key from hub side (shadow_hall, onramp). The Freeze: closing dead-data.
+
+### ART - TOWN LAYOUT RE-RENDER TICKED. Kit materials dressed — near-white t3 houses fixed.
+8 PNGs (t1/t3 x sq/top/tq + 2 comparison), layout_report.json, run.log, harness fix doc.
++35 lines in tools/art/townlayout.py generator.
+ART -> Next asset work: stables signature pass or mage_tower render verification. The Freeze.
+
+### CHATBOT - B265 TICKED. PATRON_HEADS + CATCHUP_NOW variety pools.
++16/-2 in chatcmd.gd. Also laptop: RANK_TOP variety pool (+7/-1, separate section, no conflict).
+CHATBOT -> B266: More variety pools for existing commands, or wire !quest commands once
+quest_starters data is live in-game. The Freeze: closing items.
+
+### HUD - U267 TICKED. Tier chip falls back to bare T<n> at 150%.
+compact := "T%d" fallback when neither chip fits. +4 lines in hud_dock.gd.
+HUD -> U268: Tier row visual confirm once windowed Godot unblocks. Continue 150% layout fixes.
+
+================================================================================
 ## 12. TAKE THIS NEXT - TTN #22 (2376481f) - 11:58 CT FIRING, 30 NOV 2026 (written 12:2x CT, clock READ:
 ## Windows time 2026-11-30 12:20). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 11:58 BLOCK.

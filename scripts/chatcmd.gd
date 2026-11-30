@@ -234,6 +234,26 @@ const BARE_HANDS := [
     "%s has empty hands. !forge, and the smith will fix that.",
     "%s goes in with bare hands. Steel is at the smith - !forge.",
 ]
+const MEMORIAL_LINES := [
+    "%s lies in the memorial. !reroll to raise a new hero.",
+    "%s is in the memorial. !reroll raises a new hero.",
+    "The memorial keeps %s. !reroll to raise a new hero.",
+]
+const MUSTER_FULL := [
+    "The muster is full - %s waits for the next party.",
+    "The party is full. %s waits for the next one.",
+    "No room in the muster. %s goes with the next party.",
+]
+const SET_OUT := [
+    "%s sets out for the dungeon mouth. (%d in the party)",
+    "%s heads for the dungeon mouth. (%d in the party)",
+    "%s joins the muster at the dungeon mouth. (%d in the party)",
+]
+const SOLO_GO := [
+    "%s turns for the scar alone.",
+    "%s goes to the scar alone.",
+    "%s walks to the scar alone.",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -696,7 +716,7 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
     if not h.is_empty() and roster.is_alive(user_id):
         return _with_hub(roster.describe(user_id))
     if not h.is_empty():
-        return "%s lies in the memorial. !reroll to raise a new hero." % h["name"]
+        return _pick(MEMORIAL_LINES) % h["name"]
     if display == "":
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
@@ -732,12 +752,10 @@ func _delve(user_id: String) -> String:
             return "%s is %s." % [qn, away[user_id]]
         return _pick(ALREADY_QUEUED) % qn
     if delve_queue.size() >= QUEUE_MAX:
-        return "The muster is full - %s waits for the next party." \
-            % roster.get_hero(user_id)["name"]
+        return _pick(MUSTER_FULL) % roster.get_hero(user_id)["name"]
     delve_queue.append(user_id)
     wants_delve.emit(user_id)
-    return "%s sets out for the dungeon mouth. (%d in the party)" \
-        % [roster.get_hero(user_id)["name"], delve_queue.size()]
+    return _pick(SET_OUT) % [roster.get_hero(user_id)["name"], delve_queue.size()]
 
 ## THE QUEUE READ - ONE LIST, AND THE UNION IS OUT (B12). D41's source-queueing reached main
 ## at 16:58 (town.gd: _on_delve appends to chat.delve_queue before it sets away), so a
@@ -1015,7 +1033,7 @@ func _solo(user_id: String) -> String:
         var why := String(solo_ask.call(user_id))
         if why != "":
             return why
-        return "%s turns for the scar alone." % roster.get_hero(user_id)["name"]
+        return _pick(SOLO_GO) % roster.get_hero(user_id)["name"]
     # UNWIRED. The signal does the work and hands nothing back, so this says only what holds
     # whichever way the town goes. The ONE refusal chat can see honestly is checked first: a
     # name in delve_queue is bound for the scar with the muster, and town.solo_refusal turns

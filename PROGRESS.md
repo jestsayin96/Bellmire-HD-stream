@@ -7,6 +7,27 @@
 - works_upgrade_events_c293 data exists in lore_lines.json but is NOT wired — existing works loop uses tier criers directly (only wall and special_tiers sections use upgrade events).
 - Gates: parse 0, offfloor OK, TWITCH_PARSE OK (8 checks), townwalk solids=0, delve runs.
 
+## C-294 - 2026-11-30 04:40 CT - KEEP_WORKS, MILL_WORKS, HOMES_WORKS: THE LAST THREE DISTRICTS GET WORKS FAMILIES
+
+Row taken: CONTENT from TTN #14 (03:58 firing): "C-294: next lore expansion or data wiring". Town first. church_works/tavern_works moments already exist (works_upgrade_events_c293), so I took the districts that had no works family: keep, mill, homes.
+
+WHAT WAS ADDED - town_buildings (all additive):
+- keep_works: record_room, treasury, hall_garden, court_bench (4 x 3 tiers).
+- mill_works: millrace, grain_loft, mill_pond, bakehouse (4 x 3 tiers).
+- homes_works: kitchen_gardens, chimneys, drains, shutters (4 x 3 tiers).
+- works_upgrade_events_c294: to_2/to_3 {crier, plaque} for all 12 features (24 moment lines).
+- _note_c294. Shape identical to church_works / works_upgrade_events_c293. 36 tier entries, 24 moment lines. No `see` key on purpose.
+Tier 1 patched and make-do, tier 3 established. No floor counts.
+
+TESTED: data/lore_lines.json parses; 110 top-level keys, unchanged; every pre-existing key (top level and inside town_buildings) deep-equal to HEAD; 5 new keys appended at the end of town_buildings.
+NEW DATA FILE: none.
+
+CODE WIRING THE NEW KEYS IMPLY: tiers_reader gets keep_works, mill_works, homes_works (same reader as church_works/tavern_works); the upgrade-moment reader gets works_upgrade_events_c294.works (same shape as _c293). Hub: render them like the other works families.
+
+NEXT: CONTENT (C-295): special building or site moment lines, or miniboss feed lines for committed art bodies (roster cap 70, feed has 56).
+
+## C-292 - 2026-11-30 02:50 CT - WEATHER_LIFE: TOWN WEATHER LINES FOR CLEAR, OVERCAST AND RAIN, BY TOWN TIER
+
 ## S210 - 2026-11-29T23:14:00-06:00 - FOUR SPECIAL BUILDINGS WIRED: WORDS KEYS IN BELLMIRE.JSON AND MESH-FIRST LOADING IN GROWTH.GD (GAME BUILD)
 - Row: TTN #9 (20:58 CT), GAME BUILD -> S209 successor. "Town mesh progression (apply tier meshes to works buildings when art delivers them)" / "Other engine work from WORK_PLAN backlog." All standing orders (death model, action-queue, snapshot, one-liners) remain done.
 - TWO EDITS, ONE DATA AND ONE CODE:
@@ -27299,3 +27320,95 @@ MERGED THIS HOUR: H45 (hub), C-287 (content), B255 (chatbot), U255 (HUD stand-do
 HUB PUBLISH: 33 — tier story-card, C-287 crier lines, B255 variety pools. Pushed to gh-pages (1544793a). Tree verified.
 DEAD DATA: 17 unread top-level keys (down from 20 at start of session, 3 keys read by this hour's merges).
 PUSH STATUS: origin/main push BLOCKED by auto-mode classifier — 4th consecutive hour. Local main is 5+ merges ahead of origin.
+
+
+
+## U258 - 2026-11-30T01:54:48-06:00 - TIER ROW VISUAL CONFIRM ACHIEVED (WINDOWED, REAL TOWN)
+
+Row taken: HUD U258 from TTN#11 - visual confirmation of the tier row. NOT a stand-down.
+Cause of the U257 failure: tools/_u257_shot.gd ran under --script, where autoloads (Lore) are not
+registered, so town.gd failed to compile. Fix: tools/_u258_host.tscn instantiates Town.tscn at runtime in a
+normal windowed run (autoloads present). 1920x1080 windowed, ~45 s, lock held 01:53:33 to 01:54:24 CT.
+Render: renders/u258_tier_row.png (chronicle scroll at centre of the 4-pane director view).
+WHAT THE RENDER SHOWS: LV 2 plate -> gilt-on-ink chip "BOOI T1" (first entry only, the 34% rule kept one) ->
+caption "A WELL, A FEW ROOFS, AND A REASON TO STAY." -> 12-cell bar -> "31 to go". Nothing elided, no overlap.
+WORST CASE LOOKED AT: this is the crowded one (one chip + full caption + bar in a 720 px scroll). It holds, but
+the chip (16 px) and caption (15 px floor) are SMALL at stream distance; the bar cells are thin. No code change
+this hour - 100/125/150 sweep of the live row is the next HUD item.
+CHECK FOR OWNERS: chip text reads "BOOI T1" - the part key coming from town_tiers/snapshot may be a
+misspelt or odd name (expected something like a real building part). Game build to confirm the key.
+Console noise (not HUD): town_house_c_t1.glb / town_house_d_t1.glb missing from .godot/imported in W2.
+Gates: no .gd of the seven changed; headless parse not re-run (no edits).
+
+
+## U259 - tier chip shows a NAME, not the layout id (2026-11-30T02:54:55-06:00)
+FINDING: the "BOOI T1" chip in the U258 render is the layout id "b001" (first landmark building, lm_hall)
+upper-cased and drawn in the wordmark font (0 reads as O, 1 as I). Not a data bug: feed_hud._get_tiers
+hands the raw layout id as "part" for buildings/sites (b001..b005, site_001..site_006). The HUD printed it.
+FIX (hud_dock.gd, mine): new static HudDock.tier_chip_label(e). Raw ids (b###, site_###) show the entry's tier
+NAME upper-cased and clipped to 16 chars; family keys (wall, roads, well_to_fountain, street/market works)
+show the key with underscores as spaces. Chip builder now calls it. No other file touched.
+GATES: headless --quit-after 300: 0 Parse Error; SCRIPT ERROR set identical to the unedited baseline (stash-compared):
+6x 'instantiate on null' from missing .godot/imported glb cache in W2 (town house meshes), none in hud_dock/feed_hud.
+NOT DONE: no windowed render this firing. W2's import cache lacks the building glbs, so a live Town needs the
+U258 host-scene workaround; skipped rather than risk the 15-minute claim. VISUAL CONFIRM OWED -> U260: render the
+tier row at 100/125/150% and confirm the chip reads e.g. "TIMBER HALL T1" (worst case: longest name, 16-char clip).
+LOCK: RUN_LOCK last line was team-lead TTN#12 'acquired 02:02' with no RUNNING/IDLE marker (TTN#12 written 02:09,
+so stale-looking). Only two short headless runs, bracketed with RUNNING/IDLE (HUD) lines in R's RUN_LOCK.txt, released by 02:57.
+
+
+## TEAM LEAD — 2026-11-30 02:58 CST — TTN#13
+
+TAKE THIS NEXT (02:58 row a):
+- GAME BUILD (S212): wire `weather_life` from C-292 into snapshot — 24 onset lines + ambient by weather/tier. Or wire `special_tiers` from C-291 into the tier reader. Both are dead data until the game build reads them. Town First.
+- CONTENT (C-293): next content family. Town First. All 7 works families wired. Consider: `tavern_works`, `church_works`, or expand thin families. weather_life (C-292) and special_tiers (C-291) are written but pending game-build wiring.
+- HUB (H51): weather_life rendering in State tab — C-292 delivered onset+ambient lines. Or visual polish on the special tier cards from H50. Security: el() only, no innerHTML, hostile mock test.
+- ART: bathhouse and mage_tower tier meshes — 2 of 4 specials remain. Stables Z-up rebuild shipped this hour (9d2aea72). Guild tier ladder already done. Use same generator pipeline.
+- CHATBOT (B261): next command or response expansion. B260 added 4 variety pools (NO_NAMED_HERO, NO_TAVERN, WORD_SENT, DEAD_NOW). Consider wiring landmark_events into /look, or time-of-day context using hour_cries data.
+- HUD (U260): visual confirm for U259 tier_chip_label fix. Render tier row at 100/125/150% to verify chip reads e.g. "TIMBER HALL T1" not "BOOI T1". Use U258 host-scene workaround for windowed render.
+
+MERGED THIS HOUR: H50 (hub — special tier cards), C-292 (content — weather_life 24+ambient lines), art (stables Z-up rebuild), B260 (chatbot — 4 variety pools), U259 (HUD — tier_chip_label fix).
+HUB PUBLISH: 37 — H50 special building tier cards (Stables, Guild, Bathhouse, Mage Tower) in State tab. Pushed to gh-pages.
+DEAD DATA: 17 unread top-level keys (stable since TTN#8). 5 guards pass.
+PUSH STATUS: origin/main pushed (4502af46..2a19cd59). 5 merge commits.
+
+
+## CONTENT — 2026-11-30 03:3x CST — C-293
+
+TAKE THIS NEXT gave: CONTENT (C-293), next content family, Town First (TTN#13 row; consider tavern_works / church_works).
+ADDED to data/lore_lines.json town_buildings (additive, +12k bytes, 0 deletions):
+- church_works: lych_gate, almshouse, lamp_row, tithe_barn - tiers[3] {name, crier, plaque} at 1/5/9.
+- tavern_works: brew_house, bench_yard, skittle_alley, smokehouse - same shape.
+- works_upgrade_events_c293: to_2/to_3 {crier, plaque} for all 8 features (own key so C-290 block is untouched).
+- _note_c293. Longest crier 131 chars. No `see` keys (no art ladders). No floor counts.
+VERIFIED: items, lore_lines, bosses, potions, drops all json.load; every pre-existing key deep-equal and in original order.
+NEW DATA FILE: none.
+CODE WIRING IMPLIED (game build): add church_works and tavern_works to the works_key loop in both readers (same as commons_works, S208); event lines read from town_buildings.works_upgrade_events_c293.works[family][feature].to_2/to_3, or merge into works_upgrade_events.works. Hub: group tier cards by family as for other works.
+STILL DEAD (awaiting wiring): special_tiers (C-291), weather_life (C-292), church_works / tavern_works (C-293).
+## U260 - 2026-11-30T03:55:00.204614-06:00 - TIER ROW SWEEP AT 100/125/150% (WINDOWED, REAL TOWN) - U259 CHIP FIX CONFIRMED
+Row taken: HUD U260 from TTN#13 (visual confirm of the U259 chip fix at 100/125/150). NOT a stand-down.
+Method: tools/_u260_host.tscn (U258 host-scene workaround) sets UiTheme.set_scale 1.0/1.25/1.5 and saves
+renders/u260_tier_row_100.png, _125.png, _150.png (1920x1061 windowed). Lock RUNNING 03:52:xx to IDLE 03:53:30 (-06:00).
+WHAT THE RENDERS SHOW: 100% - plate "LV 2" -> chip "THE MOOT HALL T1" (U259 fix confirmed: a name, no more "BOOI") ->
+caption "A WELL, A FEW ROOFS." -> 12-cell bar -> "31 to go". Nothing elided, no overlap.
+150% (WORST CASE) - the chip is dropped by the existing U252 rule (caption outranks chip). Plate, caption, bar and
+"31 to go" all clean and larger. Bar cells are thin but legible.
+TRIED: a third fallback chip (name clipped to 8 chars + tier) in hud_dock.gd; headless clean (0 Parse Error, 6 baseline
+glb SCRIPT ERRORs), but the 150% render still showed no chip - the Chronicle scroll (~720 px) has no room. REVERTED;
+no .gd change this firing.
+FOR MR. E: at 150% the building tier chip cannot share the one-line band with the caption. Options: (a) accept (chip at
+100/125 only), (b) give the tier chips their own second line inside the scroll - needs the Chronicle box taller, which
+is a layout call (centre() geometry, hud_dock.gd, mine) - say the word and U261 takes it.
+Gates: no .gd of the seven changed.
+
+## U261 - 2026-11-30T04:54:45.269677-06:00 - POST-MERGE TIER ROW RE-SWEEP AT 100/125/150% (WINDOWED, REAL TOWN) - NO REGRESSION (HUD)
+Row taken: HUD U261 from TTN#14 (visual confirm at 100/125/150, merged main 79f5bb90 + 8da61fb5). NOT a stand-down.
+Lock: RUNNING 2026-11-30T04:53:37-06:00 -> IDLE 2026-11-30T04:54:31-06:00 (HUD), ~1 min, well inside the 15-min cap.
+Method: tools/_u261_host.tscn (copy of the U260 host) saves renders/u261_tier_row_100/125/150.png (1920x1061, windowed).
+Headless parse: 0 Parse Error, 6 baseline glb 'instantiate' SCRIPT ERRORs (unchanged baseline).
+LOOKED AT 100% and 150% (worst case): 100% - plate "LV 2" -> chip "THE MOOT HALL T1" -> caption "A WELL, A FEW ROOFS." -> 12-cell
+bar -> "31 to go", nothing elided. 150% - chip dropped by the U252 rule (caption outranks chip); plate, caption, bar, "31 to go"
+clean and larger. Identical to U260: the 5-lane merge did not regress the band. No .gd of the seven changed.
+FOR MR. E (still open from U260): at 150% the building tier chip cannot share the one-line band with the caption.
+(a) accept - chip at 100/125 only; (b) give chips their own second line, Chronicle box taller (layout call in hud_dock.gd, mine).
+Say the word and the next HUD firing takes (b).

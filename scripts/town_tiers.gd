@@ -187,6 +187,22 @@ func changes(a: int, b: int) -> Array:
         if rw is Array and (rw as Array).size() >= rb and rw[rb - 1] is Dictionary:
             out.append({"kind": "roads", "id": "roads", "tier": rb, "name": String(rw[rb - 1].get("name", "")),
                 "crier": String(rw[rb - 1].get("crier", "")), "mesh": ""})
+    # S205: street_works (C-281) and market_works (C-282) — clock-tier, no mesh, founding silent
+    for works_key in ["street_works", "market_works"]:
+        var wd = tb.get(works_key, {})
+        if not (wd is Dictionary):
+            continue
+        for sub_id in (wd as Dictionary):
+            if sub_id.begins_with("_"):
+                continue
+            var sd = wd[sub_id]
+            if not (sd is Dictionary) or not ((sd as Dictionary).get("tiers") is Array):
+                continue
+            var sw: Array = sd["tiers"]
+            if rb > rt and sw.size() >= rb and sw[rb - 1] is Dictionary:
+                out.append({"kind": works_key, "id": sub_id, "tier": rb,
+                    "name": String(sw[rb - 1].get("name", "")),
+                    "crier": String(sw[rb - 1].get("crier", "")) if rt >= 1 else "", "mesh": ""})
     for pool in ["well_to_fountain", "market_growth"]:
         var ia := stage_index(pool, a)
         var ib := stage_index(pool, b)

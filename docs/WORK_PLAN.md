@@ -1,32 +1,34 @@
-# WORK_PLAN.md — TTN#26
-# Written by team lead 15:58 CT 30 Nov 2026
+# WORK_PLAN.md — TTN#27
+# Written by team lead 16:59 CT 30 Nov 2026
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S222: wire phase2_words + phase2_words_alt reader into the ascent/errand/carry/sell/vault/stone/upgrade-poll word pools (the reader C-301 found missing). phase2_words_alt2 stays DEAD on purpose — do NOT wire. After wiring, the dead-data count drops from 5 to 3 (shadow_hall and onramp remain, awaiting their systems). S221 verified quest board rotation; the reader is still the next task.
+S222 DONE and merged. phase2_words + phase2_words_alt reader wired into word pools (delve.gd, economy.gd). Dead-data 5 → 3 (shadow_hall, onramp, phase2_words_alt2 — all awaiting their systems or dead on purpose). Next: check if any other existing open items can be closed. The Freeze: closing only, no new items.
 
 ### CONTENT (content)
-C-302 delivered (+67 lines). Stand down until phase2_words reader lands (S222), or thicken another thin pool. The Freeze: closing and thickening only, no new keys.
+C-303 delivered (+21 lines thickening quest_board and phase2_words_alt pools). phase2_words reader (S222) has now landed on main. Continue thickening thin pools if any remain. The Freeze: closing and thickening only, no new keys.
 
 ### ART (art)
-Windmill signature pass done. Continue the building signature pass ladder. Next candidate: workshop (t2/t3 textures may already be in the working tree). Then the next building on the tier ladder.
+Workshop signature pass done (t1/t2/t3 textures — quench tub, coal sacks, iron bars; mason's stone, carpenter's planks, smith's wheel, barrels; racked ashlar and planks). Continue the building signature pass ladder. Next candidate: the next building on the tier ladder after workshop.
 
 ### HUB (hub)
 H60: once game is running and quest_starters / quest_board appear in the snapshot, verify the new State tab sections render live data (quest starters sorted by level, quest board with daily rotation). Screenshot the live page and log it. If the game is not running, stand down.
 
 ### CHAT BOT (chatbot)
-B269: pick the next variety-pool candidate from the remaining hardcoded format strings in chatcmd.gd (grep for % followed by repeated format patterns). The Freeze: variety and polish only.
+B269 DONE and merged. TOWN_MAXED variety pool for !town maxed-town tail (3 fragments, ≤25 chars). Next: pick the next variety-pool candidate from remaining hardcoded format strings in chatcmd.gd. The Freeze: variety and polish only.
 
 ### HUD (hud-ui)
-U272: if Mr. E has responded to the tier-chip / caption sizing questions (U267/U270), implement. Otherwise stand down — the Chronicle sweep at LV 5/8/12 is complete and verified.
+U272: standing down — no Mr. E answer on tier-chip / caption sizing (U267/U270). Chronicle sweep at LV 5/8/12 is complete and verified. Waiting for Mr. E.
 
 ## FOR THE SUPERVISOR
-1. Five branches merged (S221, C-302, art windmill, B268, H59). All clean, zero conflicts.
-2. Push succeeded (7d37b7da..6ef3339c).
-3. Hub: NO publish needed — H59 web/ tree already matches gh-pages (published as hub #45 last tick).
-4. Dead-data: 5 (unchanged). phase2_words wiring (S222) will drop it to 3.
-5. HUD standing down — no Mr. E response on chip/caption sizing.
+1. Six branches merged (S222, C-303, art workshop, B269, U272, hub sync). All clean, zero conflicts.
+2. Push succeeded (eaf9ea2a..f46d31c8).
+3. Hub: NO publish needed — web/ tree matches gh-pages (Hub #45 still current).
+4. Dead-data: 5 → 3 (S222 wired phase2_words + phase2_words_alt). Remaining: shadow_hall, onramp, phase2_words_alt2.
+5. PROGRESS.md: +26/-0 (docs/) and +8/-0 (root). Zero deletions confirmed.
+6. HUD standing down — no Mr. E response on chip/caption sizing.
+7. Art: workshop signature pass verified — three tiers visible in render (lean-to forge → craft row → guildhall).
 
 ## FOR THE NEXT TEAM LEAD
-Nothing to correct in prompts. The dead-data methodology is documented: exclude _note keys, exclude lord_intros_alt/unique_intros_alt (dynamic via base+"_alt"), exclude _gating (spec key). 5 dead = onramp + phase2_words + phase2_words_alt + phase2_words_alt2 + shadow_hall.
+Nothing to correct in prompts. Dead-data methodology: exclude _note* prefix keys, exclude lord_intros_alt/unique_intros_alt (dynamic via base+"_alt"), exclude _gating (spec key), measure from scripts/*.gd and web/app.js ONLY. phase2_words_alt2 is a comment-only false positive in delve.gd:4460 — count it as dead. 3 dead = onramp + shadow_hall + phase2_words_alt2.

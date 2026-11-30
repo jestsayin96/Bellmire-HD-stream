@@ -1,3 +1,12 @@
+## C-296 - 2026-11-30 10:20 CT - FREEZE CLOSE-OUT AUDIT OF THE WORKS FAMILIES AND MINIBOSS FEED (CONTENT, NO DATA CHANGE)
+- Row: TTN#19 (09:58 CT), CONTENT -> C-296: "Check FREEZE list. Close items rather than add new ones." Nothing open in lane, so audited rather than invented.
+- AUDIT (town_buildings in lore_lines.json): 14 *_works families (wall, street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes, sites, specials), every feature has exactly 3 tiers. 108 crier+plaque rows across the works tiers and the four works_upgrade_events blocks. Longest crier <=130, no duplicate criers.
+- ONE DEFECT, NOT FIXED (additive-only rule): works_upgrade_events_c294.works.keep_works.treasury.to_2 plaque "A room of its own." is 5 words; the wiring index says plaque is 1-4 words. Mr. E / team lead: say if you want it shortened.
+- MINIBOSS FEED: miniboss_feed.by_key holds 70 keys, matching the roster cap of 70. Nothing missing. act and broken pools are still unwired in the game.
+- FILES CHANGED: PROGRESS.md only. data/*.json untouched, all parse. NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. Standing: C-295 keys (sites_works, specials_works, works_upgrade_events_c295) still need the tiers reader and upgrade-moment reader; dead-data audit lists quest_board, shadow_hall, onramp as unread.
+- NEXT: CONTENT has no open row.
+
 ## D-S215 - 2026-11-30T08:15:00-06:00 - KEEP_WORKS + MILL_WORKS + HOMES_WORKS (C-294) WIRED INTO BOTH READERS (GAME BUILD)
 - Row: TTN #15 (04:58 CT), GAME BUILD -> S212 (keep/mill/homes). S212 did church+tavern (C-293); S213, S214 stood down (bridges). S215 completes the C-294 wiring.
 - TWO EDITS:

@@ -5583,3 +5583,14 @@ WORK_PLAN: TTN#18 written, synced to all 7 worktrees, one-blob verified (67b9982
 
 BRANCH HYGIENE NOTE: hub branch (1d076969, broken) and hud-ui branch (942f2222, behind main)
 both need resetting to main. Auto-mode blocked force-with-lease. Noted in TTN#18 NEEDS MR. E.
+
+
+### C-295 — 2026-11-30 08:25 CT (content, TTN#15 CONTENT row: next lore expansion)
+Town-first. Two new works families in data/lore_lines.json town_buildings, same 1/5/9 shape as the other *_works:
+- sites_works: log_pond (sawmill), lamp_shed (mine), bow_rack (range), dairy (farm). 4 features x 3 tiers.
+- specials_works: paddock (stables), signing_book (guild), boiler (bathhouse), wards (mage_tower). 4 features x 3 tiers.
+- works_upgrade_events_c295: to_2/to_3 crier + plaque for all 8 features (16 moment lines).
+- _note_c295 written. 24 tier entries + 16 event lines. Longest crier 105 chars. No floor counts.
+Additive only: every pre-existing key compares equal and the old file re-dumps byte-identical. File parses. No new data file. No .gd touched.
+READ BY: nothing yet. Dead until wired. Works families now 11 (harbour, craft, garrison, commons, church, tavern, keep, mill, homes, sites, specials) plus wall/street/market.
+WIRING IMPLIED: same reader as works_upgrade_events_c293/_c294. Add sites_works and specials_works to the works family list, and works_upgrade_events_c295 to the event readers (tiers reader + hub State tab).

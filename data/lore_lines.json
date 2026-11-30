@@ -19458,6 +19458,254 @@
           ]
         }
       }
+    },
+    "church_works": {
+      "_note": "C-293 / town-first: church_works, the parish's four procedural features, same shape and same 1/5/9 clock as wall_works, street_works, market_works, craft_works, garrison_works, harbour_works and commons_works. lych_gate = the roofed gate where the dead are set down, almshouse = the parish house for the old and the poor, lamp_row = the lamps kept lit for the ones below, tithe_barn = where the parish grain is stored. None has art tier meshes, so there is NO `see` key on purpose. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is patched and make-do, tier 3 is established and paid for. READ BY: nothing yet. Dead until wired, on purpose.",
+      "lych_gate": {
+        "tiers": [
+          {
+            "name": "The Gap",
+            "crier": "A gap in the hedge by the chapel yard. The bearers set the dead on a stone and the rain does the rest.",
+            "plaque": "Rest here."
+          },
+          {
+            "name": "The Lych Gate",
+            "crier": "A little roofed gate with a bench and a latch. The bearers rest under it and the family stands in the dry.",
+            "plaque": "Set down the dead."
+          },
+          {
+            "name": "The Parish Gate",
+            "crier": "A carved oak gate under a tiled roof, with a stone bier and a bell-pull. The town walks its dead in, and does it properly.",
+            "plaque": "Walk in. Be kept."
+          }
+        ]
+      },
+      "almshouse": {
+        "tiers": [
+          {
+            "name": "The Lean-To",
+            "crier": "A lean-to against the chapel wall and a pallet of straw. Whoever has nowhere goes there, and the priest brings soup.",
+            "plaque": "Ask the priest."
+          },
+          {
+            "name": "The Almshouse",
+            "crier": "A low house with four beds, a hearth and a rule on the door. The old have a roof and the roof does not leak.",
+            "plaque": "Four beds, one rule."
+          },
+          {
+            "name": "The Parish House",
+            "crier": "A stone almshouse with a garden, a kitchen and a nurse. The old of Bellmire grow older here and complain about the soup.",
+            "plaque": "Housed and fed."
+          }
+        ]
+      },
+      "lamp_row": {
+        "tiers": [
+          {
+            "name": "The Tallow Row",
+            "crier": "Tallow dips on a plank by the chapel door. One goes out every night, and somebody lights it again.",
+            "plaque": "One for each."
+          },
+          {
+            "name": "The Lamp Row",
+            "crier": "A row of oil lamps on an iron rail, one for every hero who went down and did not come back. The sexton trims them each dusk.",
+            "plaque": "Lit for the lost."
+          },
+          {
+            "name": "The Lamp Wall",
+            "crier": "A long stone wall of lamps in glass cases, a name under each. They burn all night and no one has let one go out.",
+            "plaque": "Names kept. Lamps kept."
+          }
+        ]
+      },
+      "tithe_barn": {
+        "tiers": [
+          {
+            "name": "The Tithe Heap",
+            "crier": "A tarred sheet over sacks behind the chapel. The tenth is counted by hand and the mice take their share.",
+            "plaque": "A tenth, counted."
+          },
+          {
+            "name": "The Tithe Barn",
+            "crier": "A timber barn with a plank floor and a lock. The priest keeps the book and the grain keeps dry.",
+            "plaque": "Grain in. Grain out."
+          },
+          {
+            "name": "The Great Barn",
+            "crier": "A long stone barn with a tiled roof and a ledger on a desk. The parish feeds its poor through the winter and the numbers add up.",
+            "plaque": "Stored for the lean months."
+          }
+        ]
+      }
+    },
+    "tavern_works": {
+      "_note": "C-293 / town-first: tavern_works, the tavern's four procedural features, same 1/5/9 clock and shape as the other *_works families. brew_house = where the house ale is made, bench_yard = the outdoor seats by the inn door, skittle_alley = the game pitch, smokehouse = meat and fish curing. Complements inn_exterior and landmarks.inn (words for the building); these are the grounds around it. NO `see` key on purpose. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "brew_house": {
+        "tiers": [
+          {
+            "name": "The Vat",
+            "crier": "One tub, one paddle and a wife who knows the recipe. The ale is thin and the town drinks it anyway.",
+            "plaque": "Brewed here."
+          },
+          {
+            "name": "The Brew House",
+            "crier": "A shed with a copper, two barrels and a drain. The house ale has a taste now, and people can name it.",
+            "plaque": "House ale."
+          },
+          {
+            "name": "The Brewery",
+            "crier": "A stone brewery with a malting floor, three coppers and a cellar. Bellmire sells ale to the next town and the next town comes back.",
+            "plaque": "Brewed and sold."
+          }
+        ]
+      },
+      "bench_yard": {
+        "tiers": [
+          {
+            "name": "The Step",
+            "crier": "The doorstep and a barrel on its side. A man sits on one and the dog sits on the other.",
+            "plaque": "Sit."
+          },
+          {
+            "name": "The Bench Yard",
+            "crier": "Two benches, a table and a hedge for shade. The yard fills on market days and nobody asks who sat first.",
+            "plaque": "Room for a few."
+          },
+          {
+            "name": "The Garden",
+            "crier": "A paved yard with trellis, six tables and lanterns on poles. Folk sit out until late and the landlord does not hurry them.",
+            "plaque": "Open to the stars."
+          }
+        ]
+      },
+      "skittle_alley": {
+        "tiers": [
+          {
+            "name": "The Pitch",
+            "crier": "Nine pegs on a flat patch of dirt and a stone to throw. The rules change nightly and the bets do not.",
+            "plaque": "Throw. Pay."
+          },
+          {
+            "name": "The Skittle Alley",
+            "crier": "A planked lane with nine turned pins and a scoreboard in chalk. The watch plays on Thursdays and loses on purpose.",
+            "plaque": "Nine pins."
+          },
+          {
+            "name": "The Long Alley",
+            "crier": "A covered alley with a smooth floor, brass-bound pins and a scorer on a stool. The town holds a league and takes it seriously.",
+            "plaque": "League night."
+          }
+        ]
+      },
+      "smokehouse": {
+        "tiers": [
+          {
+            "name": "The Smoke Pit",
+            "crier": "A pit, a hurdle and a smouldering heap of green wood. Fish and bacon hang in it, and everyone smells of it.",
+            "plaque": "Smoked here."
+          },
+          {
+            "name": "The Smokehouse",
+            "crier": "A closed hut with racks, a flue and a latch. The ham keeps and the larder is never empty past the thaw.",
+            "plaque": "Cured, not cooked."
+          },
+          {
+            "name": "The Cure House",
+            "crier": "A stone smokehouse with three chambers, a salt room and a cold cellar. Bellmire hams hang from the beams and are known by name.",
+            "plaque": "Hung and kept."
+          }
+        ]
+      }
+    },
+    "_note_c293": "C-293 added 30 Nov 2026 03:3x CST. church_works (lych_gate, almshouse, lamp_row, tithe_barn) and tavern_works (brew_house, bench_yard, skittle_alley, smokehouse): the eighth and ninth *_works families, same 1/5/9 shape as commons_works. Event lines for both live in works_upgrade_events_c293 (to_2/to_3 per feature, same shape as works_upgrade_events.works), kept as its own key so the C-290 block stays untouched. READ BY: nothing yet. Dead until wired, on purpose.",
+    "works_upgrade_events_c293": {
+      "_note": "C-293 / town-first: the MOMENT OF CHANGE for church_works and tavern_works features. works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}. Same shape as works_upgrade_events.works (C-290). Event lines, not state. Dead until wired; no floor counts.",
+      "works": {
+        "church_works": {
+          "lych_gate": {
+            "to_2": {
+              "crier": "The gap in the hedge has a roof. The bearers rest dry and the widow stands beside them.",
+              "plaque": "Roofed."
+            },
+            "to_3": {
+              "crier": "The parish gate is carved and hung. The dead go in through it and the living take off their hats.",
+              "plaque": "Gated."
+            }
+          },
+          "almshouse": {
+            "to_2": {
+              "crier": "The lean-to is a house. Four beds, a hearth, and the first old man to sleep through the night.",
+              "plaque": "Four beds."
+            },
+            "to_3": {
+              "crier": "The parish house has a garden and a nurse. The old of Bellmire have somewhere to go.",
+              "plaque": "Housed."
+            }
+          },
+          "lamp_row": {
+            "to_2": {
+              "crier": "The tallow dips are oil lamps now, on a rail. The sexton trims them at dusk.",
+              "plaque": "Oil, not tallow."
+            },
+            "to_3": {
+              "crier": "The lamp wall is done. A name under every light, and the sexton has a ladder.",
+              "plaque": "Names on the wall."
+            }
+          },
+          "tithe_barn": {
+            "to_2": {
+              "crier": "The tithe has a barn. The grain stays dry and the priest stops losing count.",
+              "plaque": "Under a roof."
+            },
+            "to_3": {
+              "crier": "The great barn is roofed in tile. The winter store is full and the ledger agrees.",
+              "plaque": "Full to the beams."
+            }
+          }
+        },
+        "tavern_works": {
+          "brew_house": {
+            "to_2": {
+              "crier": "The ale has a copper now. It tastes like something, and somebody has already named it.",
+              "plaque": "Copper in."
+            },
+            "to_3": {
+              "crier": "The brewery is open. Casks roll out to the road and the carters leave with them.",
+              "plaque": "Brewed in Bellmire."
+            }
+          },
+          "bench_yard": {
+            "to_2": {
+              "crier": "Benches in the yard and a hedge for shade. The landlord counts the stools twice.",
+              "plaque": "Sit out."
+            },
+            "to_3": {
+              "crier": "The inn garden is lit. Lanterns on poles and folk who stay past dark.",
+              "plaque": "Lanterns lit."
+            }
+          },
+          "skittle_alley": {
+            "to_2": {
+              "crier": "The pitch has a plank lane and nine proper pins. The bets are bigger and the arguments shorter.",
+              "plaque": "Nine pins."
+            },
+            "to_3": {
+              "crier": "The long alley is covered. A league board went up and the watch lost it fairly.",
+              "plaque": "League night."
+            }
+          },
+          "smokehouse": {
+            "to_2": {
+              "crier": "The smoke pit has walls and a flue. The ham comes out brown and the dog stays at the door.",
+              "plaque": "Walled in."
+            },
+            "to_3": {
+              "crier": "The cure house hangs three kinds of ham. The larder holds through the thaw.",
+              "plaque": "Hung to cure."
+            }
+          }
+        }
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

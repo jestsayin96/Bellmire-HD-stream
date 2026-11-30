@@ -27428,3 +27428,17 @@ MERGED THIS HOUR: H50 (hub — special tier cards), C-292 (content — weather_l
 HUB PUBLISH: 37 — H50 special building tier cards (Stables, Guild, Bathhouse, Mage Tower) in State tab. Pushed to gh-pages.
 DEAD DATA: 17 unread top-level keys (stable since TTN#8). 5 guards pass.
 PUSH STATUS: origin/main pushed (4502af46..2a19cd59). 5 merge commits.
+
+
+## CONTENT — 2026-11-30 03:3x CST — C-293
+
+TAKE THIS NEXT gave: CONTENT (C-293), next content family, Town First (TTN#13 row; consider tavern_works / church_works).
+ADDED to data/lore_lines.json town_buildings (additive, +12k bytes, 0 deletions):
+- church_works: lych_gate, almshouse, lamp_row, tithe_barn - tiers[3] {name, crier, plaque} at 1/5/9.
+- tavern_works: brew_house, bench_yard, skittle_alley, smokehouse - same shape.
+- works_upgrade_events_c293: to_2/to_3 {crier, plaque} for all 8 features (own key so C-290 block is untouched).
+- _note_c293. Longest crier 131 chars. No `see` keys (no art ladders). No floor counts.
+VERIFIED: items, lore_lines, bosses, potions, drops all json.load; every pre-existing key deep-equal and in original order.
+NEW DATA FILE: none.
+CODE WIRING IMPLIED (game build): add church_works and tavern_works to the works_key loop in both readers (same as commons_works, S208); event lines read from town_buildings.works_upgrade_events_c293.works[family][feature].to_2/to_3, or merge into works_upgrade_events.works. Hub: group tier cards by family as for other works.
+STILL DEAD (awaiting wiring): special_tiers (C-291), weather_life (C-292), church_works / tavern_works (C-293).

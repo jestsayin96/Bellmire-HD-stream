@@ -240,6 +240,8 @@ func _push_town(delta: float) -> void:
         tp["caption_short"] = String((caps["short"] as Array)[ti])
     # S204: real per-building tiers from town_tiers.gd (the same reader snapshot_pub uses).
     # The live shape is {part, name, tier, tier_max} under key "tiers" (NOT "built_tiers").
+    # U253: preserve the integer tier count before "tiers" is overwritten with the building array.
+    tp["tier_count"] = tp.get("tiers", 12)
     if not mock_built_tiers.is_empty():
         tp["tiers"] = mock_built_tiers   # test harness override
     else:

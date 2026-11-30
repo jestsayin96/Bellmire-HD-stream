@@ -342,7 +342,7 @@ class ChronicleScroll extends Control:
 		var font := _wordmark_font()
 		var fs := maxi(14, UiTheme.px(21))
 		var lv := int(town.get("level", 1))
-		var tiers := int(town.get("tiers", 12))
+		var tiers := int(town.get("tier_count", 12))   # U253: "tiers" is now the building array; count moved to "tier_count"
 		# the level plate: ink block, gilt numeral
 		var tag := "LV %d" % lv
 		var tsz := font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)

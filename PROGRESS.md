@@ -26711,3 +26711,11 @@ ROW: team lead 04:37 HUB row (live look + the mock nit). NOT claiming READY TO P
 - LOOKED at renders/cycles/20261129_u252/s150_f400.png (worst case): first try (one-chip cap only) still elided "A WELL, A FE..." with "WALL T2"; so the chip now yields and the caption reads in full "A WELL, A FEW ROOFS." at 150%. Cost: at 150% the chip is not shown. 100/125 frames saved (panels=4 clipped=0 overlaps=0 at all three); 100% re-run after the final edit.
 - Parse clean, 0 SCRIPT ERROR. Logs _u252.log (first try), _u252b.log (final) committed.
 - Lock: free at claim (chat bot IDLE 14:52:03). Claims 14:53:19-IDLE 14:55:44 and 14:56:05-IDLE 14:57:53, both inside cap. Godot procs 0.
+
+## U253 — 2026-11-29 18:55 CT
+Fixed name collision: `town_progress()` returns `"tiers": 12` (integer count for
+the bar), but `_push_town` overwrites it with the building tier array. Added
+`tp["tier_count"]` to preserve the integer; changed `hud_dock._town_band()` to
+read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_town`
+→ `set_town`) was already complete from U251/U252. `TIER_ROW_ON` stays **false**
+(gated per WORK_PLAN).

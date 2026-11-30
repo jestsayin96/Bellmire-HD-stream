@@ -18551,6 +18551,86 @@
           }
         ]
       }
+    },
+    "_note_c285": "C-285 / town-first: harbour_works added, four procedural harbour-district features at the same 1/5/9 shape.",
+    "harbour_works": {
+      "_note": "C-285 / town-first: WORDS for the harbour district's four procedural features, the same shape and the same 1/5/9 clock as wall_works, street_works, market_works, craft_works and garrison_works. crane = the goods crane on the quay, chandlery = boat and ship supplies, wharf = the unloading platform, boathouse = shelter for the town's vessels. None has art tier meshes, so there is NO `see` key on purpose - add one only when art ships a ladder. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is rough and make-do, tier 3 is established and paid for. READ BY: nothing yet. Dead until wired, on purpose.",
+      "crane": {
+        "tiers": [
+          {
+            "name": "The Hoist",
+            "crier": "A beam on a post with a rope and a lad who pulls. The cargo lands where it lands.",
+            "plaque": "Stand clear below."
+          },
+          {
+            "name": "The Crane",
+            "crier": "A timber crane with a treadwheel and a winch. Two men can lift what ten could not carry.",
+            "plaque": "Lift and swing."
+          },
+          {
+            "name": "The Great Crane",
+            "crier": "A stone-footed crane with an iron jib and a counterweight. Bellmire loads a barge in an hour and the river towns know it.",
+            "plaque": "Weighed and loaded."
+          }
+        ]
+      },
+      "chandlery": {
+        "tiers": [
+          {
+            "name": "The Tar Barrel",
+            "crier": "A barrel of tar, a coil of rope and a boy who sells both from a plank on the quay.",
+            "plaque": "Rope and tar."
+          },
+          {
+            "name": "The Chandler's",
+            "crier": "A shed on the quay with rope, tar, nails, canvas and a clerk who knows what every boat on the river draws.",
+            "plaque": "Outfitted here."
+          },
+          {
+            "name": "The Chandlery",
+            "crier": "A proper shop with a loft and a sign. Bellmire fits out its own boats and sells downriver at a margin.",
+            "plaque": "Rigged and supplied."
+          }
+        ]
+      },
+      "wharf": {
+        "tiers": [
+          {
+            "name": "The Mud Bank",
+            "crier": "A stretch of packed mud and a plank to walk on. The cargo gets wet.",
+            "plaque": "Watch your step."
+          },
+          {
+            "name": "The Landing",
+            "crier": "Timber pilings and a boarded platform. The barges tie up two abreast and the mud stays below.",
+            "plaque": "Tie fast."
+          },
+          {
+            "name": "The Wharf",
+            "crier": "A stone quay with iron rings, a ramp for carts and room for three barges end to end. The tolls pay for the stone.",
+            "plaque": "Moored and tallied."
+          }
+        ]
+      },
+      "boathouse": {
+        "tiers": [
+          {
+            "name": "The Lean-To",
+            "crier": "A canvas stretched over two oars and a coracle underneath. The boat leaks less than the roof.",
+            "plaque": "Keep dry."
+          },
+          {
+            "name": "The Boat Shed",
+            "crier": "A covered slip with a rail and a winch. The ferry and the patrol boat winter under a roof.",
+            "plaque": "Hauled and stored."
+          },
+          {
+            "name": "The Boathouse",
+            "crier": "A stone building on the water with two slips, a workshop and a boat that the town built from the keel up.",
+            "plaque": "Built in Bellmire."
+          }
+        ]
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

@@ -1056,6 +1056,7 @@ html, body { overflow-x: clip; }
 .st-h:first-child { margin-top: 0; }
 .st-h small { font-weight: 500; letter-spacing: 0; text-transform: none; font-style: italic; color: var(--parch-dim); opacity: .75; margin-left: 6px; font-size: .78rem; }
 .st-cap { margin: 0 0 10px; color: var(--parch-hi); font-size: .95rem; }
+.st-card { margin: 0 0 12px; color: var(--teal); font-size: .85rem; font-style: italic; letter-spacing: .02em; }
 .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 ol.ladder { list-style: none; margin: 0; padding: 0; }
 .rung { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: start; padding: 5px 0 5px 0; min-height: 40px; }

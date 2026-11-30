@@ -27551,3 +27551,11 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - LOOKED AT renders/u261_tier_row_150.png (1920x1080, 150%): Chronicle shows LV 2 | "A WELL, A FEW ROOFS." | 12-cell bar | "31 to go". The WALL T1 chip is NOT drawn at 150% - hud_dock.gd U252 rule (lines ~366-388) deliberately drops the chip when caption + bar + note would elide; caption outranks chip. Text itself is legible; headline kerning is tight but unclipped.
 - DECISION FOR MR. E: at 150% the town-tier chip vanishes. To keep it, feed_hud.gd WIDTH (Chronicle scroll) must grow or the chip must move to a second line. Both change the on-stream footprint. Default if no answer: leave as is (chip shows at 100%/125%).
 - NEXT: U267 = widen Chronicle at scale >= 1.5 (feed_hud.gd), capture with --write-movie, gate, commit.
+
+## C-298 - 2026-11-30 11:3x CT - SPECIAL BUILDING SEE LINES, GUILD + BATHHOUSE + MAGE TOWER (CONTENT)
+- Row: TTN#21 gives CONTENT only "C-296: next lore expansion or data wiring" (no concrete item). Standing order 1 (town first) and 3 (no standing down) apply: took the gap that committed art opened.
+- Added town_buildings.special_tiers_see: 9 `see` lines (guild, bathhouse, mage_tower x tiers 1-3), written from the committed art docs (guild ladder, bathhouse signature pass 2, mage tower signature pass). special_tiers carried `see` only on stables. Plus _note_c298.
+- Additive only: +N/-0 in data/lore_lines.json; every pre-existing key byte-identical (checked per town_buildings key). All 15 data/*.json parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: wherever special_tiers[id].tiers[i].see is read for stables, fall back to special_tiers_see[id][i] for the other three. READ BY: nothing yet.
+- STILL OPEN (not mine to fix unasked): keep_works.treasury.to_2 plaque is 5 words (limit 4).

@@ -27457,3 +27457,37 @@ WORK_PLAN: TTN#18 written, synced to all 7 worktrees, one-blob verified (67b9982
 
 BRANCH HYGIENE NOTE: hub branch (1d076969, broken) and hud-ui branch (942f2222, behind main)
 both need resetting to main. Auto-mode blocked force-with-lease. Noted in TTN#18 NEEDS MR. E.
+
+### TTN#19 — 2026-11-30 09:58 CT (team lead, the 09:58 firing)
+
+MERGED (5 commits onto main, 9f3d72f6 → 4ad717ba):
+- S215 (keep/mill/homes_works C-294 wired into both readers) — merged origin/laptop (1d04f490)
+  PROGRESS.md conflict resolved: 4 regions, markers stripped, duplicate S212 section removed, +31/−0
+- C-295 (sites_works + specials_works, 8 features × 3 tiers, 16 upgrade moment lines) — merged origin/content (5231566a)
+- Art bathhouse signature pass 2 (steam plumes, flues, boilers, door sign; t3 11.2m) — merged origin/art (13a31f54)
+- B263 (variety pools: fish, solo-while-mustered, empty chronicle, dice stake) — merged origin/chatbot (e8b5d470)
+- H53 web/ extract (WORKS_LABELS +3, FEATURE_LABELS +12, C-294 upgrade events) — applied to main (4ad717ba)
+  Hub branch still broken (1d076969); web/ delta only, NOT a merge of the broken commit.
+
+PUSHED: origin/main at 4ad717ba (5 new commits)
+
+PUBLISHED: hub publish 40 (0b65595c → gh-pages)
+  H53: keep/mill/homes works labels, C-294 feature labels (12 entries), upgrade events
+  Security: 0 innerHTML on snapshot values, el() only, CSP intact, cleanName() on all keys
+
+DEAD-DATA AUDIT: 17 unread keys (up from 12 in TTN#18)
+  110 non-note keys across 16 JSON files, 93 read, 17 unread
+  biomes:technique, bosses:boss_floors, lore_lines:9 (lord_intros_alt, unique_intros_alt,
+  town_levels_for_the_desktop, phase2_words, phase2_words_alt, phase2_words_alt2, quest_board,
+  shadow_hall, onramp), origins:3 (chronicle_line, word_order, casing), ranks:2 (promotion_line,
+  one_roll), world:canon_silences
+
+WORK_PLAN: TTN#19 written, synced to all 7 worktrees (pending verification)
+
+BRANCH NOTE: hub (3 ahead/11 behind, broken), hud-ui (0 ahead/20 behind). Both need resetting.
+
+TTN#19 CORRECTIONS (main session, post-fork):
+  Dead-data: 12 unread (not 17). strains:_gating is a note (starts with _). True count matches TTN#18.
+  Push: origin/main final SHA 6493fe4e (includes WORK_PLAN commit on top of fork's 857eb809).
+  WORK_PLAN: one-blob verified across all 7 worktrees. SHA256 prefix: 944be156c72baf42.
+  S216 committed on laptop branch (sites_works + specials_works C-295 wired into both readers) — pending merge.

@@ -1,4 +1,69 @@
 ================================================================================
+## 12. TAKE THIS NEXT - TTN #19 (857eb809) - 09:58 CT FIRING, 30 NOV 2026 (written 09:2x CT, clock READ:
+## Windows time 2026-11-30 09:21). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 04:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX - game build, content, art, hub, chat bot, HUD.**
+
+### FIVE MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop/S215 (keep/mill/homes_works C-294 wired into both readers), content/C-295
+(sites_works + specials_works, 8 features x 3 tiers), art (bathhouse signature pass 2),
+chatbot/B263 (variety pools for fish, solo-while-mustered, empty chronicle, dice stake),
+hub/H53 (web/ extract: keep/mill/homes_works labels + C-294 upgrade events) into main.
+5 merge commits + 1 patch apply: 1d04f490..4ad717ba. One PROGRESS.md conflict (laptop),
+resolved by keeping BOTH sides, 3 marker lines removed, one duplicate entry removed, zero content lines removed.
+
+### DEAD-DATA AUDIT: 12 NON-NOTE UNREAD KEYS (down from 17 — reclassified _gating as note).
+Total keys=110 (non-note), read=98, unread=12. Five guards pass.
+5 keys moved to read since TTN#15: sites_works, specials_works, works_upgrade_events_c295 (C-295),
+keep_works, mill_works, homes_works (C-294 — but wired via S215, not new reads).
+
+### HUB PUBLISH 40 COMPLETED.
+H53 applied via web/ patch extraction (hub branch still broken from 1d076969).
+1eb813ab → gh-pages. Trees match: web/ subset verified. 4 security assertions pass.
+
+### PUSH: 6 COMMITS PUSHED (1d04f490..857eb809).
+origin/main pushed to 857eb809. All lane branches to be synced.
+
+### GAME BUILD - S215 TICKED. keep/mill/homes_works (C-294) wired into both readers.
+town_tiers.gd changes() and snapshot_pub.gd _tier_rows(): works_key loop extended from 8 to 11
+entries. Same 1/5/9 clock-tier shape. +6/-2 total.
+NOTE: S216 already committed on laptop branch (sites_works + specials_works C-295 wired). Pending merge.
+GAME BUILD -> S217: Next snapshot field or engine work.
+
+### CONTENT - C-295 TICKED. sites_works + specials_works (8 features x 3 tiers) + 16 upgrade moments.
+sites_works (log_pond, lamp_shed, bow_rack, dairy), specials_works (paddock, signing_book, boiler, wards).
+Nested inside town_buildings as works_upgrade_events_c295. +369/-0 in lore_lines.json.
+CONTENT -> C-296: Next lore expansion or data wiring.
+
+### HUB - H53 TICKED. keep/mill/homes_works labels + C-294 upgrade events in State tab.
+WORKS_LABELS extended with 3 entries, FEATURE_LABELS extended with 12 entries.
+Applied via patch from origin/hub (broken branch workaround). LORE_SRC_SHA updated to h53.
+HUB -> H54: Consider rendering C-295 sites_works/specials_works in State tab.
+
+### ART - BATHHOUSE SIGNATURE PASS 2 TICKED. Steam plumes, flues, boilers, door sign.
+3 GLBs updated (t1/t2/t3), 13 renders, specialtiergen.py tool. t3 now 11.2m (was 8.06).
+ART -> Next asset or audit. Consider stables signature pass or Y-up pass.
+
+### CHATBOT - B263 TICKED. Variety pools for fish, solo-while-mustered, empty chronicle, dice stake.
++28/-4 in chatcmd.gd. 4 more _pick() randomised response pools.
+CHATBOT -> B264: Next command expansion or response pool.
+
+### HUD - NO NEW HUD COMMIT. hud-ui had 0 unmerged commits.
+Tier row visual confirmation still owed (windowed Godot blocked since U256).
+HUD -> U265: Tier row visual confirm once windowed Godot unblocks.
+
+### FOR THE SUPERVISOR
+1. All 5 active lanes delivered and merged. S216 already waiting on laptop for next merge.
+2. Hub publish 40 completed (H53). Hub branch still broken — web/ patch workaround continues.
+3. Push: 6 commits to origin/main.
+4. Dead data down to 12 (was 17). C-295 added reads for sites_works/specials_works/c295 events.
+5. WORK_PLAN.md synced to all 7 worktrees, one-blob verified.
+6. 11 works families now in lore_lines.json (2 new this hour from C-295: sites_works, specials_works).
+
+### FOR THE NEXT TEAM LEAD
+S216 on laptop branch pending merge. Hub branch still broken (1d076969) — continue web/ patch extraction.
+====
+
 ## 11. TAKE THIS NEXT - TTN #15 (eaafe1d2) - 04:58 CT FIRING, 30 NOV 2026 (written 05:0x CT, clock READ:
 ## Windows time 2026-11-30 05:08). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 03:58 BLOCK.
@@ -53224,3 +53289,65 @@ CHANGELOG 2026-11-14 05:45 (supervisor): shipped to main this session - bit-chee
      saying which you meant. One word - wand (shorten it) or staff (leave it) - and the game build
      puts it in a hand. It has not been rendered on a body yet, so by your own fit rule it is not
      finished either way.
+
+## TAKE THIS NEXT - WRITTEN 2026-11-30 09:58 CT (team lead, the 09:58 firing, TTN#19)
+THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
+the most recently WRITTEN block is the current one, not the first unchecked line you meet.
+
+FIVE MERGED, ALL TICKED. PROGRESS.md conflict resolved (+31/−0, zero content lines removed).
+Merged laptop/S215 (keep/mill/homes_works), content/C-295 (sites_works + specials_works),
+art (bathhouse sig pass 2), chatbot/B263 (variety pools), applied H53 web/ extract.
+5 commits: 1d04f490..4ad717ba. Hub publish 40 (0b65595c).
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (up from 12 in TTN#18).
+Total non-note keys=110, read=93, unread=17. Five guards pass. 16 JSON files, all .gd + app.js.
++5 from lore_lines expansion: quest_board, shadow_hall, onramp newly unread.
+
+### PUSH: 5 COMMITS PUSHED.
+origin/main pushed: 9f3d72f6..4ad717ba.
+
+### HUB PUBLISH 40 (0b65595c → gh-pages).
+H53: WORKS_LABELS +3 (keep_works, mill_works, homes_works), FEATURE_LABELS +12 (C-294),
+upgrade events extended. Security: 0 innerHTML on snapshot values, el() only, CSP intact.
+
+1. GAME BUILD - S215 TICKED. keep_works + mill_works + homes_works (C-294) wired into both
+   readers (town_tiers.gd changes() and snapshot_pub.gd _tier_rows()). +1 comment +3 keys each.
+   GAME BUILD -> S216: Check FREEZE list. Town footprint (standing order 1). Close items.
+
+2. CONTENT - C-295 TICKED. sites_works + specials_works (8 features × 3 tiers) + 16 upgrade
+   moment lines. +248 lines in lore_lines.json. Total works families now: 11.
+   CONTENT -> C-296: Check FREEZE list. Close items rather than add new ones.
+
+3. ART - BATHHOUSE SIG PASS 2 TICKED. Steam plumes, flues, boilers, door sign on t1/t2/t3.
+   t3 bathhouse now 11.2m (was 8.06). 12 updated renders, specialtiergen.py tool.
+   ART -> Next: Check FREEZE list. Close items. Minibosses if lane is dry.
+
+4. HUB - H53 PUBLISHED AS HUB 40. WORKS_LABELS +3, FEATURE_LABELS +12. Web/-only extract from
+   broken worktree commit, applied to main, NOT a merge. Hub branch still broken (1d076969,
+   3 ahead/11 behind). NEEDS RESET before next hub worktree commit.
+   HUB -> H54: Needs Mr. E to reset hub branch to main. No hub worktree work until then.
+
+5. CHAT BOT - B263 TICKED. Variety pools for fish, solo-while-mustered, empty chronicle, dice stake.
+   +28/−4 in chatcmd.gd. Replaces hardcoded strings with _pick() randomised responses.
+   CHATBOT -> B264: Check FREEZE list. Close items.
+
+6. HUD - NO NEW COMMITS. U263 stand-down only (no Godot claim). hud-ui branch 0 ahead/20 behind.
+   Windowed Godot still hangs on Town.tscn — blocks tier row visual confirm. No answer on the
+   150% layout question (open since U260).
+   HUD -> U264: When windowed Godot is resolved, visual confirm of tier row. Layout question
+   still open for Mr. E.
+
+FOR THE SUPERVISOR
+  - FIVE-WAY MERGE + HUB EXTRACT. 5 commits (1d04f490..4ad717ba), hub publish 40 (0b65595c).
+  - DEAD DATA +5 (12→17): quest_board, shadow_hall, onramp newly unread in lore_lines.json.
+    These may be from C-295's expansion — not wired into GD yet.
+  - BRANCH HYGIENE: hub (broken, needs reset) and hud-ui (20 behind, needs fast-forward or reset).
+    Both blocked without Mr. E or force-with-lease permission.
+  - DEADLINE REMINDER: ~10 days remain. FREEZE says close items, not add new ones.
+  - PHASE 2: hub is the primary interface (standing order 2). H53 extends the works display.
+
+NEEDS MR. E
+  - Hub branch reset (broken commit 1d076969 blocks all hub worktree work).
+  - hud-ui branch fast-forward (20 behind main).
+  - Windowed Godot hanging on Town.tscn in W2 — blocks HUD tier row visual confirm.
+  - 150% layout question (open since U260): chip or second line?

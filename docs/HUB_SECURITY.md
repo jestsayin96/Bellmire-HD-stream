@@ -794,3 +794,51 @@ Read off the live project with read-only SQL, not off the schema file:
 
 ## Party card (app.js v23, 29 Nov 2026)
 No new fetch, origin or CSP change; no new table. Reuses the H33 write path (`send()` -> POST /hub_actions) for the three party kinds already in `hub_actions_kind_check`. New inputs: a typed viewer name (stripped of a leading @ and whitespace, must match /^[A-Za-z0-9_]{1,25}$/ client-side, sent as `args.who`; the engine strips and validates again, RLS is still the authority), and snapshot `parties` member names (rendered by the existing partyCard via el()/textContent). Hero names offered in a datalist are `option.value` only. Kick/disband/solo/muster are deliberately NOT offered: they are not queue kinds in the engine or the DB CHECK. An action stays a request: the card shows only the engine's status/result column. No innerHTML added (sites remain 258 and 304).
+
+## H56 - profile widget: persistent sign-in/out in the header (30 Nov 2026)
+
+The header now has a third grid column holding a persistent profile widget (`#profileWidget`).
+The widget uses the **same** Supabase Auth session and the **same** `login()`, `logout()`, `who()`
+functions the Room tab already manages (H33 IIFE). No new auth flow, no new endpoint, no new CSP
+origin.
+
+### DOM surface
+- Signed out (Twitch provider enabled): one `<button>` ("Sign In"), built with `el()`, wired to
+  `login()` via `addEventListener`. No snapshot data involved.
+- Signed in: `<span class="pw-name">` showing `who()` (the display_name from the viewer's own
+  `user_metadata`, rendered through `el()` / `textContent` — same path the Room uses), a separator
+  dot, and a `<button>` ("Sign Out") wired to `logout()`.
+- Provider not enabled or still probing: widget is empty (`replaceChildren()` clears it).
+- `paintProfile()` runs on every `paint()` call, so every auth state change updates it.
+
+### Why this stays safe
+- **No innerHTML**: `paintProfile()` uses `el()` exclusively. `replaceChildren()` clears the
+  widget; `append()` adds the new nodes. The display name goes through `who()` → `textContent`.
+  innerHTML sites remain at lines 259 and 305 (page-owned strings only), unchanged.
+- **No snapshot field as URL/src/href/style**: the widget contains only text nodes and buttons.
+  No images, no links, no dynamic styles.
+- **No new CSP origin**: the widget triggers no fetch. Auth endpoints are already in connect-src
+  from H33.
+- **No new secret**: the widget reads `session` (already in the IIFE scope). `AUTH_KEY` and `KEY`
+  are both publishable, non-secret values as documented.
+- **XSS via hostile display name**: a Twitch display name is capped at 25 chars by Twitch; it
+  reaches the DOM through `el("span", "pw-name", who())` → `textContent`. Even a name like
+  `<script>alert(1)</script>` would render as literal text.
+
+### CSS changes
+- `header.hero` grid changed from `auto 1fr` to `auto 1fr auto` (base and wider-screens).
+- New classes: `.profile-widget`, `.pw-signin`, `.pw-name`, `.pw-sep`, `.pw-signout`.
+  Mobile breakpoint at 460px tightens gap and caps name width at 90px.
+- `style.css?v=18` bumped to `v=19`.
+
+### No CSP change
+CSP meta tag is unchanged.
+
+### What the supervisor should check before republishing
+1. `?state=empty` — widget should show "Sign In" (or be empty if provider probe fails).
+2. `?state=fail` — widget should be empty (no session, no auth probe success).
+3. `?mock=chronicle` / `?mock=crowd` — widget should show "Sign In" (session is separate from mock data).
+4. The existing Room sign-in still works; signing in via the header widget or the Room tab
+   produces the same session state.
+5. Try a hostile display name (the mock doesn't cover this; needs a real Twitch account with
+   special characters in the display name).

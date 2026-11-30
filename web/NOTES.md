@@ -1362,3 +1362,26 @@ The hour cry is tier-aware and time-aware: a viewer at 2 AM sees a night line, a
 - No snapshot field used as URL/src/href/style
 - CSP meta unchanged
 - Hostile-name test unaffected (hour_cries has no viewer input path)
+
+## H47 — District Life Flavour in State Tab
+**Date:** 2026-11-29
+**Row:** HUB → H47: render district_life in State tab
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `district_life` (8 districts × 3 tiers × 3 lines = 72 ambient lines) to the frozen lore data. Source: `town_buildings.district_life` in lore_lines.json (C-289). Updated `LORE_SRC_SHA` from `"h46_hcries"` to `"h47_dlife"`.
+- **app.js / renderState()**: Added `DISTRICT_LABELS` map (8 district IDs → display names) and H47 rendering block between the tier section and H18.3 chronicle. Maps town level to tier key (1-4 → "1", 5-8 → "2", 9-12 → "3"), iterates all 8 districts in a fixed order, picks one line per district by day-of-epoch rotation (offset by district index to vary across districts). Renders via `el()` helper (createElement + textContent) into `#stDistricts`.
+- **index.html**: Added `<h3>` with `#stDistrictsTag` and `<ul id="stDistricts">` between the tier section and the chronicle section ("What has befallen it").
+- **style.css**: Added `.st-districts`, `.dl-row`, `.dl-name`, `.dl-line` rules — flex layout, small-caps district names in gold, italic flavour lines in parchment-hi.
+
+### Design
+Each district gets one ambient line drawn from a pool of 3 per tier. The tier matches the town's growth stage so a struggling hamlet hears "The well coughs mud" while a prosperous town hears "Three mills run day and night". Lines rotate daily via `Math.floor(Date.now() / 86400000)` with a per-district offset so all eight lines don't change together. District IDs are validated against the page-owned `DISTRICT_LABELS` map (never from snapshot). The section heading reads "whispers from the quarters" when lines are present.
+
+### Security
+- el() only for all data values (createElement + textContent; no innerHTML)
+- Data source: LORE_FROZEN (page-owned constant), not snapshot
+- District IDs validated against page-owned DISTRICT_LABELS map
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Hostile-name test unaffected (district_life has no viewer input path)
+
+### Delta (app.js +31/-2, index.html +2, style.css +5 = net +36)

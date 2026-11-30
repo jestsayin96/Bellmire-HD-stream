@@ -426,6 +426,19 @@ const PARTY_NAME := [
     "Name a hero. !party %s <name>.",
     "Name a hero after it: !party %s <name>.",
 ]
+## B266: !hub and the bare !miniboss body were one fixed line each. Three lines apiece now. Every hub
+## line carries the same address and the same list of what the page holds; every chamber line says the
+## same plain thing.
+const HUB_LINES := [
+    "Bellmire's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+    "Bellmire keeps its own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+    "The town's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+]
+const HOLDS_ALONE := [
+    "%s holds a chamber alone.",
+    "%s holds a chamber, and holds it alone.",
+    "%s keeps a chamber alone.",
+]
 const NO_SUCH_HOLDER := [
     "No such one holds a chamber. %s!miniboss %s",
     "No such one holds a chamber here. %s!miniboss %s",
@@ -1335,7 +1348,7 @@ func _hub() -> String:
     var u := hub_url()
     if u == "":
         return _pick(NO_HUB)
-    return "Bellmire's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name." % u
+    return _pick(HUB_LINES) % u
 
 ## D57: the counter pays SELL_BACK (0.4) of shop cost, per item. Said in words here so
 ## chat and the hub quote the same number; the rows themselves are the hub's.
@@ -2021,7 +2034,7 @@ func _miniboss_line(q: String) -> String:
     var head := nm if nm.to_lower() == trade else "%s, once the %s" % [nm, trade]
     var look := _miniboss_look(key)
     if look == "":
-        return "%s holds a chamber alone." % head + _hub_tail()
+        return _pick(HOLDS_ALONE) % head + _hub_tail()
     return "%s. %s" % [head, look] + _hub_tail()
 
 func _board(kind: String) -> String:

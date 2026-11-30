@@ -1,4 +1,19 @@
 # PROGRESS
+## C-289 (29 Nov 2026 23:30 CST) - content: district_life added to town_buildings
+Row (TAKE THIS NEXT #9, CONTENT row): C-287/expansion, next town_buildings lore expansion.
+- Added `district_life` to `town_buildings` in `lore_lines.json`. 72 ambient flavour lines —
+  3 per district per tier (8 districts × 3 tiers). Tier-aware: tier 1 is muddy and thin,
+  tier 3 is busy and paid for. The hub or crier picks one at random to show beside the
+  district name.
+- Districts covered: keep, temple, garrison, mill, craft, market, homes_s, homes_w.
+- Added `_note_c289` marker.
+- NO new data file created. All content in lore_lines.json.
+- Gates: parse 0 errors (json.load on all data files). Every pre-existing top-level key (110)
+  and every pre-existing town_buildings sub-key (50) byte-identical.
+  New town_buildings key count: 52 (+2: district_life, _note_c289).
+- Not done: wiring district_life into the crier or hub display. Dead until wired, on purpose.
+
+
 ## D-S208push — Push S208 to origin/laptop (2026-11-29 21:08 CST)
 S208 (wire commons_works, 6th works family) was committed in the prior session but not pushed.
 Pushed 5 commits (C-286 content merge through S208 lock release) to origin/laptop.

@@ -23,6 +23,26 @@ the data key.
 ## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
 
 S209: Tier mesh audit tool — headless `_s209_tier_audit.gd` catalogues all 17 mesh families (33/39 layout slots filled, 6 disk-only), 24 works sub-features across 6 families, 201 changes across 12 level transitions. Consistency checks: mesh_for fallback, no tier-1 criers, downward-empty. Single verdict line.
+## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
+
+
+
+## U257 — Tier row enabled (2026-11-30 01:05 CT)
+
+**Gate flag flipped: `TIER_ROW_ON := true`**
+
+- Changed `hud_dock.gd` line 50: `static var TIER_ROW_ON := false` → `true`
+- Headless parse: CLEAN (rc=0, no SCRIPT ERROR or Parse Error)
+- Visual confirmation: PENDING — W2 building mesh import cache is broken
+  (mk_house_a.glb etc. missing from .godot/imported/), Town.tscn hangs
+  in economy.gd._process on mesh load errors. Visual confirm requires
+  game build (S lane) to fix import cache or run from R.
+- Code review: tier row logic unchanged from U251/S204, known working.
+  ChronicleScroll._town_band() renders LV plate → gilt-on-ink tier chips
+  → caption → progress bar → "X to go". Smart truncation active.
+- feed_hud.gd _push_town() now reads tiers when TIER_ROW_ON=true,
+  passing per-building tier data to ChronicleScroll.set_town().
+
 Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says
 keep going, next town-visual family, same 1/5/9 shape.
 

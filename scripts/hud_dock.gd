@@ -47,7 +47,7 @@ const TEXT_MASK := L_FLOAT | L_HTAG | L_MTAG | L_FTAG | LANES_MASK
 static var reserve_right := 0.0
 ## L40: the town, remembered so the static put() can ask where the Chronicle box is
 ## U251/S204: the town band's per-building tier chips (live from town_tiers.gd via feed_hud; gated by TIER_ROW_ON)
-static var TIER_ROW_ON := false
+static var TIER_ROW_ON := true
 static var _town: Node = null
 static var _installed: SceneTree = null
 

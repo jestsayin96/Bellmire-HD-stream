@@ -27553,3 +27553,11 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - LOOKED AT renders/u267_tier_row_150.png (worst case): LV 2 | T1 chip | "A WELL, A FEW ROOFS." | 12-cell bar | "19 to go". Nothing elided; caption kerning tight but unclipped. 100%/125% saved alongside, not individually inspected beyond the 150% worst case.
 - Lock: RUNNING 11:54:04 -0600 -> IDLE 11:57:14 -0600 (about 3 min).
 - Mr. E may decide: "T1" alone drops the word WALL at 150%. If he wants the word back, Chronicle/centre width must grow (footprint change).
+
+
+## U268 (HUD) 2026-11-30T12:53:40-06:00 - STOOD DOWN, NO LOCK CLAIMED, NO HUD FILE CHANGED
+- WORK_PLAN TTN#22 HUD row = "U265: tier row visual confirm once windowed Godot unblocks". Already delivered: U265b (e8a2ed8a, windowed render looked at) and U267 (3895718c, 150% chip restored, renders/u267_tier_row_150.png looked at). No newer HUD work in TTN#22; row is complete, so nothing to pick up inside my seven files.
+- Not started: no Godot launched, RUN_LOCK.txt untouched (last line IDLE 12:47:52 -0600 chat bot).
+- Left alone: unstaged renders/u261_tier_row_*.png modifications and untracked town_windmill_t2 textures in this worktree are not HUD work; only PROGRESS.md committed.
+- Open for Mr. E (carried from U267): at 150% the chip reads bare "T1" (word WALL dropped). Restoring it needs Chronicle/centre width growth (footprint change). Default: leave as is.
+- NEXT: U269 = whatever the next TTN gives the HUD; if none, candidate is a windowed 100/125/150 sweep of the Chronicle at a higher town level (LV 5+) to check bar/note width.

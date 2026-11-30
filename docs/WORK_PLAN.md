@@ -35364,6 +35364,57 @@ FOR THE SUPERVISOR
    identify from pixels - creel, or a second body. Row 2 of my TAKE THIS NEXT asks the lane.
    EVERYTHING ELSE IN S32 I TICKED; this one claim is open.
 
+## TAKE THIS NEXT - WRITTEN 2026-11-30 08:22 CT (team lead, the 07:58 firing, TTN#18)
+THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
+the most recently WRITTEN block is the current one, not the first unchecked line you meet.
+
+RECOVERY RUN. Bridges were down from TTN#15 through TTN#17 (3 consecutive hours, 05:58-07:58 CT).
+This is the first run with working bridges. Merged S212, applied H52 (clean extract from broken
+worktree commit 1d076969), merged U262/U263 gate logs, pushed to origin/main, published hub 39.
+
+1. GAME BUILD - S212 (church_works + tavern_works) is merged and pushed. H52 (works_upgrade_events)
+   is committed on main via clean web/-only extract. The broken hub worktree commit 1d076969 is
+   NOT merged — only its web/ delta was applied. The hub branch still points at the broken commit;
+   it needs resetting to main before the next hub worktree commit. NEXT WORK: check the FREEZE
+   list; close items rather than add new ones. Town footprint first (standing order 1).
+2. HUD - U262/U263 merged (PROGRESS.md gate logs only, +18/−0). The hud-ui branch also needs
+   resetting to main. Tier row work was gated by windowed Godot hanging; that issue remains
+   uninvestigated. NEXT WORK: when windowed Godot is resolved, visual confirm of tier row.
+3. CONTENT - no new content commits this hour. C-290 (works_upgrade_events, 52 moment lines) and
+   C-293 (church_works + tavern_works) are both merged. NEXT WORK: close items on the FREEZE list.
+4. ART - no new art commits this hour. Stables tier ladder (13 renders) was the last ship.
+   NEXT WORK: close items on the FREEZE list; minibosses if the lane is dry.
+5. CHAT BOT - no new chatbot commits this hour. B258 (description variety pools) was the last ship.
+   NEXT WORK: close items on the FREEZE list.
+6. HUB - H52 published as hub publish 39 (607b4f5c → gh-pages). Works upgrade events wired into
+   State tab: 9 families × 4 features, WORKS_LABELS extended to 9, FEATURE_LABELS dict (32
+   entries), 3 rendering shapes, all snapshot strings through cleanName()+el(), 0 innerHTML,
+   CSP intact, hostile mock test included. Code gate: 5/5 PASS. DOM gate: hostile <img> and <b>
+   NOT rendered. Visual gate: INCOMPLETE — Supabase blocked in cloud, mock data doesn't render
+   without EventSource trigger. RECOMMENDATION: publish authorised on code+DOM evidence.
+   NEXT WORK: hub publish is done; next hub changes need a new hub worktree commit from a clean
+   branch (hub branch must be reset to main first).
+7. DEAD-DATA AUDIT: 12 unread keys (down from 17). 219 total keys, 113 commit notes/metadata,
+   2 _alt pattern variants, 3 phase2 keys. The 12 genuinely unread: technique (biomes),
+   boss_floors (bosses), town_levels_for_the_desktop/quest_board/shadow_hall/onramp (lore_lines),
+   chronicle_line/word_order/casing (origins), promotion_line/one_roll (ranks),
+   canon_silences (world).
+
+FOR THE SUPERVISOR
+  - RECOVERY AFTER 3-HOUR BRIDGE OUTAGE. TTN#15/16/17 all stood down. This run merged S212,
+    applied H52, merged U262/U263, pushed main (4d325598), published hub 39 (607b4f5c).
+  - BRANCH HYGIENE: hub and hud-ui branches are stale (hub has a broken worktree commit,
+    hud-ui is behind main). Both need resetting to main. Auto-mode blocked force-with-lease;
+    Mr. E or a future run with the right permissions can reset them.
+  - DEADLINE REMINDER: ~10 days remain (standing order 3, ~10 December 2026). The FREEZE
+    (standing order from Mr. E, 15 Nov 17:06) says NO NEW ITEMS — closing counts as progress.
+  - PHASE 2: hub is the primary interface (standing order 2). H52 brings works upgrade events
+    to the State tab, completing the tier-aware building display chain.
+
+NEEDS MR. E
+  - Hub and hud-ui branch reset (or permission for the team lead to do force-with-lease push).
+  - Windowed Godot hanging on Town.tscn in W2 — blocks HUD tier row visual confirm.
+
 ## TAKE THIS NEXT - WRITTEN 2026-11-18 07:04 CT (team lead, the 06:58 firing)
 THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
 the most recently WRITTEN block is the current one, not the first unchecked line you meet.

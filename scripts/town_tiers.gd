@@ -116,6 +116,34 @@ func tier_words(e: Dictionary, t: int, kind: String = "building") -> Dictionary:
         return tiers[t - 1]
     return {}
 
+
+## ---- special buildings (C-291 special_tiers) ----
+## A virtual entry for the special identity of building e, so the common
+## functions (tier_of, family_of, mesh_for) work on it unchanged.
+## Returns {} when e has no special field.
+func special_ve(e: Dictionary) -> Dictionary:
+    var sp := String(e.get("special", ""))
+    if sp == "":
+        return {}
+    var sl := int(e.get("special_level", 1))
+    var ve := {"family": sp, "level": sl, "tier_at": [sl, sl + 2, sl + 4]}
+    var sta = e.get("special_tier_at", null)
+    if sta is Array:
+        ve["tier_at"] = sta
+    return ve
+
+## Special-tier words from special_tiers.{sp} in lore_lines.json.
+func special_words(sp: String) -> Dictionary:
+    var n = _node_at("special_tiers." + sp)
+    return n if n is Dictionary else {}
+
+## {name, crier, plaque, see} for special tier t.
+func special_tier_words(sp: String, t: int) -> Dictionary:
+    var tiers = special_words(sp).get("tiers", [])
+    if t >= 1 and tiers is Array and (tiers as Array).size() >= t and tiers[t - 1] is Dictionary:
+        return tiers[t - 1]
+    return {}
+
 ## ---- the square and the market: their own staged clocks ----
 func stage_of(pool: String, lvl: int) -> Dictionary:
     var st = (tb.get(pool, {}) as Dictionary).get("stages", []) if tb.get(pool) is Dictionary else []
@@ -158,6 +186,32 @@ func changes(a: int, b: int) -> Array:
                     "name": String(w.get("name", "")),
                     "crier": String(w.get("crier", "")) if ta >= 1 else "",
                     "mesh": mesh_for(e, tbb, kind)})
+    # S211: special buildings (C-291 special_tiers). Each building with a "special"
+    # field gets a second check: its special identity tiers on a separate clock,
+    # with family = the special name so mesh_for picks town_{special}_t{tier}.glb.
+    # Founding (special tier 1) is never cried, matching the wall convention.
+    for e in layout.get("buildings", []):
+        if not (e is Dictionary):
+            continue
+        var ve := special_ve(e)
+        if ve.is_empty():
+            continue
+        var sp := String(e.get("special", ""))
+        var sa := tier_of(ve, a)
+        var sbb := tier_of(ve, b)
+        if sbb > sa:
+            var sw := special_tier_words(sp, sbb)
+            var cry := ""
+            var swd := special_words(sp)
+            var ev = swd.get("events", {})
+            if ev is Dictionary and (ev as Dictionary).get("to_%d" % sbb) is Dictionary:
+                cry = String(((ev as Dictionary)["to_%d" % sbb] as Dictionary).get("crier", ""))
+            if cry == "":
+                cry = String(sw.get("crier", ""))
+            out.append({"kind": "special", "id": String(e.get("id", "")), "tier": sbb,
+                "landmark": "", "special": sp,
+                "name": String(sw.get("name", "")),
+                "crier": cry if sa >= 1 else "", "mesh": mesh_for(ve, sbb)})
     # S203: the town wall (C-277 tiers + C-278 upgrade_events.wall). The tier is read off the SAME
     # entry town.gd _show_wall_tier draws ({"family": "wall", "level": 1}), so the cry and the mesh
     # can never disagree. ONE source for the cry, as content asked: upgrade_events.wall.to_<t> (the

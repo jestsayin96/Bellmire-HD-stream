@@ -216,6 +216,27 @@ const HERO_DEAD := [
     "%s fell and the memorial keeps the name. !reroll for another.",
     "%s is gone. !reroll to raise a new one.",
 ]
+const NO_NAMED_HERO := [
+    "No hero named %s.",
+    "The roster has no %s.",
+    "Nobody here answers to %s.",
+    "%s is not on the roster.",
+]
+const NO_TAVERN := [
+    "There is no tavern standing yet.",
+    "No tavern has been raised yet.",
+    "The valley has no tavern. Not yet.",
+]
+const WORD_SENT := [
+    "Sent word. Watch the feed.",
+    "Word is sent. Watch the feed.",
+    "The word has gone out. Watch the feed.",
+]
+const DEAD_NOW := [
+    "Dead now; the memorial keeps the name. !reroll raises another.",
+    "Dead. The memorial keeps the name. !reroll raises another.",
+    "Fallen. The name is on the stone. !reroll for another.",
+]
 const NO_TOWN := [
     "Bellmire is not standing yet. Nothing has been founded.",
     "Nothing stands here yet. No one has founded anything.",
@@ -597,7 +618,7 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> Str
                 uid = k
                 break
         if uid == "":
-            return "No hero named %s." % safe_word(who)      # D70.4
+            return _pick(NO_NAMED_HERO) % safe_word(who)      # D70.4
     match verb:
         "testbits":
             var n := maxi(1, int(arg)) if arg.is_valid_int() else 100
@@ -958,7 +979,7 @@ func _party(user_id: String, sub: String, who: String) -> String:
             return "Name a hero: !party %s <name>." % ("kick" if sub == "boot" else sub)
         var uid := _uid_named(who)
         if uid == "":
-            return "No hero named %s." % safe_word(who)      # D70.4: their own word, capped
+            return _pick(NO_NAMED_HERO) % safe_word(who)      # D70.4: their own word, capped
         if sub == "invite":
             return _with_hub(roster.party_invite(user_id, uid))
         if sub == "join":
@@ -988,7 +1009,7 @@ func _solo(user_id: String) -> String:
         return "%s is bound for the scar with the muster - not alone as well." \
             % roster.get_hero(user_id)["name"]
     wants_solo.emit(user_id)
-    return "Sent word. Watch the feed."
+    return _pick(WORD_SENT)
 
 ## S43 (DIRECTIVE sup-nov27-1856): !rank - the S-F adventurer ladder, READ ONLY. The letter is the
 ## ENGINE'S to compute and this command never recomputes it: roster.gd:1362-1425 (game build S167)
@@ -1281,7 +1302,7 @@ const TOWN_BUILT := {"market_hall": "the market hall", "stables": "the stables",
 func _dice_line(user_id: String, arg: String, arg2: String) -> String:
     var e = _economy()
     if e == null:
-        return "There is no tavern standing yet."
+        return _pick(NO_TAVERN)
     var h := roster.get_hero(user_id)
     if arg == "accept":
         return String(e.tavern_accept(h).get("text", ""))
@@ -1294,7 +1315,7 @@ func _dice_line(user_id: String, arg: String, arg2: String) -> String:
         return String(e.tavern_dice(h, amt).get("text", ""))
     var other := _hero_named(arg2)
     if other.is_empty():
-        return "No hero named %s." % safe_word(arg2)
+        return _pick(NO_NAMED_HERO) % safe_word(arg2)
     return String(e.tavern_challenge(h, other, amt).get("text", ""))
 
 ## the living hero whose name a viewer typed, or {} - the roster is the only register of names
@@ -2099,7 +2120,7 @@ static func _catchup_text(row: Dictionary, name: String) -> String:
 ## where the hero stands now, in one clause
 func _catchup_now(user_id: String, h: Dictionary) -> String:
     if not roster.is_alive(user_id):
-        return "Dead now; the memorial keeps the name. !reroll raises another."
+        return _pick(DEAD_NOW)
     var deepest := int(h.get("deepest", 0))
     var where := "deepest floor %d" % deepest if deepest > 0 else "not been down yet"
     return "Stands level %d, %d gold, %s." % [int(h.get("level", 1)), int(h.get("gold", 0)), where]

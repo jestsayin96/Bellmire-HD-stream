@@ -1,3 +1,25 @@
+## D-S222 — 2026-11-30 16:35 CT — phase2_words + phase2_words_alt reader wired
+- Added 4 static reader functions to delve.gd (after _pick_line):
+  - `p2_pool(cat, sub)` — merges phase2_words[cat][sub] + phase2_words_alt[cat][sub]
+  - `p2_band(cat, sub, band)` — same for banded sub-keys (e.g. errand.collected.patched)
+  - `p2_pick(cat, sub, stock, tokens, rng)` — picks a random line, fills tokens, falls back to stock
+  - `p2_pick_band(cat, sub, band, stock, tokens, rng)` — banded variant
+  - All cached in `_p2_cache`. phase2_words_alt2 is dead on purpose and NOT read.
+- Wired 4 ascent emission points in delve.gd:
+  - ascent.spent (oil out, line 1704)
+  - ascent.turn_around (battered retreat, line 1709 + flee line 1750)
+  - ascent.out (finish flavor before mechanical line, line 2877)
+- Wired 2 upgrade_poll emission points in economy.gd raise_shop():
+  - upgrade_poll.shows (flavor before mechanical upgrade line)
+  - upgrade_poll.credit (viewer attribution line)
+- 4 of 7 categories (carry, sell, vault, stone) have no game systems yet — reader
+  is available via Delve.p2_pool()/p2_pick() for future wiring.
+- errand system exists (town.gd shop_orders) but emits no feed text — reader available.
+- Dead-data count: 5 → 3 (remaining: shadow_hall, onramp, phase2_words_alt2).
+- Gates: parse 0 errors, OFFFLOOR OK 0/1826. Phase2 wiring confirmed live in test output
+  ("That's enough. Up." from ascent.turn_around, "Out, and still counting fingers." from ascent.out).
+- 70 insertions, 4 deletions across 2 files (delve.gd, economy.gd).
+
 ## D-S221 — 2026-11-30 15:30 CT — quest board rotation verified in Godot
 - Created `tools/_qb_test.gd`: headless quest-board rotation verifier (5 tests):
   1. Variation: 8 different days at town_level=13 produce 8 unique boards
@@ -5670,3 +5692,7 @@ DELVE_TEST not run this firing (time constraint).
   confirmed working via headless verify script.
 - Closes quest_starters dead-data key (dead-data 9 -> 8).
 - Parse: CLEAN | Gates: offfloor OK, TWITCH_PARSE OK (8), townwalk ran, delve_test ran
+
+### U272 - 2026-11-30 16:55 -06:00 (HUD, STOOD DOWN)
+WORK_PLAN HUD row U272 is conditional on a Mr. E answer to the tier-chip / caption sizing questions (U267/U270). No answer on file. No Godot claim, RUN_LOCK untouched, no code changed. Chronicle sweep at LV 5/8/12 remains complete and verified.
+**Mr. E decision still open:** tier-chip and caption sizing (U267/U270).

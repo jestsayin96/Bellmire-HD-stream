@@ -1701,12 +1701,12 @@ func _floor_decision(alive: Array) -> void:
 		if oil < 1.0:
 			decided["turn_back_oil"] = int(decided.get("turn_back_oil", 0)) + 1
 			decisions += 1
-			_say("Out of oil, the party feels its way back up from floor %d." % floor_no)
+			_say(p2_pick("ascent", "spent", "Out of oil, the party feels its way back up.", {"floor": str(floor_no), "name": _names()}, _rng))
 			_finish()
 		elif frac < turn_back_at or floor_no >= max_floors:
 			decided["turn_back_hurt"] = int(decided.get("turn_back_hurt", 0)) + 1
 			decisions += 1
-			_say("Battered, the party climbs back out from floor %d." % floor_no)
+			_say(p2_pick("ascent", "turn_around", "Battered, the party climbs back out.", {"floor": str(floor_no), "name": _names()}, _rng))
 			_finish()
 		else:
 			decided["press_on"] = int(decided.get("press_on", 0)) + 1
@@ -1747,7 +1747,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		_fleeing_party = true
 		decisions += 1
 		decided["party_retreat"] = int(decided.get("party_retreat", 0)) + 1
-		_say("The fight is going badly - the party breaks off and runs for the way up from floor %d." % floor_no)
+		_say(p2_pick("ascent", "turn_around", "The fight is going badly - the party breaks off and runs.", {"floor": str(floor_no), "name": _names()}, _rng))
 		state = "flee"
 		_t = 0.0
 		_nav_reset()
@@ -2874,6 +2874,9 @@ func _finish() -> void:
 	for m in _alive():
 		out.append(m["uid"])
 	if not out.is_empty():
+		var _p2_out := p2_pick("ascent", "out", "", {"name": _names_of(out)}, _rng)
+		if _p2_out != "":
+			_say(_p2_out)
 		_say("%s %s home to Bellmire with %s. %d %s." % [_names_of(out), "comes" if out.size() == 1 else "come", _haul_line(), _kills, ("kill" if _kills == 1 else "kills") + ("" if out.size() == 1 and party.size() == 1 else " between them")])
 		if town and town.has_method("receive_haul"):
 			town.receive_haul(haul)
@@ -4451,6 +4454,63 @@ func _miniboss_say(key: String, phase: String) -> String:
 func _pick_line(key: String, stock: String) -> String:
 	var opts: Array = lore().get(key, [])
 	return String(opts[_rng.randi() % opts.size()]) if not opts.is_empty() else stock
+
+## ---- S222: phase-2 word pools ----
+## Pools phase2_words[cat][sub] + phase2_words_alt[cat][sub] from lore_lines.json.
+## phase2_words_alt2 is dead on purpose and is NOT read.
+## Categories: ascent, errand, carry, sell, vault, stone, upgrade_poll.
+## Errand.collected is banded by town tier (patched / mended / prosperous) — use p2_band.
+static var _p2_cache: Dictionary = {}
+
+static func p2_pool(cat: String, sub: String) -> Array:
+	var key := cat + "." + sub
+	if _p2_cache.has(key):
+		return _p2_cache[key]
+	var pool: Array = []
+	for src in ["phase2_words", "phase2_words_alt"]:
+		var top: Dictionary = lore().get(src, {})
+		var cat_d = top.get(cat, {})
+		if cat_d is Dictionary:
+			var arr = (cat_d as Dictionary).get(sub, [])
+			if arr is Array:
+				pool.append_array(arr)
+	_p2_cache[key] = pool
+	return pool
+
+static func p2_band(cat: String, sub: String, band: String) -> Array:
+	var key := cat + "." + sub + "." + band
+	if _p2_cache.has(key):
+		return _p2_cache[key]
+	var pool: Array = []
+	for src in ["phase2_words", "phase2_words_alt"]:
+		var top: Dictionary = lore().get(src, {})
+		var cat_d = top.get(cat, {})
+		if cat_d is Dictionary:
+			var sub_d = (cat_d as Dictionary).get(sub, {})
+			if sub_d is Dictionary:
+				var arr = (sub_d as Dictionary).get(band, [])
+				if arr is Array:
+					pool.append_array(arr)
+	_p2_cache[key] = pool
+	return pool
+
+static func p2_pick(cat: String, sub: String, stock: String, tokens: Dictionary = {}, rng: RandomNumberGenerator = null) -> String:
+	var pool := p2_pool(cat, sub)
+	if pool.is_empty():
+		return stock
+	var line := String(pool[(rng.randi() if rng else randi()) % pool.size()])
+	for t in tokens:
+		line = line.replace("{%s}" % String(t), String(tokens[t]))
+	return line
+
+static func p2_pick_band(cat: String, sub: String, band: String, stock: String, tokens: Dictionary = {}, rng: RandomNumberGenerator = null) -> String:
+	var pool := p2_band(cat, sub, band)
+	if pool.is_empty():
+		return stock
+	var line := String(pool[(rng.randi() if rng else randi()) % pool.size()])
+	for t in tokens:
+		line = line.replace("{%s}" % String(t), String(tokens[t]))
+	return line
 
 ## a delver says something short over their head (not the Chronicle) - at most
 ## one bark each eight seconds

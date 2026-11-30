@@ -781,7 +781,13 @@ func raise_shop(key: String, by := 1, who := "") -> int:
         var feed: Array = town.get("feed")
         var nm := String(SHOP_NAMES[key])
         var by_who := (" - paid for by %s" % who) if who != "" else ""
-        feed.append("%s is raised to level %d: it will now sell %s goods%s." % [nm.capitalize(), now, rarity_of(shop_cap(key)), by_who])
+        var _p2_shows := Delve.p2_pick("upgrade_poll", "shows", "", {"building": nm.capitalize()})
+        if _p2_shows != "":
+            feed.append(_p2_shows)
+        feed.append("%s is raised to level %d: it will now sell %s goods." % [nm.capitalize(), now, rarity_of(shop_cap(key))])
+        if who != "":
+            var _p2_credit := Delve.p2_pick("upgrade_poll", "credit", "Paid for by %s." % who, {"who": who})
+            feed.append(_p2_credit)
         _tag("shop", [who] if who != "" else [])
     return now - was
 

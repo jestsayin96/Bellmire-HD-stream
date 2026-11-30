@@ -27252,3 +27252,8 @@ read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_
 - Added "harbour_works" to the works_key loop in snapshot_pub.gd (line 498) and town_tiers.gd (line 192), extending from 4 to 5 works pools. Comment line added for S207 provenance.
 - S207_WORKS OK — 5 works families, 20 sub-families confirmed. harbour_works=[boathouse, chandlery, crane, wharf].
 - Parse check: 0 Parse Errors in GDScript source. TWITCH_PARSE OK (8 checks).
+C-287 (content, 29 Nov 2026, 21:23 CST) - TOWN-FIRST: HOUR CRIES EXPANDED FROM 3 TO 6 PER SLOT
+`town_buildings.hour_cries` expanded: 36 new crier lines appended across all 3 tiers (1/2/3) and all 4 times of day (dawn/noon/dusk/night). Each slot now holds 6 lines instead of 3, doubling variety for the stream crier. Tier 1 lines are threadbare and scraping by, tier 2 busy and building, tier 3 prosperous and settled. Same array shape, same keys, same _note key naming convention. Added `_note_c287`.
+NEW DATA FILE: NONE. Expanded existing arrays inside town_buildings.hour_cries.
+VALIDATION OK: lore_lines.json parses; every pre-existing key and line byte-identical. All five data files parse. No code touched. No Godot run.
+CODE WIRING (owed, game build): hour_cries is not yet read by any .gd script. Wiring needed when the crier speaks by time of day. The data is ready: hour_cries[tier][dawn|noon|dusk|night] returns a list of 6 short lines to pick from.

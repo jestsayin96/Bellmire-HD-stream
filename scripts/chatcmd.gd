@@ -256,6 +256,35 @@ const BESTIARY_LINES := [
     "The dark has its own census. Size, habits, depth - and the eight lords that rule it.",
 ]
 
+## B259: EMPTY-STATE VARIETY POOLS. The "nothing here yet" replies for the leaderboards, the dungeon
+## mouth, the spotlight, the Guild ladder and the hub page were single strings. Same fact in every
+## variant, plain voice. The dungeon-mouth lines all keep the !delve pointer.
+const NO_BOARD := [
+    "Nobody has enlisted yet.",
+    "The roll is empty. No one has enlisted.",
+    "No names on the roll yet. !enlist writes the first.",
+]
+const NO_DELVERS := [
+    "Nobody at the dungeon mouth. !delve puts your name in.",
+    "Nobody at the dungeon mouth yet. !delve puts your name in.",
+    "Nobody at the dungeon mouth. The dark waits. !delve puts your name in.",
+]
+const NO_SPOTLIGHT := [
+    "The spotlight is not lit yet.",
+    "No spotlight burns yet.",
+    "The spotlight is cold. It is not lit yet.",
+]
+const NO_LADDER := [
+    "The Guild has not posted the ladder yet.",
+    "The ladder is not posted. The Guild has not hung it yet.",
+    "No ladder on the Guild wall yet.",
+]
+const NO_HUB := [
+    "The page is not up yet.",
+    "Bellmire's page is not up yet.",
+    "No page yet. It is not up.",
+]
+
 ## B256: TIME-OF-DAY CONTEXT POOLS. These append a brief atmospheric note to !town output
 ## when the game is at dawn, dusk, or night. No new command surface - this enriches an
 ## existing response with what the viewer can already see on stream. The game hour comes
@@ -554,7 +583,7 @@ func _needs(user_id: String, fn: Callable) -> String:
 ## L17: a spotlight pane on a hero (the Spotlight sets `spot`; without it, nothing)
 func _spot(uid: String, lane: String, secs: float, why: String) -> String:
     if not spot.is_valid():
-        return "The spotlight is not lit yet."
+        return _pick(NO_SPOTLIGHT)
     return String(spot.call(uid, lane, secs, why))
 
 ## !testbits <n> [name] / !testsub [name] / !testpoints [name]: the named hero (or your own)
@@ -817,7 +846,7 @@ func _muster(user_id: String) -> String:
             continue
         uids.append(u)
     if uids.is_empty():
-        return "Nobody at the dungeon mouth. !delve puts your name in."
+        return _pick(NO_DELVERS)
     var names: Array = []
     var mine := -1
     for i in uids.size():
@@ -981,7 +1010,7 @@ func _solo(user_id: String) -> String:
 ## was in flight.
 func _rank(user_id: String) -> String:
     if not roster.has_method("letter_rank"):
-        return "The Guild has not posted the ladder yet."
+        return _pick(NO_LADDER)
     var h := roster.get_hero(user_id)
     var letter := String(roster.letter_rank(h))
     var score := int(roster.letter_score(h))
@@ -1184,7 +1213,7 @@ func _dur_tail(user_id: String) -> String:
 func _hub() -> String:
     var u := hub_url()
     if u == "":
-        return "The page is not up yet."
+        return _pick(NO_HUB)
     return "Bellmire's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name." % u
 
 ## D57: the counter pays SELL_BACK (0.4) of shop cost, per item. Said in words here so
@@ -1874,7 +1903,7 @@ func _miniboss_line(q: String) -> String:
 func _board(kind: String) -> String:
     var rows := roster.leaderboard(kind, 5)
     if rows.is_empty():
-        return "Nobody has enlisted yet."
+        return _pick(NO_BOARD)
     var bits := []
     var i := 0
     for row: Dictionary in rows:

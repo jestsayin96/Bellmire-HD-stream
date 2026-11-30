@@ -1,3 +1,9 @@
+## C-304 - 2026-11-30 17:3x CT - WEATHER ONSET POOLS THICKENED (CONTENT)
+- Row: TTN#27 CONTENT -> "continue thickening thin pools. The Freeze: closing and thickening only, no new keys." S222 reader has landed on main.
+- ADDED +24 lines in town_buildings.weather_life.onset: rain/overcast/clear/clearing x tier 1-3, +2 each (2 -> 4). Plain text, no tokens, LIVE via web/app.js weather_life reader. Tier 1 patched huts, tier 3 slate and banners.
+- Plus `_note_c304` at top level (zero-hit by design). Left alone: town_buildings special-tier dicts (would need new keys), phase2_words_alt2 (dead on purpose).
+- Checked: all 15 data/*.json json.load; every pre-existing key and list entry unchanged (append only). NEW DATA FILE: none. CODE WIRING IMPLIED: none.
+
 ## C-303 - 2026-11-30 16:3x CT - QUEST BOARD AND ALT POOLS THICKENED (CONTENT)
 - Row: TTN#26 CONTENT -> stand down until phase2_words reader (S222) lands, or thicken another thin pool. Reader not on origin, so I thickened. The Freeze: no new keys.
 - ADDED +21 lines inside 8 existing pools: quest_board.board_lines refresh/no_refresh/already_active/rank_too_low/empty (+3 each, LIVE, tokens {name} only); phase2_words_alt carry.come_back/dropped_stays (+2 each) and upgrade_poll.plaque (+2), dead until S222 wires them. phase2_words_alt2 untouched.

@@ -19405,57 +19405,81 @@
         "rain": {
           "1": [
             "Rain on the thatch. Every hut finds its own leak.",
-            "Rain sets in. Buckets out, and the roof of the long hut weeps."
+            "Rain sets in. Buckets out, and the roof of the long hut weeps.",
+            "Rain comes down. The hut roofs hold, mostly.",
+            "Rain sets in. The well fills and the lane turns to soup."
           ],
           "2": [
             "Rain on the shingles. The gutters carry it off the lane.",
-            "Rain sets in. The carters pull their loads under the awning."
+            "Rain sets in. The carters pull their loads under the awning.",
+            "Rain on the lane. The cobbler's door stays shut and the tavern fills.",
+            "Rain sets in. Hoods up along the craft row."
           ],
           "3": [
             "Rain on the slate. The gutters run and the lanes stay dry.",
-            "Rain sets in. The lamplighter wraps his lamps and carries on."
+            "Rain sets in. The lamplighter wraps his lamps and carries on.",
+            "Rain on the Hall roof. The drains run clear and the guard keeps dry.",
+            "Rain sets in. The market awnings hold and the trade carries on."
           ]
         },
         "overcast": {
           "1": [
             "Grey sky over the huts. The washing comes in early.",
-            "Cloud closes the valley. The hens go in without being told."
+            "Cloud closes the valley. The hens go in without being told.",
+            "The sky sinks onto the huts. Smoke hangs low over the roofs.",
+            "Grey over the valley. The goats stay near the fence."
           ],
           "2": [
             "Cloud rolls over the mill. The miller eyes the sky and the sacks.",
-            "The sky goes grey. Shutters half closed, shops lit early."
+            "The sky goes grey. Shutters half closed, shops lit early.",
+            "Cloud over the craft row. The forge glows brighter for it.",
+            "A grey sky. The carters check their tarps."
           ],
           "3": [
             "A grey lid on the valley. The market lights its lamps at noon.",
-            "Cloud over the Hall. The banners hang still and the bells sound flat."
+            "Cloud over the Hall. The banners hang still and the bells sound flat.",
+            "Cloud settles on the towers. The watch lights the braziers early.",
+            "Grey over the Hall. The bells ring dull and the stalls stay busy."
           ]
         },
         "clear": {
           "1": [
             "The sky is clear. Wet thatch steams on every roof.",
-            "Sun on the huts. The washing goes back out on the lines."
+            "Sun on the huts. The washing goes back out on the lines.",
+            "Clear sky. The patched roofs dry and the children are loose in the lane.",
+            "Sun on the huts. The chickens come out to look."
           ],
           "2": [
             "Clear sky. The awnings roll back and the market opens wide.",
-            "Sun on the shingles. The mill wheel throws bright water."
+            "Sun on the shingles. The mill wheel throws bright water.",
+            "Sun on the craft row. Doors stand open and the hammers ring.",
+            "A clear day. The market stalls fill early."
           ],
           "3": [
             "A clear sky over Bellmire. Slate shines and the fountain glitters.",
-            "Blue overhead. The banners lift and the whole square fills."
+            "Blue overhead. The banners lift and the whole square fills.",
+            "Clear over the Hall. The banners stand out and the walls shine.",
+            "Sun on the slate. The fountain runs bright and the square hums."
           ]
         },
         "clearing": {
           "1": [
             "The rain stops. Puddles in every doorway, and the mud is knee deep.",
-            "The rain passes. Somebody finds a new leak and tells everyone."
+            "The rain passes. Somebody finds a new leak and tells everyone.",
+            "The rain stops. The roofs drip and the lane is a bog.",
+            "The rain passes. Doors open and the huts air out."
           ],
           "2": [
             "The rain passes. Gutters drip, and the lane shines like a new coin.",
-            "The rain stops. The carters pull their wheels out of the ruts."
+            "The rain stops. The carters pull their wheels out of the ruts.",
+            "The rain passes. The craft row throws open its shutters.",
+            "The rain stops. Wet cobbles shine under the carts."
           ],
           "3": [
             "The rain passes. The slate steams and the gutters sing a while longer.",
-            "The rain stops. The square is washed clean and the stalls reopen."
+            "The rain stops. The square is washed clean and the stalls reopen.",
+            "The rain stops. Drains gurgle and the banners shake themselves dry.",
+            "The rain passes. The square steams and the market wakes again."
           ]
         }
       },
@@ -22438,5 +22462,6 @@
     }
   },
   "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
-  "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note."
+  "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note.",
+  "_note_c304": "C-304: +24 onset lines in town_buildings.weather_life.onset (rain/overcast/clear/clearing x tier 1-3, +2 each, no tokens), LIVE through web/app.js weather_life reader. Thickening under The Freeze, no new keys besides this note; nobody wires this note."
 }

@@ -54,33 +54,33 @@
     "front": {
      "opaque_px": 365569,
      "border_alpha_px": 0,
-     "subject_moved_px": 176230,
-     "hero_moved_px": 13956,
+     "subject_moved_px": 176371,
+     "hero_moved_px": 14044,
      "hero_h_px": 204,
      "hero_w_px": 240
     },
     "three_quarter": {
      "opaque_px": 209356,
      "border_alpha_px": 0,
-     "subject_moved_px": 92921,
-     "hero_moved_px": 6454,
-     "hero_h_px": 139,
-     "hero_w_px": 195
+     "subject_moved_px": 93141,
+     "hero_moved_px": 6478,
+     "hero_h_px": 138,
+     "hero_w_px": 128
     },
     "side": {
      "opaque_px": 291213,
      "border_alpha_px": 0,
-     "subject_moved_px": 151204,
-     "hero_moved_px": 14575,
+     "subject_moved_px": 151584,
+     "hero_moved_px": 13777,
      "hero_h_px": 142,
-     "hero_w_px": 356
+     "hero_w_px": 368
     },
     "back": {
      "opaque_px": 365699,
      "border_alpha_px": 0,
-     "subject_moved_px": 160075,
-     "hero_moved_px": 13224,
-     "hero_h_px": 188,
+     "subject_moved_px": 160432,
+     "hero_moved_px": 13338,
+     "hero_h_px": 189,
      "hero_w_px": 253
     }
    }
@@ -129,41 +129,41 @@
    "glb_mb": 1.431,
    "gate_culled_materials": 23,
    "solidity_front": {
-    "silhouette_px": 176474,
+    "silhouette_px": 176072,
     "hole_px": 2779,
     "hole_frac": 0.0155,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 439967,
+     "opaque_px": 439587,
      "border_alpha_px": 0,
-     "subject_moved_px": 282483,
-     "hero_moved_px": 7830,
-     "hero_h_px": 181,
+     "subject_moved_px": 282333,
+     "hero_moved_px": 7806,
+     "hero_h_px": 146,
      "hero_w_px": 205
     },
     "three_quarter": {
-     "opaque_px": 246906,
+     "opaque_px": 246867,
      "border_alpha_px": 0,
-     "subject_moved_px": 144055,
-     "hero_moved_px": 3343,
-     "hero_h_px": 97,
+     "subject_moved_px": 144398,
+     "hero_moved_px": 3322,
+     "hero_h_px": 95,
      "hero_w_px": 83
     },
     "side": {
-     "opaque_px": 334361,
+     "opaque_px": 334175,
      "border_alpha_px": 0,
-     "subject_moved_px": 229756,
-     "hero_moved_px": 6130,
+     "subject_moved_px": 230180,
+     "hero_moved_px": 5698,
      "hero_h_px": 99,
-     "hero_w_px": 243
+     "hero_w_px": 237
     },
     "back": {
-     "opaque_px": 438377,
+     "opaque_px": 437999,
      "border_alpha_px": 0,
-     "subject_moved_px": 260997,
-     "hero_moved_px": 7096,
+     "subject_moved_px": 261415,
+     "hero_moved_px": 7097,
      "hero_h_px": 143,
      "hero_w_px": 124
     }
@@ -241,32 +241,32 @@
     "front": {
      "opaque_px": 437614,
      "border_alpha_px": 0,
-     "subject_moved_px": 319375,
-     "hero_moved_px": 3272,
-     "hero_h_px": 101,
+     "subject_moved_px": 320154,
+     "hero_moved_px": 3283,
+     "hero_h_px": 99,
      "hero_w_px": 68
     },
     "three_quarter": {
      "opaque_px": 247927,
      "border_alpha_px": 0,
-     "subject_moved_px": 161031,
-     "hero_moved_px": 1622,
+     "subject_moved_px": 161784,
+     "hero_moved_px": 1631,
      "hero_h_px": 70,
      "hero_w_px": 67
     },
     "side": {
      "opaque_px": 394076,
      "border_alpha_px": 0,
-     "subject_moved_px": 299480,
-     "hero_moved_px": 3581,
+     "subject_moved_px": 300496,
+     "hero_moved_px": 3579,
      "hero_h_px": 75,
      "hero_w_px": 175
     },
     "back": {
      "opaque_px": 445765,
      "border_alpha_px": 0,
-     "subject_moved_px": 311303,
-     "hero_moved_px": 3237,
+     "subject_moved_px": 312598,
+     "hero_moved_px": 3233,
      "hero_h_px": 96,
      "hero_w_px": 114
     }
@@ -278,8 +278,8 @@
  "maxmb": 9.0,
  "sheet": {
   "path": "renders/art/town/hall/_tiers_side_by_side.png",
-  "opaque_px": 332566,
-  "subject_moved_px": 288152,
+  "opaque_px": 332437,
+  "subject_moved_px": 288527,
   "border_alpha_px": 0,
   "label_px": {
    "hall_t1": 3600,
@@ -288,12 +288,12 @@
   },
   "silhouette": {
    "hall_t1": {
-    "px": 23393,
+    "px": 23176,
     "h_px": 178,
     "w_px": 195
    },
    "hall_t2": {
-    "px": 68617,
+    "px": 68406,
     "h_px": 343,
     "w_px": 294
    },

@@ -493,6 +493,22 @@ func _tier_rows(lvl: int) -> Array:
         var k := maxi(rt, 1)
         if rl.size() >= k and rl[k - 1] is Dictionary:
             add.call("roads", "roads", String(rl[k - 1].get("name", "")), rt, rl.size())
+    # S205: street_works and market_works (C-281, C-282) — clock-tier, no mesh
+    for works_key in ["street_works", "market_works"]:
+        var wd = tt.tb.get(works_key, {})
+        if not (wd is Dictionary):
+            continue
+        for sub_id in (wd as Dictionary):
+            if sub_id.begins_with("_"):
+                continue
+            var sd = wd[sub_id]
+            if not (sd is Dictionary) or not ((sd as Dictionary).get("tiers") is Array):
+                continue
+            var sl: Array = sd["tiers"]
+            var st := int(tt._clock_tier(lvl))
+            var sk := maxi(st, 1)
+            if sl.size() >= sk and sl[sk - 1] is Dictionary:
+                add.call(sub_id, works_key + "/" + sub_id, String(sl[sk - 1].get("name", "")), st, sl.size())
     return rows.slice(0, 40)
 
 ## H29.6: every shop open at the town's growth tier, with what is on its shelf RIGHT NOW.

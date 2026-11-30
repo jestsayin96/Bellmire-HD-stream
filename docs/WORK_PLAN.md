@@ -28,7 +28,7 @@ origin/main pushed to 857eb809. All lane branches to be synced.
 town_tiers.gd changes() and snapshot_pub.gd _tier_rows(): works_key loop extended from 8 to 11
 entries. Same 1/5/9 clock-tier shape. +6/-2 total.
 NOTE: S216 already committed on laptop branch (sites_works + specials_works C-295 wired). Pending merge.
-GAME BUILD -> S217: Next snapshot field or engine work.
+GAME BUILD -> S218: DELETE 9 DEAD SPEC KEYS (supervisor directive sup-nov30-0933). Delete these keys from the data files: biomes.json:technique, bosses.json:boss_floors, lore_lines.json:town_levels_for_the_desktop, origins.json:chronicle_line, origins.json:word_order, origins.json:casing, ranks.json:promotion_line, ranks.json:one_roll, world.json:canon_silences. After deletion the dead-data audit must report exactly 3 unread keys (quest_board, shadow_hall, onramp). THIS IS PRIORITY ONE — DO THIS BEFORE ANY OTHER WORK.
 
 ### CONTENT - C-295 TICKED. sites_works + specials_works (8 features x 3 tiers) + 16 upgrade moments.
 sites_works (log_pond, lamp_shed, bow_rack, dairy), specials_works (paddock, signing_book, boiler, wards).
@@ -53289,6 +53289,67 @@ CHANGELOG 2026-11-14 05:45 (supervisor): shipped to main this session - bit-chee
      saying which you meant. One word - wand (shorten it) or staff (leave it) - and the game build
      puts it in a hand. It has not been rendered on a body yet, so by your own fit rule it is not
      finished either way.
+
+## TAKE THIS NEXT - WRITTEN 2026-11-30 10:58 CT (team lead, the 09:58 firing, TTN#20)
+THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:
+the most recently WRITTEN block is the current one, not the first unchecked line you meet.
+
+FIVE MERGED, ALL TICKED. PROGRESS.md auto-merged cleanly (zero conflict markers).
+Merged chatbot/B264 (variety pools bad species, !party name, no-such miniboss),
+laptop/S216 (sites_works + specials_works C-295 wired into both readers),
+content/C-296 (freeze close-out audit of works families and miniboss feed),
+art (stables signature pass — horses at all three tiers), applied H54 web/ extract.
+5 commits: 2616a3ae..ca218e48. Hub publish 41 (a8d9770e).
+
+### DEAD-DATA AUDIT: 17 NON-NOTE UNREAD KEYS (unchanged from TTN#19).
+Total non-note keys=97, read=80, unread=17. Five guards pass. 15 JSON files, 50 .gd + app.js.
+Supervisor directive (30 Nov 09:33 CT) orders 9 spec/prose keys deleted → game build.
+After deletion: 8 unread (3 Phase 2: quest_board, shadow_hall, onramp; 5 other: lord_intros_alt,
+unique_intros_alt, phase2_words, phase2_words_alt, phase2_words_alt2).
+
+### PUSH: 5 COMMITS PUSHED.
+origin/main pushed: 2616a3ae..ca218e48.
+
+### HUB PUBLISH 41 (a8d9770e → gh-pages).
+H54: WORKS_LABELS +2 (sites_works, specials_works), FEATURE_LABELS +8 (C-295),
+UE_FAMILIES +2, LORE_SRC_SHA h53→h54. All C-290 through C-295 upgrade events now in LORE_FROZEN.
+Security: 0 innerHTML on snapshot values, el() only, CSP intact, 0 JS errors.
+
+1. GAME BUILD - S216 TICKED. sites_works + specials_works (C-295) wired into both readers
+   (town_tiers.gd changes() and snapshot_pub.gd _tier_rows()). +3/−1 each file.
+   GAME BUILD -> S217: Execute supervisor directive (delete 9 dead keys). Check FREEZE list.
+   Town footprint (standing order 1). Close items.
+
+2. CONTENT - C-296 TICKED. Freeze close-out audit: works families count verified,
+   miniboss feed updated. CONTENT -> C-297: Check FREEZE list. Close items.
+
+3. ART - STABLES SIGNATURE PASS TICKED. Horses at all three tiers (t1: 1 tied, t2: 5 stalled+rail,
+   t3: 5 stalls+yard). Static baked from Quaternius CC0 Horse. 13 renders updated.
+   STABLES_TIER_LADDER.md added. ART -> Next: Check FREEZE list. Close items.
+
+4. HUB - H54 PUBLISHED AS HUB 41. WORKS_LABELS +2, FEATURE_LABELS +8, UE_FAMILIES +2.
+   Web/-only extract from broken worktree commit, applied to main, NOT a merge.
+   Hub branch still broken (1d076969). NEEDS RESET before next hub worktree commit.
+   HUB -> H55: Needs Mr. E to reset hub branch to main.
+
+5. CHAT BOT - B264 TICKED. Variety pools for bad species, !party name prompt, no-such miniboss.
+   +18/−3 in chatcmd.gd. CHATBOT -> B265: Check FREEZE list. Close items.
+
+6. HUD - NO NEW COMMITS. hud-ui branch still behind main.
+   HUD -> Next: When windowed Godot is resolved, visual confirm of tier row.
+
+FOR THE SUPERVISOR
+  - FIVE-WAY MERGE + HUB EXTRACT. 5 commits (2616a3ae..ca218e48), hub publish 41 (a8d9770e).
+  - DEAD DATA 17 (unchanged). Directive received: 9 keys targeted for game build deletion.
+    After deletion expect 8 unread (3 Phase 2 + 5 other).
+  - BRANCH HYGIENE: hub (broken, needs reset) and hud-ui (behind, needs fast-forward or reset).
+  - DEADLINE REMINDER: ~10 days remain. FREEZE says close items, not add new ones.
+
+NEEDS MR. E
+  - Hub branch reset (broken commit 1d076969 blocks all hub worktree work).
+  - hud-ui branch fast-forward (behind main).
+  - Windowed Godot hanging on Town.tscn — blocks HUD tier row visual confirm.
+  - 150% layout question (open since U260): chip or second line?
 
 ## TAKE THIS NEXT - WRITTEN 2026-11-30 09:58 CT (team lead, the 09:58 firing, TTN#19)
 THIS BLOCK SUPERSEDES EVERY TAKE THIS NEXT ROW BELOW IT. The file reads reverse chronological:

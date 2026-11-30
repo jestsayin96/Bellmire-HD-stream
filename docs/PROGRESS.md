@@ -5486,3 +5486,20 @@ Lock claimed 19:54:57-06:00, cap 20:07.
   once, interactively, to populate .godot/imported/).
 - TIER_ROW_ON=false in hud_dock.gd. No files changed from pre-firing state.
 - No commit (nothing to commit).
+
+## U256 - HUD, 22:52 CT 29 Nov. WINDOWED GODOT UNBLOCKED — import cache fix. No code change.
+Row: TTN#9 HUD → U255: "Next HUD feature (TIER_ROW_ON still gated)". Three consecutive stand-downs due to W2 windowed Godot hang.
+Lock: IDLE 22:49:52 (QA tester). Claimed RUNNING 2026-11-29T22:56:10-06:00.
+- DIAGNOSED: W2 windowed hang was at resource-import scan (stdout froze after WorkerThreadPool init,
+  before D3D12 renderer). R (laptop branch) ran windowed fine — same code, different import cache.
+- FIX: copied R's .godot/imported/ (3716 files) over W2's stale cache (4968 files). W2 now launches
+  windowed in <10s, rc=0, D3D12 renderer initialises, Twitch connects, game loop runs.
+- VERIFIED: windowed Godot on W2 runs and exits cleanly (quit-after 10/12/20, all rc=0).
+  Known non-fatal: town_house_d_t1.glb missing (asset not in worktree, not a parse error).
+- TIER_ROW_ON: set true for testing, headless parse clean (rc=0, 0 SCRIPT/Parse errors).
+  Screenshot capture attempted via feed_hud.gd injection — _push_town screenshot did not fire
+  (FeedHUD panel may not initialise as ChronicleScroll without full scene setup). Reverted to false.
+  All temp code removed. Code state identical to pre-firing.
+- UNBLOCK: next firing can run windowed visual confirms from W2. The 3-hour hang is fixed.
+  The tier row visual confirm (TIER_ROW_ON=true, L12/L6/L1 at 100/125/150%) is now achievable.
+- No commit to seven owned files (no code change). Gate log only.

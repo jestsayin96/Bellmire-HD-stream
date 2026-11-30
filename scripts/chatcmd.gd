@@ -367,6 +367,30 @@ const NIGHT_LINES := [
     "Nothing stirs but the watch.",
 ]
 
+## B263: FOUR MORE SINGLE-STRING REPLIES BECOME POOLS. !fish, a !solo from a hero already on the
+## muster, the empty Chronicle in !catchup, and the !dice stake hint. Same fact in every variant,
+## same plain voice; each keeps its %s / pointer. No new command, no new surface.
+const FISH_OUT := [
+    "%s heads for the docks with a rod.",
+    "%s takes a rod down to the docks.",
+    "%s goes to the docks with a line and a rod.",
+]
+const SOLO_BOUND := [
+    "%s is bound for the scar with the muster - not alone as well.",
+    "%s is already with the muster. The scar will not take them twice.",
+    "%s goes with the muster. Alone is not on offer as well.",
+]
+const NO_CHRONICLE := [
+    "The Chronicle has nothing on %s yet - !delve and it will.",
+    "Nothing is written of %s yet. !delve and the Chronicle will have a line.",
+    "The Chronicle is blank on %s. !delve fills it.",
+]
+const DICE_STAKE := [
+    "%s - a stake is a number of gold. !dice 20, or !dice 20 <name> to dare someone.",
+    "%s - name a stake in gold. !dice 20, or !dice 20 <name> to dare someone.",
+    "%s - the stake is gold, as a number. !dice 20, or !dice 20 <name> to dare someone.",
+]
+
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
     return pool[randi() % pool.size()]
@@ -488,7 +512,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _needs(user_id, func(): return _with_hub(_rank(user_id)))
         "fish":     out = _needs(user_id, func():
                         wants_fish.emit(user_id)
-                        return "%s heads for the docks with a rod." % roster.get_hero(user_id)["name"])
+                        return _pick(FISH_OUT) % roster.get_hero(user_id)["name"])
         "forge":    out = _needs(user_id, func():
                         if arg in ["list", "kinds", "?", "menu"]:
                             return _with_hub(roster.forge_menu(user_id))
@@ -1041,7 +1065,7 @@ func _solo(user_id: String) -> String:
     # already below with the party - are the town's to say, and it cannot say them through a
     # signal. "Sent word" is true in every case; "sets out alone" would not be.
     if user_id in delve_queue:
-        return "%s is bound for the scar with the muster - not alone as well." \
+        return _pick(SOLO_BOUND) \
             % roster.get_hero(user_id)["name"]
     wants_solo.emit(user_id)
     return _pick(WORD_SENT)
@@ -1344,7 +1368,7 @@ func _dice_line(user_id: String, arg: String, arg2: String) -> String:
     if arg == "":
         return String(e.tavern_dice(h).get("text", ""))
     if not arg.is_valid_int():
-        return "%s - a stake is a number of gold. !dice 20, or !dice 20 <name> to dare someone." % String(h.get("name", "A hero"))
+        return _pick(DICE_STAKE) % String(h.get("name", "A hero"))
     var amt := int(arg)
     if arg2 == "":
         return String(e.tavern_dice(h, amt).get("text", ""))
@@ -2102,7 +2126,7 @@ static func _cut(s: String, n: int) -> String:
 ## happened, inside `budget` characters. Nothing on them yet is worth saying plainly.
 static func _catchup_deeds(name: String, mine: Array, budget: int) -> String:
     if mine.is_empty():
-        return "The Chronicle has nothing on %s yet - !delve and it will." % name
+        return _pick(NO_CHRONICLE) % name
     var idx: Array = []
     for i in range(mine.size()):
         idx.append(i)

@@ -26719,3 +26719,13 @@ the bar), but `_push_town` overwrites it with the building tier array. Added
 read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_town`
 → `set_town`) was already complete from U251/U252. `TIER_ROW_ON` stays **false**
 (gated per WORK_PLAN).
+
+## U254 — 2026-11-29 21:00 CT — STOOD DOWN (HUD)
+- ROW: team lead 19:58 TTN#8: U254 next HUD feature (TIER_ROW_ON still gated).
+- Import cache: ran `--headless --import` which populated .godot/imported/ (4968 files,
+  up from whatever was there before). Headless parse: clean, 0 SCRIPT ERROR, 0 Parse Error, rc=0.
+- Windowed Godot: timed out at 45s running _u254_look.gd (Town.tscn scene load hangs in
+  windowed mode). The import cache is restored but doesn't unblock windowed rendering.
+- TIER_ROW_ON stays **false** (gated per WORK_PLAN). No code change. No commit (stand-down only).
+- Lock: QA tester IDLE 20:49:42 was last line (free). Claimed 21:00:31, IDLE 21:04:38.
+  Godot procs: 0 after taskkill. Inside :07 cap.

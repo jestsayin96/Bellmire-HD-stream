@@ -226,6 +226,35 @@ const NO_FALLEN := [
     "The memorial is empty. No one has died yet.",
     "No names on the stone. It will not stay that way.",
 ]
+const NO_PATRONS := [
+    "Nobody has given to the valley yet.",
+    "The donation board is bare.",
+    "No one has given yet. The valley keeps its own counsel.",
+]
+
+## B258: DESCRIPTION-COMMAND VARIETY POOLS. The informational commands (!satchel, !caravan,
+## !festival, !bestiary) returned a single static string. Now each picks from a small pool
+## so repeat askers get slightly different phrasing. Same core info, same plain voice.
+const SATCHEL_LINES := [
+    "The counter pays two fifths of shop cost for anything you own and are not wearing.",
+    "Sell what you carry at two in five of its price. The counter takes anything but what you wear.",
+    "The satchel buys at forty of a hundred. Bring what you do not need.",
+]
+const CARAVAN_LINES := [
+    "A caravan comes up the west road with a wagon and stands at the market. It sells the town what the town is short of, buys up the surplus, and takes the road back out. A festival brings one sooner.",
+    "A trader comes up the road with a wagon. The town buys what it lacks, sells what it has too much of. A festival draws one sooner.",
+    "The caravan trades at the market - selling what the town needs, buying the rest. Festivals bring one faster.",
+]
+const FESTIVAL_LINES := [
+    "A festival fills the market square - music, stalls, a crowd. A caravan is likelier while it runs. The town levels, or a viewer pays and it carries their name.",
+    "Festivals draw crowds and caravans. The town earns one by levelling, or a viewer pays and the festival carries their name.",
+    "Music and stalls in the market square. A caravan follows. The town levels into one, or a viewer can pay for it.",
+]
+const BESTIARY_LINES := [
+    "What haunts the dark, depth by depth: each beast's size, its habits in a fight, and the eight lords that hold the deep.",
+    "Every creature the dungeon breeds, floor by floor. The eight lords at the bottom are named.",
+    "The dark has its own census. Size, habits, depth - and the eight lords that rule it.",
+]
 
 ## B256: TIME-OF-DAY CONTEXT POOLS. These append a brief atmospheric note to !town output
 ## when the game is at dawn, dusk, or night. No new command surface - this enriches an
@@ -1017,7 +1046,7 @@ func _memorial() -> String:
 func _patrons() -> String:
     var rows := roster.patron_board(5)
     if rows.is_empty():
-        return "Nobody has given to the valley yet."
+        return _pick(NO_PATRONS)
     var bits := []
     var i := 0
     for row: Dictionary in rows:
@@ -1184,7 +1213,7 @@ func _armour_line(user_id: String) -> String:
         ap.get("tier_name", "cloth"), int(ap.get("tier", h.get("armour", 0))), roster.armour_class(h)]
 
 func _satchel_line() -> String:
-    return "The counter pays two fifths of shop cost for anything you own and are not wearing." + _hub_tail()
+    return _pick(SATCHEL_LINES) + _hub_tail()
 
 ## B100: the caravan. town.gd brings a master up the west road with a wagon every 70-120 s, holds
 ## him at the market, settles the trade against the economy's own prices (sells the town a good
@@ -1192,11 +1221,11 @@ func _satchel_line() -> String:
 ## walks him out. A festival shortens the wait. !festival already named the caravan and nothing
 ## answered when a viewer asked after it. READ-ONLY: this command trades nothing and calls nothing.
 func _caravan_line() -> String:
-    return "A caravan comes up the west road with a wagon and stands at the market. It sells the town what the town is short of, buys up the surplus, and takes the road back out. A festival brings one sooner." + _hub_tail()
+    return _pick(CARAVAN_LINES) + _hub_tail()
 
 ## D63: a festival is an event with a reason. A paid one is named for whoever paid.
 func _festival_line() -> String:
-    return "A festival fills the market square - music, stalls, a crowd. A caravan is likelier while it runs. The town levels, or a viewer pays and it carries their name." + _hub_tail()
+    return _pick(FESTIVAL_LINES) + _hub_tail()
 
 ## B69: what Bellmire is, on one line a viewer reads in a second. The level name IS what has
 ## been built - TOWN_LEVELS goes "a hamlet" -> "a walled town" - so the named buildings are the
@@ -1765,7 +1794,7 @@ func _town_line() -> String:
     return "  |  ".join(bits)
 
 func _bestiary_line() -> String:
-    return "What haunts the dark, depth by depth: each beast's size, its habits in a fight, and the eight lords that hold the deep." + _hub_tail()
+    return _pick(BESTIARY_LINES) + _hub_tail()
 
 ## ---- B70: !miniboss - THE THIRD OF THE SUPERVISOR'S THREE (19:28, item 3): "what's on your
 ## floor, what you've fought". THE ONE THING THIS COMMAND MUST NOT DO IS CARRY ITS OWN COPY OF

@@ -27584,3 +27584,13 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - LOOKED AT renders/u267_tier_row_150.png (worst case): LV 2 | T1 chip | "A WELL, A FEW ROOFS." | 12-cell bar | "19 to go". Nothing elided; caption kerning tight but unclipped. 100%/125% saved alongside, not individually inspected beyond the 150% worst case.
 - Lock: RUNNING 11:54:04 -0600 -> IDLE 11:57:14 -0600 (about 3 min).
 - Mr. E may decide: "T1" alone drops the word WALL at 150%. If he wants the word back, Chronicle/centre width must grow (footprint change).
+
+## C-301 - 2026-11-30 14:2x CT - DEAD-DATA CLOSE-OUT: lord_intros_alt / unique_intros_alt ARE LIVE (CONTENT, NO DATA CHANGE)
+- Row: TTN#24 CONTENT -> C-301 "close lord_intros_alt, unique_intros_alt, phase2_words variants". Under The Freeze: closing items only, no new keys.
+- FINDING 1 (audit false positive): lord_intros_alt and unique_intros_alt are READ. scripts/delve.gd intro_pool() builds the key as `base + "_alt"` (base = "lord_intros" / "unique_intros"), so a literal-string grep never matches them. intro_line() is called at delve.gd:192 on every lord/unique arrival; tools/_d98_test.gd covers it. Team lead: add these two to the audit's dynamic-key allowlist; the count drops from 7 to 5.
+- FINDING 2 (needs code, not words): phase2_words, phase2_words_alt have NO reader anywhere in scripts/. They need a game-build lane reader (ascent, errand, carry, sell/vault, stone, upgrade-poll pools; draw from phase2_words + phase2_words_alt together per their _note keys). phase2_words_alt2 is dead on purpose - DO NOT WIRE.
+- FINDING 3 (shadow_hall, onramp): unchanged, still awaiting readers.
+- Content lane cannot close FINDING 2 without editing .gd, so nothing was written to data. Additive-only rule honoured: data/*.json untouched, all parse.
+- NEW DATA FILE: none.
+- CODE WIRING IMPLIED: only a phase2_words reader (game build). Still open: keep_works.treasury.to_2 plaque is 5 words (limit 4).
+- Clock: Windows time 2026-11-30 14:23 CT at start.

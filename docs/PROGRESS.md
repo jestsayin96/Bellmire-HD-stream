@@ -5486,3 +5486,15 @@ Lock claimed 19:54:57-06:00, cap 20:07.
   once, interactively, to populate .godot/imported/).
 - TIER_ROW_ON=false in hud_dock.gd. No files changed from pre-firing state.
 - No commit (nothing to commit).
+
+## C-290 - CONTENT, 00:23 CT 30 Nov. works_upgrade_events — 52 upgrade moment lines for all 7 works families.
+Row: team lead 23:58 CONTENT (C-290): "Next town_buildings family or lore expansion."
+- Added `works_upgrade_events` to `town_buildings` in lore_lines.json.
+- Same shape as shop_events/landmark_events: works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}.
+- 7 works families, 26 features total (wall_works has 2, the other 6 have 4 each), 2 upgrades each = 52 event entries.
+- to_2 fires at tier_levels[2]=5, to_3 fires at tier_levels[3]=9. Event lines, not state descriptions.
+- Tier 1 upgrade lines are absent (founding, never spoken) — same as upgrade_events.
+- All 5 data files parse. 110 top-level keys unchanged. All pre-existing town_buildings keys intact.
+- No new data file created. All content in lore_lines.json.
+- Dead until wired, on purpose. The hub or game build reads works{<family>}{<feature>}.to_2/to_3
+  the same way it reads shop_events.shops or landmark_events.landmarks.

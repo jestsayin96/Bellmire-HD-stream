@@ -5486,6 +5486,10 @@ function withMock(p) {
         { id: "bad", name: "Bad tier", tier: 99 }, { id: "neg", name: "Negative", tier: -1 }, { name: "", tier: 2 }, 7, null,
         { kind: "street_works", id: "bridge", name: "Bridge", tier: 2, tier_max: 3, crier: "The bridge spans the river!", mesh: "" },
         { kind: "market_works", id: "scales", name: "Market Scales", tier: 1, tier_max: 3, crier: "Scales set and ready!", mesh: "" },
+        { kind: "harbour_works", id: "crane", name: "The Crane", tier: 2, tier_max: 3, crier: "Two men can lift what ten could not carry.", mesh: "" },
+        { kind: "harbour_works", id: "chandlery", name: "The Chandler's", tier: 2, tier_max: 3, crier: "Outfitted here.", mesh: "" },
+        { kind: "harbour_works", id: "wharf", name: "The Landing", tier: 1, tier_max: 3, crier: "Tie fast.", mesh: "" },
+        { kind: "harbour_works", id: "boathouse", name: "The Lean-To", tier: 1, tier_max: 3, crier: "Keep dry.", mesh: "" },
       ],
     });
   }

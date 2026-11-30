@@ -1,3 +1,18 @@
+## C-292 - 2026-11-30 02:50 CT - WEATHER_LIFE: TOWN WEATHER LINES FOR CLEAR, OVERCAST AND RAIN, BY TOWN TIER
+
+Row taken: CONTENT from TTN #12 (01:58 firing): "C-292: next lore expansion or data wiring". Town first.
+
+WHAT WAS ADDED - town_buildings.weather_life (60 lines): onset[rain|overcast|clear|clearing][tier 1-3] x2 lines for the
+  moment the weather turns, and ambient[clear|overcast|rain][tier 1-3] x4 lines. Tier 1 patched and leaking, tier 3 dry
+  slate. Plain voice, every line 78 chars or fewer. _note_c292 added. Nested under town_buildings - NO new top-level key.
+  Matches the weather tile H49 put in the hub State tab.
+
+GATES: json.load PASS; every pre-existing key (top level and town_buildings) equal; CRLF preserved, text-inserted.
+NO NEW DATA FILE CREATED. READ BY: nothing yet.
+CODE WIRING IMPLIED: daylight.gd _tick_weather() has two hardcoded feed strings (rain sets in / rain passes); onset could
+  replace them, picked by town tier. snapshot_pub.gd could publish one ambient line for the hub weather tile. Not wired by content.
+FLAG FOR GAME BUILD: HUD chip "BOOI T1" (U258) - not a content key; I found no "booi" in data/.
+
 ## C-291 - 2026-11-30 01:30 CT - SPECIAL_TIERS: THREE-TIER LADDERS AND UPGRADE LINES FOR STABLES, GUILD, BATHHOUSE, MAGE TOWER
 
 Row taken: CONTENT from TTN #11 (00:58 firing): "C-291: next lore expansion or data wiring". Town first.

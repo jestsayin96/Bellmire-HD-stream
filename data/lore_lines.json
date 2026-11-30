@@ -19335,6 +19335,129 @@
           }
         }
       }
+    },
+    "_note_c292": "C-292 / town-first: weather_life - town text for the three weathers the game publishes (clear, overcast, rain; daylight.gd WEATHERS). onset[weather|clearing][tier 1|2|3] = 2 short lines for the moment the weather turns (clearing = the rain passing), meant to replace the two hardcoded feed strings in daylight.gd _tick_weather. ambient[weather][tier 1|2|3] = 4 short ambient lines for the State tab and crier. Tier keys match tier_levels (1 at level 1, 2 at level 5, 3 at level 9). Tier 1 is patched and leaking, tier 3 is prosperous and dry. READ BY: nothing yet. Dead until wired, on purpose. No line states a dungeon floor count.",
+    "weather_life": {
+      "onset": {
+        "rain": {
+          "1": [
+            "Rain on the thatch. Every hut finds its own leak.",
+            "Rain sets in. Buckets out, and the roof of the long hut weeps."
+          ],
+          "2": [
+            "Rain on the shingles. The gutters carry it off the lane.",
+            "Rain sets in. The carters pull their loads under the awning."
+          ],
+          "3": [
+            "Rain on the slate. The gutters run and the lanes stay dry.",
+            "Rain sets in. The lamplighter wraps his lamps and carries on."
+          ]
+        },
+        "overcast": {
+          "1": [
+            "Grey sky over the huts. The washing comes in early.",
+            "Cloud closes the valley. The hens go in without being told."
+          ],
+          "2": [
+            "Cloud rolls over the mill. The miller eyes the sky and the sacks.",
+            "The sky goes grey. Shutters half closed, shops lit early."
+          ],
+          "3": [
+            "A grey lid on the valley. The market lights its lamps at noon.",
+            "Cloud over the Hall. The banners hang still and the bells sound flat."
+          ]
+        },
+        "clear": {
+          "1": [
+            "The sky is clear. Wet thatch steams on every roof.",
+            "Sun on the huts. The washing goes back out on the lines."
+          ],
+          "2": [
+            "Clear sky. The awnings roll back and the market opens wide.",
+            "Sun on the shingles. The mill wheel throws bright water."
+          ],
+          "3": [
+            "A clear sky over Bellmire. Slate shines and the fountain glitters.",
+            "Blue overhead. The banners lift and the whole square fills."
+          ]
+        },
+        "clearing": {
+          "1": [
+            "The rain stops. Puddles in every doorway, and the mud is knee deep.",
+            "The rain passes. Somebody finds a new leak and tells everyone."
+          ],
+          "2": [
+            "The rain passes. Gutters drip, and the lane shines like a new coin.",
+            "The rain stops. The carters pull their wheels out of the ruts."
+          ],
+          "3": [
+            "The rain passes. The slate steams and the gutters sing a while longer.",
+            "The rain stops. The square is washed clean and the stalls reopen."
+          ]
+        }
+      },
+      "ambient": {
+        "clear": {
+          "1": [
+            "Dry thatch, dry mud. The huts look almost proud of it.",
+            "Sun on the lane. The chickens pick it over like a market.",
+            "A bright day. You can see how much of the roof needs mending.",
+            "Dust on the road. The Watch has no shade to stand in."
+          ],
+          "2": [
+            "A bright day. The market awning throws a clean stripe on the stones.",
+            "Sun on the shingles. The mill wheel turns slow and shining.",
+            "Washing out on the south lanes. It will dry before supper.",
+            "A clear sky and a busy square. The carters call it a good day."
+          ],
+          "3": [
+            "A bright day. The Hall banners show every colour they own.",
+            "Sun on slate and whitewash. Visitors shade their eyes at the gate.",
+            "The fountain throws rainbows. Children run through them.",
+            "Clear sky, full stalls. The crier skips the weather and lists the prices."
+          ]
+        },
+        "overcast": {
+          "1": [
+            "Grey and still. The smoke lies flat across the huts.",
+            "Low cloud. The Watch lights its one lantern early.",
+            "It will rain by evening. Every hut knows where its leaks are.",
+            "A dull light on the lane. Even the dogs are sullen."
+          ],
+          "2": [
+            "Low cloud over the mill. The miller checks his sluice twice.",
+            "Grey light in the square. The stalls light lanterns before noon.",
+            "The air is heavy. Smiths work with the doors wide open.",
+            "Cloud on the hills. The shops sell lamp oil fast."
+          ],
+          "3": [
+            "Grey light on the slate. The lamps along the lane come on early.",
+            "Cloud on the valley. The Hall bells sound low and long.",
+            "A dull day, a full square. The awnings come down a little.",
+            "Overcast, and the market does not mind. Coin has no weather."
+          ]
+        },
+        "rain": {
+          "1": [
+            "Rain through the thatch. Buckets in every corner of the long hut.",
+            "The lane is mud to the ankle. Boots stay in it.",
+            "Rain on the huts. Nobody works. Nobody dries.",
+            "Water on the floor, water in the stew. The Chief calls it soup."
+          ],
+          "2": [
+            "Rain on the shingles. The gutters run and the barrels fill.",
+            "The lane is wet but the stones hold. Carts keep moving.",
+            "The shops stay open. The doors are shut and the lamps are lit.",
+            "Rain in the square. The awnings sag and the stallholders do not."
+          ],
+          "3": [
+            "Rain on slate. It runs off clean and fills the cisterns.",
+            "The lamps hold their light on the wet cobbles. The lane glows.",
+            "Rain and a full square. The covered stalls are the busiest in town.",
+            "Water in the drains and not in the cellars. The town is dry where it counts."
+          ]
+        }
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

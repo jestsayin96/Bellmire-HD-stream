@@ -27594,3 +27594,29 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - NEW DATA FILE: none.
 - CODE WIRING IMPLIED: only a phase2_words reader (game build). Still open: keep_works.treasury.to_2 plaque is 5 words (limit 4).
 - Clock: Windows time 2026-11-30 14:23 CT at start.
+
+## U268 (HUD) 2026-11-30T12:53:40-06:00 - STOOD DOWN, NO LOCK CLAIMED, NO HUD FILE CHANGED
+- WORK_PLAN TTN#22 HUD row = "U265: tier row visual confirm once windowed Godot unblocks". Already delivered: U265b (e8a2ed8a, windowed render looked at) and U267 (3895718c, 150% chip restored, renders/u267_tier_row_150.png looked at). No newer HUD work in TTN#22; row is complete, so nothing to pick up inside my seven files.
+- Not started: no Godot launched, RUN_LOCK.txt untouched (last line IDLE 12:47:52 -0600 chat bot).
+- Left alone: unstaged renders/u261_tier_row_*.png modifications and untracked town_windmill_t2 textures in this worktree are not HUD work; only PROGRESS.md committed.
+- Open for Mr. E (carried from U267): at 150% the chip reads bare "T1" (word WALL dropped). Restoring it needs Chronicle/centre width growth (footprint change). Default: leave as is.
+- NEXT: U269 = whatever the next TTN gives the HUD; if none, candidate is a windowed 100/125/150 sweep of the Chronicle at a higher town level (LV 5+) to check bar/note width.
+
+
+## U269 (HUD) 2026-11-30T14:04:58-06:00 - HIGH-LEVEL CHRONICLE SWEEP ATTEMPTED, NOT VALID; NO HUD FILE CHANGED
+- Row: TTN#23 HUD row = "U268: tier row visual confirm once windowed Godot unblocks; continue 150% layout fixes". Tier row already confirmed (U265b/U267), so I took U268's candidate: windowed sweep of the Chronicle band at LV 5/8/12 x 100/125/150.
+- Windowed Godot works (1920x1061). Added tools/_u269_host.gd/.tscn which injects a fabricated town dict via ChronicleScroll.set_town().
+- RESULT INVALID: looked at the 150% frame (u269_lv8_150): it still shows LV 2 / T1 / "A WELL, A FEW ROOFS." because feed_hud._push_town (0.5s timer) overwrote the injected dict before the frame was drawn. So LV 8 / LV 12 layout is UNVERIFIED. Renders deleted, not committed.
+- Gate: headless --quit-after 300 call timed out on the bridge (no result); windowed runs showed only the known town_mine_t1/town_wall_t1.glb import-cache errors, 0 HUD script errors after fixing my own host typing.
+- NEXT: U270 = drive the band via FeedHud.mock_built_tiers plus a mocked economy.town_score (or pause the 0.5s push) so the real path draws LV 8/12; then look at the 150% frame.
+- Lock: RUNNING 13:53:37 -0600 -> IDLE 14:04:58 -0600.
+
+
+## U270 (HUD) 2026-11-30T14:56:20-06:00 - PUSHED U268+U269; HIGH-LEVEL CHRONICLE SWEEP NOW VALID
+- Row: TTN#24 HUD -> U270 = push U268+U269 to origin, then Chronicle LV 5/8/12 sweep. Pushed hud-ui fdffb71e..2a203fc8 (0 ahead/behind after push) so the team lead can merge.
+- Fixed U269's invalid sweep: tools/_u269_host.gd now parks FeedHud._town_t at 1e9 so the 0.5s _push_town cannot overwrite the injected dict, and re-runs _place_chrome/_rebuild when band height changes. No HUD game file changed (tools only).
+- Windowed 1920x1061, real path: LV 5/8/12 x 100/125/150 all rendered; LOOKED at the 150% frames of LV 8 (worst: longest caption "A GUARD ON THE YARD." + "108 to go") and LV 12 ("DENSE, WALLED, BUSY." + FULL). Both are inside the band, nothing clipped or overlapping; the LV 8 caption shrinks to fit so it is smaller than LV 12's but still legible. Tier chip is absent at 150% (known, carried from U267).
+- Gate: windowed run log had 0 SCRIPT ERROR / Parse Error lines (only the known town_mine_t1 / town_wall_t1 .glb import-cache errors). Headless --quit-after 300 not re-run (bridge timed out on it in U269; windowed load exercised every HUD script).
+- Renders kept: renders/u269_lv5_150.png, u269_lv8_150.png, u269_lv12_150.png (other scales deleted to save space).
+- Open for Mr. E: LV 8 caption is visibly smaller than LV 12 at 150% (auto-shrink). Fix would shorten captions (content-owned) or widen the Chronicle band (footprint change). Default: leave.
+- Lock: RUNNING 14:56:20 -0600 -> IDLE at commit.

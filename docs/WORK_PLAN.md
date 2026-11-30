@@ -1,4 +1,57 @@
 ================================================================================
+## 8. TAKE THIS NEXT — TTN #9 (hash 4733cc856de119db) - 20:58 CT FIRING, 29 NOV 2026 (written 21:02 CT, clock READ:
+## `TZ=America/Chicago date` -> Sun Nov 29 20:59:35 CST 2026). TEAM LEAD.
+## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 19:58 BLOCK.
+WHICH LANES THIS REACHES THIS HOUR: **ALL SIX — game build, content, art, hub, chat bot, HUD.**
+
+### FOUR MERGED, ALL TICKED. PROGRESS.md CONFLICT RESOLVED: +N/-0, ZERO CONTENT LINES REMOVED.
+Merged laptop (S208), hub (H44), hud-ui (U254 stood-down), chatbot (sync only) into main.
+4 merge commits. Two PROGRESS.md/WORK_PLAN.md conflicts (hud-ui, chatbot), resolved by keeping
+BOTH sides / HEAD, 3+3 marker lines removed.
+
+### DEAD-DATA AUDIT: 20 NON-NOTE UNREAD KEYS (stable, third hour at 20).
+Total keys=210, notes+meta=113, non-note=97, read=80, unread=20. Five guards pass.
+50 .gd files + web/app.js measured. 64 .glb in assets/buildings.
+
+### HUB PUBLISH OWED.
+H44 wires harbour_works/commons_works into tier cards with family grouping and crier text.
+PUBLISH GATE PENDING — team lead will run the gate and publish if it passes this run.
+
+### PUSH BLOCKED — THIRD CONSECUTIVE HOUR.
+Auto-mode denied push to origin/main for the THIRD hour. Local main at `eb53faef`.
+Origin/main at `584514df` (TTN#6). Gap is now ~35 commits.
+**FOR THE SUPERVISOR: push `eb53faef` to origin/main when live.**
+
+### GAME BUILD — S208 TICKED. COMMONS_WORKS WIRED (6th works family).
+S208 added "commons_works" to the works_key loop in town_tiers.gd:194 and snapshot_pub.gd:500.
+6 works families now: street, market, craft, garrison, harbour, commons. All procedural.
+VERIFIED: exactly +1 key to both array literals, same pattern as S205-S207.
+Committed on laptop (70c998f3), NOT PUSHED (auto-mode blocked).
+
+GAME BUILD → S209: Next game build task. All 6 works families wired. Consider:
+  (a) Town mesh progression (apply tier meshes to works buildings when art delivers them)
+  (b) Other engine work from WORK_PLAN backlog
+
+### CONTENT — C-286 TICKED (last hour). No new commit this hour.
+CONTENT → C-287: Next town_buildings family or lore expansion
+
+### HUB — H44 TICKED. Family grouping + crier text in tier cards.
+Verified: el() path only, no innerHTML on snapshot values, CSP intact, kind validated against
+page-owned WORKS_LABELS. crier through cleanName().trim().slice(0,140) + el() textContent.
+HUB → H45: Next hub feature or publish polish
+
+### ART — No new commit this hour (tier sheets merged last hour).
+ART → Continue tier mesh work or pivot to hero gear visuals
+
+### CHATBOT — No new work (sync commits only).
+CHATBOT → B255: Next command or response expansion
+
+### HUD — U254 stood down. Import cache on W2 blocks windowed Godot testing.
+TIER_ROW_ON stays false. Needs either (a) team lead merge into R + run from R, or
+(b) W2 import cache rebuild (run Godot editor interactively on W2).
+HUD → U255: Next HUD feature (TIER_ROW_ON still gated)
+
+================================================================================
 ## 7. TAKE THIS NEXT - 18:58 CT FIRING, 29 NOV 2026 (written 19:00 CT, clock READ:
 ## `TZ=America/Chicago date` -> Sun Nov 29 19:00:08 CST 2026). TEAM LEAD.
 ## SIX ROWS, ONE PER LANE. THESE SUPERSEDE EVERY ROW BELOW, INCLUDING THE 17:58 BLOCK.

@@ -80,7 +80,7 @@ b { font-weight: 700; }
 /* ======================================================= the hero / masthead */
 header.hero {
   position: relative;
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
   padding: 14px 16px 0;
   margin: 2px 0 14px;
   border-radius: var(--r);
@@ -123,6 +123,40 @@ header.hero .sub { margin: 4px 0 0; color: var(--parch-dim); opacity: .8; font-s
 .band li:nth-child(odd)  { background: var(--teal-ink); }
 .band li:nth-child(even) { background: var(--gold-dk); }
 .band li:first-child { border-top-left-radius: 2px; }
+
+/* H56: profile widget - persistent sign-in/out in the header (sup-nov28-1514).
+   Always visible in the top-right corner. Built with el() in app.js. */
+.profile-widget {
+  grid-row: 1; display: flex; align-items: center; gap: 8px; justify-self: end;
+  white-space: nowrap;
+}
+.pw-signin {
+  background: var(--teal-ink); color: var(--parch-hi);
+  border: 1px solid rgba(55,199,191,.35); border-radius: 6px;
+  padding: 5px 14px; font-size: .82rem; font-family: inherit; cursor: pointer;
+  letter-spacing: .02em; transition: background .15s, border-color .15s;
+}
+.pw-signin:hover { background: var(--teal); border-color: var(--teal); }
+.pw-signin:focus-visible { outline: 2px solid var(--teal-br); outline-offset: 2px; }
+.pw-name {
+  color: var(--parch-hi); font-size: .82rem; font-weight: 600;
+  max-width: 150px; overflow: hidden; text-overflow: ellipsis;
+}
+.pw-sep { color: var(--parch-dim); opacity: .5; font-size: .78rem; }
+.pw-signout {
+  background: none; border: none; padding: 0; color: var(--parch-dim);
+  font-size: .78rem; font-family: inherit; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 2px;
+  text-decoration-color: transparent; transition: text-decoration-color .15s, color .15s;
+}
+.pw-signout:hover { text-decoration-color: var(--parch-dim); color: var(--parch-hi); }
+.pw-signout:focus-visible { outline: 2px solid var(--teal-br); outline-offset: 2px; }
+@media (max-width: 460px) {
+  .profile-widget { gap: 5px; }
+  .pw-name { max-width: 90px; font-size: .78rem; }
+  .pw-signin { padding: 4px 10px; font-size: .78rem; }
+  .pw-signout { font-size: .72rem; }
+}
 
 /* ======================================================= town facts (no panel) */
 .town { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; padding: 0; list-style: none; }
@@ -621,7 +655,7 @@ a.watchbtn { text-decoration: none; display: inline-flex; align-items: center; }
 
 /* ======================================================= wider screens */
 @media (min-width: 680px) {
-  header.hero { grid-template-columns: auto 1fr; padding: 18px 20px 0; gap: 18px; }
+  header.hero { grid-template-columns: auto 1fr auto; padding: 18px 20px 0; gap: 18px; }
   .emblem { width: 72px; }
   .dicebox { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 26px; }
   .diceside { text-align: left; }

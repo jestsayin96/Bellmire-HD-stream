@@ -5644,16 +5644,6 @@
       "It needs no oil and no whetstone. Keep the sheath anyway. It likes it."
     ]
   },
-  "town_levels_for_the_desktop": {
-    "_note": "For the desktop's town.gd if it wants them (the laptop does not edit town.gd): an announcement when Bellmire reaches a level, in the original's voice.",
-    "1": "Bellmire is a hamlet with a hole in it.",
-    "2": "Bellmire is a village now. The guild post has a door.",
-    "3": "Bellmire stands as a market town. Measure the grain.",
-    "4": "Bellmire grows into a town of note. Count the flasks.",
-    "5": "Bellmire is a walled town. Keep the door.",
-    "6": "Bellmire is a city in all but charter.",
-    "7": "Bellmire is a city. The scar is still deeper than it was."
-  },
   "e3po": {
     "_note": "E3PO - Commander of the Guards. He CANNOT die; badly hurt he withdraws to the barracks, heals, and returns. Immortal, beloved, a little pompous, utterly reliable. For the desktop's raids.gd/town.gd if it wires him (content worker never touches code). Additive; dead until wired.",
     "intro": [

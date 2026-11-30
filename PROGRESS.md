@@ -27469,3 +27469,15 @@ FOR MR. E: at 150% the building tier chip cannot share the one-line band with th
 100/125 only), (b) give the tier chips their own second line inside the scroll - needs the Chronicle box taller, which
 is a layout call (centre() geometry, hud_dock.gd, mine) - say the word and U261 takes it.
 Gates: no .gd of the seven changed.
+
+## U261 - 2026-11-30T04:54:45.269677-06:00 - POST-MERGE TIER ROW RE-SWEEP AT 100/125/150% (WINDOWED, REAL TOWN) - NO REGRESSION (HUD)
+Row taken: HUD U261 from TTN#14 (visual confirm at 100/125/150, merged main 79f5bb90 + 8da61fb5). NOT a stand-down.
+Lock: RUNNING 2026-11-30T04:53:37-06:00 -> IDLE 2026-11-30T04:54:31-06:00 (HUD), ~1 min, well inside the 15-min cap.
+Method: tools/_u261_host.tscn (copy of the U260 host) saves renders/u261_tier_row_100/125/150.png (1920x1061, windowed).
+Headless parse: 0 Parse Error, 6 baseline glb 'instantiate' SCRIPT ERRORs (unchanged baseline).
+LOOKED AT 100% and 150% (worst case): 100% - plate "LV 2" -> chip "THE MOOT HALL T1" -> caption "A WELL, A FEW ROOFS." -> 12-cell
+bar -> "31 to go", nothing elided. 150% - chip dropped by the U252 rule (caption outranks chip); plate, caption, bar, "31 to go"
+clean and larger. Identical to U260: the 5-lane merge did not regress the band. No .gd of the seven changed.
+FOR MR. E (still open from U260): at 150% the building tier chip cannot share the one-line band with the caption.
+(a) accept - chip at 100/125 only; (b) give chips their own second line, Chronicle box taller (layout call in hud_dock.gd, mine).
+Say the word and the next HUD firing takes (b).

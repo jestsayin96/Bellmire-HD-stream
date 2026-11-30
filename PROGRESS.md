@@ -27544,3 +27544,12 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 - LOOKED AT renders/u261_tier_row_150.png (1920x1080, 150%): Chronicle shows LV 2 | "A WELL, A FEW ROOFS." | 12-cell bar | "31 to go". The WALL T1 chip is NOT drawn at 150% - hud_dock.gd U252 rule (lines ~366-388) deliberately drops the chip when caption + bar + note would elide; caption outranks chip. Text itself is legible; headline kerning is tight but unclipped.
 - DECISION FOR MR. E: at 150% the town-tier chip vanishes. To keep it, feed_hud.gd WIDTH (Chronicle scroll) must grow or the chip must move to a second line. Both change the on-stream footprint. Default if no answer: leave as is (chip shows at 100%/125%).
 - NEXT: U267 = widen Chronicle at scale >= 1.5 (feed_hud.gd), capture with --write-movie, gate, commit.
+
+
+## U267 (HUD) 2026-11-30T11:57:31-06:00 - TIER CHIP RESTORED AT 150% (compact "T1" fallback), hud_dock.gd +3/-1
+- Row: U265 follow-on (WORK_PLAN TTN#21 HUD row; visual already delivered U265b, 150% gap from U266b). Footprint unchanged: no WIDTH/CENTRE_W change, so Mr. E's layout question is not triggered.
+- Change: scripts/hud_dock.gd tier-chip fit loop gains a third candidate, bare "T<n>", tried after the full chip and the first-entry chip. Caption still outranks the chip (U252 rule intact).
+- Gate: headless --quit-after 300 -> 0 SCRIPT ERROR / 0 Parse Error (only the known town_wall_t1.glb import-cache noise, not HUD). Windowed sweep via tools/_u261_host.tscn, 1920x1061, 100/125/150.
+- LOOKED AT renders/u267_tier_row_150.png (worst case): LV 2 | T1 chip | "A WELL, A FEW ROOFS." | 12-cell bar | "19 to go". Nothing elided; caption kerning tight but unclipped. 100%/125% saved alongside, not individually inspected beyond the 150% worst case.
+- Lock: RUNNING 11:54:04 -0600 -> IDLE 11:57:14 -0600 (about 3 min).
+- Mr. E may decide: "T1" alone drops the word WALL at 150%. If he wants the word back, Chronicle/centre width must grow (footprint change).

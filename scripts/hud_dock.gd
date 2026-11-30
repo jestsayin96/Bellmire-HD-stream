@@ -378,7 +378,9 @@ class ChronicleScroll extends Control:
 			var nsz_chk := font.get_string_size(note_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs_chk)
 			var cap_w := font.get_string_size(cap_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x
 			var fits := false
-			for cand in [txt, String(parts[0])]:
+			# U267: at 150% neither chip fits; a bare tier number ("T1") is the last candidate so the viewer still sees the tier
+			var compact := "T%d" % int(bt[0].get("tier", 1))
+			for cand in [txt, String(parts[0]), compact]:
 				var ce := plate_end + _p(6.0) + font.get_string_size(String(cand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(12.0)
 				if cap_w <= r.end.x - nsz_chk.x - _p(20.0) - (ce + _p(10.0)) - _p(70.0):
 					txt = String(cand)

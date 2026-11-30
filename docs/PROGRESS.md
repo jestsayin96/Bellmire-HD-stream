@@ -1,5 +1,22 @@
 # PROGRESS
 
+## S205 — Wire street_works and market_works into town tiers (2026-11-29 17:20 CT)
+
+**What**: Wired 8 new sub-families from content data into the town tier system:
+- **street_works** (C-281): bridge, docks, lamps, signposts
+- **market_works** (C-282): scales, awning, loading_yard, crier_post
+
+**Where**: `town_tiers.gd:changes()` and `snapshot_pub.gd:_tier_rows()`
+
+**How**: Both follow the roads pattern — clock-tier based (levels 1/5/9), no mesh,
+founding silent (no crier on first appearance). Rise cries now play during town
+level-ups and the hub/HUD display these families in the tiers array.
+
+**Gates**: parse ✓, offfloor ✓, twitch_parse ✓, townwalk ✓, delve_test ✓
+
+**Commit**: 7cd58c6b on laptop
+
+
 Updated at the end of every build cycle. Newest entry at the top.
 
 ## D-cycle - S59 the Leech's span: stated as a bound, not invented, 2026-11-20 06:08-06:2x CT (game build)

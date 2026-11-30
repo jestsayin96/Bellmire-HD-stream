@@ -42,43 +42,43 @@
    "glb_bytes": 950036,
    "glb_mb": 0.906,
    "solidity_front": {
-    "silhouette_px": 105205,
-    "hole_px": 6076,
+    "silhouette_px": 105201,
+    "hole_px": 6080,
     "hole_frac": 0.0546,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 311155,
+     "opaque_px": 311151,
      "border_alpha_px": 0,
-     "subject_moved_px": 164390,
-     "hero_moved_px": 8921,
+     "subject_moved_px": 164327,
+     "hero_moved_px": 8961,
      "hero_h_px": 164,
-     "hero_w_px": 227
+     "hero_w_px": 199
     },
     "three_quarter": {
      "opaque_px": 206401,
      "border_alpha_px": 0,
-     "subject_moved_px": 98454,
-     "hero_moved_px": 4984,
+     "subject_moved_px": 98553,
+     "hero_moved_px": 5003,
      "hero_h_px": 120,
      "hero_w_px": 110
     },
     "side": {
      "opaque_px": 345269,
      "border_alpha_px": 0,
-     "subject_moved_px": 184514,
-     "hero_moved_px": 13862,
-     "hero_h_px": 138,
-     "hero_w_px": 334
+     "subject_moved_px": 184790,
+     "hero_moved_px": 13122,
+     "hero_h_px": 139,
+     "hero_w_px": 345
     },
     "back": {
-     "opaque_px": 309832,
+     "opaque_px": 309830,
      "border_alpha_px": 0,
-     "subject_moved_px": 148563,
-     "hero_moved_px": 7947,
-     "hero_h_px": 151,
-     "hero_w_px": 117
+     "subject_moved_px": 148672,
+     "hero_moved_px": 8005,
+     "hero_h_px": 152,
+     "hero_w_px": 119
     }
    }
   },
@@ -123,41 +123,41 @@
    "glb_bytes": 1281512,
    "glb_mb": 1.222,
    "solidity_front": {
-    "silhouette_px": 96462,
-    "hole_px": 9026,
-    "hole_frac": 0.0856,
+    "silhouette_px": 95822,
+    "hole_px": 9179,
+    "hole_frac": 0.0874,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 261023,
+     "opaque_px": 260501,
      "border_alpha_px": 0,
-     "subject_moved_px": 145807,
-     "hero_moved_px": 4407,
+     "subject_moved_px": 144772,
+     "hero_moved_px": 4412,
      "hero_h_px": 103,
      "hero_w_px": 115
     },
     "three_quarter": {
      "opaque_px": 213264,
      "border_alpha_px": 0,
-     "subject_moved_px": 106815,
-     "hero_moved_px": 2312,
+     "subject_moved_px": 106659,
+     "hero_moved_px": 2316,
      "hero_h_px": 83,
      "hero_w_px": 72
     },
     "side": {
-     "opaque_px": 453985,
+     "opaque_px": 453817,
      "border_alpha_px": 0,
-     "subject_moved_px": 269971,
-     "hero_moved_px": 5540,
+     "subject_moved_px": 269647,
+     "hero_moved_px": 5545,
      "hero_h_px": 108,
      "hero_w_px": 249
     },
     "back": {
-     "opaque_px": 256020,
+     "opaque_px": 255472,
      "border_alpha_px": 0,
-     "subject_moved_px": 133153,
-     "hero_moved_px": 3261,
+     "subject_moved_px": 132415,
+     "hero_moved_px": 3258,
      "hero_h_px": 97,
      "hero_w_px": 114
     }
@@ -204,40 +204,40 @@
    "glb_bytes": 1640968,
    "glb_mb": 1.565,
    "solidity_front": {
-    "silhouette_px": 92263,
-    "hole_px": 4876,
-    "hole_frac": 0.0502,
+    "silhouette_px": 92006,
+    "hole_px": 5041,
+    "hole_frac": 0.0519,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 254849,
+     "opaque_px": 254693,
      "border_alpha_px": 0,
-     "subject_moved_px": 135508,
-     "hero_moved_px": 2857,
+     "subject_moved_px": 135128,
+     "hero_moved_px": 2855,
      "hero_h_px": 94,
      "hero_w_px": 105
     },
     "three_quarter": {
-     "opaque_px": 204524,
+     "opaque_px": 204522,
      "border_alpha_px": 0,
-     "subject_moved_px": 98307,
-     "hero_moved_px": 1768,
+     "subject_moved_px": 98244,
+     "hero_moved_px": 1771,
      "hero_h_px": 74,
      "hero_w_px": 65
     },
     "side": {
-     "opaque_px": 420365,
+     "opaque_px": 420151,
      "border_alpha_px": 0,
-     "subject_moved_px": 245434,
-     "hero_moved_px": 4246,
+     "subject_moved_px": 245450,
+     "hero_moved_px": 4250,
      "hero_h_px": 92,
      "hero_w_px": 238
     },
     "back": {
-     "opaque_px": 251825,
+     "opaque_px": 251663,
      "border_alpha_px": 0,
-     "subject_moved_px": 122500,
+     "subject_moved_px": 122493,
      "hero_moved_px": 2692,
      "hero_h_px": 89,
      "hero_w_px": 106
@@ -252,8 +252,8 @@
  "why_free": "t2 and t3 are the same height by design - content's t3 line is 'stone below, beam above', two storeys, and both wear the same 8.25 m-span tile roof. The progression is material, length and dressing, so the monotonic gate is NOT carrying this sheet.",
  "sheet": {
   "path": "renders/art/town/inn/_tiers_side_by_side.png",
-  "opaque_px": 409274,
-  "subject_moved_px": 312051,
+  "opaque_px": 409069,
+  "subject_moved_px": 309521,
   "border_alpha_px": 0,
   "label_px": {
    "inn_t1": 2420,
@@ -262,17 +262,17 @@
   },
   "silhouette": {
    "inn_t1": {
-    "px": 40474,
+    "px": 40174,
     "h_px": 221,
     "w_px": 273
    },
    "inn_t2": {
-    "px": 95829,
+    "px": 95463,
     "h_px": 382,
     "w_px": 433
    },
    "inn_t3": {
-    "px": 115720,
+    "px": 115672,
     "h_px": 401,
     "w_px": 497
    }

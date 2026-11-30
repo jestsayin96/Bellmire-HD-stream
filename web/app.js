@@ -420,7 +420,10 @@ const CANON_BUILDINGS = [               // page-owned: [label, match key, icon, 
 ];
 const BUILDING_ICON_KEYS = [["well", "well"], ["hut", "hut"], ["home", "hut"], ["house", "hut"], ["market", "stall"], ["stall", "stall"],
   ["chapel", "chapel"], ["temple", "chapel"], ["forge", "anvil"], ["smith", "anvil"], ["craft", "anvil"], ["garrison", "tower"],
-  ["barrack", "tower"], ["tower", "tower"], ["wall", "wall"], ["gate", "wall"], ["ford", "ford"], ["bridge", "ford"], ["guild", "town"]];
+  ["barrack", "tower"], ["tower", "tower"], ["wall", "wall"], ["gate", "wall"], ["ford", "ford"], ["bridge", "ford"], ["guild", "town"],
+  ["crane", "ford"], ["wharf", "ford"], ["landing", "ford"], ["chandl", "stall"], ["boathouse", "hut"], ["lean-to", "hut"],    // H44: harbour_works
+  ["stock", "wall"], ["pillory", "wall"], ["wash", "well"], ["trough", "well"], ["cistern", "well"],                            // H44: commons_works
+  ["notice", "town"], ["board", "town"], ["nail", "town"], ["puddle", "well"], ["pool", "well"], ["stones", "well"]];            // H44: commons_works
 function buildingIcon(name) {           // keyword -> a whitelisted id; never a snapshot value used as one
   const n = String(name || "").toLowerCase();
   for (const [k, id] of BUILDING_ICON_KEYS) if (n.indexOf(k) >= 0) return id;
@@ -525,35 +528,55 @@ function renderState(t, p) {
       roster.append(bld(c[0], c[2], built, tr && tr.see ? String(tr.see) : "", built ? "standing" : "not yet raised"));
     }
   }
-  // ---- H41 how far each part has grown: the town's own per-building tier list (t.tiers), published by S204.
+  // ---- H41/H44 how far each part has grown: the town's own per-building tier list (t.tiers), published by S204.
   // Each entry is validated to a bounded shape: a cleaned name and an integer tier 0..9. Tier only ever
   // picks HOW MANY known pips are lit (class names), never a style or a URL. Absent = honest note, no guess.
+  // H44: when entries carry a `kind` field (e.g. "harbour_works"), rows are grouped by family with a subheader.
+  // The kind value only SELECTS a page-owned label from WORKS_LABELS; it never reaches the DOM as text.
+  const WORKS_LABELS = { street_works: "Street Works", market_works: "Market Works", craft_works: "Craft Works",
+    garrison_works: "Garrison Works", harbour_works: "Harbour Works", commons_works: "Commons Works" };
   const tl2 = $("stTiers"), tg2 = $("stTiersTag"); tl2.replaceChildren();
   const tierRows = [];
-  for (const b of arr(t.tiers).slice(0, 40)) {
+  for (const b of arr(t.tiers).slice(0, 60)) {
     const o = b && typeof b === "object" ? b : null;
     const name = o ? cleanName(o.name).trim().slice(0, 60) : "";
     const tr = o ? Math.floor(+o.tier) : NaN;
     if (!name || !Number.isFinite(tr) || tr < 0 || tr > 9) continue;
     const mx = o && Number.isFinite(Math.floor(+o.tier_max)) && +o.tier_max >= tr && +o.tier_max <= 9 ? Math.floor(+o.tier_max) : Math.max(3, tr);
-    tierRows.push({ name, tr, mx });
+    const kind = o && typeof o.kind === "string" && WORKS_LABELS[o.kind] ? o.kind : "";
+    const crier = o && typeof o.crier === "string" ? cleanName(o.crier).trim().slice(0, 140) : "";
+    tierRows.push({ name, tr, mx, kind, crier });
   }
   if (!tierRows.length) {
     tg2.textContent = "no tier data in this snapshot";
   } else {
     tg2.textContent = "as the town reports it";
-    for (const r of tierRows) {
+    // H44: render core buildings first (no kind), then each works family grouped with a subheader
+    const core = tierRows.filter((r) => !r.kind);
+    const families = [];
+    const seen = new Set();
+    for (const r of tierRows) { if (r.kind && !seen.has(r.kind)) { seen.add(r.kind); families.push(r.kind); } }
+    const tierLi = (r) => {
       const li = el("li", "tier-row " + (r.tr > 0 ? "built" : "unbuilt"));
       li.append(icon(buildingIcon(r.name), "bld-ic"));
       const body = el("div", "bld-body");
       body.append(el("span", "bld-name", r.name));
+      if (r.crier) body.append(el("span", "tier-crier", r.crier));
       const pips = el("span", "tier-pips");
       pips.setAttribute("role", "img");
       pips.setAttribute("aria-label", r.tr > 0 ? "Tier " + r.tr + " of " + r.mx : "Not yet raised");
       for (let i = 1; i <= r.mx; i++) pips.append(el("span", "pip" + (i <= r.tr ? " on" : "")));
       body.append(pips, el("span", "bld-tag", r.tr > 0 ? (r.tr >= r.mx ? "fully grown" : "tier " + r.tr + " of " + r.mx) : "not yet raised"));
       li.append(body);
-      tl2.append(li);
+      return li;
+    };
+    for (const r of core) tl2.append(tierLi(r));
+    for (const fam of families) {
+      const hdr = el("li", "tier-family");
+      hdr.setAttribute("role", "presentation");
+      hdr.append(el("span", "tier-fam-label", WORKS_LABELS[fam]));
+      tl2.append(hdr);
+      for (const r of tierRows.filter((r) => r.kind === fam)) tl2.append(tierLi(r));
     }
   }
   // ---- H18.3 what has befallen it: the browser's own Chronicle history, town-scale only
@@ -5484,6 +5507,16 @@ function withMock(p) {
         { id: "market", name: "Market Square", tier: 1, tier_max: 3 }, { id: "hall", name: "The Hall", tier: 0, tier_max: 3 },
         { id: "x", name: "<img src=x onerror=alert(1)> Granary", tier: 1, tier_max: 3 },
         { id: "bad", name: "Bad tier", tier: 99 }, { id: "neg", name: "Negative", tier: -1 }, { name: "", tier: 2 }, 7, null,
+        { kind: "street_works", id: "bridge", name: "Bridge", tier: 2, tier_max: 3, crier: "The bridge spans the river!", mesh: "" },
+        { kind: "market_works", id: "scales", name: "Market Scales", tier: 1, tier_max: 3, crier: "Scales set and ready!", mesh: "" },
+        { kind: "harbour_works", id: "crane", name: "The Crane", tier: 2, tier_max: 3, crier: "Two men can lift what ten could not carry.", mesh: "" },
+        { kind: "harbour_works", id: "chandlery", name: "The Chandler's", tier: 2, tier_max: 3, crier: "Outfitted here.", mesh: "" },
+        { kind: "harbour_works", id: "wharf", name: "The Landing", tier: 1, tier_max: 3, crier: "Tie fast.", mesh: "" },
+        { kind: "harbour_works", id: "boathouse", name: "The Lean-To", tier: 1, tier_max: 3, crier: "Keep dry.", mesh: "" },
+        { kind: "commons_works", id: "stocks", name: "The Stocks", tier: 2, tier_max: 3, crier: "Justice is public.", mesh: "" },
+        { kind: "commons_works", id: "watering_trough", name: "The Trough", tier: 2, tier_max: 3, crier: "Drink deep.", mesh: "" },
+        { kind: "commons_works", id: "notice_board", name: "The Board", tier: 1, tier_max: 3, crier: "Read it yourself.", mesh: "" },
+        { kind: "commons_works", id: "wash_house", name: "The Wash Pool", tier: 2, tier_max: 3, crier: "Scrub or soak.", mesh: "" },
       ],
     });
   }

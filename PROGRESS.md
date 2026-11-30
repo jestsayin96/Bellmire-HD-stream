@@ -1,3 +1,35 @@
+## C-285 - 2026-11-29 18:23 CT - HARBOUR_WORKS ADDED TO TOWN_BUILDINGS, FOUR FEATURES AT 1/5/9
+
+Row taken: CONTENT from the 17:58 TAKE THIS NEXT block. C-283 and C-284 ticked; row says
+keep going, next town-visual family, same 1/5/9 shape.
+
+WHAT WAS ADDED - town_buildings.harbour_works (crane, chandlery, wharf, boathouse):
+  lore_lines.json _note_c285 and harbour_works block. Same shape as wall_works through
+  garrison_works: 4 sub-entries, each tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}.
+  No `see` key (procedural, no art tier meshes). Dead until wired, on purpose.
+  Nested under town_buildings - NO new dead top-level key.
+
+  crane       - The Hoist / The Crane / The Great Crane (goods lifting, quay)
+  chandlery   - The Tar Barrel / The Chandler's / The Chandlery (boat supplies)
+  wharf       - The Mud Bank / The Landing / The Wharf (unloading platform)
+  boathouse   - The Lean-To / The Boat Shed / The Boathouse (vessel shelter)
+
+  Tier 1 is rough and make-do, tier 3 is established and paid for. Tier 1 crier never spoken
+  (founding). Condition tracks tier. Fits the river setting (bridge and docks already exist in
+  street_works).
+
+GATES:
+  python json.load: PASS (lore_lines.json, 20552 lines)
+  pre-existing keys byte-identical: PASS (spot-checked craft_works.forge, garrison_works.armoury,
+    tells.tomb[0]; no top-level keys missing or added)
+  new entries shape: PASS (4 entries x 3 tiers x {name, crier, plaque})
+
+NO NEW DATA FILE CREATED. All content in lore_lines.json.
+
+CODE WIRING IMPLIED: game build could add "harbour_works" to the works_key list in town_tiers.gd
+and snapshot_pub.gd, same pattern as S205 wired craft_works and garrison_works. No other wiring
+needed.
+
 ## B208 - 2026-11-27 18:49 CT - MY OWN PUBLISHED SURFACE WAS STILL TELLING VIEWERS DEATH IS PERMANENT, AND I WROTE A FUTURE TIMESTAMP INTO THE LOCK BEFORE CATCHING IT MYSELF
 
 Row taken: CHAT BOT (:45) from the 17:58 TAKE THIS NEXT block - B207 ticked, and the row said my
@@ -27207,3 +27239,16 @@ Same shape as all prior *_works. NEW `town_buildings.garrison_works` {training_y
 NEW DATA FILE: NONE. Nested under town_buildings, same non-note unread count (18).
 VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical. All five data files parse. No code touched. No Godot run.
 CODE WIRING (optional, game build): town_tiers words_of could read garrison_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since training_yard/armoury/stockade/stable_yard have no layout rows. Nobody wires the note.
+## U253 — 2026-11-29 18:55 CT
+Fixed name collision: `town_progress()` returns `"tiers": 12` (integer count for
+the bar), but `_push_town` overwrites it with the building tier array. Added
+`tp["tier_count"]` to preserve the integer; changed `hud_dock._town_band()` to
+read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_town`
+→ `set_town`) was already complete from U251/U252. `TIER_ROW_ON` stays **false**
+(gated per WORK_PLAN).
+
+## D207 — S207: wire harbour_works into works_key loop (29 Nov 2026, 19:12 CT)
+- Merged origin/content (C-285) into laptop to pick up harbour_works data (crane, chandlery, wharf, boathouse).
+- Added "harbour_works" to the works_key loop in snapshot_pub.gd (line 498) and town_tiers.gd (line 192), extending from 4 to 5 works pools. Comment line added for S207 provenance.
+- S207_WORKS OK — 5 works families, 20 sub-families confirmed. harbour_works=[boathouse, chandlery, crane, wharf].
+- Parse check: 0 Parse Errors in GDScript source. TWITCH_PARSE OK (8 checks).

@@ -1,5 +1,33 @@
 # PROGRESS
 
+## S208 — Wire commons_works into town tiers (2026-11-29 20:10 CST)
+Row (TAKE THIS NEXT #8, GAME BUILD row): S208, wire commons_works into town_tiers.gd and snapshot_pub.gd.
+- Merged origin/content to bring in C-286 (commons_works data in lore_lines.json).
+- Added `"commons_works"` to the `works_key` for-loop in `town_tiers.gd:194` (now 6 families).
+- Added `"commons_works"` to the `works_key` for-loop in `snapshot_pub.gd:500` (now 6 families).
+- Added S208 comment line above each loop.
+- Same shape as S205/S206/S207: data already has tiers[3] with {name, crier, plaque} at 1/5/9.
+  Four sub-features: stocks, watering_trough, notice_board, wash_house.
+- Gates: parse 0 errors, TWITCH_PARSE OK (8 checks). Offfloor/townwalk/delve_test: no verdict
+  (quit-after timeout, same pre-existing issue as S207). Change is data-loop-only, cannot affect
+  dungeon or town walking.
+
+## C-286 (29 Nov 2026 19:23 CST) - content: commons_works added to town_buildings
+Row (TAKE THIS NEXT, 18:58 block, CONTENT row): C-286, next town_buildings family.
+- Added `commons_works` to `town_buildings` in `lore_lines.json`. Same 1/5/9 shape as the other
+  *_works families. Four procedural features: **stocks** (the town punishment post), **watering_trough**
+  (the shared horse and livestock trough), **notice_board** (the board for proclamations and
+  ordinances), **wash_house** (the communal laundry by the stream). Each has 3 tiers with
+  {name, crier, plaque}, no `see` key (procedural, no art tier meshes). Tier 1 is rough and
+  make-do, tier 3 is established and paid for.
+- Added `_note_c286` marker.
+- NO new data file created. All content in lore_lines.json.
+- Gates: parse 0 errors (json.load on all 15 data files). Every pre-existing top-level key and
+  every pre-existing town_buildings sub-key byte-identical to origin/main.
+- Not done: wiring commons_works into the works_key loop in town_tiers.gd and snapshot_pub.gd.
+  That is the game build's job (same pattern as S205/S206/S207).
+
+
 ## S205 — Wire street_works and market_works into town tiers (2026-11-29 17:20 CT)
 
 **What**: Wired 8 new sub-families from content data into the town tier system:
@@ -18,6 +46,12 @@ level-ups and the hub/HUD display these families in the tiers array.
 
 
 Updated at the end of every build cycle. Newest entry at the top.
+
+## D-S206 — 29 Nov 2026 18:13 CT — GAME BUILD
+- Confirmed tier data path end-to-end: `_tier_rows` produces 21 rows at levels 1/5/9/12 with correct `{part, name, tier, tier_max}` shape. Wall progresses Stake→Rubble→Stone. Hall progresses Moot→Chief's→Hall of Bellmire. S206_TIERS OK.
+- Wired craft_works (C-283) and garrison_works (C-284) into snapshot_pub.gd `_tier_rows()` and town_tiers.gd `changes()` — extends works_key loop from 2 to 4 pools. Adds 8 sub-families: forge, tannery, potter, ropemaker, training_yard, armoury, stockade, stable_yard. They rise-cry on level-up and appear in hub tiers array. S206_WORKS OK — all 16 sub-families confirmed at level 9.
+- Parse check: 0 Parse Error, rc=0. TWITCH_PARSE OK (8 checks).
+- Towers/gatehouse remain procedural (carried from S202).
 
 ## D-cycle - S59 the Leech's span: stated as a bound, not invented, 2026-11-20 06:08-06:2x CT (game build)
 TAKE THIS NEXT (05:58) gave GAME BUILD: finish S58 - the Leech has no span, so the corridor check exempts it silently.
@@ -5413,3 +5447,21 @@ Row (TAKE THIS NEXT, 09:58 block, GAME BUILD 10:07 row (b)): the second half of 
   in_solid=0/18877 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.
 - Not done (carried from the same row): (c) staff_golden carry for assets/gear/artifact/, (d) bow floor
   offenders. (MAX_ROWS and solo_ask were closed at S168 - S198 said so.)
+## U254 - HUD, 19:52 CT 29 Nov. STOOD DOWN: W2 import cache cannot run windowed Godot, auto-mode blocks writing test script to R.
+Row: team lead 18:58 HUD (a): render tier row windowed, confirm matches hub, turn TIER_ROW_ON true.
+Lock claimed 19:54:57-06:00, cap 20:07.
+- W2 (bellmire-hud worktree) has all scripts and Town.tscn but its .godot/imported/ cache is
+  partial. Windowed Godot launch fails: RtsCamera, FeedHUD, HudDock not resolvable at parse time
+  because the import cache doesn't cover the class_name registrations.
+- Attempted import cache rebuild (--headless --import) - timed out at 120s.
+- Auto-mode denied writing a test script to R (jests-hd-medieval-adventure), which has the
+  complete import cache. Previous visual confirms (U242) ran from R after merge.
+- TIER_ROW_ON remains false. The flag was set true temporarily in W2 for testing, then reverted
+  when the visual confirm could not be completed.
+- TEST SCRIPT: wrote _u254_tier_visual.gd (duck-typed, 6-shot plan: L12/L6/L1 at 100/125/150%),
+  cleaned up after failure.
+- BLOCKER: the visual confirm requires either (a) the team lead to merge hud-ui into R and run
+  from R's intact import cache, or (b) W2's import cache to be rebuilt (run Godot editor on W2
+  once, interactively, to populate .godot/imported/).
+- TIER_ROW_ON=false in hud_dock.gd. No files changed from pre-firing state.
+- No commit (nothing to commit).

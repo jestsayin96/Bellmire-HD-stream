@@ -1,3 +1,12 @@
+## C-296 - 2026-11-30 10:20 CT - FREEZE CLOSE-OUT AUDIT OF THE WORKS FAMILIES AND MINIBOSS FEED (CONTENT, NO DATA CHANGE)
+- Row: TTN#19 (09:58 CT), CONTENT -> C-296: "Check FREEZE list. Close items rather than add new ones." Nothing open in lane, so audited rather than invented.
+- AUDIT (town_buildings in lore_lines.json): 14 *_works families (wall, street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes, sites, specials), every feature has exactly 3 tiers. 108 crier+plaque rows across the works tiers and the four works_upgrade_events blocks. Longest crier <=130, no duplicate criers.
+- ONE DEFECT, NOT FIXED (additive-only rule): works_upgrade_events_c294.works.keep_works.treasury.to_2 plaque "A room of its own." is 5 words; the wiring index says plaque is 1-4 words. Mr. E / team lead: say if you want it shortened.
+- MINIBOSS FEED: miniboss_feed.by_key holds 70 keys, matching the roster cap of 70. Nothing missing. act and broken pools are still unwired in the game.
+- FILES CHANGED: PROGRESS.md only. data/*.json untouched, all parse. NEW DATA FILE: none.
+- CODE WIRING IMPLIED: none new. Standing: C-295 keys (sites_works, specials_works, works_upgrade_events_c295) still need the tiers reader and upgrade-moment reader; dead-data audit lists quest_board, shadow_hall, onramp as unread.
+- NEXT: CONTENT has no open row.
+
 ## D-S215 - 2026-11-30T08:15:00-06:00 - KEEP_WORKS + MILL_WORKS + HOMES_WORKS (C-294) WIRED INTO BOTH READERS (GAME BUILD)
 - Row: TTN #15 (04:58 CT), GAME BUILD -> S212 (keep/mill/homes). S212 did church+tavern (C-293); S213, S214 stood down (bridges). S215 completes the C-294 wiring.
 - TWO EDITS:
@@ -27491,3 +27500,30 @@ TTN#19 CORRECTIONS (main session, post-fork):
   Push: origin/main final SHA 6493fe4e (includes WORK_PLAN commit on top of fork's 857eb809).
   WORK_PLAN: one-blob verified across all 7 worktrees. SHA256 prefix: 944be156c72baf42.
   S216 committed on laptop branch (sites_works + specials_works C-295 wired into both readers) — pending merge.
+
+---
+TTN#20 — 30 Nov 2026 10:58 CT (team lead, the 09:58 firing)
+
+MERGED (5 commits: 2616a3ae..ca218e48):
+  B264 chatbot (fast-forward c8942213): variety pools bad species, !party name prompt, no-such miniboss. +18/−3 chatcmd.gd.
+  S216 laptop (merge d6dd182b): sites_works + specials_works C-295 wired into both readers. +3/−1 each (town_tiers.gd, snapshot_pub.gd).
+  C-296 content (merge ba1aaf1a): freeze close-out audit of works families and miniboss feed.
+  Art stables (merge 54041618): signature pass — horses at all three tiers (t1 one tied, t2 stalled+rail, t3 stalls+yard).
+    Static baked from Quaternius CC0 Horse. 13 renders, STABLES_TIER_LADDER.md, stablestiergen.py updated.
+  H54 web/ extract (ca218e48): WORKS_LABELS +2 (sites_works, specials_works), FEATURE_LABELS +8
+    (log_pond, lamp_shed, bow_rack, dairy, paddock, signing_book, boiler, wards),
+    UE_FAMILIES +2, LORE_SRC_SHA h53→h54. All C-290 through C-295 upgrade events in LORE_FROZEN.
+
+PUSHED: origin/main at ca218e48 (5 new commits)
+
+PUBLISHED: hub publish 41 (a8d9770e → gh-pages)
+  H54: sites_works + specials_works (C-295) wired into State tab
+  Security: 0 innerHTML on snapshot values, el() only, CSP intact, 0 JS errors in console
+
+DEAD-DATA AUDIT: 17 unread keys (unchanged from TTN#19)
+  97 non-note keys across 15 JSON files, 80 read, 17 unread. Five guards pass.
+  Supervisor directive received (30 Nov 09:33 CT): 9 spec/prose keys ordered deleted by game build.
+  After deletion: 8 unread (3 Phase 2: quest_board, shadow_hall, onramp;
+  5 other: lord_intros_alt, unique_intros_alt, phase2_words, phase2_words_alt, phase2_words_alt2).
+
+WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.

@@ -390,6 +390,21 @@ const DICE_STAKE := [
     "%s - name a stake in gold. !dice 20, or !dice 20 <name> to dare someone.",
     "%s - the stake is gold, as a number. !dice 20, or !dice 20 <name> to dare someone.",
 ]
+const BAD_PEOPLE := [
+    "No such people in the valley. Try: %s.",
+    "No such people in the valley. The valley has: %s.",
+    "No such people in the valley. Choose from: %s.",
+]
+const PARTY_NAME := [
+    "Name a hero: !party %s <name>.",
+    "Name a hero. !party %s <name>.",
+    "Name a hero after it: !party %s <name>.",
+]
+const NO_SUCH_HOLDER := [
+    "No such one holds a chamber. %s!miniboss %s",
+    "No such one holds a chamber here. %s!miniboss %s",
+    "No such one holds a chamber in the scar. %s!miniboss %s",
+]
 
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
@@ -735,7 +750,7 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
         cls = species
         species = t
     if species != "" and not Roster.SPECIES.has(species):
-        return "No such people in the valley. Try: %s." % ", ".join(Roster.SPECIES.keys())
+        return _pick(BAD_PEOPLE) % ", ".join(Roster.SPECIES.keys())
     var h := roster.get_hero(user_id)
     if not h.is_empty() and roster.is_alive(user_id):
         return _with_hub(roster.describe(user_id))
@@ -1035,7 +1050,7 @@ func _party(user_id: String, sub: String, who: String) -> String:
         return _with_hub(roster.party_disband(user_id))
     if sub in ["invite", "join", "kick", "boot"]:
         if who == "":
-            return "Name a hero: !party %s <name>." % ("kick" if sub == "boot" else sub)
+            return _pick(PARTY_NAME) % ("kick" if sub == "boot" else sub)
         var uid := _uid_named(who)
         if uid == "":
             return _pick(NO_NAMED_HERO) % safe_word(who)      # D70.4: their own word, capped
@@ -1970,7 +1985,7 @@ func _miniboss_line(q: String) -> String:
             % [names.size(), MB_ASK, String(names[keys[0]])] + _hub_tail()
     var key := _miniboss_find(q)
     if key == "":
-        return "No such one holds a chamber. %s!miniboss %s" % [MB_ASK, String(names[keys[0]])]
+        return _pick(NO_SUCH_HOLDER) % [MB_ASK, String(names[keys[0]])]
     var nm := String(names[key])
     var trade := key.replace("_", " ")
     # a body the rename has not reached answers to its trade word - said once, not twice

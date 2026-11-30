@@ -13524,12 +13524,18 @@
       "chronicle_reached": [
         "Reached floor {floor}. Did not come up.",
         "Reached floor {floor}.",
-        "Got as far as floor {floor}."
+        "Got as far as floor {floor}.",
+        "Made floor {floor}. Did not make the stairs.",
+        "Floor {floor} was the furthest.",
+        "Stopped on floor {floor}."
       ],
       "chronicle_came_back": [
         "Came back from floor {floor}.",
         "Climbed out from floor {floor}.",
-        "Walked out from floor {floor}, and counted the flasks on the way."
+        "Walked out from floor {floor}, and counted the flasks on the way.",
+        "Back from floor {floor}, every one of them.",
+        "Came up from floor {floor} on tired legs.",
+        "Left floor {floor} behind and walked home."
       ],
       "wipe": [
         "Fell on the climb, on floor {floor}. The haul stays where they fell.",
@@ -13586,33 +13592,51 @@
       ],
       "level_changed": [
         "The {building} grew while {name} was away. The order stays as placed.",
-        "{item}, as ordered. Nothing finer, though the shelves are fuller now."
+        "{item}, as ordered. Nothing finer, though the shelves are fuller now.",
+        "The {building} has been raised since {name} ordered. The order is kept as it was.",
+        "Bigger shop, same slip. {name} gets {item} and no more.",
+        "The {building} is finer now. {name} still gets what was ordered."
       ],
       "interrupted": [
         "{name} was turned back on the way to {building}. The order stands.",
-        "The order waits. The {building} does not give it away."
+        "The order waits. The {building} does not give it away.",
+        "{name} never reached the {building}. The slip is still good.",
+        "Turned back short of {building}. The order waits.",
+        "The road to {building} was shut to {name}. The order stands."
       ],
       "waits_below": [
         "{name} is below. The order waits at {building} for the climb out.",
         "An order sits at {building} for {name}, who is still down the scar.",
-        "{item} will be ready when {name} walks out. Gold is held; nothing else moves."
+        "{item} will be ready when {name} walks out. Gold is held; nothing else moves.",
+        "The {building} holds the order. {name} is still down.",
+        "{item} is set aside at {building} until {name} climbs out.",
+        "Nothing moves on the order while {name} is below."
       ],
       "no_order": [
         "{name} came home with gold and bought nothing. Wears what they wore.",
         "Gold in the purse, same kit on the back. {name} has not ordered.",
-        "A full purse is not a new sword. {name} has to go and ask for one."
+        "A full purse is not a new sword. {name} has to go and ask for one.",
+        "{name} has gold and no slip. Same kit as before.",
+        "Nobody has ordered anything. {name} wears the old gear.",
+        "{name} did not go to the shop. The purse is still full."
       ],
       "gold_held": [
         "{n} gold held against {item}. It cannot buy anything else.",
         "That gold is spoken for. {name} has an order out.",
-        "Purse light by {n}. The gold is at {building}, waiting for the slip."
+        "Purse light by {n}. The gold is at {building}, waiting for the slip.",
+        "{n} gold set aside for {item}. It stays set aside.",
+        "{name}'s purse is short {n}. The {building} has it.",
+        "The gold is held at {building} until the order is filled."
       ]
     },
     "carry": {
       "encumbered": [
         "{name} is slowed by the weight.",
         "{name} walks heavier. The pack is winning.",
-        "Everything {name} owns is on their back, and it shows."
+        "Everything {name} owns is on their back, and it shows.",
+        "{name} is slower with the pack on.",
+        "The pack drags at {name}. Every step costs more.",
+        "{name} carries more than is wise."
       ],
       "heavily_encumbered": [
         "{name} can barely walk. Every swing costs.",
@@ -13622,12 +13646,18 @@
       ],
       "pickup": [
         "{name} picks up {item}. It goes in the pack, and into the weight.",
-        "{name} takes {item}. Heavier by what it weighs."
+        "{name} takes {item}. Heavier by what it weighs.",
+        "{name} lifts {item}. The pack is heavier for it.",
+        "{item} goes in the pack. The weight goes with it.",
+        "{name} takes {item} and adjusts the straps."
       ],
       "over_capacity": [
         "Over what the party can lift. The stairs are steep.",
         "Too much for the climb. Something has to stay.",
-        "They stand at the stairs and count what they can lift."
+        "They stand at the stairs and count what they can lift.",
+        "More than the pack will hold. Something stays.",
+        "The load is over. Somebody has to choose.",
+        "The pack will not close. {name} sorts it by weight."
       ],
       "left_behind": [
         "{name} leaves {item} on floor {floor}. Cheapest by the pound.",
@@ -13637,16 +13667,25 @@
       ],
       "dropped_stays": [
         "{item} lies where {name} set it down, on floor {floor}.",
-        "Still there. Nobody else is going to carry it."
+        "Still there. Nobody else is going to carry it.",
+        "{item} stays on floor {floor}. It is a hard thing to leave.",
+        "{name} puts {item} down. It will be there if they come back.",
+        "Left on floor {floor}: {item}."
       ],
       "come_back": [
         "{name} goes back for {item}.",
-        "The party turns round for what it left. The floor has changed."
+        "The party turns round for what it left. The floor has changed.",
+        "{name} climbs down again for {item}.",
+        "Back down for {item}. The way has changed.",
+        "{name} has not forgotten {item}. They go back."
       ],
       "greed": [
         "Strip a floor bare and you climb out under it.",
         "Take what you can carry, not what you can lift.",
-        "A full pack is a slow way home."
+        "A full pack is a slow way home.",
+        "More coin, less breath. Choose.",
+        "Nobody climbs well with a full pack.",
+        "The stairs do not care what is in the pack."
       ]
     },
     "sell": {
@@ -13715,7 +13754,11 @@
         "What {name} put on the shelf is still on the shelf."
       ],
       "inventory": [
-        "Pack {n} of {m}. Carrying {w}. The vault holds {v}."
+        "Pack {n} of {m}. Carrying {w}. The vault holds {v}.",
+        "The pack is {n} of {m}, weight {w}. The vault has {v}.",
+        "Carrying {w}, {n} of {m} slots. The vault: {v}.",
+        "Pack {n} of {m}. Vault: {v}.",
+        "{w} on the back. {n} of {m} used. {v} in the vault."
       ]
     },
     "stone": {
@@ -13729,7 +13772,10 @@
       "shatters": [
         "The stone shatters where {name} stands. {name} is gone from the floor and home in a breath.",
         "{name} cracks the stone. The air folds. {name} stands in the square, shaking.",
-        "The stone breaks underfoot. The floor has one hero fewer."
+        "The stone breaks underfoot. The floor has one hero fewer.",
+        "The stone breaks. {name} is home before the dust settles.",
+        "{name} crushes the stone and is gone. The floor is one hero short.",
+        "A crack, a fold of air, and {name} stands in the square."
       ],
       "one_hero": [
         "One stone, one hero. The rest of the party stays.",
@@ -13754,35 +13800,56 @@
       "opens": [
         "The town is asking. What should Bellmire build next?",
         "A poll opens at the crier's post. The town can raise one thing.",
-        "The crier names the choices and the window they stay open."
+        "The crier names the choices and the window they stay open.",
+        "The poll is open. One thing in Bellmire will be raised.",
+        "The crier posts the choices. The town votes.",
+        "What does the town need next? The poll is open."
       ],
       "rules": [
         "Channel points count as votes. Bits are added by the town's own count.",
         "Cheers and power-ups cast in the window add weight. The tally is posted.",
-        "The rules are read out first: what counts, and when it closes."
+        "The rules are read out first: what counts, and when it closes.",
+        "The crier reads the rules: what counts as a vote, and when it ends.",
+        "Points, bits and cheers all count. The tally is posted.",
+        "Votes are counted until the window shuts."
       ],
       "closes": [
         "The poll closes. {building} wins.",
         "{building} takes it by {n}.",
-        "{building} will be raised. The masons are told."
+        "{building} will be raised. The masons are told.",
+        "Done. {building} is raised.",
+        "The window is shut. {building} wins by {n}.",
+        "The town has chosen {building}. Work begins."
       ],
       "credit": [
         "{who} paid most toward it.",
         "Raised by {who} and others. The Chronicle writes the names.",
-        "{who} put the most in."
+        "{who} put the most in.",
+        "Most of it came from {who}.",
+        "{who} paid the most. The Chronicle has it.",
+        "{who} gave the most and gets the credit."
       ],
       "plaque": [
         "Raised by {who}.",
-        "Lifted this season by {who} and the Hall's regulars."
+        "Lifted this season by {who} and the Hall's regulars.",
+        "A plaque for {who}.",
+        "Raised by {who}. It says so by the door.",
+        "Paid for by {who}. The plaque is nailed up."
       ],
       "shows": [
         "A new level on the {building}: a bigger front, a lit window, new stock.",
         "The scaffolds come down. The {building} is bigger.",
-        "New stock on the shelf at the {building}."
+        "New stock on the shelf at the {building}.",
+        "The {building} has another level. A new window, a bigger door.",
+        "New work on the {building}. The scaffolds are gone.",
+        "The {building} is larger. The shelves are fuller."
       ],
       "ceiling": [
         "A level 1 shop cannot sell the best. Someone has to pay to raise it.",
-        "The ceiling is raised. The shop can stock finer now."
+        "The ceiling is raised. The shop can stock finer now.",
+        "A small shop cannot carry the best. Raise it first.",
+        "Better stock needs a bigger shop. That is what the poll buys.",
+        "The shop's level sets what it can sell. Raise it."
       ]
     }
   },
@@ -22349,5 +22416,6 @@
       "works": "specials_works.signing_book"
     }
   },
-  "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note."
+  "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
+  "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note."
 }

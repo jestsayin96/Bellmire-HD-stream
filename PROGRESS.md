@@ -27239,6 +27239,13 @@ Same shape as all prior *_works. NEW `town_buildings.garrison_works` {training_y
 NEW DATA FILE: NONE. Nested under town_buildings, same non-note unread count (18).
 VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical. All five data files parse. No code touched. No Godot run.
 CODE WIRING (optional, game build): town_tiers words_of could read garrison_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since training_yard/armoury/stockade/stable_yard have no layout rows. Nobody wires the note.
+## U253 — 2026-11-29 18:55 CT
+Fixed name collision: `town_progress()` returns `"tiers": 12` (integer count for
+the bar), but `_push_town` overwrites it with the building tier array. Added
+`tp["tier_count"]` to preserve the integer; changed `hud_dock._town_band()` to
+read `"tier_count"` for the bar cells. The live wiring (`_get_tiers` → `_push_town`
+→ `set_town`) was already complete from U251/U252. `TIER_ROW_ON` stays **false**
+(gated per WORK_PLAN).
 
 ## D207 — S207: wire harbour_works into works_key loop (29 Nov 2026, 19:12 CT)
 - Merged origin/content (C-285) into laptop to pick up harbour_works data (crane, chandlery, wharf, boathouse).

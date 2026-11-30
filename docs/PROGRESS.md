@@ -5453,3 +5453,21 @@ Row (TAKE THIS NEXT, 09:58 block, GAME BUILD 10:07 row (b)): the second half of 
   in_solid=0/18877 PASS; DELVE_TEST OK 9001 frames, 0 SCRIPT ERROR. No Twitch, ZERO BITS.
 - Not done (carried from the same row): (c) staff_golden carry for assets/gear/artifact/, (d) bow floor
   offenders. (MAX_ROWS and solo_ask were closed at S168 - S198 said so.)
+## U254 - HUD, 19:52 CT 29 Nov. STOOD DOWN: W2 import cache cannot run windowed Godot, auto-mode blocks writing test script to R.
+Row: team lead 18:58 HUD (a): render tier row windowed, confirm matches hub, turn TIER_ROW_ON true.
+Lock claimed 19:54:57-06:00, cap 20:07.
+- W2 (bellmire-hud worktree) has all scripts and Town.tscn but its .godot/imported/ cache is
+  partial. Windowed Godot launch fails: RtsCamera, FeedHUD, HudDock not resolvable at parse time
+  because the import cache doesn't cover the class_name registrations.
+- Attempted import cache rebuild (--headless --import) - timed out at 120s.
+- Auto-mode denied writing a test script to R (jests-hd-medieval-adventure), which has the
+  complete import cache. Previous visual confirms (U242) ran from R after merge.
+- TIER_ROW_ON remains false. The flag was set true temporarily in W2 for testing, then reverted
+  when the visual confirm could not be completed.
+- TEST SCRIPT: wrote _u254_tier_visual.gd (duck-typed, 6-shot plan: L12/L6/L1 at 100/125/150%),
+  cleaned up after failure.
+- BLOCKER: the visual confirm requires either (a) the team lead to merge hud-ui into R and run
+  from R's intact import cache, or (b) W2's import cache to be rebuilt (run Godot editor on W2
+  once, interactively, to populate .godot/imported/).
+- TIER_ROW_ON=false in hud_dock.gd. No files changed from pre-firing state.
+- No commit (nothing to commit).

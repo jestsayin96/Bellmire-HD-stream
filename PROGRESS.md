@@ -1,3 +1,13 @@
+## D-S215 - 2026-11-30T08:15:00-06:00 - KEEP_WORKS + MILL_WORKS + HOMES_WORKS (C-294) WIRED INTO BOTH READERS (GAME BUILD)
+- Row: TTN #15 (04:58 CT), GAME BUILD -> S212 (keep/mill/homes). S212 did church+tavern (C-293); S213, S214 stood down (bridges). S215 completes the C-294 wiring.
+- TWO EDITS:
+  (a) `scripts/town_tiers.gd`: added "keep_works", "mill_works", "homes_works" to the works loop in changes(). +1 comment line, +3 keys in array. Total 287 lines.
+  (b) `scripts/snapshot_pub.gd`: added "keep_works", "mill_works", "homes_works" to the works loop in _tier_rows(). +1 comment line, +3 keys in array. Total 1028 lines.
+- Both loops already iterate works families generically (sub-features with 3 tiers at levels 1/5/9). Adding the three new keys is all that's needed.
+- works_upgrade_events_c294 data exists in lore_lines.json but is NOT wired — existing works loop uses tier criers directly.
+- 9 works families now fully wired: street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes.
+- Gates: parse 0, offfloor NO VERDICT (headless import cache), TWITCH_PARSE OK (8 checks), townwalk solids=0, delve runs.
+
 ## D-S212 - 2026-11-30T05:18:23-06:00 - CHURCH_WORKS + TAVERN_WORKS (C-293) WIRED INTO BOTH READERS (GAME BUILD)
 - Row: TTN #14 (04:58 CT), GAME BUILD -> S212 (S211 did special_tiers).
 - TWO EDITS:

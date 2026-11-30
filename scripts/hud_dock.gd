@@ -46,7 +46,7 @@ const TEXT_MASK := L_FLOAT | L_HTAG | L_MTAG | L_FTAG | LANES_MASK
 ## how wide the chrome bar's right end is held for the clock / the chat box (px)
 static var reserve_right := 0.0
 ## L40: the town, remembered so the static put() can ask where the Chronicle box is
-## U251: the town band's per-building tier chips (mock-driven; OFF until the snapshot carries tiers)
+## U251/S204: the town band's per-building tier chips (live from town_tiers.gd via feed_hud; gated by TIER_ROW_ON)
 static var TIER_ROW_ON := false
 static var _town: Node = null
 static var _installed: SceneTree = null
@@ -351,17 +351,17 @@ class ChronicleScroll extends Control:
 		draw_rect(plate, Color(GOLD.r, GOLD.g, GOLD.b, 0.9), false, maxf(1.0, _p(1.0)))
 		var base := r.position.y + (r.size.y + tsz.y * 0.62) * 0.5
 		draw_string(font, Vector2(plate.position.x + _p(7.0), base), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiTheme.WORD_HI)
-		# U251: the TIER ROW, behind HudDock.TIER_ROW_ON (OFF). town["built_tiers"] = [{"k": "WALL", "t": 2, "max": 3}, ...]
-		# is a MOCK until the snapshot carries per-building tiers (hub measured it absent). One gilt-on-ink chip per
+		# U251/S204: the TIER ROW, behind HudDock.TIER_ROW_ON. town["tiers"] = [{"part": "wall", "name": "...", "tier": 2, "tier_max": 3}, ...]
+		# S204 landed: the snapshot now carries per-building tiers (live shape). One gilt-on-ink chip per
 		# entry after the level plate; if all of them take more than 34% of the band only the first is kept.
 		var plate_end := plate.end.x
-		var bt: Array = town.get("built_tiers", []) if HudDock.TIER_ROW_ON else []
+		var bt: Array = town.get("tiers", []) if HudDock.TIER_ROW_ON else []
 		var cfs := maxi(12, int(float(fs) * 0.8))
 		var txt := ""
 		if bt.size() > 0:
 			var parts: Array = []
 			for e in bt:
-				parts.append("%s T%d" % [String(e.get("k", "")).to_upper(), int(e.get("t", 1))])
+				parts.append("%s T%d" % [String(e.get("part", "")).to_upper(), int(e.get("tier", 1))])
 			txt = "  -  ".join(parts)
 			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(14.0) > r.size.x * 0.34:
 				txt = String(parts[0])

@@ -525,7 +525,7 @@ function renderState(t, p) {
       roster.append(bld(c[0], c[2], built, tr && tr.see ? String(tr.see) : "", built ? "standing" : "not yet raised"));
     }
   }
-  // ---- H41 how far each part has grown: the town's own per-building tier list (t.tiers), if it sends one.
+  // ---- H41 how far each part has grown: the town's own per-building tier list (t.tiers), published by S204.
   // Each entry is validated to a bounded shape: a cleaned name and an integer tier 0..9. Tier only ever
   // picks HOW MANY known pips are lit (class names), never a style or a URL. Absent = honest note, no guess.
   const tl2 = $("stTiers"), tg2 = $("stTiersTag"); tl2.replaceChildren();
@@ -539,7 +539,7 @@ function renderState(t, p) {
     tierRows.push({ name, tr, mx });
   }
   if (!tierRows.length) {
-    tg2.textContent = "the town does not publish this yet";
+    tg2.textContent = "no tier data in this snapshot";
   } else {
     tg2.textContent = "as the town reports it";
     for (const r of tierRows) {
@@ -5476,7 +5476,7 @@ function withMock(p) {
     out.orders = [{ who: "mockviewer", item: bad + " Helm", shop: "The Smithy", walker: "mockviewer" }, { who: "someone-else", item: "Loaf", shop: "The Provisioner" }];
     out.v = "5";
   }
-  if (MOCK === "town-tiers") {      // H41: per-building tiers, as the engine WILL send them (not published yet - mock only)
+  if (MOCK === "town-tiers") {      // H41: per-building tiers, published by S204 (mock exercises hostile strings and invalid tiers)
     out.town = Object.assign({}, p.town, {
       name: "Bellmire", level: 6, souls: 48, day: 17, treasury: 1280, renown: 64, raids_turned: 5, score: 120, next_level_at: 300,
       tiers: [

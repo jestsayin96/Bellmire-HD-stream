@@ -1,8 +1,28 @@
 # PROGRESS
+
+## TTN#14 - Team Lead, 03:58 CT 30 Nov. FIVE MERGED. HUB 38 PUBLISHED. PUSH UNBLOCKED. 9 COMMITS. DEAD DATA 17.
+Row: team lead 03:58 CT firing, TTN#14 written 04:1x CT.
+Lock: RUN_LOCK acquired 02:02:31 (TTN#12). Last activity: HUD IDLE 03:54:43.
+Main before: aab5a626. Main after: 79f5bb90.
+
+### Merges (5):
+1. **hub** H51 (ff, e5501020): weather_life flavour lines in State tab (C-292 data). +67/-3 app.js, +2 index.html, +7 style.css.
+2. **content** C-293 (merge f310aa63->f382ab46): church_works + tavern_works, 8 features x 3 tiers, +248 lore_lines.json.
+3. **chatbot** B261 (merge b5e0db16->35631f2b): 3 variety pools (ALREADY_QUEUED, BARE_HANDS, NO_MINIBOSS), +20/-3 chatcmd.gd.
+4. **art** (merge 3988bb44->25f3fca0): bathhouse + mage_tower tier meshes, 6 .glb, 26 .png, specialtiergen.py. 34 files +295/-0.
+5. **hud-ui** U260 (merge 79f5bb90->39c36016): tier row sweep, PROGRESS.md conflict resolved (+N/-0, both sides kept).
+
+### Hub publish 38:
+H51 weather_life flavour lines in State tab. gh-pages: 8613d469->16ce638c.
+Publish gate: PASS. el() only, cleanName, String() wrap, textContent. No innerHTML on snapshot. CSP intact.
+
+### Dead data: 17 non-note unread keys. Stable since TTN#8. 5 guards pass.
+### Push: origin/main aab5a626..79f5bb90 (9 commits). All 5 lane branches reset to 79f5bb90 and pushed.
+### Plan sync: WORK_PLAN.md one-blob ecceddf44e71 on all 6 refs. All 7 worktrees written.
 ## C-289 (29 Nov 2026 23:30 CST) - content: district_life added to town_buildings
 Row (TAKE THIS NEXT #9, CONTENT row): C-287/expansion, next town_buildings lore expansion.
-- Added `district_life` to `town_buildings` in `lore_lines.json`. 72 ambient flavour lines —
-  3 per district per tier (8 districts × 3 tiers). Tier-aware: tier 1 is muddy and thin,
+- Added `district_life` to `town_buildings` in `lore_lines.json`. 72 ambient flavour lines Ã¢â‚¬â€
+  3 per district per tier (8 districts Ãƒâ€” 3 tiers). Tier-aware: tier 1 is muddy and thin,
   tier 3 is busy and paid for. The hub or crier picks one at random to show beside the
   district name.
 - Districts covered: keep, temple, garrison, mill, craft, market, homes_s, homes_w.
@@ -13,7 +33,7 @@ Row (TAKE THIS NEXT #9, CONTENT row): C-287/expansion, next town_buildings lore 
   New town_buildings key count: 52 (+2: district_life, _note_c289).
 - Not done: wiring district_life into the crier or hub display. Dead until wired, on purpose.
 
-## D-S210 — Wire district_life into snapshot_pub.gd (2026-11-30 01:20 CST)
+## D-S210 Ã¢â‚¬â€ Wire district_life into snapshot_pub.gd (2026-11-30 01:20 CST)
 Row (TTN#10, GAME BUILD row): S210, wire district_life into snapshot_pub.gd.
 - Added `_district_life(lvl)` function to `snapshot_pub.gd` after `_tier_rows()`.
   Reads `town_buildings.district_life` from the same `_tiers_reader` (town_tiers.gd),
@@ -25,16 +45,16 @@ Row (TTN#10, GAME BUILD row): S210, wire district_life into snapshot_pub.gd.
 - Gates: parse 0 errors, OFFFLOOR_VERDICT OK (0/2298), TWITCH_PARSE OK (8 checks),
   townwalk RC=0 in_solid=0, DELVE_TEST OK (9001 frames).
 - Note: district_life data (C-289) is on origin/content but not yet on origin/main
-  (team lead push blocked). Code is safe with empty dict fallback — no-op until data merges.
+  (team lead push blocked). Code is safe with empty dict fallback Ã¢â‚¬â€ no-op until data merges.
 
-## D-S208push — Push S208 to origin/laptop (2026-11-29 21:08 CST)
+## D-S208push Ã¢â‚¬â€ Push S208 to origin/laptop (2026-11-29 21:08 CST)
 S208 (wire commons_works, 6th works family) was committed in the prior session but not pushed.
 Pushed 5 commits (C-286 content merge through S208 lock release) to origin/laptop.
 No code change this firing. Both one-liners (a) and (b) already done.
 Supervisor order items 1-3 all done. Standing by for team lead's next TAKE THIS NEXT.
 
 
-## S208 — Wire commons_works into town tiers (2026-11-29 20:10 CST)
+## S208 Ã¢â‚¬â€ Wire commons_works into town tiers (2026-11-29 20:10 CST)
 Row (TAKE THIS NEXT #8, GAME BUILD row): S208, wire commons_works into town_tiers.gd and snapshot_pub.gd.
 - Merged origin/content to bring in C-286 (commons_works data in lore_lines.json).
 - Added `"commons_works"` to the `works_key` for-loop in `town_tiers.gd:194` (now 6 families).
@@ -62,7 +82,7 @@ Row (TAKE THIS NEXT, 18:58 block, CONTENT row): C-286, next town_buildings famil
   That is the game build's job (same pattern as S205/S206/S207).
 
 
-## S205 — Wire street_works and market_works into town tiers (2026-11-29 17:20 CT)
+## S205 Ã¢â‚¬â€ Wire street_works and market_works into town tiers (2026-11-29 17:20 CT)
 
 **What**: Wired 8 new sub-families from content data into the town tier system:
 - **street_works** (C-281): bridge, docks, lamps, signposts
@@ -70,20 +90,20 @@ Row (TAKE THIS NEXT, 18:58 block, CONTENT row): C-286, next town_buildings famil
 
 **Where**: `town_tiers.gd:changes()` and `snapshot_pub.gd:_tier_rows()`
 
-**How**: Both follow the roads pattern — clock-tier based (levels 1/5/9), no mesh,
+**How**: Both follow the roads pattern Ã¢â‚¬â€ clock-tier based (levels 1/5/9), no mesh,
 founding silent (no crier on first appearance). Rise cries now play during town
 level-ups and the hub/HUD display these families in the tiers array.
 
-**Gates**: parse ✓, offfloor ✓, twitch_parse ✓, townwalk ✓, delve_test ✓
+**Gates**: parse Ã¢Å“â€œ, offfloor Ã¢Å“â€œ, twitch_parse Ã¢Å“â€œ, townwalk Ã¢Å“â€œ, delve_test Ã¢Å“â€œ
 
 **Commit**: 7cd58c6b on laptop
 
 
 Updated at the end of every build cycle. Newest entry at the top.
 
-## D-S206 — 29 Nov 2026 18:13 CT — GAME BUILD
-- Confirmed tier data path end-to-end: `_tier_rows` produces 21 rows at levels 1/5/9/12 with correct `{part, name, tier, tier_max}` shape. Wall progresses Stake→Rubble→Stone. Hall progresses Moot→Chief's→Hall of Bellmire. S206_TIERS OK.
-- Wired craft_works (C-283) and garrison_works (C-284) into snapshot_pub.gd `_tier_rows()` and town_tiers.gd `changes()` — extends works_key loop from 2 to 4 pools. Adds 8 sub-families: forge, tannery, potter, ropemaker, training_yard, armoury, stockade, stable_yard. They rise-cry on level-up and appear in hub tiers array. S206_WORKS OK — all 16 sub-families confirmed at level 9.
+## D-S206 Ã¢â‚¬â€ 29 Nov 2026 18:13 CT Ã¢â‚¬â€ GAME BUILD
+- Confirmed tier data path end-to-end: `_tier_rows` produces 21 rows at levels 1/5/9/12 with correct `{part, name, tier, tier_max}` shape. Wall progresses StakeÃ¢â€ â€™RubbleÃ¢â€ â€™Stone. Hall progresses MootÃ¢â€ â€™Chief'sÃ¢â€ â€™Hall of Bellmire. S206_TIERS OK.
+- Wired craft_works (C-283) and garrison_works (C-284) into snapshot_pub.gd `_tier_rows()` and town_tiers.gd `changes()` Ã¢â‚¬â€ extends works_key loop from 2 to 4 pools. Adds 8 sub-families: forge, tannery, potter, ropemaker, training_yard, armoury, stockade, stable_yard. They rise-cry on level-up and appear in hub tiers array. S206_WORKS OK Ã¢â‚¬â€ all 16 sub-families confirmed at level 9.
 - Parse check: 0 Parse Error, rc=0. TWITCH_PARSE OK (8 checks).
 - Towers/gatehouse remain procedural (carried from S202).
 
@@ -527,7 +547,7 @@ D29 or anything else". Took the D-cycle 126 follow-up's "keep_walkable net" opti
 Three Mr. E HUD items from his 14:12 / 14:20 looks, all in the seven owned files, committed to hud-ui (21b6a14).
 - L62 PANE LANE TITLES (spotlight.gd). Mr. E: "I don't even know what window this is." Every pane now carries a
   readable KIND title - DIRECTOR / BITS / SUBSCRIBER / CHANNEL POINTS - above the existing "Now watching: <who>"
-  line. Title uses the lane's bright paid colour; an idle paid lane shows "BITS · ambient" (etc.) in the muted
+  line. Title uses the lane's bright paid colour; an idle paid lane shows "BITS Ã‚Â· ambient" (etc.) in the muted
   edge so a viewer can tell the lane is unspoken-for. Positioned on the pane's OUTER-top side (same L40 math as
   the now-watching label) so the Chronicle box is never crossed. New KIND constant.
 - L61 CHRONICLE STYLING (feed_hud.gd _build_chrome). Mr. E: "just a box". The centre box now wears the hub's
@@ -542,10 +562,10 @@ Three Mr. E HUD items from his 14:12 / 14:20 looks, all in the seven owned files
   Nothing to remove; leave it.
 - TEST tools/_l62_test.gd (windowed 1920x1080, COORDINATION 4): three paid lanes + director on known heroes,
   checks every KIND label is visible with the right text, then clears the bits paid moment and checks the
-  title reads "BITS · ambient", and that LeaderboardPanel has zero children on stream. 11 checks, 0 FAIL.
+  title reads "BITS Ã‚Â· ambient", and that LeaderboardPanel has zero children on stream. 11 checks, 0 FAIL.
 - RENDERS looked at: renders/cycles/20261113_l62/l62_paid_all_four_1080.png (all four kinds legible, chip colours
   match the lanes, Chronicle styled with wordmark + teal rule + gold pips, lines visible); l62_bits_ambient_1080.png
-  (bits reads "BITS · ambient" in the muted chip while the others stay paid-bright); l61_chronicle_styled_1080.png
+  (bits reads "BITS Ã‚Â· ambient" in the muted chip while the others stay paid-bright); l61_chronicle_styled_1080.png
   (same frame as the ambient one for the Chronicle close-read). The on-stream surface is now exactly the six in
   COORDINATION 13 (panes, Chronicle, lane titles, now-watching, boss bar during a fight, in-world).
 - Files: scripts/spotlight.gd, scripts/feed_hud.gd, scripts/leaderboard_panel.gd, tools/_l62_test.gd(+.uid).
@@ -602,7 +622,7 @@ my owned files, validated the full gate, and finished it. All changes are in DES
    is "legos in the wrong spot":
    - Windows are bare openings. The wall modules have holes; the `Window_*`
      and `WindowShutters_*` parts were never inserted into them.
-   - Doors likewise — `Door_*` never placed into `DoorFrame_*`.
+   - Doors likewise Ã¢â‚¬â€ `Door_*` never placed into `DoorFrame_*`.
    - Roof is wrong. `Roof_RoundTile_2x1` is 3.297 wide and spans the INNER
      width of a 2-module house. It does not fit 3-module houses. Pick roof
      parts by building width; `Roof_Front_Brick4/6/8` cap 4/6/8 m.
@@ -1029,7 +1049,7 @@ roof_for() (the other). The LATER roof_for wins at import, and it returns a
 Do not "fix" this by deleting one blindly - confirm with Mr. E which session
 owns this file. For now house2() is the working path; prefer it.
 
-### Cycle 0 — 2026-11-08 ~02:50
+### Cycle 0 Ã¢â‚¬â€ 2026-11-08 ~02:50
 - New empty Godot 4.6.1 project confirmed at
   `C:\hd adventure\jests-hd-medieval-adventure`.
 - Chose the Quaternius Medieval MegaKit as the building set (already owned;
@@ -1038,7 +1058,7 @@ owns this file. For now house2() is the working path; prefer it.
   linked duplicates, so a street costs one import per distinct part.
 - Assembled a test house and an 8-house street. Geometry assembles; walls,
   corners, half-timbering, arched doorways and roof trusses all land.
-  BUT the placement is wrong — see NEXT UP.
+  BUT the placement is wrong Ã¢â‚¬â€ see NEXT UP.
 - Read the old `NOTES.md` (2,316 lines) and extracted the lore spine into
   PLAN.md.
 - Wrote PLAN.md and this file.
@@ -1698,7 +1718,7 @@ chronicle lines (canon: origin first, biome second; never a floor count).
   publisher-side name matching, no derived day. PAYLOAD_V unchanged (3).
 - TEST tools/_d60_chron.gd (real Town.tscn, real raisers): D60_CHRON OK 10/10 - 11 rows, 8 tagged {raid 2, disaster,
   day, hunger, growth, festival, find}, 3 untagged with day only; "Day 1 begins" row dated day 1; the hostile who name
-  came back "Bad NamebThatIsFarTooLon…" (ctl/angle stripped, capped). Payload 6876 -> 7133 B (+257 B, 23 B/row);
+  came back "Bad NamebThatIsFarTooLonÃ¢â‚¬Â¦" (ctl/angle stripped, capped). Payload 6876 -> 7133 B (+257 B, 23 B/row);
   worst case full ring with 4x25-char names: +7.3 KB on top of D59a's 244 KB. Readback renders/cycles/d60/chron_readback.json.
 - tools/_w1a_test.gd check 21 (was "exactly 3 keys") now allows day:int, kind:short word, who:[clean names] and
   nothing else (backup .bak_d60).
@@ -5500,29 +5520,29 @@ Lock claimed 19:54:57-06:00, cap 20:07.
 - TIER_ROW_ON=false in hud_dock.gd. No files changed from pre-firing state.
 - No commit (nothing to commit).
 
-## U256 - HUD, 22:52 CT 29 Nov. WINDOWED GODOT UNBLOCKED — import cache fix. No code change.
-Row: TTN#9 HUD → U255: "Next HUD feature (TIER_ROW_ON still gated)". Three consecutive stand-downs due to W2 windowed Godot hang.
+## U256 - HUD, 22:52 CT 29 Nov. WINDOWED GODOT UNBLOCKED Ã¢â‚¬â€ import cache fix. No code change.
+Row: TTN#9 HUD Ã¢â€ â€™ U255: "Next HUD feature (TIER_ROW_ON still gated)". Three consecutive stand-downs due to W2 windowed Godot hang.
 Lock: IDLE 22:49:52 (QA tester). Claimed RUNNING 2026-11-29T22:56:10-06:00.
 - DIAGNOSED: W2 windowed hang was at resource-import scan (stdout froze after WorkerThreadPool init,
-  before D3D12 renderer). R (laptop branch) ran windowed fine — same code, different import cache.
+  before D3D12 renderer). R (laptop branch) ran windowed fine Ã¢â‚¬â€ same code, different import cache.
 - FIX: copied R's .godot/imported/ (3716 files) over W2's stale cache (4968 files). W2 now launches
   windowed in <10s, rc=0, D3D12 renderer initialises, Twitch connects, game loop runs.
 - VERIFIED: windowed Godot on W2 runs and exits cleanly (quit-after 10/12/20, all rc=0).
   Known non-fatal: town_house_d_t1.glb missing (asset not in worktree, not a parse error).
 - TIER_ROW_ON: set true for testing, headless parse clean (rc=0, 0 SCRIPT/Parse errors).
-  Screenshot capture attempted via feed_hud.gd injection — _push_town screenshot did not fire
+  Screenshot capture attempted via feed_hud.gd injection Ã¢â‚¬â€ _push_town screenshot did not fire
   (FeedHUD panel may not initialise as ChronicleScroll without full scene setup). Reverted to false.
   All temp code removed. Code state identical to pre-firing.
 - UNBLOCK: next firing can run windowed visual confirms from W2. The 3-hour hang is fixed.
   The tier row visual confirm (TIER_ROW_ON=true, L12/L6/L1 at 100/125/150%) is now achievable.
 - No commit to seven owned files (no code change). Gate log only.
-## C-290 - CONTENT, 00:23 CT 30 Nov. works_upgrade_events — 52 upgrade moment lines for all 7 works families.
+## C-290 - CONTENT, 00:23 CT 30 Nov. works_upgrade_events Ã¢â‚¬â€ 52 upgrade moment lines for all 7 works families.
 Row: team lead 23:58 CONTENT (C-290): "Next town_buildings family or lore expansion."
 - Added `works_upgrade_events` to `town_buildings` in lore_lines.json.
 - Same shape as shop_events/landmark_events: works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}.
 - 7 works families, 26 features total (wall_works has 2, the other 6 have 4 each), 2 upgrades each = 52 event entries.
 - to_2 fires at tier_levels[2]=5, to_3 fires at tier_levels[3]=9. Event lines, not state descriptions.
-- Tier 1 upgrade lines are absent (founding, never spoken) — same as upgrade_events.
+- Tier 1 upgrade lines are absent (founding, never spoken) Ã¢â‚¬â€ same as upgrade_events.
 - All 5 data files parse. 110 top-level keys unchanged. All pre-existing town_buildings keys intact.
 - No new data file created. All content in lore_lines.json.
 - Dead until wired, on purpose. The hub or game build reads works{<family>}{<feature>}.to_2/to_3

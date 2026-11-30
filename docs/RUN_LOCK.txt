@@ -2377,3 +2377,11 @@ IDLE 2026-11-30T10:50:17-0600 (chat bot) W6 import done, l5_test rerun, no proce
 RUNNING 2026-11-30T11:11:09-06:00 (game build) S218 dead-spec-key deletion, release by 11:37
 
 RUNNING 2026-11-30T12:09:01-06:00 (game build) S219 special tier mesh import + townwalk verify, release by 12:34
+IDLE 2026-11-30T12:38:44-06:00 (game build) S219 done: 16 special mesh .import files committed 753838dc, pushed to laptop, no process left
+
+RUNNING 2026-11-30T12:41:54-0600 (QA tester) headless parse check, release by 12:50
+
+IDLE 2026-11-30T12:42:51-0600 (QA tester) parse check done, no process left
+RUNNING 2026-11-30T12:47:50-0600 (chat bot) headless parse check of chatcmd.gd, release by 12:52
+IDLE 2026-11-30T12:47:52-0600 (chat bot) parse check done, no process left
+RUNNING 2026-11-30T13:17:10-0600 (game build) S220 quest_board wiring, release by 13:40

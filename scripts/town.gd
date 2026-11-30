@@ -4601,6 +4601,67 @@ var _fest_trade_t := 0.0
 var _fest_gap := 999.0           # seconds since the last festival ended
 var _fest_lore := {}
 var _fest_lore_ok := false
+## S220: quest board — lazy-loaded from lore_lines.json quest_board, deterministic
+## daily rotation of ~6 quests seeded by economy.day, filtered by town-level rank cap.
+## Only quests with mechanic_state == "exists" are posted; "needs_build" stay in the pool
+## for content to wire later. One quest per hero at a time (future: hero._qb_active).
+var _qb_data: Dictionary = {}       # the full quest_board dict from lore_lines
+var _qb_loaded := false
+var _qb_posted: Array = []          # today's posted quests (Array of quest dicts)
+var _qb_day := -1                   # the economy.day when _qb_posted was built
+## Rank cap per town level: level 1-2 = F, 3-4 = E, 5-6 = D, 7-8 = C, 9-10 = B, 11-12 = A, 13+ = S
+const QB_RANK_ORDER := ["F", "E", "D", "C", "B", "A", "S"]
+const QB_BOARD_SIZE := 6            # quests posted per rotation
+
+func _qb_load() -> void:
+    if _qb_loaded:
+        return
+    _qb_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary and (d as Dictionary).get("quest_board") is Dictionary:
+            _qb_data = d["quest_board"]
+
+## Town level -> highest quest rank the board will post.
+static func _qb_rank_cap(lvl: int) -> String:
+    var idx := clampi((lvl - 1) / 2, 0, QB_RANK_ORDER.size() - 1)
+    return QB_RANK_ORDER[idx]
+
+## Deterministic daily rotation: pick QB_BOARD_SIZE quests from the "exists" pool,
+## seeded by economy.day, filtered by rank <= rank_cap(town_level).
+## Called once per day change (economy.day != _qb_day).
+func _qb_rotate() -> void:
+    _qb_load()
+    var day := int(economy.day) if economy else 1
+    var lvl := int(economy.town_level) if economy else 1
+    if day == _qb_day and not _qb_posted.is_empty():
+        return
+    _qb_day = day
+    var cap := _qb_rank_cap(lvl)
+    var cap_idx := QB_RANK_ORDER.find(cap)
+    var pool: Array = []
+    var quests = _qb_data.get("quests", [])
+    if quests is Array:
+        for q in quests:
+            if not (q is Dictionary):
+                continue
+            if String((q as Dictionary).get("mechanic_state", "")) != "exists":
+                continue
+            var ri := QB_RANK_ORDER.find(String((q as Dictionary).get("rank", "F")))
+            if ri >= 0 and ri <= cap_idx:
+                pool.append(q)
+    var rng := RandomNumberGenerator.new()
+    rng.seed = hash("qb:%d" % day)
+    # Shuffle pool deterministically, then take the first QB_BOARD_SIZE
+    var shuffled: Array = pool.duplicate()
+    for i in range(shuffled.size() - 1, 0, -1):
+        var j := rng.randi_range(0, i)
+        var tmp = shuffled[i]
+        shuffled[i] = shuffled[j]
+        shuffled[j] = tmp
+    _qb_posted = shuffled.slice(0, mini(QB_BOARD_SIZE, shuffled.size()))
+
 const FEST_GAP := 240.0          # a caused festival (not level/gift) needs this quiet first
 const FEST_LEN := {"market": [55.0, 85.0], "raid": [80.0, 110.0], "level": [100.0, 130.0],
     "hero": [70.0, 95.0], "gift": [160.0, 200.0]}

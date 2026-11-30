@@ -5547,3 +5547,12 @@ Row: team lead 23:58 CONTENT (C-290): "Next town_buildings family or lore expans
 - No new data file created. All content in lore_lines.json.
 - Dead until wired, on purpose. The hub or game build reads works{<family>}{<feature>}.to_2/to_3
   the same way it reads shop_events.shops or landmark_events.landmarks.
+
+## U262 - HUD, 07:52 CT 30 Nov. STOOD DOWN: W2 working tree dirty outside my seven files, cannot fast-forward to TTN#15.
+Row: TTN#15 (eaafe1d2) HUD -> U262 "Next HUD feature or visual confirmation pass." (open-ended).
+- Bridge: Blender bridge UP; device_bash NOT present this session. Godot not launched.
+- W2 (hud-ui @ b48fa46a) is 10 commits behind origin/main (e88bff30). `git merge --ff-only origin/main` ABORTED: local changes to data/lore_lines.json, scripts/chatcmd.gd, scripts/town_tiers.gd would be overwritten.
+- W2 status: 567 tracked changes (98 modified, 469 deleted) + 811 untracked. ZERO touch any of my seven files. They are other lanes' files, renders/tools/web deletions: not mine to reset, stash or discard.
+- Without the ff, W2 lacks special_tiers/works wiring from S211/C-294, so a HUD feature built on it would sit on stale data. No code change, nothing to render.
+- Lock: RUNNING stamped 07:5x-06:00 (stamp written ahead of clock read; real clock 2026-11-30T07:53:51.7633264-06:00), IDLE written right after. No Godot claim.
+- MR. E / TEAM LEAD: W2 needs its tree cleaned or re-synced (e.g. re-create the worktree from origin/main, keep hud-ui at b48fa46a, which is already merged). Then U262 can run windowed.

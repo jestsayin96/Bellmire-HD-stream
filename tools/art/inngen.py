@@ -400,6 +400,7 @@ def inn_t1(objs):
     board(objs, x=-2.75, y=-D / 2.0 - 0.34, z0=0.0, rz=0.0, tier=1, tilt=0.07)
     bench(objs, x=-1.60, y=-D / 2.0 - 0.52, rz=0.0, tier=1)
     barrel(objs, x=1.30, y=-D / 2.0 - 0.60, rz=0.3, tier=1, lean=0.05)
+    signature(objs, 1, D, W)
     return {"footprint_m": [W, D], "storeys": 1,
             "door_xy": [0.0, -D / 2.0], "core": core}
 
@@ -453,6 +454,7 @@ def inn_t2(objs):
     stable(objs, cx=sx, cy=1.10, bays=2, tier=2)
     trough(objs, x=sx, y=-1.85, rz=0.0, tier=2)
     fence_run(objs, W / 2.0 + 0.40, sx + 2.60, -3.20, 3)
+    signature(objs, 2, D, W)
     return {"footprint_m": [W, D], "storeys": 2,
             "door_xy": [0.0, -D / 2.0], "core": core}
 
@@ -517,8 +519,95 @@ def inn_t3(objs):
     fence_run(objs, W / 2.0 + 0.40, sx + 3.60, -4.40, 4)
     place("Prop_Crate", (sx + 2.60, -2.40, 0.0), 0.4, objs)
     place("Prop_Crate", (sx + 2.20, -3.10, 0.0), 0.1, objs)
+    signature(objs, 3, D, W)
     return {"footprint_m": [W, D], "storeys": 2,
             "door_xy": [0.0, -D / 2.0], "core": core}
+
+
+# ===================================================== THE SIGNATURE PASS
+# 30 Nov 2026, art lane. Signature = THE INN IS WHERE PEOPLE SIT AND DRINK.
+# Content's three lines already carry the dressing (board, bench, barrel,
+# lantern, bell). What none of them SHOW is the thing the town pays for: a
+# place to sit. So the signature is the tankard and the table it stands on.
+# Wear tracks tier: t1 two mugs on the bench and one on the barrel head (the
+# barrel is the better of the three); t2 a trestle table, benches, six mugs and
+# two barrels; t3 two tables, twelve mugs and a DRAY CART loaded with barrels
+# in the cart-yard. Nothing is placed within 0.9 m of the door line (x=0).
+
+def tankard(objs, x, y, z, tier, foam=True, rz=0.0):
+    """A mug. Pewter at t3, fired clay lower down. Cones are BASE-ANCHORED."""
+    col = {1: (0.20, 0.13, 0.08), 2: (0.30, 0.27, 0.24), 3: (0.42, 0.40, 0.37)}[tier]
+    mm = L.mat_solid("tankard_%d" % tier, col, 0.55 if tier > 1 else 0.85,
+                     0.5 if tier == 3 else 0.0)
+    v, f = L.cone(0.085, 0.075, 0.17, 10)
+    objs.append(L.make("tankard", L.xform(v, loc=(x, y, z), rot=(0, 0, rz)), f, mm))
+    v, f = L.box(0.04, 0.03, 0.12)                    # the handle
+    objs.append(L.make("tankard_handle", L.xform(
+        v, loc=(x + 0.10 * math.cos(rz), y + 0.10 * math.sin(rz), z + 0.09)), f, mm))
+    if foam:
+        mf = L.mat_solid("tankard_foam", (0.62, 0.55, 0.38), 0.9, 0.0)
+        v, f = L.cone(0.072, 0.072, 0.03, 10)
+        objs.append(L.make("tankard_foam", L.xform(v, loc=(x, y, z + 0.17)), f, mf))
+
+
+def table(objs, x, y, tier, length=2.2):
+    """A TRESTLE TABLE with a bench each side, on the tier's own wood."""
+    mw = L.mat_solid("table_wood_%d" % tier, WOOD[tier], 0.88, 0.0)
+    v, f = L.box(length, 0.80, 0.09)
+    objs.append(L.make("table_top", L.xform(v, loc=(x, y, 0.80)), f, mw))
+    for s in (-1, 1):
+        v, f = L.box(0.10, 0.70, 0.76)
+        objs.append(L.make("table_trestle", L.xform(
+            v, loc=(x + s * (length / 2.0 - 0.25), y, 0.38)), f, mw))
+        bench(objs, x, y + s * 0.74, 0.0, tier)
+    return 0.845                                   # the top face z
+
+
+def dray_cart(objs, x, y, tier, nbar=3):
+    """A flat DRAY CART, long axis along x, shafts pointing -x (toward the inn).
+    Sits in the open band of the yard between the trough and the fence."""
+    mw = L.mat_solid("cart_wood_%d" % tier, WOOD[tier], 0.88, 0.0)
+    mi = L.mat_solid("cart_iron", IRON, 0.5, 0.6)
+    v, f = L.box(2.30, 1.20, 0.14)
+    objs.append(L.make("cart_bed", L.xform(v, loc=(x, y, 0.78)), f, mw))
+    for sy in (-1, 1):                              # wheels, axis along y
+        v, f = L.cone(0.46, 0.46, 0.09, 16)
+        objs.append(L.make("cart_wheel", L.xform(
+            v, loc=(x + 0.35, y + sy * 0.68 + 0.045, 0.46), rot=(math.pi / 2.0, 0, 0)), f, mw))
+    for dy in (-0.40, 0.40):                        # two shafts
+        v, f = L.box(1.60, 0.07, 0.07)
+        objs.append(L.make("cart_shaft", L.xform(v, loc=(x - 1.95, y + dy, 0.72)), f, mw))
+    mb = L.mat_solid("cartbarrel_%d" % tier, WOOD[tier], 0.86, 0.0)
+    for k in range(nbar):
+        bx = x - 0.76 + k * 0.76
+        v, f = L.cone(0.30, 0.30, 0.86, 14)
+        objs.append(L.make("cart_barrel", L.xform(v, loc=(bx, y, 0.85)), f, mb))
+        for zc in (0.13, 0.43, 0.73):
+            v, f = L.cone(0.315, 0.315, 0.055, 14)
+            objs.append(L.make("cart_hoop", L.xform(v, loc=(bx, y, 0.85 + zc - 0.0275)), f, mi))
+
+
+def signature(objs, tier, D, W):
+    fy = -D / 2.0                                   # the street face
+    if tier == 1:
+        tankard(objs, -1.95, fy - 0.52, 0.505, 1, foam=False)
+        tankard(objs, -1.25, fy - 0.50, 0.505, 1, foam=False, rz=2.0)
+        tankard(objs, 1.30, fy - 0.60, 0.86, 1, foam=True)
+        return
+    tx, ty = (-2.25, fy - 2.05) if tier == 2 else (-2.35, fy - 2.20)
+    z = table(objs, tx, ty, tier)
+    for k in range(6 if tier == 2 else 8):
+        tankard(objs, tx - 0.85 + (k % 4) * 0.58, ty + (-0.18 if k < 4 else 0.18),
+                z, tier, rz=k * 0.9)
+    if tier == 3:
+        tx2, ty2 = 2.35, fy - 2.20                  # the second table, right of the door
+        z = table(objs, tx2, ty2, tier)
+        for k in range(4):
+            tankard(objs, tx2 - 0.85 + k * 0.58, ty2 + 0.1, z, tier, rz=k * 1.3)
+        dray_cart(objs, W / 2.0 + 3.3, -3.2, 3, nbar=3)
+    else:
+        barrel(objs, 2.95, fy - 0.60, 0.0, 2)
+        barrel(objs, 3.50, fy - 0.60, 0.0, 2)
 
 
 BUILDERS = {"inn_t1": inn_t1, "inn_t2": inn_t2, "inn_t3": inn_t3}

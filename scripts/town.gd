@@ -4662,6 +4662,42 @@ func _qb_rotate() -> void:
         shuffled[j] = tmp
     _qb_posted = shuffled.slice(0, mini(QB_BOARD_SIZE, shuffled.size()))
 
+
+## S220: quest starters — lazy-loaded from lore_lines.json quest_starters (C-299).
+## Eight starter quests tied to town works features, gated by town level.
+## Shape per entry: {id, name, desc, reward_text, level_req, works}.
+var _qs_data: Dictionary = {}
+var _qs_loaded := false
+
+func _qs_load() -> void:
+    if _qs_loaded:
+        return
+    _qs_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary and (d as Dictionary).get("quest_starters") is Dictionary:
+            _qs_data = d["quest_starters"]
+
+## Available starter quests at the current town level, sorted by level_req ascending.
+func _qs_available(lvl: int) -> Array:
+    _qs_load()
+    var out: Array = []
+    for key in _qs_data:
+        if key is String and (key as String).begins_with("_"):
+            continue
+        var q = _qs_data[key]
+        if not (q is Dictionary):
+            continue
+        if int((q as Dictionary).get("level_req", 99)) <= lvl:
+            out.append({"id": key, "name": String(q.get("name", "")),
+                "desc": String(q.get("desc", "")),
+                "reward_text": String(q.get("reward_text", "")),
+                "level_req": int(q.get("level_req", 1)),
+                "works": String(q.get("works", ""))})
+    out.sort_custom(func(a, b): return int(a["level_req"]) < int(b["level_req"]))
+    return out
+
 const FEST_GAP := 240.0          # a caused festival (not level/gift) needs this quiet first
 const FEST_LEN := {"market": [55.0, 85.0], "raid": [80.0, 110.0], "level": [100.0, 130.0],
     "hero": [70.0, 95.0], "gift": [160.0, 200.0]}

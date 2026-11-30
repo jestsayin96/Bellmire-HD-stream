@@ -199,6 +199,7 @@ func build_payload() -> Dictionary:
         out["heroes"] = sheets
         out["rank_feed"] = r.rank_feed()   # S167 System 43: by_key ladder feed for hub + HUD
     out["quest_board"] = _quest_board_block()  # S220: quest board rotation
+    out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -231,6 +232,17 @@ func _quest_board_block() -> Dictionary:
         "day": town._qb_day,
         "rank_cap": town._qb_rank_cap(int(town.economy.town_level) if town.economy else 1),
     }
+
+## S220 (additive): quest starters for the hub. Filtered by town level.
+func _quest_starters_block() -> Dictionary:
+    if not town:
+        return {}
+    var lvl := int(town.economy.town_level) if town.economy else 1
+    return {
+        "available": town._qs_available(lvl),
+        "town_level": lvl,
+    }
+
 
 # ---------------------------------------------------------------- S162 the corpse-run bags
 

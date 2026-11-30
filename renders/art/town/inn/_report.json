@@ -34,13 +34,13 @@
     0.0019,
     -3.0
    ],
-   "n_obj": 46,
-   "n_tri": 2364,
+   "n_obj": 53,
+   "n_tri": 2430,
    "export_note": "jpeg q82",
    "n_images_in_file": 4,
    "glb": "assets/buildings/town_inn_t1.glb",
-   "glb_bytes": 950036,
-   "glb_mb": 0.906,
+   "glb_bytes": 963244,
+   "glb_mb": 0.919,
    "solidity_front": {
     "silhouette_px": 105201,
     "hole_px": 6080,
@@ -51,31 +51,31 @@
     "front": {
      "opaque_px": 311151,
      "border_alpha_px": 0,
-     "subject_moved_px": 164327,
-     "hero_moved_px": 8961,
+     "subject_moved_px": 164325,
+     "hero_moved_px": 8962,
      "hero_h_px": 164,
      "hero_w_px": 199
     },
     "three_quarter": {
      "opaque_px": 206401,
      "border_alpha_px": 0,
-     "subject_moved_px": 98553,
-     "hero_moved_px": 5003,
+     "subject_moved_px": 98550,
+     "hero_moved_px": 5005,
      "hero_h_px": 120,
      "hero_w_px": 110
     },
     "side": {
      "opaque_px": 345269,
      "border_alpha_px": 0,
-     "subject_moved_px": 184790,
-     "hero_moved_px": 13122,
+     "subject_moved_px": 184833,
+     "hero_moved_px": 13121,
      "hero_h_px": 139,
      "hero_w_px": 345
     },
     "back": {
      "opaque_px": 309830,
      "border_alpha_px": 0,
-     "subject_moved_px": 148672,
+     "subject_moved_px": 148677,
      "hero_moved_px": 8005,
      "hero_h_px": 152,
      "hero_w_px": 119
@@ -103,62 +103,62 @@
    ],
    "dims_m": [
     13.3909,
-    9.99,
+    11.995,
     11.1637
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
     2.5705,
-    0.0
+    -1.0025
    ],
    "door_xy_after_recentre": [
     0.0,
     -4.0
    ],
-   "n_obj": 118,
-   "n_tri": 9437,
+   "n_obj": 153,
+   "n_tri": 9799,
    "export_note": "jpeg q82",
    "n_images_in_file": 5,
    "glb": "assets/buildings/town_inn_t2.glb",
-   "glb_bytes": 1281512,
-   "glb_mb": 1.222,
+   "glb_bytes": 1350232,
+   "glb_mb": 1.288,
    "solidity_front": {
-    "silhouette_px": 95822,
-    "hole_px": 9179,
-    "hole_frac": 0.0874,
+    "silhouette_px": 97120,
+    "hole_px": 9372,
+    "hole_frac": 0.088,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 260501,
+     "opaque_px": 285315,
      "border_alpha_px": 0,
-     "subject_moved_px": 144772,
-     "hero_moved_px": 4412,
-     "hero_h_px": 103,
+     "subject_moved_px": 150619,
+     "hero_moved_px": 4404,
+     "hero_h_px": 104,
      "hero_w_px": 115
     },
     "three_quarter": {
-     "opaque_px": 213264,
+     "opaque_px": 209328,
      "border_alpha_px": 0,
-     "subject_moved_px": 106659,
-     "hero_moved_px": 2316,
-     "hero_h_px": 83,
-     "hero_w_px": 72
+     "subject_moved_px": 98642,
+     "hero_moved_px": 2065,
+     "hero_h_px": 79,
+     "hero_w_px": 68
     },
     "side": {
-     "opaque_px": 453817,
+     "opaque_px": 376073,
      "border_alpha_px": 0,
-     "subject_moved_px": 269647,
-     "hero_moved_px": 5545,
-     "hero_h_px": 108,
-     "hero_w_px": 249
+     "subject_moved_px": 210813,
+     "hero_moved_px": 4153,
+     "hero_h_px": 94,
+     "hero_w_px": 218
     },
     "back": {
-     "opaque_px": 255472,
+     "opaque_px": 282392,
      "border_alpha_px": 0,
-     "subject_moved_px": 132415,
-     "hero_moved_px": 3258,
-     "hero_h_px": 97,
+     "subject_moved_px": 136583,
+     "hero_moved_px": 3253,
+     "hero_h_px": 96,
      "hero_w_px": 114
     }
    }
@@ -184,61 +184,61 @@
    ],
    "dims_m": [
     15.3249,
-    12.16,
+    14.23,
     11.1637
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
     3.5376,
-    0.0
+    -1.035
    ],
    "door_xy_after_recentre": [
     0.0,
     -5.0
    ],
-   "n_obj": 150,
-   "n_tri": 33660,
+   "n_obj": 221,
+   "n_tri": 34374,
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_inn_t3.glb",
-   "glb_bytes": 1640968,
-   "glb_mb": 1.565,
+   "glb_bytes": 1775608,
+   "glb_mb": 1.693,
    "solidity_front": {
-    "silhouette_px": 92006,
-    "hole_px": 5041,
-    "hole_frac": 0.0519,
+    "silhouette_px": 93541,
+    "hole_px": 6070,
+    "hole_frac": 0.0609,
     "red_on_empty": false
    },
    "views": {
     "front": {
-     "opaque_px": 254693,
+     "opaque_px": 278251,
      "border_alpha_px": 0,
-     "subject_moved_px": 135128,
-     "hero_moved_px": 2855,
-     "hero_h_px": 94,
-     "hero_w_px": 105
+     "subject_moved_px": 139775,
+     "hero_moved_px": 2841,
+     "hero_h_px": 92,
+     "hero_w_px": 127
     },
     "three_quarter": {
-     "opaque_px": 204522,
+     "opaque_px": 201642,
      "border_alpha_px": 0,
-     "subject_moved_px": 98244,
-     "hero_moved_px": 1771,
-     "hero_h_px": 74,
-     "hero_w_px": 65
+     "subject_moved_px": 91912,
+     "hero_moved_px": 1587,
+     "hero_h_px": 69,
+     "hero_w_px": 59
     },
     "side": {
-     "opaque_px": 420151,
+     "opaque_px": 356628,
      "border_alpha_px": 0,
-     "subject_moved_px": 245450,
-     "hero_moved_px": 4250,
-     "hero_h_px": 92,
-     "hero_w_px": 238
+     "subject_moved_px": 197648,
+     "hero_moved_px": 3305,
+     "hero_h_px": 81,
+     "hero_w_px": 198
     },
     "back": {
-     "opaque_px": 251663,
+     "opaque_px": 277744,
      "border_alpha_px": 0,
-     "subject_moved_px": 122493,
-     "hero_moved_px": 2692,
+     "subject_moved_px": 125490,
+     "hero_moved_px": 2688,
      "hero_h_px": 89,
      "hero_w_px": 106
     }
@@ -252,8 +252,8 @@
  "why_free": "t2 and t3 are the same height by design - content's t3 line is 'stone below, beam above', two storeys, and both wear the same 8.25 m-span tile roof. The progression is material, length and dressing, so the monotonic gate is NOT carrying this sheet.",
  "sheet": {
   "path": "renders/art/town/inn/_tiers_side_by_side.png",
-  "opaque_px": 409069,
-  "subject_moved_px": 309521,
+  "opaque_px": 414504,
+  "subject_moved_px": 313224,
   "border_alpha_px": 0,
   "label_px": {
    "inn_t1": 2420,
@@ -267,14 +267,14 @@
     "w_px": 273
    },
    "inn_t2": {
-    "px": 95463,
+    "px": 97148,
     "h_px": 382,
-    "w_px": 433
+    "w_px": 440
    },
    "inn_t3": {
-    "px": 115672,
-    "h_px": 401,
-    "w_px": 497
+    "px": 118699,
+    "h_px": 402,
+    "w_px": 508
    }
   },
   "spans": [

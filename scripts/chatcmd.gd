@@ -434,6 +434,16 @@ const HUB_LINES := [
     "Bellmire keeps its own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
     "The town's own page: %s - your hero's full sheet, the Chronicle of every day, the Satchel, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
 ]
+const RANK_STANDS := [
+    "%s stands %s. %d points. %d more for %s.",
+    "%s holds %s. %d points. %d more for %s.",
+    "%s is %s. %d points. %d more for %s.",
+]
+const REBORN := [
+    "%s rises as a %s. The valley remembers the last one.",
+    "%s rises as a %s. The valley has not forgotten the last one.",
+    "%s walks in as a %s. The valley remembers the last one.",
+]
 const HOLDS_ALONE := [
     "%s holds a chamber alone.",
     "%s holds a chamber, and holds it alone.",
@@ -1151,7 +1161,7 @@ func _rank(user_id: String) -> String:
     var nx: Dictionary = roster.letter_next(h)
     if nx.is_empty():
         return _pick(RANK_TOP) % [h["name"], letter, score]
-    return "%s stands %s. %d points. %d more for %s." \
+    return _pick(RANK_STANDS) \
         % [h["name"], letter, score, int(nx["need"]), String(nx["letter"])]
 
 # Oil is the cheapest thing on the board and the one most worth buying. A
@@ -1192,8 +1202,7 @@ func _reroll(user_id: String, display: String) -> String:
     if not roster.is_alive(user_id):
         roster.heroes.erase(user_id)
         var nh := roster.fresh(user_id, display if display != "" else String(h["name"]))
-        return _with_hub("%s rises as a %s. The valley remembers the last one." \
-            % [nh["name"], nh["class"]])
+        return _with_hub(_pick(REBORN) % [nh["name"], nh["class"]])
     return _with_hub(roster.reroll(user_id))
 
 func _memorial() -> String:

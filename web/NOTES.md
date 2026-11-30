@@ -1284,3 +1284,15 @@ SECURITY CHECK:
 - CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
 - Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.
 - DELTA: gh-pages vs hub:web = 3+2 lines in app.js (3 comment/fallback, 2 new mock entries).
+
+## H43: harbour_works mock entries — 29 Nov 2026, 19:38 CT
+
+- Added 4 harbour_works entries to the town-tiers mock fixture (crane, chandlery, wharf,
+  boathouse), matching C-285 data and S207 wiring. Tier values: crane/chandlery at tier 2,
+  wharf/boathouse at tier 1, all tier_max 3. Crier text from lore_lines.json tier 2/1 entries.
+- Same shape as the existing street_works and market_works mock entries (kind, id, name, tier,
+  tier_max, crier, mesh). The tier renderer uses only name/tier/tier_max; the extra fields
+  exercise forward compatibility.
+- No functional change to what viewers see (publish 31 still current). Mock-only delta.
+- Security: no innerHTML, no snapshot field used as URL/src/href/style. el() path only.
+- DELTA: gh-pages vs hub:web = 3+6 lines in app.js (3 comment/fallback, 6 new mock entries).

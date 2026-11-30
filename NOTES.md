@@ -1516,3 +1516,48 @@ takes the next dead data item instead: special_tiers.
 - node --check: PASS (rc=0)
 
 ### Delta (app.js ~+70, index.html +2, style.css +6, NOTES.md +this entry)
+## H51 — Weather Life Flavour Lines in State Tab
+**Date:** 2026-11-30
+**Row:** TTN#13 HUB → H51: Wire weather_life (C-292) ambient flavour into the State tab.
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `weather_life` data (C-292) to LORE_FROZEN — 60 lines total:
+  4 onset types (rain/overcast/clear/clearing) × 3 tiers × 2 onset lines = 24 onset,
+  3 ambient types (clear/overcast/rain) × 3 tiers × 4 ambient lines = 36 ambient.
+  LORE_SRC_SHA updated from "h50_specials" to "h51_weather_life".
+- **app.js / renderState()**: New weather_life rendering block between special buildings and
+  chronicle sections. Reads `t.weather_life` (snapshot-first) > `LORE_FROZEN.weather_life`
+  (fallback). Uses `t.weather` (snapshot weather label) through cleanName() to pick the onset
+  type and ambient type. Tier selection: `lvl < 5 → "1", lvl < 9 → "2", else → "3"`.
+  Renders onset line (teal "Onset" label) and ambient line (gold "Ambient" label).
+  "clearing" maps to "clear" for ambient (no separate clearing ambient pool).
+  All values through el() (textContent), never innerHTML.
+- **index.html**: New section between special buildings and chronicle:
+  `<h3>The sky over Bellmire</h3>` + `<ul id="stWeather">`.
+- **style.css**: 6 new rules for `.st-weather`, `.wl-row`, `.wl-label`, `.wl-line`,
+  `.wl-onset .wl-label`. Onset labels in teal, ambient labels in gold, lines italic.
+- **app.js / withMock()**: New `?mock=weather-life` fixture with hostile XSS strings:
+  weather set to `<img src=x onerror=alert(1)>`, weather_life onset/ambient contain
+  `<script>` and `<b>` tags. Tests that hostile weather key fails gracefully (no matching
+  onset/ambient pool) and hostile line content renders as literal text.
+
+### Design
+C-292 added weather_life — 60 tier-aware flavour lines tied to weather conditions. The hub
+already displays the raw weather label (H49, as a tile); weather_life adds contextual
+flavour: onset lines describe a weather change, ambient lines describe ongoing conditions.
+Follows the same snapshot-first → LORE_FROZEN-fallback pattern as hour_cries (H46/H48),
+district_life (H47/H48), and special_tiers (H50). Onset labels use teal (the accent
+colour) to distinguish from ambient's gold, since onset is a moment and ambient is ongoing.
+
+### Security
+- cleanName() on t.weather for key lookup (line 751). Result used as property key only,
+  never inserted into DOM.
+- el() (textContent) for all rendered lines. NEVER innerHTML.
+- No field used as URL, src, href, style, class or id.
+- innerHTML still at exactly 2 page-owned sites (unchanged).
+- CSP meta unchanged.
+- Hostile-name mock `?mock=weather-life` confirms hostile weather key produces no onset/
+  ambient output (no matching pool), and hostile line strings render as literal text.
+- node --check: PASS (rc=0).
+
+### Delta (app.js ~+55 code + ~4KB LORE_FROZEN data, index.html +2, style.css +6, NOTES.md +this entry)

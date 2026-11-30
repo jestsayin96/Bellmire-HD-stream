@@ -347,6 +347,8 @@ var _mine_glow: Node3D = null
 ## hides under it (its nav carve and merchant post stay). OFF = the procedural stall ring, unchanged.
 const MARKET_TIER_MESHES := true      # S186: ON - stage footprint carved into the nav (S185), founding carve before the one boot bake
 var market_tier_on := MARKET_TIER_MESHES
+const SPECIAL_TIER_MESHES := true    # S217: ON - tier meshes for stables/guild/bathhouse/mage_tower
+var special_tier_on := SPECIAL_TIER_MESHES
 var _market_slot := -1
 var _market_slot_at := Vector3.ZERO
 var _market_slot_yaw := 0.0
@@ -1292,6 +1294,7 @@ func show_level(lv: int, quiet := false) -> void:
     _show_house_c_tier(lv)            # S193: and shape c
     _show_house_d_tier(lv)            # S193: and shape d
     _show_market_tier(lv)             # S184: and for the market (four stages)
+    _show_special_tier(lv)            # S217: and for every special building (stables/guild/etc)
     # S172: content's town_buildings words for every tier that rose. Deferred so the lines land
     # AFTER economy's own level line; founding (quiet) and falling back are never cried.
     if not quiet and lv > _tiers_level:
@@ -1915,6 +1918,21 @@ func _swap_house_shape(shape: String, path: String) -> int:
         pl["tier_mesh"] = m
         n += 1
     return n
+
+## S217: swap every special building (stables, guild, bathhouse, mage_tower) to its
+## tier mesh for this town level. Each special has its own clock (UNLOCK + 0/2/4).
+func _show_special_tier(lv: int) -> void:
+    if not special_tier_on or not _tiers_ready() or growth == null:
+        return
+    for key in growth.specials:
+        var ul := int(growth.UNLOCK.get(key, 1))
+        # S217: mirror the special_ve defaults: tier_at = [unlock, unlock+2, unlock+4]
+        var ve := {"family": key, "level": ul, "tier_at": [ul, ul + 2, ul + 4]}
+        var t: int = tiers.tier_of(ve, lv)
+        if t <= 0:
+            continue
+        var path: String = tiers.mesh_for(ve, t)
+        growth.swap_special_mesh(key, path)
 
 ## S184: the stall-ring slot the market stands on - the one whose stall is furthest from any house.
 func _pick_market_slot() -> bool:

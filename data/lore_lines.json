@@ -20323,6 +20323,24 @@
           }
         }
       }
+    },
+    "_note_c298": "C-298 added 30 Nov 2026 CST. special_tiers_see: one `see` line per tier for guild, bathhouse and mage_tower, matching the committed art (guildtiergen.py ladder, specialtiergen.py ladder, bathhouse signature pass 2, mage tower signature pass). special_tiers carries `see` only on stables; these three had none. Shape: special_tiers_see{id:[t1,t2,t3]}, index 0 = tier 1, same order as special_tiers[id].tiers. Plain description of what stands there, for the State tab and any alt text. READ BY: nothing yet. Dead until wired, on purpose. No line states a dungeon floor count.",
+    "special_tiers_see": {
+      "guild": [
+        "One plaster storey on a timber frame, a plank roof, a notice board and a crate by the door.",
+        "A stone ground floor under a plastered upper storey, a tiled roof and glazed windows.",
+        "A two-storey stone hall with a balcony over the door, two chimneys, iron gates and banner poles."
+      ],
+      "bathhouse": [
+        "A low plaster hut with a plank roof, one cold chimney and a plain board over the door. No steam.",
+        "A brick bathhouse with a tiled roof, a boiler cask piped to the roof and one tall flue giving off steam.",
+        "A wide brick hall with a stone sign and water-drop panel, twin boilers, two tall flues in full steam and an iron fence."
+      ],
+      "mage_tower": [
+        "A two-storey plaster tower with a plank roof, a wooden spyglass at the top sill and a chalk ring on the ground.",
+        "A three-storey brick and plaster tower with a conical roof, a brass spyglass, a rune ring and two standing stones.",
+        "A tall brick tower with a balcony, an iron fence, lit runes, four lettered stones and a crystal over the spire."
+      ]
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

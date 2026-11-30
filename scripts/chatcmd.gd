@@ -244,6 +244,14 @@ const MUSTER_FULL := [
     "The party is full. %s waits for the next one.",
     "No room in the muster. %s goes with the next party.",
 ]
+## B270: the full-muster tail of the dungeon-mouth line, for a bystander who is not in the queue.
+## Each line is at most 47 characters - the length of the fixed tail it replaces - so the
+## MOUTH_BUDGET worst case does not move. No %s: it is a sentence tacked on after the name list.
+const MOUTH_FULL := [
+    "The muster is full - the next party takes you.",
+    "The party is full. The next one takes you.",
+    "No room left. The next party takes you.",
+]
 const SET_OUT := [
     "%s sets out for the dungeon mouth. (%d in the party)",
     "%s heads for the dungeon mouth. (%d in the party)",
@@ -1022,7 +1030,7 @@ func _muster(user_id: String) -> String:
     elif mine >= 0:
         out += " Your name is in."
     elif delve_queue.size() >= QUEUE_MAX:
-        out += " The muster is full - the next party takes you."
+        out += " " + _pick(MOUTH_FULL)
     else:
         out += " !delve to go with them."
     return out

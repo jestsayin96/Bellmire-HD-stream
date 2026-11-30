@@ -842,3 +842,66 @@ CSP meta tag is unchanged.
    produces the same session state.
 5. Try a hostile display name (the mock doesn't cover this; needs a real Twitch account with
    special characters in the display name).
+
+## H58 - quest starters: town-first quests tied to named works features (30 Nov 2026)
+
+The State tab now displays **starter quests** from C-299 (8 quests tied to town works features).
+Data comes from `LORE_FROZEN.quest_starters` (baked at build time) with a future-proof fallback
+to `t.quest_starters` from the snapshot when the game starts publishing it.
+
+### Data shape
+Each quest entry: `{ name, desc, reward_text, level_req, works }`.
+`works` is a "family.feature" string resolved to display labels via the page-owned
+`WORKS_LABELS` and `FEATURE_LABELS` dicts. `level_req` is a numeric town level.
+
+### DOM surface
+- `<h3>` heading "Starter quests" with `<small id="stQuestsTag">` for the subtitle.
+- `<ul class="st-quests" id="stQuests">` containing `<li class="qs-row">` items.
+- Each row: `<div class="bld-body">` with `<span>` children for name, works label, and
+  availability tag. Expandable rows add a `<div class="qs-details">` with desc and reward.
+- Expandable rows have `click` and `keydown` listeners toggling `.open` class and
+  `aria-expanded` attribute (same pattern as H57 special tiers).
+
+### Why this stays safe
+- **No innerHTML**: every quest field reaches the DOM through `el()` exclusively.
+  `cleanName().trim().slice(0, N)` sanitises each string before `el()` sets `textContent`.
+  Lengths capped: name 80, desc 200, reward_text 140, works raw 60, works label 40.
+  innerHTML sites remain at lines 259 and 305 (page-owned strings only), unchanged.
+- **No snapshot field as URL/src/href/style**: quest fields are rendered as text nodes only.
+  `works` is split on "." and looked up in page-owned label dicts — never used as a URL,
+  attribute value, or style property.
+- **No new CSP origin**: no fetch added. LORE_FROZEN is baked into app.js; the snapshot
+  fallback uses the existing Supabase fetch.
+- **No eval, no document.write**: none added. The comment on line 11 still holds.
+- **Object key enumeration**: `Object.keys(qsData)` iterates quest IDs. Keys starting with
+  "_" are skipped. Each value is type-checked (`typeof q === "object"`). No prototype
+  pollution: the data comes from a JSON literal (LORE_FROZEN) or `JSON.parse` (snapshot).
+- **Numeric safety**: `level_req` is coerced with `+q.level_req`, checked with
+  `Number.isFinite`, floored, and clamped to `Math.max(1, ...)`.
+- **XSS via hostile quest name**: a name like `<script>alert(1)</script>` renders as literal
+  text through `el("span", "qs-name", name)` → `textContent`. Verified in Playwright test.
+- **Sort stability**: quests sorted by availability (available first) then by level_req.
+  No user-controlled sort key.
+
+### CSS changes
+- 17 new rules in style.css for `.st-quests`, `.qs-row`, `.qs-name`, `.qs-works`, `.qs-tag`,
+  `.qs-details`, `.qs-desc`, `.qs-reward`, and the expandable arrow pseudo-element.
+- `style.css?v=19` bumped to `v=20`.
+
+### LORE_FROZEN changes
+- `LORE_SRC_SHA` updated from `h57_special_tiers_see` to `h58_quest_starters`.
+- `quest_starters` object (8 entries, ~1923 chars) inserted into the LORE_FROZEN literal.
+
+### No CSP change
+CSP meta tag is unchanged.
+
+### innerHTML count
+13 occurrences in app.js — 2 actual uses (lines 259 and 305, page-owned strings only),
+11 are comments documenting the invariant. Same count as H57.
+
+### What the supervisor should check before republishing
+1. `?state=empty` — quest starters section should not appear (no level = no quests).
+2. With mock data at level 5: 6 quests show "available", 2 show "needs town level N".
+3. Click an expandable quest row — description and reward should slide open.
+4. Hostile quest name test: inject `<script>` tags — they render as escaped text.
+5. `?state=fail` — page shows "out of reach", quest section hidden.

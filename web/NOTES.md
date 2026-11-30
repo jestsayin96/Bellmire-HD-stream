@@ -1561,3 +1561,57 @@ colour) to distinguish from ambient's gold, since onset is a moment and ambient 
 - node --check: PASS (rc=0).
 
 ### Delta (app.js ~+55 code + ~4KB LORE_FROZEN data, index.html +2, style.css +6, NOTES.md +this entry)
+## H52 — Works Upgrade Events in State Tab
+**Date:** 2026-11-30
+**Row:** TTN#14 HUB → H52: Render works_upgrade_events (C-290 / C-293) in the State tab.
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `works_upgrade_events` data (C-290/C-293) to LORE_FROZEN —
+  9 families × 4 features = 36 features, each with to_2 and to_3 containing {crier, plaque}.
+  Families: wall_works, street_works, market_works, craft_works, garrison_works,
+  harbour_works, commons_works, church_works, tavern_works.
+  LORE_SRC_SHA updated from "h51_weather_life" to "h52_works_upgrade_events".
+- **app.js / WORKS_LABELS**: Extended from 6 entries to 9 — added wall_works ("Wall Works"),
+  church_works ("Church Works"), tavern_works ("Tavern Works").
+- **app.js / renderState()**: New H52 upgrade events block between weather_life and chronicle
+  sections (~105 lines). Defines FEATURE_LABELS (32 features mapped to display names).
+  Handles 3 data shapes:
+  1. Pre-resolved array from snapshot (`t.works_upgrades` as Array) — iterates up to 40
+     entries, renders family label + feature label + crier + plaque.
+  2. Nested dict with tier data — walks `t.tiers` to find features at tier ≥ 2, looks up
+     matching entry in works_upgrade_events, picks to_3 if tier ≥ 3 else to_2.
+  3. Preview fallback — when no tier data present, shows up to 12 to_2 entries from
+     LORE_FROZEN across all 9 families.
+  All values through cleanName() (control-char strip, length cap) + el() (textContent).
+- **index.html**: New section between weather and chronicle:
+  `<h3>Works upgrades</h3>` + `<ul id="stUpgrades">`.
+- **style.css**: 7 new rules for `.st-upgrades`, `.ue-row`, `.ue-name`, `.ue-crier`,
+  `.ue-plaque`. Feature names in small-caps gold, crier text italic in parchment-hi,
+  plaque text in small-caps gold at reduced opacity.
+- **app.js / withMock()**: Hostile mock data added to town-tiers mock — works_upgrades array
+  with `<img src=x onerror=alert(1)>` in crier, `<b>hostile</b>` in plaque, and hostile
+  family/feature names containing `<img>` and `<script>` tags.
+
+### Design
+C-290 (7 families, 26 features) and C-293 (church_works, tavern_works) provide upgrade
+moment lines — the crier announcement and commemorative plaque text for the moment a works
+feature steps from tier 1→2 or 2→3. The hub renders these in the State tab between weather
+and chronicle. Three rendering paths handle different data shapes: a pre-resolved array
+(game sends upgrade events directly), a nested dict cross-referenced against tier data
+(hub resolves which upgrades apply), and a preview fallback (shows to_2 entries when no
+tier data exists). The pattern follows hour_cries, district_life, weather_life, and
+special_tiers: snapshot-first → LORE_FROZEN-fallback.
+
+### Security
+- cleanName() (control-char strip, 60-char name / 140-char crier / 80-char plaque cap) +
+  el() (textContent) for all snapshot values. NEVER innerHTML.
+- Family keys validated against WORKS_LABELS before use. Feature names through FEATURE_LABELS
+  lookup or cleanName() fallback. No field used as URL, src, href, style, class or id.
+- innerHTML still at exactly 2 page-owned sites (:258, :304). Unchanged.
+- CSP meta unchanged.
+- Hostile mock in town-tiers mock data: `<img src=x onerror=alert(1)>` in crier,
+  `<b>hostile</b>` in plaque, hostile `<img>` and `<script>` in family/feature names.
+  All render as literal text via el() textContent.
+- node --check: NOT RUN (bridges down — Blender bridge and device_bash both unavailable).
+
+### Delta (app.js ~+105 code + ~9KB LORE_FROZEN data, index.html +2, style.css +7, NOTES.md +this entry)

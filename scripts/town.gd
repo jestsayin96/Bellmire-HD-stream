@@ -133,6 +133,9 @@ var _sound_level := 0          # S1: the last level shown (the fanfare plays onl
 var tiers = null               # S172: scripts/town_tiers.gd, the bellmire-town/2 reader (words only, for now)
 var _tiers_level := 1          # S172: the last level the tier crier diffed from
 const TIER_CRIES_PER_LEVEL := 3 # S172: at most this many building lines per level-up, so the feed is not flooded
+var _crier_ref: Townsfolk       # S209: the town crier body, so hour_cries can swap its shout_lines
+var _hour_cries: Dictionary = {} # S209: lore_lines town_buildings.hour_cries[tier][slot] -> Array
+var _crier_slot := ""            # S209: last time-of-day slot set on the crier (dawn|noon|dusk|night)
 ## S173: the square's well wears art's tier meshes (assets/buildings/town_well_t1..t3.glb,
 ## docs/art/TOWN_WELL_TIERS.md). OFF until a gated seat has rendered it: flip to true only after
 ## LOOKING at the square at levels 1, 3 and 6+ against a hero. Off = the procedural well, unchanged.
@@ -1348,6 +1351,56 @@ func _tiers_ready() -> bool:
         if t.setup():
             tiers = t
     return tiers != null
+
+## S209: load hour_cries from lore_lines.json once, keyed [tier_str][slot] -> Array of strings.
+## Tier keys are "1","2","3"; slot keys are "dawn","noon","dusk","night".
+var _hour_cries_tried := false
+func _hour_cries_ready() -> bool:
+    if not _hour_cries.is_empty():
+        return true
+    if _hour_cries_tried:
+        return false
+    _hour_cries_tried = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary:
+            var tb = (d as Dictionary).get("town_buildings")
+            if tb is Dictionary:
+                var hc = (tb as Dictionary).get("hour_cries")
+                if hc is Dictionary:
+                    _hour_cries = hc as Dictionary
+    return not _hour_cries.is_empty()
+
+## S209: map the economy hour (0..24) to a crier time-slot name.
+static func _crier_slot_name(h: float) -> String:
+    if h < 6.0:
+        return "night"
+    elif h < 12.0:
+        return "dawn"
+    elif h < 17.0:
+        return "noon"
+    else:
+        return "dusk"
+
+## S209: update the crier's shout_lines when the time-of-day slot changes.
+## Called from _process every frame; exits early unless the slot name differs.
+func _update_crier_lines() -> void:
+    if _crier_ref == null or economy == null:
+        return
+    var slot := _crier_slot_name(economy.hour())
+    if slot == _crier_slot:
+        return
+    _crier_slot = slot
+    if not _hour_cries_ready():
+        return
+    var tier_key := str(clampi(_tiers_level, 1, 3))
+    var tier_dict = _hour_cries.get(tier_key)
+    if not (tier_dict is Dictionary):
+        return
+    var lines = (tier_dict as Dictionary).get(slot)
+    if lines is Array and not (lines as Array).is_empty():
+        _crier_ref.shout_lines = lines as Array
 
 ## S173: swap the square's well to the tier mesh for this level - the same stage -> mesh rule as
 ## town_tiers.changes() (highest town_well_t<k> that exists, k <= the well_to_fountain stage).
@@ -4961,6 +5014,7 @@ func _lay_sound_beds() -> void:
 func _process(delta: float) -> void:
     if economy:
         _caravan_pass(delta)
+    _update_crier_lines()          # S209: swap the crier's shout_lines on dawn/noon/dusk/night
     if chat:
         _viewer_muster(delta)
     _festival_pass(delta)
@@ -6039,6 +6093,7 @@ func _more_folk(rng: RandomNumberGenerator) -> void:
     crier.shout_lines = CRIER_LINES
     crier.face_yaw = 0.0
     _put_folk(crier, _market_pos + Vector3(0, 0, 4.2))
+    _crier_ref = crier   # S209: keep a handle so hour_cries can swap the lines
     # 6. a priest on the chapel steps
     var priest := _folk("priest", "Mage.glb", Color(0.95, 0.92, 0.82), rng)
     priest.stay = true

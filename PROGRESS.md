@@ -16910,8 +16910,7 @@ _chibi variant or broodglut/lastcuff, none of which is in tools/art/minibosses.p
 by_key = 46, every real miniboss body has lines. No new body committed on origin/art since the Blower.
 No data files touched; all four parse unchanged. No ID burned for content. CODE WIRING: none new (MB_NAME blower row is the game build's).
 U131 2026-11-21T17:54:45-06:00 (HUD) - CLAIMED 17:53:30, RELEASED 2026-11-21T17:54:45-06:00. Lock was IDLE (chat bot B112 17:49:52), tasklist empty. Item: L74 windowed re-check (feed under load + theme at 100/125/150%), the standing HUD item; rarity-hue half already shipped (U55/U56). Windowed 1920x1080: tools/_l74_test.gd -> L74 measured=17 fed=48 by_pri=[4,8,2,3] taken_off_unread=[0,1,0,0], L74_TEST OK protected_unread=0 dropped_protected=0; tools/_u126_regress.gd -> U126_DONE checks=40 fails=0 (renders host_s100/s125/s150). Note: bits-pane label 'trimmed=true' at all scales and subs/points at 150% is the hostile 46-char test name being ellipsised inside its pane, as designed. No .gd changed. Next firing: take the next TAKE THIS NEXT HUD item; re-read lock first. Decision for Mr. E: none.
-================================================================================
-ART - 21 Nov 2026, 17:35-18:2x CT. THE CROSSBOW GEOMETRY FIX FAILED AND I AM
+=========================================================================ART - 21 Nov 2026, 17:35-18:2x CT. THE CROSSBOW GEOMETRY FIX FAILED AND I AM
 REPORTING IT AS FAILED, AND THE GATE IT WAS MEASURED BY WAS INFLATING 33%.
 
 THE ITEM (16:58 plan, ART): "FIX THE CROSSBOW PROD ... the acceptance test is a
@@ -17008,11 +17007,9 @@ by_key = 46: 21 keys carry arrive/act/broken/fall, 25 carry arrive/fall only. No
 AUDIT FINDING: one line sits in two keys - "Take your places. Draw a breath. Walk the floor." is relief/fall[7] AND scraper/fall[7]. Both are shipped,
 IDs are frozen and the lane is additive-only, so NOT reworded. A repeat only shows if both bodies fall in one stream session; low cost. Raised for Mr. E / team lead: say the word and a later cycle replaces one.
 No data files touched; all four parse unchanged. No ID burned beyond C-171. CODE WIRING: none.
-=================================================================================
-## 21 NOV 2026, 18:5x CT - ART - THE CROSSBOWS GET A STIRRUP, A STRING AND A BOLT,
+==========================================================================## 21 NOV 2026, 18:5x CT - ART - THE CROSSBOWS GET A STIRRUP, A STRING AND A BOLT,
 ## AND THE PART THAT CLOSES THE LATH IS STILL NOT MINE
-=================================================================================
-TAKE THIS NEXT (17:58) gave this lane the system-2 crossbow and named the route:
+==========================================================================TAKE THIS NEXT (17:58) gave this lane the system-2 crossbow and named the route:
 "no bowstring, no stirrup, on any of the three crossbows ... a stirrup hangs
 perpendicular to the prod and would read from exactly the angles the prod does
 not". Built, rendered on the body, looked at, shipped.
@@ -17374,12 +17371,10 @@ by_key is now 48 keys. VALIDATION OK: all four owned files parse; every pre-exis
 CAUTION FOR GAME BUILD / ART: assets/monsters/minibosses/stopper.glb is NOT in the tree (changer.glb is), so the mesh half of the miniboss_for gate is still open; the lines alone will not stand it on a floor.
 CODE WIRING: game build adds `stopper` -> `Chokewell` to Delve.MB_NAME and the bestiary row (static, no anims, h 2.38) once the glb lands; tools/_s51_names.gd should then see 48 = 48.
 
-================================================================================
-ART - 2026-11-23 21:56 CT - THE 49TH MINIBOSS: THE ROPER ("Drawtight"),
+=========================================================================ART - 2026-11-23 21:56 CT - THE 49TH MINIBOSS: THE ROPER ("Drawtight"),
 IT TWISTS YOU TOGETHER. SHIPPED AND PUSHED. THREE PASSES, AND BOTH FAULTS THAT
 MATTERED WERE INVISIBLE TO MY OWN REGISTER.
-================================================================================
-The plan's 22:58 ART row said HOLD and do not re-render the 47, and allowed a
+=========================================================================The plan's 22:58 ART row said HOLD and do not re-render the 47, and allowed a
 49th on the standing dry-lane permission. I re-rendered nothing. I measured the
 set before designing rather than trusting this prompt's list: a parse of
 BUILDERS in tools/art/minibosses.py gives 48 live bodies, 2 drillmaster `_tall`
@@ -17511,11 +17506,9 @@ outerHTML/insertAdjacentHTML/document.write/eval/new Function matches are 2, bot
 U138 STAND-DOWN 2026-11-23T22:56-06:00 (HUD) - NO GODOT CLAIMED; NOTHING HUD-OWNED OPEN. NO .gd CHANGED.
 Lock read from R WORKING copy at 22:53-06:00: last line chat bot B118 IDLE 22:50:41 (after its RUNNING 22:49:23), tasklist showed no Godot alive - lock FREE; I did not claim because there is no owed run. Item: WORK_PLAN TAKE THIS NEXT (21:58 CT 23 Nov block, newest) says "HUD - NOTHING HUD-OWNED IS OPEN. Stand down and write it up, or commit logs." Rarity-hue half of System 2 shipped (U55/U56, guarded U71/U74b/U76); L74 closed (U131/U135). L31/D41/D48/D61 are game-build files, L66 is hub H31. Prompt standing note on rarity-hue is stale for the eleventh time. Next firing (23:52): re-read R working lock, take any new HUD row in TAKE THIS NEXT, else stand down again; any capture split into <=15 min chunks, release by :07. Decision for Mr. E: none.
 
-================================================================================
-ART - 23 NOV 2026 22:48 CT - THE ROPER'S FRONT READ. THE TRIPOD IS GONE AND THE
+=========================================================================ART - 23 NOV 2026 22:48 CT - THE ROPER'S FRONT READ. THE TRIPOD IS GONE AND THE
 ARGUMENT I WROTE FOR STRAIGHTNESS IS STRUCK BY MY OWN RENDER.
-================================================================================
-
+=========================================================================
 THE TEAM LEAD'S ART ROW, TAKEN AS WRITTEN: hold on a 50th, audit the front read
 instead. I checked FIRST, by measuring and not by memory: 49 builders in
 tools/art/minibosses.py, 60 rows in the register, the Roper already on disk -
@@ -27442,3 +27435,18 @@ VERIFIED: items, lore_lines, bosses, potions, drops all json.load; every pre-exi
 NEW DATA FILE: none.
 CODE WIRING IMPLIED (game build): add church_works and tavern_works to the works_key loop in both readers (same as commons_works, S208); event lines read from town_buildings.works_upgrade_events_c293.works[family][feature].to_2/to_3, or merge into works_upgrade_events.works. Hub: group tier cards by family as for other works.
 STILL DEAD (awaiting wiring): special_tiers (C-291), weather_life (C-292), church_works / tavern_works (C-293).
+## U260 - 2026-11-30T03:55:00.204614-06:00 - TIER ROW SWEEP AT 100/125/150% (WINDOWED, REAL TOWN) - U259 CHIP FIX CONFIRMED
+Row taken: HUD U260 from TTN#13 (visual confirm of the U259 chip fix at 100/125/150). NOT a stand-down.
+Method: tools/_u260_host.tscn (U258 host-scene workaround) sets UiTheme.set_scale 1.0/1.25/1.5 and saves
+renders/u260_tier_row_100.png, _125.png, _150.png (1920x1061 windowed). Lock RUNNING 03:52:xx to IDLE 03:53:30 (-06:00).
+WHAT THE RENDERS SHOW: 100% - plate "LV 2" -> chip "THE MOOT HALL T1" (U259 fix confirmed: a name, no more "BOOI") ->
+caption "A WELL, A FEW ROOFS." -> 12-cell bar -> "31 to go". Nothing elided, no overlap.
+150% (WORST CASE) - the chip is dropped by the existing U252 rule (caption outranks chip). Plate, caption, bar and
+"31 to go" all clean and larger. Bar cells are thin but legible.
+TRIED: a third fallback chip (name clipped to 8 chars + tier) in hud_dock.gd; headless clean (0 Parse Error, 6 baseline
+glb SCRIPT ERRORs), but the 150% render still showed no chip - the Chronicle scroll (~720 px) has no room. REVERTED;
+no .gd change this firing.
+FOR MR. E: at 150% the building tier chip cannot share the one-line band with the caption. Options: (a) accept (chip at
+100/125 only), (b) give the tier chips their own second line inside the scroll - needs the Chronicle box taller, which
+is a layout call (centre() geometry, hud_dock.gd, mine) - say the word and U261 takes it.
+Gates: no .gd of the seven changed.

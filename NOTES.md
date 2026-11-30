@@ -1254,3 +1254,73 @@ Reads `rank_feed` (v:1: ladder, weights, counts, by_key) from the snapshot and s
 - SYNTAX CHECK: node not available on Windows this run; verified brace/paren/bracket balance (1627/7233/1268 — all matched). node --check owed next run.
 - SCREENSHOT: not taken this run (no headless browser path available with empty connectedFolders). Visual verification owed.
 - DELTA MEASURED: see end report.
+
+## H42 — S205 tier coverage confirmed, mock fixture extended (29 Nov 2026, 18:38 CT)
+
+CONFIRMED: The hub's tier card renderer (L531-558 of app.js) reads `t.tiers` directly from
+the snapshot with NO mock gate. Every entry with a valid `name` and `tier` (0-9) renders
+regardless of `kind`, `id`, `crier`, or `mesh` fields — the S205 `street_works` and
+`market_works` entries will render correctly when the game is live. The `tier_max` field
+defaults to `max(3, tier)` when absent, so entries without it still show sensible pips.
+
+CHANGE: Extended the `?mock=town-tiers` fixture to include two S205-shaped entries:
+- `{ kind: "street_works", id: "bridge", name: "Bridge", tier: 2, tier_max: 3 }`
+- `{ kind: "market_works", id: "scales", name: "Market Scales", tier: 1, tier_max: 3 }`
+This exercises the new shape alongside the existing hostile-string canary.
+
+SECURITY: No change to the rendering path. All new mock entries reach the DOM through el()
+(createElement + textContent). The `kind`, `crier`, and `mesh` fields are ignored by the
+renderer — they exist only in the snapshot for the game engine's use.
+
+QA assertions: ?state=empty PASS, ?state=fail PASS, ?state=stale PASS,
+?mock=chronicle PASS, ?mock=crowd PASS, ?open=1 PASS, ?mock=town-tiers PASS.
+
+node --check: PASS (run in container, app.js 442903 bytes, rc=0).
+Screenshot: taken via built-in browser (see end report).
+
+SECURITY CHECK:
+- el() count: 646; innerHTML only at :258 (status line) and :304 (error box), page-owned only.
+- No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code.
+- CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
+- Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.
+- DELTA: gh-pages vs hub:web = 3+2 lines in app.js (3 comment/fallback, 2 new mock entries).
+
+## H43: harbour_works mock entries — 29 Nov 2026, 19:38 CT
+
+- Added 4 harbour_works entries to the town-tiers mock fixture (crane, chandlery, wharf,
+  boathouse), matching C-285 data and S207 wiring. Tier values: crane/chandlery at tier 2,
+  wharf/boathouse at tier 1, all tier_max 3. Crier text from lore_lines.json tier 2/1 entries.
+- Same shape as the existing street_works and market_works mock entries (kind, id, name, tier,
+  tier_max, crier, mesh). The tier renderer uses only name/tier/tier_max; the extra fields
+  exercise forward compatibility.
+- No functional change to what viewers see (publish 31 still current). Mock-only delta.
+- Security: no innerHTML, no snapshot field used as URL/src/href/style. el() path only.
+- DELTA: gh-pages vs hub:web = 3+6 lines in app.js (3 comment/fallback, 6 new mock entries).
+
+
+## H44: harbour_works/commons_works wired into tier cards — 29 Nov 2026, 20:39 CT
+
+- Tier cards now group by works family. Entries with a `kind` field (e.g. "harbour_works",
+  "commons_works") render under a labelled family subheader. Core buildings (no kind) render
+  first, then each family in snapshot order. The `kind` value ONLY selects a page-owned label
+  from WORKS_LABELS — it never reaches the DOM as text.
+- Added crier text display: each tier card can now show a one-line crier below the name,
+  sourced from `o.crier`, validated through cleanName().trim().slice(0,140), rendered via
+  el() (textContent). No innerHTML, no URL, no style.
+- Added 4 commons_works mock entries to the `?mock=town-tiers` fixture: stocks (tier 2/3),
+  watering_trough (tier 2/3), notice_board (tier 1/3), wash_house (tier 2/3). Same shape as
+  existing harbour_works entries.
+- Extended BUILDING_ICON_KEYS with harbour/commons building keywords: crane/wharf/landing→ford,
+  chandlery→stall, boathouse/lean-to→hut, stocks/pillory→wall, wash/trough/cistern/puddle/
+  pool/stones→well, notice/board/nail→town. All map to existing ICON_SET glyphs.
+- Added CSS: `.tier-family` subheader (gold uppercase label, border-top separator) and
+  `.tier-crier` (italic, soft ink colour).
+- Slice limit raised from 40 to 60 entries to accommodate 6 works families.
+- Security: el() path only for all new DOM. innerHTML still at 2 page-owned sites only.
+  CSP unchanged. No snapshot field used as URL/src/href/style. Hostile-name canary intact.
+
+SECURITY CHECK:
+- el() count: 657; innerHTML only at :258 (status line) and :304 (error box), page-owned only.
+- No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code.
+- CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
+- Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.

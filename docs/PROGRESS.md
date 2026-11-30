@@ -1,3 +1,16 @@
+## D-S221 — 2026-11-30 15:30 CT — quest board rotation verified in Godot
+- Created `tools/_qb_test.gd`: headless quest-board rotation verifier (5 tests):
+  1. Variation: 8 different days at town_level=13 produce 8 unique boards
+  2. Determinism: same day yields identical board on repeated calls
+  3. Board size: posted count ≤ QB_BOARD_SIZE (6) for every test day
+  4. Level 1 rank cap: only F-rank quests posted (3 of 3 eligible)
+  5. Level 5 rank cap: F+E+D quests posted (pool filtered correctly)
+- All 5 tests pass: QB_TEST OK. Quest rotation (seeded Fisher-Yates on day, rank-cap
+  filtering by town_level) is working as designed.
+- Hub display wiring (quest_board.posted[] into State tab) is Hub lane territory (H58);
+  game build does not own web/.
+- Gates: parse 0 errors, OFFFLOOR OK 0/2218, TWITCH_PARSE OK, TOWNWALK rc=0, DELVE_TEST rc=0
+
 ## D-S216 — 2026-11-30 09:21 CT — sites_works + specials_works (C-295) wired
 - Wired `sites_works` and `specials_works` (C-295: 8 features, 4 per family) into both readers:
   - `town_tiers.gd changes()`: sites_works (log_pond, lamp_shed, bow_rack, dairy) and

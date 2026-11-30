@@ -79,6 +79,16 @@ def box(name,cx,cy,cz,sx,sy,sz,mn="MI_WoodTrim"):
 def post(x,y,h,r=0.07,mn="MI_WoodTrim"):
     return box("Post",x,y,h/2,2*r,2*r,h,mn)
 
+def tub(x,y,r,h,mn="MI_WoodTrim",rim=True):
+    """Bath tub: a round vat (cylinder) with a darker rim ring. Signature piece of the BATHHOUSE."""
+    bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=20,radius1=r,radius2=r*0.92,depth=h)
+    me=bpy.data.meshes.new("Tub"); bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new("Tub",me); bpy.context.scene.collection.objects.link(o); o.location=(x,y,h/2); me.materials.append(mat(mn))
+    if rim:
+        bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,cap_tris=False,segments=20,radius1=r*0.86,radius2=r*0.86,depth=0.05)
+        me=bpy.data.meshes.new("TubRim"); bm.to_mesh(me); bm.free()
+        o=bpy.data.objects.new("TubRim",me); bpy.context.scene.collection.objects.link(o); o.location=(x,y,h-0.02); me.materials.append(mat("MI_WindowGlass"))   # water surface
+
 def door_marker(y,name):
     bm=bmesh.new(); bmesh.ops.create_cube(bm,size=0.1); me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); o.location=(0,y,0); o.hide_render=True
@@ -126,13 +136,15 @@ def bath_t1():
     put("Prop_Chimney",-2,2,H)
     put("Prop_Crate",2.2,-4.9,0); put("Prop_Crate",-1.2,-4.8,0)
     put("WindowShutters_Thin_Round_Closed",-2,-4.0,0,0)
+    tub(3.5,-1.2,0.5,0.75)   # one small patched wooden tub by the side wall
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T1")
 def bath_t2():
     clear_scene()
     shell2("brick",0,3,4,front={0:("Door_Round","Door_8_Round"),-2:TH,2:TH},back={-2:TH,0:TH,2:TH},sides={-3:TH,-1:TH,1:TH,3:TH})
     floors2("Floor_UnevenBrick",BX,BY)
     put("Roof_RoundTiles_6x8",0,0,H); put("Roof_Front_Brick6",0,-4,H,0); put("Roof_Front_Brick6",0,4,H,180)
-    put("Prop_Chimney",-2,2,H)
+    put("Prop_Chimney",-2,2,H); put("Prop_Chimney2",2,2,H)   # furnace stack for the hot water
+    tub(3.5,-2.0,0.55,0.85); tub(3.5,-0.7,0.55,0.85)
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T2")
 def bath_t3():
     clear_scene()
@@ -142,6 +154,7 @@ def bath_t3():
     put("Prop_Chimney",-2,2,H); put("Prop_Chimney2",2,2,H)
     for x in (-2,2): put("Prop_MetalFence_Ornament",x,-4.7,0,0)
     post(-3.3,-4.5,3.2,0.07); post(3.3,-4.5,3.2,0.07)
+    for yy in (-2.4,-0.7,1.0): tub(3.55,yy,0.62,0.8,"MI_RockTrim")   # stone-lined basins
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T3")
 
 # ------------------------------------------------------------------ MAGE TOWER 6x6, tall

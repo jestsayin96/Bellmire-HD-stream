@@ -502,7 +502,8 @@ func _tier_rows(lvl: int) -> Array:
     # S207: harbour_works (C-285) — crane, chandlery, wharf, boathouse
     # S208: commons_works (C-286) — stocks, watering_trough, notice_board, wash_house
     # S212: church_works + tavern_works (C-293) — 8 features, same 1/5/9 shape
-    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works"]:
+    # S215: keep_works + mill_works + homes_works (C-294) — 12 features, same 1/5/9 shape
+    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works", "keep_works", "mill_works", "homes_works"]:
         var wd = tt.tb.get(works_key, {})
         if not (wd is Dictionary):
             continue

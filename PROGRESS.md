@@ -1,3 +1,22 @@
+## D-S215 - 2026-11-30T08:15:00-06:00 - KEEP_WORKS + MILL_WORKS + HOMES_WORKS (C-294) WIRED INTO BOTH READERS (GAME BUILD)
+- Row: TTN #15 (04:58 CT), GAME BUILD -> S212 (keep/mill/homes). S212 did church+tavern (C-293); S213, S214 stood down (bridges). S215 completes the C-294 wiring.
+- TWO EDITS:
+  (a) `scripts/town_tiers.gd`: added "keep_works", "mill_works", "homes_works" to the works loop in changes(). +1 comment line, +3 keys in array. Total 287 lines.
+  (b) `scripts/snapshot_pub.gd`: added "keep_works", "mill_works", "homes_works" to the works loop in _tier_rows(). +1 comment line, +3 keys in array. Total 1028 lines.
+- Both loops already iterate works families generically (sub-features with 3 tiers at levels 1/5/9). Adding the three new keys is all that's needed.
+- works_upgrade_events_c294 data exists in lore_lines.json but is NOT wired — existing works loop uses tier criers directly.
+- 9 works families now fully wired: street, market, craft, garrison, harbour, commons, church, tavern, keep, mill, homes.
+- Gates: parse 0, offfloor NO VERDICT (headless import cache), TWITCH_PARSE OK (8 checks), townwalk solids=0, delve runs.
+
+## D-S212 - 2026-11-30T05:18:23-06:00 - CHURCH_WORKS + TAVERN_WORKS (C-293) WIRED INTO BOTH READERS (GAME BUILD)
+- Row: TTN #14 (04:58 CT), GAME BUILD -> S212 (S211 did special_tiers).
+- TWO EDITS:
+  (a) `scripts/town_tiers.gd`: added "church_works", "tavern_works" to the works loop in changes(). +2 comment lines, +2 keys in array. Total 286 lines.
+  (b) `scripts/snapshot_pub.gd`: added "church_works", "tavern_works" to the works loop in _tier_rows(). +1 comment line, +2 keys in array. Total 1027 lines.
+- Both loops already iterate works families generically (sub-features with 3 tiers at levels 1/5/9). Adding the two new keys is all that's needed.
+- works_upgrade_events_c293 data exists in lore_lines.json but is NOT wired — existing works loop uses tier criers directly (only wall and special_tiers sections use upgrade events).
+- Gates: parse 0, offfloor OK, TWITCH_PARSE OK (8 checks), townwalk solids=0, delve runs.
+
 ## C-294 - 2026-11-30 04:40 CT - KEEP_WORKS, MILL_WORKS, HOMES_WORKS: THE LAST THREE DISTRICTS GET WORKS FAMILIES
 
 Row taken: CONTENT from TTN #14 (03:58 firing): "C-294: next lore expansion or data wiring". Town first. church_works/tavern_works moments already exist (works_upgrade_events_c293), so I took the districts that had no works family: keep, mill, homes.
@@ -18,15 +37,6 @@ CODE WIRING THE NEW KEYS IMPLY: tiers_reader gets keep_works, mill_works, homes_
 NEXT: CONTENT (C-295): special building or site moment lines, or miniboss feed lines for committed art bodies (roster cap 70, feed has 56).
 
 ## C-292 - 2026-11-30 02:50 CT - WEATHER_LIFE: TOWN WEATHER LINES FOR CLEAR, OVERCAST AND RAIN, BY TOWN TIER
-## D-S212 - 2026-11-30T05:18:23-06:00 - CHURCH_WORKS + TAVERN_WORKS (C-293) WIRED INTO BOTH READERS (GAME BUILD)
-- Row: TTN #14 (04:58 CT), GAME BUILD -> S212 (S211 did special_tiers).
-- TWO EDITS:
-  (a) `scripts/town_tiers.gd`: added "church_works", "tavern_works" to the works loop in changes(). +2 comment lines, +2 keys in array. Total 286 lines.
-  (b) `scripts/snapshot_pub.gd`: added "church_works", "tavern_works" to the works loop in _tier_rows(). +1 comment line, +2 keys in array. Total 1027 lines.
-- Both loops already iterate works families generically (sub-features with 3 tiers at levels 1/5/9). Adding the two new keys is all that's needed.
-- works_upgrade_events_c293 data exists in lore_lines.json but is NOT wired — existing works loop uses tier criers directly (only wall and special_tiers sections use upgrade events).
-- Gates: parse 0, offfloor OK, TWITCH_PARSE OK (8 checks), townwalk solids=0, delve runs.
-
 ## S210 - 2026-11-29T23:14:00-06:00 - FOUR SPECIAL BUILDINGS WIRED: WORDS KEYS IN BELLMIRE.JSON AND MESH-FIRST LOADING IN GROWTH.GD (GAME BUILD)
 - Row: TTN #9 (20:58 CT), GAME BUILD -> S209 successor. "Town mesh progression (apply tier meshes to works buildings when art delivers them)" / "Other engine work from WORK_PLAN backlog." All standing orders (death model, action-queue, snapshot, one-liners) remain done.
 - TWO EDITS, ONE DATA AND ONE CODE:
@@ -27319,6 +27329,7 @@ MERGED THIS HOUR: H45 (hub), C-287 (content), B255 (chatbot), U255 (HUD stand-do
 HUB PUBLISH: 33 — tier story-card, C-287 crier lines, B255 variety pools. Pushed to gh-pages (1544793a). Tree verified.
 DEAD DATA: 17 unread top-level keys (down from 20 at start of session, 3 keys read by this hour's merges).
 PUSH STATUS: origin/main push BLOCKED by auto-mode classifier — 4th consecutive hour. Local main is 5+ merges ahead of origin.
+
 
 
 ## U258 - 2026-11-30T01:54:48-06:00 - TIER ROW VISUAL CONFIRM ACHIEVED (WINDOWED, REAL TOWN)

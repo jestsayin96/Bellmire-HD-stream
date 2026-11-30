@@ -27299,3 +27299,21 @@ MERGED THIS HOUR: H45 (hub), C-287 (content), B255 (chatbot), U255 (HUD stand-do
 HUB PUBLISH: 33 — tier story-card, C-287 crier lines, B255 variety pools. Pushed to gh-pages (1544793a). Tree verified.
 DEAD DATA: 17 unread top-level keys (down from 20 at start of session, 3 keys read by this hour's merges).
 PUSH STATUS: origin/main push BLOCKED by auto-mode classifier — 4th consecutive hour. Local main is 5+ merges ahead of origin.
+
+
+## U258 - 2026-11-30T01:54:48-06:00 - TIER ROW VISUAL CONFIRM ACHIEVED (WINDOWED, REAL TOWN)
+
+Row taken: HUD U258 from TTN#11 - visual confirmation of the tier row. NOT a stand-down.
+Cause of the U257 failure: tools/_u257_shot.gd ran under --script, where autoloads (Lore) are not
+registered, so town.gd failed to compile. Fix: tools/_u258_host.tscn instantiates Town.tscn at runtime in a
+normal windowed run (autoloads present). 1920x1080 windowed, ~45 s, lock held 01:53:33 to 01:54:24 CT.
+Render: renders/u258_tier_row.png (chronicle scroll at centre of the 4-pane director view).
+WHAT THE RENDER SHOWS: LV 2 plate -> gilt-on-ink chip "BOOI T1" (first entry only, the 34% rule kept one) ->
+caption "A WELL, A FEW ROOFS, AND A REASON TO STAY." -> 12-cell bar -> "31 to go". Nothing elided, no overlap.
+WORST CASE LOOKED AT: this is the crowded one (one chip + full caption + bar in a 720 px scroll). It holds, but
+the chip (16 px) and caption (15 px floor) are SMALL at stream distance; the bar cells are thin. No code change
+this hour - 100/125/150 sweep of the live row is the next HUD item.
+CHECK FOR OWNERS: chip text reads "BOOI T1" - the part key coming from town_tiers/snapshot may be a
+misspelt or odd name (expected something like a real building part). Game build to confirm the key.
+Console noise (not HUD): town_house_c_t1.glb / town_house_d_t1.glb missing from .godot/imported in W2.
+Gates: no .gd of the seven changed; headless parse not re-run (no edits).

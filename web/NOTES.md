@@ -1324,3 +1324,20 @@ SECURITY CHECK:
 - No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code.
 - CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
 - Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.
+
+
+## H45 — Town Standing Caption in State Tab
+**Date:** 2026-11-29
+**Row:** HUB → H45: Next hub feature or publish polish
+
+### What changed
+- **app.js / LORE_FROZEN**: Added `growth_tiers.card` (12 strings) and `growth_tiers.card_short` (12 strings) to the frozen lore data. These are present-tense atmospheric captions for each town level (1–12).
+- **app.js / renderState()**: Added block after ladder cap text that reads `lore.card[lvl-1]` and sets it as `textContent` on the new `#stCard` element. Uses `String()` coercion and `.hidden` toggle — no innerHTML, no snapshot data in URLs.
+- **index.html**: Added `<p class="st-card" id="stCard" hidden></p>` between `#stLadderCap` and `#stLadder` in the State tab's left column.
+- **style.css**: Added `.st-card` rule — italic, teal, 0.85rem, slight letter-spacing.
+
+### Security
+- textContent only (no innerHTML for any snapshot/lore value)
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Data source: LORE_FROZEN (page-owned constant), not snapshot

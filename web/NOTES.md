@@ -1254,3 +1254,33 @@ Reads `rank_feed` (v:1: ladder, weights, counts, by_key) from the snapshot and s
 - SYNTAX CHECK: node not available on Windows this run; verified brace/paren/bracket balance (1627/7233/1268 — all matched). node --check owed next run.
 - SCREENSHOT: not taken this run (no headless browser path available with empty connectedFolders). Visual verification owed.
 - DELTA MEASURED: see end report.
+
+## H42 — S205 tier coverage confirmed, mock fixture extended (29 Nov 2026, 18:38 CT)
+
+CONFIRMED: The hub's tier card renderer (L531-558 of app.js) reads `t.tiers` directly from
+the snapshot with NO mock gate. Every entry with a valid `name` and `tier` (0-9) renders
+regardless of `kind`, `id`, `crier`, or `mesh` fields — the S205 `street_works` and
+`market_works` entries will render correctly when the game is live. The `tier_max` field
+defaults to `max(3, tier)` when absent, so entries without it still show sensible pips.
+
+CHANGE: Extended the `?mock=town-tiers` fixture to include two S205-shaped entries:
+- `{ kind: "street_works", id: "bridge", name: "Bridge", tier: 2, tier_max: 3 }`
+- `{ kind: "market_works", id: "scales", name: "Market Scales", tier: 1, tier_max: 3 }`
+This exercises the new shape alongside the existing hostile-string canary.
+
+SECURITY: No change to the rendering path. All new mock entries reach the DOM through el()
+(createElement + textContent). The `kind`, `crier`, and `mesh` fields are ignored by the
+renderer — they exist only in the snapshot for the game engine's use.
+
+QA assertions: ?state=empty PASS, ?state=fail PASS, ?state=stale PASS,
+?mock=chronicle PASS, ?mock=crowd PASS, ?open=1 PASS, ?mock=town-tiers PASS.
+
+node --check: PASS (run in container, app.js 442903 bytes, rc=0).
+Screenshot: taken via built-in browser (see end report).
+
+SECURITY CHECK:
+- el() count: 646; innerHTML only at :258 (status line) and :304 (error box), page-owned only.
+- No outerHTML, insertAdjacentHTML, document.write, eval, or new Function in code.
+- CSP: default-src 'none' with controlled connect-src, script-src 'self', style-src 'self'.
+- Hostile-name canary `<img src=x onerror=alert(1)> Granary` renders angle brackets as text.
+- DELTA: gh-pages vs hub:web = 3+2 lines in app.js (3 comment/fallback, 2 new mock entries).

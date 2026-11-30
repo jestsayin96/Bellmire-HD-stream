@@ -89,6 +89,35 @@ def tub(x,y,r,h,mn="MI_WoodTrim",rim=True):
         me=bpy.data.meshes.new("TubRim"); bm.to_mesh(me); bm.free()
         o=bpy.data.objects.new("TubRim",me); bpy.context.scene.collection.objects.link(o); o.location=(x,y,h-0.02); me.materials.append(mat("MI_WindowGlass"))   # water surface
 
+def signboard(x,w,h,mn="MI_WoodTrim",emblem=False,z=2.35):
+    """Bathhouse sign hung flat over the door, proud of the front wall (front wall y=-4, game +Z = Blender -Y), so it is seen from the street.
+    First try hung it at the side on a bracket and a fence / the eave hid it in all three tiers - the render said so."""
+    for sx in (-1,1): box("SignBracket",x+sx*w*0.42,-4.2,z+h/2+0.08,0.07,0.45,0.07,"MI_WoodTrim")
+    box("SignBoard",x,-4.42,z,w,0.07,h,mn)
+    if emblem: box("SignDrop",x,-4.48,z,w*0.36,0.04,h*0.6,"MI_WindowGlass")   # the blue water-drop panel
+
+def flue(x,y,top,w=0.55,mn="MI_RockTrim"):
+    """Furnace flue carried up past the roof ridge. The taller it is the hotter the water."""
+    box("Flue",x,y,top/2,w,w,top,mn); box("FlueCap",x,y,top+0.06,w*1.3,w*1.3,0.12,mn)
+
+def steam(x,y,z0,n,r=0.34,grow=1.28):
+    """Steam plume: soft white puffs drifting up and a touch toward +x. Real geometry so it exports in the glb."""
+    m=bpy.data.materials.get("MI_Steam")
+    if m is None:
+        m=bpy.data.materials.new("MI_Steam"); m.use_nodes=True; b=m.node_tree.nodes.get("Principled BSDF")
+        b.inputs["Base Color"].default_value=(0.95,0.95,0.96,1); b.inputs["Alpha"].default_value=0.62
+        b.inputs["Roughness"].default_value=1.0
+    z=z0
+    for i in range(n):
+        bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=r)
+        me=bpy.data.meshes.new("Steam"); bm.to_mesh(me); bm.free()
+        o=bpy.data.objects.new("Steam",me); bpy.context.scene.collection.objects.link(o)
+        o.location=(x+0.18*i*((-1)**i)+0.1*i,y,z); me.materials.append(m); 
+        for poly in me.polygons: poly.use_smooth=True
+        z+=r*1.5; r*=grow
+
+def pipe(x,y,h,r=0.06,mn="MI_WoodTrim"): return post(x,y,h,r,mn)
+
 def door_marker(y,name):
     bm=bmesh.new(); bmesh.ops.create_cube(bm,size=0.1); me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o); o.location=(0,y,0); o.hide_render=True
@@ -137,6 +166,7 @@ def bath_t1():
     put("Prop_Crate",2.2,-4.9,0); put("Prop_Crate",-1.2,-4.8,0)
     put("WindowShutters_Thin_Round_Closed",-2,-4.0,0,0)
     tub(3.5,-1.2,0.5,0.75)   # one small patched wooden tub by the side wall
+    signboard(0,0.7,0.36,z=2.7)   # a plain board, no emblem: it is a washhouse, not yet a name
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T1")
 def bath_t2():
     clear_scene()
@@ -145,6 +175,9 @@ def bath_t2():
     put("Roof_RoundTiles_6x8",0,0,H); put("Roof_Front_Brick6",0,-4,H,0); put("Roof_Front_Brick6",0,4,H,180)
     put("Prop_Chimney",-2,2,H); put("Prop_Chimney2",2,2,H)   # furnace stack for the hot water
     tub(3.5,-2.0,0.55,0.85); tub(3.5,-0.7,0.55,0.85)
+    signboard(0,1.0,0.55,emblem=True,z=3.5)
+    tub(-3.45,0.6,0.5,1.7,"MI_WoodTrim",rim=False); pipe(-3.45,0.6,H+0.8,0.07)   # the boiler: a hooped copper-less cask, piped to the roof
+    flue(2.0,2.0,H+2.4,0.5,"MI_BrickTrim" if False else "MI_RockTrim"); steam(2.0,2.0,H+2.9,3,0.3)
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T2")
 def bath_t3():
     clear_scene()
@@ -155,6 +188,9 @@ def bath_t3():
     for x in (-2,2): put("Prop_MetalFence_Ornament",x,-4.7,0,0)
     post(-3.3,-4.5,3.2,0.07); post(3.3,-4.5,3.2,0.07)
     for yy in (-2.4,-0.7,1.0): tub(3.55,yy,0.62,0.8,"MI_RockTrim")   # stone-lined basins
+    signboard(0,1.3,0.7,"MI_RockTrim",emblem=True,z=3.65)
+    for yy in (0.0,1.7): tub(-3.4,yy,0.55,2.1,"MI_RockTrim",rim=False); pipe(-3.4,yy,H+1.2,0.08,"MI_RockTrim")   # twin stone boilers
+    flue(2.0,2.0,H+3.8,0.55); flue(-2.0,2.0,H+3.0,0.55); steam(2.0,2.0,H+4.3,5,0.32); steam(-2.0,2.0,H+3.5,3,0.28)
     rename_materials(); door_marker2(0,-4.2,"Door_Bathhouse_T3")
 
 # ------------------------------------------------------------------ MAGE TOWER 6x6, tall

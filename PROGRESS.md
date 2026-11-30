@@ -27195,3 +27195,15 @@ VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical (ro
 CODE WIRING (optional, game build): town_tiers words_of could read market_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since scales/awning/loading_yard/crier_post have no layout rows. Nobody wires the note.
 
 - [2026-11-29 16:52] HUB v33: two cosmetic fixes — sell-button container query 730→810px, tier cards moved outside st-grid for full-width span. style.css?v=18. Security greps clean. node --check owed (not on Windows). Screenshot owed (no folder bridge). Row: HUB 15:37 (b).
+
+C-283 (content, 29 Nov 2026, 17:27 CST) - TOWN-FIRST: THE CRAFT DISTRICT HAS WORDS: `town_buildings.craft_works`
+TAKE THIS NEXT (17:22 row a): next town-visual family, same shape as C-279/C-281/C-282. NEW `town_buildings.craft_works` {forge, tannery, potter, ropemaker}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock. No `see` key on purpose (procedural, no art ladder). Tier 1 rough and make-do (fire pit on stones, pits and a scraping beam, a hole in the bank, a hook on a post), tier 3 established (two hearths and apprentices, walled yard with bark stores, two kilns and a glaze room, full ropewalk with tarring shed). Plus `_note_c283`.
+NEW DATA FILE: NONE. Nested under town_buildings, so NO new dead top-level key (non-note unread count unchanged at 18).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical. All five data files parse. No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read craft_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since forge/tannery/potter/ropemaker have no layout rows. Nobody wires the note.
+
+C-284 (content, 29 Nov 2026, 17:27 CST) - TOWN-FIRST: THE GARRISON DISTRICT HAS WORDS: `town_buildings.garrison_works`
+Same shape as all prior *_works. NEW `town_buildings.garrison_works` {training_yard, armoury, stockade, stable_yard}: each tiers[3] {name, crier, plaque} on the shared 1/5/9 clock. No `see` key. Tier 1 make-do (a clearing, a locked chest, a post and a rope, a tie rail), tier 3 paid for (walled training ground with sand and a sergeant, stone armoury with iron door, stone stockade with a magistrate, cobbled yard with a farrier). Plus `_note_c284`.
+NEW DATA FILE: NONE. Nested under town_buildings, same non-note unread count (18).
+VALIDATION OK: lore_lines.json parses; every pre-existing key byte-identical. All five data files parse. No code touched. No Godot run.
+CODE WIRING (optional, game build): town_tiers words_of could read garrison_works.<id>.tiers[t-1].crier with founding silent; needs synthetic entries since training_yard/armoury/stockade/stable_yard have no layout rows. Nobody wires the note.

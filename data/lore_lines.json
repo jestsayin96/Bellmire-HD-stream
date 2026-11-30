@@ -18391,7 +18391,167 @@
         ]
       }
     },
-    "_note_c282": "C-282 / town-first: market_works adds four procedural market-square features (scales, awning, loading_yard, crier_post) under town_buildings, same shape as wall_works and street_works. tiers[3] on the shared 1/5/9 clock, {name, crier, plaque}, no see key (procedural, no art tier meshes). Dead until wired, on purpose. Nobody wires the note."
+    "_note_c282": "C-282 / town-first: market_works adds four procedural market-square features (scales, awning, loading_yard, crier_post) under town_buildings, same shape as wall_works and street_works. tiers[3] on the shared 1/5/9 clock, {name, crier, plaque}, no see key (procedural, no art tier meshes). Dead until wired, on purpose. Nobody wires the note.",
+    "_note_c283": "C-283 / town-first: craft_works added, four procedural craft-district features at the same 1/5/9 shape.",
+    "craft_works": {
+      "_note": "C-283 / town-first: WORDS for the craft district's four procedural features, the same shape and the same 1/5/9 clock as wall_works, street_works and market_works. forge = the town smithy yard (distinct from the blacksmith shop), tannery = the hide-working yard, potter = the clay works, ropemaker = the ropewalk. None has art tier meshes, so there is NO `see` key on purpose - add one only when art ships a ladder. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is rough and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "forge": {
+        "tiers": [
+          {
+            "name": "The Fire Pit",
+            "crier": "A ring of stones, a bellows and an anvil on a stump. The sparks go where they please.",
+            "plaque": "Mind the sparks."
+          },
+          {
+            "name": "The Forge Yard",
+            "crier": "A covered forge with a stone chimney and a quenching trough. The hammering starts at dawn and the neighbours have stopped complaining.",
+            "plaque": "Hot iron. Stand clear."
+          },
+          {
+            "name": "The Smithworks",
+            "crier": "Two hearths under a slate roof and an apprentice at each. Bellmire shoes its own horses and fits its own hinges.",
+            "plaque": "Forged in Bellmire."
+          }
+        ]
+      },
+      "tannery": {
+        "tiers": [
+          {
+            "name": "The Pits",
+            "crier": "Three pits, a scraping beam and a smell the wind carries. The tanners live downwind for a reason.",
+            "plaque": "Downwind only."
+          },
+          {
+            "name": "The Tan Yard",
+            "crier": "Covered pits and a drying frame. The leather comes out even and the smell stays in the yard, mostly.",
+            "plaque": "Hides taken."
+          },
+          {
+            "name": "The Tannery",
+            "crier": "A walled yard with bark stores, liming pits and a finishing shed. The leather is sold before it dries.",
+            "plaque": "Cured and stamped."
+          }
+        ]
+      },
+      "potter": {
+        "tiers": [
+          {
+            "name": "The Clay Hole",
+            "crier": "A hole in the bank, a wheel and a kiln made of old bricks. The pots crack half the time.",
+            "plaque": "Bring your own lid."
+          },
+          {
+            "name": "The Potter's Yard",
+            "crier": "A proper kiln, a shed for the wheel and a shelf of pots that did not crack. The tavern has matching cups.",
+            "plaque": "Fired twice."
+          },
+          {
+            "name": "The Pottery",
+            "crier": "Two kilns and a glaze room. The potter marks every piece and the market sells them by name.",
+            "plaque": "Marked and glazed."
+          }
+        ]
+      },
+      "ropemaker": {
+        "tiers": [
+          {
+            "name": "The Twist",
+            "crier": "A hook on a post and a lad who walks backwards. The rope holds if you do not ask too much of it.",
+            "plaque": "One strand."
+          },
+          {
+            "name": "The Ropewalk",
+            "crier": "A long covered walk with a wheel at each end. The ropes come out straight and the nets come out square.",
+            "plaque": "Measured and wound."
+          },
+          {
+            "name": "The Cordage",
+            "crier": "A full ropewalk with a tarring shed. Bellmire ropes the boats, the cranes and the bridge, and sells the rest downriver.",
+            "plaque": "Roped and tarred."
+          }
+        ]
+      }
+    },
+    "_note_c284": "C-284 / town-first: garrison_works added, four procedural garrison-district features at the same 1/5/9 shape.",
+    "garrison_works": {
+      "_note": "C-284 / town-first: WORDS for the garrison district's four procedural features, the same shape and the same 1/5/9 clock as wall_works, street_works, market_works and craft_works. training_yard = where the watch drills, armoury = the arms store, stockade = the town gaol, stable_yard = the garrison horses. None has art tier meshes, so there is NO `see` key on purpose - add one only when art ships a ladder. Each is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Condition tracks tier: tier 1 is rough and make-do, tier 3 is established and paid for. READ BY: nothing yet. Dead until wired, on purpose.",
+      "training_yard": {
+        "tiers": [
+          {
+            "name": "The Clearing",
+            "crier": "A patch of flattened grass behind the barracks. The watch trains here when it remembers.",
+            "plaque": "Swing here."
+          },
+          {
+            "name": "The Yard",
+            "crier": "A fenced yard with a pell, a quintain and a rack of blunt swords. The watch drills at dawn.",
+            "plaque": "Dawn drill. No excuses."
+          },
+          {
+            "name": "The Training Ground",
+            "crier": "A walled yard with sand, an armoury door and a sergeant who keeps the roll. Every blade in Bellmire has trained on it.",
+            "plaque": "Trained here."
+          }
+        ]
+      },
+      "armoury": {
+        "tiers": [
+          {
+            "name": "The Chest",
+            "crier": "A locked chest in the barracks with six spears, four shields and a sword nobody claims.",
+            "plaque": "Sign it out."
+          },
+          {
+            "name": "The Arms Store",
+            "crier": "A dry room with racks and a clerk. Every blade is counted in and counted out and the clerk never sleeps.",
+            "plaque": "Counted. Oiled. Returned."
+          },
+          {
+            "name": "The Armoury",
+            "crier": "A stone building with an iron door, racks floor to roof and a smith next door to keep them sharp. Bellmire arms its own.",
+            "plaque": "Town steel."
+          }
+        ]
+      },
+      "stockade": {
+        "tiers": [
+          {
+            "name": "The Post",
+            "crier": "A post and a rope. The drunk sits in the rain until he is sober.",
+            "plaque": "Sit there."
+          },
+          {
+            "name": "The Lockup",
+            "crier": "A timber cell behind the barracks with a bar and a bucket. The key is on a nail by the captain.",
+            "plaque": "One night. Then the captain."
+          },
+          {
+            "name": "The Stockade",
+            "crier": "Stone walls, an iron gate and a yard. The magistrate holds court on the first day of each month and the sentences are posted.",
+            "plaque": "Court sits monthly."
+          }
+        ]
+      },
+      "stable_yard": {
+        "tiers": [
+          {
+            "name": "The Tie Rail",
+            "crier": "A rail and a water trough. The horses stand in the open and the rain does not ask permission.",
+            "plaque": "Tie short."
+          },
+          {
+            "name": "The Stable",
+            "crier": "Four stalls under a roof, hay in the loft and a lad who mucks out before dawn. The captain's horse has the end stall.",
+            "plaque": "Fed and watered."
+          },
+          {
+            "name": "The Stable Yard",
+            "crier": "A cobbled yard, a dozen stalls and a farrier on the corner. The garrison rides out on sound horses.",
+            "plaque": "Shod and ready."
+          }
+        ]
+      }
+    }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

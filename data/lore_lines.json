@@ -20075,6 +20075,254 @@
           }
         }
       }
+    },
+    "sites_works": {
+      "_note": "C-295 / town-first: sites_works = the four work sites' own features, one per site: log_pond (sawmill), lamp_shed (mine), bow_rack (range), dairy (farm). Same 1/5/9 clock and shape as the other *_works families. NO `see` key on purpose. Each feature is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "log_pond": {
+        "tiers": [
+          {
+            "name": "The Log Heap",
+            "crier": "Logs rolled down the bank and left in a heap. The pile is sorted when someone trips over it.",
+            "plaque": "Roll. Stack. Duck."
+          },
+          {
+            "name": "The Log Pond",
+            "crier": "A dammed pool holds the logs afloat. The sawyers push them along with poles.",
+            "plaque": "Poles in the rack."
+          },
+          {
+            "name": "The Timber Basin",
+            "crier": "A stone basin, a boom and a log slide. The logs arrive in order and leave as planks.",
+            "plaque": "Boom shut at dusk."
+          }
+        ]
+      },
+      "lamp_shed": {
+        "tiers": [
+          {
+            "name": "The Lamp Hook",
+            "crier": "One lamp on a nail by the hole. The man who takes it brings it back, mostly.",
+            "plaque": "One lamp. Bring it back."
+          },
+          {
+            "name": "The Lamp Shed",
+            "crier": "A shed of shelves, oil and wicks. Every lamp is numbered and every number is signed for.",
+            "plaque": "Sign for your lamp."
+          },
+          {
+            "name": "The Lamp Room",
+            "crier": "A stone room with a trimmer, a tally board and spare glass. No man goes down without a lit lamp.",
+            "plaque": "Lit, trimmed, signed."
+          }
+        ]
+      },
+      "bow_rack": {
+        "tiers": [
+          {
+            "name": "The Peg",
+            "crier": "A peg in a post. One bow hangs on it and the string is damp.",
+            "plaque": "Hang it up."
+          },
+          {
+            "name": "The Bow Rack",
+            "crier": "A roofed rack with room for a dozen bows. The strings are waxed on Sundays.",
+            "plaque": "Strung by Sunday."
+          },
+          {
+            "name": "The Archery Store",
+            "crier": "A locked rack of yew bows, spare strings and a fletcher's bench. Every bow has an owner's mark.",
+            "plaque": "Marked and locked."
+          }
+        ]
+      },
+      "dairy": {
+        "tiers": [
+          {
+            "name": "The Milk Pail",
+            "crier": "A pail, a stool and one cow with opinions. The milk goes to the family and the cat.",
+            "plaque": "Milk by the pail."
+          },
+          {
+            "name": "The Dairy",
+            "crier": "A cool room with shelves, a churn and a cheese press. The butter is yellow and the cheese is not ready.",
+            "plaque": "Cool and covered."
+          },
+          {
+            "name": "The Great Dairy",
+            "crier": "A stone dairy with a spring in the floor. Cheeses age in rows and go to market by the wheel.",
+            "plaque": "Aged by the season."
+          }
+        ]
+      }
+    },
+    "specials_works": {
+      "_note": "C-295 / town-first: specials_works = the four special buildings' own features, one per building: paddock (stables), signing_book (guild), boiler (bathhouse), wards (mage_tower). Same 1/5/9 clock and shape as the other *_works families, and it sits beside special_tiers (C-291) without touching it. NO `see` key on purpose. Each feature is tiers[3] keyed to tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is never spoken (founding). Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "paddock": {
+        "tiers": [
+          {
+            "name": "The Hitching Rail",
+            "crier": "A rail, a trough and a horse that was here first. The Watch ties up and goes inside.",
+            "plaque": "Tie it twice."
+          },
+          {
+            "name": "The Paddock",
+            "crier": "A fenced paddock with a gate and a water tank. The horses run in it and are caught again.",
+            "plaque": "Latch the gate."
+          },
+          {
+            "name": "The Riding Ground",
+            "crier": "A railed ground with jumps and a sand floor. The Watch drills here at dawn.",
+            "plaque": "Walk. Trot. Canter."
+          }
+        ]
+      },
+      "signing_book": {
+        "tiers": [
+          {
+            "name": "The Slate",
+            "crier": "Names chalked on a slate by the door. The rain takes them back by evening.",
+            "plaque": "Chalk your name."
+          },
+          {
+            "name": "The Signing Book",
+            "crier": "A bound book on a lectern. Each delver signs on the way down and a clerk checks on the way up.",
+            "plaque": "Sign in. Sign out."
+          },
+          {
+            "name": "The Guild Roll",
+            "crier": "A great roll on a stand, with a clerk and a seal. Every delver has a line and the clerk keeps it current.",
+            "plaque": "On the roll."
+          }
+        ]
+      },
+      "boiler": {
+        "tiers": [
+          {
+            "name": "The Kettle Fire",
+            "crier": "A fire under a big kettle. The water is warm in the middle and cold at the edges.",
+            "plaque": "Warm in the middle."
+          },
+          {
+            "name": "The Boiler",
+            "crier": "A copper boiler with a flue and a stoker. The water is hot at dawn and still warm at noon.",
+            "plaque": "Hot by dawn."
+          },
+          {
+            "name": "The Hot Cistern",
+            "crier": "A lead cistern and piped hot water. Every tub runs hot and every tub has a plug.",
+            "plaque": "Hot in every tub."
+          }
+        ]
+      },
+      "wards": {
+        "tiers": [
+          {
+            "name": "The Chalk Ring",
+            "crier": "A ring of chalk on the step. Nobody has crossed it and nobody has rubbed it out.",
+            "plaque": "Do not smudge."
+          },
+          {
+            "name": "The Door Wards",
+            "crier": "Iron nails in the lintel and a rune on the sill. The latch is warm in winter and nobody asks why.",
+            "plaque": "Knock first."
+          },
+          {
+            "name": "The Warding",
+            "crier": "Wards on the gate, the door and the stair. What should not come in does not, and the mage sleeps well.",
+            "plaque": "Sealed and sound."
+          }
+        ]
+      }
+    },
+    "_note_c295": "C-295 added 30 Nov 2026 CST. sites_works (log_pond, lamp_shed, bow_rack, dairy) and specials_works (paddock, signing_book, boiler, wards): the tenth and eleventh *_works families, 8 features x 3 tiers on the shared 1/5/9 clock. Event lines for both live in works_upgrade_events_c295 (to_2/to_3 per feature, same shape as the earlier works event blocks), kept as its own key so earlier blocks stay untouched. READ BY: nothing yet. Dead until wired, on purpose.",
+    "works_upgrade_events_c295": {
+      "_note": "C-295 / town-first: the MOMENT OF CHANGE for sites_works and specials_works features. works{<family>}{<feature>}:{to_2,to_3}:{crier, plaque}. Same shape as works_upgrade_events.works (C-290), _c293 and _c294. Event lines, not state. Dead until wired; no floor counts.",
+      "works": {
+        "sites_works": {
+          "log_pond": {
+            "to_2": {
+              "crier": "The logs have a pond. The sawyers stand on the bank with poles and feel useful.",
+              "plaque": "Poles at the ready."
+            },
+            "to_3": {
+              "crier": "The basin has a boom and a slide. The logs queue up like townsfolk.",
+              "plaque": "Boom shut at dusk."
+            }
+          },
+          "lamp_shed": {
+            "to_2": {
+              "crier": "The lamps have a shed. Each one has a number and each number has a man.",
+              "plaque": "Numbered lamps."
+            },
+            "to_3": {
+              "crier": "The lamp room has a trimmer and a board. The count of lamps matches the count of men.",
+              "plaque": "Lamps and men counted."
+            }
+          },
+          "bow_rack": {
+            "to_2": {
+              "crier": "The bows have a rack and a roof. They stay dry and so does the temper.",
+              "plaque": "Racked and dry."
+            },
+            "to_3": {
+              "crier": "The store is locked and every bow is marked. Fewer bows walk home with the wrong man.",
+              "plaque": "Marked and locked."
+            }
+          },
+          "dairy": {
+            "to_2": {
+              "crier": "The milk has a cool room. The cat is moved out and the churn moves in.",
+              "plaque": "Cool room."
+            },
+            "to_3": {
+              "crier": "The dairy has a spring and a cheese row. The market asks for it by name.",
+              "plaque": "Cheese by name."
+            }
+          }
+        },
+        "specials_works": {
+          "paddock": {
+            "to_2": {
+              "crier": "The horses have a paddock. The hedge is no longer the stable's front door.",
+              "plaque": "Gate shut."
+            },
+            "to_3": {
+              "crier": "The riding ground is raked and railed. The Watch rides it every dawn and the neighbours have stopped complaining.",
+              "plaque": "Dawn drill."
+            }
+          },
+          "signing_book": {
+            "to_2": {
+              "crier": "The guild has a book. The slate is wiped and the names are kept.",
+              "plaque": "Names kept."
+            },
+            "to_3": {
+              "crier": "The roll has a clerk and a seal. A delver's line is kept up until it is closed.",
+              "plaque": "Line kept."
+            }
+          },
+          "boiler": {
+            "to_2": {
+              "crier": "The bathhouse has a boiler. The water is hot and the gossip is hotter.",
+              "plaque": "Hot water."
+            },
+            "to_3": {
+              "crier": "The cisterns are piped. Every tub runs hot and nobody queues at the kettle.",
+              "plaque": "Piped hot."
+            }
+          },
+          "wards": {
+            "to_2": {
+              "crier": "The tower has door wards. The latch is warm and the postboy leaves the parcel on the step.",
+              "plaque": "Wards set."
+            },
+            "to_3": {
+              "crier": "The tower is warded from gate to stair. The dogs avoid it and the mage lets them.",
+              "plaque": "Warded all through."
+            }
+          }
+        }
+      }
     }
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",

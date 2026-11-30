@@ -254,6 +254,13 @@ const SOLO_GO := [
     "%s goes to the scar alone.",
     "%s walks to the scar alone.",
 ]
+## B264: the word !help was asked about and nothing answers to it. Every line opens "No !word"
+## and closes on the pointer to !help, so the nudge and its direction stay the same.
+const UNKNOWN_HELP := [
+    "No !%s. !help lists them all.",
+    "No !%s here. !help lists them all.",
+    "No !%s is written. !help lists them all.",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -1457,10 +1464,13 @@ func _time_flavor() -> String:
                 if arr is Array and not (arr as Array).is_empty():
                     return _pick(arr as Array)
     # fallback to static B256 constants
-    match slot:
-        "dawn": return _pick(DAWN_LINES)
-        "dusk": return _pick(DUSK_LINES)
-        "night": return _pick(NIGHT_LINES)
+    ## B264: an if-chain, not a match - tools/_l14_test.gd reads `"word":` at eight spaces as a verb.
+    if slot == "dawn":
+        return _pick(DAWN_LINES)
+    if slot == "dusk":
+        return _pick(DUSK_LINES)
+    if slot == "night":
+        return _pick(NIGHT_LINES)
     return ""
 
 ## B257: tier key from town level — "1", "2", or "3" for hour_cries lookup
@@ -4936,7 +4946,7 @@ static func help_line(arg := "") -> String:
         if not cs.has(k):
             # D70.4: the viewer's own word again - capped, and dropped entirely if nothing survives
             var shown := safe_word(arg.trim_prefix("!"))
-            return "!help lists them all." if shown == "" else "No !%s. !help lists them all." % shown
+            return "!help lists them all." if shown == "" else _pick(UNKNOWN_HELP) % shown
         var c: Dictionary = cs[k]
         var al := ""
         if not (c.get("aliases", []) as Array).is_empty():

@@ -21,3 +21,12 @@ Blank, border, too-small (>6%; side-by-side >4%) all pass on all 13 renders. I L
 - t3 door marker is at the fence line (z 6.9), not the building door; if town.gd wants the building door, say so.
 - Flat KIT-name tints (textures not on disk); names kept for _dress().
 - STILL ON THE OLD Y-UP GRID: specialgen.py meshes (town_stables/guild/bathhouse/mage_tower.glb). Next: bathhouse and mage_tower.
+
+
+## SIGNATURE PASS - HORSES (art lane, 30 Nov 2026, ~09:50 CST)
+What Mr. E pays for is horses, so the stables now show them: t1 ONE horse tied at the rail under no roof; t2 THREE stalled + TWO tied out front at a rail and trough;
+t3 THREE stalled + TWO in the cobbled yard. Horse = Quaternius Animals pack `assets/animals/Horse.glb` (CC0), baked static at rest pose (armature and actions dropped), feet on z=0, front = +Z.
+Generator: `tools/art/stablestiergen.py` (`animal()`); the pack's stray `Icosphere` ball is skipped.
+Measured (m, incl. yard/animals): t1 8.26x7.36x3.49, t2 9.95x11.55x9.13, t3 10.83x12.08x9.13 (plot 9.48x9.94 - t2/t3 yards run past the plot front; game build may nudge them back 1.5-2 m).
+Checks: every render asserted non-blank, border==0, >6% of frame; side-by-side looked at (horses upright, facing front, visible at all three tiers - t2's first try hid them inside the walls, moved out front).
+WIRING: none new - same town_stables_t1/t2/t3.glb names, re-exported in place.

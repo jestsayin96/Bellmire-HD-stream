@@ -227,6 +227,30 @@ const NO_FALLEN := [
     "No names on the stone. It will not stay that way.",
 ]
 
+## B256: TIME-OF-DAY CONTEXT POOLS. These append a brief atmospheric note to !town output
+## when the game is at dawn, dusk, or night. No new command surface - this enriches an
+## existing response with what the viewer can already see on stream. The game hour comes
+## from economy.hour() (0.0-24.0); dawn is roughly 5.5-7.0, dusk 17.5-19.0, night <5.5
+## or >19.0. During the day (7.0-17.5) no suffix is added - the town speaks for itself.
+const DAWN_LINES := [
+    "The sun is rising over the valley.",
+    "Dawn. The first light is on the rooftops.",
+    "Morning breaks over Bellmire.",
+    "The bell tolls for dawn.",
+]
+const DUSK_LINES := [
+    "The sun is going down.",
+    "Dusk. The lanterns are being lit.",
+    "Evening falls on the valley.",
+    "The bell tolls for dusk.",
+]
+const NIGHT_LINES := [
+    "The town sleeps under starlight.",
+    "Night. The lanterns hold the dark back.",
+    "The valley is dark and the gates are shut.",
+    "Nothing stirs but the watch.",
+]
+
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
     return pool[randi() % pool.size()]
@@ -1235,6 +1259,26 @@ func _economy():
         return null
     return t.get("economy")
 
+## B256: game hour from the economy clock (0.0-24.0), or -1.0 if not available
+func _game_hour() -> float:
+    var e = _economy()
+    if e == null or not e.has_method("hour"):
+        return -1.0
+    return float(e.hour())
+
+## B256: a time-of-day suffix for !town output, or "" during the day
+func _time_flavor() -> String:
+    var h := _game_hour()
+    if h < 0.0:
+        return ""
+    if h >= 5.5 and h < 7.0:
+        return _pick(DAWN_LINES)
+    if h >= 17.5 and h < 19.0:
+        return _pick(DUSK_LINES)
+    if h < 5.5 or h >= 19.0:
+        return _pick(NIGHT_LINES)
+    return ""
+
 ## ---- TOWN-FIRST (priority order sup-nov27-2304, Mr. E direct: "the town is what viewers SEE on
 ## stream 24/7 ... if the town doesn't change and grow visually, nothing else matters").
 ## THE TOWN NOW GROWS BY TIER AND !town COULD NOT SAY SO. The game build shipped the tier swaps
@@ -1681,6 +1725,9 @@ func _town_line() -> String:
         bits.append("next at %d, score %d" % [nxt, int(s.get("score", 0))])
     else:
         bits.append("nothing left to grow into")
+    var time_note := _time_flavor()
+    if time_note != "":
+        bits.append(time_note)
     return "  |  ".join(bits)
 
 func _bestiary_line() -> String:

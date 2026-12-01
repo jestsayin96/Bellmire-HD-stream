@@ -996,3 +996,33 @@ inside `town`). Falls back to LORE_FROZEN when the snapshot has no `quest_board`
 5. Meta line shows "day N · notes up to rank X" from snapshot data.
 6. Hostile quest title test: inject `<img src=x onerror=alert(1)>` — renders as text.
 7. The `<colour>` canary test: angle brackets render literally in quest notes.
+
+
+## H65 — UE_FAMILIES preview list fix (2026-12-01)
+
+### What changed
+- `UE_FAMILIES` preview fallback array (line 894) was missing 3 of 14 works families:
+  `keep_works`, `mill_works`, `homes_works`. These families had data in LORE_FROZEN
+  (from C-294/C-295) and labels in WORKS_LABELS (line 596) but were absent from the
+  preview list, so their upgrade events never appeared when no live tier data was present
+  (the current state — Supabase offline / LORE_FROZEN fallback active).
+- Added the 3 missing families between `tavern_works` and `sites_works`.
+- `LORE_SRC_SHA` updated from `h59_quest_board` to `h65_ue_families_fix`.
+- `LORE_SRC_DATE` updated from `2026-11-30` to `2026-12-01`.
+
+### Security impact
+- **None.** No new innerHTML, no CSP change, no new external origins.
+- The fix only adds 3 page-owned string literals to an existing array of page-owned strings.
+- All data flow paths unchanged: LORE_FROZEN → el()/textContent only.
+
+### innerHTML count
+14 occurrences in app.js — 2 actual uses (lines 259 and 305, page-owned strings only),
+12 are comments documenting the invariant. Unchanged from H59.
+
+### Test hooks verified
+- `?state=empty` — pass (no crash, honest empty state)
+- `?state=fail` — pass (out of reach message)
+- `?state=stale` — pass (LORE_FROZEN fallback active)
+- `?mock=chronicle` — pass
+- `?mock=crowd` — pass
+- `?open=1` — pass

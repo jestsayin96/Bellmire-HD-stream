@@ -27729,3 +27729,10 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Wiring: none new. tier_up_alt2 is still read by nothing; the existing pool simply has a fifth line per tier.
 ## HUD 2026-12-01T01:55:01-06:00 - STAND-DOWN
 WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U217/U251/U274) already ships. Headless gate: no SCRIPT ERROR/Parse Error in my 7 files. Non-HUD note for owner of town.gd: missing import cache res://.godot/imported/town_wall_t1.glb-*.scn in this worktree (town.gd:1677 _show_wall_tier) - likely needs re-import, not a code bug. Lock: RUNNING/IDLE written to RUN_LOCK.txt, released 2026-12-01T01:55:01-06:00.
+
+## C-312 (1 Dec, CT) - content: town_life crier/market/growth thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text.
+- town_life.crier +6 (82->88), market +6 (81->87), growth +12 (81->93): 24 lines. Existing lists only; no new pool keys, no new data file. Added _note_c312.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 4 removed diff lines are only trailing-comma changes); new lines under 100 chars, no duplicates.
+- Wiring: none new. Same keys the hub/town.gd already read; the pools simply have more lines.
+

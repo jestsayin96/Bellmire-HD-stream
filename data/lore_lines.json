@@ -7439,7 +7439,13 @@
       "Bellmire has a mason's guild now. Three masons. One apprentice. A guild.",
       "Bread is a copper the loaf and the loaf is the size it should be.",
       "Visitors at the gate today, from three towns. They asked for the inn by name.",
-      "The wall has a walkway wide enough to pass a friend on. Do not push."
+      "The wall has a walkway wide enough to pass a friend on. Do not push.",
+      "A new roof on the guild post today. The old one leaked on the ledger.",
+      "Two carts at the gate before dawn. Both were expected. That is new.",
+      "Water is drawn at the first bell. After that, wait your turn.",
+      "The patrol came home with all its boots. Mark the day.",
+      "Lamp-oil is a copper the pint. Light your own step.",
+      "Bellmire has more chimneys than last season. Count them if you doubt it."
     ],
     "market": [
       "Two coppers the carp, and the carp is grinning.",
@@ -7522,7 +7528,13 @@
       "Spiced cider, hot, a copper the cup. Bring your own cup or buy ours.",
       "Horseshoes fitted while you wait. Bring the horse.",
       "A bolt of linen, undyed, from the weaver by the ford. Fair price, fair cloth.",
-      "Seed-cakes, honeyed. The baker's wife says there's no secret. There is a secret."
+      "Seed-cakes, honeyed. The baker's wife says there's no secret. There is a secret.",
+      "Lamp-oil, clear, by the pint. The chandler will fill your own flask.",
+      "Smoked eel on a string. It keeps. It does not smell as if it keeps.",
+      "Whetstones, three grits. The smith says use the middle one.",
+      "Wool dyed with madder, the red of a good cheek. Hold it to the light.",
+      "Barley by the sack and the half-sack. Ask the weigher, not the seller.",
+      "Candles of tallow and of wax. The wax costs more and lasts the night."
     ],
     "growth": [
       "The masons raised a new course on the wall today.",
@@ -7605,7 +7617,19 @@
       "A watch-tower at the east gate, with a bell of its own and a man to ring it.",
       "The wells are lined in stone now. The water tastes of water.",
       "The inn has a hearth the length of a cart. Folk travel to sit at it.",
-      "A cloth-hall by the river, and weavers in it. Bellmire sells cloth now, not just buys it."
+      "A cloth-hall by the river, and weavers in it. Bellmire sells cloth now, not just buys it.",
+      "The first huts have new thatch, and the old thatch went to the pigs.",
+      "Another well-sweep up by the ford. Fewer arguments over buckets.",
+      "A lamp-post at the crossroads. Somebody has to fill it each dusk.",
+      "The cart-track has ruts worth mending, so they are mending them.",
+      "A second pen for the goats, and a gate that shuts on its own weight.",
+      "The masons marked out a yard behind the chapel. The graves will not be crowded.",
+      "Slate roofs on three houses now. The rest are saving.",
+      "The brewer has a cellar. The cellar has a door. The door has a lock.",
+      "Cobbles laid from the well to the market. Mud stays on the edges.",
+      "A bridge where the ford was. The ford is kept for those who like wet feet.",
+      "New shutters on the guild post, painted. Nobody will say who paid.",
+      "The wall has a gate-house and a gatekeeper who writes names down."
     ]
   },
   "propositions": {
@@ -22641,5 +22665,6 @@
   "_note_c306": "C-306: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper (3 -> 4). Existing keys only. Plain text, no tokens.",
   "_note_c308": "C-308 / town-first, Freeze thickening: district_life now FOUR lines per district per tier (+24 lines, 72 -> 96), one added to every slot. No new pool keys. Same plain voice; tier 1 patched, tier 3 paid for. Dead until wired, on purpose. READ BY: nothing yet.",
   "_note_c310": "C-310 / town-first, Freeze thickening: e3po.tier_up_alt now FOUR lines per growth tier (+12 lines, 36 -> 48), one added to each of the 12 tier names. No new pool keys; the older _note under tier_up_alt is untouched. Same plain Commander voice; Crossing is make-do, City in all but Charter is glass and paved. Dead until wired, on purpose. READ BY: nothing yet.",
-  "_note_c311": "C-311 / town-first, Freeze thickening: e3po.tier_up_alt2 now FIVE lines per growth tier (+12 lines, 48 -> 60), one added to each of the 12 tier names. No new pool keys; the _note under tier_up_alt2 is untouched. Same plain Commander voice; Crossing is a lone lantern, City in all but Charter is paved. Dead until wired, on purpose. READ BY: nothing yet."
+  "_note_c311": "C-311 / town-first, Freeze thickening: e3po.tier_up_alt2 now FIVE lines per growth tier (+12 lines, 48 -> 60), one added to each of the 12 tier names. No new pool keys; the _note under tier_up_alt2 is untouched. Same plain Commander voice; Crossing is a lone lantern, City in all but Charter is paved. Dead until wired, on purpose. READ BY: nothing yet.",
+  "_note_c312": "C-312 (1 Dec): town_life crier +6, market +6, growth +12 (24 lines; 82/81/81 -> 88/87/93). Appended to the existing lists, same string shape and plain voice. Freeze: thickening only, no new pool keys. Additive; dead until wired."
 }

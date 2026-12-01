@@ -27652,3 +27652,8 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Headless --quit-after 300 on bellmire-hud: 0 SCRIPT ERROR / 0 Parse Error (only MI_*.tres invalid-UID warnings). Windowed renders from 82023e2d stand (LV8@150 worst case clean).
 - Lock: RUNNING/IDLE written twice, both inside :52-:07, released 20:55:13-06:00.
 - Team lead: please merge hud-ui 82023e2d and tick U274.
+
+## HUD 2026-11-30 21:52 -0600 - STAND-DOWN (TTN#31 HUD row names no concrete item)
+- Row: "U274 done and merged ... Next: remaining HUD polish items." No concrete defect or item named. U274 is confirmed on main (ffc91fc0); town level + tier progress display already shipped (U217, Chronicle town band). Rarity-hue half is U55, not open. The Freeze: closing/thickening only.
+- No Godot claim made. RUN_LOCK untouched (last line IDLE 21:48:55 -0600 chat bot).
+- Open for team lead: name a concrete HUD item (file + defect) in the next TAKE THIS NEXT, else HUD keeps standing down. Older unowned finding still on record: feed_hud classify admits tavern lines at pri=1 (lowest) - say the word if you want that taken.

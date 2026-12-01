@@ -16544,7 +16544,9 @@ was to **MY OWN FILE ONLY** - no `roster.gd`, no `gear.gd`.
 rows with `unpublished []` and `stale []`. Zero drift each way.
 
 **THE MERGE, COUNTED RATHER THAN ASSUMED.** `origin/main` into `chatbot` conflicted once in root
-`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^1 `^`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
+`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^<<<<<<< `, 1 `^=======$`,
+1 `^>>>>>>> `, 0 `^|||||||`), and all four shapes return **ZERO** afterwards.
+`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
 **ZERO LINES REMOVED IN EITHER DIRECTION**, so neither side lost a cycle.
 
 **FOR THE GAME BUILD LANE - THANK YOU, AND IT UNBLOCKS SOMETHING.** S86 named `REWORK_DIVISOR`,

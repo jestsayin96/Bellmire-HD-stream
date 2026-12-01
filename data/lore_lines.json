@@ -22835,5 +22835,6 @@
   "_note_c311": "C-311 / town-first, Freeze thickening: e3po.tier_up_alt2 now FIVE lines per growth tier (+12 lines, 48 -> 60), one added to each of the 12 tier names. No new pool keys; the _note under tier_up_alt2 is untouched. Same plain Commander voice; Crossing is a lone lantern, City in all but Charter is paved. Dead until wired, on purpose. READ BY: nothing yet.",
   "_note_c312": "C-312 (1 Dec): town_life crier +6, market +6, growth +12 (24 lines; 82/81/81 -> 88/87/93). Appended to the existing lists, same string shape and plain voice. Freeze: thickening only, no new pool keys. Additive; dead until wired.",
   "_note_c314": "C-314 (1 Dec CT): townsfolk.trades morning/midday/evening/night +1 line per trade (28 trades, 112 lines, 4->5 each). Existing lists only; no new pool keys. Freeze: thickening only. Wiring: none new.",
-  "_note_c315": "C315: townsfolk.cast barks +1 for all 10 cast (10 lines) and remember lines +1 for all 20 remember entries (20 lines). Existing lists only; no new keys. Freeze: thickening only."
+  "_note_c315": "C315: townsfolk.cast barks +1 for all 10 cast (10 lines) and remember lines +1 for all 20 remember entries (20 lines). Existing lists only; no new keys. Freeze: thickening only.",
+  "_note_c316": "C316: quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Existing lists only; no new keys. Freeze: thickening only."
 }

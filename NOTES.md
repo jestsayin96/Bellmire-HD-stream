@@ -1842,3 +1842,50 @@ Added 5 more event-driven pools from lore_lines.json:
 - node --check: PASS.
 
 ### Delta (app.js +204 LORE_FROZEN lines ~15KB, index.html cache-bust, NOTES.md +this entry)
+
+
+---
+
+## H71 — LORE_FROZEN thickening: Commander E3PO final 5 simple-array pools (batch 4)
+
+**Date**: 2026-12-01
+**Source**: data/lore_lines.json (authoritative source, already on main).
+**Freeze compliance**: Thickening only — expanding an existing lore chapter (E3PO)
+with more of its own categories. No new tabs, no new features, no new rendering logic.
+
+### What changed
+The Commander (E3PO) lore chapter previously displayed 17 of its 22 simple-array categories.
+Added the final 5 simple-array pools from lore_lines.json:
+- **tier_up**: 36 lines. What the Commander says as the town reaches each tier.
+  Source data is `{tier, line}` dicts; extracted `.line` values into a flat string array
+  for rendering (the tier label is contextual, not displayed separately).
+- **viewer_cosmetic**: 42 lines. When a viewer changes their cosmetic look.
+- **viewer_down**: 48 lines. When a viewer falls.
+- **viewer_returns**: 48 lines. When a viewer returns.
+- **withdraw**: 36 lines. When the Commander withdraws from the field.
+- Total: +210 new lore lines (~16KB).
+- loreE3po() sets array: 17→22 entries (+tier_up, viewer_cosmetic, viewer_down, viewer_returns, withdraw).
+- `LORE_SRC_SHA`: `h70_e3po_hurt_lords_rank_return` → `h71_e3po_tierup_cosmetic_down_returns_withdraw`.
+- `index.html`: `app.js?v=32` → `app.js?v=33`.
+
+### How the rendering works
+- loreE3po() iterates the sets array and calls renderLorePool() for each.
+- renderLorePool() uses `day-of-epoch % pool.length` to pick lines.
+- Adding 5 new sets reuses the existing rendering path with zero code changes.
+- Each new pool renders identically to the existing ones — el() + textContent.
+- This completes all 22 simple-array E3PO categories. The 3 remaining dict-based
+  categories (tier_up_alt, tier_up_alt2, viewer_roll) need special rendering logic.
+
+### Security
+- No new rendering code. All 210 new strings are page-owned literals in LORE_FROZEN.
+- All values reach DOM through existing el() + textContent path.
+- innerHTML count unchanged at 14 (2 page-owned sites at :259/:305, rest are comments).
+- CSP meta unchanged. No new origins.
+- el() count: 717 (unchanged from rendering perspective; count increase from LORE_FROZEN data).
+- Hostile-name mock (LORE_FROZEN_MOCK) intact and unaffected.
+- No snapshot field used as URL/src/href/style.
+- .src: 2 known safe sites (BEAST_DEX const, page-constant path), unchanged.
+- Brace balance: 0 (balanced). Paren balance: 0. Bracket balance: 0.
+- node --check: PASS.
+
+### Delta (app.js +210 LORE_FROZEN lines ~16KB + 5 sets entries, index.html cache-bust, NOTES.md +this entry)

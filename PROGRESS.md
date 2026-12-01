@@ -27737,3 +27737,9 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - e3po.tier_up_alt +1 per tier (4 -> 5), e3po.tier_up_alt2 +1 per tier (5 -> 6): 24 lines over the 12 tier names. Existing lists only; no new pool keys, no new data file. Added _note_c313.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 25 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates.
 - Wiring: none new. Same keys, more lines. tier_up_alt2 is still read only if already wired; phase2_words_alt2 untouched.
+
+## C-314 (1 Dec, CT) - content: townsfolk trade activity lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town life text (townsfolk by time of day).
+- townsfolk.trades: morning/midday/evening/night +1 line for each of 28 trades (4 -> 5 each): 112 lines. Existing lists only; no new pool keys, no new data file. Added _note_c314.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 113 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.

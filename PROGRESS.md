@@ -1,3 +1,9 @@
+C-307 - 2026-11-30 20:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, FINAL TWELVE (CONTENT)
+- Row: TTN#30 CONTENT -> "continue thickening remaining trade pools". The Freeze: closing and thickening only.
+- townsfolk.trades: +48 lines, +1 per slot (morning/midday/evening/night, 3 -> 4) for gravedigger, apothecary, mason, cooper, tanner, stabler, scribe, glassblower, wallwright, crier, guardsman, bellkeeper. All 28 trades now at 4 per slot.
+- No new keys, no new files. Plain voice, tier-neutral. Pre-existing lines byte-identical.
+- Parse: all data/*.json load clean.
+
 ## C-306 - 2026-11-30 19:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, SECOND EIGHT (CONTENT)
 - Row: TTN#29 CONTENT -> "Continue thickening remaining trade pools (20 more trades x 4 slots). The Freeze: closing and thickening only, no new keys."
 - ADDED +32 lines in townsfolk.trades: morning/midday/evening/night +1 each (3 -> 4) for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper. Plain, <=68 chars, no tokens. LIVE via the existing trades reader.

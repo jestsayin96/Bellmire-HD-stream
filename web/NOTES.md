@@ -14,6 +14,79 @@ am actually going to change.
 
 ---
 
+## H74 — LORE_FROZEN thicken: disaster.during ×13 pools (2026-12-01 09:38 CST → committed 11:35 CST)
+
+Thickened all 13 disaster.during LORE_FROZEN pools from data/lore_lines.json (authoritative source, on main):
+
+- **blight**: 40 → 48 (+8 lines)
+- **coldsnap**: 40 → 48 (+8 lines)
+- **drought**: 40 → 48 (+8 lines)
+- **earthquake**: 40 → 48 (+8 lines)
+- **famine**: 40 → 48 (+8 lines)
+- **fire**: 40 → 48 (+8 lines)
+- **flood**: 40 → 48 (+8 lines)
+- **hurricane**: 40 → 48 (+8 lines)
+- **meteor**: 40 → 48 (+8 lines)
+- **scarstorm**: 40 → 48 (+8 lines)
+- **sickness**: 40 → 48 (+8 lines)
+- **tornado**: 40 → 48 (+8 lines)
+- **volcano**: 40 → 48 (+8 lines)
+- **Total**: +104 lore lines (520 → 624)
+
+All new lines sourced from lore_lines.json on main. Freeze-compliant: data only,
+no new keys, no new features, no new rendering code. All text reaches DOM via
+el()/textContent — no innerHTML.
+
+LORE_SRC_SHA: h73_townlife_crier6_growth12_market6 → h74_disaster_during_13x8
+Cache-bust: app.js v35 → v36.
+
+NOTE: H74 files written to disk 09:38 CST but bridge dropped before git commit.
+Committed by the next hub run (H75).
+
+
+## H73 — LORE_FROZEN thicken: town_life crier/growth/market (2026-12-01 08:38 CST)
+
+Thickened three town_life pools from data/lore_lines.json (authoritative source, on main):
+
+- **crier**: 82 → 88 (+6 lines)
+- **growth**: 81 → 93 (+12 lines)
+- **market**: 81 → 87 (+6 lines)
+- **Total**: +24 lore lines
+
+All new lines sourced from lore_lines.json on main. Freeze-compliant: data only,
+no new keys, no new features, no new rendering code. All text reaches DOM via
+el()/textContent — no innerHTML.
+
+LORE_SRC_SHA: h72_e3po_dict_viewer_roll_tier_up_alt_alt2 → h73_townlife_crier6_growth12_market6
+Cache-bust: app.js v34 → v35.
+
+
+## H72 — Dict-based E3PO lore categories (2026-12-01 07:47 CST)
+
+Wired the 3 remaining dict-based E3PO categories that need special
+rendering logic (noted as next-step in H71):
+
+- **viewer_roll** — 4 sub-keys (crit, high, low, fumble) × 56 lines = 224 lines
+  Renders with human-readable sub-labels ("On a critical hit", etc.)
+- **tier_up_alt** — 12 tier-name keys × 5 lines = 60 lines
+  "More when the town grows" — alternate tier-up announcements
+- **tier_up_alt2** — 12 tier-name keys × 6 lines = 72 lines
+  "Even more when the town grows" — second set of alternates
+
+Total: 356 new lore lines (~24.7 KB) added to LORE_FROZEN.
+
+Rendering: new `dictSets` loop in `loreE3po()` after the existing
+simple-array loop. Dict keys become sub-headings (via `loreSubhead`
+with "scroll" icon); arrays render through `loreLines()`. All text
+reaches DOM via el()/textContent — no innerHTML.
+
+This completes all 25 E3PO categories (22 simple-array + 3 dict-based).
+No remaining E3PO lore categories to wire.
+
+Cache-bust: app.js v33 → v34.
+LORE_SRC_SHA: h72_e3po_dict_viewer_roll_tier_up_alt_alt2
+
+
 ## 1. The real problem: seven identical boxes
 
 Every section of the hub today is the same parchment panel with the same

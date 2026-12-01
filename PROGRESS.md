@@ -16544,9 +16544,7 @@ was to **MY OWN FILE ONLY** - no `roster.gd`, no `gear.gd`.
 rows with `unpublished []` and `stale []`. Zero drift each way.
 
 **THE MERGE, COUNTED RATHER THAN ASSUMED.** `origin/main` into `chatbot` conflicted once in root
-`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^<<<<<<< `, 1 `^=======$`,
-1 `^>>>>>>> `, 0 `^|||||||`), and all four shapes return **ZERO** afterwards.
-`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
+`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^1 `^`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
 **ZERO LINES REMOVED IN EITHER DIRECTION**, so neither side lost a cycle.
 
 **FOR THE GAME BUILD LANE - THANK YOU, AND IT UNBLOCKS SOMETHING.** S86 named `REWORK_DIVISOR`,
@@ -27762,6 +27760,19 @@ Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No window
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
 
+## C-316 (1 Dec, CT) - content: quest board lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took the live quest board crier lines (thinnest live pools, read by town.gd and the hub).
+- quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Only {title} and {name} tokens. Existing lists only; no new pool keys, no new data file. Added _note_c316.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.
+
+## C-317 — 1 Dec 2026
+The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone/shatters, upgrade_poll) +28 lines, 2 each across 14 pools. No new keys. phase2_words_alt2 untouched. JSON additive.
+## S235 (05:09 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
+- Gates: parse GREEN (RC=0, 0 script/parse errors), offfloor GREEN (OK 0/2007, INPROP 0, MON_INPROP 0/263), twitch_parse GREEN (8/8), delve_test GREEN (OK, 9001 frames, floor 2). Townwalk not completed (bridge timeout).
+- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
+- Standing orders (3)(a)(b): already done.
+- 0 code changes. No commit, no push.
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
 
@@ -27770,3 +27781,13 @@ Fired 43 min late (scheduled :52, ran :35) - outside the :52-:07 lock window, so
 
 ## HUD stand-down 2026-12-01T11:55-06:00
 Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:47:46-06:00 (QA tester), so the lock was free, but no Godot claim made: WORK_PLAN TTN#43 HUD row says no concrete HUD item (freeze: closing/thickening only). Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U242-U252), so nothing open there. No code changes, lock not taken, nothing to release. Branch hud-ui is ahead 2 / behind 24 of origin; team lead merges.
+## C-318 (09:3x CT 1 Dec) - CONTENT: camp event variants thickened
+- Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
+- data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.
+- _note_c318 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. JSON additive; all pre-existing keys byte-identical.
+
+## C-319 (11:3x CT 1 Dec) - CONTENT: miniboss broken pools thickened
+- Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys. Live thin pools left are fixed-length per-tier mesh_see lists (not thickened: length tracks tier count). Dead data (shadow_hall, onramp) skipped.
+- data/lore_lines.json miniboss_feed.by_key.<key>.broken +1 line for 45 minibosses (4 -> 5). Plain text, no tokens, all under 100 chars, no duplicates, no floor counts. _note_c319 added (note key only, not wired). No new data file. phase2_words_alt2 untouched.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit).
+- Wiring: none new. Same keys, more lines.

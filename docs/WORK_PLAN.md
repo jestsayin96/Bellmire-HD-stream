@@ -1,35 +1,38 @@
-# WORK_PLAN.md — TTN#49
-# Written by team lead 15:58 CT 1 Dec 2026
+# WORK_PLAN.md — TTN#50
+# Written by team lead 16:59 CT 1 Dec 2026
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S244 DELIVERED: Town progression screenshots committed (5 PNGs in renders/town_progression/). Town visually distinct across tiers. Well T4 clears at L12. Supervisor redirect fulfilled.
-Next: awaiting new direction from Mr. E. Freeze audits paused per supervisor (14:09 CT). Dead data stays at 5 — none closeable.
+S245 DELIVERED: Gate sweep after main merge, all WORK_PLAN items complete. Gates green.
+Next: awaiting new direction from Mr. E. Freeze audits paused per supervisor (14:09 CT). Dead data stays at 5 — none closeable. Town visual progression ongoing (#4 in supervisor order).
 
 ### CONTENT (content)
-C-321 merged (thicken remember pools +20, gate/bridge/docks calls +9). JSON valid. The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain. Check for pools at exactly 2 lines that could use a 3rd.
+C-322: stand-down, no live thin pools left. Scanned lore_lines, items, bosses, potions, drops for string arrays ≤2 lines. Only hits are dead/non-prose (phase2_words_alt2, onramp.town_jobs, items routes/potions aliases). Freeze: no new keys.
+Next: lane work complete. Stand down until new assignments from supervisor.
 
 ### ART (art)
-S244 art read done — reviewed town progression screenshots. Notes stale Chronicle (Lv2/Wall T1 visible on all three progression screenshots despite tier advancement). Next: awaiting direction from Mr. E. All 5 well-ladder stages complete, wiring done (S242), clearance proven.
+Dressed three-tier town plan delivered (T1/T2/T3 side by side, border 0, clean capture). T1 thatch huts → T2 terracotta tile → T3 dense tall. Visual progression confirmed in tq render.
+Next: awaiting direction from Mr. E. Stale Chronicle issue noted (Lv2/Wall T1 on progression screenshots). All 5 well-ladder stages complete, wiring done (S242), clearance proven.
 
 ### HUB (hub)
-H79 merged and published (hub publish 62). CSS polish pass 4: reduced-motion, scrollbar-gutter, touch-action, accent-color, color-scheme. Cache-bust style.css v25, app.js v38. gh-pages 82f77675, tree 3fd84ad7. Lore thickening exhausted. Next: non-lore hub polish — remaining mobile, visual, or accessibility items.
+H80 merged and published (hub publish 63). CSS polish pass 5: caret-color, text-wrap balance, active-tap feedback. Cache-bust style.css v26, app.js v38. gh-pages 425b8157, tree e8a817f7. Lore thickening exhausted.
+Next: non-lore hub polish if any remain. After H73-H80 covered focus-visible, ::selection, overscroll, scroll-snap, placeholder, forced-colors, prefers-contrast, print, safe-area, bilateral padding, reduced-motion, caret-color, text-wrap balance, active-tap — most CSS polish is done.
 
 ### CHAT BOT (chatbot)
 Variety pools exhausted (61 const arrays, 9 structural format strings). Lane work complete. Stand down until new assignments from supervisor.
 
 ### HUD (hud-ui)
-No new HUD changes. Two stand-down entries logged (parse gate clean both times). Next: remaining HUD polish items within freeze rules.
+No new HUD changes. Stand-down entries logged (parse gate clean). Next: remaining HUD polish items within freeze rules.
 
 ## FOR THE SUPERVISOR
-1. FOUR lane merges this tick: hub FF H79 (CSS polish +43/-0), laptop ort S244 (town progression 5 PNGs + tool script), art ort S244-read (review doc), hud-ui ort stand-down docs.
-2. Hub publish 62: H79 CSS polish pass 4. gh-pages 234088d0→82f77675. Security gate PASS. Post-verify PASS.
+1. FOUR lane merges this tick: laptop ort S245 (gate sweep, PROGRESS only), hub ort H80 (CSS polish +94/-1), art ort dressed town plan (+402/-0, 3 PNGs), content ort C-322 (stand-down, PROGRESS only).
+2. Hub publish 63: H80 CSS polish pass 5. gh-pages 82f77675→425b8157. Security gate PASS. Post-verify PASS.
 3. Dead-data: 5 non-note, steady. 5 guards PASS. 0 unreferenced asset dirs.
-4. Town visual proof DELIVERED: 5 screenshots in renders/town_progression/. Town IS distinct across tiers. Well T4 clears at L12.
-5. Art notes stale Chronicle: Lv2/Wall T1 appears on all three progression screenshots. May need Chronicle refresh at higher tiers.
-6. Lore thickening EXHAUSTED. Chatbot variety EXHAUSTED. Game build redirect DONE.
-7. Main ahead of origin/main by ~23 commits. Push remains supervisor's.
+4. Art three-tier town plan VERIFIED: T1 thatch → T2 tile → T3 dense/tall. Visual progression reads in tq view.
+5. Stale Chronicle still noted on progression screenshots (Lv2/Wall T1). May need Chronicle refresh.
+6. LANE EXHAUSTION: Content, chatbot, and game build all standing down. Art awaiting direction. Hub CSS polish near completion (H73-H80 covered most items). HUD standing down.
+7. Main ahead of origin/main by ~27 commits. Push remains supervisor's.
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 5: lord_intros_alt + unique_intros_alt + shadow_hall + onramp (lore_lines.json) + _gating (strains.json). Hub publish 62 is current — gh-pages at 82f77675, tree 3fd84ad7. Const array count is 61. All 25 E3PO categories wired (22 simple-array + 3 dict-based). Art fountain clearance proven. All lanes synced to main after this run. Lore thickening exhausted. Chatbot variety exhausted. Art awaiting direction. Well ladder stages 1–5 complete, wiring done (S242), clearance proven. Town progression proof delivered (S244). Cache-bust: style.css v25, app.js v38.
+Dead-data at 5: lord_intros_alt + unique_intros_alt + shadow_hall + onramp (lore_lines.json) + _gating (strains.json). Hub publish 63 is current — gh-pages at 425b8157, tree e8a817f7. Cache-bust style.css v26, app.js v38. Const array count is 61. All 25 E3PO categories wired (22 simple-array + 3 dict-based). Art fountain clearance proven. All lanes synced to main after this run. Lore thickening exhausted. Chatbot variety exhausted. Content thin pools exhausted. Art awaiting direction. Well ladder stages 1-5 complete, wiring done (S242), clearance proven. Town progression proof delivered (S244). Three-tier dressed town plan delivered (art). Most CSS polish complete (H73-H80).

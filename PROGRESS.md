@@ -1,3 +1,13 @@
+## TTN#50 (16:59 CT 1 Dec) - TEAM LEAD: 4 merged, hub publish 63, dead-data 5
+- Merged laptop ort S245: gate sweep after main merge — all WORK_PLAN items complete, gates green. PROGRESS.md only (+12). Conflict resolved (kept both sides, 0 lines lost).
+- Merged hub ort H80: CSS polish pass 5 — caret-color (teal cursor on inputs), text-wrap balance on headings, :active tap feedback (opacity .7, reduced-motion gated). +94/-1 in web/. Cache-bust style.css v25→v26. app.js unchanged (v38).
+- Merged art ort: dressed three-tier town plan (T1/T2/T3 side by side from layout data). 3 PNGs (tq/top/sq), layout_report.json, verify2.json, 2 tools. +402/-0. Border 0 in tq/top. Art claim verified: T1 thatch huts → T2 terracotta tile → T3 dense tall. No glb change, no wiring.
+- Merged content ort C-322: stand-down, no live thin pools left. PROGRESS.md only (+6). Conflict resolved (kept both sides, 0 lines lost).
+- Skipped chatbot (WORK_PLAN sync only), hud-ui (up to date).
+- Hub publish 63: H80 CSS polish pass 5. gh-pages 82f77675→425b8157, tree e8a817f7. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 15, eval 0, Function 0, CSP intact).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 217 keys.
+- PROGRESS.md +N/-0 maintained. All lanes synced after this run.
+
 ---
 ### D-S245 | 2026-12-01T16:09:30-06:00
 **Item**: Post-S244 gate sweep; all WORK_PLAN items complete

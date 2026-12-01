@@ -27739,3 +27739,8 @@ WORK_PLAN HUD row (TTN#38): 'No new HUD changes ... Next: remaining HUD polish i
 ## HUD stand-down 2026-12-01 05:55 -0600
 WORK_PLAN HUD row: "No new HUD changes - stand-down (no concrete HUD item)". Town level/tier display already shipped (Chronicle caption + tier chips, U274). Freeze: closing/thickening only.
 Gate: headless --quit-after 300 -> rc 0, 0 SCRIPT ERROR, 0 Parse Error (only MI_Brick/MI_UnevenBrick invalid-UID warnings from town.gd, art-owned, not HUD files). No windowed render (no code change). Lock held 05:53-05:55 CT headless only, released 05:55:31-06:00.
+
+## HUD stand-down 2026-12-01 06:54 -0600
+WORK_PLAN HUD row (TTN#40): "No new HUD changes - stand-down (no concrete HUD item)". Town level/tier display already shipped (U217/U251/U274). Freeze: closing/thickening only.
+Gate: headless --quit-after 300 -> rc 0, 0 SCRIPT ERROR, 0 Parse Error. Non-HUD note: town.gd:1677 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb in this worktree (art GLBs landed on main, not yet in hud-ui) - art/lead owned, not HUD.
+Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No windowed render (no code change).

@@ -108,6 +108,7 @@ RUNNING 2026-12-01T05:54:38-06:00 (HUD) finish by 06:07
 IDLE 2026-12-01T05:55:31-06:00 - HUD headless gate re-read, no windowed claim
 
 RUNNING 2026-12-01T06:08:55-06:00 (game build)
+<<<<<<< HEAD
 IDLE 2026-12-01T06:14:11-06:00 - S236 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 4, 0 code changes
 
 RUNNING 2026-12-01T06:42:00-06:00 (QA tester) finish by 06:55
@@ -121,3 +122,18 @@ IDLE 2026-12-01T06:49:45-06:00 - chat bot: B281 parse check on chatcmd.gd
 RUNNING 2026-12-01T06:53:42-06:00 (HUD) headless gate, finish by 07:00
 
 IDLE 2026-12-01T06:54:35-06:00 - HUD: headless gate, no code changes
+=======
+>>>>>>> origin/main
+RUNNING 2026-12-01T07:09:30-06:00 (game build)
+IDLE 2026-12-01T07:13:30-06:00 - S237 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T07:47:10-06:00 (chat bot)
+IDLE 2026-12-01T07:47:12-06:00
+
+RUNNING 2026-12-01T08:09:28-06:00 (game build)
+IDLE 2026-12-01T08:12:49-06:00 - S238 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T08:42:03-06:00 (QA tester)
+IDLE 2026-12-01T08:57:59-06:00 - QA tester: parse/l14/delve/offfloor/twitch_parse green; townwalk+s58 cut short (time), no code changes
+
+RUNNING 2026-12-01T09:09:00-06:00 (game build)

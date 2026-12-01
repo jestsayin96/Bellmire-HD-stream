@@ -5674,3 +5674,7 @@ DELVE_TEST not run this firing (time constraint).
 ### U272 - 2026-11-30 16:55 -06:00 (HUD, STOOD DOWN)
 WORK_PLAN HUD row U272 is conditional on a Mr. E answer to the tier-chip / caption sizing questions (U267/U270). No answer on file. No Godot claim, RUN_LOCK untouched, no code changed. Chronicle sweep at LV 5/8/12 remains complete and verified.
 **Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+### U275 - 2026-12-01T02:54:36-06:00 (HUD, STOOD DOWN)
+WORK_PLAN HUD row has no concrete item ("remaining HUD polish items"); Freeze = closing/thickening only; tier-chip/caption sizing (U267/U270) still awaits Mr. E. Headless parse: 0 SCRIPT ERROR/Parse Error. No Godot windowed claim, RUN_LOCK untouched (QA IDLE 02:53:28-06:00), no code changed.
+**Mr. E decision still open:** tier-chip and caption sizing (U267/U270).

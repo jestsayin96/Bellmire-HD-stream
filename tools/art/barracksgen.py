@@ -406,6 +406,7 @@ def barracks_t1(objs):
     # 6 m frontage, x -3..+3. Rack left of the door, brazier right of it.
     rack = spear_rack(objs, x=-1.95, y=-D / 2.0 - 0.42, rz=0.0, tier=1)
     brazier(objs, x=1.90, y=-D / 2.0 - 0.80, tier=1)
+    signature(objs, 1, W, D, 0.0)
     return {"footprint_m": [W, D], "storeys": 1,
             "door_xy": [0.0, -D / 2.0], "core": core, "rack": rack}
 
@@ -461,6 +462,7 @@ def barracks_t2(objs):
     flagpole(objs, x=W / 2.0 + 1.30, y=-1.90, tier=2, h=7.2)
     fence_run(objs, W / 2.0 + 0.40, yx + 3.60, -3.40, 3)
     barrel(objs, x=W / 2.0 + 0.95, y=-2.70, rz=0.0, tier=2)
+    signature(objs, 2, W, D, yx)
     return {"footprint_m": [W, D], "storeys": 2,
             "door_xy": [0.0, -D / 2.0], "core": core, "rack": rack}
 
@@ -555,9 +557,196 @@ def barracks_t3(objs):
     place("Prop_Crate", (yx + 1.40, -3.60, 0.0), 0.35, objs)
     place("Prop_Crate", (yx + 0.80, -4.10, 0.0), 0.05, objs)
     fence_run(objs, W / 2.0 + 0.40, yx + 2.80, -4.70, 4)
+    signature(objs, 3, W, D, yx)
     return {"footprint_m": [W, D], "storeys": 2,
             "door_xy": [0.0, -D / 2.0], "core": core, "rack": rack,
             "walk": walk}
+
+
+
+# ---------------------------------------------------------------------------
+# SIGNATURE PASS (30 Nov 2026, ~21:5x CT, art lane).
+# A barracks is where men keep their kit: WHAT IS KEPT HERE, AND HOW TIDILY.
+# Content's plaque at t1 is "Boots off at the door" and no boot existed.
+#   t1 one pair of boots and one fallen; a bedroll slumped on the east wall;
+#     firewood thrown in a heap.
+#   t2 two pairs side by side; firewood stacked 3-2-1; a barrel of practice
+#     wasters; a straw archery butt and a plank trough in the yard.
+#   t3 three pairs in line; a shield-and-helm rack at the corner; wasters
+#     racked; two butts with painted rings; a cut-stone trough.
+# All procedural, no pack assets, no licence concern.
+LEATHER = {1: (0.115, 0.082, 0.055), 2: (0.150, 0.105, 0.065),
+           3: (0.190, 0.130, 0.075)}
+CLOTHB = (0.215, 0.185, 0.125)
+SHIELD_RED = (0.40, 0.065, 0.045)
+SHIELD_OCH = (0.46, 0.30, 0.07)
+
+
+def _boots(objs, x, y, tier, rz=0.0, fallen=False):
+    ml = L.mat_solid("sig_boot_t%d" % tier, LEATHER[tier], 0.80, 0.0)
+    for k, sx in enumerate((-0.085, 0.085)):
+        c, s = math.cos(rz), math.sin(rz)
+        bx, by = x + sx * c, y + sx * s
+        if fallen and k == 1:
+            v, f = L.box(0.11, 0.28, 0.09)
+            objs.append(L.make("sig_boot_foot", L.xform(
+                v, loc=(bx + 0.12, by + 0.05, 0.05), rot=(0, 0, rz + 0.9)), f, ml))
+            v, f = L.cone(0.055, 0.050, 0.22, seg=8)
+            objs.append(L.make("sig_boot_leg", L.xform(
+                v, loc=(bx + 0.12 + 0.10, by + 0.05 + 0.13, 0.06),
+                rot=(0, math.pi / 2.0 - 0.1, rz + 0.9 + math.pi / 2.0)), f, ml))
+            continue
+        v, f = L.box(0.11, 0.28, 0.09)
+        objs.append(L.make("sig_boot_foot", L.xform(
+            v, loc=(bx, by, 0.045), rot=(0, 0, rz)), f, ml))
+        v, f = L.cone(0.058, 0.050, 0.24, seg=8)
+        objs.append(L.make("sig_boot_leg", L.xform(
+            v, loc=(bx - s * 0.08, by + c * 0.08, 0.05), rot=(0, 0, rz)), f, ml))
+
+
+def _bedroll(objs, x, y, tier, rz=0.0):
+    mc = L.mat_solid("sig_bedroll", CLOTHB, 0.92, 0.0)
+    ml = L.mat_solid("sig_bedstrap_t%d" % tier, LEATHER[tier], 0.8, 0.0)
+    v, f = L.cone(0.17, 0.16, 0.95, seg=12)
+    objs.append(L.make("sig_bedroll", L.xform(
+        v, loc=(x - math.cos(rz) * 0.475, y - math.sin(rz) * 0.475, 0.17),
+        rot=(0, math.pi / 2.0, rz)), f, mc))
+    for t in (-0.25, 0.25):
+        v, f = L.cone(0.178, 0.178, 0.045, seg=12)
+        objs.append(L.make("sig_bedstrap", L.xform(
+            v, loc=(x + math.cos(rz) * t - math.cos(rz) * 0.0225,
+                    y + math.sin(rz) * t - math.sin(rz) * 0.0225, 0.17),
+            rot=(0, math.pi / 2.0, rz)), f, ml))
+
+
+def _logs(objs, x, y, tier, neat):
+    mw = L.mat_solid("sig_log_t%d" % tier, WOOD[tier], 0.88, 0.0)
+    if neat:
+        rows = [(-0.22, 0.0), (0.0, 0.0), (0.22, 0.0), (-0.11, 0.18), (0.11, 0.18),
+                (0.0, 0.36)]
+        rr = [(dx, z) for dx, z in rows]
+        for dx, z in rr:
+            v, f = L.cone(0.105, 0.105, 1.00, seg=9)
+            objs.append(L.make("sig_log", L.xform(
+                v, loc=(x + dx, y - 0.5, 0.105 + z), rot=(-math.pi / 2.0, 0, 0)), f, mw))
+    else:
+        for dx, dy, rz, z in ((0.0, 0.0, 0.05, 0.0), (0.25, 0.12, -0.35, 0.0),
+                              (-0.22, 0.05, 0.30, 0.0), (0.05, 0.08, 0.9, 0.17)):
+            v, f = L.cone(0.09, 0.085, 0.85, seg=8)
+            objs.append(L.make("sig_log", L.xform(
+                v, loc=(x + dx + math.sin(rz) * 0.42, y + dy - math.cos(rz) * 0.42,
+                        0.09 + z), rot=(-math.pi / 2.0, 0, rz)), f, mw))
+
+
+def _wasters(objs, x, y, tier, rz=0.0):
+    ms = L.mat_solid("sig_waster_t%d" % tier, SHAFT[tier], 0.78, 0.0)
+    mine = []
+    barrel(mine, x=x, y=y, rz=rz, tier=tier)
+    objs.extend(mine)
+    _mn, mx, _ = G.world_bounds(mine)
+    top = mx.z
+    for i, (dx, dy, tx, ty) in enumerate(((-0.10, 0.0, 0.10, 0.12), (0.08, 0.05, -0.12, -0.05),
+                                         (0.0, -0.08, 0.04, 0.18), (0.14, -0.04, 0.14, -0.14))):
+        v, f = L.box(0.045, 0.018, 0.95)
+        objs.append(L.make("sig_waster", L.xform(
+            v, loc=(x + dx, y + dy, top + 0.30), rot=(tx, ty, rz)), f, ms))
+        v, f = L.box(0.17, 0.025, 0.03)
+        objs.append(L.make("sig_waster_guard", L.xform(
+            v, loc=(x + dx + ty * -0.0, y + dy, top + 0.0 + 0.0), rot=(tx, ty, rz)), f, ms))
+
+
+def _butt(objs, x, y, tier, rings):
+    """Archery butt: straw drum on two posts, face to the street (-Y)."""
+    mw = L.mat_solid("sig_butt_wood_t%d" % tier, WOOD[tier], 0.78, 0.0)
+    mst = L.mat_solid("sig_butt_straw_t%d" % tier, STRAW[tier], 0.9, 0.0)
+    for sx in (-0.40, 0.40):
+        v, f = L.box(0.08, 0.08, 1.05)
+        objs.append(L.make("sig_butt_post", L.xform(
+            v, loc=(x + sx, y + 0.12, 0.525)), f, mw))
+    v, f = L.cone(0.46, 0.46, 0.24, seg=18)       # the drum, axis toward -Y
+    objs.append(L.make("sig_butt_drum", L.xform(
+        v, loc=(x, y + 0.12, 0.82), rot=(math.pi / 2.0, 0, 0)), f, mst))
+    if rings:
+        cols = [(0.36, (0.34, 0.30, 0.20)), (0.30, (0.40, 0.06, 0.04)),
+                (0.21, (0.34, 0.30, 0.20)), (0.12, (0.40, 0.06, 0.04))]
+        for k, (r, c) in enumerate(cols):
+            m = L.mat_solid("sig_butt_ring%d_t%d" % (k, tier), c, 0.9, 0.0)
+            v, f = L.cone(r, r, 0.012, seg=18)
+            objs.append(L.make("sig_butt_ring", L.xform(
+                v, loc=(x, y + 0.12 - 0.241 - 0.012 * k, 0.82),
+                rot=(math.pi / 2.0, 0, 0)), f, m))
+
+
+def _trough(objs, x, y, tier, stone):
+    if stone:
+        m = L.mat_solid("sig_trough_stone", STONE[3], 0.85, 0.0)
+        w = 0.18
+    else:
+        m = L.mat_solid("sig_trough_wood_t%d" % tier, WOOD[tier], 0.85, 0.0)
+        w = 0.07
+    mwat = L.mat_solid("sig_water", (0.05, 0.09, 0.11), 0.15, 0.0)
+    L_, Wd, H_ = 1.40, 0.50, 0.36
+    v, f = L.box(L_, Wd, H_ - 0.08)
+    objs.append(L.make("sig_trough_body", L.xform(v, loc=(x, y, (H_ - 0.08) / 2.0)), f, m))
+    for sx in (-1, 1):
+        v, f = L.box(w, Wd, 0.08)
+        objs.append(L.make("sig_trough_end", L.xform(
+            v, loc=(x + sx * (L_ / 2.0 - w / 2.0), y, H_ - 0.04)), f, m))
+    for sy in (-1, 1):
+        v, f = L.box(L_, w, 0.08)
+        objs.append(L.make("sig_trough_side", L.xform(
+            v, loc=(x, y + sy * (Wd / 2.0 - w / 2.0), H_ - 0.04)), f, m))
+    v, f = L.box(L_ - 2 * w, Wd - 2 * w, 0.02)
+    objs.append(L.make("sig_trough_water", L.xform(v, loc=(x, y, H_ - 0.075)), f, mwat))
+
+
+def _shield_rack(objs, x, y, tier):
+    mw = L.mat_solid("sig_srack_wood_t%d" % tier, WOOD[tier], 0.74, 0.0)
+    mi = L.mat_solid("sig_srack_iron", IRON, 0.38, 0.70)
+    for sx in (-0.60, 0.60):
+        v, f = L.box(0.10, 0.10, 1.75)
+        objs.append(L.make("sig_srack_post", L.xform(v, loc=(x + sx, y, 0.875)), f, mw))
+    for z in (0.40, 1.30):
+        v, f = L.box(1.40, 0.08, 0.08)
+        objs.append(L.make("sig_srack_rail", L.xform(v, loc=(x, y, z)), f, mw))
+    for i, (dx, z, c) in enumerate(((-0.30, 0.85, SHIELD_RED), (0.30, 0.85, SHIELD_OCH),
+                                    (-0.30, 0.0, SHIELD_OCH), (0.30, 0.0, SHIELD_RED))):
+        if z == 0.0:
+            continue
+        m = L.mat_solid("sig_shield%d" % i, c, 0.72, 0.0)
+        v, f = L.cone(0.34, 0.34, 0.05, seg=18)
+        objs.append(L.make("sig_shield", L.xform(
+            v, loc=(x + dx, y + 0.02, z), rot=(math.pi / 2.0, 0, 0)), f, m))
+        v, f = L.sphere(0.075, 0.075, 0.05, seg=10, rings=6)
+        objs.append(L.make("sig_shield_boss", L.xform(
+            v, loc=(x + dx, y - 0.04, z)), f, mi))
+    for dx in (-0.35, 0.0, 0.35):                      # helms on the top rail
+        v, f = L.sphere(0.13, 0.13, 0.12, seg=10, rings=6)
+        objs.append(L.make("sig_helm", L.xform(
+            v, loc=(x + dx, y, 1.30 + 0.04 + 0.10)), f, mi))
+
+
+def signature(objs, tier, W, D, yx):
+    front = -D / 2.0
+    if tier == 1:
+        _boots(objs, 1.05, front - 0.32, 1, rz=0.0, fallen=True)
+        _bedroll(objs, W / 2.0 + 0.15, 0.2, 1, rz=math.pi / 2.0 - 0.15)
+        _logs(objs, -W / 2.0 - 0.30, 0.2, 1, neat=False)
+    elif tier == 2:
+        for x in (0.95, 1.40):
+            _boots(objs, x, front - 0.95, 2)
+        _logs(objs, -W / 2.0 - 0.40, 0.8, 2, neat=True)
+        _wasters(objs, -W / 2.0 - 0.55, front + 1.25, 2)
+        _butt(objs, yx, 2.95, 2, rings=False)
+        _trough(objs, yx + 2.45, 2.35, 2, stone=False)
+    else:
+        for x in (0.95, 1.32, 1.69):
+            _boots(objs, x, front - 0.95, 3)
+        _shield_rack(objs, -3.85, front - 0.50, 3)
+        _wasters(objs, -W / 2.0 - 0.60, front + 1.80, 3)
+        _butt(objs, yx - 0.95, 2.45, 3, rings=True)
+        _butt(objs, yx + 1.90, 2.45, 3, rings=True)
+        _trough(objs, yx - 3.20, 2.20, 3, stone=True)
 
 
 BUILDERS = {"barracks_t1": barracks_t1, "barracks_t2": barracks_t2,

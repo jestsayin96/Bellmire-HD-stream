@@ -18001,7 +18001,8 @@
           "First bucket's drawn. Mind the rope, it's mended twice.",
           "Mud on the path and the well's half frozen. Fetch it anyway.",
           "Somebody's goat got loose again. The fence wants a post.",
-          "Grey sky, cold hands, thin smoke. Another morning in Bellmire."
+          "Grey sky, cold hands, thin smoke. Another morning in Bellmire.",
+          "Ash in the hearth, wet kindling, and no one to blame. Light it anyway."
         ],
         "noon": [
           "Sun's overhead and the soup's thin. Both will do.",
@@ -18009,7 +18010,8 @@
           "Dust on the road and bread on the sill. Eat.",
           "The shade is free and the water's not. Share both.",
           "Flies on the meat and the meat is all there is. Cut around them.",
-          "Midday and the road is empty. Nobody coming today either."
+          "Midday and the road is empty. Nobody coming today either.",
+          "The ferry rope is frayed and the ferryman is eating. It can wait."
         ],
         "dusk": [
           "Light's going. Shutters up, patch the gaps with rag.",
@@ -18017,7 +18019,8 @@
           "The Watch has one lantern. It is walking the long way round.",
           "Pull the skins across the windows. Glass is for other towns.",
           "One fire for six huts. Bring your own stick to burn.",
-          "The dogs are barking at nothing. Let them bark."
+          "The dogs are barking at nothing. Let them bark.",
+          "Patch the roof before the rain, not after. Rain is coming."
         ],
         "night": [
           "Dark and quiet. Quiet is all we can afford.",
@@ -18025,7 +18028,8 @@
           "Wind in the thatch. It is only the wind.",
           "Bolt the door with what you have. A chair will do.",
           "The river's loud tonight. Louder than anything else out there.",
-          "Stars and mud. Those are free, at least."
+          "Stars and mud. Those are free, at least.",
+          "A cough from the third hut and a candle end burning. Leave them be."
         ]
       },
       "2": {
@@ -18035,7 +18039,8 @@
           "The Watch changes at first light. They are on time, mostly.",
           "The well queue is three deep already. Word travels when the water's clean.",
           "Hammer on the forge before breakfast. The smith has orders.",
-          "First light on the wall and the mortar's holding. Good wall."
+          "First light on the wall and the mortar's holding. Good wall.",
+          "The carter's early and the lane is dry. Make use of it."
         ],
         "noon": [
           "Noon bell, struck properly. The clapper was mended last week.",
@@ -18043,7 +18048,8 @@
           "Hot loaf, cold ale, and a queue at the guild post.",
           "The inn's full and the cook is shouting. Busy is better than quiet.",
           "Ox carts lined up at the mill. The grain came in heavy this year.",
-          "A guild flag on the post and two more names on the roll."
+          "A guild flag on the post and two more names on the roll.",
+          "New thatch on the mill-house and the smell of fresh straw. Looks like money."
         ],
         "dusk": [
           "Lamps going up along the lane. Lit by hand, every one.",
@@ -18051,7 +18057,8 @@
           "Day's trade counted. It came out higher than last month.",
           "Tallies scratched on the beam at the gate. More in than out today.",
           "Smoke from the bakehouse and the smell carries to the lane. Supper.",
-          "The mason's packed up for the night. The chapel wall is a foot higher."
+          "The mason's packed up for the night. The chapel wall is a foot higher.",
+          "The smith banks the forge and the lane goes quiet. A day's work done."
         ],
         "night": [
           "The lamps hold and the Watch walks. Sleep.",
@@ -18059,7 +18066,8 @@
           "A late light at the guild post. Someone is writing names.",
           "Two men on the gate and a bell they can reach. That's enough.",
           "The dogs sleep on the step, not under it. Things are better.",
-          "Quiet night. The kind you earn, not the kind you get for free."
+          "Quiet night. The kind you earn, not the kind you get for free.",
+          "The gate bar is oiled and the Watch is warm. Both are new."
         ]
       },
       "3": {
@@ -18069,7 +18077,8 @@
           "Whitewash dry on the south lanes. The roses opened overnight.",
           "Fresh bread on the counter before the shutters open. Bellmire keeps time.",
           "Three carts waiting at the gate and the road is swept. We are ready.",
-          "The fountain runs clear and the birds are in the eaves. Good morning."
+          "The fountain runs clear and the birds are in the eaves. Good morning.",
+          "Dew on the paving and the lamps trimmed. The lamplighter earns his bread."
         ],
         "noon": [
           "Noon bell, and the market hall's doors stand open. Come in.",
@@ -18077,7 +18086,8 @@
           "The square is busy and nobody is hungry. Remember that.",
           "Guild meeting at the hall and every chair is taken. Good problems.",
           "The granary is locked because it's full, not because it's empty.",
-          "Children in the square and not one of them hungry. Count that."
+          "Children in the square and not one of them hungry. Count that.",
+          "The scales at the market hall are sealed and true. Trade here is honest."
         ],
         "dusk": [
           "Lamps lit on every lane. Nobody walks in the dark here now.",
@@ -18085,7 +18095,8 @@
           "The wall is walked, the water is clear, and the day was good.",
           "The watch changes cleanly and the relief is sober. Standards.",
           "Doors close by choice tonight, not by fear. That is the difference.",
-          "Candles in the chapel windows and the hymn carries to the wall."
+          "Candles in the chapel windows and the hymn carries to the wall.",
+          "The hall steps are swept and the ledgers shut. The town is in order."
         ],
         "night": [
           "Lamps burn all night on the main road. The Watch uses them gladly.",
@@ -18093,7 +18104,8 @@
           "The bell is quiet and the town is not afraid. Sleep well.",
           "The town sleeps with both eyes shut. It has earned the right.",
           "A full larder, a locked gate, and a town that remembers lean days.",
-          "Moonlight on good stone. This is what it was all for."
+          "Moonlight on good stone. This is what it was all for.",
+          "The watch walks in pairs and the gate is lit. Nobody is hurried."
         ]
       }
     },
@@ -20564,7 +20576,8 @@
         "A three-storey brick and plaster tower with a conical roof, a brass spyglass, a rune ring and two standing stones.",
         "A tall brick tower with a balcony, an iron fence, lit runes, four lettered stones and a crystal over the spire."
       ]
-    }
+    },
+    "_note_c309": "C-309 / town-first: hour_cries thickened 6 -> 7 per slot (+12 lines, 3 tiers x 4 times of day). No new pool keys, no new data file. Same shape and reading as C-252 (hour_cries[tier][dawn|noon|dusk|night]). Dead until wired; content worker never touches code. No line states a dungeon floor count."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

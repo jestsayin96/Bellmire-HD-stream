@@ -27687,3 +27687,9 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - town_buildings.district_life: +1 line in every district x tier slot (8 districts x 3 tiers = +24 lines, 72 -> 96). No new pool keys, no new data file. Added _note_c308.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
 - Wiring: none new. district_life is still read by nothing; the existing pool simply has a fourth line per slot.
+
+## C-309 (00:25 CT 1 Dec) - content: hour_cries thickened 6 -> 7 per slot
+- TAKE THIS NEXT gave no open content item (C-307 closed the 28 trades; Freeze = closing and thickening only). Per standing order 3 took backlog 1, town growth text.
+- town_buildings.hour_cries: +1 line in every tier x time-of-day slot (3 tiers x 4 = +12 lines, 72 -> 84). No new pool keys, no new data file. Added _note_c309.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; diff deletions are trailing-comma edits only); new lines under 100 chars.
+- Wiring: none new. hour_cries is still read by nothing; the existing pool simply has a seventh line per slot.

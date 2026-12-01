@@ -1979,3 +1979,34 @@ Added the final 5 simple-array pools from lore_lines.json:
 - node --check: PASS.
 
 ### Delta (app.js +210 LORE_FROZEN lines ~16KB + 5 sets entries, index.html cache-bust, NOTES.md +this entry)
+
+## H77 — CSS Polish Pass 2 (print, forced-colors, night-watch selection, textarea cap)
+
+**Date:** 2026-12-01 13:45 UTC
+**Files changed:** style.css (+~90 lines), index.html (cache-bust v22→v23)
+**app.js:** UNCHANGED
+
+### What changed
+1. **Print stylesheet** — hides interactive UI (rail, chat, watchbar, finder, skip-link,
+   sign-in, suggestions, footer), sets white background / black text, makes stage tabs
+   wrap and display inline, removes box-shadows, grayscales emblem.
+2. **Forced-colours (Windows High Contrast)** — adds `border: 2px solid transparent`
+   to borderless buttons (signinbtn, chatload, chatsend, suggest-send, skip-link) so
+   they remain visible; marks status-dot / HP / XP fills with `forced-color-adjust: none`
+   to keep their meaning.
+3. **Night-watch panel selection fix** — `html.watch .panel ::selection` and
+   `html.watch .plain ::selection` with teal background so selected text inside panels
+   uses the watch-mode accent instead of the light-mode selection colour.
+4. **Suggestion textarea max-height** — caps `.suggest-textarea` at `50vh` to prevent
+   it from pushing the send button off-screen on small viewports.
+5. **Disabled-button cursor consistency** — `button:disabled { cursor: not-allowed; }`
+   across the board.
+
+### Security audit (H77)
+- `node --check app.js`: PASS
+- innerHTML: 14 (unchanged — 2 page-owned, rest comments)
+- eval(): 0
+- el() calls: 673 (unchanged)
+- CSP meta: strict, unchanged
+- Test hooks: state + mock params present
+- No new data, no new fetch, no CSP change, no markup change. Pure CSS.

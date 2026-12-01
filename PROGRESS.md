@@ -27749,3 +27749,9 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
+
+## C-316 (1 Dec, CT) - content: quest board lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took the live quest board crier lines (thinnest live pools, read by town.gd and the hub).
+- quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Only {title} and {name} tokens. Existing lists only; no new pool keys, no new data file. Added _note_c316.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.

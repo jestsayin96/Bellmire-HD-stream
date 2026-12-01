@@ -5734,3 +5734,6 @@ Findings:
 - Parse: CLEAN (0 SCRIPT ERROR, 0 Parse Error, RC=0).
 - TWITCH_PARSE OK (8 checks).
 No code changed. No commit. Lock released at 17:15 CT.
+### U275 - 2026-12-01T02:54:36-06:00 (HUD, STOOD DOWN)
+WORK_PLAN HUD row has no concrete item ("remaining HUD polish items"); Freeze = closing/thickening only; tier-chip/caption sizing (U267/U270) still awaits Mr. E. Headless parse: 0 SCRIPT ERROR/Parse Error. No Godot windowed claim, RUN_LOCK untouched (QA IDLE 02:53:28-06:00), no code changed.
+**Mr. E decision still open:** tier-chip and caption sizing (U267/U270).

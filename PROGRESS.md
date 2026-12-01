@@ -27720,3 +27720,5 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - e3po.tier_up_alt2: +1 Commander line on each of the 12 growth tiers (+12 lines, 48 -> 60). No new pool keys, no new data file. Added _note_c311.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
 - Wiring: none new. tier_up_alt2 is still read by nothing; the existing pool simply has a fifth line per tier.
+## HUD 2026-12-01T01:55:01-06:00 - STAND-DOWN
+WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U217/U251/U274) already ships. Headless gate: no SCRIPT ERROR/Parse Error in my 7 files. Non-HUD note for owner of town.gd: missing import cache res://.godot/imported/town_wall_t1.glb-*.scn in this worktree (town.gd:1677 _show_wall_tier) - likely needs re-import, not a code bug. Lock: RUNNING/IDLE written to RUN_LOCK.txt, released 2026-12-01T01:55:01-06:00.

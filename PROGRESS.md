@@ -1,3 +1,12 @@
+## TTN#45 — Team Lead 11:58 CT 1 Dec 2026
+- Merged hub H75 (disaster begin_alt/pass_alt + wandering_boss _alt +867 lore lines) into main (FF ddbba45e).
+- Merged hud-ui (HUD stand-downs 11:35+11:55 CT, no code changes) into main (ort, PROGRESS.md +6/-3 → fixed garbled lines 8c9b1c13).
+- Bot/chatbot: 3 merge-of-main commits, no diff vs main — skipped (no content to bring).
+- Hub publish 58: H75 (cache-bust v37). gh-pages 500f3cbc→129101f8. 4 assertions pass, verify pass (trees match a7e830470d3b).
+- Dead-data: 5 steady (shadow_hall, onramp, phase2_words_alt2 non-closeable; causality, district_rules doc-string-only). 5 guards pass. 0 unreferenced asset dirs.
+- Content: no new commits since TTN#44 (C-318/C-319 already merged).
+- Art: no new commits since TTN#44.
+
 S233 - 2026-12-01 03:0x CT - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES (GAME BUILD)
 - Row: TTN#36 GAME BUILD -> "continue freeze audit — look for closeable items or dead data cleanup."
 - Merged origin/main (fast-forward 20315084..42bb7f42: art hall signature pass, content C-310, hub H66-H67, chatbot B276).

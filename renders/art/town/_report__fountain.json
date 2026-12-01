@@ -1,5 +1,5 @@
 {
- "when_ct": "01 Dec 2026 12:42 CT",
+ "when_ct": "01 Dec 2026 13:35 CT",
  "tiers": {
   "well_t1": {
    "title": "The Well",
@@ -139,13 +139,13 @@
   "well_t4": {
    "title": "The Fountain of the Square",
    "tier": 4,
-   "n_parts": 109,
-   "n_vert": 1663,
+   "n_parts": 390,
+   "n_vert": 4111,
    "n_mesh_merged": 5,
    "dims": [
     4.48,
     4.48,
-    2.17
+    2.2
    ],
    "base_dz_m": 0.0,
    "centre_dx_dy": [
@@ -153,31 +153,31 @@
     0.0
    ],
    "glb": "assets/buildings/town_well_t4.glb",
-   "glb_bytes": 144912,
+   "glb_bytes": 346972,
    "views": {
     "front": {
-     "opaque_px": 167594,
+     "opaque_px": 172838,
      "border_alpha_px": 0,
-     "subject_moved_px": 85260,
-     "hero_moved_px": 52847
+     "subject_moved_px": 92946,
+     "hero_moved_px": 52870
     },
     "three_quarter": {
-     "opaque_px": 105356,
+     "opaque_px": 108309,
      "border_alpha_px": 0,
-     "subject_moved_px": 54510,
-     "hero_moved_px": 29571
+     "subject_moved_px": 58222,
+     "hero_moved_px": 29573
     },
     "side": {
-     "opaque_px": 191404,
+     "opaque_px": 194641,
      "border_alpha_px": 0,
-     "subject_moved_px": 91637,
-     "hero_moved_px": 73410
+     "subject_moved_px": 97157,
+     "hero_moved_px": 73355
     },
     "back": {
-     "opaque_px": 169752,
+     "opaque_px": 176989,
      "border_alpha_px": 0,
-     "subject_moved_px": 83900,
-     "hero_moved_px": 56323
+     "subject_moved_px": 92976,
+     "hero_moved_px": 56328
     }
    }
   }
@@ -186,14 +186,14 @@
  "overhead_sheet": {},
  "sheet": {
   "path": "renders/art/town/_tiers_side_by_side__fountain.png",
-  "opaque_px": 239460,
-  "subject_moved_px": 124239,
+  "opaque_px": 242332,
+  "subject_moved_px": 128720,
   "border_alpha_px": 0,
   "label_px": {
    "well_t1": 2736,
    "well_t2": 3096,
    "well_t3": 3116,
-   "well_t4": 5156
+   "well_t4": 6368
   },
   "silhouette": {
    "well_t1": {
@@ -212,8 +212,8 @@
     "w_px": 248
    },
    "well_t4": {
-    "px": 43910,
-    "h_px": 252,
+    "px": 46797,
+    "h_px": 255,
     "w_px": 440
    }
   },

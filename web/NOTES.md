@@ -14,6 +14,23 @@ am actually going to change.
 
 ---
 
+## H73 — LORE_FROZEN thicken: town_life crier/growth/market (2026-12-01 08:38 CST)
+
+Thickened three town_life pools from data/lore_lines.json (authoritative source, on main):
+
+- **crier**: 82 → 88 (+6 lines)
+- **growth**: 81 → 93 (+12 lines)
+- **market**: 81 → 87 (+6 lines)
+- **Total**: +24 lore lines
+
+All new lines sourced from lore_lines.json on main. Freeze-compliant: data only,
+no new keys, no new features, no new rendering code. All text reaches DOM via
+el()/textContent — no innerHTML.
+
+LORE_SRC_SHA: h72_e3po_dict_viewer_roll_tier_up_alt_alt2 → h73_townlife_crier6_growth12_market6
+Cache-bust: app.js v34 → v35.
+
+
 ## H72 — Dict-based E3PO lore categories (2026-12-01 07:47 CST)
 
 Wired the 3 remaining dict-based E3PO categories that need special

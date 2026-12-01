@@ -357,6 +357,14 @@ const PATRON_HEADS := [
     "The town owes these:",
 ]
 
+## B278: the head of the `!memorial` roll - the dead, named plainly, three ways. Each ends at a colon;
+## the names follow after one space. "fallen" or "dead" stays in every line so _tone() keeps it grave.
+const FALLEN_HEADS := [
+    "The fallen:",
+    "The fallen of Bellmire:",
+    "The dead of Bellmire:",
+]
+
 ## where a hero stands now, three ways. Each takes level, gold, then the floor clause.
 const CATCHUP_NOW := [
     "Stands level %d, %d gold, %s.",
@@ -1300,7 +1308,7 @@ func _memorial() -> String:
     for f: Dictionary in roster.fallen.slice(0, 5):
         bits.append("%s (lv%d, floor %d)" % [f["name"], int(f["level"]), int(f["deepest"])])
     var ep := String((roster.fallen[0] as Dictionary).get("epitaph", ""))
-    return "The fallen: " + "  -  ".join(bits) + ("  |  %s: %s" % [roster.fallen[0]["name"], ep] if ep != "" else "")
+    return _pick(FALLEN_HEADS) + " " + "  -  ".join(bits) + ("  |  %s: %s" % [roster.fallen[0]["name"], ep] if ep != "" else "")
 
 # A thank-you board, deliberately separate from the achievement boards.
 func _patrons() -> String:

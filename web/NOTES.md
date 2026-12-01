@@ -1801,3 +1801,44 @@ Added 5 event-driven pools from lore_lines.json:
 - node --check: PASS.
 
 ### Delta (app.js +204 LORE_FROZEN lines ~15KB, index.html cache-bust, NOTES.md +this entry)
+
+---
+
+## H70 — LORE_FROZEN thickening: Commander E3PO +5 event pools (batch 3)
+
+**Date**: 2026-12-01
+**Source**: data/lore_lines.json (authoritative source, already on main).
+**Freeze compliance**: Thickening only — expanding an existing lore chapter (E3PO)
+with more of its own categories. No new tabs, no new features, no new rendering logic.
+
+### What changed
+The Commander (E3PO) lore chapter previously displayed 12 of its 20+ categories.
+Added 5 more event-driven pools from lore_lines.json:
+- **e3po hurt**: 42 lines. What the Commander says when he is wounded.
+- **e3po lord_cleared**: 40 lines. When a lord is cleared from the scar.
+- **e3po lord_sighted**: 48 lines. When a lord is sighted.
+- **e3po rank_up**: 38 lines. When someone ranks up.
+- **e3po return**: 36 lines. When the Commander returns to duty.
+- Total: +204 new lore lines (~15KB).
+- loreE3po() sets array: 12→17 entries (+hurt, lord_cleared, lord_sighted, rank_up, return).
+- `LORE_SRC_SHA`: `h69_e3po_5_event_pools` → `h70_e3po_hurt_lords_rank_return`.
+- `index.html`: `app.js?v=31` → `app.js?v=32`.
+
+### How the rendering works
+- loreE3po() iterates the sets array and calls renderLorePool() for each.
+- renderLorePool() uses `day-of-epoch % pool.length` to pick lines.
+- Adding 5 new sets reuses the existing rendering path with zero code changes.
+- Each new pool renders identically to the existing ones — el() + textContent.
+
+### Security
+- No new rendering code. All 204 new strings are page-owned literals in LORE_FROZEN.
+- All values reach DOM through existing el() + textContent path.
+- innerHTML count unchanged at 14 (2 page-owned sites at :259/:305, rest are comments).
+- CSP meta unchanged. No new origins.
+- el() count: 673 (unchanged).
+- Hostile-name mock (LORE_FROZEN_MOCK) intact and unaffected.
+- No snapshot field used as URL/src/href/style.
+- .src: 2 known safe sites (BEAST_DEX const, page-constant path), unchanged.
+- node --check: PASS.
+
+### Delta (app.js +204 LORE_FROZEN lines ~15KB, index.html cache-bust, NOTES.md +this entry)

@@ -475,6 +475,197 @@ def weir(objs, D, tier=3):
 
 
 # -------------------------------------------------------- the three tiers
+# ======================================================================
+# SIGNATURE PASS (30 Nov 2026, art lane). THE MILL GRINDS GRAIN, AND YOU CAN
+# SEE WHAT GOES IN AND WHAT COMES OUT. Content names the wheel, the stone and
+# the sluice; nothing showed the grain or the flour. Wear tracks tier by COUNT,
+# TIDINESS and COLOUR: t1 slumped, patched, spilled; t2 piled and floury;
+# t3 stacked square on a timber stage, hooped casks racked on bearers.
+# All props procedural (no pack assets). Coordinates are written in the FINAL
+# frame (street wall y -4.0) and converted to the builder's body-centred frame
+# by `ofs`. Props keep to the flanks and the front strip - the back band
+# (y > +3.4) belongs to the engine's wheel and the sluice / weir.
+# ======================================================================
+SACK_RGB = {1: (0.285, 0.232, 0.150), 2: (0.400, 0.347, 0.236),
+            3: (0.520, 0.465, 0.335)}
+PATCH_RGB = (0.150, 0.118, 0.080)
+MEAL_RGB = {1: (0.560, 0.500, 0.370), 2: (0.640, 0.590, 0.450)}
+CASK_RGB = {2: (0.205, 0.148, 0.088), 3: (0.262, 0.186, 0.100)}
+
+
+def _ground1(grp):
+    bpy.context.view_layer.update()
+    mn, _mx, _ = G.world_bounds(grp)
+    for o in grp:
+        o.location = (o.location.x, o.location.y, o.location.z - mn.z)
+    bpy.context.view_layer.update()
+
+
+def _sack_up(objs, x, y, z, tier, rz=0.0, tilt=0.0, r=0.28, hh=0.50):
+    ms = L.mat_solid("wm_sack_%d" % tier, SACK_RGB[tier], 0.93, 0.0)
+    v, f = L.cone(r, r * 0.62, hh, seg=12)
+    objs.append(L.make("wm_sig_sack", L.xform(
+        v, rot=(0.0, tilt, rz), loc=(x, y, z)), f, ms))
+    v, f = L.cone(r * 0.60, r * 0.22, 0.17, seg=10)
+    objs.append(L.make("wm_sig_neck", L.xform(
+        L.xform(v, loc=(0.0, 0.0, hh - 0.02)),
+        rot=(0.0, tilt, rz), loc=(x, y, z)), f, ms))
+    if tier == 1:           # a sewn patch, a different cloth
+        mp = L.mat_solid("wm_patch", PATCH_RGB, 0.95, 0.0)
+        v, f = L.box(0.03, 0.15, 0.15)
+        objs.append(L.make("wm_sig_patch", L.xform(
+            v, loc=(x + r * 0.80, y, z + hh * 0.42)), f, mp))
+
+
+def _sack_lying(objs, x, y, z, tier, rz=0.0, sx=0.44, sy=0.27, sz=0.20):
+    ms = L.mat_solid("wm_sack_%d" % tier, SACK_RGB[tier], 0.93, 0.0)
+    v, f = L.sphere(sx, sy, sz, seg=12, rings=8)
+    objs.append(L.make("wm_sig_lsack", L.xform(
+        v, rot=(0.0, 0.0, rz), loc=(x, y, z + sz)), f, ms))
+    v, f = L.cone(sy * 0.55, sy * 0.22, 0.15, seg=10)
+    objs.append(L.make("wm_sig_lneck", L.xform(
+        v, rot=(0.0, math.pi / 2.0, rz),
+        loc=(x + math.cos(rz) * (sx - 0.04), y + math.sin(rz) * (sx - 0.04),
+             z + sz)), f, ms))
+
+
+def _meal(objs, x, y, tier, sc=1.0):
+    mc = L.mat_solid("wm_meal_%d" % tier, MEAL_RGB[tier], 0.97, 0.0)
+    for dx, dy, r, hz in ((0.0, 0.0, 0.36, 0.13), (0.28, 0.10, 0.22, 0.08),
+                          (-0.24, 0.12, 0.20, 0.07), (0.05, -0.26, 0.20, 0.06)):
+        v, f = L.sphere(r * sc, r * sc, hz * sc, seg=10, rings=6)
+        objs.append(L.make("wm_sig_meal", L.xform(
+            v, loc=(x + dx * sc, y + dy * sc, hz * sc * 0.5)), f, mc))
+
+
+def _bucket(objs, x, y, tier):
+    mw = L.mat_solid("wm_bucket", TIMBER_T1 if tier == 1 else TIMBER[tier],
+                     0.9, 0.0)
+    v, f = L.cone(0.19, 0.15, 0.30, seg=12)
+    objs.append(L.make("wm_sig_bucket", L.xform(v, loc=(x, y, 0.0)), f, mw))
+    mc = L.mat_solid("wm_meal_%d" % 1, MEAL_RGB[1], 0.97, 0.0)
+    v, f = L.cone(0.16, 0.16, 0.02, seg=12)
+    objs.append(L.make("wm_sig_bucketfill", L.xform(
+        v, loc=(x, y, 0.27)), f, mc))
+
+
+def _cask(objs, x, y, z, tier, iron):
+    mw = L.mat_solid("wm_cask_%d" % tier, CASK_RGB[tier], 0.88, 0.0)
+    mi = L.mat_solid("wm_hoop_%d" % tier,
+                     IRON if iron else DARK, 0.45, 0.65 if iron else 0.0)
+    h = 0.80
+    v, f = L.cone(0.30, 0.30, h, seg=14)
+    objs.append(L.make("wm_sig_cask", L.xform(v, loc=(x, y, z)), f, mw))
+    v, f = L.cone(0.345, 0.345, h * 0.5, seg=14)       # the belly
+    objs.append(L.make("wm_sig_belly", L.xform(
+        v, loc=(x, y, z + h * 0.25)), f, mw))
+    for zz in (0.12, 0.30, 0.52, 0.70):
+        rr = 0.352 if 0.25 < zz < 0.58 else 0.31
+        v, f = L.cone(rr, rr, 0.035, seg=14)
+        objs.append(L.make("wm_sig_hoop", L.xform(
+            v, loc=(x, y, z + zz)), f, mi))
+
+
+def _barrow(objs, x, y, tier):
+    mw = L.mat_solid("wm_barrow_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    v, f = L.box(0.62, 1.00, 0.07)                       # the tray floor
+    objs.append(L.make("wm_sig_tray", L.xform(v, loc=(x, y, 0.46)), f, mw))
+    for sx in (-0.31, 0.31):                             # tray sides
+        v, f = L.box(0.05, 1.00, 0.20)
+        objs.append(L.make("wm_sig_trayside", L.xform(
+            v, loc=(x + sx, y, 0.56)), f, mw))
+    v, f = L.box(0.62, 0.05, 0.22)
+    objs.append(L.make("wm_sig_trayend", L.xform(
+        v, loc=(x, y - 0.50, 0.57)), f, mw))
+    for sx in (-0.26, 0.26):                             # handles, rising
+        v, f = L.box(0.05, 0.90, 0.05)
+        objs.append(L.make("wm_sig_handle", L.xform(
+            v, rot=(-0.28, 0.0, 0.0), loc=(x + sx, y + 0.88, 0.48)), f, mw))
+    v, f = L.cone(0.24, 0.24, 0.06, seg=14)             # the wheel, on edge
+    objs.append(L.make("wm_sig_wheel", L.xform(
+        v, rot=(0.0, math.pi / 2.0, 0.0), loc=(x - 0.03, y - 0.52, 0.24)),
+        f, mw))
+    for sx in (-0.17, 0.17):                             # standing legs
+        v, f = L.box(0.05, 0.05, 0.46)
+        objs.append(L.make("wm_sig_leg", L.xform(
+            v, loc=(x + sx, y + 0.34, 0.23)), f, mw))
+
+
+def _stage(objs, x, yc, length, width, tier):
+    mw = L.mat_solid("wm_stage_%d" % tier, TIMBER[tier], 0.88, 0.0)
+    for dy in (-length / 2.0 + 0.2, 0.0, length / 2.0 - 0.2):
+        v, f = L.box(width, 0.14, 0.12)
+        objs.append(L.make("wm_sig_bearer", L.xform(
+            v, loc=(x, yc + dy, 0.06)), f, mw))
+    v, f = L.box(width, length, 0.06)
+    objs.append(L.make("wm_sig_deck", L.xform(v, loc=(x, yc, 0.15)), f, mw))
+    return 0.18
+
+
+def signature(objs, tier):
+    D = LEANTO_D if tier == 1 else D_MODS * GRID
+    ofs = -(FRONT_Y + D / 2.0)          # final y -> builder's body-centred y
+    made_all = []
+
+    def grp(fn, *a, **k):
+        n0 = len(objs)
+        fn(*a, **k)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+
+    if tier == 1:
+        # west: a slumped jumble - one up, one leaning on it, one fallen
+        grp(_sack_up, objs, -3.35, -2.9 + ofs, 0.0, 1, rz=0.0)
+        grp(_sack_up, objs, -3.70, -2.35 + ofs, 0.0, 1, rz=0.6, tilt=0.12)
+        grp(_sack_up, objs, -3.40, -1.60 + ofs, 0.0, 1, rz=1.0, tilt=1.25)
+        # east: a split sack and the meal spilled from it, a bucket
+        grp(_sack_up, objs, 3.45, -2.6 + ofs, 0.0, 1, rz=2.0, tilt=1.35)
+        grp(_meal, objs, 3.45, -1.95 + ofs, 1, 1.15)
+        grp(_bucket, objs, 3.35, -3.35 + ofs, 1)
+    elif tier == 2:
+        # west: a pyramid of lying sacks, 3-2-1, necks all one way
+        z0, dz = 0.0, 0.36
+        n0 = len(objs)
+        for k, n in enumerate((3, 2, 1)):
+            for i in range(n):
+                yy = -2.7 + 0.52 * i + 0.26 * k + (0.03 if (i + k) % 2 else -0.02)
+                _sack_lying(objs, -3.58, yy, z0 + dz * k, 2, rz=0.04 * (i - k))
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+        # east: a barrow with a sack in it, two flour casks beside the wall
+        n0 = len(objs)
+        _barrow(objs, 3.45, -3.0, 2)
+        _sack_lying(objs, 3.45, -2.95, 0.50, 2, rz=1.57, sx=0.40)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+        grp(_cask, objs, 3.55, -0.55, 0.0, 2, False)
+        grp(_cask, objs, 3.55, 0.25, 0.0, 2, False)
+        # flour dust on the doorstep
+        n0 = len(objs)
+        _meal(objs, -0.9, -4.45, 2, 0.8)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+    else:
+        # west: a timber loading stage, sacks laid square in even layers
+        n0 = len(objs)
+        top = _stage(objs, -3.60, -1.55, 1.80, 0.96, 3)
+        for k in range(4):
+            for i in range(3):
+                _sack_lying(objs, -3.60, -2.15 + 0.60 * i, top + 0.40 * k, 3,
+                            rz=0.0, sx=0.44, sy=0.28, sz=0.20)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+        # east: hooped casks racked on bearers, two and two, off the ground
+        n0 = len(objs)
+        top = _stage(objs, 3.60, -1.60, 2.00, 0.80, 3)
+        for i in range(3):
+            _cask(objs, 3.60, -2.25 + 0.65 * i, top, 3, True)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+    return made_all
+
+
+
 def watermill_t1(objs):
     """TIER 1 - THE RACE AND WHEEL. "A wheel in the stream and a lean-to over
     the stone. It turns when the water does."
@@ -488,7 +679,7 @@ def watermill_t1(objs):
     frame = leanto(objs, W, D, 1)
     stone = millstone(objs, 0.55, 0.20, 1)
     return {"nave_m": [W, D], "storeys": 0, "dy": FRONT_Y + D / 2.0,
-            "door_x": None, "dress": base, "lights": [],
+            "door_x": None, "dress": base + signature(objs, 1), "lights": [],
             "millstone": stone, "leanto": frame, "sluice": [], "weir": [],
             "iron": [], "plinth": [], "ground": "stone pad", "n_leaves": 0,
             "walls": "none - content's t1 has no walls",
@@ -530,7 +721,7 @@ def watermill_t2(objs):
     place("Roof_Front_Brick6", (0.0, -front, STOREY), math.pi, objs)
     sl = sluice(objs, D, 2)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
-            "door_x": DOOR_X, "dress": dress, "lights": [],
+            "door_x": DOOR_X, "dress": dress + signature(objs, 2), "lights": [],
             "millstone": [], "leanto": [], "sluice": sl, "weir": [],
             "iron": [], "plinth": [], "ground": "dirt", "n_leaves": 1,
             "walls": "uneven brick, one storey",
@@ -594,7 +785,7 @@ def watermill_t3(objs):
     H.lamp(objs, DOOR_X + 1.35, front - 0.30, PLINTH_H)
     lights = objs[lbefore:]
     return {"nave_m": [W, D], "storeys": 2, "dy": FRONT_Y + D / 2.0,
-            "door_x": DOOR_X, "dress": dress, "lights": lights,
+            "door_x": DOOR_X, "dress": dress + signature(objs, 3), "lights": lights,
             "millstone": [], "leanto": [], "sluice": [], "weir": wr,
             "iron": iron, "plinth": pl, "ground": "cut-stone plinth",
             "n_leaves": 1, "walls": "uneven brick, two storeys",

@@ -259,6 +259,14 @@ const MOUTH_IN := [
     "You are in line.",
     "Your name stands.",
 ]
+## B274: the open-seat tail of the dungeon-mouth line, for a bystander when the muster has room.
+## tools/_b11_muster.gd looks for the phrase "!delve to go with them", so every line keeps it.
+## At most 47 characters - the same ceiling as MOUTH_FULL, so the MOUTH_BUDGET worst case holds.
+const MOUTH_OPEN := [
+    "!delve to go with them.",
+    "There is room. !delve to go with them.",
+    "A place is open. !delve to go with them.",
+]
 ## B272: the oath line `!enlist` answers a new hero with. Each takes the same six arguments in the
 ## same order as the line it replaces (name, a/an, species, class, species blurb, class blurb).
 ## Every variant keeps one of the phrases snapshot_pub.gd CHRON_RULES files under "town" -
@@ -1058,7 +1066,7 @@ func _muster(user_id: String) -> String:
     elif delve_queue.size() >= QUEUE_MAX:
         out += " " + _pick(MOUTH_FULL)
     else:
-        out += " !delve to go with them."
+        out += " " + _pick(MOUTH_OPEN)
     return out
 
 ## ---------------------------------------------- S42b: THE PARTY COMMAND SURFACE (System 42b)

@@ -2097,3 +2097,65 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .qs-row.qs-expandable::after { content: "\25B8"; float: right; color: var(--teal); opacity: 0.5; font-size: 0.7rem; margin-left: 0.3rem; transition: transform 0.15s; }
 .qs-row.qs-expandable.open::after { transform: rotate(90deg); }
 .wl-onset .wl-label { color: var(--teal); }
+
+
+/* ===========================================================================
+   H76 - CSS POLISH PASS (accessibility, mobile, visual). No new data, no new
+   fetch, no CSP change, no markup change. Pure visual polish.
+   =========================================================================== */
+
+/* ---- 1. Selection colours matching the palette ----------------------------- */
+/* Dark grounds (the default): teal highlight, light parchment text. */
+::selection { background: rgba(55,199,191,.35); color: var(--parch-hi); }
+/* Parchment panels: ink text stays readable against a warmer selection. */
+.panel ::selection { background: rgba(14,106,102,.25); color: var(--ink); }
+/* Night watch: a dimmer, bluer teal so the selection doesn't blast the dark. */
+html.watch ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+
+/* ---- 2. Missing focus-visible outlines on interactive elements ------------- */
+.suggest-send:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+footer a.footer-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rail-more:focus-visible { outline: 2px solid var(--teal-br); outline-offset: -2px; }
+.chatbtn-narrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#suggestBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---- 3. Mobile safe-area insets for notch phones (env() degrades to 0) ----- */
+@supports (padding-top: env(safe-area-inset-top)) {
+  html:not(.overlay):not(.watch) .topbar { padding-top: calc(7px + env(safe-area-inset-top)); padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right)); }
+  html:not(.overlay):not(.watch) .stage-scroll > footer { padding-bottom: env(safe-area-inset-bottom); }
+  @media (max-width: 900px) {
+    html:not(.overlay):not(.watch) .topbar { padding-top: calc(6px + env(safe-area-inset-top)); padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
+    /* full-screen chat overlay respects bottom safe area */
+    html:not(.overlay):not(.watch) .app[data-chatopen="1"] .chatcol .chatrow { padding-bottom: env(safe-area-inset-bottom); }
+  }
+}
+
+/* ---- 4. Footer in night-watch mode ----------------------------------------- */
+html.watch footer { color: var(--parch-dim); opacity: .35; }
+html.watch footer a.footer-link { color: var(--parch-dim); opacity: .7; }
+html.watch footer a.footer-link:hover { color: var(--teal-br); }
+
+/* ---- 5. Mobile rail strip: thin scrollbar (matches tab-nav treatment) ------ */
+@media (max-width: 900px) {
+  html:not(.overlay):not(.watch) .rail-list {
+    scrollbar-width: thin; scrollbar-color: rgba(233,214,168,.3) transparent;
+  }
+  html:not(.overlay):not(.watch) .rail-list::-webkit-scrollbar { height: 5px; }
+  html:not(.overlay):not(.watch) .rail-list::-webkit-scrollbar-thumb { background: rgba(233,214,168,.3); border-radius: 5px; }
+  html:not(.overlay):not(.watch) .rail-list::-webkit-scrollbar-track { background: transparent; }
+}
+
+/* ---- 6. Tab bar bilateral fade on mobile scroll (JS adds .nav-scrolled) ---- */
+@media (max-width: 560px) {
+  html:not(.overlay):not(.watch) .stage-top nav.nav-scrolled {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  }
+}
+/* Short windows use the same swipe strip, so apply there too */
+@media (min-width: 561px) and (max-height: 560px) {
+  html:not(.overlay):not(.watch) .stage-top nav.nav-scrolled {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  }
+}

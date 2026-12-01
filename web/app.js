@@ -6246,6 +6246,13 @@ function setUpTabs() {
     }
   });
 
+  // H76: bilateral fade – toggle .nav-scrolled when the tab strip is scrolled
+  try {
+    navEl.addEventListener("scroll", function() {
+      navEl.classList.toggle("nav-scrolled", navEl.scrollLeft > 8);
+    }, { passive: true });
+  } catch (e) {}
+
   // Starting tab: URL hash wins (so a shared link still works), then the saved
   // choice, then the first tab. The hash and saved values are BOTH validated
   // against the whitelist above before anything is shown.

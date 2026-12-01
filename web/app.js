@@ -305,7 +305,7 @@ function renderNothing(failed) {
   box.innerHTML = failed       // page-owned strings only
     ? `<h2>The town's records are out of reach</h2><p>Nothing could be read just now. Check your connection; the page tries again every minute on its own.</p>`
     : `<h2>Bellmire has not reported in yet</h2><p>The town sends its news here while the stream's game is running. Once it does, the boards, every hero's sheet, the Guild Roll and the Fallen appear on this page.</p>`;
-  for (const id of SECTIONS) if (id !== "dice") $(id).classList.add("hide");   // the die always works
+  for (const id of SECTIONS) if (id !== "dice" && id !== "lore") $(id).classList.add("hide");   // the die + lore always work
   $("town").replaceChildren();
   $("nHeroes").textContent = "";
   $("nFallen").textContent = "";
@@ -313,6 +313,7 @@ function renderNothing(failed) {
   try { renderRail({}); } catch (e) {}
   renderCommands(null);
   renderRolls(null);
+  renderLore();
 }
 
 // ---------------------------------------------------------------- the page

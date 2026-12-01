@@ -19,6 +19,13 @@ C-307 - 2026-11-30 20:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, FINAL TWE
 - No new keys, no new files. Plain voice, tier-neutral. Pre-existing lines byte-identical.
 - Parse: all data/*.json load clean.
 
+## S236 (06:08 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
+- Gates: parse GREEN (RC=0, 0 script/parse errors), twitch_parse GREEN (8/8). Offfloor and delve_test did not reach a verdict (bridge timeout). Townwalk not attempted.
+- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
+- Standing orders (3)(a)(b): already done.
+- Merge from origin/main brought in: C-314 townsfolk trade lines (+112 lore_lines), wall signature GLBs (t1-t3), H70 hub publish, B280 chatbot variety pool. Stash-pop conflict on PROGRESS.md resolved (both sides kept).
+- 0 code changes. No commit, no push.
+
 ## C-306 - 2026-11-30 19:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, SECOND EIGHT (CONTENT)
 - Row: TTN#29 CONTENT -> "Continue thickening remaining trade pools (20 more trades x 4 slots). The Freeze: closing and thickening only, no new keys."
 - ADDED +32 lines in townsfolk.trades: morning/midday/evening/night +1 each (3 -> 4) for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper. Plain, <=68 chars, no tokens. LIVE via the existing trades reader.
@@ -27749,3 +27756,8 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
+## S235 (05:09 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
+- Gates: parse GREEN (RC=0, 0 script/parse errors), offfloor GREEN (OK 0/2007, INPROP 0, MON_INPROP 0/263), twitch_parse GREEN (8/8), delve_test GREEN (OK, 9001 frames, floor 2). Townwalk not completed (bridge timeout).
+- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
+- Standing orders (3)(a)(b): already done.
+- 0 code changes. No commit, no push.

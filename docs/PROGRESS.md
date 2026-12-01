@@ -1,4 +1,14 @@
 ## D-S225 — 2026-11-30 19:10 CT — freeze re-audit: no closeable items, standing-order backlog clear
+
+## D234 — Freeze audit (game build, 04:08 CT 1 Dec 2026)
+- Headless parse: 0 SCRIPT ERROR, 0 Parse Error
+- OFFFLOOR_VERDICT OK 0/2128 (home, 4 floors, 6919 frames, 0 INPROP, 0 MON_INPROP)
+- TWITCH_PARSE OK (8 checks)
+- DELVE_TEST OK (9001 frames, floor 2, capped)
+- Townwalk: timed out at 180s (consistent with prior QA reports)
+- Dead data: 4 non-closeable keys in lore_lines.json (lord_intros_alt, unique_intros_alt, shadow_hall, onramp) — all content-lane files, not game build owned
+- Standing orders (a)(b) confirmed done in prior cycles
+- 0 code changes
 - Freeze re-audit (3rd consecutive): dead-data steady at 3 (shadow_hall, onramp, phase2_words_alt2).
   shadow_hall needs guild+morality system (System 44), onramp needs new-player pipeline (Systems 14-17),
   phase2_words_alt2 is intentionally dead (comment-only at delve.gd:4460). None closeable.

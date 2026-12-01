@@ -14,23 +14,6 @@ am actually going to change.
 
 ---
 
-## H75 — disaster begin_alt/pass_alt + wandering_boss _alt arrays (1 Dec 2026)
-
-**Lore thicken — 867 new lines from source.**
-
-- Added `begin_alt` (30 lines each × 13 disasters = 390) and `pass_alt` (30 × 13 = 390)
-  arrays to every disaster in LORE_FROZEN — alternative beginning and ending descriptions.
-- Added `appears_alt` (29), `while_alt` (29), `cleared_alt` (29) arrays to wandering_boss.
-- Rendering: disaster cards now show "Other beginnings" and "Other endings" sections via
-  loreSubhead + loreLines. Wandering boss card shows "Other sightings", "While it roams",
-  "How it falls" sections.
-- All text rendered through loreLines() → el()/textContent (XSS-safe).
-- LORE_SRC_SHA updated to `h75_disaster_alts_wb_alts`.
-- Cache-bust v36 → v37.
-- app.js grew ~63 KB (621→684 KB).
-- Security: innerHTML count unchanged (2 page-owned + 12 comments), CSP intact,
-  no snapshot→URL/src/href/style, LORE_FROZEN JSON valid.
-
 ## H74 — LORE_FROZEN thicken: disaster.during ×13 pools (2026-12-01 09:38 CST → committed 11:35 CST)
 
 Thickened all 13 disaster.during LORE_FROZEN pools from data/lore_lines.json (authoritative source, on main):

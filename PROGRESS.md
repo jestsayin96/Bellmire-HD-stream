@@ -1,3 +1,11 @@
+S242 - 2026-12-01 13:0x CT - WELL_T4 FOUNTAIN WIRING (GAME BUILD)
+- Row: TTN#46 GAME BUILD -> "continue freeze audit / dead data cleanup. Art wiring for well_t4 fountain."
+- Merged origin/main (resolved conflicts: WORK_PLAN TTN#46, PROGRESS, web/index.html theirs).
+- WIRED well_t4 (fountain of the square, art stage 5): scripts/town.gd _show_well_tier cap raised from 3 to stage-aware mapping (mcap=4 when stage>=5, else 3). Basin (L9, stage 4) keeps t3; Fountain (L12, stage 5) gets t4. Comment updated t1..t3 -> t1..t4.
+- Clearance: t4 is 4.48m x 4.48m x 2.17m vs t3 2.52m x 2.52m x 1.64m. WELL_TIER_SCALE stays 1.0 (art contract: 1:1 to Knight body). Footprint growth is intentional per art doc (GROWTH = free). Visual clearance against neighbours needs an in-engine check with the town running at L12 (not achievable headless).
+- Dead data: 5 steady (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). No change from TTN#46.
+- Gates: parse 0 errors, twitch_parse OK 8/8. offfloor/delve_test/townwalk no verdict (known bridge pattern, 10+ consecutive runs).
+
 ## TTN#46 (12:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 59, dead-data 5
 - Merged hub H76: CSS polish pass (selection colours, focus-visible outlines, mobile safe-area insets, night-watch footer, mobile rail strip scrollbar, bilateral tab fade). +71/-2 in web/. Cache-bust style.css v22, app.js v38.
 - Merged content C-320: townsfolk remember pools +24 (2→3 per entry across 24 entries), cast barks +4 (elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed). +64/-29 in lore_lines.json.

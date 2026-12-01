@@ -2033,3 +2033,27 @@ Added the final 5 simple-array pools from lore_lines.json:
 - CSP meta: strict, unchanged
 - Test hooks: state + mock params present
 - No new data, no new fetch, no CSP change, no markup change. Pure CSS.
+
+## H79 — CSS polish pass 4: reduced-motion bar transitions, scrollbar-gutter, tab touch-action, accent-color (2026-12-01 15:43 CST)
+
+Non-lore CSS-only polish. No markup change, no app.js change, no new data, no CSP change.
+
+1. **`prefers-reduced-motion: reduce` for bar/arrow transitions** — The `.4s` width
+   transitions on `.hpfill`, `.xpfill` and `.growfill` (HP, XP and town growth bars) are
+   actual movement. Under the user's "reduce motion" preference they now snap instead of
+   sliding. Same for the `.15s` rotation on expand arrows (`.sp-expandable::after`,
+   `.qs-row.qs-expandable::after`) and the rail-toggle chevron.
+2. **`scrollbar-gutter: stable` on `.stage-scroll`** — Prevents content from shifting
+   sideways when switching between tabs whose content is longer (scrollbar visible) or
+   shorter (scrollbar hidden).
+3. **`touch-action: pan-x` on the tab strip (≤560 px)** — Below 561 px the tab nav
+   scrolls horizontally. `touch-action: pan-x` avoids accidental vertical scroll conflicts
+   when swiping the tab strip on touchscreens.
+4. **`accent-color: var(--teal)`** — Native form controls (checkboxes, radios, range
+   sliders) will match the teal accent instead of defaulting to the browser's blue.
+5. **`color-scheme: dark light` on `:root`** — The `<meta>` was already set (H78), but
+   CSS-level features (system colors like `Canvas`/`CanvasText`, form control rendering in
+   stylesheets) also need the property on the root element.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched. Cache-bust: style.css v24 → v25.
+app.js unchanged (v38).

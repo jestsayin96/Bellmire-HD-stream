@@ -2295,3 +2295,46 @@ html.watch .plain ::selection { background: rgba(55,199,191,.22); color: var(--p
    disabled), but .chatsend:disabled already has cursor: default. Ensure
    ALL disabled buttons across the page consistently show not-allowed. */
 button:disabled { cursor: not-allowed; }
+
+/* ===========================================================================
+   H79 - CSS POLISH PASS 4 (reduced-motion bar/arrow transitions,
+   scrollbar-gutter, tab touch-action, accent-color, color-scheme property).
+   No new data, no new fetch, no CSP change, no markup change. Pure visual
+   polish.
+   =========================================================================== */
+
+/* ---- 1. Reduced-motion: snap HP/XP/town-status bar widths ----------------
+   The .4s width transitions on health, XP and town-status bars are actual
+   movement; under "reduce" they snap instead of sliding. The .15s rotation
+   on expand arrows and the rail-toggle chevron are also transforms. */
+@media (prefers-reduced-motion: reduce) {
+  .hpfill, .xpfill, .growfill { transition: none; }
+  .rail-toggle svg { transition: none; }
+  .sp-expandable::after, .qs-row.qs-expandable::after { transition: none; }
+}
+
+/* ---- 2. Scrollbar-gutter stability on stage-scroll -----------------------
+   When tab content changes from long (scrollbar) to short (no scrollbar),
+   the content shifts sideways. scrollbar-gutter: stable reserves the
+   scrollbar width permanently so the layout stays put. */
+html:not(.overlay):not(.watch) .stage-scroll { scrollbar-gutter: stable; }
+
+/* ---- 3. Touch-action on the tab swipe strip (narrow viewports) -----------
+   Below 561 px the tab nav scrolls horizontally. touch-action: pan-x
+   prevents accidental vertical scroll conflicts when swiping tabs on
+   mobile. Above 561 px the nav wraps, so no touch constraint needed. */
+@media (max-width: 560px) {
+  html:not(.overlay):not(.watch) .stage-top nav { touch-action: pan-x; }
+}
+
+/* ---- 4. accent-color: teal -----------------------------------------------
+   Native form controls (checkboxes, radios, range sliders, progress bars)
+   that the page may render in the future will match the teal accent
+   automatically instead of defaulting to the browser's blue. */
+:root { accent-color: var(--teal); }
+
+/* ---- 5. color-scheme property on :root -----------------------------------
+   The <meta name="color-scheme"> tells the browser the page is dark-themed
+   but CSS-level features (system colors like Canvas/CanvasText, form control
+   rendering in stylesheets) also need the property on the root element. */
+:root { color-scheme: dark light; }

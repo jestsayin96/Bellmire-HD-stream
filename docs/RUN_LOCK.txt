@@ -40,3 +40,9 @@ IDLE 2026-11-30T20:55:13-06:00 - HUD: headless log capture, 0 code changes
 
 RUNNING 2026-11-30T21:08:43-06:00 (game build)
 IDLE 2026-11-30T21:17:00-06:00 - S227 action-queue polling verified complete, 16/16 test, 0 code changes
+
+RUNNING 2026-11-30T21:46:24-06:00 (chat bot) finish by 21:50
+IDLE 2026-11-30T21:48:55-06:00 - chat bot B274 MOUTH_OPEN pool: L14 38/38, B11 21/22 (set-out pool flake, not mine)
+
+RUNNING 2026-12-01T00:09:00-06:00 (game build)
+IDLE 2026-12-01T00:25:35-06:00 - game build S230

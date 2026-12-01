@@ -529,6 +529,20 @@ const REPAIR_QUOTE := [
     " - mending costs %d gold (!repair)",
 ]
 
+## B277: the opening of `!weapon` and `!armour`. Each takes the same arguments in the same order as the
+## line it replaces: weapon = name, piece, band, tier name, tier, dice; armour = name, piece, band, tier
+## name, tier, AC. Every line names the hero, the piece, its band and tier, and the number - nothing more.
+const WEAPON_CARRIES := [
+    "%s carries %s  |  %s, %s (tier %d)  |  %s",
+    "%s bears %s  |  %s, %s (tier %d)  |  %s",
+    "%s wields %s  |  %s, %s (tier %d)  |  %s",
+]
+const ARMOUR_WEARS := [
+    "%s wears %s  |  %s, %s (tier %d)  |  AC %d",
+    "%s is armoured in %s  |  %s, %s (tier %d)  |  AC %d",
+    "%s is clad in %s  |  %s, %s (tier %d)  |  AC %d",
+]
+
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
     return pool[randi() % pool.size()]
@@ -1443,7 +1457,7 @@ func _weapon_line(user_id: String) -> String:
     var wp := Gear.weapon_piece(roster.weapon_piece_id(h))
     if wp.is_empty() or int(h.get("weapon", 0)) <= 0:
         return _pick(BARE_HANDS) % h["name"]
-    return "%s carries %s  |  %s, %s (tier %d)  |  %s" % [
+    return _pick(WEAPON_CARRIES) % [
         h["name"], wp["name"], _band(String(wp.get("rarity", "common"))),
         wp.get("tier_name", "steel"), int(wp.get("tier", h.get("weapon", 0))), roster.dice_str(h)]
 
@@ -1454,7 +1468,7 @@ func _armour_line(user_id: String) -> String:
     var ap := Gear.armour_piece(Gear.armour_id(h))
     if ap.is_empty():
         return "%s wears %s  |  AC %d" % [h["name"], roster.armour_name(h), roster.armour_class(h)]
-    return "%s wears %s  |  %s, %s (tier %d)  |  AC %d" % [
+    return _pick(ARMOUR_WEARS) % [
         h["name"], ap["name"], _band(String(ap.get("rarity", "common"))),
         ap.get("tier_name", "cloth"), int(ap.get("tier", h.get("armour", 0))), roster.armour_class(h)]
 

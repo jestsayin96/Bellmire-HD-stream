@@ -1488,6 +1488,50 @@ func _hub() -> String:
         return _pick(NO_HUB)
     return _pick(HUB_LINES) % u
 
+## B287 (supervisor directive 17:40 CT 1 Dec, CHAT BOT row: hub announcement integration). NOT A
+## COMMAND AND NO NEW SURFACE: nothing here is typed by a viewer. When the engine finishes an
+## action that came from the hub's queue, it calls hub_announce() and BellmireBro says it in chat
+## the way he says a chat command's result. `!hub` already existed (B266) - nothing was added there.
+## Plain and short, one fact: who, what, and that it was the hub. The "[Hub]" mark is the
+## directive's own format. Every line takes ONE %s, the viewer's name, run through safe_word().
+## An action the table does not know says nothing (empty string), never a half line.
+const HUB_DONE := {
+    "enlist": [
+        "[Hub] %s enlisted on the hub.",
+        "[Hub] %s took the oath on the hub.",
+        "[Hub] %s signed the roll on the hub.",
+    ],
+    "quest": [
+        "[Hub] %s took a quest on the hub.",
+        "[Hub] %s took a notice off the board on the hub.",
+        "[Hub] %s accepted a quest on the hub.",
+    ],
+    "equip": [
+        "[Hub] %s changed kit on the hub.",
+        "[Hub] %s changed gear on the hub.",
+        "[Hub] %s re-armed on the hub.",
+    ],
+    "sell": [
+        "[Hub] %s sold at the counter on the hub.",
+        "[Hub] %s sold to the counter on the hub.",
+        "[Hub] %s sold a piece on the hub.",
+    ],
+}
+
+## the line for one finished hub action; "" when the viewer's name or the action leaves nothing
+static func hub_line(viewer: String, action: String) -> String:
+    var pool: Variant = HUB_DONE.get(action.strip_edges().to_lower(), [])
+    var who := safe_word(viewer)
+    if who == "" or typeof(pool) != TYPE_ARRAY or (pool as Array).is_empty():
+        return ""
+    return safe_line(_pick(pool as Array) % who)
+
+## say it in chat: the one call the game build makes per processed hub action. Goes out through
+## _reply, so it gets the same declaw/cap and the same twitch_reply signal as any chat answer.
+func hub_announce(viewer_login: String, display: String, action: String) -> String:
+    var line := hub_line(display if display != "" else viewer_login, action)
+    return _reply("hub", display, viewer_login, line) if line != "" else ""
+
 ## D57: the counter pays SELL_BACK (0.4) of shop cost, per item. Said in words here so
 ## chat and the hub quote the same number; the rows themselves are the hub's.
 ## B67 (supervisor 19:28, item 1 of three): the named steel a hero carries and its step on

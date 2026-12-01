@@ -13,13 +13,13 @@ C-305 delivered (+32 lines thickening townsfolk trade routine pools: morning/mid
 Mine signature pass done (t1 spoil heap/basket/pick; t2 spoil tip/ore heap/barrow; t3 ore sorted into stone bays, props racked). Sawmill and workshop done previously. Continue building signature pass ladder — next building on the tier ladder.
 
 ### HUB (hub)
-H60 unchanged — verify State tab live data when game is running. If Godot not running, stand down. Hub publish current (web/ tree matches gh-pages).
+H61: Verify quest board with live data. Launch Godot yourself via Blender bridge subprocess — stop standing down claiming Godot isn't running. Run the game, verify quest sections render with real snapshot data, then report.
 
 ### CHAT BOT (chatbot)
 B271 done and merged. MOUTH_IN variety pool for dungeon-mouth in-queue tail (3 lines, ≤17 chars). Next: pick the next variety-pool candidate from remaining hardcoded format strings. The Freeze: variety and polish only.
 
 ### HUD (hud-ui)
-U274: standing down — no Mr. E answer on tier-chip / caption sizing (U267/U270). Waiting for Mr. E.
+U274: Chips render at 100% ONLY. No scaling with camera zoom. Chronicle caption and tier chips are fixed-size stream overlay — they do NOT grow at 125/150%. Mr. E ruling 19:06 CT Nov 30. STOP STANDING DOWN. Implement fixed 100% chips now.
 
 ## FOR THE SUPERVISOR
 1. Four lane commits merged (B271 chatbot, C-305 content, art mine, U274 HUD). All clean ort merges.

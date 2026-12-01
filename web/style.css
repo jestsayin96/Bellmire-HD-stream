@@ -242,6 +242,9 @@ nav button .n { color: var(--teal-br); font-weight: 500; margin-left: 5px; }
    (empty / failed states) still wins visually, which is honest: when the town
    has not reported in, clicking Boards still shows only the big-msg banner. */
 [role="tabpanel"] { outline: none; }
+[role="tabpanel"]:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
+}
 [role="tabpanel"]:not(.active) { display: none; }
 /* Reduced motion: no new transitions were introduced here, but belt-and-braces -
    the nav itself keeps its `backdrop-filter` and nothing else animates. */
@@ -1025,7 +1028,9 @@ html.overlay #bands { display: none !important; }
   background: var(--teal); color: #0a1413; border-color: var(--teal);
 }
 .wrap[data-tabbed="1"] nav a[aria-selected="true"] .n { color: #0a1413; }
-.wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible { outline: none; }
+.wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
+}
 .wrap[data-tabbed="1"] main > section[role="tabpanel"] { scroll-margin-top: 60px; }
 
 /* H14: the Earlier divider and day dividers in the chronicle */
@@ -1269,7 +1274,13 @@ html.overlay .away, html.overlay .ctools, html.overlay .cmoment { display: none;
 .ftext { color: var(--ink); font-weight: 600; min-width: 0; }
 .fsub { color: var(--ink-soft); font-size: .82rem; }
 .finder-hit { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
-@media (max-width: 520px) { .finder-label { display: none; } }
+/* At narrow widths the label text is hidden visually but stays accessible
+   to screen readers — sr-only, not display:none. */
+@media (max-width: 520px) {
+  .finder-label { position: absolute !important; width: 1px; height: 1px;
+    margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0; }
+}
 
 /* ======================================================= H25 night watch
    One class on <html> (app.js applyWatch). The page is left open beside a bright stream for hours,
@@ -1827,7 +1838,9 @@ html:not(.overlay):not(.watch) .stage-top nav {
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 8px 14px; border-radius: 8px;
   background: var(--teal-br); color: #0a1413; font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 8px; }
-html:not(.overlay):not(.watch) .stage-scroll:focus-visible { outline: none; }
+html:not(.overlay):not(.watch) .stage-scroll:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.25);
+}
 html:not(.overlay):not(.watch) .stage-top nav { scrollbar-width: none; }
 
 /* ===========================================================================
@@ -2236,6 +2249,41 @@ html.watch footer a.footer-link:hover { color: var(--teal-br); }
    source order). Raise the watch variant so it wins everywhere. */
 html.watch .panel ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
 html.watch .plain ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+
+/* ---- 6. Increased-contrast preference ------------------------------------
+   Respects the user's OS "increase contrast" setting (macOS, Windows).
+   Strengthens borders, dims become full-contrast, and focus rings widen.
+   Distinct from forced-colors: colours remain ours, just punchier. */
+@media (prefers-contrast: more) {
+  :root {
+    --edge:   #8a5a2c;
+    --edge-2: rgba(138,90,44,.65);
+    --ink-soft:#4b351f;
+    --parch-dim:#dbc494;
+  }
+  .panel, .plain {
+    border-width: 2px;
+  }
+  .chip {
+    border-width: 2px;
+  }
+  nav button[role="tab"] {
+    border-width: 2px;
+  }
+  .find:focus {
+    box-shadow: 0 0 0 4px rgba(35,166,160,.35);
+  }
+  [role="tabpanel"]:focus-visible {
+    box-shadow: inset 0 0 0 3px rgba(35,166,160,.5);
+  }
+  .skip-link:focus {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+  .note, .eyebrow, .title small {
+    opacity: 1;
+  }
+}
 
 /* ---- 4. Suggestion textarea max-height -----------------------------------
    resize: vertical without a cap lets a user drag the textarea beyond the

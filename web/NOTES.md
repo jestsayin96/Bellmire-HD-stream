@@ -14,6 +14,29 @@ am actually going to change.
 
 ---
 
+## H78 — Accessibility polish pass 3: prefers-contrast, finder label, focus rings (2026-12-01 14:38 CST)
+
+Non-lore accessibility and visual polish.
+
+1. **`<meta name="color-scheme" content="dark light">`** — Tells browsers the page is
+   dark-themed, so scrollbars, form controls and auto-fill styling match the dark ground.
+2. **Finder label narrow-width fix** — At ≤520 px the "Find" label was `display: none`,
+   which hid it from screen readers too. Now sr-only (visually hidden, still accessible).
+3. **Tabpanel `:focus-visible` replacement** — `[role="tabpanel"]` and
+   `.wrap[data-tabbed="1"] … tabpanel` both had `outline: none` with no visible substitute.
+   Added inset `box-shadow` (2 px teal at 35% alpha) so keyboard users see which panel
+   has focus.
+4. **Stage-scroll `:focus-visible`** — Same treatment (2 px inset teal at 25% alpha).
+5. **`@media (prefers-contrast: more)`** — Respects the OS "increase contrast" preference
+   (macOS, Windows). Strengthens `--edge` and `--edge-2` borders, promotes `--ink-soft` to
+   full-contrast, brightens `--parch-dim`, widens focus rings, thickens chip/tab/panel
+   borders to 2 px, removes opacity on `.note`/`.eyebrow`/`.title small`, and adds an
+   outline ring on `.skip-link:focus`.
+
+No lore, no new features, no new keys. No innerHTML changes. No snapshot→URL/src/href/style.
+CSP untouched. Cache-bust: style.css v23 → v24. app.js unchanged (v38).
+
+
 ## H75 — disaster begin_alt/pass_alt + wandering_boss _alt arrays (1 Dec 2026)
 
 **Lore thicken — 867 new lines from source.**

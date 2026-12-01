@@ -1,3 +1,13 @@
+## TTN#48 (14:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 61, dead-data 5
+- Merged hub FF H78: accessibility polish pass 3 (prefers-contrast media query, color-scheme meta, finder label sr-only, tabpanel focus-visible box-shadow, stage-scroll focus). +76/-4 in web/. Cache-bust style.css v23→v24. app.js unchanged (v38).
+- Merged content ort C-321: thicken remember pools (+20 lines across 10 townsfolk, 2→3 per milestone) and gate/bridge/docks calls (+9 lines). +67/-31 in lore_lines.json. JSON valid.
+- Merged art ort: fountain L12 clearance proof — t4 well clears market by 6.66m, nearest stall carve by 8.66m. Plan/3q/side renders, squareclear.py measurement tool. +155/-0, 6 new files. No glb change, no wiring.
+- Merged hud-ui ort: HUD stand-down docs (no concrete HUD item, freeze, parse clean). docs/WORK_PLAN.md conflict resolved (kept TTN#47 current plan over stale hud sync). +6/-0 in docs/.
+- Skipped bot/laptop merge: zero new files, all commits are syncs/merges of main already on main. No content to merge.
+- Hub publish 61: H78 accessibility polish pass 3. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 14 (unchanged), eval 0, Function 0, CSP strict, no snapshot→URL/src/href/style).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 201 keys.
+- PROGRESS.md +N/-0 maintained. gh-pages 31f6e654→234088d0, tree 9ae4e46b.
+
 ## TTN#47 (13:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 60, dead-data 5
 - Merged hub FF H77: CSS polish pass 2 (print stylesheet, forced-colours, night-watch selection fix, textarea max-height, disabled-button cursor). +120/-1 in web/. Cache-bust style.css v22→v23. app.js unchanged (v38).
 - Merged art ort: fountain of the square pass 2 (real lettering on plaque, fuller blooming jet). well_t4.glb 144KB→347KB. 5 renders updated. fountainbuild.py +57/-3. t3 glb unchanged.
@@ -27853,3 +27863,8 @@ renders/town_progression/ (overview_lv04, overview_lv08, overview_lv12, well_t4_
 Tool script: tools/_s244_town_progression.gd (extends SceneTree, follows _s177 pattern).
 Gates: green per S243 (1h ago), no game code changed. Dead data 5 — non-closeable.
 **Result**: 5 screenshots committed. Town visually distinct across tiers. Well T4 clears at L12.
+## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
+- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
+- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.

@@ -27681,3 +27681,9 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Headless --quit-after 300 on bellmire-hud: 0 SCRIPT ERROR / 0 Parse Error (only MI_*.tres invalid-UID warnings). Windowed renders from 82023e2d stand (LV8@150 worst case clean).
 - Lock: RUNNING/IDLE written twice, both inside :52-:07, released 20:55:13-06:00.
 - Team lead: please merge hud-ui 82023e2d and tick U274.
+
+## C-308 (21:3x CT 30 Nov) - content: district_life thickened 3 -> 4 per slot
+- TAKE THIS NEXT gave no open content item (C-307 closed the 28 trades; Freeze = closing and thickening only). Per standing order 3 took backlog 1, town growth text.
+- town_buildings.district_life: +1 line in every district x tier slot (8 districts x 3 tiers = +24 lines, 72 -> 96). No new pool keys, no new data file. Added _note_c308.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
+- Wiring: none new. district_life is still read by nothing; the existing pool simply has a fourth line per slot.

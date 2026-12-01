@@ -18975,136 +18975,160 @@
         "1": [
           "The clerk's ink froze. He wrote with charcoal and nobody noticed.",
           "One guard at the Hall door. He knows everyone and waves them through.",
-          "The Chief's dog lies across the threshold. Step over it."
+          "The Chief's dog lies across the threshold. Step over it.",
+          "The roof leaks over one corner of the Hall. They have put a bucket there."
         ],
         "2": [
           "A ledger sits open on a desk. The desk has a drawer now, and a lock.",
           "The clerk counts heads at the gate. He writes slowly and means it.",
-          "Footsteps on flagstone. The Hall has a floor, and you can hear who is coming."
+          "Footsteps on flagstone. The Hall has a floor, and you can hear who is coming.",
+          "The gate has a bell now. The clerk looks up when it rings."
         ],
         "3": [
           "Sealed letters go out with the morning rider. The wax is still warm.",
           "The steward's boy sweeps the Close at first light. He is thorough about corners.",
-          "A lamp burns in the Hall all night. The Chief reads late."
+          "A lamp burns in the Hall all night. The Chief reads late.",
+          "The Hall doors are oiled. Nobody hears them open any more."
         ]
       },
       "temple": {
         "1": [
           "The bell has no clapper. The sexton hits it with a stone and it carries.",
           "Herbs dry on the almshouse fence. The sick get broth and a blanket.",
-          "The graveside is unmarked. Somebody put a cairn there anyway."
+          "The graveside is unmarked. Somebody put a cairn there anyway.",
+          "Two candles at the altar. One of them is a stub."
         ],
         "2": [
           "Candles in jars along the aisle. The wax lasts longer than the wick.",
           "The almshouse roof holds. The beds are straw, but they are dry straw.",
-          "A boy sweeps the chapel step each morning. He has been told it matters."
+          "A boy sweeps the chapel step each morning. He has been told it matters.",
+          "The font is cut from one stone. It does not leak."
         ],
         "3": [
           "The lamps along the Close burn fish oil now. The smell is worth the light.",
           "The bell has a rope and a schedule. The sexton keeps both.",
-          "The graveyard wall is mortared. Names go on the stones, not just cairns."
+          "The graveyard wall is mortared. Names go on the stones, not just cairns.",
+          "The chapel bell is tuned. Even the tavern knows the hour."
         ]
       },
       "garrison": {
         "1": [
           "The watch sleeps in shifts under a tarp. Nobody sleeps well.",
           "One sword between four guards. They share it by the week.",
-          "The training yard is a patch of mud with a post in it."
+          "The training yard is a patch of mud with a post in it.",
+          "The watch eats standing up. The pot is never full."
         ],
         "2": [
           "Boots dry on a rack by the barracks fire. The rack is new.",
           "The armoury has a padlock. The sergeant wears the key on a cord.",
-          "A roster is nailed to the wall. The names are spelled differently each time."
+          "A roster is nailed to the wall. The names are spelled differently each time.",
+          "A bench by the barracks door. The old guard sits there and corrects everyone."
         ],
         "3": [
           "The watch changes at the bell. The old watch salutes, and the new watch salutes back.",
           "Arrows are counted out and counted in. The fletcher keeps a tally.",
-          "The yard has sand. Nobody misses the mud."
+          "The yard has sand. Nobody misses the mud.",
+          "Spears stand in a rack, heads up, shafts oiled. A guard checks them twice."
         ]
       },
       "mill": {
         "1": [
           "Flour on everything. The miller's cat is white and was not born so.",
           "The wheel jams on the hour. The miller hits it with a plank and it turns.",
-          "Grain goes in wet and comes out gritty. It is still ground."
+          "Grain goes in wet and comes out gritty. It is still ground.",
+          "The millstone is chipped. The flour has grit in it and the bread gets the blame."
         ],
         "2": [
           "A second stone in the mill. The queue at the door is half what it was.",
           "The granary has a cat on duty. Mice are fewer. The cat is fatter.",
-          "Sacks are stacked to the beam. The miller counts them by feel in the dark."
+          "Sacks are stacked to the beam. The miller counts them by feel in the dark.",
+          "Carts queue at the mill gate. The miller takes them in order."
         ],
         "3": [
           "The mill runs all day and half the night. The wheel is greased on a schedule.",
           "Flour is weighed, bagged and stamped. The baker takes delivery at dawn.",
-          "The granary is dry, ratted and locked. The key is with the reeve."
+          "The granary is dry, ratted and locked. The key is with the reeve.",
+          "The millrace runs clear. The miller's boy skims the leaves each morning."
         ]
       },
       "craft": {
         "1": [
           "Smoke and sparks. The smith's neighbours have learned to keep buckets full.",
           "A potter turns a lump on a flat stone. It is roughly a bowl.",
-          "Nails, hinges, a bent hook straightened. That is the day."
+          "Nails, hinges, a bent hook straightened. That is the day.",
+          "A bucket of water beside every forge. They use it more than they say."
         ],
         "2": [
           "An apprentice works the bellows and watches the fire. He has been told not to blink.",
           "The tanner's yard smells from two streets away. Nobody visits by choice.",
-          "Chisels are sharpened at first light. The noise wakes the lane."
+          "Chisels are sharpened at first light. The noise wakes the lane.",
+          "The cooper rolls barrels down the lane. People step aside and say nothing."
         ],
         "3": [
           "The guild marks its wares. A stamp means somebody stands behind the work.",
           "Smoke is thinner now. The chimney draws properly and the lane breathes.",
-          "Finished goods hang in the window. The craft quarter sells what it makes."
+          "Finished goods hang in the window. The craft quarter sells what it makes.",
+          "Signs hang over every door in the craft quarter. Most are painted. A few are gilded."
         ]
       },
       "market": {
         "1": [
           "Three stalls on the green. The prices are what the seller says they are.",
           "A farmer's cart, a sack of turnips, a argument about weight. Market day.",
-          "Somebody is selling eggs from a basket. The hens are under the cart."
+          "Somebody is selling eggs from a basket. The hens are under the cart.",
+          "A man sells string by the yard. He measures it against his arm."
         ],
         "2": [
           "Scales at the market gate. The weights are checked once a month.",
           "Strangers come to trade on market days. They bring salt, and they bring news.",
-          "The awnings go up at dawn and come down at dusk. Rain is somebody else's problem."
+          "The awnings go up at dawn and come down at dusk. Rain is somebody else's problem.",
+          "A tally stick hangs at every stall. Debts are cut into it and not forgotten."
         ],
         "3": [
           "A price board at the gate. Chalk on slate, wiped and rewritten each morning.",
           "Caravans stop overnight. The yard has a trough, a fence and a watchman.",
-          "The counting house lamp burns past midnight on market days."
+          "The counting house lamp burns past midnight on market days.",
+          "The stalls have numbers now. The reeve walks the rows and collects."
         ]
       },
       "homes_s": {
         "1": [
           "Smoke from every chimney and none of them draw well.",
           "A child chases a chicken down the lane. The chicken is winning.",
-          "Wash on a line between two huts. It will not dry today."
+          "Wash on a line between two huts. It will not dry today.",
+          "Mud to the ankle after rain. The lane has no other name."
         ],
         "2": [
           "A fence between neighbours. The first fence was an argument. The second was an agreement.",
           "Kitchen gardens in the back lots. Cabbages, mostly. Some beans.",
-          "A woman sweeps her threshold and nods to the one across the lane doing the same."
+          "A woman sweeps her threshold and nods to the one across the lane doing the same.",
+          "One well shared between six households. They have agreed on a rota."
         ],
         "3": [
           "Window boxes along the lane. Somebody planted herbs. Somebody else planted flowers.",
           "A cobbled path joins the south lanes to the square. Feet stay dry now.",
-          "Children play in the lane after supper. The lamplighter tells them to move."
+          "Children play in the lane after supper. The lamplighter tells them to move.",
+          "The south lane has drains. Nobody thanks the drains, and nobody wades."
         ]
       },
       "homes_w": {
         "1": [
           "The west huts catch the wind off the river. The doors face away from it.",
           "A dog barks at the ferry. The ferry has not come today.",
-          "Firewood stacked against every wall. It is never enough."
+          "Firewood stacked against every wall. It is never enough.",
+          "Nets hang to dry on every fence. The huts smell of river."
         ],
         "2": [
           "Shutters on the west lane now. The wind comes through the gaps, not the holes.",
           "The mill pond is upstream. The wash water is downstream. Everybody knows which is which.",
-          "Somebody has planted a willow by the path. It is thin and leans."
+          "Somebody has planted a willow by the path. It is thin and leans.",
+          "A plank walk crosses the wet patch. The planks are still pale."
         ],
         "3": [
           "The west lane is sheltered. The willow grew and somebody put a bench under it.",
           "Smoke from the mill and the smell of bread. The west lane eats well.",
-          "A footbridge links the west lane to the market. The carpenter built it on a Sunday."
+          "A footbridge links the west lane to the market. The carpenter built it on a Sunday.",
+          "Lamps hang along the west lane. The ferryman uses them to find his way home."
         ]
       }
     },
@@ -22577,5 +22601,6 @@
   "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note.",
   "_note_c304": "C-304: +24 onset lines in town_buildings.weather_life.onset (rain/overcast/clear/clearing x tier 1-3, +2 each, no tokens), LIVE through web/app.js weather_life reader. Thickening under The Freeze, no new keys besides this note; nobody wires this note.",
   "_note_c305": "C-305: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for ferryman, fishwife, reed_cutter, farmer, well_keeper, herder, baker, miller (3 -> 4). Existing keys only. Plain text, no tokens.",
-  "_note_c306": "C-306: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper (3 -> 4). Existing keys only. Plain text, no tokens."
+  "_note_c306": "C-306: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper (3 -> 4). Existing keys only. Plain text, no tokens.",
+  "_note_c308": "C-308 / town-first, Freeze thickening: district_life now FOUR lines per district per tier (+24 lines, 72 -> 96), one added to every slot. No new pool keys. Same plain voice; tier 1 patched, tier 3 paid for. Dead until wired, on purpose. READ BY: nothing yet."
 }

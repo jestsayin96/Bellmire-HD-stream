@@ -11111,22 +11111,26 @@
         "morning": [
           "Checks the ferry rope for fray before the first crossing.",
           "Bails last night's rain out of the flat boat.",
-          "Wipes the rope-burn from his palms and thumbs the knot."
+          "Wipes the rope-burn from his palms and thumbs the knot.",
+          "Pulls the flat boat off the mud and finds a new crack in the plank."
         ],
         "midday": [
           "Poles a cartload of turnips over, muttering the whole way.",
           "Eats cold barley by the landing, one eye on the far bank.",
-          "Tells a passenger the ford is shallow. It is not."
+          "Tells a passenger the ford is shallow. It is not.",
+          "Waits on the landing for a second passenger so the crossing pays."
         ],
         "evening": [
           "Ties the ferry up and counts the day's coppers twice.",
           "Sits on the jetty, feet dangling, naming the fish he missed.",
-          "Hauls the flat boat up on the mud and checks the plank."
+          "Hauls the flat boat up on the mud and checks the plank.",
+          "Coils the rope wet and hangs it where the damp can't reach the knot."
         ],
         "night": [
           "Sleeps in the boat so the river never forgets him.",
           "Hangs a lantern at the landing for anyone still out on the road.",
-          "Rows nobody anywhere, to keep the oars from forgetting."
+          "Rows nobody anywhere, to keep the oars from forgetting.",
+          "Listens to the current at the landing and shuts the lantern door."
         ]
       },
       "fishwife": {
@@ -11143,22 +11147,26 @@
         "morning": [
           "Guts the morning catch on the landing stones, gulls circling.",
           "Chalks the day's prices on a slate and underlines the carp twice.",
-          "Lays out the catch in rows, biggest at the front."
+          "Lays out the catch in rows, biggest at the front.",
+          "Lays the night's catch out on wet reeds and shoos the gulls."
         ],
         "midday": [
           "Hawks trout across the market, voice like a rusty hinge.",
           "Argues a copper off a cheese-monger, and wins.",
-          "Sells a perch and swears it is a pike."
+          "Sells a perch and swears it is a pike.",
+          "Gutting knife going, she names the price without looking up."
         ],
         "evening": [
           "Packs the unsold eels in wet reeds and curses the heat.",
           "Scrubs her knife in the river and hums off-key.",
-          "Rinses the slate and rubs out the day's prices."
+          "Rinses the slate and rubs out the day's prices.",
+          "Salts what did not sell and scrubs the board with sand."
         ],
         "night": [
           "Smokes the last fish over a low fire, grumbling.",
           "Counts silver by lamplight and does not share the total.",
-          "Wraps a heel of fish in dock leaf for the cat at the door."
+          "Wraps a heel of fish in dock leaf for the cat at the door.",
+          "Sits by the smoking rack, turning fish and minding the fire."
         ]
       },
       "reed_cutter": {
@@ -11175,22 +11183,26 @@
         "morning": [
           "Wades out at first light with a hooked knife and a bad back.",
           "Stacks yesterday's reeds to dry against the north wall.",
-          "Tests the knife on a thumbnail and nods."
+          "Tests the knife on a thumbnail and nods.",
+          "Wades into the shallows with a hook knife and a bundle strap."
         ],
         "midday": [
           "Binds reed bundles with a speed that shames the guild clerks.",
           "Rests on a stump, chewing a stalk, watching the water.",
-          "Carries a bundle taller than himself and does not complain."
+          "Carries a bundle taller than himself and does not complain.",
+          "Ties cut reed into bundles, tight, the way the thatchers like it."
         ],
         "evening": [
           "Hauls the last bundles in as the midges rise.",
           "Smears mud on his neck against the bites and swears at the sky.",
-          "Counts the day's bundles out loud, twice, same number."
+          "Counts the day's bundles out loud, twice, same number.",
+          "Stacks the bundles to dry and counts them against yesterday."
         ],
         "night": [
           "Listens to the marsh from his doorstep, one boot off.",
           "Mends his cutting knife by the fire, murmuring to it.",
-          "Hangs his wet boots by the door and sits on the step."
+          "Hangs his wet boots by the door and sits on the step.",
+          "Sharpens the hook by the fire and rubs his cold knees."
         ]
       },
       "farmer": {
@@ -11207,22 +11219,26 @@
         "morning": [
           "Drives the ox out before the dew has dried.",
           "Walks the furrows, kicking clods, finding fault.",
-          "Looks at the sky, then the ox, then the sky again."
+          "Looks at the sky, then the ox, then the sky again.",
+          "Walks the furrow line before the dew goes, looking for stones."
         ],
         "midday": [
           "Hoes the bean rows with a rhythm like a slow drum.",
           "Eats bread and onion in the shade of a cart, sweating.",
-          "Mends a hurdle with a knotted cord and a short oath."
+          "Mends a hurdle with a knotted cord and a short oath.",
+          "Rests under the cart with a heel of bread and a bad back."
         ],
         "evening": [
           "Hauls a sack to the granary and counts it into the ledger.",
           "Leans on the fence rail, appraising a neighbour's wheat.",
-          "Washes the dirt from his arms at the trough."
+          "Washes the dirt from his arms at the trough.",
+          "Leans the hoe on the fence and looks at the sky for rain."
         ],
         "night": [
           "Checks the ox, checks the gate, checks the sky, checks again.",
           "Sits up with the lamp low, tallying the harvest and the debt.",
-          "Falls asleep at the table with the spoon still in his hand."
+          "Falls asleep at the table with the spoon still in his hand.",
+          "Checks the latch on the barn twice and goes in."
         ]
       },
       "well_keeper": {
@@ -11239,22 +11255,26 @@
         "morning": [
           "Draws the first bucket and tastes it, solemn as a priest.",
           "Sweeps the well-yard and shoos a goose off the stone lip.",
-          "Checks the rope for rot before anyone asks for water."
+          "Checks the rope for rot before anyone asks for water.",
+          "Draws the first bucket and tastes it before anyone else may."
         ],
         "midday": [
           "Winds bucket after bucket for a line of grumbling housewives.",
           "Mends a frayed rope with a tongue-clucking patience.",
-          "Pours a dipper for a tired carter and takes no coin."
+          "Pours a dipper for a tired carter and takes no coin.",
+          "Keeps the queue in order. Nobody pushes in at her well."
         ],
         "evening": [
           "Rinses the lip stone and sets the lid against the evening dust.",
           "Listens down the shaft for the old echo, then nods.",
-          "Wipes the bucket rim dry and hangs it up."
+          "Wipes the bucket rim dry and hangs it up.",
+          "Covers the well with the board and weights it with a stone."
         ],
         "night": [
           "Latches the well-gate, jingling the key like a small bell.",
           "Sits near the shaft in the dark, claiming it hums.",
-          "Counts the buckets drawn and chalks it on the post."
+          "Counts the buckets drawn and chalks it on the post.",
+          "Lowers the lantern down the shaft to see the water is still there."
         ]
       },
       "herder": {
@@ -11271,22 +11291,26 @@
         "morning": [
           "Counts the flock out through the gate, lips moving.",
           "Checks a ewe's hoof and talks to her as if she'd understand.",
-          "Walks the fence line and finds where the gap was."
+          "Walks the fence line and finds where the gap was.",
+          "Counts the flock through the gap, lips moving, twice."
         ],
         "midday": [
           "Lounges on a hillock with a crook, eyes half-shut, ears fully open.",
           "Shears a sheep with the unconcern of long practice.",
-          "Whittles a peg with the flock grazing at his feet."
+          "Whittles a peg with the flock grazing at his feet.",
+          "Sits in the thin shade with the dog and a crust."
         ],
         "evening": [
           "Brings the flock home dusty and complaining, himself included.",
           "Sits with the dog, sharing a heel of bread.",
-          "Wipes the dog's paws and checks for thorns."
+          "Wipes the dog's paws and checks for thorns.",
+          "Brings the flock home along the lane, one stray short, then found."
         ],
         "night": [
           "Folds the sheep and counts them again, then once more for luck.",
           "Whistles low through the dark so the flock knows he's there.",
-          "Leans on the pen rail and says goodnight to each ewe."
+          "Leans on the pen rail and says goodnight to each ewe.",
+          "Sleeps with a crook in one hand and the pen gate in the other."
         ]
       },
       "baker": {
@@ -11303,22 +11327,26 @@
         "morning": [
           "Fires the oven before dawn and swears at the flour sack.",
           "Kneads dough on a table scarred by forty winters.",
-          "Dusts the board with flour and scores the first loaves."
+          "Dusts the board with flour and scores the first loaves.",
+          "Shovels the first loaves out of the oven and counts them hot."
         ],
         "midday": [
           "Slides loaves out on a long peel, face red as the coals.",
           "Sells the heel to a child with a wink and nothing else.",
-          "Sets a tray of buns to cool and watches them like a hawk."
+          "Sets a tray of buns to cool and watches them like a hawk.",
+          "Brushes flour from the counter and sells the day's second batch."
         ],
         "evening": [
           "Sweeps the oven floor and counts the unsold, grimly.",
           "Slices a stale loaf for the beggar at the back door.",
-          "Wraps the last loaf in cloth for the morning."
+          "Wraps the last loaf in cloth for the morning.",
+          "Gives the last heel of bread to whichever child asks first."
         ],
         "night": [
           "Banks the coals low and sets the dough to rise for dawn.",
           "Falls asleep on a flour sack, snoring like a bellows.",
-          "Rakes the ash from the oven mouth and shuts the iron door."
+          "Rakes the ash from the oven mouth and shuts the iron door.",
+          "Banks the oven and sets the dough to rise in the dark."
         ]
       },
       "guild_clerk": {
@@ -11335,22 +11363,26 @@
         "morning": [
           "Opens the guild post, unlocks the ledger and polishes a bronze seal.",
           "Sharpens three quills and curses the ink.",
-          "Blots yesterday's page and files it under the right hero."
+          "Blots yesterday's page and files it under the right hero.",
+          "Dusts the oath-stone and sets the day's contracts in a row."
         ],
         "midday": [
           "Stamps a hero's contract with a thunk of finality.",
           "Argues a clause with a merchant, tapping the ledger like scripture.",
-          "Reads out a contract slowly so no one can say they missed a line."
+          "Reads out a contract slowly so no one can say they missed a line.",
+          "Checks a hero's mark against the roll and finds it true."
         ],
         "evening": [
           "Totals the day's accounts and hums when the sum is good.",
           "Locks the strongbox with a key on a string around his neck.",
-          "Ties the day's papers in a bundle and sets them in the strongbox."
+          "Ties the day's papers in a bundle and sets them in the strongbox.",
+          "Blows sand over the last page and waits for the ink to take."
         ],
         "night": [
           "Reads one more contract by candlelight, not trusting the first reading.",
           "Locks the post door, checks it, then checks it again.",
-          "Trims the candle, signs one last page, and does not hurry."
+          "Trims the candle, signs one last page, and does not hurry.",
+          "Counts the strongbox seals by candle and writes the count down."
         ]
       },
       "carter": {
@@ -11367,22 +11399,26 @@
         "morning": [
           "Greases the axle, whistling through the grease.",
           "Harnesses the ox and speaks to it of delicate matters.",
-          "Checks the ox's yoke for rubs before he loads a thing."
+          "Checks the ox's yoke for rubs before he loads a thing.",
+          "Tars the cart's wheel rims and checks each spoke for play."
         ],
         "midday": [
           "Hauls a heaped cart through the market, shouting at everyone.",
           "Unloads sacks at the granary, shoulder first.",
-          "Wedges a stone under a wheel and eats his bread on the tailboard."
+          "Wedges a stone under a wheel and eats his bread on the tailboard.",
+          "Backs the cart into a tight gap with a hand to spare."
         ],
         "evening": [
           "Unhitches the ox and rubs down its flanks.",
           "Counts the day's loads into a battered tally book.",
-          "Sweeps the cart bed and stacks the empty sacks."
+          "Sweeps the cart bed and stacks the empty sacks.",
+          "Waters the ox at the trough and scratches the spot behind its horn."
         ],
         "night": [
           "Sleeps under his cart with the ox for company.",
           "Checks wheel spokes by lamplight, murmuring prayers to the road.",
-          "Pulls a tarp over the load and ties it three times."
+          "Pulls a tarp over the load and ties it three times.",
+          "Hangs the lantern on the tailboard and listens to the road go quiet."
         ]
       },
       "smith": {
@@ -11399,22 +11435,26 @@
         "morning": [
           "Rakes the forge awake and feeds it charcoal.",
           "Sorts yesterday's bent nails for the scrap pile.",
-          "Lays out his tongs in order and tests the bellows."
+          "Lays out his tongs in order and tests the bellows.",
+          "Checks the anvil face for chips and finds one he already knew about."
         ],
         "midday": [
           "Hammers a glowing bar, sparks flying, ears long since ruined.",
           "Dunks a blade in the trough with a hiss like a snake.",
-          "Hammers a hinge flat and holds it to the light."
+          "Hammers a hinge flat and holds it to the light.",
+          "Fits a shoe to a patient mare and files the hoof level."
         ],
         "evening": [
           "Banks the forge and wipes soot into a worse arrangement.",
           "Counts the day's horseshoes into a clanking sack.",
-          "Sweeps the scale from the anvil into a bucket."
+          "Sweeps the scale from the anvil into a bucket.",
+          "Oils the tongs and hangs the apron on its nail."
         ],
         "night": [
           "Sleeps by the cooling anvil, ringing faintly in his ears.",
           "Hangs the tongs on their hook, one by one, like a ritual.",
-          "Quenches the last bar and lets the dark take the forge."
+          "Quenches the last bar and lets the dark take the forge.",
+          "Watches the last coal fade and judges the day by it."
         ]
       },
       "brewer": {
@@ -11431,22 +11471,26 @@
         "morning": [
           "Stirs the mash with a paddle taller than a child.",
           "Skims the froth off a vat and flicks it at the cat.",
-          "Rakes the malt over the drying floor, turning it with his feet."
+          "Rakes the malt over the drying floor, turning it with his feet.",
+          "Scrubs a vat with sand and a stiff brush, red to the elbows."
         ],
         "midday": [
           "Rolls casks to the cart, grunting rhythm.",
           "Tastes a ladle, frowns, adds salt, tastes again.",
-          "Sniffs the vat, nods, and tells no one what he smelled."
+          "Sniffs the vat, nods, and tells no one what he smelled.",
+          "Hoops a cask and raps each stave to hear it ring true."
         ],
         "evening": [
           "Pours the first round at the tavern, thick fingers around the tankard.",
           "Lets the apprentice sweep the cellar floor and watches for theft.",
-          "Chalks the day's casks on the cellar door."
+          "Chalks the day's casks on the cellar door.",
+          "Taps the day's first keg for the tavern and keeps a jug back."
         ],
         "night": [
           "Sleeps in the brewhouse, nose full of yeast and ambition.",
           "Counts the barrels twice and the empties three times.",
-          "Sets a ladle on the lip of the vat and lets it sit."
+          "Sets a ladle on the lip of the vat and lets it sit.",
+          "Listens to the vats working in the dark, like sleepers."
         ]
       },
       "miller": {
@@ -11463,22 +11507,26 @@
         "morning": [
           "Opens the sluice and lets the wheel groan awake.",
           "Beats the flour dust from his apron in a pale cloud.",
-          "Greases the wheel shaft and listens to it turn."
+          "Greases the wheel shaft and listens to it turn.",
+          "Opens the sluice and watches the wheel find its pace."
         ],
         "midday": [
           "Weighs a farmer's sack and weighs it again, grinning.",
           "Sweeps the millstone, humming a threshing song.",
-          "Feels a handful of flour between thumb and finger."
+          "Feels a handful of flour between thumb and finger.",
+          "Sets the stones for a finer grind and tests it between two fingers."
         ],
         "evening": [
           "Closes the sluice and the wheel slows like a tired breath.",
           "Tallies the day's toll in chalk on a beam.",
-          "Rakes the sweepings into a sack. Nothing is wasted."
+          "Rakes the sweepings into a sack. Nothing is wasted.",
+          "Sweeps the dust from the floor and weighs the toll sacks."
         ],
         "night": [
           "Sleeps on a flour sack, white as a ghost, and snores.",
           "Listens to the wheel drip in the dark, content.",
-          "Chalks the toll for the day and rubs it out with his sleeve."
+          "Chalks the toll for the day and rubs it out with his sleeve.",
+          "Closes the sluice. The wheel runs slow and then stops."
         ]
       },
       "chandler": {
@@ -11495,22 +11543,26 @@
         "morning": [
           "Dips a row of wicks into hot tallow, wrinkling her nose.",
           "Hangs finished candles on the line to harden.",
-          "Checks the tallow for impurities and skims what rises."
+          "Checks the tallow for impurities and skims what rises.",
+          "Melts the old stubs down for the first pour of the day."
         ],
         "midday": [
           "Sells candles to a queue of tired folk.",
           "Trims wicks with sharp little scissors and sharper remarks.",
-          "Sets a new row of candles to cool on the sill."
+          "Sets a new row of candles to cool on the sill.",
+          "Weighs a bundle of tapers by hand and writes the price on a slate."
         ],
         "evening": [
           "Lights the street lamp outside her shop with ceremony.",
           "Wipes tallow from her fingers and counts unsold stock.",
-          "Counts the day's wicks into their box."
+          "Counts the day's wicks into their box.",
+          "Sets a candle in the shop window for anyone still out."
         ],
         "night": [
           "Pours the last of the wax by a single, well-guarded flame.",
           "Reads a chapbook by her own light, smug.",
-          "Snuffs the dipping pot and wipes the kettle clean."
+          "Snuffs the dipping pot and wipes the kettle clean.",
+          "Checks the stock shelf by the last stub and counts what is left."
         ]
       },
       "weaver": {
@@ -11527,22 +11579,26 @@
         "morning": [
           "Warps the loom with threads in a pattern only she can read.",
           "Shakes lint from her sleeves and starts the shuttle.",
-          "Sorts the day's thread by colour and nods at the blue."
+          "Sorts the day's thread by colour and nods at the blue.",
+          "Mends a snapped warp thread with a knot too small to see."
         ],
         "midday": [
           "Throws the shuttle with the speed of a card sharp.",
           "Haggles with a dyer over the price of madder.",
-          "Beats the weft tight and checks the selvage."
+          "Beats the weft tight and checks the selvage.",
+          "Holds two dyed wools side by side and picks the truer red."
         ],
         "evening": [
           "Cuts the cloth from the loom and holds it to the window.",
           "Folds the day's work with care and a long, tired sigh.",
-          "Hangs a finished length over the rail to show the pattern."
+          "Hangs a finished length over the rail to show the pattern.",
+          "Combs out the day's fluff and saves it for stuffing."
         ],
         "night": [
           "Mends a torn cloak by lamplight, humming in the half-dark.",
           "Dreams in warp and weft, they say, and wakes with knots.",
-          "Winds the last of the wool into a ball for the morning."
+          "Winds the last of the wool into a ball for the morning.",
+          "Sits at the cold loom and plans tomorrow's pattern in her head."
         ]
       },
       "innkeeper": {
@@ -11559,22 +11615,26 @@
         "morning": [
           "Changes the straw and sweeps up what the night left.",
           "Counts the drunks asleep on the common room floor.",
-          "Airs the blankets over the rail and counts the bedbugs, fewer than last week."
+          "Airs the blankets over the rail and counts the bedbugs, fewer than last week.",
+          "Props the door open to let the smoke out and the morning in."
         ],
         "midday": [
           "Ladles stew for a table of hungry delvers.",
           "Wipes a tankard with a rag that has seen worse.",
-          "Puts a fresh barrel on the stand and tests the tap."
+          "Puts a fresh barrel on the stand and tests the tap.",
+          "Counts the clean bowls and finds one fewer than yesterday."
         ],
         "evening": [
           "Fills the room with noise, steam, and a bard who can't sing.",
           "Collects coins at the bar, glaring at a friendly dispute.",
-          "Chalks the tabs on the slate by the fire."
+          "Chalks the tabs on the slate by the fire.",
+          "Rings the supper bell and stands back from the rush."
         ],
         "night": [
           "Locks the cellar and the till, and sleeps with the keys under the pillow.",
           "Hears boots on the stair and doesn't ask.",
-          "Banks the hearth, bars the door, and leaves a lamp by the stair."
+          "Banks the hearth, bars the door, and leaves a lamp by the stair.",
+          "Douses the common-room fire to embers and checks the stair."
         ]
       },
       "chapel_keeper": {
@@ -11591,22 +11651,26 @@
         "morning": [
           "Sweeps the chapel floor and straightens the worn pews.",
           "Lights the morning candle for those buried the day before.",
-          "Trims the wicks and sets out the day's candles."
+          "Trims the wicks and sets out the day's candles.",
+          "Opens the chapel door and lets the light fall on the names."
         ],
         "midday": [
           "Hears a confession in the doorway, hand on a nervous shoulder.",
           "Reads the list of the fallen aloud, slow, unhurried.",
-          "Wipes the dust from the names cut in the stone."
+          "Wipes the dust from the names cut in the stone.",
+          "Mends a hymn board and sets the day's number on it."
         ],
         "evening": [
           "Closes the chapel shutters against the evening wind.",
           "Polishes the bell's silent lip with a respectful rag.",
-          "Closes the book of the fallen and lays his hand flat on it."
+          "Closes the book of the fallen and lays his hand flat on it.",
+          "Sweeps the wax drippings from the steps."
         ],
         "night": [
           "Keeps vigil by one candle, speaking to no one.",
           "Rings the clapperless bell with his knuckle - a hush, not a sound.",
-          "Sits in the back pew with the door left a little open."
+          "Sits in the back pew with the door left a little open.",
+          "Checks that the chapel candle will last until dawn."
         ]
       },
       "gravedigger": {
@@ -22463,5 +22527,7 @@
   },
   "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
   "_note_c302": "C-302 (30 Nov 2026, Freeze): topped up the thinnest phase2_words pools (+67 lines inside 21 existing lists: ascent chronicle, errand, carry, vault inventory, stone shatters, upgrade_poll). No new keys. Same tokens as phase2_words _note. Read by the phase 2 word reader (S221). Dead until wired; nobody wires this note.",
-  "_note_c304": "C-304: +24 onset lines in town_buildings.weather_life.onset (rain/overcast/clear/clearing x tier 1-3, +2 each, no tokens), LIVE through web/app.js weather_life reader. Thickening under The Freeze, no new keys besides this note; nobody wires this note."
+  "_note_c304": "C-304: +24 onset lines in town_buildings.weather_life.onset (rain/overcast/clear/clearing x tier 1-3, +2 each, no tokens), LIVE through web/app.js weather_life reader. Thickening under The Freeze, no new keys besides this note; nobody wires this note.",
+  "_note_c305": "C-305: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for ferryman, fishwife, reed_cutter, farmer, well_keeper, herder, baker, miller (3 -> 4). Existing keys only. Plain text, no tokens.",
+  "_note_c306": "C-306: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper (3 -> 4). Existing keys only. Plain text, no tokens."
 }

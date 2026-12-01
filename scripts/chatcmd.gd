@@ -330,6 +330,13 @@ const TOWN_MAXED := [
     "the climb is finished",
     "no higher tier remains",
 ]
+## B282: the no-houses clause of !town. Each is a fragment of at most 13 characters - the length of the
+## fixed "no houses yet" it replaces - so the !town worst-case budget does not move. No %s.
+const NO_HOUSES := [
+    "no houses yet",
+    "no roofs yet",
+    "nothing built",
+]
 const NO_MINIBOSS := [
     "Nothing is written down about what holds the chambers.",
     "No record names what holds the chambers.",
@@ -2053,7 +2060,7 @@ func _town_line() -> String:
         if nm != "":
             named.append(nm)
     if houses > 0 or not named.is_empty():
-        var b := "no houses yet"
+        var b := _pick(NO_HOUSES)
         if houses > 0:
             b = "%d houses" % houses
         if not named.is_empty():

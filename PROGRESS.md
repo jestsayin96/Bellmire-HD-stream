@@ -1,3 +1,20 @@
+## TTN#47 (13:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 60, dead-data 5
+- Merged hub FF H77: CSS polish pass 2 (print stylesheet, forced-colours, night-watch selection fix, textarea max-height, disabled-button cursor). +120/-1 in web/. Cache-bust style.css v22→v23. app.js unchanged (v38).
+- Merged art ort: fountain of the square pass 2 (real lettering on plaque, fuller blooming jet). well_t4.glb 144KB→347KB. 5 renders updated. fountainbuild.py +57/-3. t3 glb unchanged.
+- Merged laptop ort: S242 wire well_t4 fountain mesh (stage 5, L12+). town.gd _show_well_tier stage-aware cap (mcap=4 when stage>=5, else 3). +11/-2 in scripts/ and PROGRESS.md.
+- Fix: restored web/app.js and web/NOTES.md after laptop merge regression (ort auto-resolved with stale laptop-side versions, reverting LORE_SRC_SHA from h75 to h74). app.js 621KB→684KB restored. NOTES.md H75 entry restored.
+- Hub publish 60: H77 CSS polish pass 2. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 14 (2 page-owned + 12 comments), eval 0, Function 0, CSP intact, no snapshot→URL/src/href/style).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS.
+- PROGRESS.md +N/-0 maintained. All lanes synced.
+
+S242 - 2026-12-01 13:0x CT - WELL_T4 FOUNTAIN WIRING (GAME BUILD)
+- Row: TTN#46 GAME BUILD -> "continue freeze audit / dead data cleanup. Art wiring for well_t4 fountain."
+- Merged origin/main (resolved conflicts: WORK_PLAN TTN#46, PROGRESS, web/index.html theirs).
+- WIRED well_t4 (fountain of the square, art stage 5): scripts/town.gd _show_well_tier cap raised from 3 to stage-aware mapping (mcap=4 when stage>=5, else 3). Basin (L9, stage 4) keeps t3; Fountain (L12, stage 5) gets t4. Comment updated t1..t3 -> t1..t4.
+- Clearance: t4 is 4.48m x 4.48m x 2.17m vs t3 2.52m x 2.52m x 1.64m. WELL_TIER_SCALE stays 1.0 (art contract: 1:1 to Knight body). Footprint growth is intentional per art doc (GROWTH = free). Visual clearance against neighbours needs an in-engine check with the town running at L12 (not achievable headless).
+- Dead data: 5 steady (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). No change from TTN#46.
+- Gates: parse 0 errors, twitch_parse OK 8/8. offfloor/delve_test/townwalk no verdict (known bridge pattern, 10+ consecutive runs).
+
 ## TTN#46 (12:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 59, dead-data 5
 - Merged hub H76: CSS polish pass (selection colours, focus-visible outlines, mobile safe-area insets, night-watch footer, mobile rail strip scrollbar, bilateral tab fade). +71/-2 in web/. Cache-bust style.css v22, app.js v38.
 - Merged content C-320: townsfolk remember pools +24 (2→3 per entry across 24 entries), cast barks +4 (elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed). +64/-29 in lore_lines.json.

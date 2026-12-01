@@ -1,3 +1,10 @@
+S233 - 2026-12-01 03:0x CT - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES (GAME BUILD)
+- Row: TTN#36 GAME BUILD -> "continue freeze audit — look for closeable items or dead data cleanup."
+- Merged origin/main (fast-forward 20315084..42bb7f42: art hall signature pass, content C-310, hub H66-H67, chatbot B276).
+- Dead data steady at 5 (shadow_hall, onramp, phase2_words_alt2, causality, district_rules). All non-closeable under The Freeze.
+- Gates: headless parse 0 errors (MI_*.tres UID warnings baseline), offfloor OK 0/2201, twitch_parse OK 8/8, delve_test OK (floor 2, 9001 frames), townwalk bridge timeout (no verdict).
+- Standing order items 1-3 all complete. One-liners (a)(b) confirmed done. 0 code changes.
+
 S227 - 2026-11-30 21:1x CT - ACTION-QUEUE POLLING VERIFIED COMPLETE (GAME BUILD)
 - Row: TTN#30 GAME BUILD -> "action-queue polling". Supervisor order #2 (sup-nov27-2340).
 - hub_actions.gd ALREADY FULLY IMPLEMENTED (S169, 10,313 chars): polls public.hub_actions every 5 s, translates 10 kinds (wear/dye/sell/buy/respec/reroll/specialize/party_invite/party_join/party_leave) through town.chat_line, never bypasses a chat rule. sell is refused with words (counter buys on stream). Missing table degrades quietly (closed -> retry every 300 s). Wired into town.gd at L595-598.

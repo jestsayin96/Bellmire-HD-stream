@@ -27761,3 +27761,6 @@ Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No window
 - townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
+
+## HUD stand-down 2026-12-01T08:58-06:00
+WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.

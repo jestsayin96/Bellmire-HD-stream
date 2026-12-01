@@ -510,6 +510,197 @@ def door_bands(objs, bay_x, front_y, z0=0.0):
 
 
 # -------------------------------------------------------- the three tiers
+# ============================================================ SIGNATURE PASS
+# 30 Nov 2026 (art lane). Signature = THE GRAIN IS KEPT HERE, AND YOU CAN SEE
+# HOW. Content names a loft, staddles and carts; nothing showed grain going
+# in or the step a viewer would take to the door. t2 and t3 have a floor 0.95 m
+# in the air and, until now, a door with NO WAY UP to it. Wear tracks tier by
+# COUNT, TIDINESS and COLOUR: t1 heaped loose grain, a basket, a flail; t2
+# stone mounting steps, a measure and a shovel, sacks on a pallet; t3 a cut-
+# stone loading dock across both doors, sacks laid square, a stair at one end.
+# All props sit inside lm_granary's plot (x +-4.1249, front -4.854).
+GRAIN_RGB = {1: (0.62, 0.50, 0.24), 2: (0.66, 0.54, 0.26), 3: (0.70, 0.58, 0.30)}
+SACK_RGB = {1: (0.36, 0.31, 0.21), 2: (0.46, 0.40, 0.27), 3: (0.60, 0.54, 0.40)}
+PATCH_RGB = (0.50, 0.28, 0.16)
+
+
+def _ground1(grp):
+    bpy.context.view_layer.update()
+    mn, _mx, _ = G.world_bounds(grp)
+    for o in grp:
+        o.location = (o.location.x, o.location.y, o.location.z - mn.z)
+    bpy.context.view_layer.update()
+
+
+def _sk_up(objs, x, y, z, tier, rz=0.0, tilt=0.0, r=0.28, hh=0.50):
+    ms = L.mat_solid("gr_sack_%d" % tier, SACK_RGB[tier], 0.93, 0.0)
+    v, f = L.cone(r, r * 0.62, hh, seg=12)
+    objs.append(L.make("gr_sig_sack", L.xform(
+        v, rot=(0.0, tilt, rz), loc=(x, y, z)), f, ms))
+    v, f = L.cone(r * 0.60, r * 0.22, 0.17, seg=10)
+    objs.append(L.make("gr_sig_neck", L.xform(
+        L.xform(v, loc=(0.0, 0.0, hh - 0.02)),
+        rot=(0.0, tilt, rz), loc=(x, y, z)), f, ms))
+    if tier == 1:
+        mp = L.mat_solid("gr_patch", PATCH_RGB, 0.95, 0.0)
+        v, f = L.box(0.03, 0.15, 0.15)
+        objs.append(L.make("gr_sig_patch", L.xform(
+            v, loc=(x + r * 0.80, y, z + hh * 0.42)), f, mp))
+
+
+def _sk_lying(objs, x, y, z, tier, rz=0.0, sx=0.44, sy=0.27, sz=0.20):
+    ms = L.mat_solid("gr_sack_%d" % tier, SACK_RGB[tier], 0.93, 0.0)
+    v, f = L.sphere(sx, sy, sz, seg=12, rings=8)
+    objs.append(L.make("gr_sig_lsack", L.xform(
+        v, rot=(0.0, 0.0, rz), loc=(x, y, z + sz)), f, ms))
+    v, f = L.cone(sy * 0.55, sy * 0.22, 0.15, seg=10)
+    objs.append(L.make("gr_sig_lneck", L.xform(
+        v, rot=(0.0, math.pi / 2.0, rz),
+        loc=(x + math.cos(rz) * (sx - 0.04), y + math.sin(rz) * (sx - 0.04),
+             z + sz)), f, ms))
+
+
+def _grain(objs, x, y, tier, sc=1.0):
+    mc = L.mat_solid("gr_grain_%d" % tier, GRAIN_RGB[tier], 0.97, 0.0)
+    for dx, dy, r, hz in ((0.0, 0.0, 0.42, 0.20), (0.30, 0.12, 0.26, 0.11),
+                          (-0.28, 0.14, 0.24, 0.10), (0.06, -0.30, 0.24, 0.09)):
+        v, f = L.sphere(r * sc, r * sc, hz * sc, seg=10, rings=6)
+        objs.append(L.make("gr_sig_grain", L.xform(
+            v, loc=(x + dx * sc, y + dy * sc, hz * sc * 0.5)), f, mc))
+
+
+def _basket(objs, x, y, tier):
+    mw = L.mat_solid("gr_basket", TIMBER[tier], 0.92, 0.0)
+    v, f = L.cone(0.30, 0.22, 0.20, seg=14)
+    objs.append(L.make("gr_sig_basket", L.xform(v, loc=(x, y, 0.0)), f, mw))
+    mc = L.mat_solid("gr_grain_%d" % tier, GRAIN_RGB[tier], 0.97, 0.0)
+    v, f = L.cone(0.26, 0.26, 0.02, seg=14)
+    objs.append(L.make("gr_sig_basketfill", L.xform(v, loc=(x, y, 0.18)), f, mc))
+
+
+def _pole(objs, x, y, z0, z1, tier, tx=0.0, ty=0.0, w=0.05):
+    mw = L.mat_solid("gr_pole", TIMBER[tier], 0.9, 0.0)
+    v, f = L.box(w, w, z1 - z0)
+    objs.append(L.make("gr_sig_pole", L.xform(
+        v, rot=(ty, tx, 0.0), loc=(x, y, z0 + (z1 - z0) / 2.0)), f, mw))
+
+
+def _measure(objs, x, y, tier):
+    mw = L.mat_solid("gr_measure", TIMBER[tier], 0.9, 0.0)
+    mi = L.mat_solid("gr_measure_hoop", DARK, 0.5, 0.2)
+    v, f = L.cone(0.24, 0.24, 0.34, seg=14)
+    objs.append(L.make("gr_sig_measure", L.xform(v, loc=(x, y, 0.0)), f, mw))
+    for zz in (0.06, 0.26):
+        v, f = L.cone(0.255, 0.255, 0.03, seg=14)
+        objs.append(L.make("gr_sig_mhoop", L.xform(v, loc=(x, y, zz)), f, mi))
+    mc = L.mat_solid("gr_grain_%d" % tier, GRAIN_RGB[tier], 0.97, 0.0)
+    v, f = L.cone(0.22, 0.22, 0.02, seg=14)
+    objs.append(L.make("gr_sig_mfill", L.xform(v, loc=(x, y, 0.31)), f, mc))
+
+
+def _block(objs, x, y0, y1, w, z0, z1, mat_name, rgb):
+    ms = L.mat_solid(mat_name, rgb, 0.80, 0.0)
+    v, f = L.box(w, y1 - y0, z1 - z0)
+    objs.append(L.make("gr_sig_block", L.xform(
+        v, loc=(x, (y0 + y1) / 2.0, (z0 + z1) / 2.0)), f, ms))
+
+
+def _pallet(objs, x, yc, length, width, tier):
+    mw = L.mat_solid("gr_pallet_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    for dx in (-width / 2.0 + 0.06, 0.0, width / 2.0 - 0.06):
+        v, f = L.box(0.10, length, 0.06)
+        objs.append(L.make("gr_sig_runner", L.xform(
+            v, loc=(x + dx, yc, 0.03)), f, mw))
+    v, f = L.box(width, length, 0.04)
+    objs.append(L.make("gr_sig_deck", L.xform(v, loc=(x, yc, 0.08)), f, mw))
+    return 0.10
+
+
+def signature(objs, tier, D):
+    """Props for the granary signature pass. `D` = the body depth. Builder
+    coordinates (body centred): the street wall is y = -D/2."""
+    front = -D / 2.0
+    n_start = len(objs)
+    made_all = []
+
+    def grp(fn, *a, **k):
+        n0 = len(objs)
+        fn(*a, **k)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+
+    if tier == 1:
+        # west: loose grain heaped on the dirt, a winnowing basket, a flail
+        grp(_grain, objs, -3.35, front + 1.4, 1, 1.05)
+        grp(_basket, objs, -3.62, front + 0.55, 1)
+        n0 = len(objs)
+        _pole(objs, -3.12, front + 2.7, 0.0, 1.55, 1, tx=0.16)
+        _pole(objs, -3.18, front + 2.7, 1.52, 2.05, 1, tx=0.16, w=0.04)
+        made_all.extend(objs[n0:])
+        # east: a slumped sack leaning, one fallen and split, the spill
+        grp(_sk_up, objs, 3.50, front + 0.9, 0.0, 1, rz=0.8, tilt=0.14)
+        grp(_sk_up, objs, 3.45, front + 1.9, 0.0, 1, rz=2.0, tilt=1.30)
+        grp(_grain, objs, 3.45, front + 2.5, 1, 0.8)
+        # and grain trodden out of the door
+        grp(_grain, objs, DOOR_X + 0.15, front - 0.50, 1, 0.55)
+    elif tier == 2:
+        # the way UP: two stone mounting steps to a door 0.95 m in the air
+        n0 = len(objs)
+        _block(objs, DOOR_X, front - 0.46, front - 0.08, 1.5,
+               0.0, STADDLE_H - 0.03, "gr_step", STONE[2])
+        _block(objs, DOOR_X, front - 0.80, front - 0.46, 1.5,
+               0.0, 0.46, "gr_step", STONE[2])
+        made_all.extend(objs[n0:])
+        # west: sacks laid up on a pallet, 2-1, necks one way
+        n0 = len(objs)
+        top = _pallet(objs, -3.62, front + 1.3, 1.8, 0.9, 2)
+        for i in range(2):
+            _sk_lying(objs, -3.62, front + 0.75 + 0.55 * i, top, 2,
+                      rz=1.57, sx=0.40)
+        _sk_lying(objs, -3.62, front + 1.02, top + 0.38, 2, rz=1.57, sx=0.40)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+        # east: a measure, a shovel against the wall, a sack stood by
+        grp(_measure, objs, 3.50, front + 1.2, 2)
+        n0 = len(objs)
+        _pole(objs, 3.12, front + 2.0, 0.0, 1.45, 2, tx=-0.16)
+        made_all.extend(objs[n0:])
+        grp(_sk_up, objs, 3.55, front + 2.2, 0.0, 2, rz=0.4)
+    else:
+        # a cut-stone loading dock across both doors, timber deck on top
+        n0 = len(objs)
+        top = PLINTH_H - 0.01
+        _block(objs, 0.0, front - 0.80, front - 0.14, 6.1,
+               0.0, top - 0.08, "gr_dock", STONE[3])
+        mw = L.mat_solid("gr_deck3", TIMBER[3], 0.88, 0.0)
+        v, f = L.box(6.2, 0.74, 0.08)
+        objs.append(L.make("gr_sig_deck", L.xform(
+            v, loc=(0.0, front - 0.47, top - 0.04)), f, mw))
+        # the stair at the east end of the dock
+        _block(objs, 3.45, front - 0.80, front - 0.14, 0.80,
+               0.0, 0.48, "gr_dock", STONE[3])
+        made_all.extend(objs[n0:])
+        # sacks laid square, four even layers, at the east end of the dock
+        n0 = len(objs)
+        for k in range(4):
+            for cx in (1.65, 2.50):
+                _sk_lying(objs, cx, front - 0.47, top + 0.40 * k, 3,
+                          rz=0.0, sx=0.44, sy=0.30, sz=0.20)
+        made_all.extend(objs[n0:])
+        # west flank: sacks stacked square on a pallet; east: a measure
+        n0 = len(objs)
+        pt = _pallet(objs, -3.62, front + 1.4, 1.4, 0.9, 3)
+        for k in range(3):
+            for i in range(2):
+                _sk_lying(objs, -3.62, front + 0.95 + 0.52 * i,
+                          pt + 0.40 * k, 3, rz=1.57, sx=0.44, sy=0.30, sz=0.20)
+        _ground1(objs[n0:])
+        made_all.extend(objs[n0:])
+        grp(_measure, objs, 3.55, front + 1.3, 3)
+    return made_all
+
+
+
 def granary_t1(objs):
     """TIER 1 - THE GRAIN LOFT. "Sacks in a loft over the barn. The mice have
     the key."
@@ -571,6 +762,7 @@ def granary_t1(objs):
     loft = lucam(objs, 0.0, front, 3.85, 1)
     loft += ladder(objs, DOOR_X + 1.35, front, STOREY + 0.30, 1)
     loft += sacks(objs, DOOR_X + 1.35, front - 0.46, 1)
+    dress = dress + signature(objs, 1, D)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": [],
             "loft": loft, "staddles": [], "iron": [], "plinth": [],
@@ -623,6 +815,7 @@ def granary_t2(objs):
     stad = staddles(objs, W, D, STADDLE_H, 2)
     floor_plate(objs, W, D, STADDLE_H, 2)
     iron = door_bars(objs, DOOR_X, front, z0=STADDLE_H)
+    dress = dress + signature(objs, 2, D)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": [],
             "loft": [], "staddles": stad, "iron": iron, "plinth": [],
@@ -684,6 +877,7 @@ def granary_t3(objs):
     pl = plinth(objs, W, D, PLINTH_H, 3)
     iron = door_bands(objs, DOOR_X, front, z0=PLINTH_H)
     iron += door_bands(objs, DOOR_X + GRID, front, z0=PLINTH_H)
+    dress = dress + signature(objs, 3, D)
     return {"nave_m": [W, D], "storeys": 2, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": [],
             "loft": [], "staddles": [], "iron": iron, "plinth": pl,

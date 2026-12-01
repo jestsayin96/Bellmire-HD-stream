@@ -73,6 +73,11 @@ from lords import Parts, aim
 
 TAU = math.pi * 2.0
 
+# SIGNATURE PASS (1 Dec 2026): what the well is FOR, shown by wear. SIG False
+# builds the old mesh, which is how the with/without gate proves the props.
+import os as _os
+SIG = _os.environ.get("WELL_SIG", "1") != "0"
+
 # ---------------------------------------------------------------- the palette
 # Slots are shared across tiers so the three read as one family. The WEAR lives
 # in the colour as well as in the geometry: tier 1 stone is grey-brown and
@@ -217,6 +222,19 @@ def well_t1():
         d = rng.uniform(0.70, 1.05)
         P.add(L.box(rng.uniform(0.11, 0.18), rng.uniform(0.09, 0.15), 0.075), 'stone2',
               loc=(d * math.cos(th), d * math.sin(th), 0.038), rot=(0, 0, rng.uniform(0, TAU)))
+    # SIGNATURE t1: water is hard-won here. A puddle where it slops, a second
+    # bucket kicked on its side with the bottom stove in, a coil of rope.
+    if SIG:
+        P.sig_from = len(P.items)
+        sr = random.Random(11)
+        P.add(L.cone(0.26, 0.26, 0.012, 14), 'water', loc=(0.44, 0.54, 0.004))
+        P.add(L.cone(0.17, 0.20, 0.26, 12), 'wood', loc=(-0.40, 0.70, 0.17), rot=(1.38, 0.2, 0.5))
+        P.add(L.cone(0.20, 0.20, 0.022, 12), 'iron', loc=(-0.37, 0.56, 0.16), rot=(1.38, 0.2, 0.5))
+        for k in range(3):
+            P.add(L.cone(0.18 - k * 0.022, 0.18 - k * 0.022, 0.04, 12), 'rope',
+                  loc=(0.46, -0.64, 0.02 + k * 0.04), rot=(0.0, 0.0, sr.uniform(0, 3)))
+        P.add(L.cone(0.10, 0.10, 0.012, 10), 'wood', loc=(0.46, -0.64, 0.145))
+        P.sig_to = len(P.items)
     return P
 
 
@@ -265,6 +283,16 @@ def well_t2():
         th = TAU * i / 20 + 0.08
         P.add(L.box(0.24, 0.17, 0.055), 'stone2',
               loc=(0.92 * math.cos(th), 0.92 * math.sin(th), 0.027), rot=(0, 0, th))
+    # SIGNATURE t2: the town drinks from it. A stone trough with water in it,
+    # and two pails upended on the cobbles to dry.
+    if SIG:
+        P.sig_from = len(P.items)
+        P.add(L.box(0.30, 0.74, 0.24), 'stone', loc=(0.80, 0.0, 0.12))
+        P.add(L.box(0.20, 0.64, 0.02), 'water', loc=(0.80, 0.0, 0.235))
+        for yy in (-0.28, 0.06):
+            P.add(L.cone(0.15, 0.12, 0.22, 12), 'wood', loc=(-0.80, yy, 0.165), rot=(3.1416, 0.0, 0.0))
+            P.add(L.cone(0.162, 0.162, 0.02, 12), 'iron', loc=(-0.80, yy, 0.12))
+        P.sig_to = len(P.items)
     return P
 
 
@@ -307,6 +335,18 @@ def well_t3():
         arc = [(0.33 * c, 0.33 * s, 1.05), (0.50 * c, 0.50 * s, 0.87),
                (0.60 * c, 0.60 * s, 0.58), (0.63 * c, 0.63 * s, 0.39)]
         P.raw(L.tube(arc, [0.022, 0.019, 0.017, 0.015], 7), 'water')
+    # SIGNATURE t3: it is for everyone. Two bronze cups on chains at the rim
+    # and spill water on the step.
+    if SIG:
+        P.sig_from = len(P.items)
+        for th in (0.35, math.pi + 0.35):
+            c, s = math.cos(th), math.sin(th)
+            P.add(L.cone(0.065, 0.045, 0.075, 10), 'iron', loc=(0.93 * c, 0.93 * s, 0.50))
+            ch = [(0.975 * c, 0.975 * s, 0.50), (1.03 * c, 1.03 * s, 0.44), (1.04 * c, 1.04 * s, 0.30)]
+            P.raw(L.tube(ch, [0.012, 0.012, 0.012], 6), 'iron')
+        for th in (0.2, 1.9, 4.2):
+            P.add(L.cone(0.10, 0.10, 0.008, 12), 'water', loc=(1.06 * math.cos(th), 1.06 * math.sin(th), 0.215))
+        P.sig_to = len(P.items)
     return P
 
 

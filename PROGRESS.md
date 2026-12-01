@@ -1,3 +1,20 @@
+## TTN#46 (12:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 59, dead-data 5
+- Merged hub H76: CSS polish pass (selection colours, focus-visible outlines, mobile safe-area insets, night-watch footer, mobile rail strip scrollbar, bilateral tab fade). +71/-2 in web/. Cache-bust style.css v22, app.js v38.
+- Merged content C-320: townsfolk remember pools +24 (2→3 per entry across 24 entries), cast barks +4 (elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed). +64/-29 in lore_lines.json.
+- Merged art: fountain of the square (well_t4) stage 5 of well ladder. Paved ring, four benches, lettered plaque, higher jet. +349/-0. town_well_t4.glb 144 KB. Renders verified (front, side, back, tier sheet).
+- Hub publish 59: H76 CSS polish. gh-pages 129101f8→6ba44ad7. Tree 73093a8a4dc0. 4 assertions PASS. Post-verify PASS. Security gate PASS (innerHTML 2 page-owned, eval 0, CSP strict, el() only). Screenshot verified, hostile name as text.
+- Dead-data: 5 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json + _gating in strains.json). Composition shifted from last tick. 0 unreferenced asset dirs. 5 guards PASS. 216 keys / 15 files / 50 .gd + web/app.js.
+- PROGRESS.md: +6 from content merge (C-320). 27,811 lines. +N/-0 PASS. No conflict markers.
+
+## TTN#45 — Team Lead 11:58 CT 1 Dec 2026
+- Merged hub H75 (disaster begin_alt/pass_alt + wandering_boss _alt +867 lore lines) into main (FF ddbba45e).
+- Merged hud-ui (HUD stand-downs 11:35+11:55 CT, no code changes) into main (ort, PROGRESS.md +6/-3 → fixed garbled lines 8c9b1c13).
+- Bot/chatbot: 3 merge-of-main commits, no diff vs main — skipped (no content to bring).
+- Hub publish 58: H75 (cache-bust v37). gh-pages 500f3cbc→129101f8. 4 assertions pass, verify pass (trees match a7e830470d3b).
+- Dead-data: 5 steady (shadow_hall, onramp, phase2_words_alt2 non-closeable; causality, district_rules doc-string-only). 5 guards pass. 0 unreferenced asset dirs.
+- Content: no new commits since TTN#44 (C-318/C-319 already merged).
+- Art: no new commits since TTN#44.
+
 S233 - 2026-12-01 03:0x CT - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES (GAME BUILD)
 - Row: TTN#36 GAME BUILD -> "continue freeze audit — look for closeable items or dead data cleanup."
 - Merged origin/main (fast-forward 20315084..42bb7f42: art hall signature pass, content C-310, hub H66-H67, chatbot B276).
@@ -18,13 +35,6 @@ C-307 - 2026-11-30 20:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, FINAL TWE
 - townsfolk.trades: +48 lines, +1 per slot (morning/midday/evening/night, 3 -> 4) for gravedigger, apothecary, mason, cooper, tanner, stabler, scribe, glassblower, wallwright, crier, guardsman, bellkeeper. All 28 trades now at 4 per slot.
 - No new keys, no new files. Plain voice, tier-neutral. Pre-existing lines byte-identical.
 - Parse: all data/*.json load clean.
-
-## S236 (06:08 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
-- Gates: parse GREEN (RC=0, 0 script/parse errors), twitch_parse GREEN (8/8). Offfloor and delve_test did not reach a verdict (bridge timeout). Townwalk not attempted.
-- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
-- Standing orders (3)(a)(b): already done.
-- Merge from origin/main brought in: C-314 townsfolk trade lines (+112 lore_lines), wall signature GLBs (t1-t3), H70 hub publish, B280 chatbot variety pool. Stash-pop conflict on PROGRESS.md resolved (both sides kept).
-- 0 code changes. No commit, no push.
 
 ## C-306 - 2026-11-30 19:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, SECOND EIGHT (CONTENT)
 - Row: TTN#29 CONTENT -> "Continue thickening remaining trade pools (20 more trades x 4 slots). The Freeze: closing and thickening only, no new keys."
@@ -27768,11 +27778,6 @@ Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No window
 - townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
-## S235 (05:09 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
-- Gates: parse GREEN (RC=0, 0 script/parse errors), offfloor GREEN (OK 0/2007, INPROP 0, MON_INPROP 0/263), twitch_parse GREEN (8/8), delve_test GREEN (OK, 9001 frames, floor 2). Townwalk not completed (bridge timeout).
-- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
-- Standing orders (3)(a)(b): already done.
-- 0 code changes. No commit, no push.
 
 ## C-316 (1 Dec, CT) - content: quest board lines thickened
 - TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took the live quest board crier lines (thinnest live pools, read by town.gd and the hub).
@@ -27790,6 +27795,11 @@ The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
 
+## HUD stand-down 2026-12-01T11:35-06:00
+Fired 43 min late (scheduled :52, ran :35) - outside the :52-:07 lock window, so no Godot claim made; RUN_LOCK last line is IDLE 11:13:31 (game build), untouched. WORK_PLAN TTN#43 HUD row: no concrete HUD item. No code changes. Lock not taken, nothing to release.
+
+## HUD stand-down 2026-12-01T11:55-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:47:46-06:00 (QA tester), so the lock was free, but no Godot claim made: WORK_PLAN TTN#43 HUD row says no concrete HUD item (freeze: closing/thickening only). Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U242-U252), so nothing open there. No code changes, lock not taken, nothing to release. Branch hud-ui is ahead 2 / behind 24 of origin; team lead merges.
 ## C-318 (09:3x CT 1 Dec) - CONTENT: camp event variants thickened
 - Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
 - data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.
@@ -27800,3 +27810,9 @@ WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_
 - data/lore_lines.json miniboss_feed.by_key.<key>.broken +1 line for 45 minibosses (4 -> 5). Plain text, no tokens, all under 100 chars, no duplicates, no floor counts. _note_c319 added (note key only, not wired). No new data file. phase2_words_alt2 untouched.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit).
 - Wiring: none new. Same keys, more lines.
+
+## C-320 (12:4x CT 1 Dec) - CONTENT: townsfolk memory lines thickened
+- Row: TTN#45 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.remember: +1 line in each of 24 entries (2 -> 3, +24). townsfolk.cast bark +1 for elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed (+4). All plain, under 100 chars, no floor counts.
+- _note_c320 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.

@@ -27731,3 +27731,21 @@ WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U
 
 ## HUD 2026-12-01T03:53:47-06:00 - STAND-DOWN
 WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error lines. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 03:47:20-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding still on record: feed_hud classify admits tavern lines at pri=1.
+
+## C-313 (1 Dec, CT) - content: e3po tier_up_alt / tier_up_alt2 thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text (Commander lines on a growth-tier rise).
+- e3po.tier_up_alt +1 per tier (4 -> 5), e3po.tier_up_alt2 +1 per tier (5 -> 6): 24 lines over the 12 tier names. Existing lists only; no new pool keys, no new data file. Added _note_c313.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 25 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates.
+- Wiring: none new. Same keys, more lines. tier_up_alt2 is still read only if already wired; phase2_words_alt2 untouched.
+
+## C-314 (1 Dec, CT) - content: townsfolk trade activity lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town life text (townsfolk by time of day).
+- townsfolk.trades: morning/midday/evening/night +1 line for each of 28 trades (4 -> 5 each): 112 lines. Existing lists only; no new pool keys, no new data file. Added _note_c314.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 113 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.
+
+## C-315 (1 Dec, CT) - content: townsfolk cast barks and remember lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town life text (named cast, the thinnest live pools: 1-2 line barks and single-line remember entries).
+- townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.

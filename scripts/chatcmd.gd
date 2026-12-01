@@ -274,6 +274,15 @@ const SET_OUT := [
     "%s heads for the dungeon mouth. (%d in the party)",
     "%s joins the muster at the dungeon mouth. (%d in the party)",
 ]
+## B273: the line a hero is answered with when she asks for a counter (or !delve) while she is on the
+## road or below. Each takes (name, where) in that order; `where` is the phrase the game filed in
+## `away` ("waiting at the mouth of the scar", "below, in the scar", "on the road to the scar"),
+## and every variant reads true after each of them. !muster still parses `away` itself, not this line.
+const AWAY_IS := [
+    "%s is %s.",
+    "%s is still %s.",
+    "%s remains %s.",
+]
 const SOLO_GO := [
     "%s turns for the scar alone.",
     "%s goes to the scar alone.",
@@ -588,7 +597,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
     if verb in AWAY_COUNTERS and away.has(user_id) and not h.is_empty():
         _last[user_id] = now
         last_cmd[user_id] = now
-        return _reply(user_id, display, login, "%s is %s." % [h["name"], away[user_id]])
+        return _reply(user_id, display, login, _pick(AWAY_IS) % [h["name"], away[user_id]])
     ## B157 GUARD NOTE - READ THIS BEFORE YOU ADD A DICTIONARY LITERAL IN THIS FUNCTION.
     ## tools/_l14_test.gd harvests the verbs ChatCmd answers by matching lines at EXACTLY eight
     ## spaces of indent that look like `"word":` or `"a", "b":`. It pattern-matches, it does not
@@ -879,7 +888,7 @@ func _delve(user_id: String) -> String:
     if user_id in delve_queue:
         var qn := String(roster.get_hero(user_id)["name"])
         if away.has(user_id):
-            return "%s is %s." % [qn, away[user_id]]
+            return _pick(AWAY_IS) % [qn, away[user_id]]
         return _pick(ALREADY_QUEUED) % qn
     if delve_queue.size() >= QUEUE_MAX:
         return _pick(MUSTER_FULL) % roster.get_hero(user_id)["name"]

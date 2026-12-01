@@ -1,3 +1,12 @@
+## TTN#47 (13:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 60, dead-data 5
+- Merged hub FF H77: CSS polish pass 2 (print stylesheet, forced-colours, night-watch selection fix, textarea max-height, disabled-button cursor). +120/-1 in web/. Cache-bust style.css v22→v23. app.js unchanged (v38).
+- Merged art ort: fountain of the square pass 2 (real lettering on plaque, fuller blooming jet). well_t4.glb 144KB→347KB. 5 renders updated. fountainbuild.py +57/-3. t3 glb unchanged.
+- Merged laptop ort: S242 wire well_t4 fountain mesh (stage 5, L12+). town.gd _show_well_tier stage-aware cap (mcap=4 when stage>=5, else 3). +11/-2 in scripts/ and PROGRESS.md.
+- Fix: restored web/app.js and web/NOTES.md after laptop merge regression (ort auto-resolved with stale laptop-side versions, reverting LORE_SRC_SHA from h75 to h74). app.js 621KB→684KB restored. NOTES.md H75 entry restored.
+- Hub publish 60: H77 CSS polish pass 2. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 14 (2 page-owned + 12 comments), eval 0, Function 0, CSP intact, no snapshot→URL/src/href/style).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS.
+- PROGRESS.md +N/-0 maintained. All lanes synced.
+
 S242 - 2026-12-01 13:0x CT - WELL_T4 FOUNTAIN WIRING (GAME BUILD)
 - Row: TTN#46 GAME BUILD -> "continue freeze audit / dead data cleanup. Art wiring for well_t4 fountain."
 - Merged origin/main (resolved conflicts: WORK_PLAN TTN#46, PROGRESS, web/index.html theirs).

@@ -14,6 +14,23 @@ am actually going to change.
 
 ---
 
+## H75 — disaster begin_alt/pass_alt + wandering_boss _alt arrays (1 Dec 2026)
+
+**Lore thicken — 867 new lines from source.**
+
+- Added `begin_alt` (30 lines each × 13 disasters = 390) and `pass_alt` (30 × 13 = 390)
+  arrays to every disaster in LORE_FROZEN — alternative beginning and ending descriptions.
+- Added `appears_alt` (29), `while_alt` (29), `cleared_alt` (29) arrays to wandering_boss.
+- Rendering: disaster cards now show "Other beginnings" and "Other endings" sections via
+  loreSubhead + loreLines. Wandering boss card shows "Other sightings", "While it roams",
+  "How it falls" sections.
+- All text rendered through loreLines() → el()/textContent (XSS-safe).
+- LORE_SRC_SHA updated to `h75_disaster_alts_wb_alts`.
+- Cache-bust v36 → v37.
+- app.js grew ~63 KB (621→684 KB).
+- Security: innerHTML count unchanged (2 page-owned + 12 comments), CSP intact,
+  no snapshot→URL/src/href/style, LORE_FROZEN JSON valid.
+
 ## H74 — LORE_FROZEN thicken: disaster.during ×13 pools (2026-12-01 09:38 CST → committed 11:35 CST)
 
 Thickened all 13 disaster.during LORE_FROZEN pools from data/lore_lines.json (authoritative source, on main):
@@ -1962,3 +1979,34 @@ Added the final 5 simple-array pools from lore_lines.json:
 - node --check: PASS.
 
 ### Delta (app.js +210 LORE_FROZEN lines ~16KB + 5 sets entries, index.html cache-bust, NOTES.md +this entry)
+
+## H77 — CSS Polish Pass 2 (print, forced-colors, night-watch selection, textarea cap)
+
+**Date:** 2026-12-01 13:45 UTC
+**Files changed:** style.css (+~90 lines), index.html (cache-bust v22→v23)
+**app.js:** UNCHANGED
+
+### What changed
+1. **Print stylesheet** — hides interactive UI (rail, chat, watchbar, finder, skip-link,
+   sign-in, suggestions, footer), sets white background / black text, makes stage tabs
+   wrap and display inline, removes box-shadows, grayscales emblem.
+2. **Forced-colours (Windows High Contrast)** — adds `border: 2px solid transparent`
+   to borderless buttons (signinbtn, chatload, chatsend, suggest-send, skip-link) so
+   they remain visible; marks status-dot / HP / XP fills with `forced-color-adjust: none`
+   to keep their meaning.
+3. **Night-watch panel selection fix** — `html.watch .panel ::selection` and
+   `html.watch .plain ::selection` with teal background so selected text inside panels
+   uses the watch-mode accent instead of the light-mode selection colour.
+4. **Suggestion textarea max-height** — caps `.suggest-textarea` at `50vh` to prevent
+   it from pushing the send button off-screen on small viewports.
+5. **Disabled-button cursor consistency** — `button:disabled { cursor: not-allowed; }`
+   across the board.
+
+### Security audit (H77)
+- `node --check app.js`: PASS
+- innerHTML: 14 (unchanged — 2 page-owned, rest comments)
+- eval(): 0
+- el() calls: 673 (unchanged)
+- CSP meta: strict, unchanged
+- Test hooks: state + mock params present
+- No new data, no new fetch, no CSP change, no markup change. Pure CSS.

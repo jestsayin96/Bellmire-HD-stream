@@ -2159,3 +2159,91 @@ html.watch footer a.footer-link:hover { color: var(--teal-br); }
             mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
   }
 }
+
+
+/* ===========================================================================
+   H77 - CSS POLISH PASS 2 (print, forced-colors, night-watch selection,
+   textarea cap). No new data, no new fetch, no CSP change, no markup change.
+   Pure visual polish.
+   =========================================================================== */
+
+/* ---- 1. Print stylesheet -------------------------------------------------
+   Hide chrome (rail, chat, topbar controls, skip-link); let the stage fill
+   the page; strip backgrounds and shadows so the content prints on plain
+   paper. No snapshot data is involved — this only hides/shows page-owned
+   structural elements. */
+@media print {
+  .rail, .chatcol, .watchbar, .finder, .skip-link, .band,
+  .chat-head, .chatbox, #chatNarrowBtn, .profile-widget,
+  #signin, .signinbtn, .chatload,
+  .suggest-section, footer { display: none !important; }
+
+  html, body { background: #fff !important; color: #000 !important; }
+  .wrap.app { max-width: 100%; padding: 0; }
+  .topbar { position: static !important; background: transparent !important;
+    border-bottom: 1px solid #ccc; padding: 8px 0 !important; }
+  .wordmark, .wordmark .hd { color: #000 !important; }
+  .sub { color: #333 !important; }
+
+  .shell { display: block !important; }
+  .stagecol { display: block !important; }
+  .stage-top { padding: 8px 0 !important; }
+  .stage-top nav { overflow: visible !important; flex-wrap: wrap; gap: 4px;
+    border: none !important; background: transparent !important;
+    mask-image: none !important; -webkit-mask-image: none !important; }
+  .stage-top nav button[role="tab"] { font-size: .7rem; min-height: auto;
+    padding: 2px 6px; border: 1px solid #999; border-radius: 4px; }
+  .stage-top nav button[role="tab"][aria-selected="true"] {
+    background: #000; color: #fff; border-color: #000; }
+  .stage-scroll { overflow: visible !important; padding: 8px 0 !important; }
+
+  .panel, .plain { background: #fff !important; color: #000 !important;
+    border-color: #ccc !important; box-shadow: none !important; }
+  .title { color: #000 !important; }
+  .title small { color: #555 !important; }
+  .eyebrow { color: #555 !important; }
+  .note { color: #555 !important; }
+  .chip { border-color: #999 !important; color: #000 !important;
+    background: transparent !important; }
+
+  .town { display: none !important; }
+  .status { background: transparent !important; color: #333 !important; }
+  .status::before { display: none !important; }
+
+  .emblem { filter: grayscale(1) contrast(1.2); }
+}
+
+/* ---- 2. Forced-colours: visible boundaries on borderless buttons ---------
+   In Windows High Contrast (and any forced-colors environment) the browser
+   replaces colour values with its system palette, but elements with
+   border: 0 / border: none lose their visible edge. Adding a transparent
+   border lets the system substitute its ButtonText colour automatically. */
+@media (forced-colors: active) {
+  .signinbtn, .chatload, .chatsend, .suggest-send {
+    border: 2px solid transparent;
+  }
+  .skip-link { border: 2px solid transparent; }
+  /* The status dot and HP/XP bars rely on background colour alone — let
+     the system palette through so they remain distinguishable. */
+  .status.live::before, .hpfill, .xpfill, .live-dot {
+    forced-color-adjust: none;
+  }
+}
+
+/* ---- 3. Night-watch panel selection fix -----------------------------------
+   The H76 `html.watch ::selection` (specificity 0,1,1) is overridden inside
+   panels by `.panel ::selection` (specificity 0,1,1 — same, but later in
+   source order). Raise the watch variant so it wins everywhere. */
+html.watch .panel ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+html.watch .plain ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+
+/* ---- 4. Suggestion textarea max-height -----------------------------------
+   resize: vertical without a cap lets a user drag the textarea beyond the
+   viewport, potentially pushing the submit button off-screen. */
+.suggest-textarea { max-height: 50vh; }
+
+/* ---- 5. Disabled-button cursor consistency --------------------------------
+   .signinbtn and .chatload lack a disabled state (they are hidden, not
+   disabled), but .chatsend:disabled already has cursor: default. Ensure
+   ALL disabled buttons across the page consistently show not-allowed. */
+button:disabled { cursor: not-allowed; }

@@ -27782,3 +27782,9 @@ WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_
 - Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
 - data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.
 - _note_c318 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. JSON additive; all pre-existing keys byte-identical.
+
+## C-319 (11:3x CT 1 Dec) - CONTENT: miniboss broken pools thickened
+- Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys. Live thin pools left are fixed-length per-tier mesh_see lists (not thickened: length tracks tier count). Dead data (shadow_hall, onramp) skipped.
+- data/lore_lines.json miniboss_feed.by_key.<key>.broken +1 line for 45 minibosses (4 -> 5). Plain text, no tokens, all under 100 chars, no duplicates, no floor counts. _note_c319 added (note key only, not wired). No new data file. phase2_words_alt2 untouched.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit).
+- Wiring: none new. Same keys, more lines.

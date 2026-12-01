@@ -14326,7 +14326,8 @@
           "The gong is cracked. Nobody falls in.",
           "The mallet drops. The drill is over.",
           "The mallet is gone. The gong just hangs there.",
-          "Nobody answers the call."
+          "Nobody answers the call.",
+          "The gong is silent. The garrison stands where it is."
         ],
         "fall": [
           "Karvok is down. The barracks is quiet.",
@@ -14364,7 +14365,8 @@
           "The floor is bare. It has nothing left to wear.",
           "Down to the core, and nothing to put on.",
           "The last plate rings off. What is under it is soft.",
-          "Stripped. It looks for more scrap and finds none."
+          "Stripped. It looks for more scrap and finds none.",
+          "It reaches for a plate that is not there."
         ],
         "fall": [
           "Ironhyde comes apart where it stands.",
@@ -14402,7 +14404,8 @@
           "The hook is off its chain. Nobody else gets reeled in.",
           "The chain goes slack.",
           "The hook snaps. The chain is only chain.",
-          "He has nothing left to catch you with."
+          "He has nothing left to catch you with.",
+          "The chain runs out through the hook and lies still."
         ],
         "fall": [
           "Shacklemaw is down. The keys are still warm.",
@@ -14440,7 +14443,8 @@
           "The lamp stays lit. It has to take the next one.",
           "Someone relights the wick. Duskhollow turns.",
           "A wick catches. Duskhollow shies from it.",
-          "Lamp relit. The pole is slow now."
+          "Lamp relit. The pole is slow now.",
+          "A flame stands up on the wick. The pole stays back."
         ],
         "fall": [
           "Duskhollow is down. One lamp is still burning.",
@@ -14478,7 +14482,8 @@
           "The niches are empty. There is nothing left to raise.",
           "Every grave open and nothing in them.",
           "The last niche goes dark and nothing answers it.",
-          "He has no one left to call."
+          "He has no one left to call.",
+          "The spade sticks in the floor. No one rises."
         ],
         "fall": [
           "Gravrik is down and stays down.",
@@ -14515,7 +14520,8 @@
           "The bar is knocked out. The door is only a door.",
           "The leaf is off its hinge. The way is open.",
           "The bar splits. The door swings.",
-          "The leaf is off its pin. Go."
+          "The leaf is off its pin. Go.",
+          "The pin comes out. The bar falls clear of the door."
         ],
         "fall": [
           "Drudgewall is down. The bar comes up.",
@@ -14553,7 +14559,8 @@
           "The frame breaks. Everything it took hits the floor.",
           "It lets go of the lot to save itself.",
           "The frame cracks. The whole tally comes down.",
-          "What it stole spills across the floor."
+          "What it stole spills across the floor.",
+          "The frame leans and tips. The count scatters."
         ],
         "fall": [
           "Velmok is down. Take your things back.",
@@ -14591,7 +14598,8 @@
           "The pot is spilled. The pack is only a pack.",
           "Nothing hot left in it. Nothing left to heal.",
           "The pot tips and the broth runs out across the floor.",
-          "Cold, and empty. He cannot mend them now."
+          "Cold, and empty. He cannot mend them now.",
+          "The ladle drops in the pot. There is nothing to ladle."
         ],
         "fall": [
           "Blisterhand is down. The fire goes out.",
@@ -14629,7 +14637,8 @@
           "The wheel is jammed. The water holds where it is.",
           "The gate drops shut. The floor begins to drain.",
           "The wheel stops. The water stops with it.",
-          "The gate falls shut and the water begins to run out."
+          "The gate falls shut and the water begins to run out.",
+          "The paddle sticks. The water goes no higher."
         ],
         "fall": [
           "Rothenwell is down. The water goes out slow.",
@@ -14667,7 +14676,8 @@
           "The seed bag is empty. The thorn stops coming.",
           "Out of seed. It has only its hands.",
           "The sack is slit and empty. No more thorn.",
-          "It scrapes the bottom of the bag. Nothing."
+          "It scrapes the bottom of the bag. Nothing.",
+          "The bag is turned out and shaken. Dust."
         ],
         "fall": [
           "Thorncast is down. The thorn will not last.",
@@ -14705,7 +14715,8 @@
           "The lines are cut. The room is only a room.",
           "Cord in pieces. Griplash has nowhere to drive you.",
           "The cord goes slack. The traps hang loose.",
-          "Cut one line and the whole set comes down."
+          "Cut one line and the whole set comes down.",
+          "One snap, and the cords lie loose."
         ],
         "fall": [
           "Griplash is down, caught in its own set.",
@@ -14743,7 +14754,8 @@
           "The fuel is scattered. It is smaller already.",
           "Starve the pit. It is the same size as the fire, and the fire is going.",
           "The coal is kicked out. He shrinks with it.",
-          "The fire sinks. He is smaller than he was."
+          "The fire sinks. He is smaller than he was.",
+          "The grate is raked out. Cold ash, and he is less."
         ],
         "fall": [
           "Cindrak is down. The pit goes to ash.",
@@ -14781,7 +14793,8 @@
           "The bell is cracked. It is only a man now.",
           "One flat note, and it comes from where he stands.",
           "The bell cracks. It rings flat and true.",
-          "One clean stroke, and you know where he is."
+          "One clean stroke, and you know where he is.",
+          "The clapper falls out. The bell only hums."
         ],
         "fall": [
           "Tolburn is down. The last note rings out and stops.",
@@ -14819,7 +14832,8 @@
           "The pan is empty. Nothing left to set.",
           "The pour stops. The floor cracks free.",
           "The kettle is empty. The pour stops.",
-          "The pan cracks and runs dry."
+          "The pan cracks and runs dry.",
+          "The pan is scraped dry. No more pours."
         ],
         "fall": [
           "Scaldmere is down. The floor stays hard for a while.",
@@ -15271,7 +15285,8 @@
           "The board is off his arm. The order is yours.",
           "Brass pegs bounce on the stone. Choose for yourselves.",
           "The board cracks across. He has no call left to make.",
-          "The staff stays up and the board goes down. Act as you like."
+          "The staff stays up and the board goes down. Act as you like.",
+          "The staff falls and the pegs go with it. Nobody calls."
         ],
         "fall": [
           "Ordrik is down. The board hits the floor and the pegs scatter.",
@@ -15308,7 +15323,8 @@
           "The rope parts. The monkey stays where it fell.",
           "A leg splits and the frame sits down crooked. It cannot haul.",
           "The head block cracks. The iron has nowhere to go up.",
-          "The hauler lets the rope run through his hands and does not take it up again."
+          "The hauler lets the rope run through his hands and does not take it up again.",
+          "The monkey slips its rope and drops dead on the block."
         ],
         "fall": [
           "Breachar is down. The monkey lies on the pile and does not rise.",
@@ -15345,7 +15361,8 @@
           "A stock splits at the pin and hangs. It does not fall true.",
           "The bar slips from his hand. The hammers stop where they are.",
           "The cloth tears at the rim and the water goes out across the floor, a small flood and no more.",
-          "The trough cracks along the seam. It will not hold a load."
+          "The trough cracks along the seam. It will not hold a load.",
+          "A peg shears and the stocks stop. The cloth lies still."
         ],
         "fall": [
           "Wrynn is down. The hammers hang still.",
@@ -15382,7 +15399,8 @@
           "The bottom band parts. The course slumps and the whole stack sits down a step.",
           "A course is cut out from under him. He drops, and catches the fork to keep his feet.",
           "The withy gives at the base and sheaves run out across the floor.",
-          "The ladder slides from the back of the stack and lies flat. He has nothing to climb."
+          "The ladder slides from the back of the stack and lies flat. He has nothing to climb.",
+          "The stack slides at the foot. He is level with the floor."
         ],
         "fall": [
           "Huskpile is down. The stack is a heap of straw.",
@@ -15581,7 +15599,8 @@
           "The haft is split. He is holding a stick.",
           "The ladder is knocked out of the ring. He has nothing to dig with.",
           "He sets the spade down and wipes his hands. The holes he dug stay open.",
-          "The mattock head rolls off the rim. No new ground opens, but mind the old."
+          "The mattock head rolls off the rim. No new ground opens, but mind the old.",
+          "The spade is in two pieces. The ground stays shut."
         ],
         "fall": [
           "Underfoot is down. The mattock lies across the rim of the ring.",
@@ -15619,7 +15638,8 @@
           "The beam is cracked. He cannot weigh what he is owed.",
           "A cord parts and a pan drops. The count is lost.",
           "The balance is on the floor. He holds out the hand anyway.",
-          "He looks at the broken scale and does not ask again."
+          "He looks at the broken scale and does not ask again.",
+          "The pan tips and the weights roll. He cannot reckon it."
         ],
         "fall": [
           "The balance hangs level. Nothing is owed.",
@@ -15657,7 +15677,8 @@
           "The bag is holed. The air stops moving.",
           "A rent in the hide at the patch iron. The count stops where it stands.",
           "He works the handles and nothing draws. The bag hangs slack.",
-          "The bellows wheeze. The room has stopped getting emptier."
+          "The bellows wheeze. The room has stopped getting emptier.",
+          "The nozzle splits. The bag gives a sigh and stops."
         ],
         "fall": [
           "Deadair is down. The bellows hang slack in his hands.",
@@ -15695,7 +15716,8 @@
           "A body against the post. Everything stops where it stands.",
           "The turnstile will not turn. The drum stays on its rung.",
           "He leans on the post and nothing gives. The trade is off.",
-          "The post is jammed. Everybody is where they chose to be."
+          "The post is jammed. Everybody is where they chose to be.",
+          "The pin shears and the drum sits still."
         ],
         "fall": [
           "Evenhand is down. The drum hangs still.",
@@ -15733,7 +15755,8 @@
           "A shoulder under the ring. It holds where it stands.",
           "The lid will not seat. A body is holding it up.",
           "He leans on the haft and the ring does not go down. The pegs hold.",
-          "Nobody is swinging. The count stays where it is."
+          "Nobody is swinging. The count stays where it is.",
+          "The lid slips off the ring. It will not seat."
         ],
         "fall": [
           "Chokewell is down. The ring lies crooked on the floor.",
@@ -15771,7 +15794,8 @@
           "One of them walks out, away from the rest. The rope gives.",
           "A delver steps wide. The strands go loose in his hands.",
           "Slack. He has to walk back and take it up again.",
-          "Somebody chose to stand alone. It costs, and it holds."
+          "Somebody chose to stand alone. It costs, and it holds.",
+          "The rope runs through his fingers. It goes slack."
         ],
         "fall": [
           "Drawtight is down. The rope lies in the grass in loops.",
@@ -15809,7 +15833,8 @@
           "The dish goes down. The old swing comes back.",
           "A delver knocks the tray aside. Every hand finds its own weight.",
           "He stumbles and the dealing stops. Hands remember.",
-          "The dole is spoilt. It will have to start again."
+          "The dole is spoilt. It will have to start again.",
+          "The sack tears open. The dole spills and is no use to him."
         ],
         "fall": [
           "Dolehand is down. The dish rings on the floor.",
@@ -15847,7 +15872,8 @@
           "The pan stops coming round. It hangs open.",
           "A delver wedges the crank. The mouth stays where it is.",
           "The turning drags and catches. The opening holds.",
-          "The drum is stuck mid-turn. Now it can be hit."
+          "The drum is stuck mid-turn. Now it can be hit.",
+          "The crank snaps. The pan stays open and still."
         ],
         "fall": [
           "Onceround is down. The crank turns once more and stops.",
@@ -15885,7 +15911,8 @@
           "The stilt snaps. He comes down hard, level with you now.",
           "No more reach over the line. He is quicker than he was.",
           "The pole is gone and the man is at your height. He has nothing left to break.",
-          "Shorter stride, faster feet. Breaking it worked, and it cost you."
+          "Shorter stride, faster feet. Breaking it worked, and it cost you.",
+          "The second pole goes. He is on his heels with the rest of you."
         ],
         "fall": [
           "Downfast is down. The crutch skids away across the floor.",
@@ -15923,7 +15950,8 @@
           "The shutter is open. {name} stands with the tub on his hip and does nothing.",
           "Lamp lit. He waits. Nothing you do to him will land.",
           "A man in a lit room, standing still. It is not a trick.",
-          "Light on him and he stops. The same light means you cannot touch him."
+          "Light on him and he stops. The same light means you cannot touch him.",
+          "The tub tips. The light goes out and he steps back into the dark."
         ],
         "fall": [
           "Nightwork is down. The tub tips and the lamp rolls clear.",
@@ -15961,7 +15989,8 @@
           "The last block goes. The room starts to thaw.",
           "He sets the tongs down. He is not carrying any more.",
           "The cold is off the room. He turns round.",
-          "Nothing took the stack down. It ran out, and now he is yours."
+          "Nothing took the stack down. It ran out, and now he is yours.",
+          "The tongs slip. The last block slides off and melts."
         ],
         "fall": [
           "Hoarback is down. The rack comes off his back and the frame lies still.",
@@ -15999,7 +16028,8 @@
           "Every hand has struck the rim. The last blow goes in.",
           "The last strake is home. He lets go of the wheel.",
           "The hammer comes down for the last time and it is not his arm that moves it.",
-          "Nothing was done to him. The rim was finished, by all of you, and now he is yours."
+          "Nothing was done to him. The rim was finished, by all of you, and now he is yours.",
+          "The wheel stands finished. He has no work left."
         ],
         "fall": [
           "The Everyhand is down. The hammer rests on the floor and the wheel stands.",
@@ -16038,7 +16068,8 @@
           "The pans come level. The bar stops creaking.",
           "Both sides are even. The last blow goes in and counts.",
           "He stands straight under it for the first time. The beam is true.",
-          "Nothing was struck down. It was brought level, and now he is yours."
+          "Nothing was struck down. It was brought level, and now he is yours.",
+          "The beam settles. He stands still under it."
         ],
         "fall": [
           "Trueweight is down. The beam lies across the floor and the pans sit flat.",
@@ -16077,7 +16108,8 @@
           "A light blow went through the bars, and then another. He stops shaking the sieve.",
           "The last blow goes through clean. The mesh did not catch it.",
           "He looks down at what came through. It is a small thing, and it is enough.",
-          "Nothing was broken. It passed, and now he is yours."
+          "Nothing was broken. It passed, and now he is yours.",
+          "The sieve is rinsed clean. Nothing sticks to it."
         ],
         "fall": [
           "Finepass is down. The sieve lies on the flags, pale side up.",
@@ -16116,7 +16148,8 @@
           "A hard blow catches him in the traces and he does not break stride.",
           "He pauses at the end of a pass, hands full, and then he takes up the round again.",
           "The tines are dull for a moment, and then the floor makes them bright.",
-          "Nothing was stopped. It went by, and the room is different for it."
+          "Nothing was stopped. It went by, and the room is different for it.",
+          "The traces go slack. He stops at the headland."
         ],
         "fall": [
           "Overturn is down. The harrow lies where it was dropped, tines in the air.",
@@ -16155,7 +16188,8 @@
           "He staggers under the load and stays up.",
           "He stoops lower. The board creaks and holds.",
           "The straps bite into his shoulders. He does not let go of them.",
-          "Whatever he takes, the board takes some of it."
+          "Whatever he takes, the board takes some of it.",
+          "The board comes down off his back. It was not so heavy."
         ],
         "fall": [
           "Heldfast is down. The board lies on the flags beside him.",
@@ -16194,7 +16228,8 @@
           "The board takes a blow and rings. The pegs stay in.",
           "He steps back with the board turned out. He does not hide it.",
           "The hook comes up empty and goes down again.",
-          "A peg shifts in its socket. It is not the pale one."
+          "A peg shifts in its socket. It is not the pale one.",
+          "The board is turned face down. No pegs. No hook."
         ],
         "fall": [
           "Oneshort is down. The board leans on the wall, pegs and all.",
@@ -16233,7 +16268,8 @@
           "The timber groans and takes the weight again.",
           "A board along the top splits. The roof does not come down.",
           "He shifts his feet. The prop is no lower.",
-          "A wedge creeps in its seat. The rest hold."
+          "A wedge creeps in its seat. The rest hold.",
+          "The prop is set. The roof stays up. He lets it be."
         ],
         "fall": [
           "Deadfall is down. Nobody moves for a breath.",
@@ -16272,7 +16308,8 @@
           "A vent coughs. Smoke comes up in a thin line and thins out.",
           "He sets the shovel against the earth and leans. The heap settles.",
           "A stake leans. He knocks it straight with the flat of the blade.",
-          "The heat does not rise. He lets out his breath."
+          "The heat does not rise. He lets out his breath.",
+          "The stack is quiet. The vents run clear."
         ],
         "fall": [
           "Halfblow is down. The heap ticks and settles.",
@@ -16311,7 +16348,8 @@
           "The mitt wavers. He does not know who it is.",
           "He turns his whole shoulders to look. The mitt sags.",
           "A long wait. The mitt comes up slow.",
-          "He lowers it and starts again from the near end."
+          "He lowers it and starts again from the near end.",
+          "He loses the place on the bench and does not find it."
         ],
         "fall": [
           "Velrick is down. The mitt drops to his side.",
@@ -16350,7 +16388,8 @@
           "A vane is gone from the rim. It will not be put back.",
           "Fewer vanes, and the fire has less to draw on.",
           "He turns the basket to hide the gap. The gap is still there.",
-          "The rim is bare in places. The fire sits lower."
+          "The rim is bare in places. The fire sits lower.",
+          "The basket goes cold on one side. He sets it down."
         ],
         "fall": [
           "He is down. The basket tips and the fire goes out on the boards.",
@@ -16389,7 +16428,8 @@
           "A hoop is gone from the hopper. Meal runs out of the gap and does not stop.",
           "The chute runs thin. The trough sits lower than it did.",
           "He braces the hopper with a shoulder. It leans anyway.",
-          "Less meal in the air. The same rule holds."
+          "Less meal in the air. The same rule holds.",
+          "The hopper runs thin. A last dust and then none."
         ],
         "fall": [
           "He is down. The hopper tips and the meal goes across the boards.",
@@ -16428,7 +16468,8 @@
           "A tie is cut on the sheaf. The stems splay and do not close.",
           "A bare patch shows on the roof, and it does not grow back.",
           "He sets the leggett to the thatch and beats it flat. It is thinner than before.",
-          "Fewer stems on his shoulder. He works as if there were plenty."
+          "Fewer stems on his shoulder. He works as if there were plenty.",
+          "The reed runs short. Bare rafters show through."
         ],
         "fall": [
           "He is down. The sheaf comes apart on the boards.",
@@ -16467,7 +16508,8 @@
           "A sack is down on the boards. It stays there and he does not turn for it.",
           "One side of the yoke rides high. The weight is not even.",
           "Three sacks, and the yoke sits crooked. He walks on.",
-          "Fewer on his shoulders than at the door. Fewer in the granary too."
+          "Fewer on his shoulders than at the door. Fewer in the granary too.",
+          "The yoke is empty at one end. He has nothing to carry."
         ],
         "fall": [
           "He is down. The yoke goes over and the sacks stay on the floor.",
@@ -16506,7 +16548,8 @@
           "He loses the stroke and stands a moment with the edge hanging.",
           "He steps back to find his swing. There is room for it now.",
           "The blade rides high and comes through on nothing.",
-          "A stroke goes over the top of them. He draws a breath and sets again."
+          "A stroke goes over the top of them. He draws a breath and sets again.",
+          "The edge dulls on a stone. He stops to whet it."
         ],
         "fall": [
           "He is down. The scythe goes over and the blade lies still along the boards.",
@@ -16545,7 +16588,8 @@
           "He loses the jaws on a swing and stands with the shears hanging open.",
           "The cord is whole again, for as long as it takes him to find his grip.",
           "A hand finds a shoulder. It stays there a moment.",
-          "He steps back. The room is a room full of people again, and not four of them."
+          "He steps back. The room is a room full of people again, and not four of them.",
+          "The shears jam half open. He cannot close them."
         ],
         "fall": [
           "He is down. The shears go over and the blades lie shut on the boards.",
@@ -16584,7 +16628,8 @@
           "The straps part and the plate drops on the boards, still warm.",
           "The pits go out all together. The ring is empty again.",
           "He lifts the sledge for the first time and has nothing to pay it with.",
-          "A stroke with nothing in it. It goes through the floor and not through anyone."
+          "A stroke with nothing in it. It goes through the floor and not through anyone.",
+          "The sledge falls from his hands. The anvil rings and is still."
         ],
         "fall": [
           "He is down. The sledge goes over and the head lies still on the boards.",
@@ -16650,7 +16695,8 @@
     "_note_c216": "C-216: overlooker (Velrick, the 63rd body, workshop). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - the head turned off his shoulders, the pale mitt held level along the pick - and the one rule: he goes for whoever has hurt him least and re-reads when that changes. No number, no arm-count, no new mechanic; the counterplay in broken is stated as a promise the way the changer's is. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row, if the game build wants one: \"overlooker\": \"Velrick\".",
     "_note_c234": "C-234: badger (Forestall, the 67th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - four pale full sacks on a yoke, the town's own stamp on them - and the one rule: he is leaving, and every sack that leaves the floor is gone from the granary. Put him down and what is still on the yoke stays to be carried up. No number beyond the four sacks art's own body shows. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"badger\": \"Forestall\".",
     "_note_c236": "C-236: mower (Oneswath, the 68th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - the long honed blade level at ankle height, the only bright thing on him - and the one rule the picture shows: stand off in the open and the stroke takes everyone on one beat; close inside and it goes over. No number, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"mower\": \"Oneswath\".",
-    "_note_c238": "C-238: shearman (Cutloose, the 69th body) and hammerman (Alltold, the 70th and last, art lane, both committed on main - shearman.glb and hammerman.glb, minibosses.py CANON). Arrive/act/broken/fall = 9/8/4/8 like mower. Shearman: names the one readable thing - the open shears with a cord cut through the jaws - and the one rule the picture shows: the lines between the party are cut, nothing one delver does reaches another. Hammerman: names the dished plate on his chest, the ring of pits that light one at a time as it is struck, and that he does not answer while it fills; the pay-back stroke is on whoever put the most in. No number of pits, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME rows are the game build's: \"shearman\": \"Cutloose\", \"hammerman\": \"Alltold\"."
+    "_note_c238": "C-238: shearman (Cutloose, the 69th body) and hammerman (Alltold, the 70th and last, art lane, both committed on main - shearman.glb and hammerman.glb, minibosses.py CANON). Arrive/act/broken/fall = 9/8/4/8 like mower. Shearman: names the one readable thing - the open shears with a cord cut through the jaws - and the one rule the picture shows: the lines between the party are cut, nothing one delver does reaches another. Hammerman: names the dished plate on his chest, the ring of pits that light one at a time as it is struck, and that he does not answer while it fills; the pay-back stroke is on whoever put the most in. No number of pits, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME rows are the game build's: \"shearman\": \"Cutloose\", \"hammerman\": \"Alltold\".",
+    "_note_c319": "C-319: broken pool +1 line for 45 minibosses (4->5). Plain text, no tokens. Not wired by key; same list read as before."
   },
   "phase2_words_alt": {
     "_note": "C-66: SECOND POOLS for phase2_words, same shape and same tokens, additive, dead until wired. Every list is a pool; the game draws from phase2_words[...] and phase2_words_alt[...] together so a repeat is not the same line. {floor} is a floor stood on, never a total. Collected lines are keyed by town band as before: patched (levels 1-4), mended (5-8), prosperous (9-12); a legendary is never second-hand. THE ARTIFACT RULE: no shop stocks an artifact at any level and the trader never carries one, so no errand, sell or refusal line here names one as bought or sold; an artifact is found. Stone rule unchanged: one stone, one hero, dead on a lord's floor while the lord lives.",

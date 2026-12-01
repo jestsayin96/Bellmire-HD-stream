@@ -461,6 +461,129 @@ def water_wheel(objs, cx, cy, tier, dia, flume_len):
 
 
 # -------------------------------------------------------------- the three tiers
+# ------------------------------------------------ the signature pass props
+# SIGNATURE: THE SAWMILL TURNS LOGS INTO TIMBER, AND YOU CAN SEE THE STOCK.
+# Content names the pit, the wheel and the wagon; nothing showed the wood.
+# Wear tracks tier by SHAPE and TIDINESS: t1 bark logs jumbled on the ground,
+# t2 a bark-log stack plus stickered sawn planks, t3 squared beams racked
+# square and banded, planks on bearers. Procedural, no pack assets.
+LOG_BARK = {1: (0.105, 0.078, 0.052), 2: (0.150, 0.108, 0.068)}
+BEAM = (0.30, 0.205, 0.112)          # t3 sawn beams, a shade warmer than brick
+SAWDUST = {1: (0.50, 0.38, 0.22), 2: (0.56, 0.43, 0.26)}
+
+
+def _ground(grp, z=0.0):
+    bpy.context.view_layer.update()
+    mn, _mx, _ = G.world_bounds(grp)
+    for o in grp:
+        o.location = (o.location.x, o.location.y, o.location.z + (z - mn.z))
+    bpy.context.view_layer.update()
+
+
+def _log(objs, x, y, z, length, r, tier, rz=0.0, tilt=0.0):
+    mb = L.mat_solid("sm_bark_%d" % tier, LOG_BARK[tier], 0.95, 0.0)
+    me = L.mat_solid("sm_endgrain_%d" % tier, (0.46, 0.34, 0.20), 0.9, 0.0)
+    v, f = L.cone(r, r * 0.92, length, 12)
+    v = L.xform(v, loc=(0.0, 0.0, -length / 2.0))     # centre on the axis
+    objs.append(L.make("sm_sig_log", L.xform(
+        L.xform(v, rot=(-math.pi / 2.0, 0.0, 0.0)),
+        rot=(tilt, 0.0, rz), loc=(x, y, z + r)), f, mb))
+    for sgn in (-1.0, 1.0):
+        v, f = L.cone(r * 0.9, r * 0.9, 0.012, 12)
+        objs.append(L.make("sm_sig_logend", L.xform(
+            L.xform(v, rot=(-math.pi / 2.0, 0.0, 0.0),
+                    loc=(0.0, length / 2.0 if sgn > 0 else -length / 2.0 - 0.012, 0.0)),
+            rot=(tilt, 0.0, rz), loc=(x, y, z + r)), f, me))
+
+
+def _sawdust(objs, x, y, tier, sc=1.0):
+    mc = L.mat_solid("sm_sawdust_%d" % tier, SAWDUST[tier], 0.97, 0.0)
+    for dx, dy, r, hz in ((0.0, 0.0, 0.42, 0.20), (0.34, 0.12, 0.26, 0.13),
+                          (-0.30, 0.10, 0.24, 0.12), (0.06, -0.30, 0.24, 0.11)):
+        v, f = L.sphere(r * sc, r * sc, hz * sc, seg=10, rings=6)
+        objs.append(L.make("sm_sig_dust", L.xform(
+            v, loc=(x + dx * sc, y + dy * sc, hz * sc * 0.5)), f, mc))
+
+
+def _horse(objs, x, y, tier):
+    mw = L.mat_solid("sm_horse_%d" % tier, TIMBER[tier], 0.9, 0.0)
+    for sy in (-0.45, 0.45):
+        for sx in (-0.22, 0.22):
+            v, f = L.box(0.07, 0.07, 0.78)
+            objs.append(L.make("sm_sig_horseleg", L.xform(
+                v, rot=(0.0, 0.18 * (1 if sx > 0 else -1), 0.0),
+                loc=(x + sx, y + sy, 0.39)), f, mw))
+    v, f = L.box(0.10, 1.25, 0.10)
+    objs.append(L.make("sm_sig_horsebar", L.xform(v, loc=(x, y, 0.80)), f, mw))
+    v, f = L.box(0.34, 1.60, 0.04)      # the plank it is cutting
+    objs.append(L.make("sm_sig_horseplank", L.xform(
+        v, rot=(0.0, 0.0, 0.1), loc=(x, y, 0.87)), f, mw))
+
+
+def _beams(objs, x, yc, counts, length, bs=0.27):
+    mb = L.mat_solid("sm_beam_3", BEAM, 0.85, 0.0)
+    mi = L.mat_solid("sm_strap_3", (0.07, 0.07, 0.075), 0.5, 0.6)
+    z = 0.0
+    for n in counts:
+        for i in range(n):
+            ox = (i - (n - 1) / 2.0) * (bs + 0.01)
+            v, f = L.box(bs, length, bs)
+            objs.append(L.make("sm_sig_beam", L.xform(
+                v, loc=(x + ox, yc, z + bs / 2.0)), f, mb))
+        z += bs + 0.005
+    top = z
+    w = counts[0] * (bs + 0.01) + 0.04
+    for dy in (-length / 2.0 + 0.45, length / 2.0 - 0.45):
+        v, f = L.box(w, 0.045, top + 0.03)
+        objs.append(L.make("sm_sig_strap", L.xform(
+            v, loc=(x, yc + dy, (top + 0.03) / 2.0)), f, mi))
+
+
+def _sawn_planks(objs, x, yc, length, width, layers, tier):
+    mw = L.mat_solid("sm_planks_%d" % tier, TIMBER[tier] if tier < 3 else BEAM,
+                     0.88, 0.0)
+    ms = L.mat_solid("sm_sticker_%d" % tier, TIMBER[max(1, tier - 1)], 0.9, 0.0)
+    for dy in (-length / 2.0 + 0.15, 0.0, length / 2.0 - 0.15):
+        v, f = L.box(width + 0.10, 0.10, 0.09)
+        objs.append(L.make("sm_sig_bearer", L.xform(
+            v, loc=(x, yc + dy, 0.045)), f, ms))
+    z = 0.09
+    for i in range(layers):
+        j = 0.03 * ((i * 7) % 3 - 1) * (1 if tier < 3 else 0.0)
+        v, f = L.box(width, length - 0.05 * ((i * 5) % 3) * (tier < 3), 0.05)
+        objs.append(L.make("sm_sig_plank", L.xform(
+            v, loc=(x + j, yc, z + 0.025)), f, mw))
+        z += 0.05
+        if i < layers - 1:
+            for dy in (-length / 2.0 + 0.2, 0.0, length / 2.0 - 0.2):
+                v, f = L.box(width, 0.04, 0.025)
+                objs.append(L.make("sm_sig_sticker", L.xform(
+                    v, loc=(x, yc + dy, z + 0.0125)), f, ms))
+            z += 0.025
+
+
+def signature(objs, tier):
+    made0 = len(objs)
+    if tier == 1:
+        _log(objs, -3.28, 4.20, 0.0, 2.7, 0.20, 1, rz=0.05)
+        _log(objs, -3.78, 4.55, 0.0, 2.4, 0.18, 1, rz=-0.09)
+        _log(objs, -3.50, 4.40, 0.34, 2.2, 0.15, 1, rz=0.16, tilt=0.03)
+        _sawdust(objs, 3.05, 4.30, 1, 1.2)
+        _horse(objs, -0.9, 8.1, 1)
+    elif tier == 2:
+        for k in range(3):
+            _log(objs, -3.80 + 0.31 * k, -0.4, 0.0, 3.0, 0.155, 2)
+        for k in range(2):
+            _log(objs, -3.645 + 0.31 * k, -0.4, 0.27, 3.0, 0.15, 2)
+        _sawn_planks(objs, -1.20, 6.30, 2.3, 0.62, 8, 2)
+        _sawdust(objs, 1.30, 5.60, 2, 0.8)
+    else:
+        _beams(objs, -3.55, -3.0, [3, 2, 1], 4.0)
+        _sawn_planks(objs, -3.55, 2.4, 3.4, 0.62, 10, 3)
+    _ground(objs[made0:], 0.0)
+    return objs[made0:]
+
+
 def sawmill_t1(objs):
     """TIER 1 - THE PIT SAW. "A pit, a saw and two men."
 
@@ -525,6 +648,7 @@ def sawmill_t1(objs):
     crib = crib_pit(objs, pit_cy, 1)
     saw = pit_saw(objs, pit_cy, 1)
     lean = leanto(objs, pit_cy, 1, half_x=2.45, half_y=2.35)
+    dress += signature(objs, 1)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": lights,
             "wheel": [], "saw": saw, "crib": crib, "leanto": lean,
@@ -564,6 +688,7 @@ def sawmill_t2(objs):
     place("Roof_Front_Brick6", (0.0, -front, STOREY), math.pi, objs)
     # the wheel stands PROUD of the east wall, 0.30 m clear of the masonry face
     wh = water_wheel(objs, W / 2.0 + 1.05, D / 2.0 - 2.6, 2, 3.2, 3.2)
+    dress += signature(objs, 2)
     return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
             "door_x": DOOR_X, "dress": dress, "lights": lights,
             "wheel": wh, "saw": [], "crib": [], "leanto": [],
@@ -607,6 +732,7 @@ def sawmill_t3(objs):
     place("Roof_Front_Brick6", (0.0, front, STOREY), 0.0, objs)
     place("Roof_Front_Brick6", (0.0, -front, STOREY), math.pi, objs)
     wh = water_wheel(objs, W / 2.0 + 1.05, D / 2.0 - 3.4, 3, 4.4, 4.0)
+    dress += signature(objs, 3)
     # THE WAGON, PLACED OFF ITS OWN MEASURED BOUNDS AND NOT OFF MY EYE.
     # `Prop_Wagon` measures x -0.9794..0.9720, y -0.8736..3.1504 at rz 0 - so
     # it is 1.95 wide and 4.02 long, lengthwise along +Y. Pass 1 turned it

@@ -70,10 +70,15 @@ WHY AUTHORED AND NOT TAKEN FROM A PACK - MEASURED FIRST, THEN DECIDED:
     bring the same scale fight into a 13 m district.
   Everything in this file is procedural bmesh and therefore original.
 """
-import math
+import math, random
+import os as _os
 
 import lordlib as L
 from lords import Parts, aim
+
+# SIGNATURE PASS (1 Dec 2026): what a market is FOR - fixing what a thing weighs - worn by stage.
+# MARKET_SIG=0 builds the old meshes (for the gate's with/without compare).
+SIG = _os.environ.get("MARKET_SIG", "1") != "0"
 
 TAU = math.pi * 2.0
 
@@ -253,6 +258,102 @@ def _criers_step(P, x, y):
     P.add(L.box(0.80, 0.62, 0.21), 'stone2', loc=(x, y, 0.515))
 
 
+
+# ------------------------------------------------------------- signature props
+# A market is for AGREEING WHAT A THING WEIGHS. Stage 1 has nothing to weigh and
+# nobody to agree with; stage 4 weighs for the whole district in public. All
+# props sit inside the existing footprint (the gate checks growth <= 0.05 m).
+def _sig_t1(P):
+    sr = random.Random(41)
+    # the trader's seat: an upturned crate, not a stool
+    P.add(L.box(0.38, 0.30, 0.30), 'wood', loc=(0.30, 0.80, 0.15), rot=(0.05, 0.0, 0.4))
+    # a sack of roots tipped on the ground, the roots rolled out of it
+    P.add(L.sphere(0.30, 0.20, 0.09, 10, 7), 'cloth_a', loc=(-1.55, 0.85, 0.07), rot=(0, 0, 0.5))
+    for k in range(7):
+        P.add(L.sphere(0.065, 0.055, 0.055, 8, 6), 'goods',
+              loc=(-1.55 + sr.uniform(-0.30, 0.34), 0.85 + sr.uniform(-0.34, 0.20), 0.05))
+    # a cracked pot, on its side, and the shards nobody swept
+    P.add(L.cone(0.17, 0.13, 0.26, 10), 'stone2', loc=(1.55, 0.88, 0.14), rot=(0.0, 1.35, 0.3))
+    for k in range(3):
+        P.add(L.box(sr.uniform(0.07, 0.11), sr.uniform(0.05, 0.08), 0.015), 'stone2',
+              loc=(1.30 + sr.uniform(-0.12, 0.12), 0.70 + sr.uniform(-0.15, 0.15), 0.01),
+              rot=(0, 0, sr.uniform(0, TAU)))
+
+
+def _sig_t2(P):
+    sr = random.Random(42)
+    # a hand-barrow parked in the lane, two baskets in it: goods come in by hand
+    bx, by = 2.15, -0.15
+    P.add(L.box(0.95, 0.56, 0.06), 'wood', loc=(bx, by, 0.36))
+    for s in (-1, 1):
+        P.add(L.box(0.95, 0.05, 0.16), 'wood', loc=(bx, by + s * 0.255, 0.44))
+    P.add(L.box(0.05, 0.56, 0.16), 'wood', loc=(bx + 0.45, by, 0.44))
+    P.add(aim(L.cone(0.20, 0.20, 0.06, 12), (bx + 0.62, by + 0.03, 0.21), (0.0, 1.0, 0.0)), 'iron')
+    for s in (-1, 1):
+        P.add(L.box(0.80, 0.045, 0.045), 'wood', loc=(bx - 0.85, by + s * 0.22, 0.34))
+        P.add(L.box(0.05, 0.05, 0.34), 'wood', loc=(bx - 0.30, by + s * 0.22, 0.17))
+    for k, ox in enumerate((-0.18, 0.20)):
+        P.add(L.cone(0.17, 0.14, 0.26, 10), 'wood', loc=(bx + ox, by, 0.39))
+        P.add(L.cone(0.175, 0.175, 0.025, 10), 'rope', loc=(bx + ox, by, 0.62))
+        P.add(L.sphere(0.13, 0.13, 0.07, 9, 6), 'goods', loc=(bx + ox, by, 0.66))
+    # the set of iron weights, on a flat stone by the scale: the town now weighs
+    P.add(L.box(0.95, 0.30, 0.05), 'stone2', loc=(-0.85, -1.66, 0.025))
+    for k in range(5):
+        r = 0.055 + k * 0.012
+        P.add(L.cone(r, r * 0.78, 0.07 + k * 0.022, 9), 'iron',
+              loc=(-1.20 + k * 0.17, -1.66, 0.05))
+
+
+def _sig_t3(P):
+    sr = random.Random(43)
+    # THE STANDARD MEASURE: a stone bushel on a plinth in the lane, iron-banded,
+    # the strike-stick chained to it. Somebody paid a mason to fix what a bushel is.
+    mx, my = -1.20, -0.05
+    P.add(L.box(0.92, 0.92, 0.30), 'stone', loc=(mx, my, 0.15))
+    P.add(L.cone(0.31, 0.28, 0.46, 14), 'stone2', loc=(mx, my, 0.30))
+    for z in (0.34, 0.60):
+        P.add(L.cone(0.325, 0.325, 0.03, 14), 'iron', loc=(mx, my, z))
+    P.add(L.cone(0.25, 0.25, 0.012, 14), 'trim', loc=(mx, my, 0.762))      # the grain, struck level
+    P.add(L.cone(0.018, 0.018, 0.62, 6), 'wood', loc=(mx + 0.34, my - 0.34, 0.30), rot=(0.0, 1.3, 0.5))
+    pts = [(mx + 0.30, my - 0.05, 0.50), (mx + 0.40, my - 0.20, 0.36), (mx + 0.40, my - 0.30, 0.34)]
+    P.raw(L.tube(pts, [0.012, 0.012, 0.012], 5), 'iron')
+    # a stone trough for the carters' beasts, water not modelled - it is stone and a lip
+    tx, ty = -3.40, -0.05
+    P.add(L.box(1.30, 0.46, 0.08), 'stone', loc=(tx, ty, 0.04))
+    for s in (-1, 1):
+        P.add(L.box(1.30, 0.07, 0.30), 'stone', loc=(tx, ty + s * 0.195, 0.15))
+        P.add(L.box(0.07, 0.46, 0.30), 'stone', loc=(tx + s * 0.615, ty, 0.15))
+    # a lantern post at the lane's mouth: lit after dark, which is when the cobbles earn it
+    lx, ly = 1.65, 0.55
+    P.add(L.box(0.10, 0.10, 2.20), 'wood', loc=(lx, ly, 1.10))
+    P.add(L.box(0.40, 0.05, 0.05), 'iron', loc=(lx + 0.18, ly, 2.10))
+    P.add(L.cone(0.09, 0.07, 0.20, 8), 'iron', loc=(lx + 0.34, ly, 1.84))
+
+
+def _sig_t4(P):
+    sr = random.Random(44)
+    # THE PUBLIC BEAM: stone posts, a lintel, a beam on chains, two pans. A sack in one
+    # pan, the stone weight in the other. Anyone may bring a thing and see it weighed.
+    tx, ty = 4.30, 1.55
+    P.add(L.box(1.90, 1.00, 0.12), 'stone2', loc=(tx, ty, 0.06))
+    for s in (-1, 1):
+        P.add(L.box(0.28, 0.28, 2.50), 'stone', loc=(tx + s * 0.62, ty, 1.31))
+    P.add(L.box(1.72, 0.32, 0.20), 'stone', loc=(tx, ty, 2.66))
+    P.add(L.cone(0.012, 0.012, 0.55, 5), 'iron', loc=(tx, ty, 2.04))
+    P.add(L.box(1.30, 0.07, 0.07), 'iron', loc=(tx, ty, 2.02))
+    for s in (-1, 1):
+        P.add(L.cone(0.010, 0.010, 0.60, 5), 'iron', loc=(tx + s * 0.62, ty, 1.43))
+        P.add(L.cone(0.30, 0.26, 0.05, 14), 'iron', loc=(tx + s * 0.62, ty, 1.38))
+    P.add(L.sphere(0.20, 0.17, 0.15, 10, 7), 'goods', loc=(tx + 0.62, ty, 1.58))
+    P.add(L.box(0.22, 0.22, 0.16), 'stone2', loc=(tx - 0.62, ty, 1.50))
+    # two lantern posts, iron now and not wood, at the district's edge
+    for ly in (-0.90, -3.90):
+        lx = -6.30
+        P.add(L.box(0.12, 0.12, 2.30), 'iron', loc=(lx, ly, 1.15))
+        P.add(L.box(0.46, 0.05, 0.05), 'iron', loc=(lx + 0.20, ly, 2.20))
+        P.add(L.cone(0.10, 0.08, 0.22, 8), 'trim', loc=(lx + 0.38, ly, 1.92))
+
+
 # ------------------------------------------------------------------ the stages
 def market_t1():
     """STAGE 1 - ROPE AND TRESTLES. Three bare stalls on a green.
@@ -285,6 +386,10 @@ def market_t1():
         P.add(L.box(rng.uniform(0.10, 0.17), rng.uniform(0.08, 0.14), 0.06), 'stone2',
               loc=(rng.uniform(-w / 2.0, w / 2.0), rng.uniform(-d / 2.0, d / 2.0),
                    0.03), rot=(0, 0, rng.uniform(0, TAU)))
+    if SIG:
+        P.sig_from = len(P.items)
+        _sig_t1(P)
+        P.sig_to = len(P.items)
     return P
 
 
@@ -309,6 +414,10 @@ def market_t2():
         P.add(L.box(rng.uniform(0.30, 0.44), rng.uniform(0.26, 0.38), 0.045), 'stone2',
               loc=(rng.uniform(-w / 2.3, w / 2.3), rng.uniform(-0.32, 0.12), 0.022),
               rot=(0, 0, rng.uniform(0, TAU)))
+    if SIG:
+        P.sig_from = len(P.items)
+        _sig_t2(P)
+        P.sig_to = len(P.items)
     return P
 
 
@@ -330,6 +439,10 @@ def market_t3():
             _goods(P, x, y, 3, 3, rng)
             _stallroof(P, x, y, 1.00, 1.70, cloth, rng)
     _criers_step(P, w / 2.0 - 1.05, -0.05)
+    if SIG:
+        P.sig_from = len(P.items)
+        _sig_t3(P)
+        P.sig_to = len(P.items)
     return P
 
 
@@ -414,6 +527,10 @@ def market_t4():
         P.add(L.box(0.30, 0.26, 0.26), 'goods',
               loc=(cx - 1.4 + rng.uniform(-0.5, 0.5), cy + rng.uniform(-0.9, 0.9),
                    0.18 + (i % 2) * 0.27), rot=(0, 0, rng.uniform(0, TAU)))
+    if SIG:
+        P.sig_from = len(P.items)
+        _sig_t4(P)
+        P.sig_to = len(P.items)
     return P
 
 

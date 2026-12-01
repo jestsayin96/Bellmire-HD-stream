@@ -259,6 +259,16 @@ const MOUTH_IN := [
     "You are in line.",
     "Your name stands.",
 ]
+## B272: the oath line `!enlist` answers a new hero with. Each takes the same six arguments in the
+## same order as the line it replaces (name, a/an, species, class, species blurb, class blurb).
+## Every variant keeps one of the phrases snapshot_pub.gd CHRON_RULES files under "town" -
+## "takes the oath", "sworn into", "rises as" - so the chronicle tags the arrival the same way.
+## The longest adds 13 characters to a line that had 171 spare of REPLY_MAX.
+const ENLIST_OATH := [
+    "%s takes the oath as %s %s %s (%s). %s",
+    "%s is sworn into Bellmire as %s %s %s (%s). %s",
+    "%s rises as %s %s %s (%s). %s",
+]
 const SET_OUT := [
     "%s sets out for the dungeon mouth. (%d in the party)",
     "%s heads for the dungeon mouth. (%d in the party)",
@@ -841,7 +851,7 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
     var sp := Roster.species_of(nh)
-    return _with_hub("%s takes the oath as %s %s %s (%s). %s" % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
+    return _with_hub(_pick(ENLIST_OATH) % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
         nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]])
 
 func _delve(user_id: String) -> String:

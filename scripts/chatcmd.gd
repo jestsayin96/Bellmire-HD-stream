@@ -522,6 +522,13 @@ const NO_SUCH_HOLDER := [
     "No such one holds a chamber in the scar. %s!miniboss %s",
 ]
 
+## the smith's price at the tail of a worn sheet. Each is no longer than the line it replaces, %d is the gold
+const REPAIR_QUOTE := [
+    " - the smith wants %d gold (!repair)",
+    " - the smith asks %d gold (!repair)",
+    " - mending costs %d gold (!repair)",
+]
+
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
     return pool[randi() % pool.size()]
@@ -1417,7 +1424,7 @@ func _dur_tail(user_id: String) -> String:
     var tail := "  |  worn: " + ", ".join(parts)
     var total := int(Economy.repair_quote(roster, h).get("total", 0))
     if total > 0:
-        tail += " - the smith wants %d gold (!repair)" % total
+        tail += _pick(REPAIR_QUOTE) % total
     return tail
 
 func _hub() -> String:

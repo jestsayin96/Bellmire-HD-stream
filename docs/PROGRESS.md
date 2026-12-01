@@ -1,3 +1,15 @@
+## D-S225 — 2026-11-30 19:10 CT — freeze re-audit: no closeable items, standing-order backlog clear
+- Freeze re-audit (3rd consecutive): dead-data steady at 3 (shadow_hall, onramp, phase2_words_alt2).
+  shadow_hall needs guild+morality system (System 44), onramp needs new-player pipeline (Systems 14-17),
+  phase2_words_alt2 is intentionally dead (comment-only at delve.gd:4460). None closeable.
+- Standing-order status check: all assigned items complete.
+  (1) Death model slices 1-3: shipped (S161, S162, S163+).
+  (2) Action-queue polling: NOT started — next in supervisor's order. Awaiting team lead assignment.
+  (3) Snapshot frequency 60→15s: shipped (S168).
+  (a) party_frames.gd MAX_ROWS → Roster.PARTY_CAP: shipped (S168).
+  (b) chat.solo_ask = _on_solo: shipped (S168).
+- 0 code changes. No gate run needed.
+
 ## D-S222 — 2026-11-30 16:35 CT — phase2_words + phase2_words_alt reader wired
 - Added 4 static reader functions to delve.gd (after _pick_line):
   - `p2_pool(cat, sub)` — merges phase2_words[cat][sub] + phase2_words_alt[cat][sub]
@@ -5696,3 +5708,19 @@ DELVE_TEST not run this firing (time constraint).
 ### U272 - 2026-11-30 16:55 -06:00 (HUD, STOOD DOWN)
 WORK_PLAN HUD row U272 is conditional on a Mr. E answer to the tier-chip / caption sizing questions (U267/U270). No answer on file. No Godot claim, RUN_LOCK untouched, no code changed. Chronicle sweep at LV 5/8/12 remains complete and verified.
 **Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+### D-S223 — 2026-11-30T17:15:09-06:00 — Freeze audit: no closeable open items (TTN#27 GAME BUILD row)
+Audited all existing open items per WORK_PLAN freeze directive ("closing only, no new items").
+Findings:
+- One-liner (a) party_frames.gd MAX_ROWS: ALREADY DONE (reads Roster.PARTY_CAP, S168).
+- One-liner (b) chat.solo_ask = _on_solo: ALREADY DONE (town.gd:6476, S168).
+- Snapshot frequency EVERY := 15.0: ALREADY DONE (S168).
+- Death model slice 3: ALREADY DONE (on main).
+- Action-queue polling (hub_actions.gd): ALREADY DONE (S169).
+- Dead-data 3 remaining: shadow_hall (System 44, needs new guild+morality system),
+  onramp (Systems 14-17, needs new-player pipeline), phase2_words_alt2 (dead on purpose,
+  delve.gd:4460 comment). None closeable during freeze — all await major new systems.
+- 0 TODO/FIXME markers in owned files.
+- Parse: CLEAN (0 SCRIPT ERROR, 0 Parse Error, RC=0).
+- TWITCH_PARSE OK (8 checks).
+No code changed. No commit. Lock released at 17:15 CT.

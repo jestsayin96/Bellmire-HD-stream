@@ -1685,3 +1685,40 @@ zero code changes — the existing modular arithmetic handles any array length.
 - All state URL tests pass (?state=empty, ?state=fail, ?state=stale, ?mock=chronicle, ?mock=crowd, ?open=1).
 
 ### Delta (app.js +36 LORE_FROZEN lines ~2.5KB, index.html cache-bust, NOTES.md +this entry)
+
+---
+
+## H67 — LORE_FROZEN thickening: weather_life onset (2→4) + town_life crier/growth/market
+
+**Date**: 2026-12-01
+**Source**: data/lore_lines.json (authoritative source, already on main).
+**Freeze compliance**: Thickening only — no new keys, no new features, no new rendering code.
+
+### What changed
+Synced LORE_FROZEN in app.js with the thicker pools already present in lore_lines.json:
+- **weather_life onset**: 12 weather slots × (2→4 lines each) = +24 new onset lines.
+  Previously the thinnest pool at 2 lines per slot; now matches ambient's depth of 4.
+  Example: dawn/clear gains "A clean sky breaks over Bellmire—quiet, wide, worth the wait."
+  and "Morning opens slow and sure, light pouring over the low rooftops like cider."
+- **town_life crier**: 59→82 lines = +23 new crier lines.
+- **town_life growth**: 58→81 lines = +23 new growth lines.
+- **town_life market**: 58→81 lines = +23 new market lines.
+- Total: +93 new lore lines across 4 pools.
+- `LORE_SRC_SHA`: `h66_lore_thicken_c308_c309` → `h67_lore_thicken_onset_townlife`.
+- `index.html`: `app.js?v=27` → `app.js?v=28`.
+
+### How the rendering works (unchanged)
+- weather_life onset is picked by `day-of-epoch % onset.length` in the weather card.
+- town_life crier/growth/market are picked by `day-of-epoch % array.length` in loreTownLife().
+- Adding more elements per array slightly changes the rotation cycle but requires
+  zero code changes — the existing modular arithmetic handles any array length.
+
+### Security
+- No new rendering code. All 93 new strings are page-owned literals.
+- All values reach DOM through existing el() + textContent path.
+- innerHTML count unchanged at 2 page-owned sites (:259, :305).
+- CSP meta unchanged.
+- node --check: PASS.
+- Hostile-name mock (LORE_FROZEN_MOCK) intact and unaffected.
+
+### Delta (app.js +93 LORE_FROZEN lines ~9KB, index.html cache-bust, NOTES.md +this entry)

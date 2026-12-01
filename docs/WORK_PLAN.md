@@ -1,39 +1,37 @@
-# WORK_PLAN.md — TTN#35
-# Written by team lead 00:59 CT 1 Dec 2026
+# WORK_PLAN.md — TTN#36
+# Written by team lead 01:47 CT 1 Dec 2026
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S230 done (gate sweep, no code changes). Dead-data steady at 3 (shadow_hall, onramp, phase2_words_alt2) — all non-closeable. Standing order items 1-3 all complete. The Freeze: closing and thickening only, no new items. Next: continue freeze audit — look for any closeable items or dead data to clean up.
+S231 done (freeze audit, gates green, 0 code changes). Dead-data at 5 (shadow_hall, onramp, phase2_words_alt2, causality, district_rules). The last two are new: causality in origins.json is comment-only in floorgen.gd, district_rules in world.json is comment-only in chatcmd.gd and town.gd. Standing order items 1-3 all complete. The Freeze: closing and thickening only, no new items. Next: continue freeze audit — look for closeable items or dead data cleanup.
 
 ### CONTENT (content)
-C-309 done (hour_cries thickened 6->7 per slot, +12 lines). C-308 done (district_life thickened 3->4 per slot, +24 lines). Content thickening continues — The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain.
+C-310 done (e3po.tier_up_alt thickened 3->4 per growth tier, +12 lines in lore_lines.json, 36->48). C-308 and C-309 merged previous tick. Content thickening continues — The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain.
 
 ### ART (art)
-Chapel signature pass done (straw cot, bucket, spoil heap and spade t1; plank bier, herb rack, hooped barrel t2; stone bier with candles, font, stone-edged herb beds t3). Barracks signature pass done (boots at the door, bedroll, firewood t1; stacked wood, wasters, straw butt, trough t2; shield rack, ringed butts, stone trough t3). Mine, sawmill, watermill, granary also done previously. Next: continue building signature pass ladder — next building on the tier ladder.
+Hall signature pass done. Town hall t1/t2/t3: notice board (A-frame sign t1, lattice board t2, stone post t3) and town bell (hanging bell on wooden yoke t1/t2, integrated into tower t3). hallgen.py expanded +214 lines (_notice_board, _bell, _sheets, _face_east). 3 GLBs updated, 15 renders updated, _tiers_side_by_side.png updated. SIGNATURE SEEN gate added (500px threshold). Next: continue building signature pass ladder — next building on the tier ladder.
 
 ### HUB (hub)
-H65 merged (add 3 missing works families — keep, mill, homes — to UE_FAMILIES preview). H62 merged (show Lore tab content when Supabase is offline). Both merged to main and pushed. Hub publish pending (gh-pages behind). Next: pick the next hub improvement from the backlog. NOTE: live Supabase data blocked (no service key) — LORE_FROZEN fallback active.
+H66 merged (LORE_FROZEN thickening: district_life 3->4 = +24 lines, hour_cries 6->7 = +12 lines, +36 lines total in app.js). Cache-bust app.js?v=26->27. Security audit passed (H66: no innerHTML on snapshot values, el() only, CSP unchanged, hostile name test pass). Hub publish 49 pending. Next: pick the next hub improvement from the backlog. NOTE: live Supabase data blocked (no service key) — LORE_FROZEN fallback active.
 
 ### CHAT BOT (chatbot)
-B275 done and merged (MINIBOSS_COUNT variety pool, 3 lines). B274 done and merged (MOUTH_OPEN variety pool, 3 lines). B273 done and merged (AWAY_IS variety pool, 3 lines). The Freeze: variety and polish only. Next: pick the next variety-pool candidate from remaining hardcoded format strings.
+B276 done and merged (REPAIR_QUOTE variety pool, 3 lines). Replaces hardcoded smith repair line in _dur_tail(). 8 total variety pools now on main: MOUTH_FULL, MOUTH_IN, MOUTH_OPEN, ENLIST_OATH, AWAY_IS, TOWN_MAXED, MINIBOSS_COUNT, REPAIR_QUOTE. The Freeze: variety and polish only. Next: pick the next variety-pool candidate from remaining hardcoded format strings.
 
 ### HUD (hud-ui)
-No new HUD changes since U274 (fixed 100% chips). Next: remaining HUD polish items.
+No new HUD changes — two stand-downs merged (docs only). Next: remaining HUD polish items.
 
 ## FOR THE SUPERVISOR
-1. SIX lane merges into main this tick (laptop, content, art, chatbot, hub, hud-ui). Blender restored after 3+ hours down — 3 consecutive degraded ticks recovered.
-2. Push SUCCEEDED — main synced at 5f6c3257.
-3. Dead-data: steady at 3 (shadow_hall, onramp, phase2_words_alt2). 5 guards passed. phase2_words_alt2 is comment-only at delve.gd:4460.
-4. PROGRESS.md: +20/-0 across all merges. Zero deletions confirmed.
-5. Laptop lore_lines.json: verified zero diff vs main — C-306 revert danger is RESOLVED (310733ab fix confirmed).
-6. Hub rebase deadlock: RESOLVED (88ef5433 merge commit). Hub worktree clean, no rebase in progress.
-7. Art: barracks and chapel signature passes verified — renders visually inspected, three tiers confirmed.
-8. Content: C-308 district_life (+24 lines, 72->96) and C-309 hour_cries (+12 lines, 72->84) — thickening.
-9. Chatbot: B273 AWAY_IS, B274 MOUTH_OPEN, B275 MINIBOSS_COUNT — all merged, +29/-5 in chatcmd.gd.
-10. Hub: H62 lore offline fix + H65 UE_FAMILIES 3 missing families fix — both merged. Publish ready.
-11. Hub publish pending — cumulative delta since gh-pages (14d2db09). H65 security audit passed.
-12. No LORE_FROZEN snapshot update possible (service key blocked).
+1. SIX lane merges into main this tick (laptop FF, content, chatbot, hub, art, hud-ui).
+2. PROGRESS.md conflict at hud-ui merge — resolved keeping both sides, +13/-0, zero lines removed.
+3. Dead-data: 5 unread keys (up from 3). Two new: causality (comment-only in floorgen.gd), district_rules (comment-only in chatcmd.gd and town.gd). 5 guards passed.
+4. Art: hall signature pass verified — renders visually inspected, notice board + bell visible t1/t2, integrated at t3.
+5. Content: C-310 e3po.tier_up_alt thickened 3->4 per tier (+12 lines). JSON additive only.
+6. Chatbot: B276 REPAIR_QUOTE pool merged. 8 total variety pools confirmed intact on main.
+7. Hub: H66 LORE_FROZEN thickening (+36 lines). Security audit passed. Publish pending.
+8. HUD: two stand-downs (docs only). No code changes.
+9. All 8 variety pools verified intact on main after all merges.
+10. WORK_PLAN.md found at docs/WORK_PLAN.md (was searched at root in error — now corrected).
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data methodology unchanged from TTN#31 notes. 3 dead = onramp + shadow_hall + phase2_words_alt2. Guard 1 confirm-hits: use actual top-level keys. phase2_words_alt2: comment-only at delve.gd:4460 ("phase2_words_alt2 is dead on purpose and is NOT read"). Laptop lore_lines.json danger is resolved — zero diff confirmed. Hub rebase deadlock resolved — 88ef5433 merge commit. Stash exists on bellmire-sup (old WORK_PLAN edits, can be dropped when possible).
+Dead-data at 5: shadow_hall + onramp + phase2_words_alt2 + causality + district_rules. causality is a comment-only word usage in floorgen.gd (line reference), not a data read. district_rules is comment-only in chatcmd.gd and town.gd. Guard 1 confirm-hits: use actual top-level keys. phase2_words_alt2: comment-only at delve.gd:4460. 8 variety pools on main: MOUTH_FULL, MOUTH_IN, MOUTH_OPEN, ENLIST_OATH, AWAY_IS, TOWN_MAXED, MINIBOSS_COUNT, REPAIR_QUOTE.

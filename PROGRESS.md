@@ -1,3 +1,11 @@
+S227 - 2026-11-30 21:1x CT - ACTION-QUEUE POLLING VERIFIED COMPLETE (GAME BUILD)
+- Row: TTN#30 GAME BUILD -> "action-queue polling". Supervisor order #2 (sup-nov27-2340).
+- hub_actions.gd ALREADY FULLY IMPLEMENTED (S169, 10,313 chars): polls public.hub_actions every 5 s, translates 10 kinds (wear/dye/sell/buy/respec/reroll/specialize/party_invite/party_join/party_leave) through town.chat_line, never bypasses a chat rule. sell is refused with words (counter buys on stream). Missing table degrades quietly (closed -> retry every 300 s). Wired into town.gd at L595-598.
+- Schema: docs/hub/hub_actions_schema.sql (H33+H33b fix). Hub web: app.js L6612-6640 inserts/reads rows.
+- HUB_ACTIONS_TEST OK 16 of 16. Headless parse 0 errors. TWITCH_PARSE OK 8/8.
+- Standing order items 1-3 all complete (death model, action-queue polling, snapshot 15s). Both one-liners (a) party_frames MAX_ROWS=Roster.PARTY_CAP and (b) chat.solo_ask wiring done.
+- 0 code changes this session. Merge origin/main resolved (PROGRESS.md, WORK_PLAN.md conflicts).
+
 C-307 - 2026-11-30 20:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, FINAL TWELVE (CONTENT)
 - Row: TTN#30 CONTENT -> "continue thickening remaining trade pools". The Freeze: closing and thickening only.
 - townsfolk.trades: +48 lines, +1 per slot (morning/midday/evening/night, 3 -> 4) for gravedigger, apothecary, mason, cooper, tanner, stabler, scribe, glassblower, wallwright, crier, guardsman, bellkeeper. All 28 trades now at 4 per slot.

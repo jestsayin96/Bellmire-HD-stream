@@ -12,13 +12,13 @@
    "height_m": 6.7123,
    "front_line_y_m": -7.0,
    "dims_m": [
-    9.6517,
-    8.5131,
+    9.6981,
+    10.3103,
     7.0701
    ],
    "bounds_lo": [
-    -4.8235,
-    -7.3131,
+    -4.87,
+    -9.1103,
     -0.0021
    ],
    "bounds_hi": [
@@ -27,16 +27,16 @@
     7.068
    ],
    "base_dz_m": -0.0021,
-   "n_obj": 43,
-   "n_tri": 4859,
+   "n_obj": 52,
+   "n_tri": 5191,
    "n_dress_obj": 2,
    "n_light_obj": 2,
    "n_bell_obj": 0,
    "export_note": "jpeg q82",
    "n_images_in_file": 4,
    "glb": "assets/buildings/town_chapel_t1.glb",
-   "glb_bytes": 1014864,
-   "glb_mb": 0.968,
+   "glb_bytes": 1055196,
+   "glb_mb": 1.006,
    "bell_seen_front": {
     "px": -1,
     "h_px": -1,
@@ -46,57 +46,65 @@
     "h_floor_derived": 20
    },
    "dress_seen_three_quarter": {
-    "px": 935,
-    "h_px": 53,
-    "w_px": 202,
+    "px": 828,
+    "h_px": 51,
+    "w_px": 193,
     "red_on_empty": false,
-    "hero_h_px": 96,
-    "h_floor_derived": 43
+    "hero_h_px": 92,
+    "h_floor_derived": 41
+   },
+   "sig_seen_three_quarter": {
+    "px": 695,
+    "h_px": 28,
+    "w_px": 60,
+    "red_on_empty": false,
+    "hero_h_px": 92,
+    "h_floor_derived": 13
    },
    "light_seen_front": {
-    "px": 189,
+    "px": 188,
     "h_px": 20,
-    "w_px": 33,
+    "w_px": 32,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 78029,
-    "hole_px": 391,
-    "hole_frac": 0.005,
+    "silhouette_px": 78461,
+    "hole_px": 847,
+    "hole_frac": 0.0107,
     "red_on_empty": false
    },
    "see_through_cap": 0.18,
    "views": {
     "front": {
-     "opaque_px": 207881,
+     "opaque_px": 224794,
      "border_alpha_px": 0,
-     "subject_moved_px": 105842,
-     "hero_moved_px": 4566,
+     "subject_moved_px": 109200,
+     "hero_moved_px": 4527,
      "hero_h_px": 116,
      "hero_w_px": 92
     },
     "three_quarter": {
-     "opaque_px": 175180,
+     "opaque_px": 174722,
      "border_alpha_px": 0,
-     "subject_moved_px": 85012,
-     "hero_moved_px": 3066,
-     "hero_h_px": 96,
-     "hero_w_px": 85
+     "subject_moved_px": 80784,
+     "hero_moved_px": 2803,
+     "hero_h_px": 92,
+     "hero_w_px": 84
     },
     "side": {
-     "opaque_px": 438606,
+     "opaque_px": 378421,
      "border_alpha_px": 0,
-     "subject_moved_px": 237755,
-     "hero_moved_px": 9197,
-     "hero_h_px": 136,
-     "hero_w_px": 363
+     "subject_moved_px": 192578,
+     "hero_moved_px": 7196,
+     "hero_h_px": 119,
+     "hero_w_px": 326
     },
     "back": {
-     "opaque_px": 220533,
+     "opaque_px": 237673,
      "border_alpha_px": 0,
-     "subject_moved_px": 104920,
-     "hero_moved_px": 4452,
-     "hero_h_px": 113,
+     "subject_moved_px": 105378,
+     "hero_moved_px": 4389,
+     "hero_h_px": 111,
      "hero_w_px": 130
     }
    }
@@ -132,18 +140,18 @@
     13.0342
    ],
    "base_dz_m": -0.0,
-   "n_obj": 59,
-   "n_tri": 16336,
+   "n_obj": 84,
+   "n_tri": 16698,
    "n_dress_obj": 4,
    "n_light_obj": 0,
    "n_bell_obj": 3,
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_chapel_t2.glb",
-   "glb_bytes": 1748592,
-   "glb_mb": 1.668,
+   "glb_bytes": 1804032,
+   "glb_mb": 1.72,
    "bell_seen_front": {
-    "px": 1761,
+    "px": 1760,
     "h_px": 74,
     "w_px": 173,
     "red_on_empty": false,
@@ -151,12 +159,20 @@
     "h_floor_derived": 20
    },
    "dress_seen_three_quarter": {
-    "px": 662,
+    "px": 665,
     "h_px": 66,
     "w_px": 116,
     "red_on_empty": false,
     "hero_h_px": 78,
     "h_floor_derived": 35
+   },
+   "sig_seen_three_quarter": {
+    "px": 1012,
+    "h_px": 73,
+    "w_px": 168,
+    "red_on_empty": false,
+    "hero_h_px": 78,
+    "h_floor_derived": 11
    },
    "light_seen_front": {
     "px": -1,
@@ -165,9 +181,9 @@
     "red_on_empty": true
    },
    "solidity_front": {
-    "silhouette_px": 102159,
-    "hole_px": 287,
-    "hole_frac": 0.0028,
+    "silhouette_px": 103345,
+    "hole_px": 1838,
+    "hole_frac": 0.0175,
     "red_on_empty": false
    },
    "see_through_cap": 0.26,
@@ -175,31 +191,31 @@
     "front": {
      "opaque_px": 314572,
      "border_alpha_px": 0,
-     "subject_moved_px": 164242,
-     "hero_moved_px": 4376,
+     "subject_moved_px": 163893,
+     "hero_moved_px": 4378,
      "hero_h_px": 113,
      "hero_w_px": 96
     },
     "three_quarter": {
      "opaque_px": 196518,
      "border_alpha_px": 0,
-     "subject_moved_px": 107294,
-     "hero_moved_px": 2073,
+     "subject_moved_px": 107070,
+     "hero_moved_px": 2068,
      "hero_h_px": 78,
      "hero_w_px": 78
     },
     "side": {
      "opaque_px": 308453,
      "border_alpha_px": 0,
-     "subject_moved_px": 204806,
-     "hero_moved_px": 4082,
+     "subject_moved_px": 204161,
+     "hero_moved_px": 4086,
      "hero_h_px": 80,
      "hero_w_px": 669
     },
     "back": {
      "opaque_px": 331774,
      "border_alpha_px": 0,
-     "subject_moved_px": 167419,
+     "subject_moved_px": 166841,
      "hero_moved_px": 3934,
      "hero_h_px": 106,
      "hero_w_px": 96
@@ -237,42 +253,50 @@
     19.2796
    ],
    "base_dz_m": -0.0071,
-   "n_obj": 159,
-   "n_tri": 93012,
+   "n_obj": 198,
+   "n_tri": 93984,
    "n_dress_obj": 12,
-   "n_light_obj": 30,
+   "n_light_obj": 32,
    "n_bell_obj": 3,
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_chapel_t3.glb",
-   "glb_bytes": 2112936,
-   "glb_mb": 2.015,
+   "glb_bytes": 2227264,
+   "glb_mb": 2.124,
    "bell_seen_front": {
-    "px": 1201,
+    "px": 1200,
     "h_px": 33,
     "w_px": 123,
     "red_on_empty": false,
-    "hero_h_px": 108,
+    "hero_h_px": 109,
     "h_floor_derived": 19
    },
    "dress_seen_three_quarter": {
-    "px": 4641,
+    "px": 4633,
     "h_px": 149,
     "w_px": 153,
     "red_on_empty": false,
     "hero_h_px": 72,
     "h_floor_derived": 32
    },
+   "sig_seen_three_quarter": {
+    "px": 1803,
+    "h_px": 41,
+    "w_px": 198,
+    "red_on_empty": false,
+    "hero_h_px": 72,
+    "h_floor_derived": 10
+   },
    "light_seen_front": {
-    "px": 4189,
-    "h_px": 303,
-    "w_px": 200,
+    "px": 4209,
+    "h_px": 291,
+    "w_px": 251,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 156084,
-    "hole_px": 592,
-    "hole_frac": 0.0038,
+    "silhouette_px": 158391,
+    "hole_px": 1275,
+    "hole_frac": 0.008,
     "red_on_empty": false
    },
    "see_through_cap": 0.32,
@@ -280,32 +304,32 @@
     "front": {
      "opaque_px": 387668,
      "border_alpha_px": 0,
-     "subject_moved_px": 255621,
-     "hero_moved_px": 4153,
-     "hero_h_px": 108,
+     "subject_moved_px": 256268,
+     "hero_moved_px": 4152,
+     "hero_h_px": 109,
      "hero_w_px": 94
     },
     "three_quarter": {
      "opaque_px": 231269,
      "border_alpha_px": 0,
-     "subject_moved_px": 151030,
-     "hero_moved_px": 1838,
+     "subject_moved_px": 151532,
+     "hero_moved_px": 1843,
      "hero_h_px": 72,
      "hero_w_px": 64
     },
     "side": {
      "opaque_px": 350335,
      "border_alpha_px": 0,
-     "subject_moved_px": 272664,
-     "hero_moved_px": 3415,
+     "subject_moved_px": 273248,
+     "hero_moved_px": 3418,
      "hero_h_px": 74,
      "hero_w_px": 662
     },
     "back": {
      "opaque_px": 402016,
      "border_alpha_px": 0,
-     "subject_moved_px": 258778,
-     "hero_moved_px": 3892,
+     "subject_moved_px": 259759,
+     "hero_moved_px": 3893,
      "hero_h_px": 106,
      "hero_w_px": 94
     }
@@ -338,29 +362,29 @@
  ],
  "sheet": {
   "path": "renders/art/town/chapel/_tiers_side_by_side.png",
-  "opaque_px": 460516,
-  "subject_moved_px": 397809,
+  "opaque_px": 461833,
+  "subject_moved_px": 397768,
   "border_alpha_px": 0,
   "label_px": {
    "chapel_t1": 2444,
-   "chapel_t2": 3256,
-   "chapel_t3": 3673
+   "chapel_t2": 3257,
+   "chapel_t3": 3674
   },
   "silhouette": {
    "chapel_t1": {
-    "px": 64272,
-    "h_px": 266,
-    "w_px": 369
+    "px": 64742,
+    "h_px": 273,
+    "w_px": 368
    },
    "chapel_t2": {
-    "px": 108514,
+    "px": 109721,
     "h_px": 405,
-    "w_px": 447
+    "w_px": 448
    },
    "chapel_t3": {
-    "px": 166571,
+    "px": 168490,
     "h_px": 593,
-    "w_px": 469
+    "w_px": 487
    }
   },
   "bell_seen": {
@@ -371,15 +395,15 @@
     "red_on_empty": true
    },
    "chapel_t2": {
-    "px": 1205,
+    "px": 1199,
     "h_px": 75,
-    "w_px": 150,
+    "w_px": 149,
     "red_on_empty": false
    },
    "chapel_t3": {
-    "px": 761,
-    "h_px": 25,
-    "w_px": 48,
+    "px": 754,
+    "h_px": 24,
+    "w_px": 47,
     "red_on_empty": false
    }
   },
@@ -387,17 +411,17 @@
    [
     "chapel_t1",
     0.0,
-    9.652
+    9.698
    ],
    [
     "chapel_t2",
-    14.152,
-    24.104
+    14.198,
+    24.15
    ],
    [
     "chapel_t3",
-    28.604,
-    38.556
+    28.65,
+    38.602
    ]
   ]
  },

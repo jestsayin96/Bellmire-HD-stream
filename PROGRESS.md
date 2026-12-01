@@ -27874,3 +27874,13 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was RUNNING 2026-12-01T
 ## HUD stand-down 2026-12-01T15:54-06:00
 Fired on time (:52). RUN_LOCK last line was IDLE 2026-12-01T15:27:36-06:00 (game build), lock free. Claimed RUNNING 15:52:55-06:00 (HUD) for one headless parse gate only (--headless --quit-after 300): 0 SCRIPT ERROR, 0 Parse Error in my seven files. Released IDLE 2026-12-01T15:54:01-06:00 (HUD), about 1 min held. WORK_PLAN HUD row: 'No new HUD changes' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, no windowed render (nothing changed to look at).
 FYI for owner (not HUD): headless in W2 logs 'Failed loading resource res://assets/buildings/town_wall_t1.glb' via town.gd:1677 _show_wall_tier (economy.gd:178 check_town_level). Likely missing import cache in this worktree, not a HUD file.
+
+## Team-lead tick TTN#49 2026-12-01T15:58-06:00
+Merges (4):
+1. Hub H79 fast-forward (4c81768f) — CSS polish pass 4: reduced-motion, scrollbar-gutter, touch-action, accent-color, color-scheme. Cache-bust v25.
+2. Laptop S244 ort merge (0affa41d) — town progression screenshots (5 PNGs in renders/town_progression/) + tool script. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+3. Art S244-read ort merge (b619a0b1) — art lane review of town progression shots. Notes stale Chronicle (Lv2/Wall T1 on all three progression screenshots).
+4. Hud-ui stand-down docs ort merge (25455db4) — two HUD stand-down entries, parse gate clean, no code changes. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+Hub publish 62: gh-pages 82f77675, tree 3fd84ad7, style.css v25. 4 assertions PASS, post-verify PASS.
+Dead-data audit: 5 non-note unreferenced (steady). 5 guards PASS. No closeable candidates.
+Main ahead of origin/main by ~23 commits. Push remains supervisor's.

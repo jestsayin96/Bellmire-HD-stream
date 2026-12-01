@@ -508,6 +508,14 @@ const HOLDS_ALONE := [
     "%s holds a chamber, and holds it alone.",
     "%s keeps a chamber alone.",
 ]
+## B275: the no-name headline of `!miniboss`. Each takes the same three arguments in the same order:
+## the live count (%d), MB_ASK (%s), the example name (%s). The count leads every line, and every
+## line says the elites hold a chamber alone - one body to a chamber - then hands on to MB_ASK.
+const MINIBOSS_COUNT := [
+    "%d hold a chamber alone, one to a chamber. %s!miniboss %s",
+    "%d stand in the deep, each alone in a chamber. %s!miniboss %s",
+    "%d hold a chamber alone, and keep it. %s!miniboss %s",
+]
 const NO_SUCH_HOLDER := [
     "No such one holds a chamber. %s!miniboss %s",
     "No such one holds a chamber here. %s!miniboss %s",
@@ -2091,8 +2099,7 @@ func _miniboss_line(q: String) -> String:
     keys.sort()
     if q.strip_edges() == "":
         # the count is the live one, not a word of mine - chat cannot drift from the data here
-        return "%d hold a chamber alone, one to a chamber. %s!miniboss %s" \
-            % [names.size(), MB_ASK, String(names[keys[0]])] + _hub_tail()
+        return _pick(MINIBOSS_COUNT) % [names.size(), MB_ASK, String(names[keys[0]])] + _hub_tail()
     var key := _miniboss_find(q)
     if key == "":
         return _pick(NO_SUCH_HOLDER) % [MB_ASK, String(names[keys[0]])]

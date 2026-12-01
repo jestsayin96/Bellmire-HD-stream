@@ -5737,3 +5737,6 @@ No code changed. No commit. Lock released at 17:15 CT.
 ### U275 - 2026-12-01T02:54:36-06:00 (HUD, STOOD DOWN)
 WORK_PLAN HUD row has no concrete item ("remaining HUD polish items"); Freeze = closing/thickening only; tier-chip/caption sizing (U267/U270) still awaits Mr. E. Headless parse: 0 SCRIPT ERROR/Parse Error. No Godot windowed claim, RUN_LOCK untouched (QA IDLE 02:53:28-06:00), no code changed.
 **Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+## HUD stand-down 2026-12-01T07:53-06:00
+WORK_PLAN HUD row: no concrete item. Town band (U217/U251) already shipped in feed_hud/hud_dock/ui_theme. No Godot claim, no RUN_LOCK change, no code changes.

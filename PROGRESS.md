@@ -27659,3 +27659,6 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Open for team lead: name a concrete HUD item (file + defect) in the next TAKE THIS NEXT, else HUD keeps standing down. Older unowned finding still on record: feed_hud classify admits tavern lines at pri=1 (lowest) - say the word if you want that taken.
 
 - HUD 2026-12-01 00:54 -06:00: STOOD DOWN. WORK_PLAN HUD row = 'remaining HUD polish items' (no concrete item; Freeze = closing only). Town level/progress display already live (UiTheme.town_progress via feed_hud). Headless --quit-after 300 on hud-ui: 0 SCRIPT/Parse errors (unrelated town_wall_t1.glb load error from economy/town, not HUD-owned). No Godot windowed claim; RUN_LOCK untouched. hud-ui is ahead 1/behind 1 (origin 20b99932 docs-only WORK_PLAN sync); not rebased.
+
+## HUD 2026-12-01T01:55:01-06:00 - STAND-DOWN
+WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U217/U251/U274) already ships. Headless gate: no SCRIPT ERROR/Parse Error in my 7 files. Non-HUD note for owner of town.gd: missing import cache res://.godot/imported/town_wall_t1.glb-*.scn in this worktree (town.gd:1677 _show_wall_tier) - likely needs re-import, not a code bug. Lock: RUNNING/IDLE written to RUN_LOCK.txt, released 2026-12-01T01:55:01-06:00.

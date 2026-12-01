@@ -136,7 +136,7 @@ const TIER_CRIES_PER_LEVEL := 3 # S172: at most this many building lines per lev
 var _crier_ref: Townsfolk       # S209: the town crier body, so hour_cries can swap its shout_lines
 var _hour_cries: Dictionary = {} # S209: lore_lines town_buildings.hour_cries[tier][slot] -> Array
 var _crier_slot := ""            # S209: last time-of-day slot set on the crier (dawn|noon|dusk|night)
-## S173: the square's well wears art's tier meshes (assets/buildings/town_well_t1..t3.glb,
+## S173: the square's well wears art's tier meshes (assets/buildings/town_well_t1..t4.glb,
 ## docs/art/TOWN_WELL_TIERS.md). OFF until a gated seat has rendered it: flip to true only after
 ## LOOKING at the square at levels 1, 3 and 6+ against a hero. Off = the procedural well, unchanged.
 const WELL_TIER_MESHES := true    # S177: flipped after the L1/L3/L6 render
@@ -1414,7 +1414,8 @@ func _show_well_tier(lv: int) -> void:
         return
     var ib: int = tiers.stage_index("well_to_fountain", lv)
     var path := ""
-    for k in range(mini(ib, 3), 0, -1):
+    var mcap: int = 4 if ib >= 5 else 3   # S242: t4 (fountain) for stage 5+; Basin (stage 4) keeps t3
+    for k in range(mini(ib, mcap), 0, -1):
         var p: String = "res://assets/buildings/town_well_t%d.glb" % k
         if tiers._has_mesh(p):
             path = p

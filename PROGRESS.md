@@ -27849,3 +27849,22 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
 - _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
+---
+### D-S243 | 2026-12-01T14:14:53-06:00
+**Item**: Freeze audit (gates sweep)
+**What**: S242 well_t4 wiring already pushed (14d3a674). Gates: parse 0 errors, twitch_parse 8/8,
+offfloor/delve_test RC 0 no verdict (known pattern), townwalk RC 0 (HOUSES_ON_ROAD 0, doors 66
+off-ground 0 leg-through 0, NAV ready). Dead data 5 (lord_intros_alt, unique_intros_alt, shadow_hall,
+onramp, _gating) — non-closeable. Standing orders (1-3)(a)(b) all done.
+Snapshot EVERY := 15.0 (S168). Action-queue verified (S227). One-liners done (S168).
+**Result**: 0 code changes. Gates green.
+
+### D-S244 | 2026-12-01T15:26:57-06:00
+**Item**: Town visual proof + well T4 clearance
+**What**: Town progression screenshots at tiers 1/2/3 (economy levels 4/8/12). Camera at
+Vector3(18,28,22) looking at town centre. Well T4 close + wide shots at L12 using _well_at offsets.
+Fountain (4.48m) clears square neighbours — no clipping visible. 5 PNGs saved to
+renders/town_progression/ (overview_lv04, overview_lv08, overview_lv12, well_t4_close, well_t4_wide).
+Tool script: tools/_s244_town_progression.gd (extends SceneTree, follows _s177 pattern).
+Gates: green per S243 (1h ago), no game code changed. Dead data 5 — non-closeable.
+**Result**: 5 screenshots committed. Town visually distinct across tiers. Well T4 clears at L12.

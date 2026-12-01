@@ -27732,6 +27732,18 @@ WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U
 ## HUD 2026-12-01T03:53:47-06:00 - STAND-DOWN
 WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error lines. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 03:47:20-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding still on record: feed_hud classify admits tavern lines at pri=1.
 
+## HUD 2026-12-01T04:54:06-06:00 - STAND-DOWN
+WORK_PLAN HUD row (TTN#38): 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274; u274 renders at lv5/8/12 x 100/125/150% committed with this note). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 04:48:47-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding on record: feed_hud classify admits tavern lines at pri=1.
+
+
+## HUD stand-down 2026-12-01 05:55 -0600
+WORK_PLAN HUD row: "No new HUD changes - stand-down (no concrete HUD item)". Town level/tier display already shipped (Chronicle caption + tier chips, U274). Freeze: closing/thickening only.
+Gate: headless --quit-after 300 -> rc 0, 0 SCRIPT ERROR, 0 Parse Error (only MI_Brick/MI_UnevenBrick invalid-UID warnings from town.gd, art-owned, not HUD files). No windowed render (no code change). Lock held 05:53-05:55 CT headless only, released 05:55:31-06:00.
+
+## HUD stand-down 2026-12-01 06:54 -0600
+WORK_PLAN HUD row (TTN#40): "No new HUD changes - stand-down (no concrete HUD item)". Town level/tier display already shipped (U217/U251/U274). Freeze: closing/thickening only.
+Gate: headless --quit-after 300 -> rc 0, 0 SCRIPT ERROR, 0 Parse Error. Non-HUD note: town.gd:1677 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb in this worktree (art GLBs landed on main, not yet in hud-ui) - art/lead owned, not HUD.
+Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No windowed render (no code change).
 ## C-313 (1 Dec, CT) - content: e3po tier_up_alt / tier_up_alt2 thickened
 - TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text (Commander lines on a growth-tier rise).
 - e3po.tier_up_alt +1 per tier (4 -> 5), e3po.tier_up_alt2 +1 per tier (5 -> 6): 24 lines over the 12 tier names. Existing lists only; no new pool keys, no new data file. Added _note_c313.
@@ -27758,3 +27770,10 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 
 ## C-317 — 1 Dec 2026
 The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone/shatters, upgrade_poll) +28 lines, 2 each across 14 pools. No new keys. phase2_words_alt2 untouched. JSON additive.
+## S235 (05:09 CT 1 Dec) - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES
+- Gates: parse GREEN (RC=0, 0 script/parse errors), offfloor GREEN (OK 0/2007, INPROP 0, MON_INPROP 0/263), twitch_parse GREEN (8/8), delve_test GREEN (OK, 9001 frames, floor 2). Townwalk not completed (bridge timeout).
+- Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
+- Standing orders (3)(a)(b): already done.
+- 0 code changes. No commit, no push.
+## HUD stand-down 2026-12-01T08:58-06:00
+WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.

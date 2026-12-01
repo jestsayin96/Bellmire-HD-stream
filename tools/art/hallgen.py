@@ -746,6 +746,8 @@ def hall_t1(objs):
     gable(objs, roof, frame="simple")
     core = list(objs)                      # walls + roof + gable; the BUILDING
     bench(objs, x=W / 2.0 - 0.6, y=-D / 2.0 - 0.55, rz=0.0)
+    _notice_board(objs, -W / 2.0 - 0.85, -D / 2.0 - 0.30, 1)
+    _bell(objs, W / 2.0 + 0.90, -D / 2.0 - 0.60, 1)
     return {"footprint_m": [W, D], "storeys": 1, "core": core}
 
 
@@ -790,6 +792,8 @@ def hall_t2(objs):
     core = list(objs)                      # walls + roof + chimney
     place("Stairs_Exterior_Straight", (0.0, -D / 2.0 - 1.05, 0.0), 0.0, objs)
     lamp(objs, x=1.55, y=-D / 2.0 - 0.30, z0=0.0)
+    _notice_board(objs, -W / 2.0 - 1.15, -D / 2.0 - 0.45, 2)
+    _bell(objs, W / 2.0 + 1.35, -D / 2.0 - 0.80, 2)
     return {"footprint_m": [W, D], "storeys": 2, "core": core}
 
 
@@ -981,9 +985,16 @@ def hall_t3(objs):
     span = ncy * tile
     nrail = max(1, int(span // 1.9523))
     r0 = cy0 + (span - nrail * 1.9523) / 2.0
+    # SIGNATURE: the board and the bell stand on the court's east side and face
+    # the road, so the railing is OPENED in front of each (a 3 m gap) - the
+    # first pass left it whole and the fence hid both from the east (701 px).
+    sig_ys = (cy0 + 2.3, cy0 + 6.6)
     for i in range(nrail):
+        ry = r0 + (i + 0.5) * 1.9523
+        if any(abs(ry - sy) < 1.6 for sy in sig_ys):
+            continue
         place("Prop_MetalFence_Ornament",
-              (rail_x, r0 + (i + 0.5) * 1.9523, 0.0), math.pi / 2.0, court)
+              (rail_x, ry, 0.0), math.pi / 2.0, court)
     objs.extend(court)
 
     # banners on the gable face. The shipped pair hung off the ASSEMBLY centre
@@ -1007,6 +1018,9 @@ def hall_t3(objs):
     by = mn.y + 0.045
     for sgn in (-1, 1):
         banner(objs, x=gcx + sgn * bx, y=by, z_top=z_top, w=bw, h=bh, rz=0.0)
+    # SIGNATURE: board and bell stand IN the measured court, inside the plot.
+    _face_east(objs, _notice_board, rail_x - 1.10, sig_ys[0], 3)
+    _face_east(objs, _bell, rail_x - 1.10, sig_ys[1], 3)
     return {"footprint_m": [round(W, 3), round(D, 3)], "storeys": "3 + tower",
             "source": "lm_hall.glb re-centred, NOT rebuilt",
             "court_rect_m": [round(v, 3) for v in (cx0, cy0,
@@ -1017,6 +1031,166 @@ def hall_t3(objs):
                             round(gz1, 3)],
             "banner_xz": [round(bx, 3), round(z_top, 3), round(by, 3)],
             "core": core}
+
+
+
+# ---------------------------------------------------------------- SIGNATURE PASS
+# 1 Dec 2026, ~02:00 CT. Art lane. A HALL IS WHERE THE TOWN'S BUSINESS IS POSTED
+# AND CALLED. Content's lines give a bench, a lamp, banners and a guard; none of
+# them is a NOTICE or a BELL, and those are what a hall is for. Two props per
+# tier, worn by tier: t1 scraps nailed to a leaning board and an iron ring hung
+# from a gallows post; t2 a plank board under a little roof, eight sheets in
+# rows, a small bronze bell on a timber frame; t3 a framed board on stone feet,
+# fifteen sheets in ruled rows with seals, a large bronze bell under a stone
+# arch. Everything procedural, no pack assets. Front = -Y in the pre-pivot frame.
+SIG_FLOOR_PX = 500
+PAPER = (0.55, 0.52, 0.42)
+SEAL = (0.42, 0.05, 0.04)
+OAK = {1: (0.10, 0.075, 0.05), 2: (0.15, 0.10, 0.06), 3: (0.12, 0.08, 0.05)}
+RUSTIRON = (0.16, 0.085, 0.05)
+BRONZE = {2: (0.50, 0.30, 0.10), 3: (0.60, 0.36, 0.12)}
+STONEC = (0.30, 0.29, 0.26)
+
+
+def _sheets(objs, x, yface, zc, w, h, cols, rows, tier, seed):
+    mp = L.mat_solid("sig_paper_t%d" % tier, PAPER, 0.90, 0.0)
+    ms = L.mat_solid("sig_seal_t%d" % tier, SEAL, 0.70, 0.0)
+    sw, sh = (w / cols) * 0.70, (h / rows) * 0.74
+    for r in range(rows):
+        for c in range(cols):
+            k = r * cols + c
+            if tier == 1 and k >= 3:
+                break
+            jit = math.sin(k * 12.9898 + seed) * 43758.5453
+            jit = jit - math.floor(jit) - 0.5
+            tilt = jit * (0.30 if tier == 1 else 0.10 if tier == 2 else 0.02)
+            px = x - w / 2.0 + (c + 0.5) * (w / cols) + jit * 0.04
+            pz = zc + h / 2.0 - (r + 0.5) * (h / rows)
+            v, f = L.box(sw, 0.012, sh)
+            objs.append(L.make("sig_sheet", L.xform(
+                v, loc=(px, yface - 0.008, pz), rot=(0, tilt, 0)), f, mp))
+            if tier == 3 and k % 4 == 1:
+                v, f = L.box(0.07, 0.014, 0.07)
+                objs.append(L.make("sig_seal", L.xform(
+                    v, loc=(px, yface - 0.016, pz - sh * 0.30)), f, ms))
+
+
+def _notice_board(objs, x, y, tier):
+    """The posted notices. y is the board's FRONT-face line; faces -Y."""
+    mw = L.mat_solid("sig_board_t%d" % tier, OAK[tier], 0.88, 0.0)
+    mi = L.mat_solid("sig_board_iron", (0.05, 0.05, 0.055), 0.50, 0.60)
+    ms = L.mat_solid("sig_board_stone", STONEC, 0.92, 0.0)
+    if tier == 1:
+        for sx, lean in ((-0.40, 0.07), (0.40, -0.05)):
+            v, f = L.box(0.09, 0.09, 1.45)
+            objs.append(L.make("sig_post", L.xform(
+                v, loc=(x + sx, y + 0.05, 0.70), rot=(0, lean, 0)), f, mw))
+        v, f = L.box(0.95, 0.04, 0.62)
+        objs.append(L.make("sig_board", L.xform(
+            v, loc=(x, y + 0.01, 1.02), rot=(0, 0.06, 0)), f, mw))
+        _sheets(objs, x, y - 0.012, 1.02, 0.80, 0.50, 3, 1, 1, 1.0)
+    elif tier == 2:
+        for sx in (-0.80, 0.80):
+            v, f = L.box(0.12, 0.12, 2.05)
+            objs.append(L.make("sig_post", L.xform(v, loc=(x + sx, y + 0.08, 1.02)), f, mw))
+        v, f = L.box(1.70, 0.06, 1.05)
+        objs.append(L.make("sig_board", L.xform(v, loc=(x, y + 0.03, 1.25)), f, mw))
+        v, f = L.box(2.00, 0.62, 0.06)
+        objs.append(L.make("sig_hood", L.xform(
+            v, loc=(x, y + 0.02, 2.00), rot=(-0.22, 0, 0)), f, mw))
+        _sheets(objs, x, y - 0.002, 1.25, 1.50, 0.88, 4, 2, 2, 2.0)
+    else:
+        for sx in (-1.00, 1.00):
+            v, f = L.box(0.42, 0.42, 0.35)
+            objs.append(L.make("sig_foot", L.xform(v, loc=(x + sx, y + 0.12, 0.17)), f, ms))
+            v, f = L.box(0.15, 0.15, 2.25)
+            objs.append(L.make("sig_post", L.xform(v, loc=(x + sx, y + 0.12, 1.45)), f, mw))
+            v, f = L.box(0.19, 0.19, 0.08)
+            objs.append(L.make("sig_band", L.xform(v, loc=(x + sx, y + 0.12, 0.55)), f, mi))
+        v, f = L.box(2.30, 0.08, 1.50)
+        objs.append(L.make("sig_board", L.xform(v, loc=(x, y + 0.08, 1.50)), f, mw))
+        for dz in (-0.77, 0.77):
+            v, f = L.box(2.42, 0.11, 0.07)
+            objs.append(L.make("sig_trim", L.xform(v, loc=(x, y + 0.075, 1.50 + dz)), f, mi))
+        v, f = L.box(2.56, 0.80, 0.10)
+        objs.append(L.make("sig_hood", L.xform(
+            v, loc=(x, y + 0.12, 2.40), rot=(-0.20, 0, 0)), f, mw))
+        _sheets(objs, x, y + 0.026, 1.50, 2.05, 1.30, 5, 3, 3, 3.0)
+
+
+def _bell_cone(objs, x, y, zbase, r1, r2, h, mat):
+    v, f = L.cone(r1, r2, h, seg=16)
+    objs.append(L.make("sig_bell", L.xform(v, loc=(x, y, zbase)), f, mat))
+    v, f = L.cone(r1 * 1.07, r1, h * 0.10, seg=16)
+    objs.append(L.make("sig_bell_lip", L.xform(v, loc=(x, y, zbase)), f, mat))
+
+
+def _bell(objs, x, y, tier):
+    """The town bell. (x, y) is the frame's centre; the bell hangs facing front."""
+    mw = L.mat_solid("sig_belltimber_t%d" % tier, OAK[tier], 0.88, 0.0)
+    mr = L.mat_solid("sig_rope", (0.22, 0.17, 0.10), 0.95, 0.0)
+    if tier == 1:
+        mi = L.mat_solid("sig_ring_rust", RUSTIRON, 0.90, 0.30)
+        v, f = L.box(0.14, 0.14, 2.15)
+        objs.append(L.make("sig_gallows", L.xform(v, loc=(x, y, 1.07), rot=(0, 0.03, 0)), f, mw))
+        v, f = L.box(0.95, 0.10, 0.10)
+        objs.append(L.make("sig_arm", L.xform(v, loc=(x + 0.45, y, 2.05)), f, mw))
+        # the ring: a cart tyre / plough ring hung on a cord, struck with a bar
+        _bell_cone(objs, x + 0.82, y, 1.45, 0.17, 0.11, 0.30, mi)
+        v, f = L.box(0.03, 0.03, 0.30)
+        objs.append(L.make("sig_cord", L.xform(v, loc=(x + 0.82, y, 1.90)), f, mr))
+        v, f = L.box(0.05, 0.05, 0.75)
+        objs.append(L.make("sig_striker", L.xform(
+            v, loc=(x + 0.18, y - 0.20, 0.34), rot=(0.30, 0.20, 0)), f, mi))
+    elif tier == 2:
+        mb = L.mat_solid("sig_bell_bronze2", BRONZE[2], 0.50, 0.55)
+        for sx in (-0.55, 0.55):
+            v, f = L.box(0.16, 0.16, 2.35)
+            objs.append(L.make("sig_post", L.xform(v, loc=(x + sx, y, 1.17)), f, mw))
+        v, f = L.box(1.45, 0.14, 0.14)
+        objs.append(L.make("sig_beam", L.xform(v, loc=(x, y, 2.30)), f, mw))
+        for sx in (-0.45, 0.45):
+            v, f = L.box(0.07, 0.07, 0.62)
+            objs.append(L.make("sig_brace", L.xform(
+                v, loc=(x + sx * 1.15, y, 2.02), rot=(0, -0.7 * (1 if sx > 0 else -1), 0)), f, mw))
+        _bell_cone(objs, x, y, 1.62, 0.27, 0.15, 0.50, mb)
+        v, f = L.box(0.05, 0.05, 0.22)
+        objs.append(L.make("sig_hanger", L.xform(v, loc=(x, y, 2.14)), f, mw))
+        v, f = L.box(0.04, 0.04, 1.00)
+        objs.append(L.make("sig_rope", L.xform(v, loc=(x + 0.05, y - 0.06, 0.95)), f, mr))
+    else:
+        mb = L.mat_solid("sig_bell_bronze3", BRONZE[3], 0.40, 0.70)
+        ms = L.mat_solid("sig_arch_stone", STONEC, 0.92, 0.0)
+        for sx in (-0.85, 0.85):
+            v, f = L.box(0.55, 0.60, 2.75)
+            objs.append(L.make("sig_pier", L.xform(v, loc=(x + sx, y, 1.37)), f, ms))
+        v, f = L.box(2.25, 0.62, 0.50)
+        objs.append(L.make("sig_lintel", L.xform(v, loc=(x, y, 2.95)), f, ms))
+        v, f = L.box(2.45, 0.72, 0.14)
+        objs.append(L.make("sig_cap", L.xform(v, loc=(x, y, 3.27)), f, ms))
+        v, f = L.box(0.95, 0.60, 0.42)
+        objs.append(L.make("sig_step", L.xform(v, loc=(x, y - 0.75, 0.21)), f, ms))
+        v, f = L.box(0.16, 0.16, 0.16)
+        objs.append(L.make("sig_stay", L.xform(v, loc=(x, y, 2.64)), f, mb))
+        _bell_cone(objs, x, y, 1.66, 0.45, 0.24, 0.92, mb)
+        v, f = L.box(0.05, 0.05, 1.45)
+        objs.append(L.make("sig_rope", L.xform(v, loc=(x, y - 0.12, 1.30)), f, mr))
+        v, f = L.box(0.10, 0.10, 0.10)
+        objs.append(L.make("sig_knot", L.xform(v, loc=(x, y - 0.12, 0.62)), f, mr))
+
+
+def _face_east(objs, fn, cx, cy, tier):
+    """Build a prop facing -Y at the origin, then turn it to face +X (the road
+    side of the court) and stand it at (cx, cy). Meshes carry world verts and
+    a zero object location, so the turn is applied to the mesh data."""
+    from mathutils import Matrix
+    tmp = []
+    fn(tmp, 0.0, 0.0, tier)
+    m = Matrix.Translation((cx, cy, 0.0)) @ Matrix.Rotation(math.pi / 2.0, 4, 'Z')
+    for o in tmp:
+        o.data.transform(m)
+        o.data.update()
+    objs.extend(tmp)
 
 
 BUILDERS = {"hall_t1": hall_t1, "hall_t2": hall_t2, "hall_t3": hall_t3}
@@ -1244,6 +1418,44 @@ def main():
         for o in hero:
             o.hide_render = False
         gnd.hide_render = False
+        # SIGNATURE SEEN (1 Dec): render the tier with and without every `sig_`
+        # object, ground and hero in place, and count the pixels that MOVED.
+        # Measured through the FRONT and the SIDE camera and the BEST is gated:
+        # t3's court is on the east flank (the tower hides it from the front),
+        # so the front camera alone would call a visible bell absent. The first
+        # t3 pass measured 701 px and the fence hid both from the side; the
+        # railing is now opened. RED ON EMPTY: no sig objects = -1.
+        gnd.hide_render = False
+        for o in hero:
+            o.hide_render = False
+        sigs = [o for o in objs if o.name.startswith("sig_")]
+        sigpx_by = {}
+        for vn, vaz, vel in T.VIEWS:
+            if vn not in ("front", "side"):
+                continue
+            T.aim_cam(cam, cam_d, pts, center, radius, vaz, vel, a.resx, a.resy)
+            pa = os.path.join(outd, "_sig_with.png")
+            scene.render.filepath = pa
+            bpy.ops.render.render(write_still=True)
+            for o in sigs:
+                o.hide_render = True
+            pb = os.path.join(outd, "_sig_without.png")
+            scene.render.filepath = pb
+            bpy.ops.render.render(write_still=True)
+            sigpx_by[vn] = T.moved_px(pa, pb) if sigs else -1
+            for o in sigs:
+                o.hide_render = False
+            for junk2 in (pa, pb):
+                try:
+                    os.remove(junk2)
+                except Exception:
+                    pass
+        sigpx = max(sigpx_by.values()) if sigpx_by else -1
+        meta["signature_objs"] = len(sigs)
+        meta["signature_moved_px"] = sigpx_by
+        if sigpx < SIG_FLOOR_PX:
+            rep["errors"].append("%s SIGNATURE NOT SEEN: %s px moved (floor %d)"
+                                 % (key, sigpx_by, SIG_FLOOR_PX))
         meta["solidity_front"] = sol
         if sol["red_on_empty"]:
             rep["errors"].append("%s SOLIDITY RED ON EMPTY: silhouette %d px"

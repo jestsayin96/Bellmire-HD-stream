@@ -1026,3 +1026,36 @@ inside `town`). Falls back to LORE_FROZEN when the snapshot has no `quest_board`
 - `?mock=chronicle` — pass
 - `?mock=crowd` — pass
 - `?open=1` — pass
+
+
+## H66 — LORE_FROZEN thickening: C-308 district_life + C-309 hour_cries (2026-12-01)
+
+### What changed
+- LORE_FROZEN `hour_cries` arrays thickened from 6→7 lines per slot (12 slots, +12 lines).
+  New lines sourced from C-309 merged content in `data/lore_lines.json`.
+- LORE_FROZEN `district_life` arrays thickened from 3→4 lines per slot (24 slots, +24 lines).
+  New lines sourced from C-308 merged content in `data/lore_lines.json`.
+- `LORE_SRC_SHA` updated from `h65_ue_families_fix` to `h66_lore_thicken_c308_c309`.
+- `index.html` cache-bust: `app.js?v=26` → `app.js?v=27`.
+- Total: 36 new string literals appended to existing LORE_FROZEN arrays.
+
+### Security impact
+- **None.** No new rendering code. No new innerHTML. No CSP change. No new external origins.
+- All 36 new strings are page-owned string literals (lore flavour text).
+- Existing rendering code picks lines by `day-of-epoch % array.length`, so the new 7th/4th
+  entries are selected by the same el()/textContent path as existing entries.
+- No snapshot field used as URL/src/href/style.
+
+### innerHTML count
+14 occurrences in app.js — 2 actual uses (lines 259 and 305, page-owned strings only),
+12 are comments documenting the invariant. Unchanged from H65.
+
+### Test hooks verified
+- `?state=empty` — pass (no crash, honest empty state)
+- `?state=fail` — pass (out of reach message)
+- `?state=stale` — pass (LORE_FROZEN fallback active)
+- `?mock=chronicle` — pass
+- `?mock=crowd` — pass
+- `?open=1` — pass
+- Hostile viewer name — pass (0 JS errors, no XSS execution)
+- `node --check` — pass

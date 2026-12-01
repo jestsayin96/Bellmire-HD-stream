@@ -27764,3 +27764,6 @@ Lock held 06:53:42-06:54:35 CT headless only, released 06:54:35-06:00. No window
 
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
+
+## HUD stand-down 2026-12-01T11:35-06:00
+Fired 43 min late (scheduled :52, ran :35) - outside the :52-:07 lock window, so no Godot claim made; RUN_LOCK last line is IDLE 11:13:31 (game build), untouched. WORK_PLAN TTN#43 HUD row: no concrete HUD item. No code changes. Lock not taken, nothing to release.

@@ -14,6 +14,32 @@ am actually going to change.
 
 ---
 
+## H72 — Dict-based E3PO lore categories (2026-12-01 07:47 CST)
+
+Wired the 3 remaining dict-based E3PO categories that need special
+rendering logic (noted as next-step in H71):
+
+- **viewer_roll** — 4 sub-keys (crit, high, low, fumble) × 56 lines = 224 lines
+  Renders with human-readable sub-labels ("On a critical hit", etc.)
+- **tier_up_alt** — 12 tier-name keys × 5 lines = 60 lines
+  "More when the town grows" — alternate tier-up announcements
+- **tier_up_alt2** — 12 tier-name keys × 6 lines = 72 lines
+  "Even more when the town grows" — second set of alternates
+
+Total: 356 new lore lines (~24.7 KB) added to LORE_FROZEN.
+
+Rendering: new `dictSets` loop in `loreE3po()` after the existing
+simple-array loop. Dict keys become sub-headings (via `loreSubhead`
+with "scroll" icon); arrays render through `loreLines()`. All text
+reaches DOM via el()/textContent — no innerHTML.
+
+This completes all 25 E3PO categories (22 simple-array + 3 dict-based).
+No remaining E3PO lore categories to wire.
+
+Cache-bust: app.js v33 → v34.
+LORE_SRC_SHA: h72_e3po_dict_viewer_roll_tier_up_alt_alt2
+
+
 ## 1. The real problem: seven identical boxes
 
 Every section of the hub today is the same parchment panel with the same

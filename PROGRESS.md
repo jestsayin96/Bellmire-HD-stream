@@ -1,3 +1,12 @@
+## TTN#45 — Team Lead 11:58 CT 1 Dec 2026
+- Merged hub H75 (disaster begin_alt/pass_alt + wandering_boss _alt +867 lore lines) into main (FF ddbba45e).
+- Merged hud-ui (HUD stand-downs 11:35+11:55 CT, no code changes) into main (ort, PROGRESS.md +6/-3 → fixed garbled lines 8c9b1c13).
+- Bot/chatbot: 3 merge-of-main commits, no diff vs main — skipped (no content to bring).
+- Hub publish 58: H75 (cache-bust v37). gh-pages 500f3cbc→129101f8. 4 assertions pass, verify pass (trees match a7e830470d3b).
+- Dead-data: 5 steady (shadow_hall, onramp, phase2_words_alt2 non-closeable; causality, district_rules doc-string-only). 5 guards pass. 0 unreferenced asset dirs.
+- Content: no new commits since TTN#44 (C-318/C-319 already merged).
+- Art: no new commits since TTN#44.
+
 S233 - 2026-12-01 03:0x CT - FREEZE AUDIT: GATES GREEN, NO CODE CHANGES (GAME BUILD)
 - Row: TTN#36 GAME BUILD -> "continue freeze audit — look for closeable items or dead data cleanup."
 - Merged origin/main (fast-forward 20315084..42bb7f42: art hall signature pass, content C-310, hub H66-H67, chatbot B276).
@@ -27778,6 +27787,11 @@ The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
 
+## HUD stand-down 2026-12-01T11:35-06:00
+Fired 43 min late (scheduled :52, ran :35) - outside the :52-:07 lock window, so no Godot claim made; RUN_LOCK last line is IDLE 11:13:31 (game build), untouched. WORK_PLAN TTN#43 HUD row: no concrete HUD item. No code changes. Lock not taken, nothing to release.
+
+## HUD stand-down 2026-12-01T11:55-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:47:46-06:00 (QA tester), so the lock was free, but no Godot claim made: WORK_PLAN TTN#43 HUD row says no concrete HUD item (freeze: closing/thickening only). Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U242-U252), so nothing open there. No code changes, lock not taken, nothing to release. Branch hud-ui is ahead 2 / behind 24 of origin; team lead merges.
 ## C-318 (09:3x CT 1 Dec) - CONTENT: camp event variants thickened
 - Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
 - data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.

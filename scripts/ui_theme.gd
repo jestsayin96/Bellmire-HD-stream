@@ -14,6 +14,11 @@ static var _watch: Array = []
 static func px(n: float) -> int:
 	return int(round(n * scale * res_k()))
 
+## U274: a size in 1080p pixels at a FIXED 100% UI scale (resolution factor only). Stream-overlay
+## pieces Mr. E ruled fixed-size (Chronicle caption, tier chips) use this; F11 125/150% never grows them.
+static func px1(n: float) -> int:
+	return int(round(n * res_k()))
+
 static func res_k() -> float:
 	var ml := Engine.get_main_loop()
 	if ml is SceneTree and (ml as SceneTree).root:

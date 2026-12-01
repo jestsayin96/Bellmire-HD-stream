@@ -31,9 +31,9 @@
    ],
    "base_dz_m": -0.0033,
    "roof_front_edge_y_m": -4.854,
-   "n_obj": 59,
-   "n_tri": 11461,
-   "n_dress_obj": 2,
+   "n_obj": 81,
+   "n_tri": 12289,
+   "n_dress_obj": 24,
    "n_light_obj": 0,
    "n_loft_obj": 24,
    "n_staddle_obj": 0,
@@ -51,12 +51,12 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 5,
    "glb": "assets/buildings/town_granary_t1.glb",
-   "glb_bytes": 1367100,
-   "glb_mb": 1.304,
+   "glb_bytes": 1461608,
+   "glb_mb": 1.394,
    "loft_seen_front": {
-    "px": 4987,
+    "px": 4978,
     "h_px": 117,
-    "w_px": 115,
+    "w_px": 113,
     "red_on_empty": false,
     "hero_h_px": 121,
     "h_floor_derived": 60
@@ -86,50 +86,50 @@
     "h_floor_derived": 28
    },
    "dress_seen_three_quarter": {
-    "px": 1125,
-    "h_px": 68,
-    "w_px": 178,
+    "px": 2363,
+    "h_px": 102,
+    "w_px": 252,
     "red_on_empty": false,
     "hero_h_px": 104,
     "h_floor_derived": 46
    },
    "solidity_front": {
-    "silhouette_px": 54315,
-    "hole_px": 207,
-    "hole_frac": 0.0038,
+    "silhouette_px": 54808,
+    "hole_px": 288,
+    "hole_frac": 0.0052,
     "red_on_empty": false
    },
    "see_through_cap": 0.26,
    "views": {
     "front": {
-     "opaque_px": 180781,
+     "opaque_px": 180790,
      "border_alpha_px": 0,
-     "subject_moved_px": 89450,
-     "hero_moved_px": 5400,
+     "subject_moved_px": 89919,
+     "hero_moved_px": 5399,
      "hero_h_px": 121,
      "hero_w_px": 140
     },
     "three_quarter": {
      "opaque_px": 159535,
      "border_alpha_px": 0,
-     "subject_moved_px": 70005,
-     "hero_moved_px": 3662,
+     "subject_moved_px": 70369,
+     "hero_moved_px": 3677,
      "hero_h_px": 104,
-     "hero_w_px": 89
+     "hero_w_px": 90
     },
     "side": {
      "opaque_px": 419335,
      "border_alpha_px": 0,
-     "subject_moved_px": 205303,
-     "hero_moved_px": 12094,
+     "subject_moved_px": 206005,
+     "hero_moved_px": 12139,
      "hero_h_px": 156,
      "hero_w_px": 406
     },
     "back": {
-     "opaque_px": 187357,
+     "opaque_px": 187374,
      "border_alpha_px": 0,
-     "subject_moved_px": 86265,
-     "hero_moved_px": 5144,
+     "subject_moved_px": 86625,
+     "hero_moved_px": 5143,
      "hero_h_px": 119,
      "hero_w_px": 140
     }
@@ -168,9 +168,9 @@
    ],
    "base_dz_m": 0.0,
    "roof_front_edge_y_m": -4.854,
-   "n_obj": 62,
-   "n_tri": 16316,
-   "n_dress_obj": 4,
+   "n_obj": 81,
+   "n_tri": 16772,
+   "n_dress_obj": 23,
    "n_light_obj": 0,
    "n_loft_obj": 0,
    "n_staddle_obj": 24,
@@ -188,8 +188,8 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_granary_t2.glb",
-   "glb_bytes": 1712672,
-   "glb_mb": 1.633,
+   "glb_bytes": 1773424,
+   "glb_mb": 1.691,
    "loft_seen_front": {
     "px": -1,
     "h_px": -1,
@@ -199,7 +199,7 @@
     "h_floor_derived": 60
    },
    "iron_seen_front": {
-    "px": 3130,
+    "px": 3122,
     "h_px": 83,
     "w_px": 87,
     "red_on_empty": false,
@@ -207,7 +207,7 @@
     "h_floor_derived": 36
    },
    "staddles_seen_side": {
-    "px": 3435,
+    "px": 3416,
     "h_px": 38,
     "w_px": 369,
     "red_on_empty": false,
@@ -223,22 +223,22 @@
     "h_floor_derived": 21
    },
    "dress_seen_three_quarter": {
-    "px": 1745,
-    "h_px": 71,
-    "w_px": 105,
+    "px": 4609,
+    "h_px": 130,
+    "w_px": 305,
     "red_on_empty": false,
     "hero_h_px": 93,
     "h_floor_derived": 41
    },
    "underfloor_gap": {
-    "gap_rows": 33,
-    "gap_row_frac": 0.3511,
+    "gap_rows": 40,
+    "gap_row_frac": 0.4167,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 172186,
-    "hole_px": 9486,
-    "hole_frac": 0.0522,
+    "silhouette_px": 175070,
+    "hole_px": 8635,
+    "hole_frac": 0.047,
     "red_on_empty": false
    },
    "see_through_cap": 0.3,
@@ -246,23 +246,23 @@
     "front": {
      "opaque_px": 243046,
      "border_alpha_px": 0,
-     "subject_moved_px": 133000,
-     "hero_moved_px": 5302,
+     "subject_moved_px": 133555,
+     "hero_moved_px": 5240,
      "hero_h_px": 121,
-     "hero_w_px": 111
+     "hero_w_px": 110
     },
     "three_quarter": {
      "opaque_px": 187844,
      "border_alpha_px": 0,
-     "subject_moved_px": 96730,
-     "hero_moved_px": 2979,
+     "subject_moved_px": 97267,
+     "hero_moved_px": 2981,
      "hero_h_px": 93,
      "hero_w_px": 85
     },
     "side": {
      "opaque_px": 386062,
      "border_alpha_px": 0,
-     "subject_moved_px": 243507,
+     "subject_moved_px": 245213,
      "hero_moved_px": 7009,
      "hero_h_px": 118,
      "hero_w_px": 297
@@ -270,8 +270,8 @@
     "back": {
      "opaque_px": 242859,
      "border_alpha_px": 0,
-     "subject_moved_px": 124926,
-     "hero_moved_px": 5007,
+     "subject_moved_px": 125612,
+     "hero_moved_px": 5022,
      "hero_h_px": 119,
      "hero_w_px": 134
     }
@@ -310,9 +310,9 @@
    ],
    "base_dz_m": 0.0,
    "roof_front_edge_y_m": -4.854,
-   "n_obj": 88,
-   "n_tri": 52880,
-   "n_dress_obj": 8,
+   "n_obj": 127,
+   "n_tri": 54498,
+   "n_dress_obj": 47,
    "n_light_obj": 0,
    "n_loft_obj": 0,
    "n_staddle_obj": 0,
@@ -334,22 +334,22 @@
    "export_note": "jpeg q82",
    "n_images_in_file": 6,
    "glb": "assets/buildings/town_granary_t3.glb",
-   "glb_bytes": 1783780,
-   "glb_mb": 1.701,
+   "glb_bytes": 1965824,
+   "glb_mb": 1.875,
    "loft_seen_front": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 117,
-    "h_floor_derived": 58
+    "hero_h_px": 118,
+    "h_floor_derived": 59
    },
    "iron_seen_front": {
-    "px": 3636,
+    "px": 3673,
     "h_px": 87,
-    "w_px": 159,
+    "w_px": 160,
     "red_on_empty": false,
-    "hero_h_px": 117,
+    "hero_h_px": 118,
     "h_floor_derived": 35
    },
    "staddles_seen_side": {
@@ -361,25 +361,25 @@
     "h_floor_derived": 25
    },
    "plinth_seen_side": {
-    "px": 16744,
-    "h_px": 82,
+    "px": 16387,
+    "h_px": 76,
     "w_px": 445,
     "red_on_empty": false,
     "hero_h_px": 118,
     "h_floor_derived": 21
    },
    "dress_seen_three_quarter": {
-    "px": 4321,
-    "h_px": 200,
-    "w_px": 159,
+    "px": 10070,
+    "h_px": 225,
+    "w_px": 326,
     "red_on_empty": false,
-    "hero_h_px": 92,
+    "hero_h_px": 93,
     "h_floor_derived": 41
    },
    "solidity_front": {
-    "silhouette_px": 107551,
-    "hole_px": 116,
-    "hole_frac": 0.0011,
+    "silhouette_px": 108989,
+    "hole_px": 140,
+    "hole_frac": 0.0013,
     "red_on_empty": false
    },
    "see_through_cap": 0.2,
@@ -387,33 +387,33 @@
     "front": {
      "opaque_px": 275250,
      "border_alpha_px": 0,
-     "subject_moved_px": 177821,
-     "hero_moved_px": 5164,
-     "hero_h_px": 117,
+     "subject_moved_px": 178903,
+     "hero_moved_px": 5178,
+     "hero_h_px": 118,
      "hero_w_px": 201
     },
     "three_quarter": {
      "opaque_px": 216616,
      "border_alpha_px": 0,
-     "subject_moved_px": 129269,
-     "hero_moved_px": 3044,
-     "hero_h_px": 92,
-     "hero_w_px": 78
+     "subject_moved_px": 130564,
+     "hero_moved_px": 3056,
+     "hero_h_px": 93,
+     "hero_w_px": 77
     },
     "side": {
      "opaque_px": 443341,
      "border_alpha_px": 0,
-     "subject_moved_px": 308450,
-     "hero_moved_px": 8486,
+     "subject_moved_px": 311549,
+     "hero_moved_px": 8487,
      "hero_h_px": 118,
-     "hero_w_px": 283
+     "hero_w_px": 279
     },
     "back": {
      "opaque_px": 274601,
      "border_alpha_px": 0,
-     "subject_moved_px": 171029,
-     "hero_moved_px": 4770,
-     "hero_h_px": 117,
+     "subject_moved_px": 172268,
+     "hero_moved_px": 4776,
+     "hero_h_px": 180,
      "hero_w_px": 108
     }
    }
@@ -458,7 +458,7 @@
  "sheet": {
   "path": "renders/art/town/granary/_tiers_side_by_side.png",
   "opaque_px": 420944,
-  "subject_moved_px": 321284,
+  "subject_moved_px": 322554,
   "border_alpha_px": 0,
   "label_px": {
    "granary_t1": 3084,
@@ -467,18 +467,18 @@
   },
   "silhouette": {
    "granary_t1": {
-    "px": 51140,
+    "px": 51678,
     "h_px": 249,
     "w_px": 328
    },
    "granary_t2": {
-    "px": 78994,
+    "px": 81447,
     "h_px": 351,
     "w_px": 375
    },
    "granary_t3": {
-    "px": 118311,
-    "h_px": 458,
+    "px": 119922,
+    "h_px": 463,
     "w_px": 376
    }
   },

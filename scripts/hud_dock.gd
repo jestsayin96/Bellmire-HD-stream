@@ -341,6 +341,8 @@ class ChronicleScroll extends Control:
 			return
 		var font := _wordmark_font()
 		var fs := maxi(14, UiTheme.px(21))
+		# U274 (Mr. E ruling): the caption and the tier chips are fixed 100% - they do not grow at 125/150%
+		var f1 := maxi(14, UiTheme.px1(21))
 		var lv := int(town.get("level", 1))
 		var tiers := int(town.get("tier_count", 12))   # U253: "tiers" is now the building array; count moved to "tier_count"
 		# the level plate: ink block, gilt numeral
@@ -356,14 +358,14 @@ class ChronicleScroll extends Control:
 		# entry after the level plate; if all of them take more than 34% of the band only the first is kept.
 		var plate_end := plate.end.x
 		var bt: Array = town.get("tiers", []) if HudDock.TIER_ROW_ON else []
-		var cfs := maxi(12, int(float(fs) * 0.8))
+		var cfs := maxi(12, int(float(f1) * 0.8))
 		var txt := ""
 		if bt.size() > 0:
 			var parts: Array = []
 			for e in bt:
 				parts.append("%s T%d" % [HudDock.tier_chip_label(e), int(e.get("tier", 1))])
 			txt = "  -  ".join(parts)
-			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(14.0) > r.size.x * 0.34:
+			if font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(14.0) > r.size.x * 0.34:
 				txt = String(parts[0])
 			# U252: keep only the first entry when the caption (short twin, else tier name) would elide at the
 			# 72% floor font with the bar at its floor (the room test the caption chooser below uses); and if even
@@ -376,12 +378,12 @@ class ChronicleScroll extends Control:
 			var nfs_chk := maxi(13, UiTheme.px(18))
 			var note_chk := "TOWN FULL" if bool(town.get("maxed", false)) else "%d to go" % int(town.get("to_next", 0))
 			var nsz_chk := font.get_string_size(note_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs_chk)
-			var cap_w := font.get_string_size(cap_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x
+			var cap_w := font.get_string_size(cap_chk, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(f1) * 0.72))).x
 			var fits := false
 			# U267: at 150% neither chip fits; a bare tier number ("T1") is the last candidate so the viewer still sees the tier
 			var compact := "T%d" % int(bt[0].get("tier", 1))
 			for cand in [txt, String(parts[0]), compact]:
-				var ce := plate_end + _p(6.0) + font.get_string_size(String(cand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _p(12.0)
+				var ce := plate_end + _q(6.0) + font.get_string_size(String(cand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(12.0)
 				if cap_w <= r.end.x - nsz_chk.x - _p(20.0) - (ce + _p(10.0)) - _p(70.0):
 					txt = String(cand)
 					fits = true
@@ -390,10 +392,11 @@ class ChronicleScroll extends Control:
 				txt = ""
 		if bt.size() > 0 and txt != "":
 			var csz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
-			var chip := Rect2(Vector2(plate_end + _p(6.0), r.position.y + r.size.y * 0.12), Vector2(csz.x + _p(12.0), r.size.y * 0.76))
+			var chip_h := minf(r.size.y * 0.76, _q(30.0))
+			var chip := Rect2(Vector2(plate_end + _q(6.0), r.position.y + (r.size.y - chip_h) * 0.5), Vector2(csz.x + _q(12.0), chip_h))
 			draw_rect(chip, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, 0.85))
-			draw_rect(chip, Color(GOLD.r, GOLD.g, GOLD.b, 0.7), false, maxf(1.0, _p(1.0)))
-			draw_string(font, Vector2(chip.position.x + _p(6.0), r.position.y + (r.size.y + csz.y * 0.62) * 0.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiTheme.WORD_HI)
+			draw_rect(chip, Color(GOLD.r, GOLD.g, GOLD.b, 0.7), false, maxf(1.0, _q(1.0)))
+			draw_string(font, Vector2(chip.position.x + _q(6.0), r.position.y + (r.size.y + csz.y * 0.62) * 0.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiTheme.WORD_HI)
 			plate_end = chip.end.x
 		# the right end: the 12-tier bar, then what is still needed
 		var bar_w := clampf(r.size.x * 0.34, _p(120.0), _p(300.0))
@@ -411,7 +414,7 @@ class ChronicleScroll extends Control:
 		var cap_full := String(town.get("caption", "")).to_upper()
 		var cap_short := String(town.get("caption_short", "")).to_upper()
 		if cap_full != "" or cap_short != "":
-			var fl := maxi(12, int(float(fs) * 0.72))
+			var fl := maxi(12, int(float(f1) * 0.72))
 			var room_min := r.end.x - nsz.x - _p(20.0) - (plate_end + _p(10.0)) - _p(70.0)
 			if cap_full != "" and font.get_string_size(cap_full, HORIZONTAL_ALIGNMENT_LEFT, -1, fl).x <= room_min:
 				lab = cap_full
@@ -424,10 +427,10 @@ class ChronicleScroll extends Control:
 		# a maxed town says "FULL" instead - the bar already says the rest.
 		if bool(town.get("maxed", false)):
 			var room_fl := r.end.x - nsz.x - _p(90.0) - (plate_end + _p(10.0))
-			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(fs) * 0.72))).x > room_fl:
+			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(f1) * 0.72))).x > room_fl:
 				note = "FULL"
 				nsz = font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
-		var nw := font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var nw := font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, f1).x
 		var bar_cap := r.end.x - nsz.x - _p(20.0) - (plate_end + _p(10.0)) - nw
 		bar.size.x = clampf(bar_cap, _p(70.0), bar_w)
 		bar.position.x = r.end.x - bar.size.x
@@ -439,8 +442,8 @@ class ChronicleScroll extends Control:
 		var room := bar.position.x - _p(10.0) - nx
 		# U226: the bar is at its floor and the name still does not fit (150%, "A MARKET-DAY TOWN"): step the
 		# name's font down, never below 72%, before any letters are trimmed
-		var nfs2 := fs
-		var floor_fs := maxi(12, int(float(fs) * 0.72))
+		var nfs2 := f1
+		var floor_fs := maxi(12, int(float(f1) * 0.72))
 		while nfs2 > floor_fs and font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs2).x > room:
 			nfs2 -= 1
 		while nm.length() > 3 and font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs2).x > room:
@@ -463,6 +466,10 @@ class ChronicleScroll extends Control:
 
 	func _p(n: float) -> float:
 		return float(UiTheme.px(n))
+
+	## U274: fixed-100% twin of _p for the caption and tier chips
+	func _q(n: float) -> float:
+		return float(UiTheme.px1(n))
 
 	## one source of geometry, shared by _draw and sheet_rect so they never drift
 	func _geo() -> Dictionary:

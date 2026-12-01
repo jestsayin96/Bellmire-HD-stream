@@ -1,3 +1,15 @@
+## C-305 - 2026-11-30 18:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED (CONTENT)
+- Row: TTN#28 CONTENT -> "continue thickening thin pools if any remain. The Freeze: closing and thickening only, no new keys."
+- ADDED +32 lines in townsfolk.trades: morning/midday/evening/night +1 each (3 -> 4) for ferryman, fishwife, reed_cutter, farmer, well_keeper, herder, baker, miller. Plain, <=68 chars, no tokens. LIVE via the existing trades reader.
+- Plus `_note_c305` at top level (zero-hit by design). No new data file. Remaining 3-line trade pools: the other 20 trades x 4 slots.
+- Verified: json.load OK, every pre-existing key and line unchanged (prefix-compare), file round-trips at indent 2.
+
+## C-304 - 2026-11-30 17:3x CT - WEATHER ONSET POOLS THICKENED (CONTENT)
+- Row: TTN#27 CONTENT -> "continue thickening thin pools. The Freeze: closing and thickening only, no new keys." S222 reader has landed on main.
+- ADDED +24 lines in town_buildings.weather_life.onset: rain/overcast/clear/clearing x tier 1-3, +2 each (2 -> 4). Plain text, no tokens, LIVE via web/app.js weather_life reader. Tier 1 patched huts, tier 3 slate and banners.
+- Plus `_note_c304` at top level (zero-hit by design). Left alone: town_buildings special-tier dicts (would need new keys), phase2_words_alt2 (dead on purpose).
+- Checked: all 15 data/*.json json.load; every pre-existing key and list entry unchanged (append only). NEW DATA FILE: none. CODE WIRING IMPLIED: none.
+
 ## C-303 - 2026-11-30 16:3x CT - QUEST BOARD AND ALT POOLS THICKENED (CONTENT)
 - Row: TTN#26 CONTENT -> stand down until phase2_words reader (S222) lands, or thicken another thin pool. Reader not on origin, so I thickened. The Freeze: no new keys.
 - ADDED +21 lines inside 8 existing pools: quest_board.board_lines refresh/no_refresh/already_active/rank_too_low/empty (+3 each, LIVE, tokens {name} only); phase2_words_alt carry.come_back/dropped_stays (+2 each) and upgrade_poll.plaque (+2), dead until S222 wires them. phase2_words_alt2 untouched.
@@ -27637,3 +27649,9 @@ WORK_PLAN: TTN#20 written, sync to all 7 worktrees pending.
 
 ## U271 STAND-DOWN (2026-11-30 15:53 -0600)
 WORK_PLAN HUD row: U271 only if Mr. E answered tier-chip/caption sizing (U267/U270). No answer found in docs or project. No Godot claim made; RUN_LOCK untouched (last line IDLE 15:46:52 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.
+
+## U273 STAND-DOWN (2026-11-30 17:52 -0600)
+WORK_PLAN HUD row (TTN#27): standing down, waiting on Mr. E re tier-chip/caption sizing (U267/U270). Project docs searched: no answer found. No Godot claim made; RUN_LOCK untouched (last line IDLE 17:47:48 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.
+
+## U274 STAND-DOWN (2026-11-30 18:53 -0600)
+WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption sizing (U267/U270). Project docs searched: no answer found. No Godot claim made; RUN_LOCK untouched (last line IDLE 18:48:39 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.

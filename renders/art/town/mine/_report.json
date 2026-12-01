@@ -3,25 +3,26 @@
  "tiers": {
   "mine_t1": {
    "tier": 1,
+   "n_sig_obj": 39,
    "dims_m": [
-    4.02,
-    3.62,
+    8.2921,
+    3.6621,
     3.9555
    ],
    "bounds_lo": [
-    -2.01,
+    -4.7121,
     -0.3,
     -0.0055
    ],
    "bounds_hi": [
-    2.01,
-    3.32,
+    3.58,
+    3.3621,
     3.95
    ],
    "base_z_m": -0.0055,
    "portal_face_y_m": -0.3,
-   "n_obj": 11,
-   "n_tri": 66,
+   "n_obj": 50,
+   "n_tri": 306,
    "n_portal_obj": 6,
    "n_hoist_obj": 0,
    "n_hut_obj": 0,
@@ -30,36 +31,36 @@
    "n_plug_obj": 5,
    "opening_blockers": [],
    "front_keep_clear_offenders": [],
-   "plan_radius_m": 3.6431,
-   "plan_radius_worst_obj": "mouth_back",
+   "plan_radius_m": 5.7886,
+   "plan_radius_worst_obj": "sig_spoil",
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_mine_t1.glb",
-   "glb_bytes": 17128,
-   "glb_mb": 0.016,
+   "glb_bytes": 77196,
+   "glb_mb": 0.074,
    "plug_seen_front": {
-    "px": 62581,
-    "h_px": 313,
-    "w_px": 591,
+    "px": 24016,
+    "h_px": 196,
+    "w_px": 363,
     "red_on_empty": false,
-    "hero_h_px": 195,
-    "h_floor_derived": 58
+    "hero_h_px": 117,
+    "h_floor_derived": 35
    },
    "hoist_seen_three_quarter": {
     "px": -1,
     "h_px": -1,
     "w_px": -1,
     "red_on_empty": true,
-    "hero_h_px": 153,
-    "h_floor_derived": 68
+    "hero_h_px": 110,
+    "h_floor_derived": 49
    },
    "dress_seen_three_quarter": {
-    "px": 16560,
-    "h_px": 233,
-    "w_px": 283,
+    "px": 10839,
+    "h_px": 173,
+    "w_px": 238,
     "red_on_empty": false,
-    "hero_h_px": 153,
-    "h_floor_derived": 45
+    "hero_h_px": 110,
+    "h_floor_derived": 33
    },
    "mouth_bbox_m3": 32.028,
    "mouth_part_volume_m3": 3.9904,
@@ -72,68 +73,69 @@
     "red_on_empty": true
    },
    "solidity_front": {
-    "silhouette_px": 57341,
-    "hole_px": 2246,
-    "hole_frac": 0.0377,
+    "silhouette_px": 27776,
+    "hole_px": 3700,
+    "hole_frac": 0.1175,
     "red_on_empty": false
    },
    "see_through_cap": 0.78,
    "views": {
     "front": {
-     "opaque_px": 216144,
+     "opaque_px": 128022,
      "border_alpha_px": 0,
-     "subject_moved_px": 86339,
-     "hero_moved_px": 12128,
-     "hero_h_px": 195,
-     "hero_w_px": 155
+     "subject_moved_px": 36661,
+     "hero_moved_px": 5312,
+     "hero_h_px": 117,
+     "hero_w_px": 137
     },
     "three_quarter": {
-     "opaque_px": 171501,
+     "opaque_px": 139029,
      "border_alpha_px": 0,
-     "subject_moved_px": 56981,
-     "hero_moved_px": 8080,
-     "hero_h_px": 153,
-     "hero_w_px": 174
+     "subject_moved_px": 33433,
+     "hero_moved_px": 4025,
+     "hero_h_px": 110,
+     "hero_w_px": 93
     },
     "side": {
-     "opaque_px": 326431,
+     "opaque_px": 457858,
      "border_alpha_px": 0,
-     "subject_moved_px": 129443,
-     "hero_moved_px": 27758,
-     "hero_h_px": 212,
-     "hero_w_px": 506
+     "subject_moved_px": 128876,
+     "hero_moved_px": 20041,
+     "hero_h_px": 200,
+     "hero_w_px": 463
     },
     "back": {
-     "opaque_px": 213859,
+     "opaque_px": 126577,
      "border_alpha_px": 0,
-     "subject_moved_px": 85501,
-     "hero_moved_px": 11366,
-     "hero_h_px": 180,
-     "hero_w_px": 164
+     "subject_moved_px": 38121,
+     "hero_moved_px": 5053,
+     "hero_h_px": 118,
+     "hero_w_px": 139
     }
    }
   },
   "mine_t2": {
    "tier": 2,
+   "n_sig_obj": 50,
    "dims_m": [
-    10.96,
-    4.8987,
+    12.5998,
+    5.0987,
     4.255
    ],
    "bounds_lo": [
     -5.8,
-    -0.3,
+    -0.5,
     -0.005
    ],
    "bounds_hi": [
-    5.16,
+    6.7998,
     4.5987,
     4.25
    ],
    "base_z_m": -0.005,
    "portal_face_y_m": -0.3,
-   "n_obj": 27,
-   "n_tri": 180,
+   "n_obj": 77,
+   "n_tri": 486,
    "n_portal_obj": 3,
    "n_hoist_obj": 9,
    "n_hut_obj": 5,
@@ -147,31 +149,31 @@
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_mine_t2.glb",
-   "glb_bytes": 43604,
-   "glb_mb": 0.042,
+   "glb_bytes": 120036,
+   "glb_mb": 0.114,
    "plug_seen_front": {
-    "px": 15701,
-    "h_px": 146,
-    "w_px": 251,
+    "px": 12533,
+    "h_px": 131,
+    "w_px": 211,
     "red_on_empty": false,
-    "hero_h_px": 99,
-    "h_floor_derived": 29
+    "hero_h_px": 86,
+    "h_floor_derived": 25
    },
    "hoist_seen_three_quarter": {
-    "px": 4687,
-    "h_px": 153,
-    "w_px": 164,
+    "px": 3851,
+    "h_px": 146,
+    "w_px": 156,
     "red_on_empty": false,
-    "hero_h_px": 92,
-    "h_floor_derived": 41
+    "hero_h_px": 82,
+    "h_floor_derived": 36
    },
    "dress_seen_three_quarter": {
-    "px": 10905,
-    "h_px": 150,
-    "w_px": 359,
+    "px": 11552,
+    "h_px": 138,
+    "w_px": 392,
     "red_on_empty": false,
-    "hero_h_px": 92,
-    "h_floor_derived": 27
+    "hero_h_px": 82,
+    "h_floor_derived": 24
    },
    "mouth_bbox_m3": 32.028,
    "mouth_part_volume_m3": 3.9904,
@@ -184,68 +186,69 @@
     "red_on_empty": true
    },
    "solidity_front": {
-    "silhouette_px": 30339,
-    "hole_px": 4069,
-    "hole_frac": 0.1183,
+    "silhouette_px": 26059,
+    "hole_px": 3529,
+    "hole_frac": 0.1193,
     "red_on_empty": false
    },
    "see_through_cap": 0.66,
    "views": {
     "front": {
-     "opaque_px": 121025,
+     "opaque_px": 108236,
      "border_alpha_px": 0,
-     "subject_moved_px": 42705,
-     "hero_moved_px": 3264,
-     "hero_h_px": 99,
-     "hero_w_px": 61
+     "subject_moved_px": 35934,
+     "hero_moved_px": 2708,
+     "hero_h_px": 86,
+     "hero_w_px": 98
     },
     "three_quarter": {
-     "opaque_px": 131701,
+     "opaque_px": 124655,
      "border_alpha_px": 0,
-     "subject_moved_px": 35959,
-     "hero_moved_px": 2875,
-     "hero_h_px": 92,
-     "hero_w_px": 81
+     "subject_moved_px": 32252,
+     "hero_moved_px": 2385,
+     "hero_h_px": 82,
+     "hero_w_px": 70
     },
     "side": {
-     "opaque_px": 478905,
+     "opaque_px": 512350,
      "border_alpha_px": 0,
-     "subject_moved_px": 149891,
-     "hero_moved_px": 22029,
-     "hero_h_px": 175,
-     "hero_w_px": 369
+     "subject_moved_px": 150412,
+     "hero_moved_px": 16335,
+     "hero_h_px": 172,
+     "hero_w_px": 409
     },
     "back": {
-     "opaque_px": 117505,
+     "opaque_px": 105431,
      "border_alpha_px": 0,
-     "subject_moved_px": 41919,
-     "hero_moved_px": 3046,
-     "hero_h_px": 89,
-     "hero_w_px": 69
+     "subject_moved_px": 36023,
+     "hero_moved_px": 2695,
+     "hero_h_px": 87,
+     "hero_w_px": 101
     }
    }
   },
   "mine_t3": {
    "tier": 3,
+   "n_sig_obj": 25,
    "dims_m": [
-    12.36,
-    5.4,
+    14.905,
+    5.73,
     8.6946
    ],
    "bounds_lo": [
-    -7.2,
+    -8.075,
     -0.3,
     -0.005
    ],
    "bounds_hi": [
-    5.16,
-    5.1,
+    6.83,
+    5.43,
     8.6896
    ],
    "base_z_m": -0.005,
    "portal_face_y_m": -0.3,
-   "n_obj": 67,
-   "n_tri": 414,
+   "n_obj": 92,
+   "n_tri": 564,
    "n_portal_obj": 6,
    "n_hoist_obj": 35,
    "n_hut_obj": 8,
@@ -259,88 +262,88 @@
    "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
    "n_images_in_file": 0,
    "glb": "assets/buildings/town_mine_t3.glb",
-   "glb_bytes": 105112,
-   "glb_mb": 0.1,
+   "glb_bytes": 142304,
+   "glb_mb": 0.136,
    "plug_seen_front": {
-    "px": 12313,
-    "h_px": 144,
-    "w_px": 211,
+    "px": 9220,
+    "h_px": 116,
+    "w_px": 223,
     "red_on_empty": false,
-    "hero_h_px": 89,
-    "h_floor_derived": 26
+    "hero_h_px": 74,
+    "h_floor_derived": 22
    },
    "hoist_seen_three_quarter": {
-    "px": 13190,
-    "h_px": 284,
-    "w_px": 305,
+    "px": 10603,
+    "h_px": 254,
+    "w_px": 458,
     "red_on_empty": false,
-    "hero_h_px": 84,
-    "h_floor_derived": 37
+    "hero_h_px": 72,
+    "h_floor_derived": 32
    },
    "dress_seen_three_quarter": {
-    "px": 21724,
-    "h_px": 201,
-    "w_px": 490,
+    "px": 19300,
+    "h_px": 178,
+    "w_px": 448,
     "red_on_empty": false,
-    "hero_h_px": 84,
-    "h_floor_derived": 25
+    "hero_h_px": 72,
+    "h_floor_derived": 21
    },
    "mouth_bbox_m3": 32.028,
    "mouth_part_volume_m3": 3.9904,
    "mouth_fill_frac": 0.1246,
    "mouth_max_fill_frac": 0.35,
    "sheave_solidity_side": {
-    "silhouette_px": 4801,
-    "hole_px": 4482,
-    "hole_frac": 0.4828,
+    "silhouette_px": 4267,
+    "hole_px": 3955,
+    "hole_frac": 0.481,
     "red_on_empty": false
    },
    "sheave_min_hole_frac": 0.3,
    "light_seen_front": {
-    "px": 77,
-    "h_px": 9,
+    "px": 108,
+    "h_px": 15,
     "w_px": 9,
     "red_on_empty": false
    },
    "solidity_front": {
-    "silhouette_px": 49232,
-    "hole_px": 9261,
-    "hole_frac": 0.1583,
+    "silhouette_px": 38910,
+    "hole_px": 6933,
+    "hole_frac": 0.1512,
     "red_on_empty": false
    },
    "see_through_cap": 0.62,
    "views": {
     "front": {
-     "opaque_px": 132796,
+     "opaque_px": 112577,
      "border_alpha_px": 0,
-     "subject_moved_px": 60903,
-     "hero_moved_px": 2703,
-     "hero_h_px": 89,
-     "hero_w_px": 56
+     "subject_moved_px": 47222,
+     "hero_moved_px": 2555,
+     "hero_h_px": 74,
+     "hero_w_px": 85
     },
     "three_quarter": {
-     "opaque_px": 143567,
+     "opaque_px": 130790,
      "border_alpha_px": 0,
-     "subject_moved_px": 57737,
-     "hero_moved_px": 2458,
-     "hero_h_px": 84,
-     "hero_w_px": 74
+     "subject_moved_px": 47883,
+     "hero_moved_px": 1872,
+     "hero_h_px": 72,
+     "hero_w_px": 55
     },
     "side": {
-     "opaque_px": 466727,
+     "opaque_px": 469734,
      "border_alpha_px": 0,
-     "subject_moved_px": 209745,
-     "hero_moved_px": 17159,
-     "hero_h_px": 156,
-     "hero_w_px": 306
+     "subject_moved_px": 189257,
+     "hero_moved_px": 9439,
+     "hero_h_px": 145,
+     "hero_w_px": 288
     },
     "back": {
-     "opaque_px": 126226,
+     "opaque_px": 107440,
      "border_alpha_px": 0,
-     "subject_moved_px": 61204,
-     "hero_moved_px": 2535,
-     "hero_h_px": 111,
-     "hero_w_px": 226
+     "subject_moved_px": 47316,
+     "hero_moved_px": 1822,
+     "hero_h_px": 71,
+     "hero_w_px": 45
     }
    }
   }
@@ -376,15 +379,15 @@
   "the miner - town.gd spawns townsfolk; what is meshed is the work, not the man."
  ],
  "redproof_empty_frame": {
-  "opaque_px_subject_hidden": 273421,
+  "opaque_px_subject_hidden": 244648,
   "moved_px_against_itself": 0,
   "gate_went_red": true,
   "why": "a frame with every subject hidden MUST fail the subject-moved gate; if it passes, the gate cannot see an absent subject and the sheet's green means nothing. The ground and the hero are still in this frame on purpose - that is what makes it a real negative and not an empty canvas."
  },
  "sheet": {
   "path": "renders/art/town/mine/_tiers_side_by_side.png",
-  "opaque_px": 324670,
-  "subject_moved_px": 179014,
+  "opaque_px": 279609,
+  "subject_moved_px": 140524,
   "border_alpha_px": 0,
   "label_px": {
    "mine_t1": 2684,
@@ -393,36 +396,36 @@
   },
   "silhouette": {
    "mine_t1": {
-    "px": 23520,
-    "h_px": 155,
-    "w_px": 171
+    "px": 19636,
+    "h_px": 133,
+    "w_px": 221
    },
    "mine_t2": {
-    "px": 41335,
-    "h_px": 177,
-    "w_px": 376
+    "px": 32440,
+    "h_px": 158,
+    "w_px": 355
    },
    "mine_t3": {
-    "px": 80471,
-    "h_px": 337,
-    "w_px": 465
+    "px": 63561,
+    "h_px": 290,
+    "w_px": 482
    }
   },
   "spans": [
    [
     "mine_t1",
     0.0,
-    4.02
+    8.292
    ],
    [
     "mine_t2",
-    6.22,
-    17.18
+    10.492,
+    23.092
    ],
    [
     "mine_t3",
-    19.38,
-    31.74
+    25.292,
+    40.197
    ]
   ]
  },

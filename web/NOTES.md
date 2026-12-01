@@ -1651,3 +1651,37 @@ are adding entries to the two label dicts and extending LORE_FROZEN data.
 - No new .src, .href, .style assignments. No new innerHTML.
 
 ### Delta (app.js +4 lines code + ~3.5KB LORE_FROZEN data, NOTES.md +this entry)
+
+---
+
+## H66 — LORE_FROZEN thickening: district_life 3→4, hour_cries 6→7
+
+**Date**: 2026-12-01
+**Source**: C-308 (district_life +1 line/slot) and C-309 (hour_cries +1 line/slot), both merged to main.
+**Freeze compliance**: Thickening only — no new features, no new rendering code.
+
+### What changed
+Synced LORE_FROZEN in app.js with the thickened lore content from two chatbot commits:
+- **hour_cries**: 12 slots × (6→7 lines each) = +12 new lines. The 7th line per slot was
+  sourced from C-309 content in `data/lore_lines.json`. Example: dawn tier-1 gains
+  "Ash in the hearth, wet kindling, and no one to blame. Light it anyway."
+- **district_life**: 24 slots × (3→4 lines each) = +24 new lines. The 4th line per slot
+  was sourced from C-308 content in `data/lore_lines.json`.
+- `LORE_SRC_SHA`: `h65_ue_families_fix` → `h66_lore_thicken_c308_c309`.
+- `index.html`: `app.js?v=26` → `app.js?v=27`.
+
+### How the rendering works (unchanged)
+Both `hour_cries` and `district_life` pick a line by `day-of-epoch % array.length`.
+Adding one more element per array slightly changes the rotation cycle but requires
+zero code changes — the existing modular arithmetic handles any array length.
+
+### Security
+- No new rendering code. All 36 new strings are page-owned literals.
+- All values reach DOM through existing el() + textContent path.
+- innerHTML count unchanged at 2 page-owned sites (:259, :305).
+- CSP meta unchanged.
+- node --check: PASS.
+- Hostile-name test: PASS (0 JS errors).
+- All state URL tests pass (?state=empty, ?state=fail, ?state=stale, ?mock=chronicle, ?mock=crowd, ?open=1).
+
+### Delta (app.js +36 LORE_FROZEN lines ~2.5KB, index.html cache-bust, NOTES.md +this entry)

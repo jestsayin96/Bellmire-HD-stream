@@ -1,56 +1,56 @@
 {
- "when_ct": "28 Nov 2026 18:54 CT",
+ "when_ct": "01 Dec 2026 04:38 CT",
  "tiers": {
   "market_t1": {
    "title": "Rope and Trestles",
    "tier": 1,
-   "n_parts": 42,
-   "n_vert": 720,
-   "n_mesh_merged": 4,
+   "n_parts": 55,
+   "n_vert": 1128,
+   "n_mesh_merged": 5,
    "dims": [
     4.1999,
     2.9638,
-    2.3118
+    2.3257
    ],
-   "base_dz_m": -0.012,
+   "base_dz_m": -0.0259,
    "centre_dx_dy": [
     0.0014,
     -0.0263
    ],
    "glb": "assets/buildings/town_market_t1.glb",
-   "glb_bytes": 70672,
+   "glb_bytes": 115736,
    "views": {
     "front": {
-     "opaque_px": 417228,
+     "opaque_px": 174500,
      "border_alpha_px": 0,
-     "subject_moved_px": 119440,
-     "hero_moved_px": 142706
+     "subject_moved_px": 58060,
+     "hero_moved_px": 58331
     },
     "three_quarter": {
-     "opaque_px": 263940,
+     "opaque_px": 110041,
      "border_alpha_px": 0,
-     "subject_moved_px": 71406,
-     "hero_moved_px": 73732
+     "subject_moved_px": 32509,
+     "hero_moved_px": 30740
     },
     "side": {
-     "opaque_px": 438832,
+     "opaque_px": 181526,
      "border_alpha_px": 0,
-     "subject_moved_px": 68517,
-     "hero_moved_px": 174854
+     "subject_moved_px": 32695,
+     "hero_moved_px": 74185
     },
     "back": {
-     "opaque_px": 418586,
+     "opaque_px": 174690,
      "border_alpha_px": 0,
-     "subject_moved_px": 112169,
-     "hero_moved_px": 142990
+     "subject_moved_px": 53812,
+     "hero_moved_px": 59481
     }
    }
   },
   "market_t2": {
    "title": "Awnings",
    "tier": 2,
-   "n_parts": 143,
-   "n_vert": 1922,
+   "n_parts": 164,
+   "n_vert": 2282,
    "n_mesh_merged": 9,
    "dims": [
     6.7,
@@ -63,39 +63,39 @@
     -0.2
    ],
    "glb": "assets/buildings/town_market_t2.glb",
-   "glb_bytes": 174760,
+   "glb_bytes": 207256,
    "views": {
     "front": {
-     "opaque_px": 497251,
+     "opaque_px": 207607,
      "border_alpha_px": 0,
-     "subject_moved_px": 410356,
-     "hero_moved_px": 70853
+     "subject_moved_px": 174499,
+     "hero_moved_px": 29299
     },
     "three_quarter": {
-     "opaque_px": 300180,
+     "opaque_px": 125814,
      "border_alpha_px": 0,
-     "subject_moved_px": 240848,
-     "hero_moved_px": 37214
+     "subject_moved_px": 102825,
+     "hero_moved_px": 15580
     },
     "side": {
-     "opaque_px": 497546,
+     "opaque_px": 206791,
      "border_alpha_px": 0,
-     "subject_moved_px": 343763,
-     "hero_moved_px": 89199
+     "subject_moved_px": 146688,
+     "hero_moved_px": 37285
     },
     "back": {
-     "opaque_px": 568823,
+     "opaque_px": 237083,
      "border_alpha_px": 0,
-     "subject_moved_px": 449822,
-     "hero_moved_px": 70729
+     "subject_moved_px": 190338,
+     "hero_moved_px": 29759
     }
    }
   },
   "market_t3": {
    "title": "The Cobbled Market",
    "tier": 3,
-   "n_parts": 832,
-   "n_vert": 8260,
+   "n_parts": 847,
+   "n_vert": 8479,
    "n_mesh_merged": 8,
    "dims": [
     10.5,
@@ -108,39 +108,39 @@
     0.0044
    ],
    "glb": "assets/buildings/town_market_t3.glb",
-   "glb_bytes": 719044,
+   "glb_bytes": 737204,
    "views": {
     "front": {
-     "opaque_px": 475335,
+     "opaque_px": 198434,
      "border_alpha_px": 0,
-     "subject_moved_px": 393705,
-     "hero_moved_px": 32738
+     "subject_moved_px": 165722,
+     "hero_moved_px": 13827
     },
     "three_quarter": {
-     "opaque_px": 310830,
+     "opaque_px": 129679,
      "border_alpha_px": 0,
-     "subject_moved_px": 248175,
-     "hero_moved_px": 16687
+     "subject_moved_px": 104445,
+     "hero_moved_px": 7002
     },
     "side": {
-     "opaque_px": 406269,
+     "opaque_px": 169880,
      "border_alpha_px": 0,
-     "subject_moved_px": 291980,
-     "hero_moved_px": 38750
+     "subject_moved_px": 122747,
+     "hero_moved_px": 16291
     },
     "back": {
-     "opaque_px": 477589,
+     "opaque_px": 199185,
      "border_alpha_px": 0,
-     "subject_moved_px": 398108,
-     "hero_moved_px": 31796
+     "subject_moved_px": 167659,
+     "hero_moved_px": 13477
     }
    }
   },
   "market_t4": {
    "title": "The Market District",
    "tier": 4,
-   "n_parts": 1403,
-   "n_vert": 13930,
+   "n_parts": 1421,
+   "n_vert": 14190,
    "n_mesh_merged": 8,
    "dims": [
     14.7341,
@@ -153,31 +153,31 @@
     0.1
    ],
    "glb": "assets/buildings/town_market_t4.glb",
-   "glb_bytes": 1194076,
+   "glb_bytes": 1217228,
    "views": {
     "front": {
-     "opaque_px": 495459,
+     "opaque_px": 205881,
      "border_alpha_px": 0,
-     "subject_moved_px": 435664,
-     "hero_moved_px": 17458
+     "subject_moved_px": 182145,
+     "hero_moved_px": 7447
     },
     "three_quarter": {
-     "opaque_px": 307563,
+     "opaque_px": 128638,
      "border_alpha_px": 0,
-     "subject_moved_px": 265320,
-     "hero_moved_px": 8008
+     "subject_moved_px": 111577,
+     "hero_moved_px": 3381
     },
     "side": {
-     "opaque_px": 418760,
+     "opaque_px": 176647,
      "border_alpha_px": 0,
-     "subject_moved_px": 337558,
-     "hero_moved_px": 16772
+     "subject_moved_px": 143633,
+     "hero_moved_px": 7075
     },
     "back": {
-     "opaque_px": 434275,
+     "opaque_px": 180463,
      "border_alpha_px": 0,
-     "subject_moved_px": 380611,
-     "hero_moved_px": 13848
+     "subject_moved_px": 160028,
+     "hero_moved_px": 5925
     }
    }
   }
@@ -187,8 +187,8 @@
   "path": "renders/art/town/_tiers_overhead_market.png",
   "az": 26.0,
   "el": 38.0,
-  "opaque_px": 562422,
-  "subject_moved_px": 408913,
+  "opaque_px": 562427,
+  "subject_moved_px": 409087,
   "border_alpha_px": 0,
   "label_px": {
    "market_t1": 3272,
@@ -201,8 +201,8 @@
  },
  "sheet": {
   "path": "renders/art/town/_tiers_side_by_side_market.png",
-  "opaque_px": 687420,
-  "subject_moved_px": 591068,
+  "opaque_px": 687822,
+  "subject_moved_px": 592528,
   "border_alpha_px": 0,
   "label_px": {
    "market_t1": 3272,
@@ -212,22 +212,22 @@
   },
   "silhouette": {
    "market_t1": {
-    "px": 8641,
+    "px": 9624,
     "h_px": 168,
     "w_px": 295
    },
    "market_t2": {
-    "px": 64245,
+    "px": 64580,
     "h_px": 224,
     "w_px": 488
    },
    "market_t3": {
-    "px": 158231,
+    "px": 158410,
     "h_px": 305,
     "w_px": 789
    },
    "market_t4": {
-    "px": 320296,
+    "px": 322765,
     "h_px": 440,
     "w_px": 1088
    }

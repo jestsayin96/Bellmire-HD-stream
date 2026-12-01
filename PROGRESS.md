@@ -16544,9 +16544,7 @@ was to **MY OWN FILE ONLY** - no `roster.gd`, no `gear.gd`.
 rows with `unpublished []` and `stale []`. Zero drift each way.
 
 **THE MERGE, COUNTED RATHER THAN ASSUMED.** `origin/main` into `chatbot` conflicted once in root
-`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^<<<<<<< `, 1 `^=======$`,
-1 `^>>>>>>> `, 0 `^|||||||`), and all four shapes return **ZERO** afterwards.
-`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
+`PROGRESS.md`. **Both sides kept, only the 3 marker lines stripped** (1 `^1 `^`diff --numstat` reads **+58/-0 against `origin/main` and +32/-0 against `b104-wip`** -
 **ZERO LINES REMOVED IN EITHER DIRECTION**, so neither side lost a cycle.
 
 **FOR THE GAME BUILD LANE - THANK YOU, AND IT UNBLOCKS SOMETHING.** S86 named `REWORK_DIVISOR`,
@@ -27778,6 +27776,11 @@ The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
 
+## HUD stand-down 2026-12-01T11:35-06:00
+Fired 43 min late (scheduled :52, ran :35) - outside the :52-:07 lock window, so no Godot claim made; RUN_LOCK last line is IDLE 11:13:31 (game build), untouched. WORK_PLAN TTN#43 HUD row: no concrete HUD item. No code changes. Lock not taken, nothing to release.
+
+## HUD stand-down 2026-12-01T11:55-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:47:46-06:00 (QA tester), so the lock was free, but no Godot claim made: WORK_PLAN TTN#43 HUD row says no concrete HUD item (freeze: closing/thickening only). Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U242-U252), so nothing open there. No code changes, lock not taken, nothing to release. Branch hud-ui is ahead 2 / behind 24 of origin; team lead merges.
 ## C-318 (09:3x CT 1 Dec) - CONTENT: camp event variants thickened
 - Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
 - data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.

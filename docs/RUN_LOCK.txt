@@ -134,3 +134,18 @@ RUNNING 2026-12-01T08:42:03-06:00 (QA tester)
 IDLE 2026-12-01T08:57:59-06:00 - QA tester: parse/l14/delve/offfloor/twitch_parse green; townwalk+s58 cut short (time), no code changes
 
 RUNNING 2026-12-01T09:09:00-06:00 (game build)
+IDLE 2026-12-01T09:14:00-06:00 - S239 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (same pattern), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T11:10:59-06:00 (game build)
+IDLE 2026-12-01T11:13:31-06:00 - S240 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (same pattern), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T11:41:33-06:00 (QA tester)
+
+IDLE 2026-12-01T11:47:46-06:00 - QA tester: parse clean (0 SCRIPT/Parse errors), l14/twitch_parse/commands_doc green; delve/offfloor no verdict via bridge (known pattern), no code changes
+
+RUNNING 2026-12-01T12:09:25-06:00 (game build)
+IDLE 2026-12-01T12:12:35-06:00 - S241 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (known pattern), dead data steady at 5 (3 non-closeable + 2 doc-string-only), 0 code changes
+
+RUNNING 2026-12-01T12:41:57-06:00 (QA tester)
+
+IDLE 2026-12-01T12:50:05-06:00 - QA tester: parse clean (0 SCRIPT/Parse errors); townwalk hung ~8min with zero output and was killed (by PID); twitch_parse/commands_doc/l14 batch logs empty (launched concurrently with parse, no verdict); no code changes

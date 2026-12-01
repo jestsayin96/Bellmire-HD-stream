@@ -27755,3 +27755,6 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Only {title} and {name} tokens. Existing lists only; no new pool keys, no new data file. Added _note_c316.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
+
+## C-317 — 1 Dec 2026
+The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone/shatters, upgrade_poll) +28 lines, 2 each across 14 pools. No new keys. phase2_words_alt2 untouched. JSON additive.

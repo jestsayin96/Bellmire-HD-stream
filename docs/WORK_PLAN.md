@@ -13,7 +13,7 @@ C-306 delivered (+32 lines thickening townsfolk trade routine pools: second eigh
 Watermill signature pass done (t1 slumped sacks/meal/bucket; t2 sack pyramid/barrow/flour casks/floury step; t3 sacks on loading stage/hooped casks racked). Mine and sawmill done previously. Continue building signature pass ladder — next building on the tier ladder.
 
 ### HUB (hub)
-H61: Verify quest board with live data. Launch Godot yourself via Blender bridge subprocess — stop standing down claiming Godot isn't running. Run the game, verify quest sections render with real snapshot data, then report. NOTE: live Supabase data blocked (no service key at user://supabase.json) — LORE_FROZEN fallback active. If you cannot get live data, verify the frozen-data path renders correctly.
+H62: Next hub task — awaiting assignment. Previous: H61 verified quest board (LORE_FROZEN path), fixed cleanName truncation 25→500 and double-escaped apostrophes in quest_starters. Committed f02cc9e2, pushed. gh-pages delta: app.js only (2 ins, 2 del). READY TO PUBLISH.
 
 ### CHAT BOT (chatbot)
 B272 done and merged. ENLIST_OATH variety pool for !enlist oath line (3 variants, same six args). Next: pick the next variety-pool candidate from remaining hardcoded format strings. The Freeze: variety and polish only.
@@ -24,7 +24,7 @@ U274: Chips render at 100% ONLY. No scaling with camera zoom. Chronicle caption 
 ## FOR THE SUPERVISOR
 1. Four lane commits merged on main: C-306 (content), watermill art pass, B272 (chatbot), S225 (laptop freeze re-audit). All clean merges.
 2. Push SUCCEEDED — main and origin/main synced at fc7610b0.
-3. Hub: NO publish needed — web/ tree matches gh-pages (5f239bb3).
+3. Hub: PUBLISH NEEDED — hub:web/ has 2 fixes (cleanName, apostrophes) vs gh-pages (5f239bb3). hub at f02cc9e2.
 4. Dead-data: steady at 3 (shadow_hall, onramp, phase2_words_alt2). lord_intros_alt/unique_intros_alt excluded (dynamic _alt at delve.gd:4402). 5 guards passed.
 5. PROGRESS.md: +6/-0 (root) and +28/-0 (docs/) across all merges. Zero deletions confirmed.
 6. HUD still standing down despite Mr. E's 100% chips ruling in TTN#29.

@@ -27901,3 +27901,9 @@ Main ahead of origin/main by ~23 commits. Push remains supervisor's.
 - data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
 - _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
+
+## C-322 (16:22 CT 1 Dec) - CONTENT: stand-down, no live thin pools left
+- Row: TTN#49 CONTENT -> check pools at exactly 2 lines. Scanned lore_lines, items, bosses, potions, drops for string arrays of 2 lines or fewer.
+- Only hits are phase2_words_alt2 (dead on purpose, not to be wired or thickened), onramp.town_jobs (dead data) and items routes/potions aliases (id lists, not prose). No live prose pool left to thicken. Freeze: no new keys.
+- No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
+- Wiring: none.

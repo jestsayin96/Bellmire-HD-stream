@@ -27833,3 +27833,9 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - data/lore_lines.json townsfolk.remember: +1 line in each of 24 entries (2 -> 3, +24). townsfolk.cast bark +1 for elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed (+4). All plain, under 100 chars, no floor counts.
 - _note_c320 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
+
+## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
+- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
+- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.

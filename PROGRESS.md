@@ -1,3 +1,9 @@
+## C-305 - 2026-11-30 18:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED (CONTENT)
+- Row: TTN#28 CONTENT -> "continue thickening thin pools if any remain. The Freeze: closing and thickening only, no new keys."
+- ADDED +32 lines in townsfolk.trades: morning/midday/evening/night +1 each (3 -> 4) for ferryman, fishwife, reed_cutter, farmer, well_keeper, herder, baker, miller. Plain, <=68 chars, no tokens. LIVE via the existing trades reader.
+- Plus `_note_c305` at top level (zero-hit by design). No new data file. Remaining 3-line trade pools: the other 20 trades x 4 slots.
+- Verified: json.load OK, every pre-existing key and line unchanged (prefix-compare), file round-trips at indent 2.
+
 ## C-304 - 2026-11-30 17:3x CT - WEATHER ONSET POOLS THICKENED (CONTENT)
 - Row: TTN#27 CONTENT -> "continue thickening thin pools. The Freeze: closing and thickening only, no new keys." S222 reader has landed on main.
 - ADDED +24 lines in town_buildings.weather_life.onset: rain/overcast/clear/clearing x tier 1-3, +2 each (2 -> 4). Plain text, no tokens, LIVE via web/app.js weather_life reader. Tier 1 patched huts, tier 3 slate and banners.

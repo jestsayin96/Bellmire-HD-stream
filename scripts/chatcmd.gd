@@ -252,6 +252,13 @@ const MOUTH_FULL := [
     "The party is full. The next one takes you.",
     "No room left. The next party takes you.",
 ]
+## B271: the tail for a hero in the queue past the tenth place, who has no ordinal word.
+## At most 17 characters - the length of the fixed tail it replaces.
+const MOUTH_IN := [
+    "Your name is in.",
+    "You are in line.",
+    "Your name stands.",
+]
 const SET_OUT := [
     "%s sets out for the dungeon mouth. (%d in the party)",
     "%s heads for the dungeon mouth. (%d in the party)",
@@ -1028,7 +1035,7 @@ func _muster(user_id: String) -> String:
     if mine >= 0 and mine < LINE_WORDS.size():
         out += " You are %s in line." % LINE_WORDS[mine]
     elif mine >= 0:
-        out += " Your name is in."
+        out += " " + _pick(MOUTH_IN)
     elif delve_queue.size() >= QUEUE_MAX:
         out += " " + _pick(MOUTH_FULL)
     else:

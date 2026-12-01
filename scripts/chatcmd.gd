@@ -558,6 +558,15 @@ const ARMOUR_BARE := [
     "%s has on %s  |  AC %d",
 ]
 
+## B280: the head of `!catchup` once the Chronicle holds a day on the hero. Same arguments in the same
+## order as the line it replaces: name, oldest day. The head length is measured at run time, so the
+## row budget follows whichever one is drawn.
+const CATCHUP_SINCE := [
+    "%s, since day %d: ",
+    "%s, from day %d: ",
+    "%s, back to day %d: ",
+]
+
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
     return pool[randi() % pool.size()]
@@ -2305,7 +2314,7 @@ static func _catchup_deeds(name: String, mine: Array, budget: int) -> String:
     # the oldest line the Chronicle still holds on them - how far back "since" reaches
     var day := int((mine[mine.size() - 1] as Dictionary).get("day", 0))
     if day >= 1:
-        head = "%s, since day %d: " % [name, day]
+        head = _pick(CATCHUP_SINCE) % [name, day]
     var keep: Array = []
     var used := head.length()
     for i in idx:

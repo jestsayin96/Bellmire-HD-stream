@@ -122,6 +122,116 @@ def _lean_cap(h, rad, margin=0.045):
     return math.asin(max(-1.0, min(1.0, s)))
 
 
+
+# ------------------------------------------------- THE SIGNATURE PASS (1 Dec)
+# Every other building on the ladder now carries signature objects: things a
+# viewer can point at and say "that is what I paid for". The wall was the last
+# one without. WALL_SIG=0 rebuilds without them so the gate can measure what
+# they add. EVERYTHING BELOW STAYS INSIDE THE ENGINE'S BOX (x +-1.625, y +-0.8,
+# z -1..5): the footprint, nav and collision are not mine, and the gate asserts
+# that footprint growth is zero.
+SIG_ON = os.environ.get("WALL_SIG", "1") != "0"
+
+
+def sig_t1():
+    """A bucket on a peg, a bundle of spare stakes, a nailed tally board.
+    THE SPARES ARE PALE: fresh-cut wood is the only new thing on a make-do
+    wall, and it is leaning there waiting for the next stake to fail."""
+    wood = L.mat_solid("wall_t1_sig_spares", (0.43, 0.35, 0.24), 0.9, 0.0)
+    pail = L.mat_solid("wall_t1_sig_pail", (0.15, 0.115, 0.082), 0.92, 0.0)
+    iron = L.mat_solid("wall_t1_sig_iron", (0.075, 0.072, 0.07), 0.6, 0.35)
+    r = _rng(101)
+    s = Acc()                                  # four spare stakes, one bundle
+    for k, (dx, h) in enumerate(((0.00, 2.05), (0.17, 1.90), (0.34, 2.15), (0.51, 1.82))):
+        lean = math.asin(0.30 / h)
+        # positive X-rotation tips toward -y (outward) in this lib: MEASURED by the
+        # envelope gate on the first build (y -0.937), so the lean is NEGATIVE.
+        s.add(L.cone(0.075, 0.062, h, seg=6), loc=(0.82 + dx, -0.56, 0.50),
+              rot=(-lean, 0, 0))
+        s.add(L.cone(0.062, 0.012, 0.26, seg=6),
+              loc=(0.82 + dx, -0.56 + math.sin(lean) * h, 0.50 + math.cos(lean) * h),
+              rot=(-lean, 0, 0))
+    s.add(L.box(0.68, 0.045, 0.06), loc=(1.07, -0.45, 1.30))       # the lashing
+    b = Acc()                                  # a pail hung on a peg
+    b.add(L.cone(0.215, 0.160, 0.36, seg=9), loc=(-1.10, -0.42, 1.18))
+    b.add(L.cone(0.219, 0.219, 0.03, seg=9), loc=(-1.10, -0.42, 1.52))
+    i = Acc()
+    i.add(L.cone(0.034, 0.030, 0.42, seg=5), loc=(-1.10, -0.22, 1.82),
+          rot=(math.radians(-90), 0, 0))                           # peg, into the stake
+    i.add(L.box(0.40, 0.018, 0.018), loc=(-1.10, -0.42, 1.74))       # the bail
+    i.add(L.box(0.018, 0.018, 0.22), loc=(-1.30, -0.42, 1.63))
+    i.add(L.box(0.018, 0.018, 0.22), loc=(-0.90, -0.42, 1.63))
+    for k in range(5):                                                # five tally strokes
+        i.add(L.box(0.026, 0.02, 0.20), loc=(0.07 + k * 0.095, -0.272, 3.14),
+              rot=(0, math.radians(-4.0), 0))
+    s.add(L.box(0.62, 0.05, 0.34), loc=(0.30, -0.235, 3.14),         # tally board, fresh plank
+          rot=(0, math.radians(-4.0), 0))
+    return [("sig_spares", s, wood), ("sig_pail", b, pail), ("sig_iron", i, iron)]
+
+
+def sig_t2():
+    """Seen THROUGH the unboarded bay: a water barrel, a heap of throwing
+    stones on the walk, an iron lantern hung from the upper wale. The rubble
+    face itself is flush to the envelope so nothing can stand proud of it -
+    the walk behind the hoard is the only room, and the open bay is the
+    window onto it."""
+    oak = L.mat_solid("wall_t2_sig_barrel", (0.20, 0.145, 0.09), 0.9, 0.0)
+    ston = L.mat_solid("wall_t2_sig_stones", (0.50, 0.48, 0.43), 0.85, 0.0)
+    iron = L.mat_solid("wall_t2_sig_iron", (0.07, 0.068, 0.066), 0.6, 0.35)
+    r = _rng(202)
+    br = Acc()
+    br.add(L.cone(0.20, 0.25, 0.30, seg=10), loc=(1.18, -0.22, 2.69))
+    br.add(L.cone(0.25, 0.20, 0.30, seg=10), loc=(1.18, -0.22, 2.99))
+    br.add(L.cone(0.20, 0.20, 0.025, seg=10), loc=(1.18, -0.22, 3.29))   # lid
+    st = Acc()
+    for k in range(9):                                            # throwing stones
+        x = 0.62 + (k % 3) * 0.17 + r() * 0.04
+        yy = -0.20 + (k // 3) * 0.16 - 0.10
+        z = 2.69 + 0.07 + (0.10 if k > 5 else 0.0)
+        st.add(L.sphere(0.075 + r() * 0.02, 0.075, 0.065, seg=7, rings=5), loc=(x, yy, z))
+    bk = br                                    # (same oak surface) a basket of throwing stones, hung in the bay
+    bk.add(L.cone(0.14, 0.21, 0.26, seg=8), loc=(0.80, -0.40, 3.52))
+    for k in range(6):
+        bk.add(L.sphere(0.085, 0.085, 0.07, seg=7, rings=5),
+               loc=(0.80 + (k % 3 - 1) * 0.10, -0.40 + (k // 3 - 0.5) * 0.12, 3.84))
+    ir = Acc()
+    ir.add(L.box(0.014, 0.014, 0.56), loc=(0.80, -0.40, 4.10))      # its rope, to the wale
+    for zz in (2.84, 3.14):                                       # barrel hoops
+        ir.add(L.cone(0.262, 0.262, 0.022, seg=10), loc=(1.18, -0.22, zz))
+    ir.add(L.box(0.014, 0.014, 0.50), loc=(1.18 - 0.0, -0.40, 4.14))   # lantern chain
+    ir.add(L.box(0.15, 0.15, 0.025), loc=(1.18, -0.40, 3.88))
+    ir.add(L.box(0.15, 0.15, 0.025), loc=(1.18, -0.40, 3.70))
+    for sx in (-0.065, 0.065):
+        for sy in (-0.065, 0.065):
+            ir.add(L.box(0.014, 0.014, 0.18), loc=(1.18 + sx, -0.40 + sy, 3.79))
+    ir.add(L.cone(0.10, 0.02, 0.07, seg=4), loc=(1.18, -0.40, 3.90))
+    return [("sig_barrel", br, oak), ("sig_stones", st, ston), ("sig_iron", ir, iron)]
+
+
+def sig_t3():
+    """A foundation plaque, an iron cresset in the crenel, ring-bolts. NEW IS
+    NOT WORN: all of it is clean and square. The cresset stays under 4.95 so
+    the tallest merlon cap still sets t3's top at exactly 5.00."""
+    bronze = L.mat_solid("wall_t3_sig_plaque", (0.36, 0.25, 0.10), 0.35, 0.8)
+    iron = L.mat_solid("wall_t3_sig_iron", (0.06, 0.06, 0.065), 0.5, 0.5)
+    ember = L.mat_glow("wall_t3_sig_ember", (1.0, 0.45, 0.10), 3.0)
+    pl = Acc()
+    pl.add(L.box(0.54, 0.04, 0.34), loc=(0.0, -0.765, 1.62))        # the stone's plaque
+    for sx in (-0.22, 0.22):
+        for sz in (-0.12, 0.12):
+            pl.add(L.box(0.035, 0.05, 0.035), loc=(sx, -0.765, 1.62 + sz))
+    ir = Acc()
+    cx = 0.50                                   # centre of the crenel x 0.285..0.715
+    ir.add(L.cone(0.022, 0.022, 0.62, seg=6), loc=(cx, 0.0, CREN_Z))
+    ir.add(L.cone(0.14, 0.08, 0.13, seg=8), loc=(cx, 0.0, CREN_Z + 0.58))
+    ir.add(L.box(0.30, 0.04, 0.03), loc=(cx, 0.0, CREN_Z + 0.20))
+    for xx in (-1.15, 1.15):                     # ring-bolts under the string course
+        ir.add(L.box(0.09, 0.05, 0.09), loc=(xx, -0.77, 3.52))
+    em = Acc()
+    em.add(L.box(0.16, 0.16, 0.07), loc=(cx, 0.0, CREN_Z + 0.70))
+    return [("sig_plaque", pl, bronze), ("sig_iron", ir, iron), ("sig_ember", em, ember)]
+
+
 # ------------------------------------------------------------------ the tiers
 def build_t1():
     """PALISADE, PATCHED AND MAKE-DO.
@@ -235,6 +345,8 @@ def build_t1():
     p.add(L.box(1.02, 0.09, 0.19), loc=(0.92, -rad - 0.050, 1.84),
           rot=(0, math.radians(6.0), 0))
     out.append(("repairs", p, grey))
+    if SIG_ON:
+        out.extend(sig_t1())
     return out, 4.30 + 0.34 + 0.25
 
 
@@ -368,6 +480,8 @@ def build_t2():
               loc=(cxm + (o1 - o0) * 0.30, -HY + 0.30, SHUT_LO + 0.08),
               rot=(math.radians(-58), 0, 0))
     out.append(("frame", f, beam))
+    if SIG_ON:
+        out.extend(sig_t2())
     return out, 4.73
 
 
@@ -430,6 +544,8 @@ def build_t3():
               loc=(mx_ + cap_off, 0.0, CREN_Z + mh + 0.0375))
     out.append(("ashlar", a, ash))
     out.append(("ashlar_b", b, ash2))
+    if SIG_ON:
+        out.extend(sig_t3())
     return out, CREN_Z + 0.875 + 0.075
 
 

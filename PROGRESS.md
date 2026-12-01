@@ -1,3 +1,11 @@
+## TTN#46 (12:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 59, dead-data 5
+- Merged hub H76: CSS polish pass (selection colours, focus-visible outlines, mobile safe-area insets, night-watch footer, mobile rail strip scrollbar, bilateral tab fade). +71/-2 in web/. Cache-bust style.css v22, app.js v38.
+- Merged content C-320: townsfolk remember pools +24 (2→3 per entry across 24 entries), cast barks +4 (elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed). +64/-29 in lore_lines.json.
+- Merged art: fountain of the square (well_t4) stage 5 of well ladder. Paved ring, four benches, lettered plaque, higher jet. +349/-0. town_well_t4.glb 144 KB. Renders verified (front, side, back, tier sheet).
+- Hub publish 59: H76 CSS polish. gh-pages 129101f8→6ba44ad7. Tree 73093a8a4dc0. 4 assertions PASS. Post-verify PASS. Security gate PASS (innerHTML 2 page-owned, eval 0, CSP strict, el() only). Screenshot verified, hostile name as text.
+- Dead-data: 5 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json + _gating in strains.json). Composition shifted from last tick. 0 unreferenced asset dirs. 5 guards PASS. 216 keys / 15 files / 50 .gd + web/app.js.
+- PROGRESS.md: +6 from content merge (C-320). 27,811 lines. +N/-0 PASS. No conflict markers.
+
 ## TTN#45 — Team Lead 11:58 CT 1 Dec 2026
 - Merged hub H75 (disaster begin_alt/pass_alt + wandering_boss _alt +867 lore lines) into main (FF ddbba45e).
 - Merged hud-ui (HUD stand-downs 11:35+11:55 CT, no code changes) into main (ort, PROGRESS.md +6/-3 → fixed garbled lines 8c9b1c13).

@@ -259,6 +259,14 @@ const MOUTH_IN := [
     "You are in line.",
     "Your name stands.",
 ]
+## B274: the open-seat tail of the dungeon-mouth line, for a bystander when the muster has room.
+## tools/_b11_muster.gd looks for the phrase "!delve to go with them", so every line keeps it.
+## At most 47 characters - the same ceiling as MOUTH_FULL, so the MOUTH_BUDGET worst case holds.
+const MOUTH_OPEN := [
+    "!delve to go with them.",
+    "There is room. !delve to go with them.",
+    "A place is open. !delve to go with them.",
+]
 ## B272: the oath line `!enlist` answers a new hero with. Each takes the same six arguments in the
 ## same order as the line it replaces (name, a/an, species, class, species blurb, class blurb).
 ## Every variant keeps one of the phrases snapshot_pub.gd CHRON_RULES files under "town" -
@@ -273,6 +281,15 @@ const SET_OUT := [
     "%s sets out for the dungeon mouth. (%d in the party)",
     "%s heads for the dungeon mouth. (%d in the party)",
     "%s joins the muster at the dungeon mouth. (%d in the party)",
+]
+## B273: the line a hero is answered with when she asks for a counter (or !delve) while she is on the
+## road or below. Each takes (name, where) in that order; `where` is the phrase the game filed in
+## `away` ("waiting at the mouth of the scar", "below, in the scar", "on the road to the scar"),
+## and every variant reads true after each of them. !muster still parses `away` itself, not this line.
+const AWAY_IS := [
+    "%s is %s.",
+    "%s is still %s.",
+    "%s remains %s.",
 ]
 const SOLO_GO := [
     "%s turns for the scar alone.",
@@ -491,6 +508,14 @@ const HOLDS_ALONE := [
     "%s holds a chamber, and holds it alone.",
     "%s keeps a chamber alone.",
 ]
+## B275: the no-name headline of `!miniboss`. Each takes the same three arguments in the same order:
+## the live count (%d), MB_ASK (%s), the example name (%s). The count leads every line, and every
+## line says the elites hold a chamber alone - one body to a chamber - then hands on to MB_ASK.
+const MINIBOSS_COUNT := [
+    "%d hold a chamber alone, one to a chamber. %s!miniboss %s",
+    "%d stand in the deep, each alone in a chamber. %s!miniboss %s",
+    "%d hold a chamber alone, and keep it. %s!miniboss %s",
+]
 const NO_SUCH_HOLDER := [
     "No such one holds a chamber. %s!miniboss %s",
     "No such one holds a chamber here. %s!miniboss %s",
@@ -588,7 +613,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
     if verb in AWAY_COUNTERS and away.has(user_id) and not h.is_empty():
         _last[user_id] = now
         last_cmd[user_id] = now
-        return _reply(user_id, display, login, "%s is %s." % [h["name"], away[user_id]])
+        return _reply(user_id, display, login, _pick(AWAY_IS) % [h["name"], away[user_id]])
     ## B157 GUARD NOTE - READ THIS BEFORE YOU ADD A DICTIONARY LITERAL IN THIS FUNCTION.
     ## tools/_l14_test.gd harvests the verbs ChatCmd answers by matching lines at EXACTLY eight
     ## spaces of indent that look like `"word":` or `"a", "b":`. It pattern-matches, it does not
@@ -879,7 +904,7 @@ func _delve(user_id: String) -> String:
     if user_id in delve_queue:
         var qn := String(roster.get_hero(user_id)["name"])
         if away.has(user_id):
-            return "%s is %s." % [qn, away[user_id]]
+            return _pick(AWAY_IS) % [qn, away[user_id]]
         return _pick(ALREADY_QUEUED) % qn
     if delve_queue.size() >= QUEUE_MAX:
         return _pick(MUSTER_FULL) % roster.get_hero(user_id)["name"]
@@ -1049,7 +1074,7 @@ func _muster(user_id: String) -> String:
     elif delve_queue.size() >= QUEUE_MAX:
         out += " " + _pick(MOUTH_FULL)
     else:
-        out += " !delve to go with them."
+        out += " " + _pick(MOUTH_OPEN)
     return out
 
 ## ---------------------------------------------- S42b: THE PARTY COMMAND SURFACE (System 42b)
@@ -2074,8 +2099,7 @@ func _miniboss_line(q: String) -> String:
     keys.sort()
     if q.strip_edges() == "":
         # the count is the live one, not a word of mine - chat cannot drift from the data here
-        return "%d hold a chamber alone, one to a chamber. %s!miniboss %s" \
-            % [names.size(), MB_ASK, String(names[keys[0]])] + _hub_tail()
+        return _pick(MINIBOSS_COUNT) % [names.size(), MB_ASK, String(names[keys[0]])] + _hub_tail()
     var key := _miniboss_find(q)
     if key == "":
         return _pick(NO_SUCH_HOLDER) % [MB_ASK, String(names[keys[0]])]

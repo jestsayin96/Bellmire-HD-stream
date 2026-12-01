@@ -21486,27 +21486,27 @@
         "A new note is pinned: {title}.",
         "Somebody has nailed up {title}.",
         "The board has a fresh note. {title}.",
-        "{title}. Pinned this minute."
+        "{title}. Pinned this minute.", "{title} is up on the board. Read it before you sign.", "The clerk pins {title} and steps back.", "A new note: {title}. The ink is still wet.", "{title}. Fresh on the nails."
       ],
       "claimed": [
         "{name} takes down {title}.",
         "{name} has the note for {title}.",
-        "{title} is {name}'s now."
+        "{title} is {name}'s now.", "{name} signs for {title}.", "The clerk hands {title} to {name} and says nothing.", "{name} pockets {title} and heads for the door.", "{title} leaves the board in {name}'s hand."
       ],
       "abandoned": [
         "{name} puts {title} back on the board. It was a lot.",
         "{title} goes back up. {name} will not say why.",
-        "{name} lets {title} go."
+        "{name} lets {title} go.", "{name} brings {title} back. The clerk pins it up again.", "{title} is returned. {name} looks at the floor.", "{name} gives up {title}. The board takes it back.", "The note for {title} goes back on its nail."
       ],
       "done": [
         "{name} finishes {title}. The clerk makes a mark.",
         "{title} is done. {name} is paid.",
-        "{name} brings word of {title}. The coin is counted out."
+        "{name} brings word of {title}. The coin is counted out.", "{name} turns in {title}. The clerk nods once.", "{title} is finished. {name} holds out a hand for the coin.", "The clerk signs off {title}. {name} is paid in full.", "{name} has done {title}. The ledger is marked."
       ],
       "rotation": [
         "The board is swept and new notes go up.",
         "Old notes come down. New ones go up.",
-        "The clerk clears the board. It will not be empty long."
+        "The clerk clears the board. It will not be empty long.", "The clerk takes down the stale notes and pins new ones.", "The board is cleared. Fresh notes are going up.", "A new set of notes goes up. The old set is burned.", "The clerk sweeps the board bare and starts over."
       ],
       "refresh": [
         "The clerk grumbles and clears the board for {name}.",

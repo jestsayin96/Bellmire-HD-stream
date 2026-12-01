@@ -9460,7 +9460,8 @@
           "A caravan came in short a driver and a wheel. Red Harl holds the west road.",
           "Red Harl has hung a new rope on the Gallows Oak, and the west road pays for the length of it.",
           "Red Harl has hung fresh rope on the Gallows Oak. The west road is his again.",
-          "A driver reached the Ford with one wheel and no cargo. Red Harl is on the west road."
+          "A driver reached the Ford with one wheel and no cargo. Red Harl is on the west road.",
+          "Red Harl is on the west road again, and the Oak has new rope."
         ],
         "while_alt": [
           "Caravans come in robbed or not at all; the market runs short and the prices climb.",
@@ -9469,7 +9470,8 @@
           "The caravans pay Red Harl first. The market pays for it in empty shelves and dear goods.",
           "The west-road caravans are robbed; the market thins and prices climb.",
           "The west road is shut to honest carts; the market runs thin and prices climb.",
-          "Caravans are stripped on the west road; the stalls empty and the prices rise."
+          "Caravans are stripped on the west road; the stalls empty and the prices rise.",
+          "Every caravan pays Red Harl first, and the market pays for the rest."
         ],
         "cleared_alt": [
           "Red Harl hangs from his own oak. The west road carries caravans, not corpses.",
@@ -9478,7 +9480,8 @@
           "The oak is used properly at last. Trade runs the west road again.",
           "Red Harl swings from the oak he was so proud of. The west road runs.",
           "Red Harl's rope is cut down and the Oak is only a tree. The west road opens.",
-          "The Gallows Oak is cleared. The caravans come in with their loads, and their drivers."
+          "The Gallows Oak is cleared. The caravans come in with their loads, and their drivers.",
+          "Red Harl swings. The west road is only a road."
         ]
       },
       {
@@ -9494,7 +9497,8 @@
           "Traders come in light and say the same name: Sedge the Toll.",
           "Sedge the Toll has put stakes in the fen path and a price on every one.",
           "Sedge the Toll is back on the fen path with her hand out.",
-          "The fen path has a gate on it now, and Sedge keeps the key."
+          "The fen path has a gate on it now, and Sedge keeps the key.",
+          "Sedge the Toll is back on the fen path, and she is counting."
         ],
         "while_alt": [
           "Every trader by the fen pays Sedge before he pays Bellmire; the town's cut shrinks.",
@@ -9503,7 +9507,8 @@
           "What the fen path earns, Sedge earns. The town's cut falls while the Nest stands.",
           "The fen traders pay Sedge before they pay Bellmire; the town's cut thins.",
           "Fen traders pay Sedge first and Bellmire after; the town's cut shrinks.",
-          "Sedge takes her share at the fen path, and the town's cut shrinks to match."
+          "Sedge takes her share at the fen path, and the town's cut shrinks to match.",
+          "The fen traders pay her, and the town takes what is left."
         ],
         "cleared_alt": [
           "Sedge the Toll pays her own toll. The fen path is free.",
@@ -9512,7 +9517,8 @@
           "The fen path is honest again. The town's cut comes back whole.",
           "Sedge the Toll is dragged out of the reeds. The fen path is free to walk.",
           "The Mire Nest is emptied. Sedge the Toll pays at last, and the fen path is free.",
-          "The fen gate is down and Sedge with it. Traders pay the town and no one else."
+          "The fen gate is down and Sedge with it. Traders pay the town and no one else.",
+          "Sedge is taken off the fen path. Traders walk it free."
         ]
       },
       {
@@ -9528,7 +9534,8 @@
           "The burnt mill has lights in it. Cob Ashfoot's raiders are in residence.",
           "There is smoke over the burnt mill again. Cob Ashfoot has found his flint.",
           "Cob Ashfoot is in the Burnt Mill again, and the sky to the east is orange.",
-          "A field is alight east of town. Cob Ashfoot's raiders are back in the mill."
+          "A field is alight east of town. Cob Ashfoot's raiders are back in the mill.",
+          "Smoke on the east horizon. Cob Ashfoot is at the Burnt Mill again."
         ],
         "while_alt": [
           "A field burns most nights; the harvest comes in short and the town sleeps badly.",
@@ -9537,7 +9544,8 @@
           "Cob takes a field a night. Harvest and morale both go with it.",
           "A field goes up most nights; the harvest suffers, and so does the mood.",
           "Another field goes up after dark; the harvest falls and the town does not rest.",
-          "A field burns most nights; the crop falls short and spirits fall with it."
+          "A field burns most nights; the crop falls short and spirits fall with it.",
+          "A field burns every night. The harvest is smaller each morning."
         ],
         "cleared_alt": [
           "The burnt mill burns one last time. Cob Ashfoot runs and keeps running.",
@@ -9546,7 +9554,8 @@
           "No lights in the burnt mill tonight. The harvest comes in whole.",
           "The mill is put out for good. Cob Ashfoot runs, and does not look back at the glow.",
           "The Burnt Mill is taken. Cob Ashfoot is last seen running through his own smoke.",
-          "The mill is cold and empty. No more fields burn."
+          "The mill is cold and empty. No more fields burn.",
+          "The mill falls in. Cob Ashfoot is gone, and the fields stay dark."
         ]
       },
       {
@@ -9562,7 +9571,8 @@
           "There are knives at the lip of the scar, and The Weasel counting behind them.",
           "The Weasel has dug a crew in beside the scar and lies in wait for whoever climbs out.",
           "The Weasel is camped at the scar's lip again, waiting for whoever climbs out.",
-          "Delvers who climbed out last night did not reach town. The Weasel is at the scar."
+          "Delvers who climbed out last night did not reach town. The Weasel is at the scar.",
+          "The Weasel is back at the scar's edge, waiting on the delvers."
         ],
         "while_alt": [
           "Delvers are waylaid coming up; their gold and loot never reach Bellmire.",
@@ -9571,7 +9581,8 @@
           "Loot stops at the scar's edge. Nothing a delver earns gets as far as the gate.",
           "Delvers coming home are waylaid; their gold and loot never reach Bellmire.",
           "Climbing delvers are robbed at the scar's edge; their gold and loot never reach Bellmire.",
-          "The Weasel's crew take what delvers carry up, and Bellmire sees none of it."
+          "The Weasel's crew take what delvers carry up, and Bellmire sees none of it.",
+          "Delvers climb out into knives, and the loot stays up there."
         ],
         "cleared_alt": [
           "Scarside Camp is cleared. Delvers come up to friends now, not knives.",
@@ -9580,7 +9591,8 @@
           "The Weasel runs out of patience and throat. Loot reaches the gate again.",
           "The Weasel's burrow is dug out. The scar's edge is safe to walk.",
           "The Weasel is run off the scar's lip. Delvers climb out to the Watch.",
-          "Scarside Camp is cleared, and the loot comes home with the people carrying it."
+          "Scarside Camp is cleared, and the loot comes home with the people carrying it.",
+          "Scarside is cleared. The delvers climb out to a clear path."
         ]
       },
       {
@@ -9596,7 +9608,8 @@
           "There is smoke from the Drover's Rest and nobody paying for a bed. Juno Blackhand is in.",
           "The sign still says Drover's Rest. The door says Juno Blackhand.",
           "The sign still hangs at the Drover's Rest. Juno Blackhand is the one inside.",
-          "No drovers have come down the north road in days. Juno Blackhand has the inn."
+          "No drovers have come down the north road in days. Juno Blackhand has the inn.",
+          "Juno Blackhand is in the Drover's Rest. The sign still swings."
         ],
         "while_alt": [
           "Livestock driven to market never arrive; the pens stand empty on market day.",
@@ -9605,7 +9618,8 @@
           "Nothing on four legs gets past the Rest. The market pens hold air.",
           "Livestock bound for market never arrives; the pens stand empty on market day.",
           "Herds are turned off at the Rest; the pens stand empty on market day.",
-          "Livestock bound for market never come down the north road; the pens are bare."
+          "Livestock bound for market never come down the north road; the pens are bare.",
+          "The herds do not arrive, and market day has empty pens."
         ],
         "cleared_alt": [
           "The Drover's Rest changes hands again. Juno Blackhand does not leave with it.",
@@ -9614,7 +9628,8 @@
           "The Drover's Rest serves drovers. The pens fill by market day.",
           "The Rest is retaken and the sign rehung. Juno Blackhand gets a room with bars on the window.",
           "Juno Blackhand is carried out of the Drover's Rest. The drovers take the rooms back.",
-          "The Rest has a landlord again, and the herds come down the north road."
+          "The Rest has a landlord again, and the herds come down the north road.",
+          "Juno Blackhand is out of the inn. The drovers are back at their bar."
         ]
       },
       {
@@ -9630,7 +9645,8 @@
           "Old Peck has moved into the quarry and set his own price on what the town already owns.",
           "Old Peck has put a roof on the worked-out quarry and a price on the stone.",
           "Old Peck is back in the quarry, with a cart of stone to sell the town.",
-          "Stone is dear in town again. Old Peck has the worked-out quarry."
+          "Stone is dear in town again. Old Peck has the worked-out quarry.",
+          "Old Peck is back in the quarry and the price of stone has doubled."
         ],
         "while_alt": [
           "Cut stone and lime go missing; building in town stalls for want of either.",
@@ -9639,7 +9655,8 @@
           "Stone and lime both vanish on the road. Every build in town waits.",
           "Stone and lime stop arriving, and every wall in town stops going up.",
           "Cut stone and lime are sold back dear or not at all; building stalls.",
-          "Masons wait on stone Old Peck holds; every build in town slows."
+          "Masons wait on stone Old Peck holds; every build in town slows.",
+          "Stone and lime are dear, and the builders wait on both."
         ],
         "cleared_alt": [
           "The Quarry Camp is emptied out. The stone comes down the road at an honest price.",
@@ -9648,7 +9665,8 @@
           "Old Peck sells nothing further. Building starts where it stopped.",
           "The Quarry Camp is cleared. Old Peck is left with his own hammer and no buyers.",
           "The quarry is emptied of Old Peck's lot. The stone comes at an honest price.",
-          "The Quarry Camp is cleared. The masons get their stone and their lime."
+          "The Quarry Camp is cleared. The masons get their stone and their lime.",
+          "Old Peck's lot are out of the quarry. Stone comes down at an honest price."
         ]
       },
       {
@@ -9664,7 +9682,8 @@
           "Someone is harvesting the lamp oil and the travellers both. Wick Harrow.",
           "The road lamps are going out one by one. Wick Harrow is working his way up the line.",
           "The road lamps are out again, one by one. Wick Harrow is at work.",
-          "The road went dark last night. Wick Harrow's crew were seen in it."
+          "The road went dark last night. Wick Harrow's crew were seen in it.",
+          "The road lamps are going out again, one at a time."
         ],
         "while_alt": [
           "Nobody travels after dusk; the night trade stops and the Ford shuts early.",
@@ -9673,7 +9692,8 @@
           "After dark the road belongs to Wick. The night trade is finished and the Ford shuts.",
           "After dusk the road is shut to all comers; the night trade dies and the Ford closes early.",
           "No one risks the road after dusk; the night trade stops and the Ford shuts early.",
-          "The Ford shuts early and the night trade dies; nobody travels after dark."
+          "The Ford shuts early and the night trade dies; nobody travels after dark.",
+          "The road is dark and the Ford shuts at dusk."
         ],
         "cleared_alt": [
           "The lamps burn the whole length of the road again. Wick Harrow walks it in chains.",
@@ -9682,7 +9702,8 @@
           "Wick Harrow's crew are out of the dark and into the light of a cell.",
           "Every lamp is lit by morning. Wick Harrow is walked in, in the light.",
           "Every lamp on the road is lit. Wick Harrow is marched home in chains.",
-          "The Lampless Road is lit end to end, and Wick Harrow is taken."
+          "The Lampless Road is lit end to end, and Wick Harrow is taken.",
+          "The lamps burn from end to end. Wick Harrow is in chains."
         ]
       },
       {
@@ -9698,7 +9719,8 @@
           "Marek Two-Coin is back on the weir, collecting with both hands.",
           "Marek Two-Coin has bricked up the weir and hung a toll-board on it.",
           "Marek Two-Coin is on the weir again, collecting from the river.",
-          "Barges are stopped at the old weir. Marek Two-Coin wants his second coin."
+          "Barges are stopped at the old weir. Marek Two-Coin wants his second coin.",
+          "Marek Two-Coin has the weir again, and he wants both coins."
         ],
         "while_alt": [
           "River trade pays twice; the Ford's takings fall while the weir stands.",
@@ -9707,7 +9729,8 @@
           "Two tolls on one river. The Ford's share drops while the Weir Camp holds.",
           "Barges pay the weir and then pay the Ford; Bellmire's takings drop while the weir holds.",
           "River trade pays Marek at the weir and then pays the Ford; the Ford's takings fall.",
-          "Every barge pays twice; the Ford's takings fall for as long as the weir stands."
+          "Every barge pays twice; the Ford's takings fall for as long as the weir stands.",
+          "The river pays twice and the Ford sees less of it."
         ],
         "cleared_alt": [
           "The Weir Camp is broken open. The river runs toll-free again.",
@@ -9716,7 +9739,8 @@
           "One toll on the river now, and it is the town's.",
           "The weir is broken, and its toll-board floats off downriver.",
           "The weir is broken open and Marek Two-Coin has lost both coins.",
-          "The Weir Camp falls. Barges pass once, and pay once."
+          "The Weir Camp falls. Barges pass once, and pay once.",
+          "The weir is broken. The river runs free."
         ]
       },
       {
@@ -9732,7 +9756,8 @@
           "The market road has a watcher nobody hired. Grell is in the mound.",
           "Grell the Patient has been seen at the barrow's mouth. He is very good at being still.",
           "Grell the Patient is back in the barrow, and has not hurried yet.",
-          "A cart was found empty on the market road. Grell is watching from the Barrow."
+          "A cart was found empty on the market road. Grell is watching from the Barrow.",
+          "Grell the Patient is back in the barrow, and he is watching the road."
         ],
         "while_alt": [
           "Market-bound carts are picked off; stalls stand empty on market day.",
@@ -9741,7 +9766,8 @@
           "Every cart for market is a cart for Grell. The stalls stand bare.",
           "Market-bound carts are picked off from the mound; stalls stand empty on market day.",
           "Market carts are picked off from the barrow; stalls stand empty on market day.",
-          "Grell takes the carts bound for market, one at a time, and the stalls thin out."
+          "Grell takes the carts bound for market, one at a time, and the stalls thin out.",
+          "Carts vanish on the market road, and the stalls stand empty."
         ],
         "cleared_alt": [
           "The barrow is emptied of the living. Grell the Patient stays behind in it.",
@@ -9750,7 +9776,8 @@
           "Grell waits in the barrow permanently now. The stalls are stocked.",
           "The barrow is cleared of everything that breathes. The market road is quiet and honest.",
           "The Barrow is cleared. Grell the Patient is not leaving it.",
-          "The Ashen Barrow is quiet. The market carts come through."
+          "The Ashen Barrow is quiet. The market carts come through.",
+          "The barrow is empty of the living. Grell is not coming out."
         ]
       },
       {
@@ -9766,7 +9793,8 @@
           "There are arrows in the bend-post again. The Hollow Stand is manned.",
           "Ivett Crow's archers are in the trees at the bend. Several carts have found this out.",
           "Ivett Crow's archers are in the wood at the bend again.",
-          "A courier came in with an arrow through his satchel. The Hollow Stand is held."
+          "A courier came in with an arrow through his satchel. The Hollow Stand is held.",
+          "Ivett Crow's archers are back at the bend. Nobody has seen them."
         ],
         "while_alt": [
           "Couriers and tax carts are lost at the bend; news and coin both arrive late or not at all.",
@@ -9775,7 +9803,8 @@
           "The bend eats couriers. Word and money both come late, or not.",
           "Couriers and tax carts are lost at the bend; news and coin arrive late or not at all.",
           "Couriers and tax carts vanish at the bend; news and coin come late or not at all.",
-          "The bend in the road takes riders and carts, and Bellmire hears and earns late."
+          "The bend in the road takes riders and carts, and Bellmire hears and earns late.",
+          "Couriers and tax carts are lost at the bend, and news comes late."
         ],
         "cleared_alt": [
           "The Hollow Stand is cleared. The road bends past nothing worse than trees.",
@@ -9784,7 +9813,8 @@
           "Ivett Crow comes out of the Stand with her string cut. The road is open.",
           "The wood at the bend is cleared. Ivett Crow's bow hangs in the Watch-house.",
           "The Hollow Stand is cleared. Ivett Crow's bows hang in the Watch house.",
-          "The road bends past trees and nothing else. The couriers ride."
+          "The road bends past trees and nothing else. The couriers ride.",
+          "The bend is cleared. The archers are gone, and so is the fear."
         ]
       },
       {
@@ -9800,7 +9830,8 @@
           "Dunn Halfhand is in the Shepherd's Fold, counting a flock he never raised.",
           "Dunn Halfhand has gone up to the high fold, and the flocks have stopped coming down.",
           "Dunn Halfhand has the high fold again and everything grazing in it.",
-          "No flocks have come down off the hills. Dunn Halfhand is at the Fold."
+          "No flocks have come down off the hills. Dunn Halfhand is at the Fold.",
+          "Dunn Halfhand is in the high fold, with someone else's flock."
         ],
         "while_alt": [
           "Wool and mutton stop coming down off the hills; the cloth trade and the tavern both feel it.",
@@ -9809,7 +9840,8 @@
           "Dunn keeps the flocks. The cloth trade and the kitchen both run short.",
           "The hill flocks stay on the hill; wool and mutton dry up, and the weavers and the tavern notice.",
           "Wool and mutton stay on the hill; the cloth trade and the tavern feel it.",
-          "The hill flocks go to Dunn instead of the market; cloth and the tavern go short."
+          "The hill flocks go to Dunn instead of the market; cloth and the tavern go short.",
+          "The wool stops, the mutton stops, and the cloth trade waits."
         ],
         "cleared_alt": [
           "The Fold changes shepherd. Dunn Halfhand leaves with a quarter hand and no flock.",
@@ -9818,7 +9850,8 @@
           "Dunn counts to nine now. The hills send their flocks down.",
           "The high fold is retaken. The flocks come down in a long, relieved line.",
           "The Fold is retaken and Dunn Halfhand is sent down with nothing.",
-          "Shepherds return to the Fold. Dunn Halfhand does not."
+          "Shepherds return to the Fold. Dunn Halfhand does not.",
+          "The fold has a shepherd again. Dunn Halfhand is out of fingers and out of luck."
         ]
       },
       {
@@ -9834,7 +9867,8 @@
           "Mad Tibb has the lime kiln, and the chalk on his crew is not the worst thing on them.",
           "White-faced figures are working the road at dusk. Mad Tibb has the kiln again.",
           "White figures were seen on the road at dusk. Mad Tibb is in the kiln again.",
-          "Mad Tibb has the lime kiln and has painted himself for the road."
+          "Mad Tibb has the lime kiln and has painted himself for the road.",
+          "The kiln is smoking and it is Mad Tibb's smoke."
         ],
         "while_alt": [
           "Lime and mortar never reach the masons; whatever Bellmire is building stops where it stands.",
@@ -9843,7 +9877,8 @@
           "Mortar fails first, then the build. Nothing rises while Tibb holds the kiln.",
           "No mortar reaches the masons, and every half-built wall in Bellmire stays half-built.",
           "Lime and mortar are taken on the road; building stops where it stands.",
-          "No lime reaches the masons; whatever Bellmire is building waits."
+          "No lime reaches the masons; whatever Bellmire is building waits.",
+          "The lime does not reach the masons and the walls stay unbuilt."
         ],
         "cleared_alt": [
           "The kiln is cold and empty. Mad Tibb is walked back to town the colour of chalk.",
@@ -9852,7 +9887,8 @@
           "Tibb's crew are washed, chained and done. Mortar reaches the walls.",
           "The kiln goes cold. Mad Tibb is led off, still laughing, still white.",
           "The kiln is emptied and Mad Tibb is brought down the road, white to the elbows.",
-          "The Lime Kiln is cleared. The mortar comes through, and so does the building."
+          "The Lime Kiln is cleared. The mortar comes through, and so does the building.",
+          "The kiln is cold. Mad Tibb is walked back to town, chalk white."
         ]
       },
       {
@@ -9868,7 +9904,8 @@
           "A barge crew went to clear a wreck and came back with nothing. Hask's wreck.",
           "Another hull lies across the narrows, and Hask the Ferryman's Brother stands on the bank with a boathook.",
           "A boat is down in the narrows, and Hask is waiting for someone to stop for it.",
-          "Hask has sunk a boat in the narrows again."
+          "Hask has sunk a boat in the narrows again.",
+          "A boat is swamped across the narrows, and Hask is waiting by it."
         ],
         "while_alt": [
           "The narrows are blocked; barges wait, and what they carry spoils in the hold.",
@@ -9877,7 +9914,8 @@
           "Barges stack up at the narrows and their loads go bad where they lie.",
           "Barges queue at the blocked narrows, and their cargo spoils while they wait.",
           "The narrows are blocked; barges wait and their cargo spoils.",
-          "Barges queue at the narrows; whatever they carry goes bad in the hold."
+          "Barges queue at the narrows; whatever they carry goes bad in the hold.",
+          "The narrows are shut, and cargo spoils while the barges wait."
         ],
         "cleared_alt": [
           "The Sunken Boat burns to the waterline. Hask swims for the far bank and is met on it.",
@@ -9886,7 +9924,8 @@
           "Hask takes to the water and does not come out of it. The narrows are open.",
           "The narrows are cleared and the wreck is chopped for kindling. Hask is caught on the bank.",
           "The sunken boat is cleared and Hask is taken on the bank.",
-          "The narrows open. Hask is on the far bank, and so is the Watch."
+          "The narrows open. Hask is on the far bank, and so is the Watch.",
+          "The boat is burned and Hask is taken on the far bank."
         ]
       },
       {
@@ -9902,7 +9941,8 @@
           "Blackbrier Hide is occupied again, and the thorns are on Iver's side.",
           "Iver Cutgrass has grown a camp into the blackbrier. Nobody saw it planted.",
           "Iver Cutgrass is in the brier again, where no horse can reach him.",
-          "The south track has been quiet since Iver Cutgrass moved back in."
+          "The south track has been quiet since Iver Cutgrass moved back in.",
+          "Iver Cutgrass is back in the brier, and no horse can follow."
         ],
         "while_alt": [
           "Foot traffic on the south track is robbed; the smaller traders stop coming at all.",
@@ -9911,7 +9951,8 @@
           "Every pack on the south track is Iver's. The small sellers stop arriving.",
           "Walkers on the south track are robbed, and the small traders quit the track.",
           "The south track is robbed on foot; the small traders stop coming.",
-          "Pedlars on the south track are stripped, and the smaller trade dies off."
+          "Pedlars on the south track are stripped, and the smaller trade dies off.",
+          "The small traders keep away from the south track."
         ],
         "cleared_alt": [
           "Blackbrier Hide is burned out. The south track carries packs again.",
@@ -9920,7 +9961,8 @@
           "Iver's paths are burned shut. The small traders fill the market again.",
           "The brier is cut back to the root. Iver Cutgrass is found in the middle, scratched to ribbons.",
           "The brier is burned back to bare ground. Iver Cutgrass has nowhere left to hide.",
-          "Blackbrier Hide is cleared. The pedlars use the south track again."
+          "Blackbrier Hide is cleared. The pedlars use the south track again.",
+          "The brier camp is burned out. The south track is open to packs."
         ]
       },
       {
@@ -9936,7 +9978,8 @@
           "Mother Soot is back in the burns, and the smoke is hers now.",
           "Mother Soot has put her burners in the charcoal stands, and the smoke goes up black and unsold.",
           "Mother Soot is above the wood with her burners, and the stands are hers.",
-          "Smoke is rising from the charcoal stands, and it is the wrong smoke. Mother Soot has them."
+          "Smoke is rising from the charcoal stands, and it is the wrong smoke. Mother Soot has them.",
+          "Mother Soot has the charcoal stands again, and the burners with her."
         ],
         "while_alt": [
           "Charcoal runs short; the forge works half days and smith prices climb.",
@@ -9945,7 +9988,8 @@
           "Charcoal comes in by the sack instead of the cart. Half days at the forge, dearer iron.",
           "The charcoal stops, the forge keeps half days, and every smith charges more.",
           "Charcoal stops coming down; the forge works half days and smith prices climb.",
-          "The forge cannot get charcoal; it works half days and prices rise."
+          "The forge cannot get charcoal; it works half days and prices rise.",
+          "The forge runs half days and the smiths charge double."
         ],
         "cleared_alt": [
           "The Charcoal Camp is taken. The forge burns a full day again.",
@@ -9954,7 +9998,8 @@
           "Mother Soot's burners scatter. The forge keeps its fire till dark.",
           "The stands are taken. Mother Soot is led out, sooty to the elbows.",
           "The Charcoal Camp is taken, and Mother Soot's burners are sent down black.",
-          "The stands burn for the forge again. Mother Soot does not."
+          "The stands burn for the forge again. Mother Soot does not.",
+          "The charcoal camp is taken. The forge runs all day."
         ]
       },
       {
@@ -9970,7 +10015,8 @@
           "There are paths trodden through the rook field that lead nowhere good. Carrow Dace holds it.",
           "The rooks have left the field, and Carrow Dace's crew have taken their place.",
           "Carrow Dace is in the rook field, and the crop is tall enough to hide a crew.",
-          "The rooks went up all at once. Carrow Dace is in the field."
+          "The rooks went up all at once. Carrow Dace is in the field.",
+          "Carrow Dace is in the rook field, and the crop hides him."
         ],
         "while_alt": [
           "Harvest carts are stopped at the field edge; grain comes in short at the measure.",
@@ -9979,7 +10025,8 @@
           "Carrow takes his share off the cart. The granary counts the difference.",
           "Carts are turned back at the field edge, and the grain comes up short at the measure.",
           "Harvest carts are stopped at the field edge; the measure comes up short.",
-          "Grain is taken at the field and the measure runs short."
+          "Grain is taken at the field and the measure runs short.",
+          "The harvest carts are stopped at the field edge and the measure comes up short."
         ],
         "cleared_alt": [
           "The Rook Field is cut early and cleared. The measure fills honestly again.",
@@ -9988,7 +10035,8 @@
           "Carrow's crew are cut down with the crop. Grain arrives full weight.",
           "The Rook Field is cut open. Carrow Dace is found sitting very still in the stubble.",
           "The Rook Field is cut down, and Carrow Dace with it.",
-          "The field is cut early. The measure fills, and honestly."
+          "The field is cut early. The measure fills, and honestly.",
+          "The field is cut and cleared. The measure fills."
         ]
       },
       {
@@ -10004,7 +10052,8 @@
           "Tam Pell is camped where the salt road pinches, and nothing passes cheap.",
           "Tam Pell has staked out the narrow part of the salt road and is tallying every cart.",
           "Tam Pell is at the narrow part of the salt road again, with his hand out.",
-          "Salt has gone up in the market. Tam Pell is on the salt road."
+          "Salt has gone up in the market. Tam Pell is on the salt road.",
+          "Tam Pell is on the salt road, at the narrow part."
         ],
         "while_alt": [
           "Salt and cured stores arrive dear; preserved food in town spoils faster for want of it.",
@@ -10013,7 +10062,8 @@
           "Tam's price is on every barrel of salt. The preserved food goes off early.",
           "Salt arrives dear and late, so cured food in town goes off sooner.",
           "Salt and cured stores come in dear; preserved food spoils faster for want of salt.",
-          "The salt trade pays Tam at the narrows, and what reaches town is short and dear."
+          "The salt trade pays Tam at the narrows, and what reaches town is short and dear.",
+          "Salt is dear and the cured stores spoil."
         ],
         "cleared_alt": [
           "The Salt Road Camp is broken. Salt comes in at the old price.",
@@ -10022,7 +10072,8 @@
           "Tam Pell charges nobody now. Salt is salt-priced.",
           "Tam Pell's tally ends. The salt road is open, and salt is cheap again.",
           "The Salt Road Camp is broken. Tam Pell pays his own toll, in the Watch house.",
-          "The salt road is open. The price falls back."
+          "The salt road is open. The price falls back.",
+          "The narrow part is clear. Salt comes in at the old price."
         ]
       },
       {
@@ -10038,7 +10089,8 @@
           "No wax, no honey, and a grinning man up at the hut. Hollis Grin.",
           "Hollis Grin is in the beekeeper's hut. The beekeeper is in the ditch outside it.",
           "Hollis Grin is in the beekeeper's hut. The beekeeper is in the ditch.",
-          "The bees are humming over a different man's roof. Hollis Grin has the hut."
+          "The bees are humming over a different man's roof. Hollis Grin has the hut.",
+          "Hollis Grin has the beekeeper's hut again. The bees are not happy."
         ],
         "while_alt": [
           "Honey, wax and candle stock dry up; the apothecary brews slower without wax.",
@@ -10047,7 +10099,8 @@
           "The hives feed Hollis. Candle stock empties and the apothecary waits on wax.",
           "No honey, no wax, no candles; the apothecary brews at half speed for want of wax.",
           "Honey, wax and candles dry up; the apothecary brews slower without wax.",
-          "No wax reaches town; the apothecary slows and the candle stalls empty."
+          "No wax reaches town; the apothecary slows and the candle stalls empty.",
+          "The wax and the honey stop, and the apothecary brews slow."
         ],
         "cleared_alt": [
           "Hollis Grin is stung out of the hut. The beekeeper goes back to his bees.",
@@ -10056,7 +10109,8 @@
           "The bees keep their keeper. Candle stock fills the shelf.",
           "The hut is cleared, the beekeeper fetched out and the bees counted. Hollis Grin has a swollen face.",
           "Hollis Grin is stung out of the hut and the beekeeper goes home to his bees.",
-          "The hut is the beekeeper's again, and the wax comes to market."
+          "The hut is the beekeeper's again, and the wax comes to market.",
+          "Hollis Grin is stung out. The beekeeper has his hut back."
         ]
       },
       {
@@ -10072,7 +10126,8 @@
           "Nils Odd has the dry ferry running again, and Bellmire is not on the route.",
           "Nils Odd has built a landing upriver and runs a ferry nobody asked for.",
           "Nils Odd is running his crossing upriver again, at his own rates.",
-          "A barge went by Bellmire without stopping. Nils Odd has the old landing."
+          "A barge went by Bellmire without stopping. Nils Odd has the old landing.",
+          "Nils Odd has opened the dry ferry again, and traders are using it."
         ],
         "while_alt": [
           "Half the river trade goes around Bellmire entirely; the Ford takes less each day.",
@@ -10081,7 +10136,8 @@
           "Half the river never reaches the Ford. The takings drop while the Dry Ferry runs.",
           "Half the river traffic skips Bellmire altogether, and the Ford earns a little less every day.",
           "River trade goes round Bellmire to Nils Odd's landing; the Ford takes less each day.",
-          "Barges use the Dry Ferry instead of the Ford, and the Ford's takings dwindle."
+          "Barges use the Dry Ferry instead of the Ford, and the Ford's takings dwindle.",
+          "River trade goes around the town and the Ford takes less each day."
         ],
         "cleared_alt": [
           "The Dry Ferry is sunk at its moorings. The river comes back to the Ford.",
@@ -10090,7 +10146,8 @@
           "Nils Odd ferries nothing further. The river trade returns to the Ford.",
           "The ferry sinks at its moorings. The barges remember the Ford.",
           "The Dry Ferry is sunk and Nils Odd with it. The river comes back to the Ford.",
-          "The old landing is cleared. Barges stop at Bellmire again."
+          "The old landing is cleared. Barges stop at Bellmire again.",
+          "The dry ferry is sunk. The river comes back to the Ford."
         ]
       },
       {
@@ -10106,7 +10163,8 @@
           "A hauler walked in leading nothing. Bram Sallow has the ox road.",
           "Bram Sallow stands on the ox road with a rope and a long memory for beasts.",
           "Bram Sallow is on the ox road again, counting teams.",
-          "A team came in a beast short. Bram Sallow has the ox road."
+          "A team came in a beast short. Bram Sallow has the ox road.",
+          "Bram Sallow is back on the ox road, taking a beast from every team."
         ],
         "while_alt": [
           "Hauling costs double; stone, timber and grain all arrive late and dear.",
@@ -10115,7 +10173,8 @@
           "The hauliers charge double to risk the ox road - and what they carry arrives late.",
           "Every haul costs twice as much, and stone, timber and grain come in dear and late.",
           "Every team pays a beast at the camp; hauling costs double and stone, timber and grain come late and dear.",
-          "Teams lose an ox each on the ox road; hauling doubles in cost and the goods come late."
+          "Teams lose an ox each on the ox road; hauling doubles in cost and the goods come late.",
+          "Hauling costs double, and the loads arrive late and thin."
         ],
         "cleared_alt": [
           "The Ox Road Camp is cleared out. The teams come in whole.",
@@ -10124,7 +10183,8 @@
           "Bram Sallow walks where he once rode. The teams pass whole and cheap.",
           "The rope is cut. The ox road runs, and the teams come in whole.",
           "The Ox Road Camp is cleared and Bram Sallow's lot are marched out.",
-          "The teams come in whole again."
+          "The teams come in whole again.",
+          "The ox road is clear. The teams come in whole."
         ]
       }
     ],
@@ -10142,7 +10202,8 @@
           "The scar gave back its dead. They have chosen the north field.",
           "The north field has begun to move. It is not the wind.",
           "The dead are up in the north field again.",
-          "Something is walking the north field that was buried last year."
+          "Something is walking the north field that was buried last year.",
+          "The dead are standing in the north field before dawn."
         ],
         "while_alt": [
           "The dead multiply nightly and gnaw at the outlying farms.",
@@ -10151,7 +10212,8 @@
           "Their number grows each night, and the far farms are chewed at.",
           "The dead are more numerous every night, and the outlying farms are bitten for it.",
           "More dead rise each night and gnaw at the outlying farms.",
-          "The Bone Field fills nightly and the outlying farms are gnawed."
+          "The Bone Field fills nightly and the outlying farms are gnawed.",
+          "The dead keep coming, and the outlying farms keep paying."
         ],
         "cleared_alt": [
           "The Bone Field is put down. The north field is only a field again.",
@@ -10160,7 +10222,8 @@
           "Nothing stands in the north field but stubble.",
           "The last of the dead is laid flat. The Bone Field grows rye again.",
           "The Bone Field is laid down and quiet.",
-          "The north field is turned. It grows grain again."
+          "The north field is turned. It grows grain again.",
+          "The north field is quiet. The dead are down and the earth is turned."
         ]
       },
       {
@@ -10176,7 +10239,8 @@
           "The quarry has gone soft underfoot. A warren is in it.",
           "The old quarry is wobbling. Something in it has noticed the road.",
           "The old quarry is moving. The slimes are back.",
-          "A wet shine is on the quarry wall. The Slime Warren is open."
+          "A wet shine is on the quarry wall. The Slime Warren is open.",
+          "The quarry floor is moving. The Slime Warren has filled it."
         ],
         "while_alt": [
           "The quarry is lost, and the nest creeps toward the homes.",
@@ -10185,7 +10249,8 @@
           "The quarry is given up, and whatever is in it is heading for the doors.",
           "The quarry is gone to the slimes, and the nest edges toward the houses.",
           "The quarry is lost to the slimes, and the nest spreads toward the houses.",
-          "The nest doubles nightly and creeps toward the houses; the quarry is shut."
+          "The nest doubles nightly and creeps toward the houses; the quarry is shut.",
+          "The nest swells nightly and the quarry edge crumbles toward the homes."
         ],
         "cleared_alt": [
           "The Slime Warren is burned out. The quarry stops twitching.",
@@ -10194,7 +10259,8 @@
           "The Slime Warren is finished. The quarry floor holds still.",
           "The Warren is burned to a stain. The quarry stops quivering.",
           "The Warren is burned out. The quarry is still.",
-          "The slimes are cleared from the old quarry."
+          "The slimes are cleared from the old quarry.",
+          "The Warren is burned dry. The quarry holds still."
         ]
       },
       {
@@ -10210,7 +10276,8 @@
           "The bell will not ring for the things in it. Cave bats have the tower.",
           "The bell-tower is full of wings. Every horse in town has gone wide-eyed.",
           "The bell-tower is full of wings again.",
-          "The horses are screaming. The bats are back in the bell-tower."
+          "The horses are screaming. The bats are back in the bell-tower.",
+          "The bats are back in the bell-tower, and the horses know it."
         ],
         "while_alt": [
           "The wells need watching, and the beasts are restless while they hang there.",
@@ -10219,7 +10286,8 @@
           "Watchmen on the wells, and not a quiet beast in the stables.",
           "The wells want a guard, and every beast in town is skittish while the roost stands.",
           "The wells need watching and the beasts are restless while the bats hang.",
-          "Bats foul the wells and the horses will not settle; watches are set on the water."
+          "Bats foul the wells and the horses will not settle; watches are set on the water.",
+          "The wells are fouled again and no horse will stand near the tower."
         ],
         "cleared_alt": [
           "The Roost is cleared. The bell-tower is quiet. Almost.",
@@ -10228,7 +10296,8 @@
           "The Belltower Roost is cleared. The wells are drawn without a skimmer.",
           "The tower is empty of wings and full of mess. Someone fetches a shovel.",
           "The Roost is empty. The bell rings clean.",
-          "The bats are driven out of the bell-tower and the beasts settle."
+          "The bats are driven out of the bell-tower and the beasts settle.",
+          "The tower is swept of bats. The wells run clean."
         ]
       },
       {
@@ -10244,7 +10313,8 @@
           "Bog frogs have piled into the sedge, and they are the wrong size for frogs.",
           "The fen croaks all night, in a voice much larger than a frog's.",
           "The fen is loud again. The frogs have mounded up in the sedge.",
-          "Something the size of a dog is croaking in the fen."
+          "Something the size of a dog is croaking in the fen.",
+          "The fen is loud tonight. The frogs have mounded up in the sedge."
         ],
         "while_alt": [
           "The fen path is lost, and the fishers work the river or not at all.",
@@ -10253,7 +10323,8 @@
           "The path through the fen is closed. The catch comes off the river or nowhere.",
           "The fen path is closed, and the fishers take the river or go without.",
           "The fen path is gone to the frogs, and the fishers keep to the river or stay home.",
-          "No one crosses the fen; the fishers keep to the river, or stay home."
+          "No one crosses the fen; the fishers keep to the river, or stay home.",
+          "The fen path is gone under the frogs, and the fishers stay home."
         ],
         "cleared_alt": [
           "The Sedge Mound is cleared. The fen is merely unpleasant again.",
@@ -10262,7 +10333,8 @@
           "The Sedge Mound is finished. The fen path is walkable.",
           "The Sedge Mound is stamped flat, and the fen goes back to being quietly damp.",
           "The Sedge Mound is cleared and the fen is quiet.",
-          "The frogs are broken up. The fen path is walkable."
+          "The frogs are broken up. The fen path is walkable.",
+          "The sedge is clear and the fen goes back to being damp."
         ]
       },
       {
@@ -10278,7 +10350,8 @@
           "Cave spiders have the barn on the south road. It is white from the gate.",
           "White threads line the south road, hung with last week's cargo.",
           "The barn on the south road is white again. The spiders are back.",
-          "Silk hangs across the south road. The barn is taken."
+          "Silk hangs across the south road. The barn is taken.",
+          "The south road barn is white with silk. Something is in it."
         ],
         "while_alt": [
           "The south road is spun shut; nothing moves past the barn after dusk.",
@@ -10287,7 +10360,8 @@
           "The barn seals the south road each night. Nothing gets by it.",
           "The south road is webbed shut, and nothing passes the barn once the light goes.",
           "The south road is webbed shut; nothing passes the barn after dusk.",
-          "After dusk the south road is webbed over, and no traffic passes the barn."
+          "After dusk the south road is webbed over, and no traffic passes the barn.",
+          "The south road is shut at dusk and the carters sleep elsewhere."
         ],
         "cleared_alt": [
           "The Silk Barn burns. The south road is clear, and nothing is watching it.",
@@ -10296,7 +10370,8 @@
           "The Silk Barn is cleared. Nothing hangs over the south road.",
           "The barn is burned and the webs go up like a candle. The south road breathes.",
           "The Silk Barn is burned out. The south road is open.",
-          "The webs are cut and the road is clear."
+          "The webs are cut and the road is clear.",
+          "The barn is ash. The south road is open at any hour."
         ]
       },
       {
@@ -10312,7 +10387,8 @@
           "The Gnaw Pits are busy again, and the stores are showing it.",
           "The root pits are chewed hollow, and the chewing is getting louder.",
           "The scar rats are back in the root pits.",
-          "Sacks were found chewed through this morning. The Gnaw Pits are open."
+          "Sacks were found chewed through this morning. The Gnaw Pits are open.",
+          "The root pits are full of rats again, and they are big."
         ],
         "while_alt": [
           "Stores are gnawed through nightly; what the town keeps, it keeps losing.",
@@ -10321,7 +10397,8 @@
           "Whatever is put by is gnawed through by morning.",
           "Every night the stores are chewed a little thinner, and the town cannot keep what it keeps.",
           "Stores are chewed through every night; what the town keeps, it keeps losing.",
-          "Rats get into the stores each night and what the town holds shrinks."
+          "Rats get into the stores each night and what the town holds shrinks.",
+          "The stores lose a little more every night."
         ],
         "cleared_alt": [
           "The Gnaw Pits are flooded out. The stores hold their weight overnight again.",
@@ -10330,7 +10407,8 @@
           "The pits are emptied and limed. The stores stop shrinking.",
           "The pits are drowned. Whatever swims out is clubbed, and the stores sleep safe.",
           "The pits are flooded out. The stores sleep whole.",
-          "The Gnaw Pits are cleared and the rats are gone."
+          "The Gnaw Pits are cleared and the rats are gone.",
+          "The pits are drowned and the rats with them. The stores hold."
         ]
       },
       {
@@ -10346,7 +10424,8 @@
           "The flooded ditch brought something up, and it likes the stock pen.",
           "The stock pen by the water has gone quiet. Not empty - quiet.",
           "A head of stock is gone from the pen by the water.",
-          "Something is back in the flooded ditch."
+          "Something is back in the flooded ditch.",
+          "The ditch is moving at the pen. Something is living there."
         ],
         "while_alt": [
           "Livestock go a head a night, and the herds will not drink near the water.",
@@ -10355,7 +10434,8 @@
           "Stock vanishes nightly from the pen; the rest will not drink there at all.",
           "A head of stock vanishes every night, and the herds refuse the water's edge.",
           "A head of stock goes each night, and the herds will not drink near the water.",
-          "Stock vanish from the pen nightly, and the herds refuse the water."
+          "Stock vanish from the pen nightly, and the herds refuse the water.",
+          "The herd shrinks nightly and the rest will not drink."
         ],
         "cleared_alt": [
           "The Drowned Pen is cleared and the ditch dug out. The herds drink again.",
@@ -10364,7 +10444,8 @@
           "The Drowned Pen holds beasts and nothing else. The herds settle.",
           "The pen is cleared and the ditch dug deep. The herds go to the water on their own.",
           "The Drowned Pen is cleared and the ditch dug out. The herds drink.",
-          "The ditch is clean and the pen holds its stock."
+          "The ditch is clean and the pen holds its stock.",
+          "The pen is dug out and dry. The herds drink at the ditch."
         ]
       },
       {
@@ -10380,7 +10461,8 @@
           "Scar wisps are in the coppice, walking the cut paths in file.",
           "Soft lights pace the coppice at dusk, in no hurry and in no direction.",
           "Lights are walking the paths of the coppice again.",
-          "The woodcutters came home before noon. The Candle Wood is lit."
+          "The woodcutters came home before noon. The Candle Wood is lit.",
+          "Lights are walking the coppice at dusk again."
         ],
         "while_alt": [
           "The woodcutters refuse the coppice; firewood and charcoal run short in town.",
@@ -10389,7 +10471,8 @@
           "The cutters will not work the lights. Fuel runs short on both counts.",
           "The cutters will not enter the coppice, so firewood and charcoal grow scarce in town.",
           "The cutters will not enter the coppice; firewood and charcoal run short.",
-          "No one cuts in the Candle Wood, and firewood and charcoal run out."
+          "No one cuts in the Candle Wood, and firewood and charcoal run out.",
+          "The cutters stay out of the wood and the woodpile shrinks."
         ],
         "cleared_alt": [
           "The Candle Wood goes dark. The cutters go back in by daylight, then by dusk.",
@@ -10398,7 +10481,8 @@
           "Nothing walks the coppice paths. The cutters work it to dusk.",
           "The lights gutter, one by one. The coppice is only dark, which is ordinary.",
           "The lights go out in the Candle Wood. The cutters go back in.",
-          "The coppice is dark and plain, and the cutters work it."
+          "The coppice is dark and plain, and the cutters work it.",
+          "The lights are out. The cutters go in, and come back out."
         ]
       },
       {
@@ -10414,7 +10498,8 @@
           "The Kiln Nest is back - the kiln glows all night and fires nothing.",
           "The kiln mouth glows at night with nothing lit inside it.",
           "The kiln mouth is glowing and nobody lit it.",
-          "Fire beetles are back in the brick kiln."
+          "Fire beetles are back in the brick kiln.",
+          "The kiln mouth is glowing and nobody lit it."
         ],
         "while_alt": [
           "The kiln cannot be fired; brick, tile and pottery all stop at once.",
@@ -10423,7 +10508,8 @@
           "Nothing can be fired. Brick, tile and pottery dry out unfinished.",
           "The kiln will not fire, so brick, tile and pottery all stop together.",
           "The kiln cannot be fired; brick, tile and pottery all stop.",
-          "With the beetles in the kiln no firing is possible, and the clay work stops."
+          "With the beetles in the kiln no firing is possible, and the clay work stops.",
+          "No kiln fire, no brick, no tile, no pots."
         ],
         "cleared_alt": [
           "The Kiln Nest is smoked out. The kiln fires clean, and the tiles come again.",
@@ -10432,7 +10518,8 @@
           "The kiln is swept and lit by hand. The tiles stack up.",
           "The beetles are raked out. The kiln is lit, and nothing answers.",
           "The beetles are smoked out. The kiln fires.",
-          "The Kiln Nest is cleared and the brickyard works."
+          "The Kiln Nest is cleared and the brickyard works.",
+          "The beetles are smoked out of the kiln. It fires clean."
         ]
       },
       {
@@ -10448,7 +10535,8 @@
           "The hanged have come down off the hill, and they remember the way to town.",
           "The gibbets stand empty and the road is crowded.",
           "The hanged are up on Gibbet Hill again.",
-          "Something is walking the north road at dusk, and it knows the road."
+          "Something is walking the north road at dusk, and it knows the road.",
+          "The hanged are walking down Gibbet Hill."
         ],
         "while_alt": [
           "The north road belongs to the dead after dark; nothing travels it and the post stops.",
@@ -10457,7 +10545,8 @@
           "The dead hold the north road from dusk. The post does not run.",
           "After dark the north road is the dead's; no traveller, no post.",
           "After dark the north road is the dead's; nothing travels it and the post stops.",
-          "After dusk the dead keep the north road, and the post is held at the gate."
+          "After dusk the dead keep the north road, and the post is held at the gate.",
+          "After dark the north road is theirs, and the post waits for morning."
         ],
         "cleared_alt": [
           "Gibbet Hill is put down and the ground turned. The road is only a road.",
@@ -10466,7 +10555,8 @@
           "They go back under the hill. The north road is travelled again.",
           "The hanged are put back down. Gibbet Hill is a hill with some rope on it.",
           "Gibbet Hill is turned over and quiet. The road is only a road.",
-          "The hill is put down. The post runs again."
+          "The hill is put down. The post runs again.",
+          "The hill is quiet. The north road is only a road."
         ]
       },
       {
@@ -10482,7 +10572,8 @@
           "Nobody will go into the granary. There is a nest in the rafters the size of a cart.",
           "A drone from the granary roof, low and constant. It does not stop for supper.",
           "There is a hum in the granary roof that nobody can place.",
-          "The wasps are back in the granary."
+          "The wasps are back in the granary.",
+          "A wasp nest hangs in the granary roof, and it grows by the day."
         ],
         "while_alt": [
           "The granary cannot be worked; stored grain spoils where it stands.",
@@ -10491,7 +10582,8 @@
           "The grain cannot be turned or drawn. It spoils where it lies.",
           "No one can work the granary, and the stored grain spoils where it lies.",
           "The granary cannot be worked, and the stored grain spoils where it lies.",
-          "No one can enter the granary, and the grain goes bad in it."
+          "No one can enter the granary, and the grain goes bad in it.",
+          "The granary stands shut and the grain sours inside it."
         ],
         "cleared_alt": [
           "The Granary Swarm is burned out. The grain is turned, and most of it is saved.",
@@ -10500,7 +10592,8 @@
           "The rafters are empty. The granary opens and most of the grain is good.",
           "The roof is burned off the swarm. Wasps fall like cinders, and the grain is hauled out.",
           "The nest is burned out. The grain is turned, most of it saved.",
-          "The Swarm is cleared and the granary is worked again."
+          "The Swarm is cleared and the granary is worked again.",
+          "The nest is burned down. Most of the grain is saved."
         ]
       },
       {
@@ -10516,7 +10609,8 @@
           "Something is eating the mortar in the stone yard, and it brought a friend.",
           "Heavy footfalls in the mason's yard, and the sound of a block being chewed.",
           "Two big shapes are in the mason's yard.",
-          "The trolls are back in the stone yard, eating mortar."
+          "The trolls are back in the stone yard, eating mortar.",
+          "The mason's yard is wrecked, and something big is sleeping in it."
         ],
         "while_alt": [
           "Cut stone and finished work are wrecked nightly; every build in town slows.",
@@ -10525,7 +10619,8 @@
           "Finished stone is broken nightly. Nothing in town rises on time.",
           "Every night the mason's work is smashed, and every build in town slows down.",
           "Cut stone and finished work are wrecked nightly; every build slows.",
-          "The masons cannot work; stone is broken each night and every build slows."
+          "The masons cannot work; stone is broken each night and every build slows.",
+          "The masons cannot work and every build waits on them."
         ],
         "cleared_alt": [
           "The Stone Yard is retaken. The masons find their tools, and a troll's tooth in a block.",
@@ -10534,7 +10629,8 @@
           "Both of them are put down in the yard. The stone stays cut.",
           "The trolls are driven out of the yard. Hammers ring over rubble.",
           "The Stone Yard is retaken. The masons count their tools.",
-          "The trolls are driven out of the yard."
+          "The trolls are driven out of the yard.",
+          "The yard is retaken. The masons count their tools, and find a tooth."
         ]
       },
       {
@@ -10550,7 +10646,8 @@
           "The Thornwake is denned again, and the pack is bigger this time.",
           "Tracks in the thornwake, with too many toes and a pack's spacing.",
           "Something is back in the thornwake, and it hunts in a pack.",
-          "A flock is gone. The hounds are in the thornwake."
+          "A flock is gone. The hounds are in the thornwake.",
+          "Hounds are denning in the thornwake, and they hunt as a pack."
         ],
         "while_alt": [
           "Flocks and herds are taken nightly; the pens empty and the drovers will not go out.",
@@ -10559,7 +10656,8 @@
           "Herds and flocks are taken each night; nobody will drive them anywhere.",
           "The pack takes stock every night; the pens empty and the drovers stay in.",
           "Flocks and herds are taken each night; the pens empty and the drovers stay in.",
-          "The pens empty each night and the drovers stay in."
+          "The pens empty each night and the drovers stay in.",
+          "The flocks are thinning and the drovers stay in."
         ],
         "cleared_alt": [
           "The Thornwake is cleared. The flocks sleep out again.",
@@ -10568,7 +10666,8 @@
           "The pack is put down in the thorns. The flocks are left alone.",
           "The thornwake is cleared. The drovers go out in daylight, then at dusk.",
           "The Thornwake is cleared. The flocks may sleep out.",
-          "The hounds are put down. The drovers go out."
+          "The hounds are put down. The drovers go out.",
+          "The thornwake is cleared. The flocks lie out again."
         ]
       },
       {
@@ -10584,7 +10683,8 @@
           "Bog leeches have filled the reed hollow, and they are arm-length.",
           "The reeds are standing wrong. Something wet moves in them and does not rustle.",
           "The reed hollow is crawling again.",
-          "A cutter came out of the Hollow with his boots black."
+          "A cutter came out of the Hollow with his boots black.",
+          "The reed hollow is thick with leeches. Nobody is cutting there."
         ],
         "while_alt": [
           "Nobody will cut reed or draw water there; thatch and water both come from further off.",
@@ -10593,7 +10693,8 @@
           "Reed and water both come from elsewhere now, and cost the walk.",
           "No one cuts reed or draws water there, so thatch and water must come from further off.",
           "Nobody will cut reed or draw water there; thatch and water come from further off.",
-          "The Hollow is shunned, and the reed and the water must come from further off."
+          "The Hollow is shunned, and the reed and the water must come from further off.",
+          "Thatch and water both come from further off now."
         ],
         "cleared_alt": [
           "The Reed Hollow is drained and burned. The reed cutters go back down.",
@@ -10602,7 +10703,8 @@
           "The leeches are burned off. The hollow gives reed and water.",
           "The hollow is drained and burned. The reeds grow back thin and ordinary.",
           "The Reed Hollow is drained and burned. The cutters go back down.",
-          "The leeches are cleared and the reed is cut again."
+          "The leeches are cleared and the reed is cut again.",
+          "The hollow is burned and drained. The cutters wade back in."
         ]
       },
       {
@@ -10618,7 +10720,8 @@
           "The graves in Potter's Field are open and empty.",
           "The graves of nobody-in-particular have opened. The nobody-in-particulars are coming.",
           "The graves in Potter's Field are open again.",
-          "Dirt is turned from the inside in the nameless plots."
+          "Dirt is turned from the inside in the nameless plots.",
+          "The graves in Potter's Field are open again, from inside."
         ],
         "while_alt": [
           "The dead wander in from the south each night; the gate shuts an hour earlier.",
@@ -10627,7 +10730,8 @@
           "The south gate shuts an hour sooner, and still they arrive.",
           "The dead walk in from the south every night, so the gate now shuts an hour sooner.",
           "The dead wander in from the south nightly, and the gate shuts an hour early.",
-          "The south gate shuts an hour early while the dead walk in nightly."
+          "The south gate shuts an hour early while the dead walk in nightly.",
+          "The gate shuts early and the dead wander in after dark."
         ],
         "cleared_alt": [
           "Potter's Field is put down and dug over. The south gate keeps its hours.",
@@ -10636,7 +10740,8 @@
           "They go back in the ground. The south gate keeps proper time.",
           "The field is dug over and sown with salt. The south gate keeps its full hours.",
           "Potter's Field is dug over and quiet. The south gate keeps its hours.",
-          "The nameless graves are shut. The gate keeps its hours again."
+          "The nameless graves are shut. The gate keeps its hours again.",
+          "Potter's Field is dug over and still. The gate keeps its hours."
         ]
       },
       {
@@ -10652,7 +10757,8 @@
           "Grave moths are in the rookery barn, and the air above it moves.",
           "A grey cloud hangs over the rookery barn, and it is not weather.",
           "The moths are visible from the wall again.",
-          "A cloud hangs over the rookery barn."
+          "A cloud hangs over the rookery barn.",
+          "The cloud over the rookery barn is moths. It can be seen from the wall."
         ],
         "while_alt": [
           "Stored cloth, wool and grain sacks are eaten through; the market loses a stall a week.",
@@ -10661,7 +10767,8 @@
           "Wool, cloth and sacks are chewed open; traders give up a stall at a time.",
           "Cloth, wool and grain sacks are eaten through, and the market loses a stall a week.",
           "Stored cloth, wool and sacks are eaten through; the market loses a stall a week.",
-          "The moths eat what the market holds, and stalls close, one a week."
+          "The moths eat what the market holds, and stalls close, one a week.",
+          "Cloth, wool and sacks are eaten through, and a stall closes each week."
         ],
         "cleared_alt": [
           "The Rookery Barn is smoked out. What is stored stays stored.",
@@ -10670,7 +10777,8 @@
           "The cloud is gone off the barn. Nothing stored is eaten.",
           "The barn is smoked and swept. The moths come out as ash.",
           "The barn is smoked out and what is stored stays stored.",
-          "The Rookery Barn is clear of moths."
+          "The Rookery Barn is clear of moths.",
+          "The barn is smoked clean. What is stored stays whole."
         ]
       },
       {
@@ -10686,7 +10794,8 @@
           "Cave centipedes are climbing up through the Split Stone, and none of them is small.",
           "The Split Stone is split a little wider every night, and something long keeps coming out of it.",
           "Something long is coming up through the Split Stone again.",
-          "The quarry crew came home early. The Split Stone is open."
+          "The quarry crew came home early. The Split Stone is open.",
+          "Long things are coming up through the Split Stone."
         ],
         "while_alt": [
           "The quarry stands idle; building work in town stops where the stone runs out.",
@@ -10695,7 +10804,8 @@
           "Nothing is cut at the quarry. Every build halts at the end of the stock.",
           "The quarry sits idle, and building in town stops when the stone runs out.",
           "The quarry stands idle; building in town stops where the stone runs out.",
-          "No stone is cut; the builders use up what they have and stop."
+          "No stone is cut; the builders use up what they have and stop.",
+          "The quarry is idle and the building runs out of stone."
         ],
         "cleared_alt": [
           "The Split Stone is sealed and the nest burned. The quarry rings again.",
@@ -10704,7 +10814,8 @@
           "The nest is burned to the floor. The quarry works.",
           "The crack is sealed with burning pitch. The quarry rings again.",
           "The Split Stone is sealed. The quarry rings.",
-          "The centipedes are burned out and the quarry opens."
+          "The centipedes are burned out and the quarry opens.",
+          "The Split Stone is sealed and burned. The quarry rings."
         ]
       },
       {
@@ -10720,7 +10831,8 @@
           "The Hog Mire is up in the lower fields, and they have no fear left.",
           "The boars in the mire have stopped running from people. They have started running at them.",
           "The mire boars are in the lower fields again.",
-          "The ground is torn up in the low fields."
+          "The ground is torn up in the low fields.",
+          "The boars have come up out of the mire and taken the lower fields."
         ],
         "while_alt": [
           "The lower fields are rooted up; this season's crop is halved where they walk.",
@@ -10729,7 +10841,8 @@
           "They root the lower fields nightly; the season's yield there is cut in half.",
           "The lower fields are rooted up; this season's crop is halved wherever they roam.",
           "The lower fields are torn up; the season's crop is halved wherever they walk.",
-          "Boars root the lower fields and the crop is half what it should be."
+          "Boars root the lower fields and the crop is half what it should be.",
+          "The lower fields are rooted up and the crop is thin."
         ],
         "cleared_alt": [
           "The Hog Mire is cleared, and the town eats well for a week.",
@@ -10738,7 +10851,8 @@
           "The lower fields are the town's again, and dinner is settled.",
           "The mire is cleared of tusks. Bellmire feasts and mends fences.",
           "The Hog Mire is cleared, and the town eats pork.",
-          "The boars are driven off. The fields are sound again."
+          "The boars are driven off. The fields are sound again.",
+          "The mire is cleared. The town eats pork this week."
         ]
       },
       {
@@ -10754,7 +10868,8 @@
           "Bone crawlers have taken the chalk pit, and they are built out of the pit's leavings.",
           "The chalk pit is rattling. It is full of things that should not be able to climb.",
           "Something white is crawling in the chalk pit.",
-          "The chalk pit is moving again."
+          "The chalk pit is moving again.",
+          "The chalk pit is crawling. Something in it is made of bones."
         ],
         "while_alt": [
           "Lime and chalk stop coming up; mortar runs out and the masons down tools.",
@@ -10763,7 +10878,8 @@
           "Chalk and lime both stop. The masons have nothing to set with.",
           "No chalk or lime comes up, the mortar runs out, and the masons put down their tools.",
           "Lime and chalk stop coming up; the mortar runs out and the masons down tools.",
-          "No chalk reaches the masons; the mortar runs out and work stops."
+          "No chalk reaches the masons; the mortar runs out and work stops.",
+          "No lime, no chalk, no mortar, and the masons idle."
         ],
         "cleared_alt": [
           "The Chalk Pit is cleared to the floor. The masons take up tools again.",
@@ -10772,7 +10888,8 @@
           "The pit is clean to the bottom. The masons work.",
           "The pit is cleared and the bones are carted off. The masons can work again.",
           "The Chalk Pit is cleared to the floor.",
-          "The crawlers are put down and the pit gives chalk again."
+          "The crawlers are put down and the pit gives chalk again.",
+          "The pit is cleared to the floor. The lime comes up again."
         ]
       }
     ],
@@ -14209,7 +14326,8 @@
           "The gong is cracked. Nobody falls in.",
           "The mallet drops. The drill is over.",
           "The mallet is gone. The gong just hangs there.",
-          "Nobody answers the call."
+          "Nobody answers the call.",
+          "The gong is silent. The garrison stands where it is."
         ],
         "fall": [
           "Karvok is down. The barracks is quiet.",
@@ -14247,7 +14365,8 @@
           "The floor is bare. It has nothing left to wear.",
           "Down to the core, and nothing to put on.",
           "The last plate rings off. What is under it is soft.",
-          "Stripped. It looks for more scrap and finds none."
+          "Stripped. It looks for more scrap and finds none.",
+          "It reaches for a plate that is not there."
         ],
         "fall": [
           "Ironhyde comes apart where it stands.",
@@ -14285,7 +14404,8 @@
           "The hook is off its chain. Nobody else gets reeled in.",
           "The chain goes slack.",
           "The hook snaps. The chain is only chain.",
-          "He has nothing left to catch you with."
+          "He has nothing left to catch you with.",
+          "The chain runs out through the hook and lies still."
         ],
         "fall": [
           "Shacklemaw is down. The keys are still warm.",
@@ -14323,7 +14443,8 @@
           "The lamp stays lit. It has to take the next one.",
           "Someone relights the wick. Duskhollow turns.",
           "A wick catches. Duskhollow shies from it.",
-          "Lamp relit. The pole is slow now."
+          "Lamp relit. The pole is slow now.",
+          "A flame stands up on the wick. The pole stays back."
         ],
         "fall": [
           "Duskhollow is down. One lamp is still burning.",
@@ -14361,7 +14482,8 @@
           "The niches are empty. There is nothing left to raise.",
           "Every grave open and nothing in them.",
           "The last niche goes dark and nothing answers it.",
-          "He has no one left to call."
+          "He has no one left to call.",
+          "The spade sticks in the floor. No one rises."
         ],
         "fall": [
           "Gravrik is down and stays down.",
@@ -14398,7 +14520,8 @@
           "The bar is knocked out. The door is only a door.",
           "The leaf is off its hinge. The way is open.",
           "The bar splits. The door swings.",
-          "The leaf is off its pin. Go."
+          "The leaf is off its pin. Go.",
+          "The pin comes out. The bar falls clear of the door."
         ],
         "fall": [
           "Drudgewall is down. The bar comes up.",
@@ -14436,7 +14559,8 @@
           "The frame breaks. Everything it took hits the floor.",
           "It lets go of the lot to save itself.",
           "The frame cracks. The whole tally comes down.",
-          "What it stole spills across the floor."
+          "What it stole spills across the floor.",
+          "The frame leans and tips. The count scatters."
         ],
         "fall": [
           "Velmok is down. Take your things back.",
@@ -14474,7 +14598,8 @@
           "The pot is spilled. The pack is only a pack.",
           "Nothing hot left in it. Nothing left to heal.",
           "The pot tips and the broth runs out across the floor.",
-          "Cold, and empty. He cannot mend them now."
+          "Cold, and empty. He cannot mend them now.",
+          "The ladle drops in the pot. There is nothing to ladle."
         ],
         "fall": [
           "Blisterhand is down. The fire goes out.",
@@ -14512,7 +14637,8 @@
           "The wheel is jammed. The water holds where it is.",
           "The gate drops shut. The floor begins to drain.",
           "The wheel stops. The water stops with it.",
-          "The gate falls shut and the water begins to run out."
+          "The gate falls shut and the water begins to run out.",
+          "The paddle sticks. The water goes no higher."
         ],
         "fall": [
           "Rothenwell is down. The water goes out slow.",
@@ -14550,7 +14676,8 @@
           "The seed bag is empty. The thorn stops coming.",
           "Out of seed. It has only its hands.",
           "The sack is slit and empty. No more thorn.",
-          "It scrapes the bottom of the bag. Nothing."
+          "It scrapes the bottom of the bag. Nothing.",
+          "The bag is turned out and shaken. Dust."
         ],
         "fall": [
           "Thorncast is down. The thorn will not last.",
@@ -14588,7 +14715,8 @@
           "The lines are cut. The room is only a room.",
           "Cord in pieces. Griplash has nowhere to drive you.",
           "The cord goes slack. The traps hang loose.",
-          "Cut one line and the whole set comes down."
+          "Cut one line and the whole set comes down.",
+          "One snap, and the cords lie loose."
         ],
         "fall": [
           "Griplash is down, caught in its own set.",
@@ -14626,7 +14754,8 @@
           "The fuel is scattered. It is smaller already.",
           "Starve the pit. It is the same size as the fire, and the fire is going.",
           "The coal is kicked out. He shrinks with it.",
-          "The fire sinks. He is smaller than he was."
+          "The fire sinks. He is smaller than he was.",
+          "The grate is raked out. Cold ash, and he is less."
         ],
         "fall": [
           "Cindrak is down. The pit goes to ash.",
@@ -14664,7 +14793,8 @@
           "The bell is cracked. It is only a man now.",
           "One flat note, and it comes from where he stands.",
           "The bell cracks. It rings flat and true.",
-          "One clean stroke, and you know where he is."
+          "One clean stroke, and you know where he is.",
+          "The clapper falls out. The bell only hums."
         ],
         "fall": [
           "Tolburn is down. The last note rings out and stops.",
@@ -14702,7 +14832,8 @@
           "The pan is empty. Nothing left to set.",
           "The pour stops. The floor cracks free.",
           "The kettle is empty. The pour stops.",
-          "The pan cracks and runs dry."
+          "The pan cracks and runs dry.",
+          "The pan is scraped dry. No more pours."
         ],
         "fall": [
           "Scaldmere is down. The floor stays hard for a while.",
@@ -15154,7 +15285,8 @@
           "The board is off his arm. The order is yours.",
           "Brass pegs bounce on the stone. Choose for yourselves.",
           "The board cracks across. He has no call left to make.",
-          "The staff stays up and the board goes down. Act as you like."
+          "The staff stays up and the board goes down. Act as you like.",
+          "The staff falls and the pegs go with it. Nobody calls."
         ],
         "fall": [
           "Ordrik is down. The board hits the floor and the pegs scatter.",
@@ -15191,7 +15323,8 @@
           "The rope parts. The monkey stays where it fell.",
           "A leg splits and the frame sits down crooked. It cannot haul.",
           "The head block cracks. The iron has nowhere to go up.",
-          "The hauler lets the rope run through his hands and does not take it up again."
+          "The hauler lets the rope run through his hands and does not take it up again.",
+          "The monkey slips its rope and drops dead on the block."
         ],
         "fall": [
           "Breachar is down. The monkey lies on the pile and does not rise.",
@@ -15228,7 +15361,8 @@
           "A stock splits at the pin and hangs. It does not fall true.",
           "The bar slips from his hand. The hammers stop where they are.",
           "The cloth tears at the rim and the water goes out across the floor, a small flood and no more.",
-          "The trough cracks along the seam. It will not hold a load."
+          "The trough cracks along the seam. It will not hold a load.",
+          "A peg shears and the stocks stop. The cloth lies still."
         ],
         "fall": [
           "Wrynn is down. The hammers hang still.",
@@ -15265,7 +15399,8 @@
           "The bottom band parts. The course slumps and the whole stack sits down a step.",
           "A course is cut out from under him. He drops, and catches the fork to keep his feet.",
           "The withy gives at the base and sheaves run out across the floor.",
-          "The ladder slides from the back of the stack and lies flat. He has nothing to climb."
+          "The ladder slides from the back of the stack and lies flat. He has nothing to climb.",
+          "The stack slides at the foot. He is level with the floor."
         ],
         "fall": [
           "Huskpile is down. The stack is a heap of straw.",
@@ -15464,7 +15599,8 @@
           "The haft is split. He is holding a stick.",
           "The ladder is knocked out of the ring. He has nothing to dig with.",
           "He sets the spade down and wipes his hands. The holes he dug stay open.",
-          "The mattock head rolls off the rim. No new ground opens, but mind the old."
+          "The mattock head rolls off the rim. No new ground opens, but mind the old.",
+          "The spade is in two pieces. The ground stays shut."
         ],
         "fall": [
           "Underfoot is down. The mattock lies across the rim of the ring.",
@@ -15502,7 +15638,8 @@
           "The beam is cracked. He cannot weigh what he is owed.",
           "A cord parts and a pan drops. The count is lost.",
           "The balance is on the floor. He holds out the hand anyway.",
-          "He looks at the broken scale and does not ask again."
+          "He looks at the broken scale and does not ask again.",
+          "The pan tips and the weights roll. He cannot reckon it."
         ],
         "fall": [
           "The balance hangs level. Nothing is owed.",
@@ -15540,7 +15677,8 @@
           "The bag is holed. The air stops moving.",
           "A rent in the hide at the patch iron. The count stops where it stands.",
           "He works the handles and nothing draws. The bag hangs slack.",
-          "The bellows wheeze. The room has stopped getting emptier."
+          "The bellows wheeze. The room has stopped getting emptier.",
+          "The nozzle splits. The bag gives a sigh and stops."
         ],
         "fall": [
           "Deadair is down. The bellows hang slack in his hands.",
@@ -15578,7 +15716,8 @@
           "A body against the post. Everything stops where it stands.",
           "The turnstile will not turn. The drum stays on its rung.",
           "He leans on the post and nothing gives. The trade is off.",
-          "The post is jammed. Everybody is where they chose to be."
+          "The post is jammed. Everybody is where they chose to be.",
+          "The pin shears and the drum sits still."
         ],
         "fall": [
           "Evenhand is down. The drum hangs still.",
@@ -15616,7 +15755,8 @@
           "A shoulder under the ring. It holds where it stands.",
           "The lid will not seat. A body is holding it up.",
           "He leans on the haft and the ring does not go down. The pegs hold.",
-          "Nobody is swinging. The count stays where it is."
+          "Nobody is swinging. The count stays where it is.",
+          "The lid slips off the ring. It will not seat."
         ],
         "fall": [
           "Chokewell is down. The ring lies crooked on the floor.",
@@ -15654,7 +15794,8 @@
           "One of them walks out, away from the rest. The rope gives.",
           "A delver steps wide. The strands go loose in his hands.",
           "Slack. He has to walk back and take it up again.",
-          "Somebody chose to stand alone. It costs, and it holds."
+          "Somebody chose to stand alone. It costs, and it holds.",
+          "The rope runs through his fingers. It goes slack."
         ],
         "fall": [
           "Drawtight is down. The rope lies in the grass in loops.",
@@ -15692,7 +15833,8 @@
           "The dish goes down. The old swing comes back.",
           "A delver knocks the tray aside. Every hand finds its own weight.",
           "He stumbles and the dealing stops. Hands remember.",
-          "The dole is spoilt. It will have to start again."
+          "The dole is spoilt. It will have to start again.",
+          "The sack tears open. The dole spills and is no use to him."
         ],
         "fall": [
           "Dolehand is down. The dish rings on the floor.",
@@ -15730,7 +15872,8 @@
           "The pan stops coming round. It hangs open.",
           "A delver wedges the crank. The mouth stays where it is.",
           "The turning drags and catches. The opening holds.",
-          "The drum is stuck mid-turn. Now it can be hit."
+          "The drum is stuck mid-turn. Now it can be hit.",
+          "The crank snaps. The pan stays open and still."
         ],
         "fall": [
           "Onceround is down. The crank turns once more and stops.",
@@ -15768,7 +15911,8 @@
           "The stilt snaps. He comes down hard, level with you now.",
           "No more reach over the line. He is quicker than he was.",
           "The pole is gone and the man is at your height. He has nothing left to break.",
-          "Shorter stride, faster feet. Breaking it worked, and it cost you."
+          "Shorter stride, faster feet. Breaking it worked, and it cost you.",
+          "The second pole goes. He is on his heels with the rest of you."
         ],
         "fall": [
           "Downfast is down. The crutch skids away across the floor.",
@@ -15806,7 +15950,8 @@
           "The shutter is open. {name} stands with the tub on his hip and does nothing.",
           "Lamp lit. He waits. Nothing you do to him will land.",
           "A man in a lit room, standing still. It is not a trick.",
-          "Light on him and he stops. The same light means you cannot touch him."
+          "Light on him and he stops. The same light means you cannot touch him.",
+          "The tub tips. The light goes out and he steps back into the dark."
         ],
         "fall": [
           "Nightwork is down. The tub tips and the lamp rolls clear.",
@@ -15844,7 +15989,8 @@
           "The last block goes. The room starts to thaw.",
           "He sets the tongs down. He is not carrying any more.",
           "The cold is off the room. He turns round.",
-          "Nothing took the stack down. It ran out, and now he is yours."
+          "Nothing took the stack down. It ran out, and now he is yours.",
+          "The tongs slip. The last block slides off and melts."
         ],
         "fall": [
           "Hoarback is down. The rack comes off his back and the frame lies still.",
@@ -15882,7 +16028,8 @@
           "Every hand has struck the rim. The last blow goes in.",
           "The last strake is home. He lets go of the wheel.",
           "The hammer comes down for the last time and it is not his arm that moves it.",
-          "Nothing was done to him. The rim was finished, by all of you, and now he is yours."
+          "Nothing was done to him. The rim was finished, by all of you, and now he is yours.",
+          "The wheel stands finished. He has no work left."
         ],
         "fall": [
           "The Everyhand is down. The hammer rests on the floor and the wheel stands.",
@@ -15921,7 +16068,8 @@
           "The pans come level. The bar stops creaking.",
           "Both sides are even. The last blow goes in and counts.",
           "He stands straight under it for the first time. The beam is true.",
-          "Nothing was struck down. It was brought level, and now he is yours."
+          "Nothing was struck down. It was brought level, and now he is yours.",
+          "The beam settles. He stands still under it."
         ],
         "fall": [
           "Trueweight is down. The beam lies across the floor and the pans sit flat.",
@@ -15960,7 +16108,8 @@
           "A light blow went through the bars, and then another. He stops shaking the sieve.",
           "The last blow goes through clean. The mesh did not catch it.",
           "He looks down at what came through. It is a small thing, and it is enough.",
-          "Nothing was broken. It passed, and now he is yours."
+          "Nothing was broken. It passed, and now he is yours.",
+          "The sieve is rinsed clean. Nothing sticks to it."
         ],
         "fall": [
           "Finepass is down. The sieve lies on the flags, pale side up.",
@@ -15999,7 +16148,8 @@
           "A hard blow catches him in the traces and he does not break stride.",
           "He pauses at the end of a pass, hands full, and then he takes up the round again.",
           "The tines are dull for a moment, and then the floor makes them bright.",
-          "Nothing was stopped. It went by, and the room is different for it."
+          "Nothing was stopped. It went by, and the room is different for it.",
+          "The traces go slack. He stops at the headland."
         ],
         "fall": [
           "Overturn is down. The harrow lies where it was dropped, tines in the air.",
@@ -16038,7 +16188,8 @@
           "He staggers under the load and stays up.",
           "He stoops lower. The board creaks and holds.",
           "The straps bite into his shoulders. He does not let go of them.",
-          "Whatever he takes, the board takes some of it."
+          "Whatever he takes, the board takes some of it.",
+          "The board comes down off his back. It was not so heavy."
         ],
         "fall": [
           "Heldfast is down. The board lies on the flags beside him.",
@@ -16077,7 +16228,8 @@
           "The board takes a blow and rings. The pegs stay in.",
           "He steps back with the board turned out. He does not hide it.",
           "The hook comes up empty and goes down again.",
-          "A peg shifts in its socket. It is not the pale one."
+          "A peg shifts in its socket. It is not the pale one.",
+          "The board is turned face down. No pegs. No hook."
         ],
         "fall": [
           "Oneshort is down. The board leans on the wall, pegs and all.",
@@ -16116,7 +16268,8 @@
           "The timber groans and takes the weight again.",
           "A board along the top splits. The roof does not come down.",
           "He shifts his feet. The prop is no lower.",
-          "A wedge creeps in its seat. The rest hold."
+          "A wedge creeps in its seat. The rest hold.",
+          "The prop is set. The roof stays up. He lets it be."
         ],
         "fall": [
           "Deadfall is down. Nobody moves for a breath.",
@@ -16155,7 +16308,8 @@
           "A vent coughs. Smoke comes up in a thin line and thins out.",
           "He sets the shovel against the earth and leans. The heap settles.",
           "A stake leans. He knocks it straight with the flat of the blade.",
-          "The heat does not rise. He lets out his breath."
+          "The heat does not rise. He lets out his breath.",
+          "The stack is quiet. The vents run clear."
         ],
         "fall": [
           "Halfblow is down. The heap ticks and settles.",
@@ -16194,7 +16348,8 @@
           "The mitt wavers. He does not know who it is.",
           "He turns his whole shoulders to look. The mitt sags.",
           "A long wait. The mitt comes up slow.",
-          "He lowers it and starts again from the near end."
+          "He lowers it and starts again from the near end.",
+          "He loses the place on the bench and does not find it."
         ],
         "fall": [
           "Velrick is down. The mitt drops to his side.",
@@ -16233,7 +16388,8 @@
           "A vane is gone from the rim. It will not be put back.",
           "Fewer vanes, and the fire has less to draw on.",
           "He turns the basket to hide the gap. The gap is still there.",
-          "The rim is bare in places. The fire sits lower."
+          "The rim is bare in places. The fire sits lower.",
+          "The basket goes cold on one side. He sets it down."
         ],
         "fall": [
           "He is down. The basket tips and the fire goes out on the boards.",
@@ -16272,7 +16428,8 @@
           "A hoop is gone from the hopper. Meal runs out of the gap and does not stop.",
           "The chute runs thin. The trough sits lower than it did.",
           "He braces the hopper with a shoulder. It leans anyway.",
-          "Less meal in the air. The same rule holds."
+          "Less meal in the air. The same rule holds.",
+          "The hopper runs thin. A last dust and then none."
         ],
         "fall": [
           "He is down. The hopper tips and the meal goes across the boards.",
@@ -16311,7 +16468,8 @@
           "A tie is cut on the sheaf. The stems splay and do not close.",
           "A bare patch shows on the roof, and it does not grow back.",
           "He sets the leggett to the thatch and beats it flat. It is thinner than before.",
-          "Fewer stems on his shoulder. He works as if there were plenty."
+          "Fewer stems on his shoulder. He works as if there were plenty.",
+          "The reed runs short. Bare rafters show through."
         ],
         "fall": [
           "He is down. The sheaf comes apart on the boards.",
@@ -16350,7 +16508,8 @@
           "A sack is down on the boards. It stays there and he does not turn for it.",
           "One side of the yoke rides high. The weight is not even.",
           "Three sacks, and the yoke sits crooked. He walks on.",
-          "Fewer on his shoulders than at the door. Fewer in the granary too."
+          "Fewer on his shoulders than at the door. Fewer in the granary too.",
+          "The yoke is empty at one end. He has nothing to carry."
         ],
         "fall": [
           "He is down. The yoke goes over and the sacks stay on the floor.",
@@ -16389,7 +16548,8 @@
           "He loses the stroke and stands a moment with the edge hanging.",
           "He steps back to find his swing. There is room for it now.",
           "The blade rides high and comes through on nothing.",
-          "A stroke goes over the top of them. He draws a breath and sets again."
+          "A stroke goes over the top of them. He draws a breath and sets again.",
+          "The edge dulls on a stone. He stops to whet it."
         ],
         "fall": [
           "He is down. The scythe goes over and the blade lies still along the boards.",
@@ -16428,7 +16588,8 @@
           "He loses the jaws on a swing and stands with the shears hanging open.",
           "The cord is whole again, for as long as it takes him to find his grip.",
           "A hand finds a shoulder. It stays there a moment.",
-          "He steps back. The room is a room full of people again, and not four of them."
+          "He steps back. The room is a room full of people again, and not four of them.",
+          "The shears jam half open. He cannot close them."
         ],
         "fall": [
           "He is down. The shears go over and the blades lie shut on the boards.",
@@ -16467,7 +16628,8 @@
           "The straps part and the plate drops on the boards, still warm.",
           "The pits go out all together. The ring is empty again.",
           "He lifts the sledge for the first time and has nothing to pay it with.",
-          "A stroke with nothing in it. It goes through the floor and not through anyone."
+          "A stroke with nothing in it. It goes through the floor and not through anyone.",
+          "The sledge falls from his hands. The anvil rings and is still."
         ],
         "fall": [
           "He is down. The sledge goes over and the head lies still on the boards.",
@@ -16533,7 +16695,8 @@
     "_note_c216": "C-216: overlooker (Velrick, the 63rd body, workshop). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - the head turned off his shoulders, the pale mitt held level along the pick - and the one rule: he goes for whoever has hurt him least and re-reads when that changes. No number, no arm-count, no new mechanic; the counterplay in broken is stated as a promise the way the changer's is. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row, if the game build wants one: \"overlooker\": \"Velrick\".",
     "_note_c234": "C-234: badger (Forestall, the 67th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - four pale full sacks on a yoke, the town's own stamp on them - and the one rule: he is leaving, and every sack that leaves the floor is gone from the granary. Put him down and what is still on the yoke stays to be carried up. No number beyond the four sacks art's own body shows. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"badger\": \"Forestall\".",
     "_note_c236": "C-236: mower (Oneswath, the 68th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - the long honed blade level at ankle height, the only bright thing on him - and the one rule the picture shows: stand off in the open and the stroke takes everyone on one beat; close inside and it goes over. No number, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"mower\": \"Oneswath\".",
-    "_note_c238": "C-238: shearman (Cutloose, the 69th body) and hammerman (Alltold, the 70th and last, art lane, both committed on main - shearman.glb and hammerman.glb, minibosses.py CANON). Arrive/act/broken/fall = 9/8/4/8 like mower. Shearman: names the one readable thing - the open shears with a cord cut through the jaws - and the one rule the picture shows: the lines between the party are cut, nothing one delver does reaches another. Hammerman: names the dished plate on his chest, the ring of pits that light one at a time as it is struck, and that he does not answer while it fills; the pay-back stroke is on whoever put the most in. No number of pits, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME rows are the game build's: \"shearman\": \"Cutloose\", \"hammerman\": \"Alltold\"."
+    "_note_c238": "C-238: shearman (Cutloose, the 69th body) and hammerman (Alltold, the 70th and last, art lane, both committed on main - shearman.glb and hammerman.glb, minibosses.py CANON). Arrive/act/broken/fall = 9/8/4/8 like mower. Shearman: names the one readable thing - the open shears with a cord cut through the jaws - and the one rule the picture shows: the lines between the party are cut, nothing one delver does reaches another. Hammerman: names the dished plate on his chest, the ring of pits that light one at a time as it is struck, and that he does not answer while it fills; the pay-back stroke is on whoever put the most in. No number of pits, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME rows are the game build's: \"shearman\": \"Cutloose\", \"hammerman\": \"Alltold\".",
+    "_note_c319": "C-319: broken pool +1 line for 45 minibosses (4->5). Plain text, no tokens. Not wired by key; same list read as before."
   },
   "phase2_words_alt": {
     "_note": "C-66: SECOND POOLS for phase2_words, same shape and same tokens, additive, dead until wired. Every list is a pool; the game draws from phase2_words[...] and phase2_words_alt[...] together so a repeat is not the same line. {floor} is a floor stood on, never a total. Collected lines are keyed by town band as before: patched (levels 1-4), mended (5-8), prosperous (9-12); a legendary is never second-hand. THE ARTIFACT RULE: no shop stocks an artifact at any level and the trader never carries one, so no errand, sell or refusal line here names one as bought or sold; an artifact is found. Stone rule unchanged: one stone, one hero, dead on a lord's floor while the lord lives.",
@@ -22884,5 +23047,6 @@
   "_note_c312": "C-312 (1 Dec): town_life crier +6, market +6, growth +12 (24 lines; 82/81/81 -> 88/87/93). Appended to the existing lists, same string shape and plain voice. Freeze: thickening only, no new pool keys. Additive; dead until wired.",
   "_note_c314": "C-314 (1 Dec CT): townsfolk.trades morning/midday/evening/night +1 line per trade (28 trades, 112 lines, 4->5 each). Existing lists only; no new pool keys. Freeze: thickening only. Wiring: none new.",
   "_note_c315": "C315: townsfolk.cast barks +1 for all 10 cast (10 lines) and remember lines +1 for all 20 remember entries (20 lines). Existing lists only; no new keys. Freeze: thickening only.",
-  "_note_c316": "C316: quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Existing lists only; no new keys. Freeze: thickening only."
+  "_note_c316": "C316: quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Existing lists only; no new keys. Freeze: thickening only.",
+  "_note_c318": "C318: events.monster_camps and events.bandit_camps +1 line each in appears_alt, while_alt, cleared_alt (+117 lines, 39 camps). Existing lists only; no new keys. Freeze: thickening only."
 }

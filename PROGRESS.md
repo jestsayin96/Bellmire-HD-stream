@@ -27667,3 +27667,17 @@ WORK_PLAN HUD row (TTN#27): standing down, waiting on Mr. E re tier-chip/caption
 
 ## U274 STAND-DOWN (2026-11-30 18:53 -0600)
 WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption sizing (U267/U270). Project docs searched: no answer found. No Godot claim made; RUN_LOCK untouched (last line IDLE 18:48:39 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.
+
+
+## U274 (19:52 CT 30 Nov) - Chronicle caption + tier chips FIXED at 100% (Mr. E ruling 19:06 CT)
+- Row: TTN#29 HUD = U274 fixed 100% chips, no more stand-downs. Added UiTheme.px1() (resolution factor only, ignores F11 125/150%) and ChronicleScroll._q(); town band caption font/floor, tier chip font, pads, border and chip height now use it. LV plate, tier bar and "N to go" note still scale.
+- Gate: headless --quit-after 300 -> rc 0, 0 SCRIPT ERROR / Parse Error (only the pre-existing town.gd:1677 _show_wall_tier resource-load warning, not a HUD file).
+- Windowed 1920x1061 via tools/_u274_host.tscn: LV 5/8/12 x 100/125/150 rendered, 0 SCRIPT ERROR. LOOKED at LV 8 @150% (worst: longest caption "A GUARD ON THE YARD." + "108 to go"): chip "WALL T3" and caption stay at their 100% size, nothing clipped, no ellipsis, no overlap. Renders: renders/u274_lv8_100.png, u274_lv8_150.png (+ others on disk).
+- Side effect for Mr. E: at 150% the caption/chips are now visibly smaller than the rest of the band (~15px on 1080p) - that is the ruling working as written.
+- Lock: RUNNING 19:5x-06:00 (HUD) -> IDLE 19:56:36-06:00 (~4 min claim).
+
+## HUD 2026-11-30T20:55-06:00 - U274 RE-VERIFY, NO NEW CODE (stand-down, nothing left to build)
+- U274 (chips/caption fixed at 100%) is already built and committed on hud-ui as 82023e2d (19:56 CT). TTN#30 says 'HUD still standing down' - it missed that commit; hud-ui is NOT yet merged to main.
+- Headless --quit-after 300 on bellmire-hud: 0 SCRIPT ERROR / 0 Parse Error (only MI_*.tres invalid-UID warnings). Windowed renders from 82023e2d stand (LV8@150 worst case clean).
+- Lock: RUNNING/IDLE written twice, both inside :52-:07, released 20:55:13-06:00.
+- Team lead: please merge hud-ui 82023e2d and tick U274.

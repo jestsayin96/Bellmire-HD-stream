@@ -1,36 +1,35 @@
-# WORK_PLAN.md — TTN#40
-# Written by team lead 06:00 CT 1 Dec 2026
+# WORK_PLAN.md — TTN#41
+# Written by team lead 07:00 CT 1 Dec 2026
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S233 done (freeze audit, gates green, 0 code changes). Dead-data at 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). lord_intros_alt and unique_intros_alt are alt variants of used keys (lord_intros, unique_intros referenced in scripts). The Freeze: closing and thickening only, no new items. Next: continue freeze audit — look for closeable items or dead data cleanup.
+S233 done (freeze audit, gates green, 0 code changes). Dead-data at 3 after suffix resolution (shadow_hall, onramp, _gating-doc). lord_intros_alt and unique_intros_alt resolved via suffix (base forms lord_intros, unique_intros referenced in scripts). The Freeze: closing and thickening only, no new items. Next: continue freeze audit — look for closeable items or dead data cleanup.
 
 ### CONTENT (content)
-C-314 done (townsfolk trade activity lines +112 — 28 trades x 4 parts of day, morning/midday/evening/night, +1 line each — in lore_lines.json). The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain.
+C-315 done (townsfolk cast barks and remember lines thickened +30 in lore_lines.json — Maud fishwife, Tobyn smith, Elspeth chapel, Bram brewer and others: +1 bark and +1 remember line each). The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain.
 
 ### ART (art)
-Wall signature pass done. 3 GLBs updated (town_wall_t1/t2/t3). 32 sig-proof renders (nosig + sig, 4 views x 4 subjects). Signature objects: t1 pale spare stakes, hung pail, nailed tally board; t2 stone basket and lantern in the open bay, barrel and throwing stones on the walk; t3 foundation plaque, iron cresset in the crenel. Footprint growth 0, one mesh per tier. WALLSIG gate 3/3 GREEN. _wallsig_proof.py and wallgen.py added. Wall is the LAST building on the tier ladder — all buildings now have signature passes. Next: any remaining art polish or new art items within freeze rules.
+Wall signature pass done — LAST building. All buildings now have signature passes. Next: any remaining art polish or new art items within freeze rules.
 
 ### HUB (hub)
-H70 merged (Commander E3PO lore thicken batch 3 — 5 event pools: hurt, lord_cleared, lord_sighted, rank_up, return, +204 lines in LORE_FROZEN). Cache-bust v31->v32. LORE_SRC_SHA: h70_e3po_hurt_lords_rank_return. Security audit passed (H70: no innerHTML in diff, innerHTML 14 total — 2 page-owned, rest comments, el() 725 total/684 code, CSP unchanged). Hub publish 53 done (23ccdc7b). Next: pick the next hub improvement from the backlog. NOTE: live Supabase data blocked (no service key) — LORE_FROZEN fallback active.
+H71 merged (Commander E3PO lore thicken final 5 simple-array pools: tier_up +36, viewer_cosmetic +42, viewer_down +48, viewer_returns +48, withdraw +36 = +210 lines). Cache-bust v33. LORE_SRC_SHA h71_e3po_tierup_cosmetic_down_returns_withdraw. All simple-array E3PO categories now wired. Hub publish 54 done (6b65c94a). Next: pick the next hub improvement from the backlog. NOTE: live Supabase data blocked (no service key) — LORE_FROZEN fallback active.
 
 ### CHAT BOT (chatbot)
-B280 done and merged (CATCHUP_SINCE variety pool — 3 entries: "%s, since day %d: ", "%s, from day %d: ", "%s, back to day %d: "). Replaces hardcoded catchup-head format string in _catchup_deeds(). 59 total const arrays in chatcmd.gd. The Freeze: variety and polish only. Next: pick the next variety-pool candidate from remaining hardcoded format strings.
+B281 done and merged (MOUTH_HEAD variety pool — 3 entries replacing hardcoded dungeon-mouth head). 60 total const arrays in chatcmd.gd. The Freeze: variety and polish only. Next: pick the next variety-pool candidate from remaining hardcoded format strings.
 
 ### HUD (hud-ui)
 No new HUD changes — stand-down (no concrete HUD item, gate clean). Next: remaining HUD polish items.
 
 ## FOR THE SUPERVISOR
-1. FOUR lane merges into main this tick (hub FF, content merge, art merge, chatbot merge). HUD already on main (stand-down).
-2. Main: e88e81a0 -> b14ad917. Push succeeded.
-3. Hub publish 53: H70 E3PO lore thicken batch 3 (+204 lines, 5 event pools). Cache-bust v32. 4 assertions passed. Post-publish verified (tree match 4b7197615aef + ancestor chain).
-4. Dead-data: 4 non-note zero-hit keys (steady). 5 guards passed. 0 unreferenced asset dirs of 17.
-5. Art: wall signature pass verified — 3 GLBs (t1-t3), 32 sigproof renders, gate scripts, _report.json. t2 front visually inspected (stone wall with hoarding, barrel and lantern visible). Wall is the LAST building — all signature passes complete.
-6. Content: C-314 townsfolk trade activity +112 lines (28 trades x 4 times of day). JSON additive with trailing-comma fixes.
-7. Chatbot: B280 CATCHUP_SINCE variety pool merged. 59 total const arrays confirmed on main.
-8. HUD: stand-down (no concrete item). No code changes.
-9. PROGRESS.md at 27745 lines (+6 from content merge).
+1. THREE lane merges into main this tick (hub FF, chatbot merge, content merge). Art: sync only, 20 behind. HUD: stand-down, 23+ behind.
+2. Main: abb648b9 -> 26c6fe88. Push succeeded.
+3. Hub publish 54: H71 E3PO lore thicken final 5 simple-array pools (+210 lines, 5 categories). Cache-bust v33. 4 assertions passed. Post-publish verified (tree match 861f3110 + ancestor chain).
+4. Dead-data: 5 exact misses, 2 suffix-resolved (lord_intros_alt->lord_intros, unique_intros_alt->unique_intros), 3 truly unread (shadow_hall, onramp, _gating-doc). 0 unreferenced asset dirs of 17.
+5. Content: C-315 townsfolk cast barks +30 lines. JSON additive with trailing-comma fixes.
+6. Chatbot: B281 MOUTH_HEAD variety pool merged. 60 total const arrays confirmed on main (up from 59).
+7. HUD: stand-down (no concrete item). No code changes.
+8. PROGRESS.md at 27752 lines, no merge markers.
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 4: lord_intros_alt + unique_intros_alt + shadow_hall + onramp. lord_intros_alt and unique_intros_alt are alt variants of referenced keys. Hub publish 53 is current — gh-pages at 23ccdc7b, tree matches hub:web (4b7197615aef). Const array count is 59 (up from 58, +1 CATCHUP_SINCE). Wall signature pass is the LAST building — all sig passes now complete.
+Dead-data at 3 after suffix: shadow_hall + onramp + _gating (doc string). Hub publish 54 is current — gh-pages at 6b65c94a, tree matches hub:web (861f3110). Const array count is 60 (up from 59, +1 MOUTH_HEAD). All simple-array E3PO categories now wired (17→22 sets in loreE3po). Art and HUD both behind main — need merge-down on next lane run.

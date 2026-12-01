@@ -267,6 +267,16 @@ const MOUTH_OPEN := [
     "There is room. !delve to go with them.",
     "A place is open. !delve to go with them.",
 ]
+## B281: the head of the dungeon-mouth line - the count and the name list. Same two arguments in the
+## same order as the line it replaces: the true count, then the names `_bits_cut` kept. Each head is at
+## most 27 characters with a two-digit count - the length of the fixed head it replaces - so the
+## MOUTH_BUDGET worst case (27 + 278 + 1 + 25 = 331 of 440) does not move. Every line keeps
+## "the dungeon mouth" and the count in brackets: tools/_b11_muster.gd reads "(1)" and "(2)".
+const MOUTH_HEAD := [
+    "At the dungeon mouth (%d): %s.",
+    "By the dungeon mouth (%d): %s.",
+    "The dungeon mouth (%d): %s.",
+]
 ## B272: the oath line `!enlist` answers a new hero with. Each takes the same six arguments in the
 ## same order as the line it replaces (name, a/an, species, class, species blurb, class blurb).
 ## Every variant keeps one of the phrases snapshot_pub.gd CHRON_RULES files under "town" -
@@ -1111,7 +1121,7 @@ func _muster(user_id: String) -> String:
         names.append(nm if nm != "" else "someone")
         if String(uids[i]) == user_id:
             mine = i
-    var out := "At the dungeon mouth (%d): %s." % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
+    var out := _pick(MOUTH_HEAD) % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
     if mine >= 0 and mine < LINE_WORDS.size():
         out += " You are %s in line." % LINE_WORDS[mine]
     elif mine >= 0:

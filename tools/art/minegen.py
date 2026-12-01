@@ -388,18 +388,96 @@ def brazier(objs, tier):
     _box(out, im, 0.16, 0.16, 1.80, (3.05, 0.35, 0.90), name="brazier_post")
     _cyl(out, im, 0.38, 0.40, (3.05, 0.35, 1.98), seg=10, name="brazier_basket")
     gm = L.mat_glow("mine_flame_3", FLAME, 3.2)
-    v, f = L.box(0.44, 0.44, 0.34)
-    ob = L.make("brazier_flame", L.xform(v, loc=(3.05, 0.35, 2.16)), f, gm)
+    v, f = L.box(0.54, 0.54, 0.42)
+    ob = L.make("brazier_flame", L.xform(v, loc=(3.05, 0.35, 2.20)), f, gm)
     lights = [ob]
     objs.extend(out + lights)
     return out, lights
 
 
+SPOIL = {1: (0.330, 0.262, 0.172), 2: (0.290, 0.240, 0.172)}
+ORE = {2: (0.360, 0.205, 0.125), 3: (0.400, 0.215, 0.120)}
+ORE_B = (0.290, 0.330, 0.370)      # t3's second grade, pale blue-grey, so the bays separate
+
+
+def _heap(out, mat, cx, cy, r0, layers, seed, name, h=0.22):
+    """A tipped heap of loose broken rock: jumbled pieces, layer on layer, the
+    rings shrinking. Deterministic (seeded), so a re-render is the same pile."""
+    rng = np.random.RandomState(seed)
+    for k in range(layers):
+        r = r0 * (1.0 - k / float(layers + 0.5))
+        _box(out, mat, r * 1.5, r * 1.5, h,
+             (cx, cy, h * k + h / 2.0),
+             rot=(0.0, 0.0, math.radians(float(rng.uniform(0, 90)))), name=name)
+        for _ in range(3 + int(r * 7)):
+            a = float(rng.uniform(0, 2 * math.pi))
+            d = r * 0.85 * math.sqrt(float(rng.uniform(0.15, 1.0)))
+            sz = float(rng.uniform(0.26, 0.50))
+            _box(out, mat, sz, sz * float(rng.uniform(0.7, 1.2)), sz * 0.8,
+                 (cx + d * math.cos(a), cy + d * math.sin(a), h * k + sz * 0.4 + 0.09),
+                 rot=(math.radians(float(rng.uniform(-18, 18))),
+                      math.radians(float(rng.uniform(-18, 18))),
+                      math.radians(float(rng.uniform(0, 90)))), name=name)
+
+
+def _bay(out, wall, fill, cx, cy, w, d, layers, name):
+    """A three-sided dressed-stone bay (open toward -Y) filled with SQUARED,
+    LEVEL layers of one grade of ore. Nothing leans, nothing slumps."""
+    for sgn in (-1.0, 1.0):
+        _box(out, wall, 0.26, d, 0.80, (cx + (w / 2.0) * sgn, cy, 0.40), name=name + "_wall")
+    _box(out, wall, w + 0.26, 0.26, 0.80, (cx, cy + d / 2.0, 0.40), name=name + "_wall")
+    for k in range(layers):
+        _box(out, fill, w - 0.14, d - 0.14, 0.17, (cx, cy, 0.09 + 0.17 * k), name=name + "_ore")
+
+
+def signature(objs, tier):
+    """THE MINE DIGS ROCK, AND YOU CAN SEE WHAT COMES OUT OF IT.
+
+    Content names the portal, the windlass and the headframe; nothing showed the
+    spoil or the ore. Wear tracks tier by COUNT, TIDINESS and COLOUR. Every prop
+    is behind the mouth face (y >= 0.1) and outside the 3.0 x 3.4 m opening, so
+    the front keep-clear, opening and plot-radius gates all still apply to it.
+      t1: a slumped spoil heap beside the scrape, a wicker basket, a pick hung on the east prop.
+      t2: a smaller spoil tip, a separate rust ore heap, a wheelbarrow.
+      t3: ore sorted by grade into two stone-walled bays, pit props racked square. No heap.
+    """
+    out = []
+    if tier == 1:
+        _heap(out, L.mat_solid("mine_spoil_1", SPOIL[1], 0.97, 0.0), -3.55, 2.20, 1.25, 4, 11, "sig_spoil")
+        tm = L.mat_solid("mine_timber_1", TIMBER[1], 0.92, 0.0)
+        _cyl(out, tm, 0.28, 0.42, (3.30, 0.90, 0.21), seg=10, name="sig_basket")
+        _box(out, tm, 0.06, 0.06, 1.15, (2.28, 0.15, 0.56), rot=(0.0, math.radians(-18.0), 0.0), name="sig_pick_haft")
+        _box(out, L.mat_solid("mine_iron_1", IRON, 0.55, 0.8), 0.42, 0.06, 0.07, (2.12, 0.15, 1.08), name="sig_pick_head")
+    elif tier == 2:
+        _heap(out, L.mat_solid("mine_spoil_2", SPOIL[2], 0.97, 0.0), -3.70, 0.95, 0.85, 3, 12, "sig_spoil")
+        _heap(out, L.mat_solid("mine_ore_2", ORE[2], 0.90, 0.0), 6.05, 0.90, 0.78, 3, 13, "sig_ore")
+        tm = L.mat_solid("mine_timber_2", TIMBER[2], 0.92, 0.0)
+        _box(out, tm, 0.72, 0.95, 0.20, (2.95, 0.55, 0.52), rot=(math.radians(8.0), 0.0, 0.0), name="sig_barrow_tray")
+        _box(out, tm, 0.72, 0.10, 0.20, (2.95, 0.10, 0.60), rot=(math.radians(8.0), 0.0, 0.0), name="sig_barrow_lip")
+        _cyl(out, tm, 0.26, 0.07, (2.95, 1.12, 0.26), rot=(0.0, math.radians(90.0), 0.0), seg=10, name="sig_barrow_wheel")
+        for sgn in (-1.0, 1.0):
+            _box(out, tm, 0.06, 0.80, 0.06, (2.95 + 0.30 * sgn, -0.10, 0.60), name="sig_barrow_handle")
+    else:
+        wall = L.mat_solid("mine_stone_3", STONE[3], 0.88, 0.0)
+        _bay(out, wall, L.mat_solid("mine_ore_3a", ORE[3], 0.90, 0.0), 6.00, 3.00, 1.40, 1.40, 4, "sig_bay_a")
+        _bay(out, wall, L.mat_solid("mine_ore_3b", ORE_B, 0.90, 0.0), 5.90, 4.60, 1.40, 1.40, 3, "sig_bay_b")
+        tm = L.mat_solid("mine_timber_3", TIMBER[3], 0.92, 0.0)
+        im = L.mat_solid("mine_iron_3", IRON, 0.55, 0.8)
+        for k in range(4):
+            for j in range(4 - k if k < 3 else 1):
+                _box(out, tm, 0.22, 2.40, 0.22, (-7.60 + 0.24 * (j - (3 - k) / 2.0), 1.90, 0.11 + 0.23 * k), name="sig_prop")
+        for yy in (1.2, 2.6):
+            _box(out, im, 0.95, 0.05, 0.05, (-7.60, yy, 0.62), name="sig_prop_band")
+    objs.extend(out)
+    return out
+
+
 def mine_t1(objs):
     pg = plug(objs, 1)
     po = portal(objs, 1)
+    sg = signature(objs, 1)
     return {"tier": 1, "plug": pg, "portal": po, "hoist": [], "lights": [],
-            "dress": po, "hut": [], "bins": []}
+            "dress": po + sg, "hut": [], "bins": [], "sig": sg}
 
 
 def mine_t2(objs):
@@ -408,8 +486,9 @@ def mine_t2(objs):
     ho = windlass(objs, 2)
     hu = hut(objs, 2)
     bn = bins(objs, 2, 1)
+    sg = signature(objs, 2)
     return {"tier": 2, "plug": pg, "portal": po, "hoist": ho, "lights": [],
-            "dress": hu + bn, "hut": hu, "bins": bn}
+            "dress": hu + bn + sg, "hut": hu, "bins": bn, "sig": sg}
 
 
 def mine_t3(objs):
@@ -419,8 +498,9 @@ def mine_t3(objs):
     hu = hut(objs, 3)
     bn = bins(objs, 3, 2)
     br, li = brazier(objs, 3)
+    sg = signature(objs, 3)
     return {"tier": 3, "plug": pg, "portal": po, "hoist": ho, "lights": li,
-            "dress": hu + bn + br, "hut": hu, "bins": bn}
+            "dress": hu + bn + br + sg, "hut": hu, "bins": bn, "sig": sg}
 
 
 BUILDERS = {"mine_t1": mine_t1, "mine_t2": mine_t2, "mine_t3": mine_t3}
@@ -438,6 +518,10 @@ def build(key, px, errs):
     dress = meta.pop("dress")
     hutg = meta.pop("hut")
     binsg = meta.pop("bins")
+    sigg = meta.pop("sig")
+    if not sigg:
+        errs.append("%s RED ON EMPTY: signature pass returned no props" % key)
+    meta["n_sig_obj"] = len(sigg)
     mn, mx, _ = G.world_bounds(objs)
     pmn, pmx, _ = G.world_bounds(portal_g)
     meta.update({

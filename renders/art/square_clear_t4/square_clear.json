@@ -1,0 +1,37 @@
+{
+ "well_t4_radius_m": 2.24,
+ "well_t4_zmin": 0.0,
+ "market_t4_dims": [
+  14.73,
+  9.3,
+  4.36
+ ],
+ "market_nearest_vertex_to_well_centre_m": 8.903,
+ "fountain_to_market_gap_m": 6.663,
+ "stall_carve_gap_to_fountain_m": 8.66,
+ "market_to_other_stall_carve_gaps_m": [
+  2.241,
+  13.64,
+  19.802,
+  14.177,
+  3.104
+ ],
+ "well_nav_carve_m": 2.2,
+ "well_t4_over_nav_carve_cm": 4.0,
+ "knight_height_m": 2.54,
+ "knight_feet_z": 0.0,
+ "checks": {
+  "sq_plan.png": {
+   "opaque_px": 1398780,
+   "border_alpha": 0.0
+  },
+  "sq_tq.png": {
+   "opaque_px": 868285,
+   "border_alpha": 0.0
+  },
+  "sq_side.png": {
+   "opaque_px": 39906,
+   "border_alpha": 0.0
+  }
+ }
+}

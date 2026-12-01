@@ -27652,3 +27652,6 @@ WORK_PLAN HUD row: U271 only if Mr. E answered tier-chip/caption sizing (U267/U2
 
 ## U273 STAND-DOWN (2026-11-30 17:52 -0600)
 WORK_PLAN HUD row (TTN#27): standing down, waiting on Mr. E re tier-chip/caption sizing (U267/U270). Project docs searched: no answer found. No Godot claim made; RUN_LOCK untouched (last line IDLE 17:47:48 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.
+
+## U274 STAND-DOWN (2026-11-30 18:53 -0600)
+WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption sizing (U267/U270). Project docs searched: no answer found. No Godot claim made; RUN_LOCK untouched (last line IDLE 18:48:39 -0600 chat bot). Open for Mr. E: (a) chip at 100/125% only, or (b) chip gets its own second Chronicle line.

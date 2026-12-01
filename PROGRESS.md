@@ -27701,3 +27701,9 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - town_buildings.hour_cries: +1 line in every tier x time-of-day slot (3 tiers x 4 = +12 lines, 72 -> 84). No new pool keys, no new data file. Added _note_c309.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; diff deletions are trailing-comma edits only); new lines under 100 chars.
 - Wiring: none new. hour_cries is still read by nothing; the existing pool simply has a seventh line per slot.
+
+## C-310 (01:30 CT 1 Dec) - content: e3po.tier_up_alt thickened 3 -> 4 per tier
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text.
+- e3po.tier_up_alt: +1 Commander line on each of the 12 growth tiers (+12 lines, 36 -> 48). No new pool keys, no new data file. Added _note_c310.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
+- Wiring: none new. tier_up_alt is still read by nothing; the existing pool simply has a fourth line per tier.

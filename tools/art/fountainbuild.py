@@ -22,6 +22,16 @@ import townbuild as TB
 TAU = math.pi * 2.0
 PAL = {1: TB.PAL[1], 2: TB.PAL[2], 3: TB.PAL[3], 4: dict(TB.PAL[3])}
 
+FONT = {
+    'A': ('010','101','111','101','101'), 'C': ('011','100','100','100','011'), 'D': ('110','101','101','101','110'),
+    'E': ('111','100','110','100','111'), 'F': ('111','100','110','100','100'), 'G': ('011','100','101','101','011'),
+    'H': ('101','101','111','101','101'), 'I': ('111','010','010','010','111'), 'K': ('101','101','110','101','101'),
+    'L': ('100','100','100','100','111'), 'M': ('101','111','111','101','101'), 'N': ('110','101','101','101','101'),
+    'O': ('010','101','101','101','010'), 'P': ('110','101','110','100','100'), 'R': ('110','101','110','101','101'),
+    'S': ('011','100','010','001','110'), 'T': ('111','010','010','010','010'), 'U': ('101','101','101','101','111'),
+    '.': ('000','000','000','000','010'),
+}
+
 
 def well_t4():
     P = TB.well_t3()                       # the cut-stone fountain, unchanged, is the centre
@@ -45,13 +55,44 @@ def well_t4():
                   rot=(0, 0, th + math.pi / 2))
         P.add(L.box(1.10, 0.34, 0.06), 'wood', loc=(rr * c, rr * s, 0.42), rot=(0, 0, th + math.pi / 2))
     # the plaque on a plinth, on the front axis: MEASURE THE GRAIN. COUNT THE FLASKS. KEEP THE DOOR.
-    P.add(L.box(0.86, 0.36, 0.28), 'stone', loc=(0.0, -1.80, 0.19))
-    P.add(L.box(0.74, 0.07, 0.34), 'iron', loc=(0.0, -1.78, 0.50), rot=(-0.38, 0.0, 0.0))   # bronze plate
-    for i in range(3):                                                                         # three lettered lines
-        P.add(L.box(0.56 - i * 0.05, 0.012, 0.025), 'stone2', loc=(0.0, -1.815 - 0.0, 0.57 - i * 0.075),
-              rot=(-0.38, 0.0, 0.0))
-    # the water throws higher: a jet from the finial, and four more arcs off the upper bowl
-    P.add(L.cone(0.034, 0.012, 0.55, 8), 'water', loc=(0, 0, 1.62))
+    # PASS 2: the three bars are now real letters (3x5 block font, bronze plate, pale raised glyphs).
+    P.add(L.box(1.16, 0.36, 0.28), 'stone', loc=(0.0, -1.80, 0.19))
+    P.add(L.box(1.04, 0.07, 0.42), 'iron', loc=(0.0, -1.78, 0.52), rot=(-0.38, 0.0, 0.0))   # bronze plate
+    ca, sa = math.cos(-0.38), math.sin(-0.38)
+    CELL = 0.013
+    for li, line in enumerate(("MEASURE THE GRAIN.", "COUNT THE FLASKS.", "KEEP THE DOOR.")):
+        adv = [0.030 if ch == ' ' else (0.026 if ch == '.' else 0.052) for ch in line]
+        u0 = -sum(adv) / 2.0
+        wrow = 0.135 - li * 0.135
+        for ch, ad in zip(line, adv):
+            glyph = FONT.get(ch)
+            if glyph:
+                for r, rowbits in enumerate(glyph):
+                    c = 0
+                    while c < 3:
+                        if rowbits[c] == '1':
+                            c2 = c
+                            while c2 + 1 < 3 and rowbits[c2 + 1] == '1':
+                                c2 += 1
+                            u = u0 + (c + c2 + 1) / 2.0 * CELL
+                            w = wrow + (2 - r) * CELL
+                            ly = -0.043
+                            P.add(L.box((c2 - c + 1) * CELL, 0.012, CELL), 'stone2',
+                                  loc=(u, -1.78 + ly * ca - w * sa * 0 + (-w * sa) * 1.0 - (0.0), 0.52 + ly * sa + w * ca),
+                                  rot=(-0.38, 0.0, 0.0))
+                            c = c2 + 1
+                        else:
+                            c += 1
+            u0 += ad
+    # the water throws higher and FULLER: a thick jet from the finial that blooms at the top, a fan of arcs
+    # falling from the bloom back to the upper bowl, and four more arcs off the upper bowl
+    P.raw(L.tube([(0, 0, 1.60), (0, 0, 1.85), (0, 0, 2.05), (0, 0, 2.17)], [0.060, 0.052, 0.040, 0.022], 10), 'water')
+    P.add(L.cone(0.16, 0.05, 0.10, 12), 'water', loc=(0, 0, 2.10))
+    for i in range(8):
+        th = TAU * i / 8 + 0.2
+        c, s = math.cos(th), math.sin(th)
+        arc = [(0.03 * c, 0.03 * s, 2.16), (0.22 * c, 0.22 * s, 2.12), (0.40 * c, 0.40 * s, 1.88), (0.50 * c, 0.50 * s, 1.50)]
+        P.raw(L.tube(arc, [0.022, 0.020, 0.018, 0.016], 7), 'water')
     for i in range(4):
         th = TAU * i / 4
         c, s = math.cos(th), math.sin(th)
@@ -63,6 +104,6 @@ def well_t4():
 ORDER = ("well_t1", "well_t2", "well_t3", "well_t4")
 BUILDERS = {"well_t1": TB.well_t1, "well_t2": TB.well_t2, "well_t3": TB.well_t3, "well_t4": well_t4}
 CANON = dict(TB.CANON)
-CANON["well_t4"] = ("The Fountain of the Square", 4, "Paved ring, four benches, lettered bronze plaque, the jet thrown higher.")
+CANON["well_t4"] = ("The Fountain of the Square", 4, "Paved ring, four benches, lettered bronze plaque (real letters), a fuller jet that blooms and falls.")
 GROWTH = "free"
 SHEET_TITLE = "BELLMIRE TOWN SQUARE - THE WELL, TIER 1 TO 4 (STAGE 5: THE FOUNTAIN OF THE SQUARE). ONE PIVOT, ONE CAMERA, ONE SCALE."

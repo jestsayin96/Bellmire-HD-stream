@@ -27856,6 +27856,11 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - _note_c320 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
 
+## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
+- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
+- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.
 ---
 ### D-S243 | 2026-12-01T14:14:53-06:00
 **Item**: Freeze audit (gates sweep)
@@ -27875,8 +27880,19 @@ renders/town_progression/ (overview_lv04, overview_lv08, overview_lv12, well_t4_
 Tool script: tools/_s244_town_progression.gd (extends SceneTree, follows _s177 pattern).
 Gates: green per S243 (1h ago), no game code changed. Dead data 5 — non-closeable.
 **Result**: 5 screenshots committed. Town visually distinct across tiers. Well T4 clears at L12.
-## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
-- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
-- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
-- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
-- Wiring: none new.
+## HUD stand-down 2026-12-01T14:56:46-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was RUNNING 2026-12-01T14:43:00-06:00 (QA tester) with no same-lane IDLE, so QA holds the lock: no Godot claim made. WORK_PLAN HUD row (TAKE THIS NEXT): 'No new HUD changes. Next: remaining HUD polish within freeze rules' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, lock not taken, nothing to release.
+
+## HUD stand-down 2026-12-01T15:54-06:00
+Fired on time (:52). RUN_LOCK last line was IDLE 2026-12-01T15:27:36-06:00 (game build), lock free. Claimed RUNNING 15:52:55-06:00 (HUD) for one headless parse gate only (--headless --quit-after 300): 0 SCRIPT ERROR, 0 Parse Error in my seven files. Released IDLE 2026-12-01T15:54:01-06:00 (HUD), about 1 min held. WORK_PLAN HUD row: 'No new HUD changes' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, no windowed render (nothing changed to look at).
+FYI for owner (not HUD): headless in W2 logs 'Failed loading resource res://assets/buildings/town_wall_t1.glb' via town.gd:1677 _show_wall_tier (economy.gd:178 check_town_level). Likely missing import cache in this worktree, not a HUD file.
+
+## Team-lead tick TTN#49 2026-12-01T15:58-06:00
+Merges (4):
+1. Hub H79 fast-forward (4c81768f) — CSS polish pass 4: reduced-motion, scrollbar-gutter, touch-action, accent-color, color-scheme. Cache-bust v25.
+2. Laptop S244 ort merge (0affa41d) — town progression screenshots (5 PNGs in renders/town_progression/) + tool script. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+3. Art S244-read ort merge (b619a0b1) — art lane review of town progression shots. Notes stale Chronicle (Lv2/Wall T1 on all three progression screenshots).
+4. Hud-ui stand-down docs ort merge (25455db4) — two HUD stand-down entries, parse gate clean, no code changes. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+Hub publish 62: gh-pages 82f77675, tree 3fd84ad7, style.css v25. 4 assertions PASS, post-verify PASS.
+Dead-data audit: 5 non-note unreferenced (steady). 5 guards PASS. No closeable candidates.
+Main ahead of origin/main by ~23 commits. Push remains supervisor's.

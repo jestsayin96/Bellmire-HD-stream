@@ -60,13 +60,33 @@
     5.24,
     7.33
    ],
+   "sig": {
+    "n": 12,
+    "lo": [
+     0.389,
+     -4.015,
+     -0.02
+    ],
+    "hi": [
+     3.19,
+     3.415,
+     1.02
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -3.009,
+     "front": 0.35,
+     "back": -0.25
+    },
+    "door_x": -0.02
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t1.glb",
-   "glb_bytes": 24516,
+   "glb_bytes": 44500,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 250836,
+     "opaque_px": 263507,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -74,11 +94,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 230635,
+     "opaque_px": 246940,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 15445,
+    "side": 21294
    },
    "mat_z": {
     "MI_Dirt": [
@@ -157,13 +181,33 @@
     5.5131,
     7.5883
    ],
+   "sig": {
+    "n": 41,
+    "lo": [
+     -0.46,
+     -4.149,
+     -0.005
+    ],
+    "hi": [
+     3.277,
+     3.344,
+     2.2
+    ],
+    "over": {
+     "east": 0.52,
+     "west": -2.297,
+     "front": 0.355,
+     "back": -0.45
+    },
+    "door_x": 1.293
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t2.glb",
-   "glb_bytes": 1074028,
+   "glb_bytes": 1143408,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 236341,
+     "opaque_px": 249519,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -171,11 +215,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 275198,
+     "opaque_px": 284474,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 17007,
+    "side": 23313
    },
    "mat_z": {
     "MI_Brick": [
@@ -270,13 +318,33 @@
     5.5131,
     7.5883
    ],
+   "sig": {
+    "n": 49,
+    "lo": [
+     0.291,
+     -4.139,
+     0.0
+    ],
+    "hi": [
+     3.327,
+     3.434,
+     1.51
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -3.047,
+     "front": 0.345,
+     "back": -0.36
+    },
+    "door_x": 1.293
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t3.glb",
-   "glb_bytes": 1443716,
+   "glb_bytes": 1519700,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 232968,
+     "opaque_px": 243818,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -284,11 +352,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 273135,
+     "opaque_px": 283771,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 14695,
+    "side": 18994
    },
    "mat_z": {
     "MI_Brick": [
@@ -445,6 +517,20 @@
    },
    "why": "content: low huts -> timber houses -> tall stone-footed houses"
   },
+  "ladder_separation": {
+   "ok": true,
+   "per_ladder": {
+    "t2_over_t3": 0.705,
+    "t1_over_t2": 0.505,
+    "gap_t1_t2": 4.572,
+    "gap_t2_t3": 3.862,
+    "shipped_reference": {
+     "a_t2_over_t3": 0.644,
+     "b_t2_over_t3": 0.705
+    }
+   },
+   "why": "height_ladder tests ORDER and FINDING TWELVE was correctly ordered and still read as one house. RED ON EMPTY only - the side-by-side sheet is the acceptance test and this number is the suspect."
+  },
   "t2_timber_read": {
    "ok": true,
    "per_tier": {
@@ -487,14 +573,84 @@
     ]
    },
    "why": "town.gd:2221 walks for Door_* to place the doorway"
+  },
+  "signature": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "objs": 12,
+     "over": {
+      "east": 0.57,
+      "west": -3.009,
+      "front": 0.35,
+      "back": -0.25
+     },
+     "moved_px": {
+      "front": 15445,
+      "side": 21294
+     },
+     "best": 21294,
+     "ok": true
+    },
+    "t2": {
+     "objs": 41,
+     "over": {
+      "east": 0.52,
+      "west": -2.297,
+      "front": 0.355,
+      "back": -0.45
+     },
+     "moved_px": {
+      "front": 17007,
+      "side": 23313
+     },
+     "best": 23313,
+     "ok": true
+    },
+    "t3": {
+     "objs": 49,
+     "over": {
+      "east": 0.57,
+      "west": -3.047,
+      "front": 0.345,
+      "back": -0.36
+     },
+     "moved_px": {
+      "front": 14695,
+      "side": 18994
+     },
+     "best": 18994,
+     "ok": true
+    }
+   },
+   "floor_px": 500,
+   "why": "people want to see what they pay for: a house must show someone lives there"
   }
  },
  "errors": [],
+ "chimney": {
+  "kit": [],
+  "authored": true
+ },
+ "ladder_layout": {
+  "x": {
+   "t1": -8.51,
+   "t2": -0.14,
+   "t3": 8.38
+  },
+  "widths": [
+   5.24,
+   5.51,
+   5.51
+  ],
+  "gap_m": 3.0,
+  "why": "derived from measured footprints; hardcoded slots crowded c"
+ },
  "ladder": {
   "stream": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 64278,
+   "opaque_px": 73719,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -502,7 +658,7 @@
   "second": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 65523,
+   "opaque_px": 70475,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -510,7 +666,7 @@
   "over": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 94315,
+   "opaque_px": 96436,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false

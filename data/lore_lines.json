@@ -12643,7 +12643,8 @@
         "kind": "flood",
         "lines": [
           "Second flood this season. The river's learned the way to my door.",
-          "Twice in one season. The marsh is courting us, and badly."
+          "Twice in one season. The marsh is courting us, and badly.",
+          "Flood again. I've started leaving the door open for it."
         ]
       },
       {
@@ -12652,7 +12653,8 @@
         "kind": "fire",
         "lines": [
           "Another fire. Another bucket line. Another bad week for thatch.",
-          "Second blaze this season. Someone's been careless, or the sky has."
+          "Second blaze this season. Someone's been careless, or the sky has.",
+          "Fire twice. The thatch has opinions about us."
         ]
       },
       {
@@ -12661,7 +12663,8 @@
         "kind": "drought",
         "lines": [
           "Dry again. The well-keeper's started talking to the bucket.",
-          "Second drought this season. The crops have given up apologising."
+          "Second drought this season. The crops have given up apologising.",
+          "Dry again. The well rope comes up shorter each week."
         ]
       },
       {
@@ -12670,7 +12673,8 @@
         "kind": "coldsnap",
         "lines": [
           "Cold snap twice in a season. Winter's moved in without asking.",
-          "The frost came back for its hat. And my pipes."
+          "The frost came back for its hat. And my pipes.",
+          "A second cold snap. The woodpile is a rumour now."
         ]
       },
       {
@@ -12679,7 +12683,8 @@
         "kind": "blight",
         "lines": [
           "Second blight this season. The turnips have started leaving notes.",
-          "Same black rot as before. We'd mourn it, but the mourning cost more."
+          "Same black rot as before. We'd mourn it, but the mourning cost more.",
+          "The blight is back in the same rows. We'll plant something else."
         ]
       },
       {
@@ -12688,7 +12693,8 @@
         "kind": "sickness",
         "lines": [
           "Sickness again. The apothecary's out of sage and patience.",
-          "Twice sick in a season. Even the chapel keeper's coughing."
+          "Twice sick in a season. Even the chapel keeper's coughing.",
+          "Sickness twice this season. Wash your hands and mind the well."
         ]
       },
       {
@@ -12697,7 +12703,8 @@
         "kind": "scarstorm",
         "lines": [
           "The scarstorm again. That scar has a temper.",
-          "Second scarstorm. My spoons are humming."
+          "Second scarstorm. My spoons are humming.",
+          "A second scar storm. The sky has a grudge, and a long memory."
         ]
       },
       {
@@ -12706,7 +12713,8 @@
         "kind": "earthquake",
         "lines": [
           "Another quake. The wallwright's started praying to the foundations.",
-          "Ground's shaken twice now. The mason says it's showing off."
+          "Ground's shaken twice now. The mason says it's showing off.",
+          "The ground shook twice. The cups walk across the shelf on their own."
         ]
       },
       {
@@ -12714,7 +12722,8 @@
         "n": 3,
         "lines": [
           "Three disasters in a row. Either we're cursed or we're dull.",
-          "Flood, fire, famine - the gods are working through a list."
+          "Flood, fire, famine - the gods are working through a list.",
+          "Disaster after disaster. We stopped being surprised on the second."
         ]
       },
       {
@@ -12722,7 +12731,8 @@
         "n": 10,
         "lines": [
           "Ten raids we've weathered. The wall has more scars than I do.",
-          "Ten raids, and Bellmire still stands. Stubborn, aren't we?"
+          "Ten raids, and Bellmire still stands. Stubborn, aren't we?",
+          "Ten raids. We've patched the wall more than we've painted it."
         ]
       },
       {
@@ -12730,7 +12740,8 @@
         "n": 25,
         "lines": [
           "Twenty-five raids. I've stopped flinching. I haven't stopped swearing.",
-          "The old gate's seen twenty-five raids. It deserves a medal."
+          "The old gate's seen twenty-five raids. It deserves a medal.",
+          "Twenty-five raids. The children play at raiders and always lose."
         ]
       },
       {
@@ -12738,7 +12749,8 @@
         "n": 3,
         "lines": [
           "Three raids running. They're getting bold - and so are we.",
-          "Third raid this week. My nerves have retired."
+          "Third raid this week. My nerves have retired.",
+          "Raids back to back. We sleep in our boots now."
         ]
       },
       {
@@ -12746,7 +12758,8 @@
         "n": 5,
         "lines": [
           "Quiet five days now. I don't trust it.",
-          "Peace for five days. The Commander's worried. That's how I know."
+          "Peace for five days. The Commander's worried. That's how I know.",
+          "Five quiet days. I keep looking at the horizon anyway."
         ]
       },
       {
@@ -12754,7 +12767,8 @@
         "n": 12,
         "lines": [
           "Twelve days of peace. The children are learning to be bored.",
-          "Nothing for a fortnight, near enough. Even the guards have run out of gossip."
+          "Nothing for a fortnight, near enough. Even the guards have run out of gossip.",
+          "Twelve days quiet. I've mended everything twice and I'm out of jobs."
         ]
       },
       {
@@ -12762,7 +12776,8 @@
         "n": 1,
         "lines": [
           "We grew too fast. The larder didn't get the memo.",
-          "More mouths, same loaf. Growth tastes thin."
+          "More mouths, same loaf. Growth tastes thin.",
+          "Growth is fine. Dinner for all of it is another matter."
         ]
       },
       {
@@ -12770,7 +12785,8 @@
         "n": 1,
         "lines": [
           "After the flood, a feast. It tastes better, I'll say that.",
-          "We danced on the ashes, and the ashes didn't mind."
+          "We danced on the ashes, and the ashes didn't mind.",
+          "The feast was thin, but we ate it together. That counted for plenty."
         ]
       },
       {
@@ -12778,7 +12794,8 @@
         "n": 1,
         "lines": [
           "We drink to the wall because the wall drank first.",
-          "The dancing's wilder after a raid. Nobody counts the stumbles."
+          "The dancing's wilder after a raid. Nobody counts the stumbles.",
+          "We buried the dead and then we sang. Both were honest work."
         ]
       },
       {
@@ -12786,7 +12803,8 @@
         "n": 2,
         "lines": [
           "That's two heroes this week. The gravedigger's asked for a raise.",
-          "Another hero down. The chapel keeper's run out of candles."
+          "Another hero down. The chapel keeper's run out of candles.",
+          "Two heroes fallen in a day. Pour a cup for each and get back to work."
         ]
       },
       {
@@ -12794,7 +12812,8 @@
         "n": 1,
         "lines": [
           "He came back! The same one we buried? No - another. It's confusing.",
-          "Last week we mourned her. Today she's on the ale bench. Bellmire!"
+          "Last week we mourned her. Today she's on the ale bench. Bellmire!",
+          "The one we mourned is back at the bench. Nobody asked how."
         ]
       },
       {
@@ -12802,7 +12821,8 @@
         "n": 1,
         "lines": [
           "No caravan this month. The merchants have forgotten us.",
-          "The road's empty. The smith has taken to stroking his anvil."
+          "The road's empty. The smith has taken to stroking his anvil.",
+          "No wagons, no news. We make do with what the cellar has."
         ]
       },
       {
@@ -12810,7 +12830,8 @@
         "n": 1,
         "lines": [
           "The caravan! Right when the bin was bare. I could kiss the oxen.",
-          "Grain on the road at last. Never been so pleased to see a merchant."
+          "Grain on the road at last. Never been so pleased to see a merchant.",
+          "The caravan came while the bins were empty. Nobody argued about prices."
         ]
       },
       {
@@ -12818,7 +12839,8 @@
         "n": 1,
         "lines": [
           "A town now. And yet my hens still look at me like I'm a hut.",
-          "Walls grew. Folk grew. The mud, alas, grows too."
+          "Walls grew. Folk grew. The mud, alas, grows too.",
+          "New tier, new walls. Same mud, though. The mud was here first."
         ]
       },
       {
@@ -12826,7 +12848,8 @@
         "n": 1,
         "lines": [
           "The Commander's in barracks. Don't worry. He never dies. He only sulks.",
-          "E3PO's resting. He'll be back, louder than ever."
+          "E3PO's resting. He'll be back, louder than ever.",
+          "The Commander's off the wall. We keep the watch ourselves till he's back."
         ]
       },
       {
@@ -12834,7 +12857,8 @@
         "n": 1,
         "lines": [
           "The Commander's back on the wall. I feel taller.",
-          "Back at his post, and not a scratch left. I'd swear he'd lie."
+          "Back at his post, and not a scratch left. I'd swear he'd lie.",
+          "The Commander's back and the wall feels sturdier. It's the same wall."
         ]
       }
     ],
@@ -12939,7 +12963,8 @@
         "bio": "Keeper of the chapel and the list of the fallen. Reads every name aloud, every morning, whether or not anyone listens.",
         "bark": [
           "The bell has no clapper and still it speaks.",
-          "Names read at dawn. Come and hear yours, later."
+          "Names read at dawn. Come and hear yours, later.",
+          "The list is long, but every name on it was read aloud."
         ],
         "morning": "Elspeth sweeping the chapel floor and reading yesterday's names.",
         "midday": "Elspeth hearing a confession in the doorway, hand on a nervous shoulder.",
@@ -12982,7 +13007,8 @@
         "bio": "Brewer of the thickest ale in the valley. Tastes every batch, swears he doesn't, and has not seen his own feet in years.",
         "bark": [
           "Ale! Thick enough to chew, strong enough to forget!",
-          "Mash, malt, and a cask I'll not sell you."
+          "Mash, malt, and a cask I'll not sell you.",
+          "Barley's in. Ale's brewing. Patience costs extra."
         ],
         "morning": "Bram stirring the mash with a paddle taller than a child.",
         "midday": "Bram rolling casks to the cart, grunting rhythm.",
@@ -13069,7 +13095,8 @@
         "bio": "Gravedigger. Cheerful in the way of men who have seen everything and still enjoy a pie. Talks to the graves; the graves have never complained.",
         "bark": [
           "One more for the plot. Sorry, one more for the pile.",
-          "Mind the wet earth. It's soft for a reason."
+          "Mind the wet earth. It's soft for a reason.",
+          "Spade's sharp and the ground is willing. Mind your step."
         ],
         "morning": "Wat marking out a fresh plot with string and a surly look.",
         "midday": "Wat eating his lunch on a headstone, apologising to it.",
@@ -13200,7 +13227,8 @@
         "bio": "Reed-cutter who knows every pool of the marsh by sound alone. Distrusts anyone who walks the soft ground confidently.",
         "bark": [
           "The marsh hums if you stand quiet.",
-          "Reeds for roofs, reeds for baskets, reeds for nothing."
+          "Reeds for roofs, reeds for baskets, reeds for nothing.",
+          "The reeds lean east when weather's coming. Listen to them."
         ],
         "morning": "Hob wading out at first light with a hooked knife and a bad back.",
         "midday": "Hob binding bundles with a speed that shames the guild clerks.",
@@ -23048,5 +23076,6 @@
   "_note_c314": "C-314 (1 Dec CT): townsfolk.trades morning/midday/evening/night +1 line per trade (28 trades, 112 lines, 4->5 each). Existing lists only; no new pool keys. Freeze: thickening only. Wiring: none new.",
   "_note_c315": "C315: townsfolk.cast barks +1 for all 10 cast (10 lines) and remember lines +1 for all 20 remember entries (20 lines). Existing lists only; no new keys. Freeze: thickening only.",
   "_note_c316": "C316: quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Existing lists only; no new keys. Freeze: thickening only.",
-  "_note_c318": "C318: events.monster_camps and events.bandit_camps +1 line each in appears_alt, while_alt, cleared_alt (+117 lines, 39 camps). Existing lists only; no new keys. Freeze: thickening only."
+  "_note_c318": "C318: events.monster_camps and events.bandit_camps +1 line each in appears_alt, while_alt, cleared_alt (+117 lines, 39 camps). Existing lists only; no new keys. Freeze: thickening only.",
+  "_note_c320": "C-320: townsfolk.remember pools +1 line each (24 -> 3 lines) and cast bark +1 for elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed (2 -> 3). Thickening only, no new keys except this note. Not wired."
 }

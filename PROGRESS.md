@@ -27802,3 +27802,9 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - data/lore_lines.json miniboss_feed.by_key.<key>.broken +1 line for 45 minibosses (4 -> 5). Plain text, no tokens, all under 100 chars, no duplicates, no floor counts. _note_c319 added (note key only, not wired). No new data file. phase2_words_alt2 untouched.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit).
 - Wiring: none new. Same keys, more lines.
+
+## C-320 (12:4x CT 1 Dec) - CONTENT: townsfolk memory lines thickened
+- Row: TTN#45 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.remember: +1 line in each of 24 entries (2 -> 3, +24). townsfolk.cast bark +1 for elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed (+4). All plain, under 100 chars, no floor counts.
+- _note_c320 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.

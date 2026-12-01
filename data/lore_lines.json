@@ -12732,7 +12732,8 @@
           "Trout, three coppers, and a free word of warning.",
           "Eels! Slippery as a clerk!",
           "My husband's river, my husband's fish. I just sell them.",
-          "Don't haggle with a woman who gutted a pike this morning."
+          "Don't haggle with a woman who gutted a pike this morning.",
+          "Pike, fresh. Ask me where it was caught and I'll lie."
         ],
         "morning": "Maud gutting trout on the landing stones, gulls already waiting.",
         "midday": "Maud shouting the day's catch to the market, voice like a rusty hinge.",
@@ -12753,14 +12754,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Maud, on the second flood: 'The river's pining for him. I can hear it from the stall.'"
+              "Maud, on the second flood: 'The river's pining for him. I can hear it from the stall.'",
+              "Maud, on the second flood: 'Twice the water up my steps. The fish came to me for once.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Maud, after ten raids: 'Ten times they came. Ten times my knife stayed sharp.'"
+              "Maud, after ten raids: 'Ten times they came. Ten times my knife stayed sharp.'",
+              "Maud, after ten raids: 'Ten raids. I still sell trout. Put that on a banner.'"
             ]
           }
         ]
@@ -12775,7 +12778,8 @@
           "Hit it hot, hit it true, hit it again.",
           "Don't touch the anvil. It's heavy and I'm proud.",
           "Nails, hinges, hooks - small iron, big town.",
-          "The scar eats spells. It tastes of nothing on steel."
+          "The scar eats spells. It tastes of nothing on steel.",
+          "Plough-blades, pot-handles, one good sword. Pick."
         ],
         "morning": "Tobyn raking the forge awake, soot to his elbows.",
         "midday": "Tobyn hammering at a glowing bar, ears long since ruined.",
@@ -12796,14 +12800,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Tobyn, on the second fire: 'Twice in a season. The forge feels slighted.'"
+              "Tobyn, on the second fire: 'Twice in a season. The forge feels slighted.'",
+              "Tobyn, on the second fire: 'Fire at the forge is family. Fire in town is rude.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Tobyn, after ten raids: 'Ten times I've sharpened the guard's spears. They bring them back dull.'"
+              "Tobyn, after ten raids: 'Ten times I've sharpened the guard's spears. They bring them back dull.'",
+              "Tobyn, after ten raids: 'Ten raids, ten bent spears. I mend the lot and hold my tongue.'"
             ]
           }
         ]
@@ -12815,7 +12821,8 @@
         "from_tier": 6,
         "bio": "Keeper of the chapel and the list of the fallen. Reads every name aloud, every morning, whether or not anyone listens.",
         "bark": [
-          "The bell has no clapper and still it speaks."
+          "The bell has no clapper and still it speaks.",
+          "Names read at dawn. Come and hear yours, later."
         ],
         "morning": "Elspeth sweeping the chapel floor and reading yesterday's names.",
         "midday": "Elspeth hearing a confession in the doorway, hand on a nervous shoulder.",
@@ -12836,14 +12843,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Elspeth, on the second flood: 'Water is patient. The chapel is more so.'"
+              "Elspeth, on the second flood: 'Water is patient. The chapel is more so.'",
+              "Elspeth, on the second flood: 'The water took the lower names. I wrote them again.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Elspeth, after ten raids: 'We've buried fewer than I feared. I thank the wall, and the Commander.'"
+              "Elspeth, after ten raids: 'We've buried fewer than I feared. I thank the wall, and the Commander.'",
+              "Elspeth, after ten raids: 'Ten raids. The morning list is shorter than I feared.'"
             ]
           }
         ]
@@ -12855,7 +12864,8 @@
         "from_tier": 4,
         "bio": "Brewer of the thickest ale in the valley. Tastes every batch, swears he doesn't, and has not seen his own feet in years.",
         "bark": [
-          "Ale! Thick enough to chew, strong enough to forget!"
+          "Ale! Thick enough to chew, strong enough to forget!",
+          "Mash, malt, and a cask I'll not sell you."
         ],
         "morning": "Bram stirring the mash with a paddle taller than a child.",
         "midday": "Bram rolling casks to the cart, grunting rhythm.",
@@ -12876,14 +12886,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Bram, on the second flood: 'Twice in a season, and the cellar still floats my ale. Hah!'"
+              "Bram, on the second flood: 'Twice in a season, and the cellar still floats my ale. Hah!'",
+              "Bram, on the second flood: 'Second flood. The ale was fine. The cellar had opinions.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Bram, after ten raids: 'Ten raids. My vats are the best-defended place in town.'"
+              "Bram, after ten raids: 'Ten raids. My vats are the best-defended place in town.'",
+              "Bram, after ten raids: 'Ten raids and the tap never ran dry. Call it courage.'"
             ]
           }
         ]
@@ -12896,7 +12908,8 @@
         "bio": "Bellmire's baker, up before dawn since she was twelve. Gives the burnt loaves to anyone who looks hungry and the good ones to anyone who looks rich.",
         "bark": [
           "Hot loaves! The bell may have no clapper but my oven rings true!",
-          "Bread for the Ford, bread for the road."
+          "Bread for the Ford, bread for the road.",
+          "Crusts for the poor, crumb for the rich. Same loaf."
         ],
         "morning": "Nell firing the oven before dawn, swearing at the flour sack.",
         "midday": "Nell sliding loaves from the peel, face red as the coals.",
@@ -12917,14 +12930,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Nell, on the second flood: 'Dough doesn't rise in a wet cellar. I've tested it.'"
+              "Nell, on the second flood: 'Dough doesn't rise in a wet cellar. I've tested it.'",
+              "Nell, on the second flood: 'Twice wet, twice baked again. The oven holds no grudge.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Nell, after ten raids: 'Ten raids and my oven's never gone cold. That's grit.'"
+              "Nell, after ten raids: 'Ten raids and my oven's never gone cold. That's grit.'",
+              "Nell, after ten raids: 'Ten raids. I fed the wall every one. Loaves hold a line, too.'"
             ]
           }
         ]
@@ -12936,7 +12951,8 @@
         "from_tier": 6,
         "bio": "Gravedigger. Cheerful in the way of men who have seen everything and still enjoy a pie. Talks to the graves; the graves have never complained.",
         "bark": [
-          "One more for the plot. Sorry, one more for the pile."
+          "One more for the plot. Sorry, one more for the pile.",
+          "Mind the wet earth. It's soft for a reason."
         ],
         "morning": "Wat marking out a fresh plot with string and a surly look.",
         "midday": "Wat eating his lunch on a headstone, apologising to it.",
@@ -12957,14 +12973,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Wat, on the second flood: 'Water in the graves. I'll not say what I think of that.'"
+              "Wat, on the second flood: 'Water in the graves. I'll not say what I think of that.'",
+              "Wat, on the second flood: 'Moved the graves uphill twice now. The dead are patient. I'm not.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Wat, after ten raids: 'Ten raids, and I buried fewer than I feared. Pity for business, joy for town.'"
+              "Wat, after ten raids: 'Ten raids, and I buried fewer than I feared. Pity for business, joy for town.'",
+              "Wat, after ten raids: 'Ten raids. Clean spade, few plots. A good year.'"
             ]
           }
         ]
@@ -12977,7 +12995,8 @@
         "bio": "Apothecary whose remedies mostly work, and whose bills always do. Keeps a green bottle on the top shelf that she has never been seen to open.",
         "bark": [
           "The green bottle is not for sale. Stop asking.",
-          "Fever, flux, or foolishness - I treat all three."
+          "Fever, flux, or foolishness - I treat all three.",
+          "A poultice, a draught, or a quiet word. Pay in coin."
         ],
         "morning": "Sibyl grinding herbs in a mortar the size of a head.",
         "midday": "Sibyl measuring drops with a trembling, practised spoon.",
@@ -12998,14 +13017,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Sibyl, on the second sickness: 'I told the Chief it would come back. Do I get thanks? Never.'"
+              "Sibyl, on the second sickness: 'I told the Chief it would come back. Do I get thanks? Never.'",
+              "Sibyl, on the second sickness: 'Twice in a season. Boil your water. I'll not say it thrice.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Sibyl, after ten raids: 'Ten raids, a hundred bandages. The green bottle remains full.'"
+              "Sibyl, after ten raids: 'Ten raids, a hundred bandages. The green bottle remains full.'",
+              "Sibyl, after ten raids: 'Ten raids. I ran out of linen before I ran out of patience.'"
             ]
           }
         ]
@@ -13018,7 +13039,8 @@
         "bio": "Guardsman at the gate. Idolises the Commander so thoroughly he salutes the Commander's boots.",
         "bark": [
           "The Commander sees all. The Commander sees me. Stand straight.",
-          "Stay behind the line, citizen."
+          "Stay behind the line, citizen.",
+          "Gate closes at the bell. I do not bend it."
         ],
         "morning": "Godric taking the morning watch with a yawn and a spear.",
         "midday": "Godric standing at the gate, face stern, stomach complaining.",
@@ -13039,14 +13061,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Godric, on the second fire: 'Twice in a season, and the gate's still standing. Gods bless stone.'"
+              "Godric, on the second fire: 'Twice in a season, and the gate's still standing. Gods bless stone.'",
+              "Godric, on the second fire: 'Two fires, one gate. I held the line and the bucket.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Godric, after ten raids: 'Ten raids and not one past me. The Commander noticed. He nodded.'"
+              "Godric, after ten raids: 'Ten raids and not one past me. The Commander noticed. He nodded.'",
+              "Godric, after ten raids: 'Ten raids. I stood where I was told. The Commander saw.'"
             ]
           }
         ]
@@ -13058,7 +13082,8 @@
         "from_tier": 1,
         "bio": "Reed-cutter who knows every pool of the marsh by sound alone. Distrusts anyone who walks the soft ground confidently.",
         "bark": [
-          "The marsh hums if you stand quiet."
+          "The marsh hums if you stand quiet.",
+          "Reeds for roofs, reeds for baskets, reeds for nothing."
         ],
         "morning": "Hob wading out at first light with a hooked knife and a bad back.",
         "midday": "Hob binding bundles with a speed that shames the guild clerks.",
@@ -13079,14 +13104,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Hob, on the second flood: 'The water knows my name. I'd rather it forgot.'"
+              "Hob, on the second flood: 'The water knows my name. I'd rather it forgot.'",
+              "Hob, on the second flood: 'The marsh came to town. It's lost, poor thing.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Hob, after ten raids: 'Ten raids, and none found my hut. That's craft.'"
+              "Hob, after ten raids: 'Ten raids, and none found my hut. That's craft.'",
+              "Hob, after ten raids: 'Ten raids. They never learned the soft ground. I never taught them.'"
             ]
           }
         ]
@@ -13099,7 +13126,8 @@
         "bio": "Innkeeper of the only inn that matters. Has heard every hero's boast and settled every hero's tab, usually twice.",
         "bark": [
           "The stew has a name. I won't tell you what it is.",
-          "Tab's on the slate. The slate remembers."
+          "Tab's on the slate. The slate remembers.",
+          "Beds upstairs, stew below. The stairs are honest."
         ],
         "morning": "Agnes changing the straw and sweeping up what the night left.",
         "midday": "Agnes ladling stew for a table of hungry delvers.",
@@ -13120,14 +13148,16 @@
             "when": "disaster_repeat_season",
             "n": 2,
             "lines": [
-              "Agnes, on the second flood: 'My cellar's a pond. My drinkers are fish.'"
+              "Agnes, on the second flood: 'My cellar's a pond. My drinkers are fish.'",
+              "Agnes, on the second flood: 'Second flood. The slate stayed dry. That's what matters.'"
             ]
           },
           {
             "when": "raid_survived_total",
             "n": 10,
             "lines": [
-              "Agnes, after ten raids: 'Ten raids, and nobody's broken a window I couldn't bill.'"
+              "Agnes, after ten raids: 'Ten raids, and nobody's broken a window I couldn't bill.'",
+              "Agnes, after ten raids: 'Ten raids, and every broken stool is on the slate.'"
             ]
           }
         ]
@@ -22804,5 +22834,6 @@
   "_note_c310": "C-310 / town-first, Freeze thickening: e3po.tier_up_alt now FOUR lines per growth tier (+12 lines, 36 -> 48), one added to each of the 12 tier names. No new pool keys; the older _note under tier_up_alt is untouched. Same plain Commander voice; Crossing is make-do, City in all but Charter is glass and paved. Dead until wired, on purpose. READ BY: nothing yet.",
   "_note_c311": "C-311 / town-first, Freeze thickening: e3po.tier_up_alt2 now FIVE lines per growth tier (+12 lines, 48 -> 60), one added to each of the 12 tier names. No new pool keys; the _note under tier_up_alt2 is untouched. Same plain Commander voice; Crossing is a lone lantern, City in all but Charter is paved. Dead until wired, on purpose. READ BY: nothing yet.",
   "_note_c312": "C-312 (1 Dec): town_life crier +6, market +6, growth +12 (24 lines; 82/81/81 -> 88/87/93). Appended to the existing lists, same string shape and plain voice. Freeze: thickening only, no new pool keys. Additive; dead until wired.",
-  "_note_c314": "C-314 (1 Dec CT): townsfolk.trades morning/midday/evening/night +1 line per trade (28 trades, 112 lines, 4->5 each). Existing lists only; no new pool keys. Freeze: thickening only. Wiring: none new."
+  "_note_c314": "C-314 (1 Dec CT): townsfolk.trades morning/midday/evening/night +1 line per trade (28 trades, 112 lines, 4->5 each). Existing lists only; no new pool keys. Freeze: thickening only. Wiring: none new.",
+  "_note_c315": "C315: townsfolk.cast barks +1 for all 10 cast (10 lines) and remember lines +1 for all 20 remember entries (20 lines). Existing lists only; no new keys. Freeze: thickening only."
 }

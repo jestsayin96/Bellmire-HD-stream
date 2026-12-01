@@ -27743,3 +27743,9 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - townsfolk.trades: morning/midday/evening/night +1 line for each of 28 trades (4 -> 5 each): 112 lines. Existing lists only; no new pool keys, no new data file. Added _note_c314.
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 113 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates, no floor counts.
 - Wiring: none new. Same keys, more lines.
+
+## C-315 (1 Dec, CT) - content: townsfolk cast barks and remember lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town life text (named cast, the thinnest live pools: 1-2 line barks and single-line remember entries).
+- townsfolk.cast[*].bark +1 for all 10 cast (10 lines). townsfolk.cast[*].remember[*].lines +1 for all 20 entries (disaster_repeat_season, raid_survived_total): 20 lines. 30 lines total. Existing lists only; no new pool keys, no new data file. Added _note_c315.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive; file round-trips byte-identical before the edit); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.

@@ -1,4 +1,14 @@
 ## D-S225 — 2026-11-30 19:10 CT — freeze re-audit: no closeable items, standing-order backlog clear
+
+## D234 — Freeze audit (game build, 04:08 CT 1 Dec 2026)
+- Headless parse: 0 SCRIPT ERROR, 0 Parse Error
+- OFFFLOOR_VERDICT OK 0/2128 (home, 4 floors, 6919 frames, 0 INPROP, 0 MON_INPROP)
+- TWITCH_PARSE OK (8 checks)
+- DELVE_TEST OK (9001 frames, floor 2, capped)
+- Townwalk: timed out at 180s (consistent with prior QA reports)
+- Dead data: 4 non-closeable keys in lore_lines.json (lord_intros_alt, unique_intros_alt, shadow_hall, onramp) — all content-lane files, not game build owned
+- Standing orders (a)(b) confirmed done in prior cycles
+- 0 code changes
 - Freeze re-audit (3rd consecutive): dead-data steady at 3 (shadow_hall, onramp, phase2_words_alt2).
   shadow_hall needs guild+morality system (System 44), onramp needs new-player pipeline (Systems 14-17),
   phase2_words_alt2 is intentionally dead (comment-only at delve.gd:4460). None closeable.
@@ -5737,3 +5747,6 @@ No code changed. No commit. Lock released at 17:15 CT.
 ### U275 - 2026-12-01T02:54:36-06:00 (HUD, STOOD DOWN)
 WORK_PLAN HUD row has no concrete item ("remaining HUD polish items"); Freeze = closing/thickening only; tier-chip/caption sizing (U267/U270) still awaits Mr. E. Headless parse: 0 SCRIPT ERROR/Parse Error. No Godot windowed claim, RUN_LOCK untouched (QA IDLE 02:53:28-06:00), no code changed.
 **Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+## HUD stand-down 2026-12-01T07:53-06:00
+WORK_PLAN HUD row: no concrete item. Town band (U217/U251) already shipped in feed_hud/hud_dock/ui_theme. No Godot claim, no RUN_LOCK change, no code changes.

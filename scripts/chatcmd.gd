@@ -267,6 +267,16 @@ const MOUTH_OPEN := [
     "There is room. !delve to go with them.",
     "A place is open. !delve to go with them.",
 ]
+## B281: the head of the dungeon-mouth line - the count and the name list. Same two arguments in the
+## same order as the line it replaces: the true count, then the names `_bits_cut` kept. Each head is at
+## most 27 characters with a two-digit count - the length of the fixed head it replaces - so the
+## MOUTH_BUDGET worst case (27 + 278 + 1 + 25 = 331 of 440) does not move. Every line keeps
+## "the dungeon mouth" and the count in brackets: tools/_b11_muster.gd reads "(1)" and "(2)".
+const MOUTH_HEAD := [
+    "At the dungeon mouth (%d): %s.",
+    "By the dungeon mouth (%d): %s.",
+    "The dungeon mouth (%d): %s.",
+]
 ## B272: the oath line `!enlist` answers a new hero with. Each takes the same six arguments in the
 ## same order as the line it replaces (name, a/an, species, class, species blurb, class blurb).
 ## Every variant keeps one of the phrases snapshot_pub.gd CHRON_RULES files under "town" -
@@ -549,6 +559,22 @@ const ARMOUR_WEARS := [
     "%s wears %s  |  %s, %s (tier %d)  |  AC %d",
     "%s is armoured in %s  |  %s, %s (tier %d)  |  AC %d",
     "%s is clad in %s  |  %s, %s (tier %d)  |  AC %d",
+]
+## B279: `!armour` for a hero with no named piece. Same arguments in the same order as the line it
+## replaces: name, the tier name the sheet prints, AC. Plain, and it still gives the number.
+const ARMOUR_BARE := [
+    "%s wears %s  |  AC %d",
+    "%s is dressed in %s  |  AC %d",
+    "%s has on %s  |  AC %d",
+]
+
+## B280: the head of `!catchup` once the Chronicle holds a day on the hero. Same arguments in the same
+## order as the line it replaces: name, oldest day. The head length is measured at run time, so the
+## row budget follows whichever one is drawn.
+const CATCHUP_SINCE := [
+    "%s, since day %d: ",
+    "%s, from day %d: ",
+    "%s, back to day %d: ",
 ]
 
 ## picks one line from a pool at random; instant, no state
@@ -1095,7 +1121,7 @@ func _muster(user_id: String) -> String:
         names.append(nm if nm != "" else "someone")
         if String(uids[i]) == user_id:
             mine = i
-    var out := "At the dungeon mouth (%d): %s." % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
+    var out := _pick(MOUTH_HEAD) % [uids.size(), _bits_cut(names, MOUTH_BUDGET)]
     if mine >= 0 and mine < LINE_WORDS.size():
         out += " You are %s in line." % LINE_WORDS[mine]
     elif mine >= 0:
@@ -1475,7 +1501,7 @@ func _armour_line(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     var ap := Gear.armour_piece(Gear.armour_id(h))
     if ap.is_empty():
-        return "%s wears %s  |  AC %d" % [h["name"], roster.armour_name(h), roster.armour_class(h)]
+        return _pick(ARMOUR_BARE) % [h["name"], roster.armour_name(h), roster.armour_class(h)]
     return _pick(ARMOUR_WEARS) % [
         h["name"], ap["name"], _band(String(ap.get("rarity", "common"))),
         ap.get("tier_name", "cloth"), int(ap.get("tier", h.get("armour", 0))), roster.armour_class(h)]
@@ -2298,7 +2324,7 @@ static func _catchup_deeds(name: String, mine: Array, budget: int) -> String:
     # the oldest line the Chronicle still holds on them - how far back "since" reaches
     var day := int((mine[mine.size() - 1] as Dictionary).get("day", 0))
     if day >= 1:
-        head = "%s, since day %d: " % [name, day]
+        head = _pick(CATCHUP_SINCE) % [name, day]
     var keep: Array = []
     var used := head.length()
     for i in idx:

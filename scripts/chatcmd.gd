@@ -550,6 +550,13 @@ const ARMOUR_WEARS := [
     "%s is armoured in %s  |  %s, %s (tier %d)  |  AC %d",
     "%s is clad in %s  |  %s, %s (tier %d)  |  AC %d",
 ]
+## B279: `!armour` for a hero with no named piece. Same arguments in the same order as the line it
+## replaces: name, the tier name the sheet prints, AC. Plain, and it still gives the number.
+const ARMOUR_BARE := [
+    "%s wears %s  |  AC %d",
+    "%s is dressed in %s  |  AC %d",
+    "%s has on %s  |  AC %d",
+]
 
 ## picks one line from a pool at random; instant, no state
 static func _pick(pool: Array) -> String:
@@ -1475,7 +1482,7 @@ func _armour_line(user_id: String) -> String:
     var h := roster.get_hero(user_id)
     var ap := Gear.armour_piece(Gear.armour_id(h))
     if ap.is_empty():
-        return "%s wears %s  |  AC %d" % [h["name"], roster.armour_name(h), roster.armour_class(h)]
+        return _pick(ARMOUR_BARE) % [h["name"], roster.armour_name(h), roster.armour_class(h)]
     return _pick(ARMOUR_WEARS) % [
         h["name"], ap["name"], _band(String(ap.get("rarity", "common"))),
         ap.get("tier_name", "cloth"), int(ap.get("tier", h.get("armour", 0))), roster.armour_class(h)]

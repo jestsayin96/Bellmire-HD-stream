@@ -60,13 +60,33 @@
     6.44,
     10.55
    ],
+   "sig": {
+    "n": 12,
+    "lo": [
+     0.544,
+     -5.625,
+     -0.02
+    ],
+    "hi": [
+     3.79,
+     5.025,
+     1.02
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -3.764,
+     "front": 0.35,
+     "back": -0.25
+    },
+    "door_x": 0.0
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_d_t1.glb",
-   "glb_bytes": 24764,
+   "glb_bytes": 44956,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 207003,
+     "opaque_px": 214975,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -74,11 +94,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 245599,
+     "opaque_px": 254068,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 9997,
+    "side": 11821
    },
    "mat_z": {
     "MI_Dirt": [
@@ -157,13 +181,33 @@
     8.2498,
     11.8522
    ],
+   "sig": {
+    "n": 41,
+    "lo": [
+     0.005,
+     -6.281,
+     -0.005
+    ],
+    "hi": [
+     4.645,
+     3.65,
+     2.2
+    ],
+    "over": {
+     "east": 0.52,
+     "west": -4.13,
+     "front": 0.355,
+     "back": -2.276
+    },
+    "door_x": 2.255
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_d_t2.glb",
-   "glb_bytes": 1506496,
+   "glb_bytes": 1575948,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 222080,
+     "opaque_px": 231726,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -171,11 +215,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 263749,
+     "opaque_px": 269984,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 12560,
+    "side": 17043
    },
    "mat_z": {
     "MI_Brick": [
@@ -270,13 +318,33 @@
     8.2498,
     11.8522
    ],
+   "sig": {
+    "n": 51,
+    "lo": [
+     0.895,
+     -6.271,
+     0.0
+    ],
+    "hi": [
+     4.695,
+     4.04,
+     1.51
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -5.02,
+     "front": 0.345,
+     "back": -1.886
+    },
+    "door_x": 2.255
+   },
    "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_d_t3.glb",
-   "glb_bytes": 1620836,
+   "glb_bytes": 1699172,
    "shots": {
     "front": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 244461,
+     "opaque_px": 255911,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
@@ -284,11 +352,15 @@
     "side": {
      "w": 1024,
      "h": 1024,
-     "opaque_px": 299005,
+     "opaque_px": 309736,
      "border_alpha": 0.0,
      "blank": false,
      "clipped": false
     }
+   },
+   "sig_px": {
+    "front": 13988,
+    "side": 15288
    },
    "mat_z": {
     "MI_Brick": [
@@ -501,6 +573,58 @@
     ]
    },
    "why": "town.gd:2221 walks for Door_* to place the doorway"
+  },
+  "signature": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "objs": 12,
+     "over": {
+      "east": 0.57,
+      "west": -3.764,
+      "front": 0.35,
+      "back": -0.25
+     },
+     "moved_px": {
+      "front": 9997,
+      "side": 11821
+     },
+     "best": 11821,
+     "ok": true
+    },
+    "t2": {
+     "objs": 41,
+     "over": {
+      "east": 0.52,
+      "west": -4.13,
+      "front": 0.355,
+      "back": -2.276
+     },
+     "moved_px": {
+      "front": 12560,
+      "side": 17043
+     },
+     "best": 17043,
+     "ok": true
+    },
+    "t3": {
+     "objs": 51,
+     "over": {
+      "east": 0.57,
+      "west": -5.02,
+      "front": 0.345,
+      "back": -1.886
+     },
+     "moved_px": {
+      "front": 13988,
+      "side": 15288
+     },
+     "best": 15288,
+     "ok": true
+    }
+   },
+   "floor_px": 500,
+   "why": "people want to see what they pay for: a house must show someone lives there"
   }
  },
  "errors": [],
@@ -544,7 +668,7 @@
   "stream": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 68091,
+   "opaque_px": 65154,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -552,7 +676,7 @@
   "second": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 72068,
+   "opaque_px": 68740,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false
@@ -560,7 +684,7 @@
   "over": {
    "w": 1024,
    "h": 532,
-   "opaque_px": 106365,
+   "opaque_px": 102263,
    "border_alpha": 0.0,
    "blank": false,
    "clipped": false

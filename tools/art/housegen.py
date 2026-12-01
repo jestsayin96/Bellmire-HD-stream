@@ -984,6 +984,24 @@ def gates(tiers):
     dm = {t: tiers[t].get("doors", []) for t in tiers}
     okd = all(len(v) >= 1 for v in dm.values())
     red("door_marker", okd, {"per_tier": dm, "why": "town.gd:2221 walks for Door_* to place the doorway"})
+
+    # 8. SIGNATURE: every tier carries sig_ props, they stay inside the plot margin
+    # (side/back <= 0.6 m, front <= 0.36 m beyond the body), and a with/without
+    # render moves >= SIG_FLOOR_PX pixels through the front or side camera.
+    # RED ON EMPTY: no sig objects = -1 = red.
+    sg = {}; oks = True
+    for t, mm in tiers.items():
+        s = mm.get("sig") or {}
+        px = mm.get("sig_px") or {}
+        best = max(px.values()) if px else -1
+        ov = s.get("over") or {}
+        inside = bool(ov) and ov["east"] <= SIG_SIDE + 1e-3 and ov["west"] <= SIG_SIDE + 1e-3 \
+            and ov["back"] <= SIG_BACK + 1e-3 and ov["front"] <= SIG_FRONT + 1e-3
+        good = s.get("n", 0) >= 3 and inside and best >= SIG_FLOOR_PX
+        sg[t] = {"objs": s.get("n", 0), "over": ov, "moved_px": px, "best": best, "ok": good}
+        oks = oks and good
+    red("signature", oks, {"per_tier": sg, "floor_px": SIG_FLOOR_PX,
+        "why": "people want to see what they pay for: a house must show someone lives there"})
     return g
 
 # ---------------------------------------------------------------- render
@@ -1074,6 +1092,150 @@ def check_png(path):
     return {"w": w, "h": h, "opaque_px": opaque, "border_alpha": round(border, 4),
             "blank": opaque == 0, "clipped": border > 0.02}
 
+# ---------------------------------------------------------------- SIGNATURE PASS
+# 1 Dec 2026, art lane. Houses are 61 of the 66 buildings and the only family
+# with no signature. A HOUSE IS WHERE SOMEONE LIVES: wood for the hearth, water
+# at the door, a line of washing, a bed of herbs. Wear tracks tier by MATERIAL,
+# COUNT and TIDINESS: t1 strewn and make-do, t2 stacked and in use, t3 racked
+# off the ground and edged in stone. All procedural, KIT_MAT_NAMES only, so
+# _dress() textures them. Everything is named sig_* so the gate can hide it.
+# Props stay on the SIDE and BACK of the body (<= 0.6 m beyond the body AABB,
+# inside the plot margin) and <= 0.36 m in FRONT - the carriageway rule.
+SIG_FLOOR_PX = 500
+NOSIG = flag("--nosig")
+SIG_SIDE, SIG_BACK, SIG_FRONT = 0.6, 0.6, 0.36
+
+def cyl(name, r, h, c, m, axis="z", seg=10, r2=None):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=seg,
+                          radius1=r, radius2=(r if r2 is None else r2), depth=h)
+    bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); o.data.materials.append(m); o.location = c
+    if axis == "x":
+        o.rotation_euler[1] = math.pi / 2
+    elif axis == "y":
+        o.rotation_euler[0] = math.pi / 2
+    bpy.context.collection.objects.link(o)
+    return o
+
+def rbox(name, size, c, m, rot=(0.0, 0.0, 0.0)):
+    o = box(name, size, c, m); o.rotation_euler = rot; return o
+
+def _door_x():
+    bpy.context.view_layer.update()
+    xs = []
+    for o in meshes():
+        if "Door_" in o.name and o.data.vertices:
+            xs.append(sum((o.matrix_world @ v.co).x for v in o.data.vertices) / len(o.data.vertices))
+    return sum(xs) / len(xs) if xs else 0.0
+
+def add_signature(t, m):
+    if NOSIG:
+        return
+    lo, hi = m["lo"], m["hi"]
+    E, W_, F, B = hi[0], lo[0], lo[1], hi[1]
+    Wd = _door_x(); Ym = (F + B) * 0.5
+    wood, wear, dirt = mat("MI_WoodTrim"), mat("MI_WoodTrim_Wear"), mat("MI_Dirt")
+    iron, stone, plast = mat("MI_MetalOrnaments"), mat("MI_RockTrim"), mat("MI_Plaster")
+    vine, grass = mat("MI_Vine"), mat("MI_Grass")
+    n0 = set(meshes())
+    sc = min(1.0, (E - W_) / 8.0)
+    def cx(o):
+        return max(W_ + 0.45, min(E - 0.45, Wd + o * sc))
+    X = E + 0.26                         # centre line of the east strip
+    if t == "t1":
+        # strewn logs, a bucket, a leaning hurdle and a midden: nothing tidy
+        for i, (dx, dy, ln) in enumerate([(-0.08, 1.55, 1.25), (0.18, 1.45, 1.00),
+                                          (-0.10, 2.95, 1.10), (0.16, 3.20, 0.85)]):
+            cyl("sig_log_%d" % i, 0.11, ln, (X + dx, F + dy, 0.11), wear, axis="y", seg=8)
+        cyl("sig_log_top", 0.10, 1.0, (X + 0.04, F + 1.5, 0.31), wear, axis="y", seg=8)
+        cyl("sig_bucket", 0.15, 0.30, (cx(+0.9), F - 0.16, 0.15), wear, r2=0.19)
+        cyl("sig_bucket_hoop", 0.17, 0.04, (cx(+0.9), F - 0.16, 0.24), iron, r2=0.17)
+        yh = min(Ym + 1.2, B - 1.2)
+        rbox("sig_hurdle", (0.07, 1.6, 1.05), (X + 0.02, yh, 0.50), wear, rot=(0.0, -0.22, 0.0))
+        for k, dy in enumerate((-0.7, 0.7)):
+            box("sig_hurdle_stake_%d" % k, (0.07, 0.07, 1.0), (X - 0.05, yh + dy, 0.50), wood)
+        box("sig_midden", (0.62, 1.1, 0.14), (X, B - 0.8, 0.07), dirt)
+        box("sig_midden_heap", (0.45, 0.55, 0.24), (X - 0.02, B - 0.8, 0.14), dirt)
+    elif t == "t2":
+        # a stacked woodpile with end stakes, a bench and a lidded barrel at the
+        # door, and a washing line with five cloths: all in use, all tidy enough
+        for layer, (cnt, z) in enumerate(((9, 0.12), (8, 0.34), (7, 0.56))):
+            for i in range(cnt):
+                y = F + 0.55 + 0.25 * i + (0.125 if layer == 1 else 0.25 if layer == 2 else 0.0)
+                cyl("sig_wood_%d_%d" % (layer, i), 0.11, 0.52, (X, y, z), wood, axis="x", seg=8)
+        for k, y in enumerate((F + 0.42, F + 0.55 + 0.25 * 8 + 0.15)):
+            box("sig_wood_stake_%d" % k, (0.08, 0.08, 0.85), (X, y, 0.42), wear)
+        yb = F - 0.19
+        box("sig_bench_top", (1.30, 0.32, 0.07), (cx(-1.6), yb, 0.43), wood)
+        for k, dx in enumerate((-0.55, 0.55)):
+            box("sig_bench_leg_%d" % k, (0.09, 0.26, 0.40), (cx(-1.6) + dx, yb, 0.20), wood)
+        cyl("sig_barrel", 0.27, 0.72, (cx(+1.3), F - 0.07, 0.36), wood, seg=12, r2=0.27)
+        for k, z in enumerate((0.18, 0.54)):
+            cyl("sig_barrel_hoop_%d" % k, 0.285, 0.05, (cx(+1.3), F - 0.07, z), iron, seg=12)
+        cyl("sig_barrel_lid", 0.25, 0.04, (cx(+1.3), F - 0.07, 0.74), wear, seg=12)
+        y0 = Ym + 0.8; y1 = min(y0 + 2.8, B - 0.5)
+        for k, y in enumerate((y0, y1)):
+            box("sig_post_%d" % k, (0.10, 0.10, 2.2), (X, y, 1.10), wood)
+        box("sig_line", (0.03, y1 - y0, 0.03), (X, (y0 + y1) / 2, 2.02), wear)
+        for k in range(5):
+            yy = y0 + 0.28 + (y1 - y0 - 0.5) * k / 4.0
+            box("sig_cloth_%d" % k, (0.03, 0.34 + 0.07 * (k % 3), 0.75 - 0.08 * (k % 2)),
+                (X, yy, 1.62), plast)
+    else:
+        # t3: stone-edged herb beds, a roofed rack with the wood OFF THE GROUND,
+        # planters either side of the door, a hooped barrel on a stone plinth
+        yb0 = Ym + 0.6; yb1 = min(yb0 + 3.4, B - 0.4); L = max(1.0, yb1 - yb0); yc = (yb0 + yb1) / 2
+        for k, sx in enumerate((-0.21, 0.21)):
+            box("sig_bed_edge_%d" % k, (0.08, L, 0.28), (X + sx, yc, 0.14), stone)
+        for k, yy in enumerate((yb0, yb1)):
+            box("sig_bed_end_%d" % k, (0.50, 0.08, 0.28), (X, yy, 0.14), stone)
+        box("sig_bed_soil", (0.34, L - 0.08, 0.22), (X, yc, 0.11), dirt)
+        nv = max(3, int(L / 0.36))
+        for i in range(nv):
+            yy = yb0 + 0.2 + (L - 0.4) * i / max(1, nv - 1)
+            box("sig_herb_%d" % i, (0.22, 0.24, 0.26 + 0.07 * (i % 3)), (X, yy, 0.34), vine)
+        r0 = F + 0.5
+        for k in range(3):
+            box("sig_rack_foot_%d" % k, (0.50, 0.22, 0.20), (X, r0 + 0.05 + 0.95 * k, 0.10), stone)
+        for layer, (cnt, z) in enumerate(((8, 0.31), (7, 0.53), (6, 0.75))):
+            for i in range(cnt):
+                y = r0 + 0.1 + 0.25 * i + (0.125 if layer == 1 else 0.25 if layer == 2 else 0.0)
+                cyl("sig_rackwood_%d_%d" % (layer, i), 0.11, 0.50, (X, y, z), wood, axis="x", seg=8)
+        for k, (sx, yy) in enumerate(((-0.27, r0), (0.27, r0), (-0.27, r0 + 2.1), (0.27, r0 + 2.1))):
+            box("sig_rack_post_%d" % k, (0.08, 0.08, 1.45), (X + sx, yy, 0.725), wood)
+        box("sig_rack_roof", (0.60, 2.4, 0.06), (X, r0 + 1.05, 1.48), wood)
+        for k, sx in enumerate((-1.15, 1.15)):
+            box("sig_planter_%d" % k, (0.42, 0.28, 0.34), (cx(sx), F - 0.16, 0.17), stone)
+            box("sig_planter_bush_%d" % k, (0.34, 0.22, 0.30), (cx(sx), F - 0.16, 0.48), vine)
+        box("sig_plinth", (0.70, 0.56, 0.10), (cx(+2.2), F - 0.06, 0.05), stone)
+        cyl("sig_barrel", 0.27, 0.72, (cx(+2.2), F - 0.06, 0.46), wood, seg=12)
+        for k, z in enumerate((0.28, 0.64)):
+            cyl("sig_barrel_hoop_%d" % k, 0.285, 0.05, (cx(+2.2), F - 0.06, z), iron, seg=12)
+    new = [o for o in meshes() if o not in n0]
+    bpy.context.view_layer.update()
+    slo = [1e9] * 3; shi = [-1e9] * 3
+    for o in new:
+        for c in o.bound_box:
+            w = o.matrix_world @ __import__("mathutils").Vector(c)
+            for i in range(3):
+                slo[i] = min(slo[i], w[i]); shi[i] = max(shi[i], w[i])
+    m["sig"] = {"n": len(new), "lo": [round(v, 3) for v in slo], "hi": [round(v, 3) for v in shi],
+                "over": {"east": round(shi[0] - E, 3), "west": round(W_ - slo[0], 3),
+                         "front": round(F - slo[1], 3), "back": round(shi[1] - B, 3)},
+                "door_x": round(Wd, 3)}
+
+def moved_px(pa, pb, thr=0.03):
+    import numpy as np
+    arrs = []
+    for pth in (pa, pb):
+        img = bpy.data.images.load(pth, check_existing=False)
+        img.colorspace_settings.name = 'Non-Color'
+        w, h = img.size
+        arrs.append(np.array(img.pixels[:], dtype=np.float32).reshape(h, w, 4))
+        bpy.data.images.remove(img)
+    return int((np.abs(arrs[0] - arrs[1]).max(axis=2) > thr).sum())
+
 # ---------------------------------------------------------------- main
 BUILDERS = {"t1": build_t1, "t2": build_t2, "t3": build_t3}
 
@@ -1089,6 +1251,7 @@ def main():
         m["doors"] = door_names()
         m["height"] = round(m["hi"][2] - m["lo"][2], 4)
         m["footprint"] = [round(m["hi"][0]-m["lo"][0], 4), round(m["hi"][1]-m["lo"][1], 4)]
+        add_signature(t, m)
         tiers[t] = m
         if not NOGLB:
             dest = os.path.join(OUTDIR, "town_house_%s_%s.glb" % (SHAPE, t))
@@ -1111,6 +1274,17 @@ def main():
             c = aim_camera("c_%s" % tag, m["lo"], m["hi"], az, el)
             p = shoot(os.path.join(RDIR, "%shouse_%s_%s_%s.png" % (TAG, SHAPE, t, tag)), c)
             m.setdefault("shots", {})[tag] = check_png(p)
+            sigs = [o for o in meshes() if o.name.startswith("sig_")]
+            if sigs:
+                for o in sigs:
+                    o.hide_render = True
+                pw = shoot(os.path.join(RDIR, "_sig_without.png"), c)
+                m.setdefault("sig_px", {})[tag] = moved_px(p, pw)
+                for o in sigs:
+                    o.hide_render = False
+                os.remove(pw)
+            else:
+                m.setdefault("sig_px", {})[tag] = -1
         REPORT["tiers"][t] = {k: v for k, v in m.items() if k != "mat_z"}
         REPORT["tiers"][t]["mat_z"] = m["mat_z"]
 

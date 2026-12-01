@@ -1722,3 +1722,40 @@ Synced LORE_FROZEN in app.js with the thicker pools already present in lore_line
 - Hostile-name mock (LORE_FROZEN_MOCK) intact and unaffected.
 
 ### Delta (app.js +93 LORE_FROZEN lines ~9KB, index.html cache-bust, NOTES.md +this entry)
+---
+
+## H68 — LORE_FROZEN thickening: Commander E3PO +4 event pools
+
+**Date**: 2026-12-01
+**Source**: data/lore_lines.json (authoritative source, already on main).
+**Freeze compliance**: Thickening only — expanding an existing lore chapter (E3PO)
+with more of its own categories. No new tabs, no new features, no new rendering logic.
+
+### What changed
+The Commander (E3PO) lore chapter previously displayed only 3 of its 20+ categories.
+Added 4 event-driven pools from lore_lines.json:
+- **e3po raid**: 92 lines. What the Commander says when a raid comes.
+- **e3po disaster**: 92 lines. What the Commander says when disaster strikes.
+- **e3po festival**: 84 lines. What the Commander says when a festival begins.
+- **e3po night_watch**: 36 lines. What the Commander says during the night watch.
+- Total: +304 new lore lines (~21KB).
+- loreE3po() sets array: 3→7 entries (intro, says, town_talk + raid, disaster, festival, night_watch).
+- `LORE_SRC_SHA`: `h67_lore_thicken_onset_townlife` → `h68_e3po_lore_thicken`.
+- `index.html`: `app.js?v=29` → `app.js?v=30`.
+
+### How the rendering works
+- loreE3po() iterates the sets array and calls renderLorePool() for each.
+- renderLorePool() uses `day-of-epoch % pool.length` to pick lines.
+- Adding 4 new sets reuses the existing rendering path with zero code changes.
+- Each new pool renders identically to intro/says/town_talk — el() + textContent.
+
+### Security
+- No new rendering code. All 304 new strings are page-owned literals in LORE_FROZEN.
+- All values reach DOM through existing el() + textContent path.
+- innerHTML count unchanged at 2 page-owned sites (:259, :305).
+- CSP meta unchanged. No new origins.
+- Braces balanced. Parentheses balanced.
+- Hostile-name mock (LORE_FROZEN_MOCK) intact and unaffected.
+- No snapshot field used as URL/src/href/style.
+
+### Delta (app.js +304 LORE_FROZEN lines ~21KB, index.html cache-bust, NOTES.md +this entry)

@@ -7273,73 +7273,85 @@
         "'Two planks and a rope. I have defended less and been thanked for it.'",
         "'A ford is a decision. Somebody made it here. I shall see it kept.'",
         "'Nothing to take yet. That will not stop anyone trying.'",
-        "'A cookfire and a wet dog. It is a start, and I have started worse.'"
+        "'A cookfire and a wet dog. It is a start, and I have started worse.'",
+        "'One lantern on a post. I will take the first watch and see if it holds.'"
       ],
       "Hamlet": [
         "'A well, a pen, a lean-to. People who build a well mean to drink from it for years.'",
         "'Smoke at dawn. I like a place that wakes up on purpose.'",
         "'The children have found the ford. Someone ought to show them where it ends.'",
-        "'A hamlet. I shall learn the dogs by name first. They are the real watch.'"
+        "'A hamlet. I shall learn the dogs by name first. They are the real watch.'",
+        "'Someone has patched the roof twice. People who patch mean to stay.'"
       ],
       "The Guild Post": [
         "'A stamp on a ledger. It will outlast the first three heroes, I expect.'",
         "'The door has a bell on it. Good. I want to hear who comes in.'",
         "'A board for notices, and nobody yet to read them. That changes.'",
-        "'Sign here, bleed there. I shall tell the recruits about the second part.'"
+        "'Sign here, bleed there. I shall tell the recruits about the second part.'",
+        "'The ledger has a lock now. A town that locks its book trusts itself less and its trade more.'"
       ],
       "Village": [
         "'A green, a well, a fence line. Something is worth walking round at night now.'",
         "'Forty chimneys. I counted twice because I did not believe the first.'",
         "'A village keeps a watch because it has bread worth stealing.'",
-        "'I know the names on every door. That is the thing a wall cannot do.'"
+        "'I know the names on every door. That is the thing a wall cannot do.'",
+        "'A baker, a smith, a path worn to both. I know where to stand.'"
       ],
       "Market Day": [
         "'Scales on every stall. I shall learn which ones lie.'",
         "'Coin changes hands and so does trouble. I stand where I can see both.'",
         "'The caravan masters ask for me by name now. I did not ask for that.'",
-        "'Market day. Loud, crowded, and not one cart unguarded. Good.'"
+        "'Market day. Loud, crowded, and not one cart unguarded. Good.'",
+        "'A drover owes me a favour and a goat. I have not decided which to collect.'"
       ],
       "The Chapel": [
         "'The bell has a rope and the rope has a boy. That is a bell with a future.'",
         "'A roof for the dead and a pew for the tired. Both will be used.'",
         "'The priest asked for a guard on the door. I said the door was already guarded.'",
-        "'Candles in the window. Somebody will see them from the road and know the way.'"
+        "'Candles in the window. Somebody will see them from the road and know the way.'",
+        "'Somebody swept the steps before dawn. I did not ask who. I will leave them to it.'"
       ],
       "Craft Row": [
         "'The row smells of hot iron and fresh bread. I would defend either.'",
         "'A glassblower, a cooper, a smith. Everything a siege needs, and nobody planning one.'",
         "'Apprentices run between the shops. Quick feet. I will use them.'",
-        "'Honest work, three streets of it. I know what a raider sees.'"
+        "'Honest work, three streets of it. I know what a raider sees.'",
+        "'The signs are painted. A shop that paints its sign has stopped worrying about next week.'"
       ],
       "The Garrison": [
         "'Whitewash on the barracks. Somebody was proud of this. Good.'",
         "'A yard, a rack of spears, a roster. The Watch has a home now and a bad habit of staying in it.'",
         "'Drill at dawn, stew at noon. A garrison runs on two things and I have both.'",
-        "'Real beds. I shall pretend not to notice who sleeps in them.'"
+        "'Real beds. I shall pretend not to notice who sleeps in them.'",
+        "'New boots on the stair and a full rack by the door. The Watch is not short of anything now.'"
       ],
       "Market Town": [
         "'Cloth, salt, iron, wine. The road brings all of it and a few things we did not order.'",
         "'There is a toll house now. Even the thieves complain about the prices.'",
         "'The inn has a second floor. Somebody has money to spend on sleeping.'",
-        "'Painted shopfronts. A town that paints its doors expects to be around.'"
+        "'Painted shopfronts. A town that paints its doors expects to be around.'",
+        "'Two inns and a rival for each. That is how I know the town is real.'"
       ],
       "The First Wall": [
         "'Mortar still wet in the north run. I walked it anyway.'",
         "'The gate has a name. A town names the things it means to keep.'",
         "'Masons on the scaffold, bells on the hour. This is what a promise looks like built.'",
-        "'The wall is not high. It is not for height. It is for the people inside knowing where it stops.'"
+        "'The wall is not high. It is not for height. It is for the people inside knowing where it stops.'",
+        "'The first stone is set at the gate. I stood by it until the mason waved me off.'"
       ],
       "Walled Town": [
         "'Banners on the towers, lamps on the wall. We have been seen from the road for a mile.'",
         "'A garrison, a gate, a market, a bell. The pieces fit. I do not say that lightly.'",
         "'The wall will be tested. That is what it is for. The gate is ready.'",
-        "'Good stone, good timber, good people. I would not trade the set.'"
+        "'Good stone, good timber, good people. I would not trade the set.'",
+        "'Torches at every tower. A raider counts them and goes the long way round.'"
       ],
       "City in all but Charter": [
         "'Glass in the windows and lamps in the streets. The charter can take its time.'",
         "'Seven bells now, and every one rung on time. That is a city in my book.'",
         "'I held the ford when there was no wall. I hold it now with all of this behind me. It is better.'",
-        "'Whatever the clerks call it, the gate is the same gate. The door is kept.'"
+        "'Whatever the clerks call it, the gate is the same gate. The door is kept.'",
+        "'Paved from gate to bell. The mud has been moved and nobody misses it.'"
       ]
     }
   },
@@ -22628,5 +22640,6 @@
   "_note_c305": "C-305: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for ferryman, fishwife, reed_cutter, farmer, well_keeper, herder, baker, miller (3 -> 4). Existing keys only. Plain text, no tokens.",
   "_note_c306": "C-306: townsfolk.trades.<trade>.morning/midday/evening/night +1 line each for guild_clerk, carter, smith, brewer, chandler, weaver, innkeeper, chapel_keeper (3 -> 4). Existing keys only. Plain text, no tokens.",
   "_note_c308": "C-308 / town-first, Freeze thickening: district_life now FOUR lines per district per tier (+24 lines, 72 -> 96), one added to every slot. No new pool keys. Same plain voice; tier 1 patched, tier 3 paid for. Dead until wired, on purpose. READ BY: nothing yet.",
-  "_note_c310": "C-310 / town-first, Freeze thickening: e3po.tier_up_alt now FOUR lines per growth tier (+12 lines, 36 -> 48), one added to each of the 12 tier names. No new pool keys; the older _note under tier_up_alt is untouched. Same plain Commander voice; Crossing is make-do, City in all but Charter is glass and paved. Dead until wired, on purpose. READ BY: nothing yet."
+  "_note_c310": "C-310 / town-first, Freeze thickening: e3po.tier_up_alt now FOUR lines per growth tier (+12 lines, 36 -> 48), one added to each of the 12 tier names. No new pool keys; the older _note under tier_up_alt is untouched. Same plain Commander voice; Crossing is make-do, City in all but Charter is glass and paved. Dead until wired, on purpose. READ BY: nothing yet.",
+  "_note_c311": "C-311 / town-first, Freeze thickening: e3po.tier_up_alt2 now FIVE lines per growth tier (+12 lines, 48 -> 60), one added to each of the 12 tier names. No new pool keys; the _note under tier_up_alt2 is untouched. Same plain Commander voice; Crossing is a lone lantern, City in all but Charter is paved. Dead until wired, on purpose. READ BY: nothing yet."
 }

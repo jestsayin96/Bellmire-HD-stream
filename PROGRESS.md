@@ -27714,3 +27714,9 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Open for team lead: name a concrete HUD item (file + defect) in the next TAKE THIS NEXT, else HUD keeps standing down. Older unowned finding still on record: feed_hud classify admits tavern lines at pri=1 (lowest) - say the word if you want that taken.
 
 - HUD 2026-12-01 00:54 -06:00: STOOD DOWN. WORK_PLAN HUD row = 'remaining HUD polish items' (no concrete item; Freeze = closing only). Town level/progress display already live (UiTheme.town_progress via feed_hud). Headless --quit-after 300 on hud-ui: 0 SCRIPT/Parse errors (unrelated town_wall_t1.glb load error from economy/town, not HUD-owned). No Godot windowed claim; RUN_LOCK untouched. hud-ui is ahead 1/behind 1 (origin 20b99932 docs-only WORK_PLAN sync); not rebased.
+
+## C-311 (02:30 CT 1 Dec) - content: e3po.tier_up_alt2 thickened 4 -> 5 per tier
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text.
+- e3po.tier_up_alt2: +1 Commander line on each of the 12 growth tiers (+12 lines, 48 -> 60). No new pool keys, no new data file. Added _note_c311.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
+- Wiring: none new. tier_up_alt2 is still read by nothing; the existing pool simply has a fifth line per tier.

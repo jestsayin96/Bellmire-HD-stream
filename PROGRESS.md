@@ -1,3 +1,11 @@
+S227 - 2026-11-30 21:1x CT - ACTION-QUEUE POLLING VERIFIED COMPLETE (GAME BUILD)
+- Row: TTN#30 GAME BUILD -> "action-queue polling". Supervisor order #2 (sup-nov27-2340).
+- hub_actions.gd ALREADY FULLY IMPLEMENTED (S169, 10,313 chars): polls public.hub_actions every 5 s, translates 10 kinds (wear/dye/sell/buy/respec/reroll/specialize/party_invite/party_join/party_leave) through town.chat_line, never bypasses a chat rule. sell is refused with words (counter buys on stream). Missing table degrades quietly (closed -> retry every 300 s). Wired into town.gd at L595-598.
+- Schema: docs/hub/hub_actions_schema.sql (H33+H33b fix). Hub web: app.js L6612-6640 inserts/reads rows.
+- HUB_ACTIONS_TEST OK 16 of 16. Headless parse 0 errors. TWITCH_PARSE OK 8/8.
+- Standing order items 1-3 all complete (death model, action-queue polling, snapshot 15s). Both one-liners (a) party_frames MAX_ROWS=Roster.PARTY_CAP and (b) chat.solo_ask wiring done.
+- 0 code changes this session. Merge origin/main resolved (PROGRESS.md, WORK_PLAN.md conflicts).
+
 C-307 - 2026-11-30 20:4x CT - TOWNSFOLK TRADE ROUTINE POOLS THICKENED, FINAL TWELVE (CONTENT)
 - Row: TTN#30 CONTENT -> "continue thickening remaining trade pools". The Freeze: closing and thickening only.
 - townsfolk.trades: +48 lines, +1 per slot (morning/midday/evening/night, 3 -> 4) for gravedigger, apothecary, mason, cooper, tanner, stabler, scribe, glassblower, wallwright, crier, guardsman, bellkeeper. All 28 trades now at 4 per slot.
@@ -27681,3 +27689,15 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Headless --quit-after 300 on bellmire-hud: 0 SCRIPT ERROR / 0 Parse Error (only MI_*.tres invalid-UID warnings). Windowed renders from 82023e2d stand (LV8@150 worst case clean).
 - Lock: RUNNING/IDLE written twice, both inside :52-:07, released 20:55:13-06:00.
 - Team lead: please merge hud-ui 82023e2d and tick U274.
+
+## C-308 (21:3x CT 30 Nov) - content: district_life thickened 3 -> 4 per slot
+- TAKE THIS NEXT gave no open content item (C-307 closed the 28 trades; Freeze = closing and thickening only). Per standing order 3 took backlog 1, town growth text.
+- town_buildings.district_life: +1 line in every district x tier slot (8 districts x 3 tiers = +24 lines, 72 -> 96). No new pool keys, no new data file. Added _note_c308.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only); new lines under 100 chars.
+- Wiring: none new. district_life is still read by nothing; the existing pool simply has a fourth line per slot.
+
+## C-309 (00:25 CT 1 Dec) - content: hour_cries thickened 6 -> 7 per slot
+- TAKE THIS NEXT gave no open content item (C-307 closed the 28 trades; Freeze = closing and thickening only). Per standing order 3 took backlog 1, town growth text.
+- town_buildings.hour_cries: +1 line in every tier x time-of-day slot (3 tiers x 4 = +12 lines, 72 -> 84). No new pool keys, no new data file. Added _note_c309.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; diff deletions are trailing-comma edits only); new lines under 100 chars.
+- Wiring: none new. hour_cries is still read by nothing; the existing pool simply has a seventh line per slot.

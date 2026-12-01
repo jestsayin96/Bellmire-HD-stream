@@ -501,6 +501,189 @@ def lit_box(objs, x, y, z, rz, w=0.72, h=1.05):
 
 
 # -------------------------------------------------------------- the three tiers
+
+# ---------------------------------------------------------------------------
+# SIGNATURE PASS (1 Dec 2026, art lane). A CHAPEL IS WHERE THE SICK ARE LAID
+# AND THE DEAD ARE KEPT, AND HOW READY IT IS FOR EITHER. The chapel is the
+# healer's landmark (ROLE_LANDMARK.healer) and carries System 14's grave round,
+# yet no tier showed a cot, a bier or a herb. Wear tracks tier by MATERIAL and
+# READINESS: t1 a straw cot thrown down, a spoil heap with the spade left in it;
+# t2 a plank bier on trestles, herbs drying on a rack, a hooped rain-barrel;
+# t3 a cut-stone bier under linen with two candles, a stone font, stone-edged
+# herb beds. Graves are NOT meshed (town.gd builds them outside the plot).
+# Coordinates below are FINAL-frame (street wall y = -7); `_Y` converts.
+# ---------------------------------------------------------------------------
+SIG_STONE = (0.40, 0.38, 0.35)
+SIG_EARTH = (0.17, 0.12, 0.075)
+SIG_LINEN = (0.70, 0.66, 0.55)
+SIG_HERB = (0.10, 0.20, 0.07)
+SIG_HERBDRY = (0.30, 0.27, 0.10)
+SIG_STRAW = (0.50, 0.40, 0.17)
+SIG_WOOL = (0.30, 0.28, 0.30)
+SIG_WATER = (0.07, 0.12, 0.20)
+
+
+class _Sig(object):
+    def __init__(self, objs, dy):
+        self.objs, self.dy, self.group = objs, dy, []
+
+    def add(self, name, vf, mat):
+        o = L.make(name, vf[0], vf[1], mat)
+        self.objs.append(o)
+        self.group.append(o)
+
+    def box(self, name, mat, sx, sy, sz, x, y, z, rz=0.0, rx=0.0, ry=0.0):
+        # x, y, z = CENTRE of the box in final-frame coordinates.
+        v, f = L.box(sx, sy, sz)
+        self.add(name, (L.xform(v, loc=(x, y - self.dy, z), rot=(rx, ry, rz)), f), mat)
+
+    def cone(self, name, mat, r1, r2, h, x, y, z=0.0, seg=12, rot=(0, 0, 0)):
+        v, f = L.cone(r1, r2, h, seg=seg)
+        self.add(name, (L.xform(v, loc=(x, y - self.dy, z), rot=rot), f), mat)
+
+    def ell(self, name, mat, rx, ry, rz, x, y, z, seg=12, rings=7):
+        v, f = L.sphere(rx, ry, rz, seg=seg, rings=rings)
+        self.add(name, (L.xform(v, loc=(x, y - self.dy, z)), f), mat)
+
+
+def _spade(s, x, y, tier, lean=0.35):
+    mw = L.mat_solid("sig_wood_t%d" % tier, TIMBER[tier], 0.85, 0.0)
+    mi = L.mat_solid("sig_spade_iron", (0.22, 0.21, 0.20), 0.5, 0.6)
+    s.box("sig_spade_haft", mw, 0.045, 0.045, 1.15, x, y, 0.58, rx=lean)
+    s.box("sig_spade_blade", mi, 0.20, 0.03, 0.26, x, y - 0.02 - 0.58 * math.sin(lean) * 0.0, 0.14, rx=lean)
+
+
+def _bier(s, x, y, tier, stone=False, length=1.95):
+    mw = L.mat_solid("sig_bier_t%d" % tier, SIG_STONE if stone else TIMBER[tier],
+                     0.85 if not stone else 0.9, 0.0)
+    ml = L.mat_solid("sig_linen_t%d" % tier, SIG_LINEN, 0.95, 0.0)
+    h = 0.50
+    for dyy in (-length * 0.35, length * 0.35):
+        if stone:
+            s.box("sig_bier_block", mw, 0.70, 0.22, h, x, y + dyy, h / 2.0)
+        else:
+            for dxx in (-0.28, 0.28):
+                s.box("sig_trestle_leg", mw, 0.07, 0.07, h, x + dxx, y + dyy, h / 2.0)
+            s.box("sig_trestle_bar", mw, 0.64, 0.06, 0.06, x, y + dyy, 0.18)
+    s.box("sig_bier_top", mw, 0.74, length, 0.10 if stone else 0.05, x, y, h + 0.05 if stone else h + 0.025)
+    top = h + (0.10 if stone else 0.05)
+    # a body wrapped in linen: long low mound with a head
+    s.box("sig_shroud", ml, 0.50, length * 0.78, 0.16, x, y - 0.02, top + 0.08)
+    s.ell("sig_shroud_head", ml, 0.13, 0.15, 0.11, x, y + length * 0.78 / 2.0 - 0.08, top + 0.20)
+
+
+def _cot(s, x, y, tier):
+    ms = L.mat_solid("sig_straw", SIG_STRAW, 0.95, 0.0)
+    mb = L.mat_solid("sig_blanket", SIG_WOOL, 0.95, 0.0)
+    s.box("sig_cot_straw", ms, 0.80, 1.85, 0.12, x, y, 0.06, rz=0.10)
+    s.box("sig_cot_blanket", mb, 0.66, 1.05, 0.07, x + 0.04, y - 0.30, 0.15, rz=0.16)
+    s.ell("sig_cot_roll", ms, 0.20, 0.14, 0.10, x - 0.06, y + 0.72, 0.17)
+
+
+def _bucket(s, x, y, tier):
+    mw = L.mat_solid("sig_bucket_t%d" % tier, TIMBER[tier], 0.85, 0.0)
+    mi = L.mat_solid("sig_spade_iron", (0.22, 0.21, 0.20), 0.5, 0.6)
+    s.cone("sig_bucket", mw, 0.16, 0.20, 0.30, x, y)
+    s.cone("sig_bucket_hoop", mi, 0.185, 0.185, 0.03, x, y, 0.12)
+
+
+def _earth_heap(s, x, y, big, tier):
+    me = L.mat_solid("sig_earth", SIG_EARTH, 0.97, 0.0)
+    # bottoms sit ON the ground (z = rz) and the long axis runs along y so the
+    # heap stays inside the plot beside the nave wall.
+    if big:
+        s.ell("sig_heap", me, 0.42, 0.80, 0.30, x, y, 0.30, seg=14, rings=8)
+        s.ell("sig_heap2", me, 0.28, 0.36, 0.18, x, y + 0.95, 0.18)
+    else:
+        s.ell("sig_heap", me, 0.38, 0.55, 0.17, x, y, 0.17)
+
+
+def _herb_rack(s, x, y, tier):
+    mw = L.mat_solid("sig_wood_t%d" % tier, TIMBER[tier], 0.85, 0.0)
+    mh = L.mat_solid("sig_herbdry", SIG_HERBDRY, 0.95, 0.0)
+    mg = L.mat_solid("sig_herb", SIG_HERB, 0.95, 0.0)
+    for sx in (-0.95, 0.95):
+        s.box("sig_rack_post", mw, 0.08, 0.08, 1.70, x + sx, y, 0.85)
+    s.box("sig_rack_rail", mw, 2.05, 0.07, 0.07, x, y, 1.66)
+    for k in range(6):
+        hx = x - 0.80 + k * 0.32
+        m = mg if k % 3 == 1 else mh
+        v, f = L.cone(0.045, 0.12, 0.46, seg=8)
+        s.add("sig_herb_bundle", (L.xform(v, loc=(hx, y - s.dy, 1.19)), f), m)
+
+
+def _barrel(s, x, y, tier):
+    mw = L.mat_solid("sig_wood_t%d" % tier, TIMBER[tier], 0.85, 0.0)
+    mi = L.mat_solid("sig_spade_iron", (0.22, 0.21, 0.20), 0.5, 0.6)
+    mw2 = L.mat_solid("sig_water", SIG_WATER, 0.15, 0.0)
+    s.cone("sig_barrel", mw, 0.36, 0.34, 0.90, x, y)
+    for z in (0.14, 0.62):
+        s.cone("sig_barrel_hoop", mi, 0.372, 0.372, 0.035, x, y, z)
+    s.cone("sig_barrel_water", mw2, 0.30, 0.30, 0.02, x, y, 0.885)
+
+
+def _font(s, x, y, tier):
+    ms = L.mat_solid("sig_stone", SIG_STONE, 0.9, 0.0)
+    mw = L.mat_solid("sig_water", SIG_WATER, 0.15, 0.0)
+    s.cone("sig_font_foot", ms, 0.30, 0.30, 0.10, x, y)
+    s.cone("sig_font_stem", ms, 0.20, 0.17, 0.62, x, y, 0.10)
+    s.cone("sig_font_bowl", ms, 0.30, 0.52, 0.22, x, y, 0.72, seg=16)
+    s.cone("sig_font_water", mw, 0.44, 0.44, 0.02, x, y, 0.91, seg=16)
+
+
+def _bed(s, x, y, sx, sy, tier):
+    ms = L.mat_solid("sig_stone", SIG_STONE, 0.9, 0.0)
+    me = L.mat_solid("sig_earth", SIG_EARTH, 0.97, 0.0)
+    mg = L.mat_solid("sig_herb", SIG_HERB, 0.95, 0.0)
+    t, h = 0.12, 0.30
+    s.box("sig_bed_edge", ms, sx, t, h, x, y - sy / 2.0 + t / 2.0, h / 2.0)
+    s.box("sig_bed_edge", ms, sx, t, h, x, y + sy / 2.0 - t / 2.0, h / 2.0)
+    s.box("sig_bed_edge", ms, t, sy - 2 * t, h, x - sx / 2.0 + t / 2.0, y, h / 2.0)
+    s.box("sig_bed_edge", ms, t, sy - 2 * t, h, x + sx / 2.0 - t / 2.0, y, h / 2.0)
+    s.box("sig_bed_soil", me, sx - 2 * t, sy - 2 * t, 0.26, x, y, 0.13)
+    nx = 4
+    for i in range(nx):
+        for j in range(2):
+            px = x - (sx - 0.5) / 2.0 + i * (sx - 0.5) / (nx - 1)
+            py = y + (-0.5 if j == 0 else 0.5) * (sy - 0.5) / 1.0 * 0.6
+            s.ell("sig_herb_tuft", mg, 0.13, 0.13, 0.16, px, py, 0.40, seg=8, rings=5)
+
+
+def _candle_stand(s, x, y, z, lights, tier):
+    mw = L.mat_solid("sig_wax", WAX, 0.7, 0.0)
+    mg = L.mat_glow("sig_candle_flame", FLAME, 3.2)
+    s.cone("sig_candle", mw, 0.035, 0.032, 0.20, x, y, z, seg=8)
+    before = len(s.objs)
+    v, f = L.sphere(0.035, 0.035, 0.06, seg=8, rings=5)
+    o = L.make("sig_candle_flame", L.xform(v, loc=(x, y - s.dy, z + 0.24)), f, mg)
+    s.objs.append(o)
+    s.group.append(o)
+    lights.append(o)
+
+
+def signature(objs, tier, dy, lights):
+    s = _Sig(objs, dy)
+    if tier == 1:
+        _cot(s, 2.25, -8.15, 1)
+        _bucket(s, 0.55, -7.55, 1)
+        _earth_heap(s, -4.45, -2.4, True, 1)
+        _spade(s, -4.45, -3.15, 1)
+    elif tier == 2:
+        _bier(s, 3.15, -9.20, 2, stone=False)
+        _herb_rack(s, -3.45, -9.0, 2)
+        _barrel(s, -3.65, -7.75, 2)
+        _earth_heap(s, -4.45, -3.0, False, 2)
+        _spade(s, -4.45, -3.7, 2)
+    else:
+        _bier(s, 3.85, -9.00, 3, stone=True, length=2.0)
+        _candle_stand(s, 3.45, -10.20, 0.60, lights, 3)
+        _candle_stand(s, 3.45, -7.85, 0.60, lights, 3)
+        _font(s, 2.75, -10.45, 3)
+        _bed(s, -3.40, -9.0, 1.50, 1.00, 3)
+        _bed(s, -3.40, -10.55, 1.50, 1.00, 3)
+    return s.group
+
+
 def chapel_t1(objs):
     """TIER 1 - THE CHAPEL. One room, one candle.
 
@@ -535,7 +718,8 @@ def chapel_t1(objs):
     roof = thatch(objs, wall_top=STOREY, half_w=W / 2.0, length=D,
                   overhang=0.44, pitch=0.84, sag=0.24, seed="chapel_t1")
     gable(objs, roof)
-    return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
+    sig = signature(objs, 1, FRONT_Y + D / 2.0, lights)
+    return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0, "sig": sig,
             "door_x": DOOR_X, "tower": None, "dress": dress, "lights": lights,
             "bell": [], "height_m": round(roof["ridge_z"], 4)}
 
@@ -572,7 +756,8 @@ def chapel_t2(objs):
     tw, bl, _twin = tower(objs, 1, 2, "Wall_UnevenBrick_Straight",
                           "Corner_Exterior_Wood", "Door_1_Round",
                           FRONT_Y + D / 2.0)
-    return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0,
+    sig = signature(objs, 2, FRONT_Y + D / 2.0, lights)
+    return {"nave_m": [W, D], "storeys": 1, "dy": FRONT_Y + D / 2.0, "sig": sig,
             "door_x": DOOR_X, "tower": tw, "dress": dress, "lights": lights,
             "bell": bl, "height_m": tw["top_m"]}
 
@@ -636,7 +821,8 @@ def chapel_t3(objs):
         T.open_lantern_head(objs, lx, ty - 0.55, 1.36,
                             0.28, 0.28, 0.32, mi, mg, 0.16)
         lights += objs[before:]
-    return {"nave_m": [W, D], "storeys": 2, "dy": FRONT_Y + D / 2.0,
+    sig = signature(objs, 3, FRONT_Y + D / 2.0, lights)
+    return {"nave_m": [W, D], "storeys": 2, "dy": FRONT_Y + D / 2.0, "sig": sig,
             "door_x": DOOR_X, "tower": tw, "dress": dress, "lights": lights,
             "bell": bl, "height_m": tw["top_m"]}
 
@@ -666,6 +852,9 @@ def seen(scene, group, path_with, path_without):
     return box
 
 
+SIGGRP = []
+
+
 def build(key, px, errs):
     """Build one tier in the nave-centred frame, shift it onto the FIXED front
     line, then GATE the contract instead of recording it."""
@@ -679,6 +868,8 @@ def build(key, px, errs):
     dress = meta.pop("dress", None) or []
     lights = meta.pop("lights", None) or []
     bl = meta.pop("bell", None) or []
+    global SIGGRP
+    SIGGRP = meta.pop("sig", None) or []
     mn, mx, _ = G.world_bounds(objs)
     nave_w, nave_d = meta["nave_m"]
     front_line = round(-nave_d / 2.0 + dy, 4)
@@ -857,7 +1048,8 @@ def main():
         hero_h = {k: vrep[k]["hero_h_px"] for k in vrep}
         for tag, grp, floor, hfrac, az0, el0 in (
                 ("bell", bl, 150, BELL_FLOOR_H_FRAC, 0.0, 10.0),
-                ("dress", dress, DRESS_FLOOR, DRESS_FLOOR_H_FRAC, 38.0, 14.0)):
+                ("dress", dress, DRESS_FLOOR, DRESS_FLOOR_H_FRAC, 38.0, 14.0),
+                ("sig", list(SIGGRP), 250, 0.15, 38.0, 14.0)):
             view = "front" if tag == "bell" else "three_quarter"
             hfloor = max(6, int(hfrac * hero_h.get(view, 0)))
             T.aim_cam(cam, cam_d, pts, center, radius, az0, el0, a.resx, a.resy)

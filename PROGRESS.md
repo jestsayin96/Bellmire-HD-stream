@@ -27855,6 +27855,12 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - Only hits are phase2_words_alt2 (dead on purpose, not to be wired or thickened), onramp.town_jobs (dead data) and items routes/potions aliases (id lists, not prose). No live prose pool left to thicken. Freeze: no new keys.
 - No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
 - Wiring: none.
+
+## C-323 (17:24 CT 1 Dec) - CONTENT: stand-down, rescan confirms nothing safe to thicken
+- Row: TTN#49 CONTENT -> thicken pools at 2 lines. Rescanned all five owned files for string arrays of 3 lines or fewer.
+- Hits are non-prose or not pools: items routes, potions aliases/cures (id lists); phase2_words_alt2 (dead on purpose); town_buildings mesh_see (tier-indexed, one line per tier, a fourth line would break the index). Townsfolk remember and bark pools sit at 3 after C-321.
+- Freeze: no new keys. No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
+- Wiring: none.
 ---
 ### D-S243 | 2026-12-01T14:14:53-06:00
 **Item**: Freeze audit (gates sweep)

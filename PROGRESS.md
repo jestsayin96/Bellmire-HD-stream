@@ -27761,3 +27761,9 @@ WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No
 - Dead data: 4 (lord_intros_alt, unique_intros_alt, shadow_hall, onramp). All non-closeable: alt pools and future-wiring content, freeze prohibits new items.
 - Standing orders (3)(a)(b): already done.
 - 0 code changes. No commit, no push.
+
+## C-316 (1 Dec, CT) - content: quest board lines thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took the live quest board crier lines (thinnest live pools, read by town.gd and the hub).
+- quest_board.board_lines posted/claimed/abandoned/done/rotation +4 each (20 lines). Only {title} and {name} tokens. Existing lists only; no new pool keys, no new data file. Added _note_c316.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive); new lines under 100 chars, no duplicates, no floor counts.
+- Wiring: none new. Same keys, more lines.

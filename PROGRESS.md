@@ -27868,3 +27868,9 @@ renders/town_progression/ (overview_lv04, overview_lv08, overview_lv12, well_t4_
 Tool script: tools/_s244_town_progression.gd (extends SceneTree, follows _s177 pattern).
 Gates: green per S243 (1h ago), no game code changed. Dead data 5 — non-closeable.
 **Result**: 5 screenshots committed. Town visually distinct across tiers. Well T4 clears at L12.
+## HUD stand-down 2026-12-01T14:56:46-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was RUNNING 2026-12-01T14:43:00-06:00 (QA tester) with no same-lane IDLE, so QA holds the lock: no Godot claim made. WORK_PLAN HUD row (TAKE THIS NEXT): 'No new HUD changes. Next: remaining HUD polish within freeze rules' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, lock not taken, nothing to release.
+
+## HUD stand-down 2026-12-01T15:54-06:00
+Fired on time (:52). RUN_LOCK last line was IDLE 2026-12-01T15:27:36-06:00 (game build), lock free. Claimed RUNNING 15:52:55-06:00 (HUD) for one headless parse gate only (--headless --quit-after 300): 0 SCRIPT ERROR, 0 Parse Error in my seven files. Released IDLE 2026-12-01T15:54:01-06:00 (HUD), about 1 min held. WORK_PLAN HUD row: 'No new HUD changes' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, no windowed render (nothing changed to look at).
+FYI for owner (not HUD): headless in W2 logs 'Failed loading resource res://assets/buildings/town_wall_t1.glb' via town.gd:1677 _show_wall_tier (economy.gd:178 check_town_level). Likely missing import cache in this worktree, not a HUD file.

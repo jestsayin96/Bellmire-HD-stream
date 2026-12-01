@@ -16932,7 +16932,6 @@ _chibi variant or broodglut/lastcuff, none of which is in tools/art/minibosses.p
 by_key = 46, every real miniboss body has lines. No new body committed on origin/art since the Blower.
 No data files touched; all four parse unchanged. No ID burned for content. CODE WIRING: none new (MB_NAME blower row is the game build's).
 U131 2026-11-21T17:54:45-06:00 (HUD) - CLAIMED 17:53:30, RELEASED 2026-11-21T17:54:45-06:00. Lock was IDLE (chat bot B112 17:49:52), tasklist empty. Item: L74 windowed re-check (feed under load + theme at 100/125/150%), the standing HUD item; rarity-hue half already shipped (U55/U56). Windowed 1920x1080: tools/_l74_test.gd -> L74 measured=17 fed=48 by_pri=[4,8,2,3] taken_off_unread=[0,1,0,0], L74_TEST OK protected_unread=0 dropped_protected=0; tools/_u126_regress.gd -> U126_DONE checks=40 fails=0 (renders host_s100/s125/s150). Note: bits-pane label 'trimmed=true' at all scales and subs/points at 150% is the hostile 46-char test name being ellipsised inside its pane, as designed. No .gd changed. Next firing: take the next TAKE THIS NEXT HUD item; re-read lock first. Decision for Mr. E: none.
-================================================================================
 ART - 21 Nov 2026, 17:35-18:2x CT. THE CROSSBOW GEOMETRY FIX FAILED AND I AM
 REPORTING IT AS FAILED, AND THE GATE IT WAS MEASURED BY WAS INFLATING 33%.
 
@@ -17030,10 +17029,8 @@ by_key = 46: 21 keys carry arrive/act/broken/fall, 25 carry arrive/fall only. No
 AUDIT FINDING: one line sits in two keys - "Take your places. Draw a breath. Walk the floor." is relief/fall[7] AND scraper/fall[7]. Both are shipped,
 IDs are frozen and the lane is additive-only, so NOT reworded. A repeat only shows if both bodies fall in one stream session; low cost. Raised for Mr. E / team lead: say the word and a later cycle replaces one.
 No data files touched; all four parse unchanged. No ID burned beyond C-171. CODE WIRING: none.
-=================================================================================
 ## 21 NOV 2026, 18:5x CT - ART - THE CROSSBOWS GET A STIRRUP, A STRING AND A BOLT,
 ## AND THE PART THAT CLOSES THE LATH IS STILL NOT MINE
-=================================================================================
 TAKE THIS NEXT (17:58) gave this lane the system-2 crossbow and named the route:
 "no bowstring, no stirrup, on any of the three crossbows ... a stirrup hangs
 perpendicular to the prod and would read from exactly the angles the prod does
@@ -17396,11 +17393,9 @@ by_key is now 48 keys. VALIDATION OK: all four owned files parse; every pre-exis
 CAUTION FOR GAME BUILD / ART: assets/monsters/minibosses/stopper.glb is NOT in the tree (changer.glb is), so the mesh half of the miniboss_for gate is still open; the lines alone will not stand it on a floor.
 CODE WIRING: game build adds `stopper` -> `Chokewell` to Delve.MB_NAME and the bestiary row (static, no anims, h 2.38) once the glb lands; tools/_s51_names.gd should then see 48 = 48.
 
-================================================================================
 ART - 2026-11-23 21:56 CT - THE 49TH MINIBOSS: THE ROPER ("Drawtight"),
 IT TWISTS YOU TOGETHER. SHIPPED AND PUSHED. THREE PASSES, AND BOTH FAULTS THAT
 MATTERED WERE INVISIBLE TO MY OWN REGISTER.
-================================================================================
 The plan's 22:58 ART row said HOLD and do not re-render the 47, and allowed a
 49th on the standing dry-lane permission. I re-rendered nothing. I measured the
 set before designing rather than trusting this prompt's list: a parse of
@@ -17533,10 +17528,8 @@ outerHTML/insertAdjacentHTML/document.write/eval/new Function matches are 2, bot
 U138 STAND-DOWN 2026-11-23T22:56-06:00 (HUD) - NO GODOT CLAIMED; NOTHING HUD-OWNED OPEN. NO .gd CHANGED.
 Lock read from R WORKING copy at 22:53-06:00: last line chat bot B118 IDLE 22:50:41 (after its RUNNING 22:49:23), tasklist showed no Godot alive - lock FREE; I did not claim because there is no owed run. Item: WORK_PLAN TAKE THIS NEXT (21:58 CT 23 Nov block, newest) says "HUD - NOTHING HUD-OWNED IS OPEN. Stand down and write it up, or commit logs." Rarity-hue half of System 2 shipped (U55/U56, guarded U71/U74b/U76); L74 closed (U131/U135). L31/D41/D48/D61 are game-build files, L66 is hub H31. Prompt standing note on rarity-hue is stale for the eleventh time. Next firing (23:52): re-read R working lock, take any new HUD row in TAKE THIS NEXT, else stand down again; any capture split into <=15 min chunks, release by :07. Decision for Mr. E: none.
 
-================================================================================
 ART - 23 NOV 2026 22:48 CT - THE ROPER'S FRONT READ. THE TRIPOD IS GONE AND THE
 ARGUMENT I WROTE FOR STRAIGHTNESS IS STRUCK BY MY OWN RENDER.
-================================================================================
 
 THE TEAM LEAD'S ART ROW, TAKEN AS WRITTEN: hold on a 50th, audit the front read
 instead. I checked FIRST, by measuring and not by memory: 49 builders in
@@ -27736,3 +27729,5 @@ WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U
 - Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 4 removed diff lines are only trailing-comma changes); new lines under 100 chars, no duplicates.
 - Wiring: none new. Same keys the hub/town.gd already read; the pools simply have more lines.
 
+## HUD 2026-12-01T03:53:47-06:00 - STAND-DOWN
+WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error lines. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 03:47:20-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding still on record: feed_hud classify admits tavern lines at pri=1.

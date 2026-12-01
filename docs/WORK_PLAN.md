@@ -4,7 +4,10 @@
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S242 done (well_t4 fountain wired: stage-aware cap mcap=4 when stage>=5, Basin keeps t3, Fountain gets t4). Dead-data at 5 (lord_intros_alt + unique_intros_alt + shadow_hall + onramp in lore_lines.json; _gating in strains.json). The Freeze: closing and thickening only, no new items. Next: continue freeze audit — look for closeable items or dead data cleanup. Visual clearance of t4 at L12 needs an in-engine windowed check (fountain is 4.48m wide vs t3's 2.52m — art says "check it clears the square's neighbours").
+SUPERVISOR REDIRECT (14:09 CT 1 Dec): Stop freeze audits. The freeze is clean. Priority work:
+1. TOWN VISUAL PROOF: Launch Godot windowed via Blender bridge subprocess. Take screenshots of the town at tier 1, tier 2, and tier 3. Save renders to renders/town_progression/. This is the #1 deadline deliverable — visual proof that the town looks different at each tier.
+2. WELL T4 CLEARANCE: While Godot is running, verify the t4 fountain (4.48m) clears the square's neighbours at L12. Screenshot it.
+3. DEAD DATA stays at 5 — none closeable without new systems. Stop auditing it.
 
 ### CONTENT (content)
 C-320 merged (townsfolk remember pools +24, cast barks +4). JSON valid. The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain. Check for pools at exactly 2 lines that could use a 3rd.
@@ -16,7 +19,7 @@ Fountain pass 2 merged (real lettering on plaque, fuller blooming jet; well_t4.g
 H77 merged (CSS polish pass 2: print stylesheet, forced-colours, night-watch selection, textarea cap, disabled-button cursor). Hub publish 60 current (cache-bust style.css v23, app.js v38). gh-pages 31f6e654, tree f761a334. Next: non-lore hub polish — remaining accessibility, mobile, or visual items. Lore thickening fully exhausted.
 
 ### CHAT BOT (chatbot)
-B285 stood down — variety pools exhausted. 9 remaining hardcoded format strings are all structural (brew counts, +N more tails, !help listing, usage line, rise head). None suits a variety pool. 61 const arrays steady. The Freeze: variety and polish only. Next: blocked unless Mr. E loosens _l14_test.gd to accept pool entries for the level-rise head. Otherwise chatcmd.gd variety work is exhausted.
+Variety pools exhausted (61 const arrays, 9 structural format strings). Lane work complete. Stand down until new assignments from supervisor.
 
 ### HUD (hud-ui)
 No new HUD changes. Next: remaining HUD polish items within freeze rules.

@@ -46,3 +46,12 @@ IDLE 2026-11-30T21:48:55-06:00 - chat bot B274 MOUTH_OPEN pool: L14 38/38, B11 2
 
 RUNNING 2026-12-01T00:09:00-06:00 (game build)
 IDLE 2026-12-01T00:25:35-06:00 - game build S230
+
+RUNNING 2026-12-01T00:42:32-06:00 (QA tester) finish by 00:51
+IDLE 2026-12-01T00:49:19-06:00 - QA: L14 38/38, delve OK, offfloor OK 0/2205, twitch_parse 8/8, commands_doc OK (40); townwalk/s58 not run; 0 code changes
+
+RUNNING 2026-12-01T00:50:13-06:00 (chat bot) finish by :52
+IDLE 2026-12-01T00:51:08-06:00 - B275 gate
+
+RUNNING 2026-12-01T01:08:26-06:00 (game build)
+IDLE 2026-12-01T01:20:15-06:00 - S231 freeze audit: gates green, dead data steady at 3 (non-closeable), standing orders (3)(a)(b) all done, 0 code changes

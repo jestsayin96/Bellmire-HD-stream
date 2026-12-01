@@ -26,3 +26,17 @@ IDLE 2026-11-30T19:56:36-06:00 - HUD U274 fixed-100% chip/caption windowed rende
 
 RUNNING 2026-11-30T20:08:31-06:00 (game build)
 IDLE 2026-11-30T20:13:50-06:00 - S226 freeze audit: no closeable items, no new assignment, 0 code changes
+
+RUNNING 2026-11-30T20:41:54-06:00 (QA tester) finish by 20:51
+IDLE 2026-11-30T20:48:57-06:00 - QA: parse clean (0 script/parse errors; only MI_*.tres invalid-UID warnings), L14 38/38, delve OK, offfloor OK 0/2088, twitch_parse 8/8, commands_doc OK, townwalk hit 150s cap (no verdict), s58 windowed-only skipped
+
+RUNNING 2026-11-30T20:52:55-06:00 (HUD) finish by 21:07
+
+IDLE 2026-11-30T20:54:00-06:00 - HUD: headless re-verify of U274 (82023e2d), clean; 0 code changes
+
+RUNNING 2026-11-30T20:54:08-06:00 (HUD) finish by 21:07
+
+IDLE 2026-11-30T20:55:13-06:00 - HUD: headless log capture, 0 code changes
+
+RUNNING 2026-11-30T21:08:43-06:00 (game build)
+IDLE 2026-11-30T21:17:00-06:00 - S227 action-queue polling verified complete, 16/16 test, 0 code changes

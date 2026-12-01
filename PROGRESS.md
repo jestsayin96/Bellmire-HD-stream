@@ -27722,3 +27722,6 @@ WORK_PLAN HUD row (U273): standing down, waiting on Mr. E re tier-chip/caption s
 - Wiring: none new. tier_up_alt2 is still read by nothing; the existing pool simply has a fifth line per tier.
 ## HUD 2026-12-01T01:55:01-06:00 - STAND-DOWN
 WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U217/U251/U274) already ships. Headless gate: no SCRIPT ERROR/Parse Error in my 7 files. Non-HUD note for owner of town.gd: missing import cache res://.godot/imported/town_wall_t1.glb-*.scn in this worktree (town.gd:1677 _show_wall_tier) - likely needs re-import, not a code bug. Lock: RUNNING/IDLE written to RUN_LOCK.txt, released 2026-12-01T01:55:01-06:00.
+
+## HUD 2026-12-01T03:53:47-06:00 - STAND-DOWN
+WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error lines. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 03:47:20-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding still on record: feed_hud classify admits tavern lines at pri=1.

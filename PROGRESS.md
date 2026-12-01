@@ -27731,3 +27731,9 @@ WORK_PLAN HUD row: 'remaining HUD polish items' (no concrete item). Town band (U
 
 ## HUD 2026-12-01T03:53:47-06:00 - STAND-DOWN
 WORK_PLAN HUD row: 'No new HUD changes ... Next: remaining HUD polish items.' No concrete item/file/defect named; Freeze = closing and thickening only; rarity-hue is U55 (not open). Town level/progress display already ships (U217/U251/U274). Headless --quit-after 300: 0 SCRIPT ERROR/Parse Error lines. No windowed Godot claim; RUN_LOCK untouched (last line IDLE 03:47:20-06:00 chat bot). Open for team lead: name a concrete HUD item (file + defect). Older finding still on record: feed_hud classify admits tavern lines at pri=1.
+
+## C-313 (1 Dec, CT) - content: e3po tier_up_alt / tier_up_alt2 thickened
+- TAKE THIS NEXT (CONTENT) said: continue thickening remaining thin pools; Freeze = closing and thickening only, no new keys. Per standing order 1 took town growth text (Commander lines on a growth-tier rise).
+- e3po.tier_up_alt +1 per tier (4 -> 5), e3po.tier_up_alt2 +1 per tier (5 -> 6): 24 lines over the 12 tier names. Existing lists only; no new pool keys, no new data file. Added _note_c313.
+- Check: every data/*.json parses; every pre-existing key and line unchanged (additive only; the 25 removed diff lines are trailing-comma changes); new lines under 100 chars, no duplicates.
+- Wiring: none new. Same keys, more lines. tier_up_alt2 is still read only if already wired; phase2_words_alt2 untouched.

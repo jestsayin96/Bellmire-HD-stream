@@ -1,3 +1,15 @@
+---
+### D-S245 | 2026-12-01T16:09:30-06:00
+**Item**: Post-S244 gate sweep; all WORK_PLAN items complete
+**What**: S244 completed all TAKE THIS NEXT items (town visual proof + well T4 clearance).
+Merged origin/main into laptop (PROGRESS.md conflict resolved — kept both sides).
+Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 doors 66
+off_ground 0 leg_through 0, offfloor RC 0 no verdict (known pattern), delve_test RC 0
+no verdict (known pattern). Supervisor order review: death model (S161), action-queue (S227),
+snapshot 15s (S168), one-liners (S168), town visual proof (S244) — all done.
+Remaining: town visual progression ongoing (#4 in supervisor order).
+**Result**: 0 game code changes. Gates green. Merge commit pushed.
+
 ## TTN#48 (14:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 61, dead-data 5
 - Merged hub FF H78: accessibility polish pass 3 (prefers-contrast media query, color-scheme meta, finder label sr-only, tabpanel focus-visible box-shadow, stage-scroll focus). +76/-4 in web/. Cache-bust style.css v23→v24. app.js unchanged (v38).
 - Merged content ort C-321: thicken remember pools (+20 lines across 10 townsfolk, 2→3 per milestone) and gate/bridge/docks calls (+9 lines). +67/-31 in lore_lines.json. JSON valid.
@@ -27884,3 +27896,8 @@ Merges (4):
 Hub publish 62: gh-pages 82f77675, tree 3fd84ad7, style.css v25. 4 assertions PASS, post-verify PASS.
 Dead-data audit: 5 non-note unreferenced (steady). 5 guards PASS. No closeable candidates.
 Main ahead of origin/main by ~23 commits. Push remains supervisor's.
+## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
+- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
+- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.

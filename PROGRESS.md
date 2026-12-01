@@ -27777,3 +27777,8 @@ The Freeze thickening: phase2_words_alt thin pools (ascent, errand, carry, stone
 - 0 code changes. No commit, no push.
 ## HUD stand-down 2026-12-01T08:58-06:00
 WORK_PLAN HUD row: no concrete item. Town level/progression already shipped (ui_theme.town_progress, feed_hud town band, hud_dock tier chips). Lock was held by QA until 08:57:59-06:00; HUD never claimed Godot, no code changes. hud-ui behind main - needs merge-down by team lead.
+
+## C-318 (09:3x CT 1 Dec) - CONTENT: camp event variants thickened
+- Row: TTN#43 CONTENT -> thicken remaining thin pools. Freeze: thickening only, no new keys.
+- data/lore_lines.json events.monster_camps (19) and events.bandit_camps (20): +1 line each in appears_alt, while_alt, cleared_alt (+117 lines). Pools now 8 each.
+- _note_c318 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. JSON additive; all pre-existing keys byte-identical.

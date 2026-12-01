@@ -27816,3 +27816,6 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - data/lore_lines.json townsfolk.remember: +1 line in each of 24 entries (2 -> 3, +24). townsfolk.cast bark +1 for elspeth_chapel, bram_brewer, wat_gravedigger, hob_reed (+4). All plain, under 100 chars, no floor counts.
 - _note_c320 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
+
+## HUD stand-down 2026-12-01T14:56:46-06:00
+Fired on time (:52). RUN_LOCK last line (R working copy) was RUNNING 2026-12-01T14:43:00-06:00 (QA tester) with no same-lane IDLE, so QA holds the lock: no Godot claim made. WORK_PLAN HUD row (TAKE THIS NEXT): 'No new HUD changes. Next: remaining HUD polish within freeze rules' - no concrete item. Standing order 1 (town level + progress) already shipped (UiTheme.town_progress, Chronicle chip + bar, U217/U242-U252). No code changes, lock not taken, nothing to release.

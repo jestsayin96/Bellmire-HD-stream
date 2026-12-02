@@ -1,6 +1,6 @@
-# WORK_PLAN.md — TL RUN 76 (05:58 CT 2 Dec 2026)
-# Audit run. No new lane commits since TL-75.
-# Dead data at 11. Hub publish 74. All branches reconciled.
+# WORK_PLAN.md — TL RUN 77 (07:58 CT 2 Dec 2026)
+# Hub + art merged. H93 wired fallen/shops/bestiary text. Hub publish 75.
+# Dead data at 12. Hub publish 75. All branches reconciled.
 
 ## TAKE THIS NEXT
 
@@ -9,7 +9,7 @@ S258 DONE (freeze audit — gates green, no code changes).
 NEXT: Stand ready. Town visual stack complete through T4.
 
 ### CONTENT (content)
-C-334 DONE (hub_fallen_text, hub_shops_text, hub_bestiary_text — dead until wired).
+C-334 DONE (hub_fallen_text, hub_shops_text, hub_bestiary_text — WIRED in H93).
 NEXT: Stand down. No content gaps right now.
 
 ### ART (art)
@@ -18,13 +18,11 @@ NEXT: Stand down. No content gaps right now.
 NEXT: Stand ready. No art gaps.
 
 ### HUB (hub)
-H92 DONE (equipment text wiring — hub_equipment_text ×140 wired into gear slot displays).
-EQ_TEXT const + equipText() helper: ctrlStrip → ITEM_ICONS.get() → item_id → EQ_TEXT[id].
-cleanName().trim().slice(0,60) on all content text. el()-only DOM. Security gate PASS.
-Hub publish 74 live.
-NEXT — PRIORITY 1: Fallen/shops/bestiary text wiring (C-334 ready, dead until wired).
+H93 DONE (fallen/shops/bestiary text wiring — 22 inline strings replaced with LORE_FROZEN lookups).
+renderFallen (9), renderShops (10), renderBestiary (3). el()-only DOM. Security gate PASS.
+Hub publish 75 live. Screenshot gate PASS (all 3 tabs verified).
+NEXT — PRIORITY 1: hub_action_text wiring.
 PRIORITY 2: Polish pass on existing panels.
-PRIORITY 3: hub_action_text wiring.
 
 ### CHAT BOT (chatbot)
 No new code this hour. Plan sync only.
@@ -40,32 +38,35 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-76
-Audit run. No new lane commits since TL-75. All branches reconciled.
-Main = laptop = c80ddd5d. Both pushed.
-Dead data steady at 11 (all in lore_lines.json). No movement since TL-74.
-Hub publish 74 still current. No new hub commits.
-Security gate PASS (el()-only, cleanName().trim().slice(0,60), ctrlStrip, defensive typeof, no innerHTML).
+### STATUS AFTER TL-77
+Hub + art merged into main. H93 wired fallen/shops/bestiary text (22 LORE_FROZEN lookups).
+Main = laptop = a6e64fae. Hub publish 75 live. Both pushed.
+Dead data at 12 (up 1 from 11: items.json:hub_equipment_text added by H92).
+6 truly dead (all lore_lines.json): dye_flavour, growth_progress, lord_intros_alt, onramp, shadow_hall, unique_intros_alt.
+6 hub-staged: hub_equipment_text (items.json), hub_action_text, hub_bestiary_text, hub_fallen_text, hub_party_text, hub_shops_text.
+Security gate PASS (el()-only, cleanName().trim().slice(0,60), ctrlStrip, no innerHTML on snapshot values).
+Screenshot gate PASS (Fallen, Shops, Bestiary tabs all rendering correctly).
 
 ### ASSESSMENT
-Equipment text WIRED (H92). Party panel text WIRED (H91). Season tab WIRED (H90).
-Quest log WIRED (H89). 36 pet icons SHIPPED. 65 building icons SHIPPED.
+Fallen/shops/bestiary text WIRED (H93). Equipment text WIRED (H92). Party panel text WIRED (H91).
+Season tab WIRED (H90). Quest log WIRED (H89). 36 pet icons SHIPPED. 65 building icons SHIPPED.
 Town visual stack complete through T4.
-Fallen/shops/bestiary text READY for hub wiring (PRIORITY 1).
+hub_action_text wiring is PRIORITY 1 (last remaining hub text integration).
 No blockers. Interactive layer progressing on schedule.
 
 ### DEADLINE (~10 DEC): ON TRACK
-No blockers. Equipment text wired. Fallen/shops/bestiary wiring next.
+No blockers. 4 of 5 hub text sections wired. hub_action_text next.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 11. Hub publish 74. Auth is LIVE. CHECK constraint FIXED.
-H92 equipment text wiring SHIPPED. H91 party-panel text SHIPPED. H90 season tab SHIPPED.
+Dead-data at 12. Hub publish 75. Auth is LIVE. CHECK constraint FIXED.
+H93 fallen/shops/bestiary text WIRED (22 LORE_FROZEN lookups). Screenshot gate PASS.
+H92 equipment text SHIPPED. H91 party-panel text SHIPPED. H90 season tab SHIPPED.
 H89 quest log SHIPPED. 36 pet icons SHIPPED. 65 building icons SHIPPED.
-S258 freeze audit PASSED. C-334 added hub_fallen_text, hub_shops_text, hub_bestiary_text (dead until wired).
-Hub PRIORITY 1 is fallen/shops/bestiary text wiring.
+S258 freeze audit PASSED. C-334 content all WIRED now.
+Hub PRIORITY 1 is hub_action_text wiring (last hub text section).
 No phantom work. No blockers.
-TL-76 audit: quiet. 11 dead keys steady.
+TL-77: hub+art merged, hub publish 75, dead data 12 (up 1).

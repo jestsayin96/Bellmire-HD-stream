@@ -28614,3 +28614,16 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] 
 - HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
   The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
 - P3 dropbag.gd still not in tree - bag timer not started.
+
+## TL-90 (23:58 CT 2 Dec 2026)
+- Zero merges this run. U293 (growth_progress percent in town band) already on origin/main per SV-90.
+- Dead data: 16 unreferenced keys. 5 guards PASS (confirm-hits, suffix/prefix, scripts+web only, non-note count, .glb asset dirs 0).
+- Hub publish 87 still live. No web/ delta (all three web/ trees identical: e573ce96).
+- WORK_PLAN.md synced to all 7 refs (blob 2cfa98a3).
+- Game build pivot progress observed on R (laptop) worktree:
+  bank.gd on disk (3601 bytes, untracked) — System 25 per-viewer bank, deposit/withdraw, death-safe, interest.
+  hub_actions.gd modified (unstaged) — KINDS += bank_deposit, bank_withdraw.
+  town.gd modified (unstaged). Not yet committed (single commit required per directive).
+- No systems moved status. Bank (System 25) and Inn (System 37) remain PARTIAL.
+- Main at c6e22bf0, 0 ahead of origin. Push confirmed per SV-90 standing rule.
+- Lock discipline: no conflicts, no lock contention.

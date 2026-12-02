@@ -88,6 +88,7 @@ func setup(t) -> void:
         _lot(plot)
     _pick_specials()
     _street_lanterns()
+    _street_banners()
 
 ## ---------------------------------------------------------------- levels
 func show_level(lv: int, quiet := false) -> void:
@@ -383,6 +384,19 @@ func _upgrade(plot: Dictionary) -> void:
     stone.add_child(chs)
     _layer(4, stone)
     _lod(stone, 120.0)      # S255: stone plinths, chimneys
+    # free city: a cloth awning above the door, in the district's livery
+    var awning := Node3D.new()
+    h.add_child(awning)
+    var aw := _box(awning, Vector3(2.8, 0.04, 1.8),
+        Vector3(door.x, 2.35, door.z + 1.0), cloth)
+    aw.rotation.x = -0.12
+    _box(awning, Vector3(2.9, 0.08, 0.08),
+        Vector3(door.x, 2.18, door.z + 1.9), _wood)
+    for sgn in [-1.0, 1.0]:
+        _cyl(awning, 0.04, 0.05, 2.18,
+            Vector3(door.x + sgn * 1.25, 1.09, door.z + 1.9), _wood, 6)
+    _layer(5, awning)
+    _lod(awning, 80.0)       # S264: door awnings
     # seat of the valley: a pennant on the ridge
     var pen := Node3D.new()
     h.add_child(pen)
@@ -811,6 +825,57 @@ func _street_lanterns() -> void:
             nd.add_child(l)
             _layer(3, nd)
             side *= -1.0
+        count += 1
+
+
+## S263: street banners along main roads at L5+ (free city)
+## livery-coloured cloth on wooden poles, alternating sides ~20 m apart
+func _street_banners() -> void:
+    var segs: Array = town._road_segs
+    if segs.is_empty():
+        return
+    var step := 10          # every 10th segment ~ 20 m
+    var side := 1.0
+    var count := 0
+    var colors := LIVERY_BANNER.values()
+    var ci := 0
+    for seg in segs:
+        var hw: float = float(seg[2])
+        if hw < 3.0:
+            continue
+        if count % step == 0:
+            var a: Vector3 = seg[0] as Vector3
+            var b: Vector3 = seg[1] as Vector3
+            var mid := (a + b) * 0.5
+            var d := (b - a)
+            if d.length_squared() < 0.01:
+                count += 1
+                continue
+            d = d.normalized()
+            var perp := Vector3(-d.z, 0.0, d.x)
+            var off := hw + 0.6
+            var bx := mid.x + perp.x * side * off
+            var bz := mid.z + perp.z * side * off
+            var nd := Node3D.new()
+            nd.position = Vector3(bx, town.height_at(bx, bz), bz)
+            nd.rotation.y = atan2(d.x, d.z)
+            add_child(nd)
+            # wooden pole
+            _cyl(nd, 0.06, 0.08, 4.8, Vector3(0, 2.4, 0), _wood, 8)
+            # finial cap
+            _box(nd, Vector3(0.2, 0.14, 0.2), Vector3(0, 4.85, 0), _dark)
+            # crossbar the banner hangs from
+            _box(nd, Vector3(0.06, 0.06, 1.1), Vector3(0, 4.3, 0), _wood)
+            # cloth banner — hangs from the crossbar, both faces rendered
+            var cloth := StandardMaterial3D.new()
+            cloth.albedo_color = colors[ci % colors.size()]
+            cloth.roughness = 0.9
+            cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
+            _box(nd, Vector3(0.04, 1.8, 0.85), Vector3(0, 3.35, 0), cloth)
+            _lod(nd, 100.0)
+            _layer(5, nd)
+            side *= -1.0
+            ci += 1
         count += 1
 
 

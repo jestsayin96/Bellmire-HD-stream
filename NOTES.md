@@ -2465,3 +2465,54 @@ SECURITY (this run):
 - No snapshot field used as URL/src/href/style
 - CSP meta tag intact (script-src 'self'; style-src 'self')
 - All changes are pure CSS visual polish — zero markup, zero JS, zero data changes
+
+
+## H98 — Wire pet icons + CSS polish pass 4
+Date: 2026-12-02
+
+WHAT CHANGED:
+
+app.js (+65 lines):
+1. Added "paw" to ICON_SET whitelist — pet icon fallback glyph
+2. Added PET_ICONS map (36 pets × 2 entries = 72 entries: full name with article
+   + bare name without article, all lowercase). Generated from data/items.json
+   cosmetics section. Same ITEM_ICONS pattern: `["name", "pet_key"]`
+3. Added petIconFile(name) — whitelist lookup → "icons/pets/" + key + ".png" or ""
+4. Added petPic(name, cls) — creates span.ppic with img from whitelist or fallback
+   icon("paw", "ppic-fb"). Mirrors itemPic() exactly: el()-only DOM, ctrlStrip on
+   alt text, no snapshot value in src
+5. Modified itemIconFile() to fall through to petIconFile() on ITEM_ICONS miss —
+   pets in shop stock automatically get their picture via the existing itemPic() path
+6. Wired pet display into cosmetics section: when h.pet exists, creates a cospet
+   chip with petPic + sanitised name. h.pet goes through ctrlStrip(String(...)).slice(0,60)
+   immediately on access
+
+index.html (+4 lines):
+1. Added ic-paw SVG symbol to sprite sheet (a simple paw print, 4 ellipses + 1 path)
+2. Cache bust: style.css?v=33 → v=34, app.js?v=43 → v=44
+
+style.css (+37 lines, -10 lines):
+1. Added 5 CSS custom properties to :root (H98 tokens):
+   --cls-arcane (#6a4e9e), --cls-ranged (#3f6b33), --cause (#d79a86),
+   --bronze-txt (#c97a4e), --gold-grad (#f1cf6e)
+2. Tokenised 10 hardcoded hex values across the stylesheet:
+   - #6a4e9e (2×) → var(--cls-arcane)
+   - #3f6b33 (3×) → var(--cls-ranged)
+   - #d79a86 (2×) → var(--cause)
+   - #c97a4e (2×) → var(--bronze-txt)
+   - #f1cf6e (3×) → var(--gold-grad)
+3. Added .ppic / .ppic-img / .ppic-fb styles (mirrors .ipic pattern, 48px grid)
+4. Added .cospet / .cospet-pic / .cospet-name styles for cosmetics pet chip display
+
+SECURITY (this run):
+- `node --check app.js`: PASS (via cloud container staging)
+- innerHTML sites: 17 (all pre-existing, page-owned strings, never snapshot data)
+- el() calls: 848
+- document.createElement: 21 total — 2 new (petPic img, itemPic img), all whitelist paths
+- h.pet access: ctrlStrip(String(h.pet)).slice(0,60) — sanitised immediately
+- petIconFile: ctrlStrip + Map whitelist lookup → page-owned path only
+- petPic img.src: whitelist path from petIconFile, never snapshot text
+- No snapshot field used as URL/src/href/style
+- No eval/Function/setTimeout-string
+- CSP meta tag intact
+- All CSS changes are pure tokenisation + new pet display rules — zero semantic change

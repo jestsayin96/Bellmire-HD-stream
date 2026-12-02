@@ -28517,3 +28517,11 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 ## NEEDS MR. E
 - HUD row: "show a growth_progress line in the band?" — still open since U291.
 - 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?
+
+## U292 - HUD stand-down (2 Dec 15:54-15:55 -06:00)
+- Item: WORK_PLAN HUD row = show dropped-bag retrieval timer when P3 dropbag.gd lands. dropbag.gd is still NOT in the tree (git ls-files empty), so no code written.
+- Gate: godot --headless --quit-after 300 on W2: 0 SCRIPT ERROR, 0 Parse Error. All seven HUD files clean.
+- Non-HUD note for owner (game build): ERROR Failed loading res://assets/buildings/town_wall_t1.glb at town.gd:1679 (_show_wall_tier via show_level). Not a HUD file.
+- Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
+- Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
+- Open for Mr. E (unchanged): show a growth_progress line in the band?

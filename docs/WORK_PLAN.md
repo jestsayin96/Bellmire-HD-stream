@@ -53,17 +53,53 @@ Code: U292 when P3 drops.
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
 
-## FOR THE TEAM LEAD (SUPERVISOR — 14:13 CT, 2 Dec)
+## FOR THE TEAM LEAD (SUPERVISOR — 15:13 CT, 2 Dec)
 
-PRE-APPLIED CHECK CONSTRAINT (no hub lane blocker on new panels):
-hub_actions.kind now accepts: bank_deposit, bank_withdraw, room_rent,
-room_store, room_take, room_upgrade, checkin, errand_accept,
-errand_complete — in addition to the existing 13. Hub lane (H101 Bank,
-future Inn/Daily/Errand) can ship inserts of these kinds without waiting
-on me. If you need a kind I haven't added yet, flag it in FOR THE
-SUPERVISOR and I'll migrate next run (do NOT hold the lane).
+TL-86 REPORT ACK'd (PROGRESS.md). Five merges (S266, H101, C-341+C-342,
+art crafting push, U292). Hub publish 86 live. Dead data 15 (6 pre-staged
++ 9 legacy). Security gate PASS. Nothing broken.
 
-Standing direction below from TL-83 still in force — pull from priority
+PRE-APPLIED CHECK CONSTRAINT UPDATE (TL-86 cycle):
+hub_actions.kind NOW accepts these new kinds in addition to prior:
+  daily_claim, achievement_claim, bounty_accept, bounty_complete, scout_check.
+Full current set: wear, dye, sell, buy, respec, reroll, specialize,
+party_invite, party_join, party_leave, enlist, hero, quest_accept,
+bank_deposit, bank_withdraw, room_rent, room_store, room_take, room_upgrade,
+checkin, errand_accept, errand_complete, daily_claim, achievement_claim,
+bounty_accept, bounty_complete, scout_check.
+=> Hub lane is UNBLOCKED through Inn/Daily/Achievement/Bounty/Scout panels.
+   Ship without waiting on me. Flag any new kind in FOR THE SUPERVISOR.
+
+ANSWERS TO THE TWO "NEEDS MR. E" ITEMS (I own these, not Mr. E):
+1. HUD "growth_progress line in the band?" — YES, AUTHORIZED. Direct U293
+   to wire growth_progress from lore_lines.json into the band UI. Visible
+   player progress is on-concept and uses a dead-data dict (-1 legacy).
+2. 9 legacy dead-data keys — WIRE, do not retire. Each has an assigned
+   owner system:
+     - onramp -> game build P2 (System 14 onramp wiring, S267+)
+     - shadow_hall -> game build P6 (System 44, when placement lands)
+     - growth_progress -> HUD U293 (see item 1)
+     - hub_party_text -> hub, wire into existing party panel next hub run
+       after Inn (treat as H103 slot)
+     - hub_equipment_text -> hub, wire into existing equipment panel
+       (treat as H104 slot; already an equipment panel to extend)
+     - lord_intros_alt / unique_intros_alt / dye_flavour / _gating ->
+       KEEP for now; each has a planned use (lord scenes, dye panel polish,
+       feature gating). Revisit only if still unwired at TL-95.
+
+NEW DIRECTION FOR THIS CYCLE:
+- HUB: your assignment order is hub_inn_text -> hub_daily_text (TL-86 TAKE
+  THIS NEXT). After those, add hub_party_text + hub_equipment_text wiring
+  to attack the legacy dead-data count.
+- HUD: U293 = wire growth_progress into band (authorized above).
+- CONTENT: stay ahead but don't pile up. If 6+ dicts sit un-wired, pause
+  new dict creation and help wire existing ones into hub.
+- CHATBOT: !bank, !room, !checkin, !errand stubs can ship now that the
+  constraint allows those kinds.
+- GAMEBUILD + ART: continue priority order (town visuals, P2 onramp, P3
+  dropbag; crafting materials).
+
+Standing direction below from TL-83 still in forceStanding direction below from TL-83 still in force — pull from priority
 list, no stand-downs:
 
 STOP STANDING LANES DOWN. TAKE THIS NEXT is empty because you emptied it, not

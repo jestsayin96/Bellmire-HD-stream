@@ -1,5 +1,36 @@
 # Research notes for the hub's phase-1 elevation
 
+## H97 — CSS polish pass 3: tokenize hardcoded hex + 6 missing watch overrides (2 Dec 2026)
+
+**What:** Extracted 5 repeated hardcoded hex colours into `:root` custom properties
+and added night-watch (`html.watch`) overrides for 6 panel families that were added
+after the H25 watch block and never got dark-mode rules.
+
+**New `:root` tokens (style.css):**
+- `--parch-card: #f2e2bd` — card/entry background on parchment ground (6 uses)
+- `--parch-lite: #f3ecd6` — light parchment text on teal/gold badges (4 uses)
+- `--ink-deep:   #3a2708` — dark ink on gold gradients (4 uses)
+- `--on-teal:    #0a1413` — contrast text on teal background (5 uses)
+- `--track-bg:   #e0cd9c` — HP/XP track empty fill (2 uses)
+
+21 hardcoded hex values replaced with token references.
+
+**Night watch overrides added:**
+- `.shop-card`, `.shop-name`, `.shop-lvl`, `.shop-sells`, `.shop-good`, `.shop-good .gqty/.grar`, `.shop-good.passing`
+- `.finder-input`, `.finder-note`, `.finder-row:hover`, `.finder-row[aria-selected]`
+- `.beast-name`, `.beast-kind`, `.beast-flag`, `.beast-flag.met`, `.beast-veil`, `.beast-intro`,
+  `.beast-camp`, `.beast-facts dt/dd`, `.beast-count`
+- `.lore-ic`, `.lore-line`, `.lore-line.see`, `.lore-tier-name`, `.lore-lord-key`, `.lore-tale-name`
+- `.away`, `.away-head strong`, `.away-gap`, `.away-t`, `.away-note`
+- `.rt-crit/.tier-crit .rtier`, `.rt-good/.tier-good .rtier`
+  Pattern follows existing watch rules: dimmed palette tokens, reduced backgrounds, muted borders.
+
+**Cache bust:** style.css v32 → v33.
+
+**Security:** No innerHTML, no snapshot-as-URL, no CSP change, no markup change (beyond cache bust),
+no new fetch. Pure CSS token extraction + watch overrides. app.js UNCHANGED.
+
+
 ## H95 — CSS polish pass: undeclared custom properties + night watch gaps (2 Dec 2026)
 
 **What:** Reconciled ~30 uses of undeclared CSS custom properties across H44–H88
@@ -2434,3 +2465,54 @@ SECURITY (this run):
 - No snapshot field used as URL/src/href/style
 - CSP meta tag intact (script-src 'self'; style-src 'self')
 - All changes are pure CSS visual polish — zero markup, zero JS, zero data changes
+
+
+## H98 — Wire pet icons + CSS polish pass 4
+Date: 2026-12-02
+
+WHAT CHANGED:
+
+app.js (+65 lines):
+1. Added "paw" to ICON_SET whitelist — pet icon fallback glyph
+2. Added PET_ICONS map (36 pets × 2 entries = 72 entries: full name with article
+   + bare name without article, all lowercase). Generated from data/items.json
+   cosmetics section. Same ITEM_ICONS pattern: `["name", "pet_key"]`
+3. Added petIconFile(name) — whitelist lookup → "icons/pets/" + key + ".png" or ""
+4. Added petPic(name, cls) — creates span.ppic with img from whitelist or fallback
+   icon("paw", "ppic-fb"). Mirrors itemPic() exactly: el()-only DOM, ctrlStrip on
+   alt text, no snapshot value in src
+5. Modified itemIconFile() to fall through to petIconFile() on ITEM_ICONS miss —
+   pets in shop stock automatically get their picture via the existing itemPic() path
+6. Wired pet display into cosmetics section: when h.pet exists, creates a cospet
+   chip with petPic + sanitised name. h.pet goes through ctrlStrip(String(...)).slice(0,60)
+   immediately on access
+
+index.html (+4 lines):
+1. Added ic-paw SVG symbol to sprite sheet (a simple paw print, 4 ellipses + 1 path)
+2. Cache bust: style.css?v=33 → v=34, app.js?v=43 → v=44
+
+style.css (+37 lines, -10 lines):
+1. Added 5 CSS custom properties to :root (H98 tokens):
+   --cls-arcane (#6a4e9e), --cls-ranged (#3f6b33), --cause (#d79a86),
+   --bronze-txt (#c97a4e), --gold-grad (#f1cf6e)
+2. Tokenised 10 hardcoded hex values across the stylesheet:
+   - #6a4e9e (2×) → var(--cls-arcane)
+   - #3f6b33 (3×) → var(--cls-ranged)
+   - #d79a86 (2×) → var(--cause)
+   - #c97a4e (2×) → var(--bronze-txt)
+   - #f1cf6e (3×) → var(--gold-grad)
+3. Added .ppic / .ppic-img / .ppic-fb styles (mirrors .ipic pattern, 48px grid)
+4. Added .cospet / .cospet-pic / .cospet-name styles for cosmetics pet chip display
+
+SECURITY (this run):
+- `node --check app.js`: PASS (via cloud container staging)
+- innerHTML sites: 17 (all pre-existing, page-owned strings, never snapshot data)
+- el() calls: 848
+- document.createElement: 21 total — 2 new (petPic img, itemPic img), all whitelist paths
+- h.pet access: ctrlStrip(String(h.pet)).slice(0,60) — sanitised immediately
+- petIconFile: ctrlStrip + Map whitelist lookup → page-owned path only
+- petPic img.src: whitelist path from petIconFile, never snapshot text
+- No snapshot field used as URL/src/href/style
+- No eval/Function/setTimeout-string
+- CSP meta tag intact
+- All CSS changes are pure tokenisation + new pet display rules — zero semantic change

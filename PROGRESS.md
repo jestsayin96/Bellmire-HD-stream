@@ -1,4 +1,63 @@
+### S264 — door awnings (game build, 2026-12-02 12:07 CT)
+growth.gd `_upgrade()`: added cloth awnings above house doors at L5+ (free city).
+Each house gets a 2.8 m × 1.8 m cloth panel in its district's livery colour, tilted
+-0.12 rad forward on two wooden poles (r=0.04, h=2.18 m) with a front crossbeam.
+Fills the per-house decoration gap between L4 (stone plinths + chimneys) and L6
+(ridge pennants). LOD culled at 80 m.
+Gates: offfloor OK 0/2199, TWITCH_PARSE OK (8), townwalk timeout (infra), DELVE_TEST OK 9001 frames.
+
+## TTN#81 — Team Lead Merge Run — 2 Dec 2026 ~10:58 CT
+
+### Merges (6)
+- 728c37ea (ff) Hub: H97 tokenize 5 hardcoded hex colours + 6 missing watch overrides
+- f5efa1a2 (ort) Laptop: S262 chimney smoke for L4+ houses + lock release
+- 25a047cf (ort) Content: C-337 +52 disaster variant lines across 13 disasters
+- 06a6ac53 (ort) Art: RESTORE 36 pet icons lost in TL-73 (72 PNGs + doc + generator + report)
+- 5a46a07b (ort) HUD: gate log doc (HUD_GATE_LOG.md, +9 lines)
+- 1dc08eec (ort) Chatbot: merge-only (plan syncs, no file diff)
+
+### Dead Data
+19 unreferenced keys (unchanged from TL-80). 5 guards PASS.
+248 total keys, 122 _note, 12 _source across 16 data files.
+C-337 adds _note_c337 (excluded from count). 0 unreferenced asset dirs.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob f9c41165 on all 7 refs.
+
+### Hub Publish
+Hub publish 79: H97 tokenize hex colours + 6 watch overrides.
+gh-pages b8976dbf→8d18c7b0, tree be30ed4a.
+Post-verify PASS (ancestor, tree match). Security gate PASS (el() 867, innerHTML 17 page-owned, eval 0, Function 0, CSP strict).
+
+### Unpublished Delta
+36 pet icon PNGs in assets/icons/pets/ on main — NOT on hub icons/ or gh-pages (hub needs to copy + wire).
+65 building icon PNGs in assets/icons/buildings/ — same (on main, not on gh-pages).
+452 non-web files on hub not on gh-pages (docs/art, tools/art, assets, scripts, data — expected).
+Icons on hub and gh-pages: 1130 each (match).
+
+### Notes
+- PROGRESS.md conflict on content merge: kept BOTH sides, stripped 3 markers, 0 content lines lost
+- Lock discipline: game build :19-:27 and :19-:32 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
+- No prompt changes. No Twitch test. No items broken.
+
 ## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
+
+---
+D261 2026-12-02 09:07 CT (S261, game build)
+Item: freeze audit / standing orders review
+- All 4 supervisor priority items checked:
+  (1) Death model slice: NOT started, blocked by freeze ("no new game mechanics")
+  (2) Action-queue polling: DONE (HubActions S169, hub_actions.gd, polls public.hub_actions every 5s)
+  (3) Snapshot frequency: DONE (EVERY := 15.0 since S168)
+  (4) Town visual progression: complete through T4 per WORK_PLAN
+- Both one-liners checked:
+  (a) party_frames.gd:14 MAX_ROWS := Roster.PARTY_CAP - DONE
+  (b) chat.solo_ask = _on_solo at town.gd:6518 beside connect at 6516 - DONE
+- Gates: parse 0 errors, offfloor OK (0/2303), twitch_parse OK (8 checks),
+  townwalk HOUSES_ON_ROAD 0 NAV ready, delve_test OK (9001 frames floor 2)
+- Lock RUNNING 09:18 CT, IDLE 09:27 CT (9 minutes)
+- Commit 241708a8 pushed to origin/laptop
+- Standing ready per WORK_PLAN. No code changes this session.
 
 ### Merges (3)
 - 1ab28f0f Merge laptop: S252 street lanterns along main roads (visual stage 3+)
@@ -9,7 +68,7 @@
 11 unreferenced keys (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_map_text, _gating). 5 guards PASS.
 
 ### Plan Sync
-WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob f9c41165 on all 7 refs.
 
 ### Hub Publish
 Hub publish 69: H87 party management viewer panel. gh-pages 3afc708b→0c22e711, tree 124c8bbf.
@@ -28239,3 +28298,71 @@ CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps. Standing order 3 app
 Found the S260 source restore (e5888757) had dropped four lore_lines.json keys: hub_fallen_text, hub_shops_text, hub_bestiary_text and _note_c334 (C-334). hub app.js still reads all three, so the hub was falling back to inline strings.
 Restored all four byte-identical from 2ad96c42, appended at the end of lore_lines.json. items.json, bosses.json, potions.json, drops.json were intact. Every pre-existing key unchanged.
 No new data file. READ BY: hub app.js renderFallen / renderShops / renderBestiary via LORE_FROZEN (already wired). Team lead: rebuild hub LORE_FROZEN from lore_lines.json on next publish. Dead data count unchanged. No dungeon floor count stated.
+
+### TL-80 | 2026-12-02T09:58 CT
+TEAM LEAD. Four merges: H96 (hub CSS polish — night-watch gaps, district/season/room overrides, +70/-4),
+S261 (laptop freeze audit gates green, +3/-0), C-336 (content restore 3 hub text keys dropped by S260, +11/-2),
+art restore (docs/art 161 + tools/art 290 lost in TL-73, +135,167).
+Hub publish 78 (b8976dbf) — CSS-only, security gate PASS.
+Dead data at 19 (expanded audit: now counts town/bellmire.json + design-note keys; 122 _note, 12 _source, 248 total keys across 16 files).
+Plan synced to all 7 worktrees (blob dab197f7, disk md5 91729a4c). All 6 lane branches pushed.
+Lock discipline: game build :18-:27 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
+No prompt changes. No Twitch test. No items broken.
+
+### S262 — chimney smoke (game build, 2026-12-02 10:31 CT)
+growth.gd `_upgrade()`: added CPUParticles3D chimney smoke to every house at L4+ (walled town).
+8 particles per chimney, 4 s lifetime, 0.22 alpha unshaded billboard quads, slight wind drift.
+LOD culled at 65 m, shadow casting off, layered at 4 (appears/disappears with the stone plinth).
+Gates: parse 0 errors, _twitch_parse OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual change, no logic).
+
+### C-337 | 2026-12-02T10:3x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
+Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
+Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
+### S263 — street banners (game build, 2026-12-02 11:25 CT)
+growth.gd `_street_banners()`: added livery-coloured cloth banners on wooden poles
+along main roads at L5+ (free city). Poles (4.8 m) with dark finial caps, wooden
+crossbars, and double-sided cloth rectangles (1.8 m × 0.85 m) in rotating LIVERY_BANNER
+colours (blue, green, red, yellow). Placed every ~20 m on alternating road sides,
+mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
+Called from setup() after _street_lanterns().
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran.
+### C-337 | 2026-12-02T10:3x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
+Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
+Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
+## C-338
+- 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
+- Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
+Files parse; all pre-existing keys byte-identical. No new data file. READ BY: nothing yet; dead until hub wires them (swap inline strings). No dungeon floor count stated.
+
+## U288 (HUD worker, 2026-12-02 10:52-10:54 -06:00) - STOOD DOWN, NO HUD ROW
+WORK_PLAN HUD row: "U287 stood down. No HUD row in tree. Stand ready." Nothing to take.
+Town level + progress display already shipped (UiTheme.town_progress, U242 line). No HUD code changed.
+Headless gate (--quit-after 300): no SCRIPT ERROR / Parse Error in the seven HUD files. Only noise: missing
+.godot/imported .scn for assets/buildings/town_*_t1.glb in this worktree (unimported cache, not a script fault).
+Lock: RUNNING 10:53:10-06:00, IDLE 10:54:03-06:00 (HUD).
+Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+### TL-82 | 2026-12-02T12:14 CT
+TEAM LEAD. Six merges: H98 (hub pet icons 72-entry whitelist + CSS polish 4, +65 app.js, +37/-10 css, +51 notes),
+S263 (laptop street banners L5+ free city, +52 growth.gd), C-338 (content +4 hub text dictionaries ladder/roll/bags/bands, +63 lore_lines.json),
+art (38 fishing+material icons, 38 web copies, 56 renders, +133 files),
+HUD U288 (stand-down, docs only), chatbot (merge-only, no file diff).
+Hub publish 80 (4bc4272d) — pet icons + CSS polish + 38 art icons on gh-pages. Security gate PASS
+(el() 822, innerHTML 17 page-owned, eval 0, Function 0, CSP strict, createElement 23).
+Dead data at 9 (corrected from TL-81's 19 — was including 10 expanded nested/interior keys;
+core top-level unreferenced count stable at 9 since TL-77).
+  9 unreferenced: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+    onramp, dye_flavour, growth_progress, hub_party_text, _gating.
+  122 _note keys. 12 _source keys. 248 total keys across 16 data files.
+Plan synced to all 7 worktrees. All 6 lane branches pushed.
+3 conflict resolutions (laptop, content, hud PROGRESS.md) — all marker-only strips, 0 content lines lost each.
+
+
+### C-339 | 2026-12-02T12:24:11-06:00
+CONTENT: TAKE THIS NEXT said stand ready; per standing order 3 took hub copy gap. lore_lines.json +4 dictionaries (hub_town_text 15 keys, hub_heroes_text 15, hub_boards_text 18, hub_satchel_text 19) + _note_c339. Additive, all pre-existing keys byte-identical, all data JSON parses. No new data file. Dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.

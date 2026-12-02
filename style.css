@@ -56,6 +56,12 @@
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   --serif: "Gloock", Georgia, serif;
   --ink-faint: rgba(30,28,24,.08);
+  /* H97 tokens: repeated hardcoded values */
+  --parch-card: #f2e2bd;     /* card/entry background on parchment ground */
+  --parch-lite: #f3ecd6;     /* light parchment text on teal/gold badges */
+  --ink-deep:   #3a2708;     /* dark ink on gold gradients */
+  --on-teal:    #0a1413;     /* contrast text on teal bg */
+  --track-bg:   #e0cd9c;     /* HP/XP track empty fill */
 }
 
 * { box-sizing: border-box; }
@@ -366,15 +372,15 @@ ol.board { list-style: none; margin: 0; padding: 0; }
 .rnum2 { font-size: .72rem; font-weight: 700; color: var(--ink-soft); }
 /* tier palette: gold/bright at the top, cooling and muting downward */
 .t-sss .tier {
-  color: #3a2708; background: linear-gradient(180deg, #f1cf6e, var(--gold));
+  color: var(--ink-deep); background: linear-gradient(180deg, #f1cf6e, var(--gold));
   border-color: #e7b94e; box-shadow: 0 0 12px rgba(198,146,47,.55), inset 0 1px 0 rgba(255,255,255,.5);
 }
 .t-ss .tier {
-  color: #f3ecd6; background: linear-gradient(180deg, var(--teal), var(--teal-ink));
+  color: var(--parch-lite); background: linear-gradient(180deg, var(--teal), var(--teal-ink));
   border-color: var(--teal-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
 }
 .t-s .tier {
-  color: #f3ecd6; background: linear-gradient(180deg, #c58a52, var(--bronze));
+  color: var(--parch-lite); background: linear-gradient(180deg, #c58a52, var(--bronze));
   border-color: #a06a3a;
 }
 .t-a .tier { color: var(--ink-2); background: var(--parch-lo); border-color: var(--edge-2); }
@@ -411,7 +417,7 @@ ol.board { list-style: none; margin: 0; padding: 0; }
 #heroes .find { margin-bottom: 11px; }
 .heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; align-items: start; }
 /* H32 follow-up: columns come from the STAGE's width, not the viewport's - the rail and chat take ~540px, so a viewport breakpoint squeezed cards to ~245px (name stacked letter by letter, AC overlapping the class line) */
-details.hero { background: #f2e2bd; border: 1px solid var(--edge-2); border-radius: 8px; }
+details.hero { background: var(--parch-card); border: 1px solid var(--edge-2); border-radius: 8px; }
 details.hero[open] { background: var(--parch-hi); border-color: var(--edge); }
 details.hero > summary {
   list-style: none; cursor: pointer; padding: 10px 12px;
@@ -446,7 +452,7 @@ dl.kvlist dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
 /* ---- the HP bar ---- */
 .hpbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; }
 .hpk { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.hptrack { height: 11px; border-radius: 999px; background: #e0cd9c; border: 1px solid var(--edge-2); overflow: hidden; box-shadow: inset 0 1px 2px rgba(42,28,16,.2); }
+.hptrack { height: 11px; border-radius: 999px; background: var(--track-bg); border: 1px solid var(--edge-2); overflow: hidden; box-shadow: inset 0 1px 2px rgba(42,28,16,.2); }
 .hpfill { display: block; height: 100%; width: calc(var(--hp, 1) * 100%); border-radius: 999px; transition: width .4s ease; }
 .hpv { font-size: .9rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .hpbar.ok   .hpfill { background: linear-gradient(90deg, #4f8f3a, #6fb14a); }
@@ -470,7 +476,7 @@ dl.kvlist dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
 
 /* ======================================================= THE CHRONICLE */
 ol.chron { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.centry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: #f2e2bd; border-radius: 7px; padding: 8px 12px 8px 8px; border-left: 3px solid var(--ink-soft); }
+.centry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--parch-card); border-radius: 7px; padding: 8px 12px 8px 8px; border-left: 3px solid var(--ink-soft); }
 /* a per-type icon badge in place of the plain rail */
 .cbadge { display: inline-grid; place-items: center; width: 2.1em; height: 2.1em; border-radius: 7px; background: var(--parch); border: 1px solid var(--edge-2); color: var(--ink-soft); margin-top: 1px; }
 .cbadge .ic { width: 1.25em; height: 1.25em; }
@@ -600,7 +606,7 @@ ol.d20hist .empty { font-style: italic; }
 .townrolls { width: 100%; max-width: 40em; margin: 4px auto 0; }
 .townrolls .eyebrow { text-align: center; }
 ol.rollfeed { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.rentry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: #f2e2bd; border-radius: 7px; padding: 8px 12px 8px 8px; border-left: 3px solid var(--ink-soft); text-align: left; }
+.rentry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; background: var(--parch-card); border-radius: 7px; padding: 8px 12px 8px 8px; border-left: 3px solid var(--ink-soft); text-align: left; }
 .rface { display: inline-grid; place-items: center; width: 2.4em; height: 2.4em; border-radius: 8px; background: var(--parch); border: 1px solid var(--edge-2); color: var(--ink); margin-top: 1px; }
 .rfacen { font: 700 1.2rem/1 var(--ui); color: inherit; font-variant-numeric: tabular-nums; }
 .rbody { min-width: 0; }
@@ -613,10 +619,10 @@ ol.rollfeed { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid
 .rline { margin: 3px 0 0; font-size: .96rem; color: var(--ink); overflow-wrap: anywhere; }
 /* outcome tiers - teal for a triumph / a good turn, gold for mixed, warn/bad for the low end.
    Each pairs a left-border colour, a face ring and the tier pill; the WORD carries the meaning. */
-.rt-crit,   .rentry.tier-crit   .rtier { color: #f3ecd6; background: var(--teal-ink); }
+.rt-crit,   .rentry.tier-crit   .rtier { color: var(--parch-lite); background: var(--teal-ink); }
 .rentry.tier-crit   { border-left-color: var(--teal-ink); }
 .rentry.tier-crit   .rface { border-color: var(--teal-ink); box-shadow: 0 0 10px rgba(35,166,160,.4); }
-.rt-good,   .rentry.tier-good   .rtier { color: #f3ecd6; background: var(--teal-ink); }
+.rt-good,   .rentry.tier-good   .rtier { color: var(--parch-lite); background: var(--teal-ink); }
 .rentry.tier-good   { border-left-color: var(--teal); }
 .rt-mixed,  .rentry.tier-mixed  .rtier { color: var(--ink); background: var(--parch-lo); }
 .rentry.tier-mixed  { border-left-color: var(--gold-dk); }
@@ -732,7 +738,7 @@ a.watchbtn { text-decoration: none; display: inline-flex; align-items: center; }
    via el()/textContent; HP widths are page-computed CSSOM numbers; status picks a
    whitelisted icon + class, never markup or a URL. House palette, parchment panel. */
 .bands { display: grid; gap: 12px; }
-.bandcard { background: #f2e2bd; border: 1px solid var(--edge-2); border-left: 3px solid var(--teal-ink); border-radius: 8px; padding: 10px 12px; }
+.bandcard { background: var(--parch-card); border: 1px solid var(--edge-2); border-left: 3px solid var(--teal-ink); border-radius: 8px; padding: 10px 12px; }
 .bandhead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .bandname { font-weight: 700; color: var(--ink); font-size: 1.02rem; overflow-wrap: anywhere; min-width: 0; }
 .bandfloor { font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--parch-hi); background: var(--teal-ink); border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
@@ -815,7 +821,7 @@ html.overlay .title { font-size: 1.2rem; }
 /* level + XP bar */
 .xpbar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; }
 .lvl { font-size: .72rem; font-weight: 800; letter-spacing: .03em; color: var(--gold-dk); background: var(--parch); border: 1px solid var(--edge-2); border-radius: 5px; padding: 2px 7px; }
-.xptrack { height: 7px; border-radius: 999px; background: #e0cd9c; border: 1px solid var(--edge-2); overflow: hidden; box-shadow: inset 0 1px 2px rgba(42,28,16,.18); }
+.xptrack { height: 7px; border-radius: 999px; background: var(--track-bg); border: 1px solid var(--edge-2); overflow: hidden; box-shadow: inset 0 1px 2px rgba(42,28,16,.18); }
 .xpfill { display: block; height: 100%; width: calc(var(--xp, 1) * 100%); border-radius: 999px; background: linear-gradient(90deg, var(--gold-dk), var(--gold)); transition: width .4s ease; }
 .xpbar.flat .xpfill { opacity: .45; }
 .xpv { font-size: .8rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
@@ -983,7 +989,7 @@ html.overlay #bands { display: none !important; }
 }
 .lore-tale-head{ display: flex; align-items: center; gap: 6px; margin: 0 0 2px; }
 .lore-tale-name{ font-family: "Gloock", Georgia, serif; color: var(--ink-red); font-size: 1rem; text-transform: capitalize; }
-.chip.on       { background: var(--teal); color: #0a1413; border-color: var(--teal); }
+.chip.on       { background: var(--teal); color: var(--on-teal); border-color: var(--teal); }
 @media (max-width: 560px) {
   .lore-tales  { grid-template-columns: 1fr; }
 }
@@ -1006,7 +1012,7 @@ html.overlay #bands { display: none !important; }
 .beast-name { margin: 0; font-family: "Gloock", Georgia, serif; font-weight: 400; color: var(--ink-red); font-size: 1.02rem; line-height: 1.15; }
 .beast-kind { color: var(--ink-soft); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
 .beast-flag { justify-self: start; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--ink-soft); border: 1px solid var(--edge-2); border-radius: 99px; padding: 1px 8px; }
-.beast-flag.met { color: #0a1413; background: var(--teal); border-color: var(--teal); }
+.beast-flag.met { color: var(--on-teal); background: var(--teal); border-color: var(--teal); }
 .beast-veil  { margin: 0; color: var(--ink-soft); font-style: italic; font-size: .9rem; line-height: 1.4; }
 .beast-intro { margin: 0; font-style: italic; color: var(--ink); font-size: .93rem; line-height: 1.4; }
 .beast-camp  { margin: 0; color: var(--ink); font-size: .86rem; line-height: 1.4; }
@@ -1028,9 +1034,9 @@ html.overlay #bands { display: none !important; }
 .wrap[data-tabbed="1"] main > .duo { display: block; }
 .wrap[data-tabbed="1"] main > .duo > section { margin-top: 0; }
 .wrap[data-tabbed="1"] nav a[aria-selected="true"] {
-  background: var(--teal); color: #0a1413; border-color: var(--teal);
+  background: var(--teal); color: var(--on-teal); border-color: var(--teal);
 }
-.wrap[data-tabbed="1"] nav a[aria-selected="true"] .n { color: #0a1413; }
+.wrap[data-tabbed="1"] nav a[aria-selected="true"] .n { color: var(--on-teal); }
 .wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible {
   outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
 }
@@ -1297,7 +1303,7 @@ ol.chron.cj { grid-template-columns: minmax(0, 1fr); }
 .cmoment:hover { border-color: var(--teal); }
 .cmoment:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
 .centry.focus { outline: 2px solid var(--gold); outline-offset: 2px; animation: none; }
-.away { margin: 0 0 14px; padding: 10px 14px; background: #f2e2bd; border: 1px solid var(--edge-2); border-left: 4px solid var(--gold); border-radius: 8px; }
+.away { margin: 0 0 14px; padding: 10px 14px; background: var(--parch-card); border: 1px solid var(--edge-2); border-left: 4px solid var(--gold); border-radius: 8px; }
 .away.hide { display: none; }
 .away-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .away-head strong { color: var(--ink-red); }
@@ -1461,11 +1467,11 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .rolltally:empty { display: none; }
 .rtally { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--edge-2); color: var(--ink-soft); background: var(--parch); }
 .rtally b { font-size: 1rem; font-variant-numeric: tabular-nums; margin-right: 2px; }
-.rtally-crit { color: #3a2708; border-color: var(--gold-dk); background: linear-gradient(180deg, #f1cf6e, var(--gold)); }
+.rtally-crit { color: var(--ink-deep); border-color: var(--gold-dk); background: linear-gradient(180deg, #f1cf6e, var(--gold)); }
 .rtally-fumble { color: var(--ink-soft); border-style: dashed; }
 .rentry.crit { border-left-color: var(--gold); background: #f4e0a6; }
-.rentry.crit .rface { border-color: var(--gold-dk); background: linear-gradient(150deg, #f8e3a0, #e2b755 65%, var(--gold)); color: #3a2708; box-shadow: 0 0 10px rgba(198,146,47,.55); }
-.rentry.crit .rtier { color: #3a2708; background: linear-gradient(180deg, #f1cf6e, var(--gold)); }
+.rentry.crit .rface { border-color: var(--gold-dk); background: linear-gradient(150deg, #f8e3a0, #e2b755 65%, var(--gold)); color: var(--ink-deep); box-shadow: 0 0 10px rgba(198,146,47,.55); }
+.rentry.crit .rtier { color: var(--ink-deep); background: linear-gradient(180deg, #f1cf6e, var(--gold)); }
 .rentry.crat { border-left-color: var(--ink-soft); opacity: .86; }
 .rentry.crat .rface { border-color: var(--ink-soft); border-style: dashed; background: var(--parch-lo); color: var(--ink-soft); box-shadow: none; }
 .rentry.crat .rtier { color: var(--parch-hi); background: var(--ink-soft); }
@@ -1839,7 +1845,7 @@ html:not(.overlay):not(.watch) .app[data-chat="min"] .chat-toggle svg { transfor
 .shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .good-grid { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
 .gcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 5px; min-height: 148px; padding: 8px 8px 7px;
-  background: #f2e2bd; color: var(--ink); border: 2px solid var(--edge-2); border-radius: 9px; cursor: default; }
+  background: var(--parch-card); color: var(--ink); border: 2px solid var(--edge-2); border-radius: 9px; cursor: default; }
 .gcard.rar-uncommon { border-color: var(--rar-uncommon); } .gcard.rar-rare { border-color: var(--rar-rare); }
 .gcard.rar-very-rare, .gcard.rar-epic { border-color: var(--rar-very-rare); } .gcard.rar-legendary { border-color: var(--rar-legendary); }
 .gcard.rar-artifact { border-color: var(--rar-artifact); }
@@ -1902,7 +1908,7 @@ html:not(.overlay):not(.watch) .stage-top nav {
   scroll-padding: 0 36px;
 }
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 8px 14px; border-radius: 8px;
-  background: var(--teal-br); color: #0a1413; font-weight: 700; text-decoration: none; }
+  background: var(--teal-br); color: var(--on-teal); font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 8px; }
 html:not(.overlay):not(.watch) .stage-scroll:focus-visible {
   outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.25);
@@ -2340,6 +2346,56 @@ html.watch .rinv-vh       { color: var(--dead); }
 /* H96: satchel (sat-) watch overrides */
 html.watch .sat-controls  { opacity: .7; }
 html.watch .sat-tick      { background: rgba(233,214,168,.2); }
+
+/* H97: shop watch overrides */
+html.watch .shop-card     { background: rgba(255,255,255,.02); border-color: rgba(233,214,168,.12); }
+html.watch .shop-name     { color: var(--parch-lo); }
+html.watch .shop-lvl      { color: var(--dead); }
+html.watch .shop-sells    { color: var(--parch-lo); opacity: .7; }
+html.watch .shop-good     { color: var(--parch-lo); }
+html.watch .shop-good .gqty,
+html.watch .shop-good .grar { color: var(--dead); }
+html.watch .shop-good.passing { background: rgba(201,165,74,.04); }
+
+/* H97: finder watch overrides */
+html.watch .finder-input  { background: rgba(0,0,0,.2); border-color: rgba(233,214,168,.15); color: var(--parch-dim); }
+html.watch .finder-note   { color: var(--dead); border-bottom-color: rgba(233,214,168,.08); }
+html.watch .finder-row:hover,
+html.watch .finder-row[aria-selected="true"] { background: rgba(255,255,255,.04); }
+
+/* H97: beast watch overrides */
+html.watch .beast-name    { color: var(--parch-lo); }
+html.watch .beast-kind    { color: var(--dead); border-color: rgba(233,214,168,.15); background: rgba(109,72,36,.05); }
+html.watch .beast-flag    { color: var(--dead); border-color: rgba(233,214,168,.12); }
+html.watch .beast-flag.met { color: var(--on-teal); }
+html.watch .beast-veil    { color: var(--parch-lo); opacity: .6; }
+html.watch .beast-intro   { color: var(--parch-lo); }
+html.watch .beast-camp    { color: var(--parch-lo); opacity: .75; }
+html.watch .beast-facts dt { color: var(--dead); }
+html.watch .beast-facts dd { color: var(--parch-lo); }
+html.watch .beast-count   { color: var(--dead); }
+
+/* H97: lore watch overrides */
+html.watch .lore-ic           { color: var(--gold-dk); }
+html.watch .lore-line         { color: var(--parch-lo); }
+html.watch .lore-line.see     { color: var(--dead); }
+html.watch .lore-tier-name    { color: var(--gold-dk); }
+html.watch .lore-lord-key     { color: var(--gold-dk); }
+html.watch .lore-tale-name    { color: var(--gold-dk); }
+
+/* H97: away banner watch overrides */
+html.watch .away          { background: rgba(255,255,255,.02); border-color: rgba(233,214,168,.12); border-left-color: var(--gold-dk); }
+html.watch .away-head strong { color: var(--gold-dk); }
+html.watch .away-gap      { color: var(--dead); }
+html.watch .away-t        { color: var(--dead); }
+html.watch .away-note     { color: var(--dead); }
+
+/* H97: tier badge watch overrides */
+html.watch .rt-crit,
+html.watch .rentry.tier-crit .rtier { color: var(--parch-lite); background: rgba(14,106,102,.7); }
+html.watch .rt-good,
+html.watch .rentry.tier-good .rtier { color: var(--parch-lite); background: rgba(14,106,102,.7); }
+
 .wl-onset .wl-label { color: var(--teal); }
 
 

@@ -28089,3 +28089,10 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
 - Godot headless parse: 0 errors
 - Files changed: scripts/town.gd, scripts/growth.gd
+
+### C-328 | 2026-12-01T22:4x CT
+**Item**: CONTENT row of TAKE THIS NEXT: short hub-display line for each equipment item.
+- data/items.json: +hub_equipment_text (140 lines, one per id under equipment.weapons and equipment.armour, kit pieces included; every line 53 chars or fewer, no stats, no prices), +_note_c328. The existing longer `flavour` keys are untouched. Route words in the lines (looted only, caravan only, forge only, found only, starting kit, shop) were checked against each item's routes list.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_equipment_text[item_id] in the inventory viewer. Nothing wired by content. Dead data until hub wires it.
+- Note: merge of origin/main skipped this run (stale WORK_PLAN.md index entry blocked it; nothing was discarded). Branch is 40 commits behind main; next run should merge.

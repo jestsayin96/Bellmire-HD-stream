@@ -28177,3 +28177,9 @@ Env note: the Blender process carried a stray GIT_INDEX_FILE (bellmire-sup tmp_i
 CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-329 done, no gaps). Standing order 3 applied: took hub PRIORITY 2 (quest log viewer) copy.
 Added lore_lines.json hub_quest_log_text (current note, detail labels, source/category/rank/reward-band words, recent-request status badges and lines, empty states, plain errors, honest plan_note: the game keeps only the current quest per hero, no finished-quest history) and _note_c331.
 Additive only; quest_board untouched. No new data file. READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). No dungeon floor count stated.
+
+### C-332 | 2026-12-02T02:5x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-330/C-331 done). Standing order 3 applied: took hub PRIORITY 2 (polish) copy for the Season tab.
+Added lore_lines.json hub_season_text (title, subtitle, four boards with unit/empty/notes, honest gold-in-hand and no-ages notes, row tags and sub-bits, tie note, plan_note: no past-season history kept) and _note_c332.
+Additive only. No new data file. READ BY: hub web/app.js renderSeason when wired (dead until wired, on purpose). No dungeon floor count stated.
+Env note: stale staged WORK_PLAN.md edit (stray GIT_INDEX_FILE in the Blender process) blocked the merge; stashed it (git stash list, not discarded), merged origin/main, stripped GIT_* from env for git calls.

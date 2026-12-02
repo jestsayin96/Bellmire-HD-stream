@@ -1,3 +1,40 @@
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## D-267 — Game Build — 2 Dec 2026 ~15:09 CT
+
+S267: T9 town visual — wooden benches at house fronts from L3 (market town).
+Each house gets a Bench prop and a Bucket_Wooden_1 beside the front door, alternating left/right side based on a position hash. Appears from L3 onwards via _layer(3, ..), LOD culled at 75 m.
+
+Gates: headless parse RC 0, offfloor 0/1936 OK, twitch_parse 8/8 OK, townwalk in_solid 0/22987 PASS, delve_test OK floor 2.
+
 ## C-342 — Content — 2 Dec 2026 ~15:05 CT
 
 TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.
@@ -28517,3 +28554,15 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 ## NEEDS MR. E
 - HUD row: "show a growth_progress line in the band?" — still open since U291.
 - 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?
+
+### C-343 | 2026-12-02T15:50:00-06:00
+CONTENT: TAKE THIS NEXT gave daily/scout text (already done as C-341/C-342). Supervisor says pause new hub dicts while 6+ sit unwired (7 pre-staged now), so took standing backlog 1, town building text, for the two newest committed visuals with no text: S266 yard storage (L2+) and S265 vendor carts (L3+).
+lore_lines.json +town_street_life{yard_storage, vendor_carts} (3 variants x 3 tiers each, {name, crier, plaque}, keyed to tier_levels 1/5/9, no `see` on purpose) + _note_c343. New top-level keys only; no new data file. All 166 pre-existing keys byte-identical (file prefix unchanged); all 15 data/*.json parse. No floor counts.
+CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family>.<variant>.tiers[tier-1] for crier and plaque when growth.gd places those props. Dead until wired, on purpose.
+## U292 - HUD stand-down (2 Dec 15:54-15:55 -06:00)
+- Item: WORK_PLAN HUD row = show dropped-bag retrieval timer when P3 dropbag.gd lands. dropbag.gd is still NOT in the tree (git ls-files empty), so no code written.
+- Gate: godot --headless --quit-after 300 on W2: 0 SCRIPT ERROR, 0 Parse Error. All seven HUD files clean.
+- Non-HUD note for owner (game build): ERROR Failed loading res://assets/buildings/town_wall_t1.glb at town.gd:1679 (_show_wall_tier via show_level). Not a HUD file.
+- Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
+- Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
+- Open for Mr. E (unchanged): show a growth_progress line in the band?

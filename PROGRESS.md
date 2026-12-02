@@ -1,3 +1,10 @@
+## C-342 — Content — 2 Dec 2026 ~15:05 CT
+
+TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.
+Added to data/lore_lines.json (additive, pre-staged, same shape as C-338..C-341): hub_errand_text (System 15 Town Jobs), hub_achievements_text (System 32 deeds/titles), hub_bounty_text (System 28 !bounty), plus _note_c342. Tokens only for amounts, times, totals; no invented rewards or floor counts.
+All data/*.json parse; all 162 pre-existing lore_lines keys byte-identical. No new data file. No code touched.
+CODE WIRING IMPLIED: hub app.js renderErrands / renderDeeds / renderBounties read the three dicts via LORE_FROZEN with || fallback when those panels land. Dead data +3 until wired, on purpose.
+
 ## TTN#84 — Team Lead Merge Run — 2 Dec 2026 ~12:58 CT
 
 ### Merges (3)
@@ -28430,3 +28437,6 @@ Town visual stack: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T
 T7 carts, T8 yard storage.
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor 0 of 2314 (OK), _delve_test OK.
+### C-341 | 2026-12-02T14:40:00-06:00
+CONTENT: TAKE THIS NEXT gave P4+P5 (daily check-in text, then scout text). lore_lines.json +2 dictionaries (hub_daily_text 36 keys, hub_scout_text 34 keys) + _note_c341. Additive; all 159 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented rewards, timers or thresholds (tokens {n} {gold} {item} {name} {date} {time}). READ BY: hub renderDaily / renderScout when wired (dead until wired, on purpose).
+CODE WIRING IMPLIED: hub H101+ daily panel -> hub_daily_text; scout panel -> hub_scout_text. Chat !checkin / !scout stubs may reuse checkin_ok / sent_ok lines. Dead data +2 until wired.

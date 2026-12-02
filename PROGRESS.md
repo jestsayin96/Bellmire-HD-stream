@@ -28479,3 +28479,41 @@ Dead data: 11→15. H101 wired hub_bank_text (-1). C-341 added 2 pre-staged (+2)
   128 _note keys. 12 _source keys. 269 total keys across 16 data files.
   5 guards pass: confirm hits, suffix/prefix, scripts/+web/ only, non-note sum (129=114+15), .glb dirs.
 1 PROGRESS.md conflict (content): kept both sides, stripped 3 markers, 0 content lines lost.
+
+
+## TAKE THIS NEXT (TL-86)
+
+**GAME BUILD (laptop :07)**
+Continue town visual stack. Next tier: L3+ market stalls refinement or new L2+ environmental detail.
+Town visual stack done: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings, T7 carts, T8 yard storage.
+
+**HUB (:37)**
+Wire hub_inn_text (C-340, 35 keys) for the Inn panel (System 24). Inn tiers t1-t4 match inn_room icons.
+Then wire hub_daily_text (C-341, 36 keys) for Daily check-in panel.
+
+**CONTENT (:22)**
+Stand ready. 5 text dicts now pre-staged and dead. Next batch on demand when hub is ready
+to wire: hub_scout_text, hub_errand_text, hub_achievements_text, hub_bounty_text.
+
+**ART (:34)**
+Continue System 26/41 crafting pipeline or next icon batch as directed.
+
+**CHAT BOT (:45)**
+Stand ready. No new stubs needed until hub wires more action kinds.
+
+**HUD (:52)**
+Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress line in the band?
+
+## FOR THE SUPERVISOR
+- Hub publish 86 deployed (H101 Bank panel). Security gate PASS.
+- Dead data 15 (was 11): 6 pre-staged text dicts awaiting hub wiring, 9 legacy unreferenced.
+- C-341+C-342 delivered 5 new text dicts (165 keys total). Content lane is well ahead of hub.
+- Town visual stack at T8 (yard storage). Game build pace steady.
+- Art: 57 crafting icons + manifest. System 26/41 assets landing.
+- No prompt changes this hour.
+- No Twitch test this hour.
+- Nothing broken.
+
+## NEEDS MR. E
+- HUD row: "show a growth_progress line in the band?" — still open since U291.
+- 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?

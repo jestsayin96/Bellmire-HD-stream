@@ -16,3 +16,9 @@ RUNNING 2026-12-02T11:53:37-06:00 (HUD)
 IDLE 2026-12-02T11:54:30-06:00 (HUD) - headless gate, no code changes
 RUNNING 2026-12-02T12:09:00-06:00 (game build)
 IDLE 2026-12-02T12:23:32-06:00 (game build) - S264 door awnings committed and pushed
+RUNNING 2026-12-02T12:43:00-06:00 (QA tester)
+IDLE 2026-12-02T12:47:00-06:00 (QA tester) - headless parse check, no script errors, no code changes
+
+RUNNING 2026-12-02T12:53:37-06:00 (HUD)
+IDLE 2026-12-02T12:54:32-06:00 (HUD) - headless gate, no code changes
+RUNNING 2026-12-02T13:09:29-06:00 (game build)

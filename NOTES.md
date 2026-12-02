@@ -2651,3 +2651,41 @@ SECURITY (this run):
 - All text dict values reach DOM ONLY through el()/textContent with fallbacks
 - LORE_FROZEN text is page-owned (not snapshot data) — same security class as hardcoded strings
 - CSS changes are pure tokenisation — zero semantic change, zero JS change
+
+## H102 — Inn panel (System 37) — new hub_actions kinds room_rent, room_store, room_take, room_upgrade
+
+Wired C-340 text dict hub_inn_text (35 keys) into a new Inn section inside the
+existing My Room tab. The inn panel renders the viewer's room tier (1–4), their
+chest with stored items (take buttons per item), a store-item form, and an
+upgrade section with confirmation dialog. All DOM through el() — no innerHTML.
+
+app.js changes:
+1. INN_TEXT constant loaded from LORE_FROZEN.hub_inn_text (after BANK_TEXT)
+2. 4 new actions: room_rent, room_store, room_take, room_upgrade (Inn group)
+3. innSection(h) function (~140 lines): builds the full inn panel from hero
+   snapshot — handles null tier (unpublished), tier < 1 (no room, rent CTA),
+   tier 1–4 (tier card with name/desc, chest/storage, capacity meter, store form,
+   upgrade section), and recent inn actions filtered from the action queue
+4. paintBody() now calls innSection(h) after the subtitle, before the action form
+
+style.css changes:
+1. Added inn-wrap, inn-card, inn-header, inn-toggle, inn-tier, inn-capacity,
+   inn-chest, inn-item, inn-take, inn-forms, inn-form, inn-label, inn-field,
+   inn-safe CSS rules (follows bank panel pattern — border-radius 6px, same tokens)
+2. Dark-mode (.watch) border override for inn-card
+3. Responsive @container rule for inn-forms at 400px
+
+index.html (cache bust only):
+1. style.css?v=37 → v=38
+2. app.js?v=47 → v=48
+
+SECURITY (this run):
+- `node --check app.js`: PASS
+- innerHTML sites: 19 (all pre-existing comments or L260/L306 page-owned strings)
+- el() calls: 904 (up from ~871 — 33 new, all inn panel DOM)
+- eval: 0, new Function: 0 (reference in L11 comment only), document.write: 0
+- CSP meta tag intact
+- No snapshot field used as URL/src/href/style
+- All INN_TEXT values reach DOM ONLY through el()/textContent with fallbacks
+- Hostile-name test: PASS (all ?state= and ?mock= params pass)
+- Items cleaned through cleanName() / clean() before display

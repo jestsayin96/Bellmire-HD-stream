@@ -1,8 +1,8 @@
 {
  "w": 112,
  "h": 156,
- "count": 67,
- "bytes": 274896,
+ "count": 70,
+ "bytes": 285614,
  "keys": [
   "almoner",
   "badger",
@@ -70,6 +70,9 @@
   "timberman",
   "tither",
   "weigher",
-  "winder"
+  "winder",
+  "mower",
+  "shearman",
+  "hammerman"
  ]
 }

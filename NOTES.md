@@ -2247,3 +2247,37 @@ VERIFICATION (this run):
   display automatically when snapshot includes the data
 
 No web/ code changed. No commit. Not claiming READY TO PUBLISH (nothing new to publish).
+
+## H93 — Fallen/shops/bestiary text wiring from C-334 (2026-12-02 CST)
+
+WORK_PLAN PRIORITY 1 (TL RUN 76): "Fallen/shops/bestiary text wiring (C-334 ready, dead until wired)."
+Source: data/lore_lines.json (commit 2ad96c42), three objects: hub_fallen_text, hub_shops_text,
+hub_bestiary_text.
+
+CHANGES:
+- Added three content objects to LORE_FROZEN: hub_fallen_text, hub_shops_text, hub_bestiary_text
+- Added 6 constant definitions: FL_TEXT, FL_LABELS, FL_UNITS, SH_TEXT, SH_TRADER, BT_TEXT
+  (guarded with typeof-object checks and empty-object fallbacks)
+- Updated LORE_SRC_SHA from h88_town_map_integration to h93_fallen_shops_bestiary_text
+- renderFallen: 9 inline strings replaced with FL_TEXT/FL_LABELS/FL_UNITS lookups:
+  empty message, class prefix, level, taken-by, day, deepest+floor, slain+foe, wore, sheet
+- renderShops: 10 inline strings replaced with SH_TEXT/SH_TRADER lookups:
+  empty, unnamed, level, sells-up-to (split on {rarity} token), shelf bare, shelf not published,
+  trader title, trader here/away, trader passing/leaves, trader gone
+- renderBestiary: 3 inline strings replaced with BT_TEXT lookups:
+  count line ({met}/{unmet} tokens), Rumour flag label, Met flag label
+- Total: 22 wiring points. Every one uses el() (createElement + textContent), never innerHTML.
+- Every content access has a fallback default matching the original hardcoded string.
+- Template tokens ({n}, {class}, {rarity}, {met}, {unmet}) replaced with .replace().
+- chip labels (BEAST_CHIPS) NOT changed — content's chip set differs from code's filter set.
+- HTML static titles/subtitles NOT changed — they differ from content's title/subtitle values.
+
+SECURITY (this run):
+- `node --check app.js`: PASS (via cloud container staging)
+- innerHTML sites: exactly :259 and :305 (page-owned strings, never snapshot data)
+- outerHTML: 0, insertAdjacentHTML: 0, document.write: 0, eval: 0, new Function: 0
+- All 22 new wiring points go through el() / textContent
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+
+NOT changed: index.html, style.css, HUB_SECURITY.md, any other file.

@@ -23698,5 +23698,206 @@
       "unknown": "Something went wrong. Nothing was sent."
     }
   },
-  "_note_c327": "C-327 / hub copy. hub_action_text = copy for the hub action queue (hub H82 / quest-accept UI): group names, status words and hints (queued, done, refused, expired), button labels, confirm prompts for the four irreversible kinds, queue-full and sign-in states, and one block per hub_actions.gd KIND (enlist, hero, wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join, party_leave) plus quest_accept: label, hint, queued, done, refused. Tokens: {n}. The hub today hardcodes its KINDS labels and STATUS_TXT in web/app.js; this block is the content-owned copy for them. READ BY: hub action queue (web/app.js) when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count."
+  "_note_c327": "C-327 / hub copy. hub_action_text = copy for the hub action queue (hub H82 / quest-accept UI): group names, status words and hints (queued, done, refused, expired), button labels, confirm prompts for the four irreversible kinds, queue-full and sign-in states, and one block per hub_actions.gd KIND (enlist, hero, wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join, party_leave) plus quest_accept: label, hint, queued, done, refused. Tokens: {n}. The hub today hardcodes its KINDS labels and STATUS_TXT in web/app.js; this block is the content-owned copy for them. READ BY: hub action queue (web/app.js) when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count.",
+  "hub_map_text": {
+    "title": "The Town Map",
+    "subtitle": "What Bellmire looks like at its present size.",
+    "tier_label": "Level {level}: {tier}",
+    "loading": "The map is being drawn.",
+    "missing": "No map for this size yet.",
+    "plan_note": "A plan of the town at this size. It shows the buildings, not where any one house stands.",
+    "plan_note_short": "A plan, not a survey.",
+    "size_label": "Map size",
+    "size_small": "Small",
+    "size_large": "Large",
+    "open_large": "Open the large map",
+    "close_large": "Close the map",
+    "legend_title": "On the map",
+    "stage_names": {
+      "1": "Huts and Turf",
+      "2": "Tile and Timber",
+      "3": "Stone and Wall"
+    },
+    "stage_lines": {
+      "1": "Thatch roofs on turf. Patched, and held together by hand.",
+      "2": "Terracotta tile over timber. The lanes have a shape now.",
+      "3": "Stone, wall and gate. The town is built to last."
+    },
+    "stage_for_levels": {
+      "1": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "2": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "3": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "level_notes": [
+      "Four huts on a river bank. The cookfire is the middle of town.",
+      "A well in the middle, and a few more roofs round it.",
+      "The guild post stands by the track. It has a lamp.",
+      "Homes along the cart-track. A pen shared by all of them.",
+      "Stalls on the square. The first traders have come.",
+      "The chapel and its tower, and a small yard behind.",
+      "Workshops by the water. The mill wheel is turning.",
+      "Barracks and a training yard. The wall has a watch.",
+      "A paved square, more lanes, and a busy ford.",
+      "A low wall round the middle of town, and a gate on the road.",
+      "A full wall with corner towers. Each quarter flies its banner.",
+      "Dense streets, a ring of homes past the wall, and every gate in use."
+    ],
+    "alt": {
+      "1": "Plan view of Bellmire as huts with thatch roofs on turf.",
+      "2": "Plan view of Bellmire with tiled roofs and lanes.",
+      "3": "Plan view of Bellmire with stone buildings, walls and a gate."
+    },
+    "tooltip_level": "Level {level} of 12",
+    "next_hint": "The map changes at levels 5 and 9.",
+    "top_hint": "This is the largest the town gets. The map will not change again.",
+    "stale_hint": "The town may have grown since this map was drawn. Look again in a moment."
+  },
+  "_note_c329": "C-329 / hub copy (hub PRIORITY 2, Map tab). hub_map_text = copy for the hub town-map panel that shows web/icons/map/map_t{N}.png: title, subtitle, tier_label {level} {tier}, loading/missing states, plan_note (honest: representative plan, not per-house positions, per docs/art/HUB_TOWN_MAP.md), size toggle labels (256/512), stage_names/stage_lines keyed '1'..'3' (the three art tiers), stage_for_levels mapping (1-4 ->1, 5-8 ->2, 9-12 ->3, same as the chronicle thumbs), level_notes[12] (one plain line per town level, index level-1, aligned with growth_tiers.tiers), alt text per map, tooltip_level, next_hint (map changes at levels 5 and 9), top_hint, stale_hint. Tokens: {level} {tier}. READ BY: hub web/app.js Map tab when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count.",
+  "hub_party_panel_text": {
+    "title": "Your Band",
+    "banner_delving": "Your band is delving. {n} on the road.",
+    "banner_idle": "Gather your party before venturing forth.",
+    "idle_hint": "A party shows here once it is below. Muster one with !party in chat.",
+    "chip_alive": "{n} standing",
+    "chip_fallen": "{n} fallen",
+    "chip_burning": "{n} burning",
+    "classes_label": "Classes",
+    "class_count": "{class} x{n}",
+    "strength_label": "Band strength",
+    "strength_count": "{alive} of {total} standing",
+    "strength_grades": {
+      "strong": "The band is whole.",
+      "wavering": "The band is thinning.",
+      "failing": "The band is near broken."
+    },
+    "manage_title": "Manage your party",
+    "invite_label": "Invite",
+    "invite_placeholder": "Hero name",
+    "invite_button": "Send invite",
+    "join_label": "Join",
+    "join_placeholder": "Leader's name",
+    "join_button": "Join party",
+    "leave_label": "Leave",
+    "leave_button": "Leave party",
+    "leave_armed": "Press again to leave.",
+    "leave_stand_down": "Not pressed again. You stay.",
+    "recent_title": "Recent requests",
+    "recent_empty": "No party requests yet.",
+    "status_labels": {
+      "queued": "Queued",
+      "done": "Done",
+      "refused": "Refused",
+      "expired": "Expired"
+    },
+    "request_lines": {
+      "party_invite": "Invite to {name}",
+      "party_join": "Join {name}'s party",
+      "party_leave": "Leave the party"
+    },
+    "errors": {
+      "need_name": "Type a hero name first.",
+      "need_hero": "Enlist first. You have no hero yet.",
+      "already_in": "You are already in a party. Leave it first.",
+      "not_found": "No hero by that name.",
+      "full": "That party is full."
+    },
+    "overlay_idle": "No band below."
+  },
+  "_note_c330": "C-330 / hub H87 copy. hub_party_panel_text = copy for the hub Room-tab party management panel (H87): status banner (delving / idle), composition chips, class line, strength bar grades, invite/join/leave form labels and two-press leave, recent-request status badges and lines, plain errors. Tokens: {n} {alive} {total} {class} {name}. READ BY: hub web/app.js partyPanel() when wired (dead until wired, on purpose; the panel currently has its own strings). Additive; hub_party_text untouched. Content worker never touches code. No line states a dungeon floor count.",
+  "hub_quest_log_text": {
+    "title": "Your Notes",
+    "subtitle": "The note in your hand, and the ones you have asked for.",
+    "current_title": "In hand",
+    "current_none": "You hold no note.",
+    "current_one": "Your note: {quest}",
+    "current_hint": "One note at a time. Finish it or put it back before you take another.",
+    "board_link": "See the board",
+    "idle_hint": "Enlist a hero first. A hero holds the notes, not the viewer.",
+    "detail_title": "The note",
+    "detail_labels": {
+      "kind": "Kind",
+      "rank": "Rank",
+      "reward": "Pays",
+      "source": "Pinned by",
+      "needs": "Asks for",
+      "level": "Town level {n} or higher"
+    },
+    "source_tags": {
+      "board": "The Guild board",
+      "starter": "The town works"
+    },
+    "category_tags": {
+      "gather": "Gather",
+      "survive": "Survive",
+      "deliver": "Deliver",
+      "slay": "Slay",
+      "town": "Town",
+      "social": "Social"
+    },
+    "rank_names": {
+      "F": "Newcomer",
+      "E": "Hand",
+      "D": "Journeyman",
+      "C": "Proven",
+      "B": "Veteran",
+      "A": "Master",
+      "S": "Legend"
+    },
+    "rank_line": "Rank {rank}, {name}",
+    "reward_bands": {
+      "1": "A few coppers",
+      "2": "A small purse",
+      "3": "A fair purse",
+      "4": "A heavy purse",
+      "5": "A full purse",
+      "6": "A rich purse",
+      "7": "A rich purse and a prize"
+    },
+    "recent_title": "Recent requests",
+    "recent_empty": "No note requests yet.",
+    "status_labels": {
+      "queued": "Queued",
+      "done": "Done",
+      "refused": "Refused",
+      "expired": "Expired"
+    },
+    "request_lines": {
+      "quest_accept": "Take {name}"
+    },
+    "status_lines": {
+      "queued": "With the clerk. The board will say if it holds.",
+      "done": "The clerk signed it over.",
+      "refused": "The clerk would not hand it over.",
+      "expired": "Nobody answered in time. Ask again."
+    },
+    "ledger_title": "Ledger",
+    "ledger_empty": "Nothing in the ledger yet.",
+    "plan_note": "The hub shows the note in hand and your recent requests. Finished notes are not listed here yet.",
+    "errors": {
+      "need_hero": "Enlist first. You have no hero yet.",
+      "already_on": "Already on a quest: {quest}. Finish it or put it back first.",
+      "gone": "That note is no longer on the board.",
+      "fallen": "A fallen hero takes no notes.",
+      "rank_low": "That note is above your rank.",
+      "level_low": "The town is not ready for that one yet.",
+      "desk_closed": "The desk is closed. Try again when it opens."
+    },
+    "overlay_idle": "No note held."
+  },
+  "_note_c331": "C-331 / hub PRIORITY 2 copy. hub_quest_log_text = copy for the hub quest log viewer (current note, note detail labels, recent-request status badges and lines, empty states, plain errors). The game stores only the current quest name per hero (town.gd quest_accept sets hero.quest) and keeps no finished-quest history, so plan_note and ledger_empty say so honestly; no line claims a history exists. Tokens: {quest} {name} {rank} {n}. category_tags and rank letters mirror quest_board (F E D C B A S, bands 1-7 are ladder words only, no coin amounts). READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). Additive; quest_board and hub_text untouched. Content worker never touches code. No line states a dungeon floor count."
 }

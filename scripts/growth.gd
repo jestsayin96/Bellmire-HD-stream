@@ -87,6 +87,7 @@ func setup(t) -> void:
         _upgrade(plot)
         _lot(plot)
     _pick_specials()
+    _street_lanterns()
 
 ## ---------------------------------------------------------------- levels
 func show_level(lv: int, quiet := false) -> void:
@@ -709,6 +710,67 @@ func _mage_tower(nd: Node3D, plot: Dictionary) -> void:
     _box(nd, Vector3(1.4, 2.4, 0.3), Vector3(c.x, 1.3, c.y + r + 0.05), _dark)
     _box(nd, Vector3(0.22, 0.3, 0.22), Vector3(c.x - 1.0, 2.4, c.y + r + 0.25), _arcane)
     _label(nd, NAMES["mage_tower"], Vector3(c.x, 3.1, c.y + r + 0.3), 50, Color(0.85, 0.75, 1.0))
+
+
+
+## D-S252: street lanterns along main roads from level 3 (market town)
+func _street_lanterns() -> void:
+    var segs: Array = town._road_segs
+    if segs.is_empty():
+        return
+    var step := 7          # every 7th segment ~ 14 m
+    var side := 1.0
+    var count := 0
+    for seg in segs:
+        var hw: float = float(seg[2])
+        if hw < 3.0:
+            continue
+        if count % step == 0:
+            var a: Vector3 = seg[0] as Vector3
+            var b: Vector3 = seg[1] as Vector3
+            var mid := (a + b) * 0.5
+            var d := (b - a)
+            if d.length_squared() < 0.01:
+                count += 1
+                continue
+            d = d.normalized()
+            var perp := Vector3(-d.z, 0.0, d.x)
+            var off := hw + 0.6
+            var lx := mid.x + perp.x * side * off
+            var lz := mid.z + perp.z * side * off
+            var nd := Node3D.new()
+            nd.position = Vector3(lx, town.height_at(lx, lz), lz)
+            nd.rotation.y = atan2(-perp.x * side, -perp.z * side)
+            add_child(nd)
+            # post
+            var post := _cyl(nd, 0.07, 0.09, 3.2, Vector3(0, 1.6, 0), _wood, 8)
+            post.visibility_range_end = 140.0
+            post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # arm
+            var arm := _box(nd, Vector3(0.06, 0.06, 0.65), Vector3(0, 3.0, 0.3), _wood)
+            arm.visibility_range_end = 140.0
+            arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # lantern head
+            var head := _box(nd, Vector3(0.22, 0.32, 0.22), Vector3(0, 2.84, 0.6), _glowmat)
+            head.visibility_range_end = 140.0
+            head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # cap
+            var cap := _box(nd, Vector3(0.3, 0.06, 0.3), Vector3(0, 3.02, 0.6), _dark)
+            cap.visibility_range_end = 140.0
+            cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # warm light - daylight.gd picks this up automatically
+            var l := OmniLight3D.new()
+            l.light_color = Color(1.0, 0.82, 0.55)
+            l.light_energy = 1.3
+            l.omni_range = 8.0
+            l.position = Vector3(0, 2.7, 0.6)
+            l.distance_fade_enabled = true
+            l.distance_fade_begin = 50.0
+            l.distance_fade_length = 10.0
+            nd.add_child(l)
+            _layer(3, nd)
+            side *= -1.0
+        count += 1
 
 
 ## ---------------------------------------------------------------- D31a scaffolding

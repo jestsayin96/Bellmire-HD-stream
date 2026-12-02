@@ -1059,3 +1059,43 @@ inside `town`). Falls back to LORE_FROZEN when the snapshot has no `quest_board`
 - `?open=1` — pass
 - Hostile viewer name — pass (0 JS errors, no XSS execution)
 - `node --check` — pass
+
+## H88 — Town map integration: wire tier PNGs into Map tab (2026-12-02)
+
+### What changed
+- **app.js**: added `MAP_TIERS` constant (3 entries: hamlet/village/town, each with file/thumb
+  paths as page-owned strings), `mapTierIndex(level)` helper, and `renderMap(t)` function.
+  `"map"` added to SECTIONS and TABS arrays. `renderMap` called from `render()` in a try/catch.
+- **index.html**: added Map tab button (`tab-map`) and section panel (`#map` / `#mapBody`).
+  Cache-bust: `app.js?v=40` → `app.js?v=41`.
+- **style.css**: added `.map-fig`, `.map-main`, `.map-cap`, `.map-strip`, `.map-thumb`,
+  `.map-active`, `.map-th-img/label/range/cur` rules, plus OBS overlay, mobile, forced-colors
+  and print overrides.
+- Total: 3 files changed, 136 insertions, 2 deletions.
+
+### Security impact
+- **Image src values come ONLY from the page-owned `MAP_TIERS` constant.** The snapshot's
+  `town.level` is a numeric selector (coerced with `+level`, validated with `Number.isFinite`,
+  floored with `Math.floor`); it picks an index (0/1/2) into `MAP_TIERS` but never becomes
+  part of a URL, src, href, style or selector string.
+- **No innerHTML.** `renderMap` builds the DOM entirely with `document.createElement`,
+  `el()` (textContent) and `append`. Town level and tier names displayed via `el()`.
+- **No new CSP origin.** `img-src 'self'` already covers same-origin PNG files. The CSP
+  `<meta>` tag is byte-identical to H66.
+- **No new fetch, no new storage, no new external origin, no write path.**
+- **Defensive:** if `mapTierIndex` returns -1 (level missing, NaN, < 1), the tab shows an
+  honest empty-state message via `el("p")`. If `renderMap` throws, the catch prevents the
+  rest of `render()` from breaking.
+
+### innerHTML count
+16 occurrences in app.js — 2 actual uses (lines 259 and 305, page-owned strings only),
+14 are comments documenting the invariant. Unchanged from H66.
+
+### Test hooks verified
+- `?state=empty` — pass (Map tab shows empty-state message, no crash)
+- `?state=fail` — pass (out-of-reach message)
+- `?state=stale` — pass (LORE_FROZEN fallback active)
+- `?mock=chronicle` — pass
+- `?mock=crowd` — pass
+- `?open=1` — pass
+- `node --check` — pass (EXIT:0)

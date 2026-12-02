@@ -1150,6 +1150,53 @@ ol.ladder { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 760px) { .st-grid { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 26px; } }
 @media (forced-colors: active) { .rung.now .rg-dot, .rung.done .rg-dot { forced-color-adjust: none; } }
 
+
+/* ---- H88: Town Map ---- */
+.map-fig { margin: 0 auto; text-align: center; max-width: 512px; }
+.map-main { display: block; width: 100%; max-width: 512px; height: auto; border-radius: 10px;
+  border: 2px solid rgba(198,146,47,.35); box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  image-rendering: auto; background: rgba(233,214,168,.07); }
+.map-cap { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.map-stage { font-family: var(--serif); font-size: 1.15rem; color: var(--gold); letter-spacing: .03em; }
+.map-lvl { font-size: .82rem; color: var(--ink-mid); }
+
+.map-strip { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.map-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
+  border-radius: 10px; border: 2px solid rgba(198,146,47,.18); background: rgba(233,214,168,.04);
+  transition: border-color .2s, box-shadow .2s; cursor: default; min-width: 0; flex: 0 1 auto; }
+.map-thumb.map-active { border-color: var(--teal); box-shadow: 0 0 10px rgba(14,106,102,.25); }
+.map-th-img { display: block; width: 140px; height: 140px; border-radius: 6px; image-rendering: auto;
+  border: 1px solid rgba(198,146,47,.22); }
+.map-th-label { font-family: var(--serif); font-size: .92rem; color: var(--parch); }
+.map-th-range { font-size: .72rem; color: var(--ink-mid); }
+.map-th-cur { font-size: .68rem; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+/* Map: OBS overlay dark mode */
+html.watch .map-main { border-color: rgba(198,146,47,.2); box-shadow: 0 4px 18px rgba(0,0,0,.5); }
+html.watch .map-thumb { border-color: rgba(198,146,47,.12); background: rgba(0,0,0,.15); }
+html.watch .map-thumb.map-active { border-color: var(--teal); box-shadow: 0 0 10px rgba(14,106,102,.18); }
+html.watch .map-th-img { border-color: rgba(198,146,47,.15); }
+
+/* Map: mobile */
+@media (max-width: 520px) {
+  .map-th-img { width: 100px; height: 100px; }
+  .map-strip { gap: 8px; }
+  .map-thumb { padding: 6px; }
+}
+
+/* Map: forced-colors (high-contrast) */
+@media (forced-colors: active) {
+  .map-main, .map-th-img { border: 2px solid ButtonText; }
+  .map-thumb.map-active { border-color: Highlight; outline: 2px solid Highlight; }
+}
+
+/* Map: print */
+@media print {
+  .map-main { max-width: 400px; border: 1px solid #000; box-shadow: none; }
+  .map-thumb { border: 1px solid #666; box-shadow: none; }
+  .map-th-img { width: 100px; height: 100px; }
+}
+
 /* ============================================================ H20: the character sheet
    Parchment and ink; teal for the one accent, gold restrained. A field the town does not
    publish is a dashed, quiet cell - an honest gap, never a zero. */

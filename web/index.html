@@ -205,6 +205,7 @@
     <button type="button" role="tab" id="tab-watch"     data-tab="watch"     aria-controls="watch"     aria-selected="false" tabindex="-1">Live<span class="n" id="nLive"></span></button>
     <button type="button" role="tab" id="tab-boards"    data-tab="boards"    aria-controls="boards"    aria-selected="false" tabindex="-1">Boards</button>
     <button type="button" role="tab" id="tab-state"     data-tab="state"     aria-controls="state"     aria-selected="false" tabindex="-1">Town</button>
+    <button type="button" role="tab" id="tab-map"       data-tab="map"       aria-controls="map"       aria-selected="false" tabindex="-1">Map</button>
   <button type="button" role="tab" id="tab-heroes"    data-tab="heroes"    aria-controls="heroes"    aria-selected="false" tabindex="-1">Heroes<span class="n" id="nHeroes"></span></button>
     <button type="button" role="tab" id="tab-bands"     data-tab="bands"     aria-controls="bands"     aria-selected="false" tabindex="-1">Bands<span class="n" id="nBands"></span></button>
     <button type="button" role="tab" id="tab-chronicle" data-tab="chronicle" aria-controls="chronicle" aria-selected="false" tabindex="-1">Chronicle</button>
@@ -392,6 +393,15 @@
       <ul class="st-quests" id="stQuests"></ul>
       <h3 class="st-h">What has befallen it <small id="stTimeTag"></small></h3>
       <ol class="st-time" id="stTime"></ol>
+    </section>
+
+    <!-- H88: Town Map. A bird's-eye plan view of Bellmire at the current economy tier.
+         Three tier PNGs (icons/map/map_t{1,2,3}_{256,512}.png) shipped by the art lane;
+         the page picks the one matching p.town.level. The src is a page-owned constant
+         (MAP_TIERS whitelist), never a snapshot value. All text through el(). -->
+    <section class="plain" id="map" role="tabpanel" aria-labelledby="tab-map" tabindex="0">
+      <h2 class="title light">Map of Bellmire <small>a plan view of the town</small></h2>
+      <div id="mapBody" role="region" aria-label="Town map" tabindex="0"></div>
     </section>
     <section class="plain" id="fallen" role="tabpanel" aria-labelledby="tab-fallen" tabindex="0">
       <h2 class="title light">The Fallen <small>remembered</small></h2>

@@ -297,7 +297,7 @@ async function load() {
   showStatus();
 }
 
-const SECTIONS = ["watch", "boards", "state", "dice", "heroes", "bands", "chronicle", "lore", "bestiary", "shops", "season", "roll", "fallen"];
+const SECTIONS = ["watch", "boards", "state", "map", "dice", "heroes", "bands", "chronicle", "lore", "bestiary", "shops", "season", "roll", "fallen"];
 
 function renderNothing(failed) {
   const box = $("nothing");
@@ -345,6 +345,7 @@ function render(p) {
   renderBands(p.parties != null ? p.parties : p.bands);
   renderChronicle(p.chronicle, { auto: true });
   try { renderState(t, p); } catch (e) { /* the new tab must never break the rest of the page */ }
+  try { renderMap(t); } catch (e) { /* the Map tab must never break the rest of the page */ }
   renderRoll(arr(p.guild_roll));
   renderFallen(arr(p.fallen));
   try { renderBags(p.bags); } catch (e) { /* the bag map must never break the rest of the page */ }
@@ -2006,6 +2007,82 @@ function heroSheet(h, mode) {
   gp.append(el("b", null, "Not yet sent by the town: "), document.createTextNode(gaps.concat(wanted).join("; ") + "."));
   sheet.append(gp);
   return sheet;
+}
+
+
+// ============================================================ TOWN MAP (H88)
+// A bird's-eye plan view of Bellmire at its current tier. The art lane shipped
+// 3 tier PNGs (web/icons/map/map_t{1,2,3}_{256,512}.png); this tab picks the one
+// that matches the town's economy level and shows all three for comparison.
+// SECURITY: the map file path is built from MAP_TIERS, a page-owned constant array
+// of exactly three entries. The town level is a number clamped to 1-3; the index
+// is compared against MAP_TIERS.length before use. No snapshot value reaches
+// a URL, src, href, style, class, or id. All text through el() (textContent).
+const MAP_TIERS = [
+  { file: "icons/map/map_t1_512.png", thumb: "icons/map/map_t1_256.png", name: "Hamlet", range: "1–4" },
+  { file: "icons/map/map_t2_512.png", thumb: "icons/map/map_t2_256.png", name: "Village", range: "5–8" },
+  { file: "icons/map/map_t3_512.png", thumb: "icons/map/map_t3_256.png", name: "Town",    range: "9–12" },
+];
+function mapTierIndex(level) {
+  // Same mapping as the hour-cry tiers: 1-4 -> 0, 5-8 -> 1, 9-12 -> 2
+  if (level == null || !Number.isFinite(+level) || +level < 1) return -1;
+  const lv = Math.floor(+level);
+  return lv < 5 ? 0 : lv < 9 ? 1 : 2;
+}
+function renderMap(t) {
+  const box = $("mapBody");
+  if (!box) return;
+  box.replaceChildren();
+  const lvl = t && t.level != null ? +t.level : NaN;
+  const ti = mapTierIndex(lvl);
+
+  if (ti < 0 || ti >= MAP_TIERS.length) {
+    box.append(el("p", "empty", "The town has not yet reported its level. Once it does, a plan view of Bellmire appears here."));
+    return;
+  }
+
+  const cur = MAP_TIERS[ti];
+
+  // ---- main map image
+  const fig = document.createElement("figure");
+  fig.className = "map-fig";
+  const img = document.createElement("img");
+  img.className = "map-main";
+  img.src = cur.file;    // page-owned constant, never snapshot text
+  img.alt = "Plan view of Bellmire at the " + cur.name + " stage";
+  img.width = 512; img.height = 512; img.loading = "lazy"; img.decoding = "async"; img.draggable = false;
+  fig.append(img);
+  const cap = document.createElement("figcaption");
+  cap.className = "map-cap";
+  cap.append(
+    el("span", "map-stage", cur.name),
+    el("span", "map-lvl", "Town level " + Math.floor(lvl) + " (levels " + cur.range + ")")
+  );
+  fig.append(cap);
+  box.append(fig);
+
+  // ---- tier comparison thumbnails
+  const strip = el("div", "map-strip");
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", "All three town tiers");
+  for (let i = 0; i < MAP_TIERS.length; i++) {
+    const m = MAP_TIERS[i];
+    const card = el("div", "map-thumb" + (i === ti ? " map-active" : ""));
+    const th = document.createElement("img");
+    th.className = "map-th-img";
+    th.src = m.thumb;      // page-owned constant, never snapshot text
+    th.alt = m.name + " tier plan view";
+    th.width = 256; th.height = 256; th.loading = "lazy"; th.decoding = "async"; th.draggable = false;
+    card.append(th);
+    card.append(el("span", "map-th-label", m.name));
+    card.append(el("span", "map-th-range", "Levels " + m.range));
+    if (i === ti) card.append(el("span", "map-th-cur", "Current"));
+    strip.append(card);
+  }
+  box.append(strip);
+
+  // ---- honest limits note
+  box.append(el("p", "note", "This is the representative art plan for each stage of growth, not a live layout. It shows what each tier looks like, not where a given building stands."));
 }
 
 // ============================================================ THE GUILD ROLL
@@ -5787,7 +5864,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {

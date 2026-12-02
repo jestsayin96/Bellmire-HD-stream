@@ -18,6 +18,15 @@
 - Hub publish 63: H80 CSS polish pass 5. gh-pages 82f77675→425b8157, tree e8a817f7. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 15, eval 0, Function 0, CSP intact).
 - Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 217 keys.
 - PROGRESS.md +N/-0 maintained. All lanes synced after this run.
+---
+### D-S247 | 2026-12-01T18:21:13-06:00
+**Item**: Wire enlist + hero into hub action queue polling (supervisor directive P1)
+**What**: Added enlist and hero to hub_actions.gd KINDS array and translate().
+Enlist bypasses hero-existence check in decide() (creates hero via !enlist).
+Null-guard on display fallback when roster unavailable. Merged origin/main
+(resolved WORK_PLAN.md + PROGRESS.md conflicts, supervisor directive takes priority).
+Gates: parse 0 errors, twitch_parse 8/8 OK, offfloor RC 0, townwalk RC 0, delve_test RC 0.
+**Result**: 1 file changed (hub_actions.gd), 13 insertions, 4 deletions. Gates green.
 
 ---
 ### D-S245 | 2026-12-01T16:09:30-06:00

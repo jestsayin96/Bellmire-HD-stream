@@ -1,3 +1,24 @@
+## TTN#84 — Team Lead Merge Run — 2 Dec 2026 ~12:58 CT
+
+### Merges (3)
+- (ort) Hub: H99 wire C-338 text dicts (ladder/roll/bags/bands) into renderLadder/renderRoll/renderBags/renderBands + CSS polish pass 5 (3 new tokens, 4 hex→var, cache-bust v35/v45)
+- (ort) Art: 6 place icons (bank, inn room t1-t4, shadow hall sigil) — 128px PNGs in assets/icons/places/ and web/icons/places/, generator placeicons.py, renders, doc
+- (ort) HUD: U290 stand-down (headless gate clean, no actionable HUD row, +7 HUD_GATE_LOG.md)
+
+### Dead Data
+17 unreferenced keys (corrected from TL-83's 19 — _format and _measured in strains.json ARE referenced in code). 5 guards PASS.
+250 total keys, 125 _note, 12 _source across 15 data files. 0 unreferenced asset dirs.
+Breakdown: 9 core (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, _gating) + 4 C-338 pre-staged (hub_ladder_text/roll/bags/bands — NOW WIRED on hub branch but not yet on main app.js until this merge) + 4 C-339 pre-staged (hub_town_text/heroes/boards/satchel).
+Post-merge dead data: 13 (H99 wired 4 of 8 pre-staged dicts).
+
+### Hub Publish
+Hub publish 84 pending (H99 wires C-338 text dicts). Will publish after plan sync.
+
+### Notes
+- Security gate on H99: el() 871, innerHTML 17 page-owned, eval 0, Function 0, CSP strict. All text dict values used via el() with || fallback.
+- Art icons verified: contact sheet viewed, 6 icons clear (bank stone counter, inn t1 straw→t4 four-post, sigil dark disc). Report gates pass.
+- Dead-data correction: TL-83 counted _format and _measured as unreferenced but they appear in code. True unreferenced: 17 on main pre-merge, 13 post-merge.
+
 ### S264 — door awnings (game build, 2026-12-02 12:07 CT)
 growth.gd `_upgrade()`: added cloth awnings above house doors at L5+ (free city).
 Each house gets a 2.8 m × 1.8 m cloth panel in its district's livery colour, tilted

@@ -2281,3 +2281,52 @@ SECURITY (this run):
 - CSP meta unchanged
 
 NOT changed: index.html, style.css, HUB_SECURITY.md, any other file.
+
+## H94 — Action text wiring from C-327 (2026-12-02 CST)
+
+WORK_PLAN PRIORITY 1 (TL RUN 76): "hub_action_text wiring (C-327 ready, dead until wired)."
+Source: data/lore_lines.json (commit b211ff3d), one object: hub_action_text.
+This is the LAST hub text section — all hub text is now wired to LORE_FROZEN content data.
+
+CHANGES:
+- Added hub_action_text to LORE_FROZEN (title, subtitle, groups, status, status_hint, buttons,
+  confirm_prompt, sent, queue_full, wait_a_moment, empty_queue, game_off, game_on, signed_out,
+  needs_hero, bad_name, 13 action kinds with label/hint/queued/done/refused, rows, errors)
+- Added 10 constant definitions: ACT_TEXT, ACT_KINDS, ACT_STATUS, ACT_GROUPS, ACT_BUTTONS,
+  ACT_CONFIRM, ACT_ROWS, ACT_ERRORS, actLabel(), actGroup()
+  (all guarded with typeof-object checks and empty-object fallbacks)
+- Updated LORE_SRC_SHA from h93_fallen_shops_bestiary_text to h94_action_text_wiring
+- ACTIONS array: 11 entries wired — labels via actLabel(), groups via actGroup()
+  (wear, dye, buy, respec, reroll, specialize, party_invite, party_join, party_leave,
+  enlist, quest_accept)
+- STATUS_TXT: 4 status strings wired via ACT_STATUS lookups (queued, done, refused, expired)
+- send() function: 5 message strings wired
+  (wait_a_moment, queue_full, sending, sent, 3 error messages via ACT_TEXT/ACT_ERRORS)
+- satQueueWear callback: 1 message wired via ACT_KINDS.wear.queued
+- questQueueAccept callback: 1 message wired via ACT_KINDS.quest_accept.queued
+- hubQueueEnlist callback: 1 message wired via ACT_KINDS.enlist.queued
+- actionForm: aria-label wired via ACT_TEXT.title
+- File request button: initial text wired via ACT_BUTTONS.send (+ 2 reset occurrences)
+- Confirm button: text wired via ACT_CONFIRM[a.kind]
+- recent() section: 3 strings wired (heading via ACT_ROWS.recent, desk-closed via ACT_TEXT.game_off,
+  empty message via ACT_ROWS.nothing_recent)
+- ageTxt(): rewritten to use ACT_ROWS.ago_just_now / ago_minutes / ago_hours with {n} tokens
+- paintBody: 3 strings wired (needs_hero via ACT_TEXT.needs_hero, enlist button via actLabel,
+  subtitle note via ACT_TEXT.subtitle)
+- Total: ~30 wiring points across 16 categories. Every one uses el() (createElement + textContent),
+  never innerHTML. Every content access has a cleanName().trim().slice() guard and a fallback
+  default matching the original hardcoded string.
+- Template tokens ({n}, {quest}) replaced with .replace().
+
+SECURITY (this run):
+- `node --check app.js`: PASS (via cloud container staging)
+- innerHTML sites: exactly :259 and :305 (page-owned strings, never snapshot data)
+- All ~30 new wiring points go through el() / textContent
+- 23 cleanName(ACT_...) calls confirmed
+- No ACT_TEXT reference bypasses cleanName — 0 unguarded content lookups
+- No snapshot field used as URL/src/href/style
+- CSP meta unchanged
+- Honest states: ?state=empty, ?state=fail, ?state=stale, ?mock=chronicle, ?mock=crowd,
+  ?open=1 — all 6 pass, 0 JS errors (Playwright, cloud container)
+
+NOT changed: index.html, style.css, HUB_SECURITY.md, any other file.

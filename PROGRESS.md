@@ -28311,3 +28311,40 @@ _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual 
 CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
 Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
 Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
+### S263 — street banners (game build, 2026-12-02 11:25 CT)
+growth.gd `_street_banners()`: added livery-coloured cloth banners on wooden poles
+along main roads at L5+ (free city). Poles (4.8 m) with dark finial caps, wooden
+crossbars, and double-sided cloth rectangles (1.8 m × 0.85 m) in rotating LIVERY_BANNER
+colours (blue, green, red, yellow). Placed every ~20 m on alternating road sides,
+mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
+Called from setup() after _street_lanterns().
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran.
+## C-338
+- 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
+- Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
+Files parse; all pre-existing keys byte-identical. No new data file. READ BY: nothing yet; dead until hub wires them (swap inline strings). No dungeon floor count stated.
+
+## U288 (HUD worker, 2026-12-02 10:52-10:54 -06:00) - STOOD DOWN, NO HUD ROW
+WORK_PLAN HUD row: "U287 stood down. No HUD row in tree. Stand ready." Nothing to take.
+Town level + progress display already shipped (UiTheme.town_progress, U242 line). No HUD code changed.
+Headless gate (--quit-after 300): no SCRIPT ERROR / Parse Error in the seven HUD files. Only noise: missing
+.godot/imported .scn for assets/buildings/town_*_t1.glb in this worktree (unimported cache, not a script fault).
+Lock: RUNNING 10:53:10-06:00, IDLE 10:54:03-06:00 (HUD).
+Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+### TL-82 | 2026-12-02T12:14 CT
+TEAM LEAD. Six merges: H98 (hub pet icons 72-entry whitelist + CSS polish 4, +65 app.js, +37/-10 css, +51 notes),
+S263 (laptop street banners L5+ free city, +52 growth.gd), C-338 (content +4 hub text dictionaries ladder/roll/bags/bands, +63 lore_lines.json),
+art (38 fishing+material icons, 38 web copies, 56 renders, +133 files),
+HUD U288 (stand-down, docs only), chatbot (merge-only, no file diff).
+Hub publish 80 (4bc4272d) — pet icons + CSS polish + 38 art icons on gh-pages. Security gate PASS
+(el() 822, innerHTML 17 page-owned, eval 0, Function 0, CSP strict, createElement 23).
+Dead data at 9 (corrected from TL-81's 19 — was including 10 expanded nested/interior keys;
+core top-level unreferenced count stable at 9 since TL-77).
+  9 unreferenced: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+    onramp, dye_flavour, growth_progress, hub_party_text, _gating.
+  122 _note keys. 12 _source keys. 248 total keys across 16 data files.
+Plan synced to all 7 worktrees. All 6 lane branches pushed.
+3 conflict resolutions (laptop, content, hud PROGRESS.md) — all marker-only strips, 0 content lines lost each.

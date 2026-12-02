@@ -14,6 +14,25 @@ am actually going to change.
 
 ---
 
+
+## H81 — CSS Polish Pass 6: user-select, tap-highlight suppression (2026-12-01 17:39 CST)
+
+Non-lore CSS-only polish. No markup, JS, data, or CSP changes.
+
+1. **user-select: none** on 26 interactive element selectors — tab buttons, chips, doors,
+   the d20, rail entries, sign-in/send/load buttons, finder rows, expandable summaries,
+   beast cards, pin buttons, chronicle moment buttons, link buttons. Prevents accidental
+   text selection on tap (mobile) and double-click (desktop). Content areas (lore text,
+   chat messages, town status, panel bodies) remain selectable.
+
+2. **-webkit-tap-highlight-color: transparent** on 22 selectors — every element that
+   received custom `:active` feedback in H80, plus expandable summaries and beast cards.
+   Removes iOS Safari's default blue/grey highlight rectangle, which clashed with the
+   intentional opacity-dip and border-color feedback already in place.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched.
+Cache-bust: style.css v26 → v27. app.js unchanged (v38).
+
 ## H78 — Accessibility polish pass 3: prefers-contrast, finder label, focus rings (2026-12-01 14:38 CST)
 
 Non-lore accessibility and visual polish.

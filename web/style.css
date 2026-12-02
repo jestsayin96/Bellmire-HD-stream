@@ -2380,3 +2380,75 @@ html:not(.overlay):not(.watch) .stage-scroll { scrollbar-gutter: stable; }
   .signinbtn:active,
   .welcome-dismiss:active { opacity: .7; }
 }
+
+
+/* ===========================================================================
+   H81 - CSS POLISH PASS 6 (user-select on interactive chrome,
+   -webkit-tap-highlight-color on custom-styled buttons).
+   No new data, no new fetch, no CSP change, no markup change. Pure visual
+   polish.
+   =========================================================================== */
+
+/* ---- 1. user-select: none on interactive UI chrome -----------------------
+   Tab buttons, chips, doors, the d20, rail entries, sign-in/send buttons,
+   finder rows, expandable summaries, beast cards, and other tappable elements
+   should not select text on tap or double-click. Content areas (lore text,
+   chat messages, town status, panel bodies) remain user-selectable. */
+nav button[role="tab"],
+.chip,
+.door,
+.d20,
+.rail-entry,
+.rail-toggle,
+.chat-toggle,
+.pw-signin,
+.signinbtn,
+.chatload,
+.chatsend,
+.suggest-send,
+.welcome-dismiss,
+.watchbtn,
+.pinbtn,
+.cmoment,
+.finder-row,
+.cep-head,
+details.hero > summary,
+details.cmd > summary,
+.gsheet > summary,
+.linkbtn,
+.sp-expandable,
+.qs-row.qs-expandable,
+.beast {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- 2. Tap-highlight suppression on custom-styled interactive elements --
+   iOS Safari shows a translucent highlight rectangle on tap. The d20 already
+   suppresses it; extend to every element that received custom :active
+   feedback in H80, plus expandable summaries and beast cards whose hover/
+   focus states provide their own visual response. The browser default is
+   replaced by the intentional opacity-dip or border-color shift. */
+nav button[role="tab"],
+.chip,
+.door,
+.watchbtn,
+.rail-entry,
+.pw-signin,
+.signinbtn,
+.chatload,
+.chatsend,
+.suggest-send,
+.welcome-dismiss,
+.pinbtn,
+.cmoment,
+.finder-row,
+.cep-head,
+details.hero > summary,
+details.cmd > summary,
+.gsheet > summary,
+.sp-expandable,
+.qs-row.qs-expandable,
+.beast {
+  -webkit-tap-highlight-color: transparent;
+}

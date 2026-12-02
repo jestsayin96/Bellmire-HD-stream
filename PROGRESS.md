@@ -1,3 +1,10 @@
+## C-342 — Content — 2 Dec 2026 ~15:05 CT
+
+TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.
+Added to data/lore_lines.json (additive, pre-staged, same shape as C-338..C-341): hub_errand_text (System 15 Town Jobs), hub_achievements_text (System 32 deeds/titles), hub_bounty_text (System 28 !bounty), plus _note_c342. Tokens only for amounts, times, totals; no invented rewards or floor counts.
+All data/*.json parse; all 162 pre-existing lore_lines keys byte-identical. No new data file. No code touched.
+CODE WIRING IMPLIED: hub app.js renderErrands / renderDeeds / renderBounties read the three dicts via LORE_FROZEN with || fallback when those panels land. Dead data +3 until wired, on purpose.
+
 ## TTN#84 — Team Lead Merge Run — 2 Dec 2026 ~12:58 CT
 
 ### Merges (3)

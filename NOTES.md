@@ -2516,3 +2516,66 @@ SECURITY (this run):
 - No eval/Function/setTimeout-string
 - CSP meta tag intact
 - All CSS changes are pure tokenisation + new pet display rules — zero semantic change
+
+
+## H99 — Wire C-338 text dictionaries (ladder/roll/bags/bands) + CSS polish pass 5
+Date: 2026-12-02
+
+WHAT CHANGED:
+
+app.js (+31 lines):
+1. Added 4 C-338 text dictionaries to LORE_FROZEN: hub_ladder_text (14 keys),
+   hub_roll_text (8 keys), hub_bags_text (19 keys), hub_bands_text (11 keys).
+   Inserted before final `};` of the LORE_FROZEN const on line 3721.
+2. Added 4 constant extractions after FL_UNITS (lines 5536-5539):
+   LAD_TEXT, ROLL_TEXT, BAG_TEXT, BAND_TEXT — same defensive pattern as FL_TEXT.
+3. Wired 10 renderLadder inline strings through LAD_TEXT with template fallbacks:
+   title, ranked_as, points, aria_track, need_more, top, band_one/band_range,
+   not_listed/pin_prompt, peers, peers_more.
+4. Wired 4 renderRoll inline strings through ROLL_TEXT:
+   empty, count/count_split + note, rank_level + fallen_tag, sub.
+5. Wired 9 renderBags inline strings through BAG_TEXT:
+   unpublished, unknown_name, title + count_one/count_n, empty,
+   floor/floor_unknown, bag_of, gold/potion_one/potion_n/oil/nothing,
+   open/open_gone/owner_only/owner_open.
+6. Wired 4 renderBands strings through BAND_TEXT:
+   empty, count_one/count_n, note (with delver_one/delver_n),
+   rail group label "Bands in the scar".
+   hub_bands_text also carries 4 forward-looking keys (standing, down,
+   private_tag, open_tag) embedded in LORE_FROZEN for future use.
+
+   Every wired string uses the pattern:
+   (DICT.key || "fallback").replace("{token}", value)
+   All reach DOM through el() / textContent only — no innerHTML.
+
+style.css (+3 lines, ~20 replacements):
+1. Added 3 new CSS custom properties to :root:
+   --gold-lt (#c9a54a), --ink-crim (#8a2a1a), --parch-pale (#f5ecd3)
+2. Tokenised 20 hardcoded hex values outside :root:
+   - #c6922f (3×) → var(--gold)
+   - #f3e6c4 (1×) → var(--parch-hi)
+   - #4b351f (1×) → var(--ink-2)
+   - #6d4824 (1×) → var(--edge)
+   - #1d150d (1×) → var(--night-2)
+   - #0e6a66 (1×) → var(--teal-ink)
+   - #9a3320 (1×) → var(--bad)
+   - #c9a54a (3×) → var(--gold-lt)
+   - #8a2a1a + #8a2a1c (6×, unified) → var(--ink-crim)
+   - #f5ecd3 (2×) → var(--parch-pale)
+3. Unified near-identical #8a2a1a and #8a2a1c (1-digit difference, likely typo)
+   :root now has 36 tokens (was 33 at start of this pass).
+
+index.html (cache bust only):
+1. style.css?v=34 → v=35
+2. app.js?v=44 → v=45
+
+SECURITY (this run):
+- `node --check app.js`: PASS (via cloud container staging)
+- innerHTML sites: 17 (all pre-existing comments or L260/L306 page-owned strings)
+- el() calls: 871 (up from 848 — 23 new, all wired text strings)
+- eval: 0, new Function: 0 (reference in L11 comment only), document.write: 0
+- CSP meta tag intact
+- No snapshot field used as URL/src/href/style
+- All text dict values reach DOM ONLY through el()/textContent with fallbacks
+- LORE_FROZEN text is page-owned (not snapshot data) — same security class as hardcoded strings
+- CSS changes are pure tokenisation — zero semantic change, zero JS change

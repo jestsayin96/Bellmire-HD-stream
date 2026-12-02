@@ -62,6 +62,7 @@ const ICON_SET = new Set([
   "flame",   // H10: a burning delver's status glyph. "death" already serves the fallen.
   "hut", "well", "stall", "chapel", "anvil", "tower", "ford", "wall",   // H18: the town's buildings
   "stables", "guild", "bathhouse",                                       // H55: special buildings
+  "paw",                                                                   // H98: pet icon fallback
 ]);
 function icon(id, cls) {
   const key = ICON_SET.has(id) ? id : "other";      // whitelist: unknown -> a safe default
@@ -1939,8 +1940,15 @@ function heroSheet(h, mode) {
   if (unpubSlots.length) gaps.push("gear slots (" + unpubSlots.join(", ") + ")");
   gb.append(grid);
   // cosmetics: a dye swatch colour comes from a WHITELISTED class, never an inline style
-  if (h.worn || h.dye) {
+  // H98: pet display added - pet icon from PET_ICONS whitelist, same el()-only discipline
+  if (h.worn || h.dye || h.pet) {
     const cos = el("div", "cosmetics");
+    if (h.pet) {
+      const petName = ctrlStrip(String(h.pet)).slice(0, 60);
+      const pc = el("span", "cositem cospet");
+      pc.append(petPic(petName, "cospet-pic"), el("span", "cospet-name", petName));
+      cos.append(pc);
+    }
     if (h.worn) cos.append(el("span", "cositem", String(h.worn)));
     if (h.dye) {
       const d = String(h.dye).trim();
@@ -5000,10 +5008,63 @@ const ITEM_ICONS = new Map([
   ["wyrmstring", "weapons/w_ranged_wyrmstring"]
 ]);
 // ITEM_ICONS:END
+// PET_ICONS:BEGIN (H98 - 36 pets from data/items.json cosmetics; keys = items.json icon keys)
+const PET_ICONS = new Map([
+  ["a young boar", "pet_boar"], ["a bullock", "pet_bullock"], ["a calf", "pet_calf"],
+  ["a carthorse", "pet_carthorse"], ["a colt", "pet_colt"], ["a corgi", "pet_corgi"],
+  ["a corgi pup", "pet_corgi_pup"], ["a llama cria", "pet_cria"], ["a fox cub", "pet_cub"],
+  ["a dog fox", "pet_dogfox"], ["a drake", "pet_drake"], ["a duck", "pet_duck"],
+  ["a duckling", "pet_duckling"], ["a yearling ewe", "pet_ewe"],
+  ["a festival llama", "pet_festivalllama"], ["a foal", "pet_foal"], ["a fox", "pet_fox"],
+  ["a gander", "pet_gander"], ["a gate hound", "pet_gatehound"],
+  ["a guild pup", "pet_guildpup"], ["a heifer", "pet_heifer"], ["a lamb", "pet_lamb"],
+  ["a full-grown llama", "pet_llama_full"], ["a mare", "pet_mare"], ["an ox", "pet_ox"],
+  ["a pack llama", "pet_packllama"], ["a piglet", "pet_piglet"], ["a pug", "pet_pug"],
+  ["a pug pup", "pet_pug_pup"], ["a ram", "pet_ram"],
+  ["a scar-sniffing pug", "pet_scarpug"], ["a shoat", "pet_shoat"], ["a sow", "pet_sow"],
+  ["a stout pug", "pet_stoutpug"], ["a vixen", "pet_vixen"], ["a wether", "pet_wether"],
+  // bare names (no article) for shop-stock matching
+  ["young boar", "pet_boar"], ["bullock", "pet_bullock"], ["calf", "pet_calf"],
+  ["carthorse", "pet_carthorse"], ["colt", "pet_colt"], ["corgi", "pet_corgi"],
+  ["corgi pup", "pet_corgi_pup"], ["llama cria", "pet_cria"], ["fox cub", "pet_cub"],
+  ["dog fox", "pet_dogfox"], ["drake", "pet_drake"], ["duck", "pet_duck"],
+  ["duckling", "pet_duckling"], ["yearling ewe", "pet_ewe"],
+  ["festival llama", "pet_festivalllama"], ["foal", "pet_foal"], ["fox", "pet_fox"],
+  ["gander", "pet_gander"], ["gate hound", "pet_gatehound"],
+  ["guild pup", "pet_guildpup"], ["heifer", "pet_heifer"], ["lamb", "pet_lamb"],
+  ["full-grown llama", "pet_llama_full"], ["mare", "pet_mare"], ["ox", "pet_ox"],
+  ["pack llama", "pet_packllama"], ["piglet", "pet_piglet"], ["pug", "pet_pug"],
+  ["pug pup", "pet_pug_pup"], ["ram", "pet_ram"],
+  ["scar-sniffing pug", "pet_scarpug"], ["shoat", "pet_shoat"], ["sow", "pet_sow"],
+  ["stout pug", "pet_stoutpug"], ["vixen", "pet_vixen"], ["wether", "pet_wether"]
+]);
+// PET_ICONS:END
+function petIconFile(name) {
+  const k = ctrlStrip(name).replace(/\s+/g, " ").toLowerCase();
+  const v = PET_ICONS.get(k);
+  return v ? "icons/pets/" + v + ".png" : "";
+}
+function petPic(name, cls) {
+  const box = el("span", "ppic " + (cls || ""));
+  const f = petIconFile(name);
+  if (f) {
+    const img = document.createElement("img");
+    img.className = "ppic-img";
+    img.src = f;                                  // page-constant path chosen by whitelist, never snapshot text
+    img.alt = ctrlStrip(name).slice(0, 60);      // alt is text, not a URL
+    img.loading = "lazy"; img.decoding = "async"; img.width = 64; img.height = 64; img.draggable = false;
+    box.append(img);
+  } else {
+    box.classList.add("nopic");
+    box.append(icon("paw", "ppic-fb"));
+  }
+  return box;
+}
 function itemIconFile(name) {
   const k = ctrlStrip(name).replace(/\s+/g, " ").toLowerCase();
   const v = ITEM_ICONS.get(k);
-  return v ? "icons/items/" + v + ".webp" : "";
+  if (v) return "icons/items/" + v + ".webp";
+  return petIconFile(k);                          // H98: pets in shop stock get their picture too
 }
 function itemPic(name, cls) {
   const box = el("span", "ipic " + (cls || ""));

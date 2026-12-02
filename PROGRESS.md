@@ -28604,3 +28604,13 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family
 - Item: WORK_PLAN content row is stale (TL-85: daily/scout text, already shipped as C-341). Supervisor says pause new hub dicts while 6+ sit unwired, so took standing backlog 1, town building text, for the two newest committed visuals with no text: the bank building ladder (art, town_bank_t1/t2/t3.glb) and S267 front benches (L3+ houses).
 lore_lines.json +town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} (shape of town_buildings.special_tiers.*, tiers keyed to tier_levels 1/5/9), +town_front_benches{tiers[3]{name,crier,plaque}} (no `see` on purpose), +_note_c344. New top-level keys only; no new data file. All 168 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
 CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] and events.to_2/to_3 once the bank gets a plot (art notes it has none yet); growth.gd could read town_front_benches.tiers[tier-1] when it places benches. Dead until wired, on purpose.
+
+## U293 (HUD, 2026-12-02 17:03 -0600) - growth_progress wired into the town band, gated by caption fit
+- ui_theme.gd: growth_text() (cached lore_lines.json growth_progress) + pure growth_pct(frac, maxed) (floor, 0..99; 100 only when maxed).
+- hud_dock.gd band: note leads with the percent ("63%  19 to LV 5") ONLY when the tier caption still fits at the 72% floor beside it.
+- First try (always prepend) elided the LV8 caption to "A GUARD ON..." at 150% - rejected; caption outranks the percent.
+- Gates: headless --quit-after 300 = 0 SCRIPT ERROR / 0 Parse Error (only pre-existing missing .godot import cache for town_*.glb in W2).
+  Windowed tools/_u293_host.tscn sweep LV5/8/12 x 100/125/150 = 9 PNGs (renders/u293_*). Looked at LV8@150 (worst) and LV5@100.
+- HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
+  The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
+- P3 dropbag.gd still not in tree - bag timer not started.

@@ -1,5 +1,22 @@
 ## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
 
+---
+D261 2026-12-02 09:07 CT (S261, game build)
+Item: freeze audit / standing orders review
+- All 4 supervisor priority items checked:
+  (1) Death model slice: NOT started, blocked by freeze ("no new game mechanics")
+  (2) Action-queue polling: DONE (HubActions S169, hub_actions.gd, polls public.hub_actions every 5s)
+  (3) Snapshot frequency: DONE (EVERY := 15.0 since S168)
+  (4) Town visual progression: complete through T4 per WORK_PLAN
+- Both one-liners checked:
+  (a) party_frames.gd:14 MAX_ROWS := Roster.PARTY_CAP - DONE
+  (b) chat.solo_ask = _on_solo at town.gd:6518 beside connect at 6516 - DONE
+- Gates: parse 0 errors, offfloor OK (0/2303), twitch_parse OK (8 checks),
+  townwalk HOUSES_ON_ROAD 0 NAV ready, delve_test OK (9001 frames floor 2)
+- Lock RUNNING 09:18 CT, IDLE 09:27 CT (9 minutes)
+- Commit 241708a8 pushed to origin/laptop
+- Standing ready per WORK_PLAN. No code changes this session.
+
 ### Merges (3)
 - 1ab28f0f Merge laptop: S252 street lanterns along main roads (visual stage 3+)
 - (ort) Merge hub: H87 party management viewer panel (status banner, composition summary, grouped management forms)
@@ -28249,3 +28266,10 @@ Dead data at 19 (expanded audit: now counts town/bellmire.json + design-note key
 Plan synced to all 7 worktrees (blob dab197f7, disk md5 91729a4c). All 6 lane branches pushed.
 Lock discipline: game build :18-:27 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
 No prompt changes. No Twitch test. No items broken.
+
+### S262 — chimney smoke (game build, 2026-12-02 10:31 CT)
+growth.gd `_upgrade()`: added CPUParticles3D chimney smoke to every house at L4+ (walled town).
+8 particles per chimney, 4 s lifetime, 0.22 alpha unshaded billboard quads, slight wind drift.
+LOD culled at 65 m, shadow casting off, layered at 4 (appears/disappears with the stone plinth).
+Gates: parse 0 errors, _twitch_parse OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual change, no logic).

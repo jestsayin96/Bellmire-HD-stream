@@ -2338,3 +2338,45 @@ html:not(.overlay):not(.watch) .stage-scroll { scrollbar-gutter: stable; }
    but CSS-level features (system colors like Canvas/CanvasText, form control
    rendering in stylesheets) also need the property on the root element. */
 :root { color-scheme: dark light; }
+
+/* ===========================================================================
+   H80 - CSS POLISH PASS 5 (caret-color, text-wrap balance, active-tap
+   feedback). No new data, no new fetch, no CSP change, no markup change.
+   Pure visual polish.
+   =========================================================================== */
+
+/* ---- 1. Caret-color: teal insertion cursor on text inputs ----------------
+   The blinking text cursor picks up the accent colour instead of the
+   browser's default white or black. Dark-ground inputs (dark background)
+   get bright teal; parchment inputs get the darker teal-ink so the cursor
+   is visible against each surface. */
+.chatinput, .finder-input { caret-color: var(--teal-br); }
+.find, .suggest-input, .suggest-textarea { caret-color: var(--teal-ink); }
+
+/* ---- 2. text-wrap: balance on headings -----------------------------------
+   Prevents awkward single-word orphans on the last line of a heading when
+   the viewport is narrow enough to force a wrap. Progressive enhancement:
+   browsers that do not support it lay out the heading exactly as before
+   (Chrome 114+, Firefox 121+, Safari 17.5+). */
+.wordmark, .title, .suggest-title, .chat-title,
+.welcome h2, .st-h { text-wrap: balance; }
+
+/* ---- 3. Active-tap feedback on interactive elements ----------------------
+   Mobile taps get a brief brightness dip so the viewer knows the press
+   registered. Only when motion is not reduced: under reduced-motion the
+   viewer may prefer no visual shift at all. The feedback is an opacity
+   drop (not a transform or colour change) so it costs no paint: the
+   compositor handles it. */
+@media (prefers-reduced-motion: no-preference) {
+  nav button[role="tab"]:active,
+  .chip:active,
+  .door:active,
+  .watchbtn:active,
+  .rail-entry:active,
+  .pw-signin:active,
+  .suggest-send:active,
+  .chatload:active,
+  .chatsend:active,
+  .signinbtn:active,
+  .welcome-dismiss:active { opacity: .7; }
+}

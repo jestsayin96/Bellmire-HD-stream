@@ -24518,5 +24518,59 @@
       }
     }
   },
-  "_note_c343": "C-343 added 2 Dec 2026 CST. town_street_life{yard_storage,vendor_carts}: tier text for the two newest committed town visuals, S266 yard storage clusters behind houses (L2+) and S265 roadside vendor carts (L3+). Shape: <family>{_note, <variant>{tiers[3]{name,crier,plaque}}}, tiers keyed to town_buildings.tier_levels 1/5/9, no `see` on purpose. 3 variants x 3 tiers x 2 families = 18 entries. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count."
+  "_note_c343": "C-343 added 2 Dec 2026 CST. town_street_life{yard_storage,vendor_carts}: tier text for the two newest committed town visuals, S266 yard storage clusters behind houses (L2+) and S265 roadside vendor carts (L3+). Shape: <family>{_note, <variant>{tiers[3]{name,crier,plaque}}}, tiers keyed to town_buildings.tier_levels 1/5/9, no `see` on purpose. 3 variants x 3 tiers x 2 families = 18 entries. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
+ "town_bank": {
+  "_note": "C-344 / town-first: the bank BUILDING ladder committed by the art lane (town_bank_t1/t2/t3.glb, bankgen.py, 2 Dec). Before this only the hub tile and hub_bank_text existed; there was no building text. Shape matches town_buildings.special_tiers.<x>: tiers[3]{name,crier,plaque,see}, tiers keyed to town_buildings.tier_levels 1/5/9, plus events{to_2,to_3}. `see` follows the committed models: t1 one storey, plaster, three scrap patches, scrap iron over the one window, a plank over the door, a lockbox on a post in the yard; t2 two storeys, brick below and plaster above, tile roof, barred windows, iron-strapped round door, a coin sign on a bracket, a bench and a chest; t3 brick both storeys, every window barred, strap-iron door, iron fences, lanterns, dark banners, two chimneys, two chests under the fence. Tier 1 is patched and make-do. A bank is a locked room at every tier, so no line shows gold on the roof. The game build still has to give it a plot; nothing here sets where or at which town level it first appears. READ BY: nothing yet. Dead until wired, on purpose.",
+  "tiers": [
+   {
+    "name": "The Counting Room",
+    "crier": "One room with a lockbox on a post and a plank over the door. The clerk keeps the key.",
+    "plaque": "Knock twice.",
+    "see": "One storey of plaster, three scrap patches on the front wall, scrap iron over the one window, a plank over the door, a lockbox on a post in the yard."
+   },
+   {
+    "name": "The Bank",
+    "crier": "Two storeys now, brick below, bars on every window. The door has straps and the sign has a coin.",
+    "plaque": "Deposits taken.",
+    "see": "Two storeys, brick below and plaster above, a tile roof, barred windows on both floors, a round door strapped with iron, a coin sign on a bracket, a bench and a chest."
+   },
+   {
+    "name": "The Bellmire Bank",
+    "crier": "Brick to the roof, iron on the doors and fences, lamps lit at dusk. It is still a locked room.",
+    "plaque": "Accounts kept.",
+    "see": "Brick on both storeys, every window barred, a strap-iron door, iron fences, lanterns, dark banners, two chimneys and two chests under the fence."
+   }
+  ],
+  "events": {
+   "to_2": {
+    "crier": "The Counting Room has been pulled down and rebuilt in brick. The lockbox is a chest now, and it is inside.",
+    "plaque": "Mind the new door."
+   },
+   "to_3": {
+    "crier": "The Bank has its fence, its lamps and its banners. The clerk has a second chest and a second key.",
+    "plaque": "Mind the fence."
+   }
+  }
+ },
+ "town_front_benches": {
+  "_note": "C-344 / town-first: front_benches = the bench and wooden bucket set beside each house's front door (S267, growth.gd _upgrade, houses at town level 3+, side alternates left/right per house). One variant only, matching the one committed prop pair (Bench + Bucket_Wooden). tiers[3]{name,crier,plaque} keyed to town_buildings.tier_levels 1/5/9. Tier 1 crier is spoken when the benches first appear (level 3). NO `see` key on purpose: the props do not change by tier, so there is no visible change to describe. Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+  "tiers": [
+   {
+    "name": "The Door Plank",
+    "crier": "A plank on two blocks by the door, and a bucket beside it. It does for sitting.",
+    "plaque": "Sit if it holds."
+   },
+   {
+    "name": "The Door Bench",
+    "crier": "A proper bench by the door. Neighbours stop at it now, and the bucket is for the dog.",
+    "plaque": "Room for one more."
+   },
+   {
+    "name": "The Front Bench",
+    "crier": "A worn bench, a clean bucket and a street that knows your name. Somebody is always sitting.",
+    "plaque": "Sit a while."
+   }
+  ]
+ },
+ "_note_c344": "C-344 added 2 Dec 2026 CST. town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} for the committed bank building ladder (art town_bank_t1/t2/t3.glb), and town_front_benches{tiers[3]{name,crier,plaque}} for S267 front benches at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count."
 }

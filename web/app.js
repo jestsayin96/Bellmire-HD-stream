@@ -963,6 +963,23 @@ function renderState(t, p) {
           if (catLabel) head.append(el("span", "qb-cat", catLabel));
           body.append(head);
           if (note) body.append(el("span", "qb-note", note));
+          // H82: Accept button — files a quest_accept request via the hub action queue.
+          // The button appears only when the viewer is signed in and the desk is open.
+          // The quest name is a snapshot string: it reaches the action queue through
+          // clean() and JSON.stringify (never markup), and the engine still decides.
+          if (questQueueAccept) {
+            const qid = typeof q.id === "string" ? cleanName(q.id).trim().slice(0, 40) : title;
+            const ab = el("button", "chip qb-accept", "Accept");
+            ab.type = "button";
+            ab.setAttribute("aria-label", "Accept quest: " + title);
+            ab.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (questQueueAccept(qid)) {
+                ab.disabled = true; ab.textContent = "Filed";
+              }
+            });
+            body.append(ab);
+          }
           li.append(body);
           qbList.append(li);
         }
@@ -1032,6 +1049,19 @@ function renderState(t, p) {
           const details = el("div", "qs-details");
           details.append(el("span", "qs-desc", q.desc));
           if (q.reward) details.append(el("span", "qs-reward", q.reward));
+          // H82: Accept button for starter quests (same queue, same security as posted quests)
+          if (q.available && questQueueAccept) {
+            const ab = el("button", "chip qb-accept", "Accept");
+            ab.type = "button";
+            ab.setAttribute("aria-label", "Accept quest: " + q.name);
+            ab.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (questQueueAccept(q.name)) {
+                ab.disabled = true; ab.textContent = "Filed";
+              }
+            });
+            details.append(ab);
+          }
           body.append(details);
           li.addEventListener("click", () => { li.classList.toggle("open"); li.setAttribute("aria-expanded", li.classList.contains("open") ? "true" : "false"); });
           li.setAttribute("role", "button");
@@ -4864,6 +4894,12 @@ function satViewer() {                          // the signed-in login, or "" - 
 // Set by the My Room module (H33): files a `wear` REQUEST in the hub queue and resolves to true when the inn took it.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open - the chat line is then the fallback.
 let satQueueWear = null;
+// Set by the My Room module (H33): files a `quest_accept` REQUEST in the hub queue.
+// Returns false at once when the viewer has no hub session or the desk is not open.
+let questQueueAccept = null;
+// Set by the My Room module (H33): files an `enlist` REQUEST in the hub queue.
+// Returns false at once when the viewer has no hub session or the desk is not open.
+let hubQueueEnlist = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -6579,6 +6615,8 @@ function finderOpen(r) {
     { kind: "party_invite",group: "Party",    label: "Invite to your party",        args: [["who", "Viewer name"]] },
     { kind: "party_join",  group: "Party",    label: "Join a party",                args: [["who", "Leader's name"]] },
     { kind: "party_leave", group: "Party",    label: "Leave your party",            args: [] },
+    { kind: "enlist",      group: "Hero",     label: "Enlist (raise a hero)",        args: [] },
+    { kind: "quest_accept",group: "Quests",   label: "Accept a quest from the board",args: [["quest", "Quest name"]] },
   ];
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -6710,6 +6748,25 @@ function finderOpen(r) {
     send(a, { item: name }).then((ok) => {
       if (ok) satSay("Wear request filed with the inn. It is a request, not a result: changes take effect in 15-30 seconds in-game, and only if the town accepts it. My Room lists it.", "ok");
       else satSay(clean(stat.textContent, 160) || "The inn did not take that request.", "warn");
+    });
+    return true;
+  };
+  // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:
+  // the quest board calls this; it files the request; the engine and RLS decide.
+  questQueueAccept = (questName) => {
+    if (!session || desk !== "open" || !questName) return false;
+    const a = ACTIONS.find((x) => x.kind === "quest_accept"); if (!a) return false;
+    send(a, { quest: questName }).then((ok) => {
+      if (ok) say("Quest request filed. The town decides whether you may take it.");
+    });
+    return true;
+  };
+  // H82: enlist from the hero card (when no hero exists). Files the request; the engine decides.
+  hubQueueEnlist = () => {
+    if (!session || desk !== "open") return false;
+    const a = ACTIONS.find((x) => x.kind === "enlist"); if (!a) return false;
+    send(a, {}).then((ok) => {
+      if (ok) say("Enlist request filed. Your hero should appear after the next snapshot.");
     });
     return true;
   };
@@ -6955,7 +7012,18 @@ function finderOpen(r) {
     top.append(document.createTextNode("  ·  "), out); root.append(top);
     const h = myHeroRow(), card = el("div", "room-hero");
     if (h) { const lv = pickNum(h.level); card.append(el("b", "", nameOf(h)), el("span", "", "  " + ((cap(h.species) + " " + cap(h.class)).trim() || "hero") + (lv ? " · level " + lv : ""))); }
-    else card.append(el("span", "note", "No hero under your name on the roll right now. Type !enlist in chat to raise one."));
+    else {
+      card.append(el("span", "note", "No hero under your name on the roll right now."));
+      if (desk === "open") {
+        const enBtn = el("button", "chip on room-enlist", "Enlist — raise a hero");
+        enBtn.type = "button";
+        enBtn.setAttribute("aria-label", "Enlist: raise a new hero under your Twitch name");
+        enBtn.addEventListener("click", () => { if (hubQueueEnlist) hubQueueEnlist(); });
+        card.append(el("br"), enBtn);
+      } else {
+        card.append(el("span", "note", " Type !enlist in chat to raise one."));
+      }
+    }
     root.append(card);
     root.append(el("p", "note", "Changes take effect in 15–30 seconds in-game."));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;

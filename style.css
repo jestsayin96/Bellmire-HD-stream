@@ -68,6 +68,9 @@
   --cause:      #d79a86;     /* warm salmon for cause/worn text */
   --bronze-txt: #c97a4e;     /* bronze text, chat status bad */
   --gold-grad:  #f1cf6e;     /* gold gradient light stop */
+  --gold-lt: #c9a54a;
+  --ink-crim: #8a2a1a;
+  --parch-pale: #f5ecd3;
 }
 
 * { box-sizing: border-box; }
@@ -342,7 +345,7 @@ nav button .n { color: var(--teal-br); font-weight: 500; margin-left: 5px; }
 }
 .chip:hover { border-color: var(--teal); }
 .chip:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
-.chip.on { color: #f5ecd3; background: var(--teal-ink); border-color: var(--teal-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
+.chip.on { color: var(--parch-pale); background: var(--teal-ink); border-color: var(--teal-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
 .chip .cnt { font-size: .76rem; font-weight: 700; padding: 0 5px; border-radius: 999px; background: rgba(42,28,16,.14); }
 .chip.on .cnt { background: rgba(255,255,255,.22); }
 .chip.clear { font-style: italic; font-weight: 500; }
@@ -463,7 +466,7 @@ dl.kvlist dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
 .hpv { font-size: .9rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .hpbar.ok   .hpfill { background: linear-gradient(90deg, #4f8f3a, #6fb14a); }
 .hpbar.mid  .hpfill { background: linear-gradient(90deg, #b07a12, #d19a2a); }
-.hpbar.low  .hpfill { background: linear-gradient(90deg, #8a2a1a, #b4432c); }
+.hpbar.low  .hpfill { background: linear-gradient(90deg, var(--ink-crim), #b4432c); }
 /* no published max hp: a full vitality bar, teal, claiming nothing about injury */
 .hpbar.flat .hpfill { background: linear-gradient(90deg, var(--teal-ink), var(--teal)); }
 
@@ -765,7 +768,7 @@ ul.bandmembers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8p
 .hpbar.gone .hpfill { background: #8a8278; }
 /* v6: mana is a functional blue, the one new bar colour; the "MP" label + number carry it without colour. */
 .hpbar.manabar .hpfill { background: linear-gradient(90deg, #35529a, #5e86cf); }
-.bandboss { font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #f3e6c4; background: #7a2616; border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
+.bandboss { font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--parch-hi); background: #7a2616; border-radius: 3px; padding: 2px 7px; white-space: nowrap; }
 html.watch .bandboss { color: #e6d9b8; background: #6b2214; }
 
 html.overlay, html.overlay body { background: transparent !important; }
@@ -837,9 +840,9 @@ html.overlay .title { font-size: 1.2rem; }
 .cositem { font-size: .9rem; color: var(--ink); background: var(--parch); border: 1px solid var(--edge-2); border-radius: 999px; padding: 4px 11px; }
 .dyechip { display: inline-flex; align-items: center; gap: 7px; font-size: .88rem; color: var(--ink); background: var(--parch); border: 1px solid var(--edge-2); border-radius: 999px; padding: 4px 11px; }
 .dyeswatch { width: .95em; height: .95em; border-radius: 50%; border: 1px solid rgba(42,28,16,.45); background: var(--edge-2); }
-.dye-black .dyeswatch{background:#222}.dye-white .dyeswatch{background:#f4ecd8}.dye-red .dyeswatch{background:#9a3320}
+.dye-black .dyeswatch{background:#222}.dye-white .dyeswatch{background:#f4ecd8}.dye-red .dyeswatch{background:var(--bad)}
 .dye-blue .dyeswatch{background:#2c4e7a}.dye-green .dyeswatch{background:var(--cls-ranged)}.dye-gold .dyeswatch{background:var(--gold)}
-.dye-purple .dyeswatch{background:#5a3e78}.dye-teal .dyeswatch{background:var(--teal)}.dye-brown .dyeswatch{background:#6d4824}
+.dye-purple .dyeswatch{background:#5a3e78}.dye-teal .dyeswatch{background:var(--teal)}.dye-brown .dyeswatch{background:var(--edge)}
 .dye-grey .dyeswatch{background:#8a8278}
 
 /* the fallen's earned title on the memorial */
@@ -1501,7 +1504,7 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .shop-good .gname { flex: 1 1 8rem; overflow-wrap: anywhere; }
 .shop-good .gqty, .shop-good .grar { font-size: .75rem; opacity: .75; }
 .shop-good .gcost { white-space: nowrap; }
-.shop-good .gcost .ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--gold, #c9a54a); }
+.shop-good .gcost .ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--gold, var(--gold-lt)); }
 .shop-good.passing { background: rgba(201,165,74,.08); }
 .shop-good.mine { border-left-color: var(--teal); }
 /* RARITY HUE LADDER (17 Nov, Mr. E "yes i think so"): mirrored from tools/art/icons.py RARITY_HUE, sRGB floats x255. A rarity frame is DATA, not chrome. junk/starting/common stay BARE. */
@@ -1521,7 +1524,7 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sat-bar .hptrack { position: relative; }
 .sat-tick { position: absolute; top: 0; bottom: 0; left: calc(var(--at, .33) * 100%); width: 1px; background: rgba(42,28,16,.55); }
 .sat-band { margin: 2px 0 4px; font-size: .88rem; }
-.sat-band.b1 b { color: #8a5a0a; } .sat-band.b2 b { color: #8a2a1a; }
+.sat-band.b1 b { color: #8a5a0a; } .sat-band.b2 b { color: var(--ink-crim); }
 .sat-src { margin: 3px 0 0; font-size: .75rem; opacity: .75; }
 .sat-list { list-style: none; margin: 6px 0 0; padding: 0; }
 .sat-item { display: grid; grid-template-columns: 18px minmax(6rem, 1fr) 4.5rem 4.5rem 4.5rem 5rem 15rem; align-items: center; gap: 4px 8px;
@@ -1534,10 +1537,10 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sat-item.rar-artifact { border-left-color: var(--rar-artifact); }
 .sat-name { overflow-wrap: anywhere; }
 .sat-qty, .sat-tag { font-size: .72rem; opacity: .8; }
-.sat-tag.drop { color: #8a2a1a; font-weight: 700; opacity: 1; }
+.sat-tag.drop { color: var(--ink-crim); font-weight: 700; opacity: 1; }
 .sat-slot { font-size: .75rem; opacity: .75; text-transform: capitalize; }
 .sat-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.sat-num .ic { width: 12px; height: 12px; vertical-align: -2px; color: var(--gold, #c9a54a); }
+.sat-num .ic { width: 12px; height: 12px; vertical-align: -2px; color: var(--gold, var(--gold-lt)); }
 .sat-vpp { font-weight: 700; }
 .sat-acts { display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
 .sat-btn { font: inherit; font-size: .75rem; padding: 3px 8px; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
@@ -1561,7 +1564,7 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sea-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .sea-row { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 2px 8px; align-items: center; padding: 5px 4px; position: relative; border-bottom: 1px solid rgba(128,128,128,.18); }
 .sea-row::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--fill, 0) * 100%); background: var(--teal); opacity: .7; }
-.sea-row.lead::after { background: var(--gold, #c9a54a); opacity: 1; }
+.sea-row.lead::after { background: var(--gold, var(--gold-lt)); opacity: 1; }
 .sea-row.gone .sea-name { opacity: .8; }
 .sea-rank { font-size: .85rem; opacity: .8; }
 .sea-mid { display: flex; flex-direction: column; min-width: 0; }
@@ -1732,7 +1735,7 @@ html.overlay .rail, html.overlay .chatcol, html.watch .rail, html.watch .chatcol
 .stagewatch { margin: 0; }
 .sw-player { position: relative; display: flex; align-items: center; gap: 22px; padding: 20px 24px; min-height: 150px;
   border: 1px solid rgba(198,146,47,.22); border-radius: 12px;
-  background: radial-gradient(120% 160% at 0% 0%, rgba(35,166,160,.14), transparent 55%), linear-gradient(180deg, #1d150d, #120c07);
+  background: radial-gradient(120% 160% at 0% 0%, rgba(35,166,160,.14), transparent 55%), linear-gradient(180deg, var(--night-2), #120c07);
   box-shadow: 0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,236,200,.06); }
 .sw-art { flex: none; display: grid; place-items: center; }
 .sw-art .coa { width: 84px; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.55)); }
@@ -1903,7 +1906,7 @@ html:not(.overlay):not(.watch) .app[data-chat="min"] .chat-toggle svg { transfor
 .lorecard .lc-ic { grid-row: 1 / 3; width: 30px; height: 30px; color: var(--ink-red); }
 .lorecard .lc-t { font-weight: 700; font-size: .98rem; line-height: 1.2; }
 .lorecard .lc-b { font-size: .74rem; font-weight: 500; opacity: .75; line-height: 1.25; }
-.lorecard.on .lc-ic { color: #f5ecd3; }
+.lorecard.on .lc-ic { color: var(--parch-pale); }
 .lorecard:hover, .lorecard:focus-visible { border-color: var(--teal-ink); box-shadow: 0 5px 14px rgba(0,0,0,.25); }
 .beast-facts { grid-template-columns: 1fr; gap: 0; }
 .beast-facts dt { font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; margin-top: 3px; }
@@ -2018,17 +2021,17 @@ html.watch .suggest-send { background: var(--teal-ink); color: var(--parch); }
 .beast-pic { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
 .beast-pic.beast-sil { filter: brightness(0) opacity(.55); }
 .beast.deep.tier-0 .beast-name { color: var(--ink-soft); letter-spacing: .12em; }
-.beast.deep.tier-4 { border-color: var(--gold, #c6922f); }
+.beast.deep.tier-4 { border-color: var(--gold, var(--gold)); }
 /* tier edge ladder (hub 11:4x): the PILL stays the primary read; the left edge only reinforces it.
    1 Faced = thin ink, 2 Survived = teal, 3 Killed = heavy dark gold, 4 Full = gold all round + heavy gold edge. */
 .beast.deep.tier-1 { border-left: 3px solid var(--ink-soft); }
 .beast.deep.tier-2 { border-left: 5px solid var(--teal-ink); }
 .beast.deep.tier-3 { border-left: 7px solid var(--gold-dk); }
-.beast.deep.tier-4 { border-left: 7px solid var(--gold, #c6922f); }
+.beast.deep.tier-4 { border-left: 7px solid var(--gold, var(--gold)); }
 @media (prefers-reduced-motion: reduce) { .beast-pic { transition: none; } }
 
 /* S157: specialization line on the hero card and sheet (snapshot text, textContent only) */
-.hspec, .sspec { display: block; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--teal-ink, #0e6a66); font-weight: 600; }
+.hspec, .sspec { display: block; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--teal-ink, var(--teal-ink)); font-weight: 600; }
 .hspec { margin-top: 1px; }
 
 /* S162: corpse-run bags as skull markers, grouped by floor. No new colour: --dead for the skull, teal for an open bag. */
@@ -2053,7 +2056,7 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .room-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .room-row { padding: 4px 8px; border-left: 3px solid var(--ink-soft); }
 .room-row.room-done { border-left-color: var(--teal-ink); }
-.room-row.room-refused { border-left-color: #8a2a1c; }
+.room-row.room-refused { border-left-color: var(--ink-crim); }
 .room-st, .room-res { color: var(--ink-soft); }
 .room-login { margin: 8px 0; }
 #roomStatus { color: var(--ink); font-style: normal; }
@@ -2073,7 +2076,7 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .rinv-bar { margin: 6px 0 2px; }
 .rinv-band { margin: 2px 0 4px; font-size: .82rem; font-weight: 600; }
 .rinv-band.b1 { color: var(--warn, #b87a2a); }
-.rinv-band.b2 { color: var(--bad, #8a2a1c); }
+.rinv-band.b2 { color: var(--bad, var(--ink-crim)); }
 .rinv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
 .rinv-row { display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 5px; min-height: 28px; }
 .rinv-row:hover { background: var(--parch-dim, rgba(90,60,28,.06)); }
@@ -2562,7 +2565,7 @@ html.watch .plain ::selection { background: rgba(55,199,191,.22); color: var(--p
   :root {
     --edge:   #8a5a2c;
     --edge-2: rgba(138,90,44,.65);
-    --ink-soft:#4b351f;
+    --ink-soft:var(--ink-2);
     --parch-dim:#dbc494;
   }
   .panel, .plain {
@@ -2789,9 +2792,9 @@ details.cmd > summary,
 .ql-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .ql-row { padding: 5px 8px; border-left: 3px solid var(--ink-soft); display: grid; gap: 2px; }
 .ql-row.ql-done    { border-left-color: var(--teal-ink); }
-.ql-row.ql-refused { border-left-color: var(--bad, #8a2a1c); }
+.ql-row.ql-refused { border-left-color: var(--bad, var(--ink-crim)); }
 .ql-row.ql-expired { border-left-color: rgba(90,60,28,.25); }
-.ql-row.ql-queued  { border-left-color: var(--gold, #c6922f); }
+.ql-row.ql-queued  { border-left-color: var(--gold, var(--gold)); }
 .ql-req { font-size: .88rem; color: var(--ink); overflow-wrap: anywhere; }
 .ql-badge { display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; justify-self: start; }
 .ql-badge-queued  { color: var(--ink); background: rgba(198,146,47,.22); }

@@ -28177,3 +28177,20 @@ Env note: the Blender process carried a stray GIT_INDEX_FILE (bellmire-sup tmp_i
 CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-329 done, no gaps). Standing order 3 applied: took hub PRIORITY 2 (quest log viewer) copy.
 Added lore_lines.json hub_quest_log_text (current note, detail labels, source/category/rank/reward-band words, recent-request status badges and lines, empty states, plain errors, honest plan_note: the game keeps only the current quest per hero, no finished-quest history) and _note_c331.
 Additive only; quest_board untouched. No new data file. READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). No dungeon floor count stated.
+
+### C-332 | 2026-12-02T02:5x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-330/C-331 done). Standing order 3 applied: took hub PRIORITY 2 (polish) copy for the Season tab.
+Added lore_lines.json hub_season_text (title, subtitle, four boards with unit/empty/notes, honest gold-in-hand and no-ages notes, row tags and sub-bits, tie note, plan_note: no past-season history kept) and _note_c332.
+Additive only. No new data file. READ BY: hub web/app.js renderSeason when wired (dead until wired, on purpose). No dungeon floor count stated.
+Env note: stale staged WORK_PLAN.md edit (stray GIT_INDEX_FILE in the Blender process) blocked the merge; stashed it (git stash list, not discarded), merged origin/main, stripped GIT_* from env for git calls.
+## U278 - 2026-12-01 23:53-06:00 - STOOD DOWN (no HUD row)
+**Item**: none. WORK_PLAN TL-68 HUD row: "Stand ready. No HUD gaps identified." Tier bar (U217) and target-level note (U275) already shipped.
+**Gate**: headless --quit-after 300 on hud-ui: 0 SCRIPT ERROR / Parse Error in my seven files. Only noise: town.gd:1678 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb (not my file; game-build lane owns it).
+**Lock**: RUNNING 23:53:22-06:00 -> IDLE 23:54:22-06:00 (1 min). No windowed render this firing (no code change).
+**Open for Mr. E (unchanged from U276/U277)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Say yes and the next firing builds it and renders worst case at 100/125/150%.
+
+## 2026-12-02T00:53:33-06:00 HUD STOOD DOWN
+WORK_PLAN HUD row: 'Stand ready. No HUD gaps identified' (U275 done, U277 already shipped). RUN_LOCK last line is 'RUNNING 2026-12-02T00:13:06-06:00 (game build)' with no IDLE - other lane holds/abandoned lock, no Godot claim made. No code changes. Lock not written by HUD.
+
+## 2026-12-02T01:54:38-06:00 HUD STOOD DOWN (U279)
+WORK_PLAN HUD row (TL-69): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (game build); wrote RUNNING 01:53:39-06:00 (HUD), headless gate (--quit-after 300), IDLE 01:54:38-06:00 (HUD) - lock released at 01:54:38-06:00. Gate: 0 SCRIPT ERROR / 0 Parse Error in HUD files. Unrelated engine ERROR only: town_wall_t1.glb failed to load (town.gd:1678, not a HUD file - art/game-build owns the asset). No code changes, no render (nothing changed).

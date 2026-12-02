@@ -1099,3 +1099,61 @@ inside `town`). Falls back to LORE_FROZEN when the snapshot has no `quest_board`
 - `?mock=crowd` — pass
 - `?open=1` — pass
 - `node --check` — pass (EXIT:0)
+
+---
+
+## H89 — Quest Log Viewer (2 Dec 2026)
+
+### What changed
+- **app.js** (+210 lines): Added `questLogPanel()` and `questDetailCard()` functions inside the
+  `roomAtTheInn()` IIFE. The panel shows a collapsible `<details>` with three sections:
+  1. **In hand** — the viewer's current active quest (most recent `done` quest_accept from the
+     action queue). If a quest is in hand, a detail card cross-references the quest board or
+     starter-quest data for category, rank, reward band, source tag and description.
+  2. **Recent requests** — up to 10 quest_accept rows from the action queue, each with a status
+     badge (queued/done/refused/expired), status explanation line, engine result, and age.
+  3. **Board link** — a `<button>` that calls `setActiveTab("state")` to navigate to the quest
+     board tab.
+  Content text from `LORE_FROZEN.hub_quest_log_text` (C-331, already authored). Constants
+  `QL_TEXT`, `QL_CATS`, `QL_RANKS`, `QL_REWARDS`, `QL_STATUS`, `QL_STATUS_LINES`, `QL_DETAIL`,
+  `QL_SOURCES`, `QL_ERRORS` are set once from LORE_FROZEN with `{}` fallbacks.
+  Wired into `paintBody()` after the party panel, before equipment. Reset on sign-out.
+- **style.css** (+85 lines): `.room-questlog`, `.ql-sub`, `.ql-section`, `.ql-inhand`, `.ql-ic`,
+  `.ql-quest-name`, `.ql-hint`, `.ql-detail`, `.ql-drow`, `.ql-dk`, `.ql-dv`, `.ql-desc`,
+  `.ql-list`, `.ql-row`, `.ql-badge`, `.ql-stline`, `.ql-result`, `.ql-ago`, `.ql-boardlink`,
+  `.ql-plan`. Status variants for queued/done/refused/expired. OBS overlay dark mode overrides.
+  Touch target on board link. user-select/tap-highlight on interactive bits.
+- **index.html**: cache-bust `app.js?v=42`, `style.css?v=29`. No markup changes.
+
+### Security impact
+- **el()-only DOM throughout.** Every snapshot/viewer string in `questLogPanel()` and
+  `questDetailCard()` reaches DOM through `el()` (createElement + textContent). The functions
+  contain 41 `el()` calls and 0 `innerHTML` usages.
+- **No snapshot field as URL/src/href/style.** Quest names, category, rank, reward text, notes
+  and descriptions are displayed only via `el()` textContent. The board-link button calls
+  `setActiveTab("state")` (a page-owned function and string).
+- **Category/rank/reward lookups are page-owned.** `QL_CATS`, `QL_RANKS`, `QL_REWARDS` etc. come
+  from `LORE_FROZEN.hub_quest_log_text` — the page-owned frozen content block, not snapshot data.
+  The quest board (`posted` array, `quest_starters` object) is snapshot data but every field from
+  it passes through `cleanName().trim().slice()` and then `el()`.
+- **Action queue rows** (`rows.filter(r => r.kind === "quest_accept")`) are snapshot data: the
+  quest name from `r.args.quest` goes through `cleanName().trim().slice(0, 80)` → `el()`.
+  The status value is validated against `QL_STATUS` keys before use in a class name. The result
+  string goes through `clean(r.result, 120)` → `el()`.
+- **No new CSP origin.** No new fetch, storage, external origin, or write path.
+- **No new innerHTML.** Total innerHTML in app.js: 2 actual uses (lines 259 and 305, page-owned
+  strings only). The H89 comment mentioning "No innerHTML" is the only occurrence in the block.
+- **Defensive:** No hero → idle hint. No quest_accept rows → empty state. Missing quest board →
+  `questDetailCard` returns null. Missing LORE_FROZEN → all QL_* constants fall back to `{}`.
+
+### innerHTML count
+Unchanged from H88. 2 actual uses on page-owned strings (lines 259, 305).
+
+### Test hooks verified
+- `?state=empty` — pass
+- `?state=fail` — pass
+- `?state=stale` — pass
+- `?mock=chronicle` — pass
+- `?mock=crowd` — pass
+- `?open=1` — pass
+- `node --check` — pass (EXIT:0)

@@ -1,5 +1,45 @@
 # Research notes for the hub's phase-1 elevation
 
+## H101 — Bank panel (System 25) — new hub_actions kinds bank_deposit, bank_withdraw
+
+New Bank tab between Satchel and My Room. Deposit/withdraw gold via the
+hub_actions queue (same Supabase table and RLS as the Room). Text from C-340
+hub_bank_text dict (28 keys in lore_lines.json).
+
+### New in app.js
+  TABS: added "bank" after "satchel".
+  BANK_TEXT: wired from LORE_FROZEN.hub_bank_text, || fallback pattern.
+  ACTIONS: added bank_deposit (args: amount) and bank_withdraw (args: amount).
+  paintBank(): renders inside roomAtTheInn IIFE sharing the auth session and send().
+    - Sign-in gate (reuses room's session)
+    - Balance card: hero.bank_balance (deposited) + hero.gold (carried)
+    - Deposit / Withdraw forms with All buttons
+    - Recent bank transactions filtered from rows
+    - All DOM via el()/textContent only (security invariant)
+    - All text from BANK_TEXT with || fallback
+  paint(): now calls paintBank() between paintBody() and placeStat().
+  sync(): triggers polling for bank tab as well as room tab.
+  MutationObserver added for bank panel (class attribute, same as room).
+
+### New in index.html
+  Tab button: tab-bank after tab-satchel.
+  Section: id="bank" with bankBody div and bankStatus status region.
+  Cache-bust: style.css v37, app.js v47.
+
+### New in style.css
+  Bank panel styles: bank-card, bank-balance, bank-gold, bank-carried,
+  bank-safe, bank-forms, bank-form, bank-label, bank-row, bank-amt,
+  bank-all, bank-submit, bank-history, bank-tx (dep/wdr variants),
+  bankStatus, watch-mode overrides, container query for narrow viewports.
+
+### Security
+  el() uses: counted below. innerHTML: page-owned only (unchanged). eval 0. Function 0.
+  BANK_TEXT values are LORE_FROZEN (page-owned, frozen at load), never snapshot.
+  hero.bank_balance and hero.gold rendered via el()/textContent only.
+  bank_deposit/bank_withdraw amounts validated as integers > 0 before send().
+  No snapshot field used as URL/src/href/style.
+  CSP meta unchanged.
+
 ## H100 — Wire C-339 text dicts (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text)
 
 C-339 delivered four text dictionaries in lore_lines.json. This commit wires them

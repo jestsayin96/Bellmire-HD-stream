@@ -1171,17 +1171,29 @@ ol.ladder { list-style: none; margin: 0; padding: 0; }
 .map-th-range { font-size: .72rem; color: var(--ink-mid); }
 .map-th-cur { font-size: .68rem; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
 
+
+/* Map: H88 — text from hub_map_text (C-329) */
+.map-subtitle { font-size: .88rem; color: var(--ink-mid); margin: 0 0 14px; font-style: italic; text-align: center; }
+.map-stage-line { font-size: .88rem; color: var(--parch-dim); margin: 8px auto 0; max-width: 420px; text-align: center; line-height: 1.5; }
+.map-lvl-note { font-size: .82rem; color: var(--ink-mid); margin: 6px auto 0; max-width: 420px; text-align: center; line-height: 1.45; }
+.map-hint { font-size: .76rem; color: var(--teal); margin: 10px auto 0; text-align: center; opacity: .8; }
 /* Map: OBS overlay dark mode */
 html.watch .map-main { border-color: rgba(198,146,47,.2); box-shadow: 0 4px 18px rgba(0,0,0,.5); }
 html.watch .map-thumb { border-color: rgba(198,146,47,.12); background: rgba(0,0,0,.15); }
 html.watch .map-thumb.map-active { border-color: var(--teal); box-shadow: 0 0 10px rgba(14,106,102,.18); }
 html.watch .map-th-img { border-color: rgba(198,146,47,.15); }
+html.watch .map-subtitle { color: var(--ink-mid); }
+html.watch .map-stage-line { color: rgba(221,205,163,.6); }
+html.watch .map-lvl-note { color: var(--ink-mid); }
+html.watch .map-hint { color: var(--teal); opacity: .7; }
 
 /* Map: mobile */
 @media (max-width: 520px) {
   .map-th-img { width: 100px; height: 100px; }
   .map-strip { gap: 8px; }
   .map-thumb { padding: 6px; }
+  .map-stage-line, .map-lvl-note { max-width: 100%; font-size: .8rem; }
+  .map-hint { font-size: .72rem; }
 }
 
 /* Map: forced-colors (high-contrast) */
@@ -1194,7 +1206,8 @@ html.watch .map-th-img { border-color: rgba(198,146,47,.15); }
 @media print {
   .map-main { max-width: 400px; border: 1px solid #000; box-shadow: none; }
   .map-thumb { border: 1px solid #666; box-shadow: none; }
-  .map-th-img { width: 100px; height: 100px; }
+  .map-subtitle, .map-stage-line, .map-lvl-note { color: #333; }
+  .map-hint { color: #555; }
 }
 
 /* ============================================================ H20: the character sheet

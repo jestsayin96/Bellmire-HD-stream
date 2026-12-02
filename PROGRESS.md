@@ -5,6 +5,27 @@ Each house gets a Bench prop and a Bucket_Wooden_1 beside the front door, altern
 
 Gates: headless parse RC 0, offfloor 0/1936 OK, twitch_parse 8/8 OK, townwalk in_solid 0/22987 PASS, delve_test OK floor 2.
 
+## D-268 — Game Build — 2 Dec 2026 ~16:09 CT
+
+**Street-side produce displays (L3+ market-town dressing)**
+
+Added S268 to `scripts/growth.gd`: three rotating produce-display variants
+placed on alternating sides of each house at L3+.  Variants: apple barrel +
+carrot crate, farm-crate apples + pot, barrel + bag.  Positioned outside the
+house footprint (`he.x + 0.6`) to avoid plinth/planter overlap.  `_layer(3)`
++ `_lod(65)`.
+
+**Gates**
+| Gate | Result |
+|------|--------|
+| Headless parse | RC 0, 0 SCRIPT ERROR |
+| Offfloor | 0/1996 off-floor, VERDICT OK |
+| Twitch parse | 8 checks, OK |
+| Delve test | 9001 frames, floor 2 reached |
+| Townwalk | 0/7639 in_solid at T=50s (clean, visual-only, incomplete at deadline) |
+
+Committed on `laptop`, pushed to `origin/laptop`.
+
 ## C-342 — Content — 2 Dec 2026 ~15:05 CT
 
 TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.

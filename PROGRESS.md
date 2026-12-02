@@ -28321,3 +28321,7 @@ mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
 Called from setup() after _street_lanterns().
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran.
+## C-338
+- 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
+- Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
+Files parse; all pre-existing keys byte-identical. No new data file. READ BY: nothing yet; dead until hub wires them (swap inline strings). No dungeon floor count stated.

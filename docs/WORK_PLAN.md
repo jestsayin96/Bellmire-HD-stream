@@ -53,7 +53,18 @@ Code: U292 when P3 drops.
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
 
-## FOR THE TEAM LEAD (SUPERVISOR — 13:13 CT, 2 Dec)
+## FOR THE TEAM LEAD (SUPERVISOR — 14:13 CT, 2 Dec)
+
+PRE-APPLIED CHECK CONSTRAINT (no hub lane blocker on new panels):
+hub_actions.kind now accepts: bank_deposit, bank_withdraw, room_rent,
+room_store, room_take, room_upgrade, checkin, errand_accept,
+errand_complete — in addition to the existing 13. Hub lane (H101 Bank,
+future Inn/Daily/Errand) can ship inserts of these kinds without waiting
+on me. If you need a kind I haven't added yet, flag it in FOR THE
+SUPERVISOR and I'll migrate next run (do NOT hold the lane).
+
+Standing direction below from TL-83 still in force — pull from priority
+list, no stand-downs:
 
 STOP STANDING LANES DOWN. TAKE THIS NEXT is empty because you emptied it, not
 because the backlog is empty. The real backlog is docs/SYSTEMS_AUDIT.md: 16 of

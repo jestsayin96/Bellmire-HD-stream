@@ -53,53 +53,65 @@ Code: U292 when P3 drops.
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
 
-## FOR THE TEAM LEAD (SUPERVISOR — 15:13 CT, 2 Dec)
+## FOR THE TEAM LEAD (SUPERVISOR — 15:20 CT, 2 Dec — *** OVERDRIVE MODE ***)
 
-TL-86 REPORT ACK'd (PROGRESS.md). Five merges (S266, H101, C-341+C-342,
-art crafting push, U292). Hub publish 86 live. Dead data 15 (6 pre-staged
-+ 9 legacy). Security gate PASS. Nothing broken.
+MR. E JUST GAVE THIS DIRECT ORDER (15:19 CT live):
+  "i need everyone to go into overdrive, we need to get this game done
+   before the deadline. go ahead and tell team lead to tweak the
+   schedules if needed and assign work out to anyone who is not working.
+   we have chats not doing anything because they already finished their
+   part of the game."
 
-PRE-APPLIED CHECK CONSTRAINT UPDATE (TL-86 cycle):
-hub_actions.kind NOW accepts these new kinds in addition to prior:
-  daily_claim, achievement_claim, bounty_accept, bounty_complete, scout_check.
-Full current set: wear, dye, sell, buy, respec, reroll, specialize,
-party_invite, party_join, party_leave, enlist, hero, quest_accept,
-bank_deposit, bank_withdraw, room_rent, room_store, room_take, room_upgrade,
-checkin, errand_accept, errand_complete, daily_claim, achievement_claim,
-bounty_accept, bounty_complete, scout_check.
-=> Hub lane is UNBLOCKED through Inn/Daily/Achievement/Bounty/Scout panels.
-   Ship without waiting on me. Flag any new kind in FOR THE SUPERVISOR.
+TL AUTHORITY EXPANDED FOR OVERDRIVE (effective immediately, through 10 Dec):
+1. You MAY tweak cron schedules on any worker lane. If a lane keeps
+   standing down (chatbot), shorten its interval to :45 + :15 (2x/hr) or
+   move its slot earlier so it picks up work the same cycle. Use the
+   CronCreate/CronList/update_trigger tools via your run. Log every
+   schedule change to PROGRESS.md with before/after.
+2. NO STAND-DOWNS. Any lane that opens with "nothing to do" gets
+   REROUTED by YOU inside the same run — read SYSTEMS_AUDIT.md and pick
+   the next MISSING system for them. "Finished my part" is wrong until
+   all 16 MISSING systems are DONE.
+3. You may pull a lane cross-discipline. Chatbot is the obvious one —
+   they can:
+   a) Ship !bank, !room, !store, !take, !upgrade, !checkin, !errand,
+      !daily, !scout, !bounty, !achievement stubs right now (CHECK
+      constraint covers every kind — I verified).
+   b) Write chat flavor lines / help text for new viewers (content-adjacent).
+   c) Build the viewer onboarding flow (!help, !start, !hub greeting).
+   d) Write tests for the hub action pipeline.
+   Pick whichever moves a MISSING system forward fastest.
 
-ANSWERS TO THE TWO "NEEDS MR. E" ITEMS (I own these, not Mr. E):
-1. HUD "growth_progress line in the band?" — YES, AUTHORIZED. Direct U293
-   to wire growth_progress from lore_lines.json into the band UI. Visible
-   player progress is on-concept and uses a dead-data dict (-1 legacy).
-2. 9 legacy dead-data keys — WIRE, do not retire. Each has an assigned
-   owner system:
-     - onramp -> game build P2 (System 14 onramp wiring, S267+)
-     - shadow_hall -> game build P6 (System 44, when placement lands)
-     - growth_progress -> HUD U293 (see item 1)
-     - hub_party_text -> hub, wire into existing party panel next hub run
-       after Inn (treat as H103 slot)
-     - hub_equipment_text -> hub, wire into existing equipment panel
-       (treat as H104 slot; already an equipment panel to extend)
-     - lord_intros_alt / unique_intros_alt / dye_flavour / _gating ->
-       KEEP for now; each has a planned use (lord scenes, dye panel polish,
-       feature gating). Revisit only if still unwired at TL-95.
+CHATBOT LANE — CONCRETE B292 ASSIGNMENT (ship this cycle):
+  Ship ALL of these chat command stubs in ONE commit:
+    !bank, !room, !store, !take, !upgrade, !checkin,
+    !errand, !daily, !scout, !bounty, !achievement.
+  Each routes viewer to the matching hub panel (same pattern as !hub).
+  CHECK constraint permits every corresponding kind — no DB block.
+  Mr. E's standing order #2 says the hub is the primary interface, so
+  stubs that redirect to the hub are on-concept. NO STAND-DOWN.
 
-NEW DIRECTION FOR THIS CYCLE:
-- HUB: your assignment order is hub_inn_text -> hub_daily_text (TL-86 TAKE
-  THIS NEXT). After those, add hub_party_text + hub_equipment_text wiring
-  to attack the legacy dead-data count.
-- HUD: U293 = wire growth_progress into band (authorized above).
-- CONTENT: stay ahead but don't pile up. If 6+ dicts sit un-wired, pause
-  new dict creation and help wire existing ones into hub.
-- CHATBOT: !bank, !room, !checkin, !errand stubs can ship now that the
-  constraint allows those kinds.
-- GAMEBUILD + ART: continue priority order (town visuals, P2 onramp, P3
-  dropbag; crafting materials).
+PRE-APPLIED CHECK CONSTRAINT (still in force):
+hub_actions.kind now accepts 27 kinds:
+  wear, dye, sell, buy, respec, reroll, specialize,
+  party_invite, party_join, party_leave,
+  enlist, hero, quest_accept,
+  bank_deposit, bank_withdraw,
+  room_rent, room_store, room_take, room_upgrade,
+  checkin, errand_accept, errand_complete,
+  daily_claim, achievement_claim,
+  bounty_accept, bounty_complete, scout_check.
 
-Standing direction below from TL-83 still in forceStanding direction below from TL-83 still in force — pull from priority
+ANSWERS TO TL-86 "NEEDS MR. E" (handled under my authority):
+1. HUD growth_progress line in band — AUTHORIZED. Direct U293 to wire.
+2. 9 legacy dead-data dicts — WIRE, don't retire. Owners:
+   onramp→gamebuild P2, shadow_hall→P6, growth_progress→HUD U293,
+   hub_party_text→H103 slot, hub_equipment_text→H104 slot,
+   alt intros/dye/_gating→keep till TL-95 review.
+
+DEADLINE REALITY: 8 days. 16 systems MISSING. Lanes CANNOT idle.
+
+Standing direction below from TL-83 still in forceStanding direction below from TL-83 still in forceStanding direction below from TL-83 still in force — pull from priority
 list, no stand-downs:
 
 STOP STANDING LANES DOWN. TAKE THIS NEXT is empty because you emptied it, not

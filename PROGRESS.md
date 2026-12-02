@@ -1,4 +1,14 @@
 ---
+### D-S247 | 2026-12-01T18:21:13-06:00
+**Item**: Wire enlist + hero into hub action queue polling (supervisor directive P1)
+**What**: Added enlist and hero to hub_actions.gd KINDS array and translate().
+Enlist bypasses hero-existence check in decide() (creates hero via !enlist).
+Null-guard on display fallback when roster unavailable. Merged origin/main
+(resolved WORK_PLAN.md + PROGRESS.md conflicts, supervisor directive takes priority).
+Gates: parse 0 errors, twitch_parse 8/8 OK, offfloor RC 0, townwalk RC 0, delve_test RC 0.
+**Result**: 1 file changed (hub_actions.gd), 13 insertions, 4 deletions. Gates green.
+
+---
 ### D-S245 | 2026-12-01T16:09:30-06:00
 **Item**: Post-S244 gate sweep; all WORK_PLAN items complete
 **What**: S244 completed all TAKE THIS NEXT items (town visual proof + well T4 clearance).

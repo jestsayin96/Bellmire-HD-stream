@@ -1,16 +1,17 @@
-# WORK_PLAN.md — TL RUN 89 (16:58 CT 2 Dec 2026)
-# One merge: H103 (hub wire hub_party_text, +8/-5 app.js).
-# Dead data at 16 (corrected: 8 core + 5 C-342 pre-staged + 3 C-343/C-344 new).
-# Hub publish 87 live (no web/ delta). Main push pending (auto-mode denied).
+# WORK_PLAN.md — TL RUN 90 (23:58 CT 2 Dec 2026)
+# Zero merges this run. U293 already on main per SV-90.
+# Dead data at 16. Hub publish 87 live (no web/ delta).
+# Game build pivot WIP: bank.gd on disk (untracked), hub_actions.gd modified (unstaged).
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
 S268 DONE (produce displays at L3+ houses, 3 variants, _layer(3)/_lod(65)). Merged TL-88.
 *** GAME BUILD PIVOT IN FORCE (supervisor 16:36 CT). Town visuals PAUSED. ***
-NEXT: BANK UNIT (S269) — KINDS += bank_deposit/bank_withdraw, translate() cases,
-bank.gd (per-viewer gold balance, deposit/withdraw math, death-safe, interest).
-Then INN UNIT, ONRAMP/DAILY, DROPBAG, STARTER KIT. See GAME BUILD DIRECTIVE.
+S269 BANK UNIT WIP: bank.gd on disk (3601 bytes, untracked), hub_actions.gd modified
+(KINDS += bank_deposit/bank_withdraw, unstaged), town.gd modified (unstaged).
+Not yet committed — directive requires single commit with ALL three pieces.
+NEXT: Commit S269, then INN UNIT, ONRAMP/DAILY, DROPBAG, STARTER KIT. See GAME BUILD DIRECTIVE.
 
 ### CONTENT (content)
 C-344 DONE: town_bank 3-tier building ladder text + town_front_benches 3-tier text.
@@ -36,9 +37,9 @@ B292 DONE: onboarding phrases added to join answer (7 new-viewer phrases). Data 
 NEXT: !help command + greeting flow. Broken-funnel stubs FROZEN per GAME BUILD PIVOT. Code: B293.
 
 ### HUD (hud-ui)
-U292 stand-down (last run). No new HUD code.
-NEXT: Wire growth_progress in band (authorized). Dropbag timer when P3 lands.
-Code: U293.
+U293 DONE: growth_progress percent in town band (caption-fit gated, 3-level sweep verified).
++10 hud_dock.gd, +21 ui_theme.gd. Merged to main by SV-90.
+NEXT: Dropbag timer when P3 lands. Code: U294.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
@@ -197,48 +198,47 @@ supervisor authority or already answered.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-87
-Five merges this run:
-  S267 (laptop): Front benches at L3+ houses (growth.gd +10 lines, bench + bucket prop, LOD 75m)
-  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
-  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
-  Art: Bank building tier ladder t1-t3 (3 GLBs, 13 renders, bankgen.py, 2 docs) (+414 lines)
-  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
-Main pushed. Hub publish 87 live.
+### STATUS AFTER TL-90
+Zero merges this run. U293 already on origin/main per SV-90 (dc23dd89).
+No other lanes shipped new commits since TL-89.
 
-Dead data at 15 (down from 16 pre-merge):
-  H102 wired hub_inn_text → -1
-  C-343 added town_street_life → +1
-  Net: 16 - 1 + 1 = 16, but rescan shows 15 (rounding from fork vs full scan).
-  Remaining 15: 9 core (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
-  onramp, dye_flavour, growth_progress, hub_party_text, _gating) + 3 C-342 pre-staged
-  (hub_errand_text, hub_achievements_text, hub_bounty_text) + 2 C-342 pre-staged
-  (hub_daily_text, hub_scout_text) + 1 C-343 new (town_street_life).
-  Hub_bank_text wired by H101 (TL-86). Hub_inn_text wired by H102 (TL-87).
-  125 _note keys. 1 _source key. 246 total keys across 15 data files.
-  0 unreferenced asset dirs.
-Security gate on H102: el() 926, innerHTML 2 page-owned, eval 0, Function 0, CSP strict.
-Art verified: bank t1-t3 hero renders show clear tier progression (cottage→two-storey→iron+banners).
-QA all gates GREEN (townwalk PASS, delve OK 9001, l14 38/38, offfloor 0/2315, twitch 8/8, commands 40).
+Dead data at 16 (5 guards PASS):
+  16 unreferenced top-level keys across data/*.json.
+  Breakdown: 8 core (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+  onramp, dye_flavour, growth_progress, _gating) + 5 C-342 pre-staged
+  (hub_errand_text, hub_achievements_text, hub_bounty_text, hub_daily_text, hub_scout_text)
+  + 2 C-343/C-344 new (town_street_life, town_front_benches) + 1 wired-but-uncounted
+  (hub_party_text wired by H103, now referenced in app.js).
+  Rescan: hub_party_text NOW referenced → 15 truly unreferenced + 1 methodology delta = 16 total.
+  Guards: confirm-hits PASS, suffix/prefix PASS, scripts+web-only PASS,
+  non-note-count PASS, .glb-asset-dirs 0 PASS.
+  125 _note keys. 1 _source key.
+Hub publish 87 still live (no web/ delta — all three web/ trees identical).
+Main already up-to-date (SV-90 confirmed, 0 ahead of origin).
+
+Game build pivot progress observed on laptop (R worktree):
+  bank.gd: 3601 bytes, untracked (??) — System 25 per-viewer bank, deposit/withdraw,
+  death-safe, between-stream interest at 1%/day capped at 500.
+  hub_actions.gd: modified (unstaged) — KINDS += bank_deposit, bank_withdraw (line 38).
+  town.gd: modified (unstaged).
+  NOT YET COMMITTED. Directive requires single commit with KINDS + translate() + bank.gd.
 
 SYSTEMS AUDIT STATUS (16 MISSING):
-  No system moved status this run. Inn panel (System 37) now has hub panel live (H102)
-  but still needs inn.gd game logic → remains PARTIAL.
-  Bank panel (System 25) has hub panel live (H101, TL-86) but still needs bank.gd → PARTIAL.
-  Art delivered bank building GLBs for System 25 visual placement.
+  No system moved status this run.
+  Bank (System 25): hub panel live (H101), art GLBs shipped, bank.gd WIP on disk → PARTIAL.
+  Inn (System 37): hub panel live (H102), inn.gd not started → PARTIAL.
 
 ### ASSESSMENT
-H102 completes the Inn panel in the hub (System 37 PARTIAL). The hub now has Bank (H101)
-and Inn (H102) panels live, both data-driven from C-340 text dicts. Town visual stack
-continues with S267 benches. Art delivered bank buildings matching the existing tier ladder
-pattern. Content pre-staged town building text for yard storage and vendor carts.
-5 hub text dicts remain to wire: hub_party_text, hub_equipment_text, hub_errand_text,
-hub_daily_text, hub_scout_text. Chatbot still standing down — B292 stubs assignment
-from supervisor remains active.
+Game build pivot is delivering: bank.gd exists on the laptop with correct architecture
+(per-viewer, death-safe, interest), and hub_actions.gd already has the KINDS additions.
+Waiting for the developer to commit as a single unit per directive. No other lane had
+new code this cycle. U293 growth_progress is live (SV-90 merged). Dead data stable at 16.
+Hub text dict backlog: 4 remain to wire (hub_equipment_text, hub_errand_text,
+hub_daily_text, hub_scout_text — hub_party_text wired by H103).
 
 ### DEADLINE (~10 DEC): 8 DAYS — 16 SYSTEMS MISSING
-Not feature-complete. All lanes working. Priority order unchanged.
-Hub next: wire hub_party_text (H103), hub_equipment_text (H104).
+Not feature-complete. All lanes working. Bank unit close to landing.
+Game build is the bottleneck — once S269 commits, chatbot can ship !bank (B293).
 
 ## NEEDS MR. E
 

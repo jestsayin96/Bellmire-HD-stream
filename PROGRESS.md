@@ -28195,6 +28195,17 @@ WORK_PLAN HUD row: 'Stand ready. No HUD gaps identified' (U275 done, U277 alread
 ## 2026-12-02T01:54:38-06:00 HUD STOOD DOWN (U279)
 WORK_PLAN HUD row (TL-69): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (game build); wrote RUNNING 01:53:39-06:00 (HUD), headless gate (--quit-after 300), IDLE 01:54:38-06:00 (HUD) - lock released at 01:54:38-06:00. Gate: 0 SCRIPT ERROR / 0 Parse Error in HUD files. Unrelated engine ERROR only: town_wall_t1.glb failed to load (town.gd:1678, not a HUD file - art/game-build owns the asset). No code changes, no render (nothing changed).
 
+## 2026-12-02T02:53:56-06:00 HUD STOOD DOWN (U280)
+WORK_PLAN HUD row (TL-70): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (QA tester 02:43:03-06:00); run was a ~1 min headless gate only (--quit-after 300), no windowed Godot claim, no RUNNING/IDLE written by HUD; released well before :07. Gate: 0 SCRIPT ERROR / 0 Parse Error. Unrelated engine ERROR only: town_wall_t1.glb load failure (town.gd:1678, not a HUD file). No code changes, no render (nothing changed).
+Open for Mr. E (unchanged): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
+
+## 2026-12-02T03:54:16-06:00 HUD STOOD DOWN (U281)
+WORK_PLAN HUD row (TL-71): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (game build 03:14:45-06:00); wrote RUNNING 2026-12-02T03:53:22-06:00 (HUD), headless gate (--quit-after 300), IDLE 2026-12-02T03:54:16-06:00 (HUD) - lock released at 2026-12-02T03:54:16-06:00. Gate: 0 SCRIPT ERROR / Parse Error in HUD files (30 engine ERROR lines total, unrelated: ERROR: Cannot open file 'res://.godot/imported/town_stables_t1.glb-31e75509e3f312a56c2329234f328125.). No code changes, no render (nothing changed).
+Open for Mr. E (unchanged, unanswered): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
+
+## 2026-12-02T04:54:29-06:00 HUD STOOD DOWN (U282)
+WORK_PLAN HUD row (TL-72): 'U280 stood down. No HUD gaps identified. Stand ready.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (QA tester 04:47:30-06:00); wrote RUNNING 2026-12-02T04:53:14-06:00 (HUD), headless gate (--quit-after 300), IDLE 2026-12-02T04:54:20-06:00 (HUD) - lock released at 2026-12-02T04:54:20-06:00. Gate: 0 SCRIPT ERROR / 0 Parse Error (30 engine ERROR lines, unrelated: Cannot open file res://.godot/imported/town_stables_t1.glb...scn, not a HUD file). No code changes, no render (nothing changed). NOTE: QA's hung Godot PIDs 4028/4628 (from 04:24) were still alive; not mine, not touched.
+Open for Mr. E (unchanged, unanswered): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? growth_progress is one of the 11 dead-data items; a yes would let me wire it in leaderboard_panel/hud_dock.
 ### D-S256 | 2026-12-02T03:14:45-06:00
 **Item**: Freeze audit (gates sweep) — stand ready
 **What**: Fetched origin, merged origin/main into laptop (TL-71, fast-forward 49ec32b2). All

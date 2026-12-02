@@ -28440,3 +28440,42 @@ _offfloor 0 of 2314 (OK), _delve_test OK.
 ### C-341 | 2026-12-02T14:40:00-06:00
 CONTENT: TAKE THIS NEXT gave P4+P5 (daily check-in text, then scout text). lore_lines.json +2 dictionaries (hub_daily_text 36 keys, hub_scout_text 34 keys) + _note_c341. Additive; all 159 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented rewards, timers or thresholds (tokens {n} {gold} {item} {name} {date} {time}). READ BY: hub renderDaily / renderScout when wired (dead until wired, on purpose).
 CODE WIRING IMPLIED: hub H101+ daily panel -> hub_daily_text; scout panel -> hub_scout_text. Chat !checkin / !scout stubs may reuse checkin_ok / sent_ok lines. Dead data +2 until wired.
+
+
+### H101 — Bank panel (hub, 2026-12-02 ~14:50 CT)
+app.js: added paintBank() inside roomAtTheInn IIFE. Bank tab between Satchel and My Room.
+BANK_TEXT wired from C-340 hub_bank_text dict (28 keys). Two new hub_actions kinds:
+bank_deposit (args: amount) and bank_withdraw (args: amount). Balance from snapshot
+hero.bank_balance + hero.gold, validated as integers > 0 before send(). MutationObserver
+for bank panel class changes. All DOM via el()/textContent only — no innerHTML on snapshot.
+index.html: tab-bank button, #bank section with bankBody + bankStatus. Cache-bust v37/v47.
+style.css: bank-card, bank-balance, bank-forms, bank-tx + dep/wdr variants, watch-mode overrides.
+docs/HUB_SECURITY.md: new doc, security audit for H101.
+NOTES.md: H101 research notes. +260/-5 total.
+
+### Art — crafting hub push (System 26/41, 2026-12-02 ~14:35 CT)
+57 recipe-output icons into web/icons/ (armour 6, weapons 20, trinkets 13, consumables 10,
+ingredients 8). crafting_manifest.json with 3 category entries. tools/art/craftinghub.py
+generator + renders/art/crafting_hub_sheet.png proof sheet. +1550/-0 total. All additive.
+
+### U292 — HUD stand-down (2026-12-02 14:52-14:53 CT, docs only)
+dropbag.gd still not in tree (R or W2). Town level/progression display already ships
+(U217..U274). Headless gate rc 0, no SCRIPT ERROR in HUD files. Lock held 0:53.
+docs/HUD_GATE_LOG.md +8/-0. No code changes.
+
+### TL-86 | 2026-12-02T14:58:00-06:00
+TEAM LEAD: 5 merges, hub publish 86, dead data 15 (up from 11).
+  S266 (laptop): yard storage clusters behind houses at L2+ (+22/-0, growth.gd)
+  H101 (hub): Bank panel System 25 — bank_deposit, bank_withdraw (+260/-5, app.js/index.html/style.css/NOTES.md/HUB_SECURITY.md)
+  C-341 (content): hub_daily_text (36 keys) + hub_scout_text (34 keys) pre-staged
+  C-342 (content): hub_errand_text (32 keys) + hub_achievements_text (29 keys) + hub_bounty_text (34 keys) pre-staged
+  Art: crafting hub push (System 26/41) — 57 recipe-output icons, crafting_manifest.json (+1550/-0)
+  U292 (HUD): stand-down, docs only (+8/-0)
+Hub publish 86: trees match (aa4a2fac3a17). Security: el() 910, innerHTML 18 (16 comments + 2 page-owned), eval 0, Function 1 (comment), CSP strict, createElement 23.
+Dead data: 11→15. H101 wired hub_bank_text (-1). C-341 added 2 pre-staged (+2). C-342 added 3 pre-staged (+3). Net +4.
+  15 unreferenced: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+    onramp, dye_flavour, growth_progress, hub_party_text, hub_inn_text,
+    hub_daily_text, hub_scout_text, hub_errand_text, hub_achievements_text, hub_bounty_text, _gating.
+  128 _note keys. 12 _source keys. 269 total keys across 16 data files.
+  5 guards pass: confirm hits, suffix/prefix, scripts/+web/ only, non-note sum (129=114+15), .glb dirs.
+1 PROGRESS.md conflict (content): kept both sides, stripped 3 markers, 0 content lines lost.

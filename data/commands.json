@@ -139,7 +139,7 @@
       "myhero":   {"cmd": "hero",
                    "phrases": ["my hero", "my stats", "my sheet", "my character", "my guy", "my knight", "hero+mine"]},
       "join":     {"reply": "Anyone can play. Type !enlist and you have a hero in Bellmire - name a calling and a people if you want them, or the valley picks. Then !oil, then !delve.",
-                   "phrases": ["how do i join", "how to join", "how do i play", "how to play", "can i play", "can i join", "how do i get in", "can i get a hero", "how+get+hero", "how+make+hero", "how+create+hero", "how+join", "join+game"]},
+                   "phrases": ["how do i join", "how to join", "how do i play", "how to play", "can i play", "can i join", "how do i get in", "can i get a hero", "how+get+hero", "how+make+hero", "how+create+hero", "how+join", "join+game", "where do i start", "where to start", "where+start", "new here", "im new", "i am new", "first time here", "new to this"]},
       "real":     {"reply": "Real game. Bellmire is built in Godot and runs on this machine while the stream is up. Every hero, every delve and every death is written down.",
                    "phrases": ["is this a real game", "real game", "is this real", "actual game", "this+real+game"]},
       "what":     {"reply": "Bellmire is a town with a hole under it. Viewers each get a hero, send them down for gold and gear, and the town grows or buries them. !enlist to get one.",

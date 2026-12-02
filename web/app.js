@@ -7041,12 +7041,24 @@ function finderOpen(r) {
     const ps = normalizeParties(last && last.payload && last.payload.parties);
     return ps.find((p) => p.members.some((m) => m.name && me.indexOf(m.name.toLowerCase()) >= 0)) || null;
   }
+  // H87: enhanced party management viewer panel. A richer readout of the viewer's
+  // delving band (composition summary, class breakdown, alive/fallen/burning counts)
+  // plus better-grouped management forms with status badges on recent requests.
+  // el()-only: every snapshot value reaches the DOM through textContent; icon ids
+  // come from ICON_SET whitelist; no innerHTML, no snapshot field as URL/src/href/style.
   function partyPanel() {
     const box = el("details", "room-party"); box.open = partyOpen;
     box.addEventListener("toggle", () => { partyOpen = box.open; });
     box.append(el("summary", "room-h", "Your party"));
-    const live = el("div", "room-band"), acts = el("div", "party-forms"), recentBox = el("div", "party-recent");
+
+    const banner = el("div", "party-banner");
+    const live = el("div", "room-band");
+    const comp = el("div", "party-comp");
+    const acts = el("div", "party-forms");
+    const recentBox = el("div", "party-recent");
     const dl = el("datalist"); dl.id = "roomPartyWho";
+
+    // ---- action dispatch (unchanged security model) ----
     const go = (kind, raw, btn) => {
       const a = partyAction(kind); if (!a) return;
       let v = clean(raw, 60).replace(/^@/, "").replace(/\s+/g, "");
@@ -7054,50 +7066,183 @@ function finderOpen(r) {
       if (a.args.length && !LOGIN_RE.test(v)) { say("Type a Twitch name: letters, numbers and underscores only.", true); return; }
       send(a, a.args.length ? { who: v } : {});
     };
-    const nameForm = (kind, lab, btnTxt) => {
+
+    // ---- name-entry form builder (unchanged security model) ----
+    const nameForm = (kind, lab, btnTxt, ic) => {
       const f = el("form", "party-form"); f.setAttribute("aria-label", lab);
+      const hd = el("div", "pf-head");
+      hd.append(icon(ic, "pf-ic"));
+      hd.append(el("span", "pf-label", lab));
+      const row = el("div", "pf-row");
       const i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 40; i.autocomplete = "off"; i.setAttribute("aria-label", lab); i.setAttribute("list", "roomPartyWho");
       const b = el("button", "chip on", btnTxt); b.type = "submit";
-      f.append(el("label", "sat-lab", lab + " "), i, b);
+      row.append(i, b);
+      f.append(hd, row);
       f.addEventListener("submit", (e) => { e.preventDefault(); go(kind, i.value, b); });
       return f;
     };
-    const leave = el("button", "chip", "Leave your party"); leave.type = "button";
-    let armed = 0;   // leaving needs a second press (no browser dialog), and the arm lapses on its own
+
+    // ---- leave button with arm/disarm (unchanged) ----
+    const leave = el("button", "chip party-leave", "Leave your party"); leave.type = "button";
+    let armed = 0;
     leave.addEventListener("click", () => {
-      if (!armed) { leave.textContent = "Press again to leave"; armed = setTimeout(() => { armed = 0; leave.textContent = "Leave your party"; }, 6000); return; }
-      clearTimeout(armed); armed = 0; leave.textContent = "Leave your party"; go("party_leave", "", leave);
+      if (!armed) { leave.textContent = "Press again to leave"; leave.classList.add("armed"); armed = setTimeout(() => { armed = 0; leave.textContent = "Leave your party"; leave.classList.remove("armed"); }, 6000); return; }
+      clearTimeout(armed); armed = 0; leave.textContent = "Leave your party"; leave.classList.remove("armed"); go("party_leave", "", leave);
     });
-    acts.append(nameForm("party_invite", "Invite a viewer", "Send invite"), nameForm("party_join", "Join a leader's party", "Ask to join"), leave,
-      el("p", "note", "Kick, disband, going down alone (!solo) and the open muster are chat commands for now: the order desk does not take them yet."), dl);
+
+    // ---- management section ----
+    const mgmt = el("div", "party-mgmt");
+    mgmt.append(el("h3", "room-h", "Manage your party"));
+    mgmt.append(nameForm("party_invite", "Invite a viewer", "Send invite", "raid"));
+    mgmt.append(nameForm("party_join", "Join a leader’s party", "Ask to join", "delve"));
+    mgmt.append(leave);
+    mgmt.append(el("p", "note", "Kick, disband, going down alone (!solo) and the open muster are chat commands for now: the order desk does not take them yet."));
+    mgmt.append(dl);
+    acts.append(mgmt);
+
+    // ---- composition summary builder ----
+    function compSummary(band) {
+      comp.replaceChildren();
+      if (!band || !band.members.length) return;
+      const ms = band.members;
+      const alive = ms.filter(function(m){ return m.status !== "fallen"; }).length;
+      const fallen = ms.filter(function(m){ return m.status === "fallen"; }).length;
+      const burning = ms.filter(function(m){ return m.status === "burning"; }).length;
+      const total = ms.length;
+
+      const bar = el("div", "comp-bar");
+      // class breakdown
+      const classes = {};
+      ms.forEach(function(m) {
+        const c = m.cls ? cap(m.cls) : "Unknown";
+        classes[c] = (classes[c] || 0) + 1;
+      });
+      const clsKeys = Object.keys(classes).sort(function(a,b){ return classes[b] - classes[a]; });
+
+      // top row: alive / fallen / burning chips
+      const chips = el("div", "comp-chips");
+      const aliveChip = el("span", "comp-chip comp-alive");
+      aliveChip.append(icon("fight", "comp-ic"));
+      aliveChip.append(document.createTextNode(alive + " alive"));
+      chips.append(aliveChip);
+      if (fallen) {
+        const fallChip = el("span", "comp-chip comp-fallen");
+        fallChip.append(icon("death", "comp-ic"));
+        fallChip.append(document.createTextNode(fallen + " fallen"));
+        chips.append(fallChip);
+      }
+      if (burning) {
+        const burnChip = el("span", "comp-chip comp-burning");
+        burnChip.append(icon("flame", "comp-ic"));
+        burnChip.append(document.createTextNode(burning + " burning"));
+        chips.append(burnChip);
+      }
+      bar.append(chips);
+
+      // class breakdown row
+      if (clsKeys.length) {
+        const clsRow = el("div", "comp-classes");
+        clsKeys.forEach(function(c) {
+          clsRow.append(el("span", "comp-cls", c + " ×" + classes[c]));
+        });
+        bar.append(clsRow);
+      }
+
+      // strength bar: alive / total visual
+      const strength = el("div", "comp-strength");
+      const sLabel = el("span", "comp-slabel", "Strength");
+      const sBar = el("div", "comp-sbar");
+      const sFill = el("span", "comp-sfill");
+      const ratio = total > 0 ? Math.max(0.05, alive / total) : 1;
+      sFill.style.setProperty("--str", ratio);       // CSSOM number only, never snapshot text
+      if (ratio <= 0.25) sFill.classList.add("critical");
+      else if (ratio <= 0.5) sFill.classList.add("wounded");
+      sBar.append(sFill);
+      const sVal = el("span", "comp-sval", alive + " / " + total);
+      strength.append(sLabel, sBar, sVal);
+      bar.append(strength);
+
+      comp.append(bar);
+    }
+
+    // ---- status badge for recent requests ----
+    const STATUS_BADGE = { queued: "pst-queued", done: "pst-done", refused: "pst-refused", expired: "pst-expired" };
+
+    // ---- refresh (called every poll) ----
     box.refresh = () => {
-      live.replaceChildren();
+      // banner
+      banner.replaceChildren();
       const b = myBand();
-      if (b) { live.append(el("p", "note", "Your band is below right now:"), partyCard(b)); }
-      else live.append(el("p", "note", "No band of yours is delving right now. A party you have gathered but not yet sent down is not shown here yet; type !party in chat to see it."));
+      if (b) {
+        banner.className = "party-banner delving";
+        const flag = el("div", "party-flag");
+        flag.append(icon("delve", "party-flag-ic"));
+        const flagTxt = el("div", "party-flag-txt");
+        flagTxt.append(el("span", "party-flag-title", "Delving"));
+        const sub = b.floor != null ? "Floor " + num(b.floor) + " · " + b.members.length + (b.members.length === 1 ? " delver" : " delvers") : b.members.length + (b.members.length === 1 ? " delver" : " delvers");
+        flagTxt.append(el("span", "party-flag-sub", sub));
+        flag.append(flagTxt);
+        banner.append(flag);
+      } else {
+        banner.className = "party-banner idle";
+        const flag = el("div", "party-flag");
+        flag.append(icon("town", "party-flag-ic"));
+        const flagTxt = el("div", "party-flag-txt");
+        flagTxt.append(el("span", "party-flag-title", "No active delve"));
+        flagTxt.append(el("span", "party-flag-sub", "Gather your party before venturing forth"));
+        flag.append(flagTxt);
+        banner.append(flag);
+      }
+
+      // band card
+      live.replaceChildren();
+      if (b) {
+        live.append(partyCard(b));
+      } else {
+        live.append(el("p", "note", "No band of yours is delving right now. A party you have gathered but not yet sent down is not shown here yet; type !party in chat to see it."));
+      }
+
+      // composition
+      compSummary(b);
+
+      // actions visibility
       acts.hidden = desk === "closed";
+
+      // datalist for name autocomplete
       dl.replaceChildren();
       const me = who().toLowerCase(), seen = {};
       arr(last && last.payload && last.payload.heroes).slice(0, 120).forEach((h) => {
         const n = h ? clean(nameOf(h), 40) : "";
         if (n && LOGIN_RE.test(n) && n.toLowerCase() !== me && !seen[n.toLowerCase()] && Object.keys(seen).length < 60) { seen[n.toLowerCase()] = 1; const o = el("option"); o.value = n; dl.append(o); }
       });
+
+      // recent party requests with status badges
       recentBox.replaceChildren();
       const mine = rows.filter((r) => r && PARTY_KINDS.indexOf(r.kind) >= 0).slice(0, 5);
       if (mine.length) {
-        recentBox.append(el("h3", "room-h", "Your recent party requests"));
-        const ul = el("ul", "room-list");
+        recentBox.append(el("h3", "room-h", "Recent party requests"));
+        const ul = el("ul", "room-list party-requests");
         mine.forEach((r) => {
           const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown", ago = ageTxt(r.created_at);
           const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
-          const li = el("li", "room-row room-" + st); li.append(el("b", "", (partyAction(r.kind) || {}).label || "Party request"), document.createTextNode(a ? "  " + a : ""), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
-          if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+          const li = el("li", "room-row room-" + st);
+          const top = el("div", "pr-top");
+          top.append(el("b", "", (partyAction(r.kind) || {}).label || "Party request"));
+          if (a) top.append(el("span", "pr-who", a));
+          const badge = el("span", "pst-badge " + (STATUS_BADGE[st] || "pst-unknown"));
+          badge.textContent = STATUS_TXT[st] || "Unknown";
+          top.append(badge);
+          li.append(top);
+          const meta = el("div", "pr-meta");
+          if (ago) meta.append(el("span", "pr-ago", ago));
+          if (r.result) meta.append(el("span", "room-res", clean(r.result, 120)));
+          if (meta.childNodes.length) li.append(meta);
           ul.append(li);
         });
         recentBox.append(ul);
       }
     };
-    box.append(live, acts, recentBox);
+    box.append(banner, live, comp, acts, recentBox);
     return box;
   }
   let sheetOpen = false;

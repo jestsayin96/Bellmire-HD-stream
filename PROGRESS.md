@@ -28205,3 +28205,19 @@ says "Stand ready. Town visual stack complete through T4."
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), offfloor RC 0, delve_test RC 0, townwalk
 HOUSES_ON_ROAD 0 doors 66 off-ground 0 leg-through 0 NAV ready.
 **Result**: 0 code changes. Gates green. Standing ready for next directive.
+
+### C-334 | 2026-12-02T10:1x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-333, no gaps). Standing order 3 applied: took the next hub polish gap.
+Added lore_lines.json hub_fallen_text (renderFallen), hub_shops_text (renderShops incl. trader caravan states), hub_bestiary_text (renderBestiary) and _note_c334. Each mirrors strings now inline in web/app.js, so wiring is a swap.
+Additive only. No new data file. READ BY: hub web/app.js renderFallen / renderShops / renderBestiary when wired (dead until wired, on purpose). No dungeon floor count stated.
+
+## 2026-12-02T05:05:23-06:00 TL-73 (3 merges, hub publish 73, dead data 12)
+3 lanes merged into main: hub H91 (party-panel text wiring from LORE_FROZEN), content C-334
+(hub_fallen_text, hub_shops_text, hub_bestiary_text — dead until wired), art 36 pet icons at 128px.
+Hub publish 73 carries H91 party-panel text wiring. Security gate PASS (el()-only, cleanName().trim().slice(),
+defensive typeof on all PP_TEXT properties, hardcoded fallbacks, no innerHTML).
+PROGRESS.md +5/-0 from content C-334 merge. Art merge +371/-0 (36 pet icon PNGs + tool script + docs).
+Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 3 new keys (+3).
+Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
+hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
+unique_intros_alt.

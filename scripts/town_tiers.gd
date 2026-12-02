@@ -241,6 +241,7 @@ func changes(a: int, b: int) -> Array:
         if rw is Array and (rw as Array).size() >= rb and rw[rb - 1] is Dictionary:
             out.append({"kind": "roads", "id": "roads", "tier": rb, "name": String(rw[rb - 1].get("name", "")),
                 "crier": String(rw[rb - 1].get("crier", "")), "mesh": ""})
+    # S250: wall_works (C-279) — gate, tower; same 1/5/9 shape, 2 features
     # S205: street_works (C-281) and market_works (C-282) — clock-tier, no mesh, founding silent
     # S206: craft_works (C-283) and garrison_works (C-284) — same shape
     # S207: harbour_works (C-285) — crane, chandlery, wharf, boathouse
@@ -249,7 +250,7 @@ func changes(a: int, b: int) -> Array:
     #       tavern_works (C-293) — brew_house, bench_yard, skittle_alley, smokehouse
     # S215: keep_works, mill_works, homes_works (C-294) — 12 features, same 1/5/9 shape
     # S216: sites_works + specials_works (C-295) — 8 features, same 1/5/9 shape
-    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works", "keep_works", "mill_works", "homes_works", "sites_works", "specials_works"]:
+    for works_key in ["wall_works", "street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works", "keep_works", "mill_works", "homes_works", "sites_works", "specials_works"]:
         var wd = tb.get(works_key, {})
         if not (wd is Dictionary):
             continue

@@ -1,3 +1,32 @@
+## TTN#55 — Team Lead Merge Run — 1 Dec 2026 ~22:00 CT
+
+### Merges (6)
+- 5f921181 Merge laptop: S250 wall_works + SUPERVISOR CORRECTION to WORK_PLAN
+- 9a550c99 Merge hub: H85 standing check (PRIORITY 4 quest accept already complete)
+- 8d57b063 Merge content: C-327 hub_action_text dict (155 lines action queue copy)
+- f0d678ee Merge art: 140 gear icons (107 weapons + 33 armour) at 256px
+- bc1dba00 Merge chatbot: B288 six HUB_DONE announcement pools + HUB_KIND_POOL mapping
+- 33c9deca Merge HUD: U275 target level in progress note + U276 stand-down
+
+### Dead Data
+9 unreferenced keys (+1 hub_action_text from C-327). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob da3c8a201026 on all 7 refs.
+
+### Hub Publish
+No publish needed — delta is NOTES.md only (H85 internal doc). Hub publish stays at 67.
+
+### Art Verification
+Weapon icon (w_arcane_almoners_mace.png, 49KB): blue-grey mace, spiked pommel, transparent PNG.
+Armour icon (a_bellwright_mail.png, 56KB): mail chest piece, shoulder pauldrons, consistent style.
+140 PNGs verified: PNG magic valid, 26-59KB range, 256px.
+
+### Notes
+- Stash created for supervisor's sup WC changes, dropped after merge
+- PROGRESS.md conflict resolution: kept BOTH sides, +26 from merges
+- WORK_PLAN.md conflicts on all 6 merges: supervisor correction taken first, then HEAD
+
 ## TTN#52 (18:58 CT 1 Dec) - TEAM LEAD: 6 merged, hub publish 65, dead-data 6
 - Merged laptop ort S247: enlist + hero wired into hub_actions.gd KINDS/translate/decide. Enlist bypasses hero-existence check. PROGRESS.md conflict resolved (kept both sides, 0 lines lost). +13/-4 in scripts/hub_actions.gd.
 - Merged hub ort H82: action queue UI — Accept buttons on quest board and starter quests (el() only), Enlist button on hero card when no hero. questQueueAccept + hubQueueEnlist module-level functions. +126/-3 in web/. Cache-bust style.css v27, app.js v39.
@@ -28001,6 +28030,17 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
 
+
+---
+
+## U275
+2026-12-01T20:59:49-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - progress bar toward next tier.
+**Finding**: the 12-cell tier bar (earned cells teal, current cell gold by fraction) has been in the Chronicle town band since U217; the WORK_PLAN NEXT line was stale. Remaining gap was the right-end note, "N to go", which never said which level the bar fills toward.
+**What**: hud_dock.gd `_town_band`: note now reads "N to LV n+1" ("TOWN FULL" when maxed, unchanged). 1 line. Name/caption step-down logic already measures the note, so the caption still outranks it.
+**Gates**: headless --quit-after 300: 0 SCRIPT ERROR / Parse Error. Windowed U274 sweep (LV 5/8/12 x 100/125/150%): 9 renders written. Looked at LV8 150% (worst case: long caption, narrowest bar) and LV5 100%: "108 to LV 9" fits, caption intact, bar cells readable. GLB import errors in the sweep log are W2's missing .godot import cache, not script errors.
+**Not mine / for owners**: none. Team lead: please re-point WORK_PLAN HUD NEXT (bar is done).
+
 ### C-326 | 2026-12-01T20:25:12-06:00
 **Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took HUD and hub next items in lane (town growth text).
 - data/lore_lines.json: +growth_progress (HUD tier progress bar copy, toward[11] from growth_tiers names), +hub_party_text (hub inventory/party viewer copy), +_note_c326.
@@ -28019,3 +28059,18 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **HUD note**: Nothing new (stood down, 0 unmerged).
 **PROGRESS.md**: 28008→present lines (+entry). Integrity: +17/-0 from content merge.
 **Result**: 4 merges, 1 publish. Main at d5a494d4. Gates green.
+
+### C-327 | 2026-12-01T21:3x CT
+**Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took the hub's next piece in lane (hub action queue copy).
+- data/lore_lines.json: +hub_action_text (group names, status words and hints, buttons, confirm prompts for specialize/respec/reroll/sell, queue-full/sign-in/game-off states, and label/hint/queued/done/refused for every hub_actions.gd KIND plus quest_accept), +_note_c327.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_action_text in place of hardcoded KINDS labels and STATUS_TXT in web/app.js. Nothing wired by content.
+---
+
+## U276 (STAND-DOWN)
+2026-12-01T21:55:36-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - "progress bar toward next tier".
+**Finding**: already shipped. 12-cell tier bar since U217; note reads "N to LV n+1" since U275 (merged TTN#54). The WORK_PLAN HUD NEXT line is stale - team lead please re-point it.
+**Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
+**Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
+**For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.

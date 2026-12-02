@@ -23544,5 +23544,159 @@
     "section_party": "Party",
     "hint_actions": "Wear, dye and sell actions go through the clerk. The game confirms in chat."
   },
-  "_note_c326": "C-326 / HUD + hub copy. growth_progress = copy for the HUD progress bar toward the next town tier (HUD U-next): label, percent, to_go, almost[3], just_reached, slipping, at_top, stalled, and toward[11] (one per level 1-11, next tier name taken from growth_tiers.tiers, plus a plain one-line want). Tokens: {tier} {pct} {n}. hub_party_text = hub inventory/party viewer copy (hub PRIORITY 3): titles, empty states, tags, snapshot states. Tokens: {n} {max}. READ BY: HUD progress bar and hub party/pack view when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count."
+  "_note_c326": "C-326 / HUD + hub copy. growth_progress = copy for the HUD progress bar toward the next town tier (HUD U-next): label, percent, to_go, almost[3], just_reached, slipping, at_top, stalled, and toward[11] (one per level 1-11, next tier name taken from growth_tiers.tiers, plus a plain one-line want). Tokens: {tier} {pct} {n}. hub_party_text = hub inventory/party viewer copy (hub PRIORITY 3): titles, empty states, tags, snapshot states. Tokens: {n} {max}. READ BY: HUD progress bar and hub party/pack view when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count.",
+  "hub_action_text": {
+    "title": "Ask the Town",
+    "subtitle": "Your requests go to the clerk. The town answers when the game is running.",
+    "groups": {
+      "Hero": "Hero",
+      "Party": "Party",
+      "Quests": "Quests",
+      "Gear": "Gear",
+      "Shop": "Shop"
+    },
+    "status": {
+      "queued": "Waiting for the town",
+      "done": "Done",
+      "refused": "Refused",
+      "expired": "Expired"
+    },
+    "status_hint": {
+      "queued": "The clerk has your request. The game picks it up when it next counts.",
+      "done": "The town did it. The chat has the word.",
+      "refused": "The town said no. The chat line says why.",
+      "expired": "Nobody answered in time. Ask again when the game is running."
+    },
+    "buttons": {
+      "send": "Send request",
+      "sending": "Sending...",
+      "confirm": "Yes, send it",
+      "cancel": "Never mind",
+      "clear": "Clear finished"
+    },
+    "confirm_prompt": {
+      "specialize": "A path is chosen once and for good. Send it?",
+      "respec": "Your points are undone and dealt again. Send it?",
+      "reroll": "The old hero is set aside for a new one. Send it?",
+      "sell": "Sold is sold. Send it?"
+    },
+    "sent": "Sent. The clerk has it.",
+    "queue_full": "You have {n} requests waiting for the town. Let some finish first.",
+    "wait_a_moment": "Slow down. One request at a time.",
+    "empty_queue": "You have no requests waiting.",
+    "game_off": "The game is not running. Requests wait until it is.",
+    "game_on": "The town is listening.",
+    "signed_out": "Sign in to send requests. Reading the hub needs no sign-in.",
+    "needs_hero": "You have no hero. Enlist first.",
+    "bad_name": "That name does not look right. Check it and try again.",
+    "kinds": {
+      "enlist": {
+        "label": "Enlist",
+        "hint": "Raise a hero and take a place in Bellmire.",
+        "queued": "Your name is with the clerk.",
+        "done": "You are enlisted. Welcome to Bellmire.",
+        "refused": "You are already enlisted, or the roll is closed."
+      },
+      "hero": {
+        "label": "Look at your hero",
+        "hint": "Ask the town to read out your hero.",
+        "queued": "The clerk is looking you up.",
+        "done": "The town has read out your hero.",
+        "refused": "The town has no hero under your name."
+      },
+      "wear": {
+        "label": "Wear an item",
+        "hint": "Put a carried item on. It must fit the slot.",
+        "queued": "The armoury hears you.",
+        "done": "The item is on.",
+        "refused": "That will not go on. Wrong slot, wrong rank, or not carried."
+      },
+      "dye": {
+        "label": "Dye an item",
+        "hint": "Colour a worn item from a dye you carry.",
+        "queued": "The dyer has your cloth.",
+        "done": "The dye has taken.",
+        "refused": "No dye, or nothing worn to colour."
+      },
+      "sell": {
+        "label": "Sell an item",
+        "hint": "Sell a carried item to the Store.",
+        "queued": "The Store has your offer.",
+        "done": "Sold. The coin is in your purse.",
+        "refused": "The Store will not buy that."
+      },
+      "buy": {
+        "label": "Buy from the Store",
+        "hint": "Spend coin on what the road needs.",
+        "queued": "The Store has your order.",
+        "done": "Bought. It is in your pack.",
+        "refused": "Not enough coin, or the pack is full."
+      },
+      "respec": {
+        "label": "Respec",
+        "hint": "Undo your points and deal them again.",
+        "queued": "The clerk has your request.",
+        "done": "Your points are dealt anew.",
+        "refused": "Not now. You cannot respec on the road."
+      },
+      "reroll": {
+        "label": "Reroll",
+        "hint": "Set your hero aside and raise another.",
+        "queued": "The clerk has your request.",
+        "done": "A new hero stands where the old one did.",
+        "refused": "The town will not reroll that hero."
+      },
+      "specialize": {
+        "label": "Specialize (once, for good)",
+        "hint": "Choose a path. It cannot be changed.",
+        "queued": "The path is with the clerk.",
+        "done": "The path is chosen.",
+        "refused": "You cannot take that path yet, or you already have one."
+      },
+      "party_invite": {
+        "label": "Invite to your party",
+        "hint": "Ask another hero to ride with you.",
+        "queued": "Your invitation is on its way.",
+        "done": "The invitation is sent.",
+        "refused": "No such hero, or your party is full."
+      },
+      "party_join": {
+        "label": "Join a party",
+        "hint": "Ask a leader for a place in their party.",
+        "queued": "The leader has your name.",
+        "done": "You have joined the party.",
+        "refused": "No such leader, or the party is full."
+      },
+      "party_leave": {
+        "label": "Leave your party",
+        "hint": "Step out of your party and ride alone.",
+        "queued": "The clerk has your request.",
+        "done": "You ride alone.",
+        "refused": "You are not in a party."
+      },
+      "quest_accept": {
+        "label": "Accept a quest",
+        "hint": "Take a note down from the board. One at a time.",
+        "queued": "The clerk has your name on the note.",
+        "done": "The note is yours.",
+        "refused": "You hold a note already, or it is above your rank."
+      }
+    },
+    "rows": {
+      "waiting_one": "1 request waiting.",
+      "waiting_n": "{n} requests waiting.",
+      "recent": "Your recent requests",
+      "nothing_recent": "Nothing yet. Send a request above.",
+      "ago_just_now": "just now",
+      "ago_minutes": "{n} min ago",
+      "ago_hours": "{n} h ago"
+    },
+    "errors": {
+      "network": "The town could not be reached. Try again soon.",
+      "timeout": "The town took too long. Try again.",
+      "denied": "The clerk would not take that.",
+      "unknown": "Something went wrong. Nothing was sent."
+    }
+  },
+  "_note_c327": "C-327 / hub copy. hub_action_text = copy for the hub action queue (hub H82 / quest-accept UI): group names, status words and hints (queued, done, refused, expired), button labels, confirm prompts for the four irreversible kinds, queue-full and sign-in states, and one block per hub_actions.gd KIND (enlist, hero, wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join, party_leave) plus quest_accept: label, hint, queued, done, refused. Tokens: {n}. The hub today hardcodes its KINDS labels and STATUS_TXT in web/app.js; this block is the content-owned copy for them. READ BY: hub action queue (web/app.js) when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count."
 }

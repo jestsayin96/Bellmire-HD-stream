@@ -20,7 +20,8 @@ BDIR = os.path.join(REPO, "assets", "buildings")
 ICON = os.path.join(REPO, "assets", "icons", "buildings")
 RDIR = os.path.join(REPO, "renders", "art", "building_icons")
 os.makedirs(ICON, exist_ok=True); os.makedirs(RDIR, exist_ok=True)
-TYPES = ["well", "inn", "hall", "barracks", "granary", "chapel", "stables", "guild", "bathhouse", "mage_tower", "market"]
+TYPES = ["well", "inn", "hall", "barracks", "granary", "chapel", "stables", "guild", "bathhouse", "mage_tower", "market",
+         "house_a", "house_b", "house_c", "house_d", "mine", "sawmill", "watermill", "windmill", "workshop", "wall"]
 if ONLY: TYPES = ONLY.split(",")
 KIT_TEX = {"MI_Brick": "T_Brick_BaseColor.png", "MI_Plaster": "T_Plaster_BaseColor.png",
            "MI_RockTrim": "T_RockTrim_BaseColor.png", "MI_RoundTiles": "T_RoundTiles_BaseColor.png",
@@ -171,6 +172,9 @@ for ri, row in enumerate(sheet_rows):
         y, x = ri * cell + 4, ci * cell + 4
         al = up[..., 3:4]
         sheet[y:y + 64 * S, x:x + 64 * S, :3] = up[..., :3] * al + sheet[y:y + 64 * S, x:x + 64 * S, :3] * (1 - al)
-write_png(os.path.join(RDIR, "_sheet_%s.png" % ("all" if not ONLY else "part")), sheet)
-json.dump(report, open(os.path.join(RDIR, "report.json"), "w"), indent=1)
+write_png(os.path.join(RDIR, "_sheet_%s.png" % ("all" if not ONLY else ONLY.replace(",", "_")[:40])), sheet)
+_rp = os.path.join(RDIR, "report.json")
+_old = json.load(open(_rp)) if os.path.exists(_rp) else {}
+_old.update(report)                      # --only runs MERGE, never drop the other types
+json.dump(_old, open(_rp, "w"), indent=1)
 print("BUILDINGICONS OK", len(report))

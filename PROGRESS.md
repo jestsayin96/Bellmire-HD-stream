@@ -28232,3 +28232,13 @@ Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 
 Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
+
+## 2026-12-02T05:58:35-06:00 TL-74 (3 merges, hub publish 74, dead data 11)
+3 lanes merged into main: hub H92 (equipment text wiring — hub_equipment_text ×140 into gear slot displays),
+HUD U283 (stand-down, no code changes), chatbot (plan sync merges only).
+Hub publish 74 carries H92 equipment text wiring. Security gate PASS (el()-only, cleanName().trim().slice(0,60),
+ctrlStrip on display name, defensive typeof on EQ_TEXT, hardcoded {} fallback, no innerHTML).
+PROGRESS.md +11/-0 from HUD merge. Hub H92 +41/-3 (app.js, index.html, style.css, NOTES.md).
+Dead data at 11 (was 12): hub_equipment_text WIRED by H92 (−1).
+Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text, hub_fallen_text,
+hub_party_text, hub_shops_text, lord_intros_alt, onramp, shadow_hall, unique_intros_alt.

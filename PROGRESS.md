@@ -28525,3 +28525,14 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 - Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
 - Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
 - Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+
+## U293 (HUD, 2026-12-02 17:03 -0600) - growth_progress wired into the town band, gated by caption fit
+- ui_theme.gd: growth_text() (cached lore_lines.json growth_progress) + pure growth_pct(frac, maxed) (floor, 0..99; 100 only when maxed).
+- hud_dock.gd band: note leads with the percent ("63%  19 to LV 5") ONLY when the tier caption still fits at the 72% floor beside it.
+- First try (always prepend) elided the LV8 caption to "A GUARD ON..." at 150% - rejected; caption outranks the percent.
+- Gates: headless --quit-after 300 = 0 SCRIPT ERROR / 0 Parse Error (only pre-existing missing .godot import cache for town_*.glb in W2).
+  Windowed tools/_u293_host.tscn sweep LV5/8/12 x 100/125/150 = 9 PNGs (renders/u293_*). Looked at LV8@150 (worst) and LV5@100.
+- HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
+  The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
+- P3 dropbag.gd still not in tree - bag timer not started.

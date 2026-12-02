@@ -315,6 +315,27 @@ static func town_captions() -> Dictionary:
 					_captions["short"] = g["card_short"]
 	return _captions
 
+## U293 (supervisor TL-86): the content writer's growth_progress dict (data/lore_lines.json), cached. {} when the file or key is
+## missing, so the band keeps its plain note. The pure helper below turns the band's fraction into the viewer-facing percent.
+static var _growth: Dictionary = {}
+static var _growth_loaded := false
+static func growth_text() -> Dictionary:
+	if not _growth_loaded:
+		_growth_loaded = true
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f != null:
+			var j: Variant = JSON.parse_string(f.get_as_text())
+			if j is Dictionary and (j as Dictionary).get("growth_progress") is Dictionary:
+				_growth = (j as Dictionary)["growth_progress"]
+	return _growth
+
+## PURE: the whole-number percent through the current tier. Never 100 until the tier is actually reached (floor, clamped 0..99);
+## a maxed town is 100. Used for the band's note ("63%  19 to LV 5").
+static func growth_pct(frac: float, maxed: bool) -> int:
+	if maxed:
+		return 100
+	return clampi(int(floorf(frac * 100.0)), 0, 99)
+
 ## L65.2 CHROME: the one panel frame. kind: "parch" (light) or "plate" (dark).
 static func frame(kind := "parch", margin_h := SP_3, margin_v := SP_2) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()

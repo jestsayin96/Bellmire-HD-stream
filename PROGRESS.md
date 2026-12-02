@@ -1,3 +1,37 @@
+## TTN#81 — Team Lead Merge Run — 2 Dec 2026 ~10:58 CT
+
+### Merges (6)
+- 728c37ea (ff) Hub: H97 tokenize 5 hardcoded hex colours + 6 missing watch overrides
+- f5efa1a2 (ort) Laptop: S262 chimney smoke for L4+ houses + lock release
+- 25a047cf (ort) Content: C-337 +52 disaster variant lines across 13 disasters
+- 06a6ac53 (ort) Art: RESTORE 36 pet icons lost in TL-73 (72 PNGs + doc + generator + report)
+- 5a46a07b (ort) HUD: gate log doc (HUD_GATE_LOG.md, +9 lines)
+- 1dc08eec (ort) Chatbot: merge-only (plan syncs, no file diff)
+
+### Dead Data
+19 unreferenced keys (unchanged from TL-80). 5 guards PASS.
+248 total keys, 122 _note, 12 _source across 16 data files.
+C-337 adds _note_c337 (excluded from count). 0 unreferenced asset dirs.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+
+### Hub Publish
+Hub publish 79: H97 tokenize hex colours + 6 watch overrides.
+gh-pages b8976dbf→8d18c7b0, tree be30ed4a.
+Post-verify PASS (ancestor, tree match). Security gate PASS (el() 867, innerHTML 17 page-owned, eval 0, Function 0, CSP strict).
+
+### Unpublished Delta
+36 pet icon PNGs in assets/icons/pets/ on main — NOT on hub icons/ or gh-pages (hub needs to copy + wire).
+65 building icon PNGs in assets/icons/buildings/ — same (on main, not on gh-pages).
+452 non-web files on hub not on gh-pages (docs/art, tools/art, assets, scripts, data — expected).
+Icons on hub and gh-pages: 1130 each (match).
+
+### Notes
+- PROGRESS.md conflict on content merge: kept BOTH sides, stripped 3 markers, 0 content lines lost
+- Lock discipline: game build :19-:27 and :19-:32 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
+- No prompt changes. No Twitch test. No items broken.
+
 ## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
 
 ---

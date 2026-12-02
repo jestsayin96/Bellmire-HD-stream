@@ -1,3 +1,33 @@
+## TTN#75 — Team Lead Audit Run — 2 Dec 2026 ~11:58 CT
+
+### Merges (0)
+No new lane commits since TL-74. All branches already merged.
+
+### Reconciliation
+Main ff to laptop (bb330e23→0091a219). Laptop merged origin/main (TL-74 plan sync).
+Both pushed. laptop = main = 0091a219.
+
+### Dead Data
+11 unreferenced keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_fallen_text, hub_shops_text, hub_bestiary_text). All in lore_lines.json. 5 guards PASS.
+No movement since TL-74 (hub_equipment_text wired by H92 at TL-74).
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD.
+
+### Hub Publish
+Not needed. Hub publish 74 still current. No new hub commits.
+
+---
+
+## S257 — Freeze Audit — 2 Dec 2026 ~06:07 CT
+
+06:16:52-06:00
+**Item**: Freeze audit (TAKE THIS NEXT: stand ready, town visual stack complete through T4)
+**What**: Fetched origin, no new commits. Headless parse gate RC=0, 0 SCRIPT ERROR, 0 Parse Error. All order-of-work items verified complete: death model (S161 corpse run), action-queue polling (S169 hub_actions.gd), snapshot frequency (S168 15 s), party_frames MAX_ROWS (S168 Roster.PARTY_CAP), solo_ask (S168 town.gd:6517). Freeze holds — interactive-layer only. No code changes.
+**Gates**: parse 0 errors (RC=0). No push (no changes).
+
+---
+
 ## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
 
 ### Merges (3)

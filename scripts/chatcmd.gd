@@ -1516,11 +1516,51 @@ const HUB_DONE := {
         "[Hub] %s sold to the counter on the hub.",
         "[Hub] %s sold a piece on the hub.",
     ],
+    "buy": [
+        "[Hub] %s bought at the counter on the hub.",
+        "[Hub] %s bought from the counter on the hub.",
+        "[Hub] %s paid at the counter on the hub.",
+    ],
+    "dye": [
+        "[Hub] %s dyed their kit on the hub.",
+        "[Hub] %s changed colours on the hub.",
+        "[Hub] %s took a new dye on the hub.",
+    ],
+    "respec": [
+        "[Hub] %s took a new calling on the hub.",
+        "[Hub] %s changed calling on the hub.",
+        "[Hub] %s turned to a new calling on the hub.",
+    ],
+    "reroll": [
+        "[Hub] %s began again on the hub.",
+        "[Hub] %s started over on the hub.",
+        "[Hub] %s rolled a new hero on the hub.",
+    ],
+    "specialize": [
+        "[Hub] %s chose a path on the hub.",
+        "[Hub] %s took a path on the hub.",
+        "[Hub] %s picked a path on the hub.",
+    ],
+    "party": [
+        "[Hub] %s sent word to a party on the hub.",
+        "[Hub] %s dealt with a party on the hub.",
+        "[Hub] %s moved in a party on the hub.",
+    ],
+}
+
+## B288: the game's queue names its actions by KIND (hub_actions.gd KINDS), and the pools above are
+## keyed by announcement. This table is the join, so the game build can pass the raw kind and get
+## the right pool: wear shares equip, quest_accept shares quest, the party_* kinds share party.
+## Anything absent says nothing, as before. hero is never announced - it only reads a sheet.
+const HUB_KIND_POOL := {
+    "wear": "equip", "quest_accept": "quest", "party_invite": "party", "party_join": "party",
+    "party_leave": "party",
 }
 
 ## the line for one finished hub action; "" when the viewer's name or the action leaves nothing
 static func hub_line(viewer: String, action: String) -> String:
-    var pool: Variant = HUB_DONE.get(action.strip_edges().to_lower(), [])
+    var kind := action.strip_edges().to_lower()
+    var pool: Variant = HUB_DONE.get(String(HUB_KIND_POOL.get(kind, kind)), [])
     var who := safe_word(viewer)
     if who == "" or typeof(pool) != TYPE_ARRAY or (pool as Array).is_empty():
         return ""

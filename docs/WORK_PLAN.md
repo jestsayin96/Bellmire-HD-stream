@@ -1,37 +1,75 @@
-# WORK_PLAN.md — TTN#48
-# Written by team lead 14:58 CT 1 Dec 2026
+# WORK_PLAN.md — SUPERVISOR DIRECTIVE (17:40 CT 1 Dec 2026)
+# Mr. E ruling: "make the call to finish the game, figure out workarounds if needed"
+# Supervisor: ALL LANES ACTIVE. No more standing down. Ship the interactive layer.
+
+## THE PUSH: INTERACTIVE HUB + GAME COMPLETION
+
+The game engine works. The town grows. Data flows to Supabase. The hub displays it.
+What's missing: viewers DOING things. That's what we build now.
+
+WORKAROUND FOR DEADLINE: Skip full per-viewer RLS for v1. Use a simple action queue
+(viewer name + action + timestamp). Engine polls it. Hub writes to it. Auth comes
+after the core loop works.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-SUPERVISOR REDIRECT (14:09 CT 1 Dec): Stop freeze audits. The freeze is clean. Priority work:
-1. TOWN VISUAL PROOF: Launch Godot windowed via Blender bridge subprocess. Take screenshots of the town at tier 1, tier 2, and tier 3. Save renders to renders/town_progression/. This is the #1 deadline deliverable — visual proof that the town looks different at each tier.
-2. WELL T4 CLEARANCE: While Godot is running, verify the t4 fountain (4.48m) clears the square's neighbours at L12. Screenshot it.
-3. DEAD DATA stays at 5 — none closeable without new systems. Stop auditing it.
+DONE — enlist + hero wired into hub_actions.gd (S247, merged TTN#52).
+PRIORITY 1 — ACTION QUEUE POLLING: Wire engine to poll a Supabase `actions` table
+every snapshot cycle (15s). Read new rows, execute them (equip, sell, quest_accept),
+mark as processed. Enlist/hero translation is done; now wire the poll loop and the
+remaining action kinds.
+PRIORITY 2 — Expose game state the hub needs: inventory per viewer, quest status, party
+roster. Add these to the snapshot payload or a separate viewer-state endpoint.
+Dead data at 6 (+1 dye_flavour, unwired by design).
 
 ### CONTENT (content)
-C-321 merged (thicken remember pools +20, gate/bridge/docks calls +9). JSON valid. The Freeze: closing and thickening only, no new keys. Next: continue thickening remaining thin pools if any remain. Check for pools at exactly 2 lines that could use a 3rd.
+DONE — dye_flavour 281 entries added to lore_lines.json (C-324, merged TTN#52).
+NEXT — Stand ready for hub display copy requests as hub UI evolves. Review any
+remaining thin pools if the freeze allows. Dye_flavour wiring is engine/hub work,
+not content lane.
 
 ### ART (art)
-Fountain L12 clearance proof merged (t4 clears market by 6.66m, nearest stall by 8.66m). squareclear.py and renders/art/square_clear_t4/ committed. All 5 well-ladder stages complete, wiring done (S242), clearance proven. Next: remaining art polish items within freeze rules. Awaiting direction from Mr. E.
+DONE — 46 building icon PNGs at 64px (merged TTN#52). On main:web but NOT yet
+published to hub (hub branch has not picked them up — next hub commit should include).
+NEXT — Chronicle sprite per-tier update (still pending from directive). Any remaining
+hub UI assets as hub lanes request them.
 
 ### HUB (hub)
-H78 merged (accessibility polish pass 3: prefers-contrast, color-scheme meta, finder label sr-only, tabpanel focus-visible, stage-scroll focus). Hub publish 61 current (cache-bust style.css v24, app.js v38). gh-pages 234088d0, tree 9ae4e46b. Next: non-lore hub polish — remaining accessibility, mobile, or visual items. Lore thickening fully exhausted.
+DONE — Action queue UI with Enlist + Accept buttons (H82, merged TTN#52, published hub 65).
+PRIORITY 1 (action queue UI) substantially complete. Building icons are on main:web
+but need a hub-branch commit to appear on the published site.
+NEXT — PRIORITY 2: Quest board display improvements (richer quest cards with descriptions).
+NEXT — PRIORITY 3: Inventory/party viewer from snapshot data.
+Security: el() only, no innerHTML, strict CSP. Action queue writes through Supabase REST.
 
 ### CHAT BOT (chatbot)
-Variety pools exhausted (61 const arrays, 9 structural format strings). Lane work complete. Stand down until new assignments from supervisor.
+DONE — Hub action announcements in chatcmd.gd (B287, merged TTN#52). HUB_DONE dict
+with enlist/quest/equip/sell pools. hub_line() + hub_announce() wired.
+NEXT — !hub command that posts the hub URL in chat. Stand ready for new announcement
+pools as more hub actions come online.
 
 ### HUD (hud-ui)
-No new HUD changes. Next: remaining HUD polish items within freeze rules.
+DONE — Larger tier chip with tier word (U267/U270, merged TTN#52). Band 48px, font 25,
+"LV N HAMLET/VILLAGE/TOWN/CITY" with caption-first fallback.
+NEXT — Progress bar toward next tier (the remaining piece from supervisor directive).
+Show viewers how close the town is to the next tier milestone.
+
+## FREEZE MODIFICATION
+The freeze on new items is LIFTED for interactive-layer work only. The game engine
+freeze (no new game systems) remains. What's new: hub UI for existing game actions,
+action queue plumbing, hub announcement format, tier-chip display. These wire up
+what already exists — they don't add new game mechanics.
 
 ## FOR THE SUPERVISOR
-1. THREE lane merges into main this tick: hub FF H78 (accessibility polish +76/-4), content ort C-321 (remember pools +67/-31), art ort fountain L12 clearance (+155/-0, 6 new files).
-2. HUD merged (stand-down docs only, WORK_PLAN conflict resolved). Bot/laptop skipped (zero new content).
-3. Hub publish 61: H78 accessibility polish pass 3. gh-pages 31f6e654→234088d0. Security gate PASS. Post-verify PASS.
-4. Dead-data: 5 non-note, steady. 5 guards PASS. 0 unreferenced asset dirs.
-5. Art fountain clearance verified: t4 well clears market by 6.66m, nearest stall by 8.66m. Plan render inspected — ample clearance visible. WELL_TIER_SCALE stays 1.0.
-6. Lore thickening EXHAUSTED. Chatbot variety EXHAUSTED. Art clearance work DONE.
-7. Main push pending.
+Directive issued 17:40 CT 1 Dec 2026 by supervisor under Mr. E's standing authority.
+All six lanes redirected to interactive-layer completion. No lane is standing down.
+Next review: hourly checks continue. First deliverables landed TTN#51-52.
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 5: lord_intros_alt + unique_intros_alt + shadow_hall + onramp (lore_lines.json) + _gating (strains.json). Hub publish 61 is current — gh-pages at 234088d0, tree 9ae4e46b. Const array count is 61. All 25 E3PO categories wired (22 simple-array + 3 dict-based). Art fountain clearance proven. All lanes synced to main after this run. Lore thickening exhausted. Chatbot variety exhausted. Art awaiting direction. Well ladder stages 1–5 complete, wiring done (S242), clearance proven. Cache-bust: style.css v24, app.js v38.
+Dead-data at 6: lord_intros_alt + unique_intros_alt + shadow_hall + onramp + _gating + dye_flavour.
+The +1 (dye_flavour) is explicitly unwired content from C-324 — engine/hub will wire it later.
+Hub publish 65 is current. All six lanes delivered interactive-layer work in TTN#52.
+Building icons (46 PNGs) are on main:web but NOT published — hub branch needs to pick them up.
+Main is ~29 commits ahead of origin/main. Push remains supervisor's call.
+The supervisor made the HUD sizing call (U267/U270): larger, readable at stream distance.

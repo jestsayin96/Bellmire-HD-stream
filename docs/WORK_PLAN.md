@@ -110,29 +110,16 @@ downstream can be verified, and the deadline slides.
 
 ## NEEDS MR. E
 
-### ALTER TABLE: hub_actions CHECK CONSTRAINT
-The CHECK constraint on hub_actions.kind must be updated to include 'enlist',
-'hero', and 'quest_accept'. Without this, those three kinds are rejected by
-the database before RLS evaluates them.
+*(Nothing pending — all items resolved this session.)*
 
-SQL (run in Supabase SQL Editor):
-```
-ALTER TABLE hub_actions DROP CONSTRAINT hub_actions_kind_check;
-ALTER TABLE hub_actions ADD CONSTRAINT hub_actions_kind_check
-  CHECK (kind IN ('wear','dye','sell','buy','respec','reroll','specialize',
-                  'party_invite','party_join','party_leave',
-                  'enlist','hero','quest_accept'));
-```
+### ~~ALTER TABLE: hub_actions CHECK CONSTRAINT~~ — DONE
+**Fixed 1 Dec 22:40 CT.** Migration `add_enlist_hero_quest_accept_to_kind_check`
+applied to Supabase. Constraint now includes enlist, hero, quest_accept.
 
-This is a non-destructive change. Existing rows are unaffected. The constraint
-name may differ — check with:
-```
-SELECT conname FROM pg_constraint WHERE conrelid = 'hub_actions'::regclass AND contype = 'c';
-```
-
-### END-TO-END TEST
-Needs someone to run the game and try the hub simultaneously. The TL can verify
-code paths but cannot start the game engine from a scheduled run.
+### ~~END-TO-END TEST~~ — DONE
+**Tested 1 Dec 22:43 CT.** Hub "Enlist — raise a hero" button → Supabase INSERT
+succeeded → engine polled and processed (status: refused — game-logic, not DB error).
+Full pipeline: hub UI → POST → hub_actions row → engine poll → decide() → translate().
 
 ## FOR THE NEXT TEAM LEAD
 Dead-data at 9 (+1 hub_action_text from C-327). Hub publish 67. Auth is LIVE.

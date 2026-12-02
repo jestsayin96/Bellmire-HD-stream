@@ -27983,3 +27983,20 @@ Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 d
 offfloor/delve_test RC 0 no verdict (known pattern). Stale Chronicle in progression screenshots is
 a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Result**: 0 code changes. Gates green. Merge commit 445a27cd.
+
+## C-325 (19:3x CT 1 Dec) - CONTENT: hub display copy, quest_starters 8 -> 16
+- Row: TTN#52 CONTENT -> stand ready for hub display copy; hub NEXT is richer quest cards. Took the thin live pool the hub will read first.
+- data/lore_lines.json quest_starters: +8 starters (qs_dry_the_lane, qs_load_the_barge, qs_sweep_the_flue, qs_clear_the_race, qs_drill_the_watch, qs_file_the_rolls, qs_stoke_the_boiler, qs_nail_the_wards), levels 7-12, each tied to a real works feature. Shape {name, desc, reward_text, level_req, works}. Descs under 100 chars, plain, no floor counts.
+- _note_c325 added (note key, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and entries unchanged.
+- Wiring: hub reads quest_starters.<id> into quest cards (name, desc, reward_text; offer when town level >= level_req). Nothing wired by content.
+### T-TTN#53 | 2026-12-01T20:14:11-06:00
+**Item**: Hourly team-lead merge/publish run (TTN#53)
+**Merges**: 3 fast-forward merges into main:
+  1. content C-325 (quest_starters 8→16, +8 new starters levels 7-12) — 93f2a20d
+  2. art chronicle tier thumbs (town_t1/t2/t3 at 320×160 + _sm at 128×64, 6 PNGs + verify.json) — b4672593
+  3. hub H83 (quest board display: qb-card layout, QUEST_CAT_ICON, REWARD_BAND_LABEL, works icons, descs) — 50c9ea21
+**Hub publish 66**: gh-pages 67d349a3, tree bd01afa8f02f. 53 new files (46 building icons + 6 chronicle thumbs + verify.json). style.css v28, app.js v39. 4 assertions PASS, post-verify PASS.
+**Screenshot verify**: mock=chronicle renders all tabs, state=empty honest, state=fail honest. Hostile XSS in phase/weather renders as text. Security gate PASS.
+**Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
+**PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
+**Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.

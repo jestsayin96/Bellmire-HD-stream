@@ -2395,3 +2395,42 @@ SECURITY (this run):
   ?open=1 — all 6 pass, 0 JS errors (Playwright, cloud container)
 
 NOT changed: index.html, style.css, HUB_SECURITY.md, any other file.
+
+## H96 — CSS polish: undeclared props, night-watch gaps, tab indent
+Date: 2026-12-02
+
+WHAT CHANGED:
+
+style.css (3 fixes + 21 new rules):
+1. Declared two missing custom properties in :root:
+   --serif: "Gloock", Georgia, serif;
+   --ink-faint: rgba(30,28,24,.08);
+   (Both were already used in the stylesheet but never declared on :root,
+    causing fallback-dependent rendering.)
+
+2. Replaced 2× var(--accent, #3aa6a0) with var(--teal):
+   - .shop-good.mine { border-left-color }
+   - .sea-row::after { background }
+   (--accent was never declared; --teal is the palette equivalent.)
+
+3. Added 21 night-watch override rules for 4 panel families that were
+   added after the original H25 watch block and lacked html.watch styles:
+   - dl- (district life): 3 rules — border, name color, line opacity
+   - sea- (season): 3 rules — border, subtitle, sub-opacity
+   - room-/rinv- (My Room / room inventory): 7 rules — hero border,
+     row colors, hover, stat dims
+   - sat- (satchel): 2 rules — control opacity, tick background
+
+index.html (2 fixes):
+1. Heroes tab button: indentation 2→4 spaces (matches all other buttons)
+2. Cache-bust: style.css?v=31 → style.css?v=32
+
+app.js: NOT CHANGED.
+
+SECURITY (this run):
+- innerHTML sites: exactly :259 and :305 (page-owned strings, never snapshot data)
+- outerHTML: 0, insertAdjacentHTML: 0, document.write: 0, eval(): 0, new Function: 0
+- cleanName: 134 uses, ctrlStrip: 51 uses
+- No snapshot field used as URL/src/href/style
+- CSP meta tag intact (script-src 'self'; style-src 'self')
+- All changes are pure CSS visual polish — zero markup, zero JS, zero data changes

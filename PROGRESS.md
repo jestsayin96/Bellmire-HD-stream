@@ -1,3 +1,19 @@
+## TTN#52 (18:58 CT 1 Dec) - TEAM LEAD: 6 merged, hub publish 65, dead-data 6
+- Merged laptop ort S247: enlist + hero wired into hub_actions.gd KINDS/translate/decide. Enlist bypasses hero-existence check. PROGRESS.md conflict resolved (kept both sides, 0 lines lost). +13/-4 in scripts/hub_actions.gd.
+- Merged hub ort H82: action queue UI — Accept buttons on quest board and starter quests (el() only), Enlist button on hero card when no hero. questQueueAccept + hubQueueEnlist module-level functions. +126/-3 in web/. Cache-bust style.css v27, app.js v39.
+- Merged hud-ui ort U267/U270: band height 40→48px, font 21→25, level plate shows "LV N TIER_WORD" with caption-first fallback at 150%. New ui_theme.town_tier_word(). Stand-down docs. +58/-10 in scripts/.
+- Merged content ort C-324: dye_flavour dict in lore_lines.json — 282 entries (281 dyes + _note), max 47 chars each. No code wired (by design). +284/-0 in data/.
+- Merged art ort: 46 building icon PNGs at 64px from shipped .glb files. 11 types × tiers. PNG magic verified, 5-6KB each. +46 files in assets/icons/buildings/ and web/icons/buildings/.
+- Merged chatbot ort B287: hub action announcements — HUB_DONE dict (enlist/quest/equip/sell pools), hub_line() + hub_announce() in chatcmd.gd. +28/-0 in scripts/, +4 in docs/.
+- PROGRESS.md conflict: 1 conflict block (laptop vs main), kept both sides, stripped 6 markers, 0 content lines lost.
+- Hub publish 65: H82 action queue UI. gh-pages 2ef57c3a→6a3008b3, tree d79e3b79. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() only on action buttons, no innerHTML on snapshot values, CSP intact). Screenshot verified.
+- Dead-data: 6 non-note unreferenced (+1 dye_flavour from C-324, explicitly unwired). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 218 keys.
+- Unpublished delta: 46 building icon PNGs on main:web/icons/buildings/ but NOT on origin/hub:web (hub branch has not picked them up yet). Next hub commit should include them.
+- Main ahead of origin/main by ~29 commits. Push remains supervisor's.
+- WORK_PLAN updated with post-interactive-layer TAKE THIS NEXT. All lanes synced after this run.
+
+---
+
 ## C-324
 18:24:41-06:00
 **Item**: TAKE THIS NEXT (content row) - QUEST & INTERACTION DATA, hub display copy

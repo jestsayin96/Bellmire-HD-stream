@@ -1,6 +1,6 @@
-# WORK_PLAN.md — TL RUN 75 (11:58 CT 2 Dec 2026)
-# Audit run. No new lane commits since TL-74.
-# Dead data at 11. Hub publish 74. PROGRESS.md +0/-0.
+# WORK_PLAN.md — TL RUN 76 (05:58 CT 2 Dec 2026)
+# Audit run. No new lane commits since TL-75.
+# Dead data at 11. Hub publish 74. All branches reconciled.
 
 ## TAKE THIS NEXT
 
@@ -40,9 +40,9 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-75
-Audit run. No new lane commits since TL-74. All branches reconciled.
-Main fast-forwarded to laptop (0091a219). Both pushed.
+### STATUS AFTER TL-76
+Audit run. No new lane commits since TL-75. All branches reconciled.
+Main = laptop = c80ddd5d. Both pushed.
 Dead data steady at 11 (all in lore_lines.json). No movement since TL-74.
 Hub publish 74 still current. No new hub commits.
 Security gate PASS (el()-only, cleanName().trim().slice(0,60), ctrlStrip, defensive typeof, no innerHTML).
@@ -68,3 +68,4 @@ H89 quest log SHIPPED. 36 pet icons SHIPPED. 65 building icons SHIPPED.
 S258 freeze audit PASSED. C-334 added hub_fallen_text, hub_shops_text, hub_bestiary_text (dead until wired).
 Hub PRIORITY 1 is fallen/shops/bestiary text wiring.
 No phantom work. No blockers.
+TL-76 audit: quiet. 11 dead keys steady.

@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -219,6 +219,8 @@
     <button type="button" role="tab" id="tab-shops"     data-tab="shops"     aria-controls="shops"     aria-selected="false" tabindex="-1">Shops</button>
     <button type="button" role="tab" id="tab-satchel"   data-tab="satchel"   aria-controls="satchel"   aria-selected="false" tabindex="-1">Satchel</button>
     <button type="button" role="tab" id="tab-bank"      data-tab="bank"      aria-controls="bank"      aria-selected="false" tabindex="-1">Bank</button>
+    <button type="button" role="tab" id="tab-daily"     data-tab="daily"     aria-controls="daily"     aria-selected="false" tabindex="-1">Daily</button>
+    <button type="button" role="tab" id="tab-scout"     data-tab="scout"     aria-controls="scout"     aria-selected="false" tabindex="-1">Scout</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -491,6 +493,26 @@
       <div id="bankBody" role="region" aria-label="Your bank account" tabindex="0"></div>
     </section>
 
+    <!-- Daily Check-in (H104, System 22): streak tracker behind Twitch sign-in.
+         Built by paintDaily() inside roomAtTheInn IIFE with el() only. Text from C-342 hub_daily_text dict.
+         No new hub_actions kind added — game build must close 8-kind backlog first. -->
+    <section class="panel" id="daily" role="tabpanel" aria-labelledby="tab-daily" tabindex="0">
+      <h2 class="title">Daily Check-in</h2>
+      <p class="eyebrow">Come by the hall each day — the ledger keeps count</p>
+      <p class="chatstatus" id="dailyStatus" role="status" aria-live="polite"></p>
+      <div id="dailyBody" role="region" aria-label="Your daily check-in" tabindex="0"></div>
+    </section>
+
+    <!-- Scouting (H104, System 27): send a scout ahead and read the report.
+         Built by paintScout() inside roomAtTheInn IIFE with el() only. Text from C-342 hub_scout_text dict.
+         No new hub_actions kind added — game build must close 8-kind backlog first. -->
+    <section class="panel" id="scout" role="tabpanel" aria-labelledby="tab-scout" tabindex="0">
+      <h2 class="title">Scouting</h2>
+      <p class="eyebrow">A scout goes ahead and reports back</p>
+      <p class="chatstatus" id="scoutStatus" role="status" aria-live="polite"></p>
+      <div id="scoutBody" role="region" aria-label="Your scouting reports" tabindex="0"></div>
+    </section>
+
     <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
@@ -575,6 +597,6 @@
   </div>
 </div>
 
-<script src="app.js?v=48" defer></script>
+<script src="app.js?v=49" defer></script>
 </body>
 </html>

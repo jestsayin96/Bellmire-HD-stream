@@ -20,3 +20,11 @@ Open for Mr. E (unchanged): show a growth_progress line in the band?
 - Gate: godot --headless --quit-after 300 on hud-ui: exit 0, no SCRIPT ERROR / Parse Error. Lock held 12:53:37 -> released 12:54:32 -06:00.
 - Observed (not mine): a resource_loader error backtraced to town.gd:1679 _show_wall_tier <- show_level <- economy.gd:178. Game build owns town.gd.
 - No code changes. Open for Mr. E (unchanged): add a growth_progress line to the band?
+
+
+## U292 - 2026-12-02 14:52-06:00 to 14:53-06:00 - STAND DOWN (docs only)
+- Row: HUD "show dropped-bag retrieval timer when P3 (dropbag.gd) lands". dropbag.gd is still not in the tree (R or W2) - nothing to bind to.
+- Town level / progression display (standing order 1) already ships in the town band (U217 .. U274); no gap found.
+- Headless gate (--quit-after 300): rc 0. SCRIPT ERROR / Parse Error in my seven files: none. Noise: missing .godot/imported scn for town_*.glb (import cache absent in this worktree) and a town.gd:1679 _show_wall_tier trace - not my files, reported to team lead.
+- Lock: RUNNING 14:52:55-06:00, IDLE 14:53:48-06:00 (0:53 held).
+- Open for Mr. E (unchanged): show a growth_progress line in the band?

@@ -1,0 +1,515 @@
+{
+ "when_ct": "28 Nov 2026 20:3x-21:xx CST",
+ "tiers": {
+  "sawmill_t1": {
+   "nave_m": [
+    6.0,
+    4.0
+   ],
+   "storeys": 1,
+   "door_x": 2.0,
+   "roof_shift_y": 0.2,
+   "roof_module_span_y": null,
+   "height_m": 5.9827,
+   "front_line_y_m": -6.0,
+   "dims_m": [
+    8.1947,
+    11.7418,
+    6.3165
+   ],
+   "bounds_lo": [
+    -4.101,
+    -6.8288,
+    -0.0021
+   ],
+   "bounds_hi": [
+    4.0937,
+    4.913,
+    6.3144
+   ],
+   "base_dz_m": -0.0021,
+   "roof_front_edge_y_m": -6.8288,
+   "n_obj": 73,
+   "n_tri": 11799,
+   "n_dress_obj": 21,
+   "n_light_obj": 0,
+   "n_wheel_obj": 0,
+   "n_saw_obj": 7,
+   "n_crib_obj": 5,
+   "n_leanto_obj": 7,
+   "door_leaf_x": [
+    1.9573,
+    3.0728
+   ],
+   "gable_overhang_measured_m": 0.8288,
+   "building_x": [
+    -4.101,
+    4.0937
+   ],
+   "building_y": [
+    -6.8288,
+    4.913
+   ],
+   "wheel_reach_x_m": 0.0,
+   "wheel_reach_y_back_m": 0.0,
+   "wheel_bounds": null,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_sawmill_t1.glb",
+   "glb_bytes": 1410820,
+   "glb_mb": 1.345,
+   "wheel_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 104,
+    "h_floor_derived": 57
+   },
+   "saw_seen_side": {
+    "px": 3386,
+    "h_px": 120,
+    "w_px": 173,
+    "red_on_empty": false,
+    "hero_h_px": 104,
+    "h_floor_derived": 10
+   },
+   "dress_seen_three_quarter": {
+    "px": 1644,
+    "h_px": 74,
+    "w_px": 160,
+    "red_on_empty": false,
+    "hero_h_px": 88,
+    "h_floor_derived": 39
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true
+   },
+   "solidity_front": {
+    "silhouette_px": 63364,
+    "hole_px": 1137,
+    "hole_frac": 0.0176,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.62,
+   "views": {
+    "front": {
+     "opaque_px": 233831,
+     "border_alpha_px": 0,
+     "subject_moved_px": 97537,
+     "hero_moved_px": 5011,
+     "hero_h_px": 122,
+     "hero_w_px": 106
+    },
+    "three_quarter": {
+     "opaque_px": 155905,
+     "border_alpha_px": 0,
+     "subject_moved_px": 60598,
+     "hero_moved_px": 2733,
+     "hero_h_px": 88,
+     "hero_w_px": 83
+    },
+    "side": {
+     "opaque_px": 264375,
+     "border_alpha_px": 0,
+     "subject_moved_px": 112687,
+     "hero_moved_px": 5608,
+     "hero_h_px": 104,
+     "hero_w_px": 271
+    },
+    "back": {
+     "opaque_px": 249305,
+     "border_alpha_px": 0,
+     "subject_moved_px": 94064,
+     "hero_moved_px": 4968,
+     "hero_h_px": 119,
+     "hero_w_px": 139
+    }
+   }
+  },
+  "sawmill_t2": {
+   "nave_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 1,
+   "door_x": 2.0,
+   "roof_module_span_y": [
+    -4.854,
+    4.8288
+   ],
+   "roof_shift_y": 0.0252,
+   "height_m": 8.013,
+   "front_line_y_m": -6.0,
+   "dims_m": [
+    9.6249,
+    12.2788,
+    8.0144
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -6.8288,
+    -0.0017
+   ],
+   "bounds_hi": [
+    5.5,
+    5.45,
+    8.0127
+   ],
+   "base_dz_m": -0.0017,
+   "roof_front_edge_y_m": -6.8288,
+   "n_obj": 159,
+   "n_tri": 16624,
+   "n_dress_obj": 54,
+   "n_light_obj": 0,
+   "n_wheel_obj": 79,
+   "n_saw_obj": 0,
+   "n_crib_obj": 0,
+   "n_leanto_obj": 0,
+   "door_leaf_x": [
+    1.9573,
+    3.0728
+   ],
+   "gable_overhang_measured_m": 0.8288,
+   "building_x": [
+    -4.1249,
+    4.1249
+   ],
+   "building_y": [
+    -6.8288,
+    5.45
+   ],
+   "wheel_reach_x_m": 1.3751,
+   "wheel_reach_y_back_m": 0.0,
+   "wheel_bounds": [
+    [
+     2.9,
+     -2.2755,
+     0.0
+    ],
+    [
+     5.5,
+     2.9,
+     3.44
+    ]
+   ],
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_sawmill_t2.glb",
+   "glb_bytes": 1801648,
+   "glb_mb": 1.718,
+   "wheel_seen_side": {
+    "px": 19528,
+    "h_px": 147,
+    "w_px": 499,
+    "red_on_empty": false,
+    "hero_h_px": 100,
+    "h_floor_derived": 55
+   },
+   "saw_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 100,
+    "h_floor_derived": 10
+   },
+   "dress_seen_three_quarter": {
+    "px": 507,
+    "h_px": 42,
+    "w_px": 61,
+    "red_on_empty": false,
+    "hero_h_px": 82,
+    "h_floor_derived": 36
+   },
+   "wheel_solidity_side": {
+    "silhouette_px": 14960,
+    "hole_px": 10752,
+    "hole_frac": 0.4182,
+    "red_on_empty": false
+   },
+   "wheel_min_hole_frac": 0.3,
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true
+   },
+   "solidity_front": {
+    "silhouette_px": 66129,
+    "hole_px": 1727,
+    "hole_frac": 0.0255,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.22,
+   "views": {
+    "front": {
+     "opaque_px": 224003,
+     "border_alpha_px": 0,
+     "subject_moved_px": 103193,
+     "hero_moved_px": 4139,
+     "hero_h_px": 105,
+     "hero_w_px": 106
+    },
+    "three_quarter": {
+     "opaque_px": 164807,
+     "border_alpha_px": 0,
+     "subject_moved_px": 73240,
+     "hero_moved_px": 2237,
+     "hero_h_px": 82,
+     "hero_w_px": 79
+    },
+    "side": {
+     "opaque_px": 318422,
+     "border_alpha_px": 0,
+     "subject_moved_px": 171292,
+     "hero_moved_px": 5064,
+     "hero_h_px": 100,
+     "hero_w_px": 236
+    },
+    "back": {
+     "opaque_px": 230659,
+     "border_alpha_px": 0,
+     "subject_moved_px": 97501,
+     "hero_moved_px": 3948,
+     "hero_h_px": 106,
+     "hero_w_px": 125
+    }
+   }
+  },
+  "sawmill_t3": {
+   "nave_m": [
+    6.0,
+    12.0
+   ],
+   "storeys": 1,
+   "door_x": 2.0,
+   "roof_module_span_y": [
+    -6.8288,
+    6.8288
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 8.013,
+   "front_line_y_m": -6.0,
+   "dims_m": [
+    9.6249,
+    13.7288,
+    8.0198
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -6.8288,
+    -0.0071
+   ],
+   "bounds_hi": [
+    5.5,
+    6.9,
+    8.0127
+   ],
+   "base_dz_m": -0.0071,
+   "roof_front_edge_y_m": -6.8288,
+   "n_obj": 175,
+   "n_tri": 31858,
+   "n_dress_obj": 52,
+   "n_light_obj": 11,
+   "n_wheel_obj": 79,
+   "n_saw_obj": 0,
+   "n_crib_obj": 0,
+   "n_leanto_obj": 0,
+   "door_leaf_x": [
+    1.9573,
+    3.0728
+   ],
+   "gable_overhang_measured_m": 0.8288,
+   "building_x": [
+    -4.1249,
+    4.1249
+   ],
+   "building_y": [
+    -6.8288,
+    6.8287
+   ],
+   "wheel_reach_x_m": 1.3751,
+   "wheel_reach_y_back_m": 0.0713,
+   "wheel_bounds": [
+    [
+     2.9,
+     0.3108,
+     0.0
+    ],
+    [
+     5.5,
+     6.9,
+     4.64
+    ]
+   ],
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_sawmill_t3.glb",
+   "glb_bytes": 2012660,
+   "glb_mb": 1.919,
+   "wheel_seen_side": {
+    "px": 32916,
+    "h_px": 180,
+    "w_px": 630,
+    "red_on_empty": false,
+    "hero_h_px": 93,
+    "h_floor_derived": 51
+   },
+   "saw_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 93,
+    "h_floor_derived": 9
+   },
+   "dress_seen_three_quarter": {
+    "px": 791,
+    "h_px": 46,
+    "w_px": 41,
+    "red_on_empty": false,
+    "hero_h_px": 79,
+    "h_floor_derived": 35
+   },
+   "wheel_solidity_side": {
+    "silhouette_px": 17316,
+    "hole_px": 19461,
+    "hole_frac": 0.5292,
+    "red_on_empty": false
+   },
+   "wheel_min_hole_frac": 0.3,
+   "light_seen_front": {
+    "px": 590,
+    "h_px": 42,
+    "w_px": 70,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 74843,
+    "hole_px": 3007,
+    "hole_frac": 0.0386,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.24,
+   "views": {
+    "front": {
+     "opaque_px": 246247,
+     "border_alpha_px": 0,
+     "subject_moved_px": 118666,
+     "hero_moved_px": 4174,
+     "hero_h_px": 103,
+     "hero_w_px": 112
+    },
+    "three_quarter": {
+     "opaque_px": 174083,
+     "border_alpha_px": 0,
+     "subject_moved_px": 86274,
+     "hero_moved_px": 2123,
+     "hero_h_px": 79,
+     "hero_w_px": 71
+    },
+    "side": {
+     "opaque_px": 315264,
+     "border_alpha_px": 0,
+     "subject_moved_px": 196976,
+     "hero_moved_px": 4561,
+     "hero_h_px": 93,
+     "hero_w_px": 222
+    },
+    "back": {
+     "opaque_px": 243962,
+     "border_alpha_px": 0,
+     "subject_moved_px": 110985,
+     "hero_moved_px": 3805,
+     "hero_h_px": 104,
+     "hero_w_px": 103
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "free",
+ "why_free": "t2 and t3 are BOTH one storey under the 6xN roof, so both top out at lm_sawmill's own 8.013 m - this family progresses by AREA, power and richness (4 m of store -> 8 m shed + a 3.2 m wheel -> 12 m shed + a 4.4 m wheel + a wagon), not by height. Handing ladder_gate growth='monotonic' would fire on a CORRECT sheet, the way it would on the well's shorter fountain.",
+ "chosen_over": {
+  "granary": "content has written NO tiers for the granary anywhere in town_buildings - no name, crier, plaque or see line - while sites.sawmill carries all three in full. The granary is also not a ladder slot: town.gd's mill district is headed by lm_windmill and instantiates the granary inline as a local barn with no _site registration.",
+  "show_tiers_correction": "town.gd:show_tiers(tier, shop_lv) is the SMITHY'S WEAPON RACK, not a building growth order - it drapes cloth over rack pegs above the town's forge tier. The order is in town_buildings.tier_levels {1:1,2:5,3:9} and growth.gd UNLOCK, and neither names the granary.",
+  "still_open": "landmarks with written tiers and no mesh ladder: lm_windmill, lm_workshop. Sites: mine, range, farm. A strict landmark-before-site reading puts the WINDMILL ahead of any site and the next row should probably say so."
+ },
+ "contract": {
+  "front_line_y_m": -6.0,
+  "door_x_m": 2.0,
+  "door_leaf_x_m": [
+   1.9573,
+   3.0728
+  ],
+  "plot_x_half": 4.1249,
+  "plot_y": [
+   -6.8288,
+   6.8288
+  ],
+  "gable_overhang_m": 0.8288,
+  "why_front_anchored": "town.gd:_build_sawmill derives the lumberjack's work site from the door (_site(door + f*1.4, door - f*0.5)). A door that moved on a tier swap would move the man's work spot and re-cut his path at level-up. So the street wall is fixed at y -6.0 and the shed grows backwards; because the 6xN roof overhangs a constant 0.8288, the roof's front edge is fixed for free on every tier."
+ },
+ "see_through_cap": {
+  "sawmill_t1": 0.62,
+  "sawmill_t2": 0.22,
+  "sawmill_t3": 0.24
+ },
+ "not_meshed_on_purpose": [
+  "the plank stacks and log piles content names on all three tiers - town.gd:_build_sawmill already builds two _timber_stack pyramids, six stumps and 40 pines at runtime, and baking them would double them exactly as baking graves would have doubled the chapel's.",
+  "the stream and the log pond - water is terrain. _build_sawmill places the sawmill off the WEST ROAD, not on a watercourse, while content says 'on the stream': the wheel and flume are meshed, the water is not, and whether the sawmill should move to a bank is a town-layout question for the game build.",
+  "the two sawyers - town.gd spawns townsfolk; what is meshed is the work (log, trestles, frame saw), not the men."
+ ],
+ "sheet": {
+  "path": "renders/art/town/sawmill/_tiers_side_by_side.png",
+  "opaque_px": 354877,
+  "subject_moved_px": 267091,
+  "border_alpha_px": 0,
+  "label_px": {
+   "sawmill_t1": 3032,
+   "sawmill_t2": 3232,
+   "sawmill_t3": 3504
+  },
+  "silhouette": {
+   "sawmill_t1": {
+    "px": 48735,
+    "h_px": 236,
+    "w_px": 332
+   },
+   "sawmill_t2": {
+    "px": 71458,
+    "h_px": 309,
+    "w_px": 375
+   },
+   "sawmill_t3": {
+    "px": 87682,
+    "h_px": 332,
+    "w_px": 427
+   }
+  },
+  "spans": [
+   [
+    "sawmill_t1",
+    0.0,
+    8.195
+   ],
+   [
+    "sawmill_t2",
+    12.695,
+    22.32
+   ],
+   [
+    "sawmill_t3",
+    26.82,
+    36.444
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

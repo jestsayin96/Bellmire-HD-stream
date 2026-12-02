@@ -1,0 +1,1870 @@
+{
+ "verdict": "GREEN",
+ "ok": true,
+ "hero": {
+  "h": 2.45,
+  "w": 1.32,
+  "d": 1.253,
+  "posed": true,
+  "parts": [
+   "Knight_ArmLeft",
+   "Knight_ArmRight",
+   "Knight_Body",
+   "Knight_Cape",
+   "Knight_Head",
+   "Knight_Helmet",
+   "Knight_LegLeft",
+   "Knight_LegRight"
+  ]
+ },
+ "handslot": [
+  -0.491,
+  -0.1069,
+  0.6406
+ ],
+ "cells": 24,
+ "views": [
+  "front",
+  "side",
+  "back"
+ ],
+ "seen_min": 0.15,
+ "vis_min": 900,
+ "min_proving": 2,
+ "show_min": 0.7,
+ "px_per_m": 200.0,
+ "roll_applied_deg": {
+  "crossbow_common": 35.0,
+  "crossbow_uncommon": 35.0,
+  "crossbow_rare": 35.0
+ },
+ "slot_rot_cal": {
+  "crossbow": [
+   "-90",
+   "0",
+   "90"
+  ],
+  "staff": [
+   "0",
+   "0",
+   "90"
+  ]
+ },
+ "laths": [],
+ "floor_breaks": [],
+ "blanks": [],
+ "frame_clips": [],
+ "blind_views": [],
+ "errors": [],
+ "models": {
+  "sword_common": {
+   "model": "assets/gear/dungeon/sword_common.glb",
+   "verts": 279,
+   "checked": 148,
+   "reach": 0.158,
+   "drop": 0.158,
+   "span": 1.015,
+   "tip_z": 0.798,
+   "hero_h": 2.45,
+   "clip": 23,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 65,
+    "side": 44,
+    "back": 65
+   },
+   "opaque": {
+    "front": 99229,
+    "side": 81266,
+    "back": 100000
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 5430,
+    "side": 1619,
+    "back": 5162
+   },
+   "delta": {
+    "front": 5657,
+    "side": 1709,
+    "back": 5400
+   },
+   "alone": {
+    "front": 6487,
+    "side": 1827,
+    "back": 6477
+   },
+   "seen": {
+    "front": 0.8371,
+    "side": 0.8862,
+    "back": 0.797
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2134,
+    0.315,
+    1.0146
+   ],
+   "local_ext": [
+    0.1267,
+    0.3937,
+    1.2791
+   ],
+   "mid_px": 63.0,
+   "mid_px_world_was": 63.0,
+   "best_minor": 65,
+   "show": 1.032,
+   "proving_views": 3
+  },
+  "sword_uncommon": {
+   "model": "assets/gear/dungeon/sword_uncommon.glb",
+   "verts": 382,
+   "checked": 187,
+   "reach": 0.164,
+   "drop": 0.164,
+   "span": 1.201,
+   "tip_z": 0.805,
+   "hero_h": 2.45,
+   "clip": 50,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 67,
+    "side": 54,
+    "back": 68
+   },
+   "opaque": {
+    "front": 100524,
+    "side": 81266,
+    "back": 101312
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 6856,
+    "side": 1981,
+    "back": 6529
+   },
+   "delta": {
+    "front": 7118,
+    "side": 2028,
+    "back": 6774
+   },
+   "alone": {
+    "front": 8124,
+    "side": 2318,
+    "back": 8128
+   },
+   "seen": {
+    "front": 0.8439,
+    "side": 0.8546,
+    "back": 0.8033
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2588,
+    0.3282,
+    1.2009
+   ],
+   "local_ext": [
+    0.1914,
+    0.4102,
+    1.5126
+   ],
+   "mid_px": 65.6,
+   "mid_px_world_was": 65.6,
+   "best_minor": 68,
+   "show": 1.036,
+   "proving_views": 3
+  },
+  "sword_rare": {
+   "model": "assets/gear/dungeon/sword_rare.glb",
+   "verts": 716,
+   "checked": 494,
+   "reach": 0.297,
+   "drop": 0.297,
+   "span": 1.503,
+   "tip_z": 0.937,
+   "hero_h": 2.45,
+   "clip": 76,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 119,
+    "side": 62,
+    "back": 120
+   },
+   "opaque": {
+    "front": 103706,
+    "side": 81266,
+    "back": 104495
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 10299,
+    "side": 3122,
+    "back": 9764
+   },
+   "delta": {
+    "front": 10739,
+    "side": 3257,
+    "back": 10173
+   },
+   "alone": {
+    "front": 11407,
+    "side": 3376,
+    "back": 11404
+   },
+   "seen": {
+    "front": 0.9029,
+    "side": 0.9248,
+    "back": 0.8562
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.3015,
+    0.5937,
+    1.5031
+   ],
+   "local_ext": [
+    0.1914,
+    0.7422,
+    1.8953
+   ],
+   "mid_px": 118.7,
+   "mid_px_world_was": 118.7,
+   "best_minor": 120,
+   "show": 1.011,
+   "proving_views": 3
+  },
+  "axe_common": {
+   "model": "assets/gear/dungeon/axe_common.glb",
+   "verts": 296,
+   "checked": 283,
+   "reach": 0.219,
+   "drop": 0.086,
+   "span": 0.706,
+   "tip_z": 0.86,
+   "hero_h": 2.45,
+   "clip": 101,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 63,
+    "side": 40,
+    "back": 63
+   },
+   "opaque": {
+    "front": 96858,
+    "side": 81266,
+    "back": 97617
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 2954,
+    "side": 1235,
+    "back": 2686
+   },
+   "delta": {
+    "front": 3124,
+    "side": 1283,
+    "back": 2855
+   },
+   "alone": {
+    "front": 3617,
+    "side": 1507,
+    "back": 3605
+   },
+   "seen": {
+    "front": 0.8167,
+    "side": 0.8195,
+    "back": 0.7451
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1946,
+    0.3051,
+    0.7064
+   ],
+   "local_ext": [
+    0.1863,
+    0.3814,
+    0.8903
+   ],
+   "mid_px": 61.0,
+   "mid_px_world_was": 61.0,
+   "best_minor": 63,
+   "show": 1.032,
+   "proving_views": 3
+  },
+  "axe_uncommon": {
+   "model": "assets/gear/dungeon/axe_uncommon.glb",
+   "verts": 413,
+   "checked": 335,
+   "reach": 0.317,
+   "drop": 0.067,
+   "span": 0.757,
+   "tip_z": 0.958,
+   "hero_h": 2.45,
+   "clip": 38,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 78,
+    "side": 42,
+    "back": 78
+   },
+   "opaque": {
+    "front": 98338,
+    "side": 81266,
+    "back": 99099
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4398,
+    "side": 1486,
+    "back": 4170
+   },
+   "delta": {
+    "front": 4616,
+    "side": 1537,
+    "back": 4392
+   },
+   "alone": {
+    "front": 5155,
+    "side": 1879,
+    "back": 5153
+   },
+   "seen": {
+    "front": 0.8532,
+    "side": 0.7908,
+    "back": 0.8092
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2038,
+    0.3845,
+    0.7571
+   ],
+   "local_ext": [
+    0.1686,
+    0.4806,
+    0.9528
+   ],
+   "mid_px": 76.9,
+   "mid_px_world_was": 76.9,
+   "best_minor": 78,
+   "show": 1.014,
+   "proving_views": 3
+  },
+  "axe_rare": {
+   "model": "assets/gear/dungeon/axe_rare.glb",
+   "verts": 856,
+   "checked": 653,
+   "reach": 0.323,
+   "drop": 0.11,
+   "span": 0.754,
+   "tip_z": 0.964,
+   "hero_h": 2.45,
+   "clip": 24,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 88,
+    "side": 48,
+    "back": 87
+   },
+   "opaque": {
+    "front": 98642,
+    "side": 81266,
+    "back": 99388
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4780,
+    "side": 2043,
+    "back": 4455
+   },
+   "delta": {
+    "front": 4978,
+    "side": 2050,
+    "back": 4682
+   },
+   "alone": {
+    "front": 5577,
+    "side": 2254,
+    "back": 5565
+   },
+   "seen": {
+    "front": 0.8571,
+    "side": 0.9064,
+    "back": 0.8005
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2325,
+    0.4334,
+    0.7541
+   ],
+   "local_ext": [
+    0.2754,
+    0.5417,
+    0.9504
+   ],
+   "mid_px": 86.7,
+   "mid_px_world_was": 86.7,
+   "best_minor": 88,
+   "show": 1.015,
+   "proving_views": 3
+  },
+  "hammer_common": {
+   "model": "assets/gear/dungeon/hammer_common.glb",
+   "verts": 384,
+   "checked": 371,
+   "reach": 0.211,
+   "drop": 0.212,
+   "span": 0.685,
+   "tip_z": 0.852,
+   "hero_h": 2.45,
+   "clip": 101,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 90,
+    "side": 60,
+    "back": 87
+   },
+   "opaque": {
+    "front": 99060,
+    "side": 81280,
+    "back": 99668
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 5173,
+    "side": 4150,
+    "back": 4767
+   },
+   "delta": {
+    "front": 5389,
+    "side": 4153,
+    "back": 5006
+   },
+   "alone": {
+    "front": 5865,
+    "side": 4654,
+    "back": 5710
+   },
+   "seen": {
+    "front": 0.882,
+    "side": 0.8917,
+    "back": 0.8349
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2895,
+    0.4236,
+    0.6854
+   ],
+   "local_ext": [
+    0.3274,
+    0.5293,
+    0.8632
+   ],
+   "mid_px": 84.7,
+   "mid_px_world_was": 84.7,
+   "best_minor": 90,
+   "show": 1.063,
+   "proving_views": 3
+  },
+  "hammer_uncommon": {
+   "model": "assets/gear/dungeon/hammer_uncommon.glb",
+   "verts": 506,
+   "checked": 454,
+   "reach": 0.315,
+   "drop": 0.315,
+   "span": 0.695,
+   "tip_z": 0.956,
+   "hero_h": 2.45,
+   "clip": 64,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 132,
+    "side": 75,
+    "back": 132
+   },
+   "opaque": {
+    "front": 102005,
+    "side": 81654,
+    "back": 102750
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 8095,
+    "side": 7957,
+    "back": 7838
+   },
+   "delta": {
+    "front": 8626,
+    "side": 7984,
+    "back": 8309
+   },
+   "alone": {
+    "front": 8866,
+    "side": 8492,
+    "back": 8851
+   },
+   "seen": {
+    "front": 0.913,
+    "side": 0.937,
+    "back": 0.8855
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.3684,
+    0.6302,
+    0.6954
+   ],
+   "local_ext": [
+    0.421,
+    0.7876,
+    0.8701
+   ],
+   "mid_px": 126.0,
+   "mid_px_world_was": 126.0,
+   "best_minor": 132,
+   "show": 1.047,
+   "proving_views": 3
+  },
+  "hammer_rare": {
+   "model": "assets/gear/dungeon/hammer_rare.glb",
+   "verts": 1714,
+   "checked": 1636,
+   "reach": 0.338,
+   "drop": 0.338,
+   "span": 0.729,
+   "tip_z": 0.978,
+   "hero_h": 2.45,
+   "clip": 110,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 142,
+    "side": 79,
+    "back": 141
+   },
+   "opaque": {
+    "front": 103578,
+    "side": 81734,
+    "back": 104349
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 9765,
+    "side": 8803,
+    "back": 9431
+   },
+   "delta": {
+    "front": 10377,
+    "side": 8858,
+    "back": 9897
+   },
+   "alone": {
+    "front": 10446,
+    "side": 8937,
+    "back": 10455
+   },
+   "seen": {
+    "front": 0.9348,
+    "side": 0.985,
+    "back": 0.9021
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.3919,
+    0.6756,
+    0.7292
+   ],
+   "local_ext": [
+    0.4477,
+    0.8443,
+    0.8981
+   ],
+   "mid_px": 135.1,
+   "mid_px_world_was": 135.1,
+   "best_minor": 142,
+   "show": 1.051,
+   "proving_views": 3
+  },
+  "dagger_common": {
+   "model": "assets/gear/dungeon/dagger_common.glb",
+   "verts": 128,
+   "checked": 21,
+   "reach": 0.06,
+   "drop": 0.06,
+   "span": 0.713,
+   "tip_z": 0.701,
+   "hero_h": 2.45,
+   "clip": 3,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 26,
+    "side": 29,
+    "back": 26
+   },
+   "opaque": {
+    "front": 95736,
+    "side": 81266,
+    "back": 96516
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 1637,
+    "side": 392,
+    "back": 1612
+   },
+   "delta": {
+    "front": 1750,
+    "side": 438,
+    "back": 1691
+   },
+   "alone": {
+    "front": 2377,
+    "side": 559,
+    "back": 2402
+   },
+   "seen": {
+    "front": 0.6887,
+    "side": 0.7013,
+    "back": 0.6711
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1206,
+    0.1409,
+    0.7131
+   ],
+   "local_ext": [
+    0.104,
+    0.1507,
+    0.8978
+   ],
+   "mid_px": 24.1,
+   "mid_px_world_was": 28.2,
+   "best_minor": 29,
+   "show": 1.203,
+   "proving_views": 2
+  },
+  "dagger_uncommon": {
+   "model": "assets/gear/dungeon/dagger_uncommon.glb",
+   "verts": 349,
+   "checked": 64,
+   "reach": 0.155,
+   "drop": 0.155,
+   "span": 0.819,
+   "tip_z": 0.795,
+   "hero_h": 2.45,
+   "clip": 8,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 63,
+    "side": 35,
+    "back": 62
+   },
+   "opaque": {
+    "front": 96137,
+    "side": 81266,
+    "back": 96913
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 2229,
+    "side": 706,
+    "back": 2044
+   },
+   "delta": {
+    "front": 2402,
+    "side": 775,
+    "back": 2221
+   },
+   "alone": {
+    "front": 3112,
+    "side": 1078,
+    "back": 3111
+   },
+   "seen": {
+    "front": 0.7163,
+    "side": 0.6549,
+    "back": 0.657
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1668,
+    0.3094,
+    0.8185
+   ],
+   "local_ext": [
+    0.1167,
+    0.3867,
+    1.0307
+   ],
+   "mid_px": 61.9,
+   "mid_px_world_was": 61.9,
+   "best_minor": 63,
+   "show": 1.018,
+   "proving_views": 2
+  },
+  "dagger_rare": {
+   "model": "assets/gear/dungeon/dagger_rare.glb",
+   "verts": 553,
+   "checked": 152,
+   "reach": 0.15,
+   "drop": 0.15,
+   "span": 0.916,
+   "tip_z": 0.79,
+   "hero_h": 2.45,
+   "clip": 19,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 61,
+    "side": 37,
+    "back": 61
+   },
+   "opaque": {
+    "front": 96935,
+    "side": 81266,
+    "back": 97713
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 3100,
+    "side": 921,
+    "back": 2849
+   },
+   "delta": {
+    "front": 3345,
+    "side": 1022,
+    "back": 3085
+   },
+   "alone": {
+    "front": 3944,
+    "side": 1162,
+    "back": 3949
+   },
+   "seen": {
+    "front": 0.786,
+    "side": 0.7926,
+    "back": 0.7214
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1789,
+    0.2992,
+    0.9155
+   ],
+   "local_ext": [
+    0.1445,
+    0.374,
+    1.1535
+   ],
+   "mid_px": 59.8,
+   "mid_px_world_was": 59.8,
+   "best_minor": 61,
+   "show": 1.019,
+   "proving_views": 3
+  },
+  "staff_common": {
+   "model": "assets/gear/dungeon/staff_common.glb",
+   "verts": 315,
+   "checked": 315,
+   "reach": 1.377,
+   "drop": 0.346,
+   "span": 0.393,
+   "tip_z": 2.017,
+   "hero_h": 2.45,
+   "clip": 141,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.9,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "0",
+    "0",
+    "90"
+   ],
+   "roll_applied_deg": 0.0,
+   "grip_shift": {
+    "fam": "staff",
+    "value": 0.25,
+    "axis_godot": "y",
+    "sign": 1.0,
+    "mesh_vec": [
+     0.0,
+     0.0,
+     0.25
+    ],
+    "read_from": "gear.gd"
+   },
+   "minor": {
+    "front": 80,
+    "side": 81,
+    "back": 80
+   },
+   "opaque": {
+    "front": 98961,
+    "side": 81319,
+    "back": 99750
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 9016,
+    "side": 11144,
+    "back": 5669
+   },
+   "delta": {
+    "front": 9533,
+    "side": 12174,
+    "back": 5872
+   },
+   "alone": {
+    "front": 13672,
+    "side": 13781,
+    "back": 13735
+   },
+   "seen": {
+    "front": 0.6594,
+    "side": 0.8086,
+    "back": 0.4127
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.3933,
+    0.3975,
+    1.7224
+   ],
+   "local_ext": [
+    0.2062,
+    0.2111,
+    0.9065
+   ],
+   "mid_px": 80.2,
+   "mid_px_world_was": 79.5,
+   "best_minor": 81,
+   "show": 1.01,
+   "proving_views": 3
+  },
+  "staff_uncommon": {
+   "model": "assets/gear/dungeon/staff_uncommon.glb",
+   "verts": 331,
+   "checked": 331,
+   "reach": 1.751,
+   "drop": 0.382,
+   "span": 0.486,
+   "tip_z": 2.391,
+   "hero_h": 2.45,
+   "clip": 110,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.9,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "0",
+    "0",
+    "90"
+   ],
+   "roll_applied_deg": 0.0,
+   "grip_shift": {
+    "fam": "staff",
+    "value": 0.25,
+    "axis_godot": "y",
+    "sign": 1.0,
+    "mesh_vec": [
+     0.0,
+     0.0,
+     0.25
+    ],
+    "read_from": "gear.gd"
+   },
+   "minor": {
+    "front": 99,
+    "side": 101,
+    "back": 99
+   },
+   "opaque": {
+    "front": 103738,
+    "side": 81466,
+    "back": 104455
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 16740,
+    "side": 18925,
+    "back": 10726
+   },
+   "delta": {
+    "front": 17380,
+    "side": 21016,
+    "back": 10999
+   },
+   "alone": {
+    "front": 22085,
+    "side": 21764,
+    "back": 21958
+   },
+   "seen": {
+    "front": 0.758,
+    "side": 0.8696,
+    "back": 0.4885
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.4863,
+    0.4938,
+    2.1326
+   ],
+   "local_ext": [
+    0.2607,
+    0.2607,
+    1.1224
+   ],
+   "mid_px": 99.1,
+   "mid_px_world_was": 98.8,
+   "best_minor": 101,
+   "show": 1.02,
+   "proving_views": 3
+  },
+  "staff_rare": {
+   "model": "assets/gear/dungeon/staff_rare.glb",
+   "verts": 890,
+   "checked": 832,
+   "reach": 1.83,
+   "drop": 0.378,
+   "span": 0.417,
+   "tip_z": 2.471,
+   "hero_h": 2.45,
+   "clip": 310,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.9,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "0",
+    "0",
+    "90"
+   ],
+   "roll_applied_deg": 0.0,
+   "grip_shift": {
+    "fam": "staff",
+    "value": 0.25,
+    "axis_godot": "y",
+    "sign": 1.0,
+    "mesh_vec": [
+     0.0,
+     0.0,
+     0.25
+    ],
+    "read_from": "gear.gd"
+   },
+   "minor": {
+    "front": 85,
+    "side": 87,
+    "back": 85
+   },
+   "opaque": {
+    "front": 101780,
+    "side": 81491,
+    "back": 102489
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 14156,
+    "side": 15354,
+    "back": 8555
+   },
+   "delta": {
+    "front": 15170,
+    "side": 19774,
+    "back": 8909
+   },
+   "alone": {
+    "front": 17828,
+    "side": 18099,
+    "back": 17833
+   },
+   "seen": {
+    "front": 0.794,
+    "side": 0.8483,
+    "back": 0.4797
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.4165,
+    0.4257,
+    2.2082
+   ],
+   "local_ext": [
+    0.2153,
+    0.2211,
+    1.1622
+   ],
+   "mid_px": 84.0,
+   "mid_px_world_was": 85.1,
+   "best_minor": 87,
+   "show": 1.036,
+   "proving_views": 3
+  },
+  "crossbow_common": {
+   "model": "assets/gear/dungeon/crossbow_common.glb",
+   "verts": 745,
+   "checked": 526,
+   "reach": 0.23,
+   "drop": 0.205,
+   "span": 0.595,
+   "tip_z": 0.871,
+   "hero_h": 2.45,
+   "clip": 59,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.0,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "-90",
+    "35",
+    "90"
+   ],
+   "roll_applied_deg": 35.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 87,
+    "side": 99,
+    "back": 90
+   },
+   "opaque": {
+    "front": 95221,
+    "side": 85290,
+    "back": 95802
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 3020,
+    "side": 4930,
+    "back": 875
+   },
+   "delta": {
+    "front": 3250,
+    "side": 5353,
+    "back": 949
+   },
+   "alone": {
+    "front": 3218,
+    "side": 5753,
+    "back": 3297
+   },
+   "seen": {
+    "front": 0.9385,
+    "side": 0.8569,
+    "back": 0.2654
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.4351,
+    0.5945,
+    0.6437
+   ],
+   "local_ext": [
+    0.2284,
+    0.6478,
+    0.691
+   ],
+   "mid_px": 129.6,
+   "mid_px_world_was": 118.9,
+   "best_minor": 99,
+   "show": 0.764,
+   "proving_views": 2
+  },
+  "crossbow_uncommon": {
+   "model": "assets/gear/dungeon/crossbow_uncommon.glb",
+   "verts": 881,
+   "checked": 662,
+   "reach": 0.329,
+   "drop": 0.306,
+   "span": 0.867,
+   "tip_z": 0.97,
+   "hero_h": 2.45,
+   "clip": 87,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.0,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "-90",
+    "35",
+    "90"
+   ],
+   "roll_applied_deg": 35.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 125,
+    "side": 144,
+    "back": 130
+   },
+   "opaque": {
+    "front": 96099,
+    "side": 87096,
+    "back": 96612
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4775,
+    "side": 6912,
+    "back": 1698
+   },
+   "delta": {
+    "front": 5341,
+    "side": 7426,
+    "back": 1827
+   },
+   "alone": {
+    "front": 4966,
+    "side": 7724,
+    "back": 5031
+   },
+   "seen": {
+    "front": 0.9615,
+    "side": 0.8949,
+    "back": 0.3375
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.6351,
+    0.7682,
+    0.8667
+   ],
+   "local_ext": [
+    0.2792,
+    0.7704,
+    1.0352
+   ],
+   "mid_px": 154.1,
+   "mid_px_world_was": 153.6,
+   "best_minor": 144,
+   "show": 0.935,
+   "proving_views": 3
+  },
+  "crossbow_rare": {
+   "model": "assets/gear/dungeon/crossbow_rare.glb",
+   "verts": 1038,
+   "checked": 826,
+   "reach": 0.326,
+   "drop": 0.302,
+   "span": 0.866,
+   "tip_z": 0.966,
+   "hero_h": 2.45,
+   "clip": 112,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 1.0,
+   "engine_mirrored": true,
+   "engine_rot_deg": [
+    "-90",
+    "35",
+    "90"
+   ],
+   "roll_applied_deg": 35.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 123,
+    "side": 143,
+    "back": 129
+   },
+   "opaque": {
+    "front": 95928,
+    "side": 87876,
+    "back": 96508
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4459,
+    "side": 7745,
+    "back": 1596
+   },
+   "delta": {
+    "front": 5014,
+    "side": 8234,
+    "back": 1728
+   },
+   "alone": {
+    "front": 4599,
+    "side": 8460,
+    "back": 4766
+   },
+   "seen": {
+    "front": 0.9696,
+    "side": 0.9155,
+    "back": 0.3349
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.6279,
+    0.7526,
+    0.8656
+   ],
+   "local_ext": [
+    0.2879,
+    0.7563,
+    1.0445
+   ],
+   "mid_px": 151.3,
+   "mid_px_world_was": 150.5,
+   "best_minor": 143,
+   "show": 0.945,
+   "proving_views": 3
+  },
+  "axeDouble_common": {
+   "model": "assets/gear/dungeon/axeDouble_common.glb",
+   "verts": 330,
+   "checked": 276,
+   "reach": 0.219,
+   "drop": 0.219,
+   "span": 0.706,
+   "tip_z": 0.86,
+   "hero_h": 2.45,
+   "clip": 60,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 88,
+    "side": 40,
+    "back": 88
+   },
+   "opaque": {
+    "front": 98118,
+    "side": 81266,
+    "back": 98885
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4203,
+    "side": 1607,
+    "back": 3952
+   },
+   "delta": {
+    "front": 4424,
+    "side": 1644,
+    "back": 4179
+   },
+   "alone": {
+    "front": 4859,
+    "side": 1904,
+    "back": 4854
+   },
+   "seen": {
+    "front": 0.865,
+    "side": 0.844,
+    "back": 0.8142
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1946,
+    0.4382,
+    0.7064
+   ],
+   "local_ext": [
+    0.1863,
+    0.5477,
+    0.8903
+   ],
+   "mid_px": 87.6,
+   "mid_px_world_was": 87.6,
+   "best_minor": 88,
+   "show": 1.004,
+   "proving_views": 3
+  },
+  "axeDouble_uncommon": {
+   "model": "assets/gear/dungeon/axeDouble_uncommon.glb",
+   "verts": 527,
+   "checked": 436,
+   "reach": 0.317,
+   "drop": 0.317,
+   "span": 0.757,
+   "tip_z": 0.958,
+   "hero_h": 2.45,
+   "clip": 25,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 128,
+    "side": 43,
+    "back": 128
+   },
+   "opaque": {
+    "front": 101093,
+    "side": 81266,
+    "back": 101849
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 7154,
+    "side": 2373,
+    "back": 6918
+   },
+   "delta": {
+    "front": 7453,
+    "side": 2410,
+    "back": 7219
+   },
+   "alone": {
+    "front": 7889,
+    "side": 2807,
+    "back": 7880
+   },
+   "seen": {
+    "front": 0.9068,
+    "side": 0.8454,
+    "back": 0.8779
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2038,
+    0.6341,
+    0.7571
+   ],
+   "local_ext": [
+    0.1686,
+    0.7926,
+    0.9528
+   ],
+   "mid_px": 126.8,
+   "mid_px_world_was": 126.8,
+   "best_minor": 128,
+   "show": 1.009,
+   "proving_views": 3
+  },
+  "axeDouble_rare": {
+   "model": "assets/gear/dungeon/axeDouble_rare.glb",
+   "verts": 1001,
+   "checked": 821,
+   "reach": 0.323,
+   "drop": 0.323,
+   "span": 0.754,
+   "tip_z": 0.964,
+   "hero_h": 2.45,
+   "clip": 0,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 130,
+    "side": 48,
+    "back": 130
+   },
+   "opaque": {
+    "front": 101196,
+    "side": 81266,
+    "back": 101941
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 7325,
+    "side": 2693,
+    "back": 7010
+   },
+   "delta": {
+    "front": 7618,
+    "side": 2694,
+    "back": 7324
+   },
+   "alone": {
+    "front": 8108,
+    "side": 2926,
+    "back": 8098
+   },
+   "seen": {
+    "front": 0.9034,
+    "side": 0.9204,
+    "back": 0.8656
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2325,
+    0.6464,
+    0.7541
+   ],
+   "local_ext": [
+    0.2754,
+    0.808,
+    0.9504
+   ],
+   "mid_px": 129.3,
+   "mid_px_world_was": 129.3,
+   "best_minor": 130,
+   "show": 1.006,
+   "proving_views": 3
+  },
+  "shield_common": {
+   "model": "assets/gear/dungeon/shield_common.glb",
+   "verts": 854,
+   "checked": 630,
+   "reach": 0.275,
+   "drop": 0.275,
+   "span": 0.544,
+   "tip_z": 0.916,
+   "hero_h": 2.45,
+   "clip": 355,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 110,
+    "side": 30,
+    "back": 110
+   },
+   "opaque": {
+    "front": 96638,
+    "side": 81269,
+    "back": 97406
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 4830,
+    "side": 2157,
+    "back": 2689
+   },
+   "delta": {
+    "front": 4924,
+    "side": 2224,
+    "back": 2781
+   },
+   "alone": {
+    "front": 9638,
+    "side": 2781,
+    "back": 9635
+   },
+   "seen": {
+    "front": 0.5011,
+    "side": 0.7756,
+    "back": 0.2791
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.1419,
+    0.544,
+    0.5503
+   ],
+   "local_ext": [
+    0.13,
+    0.6879,
+    0.6879
+   ],
+   "mid_px": 110.1,
+   "mid_px_world_was": 108.8,
+   "best_minor": 110,
+   "show": 0.999,
+   "proving_views": 3
+  },
+  "shield_uncommon": {
+   "model": "assets/gear/dungeon/shield_uncommon.glb",
+   "verts": 626,
+   "checked": 626,
+   "reach": 0.303,
+   "drop": 0.303,
+   "span": 0.661,
+   "tip_z": 0.943,
+   "hero_h": 2.45,
+   "clip": 343,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 122,
+    "side": 44,
+    "back": 122
+   },
+   "opaque": {
+    "front": 97061,
+    "side": 81388,
+    "back": 97797
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 6459,
+    "side": 3171,
+    "back": 3095
+   },
+   "delta": {
+    "front": 6570,
+    "side": 3186,
+    "back": 3202
+   },
+   "alone": {
+    "front": 10111,
+    "side": 3831,
+    "back": 10117
+   },
+   "seen": {
+    "front": 0.6388,
+    "side": 0.8277,
+    "back": 0.3059
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.2084,
+    0.6053,
+    0.6611
+   ],
+   "local_ext": [
+    0.1991,
+    0.7567,
+    0.8359
+   ],
+   "mid_px": 121.1,
+   "mid_px_world_was": 121.1,
+   "best_minor": 122,
+   "show": 1.008,
+   "proving_views": 3
+  },
+  "shield_rare": {
+   "model": "assets/gear/dungeon/shield_rare.glb",
+   "verts": 327,
+   "checked": 291,
+   "reach": 0.28,
+   "drop": 0.28,
+   "span": 0.7,
+   "tip_z": 0.921,
+   "hero_h": 2.45,
+   "clip": 140,
+   "ground": 0,
+   "floor_depth": 0.0,
+   "hand_scale": 0.8,
+   "engine_mirrored": false,
+   "engine_rot_deg": null,
+   "roll_applied_deg": 0.0,
+   "grip_shift": null,
+   "minor": {
+    "front": 113,
+    "side": 68,
+    "back": 114
+   },
+   "opaque": {
+    "front": 97396,
+    "side": 81456,
+    "back": 98090
+   },
+   "border": {
+    "front": 0.0,
+    "side": 0.0,
+    "back": 0.0
+   },
+   "vis": {
+    "front": 6152,
+    "side": 3884,
+    "back": 4095
+   },
+   "delta": {
+    "front": 6378,
+    "side": 3939,
+    "back": 4266
+   },
+   "alone": {
+    "front": 11183,
+    "side": 4996,
+    "back": 11190
+   },
+   "seen": {
+    "front": 0.5501,
+    "side": 0.7774,
+    "back": 0.366
+   },
+   "outside": {
+    "front": 0,
+    "side": 0,
+    "back": 0
+   },
+   "ext": [
+    0.3326,
+    0.5603,
+    0.6999
+   ],
+   "local_ext": [
+    0.3635,
+    0.7004,
+    0.8742
+   ],
+   "mid_px": 112.1,
+   "mid_px_world_was": 112.1,
+   "best_minor": 114,
+   "show": 1.017,
+   "proving_views": 3
+  }
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "bar_bands": 2,
+ "bar_sat_mean": 0.207,
+ "creatures": {
+  "dyer": {
+   "by_view": {
+    "back": {
+     "bands": {
+      "blue": 0.7213,
+      "green_teal": 0.0,
+      "red_orange": 0.2773,
+      "violet_magenta": 0.0014,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 72740,
+     "detached": {
+      "components": 1,
+      "main_px": 121090,
+      "stray": []
+     },
+     "lit_px": 107098,
+     "mean_hue": 222.2,
+     "n_bands_held": 2,
+     "sat_mean": 0.5224,
+     "sat_p90": 0.8272,
+     "sil_px": 123379
+    },
+    "front": {
+     "bands": {
+      "blue": 0.6242,
+      "green_teal": 0.0,
+      "red_orange": 0.3741,
+      "violet_magenta": 0.0017,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 82190,
+     "detached": {
+      "components": 1,
+      "main_px": 123379,
+      "stray": []
+     },
+     "lit_px": 115049,
+     "mean_hue": 231.5,
+     "n_bands_held": 2,
+     "sat_mean": 0.4576,
+     "sat_p90": 0.7343,
+     "sil_px": 125666
+    },
+    "side": {
+     "bands": {
+      "blue": 0.7067,
+      "green_teal": 0.0,
+      "red_orange": 0.2926,
+      "violet_magenta": 0.0006,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 35840,
+     "detached": {
+      "components": 1,
+      "main_px": 91485,
+      "stray": []
+     },
+     "lit_px": 79049,
+     "mean_hue": 219.5,
+     "n_bands_held": 2,
+     "sat_mean": 0.3216,
+     "sat_p90": 0.6622,
+     "sil_px": 94773
+    }
+   },
+   "override": true
+  },
+  "fuller": {
+   "by_view": {
+    "back": {
+     "bands": {
+      "blue": 0.0,
+      "green_teal": 0.0,
+      "red_orange": 1.0,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "red_orange"
+     ],
+     "chroma_px": 27953,
+     "detached": {
+      "components": 2,
+      "main_px": 124492,
+      "stray": [
+       {
+        "bbox": [
+         378,
+         137,
+         469,
+         207
+        ],
+        "px": 4697
+       }
+      ]
+     },
+     "lit_px": 97803,
+     "mean_hue": 40.2,
+     "n_bands_held": 1,
+     "sat_mean": 0.1155,
+     "sat_p90": 0.1579,
+     "sil_px": 132151
+    },
+    "front": {
+     "bands": {
+      "blue": 0.0,
+      "green_teal": 0.0,
+      "red_orange": 1.0,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "red_orange"
+     ],
+     "chroma_px": 17221,
+     "detached": {
+      "components": 2,
+      "main_px": 124460,
+      "stray": [
+       {
+        "bbox": [
+         50,
+         141,
+         141,
+         210
+        ],
+        "px": 4613
+       }
+      ]
+     },
+     "lit_px": 119630,
+     "mean_hue": 39.8,
+     "n_bands_held": 1,
+     "sat_mean": 0.1038,
+     "sat_p90": 0.1429,
+     "sil_px": 132189
+    },
+    "side": {
+     "bands": {
+      "blue": 0.0,
+      "green_teal": 0.0,
+      "red_orange": 1.0,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "red_orange"
+     ],
+     "chroma_px": 12932,
+     "detached": {
+      "components": 2,
+      "main_px": 72880,
+      "stray": [
+       {
+        "bbox": [
+         357,
+         367,
+         405,
+         566
+        ],
+        "px": 5430
+       }
+      ]
+     },
+     "lit_px": 65081,
+     "mean_hue": 39.9,
+     "n_bands_held": 1,
+     "sat_mean": 0.1057,
+     "sat_p90": 0.1429,
+     "sil_px": 79768
+    }
+   },
+   "override": true
+  },
+  "stackman": {
+   "by_view": {
+    "back": {
+     "bands": {
+      "blue": 0.1067,
+      "green_teal": 0.0,
+      "red_orange": 0.8933,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 36109,
+     "detached": {
+      "components": 1,
+      "main_px": 61413,
+      "stray": []
+     },
+     "lit_px": 49118,
+     "mean_hue": 44.4,
+     "n_bands_held": 2,
+     "sat_mean": 0.3032,
+     "sat_p90": 0.48,
+     "sil_px": 63764
+    },
+    "front": {
+     "bands": {
+      "blue": 0.1511,
+      "green_teal": 0.0,
+      "red_orange": 0.8489,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 51589,
+     "detached": {
+      "components": 1,
+      "main_px": 62532,
+      "stray": []
+     },
+     "lit_px": 57435,
+     "mean_hue": 44.7,
+     "n_bands_held": 2,
+     "sat_mean": 0.2723,
+     "sat_p90": 0.46,
+     "sil_px": 64869
+    },
+    "side": {
+     "bands": {
+      "blue": 0.1036,
+      "green_teal": 0.0,
+      "red_orange": 0.8964,
+      "violet_magenta": 0.0,
+      "yellow_green": 0.0
+     },
+     "bands_held": [
+      "blue",
+      "red_orange"
+     ],
+     "chroma_px": 44955,
+     "detached": {
+      "components": 1,
+      "main_px": 61036,
+      "stray": []
+     },
+     "lit_px": 52963,
+     "mean_hue": 44.0,
+     "n_bands_held": 2,
+     "sat_mean": 0.2909,
+     "sat_p90": 0.4706,
+     "sil_px": 63335
+    }
+   },
+   "override": true
+  }
+ },
+ "errors": [
+  "fuller/front: silhouette is in 2 pieces - 4613 px at [50, 141, 141, 210] floats off the body",
+  "fuller/side: silhouette is in 2 pieces - 5430 px at [357, 367, 405, 566] floats off the body",
+  "fuller/back: silhouette is in 2 pieces - 4697 px at [378, 137, 469, 207] floats off the body"
+ ],
+ "judged": [],
+ "ok": false,
+ "verdict": {
+  "dyer": {
+   "judged": false,
+   "n_bands_held": 2,
+   "pass": true,
+   "sat_mean": 0.4576,
+   "why": "sat 0.4576 > bar 0.207; bands 2 >= 2"
+  },
+  "fuller": {
+   "judged": false,
+   "n_bands_held": 1,
+   "pass": false,
+   "sat_mean": 0.1038,
+   "why": "sat 0.1038 <= bar 0.207; bands 1 < 2"
+  },
+  "stackman": {
+   "judged": false,
+   "n_bands_held": 2,
+   "pass": true,
+   "sat_mean": 0.2723,
+   "why": "sat 0.2723 > bar 0.207; bands 2 >= 2"
+  }
+ }
+}

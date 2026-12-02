@@ -1,0 +1,1860 @@
+00:00.047  color_management | Using OCIO=C:\Program Files\Blender Foundation\Blender 5.2\5.2\datafiles\colormanagement\config.ocio
+C:\hd adventure\bellmire-art\tools\art\specialtiergen.py:265: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=bpy.data.worlds.new("W") if s.world is None else s.world; s.world=w; w.use_nodes=True
+C:\hd adventure\bellmire-art\tools\art\specialtiergen.py:61: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+bathhouse_t1 BODY+ROOF x=7.13 (plot 8.02) depth=9.56 (plot 9.42) height=6.31 min=[-3.13, -5.44, -0.01] max=[4.0, 4.12, 6.3]
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+08:37:34 | INFO: Starting glTF 2.0 export
+08:37:34 | INFO: Extracting primitive: Cube.023
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.019") at 0x0000025CEA528F08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Cube.012
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.020") at 0x0000025CEA4C2B08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Cube.013
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.021") at 0x0000025CEA478F08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Cube.014
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.022") at 0x0000025CEA42DD08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Cube.054
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.004") at 0x0000025CE7336B08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 2
+08:37:34 | INFO: Extracting primitive: Door_Bathhouse_T1
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.032
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.023") at 0x0000025CEA3D8108>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.004
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.024") at 0x0000025CEA35F908>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.005
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.025") at 0x0000025CEA30DD08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.006
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.026") at 0x0000025CEA2B6408>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.007
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.027") at 0x0000025CEA274108>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.008
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.028") at 0x0000025CEA200F08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.009
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.029") at 0x0000025CEA1B0108>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.010
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.030") at 0x0000025CEA170108>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.011
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.031") at 0x0000025CEA108F08>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.012
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.032") at 0x0000025CEA0A8108>' has no size and cannot be exported.
+08:37:34 | INFO: Primitives created: 1
+08:37:34 | INFO: Extracting primitive: Plane.013
+08:37:34 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.033") at 0x0000025CEA050808>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Plane.014
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.034") at 0x0000025CEA01C808>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Cube.017_Retopology.006
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.004") at 0x0000025CEB6CF908>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.094
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.050") at 0x0000025CEB656B08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Cube.032
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.051") at 0x0000025CEB5F6B08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Cube.019
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.035") at 0x0000025CE9F7C108>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.035") at 0x0000025CE9F7C108>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.015
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.036") at 0x0000025CE9EED608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.036") at 0x0000025CE9EED608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.016
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.037") at 0x0000025CE9E5D608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.037") at 0x0000025CE9E5D608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.017
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.038") at 0x0000025CE9DD1608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.038") at 0x0000025CE9DD1608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.018
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.039") at 0x0000025CE9D3D608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.039") at 0x0000025CE9D3D608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.020
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.040") at 0x0000025CE9CB9608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.040") at 0x0000025CE9CB9608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.021
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.041") at 0x0000025CE9C31608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.041") at 0x0000025CE9C31608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.022
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.042") at 0x0000025CE9BA5608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.042") at 0x0000025CE9BA5608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.024
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.043") at 0x0000025CEAB15608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.043") at 0x0000025CEAB15608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.025
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.044") at 0x0000025CEAA7D608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.044") at 0x0000025CEAA7D608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.026
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.045") at 0x0000025CEA9E5608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.045") at 0x0000025CEA9E5608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.028
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.046") at 0x0000025CEA959608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.046") at 0x0000025CEA959608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.029
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.047") at 0x0000025CEA8C5608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.047") at 0x0000025CEA8C5608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.030
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.048") at 0x0000025CEA849608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.048") at 0x0000025CEA849608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.031
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.049") at 0x0000025CEB795608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.049") at 0x0000025CEB795608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: SignBoard
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png") at 0x0000025CE770AB08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: SignBracket
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: SignBracket.001
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Tub
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: TubRim
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Extracting primitive: Cube.221
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.003") at 0x0000025CE7443908>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 3
+08:37:35 | INFO: Extracting primitive: Cube.027
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.002") at 0x0000025CE7521608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.002
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.007") at 0x0000025CE709F208>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.003
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.008") at 0x0000025CE701C808>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.004
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.009") at 0x0000025CE6F7B208>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.005
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.010") at 0x0000025CE9B51D08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.006
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.011") at 0x0000025CE9AB9608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.007
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.012") at 0x0000025CE99EDD08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.010
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.017") at 0x0000025CEA640808>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.011
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.018") at 0x0000025CEA5A7208>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Plane.022
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png") at 0x0000025CE770CF08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 3
+08:37:35 | INFO: Extracting primitive: Plane.001
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.001") at 0x0000025CE7525608>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.005") at 0x0000025CE7246B08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 3
+08:37:35 | INFO: Extracting primitive: Plane.002
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.002") at 0x0000025CE9958808>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.013") at 0x0000025CE994B208>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 3
+08:37:35 | INFO: Extracting primitive: Plane.003
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.003") at 0x0000025CE97C6B08>' has no size and cannot be exported.
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.015") at 0x0000025CE97C5608>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 3
+08:37:35 | INFO: Extracting primitive: Cube.128
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.001") at 0x0000025CE75AC108>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.001
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.006") at 0x0000025CE7152B08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.008
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.014") at 0x0000025CE985EB08>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.009
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.016") at 0x0000025CEA6C7208>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 2
+08:37:35 | INFO: Extracting primitive: Cube.184
+08:37:35 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.052") at 0x0000025CEB5B8108>' has no size and cannot be exported.
+08:37:35 | INFO: Primitives created: 1
+08:37:35 | INFO: Finished glTF 2.0 export in 0.6237277984619141 s
+C:\hd adventure\bellmire-art\tools\art\specialtiergen.py:70: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(n); m.use_nodes=True
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:03.797  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:04.547  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t1_front.png'
+00:05.422  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t1_side.png'
+00:06.344  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t1_back.png'
+
+EXPORTED C:\hd adventure\bellmire-art\assets\buildings\town_bathhouse_t1.glb 678856
+RENDER town_bathhouse_t1_front.png opaque=198812 (19.0%) border=0
+RENDER town_bathhouse_t1_side.png opaque=219785 (21.0%) border=0
+RENDER town_bathhouse_t1_back.png opaque=222962 (21.3%) border=0
+08:37:39 | INFO: Data are loaded, start creating Blender stuff
+08:37:39 | INFO: Blender create Mesh node Cube.125
+08:37:39 | INFO: Blender create Mesh node Cube.126
+08:37:39 | INFO: Blender create Mesh node PrototypePete_body.020
+08:37:39 | INFO: Blender create Mesh node PrototypePete_head.001
+08:37:39 | INFO: Blender create Mesh node Cube.128
+08:37:39 | INFO: Blender create Mesh node Cube.127
+08:37:39 | INFO: Blender create Mesh node Cube.003
+08:37:39 | INFO: Blender create Mesh node Cylinder.280
+08:37:39 | INFO: Blender create Mesh node Cylinder.005
+08:37:39 | INFO: Blender create Mesh node Cylinder.010
+08:37:39 | INFO: Blender create Mesh node Cylinder.022
+08:37:39 | INFO: Blender create Mesh node Cube.11839
+08:37:39 | INFO: Blender create Mesh node Cube.12993
+08:37:39 | INFO: Blender create Mesh node Cube.124
+08:37:39 | INFO: Blender create Mesh node Plane.004
+08:37:41 | INFO: glTF import finished in 1.48s
+00:09.407  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t1_hero.png'
+C:\hd adventure\bellmire-art\tools\art\specialtiergen.py:107: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new("MI_Steam"); m.use_nodes=True; b=m.node_tree.nodes.get("Principled BSDF")
+RENDER town_bathhouse_t1_hero.png opaque=206633 (19.7%) border=0
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+bathhouse_t2 BODY+ROOF x=8.25 (plot 8.02) depth=9.68 (plot 9.42) height=8.02 min=[-4.12, -4.85, -0.01] max=[4.12, 4.83, 8.01]
+08:37:43 | INFO: Starting glTF 2.0 export
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.059
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.001
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.002
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.003
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.250
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.058") at 0x0000025CEC010F08>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_MetalOrnaments_Roughness.png") at 0x0000025CEC010108>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Door_Bathhouse_T2
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.013
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.014") at 0x0000025D43895D08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.001
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.015") at 0x0000025D43858F08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.002
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.016") at 0x0000025D40C58108>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.003
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.017") at 0x0000025D40C05D08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.004
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.018") at 0x0000025D40BC8F08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.005
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.019") at 0x0000025D40B8C108>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.006
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.020") at 0x0000025D40B19D08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.007
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.021") at 0x0000025D40ACF908>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.008
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.022") at 0x0000025D442B1608>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.009
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.023") at 0x0000025D4424B208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.010
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.024") at 0x0000025D441F6408>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Plane.011
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.025") at 0x0000025D441A5608>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Flue
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: FlueCap
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Post
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png") at 0x0000025CE770AB08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.006
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.005") at 0x0000025D43FAE408>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.017_Retopology.005
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.026") at 0x0000025D43F59608>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.101
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.082") at 0x0000025D440D8F08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.027
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.083") at 0x0000025D4403DD08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.026
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.081") at 0x0000025D44141608>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_RoundTiles_Roughness.png") at 0x0000025D44140108>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: SignBoard
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: SignBracket
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: SignBracket.001
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: SignDrop
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Steam
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Steam.001
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Steam.002
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Tub
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Tub.001
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Tub.002
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: TubRim
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: TubRim.001
+08:37:43 | INFO: Primitives created: 1
+08:37:43 | INFO: Extracting primitive: Cube.009
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.057") at 0x0000025D340FF908>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.002") at 0x0000025CE77A7208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.123
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.053") at 0x0000025CEB61C108>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png") at 0x0000025CEB6FEB08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.001
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.055") at 0x0000025CE9EC4108>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.001") at 0x0000025CE9F7DD08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.003
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.059") at 0x0000025CE770B208>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.003") at 0x0000025CE7017208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.005
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.061") at 0x0000025CEC77F208>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.004") at 0x0000025CEC77CF08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.007
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.063") at 0x0000025CEA6F0108>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.005") at 0x0000025D340F5D08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.010
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.065") at 0x0000025D43733908>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.006") at 0x0000025D43731608>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.012
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.067") at 0x0000025D340C5D08>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.007") at 0x0000025D340BF908>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.014
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.069") at 0x0000025D44642408>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.008") at 0x0000025D44640108>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.016
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.071") at 0x0000025D443DC108>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.009") at 0x0000025D444BDD08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.018
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.073") at 0x0000025D40D59608>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.010") at 0x0000025D44623208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.020
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.075") at 0x0000025D439E4808>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.011") at 0x0000025D43A02408>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.022
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.077") at 0x0000025D4454DD08>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.012") at 0x0000025D44553908>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.024
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.079") at 0x0000025D4430F208>' has no size and cannot be exported.
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.013") at 0x0000025D4430CF08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 3
+08:37:43 | INFO: Extracting primitive: Cube.128
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.054") at 0x0000025CEA19AB08>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.002
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.056") at 0x0000025CE9ABF208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.004
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.060") at 0x0000025CEA203208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.006
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.062") at 0x0000025CEAB3B208>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.008
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.064") at 0x0000025D437FA408>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.011
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.066") at 0x0000025D33A59608>' has no size and cannot be exported.
+08:37:43 | INFO: Primitives created: 2
+08:37:43 | INFO: Extracting primitive: Cube.013
+08:37:43 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.068") at 0x0000025D4446E408>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.015
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.070") at 0x0000025D44671D08>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.017
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.072") at 0x0000025D4370DD08>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.019
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.074") at 0x0000025D40CB9D08>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.021
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.076") at 0x0000025D445A5D08>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.023
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.078") at 0x0000025D4436E408>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Extracting primitive: Cube.025
+08:37:44 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.080") at 0x0000025D43A90808>' has no size and cannot be exported.
+08:37:44 | INFO: Primitives created: 2
+08:37:44 | INFO: Finished glTF 2.0 export in 0.669968843460083 s
+00:11.547  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.547  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:11.563  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:12.219  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t2_front.png'
+00:13.125  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t2_side.png'
+00:13.985  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t2_back.png'
+
+EXPORTED C:\hd adventure\bellmire-art\assets\buildings\town_bathhouse_t2.glb 1177244
+RENDER town_bathhouse_t2_front.png opaque=242063 (23.1%) border=0
+RENDER town_bathhouse_t2_side.png opaque=311726 (29.7%) border=0
+RENDER town_bathhouse_t2_back.png opaque=241062 (23.0%) border=0
+08:37:47 | INFO: Data are loaded, start creating Blender stuff
+08:37:47 | INFO: Blender create Mesh node Cube.125
+08:37:47 | INFO: Blender create Mesh node Cube.126
+08:37:47 | INFO: Blender create Mesh node PrototypePete_body.020
+08:37:47 | INFO: Blender create Mesh node PrototypePete_head.001
+08:37:47 | INFO: Blender create Mesh node Cube.128
+08:37:47 | INFO: Blender create Mesh node Cube.127
+08:37:47 | INFO: Blender create Mesh node Cube.003
+08:37:47 | INFO: Blender create Mesh node Cylinder.280
+08:37:47 | INFO: Blender create Mesh node Cylinder.005
+08:37:47 | INFO: Blender create Mesh node Cylinder.010
+08:37:47 | INFO: Blender create Mesh node Cylinder.022
+08:37:47 | INFO: Blender create Mesh node Cube.11839
+08:37:47 | INFO: Blender create Mesh node Cube.12993
+08:37:47 | INFO: Blender create Mesh node Cube.124
+08:37:47 | INFO: Blender create Mesh node Plane.004
+08:37:48 | INFO: glTF import finished in 1.50s
+00:17.063  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t2_hero.png'
+RENDER town_bathhouse_t2_hero.png opaque=268573 (25.6%) border=0
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+bathhouse_t3 BODY+ROOF x=8.29 (plot 8.02) depth=9.68 (plot 9.42) height=11.18 min=[-4.12, -4.85, -0.01] max=[4.17, 4.83, 11.17]
+08:37:51 | INFO: Starting glTF 2.0 export
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.059
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.002
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.003
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.250
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.089") at 0x0000025CE9821D08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_MetalOrnaments_Roughness.png.001") at 0x0000025CE9821608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Door_Bathhouse_T3
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.013
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.041") at 0x0000025D469C5D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.001
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.042") at 0x0000025D46975D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.002
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.043") at 0x0000025D4693D608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.003
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.044") at 0x0000025D4689F208>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.004
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.045") at 0x0000025D4685E408>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.005
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.046") at 0x0000025D46819608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.006
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.047") at 0x0000025D467D3208>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.007
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.048") at 0x0000025D46786408>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.008
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.049") at 0x0000025D4674C808>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.009
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.050") at 0x0000025D466DB908>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.010
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.051") at 0x0000025D466AD608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Plane.011
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.052") at 0x0000025D474C9D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Flue
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Flue.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: FlueCap
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: FlueCap.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Post
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png") at 0x0000025CE770AB08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Post.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Post.002
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Post.003
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.006
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_Brick_Roughness.png.006") at 0x0000025D472D4808>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.017_Retopology.005
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.053") at 0x0000025D47273908>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Torus.013
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_MetalOrnaments_Roughness.png.002") at 0x0000025D47240808>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Torus.001
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_MetalOrnaments_Roughness.png.003") at 0x0000025D471C2B08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.101
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.113") at 0x0000025D47401D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.027
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.114") at 0x0000025D4736D608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.026
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.112") at 0x0000025D47464108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_RoundTiles_Roughness.png.001") at 0x0000025D4745EB08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: SignBoard
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: SignBracket
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: SignBracket.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: SignDrop
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.002
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.003
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.004
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.005
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.006
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Steam.007
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Tub
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Tub.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Tub.002
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Tub.003
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Tub.004
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: TubRim
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: TubRim.001
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: TubRim.002
+08:37:51 | INFO: Primitives created: 1
+08:37:51 | INFO: Extracting primitive: Cube.009
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.088") at 0x0000025CE72DCF08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.029") at 0x0000025CE7230108>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.200
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.084") at 0x0000025D4445EB08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.027") at 0x0000025D4401CF08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.001
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.086") at 0x0000025D443D4108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.028") at 0x0000025D443D5608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.003
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.090") at 0x0000025D44128F08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.030") at 0x0000025D44129D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.005
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.092") at 0x0000025D43A90108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.031") at 0x0000025D445A4F08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.007
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.094") at 0x0000025D40DBAB08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.032") at 0x0000025CE7237208>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.010
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.096") at 0x0000025D462FDD08>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.033") at 0x0000025D46303908>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.012
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.098") at 0x0000025D46258108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.034") at 0x0000025D462C5D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.014
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.100") at 0x0000025D462DC108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.035") at 0x0000025D464CDD08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.016
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.102") at 0x0000025D46C08808>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.036") at 0x0000025D46BF6408>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.018
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.104") at 0x0000025D46347208>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.037") at 0x0000025D46344F08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.020
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.106") at 0x0000025D46378108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.038") at 0x0000025D46395D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.022
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.108") at 0x0000025D46479608>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.039") at 0x0000025D4647F208>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.024
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.110") at 0x0000025D461CC108>' has no size and cannot be exported.
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_UnevenBrick_Roughness.png.040") at 0x0000025D461B1D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 3
+08:37:51 | INFO: Extracting primitive: Cube.147
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.085") at 0x0000025D44542408>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.002
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.087") at 0x0000025D3450A408>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.004
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.091") at 0x0000025CEB5F7208>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.006
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.093") at 0x0000025CEA106B08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.008
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.095") at 0x0000025D43A49608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.011
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.097") at 0x0000025D462B1D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.013
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.099") at 0x0000025D46B09608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.015
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.101") at 0x0000025D46281D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.017
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.103") at 0x0000025D43E29D08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.019
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.105") at 0x0000025D46644F08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.021
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.107") at 0x0000025D463F1608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.023
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.109") at 0x0000025D46210F08>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:51 | INFO: Extracting primitive: Cube.025
+08:37:51 | WARNING: Image '<bpy_struct, Image("T_WoodTrim_Roughness.png.111") at 0x0000025D46159608>' has no size and cannot be exported.
+08:37:51 | INFO: Primitives created: 2
+08:37:52 | INFO: Finished glTF 2.0 export in 0.7632350921630859 s
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.422  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:19.438  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:20.110  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t3_front.png'
+00:20.985  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t3_side.png'
+00:21.860  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t3_back.png'
+
+EXPORTED C:\hd adventure\bellmire-art\assets\buildings\town_bathhouse_t3.glb 1415796
+RENDER town_bathhouse_t3_front.png opaque=192701 (18.4%) border=0
+RENDER town_bathhouse_t3_side.png opaque=233262 (22.2%) border=0
+RENDER town_bathhouse_t3_back.png opaque=193543 (18.5%) border=0
+08:37:55 | INFO: Data are loaded, start creating Blender stuff
+08:37:55 | INFO: Blender create Mesh node Cube.125
+08:37:55 | INFO: Blender create Mesh node Cube.126
+08:37:55 | INFO: Blender create Mesh node PrototypePete_body.020
+08:37:55 | INFO: Blender create Mesh node PrototypePete_head.001
+08:37:55 | INFO: Blender create Mesh node Cube.128
+08:37:55 | INFO: Blender create Mesh node Cube.127
+08:37:55 | INFO: Blender create Mesh node Cube.003
+08:37:55 | INFO: Blender create Mesh node Cylinder.280
+08:37:55 | INFO: Blender create Mesh node Cylinder.005
+08:37:55 | INFO: Blender create Mesh node Cylinder.010
+08:37:55 | INFO: Blender create Mesh node Cylinder.022
+08:37:55 | INFO: Blender create Mesh node Cube.11839
+08:37:55 | INFO: Blender create Mesh node Cube.12993
+08:37:55 | INFO: Blender create Mesh node Cube.124
+08:37:55 | INFO: Blender create Mesh node Plane.004
+08:37:56 | INFO: glTF import finished in 1.52s
+00:24.953  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_t3_hero.png'
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.469  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.485  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.500  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:30.516  gpu.texture      | ERROR Failed to create GPU texture from Blender image
+00:31.203  render           | Saved: 'C:\hd adventure\bellmire-art\renders\art\town\bathhouse_tiers\town_bathhouse_tiers_side_by_side.png'
+RENDER town_bathhouse_t3_hero.png opaque=207001 (19.7%) border=0
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+FBX version: 7400
+RENDER town_bathhouse_tiers_side_by_side.png opaque=82835 (7.9%) border=0
+DONE {'bathhouse_t1': [7.128929138183594, 9.56161117553711, 6.3108757343143225], 'bathhouse_t2': [8.249783515930176, 9.682740688323975, 8.023045858368278], 'bathhouse_t3': [8.294891834259033, 9.682740688323975, 11.179458936676383]}
+Blender 5.2.3 LTS (hash e13b728c6880 built 2026-10-22 01:37:16)
+
+Blender quit

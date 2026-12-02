@@ -1,0 +1,365 @@
+{
+ "when_ct": "28 Nov 2026 12:4x-13:2x CT",
+ "tiers": {
+  "barracks_t1": {
+   "footprint_m": [
+    6.0,
+    4.0
+   ],
+   "storeys": 1,
+   "door_xy": [
+    0.0,
+    -2.0
+   ],
+   "core_centre_dx_dy": [
+    0.0,
+    0.0
+   ],
+   "core_dims_m": [
+    7.5373,
+    4.4,
+    6.2007
+   ],
+   "dims_m": [
+    7.5373,
+    5.5028,
+    6.2109
+   ],
+   "base_dz_m": 0.0,
+   "centre_dx_dy": [
+    0.0,
+    -0.5514
+   ],
+   "door_xy_after_recentre": [
+    -0.0122,
+    -2.0
+   ],
+   "n_obj": 56,
+   "n_tri": 2073,
+   "n_rack_obj": 10,
+   "n_walk_obj": 0,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_barracks_t1.glb",
+   "glb_bytes": 1120224,
+   "glb_mb": 1.068,
+   "rack_seen_front": {
+    "px": 7133,
+    "h_px": 124,
+    "w_px": 140,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 100172,
+    "hole_px": 4587,
+    "hole_frac": 0.0438,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.18,
+   "views": {
+    "front": {
+     "opaque_px": 275216,
+     "border_alpha_px": 0,
+     "subject_moved_px": 148975,
+     "hero_moved_px": 8848,
+     "hero_h_px": 163,
+     "hero_w_px": 168
+    },
+    "three_quarter": {
+     "opaque_px": 204176,
+     "border_alpha_px": 0,
+     "subject_moved_px": 94521,
+     "hero_moved_px": 5742,
+     "hero_h_px": 130,
+     "hero_w_px": 119
+    },
+    "side": {
+     "opaque_px": 393304,
+     "border_alpha_px": 0,
+     "subject_moved_px": 193763,
+     "hero_moved_px": 17872,
+     "hero_h_px": 166,
+     "hero_w_px": 456
+    },
+    "back": {
+     "opaque_px": 274960,
+     "border_alpha_px": 0,
+     "subject_moved_px": 135110,
+     "hero_moved_px": 8256,
+     "hero_h_px": 157,
+     "hero_w_px": 161
+    }
+   }
+  },
+  "barracks_t2": {
+   "footprint_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 2,
+   "door_xy": [
+    0.0,
+    -4.0
+   ],
+   "core_centre_dx_dy": [
+    0.0,
+    0.0
+   ],
+   "core_dims_m": [
+    8.2498,
+    9.99,
+    11.1375
+   ],
+   "dims_m": [
+    14.3909,
+    10.115,
+    11.1637
+   ],
+   "base_dz_m": 0.0,
+   "centre_dx_dy": [
+    3.0705,
+    -0.0625
+   ],
+   "door_xy_after_recentre": [
+    0.0,
+    -4.0
+   ],
+   "n_obj": 144,
+   "n_tri": 9790,
+   "n_rack_obj": 16,
+   "n_walk_obj": 0,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 5,
+   "glb": "assets/buildings/town_barracks_t2.glb",
+   "glb_bytes": 1366884,
+   "glb_mb": 1.304,
+   "rack_seen_front": {
+    "px": 4114,
+    "h_px": 75,
+    "w_px": 156,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 78253,
+    "hole_px": 14573,
+    "hole_frac": 0.157,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.18,
+   "views": {
+    "front": {
+     "opaque_px": 241929,
+     "border_alpha_px": 0,
+     "subject_moved_px": 120481,
+     "hero_moved_px": 3738,
+     "hero_h_px": 92,
+     "hero_w_px": 103
+    },
+    "three_quarter": {
+     "opaque_px": 207292,
+     "border_alpha_px": 0,
+     "subject_moved_px": 94030,
+     "hero_moved_px": 2019,
+     "hero_h_px": 76,
+     "hero_w_px": 60
+    },
+    "side": {
+     "opaque_px": 463951,
+     "border_alpha_px": 0,
+     "subject_moved_px": 262711,
+     "hero_moved_px": 5298,
+     "hero_h_px": 107,
+     "hero_w_px": 252
+    },
+    "back": {
+     "opaque_px": 241306,
+     "border_alpha_px": 0,
+     "subject_moved_px": 114733,
+     "hero_moved_px": 2829,
+     "hero_h_px": 94,
+     "hero_w_px": 100
+    }
+   }
+  },
+  "barracks_t3": {
+   "footprint_m": [
+    6.0,
+    10.0
+   ],
+   "storeys": 2,
+   "door_xy": [
+    0.0,
+    -5.0
+   ],
+   "core_centre_dx_dy": [
+    0.0,
+    0.0
+   ],
+   "core_dims_m": [
+    9.3583,
+    12.16,
+    11.154
+   ],
+   "dims_m": [
+    17.1792,
+    12.452,
+    11.3391
+   ],
+   "base_dz_m": 0.0,
+   "centre_dx_dy": [
+    3.9104,
+    -0.146
+   ],
+   "door_xy_after_recentre": [
+    0.0,
+    -5.0
+   ],
+   "n_obj": 219,
+   "n_tri": 37694,
+   "n_rack_obj": 22,
+   "n_walk_obj": 10,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_barracks_t3.glb",
+   "glb_bytes": 1923480,
+   "glb_mb": 1.834,
+   "rack_seen_front": {
+    "px": 3460,
+    "h_px": 75,
+    "w_px": 171,
+    "red_on_empty": false
+   },
+   "walk_x_m": 3.5749,
+   "roof_eave_x_m": 4.1249,
+   "walk_seen_three_quarter": {
+    "px": 5432,
+    "h_px": 120,
+    "w_px": 310,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 72336,
+    "hole_px": 10731,
+    "hole_frac": 0.1292,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.3,
+   "views": {
+    "front": {
+     "opaque_px": 231404,
+     "border_alpha_px": 0,
+     "subject_moved_px": 111986,
+     "hero_moved_px": 2336,
+     "hero_h_px": 85,
+     "hero_w_px": 53
+    },
+    "three_quarter": {
+     "opaque_px": 198017,
+     "border_alpha_px": 0,
+     "subject_moved_px": 88928,
+     "hero_moved_px": 1598,
+     "hero_h_px": 70,
+     "hero_w_px": 68
+    },
+    "side": {
+     "opaque_px": 438093,
+     "border_alpha_px": 0,
+     "subject_moved_px": 251224,
+     "hero_moved_px": 4340,
+     "hero_h_px": 91,
+     "hero_w_px": 254
+    },
+    "back": {
+     "opaque_px": 234116,
+     "border_alpha_px": 0,
+     "subject_moved_px": 111108,
+     "hero_moved_px": 2358,
+     "hero_h_px": 81,
+     "hero_w_px": 87
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "maxmb": 9.0,
+ "growth": "free",
+ "why_free": "t2 and t3 are both two storeys under the same 8.25 m-span tile roof family, so both ridge at wall_top+4.89 and the silhouette height does not grow t2->t3. The progression is material (plaster->uneven brick ALL THE WAY UP, because content's crier is 'raised in stone', not the inn's 'stone below, beam above'), length, yard and dressing. The monotonic gate is NOT carrying this sheet; my eye is.",
+ "see_through_cap": {
+  "barracks_t1": 0.18,
+  "barracks_t2": 0.18,
+  "barracks_t3": 0.3
+ },
+ "not_meshed_on_purpose": [
+  "archers on the roof - an archer is an NPC. t3 carries the railed roof walk they would stand on; the figures are the game build's.",
+  "E3PO's post on the wall - likewise. t3 carries the post; the sentry is not baked into a static landmark .glb.",
+  "smoke from the chimneys - VFX, not geometry."
+ ],
+ "sheet": {
+  "path": "renders/art/town/barracks/_tiers_side_by_side.png",
+  "opaque_px": 395280,
+  "subject_moved_px": 266176,
+  "border_alpha_px": 0,
+  "label_px": {
+   "barracks_t1": 2240,
+   "barracks_t2": 2844,
+   "barracks_t3": 2832
+  },
+  "silhouette": {
+   "barracks_t1": {
+    "px": 30462,
+    "h_px": 196,
+    "w_px": 233
+   },
+   "barracks_t2": {
+    "px": 76551,
+    "h_px": 360,
+    "w_px": 432
+   },
+   "barracks_t3": {
+    "px": 98337,
+    "h_px": 373,
+    "w_px": 490
+   }
+  },
+  "rack_seen": {
+   "barracks_t1": {
+    "px": 1895,
+    "h_px": 66,
+    "w_px": 58,
+    "red_on_empty": false
+   },
+   "barracks_t2": {
+    "px": 2990,
+    "h_px": 68,
+    "w_px": 92,
+    "red_on_empty": false
+   },
+   "barracks_t3": {
+    "px": 3251,
+    "h_px": 75,
+    "w_px": 195,
+    "red_on_empty": false
+   }
+  },
+  "spans": [
+   [
+    "barracks_t1",
+    0.0,
+    7.537
+   ],
+   [
+    "barracks_t2",
+    11.537,
+    25.928
+   ],
+   [
+    "barracks_t3",
+    29.928,
+    47.107
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

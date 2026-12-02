@@ -1,0 +1,688 @@
+{
+ "shape": "b",
+ "base": {
+  "glb": "mk_house_b.glb",
+  "footprint": [
+   5.5131,
+   7.5883
+  ],
+  "height": 13.0869
+ },
+ "t2_cut": 5.9,
+ "t2_roof_z": 0.62,
+ "t1_dims": {
+  "W": 4.4,
+  "D": 6.2,
+  "WALL": 2.3,
+  "RIDGE": 4.35,
+  "OV": 0.4
+ },
+ "tiers": {
+  "t1": {
+   "lo": [
+    -2.619999885559082,
+    -3.6649999618530273,
+    0.0
+   ],
+   "hi": [
+    2.619999885559082,
+    3.6649999618530273,
+    4.659999847412109
+   ],
+   "tris": 244,
+   "top_excl_furniture": 4.66,
+   "mat_area_xy": {
+    "MI_Dirt": 10.176,
+    "MI_Grass": 72.8,
+    "MI_Plaster": 5.456,
+    "MI_RoundTiles": 16.991,
+    "MI_WoodTrim_Wear": 1.093
+   },
+   "mat_area_wall": {
+    "MI_Dirt": 101.415,
+    "MI_Grass": 54.472,
+    "MI_Plaster": 27.888,
+    "MI_RoundTiles": 6.237,
+    "MI_WoodTrim_Wear": 16.162
+   },
+   "mat_polys": {
+    "MI_Dirt": 24,
+    "MI_Plaster": 10,
+    "MI_WoodTrim_Wear": 36,
+    "MI_Grass": 12,
+    "MI_RoundTiles": 42
+   },
+   "doors": [
+    "Door_2_Round"
+   ],
+   "height": 4.66,
+   "footprint": [
+    5.24,
+    7.33
+   ],
+   "sig": {
+    "n": 12,
+    "lo": [
+     0.389,
+     -4.015,
+     -0.02
+    ],
+    "hi": [
+     3.19,
+     3.415,
+     1.02
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -3.009,
+     "front": 0.35,
+     "back": -0.25
+    },
+    "door_x": -0.02
+   },
+   "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t1.glb",
+   "glb_bytes": 44500,
+   "shots": {
+    "front": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 263507,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    },
+    "side": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 246940,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    }
+   },
+   "sig_px": {
+    "front": 15445,
+    "side": 21294
+   },
+   "mat_z": {
+    "MI_Dirt": [
+     0.0,
+     2.35
+    ],
+    "MI_Grass": [
+     1.96,
+     4.35
+    ],
+    "MI_Plaster": [
+     2.25,
+     4.35
+    ],
+    "MI_RoundTiles": [
+     2.52,
+     4.66
+    ],
+    "MI_WoodTrim_Wear": [
+     0.0,
+     2.44
+    ]
+   }
+  },
+  "t2": {
+   "lo": [
+    -2.756538152694702,
+    -3.794139862060547,
+    0.0
+   ],
+   "hi": [
+    2.756538152694702,
+    3.794139862060547,
+    9.231915473937988
+   ],
+   "tris": 24514,
+   "top_excl_furniture": 8.5319,
+   "mat_area_xy": {
+    "MI_Brick": 0.98,
+    "MI_MetalOrnaments": 1.288,
+    "MI_Plaster": 0.0,
+    "MI_RockTrim": 17.416,
+    "MI_RoundTiles": 56.833,
+    "MI_UnevenBrick": 0.0,
+    "MI_WindowGlass": 0.0,
+    "MI_WoodTrim": 104.718,
+    "MI_WoodTrim_Wear": 19.952
+   },
+   "mat_area_wall": {
+    "MI_Brick": 12.92,
+    "MI_MetalOrnaments": 3.891,
+    "MI_Plaster": 118.659,
+    "MI_RockTrim": 39.445,
+    "MI_RoundTiles": 53.868,
+    "MI_UnevenBrick": 51.438,
+    "MI_WindowGlass": 10.281,
+    "MI_WoodTrim": 160.081,
+    "MI_WoodTrim_Wear": 78.133
+   },
+   "mat_polys": {
+    "MI_RockTrim": 14460,
+    "MI_WoodTrim": 2734,
+    "MI_WoodTrim_Wear": 3272,
+    "MI_MetalOrnaments": 668,
+    "MI_Plaster": 433,
+    "MI_RoundTiles": 1800,
+    "MI_Brick": 30,
+    "MI_UnevenBrick": 265,
+    "MI_WindowGlass": 596
+   },
+   "doors": [
+    "Door_4_Round.001"
+   ],
+   "height": 9.2319,
+   "footprint": [
+    5.5131,
+    7.5883
+   ],
+   "sig": {
+    "n": 41,
+    "lo": [
+     -0.46,
+     -4.149,
+     -0.005
+    ],
+    "hi": [
+     3.277,
+     3.344,
+     2.2
+    ],
+    "over": {
+     "east": 0.52,
+     "west": -2.297,
+     "front": 0.355,
+     "back": -0.45
+    },
+    "door_x": 1.293
+   },
+   "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t2.glb",
+   "glb_bytes": 1143408,
+   "shots": {
+    "front": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 249519,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    },
+    "side": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 284474,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    }
+   },
+   "sig_px": {
+    "front": 17007,
+    "side": 23313
+   },
+   "mat_z": {
+    "MI_Brick": [
+     3.13,
+     9.032
+    ],
+    "MI_MetalOrnaments": [
+     0.127,
+     2.293
+    ],
+    "MI_Plaster": [
+     0.007,
+     8.048
+    ],
+    "MI_RockTrim": [
+     0.0,
+     9.232
+    ],
+    "MI_RoundTiles": [
+     5.986,
+     8.532
+    ],
+    "MI_UnevenBrick": [
+     0.007,
+     3.007
+    ],
+    "MI_WindowGlass": [
+     1.072,
+     5.749
+    ],
+    "MI_WoodTrim": [
+     2.884,
+     8.211
+    ],
+    "MI_WoodTrim_Wear": [
+     0.04,
+     5.872
+    ]
+   }
+  },
+  "t3": {
+   "lo": [
+    -2.756538152694702,
+    -3.794139862060547,
+    0.0
+   ],
+   "hi": [
+    2.756538152694702,
+    3.794139862060547,
+    13.09395980834961
+   ],
+   "tris": 29644,
+   "top_excl_furniture": 13.094,
+   "mat_area_xy": {
+    "MI_Brick": 0.0,
+    "MI_MetalOrnaments": 1.288,
+    "MI_Plaster": 0.0,
+    "MI_RockTrim": 15.937,
+    "MI_RoundTiles": 56.833,
+    "MI_UnevenBrick": 0.0,
+    "MI_WindowGlass": 0.0,
+    "MI_WoodTrim": 143.913,
+    "MI_WoodTrim_Wear": 39.89
+   },
+   "mat_area_wall": {
+    "MI_Brick": 21.12,
+    "MI_MetalOrnaments": 3.891,
+    "MI_Plaster": 202.305,
+    "MI_RockTrim": 38.895,
+    "MI_RoundTiles": 86.883,
+    "MI_UnevenBrick": 51.438,
+    "MI_WindowGlass": 21.918,
+    "MI_WoodTrim": 284.62,
+    "MI_WoodTrim_Wear": 151.477
+   },
+   "mat_polys": {
+    "MI_RockTrim": 14454,
+    "MI_WoodTrim": 4796,
+    "MI_WoodTrim_Wear": 5692,
+    "MI_MetalOrnaments": 668,
+    "MI_Plaster": 839,
+    "MI_RoundTiles": 1800,
+    "MI_Brick": 72,
+    "MI_UnevenBrick": 265,
+    "MI_WindowGlass": 1058
+   },
+   "doors": [
+    "Door_4_Round.001"
+   ],
+   "height": 13.094,
+   "footprint": [
+    5.5131,
+    7.5883
+   ],
+   "sig": {
+    "n": 49,
+    "lo": [
+     0.291,
+     -4.139,
+     0.0
+    ],
+    "hi": [
+     3.327,
+     3.434,
+     1.51
+    ],
+    "over": {
+     "east": 0.57,
+     "west": -3.047,
+     "front": 0.345,
+     "back": -0.36
+    },
+    "door_x": 1.293
+   },
+   "glb": "C:\\hd adventure\\bellmire-art\\assets\\buildings\\town_house_b_t3.glb",
+   "glb_bytes": 1519700,
+   "shots": {
+    "front": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 243818,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    },
+    "side": {
+     "w": 1024,
+     "h": 1024,
+     "opaque_px": 283771,
+     "border_alpha": 0.0,
+     "blank": false,
+     "clipped": false
+    }
+   },
+   "sig_px": {
+    "front": 14695,
+    "side": 18994
+   },
+   "mat_z": {
+    "MI_Brick": [
+     3.13,
+     7.133
+    ],
+    "MI_MetalOrnaments": [
+     0.127,
+     2.293
+    ],
+    "MI_Plaster": [
+     0.007,
+     12.313
+    ],
+    "MI_RockTrim": [
+     0.0,
+     3.016
+    ],
+    "MI_RoundTiles": [
+     8.988,
+     13.094
+    ],
+    "MI_UnevenBrick": [
+     0.007,
+     3.007
+    ],
+    "MI_WindowGlass": [
+     1.072,
+     8.872
+    ],
+    "MI_WoodTrim": [
+     2.884,
+     12.577
+    ],
+    "MI_WoodTrim_Wear": [
+     0.04,
+     8.995
+    ]
+   }
+  }
+ },
+ "gates": {
+  "all_three_tiers": {
+   "ok": true,
+   "have": [
+    "t1",
+    "t2",
+    "t3"
+   ]
+  },
+  "mat_names": {
+   "ok": true,
+   "offenders": {},
+   "why": "town.gd _dress() textures by name from KIT_MAT_NAMES; anything else ships grey"
+  },
+  "livery_surface": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "polys": 42,
+     "tile_area_xy_m2": 16.991,
+     "z": [
+      2.52,
+      4.66
+     ],
+     "tier_top_excl_chimney": 4.66,
+     "tier_top_all": 4.66,
+     "gap_below_top": 0.0,
+     "ok": true
+    },
+    "t2": {
+     "polys": 1800,
+     "tile_area_xy_m2": 56.833,
+     "z": [
+      5.986,
+      8.532
+     ],
+     "tier_top_excl_chimney": 8.532,
+     "tier_top_all": 9.232,
+     "gap_below_top": -0.0,
+     "ok": true
+    },
+    "t3": {
+     "polys": 1800,
+     "tile_area_xy_m2": 56.833,
+     "z": [
+      8.988,
+      13.094
+     ],
+     "tier_top_excl_chimney": 13.094,
+     "tier_top_all": 13.094,
+     "gap_below_top": 0.0,
+     "ok": true
+    }
+   },
+   "threshold": "top-down tile area >= 2.0 m2 and reaching within 0.35 m of the tier top",
+   "why": "MI_RoundTiles is the DISTRICT SIGNAL (town.gd:949-956,970). t1 is thatch per content, so it carries a salvaged tile ridge or the district colour blanks across 61 houses at town levels 1-4"
+  },
+  "footprint": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "w": 5.24,
+     "d": 7.33,
+     "ok": true
+    },
+    "t2": {
+     "w": 5.5131,
+     "d": 7.5883,
+     "ok": true
+    },
+    "t3": {
+     "w": 5.5131,
+     "d": 7.5883,
+     "ok": true
+    }
+   },
+   "base": [
+    5.5131,
+    7.5883
+   ],
+   "why": "town.gd _rect() sizes the plot from the BASE AABB; a deeper tier puts its front wall in the carriageway"
+  },
+  "pivot": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "base_z": 0.0,
+     "ok": true
+    },
+    "t2": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "base_z": 0.0,
+     "ok": true
+    },
+    "t3": {
+     "cx": 0.0,
+     "cy": 0.0,
+     "base_z": 0.0,
+     "ok": true
+    }
+   },
+   "why": "a tier swap happens on the house node's own origin"
+  },
+  "height_ladder": {
+   "ok": true,
+   "heights": {
+    "t1": 4.66,
+    "t2": 9.232,
+    "t3": 13.094
+   },
+   "why": "content: low huts -> timber houses -> tall stone-footed houses"
+  },
+  "ladder_separation": {
+   "ok": true,
+   "per_ladder": {
+    "t2_over_t3": 0.705,
+    "t1_over_t2": 0.505,
+    "gap_t1_t2": 4.572,
+    "gap_t2_t3": 3.862,
+    "shipped_reference": {
+     "a_t2_over_t3": 0.644,
+     "b_t2_over_t3": 0.705
+    }
+   },
+   "why": "height_ladder tests ORDER and FINDING TWELVE was correctly ordered and still read as one house. RED ON EMPTY only - the side-by-side sheet is the acceptance test and this number is the suspect."
+  },
+  "t2_timber_read": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "wall_area_m2": 206.17,
+     "timber_m2": 16.16,
+     "stone_m2": 0.0,
+     "timber_frac": 0.078,
+     "ok": true
+    },
+    "t2": {
+     "wall_area_m2": 528.72,
+     "timber_m2": 238.21,
+     "stone_m2": 103.8,
+     "timber_frac": 0.451,
+     "ok": true
+    },
+    "t3": {
+     "wall_area_m2": 862.55,
+     "timber_m2": 436.1,
+     "stone_m2": 111.45,
+     "timber_frac": 0.506,
+     "ok": true
+    }
+   },
+   "threshold": "RED ON EMPTY only: wall area > 1 m2 on every tier and t2 carries SOME timber. The balance is reported, not thresholded - the side-by-side picture is the acceptance test.",
+   "why": "content's t2 is 'timber houses' in all eight districts and t3 is stone-footed/tall; measured as viewer-facing wall area, not polys"
+  },
+  "door_marker": {
+   "ok": true,
+   "per_tier": {
+    "t1": [
+     "Door_2_Round"
+    ],
+    "t2": [
+     "Door_4_Round.001"
+    ],
+    "t3": [
+     "Door_4_Round.001"
+    ]
+   },
+   "why": "town.gd:2221 walks for Door_* to place the doorway"
+  },
+  "signature": {
+   "ok": true,
+   "per_tier": {
+    "t1": {
+     "objs": 12,
+     "over": {
+      "east": 0.57,
+      "west": -3.009,
+      "front": 0.35,
+      "back": -0.25
+     },
+     "moved_px": {
+      "front": 15445,
+      "side": 21294
+     },
+     "best": 21294,
+     "ok": true
+    },
+    "t2": {
+     "objs": 41,
+     "over": {
+      "east": 0.52,
+      "west": -2.297,
+      "front": 0.355,
+      "back": -0.45
+     },
+     "moved_px": {
+      "front": 17007,
+      "side": 23313
+     },
+     "best": 23313,
+     "ok": true
+    },
+    "t3": {
+     "objs": 49,
+     "over": {
+      "east": 0.57,
+      "west": -3.047,
+      "front": 0.345,
+      "back": -0.36
+     },
+     "moved_px": {
+      "front": 14695,
+      "side": 18994
+     },
+     "best": 18994,
+     "ok": true
+    }
+   },
+   "floor_px": 500,
+   "why": "people want to see what they pay for: a house must show someone lives there"
+  }
+ },
+ "errors": [],
+ "chimney": {
+  "kit": [],
+  "authored": true
+ },
+ "ladder_layout": {
+  "x": {
+   "t1": -8.51,
+   "t2": -0.14,
+   "t3": 8.38
+  },
+  "widths": [
+   5.24,
+   5.51,
+   5.51
+  ],
+  "gap_m": 3.0,
+  "why": "derived from measured footprints; hardcoded slots crowded c"
+ },
+ "ladder": {
+  "stream": {
+   "w": 1024,
+   "h": 532,
+   "opaque_px": 73719,
+   "border_alpha": 0.0,
+   "blank": false,
+   "clipped": false
+  },
+  "second": {
+   "w": 1024,
+   "h": 532,
+   "opaque_px": 70475,
+   "border_alpha": 0.0,
+   "blank": false,
+   "clipped": false
+  },
+  "over": {
+   "w": 1024,
+   "h": 532,
+   "opaque_px": 96436,
+   "border_alpha": 0.0,
+   "blank": false,
+   "clipped": false
+  }
+ },
+ "redproof_empty_frame": {
+  "w": 1024,
+  "h": 1024,
+  "opaque_px": 0,
+  "border_alpha": 0.0,
+  "blank": true,
+  "clipped": false,
+  "gate_went_red": true,
+  "why": "if this reads blank:false the blank check cannot see an absent subject"
+ },
+ "blanks": [],
+ "clipped": [],
+ "verdict": "GREEN"
+}

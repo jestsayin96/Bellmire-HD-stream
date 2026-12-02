@@ -1,0 +1,252 @@
+{
+ "errors": [
+  "t1 LEAVES ENVELOPE in x: -1.6716..1.6713, allowed +-1.6250",
+  "t1 LEAVES ENVELOPE in y (thickness): -0.8672..0.8000, allowed +-0.8000",
+  "t1 UNIT MESH OUTSIDE [-0.5,0.5] in x: -0.5143..0.5143 - the engine would draw it the wrong size",
+  "t1 UNIT MESH OUTSIDE [-0.5,0.5] in y: -0.5420..0.5000 - the engine would draw it the wrong size",
+  "t2 LEAVES ENVELOPE in x: -1.6485..1.6568, allowed +-1.6250",
+  "t2 LEAVES ENVELOPE in y (thickness): -0.8250..0.8250, allowed +-0.8000",
+  "t2 UNIT MESH OUTSIDE [-0.5,0.5] in x: -0.5072..0.5098 - the engine would draw it the wrong size",
+  "t2 UNIT MESH OUTSIDE [-0.5,0.5] in y: -0.5156..0.5156 - the engine would draw it the wrong size",
+  "t3 LEAVES ENVELOPE in z: -1.0000..5.0025, allowed -1.00..5.00",
+  "TIER NOT SEEN ON THE SHEET: t1 moved 0 px - RED ON EMPTY",
+  "TIER NOT RENDERED: t1 px=0 h_px=0"
+ ],
+ "tiers": {
+  "t1": {
+   "design_span_m": [
+    3.343,
+    1.667,
+    5.886
+   ],
+   "design_z": [
+    -1.0,
+    4.886
+   ],
+   "top_m": 4.886,
+   "n_tri": 590,
+   "n_obj": 2,
+   "unit_span": [
+    1.0286,
+    1.042,
+    0.9809
+   ],
+   "unit_box": [
+    [
+     -0.5143,
+     -0.542,
+     -0.5
+    ],
+    [
+     0.5143,
+     0.5,
+     0.4809
+    ]
+   ],
+   "reconstructed_m": [
+    3.343,
+    1.667,
+    5.886
+   ],
+   "glb": "assets/buildings/town_wall_t1.glb",
+   "glb_ok": true,
+   "glb_mb": 0.065,
+   "import_sibling": false
+  },
+  "t2": {
+   "design_span_m": [
+    3.305,
+    1.65,
+    5.725
+   ],
+   "design_z": [
+    -1.0,
+    4.725
+   ],
+   "top_m": 4.725,
+   "n_tri": 270,
+   "n_obj": 3,
+   "unit_span": [
+    1.017,
+    1.0312,
+    0.9542
+   ],
+   "unit_box": [
+    [
+     -0.5072,
+     -0.5156,
+     -0.5
+    ],
+    [
+     0.5098,
+     0.5156,
+     0.4542
+    ]
+   ],
+   "reconstructed_m": [
+    3.305,
+    1.65,
+    5.725
+   ],
+   "glb": "assets/buildings/town_wall_t2.glb",
+   "glb_ok": true,
+   "glb_mb": 0.031,
+   "import_sibling": false
+  },
+  "t3": {
+   "design_span_m": [
+    3.25,
+    1.6,
+    6.002
+   ],
+   "design_z": [
+    -1.0,
+    5.003
+   ],
+   "top_m": 5.003,
+   "n_tri": 102,
+   "n_obj": 1,
+   "unit_span": [
+    1.0,
+    1.0,
+    1.0004
+   ],
+   "unit_box": [
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5004
+    ]
+   ],
+   "reconstructed_m": [
+    3.25,
+    1.6,
+    6.002
+   ],
+   "glb": "assets/buildings/town_wall_t3.glb",
+   "glb_ok": true,
+   "glb_mb": 0.012,
+   "import_sibling": false
+  }
+ },
+ "L_spread": {
+  "m=0.45": {
+   "ax": 85.5,
+   "az": 64.8,
+   "n": 158,
+   "L_min": 2.828,
+   "L_mean": 3.252,
+   "L_max": 3.648,
+   "x_stretch_min": 0.87,
+   "x_stretch_max": 1.122
+  },
+  "m=0.60": {
+   "ax": 109.6,
+   "az": 82.1,
+   "n": 201,
+   "L_min": 2.816,
+   "L_mean": 3.261,
+   "L_max": 3.676,
+   "x_stretch_min": 0.866,
+   "x_stretch_max": 1.131
+  },
+  "m=0.80": {
+   "ax": 141.8,
+   "az": 105.1,
+   "n": 259,
+   "L_min": 2.8,
+   "L_mean": 3.261,
+   "L_max": 3.69,
+   "x_stretch_min": 0.862,
+   "x_stretch_max": 1.135
+  },
+  "m=1.00": {
+   "ax": 174.0,
+   "az": 128.1,
+   "n": 318,
+   "L_min": 2.782,
+   "L_mean": 3.252,
+   "L_max": 3.688,
+   "x_stretch_min": 0.856,
+   "x_stretch_max": 1.135
+  }
+ },
+ "envelope": {
+  "nominal_scale": [
+   3.25,
+   1.6,
+   6.0
+  ],
+  "boxmesh_default_measured": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "measured_at": "2026-11-29T10:40:29-06:00 CT, Godot 4.7.2 headless"
+ },
+ "engine": "BLENDER_EEVEE",
+ "hero": {
+  "px": 259041,
+  "h_px": 739,
+  "w_px": 1936
+ },
+ "shots": {
+  "ladder_sheet": {
+   "path": "renders/art/wall/_ladder_sheet.png",
+   "opaque_px": 492480,
+   "border_alpha_px": 0,
+   "silhouette": {
+    "t1": {
+     "px": 0,
+     "h_px": 0,
+     "w_px": 0
+    },
+    "t2": {
+     "px": 94574,
+     "h_px": 724,
+     "w_px": 1069
+    },
+    "t3": {
+     "px": 178408,
+     "h_px": 725,
+     "w_px": 1495
+    }
+   }
+  },
+  "wide": {
+   "path": "renders/art/wall/_wide.png",
+   "opaque_px": 257530,
+   "border_alpha_px": 0
+  }
+ },
+ "spans": [
+  [
+   "t1",
+   -2.95,
+   2.15
+  ],
+  [
+   "t2",
+   23.13,
+   28.18
+  ],
+  [
+   "t3",
+   49.19,
+   54.12
+  ]
+ ],
+ "what_this_proof_does_not_cover": [
+  "THE VERTICAL STRETCH. hi-lo = 6.0 + |terrain delta| across the chord, and I cannot measure that delta from Blender - it needs town.gd's own height_at along the real ellipse. Every render here is on FLAT ground at exactly 6.0. A 1 m delta stretches the stakes, posts and merlons 17% taller, which is the one distortion no picture of mine shows.",
+  "THE REAL TERRAIN, THE REAL MATERIALS AND THE REAL LIGHT. _stone() is the engine's material and the engine applies material_override to the MultiMesh - see the wiring note: the override MUST be dropped or it will paint all three tiers one grey and erase the whole ladder. No render of mine can show that, because my materials are mine.",
+  "THE SEAM BETWEEN SEGMENTS at a stretch other than nominal. The arc is instanced with the engine's own maths so the seams are real, but only at m=0.60 and flat ground.",
+  "THE GATES AND THE TOWERS. _tower() and _gatehouse() are separate procedural geometry and are untouched: at t3 a bright ashlar wall will meet grey procedural towers. That is a visible mismatch and it is the next item, not this one.",
+  "SOLIDITY above z=4.05 is NOT measured and must not be: the embrasures between merlons are open sky ON PURPOSE, so a see-through test over the crenellation band would fail the one tier that is correct."
+ ],
+ "verdict": "RED"
+}

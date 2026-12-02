@@ -1,0 +1,633 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+SNAPSHOT on: https://paaukwaffaamazgrndbv.supabase.co every 15 s
+HUB ACTIONS on: polling every 5 s
+ERROR: Cannot open file 'res://.godot/imported/town_granary_t1.glb-a4663dbc45d62131f56378a1bddb1704.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_granary_t1.glb-a4663dbc45d62131f56378a1bddb1704.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_granary_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_watermill_t1.glb-e5f30871991b1c00143484807b0093b5.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_watermill_t1.glb-e5f30871991b1c00143484807b0093b5.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_watermill_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_windmill_t1.glb-c06a8cacb32ddaa94e1e290565a61fbc.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_windmill_t1.glb-c06a8cacb32ddaa94e1e290565a61fbc.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_windmill_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_a_t1.glb-fa0bfce66c3692fc5de5d88da2df68b8.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_a_t1.glb-fa0bfce66c3692fc5de5d88da2df68b8.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_a_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_b_t1.glb-f32c26e7d699e4d686a1ad8912cf2b57.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_b_t1.glb-f32c26e7d699e4d686a1ad8912cf2b57.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_b_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_c_t1.glb-527d566957746c0c1b13ecf695b97d4e.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_c_t1.glb-527d566957746c0c1b13ecf695b97d4e.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_c_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_d_t1.glb-619da39ea081907f037fc4b96be99632.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_d_t1.glb-619da39ea081907f037fc4b96be99632.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_d_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+TWITCH joined #jestsayin96
+TWITCH_EVENTSUB bot token valid (bellmirebro), 10 min left
+TWITCH_EVENTSUB bot token refreshed, 260 min left
+TWITCH_EVENTSUB seeded subs pane with 4 subscriber(s)
+TWITCH_EVENTSUB welcome, session AgoQRWxO, keepalive 10 s
+TWITCH_EVENTSUB seeded subs pane with 4 subscriber(s)
+RIG: no clip 'Interact' on Worker_Male - playing its idle
+RIG: no clip 'Idle_B' on Rogue_Hooded - playing its idle
+TWITCH_EVENTSUB subscribed 7 of 7
+=== WINDOWED ===
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: AMD - AMD Radeon RX 9070 XT
+
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:994)
+       [1] _ready (res://scripts/town.gd:548)
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+ERROR: Cannot open file 'res://.godot/imported/town_granary_t1.glb-a4663dbc45d62131f56378a1bddb1704.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_granary_t1.glb-a4663dbc45d62131f56378a1bddb1704.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_granary_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_granary_tier (res://scripts/town.gd:1460)
+       [1] show_level (res://scripts/town.gd:1217)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_watermill_t1.glb-e5f30871991b1c00143484807b0093b5.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_watermill_t1.glb-e5f30871991b1c00143484807b0093b5.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_watermill_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_watermill_tier (res://scripts/town.gd:1487)
+       [1] show_level (res://scripts/town.gd:1219)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_windmill_t1.glb-c06a8cacb32ddaa94e1e290565a61fbc.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_windmill_t1.glb-c06a8cacb32ddaa94e1e290565a61fbc.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_windmill_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _show_windmill_tier (res://scripts/town.gd:1518)
+       [1] show_level (res://scripts/town.gd:1220)
+       [2] check_town_level (res://scripts/economy.gd:178)
+       [3] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_a_t1.glb-fa0bfce66c3692fc5de5d88da2df68b8.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_a_t1.glb-fa0bfce66c3692fc5de5d88da2df68b8.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_a_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_a_tier (res://scripts/town.gd:1545)
+       [2] show_level (res://scripts/town.gd:1221)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_b_t1.glb-f32c26e7d699e4d686a1ad8912cf2b57.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_b_t1.glb-f32c26e7d699e4d686a1ad8912cf2b57.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_b_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_b_tier (res://scripts/town.gd:1559)
+       [2] show_level (res://scripts/town.gd:1222)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_c_t1.glb-527d566957746c0c1b13ecf695b97d4e.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_c_t1.glb-527d566957746c0c1b13ecf695b97d4e.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_c_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_c_tier (res://scripts/town.gd:1573)
+       [2] show_level (res://scripts/town.gd:1223)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Cannot open file 'res://.godot/imported/town_house_d_t1.glb-619da39ea081907f037fc4b96be99632.scn'.
+   at: load (core/io/resource_format_binary.cpp:1156)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://.godot/imported/town_house_d_t1.glb-619da39ea081907f037fc4b96be99632.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+ERROR: Failed loading resource: res://assets/buildings/town_house_d_t1.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _swap_house_shape (res://scripts/town.gd:1596)
+       [1] _show_house_d_tier (res://scripts/town.gd:1586)
+       [2] show_level (res://scripts/town.gd:1224)
+       [3] check_town_level (res://scripts/economy.gd:178)
+       [4] _process (res://scripts/economy.gd:321)
+U247 FEED OK class=CanvasLayer card_showing=false panel_vis=true
+RIG: no clip 'Idle_B' on Rogue - playing its idle
+U247 STATS f=160 { "seen": 36, "admitted": 2, "merged": 0, "dropped": 24, "dropped_protected": 0, "min_gap": 0.80614955555556, "by_pri": [0, 1, 1, 0] } shown=2 pending=10 card=false panel_vis=true panel_rect=[P: (585.0, 369.0), S: (750.0, 277.0)]
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife hazel picks up a hazel log'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife hazel chops a hazel bough'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife pitch picks up a pitch log'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife pitch chops a pitch bough'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken picks up a bracken log'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken chops a bracken bough'
+U247 PANEL f160 @Panel@7267 [P: (0.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f160 @Panel@7274 [P: (960.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f160 @Panel@7281 [P: (0.0, 507.6), S: (960.0, 507.6)]
+U247 PANEL f160 @Panel@7288 [P: (960.0, 507.6), S: (960.0, 507.6)]
+U247 f160 panels=4 clipped=0 overlaps=0
+RIG: no clip 'Interact' on OldClassy_Male - playing its idle
+RIG: no clip '2H_Melee_Attack_Chop' on Viking_Female - playing its idle
+U247 STATS f=400 { "seen": 37, "admitted": 4, "merged": 0, "dropped": 25, "dropped_protected": 0, "min_gap": 0.80614955555556, "by_pri": [0, 1, 1, 2] } shown=2 pending=8 card=false panel_vis=true panel_rect=[P: (585.0, 369.0), S: (750.0, 277.0)]
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife pitch chops a pitch bough'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken picks up a bracken log'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken chops a bracken bough'
+U247 LOG t=3.0 DROP overflow pri=0 'The guard parts in two, and E3PO fills the gap without being asked.'
+U247 LOG t=4.0 ADMIT pri=3 q=9 'Brother Moss has fallen to the raiders at the moss gate'
+U247 LOG t=4.8 ADMIT pri=3 q=8 'Brother Flint has fallen to the raiders at the flint gate'
+U247 PANEL f400 @Panel@7267 [P: (0.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f400 @Panel@7274 [P: (960.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f400 @Panel@7281 [P: (0.0, 507.6), S: (960.0, 507.6)]
+U247 PANEL f400 @Panel@7288 [P: (960.0, 507.6), S: (960.0, 507.6)]
+U247 f400 panels=4 clipped=0 overlaps=0
+U247 STATS f=700 { "seen": 38, "admitted": 4, "merged": 0, "dropped": 25, "dropped_protected": 0, "min_gap": 0.80614955555556, "by_pri": [0, 1, 1, 2] } shown=2 pending=9 card=false panel_vis=true panel_rect=[P: (585.0, 369.0), S: (750.0, 277.0)]
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife pitch chops a pitch bough'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken picks up a bracken log'
+U247 LOG t=1.8 DROP overflow pri=0 'Goodwife bracken chops a bracken bough'
+U247 LOG t=3.0 DROP overflow pri=0 'The guard parts in two, and E3PO fills the gap without being asked.'
+U247 LOG t=4.0 ADMIT pri=3 q=9 'Brother Moss has fallen to the raiders at the moss gate'
+U247 LOG t=4.8 ADMIT pri=3 q=8 'Brother Flint has fallen to the raiders at the flint gate'
+U247 PANEL f700 @Panel@7267 [P: (0.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f700 @Panel@7274 [P: (960.0, 0.0), S: (960.0, 507.6)]
+U247 PANEL f700 @Panel@7281 [P: (0.0, 507.6), S: (960.0, 507.6)]
+U247 PANEL f700 @Panel@7288 [P: (960.0, 507.6), S: (960.0, 507.6)]
+U247 f700 panels=4 clipped=0 overlaps=0
+U247_DONE
+=== END ===

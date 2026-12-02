@@ -1,0 +1,15 @@
+{
+  "_source": "NOTES.md, ORIGINS",
+  "origins": [
+    "tomb",
+    "worked seam",
+    "fallen hold",
+    "temple",
+    "lair",
+    "prison",
+    "workshop",
+    "buried town"
+  ],
+  "causality": "Inverted on purpose. shape_for picks the SHAPE first (guaranteeing all six shapes inside every six floors), then origin_for draws from the origins that could plausibly have made that shape. A cavern is always a lair or a buried town; a cross is always a fortress or a tomb.",
+  "budget": "One 'tell' line per delve, on floor 1 only."
+}

@@ -1,0 +1,644 @@
+{
+ "when_ct": "28 Nov 2026 22:3x-23:xx CST",
+ "tiers": {
+  "watermill_t1": {
+   "nave_m": [
+    5.2,
+    5.0
+   ],
+   "storeys": 0,
+   "door_x": null,
+   "ground": "stone pad",
+   "n_leaves": 0,
+   "walls": "none - content's t1 has no walls",
+   "height_m": 3.84,
+   "front_line_y_m": -4.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the roof's measured front edge) are the gates that can fail.",
+   "dims_m": [
+    8.0027,
+    6.1641,
+    3.9246
+   ],
+   "bounds_lo": [
+    -3.9777,
+    -4.854,
+    0.0
+   ],
+   "bounds_hi": [
+    4.025,
+    1.3101,
+    3.9246
+   ],
+   "base_dz_m": 0.0,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 51,
+   "n_tri": 660,
+   "n_dress_obj": 20,
+   "n_light_obj": 0,
+   "n_millstone_obj": 11,
+   "n_leanto_obj": 20,
+   "n_sluice_obj": 0,
+   "n_weir_obj": 0,
+   "n_iron_obj": 0,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [],
+   "door_leaf_y": [],
+   "model_top_m": 11.136,
+   "top_over_model_m": -7.2114,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82 - WARNING ZERO IMAGES EMBEDDED (untextured export?)",
+   "n_images_in_file": 0,
+   "glb": "assets/buildings/town_watermill_t1.glb",
+   "glb_bytes": 106940,
+   "glb_mb": 0.102,
+   "millstone_seen_front": {
+    "px": 7551,
+    "h_px": 93,
+    "w_px": 298,
+    "red_on_empty": false,
+    "hero_h_px": 124,
+    "h_floor_derived": 37,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": 37079,
+    "h_px": 228,
+    "w_px": 505,
+    "red_on_empty": false,
+    "hero_h_px": 124,
+    "h_floor_derived": 68,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 124,
+    "h_floor_derived": 37,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 124,
+    "h_floor_derived": 12,
+    "asked_from": "front"
+   },
+   "sluice_seen_back": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 121,
+    "h_floor_derived": 26,
+    "asked_from": "back"
+   },
+   "weir_seen_back": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 121,
+    "h_floor_derived": 14,
+    "asked_from": "back"
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 155,
+    "h_floor_derived": 27,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 9857,
+    "h_px": 70,
+    "w_px": 291,
+    "red_on_empty": false,
+    "hero_h_px": 102,
+    "h_floor_derived": 45,
+    "asked_from": "three_quarter"
+   },
+   "open_front": {
+    "open_rows": 61,
+    "open_row_frac": 0.6224,
+    "red_on_empty": false
+   },
+   "solidity_front": {
+    "silhouette_px": 36448,
+    "hole_px": 8565,
+    "hole_frac": 0.1903,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.52,
+   "views": {
+    "front": {
+     "opaque_px": 163626,
+     "border_alpha_px": 0,
+     "subject_moved_px": 48928,
+     "hero_moved_px": 5629,
+     "hero_h_px": 124,
+     "hero_w_px": 131
+    },
+    "three_quarter": {
+     "opaque_px": 147151,
+     "border_alpha_px": 0,
+     "subject_moved_px": 38484,
+     "hero_moved_px": 3615,
+     "hero_h_px": 102,
+     "hero_w_px": 95
+    },
+    "side": {
+     "opaque_px": 351933,
+     "border_alpha_px": 0,
+     "subject_moved_px": 83117,
+     "hero_moved_px": 11523,
+     "hero_h_px": 155,
+     "hero_w_px": 390
+    },
+    "back": {
+     "opaque_px": 151409,
+     "border_alpha_px": 0,
+     "subject_moved_px": 35220,
+     "hero_moved_px": 5288,
+     "hero_h_px": 121,
+     "hero_w_px": 257
+    }
+   }
+  },
+  "watermill_t2": {
+   "nave_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 1,
+   "door_x": 0.0,
+   "ground": "dirt",
+   "n_leaves": 1,
+   "walls": "uneven brick, one storey",
+   "roof_module_span_y": [
+    -4.854,
+    4.8288
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 8.0127,
+   "front_line_y_m": -4.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the roof's measured front edge) are the gates that can fail.",
+   "dims_m": [
+    8.2498,
+    9.6827,
+    8.0144
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -4.854,
+    -0.0017
+   ],
+   "bounds_hi": [
+    4.1249,
+    4.8287,
+    8.0127
+   ],
+   "base_dz_m": -0.0017,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 78,
+   "n_tri": 12302,
+   "n_dress_obj": 43,
+   "n_light_obj": 0,
+   "n_millstone_obj": 0,
+   "n_leanto_obj": 0,
+   "n_sluice_obj": 8,
+   "n_weir_obj": 0,
+   "n_iron_obj": 0,
+   "n_plinth_obj": 0,
+   "door_leaf_x": [
+    [
+     -0.0431,
+     1.0716
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -4.0918,
+     -3.8824
+    ]
+   ],
+   "model_top_m": 11.136,
+   "top_over_model_m": -3.1233,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_watermill_t2.glb",
+   "glb_bytes": 1683168,
+   "glb_mb": 1.605,
+   "millstone_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 123,
+    "h_floor_derived": 36,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 123,
+    "h_floor_derived": 67,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 123,
+    "h_floor_derived": 36,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 123,
+    "h_floor_derived": 12,
+    "asked_from": "front"
+   },
+   "sluice_seen_back": {
+    "px": 7144,
+    "h_px": 80,
+    "w_px": 120,
+    "red_on_empty": false,
+    "hero_h_px": 117,
+    "h_floor_derived": 25,
+    "asked_from": "back"
+   },
+   "weir_seen_back": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 117,
+    "h_floor_derived": 14,
+    "asked_from": "back"
+   },
+   "plinth_seen_side": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 118,
+    "h_floor_derived": 21,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 3486,
+    "h_px": 108,
+    "w_px": 263,
+    "red_on_empty": false,
+    "hero_h_px": 94,
+    "h_floor_derived": 42,
+    "asked_from": "three_quarter"
+   },
+   "solidity_front": {
+    "silhouette_px": 80387,
+    "hole_px": 1401,
+    "hole_frac": 0.0171,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.22,
+   "views": {
+    "front": {
+     "opaque_px": 231014,
+     "border_alpha_px": 0,
+     "subject_moved_px": 121070,
+     "hero_moved_px": 5055,
+     "hero_h_px": 123,
+     "hero_w_px": 111
+    },
+    "three_quarter": {
+     "opaque_px": 179361,
+     "border_alpha_px": 0,
+     "subject_moved_px": 89780,
+     "hero_moved_px": 3155,
+     "hero_h_px": 94,
+     "hero_w_px": 87
+    },
+    "side": {
+     "opaque_px": 366122,
+     "border_alpha_px": 0,
+     "subject_moved_px": 226551,
+     "hero_moved_px": 8298,
+     "hero_h_px": 118,
+     "hero_w_px": 315
+    },
+    "back": {
+     "opaque_px": 230853,
+     "border_alpha_px": 0,
+     "subject_moved_px": 111430,
+     "hero_moved_px": 4805,
+     "hero_h_px": 117,
+     "hero_w_px": 111
+    }
+   }
+  },
+  "watermill_t3": {
+   "nave_m": [
+    6.0,
+    8.0
+   ],
+   "storeys": 2,
+   "door_x": 0.0,
+   "ground": "cut-stone plinth",
+   "n_leaves": 1,
+   "walls": "uneven brick, two storeys",
+   "roof_module_span_y": [
+    -4.854,
+    4.8288
+   ],
+   "roof_shift_y": -0.0,
+   "height_m": 12.0854,
+   "front_line_y_m": -4.0,
+   "front_line_gate_is_tautological_by_construction": true,
+   "front_line_note": "front_line = -body_d/2 + dy and every builder returns dy = FRONT_Y + body_d/2, so this subtraction is FRONT_Y whatever the geometry does. Inherited from granarygen and KEPT because it catches a builder that computes dy differently, but it is NOT the facade pin. Gate 3b (the authored leaf's measured Y) and gate 2 (the roof's measured front edge) are the gates that can fail.",
+   "dims_m": [
+    8.2498,
+    9.6827,
+    12.0854
+   ],
+   "bounds_lo": [
+    -4.1249,
+    -4.854,
+    0.0
+   ],
+   "bounds_hi": [
+    4.1249,
+    4.8287,
+    12.0854
+   ],
+   "base_dz_m": 0.0,
+   "roof_front_edge_y_m": -4.854,
+   "n_obj": 135,
+   "n_tri": 41746,
+   "n_dress_obj": 58,
+   "n_light_obj": 8,
+   "n_millstone_obj": 0,
+   "n_leanto_obj": 0,
+   "n_sluice_obj": 0,
+   "n_weir_obj": 3,
+   "n_iron_obj": 13,
+   "n_plinth_obj": 2,
+   "door_leaf_x": [
+    [
+     -0.0431,
+     1.0716
+    ]
+   ],
+   "door_leaf_y": [
+    [
+     -4.0918,
+     -3.8824
+    ]
+   ],
+   "model_top_m": 11.136,
+   "top_over_model_m": 0.9494,
+   "gable_overhang_measured_m": 0.854,
+   "export_note": "jpeg q82",
+   "n_images_in_file": 6,
+   "glb": "assets/buildings/town_watermill_t3.glb",
+   "glb_bytes": 1842924,
+   "glb_mb": 1.758,
+   "millstone_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 117,
+    "h_floor_derived": 35,
+    "asked_from": "front"
+   },
+   "leanto_seen_front": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 117,
+    "h_floor_derived": 64,
+    "asked_from": "front"
+   },
+   "iron_seen_front": {
+    "px": 1896,
+    "h_px": 87,
+    "w_px": 81,
+    "red_on_empty": false,
+    "hero_h_px": 117,
+    "h_floor_derived": 35,
+    "asked_from": "front"
+   },
+   "light_seen_front": {
+    "px": 1045,
+    "h_px": 57,
+    "w_px": 52,
+    "red_on_empty": false,
+    "hero_h_px": 117,
+    "h_floor_derived": 11,
+    "asked_from": "front"
+   },
+   "sluice_seen_back": {
+    "px": -1,
+    "h_px": -1,
+    "w_px": -1,
+    "red_on_empty": true,
+    "hero_h_px": 175,
+    "h_floor_derived": 38,
+    "asked_from": "back"
+   },
+   "weir_seen_back": {
+    "px": 6068,
+    "h_px": 50,
+    "w_px": 326,
+    "red_on_empty": false,
+    "hero_h_px": 175,
+    "h_floor_derived": 21,
+    "asked_from": "back",
+    "weir_alpha_px": 3172,
+    "plinth_alpha_px": 9540,
+    "weir_x_px": [
+     430,
+     749
+    ],
+    "plinth_x_px": [
+     463,
+     716
+    ],
+    "shadow_free": true,
+    "weir_proud_of_plinth_px": 33,
+    "weir_proud_floor_px": 10
+   },
+   "plinth_seen_side": {
+    "px": 11467,
+    "h_px": 83,
+    "w_px": 394,
+    "red_on_empty": false,
+    "hero_h_px": 118,
+    "h_floor_derived": 21,
+    "asked_from": "side"
+   },
+   "dress_seen_three_quarter": {
+    "px": 6340,
+    "h_px": 218,
+    "w_px": 164,
+    "red_on_empty": false,
+    "hero_h_px": 92,
+    "h_floor_derived": 41,
+    "asked_from": "three_quarter"
+   },
+   "solidity_front": {
+    "silhouette_px": 126439,
+    "hole_px": 185,
+    "hole_frac": 0.0015,
+    "red_on_empty": false
+   },
+   "see_through_cap": 0.18,
+   "views": {
+    "front": {
+     "opaque_px": 275250,
+     "border_alpha_px": 0,
+     "subject_moved_px": 178318,
+     "hero_moved_px": 4857,
+     "hero_h_px": 117,
+     "hero_w_px": 201
+    },
+    "three_quarter": {
+     "opaque_px": 216616,
+     "border_alpha_px": 0,
+     "subject_moved_px": 130885,
+     "hero_moved_px": 3048,
+     "hero_h_px": 92,
+     "hero_w_px": 76
+    },
+    "side": {
+     "opaque_px": 443341,
+     "border_alpha_px": 0,
+     "subject_moved_px": 312249,
+     "hero_moved_px": 8490,
+     "hero_h_px": 118,
+     "hero_w_px": 279
+    },
+    "back": {
+     "opaque_px": 274649,
+     "border_alpha_px": 0,
+     "subject_moved_px": 172026,
+     "hero_moved_px": 4385,
+     "hero_h_px": 175,
+     "hero_w_px": 100
+    }
+   }
+  }
+ },
+ "errors": [],
+ "px": 1024,
+ "growth": "monotonic",
+ "why_monotonic": "every step grows in BOTH height and richness: an open shed at 3.84 m -> a walled one-storey mill at 8.01 m -> two storeys on a 0.95 m cut-stone plinth at 12.08 m. Unlike the well (whose t3 fountain is legitimately shorter) there is no reason to hand this sheet the looser 'free' rule.",
+ "the_wheel_is_not_in_the_mesh": {
+  "where_it_is": "town.gd:_watermill_at() builds it in GDScript after instancing the glb: 12 BoxMesh paddles 1.2x0.9x0.12 on a TAU/12 ring at radius 2.5, two TorusMesh rims (2.3/2.55) at x +-0.55, a 3.2 m CylinderMesh axle, one wood material, spinning at -0.6 in _spinners.",
+  "why_no_tier_meshes_one": "it is parented at pos.z - dep*0.5 - 2.9 with dep = _depth_of = 8.0, i.e. 2.9 m behind the back wall. A wheel in the mesh would be a SECOND wheel 2.9 m in front of the engine's.",
+  "what_content_asks_that_is_therefore_unmet": "the wheel ladder itself - t1 'An open wheel', t2 'a wooden wheel', t3 'an iron-shod wheel'. It is ONE wooden wheel at every tier today. That is a town.gd change and town.gd is the GAME BUILD lane's file. Named in the summary; NOT claimed as delivered here.",
+  "and_the_depth_constant_is_more_load_bearing_here": "the granary's 8.0 fed the forecourt and the prop radius. lm_watermill's 8.0 ALSO places the wheel and sizes the bank plinth _box(width+0.6, 3.2, dep+0.6). All three tiers hold it exactly, which is why t3 grows up."
+ },
+ "contract": {
+  "front_line_y_m": -4.0,
+  "door_x_m": 0.0,
+  "door_bay_index": 1,
+  "leaf_module": "Door_4_Round (NOT Door_2_Round)",
+  "authored_leaf_x_m": [
+   -0.0427,
+   1.0728
+  ],
+  "authored_leaf_y_m": [
+   -4.092,
+   -3.882
+  ],
+  "plot_x_half": 4.1249,
+  "plot_y": [
+   -4.854,
+   4.8288
+  ],
+  "gable_overhang_m": 0.854,
+  "model_top_m": 11.136,
+  "body_depth_m": 8.0,
+  "why_door_x_is_zero": "lm_watermill's Wall_UnevenBrick_Door_Round.014 spans x -1.000..+1.000, bay centre 0.0 - NOT the granary's -2.0. On W_MODS 3 that is bay index 1.",
+  "why_leaf_takes_no_offset": "lm_watermill's Door_4_Round.005 spans x -0.043..+1.072; the module placed at a bay of 0.0 with no centring offset reproduces that to 0.4 mm, as the granary's and the sawmill's did.",
+  "why_t3_grows_up": "the back is where town.gd parents the wheel off a depth of 8.0, and content's t3 is 'a stone mill' not a longer one. t3 lands at 12.08 m against lm_watermill's own 11.136 - the 0.95 m difference is exactly its plinth, so the mill house itself is the model's own two-storey height."
+ },
+ "see_through_cap": {
+  "watermill_t1": 0.52,
+  "watermill_t2": 0.22,
+  "watermill_t3": 0.18
+ },
+ "see_through_cap_note": "t1's 0.52 is LOOSE ON PURPOSE and is therefore a WEAK gate: an open-sided lean-to is mostly holes, which is content's 'open'. What carries t1 is the `seen` moved-pixel test on the millstone and the lean-to frame, not solidity.",
+ "lattice": "lm_watermill carries ONE Wall_Plaster_WoodGrid (node 26, x 2.89 y 4.68 z -3.00, hole 0.2144, upper storey, unbacked per TOWN_OPENING_LIST.md). NO tier here places it; the upper side bays take backed thin windows under the companion rule. This does not fix the landmark - that defect is still open and still this lane's.",
+ "not_meshed_on_purpose": [
+  "THE WHEEL, at every tier - the engine builds it. See the_wheel_is_not_in_the_mesh above. This is the big one.",
+  "THE BRIDGE of content's t3 - it spans the river by definition and the river is terrain town.gd generates from river_pts. A bridge inside an 8.2 x 9.7 m building footprint would not reach water. Engine/terrain work, named in the summary.",
+  "THE CARTS of content's t3 - granarygen measured Prop_Wagon at 1.95 x 4.02 m. The t3 body fills x -3..+3 of a +-4.1249 plot (1.12 m each side) and the band behind the back wall is 0.83 m and now holds the weir. There is nowhere inside the footprint to park a 4 m cart. town.gd already dresses this landmark via _dress(h, 'green'); the cart belongs in that runtime yard.",
+  "THE MILL POND of content's t2 - water, not mesh.",
+  "the millstones INSIDE the t2/t3 mill house - interior, and this is an exterior ladder. The t1 stones ARE meshed because content's t1 has no walls and the street sees straight in."
+ ],
+ "sheet": {
+  "path": "renders/art/town/watermill/_tiers_side_by_side.png",
+  "opaque_px": 396832,
+  "subject_moved_px": 283509,
+  "border_alpha_px": 0,
+  "label_px": {
+   "watermill_t1": 3832,
+   "watermill_t2": 3256,
+   "watermill_t3": 3432
+  },
+  "silhouette": {
+   "watermill_t1": {
+    "px": 28570,
+    "h_px": 176,
+    "w_px": 261
+   },
+   "watermill_t2": {
+    "px": 76236,
+    "h_px": 325,
+    "w_px": 377
+   },
+   "watermill_t3": {
+    "px": 120640,
+    "h_px": 459,
+    "w_px": 379
+   }
+  },
+  "spans": [
+   [
+    "watermill_t1",
+    0.0,
+    8.003
+   ],
+   [
+    "watermill_t2",
+    12.503,
+    20.753
+   ],
+   [
+    "watermill_t3",
+    25.253,
+    33.502
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

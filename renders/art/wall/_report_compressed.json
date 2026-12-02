@@ -1,0 +1,409 @@
+{
+ "errors": [],
+ "tiers": {
+  "t1": {
+   "design_span_m": [
+    3.25,
+    1.6,
+    5.89
+   ],
+   "design_z": [
+    -1.0,
+    4.89
+   ],
+   "top_m": 4.89,
+   "n_tri": 638,
+   "n_obj": 1,
+   "n_surface": 3,
+   "parts": [
+    "earth",
+    "stakes",
+    "repairs"
+   ],
+   "unit_span": [
+    1.0,
+    1.0,
+    0.9816
+   ],
+   "unit_box": [
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.4816
+    ]
+   ],
+   "reconstructed_m": [
+    3.25,
+    1.6,
+    5.89
+   ],
+   "glb": "assets/buildings/town_wall_t1.glb",
+   "glb_ok": true,
+   "glb_mb": 0.07,
+   "import_sibling": true
+  },
+  "t2": {
+   "design_span_m": [
+    3.25,
+    1.6,
+    5.725
+   ],
+   "design_z": [
+    -1.0,
+    4.725
+   ],
+   "top_m": 4.725,
+   "n_tri": 374,
+   "n_obj": 1,
+   "n_surface": 4,
+   "parts": [
+    "rubble",
+    "patch",
+    "hoard",
+    "frame"
+   ],
+   "unit_span": [
+    1.0,
+    1.0,
+    0.9542
+   ],
+   "unit_box": [
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.4542
+    ]
+   ],
+   "reconstructed_m": [
+    3.25,
+    1.6,
+    5.725
+   ],
+   "glb": "assets/buildings/town_wall_t2.glb",
+   "glb_ok": true,
+   "glb_mb": 0.042,
+   "import_sibling": true
+  },
+  "t3": {
+   "design_span_m": [
+    3.25,
+    1.6,
+    6.0
+   ],
+   "design_z": [
+    -1.0,
+    5.0
+   ],
+   "top_m": 5.0,
+   "n_tri": 372,
+   "n_obj": 1,
+   "n_surface": 2,
+   "parts": [
+    "ashlar",
+    "ashlar_b"
+   ],
+   "unit_span": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "unit_box": [
+    [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    [
+     0.5,
+     0.5,
+     0.5
+    ]
+   ],
+   "reconstructed_m": [
+    3.25,
+    1.6,
+    6.0
+   ],
+   "glb": "assets/buildings/town_wall_t3.glb",
+   "glb_ok": true,
+   "glb_mb": 0.04,
+   "import_sibling": true
+  }
+ },
+ "L_spread": {
+  "m=0.45": {
+   "ax": 85.5,
+   "az": 64.8,
+   "n": 158,
+   "L_min": 2.828,
+   "L_mean": 3.252,
+   "L_max": 3.648,
+   "x_stretch_min": 0.87,
+   "x_stretch_max": 1.122
+  },
+  "m=0.60": {
+   "ax": 109.6,
+   "az": 82.1,
+   "n": 201,
+   "L_min": 2.816,
+   "L_mean": 3.261,
+   "L_max": 3.676,
+   "x_stretch_min": 0.866,
+   "x_stretch_max": 1.131
+  },
+  "m=0.80": {
+   "ax": 141.8,
+   "az": 105.1,
+   "n": 259,
+   "L_min": 2.8,
+   "L_mean": 3.261,
+   "L_max": 3.69,
+   "x_stretch_min": 0.862,
+   "x_stretch_max": 1.135
+  },
+  "m=1.00": {
+   "ax": 174.0,
+   "az": 128.1,
+   "n": 318,
+   "L_min": 2.782,
+   "L_mean": 3.252,
+   "L_max": 3.688,
+   "x_stretch_min": 0.856,
+   "x_stretch_max": 1.135
+  }
+ },
+ "envelope": {
+  "nominal_scale": [
+   3.25,
+   1.6,
+   6.0
+  ],
+  "boxmesh_default_measured": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "measured_at": "2026-11-29T10:40:29-06:00 CT, Godot 4.7.2 headless"
+ },
+ "engine": "BLENDER_EEVEE",
+ "glb_mesh_objects": {
+  "t1": 1,
+  "t2": 1,
+  "t3": 1
+ },
+ "imported_unit_box": {
+  "t1": [
+   [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   [
+    0.5,
+    0.5,
+    0.4816
+   ]
+  ],
+  "t2": [
+   [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   [
+    0.5,
+    0.5,
+    0.4542
+   ]
+  ],
+  "t3": [
+   [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   [
+    0.5,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "silhouette_alone": {
+  "t1": {
+   "px": 42177,
+   "h_px": 177,
+   "w_px": 295
+  },
+  "t2": {
+   "px": 45260,
+   "h_px": 169,
+   "w_px": 294
+  },
+  "t3": {
+   "px": 48827,
+   "h_px": 184,
+   "w_px": 295
+  }
+ },
+ "hero": {
+  "px": 2790,
+  "h_px": 81,
+  "w_px": 100
+ },
+ "shots": {
+  "ladder_sheet": {
+   "path": "renders/art/wall/_ladder_sheet_compressed.png",
+   "opaque_px": 646252,
+   "border_alpha_px": 0,
+   "silhouette": {
+    "t1": {
+     "px": 50227,
+     "h_px": 193,
+     "w_px": 522,
+     "sweep": {
+      "0.02": 50227,
+      "0.05": 41592,
+      "0.10": 30744,
+      "0.20": 4096
+     }
+    },
+    "t2": {
+     "px": 56661,
+     "h_px": 201,
+     "w_px": 546,
+     "sweep": {
+      "0.02": 56661,
+      "0.05": 42877,
+      "0.10": 18806,
+      "0.20": 6430
+     }
+    },
+    "t3": {
+     "px": 61712,
+     "h_px": 217,
+     "w_px": 416,
+     "sweep": {
+      "0.02": 61712,
+      "0.05": 53460,
+      "0.10": 42884,
+      "0.20": 2065
+     }
+    }
+   }
+  },
+  "wide": {
+   "path": "renders/art/wall/_wide_compressed.png",
+   "opaque_px": 312138,
+   "border_alpha_px": 0
+  }
+ },
+ "spans": [
+  [
+   "t1",
+   -3.92,
+   6.47
+  ],
+  [
+   "t2",
+   10.47,
+   20.86
+  ],
+  [
+   "t3",
+   24.86,
+   35.26
+  ]
+ ],
+ "arc_chords_m": {
+  "t1": [
+   2.816,
+   2.818,
+   2.822,
+   2.828
+  ],
+  "t2": [
+   2.816,
+   2.818,
+   2.822,
+   2.828
+  ],
+  "t3": [
+   2.816,
+   2.818,
+   2.822,
+   2.828
+  ]
+ },
+ "hero_el0": {
+  "px": 2191,
+  "h_px": 72,
+  "w_px": 40
+ },
+ "silhouette_el0": {
+  "t1": {
+   "px": 44303,
+   "h_px": 170,
+   "w_px": 569
+  },
+  "t2": {
+   "px": 48366,
+   "h_px": 166,
+   "w_px": 835
+  },
+  "t3": {
+   "px": 49199,
+   "h_px": 174,
+   "w_px": 549
+  }
+ },
+ "value_ladder": {
+  "t1": 0.3467,
+  "t2": 0.4226,
+  "t3": 0.5801
+ },
+ "hero_ratio": {
+  "t1": {
+   "want": 2.4,
+   "got": 2.36,
+   "wall_h_px": 170,
+   "hero_h_px": 72
+  },
+  "t2": {
+   "want": 2.33,
+   "got": 2.31,
+   "wall_h_px": 166,
+   "hero_h_px": 72
+  },
+  "t3": {
+   "want": 2.45,
+   "got": 2.42,
+   "wall_h_px": 174,
+   "hero_h_px": 72
+  }
+ },
+ "what_this_proof_does_not_cover": [
+  "THE VERTICAL STRETCH. hi-lo = 6.0 + |terrain delta| across the chord, and I cannot measure that delta from Blender - it needs town.gd's own height_at along the real ellipse. Every render here is on FLAT ground at exactly 6.0. A 1 m delta stretches the stakes, posts and merlons 17% taller, which is the one distortion no picture of mine shows.",
+  "THE REAL TERRAIN, THE REAL MATERIALS AND THE REAL LIGHT. _stone() is the engine's material and the engine applies material_override to the MultiMesh - see the wiring note: the override MUST be dropped or it will paint all three tiers one grey and erase the whole ladder. No render of mine can show that, because my materials are mine.",
+  "THE SEAM BETWEEN SEGMENTS at a stretch other than nominal. The arc is instanced with the engine's own maths so the seams are real, but only at m=0.60 and flat ground.",
+  "THE GATES AND THE TOWERS. _tower() and _gatehouse() are separate procedural geometry and are untouched: at t3 a bright ashlar wall will meet grey procedural towers. That is a visible mismatch and it is the next item, not this one.",
+  "SOLIDITY above z=4.05 is NOT measured and must not be: the embrasures between merlons are open sky ON PURPOSE, so a see-through test over the crenellation band would fail the one tier that is correct."
+ ],
+ "verdict": "GREEN",
+ "arc": {
+  "i0": 0,
+  "segments_per_arc": 5,
+  "m": 0.6,
+  "terrain": "FLAT - the one thing this cannot prove"
+ }
+}

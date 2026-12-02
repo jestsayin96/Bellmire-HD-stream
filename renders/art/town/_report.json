@@ -1,0 +1,189 @@
+{
+ "when_ct": "01 Dec 2026 03:39 CT",
+ "tiers": {
+  "well_t1": {
+   "title": "The Well",
+   "tier": 1,
+   "n_parts": 39,
+   "n_vert": 596,
+   "n_mesh_merged": 6,
+   "dims": [
+    1.5666,
+    1.891,
+    1.7163
+   ],
+   "base_dz_m": -0.26,
+   "centre_dx_dy": [
+    -0.0833,
+    -0.0281
+   ],
+   "glb": "assets/buildings/town_well_t1.glb",
+   "glb_bytes": 54292,
+   "views": {
+    "front": {
+     "opaque_px": 195747,
+     "border_alpha_px": 0,
+     "subject_moved_px": 37007,
+     "hero_moved_px": 80436
+    },
+    "three_quarter": {
+     "opaque_px": 121414,
+     "border_alpha_px": 0,
+     "subject_moved_px": 19807,
+     "hero_moved_px": 41781
+    },
+    "side": {
+     "opaque_px": 183035,
+     "border_alpha_px": 0,
+     "subject_moved_px": 26278,
+     "hero_moved_px": 80981
+    },
+    "back": {
+     "opaque_px": 194870,
+     "border_alpha_px": 0,
+     "subject_moved_px": 34016,
+     "hero_moved_px": 81011
+    }
+   }
+  },
+  "well_t2": {
+   "title": "The Well Kept",
+   "tier": 2,
+   "n_parts": 82,
+   "n_vert": 976,
+   "n_mesh_merged": 7,
+   "dims": [
+    2.0869,
+    2.0869,
+    2.415
+   ],
+   "base_dz_m": -0.3,
+   "centre_dx_dy": [
+    0.0,
+    0.0
+   ],
+   "glb": "assets/buildings/town_well_t2.glb",
+   "glb_bytes": 84384,
+   "views": {
+    "front": {
+     "opaque_px": 219791,
+     "border_alpha_px": 0,
+     "subject_moved_px": 79076,
+     "hero_moved_px": 78344
+    },
+    "three_quarter": {
+     "opaque_px": 134497,
+     "border_alpha_px": 0,
+     "subject_moved_px": 41977,
+     "hero_moved_px": 41450
+    },
+    "side": {
+     "opaque_px": 187549,
+     "border_alpha_px": 0,
+     "subject_moved_px": 45719,
+     "hero_moved_px": 80455
+    },
+    "back": {
+     "opaque_px": 219266,
+     "border_alpha_px": 0,
+     "subject_moved_px": 78612,
+     "hero_moved_px": 80732
+    }
+   }
+  },
+  "well_t3": {
+   "title": "The Fountain",
+   "tier": 3,
+   "n_parts": 54,
+   "n_vert": 1047,
+   "n_mesh_merged": 4,
+   "dims": [
+    2.52,
+    2.52,
+    1.64
+   ],
+   "base_dz_m": 0.0,
+   "centre_dx_dy": [
+    0.0,
+    0.0
+   ],
+   "glb": "assets/buildings/town_well_t3.glb",
+   "glb_bytes": 92248,
+   "views": {
+    "front": {
+     "opaque_px": 208672,
+     "border_alpha_px": 0,
+     "subject_moved_px": 69498,
+     "hero_moved_px": 76405
+    },
+    "three_quarter": {
+     "opaque_px": 122843,
+     "border_alpha_px": 0,
+     "subject_moved_px": 36125,
+     "hero_moved_px": 40902
+    },
+    "side": {
+     "opaque_px": 183162,
+     "border_alpha_px": 0,
+     "subject_moved_px": 46477,
+     "hero_moved_px": 81889
+    },
+    "back": {
+     "opaque_px": 208219,
+     "border_alpha_px": 0,
+     "subject_moved_px": 63947,
+     "hero_moved_px": 82831
+    }
+   }
+  }
+ },
+ "errors": [],
+ "overhead_sheet": {},
+ "sheet": {
+  "path": "renders/art/town/_tiers_side_by_side.png",
+  "opaque_px": 314744,
+  "subject_moved_px": 166479,
+  "border_alpha_px": 0,
+  "label_px": {
+   "well_t1": 2736,
+   "well_t2": 3096,
+   "well_t3": 3116
+  },
+  "silhouette": {
+   "well_t1": {
+    "px": 25664,
+    "h_px": 265,
+    "w_px": 267
+   },
+   "well_t2": {
+    "px": 54600,
+    "h_px": 362,
+    "w_px": 303
+   },
+   "well_t3": {
+    "px": 47973,
+    "h_px": 269,
+    "w_px": 366
+   }
+  },
+  "spans": [
+   [
+    "well_t1",
+    0.0,
+    1.567
+   ],
+   [
+    "well_t2",
+    2.017,
+    4.104
+   ],
+   [
+    "well_t3",
+    4.554,
+    7.074
+   ]
+  ]
+ },
+ "engine": "BLENDER_EEVEE",
+ "verdict": "GREEN"
+}

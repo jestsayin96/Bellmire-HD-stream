@@ -1,0 +1,10 @@
+{
+ "superseded": true,
+ "superseded_at": "2026-11-24 ~06:10 CT, pass 2",
+ "why": "pass 1 measured this model on the STAFF basis and recorded carry_assumed. gear.gd's default arms give this path held_rot (0,0,0) at hand_scale 0.62, so the staff run described a carry nothing ships. This file carries NO numbers on purpose - a second copy of a live register is a map that goes stale.",
+ "see": {
+  "engine_carry_the_game_would_ship": "renders/art/wand/engine/_report.json",
+  "staff_reference_run_pass_1_reproduced": "renders/art/wand/staff/_report.json",
+  "roll_sweep": "renders/art/wand/_roll_sweep.json"
+ }
+}

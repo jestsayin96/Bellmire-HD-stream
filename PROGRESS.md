@@ -28221,3 +28221,10 @@ Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 
 Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
+
+## 2026-12-02T08:23:54-06:00 C-335 (BLOCKED — data/ absent, no content changes)
+TAKE THIS NEXT gave CONTENT: stand down (all hub text wired). Standing order 3 says pick up the top lane item
+(town growth and building text, lore_lines.json). Cannot: data/ (items, lore_lines, bosses, potions, drops) is not in
+the tree on main, content, or laptop; last removed by 8408452b. Nothing to edit, so no JSON written and no data file created.
+Not restoring from history on my own: that is a tree decision for the team lead. Needs: data/ back in tree, or a ruling
+that content lane edits restored copies on `content`.

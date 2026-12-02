@@ -28333,3 +28333,18 @@ Headless gate (--quit-after 300): no SCRIPT ERROR / Parse Error in the seven HUD
 .godot/imported .scn for assets/buildings/town_*_t1.glb in this worktree (unimported cache, not a script fault).
 Lock: RUNNING 10:53:10-06:00, IDLE 10:54:03-06:00 (HUD).
 Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+### TL-82 | 2026-12-02T12:14 CT
+TEAM LEAD. Six merges: H98 (hub pet icons 72-entry whitelist + CSS polish 4, +65 app.js, +37/-10 css, +51 notes),
+S263 (laptop street banners L5+ free city, +52 growth.gd), C-338 (content +4 hub text dictionaries ladder/roll/bags/bands, +63 lore_lines.json),
+art (38 fishing+material icons, 38 web copies, 56 renders, +133 files),
+HUD U288 (stand-down, docs only), chatbot (merge-only, no file diff).
+Hub publish 80 (4bc4272d) — pet icons + CSS polish + 38 art icons on gh-pages. Security gate PASS
+(el() 822, innerHTML 17 page-owned, eval 0, Function 0, CSP strict, createElement 23).
+Dead data at 9 (corrected from TL-81's 19 — was including 10 expanded nested/interior keys;
+core top-level unreferenced count stable at 9 since TL-77).
+  9 unreferenced: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+    onramp, dye_flavour, growth_progress, hub_party_text, _gating.
+  122 _note keys. 12 _source keys. 248 total keys across 16 data files.
+Plan synced to all 7 worktrees. All 6 lane branches pushed.
+3 conflict resolutions (laptop, content, hud PROGRESS.md) — all marker-only strips, 0 content lines lost each.

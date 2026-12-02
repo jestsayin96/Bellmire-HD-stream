@@ -24395,5 +24395,128 @@
     "unpublished": "The board has not reported in yet.",
     "aria_bounty": "Bounty on {name}, {gold} gold"
   },
-  "_note_c342": "C-342 / TAKE THIS NEXT CONTENT row (P4+P5+P7, follow-on to C-341). Three more pre-staged hub-panel dictionaries, same shape as C-338 to C-341: hub_errand_text (System 15, Town Jobs, !errand; panel for hub_actions kinds errand_accept / errand_complete; the job list itself stays in onramp.town_jobs), hub_achievements_text (System 32, deeds and titles), hub_bounty_text (System 28, !bounty). Plain copy with no invented rewards, counts or timers: amounts, times and totals are tokens the game fills. Tokens: {n} {total} {gold} {name} {job} {giver} {pay} {title} {place} {date} {time} {state}. No floor count stated. READ BY: hub app.js renderErrands / renderDeeds / renderBounties when those panels land (dead until wired, on purpose). Additive; no existing key touched. Content worker never touches code."
+  "_note_c342": "C-342 / TAKE THIS NEXT CONTENT row (P4+P5+P7, follow-on to C-341). Three more pre-staged hub-panel dictionaries, same shape as C-338 to C-341: hub_errand_text (System 15, Town Jobs, !errand; panel for hub_actions kinds errand_accept / errand_complete; the job list itself stays in onramp.town_jobs), hub_achievements_text (System 32, deeds and titles), hub_bounty_text (System 28, !bounty). Plain copy with no invented rewards, counts or timers: amounts, times and totals are tokens the game fills. Tokens: {n} {total} {gold} {name} {job} {giver} {pay} {title} {place} {date} {time} {state}. No floor count stated. READ BY: hub app.js renderErrands / renderDeeds / renderBounties when those panels land (dead until wired, on purpose). Additive; no existing key touched. Content worker never touches code.",
+  "town_street_life": {
+    "yard_storage": {
+      "_note": "C-343 / town-first: yard_storage = the three per-house yard clusters behind each house (S266, growth.gd _upgrade, houses at town level 2+). Variants match the committed props: crates_rope (stacked crates + rope coil), barrel_bucket (barrel + wooden bucket), workbench (workbench + empty crate). Each variant is tiers[3] keyed to town_buildings.tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is spoken when the yard first appears (level 2). NO `see` key on purpose: the committed props are the same at every tier, so there is no visible change to describe. Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+      "crates_rope": {
+        "tiers": [
+          {
+            "name": "The Crate Heap",
+            "crier": "Crates stacked behind the house and tied down with a bit of rope. It leans a little.",
+            "plaque": "Mind the stack."
+          },
+          {
+            "name": "The Crate Stack",
+            "crier": "Square crates, stacked straight and roped. Someone has taught the children to stack.",
+            "plaque": "Stack square."
+          },
+          {
+            "name": "The Store Stack",
+            "crier": "Crates marked by owner, and a rope hung on a peg. The yard keeps itself.",
+            "plaque": "Marked and counted."
+          }
+        ]
+      },
+      "barrel_bucket": {
+        "tiers": [
+          {
+            "name": "The Rain Barrel",
+            "crier": "A barrel catches the roof-water, with a wooden bucket beside it. The lid is a board.",
+            "plaque": "Water for the garden."
+          },
+          {
+            "name": "The Yard Barrel",
+            "crier": "A hooped barrel with a lid that fits, and a bucket with a good handle.",
+            "plaque": "Hooped and lidded."
+          },
+          {
+            "name": "The Cooper's Barrel",
+            "crier": "An oak barrel, iron-hooped, and a bucket to match. The cooper signed the lid.",
+            "plaque": "Signed by the cooper."
+          }
+        ]
+      },
+      "workbench": {
+        "tiers": [
+          {
+            "name": "The Trestle",
+            "crier": "A plank on two stumps behind the house, and a crate under it for the tools.",
+            "plaque": "Mend it yourself."
+          },
+          {
+            "name": "The Workbench",
+            "crier": "A proper bench with a vice, and a crate for offcuts. The house mends its own tools now.",
+            "plaque": "Offcuts to the crate."
+          },
+          {
+            "name": "The Home Workshop",
+            "crier": "A joiner's bench, racks on the wall, a crate for every size of nail. Folk here make as well as mend.",
+            "plaque": "A place for every tool."
+          }
+        ]
+      }
+    },
+    "vendor_carts": {
+      "_note": "C-343 / town-first: vendor_carts = the roadside vendor stalls placed every ~30 m along main roads (S265, growth.gd _market_carts, town level 3+, three rotating variants). Variants match the committed props: stall_cart (stall cart + barrel), barrel_cluster (barrels + farm crates), produce_stall (stall + produce crates + bucket). Each variant is tiers[3] keyed to town_buildings.tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is spoken when carts first appear (level 3). NO `see` key on purpose: the props do not change by tier. Tier 1 is patched and make-do, tier 3 is licensed and prosperous. READ BY: nothing yet. Dead until wired, on purpose.",
+      "stall_cart": {
+        "tiers": [
+          {
+            "name": "The Hand Cart",
+            "crier": "A hand cart with a barrel at its wheel. Whoever pushed it here sells from it.",
+            "plaque": "Cash on the cart."
+          },
+          {
+            "name": "The Stall Cart",
+            "crier": "A painted cart with an awning-pole and a barrel of stock. Same spot every market day.",
+            "plaque": "Same spot daily."
+          },
+          {
+            "name": "The Trader's Cart",
+            "crier": "A sprung cart, lettered, with a licence nailed to the side. The road keeps a place for it.",
+            "plaque": "Licensed. Weighed."
+          }
+        ]
+      },
+      "barrel_cluster": {
+        "tiers": [
+          {
+            "name": "The Barrel Stand",
+            "crier": "Two barrels and a crate by the road, selling what the farms could spare.",
+            "plaque": "Ask the farmer."
+          },
+          {
+            "name": "The Produce Barrels",
+            "crier": "Barrels of apples, crates of carrots, a scoop on a string. The road smells of orchard.",
+            "plaque": "Scoop on the string."
+          },
+          {
+            "name": "The Grocer's Row",
+            "crier": "Graded barrels, labelled by farm and week. The grocer takes cheats to the Hall.",
+            "plaque": "Graded and labelled."
+          }
+        ]
+      },
+      "produce_stall": {
+        "tiers": [
+          {
+            "name": "The Trestle Stall",
+            "crier": "A trestle with a sack awning, apples in a crate, a bucket for the bruised ones.",
+            "plaque": "Bruised, half price."
+          },
+          {
+            "name": "The Market Stall",
+            "crier": "A stall with a roof and a counter, crates stacked under it. A bucket for the scraps.",
+            "plaque": "Open from first bell."
+          },
+          {
+            "name": "The Fine Stall",
+            "crier": "Oiled wood, a striped roof, a counter swept every hour. Even the bucket is painted.",
+            "plaque": "Swept hourly."
+          }
+        ]
+      }
+    }
+  },
+  "_note_c343": "C-343 added 2 Dec 2026 CST. town_street_life{yard_storage,vendor_carts}: tier text for the two newest committed town visuals, S266 yard storage clusters behind houses (L2+) and S265 roadside vendor carts (L3+). Shape: <family>{_note, <variant>{tiers[3]{name,crier,plaque}}}, tiers keyed to town_buildings.tier_levels 1/5/9, no `see` on purpose. 3 variants x 3 tiers x 2 families = 18 entries. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count."
 }

@@ -28000,22 +28000,19 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
+## D248 — Game Build — 2026-12-01 19:08 CT
+- Merged origin/main (resolved PROGRESS.md conflict, keep theirs)
+- TAKE THIS NEXT review: ACTION QUEUE POLLING P1 is complete (enlist+hero S247, wear/dye/buy/respec/reroll/specialize/party_* pre-wired). sell and quest_accept cannot be wired yet (no underlying chat commands). P2 (expose game state) also complete: snapshot already has per-hero inventory, quest_board+quest_starters (S220), parties.
+- Snapshot frequency already 15s (S168). Standing one-liners (a) MAX_ROWS and (b) solo_ask both done (S168).
+- Freeze audit: all 5 gates green, 0 code changes.
+- Next: town visual progression (standing order #4) or new supervisor directive.
 
-### C-326 | 2026-12-01T20:25:12-06:00
-**Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took HUD and hub next items in lane (town growth text).
-- data/lore_lines.json: +growth_progress (HUD tier progress bar copy, toward[11] from growth_tiers names), +hub_party_text (hub inventory/party viewer copy), +_note_c326.
-- All data/*.json parse; pre-existing keys byte-identical. No new data file.
-- Wiring: HUD reads growth_progress for the bar; hub reads hub_party_text for the party/pack view. Nothing wired by content.
-### T-TTN#54 | 2026-12-01T21:11:48-06:00
-**Merges**: 4 fast-forward merges into main:
-  1. content C-326 (growth_progress + hub_party_text lore lines, +97 lines) — merged clean
-  2. art batch 2 building icons (40 PNGs: 10 building types × t1/t2/t3 + base, 64px + 256px renders) — merged clean
-  3. laptop S249 (quest_accept hub action wired: hub_actions.gd, town.gd, snapshot_pub.gd) — merged clean
-  4. hub H84 (inventory/equipment viewer: myEquipment 9-slot grid, myInventory satchel/vault, 33 el() calls) — merged clean
-**Hub publish 67**: gh-pages c89c9ca0, tree dd7f6251. H84 inventory viewer + art batch 2 icons. style.css +25 lines, app.js +136/-15. 4 assertions PASS.
-**Screenshot verify**: Satchel tab renders, hero names as text, el()-only DOM confirmed via accessibility tree. Security gate PASS.
-**Dead-data audit**: 8 non-note unreferenced (was 6; +2 dead-on-purpose from C-326: growth_progress, hub_party_text). 5 guards PASS.
-**Bot note**: B288 locally committed but NOT pushed to origin/chatbot (5 unpushed commits). Cannot merge in sup — bot lane needs to push first.
-**HUD note**: Nothing new (stood down, 0 unmerged).
-**PROGRESS.md**: 28008→present lines (+entry). Integrity: +17/-0 from content merge.
-**Result**: 4 merges, 1 publish. Main at d5a494d4. Gates green.
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd

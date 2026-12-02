@@ -132,6 +132,16 @@ func show_level(lv: int, quiet := false) -> void:
     for w in town.wall_parts:
         if is_instance_valid(w):
             w.set("material_override", wm)
+    # D-S251: road surface progression
+    var rm: Material = town._mat.get("_road_strip") as Material
+    if rm != null:
+        var cobble_src: StandardMaterial3D = town._mat.get("MI_Cobble") as StandardMaterial3D
+        var dirt_src: StandardMaterial3D = town._mat.get("MI_Dirt") as StandardMaterial3D
+        if cobble_src != null and dirt_src != null:
+            var paved := lv >= 3
+            var src: StandardMaterial3D = cobble_src if paved else dirt_src
+            (rm as StandardMaterial3D).albedo_texture = src.albedo_texture
+            (rm as StandardMaterial3D).albedo_color = src.albedo_color if paved else Color(0.78, 0.66, 0.52)
     if quiet or was <= 0 or lv <= was:
         return
     var feed: Array = town.feed

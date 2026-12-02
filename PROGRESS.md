@@ -28387,3 +28387,7 @@ Plan synced to all 7 worktrees. All 6 lane branches pushed.
 
 ### C-339 | 2026-12-02T12:24:11-06:00
 CONTENT: TAKE THIS NEXT said stand ready; per standing order 3 took hub copy gap. lore_lines.json +4 dictionaries (hub_town_text 15 keys, hub_heroes_text 15, hub_boards_text 18, hub_satchel_text 19) + _note_c339. Additive, all pre-existing keys byte-identical, all data JSON parses. No new data file. Dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.
+
+### C-340 | 2026-12-02T13:30:00-06:00
+CONTENT: TAKE THIS NEXT gave P4+P5 (Bank text dict, then Inn/room text dict). lore_lines.json +2 dictionaries (hub_bank_text 28 keys, hub_inn_text 35 keys) + _note_c340. Additive; all 156 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented prices or capacities (tokens {n} {gold} {name} {tier} {item} {used} {cap}). Inn tiers t1 straw to t4 four-post match the inn_room icons. READ BY: hub renderBank / renderInn when wired (dead until wired, on purpose).
+CODE WIRING IMPLIED: hub H100+ bank panel -> hub_bank_text; inn panel -> hub_inn_text (tier_N_name/desc by tier). Dead data +2 until wired.

@@ -5542,6 +5542,8 @@ const TOWN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_town_text && typeof LORE_FROZE
 const HEROES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_heroes_text && typeof LORE_FROZEN.hub_heroes_text === "object") ? LORE_FROZEN.hub_heroes_text : {};
 const BOARDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_boards_text && typeof LORE_FROZEN.hub_boards_text === "object") ? LORE_FROZEN.hub_boards_text : {};
 const SATCHEL_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_satchel_text && typeof LORE_FROZEN.hub_satchel_text === "object") ? LORE_FROZEN.hub_satchel_text : {};
+// H101: C-340 text dict (hub_bank_text) for the Bank panel (System 25).
+const BANK_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bank_text && typeof LORE_FROZEN.hub_bank_text === "object") ? LORE_FROZEN.hub_bank_text : {};
 const SH_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shops_text && typeof LORE_FROZEN.hub_shops_text === "object") ? LORE_FROZEN.hub_shops_text : {};
 const SH_TRADER = (SH_TEXT.trader && typeof SH_TEXT.trader === "object") ? SH_TEXT.trader : {};
 const BT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bestiary_text && typeof LORE_FROZEN.hub_bestiary_text === "object") ? LORE_FROZEN.hub_bestiary_text : {};
@@ -6006,7 +6008,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -7016,6 +7018,8 @@ function finderOpen(r) {
     { kind: "party_leave", group: actGroup("Party"),  label: actLabel("party_leave", "Leave your party"), args: [] },
     { kind: "enlist",      group: actGroup("Hero"),   label: actLabel("enlist", "Enlist (raise a hero)"), args: [] },
     { kind: "quest_accept",group: actGroup("Quests"), label: actLabel("quest_accept", "Accept a quest from the board"), args: [["quest", "Quest name"]] },
+    { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },
+    { kind: "bank_withdraw",group: actGroup("Bank"),  label: actLabel("bank_withdraw", "Withdraw gold"),   args: [["amount", "Amount"]] },
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -7865,7 +7869,130 @@ function finderOpen(r) {
     pw.append(out);
   }
 
-  function paint() { paintProfile(); paintBody(); placeStat(); }
+
+  // ================================================================ H101: BANK PANEL (System 25)
+  // The town bank: deposit and withdraw gold. Balance from snapshot (hero.bank_balance),
+  // "unpublished" if the game hasn't reported it yet. Deposit and withdraw file through
+  // the same hub_actions queue as every other room request. Amount is validated client-side
+  // (whole number > 0) and again by the engine; the hub is a REQUEST, not authority.
+  // Security: el()-only DOM throughout. Amount is parsed as an integer, never rendered as
+  // innerHTML, URL, src, href, selector or style. BANK_TEXT from hub_bank_text (C-340).
+  const bankRoot = $("bankBody"), bankStat = $("bankStatus");
+  let bankNode = null, bankOpen = true;
+  const bankSay = (m, bad) => {
+    if (!bankStat) return;
+    bankStat.textContent = m || ""; bankStat.className = "chatstatus" + (bad ? " bad" : "");
+    if (m) { try { bankStat.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  };
+  // ---- bank action dispatchers ----
+  async function bankSend(kind, amount) {
+    const n = parseInt(amount, 10);
+    if (!isFinite(n) || n < 1) { bankSay(BANK_TEXT.err_amount || "Enter a whole number above zero.", true); return; }
+    const a = ACTIONS.find((x) => x.kind === kind);
+    if (!a) return;
+    const ok = await send(a, { amount: String(n) });
+    if (ok) bankSay(BANK_TEXT.pending || "Sent. The clerk will settle it when the game next checks in.");
+  }
+  function paintBank() {
+    if (!bankRoot) return;
+    bankRoot.replaceChildren();
+    if (!session) { bankNode = null; }
+    if (authOn === null && !session) { bankRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      bankRoot.append(el("p", "", BANK_TEXT.sign_in || "Sign in to see your account"));
+      if (authOn === false) { bankRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      bankRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    // Signed in
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", BANK_TEXT.signed_in_as ? BANK_TEXT.signed_in_as.replace("{name}", who()) : "Signed in as " + who()));
+    bankRoot.append(top);
+    const h = myHeroRow();
+    // ---- balance card ----
+    const balCard = el("div", "bank-card");
+    balCard.append(el("h3", "room-h", BANK_TEXT.title || "The bank"));
+    if (!h) {
+      balCard.append(el("p", "note", BANK_TEXT.no_account || "You have no account yet. Your first deposit opens one."));
+      bankRoot.append(balCard);
+      return;
+    }
+    // Balance: hero.bank_balance from snapshot (the game sets it; unpublished until bank.gd ships)
+    const bankBal = h.bank_balance != null ? +h.bank_balance : null;
+    const carried = h.gold != null ? +h.gold : null;
+    if (bankBal == null && carried == null) {
+      balCard.append(el("p", "note", BANK_TEXT.unpublished || "The bank has not reported in yet."));
+    } else {
+      if (bankBal != null) {
+        const balEl = el("p", "bank-balance");
+        balEl.append(el("b", "bank-gold", bankBal > 0 ? (BANK_TEXT.balance || "On deposit: {gold} gold").replace("{gold}", num(bankBal)) : (BANK_TEXT.balance_empty || "Nothing on deposit.")));
+        balEl.setAttribute("aria-label", (BANK_TEXT.aria_balance || "{gold} gold on deposit").replace("{gold}", num(bankBal || 0)));
+        balCard.append(balEl);
+      } else {
+        balCard.append(el("p", "note", BANK_TEXT.unpublished || "The bank has not reported in yet."));
+      }
+      if (carried != null) {
+        balCard.append(el("p", "bank-carried", (BANK_TEXT.carried || "In your purse: {gold} gold").replace("{gold}", num(carried))));
+      }
+    }
+    balCard.append(el("p", "note", BANK_TEXT.safe_note || "Gold in the bank stays safe if you fall. Gold in your purse can be lost with your bag."));
+    balCard.append(el("p", "note quiet", BANK_TEXT.treasury_note || "The bank is the town\u2019s, not the treasury\u2019s. Your gold is yours."));
+    bankRoot.append(balCard);
+    // ---- deposit / withdraw form ----
+    if (desk !== "closed") {
+      const fCard = el("div", "bank-card bank-forms");
+      // deposit form
+      const df = el("form", "bank-form"); df.setAttribute("aria-label", BANK_TEXT.deposit || "Deposit");
+      const dLab = el("label", "bank-label", (BANK_TEXT.deposit || "Deposit") + " ");
+      const dAmt = el("input", "suggest-input bank-amt"); dAmt.type = "number"; dAmt.min = "1"; dAmt.step = "1"; dAmt.maxLength = 12; dAmt.autocomplete = "off";
+      dAmt.setAttribute("aria-label", BANK_TEXT.amount || "Amount");
+      dAmt.placeholder = BANK_TEXT.amount || "Amount";
+      const dAll = el("button", "chip bank-all", BANK_TEXT.all || "All"); dAll.type = "button";
+      dAll.addEventListener("click", () => { if (carried != null && carried > 0) dAmt.value = String(carried); });
+      const dGo = el("button", "chip on", BANK_TEXT.deposit || "Deposit"); dGo.type = "submit";
+      dLab.append(dAmt);
+      df.append(dLab, dAll, dGo);
+      df.addEventListener("submit", (e) => { e.preventDefault(); bankSend("bank_deposit", dAmt.value); });
+      fCard.append(df);
+      // withdraw form
+      const wf = el("form", "bank-form"); wf.setAttribute("aria-label", BANK_TEXT.withdraw || "Withdraw");
+      const wLab = el("label", "bank-label", (BANK_TEXT.withdraw || "Withdraw") + " ");
+      const wAmt = el("input", "suggest-input bank-amt"); wAmt.type = "number"; wAmt.min = "1"; wAmt.step = "1"; wAmt.maxLength = 12; wAmt.autocomplete = "off";
+      wAmt.setAttribute("aria-label", BANK_TEXT.amount || "Amount");
+      wAmt.placeholder = BANK_TEXT.amount || "Amount";
+      const wAll = el("button", "chip bank-all", BANK_TEXT.all || "All"); wAll.type = "button";
+      wAll.addEventListener("click", () => { if (bankBal != null && bankBal > 0) wAmt.value = String(bankBal); });
+      const wGo = el("button", "chip on", BANK_TEXT.withdraw || "Withdraw"); wGo.type = "submit";
+      wLab.append(wAmt);
+      wf.append(wLab, wAll, wGo);
+      wf.addEventListener("submit", (e) => { e.preventDefault(); bankSend("bank_withdraw", wAmt.value); });
+      fCard.append(wf);
+      bankRoot.append(fCard);
+    }
+    // ---- recent bank transactions ----
+    const rCard = el("div", "bank-card");
+    rCard.append(el("h3", "room-h", BANK_TEXT.history || "Recent entries"));
+    const bankRows = rows.filter((r) => r && (r.kind === "bank_deposit" || r.kind === "bank_withdraw"));
+    if (!bankRows.length) {
+      rCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : (BANK_TEXT.history_empty || "No entries yet.")));
+    } else {
+      const ul = el("ul", "room-list");
+      bankRows.slice(0, 15).forEach((r) => {
+        const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
+        const li = el("li", "room-row room-" + st);
+        const amt = r.args && r.args.amount ? clean(r.args.amount, 20) : "";
+        const label = r.kind === "bank_deposit" ? (BANK_TEXT.entry_deposit || "Deposit {n}").replace("{n}", amt) : (BANK_TEXT.entry_withdraw || "Withdrawal {n}").replace("{n}", amt);
+        const ago = ageTxt(r.created_at);
+        li.append(el("b", "", label), el("span", "room-st", " \u2014 " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+        if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+        ul.append(li);
+      });
+      rCard.append(ul);
+    }
+    bankRoot.append(rCard);
+  }
+
+  function paint() { paintProfile(); paintBody(); paintBank(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -7908,7 +8035,9 @@ function finderOpen(r) {
     root.append(recent());
   }
   function sync() {
-    const on = $("room") && $("room").classList.contains("active");
+    const roomOn = $("room") && $("room").classList.contains("active");
+    const bankOn = $("bank") && $("bank").classList.contains("active");
+    const on = roomOn || bankOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -7936,4 +8065,5 @@ function finderOpen(r) {
   paint();
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
 })();

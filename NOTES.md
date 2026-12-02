@@ -36,6 +36,35 @@ the H25 watch block.
 no new fetch. Pure CSS token fix + watch overrides.
 
 
+
+## H95 — Guild Roll polish: count badge, note, top-5 crests (2 Dec 2026)
+
+**What:** Brought the Guild Roll panel up to the consistency bar set by the other
+finished panels. The roll was the barest of the 17 tabs — no count badge, no
+descriptive note, no crests. This pass adds the three patterns every other list
+panel already has.
+
+**Changes (app.js — renderRoll):**
+- **Count badge**: `nRoll` span in the tab button, set by `renderRoll()` on each
+  repaint — same pattern as Heroes (`nHeroes`), Fallen (`nFallen`), Bands (`nBands`).
+- **Summary note**: `guildRollNote` paragraph below the title shows total ranked,
+  living/fallen breakdown (when any are fallen), and a one-line explainer about
+  standing. Cleared on empty state.
+- **Top-5 crests**: `coat(nameOf(r), "sm")` prepended to the top 5 names — same
+  pattern as the Season panel's top-5. Fallen heroes' crests get the existing
+  `li.gone .rname .coa { filter: grayscale(.55) brightness(.8); }` rule (style.css).
+- Empty state text upgraded from straight hyphen to em dash for consistency.
+- Middle-dot separators switched from literal `\u00b7` to `\u00b7` escape for encoding safety.
+
+**Markup (index.html):**
+- `<span class="n" id="nRoll"></span>` added to Guild Roll tab button.
+- `<p class="note quiet" id="guildRollNote"></p>` added between title and roll list.
+  Named `guildRollNote` (not `rollNote`) to avoid clash with the existing `rollNote`
+  in the town-rolls (dice) section.
+
+**Security:** All new code uses el()/textContent and coat() only. No innerHTML,
+no snapshot-as-URL/src/href/style, no CSP change, no new fetch.
+
 PUBLIC: gh-pages serves web/ at its root, so this file is served at /NOTES.md
 to anyone who asks (as is web/tools/). Nothing in it is secret; it is kept here
 on purpose, as the reasons behind the design. Written before the rebuild, so the

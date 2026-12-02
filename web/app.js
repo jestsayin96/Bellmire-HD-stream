@@ -6902,6 +6902,7 @@ function finderOpen(r) {
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
   let partyNode = null, partyOpen = true, statAnchor = null;   // the Party card is built once per sign-in (so typing survives the poll); statAnchor = the button whose answer the status line sits under
+  let questLogNode = null, questLogOpen = true;   // H89: quest log viewer — built once, refreshed every poll
 
   const say = (m, bad) => {
     stat.textContent = m || ""; stat.className = "chatstatus" + (bad ? " bad" : "");
@@ -7505,7 +7506,210 @@ function finderOpen(r) {
   // field used as a URL/src/href/style. login() and logout() are the Room's
   // own functions; painting here just reuses the same session state.
   const pw = $("profileWidget");
-  function paintProfile() {
+  // ---- H89: QUEST LOG VIEWER ----
+  // A collapsible panel showing the viewer's quest notes: the note in hand (most recent
+  // done quest_accept), recent quest requests filtered from the action queue, and a link
+  // to the quest board. Content text from hub_quest_log_text in LORE_FROZEN.
+  // Security: el()-only DOM throughout. No innerHTML on any snapshot or queue value.
+  // No snapshot field as URL/src/href/style. Category/rank/reward lookups are page-owned.
+  const QL_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_quest_log_text && typeof LORE_FROZEN.hub_quest_log_text === "object") ? LORE_FROZEN.hub_quest_log_text : {};
+  const QL_CATS = (QL_TEXT.category_tags && typeof QL_TEXT.category_tags === "object") ? QL_TEXT.category_tags : {};
+  const QL_RANKS = (QL_TEXT.rank_names && typeof QL_TEXT.rank_names === "object") ? QL_TEXT.rank_names : {};
+  const QL_REWARDS = (QL_TEXT.reward_bands && typeof QL_TEXT.reward_bands === "object") ? QL_TEXT.reward_bands : {};
+  const QL_STATUS = (QL_TEXT.status_labels && typeof QL_TEXT.status_labels === "object") ? QL_TEXT.status_labels : {};
+  const QL_STATUS_LINES = (QL_TEXT.status_lines && typeof QL_TEXT.status_lines === "object") ? QL_TEXT.status_lines : {};
+  const QL_DETAIL = (QL_TEXT.detail_labels && typeof QL_TEXT.detail_labels === "object") ? QL_TEXT.detail_labels : {};
+  const QL_SOURCES = (QL_TEXT.source_tags && typeof QL_TEXT.source_tags === "object") ? QL_TEXT.source_tags : {};
+  const QL_ERRORS = (QL_TEXT.errors && typeof QL_TEXT.errors === "object") ? QL_TEXT.errors : {};
+  function questLogPanel() {
+    const box = el("details", "room-questlog"); box.open = questLogOpen;
+    box.addEventListener("toggle", () => { questLogOpen = box.open; });
+    const title = typeof QL_TEXT.title === "string" ? cleanName(QL_TEXT.title).trim().slice(0, 40) : "Your Notes";
+    box.append(el("summary", "room-h", title));
+    const sub = typeof QL_TEXT.subtitle === "string" ? cleanName(QL_TEXT.subtitle).trim().slice(0, 120) : "";
+    if (sub) box.append(el("p", "ql-sub", sub));
+
+    // ---- "In hand" section: the viewer's current active quest ----
+    const inHandTitle = typeof QL_TEXT.current_title === "string" ? cleanName(QL_TEXT.current_title).trim().slice(0, 40) : "In hand";
+    box.append(el("h3", "ql-section", inHandTitle));
+
+    const h = myHeroRow();
+    if (!h) {
+      // No hero — idle hint
+      const idle = typeof QL_TEXT.idle_hint === "string" ? cleanName(QL_TEXT.idle_hint).trim().slice(0, 120) : "Enlist a hero first.";
+      box.append(el("p", "note", idle));
+    } else {
+      // Look for active quest from action queue: most recent done quest_accept
+      const questRows = rows.filter((r) => r && r.kind === "quest_accept");
+      const doneQuest = questRows.find((r) => r.status === "done");
+      if (doneQuest) {
+        const qname = doneQuest.args && typeof doneQuest.args === "object" && typeof doneQuest.args.quest === "string"
+          ? cleanName(doneQuest.args.quest).trim().slice(0, 80) : "";
+        if (qname) {
+          const tmpl = typeof QL_TEXT.current_one === "string" ? cleanName(QL_TEXT.current_one).trim().slice(0, 120) : "Your note: {quest}";
+          const line = tmpl.replace("{quest}", qname);
+          const inHand = el("div", "ql-inhand");
+          inHand.append(icon("loot", "ql-ic"));
+          inHand.append(el("span", "ql-quest-name", line));
+          box.append(inHand);
+          // quest detail card
+          const detail = questDetailCard(doneQuest, qname);
+          if (detail) box.append(detail);
+        } else {
+          const none = typeof QL_TEXT.current_none === "string" ? cleanName(QL_TEXT.current_none).trim().slice(0, 80) : "You hold no note.";
+          box.append(el("p", "note", none));
+        }
+      } else {
+        const none = typeof QL_TEXT.current_none === "string" ? cleanName(QL_TEXT.current_none).trim().slice(0, 80) : "You hold no note.";
+        box.append(el("p", "note", none));
+      }
+      const hint = typeof QL_TEXT.current_hint === "string" ? cleanName(QL_TEXT.current_hint).trim().slice(0, 120) : "";
+      if (hint) box.append(el("p", "ql-hint", hint));
+    }
+
+    // ---- "Recent requests" section: quest_accept rows from the action queue ----
+    const recentTitle = typeof QL_TEXT.recent_title === "string" ? cleanName(QL_TEXT.recent_title).trim().slice(0, 40) : "Recent requests";
+    box.append(el("h3", "ql-section", recentTitle));
+
+    const questRows2 = rows.filter((r) => r && r.kind === "quest_accept");
+    if (!questRows2.length) {
+      const emptyTxt = typeof QL_TEXT.recent_empty === "string" ? cleanName(QL_TEXT.recent_empty).trim().slice(0, 80) : "No note requests yet.";
+      box.append(el("p", "note", emptyTxt));
+    } else {
+      const ul = el("ul", "ql-list");
+      questRows2.slice(0, 10).forEach((r) => {
+        const st = Object.prototype.hasOwnProperty.call(QL_STATUS, r.status) ? r.status : "queued";
+        const li = el("li", "ql-row ql-" + st);
+        const qname = r.args && typeof r.args === "object" && typeof r.args.quest === "string"
+          ? cleanName(r.args.quest).trim().slice(0, 80) : "?";
+        // request line from content text
+        const reqTmpl = (QL_TEXT.request_lines && typeof QL_TEXT.request_lines === "object" && typeof QL_TEXT.request_lines.quest_accept === "string")
+          ? cleanName(QL_TEXT.request_lines.quest_accept).trim().slice(0, 80) : "Take {name}";
+        const reqLine = reqTmpl.replace("{name}", qname);
+        li.append(el("span", "ql-req", reqLine));
+        // status badge
+        const stLabel = QL_STATUS[st] || cap(st);
+        li.append(el("span", "ql-badge ql-badge-" + st, stLabel));
+        // status explanation line
+        const stLine = typeof QL_STATUS_LINES[st] === "string" ? cleanName(QL_STATUS_LINES[st]).trim().slice(0, 120) : "";
+        if (stLine) li.append(el("span", "ql-stline", stLine));
+        // engine result message
+        if (r.result) li.append(el("span", "ql-result", clean(r.result, 120)));
+        // age
+        const ago = ageTxt(r.created_at);
+        if (ago) li.append(el("span", "ql-ago", ago));
+        ul.append(li);
+      });
+      box.append(ul);
+    }
+
+    // ---- board link ----
+    const boardLinkTxt = typeof QL_TEXT.board_link === "string" ? cleanName(QL_TEXT.board_link).trim().slice(0, 40) : "See the board";
+    const bl = el("button", "linkbtn ql-boardlink", boardLinkTxt);
+    bl.type = "button";
+    bl.setAttribute("aria-label", boardLinkTxt);
+    bl.addEventListener("click", () => { setActiveTab("state"); });
+    box.append(bl);
+
+    // ---- plan note ----
+    const planNote = typeof QL_TEXT.plan_note === "string" ? cleanName(QL_TEXT.plan_note).trim().slice(0, 200) : "";
+    if (planNote) box.append(el("p", "note ql-plan", planNote));
+
+    return box;
+  }
+
+  // H89: quest detail card — extra info about the quest in hand, drawn from the quest board
+  // data if still available. The board is a snapshot value: every string through cleanName + el().
+  function questDetailCard(queueRow, questName) {
+    if (!questName) return null;
+    // Try to find this quest in the current quest board snapshot
+    const p = last && last.payload;
+    const qbData = (p && p.quest_board && typeof p.quest_board === "object") ? p.quest_board
+                 : (LORE_FROZEN && LORE_FROZEN.quest_board);
+    if (!qbData) return null;
+    const posted = Array.isArray(qbData.posted) ? qbData.posted : [];
+    const qLower = questName.toLowerCase();
+    const match = posted.find((q) => q && typeof q.title === "string" && cleanName(q.title).trim().toLowerCase() === qLower);
+    // Also check starter quests
+    let starterMatch = null;
+    const qsData = (p && p.quest_starters && typeof p.quest_starters === "object") ? p.quest_starters
+                 : (LORE_FROZEN && LORE_FROZEN.quest_starters);
+    if (!match && qsData && typeof qsData === "object") {
+      for (const qid of Object.keys(qsData)) {
+        if (qid.charAt(0) === "_") continue;
+        const q = qsData[qid];
+        if (q && typeof q.name === "string" && cleanName(q.name).trim().toLowerCase() === qLower) { starterMatch = q; break; }
+      }
+    }
+    const q = match || null;
+    const qs = starterMatch || null;
+    if (!q && !qs) return null;
+
+    const card = el("div", "ql-detail");
+    const detailTitle = typeof QL_DETAIL.kind === "string" ? cleanName(QL_DETAIL.kind).trim().slice(0, 20) : "Kind";
+    // category
+    if (q && typeof q.category === "string") {
+      const cat = cleanName(q.category).trim().slice(0, 20);
+      const catLabel = QL_CATS[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : "");
+      if (catLabel) {
+        const row = el("div", "ql-drow");
+        row.append(el("span", "ql-dk", detailTitle));
+        row.append(el("span", "ql-dv", catLabel));
+        card.append(row);
+      }
+    }
+    // rank
+    const rankLabel = typeof QL_DETAIL.rank === "string" ? cleanName(QL_DETAIL.rank).trim().slice(0, 20) : "Rank";
+    if (q && typeof q.rank === "string") {
+      const rank = cleanName(q.rank).trim().slice(0, 4);
+      const rankName = QL_RANKS[rank] || "";
+      const tmpl = typeof QL_TEXT.rank_line === "string" ? cleanName(QL_TEXT.rank_line).trim().slice(0, 60) : "Rank {rank}";
+      const line = tmpl.replace("{rank}", rank).replace("{name}", rankName);
+      const row = el("div", "ql-drow");
+      row.append(el("span", "ql-dk", rankLabel));
+      row.append(el("span", "ql-dv", line));
+      card.append(row);
+    }
+    // reward
+    const rewardLabel = typeof QL_DETAIL.reward === "string" ? cleanName(QL_DETAIL.reward).trim().slice(0, 20) : "Pays";
+    if (q && Number.isFinite(+q.reward_band) && +q.reward_band > 0) {
+      const band = String(Math.min(7, Math.max(1, Math.floor(+q.reward_band))));
+      const rewardTxt = QL_REWARDS[band] || "";
+      if (rewardTxt) {
+        const row = el("div", "ql-drow");
+        row.append(el("span", "ql-dk", rewardLabel));
+        row.append(el("span", "ql-dv", rewardTxt));
+        card.append(row);
+      }
+    }
+    // starter quest reward text
+    if (qs && typeof qs.reward_text === "string") {
+      const rt = cleanName(qs.reward_text).trim().slice(0, 140);
+      if (rt) {
+        const row = el("div", "ql-drow");
+        row.append(el("span", "ql-dk", rewardLabel));
+        row.append(el("span", "ql-dv", rt));
+        card.append(row);
+      }
+    }
+    // source tag
+    const sourceLabel = typeof QL_DETAIL.source === "string" ? cleanName(QL_DETAIL.source).trim().slice(0, 20) : "Pinned by";
+    const sourceTag = q ? "board" : (qs ? "starter" : "");
+    const sourceText = QL_SOURCES[sourceTag] || "";
+    if (sourceText) {
+      const row = el("div", "ql-drow");
+      row.append(el("span", "ql-dk", sourceLabel));
+      row.append(el("span", "ql-dv", sourceText));
+      card.append(row);
+    }
+    // description / note
+    const desc = q && typeof q.note === "string" ? cleanName(q.note).trim().slice(0, 200) : (qs && typeof qs.desc === "string" ? cleanName(qs.desc).trim().slice(0, 200) : "");
+    if (desc) card.append(el("p", "ql-desc", desc));
+
+    return card;
+  }
+
+    function paintProfile() {
     if (!pw) return;
     pw.replaceChildren();
     if (authOn === false && !session) return;       // provider not enabled - no tease
@@ -7530,7 +7734,7 @@ function finderOpen(r) {
   function paint() { paintProfile(); paintBody(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
-    if (!session) { formNode = null; partyNode = null; statAnchor = null; }
+    if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
     if (authOn === null && !session) { root.append(el("p", "note", "Checking whether sign-in is open…")); return; }
     if (!session) {
       root.append(el("p", "", "Sign in with your Twitch account to open your room: your hero, your gear and your requests to the town, all in one place."));
@@ -7563,6 +7767,9 @@ function finderOpen(r) {
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
     if (!partyNode) partyNode = partyPanel();
     partyNode.refresh(); root.append(partyNode);
+    // H89: quest log viewer — after the party card, before equipment
+    if (!questLogNode) questLogNode = questLogPanel(); else { const ql2 = questLogPanel(); questLogNode.replaceWith(ql2); questLogNode = ql2; }
+    root.append(questLogNode);
     if (h) root.append(myEquipment(h), myInventory(h), mySheet(h));
     root.append(recent());
   }

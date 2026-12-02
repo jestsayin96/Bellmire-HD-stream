@@ -2616,3 +2616,82 @@ details.cmd > summary,
 .beast {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ===========================================================================
+   H89 — QUEST LOG VIEWER
+   Collapsible panel in the Room tab showing the viewer's quest notes: the note
+   in hand (most recent done quest_accept), recent quest requests filtered from
+   the action queue, a link to the quest board, and a plan note. All content
+   text from hub_quest_log_text in LORE_FROZEN.
+   Security: el()-only DOM throughout. No innerHTML. No snapshot field as
+   URL/src/href/style. Category/rank/reward lookups are page-owned constants.
+   No new data, no new fetch, no CSP change, no markup change outside JS.
+   =========================================================================== */
+.room-questlog { margin: 10px 0; }
+.room-questlog > summary { cursor: pointer; }
+.ql-sub { font-size: .82rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 6px; }
+.ql-section { font-size: .88rem; font-weight: 700; color: var(--ink); margin: 12px 0 4px; letter-spacing: .01em; }
+
+/* ---- in-hand display ---- */
+.ql-inhand { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--teal-ink); border-radius: 7px; background: rgba(35,166,160,.08); }
+.ql-ic { flex: none; width: 1.2rem; height: 1.2rem; color: var(--teal-ink); }
+.ql-quest-name { font-weight: 700; font-size: .9rem; color: var(--ink); overflow-wrap: anywhere; }
+.ql-hint { font-size: .78rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 0; }
+
+/* ---- quest detail card ---- */
+.ql-detail { margin: 6px 0 2px; padding: 8px 10px; border-left: 2px solid var(--teal); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.ql-drow { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; font-size: .82rem; margin: 2px 0; }
+.ql-dk { color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+.ql-dv { color: var(--ink); overflow-wrap: anywhere; }
+.ql-desc { font-size: .82rem; color: var(--ink-soft); font-style: italic; margin: 6px 0 0; line-height: 1.35; }
+
+/* ---- recent requests list ---- */
+.ql-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ql-row { padding: 5px 8px; border-left: 3px solid var(--ink-soft); display: grid; gap: 2px; }
+.ql-row.ql-done    { border-left-color: var(--teal-ink); }
+.ql-row.ql-refused { border-left-color: var(--bad, #8a2a1c); }
+.ql-row.ql-expired { border-left-color: rgba(90,60,28,.25); }
+.ql-row.ql-queued  { border-left-color: var(--gold, #c6922f); }
+.ql-req { font-size: .88rem; color: var(--ink); overflow-wrap: anywhere; }
+.ql-badge { display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; justify-self: start; }
+.ql-badge-queued  { color: var(--ink); background: rgba(198,146,47,.22); }
+.ql-badge-done    { color: var(--parch-hi); background: var(--teal-ink); }
+.ql-badge-refused { color: var(--parch-hi); background: var(--bad); }
+.ql-badge-expired { color: var(--ink-soft); background: rgba(90,60,28,.12); }
+.ql-stline { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
+.ql-result { font-size: .78rem; color: var(--ink-soft); }
+.ql-ago { font-size: .72rem; color: var(--ink-soft); }
+
+/* ---- board link button ---- */
+.ql-boardlink { margin: 10px 0 2px; }
+
+/* ---- plan note ---- */
+.ql-plan { margin: 6px 0 0; }
+
+/* ---- OBS overlay dark mode ---- */
+html.watch .ql-inhand { background: rgba(35,166,160,.06); border-color: var(--teal-ink); }
+html.watch .ql-detail  { background: rgba(233,214,168,.03); }
+html.watch .ql-row     { border-left-color: rgba(233,214,168,.18); }
+html.watch .ql-row.ql-done    { border-left-color: var(--teal-ink); }
+html.watch .ql-row.ql-refused { border-left-color: var(--bad); }
+html.watch .ql-row.ql-expired { border-left-color: rgba(233,214,168,.1); }
+html.watch .ql-row.ql-queued  { border-left-color: rgba(198,146,47,.35); }
+html.watch .ql-badge-queued  { background: rgba(198,146,47,.18); }
+html.watch .ql-badge-expired { background: rgba(233,214,168,.08); }
+
+/* ---- touch target on board link ---- */
+@media (pointer: coarse) {
+  .ql-boardlink { min-height: 44px; display: inline-flex; align-items: center; padding: 6px 4px; }
+}
+
+/* ---- user-select: quest log interactive bits ---- */
+.room-questlog > summary,
+.ql-boardlink,
+.ql-badge {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.room-questlog > summary,
+.ql-boardlink {
+  -webkit-tap-highlight-color: transparent;
+}

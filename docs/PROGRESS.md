@@ -1,3 +1,15 @@
+## D250 — Town visual progression: wire wall_works (game build, 21:12 CT 1 Dec 2026)
+- town_tiers.gd changes(): added "wall_works" to the works_key loop (was 13 families,
+  now 14). C-279 gate + tower, 2 features, same 1/5/9 clock-tier shape, no mesh.
+- snapshot_pub.gd _tier_rows(): same addition — wall_works gate + tower now appear in
+  the hub's works display alongside the other 13 families.
+- All 14 works families now wired: wall_works, street_works, market_works, craft_works,
+  garrison_works, harbour_works, commons_works, church_works, tavern_works, keep_works,
+  mill_works, homes_works, sites_works, specials_works.
+- Gates: parse 0, OFFFLOOR OK 0/2135, TWITCH_PARSE OK (8 checks),
+  townwalk ran (timed out at 120s, consistent with prior), DELVE_TEST OK (9001 frames)
+- Town visual progression (standing order #4): wall_works was the last unwired works family.
+
 ## D249 — Action queue: quest_accept wired (game build, 20:08 CT 1 Dec 2026)
 - hub_actions.gd: added quest_accept to KINDS; translate() extracts quest name;
   decide() calls town.quest_accept() directly (no !quest chat command exists) and

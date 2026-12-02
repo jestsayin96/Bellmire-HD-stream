@@ -2839,6 +2839,34 @@ html.watch .ql-badge-expired { background: rgba(233,214,168,.08); }
   -webkit-tap-highlight-color: transparent;
 }
 
+/* ---- Inn panel (H102, System 37) ---- */
+.inn-wrap { margin: 10px 0 0; }
+.inn-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.inn-header { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+.inn-header h3 { margin: 0; font-size: 1rem; }
+.inn-toggle { font: inherit; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.inn-toggle:hover { border-color: var(--teal, #3aa6a0); }
+.inn-toggle:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
+.inn-tier { font-size: .92rem; margin: 4px 0; }
+.inn-tier b { color: var(--gold-dk, #8a5a0a); }
+.inn-capacity { font-size: .82rem; color: var(--ink-soft); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.inn-chest { margin: 6px 0 0; }
+.inn-item { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: .88rem; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.12)); }
+.inn-item:last-child { border-bottom: none; }
+.inn-take { font: inherit; font-size: .72rem; padding: 2px 8px; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; margin-left: auto; }
+.inn-take:hover { border-color: var(--teal, #3aa6a0); }
+.inn-take:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
+.inn-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 10px 0; }
+.inn-form { display: flex; flex-direction: column; gap: 6px; }
+.inn-label { font-size: .85rem; font-weight: 600; }
+.inn-field { font: inherit; font-size: .88rem; padding: 5px 8px; width: 100%; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: var(--parch, #f4ece0); color: var(--ink, #2a1c10); box-sizing: border-box; }
+.inn-field:focus { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 1px; }
+.inn-safe { font-size: .82rem; color: var(--ink-soft); margin: 4px 0 0; font-style: italic; }
+html.watch .inn-card { border-color: rgba(233,214,168,.12); }
+@container (max-width: 400px) {
+  .inn-forms { grid-template-columns: 1fr; }
+}
+
 /* ---- Bank panel (H101, System 25) ---- */
 .bank-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
 .bank-balance { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 6px 0; }

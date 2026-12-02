@@ -5544,6 +5544,8 @@ const BOARDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_boards_text && typeof LORE_F
 const SATCHEL_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_satchel_text && typeof LORE_FROZEN.hub_satchel_text === "object") ? LORE_FROZEN.hub_satchel_text : {};
 // H101: C-340 text dict (hub_bank_text) for the Bank panel (System 25).
 const BANK_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bank_text && typeof LORE_FROZEN.hub_bank_text === "object") ? LORE_FROZEN.hub_bank_text : {};
+// H102: C-340 text dict (hub_inn_text) for the Inn panel (System 37).
+const INN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_inn_text && typeof LORE_FROZEN.hub_inn_text === "object") ? LORE_FROZEN.hub_inn_text : {};
 const SH_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shops_text && typeof LORE_FROZEN.hub_shops_text === "object") ? LORE_FROZEN.hub_shops_text : {};
 const SH_TRADER = (SH_TEXT.trader && typeof SH_TEXT.trader === "object") ? SH_TEXT.trader : {};
 const BT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bestiary_text && typeof LORE_FROZEN.hub_bestiary_text === "object") ? LORE_FROZEN.hub_bestiary_text : {};
@@ -7020,6 +7022,10 @@ function finderOpen(r) {
     { kind: "quest_accept",group: actGroup("Quests"), label: actLabel("quest_accept", "Accept a quest from the board"), args: [["quest", "Quest name"]] },
     { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },
     { kind: "bank_withdraw",group: actGroup("Bank"),  label: actLabel("bank_withdraw", "Withdraw gold"),   args: [["amount", "Amount"]] },
+    { kind: "room_rent",    group: actGroup("Inn"),   label: actLabel("room_rent", "Rent a room"),          args: [] },
+    { kind: "room_store",   group: actGroup("Inn"),   label: actLabel("room_store", "Store an item"),       args: [["item", "Item name"]] },
+    { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
+    { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -7870,6 +7876,187 @@ function finderOpen(r) {
   }
 
 
+  // ================================================================ H102: INN PANEL (System 37)
+  // The viewer's room at the inn: tier display, chest/storage with store and take, and room
+  // upgrade. Reads hero.room_tier (1–4, null=no room), hero.room_items (array of item names),
+  // hero.room_cap (max items), hero.room_cost (upgrade cost). All DOM through el() — no
+  // innerHTML, URL, src, href, selector or style. INN_TEXT from hub_inn_text (C-340).
+  // Actions: room_rent, room_store, room_take, room_upgrade (all CHECK-constrained).
+  let innNode = null, innOpen = true;
+  function innSection(h) {
+    // Returns a DOM node for the inn section to be appended inside paintBody().
+    const wrap = el("div", "inn-wrap");
+    const hdr = el("div", "room-hero inn-header");
+    const hTitle = el("h3", "room-h", INN_TEXT.title || "The inn");
+    const toggle = el("button", "linkbtn inn-toggle", innOpen ? "▾" : "▸");
+    toggle.type = "button";
+    toggle.setAttribute("aria-label", innOpen ? "Collapse inn" : "Expand inn");
+    toggle.addEventListener("click", () => { innOpen = !innOpen; paint(); });
+    hdr.append(hTitle, document.createTextNode(" "), toggle);
+    wrap.append(hdr);
+    if (!innOpen) return wrap;
+
+    const tier = h.room_tier != null ? +h.room_tier : null;
+
+    // ---- no room data yet (inn.gd not shipped) ----
+    if (tier == null) {
+      const noCard = el("div", "inn-card");
+      noCard.append(el("p", "note", INN_TEXT.unpublished || "The inn has not reported in yet."));
+      // Offer rent action if desk is open
+      if (desk === "open") {
+        const rentBtn = el("button", "chip on", INN_TEXT.no_room || "You have no room yet. Ask the innkeeper for one.");
+        rentBtn.type = "button";
+        rentBtn.addEventListener("click", () => {
+          const a = ACTIONS.find((x) => x.kind === "room_rent");
+          if (a) send(a, {}).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+        });
+        noCard.append(rentBtn);
+      }
+      wrap.append(noCard);
+      return wrap;
+    }
+
+    // ---- no room (tier 0 or not rented) ----
+    if (tier < 1) {
+      const noCard = el("div", "inn-card");
+      noCard.append(el("p", "", INN_TEXT.no_room || "You have no room yet. Ask the innkeeper for one."));
+      if (desk === "open") {
+        const rentBtn = el("button", "chip on", actLabel("room_rent", "Rent a room"));
+        rentBtn.type = "button";
+        rentBtn.addEventListener("click", () => {
+          const a = ACTIONS.find((x) => x.kind === "room_rent");
+          if (a) send(a, {}).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+        });
+        noCard.append(rentBtn);
+      }
+      wrap.append(noCard);
+      return wrap;
+    }
+
+    // ---- has a room (tier 1–4) ----
+    const tierCard = el("div", "inn-card");
+    const tierName = INN_TEXT["tier_" + tier + "_name"] || "Tier " + tier;
+    const tierDesc = INN_TEXT["tier_" + tier + "_desc"] || "";
+    tierCard.append(el("p", "inn-tier", (INN_TEXT.tier_line || "Room tier {tier}: {name}").replace("{tier}", String(tier)).replace("{name}", tierName)));
+    if (tierDesc) tierCard.append(el("p", "note quiet", tierDesc));
+    wrap.append(tierCard);
+
+    // ---- chest / storage ----
+    const chestCard = el("div", "inn-card");
+    const used = h.room_used != null ? +h.room_used : (Array.isArray(h.room_items) ? h.room_items.length : 0);
+    const cap = h.room_cap != null ? +h.room_cap : 0;
+    if (cap > 0) {
+      const capLine = el("p", "inn-capacity");
+      capLine.append(el("span", "", (INN_TEXT.capacity || "Storage {used} of {cap}").replace("{used}", String(used)).replace("{cap}", String(cap))));
+      capLine.setAttribute("aria-label", (INN_TEXT.aria_capacity || "{used} of {cap} storage used").replace("{used}", String(used)).replace("{cap}", String(cap)));
+      chestCard.append(capLine);
+    }
+
+    // List chest items
+    const items = Array.isArray(h.room_items) ? h.room_items : [];
+    if (items.length > 0) {
+      const ul = el("ul", "room-list inn-chest");
+      items.slice(0, 40).forEach((itm) => {
+        const name = typeof itm === "string" ? cleanName(itm).trim().slice(0, 60) : (itm && typeof itm.name === "string" ? cleanName(itm.name).trim().slice(0, 60) : "?");
+        const li = el("li", "room-row inn-item");
+        li.append(el("span", "", name));
+        if (desk === "open") {
+          const takeBtn = el("button", "chip inn-take", INN_TEXT.take || "Take");
+          takeBtn.type = "button";
+          takeBtn.addEventListener("click", () => {
+            const a = ACTIONS.find((x) => x.kind === "room_take");
+            if (a) send(a, { item: name }).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+          });
+          li.append(takeBtn);
+        }
+        ul.append(li);
+      });
+      chestCard.append(ul);
+    } else {
+      chestCard.append(el("p", "note", INN_TEXT.empty || "The chest is empty."));
+    }
+
+    chestCard.append(el("p", "note", INN_TEXT.safe_note || "Items in your room stay safe if you fall."));
+    wrap.append(chestCard);
+
+    // ---- store form ----
+    if (desk !== "closed") {
+      const storeCard = el("div", "inn-card inn-forms");
+      const sf = el("form", "inn-form"); sf.setAttribute("aria-label", INN_TEXT.store || "Store");
+      const sLab = el("label", "inn-label", (INN_TEXT.store || "Store") + " ");
+      const sInput = el("input", "suggest-input inn-field"); sInput.type = "text"; sInput.maxLength = 60; sInput.autocomplete = "off";
+      sInput.placeholder = "Item name";
+      sInput.setAttribute("aria-label", "Item to store");
+      const sGo = el("button", "chip on", INN_TEXT.store || "Store"); sGo.type = "submit";
+      sLab.append(sInput);
+      sf.append(sLab, sGo);
+      sf.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = clean(sInput.value, 60);
+        if (!v) { say("Enter an item name.", true); return; }
+        const a = ACTIONS.find((x) => x.kind === "room_store");
+        if (a) send(a, { item: v }).then((ok) => { if (ok) { say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); sInput.value = ""; } });
+      });
+      storeCard.append(sf);
+      wrap.append(storeCard);
+    }
+
+    // ---- upgrade section ----
+    const upgCard = el("div", "inn-card");
+    if (tier >= 4) {
+      upgCard.append(el("p", "note quiet", INN_TEXT.upgrade_top || "This is the best room the inn has."));
+    } else {
+      const nextTier = tier + 1;
+      const nextName = INN_TEXT["tier_" + nextTier + "_name"] || "Tier " + nextTier;
+      const cost = h.room_upgrade_cost != null ? +h.room_upgrade_cost : null;
+      if (cost != null) {
+        upgCard.append(el("p", "", (INN_TEXT.upgrade_cost || "Upgrade to tier {tier}: {gold} gold").replace("{tier}", String(nextTier)).replace("{gold}", num(cost))));
+      } else {
+        upgCard.append(el("p", "", (INN_TEXT.upgrade || "Upgrade room") + " → " + nextName));
+      }
+      if (desk === "open") {
+        const upgBtn = el("button", "chip on", INN_TEXT.upgrade || "Upgrade room");
+        upgBtn.type = "button";
+        upgBtn.addEventListener("click", () => {
+          if (!confirm("Upgrade your room? This cannot be undone.")) return;
+          const a = ACTIONS.find((x) => x.kind === "room_upgrade");
+          if (a) send(a, {}).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+        });
+        upgCard.append(upgBtn);
+      }
+    }
+    wrap.append(upgCard);
+
+    // ---- recent inn actions ----
+    const rCard = el("div", "inn-card");
+    rCard.append(el("h3", "room-h", "Recent inn requests"));
+    const innRows = rows.filter((r) => r && (r.kind === "room_rent" || r.kind === "room_store" || r.kind === "room_take" || r.kind === "room_upgrade"));
+    if (!innRows.length) {
+      rCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : "No inn requests yet."));
+    } else {
+      const ul = el("ul", "room-list");
+      innRows.slice(0, 15).forEach((r) => {
+        const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
+        const li = el("li", "room-row room-" + st);
+        const item = r.args && r.args.item ? clean(r.args.item, 40) : "";
+        let label = r.kind;
+        if (r.kind === "room_store") label = (INN_TEXT.store_ok || "Stored {item}.").replace("{item}", item);
+        else if (r.kind === "room_take") label = (INN_TEXT.take_ok || "Took {item}.").replace("{item}", item);
+        else if (r.kind === "room_upgrade") label = INN_TEXT.upgrade || "Upgrade room";
+        else if (r.kind === "room_rent") label = actLabel("room_rent", "Rent a room");
+        const ago = ageTxt(r.created_at);
+        li.append(el("b", "", label), el("span", "room-st", " — " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+        if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+        ul.append(li);
+      });
+      rCard.append(ul);
+    }
+    wrap.append(rCard);
+
+    return wrap;
+  }
+
+
   // ================================================================ H101: BANK PANEL (System 25)
   // The town bank: deposit and withdraw gold. Balance from snapshot (hero.bank_balance),
   // "unpublished" if the game hasn't reported it yet. Deposit and withdraw file through
@@ -8023,6 +8210,8 @@ function finderOpen(r) {
     }
     root.append(card);
     root.append(el("p", "note", typeof ACT_TEXT.subtitle === "string" ? cleanName(ACT_TEXT.subtitle).trim().slice(0, 120) : "Changes take effect in 15–30 seconds in-game."));
+    // H102: Inn section — room tier, chest, store/take/upgrade
+    if (h) root.append(innSection(h));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }

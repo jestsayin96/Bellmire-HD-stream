@@ -1554,6 +1554,9 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sea-sub { font-size: .75rem; opacity: .7; overflow-wrap: anywhere; }
 .sea-val { white-space: nowrap; text-align: right; }
 .sea-val .bunit { margin-left: 4px; font-size: .75rem; opacity: .75; }
+/* H90: season tab subtitle and footer notes */
+.sea-subtitle { margin: 0 0 12px; font-size: .88rem; color: var(--ink-soft); }
+.sea-tie, .sea-plan { margin-top: 10px; }
 
 /* ===========================================================================
    H32 pass 1 - THE TWITCH-SHAPED SHELL (Mr. E, 16 Nov: "make the hub feel like you are

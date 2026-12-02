@@ -1157,3 +1157,51 @@ Unchanged from H88. 2 actual uses on page-owned strings (lines 259, 305).
 - `?mock=crowd` — pass
 - `?open=1` — pass
 - `node --check` — pass (EXIT:0)
+
+---
+
+## H90 — Season tab wiring (hub_season_text)
+
+**Date:** 2026-12-02  
+**Scope:** Wired `hub_season_text` content data (C-332) from `LORE_FROZEN` into `renderSeason()`,
+`seaCard()`, `seaRow()`, and `seaName()`. Added subtitle, tie_note, plan_note, all four board
+titles/units/empty-states/notes, ranked_count/top_of text, place format, all tags (fallen, living,
+held, earned, fell), sub_bits (level, killed_by, day), alt text (lead, bar), and unnamed fallback.
+
+### Content-text extraction pattern
+Follows the H89 pattern: defensive `typeof` checks, sub-object extraction with `|| {}` fallback,
+inline string fallbacks for every lookup. Constants: `SEA_TEXT`, `SEA_BOARDS`, `SEA_TAGS`, `SEA_SUB`,
+`SEA_ALT`, `SEA_UNNAMED`. All extracted from `LORE_FROZEN.hub_season_text`.
+
+### Security invariants — confirmed
+- **el()-only DOM writes.** Every new string added by H90 reaches the DOM through `el()`
+  (createElement + textContent). The subtitle, notes, board titles, empty messages, ranked counts,
+  place numbers, tags, sub-bits, and alt text all go through `el()`. Zero `innerHTML` additions.
+- **No snapshot field as URL/src/href/style.** Content text values from `SEA_TEXT` are page-owned
+  (frozen in LORE_FROZEN, same as hardcoded strings). They are never used as URL, src, href, or
+  style values. Snapshot values (hero names, killed_by, class, level, etc.) still go through
+  `ctrlStrip().slice()` → `el()` as before.
+- **Token replacement is safe.** Token patterns like `{n}`, `{name}`, `{top}` are replaced with
+  `String()` / `num()` outputs on numeric values or `seaName()` / `ctrlStrip()` outputs on snapshot
+  strings. The replacement target is a page-owned template, not snapshot data.
+- **No new CSP origin.** No new fetch, storage, external origin, or write path.
+- **No new innerHTML.** Total innerHTML in app.js: 2 actual uses (lines 259 and 305, page-owned
+  strings only). H90 added zero innerHTML calls.
+- **Defensive:** Missing `hub_season_text` in LORE_FROZEN → all SEA_* constants fall back to `{}` or
+  empty string; every string lookup has an inline fallback. No heroes → empty_all message. No data
+  for a board → board-specific empty message.
+
+### CSS additions
+3 new rules: `.sea-subtitle`, `.sea-tie`, `.sea-plan`. Styling only, no security surface.
+
+### innerHTML count
+Unchanged from H89. 2 actual uses on page-owned strings (lines 259, 305).
+
+### Test hooks verified
+- `?state=empty` — pass
+- `?state=fail` — pass
+- `?state=stale` — pass
+- `?mock=chronicle` — pass
+- `?mock=crowd` — pass
+- `?open=1` — pass
+- `node --check` — pass (EXIT:0)

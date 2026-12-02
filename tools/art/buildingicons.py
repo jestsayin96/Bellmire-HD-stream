@@ -31,6 +31,10 @@ KIT_TEX = {"MI_Brick": "T_Brick_BaseColor.png", "MI_Plaster": "T_Plaster_BaseCol
 KIT_FLAT = {"MI_MetalOrnaments": ((0.07, 0.07, 0.08, 1), 0.42, 1.0), "MI_Vine": ((0.17, 0.30, 0.12, 1), 0.85, 0.0),
             "MI_WindowGlass": ((0.09, 0.12, 0.15, 1), 0.12, 0.0)}
 
+# hub-dashboard legibility: the mine T1/T2 portal is black on dark earth and read faintest on the 64px sheet.
+# Only extra light, no geometry change - the tier is still the tier. (t, k) -> light multiplier.
+LIFT = {("mine", 1): 1.7, ("mine", 2): 1.7}
+
 def clear(): bpy.ops.wm.read_factory_settings(use_empty=True)
 
 def dress(objs):
@@ -92,12 +96,12 @@ def render_one(t, k, res=256):
     g.data.materials.append(m)
     pts += [Vector((ctr.x + math.cos(a) * rad, ctr.y + math.sin(a) * rad, lo.z - 0.12)) for a in np.linspace(0, 6.283, 16)]
     # lights
-    sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 2.4
+    sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 2.4 * LIFT.get((t, k), 1.0)
     so = bpy.data.objects.new("sun", sun); bpy.context.scene.collection.objects.link(so)
     so.rotation_euler = (math.radians(50), 0, math.radians(35))
     w = bpy.data.worlds.new("w"); w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.62, 0.72, 1)
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.55
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.55 * LIFT.get((t, k), 1.0)
     bpy.context.scene.world = w
     sc = bpy.context.scene
     for name in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):

@@ -28050,3 +28050,9 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Finding**: still already shipped (12-cell tier bar U217, "N to LV n+1" note U275). Verified in code this firing: 7 matching lines in hud_dock/ui_theme/spotlight. WORK_PLAN HUD NEXT line is stale again - team lead please re-point it.
 **Changes**: 0 code changes. No Godot claim, RUN_LOCK untouched (last line IDLE QA tester 22:51:30-06:00).
 **Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
+
+## U278 - 2026-12-01 23:53-06:00 - STOOD DOWN (no HUD row)
+**Item**: none. WORK_PLAN TL-68 HUD row: "Stand ready. No HUD gaps identified." Tier bar (U217) and target-level note (U275) already shipped.
+**Gate**: headless --quit-after 300 on hud-ui: 0 SCRIPT ERROR / Parse Error in my seven files. Only noise: town.gd:1678 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb (not my file; game-build lane owns it).
+**Lock**: RUNNING 23:53:22-06:00 -> IDLE 23:54:22-06:00 (1 min). No windowed render this firing (no code change).
+**Open for Mr. E (unchanged from U276/U277)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Say yes and the next firing builds it and renders worst case at 100/125/150%.

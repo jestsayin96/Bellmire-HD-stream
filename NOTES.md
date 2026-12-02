@@ -1,5 +1,36 @@
 # Research notes for the hub's phase-1 elevation
 
+## H97 — CSS polish pass 3: tokenize hardcoded hex + 6 missing watch overrides (2 Dec 2026)
+
+**What:** Extracted 5 repeated hardcoded hex colours into `:root` custom properties
+and added night-watch (`html.watch`) overrides for 6 panel families that were added
+after the H25 watch block and never got dark-mode rules.
+
+**New `:root` tokens (style.css):**
+- `--parch-card: #f2e2bd` — card/entry background on parchment ground (6 uses)
+- `--parch-lite: #f3ecd6` — light parchment text on teal/gold badges (4 uses)
+- `--ink-deep:   #3a2708` — dark ink on gold gradients (4 uses)
+- `--on-teal:    #0a1413` — contrast text on teal background (5 uses)
+- `--track-bg:   #e0cd9c` — HP/XP track empty fill (2 uses)
+
+21 hardcoded hex values replaced with token references.
+
+**Night watch overrides added:**
+- `.shop-card`, `.shop-name`, `.shop-lvl`, `.shop-sells`, `.shop-good`, `.shop-good .gqty/.grar`, `.shop-good.passing`
+- `.finder-input`, `.finder-note`, `.finder-row:hover`, `.finder-row[aria-selected]`
+- `.beast-name`, `.beast-kind`, `.beast-flag`, `.beast-flag.met`, `.beast-veil`, `.beast-intro`,
+  `.beast-camp`, `.beast-facts dt/dd`, `.beast-count`
+- `.lore-ic`, `.lore-line`, `.lore-line.see`, `.lore-tier-name`, `.lore-lord-key`, `.lore-tale-name`
+- `.away`, `.away-head strong`, `.away-gap`, `.away-t`, `.away-note`
+- `.rt-crit/.tier-crit .rtier`, `.rt-good/.tier-good .rtier`
+  Pattern follows existing watch rules: dimmed palette tokens, reduced backgrounds, muted borders.
+
+**Cache bust:** style.css v32 → v33.
+
+**Security:** No innerHTML, no snapshot-as-URL, no CSP change, no markup change (beyond cache bust),
+no new fetch. Pure CSS token extraction + watch overrides. app.js UNCHANGED.
+
+
 ## H95 — CSS polish pass: undeclared custom properties + night watch gaps (2 Dec 2026)
 
 **What:** Reconciled ~30 uses of undeclared CSS custom properties across H44–H88

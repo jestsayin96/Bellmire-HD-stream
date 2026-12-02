@@ -28124,3 +28124,8 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Plan sync**: WORK_PLAN.md one blob on all 7 refs. All 7 branches pushed.
 **Guard 5 (glb grep)**: PASS — 529 .glb files, no asset dir references.
 **Blockers**: None.
+
+### C-329 | 2026-12-01T23:4x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 (no standing down while lane work exists) applied: took hub PRIORITY 2 (Map tab) copy.
+Added lore_lines.json hub_map_text (title, subtitle, tier_label, states, honest plan_note, size toggle, 3 stage names/lines, stage_for_levels, level_notes[12], alt text, next/top/stale hints) and _note_c329.
+Additive only. No new data file. READ BY: hub web/app.js Map tab when wired (dead until wired, on purpose). No dungeon floor count stated.

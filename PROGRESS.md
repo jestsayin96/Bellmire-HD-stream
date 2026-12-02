@@ -28273,3 +28273,7 @@ growth.gd `_upgrade()`: added CPUParticles3D chimney smoke to every house at L4+
 LOD culled at 65 m, shadow casting off, layered at 4 (appears/disappears with the stone plinth).
 Gates: parse 0 errors, _twitch_parse OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual change, no logic).
+### C-337 | 2026-12-02T10:3x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
+Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
+Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.

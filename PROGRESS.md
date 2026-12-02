@@ -1,3 +1,32 @@
+## TTN#55 — Team Lead Merge Run — 1 Dec 2026 ~22:00 CT
+
+### Merges (6)
+- 5f921181 Merge laptop: S250 wall_works + SUPERVISOR CORRECTION to WORK_PLAN
+- 9a550c99 Merge hub: H85 standing check (PRIORITY 4 quest accept already complete)
+- 8d57b063 Merge content: C-327 hub_action_text dict (155 lines action queue copy)
+- f0d678ee Merge art: 140 gear icons (107 weapons + 33 armour) at 256px
+- bc1dba00 Merge chatbot: B288 six HUB_DONE announcement pools + HUB_KIND_POOL mapping
+- 33c9deca Merge HUD: U275 target level in progress note + U276 stand-down
+
+### Dead Data
+9 unreferenced keys (+1 hub_action_text from C-327). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob da3c8a201026 on all 7 refs.
+
+### Hub Publish
+No publish needed — delta is NOTES.md only (H85 internal doc). Hub publish stays at 67.
+
+### Art Verification
+Weapon icon (w_arcane_almoners_mace.png, 49KB): blue-grey mace, spiked pommel, transparent PNG.
+Armour icon (a_bellwright_mail.png, 56KB): mail chest piece, shoulder pauldrons, consistent style.
+140 PNGs verified: PNG magic valid, 26-59KB range, 256px.
+
+### Notes
+- Stash created for supervisor's sup WC changes, dropped after merge
+- PROGRESS.md conflict resolution: kept BOTH sides, +26 from merges
+- WORK_PLAN.md conflicts on all 6 merges: supervisor correction taken first, then HEAD
+
 ## TTN#52 (18:58 CT 1 Dec) - TEAM LEAD: 6 merged, hub publish 65, dead-data 6
 - Merged laptop ort S247: enlist + hero wired into hub_actions.gd KINDS/translate/decide. Enlist bypasses hero-existence check. PROGRESS.md conflict resolved (kept both sides, 0 lines lost). +13/-4 in scripts/hub_actions.gd.
 - Merged hub ort H82: action queue UI — Accept buttons on quest board and starter quests (el() only), Enlist button on hero card when no hero. questQueueAccept + hubQueueEnlist module-level functions. +126/-3 in web/. Cache-bust style.css v27, app.js v39.

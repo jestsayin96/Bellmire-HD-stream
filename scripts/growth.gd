@@ -356,6 +356,16 @@ func _upgrade(plot: Dictionary) -> void:
             _prop(yard, PROPS, "FarmCrate_Empty", yp + Vector3(-1.1, 0.0, 0.3), 0.2, 1.3)
     _layer(2, yard)
     _lod(yard, 70.0)         # S266: yard storage, back of houses
+    # S267: market-town benches — a wooden bench at each house front, one side
+    # of the door. Adds a lived-in gathering feel from L3 (market town) onwards.
+    var bench_nd := Node3D.new()
+    h.add_child(bench_nd)
+    var bside := 1.0 if int(absf(h.position.x * 5.0 + h.position.z * 3.0)) % 2 == 0 else -1.0
+    var bp := Vector3(door.x + bside * 2.6, 0.0, door.z + 0.15)
+    _prop(bench_nd, PROPS, "Bench", bp, 0.0, 1.3)
+    _prop(bench_nd, PROPS, "Bucket_Wooden_1", bp + Vector3(bside * 0.9, 0.0, 0.4), -0.3, 1.0)
+    _layer(3, bench_nd)
+    _lod(bench_nd, 75.0)      # S267: front-wall benches
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)

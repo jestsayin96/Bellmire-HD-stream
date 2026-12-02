@@ -355,6 +355,32 @@ func _upgrade(plot: Dictionary) -> void:
     var chp := Vector3(c.x + he.x * 0.42, top * 0.55 + ch_h * 0.5, c.y - he.y * 0.38)
     _box(stone, Vector3(0.9, ch_h, 0.9), chp, sm)
     _box(stone, Vector3(1.1, 0.18, 1.1), chp + Vector3(0, ch_h * 0.5, 0), sm)
+    # S262: chimney smoke — a thin wisp rising from each chimney at L4+
+    var chs := CPUParticles3D.new()
+    chs.amount = 8
+    chs.lifetime = 4.0
+    chs.one_shot = false
+    chs.direction = Vector3.UP
+    chs.spread = 10.0
+    chs.gravity = Vector3(0.25, 0.15, 0.0)
+    chs.initial_velocity_min = 0.25
+    chs.initial_velocity_max = 0.55
+    chs.scale_amount_min = 0.3
+    chs.scale_amount_max = 1.0
+    chs.scale_amount_curve = null
+    var chmesh := QuadMesh.new()
+    chmesh.size = Vector2(0.45, 0.45)
+    chs.mesh = chmesh
+    var chmat := StandardMaterial3D.new()
+    chmat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+    chmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    chmat.albedo_color = Color(0.72, 0.70, 0.68, 0.22)
+    chmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    chs.material_override = chmat
+    chs.position = chp + Vector3(0, ch_h * 0.5 + 0.25, 0)
+    chs.visibility_range_end = 65.0
+    chs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    stone.add_child(chs)
     _layer(4, stone)
     _lod(stone, 120.0)      # S255: stone plinths, chimneys
     # seat of the valley: a pennant on the ridge

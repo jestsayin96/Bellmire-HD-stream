@@ -28536,3 +28536,8 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 - HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
   The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
 - P3 dropbag.gd still not in tree - bag timer not started.
+
+## U294 STAND-DOWN 2026-12-02T17:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when P3 lands" (U294). dropbag.gd does NOT exist in R (laptop @ 52807243; only bank.gd landed, S269).
+Nothing to display yet; no timer state to read. No code changes, no Godot claim (RUN_LOCK untouched, last line IDLE).
+Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it sooner: bank balance chip (bank.gd landed) - not in plan, not started.

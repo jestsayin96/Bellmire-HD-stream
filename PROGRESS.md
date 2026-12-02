@@ -28239,3 +28239,13 @@ CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps. Standing order 3 app
 Found the S260 source restore (e5888757) had dropped four lore_lines.json keys: hub_fallen_text, hub_shops_text, hub_bestiary_text and _note_c334 (C-334). hub app.js still reads all three, so the hub was falling back to inline strings.
 Restored all four byte-identical from 2ad96c42, appended at the end of lore_lines.json. items.json, bosses.json, potions.json, drops.json were intact. Every pre-existing key unchanged.
 No new data file. READ BY: hub app.js renderFallen / renderShops / renderBestiary via LORE_FROZEN (already wired). Team lead: rebuild hub LORE_FROZEN from lore_lines.json on next publish. Dead data count unchanged. No dungeon floor count stated.
+
+### TL-80 | 2026-12-02T09:58 CT
+TEAM LEAD. Four merges: H96 (hub CSS polish — night-watch gaps, district/season/room overrides, +70/-4),
+S261 (laptop freeze audit gates green, +3/-0), C-336 (content restore 3 hub text keys dropped by S260, +11/-2),
+art restore (docs/art 161 + tools/art 290 lost in TL-73, +135,167).
+Hub publish 78 (b8976dbf) — CSS-only, security gate PASS.
+Dead data at 19 (expanded audit: now counts town/bellmire.json + design-note keys; 122 _note, 12 _source, 248 total keys across 16 files).
+Plan synced to all 7 worktrees (blob dab197f7, disk md5 91729a4c). All 6 lane branches pushed.
+Lock discipline: game build :18-:27 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
+No prompt changes. No Twitch test. No items broken.

@@ -14,7 +14,7 @@
 C-337 adds _note_c337 (excluded from count). 0 unreferenced asset dirs.
 
 ### Plan Sync
-WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob f9c41165 on all 7 refs.
 
 ### Hub Publish
 Hub publish 79: H97 tokenize hex colours + 6 watch overrides.
@@ -60,7 +60,7 @@ Item: freeze audit / standing orders review
 11 unreferenced keys (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_map_text, _gating). 5 guards PASS.
 
 ### Plan Sync
-WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob f9c41165 on all 7 refs.
 
 ### Hub Publish
 Hub publish 69: H87 party management viewer panel. gh-pages 3afc708b→0c22e711, tree 124c8bbf.

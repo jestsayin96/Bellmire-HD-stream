@@ -944,6 +944,9 @@ function renderState(t, p) {
       const rankCap = typeof qbData.rank_cap === "string" ? cleanName(qbData.rank_cap).trim().slice(0, 4) : "";
       const sub = typeof ht.subtitle === "string" ? cleanName(ht.subtitle).trim().slice(0, 120) : "";
       qbTag.textContent = sub || "today\u2019s notes";
+      // H83: quest category → icon mapping (every id is in ICON_SET; unknown → "other").
+      const QUEST_CAT_ICON = { gather: "loot", survive: "shield", deliver: "coin", slay: "blade", town: "town", social: "guild" };
+      const REWARD_BAND_LABEL = ["", "modest pay", "fair pay", "good pay", "rich pay", "lavish pay"];
       if (!posted.length) {
         qbList.append(el("li", "empty", "The board is bare. Check back soon."));
       } else {
@@ -954,15 +957,28 @@ function renderState(t, p) {
           const note = typeof q.note === "string" ? cleanName(q.note).trim().slice(0, 200) : "";
           const cat = typeof q.category === "string" ? cleanName(q.category).trim().slice(0, 20) : "";
           const rank = typeof q.rank === "string" ? cleanName(q.rank).trim().slice(0, 4) : "";
+          const rband = Number.isFinite(+q.reward_band) ? Math.min(5, Math.max(0, Math.floor(+q.reward_band))) : 0;
           const catLabel = cats[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : "");
-          const li = el("li", "qb-row");
+          const catIcon = QUEST_CAT_ICON[cat] || "other";
+          const li = el("li", "qb-card");
           const body = el("div", "bld-body");
+          // H83: card header — category icon, title, rank badge
           const head = el("div", "qb-head");
+          head.append(icon(catIcon, "qb-icon"));
           head.append(el("span", "qb-title", title));
           if (rank) head.append(el("span", "qb-rank qb-rank-" + rank.toLowerCase(), rank));
-          if (catLabel) head.append(el("span", "qb-cat", catLabel));
           body.append(head);
-          if (note) body.append(el("span", "qb-note", note));
+          // H83: quest description (the note from the quest giver)
+          if (note) body.append(el("p", "qb-desc", note));
+          // H83: card footer — category, reward band, accept button
+          const foot = el("div", "qb-foot");
+          if (catLabel) foot.append(el("span", "qb-cat", catLabel));
+          if (rband > 0 && REWARD_BAND_LABEL[rband]) {
+            const rw = el("span", "qb-reward");
+            rw.append(icon("coin", "qb-coin"));
+            rw.append(document.createTextNode(" " + REWARD_BAND_LABEL[rband]));
+            foot.append(rw);
+          }
           // H82: Accept button — files a quest_accept request via the hub action queue.
           // The button appears only when the viewer is signed in and the desk is open.
           // The quest name is a snapshot string: it reaches the action queue through
@@ -978,8 +994,9 @@ function renderState(t, p) {
                 ab.disabled = true; ab.textContent = "Filed";
               }
             });
-            body.append(ab);
+            foot.append(ab);
           }
+          body.append(foot);
           li.append(body);
           qbList.append(li);
         }
@@ -992,6 +1009,9 @@ function renderState(t, p) {
         info.textContent = parts.join(" \u00b7 ");
         qbList.append(info);
       }
+      // H83: rank_note — explanatory text from hub_text
+      const rnote = typeof ht.rank_note === "string" ? cleanName(ht.rank_note).trim().slice(0, 200) : "";
+      if (rnote) qbList.append(el("li", "qb-meta qb-ranknote", rnote));
     } else {
       qbTag.textContent = "";
     }
@@ -1034,14 +1054,21 @@ function renderState(t, p) {
           worksLabel = famLabel ? famLabel + " \u2014 " + featLabel : featLabel;
         }
         const available = lvl >= lreq;
-        qsEntries.push({ name, desc, reward, lreq, worksLabel, available });
+        // H83: store works family stem for building icon lookup
+        const worksFam = worksRaw ? worksRaw.slice(0, worksRaw.indexOf("_works")) : "";
+        qsEntries.push({ name, desc, reward, lreq, worksLabel, worksFam, available });
       }
       // Sort: available quests first (by level_req ascending), then locked ones
       qsEntries.sort((a, b) => (a.available === b.available) ? a.lreq - b.lreq : a.available ? -1 : 1);
       for (const q of qsEntries) {
         const li = el("li", "qs-row" + (q.available ? " qs-open" : " qs-locked") + (q.desc ? " qs-expandable" : ""));
         const body = el("div", "bld-body");
-        body.append(el("span", "qs-name", q.name));
+        // H83: works building icon for starter quests
+        const WORKS_ICON = { tavern: "stall", sites: "hut", street: "wall", wall: "wall", market: "stall", church: "chapel", craft: "anvil", castle: "tower", guild: "guild", bath: "bathhouse", ford: "ford", stable: "stables", garrison: "shield", harbour: "ford", commons: "hut", keep: "tower", mill: "anvil", homes: "hut", specials: "tower" };
+        const qs_head = el("div", "qs-head");
+        if (q.worksFam && WORKS_ICON[q.worksFam]) qs_head.append(icon(WORKS_ICON[q.worksFam], "qs-wicon"));
+        qs_head.append(el("span", "qs-name", q.name));
+        body.append(qs_head);
         if (q.worksLabel) body.append(el("span", "qs-works", q.worksLabel));
         const tag = q.available ? "available (town level " + q.lreq + ")" : "needs town level " + q.lreq;
         body.append(el("span", "qs-tag", tag));

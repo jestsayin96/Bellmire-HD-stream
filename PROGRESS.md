@@ -28000,3 +28000,9 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
+
+### C-326 | 2026-12-01T20:25:12-06:00
+**Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took HUD and hub next items in lane (town growth text).
+- data/lore_lines.json: +growth_progress (HUD tier progress bar copy, toward[11] from growth_tiers names), +hub_party_text (hub inventory/party viewer copy), +_note_c326.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file.
+- Wiring: HUD reads growth_progress for the bar; hub reads hub_party_text for the party/pack view. Nothing wired by content.

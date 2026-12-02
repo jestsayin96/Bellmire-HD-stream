@@ -1246,6 +1246,7 @@ html.watch .map-hint { color: var(--teal); opacity: .7; }
 .slot.vacant { background: transparent; border-style: dashed; }
 .slot.vacant .sic { color: var(--ink-soft); opacity: .4; }
 .slot .sv.none { color: var(--ink-soft); font-style: italic; opacity: .7; }
+.slot .eq-desc { font-size: .78rem; color: var(--ink-soft); overflow-wrap: anywhere; } /* H92 */
 .slot.unpub { opacity: .75; }
 .plife { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .plife .pl { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: baseline; font-size: .9rem; color: var(--ink); }

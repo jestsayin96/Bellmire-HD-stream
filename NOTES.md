@@ -2247,3 +2247,25 @@ VERIFICATION (this run):
   display automatically when snapshot includes the data
 
 No web/ code changed. No commit. Not claiming READY TO PUBLISH (nothing new to publish).
+
+## H92 — Equipment text wiring: hub_equipment_text ×140 (2026-12-02 CST)
+
+Priority 1 workplan item. 140 descriptive text lines (one per weapon/armour item ID,
+authored by content run C-328) wired into the hub viewer. The text appears as a subtle
+subtitle below the item name in gear slot displays on both the character sheet and the
+Room tab's equipment panel.
+
+Changes:
+1. **LORE_FROZEN** — added `hub_equipment_text` as 19th top-level key (140 entries).
+   Data extracted from C-328 commit (6127052b:data/items.json).
+2. **EQ_TEXT + equipText()** (line ~5003) — defensive const + lookup helper:
+   - Display name → ctrlStrip → ITEM_ICONS.get() → item_id from path → EQ_TEXT[item_id]
+   - Return sanitised via cleanName().trim().slice(0, 60)
+   - PP_TEXT pattern: typeof guards, hardcoded {} fallback
+3. **heroSheet** (line ~1930) — `eq-desc` span appended after item name for weapon/armour slots
+4. **myEquipment** (line ~7441) — same wiring in Room tab equipment grid
+5. **style.css** — `.slot .eq-desc` rule: 0.78rem, var(--ink-soft), overflow-wrap
+
+Security: el()-only DOM throughout. No innerHTML on any snapshot or EQ_TEXT value.
+No snapshot field used as URL/src/href/style. cleanName().trim().slice() on all
+content text. ctrlStrip on display name input. CSP meta unchanged.

@@ -1,0 +1,15 @@
+{
+  "_source": "NOTES.md, GUILD ROLL",
+  "ranks": [
+    "Unproven",
+    "Novice",
+    "Delver",
+    "Journeyman",
+    "Veteran",
+    "Master",
+    "Grandmaster"
+  ],
+  "standing": "deepest*6 + kills*2 + (level-1)*8",
+  "rule": "Gold is deliberately NOT in standing. Gold buys gear; it does not buy rank.",
+  "dead": "Dead heroes keep their place, marked with a dagger."
+}

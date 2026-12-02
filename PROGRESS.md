@@ -28056,3 +28056,6 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Gate**: headless --quit-after 300 on hud-ui: 0 SCRIPT ERROR / Parse Error in my seven files. Only noise: town.gd:1678 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb (not my file; game-build lane owns it).
 **Lock**: RUNNING 23:53:22-06:00 -> IDLE 23:54:22-06:00 (1 min). No windowed render this firing (no code change).
 **Open for Mr. E (unchanged from U276/U277)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Say yes and the next firing builds it and renders worst case at 100/125/150%.
+
+## 2026-12-02T00:53:33-06:00 HUD STOOD DOWN
+WORK_PLAN HUD row: 'Stand ready. No HUD gaps identified' (U275 done, U277 already shipped). RUN_LOCK last line is 'RUNNING 2026-12-02T00:13:06-06:00 (game build)' with no IDLE - other lane holds/abandoned lock, no Godot claim made. No code changes. Lock not written by HUD.

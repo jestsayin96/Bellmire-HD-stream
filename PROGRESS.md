@@ -28221,3 +28221,16 @@ Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 
 Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
+
+
+TTN#70 — Team Lead Merge Run — 2 Dec 2026 ~16:58 CT
+Hub H95 merged (fast-forward): CSS polish (~30 undeclared custom props fixed, night watch overrides)
++ Guild Roll polish (count badge, note, top-5 crests). 4 files, +142/-34.
+Laptop S260 merged (merge commit): game source restored from 563e1ad0 (6097 files, +672983).
+hud-ui/content/chatbot: no unique functional work, skip.
+Hub publish 77 (dfb80cc9). Security gate PASS (el()-only, cleanName 134×, ctrlStrip 51×, CSP intact).
+Dead data CORRECTED: previous audits used untracked web/app.js instead of tracked root app.js.
+Dead data at 9 (was reported as 12 at TTN#69, but 4 keys were false positives — they ARE in tracked app.js).
+9 unreferenced non-note keys: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
+shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (all lore_lines.json), _gating (strains.json).
+117 _note keys (annotation only). 239 total keys across 15 data files.

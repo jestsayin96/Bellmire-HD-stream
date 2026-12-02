@@ -2494,6 +2494,8 @@ func _road_strip(pts_in: Array[Vector3], w: float, dirt := false) -> void:
             rm.albedo_color = Color(0.78, 0.66, 0.52)
         _mat[mkey] = rm
     mi.material_override = _mat[mkey]
+    mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    mi.visibility_range_end = 240.0
     add_child(mi)
     if not dirt:
         road_parts.append(mi)

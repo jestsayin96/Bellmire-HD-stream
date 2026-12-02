@@ -1,3 +1,19 @@
+## D255 — LOD culling for per-plot decorations (game build, 02:15 CT 2 Dec 2026)
+- growth.gd: added _lod(parent, dist) helper — recursive, sets
+  visibility_range_end and cast_shadow = OFF on every GeometryInstance3D
+  descendant. Handles both direct children and nested scene instances
+  from _prop().
+- Five call sites wired: _lod(garden, 100) for flower boxes/bushes,
+  _lod(signs, 100) for hanging signs/door lamps, _lod(stone, 120) for
+  stone plinths/chimneys, _lod(pen, 100) for ridge pennants,
+  _lod(lot, 80) for staked lots (pegs, timber, crate).
+- LOD cascade: buildings (always) > roads 240 m (S254) > lanterns 140 m
+  (S254) > stone plinths 120 m > gardens/signs/pennants 100 m > lots 80 m.
+- Gates: parse 0, OFFFLOOR OK 0/2324, TWITCH_PARSE OK (8),
+  townwalk 135 lines 0 errors 0 in_solid 0 stuck,
+  delve_test OK 9001 frames floor 2 state search.
+- Continues polish pass, standing order #4.
+
 ## D254 — LOD culling for road parts and street lanterns (game build, 01:09 CT 2 Dec 2026)
 - town.gd _road_strip(): added visibility_range_end = 240.0 and
   cast_shadow = SHADOW_CASTING_SETTING_OFF on road MeshInstance3Ds.

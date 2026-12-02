@@ -280,6 +280,16 @@ func _label(parent: Node3D, text: String, pos: Vector3, size := 52, col := Color
     parent.add_child(lb)
     return lb
 
+## S255: apply LOD culling to small decoration meshes — cull beyond dist,
+## shadows off (flat/small geometry near houses, not worth shadow-mapping)
+func _lod(parent: Node3D, dist: float) -> void:
+    for c in parent.get_children():
+        if c is GeometryInstance3D:
+            c.visibility_range_end = dist
+            c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        elif c.get_child_count() > 0:
+            _lod(c, dist)
+
 ## the plot's frame: origin on the ground at the plot, +Z toward the street
 func _frame(plot: Dictionary) -> Node3D:
     var nd := Node3D.new()
@@ -321,6 +331,7 @@ func _upgrade(plot: Dictionary) -> void:
         var nm: String = ["Flower_3_Group", "Flower_4_Group", "Bush_Common_Flowers"][int(absf(gp.x * 7.0 + h.position.x)) % 3]
         _prop(garden, NATURE, nm, gp + Vector3(0, 0.45, 0), 0.0, 0.5 if nm != "Bush_Common_Flowers" else 0.32)
     _layer(2, garden)
+    _lod(garden, 100.0)      # S255: flower boxes, bushes
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)
@@ -330,6 +341,7 @@ func _upgrade(plot: Dictionary) -> void:
     _box(signs, Vector3(0.07, 0.68, 0.06), Vector3(sx, 2.55, door.z + 1.03), _wood)
     _box(signs, Vector3(0.22, 0.3, 0.22), Vector3(door.x - 1.2, 2.3, door.z + 0.2), _glowmat)
     _layer(3, signs)
+    _lod(signs, 100.0)      # S255: hanging signs, door lamps
     # walled town: a stone plinth round the back and sides, and a chimney
     var stone := Node3D.new()
     h.add_child(stone)
@@ -344,12 +356,14 @@ func _upgrade(plot: Dictionary) -> void:
     _box(stone, Vector3(0.9, ch_h, 0.9), chp, sm)
     _box(stone, Vector3(1.1, 0.18, 1.1), chp + Vector3(0, ch_h * 0.5, 0), sm)
     _layer(4, stone)
+    _lod(stone, 120.0)      # S255: stone plinths, chimneys
     # seat of the valley: a pennant on the ridge
     var pen := Node3D.new()
     h.add_child(pen)
     _box(pen, Vector3(0.09, 2.2, 0.09), Vector3(c.x - he.x * 0.25, top + 0.6, c.y), _wood)
     _box(pen, Vector3(1.1, 0.5, 0.04), Vector3(c.x - he.x * 0.25 + 0.58, top + 1.4, c.y), cloth)
     _layer(6, pen)
+    _lod(pen, 100.0)        # S255: ridge pennants
 
 ## a staked lot: pegs, a line, cleared earth and the timber waiting for it
 func _lot(plot: Dictionary) -> void:
@@ -375,6 +389,7 @@ func _lot(plot: Dictionary) -> void:
         for k in range(3 - r):
             _box(lot, Vector3(3.4, 0.24, 0.24), tp + Vector3(0, 0.32 + 0.24 * float(r), -0.3 + 0.27 * float(k) + 0.13 * float(r)), _wood)
     _prop(lot, PROPS, "Crate_Wooden", Vector3(c.x + hx * 0.45, 0.0, c.y + hz * 0.3), 0.4, 1.3)
+    _lod(lot, 80.0)            # S255: staked lots (pegs, timber, crate)
     _lots.append([plot, lot])
 
 ## ---------------------------------------------------------------- new buildings

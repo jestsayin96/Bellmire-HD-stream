@@ -15,6 +15,54 @@ am actually going to change.
 ---
 
 
+## H83 — Quest board display improvements: richer quest cards (2026-12-01 20:00 CST)
+
+Priority 2 workplan item. Quest board cards upgraded from flat rows to richer cards
+with category icons, descriptions, and reward bands.
+
+1. **Quest card layout** — `.qb-row` replaced with `.qb-card` for posted quests:
+   - Category icon in card header via `icon()` (gather→loot, survive→shield,
+     deliver→coin, slay→blade, town→town, social→guild; unknown→other).
+   - Quest description paragraph (`.qb-desc`) — the note field, rendered as italic
+     indented text below the header.
+   - Card footer (`.qb-foot`) with category label, reward band display (coin icon +
+     label: modest/fair/good/rich/lavish pay), and accept button.
+   - `rank_note` from hub_text shown at bottom of quest list (`.qb-ranknote`).
+
+2. **Starter quest works icons** — building type icon added to starter quest headers:
+   - `worksFam` extracted from works key (e.g. `tavern_works` → `tavern`).
+   - WORKS_ICON maps 18 works families to ICON_SET icons (tavern→stall,
+     craft→anvil, church→chapel, castle→tower, etc.).
+   - New `.qs-head` flex wrapper with `.qs-wicon` icon element.
+
+3. **CSS** — new classes: `.qb-card`, `.qb-icon`, `.qb-desc`, `.qb-foot`,
+   `.qb-reward`, `.qb-coin`, `.qb-ranknote`, `.qs-head`, `.qs-wicon`.
+   `.qb-title` font-size 0.82→0.84rem. `.qb-note` removed (replaced by `.qb-desc`).
+
+4. **Data shape** — quest objects now read `reward_band` (int 0–5) from snapshot.
+   QUEST_CAT_ICON and REWARD_BAND_LABEL arrays defined at render time.
+
+All icon IDs verified present in ICON_SET (28 icons). All rendering uses el()/icon()
+(createElement+textContent). No innerHTML changes. No snapshot→URL/src/href/style.
+CSP untouched. Cache-bust: app.js v38 → v39, style.css v27 → v28.
+Honest states: ?state=empty, ?state=fail, ?state=stale, ?mock=chronicle,
+?mock=crowd, ?open=1 — all pass, zero JS errors.
+
+## H82 — Action queue UI: enlist + quest accept buttons (2026-12-01 19:07 CST)
+
+Quest board Accept button and hero enlist button wired to the hub action queue.
+
+1. **Quest accept button** — Accept button on each posted quest card. Clicking files a
+   `quest_accept` action request via the existing hub action queue (Supabase RPC).
+   Button appears only when the viewer is signed in and the desk section is open.
+   Quest ID is snapshot-string-safe (cleanName + slice, never markup).
+   On click: `questQueueAccept(qid)` → disabled + “Filed”.
+
+2. **Enlist hero button** — not a quest board change but shipped in same commit.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched.
+
+
 ## H81 — CSS Polish Pass 6: user-select, tap-highlight suppression (2026-12-01 17:39 CST)
 
 Non-lore CSS-only polish. No markup, JS, data, or CSP changes.

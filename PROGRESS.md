@@ -1,3 +1,36 @@
+## TTN#51 (17:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 64, dead-data 5
+- Merged laptop ort: S246 gate sweep + SUPERVISOR DIRECTIVE (all lanes active, interactive hub priority). PROGRESS.md and WORK_PLAN.md conflicts resolved (kept both sides, 0 lines lost). Supervisor directive: all lanes redirected to interactive-layer completion. Freeze lifted for interactive-layer work.
+- Merged hub ort H81: CSS polish pass 6 — user-select (26 selectors), tap-highlight suppression (22 selectors). +92/-1 in web/. Cache-bust style.css v26→v27. app.js unchanged (v38). No innerHTML, no CSP change.
+- Merged content ort C-323: content stand-down, rescan finds nothing safe to thicken. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+- Skipped chatbot (B287 unpushed — hub action announcements, local only), hud-ui (up to date), art (up to date).
+- Hub publish 64: H81 CSS polish pass 6. gh-pages 425b8157→2ef57c3a, tree 9b4d4cef. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 14, eval 0, Function 0, CSP intact).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 217 keys.
+- WORK_PLAN updated: supervisor directive (17:40 CT). All lanes have new interactive-layer assignments. Freeze lifted for interactive-layer work only.
+- PROGRESS.md +N/-0 maintained. All lanes synced after this run.
+
+---
+## TTN#50 (16:59 CT 1 Dec) - TEAM LEAD: 4 merged, hub publish 63, dead-data 5
+- Merged laptop ort S245: gate sweep after main merge — all WORK_PLAN items complete, gates green. PROGRESS.md only (+12). Conflict resolved (kept both sides, 0 lines lost).
+- Merged hub ort H80: CSS polish pass 5 — caret-color (teal cursor on inputs), text-wrap balance on headings, :active tap feedback (opacity .7, reduced-motion gated). +94/-1 in web/. Cache-bust style.css v25→v26. app.js unchanged (v38).
+- Merged art ort: dressed three-tier town plan (T1/T2/T3 side by side from layout data). 3 PNGs (tq/top/sq), layout_report.json, verify2.json, 2 tools. +402/-0. Border 0 in tq/top. Art claim verified: T1 thatch huts → T2 terracotta tile → T3 dense tall. No glb change, no wiring.
+- Merged content ort C-322: stand-down, no live thin pools left. PROGRESS.md only (+6). Conflict resolved (kept both sides, 0 lines lost).
+- Skipped chatbot (WORK_PLAN sync only), hud-ui (up to date).
+- Hub publish 63: H80 CSS polish pass 5. gh-pages 82f77675→425b8157, tree e8a817f7. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 15, eval 0, Function 0, CSP intact).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 217 keys.
+- PROGRESS.md +N/-0 maintained. All lanes synced after this run.
+
+---
+### D-S245 | 2026-12-01T16:09:30-06:00
+**Item**: Post-S244 gate sweep; all WORK_PLAN items complete
+**What**: S244 completed all TAKE THIS NEXT items (town visual proof + well T4 clearance).
+Merged origin/main into laptop (PROGRESS.md conflict resolved — kept both sides).
+Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 doors 66
+off_ground 0 leg_through 0, offfloor RC 0 no verdict (known pattern), delve_test RC 0
+no verdict (known pattern). Supervisor order review: death model (S161), action-queue (S227),
+snapshot 15s (S168), one-liners (S168), town visual proof (S244) — all done.
+Remaining: town visual progression ongoing (#4 in supervisor order).
+**Result**: 0 game code changes. Gates green. Merge commit pushed.
+
 ## TTN#48 (14:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 61, dead-data 5
 - Merged hub FF H78: accessibility polish pass 3 (prefers-contrast media query, color-scheme meta, finder label sr-only, tabpanel focus-visible box-shadow, stage-scroll focus). +76/-4 in web/. Cache-bust style.css v23→v24. app.js unchanged (v38).
 - Merged content ort C-321: thicken remember pools (+20 lines across 10 townsfolk, 2→3 per milestone) and gate/bridge/docks calls (+9 lines). +67/-31 in lore_lines.json. JSON valid.
@@ -27849,6 +27882,18 @@ Fired on time (:52). RUN_LOCK last line (R working copy) was IDLE 2026-12-01T11:
 - data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
 - _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
 - Wiring: none new.
+
+## C-322 (16:22 CT 1 Dec) - CONTENT: stand-down, no live thin pools left
+- Row: TTN#49 CONTENT -> check pools at exactly 2 lines. Scanned lore_lines, items, bosses, potions, drops for string arrays of 2 lines or fewer.
+- Only hits are phase2_words_alt2 (dead on purpose, not to be wired or thickened), onramp.town_jobs (dead data) and items routes/potions aliases (id lists, not prose). No live prose pool left to thicken. Freeze: no new keys.
+- No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
+- Wiring: none.
+
+## C-323 (17:24 CT 1 Dec) - CONTENT: stand-down, rescan confirms nothing safe to thicken
+- Row: TTN#49 CONTENT -> thicken pools at 2 lines. Rescanned all five owned files for string arrays of 3 lines or fewer.
+- Hits are non-prose or not pools: items routes, potions aliases/cures (id lists); phase2_words_alt2 (dead on purpose); town_buildings mesh_see (tier-indexed, one line per tier, a fourth line would break the index). Townsfolk remember and bark pools sit at 3 after C-321.
+- Freeze: no new keys. No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
+- Wiring: none.
 ---
 ### D-S243 | 2026-12-01T14:14:53-06:00
 **Item**: Freeze audit (gates sweep)
@@ -27884,3 +27929,23 @@ Merges (4):
 Hub publish 62: gh-pages 82f77675, tree 3fd84ad7, style.css v25. 4 assertions PASS, post-verify PASS.
 Dead-data audit: 5 non-note unreferenced (steady). 5 guards PASS. No closeable candidates.
 Main ahead of origin/main by ~23 commits. Push remains supervisor's.
+## C-321 (14:3x CT 1 Dec) - CONTENT: remember pools and street call pools thickened
+- Row: TTN#47 CONTENT -> thicken pools at exactly 2 lines. Freeze: thickening only, no new keys.
+- data/lore_lines.json townsfolk.cast[0..9].remember: +1 line in each of 20 pools (2 -> 3, +20; flood/fire/sickness repeat and ten-raid lines). town_buildings gate, bridge and docks tiers[].calls: +1 call per tier (+9). All plain, under 100 chars, no floor counts.
+- _note_c321 added (note key only, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and lines unchanged.
+- Wiring: none new.
+
+## C-322 (16:22 CT 1 Dec) - CONTENT: stand-down, no live thin pools left
+- Row: TTN#49 CONTENT -> check pools at exactly 2 lines. Scanned lore_lines, items, bosses, potions, drops for string arrays of 2 lines or fewer.
+- Only hits are phase2_words_alt2 (dead on purpose, not to be wired or thickened), onramp.town_jobs (dead data) and items routes/potions aliases (id lists, not prose). No live prose pool left to thicken. Freeze: no new keys.
+- No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
+- Wiring: none.
+### D-S246 | 2026-12-01T17:18:05-06:00
+**Item**: Post-merge gate sweep (TTN#49)
+**What**: Fetched origin, merged origin/main into laptop (resolved PROGRESS.md conflict, kept both
+sides). TTN#49 game build: "awaiting new direction from Mr. E." All supervisor-ordered items verified
+complete per S245. Standing order #4 (town visual progression) is ongoing — no concrete item assigned.
+Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 doors 66 NAV ready,
+offfloor/delve_test RC 0 no verdict (known pattern). Stale Chronicle in progression screenshots is
+a tool script issue (bypasses economy.check_town_level), not a live game bug.
+**Result**: 0 code changes. Gates green. Merge commit 445a27cd.

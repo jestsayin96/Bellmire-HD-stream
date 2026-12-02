@@ -14,6 +14,25 @@ am actually going to change.
 
 ---
 
+
+## H81 — CSS Polish Pass 6: user-select, tap-highlight suppression (2026-12-01 17:39 CST)
+
+Non-lore CSS-only polish. No markup, JS, data, or CSP changes.
+
+1. **user-select: none** on 26 interactive element selectors — tab buttons, chips, doors,
+   the d20, rail entries, sign-in/send/load buttons, finder rows, expandable summaries,
+   beast cards, pin buttons, chronicle moment buttons, link buttons. Prevents accidental
+   text selection on tap (mobile) and double-click (desktop). Content areas (lore text,
+   chat messages, town status, panel bodies) remain selectable.
+
+2. **-webkit-tap-highlight-color: transparent** on 22 selectors — every element that
+   received custom `:active` feedback in H80, plus expandable summaries and beast cards.
+   Removes iOS Safari's default blue/grey highlight rectangle, which clashed with the
+   intentional opacity-dip and border-color feedback already in place.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched.
+Cache-bust: style.css v26 → v27. app.js unchanged (v38).
+
 ## H78 — Accessibility polish pass 3: prefers-contrast, finder label, focus rings (2026-12-01 14:38 CST)
 
 Non-lore accessibility and visual polish.
@@ -2057,3 +2076,54 @@ Non-lore CSS-only polish. No markup change, no app.js change, no new data, no CS
 
 No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched. Cache-bust: style.css v24 → v25.
 app.js unchanged (v38).
+
+
+---
+
+## H80 — CSS Polish Pass 5: Caret-Color, Text-Wrap Balance, Active-Tap Feedback
+**Date:** 2026-12-01  
+**Type:** Visual polish (CSS-only, no markup/JS/CSP changes)
+
+### What changed
+
+Three progressive-enhancement CSS additions — zero risk to existing
+layouts because every one degrades silently in older browsers.
+
+1. **caret-color** — The blinking text insertion cursor now picks up
+   the accent teal instead of the browser default (white or black).
+   `.chatinput` and `.finder-input` (dark-ground) get bright teal
+   (`var(--teal-br)`); `.find`, `.suggest-input`, `.suggest-textarea`
+   (parchment-ground) get darker teal-ink (`var(--teal-ink)`) so the
+   cursor stays visible against each surface.
+
+2. **text-wrap: balance** — Applied to `.wordmark`, `.title`,
+   `.suggest-title`, `.chat-title`, `.welcome h2`, `.st-h`. Prevents
+   awkward single-word orphans on the last line of a heading when the
+   viewport forces a wrap. Chrome 114+, Firefox 121+, Safari 17.5+;
+   older browsers render the heading exactly as before.
+
+3. **:active tap feedback** — Interactive elements (tab buttons, chips,
+   doors, watch button, rail entries, sign-in buttons, send buttons,
+   chat-load, welcome-dismiss) get a brief `opacity: .7` dip on press
+   so the viewer knows the tap registered. Gated behind
+   `prefers-reduced-motion: no-preference` — viewers who prefer reduced
+   motion see no shift at all. The opacity drop is compositor-only: no
+   paint cost.
+
+### Why these three
+
+After H73–H79 covered focus-visible (35 rules), ::selection (5 rules),
+overscroll-behavior (8 rules), scroll-snap, placeholder styling,
+forced-colors, prefers-contrast, print styles, safe-area insets,
+bilateral padding, and reduced-motion guards, these were the remaining
+non-lore visual polish items that could be added with pure CSS and no
+side-effects.
+
+### Cache bust
+
+`style.css?v=25` → `style.css?v=26` in index.html line 62.
+
+### Security
+
+No innerHTML changes. No CSP changes. No snapshot fields used as
+URL/src/href/style. No markup changes. No JS changes.

@@ -1,3 +1,33 @@
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
 ## D-267 — Game Build — 2 Dec 2026 ~15:09 CT
 
 S267: T9 town visual — wooden benches at house fronts from L3 (market town).

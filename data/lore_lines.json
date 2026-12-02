@@ -23449,5 +23449,100 @@
       "northwood": "Dark green. The wood to the north."
   },
   "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
-  "_note_c325": "C-325 / hub display copy: quest_starters 8 -> 16, +8 starters at town levels 7,7,9,9,10,10,11,12 (each tied to a real works feature). Same shape as C-299. READ BY: hub quest cards when wired. Dead until wired; content worker never touches code. No line states a dungeon floor count."
+  "_note_c325": "C-325 / hub display copy: quest_starters 8 -> 16, +8 starters at town levels 7,7,9,9,10,10,11,12 (each tied to a real works feature). Same shape as C-299. READ BY: hub quest cards when wired. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
+  "growth_progress": {
+    "label": "Toward {tier}",
+    "percent": "{pct}% of the way to {tier}",
+    "to_go": "{n} to go",
+    "almost": [
+      "Almost there. {tier} is close.",
+      "One more good push and it is {tier}.",
+      "The next tier is within reach."
+    ],
+    "just_reached": "{tier}. The bar starts again.",
+    "slipping": "The bar is falling. Hold the town.",
+    "at_top": "Bellmire stands at the top. The bar is full and stays full.",
+    "stalled": "The bar has not moved. The town waits on its heroes.",
+    "toward": [
+      {
+        "level": 1,
+        "next": "Hamlet",
+        "line": "Next: Hamlet. The huts want a well."
+      },
+      {
+        "level": 2,
+        "next": "The Guild Post",
+        "line": "Next: The Guild Post. The guild wants a post and a door."
+      },
+      {
+        "level": 3,
+        "next": "Village",
+        "line": "Next: Village. The post wants neighbours."
+      },
+      {
+        "level": 4,
+        "next": "Market Day",
+        "line": "Next: Market Day. The village wants a market."
+      },
+      {
+        "level": 5,
+        "next": "The Chapel",
+        "line": "Next: The Chapel. The market wants a chapel."
+      },
+      {
+        "level": 6,
+        "next": "Craft Row",
+        "line": "Next: Craft Row. The chapel wants a craft row."
+      },
+      {
+        "level": 7,
+        "next": "The Garrison",
+        "line": "Next: The Garrison. The row wants a garrison."
+      },
+      {
+        "level": 8,
+        "next": "Market Town",
+        "line": "Next: Market Town. The garrison wants a charter of its own."
+      },
+      {
+        "level": 9,
+        "next": "The First Wall",
+        "line": "Next: The First Wall. The town wants a wall."
+      },
+      {
+        "level": 10,
+        "next": "Walled Town",
+        "line": "Next: Walled Town. The wall wants to be finished."
+      },
+      {
+        "level": 11,
+        "next": "City in all but Charter",
+        "line": "Next: City in all but Charter. The wall wants a city behind it."
+      }
+    ]
+  },
+  "hub_party_text": {
+    "title": "Your Party",
+    "pack_title": "Your Pack",
+    "subtitle": "Who rides with you, and what you carry.",
+    "no_hero": "You have not enlisted. Enlist in chat or on the Hub.",
+    "no_party": "You ride alone. Muster a party in chat to share the road.",
+    "party_size": "{n} of {max} places filled",
+    "party_full": "The party is full.",
+    "leader_tag": "Leader",
+    "member_tag": "Member",
+    "pack_empty": "Your pack is empty. The Store sells what the road needs.",
+    "pack_count": "{n} items carried",
+    "equipped_tag": "Worn",
+    "carried_tag": "Carried",
+    "snapshot_wait": "Waiting on the town's latest count.",
+    "snapshot_stale": "This list is a little old. The town counts again soon.",
+    "snapshot_fail": "The town could not be counted just now. Try again soon.",
+    "section_gear": "Gear",
+    "section_flasks": "Flasks",
+    "section_dyes": "Dyes",
+    "section_party": "Party",
+    "hint_actions": "Wear, dye and sell actions go through the clerk. The game confirms in chat."
+  },
+  "_note_c326": "C-326 / HUD + hub copy. growth_progress = copy for the HUD progress bar toward the next town tier (HUD U-next): label, percent, to_go, almost[3], just_reached, slipping, at_top, stalled, and toward[11] (one per level 1-11, next tier name taken from growth_tiers.tiers, plus a plain one-line want). Tokens: {tier} {pct} {n}. hub_party_text = hub inventory/party viewer copy (hub PRIORITY 3): titles, empty states, tags, snapshot states. Tokens: {n} {max}. READ BY: HUD progress bar and hub party/pack view when wired. Dead until wired, on purpose; content worker never touches code. No line states a dungeon floor count."
 }

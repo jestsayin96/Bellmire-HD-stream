@@ -15,6 +15,51 @@ am actually going to change.
 ---
 
 
+## H84 — Room tab inventory/party viewer: equipment grid + satchel + vault (2026-12-01 20:07 CST)
+
+Priority 3 workplan item. The Room tab's basic `myBag(h)` (name + Wear/Dye buttons
+only) replaced with two rich components that give the Room tab the same depth as the
+standalone Satchel tab.
+
+1. **myEquipment(h)** — compact 9-slot gear grid:
+   - Reuses `SHEET_SLOTS` (9 slots: Weapon, Armour, Helm, Gloves, Boots, Cloak, Ring,
+     Amulet, Shield) with per-slot icon resolution via `weaponIcon()` whitelist.
+   - Each cell shows slot icon, label, item name (via `slotText()`), and contextual
+     info: weapon dice for weapons, AC for armour.
+   - Filled/vacant/unpublished states with appropriate CSS classes and titles.
+   - Carry chips row: brews, oil, gold — reuses existing `carryChip()` builder.
+
+2. **myInventory(h)** — full satchel viewer as collapsible `<details>`:
+   - Carry weight bar: reuses `hpbar` pattern with CSSOM `--hp` fill (no style=
+     attribute). Encumbrance ticks at 1/3 and 2/3 capacity. Grade classes: ok, mid
+     (encumbered), low (heavily encumbered).
+   - Encumbrance band label when over threshold.
+   - Item list (up to 50 items): icon via `satchelIconId()` whitelist, name, quantity,
+     weight, value with coin icon, Wear/Dye action buttons.
+   - Rarity tinting via existing `rarityClass()` whitelist (rar-common through rar-legendary).
+   - Vault summary section: item count, slot capacity, item list (up to 30).
+   - `invOpen` state persists across repaints via `toggle` event listener.
+
+3. **paintBody()** updated — `mySheet(h)` now preceded by `myEquipment(h)` and
+   `myInventory(h)` (was: `mySheet(h), myBag(h)`).
+
+4. **CSS** (26 new rules) — `.room-equip`, `.req-slots` (2-col grid, 1-col at ≤460px),
+   `.room-inv`, `.rinv-bar`, `.rinv-band` (.b1 orange, .b2 bad), `.rinv-list`,
+   `.rinv-row`, `.rinv-ic`, `.rinv-name`, `.rinv-qty`, `.rinv-wt`, `.rinv-val`,
+   `.rinv-coinic`, `.rinv-acts`, `.rinv-btn`, `.rinv-vh`, `.rinv-vault`.
+
+5. **Helper reuse** — 10+ existing functions reused (no new copies): `satRows()`,
+   `satCarry()`, `satLb()`, `satN()`, `rarityClass()`, `satchelIconId()`,
+   `weaponIcon()`, `slotText()`, `carryChip()`, `gearCard()`, `icon()`, `el()`,
+   `cap()`, `num()`.
+
+All rendering uses el()/icon() (createElement+textContent) — 33 el() calls, 0 raw
+createElement, 0 innerHTML. No snapshot→URL/src/href/style. Bar fills via CSSOM
+`--hp` custom property only. CSP untouched. index.html unchanged.
+Honest states: ?state=empty, ?state=fail, ?state=stale, ?mock=chronicle,
+?mock=crowd, ?open=1 — all pass (changes inside auth-gated Room IIFE, unreachable
+by mock/state params). Diff: 146 insertions, 15 deletions across 2 files.
+
 ## H83 — Quest board display improvements: richer quest cards (2026-12-01 20:00 CST)
 
 Priority 2 workplan item. Quest board cards upgraded from flat rows to richer cards

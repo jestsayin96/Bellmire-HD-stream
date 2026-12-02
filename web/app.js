@@ -6969,21 +6969,127 @@ function finderOpen(r) {
     try { box.append(heroSheet(h)); } catch (e) { box.append(el("p", "note", "The sheet could not be drawn this time.")); }
     return box;
   }
-  function myBag(h) {
-    const rs = satchelRows(h).filter((r) => r.note !== "equipped");
-    const box = el("div", "room-bag"); box.append(el("h3", "room-h", "Your satchel"));
-    if (!rs.length) { box.append(el("p", "note", "Nothing in the satchel (or the town has not published it yet).")); return box; }
-    const ul = el("ul", "room-list");
-    rs.slice(0, 40).forEach((r) => {
-      const li = el("li", "room-row"); li.append(el("b", "", r.name), document.createTextNode(r.qty > 1 ? "  \u00d7" + r.qty : "  "));
-      [["wear", "Wear"], ["dye", "Dye"]].forEach(([k, lab]) => {
-        const b = el("button", "linkbtn room-quick", lab); b.type = "button"; b.setAttribute("aria-label", lab + " " + r.name);
-        b.addEventListener("click", () => { if (formNode) formNode.fill(k, r.name); });
-        li.append(document.createTextNode(" "), b);
+  // H84: compact equipment grid for the Room tab. Reuses SHEET_SLOTS, weaponIcon,
+  // slotText, gearCard, carryChip from the outer scope. el()-only: every snapshot
+  // value reaches the DOM through textContent; icon ids come from the whitelist;
+  // no innerHTML, no snapshot field as URL/src/href/style.
+  function myEquipment(h) {
+    const box = el("div", "room-equip");
+    box.append(el("h3", "room-h", "Equipment"));
+    const gear = h.gear && typeof h.gear === "object" ? h.gear : (h.equipment && typeof h.equipment === "object" ? h.equipment : {});
+    const w = h.weapon, ar = h.armour != null ? h.armour : h.armor;
+    const grid = el("div", "req-slots");
+    for (const [label, key, ic, src] of SHEET_SLOTS) {
+      let val = "", known = false;
+      if (src === "w") { known = true; val = slotText(w) || slotText(gear[key]); }
+      else if (src === "a") { known = true; val = slotText(ar) || slotText(gear[key]); }
+      else if (gear[key] !== undefined) { known = true; val = slotText(gear[key]); }
+      const cell = el("div", "slot" + (val ? " filled" : " vacant") + (known ? "" : " unpub"));
+      const wi = src === "w" ? weaponIcon(val) : ic;
+      cell.append(icon(wi || "blade", "sic"));
+      const tx = el("div", "stx");
+      tx.append(el("span", "sl", label));
+      if (val) {
+        let line = cap(val);
+        if (src === "w" && w && typeof w === "object" && w.dice) line += "  \u00b7  " + w.dice;
+        if (src === "a" && h.ac != null) line += "  \u00b7  AC " + h.ac;
+        tx.append(el("span", "sv", line));
+        cell.title = line;
+      } else {
+        tx.append(el("span", "sv none", known ? (src === "w" ? "Empty" : src === "a" ? "No armour" : "Empty") : "\u2014"));
+        cell.title = known ? label + " is empty." : "Not published yet.";
+      }
+      cell.append(tx);
+      grid.append(cell);
+    }
+    box.append(grid);
+    // carrying summary: gold, brews, oil chips
+    const carry = el("div", "carry");
+    const brew = h.brews ? String(h.brews) : (+h.potions ? num(h.potions) + " Mending" : "no brews");
+    carry.append(carryChip("potion", brew), carryChip("flask", num(h.oil) + " oil"), carryChip("coin", num(h.gold) + " gold"));
+    box.append(carry);
+    return box;
+  }
+  // H84: inventory viewer for the Room tab. Uses satRows/satCarry from the outer
+  // scope. All snapshot values through el()/textContent; carry bar fill is a CSSOM
+  // number. Wear/Dye buttons fill the action form without sending chat commands.
+  let invOpen = true;
+  function myInventory(h) {
+    const box = el("details", "room-inv"); box.open = invOpen;
+    box.addEventListener("toggle", () => { invOpen = box.open; });
+    box.append(el("summary", "room-h", "Your satchel"));
+    const rows = satRows(h.satchel != null ? h.satchel : h.inventory != null ? h.inventory : h.items);
+    const carried = rows.filter((r) => !r.worn);
+    const cy = satCarry(h, rows);
+    // carry weight bar (hpbar pattern, CSSOM fill)
+    if (cy.weight != null && cy.cap != null && cy.cap > 0) {
+      const ratio = Math.max(0.02, Math.min(1, cy.weight / cy.cap));
+      const grade = cy.band === "heavily encumbered" ? "low" : cy.band === "encumbered" ? "mid" : cy.band === "" ? "ok" : "flat";
+      const bar = el("div", "hpbar rinv-bar " + grade);
+      bar.setAttribute("role", "img");
+      bar.setAttribute("aria-label", "Carrying " + satLb(cy.weight) + " of " + satLb(cy.cap) + " pounds");
+      const track = el("div", "hptrack");
+      const fill = el("span", "hpfill"); fill.style.setProperty("--hp", ratio);
+      track.append(fill);
+      for (const t of [1 / 3, 2 / 3]) { const tk = el("i", "sat-tick"); tk.style.setProperty("--at", t); track.append(tk); }
+      bar.append(el("span", "hpk", "Carry"), track, el("span", "hpv", satLb(cy.weight) + " / " + satLb(cy.cap) + " lb"));
+      box.append(bar);
+      if (cy.band) {
+        const bandName = cy.band === "heavily encumbered" ? "Heavily encumbered" : "Encumbered";
+        box.append(el("p", "rinv-band " + (cy.band === "heavily encumbered" ? "b2" : "b1"), bandName));
+      }
+    }
+    // item list
+    if (!carried.length) {
+      box.append(el("p", "note", "Nothing in the satchel yet."));
+    } else {
+      const ul = el("ul", "rinv-list");
+      carried.slice(0, 50).forEach((r) => {
+        const li = el("li", "rinv-row");
+        const rc = rarityClass(r.rarity); if (rc) li.classList.add(rc);
+        li.append(icon(satchelIconId(r.slot), "rinv-ic"));
+        const nm = el("span", "rinv-name", r.name);
+        if (r.qty > 1) nm.append(el("small", "rinv-qty", " \u00d7" + num(r.qty)));
+        li.append(nm);
+        if (r.weight != null) li.append(el("span", "rinv-wt", satLb(r.weight * r.qty) + " lb"));
+        if (r.value != null) {
+          const v = el("span", "rinv-val"); v.append(icon("coin", "rinv-coinic"), document.createTextNode(" " + num(r.value * r.qty)));
+          li.append(v);
+        }
+        // action buttons: Wear and Dye fill the room form; no chat command sent
+        const acts = el("span", "rinv-acts");
+        [["wear", "Wear"], ["dye", "Dye"]].forEach(([k, lab]) => {
+          const b = el("button", "linkbtn rinv-btn", lab); b.type = "button";
+          b.setAttribute("aria-label", lab + " " + r.name);
+          b.addEventListener("click", () => { if (formNode) formNode.fill(k, r.name); });
+          acts.append(b);
+        });
+        li.append(acts);
+        ul.append(li);
       });
-      ul.append(li);
-    });
-    box.append(ul); return box;
+      box.append(ul);
+    }
+    // vault summary
+    const vraw = h.vault;
+    const vrows = satRows(Array.isArray(vraw) ? vraw : vraw && typeof vraw === "object" ? vraw.items : null);
+    if (vraw != null) {
+      const vslots = vraw && typeof vraw === "object" && !Array.isArray(vraw) ? satN(vraw.slots != null ? vraw.slots : vraw.cap) : null;
+      const vh = el("h4", "rinv-vh", "Vault" + (vrows.length ? "  \u00b7  " + num(vrows.length) + (vslots != null ? " / " + num(vslots) : "") : ""));
+      box.append(vh);
+      if (!vrows.length) {
+        box.append(el("p", "note", "Your vault is empty."));
+      } else {
+        const vul = el("ul", "rinv-list rinv-vault");
+        vrows.slice(0, 30).forEach((r) => {
+          const li = el("li", "rinv-row");
+          li.append(icon(satchelIconId(r.slot), "rinv-ic"));
+          li.append(el("span", "rinv-name", r.name + (r.qty > 1 ? " \u00d7" + num(r.qty) : "")));
+          vul.append(li);
+        });
+        box.append(vul);
+      }
+    }
+    return box;
   }
   // The status line belongs NEXT TO the button it describes: while the request form is on screen it sits
   // straight under "File request", so on a short window the answer is never scrolled away from the press.
@@ -7058,7 +7164,7 @@ function finderOpen(r) {
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
     if (!partyNode) partyNode = partyPanel();
     partyNode.refresh(); root.append(partyNode);
-    if (h) root.append(mySheet(h), myBag(h));
+    if (h) root.append(myEquipment(h), myInventory(h), mySheet(h));
     root.append(recent());
   }
   function sync() {

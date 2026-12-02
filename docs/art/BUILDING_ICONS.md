@@ -59,3 +59,13 @@ NOTE: wall/workshop t1 and wall t2/t3 carry their own materials (no kit tile) - 
 
 ## Wiring (not my lane)
 - HUB: pick `web/icons/buildings/<type>_t<tier>.png` for type in the 10 above; type keys use underscores (`house_a`).
+
+
+## ADDENDUM - 2 Dec 2026, ~01:10 CT: mine T1/T2 lifted (the named worst case)
+The 1 Dec addendum named mine T1/T2 as the faintest hub icons. Re-rendered only those two with 1.7x sun and world light
+(`LIFT` in `tools/art/buildingicons.py`; no geometry change, T3 and every other type untouched). Mean luminance of the opaque
+pixels: T1 0.341 -> 0.439, T2 0.393 -> 0.504, T3 unchanged 0.414. Before/after sheet: renders/art/building_icons/_mine_before_after.png.
+LOOKED AT: the lift is real but small - the black portal frame is still the darkest thing on a dark hub, which is honest to a dugout.
+Checks: opaque 0.36-0.39, border alpha 0.000 on all three, re-opened. web/icons/buildings/mine*.png refreshed (same filenames, nothing to rewire;
+the hub must republish web/ to pick them up).
+Also noted: the WORK_PLAN ART row 'Chronicle sprite staleness' is already settled (HUB_CHRONICLE_TIER_THUMBS.md): the stale line is HUD text.

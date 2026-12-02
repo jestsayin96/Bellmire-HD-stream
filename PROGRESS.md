@@ -1,3 +1,20 @@
+## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
+
+### Merges (3)
+- 1ab28f0f Merge laptop: S252 street lanterns along main roads (visual stage 3+)
+- (ort) Merge hub: H87 party management viewer panel (status banner, composition summary, grouped management forms)
+- 1c19d66e Merge content: C-329 hub_map_text copy for hub Map tab (dead until wired)
+
+### Dead Data
+11 unreferenced keys (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_map_text, _gating). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+
+### Hub Publish
+Hub publish 69: H87 party management viewer panel. gh-pages 3afc708b→0c22e711, tree 124c8bbf.
+Post-verify PASS (ancestor, tree match). Security gate PASS (el() 783, innerHTML 2 page-owned, eval 0, Function 0, CSP strict).
+
 ## TTN#55 — Team Lead Merge Run — 1 Dec 2026 ~22:00 CT
 
 ### Merges (6)
@@ -28036,6 +28053,15 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - Freeze audit: all 5 gates green, 0 code changes.
 - Next: town visual progression (standing order #4) or new supervisor directive.
 
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd
 
 ---
 
@@ -28125,6 +28151,17 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Guard 5 (glb grep)**: PASS — 529 .glb files, no asset dir references.
 **Blockers**: None.
 
+### D-S252 : street lanterns along main roads : 2026-12-01T23:24:17-06:00
+- **What**: procedural street lanterns placed every ~14 m along main roads
+  (half_width >= 3.0), alternating sides; wooden post + glowing head +
+  OmniLight3D; gated at visual stage 3 (market town) via _layer(3, ...)
+- **Where**: scripts/growth.gd new _street_lanterns() method called
+  from setup() after _pick_specials()
+- **How**: walks town._road_segs, filters for main roads, computes
+  perpendicular offset to place each lantern beside the carriageway;
+  daylight.gd auto-discovers the OmniLight3D for night-glow management
+- **Gates**: parse 0 errors, off-floor OK, TWITCH_PARSE OK (8 checks),
+  townwalk runs, delve_test runs
 ### C-329 | 2026-12-01T23:4x CT
 CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 (no standing down while lane work exists) applied: took hub PRIORITY 2 (Map tab) copy.
 Added lore_lines.json hub_map_text (title, subtitle, tier_label, states, honest plan_note, size toggle, 3 stage names/lines, stage_for_levels, level_notes[12], alt text, next/top/stale hints) and _note_c329.

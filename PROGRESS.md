@@ -28059,3 +28059,6 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 
 ## 2026-12-02T00:53:33-06:00 HUD STOOD DOWN
 WORK_PLAN HUD row: 'Stand ready. No HUD gaps identified' (U275 done, U277 already shipped). RUN_LOCK last line is 'RUNNING 2026-12-02T00:13:06-06:00 (game build)' with no IDLE - other lane holds/abandoned lock, no Godot claim made. No code changes. Lock not written by HUD.
+
+## 2026-12-02T01:54:38-06:00 HUD STOOD DOWN (U279)
+WORK_PLAN HUD row (TL-69): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (game build); wrote RUNNING 01:53:39-06:00 (HUD), headless gate (--quit-after 300), IDLE 01:54:38-06:00 (HUD) - lock released at 01:54:38-06:00. Gate: 0 SCRIPT ERROR / 0 Parse Error in HUD files. Unrelated engine ERROR only: town_wall_t1.glb failed to load (town.gd:1678, not a HUD file - art/game-build owns the asset). No code changes, no render (nothing changed).

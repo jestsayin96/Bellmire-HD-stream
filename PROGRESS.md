@@ -28006,3 +28006,9 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - data/lore_lines.json: +growth_progress (HUD tier progress bar copy, toward[11] from growth_tiers names), +hub_party_text (hub inventory/party viewer copy), +_note_c326.
 - All data/*.json parse; pre-existing keys byte-identical. No new data file.
 - Wiring: HUD reads growth_progress for the bar; hub reads hub_party_text for the party/pack view. Nothing wired by content.
+
+### C-327 | 2026-12-01T21:3x CT
+**Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took the hub's next piece in lane (hub action queue copy).
+- data/lore_lines.json: +hub_action_text (group names, status words and hints, buttons, confirm prompts for specialize/respec/reroll/sell, queue-full/sign-in/game-off states, and label/hint/queued/done/refused for every hub_actions.gd KIND plus quest_accept), +_note_c327.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_action_text in place of hardcoded KINDS labels and STATUS_TXT in web/app.js. Nothing wired by content.

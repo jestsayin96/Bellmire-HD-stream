@@ -28206,3 +28206,29 @@ Open for Mr. E (unchanged, unanswered): show a growth_progress line (e.g. "ALMOS
 ## 2026-12-02T04:54:29-06:00 HUD STOOD DOWN (U282)
 WORK_PLAN HUD row (TL-72): 'U280 stood down. No HUD gaps identified. Stand ready.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (QA tester 04:47:30-06:00); wrote RUNNING 2026-12-02T04:53:14-06:00 (HUD), headless gate (--quit-after 300), IDLE 2026-12-02T04:54:20-06:00 (HUD) - lock released at 2026-12-02T04:54:20-06:00. Gate: 0 SCRIPT ERROR / 0 Parse Error (30 engine ERROR lines, unrelated: Cannot open file res://.godot/imported/town_stables_t1.glb...scn, not a HUD file). No code changes, no render (nothing changed). NOTE: QA's hung Godot PIDs 4028/4628 (from 04:24) were still alive; not mine, not touched.
 Open for Mr. E (unchanged, unanswered): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? growth_progress is one of the 11 dead-data items; a yes would let me wire it in leaderboard_panel/hud_dock.
+### D-S256 | 2026-12-02T03:14:45-06:00
+**Item**: Freeze audit (gates sweep) — stand ready
+**What**: Fetched origin, merged origin/main into laptop (TL-71, fast-forward 49ec32b2). All
+supervisor-ordered items verified complete: death model (S168+), action-queue polling (S227/S247,
+HUB ACTIONS on: polling every 5 s), snapshot 15 s (S168, SNAPSHOT on: every 15 s), town visual
+progression through T4 (S244-S255), one-liners (a)(b) done (S168). TL-71 game build TAKE THIS NEXT
+says "Stand ready. Town visual stack complete through T4."
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), offfloor RC 0, delve_test RC 0, townwalk
+HOUSES_ON_ROAD 0 doors 66 off-ground 0 leg-through 0 NAV ready.
+**Result**: 0 code changes. Gates green. Standing ready for next directive.
+
+### C-334 | 2026-12-02T10:1x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-333, no gaps). Standing order 3 applied: took the next hub polish gap.
+Added lore_lines.json hub_fallen_text (renderFallen), hub_shops_text (renderShops incl. trader caravan states), hub_bestiary_text (renderBestiary) and _note_c334. Each mirrors strings now inline in web/app.js, so wiring is a swap.
+Additive only. No new data file. READ BY: hub web/app.js renderFallen / renderShops / renderBestiary when wired (dead until wired, on purpose). No dungeon floor count stated.
+
+## 2026-12-02T05:05:23-06:00 TL-73 (3 merges, hub publish 73, dead data 12)
+3 lanes merged into main: hub H91 (party-panel text wiring from LORE_FROZEN), content C-334
+(hub_fallen_text, hub_shops_text, hub_bestiary_text — dead until wired), art 36 pet icons at 128px.
+Hub publish 73 carries H91 party-panel text wiring. Security gate PASS (el()-only, cleanName().trim().slice(),
+defensive typeof on all PP_TEXT properties, hardcoded fallbacks, no innerHTML).
+PROGRESS.md +5/-0 from content C-334 merge. Art merge +371/-0 (36 pet icon PNGs + tool script + docs).
+Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 3 new keys (+3).
+Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
+hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
+unique_intros_alt.

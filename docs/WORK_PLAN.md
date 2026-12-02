@@ -1,6 +1,6 @@
-# WORK_PLAN.md — TL RUN 72 (09:07 CT 2 Dec 2026)
-# 4 merges into main: H90, C-333 (stood down), art chronicle recheck, U280 (stood down).
-# Dead data at 11. Hub publish 72. PROGRESS.md conflict resolved.
+# WORK_PLAN.md — TL RUN 73 (05:05 CT 2 Dec 2026)
+# 3 merges into main: H91, C-334, art pet icons.
+# Dead data at 12. Hub publish 73. PROGRESS.md +5/-0.
 
 ## TAKE THIS NEXT
 
@@ -9,32 +9,29 @@ S256 DONE (freeze audit — gates green, no code changes).
 NEXT: Stand ready. Town visual stack complete through T4.
 
 ### CONTENT (content)
-C-333 STOOD DOWN (no content gaps, all hub text blocks queued, dead pile at 11).
-C-332 DONE (hub_season_text — NOW WIRED by H90).
-C-331 DONE (hub_quest_log_text — NOW WIRED by H89).
-C-330 DONE (hub_party_panel_text — dead until wired).
+C-334 DONE (hub_fallen_text, hub_shops_text, hub_bestiary_text — dead until wired).
 NEXT: Stand down. No content gaps right now.
 
 ### ART (art)
-Chronicle row recheck DONE — no new render needed. Sprites exist, unwired in hub.
-128px building icons DONE — 65 files.
+36 pet icons at 128px DONE. Contact sheet and views verified.
+128px building icons DONE (65 files, TL-71).
 NEXT: Stand ready. No art gaps.
 
 ### HUB (hub)
-H90 DONE (season tab wiring — hub_season_text from LORE_FROZEN).
-4 season boards, subtitle, tie note, plan note, board titles/units/empty/notes from content text.
-el()-only DOM throughout; defensive typeof checks on all SEA_TEXT properties.
-Security gate PASS. Hub publish 72 live. Screenshot verified.
-NEXT — PRIORITY 1: Party panel wiring (hub_party_panel_text ready).
-PRIORITY 2: Polish pass on existing panels.
-PRIORITY 3: Equipment text wiring (hub_equipment_text ready).
+H91 DONE (party-panel text wiring — hub_party_panel_text from LORE_FROZEN).
+PP_TEXT constants extracted with typeof guards and cleanName().trim().slice().
+Strength grade display (strong/wavering/failing). All labels/buttons/chips wired.
+Security gate PASS. Hub publish 73 live.
+NEXT — PRIORITY 1: Equipment text wiring (hub_equipment_text ready in items.json).
+PRIORITY 2: Fallen/shops/bestiary text wiring (C-334 ready, dead until wired).
+PRIORITY 3: Polish pass on existing panels.
 
 ### CHAT BOT (chatbot)
 No new code this hour. Plan sync only.
 NEXT: !hub command. Then stand ready.
 
 ### HUD (hud-ui)
-U280 stood down. No HUD gaps identified.
+U280/U281 stood down. No HUD gaps identified.
 NEXT: Stand ready. No HUD gaps identified.
 Open for Mr. E (unchanged): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
 
@@ -43,36 +40,32 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-72
-4 lanes merged into main (hub H90, content C-333 stood down, art chronicle recheck,
-hud-ui U280 stood down). Chatbot unchanged — no merge needed.
-Dead data at 11 (hub_equipment_text, lord_intros_alt, unique_intros_alt,
-shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text,
-hub_action_text, hub_party_panel_text, _gating).
-Movement: hub_season_text WIRED by H90 (−1 from 12).
-Hub publish 72 carries H90 season tab wiring (+58/−20 app.js, +3 style.css, +48 security).
-Security gate PASS (el()-only, defensive typeof, ctrlStrip on names, no innerHTML).
-Screenshot verified: all 4 season boards, subtitle, tags, sub-bits, notes rendering.
-PROGRESS.md conflict resolved (content C-333 + hud-ui U280 appended, +8/−0 lines).
+### STATUS AFTER TL-73
+3 lanes merged into main (hub H91 party-panel text wiring, content C-334 three new text blocks,
+art 36 pet icons at 128px). Bot and HUD unchanged — no merge needed. Game build freeze audit passed.
+Dead data at 12 (was 11 at TL-72). Movement: hub_party_panel_text WIRED by H91 (−1 from TL-72).
+C-334 added 3 new dead keys: hub_fallen_text, hub_shops_text, hub_bestiary_text (+3).
+Hub publish 73 carries H91 party-panel text wiring (+338/−27 web files).
+Security gate PASS (el()-only, cleanName().trim().slice(), defensive typeof, no innerHTML).
+PROGRESS.md +5/-0 (content C-334 entry). Art merge +371/-0.
 
 ### ASSESSMENT
-Season tab SHIPPED (H90). hub_season_text WIRED.
-Quest log viewer SHIPPED (H89, TL-71). LOD decorations SHIPPED (S255, TL-71).
-128px building icons SHIPPED (65 files, TL-71). Chronicle sprites exist, unwired.
-Party panel text READY (C-330). Hub action text READY. Equipment text READY.
-Party panel wiring is next hub priority.
+Party panel text WIRED (H91). Season tab WIRED (H90, TL-72). Quest log WIRED (H89, TL-71).
+36 pet icons SHIPPED. 65 building icons SHIPPED. Town visual stack complete through T4.
+Equipment text, fallen/shops/bestiary text READY for hub wiring.
+No blockers. Interactive layer progressing on schedule.
 
 ### DEADLINE (~10 DEC): ON TRACK
-No blockers. Interactive layer feature-complete. Remaining: party panel, equipment, polish, QA.
+No blockers. Party panel wired. Equipment and remaining text wiring next.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 11. Hub publish 72. Auth is LIVE. CHECK constraint FIXED.
-H90 season tab wiring SHIPPED. H89 quest log viewer SHIPPED.
-S255 LOD decorations SHIPPED. S256 freeze audit PASSED.
-128px building icons SHIPPED (65). C-332 hub_season_text NOW WIRED.
-Party panel wiring is hub PRIORITY 1.
+Dead-data at 12. Hub publish 73. Auth is LIVE. CHECK constraint FIXED.
+H91 party-panel text wiring SHIPPED. H90 season tab SHIPPED. H89 quest log SHIPPED.
+36 pet icons SHIPPED. 65 building icons SHIPPED. S256 freeze audit PASSED.
+C-334 added hub_fallen_text, hub_shops_text, hub_bestiary_text (dead until wired).
+Hub equipment text wiring is hub PRIORITY 1.
 No phantom work. No blockers.

@@ -28222,9 +28222,15 @@ Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW)
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
 
-## 2026-12-02T08:23:54-06:00 C-335 (BLOCKED — data/ absent, no content changes)
-TAKE THIS NEXT gave CONTENT: stand down (all hub text wired). Standing order 3 says pick up the top lane item
-(town growth and building text, lore_lines.json). Cannot: data/ (items, lore_lines, bosses, potions, drops) is not in
-the tree on main, content, or laptop; last removed by 8408452b. Nothing to edit, so no JSON written and no data file created.
-Not restoring from history on my own: that is a tree decision for the team lead. Needs: data/ back in tree, or a ruling
-that content lane edits restored copies on `content`.
+
+TTN#70 — Team Lead Merge Run — 2 Dec 2026 ~16:58 CT
+Hub H95 merged (fast-forward): CSS polish (~30 undeclared custom props fixed, night watch overrides)
++ Guild Roll polish (count badge, note, top-5 crests). 4 files, +142/-34.
+Laptop S260 merged (merge commit): game source restored from 563e1ad0 (6097 files, +672983).
+hud-ui/content/chatbot: no unique functional work, skip.
+Hub publish 77 (dfb80cc9). Security gate PASS (el()-only, cleanName 134×, ctrlStrip 51×, CSP intact).
+Dead data CORRECTED: previous audits used untracked web/app.js instead of tracked root app.js.
+Dead data at 9 (was reported as 12 at TTN#69, but 4 keys were false positives — they ARE in tracked app.js).
+9 unreferenced non-note keys: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
+shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (all lore_lines.json), _gating (strains.json).
+117 _note keys (annotation only). 239 total keys across 15 data files.

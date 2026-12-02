@@ -28311,3 +28311,8 @@ _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual 
 CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
 Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
 Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
+## C-338
+- 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
+- Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
+Files parse; all pre-existing keys byte-identical. No new data file. READ BY: nothing yet; dead until hub wires them (swap inline strings). No dungeon floor count stated.

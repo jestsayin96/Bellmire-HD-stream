@@ -28234,3 +28234,8 @@ Dead data at 9 (was reported as 12 at TTN#69, but 4 keys were false positives â€
 9 unreferenced non-note keys: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
 shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (all lore_lines.json), _gating (strains.json).
 117 _note keys (annotation only). 239 total keys across 15 data files.
+### C-336 | 2026-12-02T09:2x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps. Standing order 3 applied: audited my five files against the last content commit (2ad96c42).
+Found the S260 source restore (e5888757) had dropped four lore_lines.json keys: hub_fallen_text, hub_shops_text, hub_bestiary_text and _note_c334 (C-334). hub app.js still reads all three, so the hub was falling back to inline strings.
+Restored all four byte-identical from 2ad96c42, appended at the end of lore_lines.json. items.json, bosses.json, potions.json, drops.json were intact. Every pre-existing key unchanged.
+No new data file. READ BY: hub app.js renderFallen / renderShops / renderBestiary via LORE_FROZEN (already wired). Team lead: rebuild hub LORE_FROZEN from lore_lines.json on next publish. Dead data count unchanged. No dungeon floor count stated.

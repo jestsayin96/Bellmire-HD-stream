@@ -2124,19 +2124,29 @@ function renderMap(t) {
 
 // ============================================================ THE GUILD ROLL
 function renderRoll(rows) {
+  const nb = $("nRoll"); if (nb) nb.textContent = rows.length ? rows.length : "";
+  const note = $("guildRollNote");
   const box = $("rollList");
   box.replaceChildren();
-  if (!rows.length) { box.append(el("li", "empty", "The roll is empty - nobody has earned a place yet.")); return; }
+  if (!rows.length) {
+    if (note) note.textContent = "";
+    box.append(el("li", "empty", "The roll is empty — nobody has earned a place yet."));
+    return;
+  }
+  const living = rows.filter((r) => r.alive !== false).length;
+  const fallen = rows.length - living;
+  if (note) note.textContent = rows.length + " ranked" + (fallen ? " (" + living + " living, " + fallen + " fallen)" : "") + ". Standing is earned by kills and depth in the scar.";
   rows.forEach((r, i) => {
     const li = el("li", r.alive === false ? "gone" : "");
     li.append(el("span", "pos", i + 1));
     const mid = el("span", "rmid");
     const nm = el("span", "rname");
+    if (i < 5) nm.append(coat(nameOf(r), "sm"));
     nm.append(document.createTextNode(nameOf(r)));
-    mid.append(nm, el("span", "rrank", `${r.rank}, level ${r.level}` + (r.alive === false ? "  ·  fallen" : "")));
+    mid.append(nm, el("span", "rrank", `${r.rank}, level ${r.level}` + (r.alive === false ? "  \u00b7  fallen" : "")));
     li.append(mid);
     const sc = el("span", "rscore");
-    sc.append(el("b", null, num(r.standing)), el("span", "rsub", `${num(r.kills)} kills  ·  floor ${num(r.deepest)}`));
+    sc.append(el("b", null, num(r.standing)), el("span", "rsub", `${num(r.kills)} kills  \u00b7  floor ${num(r.deepest)}`));
     li.append(sc);
     box.append(li);
   });

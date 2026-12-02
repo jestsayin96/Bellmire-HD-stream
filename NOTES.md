@@ -1,5 +1,70 @@
 # Research notes for the hub's phase-1 elevation
 
+## H95 — CSS polish pass: undeclared custom properties + night watch gaps (2 Dec 2026)
+
+**What:** Reconciled ~30 uses of undeclared CSS custom properties across H44–H88
+sections that were written with a different naming convention and never mapped to
+the `:root` palette. Added missing `html.watch` (night watch / OBS overlay)
+overrides for the sp-, ue-, wl-, qb-, qs- class families that were added after
+the H25 watch block.
+
+**Property fixes (style.css):**
+- `var(--parchment)` → `var(--parch-dim)` — 10 uses across qb-, qs- sections
+- `var(--parchment-hi)` → `var(--parch-hi)` — sp-crier, ue-crier
+- `var(--mid)` → `var(--dead)` — qb-rank-f, qb-cat, qb-meta, qs-tag
+- `var(--line)` → `var(--edge-2)` — shop-card, sp-row, ue-row borders
+- `var(--rule)` → `var(--edge-2)` — wl-row border
+- `var(--fg)` → `var(--parch-dim)` — wl-line foreground
+- `var(--body)` → `var(--ui)` — tier-crier font family
+- `var(--ink-hi)` → `var(--char)` — sp-expandable hover
+- `var(--ink-mid)` → `var(--ink-soft)` — map captions (6 uses)
+- `var(--parch-mid)` → `var(--parch-lo)` — sp-see description
+- `var(--ink-orange)` → `var(--warn)` — rinv-band.b1
+
+**Night watch overrides added:**
+- `.sp-row`, `.sp-crier`, `.sp-plaque`, `.sp-expandable:hover`, `.sp-see`
+- `.ue-row`, `.ue-name`, `.ue-crier`, `.ue-plaque`
+- `.wl-row`, `.wl-label`, `.wl-line`
+- `.qb-card`, `.qb-card:hover`, `.qb-title`, `.qb-desc`, `.qb-cat`, `.qb-meta`
+- `.qs-row`, `.qs-row.qs-expandable:hover`, `.qs-name`, `.qs-tag`, `.qs-desc`
+  Pattern follows ql- watch rules (lines 2680–2688): dimmed palette tokens,
+  reduced backgrounds, muted borders.
+
+**Cache bust:** style.css v30 → v31.
+
+**Security:** No innerHTML, no snapshot-as-URL, no CSP change, no markup change,
+no new fetch. Pure CSS token fix + watch overrides.
+
+
+
+## H95 — Guild Roll polish: count badge, note, top-5 crests (2 Dec 2026)
+
+**What:** Brought the Guild Roll panel up to the consistency bar set by the other
+finished panels. The roll was the barest of the 17 tabs — no count badge, no
+descriptive note, no crests. This pass adds the three patterns every other list
+panel already has.
+
+**Changes (app.js — renderRoll):**
+- **Count badge**: `nRoll` span in the tab button, set by `renderRoll()` on each
+  repaint — same pattern as Heroes (`nHeroes`), Fallen (`nFallen`), Bands (`nBands`).
+- **Summary note**: `guildRollNote` paragraph below the title shows total ranked,
+  living/fallen breakdown (when any are fallen), and a one-line explainer about
+  standing. Cleared on empty state.
+- **Top-5 crests**: `coat(nameOf(r), "sm")` prepended to the top 5 names — same
+  pattern as the Season panel's top-5. Fallen heroes' crests get the existing
+  `li.gone .rname .coa { filter: grayscale(.55) brightness(.8); }` rule (style.css).
+- Empty state text upgraded from straight hyphen to em dash for consistency.
+- Middle-dot separators switched from literal `\u00b7` to `\u00b7` escape for encoding safety.
+
+**Markup (index.html):**
+- `<span class="n" id="nRoll"></span>` added to Guild Roll tab button.
+- `<p class="note quiet" id="guildRollNote"></p>` added between title and roll list.
+  Named `guildRollNote` (not `rollNote`) to avoid clash with the existing `rollNote`
+  in the town-rolls (dice) section.
+
+**Security:** All new code uses el()/textContent and coat() only. No innerHTML,
+no snapshot-as-URL/src/href/style, no CSP change, no new fetch.
+
 PUBLIC: gh-pages serves web/ at its root, so this file is served at /NOTES.md
 to anyone who asks (as is web/tools/). Nothing in it is secret; it is kept here
 on purpose, as the reasons behind the design. Written before the rebuild, so the

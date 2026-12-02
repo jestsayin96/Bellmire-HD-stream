@@ -28419,3 +28419,14 @@ TEAM LEAD: 5 merges, hub publish 85, dead data 11 (down from 13).
 Hub publish 85: trees match (c30cc227a8f4). Security: el() 871, innerHTML 17, eval 0, Function 0.
 Dead data: 13→11. H100 wired 4 C-339 dicts (-4). C-340 added 2 pre-staged (+2).
 ALL 8 C-338+C-339 text dicts now wired. Hub ready for Bank panel (H101).
+
+
+### S266 — yard storage clusters (game build, 2026-12-02 14:22 CT)
+growth.gd `_upgrade()`: added per-house yard storage clusters behind each house at L2+
+(village). Three deterministic variants based on house world position: (0) stacked crates
+with rope coil, (1) barrel with wooden bucket, (2) workbench with empty farm crate. Placed
+0.8 m behind the back wall, offset left of center. LOD culled at 70 m, shadows off.
+Town visual stack: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings,
+T7 carts, T8 yard storage.
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor 0 of 2314 (OK), _delve_test OK.

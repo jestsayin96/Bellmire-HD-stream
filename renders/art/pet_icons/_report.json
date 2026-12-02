@@ -1,0 +1,218 @@
+{
+ "pet_corgi": {
+  "model": "Corgi.glb",
+  "size": 0.88,
+  "metal": 1,
+  "opaque": 0.323
+ },
+ "pet_pug": {
+  "model": "Pug.glb",
+  "size": 0.88,
+  "metal": 1,
+  "opaque": 0.31
+ },
+ "pet_duck": {
+  "model": "Duck.glb",
+  "size": 0.88,
+  "metal": 0,
+  "opaque": 0.302
+ },
+ "pet_fox": {
+  "model": "Red.glb",
+  "size": 1.0,
+  "metal": 2,
+  "opaque": 0.386
+ },
+ "pet_piglet": {
+  "model": "Pig.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.177
+ },
+ "pet_lamb": {
+  "model": "Sheep.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.208
+ },
+ "pet_foal": {
+  "model": "Horse.glb",
+  "size": 0.74,
+  "metal": 2,
+  "opaque": 0.183
+ },
+ "pet_calf": {
+  "model": "Cow.glb",
+  "size": 0.74,
+  "metal": 2,
+  "opaque": 0.184
+ },
+ "pet_cria": {
+  "model": "Llama.glb",
+  "size": 0.74,
+  "metal": 1,
+  "opaque": 0.145
+ },
+ "pet_ox": {
+  "model": "Cow.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.336
+ },
+ "pet_ram": {
+  "model": "Sheep.glb",
+  "size": 1.0,
+  "metal": 2,
+  "opaque": 0.38
+ },
+ "pet_sow": {
+  "model": "Pig.glb",
+  "size": 1.0,
+  "metal": 2,
+  "opaque": 0.324
+ },
+ "pet_carthorse": {
+  "model": "Horse.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.334
+ },
+ "pet_vixen": {
+  "model": "Red.glb",
+  "size": 0.88,
+  "metal": 2,
+  "opaque": 0.299
+ },
+ "pet_gander": {
+  "model": "Duck.glb",
+  "size": 0.88,
+  "metal": 0,
+  "opaque": 0.302
+ },
+ "pet_drake": {
+  "model": "Duck.glb",
+  "size": 0.88,
+  "metal": 0,
+  "opaque": 0.302
+ },
+ "pet_ewe": {
+  "model": "Sheep.glb",
+  "size": 0.88,
+  "metal": 0,
+  "opaque": 0.294
+ },
+ "pet_boar": {
+  "model": "Pig.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.324
+ },
+ "pet_corgi_pup": {
+  "model": "Corgi.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.228
+ },
+ "pet_mare": {
+  "model": "Horse.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.334
+ },
+ "pet_heifer": {
+  "model": "Cow.glb",
+  "size": 0.74,
+  "metal": 2,
+  "opaque": 0.184
+ },
+ "pet_cub": {
+  "model": "Red.glb",
+  "size": 0.74,
+  "metal": 1,
+  "opaque": 0.211
+ },
+ "pet_llama_full": {
+  "model": "Llama.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.264
+ },
+ "pet_pug_pup": {
+  "model": "Pug.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.219
+ },
+ "pet_wether": {
+  "model": "Sheep.glb",
+  "size": 0.88,
+  "metal": 1,
+  "opaque": 0.294
+ },
+ "pet_bullock": {
+  "model": "Cow.glb",
+  "size": 1.0,
+  "metal": 3,
+  "opaque": 0.336
+ },
+ "pet_duckling": {
+  "model": "Duck.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.214
+ },
+ "pet_shoat": {
+  "model": "Pig.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.177
+ },
+ "pet_colt": {
+  "model": "Horse.glb",
+  "size": 0.74,
+  "metal": 3,
+  "opaque": 0.183
+ },
+ "pet_dogfox": {
+  "model": "Red.glb",
+  "size": 1.0,
+  "metal": 2,
+  "opaque": 0.386
+ },
+ "pet_gatehound": {
+  "model": "Corgi.glb",
+  "size": 1.0,
+  "metal": 1,
+  "opaque": 0.417
+ },
+ "pet_guildpup": {
+  "model": "Corgi.glb",
+  "size": 0.74,
+  "metal": 0,
+  "opaque": 0.228
+ },
+ "pet_stoutpug": {
+  "model": "Pug.glb",
+  "size": 1.0,
+  "metal": 0,
+  "opaque": 0.4
+ },
+ "pet_scarpug": {
+  "model": "Pug.glb",
+  "size": 0.88,
+  "metal": 1,
+  "opaque": 0.31
+ },
+ "pet_packllama": {
+  "model": "Llama.glb",
+  "size": 1.0,
+  "metal": 2,
+  "opaque": 0.264
+ },
+ "pet_festivalllama": {
+  "model": "Llama.glb",
+  "size": 0.88,
+  "metal": 2,
+  "opaque": 0.204
+ }
+}

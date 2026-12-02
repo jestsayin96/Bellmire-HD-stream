@@ -27958,3 +27958,9 @@ Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 d
 offfloor/delve_test RC 0 no verdict (known pattern). Stale Chronicle in progression screenshots is
 a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Result**: 0 code changes. Gates green. Merge commit 445a27cd.
+
+## C-325 (19:3x CT 1 Dec) - CONTENT: hub display copy, quest_starters 8 -> 16
+- Row: TTN#52 CONTENT -> stand ready for hub display copy; hub NEXT is richer quest cards. Took the thin live pool the hub will read first.
+- data/lore_lines.json quest_starters: +8 starters (qs_dry_the_lane, qs_load_the_barge, qs_sweep_the_flue, qs_clear_the_race, qs_drill_the_watch, qs_file_the_rolls, qs_stoke_the_boiler, qs_nail_the_wards), levels 7-12, each tied to a real works feature. Shape {name, desc, reward_text, level_req, works}. Descs under 100 chars, plain, no floor counts.
+- _note_c325 added (note key, not wired). phase2_words_alt2 untouched. No new data file. All data/*.json parse; pre-existing keys and entries unchanged.
+- Wiring: hub reads quest_starters.<id> into quest cards (name, desc, reward_text; offer when town level >= level_req). Nothing wired by content.

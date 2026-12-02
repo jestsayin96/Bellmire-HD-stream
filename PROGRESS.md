@@ -28236,3 +28236,10 @@ unique_intros_alt.
 ## U283 - HUD stand-down (2026-12-02T05:53:11-06:00)
 WORK_PLAN TL-73 HUD row: no HUD gap; tier bar U217/U275 shipped. Headless gate (--quit-after 300) clean: 0 SCRIPT ERROR / 0 Parse Error. No code changes, no windowed render.
 Open for Mr. E: show growth_progress line (e.g. ALMOST LV 9 at 85%+) in the band, or leave as is?
+
+
+## HUD U284 - STAND DOWN (2026-12-02T06:53:10-06:00)
+WORK_PLAN HUD row (TL-76): "U283 stood down. No HUD gaps identified. NEXT: Stand ready." No item to take.
+Checked: W2 branch hud-ui tracks no .gd files (hub web tree only), so the seven HUD files are not present here to edit.
+No Godot claim made; RUN_LOCK.txt not touched (last line IDLE, QA tester 06:50:15-06:00).
+No code changes. Still open for Mr. E: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?

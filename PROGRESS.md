@@ -28096,3 +28096,13 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
 - Wiring: hub reads hub_equipment_text[item_id] in the inventory viewer. Nothing wired by content. Dead data until hub wires it.
 - Note: merge of origin/main skipped this run (stale WORK_PLAN.md index entry blocked it; nothing was discarded). Branch is 40 commits behind main; next run should merge.
+
+
+---
+
+## U277 (STAND-DOWN)
+2026-12-01T22:52:53-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - "progress bar toward next tier".
+**Finding**: still already shipped (12-cell tier bar U217, "N to LV n+1" note U275). Verified in code this firing: 7 matching lines in hud_dock/ui_theme/spotlight. WORK_PLAN HUD NEXT line is stale again - team lead please re-point it.
+**Changes**: 0 code changes. No Godot claim, RUN_LOCK untouched (last line IDLE QA tester 22:51:30-06:00).
+**Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.

@@ -1,3 +1,15 @@
+## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
+
+One merge into main (8b09507e):
+  H103 (hub): Wire hub_party_text — party roster + pack text dict (+8/-5 app.js)
+  6 keys wired (equipped_tag, carried_tag, pack_count, pack_title, pack_empty, hint_actions).
+  15 pre-staged. PARTY_TEXT const at L5554, all via el() + cleanName().trim().slice().
+  Security gate: el() 958, innerHTML 19 (page-owned), eval 0, Function 0, CSP strict.
+  No other lanes had new commits.
+
+Dead data at 16 (corrected from TL-88's 15 — C-344 added 2 keys not 1). 5 guards PASS.
+No hub publish delta (web/ unchanged, gh-pages current). Main push pending (auto-mode denied).
+
 ## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
 
 Five merges into main (ad2612e6):
@@ -28587,3 +28599,8 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family
 - Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
 - Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
 - Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+## C-344 | 2026-12-02T16:40:00-06:00
+- Item: WORK_PLAN content row is stale (TL-85: daily/scout text, already shipped as C-341). Supervisor says pause new hub dicts while 6+ sit unwired, so took standing backlog 1, town building text, for the two newest committed visuals with no text: the bank building ladder (art, town_bank_t1/t2/t3.glb) and S267 front benches (L3+ houses).
+lore_lines.json +town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} (shape of town_buildings.special_tiers.*, tiers keyed to tier_levels 1/5/9), +town_front_benches{tiers[3]{name,crier,plaque}} (no `see` on purpose), +_note_c344. New top-level keys only; no new data file. All 168 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
+CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] and events.to_2/to_3 once the bank gets a plot (art notes it has none yet); growth.gd could read town_front_benches.tiers[tier-1] when it places benches. Dead until wired, on purpose.

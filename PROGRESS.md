@@ -1,3 +1,14 @@
+## TTN#51 (17:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 64, dead-data 5
+- Merged laptop ort: S246 gate sweep + SUPERVISOR DIRECTIVE (all lanes active, interactive hub priority). PROGRESS.md and WORK_PLAN.md conflicts resolved (kept both sides, 0 lines lost). Supervisor directive: all lanes redirected to interactive-layer completion. Freeze lifted for interactive-layer work.
+- Merged hub ort H81: CSS polish pass 6 — user-select (26 selectors), tap-highlight suppression (22 selectors). +92/-1 in web/. Cache-bust style.css v26→v27. app.js unchanged (v38). No innerHTML, no CSP change.
+- Merged content ort C-323: content stand-down, rescan finds nothing safe to thicken. PROGRESS.md conflict resolved (kept both sides, 0 lines lost).
+- Skipped chatbot (B287 unpushed — hub action announcements, local only), hud-ui (up to date), art (up to date).
+- Hub publish 64: H81 CSS polish pass 6. gh-pages 425b8157→2ef57c3a, tree 9b4d4cef. 4 assertions PASS. Post-verify PASS (ancestor, tree match). Security gate PASS (el() 725, innerHTML 14, eval 0, Function 0, CSP intact).
+- Dead-data: 5 non-note (lord_intros_alt, unique_intros_alt, shadow_hall, onramp in lore_lines.json; _gating in strains.json). 5 guards PASS. 0 unreferenced asset dirs. 50 .gd + web/app.js. 15 data files, 217 keys.
+- WORK_PLAN updated: supervisor directive (17:40 CT). All lanes have new interactive-layer assignments. Freeze lifted for interactive-layer work only.
+- PROGRESS.md +N/-0 maintained. All lanes synced after this run.
+
+---
 ## TTN#50 (16:59 CT 1 Dec) - TEAM LEAD: 4 merged, hub publish 63, dead-data 5
 - Merged laptop ort S245: gate sweep after main merge — all WORK_PLAN items complete, gates green. PROGRESS.md only (+12). Conflict resolved (kept both sides, 0 lines lost).
 - Merged hub ort H80: CSS polish pass 5 — caret-color (teal cursor on inputs), text-wrap balance on headings, :active tap feedback (opacity .7, reduced-motion gated). +94/-1 in web/. Cache-bust style.css v25→v26. app.js unchanged (v38).

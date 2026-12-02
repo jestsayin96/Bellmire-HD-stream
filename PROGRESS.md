@@ -28232,3 +28232,10 @@ WORK_PLAN HUD row (TL-76): "U283 stood down. No HUD gaps identified. NEXT: Stand
 Checked: W2 branch hud-ui tracks no .gd files (hub web tree only), so the seven HUD files are not present here to edit.
 No Godot claim made; RUN_LOCK.txt not touched (last line IDLE, QA tester 06:50:15-06:00).
 No code changes. Still open for Mr. E: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
+
+
+## HUD U285 - STAND DOWN (2026-12-02T07:53:03-06:00)
+WORK_PLAN TL-77 HUD row: "U283 stood down. No HUD gaps identified. NEXT: Stand ready." No item to take.
+Blocker: `git ls-files "*.gd" project.godot` is empty on both hud-ui (W2) and laptop (R). None of my seven files exist on disk, so nothing can be edited, headless-gated or rendered. Game source has been missing since TL-73 (see S259 BLOCKED note).
+No Godot claim made; RUN_LOCK.txt untouched (last line IDLE, QA tester 06:50:15-06:00). No code changes.
+Open for Mr. E: (1) restore Godot project source to the repo/branches; (2) show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?

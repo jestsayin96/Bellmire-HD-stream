@@ -1,41 +1,41 @@
-# WORK_PLAN.md — TL RUN 84 (12:58 CT 2 Dec 2026)
-# H99 merged (wire C-338 text dicts ladder/roll/bags/bands + CSS polish 5).
-# Art merged (6 place icons: bank, inn rooms t1-t4, shadow hall sigil).
-# U290 merged (HUD stand-down, docs only). Hub publish 84 live.
-# Dead data at 13 (9 core + 4 C-339 pre-staged). H99 wired 4 of 8 text dicts.
+# WORK_PLAN.md — TL RUN 85 (13:58 CT 2 Dec 2026)
+# Five merges: S265 (game build), C-340 (content), H100 (hub), art smithy icons, U291 (HUD).
+# Hub publish 85 live. Dead data at 11 (9 core + 2 C-340 pre-staged).
+# H100 wired all 8 C-338+C-339 text dicts. C-340 pre-staged bank + inn text.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S264 DONE (door awnings for L5+ free city houses). Merged TL-83.
-Town visual stack: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings.
+S265 DONE (market vendor carts along main roads at L3+). Merged TL-85.
+Town visual stack: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings, T7 carts.
 NEXT (P1+P2+P3): Continue town visuals (P1). START P2 Starter Kit onramp wiring
 (System 14 — text exists in lore_lines.json onramp.*). Also claim P3 dropbag.gd
-(dropped bag retrieval, System 19 completion). Code: S265.
+(dropped bag retrieval, System 19 completion). Code: S266.
 
 ### CONTENT (content)
-C-339 DONE: +4 hub text dictionaries (town/heroes/boards/satchel). Merged TL-83.
-NEXT (P4+P5): Bank text dict — hub_bank_text in lore_lines.json (System 25).
-Then Inn/room text dict — hub_inn_text (System 37). Pre-stage like C-338/C-339. Code: C-340.
+C-340 DONE: +2 hub text dictionaries (hub_bank_text 28 keys, hub_inn_text 35 keys).
+Pre-staged in lore_lines.json. Additive; all pre-existing keys intact. Merged TL-85.
+NEXT (P4+P5): More system text dicts as systems land. Daily check-in text
+(System 22, hub_daily_text). Scout text (System 27, hub_scout_text).
+Pre-stage like C-338/C-339/C-340 pattern. Code: C-341.
 
 ### ART (art)
-6 place icons DONE: bank, inn_room_t1-t4, shadow_hall_sigil. Merged TL-84.
-128px PNGs in assets/icons/places/ and web/icons/places/. Generator placeicons.py.
-Icons viewed: bank stone counter, inn t1 straw→t4 four-post, sigil dark disc. Gates pass.
+Smithy ladder icons lv1-lv4 DONE. 128px PNGs in assets/icons/places/ and
+web/icons/places/. Generator smithyicons.py. 4 tiers: basic wooden→stone forge.
+Merged TL-85.
 NEXT (P4+P5+P6): Crafting hub materials push (System 26 PARTIAL->DONE).
-Then: additional place/building icons as systems land. Code: next art commit.
+Then: bank/inn building icons as those panels land. Code: next art commit.
 
 ### HUB (hub)
-H99 DONE: Wired C-338 text dicts (hub_ladder_text, hub_roll_text, hub_bags_text,
-hub_bands_text) into renderLadder/renderRoll/renderBags/renderBands. All via el() with
-LORE_FROZEN lookup + || fallback. CSS polish 5: 3 new tokens (--gold-lt, --ink-crim,
---parch-pale), 4 hardcoded hex→var replacements, cache-bust style.css v35, app.js v45.
+H100 DONE: Wired C-339 text dicts (hub_town_text, hub_heroes_text, hub_boards_text,
+hub_satchel_text) into renderTown/renderHeroes/renderBoards/renderSatchel. All via
+el() with LORE_FROZEN lookup + || fallback. Cache-bust style.css v36, app.js v46.
 Security: el() 871, innerHTML 17 page-owned, eval 0, Function 0, CSP strict.
-Merged TL-84. Hub publish 84 live.
-4 of 8 pre-staged text dicts now wired (C-338). 4 remain (C-339: town/heroes/boards/satchel).
-NEXT: Wire C-339 dicts (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text).
-THEN start Bank panel (P4, System 25) — new hub_actions kinds bank_deposit, bank_withdraw.
-Code: H100.
+ALL 8 text dicts now wired (C-338 ladder/roll/bags/bands + C-339 town/heroes/boards/satchel).
+Merged TL-85. Hub publish 85 live.
+NEXT: Start Bank panel (P4, System 25) — new hub_actions kinds bank_deposit,
+bank_withdraw. Wire hub_bank_text from C-340. THEN Inn panel (P5, System 37) —
+wire hub_inn_text. Code: H101.
 
 ### CHAT BOT (chatbot)
 No new code this run or last.
@@ -44,10 +44,10 @@ NEXT (P4+P5+P7): !hub command (already queued). THEN !bank stub (System 25),
 full logic lives in game build. Code: B291.
 
 ### HUD (hud-ui)
-U290 stand-down: headless gate clean, no HUD row actionable. Merged TL-84.
+U291 stand-down: headless gate clean, dropbag.gd still not in tree. Merged TL-85.
 NEXT: Show dropped-bag retrieval timer in band when P3 (dropbag.gd) lands.
 Open for Mr. E (unchanged): show a growth_progress line in the band?
-Code: U291 when P3 drops.
+Code: U292 when P3 drops.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
@@ -119,57 +119,62 @@ updates when new hub kinds land.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-84
-Three merges this run:
-  H99 (hub): Wire C-338 text dicts (ladder/roll/bags/bands) into renderLadder/renderRoll/
-  renderBags/renderBands + CSS polish pass 5 (+127/-57 across app.js/style.css/index.html/NOTES.md)
-  Art: 6 place icons — bank, inn rooms t1-t4, shadow hall sigil (+314 lines, 41 files)
-  U290 (HUD): Stand-down, headless gate clean (+7 HUD_GATE_LOG.md)
-Main pushed. Hub publish 84 live.
+### STATUS AFTER TL-85
+Five merges this run:
+  S265 (laptop): Market vendor carts along main roads at L3+ (growth.gd +55 lines)
+  C-340 (content): hub_bank_text (28 keys) + hub_inn_text (35 keys) pre-staged in lore_lines.json
+  H100 (hub): Wire C-339 text dicts (town/heroes/boards/satchel) into render functions (+32/-27 app.js)
+  Art: Smithy ladder icons lv1-lv4 (4 PNGs + generator + renders)
+  U291 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+Main pushed. Hub publish 85 live.
 
-Dead data at 13 (corrected from TL-83's 19):
-  TL-83 counted _format and _measured (strains.json) as unreferenced — they ARE referenced.
-  H99 wired 4 of 8 pre-staged text dicts (C-338 ladder/roll/bags/bands), dropping 4 more.
-  Remaining 13: 9 core (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
-  onramp, dye_flavour, growth_progress, hub_party_text, _gating) + 4 C-339 pre-staged
-  (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text).
-  Hub NEXT (H100) will wire C-339 dicts, dropping to 9 core.
-  125 _note keys. 12 _source keys. 250 total keys across 15 data files.
+Dead data at 11 (down from 13):
+  H100 wired 4 C-339 dicts (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text) → -4
+  C-340 added 2 new pre-staged dicts (hub_bank_text, hub_inn_text) → +2
+  Net: 13 - 4 + 2 = 11.
+  Remaining 11: 9 core (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+  onramp, dye_flavour, growth_progress, hub_party_text, _gating) + 2 C-340 pre-staged
+  (hub_bank_text, hub_inn_text).
+  ALL 8 C-338+C-339 text dicts now wired. Hub NEXT (H101) starts Bank panel.
+  126 _note keys. 12 _source keys. 262 total keys across 16 data files.
   0 unreferenced asset dirs.
-Security gate on H99: el() 871, innerHTML 17 page-owned, eval 0, Function 0, CSP strict.
+Security gate on H100: el() 871, innerHTML 17 page-owned, eval 0, Function 0, CSP strict.
 
 SYSTEMS AUDIT STATUS (16 MISSING):
-  No system moved status this run. Art place icons land material for P4/P5/P6
-  but systems 25, 37, 44 remain MISSING until game build + hub code lands.
+  No system moved status this run. Text dicts pre-staged for Bank (P4) and Inn (P5).
+  Hub now ready to start Bank panel (H101) — all pre-requisite text wiring complete.
+  Art smithy icons land material for crafting hub (System 26).
   Supervisor direction still in effect: all 6 lanes assigned from audit priority list.
 
 ### ASSESSMENT
-H99 is the most significant hub change since H92: 4 text dictionaries wired from data
-into the renderer, replacing hardcoded strings with LORE_FROZEN lookup + el()-only DOM.
-Art delivered exactly the 6 icons assigned (bank, inn tiers, shadow hall sigil) with
-proper gates and documentation. HUD correctly stood down (dropbag.gd not in tree yet).
-Hub NEXT: wire remaining 4 C-339 dicts, then start Bank panel (System 25).
+H100 completes the text dict wiring project (8 of 8 dicts now wired from C-338+C-339).
+This is a milestone: all hub panel text is now data-driven from lore_lines.json, not
+hardcoded in app.js. The hub is ready to start new panels (Bank, Inn) using the
+established pattern. C-340 pre-staged the text for both. Art delivered smithy tier
+icons matching the existing pattern. Game build continues town visual progression.
 
 ### DEADLINE (~10 DEC): 8 DAYS — 16 SYSTEMS MISSING
 Not feature-complete. All lanes working. Priority order unchanged.
+Hub ready to start Bank panel (System 25) this next cycle.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 13 (9 core + 4 C-339 pre-staged hub text).
-Hub publish 84. Auth is LIVE. CHECK constraint FIXED.
-H99 wired C-338 text dicts (ladder/roll/bags/bands). CSS polish 5 (3 new tokens, 4 hex→var).
-Art: 6 place icons merged (bank, inn t1-t4, shadow hall sigil).
-U290 HUD stand-down merged (docs only).
-Main pushed. All branches synced.
-4 C-339 text dicts NOT YET WIRED in hub (hub_town_text/heroes/boards/satchel).
-Hub NEXT: Wire C-339 dicts (H100), then Bank panel (System 25).
+Dead-data at 11 (9 core + 2 C-340 pre-staged bank/inn text).
+Hub publish 85. Auth is LIVE. CHECK constraint FIXED.
+H100 wired C-339 text dicts (town/heroes/boards/satchel). ALL 8 dicts now wired.
+C-340 pre-staged hub_bank_text (28 keys) + hub_inn_text (35 keys).
+Art: smithy ladder icons lv1-lv4 merged.
+U291 HUD stand-down merged (docs only).
+S265 market vendor carts merged.
+Main pushed. All branches to be synced.
+Hub NEXT: Bank panel (H101, System 25) — hub_bank_text ready, needs hub_actions kinds.
 Game build NEXT: continue town visuals + P2 onramp + P3 dropbag.
-Content NEXT: Bank text (C-340) + Inn/room text.
+Content NEXT: more system text dicts (daily, scout).
 Art NEXT: Crafting materials (System 26 push).
 Chatbot NEXT: !hub, then !bank/!room/!checkin stubs.
 HUD NEXT: dropbag timer when P3 lands.
 16 systems MISSING. Deadline ~10 Dec. All lanes working.
-TL-84: 3 merges (H99, art place icons, U290), hub publish 84, dead data 13.
+TL-85: 5 merges (S265, C-340, H100, art smithy icons, U291), hub publish 85, dead data 11.

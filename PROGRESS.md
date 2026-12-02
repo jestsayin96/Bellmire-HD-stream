@@ -28408,3 +28408,14 @@ CODE WIRING IMPLIED: hub H100+ bank panel -> hub_bank_text; inn panel -> hub_inn
 - Headless gate (--quit-after 300, rc 0, 53s): no SCRIPT ERROR/Parse Error in the seven HUD files. Only noise: missing .godot/imported cache for town_*.glb in this worktree (stables/guild) and a town.gd:1679 _show_wall_tier trace (not HUD-owned; town.gd owner).
 - Lock: RUNNING 13:53:57-06:00, IDLE 13:54:50-06:00 (HUD).
 - Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+### TL-85 | 2026-12-02T13:58:00-06:00
+TEAM LEAD: 5 merges, hub publish 85, dead data 11 (down from 13).
+  S265 (laptop): market vendor carts along main roads at L3+ (+70/-0, growth.gd)
+  C-340 (content): hub_bank_text (28 keys) + hub_inn_text (35 keys) pre-staged (+73/-1)
+  H100 (hub): wire C-339 text dicts into render functions (+66/-29, app.js/index.html/NOTES.md)
+  Art: smithy ladder icons lv1-lv4 (4 PNGs + generator + renders, +413/-0)
+  U291 (HUD): stand-down, docs only (+8/-0)
+Hub publish 85: trees match (c30cc227a8f4). Security: el() 871, innerHTML 17, eval 0, Function 0.
+Dead data: 13→11. H100 wired 4 C-339 dicts (-4). C-340 added 2 pre-staged (+2).
+ALL 8 C-338+C-339 text dicts now wired. Hub ready for Bank panel (H101).

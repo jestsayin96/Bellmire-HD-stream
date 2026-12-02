@@ -28029,6 +28029,12 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
+## D248 — Game Build — 2026-12-01 19:08 CT
+- Merged origin/main (resolved PROGRESS.md conflict, keep theirs)
+- TAKE THIS NEXT review: ACTION QUEUE POLLING P1 is complete (enlist+hero S247, wear/dye/buy/respec/reroll/specialize/party_* pre-wired). sell and quest_accept cannot be wired yet (no underlying chat commands). P2 (expose game state) also complete: snapshot already has per-hero inventory, quest_board+quest_starters (S220), parties.
+- Snapshot frequency already 15s (S168). Standing one-liners (a) MAX_ROWS and (b) solo_ask both done (S168).
+- Freeze audit: all 5 gates green, 0 code changes.
+- Next: town visual progression (standing order #4) or new supervisor directive.
 
 
 ---
@@ -28074,3 +28080,12 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
 **Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
 **For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd

@@ -28106,3 +28106,21 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Finding**: still already shipped (12-cell tier bar U217, "N to LV n+1" note U275). Verified in code this firing: 7 matching lines in hud_dock/ui_theme/spotlight. WORK_PLAN HUD NEXT line is stale again - team lead please re-point it.
 **Changes**: 0 code changes. No Godot claim, RUN_LOCK untouched (last line IDLE QA tester 22:51:30-06:00).
 **Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
+
+---
+### TL-68 — 23:00 CT 1 Dec 2026
+**Merges**: 6 into main.
+- `9ca33c5a` laptop: S251 road visual progression (cobblestone swap tier ≥ 3) + building icons batch 2 wired
+- `9a3b6626` hub: H86 wire 140 gear icons into hub display (ITEM_ICONS 519→659, 140 webp)
+- `873a8ddc` content: C-328 hub_equipment_text for 140 weapons and armour
+- `871d006d` art: hub town map — 3 tiers at 256px and 512px + contact sheet
+- `5e3e0ba4` HUD: U277 stand-down — tier progress bar already shipped
+- `aa731dae` chatbot: plan sync (no new code)
+
+**Hub publish**: 68 — H86 gear icons (145 files, +900 lines). Trees match.
+**Dead data**: 12 (was 9; +3: hub_equipment_text, lord_intros_alt, unique_intros_alt).
+**CHECK constraint**: FIXED and end-to-end tested (migration applied 22:40 CT).
+**PROGRESS.md conflicts**: 3 (laptop, content, HUD merges) — all resolved by stripping exact markers, 0 non-marker lines lost.
+**Plan sync**: WORK_PLAN.md one blob on all 7 refs. All 7 branches pushed.
+**Guard 5 (glb grep)**: PASS — 529 .glb files, no asset dir references.
+**Blockers**: None.

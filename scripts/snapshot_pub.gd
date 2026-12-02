@@ -540,6 +540,7 @@ func _tier_rows(lvl: int) -> Array:
         var k := maxi(rt, 1)
         if rl.size() >= k and rl[k - 1] is Dictionary:
             add.call("roads", "roads", String(rl[k - 1].get("name", "")), rt, rl.size())
+    # S250: wall_works (C-279) — gate, tower; 2 features, same 1/5/9 shape
     # S205: street_works and market_works (C-281, C-282) — clock-tier, no mesh
     # S206: craft_works (C-283) and garrison_works (C-284) — same shape
     # S207: harbour_works (C-285) — crane, chandlery, wharf, boathouse
@@ -547,7 +548,7 @@ func _tier_rows(lvl: int) -> Array:
     # S212: church_works + tavern_works (C-293) — 8 features, same 1/5/9 shape
     # S215: keep_works + mill_works + homes_works (C-294) — 12 features, same 1/5/9 shape
     # S216: sites_works + specials_works (C-295) — 8 features, same 1/5/9 shape
-    for works_key in ["street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works", "keep_works", "mill_works", "homes_works", "sites_works", "specials_works"]:
+    for works_key in ["wall_works", "street_works", "market_works", "craft_works", "garrison_works", "harbour_works", "commons_works", "church_works", "tavern_works", "keep_works", "mill_works", "homes_works", "sites_works", "specials_works"]:
         var wd = tt.tb.get(works_key, {})
         if not (wd is Dictionary):
             continue
@@ -836,6 +837,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     var mmx := r.mana_max(h)
     row["mana"] = int(floor(clampf(float(h.get("mana", mmx)), 0.0, mmx)))
     row["mana_max"] = int(round(mmx))
+    # S249 (additive): the hero's active quest from the hub quest board, "" when none.
+    row["quest"] = String(h.get("quest", ""))
     # D59 (v4, additive): the rest of H20's sheet, only what the game computes.
     # initiative = the bonus delve.gd/raids.gd add to their d20 (DEX mod);
     # speed = the hero's own move speed in the game (m/s, Roster.speed).

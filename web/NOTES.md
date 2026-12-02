@@ -15,6 +15,51 @@ am actually going to change.
 ---
 
 
+## H84 — Room tab inventory/party viewer: equipment grid + satchel + vault (2026-12-01 20:07 CST)
+
+Priority 3 workplan item. The Room tab's basic `myBag(h)` (name + Wear/Dye buttons
+only) replaced with two rich components that give the Room tab the same depth as the
+standalone Satchel tab.
+
+1. **myEquipment(h)** — compact 9-slot gear grid:
+   - Reuses `SHEET_SLOTS` (9 slots: Weapon, Armour, Helm, Gloves, Boots, Cloak, Ring,
+     Amulet, Shield) with per-slot icon resolution via `weaponIcon()` whitelist.
+   - Each cell shows slot icon, label, item name (via `slotText()`), and contextual
+     info: weapon dice for weapons, AC for armour.
+   - Filled/vacant/unpublished states with appropriate CSS classes and titles.
+   - Carry chips row: brews, oil, gold — reuses existing `carryChip()` builder.
+
+2. **myInventory(h)** — full satchel viewer as collapsible `<details>`:
+   - Carry weight bar: reuses `hpbar` pattern with CSSOM `--hp` fill (no style=
+     attribute). Encumbrance ticks at 1/3 and 2/3 capacity. Grade classes: ok, mid
+     (encumbered), low (heavily encumbered).
+   - Encumbrance band label when over threshold.
+   - Item list (up to 50 items): icon via `satchelIconId()` whitelist, name, quantity,
+     weight, value with coin icon, Wear/Dye action buttons.
+   - Rarity tinting via existing `rarityClass()` whitelist (rar-common through rar-legendary).
+   - Vault summary section: item count, slot capacity, item list (up to 30).
+   - `invOpen` state persists across repaints via `toggle` event listener.
+
+3. **paintBody()** updated — `mySheet(h)` now preceded by `myEquipment(h)` and
+   `myInventory(h)` (was: `mySheet(h), myBag(h)`).
+
+4. **CSS** (26 new rules) — `.room-equip`, `.req-slots` (2-col grid, 1-col at ≤460px),
+   `.room-inv`, `.rinv-bar`, `.rinv-band` (.b1 orange, .b2 bad), `.rinv-list`,
+   `.rinv-row`, `.rinv-ic`, `.rinv-name`, `.rinv-qty`, `.rinv-wt`, `.rinv-val`,
+   `.rinv-coinic`, `.rinv-acts`, `.rinv-btn`, `.rinv-vh`, `.rinv-vault`.
+
+5. **Helper reuse** — 10+ existing functions reused (no new copies): `satRows()`,
+   `satCarry()`, `satLb()`, `satN()`, `rarityClass()`, `satchelIconId()`,
+   `weaponIcon()`, `slotText()`, `carryChip()`, `gearCard()`, `icon()`, `el()`,
+   `cap()`, `num()`.
+
+All rendering uses el()/icon() (createElement+textContent) — 33 el() calls, 0 raw
+createElement, 0 innerHTML. No snapshot→URL/src/href/style. Bar fills via CSSOM
+`--hp` custom property only. CSP untouched. index.html unchanged.
+Honest states: ?state=empty, ?state=fail, ?state=stale, ?mock=chronicle,
+?mock=crowd, ?open=1 — all pass (changes inside auth-gated Room IIFE, unreachable
+by mock/state params). Diff: 146 insertions, 15 deletions across 2 files.
+
 ## H83 — Quest board display improvements: richer quest cards (2026-12-01 20:00 CST)
 
 Priority 2 workplan item. Quest board cards upgraded from flat rows to richer cards
@@ -2175,3 +2220,30 @@ side-effects.
 
 No innerHTML changes. No CSP changes. No snapshot fields used as
 URL/src/href/style. No markup changes. No JS changes.
+
+## H85 — Standing check: PRIORITY 4 already complete, no new web/ changes (2026-12-01 21:45 CST)
+
+TAKE THIS NEXT (17:40 CT plan sync, as merged 9a3586f3) HUB row: "PRIORITY 4: Quest accept
+UI from hub (button on quest cards, write to action queue)." MEASURED: **already complete.**
+H82 (19:07 CST) built the accept button on posted and starter quest cards, wired
+`questQueueAccept()` to file `quest_accept` actions through the existing hub action queue.
+H83 (20:00 CST) polished the quest card display (category icons, description, reward bands).
+H84 (20:07 CST) built the inventory/equipment viewer (satchel, vault, 9-slot gear grid).
+All three merged and published in TTN#54 (hub publish 67). The work plan's NEXT is stale.
+
+VERIFICATION (this run):
+- `node --check app.js`: PASS
+- innerHTML sites: exactly app.js:259 and :305 (page-owned strings, never snapshot data)
+- outerHTML: 0, insertAdjacentHTML: 0, document.write: 0, eval: 0, new Function: 0
+- CSP meta present (strict, `default-src 'none'`)
+- Cache-bust: app.js?v=39, style.css?v=28
+- gh-pages vs hub:web tree: `dd7f6251` = `dd7f6251` — MATCH, 0 files changed, 0 delta
+- Playwright render (1500x950, file://): layout correct, tabs visible, chat panel renders,
+  welcome card present, 0 page errors, 0 console errors
+- Quest accept button present in both posted quest loop (line 982-998) and starter quest
+  loop (line 1079-1091), gated on `questQueueAccept` (set when viewer is signed in and
+  desk is open), files through `send()` → Supabase REST
+- wall_works (S250) already in WORKS_LABELS and FEATURE_LABELS (gate, tower) — will
+  display automatically when snapshot includes the data
+
+No web/ code changed. No commit. Not claiming READY TO PUBLISH (nothing new to publish).

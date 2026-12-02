@@ -413,7 +413,7 @@ class ChronicleScroll extends Control:
 		# the right end: the 12-tier bar, then what is still needed
 		var bar_w := clampf(r.size.x * 0.34, _p(120.0), _p(300.0))
 		var bar := Rect2(r.end.x - bar_w, r.position.y + r.size.y * 0.18, bar_w, r.size.y * 0.64)
-		var note := "TOWN FULL" if bool(town.get("maxed", false)) else "%d to go" % int(town.get("to_next", 0))
+		var note := "TOWN FULL" if bool(town.get("maxed", false)) else "%d to LV %d" % [int(town.get("to_next", 0)), lv + 1]   # U275: say WHICH level the bar is filling toward
 		var nfs := maxi(13, UiTheme.px(18))
 		var nsz := font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
 		# U224: at 150% the full tier name ("A MARKET-DAY TOWN") was elided to "A MARKET..." - give the name its

@@ -28232,3 +28232,7 @@ Dead data at 12 (was 11): hub_party_panel_text WIRED by H91 (−1), C-334 added 
 Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW), hub_equipment_text,
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
+
+## U283 - HUD stand-down (2026-12-02T05:53:11-06:00)
+WORK_PLAN TL-73 HUD row: no HUD gap; tier bar U217/U275 shipped. Headless gate (--quit-after 300) clean: 0 SCRIPT ERROR / 0 Parse Error. No code changes, no windowed render.
+Open for Mr. E: show growth_progress line (e.g. ALMOST LV 9 at 85%+) in the band, or leave as is?

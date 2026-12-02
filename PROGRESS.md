@@ -28012,3 +28012,10 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - data/lore_lines.json: +hub_action_text (group names, status words and hints, buttons, confirm prompts for specialize/respec/reroll/sell, queue-full/sign-in/game-off states, and label/hint/queued/done/refused for every hub_actions.gd KIND plus quest_accept), +_note_c327.
 - All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
 - Wiring: hub reads hub_action_text in place of hardcoded KINDS labels and STATUS_TXT in web/app.js. Nothing wired by content.
+
+### C-328 | 2026-12-01T22:4x CT
+**Item**: CONTENT row of TAKE THIS NEXT: short hub-display line for each equipment item.
+- data/items.json: +hub_equipment_text (140 lines, one per id under equipment.weapons and equipment.armour, kit pieces included; every line 53 chars or fewer, no stats, no prices), +_note_c328. The existing longer `flavour` keys are untouched. Route words in the lines (looted only, caravan only, forge only, found only, starting kit, shop) were checked against each item's routes list.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_equipment_text[item_id] in the inventory viewer. Nothing wired by content. Dead data until hub wires it.
+- Note: merge of origin/main skipped this run (stale WORK_PLAN.md index entry blocked it; nothing was discarded). Branch is 40 commits behind main; next run should merge.

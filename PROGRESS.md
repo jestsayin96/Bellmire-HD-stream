@@ -28205,3 +28205,8 @@ says "Stand ready. Town visual stack complete through T4."
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), offfloor RC 0, delve_test RC 0, townwalk
 HOUSES_ON_ROAD 0 doors 66 off-ground 0 leg-through 0 NAV ready.
 **Result**: 0 code changes. Gates green. Standing ready for next directive.
+
+### C-334 | 2026-12-02T10:1x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-333, no gaps). Standing order 3 applied: took the next hub polish gap.
+Added lore_lines.json hub_fallen_text (renderFallen), hub_shops_text (renderShops incl. trader caravan states), hub_bestiary_text (renderBestiary) and _note_c334. Each mirrors strings now inline in web/app.js, so wiring is a swap.
+Additive only. No new data file. READ BY: hub web/app.js renderFallen / renderShops / renderBestiary when wired (dead until wired, on purpose). No dungeon floor count stated.

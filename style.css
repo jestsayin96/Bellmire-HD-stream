@@ -2148,6 +2148,11 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .comp-sfill.wounded  { background: var(--warn); }
 .comp-sfill.critical { background: var(--bad); }
 .comp-sval { font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+/* H91: strength grade from content text */
+.comp-grade { grid-column: 1 / -1; font-size: .72rem; font-style: italic; }
+.comp-grade-strong   { color: var(--teal); }
+.comp-grade-wavering { color: var(--warn); }
+.comp-grade-failing  { color: var(--bad); }
 
 /* ---- management section ---- */
 .party-mgmt { background: rgba(90,60,28,.04); border: 1px solid var(--edge-2); border-radius: 8px; padding: 10px 12px; margin: 6px 0; max-width: 460px; }

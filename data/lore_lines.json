@@ -23899,5 +23899,61 @@
     },
     "overlay_idle": "No note held."
   },
-  "_note_c331": "C-331 / hub PRIORITY 2 copy. hub_quest_log_text = copy for the hub quest log viewer (current note, note detail labels, recent-request status badges and lines, empty states, plain errors). The game stores only the current quest name per hero (town.gd quest_accept sets hero.quest) and keeps no finished-quest history, so plan_note and ledger_empty say so honestly; no line claims a history exists. Tokens: {quest} {name} {rank} {n}. category_tags and rank letters mirror quest_board (F E D C B A S, bands 1-7 are ladder words only, no coin amounts). READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). Additive; quest_board and hub_text untouched. Content worker never touches code. No line states a dungeon floor count."
+  "_note_c331": "C-331 / hub PRIORITY 2 copy. hub_quest_log_text = copy for the hub quest log viewer (current note, note detail labels, recent-request status badges and lines, empty states, plain errors). The game stores only the current quest name per hero (town.gd quest_accept sets hero.quest) and keeps no finished-quest history, so plan_note and ledger_empty say so honestly; no line claims a history exists. Tokens: {quest} {name} {rank} {n}. category_tags and rank letters mirror quest_board (F E D C B A S, bands 1-7 are ladder words only, no coin amounts). READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). Additive; quest_board and hub_text untouched. Content worker never touches code. No line states a dungeon floor count.",
+  "hub_season_text": {
+    "title": "The Season",
+    "subtitle": "Who stood tallest this season, from the town's own records.",
+    "empty_all": "No heroes on record this season. Type !enlist in chat to raise one. The standings fill in as the town reports.",
+    "boards": {
+      "deep": {
+        "title": "Went deepest",
+        "unit": "floor",
+        "empty": "Nobody has gone down yet.",
+        "note": "Ranked by the deepest point reached."
+      },
+      "rich": {
+        "title": "Earned most",
+        "unit": "gold",
+        "empty": "Nobody holds any gold yet.",
+        "note": "",
+        "note_held_only": "The town reports gold in hand only. This ranks what heroes hold, not what they earned."
+      },
+      "hard": {
+        "title": "Died hardest",
+        "unit": "floor",
+        "empty": "Nobody has fallen yet, or the fallen have not reported a depth.",
+        "note": "Ranked by the deepest point reached before the end."
+      },
+      "lived": {
+        "title": "Lived longest",
+        "unit": "days",
+        "empty": "The town has not recorded how long anyone has lived.",
+        "note": "",
+        "note_no_data": "No hero has an age on record yet. This fills in by itself once they do."
+      }
+    },
+    "ranked_count": "{n} ranked",
+    "top_of": "Top {top} of {n}",
+    "place": "#{n}",
+    "tags": {
+      "fallen": "Fallen",
+      "living": "Still living",
+      "held": "Held now",
+      "earned": "Earned",
+      "fell": "Fell"
+    },
+    "sub_bits": {
+      "level": "Level {n}",
+      "killed_by": "Killed by {name}",
+      "day": "Day {n}"
+    },
+    "tie_note": "Equal scores share a place.",
+    "unnamed": "(no name)",
+    "plan_note": "Standings are rebuilt from each snapshot. A season that has ended is not kept here yet.",
+    "alt": {
+      "lead": "First place, {name}",
+      "bar": "Bar shows the share of first place"
+    }
+  },
+  "_note_c332": "C-332 / hub PRIORITY 2 copy. hub_season_text = copy for the hub Season tab (renderSeason, four boards: Went deepest, Earned most, Died hardest, Lived longest). Boards mirror seaBoards() in web/app.js: titles, units, empty states, the two honest notes (gold in hand only; no ages on record), row tags, row sub-bits, tie note. plan_note says plainly that no past-season history is kept. Tokens: {n} {top} {name}. No coin amounts, no floor count stated anywhere. READ BY: hub web/app.js renderSeason when wired (dead until wired, on purpose; the tab currently carries the same sense inline). Additive; no existing key touched. Content worker never touches code."
 }

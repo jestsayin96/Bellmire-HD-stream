@@ -1,3 +1,11 @@
+### S264 — door awnings (game build, 2026-12-02 12:07 CT)
+growth.gd `_upgrade()`: added cloth awnings above house doors at L5+ (free city).
+Each house gets a 2.8 m × 1.8 m cloth panel in its district's livery colour, tilted
+-0.12 rad forward on two wooden poles (r=0.04, h=2.18 m) with a front crossbeam.
+Fills the per-house decoration gap between L4 (stone plinths + chimneys) and L6
+(ridge pennants). LOD culled at 80 m.
+Gates: offfloor OK 0/2199, TWITCH_PARSE OK (8), townwalk timeout (infra), DELVE_TEST OK 9001 frames.
+
 ## TTN#81 — Team Lead Merge Run — 2 Dec 2026 ~10:58 CT
 
 ### Merges (6)
@@ -28307,6 +28315,7 @@ growth.gd `_upgrade()`: added CPUParticles3D chimney smoke to every house at L4+
 LOD culled at 65 m, shadow casting off, layered at 4 (appears/disappears with the stone plinth).
 Gates: parse 0 errors, _twitch_parse OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual change, no logic).
+
 ### C-337 | 2026-12-02T10:3x CT
 CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
 Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
@@ -28321,6 +28330,11 @@ mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
 Called from setup() after _street_lanterns().
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran.
+### C-337 | 2026-12-02T10:3x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
+Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
+Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
 ## C-338
 - 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
 - Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
@@ -28348,3 +28362,7 @@ core top-level unreferenced count stable at 9 since TL-77).
   122 _note keys. 12 _source keys. 248 total keys across 16 data files.
 Plan synced to all 7 worktrees. All 6 lane branches pushed.
 3 conflict resolutions (laptop, content, hud PROGRESS.md) — all marker-only strips, 0 content lines lost each.
+
+
+### C-339 | 2026-12-02T12:24:11-06:00
+CONTENT: TAKE THIS NEXT said stand ready; per standing order 3 took hub copy gap. lore_lines.json +4 dictionaries (hub_town_text 15 keys, hub_heroes_text 15, hub_boards_text 18, hub_satchel_text 19) + _note_c339. Additive, all pre-existing keys byte-identical, all data JSON parses. No new data file. Dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.

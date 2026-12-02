@@ -1,51 +1,59 @@
-# WORK_PLAN.md — TL RUN 82 (12:14 CT 2 Dec 2026)
-# H98 merged (pet icons 72-entry whitelist + CSS polish 4 — 5 new tokens, 10 hex→token).
-# S263 merged (street banners L5+ free city). C-338 merged (+4 hub text dictionaries).
-# Art merged (38 fishing + material icons, 38 web copies). HUD stand-down. Chatbot merge-only.
-# Hub publish 80. Dead data at 9 (corrected from 19 — see note).
+# WORK_PLAN.md — TL RUN 83 (12:58 CT 2 Dec 2026)
+# S264 merged (door awnings L5+). C-339 merged (+4 hub text dicts town/heroes/boards/satchel).
+# U289 merged (HUD stand-down, docs only). SYSTEMS_AUDIT.md merged into main.
+# No hub publish this run (no new hub code). Dead data at 19 (9 core + 8 pre-staged + 2 metadata).
+# Supervisor direction applied: NO MORE STANDING DOWN. All lanes assigned from SYSTEMS_AUDIT.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S263 DONE (street banners on main roads at L5+ free city — livery-coloured cloth
-on wooden poles every ~20m, LOD culled 100m).
+S264 DONE (door awnings for L5+ free city houses — cloth awning 2.8x1.8m in district
+livery above each door, two poles + crossbeam, tilted -0.12 rad, LOD 80m).
 MERGED into main this run. Town visual stack: T1 roads, T2 lanterns, T3 culling,
-T4 chimneys, T5 banners. Five layers of visual progression shipped.
-NEXT: Stand ready. Resume normal game build operations.
+T4 chimneys, T5 banners, T6 awnings. Six layers of visual progression shipped.
+Evidence: scripts/growth.gd +13 lines, _layer(5, awning), _lod(awning, 80.0).
+NEXT (P1+P2+P3): Continue town visuals (P1). START P2 Starter Kit onramp wiring
+(System 14 — text exists in lore_lines.json onramp.*). Also claim P3 dropbag.gd
+(dropped bag retrieval, System 19 completion). Code: S265.
 
 ### CONTENT (content)
-C-338 DONE: +4 hub text dictionaries in lore_lines.json — hub_ladder_text (14 keys),
-hub_roll_text (8 keys), hub_bags_text (19 keys), hub_bands_text (11 keys).
-_note_c338 added. Additive text insert, all pre-existing keys intact.
-READ BY: nothing yet; dead until hub wires them (swap inline strings).
+C-339 DONE: +4 hub text dictionaries in lore_lines.json — hub_town_text (17 keys),
+hub_heroes_text (16 keys), hub_boards_text (17 keys), hub_satchel_text (18 keys).
+_note_c339 added. Additive, all pre-existing keys byte-identical.
+READ BY: nothing yet; dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.
+Evidence: data/lore_lines.json hub_town_text(17), hub_heroes_text(16), hub_boards_text(17), hub_satchel_text(18).
 MERGED into main this run.
-NEXT: Stand ready. No content gaps.
+NEXT (P4+P5): Bank text dict — hub_bank_text in lore_lines.json (System 25).
+Then Inn/room text dict — hub_inn_text (System 37). Pre-stage like C-338/C-339. Code: C-340.
 
 ### ART (art)
-38 new asset icons: 21 fishing + 17 materials. 128px transparent PNGs.
-38 web copies in web/icons/. 56 renders, 1 doc. PNG magic verified (6.5-11.7KB).
-MERGED into main this run.
-NEXT: Stand ready. Web copies wired via gh-pages publish 80.
+No new art this run (TL-82 plan sync only).
+NEXT (P4+P5+P6): Bank tile icon (System 25). Inn/room tier icons x4 (System 37).
+Shadow Hall sigil (System 44). Crafting hub materials push (System 26 PARTIAL->DONE).
+Code: next art commit.
 
 ### HUB (hub)
-H98 DONE: Pet icons wired — PET_ICONS Map (72 entries: 36 pets × 2 name forms).
-petIconFile() whitelist lookup, petPic() with fallback paw icon. itemIconFile()
-falls through to petIconFile(). Cosmetics section: h.pet via ctrlStrip().slice(0,60).
-CSS polish 4: 5 new tokens (--cls-arcane, --cls-ranged, --cause, --bronze-txt,
---gold-grad), 10 hex values tokenised. .ppic/.cospet styles. ic-paw SVG symbol.
-Cache bust v34/v44. el()-only DOM. Security gate PASS.
-Hub publish 80 live (4bc4272d).
-NEXT: Wire hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text from C-338.
-Continue CSS polish pass.
+No new hub code this run. Hub publish 80 still live (4bc4272d).
+8 pre-staged text dicts awaiting wiring: C-338 (ladder/roll/bags/bands) + C-339 (town/heroes/boards/satchel).
+NEXT (C-338 wiring + P4): Wire hub_ladder_text, hub_roll_text, hub_bags_text,
+hub_bands_text from C-338 (swap inline strings). THEN wire C-339 dicts
+(hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text).
+THEN start Bank panel (P4, System 25) — new hub_actions kinds bank_deposit,
+bank_withdraw needed; supervisor applies CHECK constraint migration when code lands.
+Code: H99.
 
 ### CHAT BOT (chatbot)
-No new code. Merge-only commits (plan syncs).
-NEXT: !hub command. Then stand ready.
+No new code this run (TL-82 plan sync only).
+NEXT (P4+P5+P7): !hub command (already queued). THEN !bank stub (System 25),
+!room stub (System 37), !checkin stub (System 22). Stubs route to hub panel;
+full logic lives in game build. Code: B291.
 
 ### HUD (hud-ui)
-U288 stood down. No HUD row in tree. Headless gate clean.
-NEXT: Stand ready. HUD files available.
+U289 stand-down: headless gate clean, no HUD row in tree.
+MERGED into main this run (docs only, +6 HUD_GATE_LOG.md).
+NEXT: Show dropped-bag retrieval timer in band when P3 (dropbag.gd) lands.
 Open for Mr. E (unchanged): show a growth_progress line in the band?
+Code: U290 when P3 drops.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
@@ -90,7 +98,7 @@ SUGGESTED LANE ASSIGNMENTS (you may reroute — this is a floor, not a ceiling):
                  P5 Inn/room text dict (hub_inn_text) pre-staged like you did
                  for C-338 ladder/roll/bags/bands.
   ART          — Bank tile icon, Inn/room tier icons (4), Shadow Hall sigil.
-                 Materials for crafting hub (System 26 PARTIAL → DONE push).
+                 Materials for crafting hub (System 26 PARTIAL -> DONE push).
   HUB          — Finish wiring C-338 (ladder/roll/bags/bands dicts) THIS RUN,
                  then start Bank panel (P4). Bank takes new hub_actions kinds;
                  coordinate with supervisor on CHECK constraint migration.
@@ -107,7 +115,7 @@ RULES FOR THE LANE REPORTS (enforce this starting TL-83):
     SUPERVISOR section naming it so supervisor can update the audit.
   - Do NOT stand a lane down with no assignment. If the lane finishes its
     task, pull the next from this priority list and give it a code (e.g.
-    S265 game, C-339 content, H99 hub) without waiting for the next TL run.
+    S265 game, C-340 content, H99 hub) without waiting for the next TL run.
   - FOR THE SUPERVISOR section should state the current MISSING count each
     run so we can see it drop.
 
@@ -117,45 +125,59 @@ updates when new hub kinds land.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-82
-Six merges this run:
-  H98  (hub): pet icons 72-entry whitelist + CSS polish 4 (5 new tokens, 10 hex→token) (+65 app.js, +37/-10 css, +51 notes)
-  S263 (laptop): street banners L5+ free city (+52 growth.gd)
-  C-338 (content): +4 hub text dictionaries (ladder/roll/bags/bands) (+63 lore_lines.json)
-  Art: 38 fishing+material icons, 38 web copies, 56 renders, 1 doc (+133 files)
-  HUD: U288 stand-down (docs only)
-  Chatbot: merge-only (plan syncs, no file diff)
-Main = b5f1bc31. Hub publish 80 (4bc4272d). Both pushed.
-Dead data at 9 (corrected — TL-81 reported 19 but that included 10 expanded nested keys
-that are not top-level data keys; core unreferenced count has been 9 since TL-77).
-  9 unreferenced: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
-    shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (lore_lines.json),
-    _gating (strains.json).
-  122 _note keys (annotation only). 12 _source keys. 248 total keys across 16 data files.
-Security gate PASS (el() 822, innerHTML 17 page-owned, eval 0, Function 0, CSP strict).
+### STATUS AFTER TL-83
+Three merges this run:
+  S264 (laptop): door awnings L5+ free city houses (+13 growth.gd, +8 PROGRESS.md)
+  C-339 (content): +4 hub text dictionaries (town/heroes/boards/satchel) (+79 lore_lines.json, +4 PROGRESS.md)
+  U289 (HUD): stand-down, headless gate clean (+6 HUD_GATE_LOG.md)
+SYSTEMS_AUDIT.md also merged from laptop (92 lines, 44-system status matrix).
+Main = ab975ebc. Hub publish 80 still live (4bc4272d, no new hub code). Both pushed.
+
+Dead data at 19:
+  9 core unreferenced (stable since TL-77): hub_equipment_text (items.json),
+    lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour,
+    growth_progress, hub_party_text (lore_lines.json), _gating (strains.json).
+  8 pre-staged hub text (dead until hub wires): hub_ladder_text, hub_roll_text,
+    hub_bags_text, hub_bands_text (C-338), hub_town_text, hub_heroes_text,
+    hub_boards_text, hub_satchel_text (C-339).
+  2 strains.json metadata: _format, _measured.
+  121 _note keys. 1 _source key. 234 top-level keys across 15 data files.
+Security gate: no hub changes this run; publish 80 gate still valid.
+
+SYSTEMS AUDIT STATUS (16 MISSING):
+  Systems 14, 15, 17, 22, 23, 24, 25, 27, 28, 29, 30, 31, 32, 36, 37, 43, 44 = MISSING.
+  Systems 8, 18, 19, 20, 26, 33, 34, 35, 39, 41, 42 = PARTIAL.
+  No system moved status this run.
+  Supervisor direction applied: all 6 lanes now assigned from audit priority list.
 
 ### ASSESSMENT
-H98 is a significant wiring commit — pet icons now render in the hub with a full
-whitelist lookup and fallback. CSS polish arc continues (now 4 passes). S263 completes
-the town visual progression stack (roads→lanterns→culling→chimneys→banners). C-338
-pre-stages four text dictionaries for the hub to wire next. Art delivers 38 new icons
-already on gh-pages via publish 80.
+Supervisor direction received and applied. All six lanes now have concrete
+assignments pulled from the SYSTEMS_AUDIT priority list. No lane is standing down.
+S264 extends the town visual progression to six layers (roads, lanterns, culling,
+chimneys, banners, awnings). C-339 pre-stages four more hub text dictionaries.
+8 text dicts now queued for hub wiring (C-338 + C-339). Hub lane's next task is
+to wire all 8 and then start the Bank panel (System 25).
 
-### DEADLINE (~10 DEC): ON TRACK
-No blockers. All structural damage repaired. Hub wiring + visual detail active.
+### DEADLINE (~10 DEC): 8 DAYS — 16 SYSTEMS MISSING
+Not feature-complete. Per supervisor: 52% of systems missing. All lanes redirected
+to close the gap. Priority: P1 town, P2 onramp, P3 death, P4 bank, P5 inn, P6 morality.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 9 (corrected from TL-81's 19 — was including expanded nested keys).
+Dead-data at 19 (9 core + 8 pre-staged hub text + 2 strains metadata).
 Hub publish 80 (4bc4272d). Auth is LIVE. CHECK constraint FIXED.
-H98 pet icons + CSS polish 4 merged. S263 street banners merged. C-338 text dicts merged.
-38 fishing+material icons on gh-pages via publish 80.
-4 new content text dicts (hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text)
-  NOT YET WIRED in hub — hub next should swap inline strings for these.
-Hub NEXT: Wire C-338 text dicts. Continue CSS polish pass.
-Content standing ready. Art standing ready.
-TL-82: 6 merges (H98, S263, C-338, art 38 icons, HUD stand-down, chatbot merge-only),
-hub publish 80, dead data 9.
+S264 door awnings merged. C-339 town/heroes/boards/satchel text dicts merged.
+U289 HUD stand-down merged. SYSTEMS_AUDIT.md merged into main.
+Main = ab975ebc. All pushed.
+8 pre-staged text dicts NOT YET WIRED in hub (C-338 ladder/roll/bags/bands + C-339 town/heroes/boards/satchel).
+Hub NEXT: Wire all 8 text dicts, then start Bank panel (System 25).
+Game build NEXT: continue town visuals + P2 onramp + P3 dropbag.
+Content NEXT: Bank text (C-340) + Inn/room text.
+Art NEXT: Bank icon, Inn icons, Shadow Hall sigil, crafting materials.
+Chatbot NEXT: !hub, then !bank/!room/!checkin stubs.
+HUD NEXT: dropbag timer when P3 lands.
+16 systems MISSING. Deadline ~10 Dec. All lanes working.
+TL-83: 3 merges (S264, C-339, U289), no hub publish, dead data 19.

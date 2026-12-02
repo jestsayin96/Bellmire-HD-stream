@@ -1,3 +1,11 @@
+### S264 — door awnings (game build, 2026-12-02 12:07 CT)
+growth.gd `_upgrade()`: added cloth awnings above house doors at L5+ (free city).
+Each house gets a 2.8 m × 1.8 m cloth panel in its district's livery colour, tilted
+-0.12 rad forward on two wooden poles (r=0.04, h=2.18 m) with a front crossbeam.
+Fills the per-house decoration gap between L4 (stone plinths + chimneys) and L6
+(ridge pennants). LOD culled at 80 m.
+Gates: offfloor OK 0/2199, TWITCH_PARSE OK (8), townwalk timeout (infra), DELVE_TEST OK 9001 frames.
+
 ## TTN#81 — Team Lead Merge Run — 2 Dec 2026 ~10:58 CT
 
 ### Merges (6)

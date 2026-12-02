@@ -384,6 +384,19 @@ func _upgrade(plot: Dictionary) -> void:
     stone.add_child(chs)
     _layer(4, stone)
     _lod(stone, 120.0)      # S255: stone plinths, chimneys
+    # free city: a cloth awning above the door, in the district's livery
+    var awning := Node3D.new()
+    h.add_child(awning)
+    var aw := _box(awning, Vector3(2.8, 0.04, 1.8),
+        Vector3(door.x, 2.35, door.z + 1.0), cloth)
+    aw.rotation.x = -0.12
+    _box(awning, Vector3(2.9, 0.08, 0.08),
+        Vector3(door.x, 2.18, door.z + 1.9), _wood)
+    for sgn in [-1.0, 1.0]:
+        _cyl(awning, 0.04, 0.05, 2.18,
+            Vector3(door.x + sgn * 1.25, 1.09, door.z + 1.9), _wood, 6)
+    _layer(5, awning)
+    _lod(awning, 80.0)       # S264: door awnings
     # seat of the valley: a pennant on the ridge
     var pen := Node3D.new()
     h.add_child(pen)

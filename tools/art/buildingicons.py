@@ -162,6 +162,13 @@ for t in TYPES:
         out = os.path.join(ICON, "%s_t%d.png" % (t, k)); write_png(out, small)
         chk = read_png(out); assert abs(int((chk[..., 3] > 0.02).sum()) - sop) <= 0.01 * sa.size, "readback mismatch " + out
         if k == 1: write_png(os.path.join(ICON, "%s.png" % t), small)
+        # 128px companion for desk-distance hub viewing (same render, 2x2 box downsample; 64px files untouched)
+        big = downsample(a, 2); ba = big[..., 3]
+        bop = int((ba > 0.02).sum()); bborder = float(ba[0].max() + ba[-1].max() + ba[:, 0].max() + ba[:, -1].max())
+        assert bop > 0.12 * ba.size, "128px TOO EMPTY %s t%d %d" % (t, k, bop)
+        assert bborder < 0.02, "128px BORDER NOT CLEAR %s t%d border=%s" % (t, k, bborder)
+        o128 = os.path.join(ICON, "%s_t%d_128.png" % (t, k)); write_png(o128, big)
+        c128 = read_png(o128); assert c128.shape[0] == 128 and abs(int((c128[..., 3] > 0.02).sum()) - bop) <= 0.01 * ba.size, "128 readback " + o128
         report["%s_t%d" % (t, k)] = dict(opaque256=opaque, opaque64=sop, border64=border, dressed=nd, **info)
         row.append(small)
     sheet_rows.append(row)

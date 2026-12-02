@@ -28348,3 +28348,7 @@ core top-level unreferenced count stable at 9 since TL-77).
   122 _note keys. 12 _source keys. 248 total keys across 16 data files.
 Plan synced to all 7 worktrees. All 6 lane branches pushed.
 3 conflict resolutions (laptop, content, hud PROGRESS.md) — all marker-only strips, 0 content lines lost each.
+
+
+### C-339 | 2026-12-02T12:24:11-06:00
+CONTENT: TAKE THIS NEXT said stand ready; per standing order 3 took hub copy gap. lore_lines.json +4 dictionaries (hub_town_text 15 keys, hub_heroes_text 15, hub_boards_text 18, hub_satchel_text 19) + _note_c339. Additive, all pre-existing keys byte-identical, all data JSON parses. No new data file. Dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.

@@ -1974,6 +1974,31 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .room-sheet > summary { cursor: pointer; }
 .room-bag .room-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
 .room-quick { padding: 4px 8px; min-height: 28px; }
+/* H84: Room equipment grid + inventory viewer */
+.room-equip { margin: 10px 0 6px; }
+.req-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+@media (max-width: 460px) { .req-slots { grid-template-columns: 1fr; } }
+.room-equip .carry { margin: 8px 0 0; }
+.room-inv { margin: 8px 0; }
+.room-inv > summary { cursor: pointer; }
+.rinv-bar { margin: 6px 0 2px; }
+.rinv-band { margin: 2px 0 4px; font-size: .82rem; font-weight: 600; }
+.rinv-band.b1 { color: var(--ink-orange, #b87a2a); }
+.rinv-band.b2 { color: var(--bad, #8a2a1c); }
+.rinv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.rinv-row { display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 5px; min-height: 28px; }
+.rinv-row:hover { background: var(--parch-dim, rgba(90,60,28,.06)); }
+.rinv-ic { flex: none; width: 16px; height: 16px; color: var(--teal-ink); }
+.rinv-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
+.rinv-qty { color: var(--ink-soft); }
+.rinv-wt { flex: none; font-size: .78rem; color: var(--ink-soft); white-space: nowrap; }
+.rinv-val { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: .78rem; color: var(--ink-soft); white-space: nowrap; }
+.rinv-coinic { width: 12px; height: 12px; }
+.rinv-acts { flex: none; display: inline-flex; gap: 4px; }
+.rinv-btn { padding: 2px 7px; min-height: 24px; font-size: .75rem; }
+.rinv-vh { font-size: .88rem; margin: 10px 0 2px; color: var(--ink-soft); }
+.rinv-vault .rinv-row { opacity: .85; }
+/* rarity tints reuse the shop's rar- classes already in this sheet */
 
 /* ===========================================================================
    v18 - THE STAGE ON A SHORT WINDOW (team lead row, 29 Nov 00:37).

@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -210,7 +210,7 @@
     <button type="button" role="tab" id="tab-bands"     data-tab="bands"     aria-controls="bands"     aria-selected="false" tabindex="-1">Bands<span class="n" id="nBands"></span></button>
     <button type="button" role="tab" id="tab-chronicle" data-tab="chronicle" aria-controls="chronicle" aria-selected="false" tabindex="-1">Chronicle</button>
     <button type="button" role="tab" id="tab-dice"      data-tab="dice"      aria-controls="dice"      aria-selected="false" tabindex="-1">The die</button>
-    <button type="button" role="tab" id="tab-roll"      data-tab="roll"      aria-controls="roll"      aria-selected="false" tabindex="-1">Guild Roll</button>
+    <button type="button" role="tab" id="tab-roll"      data-tab="roll"      aria-controls="roll"      aria-selected="false" tabindex="-1">Guild Roll<span class="n" id="nRoll"></span></button>
     <button type="button" role="tab" id="tab-fallen"    data-tab="fallen"    aria-controls="fallen"    aria-selected="false" tabindex="-1">The Fallen<span class="n" id="nFallen"></span></button>
     <button type="button" role="tab" id="tab-lore"      data-tab="lore"      aria-controls="lore"      aria-selected="false" tabindex="-1">Lore</button>
     <button type="button" role="tab" id="tab-bestiary"  data-tab="bestiary"  aria-controls="bestiary"  aria-selected="false" tabindex="-1">Bestiary</button>
@@ -357,6 +357,7 @@
 
     <section class="plain" id="roll" role="tabpanel" aria-labelledby="tab-roll" tabindex="0">
       <h2 class="title light">The Guild Roll <small>who stands highest</small></h2>
+      <p class="note quiet" id="guildRollNote"></p>
       <ol class="roll" id="rollList"></ol>
     </section>
     <section class="plain" id="state" role="tabpanel" aria-labelledby="tab-state" tabindex="0">
@@ -562,6 +563,6 @@
   </div>
 </div>
 
-<script src="app.js?v=42" defer></script>
+<script src="app.js?v=43" defer></script>
 </body>
 </html>

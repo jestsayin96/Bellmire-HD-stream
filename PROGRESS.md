@@ -28222,20 +28222,15 @@ Dead keys: dye_flavour, growth_progress, hub_action_text, hub_bestiary_text(NEW)
 hub_fallen_text(NEW), hub_party_text, hub_shops_text(NEW), lord_intros_alt, onramp, shadow_hall,
 unique_intros_alt.
 
-## U283 - HUD stand-down (2026-12-02T05:53:11-06:00)
-WORK_PLAN TL-73 HUD row: no HUD gap; tier bar U217/U275 shipped. Headless gate (--quit-after 300) clean: 0 SCRIPT ERROR / 0 Parse Error. No code changes, no windowed render.
-Open for Mr. E: show growth_progress line (e.g. ALMOST LV 9 at 85%+) in the band, or leave as is?
 
-
-## HUD U284 - STAND DOWN (2026-12-02T06:53:10-06:00)
-WORK_PLAN HUD row (TL-76): "U283 stood down. No HUD gaps identified. NEXT: Stand ready." No item to take.
-Checked: W2 branch hud-ui tracks no .gd files (hub web tree only), so the seven HUD files are not present here to edit.
-No Godot claim made; RUN_LOCK.txt not touched (last line IDLE, QA tester 06:50:15-06:00).
-No code changes. Still open for Mr. E: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
-
-
-## HUD U285 - STAND DOWN (2026-12-02T07:53:03-06:00)
-WORK_PLAN TL-77 HUD row: "U283 stood down. No HUD gaps identified. NEXT: Stand ready." No item to take.
-Blocker: `git ls-files "*.gd" project.godot` is empty on both hud-ui (W2) and laptop (R). None of my seven files exist on disk, so nothing can be edited, headless-gated or rendered. Game source has been missing since TL-73 (see S259 BLOCKED note).
-No Godot claim made; RUN_LOCK.txt untouched (last line IDLE, QA tester 06:50:15-06:00). No code changes.
-Open for Mr. E: (1) restore Godot project source to the repo/branches; (2) show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?
+TTN#70 — Team Lead Merge Run — 2 Dec 2026 ~16:58 CT
+Hub H95 merged (fast-forward): CSS polish (~30 undeclared custom props fixed, night watch overrides)
++ Guild Roll polish (count badge, note, top-5 crests). 4 files, +142/-34.
+Laptop S260 merged (merge commit): game source restored from 563e1ad0 (6097 files, +672983).
+hud-ui/content/chatbot: no unique functional work, skip.
+Hub publish 77 (dfb80cc9). Security gate PASS (el()-only, cleanName 134×, ctrlStrip 51×, CSP intact).
+Dead data CORRECTED: previous audits used untracked web/app.js instead of tracked root app.js.
+Dead data at 9 (was reported as 12 at TTN#69, but 4 keys were false positives — they ARE in tracked app.js).
+9 unreferenced non-note keys: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
+shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (all lore_lines.json), _gating (strains.json).
+117 _note keys (annotation only). 239 total keys across 15 data files.

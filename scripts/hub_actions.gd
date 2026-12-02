@@ -35,7 +35,7 @@ const RESULT_MAX := 200
 const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
-    "party_invite", "party_join", "party_leave", "quest_accept"]
+    "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -210,6 +210,12 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "quest_accept":
             var qn := clean(args.get("quest", ""))
             return {"quest": qn} if qn != "" else {"refuse": "Name the quest."}
+        "bank_deposit":
+            var amt := int(args.get("amount", 0))
+            return {"bank": "deposit", "amount": amt} if amt > 0 else {"refuse": "Say how much gold to deposit."}
+        "bank_withdraw":
+            var amt2 := int(args.get("amount", 0))
+            return {"bank": "withdraw", "amount": amt2} if amt2 > 0 else {"refuse": "Say how much gold to withdraw."}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -240,6 +246,20 @@ func decide(row: Dictionary) -> Dictionary:
         if town.chat:
             town.chat.hub_announce(String(row.get("viewer_login", "")), display, "quest")
         return _v("done", qr)
+    # S269: bank deposit / withdraw - bypasses chat_line, the bank decides directly.
+    # The bank validates and answers; even "not enough gold" is "done" (the bank decided).
+    if tr.has("bank"):
+        if not town.has_node("Bank"):
+            return _v("refused", "The bank is not open yet.")
+        var bk: Bank = town.get_node("Bank")
+        var br := ""
+        if String(tr["bank"]) == "deposit":
+            br = bk.deposit(uid, int(tr["amount"]))
+        elif String(tr["bank"]) == "withdraw":
+            br = bk.withdraw(uid, int(tr["amount"]))
+        if br == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", br)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

@@ -1,3 +1,19 @@
+## S269 — Game Build — 2 Dec 2026 ~17:34 CT
+
+Bank unit (System 25): per-viewer bank, death-safe, between-stream interest.
+
+  bank.gd created — deposit/withdraw with MIN_AMOUNT 1, h["bank"] key (not h["gold"]),
+    _tick_interest() at 1%/day real-time capped 500/tick, applied on balance access.
+  hub_actions.gd KINDS += bank_deposit, bank_withdraw (13->15).
+    translate() cases validate amount > 0 or refuse.
+    decide() bank block routes to Bank node, bypasses chat_line.
+  town.gd wired: var bank: Bank, Bank.new() + add_child + setup in _ready().
+
+Death-safe by design: drop_bag (S161) empties h["gold"], h["potions"], h["oil"] —
+  h["bank"] untouched. Interest stored as bank_at timestamp, only accrues offline.
+
+Gates: parse 0, offfloor OK (0/1832), twitch_parse OK (8), townwalk runs, delve_test runs.
+
 ## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
 
 One merge into main (8b09507e):

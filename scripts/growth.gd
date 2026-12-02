@@ -334,6 +334,28 @@ func _upgrade(plot: Dictionary) -> void:
         _prop(garden, NATURE, nm, gp + Vector3(0, 0.45, 0), 0.0, 0.5 if nm != "Bush_Common_Flowers" else 0.32)
     _layer(2, garden)
     _lod(garden, 100.0)      # S255: flower boxes, bushes
+    # S266: village yard storage behind the house — crates, barrels, work props.
+    # Three rotating variants placed deterministically per house.
+    var yard := Node3D.new()
+    h.add_child(yard)
+    var yard_v := int(absf(h.position.x * 3.0 + h.position.z * 7.0)) % 3
+    var yp := Vector3(c.x - he.x * 0.35, 0.0, c.y - he.y - 0.8)
+    match yard_v:
+        0:
+            # stacked crates with rope coil
+            _prop(yard, PROPS, "Crate_Wooden", yp, 0.3, 1.3)
+            _prop(yard, PROPS, "Crate_Wooden", yp + Vector3(0.05, 0.75, 0.1), 0.8, 1.2)
+            _prop(yard, PROPS, "Rope_1", yp + Vector3(1.1, 0.0, 0.2), -0.2, 1.3)
+        1:
+            # barrel with wooden bucket
+            _prop(yard, PROPS, "Barrel", yp, 0.1, 1.3)
+            _prop(yard, PROPS, "Bucket_Wooden_1", yp + Vector3(0.9, 0.0, 0.3), -0.4, 1.3)
+        2:
+            # workbench with empty crate
+            _prop(yard, PROPS, "Workbench", yp, 0.0, 1.0)
+            _prop(yard, PROPS, "FarmCrate_Empty", yp + Vector3(-1.1, 0.0, 0.3), 0.2, 1.3)
+    _layer(2, yard)
+    _lod(yard, 70.0)         # S266: yard storage, back of houses
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)

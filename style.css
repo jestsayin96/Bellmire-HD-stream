@@ -2838,3 +2838,37 @@ html.watch .ql-badge-expired { background: rgba(233,214,168,.08); }
 .ql-boardlink {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ---- Bank panel (H101, System 25) ---- */
+.bank-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.bank-balance { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 6px 0; }
+.bank-gold { font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold-dk, #8a5a0a); }
+.bank-gold .ic { width: 14px; height: 14px; vertical-align: -2px; color: var(--gold, var(--gold-lt)); }
+.bank-carried { font-size: .92rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.bank-carried .ic { width: 12px; height: 12px; vertical-align: -2px; color: var(--gold, var(--gold-lt)); }
+.bank-safe { font-size: .82rem; color: var(--ink-soft); margin: 4px 0 0; font-style: italic; }
+.bank-forms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 10px 0; }
+.bank-form { display: flex; flex-direction: column; gap: 6px; }
+.bank-label { font-size: .85rem; font-weight: 600; }
+.bank-row { display: flex; gap: 6px; align-items: center; }
+.bank-amt { font: inherit; font-size: .88rem; padding: 5px 8px; width: 7rem; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: var(--parch, #f4ece0); color: var(--ink, #2a1c10); }
+.bank-amt:focus { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 1px; }
+.bank-all { font: inherit; font-size: .75rem; padding: 3px 8px; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+.bank-all:hover { border-color: var(--teal, #3aa6a0); }
+.bank-all:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
+.bank-submit { font: inherit; font-size: .82rem; padding: 5px 14px; border: 1px solid var(--edge-2, #8a7a55); border-radius: 4px; background: transparent; color: inherit; cursor: pointer; justify-self: start; }
+.bank-submit:hover { border-color: var(--teal, #3aa6a0); }
+.bank-submit:focus-visible { outline: 2px solid var(--teal-ink, #1f6f6a); outline-offset: 2px; }
+.bank-history { margin: 10px 0 0; }
+.bank-history > summary { cursor: pointer; font-size: .88rem; }
+.bank-tx { padding: 3px 8px; border-left: 3px solid var(--ink-soft); font-size: .85rem; margin: 3px 0; }
+.bank-tx.bank-dep { border-left-color: var(--teal-ink, #1f6f6a); }
+.bank-tx.bank-wdr { border-left-color: var(--gold-dk, #8a5a0a); }
+.bank-tx .ts { font-size: .72rem; color: var(--ink-soft); margin-left: 6px; }
+#bankStatus { color: var(--ink); font-style: normal; }
+html.watch .bank-card { border-color: rgba(233,214,168,.12); }
+html.watch .bank-tx   { border-left-color: var(--dead); }
+html.watch .bank-tx.bank-dep { border-left-color: var(--teal-ink); }
+@container (max-width: 400px) {
+  .bank-forms { grid-template-columns: 1fr; }
+}

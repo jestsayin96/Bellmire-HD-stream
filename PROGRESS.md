@@ -1,3 +1,10 @@
+## D-267 — Game Build — 2 Dec 2026 ~15:09 CT
+
+S267: T9 town visual — wooden benches at house fronts from L3 (market town).
+Each house gets a Bench prop and a Bucket_Wooden_1 beside the front door, alternating left/right side based on a position hash. Appears from L3 onwards via _layer(3, ..), LOD culled at 75 m.
+
+Gates: headless parse RC 0, offfloor 0/1936 OK, twitch_parse 8/8 OK, townwalk in_solid 0/22987 PASS, delve_test OK floor 2.
+
 ## C-342 — Content — 2 Dec 2026 ~15:05 CT
 
 TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.

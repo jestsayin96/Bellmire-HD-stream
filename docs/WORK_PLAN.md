@@ -1,46 +1,39 @@
-# WORK_PLAN.md — TL RUN 68 (23:00 CT 1 Dec 2026)
-# 6 merges into main: S251, H86, C-328, Art maps, U277, chatbot plan-sync.
-# Dead data at 12. Hub publish 68. CHECK constraint FIXED and tested.
+# WORK_PLAN.md — TL RUN 69 (01:00 CT 2 Dec 2026)
+# 3 merges into main: S252, H87, C-329.
+# Dead data at 11. Hub publish 69. PROGRESS.md +25/-0.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S251 DONE (road visual progression — cobblestone swap at tier ≥ 3).
-ALL HUB ACTIONS WIRED. Engine KINDS (13) and hub ACTIONS (11) aligned.
-translate() covers all 13. CHECK constraint FIXED — enlist/hero/quest_accept
-all pass DB-level validation now.
-NEXT: Polish pass. Road parts array populated but no LOD culling yet.
-Building icon batch 2 wired but preview grid not in HUD. Stand ready.
+S252 DONE (street lanterns along main roads, visual stage 3+).
+Procedural lanterns every ~14m along carriageways, alternating sides.
+OmniLight3D auto-managed by daylight.gd. Gated at level 3 via _layer(3, ...).
+NEXT: Polish pass. LOD culling for road parts. Stand ready.
 
 ### CONTENT (content)
-C-327 DONE (hub_action_text dict). C-328 DONE (hub_equipment_text for 140 items).
-items.json has flavour text on every item (107 weapons, 254 accessories).
-NEXT: Stand down. No content gaps for the interactive layer right now.
+C-329 DONE (hub_map_text copy for hub Map tab — dead until wired).
+21 keys: title, subtitle, tier_label, 12 level_notes, stage_names/lines, etc.
+NEXT: Stand down. No content gaps right now.
 
 ### ART (art)
-Building icons DONE (86 PNGs). Gear icons DONE (140 PNGs).
-Town maps DONE — 3 tiers at 256px and 512px, contact sheet, verify.json.
-NEXT: Chronicle sprite staleness — the rendered town view does not advance
-with the economy tier. This is an art/render task, not interactive-layer work.
+No new commits this hour. Gear icons (140) and town maps (6) all DONE.
+NEXT: Chronicle sprite staleness — rendered town view does not advance
+with the economy tier. Art/render task, not interactive-layer.
 
 ### HUB (hub)
-H82–H86 ALL DONE. H86 wired 140 gear icons into hub display (ITEM_ICONS
-at 659 entries, 140 new webp thumbnails in icons/items/).
-Auth DONE. Action queue DONE. Quest board DONE. Room inventory DONE.
-Standing check DONE. CSS polish passes 1–6 DONE. A11y pass DONE.
-NEXT — PRIORITY 1: Party management viewer panel — the action buttons
-exist (party_invite, party_join, party_leave) but a dedicated "view your
-party" panel beyond the delve-band readout has not been built.
-PRIORITY 2: Town map integration — 3 tier PNGs now on main (from art
-lane) but not yet wired into the hub Map tab.
+H87 DONE (party management viewer panel — status banner, composition
+summary, grouped management forms, status-badged recent requests).
+el()-only DOM throughout; no innerHTML on snapshot data; ICON_SET whitelist.
+NEXT — PRIORITY 1: Town map integration — 3 tier PNGs and C-329 copy on
+main but not yet wired into the hub Map tab.
+PRIORITY 2: Quest log viewer — history/detail view of past quests.
 
 ### CHAT BOT (chatbot)
-B287 DONE (hub announcements). B288 DONE (HUB_DONE pools + kind mapping).
-NEXT: !hub command. Then stand ready for new announcement pools.
+No new commits this hour. B288 DONE (HUB_DONE pools).
+NEXT: !hub command. Then stand ready.
 
 ### HUD (hud-ui)
-U275 DONE (progress note shows target level). U277 stood down — tier
-progress bar already shipped in U217/U275.
+No new commits this hour. U275/U277 DONE.
 NEXT: Stand ready. No HUD gaps identified.
 
 ## FREEZE MODIFICATION
@@ -48,30 +41,28 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-68
-All 6 lanes merged into main. 34 commits ahead of origin/main before push.
-Dead data at 12 (+3 from last run: hub_equipment_text, lord_intros_alt,
-unique_intros_alt). Hub publish 68 carries H86 gear icons (145 files, +900
-lines). CHECK constraint FIXED and end-to-end tested. No blockers remain.
+### STATUS AFTER TL-69
+3 lanes merged into main (laptop S252, hub H87, content C-329).
+Dead data at 11 (down from 12 — hub_equipment_text now counted but
+growth_progress, hub_party_text, hub_map_text added from recent content).
+Hub publish 69 carries H87 party management viewer panel (+232/-21 in web/).
+Security gate PASS (el() 783, innerHTML 2 page-owned, eval 0, CSP strict).
 
-### ASSESSMENT: INTERACTIVE LAYER STATUS
-Code-side: COMPLETE. All viewer actions wired hub-to-engine. Auth works.
-DB-side: FIXED. CHECK constraint updated to include enlist/hero/quest_accept.
-Verification: PASSED. End-to-end test succeeded (hub → Supabase → engine).
-Art assets: COMPLETE for current scope (buildings, gear, town maps).
-Content: COMPLETE for current scope (action text, equipment text).
+### ASSESSMENT
+Party management viewer panel SHIPPED (H87). Street lanterns SHIPPED (S252).
+Map copy READY (C-329 hub_map_text in data, dead until hub wires it).
+Next hub priority: town map integration using art PNGs and C-329 copy.
 
 ### DEADLINE (~10 DEC): ON TRACK
-No blockers. The interactive layer is feature-complete and DB-verified.
-Remaining work is polish (party panel, map tab, LOD culling) and QA.
+No blockers. Interactive layer feature-complete. Remaining: map tab, polish, QA.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 12. Hub publish 68. Auth is LIVE. CHECK constraint FIXED.
-All hub action buttons pass viewer_login: who(). Room session shared.
-Gear icons (140 PNGs) WIRED into hub (H86). Town maps (6 PNGs) on main
-but not yet in hub Map tab. Chronicle sprite staleness is an art task.
-No phantom work. No blockers.
+Dead-data at 11. Hub publish 69. Auth is LIVE. CHECK constraint FIXED.
+H87 party management panel SHIPPED. S252 street lanterns SHIPPED.
+C-329 hub_map_text READY (dead until hub wires Map tab).
+Town maps (6 PNGs) on main but not yet in hub Map tab — hub PRIORITY 1.
+No phantom work. No blockers. Main ahead of origin/main — push is supervisor's.

@@ -325,7 +325,7 @@ class ChronicleScroll extends Control:
 
 	## the band's height in px (0 with no town data): feed_hud takes this off the lines' area
 	func band_h() -> float:
-		return 0.0 if town.is_empty() else float(UiTheme.px(40.0))
+		return 0.0 if town.is_empty() else float(UiTheme.px(48.0))
 
 	## the band's rect on the open vellum, one source for _draw and any gate
 	func band_rect() -> Rect2:
@@ -340,14 +340,26 @@ class ChronicleScroll extends Control:
 		if r.size.x <= 0.0 or r.size.y <= 0.0:
 			return
 		var font := _wordmark_font()
-		var fs := maxi(14, UiTheme.px(21))
+		var fs := maxi(16, UiTheme.px(25))   # U267/U270: larger plate, readable at stream distance
 		# U274 (Mr. E ruling): the caption and the tier chips are fixed 100% - they do not grow at 125/150%
 		var f1 := maxi(14, UiTheme.px1(21))
 		var lv := int(town.get("level", 1))
 		var tiers := int(town.get("tier_count", 12))   # U253: "tiers" is now the building array; count moved to "tier_count"
 		# the level plate: ink block, gilt numeral
-		var tag := "LV %d" % lv
+		var tag := "LV %d  %s" % [lv, UiTheme.town_tier_word(lv)]
 		var tsz := font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		# U267/U270: the caption outranks the tier word - if the word would elide the caption (150%), the plate is just "LV n"
+		var cap_t := String(town.get("caption_short", "")).to_upper()
+		if cap_t == "":
+			cap_t = String(town.get("caption", "")).to_upper()
+		if cap_t == "":
+			cap_t = String(town.get("name", "")).to_upper()
+		var note_t := "TOWN FULL" if bool(town.get("maxed", false)) else "%d to go" % int(town.get("to_next", 0))
+		var nw_t := font.get_string_size(note_t, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(13, UiTheme.px(18))).x
+		var cap_wt := font.get_string_size(cap_t, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(12, int(float(f1) * 0.72))).x
+		if cap_wt > r.end.x - nw_t - _p(20.0) - (r.position.x + tsz.x + _p(14.0) + _p(10.0)) - _p(70.0) - _q(90.0):
+			tag = "LV %d" % lv
+			tsz = font.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 		var plate := Rect2(r.position, Vector2(tsz.x + _p(14.0), r.size.y))
 		draw_rect(plate, UiTheme.INK)
 		draw_rect(plate, Color(GOLD.r, GOLD.g, GOLD.b, 0.9), false, maxf(1.0, _p(1.0)))

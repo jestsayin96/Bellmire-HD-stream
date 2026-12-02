@@ -383,5 +383,335 @@
    9.3,
    4.36
   ]
+ },
+ "house_a_t1": {
+  "opaque256": 29734,
+  "opaque64": 1915,
+  "border64": 0.0,
+  "dressed": 7,
+  "bbox": [
+   7.41,
+   8.5,
+   4.38
+  ]
+ },
+ "house_a_t2": {
+  "opaque256": 33045,
+  "opaque64": 2133,
+  "border64": 0.0,
+  "dressed": 14,
+  "bbox": [
+   8.77,
+   10.04,
+   7.18
+  ]
+ },
+ "house_a_t3": {
+  "opaque256": 26126,
+  "opaque64": 1698,
+  "border64": 0.0,
+  "dressed": 33,
+  "bbox": [
+   8.82,
+   10.03,
+   11.14
+  ]
+ },
+ "house_b_t1": {
+  "opaque256": 30823,
+  "opaque64": 1990,
+  "border64": 0.0,
+  "dressed": 7,
+  "bbox": [
+   5.81,
+   7.68,
+   4.68
+  ]
+ },
+ "house_b_t2": {
+  "opaque256": 27647,
+  "opaque64": 1802,
+  "border64": 0.0,
+  "dressed": 18,
+  "bbox": [
+   6.03,
+   7.94,
+   9.24
+  ]
+ },
+ "house_b_t3": {
+  "opaque256": 20454,
+  "opaque64": 1339,
+  "border64": 0.0,
+  "dressed": 36,
+  "bbox": [
+   6.08,
+   7.93,
+   13.09
+  ]
+ },
+ "house_c_t1": {
+  "opaque256": 31030,
+  "opaque64": 1999,
+  "border64": 0.0,
+  "dressed": 7,
+  "bbox": [
+   7.61,
+   8.5,
+   4.73
+  ]
+ },
+ "house_c_t2": {
+  "opaque256": 32644,
+  "opaque64": 2111,
+  "border64": 0.0,
+  "dressed": 23,
+  "bbox": [
+   10.47,
+   10.69,
+   8.72
+  ]
+ },
+ "house_c_t3": {
+  "opaque256": 25851,
+  "opaque64": 1683,
+  "border64": 0.0,
+  "dressed": 35,
+  "bbox": [
+   10.52,
+   10.68,
+   12.25
+  ]
+ },
+ "house_d_t1": {
+  "opaque256": 26465,
+  "opaque64": 1712,
+  "border64": 0.0,
+  "dressed": 7,
+  "bbox": [
+   7.01,
+   10.9,
+   4.73
+  ]
+ },
+ "house_d_t2": {
+  "opaque256": 31641,
+  "opaque64": 2044,
+  "border64": 0.0,
+  "dressed": 23,
+  "bbox": [
+   8.77,
+   12.21,
+   8.08
+  ]
+ },
+ "house_d_t3": {
+  "opaque256": 28232,
+  "opaque64": 1830,
+  "border64": 0.0,
+  "dressed": 35,
+  "bbox": [
+   8.82,
+   12.2,
+   11.14
+  ]
+ },
+ "mine_t1": {
+  "opaque256": 24599,
+  "opaque64": 1589,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   8.29,
+   3.66,
+   3.96
+  ]
+ },
+ "mine_t2": {
+  "opaque256": 22496,
+  "opaque64": 1461,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   12.6,
+   5.1,
+   4.26
+  ]
+ },
+ "mine_t3": {
+  "opaque256": 24581,
+  "opaque64": 1609,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   14.9,
+   5.73,
+   8.69
+  ]
+ },
+ "sawmill_t1": {
+  "opaque256": 23757,
+  "opaque64": 1538,
+  "border64": 0.0,
+  "dressed": 2,
+  "bbox": [
+   8.19,
+   11.74,
+   6.32
+  ]
+ },
+ "sawmill_t2": {
+  "opaque256": 27110,
+  "opaque64": 1753,
+  "border64": 0.0,
+  "dressed": 3,
+  "bbox": [
+   9.62,
+   12.28,
+   8.01
+  ]
+ },
+ "sawmill_t3": {
+  "opaque256": 28082,
+  "opaque64": 1819,
+  "border64": 0.0,
+  "dressed": 4,
+  "bbox": [
+   9.62,
+   13.73,
+   8.02
+  ]
+ },
+ "watermill_t1": {
+  "opaque256": 30620,
+  "opaque64": 1987,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   8.0,
+   6.16,
+   3.92
+  ]
+ },
+ "watermill_t2": {
+  "opaque256": 29516,
+  "opaque64": 1908,
+  "border64": 0.0,
+  "dressed": 4,
+  "bbox": [
+   8.25,
+   9.68,
+   8.01
+  ]
+ },
+ "watermill_t3": {
+  "opaque256": 25315,
+  "opaque64": 1645,
+  "border64": 0.0,
+  "dressed": 10,
+  "bbox": [
+   8.25,
+   9.68,
+   12.09
+  ]
+ },
+ "windmill_t1": {
+  "opaque256": 31134,
+  "opaque64": 2102,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   5.4,
+   5.31,
+   4.52
+  ]
+ },
+ "windmill_t2": {
+  "opaque256": 20051,
+  "opaque64": 1298,
+  "border64": 0.0,
+  "dressed": 5,
+  "bbox": [
+   5.49,
+   5.2,
+   11.69
+  ]
+ },
+ "windmill_t3": {
+  "opaque256": 12944,
+  "opaque64": 855,
+  "border64": 0.0,
+  "dressed": 10,
+  "bbox": [
+   5.65,
+   5.43,
+   17.11
+  ]
+ },
+ "workshop_t1": {
+  "opaque256": 32185,
+  "opaque64": 2164,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   6.34,
+   6.1,
+   4.98
+  ]
+ },
+ "workshop_t2": {
+  "opaque256": 28445,
+  "opaque64": 1840,
+  "border64": 0.0,
+  "dressed": 5,
+  "bbox": [
+   9.72,
+   13.43,
+   7.32
+  ]
+ },
+ "workshop_t3": {
+  "opaque256": 28435,
+  "opaque64": 1847,
+  "border64": 0.0,
+  "dressed": 17,
+  "bbox": [
+   9.95,
+   14.13,
+   13.2
+  ]
+ },
+ "wall_t1": {
+  "opaque256": 28864,
+  "opaque64": 1882,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   1.0,
+   1.0,
+   0.98
+  ]
+ },
+ "wall_t2": {
+  "opaque256": 32340,
+  "opaque64": 2099,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   1.0,
+   1.0,
+   0.95
+  ]
+ },
+ "wall_t3": {
+  "opaque256": 37065,
+  "opaque64": 2377,
+  "border64": 0.0,
+  "dressed": 0,
+  "bbox": [
+   1.0,
+   1.0,
+   1.0
+  ]
  }
 }

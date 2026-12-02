@@ -28396,3 +28396,7 @@ on alternating road sides, offset from lanterns/banners. LOD culled at 80 m, sha
 Called from setup() after _street_banners().
 Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran.
+
+### C-340 | 2026-12-02T13:30:00-06:00
+CONTENT: TAKE THIS NEXT gave P4+P5 (Bank text dict, then Inn/room text dict). lore_lines.json +2 dictionaries (hub_bank_text 28 keys, hub_inn_text 35 keys) + _note_c340. Additive; all 156 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented prices or capacities (tokens {n} {gold} {name} {tier} {item} {used} {cap}). Inn tiers t1 straw to t4 four-post match the inn_room icons. READ BY: hub renderBank / renderInn when wired (dead until wired, on purpose).
+CODE WIRING IMPLIED: hub H100+ bank panel -> hub_bank_text; inn panel -> hub_inn_text (tier_N_name/desc by tier). Dead data +2 until wired.

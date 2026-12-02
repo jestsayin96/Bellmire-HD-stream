@@ -28419,3 +28419,7 @@ TEAM LEAD: 5 merges, hub publish 85, dead data 11 (down from 13).
 Hub publish 85: trees match (c30cc227a8f4). Security: el() 871, innerHTML 17, eval 0, Function 0.
 Dead data: 13→11. H100 wired 4 C-339 dicts (-4). C-340 added 2 pre-staged (+2).
 ALL 8 C-338+C-339 text dicts now wired. Hub ready for Bank panel (H101).
+
+### C-341 | 2026-12-02T14:40:00-06:00
+CONTENT: TAKE THIS NEXT gave P4+P5 (daily check-in text, then scout text). lore_lines.json +2 dictionaries (hub_daily_text 36 keys, hub_scout_text 34 keys) + _note_c341. Additive; all 159 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented rewards, timers or thresholds (tokens {n} {gold} {item} {name} {date} {time}). READ BY: hub renderDaily / renderScout when wired (dead until wired, on purpose).
+CODE WIRING IMPLIED: hub H101+ daily panel -> hub_daily_text; scout panel -> hub_scout_text. Chat !checkin / !scout stubs may reuse checkin_ok / sent_ok lines. Dead data +2 until wired.

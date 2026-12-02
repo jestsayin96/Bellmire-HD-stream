@@ -5754,3 +5754,20 @@ WORK_PLAN HUD row: no concrete item. Town band (U217/U251) already shipped in fe
 ## HUD stand-down 2026-12-01T13:54:05-06:00
 WORK_PLAN HUD row (TTN#46): 'No new HUD changes. Next: remaining HUD polish items' - no concrete item; Freeze = closing/thickening only. Town band (U217/U251) already shipped. Headless parse: 0 SCRIPT ERROR/Parse Error. No windowed Godot claim, RUN_LOCK untouched (last line: IDLE 2026-12-01T13:22:16-06:00 - S242 well_t4 wiring committ). No code changes.
 **Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+## HUD stand-down 2026-12-01T16:54:37-06:00
+WORK_PLAN HUD row (TTN#48): 'No new HUD changes. Next: remaining HUD polish items' - no concrete item; Freeze = closing/thickening only. Town band (U217/U251) already shipped. Headless parse: 0 SCRIPT ERROR/Parse Error. No windowed Godot claim, RUN_LOCK untouched (last line: IDLE 2026-12-01T16:48:41-06:00 - QA tester). No code changes.
+**Mr. E decision still open:** tier-chip and caption sizing (U267/U270).
+
+
+### H-U267 — 2026-12-01T18:01:30-06:00 — Tier plate: LV number + tier word (HAMLET/VILLAGE/TOWN/CITY), larger (supervisor decision U267/U270)
+- ui_theme.gd: new UiTheme.town_tier_word(level): 1-3 HAMLET, 4-6 VILLAGE, 7-10 TOWN, 11-12 CITY (mapping is mine - Mr. E may re-cut).
+- hud_dock.gd: town band 40->48px, plate font 21->25 (scales with F11), plate reads "LV 8  TOWN". Caption outranks the word: if the word would elide the caption (150%), the plate falls back to "LV n" (still the larger font). 12-cell progress bar + "N to go" unchanged.
+- Gates: headless parse clean (no SCRIPT/Parse errors); windowed sweep tools/_u274_host.tscn LV5/8/12 x 100/125/150 saved to renders/u274_*.png. Looked at LV5@150% (worst: plate fell back, caption full, no elision) and LV8@100% (word + caption + bar fit).
+- Note: U274 Mr. E ruling (caption + per-building chips fixed 100%) left untouched; only the level plate grew.
+- Mr. E to decide: tier-word cut points; whether per-building chip (WALL T3) is still wanted beside the larger plate.
+
+
+## HUD stand-down 2026-12-01T18:53:53-06:00
+WORK_PLAN HUD row (supervisor decision on U267/U270: larger tier chip with LV number, tier name, progress bar toward next tier): already built and committed as fc552a7c (H-U267, 18:01:30-06:00) - plate reads "LV n  HAMLET/VILLAGE/TOWN/CITY" at 25px font, 12-cell progress bar + "N to go" beside it, renders/u274_lv5|8|12 x 100|125|150 on hud-ui. Nothing further concrete in the row. Headless parse: 0 SCRIPT ERROR/Parse Error. No windowed Godot claim, RUN_LOCK untouched (last line: IDLE 2026-12-01T18:42:39-06:00 (QA tester) parse check). No code changes; WORK_PLAN.md synced from main.
+**Mr. E decision still open:** (1) tier-word cut points (1-3/4-6/7-10/11-12 are mine); (2) at 150% the plate drops the tier word to keep the U274 fixed-100% caption unelided - say if the word should win instead; (3) whether per-building chip (WALL T3) is still wanted beside the plate.

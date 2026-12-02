@@ -34,7 +34,7 @@ const EXPIRE_S := 600
 const RESULT_MAX := 200
 const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
-const KINDS := ["wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
+const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
@@ -166,6 +166,15 @@ static func clean(v: Variant) -> String:
 ## kind + args -> the chat line the viewer could have typed, or {"refuse": why}.
 static func translate(kind: String, args: Dictionary) -> Dictionary:
     match kind:
+        "enlist":
+            var c := clean(args.get("calling", args.get("class", "")))
+            var p := clean(args.get("people", args.get("race", "")))
+            var parts := PackedStringArray(["!enlist"])
+            if c != "": parts.append(c)
+            if p != "": parts.append(p)
+            return {"line": " ".join(parts)}
+        "hero":
+            return {"line": "!hero"}
         "wear":
             var it := clean(args.get("item", ""))
             return {"line": "!wear " + it} if it != "" else {"refuse": "Name the item to wear."}
@@ -214,10 +223,10 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("refuse"):
         return _v("refused", String(tr["refuse"]))
     var r: Roster = town.get("roster") if town else null
-    if r == null or r.get_hero(uid).is_empty():
-        return _v("refused", "No hero yet - type !enlist in chat first.")
+    if kind != "enlist" and (r == null or r.get_hero(uid).is_empty()):
+        return _v("refused", "No hero yet - enlist first.")
     var display := clean(row.get("viewer_login", ""))
-    if display == "":
+    if display == "" and r != null and not r.get_hero(uid).is_empty():
         display = String(r.get_hero(uid).get("name", ""))
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":

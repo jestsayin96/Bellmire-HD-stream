@@ -28001,6 +28001,17 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
 
+
+---
+
+## U275
+2026-12-01T20:59:49-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - progress bar toward next tier.
+**Finding**: the 12-cell tier bar (earned cells teal, current cell gold by fraction) has been in the Chronicle town band since U217; the WORK_PLAN NEXT line was stale. Remaining gap was the right-end note, "N to go", which never said which level the bar fills toward.
+**What**: hud_dock.gd `_town_band`: note now reads "N to LV n+1" ("TOWN FULL" when maxed, unchanged). 1 line. Name/caption step-down logic already measures the note, so the caption still outranks it.
+**Gates**: headless --quit-after 300: 0 SCRIPT ERROR / Parse Error. Windowed U274 sweep (LV 5/8/12 x 100/125/150%): 9 renders written. Looked at LV8 150% (worst case: long caption, narrowest bar) and LV5 100%: "108 to LV 9" fits, caption intact, bar cells readable. GLB import errors in the sweep log are W2's missing .godot import cache, not script errors.
+**Not mine / for owners**: none. Team lead: please re-point WORK_PLAN HUD NEXT (bar is done).
+
 ### C-326 | 2026-12-01T20:25:12-06:00
 **Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took HUD and hub next items in lane (town growth text).
 - data/lore_lines.json: +growth_progress (HUD tier progress bar copy, toward[11] from growth_tiers names), +hub_party_text (hub inventory/party viewer copy), +_note_c326.
@@ -28025,3 +28036,12 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - data/lore_lines.json: +hub_action_text (group names, status words and hints, buttons, confirm prompts for specialize/respec/reroll/sell, queue-full/sign-in/game-off states, and label/hint/queued/done/refused for every hub_actions.gd KIND plus quest_accept), +_note_c327.
 - All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
 - Wiring: hub reads hub_action_text in place of hardcoded KINDS labels and STATUS_TXT in web/app.js. Nothing wired by content.
+---
+
+## U276 (STAND-DOWN)
+2026-12-01T21:55:36-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - "progress bar toward next tier".
+**Finding**: already shipped. 12-cell tier bar since U217; note reads "N to LV n+1" since U275 (merged TTN#54). The WORK_PLAN HUD NEXT line is stale - team lead please re-point it.
+**Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
+**Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
+**For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.

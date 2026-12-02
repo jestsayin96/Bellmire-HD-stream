@@ -28400,3 +28400,11 @@ _offfloor/_delve_test: game loaded and ran.
 ### C-340 | 2026-12-02T13:30:00-06:00
 CONTENT: TAKE THIS NEXT gave P4+P5 (Bank text dict, then Inn/room text dict). lore_lines.json +2 dictionaries (hub_bank_text 28 keys, hub_inn_text 35 keys) + _note_c340. Additive; all 156 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented prices or capacities (tokens {n} {gold} {name} {tier} {item} {used} {cap}). Inn tiers t1 straw to t4 four-post match the inn_room icons. READ BY: hub renderBank / renderInn when wired (dead until wired, on purpose).
 CODE WIRING IMPLIED: hub H100+ bank panel -> hub_bank_text; inn panel -> hub_inn_text (tier_N_name/desc by tier). Dead data +2 until wired.
+
+
+## U291 HUD stand-down (2 Dec 13:53-13:55 CT)
+- Row: 'show dropped-bag retrieval timer when P3 lands'. dropbag.gd is not tracked in R or W2 - P3 has not landed. Nothing actionable.
+- Standing Order 1 (town level + movement to next tier) is already shipped: U217 band via feed_hud._push_town + UiTheme.town_progress; U251/S204 tier row. No new work found.
+- Headless gate (--quit-after 300, rc 0, 53s): no SCRIPT ERROR/Parse Error in the seven HUD files. Only noise: missing .godot/imported cache for town_*.glb in this worktree (stables/guild) and a town.gd:1679 _show_wall_tier trace (not HUD-owned; town.gd owner).
+- Lock: RUNNING 13:53:57-06:00, IDLE 13:54:50-06:00 (HUD).
+- Open for Mr. E (unchanged): show a growth_progress line in the band?

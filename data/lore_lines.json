@@ -23818,5 +23818,86 @@
     },
     "overlay_idle": "No band below."
   },
-  "_note_c330": "C-330 / hub H87 copy. hub_party_panel_text = copy for the hub Room-tab party management panel (H87): status banner (delving / idle), composition chips, class line, strength bar grades, invite/join/leave form labels and two-press leave, recent-request status badges and lines, plain errors. Tokens: {n} {alive} {total} {class} {name}. READ BY: hub web/app.js partyPanel() when wired (dead until wired, on purpose; the panel currently has its own strings). Additive; hub_party_text untouched. Content worker never touches code. No line states a dungeon floor count."
+  "_note_c330": "C-330 / hub H87 copy. hub_party_panel_text = copy for the hub Room-tab party management panel (H87): status banner (delving / idle), composition chips, class line, strength bar grades, invite/join/leave form labels and two-press leave, recent-request status badges and lines, plain errors. Tokens: {n} {alive} {total} {class} {name}. READ BY: hub web/app.js partyPanel() when wired (dead until wired, on purpose; the panel currently has its own strings). Additive; hub_party_text untouched. Content worker never touches code. No line states a dungeon floor count.",
+  "hub_quest_log_text": {
+    "title": "Your Notes",
+    "subtitle": "The note in your hand, and the ones you have asked for.",
+    "current_title": "In hand",
+    "current_none": "You hold no note.",
+    "current_one": "Your note: {quest}",
+    "current_hint": "One note at a time. Finish it or put it back before you take another.",
+    "board_link": "See the board",
+    "idle_hint": "Enlist a hero first. A hero holds the notes, not the viewer.",
+    "detail_title": "The note",
+    "detail_labels": {
+      "kind": "Kind",
+      "rank": "Rank",
+      "reward": "Pays",
+      "source": "Pinned by",
+      "needs": "Asks for",
+      "level": "Town level {n} or higher"
+    },
+    "source_tags": {
+      "board": "The Guild board",
+      "starter": "The town works"
+    },
+    "category_tags": {
+      "gather": "Gather",
+      "survive": "Survive",
+      "deliver": "Deliver",
+      "slay": "Slay",
+      "town": "Town",
+      "social": "Social"
+    },
+    "rank_names": {
+      "F": "Newcomer",
+      "E": "Hand",
+      "D": "Journeyman",
+      "C": "Proven",
+      "B": "Veteran",
+      "A": "Master",
+      "S": "Legend"
+    },
+    "rank_line": "Rank {rank}, {name}",
+    "reward_bands": {
+      "1": "A few coppers",
+      "2": "A small purse",
+      "3": "A fair purse",
+      "4": "A heavy purse",
+      "5": "A full purse",
+      "6": "A rich purse",
+      "7": "A rich purse and a prize"
+    },
+    "recent_title": "Recent requests",
+    "recent_empty": "No note requests yet.",
+    "status_labels": {
+      "queued": "Queued",
+      "done": "Done",
+      "refused": "Refused",
+      "expired": "Expired"
+    },
+    "request_lines": {
+      "quest_accept": "Take {name}"
+    },
+    "status_lines": {
+      "queued": "With the clerk. The board will say if it holds.",
+      "done": "The clerk signed it over.",
+      "refused": "The clerk would not hand it over.",
+      "expired": "Nobody answered in time. Ask again."
+    },
+    "ledger_title": "Ledger",
+    "ledger_empty": "Nothing in the ledger yet.",
+    "plan_note": "The hub shows the note in hand and your recent requests. Finished notes are not listed here yet.",
+    "errors": {
+      "need_hero": "Enlist first. You have no hero yet.",
+      "already_on": "Already on a quest: {quest}. Finish it or put it back first.",
+      "gone": "That note is no longer on the board.",
+      "fallen": "A fallen hero takes no notes.",
+      "rank_low": "That note is above your rank.",
+      "level_low": "The town is not ready for that one yet.",
+      "desk_closed": "The desk is closed. Try again when it opens."
+    },
+    "overlay_idle": "No note held."
+  },
+  "_note_c331": "C-331 / hub PRIORITY 2 copy. hub_quest_log_text = copy for the hub quest log viewer (current note, note detail labels, recent-request status badges and lines, empty states, plain errors). The game stores only the current quest name per hero (town.gd quest_accept sets hero.quest) and keeps no finished-quest history, so plan_note and ledger_empty say so honestly; no line claims a history exists. Tokens: {quest} {name} {rank} {n}. category_tags and rank letters mirror quest_board (F E D C B A S, bands 1-7 are ladder words only, no coin amounts). READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). Additive; quest_board and hub_text untouched. Content worker never touches code. No line states a dungeon floor count."
 }

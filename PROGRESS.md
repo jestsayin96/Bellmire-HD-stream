@@ -28325,3 +28325,11 @@ _offfloor/_delve_test: game loaded and ran.
 - 2026-12-02 11:30 CT. TAKE THIS NEXT (content) said stand ready, no gaps; standing order 3 applied, took hub copy gap.
 - Added hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text + _note_c338 to data/lore_lines.json (copy for renderLadder/renderRoll/renderBags/renderBands). Additive text insert.
 Files parse; all pre-existing keys byte-identical. No new data file. READ BY: nothing yet; dead until hub wires them (swap inline strings). No dungeon floor count stated.
+
+## U288 (HUD worker, 2026-12-02 10:52-10:54 -06:00) - STOOD DOWN, NO HUD ROW
+WORK_PLAN HUD row: "U287 stood down. No HUD row in tree. Stand ready." Nothing to take.
+Town level + progress display already shipped (UiTheme.town_progress, U242 line). No HUD code changed.
+Headless gate (--quit-after 300): no SCRIPT ERROR / Parse Error in the seven HUD files. Only noise: missing
+.godot/imported .scn for assets/buildings/town_*_t1.glb in this worktree (unimported cache, not a script fault).
+Lock: RUNNING 10:53:10-06:00, IDLE 10:54:03-06:00 (HUD).
+Open for Mr. E (unchanged): show a growth_progress line in the band?

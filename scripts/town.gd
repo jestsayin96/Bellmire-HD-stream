@@ -4699,6 +4699,42 @@ func _qs_available(lvl: int) -> Array:
     out.sort_custom(func(a, b): return int(a["level_req"]) < int(b["level_req"]))
     return out
 
+## S249: hub action queue — quest acceptance. Called by HubActions.decide() for
+## quest_accept rows; there is no !quest chat command (the board is a hub feature).
+## Validates against today's posted quests (by id or title) and starter quests
+## (by id or name). One active quest per hero. Returns "" on no match.
+func quest_accept(uid: String, quest_key: String) -> String:
+    _qb_rotate()
+    var key := quest_key.to_lower().strip_edges()
+    if key == "":
+        return ""
+    # match posted quests by id or title
+    var matched: Dictionary = {}
+    for q: Dictionary in _qb_posted:
+        if String(q.get("id", "")).to_lower() == key or String(q.get("title", "")).to_lower() == key:
+            matched = q
+            break
+    # match starter quests by id or name
+    if matched.is_empty():
+        var lvl := int(economy.town_level) if economy else 1
+        for q: Dictionary in _qs_available(lvl):
+            if String(q.get("id", "")).to_lower() == key or String(q.get("name", "")).to_lower() == key:
+                matched = q
+                break
+    if matched.is_empty():
+        return ""
+    var h := roster.get_hero(uid)
+    if h.is_empty() or not roster.is_alive(uid):
+        return ""
+    if String(h.get("quest", "")) != "":
+        return "Already on a quest: %s. Finish or abandon it first." % String(h.get("quest", ""))
+    var qname := String(matched.get("title", matched.get("name", "")))
+    if qname == "":
+        return ""
+    h["quest"] = qname
+    roster.save_all()
+    return "Took the quest: %s." % qname
+
 const FEST_GAP := 240.0          # a caused festival (not level/gift) needs this quiet first
 const FEST_LEN := {"market": [55.0, 85.0], "raid": [80.0, 110.0], "level": [100.0, 130.0],
     "hero": [70.0, 95.0], "gift": [160.0, 200.0]}

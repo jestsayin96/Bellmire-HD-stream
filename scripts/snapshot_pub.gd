@@ -836,6 +836,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     var mmx := r.mana_max(h)
     row["mana"] = int(floor(clampf(float(h.get("mana", mmx)), 0.0, mmx)))
     row["mana_max"] = int(round(mmx))
+    # S249 (additive): the hero's active quest from the hub quest board, "" when none.
+    row["quest"] = String(h.get("quest", ""))
     # D59 (v4, additive): the rest of H20's sheet, only what the game computes.
     # initiative = the bonus delve.gd/raids.gd add to their d20 (DEX mod);
     # speed = the hero's own move speed in the game (m/s, Roster.speed).

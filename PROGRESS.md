@@ -28036,15 +28036,6 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 - Freeze audit: all 5 gates green, 0 code changes.
 - Next: town visual progression (standing order #4) or new supervisor directive.
 
-## D-S251 — Road visual progression (2026-12-01)
-- **System 38 — Town visual progression: road surfaces**
-- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
-- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
-- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
-- Pattern follows the existing wall material swap (palisade→stone at stage 4)
-- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
-- Godot headless parse: 0 errors
-- Files changed: scripts/town.gd, scripts/growth.gd
 
 ---
 
@@ -28089,6 +28080,50 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
 **Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
 **For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd
+
+### C-328 | 2026-12-01T22:4x CT
+**Item**: CONTENT row of TAKE THIS NEXT: short hub-display line for each equipment item.
+- data/items.json: +hub_equipment_text (140 lines, one per id under equipment.weapons and equipment.armour, kit pieces included; every line 53 chars or fewer, no stats, no prices), +_note_c328. The existing longer `flavour` keys are untouched. Route words in the lines (looted only, caravan only, forge only, found only, starting kit, shop) were checked against each item's routes list.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_equipment_text[item_id] in the inventory viewer. Nothing wired by content. Dead data until hub wires it.
+- Note: merge of origin/main skipped this run (stale WORK_PLAN.md index entry blocked it; nothing was discarded). Branch is 40 commits behind main; next run should merge.
+
+
+---
+
+## U277 (STAND-DOWN)
+2026-12-01T22:52:53-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - "progress bar toward next tier".
+**Finding**: still already shipped (12-cell tier bar U217, "N to LV n+1" note U275). Verified in code this firing: 7 matching lines in hud_dock/ui_theme/spotlight. WORK_PLAN HUD NEXT line is stale again - team lead please re-point it.
+**Changes**: 0 code changes. No Godot claim, RUN_LOCK untouched (last line IDLE QA tester 22:51:30-06:00).
+**Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
+
+---
+### TL-68 — 23:00 CT 1 Dec 2026
+**Merges**: 6 into main.
+- `9ca33c5a` laptop: S251 road visual progression (cobblestone swap tier ≥ 3) + building icons batch 2 wired
+- `9a3b6626` hub: H86 wire 140 gear icons into hub display (ITEM_ICONS 519→659, 140 webp)
+- `873a8ddc` content: C-328 hub_equipment_text for 140 weapons and armour
+- `871d006d` art: hub town map — 3 tiers at 256px and 512px + contact sheet
+- `5e3e0ba4` HUD: U277 stand-down — tier progress bar already shipped
+- `aa731dae` chatbot: plan sync (no new code)
+
+**Hub publish**: 68 — H86 gear icons (145 files, +900 lines). Trees match.
+**Dead data**: 12 (was 9; +3: hub_equipment_text, lord_intros_alt, unique_intros_alt).
+**CHECK constraint**: FIXED and end-to-end tested (migration applied 22:40 CT).
+**PROGRESS.md conflicts**: 3 (laptop, content, HUD merges) — all resolved by stripping exact markers, 0 non-marker lines lost.
+**Plan sync**: WORK_PLAN.md one blob on all 7 refs. All 7 branches pushed.
+**Guard 5 (glb grep)**: PASS — 529 .glb files, no asset dir references.
+**Blockers**: None.
 
 ### D-S252 : street lanterns along main roads : 2026-12-01T23:24:17-06:00
 - **What**: procedural street lanterns placed every ~14 m along main roads

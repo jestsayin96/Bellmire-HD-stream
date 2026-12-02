@@ -1,12 +1,6 @@
 {
- "conflicts": [
-  {
-   "dropped": "ring/scarglass_ring",
-   "kept": "ring/scar_ring",
-   "name": "Scarglass Ring"
-  }
- ],
- "count": 520,
+ "conflicts": [],
+ "count": 660,
  "files": [
   {
    "bytes": 9026,
@@ -211,6 +205,138 @@
   {
    "bytes": 9736,
    "path": "amulet/weirkeep_amulet.webp"
+  },
+  {
+   "bytes": 5430,
+   "path": "armour/a_bellwright_mail.webp"
+  },
+  {
+   "bytes": 5354,
+   "path": "armour/a_dragonsilk_robe.webp"
+  },
+  {
+   "bytes": 5680,
+   "path": "armour/a_dragontooth_hauberk.webp"
+  },
+  {
+   "bytes": 5574,
+   "path": "armour/a_emberleather.webp"
+  },
+  {
+   "bytes": 5966,
+   "path": "armour/a_ferryman_plate.webp"
+  },
+  {
+   "bytes": 4892,
+   "path": "armour/a_ford_leathers.webp"
+  },
+  {
+   "bytes": 5036,
+   "path": "armour/a_guild_vestments.webp"
+  },
+  {
+   "bytes": 5434,
+   "path": "armour/a_kit_barbarian.webp"
+  },
+  {
+   "bytes": 5618,
+   "path": "armour/a_kit_bard.webp"
+  },
+  {
+   "bytes": 4876,
+   "path": "armour/a_kit_cleric.webp"
+  },
+  {
+   "bytes": 4804,
+   "path": "armour/a_kit_druid.webp"
+  },
+  {
+   "bytes": 5088,
+   "path": "armour/a_kit_duelist.webp"
+  },
+  {
+   "bytes": 5344,
+   "path": "armour/a_kit_knight.webp"
+  },
+  {
+   "bytes": 4876,
+   "path": "armour/a_kit_mage.webp"
+  },
+  {
+   "bytes": 5448,
+   "path": "armour/a_kit_monk.webp"
+  },
+  {
+   "bytes": 4240,
+   "path": "armour/a_kit_necromancer.webp"
+  },
+  {
+   "bytes": 5582,
+   "path": "armour/a_kit_paladin.webp"
+  },
+  {
+   "bytes": 5412,
+   "path": "armour/a_kit_ranger.webp"
+  },
+  {
+   "bytes": 4690,
+   "path": "armour/a_kit_rogue.webp"
+  },
+  {
+   "bytes": 4938,
+   "path": "armour/a_kit_sage.webp"
+  },
+  {
+   "bytes": 5194,
+   "path": "armour/a_kit_warden.webp"
+  },
+  {
+   "bytes": 4654,
+   "path": "armour/a_kit_warlock.webp"
+  },
+  {
+   "bytes": 5520,
+   "path": "armour/a_militia_hauberk.webp"
+  },
+  {
+   "bytes": 5246,
+   "path": "armour/a_padded_gambeson.webp"
+  },
+  {
+   "bytes": 5984,
+   "path": "armour/a_plate_of_the_wall.webp"
+  },
+  {
+   "bytes": 4824,
+   "path": "armour/a_reed_robe.webp"
+  },
+  {
+   "bytes": 5322,
+   "path": "armour/a_runed_vestment.webp"
+  },
+  {
+   "bytes": 5668,
+   "path": "armour/a_scarwoven_hauberk.webp"
+  },
+  {
+   "bytes": 5274,
+   "path": "armour/a_seamwoven_vestment.webp"
+  },
+  {
+   "bytes": 5464,
+   "path": "armour/a_studded_brigandine.webp"
+  },
+  {
+   "bytes": 5158,
+   "path": "armour/a_tanners_jerkin.webp"
+  },
+  {
+   "bytes": 6030,
+   "path": "armour/a_warded_plate_a.webp"
+  },
+  {
+   "bytes": 5432,
+   "path": "armour/a_wyrmhide_coat.webp"
   },
   {
    "bytes": 2078,
@@ -2087,25 +2213,460 @@
   {
    "bytes": 6726,
    "path": "ring/wellhead_ring.webp"
+  },
+  {
+   "bytes": 4452,
+   "path": "weapons/w_arcane_almoners_mace.webp"
+  },
+  {
+   "bytes": 3730,
+   "path": "weapons/w_arcane_ashdrake_rod.webp"
+  },
+  {
+   "bytes": 3678,
+   "path": "weapons/w_arcane_ashen_staff.webp"
+  },
+  {
+   "bytes": 4384,
+   "path": "weapons/w_arcane_bellfounder_mace.webp"
+  },
+  {
+   "bytes": 3682,
+   "path": "weapons/w_arcane_bellglass_staff.webp"
+  },
+  {
+   "bytes": 3732,
+   "path": "weapons/w_arcane_coldflame_wand.webp"
+  },
+  {
+   "bytes": 4328,
+   "path": "weapons/w_arcane_dragontooth_mace.webp"
+  },
+  {
+   "bytes": 4224,
+   "path": "weapons/w_arcane_dragontooth_staff.webp"
+  },
+  {
+   "bytes": 3372,
+   "path": "weapons/w_arcane_emberwand.webp"
+  },
+  {
+   "bytes": 3404,
+   "path": "weapons/w_arcane_ferryman_wand.webp"
+  },
+  {
+   "bytes": 3354,
+   "path": "weapons/w_arcane_hazel_wand.webp"
+  },
+  {
+   "bytes": 4214,
+   "path": "weapons/w_arcane_lamp_chased_mace.webp"
+  },
+  {
+   "bytes": 3308,
+   "path": "weapons/w_arcane_lamplighter_staff.webp"
+  },
+  {
+   "bytes": 3452,
+   "path": "weapons/w_arcane_reed_wand.webp"
+  },
+  {
+   "bytes": 4190,
+   "path": "weapons/w_arcane_rune_banded_mace.webp"
+  },
+  {
+   "bytes": 3882,
+   "path": "weapons/w_arcane_runewrapped_staff.webp"
+  },
+  {
+   "bytes": 3882,
+   "path": "weapons/w_arcane_scarlamp_staff.webp"
+  },
+  {
+   "bytes": 3834,
+   "path": "weapons/w_arcane_scarwand.webp"
+  },
+  {
+   "bytes": 4396,
+   "path": "weapons/w_arcane_seam_staff.webp"
+  },
+  {
+   "bytes": 3308,
+   "path": "weapons/w_arcane_shepherd_staff.webp"
+  },
+  {
+   "bytes": 3382,
+   "path": "weapons/w_arcane_tallow_rod.webp"
+  },
+  {
+   "bytes": 4488,
+   "path": "weapons/w_arcane_vestry_mace.webp"
+  },
+  {
+   "bytes": 3322,
+   "path": "weapons/w_arcane_walking_staff.webp"
+  },
+  {
+   "bytes": 4804,
+   "path": "weapons/w_axe_ashmaul.webp"
+  },
+  {
+   "bytes": 4446,
+   "path": "weapons/w_axe_bearded_greataxe.webp"
+  },
+  {
+   "bytes": 4930,
+   "path": "weapons/w_axe_bellyard_greataxe.webp"
+  },
+  {
+   "bytes": 4006,
+   "path": "weapons/w_axe_charcoal_greataxe.webp"
+  },
+  {
+   "bytes": 4902,
+   "path": "weapons/w_axe_dragontooth_axe.webp"
+  },
+  {
+   "bytes": 5462,
+   "path": "weapons/w_axe_emberhaft.webp"
+  },
+  {
+   "bytes": 4258,
+   "path": "weapons/w_axe_ferrywarden.webp"
+  },
+  {
+   "bytes": 5506,
+   "path": "weapons/w_axe_gutterlord.webp"
+  },
+  {
+   "bytes": 4244,
+   "path": "weapons/w_axe_hewers_axe.webp"
+  },
+  {
+   "bytes": 5096,
+   "path": "weapons/w_axe_lamp_etched_greataxe.webp"
+  },
+  {
+   "bytes": 5576,
+   "path": "weapons/w_axe_millstone_axe.webp"
+  },
+  {
+   "bytes": 5544,
+   "path": "weapons/w_axe_runed_hewer.webp"
+  },
+  {
+   "bytes": 6068,
+   "path": "weapons/w_axe_scarcleaver.webp"
+  },
+  {
+   "bytes": 6118,
+   "path": "weapons/w_axe_seamsplitter.webp"
+  },
+  {
+   "bytes": 3746,
+   "path": "weapons/w_axe_toll_cleaver.webp"
+  },
+  {
+   "bytes": 5448,
+   "path": "weapons/w_axe_wallbreaker.webp"
+  },
+  {
+   "bytes": 3736,
+   "path": "weapons/w_axe_woodsman.webp"
+  },
+  {
+   "bytes": 3962,
+   "path": "weapons/w_axe_woodyard_greataxe.webp"
+  },
+  {
+   "bytes": 4906,
+   "path": "weapons/w_axe_wyrmsplitter.webp"
+  },
+  {
+   "bytes": 3308,
+   "path": "weapons/w_blade_ashdrake.webp"
+  },
+  {
+   "bytes": 4074,
+   "path": "weapons/w_blade_bellsteel_knife.webp"
+  },
+  {
+   "bytes": 4076,
+   "path": "weapons/w_blade_bellwright.webp"
+  },
+  {
+   "bytes": 3732,
+   "path": "weapons/w_blade_chandler_wick_knife.webp"
+  },
+  {
+   "bytes": 3354,
+   "path": "weapons/w_blade_coldbrand.webp"
+  },
+  {
+   "bytes": 3314,
+   "path": "weapons/w_blade_emberline.webp"
+  },
+  {
+   "bytes": 3296,
+   "path": "weapons/w_blade_ferryman_rune.webp"
+  },
+  {
+   "bytes": 3058,
+   "path": "weapons/w_blade_fishwife_knife.webp"
+  },
+  {
+   "bytes": 4144,
+   "path": "weapons/w_blade_ford_cutlass.webp"
+  },
+  {
+   "bytes": 3784,
+   "path": "weapons/w_blade_guild_stamped_dagger.webp"
+  },
+  {
+   "bytes": 4290,
+   "path": "weapons/w_blade_guildmarked.webp"
+  },
+  {
+   "bytes": 4082,
+   "path": "weapons/w_blade_heron_fold.webp"
+  },
+  {
+   "bytes": 4134,
+   "path": "weapons/w_blade_ironmonger.webp"
+  },
+  {
+   "bytes": 4114,
+   "path": "weapons/w_blade_lamp_etched_dagger.webp"
+  },
+  {
+   "bytes": 3316,
+   "path": "weapons/w_blade_lamplit.webp"
+  },
+  {
+   "bytes": 4152,
+   "path": "weapons/w_blade_militia_sabre.webp"
+  },
+  {
+   "bytes": 3216,
+   "path": "weapons/w_blade_ropecutter_knife.webp"
+  },
+  {
+   "bytes": 3970,
+   "path": "weapons/w_blade_sallow_gate_dagger.webp"
+  },
+  {
+   "bytes": 4626,
+   "path": "weapons/w_blade_scarfang.webp"
+  },
+  {
+   "bytes": 4130,
+   "path": "weapons/w_blade_seam_parting_dagger.webp"
+  },
+  {
+   "bytes": 4640,
+   "path": "weapons/w_blade_seamedge.webp"
+  },
+  {
+   "bytes": 3944,
+   "path": "weapons/w_blade_stitchwound.webp"
+  },
+  {
+   "bytes": 4238,
+   "path": "weapons/w_blade_stonewick.webp"
+  },
+  {
+   "bytes": 3520,
+   "path": "weapons/w_blade_sunderfang.webp"
+  },
+  {
+   "bytes": 3066,
+   "path": "weapons/w_blade_watchman_dagger.webp"
+  },
+  {
+   "bytes": 3316,
+   "path": "weapons/w_blade_wyrmfang.webp"
+  },
+  {
+   "bytes": 3734,
+   "path": "weapons/w_kit_barbarian.webp"
+  },
+  {
+   "bytes": 3132,
+   "path": "weapons/w_kit_bard.webp"
+  },
+  {
+   "bytes": 4496,
+   "path": "weapons/w_kit_cleric.webp"
+  },
+  {
+   "bytes": 3292,
+   "path": "weapons/w_kit_druid.webp"
+  },
+  {
+   "bytes": 4202,
+   "path": "weapons/w_kit_duelist.webp"
+  },
+  {
+   "bytes": 4164,
+   "path": "weapons/w_kit_knight.webp"
+  },
+  {
+   "bytes": 3360,
+   "path": "weapons/w_kit_mage.webp"
+  },
+  {
+   "bytes": 3304,
+   "path": "weapons/w_kit_monk.webp"
+  },
+  {
+   "bytes": 3314,
+   "path": "weapons/w_kit_necromancer.webp"
+  },
+  {
+   "bytes": 4146,
+   "path": "weapons/w_kit_paladin.webp"
+  },
+  {
+   "bytes": 6418,
+   "path": "weapons/w_kit_ranger.webp"
+  },
+  {
+   "bytes": 3062,
+   "path": "weapons/w_kit_rogue.webp"
+  },
+  {
+   "bytes": 3322,
+   "path": "weapons/w_kit_sage.webp"
+  },
+  {
+   "bytes": 4168,
+   "path": "weapons/w_kit_warden.webp"
+  },
+  {
+   "bytes": 3364,
+   "path": "weapons/w_kit_warlock.webp"
+  },
+  {
+   "bytes": 3660,
+   "path": "weapons/w_open_banded_staff.webp"
+  },
+  {
+   "bytes": 4934,
+   "path": "weapons/w_open_coldfist_wraps.webp"
+  },
+  {
+   "bytes": 4078,
+   "path": "weapons/w_open_dragontooth_staff_open.webp"
+  },
+  {
+   "bytes": 3908,
+   "path": "weapons/w_open_emberstaff.webp"
+  },
+  {
+   "bytes": 4718,
+   "path": "weapons/w_open_ferry_knuckles.webp"
+  },
+  {
+   "bytes": 4366,
+   "path": "weapons/w_open_hand_wraps.webp"
+  },
+  {
+   "bytes": 4856,
+   "path": "weapons/w_open_runed_wraps.webp"
+  },
+  {
+   "bytes": 4338,
+   "path": "weapons/w_open_scarstaff_open.webp"
+  },
+  {
+   "bytes": 3314,
+   "path": "weapons/w_open_walking_quarterstaff.webp"
+  },
+  {
+   "bytes": 3846,
+   "path": "weapons/w_ranged_ashbolt_great.webp"
+  },
+  {
+   "bytes": 5426,
+   "path": "weapons/w_ranged_dragontooth_arbalest.webp"
+  },
+  {
+   "bytes": 5742,
+   "path": "weapons/w_ranged_emberbolt.webp"
+  },
+  {
+   "bytes": 5750,
+   "path": "weapons/w_ranged_ferryman_bow.webp"
+  },
+  {
+   "bytes": 6404,
+   "path": "weapons/w_ranged_ford_stalker.webp"
+  },
+  {
+   "bytes": 5414,
+   "path": "weapons/w_ranged_guild_arbalest.webp"
+  },
+  {
+   "bytes": 6432,
+   "path": "weapons/w_ranged_hunters_crossbow.webp"
+  },
+  {
+   "bytes": 6432,
+   "path": "weapons/w_ranged_lookout_arbalest.webp"
+  },
+  {
+   "bytes": 3780,
+   "path": "weapons/w_ranged_reedcutter.webp"
+  },
+  {
+   "bytes": 5774,
+   "path": "weapons/w_ranged_runed_arbalest.webp"
+  },
+  {
+   "bytes": 3806,
+   "path": "weapons/w_ranged_scarbow.webp"
+  },
+  {
+   "bytes": 3812,
+   "path": "weapons/w_ranged_seamstring.webp"
+  },
+  {
+   "bytes": 5398,
+   "path": "weapons/w_ranged_twin_stave.webp"
+  },
+  {
+   "bytes": 3718,
+   "path": "weapons/w_ranged_warrens_thrum.webp"
+  },
+  {
+   "bytes": 3880,
+   "path": "weapons/w_ranged_wyrmstring.webp"
   }
  ],
  "format": "webp",
- "named": 519,
+ "named": 659,
  "names": {
+  "almoner's mace": "weapons/w_arcane_almoners_mace",
   "amulet of the measure": "amulet/measure_amulet",
   "apothecary banner (green)": "banner/banner_apothecary",
   "apothecary's cap": "hat/apothecary_cap",
   "apothecary's gloves": "gloves/physic_gloves",
+  "apprentice's threadbare robe": "armour/a_kit_mage",
   "architect's banner": "banner/banner_architect",
   "architect's hat": "hat/architect_hat",
   "architect's ring": "ring/architect_ring",
   "armourer's gauntlets": "gloves/armourer_gloves",
   "armourer's visor": "hat/armourer_visor",
   "armourers' banner": "banner/banner_armourer",
+  "ash-bolt greatbow": "weapons/w_ranged_ashbolt_great",
+  "ash-drake's rod": "weapons/w_arcane_ashdrake_rod",
+  "ash-maul greataxe": "weapons/w_axe_ashmaul",
   "ash-wood circlet": "hat/crown_of_ash",
+  "ashen staff": "weapons/w_arcane_ashen_staff",
   "ashfoot's boots": "boots/ashfoot_boots",
   "backstair cloak": "cloak/backstair_cloak",
   "baker's mitts": "gloves/baker_mitts",
+  "banded quarterstaff": "weapons/w_open_banded_staff",
   "barracks banner": "banner/banner_barracks",
   "barracks boots": "boots/barracks_boots",
   "barracks cap": "hat/barracks_cap",
@@ -2113,17 +2674,25 @@
   "barracks watch-cloak": "cloak/barracks_cloak",
   "beadle's hat": "hat/beadle_hat",
   "beadle's ring": "ring/beadle_ring",
+  "bearded greataxe": "weapons/w_axe_bearded_greataxe",
   "beekeeper's veil": "hat/beekeepers_veil",
   "beeswax gloves": "gloves/beeswax_gloves",
+  "bell-founder's mace": "weapons/w_arcane_bellfounder_mace",
   "bell-ringer's gloves": "gloves/bellringer_gloves",
   "bell-ringer's hat": "hat/bell_ringer_hat",
   "bell-ringer's mitts": "gloves/bellringer_mitts",
+  "bell-yard greataxe": "weapons/w_axe_bellyard_greataxe",
   "bellfounder's coif": "hat/bellfounder_coif",
   "bellfounder's ring": "ring/bellfounder_ring",
   "bellfounders' banner (bronze)": "banner/banner_bellfounder",
+  "bellglass staff": "weapons/w_arcane_bellglass_staff",
   "bellmire felt": "hat/bellmire_felt",
   "bellringer's coif": "hat/bell_coif",
   "bellringer's wraps": "gloves/bellrope_wraps",
+  "bellsteel knife": "weapons/w_blade_bellsteel_knife",
+  "bellwright's falchion": "weapons/w_blade_bellwright",
+  "bellwright's mail": "armour/a_bellwright_mail",
+  "black mourning robes": "armour/a_kit_necromancer",
   "blightward charm": "amulet/blight_charm",
   "boatwright's charm": "amulet/boatwright_amulet",
   "bodger's gloves": "gloves/bodger_gloves",
@@ -2131,9 +2700,11 @@
   "bodgers' banner": "banner/banner_bodger",
   "bolter's boots": "boots/bolter_boots",
   "boots of the west road": "boots/road_boots",
+  "borrowed rapier": "weapons/w_kit_duelist",
   "bowyer's cap": "hat/bowyer_cap",
   "bowyer's shoulder-cloak": "cloak/bowyer_cloak",
   "bowyer's wraps": "gloves/bowyer_wraps",
+  "bramble-woven cloak": "armour/a_kit_druid",
   "brewster's banner": "banner/banner_brewster",
   "brewster's charm": "amulet/brewster_amulet",
   "brewster's coif": "hat/brewster_coif",
@@ -2164,10 +2735,12 @@
   "chalkline banner (white)": "banner/banner_chalk",
   "chalkline gloves": "gloves/chalkline_gloves",
   "chandler's amulet": "amulet/chandler_amulet",
+  "chandler's wick-knife": "weapons/w_blade_chandler_wick_knife",
   "chapel bell banner": "banner/banner_chapel_bell",
   "chapel candle amulet": "amulet/chapel_amulet",
   "chapel clogs": "boots/chapel_clogs",
   "chapman's charm": "amulet/chapman_amulet",
+  "charcoal-burner's greataxe": "weapons/w_axe_charcoal_greataxe",
   "chronicle banner (ink)": "banner/banner_chronicle",
   "chronicler's cap": "hat/chronicle_cap",
   "chronicler's cloak": "cloak/chronicle_cloak",
@@ -2181,6 +2754,9 @@
   "cold-forge banner (char)": "banner/banner_coldforge",
   "cold-forge mask": "hat/coldforge_mask",
   "cold-forge mitts": "gloves/coldforge_mitts",
+  "cold-white brand": "weapons/w_blade_coldbrand",
+  "cold-white wraps": "weapons/w_open_coldfist_wraps",
+  "coldflame wand": "weapons/w_arcane_coldflame_wand",
   "collier's band": "ring/collier_ring",
   "collier's banner": "banner/banner_collier",
   "collier's hood": "hat/collier_hood",
@@ -2213,6 +2789,7 @@
   "cutler's ring": "ring/cutler_ring",
   "cutler's visor": "hat/cutler_visor",
   "cutlers' banner": "banner/banner_cutler",
+  "dark wool cloak and tunic": "armour/a_kit_rogue",
   "dauber's boots": "boots/dauber_boots",
   "deep-lamp amulet": "amulet/deeplamp_amulet",
   "deepwarden's cloak": "cloak/deep_cloak",
@@ -2222,6 +2799,13 @@
   "doorkeeper's amulet": "amulet/doorkeep_amulet",
   "doorkeeper's band": "ring/doorkeeper_ring",
   "doorkeeper's helm": "hat/doorkeeper_helm",
+  "dragonsilk robe": "armour/a_dragonsilk_robe",
+  "dragontooth arbalest": "weapons/w_ranged_dragontooth_arbalest",
+  "dragontooth axe": "weapons/w_axe_dragontooth_axe",
+  "dragontooth hauberk": "armour/a_dragontooth_hauberk",
+  "dragontooth mace": "weapons/w_arcane_dragontooth_mace",
+  "dragontooth quarterstaff": "weapons/w_open_dragontooth_staff_open",
+  "dragontooth staff": "weapons/w_arcane_dragontooth_staff",
   "drover's boots": "boots/drover_boots",
   "drover's flat cap": "hat/drover_cap",
   "drover's spurs": "boots/drover_spurs",
@@ -2229,6 +2813,12 @@
   "e3po's standard (guard blue)": "banner/banner_e3po",
   "eeler's cap": "hat/eeler_cap",
   "eeler's waders": "boots/eeler_boots",
+  "emberbolt crossbow": "weapons/w_ranged_emberbolt",
+  "emberhaft": "weapons/w_axe_emberhaft",
+  "emberleather coat": "armour/a_emberleather",
+  "emberline sword": "weapons/w_blade_emberline",
+  "emberstaff quarterstaff": "weapons/w_open_emberstaff",
+  "emberwand": "weapons/w_arcane_emberwand",
   "falconer's hood": "hat/falconer_hood",
   "falconer's vervel": "amulet/falconer_amulet",
   "falconers' banner": "banner/banner_falconer",
@@ -2240,19 +2830,27 @@
   "feast-night cloak": "cloak/feast_cloak",
   "feathered cap": "hat/feather_cap",
   "fen-strider's boots": "boots/fen_boots",
+  "fencing shirt and waistcoat": "armour/a_kit_duelist",
   "fenwalker's hood": "hat/fen_hood",
   "ferry banner": "banner/banner_ferry",
   "ferrybell amulet": "amulet/ferrybell_amulet",
   "ferrybell circlet": "hat/ferrybell_circlet",
+  "ferryman's heavy crossbow": "weapons/w_ranged_ferryman_bow",
   "ferryman's hood": "hat/ferry_hood",
+  "ferryman's plate": "armour/a_ferryman_plate",
   "ferryman's ring": "ring/ferryman_ring",
+  "ferryman's rune-blade": "weapons/w_blade_ferryman_rune",
+  "ferryman's wand": "weapons/w_arcane_ferryman_wand",
   "ferrystep boots": "boots/ferrystep_boots",
+  "ferrywarden's axe": "weapons/w_axe_ferrywarden",
+  "ferrywatch knuckles": "weapons/w_open_ferry_knuckles",
   "ferrywife's locket": "amulet/ferry_locket",
   "festival garland": "hat/festival_garland",
   "first light boots": "boots/firstlight_boots",
   "first light circlet": "hat/firstlight_circlet",
   "first wall banner": "banner/banner_wall_first",
   "fisher's oilskin hood": "hat/fisher_hood",
+  "fishwife's knife": "weapons/w_blade_fishwife_knife",
   "flask-count banner": "banner/banner_flask_count",
   "flask-count pendant": "amulet/flask_amulet",
   "flask-counter's amulet": "amulet/flaskcount_amulet",
@@ -2269,6 +2867,9 @@
   "ford banner (river)": "banner/banner_ford",
   "ford circlet": "hat/ford_circlet",
   "ford crossing banner": "banner/banner_ford_crossing",
+  "ford cutlass": "weapons/w_blade_ford_cutlass",
+  "ford leathers": "armour/a_ford_leathers",
+  "ford-stalker's crossbow": "weapons/w_ranged_ford_stalker",
   "ford-wader's boots": "boots/ford_boots",
   "ford-wader's hat": "hat/ford_wader_hat",
   "ford-wader's tarred boots": "boots/fordwader_boots",
@@ -2282,6 +2883,7 @@
   "gaoler's keyring": "amulet/gaoler_amulet",
   "garrison banner (steel)": "banner/banner_garrison",
   "gatehouse whistle": "amulet/gate_whistle",
+  "gatekeeper's hatchet": "weapons/w_kit_warden",
   "gatewarden's boots": "boots/gate_boots",
   "glazier's gloves": "gloves/glazier_gloves",
   "glazier's visor": "hat/glazier_visor",
@@ -2291,35 +2893,51 @@
   "grainmeasurer's hat": "hat/grainmeasure_hat",
   "grainward amulet": "amulet/grainward_amulet",
   "grainward charm": "amulet/grain_amulet",
+  "grave-wood stick": "weapons/w_kit_necromancer",
   "gravewyrm helm": "hat/gravewyrm_helm",
   "gravewyrm hide cloak": "cloak/gravewyrm_cloak",
   "grinning carp charm": "amulet/carp_charm",
   "grubmother banner (pale)": "banner/banner_grubmother",
   "guard's helm": "hat/guard_helm",
+  "guild arbalest": "weapons/w_ranged_guild_arbalest",
   "guild banner (grey)": "banner/banner_guild",
   "guild cloak": "cloak/guild_cloak",
   "guild hood": "hat/guild_hood",
   "guild post banner": "banner/banner_guild_post",
   "guild scribe's seal": "amulet/scribe_amulet",
+  "guild vestments": "armour/a_guild_vestments",
+  "guild-marked longsword": "weapons/w_blade_guildmarked",
+  "guild-stamped dagger": "weapons/w_blade_guild_stamped_dagger",
+  "gutterlord's axe": "weapons/w_axe_gutterlord",
   "harvest crown": "hat/harvest_crown",
   "harvest gloves": "gloves/harvest_gloves",
   "harvest-cart banner": "banner/banner_harvest_cart",
   "harvest-saved banner": "banner/banner_harvest",
   "hayward's boots": "boots/hayward_boots",
+  "hazel gnarlstick": "weapons/w_kit_druid",
+  "hazel wand": "weapons/w_arcane_hazel_wand",
   "hearthstone amulet": "amulet/hearth_amulet",
   "hearthwarden's hat": "hat/hearthwarden_hat",
   "hearthwarden's ring": "ring/hearth_ring",
+  "hedge-witch's staff": "weapons/w_arcane_walking_staff",
   "hedgeward's cloak": "cloak/hedgeward_cloak",
   "hero-home banner": "banner/banner_hero_home",
+  "heron-folded blade": "weapons/w_blade_heron_fold",
+  "hewer's axe": "weapons/w_axe_hewers_axe",
+  "hide scraps": "armour/a_kit_barbarian",
   "hollowbone ring": "ring/hollow_ring",
   "homecomer's boots": "boots/hero_home_boots",
   "homes banner (green)": "banner/banner_green",
   "horner's hood": "hat/horner_hood",
   "horner's pendant": "amulet/horner_amulet",
   "horners' banner": "banner/banner_horner",
+  "hunter's crossbow": "weapons/w_ranged_hunters_crossbow",
+  "hunting crossbow": "weapons/w_kit_ranger",
   "hurdler's cap": "hat/hurdler_cap",
   "hurdler's cloak": "cloak/hurdler_cloak",
   "hurdlers' banner": "banner/banner_hurdler",
+  "ink-stained wand": "weapons/w_kit_mage",
+  "ironmonger's blade": "weapons/w_blade_ironmonger",
   "joiner's cap": "hat/joiner_cap",
   "joiner's gloves": "gloves/joiner_gloves",
   "joiners' banner": "banner/banner_joiner",
@@ -2329,10 +2947,15 @@
   "kindling amulet": "amulet/kindling_amulet",
   "kindling banner (first-beam gold)": "banner/banner_kindling",
   "kindling crown": "hat/kindling_crown",
+  "lamp-chased mace": "weapons/w_arcane_lamp_chased_mace",
+  "lamp-etched dagger": "weapons/w_blade_lamp_etched_dagger",
+  "lamp-etched greataxe": "weapons/w_axe_lamp_etched_greataxe",
   "lampfast ring": "ring/lampfast_ring",
   "lamplight banner (amber)": "banner/banner_lamplight",
   "lamplighter's amulet": "amulet/lamplight_amulet",
   "lamplighter's cloak": "cloak/lamp_cloak",
+  "lamplighter's staff": "weapons/w_arcane_lamplighter_staff",
+  "lamplit runeblade": "weapons/w_blade_lamplit",
   "lampwright's cap": "hat/lampwright_cap",
   "lampwright's ring": "ring/lampwright_ring",
   "lanternman's amulet": "amulet/lanternman_amulet",
@@ -2356,6 +2979,7 @@
   "long count banner (iron)": "banner/banner_longcount",
   "long count boots": "boots/longcount_boots",
   "long count hood": "hat/longcount_hood",
+  "lookout's light arbalest": "weapons/w_ranged_lookout_arbalest",
   "lord-felled banner": "banner/banner_lord_felled",
   "lorimer's cap": "hat/lorimer_cap",
   "lorimer's ring": "ring/lorimer_ring",
@@ -2377,18 +3001,23 @@
   "mender's coif": "hat/mender_coif",
   "mender's wraps": "gloves/mender_wraps",
   "menders' banner (pale green)": "banner/banner_mender",
+  "militia hauberk": "armour/a_militia_hauberk",
+  "militia sabre": "weapons/w_blade_militia_sabre",
   "mill banner (wheat)": "banner/banner_mill",
   "miller's cap": "hat/miller_cap",
   "miller's clogs": "boots/miller_clogs",
   "miller's felt": "hat/miller_felt",
   "millhand's mitts": "gloves/mill_mitts",
   "millrace boots": "boots/millrace_boots",
+  "millstone axe": "weapons/w_axe_millstone_axe",
   "millwright's amulet": "amulet/millwright_amulet",
   "millwright's cap": "hat/millwright_cap",
   "miner's grips": "gloves/miner_grips",
   "mire hood": "hat/mire_hood",
   "mire-walker's cloak": "cloak/mire_cloak",
   "mortarman's gloves": "gloves/mortar_gloves",
+  "mossy hunting leathers": "armour/a_kit_ranger",
+  "motley jerkin": "armour/a_kit_bard",
   "mourncoil banner": "banner/banner_mourncoil",
   "mourncoil scale": "amulet/mourncoil_amulet",
   "mourner's black veil": "hat/mourners_black_veil",
@@ -2406,6 +3035,7 @@
   "ninth bell banner (bronze)": "banner/banner_ninthbell",
   "ninth bell coif": "hat/ninthbell_coif",
   "oar-maker's boots": "boots/oarmaker_boots",
+  "oath-sworn longsword": "weapons/w_kit_paladin",
   "oathkeeper's amulet": "amulet/oath_amulet",
   "oathkeeper's ring": "ring/oath_ring",
   "orchard banner": "banner/banner_orchard",
@@ -2418,11 +3048,18 @@
   "ossuary circlet": "hat/ossuary_circlet",
   "ossuary mantle": "cloak/ossuary_cloak",
   "ostler's amulet": "amulet/ostler_amulet",
+  "pact-scratched wand": "weapons/w_kit_warlock",
+  "padded gambeson": "armour/a_padded_gambeson",
   "pale duchess's gloves": "gloves/duchess_gloves",
   "pale veil": "hat/pale_veil",
+  "parish iron mace": "weapons/w_kit_cleric",
+  "parish vestments": "armour/a_kit_cleric",
+  "patched gambeson": "armour/a_kit_knight",
+  "patchwork cloak": "armour/a_kit_warlock",
   "paver's boots": "boots/pavers_boots",
   "paver's cap": "hat/paver_cap",
   "pavers' banner (stone)": "banner/banner_paver",
+  "pawn-shop shortknife": "weapons/w_kit_rogue",
   "peat-cutter's cloak": "cloak/turbary_cloak",
   "peat-cutter's hood": "hat/turbary_hood",
   "pewterer's cap": "hat/pewterer_cap",
@@ -2431,8 +3068,10 @@
   "pickman's gloves": "gloves/pick_gloves",
   "pieman's banner": "banner/banner_pieman",
   "pieman's hood": "hat/pieman_hood",
+  "pilgrim's ash staff": "weapons/w_kit_sage",
   "pilgrim's cloak": "cloak/pilgrim_cloak",
   "pilgrim's hood": "hat/pilgrim_hood",
+  "pilgrim's quarterstaff": "weapons/w_open_walking_quarterstaff",
   "pilgrim's ring": "ring/pilgrim_ring",
   "pilgrim's wide hat": "hat/pilgrims_wide",
   "pilgrims' banner (road brown)": "banner/banner_pilgrim",
@@ -2440,7 +3079,9 @@
   "pinder's ring": "ring/pinder_ring",
   "pitwalker's boots": "boots/pitwalk_boots",
   "pitwalker's hood": "hat/pitwalk_hood",
+  "plain quarterstaff": "weapons/w_kit_monk",
   "plasterer's gloves": "gloves/plaster_gloves",
+  "plate of the wall": "armour/a_plate_of_the_wall",
   "plumed helm": "hat/plumed_helm",
   "potter's headwrap": "hat/potter_wrap",
   "potter's kiln boots": "boots/kiln_boots",
@@ -2464,6 +3105,9 @@
   "rattling gauntlets": "gloves/rattling_gauntlets",
   "rattling host amulet": "amulet/host_amulet",
   "red harl's cloak": "cloak/harl_cloak",
+  "reed-cloth robe": "armour/a_reed_robe",
+  "reed-singer's wand": "weapons/w_arcane_reed_wand",
+  "reedcutter": "weapons/w_ranged_reedcutter",
   "reedcutter's boots": "boots/reedcutter_boots",
   "reedcutter's hat": "hat/reedcutter_hat",
   "reedcutters' banner": "banner/banner_reedcutter",
@@ -2475,15 +3119,25 @@
   "ring of the scar-guard": "ring/scar_guard_ring",
   "ring of the thaw": "ring/thaw_ring",
   "rivet mitts": "gloves/rivet_mitts",
+  "road-weathered wraps": "weapons/w_open_hand_wraps",
   "roll-keeper's ring": "ring/rollkeeper_ring",
   "rope-burn cap": "hat/ropeburn_cap",
   "rope-burn gloves": "gloves/ropeburn_gloves",
+  "ropecutter's knife": "weapons/w_blade_ropecutter_knife",
   "ropewalk gloves": "gloves/ropewalk_gloves",
   "ropeworks banner (hemp)": "banner/banner_ropeworks",
   "rotwarden's mask": "hat/rot_mask",
+  "rough wood-axe": "weapons/w_kit_barbarian",
+  "rune-banded mace": "weapons/w_arcane_rune_banded_mace",
+  "rune-cut hewer": "weapons/w_axe_runed_hewer",
+  "rune-hemmed vestment": "armour/a_runed_vestment",
+  "rune-stitched wraps": "weapons/w_open_runed_wraps",
+  "rune-wrapped staff": "weapons/w_arcane_runewrapped_staff",
+  "runed arbalest": "weapons/w_ranged_runed_arbalest",
   "saddler's gloves": "gloves/saddler_gloves",
   "saddler's hood": "hat/saddler_hood",
   "saddlers' banner": "banner/banner_saddler",
+  "sallow-gate dagger": "weapons/w_blade_sallow_gate_dagger",
   "saltboiler's cap": "hat/saltboiler_cap",
   "saltboiler's cloak": "cloak/saltboiler_cloak",
   "saltline amulet": "amulet/saltline_amulet",
@@ -2492,17 +3146,30 @@
   "saltworks banner": "banner/banner_saltline_works",
   "sawyer's token": "amulet/sawyer_amulet",
   "scar banner (violet)": "banner/banner_scar",
+  "scar-grown quarterstaff": "weapons/w_open_scarstaff_open",
   "scar-marked hood": "hat/scarmarked_hood",
   "scar-mouth banner": "banner/banner_scar_mouth",
+  "scarbow": "weapons/w_ranged_scarbow",
+  "scarcleaver": "weapons/w_axe_scarcleaver",
+  "scarfang": "weapons/w_blade_scarfang",
   "scarforged banner": "banner/banner_scarforged",
   "scarforged ring": "ring/scarforged_ring",
   "scarglass circlet": "hat/scarglass_circlet",
   "scarglass ring": "ring/scar_ring",
+  "scarlamp staff": "weapons/w_arcane_scarlamp_staff",
+  "scarwand": "weapons/w_arcane_scarwand",
   "scarward ring": "ring/scarward_ring",
   "scarwatch cloak": "cloak/scarwatch_cloak",
   "scarwatch hood": "hat/scarwatch_hood",
   "scarweave cloak": "cloak/scarweave_cloak",
+  "scarwoven hauberk": "armour/a_scarwoven_hauberk",
   "scout's boots": "boots/scout_boots",
+  "scribe's plain habit": "armour/a_kit_sage",
+  "seam-edge": "weapons/w_blade_seamedge",
+  "seam-parting dagger": "weapons/w_blade_seam_parting_dagger",
+  "seamsplitter": "weapons/w_axe_seamsplitter",
+  "seamstring": "weapons/w_ranged_seamstring",
+  "seamwoven vestment": "armour/a_seamwoven_vestment",
   "second flask amulet": "amulet/secondflask_amulet",
   "sedge's toll-ring": "ring/sedge_ring",
   "sexton's banner (grave black)": "banner/banner_sexton",
@@ -2514,6 +3181,7 @@
   "shepherd's banner": "banner/banner_shepherd",
   "shepherd's charm": "amulet/shepherd_charm",
   "shepherd's hood": "hat/shepherd_hood",
+  "shepherd's staff": "weapons/w_arcane_shepherd_staff",
   "shingler's cloak": "cloak/shingler_cloak",
   "skepward's charm": "amulet/skep_amulet",
   "skepward's gloves": "gloves/hive_gloves",
@@ -2530,15 +3198,24 @@
   "spurrier's cap": "hat/spurrier_cap",
   "spurrier's ring": "ring/spurrier_ring",
   "spurriers' banner": "banner/banner_spurrier",
+  "squire's tabard and padding": "armour/a_kit_paladin",
+  "staff of the open seam": "weapons/w_arcane_seam_staff",
+  "stage dagger": "weapons/w_kit_bard",
   "stair-walker's boots": "boots/stairwalker_boots",
   "stairhold banner (grey-blue)": "banner/banner_stair",
   "stairhold boots": "boots/stairhold_boots",
   "stairholder's helm": "hat/stairhold_helm",
+  "stitchwound sabre": "weapons/w_blade_stitchwound",
+  "stonewick backsword": "weapons/w_blade_stonewick",
   "straw hat": "hat/straw_hat",
+  "studded brigandine": "armour/a_studded_brigandine",
+  "sunderfang": "weapons/w_blade_sunderfang",
+  "tallow-wrapped rod": "weapons/w_arcane_tallow_rod",
   "tallykeeper's ring": "ring/tally_ring",
   "tanner's apron-cloak": "cloak/tanner_cloak",
   "tanner's cap": "hat/tanner_cap",
   "tanner's gloves": "gloves/tanner_gloves",
+  "tanner's jerkin": "armour/a_tanners_jerkin",
   "tanner's ring": "ring/tanner_ring",
   "tanners' banner (hide brown)": "banner/banner_tanner",
   "tanyard boots": "boots/tanyard_boots",
@@ -2566,31 +3243,41 @@
   "tithe ring": "ring/tithe_ring",
   "tithe-collector's hat": "hat/tithe_collector_hat",
   "toll banner": "banner/banner_toll",
+  "toll cleaver": "weapons/w_axe_toll_cleaver",
   "toll ring": "ring/toll_ring",
   "toll-gate boots": "boots/tollgate_boots",
   "toll-keeper's cap": "hat/toll_cap",
   "toll-taker's hood": "hat/toll_hood",
   "tollkeep's ring": "ring/tollkeep_ring",
+  "tooth of the ash drake": "weapons/w_blade_ashdrake",
   "towpath banner (bank green)": "banner/banner_towpath",
   "towpath boots": "boots/towpath_boots",
   "towpath hood": "hat/towpath_hood",
   "turbary banner": "banner/banner_turbary",
+  "twin-staved crossbow": "weapons/w_ranged_twin_stave",
+  "undyed linen wrap": "armour/a_kit_monk",
+  "vestry mace": "weapons/w_arcane_vestry_mace",
   "votive amulet": "amulet/votive_amulet",
   "votive veil": "hat/votive_veil",
   "wake-ward banner (slate)": "banner/banner_wakeward",
   "wake-ward cloak": "cloak/wakeward_cloak",
   "wake-ward veil": "hat/wakeward_veil",
   "wall banner (stone)": "banner/banner_wall",
+  "wall-duty jerkin": "armour/a_kit_warden",
   "wall-walker's cap": "hat/wall_walker_cap",
   "wall-walker's cloak": "cloak/wall_cloak",
+  "wallbreaker": "weapons/w_axe_wallbreaker",
+  "wardplate of the ash gate": "armour/a_warded_plate_a",
   "wardstone pendant": "amulet/ward_pendant",
   "warhorn mantle": "cloak/warhorn_mantle",
+  "warren's thrum": "weapons/w_ranged_warrens_thrum",
   "warrener's boots": "boots/warrener_boots",
   "watch banner (black)": "banner/banner_watch",
   "watchfire banner (ember)": "banner/banner_watchfire",
   "watchfire helm": "hat/watchfire_helm",
   "watchfire hood": "hat/watchfire_hood",
   "watchfire ring": "ring/watchfire_ring",
+  "watchman's dagger": "weapons/w_blade_watchman_dagger",
   "watchman's kettle-helm": "hat/watch_helm",
   "watchman's mantle": "cloak/watch_mantle",
   "weaver's long cloak": "cloak/weaver_cloak",
@@ -2607,15 +3294,22 @@
   "winterwatch cloak": "cloak/winterwatch_cloak",
   "winterwatch helm": "hat/winterwatch_helm",
   "withy-bed banner": "banner/banner_osier",
+  "woodsman's hatchet": "weapons/w_axe_woodsman",
   "woodward's banner": "banner/banner_woodward",
   "woodward's green": "cloak/woodward_cloak",
   "woodward's hood": "hat/woodward_hood",
-  "wrong-hand ring": "ring/oathwrong_ring"
+  "woodyard greataxe": "weapons/w_axe_woodyard_greataxe",
+  "worn arming sword": "weapons/w_kit_knight",
+  "wrong-hand ring": "ring/oathwrong_ring",
+  "wyrmfang longsword": "weapons/w_blade_wyrmfang",
+  "wyrmhide coat": "armour/a_wyrmhide_coat",
+  "wyrmsplitter": "weapons/w_axe_wyrmsplitter",
+  "wyrmstring": "weapons/w_ranged_wyrmstring"
  },
  "no_name_in_items_json": [],
  "quality": 85,
- "source_commit": "2473836",
- "source_dir": "assets/icons/items",
+ "source_commit": "cf28ab6c",
+ "source_dir": "assets/icons/items + gear_manifest.json",
  "thumb_px": 160,
- "total_bytes": 2341956
+ "total_bytes": 2966922
 }

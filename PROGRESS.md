@@ -1,3 +1,20 @@
+## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
+
+### Merges (3)
+- 1ab28f0f Merge laptop: S252 street lanterns along main roads (visual stage 3+)
+- (ort) Merge hub: H87 party management viewer panel (status banner, composition summary, grouped management forms)
+- 1c19d66e Merge content: C-329 hub_map_text copy for hub Map tab (dead until wired)
+
+### Dead Data
+11 unreferenced keys (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_map_text, _gating). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+
+### Hub Publish
+Hub publish 69: H87 party management viewer panel. gh-pages 3afc708b→0c22e711, tree 124c8bbf.
+Post-verify PASS (ancestor, tree match). Security gate PASS (el() 783, innerHTML 2 page-owned, eval 0, Function 0, CSP strict).
+
 ## TTN#55 — Team Lead Merge Run — 1 Dec 2026 ~22:00 CT
 
 ### Merges (6)

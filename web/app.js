@@ -944,6 +944,9 @@ function renderState(t, p) {
       const rankCap = typeof qbData.rank_cap === "string" ? cleanName(qbData.rank_cap).trim().slice(0, 4) : "";
       const sub = typeof ht.subtitle === "string" ? cleanName(ht.subtitle).trim().slice(0, 120) : "";
       qbTag.textContent = sub || "today\u2019s notes";
+      // H83: quest category → icon mapping (every id is in ICON_SET; unknown → "other").
+      const QUEST_CAT_ICON = { gather: "loot", survive: "shield", deliver: "coin", slay: "blade", town: "town", social: "guild" };
+      const REWARD_BAND_LABEL = ["", "modest pay", "fair pay", "good pay", "rich pay", "lavish pay"];
       if (!posted.length) {
         qbList.append(el("li", "empty", "The board is bare. Check back soon."));
       } else {
@@ -954,15 +957,46 @@ function renderState(t, p) {
           const note = typeof q.note === "string" ? cleanName(q.note).trim().slice(0, 200) : "";
           const cat = typeof q.category === "string" ? cleanName(q.category).trim().slice(0, 20) : "";
           const rank = typeof q.rank === "string" ? cleanName(q.rank).trim().slice(0, 4) : "";
+          const rband = Number.isFinite(+q.reward_band) ? Math.min(5, Math.max(0, Math.floor(+q.reward_band))) : 0;
           const catLabel = cats[cat] || (cat ? cat.charAt(0).toUpperCase() + cat.slice(1) : "");
-          const li = el("li", "qb-row");
+          const catIcon = QUEST_CAT_ICON[cat] || "other";
+          const li = el("li", "qb-card");
           const body = el("div", "bld-body");
+          // H83: card header — category icon, title, rank badge
           const head = el("div", "qb-head");
+          head.append(icon(catIcon, "qb-icon"));
           head.append(el("span", "qb-title", title));
           if (rank) head.append(el("span", "qb-rank qb-rank-" + rank.toLowerCase(), rank));
-          if (catLabel) head.append(el("span", "qb-cat", catLabel));
           body.append(head);
-          if (note) body.append(el("span", "qb-note", note));
+          // H83: quest description (the note from the quest giver)
+          if (note) body.append(el("p", "qb-desc", note));
+          // H83: card footer — category, reward band, accept button
+          const foot = el("div", "qb-foot");
+          if (catLabel) foot.append(el("span", "qb-cat", catLabel));
+          if (rband > 0 && REWARD_BAND_LABEL[rband]) {
+            const rw = el("span", "qb-reward");
+            rw.append(icon("coin", "qb-coin"));
+            rw.append(document.createTextNode(" " + REWARD_BAND_LABEL[rband]));
+            foot.append(rw);
+          }
+          // H82: Accept button — files a quest_accept request via the hub action queue.
+          // The button appears only when the viewer is signed in and the desk is open.
+          // The quest name is a snapshot string: it reaches the action queue through
+          // clean() and JSON.stringify (never markup), and the engine still decides.
+          if (questQueueAccept) {
+            const qid = typeof q.id === "string" ? cleanName(q.id).trim().slice(0, 40) : title;
+            const ab = el("button", "chip qb-accept", "Accept");
+            ab.type = "button";
+            ab.setAttribute("aria-label", "Accept quest: " + title);
+            ab.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (questQueueAccept(qid)) {
+                ab.disabled = true; ab.textContent = "Filed";
+              }
+            });
+            foot.append(ab);
+          }
+          body.append(foot);
           li.append(body);
           qbList.append(li);
         }
@@ -975,6 +1009,9 @@ function renderState(t, p) {
         info.textContent = parts.join(" \u00b7 ");
         qbList.append(info);
       }
+      // H83: rank_note — explanatory text from hub_text
+      const rnote = typeof ht.rank_note === "string" ? cleanName(ht.rank_note).trim().slice(0, 200) : "";
+      if (rnote) qbList.append(el("li", "qb-meta qb-ranknote", rnote));
     } else {
       qbTag.textContent = "";
     }
@@ -1017,14 +1054,21 @@ function renderState(t, p) {
           worksLabel = famLabel ? famLabel + " \u2014 " + featLabel : featLabel;
         }
         const available = lvl >= lreq;
-        qsEntries.push({ name, desc, reward, lreq, worksLabel, available });
+        // H83: store works family stem for building icon lookup
+        const worksFam = worksRaw ? worksRaw.slice(0, worksRaw.indexOf("_works")) : "";
+        qsEntries.push({ name, desc, reward, lreq, worksLabel, worksFam, available });
       }
       // Sort: available quests first (by level_req ascending), then locked ones
       qsEntries.sort((a, b) => (a.available === b.available) ? a.lreq - b.lreq : a.available ? -1 : 1);
       for (const q of qsEntries) {
         const li = el("li", "qs-row" + (q.available ? " qs-open" : " qs-locked") + (q.desc ? " qs-expandable" : ""));
         const body = el("div", "bld-body");
-        body.append(el("span", "qs-name", q.name));
+        // H83: works building icon for starter quests
+        const WORKS_ICON = { tavern: "stall", sites: "hut", street: "wall", wall: "wall", market: "stall", church: "chapel", craft: "anvil", castle: "tower", guild: "guild", bath: "bathhouse", ford: "ford", stable: "stables", garrison: "shield", harbour: "ford", commons: "hut", keep: "tower", mill: "anvil", homes: "hut", specials: "tower" };
+        const qs_head = el("div", "qs-head");
+        if (q.worksFam && WORKS_ICON[q.worksFam]) qs_head.append(icon(WORKS_ICON[q.worksFam], "qs-wicon"));
+        qs_head.append(el("span", "qs-name", q.name));
+        body.append(qs_head);
         if (q.worksLabel) body.append(el("span", "qs-works", q.worksLabel));
         const tag = q.available ? "available (town level " + q.lreq + ")" : "needs town level " + q.lreq;
         body.append(el("span", "qs-tag", tag));
@@ -1032,6 +1076,19 @@ function renderState(t, p) {
           const details = el("div", "qs-details");
           details.append(el("span", "qs-desc", q.desc));
           if (q.reward) details.append(el("span", "qs-reward", q.reward));
+          // H82: Accept button for starter quests (same queue, same security as posted quests)
+          if (q.available && questQueueAccept) {
+            const ab = el("button", "chip qb-accept", "Accept");
+            ab.type = "button";
+            ab.setAttribute("aria-label", "Accept quest: " + q.name);
+            ab.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              if (questQueueAccept(q.name)) {
+                ab.disabled = true; ab.textContent = "Filed";
+              }
+            });
+            details.append(ab);
+          }
           body.append(details);
           li.addEventListener("click", () => { li.classList.toggle("open"); li.setAttribute("aria-expanded", li.classList.contains("open") ? "true" : "false"); });
           li.setAttribute("role", "button");
@@ -4864,6 +4921,12 @@ function satViewer() {                          // the signed-in login, or "" - 
 // Set by the My Room module (H33): files a `wear` REQUEST in the hub queue and resolves to true when the inn took it.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open - the chat line is then the fallback.
 let satQueueWear = null;
+// Set by the My Room module (H33): files a `quest_accept` REQUEST in the hub queue.
+// Returns false at once when the viewer has no hub session or the desk is not open.
+let questQueueAccept = null;
+// Set by the My Room module (H33): files an `enlist` REQUEST in the hub queue.
+// Returns false at once when the viewer has no hub session or the desk is not open.
+let hubQueueEnlist = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -6579,6 +6642,8 @@ function finderOpen(r) {
     { kind: "party_invite",group: "Party",    label: "Invite to your party",        args: [["who", "Viewer name"]] },
     { kind: "party_join",  group: "Party",    label: "Join a party",                args: [["who", "Leader's name"]] },
     { kind: "party_leave", group: "Party",    label: "Leave your party",            args: [] },
+    { kind: "enlist",      group: "Hero",     label: "Enlist (raise a hero)",        args: [] },
+    { kind: "quest_accept",group: "Quests",   label: "Accept a quest from the board",args: [["quest", "Quest name"]] },
   ];
   const STATUS_TXT = { queued: "Waiting for the town", done: "Done", refused: "Refused", expired: "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -6710,6 +6775,25 @@ function finderOpen(r) {
     send(a, { item: name }).then((ok) => {
       if (ok) satSay("Wear request filed with the inn. It is a request, not a result: changes take effect in 15-30 seconds in-game, and only if the town accepts it. My Room lists it.", "ok");
       else satSay(clean(stat.textContent, 160) || "The inn did not take that request.", "warn");
+    });
+    return true;
+  };
+  // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:
+  // the quest board calls this; it files the request; the engine and RLS decide.
+  questQueueAccept = (questName) => {
+    if (!session || desk !== "open" || !questName) return false;
+    const a = ACTIONS.find((x) => x.kind === "quest_accept"); if (!a) return false;
+    send(a, { quest: questName }).then((ok) => {
+      if (ok) say("Quest request filed. The town decides whether you may take it.");
+    });
+    return true;
+  };
+  // H82: enlist from the hero card (when no hero exists). Files the request; the engine decides.
+  hubQueueEnlist = () => {
+    if (!session || desk !== "open") return false;
+    const a = ACTIONS.find((x) => x.kind === "enlist"); if (!a) return false;
+    send(a, {}).then((ok) => {
+      if (ok) say("Enlist request filed. Your hero should appear after the next snapshot.");
     });
     return true;
   };
@@ -6955,7 +7039,18 @@ function finderOpen(r) {
     top.append(document.createTextNode("  ·  "), out); root.append(top);
     const h = myHeroRow(), card = el("div", "room-hero");
     if (h) { const lv = pickNum(h.level); card.append(el("b", "", nameOf(h)), el("span", "", "  " + ((cap(h.species) + " " + cap(h.class)).trim() || "hero") + (lv ? " · level " + lv : ""))); }
-    else card.append(el("span", "note", "No hero under your name on the roll right now. Type !enlist in chat to raise one."));
+    else {
+      card.append(el("span", "note", "No hero under your name on the roll right now."));
+      if (desk === "open") {
+        const enBtn = el("button", "chip on room-enlist", "Enlist — raise a hero");
+        enBtn.type = "button";
+        enBtn.setAttribute("aria-label", "Enlist: raise a new hero under your Twitch name");
+        enBtn.addEventListener("click", () => { if (hubQueueEnlist) hubQueueEnlist(); });
+        card.append(el("br"), enBtn);
+      } else {
+        card.append(el("span", "note", " Type !enlist in chat to raise one."));
+      }
+    }
     root.append(card);
     root.append(el("p", "note", "Changes take effect in 15–30 seconds in-game."));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;

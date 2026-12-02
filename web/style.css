@@ -242,6 +242,9 @@ nav button .n { color: var(--teal-br); font-weight: 500; margin-left: 5px; }
    (empty / failed states) still wins visually, which is honest: when the town
    has not reported in, clicking Boards still shows only the big-msg banner. */
 [role="tabpanel"] { outline: none; }
+[role="tabpanel"]:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
+}
 [role="tabpanel"]:not(.active) { display: none; }
 /* Reduced motion: no new transitions were introduced here, but belt-and-braces -
    the nav itself keeps its `backdrop-filter` and nothing else animates. */
@@ -1025,7 +1028,9 @@ html.overlay #bands { display: none !important; }
   background: var(--teal); color: #0a1413; border-color: var(--teal);
 }
 .wrap[data-tabbed="1"] nav a[aria-selected="true"] .n { color: #0a1413; }
-.wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible { outline: none; }
+.wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
+}
 .wrap[data-tabbed="1"] main > section[role="tabpanel"] { scroll-margin-top: 60px; }
 
 /* H14: the Earlier divider and day dividers in the chronicle */
@@ -1269,7 +1274,13 @@ html.overlay .away, html.overlay .ctools, html.overlay .cmoment { display: none;
 .ftext { color: var(--ink); font-weight: 600; min-width: 0; }
 .fsub { color: var(--ink-soft); font-size: .82rem; }
 .finder-hit { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
-@media (max-width: 520px) { .finder-label { display: none; } }
+/* At narrow widths the label text is hidden visually but stays accessible
+   to screen readers — sr-only, not display:none. */
+@media (max-width: 520px) {
+  .finder-label { position: absolute !important; width: 1px; height: 1px;
+    margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0; }
+}
 
 /* ======================================================= H25 night watch
    One class on <html> (app.js applyWatch). The page is left open beside a bright stream for hours,
@@ -1827,7 +1838,9 @@ html:not(.overlay):not(.watch) .stage-top nav {
 .skip-link { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 8px 14px; border-radius: 8px;
   background: var(--teal-br); color: #0a1413; font-weight: 700; text-decoration: none; }
 .skip-link:focus { top: 8px; }
-html:not(.overlay):not(.watch) .stage-scroll:focus-visible { outline: none; }
+html:not(.overlay):not(.watch) .stage-scroll:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.25);
+}
 html:not(.overlay):not(.watch) .stage-top nav { scrollbar-width: none; }
 
 /* ===========================================================================
@@ -2065,10 +2078,12 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 /* H58: quest starters */
 /* H59: quest board — daily posted quests */
 .st-qboard { list-style: none; padding: 0; margin: 0.4rem 0 0.8rem; }
-.qb-row { padding: 0.4rem 0.5rem; border-left: 2px solid var(--teal); border-radius: 3px; margin-bottom: 0.2rem; background: rgba(255,255,255,0.025); }
-.qb-row:hover { background: rgba(255,255,255,0.05); }
+/* H83: quest cards — richer layout with category icon, description, reward band */
+.qb-card { padding: 0.5rem 0.6rem; border-left: 2px solid var(--teal); border-radius: 4px; margin-bottom: 0.35rem; background: rgba(255,255,255,0.03); transition: background 0.15s; }
+.qb-card:hover { background: rgba(255,255,255,0.06); }
 .qb-head { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
-.qb-title { font-weight: 600; font-size: 0.82rem; color: var(--parchment); }
+.qb-icon { width: 1rem; height: 1rem; color: var(--teal); flex-shrink: 0; opacity: 0.8; }
+.qb-title { font-weight: 600; font-size: 0.84rem; color: var(--parchment); }
 .qb-rank { display: inline-block; font-size: 0.65rem; font-weight: 700; color: var(--ink); background: var(--gold); border-radius: 2px; padding: 0 0.25rem; line-height: 1.4; letter-spacing: 0.04em; min-width: 1.1rem; text-align: center; }
 .qb-rank-f { background: var(--mid); color: var(--parchment); }
 .qb-rank-e { background: #6b8f71; color: var(--parchment); }
@@ -2077,11 +2092,22 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .qb-rank-b { background: #c0c0c0; color: var(--ink); }
 .qb-rank-a { background: var(--gold); color: var(--ink); }
 .qb-rank-s { background: #e8c547; color: var(--ink); box-shadow: 0 0 3px rgba(232,197,71,0.4); }
+.qb-desc { margin: 0.25rem 0 0.3rem 1.4rem; font-size: 0.78rem; color: var(--parchment); opacity: 0.8; line-height: 1.4; font-style: italic; }
+.qb-foot { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.2rem; padding-left: 1.4rem; }
 .qb-cat { font-size: 0.7rem; color: var(--mid); font-variant: small-caps; letter-spacing: 0.03em; }
-.qb-note { display: block; font-size: 0.76rem; color: var(--parchment); opacity: 0.7; margin-top: 0.2rem; line-height: 1.35; font-style: italic; }
+.qb-reward { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.7rem; color: var(--gold); opacity: 0.75; font-variant: small-caps; letter-spacing: 0.03em; }
+.qb-coin { width: 0.75rem; height: 0.75rem; color: var(--gold); opacity: 0.8; }
 .qb-meta { font-size: 0.7rem; color: var(--mid); padding: 0.3rem 0.5rem; opacity: 0.6; font-variant: small-caps; letter-spacing: 0.03em; }
+.qb-ranknote { font-style: italic; opacity: 0.5; }
+/* H82: quest Accept buttons and Enlist button in My Room */
+.qb-accept { font-size: 0.72rem; padding: 2px 10px; margin-left: auto; flex-shrink: 0; }
+.qb-accept:disabled { opacity: 0.5; cursor: default; background: var(--mid); border-color: var(--mid); color: var(--parchment); }
+.room-enlist { margin-top: 6px; }
 .st-quests { list-style: none; padding: 0; margin: 0.4rem 0 0; }
 .qs-row { display: flex; align-items: flex-start; padding: 0.35rem 0.5rem; border-left: 2px solid transparent; border-radius: 3px; margin-bottom: 0.15rem; background: rgba(255,255,255,0.02); }
+/* H83: starter quest header with works building icon */
+.qs-head { display: flex; align-items: center; gap: 0.35rem; }
+.qs-wicon { width: 0.9rem; height: 0.9rem; color: var(--teal); opacity: 0.65; flex-shrink: 0; }
 .qs-row.qs-open { border-left-color: var(--teal); }
 .qs-row.qs-locked { opacity: 0.55; }
 .qs-row.qs-expandable { cursor: pointer; }
@@ -2158,4 +2184,284 @@ html.watch footer a.footer-link:hover { color: var(--teal-br); }
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
             mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
   }
+}
+
+
+/* ===========================================================================
+   H77 - CSS POLISH PASS 2 (print, forced-colors, night-watch selection,
+   textarea cap). No new data, no new fetch, no CSP change, no markup change.
+   Pure visual polish.
+   =========================================================================== */
+
+/* ---- 1. Print stylesheet -------------------------------------------------
+   Hide chrome (rail, chat, topbar controls, skip-link); let the stage fill
+   the page; strip backgrounds and shadows so the content prints on plain
+   paper. No snapshot data is involved — this only hides/shows page-owned
+   structural elements. */
+@media print {
+  .rail, .chatcol, .watchbar, .finder, .skip-link, .band,
+  .chat-head, .chatbox, #chatNarrowBtn, .profile-widget,
+  #signin, .signinbtn, .chatload,
+  .suggest-section, footer { display: none !important; }
+
+  html, body { background: #fff !important; color: #000 !important; }
+  .wrap.app { max-width: 100%; padding: 0; }
+  .topbar { position: static !important; background: transparent !important;
+    border-bottom: 1px solid #ccc; padding: 8px 0 !important; }
+  .wordmark, .wordmark .hd { color: #000 !important; }
+  .sub { color: #333 !important; }
+
+  .shell { display: block !important; }
+  .stagecol { display: block !important; }
+  .stage-top { padding: 8px 0 !important; }
+  .stage-top nav { overflow: visible !important; flex-wrap: wrap; gap: 4px;
+    border: none !important; background: transparent !important;
+    mask-image: none !important; -webkit-mask-image: none !important; }
+  .stage-top nav button[role="tab"] { font-size: .7rem; min-height: auto;
+    padding: 2px 6px; border: 1px solid #999; border-radius: 4px; }
+  .stage-top nav button[role="tab"][aria-selected="true"] {
+    background: #000; color: #fff; border-color: #000; }
+  .stage-scroll { overflow: visible !important; padding: 8px 0 !important; }
+
+  .panel, .plain { background: #fff !important; color: #000 !important;
+    border-color: #ccc !important; box-shadow: none !important; }
+  .title { color: #000 !important; }
+  .title small { color: #555 !important; }
+  .eyebrow { color: #555 !important; }
+  .note { color: #555 !important; }
+  .chip { border-color: #999 !important; color: #000 !important;
+    background: transparent !important; }
+
+  .town { display: none !important; }
+  .status { background: transparent !important; color: #333 !important; }
+  .status::before { display: none !important; }
+
+  .emblem { filter: grayscale(1) contrast(1.2); }
+}
+
+/* ---- 2. Forced-colours: visible boundaries on borderless buttons ---------
+   In Windows High Contrast (and any forced-colors environment) the browser
+   replaces colour values with its system palette, but elements with
+   border: 0 / border: none lose their visible edge. Adding a transparent
+   border lets the system substitute its ButtonText colour automatically. */
+@media (forced-colors: active) {
+  .signinbtn, .chatload, .chatsend, .suggest-send {
+    border: 2px solid transparent;
+  }
+  .skip-link { border: 2px solid transparent; }
+  /* The status dot and HP/XP bars rely on background colour alone — let
+     the system palette through so they remain distinguishable. */
+  .status.live::before, .hpfill, .xpfill, .live-dot {
+    forced-color-adjust: none;
+  }
+}
+
+/* ---- 3. Night-watch panel selection fix -----------------------------------
+   The H76 `html.watch ::selection` (specificity 0,1,1) is overridden inside
+   panels by `.panel ::selection` (specificity 0,1,1 — same, but later in
+   source order). Raise the watch variant so it wins everywhere. */
+html.watch .panel ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+html.watch .plain ::selection { background: rgba(55,199,191,.22); color: var(--parch-dim); }
+
+/* ---- 6. Increased-contrast preference ------------------------------------
+   Respects the user's OS "increase contrast" setting (macOS, Windows).
+   Strengthens borders, dims become full-contrast, and focus rings widen.
+   Distinct from forced-colors: colours remain ours, just punchier. */
+@media (prefers-contrast: more) {
+  :root {
+    --edge:   #8a5a2c;
+    --edge-2: rgba(138,90,44,.65);
+    --ink-soft:#4b351f;
+    --parch-dim:#dbc494;
+  }
+  .panel, .plain {
+    border-width: 2px;
+  }
+  .chip {
+    border-width: 2px;
+  }
+  nav button[role="tab"] {
+    border-width: 2px;
+  }
+  .find:focus {
+    box-shadow: 0 0 0 4px rgba(35,166,160,.35);
+  }
+  [role="tabpanel"]:focus-visible {
+    box-shadow: inset 0 0 0 3px rgba(35,166,160,.5);
+  }
+  .skip-link:focus {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+  .note, .eyebrow, .title small {
+    opacity: 1;
+  }
+}
+
+/* ---- 4. Suggestion textarea max-height -----------------------------------
+   resize: vertical without a cap lets a user drag the textarea beyond the
+   viewport, potentially pushing the submit button off-screen. */
+.suggest-textarea { max-height: 50vh; }
+
+/* ---- 5. Disabled-button cursor consistency --------------------------------
+   .signinbtn and .chatload lack a disabled state (they are hidden, not
+   disabled), but .chatsend:disabled already has cursor: default. Ensure
+   ALL disabled buttons across the page consistently show not-allowed. */
+button:disabled { cursor: not-allowed; }
+
+/* ===========================================================================
+   H79 - CSS POLISH PASS 4 (reduced-motion bar/arrow transitions,
+   scrollbar-gutter, tab touch-action, accent-color, color-scheme property).
+   No new data, no new fetch, no CSP change, no markup change. Pure visual
+   polish.
+   =========================================================================== */
+
+/* ---- 1. Reduced-motion: snap HP/XP/town-status bar widths ----------------
+   The .4s width transitions on health, XP and town-status bars are actual
+   movement; under "reduce" they snap instead of sliding. The .15s rotation
+   on expand arrows and the rail-toggle chevron are also transforms. */
+@media (prefers-reduced-motion: reduce) {
+  .hpfill, .xpfill, .growfill { transition: none; }
+  .rail-toggle svg { transition: none; }
+  .sp-expandable::after, .qs-row.qs-expandable::after { transition: none; }
+}
+
+/* ---- 2. Scrollbar-gutter stability on stage-scroll -----------------------
+   When tab content changes from long (scrollbar) to short (no scrollbar),
+   the content shifts sideways. scrollbar-gutter: stable reserves the
+   scrollbar width permanently so the layout stays put. */
+html:not(.overlay):not(.watch) .stage-scroll { scrollbar-gutter: stable; }
+
+/* ---- 3. Touch-action on the tab swipe strip (narrow viewports) -----------
+   Below 561 px the tab nav scrolls horizontally. touch-action: pan-x
+   prevents accidental vertical scroll conflicts when swiping tabs on
+   mobile. Above 561 px the nav wraps, so no touch constraint needed. */
+@media (max-width: 560px) {
+  html:not(.overlay):not(.watch) .stage-top nav { touch-action: pan-x; }
+}
+
+/* ---- 4. accent-color: teal -----------------------------------------------
+   Native form controls (checkboxes, radios, range sliders, progress bars)
+   that the page may render in the future will match the teal accent
+   automatically instead of defaulting to the browser's blue. */
+:root { accent-color: var(--teal); }
+
+/* ---- 5. color-scheme property on :root -----------------------------------
+   The <meta name="color-scheme"> tells the browser the page is dark-themed
+   but CSS-level features (system colors like Canvas/CanvasText, form control
+   rendering in stylesheets) also need the property on the root element. */
+:root { color-scheme: dark light; }
+
+/* ===========================================================================
+   H80 - CSS POLISH PASS 5 (caret-color, text-wrap balance, active-tap
+   feedback). No new data, no new fetch, no CSP change, no markup change.
+   Pure visual polish.
+   =========================================================================== */
+
+/* ---- 1. Caret-color: teal insertion cursor on text inputs ----------------
+   The blinking text cursor picks up the accent colour instead of the
+   browser's default white or black. Dark-ground inputs (dark background)
+   get bright teal; parchment inputs get the darker teal-ink so the cursor
+   is visible against each surface. */
+.chatinput, .finder-input { caret-color: var(--teal-br); }
+.find, .suggest-input, .suggest-textarea { caret-color: var(--teal-ink); }
+
+/* ---- 2. text-wrap: balance on headings -----------------------------------
+   Prevents awkward single-word orphans on the last line of a heading when
+   the viewport is narrow enough to force a wrap. Progressive enhancement:
+   browsers that do not support it lay out the heading exactly as before
+   (Chrome 114+, Firefox 121+, Safari 17.5+). */
+.wordmark, .title, .suggest-title, .chat-title,
+.welcome h2, .st-h { text-wrap: balance; }
+
+/* ---- 3. Active-tap feedback on interactive elements ----------------------
+   Mobile taps get a brief brightness dip so the viewer knows the press
+   registered. Only when motion is not reduced: under reduced-motion the
+   viewer may prefer no visual shift at all. The feedback is an opacity
+   drop (not a transform or colour change) so it costs no paint: the
+   compositor handles it. */
+@media (prefers-reduced-motion: no-preference) {
+  nav button[role="tab"]:active,
+  .chip:active,
+  .door:active,
+  .watchbtn:active,
+  .rail-entry:active,
+  .pw-signin:active,
+  .suggest-send:active,
+  .chatload:active,
+  .chatsend:active,
+  .signinbtn:active,
+  .welcome-dismiss:active { opacity: .7; }
+}
+
+
+/* ===========================================================================
+   H81 - CSS POLISH PASS 6 (user-select on interactive chrome,
+   -webkit-tap-highlight-color on custom-styled buttons).
+   No new data, no new fetch, no CSP change, no markup change. Pure visual
+   polish.
+   =========================================================================== */
+
+/* ---- 1. user-select: none on interactive UI chrome -----------------------
+   Tab buttons, chips, doors, the d20, rail entries, sign-in/send buttons,
+   finder rows, expandable summaries, beast cards, and other tappable elements
+   should not select text on tap or double-click. Content areas (lore text,
+   chat messages, town status, panel bodies) remain user-selectable. */
+nav button[role="tab"],
+.chip,
+.door,
+.d20,
+.rail-entry,
+.rail-toggle,
+.chat-toggle,
+.pw-signin,
+.signinbtn,
+.chatload,
+.chatsend,
+.suggest-send,
+.welcome-dismiss,
+.watchbtn,
+.pinbtn,
+.cmoment,
+.finder-row,
+.cep-head,
+details.hero > summary,
+details.cmd > summary,
+.gsheet > summary,
+.linkbtn,
+.sp-expandable,
+.qs-row.qs-expandable,
+.beast {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---- 2. Tap-highlight suppression on custom-styled interactive elements --
+   iOS Safari shows a translucent highlight rectangle on tap. The d20 already
+   suppresses it; extend to every element that received custom :active
+   feedback in H80, plus expandable summaries and beast cards whose hover/
+   focus states provide their own visual response. The browser default is
+   replaced by the intentional opacity-dip or border-color shift. */
+nav button[role="tab"],
+.chip,
+.door,
+.watchbtn,
+.rail-entry,
+.pw-signin,
+.signinbtn,
+.chatload,
+.chatsend,
+.suggest-send,
+.welcome-dismiss,
+.pinbtn,
+.cmoment,
+.finder-row,
+.cep-head,
+details.hero > summary,
+details.cmd > summary,
+.gsheet > summary,
+.sp-expandable,
+.qs-row.qs-expandable,
+.beast {
+  -webkit-tap-highlight-color: transparent;
 }

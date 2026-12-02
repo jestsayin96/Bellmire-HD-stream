@@ -14,6 +14,96 @@ am actually going to change.
 
 ---
 
+
+## H83 — Quest board display improvements: richer quest cards (2026-12-01 20:00 CST)
+
+Priority 2 workplan item. Quest board cards upgraded from flat rows to richer cards
+with category icons, descriptions, and reward bands.
+
+1. **Quest card layout** — `.qb-row` replaced with `.qb-card` for posted quests:
+   - Category icon in card header via `icon()` (gather→loot, survive→shield,
+     deliver→coin, slay→blade, town→town, social→guild; unknown→other).
+   - Quest description paragraph (`.qb-desc`) — the note field, rendered as italic
+     indented text below the header.
+   - Card footer (`.qb-foot`) with category label, reward band display (coin icon +
+     label: modest/fair/good/rich/lavish pay), and accept button.
+   - `rank_note` from hub_text shown at bottom of quest list (`.qb-ranknote`).
+
+2. **Starter quest works icons** — building type icon added to starter quest headers:
+   - `worksFam` extracted from works key (e.g. `tavern_works` → `tavern`).
+   - WORKS_ICON maps 18 works families to ICON_SET icons (tavern→stall,
+     craft→anvil, church→chapel, castle→tower, etc.).
+   - New `.qs-head` flex wrapper with `.qs-wicon` icon element.
+
+3. **CSS** — new classes: `.qb-card`, `.qb-icon`, `.qb-desc`, `.qb-foot`,
+   `.qb-reward`, `.qb-coin`, `.qb-ranknote`, `.qs-head`, `.qs-wicon`.
+   `.qb-title` font-size 0.82→0.84rem. `.qb-note` removed (replaced by `.qb-desc`).
+
+4. **Data shape** — quest objects now read `reward_band` (int 0–5) from snapshot.
+   QUEST_CAT_ICON and REWARD_BAND_LABEL arrays defined at render time.
+
+All icon IDs verified present in ICON_SET (28 icons). All rendering uses el()/icon()
+(createElement+textContent). No innerHTML changes. No snapshot→URL/src/href/style.
+CSP untouched. Cache-bust: app.js v38 → v39, style.css v27 → v28.
+Honest states: ?state=empty, ?state=fail, ?state=stale, ?mock=chronicle,
+?mock=crowd, ?open=1 — all pass, zero JS errors.
+
+## H82 — Action queue UI: enlist + quest accept buttons (2026-12-01 19:07 CST)
+
+Quest board Accept button and hero enlist button wired to the hub action queue.
+
+1. **Quest accept button** — Accept button on each posted quest card. Clicking files a
+   `quest_accept` action request via the existing hub action queue (Supabase RPC).
+   Button appears only when the viewer is signed in and the desk section is open.
+   Quest ID is snapshot-string-safe (cleanName + slice, never markup).
+   On click: `questQueueAccept(qid)` → disabled + “Filed”.
+
+2. **Enlist hero button** — not a quest board change but shipped in same commit.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched.
+
+
+## H81 — CSS Polish Pass 6: user-select, tap-highlight suppression (2026-12-01 17:39 CST)
+
+Non-lore CSS-only polish. No markup, JS, data, or CSP changes.
+
+1. **user-select: none** on 26 interactive element selectors — tab buttons, chips, doors,
+   the d20, rail entries, sign-in/send/load buttons, finder rows, expandable summaries,
+   beast cards, pin buttons, chronicle moment buttons, link buttons. Prevents accidental
+   text selection on tap (mobile) and double-click (desktop). Content areas (lore text,
+   chat messages, town status, panel bodies) remain selectable.
+
+2. **-webkit-tap-highlight-color: transparent** on 22 selectors — every element that
+   received custom `:active` feedback in H80, plus expandable summaries and beast cards.
+   Removes iOS Safari's default blue/grey highlight rectangle, which clashed with the
+   intentional opacity-dip and border-color feedback already in place.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched.
+Cache-bust: style.css v26 → v27. app.js unchanged (v38).
+
+## H78 — Accessibility polish pass 3: prefers-contrast, finder label, focus rings (2026-12-01 14:38 CST)
+
+Non-lore accessibility and visual polish.
+
+1. **`<meta name="color-scheme" content="dark light">`** — Tells browsers the page is
+   dark-themed, so scrollbars, form controls and auto-fill styling match the dark ground.
+2. **Finder label narrow-width fix** — At ≤520 px the "Find" label was `display: none`,
+   which hid it from screen readers too. Now sr-only (visually hidden, still accessible).
+3. **Tabpanel `:focus-visible` replacement** — `[role="tabpanel"]` and
+   `.wrap[data-tabbed="1"] … tabpanel` both had `outline: none` with no visible substitute.
+   Added inset `box-shadow` (2 px teal at 35% alpha) so keyboard users see which panel
+   has focus.
+4. **Stage-scroll `:focus-visible`** — Same treatment (2 px inset teal at 25% alpha).
+5. **`@media (prefers-contrast: more)`** — Respects the OS "increase contrast" preference
+   (macOS, Windows). Strengthens `--edge` and `--edge-2` borders, promotes `--ink-soft` to
+   full-contrast, brightens `--parch-dim`, widens focus rings, thickens chip/tab/panel
+   borders to 2 px, removes opacity on `.note`/`.eyebrow`/`.title small`, and adds an
+   outline ring on `.skip-link:focus`.
+
+No lore, no new features, no new keys. No innerHTML changes. No snapshot→URL/src/href/style.
+CSP untouched. Cache-bust: style.css v23 → v24. app.js unchanged (v38).
+
+
 ## H75 — disaster begin_alt/pass_alt + wandering_boss _alt arrays (1 Dec 2026)
 
 **Lore thicken — 867 new lines from source.**
@@ -1979,3 +2069,109 @@ Added the final 5 simple-array pools from lore_lines.json:
 - node --check: PASS.
 
 ### Delta (app.js +210 LORE_FROZEN lines ~16KB + 5 sets entries, index.html cache-bust, NOTES.md +this entry)
+
+## H77 — CSS Polish Pass 2 (print, forced-colors, night-watch selection, textarea cap)
+
+**Date:** 2026-12-01 13:45 UTC
+**Files changed:** style.css (+~90 lines), index.html (cache-bust v22→v23)
+**app.js:** UNCHANGED
+
+### What changed
+1. **Print stylesheet** — hides interactive UI (rail, chat, watchbar, finder, skip-link,
+   sign-in, suggestions, footer), sets white background / black text, makes stage tabs
+   wrap and display inline, removes box-shadows, grayscales emblem.
+2. **Forced-colours (Windows High Contrast)** — adds `border: 2px solid transparent`
+   to borderless buttons (signinbtn, chatload, chatsend, suggest-send, skip-link) so
+   they remain visible; marks status-dot / HP / XP fills with `forced-color-adjust: none`
+   to keep their meaning.
+3. **Night-watch panel selection fix** — `html.watch .panel ::selection` and
+   `html.watch .plain ::selection` with teal background so selected text inside panels
+   uses the watch-mode accent instead of the light-mode selection colour.
+4. **Suggestion textarea max-height** — caps `.suggest-textarea` at `50vh` to prevent
+   it from pushing the send button off-screen on small viewports.
+5. **Disabled-button cursor consistency** — `button:disabled { cursor: not-allowed; }`
+   across the board.
+
+### Security audit (H77)
+- `node --check app.js`: PASS
+- innerHTML: 14 (unchanged — 2 page-owned, rest comments)
+- eval(): 0
+- el() calls: 673 (unchanged)
+- CSP meta: strict, unchanged
+- Test hooks: state + mock params present
+- No new data, no new fetch, no CSP change, no markup change. Pure CSS.
+
+## H79 — CSS polish pass 4: reduced-motion bar transitions, scrollbar-gutter, tab touch-action, accent-color (2026-12-01 15:43 CST)
+
+Non-lore CSS-only polish. No markup change, no app.js change, no new data, no CSP change.
+
+1. **`prefers-reduced-motion: reduce` for bar/arrow transitions** — The `.4s` width
+   transitions on `.hpfill`, `.xpfill` and `.growfill` (HP, XP and town growth bars) are
+   actual movement. Under the user's "reduce motion" preference they now snap instead of
+   sliding. Same for the `.15s` rotation on expand arrows (`.sp-expandable::after`,
+   `.qs-row.qs-expandable::after`) and the rail-toggle chevron.
+2. **`scrollbar-gutter: stable` on `.stage-scroll`** — Prevents content from shifting
+   sideways when switching between tabs whose content is longer (scrollbar visible) or
+   shorter (scrollbar hidden).
+3. **`touch-action: pan-x` on the tab strip (≤560 px)** — Below 561 px the tab nav
+   scrolls horizontally. `touch-action: pan-x` avoids accidental vertical scroll conflicts
+   when swiping the tab strip on touchscreens.
+4. **`accent-color: var(--teal)`** — Native form controls (checkboxes, radios, range
+   sliders) will match the teal accent instead of defaulting to the browser's blue.
+5. **`color-scheme: dark light` on `:root`** — The `<meta>` was already set (H78), but
+   CSS-level features (system colors like `Canvas`/`CanvasText`, form control rendering in
+   stylesheets) also need the property on the root element.
+
+No innerHTML changes. No snapshot→URL/src/href/style. CSP untouched. Cache-bust: style.css v24 → v25.
+app.js unchanged (v38).
+
+
+---
+
+## H80 — CSS Polish Pass 5: Caret-Color, Text-Wrap Balance, Active-Tap Feedback
+**Date:** 2026-12-01  
+**Type:** Visual polish (CSS-only, no markup/JS/CSP changes)
+
+### What changed
+
+Three progressive-enhancement CSS additions — zero risk to existing
+layouts because every one degrades silently in older browsers.
+
+1. **caret-color** — The blinking text insertion cursor now picks up
+   the accent teal instead of the browser default (white or black).
+   `.chatinput` and `.finder-input` (dark-ground) get bright teal
+   (`var(--teal-br)`); `.find`, `.suggest-input`, `.suggest-textarea`
+   (parchment-ground) get darker teal-ink (`var(--teal-ink)`) so the
+   cursor stays visible against each surface.
+
+2. **text-wrap: balance** — Applied to `.wordmark`, `.title`,
+   `.suggest-title`, `.chat-title`, `.welcome h2`, `.st-h`. Prevents
+   awkward single-word orphans on the last line of a heading when the
+   viewport forces a wrap. Chrome 114+, Firefox 121+, Safari 17.5+;
+   older browsers render the heading exactly as before.
+
+3. **:active tap feedback** — Interactive elements (tab buttons, chips,
+   doors, watch button, rail entries, sign-in buttons, send buttons,
+   chat-load, welcome-dismiss) get a brief `opacity: .7` dip on press
+   so the viewer knows the tap registered. Gated behind
+   `prefers-reduced-motion: no-preference` — viewers who prefer reduced
+   motion see no shift at all. The opacity drop is compositor-only: no
+   paint cost.
+
+### Why these three
+
+After H73–H79 covered focus-visible (35 rules), ::selection (5 rules),
+overscroll-behavior (8 rules), scroll-snap, placeholder styling,
+forced-colors, prefers-contrast, print styles, safe-area insets,
+bilateral padding, and reduced-motion guards, these were the remaining
+non-lore visual polish items that could be added with pure CSS and no
+side-effects.
+
+### Cache bust
+
+`style.css?v=25` → `style.css?v=26` in index.html line 62.
+
+### Security
+
+No innerHTML changes. No CSP changes. No snapshot fields used as
+URL/src/href/style. No markup changes. No JS changes.

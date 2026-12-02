@@ -108,6 +108,64 @@ RUNNING 2026-12-01T05:54:38-06:00 (HUD) finish by 06:07
 IDLE 2026-12-01T05:55:31-06:00 - HUD headless gate re-read, no windowed claim
 
 RUNNING 2026-12-01T06:08:55-06:00 (game build)
+IDLE 2026-12-01T06:14:11-06:00 - S236 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 4, 0 code changes
 
-RUNNING 2026-12-01T08:58:00-06:00 (team lead) finish by :15
-IDLE 2026-12-01T09:16:20-06:00 - TTN#43: 4 merged, hub 56, dead-data 3, push succeeded, plan synced
+RUNNING 2026-12-01T06:42:00-06:00 (QA tester) finish by 06:55
+
+IDLE 2026-12-01T06:48:50-06:00 - QA tester: parse + 7 gates run (s58_span windowed-only skipped), 0 code changes
+
+RUNNING 2026-12-01T06:49:43-06:00 (chat bot) finish by 06:52
+
+IDLE 2026-12-01T06:49:45-06:00 - chat bot: B281 parse check on chatcmd.gd
+
+RUNNING 2026-12-01T06:53:42-06:00 (HUD) headless gate, finish by 07:00
+
+IDLE 2026-12-01T06:54:35-06:00 - HUD: headless gate, no code changes
+RUNNING 2026-12-01T07:09:30-06:00 (game build)
+IDLE 2026-12-01T07:13:30-06:00 - S237 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T07:47:10-06:00 (chat bot)
+IDLE 2026-12-01T07:47:12-06:00
+
+RUNNING 2026-12-01T08:09:28-06:00 (game build)
+IDLE 2026-12-01T08:12:49-06:00 - S238 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test bridge timeout (no verdict), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T08:42:03-06:00 (QA tester)
+IDLE 2026-12-01T08:57:59-06:00 - QA tester: parse/l14/delve/offfloor/twitch_parse green; townwalk+s58 cut short (time), no code changes
+
+RUNNING 2026-12-01T09:09:00-06:00 (game build)
+IDLE 2026-12-01T09:14:00-06:00 - S239 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (same pattern), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T11:10:59-06:00 (game build)
+IDLE 2026-12-01T11:13:31-06:00 - S240 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (same pattern), dead data steady at 3 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T11:41:33-06:00 (QA tester)
+
+IDLE 2026-12-01T11:47:46-06:00 - QA tester: parse clean (0 SCRIPT/Parse errors), l14/twitch_parse/commands_doc green; delve/offfloor no verdict via bridge (known pattern), no code changes
+
+RUNNING 2026-12-01T12:09:25-06:00 (game build)
+IDLE 2026-12-01T12:12:35-06:00 - S241 freeze audit: gates green (parse, twitch_parse), offfloor/delve_test no verdict (known pattern), dead data steady at 5 (3 non-closeable + 2 doc-string-only), 0 code changes
+
+RUNNING 2026-12-01T12:41:57-06:00 (QA tester)
+
+IDLE 2026-12-01T12:50:05-06:00 - QA tester: parse clean (0 SCRIPT/Parse errors); townwalk hung ~8min with zero output and was killed (by PID); twitch_parse/commands_doc/l14 batch logs empty (launched concurrently with parse, no verdict); no code changes
+IDLE 2026-12-01T13:22:16-06:00 - S242 well_t4 wiring committed (14d3a674), push blocked by auto mode classifier
+RUNNING 2026-12-01T14:09:35-06:00 (game build)
+IDLE 2026-12-01T14:14:53-06:00 - S243 freeze audit: gates green (parse, twitch_parse 8/8), offfloor/delve_test no verdict (known pattern), townwalk clean, dead data steady at 5 (non-closeable), 0 code changes
+
+RUNNING 2026-12-01T14:43:00-06:00 (QA tester)
+
+IDLE 2026-12-01T14:57:30-06:00 - QA tester: parse clean (0 errors); gates PASS: l14 38/38, delve (floor 2 reached, no errors), offfloor 0/1930, twitch_parse 8/8, commands_doc 40, townwalk PASS; s58_span windowed-only refused headless; 0 code changes
+
+RUNNING 2026-12-01T15:08:56-06:00 (game build)
+IDLE 2026-12-01T15:27:36-06:00 (game build)
+
+RUNNING 2026-12-01T15:52:55-06:00 (HUD)
+IDLE 2026-12-01T15:54:01-06:00 (HUD)
+RUNNING 2026-12-01T16:09:30-06:00 (game build)
+IDLE 2026-12-01T16:20:54-06:00 - S245 gate sweep: all WORK_PLAN items complete, merge + gates green, 0 code changes
+
+RUNNING 2026-12-01T16:43:24-06:00 (QA tester)
+IDLE 2026-12-01T16:48:41-06:00 - QA tester: gate batch did not complete (bridge timeout, no results); 0 code changes
+
+RUNNING 2026-12-01T17:10:01-06:00 (game build)

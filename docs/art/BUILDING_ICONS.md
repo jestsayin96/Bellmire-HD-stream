@@ -38,3 +38,24 @@ sum under 0.02 (max border seen 0.000), re-opened after write.
 - HUB: load `web/icons/buildings/<type>_t<tier>.png` in the town-map view; fall back to `<type>.png`.
 - THE STALE CHRONICLE: it is HUD text (Lv 2 / Wall T1 never refreshed after show_level()), not a sprite - there is no
   Chronicle image asset to regenerate. HUD/game build must refresh or hide it. Art has no file to fix.
+
+
+## ADDENDUM - 1 Dec 2026, ~20:50 CT: the other 10 types (houses, mine, sawmill, mills, workshop, wall)
+The 11-type pass left every shipped ladder that is not a "civic" building without a hub icon. Added with
+`tools/art/buildingicons.py` (TYPES extended; `--only` runs now MERGE into report.json instead of overwriting it):
+
+    house_a, house_b, house_c, house_d, mine, sawmill, watermill, windmill, workshop, wall   (t1-t3 each)
+
+40 new PNGs at 64px (30 tier files + 10 `<type>.png` = T1 default) in assets/icons/buildings/ and web/icons/buildings/.
+Hub now has 21 types / 86 building icons. Same pipeline, same camera, same dress step; not re-rendered: the first 11 types.
+Sheet: renders/art/building_icons/_sheet_house_a_house_b_house_c_house_d_mine_saw.png (64px x3 on dark ground).
+
+LOOKED AT: all 30 on the sheet. Wear reads on every row: houses thatch -> terracotta/timber -> taller stone-footed;
+windmill scaffold -> roofed tower -> spired tower; wall bare stakes -> stone & timber -> white cut stone.
+WORST CASE: mine T1 and T2 (black portal on a dark earth footing) are the faintest icons - honest to the tier, will read dim
+on a dark hub. House A/B/C/D T1 are near-identical thatched boxes at 64px; the variants separate only from T2 up.
+CHECKS: every 256 PNG opaque > 8 pct, every 64 PNG opaque > 12 pct and border alpha < 0.02, re-opened after write; 30/30 passed.
+NOTE: wall/workshop t1 and wall t2/t3 carry their own materials (no kit tile) - looked at, they read correctly.
+
+## Wiring (not my lane)
+- HUB: pick `web/icons/buildings/<type>_t<tier>.png` for type in the 10 above; type keys use underscores (`house_a`).

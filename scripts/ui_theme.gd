@@ -287,6 +287,17 @@ static func town_progress(levels: Array, score: int) -> Dictionary:
 		"at_cur": at_cur, "at_next": at_next, "frac": frac, "maxed": maxed,
 		"to_next": 0 if maxed else maxi(0, at_next - score)}
 
+## U267/U270 (supervisor, 1 Dec): the plain tier word for the town's level, for the big level plate.
+## 1-3 HAMLET, 4-6 VILLAGE, 7-10 TOWN, 11-12 CITY (the 12 levels in Economy.TOWN_LEVELS).
+static func town_tier_word(level: int) -> String:
+	if level <= 3:
+		return "HAMLET"
+	if level <= 6:
+		return "VILLAGE"
+	if level <= 10:
+		return "TOWN"
+	return "CITY"
+
 ## U240: content's per-tier captions (data/lore_lines.json growth_tiers.card / card_short), cached. Returns
 ## {"card": [...], "short": [...]}; both empty when the file or keys are missing, so the band keeps the tier name.
 static var _captions: Dictionary = {}

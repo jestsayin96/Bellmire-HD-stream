@@ -117,6 +117,30 @@ for slot in sorted(os.listdir(src_root)):
         if nk in namemap: conflicts.append({"name": nm, "kept": namemap[nk], "dropped": rel})
         else: namemap[nk] = rel
 
+# ---- GEAR ICONS (weapons + armour, keyed by gear_manifest.json) ----
+gear_manifest_path = os.path.join(repo, "assets", "icons", "gear_manifest.json")
+if os.path.isfile(gear_manifest_path):
+    gear = json.load(open(gear_manifest_path, encoding="utf-8"))
+    for gkey, ginfo in sorted(gear.get("icons", {}).items()):
+        kind = ginfo["kind"]           # "weapons" or "armour"
+        gname = ginfo["name"]
+        gfile = ginfo["file"]          # "weapons/w_blade_ironmonger.png"
+        src_path = os.path.join(repo, "assets", "icons", gfile)
+        if not os.path.isfile(src_path):
+            missing_name.append(kind + "/" + gkey + " (gear PNG missing)")
+            continue
+        out_key = os.path.splitext(os.path.basename(gfile))[0]
+        rel = kind + "/" + out_key
+        dst = os.path.join(out_root, kind, out_key + ".webp")
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im = Image.open(src_path).convert("RGBA")
+        im.thumbnail((THUMB, THUMB), Image.LANCZOS)
+        im.save(dst, "WEBP", quality=QUALITY, method=6)
+        files.append({"path": rel + ".webp", "bytes": os.path.getsize(dst)})
+        nk = re.sub(r"\s+", " ", gname).strip().lower()
+        if nk in namemap: conflicts.append({"name": gname, "kept": namemap[nk], "dropped": rel})
+        else: namemap[nk] = rel
+
 total = sum(f["bytes"] for f in files)
 manifest = {"source_commit": commit, "source_dir": "assets/icons/items", "thumb_px": THUMB, "format": "webp",
             "quality": QUALITY, "count": len(files), "total_bytes": total, "named": len(namemap),

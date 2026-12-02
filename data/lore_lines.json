@@ -23091,6 +23091,62 @@
       "reward_text": "The Guildmaster pays in coin and enters your name.",
       "level_req": 8,
       "works": "specials_works.signing_book"
+    },
+    "qs_dry_the_lane": {
+      "name": "Dry the Lane",
+      "desc": "Dig out the lane gutter and lay stone along both edges. Test it with a bucket.",
+      "reward_text": "The Reeve pays in coin and stands you a drink.",
+      "level_req": 7,
+      "works": "homes_works.drains"
+    },
+    "qs_load_the_barge": {
+      "name": "Load the Barge",
+      "desc": "Hand crates from the dock to the crane hook and keep clear of the swing.",
+      "reward_text": "The wharfmaster pays in coin and a dry blanket.",
+      "level_req": 7,
+      "works": "harbour_works.crane"
+    },
+    "qs_sweep_the_flue": {
+      "name": "Sweep the Flue",
+      "desc": "Climb the baker's chimney with a brush and clear the soot before the morning bake.",
+      "reward_text": "The baker pays in coin and a warm loaf.",
+      "level_req": 9,
+      "works": "homes_works.chimneys"
+    },
+    "qs_clear_the_race": {
+      "name": "Clear the Race",
+      "desc": "Pull weed and branches from the millrace so the wheel turns free.",
+      "reward_text": "The miller pays in coin and a sack of flour.",
+      "level_req": 9,
+      "works": "mill_works.millrace"
+    },
+    "qs_drill_the_watch": {
+      "name": "Drill the Watch",
+      "desc": "Hold the pell while the watch drills in the yard. Take the bruises and keep count.",
+      "reward_text": "The Captain pays in coin and a place in the line.",
+      "level_req": 10,
+      "works": "garrison_works.training_yard"
+    },
+    "qs_file_the_rolls": {
+      "name": "File the Rolls",
+      "desc": "Carry the old rolls up to the Record Room and shelve them by year.",
+      "reward_text": "The clerk pays in coin and a stamped receipt.",
+      "level_req": 10,
+      "works": "keep_works.record_room"
+    },
+    "qs_stoke_the_boiler": {
+      "name": "Stoke the Boiler",
+      "desc": "Haul wood to the bathhouse and keep the copper hot until the last bather leaves.",
+      "reward_text": "The bath-keeper pays in coin and a long soak.",
+      "level_req": 11,
+      "works": "specials_works.boiler"
+    },
+    "qs_nail_the_wards": {
+      "name": "Nail the Wards",
+      "desc": "Hammer iron nails into the lintels and cut the rune on each sill.",
+      "reward_text": "The Warden pays in coin and trusts you with a key.",
+      "level_req": 12,
+      "works": "specials_works.wards"
     }
   },
   "_note_c300": "C-300 / The Freeze (TTN#23): shadow_hall words were already complete; this tops up the thinnest pools only, additive, +41 lines (crime_chronicle caught/escaped x5 crimes, jail x6, detection x4, guild_switch x5, bounty x5, npc_refusal x8). Tokens {hero} {shop} only. No key added to shadow_hall. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
@@ -23392,5 +23448,6 @@
       "quarryred": "Brown-red, the red vein in the stone.",
       "northwood": "Dark green. The wood to the north."
   },
-  "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note."
+  "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
+  "_note_c325": "C-325 / hub display copy: quest_starters 8 -> 16, +8 starters at town levels 7,7,9,9,10,10,11,12 (each tied to a real works feature). Same shape as C-299. READ BY: hub quest cards when wired. Dead until wired; content worker never touches code. No line states a dungeon floor count."
 }

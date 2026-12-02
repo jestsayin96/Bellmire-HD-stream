@@ -1,0 +1,103 @@
+{
+ "t1_tq": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.4686,
+  "lum_std": 0.265,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t2_tq": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.4686,
+  "lum_std": 0.2638,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t3_tq": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.4686,
+  "lum_std": 0.2628,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t1_top": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.6201,
+  "lum_std": 0.2566,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t2_top": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.6201,
+  "lum_std": 0.2546,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t3_top": {
+  "size": [
+   2000,
+   2000
+  ],
+  "opaque": 0.6201,
+  "lum_std": 0.2532,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.0011
+ },
+ "t1_sq": {
+  "size": [
+   1600,
+   1600
+  ],
+  "opaque": 0.5992,
+  "lum_std": 0.2634,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.2666
+ },
+ "t2_sq": {
+  "size": [
+   1600,
+   1600
+  ],
+  "opaque": 0.5995,
+  "lum_std": 0.2637,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.2706
+ },
+ "t3_sq": {
+  "size": [
+   1600,
+   1600
+  ],
+  "opaque": 0.5997,
+  "lum_std": 0.2621,
+  "border_alpha_min": 0.0,
+  "border_lum_std": 0.2729
+ },
+ "fail": [
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t1_tq.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t2_tq.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t3_tq.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t1_top.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t2_top.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t3_top.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t1_sq.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t2_sq.png",
+  "C:\\hd adventure\\bellmire-art\\renders\\art\\town_plan_t123\\town_t3_sq.png"
+ ]
+}

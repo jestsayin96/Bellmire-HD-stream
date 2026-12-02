@@ -1,9 +1,72 @@
+## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
+
+One merge into main (8b09507e):
+  H103 (hub): Wire hub_party_text — party roster + pack text dict (+8/-5 app.js)
+  6 keys wired (equipped_tag, carried_tag, pack_count, pack_title, pack_empty, hint_actions).
+  15 pre-staged. PARTY_TEXT const at L5554, all via el() + cleanName().trim().slice().
+  Security gate: el() 958, innerHTML 19 (page-owned), eval 0, Function 0, CSP strict.
+  No other lanes had new commits.
+
+Dead data at 16 (corrected from TL-88's 15 — C-344 added 2 keys not 1). 5 guards PASS.
+No hub publish delta (web/ unchanged, gh-pages current). Main push pending (auto-mode denied).
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
 ## D-267 — Game Build — 2 Dec 2026 ~15:09 CT
 
 S267: T9 town visual — wooden benches at house fronts from L3 (market town).
 Each house gets a Bench prop and a Bucket_Wooden_1 beside the front door, alternating left/right side based on a position hash. Appears from L3 onwards via _layer(3, ..), LOD culled at 75 m.
 
 Gates: headless parse RC 0, offfloor 0/1936 OK, twitch_parse 8/8 OK, townwalk in_solid 0/22987 PASS, delve_test OK floor 2.
+
+## D-268 — Game Build — 2 Dec 2026 ~16:09 CT
+
+**Street-side produce displays (L3+ market-town dressing)**
+
+Added S268 to `scripts/growth.gd`: three rotating produce-display variants
+placed on alternating sides of each house at L3+.  Variants: apple barrel +
+carrot crate, farm-crate apples + pot, barrel + bag.  Positioned outside the
+house footprint (`he.x + 0.6`) to avoid plinth/planter overlap.  `_layer(3)`
++ `_lod(65)`.
+
+**Gates**
+| Gate | Result |
+|------|--------|
+| Headless parse | RC 0, 0 SCRIPT ERROR |
+| Offfloor | 0/1996 off-floor, VERDICT OK |
+| Twitch parse | 8 checks, OK |
+| Delve test | 9001 frames, floor 2 reached |
+| Townwalk | 0/7639 in_solid at T=50s (clean, visual-only, incomplete at deadline) |
+
+Committed on `laptop`, pushed to `origin/laptop`.
 
 ## C-342 — Content — 2 Dec 2026 ~15:05 CT
 
@@ -28541,3 +28604,19 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family
 - Item: WORK_PLAN content row is stale (TL-85: daily/scout text, already shipped as C-341). Supervisor says pause new hub dicts while 6+ sit unwired, so took standing backlog 1, town building text, for the two newest committed visuals with no text: the bank building ladder (art, town_bank_t1/t2/t3.glb) and S267 front benches (L3+ houses).
 lore_lines.json +town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} (shape of town_buildings.special_tiers.*, tiers keyed to tier_levels 1/5/9), +town_front_benches{tiers[3]{name,crier,plaque}} (no `see` on purpose), +_note_c344. New top-level keys only; no new data file. All 168 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
 CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] and events.to_2/to_3 once the bank gets a plot (art notes it has none yet); growth.gd could read town_front_benches.tiers[tier-1] when it places benches. Dead until wired, on purpose.
+
+## U293 (HUD, 2026-12-02 17:03 -0600) - growth_progress wired into the town band, gated by caption fit
+- ui_theme.gd: growth_text() (cached lore_lines.json growth_progress) + pure growth_pct(frac, maxed) (floor, 0..99; 100 only when maxed).
+- hud_dock.gd band: note leads with the percent ("63%  19 to LV 5") ONLY when the tier caption still fits at the 72% floor beside it.
+- First try (always prepend) elided the LV8 caption to "A GUARD ON..." at 150% - rejected; caption outranks the percent.
+- Gates: headless --quit-after 300 = 0 SCRIPT ERROR / 0 Parse Error (only pre-existing missing .godot import cache for town_*.glb in W2).
+  Windowed tools/_u293_host.tscn sweep LV5/8/12 x 100/125/150 = 9 PNGs (renders/u293_*). Looked at LV8@150 (worst) and LV5@100.
+- HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
+  The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
+- P3 dropbag.gd still not in tree - bag timer not started.
+
+## C-345 | 2026-12-02T17:40:00-06:00
+- Item: WORK_PLAN content row (daily/scout/errand text) is stale: hub_daily_text, hub_scout_text, hub_errand_text already shipped in C-341. Took standing backlog 1, town building text, for the newest committed visual with no text: S268 street-side produce displays (L3+ houses, 3 variants).
+lore_lines.json +town_produce_displays{apples_carrots, apple_crate_pot, barrel_bag each tiers[3]{name,crier,plaque}} (shape of town_street_life.yard_storage, keyed to tier_levels 1/5/9, no `see` on purpose) +_note_c345. New top-level keys only; no new data file. All 171 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
+- CODE WIRING IMPLIED: growth.gd could read town_produce_displays.<variant>.tiers[tier-1] for the variant its position hash picks (V0 apples_carrots, V1 apple_crate_pot, V2 barrel_bag). Dead until wired, on purpose.
+- Merge note: docs/WORK_PLAN.md conflicted with origin/main; kept both sides, stripped marker lines only.

@@ -24572,5 +24572,66 @@
    }
   ]
  },
- "_note_c344": "C-344 added 2 Dec 2026 CST. town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} for the committed bank building ladder (art town_bank_t1/t2/t3.glb), and town_front_benches{tiers[3]{name,crier,plaque}} for S267 front benches at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count."
+ "_note_c344": "C-344 added 2 Dec 2026 CST. town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} for the committed bank building ladder (art town_bank_t1/t2/t3.glb), and town_front_benches{tiers[3]{name,crier,plaque}} for S267 front benches at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
+ "town_produce_displays": {
+  "_note": "C-345 / town-first: produce_displays = the street-side produce stands beside each house (S268, growth.gd, houses at town level 3+, three variants picked by position hash, side alternates). Variants match the committed props: apples_carrots (apple barrel + carrot crate), apple_crate_pot (apple farm-crate + pot), barrel_bag (barrel + bag). Each variant is tiers[3] keyed to town_buildings.tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is spoken when the display first appears (level 3). NO `see` key on purpose: the props are the same at every tier. Tier 1 is patched and make-do, tier 3 is established. READ BY: nothing yet. Dead until wired, on purpose.",
+  "apples_carrots": {
+   "tiers": [
+    {
+     "name": "The Windfall Barrel",
+     "crier": "A barrel of windfall apples and a crate of carrots, set out by the road. Take one and leave a coin.",
+     "plaque": "Coin in the jar."
+    },
+    {
+     "name": "The Apple Stand",
+     "crier": "Sound apples in a hooped barrel, carrots washed and stacked. The neighbours buy here now.",
+     "plaque": "Washed and stacked."
+    },
+    {
+     "name": "The Orchard Barrel",
+     "crier": "Red apples sorted by size, carrots tied in bunches. The price is chalked on the lid.",
+     "plaque": "Priced on the lid."
+    }
+   ]
+  },
+  "apple_crate_pot": {
+   "tiers": [
+    {
+     "name": "The Seconds Crate",
+     "crier": "A crate of bruised apples and a pot for the coins. Bruised is cheaper.",
+     "plaque": "Bruised, but sweet."
+    },
+    {
+     "name": "The Crate and Pot",
+     "crier": "A farm crate of good apples, and a lidded pot that does not rattle. Folk stop on the way to market.",
+     "plaque": "On the way to market."
+    },
+    {
+     "name": "The Fruit Crate",
+     "crier": "A painted crate of picked apples and an iron pot with the house mark. The apples go by noon.",
+     "plaque": "Gone by noon."
+    }
+   ]
+  },
+  "barrel_bag": {
+   "tiers": [
+    {
+     "name": "The Meal Barrel",
+     "crier": "A barrel with a board lid and a sack propped against it. Oats, mostly, and ask first.",
+     "plaque": "Ask first."
+    },
+    {
+     "name": "The Grain Barrel",
+     "crier": "A hooped barrel of grain and a sewn bag beside it. Weighed fairly, with a scoop that is the same size every day.",
+     "plaque": "Fair scoop."
+    },
+    {
+     "name": "The Pantry Barrel",
+     "crier": "A tight oak barrel and a bag of fine flour, both marked by the miller. The street buys its bread from this door.",
+     "plaque": "Marked by the miller."
+    }
+   ]
+  }
+ },
+ "_note_c345": "C-345 added 2 Dec 2026 CST. town_produce_displays{_note, apples_carrots/apple_crate_pot/barrel_bag each tiers[3]{name,crier,plaque}} for S268 street-side produce stands at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count."
 }

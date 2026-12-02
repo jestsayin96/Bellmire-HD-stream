@@ -54,6 +54,8 @@
   --r: 9px;
   --ui: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --serif: "Gloock", Georgia, serif;
+  --ink-faint: rgba(30,28,24,.08);
 }
 
 * { box-sizing: border-box; }
@@ -1489,7 +1491,7 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .shop-good .gcost { white-space: nowrap; }
 .shop-good .gcost .ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--gold, #c9a54a); }
 .shop-good.passing { background: rgba(201,165,74,.08); }
-.shop-good.mine { border-left-color: var(--accent, #3aa6a0); }
+.shop-good.mine { border-left-color: var(--teal); }
 /* RARITY HUE LADDER (17 Nov, Mr. E "yes i think so"): mirrored from tools/art/icons.py RARITY_HUE, sRGB floats x255. A rarity frame is DATA, not chrome. junk/starting/common stay BARE. */
 :root { --rar-uncommon: #ffffff; --rar-rare: #4d8cff; --rar-very-rare: #b359ff; --rar-legendary: #ff8c1f; --rar-artifact: #ff211a; }
 .rar-uncommon { border-left-color: var(--rar-uncommon); } .rar-rare { border-left-color: var(--rar-rare); }
@@ -1546,7 +1548,7 @@ html.watch .welcome, html.watch #welcomeBtn { display: none !important; }
 .sea-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
 .sea-list { list-style: none; margin: 8px 0 0; padding: 0; }
 .sea-row { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 2px 8px; align-items: center; padding: 5px 4px; position: relative; border-bottom: 1px solid rgba(128,128,128,.18); }
-.sea-row::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--fill, 0) * 100%); background: var(--accent, #3aa6a0); opacity: .7; }
+.sea-row::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: calc(var(--fill, 0) * 100%); background: var(--teal); opacity: .7; }
 .sea-row.lead::after { background: var(--gold, #c9a54a); opacity: 1; }
 .sea-row.gone .sea-name { opacity: .8; }
 .sea-rank { font-size: .85rem; opacity: .8; }
@@ -2313,6 +2315,31 @@ html.watch .qs-row.qs-expandable:hover { background: rgba(255,255,255,.03); }
 html.watch .qs-name         { color: var(--parch-lo); }
 html.watch .qs-tag          { color: var(--dead); }
 html.watch .qs-desc         { color: var(--parch-lo); }
+
+/* H96: district life (dl-) watch overrides */
+html.watch .dl-row   { border-bottom-color: rgba(233,214,168,.06); }
+html.watch .dl-name  { color: var(--gold-dk); }
+html.watch .dl-line  { color: var(--parch-lo); opacity: .65; }
+
+/* H96: season (sea-) watch overrides */
+html.watch .sea-row       { border-bottom-color: rgba(233,214,168,.08); }
+html.watch .sea-subtitle  { color: var(--dead); }
+html.watch .sea-sub       { opacity: .55; }
+
+/* H96: My Room (room-, rinv-) watch overrides */
+html.watch .room-hero     { border-color: rgba(233,214,168,.12); }
+html.watch .room-row      { border-left-color: var(--dead); }
+html.watch .room-row.room-done { border-left-color: var(--teal-ink); }
+html.watch .room-st       { color: var(--dead); }
+html.watch .rinv-row:hover { background: rgba(255,255,255,.03); }
+html.watch .rinv-qty      { color: var(--dead); }
+html.watch .rinv-wt       { color: var(--dead); }
+html.watch .rinv-val      { color: var(--dead); }
+html.watch .rinv-vh       { color: var(--dead); }
+
+/* H96: satchel (sat-) watch overrides */
+html.watch .sat-controls  { opacity: .7; }
+html.watch .sat-tick      { background: rgba(233,214,168,.2); }
 .wl-onset .wl-label { color: var(--teal); }
 
 

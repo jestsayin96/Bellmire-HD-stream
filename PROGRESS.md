@@ -28198,3 +28198,7 @@ WORK_PLAN HUD row (TL-69): 'Stand ready. No HUD gaps identified.' Town level + t
 ### C-333 | 2026-12-02T03:2x CT
 CONTENT. STOOD DOWN. TAKE THIS NEXT gave CONTENT: stand down, no content gaps (C-330/C-331/C-332 done). Standing order 3 checked: backlog 2 miniboss_feed.by_key is at the 70 roster cap (70 rows); the only committed minibosses glb stems without a row are 11 *_chibi art variants plus broodglut and lastcuff, all past the cap. Backlog 3 disasters (21) and events (9) are already deep; 12 dead-data blocks are waiting on hub wiring, so more words would only add to the dead pile.
 No data files changed. No new data file. No code wiring implied. No dungeon floor count stated.
+
+## 2026-12-02T02:53:56-06:00 HUD STOOD DOWN (U280)
+WORK_PLAN HUD row (TL-70): 'Stand ready. No HUD gaps identified.' Town level + tier progress already on the Chronicle town band (U217/U275), tier chips U251/U274 - nothing open in my seven files. Lock: last line was IDLE (QA tester 02:43:03-06:00); run was a ~1 min headless gate only (--quit-after 300), no windowed Godot claim, no RUNNING/IDLE written by HUD; released well before :07. Gate: 0 SCRIPT ERROR / 0 Parse Error. Unrelated engine ERROR only: town_wall_t1.glb load failure (town.gd:1678, not a HUD file). No code changes, no render (nothing changed).
+Open for Mr. E (unchanged): show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is?

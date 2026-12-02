@@ -366,6 +366,29 @@ func _upgrade(plot: Dictionary) -> void:
     _prop(bench_nd, PROPS, "Bucket_Wooden_1", bp + Vector3(bside * 0.9, 0.0, 0.4), -0.3, 1.0)
     _layer(3, bench_nd)
     _lod(bench_nd, 75.0)      # S267: front-wall benches
+    # S268: market-town produce displays — farm goods at the side of each house.
+    # Three rotating variants placed deterministically. Gives L3+ a bustling
+    # market-town feel with crates, barrels and produce on the street side.
+    var produce := Node3D.new()
+    h.add_child(produce)
+    var pr_v := int(absf(h.position.x * 7.0 + h.position.z * 2.0)) % 3
+    var pr_side := 1.0 if int(absf(h.position.z * 4.0 + h.position.x)) % 2 == 0 else -1.0
+    var pp := Vector3(c.x + pr_side * (he.x + 0.6), 0.0, c.y + 0.3)
+    match pr_v:
+        0:
+            # apple barrel with carrot crate
+            _prop(produce, PROPS, "Barrel_Apples", pp, 0.2, 1.3)
+            _prop(produce, PROPS, "FarmCrate_Carrot", pp + Vector3(pr_side * 0.9, 0.0, 0.5), -0.1, 1.3)
+        1:
+            # farm crate apples with pot
+            _prop(produce, PROPS, "FarmCrate_Apple", pp, 0.4, 1.3)
+            _prop(produce, PROPS, "Pot_1", pp + Vector3(pr_side * 0.8, 0.0, -0.4), 0.0, 1.0)
+        2:
+            # barrel with wooden bag
+            _prop(produce, PROPS, "Barrel", pp, -0.3, 1.3)
+            _prop(produce, PROPS, "Bag", pp + Vector3(pr_side * 0.85, 0.0, 0.3), 0.5, 1.2)
+    _layer(3, produce)
+    _lod(produce, 65.0)       # S268: street-side produce displays
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)

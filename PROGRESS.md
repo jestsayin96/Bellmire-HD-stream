@@ -28311,3 +28311,13 @@ _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual 
 CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
 Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
 Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.
+
+### S263 — street banners (game build, 2026-12-02 11:25 CT)
+growth.gd `_street_banners()`: added livery-coloured cloth banners on wooden poles
+along main roads at L5+ (free city). Poles (4.8 m) with dark finial caps, wooden
+crossbars, and double-sided cloth rectangles (1.8 m × 0.85 m) in rotating LIVERY_BANNER
+colours (blue, green, red, yellow). Placed every ~20 m on alternating road sides,
+mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
+Called from setup() after _street_lanterns().
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran.

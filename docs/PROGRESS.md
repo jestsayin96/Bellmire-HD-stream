@@ -1,3 +1,18 @@
+## D254 — LOD culling for road parts and street lanterns (game build, 01:09 CT 2 Dec 2026)
+- town.gd _road_strip(): added visibility_range_end = 240.0 and
+  cast_shadow = SHADOW_CASTING_SETTING_OFF on road MeshInstance3Ds.
+  Roads are flat ground geometry — no shadow needed, culled at 240 m.
+- growth.gd _street_lanterns(): added visibility_range_end = 140.0 and
+  cast_shadow = SHADOW_CASTING_SETTING_OFF on all four lantern mesh pieces
+  (post, arm, head, cap). Added distance_fade_enabled with begin=50 length=10
+  on the OmniLight3D (60 m effective range, matching monster.gd pattern).
+- OmniLight3D does not have visibility_range_end in Godot 4.7 (it is on
+  GeometryInstance3D); uses Light3D's distance_fade system instead.
+- Gates: parse 0, OFFFLOOR OK 0/1970, TWITCH_PARSE OK (8 checks),
+  townwalk ran (timed out at bridge limit, 0 errors, 0 in-solid, 0 stuck),
+  delve_test ran.
+- Polish pass for road parts (WORK_PLAN TAKE THIS NEXT, standing order #4).
+
 ## D250 — Town visual progression: wire wall_works (game build, 21:12 CT 1 Dec 2026)
 - town_tiers.gd changes(): added "wall_works" to the works_key loop (was 13 families,
   now 14). C-279 gate + tower, 2 features, same 1/5/9 clock-tier shape, no mesh.

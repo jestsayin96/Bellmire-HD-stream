@@ -28524,3 +28524,8 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 ## NEEDS MR. E
 - HUD row: "show a growth_progress line in the band?" — still open since U291.
 - 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?
+
+### C-343 | 2026-12-02T15:50:00-06:00
+CONTENT: TAKE THIS NEXT gave daily/scout text (already done as C-341/C-342). Supervisor says pause new hub dicts while 6+ sit unwired (7 pre-staged now), so took standing backlog 1, town building text, for the two newest committed visuals with no text: S266 yard storage (L2+) and S265 vendor carts (L3+).
+lore_lines.json +town_street_life{yard_storage, vendor_carts} (3 variants x 3 tiers each, {name, crier, plaque}, keyed to tier_levels 1/5/9, no `see` on purpose) + _note_c343. New top-level keys only; no new data file. All 166 pre-existing keys byte-identical (file prefix unchanged); all 15 data/*.json parse. No floor counts.
+CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family>.<variant>.tiers[tier-1] for crier and plaque when growth.gd places those props. Dead until wired, on purpose.

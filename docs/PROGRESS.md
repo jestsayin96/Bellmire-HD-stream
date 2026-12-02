@@ -1,3 +1,15 @@
+## D249 — Action queue: quest_accept wired (game build, 20:08 CT 1 Dec 2026)
+- hub_actions.gd: added quest_accept to KINDS; translate() extracts quest name;
+  decide() calls town.quest_accept() directly (no !quest chat command exists) and
+  fires hub_announce for Twitch chat
+- town.gd: new quest_accept(uid, quest_key) function — validates against posted
+  quests (_qb_posted) and starter quests (_qs_available) by id or title/name;
+  one active quest per hero; returns acceptance or refusal string
+- snapshot_pub.gd: additive row["quest"] = hero's active quest name for hub sheet
+- Gates: parse 0, offfloor 0, twitch_parse OK, townwalk OK, delve_test OK
+- Standing order (2) action-queue polling: quest_accept DONE; equip already
+  handled as "wear" (S169); sell deliberately not offered in hub ACTIONS
+
 ## D-S225 — 2026-11-30 19:10 CT — freeze re-audit: no closeable items, standing-order backlog clear
 
 ## D234 — Freeze audit (game build, 04:08 CT 1 Dec 2026)

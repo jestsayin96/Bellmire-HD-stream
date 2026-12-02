@@ -28089,3 +28089,15 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
 **Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
 **For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.
+
+### D-S252 : street lanterns along main roads : 2026-12-01T23:24:17-06:00
+- **What**: procedural street lanterns placed every ~14 m along main roads
+  (half_width >= 3.0), alternating sides; wooden post + glowing head +
+  OmniLight3D; gated at visual stage 3 (market town) via _layer(3, ...)
+- **Where**: scripts/growth.gd new _street_lanterns() method called
+  from setup() after _pick_specials()
+- **How**: walks town._road_segs, filters for main roads, computes
+  perpendicular offset to place each lantern beside the carriageway;
+  daylight.gd auto-discovers the OmniLight3D for night-glow management
+- **Gates**: parse 0 errors, off-floor OK, TWITCH_PARSE OK (8 checks),
+  townwalk runs, delve_test runs

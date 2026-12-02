@@ -531,6 +531,7 @@ var landmarks := {}           # key -> [pos, fwd]
 var _house_box := {}          # shape -> [half extents Vector2, centre offset Vector2]
 var _house_door := {}         # shape -> local door position (street-most Door_* node)
 var _road_segs := []          # [a, b, half_width] - every carriageway
+var road_parts := []            # cobblestone road MeshInstance3Ds for material swap
 var _objs := []               # [pos, radius] - structures nothing may overlap
 var shops := []               # [type, pos, fwd]
 var towers := []              # Vector3
@@ -2493,7 +2494,11 @@ func _road_strip(pts_in: Array[Vector3], w: float, dirt := false) -> void:
             rm.albedo_color = Color(0.78, 0.66, 0.52)
         _mat[mkey] = rm
     mi.material_override = _mat[mkey]
+    mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    mi.visibility_range_end = 240.0
     add_child(mi)
+    if not dirt:
+        road_parts.append(mi)
 
 ## ---------------------------------------------------------------- town wall
 ## An ellipse fitted OUTSIDE every plot, broken where a road reaches it (a

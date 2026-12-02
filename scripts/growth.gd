@@ -87,6 +87,7 @@ func setup(t) -> void:
         _upgrade(plot)
         _lot(plot)
     _pick_specials()
+    _street_lanterns()
 
 ## ---------------------------------------------------------------- levels
 func show_level(lv: int, quiet := false) -> void:
@@ -132,6 +133,16 @@ func show_level(lv: int, quiet := false) -> void:
     for w in town.wall_parts:
         if is_instance_valid(w):
             w.set("material_override", wm)
+    # D-S251: road surface progression
+    var rm: Material = town._mat.get("_road_strip") as Material
+    if rm != null:
+        var cobble_src: StandardMaterial3D = town._mat.get("MI_Cobble") as StandardMaterial3D
+        var dirt_src: StandardMaterial3D = town._mat.get("MI_Dirt") as StandardMaterial3D
+        if cobble_src != null and dirt_src != null:
+            var paved := lv >= 3
+            var src: StandardMaterial3D = cobble_src if paved else dirt_src
+            (rm as StandardMaterial3D).albedo_texture = src.albedo_texture
+            (rm as StandardMaterial3D).albedo_color = src.albedo_color if paved else Color(0.78, 0.66, 0.52)
     if quiet or was <= 0 or lv <= was:
         return
     var feed: Array = town.feed
@@ -269,6 +280,16 @@ func _label(parent: Node3D, text: String, pos: Vector3, size := 52, col := Color
     parent.add_child(lb)
     return lb
 
+## S255: apply LOD culling to small decoration meshes — cull beyond dist,
+## shadows off (flat/small geometry near houses, not worth shadow-mapping)
+func _lod(parent: Node3D, dist: float) -> void:
+    for c in parent.get_children():
+        if c is GeometryInstance3D:
+            c.visibility_range_end = dist
+            c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        elif c.get_child_count() > 0:
+            _lod(c, dist)
+
 ## the plot's frame: origin on the ground at the plot, +Z toward the street
 func _frame(plot: Dictionary) -> Node3D:
     var nd := Node3D.new()
@@ -310,6 +331,7 @@ func _upgrade(plot: Dictionary) -> void:
         var nm: String = ["Flower_3_Group", "Flower_4_Group", "Bush_Common_Flowers"][int(absf(gp.x * 7.0 + h.position.x)) % 3]
         _prop(garden, NATURE, nm, gp + Vector3(0, 0.45, 0), 0.0, 0.5 if nm != "Bush_Common_Flowers" else 0.32)
     _layer(2, garden)
+    _lod(garden, 100.0)      # S255: flower boxes, bushes
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)
@@ -319,6 +341,7 @@ func _upgrade(plot: Dictionary) -> void:
     _box(signs, Vector3(0.07, 0.68, 0.06), Vector3(sx, 2.55, door.z + 1.03), _wood)
     _box(signs, Vector3(0.22, 0.3, 0.22), Vector3(door.x - 1.2, 2.3, door.z + 0.2), _glowmat)
     _layer(3, signs)
+    _lod(signs, 100.0)      # S255: hanging signs, door lamps
     # walled town: a stone plinth round the back and sides, and a chimney
     var stone := Node3D.new()
     h.add_child(stone)
@@ -333,12 +356,14 @@ func _upgrade(plot: Dictionary) -> void:
     _box(stone, Vector3(0.9, ch_h, 0.9), chp, sm)
     _box(stone, Vector3(1.1, 0.18, 1.1), chp + Vector3(0, ch_h * 0.5, 0), sm)
     _layer(4, stone)
+    _lod(stone, 120.0)      # S255: stone plinths, chimneys
     # seat of the valley: a pennant on the ridge
     var pen := Node3D.new()
     h.add_child(pen)
     _box(pen, Vector3(0.09, 2.2, 0.09), Vector3(c.x - he.x * 0.25, top + 0.6, c.y), _wood)
     _box(pen, Vector3(1.1, 0.5, 0.04), Vector3(c.x - he.x * 0.25 + 0.58, top + 1.4, c.y), cloth)
     _layer(6, pen)
+    _lod(pen, 100.0)        # S255: ridge pennants
 
 ## a staked lot: pegs, a line, cleared earth and the timber waiting for it
 func _lot(plot: Dictionary) -> void:
@@ -364,6 +389,7 @@ func _lot(plot: Dictionary) -> void:
         for k in range(3 - r):
             _box(lot, Vector3(3.4, 0.24, 0.24), tp + Vector3(0, 0.32 + 0.24 * float(r), -0.3 + 0.27 * float(k) + 0.13 * float(r)), _wood)
     _prop(lot, PROPS, "Crate_Wooden", Vector3(c.x + hx * 0.45, 0.0, c.y + hz * 0.3), 0.4, 1.3)
+    _lod(lot, 80.0)            # S255: staked lots (pegs, timber, crate)
     _lots.append([plot, lot])
 
 ## ---------------------------------------------------------------- new buildings
@@ -699,6 +725,67 @@ func _mage_tower(nd: Node3D, plot: Dictionary) -> void:
     _box(nd, Vector3(1.4, 2.4, 0.3), Vector3(c.x, 1.3, c.y + r + 0.05), _dark)
     _box(nd, Vector3(0.22, 0.3, 0.22), Vector3(c.x - 1.0, 2.4, c.y + r + 0.25), _arcane)
     _label(nd, NAMES["mage_tower"], Vector3(c.x, 3.1, c.y + r + 0.3), 50, Color(0.85, 0.75, 1.0))
+
+
+
+## D-S252: street lanterns along main roads from level 3 (market town)
+func _street_lanterns() -> void:
+    var segs: Array = town._road_segs
+    if segs.is_empty():
+        return
+    var step := 7          # every 7th segment ~ 14 m
+    var side := 1.0
+    var count := 0
+    for seg in segs:
+        var hw: float = float(seg[2])
+        if hw < 3.0:
+            continue
+        if count % step == 0:
+            var a: Vector3 = seg[0] as Vector3
+            var b: Vector3 = seg[1] as Vector3
+            var mid := (a + b) * 0.5
+            var d := (b - a)
+            if d.length_squared() < 0.01:
+                count += 1
+                continue
+            d = d.normalized()
+            var perp := Vector3(-d.z, 0.0, d.x)
+            var off := hw + 0.6
+            var lx := mid.x + perp.x * side * off
+            var lz := mid.z + perp.z * side * off
+            var nd := Node3D.new()
+            nd.position = Vector3(lx, town.height_at(lx, lz), lz)
+            nd.rotation.y = atan2(-perp.x * side, -perp.z * side)
+            add_child(nd)
+            # post
+            var post := _cyl(nd, 0.07, 0.09, 3.2, Vector3(0, 1.6, 0), _wood, 8)
+            post.visibility_range_end = 140.0
+            post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # arm
+            var arm := _box(nd, Vector3(0.06, 0.06, 0.65), Vector3(0, 3.0, 0.3), _wood)
+            arm.visibility_range_end = 140.0
+            arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # lantern head
+            var head := _box(nd, Vector3(0.22, 0.32, 0.22), Vector3(0, 2.84, 0.6), _glowmat)
+            head.visibility_range_end = 140.0
+            head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # cap
+            var cap := _box(nd, Vector3(0.3, 0.06, 0.3), Vector3(0, 3.02, 0.6), _dark)
+            cap.visibility_range_end = 140.0
+            cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            # warm light - daylight.gd picks this up automatically
+            var l := OmniLight3D.new()
+            l.light_color = Color(1.0, 0.82, 0.55)
+            l.light_energy = 1.3
+            l.omni_range = 8.0
+            l.position = Vector3(0, 2.7, 0.6)
+            l.distance_fade_enabled = true
+            l.distance_fade_begin = 50.0
+            l.distance_fade_length = 10.0
+            nd.add_child(l)
+            _layer(3, nd)
+            side *= -1.0
+        count += 1
 
 
 ## ---------------------------------------------------------------- D31a scaffolding

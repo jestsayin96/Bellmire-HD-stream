@@ -1150,6 +1150,66 @@ ol.ladder { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 760px) { .st-grid { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 26px; } }
 @media (forced-colors: active) { .rung.now .rg-dot, .rung.done .rg-dot { forced-color-adjust: none; } }
 
+
+/* ---- H88: Town Map ---- */
+.map-fig { margin: 0 auto; text-align: center; max-width: 512px; }
+.map-main { display: block; width: 100%; max-width: 512px; height: auto; border-radius: 10px;
+  border: 2px solid rgba(198,146,47,.35); box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  image-rendering: auto; background: rgba(233,214,168,.07); }
+.map-cap { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.map-stage { font-family: var(--serif); font-size: 1.15rem; color: var(--gold); letter-spacing: .03em; }
+.map-lvl { font-size: .82rem; color: var(--ink-mid); }
+
+.map-strip { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.map-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px;
+  border-radius: 10px; border: 2px solid rgba(198,146,47,.18); background: rgba(233,214,168,.04);
+  transition: border-color .2s, box-shadow .2s; cursor: default; min-width: 0; flex: 0 1 auto; }
+.map-thumb.map-active { border-color: var(--teal); box-shadow: 0 0 10px rgba(14,106,102,.25); }
+.map-th-img { display: block; width: 140px; height: 140px; border-radius: 6px; image-rendering: auto;
+  border: 1px solid rgba(198,146,47,.22); }
+.map-th-label { font-family: var(--serif); font-size: .92rem; color: var(--parch); }
+.map-th-range { font-size: .72rem; color: var(--ink-mid); }
+.map-th-cur { font-size: .68rem; color: var(--teal); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+
+
+/* Map: H88 — text from hub_map_text (C-329) */
+.map-subtitle { font-size: .88rem; color: var(--ink-mid); margin: 0 0 14px; font-style: italic; text-align: center; }
+.map-stage-line { font-size: .88rem; color: var(--parch-dim); margin: 8px auto 0; max-width: 420px; text-align: center; line-height: 1.5; }
+.map-lvl-note { font-size: .82rem; color: var(--ink-mid); margin: 6px auto 0; max-width: 420px; text-align: center; line-height: 1.45; }
+.map-hint { font-size: .76rem; color: var(--teal); margin: 10px auto 0; text-align: center; opacity: .8; }
+/* Map: OBS overlay dark mode */
+html.watch .map-main { border-color: rgba(198,146,47,.2); box-shadow: 0 4px 18px rgba(0,0,0,.5); }
+html.watch .map-thumb { border-color: rgba(198,146,47,.12); background: rgba(0,0,0,.15); }
+html.watch .map-thumb.map-active { border-color: var(--teal); box-shadow: 0 0 10px rgba(14,106,102,.18); }
+html.watch .map-th-img { border-color: rgba(198,146,47,.15); }
+html.watch .map-subtitle { color: var(--ink-mid); }
+html.watch .map-stage-line { color: rgba(221,205,163,.6); }
+html.watch .map-lvl-note { color: var(--ink-mid); }
+html.watch .map-hint { color: var(--teal); opacity: .7; }
+
+/* Map: mobile */
+@media (max-width: 520px) {
+  .map-th-img { width: 100px; height: 100px; }
+  .map-strip { gap: 8px; }
+  .map-thumb { padding: 6px; }
+  .map-stage-line, .map-lvl-note { max-width: 100%; font-size: .8rem; }
+  .map-hint { font-size: .72rem; }
+}
+
+/* Map: forced-colors (high-contrast) */
+@media (forced-colors: active) {
+  .map-main, .map-th-img { border: 2px solid ButtonText; }
+  .map-thumb.map-active { border-color: Highlight; outline: 2px solid Highlight; }
+}
+
+/* Map: print */
+@media print {
+  .map-main { max-width: 400px; border: 1px solid #000; box-shadow: none; }
+  .map-thumb { border: 1px solid #666; box-shadow: none; }
+  .map-subtitle, .map-stage-line, .map-lvl-note { color: #333; }
+  .map-hint { color: #555; }
+}
+
 /* ============================================================ H20: the character sheet
    Parchment and ink; teal for the one accent, gold restrained. A field the town does not
    publish is a dashed, quiet cell - an honest gap, never a zero. */
@@ -2047,14 +2107,80 @@ ol.bagmap, ul.bagmarks { list-style: none; margin: 0; padding: 0; }
 .ladpeers { margin-top: 12px; }
 .ladpeers .chips { margin: 4px 0 0; }
 
-/* v23: the Party card in My Room */
+/* H87: enhanced party management viewer panel — banner, composition summary,
+   grouped management forms, status-badged recent requests. el()-only DOM; every
+   snapshot value reaches DOM through textContent only. No snapshot field as
+   URL/src/href/style. Icons from ICON_SET whitelist. */
 .room-party { margin: 10px 0; }
 .room-party > summary { cursor: pointer; }
-.party-forms { display: grid; gap: 10px; max-width: 460px; margin: 8px 0; }
-.party-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.party-form .suggest-input { flex: 1 1 140px; min-width: 0; }
+
+/* ---- status banner ---- */
+.party-banner { border-radius: 8px; padding: 10px 12px; margin: 8px 0; }
+.party-banner.delving { background: rgba(35,166,160,.12); border: 1px solid var(--teal-ink); }
+.party-banner.idle    { background: rgba(90,60,28,.06); border: 1px solid var(--edge-2); }
+.party-flag { display: flex; align-items: center; gap: 10px; }
+.party-flag-ic { width: 1.6rem; height: 1.6rem; flex-shrink: 0; }
+.party-banner.delving .party-flag-ic { color: var(--teal-ink); }
+.party-banner.idle .party-flag-ic    { color: var(--ink-soft); }
+.party-flag-txt { display: flex; flex-direction: column; gap: 1px; }
+.party-flag-title { font-weight: 800; font-size: .92rem; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+.party-banner.delving .party-flag-title { color: var(--teal-ink); }
+.party-flag-sub { font-size: .78rem; color: var(--ink-soft); }
+
+/* ---- composition summary ---- */
+.party-comp { margin: 4px 0; }
+.comp-bar { display: grid; gap: 6px; }
+.comp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp-chip { display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.comp-ic { width: .95em; height: .95em; }
+.comp-alive   { color: var(--teal-ink); background: rgba(35,166,160,.12); }
+.comp-fallen  { color: var(--parch-hi); background: var(--bad); }
+.comp-burning { color: var(--parch-hi); background: var(--warn); }
+.comp-classes { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp-cls { font-size: .72rem; color: var(--ink-soft); font-weight: 600; letter-spacing: .02em; }
+.comp-strength { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: 2px; }
+.comp-slabel { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.comp-sbar { height: 6px; background: rgba(90,60,28,.12); border-radius: 3px; overflow: hidden; }
+.comp-sfill { display: block; height: 100%; width: calc(var(--str, 1) * 100%); background: var(--teal); border-radius: 3px; transition: width .4s ease; }
+.comp-sfill.wounded  { background: var(--warn); }
+.comp-sfill.critical { background: var(--bad); }
+.comp-sval { font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+/* ---- management section ---- */
+.party-mgmt { background: rgba(90,60,28,.04); border: 1px solid var(--edge-2); border-radius: 8px; padding: 10px 12px; margin: 6px 0; max-width: 460px; }
+.party-mgmt .room-h { margin: 0 0 8px; font-size: .92rem; }
+.party-forms { display: grid; gap: 10px; margin: 8px 0; }
+.party-form { display: grid; gap: 6px; }
+.pf-head { display: flex; align-items: center; gap: 6px; }
+.pf-ic { width: 1.1rem; height: 1.1rem; color: var(--teal-ink); flex-shrink: 0; }
+.pf-label { font-weight: 700; font-size: .82rem; color: var(--ink); }
+.pf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pf-row .suggest-input { flex: 1 1 140px; min-width: 0; }
 .party-forms .chip, .party-form .chip { justify-self: start; padding: 8px 18px; }
+.party-leave { margin-top: 4px; }
+.party-leave.armed { background: var(--bad); color: var(--parch-hi); border-color: var(--bad); }
 .party-forms[hidden] { display: none; }
+
+/* ---- recent request badges ---- */
+.party-requests .room-row { display: grid; gap: 3px; padding: 6px 8px; }
+.pr-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.pr-who { font-size: .85rem; color: var(--ink-soft); }
+.pst-badge { display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; margin-left: auto; white-space: nowrap; }
+.pst-queued  { color: var(--ink); background: rgba(198,146,47,.22); }
+.pst-done    { color: var(--parch-hi); background: var(--teal-ink); }
+.pst-refused { color: var(--parch-hi); background: var(--bad); }
+.pst-expired { color: var(--ink-soft); background: rgba(90,60,28,.12); }
+.pst-unknown { color: var(--ink-soft); background: rgba(90,60,28,.08); }
+.pr-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.pr-ago { font-size: .76rem; color: var(--ink-soft); }
+
+/* ---- OBS overlay dark mode ---- */
+html.watch .party-banner.delving { background: rgba(35,166,160,.08); border-color: var(--teal-ink); }
+html.watch .party-banner.idle    { background: rgba(233,214,168,.04); border-color: rgba(233,214,168,.18); }
+html.watch .party-mgmt { background: rgba(233,214,168,.03); border-color: rgba(233,214,168,.12); }
+html.watch .comp-sbar { background: rgba(233,214,168,.1); }
+html.watch .pst-queued { background: rgba(198,146,47,.18); }
+html.watch .pst-expired { background: rgba(233,214,168,.08); }
 
 /* H41: per-building tier pips (the town's own list; tier chooses how many known pips are lit) */
 .st-tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
@@ -2488,5 +2614,84 @@ details.cmd > summary,
 .sp-expandable,
 .qs-row.qs-expandable,
 .beast {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===========================================================================
+   H89 — QUEST LOG VIEWER
+   Collapsible panel in the Room tab showing the viewer's quest notes: the note
+   in hand (most recent done quest_accept), recent quest requests filtered from
+   the action queue, a link to the quest board, and a plan note. All content
+   text from hub_quest_log_text in LORE_FROZEN.
+   Security: el()-only DOM throughout. No innerHTML. No snapshot field as
+   URL/src/href/style. Category/rank/reward lookups are page-owned constants.
+   No new data, no new fetch, no CSP change, no markup change outside JS.
+   =========================================================================== */
+.room-questlog { margin: 10px 0; }
+.room-questlog > summary { cursor: pointer; }
+.ql-sub { font-size: .82rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 6px; }
+.ql-section { font-size: .88rem; font-weight: 700; color: var(--ink); margin: 12px 0 4px; letter-spacing: .01em; }
+
+/* ---- in-hand display ---- */
+.ql-inhand { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--teal-ink); border-radius: 7px; background: rgba(35,166,160,.08); }
+.ql-ic { flex: none; width: 1.2rem; height: 1.2rem; color: var(--teal-ink); }
+.ql-quest-name { font-weight: 700; font-size: .9rem; color: var(--ink); overflow-wrap: anywhere; }
+.ql-hint { font-size: .78rem; color: var(--ink-soft); font-style: italic; margin: 2px 0 0; }
+
+/* ---- quest detail card ---- */
+.ql-detail { margin: 6px 0 2px; padding: 8px 10px; border-left: 2px solid var(--teal); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.ql-drow { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; font-size: .82rem; margin: 2px 0; }
+.ql-dk { color: var(--ink-soft); font-weight: 600; white-space: nowrap; }
+.ql-dv { color: var(--ink); overflow-wrap: anywhere; }
+.ql-desc { font-size: .82rem; color: var(--ink-soft); font-style: italic; margin: 6px 0 0; line-height: 1.35; }
+
+/* ---- recent requests list ---- */
+.ql-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ql-row { padding: 5px 8px; border-left: 3px solid var(--ink-soft); display: grid; gap: 2px; }
+.ql-row.ql-done    { border-left-color: var(--teal-ink); }
+.ql-row.ql-refused { border-left-color: var(--bad, #8a2a1c); }
+.ql-row.ql-expired { border-left-color: rgba(90,60,28,.25); }
+.ql-row.ql-queued  { border-left-color: var(--gold, #c6922f); }
+.ql-req { font-size: .88rem; color: var(--ink); overflow-wrap: anywhere; }
+.ql-badge { display: inline-block; font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; white-space: nowrap; justify-self: start; }
+.ql-badge-queued  { color: var(--ink); background: rgba(198,146,47,.22); }
+.ql-badge-done    { color: var(--parch-hi); background: var(--teal-ink); }
+.ql-badge-refused { color: var(--parch-hi); background: var(--bad); }
+.ql-badge-expired { color: var(--ink-soft); background: rgba(90,60,28,.12); }
+.ql-stline { font-size: .78rem; color: var(--ink-soft); font-style: italic; }
+.ql-result { font-size: .78rem; color: var(--ink-soft); }
+.ql-ago { font-size: .72rem; color: var(--ink-soft); }
+
+/* ---- board link button ---- */
+.ql-boardlink { margin: 10px 0 2px; }
+
+/* ---- plan note ---- */
+.ql-plan { margin: 6px 0 0; }
+
+/* ---- OBS overlay dark mode ---- */
+html.watch .ql-inhand { background: rgba(35,166,160,.06); border-color: var(--teal-ink); }
+html.watch .ql-detail  { background: rgba(233,214,168,.03); }
+html.watch .ql-row     { border-left-color: rgba(233,214,168,.18); }
+html.watch .ql-row.ql-done    { border-left-color: var(--teal-ink); }
+html.watch .ql-row.ql-refused { border-left-color: var(--bad); }
+html.watch .ql-row.ql-expired { border-left-color: rgba(233,214,168,.1); }
+html.watch .ql-row.ql-queued  { border-left-color: rgba(198,146,47,.35); }
+html.watch .ql-badge-queued  { background: rgba(198,146,47,.18); }
+html.watch .ql-badge-expired { background: rgba(233,214,168,.08); }
+
+/* ---- touch target on board link ---- */
+@media (pointer: coarse) {
+  .ql-boardlink { min-height: 44px; display: inline-flex; align-items: center; padding: 6px 4px; }
+}
+
+/* ---- user-select: quest log interactive bits ---- */
+.room-questlog > summary,
+.ql-boardlink,
+.ql-badge {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.room-questlog > summary,
+.ql-boardlink {
   -webkit-tap-highlight-color: transparent;
 }

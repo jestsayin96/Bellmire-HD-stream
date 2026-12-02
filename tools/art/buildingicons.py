@@ -31,6 +31,10 @@ KIT_TEX = {"MI_Brick": "T_Brick_BaseColor.png", "MI_Plaster": "T_Plaster_BaseCol
 KIT_FLAT = {"MI_MetalOrnaments": ((0.07, 0.07, 0.08, 1), 0.42, 1.0), "MI_Vine": ((0.17, 0.30, 0.12, 1), 0.85, 0.0),
             "MI_WindowGlass": ((0.09, 0.12, 0.15, 1), 0.12, 0.0)}
 
+# hub-dashboard legibility: the mine T1/T2 portal is black on dark earth and read faintest on the 64px sheet.
+# Only extra light, no geometry change - the tier is still the tier. (t, k) -> light multiplier.
+LIFT = {("mine", 1): 1.7, ("mine", 2): 1.7}
+
 def clear(): bpy.ops.wm.read_factory_settings(use_empty=True)
 
 def dress(objs):
@@ -92,12 +96,12 @@ def render_one(t, k, res=256):
     g.data.materials.append(m)
     pts += [Vector((ctr.x + math.cos(a) * rad, ctr.y + math.sin(a) * rad, lo.z - 0.12)) for a in np.linspace(0, 6.283, 16)]
     # lights
-    sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 2.4
+    sun = bpy.data.lights.new("sun", 'SUN'); sun.energy = 2.4 * LIFT.get((t, k), 1.0)
     so = bpy.data.objects.new("sun", sun); bpy.context.scene.collection.objects.link(so)
     so.rotation_euler = (math.radians(50), 0, math.radians(35))
     w = bpy.data.worlds.new("w"); w.use_nodes = True
     w.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.62, 0.72, 1)
-    w.node_tree.nodes["Background"].inputs[1].default_value = 0.55
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.55 * LIFT.get((t, k), 1.0)
     bpy.context.scene.world = w
     sc = bpy.context.scene
     for name in ('BLENDER_EEVEE', 'BLENDER_EEVEE_NEXT'):
@@ -158,6 +162,13 @@ for t in TYPES:
         out = os.path.join(ICON, "%s_t%d.png" % (t, k)); write_png(out, small)
         chk = read_png(out); assert abs(int((chk[..., 3] > 0.02).sum()) - sop) <= 0.01 * sa.size, "readback mismatch " + out
         if k == 1: write_png(os.path.join(ICON, "%s.png" % t), small)
+        # 128px companion for desk-distance hub viewing (same render, 2x2 box downsample; 64px files untouched)
+        big = downsample(a, 2); ba = big[..., 3]
+        bop = int((ba > 0.02).sum()); bborder = float(ba[0].max() + ba[-1].max() + ba[:, 0].max() + ba[:, -1].max())
+        assert bop > 0.12 * ba.size, "128px TOO EMPTY %s t%d %d" % (t, k, bop)
+        assert bborder < 0.02, "128px BORDER NOT CLEAR %s t%d border=%s" % (t, k, bborder)
+        o128 = os.path.join(ICON, "%s_t%d_128.png" % (t, k)); write_png(o128, big)
+        c128 = read_png(o128); assert c128.shape[0] == 128 and abs(int((c128[..., 3] > 0.02).sum()) - bop) <= 0.01 * ba.size, "128 readback " + o128
         report["%s_t%d" % (t, k)] = dict(opaque256=opaque, opaque64=sop, border64=border, dressed=nd, **info)
         row.append(small)
     sheet_rows.append(row)

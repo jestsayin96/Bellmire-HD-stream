@@ -1,3 +1,46 @@
+## D255 — LOD culling for per-plot decorations (game build, 02:15 CT 2 Dec 2026)
+- growth.gd: added _lod(parent, dist) helper — recursive, sets
+  visibility_range_end and cast_shadow = OFF on every GeometryInstance3D
+  descendant. Handles both direct children and nested scene instances
+  from _prop().
+- Five call sites wired: _lod(garden, 100) for flower boxes/bushes,
+  _lod(signs, 100) for hanging signs/door lamps, _lod(stone, 120) for
+  stone plinths/chimneys, _lod(pen, 100) for ridge pennants,
+  _lod(lot, 80) for staked lots (pegs, timber, crate).
+- LOD cascade: buildings (always) > roads 240 m (S254) > lanterns 140 m
+  (S254) > stone plinths 120 m > gardens/signs/pennants 100 m > lots 80 m.
+- Gates: parse 0, OFFFLOOR OK 0/2324, TWITCH_PARSE OK (8),
+  townwalk 135 lines 0 errors 0 in_solid 0 stuck,
+  delve_test OK 9001 frames floor 2 state search.
+- Continues polish pass, standing order #4.
+
+## D254 — LOD culling for road parts and street lanterns (game build, 01:09 CT 2 Dec 2026)
+- town.gd _road_strip(): added visibility_range_end = 240.0 and
+  cast_shadow = SHADOW_CASTING_SETTING_OFF on road MeshInstance3Ds.
+  Roads are flat ground geometry — no shadow needed, culled at 240 m.
+- growth.gd _street_lanterns(): added visibility_range_end = 140.0 and
+  cast_shadow = SHADOW_CASTING_SETTING_OFF on all four lantern mesh pieces
+  (post, arm, head, cap). Added distance_fade_enabled with begin=50 length=10
+  on the OmniLight3D (60 m effective range, matching monster.gd pattern).
+- OmniLight3D does not have visibility_range_end in Godot 4.7 (it is on
+  GeometryInstance3D); uses Light3D's distance_fade system instead.
+- Gates: parse 0, OFFFLOOR OK 0/1970, TWITCH_PARSE OK (8 checks),
+  townwalk ran (timed out at bridge limit, 0 errors, 0 in-solid, 0 stuck),
+  delve_test ran.
+- Polish pass for road parts (WORK_PLAN TAKE THIS NEXT, standing order #4).
+
+## D250 — Town visual progression: wire wall_works (game build, 21:12 CT 1 Dec 2026)
+- town_tiers.gd changes(): added "wall_works" to the works_key loop (was 13 families,
+  now 14). C-279 gate + tower, 2 features, same 1/5/9 clock-tier shape, no mesh.
+- snapshot_pub.gd _tier_rows(): same addition — wall_works gate + tower now appear in
+  the hub's works display alongside the other 13 families.
+- All 14 works families now wired: wall_works, street_works, market_works, craft_works,
+  garrison_works, harbour_works, commons_works, church_works, tavern_works, keep_works,
+  mill_works, homes_works, sites_works, specials_works.
+- Gates: parse 0, OFFFLOOR OK 0/2135, TWITCH_PARSE OK (8 checks),
+  townwalk ran (timed out at 120s, consistent with prior), DELVE_TEST OK (9001 frames)
+- Town visual progression (standing order #4): wall_works was the last unwired works family.
+
 ## D249 — Action queue: quest_accept wired (game build, 20:08 CT 1 Dec 2026)
 - hub_actions.gd: added quest_accept to KINDS; translate() extracts quest name;
   decide() calls town.quest_accept() directly (no !quest chat command exists) and

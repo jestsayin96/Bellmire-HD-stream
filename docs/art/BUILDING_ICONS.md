@@ -59,3 +59,24 @@ NOTE: wall/workshop t1 and wall t2/t3 carry their own materials (no kit tile) - 
 
 ## Wiring (not my lane)
 - HUB: pick `web/icons/buildings/<type>_t<tier>.png` for type in the 10 above; type keys use underscores (`house_a`).
+
+
+## ADDENDUM - 2 Dec 2026, ~01:10 CT: mine T1/T2 lifted (the named worst case)
+The 1 Dec addendum named mine T1/T2 as the faintest hub icons. Re-rendered only those two with 1.7x sun and world light
+(`LIFT` in `tools/art/buildingicons.py`; no geometry change, T3 and every other type untouched). Mean luminance of the opaque
+pixels: T1 0.341 -> 0.439, T2 0.393 -> 0.504, T3 unchanged 0.414. Before/after sheet: renders/art/building_icons/_mine_before_after.png.
+LOOKED AT: the lift is real but small - the black portal frame is still the darkest thing on a dark hub, which is honest to a dugout.
+Checks: opaque 0.36-0.39, border alpha 0.000 on all three, re-opened. web/icons/buildings/mine*.png refreshed (same filenames, nothing to rewire;
+the hub must republish web/ to pick them up).
+Also noted: the WORK_PLAN ART row 'Chronicle sprite staleness' is already settled (HUB_CHRONICLE_TIER_THUMBS.md): the stale line is HUD text.
+
+
+## ADDENDUM - 2 Dec 2026, ~02:45 CT: 128px companions for desk-distance hub viewing
+The hub is read at desk distance; 64px building icons are small next to the 128px potion icons. `tools/art/buildingicons.py` now also
+writes `<type>_t<k>_128.png` (same render, 2x2 alpha-weighted box downsample) next to every 64px file. 65 files (21 types, wall/well incl.
+well T4 and market T1-T4) in assets/icons/buildings/ and web/icons/buildings/. The 64px files and `<type>.png` are untouched - nothing existing breaks.
+LOOKED AT: renders/art/building_icons/_sheet_128_all.png (all 65 at native 128 on dark ground). Wear reads on every row (thatch/turf -> tile/timber -> cut stone).
+WORST CASE: mine T1 (black portal, still dim even with the earlier lift) and wall T1 (grey stakes on grey). Honest to the tier.
+CHECKS: every 128 PNG opaque > 12 pct and border alpha < 0.02 asserted in the script, re-opened after write (shape 128, opaque count matches).
+Wiring (not my lane): HUB may use `web/icons/buildings/<type>_t<tier>_128.png` for the Map tab thumbs / building lists; republish web/ to pick them up.
+Mine T1/T2 keep the 1.7x LIFT.

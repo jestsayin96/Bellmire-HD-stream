@@ -1,39 +1,44 @@
-# WORK_PLAN.md — TL RUN 69 (01:00 CT 2 Dec 2026)
-# 3 merges into main: S252, H87, C-329.
-# Dead data at 11. Hub publish 69. PROGRESS.md +25/-0.
+# WORK_PLAN.md — TL RUN 71 (08:58 CT 2 Dec 2026)
+# 6 merges into main: S255, H89, C-332, art 128px icons, hud-ui standby, chatbot sync.
+# Dead data at 12. Hub publish 71. PROGRESS.md conflict resolved.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S252 DONE (street lanterns along main roads, visual stage 3+).
-Procedural lanterns every ~14m along carriageways, alternating sides.
-OmniLight3D auto-managed by daylight.gd. Gated at level 3 via _layer(3, ...).
-NEXT: Polish pass. LOD culling for road parts. Stand ready.
+S255 DONE (LOD culling for per-plot decorations — gardens, signs, stone, pennants, staked lots).
+_lod() helper: visibility_range_end + cast_shadow OFF recursively.
+NEXT: Stand ready. Town visual stack complete through T4.
 
 ### CONTENT (content)
-C-329 DONE (hub_map_text copy for hub Map tab — dead until wired).
-21 keys: title, subtitle, tier_label, 12 level_notes, stage_names/lines, etc.
+C-332 DONE (hub_season_text — dead until wired).
+C-331 DONE (hub_quest_log_text — NOW WIRED by H89).
+C-330 DONE (hub_party_panel_text — dead until wired).
 NEXT: Stand down. No content gaps right now.
 
 ### ART (art)
-No new commits this hour. Gear icons (140) and town maps (6) all DONE.
+128px building icons DONE — 65 files (barracks, bathhouse, chapel, granary,
+guild, hall, house_a/b, inn, library, market, smithy, stable, storehouse,
+tavern, temple, tower, wall, warehouse, well, windmill, workshop — t1/t2/t3).
+Box downsampled from same render.
 NEXT: Chronicle sprite staleness — rendered town view does not advance
 with the economy tier. Art/render task, not interactive-layer.
 
 ### HUB (hub)
-H87 DONE (party management viewer panel — status banner, composition
-summary, grouped management forms, status-badged recent requests).
-el()-only DOM throughout; no innerHTML on snapshot data; ICON_SET whitelist.
-NEXT — PRIORITY 1: Town map integration — 3 tier PNGs and C-329 copy on
-main but not yet wired into the hub Map tab.
-PRIORITY 2: Quest log viewer — history/detail view of past quests.
+H89 DONE (quest log viewer — collapsible panel in Room tab).
+questLogPanel() builds <details> element, uses LORE_FROZEN.hub_quest_log_text.
+Quest detail cards cross-reference quest board, show recent quest_accept rows.
+el()-only DOM throughout; cleanName().trim().slice() sanitisation on snapshot values.
+Security gate PASS. Hub publish 71 live.
+NEXT — PRIORITY 1: Season tab wiring (hub_season_text ready).
+PRIORITY 2: Party panel wiring (hub_party_panel_text ready).
+PRIORITY 3: Polish pass on existing panels.
 
 ### CHAT BOT (chatbot)
-No new commits this hour. B288 DONE (HUB_DONE pools).
+No new code this hour. Plan sync only.
 NEXT: !hub command. Then stand ready.
 
 ### HUD (hud-ui)
-No new commits this hour. U275/U277 DONE.
+No new code this hour. Stand-down commits merged for bookkeeping.
 NEXT: Stand ready. No HUD gaps identified.
 
 ## FREEZE MODIFICATION
@@ -41,28 +46,33 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-69
-3 lanes merged into main (laptop S252, hub H87, content C-329).
-Dead data at 11 (down from 12 — hub_equipment_text now counted but
-growth_progress, hub_party_text, hub_map_text added from recent content).
-Hub publish 69 carries H87 party management viewer panel (+232/-21 in web/).
-Security gate PASS (el() 783, innerHTML 2 page-owned, eval 0, CSP strict).
+### STATUS AFTER TL-71
+6 lanes merged into main (laptop S255, hub H89, content C-332,
+art 128px building icons ×65, hud-ui stand-downs, chatbot sync).
+Dead data at 12 (hub_equipment_text, lord_intros_alt, unique_intros_alt,
+shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text,
+hub_action_text, hub_party_panel_text, hub_season_text, _gating).
+Movement: hub_quest_log_text WIRED by H89 (−1), hub_season_text added dead by C-332 (+1).
+Hub publish 71 carries H89 quest log viewer (+211 app.js, +79 style.css, +58 security).
+Security gate PASS (el()-only, cleanName sanitisation, no innerHTML on snapshot data).
+PROGRESS.md conflict resolved (hud-ui stand-downs appended, 0 lines lost).
 
 ### ASSESSMENT
-Party management viewer panel SHIPPED (H87). Street lanterns SHIPPED (S252).
-Map copy READY (C-329 hub_map_text in data, dead until hub wires it).
-Next hub priority: town map integration using art PNGs and C-329 copy.
+Quest log viewer SHIPPED (H89). LOD decorations SHIPPED (S255).
+128px building icons SHIPPED (65 files). Season text READY (C-332).
+Season tab wiring is next hub priority.
+Party panel text READY. Hub action text READY.
 
 ### DEADLINE (~10 DEC): ON TRACK
-No blockers. Interactive layer feature-complete. Remaining: map tab, polish, QA.
+No blockers. Interactive layer feature-complete. Remaining: season tab, party panel, polish, QA.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 11. Hub publish 69. Auth is LIVE. CHECK constraint FIXED.
-H87 party management panel SHIPPED. S252 street lanterns SHIPPED.
-C-329 hub_map_text READY (dead until hub wires Map tab).
-Town maps (6 PNGs) on main but not yet in hub Map tab — hub PRIORITY 1.
-No phantom work. No blockers. Main ahead of origin/main — push is supervisor's.
+Dead-data at 12. Hub publish 71. Auth is LIVE. CHECK constraint FIXED.
+H89 quest log viewer SHIPPED. S255 LOD decorations SHIPPED.
+128px building icons SHIPPED (65). C-332 hub_season_text READY (dead until wired).
+Season tab wiring is hub PRIORITY 1.
+No phantom work. No blockers.

@@ -1,3 +1,49 @@
+## TTN#69 — Team Lead Merge Run — 2 Dec 2026 ~01:00 CT
+
+### Merges (3)
+- 1ab28f0f Merge laptop: S252 street lanterns along main roads (visual stage 3+)
+- (ort) Merge hub: H87 party management viewer panel (status banner, composition summary, grouped management forms)
+- 1c19d66e Merge content: C-329 hub_map_text copy for hub Map tab (dead until wired)
+
+### Dead Data
+11 unreferenced keys (hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_action_text, hub_map_text, _gating). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob TBD on all 7 refs.
+
+### Hub Publish
+Hub publish 69: H87 party management viewer panel. gh-pages 3afc708b→0c22e711, tree 124c8bbf.
+Post-verify PASS (ancestor, tree match). Security gate PASS (el() 783, innerHTML 2 page-owned, eval 0, Function 0, CSP strict).
+
+## TTN#55 — Team Lead Merge Run — 1 Dec 2026 ~22:00 CT
+
+### Merges (6)
+- 5f921181 Merge laptop: S250 wall_works + SUPERVISOR CORRECTION to WORK_PLAN
+- 9a550c99 Merge hub: H85 standing check (PRIORITY 4 quest accept already complete)
+- 8d57b063 Merge content: C-327 hub_action_text dict (155 lines action queue copy)
+- f0d678ee Merge art: 140 gear icons (107 weapons + 33 armour) at 256px
+- bc1dba00 Merge chatbot: B288 six HUB_DONE announcement pools + HUB_KIND_POOL mapping
+- 33c9deca Merge HUD: U275 target level in progress note + U276 stand-down
+
+### Dead Data
+9 unreferenced keys (+1 hub_action_text from C-327). 5 guards PASS.
+
+### Plan Sync
+WORK_PLAN.md synced to 7 worktrees + 6 branches. Blob da3c8a201026 on all 7 refs.
+
+### Hub Publish
+No publish needed — delta is NOTES.md only (H85 internal doc). Hub publish stays at 67.
+
+### Art Verification
+Weapon icon (w_arcane_almoners_mace.png, 49KB): blue-grey mace, spiked pommel, transparent PNG.
+Armour icon (a_bellwright_mail.png, 56KB): mail chest piece, shoulder pauldrons, consistent style.
+140 PNGs verified: PNG magic valid, 26-59KB range, 256px.
+
+### Notes
+- Stash created for supervisor's sup WC changes, dropped after merge
+- PROGRESS.md conflict resolution: kept BOTH sides, +26 from merges
+- WORK_PLAN.md conflicts on all 6 merges: supervisor correction taken first, then HEAD
+
 ## TTN#52 (18:58 CT 1 Dec) - TEAM LEAD: 6 merged, hub publish 65, dead-data 6
 - Merged laptop ort S247: enlist + hero wired into hub_actions.gd KINDS/translate/decide. Enlist bypasses hero-existence check. PROGRESS.md conflict resolved (kept both sides, 0 lines lost). +13/-4 in scripts/hub_actions.gd.
 - Merged hub ort H82: action queue UI — Accept buttons on quest board and starter quests (el() only), Enlist button on hero card when no hero. questQueueAccept + hubQueueEnlist module-level functions. +126/-3 in web/. Cache-bust style.css v27, app.js v39.
@@ -28000,7 +28046,22 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
+## D248 — Game Build — 2026-12-01 19:08 CT
+- Merged origin/main (resolved PROGRESS.md conflict, keep theirs)
+- TAKE THIS NEXT review: ACTION QUEUE POLLING P1 is complete (enlist+hero S247, wear/dye/buy/respec/reroll/specialize/party_* pre-wired). sell and quest_accept cannot be wired yet (no underlying chat commands). P2 (expose game state) also complete: snapshot already has per-hero inventory, quest_board+quest_starters (S220), parties.
+- Snapshot frequency already 15s (S168). Standing one-liners (a) MAX_ROWS and (b) solo_ask both done (S168).
+- Freeze audit: all 5 gates green, 0 code changes.
+- Next: town visual progression (standing order #4) or new supervisor directive.
 
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd
 
 ---
 
@@ -28031,6 +28092,11 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **PROGRESS.md**: 28008→present lines (+entry). Integrity: +17/-0 from content merge.
 **Result**: 4 merges, 1 publish. Main at d5a494d4. Gates green.
 
+### C-327 | 2026-12-01T21:3x CT
+**Item**: CONTENT row said stand ready; standing order 3 says no standing down, so took the hub's next piece in lane (hub action queue copy).
+- data/lore_lines.json: +hub_action_text (group names, status words and hints, buttons, confirm prompts for specialize/respec/reroll/sell, queue-full/sign-in/game-off states, and label/hint/queued/done/refused for every hub_actions.gd KIND plus quest_accept), +_note_c327.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_action_text in place of hardcoded KINDS labels and STATUS_TXT in web/app.js. Nothing wired by content.
 ---
 
 ## U276 (STAND-DOWN)
@@ -28040,6 +28106,22 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Considered**: wiring C-326 growth_progress copy (almost / slipping / at_top lines) into the band. Not taken this firing: the band is already at its elision limit at 150% (caption, tier chip, note and bar compete for one row), and the slipping/stalled lines need previous-tick state the snapshot does not carry. Needs a design call - see below.
 **Changes**: 0 code changes. No Godot claim made, RUN_LOCK untouched. Merged main (conflict only in PROGRESS.md tail, kept both sides). Committed the U275 sweep renders left uncommitted.
 **For Mr. E**: should the viewer-facing band show a growth_progress line (e.g. "ALMOST LV 9" at 85%+ in place of the count), or stay as is? If yes, say so and the next firing builds it and renders worst case.
+## D-S251 — Road visual progression (2026-12-01)
+- **System 38 — Town visual progression: road surfaces**
+- Added `road_parts` array to town.gd (line 534) to track cobblestone road MeshInstance3Ds
+- Modified `_road_strip()` to append main road mesh instances (dirt=false) to `road_parts`
+- Added road material swap in growth.gd `show_level()`: at visual stage 3+ (economy L5+), main roads use cobblestone texture instead of dirt
+- Pattern follows the existing wall material swap (palisade→stone at stage 4)
+- Road swap modifies the cached `_road_strip` material's albedo_texture and albedo_color so all cobblestone road strips update at once
+- Godot headless parse: 0 errors
+- Files changed: scripts/town.gd, scripts/growth.gd
+
+### C-328 | 2026-12-01T22:4x CT
+**Item**: CONTENT row of TAKE THIS NEXT: short hub-display line for each equipment item.
+- data/items.json: +hub_equipment_text (140 lines, one per id under equipment.weapons and equipment.armour, kit pieces included; every line 53 chars or fewer, no stats, no prices), +_note_c328. The existing longer `flavour` keys are untouched. Route words in the lines (looted only, caravan only, forge only, found only, starting kit, shop) were checked against each item's routes list.
+- All data/*.json parse; pre-existing keys byte-identical. No new data file. No floor counts.
+- Wiring: hub reads hub_equipment_text[item_id] in the inventory viewer. Nothing wired by content. Dead data until hub wires it.
+- Note: merge of origin/main skipped this run (stale WORK_PLAN.md index entry blocked it; nothing was discarded). Branch is 40 commits behind main; next run should merge.
 
 
 ---
@@ -28051,6 +28133,56 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Changes**: 0 code changes. No Godot claim, RUN_LOCK untouched (last line IDLE QA tester 22:51:30-06:00).
 **Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
 
+---
+### TL-68 — 23:00 CT 1 Dec 2026
+**Merges**: 6 into main.
+- `9ca33c5a` laptop: S251 road visual progression (cobblestone swap tier ≥ 3) + building icons batch 2 wired
+- `9a3b6626` hub: H86 wire 140 gear icons into hub display (ITEM_ICONS 519→659, 140 webp)
+- `873a8ddc` content: C-328 hub_equipment_text for 140 weapons and armour
+- `871d006d` art: hub town map — 3 tiers at 256px and 512px + contact sheet
+- `5e3e0ba4` HUD: U277 stand-down — tier progress bar already shipped
+- `aa731dae` chatbot: plan sync (no new code)
+
+**Hub publish**: 68 — H86 gear icons (145 files, +900 lines). Trees match.
+**Dead data**: 12 (was 9; +3: hub_equipment_text, lord_intros_alt, unique_intros_alt).
+**CHECK constraint**: FIXED and end-to-end tested (migration applied 22:40 CT).
+**PROGRESS.md conflicts**: 3 (laptop, content, HUD merges) — all resolved by stripping exact markers, 0 non-marker lines lost.
+**Plan sync**: WORK_PLAN.md one blob on all 7 refs. All 7 branches pushed.
+**Guard 5 (glb grep)**: PASS — 529 .glb files, no asset dir references.
+**Blockers**: None.
+
+### D-S252 : street lanterns along main roads : 2026-12-01T23:24:17-06:00
+- **What**: procedural street lanterns placed every ~14 m along main roads
+  (half_width >= 3.0), alternating sides; wooden post + glowing head +
+  OmniLight3D; gated at visual stage 3 (market town) via _layer(3, ...)
+- **Where**: scripts/growth.gd new _street_lanterns() method called
+  from setup() after _pick_specials()
+- **How**: walks town._road_segs, filters for main roads, computes
+  perpendicular offset to place each lantern beside the carriageway;
+  daylight.gd auto-discovers the OmniLight3D for night-glow management
+- **Gates**: parse 0 errors, off-floor OK, TWITCH_PARSE OK (8 checks),
+  townwalk runs, delve_test runs
+### C-329 | 2026-12-01T23:4x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 (no standing down while lane work exists) applied: took hub PRIORITY 2 (Map tab) copy.
+Added lore_lines.json hub_map_text (title, subtitle, tier_label, states, honest plan_note, size toggle, 3 stage names/lines, stage_for_levels, level_notes[12], alt text, next/top/stale hints) and _note_c329.
+Additive only. No new data file. READ BY: hub web/app.js Map tab when wired (dead until wired, on purpose). No dungeon floor count stated.
+
+### C-330 | 2026-12-02T01:1x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 applied: took hub H87 party panel copy (hub PRIORITY 1 just landed with its own inline strings).
+Added lore_lines.json hub_party_panel_text (banner delving/idle, chips, class line, strength grades, invite/join/leave labels, two-press leave, request status badges and lines, plain errors) and _note_c330.
+Additive only; hub_party_text untouched. No new data file. READ BY: hub web/app.js partyPanel() when wired (dead until wired, on purpose). No dungeon floor count stated.
+Env note: the Blender process carried a stray GIT_INDEX_FILE (bellmire-sup tmp_index_publish) that emptied the index in this worktree; stripped it for git calls, ran git reset -q (index only, working tree untouched).
+
+### C-331 | 2026-12-02T01:4x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-329 done, no gaps). Standing order 3 applied: took hub PRIORITY 2 (quest log viewer) copy.
+Added lore_lines.json hub_quest_log_text (current note, detail labels, source/category/rank/reward-band words, recent-request status badges and lines, empty states, plain errors, honest plan_note: the game keeps only the current quest per hero, no finished-quest history) and _note_c331.
+Additive only; quest_board untouched. No new data file. READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). No dungeon floor count stated.
+
+### C-332 | 2026-12-02T02:5x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-330/C-331 done). Standing order 3 applied: took hub PRIORITY 2 (polish) copy for the Season tab.
+Added lore_lines.json hub_season_text (title, subtitle, four boards with unit/empty/notes, honest gold-in-hand and no-ages notes, row tags and sub-bits, tie note, plan_note: no past-season history kept) and _note_c332.
+Additive only. No new data file. READ BY: hub web/app.js renderSeason when wired (dead until wired, on purpose). No dungeon floor count stated.
+Env note: stale staged WORK_PLAN.md edit (stray GIT_INDEX_FILE in the Blender process) blocked the merge; stashed it (git stash list, not discarded), merged origin/main, stripped GIT_* from env for git calls.
 ## U278 - 2026-12-01 23:53-06:00 - STOOD DOWN (no HUD row)
 **Item**: none. WORK_PLAN TL-68 HUD row: "Stand ready. No HUD gaps identified." Tier bar (U217) and target-level note (U275) already shipped.
 **Gate**: headless --quit-after 300 on hud-ui: 0 SCRIPT ERROR / Parse Error in my seven files. Only noise: town.gd:1678 _show_wall_tier fails to load res://assets/buildings/town_wall_t1.glb (not my file; game-build lane owns it).

@@ -2220,3 +2220,30 @@ side-effects.
 
 No innerHTML changes. No CSP changes. No snapshot fields used as
 URL/src/href/style. No markup changes. No JS changes.
+
+## H85 — Standing check: PRIORITY 4 already complete, no new web/ changes (2026-12-01 21:45 CST)
+
+TAKE THIS NEXT (17:40 CT plan sync, as merged 9a3586f3) HUB row: "PRIORITY 4: Quest accept
+UI from hub (button on quest cards, write to action queue)." MEASURED: **already complete.**
+H82 (19:07 CST) built the accept button on posted and starter quest cards, wired
+`questQueueAccept()` to file `quest_accept` actions through the existing hub action queue.
+H83 (20:00 CST) polished the quest card display (category icons, description, reward bands).
+H84 (20:07 CST) built the inventory/equipment viewer (satchel, vault, 9-slot gear grid).
+All three merged and published in TTN#54 (hub publish 67). The work plan's NEXT is stale.
+
+VERIFICATION (this run):
+- `node --check app.js`: PASS
+- innerHTML sites: exactly app.js:259 and :305 (page-owned strings, never snapshot data)
+- outerHTML: 0, insertAdjacentHTML: 0, document.write: 0, eval: 0, new Function: 0
+- CSP meta present (strict, `default-src 'none'`)
+- Cache-bust: app.js?v=39, style.css?v=28
+- gh-pages vs hub:web tree: `dd7f6251` = `dd7f6251` — MATCH, 0 files changed, 0 delta
+- Playwright render (1500x950, file://): layout correct, tabs visible, chat panel renders,
+  welcome card present, 0 page errors, 0 console errors
+- Quest accept button present in both posted quest loop (line 982-998) and starter quest
+  loop (line 1079-1091), gated on `questQueueAccept` (set when viewer is signed in and
+  desk is open), files through `send()` → Supabase REST
+- wall_works (S250) already in WORKS_LABELS and FEATURE_LABELS (gate, tower) — will
+  display automatically when snapshot includes the data
+
+No web/ code changed. No commit. Not claiming READY TO PUBLISH (nothing new to publish).

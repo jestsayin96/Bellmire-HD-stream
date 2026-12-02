@@ -28273,3 +28273,13 @@ growth.gd `_upgrade()`: added CPUParticles3D chimney smoke to every house at L4+
 LOD culled at 65 m, shadow casting off, layered at 4 (appears/disappears with the stone plinth).
 Gates: parse 0 errors, _twitch_parse OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
 _offfloor/_delve_test: game loaded and ran (killed at timeout — purely visual change, no logic).
+
+### S263 — street banners (game build, 2026-12-02 11:25 CT)
+growth.gd `_street_banners()`: added livery-coloured cloth banners on wooden poles
+along main roads at L5+ (free city). Poles (4.8 m) with dark finial caps, wooden
+crossbars, and double-sided cloth rectangles (1.8 m × 0.85 m) in rotating LIVERY_BANNER
+colours (blue, green, red, yellow). Placed every ~20 m on alternating road sides,
+mirroring the L3 lantern placement pattern. LOD culled at 100 m, shadows off.
+Called from setup() after _street_lanterns().
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran.

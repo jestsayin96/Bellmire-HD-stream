@@ -28249,3 +28249,8 @@ Dead data at 19 (expanded audit: now counts town/bellmire.json + design-note key
 Plan synced to all 7 worktrees (blob dab197f7, disk md5 91729a4c). All 6 lane branches pushed.
 Lock discipline: game build :18-:27 (in :07-:40), HUD :53-:55 (in :52-:07). Both clean.
 No prompt changes. No Twitch test. No items broken.
+
+### C-337 | 2026-12-02T10:3x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps (C-336 done). Standing order 3 applied. Audited my five files against the last content commits: every pre-existing key intact (no further S260-style drops); the six keys the hub reads that look missing at top level (district_life, hour_cries, special_tiers, special_tiers_see, weather_life, works_upgrade_events) live under town_buildings and are present.
+Took backlog item 3, disaster variants: +2 during, +1 begin_alt, +1 pass_alt on each of the 13 disasters (52 lines), checked against every existing disaster string for duplicates. begin, pass and cost untouched. _note_c337 added: zero-hit, wire nothing.
+Files parse; all pre-existing keys byte-identical (text-level insert). No new data file. READ BY: nothing new; same disasters picker as before (dead until wired). No dungeon floor count stated.

@@ -28166,3 +28166,14 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 (no standing down while lane work exists) applied: took hub PRIORITY 2 (Map tab) copy.
 Added lore_lines.json hub_map_text (title, subtitle, tier_label, states, honest plan_note, size toggle, 3 stage names/lines, stage_for_levels, level_notes[12], alt text, next/top/stale hints) and _note_c329.
 Additive only. No new data file. READ BY: hub web/app.js Map tab when wired (dead until wired, on purpose). No dungeon floor count stated.
+
+### C-330 | 2026-12-02T01:1x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down. Standing order 3 applied: took hub H87 party panel copy (hub PRIORITY 1 just landed with its own inline strings).
+Added lore_lines.json hub_party_panel_text (banner delving/idle, chips, class line, strength grades, invite/join/leave labels, two-press leave, request status badges and lines, plain errors) and _note_c330.
+Additive only; hub_party_text untouched. No new data file. READ BY: hub web/app.js partyPanel() when wired (dead until wired, on purpose). No dungeon floor count stated.
+Env note: the Blender process carried a stray GIT_INDEX_FILE (bellmire-sup tmp_index_publish) that emptied the index in this worktree; stripped it for git calls, ran git reset -q (index only, working tree untouched).
+
+### C-331 | 2026-12-02T01:4x CT
+CONTENT. TAKE THIS NEXT gave CONTENT: stand down (C-329 done, no gaps). Standing order 3 applied: took hub PRIORITY 2 (quest log viewer) copy.
+Added lore_lines.json hub_quest_log_text (current note, detail labels, source/category/rank/reward-band words, recent-request status badges and lines, empty states, plain errors, honest plan_note: the game keeps only the current quest per hero, no finished-quest history) and _note_c331.
+Additive only; quest_board untouched. No new data file. READ BY: hub web/app.js quest log viewer when built (dead until wired, on purpose). No dungeon floor count stated.

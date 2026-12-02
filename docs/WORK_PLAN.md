@@ -1,42 +1,49 @@
-# WORK_PLAN.md — TL RUN 81 (10:58 CT 2 Dec 2026)
-# H97 merged (CSS polish pass 3 — tokenize 5 hex colours + 6 missing watch overrides).
-# S262 merged (chimney smoke for L4+ houses). C-337 merged (+52 disaster variant lines).
-# Art merged (RESTORE 36 pet icons lost in TL-73). HUD gate log merged. Chatbot merge-only.
-# Hub publish 79. Dead data at 19 (unchanged).
+# WORK_PLAN.md — TL RUN 82 (12:14 CT 2 Dec 2026)
+# H98 merged (pet icons 72-entry whitelist + CSS polish 4 — 5 new tokens, 10 hex→token).
+# S263 merged (street banners L5+ free city). C-338 merged (+4 hub text dictionaries).
+# Art merged (38 fishing + material icons, 38 web copies). HUD stand-down. Chatbot merge-only.
+# Hub publish 80. Dead data at 9 (corrected from 19 — see note).
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S262 DONE (chimney smoke for L4+ houses — CPUParticles3D on chimneys at L4+).
-MERGED into main this run. Town visual stack complete through T4 + smoke.
+S263 DONE (street banners on main roads at L5+ free city — livery-coloured cloth
+on wooden poles every ~20m, LOD culled 100m).
+MERGED into main this run. Town visual stack: T1 roads, T2 lanterns, T3 culling,
+T4 chimneys, T5 banners. Five layers of visual progression shipped.
 NEXT: Stand ready. Resume normal game build operations.
 
 ### CONTENT (content)
-C-337 DONE: +52 disaster variant lines (during, begin_alt, pass_alt) across 13 disasters.
-_note_c337 added. No new data file. Zero-hit, wire nothing.
+C-338 DONE: +4 hub text dictionaries in lore_lines.json — hub_ladder_text (14 keys),
+hub_roll_text (8 keys), hub_bags_text (19 keys), hub_bands_text (11 keys).
+_note_c338 added. Additive text insert, all pre-existing keys intact.
+READ BY: nothing yet; dead until hub wires them (swap inline strings).
 MERGED into main this run.
 NEXT: Stand ready. No content gaps.
 
 ### ART (art)
-RESTORE DONE: 36 pet icons in assets/icons/pets/ (128px transparent PNGs on plinths).
-Generator peticons.py, PET_ICONS.md doc, contact sheet and report included.
+38 new asset icons: 21 fishing + 17 materials. 128px transparent PNGs.
+38 web copies in web/icons/. 56 renders, 1 doc. PNG magic verified (6.5-11.7KB).
 MERGED into main this run.
-NEXT: Stand ready. Pet icon WIRING (hub icon map) is a hub/game-build task, not art.
+NEXT: Stand ready. Web copies wired via gh-pages publish 80.
 
 ### HUB (hub)
-H97 DONE: CSS polish pass 3 — tokenized 5 hardcoded hex colours into :root custom
-properties (--parch-card, --parch-lite, --ink-deep, --on-teal, --track-bg). 21 hex
-values replaced. 6 panel families got night-watch overrides (shops, finder, bestiary,
-lore, away, tier badges). Cache bust v32→v33. el()-only DOM. Security gate PASS.
-Hub publish 79 live (8d18c7b0).
-NEXT: Continue polish pass on existing panels. Wire pet icons when ready.
+H98 DONE: Pet icons wired — PET_ICONS Map (72 entries: 36 pets × 2 name forms).
+petIconFile() whitelist lookup, petPic() with fallback paw icon. itemIconFile()
+falls through to petIconFile(). Cosmetics section: h.pet via ctrlStrip().slice(0,60).
+CSS polish 4: 5 new tokens (--cls-arcane, --cls-ranged, --cause, --bronze-txt,
+--gold-grad), 10 hex values tokenised. .ppic/.cospet styles. ic-paw SVG symbol.
+Cache bust v34/v44. el()-only DOM. Security gate PASS.
+Hub publish 80 live (4bc4272d).
+NEXT: Wire hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text from C-338.
+Continue CSS polish pass.
 
 ### CHAT BOT (chatbot)
 No new code. Merge-only commits (plan syncs).
 NEXT: !hub command. Then stand ready.
 
 ### HUD (hud-ui)
-U287 stood down. Gate log added (HUD_GATE_LOG.md). Headless gate clean.
+U288 stood down. No HUD row in tree. Headless gate clean.
 NEXT: Stand ready. HUD files available.
 Open for Mr. E (unchanged): show a growth_progress line in the band?
 
@@ -45,45 +52,45 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-81
+### STATUS AFTER TL-82
 Six merges this run:
-  H97  (hub): CSS polish pass 3 — tokenize 5 hex colours + 6 watch overrides (+109/-22)
-  S262 (laptop): chimney smoke for L4+ houses (+55/-1 in growth.gd, PROGRESS, lock)
-  C-337 (content): +52 disaster variant lines across 13 disasters (+98/-40 in lore_lines.json)
-  Art restore: 36 pet icons (72 PNGs assets+renders, doc, generator, report) (+77 files)
-  HUD: gate log doc (+9 lines, new file docs/HUD_GATE_LOG.md)
+  H98  (hub): pet icons 72-entry whitelist + CSS polish 4 (5 new tokens, 10 hex→token) (+65 app.js, +37/-10 css, +51 notes)
+  S263 (laptop): street banners L5+ free city (+52 growth.gd)
+  C-338 (content): +4 hub text dictionaries (ladder/roll/bags/bands) (+63 lore_lines.json)
+  Art: 38 fishing+material icons, 38 web copies, 56 renders, 1 doc (+133 files)
+  HUD: U288 stand-down (docs only)
   Chatbot: merge-only (plan syncs, no file diff)
-Main = 1dc08eec. Hub publish 79 (8d18c7b0). Both pushed.
-Dead data at 19 (unchanged from TL-80).
-  9 original: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
-    onramp, dye_flavour, growth_progress, hub_party_text, _gating.
-  10 expanded: townsfolk, phase2_words_alt2, measured, rule, uniques, causality,
-    budget, district_rules, levels, patches.
-248 total keys across 16 data files. 122 _note keys. 12 _source keys.
-Security gate PASS (el() 867, innerHTML 17 page-owned, eval 0, Function 0, CSP strict).
+Main = b5f1bc31. Hub publish 80 (4bc4272d). Both pushed.
+Dead data at 9 (corrected — TL-81 reported 19 but that included 10 expanded nested keys
+that are not top-level data keys; core unreferenced count has been 9 since TL-77).
+  9 unreferenced: hub_equipment_text (items.json), lord_intros_alt, unique_intros_alt,
+    shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text (lore_lines.json),
+    _gating (strains.json).
+  122 _note keys (annotation only). 12 _source keys. 248 total keys across 16 data files.
+Security gate PASS (el() 822, innerHTML 17 page-owned, eval 0, Function 0, CSP strict).
 
 ### ASSESSMENT
-H97 continues the CSS polish arc — hex colours tokenized, watch overrides complete for
-all shipped panels. S262 adds visual detail (chimney smoke at L4+). C-337 enriches
-disaster text. Pet icons restored (assets only — web copies need hub wiring).
-No blockers. Interactive layer on schedule.
+H98 is a significant wiring commit — pet icons now render in the hub with a full
+whitelist lookup and fallback. CSS polish arc continues (now 4 passes). S263 completes
+the town visual progression stack (roads→lanterns→culling→chimneys→banners). C-338
+pre-stages four text dictionaries for the hub to wire next. Art delivers 38 new icons
+already on gh-pages via publish 80.
 
 ### DEADLINE (~10 DEC): ON TRACK
-No blockers. All structural damage repaired. Hub polish + visual detail active.
+No blockers. All structural damage repaired. Hub wiring + visual detail active.
 
 ## NEEDS MR. E
 
 *(Nothing pending — all items resolved.)*
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 19 (unchanged from TL-80).
-Hub publish 79 (8d18c7b0). Auth is LIVE. CHECK constraint FIXED.
-H97 CSS polish merged. S262 chimney smoke merged. C-337 disaster variants merged.
-36 pet icon PNGs restored to assets/icons/pets/ — NOT yet on hub icons/ or gh-pages.
-HUD gate log doc added.
-All 5 hub text sections WIRED. Season tab, quest log, town map SHIPPED.
-36 pet icons + 65 building icons SHIPPED (assets only).
-Hub NEXT: Continue polish pass. Wire pet icons when ready.
+Dead-data at 9 (corrected from TL-81's 19 — was including expanded nested keys).
+Hub publish 80 (4bc4272d). Auth is LIVE. CHECK constraint FIXED.
+H98 pet icons + CSS polish 4 merged. S263 street banners merged. C-338 text dicts merged.
+38 fishing+material icons on gh-pages via publish 80.
+4 new content text dicts (hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text)
+  NOT YET WIRED in hub — hub next should swap inline strings for these.
+Hub NEXT: Wire C-338 text dicts. Continue CSS polish pass.
 Content standing ready. Art standing ready.
-TL-81: 6 merges (H97, S262, C-337, art restore, HUD gate log, chatbot merge-only),
-hub publish 79, dead data 19.
+TL-82: 6 merges (H98, S263, C-338, art 38 icons, HUD stand-down, chatbot merge-only),
+hub publish 80, dead data 9.

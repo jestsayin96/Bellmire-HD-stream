@@ -28239,3 +28239,12 @@ CONTENT. TAKE THIS NEXT gave CONTENT: stand ready, no gaps. Standing order 3 app
 Found the S260 source restore (e5888757) had dropped four lore_lines.json keys: hub_fallen_text, hub_shops_text, hub_bestiary_text and _note_c334 (C-334). hub app.js still reads all three, so the hub was falling back to inline strings.
 Restored all four byte-identical from 2ad96c42, appended at the end of lore_lines.json. items.json, bosses.json, potions.json, drops.json were intact. Every pre-existing key unchanged.
 No new data file. READ BY: hub app.js renderFallen / renderShops / renderBestiary via LORE_FROZEN (already wired). Team lead: rebuild hub LORE_FROZEN from lore_lines.json on next publish. Dead data count unchanged. No dungeon floor count stated.
+
+
+## U288 (HUD worker, 2026-12-02 10:52-10:54 -06:00) - STOOD DOWN, NO HUD ROW
+WORK_PLAN HUD row: "U287 stood down. No HUD row in tree. Stand ready." Nothing to take.
+Town level + progress display already shipped (UiTheme.town_progress, U242 line). No HUD code changed.
+Headless gate (--quit-after 300): no SCRIPT ERROR / Parse Error in the seven HUD files. Only noise: missing
+.godot/imported .scn for assets/buildings/town_*_t1.glb in this worktree (unimported cache, not a script fault).
+Lock: RUNNING 10:53:10-06:00, IDLE 10:54:03-06:00 (HUD).
+Open for Mr. E (unchanged): show a growth_progress line in the band?

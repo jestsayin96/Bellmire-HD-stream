@@ -28387,3 +28387,35 @@ Plan synced to all 7 worktrees. All 6 lane branches pushed.
 
 ### C-339 | 2026-12-02T12:24:11-06:00
 CONTENT: TAKE THIS NEXT said stand ready; per standing order 3 took hub copy gap. lore_lines.json +4 dictionaries (hub_town_text 15 keys, hub_heroes_text 15, hub_boards_text 18, hub_satchel_text 19) + _note_c339. Additive, all pre-existing keys byte-identical, all data JSON parses. No new data file. Dead until hub wires renderTown/renderHeroes/renderBoards/renderSatchel.
+
+### S265 — market vendor carts (game build, 2026-12-02 13:25 CT)
+growth.gd `_market_carts()`: added roadside vendor stalls, barrel clusters and produce
+crates along main roads at L3+ (market town). Three rotating variants: stall cart + barrel,
+barrel cluster with farm crate, and produce stall with crates and bucket. Placed every ~30 m
+on alternating road sides, offset from lanterns/banners. LOD culled at 80 m, shadows off.
+Called from setup() after _street_banners().
+Gates: parse 0 errors, TWITCH_PARSE OK (8 checks), _townwalk HOUSES_ON_ROAD 0 + NAV ready,
+_offfloor/_delve_test: game loaded and ran.
+
+### C-340 | 2026-12-02T13:30:00-06:00
+CONTENT: TAKE THIS NEXT gave P4+P5 (Bank text dict, then Inn/room text dict). lore_lines.json +2 dictionaries (hub_bank_text 28 keys, hub_inn_text 35 keys) + _note_c340. Additive; all 156 pre-existing keys byte-identical; every data/*.json parses. No new data file. Plain copy, no invented prices or capacities (tokens {n} {gold} {name} {tier} {item} {used} {cap}). Inn tiers t1 straw to t4 four-post match the inn_room icons. READ BY: hub renderBank / renderInn when wired (dead until wired, on purpose).
+CODE WIRING IMPLIED: hub H100+ bank panel -> hub_bank_text; inn panel -> hub_inn_text (tier_N_name/desc by tier). Dead data +2 until wired.
+
+
+## U291 HUD stand-down (2 Dec 13:53-13:55 CT)
+- Row: 'show dropped-bag retrieval timer when P3 lands'. dropbag.gd is not tracked in R or W2 - P3 has not landed. Nothing actionable.
+- Standing Order 1 (town level + movement to next tier) is already shipped: U217 band via feed_hud._push_town + UiTheme.town_progress; U251/S204 tier row. No new work found.
+- Headless gate (--quit-after 300, rc 0, 53s): no SCRIPT ERROR/Parse Error in the seven HUD files. Only noise: missing .godot/imported cache for town_*.glb in this worktree (stables/guild) and a town.gd:1679 _show_wall_tier trace (not HUD-owned; town.gd owner).
+- Lock: RUNNING 13:53:57-06:00, IDLE 13:54:50-06:00 (HUD).
+- Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+### TL-85 | 2026-12-02T13:58:00-06:00
+TEAM LEAD: 5 merges, hub publish 85, dead data 11 (down from 13).
+  S265 (laptop): market vendor carts along main roads at L3+ (+70/-0, growth.gd)
+  C-340 (content): hub_bank_text (28 keys) + hub_inn_text (35 keys) pre-staged (+73/-1)
+  H100 (hub): wire C-339 text dicts into render functions (+66/-29, app.js/index.html/NOTES.md)
+  Art: smithy ladder icons lv1-lv4 (4 PNGs + generator + renders, +413/-0)
+  U291 (HUD): stand-down, docs only (+8/-0)
+Hub publish 85: trees match (c30cc227a8f4). Security: el() 871, innerHTML 17, eval 0, Function 0.
+Dead data: 13→11. H100 wired 4 C-339 dicts (-4). C-340 added 2 pre-staged (+2).
+ALL 8 C-338+C-339 text dicts now wired. Hub ready for Bank panel (H101).

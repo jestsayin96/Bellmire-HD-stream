@@ -370,21 +370,21 @@ function renderTown(t) {
   const box = $("town");
   box.replaceChildren();
   const pill = (k, v) => { const li = el("li"); li.append(el("span", "tk", k), el("span", "tv", v)); box.append(li); };
-  if (t.level != null) pill("Town level", t.level);
-  if (t.souls != null) pill("Souls", num(t.souls));
-  if (t.day != null) pill("Day", t.day);
+  if (t.level != null) pill(TOWN_TEXT.level || "Town level", t.level);
+  if (t.souls != null) pill(TOWN_TEXT.souls || "Souls", num(t.souls));
+  if (t.day != null) pill(TOWN_TEXT.day || "Day", t.day);
   // H49: day_phase and weather pills (snapshot D19b, cleanName + el())
-  if (typeof t.day_phase === "string" && t.day_phase) { const dp = cleanName(t.day_phase).trim(); if (dp) pill("Phase", dp.charAt(0).toUpperCase() + dp.slice(1)); }
-  if (typeof t.weather === "string" && t.weather) { const ww = cleanName(t.weather).trim(); if (ww) pill("Weather", ww.charAt(0).toUpperCase() + ww.slice(1)); }
-  if (t.treasury != null) pill("Treasury", num(t.treasury) + " g");
-  if (t.renown) pill("Renown", num(t.renown));
+  if (typeof t.day_phase === "string" && t.day_phase) { const dp = cleanName(t.day_phase).trim(); if (dp) pill(TOWN_TEXT.phase || "Phase", dp.charAt(0).toUpperCase() + dp.slice(1)); }
+  if (typeof t.weather === "string" && t.weather) { const ww = cleanName(t.weather).trim(); if (ww) pill(TOWN_TEXT.weather || "Weather", ww.charAt(0).toUpperCase() + ww.slice(1)); }
+  if (t.treasury != null) pill(TOWN_TEXT.treasury || "Treasury", num(t.treasury) + " g");
+  if (t.renown) pill(TOWN_TEXT.renown || "Renown", num(t.renown));
   // Raids: forward-compatible. The town block in scripts/snapshot_pub.gd carries no
   // raids count today, so this shows ONLY if the publisher adds one - never a made-up
   // number. A clearly-named "turned back / repelled / held / won" field reads as a
   // defence tally; a bare "raids" reads as an occurrence count. (web/NOTES.md contract.)
   const repelled = pickNum(t.raids_turned, t.raids_repelled, t.raids_held, t.raids_won);
-  if (repelled != null) pill("Raids turned back", num(repelled));
-  else { const raids = pickNum(t.raids); if (raids != null) pill("Raids", num(raids)); }
+  if (repelled != null) pill(TOWN_TEXT.raids_turned || "Raids turned back", num(repelled));
+  else { const raids = pickNum(t.raids); if (raids != null) pill(TOWN_TEXT.raids || "Raids", num(raids)); }
   // Growth to the next town level: both score and next_level_at are published, so this
   // is a true progress bar, not an invented denominator. Shown only when a real target
   // exists; otherwise the strip is just the facts above.
@@ -402,12 +402,12 @@ function growthBar(t) {
   const li = el("li", "grow");
   li.setAttribute("role", "img");
   const toLevel = t.level != null ? "to town level " + (n0(t.level) + 1) : "to the next town level";
-  li.setAttribute("aria-label", "Growth " + score + " of " + next + " " + toLevel);
+  li.setAttribute("aria-label", TOWN_TEXT.aria_growth ? TOWN_TEXT.aria_growth.replace("{n}", String(score)).replace("{at}", String(next)).replace("{next}", t.level != null ? String(n0(t.level) + 1) : "?") : "Growth " + score + " of " + next + " " + toLevel);
   const track = el("div", "growtrack");
   const fill = el("span", "growfill");
   fill.style.setProperty("--grow", ratio);   // CSSOM number only
   track.append(fill);
-  li.append(el("span", "tk", "Growth"), track, el("span", "tv growv", num(score) + " / " + num(next)));
+  li.append(el("span", "tk", TOWN_TEXT.growth_label ? TOWN_TEXT.growth_label.replace("{next}", t.level != null ? String(n0(t.level) + 1) : "?") : "Growth"), track, el("span", "tv growv", num(score) + " / " + num(next)));
   return li;
 }
 
@@ -1239,8 +1239,8 @@ function renderBoards(heroes, fallen) {
 
   if (!ranked.length) {
     listBox.append(el("li", "empty", heroes.length
-      ? "Nobody has earned a place on this board yet."
-      : "No heroes yet. Type !enlist in chat to raise one."));
+      ? (BOARDS_TEXT.empty || "Nobody has earned a place on this board yet.")
+      : (BOARDS_TEXT.no_heroes || "No heroes yet. Type !enlist in chat to raise one.")));
     note.textContent = "";
     return;
   }
@@ -1256,16 +1256,16 @@ function renderBoards(heroes, fallen) {
   if (q) {
     const hit = ranked.find((e) => nameOf(e.r).toLowerCase().includes(q));
     if (hit && hit.place > BOARD_TOP) {
-      selfBox.append(el("p", "selfnote", "Further down the board:"));
+      selfBox.append(el("p", "selfnote", BOARDS_TEXT.further || "Further down the board:"));
       selfBox.append(boardRow(spec, hit, max, { self: true }));
     } else if (hit) {
-      selfBox.append(el("p", "selfnote", nameOf(hit.r) + " is in the top ten, at number " + hit.place + "."));
+      selfBox.append(el("p", "selfnote", (BOARDS_TEXT.you_top || "{name} is in the top ten, at number {n}.").replace("{name}", nameOf(hit.r)).replace("{n}", hit.place)));
     } else {
-      selfBox.append(el("p", "selfnote", "No hero by that name holds a place on this board."));
+      selfBox.append(el("p", "selfnote", BOARDS_TEXT.you_none || "No hero by that name holds a place on this board."));
     }
   }
 
-  const counted = spec.dead ? "the living and the fallen" : "living heroes";
+  const counted = spec.dead ? (BOARDS_TEXT.scope_both || "the living and the fallen") : (BOARDS_TEXT.scope_living || "living heroes");
   $("boardCount").textContent = ranked.length + " ranked";
   note.textContent = ranked.length > BOARD_TOP
     ? spec.title + ": the top ten of " + ranked.length + ", counting " + counted + ". Bars show each hero against the leader."
@@ -1417,7 +1417,7 @@ function renderMyHeroBanner(hs) {
   box.classList.remove("hide");
   const live = arr(hs).find((h) => String(h.name || "").toLowerCase() === mine.toLowerCase());
   const line = el("p", "mhline");
-  line.append(el("span", "mhlabel", "Your hero: "));
+  line.append(el("span", "mhlabel", (HEROES_TEXT.pinned || "Your hero") + ": "));
   const nm = el("b", "mhname"); nm.append(document.createTextNode(mine));   // viewer text
   line.append(nm);
   if (live) {
@@ -1431,7 +1431,7 @@ function renderMyHeroBanner(hs) {
   } else {
     line.append(el("span", "mhgone", " \u2014 not among the living right now (fallen, or not raised yet)."));
   }
-  const un = el("button", "linkbtn", "Unpin"); un.type = "button";
+  const un = el("button", "linkbtn", HEROES_TEXT.unpin || "Unpin"); un.type = "button";
   un.addEventListener("click", () => setMyHero(""));
   line.append(document.createTextNode("  \u00b7  "), un);
   box.append(line);
@@ -1509,14 +1509,14 @@ function satchelBlock(h) {
 
 function renderHeroes(hs) {
   $("nHeroes").textContent = hs.length ? hs.length : "";
-  $("heroesNote").textContent = hs.length ? `${hs.length} living` : "";
+  $("heroesNote").textContent = hs.length ? (hs.length === 1 ? (HEROES_TEXT.count_one || "1 hero living") : (HEROES_TEXT.count_n || "{n} heroes living").replace("{n}", hs.length)) : "";
   renderMyHeroBanner(hs);
   const q = heroFilter.trim().toLowerCase();
   let list = q ? hs.filter((h) => String(h.name || "").toLowerCase().includes(q)) : hs.slice();
   const box = $("heroList");
   box.replaceChildren();
-  if (!hs.length) { box.append(el("p", "empty", "No living heroes yet. Type !enlist in chat to raise one.")); $("heroMore").classList.add("hide"); return; }
-  if (!list.length) { box.append(el("p", "empty", "No hero by that name. (Fallen heroes are in The Fallen.)")); $("heroMore").classList.add("hide"); return; }
+  if (!hs.length) { box.append(el("p", "empty", HEROES_TEXT.none || "No living heroes yet. Type !enlist in chat to raise one.")); $("heroMore").classList.add("hide"); return; }
+  if (!list.length) { box.append(el("p", "empty", HEROES_TEXT.no_match || "No hero by that name. (Fallen heroes are in The Fallen.)")); $("heroMore").classList.add("hide"); return; }
   // H11: the viewer's pinned hero floats to the front, opens and is marked, so it is
   // the first thing they see - the hub's replacement for the on-stream Satchel.
   let mineName = "";
@@ -5370,10 +5370,10 @@ function renderSatchel(p) {
   const viewer = satViewer();
   if (ctl) ctl.classList.add("hide");
   if (!viewer) {
-    const c = satCard("Sign in to see your satchel", "loot", null);
+    const c = satCard(SATCHEL_TEXT.sign_in || "Sign in to see your satchel", "loot", null);
     satNote(c, "This tab is only ever about YOUR hero, so it shows nothing until you sign in with Twitch. Nothing here is guessed from a name you typed.");
     c.append(el("p", "shop-sells", "Once signed in you will see what you carry, how heavy it is against what you can bear, your vault at the Adventurer Hall, and your orders - and every button sends the chat command you could have typed yourself."));
-    const go = el("button", "sat-btn", "Sign in (under Heroes)"); go.type = "button";
+    const go = el("button", "sat-btn", SATCHEL_TEXT.sign_in_link || "Sign in (under Heroes)"); go.type = "button";
     go.addEventListener("click", () => setActiveTab("heroes"));
     c.append(go);
     box.append(c);
@@ -5381,7 +5381,7 @@ function renderSatchel(p) {
   }
   const hero = arr(p && p.heroes).find((h) => h && String(h.name || "").toLowerCase() === viewer);
   if (!hero) {
-    const c = satCard("No hero under your name yet", "loot", null);
+    const c = satCard(SATCHEL_TEXT.no_hero || "No hero under your name yet", "loot", null);
     satNote(c, "You are signed in as " + viewer + ", but no living hero carries that name. Type !enlist in chat to raise one; if your hero has fallen, what they carried is gone, but the vault is not.");
     box.append(c);
     return;
@@ -5390,7 +5390,7 @@ function renderSatchel(p) {
   const rows = satRows(hero.satchel != null ? hero.satchel : hero.inventory != null ? hero.inventory : hero.items);
   const cy = satCarry(hero, rows);
   // ---- who, where, and the weight bar
-  const top = satCard(ctrlStrip(hero.name).slice(0, 40) + "'s satchel", "loot", num(rows.length) + (rows.length === 1 ? " item" : " items"));
+  const top = satCard((SATCHEL_TEXT.owner || "{name}'s satchel").replace("{name}", ctrlStrip(hero.name).slice(0, 40)), "loot", rows.length === 1 ? (SATCHEL_TEXT.count_one || "1 item") : (SATCHEL_TEXT.count_n || "{n} items").replace("{n}", num(rows.length)));
   const where = firstStr(hero.where, hero.walking_to, hero.doing);
   if (where) top.append(el("p", "shop-sells", "Right now: " + ctrlStrip(where).slice(0, 120)));
   if (cy.weight != null && cy.cap != null && cy.cap > 0) {
@@ -5439,7 +5439,7 @@ function renderSatchel(p) {
   if (cy.band) for (const r of rows) if (!r.worn && r.vpp != null && r.vpp !== Infinity && r.weight > 0 && (!dropRow || r.vpp < dropRow.vpp)) dropRow = r;
   const list = satCard("Carried", "loot", null);
   list.classList.add("sat-list-card");
-  if (!rows.length) satNote(list, "Your satchel is empty. Buy something at a shop (it is an order - your hero walks to collect it) or bring something up from the delve.");
+  if (!rows.length) satNote(list, SATCHEL_TEXT.empty || "Your satchel is empty. Buy something at a shop (it is an order - your hero walks to collect it) or bring something up from the delve.");
   else if (!shown.length) satNote(list, "Nothing matches that filter.");
   else {
     const ul = el("ul", "sat-list");
@@ -5537,6 +5537,11 @@ const LAD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_ladder_text && typeof LORE_FROZ
 const ROLL_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_roll_text && typeof LORE_FROZEN.hub_roll_text === "object") ? LORE_FROZEN.hub_roll_text : {};
 const BAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bags_text && typeof LORE_FROZEN.hub_bags_text === "object") ? LORE_FROZEN.hub_bags_text : {};
 const BAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bands_text && typeof LORE_FROZEN.hub_bands_text === "object") ? LORE_FROZEN.hub_bands_text : {};
+// H100: C-339 text dicts (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text).
+const TOWN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_town_text && typeof LORE_FROZEN.hub_town_text === "object") ? LORE_FROZEN.hub_town_text : {};
+const HEROES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_heroes_text && typeof LORE_FROZEN.hub_heroes_text === "object") ? LORE_FROZEN.hub_heroes_text : {};
+const BOARDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_boards_text && typeof LORE_FROZEN.hub_boards_text === "object") ? LORE_FROZEN.hub_boards_text : {};
+const SATCHEL_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_satchel_text && typeof LORE_FROZEN.hub_satchel_text === "object") ? LORE_FROZEN.hub_satchel_text : {};
 const SH_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shops_text && typeof LORE_FROZEN.hub_shops_text === "object") ? LORE_FROZEN.hub_shops_text : {};
 const SH_TRADER = (SH_TEXT.trader && typeof SH_TEXT.trader === "object") ? SH_TEXT.trader : {};
 const BT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bestiary_text && typeof LORE_FROZEN.hub_bestiary_text === "object") ? LORE_FROZEN.hub_bestiary_text : {};

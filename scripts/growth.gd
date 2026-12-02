@@ -89,6 +89,7 @@ func setup(t) -> void:
     _pick_specials()
     _street_lanterns()
     _street_banners()
+    _market_carts()
 
 ## ---------------------------------------------------------------- levels
 func show_level(lv: int, quiet := false) -> void:
@@ -876,6 +877,60 @@ func _street_banners() -> void:
             _layer(5, nd)
             side *= -1.0
             ci += 1
+        count += 1
+
+
+## S265: market vendor carts and barrel clusters along main roads at L3+ (market town).
+## Stall carts with produce barrels make the roads look busy once trade arrives.
+## Placed every ~30 m on alternating sides, offset from lanterns and banners.
+func _market_carts() -> void:
+    var segs: Array = town._road_segs
+    if segs.is_empty():
+        return
+    var step := 15          # every 15th segment ~ 30 m
+    var side := -1.0        # opposite start to lanterns
+    var count := 0
+    var variant := 0
+    for seg in segs:
+        var hw: float = float(seg[2])
+        if hw < 3.0:
+            continue
+        if count % step == 0:
+            var a: Vector3 = seg[0] as Vector3
+            var b: Vector3 = seg[1] as Vector3
+            var mid := (a + b) * 0.5
+            var d := (b - a)
+            if d.length_squared() < 0.01:
+                count += 1
+                continue
+            d = d.normalized()
+            var perp := Vector3(-d.z, 0.0, d.x)
+            var off := hw + 1.2
+            var cx := mid.x + perp.x * side * off
+            var cz := mid.z + perp.z * side * off
+            var nd := Node3D.new()
+            nd.position = Vector3(cx, town.height_at(cx, cz), cz)
+            nd.rotation.y = atan2(d.x, d.z) + (0.15 if side > 0 else -0.15)
+            add_child(nd)
+            match variant % 3:
+                0:
+                    # a stall cart with a barrel beside it
+                    _prop(nd, PROPS, "Stall_Cart_Empty", Vector3(0, 0, 0), 0.0, 1.3)
+                    _prop(nd, PROPS, "Barrel", Vector3(1.6, 0, 0.3), 0.2, 1.3)
+                1:
+                    # barrel cluster with a farm crate
+                    _prop(nd, PROPS, "Barrel", Vector3(0, 0, 0), 0.0, 1.3)
+                    _prop(nd, PROPS, "Barrel_Apples", Vector3(0.75, 0, 0.2), 0.5, 1.3)
+                    _prop(nd, PROPS, "FarmCrate_Carrot", Vector3(-0.6, 0, 0.5), -0.3, 1.3)
+                2:
+                    # a stall with produce crates
+                    _prop(nd, PROPS, "Stall_Empty", Vector3(0, 0, 0), 0.0, 1.35)
+                    _prop(nd, PROPS, "FarmCrate_Apple", Vector3(-1.2, 0, 0.3), 0.1, 1.3)
+                    _prop(nd, PROPS, "Bucket_Wooden_1", Vector3(1.3, 0, 0.4), -0.4, 1.3)
+            _lod(nd, 80.0)
+            _layer(3, nd)
+            side *= -1.0
+            variant += 1
         count += 1
 
 

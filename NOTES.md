@@ -1,5 +1,37 @@
 # Research notes for the hub's phase-1 elevation
 
+## H100 — Wire C-339 text dicts (hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text)
+
+C-339 delivered four text dictionaries in lore_lines.json. This commit wires them
+into their render functions the same way H99 wired C-338 (LORE_FROZEN lookup + el()-only
+DOM, || fallback to existing hardcoded English).
+
+### hub_town_text → renderTown + growthBar
+  pill labels: level, souls, day, phase, weather, treasury, renown, raids_turned, raids
+  growthBar: growth_label (with {next} placeholder), aria_growth (with {n}, {at}, {next})
+
+### hub_heroes_text → renderHeroes + renderMyHeroBanner
+  renderHeroes: count_one/count_n (note line), none (empty list), no_match (search miss)
+  renderMyHeroBanner: pinned (label), unpin (button text)
+
+### hub_boards_text → renderBoards
+  empty, no_heroes, further, you_top (with {name}/{n}), you_none
+  scope_both, scope_living
+
+### hub_satchel_text → renderSatchel
+  sign_in, sign_in_link, no_hero, owner (with {name}), count_one/count_n, empty
+
+### Security
+  el() 871 (unchanged). innerHTML 17 page-owned (unchanged). eval 0. Function 0.
+  All text dict values are LORE_FROZEN (page-owned, frozen at load), never snapshot.
+  Every snapshot value still reaches DOM ONLY through el()/textContent.
+  Cache-bust: style.css v36, app.js v46.
+
+### Text dicts wired: 8 of 8 (C-338 + C-339 complete)
+  C-338 (H99): hub_ladder_text, hub_roll_text, hub_bags_text, hub_bands_text
+  C-339 (H100): hub_town_text, hub_heroes_text, hub_boards_text, hub_satchel_text
+
+
 ## H97 — CSS polish pass 3: tokenize hardcoded hex + 6 missing watch overrides (2 Dec 2026)
 
 **What:** Extracted 5 repeated hardcoded hex colours into `:root` custom properties

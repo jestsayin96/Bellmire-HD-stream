@@ -28000,3 +28000,14 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Dead-data audit**: 6 non-note unreferenced (stable). 5 guards PASS.
 **PROGRESS.md**: 27991→present lines (+entry). Integrity: +6/-0 from content merge.
 **Result**: 3 merges, 1 publish. Main at 50c9ea21. Gates green.
+
+
+---
+
+## U275
+2026-12-01T20:59:49-06:00
+**Item**: HUD row, WORK_PLAN TAKE THIS NEXT - progress bar toward next tier.
+**Finding**: the 12-cell tier bar (earned cells teal, current cell gold by fraction) has been in the Chronicle town band since U217; the WORK_PLAN NEXT line was stale. Remaining gap was the right-end note, "N to go", which never said which level the bar fills toward.
+**What**: hud_dock.gd `_town_band`: note now reads "N to LV n+1" ("TOWN FULL" when maxed, unchanged). 1 line. Name/caption step-down logic already measures the note, so the caption still outranks it.
+**Gates**: headless --quit-after 300: 0 SCRIPT ERROR / Parse Error. Windowed U274 sweep (LV 5/8/12 x 100/125/150%): 9 renders written. Looked at LV8 150% (worst case: long caption, narrowest bar) and LV5 100%: "108 to LV 9" fits, caption intact, bar cells readable. GLB import errors in the sweep log are W2's missing .godot import cache, not script errors.
+**Not mine / for owners**: none. Team lead: please re-point WORK_PLAN HUD NEXT (bar is done).

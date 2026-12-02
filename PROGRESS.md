@@ -28529,3 +28529,10 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 CONTENT: TAKE THIS NEXT gave daily/scout text (already done as C-341/C-342). Supervisor says pause new hub dicts while 6+ sit unwired (7 pre-staged now), so took standing backlog 1, town building text, for the two newest committed visuals with no text: S266 yard storage (L2+) and S265 vendor carts (L3+).
 lore_lines.json +town_street_life{yard_storage, vendor_carts} (3 variants x 3 tiers each, {name, crier, plaque}, keyed to tier_levels 1/5/9, no `see` on purpose) + _note_c343. New top-level keys only; no new data file. All 166 pre-existing keys byte-identical (file prefix unchanged); all 15 data/*.json parse. No floor counts.
 CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family>.<variant>.tiers[tier-1] for crier and plaque when growth.gd places those props. Dead until wired, on purpose.
+## U292 - HUD stand-down (2 Dec 15:54-15:55 -06:00)
+- Item: WORK_PLAN HUD row = show dropped-bag retrieval timer when P3 dropbag.gd lands. dropbag.gd is still NOT in the tree (git ls-files empty), so no code written.
+- Gate: godot --headless --quit-after 300 on W2: 0 SCRIPT ERROR, 0 Parse Error. All seven HUD files clean.
+- Non-HUD note for owner (game build): ERROR Failed loading res://assets/buildings/town_wall_t1.glb at town.gd:1679 (_show_wall_tier via show_level). Not a HUD file.
+- Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
+- Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
+- Open for Mr. E (unchanged): show a growth_progress line in the band?

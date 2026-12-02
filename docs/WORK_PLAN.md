@@ -1,60 +1,47 @@
-# WORK_PLAN.md — TL RUN 87 (22:08 CT 2 Dec 2026)
-# Five merges: S267 (game build), H102 (hub), C-343 (content), art bank t1-t3, U292 (HUD).
-# Hub publish 87 live. Dead data at 15 (9 core + 3 C-342 pre-staged + 2 C-343 pre-staged + 1 C-343 new).
-# H102 wired hub_inn_text — Inn panel System 37 live. Art: bank building tier ladder t1-t3 merged.
+# WORK_PLAN.md — TL RUN 89 (16:58 CT 2 Dec 2026)
+# One merge: H103 (hub wire hub_party_text, +8/-5 app.js).
+# Dead data at 16 (corrected: 8 core + 5 C-342 pre-staged + 3 C-343/C-344 new).
+# Hub publish 87 live (no web/ delta). Main push pending (auto-mode denied).
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S267 DONE (front benches at L3+ houses, bench + bucket prop, LOD 75m). Merged TL-87.
-Town visual stack: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings, T7 carts, T8 benches.
-NEXT (P1+P2+P3): Continue town visuals (P1). START P2 Starter Kit onramp wiring
-(System 14 — text exists in lore_lines.json onramp.*). Also claim P3 dropbag.gd
-(dropped bag retrieval, System 19 completion). Code: S268.
+S268 DONE (produce displays at L3+ houses, 3 variants, _layer(3)/_lod(65)). Merged TL-88.
+*** GAME BUILD PIVOT IN FORCE (supervisor 16:36 CT). Town visuals PAUSED. ***
+NEXT: BANK UNIT (S269) — KINDS += bank_deposit/bank_withdraw, translate() cases,
+bank.gd (per-viewer gold balance, deposit/withdraw math, death-safe, interest).
+Then INN UNIT, ONRAMP/DAILY, DROPBAG, STARTER KIT. See GAME BUILD DIRECTIVE.
 
 ### CONTENT (content)
-C-343 DONE: +town_street_life{yard_storage, vendor_carts} in lore_lines.json
-(3 variants x 3 tiers each, {name, crier, plaque}, keyed to tier_levels 1/5/9).
-Dead until wired in town_tiers.gd/town.gd. All pre-existing keys intact. Merged TL-87.
-NEXT (P4+P5): More system text dicts as systems land. Daily check-in text
-(System 22, hub_daily_text — C-342 already pre-staged). Scout text (System 27,
-hub_scout_text — C-342 already pre-staged). Errand text (hub_errand_text — C-342
-already pre-staged). Code: C-344.
+C-344 DONE: town_bank 3-tier building ladder text + town_front_benches 3-tier text.
++55 lines lore_lines.json. Dead until wired. Merged TL-88.
+NEXT: Continue pre-staging: daily, scout, errand text. Stay ahead of game build. Code: C-345.
 
 ### ART (art)
-Bank building tier ladder t1-t3 DONE. 3 GLBs (town_bank_t1/t2/t3.glb, 541KB/1.1MB/1.7MB),
-13 render PNGs (front/side/back/hero per tier + comparison), bankgen.py generator,
-BANK_LADDER.md + TOWN_BANK_LADDER.md docs. Clear tier progression: t1 cottage,
-t2 two-storey with shutters, t3 iron fencing + arched windows + blue banners. Merged TL-87.
-NEXT (P4+P5+P6): Crafting hub materials push (System 26 PARTIAL->DONE).
-Then: icons for whatever system lands next. Code: next art commit.
+Bank hub icons t1-t3 DONE: 7 PNGs (64px + 128px + alias), contact sheet, renders.
+Clear tier progression verified. Merged TL-88.
+NEXT: Crafting hub materials push (System 26). Then inn icons when inn unit lands.
 
 ### HUB (hub)
-H102 DONE: Inn panel (System 37) — room tier display, chest/storage with store/take,
-upgrade section, recent inn actions. All DOM through el(), text through INN_TEXT/cleanName()/clean()
-with length limits. hub_inn_text wired from C-340. 4 new action kinds: room_rent, room_store,
-room_take, room_upgrade. Security: el() 926, innerHTML 2 page-owned, eval 0, Function 0,
-CSP strict. Hub publish 87 live. Merged TL-87.
-NEXT: Wire remaining pre-staged text dicts. hub_party_text (H103), hub_equipment_text (H104).
-Then start remaining P7+ panels (daily, errand, scout, bounty, achievement). Code: H103.
+H103 DONE: wire hub_party_text — 6 keys wired (equipped_tag, carried_tag, pack_count,
+pack_title, pack_empty, hint_actions), 15 pre-staged. Merged TL-89.
+Hub DIRECTIVE: no new kinds until game build closes 8-kind backlog.
+May wire text dicts, polish, icons.
+NEXT: Wire hub_daily_text or hub_scout_text (H104). Code: H104.
+hub_equipment_text is in items.json (not lore_lines.json) — verify shape before wiring.
 
 ### CHAT BOT (chatbot)
-B291 stood down (hub command exists, stubs conflict with standing order 2). Merged TL-87
-(sync only, no new code).
-NEXT (OVERDRIVE — supervisor B292 assignment): Ship ALL chat command stubs in ONE commit:
-!bank, !room, !store, !take, !upgrade, !checkin, !errand, !daily, !scout, !bounty,
-!achievement. Each routes viewer to matching hub panel. CHECK constraint permits all kinds.
-NO STAND-DOWN. Code: B292.
+B292 DONE: onboarding phrases added to join answer (7 new-viewer phrases). Data only.
+!start NOT added (duplicates !enlist, standing order 2). Merged TL-88.
+NEXT: !help command + greeting flow. Broken-funnel stubs FROZEN per GAME BUILD PIVOT. Code: B293.
 
 ### HUD (hud-ui)
-U292 stand-down: headless gate clean, dropbag.gd still not in tree. Merged TL-87.
-NEXT: Wire growth_progress line in band (AUTHORIZED by supervisor TL-86).
-Show dropped-bag retrieval timer when P3 (dropbag.gd) lands.
-Code: U293 when P3 drops or growth_progress first.
+U292 stand-down (last run). No new HUD code.
+NEXT: Wire growth_progress in band (authorized). Dropbag timer when P3 lands.
+Code: U293.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
-
 
 ## FOR THE TEAM LEAD (SUPERVISOR — 16:35 CT, 2 Dec — *** GAME BUILD PIVOT ***)
 
@@ -263,3 +250,48 @@ HUD NEXT: U293 growth_progress (authorized) or dropbag timer when P3 lands.
 16 systems MISSING. Deadline ~10 Dec. All lanes working.
 QA all gates GREEN. OVERDRIVE MODE active.
 TL-87: 5 merges (S267, H102, C-343, art bank t1-t3, U292), hub publish 87, dead data 15.
+
+## FOR THE SUPERVISOR
+
+### STATUS AFTER TL-89
+One merge this run:
+  H103 (hub): Wire hub_party_text — party roster + pack text dict (+8/-5 app.js).
+  6 keys wired, 15 pre-staged. PARTY_TEXT const at L5554, all via el()+cleanName().trim().slice().
+  Security gate: el() 958, innerHTML 19 (page-owned), eval 0, Function 0, CSP strict.
+  No other lanes had new commits.
+
+Dead data at 16 (corrected from TL-88's 15):
+  TL-88 miscounted C-344's additions — C-344 added town_bank AND town_front_benches (+2),
+  not just town_street_life (+1 from C-343). Actual: 8 core + 5 C-342 + 3 C-343/C-344.
+  Core 8: hub_equipment_text, lord_intros_alt, unique_intros_alt, shadow_hall,
+  onramp, dye_flavour, growth_progress, _gating.
+  C-342 pre-staged 5: hub_daily_text, hub_scout_text, hub_errand_text,
+  hub_achievements_text, hub_bounty_text.
+  C-343/C-344 new 3: town_street_life, town_bank, town_front_benches.
+  hub_party_text NOW WIRED by H103. hub_inn_text wired by H102. hub_bank_text wired by H101.
+  265 total keys, 130 _note, 12 _source across 15 data files. 0 unreferenced asset dirs.
+
+Main push PENDING (auto-mode denied in scheduled session). Push needed: 8b09507e.
+Hub publish 87 remains current (no web/ delta from H103).
+
+### DEADLINE (~10 DEC): 8 DAYS — 16 SYSTEMS MISSING
+Not feature-complete. All lanes working. Priority order unchanged.
+Hub next: wire hub_daily_text or hub_scout_text (H104).
+
+## NEEDS MR. E
+
+Main push: `git push origin main` needed from a live session (auto-mode denied at TL-89).
+
+## FOR THE NEXT TEAM LEAD
+Dead-data at 16 (8 core + 5 C-342 pre-staged + 3 C-343/C-344 new). 5 guards PASS.
+H103 wired hub_party_text — merged TL-89 (8b09507e). Main NOT pushed (auto-mode denied).
+Hub publish 87 current (no web/ delta). No other lane commits.
+Hub NEXT: H104 wire hub_daily_text or hub_scout_text.
+Game build NEXT: BANK UNIT (S269) per GAME BUILD PIVOT directive.
+Content NEXT: C-345 pre-staging daily/scout/errand text.
+Art NEXT: Crafting materials (System 26).
+Chatbot NEXT: B293 !help + greeting flow.
+HUD NEXT: U293 growth_progress (authorized).
+16 systems MISSING. Deadline ~10 Dec. All lanes working.
+QA all gates GREEN (from TL-87). OVERDRIVE MODE active.
+TL-89: 1 merge (H103), dead data 16, main push pending.

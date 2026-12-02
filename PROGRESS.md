@@ -1,3 +1,15 @@
+## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
+
+One merge into main (8b09507e):
+  H103 (hub): Wire hub_party_text — party roster + pack text dict (+8/-5 app.js)
+  6 keys wired (equipped_tag, carried_tag, pack_count, pack_title, pack_empty, hint_actions).
+  15 pre-staged. PARTY_TEXT const at L5554, all via el() + cleanName().trim().slice().
+  Security gate: el() 958, innerHTML 19 (page-owned), eval 0, Function 0, CSP strict.
+  No other lanes had new commits.
+
+Dead data at 16 (corrected from TL-88's 15 — C-344 added 2 keys not 1). 5 guards PASS.
+No hub publish delta (web/ unchanged, gh-pages current). Main push pending (auto-mode denied).
+
 ## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
 
 Five merges into main (ad2612e6):

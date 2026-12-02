@@ -27917,3 +27917,12 @@ Main ahead of origin/main by ~23 commits. Push remains supervisor's.
 - Only hits are phase2_words_alt2 (dead on purpose, not to be wired or thickened), onramp.town_jobs (dead data) and items routes/potions aliases (id lists, not prose). No live prose pool left to thicken. Freeze: no new keys.
 - No data changes. No new data file. All data/*.json parse; pre-existing keys unchanged.
 - Wiring: none.
+### D-S246 | 2026-12-01T17:18:05-06:00
+**Item**: Post-merge gate sweep (TTN#49)
+**What**: Fetched origin, merged origin/main into laptop (resolved PROGRESS.md conflict, kept both
+sides). TTN#49 game build: "awaiting new direction from Mr. E." All supervisor-ordered items verified
+complete per S245. Standing order #4 (town visual progression) is ongoing — no concrete item assigned.
+Gates after merge: parse 0 errors, twitch_parse 8/8, townwalk HOUSES_ON_ROAD 0 doors 66 NAV ready,
+offfloor/delve_test RC 0 no verdict (known pattern). Stale Chronicle in progression screenshots is
+a tool script issue (bypasses economy.check_town_level), not a live game bug.
+**Result**: 0 code changes. Gates green. Merge commit 445a27cd.

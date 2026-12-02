@@ -1,11 +1,11 @@
-# WORK_PLAN.md — TL RUN 74 (05:58 CT 2 Dec 2026)
-# 3 merges into main: H92, U283 (stand-down), chatbot (plan sync).
-# Dead data at 11. Hub publish 74. PROGRESS.md +10/-0.
+# WORK_PLAN.md — TL RUN 75 (11:58 CT 2 Dec 2026)
+# Audit run. No new lane commits since TL-74.
+# Dead data at 11. Hub publish 74. PROGRESS.md +0/-0.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S256 DONE (freeze audit — gates green, no code changes).
+S258 DONE (freeze audit — gates green, no code changes).
 NEXT: Stand ready. Town visual stack complete through T4.
 
 ### CONTENT (content)
@@ -40,13 +40,12 @@ Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-74
-3 lanes merged into main (hub H92 equipment text wiring, HUD U283 stand-down,
-chatbot plan sync merges). Game build freeze audit passed (no code changes).
-Dead data at 11 (was 12). Movement: hub_equipment_text WIRED by H92 (−1 from TL-73).
-Hub publish 74 carries H92 equipment text wiring (+41/-3 web files).
+### STATUS AFTER TL-75
+Audit run. No new lane commits since TL-74. All branches reconciled.
+Main fast-forwarded to laptop (0091a219). Both pushed.
+Dead data steady at 11 (all in lore_lines.json). No movement since TL-74.
+Hub publish 74 still current. No new hub commits.
 Security gate PASS (el()-only, cleanName().trim().slice(0,60), ctrlStrip, defensive typeof, no innerHTML).
-PROGRESS.md +10/-0 (TL-74 entry). HUD merge +11/-0 (stand-down entries).
 
 ### ASSESSMENT
 Equipment text WIRED (H92). Party panel text WIRED (H91). Season tab WIRED (H90).
@@ -66,6 +65,6 @@ No blockers. Equipment text wired. Fallen/shops/bestiary wiring next.
 Dead-data at 11. Hub publish 74. Auth is LIVE. CHECK constraint FIXED.
 H92 equipment text wiring SHIPPED. H91 party-panel text SHIPPED. H90 season tab SHIPPED.
 H89 quest log SHIPPED. 36 pet icons SHIPPED. 65 building icons SHIPPED.
-S256 freeze audit PASSED. C-334 added hub_fallen_text, hub_shops_text, hub_bestiary_text (dead until wired).
+S258 freeze audit PASSED. C-334 added hub_fallen_text, hub_shops_text, hub_bestiary_text (dead until wired).
 Hub PRIORITY 1 is fallen/shops/bestiary text wiring.
 No phantom work. No blockers.

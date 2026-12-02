@@ -1,3 +1,12 @@
+## C-324
+18:24:41-06:00
+**Item**: TAKE THIS NEXT (content row) - QUEST & INTERACTION DATA, hub display copy
+**What**: Reviewed quest_board (48 quests, every one already carries a one-line `note`) and quest_starters (8, every one carries `desc` and `reward_text`). Reviewed equipment weapons/armour, accessories, cosmetics and shop_stock: 0 entries missing `flavour`. The one gap was dyes: 281 dyes in items.json had a hex and no words. Added `dye_flavour` to data/lore_lines.json: one plain line per dye, same key as items.json `dyes`, all 281 covered (max 47 chars). Added `_note_c324`.
+**Result**: All 15 data files parse. Every pre-existing lore_lines key byte-identical (original text is an exact prefix of the new file). No new data file. No .gd touched.
+**Code wiring implied**: hub/engine may read lore_lines.dye_flavour[dye_id] beside the swatch (skip the `_note` key). Nobody wires it from this lane.
+
+---
+
 ## TTN#51 (17:58 CT 1 Dec) - TEAM LEAD: 3 merged, hub publish 64, dead-data 5
 - Merged laptop ort: S246 gate sweep + SUPERVISOR DIRECTIVE (all lanes active, interactive hub priority). PROGRESS.md and WORK_PLAN.md conflicts resolved (kept both sides, 0 lines lost). Supervisor directive: all lanes redirected to interactive-layer completion. Freeze lifted for interactive-layer work.
 - Merged hub ort H81: CSS polish pass 6 — user-select (26 selectors), tap-highlight suppression (22 selectors). +92/-1 in web/. Cache-bust style.css v26→v27. app.js unchanged (v38). No innerHTML, no CSP change.

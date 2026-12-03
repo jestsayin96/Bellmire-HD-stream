@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -232,6 +232,8 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"inn": "take", "item": ti, "amount": ta} if ta > 0 else {"refuse": "Say how many %s to take." % ti}
         "room_upgrade":
             return {"inn": "upgrade"}
+        "checkin":
+            return {"daily": "checkin"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -290,6 +292,15 @@ func decide(row: Dictionary) -> Dictionary:
         if ir == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", ir)
+    # S271: daily check-in - bypasses chat_line, the daily unit decides directly.
+    if tr.has("daily"):
+        if not town.has_node("Daily"):
+            return _v("refused", "Daily check-in is not available yet.")
+        var dl: Daily = town.get_node("Daily")
+        var dr := dl.checkin(uid)
+        if dr == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", dr)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

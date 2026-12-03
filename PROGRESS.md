@@ -1,3 +1,28 @@
+## D271 — 2 Dec 2026, 19:30 CT — Daily check-in unit (System 22)
+
+### What
+S271: Daily check-in with UTC calendar-day streak tracking and gold reward.
+Errand_accept held to next cycle — no errand queue exists yet (per directive).
+
+Four-file commit per the GAME BUILD DIRECTIVE:
+1. **daily.gd** (new, 73 lines) — Daily class: checkin(user_id) compares
+   h["daily_last"] against UTC today. Streak +1 if yesterday, else reset to 1.
+   Gold reward: base 10 + 2/streak-day bonus (capped +50). Hero keys:
+   daily_streak, daily_total, daily_best, daily_last.
+2. **hub_actions.gd** (+12 lines) — KINDS += checkin (19->20); translate()
+   case returns {"daily": "checkin"}; decide() routing block parallel to
+   bank/inn, routes to Daily node.
+3. **town.gd** (+5 lines) — var daily: Daily; instantiation beside Inn.
+4. **snapshot_pub.gd** (+8 lines) — 5 daily fields in _sheet() hero row;
+   daily_done_today derived from daily_last vs UTC date (never stored stale).
+
+### Gates
+- Parse: 0 errors, RC=0
+- Off-floor: not run (no geometry changes)
+- Twitch parse: not run (no twitch changes)
+- Townwalk: not run (no nav changes)
+- Delve test: not run (no delve changes)
+
 ## S269 — Game Build — 2 Dec 2026 ~17:34 CT
 
 ## D270 — 2 Dec 2026, 18:19 CT — Inn unit (System 37)

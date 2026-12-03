@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -223,6 +223,8 @@
     <button type="button" role="tab" id="tab-scout"     data-tab="scout"     aria-controls="scout"     aria-selected="false" tabindex="-1">Scout</button>
     <button type="button" role="tab" id="tab-craft"     data-tab="craft"     aria-controls="craft"     aria-selected="false" tabindex="-1">Smithy</button>
     <button type="button" role="tab" id="tab-rally"     data-tab="rally"     aria-controls="rally"     aria-selected="false" tabindex="-1">Rally</button>
+    <button type="button" role="tab" id="tab-notices"   data-tab="notices"   aria-controls="notices"   aria-selected="false" tabindex="-1">Notices</button>
+    <button type="button" role="tab" id="tab-train"     data-tab="train"     aria-controls="train"     aria-selected="false" tabindex="-1">Training</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -535,6 +537,26 @@
       <div id="rallyBody" role="region" aria-label="The rally against the beast" tabindex="0"></div>
     </section>
 
+    <!-- H107: Notices panel (System 36). Notification log — hero events, town events, quest
+         completions, bank confirmations. Data from snapshot (hero.notices array).
+         "unpublished" until notices system ships. No new hub_actions kind added. -->
+    <section class="panel" id="notices" role="tabpanel" aria-labelledby="tab-notices" tabindex="0">
+      <h2 class="title">Notices</h2>
+      <p class="eyebrow">Messages from the town, the guild, and the road</p>
+      <p class="chatstatus" id="noticesStatus" role="status" aria-live="polite"></p>
+      <div id="noticesBody" role="region" aria-label="Your notices and messages" tabindex="0"></div>
+    </section>
+
+    <!-- H107: Training panel (Systems 14/17). Training yard — lessons, starter kit,
+         graduation. Data from snapshot (hero.training fields).
+         "unpublished" until training system ships. No new hub_actions kind added. -->
+    <section class="panel" id="train" role="tabpanel" aria-labelledby="tab-train" tabindex="0">
+      <h2 class="title">Training Yard</h2>
+      <p class="eyebrow">Learn the ways of the sword before you venture out</p>
+      <p class="chatstatus" id="trainStatus" role="status" aria-live="polite"></p>
+      <div id="trainBody" role="region" aria-label="Training yard lessons and kit" tabindex="0"></div>
+    </section>
+
     <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
@@ -619,6 +641,6 @@
   </div>
 </div>
 
-<script src="app.js?v=51" defer></script>
+<script src="app.js?v=52" defer></script>
 </body>
 </html>

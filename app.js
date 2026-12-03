@@ -5562,6 +5562,10 @@ const SCOUT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_scout_text && typeof LORE_FRO
 const CRAFT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_craft_text && typeof LORE_FROZEN.hub_craft_text === "object") ? LORE_FROZEN.hub_craft_text : {};
 // H106: C-346 text dict (hub_rally_text) for the Rally panel (System 23).
 const RALLY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_rally_text && typeof LORE_FROZEN.hub_rally_text === "object") ? LORE_FROZEN.hub_rally_text : {};
+// H107: C-347 text dict (hub_notices_text) for the Notices panel (System 36).
+const NOT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_notices_text && typeof LORE_FROZEN.hub_notices_text === "object") ? LORE_FROZEN.hub_notices_text : {};
+// H107: C-347 text dict (hub_training_text) for the Training panel (Systems 14/17).
+const TRAIN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_training_text && typeof LORE_FROZEN.hub_training_text === "object") ? LORE_FROZEN.hub_training_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6029,7 +6033,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8201,7 +8205,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8285,6 +8289,8 @@ function finderOpen(r) {
   if ($("scout")) new MutationObserver(sync).observe($("scout"), { attributes: true, attributeFilter: ["class"] });
   if ($("craft")) new MutationObserver(sync).observe($("craft"), { attributes: true, attributeFilter: ["class"] });
   if ($("rally")) new MutationObserver(sync).observe($("rally"), { attributes: true, attributeFilter: ["class"] });
+  if ($("notices")) new MutationObserver(sync).observe($("notices"), { attributes: true, attributeFilter: ["class"] });
+  if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
 
   // ================================================================ H104: DAILY CHECK-IN PANEL (System 22)
   // The daily check-in: viewers sign in once per day to build a streak. Data from snapshot
@@ -8618,6 +8624,154 @@ function finderOpen(r) {
     if (rallyStatus === "won" && RALLY_TEXT.won_line) card.append(el("p", "rally-won", RALLY_TEXT.won_line.replace("{name}", rallyName)));
     if (rallyStatus === "lost" && RALLY_TEXT.lost_line) card.append(el("p", "rally-lost", RALLY_TEXT.lost_line.replace("{name}", rallyName)));
     rallyRoot.append(card);
+  }
+
+  // ================================================================ H107: NOTICES PANEL (System 36)
+  // Notification log: hero events, town events, quest completions, bank confirmations.
+  // Data from snapshot (hero.notices array). "unpublished" until notices system ships.
+  // No new hub_actions kind added (per hub directive). NOT_TEXT from
+  // hub_notices_text (C-347). All DOM through el() — no innerHTML.
+  const noticesRoot = $("noticesBody"), noticesStat = $("noticesStatus");
+  function paintNotices() {
+    if (!noticesRoot) return;
+    noticesRoot.replaceChildren();
+    if (authOn === null && !session) { noticesRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      noticesRoot.append(el("p", "", NOT_TEXT.sign_in || "Sign in to see your notices"));
+      if (authOn === false) { noticesRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      noticesRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    noticesRoot.append(top);
+    const h = myHeroRow();
+    const notices = (h && Array.isArray(h.notices)) ? h.notices : [];
+    const card = el("div", "notice-card");
+    card.append(el("h3", "room-h", NOT_TEXT.title || "Notices"));
+    if (NOT_TEXT.subtitle) card.append(el("p", "note", NOT_TEXT.subtitle));
+    if (!h) {
+      card.append(el("p", "note", NOT_TEXT.unpublished || "Notices have not been published yet."));
+      noticesRoot.append(card);
+      return;
+    }
+    // Unread count
+    const unread = notices.filter(function(n) { return n && typeof n === "object" && !n.read; }).length;
+    if (unread === 0) {
+      card.append(el("p", "notice-allread", NOT_TEXT.all_read || "All caught up — no unread notices."));
+    } else if (unread === 1) {
+      card.append(el("p", "notice-unread", NOT_TEXT.unread_one || "1 unread notice"));
+    } else {
+      card.append(el("p", "notice-unread", (NOT_TEXT.unread_n || "{n} unread notices").replace("{n}", String(unread))));
+    }
+    if (notices.length === 0) {
+      card.append(el("p", "note", NOT_TEXT.empty || "No notices yet."));
+      noticesRoot.append(card);
+      return;
+    }
+    // Kind labels
+    const kindLabels = {
+      hero: NOT_TEXT.kind_hero || "Hero",
+      party: NOT_TEXT.kind_party || "Party",
+      town: NOT_TEXT.kind_town || "Town",
+      quest: NOT_TEXT.kind_quest || "Quest",
+      bank: NOT_TEXT.kind_bank || "Bank"
+    };
+    const ul = el("ul", "room-list notice-list");
+    notices.slice(0, 30).forEach(function(n) {
+      if (!n || typeof n !== "object") return;
+      const li = el("li", n.read ? "room-row notice-read" : "room-row notice-new");
+      const kind = n.kind ? clean(String(n.kind), 20) : "note";
+      const kindLabel = kindLabels[kind] || kind;
+      li.append(el("span", "notice-kind", "[" + kindLabel + "]"));
+      const msg = n.text ? clean(String(n.text), 200) : (NOT_TEXT.note || "…");
+      li.append(el("span", "notice-msg", " " + msg));
+      if (n.ago) li.append(el("span", "notice-ago", " " + clean(String(n.ago), 30)));
+      ul.append(li);
+    });
+    card.append(ul);
+    noticesRoot.append(card);
+  }
+
+  // ================================================================ H107: TRAINING PANEL (Systems 14/17)
+  // Training yard: viewers learn moves in order, pick up a starter kit, and graduate.
+  // Data from snapshot (hero.training fields). "unpublished" until training system ships.
+  // No new hub_actions kind added (per hub directive). TRAIN_TEXT from
+  // hub_training_text (C-347). All DOM through el() — no innerHTML.
+  const trainRoot = $("trainBody"), trainStat = $("trainStatus");
+  function paintTrain() {
+    if (!trainRoot) return;
+    trainRoot.replaceChildren();
+    if (authOn === null && !session) { trainRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      trainRoot.append(el("p", "", TRAIN_TEXT.sign_in || "Sign in to enter the training yard"));
+      if (authOn === false) { trainRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      trainRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    trainRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "train-card");
+    card.append(el("h3", "room-h", TRAIN_TEXT.title || "Training Yard"));
+    card.append(el("p", "note", TRAIN_TEXT.intro || "Learn the ways of the sword before you venture out."));
+    if (!h) {
+      card.append(el("p", "note", TRAIN_TEXT.unpublished || "The training yard has not opened yet."));
+      trainRoot.append(card);
+      return;
+    }
+    // Training status: in/out
+    const tStatus = h.training_status ? clean(String(h.training_status), 20) : null;
+    if (tStatus === "here" || tStatus === "in") {
+      card.append(el("p", "train-here", TRAIN_TEXT.here || "You are in the training yard."));
+    } else {
+      card.append(el("p", "train-away", TRAIN_TEXT.away || "You are not in the training yard."));
+    }
+    // Lessons checklist
+    const lessons = [
+      { key: "move", label: TRAIN_TEXT.lesson_move || "Movement" },
+      { key: "strike", label: TRAIN_TEXT.lesson_strike || "Striking" },
+      { key: "guard", label: TRAIN_TEXT.lesson_guard || "Guarding" },
+      { key: "potion", label: TRAIN_TEXT.lesson_potion || "Potions" },
+      { key: "gear", label: TRAIN_TEXT.lesson_gear || "Gear" },
+      { key: "party", label: TRAIN_TEXT.lesson_party || "Parties" }
+    ];
+    const doneLessons = (h.training_done && typeof h.training_done === "object") ? h.training_done : {};
+    const lessCard = el("div", "train-lessons");
+    lessCard.append(el("h4", "room-h", TRAIN_TEXT.lesson_title || "Lessons"));
+    const totalDone = lessons.filter(function(l) { return !!doneLessons[l.key]; }).length;
+    lessCard.append(el("p", "note", (TRAIN_TEXT.lesson_count || "{done} of {total} complete").replace("{done}", String(totalDone)).replace("{total}", String(lessons.length))));
+    const ul = el("ul", "room-list train-list");
+    lessons.forEach(function(l) {
+      const done = !!doneLessons[l.key];
+      const li = el("li", done ? "room-row train-done" : "room-row train-todo");
+      li.append(el("span", "", (done ? "✓ " : "○ ") + l.label));
+      ul.append(li);
+    });
+    lessCard.append(ul);
+    card.append(lessCard);
+    // Starter kit
+    const kitCard = el("div", "train-kit");
+    kitCard.append(el("h4", "room-h", TRAIN_TEXT.kit_title || "Starter Kit"));
+    const kitTaken = !!h.training_kit;
+    if (kitTaken) {
+      kitCard.append(el("p", "train-kit-taken", TRAIN_TEXT.kit_taken || "Kit collected."));
+    } else {
+      kitCard.append(el("p", "train-kit-ready", TRAIN_TEXT.kit_ready || "A starter kit awaits you."));
+    }
+    if (TRAIN_TEXT.kit_note) kitCard.append(el("p", "note", TRAIN_TEXT.kit_note));
+    card.append(kitCard);
+    // Graduation
+    if (totalDone >= lessons.length) {
+      card.append(el("p", "train-graduate", TRAIN_TEXT.graduate || "You have completed all lessons!"));
+      if (TRAIN_TEXT.graduate_hint) card.append(el("p", "note train-grad-hint", TRAIN_TEXT.graduate_hint));
+    }
+    // Pending state
+    if (h.training_pending) {
+      card.append(el("p", "note train-pending", TRAIN_TEXT.pending || "A lesson is in progress…"));
+    }
+    trainRoot.append(card);
   }
 
 })();

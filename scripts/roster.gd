@@ -277,11 +277,12 @@ func fresh(user_id: String, display: String, cls := "", species := "") -> Dictio
         species = _any_species()
     var h := {
         "id": user_id, "name": display, "class": cls, "species": species,
-        "stats": _with_species(roll_stats(cls), species), "weapon": 0, "armour": 0, "potions": 1,
-        "oil": 2,
-        "gold": 40, "level": 1, "xp": 0,
+        "stats": _with_species(roll_stats(cls), species), "weapon": 0, "armour": 0, "potions": 0,
+        "oil": 0,
+        "gold": 0, "level": 1, "xp": 0,
         "delves": 0, "kills": 0, "deepest": 0, "alive": true,
     }
+    StarterKit.equip(h)    # System 14: plain steel, leather, 40g, 1 pot, 2 oil
     heroes[user_id] = h
     if returning:
         _e3po("viewer_returns")

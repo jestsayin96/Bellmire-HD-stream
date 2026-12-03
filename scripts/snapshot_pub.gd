@@ -200,6 +200,7 @@ func build_payload() -> Dictionary:
         out["rank_feed"] = r.rank_feed()   # S167 System 43: by_key ladder feed for hub + HUD
     out["quest_board"] = _quest_board_block()  # S220: quest board rotation
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
+    out["errand_board"] = _errand_board_block()  # S273: errand board rotation
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -243,6 +244,32 @@ func _quest_starters_block() -> Dictionary:
         "town_level": lvl,
     }
 
+
+# ---------------------------------------------------------------- S273 the errand board
+
+## S273 (additive): the errand (jobs) board block for the hub.  Rotates daily.
+## The hub reads errand_board.posted[], .hub_text.
+func _errand_board_block() -> Dictionary:
+    if not town or not town.has_node("Errand"):
+        return {}
+    var er: Errand = town.get_node("Errand")
+    var posted: Array = []
+    for j: Dictionary in er.posted():
+        posted.append({
+            "id": String(j.get("id", "")),
+            "title": String(j.get("title", "")),
+            "giver": String(j.get("giver", "")),
+            "kind": String(j.get("kind", "")),
+            "desc": String(j.get("desc", "")),
+            "offer": String(j.get("offer", "")),
+            "pay_band": int(j.get("pay_band", 1)),
+        })
+    # hub_errand_text from lore_lines.json (pre-staged C-342)
+    var ll: Dictionary = town._text_dicts.get("hub_errand_text", {}) if town._text_dicts is Dictionary else {}
+    return {
+        "posted": posted,
+        "hub_text": ll,
+    }
 
 # ---------------------------------------------------------------- S162 the corpse-run bags
 
@@ -858,6 +885,16 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     # Derive done-today from daily_last vs current UTC date (never store a stale bool).
     var dl_utc := Time.get_datetime_dict_from_system(true)
     row["daily_done_today"] = (dl_last == "%04d-%02d-%02d" % [dl_utc.year, dl_utc.month, dl_utc.day])
+    # S273 (additive): errand fields for the hub jobs panel.
+    if town and town.has_node("Errand"):
+        town.get_node("Errand").tick_for_snapshot(h, id)
+    row["errand"] = String(h.get("errand", ""))
+    row["errand_kind"] = String(h.get("errand_kind", ""))
+    row["errand_giver"] = String(h.get("errand_giver", ""))
+    row["errand_total"] = int(h.get("errand_total", 0))
+    # Derive errand_done: true if the timer has elapsed (DURATION = 300s).
+    var er_at := float(h.get("errand_at", 0.0))
+    row["errand_done"] = (String(h.get("errand", "")) != "" and er_at > 0.0 and (Time.get_unix_time_from_system() - er_at) >= 300.0)
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

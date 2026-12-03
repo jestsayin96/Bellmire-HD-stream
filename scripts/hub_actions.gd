@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -234,6 +234,9 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"inn": "upgrade"}
         "checkin":
             return {"daily": "checkin"}
+        "errand_accept":
+            var eid := clean(args.get("errand", ""))
+            return {"errand": eid} if eid != "" else {"refuse": "Name the job to take."}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -301,6 +304,15 @@ func decide(row: Dictionary) -> Dictionary:
         if dr == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", dr)
+    # S273: errand accept - bypasses chat_line, the errand unit decides directly.
+    if tr.has("errand"):
+        if not town.has_node("Errand"):
+            return _v("refused", "The job board is not open yet.")
+        var er: Errand = town.get_node("Errand")
+        var eresult := er.accept(uid, String(tr["errand"]))
+        if eresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", eresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

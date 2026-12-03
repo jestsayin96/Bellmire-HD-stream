@@ -28847,3 +28847,25 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
   icons exist on main but not yet in hub web/ — next publish adds them.
 - Main pushed to origin: 6959634a. WORK_PLAN.md synced to all 7 refs,
   plan blob 7d3a8ae5d1ac (set size 1).
+
+## D-S273 — ERRAND_ACCEPT (System 15) — 2026-12-02 21:32 -0600
+- Code: S273. Lane: game build. Designation: errand_accept (last broken kind).
+- NEW scripts/errand.gd (160 lines): System 15 town jobs board. Lazy-loads
+  from lore_lines.json onramp.town_jobs (pre-staged C-342, 16 jobs).
+  Deterministic daily rotation seeded by economy.day (Fisher-Yates, hash).
+  BOARD_SIZE=5 jobs per day. accept() validates hero alive, not already on
+  a job, matches by id or title. Auto-completes after DURATION=300s (5 min),
+  pays PAY_LOW=10 or PAY_HIGH=20 gold by pay_band. Lazy completion checked
+  on accept and snapshot (tick_for_snapshot). Tracks errand_total per hero.
+- MODIFIED scripts/hub_actions.gd: KINDS += "errand_accept" (21 entries).
+  translate() case returns {"errand": eid}. decide() routes to Errand node
+  (bypasses chat_line like bank/inn/daily).
+- MODIFIED scripts/town.gd: var errand: Errand + instantiation block
+  (Errand.new(), name="Errand", add_child, call_deferred setup).
+- MODIFIED scripts/snapshot_pub.gd: out["errand_board"] = _errand_board_block().
+  New func _errand_board_block() publishes posted jobs + hub_errand_text.
+  Per-hero fields: errand, errand_kind, errand_giver, errand_total, errand_done.
+  tick_for_snapshot called before reading hero errand fields.
+- MODIFIED .godot/global_script_class_cache.cfg: added Errand entry.
+- Gate tests: parse 0 errors, offfloor OK 0/2062, twitch_parse OK,
+  townwalk OK, delve_test OK.

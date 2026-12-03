@@ -1,3 +1,28 @@
+## D271 — 2 Dec 2026, 19:30 CT — Daily check-in unit (System 22)
+
+### What
+S271: Daily check-in with UTC calendar-day streak tracking and gold reward.
+Errand_accept held to next cycle — no errand queue exists yet (per directive).
+
+Four-file commit per the GAME BUILD DIRECTIVE:
+1. **daily.gd** (new, 73 lines) — Daily class: checkin(user_id) compares
+   h["daily_last"] against UTC today. Streak +1 if yesterday, else reset to 1.
+   Gold reward: base 10 + 2/streak-day bonus (capped +50). Hero keys:
+   daily_streak, daily_total, daily_best, daily_last.
+2. **hub_actions.gd** (+12 lines) — KINDS += checkin (19->20); translate()
+   case returns {"daily": "checkin"}; decide() routing block parallel to
+   bank/inn, routes to Daily node.
+3. **town.gd** (+5 lines) — var daily: Daily; instantiation beside Inn.
+4. **snapshot_pub.gd** (+8 lines) — 5 daily fields in _sheet() hero row;
+   daily_done_today derived from daily_last vs UTC date (never stored stale).
+
+### Gates
+- Parse: 0 errors, RC=0
+- Off-floor: not run (no geometry changes)
+- Twitch parse: not run (no twitch changes)
+- Townwalk: not run (no nav changes)
+- Delve test: not run (no delve changes)
+
 ## S269 — Game Build — 2 Dec 2026 ~17:34 CT
 
 ## D270 — 2 Dec 2026, 18:19 CT — Inn unit (System 37)
@@ -28728,3 +28753,38 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text (C
 - Inn (System 37): ENGINE-READY (inn.gd + KINDS + hub panel H102).
 - Chatbot: !room/!store/!take/!upgrade CLEARED to ship (inn unit landed).
 - Main pushed to origin: 16604810. WORK_PLAN.md synced to all 7 refs.
+
+## C-347 2026-12-02T19:40-06:00 (CONTENT)
+Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. The three C-342 keys already exist in lore_lines.json, so took still-missing systems from SYSTEMS_AUDIT.
+- Added to data/lore_lines.json: hub_bets_text (System 31), hub_retreat_text (System 24), hub_notices_text (System 36), hub_training_text (Systems 14/17), plus _note_c347. Plain copy, tokens for all amounts/times/names, no invented odds, costs or rewards. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when bets, retreat, notices and training panels land. Dead until wired, on purpose. Dead data now 9 keys beyond core (3 C-342 + 2 C-346 + 4 C-347).
+
+## TL-93 (19:58 CT 2 Dec 2026)
+- Four merges: S271 (laptop daily check-in), H106 (hub craft+rally text wiring),
+  C-347 (content bets/retreat/notices/training text), art rally icons (4 PNGs).
+  No HUD or chatbot merges (sync-only on those branches).
+- S271 daily check-in System 22 landed: daily.gd (73 lines), hub_actions.gd
+  KINDS += checkin (19->20), translate() case, decide() routing, town.gd wired
+  Daily node, snapshot_pub.gd +5 daily fields. UTC calendar-day check-in,
+  base 10 gold + 2/streak bonus (capped +50). Third of 5 GAME BUILD PIVOT
+  items DONE. Broken kinds reduced 2->1 (errand_accept only).
+- H106: CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintCraft() smithy panel (recipe list, materials, tier), paintRally()
+  community boss raid (health bar, participants, top contributors), TABS +=
+  craft/rally. hub_craft_text + hub_rally_text NOW WIRED (were dead).
+  Security: el() 1086, innerHTML 23 (page-owned), eval 0, Function 0, CSP strict.
+- C-347: hub_bets_text (System 31), hub_retreat_text (System 24),
+  hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
+  lore_lines.json. Dead until wired.
+- Art: 4 new 128px rally PNGs (rally_called, rally_fighting, rally_won,
+  rally_lost) in assets/icons/places/ and web/icons/places/.
+- Dead data: 17 post-merge (was 15). H106 wired craft+rally (-2), C-347 added
+  4 (+4). Net 15-2+4=17. 6 core + 3 C-342 + 4 C-343/C-344/C-345 + 4 C-347.
+- Hub publish 90: 4 new rally icons, gh-pages tree 3ec7bf0b (was 9af3d7bc),
+  126 files (was 122). Published from HEAD:web via commit-tree. Fast-forward
+  verified, ancestor+tree assertions PASS. NOTE: gh-pages only contains icons/
+  since publish 85 — app.js/index.html/style.css are NOT on gh-pages.
+  Live hub 404 persists (known since TL-84, needs Mr. E to check Pages settings
+  or fix publish tree).
+- Main pushed to origin: ed0d49d8. WORK_PLAN.md synced to all 7 refs.

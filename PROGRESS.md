@@ -28788,3 +28788,9 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
   Live hub 404 persists (known since TL-84, needs Mr. E to check Pages settings
   or fix publish tree).
 - Main pushed to origin: ed0d49d8. WORK_PLAN.md synced to all 7 refs.
+
+## C-348 (CONTENT, 2 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_guild_text (System 35), hub_shadow_text (System 44), hub_encyclopedia_text (System 41), hub_viewershop_text (System 29), plus _note_c348. Plain copy, tokens for all amounts/times/names, no invented odds, prices, cuts or timers. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when guild, shadow hall, encyclopedia and stall panels land. Dead until wired, on purpose. Dead data now 13 keys beyond core (3 C-342 + 2 C-346 + 4 C-347 + 4 C-348).

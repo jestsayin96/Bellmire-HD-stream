@@ -28649,3 +28649,8 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] 
 lore_lines.json +town_produce_displays{apples_carrots, apple_crate_pot, barrel_bag each tiers[3]{name,crier,plaque}} (shape of town_street_life.yard_storage, keyed to tier_levels 1/5/9, no `see` on purpose) +_note_c345. New top-level keys only; no new data file. All 171 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
 - CODE WIRING IMPLIED: growth.gd could read town_produce_displays.<variant>.tiers[tier-1] for the variant its position hash picks (V0 apples_carrots, V1 apple_crate_pot, V2 barrel_bag). Dead until wired, on purpose.
 - Merge note: docs/WORK_PLAN.md conflicted with origin/main; kept both sides, stripped marker lines only.
+
+## U294 STAND-DOWN 2026-12-02T17:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when P3 lands" (U294). dropbag.gd does NOT exist in R (laptop @ 52807243; only bank.gd landed, S269).
+Nothing to display yet; no timer state to read. No code changes, no Godot claim (RUN_LOCK untouched, last line IDLE).
+Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it sooner: bank balance chip (bank.gd landed) - not in plan, not started.

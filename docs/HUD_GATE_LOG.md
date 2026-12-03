@@ -28,3 +28,11 @@ Open for Mr. E (unchanged): show a growth_progress line in the band?
 - Headless gate (--quit-after 300): rc 0. SCRIPT ERROR / Parse Error in my seven files: none. Noise: missing .godot/imported scn for town_*.glb (import cache absent in this worktree) and a town.gd:1679 _show_wall_tier trace - not my files, reported to team lead.
 - Lock: RUNNING 14:52:55-06:00, IDLE 14:53:48-06:00 (0:53 held).
 - Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+
+## U295 stand-down - 2026-12-02 19:53 -06:00 (HUD)
+WORK_PLAN HUD row: dropbag timer, gated on dropbag.gd (System 19). Checked R (branch laptop, HEAD b9477073) and W2:
+bank.gd, inn.gd, daily.gd are in R's tree; dropbag.gd is still NOT. Nothing to display for the timer.
+Town level + growth_progress band already shipped (U251/U293). No Godot claim taken, RUN_LOCK untouched (last line IDLE).
+No code changes; no gates needed. Candidates NOT started (not in plan, per-viewer state needs a design call):
+bank balance chip, inn room status chip, daily streak chip (daily.gd landed in S271).

@@ -1,9 +1,9 @@
-# WORK_PLAN.md — TL RUN 93 (19:58 CT 2 Dec 2026)
-# Four merges: S271 daily check-in, H106 craft+rally text wiring, C-347
-# bets/retreat/notices/training text, art rally icons (4 PNGs).
+# WORK_PLAN.md — TL RUN 94 (20:58 CT 2 Dec 2026)
+# Four merges: S272 starter kit, H107 notices+training wiring, C-348
+# guild/shadow/encyclopedia/stall text, art hub icons (10 PNGs).
 # No HUD, no chatbot code this run.
-# Dead data at 15 (H107 wired notices+training -2 from 17). Hub publish 90 (126 icons).
-# S271 landed — Daily (System 22) ENGINE-READY. Broken kinds reduced 2→1.
+# Dead data at 19 (H107 wired 2, C-348 added 4: 17-2+4=19). Hub publish 90 (no delta).
+# S272 landed — Starter Kit (System 14) ENGINE-READY. PIVOT item 5 DONE.
 
 ## TAKE THIS NEXT
 
@@ -20,34 +20,38 @@ directive item 3. If errand queue isn't ready, move to item 4: DROPBAG
 (dropbag.gd, System 19). Code: S272.
 
 ### CONTENT (content)
-C-347 DONE: hub_bets_text (System 31), hub_retreat_text (System 24),
-hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
-lore_lines.json. Dead until wired. Merged TL-93.
+C-348 DONE: hub_guild_text (System 35), hub_shadow_text (System 44),
+hub_encyclopedia_text (System 41), hub_viewershop_text (System 29).
++182 lines lore_lines.json. Dead until wired. Merged TL-94.
 NEXT: Continue pre-staging. 3 C-342 keys remain dead (hub_errand_text,
-hub_achievements_text, hub_bounty_text). Plus now 4 C-347 keys dead. Code: C-348.
+hub_achievements_text, hub_bounty_text). Plus 2 C-347 keys dead (hub_bets_text,
+hub_retreat_text). Plus 4 C-348 keys dead (guild, shadow, encyclopedia, viewershop).
+9 unwired hub text dicts total. Code: C-349.
 
 ### ART (art)
-Rally icons DONE: 4 new 128px PNGs (rally_called, rally_fighting, rally_won,
-rally_lost) in assets/icons/places/ and web/icons/places/. Contact sheet
-verified. Merged TL-93. Published to gh-pages (126 icons, was 122).
-NEXT: Crafting hub materials (System 26 push). Then inn icons when inn unit
-lands (inn already landed — inn icons next if crafting done).
+Hub icons DONE: 10 new 128px PNGs — bets_lost/open/won (System 31),
+notice_fresh/stale (System 36), retreat_called/made (System 24),
+training_t1/t2/t3 (Systems 14/17). In assets/icons/places/.
+Merged TL-94. NOT YET in hub web/ — hub lane to integrate.
+NEXT: Crafting hub materials (System 26 push). Or integrate 10 new icons
+into hub web/icons/places/ for next publish.
 
 ### HUB (hub)
 H107 DONE: NOT_TEXT + TRAIN_TEXT consts from LORE_FROZEN, paintNotices()
 notification log (unread count, kind labels, message list), paintTrain()
 training yard (lessons checklist, starter kit, graduation), TABS +=
 notices/train. hub_notices_text + hub_training_text NOW WIRED (were dead).
-+40 style.css (.notice-card, .train-card, .train-lessons, etc). +20
-index.html (notices/train tab buttons + panel sections). Cache-bust
-app.js?v=52, style.css?v=40. MutationObserver wired for both panels.
-Security: el() 1070, innerHTML 25 (page-owned + comment refs), eval 0,
-Function 0, CSP strict. No new hub_actions kind (per hub directive).
++158 app.js, +37 style.css, +26 index.html. Cache-bust app.js?v=52,
+style.css?v=40. MutationObserver wired for both panels.
+Security: el()-only painting, clean() on all snapshot values, no innerHTML
+on snapshot data. No new hub_actions kind (per hub directive).
+Merged TL-94.
 Hub DIRECTIVE: no new kinds until game build closes backlog (now 1 —
 errand_accept).
-NEXT: Wire hub_errand_text (H108) if C-342 shape verified. Or wire one of
-the 2 remaining C-347 keys (hub_bets_text, hub_retreat_text). Keep wiring
-pre-staged text dicts.
+NEXT: Wire hub_bets_text (H108) or hub_retreat_text from C-347. Or
+hub_errand_text from C-342 if shape verified. Also integrate 10 new
+art icons into web/icons/places/. Keep wiring pre-staged text dicts.
+9 unwired hub text dicts remain.
 
 ### CHAT BOT (chatbot)
 No code this run. No merge.
@@ -136,11 +140,10 @@ that just moves the "refused" one layer deeper.
    death, 1-hour owner retrieval window, finders-keepers after,
    2-hour total despawn, first 3 delves grace. No new hub kind.
 
-5. STARTER KIT — starter_kit.gd. System 14. Every new hero spawns with
-   common weapon, common armour, small gold purse. Fires inside the
-   existing enlist path. If enlist has no hook point, patching one in
-   is allowed — name the patch in the commit message so TL + supervisor
-   can review.
+5. STARTER KIT — *** DONE (S272, TL-94) ***
+   starter_kit.gd (22 lines). roster.gd fresh() zeroes and delegates
+   to StarterKit.equip(). Plain steel, leather, 40g, 1 pot, 2 oil.
+   System 14.
 
 After these five: pick the next MISSING system from the priority list
 (seasons, achievements, scout, bounty, viewer shops, bets, notifications)
@@ -235,7 +238,7 @@ Four merges this run:
   hub_actions.gd KINDS += checkin (19->20), translate() case, decide()
   routing, town.gd wired Daily node, snapshot_pub.gd +5 daily fields.
   UTC calendar-day check-in, base 10 gold + 2/streak bonus (capped +50).
-  Third of 5 GAME BUILD PIVOT items DONE.
+  Fourth of 5 GAME BUILD PIVOT items DONE.
   H106 (hub): CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
   paintCraft() smithy panel, paintRally() community boss raid, TABS += craft/rally.
   hub_craft_text + hub_rally_text NOW WIRED (were dead). +45 style.css, +24 index.html.
@@ -247,22 +250,24 @@ Four merges this run:
   rally_lost). Contact sheet verified.
   No HUD merge. No chatbot merge (sync-only on both).
 
-Dead data at 15 (was 17):
-  H107 wired hub_notices_text + hub_training_text (-2 from 17).
+Dead data at 19 (was 17):
+  H107 wired hub_notices_text + hub_training_text (-2).
+  C-348 added hub_guild_text, hub_shadow_text, hub_encyclopedia_text,
+  hub_viewershop_text (+4). Net: 17 - 2 + 4 = 19.
   Breakdown: 6 core (lord_intros_alt, unique_intros_alt, shadow_hall,
   onramp, dye_flavour, _gating) + 3 C-342 pre-staged (hub_errand_text,
   hub_achievements_text, hub_bounty_text) + 4 C-343/C-344/C-345 (town_street_life,
   town_bank, town_front_benches, town_produce_displays) + 2 C-347 pre-staged
-  (hub_bets_text, hub_retreat_text).
+  (hub_bets_text, hub_retreat_text) + 4 C-348 pre-staged (hub_guild_text,
+  hub_shadow_text, hub_encyclopedia_text, hub_viewershop_text).
 
-Hub publish 90: 4 new rally icons, gh-pages tree now 3ec7bf0b (was 9af3d7bc).
-126 icons on gh-pages (was 122). Published from HEAD:web via commit-tree.
-Fast-forward verified, ancestor+tree assertions PASS.
+Hub publish 90 (no delta this run): gh-pages tree still 3ec7bf0b, 126 icons.
+No new files in hub:web since pub 90. 10 new art icons in assets/icons/places/
+on main but not yet in hub web/ — hub lane to integrate next cycle.
 NOTE: gh-pages tree only contains icons/ since publish 85 — app.js, index.html,
-style.css are NOT deployed to gh-pages. Live hub returns 404. This was flagged
-at TL-84 and needs Mr. E to fix (either Pages settings or publish tree rebuild).
+style.css are NOT deployed to gh-pages. Live hub returns 404. Flagged since TL-84.
 
-Main pushed to origin: ed0d49d8. 0 ahead.
+Main pushed to origin: 5e774e1a. 0 ahead.
 
 SYSTEM STATUS CHANGES:
   Daily (System 22) moves from MISSING to ENGINE-READY.
@@ -289,24 +294,25 @@ Chatbot: !bank + !room/!store/!take/!upgrade + !checkin cleared to ship.
    Flagged since TL-84, still unresolved.
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 15 (6 core + 3 C-342 + 4 C-343/C-344/C-345 + 2 C-347).
+Dead-data at 19 (6 core + 3 C-342 + 4 C-343/C-344/C-345 + 2 C-347 + 4 C-348).
 Hub publish 90 (126 icons, 404 persists — icons-only since pub 85). Auth is LIVE.
+  10 new art PNGs on main (assets/icons/places/) NOT yet in hub web/. Next pub adds them.
 CHECK constraint FIXED (27 kinds).
-S271 daily check-in LANDED — daily.gd (73 lines) + KINDS wiring (20 entries).
+S272 starter_kit.gd LANDED — System 14 (22 lines), PIVOT item 5 DONE. 4 of 5 pivot items complete.
 System 22 ENGINE-READY. Broken kinds: 1 (errand_accept).
 H107 wired hub_notices_text + hub_training_text (notices+training panels live in hub).
-C-347: 2 of 4 now wired (notices, training). 2 remain dead (bets, retreat).
-Art: 4 new rally PNGs merged + published to gh-pages (126 icons).
-No HUD or chatbot merges this run.
-Main at ed0d49d8, pushed. All branches synced.
-Game build NEXT: ERRAND_ACCEPT (S272) per GAME BUILD PIVOT directive item 3.
+C-348: 4 new hub text dicts added (guild, shadow, encyclopedia, viewershop). All dead until hub wires them.
+  Total unwired hub text dicts: 9 (bets, retreat, guild, shadow, encyclopedia, viewershop, errand, achievements, bounty).
+Art: 10 new 128px PNGs merged (bets x3, notice x2, retreat x2, training x3).
+No HUD or chatbot merges this run. Chatbot stood down (standing order 2).
+Main at 5e774e1a, pushed. All branches synced.
+Game build NEXT: S273 errand_accept (PIVOT item 3).
   If errand queue not ready, move to item 4: DROPBAG (dropbag.gd, System 19).
-Hub NEXT: H108 wire hub_errand_text (if C-342 shape verified) or one of 2
-  remaining C-347 keys (hub_bets_text, hub_retreat_text).
-Chatbot NEXT: B294 — !help + greeting + !bank + !room/!store/!take/!upgrade + !checkin.
-Content NEXT: C-348 continue pre-staging (errand, achievements, bounty).
+Hub NEXT: H108 wire hub_bets_text or hub_retreat_text (C-347 keys).
+Chatbot NEXT: B294 — stood down until standing order 2 cleared by Mr. E.
+Content NEXT: C-349 continue pre-staging.
 Art NEXT: Crafting materials (System 26) or inn icons.
 HUD NEXT: Dropbag timer when dropbag.gd lands.
 14 systems MISSING. Deadline ~10 Dec. All lanes working.
 QA all gates GREEN. OVERDRIVE MODE active.
-TL-93+H107: dead data 15 (was 17), hub publish 90, main pushed.
+TL-94: dead data 19 (was 17→15→19), hub publish 90 no delta, 4 merges, main pushed.

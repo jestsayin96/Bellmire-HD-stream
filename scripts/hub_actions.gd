@@ -35,7 +35,8 @@ const RESULT_MAX := 200
 const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
-    "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw"]
+    "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
+    "room_rent", "room_store", "room_take", "room_upgrade"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -216,6 +217,21 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "bank_withdraw":
             var amt2 := int(args.get("amount", 0))
             return {"bank": "withdraw", "amount": amt2} if amt2 > 0 else {"refuse": "Say how much gold to withdraw."}
+        "room_rent":
+            var rt := clean(args.get("tier", ""))
+            return {"inn": "rent", "tier": rt} if rt != "" else {"refuse": "Name the room tier (bunk, room, suite or loft)."}
+        "room_store":
+            var ri := clean(args.get("item", ""))
+            var ra := int(args.get("amount", 0))
+            if ri == "": return {"refuse": "Name what to store (potions or oil)."}
+            return {"inn": "store", "item": ri, "amount": ra} if ra > 0 else {"refuse": "Say how many %s to store." % ri}
+        "room_take":
+            var ti := clean(args.get("item", ""))
+            var ta := int(args.get("amount", 0))
+            if ti == "": return {"refuse": "Name what to take (potions or oil)."}
+            return {"inn": "take", "item": ti, "amount": ta} if ta > 0 else {"refuse": "Say how many %s to take." % ti}
+        "room_upgrade":
+            return {"inn": "upgrade"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -260,6 +276,20 @@ func decide(row: Dictionary) -> Dictionary:
         if br == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", br)
+    # S270: inn room operations - bypasses chat_line, the inn decides directly.
+    if tr.has("inn"):
+        if not town.has_node("Inn"):
+            return _v("refused", "The inn is not renting rooms yet.")
+        var ik: Inn = town.get_node("Inn")
+        var ir := ""
+        match String(tr["inn"]):
+            "rent": ir = ik.rent(uid, String(tr.get("tier", "")))
+            "store": ir = ik.store_item(uid, String(tr.get("item", "")), int(tr.get("amount", 0)))
+            "take": ir = ik.take_item(uid, String(tr.get("item", "")), int(tr.get("amount", 0)))
+            "upgrade": ir = ik.upgrade(uid)
+        if ir == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", ir)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

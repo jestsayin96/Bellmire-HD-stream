@@ -1,5 +1,29 @@
 ## S269 — Game Build — 2 Dec 2026 ~17:34 CT
 
+## D270 — 2 Dec 2026, 18:19 CT — Inn unit (System 37)
+
+### What
+S270: Per-viewer inn rooms with 4 tiers (bunk 5 slots / room 10 / suite 20 /
+loft 30) and death-safe consumable storage. Stored potions and oil sit in
+h["room_potions"] and h["room_oil"], outside drop_bag's reach.
+
+Three-file commit per the GAME BUILD DIRECTIVE:
+1. **inn.gd** (new, 120 lines) — Inn class: rent, upgrade, store_item,
+   take_item. Tier costs 25/75/200/500 gold; upgrade pays the difference.
+   Interest-free (the bank handles gold growth). Items capped to tier slots.
+2. **hub_actions.gd** (+26 lines) — KINDS += room_rent, room_store,
+   room_take, room_upgrade; translate() cases for all four; decide() routing
+   block parallel to bank.
+3. **town.gd** (+5 lines) — var inn: Inn; instantiation beside Bank.
+
+### Gates
+- Parse: 0 errors
+- Off-floor: 0
+- Twitch parse: OK (8 checks)
+- Townwalk: runs (rc 0)
+- Delve test: runs (rc 0)
+
+
 Bank unit (System 25): per-viewer bank, death-safe, between-stream interest.
 
   bank.gd created — deposit/withdraw with MIN_AMOUNT 1, h["bank"] key (not h["gold"]),

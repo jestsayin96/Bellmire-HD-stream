@@ -1,0 +1,66 @@
+{
+ "bounty_open": {
+  "name": "Bounty (open)",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.223,
+  "span": 0.652,
+  "subject_frac": 0.098
+ },
+ "bounty_claimed": {
+  "name": "Bounty (claimed)",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.22,
+  "span": 0.652,
+  "subject_frac": 0.096
+ },
+ "bounty_lapsed": {
+  "name": "Bounty (lapsed)",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.22,
+  "span": 0.652,
+  "subject_frac": 0.086
+ },
+ "deed_earned": {
+  "name": "Deed earned",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.195,
+  "span": 0.637,
+  "subject_frac": 0.114
+ },
+ "deed_locked": {
+  "name": "Deed not yet earned",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.222,
+  "span": 0.637,
+  "subject_frac": 0.146
+ },
+ "scout_ready": {
+  "name": "Scout ready",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.206,
+  "span": 0.637,
+  "subject_frac": 0.104
+ },
+ "scout_away": {
+  "name": "Scout out",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.204,
+  "span": 0.637,
+  "subject_frac": 0.09
+ },
+ "scout_back": {
+  "name": "Scout back",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.184,
+  "span": 0.637,
+  "subject_frac": 0.099
+ }
+}

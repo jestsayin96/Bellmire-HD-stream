@@ -5552,6 +5552,10 @@ const BT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bestiary_text && typeof LORE_FRO
 const SEA_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_season_text && typeof LORE_FROZEN.hub_season_text === "object") ? LORE_FROZEN.hub_season_text : {};
 // H103: C-340 text dict (hub_party_text) for party roster + pack summary.
 const PARTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_party_text && typeof LORE_FROZEN.hub_party_text === "object") ? LORE_FROZEN.hub_party_text : {};
+// H104: C-342 text dict (hub_daily_text) for the Daily check-in panel (System 22).
+const DAILY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_daily_text && typeof LORE_FROZEN.hub_daily_text === "object") ? LORE_FROZEN.hub_daily_text : {};
+// H104: C-342 text dict (hub_scout_text) for the Scouting panel (System 27).
+const SCOUT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_scout_text && typeof LORE_FROZEN.hub_scout_text === "object") ? LORE_FROZEN.hub_scout_text : {};
 const SEA_BOARDS = (SEA_TEXT.boards && typeof SEA_TEXT.boards === "object") ? SEA_TEXT.boards : {};
 const SEA_TAGS = (SEA_TEXT.tags && typeof SEA_TEXT.tags === "object") ? SEA_TEXT.tags : {};
 const SEA_SUB = (SEA_TEXT.sub_bits && typeof SEA_TEXT.sub_bits === "object") ? SEA_TEXT.sub_bits : {};
@@ -8182,7 +8186,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8229,7 +8233,9 @@ function finderOpen(r) {
   function sync() {
     const roomOn = $("room") && $("room").classList.contains("active");
     const bankOn = $("bank") && $("bank").classList.contains("active");
-    const on = roomOn || bankOn;
+    const dailyOn = $("daily") && $("daily").classList.contains("active");
+    const scoutOn = $("scout") && $("scout").classList.contains("active");
+    const on = roomOn || bankOn || dailyOn || scoutOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -8258,4 +8264,179 @@ function finderOpen(r) {
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
+  if ($("daily")) new MutationObserver(sync).observe($("daily"), { attributes: true, attributeFilter: ["class"] });
+  if ($("scout")) new MutationObserver(sync).observe($("scout"), { attributes: true, attributeFilter: ["class"] });
+
+  // ================================================================ H104: DAILY CHECK-IN PANEL (System 22)
+  // The daily check-in: viewers sign in once per day to build a streak. Data from snapshot
+  // (hero.daily_streak, hero.daily_total, hero.daily_last, hero.daily_done_today).
+  // "unpublished" until daily.gd ships in the engine. No new hub_actions kind added
+  // (per hub directive — game build must close 8-kind backlog first). DAILY_TEXT from
+  // hub_daily_text (C-342). All DOM through el() — no innerHTML.
+  const dailyRoot = $("dailyBody"), dailyStat = $("dailyStatus");
+  function paintDaily() {
+    if (!dailyRoot) return;
+    dailyRoot.replaceChildren();
+    if (authOn === null && !session) { dailyRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      dailyRoot.append(el("p", "", DAILY_TEXT.sign_in || "Sign in to check in"));
+      if (authOn === false) { dailyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      dailyRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    // Signed in
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    dailyRoot.append(top);
+    const h = myHeroRow();
+    // ---- streak card ----
+    const card = el("div", "daily-card");
+    card.append(el("h3", "room-h", DAILY_TEXT.title || "Daily check-in"));
+    card.append(el("p", "note", DAILY_TEXT.intro || "Come by the hall each day. The ledger keeps count."));
+    if (!h) {
+      card.append(el("p", "note", DAILY_TEXT.unpublished || "The ledger has not reported in yet."));
+      dailyRoot.append(card);
+      return;
+    }
+    // Streak data from snapshot
+    const streak = h.daily_streak != null ? +h.daily_streak : null;
+    const total = h.daily_total != null ? +h.daily_total : null;
+    const best = h.daily_best != null ? +h.daily_best : null;
+    const doneToday = h.daily_done_today === true || h.daily_done_today === "true";
+    const lastCheckin = h.daily_last != null ? String(h.daily_last) : null;
+    if (streak == null && total == null) {
+      card.append(el("p", "note", DAILY_TEXT.unpublished || "The ledger has not reported in yet."));
+    } else {
+      // Streak line
+      if (streak != null && streak > 0) {
+        const sEl = el("p", "daily-streak");
+        const sText = streak === 1 ? (DAILY_TEXT.streak_one || "Streak: 1 day") : (DAILY_TEXT.streak || "Streak: {n} days").replace("{n}", num(streak));
+        sEl.append(el("b", "daily-streak-num", sText));
+        sEl.setAttribute("aria-label", (DAILY_TEXT.aria_streak || "Streak of {n} days").replace("{n}", num(streak)));
+        card.append(sEl);
+      } else {
+        card.append(el("p", "daily-streak", DAILY_TEXT.streak_none || "No streak yet. Check in to start one."));
+      }
+      // Best streak
+      if (best != null && best > 0) {
+        card.append(el("p", "daily-best", (DAILY_TEXT.best || "Best streak: {n} days").replace("{n}", num(best))));
+      }
+      // Total days
+      if (total != null) {
+        card.append(el("p", "daily-total", (DAILY_TEXT.total || "Days checked in: {n}").replace("{n}", num(total))));
+      }
+      // Last check-in
+      if (lastCheckin) {
+        card.append(el("p", "daily-last note", (DAILY_TEXT.last || "Last check-in: {date}").replace("{date}", clean(lastCheckin, 30))));
+      }
+      // Status line
+      if (doneToday) {
+        card.append(el("p", "daily-done", DAILY_TEXT.done_today || "You have checked in today. Come back tomorrow."));
+      } else {
+        card.append(el("p", "daily-ready", DAILY_TEXT.ready || "You have not checked in today."));
+      }
+    }
+    dailyRoot.append(card);
+    // ---- recent check-in history ----
+    const hCard = el("div", "daily-card");
+    hCard.append(el("h3", "room-h", DAILY_TEXT.history || "Recent days"));
+    const checkinRows = rows.filter((r) => r && r.kind === "checkin");
+    if (!checkinRows.length) {
+      hCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : (DAILY_TEXT.history_empty || "No days recorded yet.")));
+    } else {
+      const ul = el("ul", "room-list");
+      checkinRows.slice(0, 15).forEach((r) => {
+        const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
+        const li = el("li", "room-row room-" + st);
+        const ago = ageTxt(r.created_at);
+        li.append(el("b", "", DAILY_TEXT.checkin_ok || "Checked in"), el("span", "room-st", " \u2014 " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+        if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+        ul.append(li);
+      });
+      hCard.append(ul);
+    }
+    dailyRoot.append(hCard);
+  }
+
+  // ================================================================ H104: SCOUTING PANEL (System 27)
+  // Scouting: send a scout ahead and read the report. Data from snapshot
+  // (hero.scout_status, hero.scout_report). "unpublished" until scout system ships.
+  // No new hub_actions kind added (per hub directive). SCOUT_TEXT from hub_scout_text (C-342).
+  // All DOM through el() — no innerHTML.
+  const scoutRoot = $("scoutBody"), scoutStat = $("scoutStatus");
+  function paintScout() {
+    if (!scoutRoot) return;
+    scoutRoot.replaceChildren();
+    if (authOn === null && !session) { scoutRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      scoutRoot.append(el("p", "", SCOUT_TEXT.sign_in || "Sign in to send a scout"));
+      if (authOn === false) { scoutRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      scoutRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    scoutRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "scout-card");
+    card.append(el("h3", "room-h", SCOUT_TEXT.title || "Scouting"));
+    card.append(el("p", "note", SCOUT_TEXT.intro || "A scout goes ahead and reports back. What they find is theirs to tell."));
+    if (!h) {
+      card.append(el("p", "note", SCOUT_TEXT.unpublished || "The scouts have not reported in yet."));
+      scoutRoot.append(card);
+      return;
+    }
+    const scoutStatus = h.scout_status != null ? String(h.scout_status) : null;
+    const scoutReport = h.scout_report || null;
+    if (scoutStatus == null) {
+      card.append(el("p", "note", SCOUT_TEXT.unpublished || "The scouts have not reported in yet."));
+    } else {
+      if (scoutStatus === "ready") {
+        card.append(el("p", "scout-ready", SCOUT_TEXT.ready || "A scout is ready."));
+      } else if (scoutStatus === "away") {
+        const awayTime = h.scout_return_in != null ? String(h.scout_return_in) : null;
+        card.append(el("p", "scout-away", awayTime ? (SCOUT_TEXT.away_for || "Your scout is out. Back in {time}.").replace("{time}", clean(awayTime, 30)) : (SCOUT_TEXT.away || "Your scout is out.")));
+      } else if (scoutStatus === "back") {
+        card.append(el("p", "scout-back", SCOUT_TEXT.back || "Your scout is back."));
+      } else {
+        card.append(el("p", "scout-none", SCOUT_TEXT.none || "No scout has gone out yet."));
+      }
+      if (scoutReport && typeof scoutReport === "object") {
+        const rCard = el("div", "scout-report");
+        rCard.append(el("h4", "room-h", SCOUT_TEXT.report || "Report"));
+        if (scoutReport.heading) rCard.append(el("p", "scout-heading", (SCOUT_TEXT.heading || "Where they went") + ": " + clean(String(scoutReport.heading), 60)));
+        if (scoutReport.found) rCard.append(el("p", "", (SCOUT_TEXT.found || "They found: {item}").replace("{item}", clean(String(scoutReport.found), 60))));
+        else rCard.append(el("p", "note", SCOUT_TEXT.found_nothing || "They found nothing worth carrying."));
+        if (scoutReport.saw) rCard.append(el("p", "", (SCOUT_TEXT.saw || "They saw: {name}").replace("{name}", clean(String(scoutReport.saw), 60))));
+        if (scoutReport.danger) {
+          const dKey = "danger_" + clean(String(scoutReport.danger), 10);
+          const dText = SCOUT_TEXT[dKey] || "";
+          if (dText) rCard.append(el("p", "scout-danger", dText));
+        }
+        if (scoutReport.safe_route) rCard.append(el("p", "", SCOUT_TEXT.safe_route || "A safe way through was marked."));
+        if (scoutReport.traps) rCard.append(el("p", "", SCOUT_TEXT.traps || "They found traps on the way."));
+        if (scoutReport.tracks) rCard.append(el("p", "", SCOUT_TEXT.tracks || "They found tracks. Something passed here."));
+        card.append(rCard);
+      }
+    }
+    scoutRoot.append(card);
+    const hCard = el("div", "scout-card");
+    hCard.append(el("h3", "room-h", SCOUT_TEXT.history || "Recent reports"));
+    const scoutRows = rows.filter((r) => r && r.kind === "scout_check");
+    if (!scoutRows.length) {
+      hCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : (SCOUT_TEXT.history_empty || "No reports yet.")));
+    } else {
+      const ul = el("ul", "room-list");
+      scoutRows.slice(0, 15).forEach((r) => {
+        const st = Object.prototype.hasOwnProperty.call(STATUS_TXT, r.status) ? r.status : "unknown";
+        const li = el("li", "room-row room-" + st);
+        const ago = ageTxt(r.created_at);
+        li.append(el("b", "", SCOUT_TEXT.sent_ok || "Scout sent"), el("span", "room-st", " \u2014 " + (STATUS_TXT[st] || "Unknown") + (ago ? ", " + ago : "")));
+        if (r.result) li.append(el("span", "room-res", " (" + clean(r.result, 120) + ")"));
+        ul.append(li);
+      });
+      hCard.append(ul);
+    }
+    scoutRoot.append(hCard);
+  }
 })();

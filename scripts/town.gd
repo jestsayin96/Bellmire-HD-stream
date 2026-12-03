@@ -368,6 +368,7 @@ var animals: Array = []
 var roster: Roster
 var chat: ChatCmd
 var bank: Bank
+var inn: Inn
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -554,6 +555,10 @@ func _ready() -> void:
     bank.name = "Bank"
     add_child(bank)
     bank.call_deferred("setup", self)
+    inn = Inn.new()
+    inn.name = "Inn"
+    add_child(inn)
+    inn.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

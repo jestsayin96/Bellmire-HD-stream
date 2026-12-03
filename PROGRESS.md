@@ -1,5 +1,29 @@
 ## S269 — Game Build — 2 Dec 2026 ~17:34 CT
 
+## D270 — 2 Dec 2026, 18:19 CT — Inn unit (System 37)
+
+### What
+S270: Per-viewer inn rooms with 4 tiers (bunk 5 slots / room 10 / suite 20 /
+loft 30) and death-safe consumable storage. Stored potions and oil sit in
+h["room_potions"] and h["room_oil"], outside drop_bag's reach.
+
+Three-file commit per the GAME BUILD DIRECTIVE:
+1. **inn.gd** (new, 120 lines) — Inn class: rent, upgrade, store_item,
+   take_item. Tier costs 25/75/200/500 gold; upgrade pays the difference.
+   Interest-free (the bank handles gold growth). Items capped to tier slots.
+2. **hub_actions.gd** (+26 lines) — KINDS += room_rent, room_store,
+   room_take, room_upgrade; translate() cases for all four; decide() routing
+   block parallel to bank.
+3. **town.gd** (+5 lines) — var inn: Inn; instantiation beside Bank.
+
+### Gates
+- Parse: 0 errors
+- Off-floor: 0
+- Twitch parse: OK (8 checks)
+- Townwalk: runs (rc 0)
+- Delve test: runs (rc 0)
+
+
 Bank unit (System 25): per-viewer bank, death-safe, between-stream interest.
 
   bank.gd created — deposit/withdraw with MIN_AMOUNT 1, h["bank"] key (not h["gold"]),
@@ -28681,3 +28705,26 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text (C
 - Added to data/lore_lines.json: hub_craft_text (System 26, smithy panel over recipes.json) and hub_rally_text (System 23, community boss raid), plus _note_c346. Plain copy, tokens for all amounts/times/names, no invented rewards or counts. No floor count stated.
 - Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: hub app.js renderCraft / renderRally could read these dicts (guarded const, like H104). Dead until wired, on purpose. hub_errand_text, hub_achievements_text, hub_bounty_text (C-342) remain unwired.
+
+## TL-92 (00:58 CT 3 Dec 2026)
+- Five merges: S270 (laptop inn unit), H104-fix+H105 (hub tabs+equipment text), C-346
+  (content craft/rally text), art hub icons 4 (8 new PNGs). No HUD or chatbot merges.
+- S270 inn unit System 37 landed: inn.gd (143 lines), hub_actions.gd KINDS += room_rent/
+  room_store/room_take/room_upgrade (15->19), town.gd wired Inn node. 4 tiers (bunk 5/
+  room 10/suite 20/loft 30 slots), consumable storage, per-viewer rooms, death-safe.
+  Second of 5 GAME BUILD PIVOT items DONE. Broken kinds reduced 6->2.
+- H104-fix: Added "daily" and "scout" to TABS array for tab switching.
+- H105: EQUIP_TEXT const (~80+ equipment descriptions), equipDesc() helper, wired into
+  heroSheet(). hub_equipment_text NOW WIRED (was dead). +3 style.css (.sv-desc).
+  Security: el() 1027, innerHTML 21 (page-owned), eval 0, Function 0, CSP strict.
+- C-346: hub_craft_text (System 26) + hub_rally_text (System 23). +72/-1 lore_lines.json.
+  Dead until wired.
+- Art: 8 new 128px PNGs (bounty_claimed, bounty_lapsed, bounty_open, deed_earned,
+  deed_locked, scout_away, scout_back, scout_ready).
+- Dead data: 15 (H105 wired hub_equipment_text -1, C-346 added 2 +2). Net 14+1=15.
+  6 core + 3 C-342 + 2 C-346 + 4 C-343/C-344/C-345.
+- Hub publish 89: 8 new art icons, gh-pages tree 9af3d7bc (was c2eb622a), 26 icons
+  (was 18). Published from HEAD:web via commit-tree. 3 assertions PASS.
+- Inn (System 37): ENGINE-READY (inn.gd + KINDS + hub panel H102).
+- Chatbot: !room/!store/!take/!upgrade CLEARED to ship (inn unit landed).
+- Main pushed to origin: 16604810. WORK_PLAN.md synced to all 7 refs.

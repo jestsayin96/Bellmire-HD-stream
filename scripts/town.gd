@@ -367,6 +367,7 @@ var _farm_frames := []       # [hp, fw, sd, side sign]
 var animals: Array = []
 var roster: Roster
 var chat: ChatCmd
+var bank: Bank
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -549,6 +550,10 @@ func _ready() -> void:
     economy.town = self
     add_child(economy)
     economy.changed.connect(_stock_piles)
+    bank = Bank.new()
+    bank.name = "Bank"
+    add_child(bank)
+    bank.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

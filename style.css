@@ -2900,3 +2900,31 @@ html.watch .bank-tx.bank-dep { border-left-color: var(--teal-ink); }
 @container (max-width: 400px) {
   .bank-forms { grid-template-columns: 1fr; }
 }
+
+/* ---- Daily Check-in panel (H104, System 22) ---- */
+.daily-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.daily-streak { font-size: 1.08rem; margin: 8px 0 4px; }
+.daily-streak-num { font-weight: 700; color: var(--teal-ink, #1f6f6a); }
+.daily-best { font-size: .88rem; color: var(--ink-soft); margin: 2px 0; }
+.daily-total { font-size: .88rem; color: var(--ink-soft); margin: 2px 0; }
+.daily-last { font-size: .82rem; margin: 2px 0; }
+.daily-done { font-size: .88rem; color: var(--teal-ink, #1f6f6a); font-style: italic; margin: 6px 0 0; }
+.daily-ready { font-size: .88rem; color: var(--gold-dk, #8a5a0a); margin: 6px 0 0; }
+#dailyStatus { color: var(--ink); font-style: normal; }
+html.watch .daily-card { border-color: rgba(233,214,168,.12); }
+html.watch .daily-streak-num { color: var(--teal, #3aa6a0); }
+html.watch .daily-ready { color: var(--gold-lt, #c9a74e); }
+
+/* ---- Scouting panel (H104, System 27) ---- */
+.scout-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.scout-ready { font-size: .92rem; color: var(--teal-ink, #1f6f6a); margin: 6px 0; }
+.scout-away { font-size: .92rem; color: var(--gold-dk, #8a5a0a); margin: 6px 0; }
+.scout-back { font-size: .92rem; color: var(--teal-ink, #1f6f6a); font-weight: 600; margin: 6px 0; }
+.scout-none { font-size: .88rem; color: var(--ink-soft); margin: 6px 0; font-style: italic; }
+.scout-report { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.scout-heading { font-weight: 600; margin: 2px 0; }
+.scout-danger { color: var(--gold-dk, #8a5a0a); font-weight: 600; margin: 4px 0; }
+#scoutStatus { color: var(--ink); font-style: normal; }
+html.watch .scout-card { border-color: rgba(233,214,168,.12); }
+html.watch .scout-report { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+html.watch .scout-away { color: var(--gold-lt, #c9a74e); }

@@ -28541,3 +28541,11 @@ Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress
 Item: WORK_PLAN HUD row = "Dropbag timer when P3 lands" (U294). dropbag.gd does NOT exist in R (laptop @ 52807243; only bank.gd landed, S269).
 Nothing to display yet; no timer state to read. No code changes, no Godot claim (RUN_LOCK untouched, last line IDLE).
 Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it sooner: bank balance chip (bank.gd landed) - not in plan, not started.
+
+
+## U295 STAND-DOWN 2026-12-02T18:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ 27c2c910): scripts/dropbag.gd still does NOT exist (only bank.gd, inn.gd). No timer state to read; nothing to display.
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 18:42:32-06:00 QA). Lock released: never taken.
+Also committed: the six untracked renders/u293_* PNGs (U293 evidence, left over from the prior firing).
+Candidate not taken (not in plan, W2 is 60 commits behind laptop and lacks bank.gd/inn.gd): bank balance on the spotlight hero card, read straight from h["bank"].
+Mr. E decision: (1) want a per-viewer bank line on the spotlight card? Bank is per-viewer, there is no town-wide total to put on the band. (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).

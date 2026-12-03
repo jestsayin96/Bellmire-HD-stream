@@ -434,6 +434,16 @@ class ChronicleScroll extends Control:
 				lab = cap_short
 			else:
 				lab = cap_full
+		# U293: growth_progress - lead the note with the percent through the tier ("63%  19 to LV 5") ONLY if the caption still
+		# fits at the 72% floor beside it (the caption outranks the percent; at 150% the percent is simply dropped).
+		if not bool(town.get("maxed", false)) and not UiTheme.growth_text().is_empty():
+			var pnote := "%d%%  %s" % [UiTheme.growth_pct(float(town.get("frac", 0.0)), false), note]
+			var psz := font.get_string_size(pnote, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs)
+			var pfl := maxi(12, int(float(f1) * 0.72))
+			var proom := r.end.x - psz.x - _p(20.0) - (plate_end + _p(10.0)) - _p(70.0)
+			if font.get_string_size(lab, HORIZONTAL_ALIGNMENT_LEFT, -1, pfl).x <= proom:
+				note = pnote
+				nsz = psz
 		# U242: the LIVE short caption for LV 12 ("Dense, walled, busy.") was elided to "DENSE, WALLED, B..." at 150%
 		# because "TOWN FULL" holds the right end. When the label cannot fit at the 72% floor with the bar at its floor,
 		# a maxed town says "FULL" instead - the bar already says the rest.

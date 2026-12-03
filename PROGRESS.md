@@ -28620,3 +28620,26 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family
 - Item: WORK_PLAN content row is stale (TL-85: daily/scout text, already shipped as C-341). Supervisor says pause new hub dicts while 6+ sit unwired, so took standing backlog 1, town building text, for the two newest committed visuals with no text: the bank building ladder (art, town_bank_t1/t2/t3.glb) and S267 front benches (L3+ houses).
 lore_lines.json +town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} (shape of town_buildings.special_tiers.*, tiers keyed to tier_levels 1/5/9), +town_front_benches{tiers[3]{name,crier,plaque}} (no `see` on purpose), +_note_c344. New top-level keys only; no new data file. All 168 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
 CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] and events.to_2/to_3 once the bank gets a plot (art notes it has none yet); growth.gd could read town_front_benches.tiers[tier-1] when it places benches. Dead until wired, on purpose.
+
+## U293 (HUD, 2026-12-02 17:03 -0600) - growth_progress wired into the town band, gated by caption fit
+- ui_theme.gd: growth_text() (cached lore_lines.json growth_progress) + pure growth_pct(frac, maxed) (floor, 0..99; 100 only when maxed).
+- hud_dock.gd band: note leads with the percent ("63%  19 to LV 5") ONLY when the tier caption still fits at the 72% floor beside it.
+- First try (always prepend) elided the LV8 caption to "A GUARD ON..." at 150% - rejected; caption outranks the percent.
+- Gates: headless --quit-after 300 = 0 SCRIPT ERROR / 0 Parse Error (only pre-existing missing .godot import cache for town_*.glb in W2).
+  Windowed tools/_u293_host.tscn sweep LV5/8/12 x 100/125/150 = 9 PNGs (renders/u293_*). Looked at LV8@150 (worst) and LV5@100.
+- HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
+  The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
+- P3 dropbag.gd still not in tree - bag timer not started.
+
+## TL-90 (23:58 CT 2 Dec 2026)
+- Zero merges this run. U293 (growth_progress percent in town band) already on origin/main per SV-90.
+- Dead data: 16 unreferenced keys. 5 guards PASS (confirm-hits, suffix/prefix, scripts+web only, non-note count, .glb asset dirs 0).
+- Hub publish 87 still live. No web/ delta (all three web/ trees identical: e573ce96).
+- WORK_PLAN.md synced to all 7 refs (blob 2cfa98a3).
+- Game build pivot progress observed on R (laptop) worktree:
+  bank.gd on disk (3601 bytes, untracked) — System 25 per-viewer bank, deposit/withdraw, death-safe, interest.
+  hub_actions.gd modified (unstaged) — KINDS += bank_deposit, bank_withdraw.
+  town.gd modified (unstaged). Not yet committed (single commit required per directive).
+- No systems moved status. Bank (System 25) and Inn (System 37) remain PARTIAL.
+- Main at c6e22bf0, 0 ahead of origin. Push confirmed per SV-90 standing rule.
+- Lock discipline: no conflicts, no lock contention.

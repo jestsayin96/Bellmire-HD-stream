@@ -5558,6 +5558,10 @@ const PARTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_party_text && typeof LORE_FRO
 const DAILY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_daily_text && typeof LORE_FROZEN.hub_daily_text === "object") ? LORE_FROZEN.hub_daily_text : {};
 // H104: C-342 text dict (hub_scout_text) for the Scouting panel (System 27).
 const SCOUT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_scout_text && typeof LORE_FROZEN.hub_scout_text === "object") ? LORE_FROZEN.hub_scout_text : {};
+// H106: C-346 text dict (hub_craft_text) for the Smithy panel (System 26).
+const CRAFT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_craft_text && typeof LORE_FROZEN.hub_craft_text === "object") ? LORE_FROZEN.hub_craft_text : {};
+// H106: C-346 text dict (hub_rally_text) for the Rally panel (System 23).
+const RALLY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_rally_text && typeof LORE_FROZEN.hub_rally_text === "object") ? LORE_FROZEN.hub_rally_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6025,7 +6029,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8197,7 +8201,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8246,7 +8250,9 @@ function finderOpen(r) {
     const bankOn = $("bank") && $("bank").classList.contains("active");
     const dailyOn = $("daily") && $("daily").classList.contains("active");
     const scoutOn = $("scout") && $("scout").classList.contains("active");
-    const on = roomOn || bankOn || dailyOn || scoutOn;
+    const craftOn = $("craft") && $("craft").classList.contains("active");
+    const rallyOn = $("rally") && $("rally").classList.contains("active");
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -8277,6 +8283,8 @@ function finderOpen(r) {
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
   if ($("daily")) new MutationObserver(sync).observe($("daily"), { attributes: true, attributeFilter: ["class"] });
   if ($("scout")) new MutationObserver(sync).observe($("scout"), { attributes: true, attributeFilter: ["class"] });
+  if ($("craft")) new MutationObserver(sync).observe($("craft"), { attributes: true, attributeFilter: ["class"] });
+  if ($("rally")) new MutationObserver(sync).observe($("rally"), { attributes: true, attributeFilter: ["class"] });
 
   // ================================================================ H104: DAILY CHECK-IN PANEL (System 22)
   // The daily check-in: viewers sign in once per day to build a streak. Data from snapshot
@@ -8450,4 +8458,166 @@ function finderOpen(r) {
     }
     scoutRoot.append(hCard);
   }
+
+  // ================================================================ H106: SMITHY PANEL (System 26)
+  // The smithy: recipe list, material tracking, crafting status. Data from snapshot
+  // (hero.craft_recipes, hero.smithy_level). "unpublished" until crafting system ships.
+  // No new hub_actions kind added (per hub directive — game build must close 2-kind
+  // backlog first). CRAFT_TEXT from hub_craft_text (C-346). All DOM through el() — no innerHTML.
+  const craftRoot = $("craftBody"), craftStat = $("craftStatus");
+  function paintCraft() {
+    if (!craftRoot) return;
+    craftRoot.replaceChildren();
+    if (authOn === null && !session) { craftRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      craftRoot.append(el("p", "", CRAFT_TEXT.sign_in || "Sign in to see what you can make"));
+      if (authOn === false) { craftRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      craftRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    craftRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "craft-card");
+    card.append(el("h3", "room-h", CRAFT_TEXT.title || "The Smithy"));
+    card.append(el("p", "note", CRAFT_TEXT.intro || "The smith turns ore and timber into gear. Bring the materials and the gold."));
+    if (!h) {
+      card.append(el("p", "note", CRAFT_TEXT.unpublished || "The smithy has not reported in yet."));
+      craftRoot.append(card);
+      return;
+    }
+    const recipes = Array.isArray(h.craft_recipes) ? h.craft_recipes : [];
+    const sLevel = h.smithy_level != null ? Number(h.smithy_level) : 0;
+    if (sLevel > 0) {
+      card.append(el("p", "craft-level", (CRAFT_TEXT.smithy_now || "Your smithy is level {level}").replace("{level}", String(sLevel))));
+    }
+    if (!recipes.length) {
+      card.append(el("p", "note", CRAFT_TEXT.recipes_empty || "The smith has no recipes for you yet."));
+    } else {
+      card.append(el("h4", "room-h", CRAFT_TEXT.recipes || "Recipes"));
+      const ul = el("ul", "room-list");
+      recipes.slice(0, 30).forEach(function(r) {
+        if (!r || typeof r !== "object") return;
+        const li = el("li", "room-row");
+        const rName = clean(String(r.output || r.name || "unknown"), 60);
+        li.append(el("b", "", (CRAFT_TEXT.output || "Makes: {item}").replace("{item}", rName)));
+        if (r.tier != null) li.append(el("span", "craft-tier", " " + (CRAFT_TEXT.tier_line || "Tier {tier}").replace("{tier}", String(r.tier))));
+        if (r.cost != null) li.append(el("span", "craft-cost", " — " + (CRAFT_TEXT.cost || "Fee: {gold} gold").replace("{gold}", String(r.cost))));
+        if (r.needs_level != null && r.needs_level > sLevel) {
+          li.append(el("span", "craft-locked", " — " + (CRAFT_TEXT.smithy_need || "Needs smithy level {level}").replace("{level}", String(r.needs_level))));
+        }
+        if (r.materials && Array.isArray(r.materials)) {
+          const mUl = el("ul", "craft-mats");
+          r.materials.slice(0, 10).forEach(function(m) {
+            if (!m || typeof m !== "object") return;
+            const mLi = el("li", "");
+            const mName = clean(String(m.name || "material"), 40);
+            const have = m.have != null ? Number(m.have) : 0;
+            const need = m.need != null ? Number(m.need) : 1;
+            mLi.append(el("span", have >= need ? "craft-mat-ok" : "craft-mat-short", (CRAFT_TEXT.material_line || "{material} {have} of {need}").replace("{material}", mName).replace("{have}", String(have)).replace("{need}", String(need))));
+            mUl.append(mLi);
+          });
+          li.append(mUl);
+        }
+        li.setAttribute("aria-label", (CRAFT_TEXT.aria_recipe || "Recipe for {item}").replace("{item}", rName));
+        ul.append(li);
+      });
+      card.append(ul);
+    }
+    if (CRAFT_TEXT.found_note) card.append(el("p", "note craft-found", CRAFT_TEXT.found_note));
+    craftRoot.append(card);
+  }
+
+  // ================================================================ H106: RALLY PANEL (System 23)
+  // Community boss raid: everyone joins to fight the same beast. Data from snapshot
+  // (town rally fields). "unpublished" until rally system ships.
+  // No new hub_actions kind added (per hub directive — game build must close 2-kind
+  // backlog first). RALLY_TEXT from hub_rally_text (C-346). All DOM through el() — no innerHTML.
+  const rallyRoot = $("rallyBody"), rallyStat = $("rallyStatus");
+  function paintRally() {
+    if (!rallyRoot) return;
+    rallyRoot.replaceChildren();
+    if (authOn === null && !session) { rallyRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      rallyRoot.append(el("p", "", RALLY_TEXT.sign_in || "Sign in to join the rally"));
+      if (authOn === false) { rallyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      rallyRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    rallyRoot.append(top);
+    const town = typeof snapshot === "object" && snapshot && snapshot.town ? snapshot.town : {};
+    const card = el("div", "rally-card");
+    card.append(el("h3", "room-h", RALLY_TEXT.title || "Rally"));
+    card.append(el("p", "note", RALLY_TEXT.intro || "When a great beast comes for the town, everyone stands together."));
+    const rallyName = town.rally_name ? clean(String(town.rally_name), 60) : null;
+    const rallyHealth = town.rally_health != null ? Number(town.rally_health) : null;
+    const rallyTime = town.rally_time ? clean(String(town.rally_time), 30) : null;
+    const rallyStatus = town.rally_status ? clean(String(town.rally_status), 20) : null;
+    if (!rallyName && !rallyStatus) {
+      card.append(el("p", "note", RALLY_TEXT.unpublished || "The rally has not reported in yet."));
+      rallyRoot.append(card);
+      return;
+    }
+    if (!rallyName) {
+      card.append(el("p", "rally-none", RALLY_TEXT.none || "No beast threatens the town."));
+      rallyRoot.append(card);
+      return;
+    }
+    // Status line
+    const statusMap = { open: "status_open", won: "status_won", lost: "status_lost", lapsed: "status_lapsed" };
+    const stKey = statusMap[rallyStatus] || null;
+    if (stKey && RALLY_TEXT[stKey]) {
+      card.append(el("p", "rally-status rally-st-" + clean(rallyStatus || "unknown", 10), RALLY_TEXT[stKey]));
+    }
+    card.append(el("p", "rally-active", (RALLY_TEXT.active || "The town is rallying against {name}.").replace("{name}", rallyName)));
+    card.append(el("p", "rally-boss", (RALLY_TEXT.boss || "The beast: {name}").replace("{name}", rallyName)));
+    if (rallyHealth != null) {
+      const pct = Math.max(0, Math.min(100, rallyHealth));
+      const hBar = el("div", "rally-healthbar");
+      const hFill = el("div", "rally-healthfill"); hFill.style.width = pct + "%";
+      hBar.append(hFill);
+      card.append(el("p", "rally-health", (RALLY_TEXT.health || "Its strength: {pct} percent left").replace("{pct}", String(pct))));
+      hBar.setAttribute("aria-label", (RALLY_TEXT.aria_health || "{pct} percent strength remaining").replace("{pct}", String(pct)));
+      hBar.setAttribute("role", "meter"); hBar.setAttribute("aria-valuemin", "0"); hBar.setAttribute("aria-valuemax", "100"); hBar.setAttribute("aria-valuenow", String(pct));
+      card.append(hBar);
+    }
+    if (rallyTime) card.append(el("p", "rally-time", (RALLY_TEXT.time_left || "Time left: {time}").replace("{time}", rallyTime)));
+    // Participant count
+    const rallied = town.rally_count != null ? Number(town.rally_count) : null;
+    if (rallied != null) card.append(el("p", "rally-count", (RALLY_TEXT.rallied || "{n} standing in the rally").replace("{n}", String(rallied))));
+    // Viewer's own status
+    const h = myHeroRow();
+    if (h) {
+      const myIn = !!h.rally_joined;
+      const myBlows = h.rally_blows != null ? Number(h.rally_blows) : 0;
+      card.append(el("p", myIn ? "rally-in" : "rally-out", myIn ? (RALLY_TEXT.you_in || "You are in the rally.") : (RALLY_TEXT.you_out || "You have not joined the rally.")));
+      if (myIn && myBlows > 0) card.append(el("p", "rally-blows", (RALLY_TEXT.your_part || "Your blows: {n}").replace("{n}", String(myBlows))));
+    }
+    // Top contributors
+    const topList = Array.isArray(town.rally_top) ? town.rally_top : [];
+    if (topList.length) {
+      const tCard = el("div", "rally-top");
+      tCard.append(el("h4", "room-h", RALLY_TEXT.top || "Strongest arms"));
+      const ul = el("ul", "room-list");
+      topList.slice(0, 10).forEach(function(t) {
+        if (!t || typeof t !== "object") return;
+        const li = el("li", "room-row");
+        li.append(el("span", "", (RALLY_TEXT.party_line || "{name}: {n} blows").replace("{name}", clean(String(t.name || "?"), 25)).replace("{n}", String(t.blows || 0))));
+        ul.append(li);
+      });
+      tCard.append(ul);
+      card.append(tCard);
+    } else {
+      card.append(el("p", "note", RALLY_TEXT.top_empty || "No blows struck yet."));
+    }
+    if (RALLY_TEXT.reward_note) card.append(el("p", "note rally-reward", RALLY_TEXT.reward_note));
+    // Won/lost summary
+    if (rallyStatus === "won" && RALLY_TEXT.won_line) card.append(el("p", "rally-won", RALLY_TEXT.won_line.replace("{name}", rallyName)));
+    if (rallyStatus === "lost" && RALLY_TEXT.lost_line) card.append(el("p", "rally-lost", RALLY_TEXT.lost_line.replace("{name}", rallyName)));
+    rallyRoot.append(card);
+  }
+
 })();

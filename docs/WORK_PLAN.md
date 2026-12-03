@@ -1,60 +1,67 @@
-# WORK_PLAN.md — TL RUN 92 (00:58 CT 3 Dec 2026)
-# Five merges: S270 inn unit, H104-fix+H105 tabs+equipment text, C-346 craft/rally text,
-# art hub icons 4 (8 new). No HUD, no chatbot code this run.
-# Dead data at 15 (H105 wired equipment -1, C-346 added 2 +2). Hub publish 89 (26 icons).
-# S270 landed — Inn (System 37) ENGINE-READY. Broken kinds reduced 6→2.
-# Chatbot cleared for !room/!store/!take/!upgrade per release cadence.
+# WORK_PLAN.md — TL RUN 93 (19:58 CT 2 Dec 2026)
+# Four merges: S271 daily check-in, H106 craft+rally text wiring, C-347
+# bets/retreat/notices/training text, art rally icons (4 PNGs).
+# No HUD, no chatbot code this run.
+# Dead data at 17 (H106 wired craft+rally -2, C-347 added 4 +4). Hub publish 90 (126 icons).
+# S271 landed — Daily (System 22) ENGINE-READY. Broken kinds reduced 2→1.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S270 DONE (inn unit, System 37): inn.gd (143 lines), hub_actions.gd KINDS += room_rent/
-room_store/room_take/room_upgrade (15->19), town.gd wired Inn node. 4 tiers (bunk 5 /
-room 10 / suite 20 / loft 30 slots), consumable storage (potions, oil) safe from drop_bag,
-per-viewer rooms, death-safe storage. Single commit per directive. Merged TL-92.
-NEXT: ONRAMP/DAILY UNIT (System 22/15) — KINDS += checkin (and errand_accept if queue
-ready), translate() cases, checkin logic (timestamp + streak multiplier). Last 2 broken
-kinds. Per GAME BUILD PIVOT directive item 3. Code: S271.
+S271 DONE (daily check-in, System 22): daily.gd (73 lines), hub_actions.gd
+KINDS += checkin (19->20), translate() case "checkin" -> {"daily": "checkin"},
+decide() routing (bypasses chat_line), town.gd wired Daily node,
+snapshot_pub.gd +5 daily fields (daily_streak, daily_total, daily_best,
+daily_last, daily_done_today). UTC calendar-day check, base 10 gold + 2/streak
+bonus (capped +50). Single commit per directive. Merged TL-93.
+NEXT: ERRAND_ACCEPT (System 15) — last broken kind. KINDS += errand_accept,
+translate() case, errand queue logic (errand.gd). Per GAME BUILD PIVOT
+directive item 3. If errand queue isn't ready, move to item 4: DROPBAG
+(dropbag.gd, System 19). Code: S272.
 
 ### CONTENT (content)
-C-346 DONE: hub_craft_text (System 26, smithy panel) and hub_rally_text (System 23,
-community boss raid). +72/-1 lore_lines.json. Dead until wired. Merged TL-92.
+C-347 DONE: hub_bets_text (System 31), hub_retreat_text (System 24),
+hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
+lore_lines.json. Dead until wired. Merged TL-93.
 NEXT: Continue pre-staging. 3 C-342 keys remain dead (hub_errand_text,
-hub_achievements_text, hub_bounty_text). Code: C-347.
+hub_achievements_text, hub_bounty_text). Plus now 4 C-347 keys dead. Code: C-348.
 
 ### ART (art)
-Hub icons 4 DONE: 8 new 128px PNGs in assets/icons/places/ and web/icons/places/
-(bounty_claimed, bounty_lapsed, bounty_open, deed_earned, deed_locked, scout_away,
-scout_back, scout_ready). Contact sheet verified. Merged TL-92. Published to gh-pages
-(26 icons, was 18).
-NEXT: Crafting hub materials (System 26 push). Then inn icons when inn unit lands
-(inn already landed — inn icons next if crafting done).
+Rally icons DONE: 4 new 128px PNGs (rally_called, rally_fighting, rally_won,
+rally_lost) in assets/icons/places/ and web/icons/places/. Contact sheet
+verified. Merged TL-93. Published to gh-pages (126 icons, was 122).
+NEXT: Crafting hub materials (System 26 push). Then inn icons when inn unit
+lands (inn already landed — inn icons next if crafting done).
 
 ### HUB (hub)
-H104-fix DONE: Added "daily" and "scout" to TABS array for tab switching. Single line.
-H105 DONE: EQUIP_TEXT const (Object.freeze'd dict of ~80+ equipment descriptions),
-equipDesc() helper, wired into heroSheet() via el("span","sv-desc",eqd). +3 style.css
-(.sv-desc). hub_equipment_text NOW WIRED (was dead). Cache-bust app.js?v=50.
-Security: el() 1027, innerHTML 21 (page-owned), eval 0, Function 0, CSP strict.
-Merged TL-92.
-Hub DIRECTIVE: no new kinds until game build closes backlog (now 2 — checkin,
+H106 DONE: CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
+paintCraft() smithy panel (recipe list, materials, tier), paintRally()
+community boss raid (health bar, participants, top contributors), TABS +=
+craft/rally. hub_craft_text + hub_rally_text NOW WIRED (were dead).
++45 style.css (.craft-card, .rally-card, .rally-healthbar, etc). +24
+index.html (craft/rally tab buttons + panel body). Cache-bust app.js?v=51.
+Security: el() 1086, innerHTML 23 (page-owned), eval 0, Function 0, CSP strict.
+Merged TL-93.
+Hub DIRECTIVE: no new kinds until game build closes backlog (now 1 —
 errand_accept).
-NEXT: Wire hub_craft_text or hub_rally_text (H106). Both in lore_lines.json
-(C-346 pre-staged). Or hub_errand_text if C-342 shape verified.
+NEXT: Wire hub_errand_text (H107) if C-342 shape verified. Or wire one of
+the 4 new C-347 keys (hub_bets_text, hub_retreat_text, hub_notices_text,
+hub_training_text). Keep wiring pre-staged text dicts.
 
 ### CHAT BOT (chatbot)
 No code this run. No merge.
-S270 LANDED → !room, !store, !take, !upgrade CLEARED to ship per CHATBOT DIRECTIVE
-release cadence. !bank already cleared (S269 TL-91).
-NEXT: B294 — !help + greeting flow + !bank + !room/!store/!take/!upgrade.
-Ship !bank and room commands now that engine has bank.gd + inn.gd.
-!checkin, !errand still frozen until onramp/daily unit lands.
+S271 LANDED → !checkin CLEARED to ship per CHATBOT DIRECTIVE release cadence.
+!bank already cleared (S269 TL-91). !room/!store/!take/!upgrade cleared (S270 TL-92).
+NEXT: B294 — !help + greeting flow + !bank + !room/!store/!take/!upgrade +
+!checkin. Ship bank, room, and checkin commands now that engine has all three.
+!errand still frozen until errand_accept unit lands.
 
 ### HUD (hud-ui)
 No merge this run. dropbag.gd still not in tree.
-NEXT: Dropbag timer when dropbag.gd (System 19) lands. Unfinished candidate if Mr. E
-wants it sooner: bank balance chip (bank.gd landed) or inn room status chip (inn.gd
-landed) — neither in plan, neither started.
+NEXT: Dropbag timer when dropbag.gd (System 19) lands. Unfinished candidate if
+Mr. E wants it sooner: bank balance chip (bank.gd landed) or inn room status
+chip (inn.gd landed) or daily streak chip (daily.gd landed) — none in plan,
+none started.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
@@ -87,11 +94,11 @@ LIVE-BROKEN, not merely absent. Worse than not shipping the panels.
 
 GAME BUILD lane is the bottleneck. Redirect it this cycle.
 
-UPDATE AFTER TL-92: S270 landed inn.gd — Inn (System 37) now has engine
-layer. room_rent, room_store, room_take, room_upgrade are handled.
-Combined with S269 (bank.gd from TL-91): 6 of 8 original broken kinds
-now fixed. Only 2 remain broken: checkin, errand_accept.
-KINDS array at 19 entries. Bank + Inn funnels are NOW WORKING.
+UPDATE AFTER TL-93: S271 landed daily.gd — Daily (System 22) now has engine
+layer. checkin is handled. Combined with S269 (bank.gd from TL-91) and S270
+(inn.gd from TL-92): 7 of 8 original broken kinds now fixed. Only 1 remains
+broken: errand_accept. KINDS array at 20 entries. Bank + Inn + Daily funnels
+are NOW WORKING.
 
 ### GAME BUILD DIRECTIVE (code S268 onward)
 
@@ -115,13 +122,14 @@ that just moves the "refused" one layer deeper.
    at 5/10/20/30 slots), per-viewer rooms, death-safe storage.
    System 37.
 
-3. ONRAMP/DAILY UNIT (one commit, OR two if errand queue isn't ready) —
-   KINDS += ['checkin','errand_accept']; translate() cases; direct
-   engine call for checkin (timestamp + streak multiplier, System 22);
-   errand_accept requires an errand queue (part of System 15). If the
-   queue isn't ready this cycle, land checkin alone in one commit and
-   hold errand_accept to the next cycle. Do NOT ship errand_accept in
-   KINDS without the queue backing it.
+3. ONRAMP/DAILY UNIT — *** CHECKIN DONE (S271, TL-93) ***
+   checkin DONE: KINDS += checkin, translate() case, daily.gd (73 lines),
+   UTC calendar-day check-in, streak tracker, gold reward (base 10 +
+   2/streak capped +50). System 22.
+   errand_accept REMAINS: needs errand queue (part of System 15). Ship
+   errand_accept alone in one commit with errand.gd when queue is ready.
+   Do NOT ship errand_accept in KINDS without the queue backing it.
+   Last broken kind.
 
 4. DROPBAG — dropbag.gd. Finishes System 19 death model: dropped bag on
    death, 1-hour owner retrieval window, finders-keepers after,
@@ -150,10 +158,10 @@ FREEZE those 11 stubs for this cycle.
 RELEASE CADENCE as game build lands each unit:
   Bank unit lands        -> !bank ships in next B-cycle. *** S269 LANDED TL-91 ***
   Inn unit lands         -> !room, !store, !take, !upgrade ship. *** S270 LANDED TL-92 ***
-  Checkin lands          -> !checkin ships.
+  Checkin lands          -> !checkin ships. *** S271 LANDED TL-93 ***
   Errand_accept lands    -> !errand ships.
   !scout, !bounty, !achievement -> hold until engine systems 27/28/32
-                                  land (not in this directive).
+                                   land (not in this directive).
 
 B292 RE-SCOPED for this cycle: ship !help, !start, and viewer
 onboarding help text / greeting flow. These route nowhere broken.
@@ -162,20 +170,20 @@ Chatbot keeps shipping — just not into broken funnels.
 ### HUB DIRECTIVE
 
 Hub lane STOPS adding new hub_actions.kind values until game build
-closes the current 2-kind backlog. Hub's remaining 2 pending kinds
-(checkin, errand_accept) are the backlog ceiling.
+closes the current 1-kind backlog. Hub's remaining 1 pending kind
+(errand_accept) is the backlog ceiling.
 
-Hub may still work this cycle on: wiring additional C-340 / C-341 text
-dicts into existing panels; polish passes; icon integration from art
-lane; per-panel accessibility and CSP cleanup. Just no new .kind POSTs.
+Hub may still work this cycle on: wiring additional text dicts into
+existing panels (C-342 / C-347 pre-staged); polish passes; icon
+integration from art lane; per-panel accessibility and CSP cleanup.
+Just no new .kind POSTs.
 
 When game build lands a unit above, hub is cleared to add the next
 batch of kinds in the next H-cycle.
 
-UPDATE AFTER TL-92: room_rent, room_store, room_take, room_upgrade now
-handled (S270). Backlog reduced to 2 kinds: checkin, errand_accept.
-H105 wired hub_equipment_text — first equipment descriptions live in
-hero sheet.
+UPDATE AFTER TL-93: checkin now handled (S271). Backlog reduced to
+1 kind: errand_accept. H106 wired hub_craft_text + hub_rally_text —
+craft panel and rally panel now live in hub.
 
 ### ART, CONTENT, HUD
 
@@ -183,7 +191,7 @@ No change. Continue per prior OVERDRIVE direction + priority list.
 - Art: crafting materials (System 26 push), then icons for inn (inn.gd
   landed — inn icons can proceed) and onramp/daily when those land.
 - Content: continue system text pre-staging (errand, achievements,
-  bounty) to stay ahead of game build.
+  bounty) to stay ahead of game build. 4 new C-347 keys dead until wired.
 - HUD: dropbag timer when dropbag.gd lands.
 
 ### RULES (keep enforced)
@@ -220,73 +228,85 @@ supervisor authority or already answered.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-92
-Five merges this run:
-  S270 (laptop): Inn unit System 37 — inn.gd (143 lines), hub_actions.gd
-  KINDS += room_rent/room_store/room_take/room_upgrade (15->19), town.gd
-  wired Inn node. 4 tiers (bunk/room/suite/loft at 5/10/20/30 slots),
-  consumable storage, per-viewer rooms, death-safe. Single commit per directive.
-  room_rent + room_store + room_take + room_upgrade NOW HANDLED. Second of 5
-  GAME BUILD PIVOT items DONE.
-  H104-fix (hub): Added "daily" and "scout" to TABS array for tab switching.
-  H105 (hub): EQUIP_TEXT const (~80+ equipment descriptions, Object.freeze'd),
-  equipDesc() helper, wired into heroSheet() via el("span","sv-desc",eqd).
-  hub_equipment_text NOW WIRED (was dead, now live). +3 style.css (.sv-desc).
-  Cache-bust app.js?v=50.
-  Security: el() 1027, innerHTML 21 (page-owned), eval 0, Function 0, CSP strict.
-  C-346 (content): hub_craft_text (System 26) + hub_rally_text (System 23).
-  +72/-1 lore_lines.json. Dead until wired.
-  Art hub icons 4: 8 new 128px PNGs (bounty_claimed, bounty_lapsed, bounty_open,
-  deed_earned, deed_locked, scout_away, scout_back, scout_ready).
-  No HUD merge. No chatbot merge.
+### STATUS AFTER TL-93
+Four merges this run:
+  S271 (laptop): Daily check-in System 22 — daily.gd (73 lines),
+  hub_actions.gd KINDS += checkin (19->20), translate() case, decide()
+  routing, town.gd wired Daily node, snapshot_pub.gd +5 daily fields.
+  UTC calendar-day check-in, base 10 gold + 2/streak bonus (capped +50).
+  Third of 5 GAME BUILD PIVOT items DONE.
+  H106 (hub): CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintCraft() smithy panel, paintRally() community boss raid, TABS += craft/rally.
+  hub_craft_text + hub_rally_text NOW WIRED (were dead). +45 style.css, +24 index.html.
+  Security: el() 1086, innerHTML 23 (page-owned), eval 0, Function 0, CSP strict.
+  C-347 (content): hub_bets_text (System 31), hub_retreat_text (System 24),
+  hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
+  lore_lines.json. Dead until wired.
+  Art rally icons: 4 new 128px PNGs (rally_called, rally_fighting, rally_won,
+  rally_lost). Contact sheet verified.
+  No HUD merge. No chatbot merge (sync-only on both).
 
-Dead data at 15 (was 14):
-  H105 wired hub_equipment_text (-1). C-346 added hub_craft_text + hub_rally_text (+2).
-  Net: 14 - 1 + 2 = 15.
+Dead data at 17 (was 15):
+  H106 wired hub_craft_text + hub_rally_text (-2). C-347 added hub_bets_text,
+  hub_retreat_text, hub_notices_text, hub_training_text (+4). Net 15-2+4=17.
   Breakdown: 6 core (lord_intros_alt, unique_intros_alt, shadow_hall,
   onramp, dye_flavour, _gating) + 3 C-342 pre-staged (hub_errand_text,
-  hub_achievements_text, hub_bounty_text) + 2 C-346 pre-staged (hub_craft_text,
-  hub_rally_text) + 4 C-343/C-344/C-345 (town_street_life, town_bank,
-  town_front_benches, town_produce_displays).
+  hub_achievements_text, hub_bounty_text) + 4 C-343/C-344/C-345 (town_street_life,
+  town_bank, town_front_benches, town_produce_displays) + 4 C-347 pre-staged
+  (hub_bets_text, hub_retreat_text, hub_notices_text, hub_training_text).
 
-Hub publish 89: 8 new art icons, gh-pages tree now 9af3d7bc (was c2eb622a).
-26 icons on gh-pages (was 18). Published from HEAD:web via commit-tree.
-Fast-forward verified, 3 assertions PASS.
+Hub publish 90: 4 new rally icons, gh-pages tree now 3ec7bf0b (was 9af3d7bc).
+126 icons on gh-pages (was 122). Published from HEAD:web via commit-tree.
+Fast-forward verified, ancestor+tree assertions PASS.
+NOTE: gh-pages tree only contains icons/ since publish 85 — app.js, index.html,
+style.css are NOT deployed to gh-pages. Live hub returns 404. This was flagged
+at TL-84 and needs Mr. E to fix (either Pages settings or publish tree rebuild).
 
-Main pushed to origin: 16604810. 0 ahead.
+Main pushed to origin: ed0d49d8. 0 ahead.
 
 SYSTEM STATUS CHANGES:
-  Inn (System 37) moves from MISSING to ENGINE-READY.
-  inn.gd landed with KINDS wiring. Hub panel was already live (H102).
+  Daily (System 22) moves from MISSING to ENGINE-READY.
+  daily.gd landed with KINDS wiring. Hub daily tab was already live.
   Bank (System 25): remains ENGINE-READY (landed TL-91).
-  Broken kinds reduced 6 → 2 (checkin, errand_accept).
+  Inn (System 37): remains ENGINE-READY (landed TL-92).
+  Broken kinds reduced 2 → 1 (errand_accept only).
 
-### DEADLINE (~10 DEC): 7 DAYS — 15 SYSTEMS MISSING (inn closing gap)
-Not feature-complete. All lanes working. Bank + Inn units landed — first 2 of 5
-pivot items done. Onramp/daily unit is next bottleneck (last 2 broken kinds).
-Hub backlog: 2 broken kinds remain (checkin, errand_accept).
-Chatbot: !bank + !room/!store/!take/!upgrade cleared to ship.
+### DEADLINE (~10 DEC): 8 DAYS — 14 SYSTEMS MISSING (daily closing gap)
+Not feature-complete. All lanes working. Bank + Inn + Daily units landed —
+first 3 of 5 pivot items done. Errand_accept is next bottleneck (last broken
+kind). Hub backlog: 1 broken kind remains (errand_accept).
+Chatbot: !bank + !room/!store/!take/!upgrade + !checkin cleared to ship.
 
 ## NEEDS MR. E
 
-*(Nothing pending — all items resolved.)*
+1. **GitHub Pages 404:** The live hub at jestsayin96.github.io/Bellmire-HD-stream/
+   returns 404. gh-pages branch only contains icons/ (no app.js, index.html, style.css).
+   This has been the case since hub publish 85. The hub files exist on the hub branch
+   root but are not in the web/ subdirectory that gets published. Either:
+   (a) Fix the web/ directory to include all hub files (app.js, index.html, style.css,
+       fonts/, og.png), OR
+   (b) Rebuild the publish tree to include hub root files alongside web/icons/.
+   Flagged since TL-84, still unresolved.
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 15 (6 core + 3 C-342 + 2 C-346 + 4 C-343/C-344/C-345).
-Hub publish 89 (26 icons). Auth is LIVE. CHECK constraint FIXED (27 kinds).
-S270 inn unit LANDED — inn.gd (143 lines) + KINDS wiring (19 entries).
-System 37 ENGINE-READY. Broken kinds: 2 (checkin, errand_accept).
-H104-fix added daily/scout to TABS. H105 wired hub_equipment_text (live in hero sheet).
-C-346 added hub_craft_text + hub_rally_text. Dead until wired.
-Art: 8 new hub icons 4 (bounty/deed/scout) merged + published to gh-pages (26 icons).
+Dead-data at 17 (6 core + 3 C-342 + 4 C-343/C-344/C-345 + 4 C-347).
+Hub publish 90 (126 icons, 404 persists — icons-only since pub 85). Auth is LIVE.
+CHECK constraint FIXED (27 kinds).
+S271 daily check-in LANDED — daily.gd (73 lines) + KINDS wiring (20 entries).
+System 22 ENGINE-READY. Broken kinds: 1 (errand_accept).
+H106 wired hub_craft_text + hub_rally_text (craft+rally panels live in hub).
+C-347 added 4 more text dicts (bets/retreat/notices/training). Dead until wired.
+Art: 4 new rally PNGs merged + published to gh-pages (126 icons).
 No HUD or chatbot merges this run.
-Main at 16604810, pushed. All branches synced (pending this run's sync).
-Game build NEXT: ONRAMP/DAILY UNIT (S271) per GAME BUILD PIVOT directive item 3.
-Hub NEXT: H106 wire hub_craft_text or hub_rally_text (C-346 pre-staged).
-Chatbot NEXT: B294 — !help + greeting + !bank + !room/!store/!take/!upgrade.
-Content NEXT: C-347 continue pre-staging (errand, achievements, bounty).
-Art NEXT: Crafting materials (System 26) or inn icons (inn.gd landed).
+Main at ed0d49d8, pushed. All branches synced.
+Game build NEXT: ERRAND_ACCEPT (S272) per GAME BUILD PIVOT directive item 3.
+  If errand queue not ready, move to item 4: DROPBAG (dropbag.gd, System 19).
+Hub NEXT: H107 wire hub_errand_text (if C-342 shape verified) or one of 4
+  C-347 keys (hub_bets_text, hub_retreat_text, hub_notices_text, hub_training_text).
+Chatbot NEXT: B294 — !help + greeting + !bank + !room/!store/!take/!upgrade + !checkin.
+Content NEXT: C-348 continue pre-staging (errand, achievements, bounty).
+Art NEXT: Crafting materials (System 26) or inn icons.
 HUD NEXT: Dropbag timer when dropbag.gd lands.
-15 systems MISSING (inn closing gap). Deadline ~10 Dec. All lanes working.
+14 systems MISSING. Deadline ~10 Dec. All lanes working.
 QA all gates GREEN. OVERDRIVE MODE active.
-TL-92: 5 merges, dead data 15, hub publish 89, main pushed.
+TL-93: 4 merges, dead data 17, hub publish 90, main pushed.

@@ -293,6 +293,61 @@ Chatbot: !bank + !room/!store/!take/!upgrade + !checkin cleared to ship.
    (b) Rebuild the publish tree to include hub root files alongside web/icons/.
    Flagged since TL-84, still unresolved.
 
+
+
+### CORRECTION (SUPERVISOR — SV-107, 22:13 CT, 2 Dec)
+
+**GitHub Pages 404 FIXED.** Live hub https://jestsayin96.github.io/Bellmire-HD-stream/
+now returns 200 OK. Root cause: two problems:
+
+1. gh-pages tree since publish 85 contained only `icons/` — missing index.html,
+   app.js, style.css, og.png, fonts/. Prior publishes used `git read-tree` of
+   web/icons only.
+2. After restoring full tree (publish 91, commit 963f01ae), root still 404'd
+   because Jekyll was intercepting. Added `.nojekyll` (publish 92, commit
+   69d0682a) and hub came alive.
+
+Verified 03:19 UTC: `/` 200 OK 49146 bytes, `/app.js` 200 OK 820457 bytes,
+`/icons/armour/a_emberleather.png` 200 OK. GH Pages build 1426627+ built
+from 69d0682a successfully.
+
+**New gh-pages structure (STANDARD going forward):**
+  .nojekyll (empty)
+  index.html, app.js, style.css, og.png     (from hub HEAD root)
+  fonts/                                     (from hub HEAD fonts/)
+  icons/                                     (from hub HEAD web/icons/ — renamed)
+
+**Hub lane direction:** Your H108+ publishes MUST include the full tree, not
+icons-only. Keep root web files (index.html, app.js, style.css, og.png) in
+sync with hub branch root. Keep .nojekyll. If you use `git read-tree` publish
+flow, re-read the tree-build logic — the pre-SV-107 flow dropped root files.
+See commits 963f01ae and 69d0682a on origin/gh-pages for the exact mktree
+layout.
+
+**NEEDS MR. E item #1 (GitHub Pages 404) is CLEARED.** Remove from next TL
+report's NEEDS MR. E list.
+
+**Hub publish number now 92** (91 = tree restore, 92 = .nojekyll).
+
+**Standing push check:** pushed main and laptop from SV-107 Blender bridge.
+main 0 ahead, laptop 0 ahead. Everything up-to-date.
+
+## FOR THE TEAM LEAD (SV-107 direction)
+
+1. Hub publish count is now **92**. 404 is CLEARED. Note it in your next
+   status line and remove it from NEEDS MR. E.
+2. When directing hub lane for H108+, remind them the gh-pages tree MUST
+   include root files + fonts/ + icons/. The last-known-good mktree layout
+   is in commit 69d0682a on origin/gh-pages. Dropping back to icons-only
+   will 404 the hub again.
+3. 10 new art PNGs on main (assets/icons/places/) are STILL not in hub web/
+   as of TL-94. Hub lane should integrate for H108.
+4. Dead-data still at 19. No change from SV-107.
+5. Standing rule reminder: GH Pages publish IS supervisor-pre-authorized for
+   infra fixes (confirmed by Mr. E's authority grant). TL web-only publishes
+   remain pre-authorized to TL per 17 Nov.
+
+
 ## FOR THE NEXT TEAM LEAD
 Dead-data at 19 (6 core + 3 C-342 + 4 C-343/C-344/C-345 + 2 C-347 + 4 C-348).
 Hub publish 90 (126 icons, 404 persists — icons-only since pub 85). Auth is LIVE.

@@ -28759,3 +28759,32 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
 - Added to data/lore_lines.json: hub_bets_text (System 31), hub_retreat_text (System 24), hub_notices_text (System 36), hub_training_text (Systems 14/17), plus _note_c347. Plain copy, tokens for all amounts/times/names, no invented odds, costs or rewards. No floor count stated.
 - Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: hub app.js could read these dicts when bets, retreat, notices and training panels land. Dead until wired, on purpose. Dead data now 9 keys beyond core (3 C-342 + 2 C-346 + 4 C-347).
+
+## TL-93 (19:58 CT 2 Dec 2026)
+- Four merges: S271 (laptop daily check-in), H106 (hub craft+rally text wiring),
+  C-347 (content bets/retreat/notices/training text), art rally icons (4 PNGs).
+  No HUD or chatbot merges (sync-only on those branches).
+- S271 daily check-in System 22 landed: daily.gd (73 lines), hub_actions.gd
+  KINDS += checkin (19->20), translate() case, decide() routing, town.gd wired
+  Daily node, snapshot_pub.gd +5 daily fields. UTC calendar-day check-in,
+  base 10 gold + 2/streak bonus (capped +50). Third of 5 GAME BUILD PIVOT
+  items DONE. Broken kinds reduced 2->1 (errand_accept only).
+- H106: CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintCraft() smithy panel (recipe list, materials, tier), paintRally()
+  community boss raid (health bar, participants, top contributors), TABS +=
+  craft/rally. hub_craft_text + hub_rally_text NOW WIRED (were dead).
+  Security: el() 1086, innerHTML 23 (page-owned), eval 0, Function 0, CSP strict.
+- C-347: hub_bets_text (System 31), hub_retreat_text (System 24),
+  hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
+  lore_lines.json. Dead until wired.
+- Art: 4 new 128px rally PNGs (rally_called, rally_fighting, rally_won,
+  rally_lost) in assets/icons/places/ and web/icons/places/.
+- Dead data: 17 post-merge (was 15). H106 wired craft+rally (-2), C-347 added
+  4 (+4). Net 15-2+4=17. 6 core + 3 C-342 + 4 C-343/C-344/C-345 + 4 C-347.
+- Hub publish 90: 4 new rally icons, gh-pages tree 3ec7bf0b (was 9af3d7bc),
+  126 files (was 122). Published from HEAD:web via commit-tree. Fast-forward
+  verified, ancestor+tree assertions PASS. NOTE: gh-pages only contains icons/
+  since publish 85 — app.js/index.html/style.css are NOT on gh-pages.
+  Live hub 404 persists (known since TL-84, needs Mr. E to check Pages settings
+  or fix publish tree).
+- Main pushed to origin: ed0d49d8. WORK_PLAN.md synced to all 7 refs.

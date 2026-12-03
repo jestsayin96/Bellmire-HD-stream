@@ -28643,3 +28643,9 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] 
 - No systems moved status. Bank (System 25) and Inn (System 37) remain PARTIAL.
 - Main at c6e22bf0, 0 ahead of origin. Push confirmed per SV-90 standing rule.
 - Lock discipline: no conflicts, no lock contention.
+
+## C-345 | 2026-12-02T17:40:00-06:00
+- Item: WORK_PLAN content row (daily/scout/errand text) is stale: hub_daily_text, hub_scout_text, hub_errand_text already shipped in C-341. Took standing backlog 1, town building text, for the newest committed visual with no text: S268 street-side produce displays (L3+ houses, 3 variants).
+lore_lines.json +town_produce_displays{apples_carrots, apple_crate_pot, barrel_bag each tiers[3]{name,crier,plaque}} (shape of town_street_life.yard_storage, keyed to tier_levels 1/5/9, no `see` on purpose) +_note_c345. New top-level keys only; no new data file. All 171 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
+- CODE WIRING IMPLIED: growth.gd could read town_produce_displays.<variant>.tiers[tier-1] for the variant its position hash picks (V0 apples_carrots, V1 apple_crate_pot, V2 barrel_bag). Dead until wired, on purpose.
+- Merge note: docs/WORK_PLAN.md conflicted with origin/main; kept both sides, stripped marker lines only.

@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -225,6 +225,8 @@
     <button type="button" role="tab" id="tab-rally"     data-tab="rally"     aria-controls="rally"     aria-selected="false" tabindex="-1">Rally</button>
     <button type="button" role="tab" id="tab-notices"   data-tab="notices"   aria-controls="notices"   aria-selected="false" tabindex="-1">Notices</button>
     <button type="button" role="tab" id="tab-train"     data-tab="train"     aria-controls="train"     aria-selected="false" tabindex="-1">Training</button>
+    <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets</button>
+    <button type="button" role="tab" id="tab-retreat"   data-tab="retreat"   aria-controls="retreat"   aria-selected="false" tabindex="-1">Retreat</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -557,6 +559,26 @@
       <div id="trainBody" role="region" aria-label="Training yard lessons and kit" tabindex="0"></div>
     </section>
 
+    <!-- H108: Bets panel (System 31). Wager gold on dungeon bands.
+         Data from snapshot (hero.bets array + town bets_open/bets_settled).
+         "unpublished" until bets system ships. No new hub_actions kind added. -->
+    <section class="panel" id="bets" role="tabpanel" aria-labelledby="tab-bets" tabindex="0">
+      <h2 class="title">Bets</h2>
+      <p class="eyebrow">Wager gold on how a band fares</p>
+      <p class="chatstatus" id="betsStatus" role="status" aria-live="polite"></p>
+      <div id="betsBody" role="region" aria-label="Betting ledger and open wagers" tabindex="0"></div>
+    </section>
+
+    <!-- H108: Retreat panel (System 24). Call a retreat from the scar.
+         Data from snapshot (hero.retreat fields).
+         "unpublished" until retreat system ships. No new hub_actions kind added. -->
+    <section class="panel" id="retreat" role="tabpanel" aria-labelledby="tab-retreat" tabindex="0">
+      <h2 class="title">Retreat</h2>
+      <p class="eyebrow">A hero who turns back keeps what they carry</p>
+      <p class="chatstatus" id="retreatStatus" role="status" aria-live="polite"></p>
+      <div id="retreatBody" role="region" aria-label="Retreat status and fall-back option" tabindex="0"></div>
+    </section>
+
     <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
@@ -641,6 +663,6 @@
   </div>
 </div>
 
-<script src="app.js?v=52" defer></script>
+<script src="app.js?v=53" defer></script>
 </body>
 </html>

@@ -5566,6 +5566,10 @@ const RALLY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_rally_text && typeof LORE_FRO
 const NOT_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_notices_text && typeof LORE_FROZEN.hub_notices_text === "object") ? LORE_FROZEN.hub_notices_text : {};
 // H107: C-347 text dict (hub_training_text) for the Training panel (Systems 14/17).
 const TRAIN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_training_text && typeof LORE_FROZEN.hub_training_text === "object") ? LORE_FROZEN.hub_training_text : {};
+
+const BETS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bets_text && typeof LORE_FROZEN.hub_bets_text === "object") ? LORE_FROZEN.hub_bets_text : {};
+
+const RET_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_retreat_text && typeof LORE_FROZEN.hub_retreat_text === "object") ? LORE_FROZEN.hub_retreat_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6033,7 +6037,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8205,7 +8209,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8291,6 +8295,8 @@ function finderOpen(r) {
   if ($("rally")) new MutationObserver(sync).observe($("rally"), { attributes: true, attributeFilter: ["class"] });
   if ($("notices")) new MutationObserver(sync).observe($("notices"), { attributes: true, attributeFilter: ["class"] });
   if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
+  if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
+  if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
 
   // ================================================================ H104: DAILY CHECK-IN PANEL (System 22)
   // The daily check-in: viewers sign in once per day to build a streak. Data from snapshot
@@ -8772,6 +8778,164 @@ function finderOpen(r) {
       card.append(el("p", "note train-pending", TRAIN_TEXT.pending || "A lesson is in progress…"));
     }
     trainRoot.append(card);
+  }
+
+  // ================================================================ H108: BETS PANEL (System 31)
+  // Betting ledger: wager gold on how a dungeon band fares. Open bets,
+  // settled bets, your active wager. Data from snapshot (hero.bets array +
+  // town bets_open / bets_settled). "unpublished" until bets system ships.
+  // No new hub_actions kind added (per hub directive). BETS_TEXT from
+  // hub_bets_text (C-347). All DOM through el() — no innerHTML.
+  const betsRoot = $("betsBody"), betsStat = $("betsStatus");
+  function paintBets() {
+    if (!betsRoot) return;
+    betsRoot.replaceChildren();
+    if (authOn === null && !session) { betsRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      betsRoot.append(el("p", "", BETS_TEXT.sign_in || "Sign in to place a bet"));
+      if (authOn === false) { betsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      betsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    betsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "bets-card");
+    card.append(el("h3", "room-h", BETS_TEXT.title || "Bets"));
+    card.append(el("p", "note", BETS_TEXT.intro || "Wager gold on how a band fares. The town holds the stake until the outcome is known."));
+    if (!h) {
+      card.append(el("p", "note", BETS_TEXT.unpublished || "The betting ledger has not reported in yet."));
+      betsRoot.append(card);
+      return;
+    }
+    // Open bets from town snapshot
+    const t = last;
+    const openBets = (t && Array.isArray(t.bets_open)) ? t.bets_open : [];
+    const openCard = el("div", "bets-open");
+    openCard.append(el("h4", "room-h", BETS_TEXT.open || "Open bets"));
+    if (openBets.length === 0) {
+      openCard.append(el("p", "note", BETS_TEXT.open_empty || "No bets are open."));
+    } else {
+      const ul = el("ul", "room-list bets-list");
+      openBets.slice(0, 20).forEach(function(bet) {
+        if (!bet || typeof bet !== "object") return;
+        const li = el("li", "room-row bets-row");
+        const subj = bet.name ? clean(String(bet.name), 40) : "?";
+        li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
+        if (bet.odds != null) li.append(el("span", "bets-odds", " " + (BETS_TEXT.odds || "Pays {odds} to 1").replace("{odds}", String(bet.odds))));
+        if (bet.pool != null) li.append(el("span", "bets-pool", " " + (BETS_TEXT.pool || "In the pot: {gold} gold").replace("{gold}", String(bet.pool))));
+        if (bet.closes) li.append(el("span", "bets-closes", " " + (BETS_TEXT.closes || "Bets close in {time}.").replace("{time}", clean(String(bet.closes), 30))));
+        if (bet.closed) li.append(el("span", "bets-closed-now", " " + (BETS_TEXT.closed_now || "Bets are closed.")));
+        ul.append(li);
+      });
+      openCard.append(ul);
+    }
+    card.append(openCard);
+    // Your active bet
+    const myBets = (h.bets && Array.isArray(h.bets)) ? h.bets : [];
+    if (myBets.length > 0) {
+      const myCard = el("div", "bets-mine");
+      myCard.append(el("h4", "room-h", BETS_TEXT.your_bet ? "Your bets" : "Your bets"));
+      myBets.slice(0, 10).forEach(function(mb) {
+        if (!mb || typeof mb !== "object") return;
+        const pick = mb.pick ? clean(String(mb.pick), 20) : "?";
+        const gold = mb.gold != null ? String(mb.gold) : "?";
+        myCard.append(el("p", "bets-mybet", (BETS_TEXT.your_bet || "Your bet: {gold} gold on {pick}").replace("{gold}", gold).replace("{pick}", pick)));
+      });
+      card.append(myCard);
+    }
+    // Settled bets
+    const settled = (t && Array.isArray(t.bets_settled)) ? t.bets_settled : [];
+    if (settled.length > 0) {
+      const sCard = el("div", "bets-settled");
+      sCard.append(el("h4", "room-h", BETS_TEXT.closed || "Settled bets"));
+      const sul = el("ul", "room-list bets-list");
+      settled.slice(0, 10).forEach(function(sb) {
+        if (!sb || typeof sb !== "object") return;
+        const li = el("li", "room-row bets-row bets-done");
+        const subj = sb.name ? clean(String(sb.name), 40) : "?";
+        li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
+        if (sb.result === "won") li.append(el("span", "bets-won", " " + (BETS_TEXT.won || "You won {gold} gold.").replace("{gold}", String(sb.gold || 0))));
+        else if (sb.result === "lost") li.append(el("span", "bets-lost", " " + (BETS_TEXT.lost || "You lost {gold} gold.").replace("{gold}", String(sb.gold || 0))));
+        else if (sb.result === "push") li.append(el("span", "bets-push", " " + (BETS_TEXT.push || "No result. Your stake is returned.")));
+        sul.append(li);
+      });
+      sCard.append(sul);
+      card.append(sCard);
+    }
+    if (BETS_TEXT.note) card.append(el("p", "note bets-note", BETS_TEXT.note));
+    betsRoot.append(card);
+  }
+
+  // ================================================================ H108: RETREAT PANEL (System 24)
+  // Retreat: a hero in the scar can fall back to town, keeping what they carry.
+  // Data from snapshot (hero.retreat fields: retreat_ready, retreat_cooldown,
+  // retreat_in_scar, retreat_party, retreat_cost). "unpublished" until retreat
+  // system ships. No new hub_actions kind added (per hub directive). RET_TEXT
+  // from hub_retreat_text (C-347). All DOM through el() — no innerHTML.
+  const retRoot = $("retreatBody"), retStat = $("retreatStatus");
+  function paintRetreat() {
+    if (!retRoot) return;
+    retRoot.replaceChildren();
+    if (authOn === null && !session) { retRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      retRoot.append(el("p", "", RET_TEXT.sign_in || "Sign in to call a retreat"));
+      if (authOn === false) { retRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      retRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    retRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "retreat-card");
+    card.append(el("h3", "room-h", RET_TEXT.title || "Retreat"));
+    card.append(el("p", "note", RET_TEXT.intro || "A hero who turns back keeps what they carry. A hero who is caught keeps nothing."));
+    if (!h) {
+      card.append(el("p", "note", RET_TEXT.unpublished || "The retreat ledger has not reported in yet."));
+      retRoot.append(card);
+      return;
+    }
+    // Retreat status
+    const inScar = !!h.retreat_in_scar;
+    const ready = !!h.retreat_ready;
+    const cooldown = h.retreat_cooldown ? clean(String(h.retreat_cooldown), 30) : null;
+    const isParty = !!h.retreat_party;
+    const cost = h.retreat_cost != null ? h.retreat_cost : null;
+    if (!inScar) {
+      card.append(el("p", "retreat-unavail", RET_TEXT.unavailable || "You are not in the scar. There is nothing to fall back from."));
+    } else if (cooldown) {
+      card.append(el("p", "retreat-cd", (RET_TEXT.cooldown || "You can fall back again in {time}.").replace("{time}", cooldown)));
+    } else if (ready) {
+      card.append(el("p", "retreat-ready", RET_TEXT.ready || "You can fall back."));
+    }
+    // Party vs solo
+    if (inScar) {
+      if (isParty) {
+        card.append(el("p", "retreat-party", RET_TEXT.party_note || "Your band goes with you. Everyone is called back together."));
+      } else {
+        card.append(el("p", "retreat-solo", RET_TEXT.solo_note || "You go back alone."));
+      }
+    }
+    // Cost
+    if (inScar && cost != null) {
+      if (cost === 0) {
+        card.append(el("p", "retreat-cost", RET_TEXT.cost_free || "No cost."));
+      } else {
+        card.append(el("p", "retreat-cost", (RET_TEXT.cost || "Cost: {gold} gold").replace("{gold}", String(cost))));
+      }
+    }
+    // Keeps / loses
+    if (inScar) {
+      card.append(el("p", "note", RET_TEXT.keeps || "You keep what you carry."));
+      card.append(el("p", "note", RET_TEXT.loses || "The floor's finds so far stay below."));
+    }
+    // Pending state
+    if (h.retreat_pending) {
+      card.append(el("p", "note retreat-pending", RET_TEXT.pending || "Sent. The captain will call you back when the game next checks in."));
+    }
+    retRoot.append(card);
   }
 
 })();

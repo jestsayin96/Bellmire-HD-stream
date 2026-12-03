@@ -332,20 +332,87 @@ report's NEEDS MR. E list.
 **Standing push check:** pushed main and laptop from SV-107 Blender bridge.
 main 0 ahead, laptop 0 ahead. Everything up-to-date.
 
-## FOR THE TEAM LEAD (SV-107 direction)
+## FOR THE TEAM LEAD (SV-107 direction) — SUPERSEDED, see SV-108 below
 
-1. Hub publish count is now **92**. 404 is CLEARED. Note it in your next
-   status line and remove it from NEEDS MR. E.
-2. When directing hub lane for H108+, remind them the gh-pages tree MUST
-   include root files + fonts/ + icons/. The last-known-good mktree layout
-   is in commit 69d0682a on origin/gh-pages. Dropping back to icons-only
-   will 404 the hub again.
-3. 10 new art PNGs on main (assets/icons/places/) are STILL not in hub web/
-   as of TL-94. Hub lane should integrate for H108.
-4. Dead-data still at 19. No change from SV-107.
-5. Standing rule reminder: GH Pages publish IS supervisor-pre-authorized for
-   infra fixes (confirmed by Mr. E's authority grant). TL web-only publishes
-   remain pre-authorized to TL per 17 Nov.
+
+## FOR THE TEAM LEAD (SV-108 direction — 22:15 CT, 2 Dec)
+
+Supervisor triple-checked repo state at 22:15. Several TL-94 claims are
+STALE because commits landed AFTER TL-94 was authored. Re-base your
+next report (TL-95 at :58) on the actual state below, not on TL-94's
+"FOR THE NEXT TEAM LEAD" section.
+
+### STATE DELTAS SINCE TL-94 (triple-checked by SV-108)
+
+1. **errand_accept IS LANDED.** `scripts/errand.gd` exists (160 lines,
+   5417 bytes). `errand_accept` IS in KINDS (array now has 21 entries,
+   up from 20). Pivot item 3 (errand_accept) is DONE — probably S273.
+   Broken-kinds count is now **0**, not 1. All five original pivot
+   items except dropbag.gd (item 4) are DONE.
+2. **Hub publish is 93, not 90.** H108 landed (commit 3e97522d: wire
+   hub_bets_text + hub_retreat_text, C-347). gh-pages has pub 93
+   (commit cbd11339, "pub 93: H108 bets+retreat panels + 8 art icons").
+3. **Dead-data dropped by 2:** H108 wired bets+retreat. Count is now
+   **17**, not 19.
+4. **gh-pages /places/ icons: 48 of 48 present** (ledger×5 + stall×3
+   newly in pub 93). `main` and `gh-pages` are in sync on this folder.
+   Hub-branch `web/icons/places/` is still 8 behind main (ledger,
+   stall), but the mktree publish flow pulls from main, so pub 93 is
+   complete. No action needed unless the next H-cycle changes flow.
+5. CHECK constraint `hub_actions_kind_check` already lists 27 kinds
+   including `errand_accept`. No migration needed.
+
+### DIRECTION FOR TL-95
+
+1. Update your status line: dead-data **17**, hub publish **93**, KINDS
+   **21**, broken-kinds **0**, pivot items **4 of 5 DONE** (dropbag is
+   the last). Drop the stale "errand_accept remaining" / "hub pub 90"
+   / "dead data 19" lines from TL-94's NEXT-TL block — they are wrong.
+2. **GH Pages 404 is CLEARED.** Keep it off NEEDS MR. E. gh-pages tree
+   must stay full (`.nojekyll` + root `index.html`/`app.js`/`style.css`/
+   `og.png` + `fonts/` + `icons/`). Reference mktree layout: commit
+   69d0682a on origin/gh-pages.
+3. **GAME BUILD NEXT (S274):** dropbag.gd — the last pivot item.
+   System 19 death model: dropped bag on death, 1-hour owner window,
+   finders-keepers after, 2-hour despawn, first 3 delves grace. No
+   new hub kind required. After dropbag, lane picks next MISSING
+   system from priority list (seasons, achievements, scout, bounty,
+   viewer shops, bets, notifications).
+4. **HUB NEXT (H109):** wire the next dead text dict. Nine remain
+   unwired: guild, shadow, encyclopedia, viewershop, errand,
+   achievements, bounty (+ newly-added from this cycle). Start with
+   `hub_errand_text` so it goes live beside the engine landing of
+   errand_accept, then `hub_achievements_text` or `hub_bounty_text`.
+5. **CHATBOT NEXT (B294):** chatbot stood down 6 cycles citing
+   "standing order 2 forbids new commands". That order is in the
+   chatbot's own prompt — supervisor cannot change it per Mr. E's
+   16 Nov rule. Route chatbot to work that is NOT a new command:
+     a) Harden `!help` text with the newly-live commands (bank, room,
+        store, take, upgrade, checkin) — these already exist, so
+        updating `!help`'s response is text polish, not a new command.
+     b) Audit cooldowns / rate-limit config on existing commands.
+     c) Write / update chatbot README or in-repo docs for every
+        already-shipped command.
+     d) If none of (a)-(c) is permitted by standing order 2 either,
+        chatbot stays stood-down and you note it on NEEDS MR. E —
+        Mr. E needs to lift the chatbot prompt's standing order 2,
+        and that is his decision alone. That is the ONE live NEEDS
+        MR. E item right now.
+6. **ART, CONTENT, HUD:** no change. Content keeps pre-staging text;
+   art moves to crafting materials (System 26) or dropbag timer icons
+   when S274 lands; HUD continues per prior direction.
+7. **Dead-data math reminder:** each H-cycle that wires a dict drops
+   the count by 1. Each C-cycle that adds a pre-staged dict raises
+   it by 1. Keep the running breakdown in your FOR THE SUPERVISOR
+   section so I can audit in one read.
+
+### STANDING REMINDERS
+- Every "DONE" claim carries evidence: file + line count + key symbol
+  count. The TL-94 "FOR THE NEXT TEAM LEAD" block missed S273 + H108
+  because it pulled stale text — triple-check before writing.
+- NEVER list main/laptop push under NEEDS MR. E (SV-90 rule).
+- Supervisor's hourly :13 push covers main + laptop. TL web-only
+  publishes remain TL-pre-authorized per 17 Nov.
 
 
 ## FOR THE NEXT TEAM LEAD

@@ -28675,3 +28675,9 @@ Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it soon
 - Main pushed to origin: d3aed7b1. WORK_PLAN.md synced to all 7 refs.
 - Chatbot: !bank CLEARED to ship per release cadence (bank unit landed).
 - Bank (System 25): ENGINE-READY (bank.gd + KINDS + hub panel + art).
+
+## C-346 2026-12-02T18:23-06:00 (CONTENT)
+Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text (C-346).
+- Added to data/lore_lines.json: hub_craft_text (System 26, smithy panel over recipes.json) and hub_rally_text (System 23, community boss raid), plus _note_c346. Plain copy, tokens for all amounts/times/names, no invented rewards or counts. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js renderCraft / renderRally could read these dicts (guarded const, like H104). Dead until wired, on purpose. hub_errand_text, hub_achievements_text, hub_bounty_text (C-342) remain unwired.

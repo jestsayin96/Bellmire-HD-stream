@@ -849,6 +849,15 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     if delv.has(id):        # below, the sheet's HP is the party's live HP
         row["hp"] = int(delv[id]["hp"])
         row["max_hp"] = int(delv[id]["max"])
+    # S271 (additive): daily check-in fields for the hub daily panel.
+    var dl_last := String(h.get("daily_last", ""))
+    row["daily_streak"] = int(h.get("daily_streak", 0))
+    row["daily_total"] = int(h.get("daily_total", 0))
+    row["daily_best"] = int(h.get("daily_best", 0))
+    row["daily_last"] = dl_last
+    # Derive done-today from daily_last vs current UTC date (never store a stale bool).
+    var dl_utc := Time.get_datetime_dict_from_system(true)
+    row["daily_done_today"] = (dl_last == "%04d-%02d-%02d" % [dl_utc.year, dl_utc.month, dl_utc.day])
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

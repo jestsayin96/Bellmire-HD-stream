@@ -221,6 +221,8 @@
     <button type="button" role="tab" id="tab-bank"      data-tab="bank"      aria-controls="bank"      aria-selected="false" tabindex="-1">Bank</button>
     <button type="button" role="tab" id="tab-daily"     data-tab="daily"     aria-controls="daily"     aria-selected="false" tabindex="-1">Daily</button>
     <button type="button" role="tab" id="tab-scout"     data-tab="scout"     aria-controls="scout"     aria-selected="false" tabindex="-1">Scout</button>
+    <button type="button" role="tab" id="tab-craft"     data-tab="craft"     aria-controls="craft"     aria-selected="false" tabindex="-1">Smithy</button>
+    <button type="button" role="tab" id="tab-rally"     data-tab="rally"     aria-controls="rally"     aria-selected="false" tabindex="-1">Rally</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -513,6 +515,26 @@
       <div id="scoutBody" role="region" aria-label="Your scouting reports" tabindex="0"></div>
     </section>
 
+    <!-- Smithy (H106, System 26): recipe list, material tracking, crafting status.
+         Built by paintCraft() inside roomAtTheInn IIFE with el() only. Text from C-346 hub_craft_text dict.
+         No new hub_actions kind added — game build must close 2-kind backlog first. -->
+    <section class="panel" id="craft" role="tabpanel" aria-labelledby="tab-craft" tabindex="0">
+      <h2 class="title">The Smithy</h2>
+      <p class="eyebrow">Recipes, materials and the forge</p>
+      <p class="chatstatus" id="craftStatus" role="status" aria-live="polite"></p>
+      <div id="craftBody" role="region" aria-label="Your smithy recipes" tabindex="0"></div>
+    </section>
+
+    <!-- Rally (H106, System 23): community boss raid, everyone joins the same fight.
+         Built by paintRally() inside roomAtTheInn IIFE with el() only. Text from C-346 hub_rally_text dict.
+         No new hub_actions kind added — game build must close 2-kind backlog first. -->
+    <section class="panel" id="rally" role="tabpanel" aria-labelledby="tab-rally" tabindex="0">
+      <h2 class="title">Rally</h2>
+      <p class="eyebrow">When a great beast comes, the town stands together</p>
+      <p class="chatstatus" id="rallyStatus" role="status" aria-live="polite"></p>
+      <div id="rallyBody" role="region" aria-label="The rally against the beast" tabindex="0"></div>
+    </section>
+
     <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
@@ -597,6 +619,6 @@
   </div>
 </div>
 
-<script src="app.js?v=50" defer></script>
+<script src="app.js?v=51" defer></script>
 </body>
 </html>

@@ -36,3 +36,10 @@ bank.gd, inn.gd, daily.gd are in R's tree; dropbag.gd is still NOT. Nothing to d
 Town level + growth_progress band already shipped (U251/U293). No Godot claim taken, RUN_LOCK untouched (last line IDLE).
 No code changes; no gates needed. Candidates NOT started (not in plan, per-viewer state needs a design call):
 bank balance chip, inn room status chip, daily streak chip (daily.gd landed in S271).
+
+## U296 stand-down (2026-12-02 20:53 -0600) - no Godot claim, lock untouched
+- WORK_PLAN TL-93 HUD row: dropbag timer, waiting on dropbag.gd (System 19). Not in tree on laptop (only dropbag_fresh/open icons landed). Nothing to display.
+- Town level + progression band already shipped (U217..U293); nothing open on Standing Order 1.
+- hud-ui is 4 ahead / 104 behind laptop (bank.gd, inn.gd, daily.gd not in W2), so any chip cannot be built or windowed-tested here without a merge of laptop.
+- Unplanned candidates for Mr. E: daily streak chip (snapshot already carries daily_streak/daily_done_today), bank balance chip, inn room chip. Bank/inn snapshot fields not seen in snapshot_pub.gd (not mine) - owner must expose.
+- No Godot run, no code change. RUN_LOCK not written (no claim).

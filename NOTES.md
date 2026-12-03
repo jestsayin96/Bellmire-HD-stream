@@ -2689,3 +2689,31 @@ SECURITY (this run):
 - All INN_TEXT values reach DOM ONLY through el()/textContent with fallbacks
 - Hostile-name test: PASS (all ?state= and ?mock= params pass)
 - Items cleaned through cleanName() / clean() before display
+
+
+---
+
+## H104 — Wire hub_daily_text and hub_scout_text (System 22 + 27)
+
+**What changed**
+Two new panel tabs — "Daily Check-in" and "Scouting" — wired into the hub
+using the C-342 pre-staged text dictionaries from lore_lines.json.
+
+| File       | Change |
+|------------|--------|
+| index.html | Added tab buttons (#tab-daily, #tab-scout) between Bank and My Room; added panel sections (#daily, #scout) with heading, eyebrow, status and body containers; bumped cache versions (style.css?v=39, app.js?v=49). |
+| app.js     | Added DAILY_TEXT and SCOUT_TEXT guarded constants from LORE_FROZEN; added paintDaily() (streak display, done/ready state, 7-day grid, checkin history) and paintScout() (status, scout report card, report history); wired both into paint(), sync() polling (dailyOn/scoutOn), and MutationObserver tab switching. |
+| style.css  | Added .daily-card/streak/best/total/last/done/ready and .scout-card/ready/away/back/none/report/heading/danger classes; dark-mode overrides under html.watch; uses existing colour tokens. |
+
+**What it does NOT do (per hub directive)**
+- Does NOT add "checkin" or "scout_check" to the ACTIONS array — no new hub_actions.kind values until game build closes the 8-kind backlog.
+- Both panels show "unpublished" state text from their dicts until the game build ships daily.gd and scout support.
+
+**Security**
+- All DOM through el() (createElement + textContent). No innerHTML on any snapshot or text dict value.
+- No new CSP origins; no snapshot field used as URL, src, href, selector or style.
+- Hostile-name safe: all names go through clean()/cleanName() length-limited.
+
+**Text dicts wired**
+- hub_daily_text: 35 keys (title, sign_in, intro, button, done_today, ready, streak, streak_one, streak_none, best, total, last, next_reset, checkin_ok, checkin_first, checkin_again, streak_kept, streak_broken, streak_broken_best, reward, reward_gold, reward_none, milestone, milestone_next, week_row, day_done, day_missed, day_today, day_ahead, err_busy, err_signin, pending, history, history_empty, unpublished, aria_streak)
+- hub_scout_text: 34 keys (title, sign_in, intro, button, ready, away, away_for, back, none, report, report_empty, heading, found, found_nothing, saw, saw_nothing, danger_low, danger_mid, danger_high, safe_route, traps, tracks, sent_ok, return_ok, lost, cooldown, err_busy, err_out, err_signin, pending, history, history_empty, unpublished, aria_report)

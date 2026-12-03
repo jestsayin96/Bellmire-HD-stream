@@ -28753,3 +28753,9 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text (C
 - Inn (System 37): ENGINE-READY (inn.gd + KINDS + hub panel H102).
 - Chatbot: !room/!store/!take/!upgrade CLEARED to ship (inn unit landed).
 - Main pushed to origin: 16604810. WORK_PLAN.md synced to all 7 refs.
+
+## C-347 2026-12-02T19:40-06:00 (CONTENT)
+Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. The three C-342 keys already exist in lore_lines.json, so took still-missing systems from SYSTEMS_AUDIT.
+- Added to data/lore_lines.json: hub_bets_text (System 31), hub_retreat_text (System 24), hub_notices_text (System 36), hub_training_text (Systems 14/17), plus _note_c347. Plain copy, tokens for all amounts/times/names, no invented odds, costs or rewards. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when bets, retreat, notices and training panels land. Dead until wired, on purpose. Dead data now 9 keys beyond core (3 C-342 + 2 C-346 + 4 C-347).

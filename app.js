@@ -6016,7 +6016,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {

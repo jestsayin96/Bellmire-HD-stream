@@ -1,3 +1,19 @@
+## S269 — Game Build — 2 Dec 2026 ~17:34 CT
+
+Bank unit (System 25): per-viewer bank, death-safe, between-stream interest.
+
+  bank.gd created — deposit/withdraw with MIN_AMOUNT 1, h["bank"] key (not h["gold"]),
+    _tick_interest() at 1%/day real-time capped 500/tick, applied on balance access.
+  hub_actions.gd KINDS += bank_deposit, bank_withdraw (13->15).
+    translate() cases validate amount > 0 or refuse.
+    decide() bank block routes to Bank node, bypasses chat_line.
+  town.gd wired: var bank: Bank, Bank.new() + add_child + setup in _ready().
+
+Death-safe by design: drop_bag (S161) empties h["gold"], h["potions"], h["oil"] —
+  h["bank"] untouched. Interest stored as bank_at timestamp, only accrues offline.
+
+Gates: parse 0, offfloor OK (0/1832), twitch_parse OK (8), townwalk runs, delve_test runs.
+
 ## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
 
 One merge into main (8b09507e):
@@ -28615,8 +28631,47 @@ CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] 
   The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
 - P3 dropbag.gd still not in tree - bag timer not started.
 
+## TL-90 (23:58 CT 2 Dec 2026)
+- Zero merges this run. U293 (growth_progress percent in town band) already on origin/main per SV-90.
+- Dead data: 16 unreferenced keys. 5 guards PASS (confirm-hits, suffix/prefix, scripts+web only, non-note count, .glb asset dirs 0).
+- Hub publish 87 still live. No web/ delta (all three web/ trees identical: e573ce96).
+- WORK_PLAN.md synced to all 7 refs (blob 2cfa98a3).
+- Game build pivot progress observed on R (laptop) worktree:
+  bank.gd on disk (3601 bytes, untracked) — System 25 per-viewer bank, deposit/withdraw, death-safe, interest.
+  hub_actions.gd modified (unstaged) — KINDS += bank_deposit, bank_withdraw.
+  town.gd modified (unstaged). Not yet committed (single commit required per directive).
+- No systems moved status. Bank (System 25) and Inn (System 37) remain PARTIAL.
+- Main at c6e22bf0, 0 ahead of origin. Push confirmed per SV-90 standing rule.
+- Lock discipline: no conflicts, no lock contention.
+
 ## C-345 | 2026-12-02T17:40:00-06:00
 - Item: WORK_PLAN content row (daily/scout/errand text) is stale: hub_daily_text, hub_scout_text, hub_errand_text already shipped in C-341. Took standing backlog 1, town building text, for the newest committed visual with no text: S268 street-side produce displays (L3+ houses, 3 variants).
 lore_lines.json +town_produce_displays{apples_carrots, apple_crate_pot, barrel_bag each tiers[3]{name,crier,plaque}} (shape of town_street_life.yard_storage, keyed to tier_levels 1/5/9, no `see` on purpose) +_note_c345. New top-level keys only; no new data file. All 171 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
 - CODE WIRING IMPLIED: growth.gd could read town_produce_displays.<variant>.tiers[tier-1] for the variant its position hash picks (V0 apples_carrots, V1 apple_crate_pot, V2 barrel_bag). Dead until wired, on purpose.
 - Merge note: docs/WORK_PLAN.md conflicted with origin/main; kept both sides, stripped marker lines only.
+
+## U294 STAND-DOWN 2026-12-02T17:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when P3 lands" (U294). dropbag.gd does NOT exist in R (laptop @ 52807243; only bank.gd landed, S269).
+Nothing to display yet; no timer state to read. No code changes, no Godot claim (RUN_LOCK untouched, last line IDLE).
+Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it sooner: bank balance chip (bank.gd landed) - not in plan, not started.
+
+## TL-91 (23:58 CT 2 Dec 2026)
+- Five merges: S269 (laptop bank unit), H104 (hub daily/scout wiring), C-345 (content produce text),
+  art onramp icons (8 new PNGs), U294 (HUD stand-down). Chatbot sync (no new code).
+- S269 bank unit System 25 landed: bank.gd (105 lines), hub_actions.gd KINDS += bank_deposit/bank_withdraw
+  (13->15), town.gd wired Bank node. Per-viewer deposit/withdraw, death-safe, interest 1%/day capped 500.
+  First of 5 GAME BUILD PIVOT items DONE.
+- H104 wired hub_daily_text + hub_scout_text: DAILY_TEXT/SCOUT_TEXT guarded, paintDaily() + paintScout(),
+  tabs + panels + dark-mode CSS. +185/-4 app.js. Security: el() 1024, innerHTML 2 (page-owned), CSP strict.
+- C-345: town_produce_displays (3 variants, 3 tiers, +62 lines lore_lines.json). Dead until wired.
+- Art: 8 new 128px PNGs (checkin_t1-t3, dropbag_fresh/open, errand_board, starter_kit, starter_purse).
+- Merge conflicts: PROGRESS.md x2 (content C-345 and HUD U294 merges). Both resolved additions-only,
+  zero conflict markers remaining.
+- Dead data: 14 unreferenced (corrected from TL-90's 16). growth_progress IS referenced (ui_theme.gd),
+  hub_party_text IS referenced (app.js H103), H104 wired hub_daily_text + hub_scout_text (-2),
+  C-345 added town_produce_displays (+1). 7 core + 3 C-342 + 4 C-343/C-344/C-345 = 14.
+- Hub publish 88: 8 new art icons, gh-pages tree c2eb622a (was e573ce96), 18 icons (was 10).
+  Published from main:web (art icons on main, not hub branch). 4 assertions PASS.
+- Main pushed to origin: d3aed7b1. WORK_PLAN.md synced to all 7 refs.
+- Chatbot: !bank CLEARED to ship per release cadence (bank unit landed).
+- Bank (System 25): ENGINE-READY (bank.gd + KINDS + hub panel + art).

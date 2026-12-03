@@ -2976,3 +2976,40 @@ html.watch .rally-healthfill { background: var(--teal, #3aa6a0); }
 html.watch .rally-time { color: var(--gold-lt, #c9a74e); }
 html.watch .rally-st-lost { color: var(--gold-lt, #c9a74e); }
 html.watch .rally-top { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+
+/* ---- Notices panel (H107, System 36) ---- */
+.notice-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.notice-unread { font-size: .92rem; font-weight: 600; color: var(--teal-ink, #1f6f6a); margin: 4px 0; }
+.notice-allread { font-size: .88rem; color: var(--ink-soft); font-style: italic; margin: 4px 0; }
+.notice-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.notice-new { font-weight: 600; }
+.notice-read { color: var(--ink-soft); }
+.notice-kind { font-size: .82rem; font-weight: 600; color: var(--gold-dk, #8a5a0a); margin-right: 4px; }
+.notice-msg { font-size: .88rem; }
+.notice-ago { font-size: .82rem; color: var(--ink-soft); font-style: italic; }
+#noticesStatus { color: var(--ink); font-style: normal; }
+html.watch .notice-card { border-color: rgba(233,214,168,.12); }
+html.watch .notice-unread { color: var(--teal, #3aa6a0); }
+html.watch .notice-kind { color: var(--gold-lt, #c9a74e); }
+
+/* ---- Training panel (H107, Systems 14/17) ---- */
+.train-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.train-here { font-size: .88rem; font-weight: 600; color: var(--teal-ink, #1f6f6a); margin: 4px 0; }
+.train-away { font-size: .88rem; color: var(--ink-soft); font-style: italic; margin: 4px 0; }
+.train-lessons { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.train-list { list-style: none; padding: 0; margin: 4px 0 0; }
+.train-done { color: var(--teal-ink, #1f6f6a); }
+.train-todo { color: var(--ink-soft); }
+.train-kit { margin: 8px 0; padding: 8px 10px; border: 1px dashed var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.train-kit-ready { font-size: .88rem; font-weight: 600; color: var(--gold-dk, #8a5a0a); }
+.train-kit-taken { font-size: .88rem; color: var(--ink-soft); font-style: italic; }
+.train-graduate { font-size: .92rem; font-weight: 600; color: var(--teal-ink, #1f6f6a); margin: 6px 0; }
+.train-grad-hint { font-style: italic; }
+.train-pending { font-style: italic; color: var(--gold-dk, #8a5a0a); }
+#trainStatus { color: var(--ink); font-style: normal; }
+html.watch .train-card { border-color: rgba(233,214,168,.12); }
+html.watch .train-here { color: var(--teal, #3aa6a0); }
+html.watch .train-lessons { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+html.watch .train-done { color: var(--teal, #3aa6a0); }
+html.watch .train-kit { border-color: rgba(233,214,168,.12); }
+html.watch .train-kit-ready { color: var(--gold-lt, #c9a74e); }

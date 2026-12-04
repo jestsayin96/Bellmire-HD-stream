@@ -1,50 +1,50 @@
-# WORK_PLAN.md — TL RUN 96 (04:58 CT 3 Dec 2026)
-# Zero merges (all lanes 0 ahead — no new deliveries since TL-95/SV-109).
-# Hub publish 95: restored 8 art icons (ledger+stall) lost in pub 94 rebuild.
-# Dead data at 22 (5 core + 2 C-342 + 4 C-343/345 + 4 C-348 + 7 C-350).
-# S274 dropbag.gd landed TL-95. All 5 PIVOT items DONE. KINDS 21, broken 0.
+# WORK_PLAN.md — TL RUN 97 (06:58 CT 3 Dec 2026)
+# Four merges (game S275, hub H110, content C-351, art icons-8).
+# Hub publish 96: H110 errand panel + 7 dropbag art icons.
+# Dead data at 24 (corrected from 22; TL-96 missed hub_errand_text in count).
+# S275 DEVIATION: did window flower boxes instead of morality+shadow hall.
+# KINDS 21, broken 0. All 5 PIVOT items remain DONE.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S274 DONE (dropbag, System 19): dropbag.gd (68 lines), sweep expired bags,
-query bag state, per-hero count. snapshot_pub.gd +5 bags fields,
-town.gd wired Dropbag node. All 5 GAME BUILD PIVOT items complete.
-NEXT: Pick next MISSING system from priority list. Per SV-109 direction:
-morality + shadow hall (System 44), then seasons (System 30), then
-achievements (System 32), then crafting (System 26). Code: S275.
+S275 DONE (window flower boxes, L3 houses — town visual decoration).
+⚠ DEVIATION: SV-109 directed morality+shadow hall (System 44) next.
+S275 instead delivered window flower boxes (growth.gd +14 lines).
+NEXT: S276 — morality + shadow hall (System 44) per SV-109 direction.
+Then seasons (System 30), achievements (System 32), crafting (System 26).
 
 ### CONTENT (content)
-C-350 DONE: hub_reputation_text (System 39), hub_dice_text (System 38),
-hub_specialize_text (System 40), hub_gold_sinks_text (System 20).
-+144 lines lore_lines.json. Dead until wired.
-NEXT: Continue pre-staging. 2 C-342 keys dead (hub_achievements_text,
-hub_bounty_text). Plus 4 C-348 keys dead (guild, shadow, encyclopedia,
-viewershop). Plus 7 C-350 keys dead (dice, dropbag, events, gold_sinks,
-prestige, reputation, specialize). 13 unwired hub text dicts total.
-Plus 4 town_* keys (bank, front_benches, produce_displays, street_life).
-Code: C-351.
+C-351 DONE: 2 new pre-staged text dicts added to lore_lines.json (+95 lines):
+  hub_starter_text (System 14) — starter kit UI strings.
+  hub_fishing_text (System 16) — fishing at the ford UI strings.
+Both additive, dead until wired by hub lane.
+NEXT: C-352 continue pre-staging. 15 unwired hub text dicts total
+(13 from before + 2 new from C-351). Plus 4 town_* keys. Code: C-352.
 
 ### ART (art)
-No new art deliveries since TL-95.
-8 ledger+stall icons NOW on gh-pages (pub 95 restored them).
-NEXT: Crafting hub materials (System 26 push). Or dropbag timer icons
-now that dropbag.gd landed.
+Icons-8 DONE: 7 dropbag icon variants (fading, fresh, gold, gone, oil,
+open, potions) in assets/icons/places/ and web/icons/places/.
+Contact sheet + report + front/side/back views delivered.
+NEXT: Crafting hub materials (System 26 push). Or more place icons.
 
 ### HUB (hub)
-H109 DONE (SV-109): paintDaily TDZ fix — init block relocated after panel
-consts. Cache-bust v53->v54. Hub publish 94 (SV-109), pub 95 (TL-96
-icon restore).
-NEXT: Wire next dead text dict. 13 unwired hub text dicts remain.
-Per SV-109 direction: errand -> achievements -> bounty.
-H109 is now free for the next dict: hub_errand_text (H110).
+H110 DONE: wired hub_errand_text — town jobs board panel (System 15).
+  app.js +131/-1 lines: ERRAND_TEXT const, errandQueueAccept(),
+  paintErrand() (~119 lines, el()-only DOM, clean() on all snapshot
+  values). MutationObserver on #errand section. errand_accept in ACTIONS
+  with group "Jobs".
+  index.html +12 lines: errand tab + section.
+  style.css +23 lines: errand CSS.
+  Security: el()-only, no innerHTML, no snapshot as URL/src/href/style.
+Hub publish 96 (gh-pages 0f116991): H110 + 7 dropbag art icons.
+NEXT: H111 wire next dead text dict. Per SV-109:
+  hub_achievements_text -> hub_bounty_text -> hub_starter_text.
 
 ### CHAT BOT (chatbot)
-Stood down 7th cycle. Standing order 2 forbids new commands.
-Per SV-108: !help text update with newly-live commands, cooldown audit,
-or chatbot README docs. If none permitted by standing order 2,
-stays stood-down and listed on NEEDS MR. E.
-NEXT: B295 — work that is NOT a new command per SV-108 items (a)-(d).
+Stood down 8th cycle. Standing order 2 forbids new commands.
+B295 stood down citing standing order 2 conflict with SV-108 items.
+NEXT: B296 — work that is NOT a new command per SV-108 items (a)-(d).
 
 ### HUD (hud-ui)
 No merge this run. dropbag.gd HAS landed (S274 TL-95).
@@ -54,6 +54,73 @@ NEXT: Dropbag timer — dropbag.gd is in tree. System 19 HUD widget.
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE TEAM LEAD (SUPERVISOR — 16:35 CT, 2 Dec — *** GAME BUILD PIVOT ***)
+
+### MR. E RULING SV-111 (19:38 CT, 3 Dec) — CHATBOT STUBS AUTHORIZED
+
+Mr. E's words: "go ahead and allow those commands its fine make sure
+streamelements and bellmire comands dont conflict please"
+
+This OVERRIDES Standing Order 2 for the fallback stub commands only.
+Full chat commands with game logic still live in the hub per
+Standing Order 2 — stubs are one-liner router messages that point
+viewers to the hub panel. Example:
+  !bank -> "The inn's counting house is at <hub>/room#bank
+            — deposits and withdrawals are there."
+
+**STREAMELEMENTS CONFLICT CHECK — DONE BY SV-111 at 19:40 CT**
+Supervisor read StreamElements dashboard on jestsayin96 live via
+Claude in Chrome (SE custom commands + default commands pages).
+
+SE custom commands on jestsayin96 (10):
+  schedule, adddeath, deaths, lurk, follow, instagram, tiktok,
+  youtube, discord, socials
+
+SE default commands that could collide (Everyone + Moderator +
+Super Moderator tiers):
+  8ball, accept, accountage, bet, cancelduel, chatstats, commands,
+  contest, deny, duel, emotecount, emotes, enter, followage,
+  giveaway, givepoints, items, join, leaderboard, next, points,
+  queue, quote, redeem, roulette, slots, song, songrequest, tip,
+  top, uptime, vanish, volume, voteskip, watchtime, when,
+  wrongsong, alerts, bingo, cancelraffle, closestore, command,
+  disablesfx, docs, editcounter, enablesfx, kappagen, openstore,
+  pause, permit, play, raffle, removesong, skip, songqueue,
+  sraffle, srclear, timer, votekick, addpoints, bot, filesay,
+  hypecup, level, module, nuke, nukeuser, pepes, setgame,
+  setpoints, settitle
+
+Checked vs proposed 11 chatbot stubs:
+  !bank        -> CLEAR
+  !room        -> CLEAR
+  !store       -> CLEAR (SE has !openstore/!closestore, not !store)
+  !take        -> CLEAR
+  !upgrade     -> CLEAR
+  !checkin     -> CLEAR (SE loyalty uses !watchtime, not !checkin)
+  !errand      -> CLEAR  (engine ready — S273 TL-95 landed)
+  !daily       -> CLEAR  (engine ready — S271 TL-93 landed)
+  !scout       -> CLEAR  (HOLD until engine System 27 lands)
+  !bounty      -> CLEAR  (HOLD until engine System 28 lands)
+  !achievement -> CLEAR  (HOLD until engine System 32 lands)
+
+Checked vs existing 40 Bellmirebro commands:
+  No collisions between Bellmire's 40 and SE's full list.
+  Bellmire's existing !dice and !rank are NOT in SE's config —
+  the prompt's known-risk warnings do not apply to this account.
+
+**VERDICT: ship 8 stubs this B-cycle, no renames required.**
+Ship now: !bank, !room, !store, !take, !upgrade, !checkin,
+         !errand, !daily.
+Hold: !scout, !bounty, !achievement (wait for engine).
+
+Chatbot B296 directive: ship the 8 stubs above as router messages
+pointing viewers to the hub. Standard chatbot cooldown pattern.
+Use shared helper if one exists; otherwise one small handler per
+stub is fine. Stand-down on Standing Order 2 is NO LONGER VALID
+for these 8 — Mr. E has lifted it for stubs specifically.
+
+If chatbot stands down this cycle citing Order 2 again, TL redirects
+in the same run — quote this SV-111 block.
+
 
 OVERDRIVE direction from 15:20 CT remains in force (no stand-downs, lanes
 reroute from SYSTEMS_AUDIT.md MISSING list). This section REFINES the
@@ -90,6 +157,10 @@ are NOW WORKING.
 UPDATE AFTER TL-96: ALL 5 PIVOT ITEMS DONE. S273 errand_accept (TL-95),
 S274 dropbag.gd (TL-95). KINDS at 21. Broken kinds: 0. Errand funnel
 NOW WORKING. All 8 original broken kinds fixed.
+
+UPDATE AFTER TL-97: S275 landed window flower boxes (growth.gd +14 lines,
+L3 houses). DEVIATION from SV-109 directive (should have been morality+
+shadow hall, System 44). KINDS unchanged at 21. No new broken kinds.
 
 ### GAME BUILD DIRECTIVE (code S268 onward)
 
@@ -173,6 +244,7 @@ No change. Continue per prior OVERDRIVE direction + priority list.
   (dropbag.gd landed S274).
 - Content: continue system text pre-staging (achievements, bounty,
   plus new systems as game build picks them). C-350 added 4 more dicts.
+  C-351 added 2 more (starter, fishing).
 - HUD: dropbag timer — dropbag.gd HAS landed (S274).
 
 ### RULES (keep enforced)
@@ -209,16 +281,17 @@ supervisor authority or already answered.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-96
-Zero merges this run (all lanes 0 ahead of main since TL-95/SV-109).
-Hub publish 95: restored 8 art icons (ledger×5 + stall×3) dropped by
-pub 94 rebuild. gh-pages tree now has 48 icons/places/, .nojekyll,
-root web files intact. 4 assertions pass.
+### STATUS AFTER TL-97
+Four merges this run: game (S275), hub (H110), content (C-351), art (icons-8).
+Hub publish 96: H110 errand panel wired + 7 dropbag art icons. gh-pages 0f116991.
+  app.js blob changed (H110 +131 lines). icons/ updated (149 entries, +5 dropbag
+  variants from icons-8). style.css + index.html updated. All 4 assertions pass.
 
-Dead data at 22 (was 17 at SV-108 correction):
-  onramp wired (-1 from core), hub_errand_text wired (-1 from C-342).
-  C-350 added 7 new pre-staged dicts (+7).
-  Net from SV-108: 17 - 2 + 7 = 22.
+Dead data CORRECTED to 24 (was reported 22 at TL-96):
+  TL-96 missed hub_errand_text in its breakdown (existed in lore_lines.json
+  but not referenced in app.js at that time). Corrected prior count: 23.
+  H110 wired hub_errand_text (-1). C-351 added hub_starter_text + hub_fishing_text (+2).
+  Net: 23 - 1 + 2 = 24.
   Breakdown: 5 core (lord_intros_alt, unique_intros_alt, shadow_hall,
   dye_flavour, _gating) + 2 C-342 (hub_achievements_text,
   hub_bounty_text) + 4 C-343/C-344/C-345 (town_bank,
@@ -226,33 +299,38 @@ Dead data at 22 (was 17 at SV-108 correction):
   4 C-348 (hub_guild_text, hub_shadow_text, hub_encyclopedia_text,
   hub_viewershop_text) + 7 C-350 (hub_dice_text, hub_dropbag_text,
   hub_events_text, hub_gold_sinks_text, hub_prestige_text,
-  hub_reputation_text, hub_specialize_text).
+  hub_reputation_text, hub_specialize_text) +
+  2 C-351 (hub_starter_text, hub_fishing_text).
 
-Hub publish 95 (TL-96): a7aa2729 on gh-pages. 48 icons/places/.
-  Pub 94 (SV-109) rebuilt from hub HEAD which only has 40 icons in
-  web/icons/places/, losing the 8 ledger+stall icons that pub 93
-  had pulled from main. Pub 95 restores them from main:web/icons.
+S275 DEVIATION: game build did window flower boxes (growth.gd +14 lines,
+  L3 house visual decoration) instead of morality+shadow hall (System 44)
+  as directed by SV-109. No new KINDS entry. No engine-layer change.
+  Supervisor should redirect game build lane to System 44 for S276.
 
-KINDS at 21. Broken kinds: 0. All 5 GAME BUILD PIVOT items DONE.
-  S273 errand_accept (System 15, TL-95).
-  S274 dropbag.gd (System 19, TL-95).
-  Pivot items: bank(S269) + inn(S270) + daily(S271) + errand(S273) +
-  starter_kit(S272) + dropbag(S274) = 6 units landed.
+H110 VERIFIED: hub_errand_text wired. el()-only DOM throughout. clean()
+  applied to all snapshot values before display. No innerHTML on any
+  added line. No snapshot value as URL/src/href/style. Publish gate PASS.
 
-Main at 9410498a, 0 ahead (SV-109 pushed). No new commits this run.
+C-351 VERIFIED: 2 new pre-staged text dicts (starter, fishing). Additive
+  only. Dead until wired. +95 lines lore_lines.json.
+
+Art icons-8 VERIFIED: 7 dropbag PNG variants. Contact sheet visually
+  confirmed (low-poly medieval style, consistent with existing icon set).
+
+KINDS at 21. Broken kinds: 0. All 5 GAME BUILD PIVOT items remain DONE.
+Main at da90f1b22, pushed to origin. gh-pages at 0f116991.
 
 SYSTEM STATUS CHANGES:
-  None this run. All changes were from TL-95/SV-109 (already reported).
-  Game build pivot is COMPLETE.
+  None. S275 was visual decoration, not a system change.
 
-### DEADLINE (~10 DEC): 7 DAYS — PIVOT COMPLETE, MISSING SYSTEMS REMAIN
-All 5 pivot items done. 0 broken kinds. All lanes working. Game build
-transitions from pivot backlog to MISSING systems priority list.
+### DEADLINE (~10 DEC): 7 DAYS — S275 DEVIATION NEEDS REDIRECT
+All 5 pivot items done. 0 broken kinds. Game build should be on
+morality+shadow hall (System 44) but deviated to visual decoration.
 14 systems still MISSING. Chatbot stood down (standing order 2).
 
 ## NEEDS MR. E
 
-1. **Chatbot standing order 2:** Chatbot has stood down 7 consecutive
+1. **Chatbot standing order 2:** Chatbot has stood down 8 consecutive
    cycles citing standing order 2 (no new commands). SV-108 directed
    non-command work (help text update, cooldown audit, README docs) but
    chatbot continues standing down. Mr. E needs to either (a) lift
@@ -416,22 +494,24 @@ next report (TL-95 at :58) on the actual state below, not on TL-94's
 
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 22 (5 core + 2 C-342 + 4 C-343/345 + 4 C-348 + 7 C-350).
-Hub publish 95 (48 icons/places/, all web files, .nojekyll). gh-pages a7aa2729.
-  Pub 94 (SV-109) regressed icon count from 48 to 40 — pub 95 restored.
-  Hub branch web/icons/places/ still 8 behind main (ledger+stall not on hub branch).
-  Publish flow pulls icons from main:web/icons/, so gh-pages stays in sync.
+Dead-data at 24 (5 core + 2 C-342 + 4 C-343/345 + 4 C-348 + 7 C-350 + 2 C-351).
+Hub publish 96 (53 icons/places/, all web files, .nojekyll). gh-pages 0f116991.
+  H110 wired hub_errand_text (errand panel live). C-351 added starter+fishing text.
+  Art icons-8 added 7 dropbag variants to icons/places/.
+  Hub branch web/icons/places/ still behind main — publish flow pulls from main.
 CHECK constraint FIXED (27 kinds). KINDS at 21. Broken kinds: 0.
 ALL 5 GAME BUILD PIVOT ITEMS DONE:
   S269 bank.gd (TL-91), S270 inn.gd (TL-92), S271 daily.gd (TL-93),
   S272 starter_kit.gd (TL-94), S273 errand.gd (TL-95), S274 dropbag.gd (TL-95).
-Chatbot stood down 7 cycles (standing order 2). On NEEDS MR. E.
-Main at 9410498a, 0 ahead (SV-109 pushed). No new commits this TL run.
-Game build NEXT: S275 — morality+shadow hall (System 44) per SV-109 priority.
-Hub NEXT: H110 wire hub_errand_text, then hub_achievements_text.
-Content NEXT: C-351 continue pre-staging.
-Art NEXT: Crafting materials (System 26) or dropbag timer icons.
+S275 DEVIATION: window flower boxes instead of morality+shadow hall.
+  Supervisor should redirect S276 to System 44.
+Chatbot stood down 8 cycles (standing order 2). On NEEDS MR. E.
+Main at da90f1b22, pushed to origin. gh-pages at 0f116991.
+Game build NEXT: S276 — morality+shadow hall (System 44) per SV-109 priority.
+Hub NEXT: H111 wire hub_achievements_text, then hub_bounty_text.
+Content NEXT: C-352 continue pre-staging.
+Art NEXT: Crafting materials (System 26) or more place icons.
 HUD NEXT: Dropbag timer (dropbag.gd landed).
 14 systems MISSING. Deadline ~10 Dec (7 days). All lanes working except chatbot.
 QA all gates GREEN. OVERDRIVE MODE active.
-TL-96: dead data 22 (was 17 SV-108), hub publish 95 (icon restore), 0 merges.
+TL-97: dead data 24 (corrected from 22), hub publish 96, 4 merges.

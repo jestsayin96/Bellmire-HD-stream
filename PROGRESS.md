@@ -29405,3 +29405,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added:** +24 plain crier lines (2 per pool, max 72 chars) to data/lore_lines.json under town_scaffolds.kinds.<kind>.{up,down}. Each pool is now 4 lines. Spliced in, not re-serialised.
 **Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new keys, so dead data unchanged. No new data file.
 **READ BY:** growth.gd scaffold lines already pick from these arrays; no code wiring implied.
+
+## C-370 - 2:40 CT, 4 Dec 2026 - landmark event _alt variants
+**TAKE THIS NEXT gave:** CONTENT row, C-370 (thicken thin pools, town_* lore). Took the single-line landmark_events pools.
+**Added:** +17 plain crier/plaque entries in data/lore_lines.json under town_buildings.landmark_events.landmarks: to_2_alt and to_3_alt for hall, chapel, barracks, market_hall, inn, granary, watermill, sawmill, and windmill.to_3_alt. Same pattern as windmill.to_2_alt. Plus _note_c370. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new pool keys, dead data unchanged. No new data file.
+**READ BY:** nothing yet. Code wiring implied: growth.gd could pick to_N or to_N_alt at random when a landmark steps up (as delve.gd does with _alt pools).

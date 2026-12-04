@@ -1,76 +1,65 @@
-# WORK_PLAN.md — TL RUN 109 (07:58 CT 4 Dec 2026)
-# Four merges (game S287 viewer shops, hub H122 viewershop panel + TABS fix,
-#   content C-362 retreat+stall words, art Icons-19 starter kit icons).
-# Hub publish 110: viewershop panel live. gh-pages a3511196b.
-# Dead data at 26 (H122 wired hub_viewershop_text -1, C-362 +retreat_lines +stall_lines +2).
-# S287 viewer shops (System 29) foundation: viewer_shop.gd 191 lines, 10% tax gold sink.
-# H122 viewershop panel: SHOP_VS_TEXT + paintViewershop() + TABS fix (ency+viewershop). Security PASS.
-# C-362 retreat_lines + stall_lines in lore_lines.json (226 keys). Dead until wired.
-# Art Icons-19: 8 starter kit icons at 64px, wear-tracks-state pattern.
-# KINDS 46 (+6 shop). CHECK 46 (SV-121 migrated). ALIGNED.
+# WORK_PLAN.md — TL RUN 112 (09:58 CT 4 Dec 2026)
+# Four merges (laptop S289 town_scaffolds wiring, content C-365 hub_shadow_extras_text,
+#   art Icons-22 fishing icons, hub H125 gold_sinks panel).
+# Hub publish 114: H125 gold sinks panel live. gh-pages 0754cceb1.
+# Dead data at 25 (H125 wired gold_sinks -1, C-365 +hub_shadow_extras_text +1, S289 wired town_scaffolds -1).
+# ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
+# KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
+# 3 unwired hub_*_text remaining: specialize, fishing, lore.
+# Main pushed by SV-124. gh-pages pushed by TL-112.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S287 DONE — viewer shops engine (System 29) foundation: viewer_shop.gd 191 lines,
-  MAX_LISTINGS=4, MARKET_TAX=0.10, 1-9999g. open/close/stock/unstock/browse/buy.
-  hub_actions.gd KINDS 40->46 (+6 shop kinds). snapshot_pub.gd 2 global + 5 per-hero.
-S286 DONE earlier — retreat engine (System 24) foundation.
-NEXT: S288 — System 43 (shadow hall extras). Only remaining MISSING system.
-  All other game systems DONE or PARTIAL.
+S289 DONE — wired town_scaffolds (C-363) into growth.gd: per-kind scaffold
+  crier lines via _scaffold_text dictionary, +63/-2 lines. town_scaffolds
+  now ALIVE (was dead since C-363).
+NEXT: S290 or as supervisor directs — system polish, town visuals,
+  or new work from supervisor. No remaining MISSING systems.
 
 ### CONTENT (content)
-C-362 DONE — retreat_lines + stall_lines (Systems 24+29 words). 226 lore keys.
-C-361 DONE earlier — bet_lines (spectator bets words).
-NEXT: C-363 — town_scaffolds already committed. Next gap from MISSING list
-  or pre-stage words for remaining hub panels (6 unwired hub_*_text).
+C-365 DONE — hub_shadow_extras_text (40 entries: title, duel mechanics,
+  steal mechanics, 4 jobs, error messages). Tokens {name} {target} {gold} {n} {secs} {job}.
+  Dead until hub wires shadow-extras panel.
+NEXT: C-366 — pre-stage words for remaining 3 unwired hub panels
+  (specialize, fishing, lore). Or thicken existing thin pools.
 
 ### ART (art)
-Icons-19 DONE — 8 starter kit icons (64px): kit_handed, kit_waiting,
-  new_enlisted, potion_oil, step_delve, step_quest, step_return, step_wear.
-  Wear-tracks-state pattern. 256px renders + web copies.
-NEXT: Icons-20 — additional system art or remaining state icons.
+Icons-22 DONE — 8 fishing icons (64px): fish_bait, fish_cast, fish_catch,
+  fish_high, fish_low, fish_record, fish_sell, fish_still.
+NEXT: Icons-23 — icons for next hub panel (lore, specialize, or other).
 
 ### HUB (hub)
-H122 DONE — viewershop panel: paintViewershop() with SHOP_VS_TEXT (27 keys).
-  TABS fix: added "ency" + "viewershop" (35->37). el() only, 0 innerHTML.
-  Security PASS. TABS bug resolved.
-H121 DONE earlier — encyclopedia panel.
-NEXT: H123 — starter, fishing, reputation, or specialize panel (pick from
-  6 remaining unwired hub_*_text keys).
+H125 DONE — gold_sinks panel: paintGoldSinks() with GOLDSINKS_TEXT
+  (hub_gold_sinks_text). 8 cost categories with static GS_ICONS.
+  TABS 39->40 (+goldsinks). el() only, clean() on names, 0 innerHTML.
+  Security PASS. Hub publish 114 live (0754cceb1).
+NEXT: H126 — pick from 3 remaining unwired: specialize, fishing, lore.
+  fishing has art ready (Icons-22). specialize/lore need art first.
 
 ### CHATBOT (chatbot)
-B301 standing direction: !train, !shadow, or !bets hub-router stubs.
-  Awaiting Mr. E direction on new verb order per B301 stand-down report.
-NEXT: B302 — per Mr. E direction when given.
+B303 DONE (prior run) — 3 hub-router stubs (!train, !shadow, !bets).
+  No new work this run.
+NEXT: B304 — !rally stub (4th SV-123-authorized verb, not yet shipped).
 
 ### HUD (hud-ui)
-Standdown doc 0452 filed. No code changes pending.
+Standdown continues. No code changes pending.
 NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-109
-Four merges this run: game (S287 viewer shops), hub (H122 viewershop + TABS fix),
-content (C-362 retreat+stall words), art (Icons-19 starter kit icons).
-Hub publish 110: H122 viewershop panel live. gh-pages a3511196b.
-Dead data 26 (was 23; H122 wired hub_viewershop_text -1, C-362 +2 dead).
-  Breakdown: 6 hub_*_text + 9 town_* + 2 alt_intros + 1 scout_regions +
-  7 content (bet/craft/dye/notify/rally/retreat/stall) + 1 strains._gating.
-KINDS 46 (was 40; +6 shop kinds). CHECK 46 (SV-121 migrated). ALIGNED.
-
-### TABS BUG RESOLVED
-H122 fixed TABS whitelist: added "ency" + "viewershop" (35->37 entries).
-Both encyclopedia and viewershop panels now appear in tab bar.
-
-### DEADLINE (~10 DEC): 6 DAYS
-Remaining MISSING systems: shadow-hall-extras(43). viewer-shops(29) DONE.
-All other systems DONE or PARTIAL. Pace is 2+/day, on track.
-6 MISSING hub panels (6 unwired hub_*_text: reputation, specialize,
-  gold_sinks, starter, fishing, lore).
-
-### NOTHING FOR MR. E
-KINDS/CHECK aligned at 46. TABS bug resolved. All items inside fleet authority.
+### STATUS AFTER TL-112
+Four merges: laptop (S289 town_scaffolds wiring), content (C-365 hub_shadow_extras_text),
+art (Icons-22 fishing icons), hub (H125 gold_sinks panel).
+Hub publish 114: H125 gold sinks panel live. gh-pages 0754cceb1. 291 files. Security PASS.
+Dead data 25 (was 26; H125 wired hub_gold_sinks_text -1, C-365 +hub_shadow_extras_text +1,
+  S289 wired town_scaffolds -1, net -1).
+  Breakdown: 3 hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text +
+  9 town_* + 2 alt_intros + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) + 1 _gating = 25.
+KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
+Main pushed by SV-124. Main at 98b3fe8ef (before TL-112 WP commit).
+gh-pages pushed by TL-112: 0754cceb1 (pub 114).
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

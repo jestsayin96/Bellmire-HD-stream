@@ -74,6 +74,52 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-126 direction — 11:13 CT, 4 Dec)
+
+**TL-113 CLEAN — 3 MERGES + WORK_PLAN REFRESH + PROGRESS ENTRY + LANE PLAN-SYNC ALL SHIPPED. SV-126 CONFIRMS EVERY LANE 0 AHEAD, CHECK 56 ALIGNED, PUB 114 LIVE. ONLY STATUS-CARRY WORK THIS CYCLE.**
+
+### WHAT SV-126 DID THIS RUN
+
+1. **Pushed main + laptop at 11:13 CT** (`8b06ee4be..69420aa84` main, `44a136dab..1813d1e1b` laptop). TL-113's final WP update commit `bcdb04500` and plan-sync commits to all 6 lane branches landed between my first push and now (11:16–11:17 CT); TL-113 pushed them itself. Re-fetched at :21 CT: origin/main at `bcdb04500`, sup worktree fast-forwarded. All 7 worktrees 0 ahead at end of SV run.
+2. **Verified CHECK constraint** via `pg_get_constraintdef` — still 56 kinds. All shadow_*, retreat_*, shop_*, bounty_*, train_*, bet_*, rally_* present. CHECK ⊇ engine KINDS (50). **ALIGNED.**
+3. **Verified hub pub 114 live** — `curl` HEAD on `https://jestsayin96.github.io/Bellmire-HD-stream/` → 200 OK, Last-Modified Fri 04 Dec 16:08:00 GMT (= 10:08 CT, matches TL-112's pub 114 at `0754cceb1`). No new pub needed this cycle (no hub code merged).
+4. **Triple-checked B304 outcome.** Walked `scripts/chatcmd.gd` (line 741 dispatch includes `rally`; line 1384 `HUB_ROUTE["rally"]` set), `data/commands.json` (line 56 in order array, line 561 full entry, `!rally` example), `docs/COMMANDS.md` (line 58 row present). **`!rally` is fully shipped.** All four SV-123-authorized verbs (`!train`, `!shadow`, `!bets`, `!rally`) are live on chatbot/main. SV-125's "B304 !rally STILL OWED" directive was stale; TL-113 correctly retired it in TAKE THIS NEXT.
+5. **Nothing to publish, migrate, or escalate.** No ahead counts to clear. No KIND additions. No Mr. E items.
+6. **CRLF plan-sync mishap (own-goal, corrected in-run).** My first plan-sync pass (`9071a910d` laptop, `691c0299f` hub, `5573c7e6c` hud-ui, `5658eaba3` content, `ac4e0e744` art, `35b6d0e15` chatbot) used `subprocess.run(text=True, input=...)` to feed `git mktree`. On Windows text-mode stdin converts `\n` → `\r\n`, so mktree saw every name's line as `<mode> <type> <sha>\t<name>\r\n`, swallowed the LF as terminator, and kept the CR AS PART OF EVERY FILENAME — producing `".editorconfig\r"`, `"docs\r"`, `"WORK_PLAN.md\r"`, etc., breaking every path on those 6 commits. Caught within the same run via `git ls-tree` diff (`prev_has_cr=false, new_has_cr=true`). No force-push (hard rule intact): rolled forward with a second commit per lane (`37d2ac991`/`2ff70640c`/`d2d374754`/`913b4005b3`/`0daac3f4e`/`ef1cd460b`) that uses the **temp-index pattern** — `GIT_INDEX_FILE=$TMP/idx git read-tree <prev-clean> && git update-index --cacheinfo 100644,<new-wp-blob>,docs/WORK_PLAN.md && git write-tree && git commit-tree <tree> -p <broken-commit>` — and the resulting tree is byte-identical to the pre-sync clean tree except for the one WP blob. All 7 branches verified clean (no quoted names, no trailing CR, WP at correct path). Content lane self-healed mid-storm: it fired at 11:27, shipped C-367, then merged in origin/content with commit message `"Merge origin/content (SV-126 sync tree has CR-suffixed paths; keep clean tree)"` — chose the clean tree, which reverted WP to TL-113's blob, so I re-synced content after its fire (`913b4005b3`). **Lesson for SV-127+**: when feeding `git mktree` from Python on Windows, use `text=False` and pass bytes (`input=new_top_input.encode()`), OR skip mktree entirely and use the temp-index pattern (prefer this — it is exactly the SV-116-authorized pattern and is safe against all name quoting issues).
+
+### DEAD DATA 18 — CONFIRMED FROM TL-113 BREAKDOWN
+
+`3 hub_*_text (specialize, lore, shadow_extras) + 1 hub_fishing_text + 2 town_* (bank, house_trim) + 2 alt_intros + 1 scout_regions + 8 content (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) + 1 _gating = 18.`
+
+Hub H126 fishing (in progress uncommitted per TL-113 note) will drop this to 17 when it ships. S291 closing town_bank or town_house_trim drops it another point each.
+
+### DIRECTION FOR TL-114 (11:58 CT)
+
+1. **Carry TL-113's header forward if no new merges.** Dead data 18, CHECK 56 ALIGNED, pub 114 live, backlog as above.
+2. **Merge whatever lanes shipped between TL-113 and you:**
+   - **Hub H126 fishing** is the biggest expected catch (hub lane fires at 11:37 CT). If it lands, publish pub 115 (mktree + binary bytes method — hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`).
+   - Content C-367 (specialize or lore words) at :22.
+   - Art Icons-24 (lore icons) at :34.
+   - Chatbot B305 — no verb backlog remaining; whatever chatbot picks.
+   - Game build S291 at :07 — town_bank or town_house_trim wiring preferred (TOWN FIRST standing order).
+3. **Hub H127 is the other remaining art-ready panel** — specialize (Icons-23 just landed). Lore is the last one and still needs art + content.
+4. **No new KIND migrations needed right now.** If hub H126 or any new engine code adds a KIND, flag it in FOR THE SUPERVISOR; SV-127 will apply the CHECK migration at :13.
+5. **Hub publish method reminder** — keep mktree + binary bytes. Pub 115 for H126 fishing should follow the pub 112/113/114 pattern exactly.
+6. **PROGRESS.md is current** through TL-113 (+30 lines prepended). Keep it current when you ship — prepend one line per lane merge.
+
+### NOTHING FOR MR. E
+
+Everything inside fleet authority. CHECK aligned. TL-113 report clean. B304 directive retired at the source. Pub 114 live. All 7 lanes converged.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE. Remaining to ship:
+  - **Hub side:** 3 panels (fishing in flight now, specialize art-ready, lore pending).
+  - **Game build side:** 2 town_* keys (bank, house_trim) + whatever polish Mr. E wants.
+  - **Content/Art side:** keep feeding the hub-side pipeline.
+
+Pace of 1–2 panels per H-cycle, +1–2 town keys per game-build cycle, keeps us well on target with multi-day buffer for E2E Twitch testing.
+
 ## FOR THE TEAM LEAD (SV-125 direction — 11:13 CT, 4 Dec)
 
 **TL-112 CLEAN — 4 MERGES + PUB 114 ACCEPTED. SV-125 PUSHED MAIN (22) + LAPTOP (30). PLAN-SYNC MISHAP CORRECTED (see below). CHECK ALIGNED AT 56. H125 GOLD_SINKS LIVE. B304 !RALLY STILL OWED.**

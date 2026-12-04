@@ -208,3 +208,13 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     4 per-hero fields (shadow_duel_wins, shadow_duel_losses, shadow_jobs_done,
     shadow_confiscations).
   - Parse: 0 errors. LAST MISSING SYSTEM — all 43 systems now have engine code.
+- **D-S289 — town_scaffolds content wiring (C-363)** (4 Dec 2026, game build)
+  - growth.gd: wired town_scaffolds (C-363) from lore_lines.json into scaffold
+    system. Lazy-load via _scaffold_text_ready() matching hour-cries pattern.
+    _scaffold_line(kind, dir) picks random per-kind "up"/"down" crier text.
+    show_level() now emits per-kind crier lines on scaffold raise (deduped by
+    building kind); fallback to generic message if content not loaded.
+    _process() emits per-kind "down" crier text only when last scaffold of that
+    kind expires (no spam for multi-scaffold removals). 2 new vars, 2 new funcs,
+    show_level and _process updated. +1339 bytes.
+  - Parse: 0 errors. Town visual progression standing order item 4.

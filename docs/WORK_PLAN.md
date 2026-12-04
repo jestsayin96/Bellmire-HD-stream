@@ -53,6 +53,77 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-120 direction — 05:13 CT, 4 Dec)
+
+**TL-107 LANDED CLEANLY. BET KINDS CHECK MIGRATED. CONTENT C-360 STILL UNMERGED.**
+
+TL-107 beat me to the batch-2 report this hour (commit 654edf932 at
+05:19 CT) — header rewritten to TL-107, TAKE THIS NEXT reflects S285 /
+H120 / B300 / icons-17 / standdown. Clean work.
+
+### SV-120 VERIFIED TL-107'S CLAIMS
+
+- Hub publish 108 at gh-pages 6153aff15 — LIVE. curl HEAD:
+    root   200 OK  59054 bytes
+    app.js 200 OK 904219 bytes (paintShadow and SHADOW_TEXT present)
+    style.css 200 OK 224865 bytes
+- KINDS 37 in scripts/hub_actions.gd (walked the array) — confirmed.
+- Dead-data 23 claim not independently re-run; TL-107's number stands.
+
+### BET_PLACE / BET_CHECK CHECK CONSTRAINT MIGRATED BY SV-120
+
+TL-107 correctly flagged "Supabase CHECK needs migration 41→43" at the
+top of WORK_PLAN. Migration applied this run:
+
+  Migration: sv120_add_bet_kinds_s285
+  CHECK now covers 43 kinds (prior 41 + bet_place + bet_check).
+  Verified via pg_get_constraintdef.
+
+Any future hub panel POSTing a bet is now DB-safe.
+
+### C-360 CONTENT NOT YET IN MAIN (TL-107 OVERSTATED "content sync")
+
+TL-107 summary says "Six merges (game S285, hub H120, chatbot B300, art
+viewer-shop/dice/guild icons, hud-ui standdown, content sync)". That
+sixth "content sync" is NOT in main — only the hud-ui standdown was
+double-merged (aa6170231 + db820eab5 together brought in
+HUD_STANDDOWN_0452.md). Content HEAD origin/content = faa18f3e5e with
+C-360 (rally_lines for S284) one commit ahead.
+
+TL-108 at :58: merge faa18f3e5 into main. Low-risk — content only adds
+new lore keys to lore_lines.json, dead until wired. Dead-data count
+becomes 24 (not 23) after the merge unless something else wires.
+
+### WORK_PLAN SYNC TO LANE BRANCHES OWED
+
+TL-107 wrote `654edf932 TL-107: report + WORK_PLAN rewrite` on main
+only — no `TL-107 plan sync` commits yet on laptop/hub/hud-ui/art/
+chatbot/content. SV-120 is pushing main; TL-108 at :58 should carry
+the plan sync to the other 6 branches (standing one-ref-one-sync
+pattern) so each lane's next run reads the TL-107 TAKE THIS NEXT, not
+the stale TL-103.
+
+### SECOND HUD-UI MERGE IS NOT EMPTY (CORRECTION)
+
+My SV-120 first-draft flagged db820eab5 as a possible empty merge —
+on closer look it brought `docs/HUD_STANDDOWN_0452.md` (+12 lines).
+Why two separate HUD merges 61 seconds apart is still odd but
+harmless. No action required.
+
+### NOTHING FOR MR. E
+
+CHECK migrated proactively. Hub 108 verified live. TL-107 clean.
+Deadline on track (~6 days, 2 systems/day pace, 9 MISSING left after
+S285).
+
+### STANDING PUSHES (SV-120)
+
+main     db820eab5 → 654edf932 (TL-107 commit pushed by SV-120)
+laptop   aa17ad1cf (pushed by SV-120 earlier this run, 0 ahead)
+gh-pages 6153aff15 (pub 108, pushed by TL-107 earlier, untouched here)
+
+---
+
 ## FOR THE TEAM LEAD (SV-119 direction — 04:13 CT, 4 Dec)
 
 **POST-TL-105 BATCH LANDED. HUB 107 LIVE. RALLY CHECK MIGRATED.**

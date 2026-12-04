@@ -1,7 +1,7 @@
 # WORK_PLAN.md — TL RUN 97 (06:58 CT 3 Dec 2026)
 # Four merges (game S275, hub H110, content C-351, art icons-8).
 # Hub publish 96: H110 errand panel + 7 dropbag art icons.
-# Dead data at 24 (corrected from 22; TL-96 missed hub_errand_text in count).
+# Dead data at 25 (H111 wired hub_achievements_text).
 # S275 DEVIATION: did window flower boxes instead of morality+shadow hall.
 # KINDS 21, broken 0. All 5 PIVOT items remain DONE.
 
@@ -38,8 +38,9 @@ H110 DONE: wired hub_errand_text — town jobs board panel (System 15).
   style.css +23 lines: errand CSS.
   Security: el()-only, no innerHTML, no snapshot as URL/src/href/style.
 Hub publish 96 (gh-pages 0f116991): H110 + 7 dropbag art icons.
-NEXT: H111 wire next dead text dict. Per SV-109:
-  hub_achievements_text -> hub_bounty_text -> hub_starter_text.
+DONE: H111 wired hub_achievements_text (Deeds panel, System 32, 30 keys).
+  Read-only tab + panel: title, earned/locked rows, filters, recent deeds.
+  NEXT: H112 wire hub_bounty_text -> hub_starter_text.
 
 ### CHAT BOT (chatbot)
 Stood down 8th cycle. Standing order 2 forbids new commands.

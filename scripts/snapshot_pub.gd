@@ -204,6 +204,7 @@ func build_payload() -> Dictionary:
     out["quest_board"] = _quest_board_block()  # S220: quest board rotation
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     out["errand_board"] = _errand_board_block()  # S273: errand board rotation
+    out["bounty_board"] = _bounty_board_block()  # S281: bounty board rotation
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -309,6 +310,15 @@ const ROLL_TIERS := ["crit", "good", "mixed", "bad", "fumble"]
 ## ADDITIVE - an empty array until a viewer rolls, and the hub shows its honest empty state.
 ## by/what/result/cost are W1a-cleaned (control chars stripped, capped); tier is only ever
 ## one of the five words the hub's TIER_ALIAS whitelists.
+# ---------------------------------------------------------------- S281 the bounty board
+
+## S281 (additive): the bounty board block for the hub. Rotates daily.
+func _bounty_board_block() -> Array[Dictionary]:
+    var _bn: Node = town.get_node("Bounty") if town and town.has_node("Bounty") else null
+    if _bn == null:
+        return []
+    return _bn.board_snapshot()
+
 func _rolls() -> Array:
     var out: Array = []
     var src = town.get("viewer_rolls") if town else null
@@ -962,6 +972,23 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["scout_time_left"] = 0
         row["scout_done"] = false
         row["scout_cooldown"] = 0
+    # S281 (additive): bounty stats for the hub Bounty panel.
+    var _bn: Node = town.get_node("Bounty") if town and town.has_node("Bounty") else null
+    if _bn:
+        var _bd: Dictionary = _bn.hero_snapshot(id)
+        row["bounty_total"] = _bd.get("bounty_total", 0)
+        row["bounty_active"] = _bd.get("bounty_active", "")
+        row["bounty_name"] = _bd.get("bounty_name", "")
+        row["bounty_progress"] = _bd.get("bounty_progress", 0)
+        row["bounty_target"] = _bd.get("bounty_target", 0)
+        row["bounty_done"] = _bd.get("bounty_done", false)
+    else:
+        row["bounty_total"] = 0
+        row["bounty_active"] = ""
+        row["bounty_name"] = ""
+        row["bounty_progress"] = 0
+        row["bounty_target"] = 0
+        row["bounty_done"] = false
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

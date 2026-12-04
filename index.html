@@ -239,6 +239,7 @@
     <button type="button" role="tab" id="tab-ency"      data-tab="ency"      aria-controls="ency"      aria-selected="false" tabindex="-1">Encyclopedia</button>
             <button role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
     <button type="button" role="tab" id="tab-starter" data-tab="starter" aria-controls="starter" aria-selected="false" tabindex="-1">Starter Kit</button>
+    <button type="button" role="tab" id="tab-goldsinks" data-tab="goldsinks" aria-controls="goldsinks" aria-selected="false" tabindex="-1">Gold Sinks</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -735,6 +736,16 @@
         <p id="reputationStatus" class="panel-note"></p>
       </header>
       <div id="reputationBody" class="panel-body"></div>
+    </section>
+
+    <!-- H125: Gold Sinks panel (read-only cost breakdown).
+         Reads hero.gold_sinks dict from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="goldsinks" role="tabpanel" aria-labelledby="tab-goldsinks" hidden>
+      <header class="panel-head">
+        <h2>Where Gold Goes</h2>
+        <p id="goldsinksStatus" class="panel-note"></p>
+      </header>
+      <div id="goldsinksBody" class="panel-body"></div>
     </section>
 
                                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->

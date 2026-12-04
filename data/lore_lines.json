@@ -26134,5 +26134,90 @@
       "limits": "Bets run from {min} to {max} gold."
     }
   },
-  "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
+  "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
+  "retreat_lines": {
+    "_note": "C-362 / System 24 (retreat.gd, S286): in-game words for the viewer-called retreat. retreat.gd returns bare English strings and has no crier text; hub_retreat_text (C-346) is the hub panel. paid = fee taken, tokens {name} {gold}; called = crier line when the party turns back, token {name}; home = band reaches town; cancelled = viewer withdrew; replies = plain text per engine case (not_in_scar, cooldown, too_early, broke, none_pending, pending, ready, cost_line, place) with tokens {gold} {n} {secs}. {n} is the floor the game reports; no figures beyond tokens, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose.",
+    "paid": [
+      "{name} pays {gold} gold. The party will turn back.",
+      "{gold} gold to the captain. {name} calls the retreat.",
+      "The fee is paid, {gold} gold. Back after this floor."
+    ],
+    "called": [
+      "{name} calls the retreat. The party turns back.",
+      "Horn sounds. The party falls back.",
+      "The party breaks off and heads for the surface."
+    ],
+    "home": [
+      "The party is back in town.",
+      "The band is home. Bruised, but home.",
+      "They made the gates."
+    ],
+    "cancelled": [
+      "Retreat cancelled. The gold is not returned.",
+      "{name} changes their mind. The fee stays paid.",
+      "The retreat is off. The captain keeps the fee."
+    ],
+    "replies": {
+      "not_in_scar": "Your hero is not in the scar right now.",
+      "cooldown": "The captain will not turn back again for {secs} seconds.",
+      "too_early": "The party has only just gone in. Too early to turn back.",
+      "broke": "A retreat from floor {n} costs {gold} gold. Your purse is short.",
+      "paid_ok": "{name} paid {gold} gold. The party turns back after this floor.",
+      "none_pending": "No retreat is pending.",
+      "pending": "A retreat is pending. The party turns back after this floor.",
+      "ready": "A retreat from floor {n} costs {gold} gold. Ready.",
+      "cost_line": "A retreat from floor {n} costs {gold} gold. Wait {secs} seconds.",
+      "cancel_ok": "Retreat cancelled. The gold is not refunded."
+    }
+  },
+  "stall_lines": {
+    "_note": "C-362 / System 29 (viewer stalls, not built yet): pre-staged in-game words so the game build has crier text when it lands. hub_viewershop_text (C-338 era) is the hub panel and is unchanged. open = a stall opens, token {name}; closed = a stall shuts, {name}; listed = item put on the shelf, {item} {gold}; sold = a sale, {item} {name} {gold}; sold_seller = told to the stall owner, {item} {name} {gold}; crier = street crier filler about the stalls; replies = plain text per likely engine case (stall_open, stall_closed, no_stall, listed, delisted, bought, collected, bad_price, broke, gone, own_stall, in_scar, no_hero) with tokens {name} {item} {gold}. Amounts and names are tokens; no invented prices, cuts or limits, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "open": [
+      "{name} opens a stall in the street.",
+      "A new stall: {name}'s.",
+      "{name} sets out a table. Come and look."
+    ],
+    "closed": [
+      "{name} shuts the stall.",
+      "{name}'s stall is closed for now.",
+      "{name} packs up the table."
+    ],
+    "listed": [
+      "{item} goes on the shelf at {gold} gold.",
+      "{name} lists {item}: {gold} gold.",
+      "On the shelf: {item}, {gold} gold."
+    ],
+    "sold": [
+      "{name} buys {item} for {gold} gold.",
+      "{item} sold to {name}, {gold} gold.",
+      "Sold. {item} goes to {name}."
+    ],
+    "sold_seller": [
+      "{name} bought your {item} for {gold} gold.",
+      "Your {item} sold. {gold} gold is waiting.",
+      "{item} gone to {name}. {gold} gold waits at the stall."
+    ],
+    "crier": [
+      "The stalls are open. Buy from your neighbours.",
+      "Hear it: heroes sell to heroes in the street.",
+      "Stalls along the street. Fair prices, set by the owner.",
+      "The town takes a cut. The rest goes to the stall."
+    ],
+    "replies": {
+      "stall_open": "Your stall is open.",
+      "stall_closed": "Your stall is closed.",
+      "no_stall": "You have no stall.",
+      "listed": "On the shelf: {item}, {gold} gold.",
+      "delisted": "Taken back: {item}.",
+      "bought": "Bought {item} for {gold} gold.",
+      "collected": "Collected {gold} gold.",
+      "bad_price": "Give a whole number above zero.",
+      "broke": "Your purse does not hold that much.",
+      "gone": "That item is no longer there.",
+      "own_stall": "You cannot buy from your own stall.",
+      "in_scar": "You cannot reach the street while you are in the scar.",
+      "no_hero": "You need a hero to run a stall."
+    }
+  },
+  "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file."
 }

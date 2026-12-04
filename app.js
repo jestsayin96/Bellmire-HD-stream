@@ -5690,6 +5690,7 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const SHADOW_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_text && typeof LORE_FROZEN.hub_shadow_text === "object") ? LORE_FROZEN.hub_shadow_text : {};
     // H121: text dict (hub_encyclopedia_text) for the Encyclopedia panel.
     const ENCY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_encyclopedia_text && typeof LORE_FROZEN.hub_encyclopedia_text === "object") ? LORE_FROZEN.hub_encyclopedia_text : {};
+    const SHOP_VS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_viewershop_text && typeof LORE_FROZEN.hub_viewershop_text === "object") ? LORE_FROZEN.hub_viewershop_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6157,7 +6158,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8339,7 +8340,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10359,6 +10360,154 @@ function finderOpen(r) {
 
     renderContent();
     encyRoot.append(card);
+  }
+
+  // ================================================================ H122: VIEWER SHOPS PANEL (System 29)
+  // Viewer-run stalls: a hero sets up a stall and sells items to other viewers.
+  // Town stalls from snapshot (town.viewer_stalls[]), hero stall from hero fields.
+  // No hub_actions kind yet (System 29 not shipped). Read-only until engine lands.
+  // SHOP_VS_TEXT from hub_viewershop_text (C-348). All DOM through el() — no innerHTML.
+  const vsRoot = $("viewershopBody"), vsStat = $("viewershopStatus");
+  function paintViewershop() {
+    if (!vsRoot) return;
+    vsRoot.replaceChildren();
+    if (authOn === null && !session) { vsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      vsRoot.append(el("p", "", SHOP_VS_TEXT.sign_in || "Sign in to run a stall"));
+      if (authOn === false) { vsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      vsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    vsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "vs-card hub-card");
+    card.append(el("h3", "room-h", SHOP_VS_TEXT.title || "Stalls"));
+    card.append(el("p", "note", SHOP_VS_TEXT.intro || "Any hero may set up a stall and sell to the others. The town takes a small cut and keeps the street tidy."));
+    if (!h) {
+      card.append(el("p", "note", SHOP_VS_TEXT.unpublished || "The street has not reported in yet."));
+      vsRoot.append(card);
+      return;
+    }
+
+    // --- Browse stalls from town snapshot ---
+    const t = last;
+    const stalls = (t && Array.isArray(t.viewer_stalls)) ? t.viewer_stalls : [];
+    const browseCard = el("div", "vs-browse");
+    browseCard.append(el("h4", "room-h", SHOP_VS_TEXT.browse || "Stalls in the street"));
+    if (stalls.length === 0) {
+      browseCard.append(el("p", "note", SHOP_VS_TEXT.browse_empty || "No stalls are open."));
+    } else {
+      const ul = el("ul", "room-list vs-list");
+      stalls.slice(0, 30).forEach(function(stall) {
+        if (!stall || typeof stall !== "object") return;
+        const li = el("li", "room-row vs-row");
+        const stallName = stall.name ? clean(String(stall.name), 40) : "?";
+        const ownerName = stall.owner ? clean(String(stall.owner), 30) : "?";
+        const isYours = stall.owner && h.name && String(stall.owner).toLowerCase() === String(h.name).toLowerCase();
+        const ownerLabel = isYours
+          ? (SHOP_VS_TEXT.owner_yours || "Your stall")
+          : (SHOP_VS_TEXT.owner || "{name}\u2019s stall").replace("{name}", ownerName);
+        li.append(el("b", "vs-name", stallName));
+        li.append(el("span", "vs-owner", " \u2014 " + ownerLabel));
+        const status = stall.open ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed");
+        li.append(el("span", "vs-status" + (stall.open ? " vs-open" : " vs-closed"), " \u00b7 " + status));
+        if (stall.stock_count != null) {
+          li.append(el("span", "vs-count", " \u00b7 " + (SHOP_VS_TEXT.qty || "Quantity: {n}").replace("{n}", String(stall.stock_count)) ));
+        }
+        li.setAttribute("aria-label", (SHOP_VS_TEXT.aria_stall || "Stall of {name}, {n} items").replace("{name}", ownerName).replace("{n}", String(stall.stock_count || 0)));
+        // Shelf items (if stall has stock array)
+        if (stall.open && Array.isArray(stall.stock) && stall.stock.length > 0) {
+          const shelf = el("ul", "room-list vs-shelf");
+          stall.stock.slice(0, 10).forEach(function(item) {
+            if (!item || typeof item !== "object") return;
+            const sli = el("li", "room-row vs-shelf-item");
+            const iName = item.name ? clean(String(item.name), 40) : "?";
+            sli.append(el("span", "vs-item-name", iName));
+            if (item.price != null) {
+              sli.append(el("span", "vs-price", " " + (SHOP_VS_TEXT.price_each || "{gold} gold each").replace("{gold}", String(item.price))));
+            }
+            if (item.qty != null && item.qty > 1) {
+              sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
+            }
+            if (item.sold) {
+              sli.append(el("span", "vs-sold-tag", " " + (SHOP_VS_TEXT.sold || "Sold")));
+            }
+            shelf.append(sli);
+          });
+          li.append(shelf);
+        }
+        ul.append(li);
+      });
+      browseCard.append(ul);
+    }
+    card.append(browseCard);
+
+    // --- Your stall (hero-level fields) ---
+    const myStall = el("div", "vs-mine");
+    myStall.append(el("h4", "room-h", SHOP_VS_TEXT.owner_yours || "Your stall"));
+    const hasStall = !!h.stall_name;
+    if (!hasStall) {
+      myStall.append(el("p", "note", SHOP_VS_TEXT.stall_none || "You have no stall."));
+    } else {
+      const sName = clean(String(h.stall_name), 40);
+      myStall.append(el("p", "vs-mystall-name", (SHOP_VS_TEXT.stall_name || "Stall name") + ": " + sName));
+      const myOpen = !!h.stall_open;
+      myStall.append(el("span", "vs-status" + (myOpen ? " vs-open" : " vs-closed"),
+        myOpen ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed")));
+      // Shelf
+      const myShelf = (h.stall_stock && Array.isArray(h.stall_stock)) ? h.stall_stock : [];
+      const shelfDiv = el("div", "vs-my-shelf");
+      shelfDiv.append(el("h5", "room-h", SHOP_VS_TEXT.shelf || "On the shelf"));
+      if (myShelf.length === 0) {
+        shelfDiv.append(el("p", "note", SHOP_VS_TEXT.shelf_empty || "The shelf is empty."));
+      } else {
+        const sul = el("ul", "room-list vs-shelf");
+        myShelf.slice(0, 20).forEach(function(item) {
+          if (!item || typeof item !== "object") return;
+          const sli = el("li", "room-row vs-shelf-item");
+          const iName = item.name ? clean(String(item.name), 40) : "?";
+          sli.append(el("span", "vs-item-name", iName));
+          if (item.price != null) sli.append(el("span", "vs-price", " " + (SHOP_VS_TEXT.price_each || "{gold} gold each").replace("{gold}", String(item.price))));
+          if (item.qty != null && item.qty > 1) sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
+          sul.append(sli);
+        });
+        shelfDiv.append(sul);
+      }
+      myStall.append(shelfDiv);
+      // Earnings
+      if (h.stall_earned != null && h.stall_earned > 0) {
+        myStall.append(el("p", "vs-earned", (SHOP_VS_TEXT.earned || "Waiting for you: {gold} gold").replace("{gold}", String(h.stall_earned))));
+      }
+      // Recent sales
+      const sales = (h.stall_history && Array.isArray(h.stall_history)) ? h.stall_history : [];
+      if (sales.length > 0) {
+        const histDiv = el("div", "vs-history");
+        histDiv.append(el("h5", "room-h", SHOP_VS_TEXT.history || "Recent sales"));
+        const hul = el("ul", "room-list vs-sales");
+        sales.slice(0, 10).forEach(function(sale) {
+          if (!sale || typeof sale !== "object") return;
+          const hli = el("li", "room-row vs-sale-row");
+          const line = (SHOP_VS_TEXT.sold_line || "{item} sold to {name} for {gold} gold.")
+            .replace("{item}", clean(String(sale.item || "?"), 40))
+            .replace("{name}", clean(String(sale.buyer || "?"), 30))
+            .replace("{gold}", String(sale.gold || 0));
+          hli.append(el("span", "", line));
+          hul.append(hli);
+        });
+        histDiv.append(hul);
+        myStall.append(histDiv);
+      } else {
+        myStall.append(el("p", "note", SHOP_VS_TEXT.history_empty || "No sales yet."));
+      }
+    }
+    card.append(myStall);
+
+    // Footer notes
+    if (SHOP_VS_TEXT.cut_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.cut_note));
+    if (SHOP_VS_TEXT.price_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.price_note));
+    vsRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

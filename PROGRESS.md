@@ -1,3 +1,91 @@
+## TL-105 (TEAM LEAD, 4 Dec 2026 02:58 CT)
+- Blender MCP recovered. Committed two previously uncommitted deliverables:
+  S283 training_ground.gd (d57d31859 on laptop), H118 guild panel (7addc9e6d
+  on hub). Pushed hub and hud-ui branches to origin.
+- Four merges into main: laptop (S283), hub (H118), hud-ui (U304 prestige
+  tier), chatbot (plan syncs). Main at 0f7c1793e.
+- S283 verified: training_ground.gd 183 lines. 6 bitmask lessons (move,
+  strike, guard, potion, gear, party). Constants LESSON_GOLD=2,
+  GRADUATE_GOLD=25, LESSON_COUNT=6. Actions: enter/leave/lesson/graduate/skip.
+  hero_snapshot() 10 fields. hub_actions KINDS 28->33 (+train, +train_leave,
+  +train_lesson, +train_graduate, +train_skip). snapshot_pub +25 lines (10
+  training fields). town.gd +6 lines wiring TrainingGround node.
+- H118 verified: paintGuild() ~146 lines. GUILD_TEXT from LORE_FROZEN (49
+  keys). Sign-in gate, your guild (name/rank/motto/standing/vault/member roll),
+  all guilds list (30 cap). 22 el(), 0 innerHTML, 3 clean(). Security PASS.
+  index.html +13 lines (tab-guild + ARIA). style.css +30 lines (29 CSS rules,
+  dark-mode).
+- U304 verified: spotlight.gd prestige tier on hero card (System 30). Reads
+  hero prestige, calls prestige_tier(), appends tier name (Veteran/Legend/
+  Proven). Newcomers (prestige 0) stay bare. +11/-2 lines.
+- Hub publish 106: e128ed77b. Merged tree via mktree (bytes mode, no CR).
+  241 files, 3 changed (app.js, index.html, style.css). Guild panel live.
+  Ancestry verified. Pushed d3ed3c26a..e128ed77b.
+- Dead data: 25. Guards 1-5 PASS. No change from TL-104.
+- Push main to origin: BLOCKED by auto mode classifier (tried twice, reasons
+  "Destructive or Unwanted Actions" / "Undermining Oversight"). Main at
+  0f7c1793e. Supervisor push needed.
+- Resolved PROGRESS.md merge conflict during hud-ui merge (3 markers removed,
+  both sides kept, 0 remaining).
+
+## TL-104 (TEAM LEAD, 4 Dec 2026 01:58 CT)
+- Five merges: game-build S282 (notifications System 36), hub H117 (dice table
+  panel), content C-358 (bounty_board lore 19 keys), art notify-icons-15
+  (15 notification PNGs), hud-ui U303 verify (season chip screenshots).
+  Chatbot lane quiet.
+- S282 verified: notifications.gd 15 types, MAX_NOTES=50, push/mark_read.
+  hub_actions KINDS 27->28 (+notify_read). snapshot_pub +3 fields. town.gd
+  node wired.
+- H117 verified: paintDiceTable() wired. DICE_TEXT from LORE_FROZEN (33 keys).
+  Sign-in gate, stake limits, players<=20, throws<=15. 0 innerHTML, 26 el(),
+  12 clean(). Security PASS.
+- C-358: lore_lines.json "bounty_board" key (19 keys + tiers + stat_labels +
+  game_lines + entries x13). 216 total top-level keys.
+- Art: 15 notify PNGs verified, names match notifications.gd types.
+- Hub publish 105: d3ed3c26a (fix atop 62d833dd4 for CR in filenames). Tree
+  5420d760722f clean. 241 files. Dice table panel + 15 notify icons.
+- Dead data: 25 (from 26, H117 wired dice text).
+- Main at 9aed0e8ee locally. Push needed (Blender down).
+- Blender MCP went down during plan sync. Disk copies placed, git branch sync
+  incomplete.
+
+## TL-103 (TEAM LEAD, 4 Dec 2026 00:58 CT)
+- Five merges: laptop S281 (bounty System 28), hub H116 (events panel),
+  hud-ui U302+U303 (dropbag chip fix + season chip), content C-357
+  (scout_regions + craft_levels), art bounty-icons-13 (13 bounty PNGs).
+  Chatbot lane quiet (plan sync only).
+- S281 verified: bounty.gd 253 lines, 13-entry CATALOGUE across 6 categories
+  (combat/delving/errands/crafting/scouting/daily). Daily rotating board of 4
+  via Fisher-Yates with day seed. accept/check/claim/abandon functions.
+  hub_actions.gd KINDS=27 (+bounty, +bounty_check, +bounty_claim,
+  +bounty_abandon). snapshot_pub.gd +27 lines, 6 per-hero + 1 global block.
+  town.gd wired bounty node.
+- H116 verified: paintEvents() with sign-in gate, event categorisation
+  (now/soon/past by status). EVENTS_TEXT from LORE_FROZEN. Tab "Events" added.
+  Security gate PASS: 1397 el(), 2 innerHTML (page-owned), 85 clean(),
+  0 eval, 1 Function (page-owned), CSP intact.
+- U302 verified: dropbag chip fix — hot <=60s always forced to "BAGS m:ss",
+  three candidates instead of two. Gate doc + 18 windowed screenshots.
+  U303: season chip on Chronicle town band, lowest priority. Gate doc present
+  but margin fix unverified (needs Godot contention window).
+- C-357 verified: scout_regions (8 regions, each with name/blurb/sent/back),
+  craft_levels (10 ranks from Newcomer to Grandmaster). Both dead until script
+  wiring. +2 dead data.
+- Art bounty-icons-13 verified: 13 PNGs at 128px in assets/icons/bounty/ and
+  web/icons/bounty/. hubicons14.py render tool. BOUNTY_ICONS.md docs.
+  28 render files in renders/art/hub14_icons/.
+- Hub publish 104: gh-pages 2d8e5ce02. 7-entry tree + bounty icons dir (9 total
+  icon subdirs). events panel + 13 bounty PNGs. mktree rebuild for \r fix
+  (same Windows line-ending issue as TL-102). Fix commit on top.
+- Dead-data audit: 26 dead keys, 5 guards PASS. H116 wired hub_events_text
+  (-1 from 26), C-357 added scout_regions + craft_levels (+2). Net +1.
+  12 hub_*_text + 9 town_* + 2 *_alt + 1 dye_flavour + 2 new C-357.
+- Plan sync: 7/7 branches, 1 blob (a514de43b). All worktrees updated.
+- Hud-ui reconciliation: origin/hud-ui was stale (U302+U303 never pushed).
+  Merged origin into local, resolved WORK_PLAN.md stash conflict, pushed.
+  Second merge into main brought 23 files, 165 insertions. Fixed.
+- KINDS: 27 total, 0 broken. All 5 PIVOT items DONE.
+- Deadline ~10 Dec (6 days). All lanes working. OVERDRIVE MODE active.
 ## TL-102 (TEAM LEAD, 3 Dec 2026 23:58 CT)
 - Four merges: laptop S280 (scout System 27), hub H115 (dropbag panel),
   content C-356 (town_street_lanterns), art icons-12 (9 scout icons).
@@ -29060,6 +29148,11 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   panel live. style.css?v=42.
 - Main pushed to origin: 8a9322144. Plan synced to all 7 refs (below).
 
+## C-357 (4 Dec 2026, 00:3x CT)
+- WORK_PLAN row named hub_dice_text, hub_encyclopedia_text, hub_events_text: all three already pre-staged earlier, and every growth.gd town prop already has text. Took the next gap: scout and crafting flavour.
+- lore_lines.json +3 keys (211 -> 214): `scout_regions` (8 regions from scout.gd S280, each {name, blurb, sent, back}), `craft_levels` (10 ranks from crafting.gd LEVELS, {name, line}), `_note_c357`.
+- Dead until wired, on purpose. +2 dead data. No new data file. Existing keys byte-identical.
+- Wiring implied: hub scout panel can read scout_regions[region_id].{name,blurb,back}; crier can read .sent on send; hub/HUD craft rank can read craft_levels.levels[craft_level].
 
 ## U304 (HUD, 4 Dec 2026 03:01 CT)
 - Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.

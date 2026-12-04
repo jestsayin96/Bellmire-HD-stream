@@ -97,9 +97,9 @@ func setup(t: Node3D) -> void:
 func restyle() -> void:
 	for k in _panes:
 		var p: Dictionary = _panes[k]
-		(p["label"] as Label).add_theme_font_size_override("font_size", UiTheme.px(24))
+		(p["label"] as Label).add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
 		if p.has("kind"):
-			(p["kind"] as Label).add_theme_font_size_override("font_size", UiTheme.px(30))
+			(p["kind"] as Label).add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_LABEL))
 		(p["frame"] as Panel).add_theme_stylebox_override("panel", _frame_box(k))
 	_relayout(true)
 
@@ -557,7 +557,7 @@ func _make_pane(k: String) -> Dictionary:
 	box.add_child(frame)
 	# the viewer, their hero and why they are here - across the top, on a chip of the lane colour
 	var lb := Label.new()
-	lb.add_theme_font_size_override("font_size", UiTheme.px(24))
+	lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
 	lb.add_theme_color_override("font_color", UiTheme.WHITE)
 	lb.add_theme_color_override("font_outline_color", UiTheme.INK)
 	lb.add_theme_constant_override("outline_size", UiTheme.px(6))
@@ -577,7 +577,7 @@ func _make_pane(k: String) -> Dictionary:
 	# reads the KIND first, who second. Stays clear of the Chronicle box like the now-watching
 	# label (positioned by _now_watching, L40 rule).
 	var kind_lb := Label.new()
-	kind_lb.add_theme_font_size_override("font_size", UiTheme.px(30))
+	kind_lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_LABEL))
 	kind_lb.add_theme_color_override("font_color", UiTheme.ON_KIND)
 	kind_lb.add_theme_color_override("font_outline_color", UiTheme.INK)
 	kind_lb.add_theme_constant_override("outline_size", UiTheme.px(6))
@@ -820,7 +820,7 @@ func _now_watching(k: String) -> void:
 	chip.content_margin_top = UiTheme.px(4)
 	chip.content_margin_bottom = UiTheme.px(4)
 	lb.add_theme_stylebox_override("normal", chip)
-	lb.add_theme_font_size_override("font_size", UiTheme.px(24))
+	lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
 	lb.clip_text = true
 	lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	lb.text = txt
@@ -837,7 +837,7 @@ func _now_watching(k: String) -> void:
 		kc.content_margin_top = UiTheme.px(3)
 		kc.content_margin_bottom = UiTheme.px(3)
 		kind_lb.add_theme_stylebox_override("normal", kc)
-		kind_lb.add_theme_font_size_override("font_size", UiTheme.px(30))
+		kind_lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_LABEL))
 		kind_lb.text = kind_txt
 		kind_lb.visible = true
 	# L21: the chip never runs past its own pane (a long subject is cut with an ellipsis)
@@ -882,7 +882,7 @@ func _now_watching(k: String) -> void:
 		# L74: at 150% "CHANNEL POINTS . ambient" ran off the right edge of the screen. Step the title
 		# font down until the whole chip fits the room beside the Chronicle box.
 		var kfont := kind_lb.get_theme_font("font")
-		var kfs := UiTheme.px(30)
+		var kfs := UiTheme.px(UiTheme.T_PANE_LABEL)
 		var kpad := float(UiTheme.px(28) + maxi(2, UiTheme.px(2)) * 2)
 		while kfs > UiTheme.px(16) and kfont.get_string_size(kind_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + kpad > room:
 			kfs -= 1

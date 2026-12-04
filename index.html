@@ -237,6 +237,7 @@
     <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
     <button type="button" role="tab" id="tab-shadow"   data-tab="shadow"   aria-controls="shadow"   aria-selected="false" tabindex="-1">Shadow</button>
     <button type="button" role="tab" id="tab-ency"      data-tab="ency"      aria-controls="ency"      aria-selected="false" tabindex="-1">Encyclopedia</button>
+            <button role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -706,6 +707,14 @@
       <p class="chatstatus" id="encyStatus" role="status" aria-live="polite"></p>
       <div id="encyBody" role="region" aria-label="Encyclopedia of drops, materials and recipes" tabindex="0"></div>
     </section>
+
+      <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" hidden>
+        <header class="panel-head">
+          <h2>Viewer Shops</h2>
+          <p id="viewershopStatus" class="panel-note"></p>
+        </header>
+        <div id="viewershopBody" class="panel-body"></div>
+      </section>
                                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>

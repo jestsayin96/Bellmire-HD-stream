@@ -87,3 +87,16 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - Dead data: 25 (was 26; H117 wired hub_dice_text -1, C-358 bounty_board false-positive
     +0 — string exists as snapshot field name). 11 hub + 9 town + 2 alt + 1 dye + 2 C-357.
   - PROGRESS.md assert: +16/-0. Plan synced 7/7.
+- **D-S285 — spectator bets foundation (System 31)** (4 Dec 2026, game build)
+  - bets.gd: new 127-line foundation for spectator betting. MIN_BET=5,
+    MAX_BET=500, HOUSE_CUT=0.05, ROUND_TIMEOUT=300s, COOLDOWN=30s.
+    open_round(), place_bet(), resolve(), check_bets(), hero_snapshot(),
+    snapshot_data(), _process() timeout, _timeout() refund. Dict-based
+    state: active["bets"], active["pool"], active["topic"].
+  - town.gd: wired var bets: Node, node setup after training_ground.
+  - hub_actions.gd: 2 KINDs (bet_place, bet_check), translate() + decide() dispatch.
+  - snapshot_pub.gd: 1 global field (bet_round), 3 per-hero fields
+    (bet_active, bet_option, bet_amount).
+  - Parse: 0 errors. Gates: hub_actions 0, delve OK.
+- **C-361 — spectator bet words (System 31)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 223 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.

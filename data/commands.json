@@ -51,6 +51,7 @@
     "checkin",
     "errand",
     "daily",
+    "scout",
     "help",
     "rally"
   ],
@@ -561,6 +562,15 @@
       "needs_hero": true,
       "short": "Join the community boss rally. Stand with the town against a great beast.",
       "what": "When a beast rises against the town, join the rally to fight it. Each hero strikes on a timer based on their attack. Everyone who struck a blow shares in the spoils when the beast falls."
+    },
+    "scout": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Scouting. Done on the hub, under Scout.",
+      "what": "Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there.",
+      "example": "!scout"
     }
   },
   "ask": {

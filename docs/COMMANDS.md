@@ -53,4 +53,5 @@ Prices are list prices: the counter is a CHA check (haggling), and guild rank ta
 | `!checkin` |  |  | free | Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there. (no hero needed) | `!checkin` |
 | `!errand` |  |  | free | The town's errands. They are taken on the hub, under Town jobs. This command only points you there. (no hero needed) | `!errand` |
 | `!daily` |  |  | free | Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there. (no hero needed) | `!daily` |
+| `!scout` |  |  | free | Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there. (no hero needed) | `!scout` |
 | `!help` | !commands | [command] | free | The command list; !help <command> for one in detail. The same list is on the hub, under Commands. Chat is for talking and for the short commands; gear, the satchel, the counters and your party are managed on the hub, in your own room at the inn. (no hero needed) | `!help forge` |

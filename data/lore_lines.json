@@ -25999,5 +25999,76 @@
       "Godric has seen that one."
     ]
   },
-  "_note_c359": "C-359 (4 Dec 2026): newest systems had no words. S282 notifications.gd (15 types) pushes whatever text callers pass, and nobody had written any; S283 training_ground.gd (six lessons, Godric watching) only had hub panel strings. New top-level blocks notification_lines = {panel, types, lines} and training_yard = {enter, leave, lessons{move..party}{name,say,done}, graduate, skip, already}. Type ids and lesson ids match the .gd files exactly. Plain short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file."
+  "_note_c359": "C-359 (4 Dec 2026): newest systems had no words. S282 notifications.gd (15 types) pushes whatever text callers pass, and nobody had written any; S283 training_ground.gd (six lessons, Godric watching) only had hub panel strings. New top-level blocks notification_lines = {panel, types, lines} and training_yard = {enter, leave, lessons{move..party}{name,say,done}, graduate, skip, already}. Type ids and lesson ids match the .gd files exactly. Plain short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
+  "rally_lines": {
+    "_note": "C-360 / System 23 (rally.gd, S284): in-game words for the community boss rally. rally.gd only has four terse _say strings and six terse join/leave replies; hub_rally_text (C-346) is the hub panel. call = line when a beast rises, split by boss_tier (lesser=1, greater=2), token {name}. halfway and last_minute are crier lines the engine could post when boss_hp crosses half and time_left drops under 60. fallen = {name}; lapsed = {name}; no_one = lapsed with nobody in the rally. strike = a short bark for one blow, tokens {hero} {name}. top = credit for the top striker, token {hero}. reward = token {gold}. replies = plain replacements for the join/leave strings, same meaning, token {name}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "call": {
+      "1": [
+        "{name} comes out of the dark. Rally.",
+        "{name} is at the gate. Stand together.",
+        "{name} has been seen near the walls. Take up arms.",
+        "The bell rings. {name} is coming."
+      ],
+      "2": [
+        "{name} rises against the town. All hands.",
+        "{name} is no common beast. Rally now.",
+        "The whole town is called. {name} is here.",
+        "{name} walks toward the gate. Stand and fight."
+      ]
+    },
+    "halfway": [
+      "{name} is half beaten. Keep striking.",
+      "Half its strength is gone. Hold the line.",
+      "{name} bleeds. Do not let up."
+    ],
+    "last_minute": [
+      "The beast will not wait. A little time is left.",
+      "Time runs short. Strike now.",
+      "The rally is almost out of time."
+    ],
+    "fallen": [
+      "{name} has fallen. The town holds.",
+      "{name} is down. The gate stands.",
+      "The beast is dead. Well fought.",
+      "{name} falls. Count your spoils."
+    ],
+    "lapsed": [
+      "{name} withdrew, unbroken. The rally is over.",
+      "{name} slipped away. It will be back.",
+      "The beast left the field. No one won.",
+      "{name} is gone into the dark, still standing."
+    ],
+    "no_one": [
+      "{name} came and no one stood. It left.",
+      "Nobody answered the bell. {name} turned back."
+    ],
+    "strike": [
+      "{hero} lands a blow on {name}.",
+      "{hero} cuts at {name}.",
+      "{hero} stands firm and strikes.",
+      "{hero} hits {name} hard."
+    ],
+    "top": [
+      "{hero} struck the most blows.",
+      "{hero} led the fight.",
+      "Most blows: {hero}.",
+      "{hero} stood longest at the front."
+    ],
+    "reward": [
+      "Each who struck shares {gold} gold.",
+      "The town pays {gold} gold for the fight.",
+      "{gold} gold for your part."
+    ],
+    "replies": {
+      "join_ok": "You joined the rally against {name}.",
+      "leave_ok": "You stepped back from the rally.",
+      "err_none_join": "There is no rally to join.",
+      "err_none_leave": "There is no rally to leave.",
+      "err_already": "You are already in the rally.",
+      "err_not_in": "You are not in the rally.",
+      "err_dead": "You cannot join while you are down.",
+      "err_scar": "You cannot join while you are in the scar."
+    }
+  },
+  "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
 }

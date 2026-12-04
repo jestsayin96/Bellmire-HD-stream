@@ -164,6 +164,17 @@
 - hub_scout_text already staged in lore_lines.json (pre-existing).
 - Gate tests: parse 0 errors, offfloor 0, twitch_parse OK (8), townwalk OK,
   delve_test OK.
+## C-360 (CONTENT, 4 Dec 2026 04:40 CT)
+- TAKE THIS NEXT gave C-357 (pre-stage hub_dice/encyclopedia/events text). Stale: those exist
+  (C-346 to C-352) and are wired or staged. Took the next real gap under the town-first backlog:
+  words for the newest engine, S284 rally.gd (System 23).
+- Added lore_lines.json top-level `rally_lines` (call by boss tier 1/2, halfway, last_minute,
+  fallen, lapsed, no_one, strike, top, reward, replies{8}) + `_note_c360`. Tokens {name} {hero} {gold}.
+- 219 -> 221 top-level keys. All five data files parse. Pre-existing keys unchanged. Additive.
+- New data file: NO. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data).
+- CODE WIRING implied: rally.gd _begin_rally/_end_rally/join/leave could read rally_lines for
+  its _say strings and replies; halfway and last_minute need a one-shot flag each in _process.
+
 ## C-356 (CONTENT, 3 Dec 2026 23:30 CT)
 - TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three already exist (hub_commands_text is wired by H114; dice and dropbag staged earlier), so took standing order 1: TOWN FIRST, a prop the game build placed with no words.
 - lore_lines.json: town_street_lanterns (D-S252; one variant, 3 tiers keyed to levels 1/5/9, first spoken at level 3 when the lanterns are lit), plus _note_c356. {name, crier, plaque}, plain copy, no figures. No floor count stated.

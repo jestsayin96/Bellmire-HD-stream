@@ -3490,3 +3490,28 @@ html.watch .ency-lack { color: #c05a4a; }
 .gs-tax-note { margin-top: .3rem; font-style: italic; }
 .gs-spent { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
 .gs-spent-line { font-size: 1rem; font-weight: 600; color: var(--accent-gold, #c9a84c); }
+
+/* H126: FISHING panel ("The Ford") */
+.fi-card { padding: .75rem 1rem; }
+.fi-sub  { font-style: italic; margin-top: .15rem; }
+.fi-river { margin: .75rem 0 .5rem; }
+.fi-row  { display: flex; align-items: center; gap: .55rem; padding: .35rem .5rem; border-radius: .3rem; background: var(--card-bg, rgba(0,0,0,.08)); margin-bottom: .3rem; }
+.fi-icon { flex-shrink: 0; image-rendering: pixelated; }
+.fi-river-line { font-size: .92rem; }
+.fi-time { font-size: .82rem; opacity: .7; margin-top: .2rem; }
+.fi-catch { margin-top: .75rem; }
+.fi-info  { display: flex; flex-direction: column; gap: .1rem; }
+.fi-catch-count { font-weight: 600; font-size: .92rem; }
+.fi-catch-best  { font-size: .85rem; opacity: .82; }
+.fi-species { margin-top: .75rem; }
+.fi-species-list { list-style: none; padding: 0; margin: .35rem 0 0; display: grid; gap: .45rem; }
+.fi-species-name   { font-weight: 600; font-size: .92rem; }
+.fi-species-rarity { font-size: .85rem; opacity: .82; }
+.fi-records { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
+.fi-record-line { font-size: .88rem; }
+.fi-ladder { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
+.fi-ladder-rank  { min-width: 1.5rem; font-weight: 700; text-align: center; color: var(--accent-gold, #c9a84c); }
+.fi-ladder-name  { flex: 1; font-weight: 600; font-size: .92rem; }
+.fi-ladder-score { font-size: .88rem; opacity: .82; }
+.fi-tips { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
+.fi-tip  { font-size: .85rem; font-style: italic; margin-top: .25rem; }

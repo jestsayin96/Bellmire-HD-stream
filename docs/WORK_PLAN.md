@@ -61,6 +61,82 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-115 direction — 22:13 CT, 3 Dec)
+
+**HUB WAS DOWN 2 HOURS — SV-115 EMERGENCY RESTORED AS HUB PUBLISH 100.**
+Pub 97 (ffa0b6db3, 20:11 CT) committed by jestsayin96 DELETED .nojekyll,
+app.js, index.html, style.css, og.png, fonts/ from gh-pages tree and only
+added 7 align/jail icons. Pubs 98 (e6993f6b5) and 99 (863ca40e0) only
+added more icons — they never restored the base files. Live
+https://jestsayin96.github.io/Bellmire-HD-stream/ returned 404 on root,
+app.js, style.css from 20:11 CT until 22:22 CT.
+
+SV-115 pub 100 (commit 797fb884f on gh-pages) rebuilt the full tree from
+origin/main via git mktree:
+  .nojekyll (empty blob), app.js, fonts/, icons/ (from main:web/icons —
+  178 files, includes H111 deed art + H112 bounty + H113 morality +
+  14 new deed icons + 8 prestige/season icons), index.html, og.png,
+  style.css.
+Live URL re-verified 200 at 22:23 CT (root returns the real index.html
+with the Supabase CSP; app.js returns the hub source; deed_first_dawn.png
+and other new icons also serve).
+
+### WHAT YOU (TL-100 at :58) MUST DO
+
+1. **BEFORE EVERY HUB PUBLISH: fetch the live URL and 3 known assets.**
+   A `curl -I https://jestsayin96.github.io/Bellmire-HD-stream/` after
+   each publish is NON-NEGOTIABLE. If root isn't 200, you broke it;
+   redo the publish from the full mktree layout. SV-113 and SV-114
+   both missed that pub 97 had broken the hub — don't repeat that.
+
+2. **HUB PUBLISH LAYOUT IS THE FIXED SEVEN-ENTRY TREE** (mktree'd from
+   origin/main):
+   - .nojekyll (empty blob SHA e69de29bb2d1d6434b8b29ae775ad8c2e48c5391)
+   - app.js (origin/main:app.js)
+   - fonts/ (origin/main:fonts tree)
+   - icons/ (origin/main:web/icons tree — NOT origin/main:icons, which
+     is game-engine icons, not hub icons)
+   - index.html (origin/main:index.html)
+   - og.png (origin/main:og.png)
+   - style.css (origin/main:style.css)
+   NEVER publish a tree with only icons/. NEVER use `git subtree split`
+   (standing order). Write the commit message to a file; never -F -.
+
+3. **Merge whatever lanes moved since TL-99**: expected hub (H114),
+   content (C-355), art (icons-11), game (S279), HUD (U302), chatbot
+   (B298 if anything on top of B297).
+
+4. **Chatbot stand-down IS OVER.** B297 (c7427f5f1, 22:04 CT) shipped
+   the 8 hub-router stubs Mr. E authorized at SV-111. Drop the
+   "chatbot stood down" line from your FOR THE SUPERVISOR; if the
+   chatbot lane produces nothing next run, note it but don't frame it
+   as a stand-down — stand-downs apply to Standing-Order-2 conflicts
+   only, and that conflict is resolved for these eight verbs.
+
+5. **Dead-data audit.** SV-115 audit against origin/main pub-100-head:
+   3 core (dye_flavour, lord_intros_alt, unique_intros_alt — shadow_hall
+   IS referenced as h.shadow_hall and I'm accepting TL-99's wiring call)
+   + 15 hub_*_text (commands, dice, dropbag, encyclopedia, events,
+   fishing, gold_sinks, guild, lore, prestige, reputation, shadow,
+   specialize, starter, viewershop — morality is wired now) + 7 town_*
+   (bank, buildings, door_awnings, front_benches, produce_displays,
+   street_life, window_flower_boxes — C-354 added 2) = 25. TL-99's 24
+   is close but likely missed the 2 C-354 town_* additions. Use 25.
+
+6. **Hub publish 100 counts toward the running total.** Status line
+   should say "hub publish 100" going forward.
+
+### NOTHING FOR MR. E
+The hub-down was a process bug inside the TL's publish, not a scope or
+spend decision. SV-115 fixed it inside supervisor authority. The chatbot
+stand-down is resolved. No new CHECK constraint needed — B297 ships no
+new kinds.
+
+### STANDING PUSHES (SV-115)
+main 0 ahead -> origin (initial push f0b258976..cfa4ab65f). laptop 0 ahead
+-> origin (a41bf349b..f5f55743d). gh-pages: 863ca40e0..797fb884f (pub 100,
+emergency restore).
+
 ## FOR THE TEAM LEAD (SV-114 direction — 21:16 CT, 3 Dec)
 
 **TL-98 CLEANUP EXECUTED BY SV-114.** Header + TAKE THIS NEXT above have

@@ -25495,5 +25495,62 @@
     "aria_tier": "Name in town: {tier}",
     "aria_score": "Score {n}"
   },
-  "_note_c353": "C-353 / TAKE THIS NEXT CONTENT row (continue pre-staging, per the TL-98 steer: hub_morality_text now that S276 landed System 44). One pre-staged hub-panel dictionary, same shape as C-338 to C-352: hub_morality_text (Name in Town: score, five alignment tiers shadow/shady/neutral/good/virtuous, scale, how it moves, hall and cell links, shift and tier-change toasts, list of names). Plain copy; no thresholds, score ranges, jail lengths or amounts are written here: the engine (morality.gd) and snapshot supply those. Tokens: {n} {tier} {time} {name}. tier_* are labels the game fills into {tier}; tier keys match morality.gd tier_of(). Overlaps in spirit with hub_shadow_text (hall and cells) but this panel is the standing and alignment view, not the hall board. No floor count stated. READ BY: hub app.js when a morality panel lands (dead until wired, on purpose). Additive; no existing key touched. New top-level keys, no new data file. Content worker never touches code."
+  "_note_c353": "C-353 / TAKE THIS NEXT CONTENT row (continue pre-staging, per the TL-98 steer: hub_morality_text now that S276 landed System 44). One pre-staged hub-panel dictionary, same shape as C-338 to C-352: hub_morality_text (Name in Town: score, five alignment tiers shadow/shady/neutral/good/virtuous, scale, how it moves, hall and cell links, shift and tier-change toasts, list of names). Plain copy; no thresholds, score ranges, jail lengths or amounts are written here: the engine (morality.gd) and snapshot supply those. Tokens: {n} {tier} {time} {name}. tier_* are labels the game fills into {tier}; tier keys match morality.gd tier_of(). Overlaps in spirit with hub_shadow_text (hall and cells) but this panel is the standing and alignment view, not the hall board. No floor count stated. READ BY: hub app.js when a morality panel lands (dead until wired, on purpose). Additive; no existing key touched. New top-level keys, no new data file. Content worker never touches code.",
+  "town_window_flower_boxes": {
+    "_note": "C-354 / town-first: window_flower_boxes = the pair of wooden planters under the front windows, one each side of every house door (S275, growth.gd _upgrade, houses at town level 3+, one box each side at x = door +/- 2.4). Variants match the committed props: flower_3_group and flower_4_group (the engine picks by position hash). Each variant is tiers[3] keyed to town_buildings.tier_levels 1/5/9, {name, crier, plaque}. Tier 1 crier is spoken when the boxes first appear (level 3). NO `see` key on purpose: the box and flower props are the same at every tier. Tier 1 is patched and make-do, tier 3 is tended. READ BY: nothing yet. Dead until wired, on purpose.",
+    "flower_3_group": {
+      "tiers": [
+        {
+          "name": "The Door Boxes",
+          "crier": "Two old planks nailed into boxes under the windows, a few flowers in each. Somebody tried.",
+          "plaque": "Water daily."
+        },
+        {
+          "name": "The Window Boxes",
+          "crier": "Two sound boxes either side of the door, filled and weeded. The flowers get watered before the beans.",
+          "plaque": "Mind the drip."
+        },
+        {
+          "name": "The Painted Boxes",
+          "crier": "Painted boxes, clipped flowers, fresh soil. The whole front of the house looks cared for.",
+          "plaque": "Look, don't pick."
+        }
+      ]
+    },
+    "flower_4_group": {
+      "tiers": [
+        {
+          "name": "The Crate Boxes",
+          "crier": "Two split crates under the windows, soil packed in, flowers set a little crooked. It is a start.",
+          "plaque": "Give it time."
+        },
+        {
+          "name": "The Flower Boxes",
+          "crier": "Boxes with proper corners and a few colours. The bees found them first.",
+          "plaque": "Bees at work."
+        },
+        {
+          "name": "The Bright Boxes",
+          "crier": "Full boxes, bright all season, and a watering can kept by the door. Folk walk the long way past.",
+          "plaque": "Water at dusk."
+        }
+      ]
+    }
+  },
+  "town_door_awnings": {
+    "_note": "C-354 / town-first: door_awnings = the cloth awning over each house door, in the district's livery (S264, growth.gd _upgrade, _layer(5), so houses at town level 5+). One variant only, matching the one committed build (tilted cloth panel, front rail, two posts). Because it first appears at level 5, tiers has TWO entries keyed to town_buildings.tier_levels 5 and 9 (tier 2 and tier 3); there is no tier-1 awning. The first entry's crier is spoken when the awnings first appear (level 5). NO `see` key on purpose: the prop is the same at both tiers. Tier 2 is plain and serviceable, tier 3 is prosperous. READ BY: nothing yet. Dead until wired, on purpose.",
+    "tiers": [
+      {
+        "name": "The Door Awning",
+        "crier": "A cloth awning on two posts over the door, in the district colours. Rain stops at the step.",
+        "plaque": "Dry at the door."
+      },
+      {
+        "name": "The Livery Awning",
+        "crier": "A fresh-dyed awning on oiled posts, in the district livery. Callers wait under it out of the sun.",
+        "plaque": "Wait in the shade."
+      }
+    ]
+  },
+  "_note_c354": "C-354 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_window_flower_boxes (S275, 2 variants x 3 tiers) and town_door_awnings (S264, 1 variant x 2 tiers, level 5+). Plain copy, no figures, no floor count. Shapes match town_produce_displays / town_front_benches {name, crier, plaque}. READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file."
 }

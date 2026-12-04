@@ -8284,19 +8284,7 @@ function finderOpen(r) {
     }
   }
 
-  session = loadSession();
-  paint();
-  Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
-  new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
-  new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
-  if ($("daily")) new MutationObserver(sync).observe($("daily"), { attributes: true, attributeFilter: ["class"] });
-  if ($("scout")) new MutationObserver(sync).observe($("scout"), { attributes: true, attributeFilter: ["class"] });
-  if ($("craft")) new MutationObserver(sync).observe($("craft"), { attributes: true, attributeFilter: ["class"] });
-  if ($("rally")) new MutationObserver(sync).observe($("rally"), { attributes: true, attributeFilter: ["class"] });
-  if ($("notices")) new MutationObserver(sync).observe($("notices"), { attributes: true, attributeFilter: ["class"] });
-  if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
-  if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
-  if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
+  // (H109: init block relocated after all panel consts to fix paintDaily TDZ)
 
   // ================================================================ H104: DAILY CHECK-IN PANEL (System 22)
   // The daily check-in: viewers sign in once per day to build a streak. Data from snapshot
@@ -8937,5 +8925,23 @@ function finderOpen(r) {
     }
     retRoot.append(card);
   }
+
+
+  // H109 (SV): init block moved here from ~line 8287 to fix
+  // "Cannot access 'dailyRoot' before initialization" in paintDaily.
+  // All panel const <x>Root declarations are above this point now.
+  session = loadSession();
+  paint();
+  Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
+  new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
+  if ($("daily")) new MutationObserver(sync).observe($("daily"), { attributes: true, attributeFilter: ["class"] });
+  if ($("scout")) new MutationObserver(sync).observe($("scout"), { attributes: true, attributeFilter: ["class"] });
+  if ($("craft")) new MutationObserver(sync).observe($("craft"), { attributes: true, attributeFilter: ["class"] });
+  if ($("rally")) new MutationObserver(sync).observe($("rally"), { attributes: true, attributeFilter: ["class"] });
+  if ($("notices")) new MutationObserver(sync).observe($("notices"), { attributes: true, attributeFilter: ["class"] });
+  if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
+  if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
+  if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
 
 })();

@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -228,6 +228,7 @@
     <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets</button>
     <button type="button" role="tab" id="tab-retreat"   data-tab="retreat"   aria-controls="retreat"   aria-selected="false" tabindex="-1">Retreat</button>
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
+    <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -591,7 +592,18 @@
       <div id="errandBody" role="region" aria-label="Town job board and current errand" tabindex="0"></div>
     </section>
 
-    <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <!-- H111: Deeds panel (System 32). Achievement tracking - earned deeds, locked, titles.
+         Data from snapshot (hero deeds fields). No hub_actions kind (read-only until engine System 32 lands).
+         DEEDS_TEXT from hub_achievements_text (C-342).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="deeds" role="tabpanel" aria-labelledby="tab-deeds" tabindex="0">
+      <h2 class="title">Deeds</h2>
+      <p class="eyebrow">The town keeps a record of what you have done</p>
+      <p class="chatstatus" id="deedsStatus" role="status" aria-live="polite"></p>
+      <div id="deedsBody" role="region" aria-label="Deeds and achievements" tabindex="0"></div>
+    </section>
+
+        <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
       <p class="eyebrow">Your hero, your gear and your requests to the town</p>
@@ -675,6 +687,6 @@
   </div>
 </div>
 
-<script src="app.js?v=54" defer></script>
+<script src="app.js?v=55" defer></script>
 </body>
 </html>

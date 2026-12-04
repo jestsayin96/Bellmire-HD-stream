@@ -3074,3 +3074,32 @@ html.watch .errand-row { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .errand-progress { color: var(--teal, #3aa6a0); }
 html.watch .errand-done { color: var(--teal, #3aa6a0); }
 html.watch .errand-pay { color: var(--gold-lt, #c9a74e); }
+/* ---- Deeds panel (H111, System 32) ---- */
+.deeds-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.deeds-title-section { margin: 8px 0; padding: 6px 10px; border-left: 3px solid var(--gold-dk, #8a5a0a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.deeds-title-line { font-weight: 600; font-size: .93rem; color: var(--gold-dk, #8a5a0a); margin: 2px 0; }
+.deeds-title-none { font-style: italic; }
+.deeds-count { font-weight: 600; font-size: .93rem; margin: 6px 0; }
+.deeds-filters { display: flex; gap: 6px; margin: 8px 0 4px; }
+.deeds-list { list-style: none; padding: 0; margin: 4px 0; }
+.deeds-row { padding: 6px 8px; margin: 3px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.deeds-row:last-child { border-bottom: none; }
+.deed-name { font-weight: 600; font-size: .93rem; }
+.deed-hidden-name { font-style: italic; color: var(--ink-soft); font-weight: 400; }
+.deed-how { font-size: .88rem; }
+.deed-date { font-size: .88rem; }
+.deed-progress { font-size: .85rem; color: var(--ink-soft); }
+.deed-badge { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; margin-left: auto; }
+.deed-earned .deed-badge { color: var(--teal-ink, #1f6f6a); border-color: var(--teal-ink, #1f6f6a); }
+.deed-locked .deed-badge { color: var(--ink-soft); }
+.deeds-recent { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.deed-recent-item { border-bottom: none; }
+#deedsStatus { color: var(--ink); font-style: normal; }
+
+html.watch .deeds-card { border-color: rgba(233,214,168,.12); }
+html.watch .deeds-title-section { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
+html.watch .deeds-title-line { color: var(--gold-lt, #c9a74e); }
+html.watch .deeds-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .deed-earned .deed-badge { color: var(--teal, #3aa6a0); border-color: var(--teal, #3aa6a0); }
+html.watch .deeds-recent { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+

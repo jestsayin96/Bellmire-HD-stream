@@ -5691,6 +5691,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     // H121: text dict (hub_encyclopedia_text) for the Encyclopedia panel.
     const ENCY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_encyclopedia_text && typeof LORE_FROZEN.hub_encyclopedia_text === "object") ? LORE_FROZEN.hub_encyclopedia_text : {};
     const SHOP_VS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_viewershop_text && typeof LORE_FROZEN.hub_viewershop_text === "object") ? LORE_FROZEN.hub_viewershop_text : {};
+    // H123: text dict (hub_starter_text) for the Starter Kit panel.
+    const STARTER_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_starter_text && typeof LORE_FROZEN.hub_starter_text === "object") ? LORE_FROZEN.hub_starter_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6158,7 +6160,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8340,7 +8342,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10508,6 +10510,176 @@ function finderOpen(r) {
     if (SHOP_VS_TEXT.cut_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.cut_note));
     if (SHOP_VS_TEXT.price_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.price_note));
     vsRoot.append(card);
+  }
+
+  // ================================================================ H123: STARTER KIT PANEL
+  // The guild post's day-one kit: what every new hero gets, first-steps checklist,
+  // recently enlisted heroes, and tips for getting started.
+  // STARTER_TEXT from hub_starter_text (C-348). All DOM through el() — no innerHTML.
+  const starterRoot = $("starterBody"), starterStat = $("starterStatus");
+  function paintStarter() {
+    if (!starterRoot) return;
+    starterRoot.replaceChildren();
+    if (authOn === null && !session) { starterRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      starterRoot.append(el("p", "", STARTER_TEXT.sign_in || "Sign in to see your kit"));
+      if (authOn === false) { starterRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      starterRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    starterRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "starter-card hub-card");
+    card.append(el("h3", "room-h", STARTER_TEXT.title || "Your Starter Kit"));
+    card.append(el("p", "note", STARTER_TEXT.intro || "Every new hero leaves the guild post with the same plain kit. It is not much. It is enough to start."));
+    card.append(el("p", "note starter-sub", STARTER_TEXT.subtitle || "Plain steel, leather and a little coin."));
+    if (!h) {
+      card.append(el("p", "note", STARTER_TEXT.unpublished || "The starter kit has not reported in yet."));
+      starterRoot.append(card);
+      return;
+    }
+
+    // --- Your kit summary ---
+    var kitSection = el("div", "starter-kit");
+    kitSection.append(el("h4", "room-h", STARTER_TEXT.yours || "Your kit"));
+    if (h.kit_given) {
+      kitSection.append(el("p", "starter-given", STARTER_TEXT.kit_given || "Your kit was handed over at the post."));
+    } else {
+      kitSection.append(el("p", "note", STARTER_TEXT.kit_none || "No kit has been handed to you yet."));
+    }
+
+    // Kit items list (weapon, armour, gold, potions, oil from hero sheet)
+    var kitList = el("ul", "room-list starter-items");
+    var wName = (h.weapon && h.weapon.name) ? clean(String(h.weapon.name), 40) : null;
+    if (wName) {
+      var wLi = el("li", "room-row starter-row");
+      wLi.append(el("img", "starter-icon", ""));
+      wLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; wLi.lastChild.alt = "";
+      wLi.lastChild.width = 24; wLi.lastChild.height = 24; wLi.lastChild.loading = "lazy";
+      wLi.append(el("span", "", (STARTER_TEXT.weapon_line || "Weapon: {item}").replace("{item}", wName)));
+      kitList.append(wLi);
+    }
+    var aName = (h.armour && h.armour.name) ? clean(String(h.armour.name), 40) : ((h.armor && h.armor.name) ? clean(String(h.armor.name), 40) : null);
+    if (aName) {
+      var aLi = el("li", "room-row starter-row");
+      aLi.append(el("img", "starter-icon", ""));
+      aLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; aLi.lastChild.alt = "";
+      aLi.lastChild.width = 24; aLi.lastChild.height = 24; aLi.lastChild.loading = "lazy";
+      aLi.append(el("span", "", (STARTER_TEXT.armour_line || "Armour: {item}").replace("{item}", aName)));
+      kitList.append(aLi);
+    }
+    if (h.gold != null) {
+      var gLi = el("li", "room-row starter-row");
+      gLi.append(el("img", "starter-icon", ""));
+      gLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; gLi.lastChild.alt = "";
+      gLi.lastChild.width = 24; gLi.lastChild.height = 24; gLi.lastChild.loading = "lazy";
+      gLi.append(el("span", "", (STARTER_TEXT.gold_line || "Gold: {gold}").replace("{gold}", String(h.gold))));
+      kitList.append(gLi);
+    }
+    if (h.potions != null && +h.potions > 0) {
+      var pLi = el("li", "room-row starter-row");
+      pLi.append(el("img", "starter-icon", ""));
+      pLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; pLi.lastChild.alt = "";
+      pLi.lastChild.width = 24; pLi.lastChild.height = 24; pLi.lastChild.loading = "lazy";
+      pLi.append(el("span", "", (STARTER_TEXT.potion_line || "Potions: {n}").replace("{n}", String(h.potions))));
+      kitList.append(pLi);
+    }
+    if (h.oil != null && +h.oil > 0) {
+      var oLi = el("li", "room-row starter-row");
+      oLi.append(el("img", "starter-icon", ""));
+      oLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; oLi.lastChild.alt = "";
+      oLi.lastChild.width = 24; oLi.lastChild.height = 24; oLi.lastChild.loading = "lazy";
+      oLi.append(el("span", "", (STARTER_TEXT.oil_line || "Oil: {n}").replace("{n}", String(h.oil))));
+      kitList.append(oLi);
+    }
+    if (kitList.children.length === 0) {
+      kitSection.append(el("p", "note", STARTER_TEXT.kit_list_empty || "The post has not reported its kit."));
+    } else {
+      kitSection.append(el("p", "room-h starter-list-h", STARTER_TEXT.kit_list || "What the post gives"));
+      kitSection.append(kitList);
+    }
+    card.append(kitSection);
+
+    // --- First steps checklist ---
+    var stepsSection = el("div", "starter-steps");
+    stepsSection.append(el("h4", "room-h", STARTER_TEXT.first_steps || "First steps"));
+    var steps = [
+      { key: "step_wear",   icon: "web/icons/starter/starter_step_wear.png",   check: function() { return wName != null; } },
+      { key: "step_quest",  icon: "web/icons/starter/starter_step_quest.png",  check: function() { return h.quest && String(h.quest).length > 0; } },
+      { key: "step_delve",  icon: "web/icons/starter/starter_step_delve.png",  check: function() { return h.delves != null && +h.delves > 0; } },
+      { key: "step_return", icon: "web/icons/starter/starter_step_return.png", check: function() { return h.kills != null && +h.kills > 0; } }
+    ];
+    var stepList = el("ul", "room-list starter-checklist");
+    for (var si = 0; si < steps.length; si++) {
+      var s = steps[si];
+      var done = s.check();
+      var sli = el("li", "room-row starter-step" + (done ? " starter-done" : ""));
+      sli.append(el("img", "starter-icon", ""));
+      sli.lastChild.src = s.icon; sli.lastChild.alt = "";
+      sli.lastChild.width = 24; sli.lastChild.height = 24; sli.lastChild.loading = "lazy";
+      sli.append(el("span", "starter-step-label", STARTER_TEXT[s.key] || s.key));
+      sli.append(el("span", "starter-step-status" + (done ? " done" : ""), done ? (STARTER_TEXT.step_done || "Done") : (STARTER_TEXT.step_todo || "Not yet")));
+      sli.setAttribute("aria-label", (STARTER_TEXT.aria_kit || "{item}").replace("{item}", STARTER_TEXT[s.key] || s.key) + " \u2014 " + (done ? (STARTER_TEXT.step_done || "Done") : (STARTER_TEXT.step_todo || "Not yet")));
+      stepList.append(sli);
+    }
+    stepsSection.append(stepList);
+    card.append(stepsSection);
+
+    // --- Recently enlisted heroes from the town snapshot ---
+    var recentSection = el("div", "starter-recent");
+    recentSection.append(el("h4", "room-h", STARTER_TEXT.new_title || "New to Bellmire"));
+    var allHeroes = arr(last && last.payload && last.payload.heroes);
+    // Collect heroes at level 1 as "recently enlisted"
+    var newHeroes = [];
+    for (var ni = 0; ni < allHeroes.length && newHeroes.length < 10; ni++) {
+      var nh = allHeroes[ni];
+      if (nh && +nh.level === 1 && nh.delves != null && +nh.delves <= 1) {
+        newHeroes.push(nh);
+      }
+    }
+    if (newHeroes.length === 0) {
+      recentSection.append(el("p", "note", STARTER_TEXT.new_recent_empty || "No one has enlisted lately."));
+    } else {
+      recentSection.append(el("p", "note", STARTER_TEXT.new_recent || "Newly enlisted"));
+      var nul = el("ul", "room-list starter-new-list");
+      for (var ri = 0; ri < newHeroes.length; ri++) {
+        var rh = newHeroes[ri];
+        var rli = el("li", "room-row starter-new-row");
+        rli.append(el("img", "starter-icon", ""));
+        rli.lastChild.src = "web/icons/starter/starter_new_enlisted.png"; rli.lastChild.alt = "";
+        rli.lastChild.width = 24; rli.lastChild.height = 24; rli.lastChild.loading = "lazy";
+        var rName = clean(String(rh.name || "?"), 30);
+        rli.append(el("span", "starter-new-name", (STARTER_TEXT.new_line || "{name} took the guild\u2019s kit.").replace("{name}", rName)));
+        nul.append(rli);
+      }
+      recentSection.append(nul);
+    }
+    card.append(recentSection);
+
+    // --- Tips ---
+    var tipsSection = el("div", "starter-tips");
+    var tipKeys = ["tip_wear", "tip_oil", "tip_potion", "tip_bank", "tip_sell", "tip_next"];
+    var hasTips = false;
+    for (var ti = 0; ti < tipKeys.length; ti++) {
+      if (STARTER_TEXT[tipKeys[ti]]) { hasTips = true; break; }
+    }
+    if (hasTips) {
+      var tipUl = el("ul", "room-list starter-tip-list");
+      for (var ti2 = 0; ti2 < tipKeys.length; ti2++) {
+        var tipVal = STARTER_TEXT[tipKeys[ti2]];
+        if (tipVal) {
+          var tli = el("li", "room-row starter-tip");
+          tli.append(el("span", "starter-tip-text", tipVal));
+          tipUl.append(tli);
+        }
+      }
+      tipsSection.append(tipUl);
+    }
+    card.append(tipsSection);
+
+    starterRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

@@ -1,4 +1,4 @@
-# WORK_PLAN.md — TL RUN 117 (14:58 CT 4 Dec 2026)
+﻿# WORK_PLAN.md — TL RUN 117 (14:58 CT 4 Dec 2026)
 # Three merges (hub H130 reputation tab + viewershop fix, content C-370
 #   landmark_events _alt variants, art vendor carts 9 glb 40 renders).
 # Hub publish 117 BLOCKED — Blender bridge down, cannot mktree/push.
@@ -108,3 +108,4 @@ No items. hub_equipment_text retracted by SV-129 (not a gap). CHECK aligned. All
   - **Hub side:** 0 unwired hub_*_text keys. Next hub cycles are panel polish / verb-wire.
   - **Game build side:** 2 town_* keys (house_trim, market_carts). S293's house_trim uncommitted on disk.
   - **Polish:** E2E Twitch testing, prestige/season surfaces, viewer bets UI, alt_intros audit.
+

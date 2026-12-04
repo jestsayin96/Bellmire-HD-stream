@@ -62,3 +62,17 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: 6 per-hero bounty fields + bounty_board global block.
   - Parse: 0 errors. Gates: offfloor 0/2247, twitch OK, townwalk runs,
     delve OK.
+
+- **D282 — System 36 (Hub Notifications) engine foundation** (4 Dec 2026)
+  - notifications.gd: 125-line foundation. 15 notification types (level_up,
+    item_found, death, achievement, bounty_done, bounty_failed, scout_done,
+    craft_done, gold_earned, party_change, raid_survived, season_reward,
+    quest_done, errand_done, general). push() / push_uid() append timestamped
+    notes per hero (MAX_NOTES=50). mark_read() / mark_read_before() clear
+    unread. hero_snapshot() exports notify_unread, notify_total, notify_recent
+    (last 20). hub_mark_read() action-queue endpoint.
+  - town.gd: wired var notifications: Node, node setup after bounty.
+  - hub_actions.gd: 1 KIND (notify_read), translate() + decide() dispatch.
+  - snapshot_pub.gd: 3 per-hero notification fields (notify_unread,
+    notify_total, notify_recent).
+  - Parse: 0 errors. Gates: offfloor 0, twitch OK, townwalk runs, delve OK.

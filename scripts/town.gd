@@ -378,6 +378,7 @@ var achievements: Node  # Achievements (System 32)
 var crafting: Node  # Crafting (System 26)
 var scout: Node  # Scout (System 27)
 var bounty: Node  # Bounty Board (System 28)
+var notifications: Node  # Notifications (System 36)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -609,6 +610,11 @@ func _ready() -> void:
     bounty.name = "Bounty"
     add_child(bounty)
     bounty.call_deferred("setup", self)
+    var _NotifyScript = load("res://scripts/notifications.gd")
+    notifications = _NotifyScript.new()
+    notifications.name = "Notifications"
+    add_child(notifications)
+    notifications.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

@@ -3333,4 +3333,31 @@ html.watch .shadow-job { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .shadow-jail { border-left-color: #c05a4a; background: rgba(180,50,30,.06); }
 html.watch .shadow-jail-held { color: #c05a4a; }
 
+/* H121: Encyclopedia (The Ledger of Things) — drops, materials, recipes discovery */
+.ency-card { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(40,25,10,.30); border-radius: 6px; background: rgba(40,25,10,.04); }
+.ency-tabs { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }
+.ency-search-row { margin: 6px 0; }
+.ency-search { max-width: 320px; }
+.ency-filters { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.ency-content { margin: 8px 0; }
+.ency-count { font-size: .92em; font-weight: 600; margin: 4px 0; }
+.ency-list { list-style: none; padding: 0; margin: 4px 0; }
+.ency-entry { padding: 6px 8px; margin: 2px 0; border-bottom: 1px solid rgba(40,25,10,.15); display: flex; align-items: baseline; gap: 8px; }
+.ency-entry:last-child { border-bottom: none; }
+.ency-entry-name { font-weight: 600; flex: 1 1 auto; margin: 0; }
+.ency-entry-state { font-size: .82em; white-space: nowrap; }
+.ency-known .ency-entry-state { color: #2a5a2a; }
+.ency-unknown .ency-entry-name { color: #8a7a6a; font-style: italic; }
+.ency-unknown .ency-entry-state { color: #8a7a6a; font-style: italic; }
+.ency-detail { margin: 8px 0; padding: 8px 10px; border-left: 3px solid #3a2a1a; border-radius: 0 4px 4px 0; background: rgba(40,25,10,.06); }
+.ency-have { color: #2a5a2a; font-weight: 600; }
+.ency-lack { color: #7a2a1a; }
+html.watch .ency-card { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
+html.watch .ency-entry { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .ency-known .ency-entry-state { color: #7ac87a; }
+html.watch .ency-unknown .ency-entry-name { color: #a8a898; }
+html.watch .ency-unknown .ency-entry-state { color: #a8a898; }
+html.watch .ency-detail { border-left-color: rgba(233,214,168,.18); background: rgba(233,214,168,.04); }
+html.watch .ency-have { color: #7ac87a; }
+html.watch .ency-lack { color: #c05a4a; }
 

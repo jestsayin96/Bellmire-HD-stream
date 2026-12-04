@@ -26219,5 +26219,88 @@
       "no_hero": "You need a hero to run a stall."
     }
   },
-  "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file."
+  "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
+  "town_scaffolds": {
+    "_note": "C-363 / town-first: scaffolds = the builder's scaffold raised round a house or special building when the town levels up and it grows (growth.gd _raise_scaffold_at: four poles, two plank rings, braces, a yellow pennant, a plank pile; cleared after SCAFFOLD_LIFE). tiers[3]{name,crier,plaque} keyed to town_buildings.tier_levels 1/5/9: tier 1 is lashed poles and make-do, tier 3 is a wright's frame. kinds{house,market_hall,stables,guild,bathhouse,mage_tower}:{up,down}: one crier line when the scaffold goes up and one when it comes down, tokens none. NO `see` key on purpose. No floor counts. READ BY: nothing yet. Dead until wired, on purpose.",
+    "tiers": [
+      {
+        "name": "Lashed Poles",
+        "crier": "Four poles lashed with rope and a few planks across. It leans a little. It holds.",
+        "plaque": "Mind the rope."
+      },
+      {
+        "name": "The Builders' Frame",
+        "crier": "A square frame, two planks high, braced on both sides. The yellow pennant says work is under way.",
+        "plaque": "Work in hand."
+      },
+      {
+        "name": "The Wright's Scaffold",
+        "crier": "Pegged poles, tight planks, a rail at every level. The wrights climb it like a stair.",
+        "plaque": "Pegged and true."
+      }
+    ],
+    "kinds": {
+      "house": {
+        "up": [
+          "Poles go up round a house. It is getting a new room.",
+          "A scaffold at a house door. The family sleeps next door tonight."
+        ],
+        "down": [
+          "The scaffold is down. The house is bigger and the door still sticks.",
+          "Poles stacked and gone. The house has its new room."
+        ]
+      },
+      "market_hall": {
+        "up": [
+          "Poles round the market hall. The traders shout over the hammers.",
+          "The market hall is under scaffold. Stalls move to the square."
+        ],
+        "down": [
+          "The scaffold is off the market hall. The roof is longer.",
+          "Market hall open again, a bay wider."
+        ]
+      },
+      "stables": {
+        "up": [
+          "Poles round the stables. The horses stand in the yard and complain.",
+          "Scaffold at the stables. The grooms mind the hooves."
+        ],
+        "down": [
+          "The stables are done. More stalls, same smell.",
+          "The scaffold is down at the stables. The horses are back in."
+        ]
+      },
+      "guild": {
+        "up": [
+          "Poles round the guild hall. The clerks work in the yard with their ink.",
+          "A scaffold at the guild hall. The notices go up on the poles."
+        ],
+        "down": [
+          "The guild hall stands finished. The scaffold goes to the next job.",
+          "Guild hall done. A bigger room for the same arguments."
+        ]
+      },
+      "bathhouse": {
+        "up": [
+          "Poles round the bathhouse. The steam stops and the grumbling starts.",
+          "Scaffold at the bathhouse. Nobody is clean this week."
+        ],
+        "down": [
+          "The bathhouse is open. The scaffold is down and the water is hot.",
+          "Bathhouse done. A bigger tub, and a queue for it."
+        ]
+      },
+      "mage_tower": {
+        "up": [
+          "Scaffold round the mage tower. The mage asks the wrights not to touch the top.",
+          "Poles at the tower. A wright climbs, and a cat climbs after."
+        ],
+        "down": [
+          "The tower scaffold is down. It is taller, and nobody is sure how.",
+          "Poles gone from the tower. The top still hums a little."
+        ]
+      }
+    }
+  },
+  "_note_c363": "C-363: town_scaffolds added (tiers + kinds up/down). Pre-staged for growth.gd scaffolds. READ BY: nothing yet. Dead until wired, on purpose."
 }

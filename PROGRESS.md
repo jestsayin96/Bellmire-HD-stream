@@ -29227,3 +29227,27 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-362, pre-stage hub_viewershop_text / hub_starter_text / hub_fishing_text. Stale: all three already staged (the 7 unwired hub_*_text are hub-lane wiring). Took the next gaps instead.
 **Added to data/lore_lines.json (3 keys, +2 dead data):** retreat_lines (System 24, S286: paid/called/home/cancelled + replies), stall_lines (System 29 pre-stage: open/closed/listed/sold/sold_seller/crier + replies), _note_c362.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order. No new data file. READ BY: nothing yet (needs game build / hub wiring).
+
+## C-363 — 4 Dec 2026 (CT) — town_scaffolds
+**TAKE THIS NEXT gave:** C-362 (pre-stage hub texts). Stale: already done in C-362. Took town growth/building text instead (standing order 1).
+**Added to data/lore_lines.json (2 keys, +1 dead data):** town_scaffolds (3 tiers keyed to 1/5/9, plus up/down crier lines for house, market_hall, stables, guild, bathhouse, mage_tower), _note_c363. For growth.gd _raise_scaffold_at.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs growth.gd wiring by the game build lane).
+
+---
+## TL-110 — 08:58 CT, 4 Dec 2026 — Four merges, Hub publish 112 (mktree fix)
+**Merges:** laptop S288 (shadow hall extras System 43 — duel, confiscate, job, status),
+  hub H123 (starter kit panel + reputation icons), content C-363 (town_scaffolds),
+  art Icons-20 (8 reputation PNGs).
+**Hub publish 112:** gh-pages 3aaaf9b79→afb6b8bf4. CORRECTIVE PUBLISH: pub 111 (3aaaf9b79)
+  used origin/hub:web which only contained icons/. Pub 112 rebuilt full tree via mktree
+  bytes mode: .nojekyll, app.js, fonts/, icons/ (272 from main:web/icons), index.html,
+  og.png, style.css. 283 files total. No force-push — broken pub 111 is harmless ancestor.
+  H123 Starter Kit panel now LIVE. Screenshot verified: page loads clean, Starter Kit tab visible.
+  Security gate PASS: el()-only, no innerHTML on snapshot values, clean() on names.
+**KINDS:** 46→50 (+shadow_duel, shadow_confiscate, shadow_job, shadow_status from S288).
+  Supabase CHECK at 52 (pre-migrated, SV-123 verified). ALIGNED.
+**Dead data:** 26. Delta from TL-109 (26): H123 wired hub_starter_text (-1), C-363 added
+  town_scaffolds (+1), Icons-20 added reputation icons (not a data key, +0). Net 0.
+**Push:** main already at origin (SV-123 pushed). gh-pages pushed (pub 112 fix).
+**Plan sync:** WORK_PLAN.md blob e1a3a5e1853d on all 7 worktrees and all 6 origin branches.
+**All missing systems DONE** (S288 was the last — SV-123 confirmed).

@@ -1,3 +1,18 @@
+- **D-S290 — town visual feature crier text wiring (8 town_* keys)** (4 Dec 2026, game build)
+  - growth.gd: wired 8 town_* decorative feature content keys from lore_lines.json
+    (town_chimney_smoke, town_door_awnings, town_front_benches, town_produce_displays,
+    town_street_banners, town_street_lanterns, town_street_life, town_window_flower_boxes).
+    Lazy-load via _feature_text_ready() matching S289 scaffold pattern.
+    _econ_level tracks raw economy level before visual clamping. _econ_to_tier()
+    maps economy level to tier 1-3 using _TIER_AT thresholds [1, 5, 9].
+    show_level() now calls _emit_feature_criers() on tier transitions, emitting
+    per-feature crier text from tiers[]{crier} to feed. town_street_life handled
+    as compound key with sub-features (yard_storage, vendor_carts). 7 new vars/consts,
+    5 new funcs (_feature_text_ready, _econ_to_tier, _emit_feature_criers,
+    _emit_sub_crier + vars), show_level updated. +85 lines. Dead data wires 8 of 9
+    unwired town_* keys (town_bank remains — building not yet in engine).
+  - Parse: 0 errors. Town visual progression standing order item 4.
+
 ## TL-109 — 4 merges + hub publish 110 — 2026-12-04 07:58 CT
 
 Four merges to main:

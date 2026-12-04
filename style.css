@@ -3252,3 +3252,33 @@ html.watch .dice-table-throws li { border-bottom-color: rgba(233,214,168,.08); }
 html.watch .dice-table-own { border-left-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.04); }
 html.watch .dice-table-limits span { background: rgba(58,166,160,.08); color: var(--teal, #3aa6a0); }
 html.watch .dice-table-record { border-left-color: rgba(233,214,168,.18); }
+
+/* H118: Guild panel styles */
+.guild-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.guild-yours { margin: 8px 0; }
+.guild-name { font-weight: 600; font-size: 1.05rem; margin: 4px 0; }
+.guild-rank { font-size: .88rem; text-transform: capitalize; }
+.guild-motto { font-style: italic; font-size: .92rem; margin: 4px 0; color: var(--ink-soft); }
+.guild-rep { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--gold-dk, #8a5a0a); border-radius: 0 4px 4px 0; background: rgba(90,60,28,.04); }
+.guild-members { font-size: .88rem; }
+.guild-vault { margin: 8px 0; padding: 6px 8px; border: 1px solid var(--edge-1, rgba(90,60,28,.18)); border-radius: 4px; }
+.guild-roll { margin: 8px 0; }
+.guild-member-list { list-style: none; padding: 0; margin: 4px 0; }
+.guild-member-row { padding: 4px 8px; margin: 2px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.guild-member-row:last-child { border-bottom: none; }
+.guild-member-name { font-weight: 600; font-size: .93rem; }
+.guild-member-rank { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; margin-left: auto; }
+.guild-list-section { margin: 10px 0; padding: 8px 0; border-top: 1px solid var(--edge-1, rgba(90,60,28,.18)); }
+.guild-all-list { list-style: none; padding: 0; margin: 4px 0; }
+.guild-all-row { padding: 6px 8px; margin: 3px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.guild-all-row:last-child { border-bottom: none; }
+.guild-all-name { font-weight: 600; font-size: .93rem; }
+.guild-all-members { font-size: .85rem; }
+.guild-all-motto { font-style: italic; font-size: .85rem; color: var(--ink-soft); }
+.guild-pending-note { font-style: italic; margin: 8px 0; }
+html.watch .guild-card { border-color: rgba(233,214,168,.12); }
+html.watch .guild-member-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .guild-all-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .guild-rep { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
+html.watch .guild-vault { border-color: rgba(233,214,168,.12); }
+html.watch .guild-list-section { border-top-color: rgba(233,214,168,.12); }

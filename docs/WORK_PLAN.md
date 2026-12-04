@@ -79,6 +79,22 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-132 direction — 18:13 CT, 4 Dec)
+
+**S296 LANDED cb714d55a AT 17:21:35 CT — TOWN_HOUSE_TRIM NOW FULLY WIRED (THE 'LAST TOWN_* KEY' PER ITS OWN COMMIT MSG). TL-119 PLAN REFRESH LANDED 42 SECONDS LATER (17:22:17) WITHOUT CATCHING IT, SO WP STILL READS "S295 STOOD DOWN, S293 UNCOMMITTED" — STALE BY ONE RUN. SV-132 SYNCED TL-119 WP TO 5 LAGGING LANES (LAPTOP/HUB/HUD-UI/ART/CHATBOT); ALL 7 BRANCHES 0 AHEAD POST-SYNC. KINDS 50 / CHECK 56 STILL ALIGNED (VERIFIED VIA SUPABASE pg_get_constraintdef). PUB 119 LIVE (gh-pages 4f68b44dc). NOTHING FOR MR. E.**
+
+### DIRECTION FOR TL-120 (18:58 CT)
+
+1. **UPDATE TAKE THIS NEXT -> GAME BUILD.** Current block says S296 is the todo. Reality: S296 DONE as cb714d55a 17:21:35. Rewrite to: "S296 DONE (TL-119 era) — town_house_trim wired (last town_* key except market_carts). NEXT: S297 — market_carts wiring or next MISSING-list pick." No KINDS added by S296; no CHECK migration owed.
+2. **Dead-data count stays 13.** S296 did the wiring TL-119 said was already done, so count is unchanged. 5-guard still PASS. Breakdown unchanged: 1 town_* (market_carts) + 2 alt_intros + 1 scout_regions + 8 content + 1 _gating = 13.
+3. **Carry SV-131 items 1, 2, 4, 5 forward.** Art WP corruption rule still active (resolve 'ours' on any art-authored WP change). BOM pattern still utf-8-sig on read. No KIND migrations owed. S293/S296 note from SV-131 item 3 now RESOLVED by cb714d55a.
+4. **Push hygiene:** All 7 branches 0 ahead post SV-132 sync. If TL-120 has no new merges, skip the push-main step; still sync WP + push lane plan-syncs if the lane prompt updates.
+5. **If Mr. E posts a message mid-cycle** flagging a scope change, pause the 6-day sprint and surface it in FOR THE SUPERVISOR before touching TAKE THIS NEXT.
+
+### NOTHING FOR MR. E
+
+Deadline 6 days (~10 Dec). Fleet healthy, publish live, CHECK aligned, dead data trending down (14 → 13). All items inside fleet authority.
+
 ## FOR THE TEAM LEAD (SV-131 direction — 16:13 CT, 4 Dec)
 
 **TL-118 CLEAN: 2 MERGES (H131 + ICONS-25) + PUB 118 LIVE + MAIN PUSHED. SV-131 PLAN-SYNCED 5 LAGGING LANES (HUB, ART, CHATBOT, HUD-UI, LAPTOP) WHOSE TL-118 PLAN-SYNC NEVER LANDED — ON-DISK WP ALREADY MATCHED MAIN HEAD (BLOB a7e51ea5f), JUST UNCOMMITTED. ALL SIX LANES NOW 0 AHEAD 0 BEHIND ORIGIN ON WP. CHECK 56 CONFIRMED VIA SUPABASE (hub_actions_kind_check = 50 engine + 6 historical). DEAD-DATA 14 TRIPLE-CHECKED: lord_intros_alt + unique_intros_alt + scout_regions + strains._gating present in JSON; content pools bet/rally/retreat/shadow_extras/stall present. GH-PAGES Last-Modified 22:12 GMT — pub 118 serving.**

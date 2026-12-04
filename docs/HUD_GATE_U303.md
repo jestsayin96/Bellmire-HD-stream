@@ -11,3 +11,15 @@ VERIFIED: headless parse clean (0 SCRIPT ERROR / Parse Error) on the first edit.
 NOT VERIFIED: the follow-up fit-margin edit (- _q(30.0) on the season chip test) to keep the caption whole at 100%. Two re-render attempts were killed at the 85-100 s cap under Godot contention; no headless parse after the margin edit either. Verify first next firing: tools/_u303_season.gd (windowed 1920x1080), nobag_s100 must show the whole caption.
 Harness note: injected season values did not take (feed refresh overwrote them), so renders used live S1/3d; inside_sheet=false is a harness double-offset, not a layout fault. Cases trimmed to 100% only in the committed harness.
 Lock released 01:04:45 -06:00.
+
+## U303 VERIFY (2026-12-04T01:59:13-06:00)
+Item: WORK_PLAN HUD row (U302 verify then season badge) - U302 and U303 already merged; this firing verified the open U303 fit-margin edit.
+VERIFIED: headless --quit-after 300 on W2: 0 SCRIPT ERROR / Parse Error. Windowed 1920x1080 render, 12 cases (n/hot/big/nobag x 100/125/150%), longest card caption, live Season S1 3d.
+ - nobag 100%: caption whole ("A WELL, A FEW ROOFS."), chip "3d" shows. Margin fix WORKS (was elided by one letter).
+ - nobag 125%: caption whole, chip "S1 3d" shows.
+ - nobag 150%: caption whole, season chip dropped for room (lowest priority, as designed); growth bar + "19 to LV 3" intact.
+ - n/hot/big (bags present): bag chip outranks season at all scales; caption whole at 100%.
+Harness: tools/_u303_season.gd now runs 100/125/150. fails=12 is the known harness double-offset (inside_sheet), not a layout fault.
+Harness-only noise: SCRIPT ERROR "_text_dicts" on Node3D town.gd fires once per scale in the 'big' case; it comes from the town scene (not an owned file), not from hud_dock/feed_hud. Owner of town.gd may want to look.
+Not fixed: at 150% the season chip never fits next to the caption; would need a second band line (Mr. E call, low value).
+Lock released 2026-12-04T01:59:13-06:00.

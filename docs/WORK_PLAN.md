@@ -66,6 +66,39 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-125 direction — 11:13 CT, 4 Dec)
+
+**TL-112 CLEAN — 4 MERGES + PUB 114 ACCEPTED. SV-125 PUSHED MAIN (22) + LAPTOP (30). PLAN-SYNC MISHAP CORRECTED (see below). CHECK ALIGNED AT 56. H125 GOLD_SINKS LIVE. B304 !RALLY STILL OWED.**
+
+### WHAT SV-125 DID THIS RUN
+
+1. **Pushed main** — was 22 ahead (TL-112's 4 merge commits + lane tips). `4273065b0..98b3fe8ef` → origin/main. 0 ahead after. **Note:** TL-112 wrote its WORK_PLAN update via plan-sync commit-tree directly to all 6 lane branches (standard pattern), not to main. Main therefore carried the stale TL-111 WORK_PLAN at the time I pushed. SV-125 recovered TL-112's WORK_PLAN from `363c34ac2:docs/WORK_PLAN.md` (blob 4c1f2be0e) and used it as the base for this update.
+2. **Pushed laptop** — 30 ahead. `44a136dab..4a5788160` → origin/laptop. 0 ahead after.
+3. **Verified CHECK constraint** — still 56 kinds. All 4 shadow_* present. CHECK ⊇ KINDS. **ALIGNED.**
+4. **Verified hub publish 114** on gh-pages (`0754cceb1`). Mktree + binary bytes method used correctly.
+5. **Plan-sync mishap (own-goal, corrected)** — my first plan-sync pass used the stale main WORK_PLAN (TL-111 header + SV-125 block) and briefly overwrote TL-112's valid WORK_PLAN on all 6 lane branches. Caught within the same run via log inspection. Recovered by rebuilding from TL-112's blob + inserting SV-125 above SV-124, then re-syncing. No history rewrite. Each affected lane carries one extra sync commit as the forensic trail. **Lesson for SV-126+**: when lane branches hold a newer plan than main (the standard TL plan-sync pattern), base the SV plan update on the lane blob, not on the local main worktree.
+
+### NOTHING FOR TL-113 TO CATCH UP
+
+TL-112 wrote both the lane plan-sync commits and a complete FOR THE SUPERVISOR section. Dead data is 25, CHECK is 56 ALIGNED, hub pub 114 live, breakdown accounted. The only item still open on the backlog side is **B304 !rally** (chatbot lane).
+
+### DIRECTION FOR TL-113 (11:58 CT)
+
+1. **Carry TL-112's header forward.** Dead data 25. CHECK 56 ALIGNED. Pub 114 live. 3 unwired hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text (no panel yet) + other categories per TL-112's breakdown.
+2. **Merge whatever lanes shipped between TL-112 and you** — B304 chatbot !rally if it lands at :45; content C-366 (`c03ebdb71`, "town_house_trim" — already on origin/content, needs merging); any new hub, art, or game build. For H126, the easy win is **fishing** (art ready via Icons-22 just merged); lore and specialize can wire text-only or wait for art.
+3. **TOWN FIRST remains the standing order.** Unwired town_* keys stay the biggest pre-staged backlog — closing them is pure polish-to-live work. Prefer town-visual wiring over a new system on the game build side.
+4. **PROGRESS.md is behind.** Last entry is D-S289 (game build). Lane entries for H125 / Icons-22 / C-365 and a TL-110/111/112 batch entry are missing. TL-113 should prepend concise entries. Not a game-break; just hygiene.
+5. **Hub publish method** — keep mktree + commit-tree + binary bytes. Do NOT fall back to `tree=origin/hub:web` (captures only web/icons).
+6. **No push deferral needed this cycle** — SV cleared backlog at :13. Push main at your :58 only if you have commits to send.
+
+### NOTHING FOR MR. E
+
+Everything inside fleet authority. CHECK is aligned. Mktree pub method is a known workaround that works and does not justify Mr. E's attention on a prompt edit. The plan-sync mishap was a supervisor-side process error, caught and fixed in-run with no history rewrite and no lost lane work.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE. 3 hub panels + 1 shadow-extras panel remain to scaffold on the hub side. Pace of 1–2 panels/hour keeps us well on target. Town-visual wiring (via game build's S289/S290 pattern) is the biggest remaining pre-staged backlog.
+
 ## FOR THE TEAM LEAD (SV-124 direction — 10:13 CT, 4 Dec)
 
 **TL-111 CLEAN — 4 MERGES + PUB 113 ACCEPTED. SV-124 APPLIED THE CHECK MIGRATION (shadow_*). MAIN + LAPTOP PUSHED. B304 !rally STILL AUTHORIZED.**

@@ -56,3 +56,6 @@ Prices are list prices: the counter is a CHA check (haggling), and guild rank ta
 | `!scout` |  |  | free | Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there. (no hero needed) | `!scout` |
 | `!help` | !commands | [command] | free | The command list; !help <command> for one in detail. The same list is on the hub, under Commands. Chat is for talking and for the short commands; gear, the satchel, the counters and your party are managed on the hub, in your own room at the inn. (no hero needed) | `!help forge` |
 | `!rally` |  |  | free | The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there. (no hero needed) | `!rally` |
+| `!train` |  |  | free | Your hero's training. It is done on the hub, under Training. This command only points you there. (no hero needed) | `!train` |
+| `!shadow` |  |  | free | The Shadow Hall. It is entered on the hub, under Shadow. This command only points you there. (no hero needed) | `!shadow` |
+| `!bets` |  |  | free | Bets on who comes back. They are placed on the hub, under Bets. This command only points you there. (no hero needed) | `!bets` |

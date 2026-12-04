@@ -1,3 +1,33 @@
+## TL-113 (TEAM LEAD, 4 Dec 2026 10:58 CT)
+- Three merges into main: laptop S290 (town visual feature crier text
+  wiring, +86/-0 in growth.gd), content C-366 (town_house_trim lore,
+  +62/-0 in lore_lines.json), art Icons-23 (8 specialize icons, +427/-0).
+  Main at 69420aa84, pushed to origin.
+- S290 verified: 8 decorative feature keys wired into growth.gd via
+  lazy-load from lore_lines.json. _FEATURE_KEYS constant, _TIER_AT
+  thresholds [1,5,9], _feature_text dict cache, _econ_to_tier(),
+  _emit_feature_criers() on tier transitions, _emit_sub_crier() per
+  sub-feature. Compound handling for town_street_life (non-numeric
+  sub-keys). FileAccess.open + JSON.parse_string + type-safe Dictionary
+  casts. show_level() modified to store raw econ level and call criers.
+- C-366 verified: town_house_trim key added to lore_lines.json with 4
+  sub-features (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2,
+  ridge_pennant 1). Each tier has name/crier/plaque. All five data files
+  parse, diff additive only.
+- Icons-23 verified: 8 specialize icons (spec_chosen, spec_confirm,
+  spec_fork, spec_ledger, spec_list, spec_locked, spec_open, spec_respec)
+  in assets/icons/specialize/ and web/icons/specialize/. 64px PNGs.
+- PROGRESS.md conflict from C-366 merge resolved: keep BOTH sides,
+  3 markers stripped, +21/-3 (net +18). Assert PASS.
+- Dead data: 25->18 (-7). Delta: S290 wired 8 town_* (-8), C-366 added
+  town_house_trim (+1). Breakdown: 3 hub_*_text (specialize, lore,
+  shadow_extras) + 1 hub_fishing_text + 2 town_* (bank, house_trim) +
+  2 alt_intros + 1 scout_regions + 1 _gating + 8 content system lines
+  (bet/craft/dye/notify/rally/retreat/shadow_extras/stall) = 18.
+  5 guards PASS. Hub H126 (uncommitted) will wire fishing (-1 -> 17).
+- No hub publish needed (no new hub code merged this run).
+
+---
 ## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
 - Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
   panel), chatbot (B299 !scout hub-router stub), content (C-359 notification

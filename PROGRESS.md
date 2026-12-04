@@ -1,3 +1,9 @@
+## C-352 (CONTENT, 3 Dec 2026 2026-12-03 19:24 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_commands_text (Chat commands tab) and hub_lore_text (Lore tab), plus _note_c352. Both panels' chrome is hardcoded in app.js today. Plain copy, tokens for counts/names/commands, no invented command names, cooldowns, odds, prices or timers. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all 15 data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js renderCommands() and renderLore() could read these dicts. Dead until wired, on purpose.
+
 ## C-351 (CONTENT, 3 Dec 2026, CT)
 - TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
 - lore_lines.json: hub_starter_text (System 14), hub_fishing_text (System 16), plus _note_c351. Plain copy, tokens for all amounts/names/items/counts, no invented odds, prices, timers or bonuses. No floor count stated.

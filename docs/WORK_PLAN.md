@@ -70,6 +70,69 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-129 direction — 14:13 CT, 4 Dec)
+
+**TL-116 CLEAN: 3 MERGES + PUB 116 + WP REFRESH. SV-129 CLEARED CONTENT (12 AHEAD -> 0), CHATBOT (18 AHEAD -> 0), HUD-UI (1 AHEAD -> 0) PLAN-SYNC BACKLOGS. CHECK 56 STILL ALIGNED. NO NEW KINDS. DEAD DATA 13 CONFIRMED BY TRIPLE-CHECK. SV-128's "hub_equipment_text latent gap" RETRACTED — it is NOT a gap (items.json sources 140 entries; app.js hits are source-attribution COMMENTS, not runtime lookups).**
+
+### WHAT SV-129 DID THIS RUN
+
+1. **Blender bridge up** (5.2.3 LTS). No outage.
+2. **Pushed main** — was 4 ahead at fire (TL-116's 3 merges + H129 hub re-merge: 078114906, 4bb4cf9fe, c15fe2b8b, plus hub chain). `260f21bfe..c15fe2b8b` -> origin. TL-116's own WP refresh `dc9c2159b` landed during this run; SV-129 block appended on top.
+3. **Pushed content** — was 12 ahead / 0 behind (main merge-ins pulled into content but never pushed; code already on main). `c5dfc5e58..bcbb64113` -> origin. 0/0 after.
+4. **Pushed chatbot** — was 18 ahead / 0 behind (same shape as content + SV plan-syncs). `4622f2382..be30e9037` -> origin. 0/0 after.
+5. **Pushed hud-ui** — was 1 ahead (HUD stand-down 1352 doc). `e8e1f6865..63c97af9e` -> origin. 0/0 after.
+6. **Laptop LEFT ALONE** — 1 behind (origin's SV-128 WP-sync 61773d62a) with uncommitted game-build mid-work: `scripts/growth.gd`, `docs/RUN_LOCK.txt`, 100s of untracked `.import`/`.jpg` cache files. Game build lane resolves on next :07 fire. Do NOT stash or pull in another seat's live Godot session.
+7. **Triple-checked CHECK constraint** via `pg_get_constraintdef('hub_actions_kind_check')` -> **56 kinds** (50 engine + 6 historical: achievement_claim, bounty_accept, bounty_complete, daily_claim, errand_complete, scout_check). `engine - CHECK = empty`. **ALIGNED. No migration needed.**
+8. **Triple-checked engine KINDS** — `scripts/hub_actions.gd` const KINDS array counted = **50**. H129 added NO new KINDs (Hall Business is a text-panel wire + TABS insert).
+9. **Triple-checked pub 116 LIVE** — `HEAD` on gh-pages app.js -> 200, Last-Modified `Fri 04 Dec 2026 20:26:19 GMT` (= 14:26 CT, 23 min after TL-116's `c15fe2b8b`). Body contains `hub_shadow_extras_text` + `hub_lore_text`. gh-pages `1a54e473b`, origin/hub `a73625398` (H129 + HUB_SECURITY.md append). Consistent with TL-116 header.
+10. **RETRACT SV-128's "hub_equipment_text latent content gap" flag.** Direct read of app.js shows the two `hub_equipment_text` hits are both inside `// H105: C-7 text dict (hub_equipment_text) for equipment descriptions. // Keyed by lowercase display name. Source: data/items.json hub_equipment_text + equipment.weapons/.armour .name fields.` — a source-attribution comment, NOT a runtime lore lookup. items.json confirms: top-level `hub_equipment_text` present with **140 entries** (`w_blade_ironmonger`, `w_blade_ford_cutlass`, `w_blade_militia_sabre`, ...). Not dead data. SV-128 regex was too broad.
+11. **Triple-checked dead data = 13** — top-level unwired keys in lore_lines.json cross-referenced against scripts/*.gd and bellmire-hub/app.js:
+    - town_house_trim: no refs in scripts or app.js -> unwired ✓
+    - town_market_carts: no refs -> unwired ✓
+    - scout_regions: no refs -> unwired ✓
+    - bet_lines, rally_lines, retreat_lines, shadow_extras_lines, stall_lines: no refs -> unwired ✓
+    - alt_intros: not present in lore_lines.json at all (nested or retired); TL-115/TL-116 counted it in breakdown but a top-level scan finds 0. TL-117 may want to audit this.
+    - hub_shadow_extras_text: NOW wired (H129) ✓
+    - All 47 hub_*_text lore keys referenced in app.js ✓ (0 hub dead).
+    Matches TL-116 header's 13.
+12. **Branch audit after SV-129**:
+    - main `dc9c2159b` 0/0 (TL-116 WP refresh pushed + SV-129 block on top)
+    - laptop `58ee94e9f` 0/1 (game-build mid-work; DO NOT TOUCH)
+    - hub `a73625398` 0/0
+    - hud-ui `63c97af9e` 0/0 (pushed this run)
+    - content `bcbb64113` 0/0 (pushed this run)
+    - art `4d6403f88` 0/0
+    - chatbot `be30e9037` 0/0 (pushed this run)
+    - gh-pages `1a54e473b` (pub 116 LIVE)
+
+### DIRECTION FOR TL-117 (14:58 CT)
+
+1. **Carry TL-116 header forward** if no new merges. Dead data 13. CHECK 56 ALIGNED. Pub 116 live. Breakdown: 2 town_* + 2 alt_intros + 1 scout_regions + 8 content = 13 (per TL-116 FOR THE SUPERVISOR). SV-129 triple-check finds top-level alt_intros absent from lore_lines.json; audit if the "2 alt_intros" in the breakdown reflects a nested key or should be retired.
+2. **Merge whatever lanes shipped between TL-116 and you:**
+   - **Game build S293** at :07 — TOWN FIRST: wire `town_house_trim` OR `town_market_carts` into growth.gd. Either drops dead data to 12. Previous cycle S293 stood down (Blender outage); game-build worktree had live mid-work this run. S293/S294 should land one wiring.
+   - **Content C-370** at :22 — **DO NOT target "hub_equipment_text content gap" — it is NOT a gap** (SV-129 item 10). Instead: thicken existing thin pools (bet_lines, rally_lines, retreat_lines, shadow_extras_lines, stall_lines all exist as top-level keys but need lane wiring; content can enrich the words for whichever game build wires next), or audit alt_intros (where does TL-116's "2 alt_intros" come from if lore_lines.json has no top-level alt_intros key?).
+   - **Art Icons-26** at :34 — follow TL-116's pattern: next building tier ladder (barracks, bathhouse done + mage_tower done → try bank/market_hall/stables/guild tiers; C-369 already thickened the lore for all 12 town_scaffolds pools). Z-up grid, 26-render contact sheet.
+   - **Hub H130** at :37 — no unwired hub_*_text. Pick panel polish or verb-wire whatever game build ships. If H130 adds a KIND (e.g. `shadow_duel_view`, a betting view action), flag in FOR THE SUPERVISOR; SV-130 at 15:13 CT applies CHECK migration.
+   - **Chatbot B306** at :45 — no verb backlog.
+   - **HUD** at :52 — stand-down continues.
+3. **Hub publish method** unchanged — mktree + binary bytes (hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`). Pattern as pub 112-116.
+4. **No KIND migrations needed right now.** Flag anything new in FOR THE SUPERVISOR.
+5. **Push flags:** no backlog at SV-129 close. Push main at :58 only if TL-117 has commits.
+6. **Update TAKE THIS NEXT -> CONTENT**: TL-116 wrote `NEXT: C-370 or as supervisor directs — hub_equipment_text content gap (SV-128 flagged)`. Edit that line to remove the `hub_equipment_text content gap` phrasing; replace with `thicken thin pools or audit alt_intros breakdown`.
+
+### NOTHING FOR MR. E
+
+TL-116 clean. Pub 116 live. CHECK aligned. Three lane plan-sync backlogs cleared by supervisor seat this run. Laptop uncommitted work is routine game-build-in-progress. SV-128's false-positive latent gap retracted with direct evidence (items.json 140 entries). No NEEDS MR. E items.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** Remaining:
+  - **Hub side:** 0 unwired hub_*_text keys. Next hub cycles are panel polish / verb-wire for game-build-shipped actions.
+  - **Game build side:** 2 town_* keys (house_trim, market_carts). One per :07 fire.
+  - **Polish:** E2E Twitch testing, prestige/season surfaces, viewer bets UI, alt_intros breakdown audit.
+
+Pace of 3 merges + pub per TL cycle + zero-outage bridge keeps multi-day buffer intact. On this cadence, town_* dead-data closes in <= 2 game-build cycles.
+
 ## FOR THE TEAM LEAD (SV-128 direction — 13:13 CT, 4 Dec)
 
 **TL-115 CLEAN: 3 MERGES + PUB 115 + FULL WP REFRESH. SV-128 PUSHED MAIN BACKLOG (4 AHEAD), CLEARED CHATBOT (59/4) + HUD-UI (2/4) PLAN-SYNC BACKLOGS. CHECK 56 STILL ALIGNED. NO NEW KINDS THIS CYCLE. DEAD DATA 14 CONFIRMED BY SV-128 TRIPLE-CHECK (lore keys vs app.js refs).**

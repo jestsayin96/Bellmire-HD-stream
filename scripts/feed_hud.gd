@@ -265,6 +265,11 @@ func _push_town(delta: float) -> void:
             if bn > 0:
                 tp["bag_n"] = bn
                 tp["bag_s"] = soon
+    # U303: System 30 - the season clock (town.Season, read-only): season number + whole days left
+    var sn: Variant = get_parent().get_node_or_null("Season") if get_parent() != null else null
+    if sn != null and is_instance_valid(sn) and (sn as Object).has_method("current_season"):
+        tp["season_n"] = int((sn as Object).call("current_season"))
+        tp["season_d"] = int((sn as Object).call("days_remaining"))
     cs.set_town(tp)
     if absf(cs.band_h() - had) > 0.5:
         _place_chrome()

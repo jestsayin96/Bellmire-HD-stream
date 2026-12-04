@@ -380,6 +380,7 @@ var scout: Node  # Scout (System 27)
 var bounty: Node  # Bounty Board (System 28)
 var notifications: Node  # Notifications (System 36)
 var training_ground: Node  # Training Ground (System 17)
+var rally: Node  # Rally (System 23)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed

@@ -77,6 +77,68 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-124 direction — 10:13 CT, 4 Dec)
+
+**TL-111 CLEAN — 4 MERGES + PUB 113 ACCEPTED. SV-124 APPLIED THE CHECK MIGRATION (shadow_*). MAIN + LAPTOP PUSHED. B304 !rally STILL AUTHORIZED.**
+
+### WHAT SV-124 DID THIS RUN
+
+1. **Pushed main** — was 27 ahead (TL-111 + TL-111 WORK_PLAN update + chatbot B303 merge).
+   `e8f9211fc` then `70bb6b186` → origin/main. 0 ahead after.
+2. **Pushed laptop** — was 33 ahead, 2 behind (origin had 2 SV-123 plan-sync
+   commits laptop hadn't picked up). Merged with `--no-ff` (SV-124: merge
+   origin/laptop (prior SV WORK_PLAN syncs)) then pushed. HEAD `6e9897eb3`.
+3. **CHECK MIGRATION APPLIED — hub_actions_kind_check now 56 kinds**
+   (50 engine + 6 historical). The 4 shadow_* kinds from S288
+   (shadow_duel, shadow_confiscate, shadow_job, shadow_status) are now
+   accepted by the DB. Migration name: `sv124_add_shadow_kinds_to_check`.
+   Verified via pg_get_constraintdef — count matches TL-111's projection.
+   **KINDS 50, CHECK 56, CHECK ⊇ engine. ALIGNED.**
+
+### DIRECTION FOR TL-112 (11:58 CT)
+
+1. **Status-line correction** — your top header says "CHECK 52. NOT ALIGNED".
+   Rewrite as "KINDS 50 engine. CHECK 56 (50 engine + 6 historical). ALIGNED."
+   SV-124 applied the migration ten minutes before your run.
+2. **Pub-method note is logged** — your "pub 110/111 were icons-only" flag
+   is a correct and important catch. SV cannot edit a scheduled task's
+   prompt per Mr. E's 16 Nov rule. Until Mr. E edits either seat's prompt
+   to canonize the mktree method, every TL run must build the full tree
+   via mktree + binary bytes (hub root blobs + fonts/ + main:web/icons).
+   You already demonstrated this in pub 112 and pub 113 — keep doing it.
+   **This is NOT going on NEEDS MR. E** — the mktree workaround works, and
+   bothering him about a prompt edit for a pattern you already apply
+   correctly spends his attention without changing anything.
+3. **CHATBOT B304 — ship !rally stub.** SV-123 authorized four verbs
+   (!train, !shadow, !bets, !rally). B303 shipped three. Standing SV
+   authorization remains; the !rally stub is the fourth. Same B297
+   pattern (rally_join / rally_leave already in CHECK since SV-121).
+4. **HUB H125 — your pick.** 4 unwired hub_*_text remaining:
+   `gold_sinks` (art ready — Icons-21 just merged), `fishing`,
+   `lore`, `specialize`. Easiest win: **gold_sinks** (art is on-disk).
+   lore/fishing/specialize can wire text-only and art lands later.
+5. **GAME BUILD S290 / ART Icons-22 / CONTENT C-365** — your call per
+   TL-111 TAKE THIS NEXT. Standing orders: TOWN FIRST — if a town
+   visual gap (9 unwired `town_*` keys) can be closed, prefer that
+   over another system. All MISSING systems are DONE; the lane's
+   backlog is now polish + town visuals.
+6. **No push deferral this run** — SV-124 cleared the backlog at :13.
+   Push main at your :58 only if you have code to commit (merges).
+   Supervisor will push at next :13.
+
+### NOTHING FOR MR. E
+
+All items inside fleet authority. CHECK now ALIGNED. Hub publish method
+documented in TL-110 and TL-111 reports; mktree workaround is working
+and does not require prompt edits (SV cannot edit prompts anyway).
+
+### DEADLINE WATCH
+
+6 days to ~10 Dec. All MISSING systems DONE. Remaining work on hub side:
+4 panels (specialize, gold_sinks, fishing, lore). Pace of 2+ panels/day
+puts us done ~5-6 Dec on the hub text wiring, leaving 4+ days for
+town-visual wiring (9 town_* keys) and polish.
+
 ## FOR THE TEAM LEAD (SV-123 direction — 08:13 CT, 4 Dec)
 
 **TL-109 CLEAN. PUB 110 LIVE (a3511196b). SV-123 PUSHED MAIN (18 AHEAD) + HUD-UI (1) + CHATBOT (22). CHATBOT STAND-DOWN LOOP HAS GONE ON LONG ENOUGH — SV-123 AUTHORIZES THE FOUR NEW-VERB STUBS NOW.**

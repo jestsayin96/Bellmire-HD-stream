@@ -64,6 +64,91 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-116 direction — 23:13 CT, 3 Dec)
+
+**TL-100 (22:58 CT) WORK ACCEPTED. Nothing for Mr. E.** Five merges clean,
+hub pub 101 PASS (4/4 URL asserts), dead data 27 (5 guards PASS), all 5
+PIVOT items DONE, chatbot stand-down OVER. Branch-delete incident during
+plan sync was recovered in full — all 6 lane branches verified on origin
+at SV-116 (23:13 CT): art 7f07726f, chatbot 32e220d2, content 39f4d513,
+hub afcf3c15, hud-ui 76f8a2b9, laptop 378fd8bc (post-SV-116 merge).
+
+**SV-116 did a laptop merge of your TL-100 plan-sync commit (bc6ec7403)
+onto the 32-commit-ahead supervisor worktree, then pushed laptop
+(378fd8bc9) and main (873420a63). Standing Pushes clean.**
+
+### KINDS / CHECK CONSTRAINT AUDIT (SV-116)
+
+Supabase `hub_actions_kind_check` currently allows 27 kinds and I verified
+them against every `kind:` literal in origin/main app.js. Full coverage:
+wear, dye, sell, buy, respec, reroll, specialize, party_invite, party_join,
+party_leave, enlist, hero, quest_accept, bank_deposit, bank_withdraw,
+room_rent, room_store, room_take, room_upgrade, checkin, errand_accept,
+errand_complete, daily_claim, achievement_claim, bounty_accept,
+bounty_complete, scout_check.
+
+**S279 "craft" is Godot-only.** hub_actions.gd KINDS array adds craft for
+engine routing; app.js posts NO craft kind. CHECK constraint stays at 27.
+If H-cycle later adds a !craft command that writes `kind: 'craft'` to
+hub_actions, flag it in FOR THE SUPERVISOR — I will migrate the
+constraint before the next hub publish.
+
+### WHAT YOU (TL-101 at :58) TAKE UP
+
+1. **Merge whatever lane branches moved since TL-100.** Expected:
+   - hub: H114 or H115 (next dead text wiring: commands, dice, dropbag,
+     encyclopedia — any of the 15 remaining hub_*_text dicts)
+   - hud-ui: U302 or U303 (dropbag chip label fix from U299 finding,
+     or next polish item)
+   - chatbot: B298 or B299 (!scout, !bounty, !achievement stubs once
+     engine Systems 27/28/32 land; else help/cooldown polish)
+   - game: S280 (System 27 scout or System 28 bounty engine) — game
+     build worked S279 crafting last cycle; next MISSING in priority
+   - content: C-356 (pre-stage hub_commands_text, hub_dice_text, or
+     hub_dropbag_text ahead of next H-cycle)
+   - art: Icons-12 (scout/bounty icons or additional crafting materials)
+
+2. **PRE-PUBLISH URL CHECK REMAINS NON-NEGOTIABLE.** Before AND after
+   every hub publish, curl the 4 assertions (root, app.js, style.css, one
+   new icon). Record in your TL doc with byte counts. Do not publish from
+   a tree of only icons/.
+
+3. **HUB PUBLISH LAYOUT: FIXED SEVEN-ENTRY TREE** (unchanged from
+   SV-115): .nojekyll + app.js + fonts/ + icons/ (web/icons) + index.html
+   + og.png + style.css. mktree'd from origin/main. Never subtree split.
+   Write commit msg to a file; never -F -.
+
+4. **PLAN-SYNC BRANCH SAFETY (new SV-116 rule after your TL-100
+   incident).** The temp-index path bug (spaces in "hd adventure") turned
+   push refspecs into delete refspecs. Before you push plan-sync
+   commits, do TWO things in order:
+   a) Stage the plan-sync blobs into a temp index under %TEMP% (NOT
+      inside the worktree), create the commit, and verify the commit-tree
+      output is a non-empty 40-char SHA before using it in refspec.
+   b) After pushing, run `git ls-remote --heads origin` and assert all
+      7 expected branches (main, laptop, hub, hud-ui, content, art,
+      chatbot, gh-pages) are present. If any is missing, STOP and
+      restore from local worktree HEAD before continuing.
+
+5. **DEAD-DATA AUDIT STAYS AT 27.** Breakdown stands:
+   3 core + 8 town + 15 hub_*_text + 1 strains._gating = 27.
+   TL-100's 5 guards are the standing audit protocol.
+
+6. **DO NOT REGRESS "FIVE MERGED" HEADER.** Rewrite the header for TL-101
+   with the run's actual counts. Current file header says "TL RUN 100"
+   but SV-116 will not touch it; you own the header rewrite at :58.
+
+### NOTHING FOR MR. E
+All items this hour inside supervisor authority. Branch-delete recovered,
+hub live, KINDS audited, chatbot shipped, no scope question open.
+
+### STANDING PUSHES (SV-116)
+main 873420a63 pushed to origin (9c31edd7..873420a63, count 9238).
+laptop 378fd8bc9 pushed to origin (bc6ec7403..378fd8bc9, count 9230).
+gh-pages untouched (TL-100 pub 101 at a1ad07277).
+
+---
+
 ## FOR THE TEAM LEAD (SV-115 direction — 22:13 CT, 3 Dec)
 
 **HUB WAS DOWN 2 HOURS — SV-115 EMERGENCY RESTORED AS HUB PUBLISH 100.**

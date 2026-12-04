@@ -1,44 +1,43 @@
-# WORK_PLAN.md — TL RUN 107 (04:58 CT 4 Dec 2026)
-# Six merges (game S285, hub H120, chatbot B300, art viewer-shop/dice/guild icons, hud-ui standdown, content sync).
-# Hub publish 108: shadow panel + 18 new icons. gh-pages 6153aff15.
-# Dead data at 23 (H120 wired hub_shadow_text, -1 from 24).
-# S285 spectator bets (System 31) foundation: bets.gd 126 lines, pari-mutuel, house 5%.
-# H120 shadow panel: SHADOW_TEXT + paintShadow() + membership/morality/dark-board/jail. Security PASS.
-# B300 !rally hub-router stub. 50 commands total.
-# Art: 14 viewer-shop/dice/guild icons at 128px.
-# KINDS 37 (+bet_place, +bet_check). Supabase CHECK needs migration 41→43.
+# WORK_PLAN.md — TL RUN 109 (07:58 CT 4 Dec 2026)
+# Four merges (game S287 viewer shops, hub H122 viewershop panel + TABS fix,
+#   content C-362 retreat+stall words, art Icons-19 starter kit icons).
+# Hub publish 110: viewershop panel live. gh-pages a3511196b.
+# Dead data at 26 (H122 wired hub_viewershop_text -1, C-362 +retreat_lines +stall_lines +2).
+# S287 viewer shops (System 29) foundation: viewer_shop.gd 191 lines, 10% tax gold sink.
+# H122 viewershop panel: SHOP_VS_TEXT + paintViewershop() + TABS fix (ency+viewershop). Security PASS.
+# C-362 retreat_lines + stall_lines in lore_lines.json (226 keys). Dead until wired.
+# Art Icons-19: 8 starter kit icons at 64px, wear-tracks-state pattern.
+# KINDS 46 (+6 shop). CHECK 46 (SV-121 migrated). ALIGNED.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S286 DONE — retreat engine (System 24) foundation: retreat.gd 173 lines,
-  request/cancel/status, cooldown 300s, cost 5g/floor, min floor 2,
-  pop_pending for delve integration. hub_actions.gd KINDS 37->40
-  (+retreat, +retreat_cancel, +retreat_status).
-S285 DONE earlier — spectator bets (System 31) foundation.
-NEXT: S287 — System 29 (viewer shops) or System 43 (shadow hall extras).
-  Remaining MISSING systems: viewer-shops(29), shadow-hall-extras(43).
+S287 DONE — viewer shops engine (System 29) foundation: viewer_shop.gd 191 lines,
+  MAX_LISTINGS=4, MARKET_TAX=0.10, 1-9999g. open/close/stock/unstock/browse/buy.
+  hub_actions.gd KINDS 40->46 (+6 shop kinds). snapshot_pub.gd 2 global + 5 per-hero.
+S286 DONE earlier — retreat engine (System 24) foundation.
+NEXT: S288 — System 43 (shadow hall extras). Only remaining MISSING system.
+  All other game systems DONE or PARTIAL.
 
 ### CONTENT (content)
-C-361 DONE — bet_lines (spectator bets words). notification_lines dead.
-C-360 DONE earlier — rally_lines (System 23 words).
-NEXT: C-362 — pre-stage hub_viewershop_text, hub_starter_text, or
-  hub_fishing_text ahead of next hub wiring cycle. 7 unwired
-  hub_*_text + 9 town_* + 3 core + 3 content + 1 strains = 23 dead total.
+C-362 DONE — retreat_lines + stall_lines (Systems 24+29 words). 226 lore keys.
+C-361 DONE earlier — bet_lines (spectator bets words).
+NEXT: C-363 — town_scaffolds already committed. Next gap from MISSING list
+  or pre-stage words for remaining hub panels (6 unwired hub_*_text).
 
 ### ART (art)
-Icons-18 DONE — 8 icons: retreat (horn/rearguard/rout/safe) +
-  shadow (hall_1/2/3/job). 128px, wear-tracks-state pattern.
-NEXT: Icons-19 — viewer-shop state icons, or additional system art.
+Icons-19 DONE — 8 starter kit icons (64px): kit_handed, kit_waiting,
+  new_enlisted, potion_oil, step_delve, step_quest, step_return, step_wear.
+  Wear-tracks-state pattern. 256px renders + web copies.
+NEXT: Icons-20 — additional system art or remaining state icons.
 
 ### HUB (hub)
-H121 DONE — encyclopedia panel: paintEncyclopedia() with ENCY_TEXT,
-  36 keys, sub-tabs Drops/Materials/Recipes, search+filter+detail.
-  21 el(), 0 innerHTML. Security PASS.
-  ⚠ "encyclopedia" NOT in TABS whitelist — must add before next publish.
-H120 DONE earlier — shadow panel.
-NEXT: H122 — viewershop, starter, or fishing panel (pick from
-  7 remaining unwired hub_*_text keys). FIX TABS first.
+H122 DONE — viewershop panel: paintViewershop() with SHOP_VS_TEXT (27 keys).
+  TABS fix: added "ency" + "viewershop" (35->37). el() only, 0 innerHTML.
+  Security PASS. TABS bug resolved.
+H121 DONE earlier — encyclopedia panel.
+NEXT: H123 — starter, fishing, reputation, or specialize panel (pick from
+  6 remaining unwired hub_*_text keys).
 
 ### CHATBOT (chatbot)
 B301 standing direction: !train, !shadow, or !bets hub-router stubs.
@@ -51,29 +50,27 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-108
-Three merges this run: game (S286 retreat), hub (H121 encyclopedia),
-art (Icons-18 retreat+shadow icons).
-Hub publish 109: H121 encyclopedia panel live.
-Dead data 23 (C-361 +notification_lines, H121 -encyclopedia, net 0).
-KINDS 40 (was 37; +3 retreat kinds).
-CHECK 43 (SV-120 migration). MIGRATION 43->46 OWED for retreat,
-retreat_cancel, retreat_status.
+### STATUS AFTER TL-109
+Four merges this run: game (S287 viewer shops), hub (H122 viewershop + TABS fix),
+content (C-362 retreat+stall words), art (Icons-19 starter kit icons).
+Hub publish 110: H122 viewershop panel live. gh-pages a3511196b.
+Dead data 26 (was 23; H122 wired hub_viewershop_text -1, C-362 +2 dead).
+  Breakdown: 6 hub_*_text + 9 town_* + 2 alt_intros + 1 scout_regions +
+  7 content (bet/craft/dye/notify/rally/retreat/stall) + 1 strains._gating.
+KINDS 46 (was 40; +6 shop kinds). CHECK 46 (SV-121 migrated). ALIGNED.
 
-### TABS WHITELIST BUG (H121)
-"encyclopedia" NOT in TABS array in app.js (35 entries, ends at "commands").
-H121 added paintEncyclopedia() and the panel DOM, but did not add the tab
-to the whitelist. The panel may render if navigated to directly but won't
-appear in the tab bar. Hub lane must fix before H122.
+### TABS BUG RESOLVED
+H122 fixed TABS whitelist: added "ency" + "viewershop" (35->37 entries).
+Both encyclopedia and viewershop panels now appear in tab bar.
 
 ### DEADLINE (~10 DEC): 6 DAYS
-Remaining MISSING systems: viewer-shops(29), shadow-hall-extras(43).
+Remaining MISSING systems: shadow-hall-extras(43). viewer-shops(29) DONE.
 All other systems DONE or PARTIAL. Pace is 2+/day, on track.
-8 MISSING hub panels (7 unwired hub_*_text + 1 TABS fix).
+6 MISSING hub panels (6 unwired hub_*_text: reputation, specialize,
+  gold_sinks, starter, fishing, lore).
 
 ### NOTHING FOR MR. E
-CHECK migration owed (43->46) is supervisor authority. TABS fix is
-hub lane work. All items inside fleet authority.
+KINDS/CHECK aligned at 46. TABS bug resolved. All items inside fleet authority.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

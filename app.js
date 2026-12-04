@@ -5693,6 +5693,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const SHOP_VS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_viewershop_text && typeof LORE_FROZEN.hub_viewershop_text === "object") ? LORE_FROZEN.hub_viewershop_text : {};
     // H123: text dict (hub_starter_text) for the Starter Kit panel.
     const STARTER_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_starter_text && typeof LORE_FROZEN.hub_starter_text === "object") ? LORE_FROZEN.hub_starter_text : {};
+    // H124: text dict (hub_reputation_text) for the Reputation panel.
+    const REP_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_reputation_text && typeof LORE_FROZEN.hub_reputation_text === "object") ? LORE_FROZEN.hub_reputation_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6160,7 +6162,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8342,7 +8344,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10680,6 +10682,136 @@ function finderOpen(r) {
     card.append(tipsSection);
 
     starterRoot.append(card);
+  }
+
+
+  // ================================================================ H124: REPUTATION PANEL
+  // Standing with townsfolk (per-NPC reputation counts). Engine: REP_NPCS, REP_AT tiers.
+  // REP_TEXT from hub_reputation_text (C-348). All DOM through el() — no innerHTML.
+  // snapshot_pub does not yet export per-NPC reputation — panel handles absence gracefully.
+  const repRoot = $("reputationBody"), repStat = $("reputationStatus");
+  const REP_NPCS = ["smithy", "innkeeper", "fishmonger", "chandler", "trader"];
+  const REP_AT = [10, 25, 50, 100];
+  const REP_STATE_KEYS = ["state_stranger", "state_known", "state_friendly", "state_trusted", "state_valued"];
+  const REP_ICONS = {
+    stranger: "web/icons/reputation/rep_known.png",
+    known:    "web/icons/reputation/rep_known.png",
+    friendly: "web/icons/reputation/rep_friendly.png",
+    trusted:  "web/icons/reputation/rep_friendly.png",
+    valued:   "web/icons/reputation/rep_friendly.png",
+    cold:     "web/icons/reputation/rep_cold.png",
+    hostile:  "web/icons/reputation/rep_hostile.png"
+  };
+  function repTier(n) {
+    n = +n || 0;
+    if (n < 0) return n <= -50 ? "hostile" : "cold";
+    for (var i = REP_AT.length - 1; i >= 0; i--) { if (n >= REP_AT[i]) return REP_STATE_KEYS[i + 1].replace("state_", ""); }
+    return "stranger";
+  }
+  function repStateLabel(tier) {
+    return REP_TEXT["state_" + tier] || tier;
+  }
+  function paintReputation() {
+    if (!repRoot) return;
+    repRoot.replaceChildren();
+    if (authOn === null && !session) { repRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      repRoot.append(el("p", "", REP_TEXT.sign_in || "Sign in to see your standing"));
+      if (authOn === false) { repRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      repRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    repRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "rep-card hub-card");
+    card.append(el("h3", "room-h", REP_TEXT.title || "Standing in Town"));
+    card.append(el("p", "note", REP_TEXT.intro || "Townsfolk keep their own counts."));
+    card.append(el("p", "note rep-sub", REP_TEXT.subtitle || "Who thinks well of you, and who does not."));
+    if (!h) {
+      card.append(el("p", "note", REP_TEXT.unpublished || "The standing ledger has not reported in yet."));
+      repRoot.append(card);
+      return;
+    }
+    var rep = h.reputation;
+    if (!rep || typeof rep !== "object") {
+      card.append(el("p", "note", REP_TEXT.unpublished || "The standing ledger has not reported in yet."));
+      repRoot.append(card);
+      return;
+    }
+
+    // --- Your standing with each NPC ---
+    var standSection = el("div", "rep-standings");
+    standSection.append(el("h4", "room-h", REP_TEXT.yours || "Your standing"));
+    var hasAny = false;
+    var npcList = el("ul", "room-list rep-npc-list");
+    for (var ni = 0; ni < REP_NPCS.length; ni++) {
+      var npc = REP_NPCS[ni];
+      var pts = rep[npc];
+      if (pts == null) continue;
+      hasAny = true;
+      pts = +pts || 0;
+      var tier = repTier(pts);
+      var label = repStateLabel(tier);
+      var npcName = clean(String(npc), 30);
+      var roleName = npcName.charAt(0).toUpperCase() + npcName.slice(1);
+      var li = el("li", "room-row rep-npc-row");
+      var icon = el("img", "rep-icon", "");
+      icon.src = REP_ICONS[tier] || REP_ICONS.stranger;
+      icon.alt = ""; icon.width = 28; icon.height = 28; icon.loading = "lazy";
+      li.append(icon);
+      var info = el("span", "rep-npc-info");
+      info.append(el("span", "rep-npc-name", (REP_TEXT.npc_line || "{name}, {role}").replace("{name}", roleName).replace("{role}", roleName)));
+      info.append(el("span", "rep-state rep-state-" + tier, label));
+      info.append(el("span", "rep-pts note", (REP_TEXT.points_line || "{n} points").replace("{n}", String(pts))));
+      li.append(info);
+      li.setAttribute("aria-label", (REP_TEXT.aria_standing || "Standing with {name}: {state}").replace("{name}", roleName).replace("{state}", label));
+      npcList.append(li);
+    }
+    if (!hasAny) {
+      standSection.append(el("p", "note", REP_TEXT.yours_none || "No one in town has formed a view of you yet."));
+    } else {
+      standSection.append(npcList);
+    }
+    card.append(standSection);
+
+    // --- How standing moves ---
+    var howSection = el("div", "rep-how");
+    howSection.append(el("h4", "room-h", REP_TEXT.how_title || "How standing moves"));
+    if (REP_TEXT.how_help) howSection.append(el("p", "rep-how-line", REP_TEXT.how_help));
+    if (REP_TEXT.how_harm) howSection.append(el("p", "rep-how-line", REP_TEXT.how_harm));
+    card.append(howSection);
+
+    // --- Perks ---
+    var perkSection = el("div", "rep-perks");
+    perkSection.append(el("h4", "room-h", REP_TEXT.perk_title || "What it earns"));
+    var perkStrs = [];
+    for (var pi = 0; pi < REP_AT.length; pi++) {
+      var pTier = REP_STATE_KEYS[pi + 1].replace("state_", "");
+      var pLabel = repStateLabel(pTier);
+      var perkDesc = (REP_TEXT.perk_line || "{effect}").replace("{effect}", pLabel + ": " + (pi + 1) * 2 + "% discount");
+      perkStrs.push(perkDesc);
+    }
+    if (perkStrs.length > 0) {
+      var pul = el("ul", "room-list rep-perk-list");
+      for (var pk = 0; pk < perkStrs.length; pk++) {
+        var pli = el("li", "room-row rep-perk-row");
+        var pIcon = el("img", "rep-icon", "");
+        pIcon.src = "web/icons/reputation/rep_perk.png";
+        pIcon.alt = ""; pIcon.width = 24; pIcon.height = 24; pIcon.loading = "lazy";
+        pli.append(pIcon);
+        pli.append(el("span", "rep-perk-text", perkStrs[pk]));
+        pul.append(pli);
+      }
+      perkSection.append(pul);
+    } else {
+      perkSection.append(el("p", "note", REP_TEXT.perk_none || "Nothing yet."));
+    }
+    if (REP_TEXT.perk_hidden) perkSection.append(el("p", "note rep-hidden", REP_TEXT.perk_hidden));
+    card.append(perkSection);
+
+    repRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

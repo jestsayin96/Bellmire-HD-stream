@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -240,6 +240,11 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "craft":
             var cc := clean(args.get("counter", ""))
             return {"craft": cc} if cc != "" else {"refuse": "Name what to craft (forge, armoury, brew, oil, repair)."}
+        "scout":
+            var sc := clean(args.get("action", "send"))
+            if sc == "report":
+                return {"scout": "report"}
+            return {"scout": "send"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -326,6 +331,19 @@ func decide(row: Dictionary) -> Dictionary:
             var ce: String = String(cr.get("err", "Craft failed."))
             return _v("refused", ce)
         return _v("done", "Crafted: %s" % String(tr["craft"]))
+    # S280: scouting - bypasses chat_line, the scout unit decides directly.
+    if tr.has("scout"):
+        if not town.has_node("Scout"):
+            return _v("refused", "Scouting is not available yet.")
+        var sk: Node = town.get_node("Scout")
+        var sr := ""
+        if String(tr["scout"]) == "report":
+            sr = sk.report(uid)
+        else:
+            sr = sk.scout(uid)
+        if sr == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", sr)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

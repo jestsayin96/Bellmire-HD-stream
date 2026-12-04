@@ -1,3 +1,21 @@
+## D-S280 (GAME BUILD, 3 Dec 2026 23:07 CT)
+- System 27 (scout) engine foundation — scout.gd 206 lines.
+- scout(user_id): sends hero to random region (8 regions, danger tiers 1-3).
+  DURATION=600s, COOLDOWN=300s, LOST_CHANCE=0.05. Modifies hero dict directly
+  (matches errand.gd pattern), calls r.changed.emit(user_id).
+- report(user_id): generates scouting report with danger assessment, item
+  findings (herbs/ore/map fragment/rare stone), environmental findings
+  (tracks/traps/safe route), gold reward scaled by danger tier (10-30).
+- hero_snapshot: 6 fields (scout_total, scout_out, scout_region,
+  scout_time_left, scout_done, scout_cooldown).
+- town.gd: wired scout node (var + instantiation block after crafting).
+- hub_actions.gd: KINDS += "scout" (23rd kind). translate() handles
+  action=send|report. decide() dispatches to Scout node.
+- snapshot_pub.gd: 6 scout fields added after crafting block.
+- hub_scout_text already staged in lore_lines.json (pre-existing).
+- Gate tests: parse 0 errors, offfloor 0, twitch_parse OK (8), townwalk OK,
+  delve_test OK.
+
 ## TL-100 (TEAM LEAD, 3 Dec 2026 21:58 CT)
 - Six merges (3 code + 2 sync + 1 chatbot pre-round): laptop S279 (crafting.gd
   147 lines, System 26 foundation), content C-355 (town_street_banners +

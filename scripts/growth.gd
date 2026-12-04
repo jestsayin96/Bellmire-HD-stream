@@ -57,6 +57,8 @@ var _scenes := {}
 const SCAFFOLD_LIFE := 90.0
 var _scaffolds: Array = []  # [{"node": Node3D, "until": float, "kind": String}]
 var _scaffold_parent: Node3D
+var _scaffold_text: Dictionary = {}  # S289: town_scaffolds from lore_lines.json (C-363)
+var _scaffold_text_tried := false
 
 func setup(t) -> void:
     town = t
@@ -165,19 +167,31 @@ func show_level(lv: int, quiet := false) -> void:
     # it after SCAFFOLD_LIFE real seconds.
     if was > 0 and lv > was:
         var scaffold_count := 0
+        var scaffolded_kinds := {}
         for plot in houses:
             var g := int(plot["grow"])
             if g > was and g <= lv:
                 _raise_scaffold_plot(plot, "house")
                 scaffold_count += 1
+                scaffolded_kinds["house"] = true
         for key in specials:
             var ul := int(UNLOCK[key])
             if ul > was and ul <= lv:
                 _raise_scaffold_plot((specials[key] as Dictionary)["plot"], key)
                 scaffold_count += 1
+                scaffolded_kinds[key] = true
         if scaffold_count > 0:
-            feed.append("Builders raise scaffolding across Bellmire.")
-            if town.has_method("tag_feed"): town.tag_feed("growth")     # D60
+            # S289: per-kind crier lines from C-363 town_scaffolds
+            var said := false
+            for k in scaffolded_kinds:
+                var line := _scaffold_line(k, "up")
+                if line != "":
+                    feed.append(line)
+                    if town.has_method("tag_feed"): town.tag_feed("growth")
+                    said = true
+            if not said:
+                feed.append("Builders raise scaffolding across Bellmire.")
+                if town.has_method("tag_feed"): town.tag_feed("growth")
 func stats() -> Dictionary:
     var built := 0
     for plot in houses:
@@ -1009,14 +1023,30 @@ func _process(delta: float) -> void:
         return
     var now := float(Time.get_ticks_msec()) * 0.001
     var keep: Array = []
+    var removed_kinds := {}
     for s in _scaffolds:
         if now >= float(s["until"]):
             var nd: Node = s["node"]
             if is_instance_valid(nd):
                 nd.queue_free()
+            var k: String = s.get("kind", "")
+            if k != "":
+                removed_kinds[k] = true
         else:
             keep.append(s)
     _scaffolds = keep
+    # S289: per-kind "down" crier text from C-363 town_scaffolds
+    for k in removed_kinds:
+        var still := false
+        for s in keep:
+            if s.get("kind", "") == k:
+                still = true
+                break
+        if not still:
+            var line := _scaffold_line(k, "down")
+            if line != "" and town != null:
+                (town.feed as Array).append(line)
+                if town.has_method("tag_feed"): town.tag_feed("growth")
 
 func _ensure_scaffold_parent() -> Node3D:
     if _scaffold_parent == null or not is_instance_valid(_scaffold_parent):
@@ -1079,3 +1109,32 @@ func active_scaffolds() -> int:
         if is_instance_valid(s["node"]):
             n += 1
     return n
+
+## S289: lazy-load town_scaffolds from lore_lines.json (C-363 content).
+## Scaffold-tier crier text and per-kind up/down lines.
+func _scaffold_text_ready() -> bool:
+    if not _scaffold_text.is_empty():
+        return true
+    if _scaffold_text_tried:
+        return false
+    _scaffold_text_tried = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary:
+            var ts = (d as Dictionary).get("town_scaffolds")
+            if ts is Dictionary:
+                _scaffold_text = ts as Dictionary
+    return not _scaffold_text.is_empty()
+
+## S289: pick a random "up" or "down" line for the given scaffold kind.
+func _scaffold_line(kind: String, dir: String) -> String:
+    if not _scaffold_text_ready():
+        return ""
+    var kinds = _scaffold_text.get("kinds", {})
+    if not (kinds is Dictionary) or not (kinds as Dictionary).has(kind):
+        return ""
+    var arr = ((kinds as Dictionary)[kind] as Dictionary).get(dir, [])
+    if arr is Array and not (arr as Array).is_empty():
+        return String((arr as Array).pick_random())
+    return ""

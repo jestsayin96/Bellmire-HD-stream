@@ -5688,6 +5688,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const PRES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_prestige_text && typeof LORE_FROZEN.hub_prestige_text === "object") ? LORE_FROZEN.hub_prestige_text : {};
     // H120: text dict (hub_shadow_text) for the Shadow Hall panel.
     const SHADOW_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_text && typeof LORE_FROZEN.hub_shadow_text === "object") ? LORE_FROZEN.hub_shadow_text : {};
+    // H121: text dict (hub_encyclopedia_text) for the Encyclopedia panel.
+    const ENCY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_encyclopedia_text && typeof LORE_FROZEN.hub_encyclopedia_text === "object") ? LORE_FROZEN.hub_encyclopedia_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8337,7 +8339,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10133,6 +10135,230 @@ function finderOpen(r) {
     card.append(jailDiv);
 
     shadowRoot.append(card);
+  }
+
+
+  // H121: Encyclopedia panel (hub_encyclopedia_text, 36 keys). The Ledger of Things —
+  // drops, materials, recipes discovery. Read-only viewer of snapshot encyclopedia data.
+  // ENCY_TEXT from hub_encyclopedia_text. All DOM through el() — no innerHTML.
+  const encyRoot = $("encyBody"), encyStat = $("encyStatus");
+  function paintEncyclopedia() {
+    if (!encyRoot) return;
+    encyRoot.replaceChildren();
+    if (authOn === null && !session) { encyRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      encyRoot.append(el("p", "", ENCY_TEXT.signin_note || "Sign in to see which entries you have found."));
+      if (authOn === false) { encyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      encyRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    encyRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "ency-card hub-card");
+    card.append(el("h3", "room-h", ENCY_TEXT.title || "The Ledger of Things"));
+    card.append(el("p", "note", ENCY_TEXT.intro || "The town keeps a record of every drop and every recipe. You see what your hands have already met."));
+    if (!h) {
+      card.append(el("p", "note", ENCY_TEXT.unpublished || "The ledger has not reported in yet."));
+      encyRoot.append(card);
+      return;
+    }
+
+    // --- Sub-tab bar: Drops / Materials / Recipes ---
+    var activeTab = "drops";
+    var tabBar = el("div", "ency-tabs");
+    var tabs = [
+      { key: "drops",     label: ENCY_TEXT.tab_drops     || "Drops" },
+      { key: "materials", label: ENCY_TEXT.tab_materials  || "Materials" },
+      { key: "recipes",   label: ENCY_TEXT.tab_recipes    || "Recipes" }
+    ];
+    var tabBtns = {};
+    tabs.forEach(function(t) {
+      var btn = el("button", "chip" + (t.key === activeTab ? " on" : ""), t.label);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", t.key === activeTab ? "true" : "false");
+      btn.addEventListener("click", function() {
+        activeTab = t.key;
+        renderContent();
+      });
+      tabBtns[t.key] = btn;
+      tabBar.append(btn);
+    });
+    card.append(tabBar);
+
+    // --- Search bar ---
+    var searchVal = "";
+    var searchRow = el("div", "ency-search-row");
+    var searchBox = el("input", "suggest-input ency-search");
+    searchBox.type = "text";
+    searchBox.placeholder = ENCY_TEXT.search || "Search the ledger";
+    searchBox.setAttribute("aria-label", ENCY_TEXT.search || "Search the ledger");
+    searchBox.addEventListener("input", function() {
+      searchVal = searchBox.value.toLowerCase().trim();
+      renderContent();
+    });
+    searchRow.append(searchBox);
+    card.append(searchRow);
+
+    // --- Filter bar: All / Known / Unknown ---
+    var activeFilter = "all";
+    var filterBar = el("div", "ency-filters");
+    var filters = [
+      { key: "all",     label: ENCY_TEXT.filter_all     || "All" },
+      { key: "known",   label: ENCY_TEXT.filter_known   || "Known" },
+      { key: "unknown", label: ENCY_TEXT.filter_unknown  || "Not yet found" }
+    ];
+    var filterBtns = {};
+    filters.forEach(function(f) {
+      var btn = el("button", "chip" + (f.key === activeFilter ? " on" : ""), f.label);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", f.key === activeFilter ? "true" : "false");
+      btn.addEventListener("click", function() {
+        activeFilter = f.key;
+        renderContent();
+      });
+      filterBtns[f.key] = btn;
+      filterBar.append(btn);
+    });
+    card.append(filterBar);
+
+    // --- Content area ---
+    var contentDiv = el("div", "ency-content");
+    card.append(contentDiv);
+
+    // --- Detail overlay ---
+    var detailDiv = el("div", "ency-detail");
+    detailDiv.style.display = "none";
+    card.append(detailDiv);
+
+    // Footer note
+    card.append(el("p", "note", ENCY_TEXT.note || "The ledger lists names and uses. Rates and prices are not shown."));
+
+    function renderContent() {
+      // Update tab button states
+      Object.keys(tabBtns).forEach(function(k) {
+        tabBtns[k].className = "chip" + (k === activeTab ? " on" : "");
+        tabBtns[k].setAttribute("aria-pressed", k === activeTab ? "true" : "false");
+      });
+      Object.keys(filterBtns).forEach(function(k) {
+        filterBtns[k].className = "chip" + (k === activeFilter ? " on" : "");
+        filterBtns[k].setAttribute("aria-pressed", k === activeFilter ? "true" : "false");
+      });
+      detailDiv.style.display = "none";
+      detailDiv.replaceChildren();
+      contentDiv.replaceChildren();
+
+      var items = [];
+      if (activeTab === "drops") {
+        items = (h.encyclopedia_drops && Array.isArray(h.encyclopedia_drops)) ? h.encyclopedia_drops : [];
+      } else if (activeTab === "materials") {
+        items = (h.encyclopedia_materials && Array.isArray(h.encyclopedia_materials)) ? h.encyclopedia_materials : [];
+      } else {
+        items = (h.encyclopedia_recipes && Array.isArray(h.encyclopedia_recipes)) ? h.encyclopedia_recipes : [];
+      }
+
+      // Count total and known
+      var totalCount = items.length;
+      var knownItems = items.filter(function(it) { return it && typeof it === "object" && it.known; });
+      var knownCount = knownItems.length;
+
+      // Apply filter
+      var filtered = items.filter(function(it) {
+        if (!it || typeof it !== "object") return false;
+        if (activeFilter === "known" && !it.known) return false;
+        if (activeFilter === "unknown" && it.known) return false;
+        return true;
+      });
+
+      // Apply search
+      if (searchVal) {
+        filtered = filtered.filter(function(it) {
+          var name = it.known ? (it.name || "").toLowerCase() : "";
+          return name.indexOf(searchVal) !== -1;
+        });
+      }
+
+      // Count line
+      if (totalCount === 0) {
+        var emptyKey = "empty_" + activeTab;
+        contentDiv.append(el("p", "note", ENCY_TEXT[emptyKey] || "No entries are recorded."));
+        return;
+      }
+      if (knownCount > 0 || totalCount > 0) {
+        var countLine = (ENCY_TEXT.count || "Found: {n} of {total}")
+          .replace("{n}", String(knownCount))
+          .replace("{total}", String(totalCount));
+        contentDiv.append(el("p", "ency-count", countLine));
+      }
+      if (knownCount === 0) {
+        contentDiv.append(el("p", "note", ENCY_TEXT.count_none || "Nothing found yet."));
+      }
+
+      if (filtered.length === 0 && searchVal) {
+        contentDiv.append(el("p", "note", ENCY_TEXT.search_empty || "Nothing matches."));
+        return;
+      }
+
+      // Entry list
+      var list = el("ul", "room-list ency-list");
+      filtered.slice(0, 50).forEach(function(it) {
+        if (!it || typeof it !== "object") return;
+        var li = el("li", "room-row ency-entry" + (it.known ? " ency-known" : " ency-unknown"));
+        var entryName = it.known ? clean(String(it.name || ""), 60) : (ENCY_TEXT.unknown_name || "???");
+        var state = it.known ? (ENCY_TEXT.known || "Known") : (ENCY_TEXT.unknown || "Not yet found");
+        li.setAttribute("aria-label", (ENCY_TEXT.aria_entry || "{name}, {state}").replace("{name}", entryName).replace("{state}", state));
+        var nameP = el("p", "ency-entry-name", entryName);
+        li.append(nameP);
+        li.append(el("span", "ency-entry-state", state));
+        if (it.known) {
+          li.style.cursor = "pointer";
+          li.addEventListener("click", function() { showDetail(it); });
+        }
+        list.append(li);
+      });
+      contentDiv.append(list);
+    }
+
+    function showDetail(it) {
+      detailDiv.replaceChildren();
+      detailDiv.style.display = "block";
+      var backBtn = el("button", "chip", ENCY_TEXT.detail_back || "Back");
+      backBtn.type = "button";
+      backBtn.addEventListener("click", function() {
+        detailDiv.style.display = "none";
+        detailDiv.replaceChildren();
+      });
+      detailDiv.append(backBtn);
+      detailDiv.append(el("h4", "room-h", clean(String(it.name || ""), 60)));
+
+      if (activeTab === "drops") {
+        if (it.source)  detailDiv.append(el("p", "", (ENCY_TEXT.drop_from   || "Dropped by {name}").replace("{name}",  clean(String(it.source), 60))));
+        if (it.place)   detailDiv.append(el("p", "", (ENCY_TEXT.drop_where  || "Found in {place}").replace("{place}",  clean(String(it.place), 60))));
+        if (it.rarity)  detailDiv.append(el("p", "", (ENCY_TEXT.drop_rarity || "Rarity: {rarity}").replace("{rarity}", clean(String(it.rarity), 30))));
+      } else if (activeTab === "materials") {
+        if (it.recipe_count != null) {
+          var n = +it.recipe_count;
+          detailDiv.append(el("p", "", n > 0
+            ? (ENCY_TEXT.mat_use || "Used in {n} recipes").replace("{n}", clean(String(n), 10))
+            : (ENCY_TEXT.mat_use_none || "Not used in any recipe.")));
+        }
+        if (it.source) detailDiv.append(el("p", "", (ENCY_TEXT.mat_from || "Comes from {source}").replace("{source}", clean(String(it.source), 60))));
+      } else {
+        if (it.makes)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_makes || "Makes {item}").replace("{item}",  clean(String(it.makes), 60))));
+        if (it.needs)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_needs || "Needs {list}").replace("{list}",  clean(String(it.needs), 120))));
+        if (it.tier != null) detailDiv.append(el("p", "", (ENCY_TEXT.recipe_tier || "Tier {tier}").replace("{tier}",  clean(String(it.tier), 10))));
+        if (it.place)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_at   || "Made at {place}").replace("{place}", clean(String(it.place), 60))));
+        if (it.have_all) {
+          detailDiv.append(el("p", "ency-have", ENCY_TEXT.recipe_have || "You hold what it needs."));
+        } else if (it.lack) {
+          detailDiv.append(el("p", "ency-lack", (ENCY_TEXT.recipe_lack || "You lack: {list}").replace("{list}", clean(String(it.lack), 120))));
+        }
+      }
+    }
+
+    renderContent();
+    encyRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

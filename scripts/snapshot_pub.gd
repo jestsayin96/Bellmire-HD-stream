@@ -224,6 +224,13 @@ func build_payload() -> Dictionary:
     else:
         out["shops_open"] = 0
         out["shops_listings"] = 0
+    # S288 (additive): shadow hall global snapshot
+    var _sh: Node = town.get_node("ShadowHall") if town and town.has_node("ShadowHall") else null
+    if _sh and _sh.has_method("snapshot_data"):
+        out.merge(_sh.snapshot_data())
+    else:
+        out["shadow_hall_members"] = 0
+        out["shadow_duels_today"] = 0
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -1062,6 +1069,19 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["shop_listings"] = []
         row["shop_sales_total"] = 0
         row["shop_gold_earned"] = 0
+    # S288 (additive): shadow hall per-hero stats.
+    var _sh2: Node = town.get_node("ShadowHall") if town and town.has_node("ShadowHall") else null
+    if _sh2 and _sh2.has_method("hero_snapshot"):
+        var _shd: Dictionary = _sh2.hero_snapshot(id)
+        row["shadow_duel_wins"] = _shd.get("shadow_duel_wins", 0)
+        row["shadow_duel_losses"] = _shd.get("shadow_duel_losses", 0)
+        row["shadow_jobs_done"] = _shd.get("shadow_jobs_done", 0)
+        row["shadow_confiscations"] = _shd.get("shadow_confiscations", 0)
+    else:
+        row["shadow_duel_wins"] = 0
+        row["shadow_duel_losses"] = 0
+        row["shadow_jobs_done"] = 0
+        row["shadow_confiscations"] = 0
     # S282 (additive): notification stats for the hub.
     var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
     if _nn:

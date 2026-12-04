@@ -53,7 +53,10 @@
     "daily",
     "scout",
     "help",
-    "rally"
+    "rally",
+    "train",
+    "shadow",
+    "bets"
   ],
   "commands": {
     "enlist": {
@@ -563,6 +566,33 @@
       "short": "The town rally. Joined on the hub, under Rally.",
       "what": "The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there.",
       "example": "!rally"
+    },
+    "train": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Training. Done on the hub, under Training.",
+      "what": "Your hero's training. It is done on the hub, under Training. This command only points you there.",
+      "example": "!train"
+    },
+    "shadow": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The Shadow Hall. Entered on the hub, under Shadow.",
+      "what": "The Shadow Hall. It is entered on the hub, under Shadow. This command only points you there.",
+      "example": "!shadow"
+    },
+    "bets": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Bets on the delvers. Placed on the hub, under Bets.",
+      "what": "Bets on who comes back. They are placed on the hub, under Bets. This command only points you there.",
+      "example": "!bets"
     },
     "scout": {
       "aliases": [],

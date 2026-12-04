@@ -48,3 +48,17 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: _sheet() publishes morality, alignment, shadow_hall,
     jailed fields to hub profile.
   - Parse: 0 errors. Gate: clean headless.
+
+- **D281 — System 28 (Bounty Board) engine foundation** (4 Dec 2026)
+  - bounty.gd: 200-line foundation. 13-entry CATALOGUE across combat,
+    delving, errands, crafting, scouting, daily. Daily rotating board of 4
+    via Fisher-Yates with day seed. accept(), check(), claim(), abandon().
+    Per-hero tracking: bounty_active, bounty_at, bounty_base, bounty_target,
+    bounty_progress, bounty_total, bounty_last_claim. hero_snapshot() exports
+    6 fields; board_snapshot() returns today's 4 entries.
+  - town.gd: wired var bounty: Node, node setup after scout.
+  - hub_actions.gd: 4 KINDS (bounty, bounty_check, bounty_claim,
+    bounty_abandon), translate() + decide() dispatch.
+  - snapshot_pub.gd: 6 per-hero bounty fields + bounty_board global block.
+  - Parse: 0 errors. Gates: offfloor 0/2247, twitch OK, townwalk runs,
+    delve OK.

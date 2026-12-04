@@ -413,15 +413,19 @@ class ChronicleScroll extends Control:
 		# U298: System 19 - corpse-run bags on a floor: "BAGS 2  4:32" (count, soonest despawn). Like the tier chip, the
 		# caption outranks it: full text, then bare time, else nothing. Under a minute the text goes hot.
 		var bag_n := int(town.get("bag_n", 0))
+		var bag_dropped := false   # U303: a bag chip that did not fit keeps its room - the season chip never takes it
 		if bag_n > 0:
 			var bag_s := int(town.get("bag_s", 0))
 			var bag_time := "%d:%02d" % [bag_s / 60, bag_s % 60]
 			var bag_txt := ""
-			for bcand in ["BAGS %d  %s" % [bag_n, bag_time], bag_time]:
+			for bcand in ["BAGS %d  %s" % [bag_n, bag_time], "BAGS %s" % bag_time, bag_time]:   # U302: keep the word before dropping to a bare time
 				var bce := plate_end + _q(6.0) + font.get_string_size(String(bcand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(12.0)
 				if cap_wt <= r.end.x - nw_t - _p(20.0) - (bce + _p(10.0)) - _p(70.0):
 					bag_txt = String(bcand)
 					break
+			if bag_s <= 60:
+				bag_txt = "BAGS %s" % bag_time   # U302: a despawn warning (<=60 s) outranks the caption - always the word + time, caption elides
+			bag_dropped = (bag_txt == "")
 			if bag_txt != "":
 				var bsz := font.get_string_size(bag_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
 				var bchip_h := minf(r.size.y * 0.76, _q(30.0))
@@ -431,6 +435,26 @@ class ChronicleScroll extends Control:
 				draw_rect(bchip, Color(bcol.r, bcol.g, bcol.b, 0.7), false, maxf(1.0, _q(1.0)))
 				draw_string(font, Vector2(bchip.position.x + _q(6.0), r.position.y + (r.size.y + bsz.y * 0.62) * 0.5), bag_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, bcol)
 				plate_end = bchip.end.x
+		# U303: System 30 - the season clock: "SEASON 1  5d" (number, days left). Lowest priority: the caption, tier chip and
+		# bag chip all outrank it; full text, then "S1  5d", then "5d", else nothing. Last day goes hot.
+		var sea_n := int(town.get("season_n", 0))
+		if sea_n > 0 and not bag_dropped:
+			var sea_d := int(town.get("season_d", 0))
+			var sea_txt := ""
+			for scand in ["SEASON %d  %dd" % [sea_n, sea_d], "S%d  %dd" % [sea_n, sea_d], "%dd" % sea_d]:
+				var sce := plate_end + _q(6.0) + font.get_string_size(String(scand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(12.0)
+				if cap_wt <= r.end.x - nw_t - _p(20.0) - (sce + _p(10.0)) - _p(70.0) - _q(30.0):   # U303: extra margin - the caption must stay whole
+					sea_txt = String(scand)
+					break
+			if sea_txt != "":
+				var ssz := font.get_string_size(sea_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
+				var schip_h := minf(r.size.y * 0.76, _q(30.0))
+				var schip := Rect2(Vector2(plate_end + _q(6.0), r.position.y + (r.size.y - schip_h) * 0.5), Vector2(ssz.x + _q(12.0), schip_h))
+				var scol := Color(1.0, 0.55, 0.35) if sea_d <= 1 else UiTheme.WORD_HI
+				draw_rect(schip, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, 0.85))
+				draw_rect(schip, Color(scol.r, scol.g, scol.b, 0.7), false, maxf(1.0, _q(1.0)))
+				draw_string(font, Vector2(schip.position.x + _q(6.0), r.position.y + (r.size.y + ssz.y * 0.62) * 0.5), sea_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, scol)
+				plate_end = schip.end.x
 		# the right end: the 12-tier bar, then what is still needed
 		var bar_w := clampf(r.size.x * 0.34, _p(120.0), _p(300.0))
 		var bar := Rect2(r.end.x - bar_w, r.position.y + r.size.y * 0.18, bar_w, r.size.y * 0.64)

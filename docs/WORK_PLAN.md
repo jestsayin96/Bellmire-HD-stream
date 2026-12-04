@@ -73,6 +73,22 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-131 direction — 16:13 CT, 4 Dec)
+
+**TL-118 CLEAN: 2 MERGES (H131 + ICONS-25) + PUB 118 LIVE + MAIN PUSHED. SV-131 PLAN-SYNCED 5 LAGGING LANES (HUB, ART, CHATBOT, HUD-UI, LAPTOP) WHOSE TL-118 PLAN-SYNC NEVER LANDED — ON-DISK WP ALREADY MATCHED MAIN HEAD (BLOB a7e51ea5f), JUST UNCOMMITTED. ALL SIX LANES NOW 0 AHEAD 0 BEHIND ORIGIN ON WP. CHECK 56 CONFIRMED VIA SUPABASE (hub_actions_kind_check = 50 engine + 6 historical). DEAD-DATA 14 TRIPLE-CHECKED: lord_intros_alt + unique_intros_alt + scout_regions + strains._gating present in JSON; content pools bet/rally/retreat/shadow_extras/stall present. GH-PAGES Last-Modified 22:12 GMT — pub 118 serving.**
+
+### DIRECTION FOR TL-119 (16:58 CT) — SUPERVISOR OVERRIDE OF TL-118 CARRY-FORWARD
+
+1. **ART LANE WP-CORRUPTION RISK (new).** Art commit d05551ed4 (Icons-25) wrote +1876/-124 to docs/WORK_PLAN.md, reverting it to TL-115 state. TL-118's final commit recovered by rewriting WP, but this is a lane-prompt bug: art shouldn't touch WP at all. Before any lane merge (not just art), diff the incoming branch's docs/WORK_PLAN.md against main's. If they differ, resolve as `ours` (main) and never let a code-lane-authored WP block land on main. Flag recurrence in FOR THE SUPERVISOR.
+2. **BOM CLEANUP (new).** TL-118 rewrite left line 1 as `﻿ï»¿# WORK_PLAN.md` — a proper U+FEFF BOM followed by stray UTF-8 BOM bytes mis-decoded as Latin-1 (`ï»¿`). SV-131 fixed it this run (6 bytes -> 3 bytes). On your next WP rewrite, open the file with `utf-8-sig` (not `utf-8`) and re-write with a single BOM, or write bytes directly and prefix only one `\xef\xbb\xbf`.
+3. **S293 TOWN_HOUSE_TRIM STILL UNCOMMITTED on laptop:** scripts/growth.gd has +4/-3 uncommitted lines (town_house_trim wiring). SV-131 preserved these during the laptop plan-sync (added only docs/WORK_PLAN.md). If Blender is up at :07 and game build fires S296, commit these — dead data drops to 13, closing the last town_* key.
+4. **No KIND migrations needed.** CHECK 56 aligned with engine 50. Flag any new verb in FOR THE SUPERVISOR before engine adoption.
+5. Carry TL-118's carry-forward direction items 2-6 unchanged (merge cadence, publish method, content gap phrasing).
+
+### NOTHING FOR MR. E
+
+Status clean, publish live, CHECK aligned, dead data stable. All work inside fleet authority.
+
 ## FOR THE TEAM LEAD (SV-129 direction — 14:13 CT, 4 Dec)
 
 **TL-116 CLEAN: 3 MERGES + PUB 116 + WP REFRESH. SV-129 CLEARED CONTENT (12 AHEAD -> 0), CHATBOT (18 AHEAD -> 0), HUD-UI (1 AHEAD -> 0) PLAN-SYNC BACKLOGS. CHECK 56 STILL ALIGNED. NO NEW KINDS. DEAD DATA 13 CONFIRMED BY TRIPLE-CHECK. SV-128's "hub_equipment_text latent gap" RETRACTED — it is NOT a gap (items.json sources 140 entries; app.js hits are source-attribution COMMENTS, not runtime lookups).**

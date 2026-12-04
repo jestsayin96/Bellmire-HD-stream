@@ -5676,6 +5676,8 @@ const BOUNTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bounty_text && typeof LORE_F
 const MORALITY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_morality_text && typeof LORE_FROZEN.hub_morality_text === "object") ? LORE_FROZEN.hub_morality_text : {};
 // H114: C-352 text dict (hub_commands_text) for the Commands reference panel.
 const CMD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_commands_text && typeof LORE_FROZEN.hub_commands_text === "object") ? LORE_FROZEN.hub_commands_text : {};
+// H115: C-342 text dict (hub_dropbag_text) for the Dropped Bags panel (System 19).
+const DROPBAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dropbag_text && typeof LORE_FROZEN.hub_dropbag_text === "object") ? LORE_FROZEN.hub_dropbag_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6143,7 +6145,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8325,7 +8327,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9372,6 +9374,113 @@ function finderOpen(r) {
     moralityRoot.append(card);
   }
 
+  // H115: Dropped Bags panel (System 19). What fallen heroes left behind.
+  // No new hub_actions kind (read-only until engine System 19 actions land).
+  // DROPBAG_TEXT from hub_dropbag_text (C-342). All DOM through el() — no innerHTML.
+  const dropbagRoot = $("dropbagBody"), dropbagStat = $("dropbagStatus");
+  function paintDropbag() {
+    if (!dropbagRoot) return;
+    dropbagRoot.replaceChildren();
+    if (authOn === null && !session) { dropbagRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      dropbagRoot.append(el("p", "", DROPBAG_TEXT.sign_in || "Sign in to see your bag"));
+      if (authOn === false) { dropbagRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      dropbagRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    dropbagRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "dropbag-card");
+    card.append(el("h3", "room-h", DROPBAG_TEXT.title || "Dropped Bags"));
+    card.append(el("p", "note", DROPBAG_TEXT.intro || "When a hero falls, what they carried stays where they fell. The owner may fetch it first."));
+    if (!h) {
+      card.append(el("p", "note", DROPBAG_TEXT.unpublished || "The bag ledger has not reported in yet."));
+      dropbagRoot.append(card);
+      return;
+    }
+    // Your bag section
+    const yourSection = el("div", "dropbag-yours");
+    yourSection.append(el("h4", "room-h", DROPBAG_TEXT.yours || "Your bag"));
+    const myBag = h.dropbag && typeof h.dropbag === "object" ? h.dropbag : null;
+    if (!myBag) {
+      yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
+    } else {
+      const bagInfo = el("div", "dropbag-info");
+      // Where it lies
+      const floorN = myBag.floor != null ? String(myBag.floor) : "";
+      if (floorN) {
+        bagInfo.append(el("p", "dropbag-where", (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", floorN)));
+      } else {
+        bagInfo.append(el("p", "dropbag-where", DROPBAG_TEXT.floor_unknown || "Place unknown"));
+      }
+      // Contents
+      const contentsDiv = el("div", "dropbag-contents");
+      contentsDiv.append(el("span", "dropbag-contents-label", DROPBAG_TEXT.contents || "Inside"));
+      const goldVal = myBag.gold != null ? myBag.gold : 0;
+      const itemsVal = myBag.items != null ? myBag.items : 0;
+      if (+goldVal > 0 || +itemsVal > 0) {
+        if (+goldVal > 0) contentsDiv.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(goldVal))));
+        if (+itemsVal > 0) contentsDiv.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(itemsVal))));
+      } else {
+        contentsDiv.append(el("span", "dropbag-empty", " " + (DROPBAG_TEXT.empty_line || "Nothing inside.")));
+      }
+      bagInfo.append(contentsDiv);
+      // Owner window
+      const windowDiv = el("div", "dropbag-window");
+      windowDiv.append(el("span", "dropbag-window-label", DROPBAG_TEXT.window_title || "Owner's time"));
+      if (myBag.window_left) {
+        const wt = clean(String(myBag.window_left), 30);
+        const wLine = el("p", "dropbag-window-line", (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", wt));
+        wLine.setAttribute("aria-label", (DROPBAG_TEXT.aria_window || "Owner's time left: {time}").replace("{time}", wt));
+        windowDiv.append(wLine);
+      } else if (myBag.window_open) {
+        windowDiv.append(el("p", "dropbag-window-line dropbag-window-open", DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it."));
+      } else if (myBag.gone) {
+        windowDiv.append(el("p", "dropbag-window-line dropbag-window-gone", DROPBAG_TEXT.window_gone || "The bag is gone."));
+      }
+      bagInfo.append(windowDiv);
+      yourSection.append(bagInfo);
+      if (DROPBAG_TEXT.repair_note) yourSection.append(el("p", "note dropbag-repair", DROPBAG_TEXT.repair_note));
+    }
+    card.append(yourSection);
+    // Bags on the floor from town snapshot
+    const t = last;
+    const floorBags = (t && Array.isArray(t.dropbags)) ? t.dropbags : [];
+    const floorSection = el("div", "dropbag-floor");
+    floorSection.append(el("h4", "room-h", DROPBAG_TEXT.list || "Bags on the floor"));
+    if (floorBags.length === 0) {
+      floorSection.append(el("p", "note", DROPBAG_TEXT.list_empty || "No bags are waiting."));
+    } else {
+      const ul = el("ul", "room-list dropbag-list");
+      floorBags.slice(0, 20).forEach(function(bag) {
+        if (!bag || typeof bag !== "object") return;
+        const li = el("li", "room-row dropbag-row");
+        const owner = bag.name ? clean(String(bag.name), 40) : "?";
+        li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", owner)));
+        // Floor
+        const fn = bag.floor != null ? String(bag.floor) : "";
+        if (fn) li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", fn)));
+        else li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_unknown || "Place unknown")));
+        // Contents summary
+        const bg = bag.gold != null ? +bag.gold : 0;
+        const bi = bag.items != null ? +bag.items : 0;
+        if (bg > 0) li.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(bg))));
+        if (bi > 0) li.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(bi))));
+        // Window status
+        if (bag.window_left) {
+          li.append(el("span", "dropbag-window-brief", " " + (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", clean(String(bag.window_left), 30))));
+        } else if (bag.window_open) {
+          li.append(el("span", "dropbag-window-brief dropbag-open", " " + (DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it.")));
+        }
+        ul.append(li);
+      });
+      floorSection.append(ul);
+    }
+    card.append(floorSection);
+    dropbagRoot.append(card);
+  }
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.

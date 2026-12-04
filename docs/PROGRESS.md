@@ -1,3 +1,32 @@
+## TL-109 — 4 merges + hub publish 110 — 2026-12-04 07:58 CT
+
+Four merges to main:
+- S287 (laptop): viewer shops engine foundation (System 29) — viewer_shop.gd 191 lines,
+  MAX_LISTINGS=4, MARKET_TAX=0.10, 1-9999g range. open/close/stock/unstock/browse/buy.
+  hub_actions.gd KINDS 40->46 (+shop_open, +shop_close, +shop_stock, +shop_unstock,
+  +shop_browse, +shop_buy). snapshot_pub.gd +34 lines (2 global + 5 per-hero shop fields).
+  town.gd wired viewer_shop node after retreat.
+- H122 (hub): viewer shops panel + TABS whitelist fix — paintViewershop() with
+  SHOP_VS_TEXT from LORE_FROZEN.hub_viewershop_text (27 keys). Tab button, section,
+  35 lines CSS (.vs-card, .vs-browse). Fixed TABS array: added "ency" + "viewershop"
+  (35->37). app.js +130 lines, index.html +10, style.css +35. el() only, 0 innerHTML.
+  Security PASS.
+- C-362 (content): retreat_lines + stall_lines in lore_lines.json (Systems 24+29 words).
+  6+8 subkeys with crier-style arrays and replies. 226 top-level keys. Dead until wired.
+- Art Icons-19 (art): 8 starter kit icons (64x64 PNG) — kit_handed, kit_waiting,
+  new_enlisted, potion_oil, step_delve, step_quest, step_return, step_wear.
+  Wear-tracks-state pattern. 256px renders + web copies.
+
+Hub publish 110 (gh-pages): viewer shops panel live.
+Dead data 26 (was 23 at TL-108; H122 wired hub_viewershop_text -1, C-362 +retreat_lines
+  +stall_lines +2, methodology delta +2 from prior cycle).
+  Breakdown: 6 hub_*_text (reputation, specialize, gold_sinks, starter, fishing, lore) +
+  9 town_* + 2 alt_intros + 1 scout_regions + 7 content (bet_lines, craft_levels,
+  dye_flavour, notification_lines, rally_lines, retreat_lines, stall_lines) +
+  1 strains._gating.
+KINDS 46 (was 40; +6 shop). CHECK 46 (SV-121 migrated).
+Plan synced to all 7 branches.
+
 ## TL-108 — 3 merges + hub publish 109 — 2026-12-04 05:58 CT
 
 Three merges to main:
@@ -139,3 +168,29 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK.
 - **C-361 — spectator bet words (System 31)** (4 Dec 2026, content)
   - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 223 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.
+
+- **D-S287 — viewer shops engine foundation (System 29)** (4 Dec 2026, game build)
+  - viewer_shop.gd: new 191-line foundation for viewer marketplace. MAX_LISTINGS=4,
+    MARKET_TAX=0.10, price range 1-9999g. open_shop(), close_shop(), stock_item(),
+    unstock_item(), browse(), buy_item(). Dict-based state: _shops[uid] with
+    shop_open, listings[], sales_total, gold_earned. Tradeable: potions, oil (integer
+    consumables). 10% tax gold sink on each sale.
+  - town.gd: wired var viewer_shop: Node, node setup after retreat.
+  - hub_actions.gd: 6 KINDs (shop_open, shop_close, shop_stock, shop_unstock,
+    shop_browse, shop_buy), translate() + decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 2 global fields (shops_open, shops_listings), 5 per-hero
+    fields (shop_open, shop_stock_count, shop_listings, shop_sales_total,
+    shop_gold_earned).
+  - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK, townwalk OK, delve OK.
+
+- **C-362 — retreat & stall words (Systems 24+29)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `retreat_lines` (subkeys: _note, paid, called, home,
+    cancelled, replies) + `stall_lines` (subkeys: _note, open, closed, listed, sold,
+    sold_seller, crier, replies) + `_note_c362`. 226 top-level keys. Tokens: {name}
+    {gold} {item} {n} {secs}. READ BY: nothing yet; dead until wired, on purpose
+    (+2 dead data). Additive; every pre-existing key unchanged; no new data file.
+- **Art Icons-19 — starter kit icons** (4 Dec 2026, art)
+  - 8 new 64x64 PNGs in assets/icons/starter/: starter_kit_handed, starter_kit_waiting,
+    starter_new_enlisted, starter_potion_oil, starter_step_delve, starter_step_quest,
+    starter_step_return, starter_step_wear. Wear-tracks-state pattern (sack→kit→lit door).
+    256px renders in renders/art/hub19_icons/. Web copies in web/icons/starter/.

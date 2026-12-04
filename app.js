@@ -5695,6 +5695,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const STARTER_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_starter_text && typeof LORE_FROZEN.hub_starter_text === "object") ? LORE_FROZEN.hub_starter_text : {};
     // H124: text dict (hub_reputation_text) for the Reputation panel.
     const REP_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_reputation_text && typeof LORE_FROZEN.hub_reputation_text === "object") ? LORE_FROZEN.hub_reputation_text : {};
+    // H125: text dict (hub_gold_sinks_text) for the Gold Sinks panel.
+    const GOLDSINKS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_gold_sinks_text && typeof LORE_FROZEN.hub_gold_sinks_text === "object") ? LORE_FROZEN.hub_gold_sinks_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6162,7 +6164,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","goldsinks","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8344,7 +8346,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10814,7 +10816,115 @@ function finderOpen(r) {
     repRoot.append(card);
   }
 
-    // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
+
+  // ================================================================ H125: GOLD SINKS PANEL
+  // "Where Gold Goes" — read-only breakdown of costs in town.
+  // GOLDSINKS_TEXT from hub_gold_sinks_text. All DOM through el() — no innerHTML.
+  // snapshot_pub does not yet export per-hero gold_sinks — panel handles absence gracefully.
+  const gsRoot = $("goldsinksBody"), gsStat = $("goldsinksStatus");
+  const GS_CATS = ["repair", "forge", "oil", "respec", "reroll", "dye", "room", "tax"];
+  const GS_ICONS = {
+    repair: "web/icons/gold_sinks/sink_repair.png",
+    forge:  "web/icons/gold_sinks/sink_forge.png",
+    oil:    "web/icons/gold_sinks/sink_oil.png",
+    respec: "web/icons/gold_sinks/sink_respec.png",
+    reroll: "web/icons/gold_sinks/sink_reroll.png",
+    dye:    "web/icons/gold_sinks/sink_dye.png",
+    room:   "web/icons/gold_sinks/sink_room.png",
+    tax:    "web/icons/gold_sinks/sink_tax.png"
+  };
+  function paintGoldSinks() {
+    if (!gsRoot) return;
+    gsRoot.replaceChildren();
+    if (authOn === null && !session) { gsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      gsRoot.append(el("p", "", GOLDSINKS_TEXT.sign_in || "Sign in to see your costs"));
+      if (authOn === false) { gsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      gsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    gsRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "gs-card hub-card");
+    card.append(el("h3", "room-h", GOLDSINKS_TEXT.title || "Where Gold Goes"));
+    card.append(el("p", "note", GOLDSINKS_TEXT.intro || "Gold leaves the purse in a few set places. Here they are in one list."));
+    card.append(el("p", "note gs-sub", GOLDSINKS_TEXT.subtitle || "The smithy, the repair bench and the tax collector."));
+
+    // --- Your purse ---
+    if (h && h.gold != null) {
+      var purseRow = el("div", "gs-purse");
+      purseRow.append(el("h4", "room-h", GOLDSINKS_TEXT.yours || "Your purse"));
+      purseRow.append(el("p", "gs-gold", (GOLDSINKS_TEXT.gold_line || "{gold} gold").replace("{gold}", String(h.gold))));
+      card.append(purseRow);
+    }
+
+    if (!h) {
+      card.append(el("p", "note", GOLDSINKS_TEXT.unpublished || "The cost ledger has not reported in yet."));
+      gsRoot.append(card);
+      return;
+    }
+
+    // --- Cost categories ---
+    var costsSection = el("div", "gs-costs");
+    costsSection.append(el("h4", "room-h", GOLDSINKS_TEXT.list || "Costs in town"));
+    var sinks = h.gold_sinks;
+    if (!sinks || typeof sinks !== "object") {
+      costsSection.append(el("p", "note", GOLDSINKS_TEXT.list_empty || "No costs have been reported."));
+    } else {
+      var hasCost = false;
+      var costList = el("ul", "room-list gs-cost-list");
+      for (var ci = 0; ci < GS_CATS.length; ci++) {
+        var cat = GS_CATS[ci];
+        var catData = sinks[cat];
+        if (catData == null) continue;
+        hasCost = true;
+        var gold = typeof catData === "object" ? (+catData.gold || 0) : (+catData || 0);
+        var item = typeof catData === "object" && catData.item ? String(catData.item) : null;
+        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || cat.charAt(0).toUpperCase() + cat.slice(1);
+        var lineKey = cat + "_line";
+        var lineTpl = GOLDSINKS_TEXT[lineKey] || "{gold} gold";
+        var lineText = lineTpl.replace("{gold}", String(gold));
+        if (item) lineText = lineText.replace("{item}", clean(item, 40));
+        var li = el("li", "room-row gs-row");
+        var icon = el("img", "gs-icon", "");
+        icon.src = GS_ICONS[cat] || "";
+        icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
+        li.append(icon);
+        var info = el("span", "gs-info");
+        info.append(el("span", "gs-cat-name", catTitle));
+        info.append(el("span", "gs-cat-line", lineText));
+        li.append(info);
+        li.setAttribute("aria-label", (GOLDSINKS_TEXT.aria_cost || "{name}: {gold} gold").replace("{name}", catTitle).replace("{gold}", String(gold)));
+        costList.append(li);
+      }
+      if (!hasCost) {
+        costsSection.append(el("p", "note", GOLDSINKS_TEXT.list_empty || "No costs have been reported."));
+      } else {
+        costsSection.append(costList);
+      }
+      // Tax note
+      if (sinks.tax != null && GOLDSINKS_TEXT.tax_note) {
+        costsSection.append(el("p", "note gs-tax-note", GOLDSINKS_TEXT.tax_note));
+      }
+    }
+    card.append(costsSection);
+
+    // --- Spent so far ---
+    var spentSection = el("div", "gs-spent");
+    spentSection.append(el("h4", "room-h", GOLDSINKS_TEXT.spent_title || "Spent so far"));
+    if (sinks && typeof sinks === "object" && sinks.spent != null) {
+      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent))));
+    } else {
+      spentSection.append(el("p", "note", GOLDSINKS_TEXT.spent_none || "You have spent nothing yet."));
+    }
+    card.append(spentSection);
+
+    gsRoot.append(card);
+  }
+
+        // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
   const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");

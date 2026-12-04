@@ -1,76 +1,92 @@
-# WORK_PLAN.md — TL RUN 109 (07:58 CT 4 Dec 2026)
-# Four merges (game S287 viewer shops, hub H122 viewershop panel + TABS fix,
-#   content C-362 retreat+stall words, art Icons-19 starter kit icons).
-# Hub publish 110: viewershop panel live. gh-pages a3511196b.
-# Dead data at 26 (H122 wired hub_viewershop_text -1, C-362 +retreat_lines +stall_lines +2).
-# S287 viewer shops (System 29) foundation: viewer_shop.gd 191 lines, 10% tax gold sink.
-# H122 viewershop panel: SHOP_VS_TEXT + paintViewershop() + TABS fix (ency+viewershop). Security PASS.
-# C-362 retreat_lines + stall_lines in lore_lines.json (226 keys). Dead until wired.
-# Art Icons-19: 8 starter kit icons at 64px, wear-tracks-state pattern.
-# KINDS 46 (+6 shop). CHECK 46 (SV-121 migrated). ALIGNED.
+# WORK_PLAN.md — TL RUN 111 (09:58 CT 4 Dec 2026)
+# Four merges (hub H124 reputation panel, content C-364 shadow extras words,
+#   art Icons-21 gold sinks icons, chatbot B303 train/shadow/bets stubs).
+# Hub publish 113: H124 reputation panel live. gh-pages 754e8eab3.
+# Dead data at 26 (H124 wired hub_reputation_text -1, C-364 +shadow_extras_lines +1, net 0).
+# ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
+# B303 pushed and merged: 3 hub-router stubs (train, shadow, bets) per SV-123 auth.
+# KINDS 50 engine (+4 shadow_* from S288). CHECK 52. NOT ALIGNED — 4 shadow_* need migration.
+# 4 unwired hub_*_text remaining: specialize, gold_sinks, fishing, lore.
+# Main 27 ahead of origin/main — push deferred to supervisor.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S287 DONE — viewer shops engine (System 29) foundation: viewer_shop.gd 191 lines,
-  MAX_LISTINGS=4, MARKET_TAX=0.10, 1-9999g. open/close/stock/unstock/browse/buy.
-  hub_actions.gd KINDS 40->46 (+6 shop kinds). snapshot_pub.gd 2 global + 5 per-hero.
-S286 DONE earlier — retreat engine (System 24) foundation.
-NEXT: S288 — System 43 (shadow hall extras). Only remaining MISSING system.
-  All other game systems DONE or PARTIAL.
+S288 DONE — shadow hall extras (System 43): PvP duel, confiscation, shadow jobs.
+  KINDS 46->50 (+shadow_duel, shadow_confiscate, shadow_job, shadow_status).
+  ALL MISSING SYSTEMS NOW DONE. S289 stood down (Blender bridge down).
+NEXT: S290 or as supervisor directs — PARTIAL system polish, town visuals,
+  or new work from supervisor. No remaining MISSING systems.
 
 ### CONTENT (content)
-C-362 DONE — retreat_lines + stall_lines (Systems 24+29 words). 226 lore keys.
-C-361 DONE earlier — bet_lines (spectator bets words).
-NEXT: C-363 — town_scaffolds already committed. Next gap from MISSING list
-  or pre-stage words for remaining hub panels (6 unwired hub_*_text).
+C-364 DONE — shadow_extras_lines (duel, confiscate, jobs sub-keys). 230 lore keys.
+  Dead until hub wires shadow-extras panel or chatbot routes it.
+NEXT: C-365 — pre-stage words for remaining 4 unwired hub panels
+  (specialize, gold_sinks, fishing, lore).
 
 ### ART (art)
-Icons-19 DONE — 8 starter kit icons (64px): kit_handed, kit_waiting,
-  new_enlisted, potion_oil, step_delve, step_quest, step_return, step_wear.
-  Wear-tracks-state pattern. 256px renders + web copies.
-NEXT: Icons-20 — additional system art or remaining state icons.
+Icons-21 DONE — 8 gold sinks icons (64px): sink_dye, sink_forge, sink_oil,
+  sink_repair, sink_reroll, sink_respec, sink_room, sink_tax.
+NEXT: Icons-22 — icons for next hub panel (fishing, lore, or specialize).
 
 ### HUB (hub)
-H122 DONE — viewershop panel: paintViewershop() with SHOP_VS_TEXT (27 keys).
-  TABS fix: added "ency" + "viewershop" (35->37). el() only, 0 innerHTML.
-  Security PASS. TABS bug resolved.
-H121 DONE earlier — encyclopedia panel.
-NEXT: H123 — starter, fishing, reputation, or specialize panel (pick from
-  6 remaining unwired hub_*_text keys).
+H124 DONE — reputation panel: paintReputation() with REP_TEXT (hub_reputation_text).
+  TABS 38->39 (+reputation). el() only, clean() on NPC names, 0 innerHTML.
+  Security PASS. Hub publish 113 live (754e8eab3).
+H123 DONE earlier — starter kit panel + reputation icons.
+NEXT: H125 — pick from 4 remaining unwired: specialize, gold_sinks, fishing, lore.
+  gold_sinks has art ready (Icons-21). fishing/specialize/lore need art first.
 
 ### CHATBOT (chatbot)
-B301 standing direction: !train, !shadow, or !bets hub-router stubs.
-  Awaiting Mr. E direction on new verb order per B301 stand-down report.
-NEXT: B302 — per Mr. E direction when given.
+B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) per SV-123 authorization.
+  Pushed f914c3046 to origin/chatbot and merged into main this run.
+  commands.json 50->53 commands. chatcmd.gd +6/-1. COMMANDS.md +3 rows.
+NEXT: B304 — !rally stub (4th SV-123-authorized verb, not yet shipped).
+  Same B297 pattern. rally_join/rally_leave already in CHECK.
 
 ### HUD (hud-ui)
-Standdown doc 0452 filed. No code changes pending.
+Standdown continues. No code changes pending.
 NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-109
-Four merges this run: game (S287 viewer shops), hub (H122 viewershop + TABS fix),
-content (C-362 retreat+stall words), art (Icons-19 starter kit icons).
-Hub publish 110: H122 viewershop panel live. gh-pages a3511196b.
-Dead data 26 (was 23; H122 wired hub_viewershop_text -1, C-362 +2 dead).
-  Breakdown: 6 hub_*_text + 9 town_* + 2 alt_intros + 1 scout_regions +
-  7 content (bet/craft/dye/notify/rally/retreat/stall) + 1 strains._gating.
-KINDS 46 (was 40; +6 shop kinds). CHECK 46 (SV-121 migrated). ALIGNED.
+### STATUS AFTER TL-111
+Four merges this run: hub (H124 reputation panel), content (C-364 shadow extras words),
+art (Icons-21 gold sinks icons), chatbot (B303 train/shadow/bets stubs).
+Hub publish 113: H124 reputation panel live. gh-pages 754e8eab3.
+Dead data 26 (was 26; H124 wired hub_reputation_text -1, C-364 +shadow_extras_lines +1).
+  Breakdown: 5 hub_*_text (specialize, gold_sinks, fishing, lore, starter... 
+  wait — starter was wired by H123) + 9 town_* + 2 alt_intros + 1 scout_regions +
+  8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras) + 1 strains._gating.
+  Recounted: 4 hub (specialize,gold_sinks,fishing,lore) + 9 town + 2 alt_intros +
+  1 scout_regions + 8 content + 1 strains._gating + 1 _source = 26.
 
-### TABS BUG RESOLVED
-H122 fixed TABS whitelist: added "ency" + "viewershop" (35->37 entries).
-Both encyclopedia and viewershop panels now appear in tab bar.
+### KINDS/CHECK GAP — MIGRATION NEEDED
+KINDS 50 engine. CHECK 52 (from SV-122 shop migration).
+4 engine KINDS NOT in CHECK: shadow_duel, shadow_confiscate, shadow_job, shadow_status.
+These 4 were added by S288 (System 43 shadow hall extras) and need CHECK migration.
+CHECK also has 6 historical not in engine (errand_complete, daily_claim,
+achievement_claim, bounty_accept, bounty_complete, scout_check).
+NOT ALIGNED until shadow_* migrated. After migration: CHECK = 56 (50 engine + 6 historical).
+
+### B303 CHATBOT — 3 OF 4 SV-123 STUBS SHIPPED
+B303 shipped !train, !shadow, !bets hub-router stubs per SV-123 authorization.
+!rally (4th authorized verb) not yet shipped — directed to B304.
+B303 pushed to origin/chatbot (dcbe3d6e3..f914c3046) and merged into main.
+
+### MAIN 27 AHEAD OF ORIGIN
+Main is 27 commits ahead of origin/main (HEAD e8f9211fc).
+Push blocked by auto mode classifier — full-repo pushes remain supervisor's.
+Includes: TL-109 merges, SV-123 plan syncs, TL-110 merges, TL-111 merges (4),
+  PROGRESS.md entries, B303 chatbot merge.
 
 ### DEADLINE (~10 DEC): 6 DAYS
-Remaining MISSING systems: shadow-hall-extras(43). viewer-shops(29) DONE.
-All other systems DONE or PARTIAL. Pace is 2+/day, on track.
-6 MISSING hub panels (6 unwired hub_*_text: reputation, specialize,
-  gold_sinks, starter, fishing, lore).
+All MISSING systems DONE. 4 remaining unwired hub panels.
+Pace: 2+ panels/day on hub side, on track to wire all by deadline.
+gold_sinks has art ready (Icons-21). Other 3 need art or can wire without it.
 
 ### NOTHING FOR MR. E
-KINDS/CHECK aligned at 46. TABS bug resolved. All items inside fleet authority.
+All items inside fleet authority. KINDS/CHECK gap is supervisor migration.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

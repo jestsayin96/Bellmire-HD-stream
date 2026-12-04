@@ -1,3 +1,40 @@
+## TL-103 (TEAM LEAD, 4 Dec 2026 00:58 CT)
+- Five merges: laptop S281 (bounty System 28), hub H116 (events panel),
+  hud-ui U302+U303 (dropbag chip fix + season chip), content C-357
+  (scout_regions + craft_levels), art bounty-icons-13 (13 bounty PNGs).
+  Chatbot lane quiet (plan sync only).
+- S281 verified: bounty.gd 253 lines, 13-entry CATALOGUE across 6 categories
+  (combat/delving/errands/crafting/scouting/daily). Daily rotating board of 4
+  via Fisher-Yates with day seed. accept/check/claim/abandon functions.
+  hub_actions.gd KINDS=27 (+bounty, +bounty_check, +bounty_claim,
+  +bounty_abandon). snapshot_pub.gd +27 lines, 6 per-hero + 1 global block.
+  town.gd wired bounty node.
+- H116 verified: paintEvents() with sign-in gate, event categorisation
+  (now/soon/past by status). EVENTS_TEXT from LORE_FROZEN. Tab "Events" added.
+  Security gate PASS: 1397 el(), 2 innerHTML (page-owned), 85 clean(),
+  0 eval, 1 Function (page-owned), CSP intact.
+- U302 verified: dropbag chip fix — hot <=60s always forced to "BAGS m:ss",
+  three candidates instead of two. Gate doc + 18 windowed screenshots.
+  U303: season chip on Chronicle town band, lowest priority. Gate doc present
+  but margin fix unverified (needs Godot contention window).
+- C-357 verified: scout_regions (8 regions, each with name/blurb/sent/back),
+  craft_levels (10 ranks from Newcomer to Grandmaster). Both dead until script
+  wiring. +2 dead data.
+- Art bounty-icons-13 verified: 13 PNGs at 128px in assets/icons/bounty/ and
+  web/icons/bounty/. hubicons14.py render tool. BOUNTY_ICONS.md docs.
+  28 render files in renders/art/hub14_icons/.
+- Hub publish 104: gh-pages 2d8e5ce02. 7-entry tree + bounty icons dir (9 total
+  icon subdirs). events panel + 13 bounty PNGs. mktree rebuild for \r fix
+  (same Windows line-ending issue as TL-102). Fix commit on top.
+- Dead-data audit: 26 dead keys, 5 guards PASS. H116 wired hub_events_text
+  (-1 from 26), C-357 added scout_regions + craft_levels (+2). Net +1.
+  12 hub_*_text + 9 town_* + 2 *_alt + 1 dye_flavour + 2 new C-357.
+- Plan sync: 7/7 branches, 1 blob (a514de43b). All worktrees updated.
+- Hud-ui reconciliation: origin/hud-ui was stale (U302+U303 never pushed).
+  Merged origin into local, resolved WORK_PLAN.md stash conflict, pushed.
+  Second merge into main brought 23 files, 165 insertions. Fixed.
+- KINDS: 27 total, 0 broken. All 5 PIVOT items DONE.
+- Deadline ~10 Dec (6 days). All lanes working. OVERDRIVE MODE active.
 ## TL-102 (TEAM LEAD, 3 Dec 2026 23:58 CT)
 - Four merges: laptop S280 (scout System 27), hub H115 (dropbag panel),
   content C-356 (town_street_lanterns), art icons-12 (9 scout icons).

@@ -24,54 +24,51 @@
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S280 DONE — scout (System 27) foundation: scout.gd 207 lines, 8 REGIONS
-  with danger tiers 1-3, DURATION=600s COOLDOWN=300s LOST_CHANCE=0.05,
-  scout()/report()/hero_snapshot()/_finalise(). GOLD by danger {1:5,2:12,3:20}.
-  hub_actions.gd KINDS += "scout" (23rd kind). town.gd + snapshot_pub.gd
-  wired (6 scout snapshot fields).
-S279 DONE earlier — crafting (System 26) foundation.
-S278 DONE earlier — achievements.gd 211 lines, System 32 foundation.
-NEXT: S281 — System 28 (bounty) or System 16 (fishing) engine. Then
+S284 DONE — rally (System 23): rally.gd 244 lines, boss spawns 15-25min,
+  5min duration, auto-strike 10s. KINDS 33->35 (+rally_join, +rally_leave).
+  snapshot_pub.gd +17, town.gd +1.
+S283 DONE earlier — training_ground (System 17) foundation.
+S282 DONE earlier — notifications (System 36) foundation.
+NEXT: S285 — System 28 (bounty) or System 16 (fishing) engine. Then
   remaining systems. 11 MISSING systems remain.
 
 ### CONTENT (content)
-C-356 DONE — town_street_lanterns lore text (D-S252, 3 tiers, level 3+,
-  name/crier/plaque structure). Dead until wired, on purpose. +1 dead data.
-  lore_lines.json now 210 top-level keys.
-C-355 DONE earlier — town_street_banners + town_chimney_smoke.
-NEXT: C-357 — pre-stage hub_dice_text, hub_encyclopedia_text, or
-  hub_events_text ahead of next hub wiring cycle. 13 unwired
-  hub_*_text + 9 town_* + 3 core + 1 other remain dead (26 total).
+C-359 DONE — notification_lines + training_yard lore in lore_lines.json
+  (+172 lines). Dead until wired. Dead data +1.
+C-358 DONE earlier — bounty_board lore (19 keys).
+NEXT: C-360 — pre-stage hub_dice_text, hub_encyclopedia_text, or
+  hub_events_text ahead of next hub wiring cycle. 9 unwired hub_*_text
+  remain dead (24 total dead).
 
 ### ART (art)
-Icons-12 DONE — 9 scout region icons at 128px: scout_ridgeline,
-  scout_old_road, scout_pine_hollow, scout_crag_pass, scout_mire_edge,
-  scout_burnt_wood, scout_scar_approach, scout_broken_tower, scout_lost.
-  hubicons13.py render tool + SCOUT_ICONS.md docs + hub13_icons/ renders.
-Icons-11 DONE earlier — 15 crafting icons.
+Training-icons DONE — 4 training state icons (enrolled, graduated, lesson,
+  skipped) at 128px + verification renders.
+Icons-12 DONE earlier — 9 scout region icons.
 NEXT: Icons-13 — bounty icons as game build picks System 28, or
   additional fishing/material icons.
 
 ### HUB (hub)
-H115 DONE — dropbag panel: DROPBAG_TEXT from LORE_FROZEN.hub_dropbag_text,
-  paintDropbag() with sign-in gate, your-bag section (floor, contents
-  gold/items, owner window states), floor bags list (up to 20). el()-only
-  DOM (40 el(), 0 innerHTML, 3 clean()). app.js v59, style.css v46.
-  index.html +17 lines (tab-dropbag "Bags", dropbagBody, dropbagStatus).
-Hub publish 103 LIVE on gh-pages (2b8f4b7e3): dropbag panel + scout icons.
-  Security gate PASS. curl verified root+assets 200 OK.
-NEXT: H116 — wire next dead hub text dict. 13 dead hub_*_text remain.
+H119 DONE — prestige panel: PRES_TEXT from LORE_FROZEN.hub_prestige_text
+  (38 keys). paintPrestige() sign-in gate, mark/rank, prestige count,
+  level req, keeps/loses, bonuses, season, pending note. 15 el(),
+  0 innerHTML, security PASS. Also fixed TABS whitelist (guild+prestige).
+  index.html +11, style.css +20. cache-bust style.css?v=48.
+Hub publish 107 LIVE on gh-pages (987726833): prestige panel.
+NEXT: H120 — wire next dead hub text dict. 9 unwired hub_*_text remain:
+  shadow, encyclopedia, viewershop, reputation, specialize, gold_sinks,
+  starter, fishing, lore.
 
 ### CHAT BOT (chatbot)
-No new code this cycle. B298 (hub-router stub rewords) remains latest.
-  48 commands total. HUB_ROUTE table wired. COMMANDS.md 48 rows.
-NEXT: B299 — ship !scout stub now that System 27 engine landed.
-  Then !bounty, !achievement stubs when Systems 28/32 wire.
+B299 DONE — !scout hub-router stub in chatcmd.gd (+3/-1). HUB_ROUTE
+  entry + match arm. commands.json 49->50. COMMANDS.md 50 rows.
+NEXT: B300 — !bounty, !achievement stubs when Systems 28/32 wire.
+  Then !rally stub when System 23 is hub-wired.
 
 ### HUD (hud-ui)
-No new HUD code this cycle. U302 (dropbag chip fix staged) remains latest.
-NEXT: U302 verify — apply patch to hud_dock.gd when Godot available,
-  run _u302_bags.gd harness. Then season/prestige badge rendering.
+HUD standdown doc filed (HUD_STANDDOWN_0352.md). No new code this cycle.
+NEXT: Resume when supervisor directs. Season/prestige badge rendering
+  or new HUD chip work.
+
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

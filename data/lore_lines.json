@@ -18689,8 +18689,16 @@
             "crier": "The Chief has had the Hall raised a storey. The stair creaks. He says it will settle.",
             "plaque": "Mind the stair."
           },
+          "to_2_alt": {
+            "crier": "The Hall has a second storey. The Chief climbs it twice a day and says the view is worth it.",
+            "plaque": "Mind the stair."
+          },
           "to_3": {
             "crier": "The tower is finished and the bell is hung. Everybody in the valley heard it first time, and said so.",
+            "plaque": "One bell."
+          },
+          "to_3_alt": {
+            "crier": "The bell is hung in the Hall tower. It rings the hour and the town sets its work by it.",
             "plaque": "One bell."
           }
         },
@@ -18699,8 +18707,16 @@
             "crier": "The chapel has a bell-tower. The bell is small. It is rung on time, which is more than was asked.",
             "plaque": "Rung at dusk."
           },
+          "to_2_alt": {
+            "crier": "The chapel tower is up and the bell is hung. It is small and it is rung on time.",
+            "plaque": "Rung at dusk."
+          },
           "to_3": {
             "crier": "The temple is dedicated. The doors are open and the lamps are lit, and they will not be put out.",
+            "plaque": "Come in."
+          },
+          "to_3_alt": {
+            "crier": "The temple is hallowed. Lamps burn in the nave and the door is never barred.",
             "plaque": "Come in."
           }
         },
@@ -18709,8 +18725,16 @@
             "crier": "The watch has a barracks. Bunks, a rack for spears, a door that locks from the inside.",
             "plaque": "Bunks for eight."
           },
+          "to_2_alt": {
+            "crier": "The barracks is built. Eight bunks, a spear rack and a bolt on the inside of the door.",
+            "plaque": "Bunks for eight."
+          },
           "to_3": {
             "crier": "The garrison has a yard and a drill sergeant. The sergeant has already lost his voice. The yard is not lost on anyone.",
+            "plaque": "Drill at first light."
+          },
+          "to_3_alt": {
+            "crier": "The garrison yard is swept and the drill begins at first light. The sergeant is hoarse already.",
             "plaque": "Drill at first light."
           }
         },
@@ -18725,6 +18749,10 @@
           },
           "to_3": {
             "crier": "The Great Mill runs on both wind and water. The loaf is cheaper. The baker is suspicious of it.",
+            "plaque": "Bread for the valley."
+          },
+          "to_3_alt": {
+            "crier": "The Great Mill grinds by wind and by water. The loaf drops a copper and the baker grumbles.",
             "plaque": "Bread for the valley."
           }
         },
@@ -18747,8 +18775,16 @@
             "crier": "The market has a square and a clock-stone. Prices are chalked where all can see them.",
             "plaque": "Chalk, then coin."
           },
+          "to_2_alt": {
+            "crier": "The market has a clock-stone and a square. Prices go up in chalk before the first sale.",
+            "plaque": "Chalk, then coin."
+          },
           "to_3": {
             "crier": "The market is covered. The rain is somebody else's trouble now, and the stalls stay open through it.",
+            "plaque": "Open in all weather."
+          },
+          "to_3_alt": {
+            "crier": "A roof now covers the market. Rain stops nothing and the stalls stay open.",
             "plaque": "Open in all weather."
           }
         },
@@ -18757,8 +18793,16 @@
             "crier": "The ale house is an inn. It has rooms, and in the rooms, beds, and in the beds, only the people who paid.",
             "plaque": "Rooms above."
           },
+          "to_2_alt": {
+            "crier": "The ale house is an inn. Upstairs are rooms, and every bed has a name against it.",
+            "plaque": "Rooms above."
+          },
           "to_3": {
             "crier": "The Inn of the Bell has a cellar, a cook and a stable boy. The bell over the door is polished. The door does not shut before dawn.",
+            "plaque": "The bell is rung for arrivals."
+          },
+          "to_3_alt": {
+            "crier": "The Inn of the Bell has a cook and a cellar. The lamps stay lit for late arrivals.",
             "plaque": "The bell is rung for arrivals."
           }
         },
@@ -18767,8 +18811,16 @@
             "crier": "The granary has a lock and a keeper. The keeper has a ledger, and the ledger has sums in it.",
             "plaque": "Sacks counted."
           },
+          "to_2_alt": {
+            "crier": "The granary has a lock now. The keeper counts the sacks at dawn and again at dusk.",
+            "plaque": "Sacks counted."
+          },
           "to_3": {
             "crier": "The Great Granary is full to the rafters. A bad year can come now, and Bellmire will eat through it.",
+            "plaque": "Opened in lean years only."
+          },
+          "to_3_alt": {
+            "crier": "The Great Granary is full. A lean year can come, and the valley will eat.",
             "plaque": "Opened in lean years only."
           }
         },
@@ -18777,8 +18829,16 @@
             "crier": "The wheel has a mill house round it. The miller sleeps in the dry now.",
             "plaque": "Sluice at dawn."
           },
+          "to_2_alt": {
+            "crier": "The wheel has a mill house. The miller keeps dry and the flour keeps dry with him.",
+            "plaque": "Sluice at dawn."
+          },
           "to_3": {
             "crier": "The mill on the ford runs day and night. The weir is stone, the wheel is shod in iron, and the miller has hired a boy.",
+            "plaque": "Grain in by the bridge."
+          },
+          "to_3_alt": {
+            "crier": "The ford mill runs through the night. The weir is stone and the wheel is shod in iron.",
             "plaque": "Grain in by the bridge."
           }
         },
@@ -18787,8 +18847,16 @@
             "crier": "The pit is filled in. A wheel turns the saw now, and the sawyers are learning to stand upright.",
             "plaque": "The wheel does the work."
           },
+          "to_2_alt": {
+            "crier": "The saw has a wheel and the pit is filled in. The sawyers stand clear and are glad of it.",
+            "plaque": "The wheel does the work."
+          },
           "to_3": {
             "crier": "The sawmill has grown into the Lumberworks. A wagon waits at the door, and it is never the same wagon twice.",
+            "plaque": "Wagons loaded daily."
+          },
+          "to_3_alt": {
+            "crier": "The Lumberworks has grown. Wagons queue at the gate and every board is stamped.",
             "plaque": "Wagons loaded daily."
           }
         }
@@ -21468,7 +21536,8 @@
         "A tall brick tower with a balcony, an iron fence, lit runes, four lettered stones and a crystal over the spire."
       ]
     },
-    "_note_c309": "C-309 / town-first: hour_cries thickened 6 -> 7 per slot (+12 lines, 3 tiers x 4 times of day). No new pool keys, no new data file. Same shape and reading as C-252 (hour_cries[tier][dawn|noon|dusk|night]). Dead until wired; content worker never touches code. No line states a dungeon floor count."
+    "_note_c309": "C-309 / town-first: hour_cries thickened 6 -> 7 per slot (+12 lines, 3 tiers x 4 times of day). No new pool keys, no new data file. Same shape and reading as C-252 (hour_cries[tier][dawn|noon|dusk|night]). Dead until wired; content worker never touches code. No line states a dungeon floor count.",
+    "_note_c370": "C-370 / town-first: landmark_events gains `_alt` variants, same pattern as windmill.to_2_alt and workshop.to_3_alt. +17 entries {crier, plaque}: to_2_alt and to_3_alt for hall, chapel, barracks, market_hall, inn, granary, watermill, sawmill, plus windmill.to_3_alt. Plaques repeat the original's. Plain crier lines under 100 chars, none states a dungeon floor count. READ BY: nothing yet. No new pool keys. Dead until wired; content worker never touches code."
   },
   "_note_c248": "C-248 town_buildings: building, landmark and tier flavour text. Zero-hit by design; no lane wires this key.",
   "_note_c250": "C-250 / town-first: town_buildings.upgrade_events (district + road tier-change event lines) and town_buildings.inn_exterior (3 stages incl. storage line). Dead until wired; no new data file.",

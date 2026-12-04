@@ -230,16 +230,17 @@
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
     <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
-    <button type="button" role="tab" id="tab-morality" data-tab="morality" aria-controls="morality" aria-selected="false" tabindex="-1">Name</button>
-    <button type="button" role="tab" id="tab-dropbag" data-tab="dropbag" aria-controls="dropbag" aria-selected="false" tabindex="-1">Bags</button>
-    <button type="button" role="tab" id="tab-events"  data-tab="events"  aria-controls="events"  aria-selected="false" tabindex="-1">Events</button>
+    <button type="button" role="tab" id="tab-morality"  data-tab="morality"  aria-controls="morality"  aria-selected="false" tabindex="-1">Name</button>
+    <button type="button" role="tab" id="tab-dropbag"   data-tab="dropbag"   aria-controls="dropbag"   aria-selected="false" tabindex="-1">Bags</button>
+    <button type="button" role="tab" id="tab-events"    data-tab="events"    aria-controls="events"    aria-selected="false" tabindex="-1">Events</button>
     <button type="button" role="tab" id="tab-guild"    data-tab="guild"    aria-controls="guild"    aria-selected="false" tabindex="-1">Guilds</button>
     <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
     <button type="button" role="tab" id="tab-shadow"   data-tab="shadow"   aria-controls="shadow"   aria-selected="false" tabindex="-1">Shadow</button>
     <button type="button" role="tab" id="tab-shadowextras" data-tab="shadowextras" aria-controls="shadowextras" aria-selected="false" tabindex="-1">Hall Business</button>
     <button type="button" role="tab" id="tab-ency"      data-tab="ency"      aria-controls="ency"      aria-selected="false" tabindex="-1">Encyclopedia</button>
-            <button role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
+    <button type="button" role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
     <button type="button" role="tab" id="tab-starter" data-tab="starter" aria-controls="starter" aria-selected="false" tabindex="-1">Starter Kit</button>
+    <button type="button" role="tab" id="tab-reputation" data-tab="reputation" aria-controls="reputation" aria-selected="false" tabindex="-1">Standing</button>
     <button type="button" role="tab" id="tab-goldsinks" data-tab="goldsinks" aria-controls="goldsinks" aria-selected="false" tabindex="-1">Gold Sinks</button>
     <button type="button" role="tab" id="tab-fishing"   data-tab="fishing"   aria-controls="fishing"   aria-selected="false" tabindex="-1">The Ford</button>
     <button type="button" role="tab" id="tab-specialize" data-tab="specialize" aria-controls="specialize" aria-selected="false" tabindex="-1">Paths</button>
@@ -722,7 +723,7 @@
       <div id="encyBody" role="region" aria-label="Encyclopedia of drops, materials and recipes" tabindex="0"></div>
     </section>
 
-      <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" hidden>
+      <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" tabindex="0">
         <header class="panel-head">
           <h2>Viewer Shops</h2>
           <p id="viewershopStatus" class="panel-note"></p>
@@ -732,7 +733,7 @@
 
     <!-- H123: Starter Kit panel (System 0 / day-one kit). What the guild post gives
          every new hero, first-steps checklist, recently enlisted, tips. el() only. -->
-    <section class="panel" id="starter" role="tabpanel" aria-labelledby="tab-starter" hidden>
+    <section class="panel" id="starter" role="tabpanel" aria-labelledby="tab-starter" tabindex="0">
       <header class="panel-head">
         <h2>Your Starter Kit</h2>
         <p id="starterStatus" class="panel-note"></p>
@@ -742,7 +743,7 @@
 
     <!-- H124: Reputation panel (per-NPC standing). REP_NPCS, REP_AT tiers.
          Reads hero.reputation dict from snapshot. el() only — no innerHTML. -->
-    <section class="panel" id="reputation" role="tabpanel" aria-labelledby="tab-reputation" hidden>
+    <section class="panel" id="reputation" role="tabpanel" aria-labelledby="tab-reputation" tabindex="0">
       <header class="panel-head">
         <h2>Standing in Town</h2>
         <p id="reputationStatus" class="panel-note"></p>
@@ -752,7 +753,7 @@
 
     <!-- H125: Gold Sinks panel (read-only cost breakdown).
          Reads hero.gold_sinks dict from snapshot. el() only — no innerHTML. -->
-    <section class="panel" id="goldsinks" role="tabpanel" aria-labelledby="tab-goldsinks" hidden>
+    <section class="panel" id="goldsinks" role="tabpanel" aria-labelledby="tab-goldsinks" tabindex="0">
       <header class="panel-head">
         <h2>Where Gold Goes</h2>
         <p id="goldsinksStatus" class="panel-note"></p>
@@ -760,7 +761,7 @@
       <div id="goldsinksBody" class="panel-body"></div>
     </section>
 
-                                <!-- H126: Fishing panel ("The Ford") — read-only display of river status, catch, species, records, ladder. -->
+    <!-- H126: Fishing panel ("The Ford") — read-only display of river status, catch, species, records, ladder. -->
     <section class="panel" id="fishing" role="tabpanel" aria-labelledby="tab-fishing" tabindex="0">
       <header class="panel-head">
         <h2>The Ford</h2>

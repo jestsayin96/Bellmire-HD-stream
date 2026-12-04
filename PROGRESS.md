@@ -29405,3 +29405,30 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added:** +24 plain crier lines (2 per pool, max 72 chars) to data/lore_lines.json under town_scaffolds.kinds.<kind>.{up,down}. Each pool is now 4 lines. Spliced in, not re-serialised.
 **Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new keys, so dead data unchanged. No new data file.
 **READ BY:** growth.gd scaffold lines already pick from these arrays; no code wiring implied.
+
+## C-370 - 2:40 CT, 4 Dec 2026 - landmark event _alt variants
+**TAKE THIS NEXT gave:** CONTENT row, C-370 (thicken thin pools, town_* lore). Took the single-line landmark_events pools.
+**Added:** +17 plain crier/plaque entries in data/lore_lines.json under town_buildings.landmark_events.landmarks: to_2_alt and to_3_alt for hall, chapel, barracks, market_hall, inn, granary, watermill, sawmill, and windmill.to_3_alt. Same pattern as windmill.to_2_alt. Plus _note_c370. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new pool keys, dead data unchanged. No new data file.
+**READ BY:** nothing yet. Code wiring implied: growth.gd could pick to_N or to_N_alt at random when a landmark steps up (as delve.gd does with _alt pools).
+
+---
+## TL-118 — 15:58 CT, 4 Dec 2026 — Two merges, Hub publish 118
+**Merges:** hub H131 (fix 4 hidden panels — viewershop, starter, reputation,
+  goldsinks — hidden attribute removed, tabindex="0" added; tab button
+  whitespace normalisation), art Icons-25 (11 new 128px PNGs: morality 5,
+  fallen 2, daily 4; contact sheet + 21 verification renders).
+**Hub publish 118:** gh-pages d21f6b074 via mktree (tree 571942a2f).
+  Only index.html blob changed (e0e763d76 → 51ac4742c). app.js and style.css
+  unchanged. Security gate PASS: el() 1927, CSP present, 0 hidden sections
+  on tabpanels, hostile names render as text. Screenshot verified.
+**KINDS:** 50 (unchanged). Supabase CHECK at 56 (50+6 historical). ALIGNED (SV-124).
+**Dead data:** 14 (unchanged from TL-117). No keys wired, no keys added.
+  Breakdown: 2 town_* (house_trim, market_carts) + 2 alt_intros
+  (lord_intros_alt, unique_intros_alt) + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
+  + 1 strains._gating = 14.
+  5 guards PASS.
+**Main:** 17a8b3f22 (0 ahead of origin). Pushed.
+**Game build:** S295 stood down (Blender bridge down). S293 town_house_trim
+  still uncommitted on laptop disk.

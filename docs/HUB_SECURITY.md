@@ -35,6 +35,22 @@
 - **No snapshot field used as URL, src, href, selector or style.**
 - **Cache-bust**: style.css v37, app.js v47.
 
+## Starter Kit panel (H123) security notes
+
+- **paintStarter()**: all DOM built with `el()`/textContent. No innerHTML.
+- **STARTER_TEXT**: sourced from `LORE_FROZEN.hub_starter_text` — page-owned,
+  frozen at load, never from snapshot.
+- **hero.weapon, hero.armour, hero.gold, hero.potions, hero.oil, hero.level,
+  hero.delves, hero.kills, hero.quest**: all rendered via el()/textContent
+  only. `clean()` applied to all name strings.
+- **Icon paths**: all static string literals from `web/icons/starter/` whitelist.
+  `s.icon` reads from a hardcoded `steps[]` array — never from snapshot data.
+- **Recently enlisted**: iterates `last.payload.heroes`, renders each name
+  through `clean()` + `el()`. Capped at 10 entries.
+- **No new CSP origins** added.
+- **No snapshot field used as URL, src, href, selector or style.**
+- **No new innerHTML sites.**
+
 ## Previous builds
 
 - H100: el() 871, innerHTML 17, eval 0, Function 0. CSP unchanged.

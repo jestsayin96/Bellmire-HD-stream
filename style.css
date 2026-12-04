@@ -3361,3 +3361,38 @@ html.watch .ency-detail { border-left-color: rgba(233,214,168,.18); background: 
 html.watch .ency-have { color: #7ac87a; }
 html.watch .ency-lack { color: #c05a4a; }
 
+/* ── Viewer Shops (H122) ── */
+.vs-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.vs-browse h3,.vs-mine h3{font-size:.95rem;font-weight:600;margin:0 0 8px;color:var(--heading)}
+.vs-list{display:flex;flex-direction:column;gap:6px}
+.vs-row{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--surface-alt,var(--surface));border-radius:6px;border:1px solid var(--border)}
+.vs-name{font-weight:600;min-width:90px;color:var(--text)}
+.vs-owner{font-size:.85rem;color:var(--muted);flex:1}
+.vs-status{font-size:.8rem;padding:2px 8px;border-radius:10px;font-weight:500}
+.vs-open{background:#d4edda;color:#155724}
+.vs-closed{background:#f8d7da;color:#721c24}
+.vs-shelf{margin-top:6px;padding-left:12px;display:flex;flex-direction:column;gap:4px}
+.vs-shelf-item{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--text)}
+.vs-item-name{flex:1}
+.vs-price{font-weight:600;color:var(--accent,#b8860b)}
+.vs-qty{font-size:.8rem;color:var(--muted)}
+.vs-sold-tag{font-size:.75rem;background:#e2e3e5;color:#383d41;padding:1px 6px;border-radius:8px}
+.vs-mine{margin-top:12px}
+.vs-mystall-name{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:4px}
+.vs-my-shelf{margin-top:6px}
+.vs-earned{font-size:.9rem;color:var(--accent,#b8860b);font-weight:600;margin-top:6px}
+.vs-history{margin-top:8px}
+.vs-sales{display:flex;flex-direction:column;gap:4px}
+.vs-sale-row{font-size:.85rem;color:var(--muted);padding:3px 0;border-bottom:1px solid var(--border)}
+.vs-note{font-size:.82rem;color:var(--muted);font-style:italic;margin-top:8px}
+
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .vs-open{background:#1a3a1a;color:#8fd89f}
+  :root:not([data-theme="light"]) .vs-closed{background:#3a1a1a;color:#d88f8f}
+  :root:not([data-theme="light"]) .vs-sold-tag{background:#3a3d40;color:#b0b3b6}
+}
+:root[data-theme="dark"] .vs-open{background:#1a3a1a;color:#8fd89f}
+:root[data-theme="dark"] .vs-closed{background:#3a1a1a;color:#d88f8f}
+:root[data-theme="dark"] .vs-sold-tag{background:#3a3d40;color:#b0b3b6}
+
+

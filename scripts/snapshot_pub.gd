@@ -905,6 +905,13 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["alignment"] = Morality.tier_of(int(h.get("morality", 0)))
     row["shadow_hall"] = bool(h.get("shadow_hall", false))
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
+    # S277 (additive): season & prestige fields for the hub profile.
+    var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null
+    row["season_num"] = _sn.current_season() if _sn else 0
+    row["season_xp"] = _sn.season_xp(id) if _sn else 0
+    row["prestige"] = _sn.prestige(id) if _sn else 0
+    row["prestige_tier"] = _sn.tier(id) if _sn else "newcomer"
+    row["season_days_left"] = _sn.days_remaining() if _sn else 0
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

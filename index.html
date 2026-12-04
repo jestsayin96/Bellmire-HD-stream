@@ -234,6 +234,7 @@
     <button type="button" role="tab" id="tab-dropbag" data-tab="dropbag" aria-controls="dropbag" aria-selected="false" tabindex="-1">Bags</button>
     <button type="button" role="tab" id="tab-events"  data-tab="events"  aria-controls="events"  aria-selected="false" tabindex="-1">Events</button>
     <button type="button" role="tab" id="tab-guild"    data-tab="guild"    aria-controls="guild"    aria-selected="false" tabindex="-1">Guilds</button>
+    <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -675,6 +676,16 @@
       <p class="eyebrow">A standing company — a hall, a vault and a name</p>
       <p class="chatstatus" id="guildStatus" role="status" aria-live="polite"></p>
       <div id="guildBody" role="region" aria-label="Guild management and all guilds in town" tabindex="0"></div>
+    </section>
+    <!-- H119: Prestige panel (System 30). Beginning again — mark, rank, count, bonuses, season.
+         No hub_actions kind (read-only until engine prestige_reset kind lands).
+         PRES_TEXT from hub_prestige_text.
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="prestige" role="tabpanel" aria-labelledby="tab-prestige" tabindex="0">
+      <h2 class="title">Prestige</h2>
+      <p class="eyebrow">Begin again — the name is kept, the climb starts over</p>
+      <p class="chatstatus" id="presStatus" role="status" aria-live="polite"></p>
+      <div id="presBody" role="region" aria-label="Prestige standing and beginning again" tabindex="0"></div>
     </section>
                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">

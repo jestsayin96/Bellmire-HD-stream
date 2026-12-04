@@ -5575,6 +5575,8 @@ const BETS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bets_text && typeof LORE_FROZE
 const RET_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_retreat_text && typeof LORE_FROZEN.hub_retreat_text === "object") ? LORE_FROZEN.hub_retreat_text : {};
 // H110: C-347 text dict (hub_errand_text) for the Town Jobs panel (System 15).
 const ERRAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_errand_text && typeof LORE_FROZEN.hub_errand_text === "object") ? LORE_FROZEN.hub_errand_text : {};
+// H111: C-342 text dict (hub_achievements_text) for the Deeds panel (System 32).
+const DEEDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_achievements_text && typeof LORE_FROZEN.hub_achievements_text === "object") ? LORE_FROZEN.hub_achievements_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8224,7 +8226,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9055,6 +9057,132 @@ function finderOpen(r) {
     errandRoot.append(card);
   }
 
+
+  // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
+  // No new hub_actions kind (read-only until engine System 32 lands).
+  // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
+  const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");
+  function paintDeeds() {
+    if (!deedsRoot) return;
+    deedsRoot.replaceChildren();
+    if (authOn === null && !session) { deedsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      deedsRoot.append(el("p", "", DEEDS_TEXT.sign_in || "Sign in to see your deeds"));
+      if (authOn === false) { deedsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      deedsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    deedsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "deeds-card");
+    card.append(el("h3", "room-h", DEEDS_TEXT.title || "Deeds"));
+    card.append(el("p", "note", DEEDS_TEXT.intro || "The town keeps a record of what you have done. Some deeds earn a title."));
+    if (!h) {
+      card.append(el("p", "note", DEEDS_TEXT.unpublished || "The record has not reported in yet."));
+      deedsRoot.append(card);
+      return;
+    }
+    // Title section — show current title if hero has one
+    const heroTitle = h.title != null ? String(h.title) : null;
+    const titleCard = el("div", "deeds-title-section");
+    if (heroTitle) {
+      titleCard.append(el("p", "deeds-title-line", (DEEDS_TEXT.title_line || "Title: {title}").replace("{title}", clean(heroTitle, 40))));
+    } else {
+      titleCard.append(el("p", "deeds-title-none note", DEEDS_TEXT.title_none || "No title chosen."));
+    }
+    card.append(titleCard);
+    // Deeds list from hero snapshot
+    const deedsList = h.deeds != null && Array.isArray(h.deeds) ? h.deeds : null;
+    if (deedsList == null) {
+      card.append(el("p", "note", DEEDS_TEXT.unpublished || "The record has not reported in yet."));
+      deedsRoot.append(card);
+      return;
+    }
+    const earnedDeeds = deedsList.filter(function(d) { return d && d.earned; });
+    const lockedDeeds = deedsList.filter(function(d) { return d && !d.earned; });
+    const total = deedsList.length;
+    const earnedCount = earnedDeeds.length;
+    // Count line
+    if (earnedCount > 0) {
+      card.append(el("p", "deeds-count", (DEEDS_TEXT.count || "Deeds earned: {n} of {total}").replace("{n}", String(earnedCount)).replace("{total}", String(total))));
+    } else {
+      card.append(el("p", "deeds-count note", DEEDS_TEXT.count_none || "No deeds earned yet."));
+    }
+    // Filter buttons
+    const filterRow = el("div", "deeds-filters");
+    var deedFilter = "all";
+    function paintDeedList() {
+      var listWrap = card.querySelector(".deeds-list-wrap");
+      if (listWrap) listWrap.remove();
+      listWrap = el("div", "deeds-list-wrap");
+      var showing = deedsList;
+      if (deedFilter === "earned") showing = earnedDeeds;
+      else if (deedFilter === "locked") showing = lockedDeeds;
+      if (showing.length === 0) {
+        listWrap.append(el("p", "note", deedFilter === "earned" ? (DEEDS_TEXT.count_none || "No deeds earned yet.") : (DEEDS_TEXT.recent_empty || "Nothing recent.")));
+      } else {
+        const ul = el("ul", "room-list deeds-list");
+        showing.forEach(function(d) {
+          if (!d) return;
+          const name = d.name != null ? clean(String(d.name), 60) : "???";
+          const isEarned = !!d.earned;
+          const isHidden = !!d.hidden && !isEarned;
+          const li = el("li", "deeds-row" + (isEarned ? " deed-earned" : " deed-locked"));
+          li.setAttribute("aria-label", (DEEDS_TEXT.aria_deed || "{name}, {state}").replace("{name}", name).replace("{state}", isEarned ? (DEEDS_TEXT.earned || "Earned") : (DEEDS_TEXT.locked || "Not yet earned")));
+          if (isHidden) {
+            li.append(el("span", "deed-name deed-hidden-name", DEEDS_TEXT.hidden || "A hidden deed. Keep walking."));
+          } else {
+            li.append(el("b", "deed-name", name));
+            if (d.how && !isEarned) li.append(el("span", "deed-how note", " \u2014 " + clean(String(d.how), 80)));
+            if (isEarned && d.earned_on) li.append(el("span", "deed-date note", " \u2014 " + (DEEDS_TEXT.earned_on || "Earned {date}").replace("{date}", clean(String(d.earned_on), 20))));
+            if (!isEarned && d.total != null && d.n != null) {
+              li.append(el("span", "deed-progress note", " (" + (DEEDS_TEXT.progress || "{n} of {total}").replace("{n}", String(d.n)).replace("{total}", String(d.total)) + ")"));
+            }
+          }
+          const badge = el("span", "deed-badge tag", isEarned ? (DEEDS_TEXT.earned || "Earned") : (DEEDS_TEXT.locked || "Not yet earned"));
+          li.append(badge);
+          ul.append(li);
+        });
+        listWrap.append(ul);
+      }
+      card.append(listWrap);
+    }
+    function setFilter(f) {
+      deedFilter = f;
+      filterRow.querySelectorAll("button").forEach(function(btn) {
+        btn.className = "chip" + (btn.dataset.filter === f ? " on" : "");
+      });
+      paintDeedList();
+    }
+    var btnAll = el("button", "chip on", DEEDS_TEXT.filter_all || "All"); btnAll.type = "button"; btnAll.dataset.filter = "all";
+    btnAll.addEventListener("click", function() { setFilter("all"); });
+    var btnEarned = el("button", "chip", DEEDS_TEXT.filter_earned || "Earned"); btnEarned.type = "button"; btnEarned.dataset.filter = "earned";
+    btnEarned.addEventListener("click", function() { setFilter("earned"); });
+    var btnLocked = el("button", "chip", DEEDS_TEXT.filter_locked || "Not yet earned"); btnLocked.type = "button"; btnLocked.dataset.filter = "locked";
+    btnLocked.addEventListener("click", function() { setFilter("locked"); });
+    filterRow.append(btnAll, btnEarned, btnLocked);
+    card.append(filterRow);
+    paintDeedList();
+    // Recent deeds section
+    const recentDeeds = earnedDeeds.filter(function(d) { return d && d.recent; });
+    if (recentDeeds.length > 0) {
+      const rCard = el("div", "deeds-recent");
+      rCard.append(el("h4", "room-h", DEEDS_TEXT.recent || "Recent deeds"));
+      const rul = el("ul", "room-list deeds-list");
+      recentDeeds.slice(0, 5).forEach(function(d) {
+        const li = el("li", "deeds-row deed-earned deed-recent-item");
+        li.append(el("b", "deed-name", clean(String(d.name || ""), 60)));
+        if (d.earned_on) li.append(el("span", "deed-date note", " \u2014 " + (DEEDS_TEXT.earned_on || "Earned {date}").replace("{date}", clean(String(d.earned_on), 20))));
+        rul.append(li);
+      });
+      rCard.append(rul);
+      card.append(rCard);
+    }
+    deedsRoot.append(card);
+  }
+
   // H109 (SV): init block moved here from ~line 8287 to fix
   // "Cannot access 'dailyRoot' before initialization" in paintDaily.
   // All panel const <x>Root declarations are above this point now.
@@ -9072,5 +9200,6 @@ function finderOpen(r) {
   if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
   if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
   if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
+  if ($("deeds")) new MutationObserver(sync).observe($("deeds"), { attributes: true, attributeFilter: ["class"] });
 
 })();

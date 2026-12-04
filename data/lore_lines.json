@@ -26302,5 +26302,69 @@
       }
     }
   },
-  "_note_c363": "C-363: town_scaffolds added (tiers + kinds up/down). Pre-staged for growth.gd scaffolds. READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c363": "C-363: town_scaffolds added (tiers + kinds up/down). Pre-staged for growth.gd scaffolds. READ BY: nothing yet. Dead until wired, on purpose.",
+  "shadow_extras_lines": {
+    "_note": "C-364 / System 43 (shadow_hall.gd, S288): in-game words for shadow duels, confiscation and shadow jobs. shadow_hall.gd returns bare English strings and has no crier text; hub_shadow_text (C-347) is the hub panel and shadow_hall.bounty is the PvP assassination set, a different thing. duel{win,lose,challenge}: crier lines, tokens {name} {target} {gold}. confiscate{ok,caught}: tokens {name} {target} {gold}. jobs{smuggling,sabotage,extortion,forgery}: one array each for a job done, tokens {name} {gold}; keys match shadow_hall.gd JOB_NAMES. replies: plain text per engine case, tokens {name} {target} {secs} {gold}. No odds, stakes or pay figures stated beyond tokens. No floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "duel": {
+      "challenge": [
+        "{name} calls out {target}. A ring forms in the yard.",
+        "{name} throws down on {target}. Coins on the table.",
+        "Steel out. {name} and {target} settle it the Hall's way."
+      ],
+      "win": [
+        "{name} beats {target} and takes {gold} gold off the table.",
+        "{target} goes down. {name} pockets {gold} gold and says nothing.",
+        "Quick work. {name} wins {gold} gold from {target}."
+      ],
+      "lose": [
+        "{target} turns {name} aside. {gold} gold changes hands.",
+        "{name} is bested by {target} and pays {gold} gold.",
+        "{name} loses the duel and {gold} gold. The ring goes quiet."
+      ]
+    },
+    "confiscate": {
+      "ok": [
+        "{name} lifts {gold} gold from {target}'s purse. Nobody saw.",
+        "A light hand. {name} is {gold} gold richer and {target} has not noticed.",
+        "{target} bumps a shoulder and walks on. {name} has {gold} gold."
+      ],
+      "caught": [
+        "{name} is caught with a hand in {target}'s purse. The guard has them.",
+        "A shout, a grab, a cell. {name} tried {target} and failed.",
+        "{target} felt it. {name} is in irons."
+      ]
+    },
+    "jobs": {
+      "smuggling": [
+        "{name} runs a crate past the gate. {gold} gold, no questions.",
+        "Barrels in, barrels out. {name} is paid {gold} gold."
+      ],
+      "sabotage": [
+        "A cart axle cracks on the east road. {name} is paid {gold} gold.",
+        "A rope is cut where nobody looks. {name} collects {gold} gold."
+      ],
+      "extortion": [
+        "A shopkeeper pays up. {name} takes {gold} gold for the Hall.",
+        "{name} calls on a back-street stall. It pays {gold} gold."
+      ],
+      "forgery": [
+        "A seal, a signature, a clean copy. {name} is paid {gold} gold.",
+        "{name} writes a letter nobody wrote. {gold} gold."
+      ]
+    },
+    "replies": {
+      "not_member": "Only Shadow Hall members may do this.",
+      "jailed": "{name} is in jail and cannot do this.",
+      "cooldown": "Wait {secs} seconds before doing that again.",
+      "no_target": "No hero called {target} is in town.",
+      "self_duel": "You cannot duel yourself.",
+      "self_steal": "You cannot steal from yourself.",
+      "target_jailed": "{target} is in jail and cannot be challenged.",
+      "no_stake": "Neither duelist has gold to put down.",
+      "target_broke": "{target} has no gold to take.",
+      "job_done": "{name} finished the job. {gold} gold earned.",
+      "stats_line": "Shadow Hall: duels won {n}"
+    }
+  },
+  "_note_c364": "C-364: shadow_extras_lines added (System 43 shadow duels, confiscation, jobs). READ BY: nothing yet. Dead until wired, on purpose."
 }

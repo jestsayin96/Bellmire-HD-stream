@@ -164,17 +164,6 @@
 - hub_scout_text already staged in lore_lines.json (pre-existing).
 - Gate tests: parse 0 errors, offfloor 0, twitch_parse OK (8), townwalk OK,
   delve_test OK.
-## C-360 (CONTENT, 4 Dec 2026 04:40 CT)
-- TAKE THIS NEXT gave C-357 (pre-stage hub_dice/encyclopedia/events text). Stale: those exist
-  (C-346 to C-352) and are wired or staged. Took the next real gap under the town-first backlog:
-  words for the newest engine, S284 rally.gd (System 23).
-- Added lore_lines.json top-level `rally_lines` (call by boss tier 1/2, halfway, last_minute,
-  fallen, lapsed, no_one, strike, top, reward, replies{8}) + `_note_c360`. Tokens {name} {hero} {gold}.
-- 219 -> 221 top-level keys. All five data files parse. Pre-existing keys unchanged. Additive.
-- New data file: NO. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data).
-- CODE WIRING implied: rally.gd _begin_rally/_end_rally/join/leave could read rally_lines for
-  its _say strings and replies; halfway and last_minute need a one-shot flag each in _process.
-
 ## C-356 (CONTENT, 3 Dec 2026 23:30 CT)
 - TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three already exist (hub_commands_text is wired by H114; dice and dropbag staged earlier), so took standing order 1: TOWN FIRST, a prop the game build placed with no words.
 - lore_lines.json: town_street_lanterns (D-S252; one variant, 3 tiers keyed to levels 1/5/9, first spoken at level 3 when the lanterns are lit), plus _note_c356. {name, crier, plaque}, plain copy, no figures. No floor count stated.
@@ -29221,3 +29210,14 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - MODIFIED data/commands.json (+1 command: !rally — now 49 commands)
 **Hub:** paintRally() reads rally_active/boss/hp/hp_max/time/participants/top from snapshot. Hub text: hub_rally_text (C-346).
 **Next MISSING systems:** 24 (retreat), 29 (viewer shops), 31 (bets), 43 (shadow hall extras)
+
+---
+## TL-107 — 04:58 CT, 4 Dec 2026 — Six merges, Hub publish 108
+**Merges:** laptop S285 (spectator bets System 31), hub H120 (shadow panel),
+  chatbot B300 (!rally hub-router stub), art (viewer-shop/dice/guild icons),
+  hud-ui (standdown doc 0452), content (synced only).
+**Hub publish 108:** gh-pages 987726833→6153aff15. H120 shadow panel + 18 new icons.
+  Security gate PASS. 4 assertions PASS. 259 files total.
+**KINDS:** 35→37 (+bet_place, +bet_check from S285). Supabase CHECK needs 41→43.
+**Dead data:** 24→23 (H120 wired hub_shadow_text, -1). 5 guards PASS.
+**Push:** main already on origin (0 ahead). gh-pages pushed.

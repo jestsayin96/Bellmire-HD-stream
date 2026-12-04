@@ -26070,5 +26070,69 @@
       "err_scar": "You cannot join while you are in the scar."
     }
   },
-  "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
+  "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
+  "bet_lines": {
+    "_note": "C-361 / System 31 (bets.gd, S285): in-game words for spectator bets. bets.gd returns bare error codes and has no crier text; hub_bets_text (C-346) is the hub panel. open = round opens, tokens {topic}; options are named by the game. placed = {option} {amount}. closing = crier warning before the round times out. result = round settled, tokens {option} {total}; payout = {gold} to a winner; lost = {gold}; house = the town's cut, {gold}; no_winner = nobody backed the winner, stakes go to the house; timeout = round lapsed, stakes returned. replies = plain text per engine error code (round_active, cooldown, no_round, bad_option, already_bet, no_hero, broke, bad_winner) plus place_ok and check lines, tokens {min} {max} {n}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "open": [
+      "The wagering is open: {topic}.",
+      "Place your bets. {topic}.",
+      "The clerk takes wagers on {topic}.",
+      "Bets are open. {topic}."
+    ],
+    "placed": [
+      "{amount} gold on {option}. Noted.",
+      "The clerk takes {amount} gold. You are on {option}.",
+      "{amount} gold held. {option}."
+    ],
+    "closing": [
+      "The clerk will close the book soon.",
+      "A little time is left to bet.",
+      "Last call for wagers."
+    ],
+    "result": [
+      "The book is closed. {option} wins.",
+      "{option} it was. The pot is {total} gold.",
+      "{option} takes it. Winners, see the clerk."
+    ],
+    "payout": [
+      "You won {gold} gold.",
+      "The clerk pays you {gold} gold.",
+      "{gold} gold to you. Well backed."
+    ],
+    "lost": [
+      "You backed the other side. {gold} gold is gone.",
+      "Not this time. {gold} gold lost.",
+      "The clerk keeps your {gold} gold."
+    ],
+    "house": [
+      "The town keeps {gold} gold for the book.",
+      "{gold} gold goes to the town."
+    ],
+    "no_winner": [
+      "No one backed {option}. The town keeps the pot.",
+      "The winner had no backers. The pot stays in the town."
+    ],
+    "timeout": [
+      "The book lapsed. Every stake is returned.",
+      "No result came. The clerk returns your gold.",
+      "The wagering timed out. Stakes go back."
+    ],
+    "replies": {
+      "place_ok": "Bet placed: {amount} gold on {option}.",
+      "round_active": "A round is already open.",
+      "cooldown": "The clerk is not ready for another round yet.",
+      "no_round": "There is no round open.",
+      "bad_option": "That is not one of the choices.",
+      "already_bet": "You have already bet on this round.",
+      "no_hero": "You need a hero to bet.",
+      "broke": "Your purse does not hold that much.",
+      "bad_winner": "That is not a choice in this round.",
+      "check_none": "No round is open.",
+      "check_open": "Open: {topic}. {n} bets placed.",
+      "check_mine": "Your bet: {amount} gold on {option}.",
+      "check_unbet": "You have not bet on this round.",
+      "limits": "Bets run from {min} to {max} gold."
+    }
+  },
+  "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
 }

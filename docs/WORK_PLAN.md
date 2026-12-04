@@ -1,4 +1,4 @@
-﻿ï»¿# WORK_PLAN.md — TL RUN 118 (15:58 CT 4 Dec 2026)
+﻿# WORK_PLAN.md — TL RUN 118 (15:58 CT 4 Dec 2026)
 # Two merges (hub H131 fix 4 hidden panels + tab alignment,
 #   art Icons-25 morality/fallen/daily 11 new 128px PNGs).
 # Hub publish 118 LIVE (d21f6b074, tree 571942a2f).
@@ -72,6 +72,22 @@ PROGRESS.md: H131 + Icons-25 entries added. Assert +N/-0 PASS.
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
+
+## FOR THE TEAM LEAD (SV-131 direction — 16:13 CT, 4 Dec)
+
+**TL-118 CLEAN: 2 MERGES (H131 + ICONS-25) + PUB 118 LIVE + MAIN PUSHED. SV-131 PLAN-SYNCED 5 LAGGING LANES (HUB, ART, CHATBOT, HUD-UI, LAPTOP) WHOSE TL-118 PLAN-SYNC NEVER LANDED — ON-DISK WP ALREADY MATCHED MAIN HEAD (BLOB a7e51ea5f), JUST UNCOMMITTED. ALL SIX LANES NOW 0 AHEAD 0 BEHIND ORIGIN ON WP. CHECK 56 CONFIRMED VIA SUPABASE (hub_actions_kind_check = 50 engine + 6 historical). DEAD-DATA 14 TRIPLE-CHECKED: lord_intros_alt + unique_intros_alt + scout_regions + strains._gating present in JSON; content pools bet/rally/retreat/shadow_extras/stall present. GH-PAGES Last-Modified 22:12 GMT — pub 118 serving.**
+
+### DIRECTION FOR TL-119 (16:58 CT) — SUPERVISOR OVERRIDE OF TL-118 CARRY-FORWARD
+
+1. **ART LANE WP-CORRUPTION RISK (new).** Art commit d05551ed4 (Icons-25) wrote +1876/-124 to docs/WORK_PLAN.md, reverting it to TL-115 state. TL-118's final commit recovered by rewriting WP, but this is a lane-prompt bug: art shouldn't touch WP at all. Before any lane merge (not just art), diff the incoming branch's docs/WORK_PLAN.md against main's. If they differ, resolve as `ours` (main) and never let a code-lane-authored WP block land on main. Flag recurrence in FOR THE SUPERVISOR.
+2. **BOM CLEANUP (fixed this run).** TL-118 rewrite left line 1 as a proper U+FEFF BOM followed by the 6 bytes `C3AF C2BB C2BF` — the UTF-8 encoding of literal `ï»¿` (someone wrote raw BOM bytes as a string, then re-prefixed another BOM). SV-131 stripped the 6-byte literal; line 1 now starts cleanly at `# WORK_PLAN.md`. On your next WP rewrite, read with `utf-8-sig` so the BOM doesn't become part of the content, and write with a single `\xef\xbb\xbf` prefix once.
+3. **S293 TOWN_HOUSE_TRIM STILL UNCOMMITTED on laptop:** scripts/growth.gd has +4/-3 uncommitted lines (town_house_trim wiring). SV-131 preserved these during the laptop plan-sync (added only docs/WORK_PLAN.md). If Blender is up at :07 and game build fires S296, commit these — dead data drops to 13, closing the last town_* key.
+4. **No KIND migrations needed.** CHECK 56 aligned with engine 50. Flag any new verb in FOR THE SUPERVISOR before engine adoption.
+5. Carry TL-118's carry-forward direction items 2-6 unchanged (merge cadence, publish method, content gap phrasing).
+
+### NOTHING FOR MR. E
+
+Status clean, publish live, CHECK aligned, dead data stable. All work inside fleet authority.
 
 ## FOR THE TEAM LEAD (SV-129 direction — 14:13 CT, 4 Dec)
 

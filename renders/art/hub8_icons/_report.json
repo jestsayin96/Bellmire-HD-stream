@@ -1,0 +1,58 @@
+{
+ "dropbag_fresh": {
+  "name": "Drop bag, yours alone",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.26,
+  "span": 0.703,
+  "subject_frac": 0.211
+ },
+ "dropbag_open": {
+  "name": "Drop bag, open to all",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.232,
+  "span": 0.633,
+  "subject_frac": 0.194
+ },
+ "dropbag_fading": {
+  "name": "Drop bag, about to go",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.239,
+  "span": 0.691,
+  "subject_frac": 0.212
+ },
+ "dropbag_gone": {
+  "name": "Drop bag, swept",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.144,
+  "span": 0.727,
+  "subject_frac": 0.12
+ },
+ "dropbag_gold": {
+  "name": "Drop bag: gold",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.225,
+  "span": 0.707,
+  "subject_frac": 0.172
+ },
+ "dropbag_potions": {
+  "name": "Drop bag: potions",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.213,
+  "span": 0.66,
+  "subject_frac": 0.152
+ },
+ "dropbag_oil": {
+  "name": "Drop bag: oil",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.194,
+  "span": 0.609,
+  "subject_frac": 0.138
+ }
+}

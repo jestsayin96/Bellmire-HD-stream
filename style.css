@@ -535,6 +535,21 @@ details.cmd > summary::-webkit-details-marker { display: none; }
 .cargs { font: .9rem var(--mono); color: var(--parch-dim); opacity: .8; margin-left: 6px; }
 .cshort { display: block; font-size: .9rem; color: var(--parch-dim); margin-top: 2px; }
 .cbody2 { padding: 0 12px 10px; font-size: .9rem; display: grid; gap: 5px; color: var(--parch-dim); }
+/* H114: command search, groups, copy, tips */
+.cmd-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.cmd-search { flex: 1; max-width: 260px; padding: 7px 10px; border: 1px solid rgba(198,146,47,.22); border-radius: 6px; background: rgba(233,214,168,.06); color: var(--parch); font: .9rem var(--body); }
+.cmd-search::placeholder { color: var(--parch-dim); opacity: .6; }
+.cmd-count { font-size: .85rem; color: var(--parch-dim); white-space: nowrap; }
+.cmd-group { font: 700 .85rem var(--body); color: var(--teal-br); text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; padding: 0; }
+.cmd-group:first-of-type { margin-top: 4px; }
+.cmd-note { font-size: .9rem; color: var(--parch-dim); font-style: italic; padding: 8px 0; }
+.cmd-tip { font-size: .9rem; color: var(--parch-dim); padding: 6px 10px; background: rgba(198,146,47,.08); border-radius: 6px; margin-bottom: 10px; }
+.cmd-dim { color: var(--parch-dim); opacity: .7; font-size: .85rem; }
+.cmd-ex { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cmd-copy { font: 600 .75rem var(--mono); padding: 2px 8px; border: 1px solid rgba(198,146,47,.2); border-radius: 4px; background: rgba(233,214,168,.08); color: var(--teal-br); cursor: pointer; white-space: nowrap; }
+.cmd-copy:hover { background: rgba(198,146,47,.15); }
+.cmd-intro { font-size: .9rem; color: var(--parch-dim); margin-bottom: 8px; }
+.cmd-none { font-size: .9rem; color: var(--parch-dim); font-style: italic; padding: 12px 0; }
 code { font-family: var(--mono); background: rgba(35,166,160,.14); color: var(--parch-hi); padding: 0 5px; border-radius: 3px; }
 
 /* ======================================================= THE DIE */

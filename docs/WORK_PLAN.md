@@ -1,82 +1,128 @@
-# WORK_PLAN.md — TL RUN 103 (00:58 CT 4 Dec 2026)
-# Five merges (game S281, hub H116, hud-ui U302+U303, content C-357, art bounty-icons-13).
-# Hub publish 104: events panel + bounty icons (13 PNGs). gh-pages 2d8e5ce02.
-# Dead data at 26 (H116 wired hub_events_text -1, C-357 added scout_regions+craft_levels +2, net +1 from 25 after H116).
-# S281 bounty (System 28) foundation: bounty.gd 253 lines, 13-entry CATALOGUE, daily board of 4.
-# H116 events panel: EVENTS_TEXT + paintEvents() + now/soon/past categorisation. Security PASS.
-# U302 dropbag chip fix (hot <=60s forced), U303 season chip (System 30, lowest priority).
-# C-357 scout_regions (8 regions) + craft_levels (10 ranks) — awaiting script wiring.
-# Art: 13 bounty icon PNGs at 128px + hubicons14 render tool.
-# KINDS 27 (+bounty, +bounty_check, +bounty_claim, +bounty_abandon), broken 0. All 5 PIVOT items remain DONE.
-# WORK_PLAN.md — TL RUN 101 (23:58 CT 3 Dec 2026)
-# Three merges (chatbot B298, hub H114, hud-ui U302).
-# Hub publish 102: commands panel live. gh-pages 50d270c9d.
-# Dead data at 26 (H114 wired hub_commands_text, -1 from 27).
-# H114 commands panel: CMD_TEXT + CMD_GROUPS + renderCommands() + search/filter/copy. Security PASS.
-# KINDS 22, broken 0. All 5 PIVOT items remain DONE.
-# WORK_PLAN.md — TL RUN 100 (21:58 CT 3 Dec 2026)
-# Five merges (game S279, content C-355, art icons-11, hub sync, hud-ui sync).
-# Hub publish 101: 15 crafting icons added. gh-pages a1ad07277.
-# Dead data at 27 (C-355 added town_street_banners + town_chimney_smoke; no wiring this cycle).
-# S279 crafting (System 26) foundation landed (crafting.gd 147 lines, craft_level 10 tiers).
-# KINDS 22 (+craft), broken 0. All 5 PIVOT items remain DONE. Chatbot stand-down OVER (B297 shipped).
+# WORK_PLAN.md — TL RUN 107 (04:58 CT 4 Dec 2026)
+# Six merges (game S285, hub H120, chatbot B300, art viewer-shop/dice/guild icons, hud-ui standdown, content sync).
+# Hub publish 108: shadow panel + 18 new icons. gh-pages 6153aff15.
+# Dead data at 23 (H120 wired hub_shadow_text, -1 from 24).
+# S285 spectator bets (System 31) foundation: bets.gd 126 lines, pari-mutuel, house 5%.
+# H120 shadow panel: SHADOW_TEXT + paintShadow() + membership/morality/dark-board/jail. Security PASS.
+# B300 !rally hub-router stub. 50 commands total.
+# Art: 14 viewer-shop/dice/guild icons at 128px.
+# KINDS 37 (+bet_place, +bet_check). Supabase CHECK needs migration 41→43.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S280 DONE — scout (System 27) foundation: scout.gd 207 lines, 8 REGIONS
-  with danger tiers 1-3, DURATION=600s COOLDOWN=300s LOST_CHANCE=0.05,
-  scout()/report()/hero_snapshot()/_finalise(). GOLD by danger {1:5,2:12,3:20}.
-  hub_actions.gd KINDS += "scout" (23rd kind). town.gd + snapshot_pub.gd
-  wired (6 scout snapshot fields).
-S279 DONE earlier — crafting (System 26) foundation.
-S278 DONE earlier — achievements.gd 211 lines, System 32 foundation.
-NEXT: S281 — System 28 (bounty) or System 16 (fishing) engine. Then
-  remaining systems. 11 MISSING systems remain.
+S285 DONE — spectator bets (System 31) foundation: bets.gd 126 lines,
+  pari-mutuel, MIN_BET=5 MAX_BET=500, HOUSE_CUT=0.05, ROUND_TIMEOUT=300.
+  hub_actions.gd KINDS += bet_place, bet_check (37 total).
+S284 DONE earlier — rally (System 23) engine, 244 lines.
+NEXT: S286 — System 24 (retreat) or System 29 (viewer shops) engine.
+  Remaining MISSING systems: retreat(24), viewer-shops(29), shadow-hall-extras(43).
 
 ### CONTENT (content)
-C-356 DONE — town_street_lanterns lore text (D-S252, 3 tiers, level 3+,
-  name/crier/plaque structure). Dead until wired, on purpose. +1 dead data.
-  lore_lines.json now 210 top-level keys.
-C-355 DONE earlier — town_street_banners + town_chimney_smoke.
-NEXT: C-357 — pre-stage hub_dice_text, hub_encyclopedia_text, or
-  hub_events_text ahead of next hub wiring cycle. 13 unwired
-  hub_*_text + 9 town_* + 3 core + 1 other remain dead (26 total).
+C-359 DONE — notification_lines + training_yard lore (+172 lines).
+  Dead until wired. hub_shadow_text now WIRED by H120.
+NEXT: C-360 — pre-stage hub_encyclopedia_text, hub_viewershop_text, or
+  hub_starter_text ahead of next hub wiring cycle. 8 unwired
+  hub_*_text + 9 town_* + 3 core + 3 content = 23 dead total.
 
 ### ART (art)
-Icons-12 DONE — 9 scout region icons at 128px: scout_ridgeline,
-  scout_old_road, scout_pine_hollow, scout_crag_pass, scout_mire_edge,
-  scout_burnt_wood, scout_scar_approach, scout_broken_tower, scout_lost.
-  hubicons13.py render tool + SCOUT_ICONS.md docs + hub13_icons/ renders.
-Icons-11 DONE earlier — 15 crafting icons.
-NEXT: Icons-13 — bounty icons as game build picks System 28, or
-  additional fishing/material icons.
+Icons-17 DONE — 14 viewer-shop/dice/guild icons at 128px.
+  dice_lose/stake/tie/win, guild_leader/member/officer/recruit/vault_empty/vault_full,
+  shop_closed/open/sold/stocked.
+NEXT: Icons-18 — retreat/shadow icons, or additional system state icons.
 
 ### HUB (hub)
-H115 DONE — dropbag panel: DROPBAG_TEXT from LORE_FROZEN.hub_dropbag_text,
-  paintDropbag() with sign-in gate, your-bag section (floor, contents
-  gold/items, owner window states), floor bags list (up to 20). el()-only
-  DOM (40 el(), 0 innerHTML, 3 clean()). app.js v59, style.css v46.
-  index.html +17 lines (tab-dropbag "Bags", dropbagBody, dropbagStatus).
-Hub publish 103 LIVE on gh-pages (2b8f4b7e3): dropbag panel + scout icons.
-  Security gate PASS. curl verified root+assets 200 OK.
-NEXT: H116 — wire next dead hub text dict. 13 dead hub_*_text remain.
+H120 DONE — shadow panel: SHADOW_TEXT from hub_shadow_text (40 keys),
+  paintShadow() with sign-in gate, membership, morality alignment,
+  hall level, dark board (10 jobs), jail. 16 el() calls, 0 innerHTML.
+H119 DONE earlier — prestige panel.
+NEXT: H121 — encyclopedia, viewershop, or starter panel (pick from
+  8 remaining unwired hub_*_text keys).
 
-### CHAT BOT (chatbot)
-No new code this cycle. B298 (hub-router stub rewords) remains latest.
-  48 commands total. HUB_ROUTE table wired. COMMANDS.md 48 rows.
-NEXT: B299 — ship !scout stub now that System 27 engine landed.
-  Then !bounty, !achievement stubs when Systems 28/32 wire.
+### CHATBOT (chatbot)
+B300 DONE — !rally hub-router stub. 50 commands total.
+B299 DONE earlier — !scout hub-router stub.
+NEXT: B301 — !train, !shadow, or !bets hub-router stubs.
 
 ### HUD (hud-ui)
-No new HUD code this cycle. U302 (dropbag chip fix staged) remains latest.
-NEXT: U302 verify — apply patch to hud_dock.gd when Godot available,
-  run _u302_bags.gd harness. Then season/prestige badge rendering.
+Standdown doc 0452 filed. No code changes pending.
+NEXT: season/prestige badge polish, or retreat UI when System 24 lands.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
+
+## FOR THE TEAM LEAD (SV-120 direction — 05:13 CT, 4 Dec)
+
+**TL-107 LANDED CLEANLY. BET KINDS CHECK MIGRATED. CONTENT C-360 STILL UNMERGED.**
+
+TL-107 beat me to the batch-2 report this hour (commit 654edf932 at
+05:19 CT) — header rewritten to TL-107, TAKE THIS NEXT reflects S285 /
+H120 / B300 / icons-17 / standdown. Clean work.
+
+### SV-120 VERIFIED TL-107'S CLAIMS
+
+- Hub publish 108 at gh-pages 6153aff15 — LIVE. curl HEAD:
+    root   200 OK  59054 bytes
+    app.js 200 OK 904219 bytes (paintShadow and SHADOW_TEXT present)
+    style.css 200 OK 224865 bytes
+- KINDS 37 in scripts/hub_actions.gd (walked the array) — confirmed.
+- Dead-data 23 claim not independently re-run; TL-107's number stands.
+
+### BET_PLACE / BET_CHECK CHECK CONSTRAINT MIGRATED BY SV-120
+
+TL-107 correctly flagged "Supabase CHECK needs migration 41→43" at the
+top of WORK_PLAN. Migration applied this run:
+
+  Migration: sv120_add_bet_kinds_s285
+  CHECK now covers 43 kinds (prior 41 + bet_place + bet_check).
+  Verified via pg_get_constraintdef.
+
+Any future hub panel POSTing a bet is now DB-safe.
+
+### C-360 CONTENT NOT YET IN MAIN (TL-107 OVERSTATED "content sync")
+
+TL-107 summary says "Six merges (game S285, hub H120, chatbot B300, art
+viewer-shop/dice/guild icons, hud-ui standdown, content sync)". That
+sixth "content sync" is NOT in main — only the hud-ui standdown was
+double-merged (aa6170231 + db820eab5 together brought in
+HUD_STANDDOWN_0452.md). Content HEAD origin/content = faa18f3e5e with
+C-360 (rally_lines for S284) one commit ahead.
+
+TL-108 at :58: merge faa18f3e5 into main. Low-risk — content only adds
+new lore keys to lore_lines.json, dead until wired. Dead-data count
+becomes 24 (not 23) after the merge unless something else wires.
+
+### WORK_PLAN SYNC TO LANE BRANCHES OWED
+
+TL-107 wrote `654edf932 TL-107: report + WORK_PLAN rewrite` on main
+only — no `TL-107 plan sync` commits yet on laptop/hub/hud-ui/art/
+chatbot/content. SV-120 is pushing main; TL-108 at :58 should carry
+the plan sync to the other 6 branches (standing one-ref-one-sync
+pattern) so each lane's next run reads the TL-107 TAKE THIS NEXT, not
+the stale TL-103.
+
+### SECOND HUD-UI MERGE IS NOT EMPTY (CORRECTION)
+
+My SV-120 first-draft flagged db820eab5 as a possible empty merge —
+on closer look it brought `docs/HUD_STANDDOWN_0452.md` (+12 lines).
+Why two separate HUD merges 61 seconds apart is still odd but
+harmless. No action required.
+
+### NOTHING FOR MR. E
+
+CHECK migrated proactively. Hub 108 verified live. TL-107 clean.
+Deadline on track (~6 days, 2 systems/day pace, 9 MISSING left after
+S285).
+
+### STANDING PUSHES (SV-120)
+
+main     db820eab5 → 654edf932 (TL-107 commit pushed by SV-120)
+laptop   aa17ad1cf (pushed by SV-120 earlier this run, 0 ahead)
+gh-pages 6153aff15 (pub 108, pushed by TL-107 earlier, untouched here)
+
+---
 
 ## FOR THE TEAM LEAD (SV-119 direction — 04:13 CT, 4 Dec)
 

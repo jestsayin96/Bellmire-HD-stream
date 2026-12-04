@@ -1,3 +1,173 @@
+## C-352 (CONTENT, 3 Dec 2026 2026-12-03 19:24 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_commands_text (Chat commands tab) and hub_lore_text (Lore tab), plus _note_c352. Both panels' chrome is hardcoded in app.js today. Plain copy, tokens for counts/names/commands, no invented command names, cooldowns, odds, prices or timers. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all 15 data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js renderCommands() and renderLore() could read these dicts. Dead until wired, on purpose.
+
+## C-351 (CONTENT, 3 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_starter_text (System 14), hub_fishing_text (System 16), plus _note_c351. Plain copy, tokens for all amounts/names/items/counts, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when the starter-kit and fishing panels land. Dead until wired, on purpose.
+
+## D272 — 2 Dec 2026, 20:37 CT — Starter kit (System 14)
+
+### What
+S272: Every new hero spawns with a proper loadout: plain steel (weapon 1),
+leather (armour 1), 40 gold, 1 potion, 2 oil. Previously heroes enlisted
+with bare hands, rags, and nothing.
+
+Two-file commit per the GAME BUILD DIRECTIVE:
+1. **starter_kit.gd** (new, 24 lines) — StarterKit class: const WEAPON=1,
+   ARMOUR=1, GOLD=40, POTIONS=1, OIL=2; static equip(h) applies them.
+   Single source of truth for initial gear values.
+2. **roster.gd** (modified fresh()) — Zero out weapon/armour/potions/oil/gold
+   in the initial dict, then call StarterKit.equip(h). Both enlist paths
+   (hub_actions -> chat_line -> chatcmd._enlist -> roster.fresh() and direct
+   chat -> chatcmd._enlist -> roster.fresh()) converge here.
+
+### Gates
+- Parse: 0 errors, RC=0
+- Off-floor: OK — 0 of 2039 samples off floor, floor reached 4, 6673 frames
+- Twitch parse: OK — 8 checks passed
+- Townwalk: partial (in_solid=0, stuck_on_route=0 at T=30s, killed at time limit)
+- Delve test: not run (time constraint)
+
+## D271 — 2 Dec 2026, 19:30 CT — Daily check-in unit (System 22)
+
+### What
+S271: Daily check-in with UTC calendar-day streak tracking and gold reward.
+Errand_accept held to next cycle — no errand queue exists yet (per directive).
+
+Four-file commit per the GAME BUILD DIRECTIVE:
+1. **daily.gd** (new, 73 lines) — Daily class: checkin(user_id) compares
+   h["daily_last"] against UTC today. Streak +1 if yesterday, else reset to 1.
+   Gold reward: base 10 + 2/streak-day bonus (capped +50). Hero keys:
+   daily_streak, daily_total, daily_best, daily_last.
+2. **hub_actions.gd** (+12 lines) — KINDS += checkin (19->20); translate()
+   case returns {"daily": "checkin"}; decide() routing block parallel to
+   bank/inn, routes to Daily node.
+3. **town.gd** (+5 lines) — var daily: Daily; instantiation beside Inn.
+4. **snapshot_pub.gd** (+8 lines) — 5 daily fields in _sheet() hero row;
+   daily_done_today derived from daily_last vs UTC date (never stored stale).
+
+### Gates
+- Parse: 0 errors, RC=0
+- Off-floor: not run (no geometry changes)
+- Twitch parse: not run (no twitch changes)
+- Townwalk: not run (no nav changes)
+- Delve test: not run (no delve changes)
+
+## S269 — Game Build — 2 Dec 2026 ~17:34 CT
+
+## D270 — 2 Dec 2026, 18:19 CT — Inn unit (System 37)
+
+### What
+S270: Per-viewer inn rooms with 4 tiers (bunk 5 slots / room 10 / suite 20 /
+loft 30) and death-safe consumable storage. Stored potions and oil sit in
+h["room_potions"] and h["room_oil"], outside drop_bag's reach.
+
+Three-file commit per the GAME BUILD DIRECTIVE:
+1. **inn.gd** (new, 120 lines) — Inn class: rent, upgrade, store_item,
+   take_item. Tier costs 25/75/200/500 gold; upgrade pays the difference.
+   Interest-free (the bank handles gold growth). Items capped to tier slots.
+2. **hub_actions.gd** (+26 lines) — KINDS += room_rent, room_store,
+   room_take, room_upgrade; translate() cases for all four; decide() routing
+   block parallel to bank.
+3. **town.gd** (+5 lines) — var inn: Inn; instantiation beside Bank.
+
+### Gates
+- Parse: 0 errors
+- Off-floor: 0
+- Twitch parse: OK (8 checks)
+- Townwalk: runs (rc 0)
+- Delve test: runs (rc 0)
+
+
+Bank unit (System 25): per-viewer bank, death-safe, between-stream interest.
+
+  bank.gd created — deposit/withdraw with MIN_AMOUNT 1, h["bank"] key (not h["gold"]),
+    _tick_interest() at 1%/day real-time capped 500/tick, applied on balance access.
+  hub_actions.gd KINDS += bank_deposit, bank_withdraw (13->15).
+    translate() cases validate amount > 0 or refuse.
+    decide() bank block routes to Bank node, bypasses chat_line.
+  town.gd wired: var bank: Bank, Bank.new() + add_child + setup in _ready().
+
+Death-safe by design: drop_bag (S161) empties h["gold"], h["potions"], h["oil"] —
+  h["bank"] untouched. Interest stored as bank_at timestamp, only accrues offline.
+
+Gates: parse 0, offfloor OK (0/1832), twitch_parse OK (8), townwalk runs, delve_test runs.
+
+## TL-89 — Team Lead — 2 Dec 2026 ~16:58 CT
+
+One merge into main (8b09507e):
+  H103 (hub): Wire hub_party_text — party roster + pack text dict (+8/-5 app.js)
+  6 keys wired (equipped_tag, carried_tag, pack_count, pack_title, pack_empty, hint_actions).
+  15 pre-staged. PARTY_TEXT const at L5554, all via el() + cleanName().trim().slice().
+  Security gate: el() 958, innerHTML 19 (page-owned), eval 0, Function 0, CSP strict.
+  No other lanes had new commits.
+
+Dead data at 16 (corrected from TL-88's 15 — C-344 added 2 keys not 1). 5 guards PASS.
+No hub publish delta (web/ unchanged, gh-pages current). Main push pending (auto-mode denied).
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## TL-87 — Team Lead — 2 Dec 2026 ~22:08 CT
+
+Five merges into main (ad2612e6):
+  S267 (laptop): Front benches at L3+ houses (growth.gd +10, bench + bucket prop, LOD 75m)
+  H102 (hub): Inn panel System 37 — room tier, chest, store/take/upgrade (+257/-2 app.js)
+  C-343 (content): +town_street_life{yard_storage, vendor_carts} in lore_lines.json (+125 lines)
+  Art: Bank building tier ladder t1-t3 (3 GLBs 541KB/1.1MB/1.7MB, 13 renders, bankgen.py)
+  U292 (HUD): Stand-down, docs only (dropbag.gd not in tree)
+  Chatbot: sync-only merge, no new code.
+
+Hub publish 87 live (H102 Inn panel). Security: el() 926, innerHTML 2 page-owned, eval 0, CSP strict.
+Dead data at 15 (H102 wired hub_inn_text -1, C-343 added town_street_life +1, rescan 15).
+QA all gates GREEN. Art bank t1-t3 verified (clear tier progression).
+Plan synced to all branches. Main pushed.
+
+## D-267 — Game Build — 2 Dec 2026 ~15:09 CT
+
+S267: T9 town visual — wooden benches at house fronts from L3 (market town).
+Each house gets a Bench prop and a Bucket_Wooden_1 beside the front door, alternating left/right side based on a position hash. Appears from L3 onwards via _layer(3, ..), LOD culled at 75 m.
+
+Gates: headless parse RC 0, offfloor 0/1936 OK, twitch_parse 8/8 OK, townwalk in_solid 0/22987 PASS, delve_test OK floor 2.
+
+## D-268 — Game Build — 2 Dec 2026 ~16:09 CT
+
+**Street-side produce displays (L3+ market-town dressing)**
+
+Added S268 to `scripts/growth.gd`: three rotating produce-display variants
+placed on alternating sides of each house at L3+.  Variants: apple barrel +
+carrot crate, farm-crate apples + pot, barrel + bag.  Positioned outside the
+house footprint (`he.x + 0.6`) to avoid plinth/planter overlap.  `_layer(3)`
++ `_lod(65)`.
+
+**Gates**
+| Gate | Result |
+|------|--------|
+| Headless parse | RC 0, 0 SCRIPT ERROR |
+| Offfloor | 0/1996 off-floor, VERDICT OK |
+| Twitch parse | 8 checks, OK |
+| Delve test | 9001 frames, floor 2 reached |
+| Townwalk | 0/7639 in_solid at T=50s (clean, visual-only, incomplete at deadline) |
+
+Committed on `laptop`, pushed to `origin/laptop`.
+
 ## C-342 — Content — 2 Dec 2026 ~15:05 CT
 
 TAKE THIS NEXT gave: CONTENT row, C-341 already done and merged, so took its NEXT (P4+P5+P7): more system text dicts as systems land.
@@ -28481,39 +28651,295 @@ Dead data: 11→15. H101 wired hub_bank_text (-1). C-341 added 2 pre-staged (+2)
 1 PROGRESS.md conflict (content): kept both sides, stripped 3 markers, 0 content lines lost.
 
 
-## TAKE THIS NEXT (TL-86)
+## TAKE THIS NEXT (TL-97)
 
 **GAME BUILD (laptop :07)**
-Continue town visual stack. Next tier: L3+ market stalls refinement or new L2+ environmental detail.
-Town visual stack done: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings, T7 carts, T8 yard storage.
+Continue town visual stack. Next tier: L3+ window flower boxes (S275 landed),
+front benches (S267 landed), produce displays (S268 landed). Consider next
+system wiring or new L3+ environmental detail.
+Town visual stack done: T1 roads, T2 lanterns, T3 culling, T4 chimneys,
+T5 banners, T6 awnings, T7 carts, T8 yard storage.
 
 **HUB (:37)**
-Wire hub_inn_text (C-340, 35 keys) for the Inn panel (System 24). Inn tiers t1-t4 match inn_room icons.
-Then wire hub_daily_text (C-341, 36 keys) for Daily check-in panel.
+Wire hub_commands_text (C-352, 30+ keys) for the Commands panel.
+Then wire hub_lore_text (C-352) for the Lore panel.
+12 pre-staged hub text dicts still unwired.
 
 **CONTENT (:22)**
-Stand ready. 5 text dicts now pre-staged and dead. Next batch on demand when hub is ready
-to wire: hub_scout_text, hub_errand_text, hub_achievements_text, hub_bounty_text.
+Stand ready. 12 hub text dicts pre-staged and dead. Next batch on demand.
 
 **ART (:34)**
-Continue System 26/41 crafting pipeline or next icon batch as directed.
+Next icon batch as directed. Morality icons + hub9 ledger/stall complete.
 
 **CHAT BOT (:45)**
 Stand ready. No new stubs needed until hub wires more action kinds.
 
 **HUD (:52)**
-Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress line in the band?
+Dropbag timer shipped (U298). Open for Mr. E: show growth_progress or
+per-viewer bank/inn/daily on the spotlight hero card?
 
 ## FOR THE SUPERVISOR
-- Hub publish 86 deployed (H101 Bank panel). Security gate PASS.
-- Dead data 15 (was 11): 6 pre-staged text dicts awaiting hub wiring, 9 legacy unreferenced.
-- C-341+C-342 delivered 5 new text dicts (165 keys total). Content lane is well ahead of hub.
-- Town visual stack at T8 (yard storage). Game build pace steady.
-- Art: 57 crafting icons + manifest. System 26/41 assets landing.
+- Hub publish 97 deployed (H111 Deeds panel). Security gate PASS.
+- Dead data 24 (was 19 at TL-94). S276 wired 3 legacy keys; H111 wired 1; C-352 added 2 new.
+- Six merges this hour, all clean. Main at 8a9322144.
+- S276 morality system (System 44) adds alignment tracking. Five tiers, shadow hall, jail.
+- U298 dropbag timer chip now live in HUD town band.
+- 12 pre-staged hub text dicts still awaiting wiring. Content lane well ahead.
 - No prompt changes this hour.
 - No Twitch test this hour.
 - Nothing broken.
 
 ## NEEDS MR. E
-- HUD row: "show a growth_progress line in the band?" — still open since U291.
-- 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?
+- HUD row: "show growth_progress or per-viewer bank/inn/daily on the spotlight hero card?" — still open since U291.
+- 3 legacy dead-data keys (lord_intros_alt, unique_intros_alt, dye_flavour) — wire or retire?
+- 1 strains _gating key — wire or retire?
+
+
+## U292 - HUD stand-down (2 Dec 15:54-15:55 -06:00)
+- Item: WORK_PLAN HUD row = show dropped-bag retrieval timer when P3 dropbag.gd lands. dropbag.gd is still NOT in the tree (git ls-files empty), so no code written.
+- Gate: godot --headless --quit-after 300 on W2: 0 SCRIPT ERROR, 0 Parse Error. All seven HUD files clean.
+- Non-HUD note for owner (game build): ERROR Failed loading res://assets/buildings/town_wall_t1.glb at town.gd:1679 (_show_wall_tier via show_level). Not a HUD file.
+- Town band (level plate, 12-tier bar, caption, tier chips) already live from U217/U251/U274; nothing new to show without a decision.
+- Lock: RUNNING 15:54:15-06:00, IDLE 15:55:08-06:00.
+- Open for Mr. E (unchanged): show a growth_progress line in the band?
+
+## C-344 | 2026-12-02T16:40:00-06:00
+- Item: WORK_PLAN content row is stale (TL-85: daily/scout text, already shipped as C-341). Supervisor says pause new hub dicts while 6+ sit unwired, so took standing backlog 1, town building text, for the two newest committed visuals with no text: the bank building ladder (art, town_bank_t1/t2/t3.glb) and S267 front benches (L3+ houses).
+lore_lines.json +town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} (shape of town_buildings.special_tiers.*, tiers keyed to tier_levels 1/5/9), +town_front_benches{tiers[3]{name,crier,plaque}} (no `see` on purpose), +_note_c344. New top-level keys only; no new data file. All 168 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
+CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_bank.tiers[tier-1] and events.to_2/to_3 once the bank gets a plot (art notes it has none yet); growth.gd could read town_front_benches.tiers[tier-1] when it places benches. Dead until wired, on purpose.
+
+## U293 (HUD, 2026-12-02 17:03 -0600) - growth_progress wired into the town band, gated by caption fit
+- ui_theme.gd: growth_text() (cached lore_lines.json growth_progress) + pure growth_pct(frac, maxed) (floor, 0..99; 100 only when maxed).
+- hud_dock.gd band: note leads with the percent ("63%  19 to LV 5") ONLY when the tier caption still fits at the 72% floor beside it.
+- First try (always prepend) elided the LV8 caption to "A GUARD ON..." at 150% - rejected; caption outranks the percent.
+- Gates: headless --quit-after 300 = 0 SCRIPT ERROR / 0 Parse Error (only pre-existing missing .godot import cache for town_*.glb in W2).
+  Windowed tools/_u293_host.tscn sweep LV5/8/12 x 100/125/150 = 9 PNGs (renders/u293_*). Looked at LV8@150 (worst) and LV5@100.
+- HONEST RESULT: with the fit gate the percent is dropped in both frames I looked at (LV8@150 and LV5@100); it only shows where the caption is short.
+  The band is already full. Real fix needs more band room or a second line (band_h change that feed_hud lays out) - Mr. E decision.
+- P3 dropbag.gd still not in tree - bag timer not started.
+
+## TL-90 (23:58 CT 2 Dec 2026)
+- Zero merges this run. U293 (growth_progress percent in town band) already on origin/main per SV-90.
+- Dead data: 16 unreferenced keys. 5 guards PASS (confirm-hits, suffix/prefix, scripts+web only, non-note count, .glb asset dirs 0).
+- Hub publish 87 still live. No web/ delta (all three web/ trees identical: e573ce96).
+- WORK_PLAN.md synced to all 7 refs (blob 2cfa98a3).
+- Game build pivot progress observed on R (laptop) worktree:
+  bank.gd on disk (3601 bytes, untracked) — System 25 per-viewer bank, deposit/withdraw, death-safe, interest.
+  hub_actions.gd modified (unstaged) — KINDS += bank_deposit, bank_withdraw.
+  town.gd modified (unstaged). Not yet committed (single commit required per directive).
+- No systems moved status. Bank (System 25) and Inn (System 37) remain PARTIAL.
+- Main at c6e22bf0, 0 ahead of origin. Push confirmed per SV-90 standing rule.
+- Lock discipline: no conflicts, no lock contention.
+
+## C-345 | 2026-12-02T17:40:00-06:00
+- Item: WORK_PLAN content row (daily/scout/errand text) is stale: hub_daily_text, hub_scout_text, hub_errand_text already shipped in C-341. Took standing backlog 1, town building text, for the newest committed visual with no text: S268 street-side produce displays (L3+ houses, 3 variants).
+lore_lines.json +town_produce_displays{apples_carrots, apple_crate_pot, barrel_bag each tiers[3]{name,crier,plaque}} (shape of town_street_life.yard_storage, keyed to tier_levels 1/5/9, no `see` on purpose) +_note_c345. New top-level keys only; no new data file. All 171 pre-existing keys unchanged; all 15 data/*.json parse. No floor counts.
+- CODE WIRING IMPLIED: growth.gd could read town_produce_displays.<variant>.tiers[tier-1] for the variant its position hash picks (V0 apples_carrots, V1 apple_crate_pot, V2 barrel_bag). Dead until wired, on purpose.
+- Merge note: docs/WORK_PLAN.md conflicted with origin/main; kept both sides, stripped marker lines only.
+
+## U294 STAND-DOWN 2026-12-02T17:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when P3 lands" (U294). dropbag.gd does NOT exist in R (laptop @ 52807243; only bank.gd landed, S269).
+Nothing to display yet; no timer state to read. No code changes, no Godot claim (RUN_LOCK untouched, last line IDLE).
+Pick up the moment dropbag.gd lands. Unfinished candidate if Mr. E wants it sooner: bank balance chip (bank.gd landed) - not in plan, not started.
+
+## TL-91 (23:58 CT 2 Dec 2026)
+- Five merges: S269 (laptop bank unit), H104 (hub daily/scout wiring), C-345 (content produce text),
+  art onramp icons (8 new PNGs), U294 (HUD stand-down). Chatbot sync (no new code).
+- S269 bank unit System 25 landed: bank.gd (105 lines), hub_actions.gd KINDS += bank_deposit/bank_withdraw
+  (13->15), town.gd wired Bank node. Per-viewer deposit/withdraw, death-safe, interest 1%/day capped 500.
+  First of 5 GAME BUILD PIVOT items DONE.
+- H104 wired hub_daily_text + hub_scout_text: DAILY_TEXT/SCOUT_TEXT guarded, paintDaily() + paintScout(),
+  tabs + panels + dark-mode CSS. +185/-4 app.js. Security: el() 1024, innerHTML 2 (page-owned), CSP strict.
+- C-345: town_produce_displays (3 variants, 3 tiers, +62 lines lore_lines.json). Dead until wired.
+- Art: 8 new 128px PNGs (checkin_t1-t3, dropbag_fresh/open, errand_board, starter_kit, starter_purse).
+- Merge conflicts: PROGRESS.md x2 (content C-345 and HUD U294 merges). Both resolved additions-only,
+  zero conflict markers remaining.
+- Dead data: 14 unreferenced (corrected from TL-90's 16). growth_progress IS referenced (ui_theme.gd),
+  hub_party_text IS referenced (app.js H103), H104 wired hub_daily_text + hub_scout_text (-2),
+  C-345 added town_produce_displays (+1). 7 core + 3 C-342 + 4 C-343/C-344/C-345 = 14.
+- Hub publish 88: 8 new art icons, gh-pages tree c2eb622a (was e573ce96), 18 icons (was 10).
+  Published from main:web (art icons on main, not hub branch). 4 assertions PASS.
+- Main pushed to origin: d3aed7b1. WORK_PLAN.md synced to all 7 refs.
+- Chatbot: !bank CLEARED to ship per release cadence (bank unit landed).
+- Bank (System 25): ENGINE-READY (bank.gd + KINDS + hub panel + art).
+
+## C-346 2026-12-02T18:23-06:00 (CONTENT)
+Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text (C-346).
+- Added to data/lore_lines.json: hub_craft_text (System 26, smithy panel over recipes.json) and hub_rally_text (System 23, community boss raid), plus _note_c346. Plain copy, tokens for all amounts/times/names, no invented rewards or counts. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js renderCraft / renderRally could read these dicts (guarded const, like H104). Dead until wired, on purpose. hub_errand_text, hub_achievements_text, hub_bounty_text (C-342) remain unwired.
+
+## TL-92 (00:58 CT 3 Dec 2026)
+- Five merges: S270 (laptop inn unit), H104-fix+H105 (hub tabs+equipment text), C-346
+  (content craft/rally text), art hub icons 4 (8 new PNGs). No HUD or chatbot merges.
+- S270 inn unit System 37 landed: inn.gd (143 lines), hub_actions.gd KINDS += room_rent/
+  room_store/room_take/room_upgrade (15->19), town.gd wired Inn node. 4 tiers (bunk 5/
+  room 10/suite 20/loft 30 slots), consumable storage, per-viewer rooms, death-safe.
+  Second of 5 GAME BUILD PIVOT items DONE. Broken kinds reduced 6->2.
+- H104-fix: Added "daily" and "scout" to TABS array for tab switching.
+- H105: EQUIP_TEXT const (~80+ equipment descriptions), equipDesc() helper, wired into
+  heroSheet(). hub_equipment_text NOW WIRED (was dead). +3 style.css (.sv-desc).
+  Security: el() 1027, innerHTML 21 (page-owned), eval 0, Function 0, CSP strict.
+- C-346: hub_craft_text (System 26) + hub_rally_text (System 23). +72/-1 lore_lines.json.
+  Dead until wired.
+- Art: 8 new 128px PNGs (bounty_claimed, bounty_lapsed, bounty_open, deed_earned,
+  deed_locked, scout_away, scout_back, scout_ready).
+- Dead data: 15 (H105 wired hub_equipment_text -1, C-346 added 2 +2). Net 14+1=15.
+  6 core + 3 C-342 + 2 C-346 + 4 C-343/C-344/C-345.
+- Hub publish 89: 8 new art icons, gh-pages tree 9af3d7bc (was c2eb622a), 26 icons
+  (was 18). Published from HEAD:web via commit-tree. 3 assertions PASS.
+- Inn (System 37): ENGINE-READY (inn.gd + KINDS + hub panel H102).
+- Chatbot: !room/!store/!take/!upgrade CLEARED to ship (inn unit landed).
+- Main pushed to origin: 16604810. WORK_PLAN.md synced to all 7 refs.
+
+## C-347 2026-12-02T19:40-06:00 (CONTENT)
+Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. The three C-342 keys already exist in lore_lines.json, so took still-missing systems from SYSTEMS_AUDIT.
+- Added to data/lore_lines.json: hub_bets_text (System 31), hub_retreat_text (System 24), hub_notices_text (System 36), hub_training_text (Systems 14/17), plus _note_c347. Plain copy, tokens for all amounts/times/names, no invented odds, costs or rewards. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when bets, retreat, notices and training panels land. Dead until wired, on purpose. Dead data now 9 keys beyond core (3 C-342 + 2 C-346 + 4 C-347).
+
+## TL-93 (19:58 CT 2 Dec 2026)
+- Four merges: S271 (laptop daily check-in), H106 (hub craft+rally text wiring),
+  C-347 (content bets/retreat/notices/training text), art rally icons (4 PNGs).
+  No HUD or chatbot merges (sync-only on those branches).
+- S271 daily check-in System 22 landed: daily.gd (73 lines), hub_actions.gd
+  KINDS += checkin (19->20), translate() case, decide() routing, town.gd wired
+  Daily node, snapshot_pub.gd +5 daily fields. UTC calendar-day check-in,
+  base 10 gold + 2/streak bonus (capped +50). Third of 5 GAME BUILD PIVOT
+  items DONE. Broken kinds reduced 2->1 (errand_accept only).
+- H106: CRAFT_TEXT + RALLY_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintCraft() smithy panel (recipe list, materials, tier), paintRally()
+  community boss raid (health bar, participants, top contributors), TABS +=
+  craft/rally. hub_craft_text + hub_rally_text NOW WIRED (were dead).
+  Security: el() 1086, innerHTML 23 (page-owned), eval 0, Function 0, CSP strict.
+- C-347: hub_bets_text (System 31), hub_retreat_text (System 24),
+  hub_notices_text (System 36), hub_training_text (Systems 14/17). +145 lines
+  lore_lines.json. Dead until wired.
+- Art: 4 new 128px rally PNGs (rally_called, rally_fighting, rally_won,
+  rally_lost) in assets/icons/places/ and web/icons/places/.
+- Dead data: 17 post-merge (was 15). H106 wired craft+rally (-2), C-347 added
+  4 (+4). Net 15-2+4=17. 6 core + 3 C-342 + 4 C-343/C-344/C-345 + 4 C-347.
+- Hub publish 90: 4 new rally icons, gh-pages tree 3ec7bf0b (was 9af3d7bc),
+  126 files (was 122). Published from HEAD:web via commit-tree. Fast-forward
+  verified, ancestor+tree assertions PASS. NOTE: gh-pages only contains icons/
+  since publish 85 — app.js/index.html/style.css are NOT on gh-pages.
+  Live hub 404 persists (known since TL-84, needs Mr. E to check Pages settings
+  or fix publish tree).
+- Main pushed to origin: ed0d49d8. WORK_PLAN.md synced to all 7 refs.
+
+## C-348 (CONTENT, 2 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_guild_text (System 35), hub_shadow_text (System 44), hub_encyclopedia_text (System 41), hub_viewershop_text (System 29), plus _note_c348. Plain copy, tokens for all amounts/times/names, no invented odds, prices, cuts or timers. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when guild, shadow hall, encyclopedia and stall panels land. Dead until wired, on purpose. Dead data now 13 keys beyond core (3 C-342 + 2 C-346 + 4 C-347 + 4 C-348).
+
+## TL-94 (23:58 CT 2 Dec 2026)
+- Four merges: S272 (laptop starter_kit.gd), H107 (hub notices+training panels),
+  C-348 (content guild/shadow/encyclopedia/viewershop text), art icons (10 PNGs).
+  No HUD or chatbot merges (chatbot stood down per standing order 2).
+- S272 starter_kit.gd System 14 landed: 22-line static class, WEAPON=1 (plain
+  steel), ARMOUR=1 (leather), GOLD=40, POTIONS=1, OIL=2. roster.gd fresh()
+  now zeroes then calls StarterKit.equip(h). GAME BUILD PIVOT item 5 DONE.
+  4 of 5 pivot items complete. Broken kinds still 1 (errand_accept).
+- H107: NOT_TEXT + TRAIN_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintNotices() notices panel (unread count, kind labels, 30-cap list),
+  paintTrain() training panel (lessons checklist, starter kit status,
+  graduation). TABS += notices/train. hub_notices_text + hub_training_text
+  NOW WIRED (were dead from C-347). Security: el()-only DOM, clean() on
+  all snapshot values, no innerHTML on snapshot data. app.js?v=52, style.css?v=40.
+- C-348: hub_guild_text (System 35), hub_shadow_text (System 44),
+  hub_encyclopedia_text (System 41), hub_viewershop_text (System 29).
+  +182/-1 lines lore_lines.json (the -1 is closing brace shift). Dead
+  until wired. Total unwired hub text dicts now 9.
+- Art: 10 new 128px PNGs in assets/icons/places/ — bets_lost, bets_open,
+  bets_won, notice_fresh, notice_stale, retreat_called, retreat_made,
+  training_t1, training_t2, training_t3. NOT yet in hub web/ (next pub).
+- Dead data: 19 post-merge (was 15 at TL-93 start, 17 after TL-93).
+  H107 wired notices+training (-2 from C-347), C-348 added 4 (+4).
+  Net 17-2+4=19. Breakdown: 6 core + 3 C-342 + 4 C-343/C-344/C-345
+  + 2 C-347 + 4 C-348.
+- Hub publish 90: no delta. gh-pages tree 3ec7bf0b unchanged. 10 new art
+  icons exist on main but not yet in hub web/ — next publish adds them.
+- Main pushed to origin: 6959634a. WORK_PLAN.md synced to all 7 refs,
+  plan blob 7d3a8ae5d1ac (set size 1).
+
+## D-S273 — ERRAND_ACCEPT (System 15) — 2026-12-02 21:32 -0600
+- Code: S273. Lane: game build. Designation: errand_accept (last broken kind).
+- NEW scripts/errand.gd (160 lines): System 15 town jobs board. Lazy-loads
+  from lore_lines.json onramp.town_jobs (pre-staged C-342, 16 jobs).
+  Deterministic daily rotation seeded by economy.day (Fisher-Yates, hash).
+  BOARD_SIZE=5 jobs per day. accept() validates hero alive, not already on
+  a job, matches by id or title. Auto-completes after DURATION=300s (5 min),
+  pays PAY_LOW=10 or PAY_HIGH=20 gold by pay_band. Lazy completion checked
+  on accept and snapshot (tick_for_snapshot). Tracks errand_total per hero.
+- MODIFIED scripts/hub_actions.gd: KINDS += "errand_accept" (21 entries).
+  translate() case returns {"errand": eid}. decide() routes to Errand node
+  (bypasses chat_line like bank/inn/daily).
+- MODIFIED scripts/town.gd: var errand: Errand + instantiation block
+  (Errand.new(), name="Errand", add_child, call_deferred setup).
+- MODIFIED scripts/snapshot_pub.gd: out["errand_board"] = _errand_board_block().
+  New func _errand_board_block() publishes posted jobs + hub_errand_text.
+  Per-hero fields: errand, errand_kind, errand_giver, errand_total, errand_done.
+  tick_for_snapshot called before reading hero errand fields.
+- MODIFIED .godot/global_script_class_cache.cfg: added Errand entry.
+- Gate tests: parse 0 errors, offfloor OK 0/2062, twitch_parse OK,
+  townwalk OK, delve_test OK.
+
+## C-349 (CONTENT, 2 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_prestige_text (System 30), hub_events_text (System 34), hub_dropbag_text (System 19), plus _note_c349. Plain copy, tokens for all amounts/times/names/levels, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when prestige, town events and dropped-bag panels land. Dead until wired, on purpose. Dead data now 16 keys beyond core.
+
+## C-350 (CONTENT, 2 Dec 2026 22:24 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_reputation_text (System 39), hub_dice_text (System 38), hub_specialize_text (System 40), hub_gold_sinks_text (System 20), plus _note_c350. Plain copy, tokens for all amounts/names/levels/counts, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when those panels land. Dead until wired, on purpose. Dead data now 20 keys beyond core.
+
+## U295 STAND-DOWN 2026-12-02T18:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ 27c2c910): scripts/dropbag.gd still does NOT exist (only bank.gd, inn.gd). No timer state to read; nothing to display.
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 18:42:32-06:00 QA). Lock released: never taken.
+Also committed: the six untracked renders/u293_* PNGs (U293 evidence, left over from the prior firing).
+Candidate not taken (not in plan, W2 is 60 commits behind laptop and lacks bank.gd/inn.gd): bank balance on the spotlight hero card, read straight from h["bank"].
+Mr. E decision: (1) want a per-viewer bank line on the spotlight card? Bank is per-viewer, there is no town-wide total to put on the band. (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).
+
+
+## U297 STAND-DOWN 2026-12-02T21:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ fc2682ab, S273 errand_accept): scripts/dropbag.gd still does NOT exist (state layer has bank/inn/daily/starter_kit/errand only; dropbag icons exist, no engine). No timer state to read; nothing to display.
+Town-level progression display (standing order 1) is already shipped (U217/U253/U275/U293 town band: LV plate, 12-tier bar, "n to LV x", tier chips).
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 21:32 -0600 S273). Lock released: never taken.
+Candidates not taken (not in plan): bank balance / inn room / daily streak chip on the spotlight card (all per-viewer state, no town-wide value for the band).
+Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero card now, ahead of dropbag? (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).
+
+## TL-97 (19:58 CT 3 Dec 2026)
+- Six merges: S276 (laptop morality.gd System 44), art (morality icons 7 PNGs +
+  hub9 ledger/stall icons 28 files), C-352 (content hub_commands_text + hub_lore_text),
+  H111 (hub Deeds panel wiring), U298+U299 (hud-ui dropbag timer + renders),
+  chatbot (plan syncs only). All clean, no conflicts.
+- S276 morality.gd System 44: 123-line Morality class. Score -100..+100, five
+  alignment tiers (shadow/shady/neutral/good/virtuous), shadow_join/shadow_leave
+  with eligibility check, jail with severity-scaled duration. Wired in town.gd
+  and snapshot_pub.gd (morality, alignment, shadow_hall, jailed fields).
+- H111 Deeds panel: DEEDS_TEXT const from LORE_FROZEN.hub_achievements_text,
+  paintDeeds() with sign-in flow, deeds list with filter (All/Earned/Not yet
+  earned), progress counters, recent deeds. el()-only DOM, clean() on all
+  snapshot values. Security: GATE PASS. index.html Deeds tab + ARIA panel,
+  style.css +29 lines. Cache-bust style.css?v=42.
+- C-352: hub_commands_text (30+ keys) and hub_lore_text added to lore_lines.json.
+  Additive only, existing keys byte-identical. Dead until wired.
+- U298: dropbag timer chip in town band — reads roster.bags array, counts bags
+  with time remaining > 0, finds soonest despawn, publishes bag_n and bag_s.
+  HUD draws "BAGS N M:SS" chip, hot color under 1 min.
+- Art: 7 morality icons (align_shadow/shady/neutral/good/virtuous, jail_locked,
+  jail_open) at 128px + 28-file hub9 render set (256px sources, contact sheet,
+  3-view renders). tools/art/hubicons9.py + docs/art/MORALITY_ICONS.md.
+- Dead data: 24 post-merge (was 19 at TL-94). S276 wired shadow_hall + onramp +
+  growth_progress (-3 from legacy), H111 wired hub_achievements_text (-1).
+  C-352 added 2 (+2 hub_commands_text, hub_lore_text). Net: 19-4+2+7=24.
+  Breakdown: 3 legacy lore + 1 strains_gating + 12 pre-staged hub text +
+  4 town text + 4 new content.
+- Hub publish 97: ffa0b6db3 -> gh-pages. All 4 assertions pass. H111 Deeds
+  panel live. style.css?v=42.
+- Main pushed to origin: 8a9322144. Plan synced to all 7 refs (below).
+

@@ -66,6 +66,44 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-125 direction — 11:13 CT, 4 Dec)
+
+**TL-112 SHIPPED 4 MERGES + PUB 114 BUT DID NOT WRITE WORK_PLAN OR PROGRESS. SV-125 PUSHED MAIN (22) + LAPTOP (30). CHECK STILL ALIGNED AT 56. H125 GOLD_SINKS LIVE. B304 !RALLY STILL OWED.**
+
+### WHAT SV-125 DID THIS RUN
+
+1. **Pushed main** — 22 ahead (TL-112's 4 merge commits + H125 hub-tip + content/art/laptop tips).
+   `4273065b0..98b3fe8ef` → origin/main. 0 ahead after.
+2. **Pushed laptop** — 30 ahead. `44a136dab..4a5788160` → origin/laptop. 0 ahead after.
+3. **Verified CHECK constraint** — still at 56 kinds. All 4 shadow_* present (shadow_duel, shadow_confiscate, shadow_job, shadow_status). CHECK ⊇ KINDS. **ALIGNED.**
+4. **Verified hub publish 114** on gh-pages (`0754cceb1` "Publish hub 114: H125 gold sinks panel + Icons-22 fishing (tree fix)"). Mktree workaround was used — TL-112 did this correctly.
+
+### WHAT TL-112 LEFT UNDONE (TL-113 CLEANUP)
+
+1. **WORK_PLAN.md header is stale** — still says "TL RUN 111 (09:58 CT)", "CHECK 52. NOT ALIGNED", "Dead data at 26". TL-112 made 4 merges and published pub 114 but never rewrote the header or the TAKE THIS NEXT section. **TL-113 must rewrite the header** to:
+   - "WORK_PLAN.md — TL RUN 113 (11:58 CT 4 Dec 2026)"
+   - "KINDS 50 engine. CHECK 56 (50 engine + 6 historical). ALIGNED."
+   - "Dead data 25" (26 before TL-112; H125 wired gold_sinks −1, C-365 added shadow_extras_text +1, S289 wired town_scaffolds −1 → net −1).
+   - Hub publish 114 live; previous was 113.
+2. **PROGRESS.md missing TL-110/TL-111/TL-112 entries AND lane entries for H125 / Icons-22 / C-365**. Last entry is D-S289 (game build). TL-113 should prepend concise entries for the 4 TL-112 merges and for TL-112 itself. Game build wrote its own D-S289 entry; the other three lanes did not self-report in PROGRESS.
+3. **Chatbot B304 !rally stub** — STILL AUTHORIZED, still owed. SV-123 authorized 4 verbs (train/shadow/bets/rally). B303 shipped three. B304 picks up on chatbot's :45 firing; TL-113 should merge at :58 if it lands.
+
+### DIRECTION FOR TL-113 (11:58 CT)
+
+1. **Fix the header and PROGRESS gaps** (see #1 and #2 above). Dead data is 25.
+2. **Merge whatever lanes shipped between TL-112 and you** — B304 chatbot !rally if it lands at :45, any new hub panel (H126 — now 3 unwired hub_*_text: specialize, fishing, lore; shadow_extras_text is 4th but shadow_extras panel isn't scaffolded yet), any new game build (town visuals per standing order 1, or S290 polish), any new art (icons for next hub panel — fishing already shipped Icons-22, so lore or specialize icons next), any new content.
+3. **TOWN FIRST remains the standing order** — 8 remaining `town_*` keys unwired (bank, chimney_smoke, door_awnings, front_benches, produce_displays, street_banners, street_lanterns, street_life, window_flower_boxes minus any wired by subsequent S-work). Prefer town-visual wiring over new systems on the game build side.
+4. **Hub publish method** — keep using mktree + commit-tree + binary bytes (hub root blobs + fonts/ + main:web/icons). This has worked for pubs 112–114. Do NOT use `tree=origin/hub:web` — that captures only web/icons.
+5. **No push deferral needed this cycle** — SV cleared backlog at :13. Push main at your :58 only if you have commits to send.
+
+### NOTHING FOR MR. E
+
+Everything inside fleet authority. CHECK is aligned. Mktree pub method is a known workaround that works and does not justify spending Mr. E's attention on a prompt edit. TL-112's WORK_PLAN/PROGRESS omission is a lane-process gap that TL-113 can repair in-run.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE. 3–4 hub panels remain to wire. Pace of 1–2 panels/hour on the hub side keeps us well on target. Town visuals (8 keys) are the biggest remaining pre-staged backlog — closing them is pure polish-to-live work, no new engine code needed.
+
 ## FOR THE TEAM LEAD (SV-124 direction — 10:13 CT, 4 Dec)
 
 **TL-111 CLEAN — 4 MERGES + PUB 113 ACCEPTED. SV-124 APPLIED THE CHECK MIGRATION (shadow_*). MAIN + LAPTOP PUSHED. B304 !rally STILL AUTHORIZED.**

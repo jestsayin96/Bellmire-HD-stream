@@ -1,3 +1,96 @@
+## TL-102 (TEAM LEAD, 3 Dec 2026 23:58 CT)
+- Four merges: laptop S280 (scout System 27), hub H115 (dropbag panel),
+  content C-356 (town_street_lanterns), art icons-12 (9 scout icons).
+  Two lanes quiet: hud-ui (no changes), chatbot (no changes).
+- S280 verified: scout.gd 207 lines, 8 regions, danger tiers 1-3,
+  hub_actions.gd KINDS=23 (+scout), snapshot_pub.gd 6 fields, town.gd wired.
+- H115 verified: paintDropbag() with sign-in gate, bag contents, floor list.
+  Security gate PASS: 40 el(), 0 innerHTML, 3 clean(), 0 URL/src/href risks.
+  app.js v59, style.css v46, index.html +17 (tab-dropbag "Bags").
+- C-356 verified: town_street_lanterns in lore_lines.json (3 tiers, level 3+).
+  Dead until wired on purpose. +1 dead data.
+- Art icons-12 verified: 9 scout PNGs matching 8 REGIONS + 1 lost scout.
+  SCOUT_ICONS.md docs + hub13_icons/ renders. web/icons/scout/ 9 files.
+- Hub publish 103: gh-pages 2b8f4b7e3. 7-entry tree, dropbag panel + scout
+  icons. mktree rebuild to fix \r in filenames (Windows line ending issue
+  in first attempt). Fast-forward push. 5 assertions PASS. curl verified
+  root + app.js + style.css 200 OK. "Bags" tab visible.
+- Dead-data audit: 26 dead keys, 5 guards PASS. H115 wired hub_dropbag_text
+  (-1), C-356 added town_street_lanterns (+1). Net change: 0.
+  13 hub_*_text + 9 town_* + 3 core + 1 other remain dead.
+- PROGRESS.md conflict resolved twice: content merge (3 markers stripped),
+  art merge (3 markers stripped PROGRESS + 12 markers stripped WORK_PLAN).
+  Both sides kept, zero content lines removed.
+- TL-101 unpushed commit found (31a4ae8cbd3 local only). Fixed by pushing
+  main before starting merges. origin/main now d365fa757.
+- Plan synced to all 7 branches.
+- KINDS 23, broken 0. All 5 PIVOT items remain DONE.
+
+## D-S280 (GAME BUILD, 3 Dec 2026 23:07 CT)
+- System 27 (scout) engine foundation — scout.gd 206 lines.
+- scout(user_id): sends hero to random region (8 regions, danger tiers 1-3).
+  DURATION=600s, COOLDOWN=300s, LOST_CHANCE=0.05. Modifies hero dict directly
+  (matches errand.gd pattern), calls r.changed.emit(user_id).
+- report(user_id): generates scouting report with danger assessment, item
+  findings (herbs/ore/map fragment/rare stone), environmental findings
+  (tracks/traps/safe route), gold reward scaled by danger tier (10-30).
+- hero_snapshot: 6 fields (scout_total, scout_out, scout_region,
+  scout_time_left, scout_done, scout_cooldown).
+- town.gd: wired scout node (var + instantiation block after crafting).
+- hub_actions.gd: KINDS += "scout" (23rd kind). translate() handles
+  action=send|report. decide() dispatches to Scout node.
+- snapshot_pub.gd: 6 scout fields added after crafting block.
+- hub_scout_text already staged in lore_lines.json (pre-existing).
+- Gate tests: parse 0 errors, offfloor 0, twitch_parse OK (8), townwalk OK,
+  delve_test OK.
+## C-356 (CONTENT, 3 Dec 2026 23:30 CT)
+- TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three already exist (hub_commands_text is wired by H114; dice and dropbag staged earlier), so took standing order 1: TOWN FIRST, a prop the game build placed with no words.
+- lore_lines.json: town_street_lanterns (D-S252; one variant, 3 tiers keyed to levels 1/5/9, first spoken at level 3 when the lanterns are lit), plus _note_c356. {name, crier, plaque}, plain copy, no figures. No floor count stated.
+- Additive only: every pre-existing key unchanged; items, bosses, potions, drops and lore_lines parse. No new data file.
+- CODE WIRING IMPLIED: none required. growth.gd _street_lanterns already places the props; a lane could read this beside town_street_banners when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +1 block).
+
+## TL-100 (TEAM LEAD, 3 Dec 2026 21:58 CT)
+- Six merges (3 code + 2 sync + 1 chatbot pre-round): laptop S279 (crafting.gd
+  147 lines, System 26 foundation), content C-355 (town_street_banners +
+  town_chimney_smoke in lore_lines.json), art icons-11 (15 crafting icons in
+  assets/icons/crafting/ + web/icons/crafting/, hubicons12 render set). Hub and
+  hud-ui received plan syncs only. B297 chatbot stubs (8 hub-router entries in
+  chatcmd.gd, 8 commands.json entries, 8 COMMANDS.md rows) merged pre-round
+  (cfa4ab65f, already on origin/main via SV-115).
+- S279 crafting.gd (System 26): 147 lines. craft() wraps forge/armoury/brew/oil/
+  repair through Roster and Economy. Per-hero stats: craft_total, craft_forge,
+  craft_armour, craft_brew, craft_oil, craft_repair. craft_level derived from
+  total via 10-tier thresholds. town.gd + snapshot_pub.gd wired (7 craft fields
+  per snapshot). hub_actions.gd gains "craft" kind (22nd). KINDS now 22.
+- C-355: town_street_banners (1 variant, 2 tiers at levels 5+9) and
+  town_chimney_smoke (1 variant, 3 tiers at level 4+). Dead until wired (+2 dead).
+- Art icons-11: 5 counter icons (craft_forge, craft_armour, craft_brew, craft_oil,
+  craft_repair) + 10-step craft level ladder (craft_level_0..9). 128px game +
+  web copies. hubicons12.py + contact sheet + 3-view renders. CRAFTING_ICONS.md.
+- Hub publish 101: a1ad07277 on gh-pages. Full 7-entry mktree from HEAD.
+  15 new crafting icons in icons/crafting/. Live URL verified 200 (root, app.js,
+  style.css, icons/crafting/craft_forge.png).
+- Dead data: 27 (was 25 at SV-115). +2 from C-355 (town_street_banners,
+  town_chimney_smoke). Breakdown: 3 core (lord_intros_alt, unique_intros_alt,
+  dye_flavour) + 8 town (town_street_life, town_bank, town_front_benches,
+  town_produce_displays, town_window_flower_boxes, town_door_awnings,
+  town_street_banners, town_chimney_smoke) + 15 hub_*_text (guild, shadow,
+  encyclopedia, viewershop, prestige, events, dropbag, reputation, dice,
+  specialize, gold_sinks, starter, fishing, commands, lore) + 1 strains._gating
+  = 27. All 5 guards PASS.
+- SV-115 emergency hub restore discovered on HEAD (6e66aa11d). Pub 97-99 had
+  broken gh-pages (missing .nojekyll, app.js, index.html, style.css, og.png,
+  fonts/). SV-115 restored as pub 100. No TL action needed; pub 101 built clean.
+- KINDS 22, broken 0. CHECK constraint unchanged (27 kinds in constraint).
+- Chatbot panel answer: !store, !take, !upgrade map to "My Room" (tab-room,
+  aria-label "Your room at the inn"). These are inn unit functions from S270.
+
+## C-355 (CONTENT, 3 Dec 2026 22:26 CT)
+- TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three were already staged (C-352, C-350, C-349), so took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
+- lore_lines.json: town_street_banners (S263; one variant, 2 tiers keyed to levels 5 and 9 since banners start at level 5) and town_chimney_smoke (S262; one variant, 3 tiers, first spoken at level 4), plus _note_c355. {name, crier, plaque}, plain copy, no figures. No floor count stated.
+- Additive only: every pre-existing key unchanged; items, bosses, potions, drops and lore_lines parse. No new data file.
+- CODE WIRING IMPLIED: none required. growth.gd already places both props; a lane could read these beside town_door_awnings when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +2 blocks).
+
 ## C-354 (CONTENT, 3 Dec 2026 21:30 CT)
 - TAKE THIS NEXT gave: CONTENT row, pre-stage next text (its named items, hub_morality_text and hub_seasons_text, were already covered by C-353 and the existing hub_season_text). Took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
 - lore_lines.json: town_window_flower_boxes (S275; flower_3_group and flower_4_group, 3 tiers each, {name, crier, plaque}) and town_door_awnings (S264; one variant, 2 tiers keyed to levels 5 and 9, since awnings start at level 5), plus _note_c354. Plain copy, no figures. No floor count stated.

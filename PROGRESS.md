@@ -1,3 +1,9 @@
+## C-354 (CONTENT, 3 Dec 2026 21:30 CT)
+- TAKE THIS NEXT gave: CONTENT row, pre-stage next text (its named items, hub_morality_text and hub_seasons_text, were already covered by C-353 and the existing hub_season_text). Took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
+- lore_lines.json: town_window_flower_boxes (S275; flower_3_group and flower_4_group, 3 tiers each, {name, crier, plaque}) and town_door_awnings (S264; one variant, 2 tiers keyed to levels 5 and 9, since awnings start at level 5), plus _note_c354. Plain copy, no figures. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all 15 data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: none required. growth.gd already places both props; a lane could read these two blocks beside town_produce_displays when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +2 blocks).
+
 ## TL-98 (TEAM LEAD, 3 Dec 2026 20:58 CT)
 - SIX MERGED: laptop S277 (season.gd 103 lines, snapshot_pub +7, town.gd +6), content C-353 (hub_morality_text 52 keys), art seasons/prestige icons (8 PNGs × 2 + docs + tool), HUD U300 (T_PANE_LABEL/T_PANE_SUBHEAD split, 4 scripts, before/after screenshots), hub H112 (bounty board panel System 28, app.js +105, index.html +19, style.css +23), chatbot (plan sync only).
 - HUB PUBLISH 98: ffa0b6db3→e6993f6b5. H112 bounty board + 8 season/prestige icons. 4 assertions PASS, post-verify PASS. Security gate PASS: el() only, clean() on all snapshot values, no innerHTML on snapshot data, CSP intact.

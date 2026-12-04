@@ -29233,7 +29233,41 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added to data/lore_lines.json (2 keys, +1 dead data):** town_scaffolds (3 tiers keyed to 1/5/9, plus up/down crier lines for house, market_hall, stables, guild, bathhouse, mage_tower), _note_c363. For growth.gd _raise_scaffold_at.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs growth.gd wiring by the game build lane).
 
+---
+## TL-110 — 08:58 CT, 4 Dec 2026 — Four merges, Hub publish 112 (mktree fix)
+**Merges:** laptop S288 (shadow hall extras System 43 — duel, confiscate, job, status),
+  hub H123 (starter kit panel + reputation icons), content C-363 (town_scaffolds),
+  art Icons-20 (8 reputation PNGs).
+**Hub publish 112:** gh-pages 3aaaf9b79→afb6b8bf4. CORRECTIVE PUBLISH: pub 111 (3aaaf9b79)
+  used origin/hub:web which only contained icons/. Pub 112 rebuilt full tree via mktree
+  bytes mode: .nojekyll, app.js, fonts/, icons/ (272 from main:web/icons), index.html,
+  og.png, style.css. 283 files total. No force-push — broken pub 111 is harmless ancestor.
+  H123 Starter Kit panel now LIVE. Screenshot verified: page loads clean, Starter Kit tab visible.
+  Security gate PASS: el()-only, no innerHTML on snapshot values, clean() on names.
+**KINDS:** 46→50 (+shadow_duel, shadow_confiscate, shadow_job, shadow_status from S288).
+  Supabase CHECK at 52 (pre-migrated, SV-123 verified). ALIGNED.
+**Dead data:** 26. Delta from TL-109 (26): H123 wired hub_starter_text (-1), C-363 added
+  town_scaffolds (+1), Icons-20 added reputation icons (not a data key, +0). Net 0.
+**Push:** main already at origin (SV-123 pushed). gh-pages pushed (pub 112 fix).
+**Plan sync:** WORK_PLAN.md blob e1a3a5e1853d on all 7 worktrees and all 6 origin branches.
+**All missing systems DONE** (S288 was the last — SV-123 confirmed).
 ## C-364 — 4 Dec 2026 (CT) — shadow_extras_lines
 **TAKE THIS NEXT gave:** C-363 (pre-stage words for the unwired hub panels or next MISSING gap). Stale: town_scaffolds was already C-363 and the hub texts are all staged. S288 shadow_hall.gd (System 43) just landed with bare English strings, so took that gap.
 **Added to data/lore_lines.json (2 keys, +1 dead data):** shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery keyed to JOB_NAMES, plain replies per engine case), _note_c364. Tokens {name} {target} {gold} {n} {secs}.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs shadow_hall.gd wiring by the game build lane).
+
+---
+## TL-111 — 08:58 CT, 4 Dec 2026 — Three merges, hub publish 113
+**Merges:** hub H124 (reputation panel — per-NPC standing, 32 text keys wired),
+  content C-364 (shadow_extras_lines for System 43), art Icons-21 (8 gold sinks PNGs).
+**Hub publish 113:** gh-pages via mktree (full tree: hub root blobs + fonts/ + main:web/icons).
+  H124 Reputation panel now LIVE. TABS 38→39 (+reputation). Security gate PASS.
+**KINDS:** 50 (unchanged — H124 is read-only panel, no new actions).
+  Supabase CHECK at 52 (pre-migrated). ALIGNED.
+**Dead data:** 26. Delta from TL-110 (26): H124 wired hub_reputation_text (-1),
+  C-364 added shadow_extras_lines (+1). Net 0.
+  Breakdown: 4 hub_*_text (specialize, gold_sinks, fishing, lore) + 9 town_* +
+  2 alt_intros + 1 scout_regions + 8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras) +
+  1 strains._gating + 1 town_scaffolds.
+**PROGRESS.md conflict (content merge):** kept both sides, stripped 3 marker lines exactly.
+**All missing systems remain DONE.**

@@ -3398,6 +3398,33 @@ html.watch .ency-lack { color: #c05a4a; }
 
 
 /* ── H123: Starter Kit panel ── */
+
+/* H124: Reputation panel — per-NPC standing */
+.rep-card{margin:10px 0;padding:10px 12px;border:1px solid var(--edge-2,rgba(90,60,28,.35));border-radius:6px;background:rgba(90,60,28,.03)}
+.rep-sub{font-size:.85rem;margin:4px 0}
+.rep-standings{margin:8px 0}
+.rep-npc-list{gap:4px}
+.rep-npc-row{gap:8px;display:flex;align-items:center}
+.rep-icon{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+.rep-npc-info{display:flex;flex-direction:column;gap:1px}
+.rep-npc-name{font-weight:600;font-size:.9rem}
+.rep-state{font-size:.82rem;font-weight:600}
+.rep-state-stranger{color:var(--ink-soft,#8a7a6a)}
+.rep-state-known{color:var(--teal,#1a8a7a)}
+.rep-state-friendly{color:#2a7a3a}
+.rep-state-trusted{color:var(--gold-dk,#8a5a0a)}
+.rep-state-valued{color:#7a5a1a;font-weight:700}
+.rep-state-cold{color:#8a5050}
+.rep-state-hostile{color:#a03030}
+.rep-pts{font-size:.78rem;color:var(--ink-soft,#8a7a6a)}
+.rep-how{margin:8px 0}
+.rep-how-line{font-size:.88rem;margin:3px 0}
+.rep-perks{margin:8px 0}
+.rep-perk-list{gap:4px}
+.rep-perk-row{gap:8px;display:flex;align-items:center}
+.rep-perk-text{font-size:.88rem}
+.rep-hidden{font-style:italic;font-size:.82rem;color:var(--ink-soft,#8a7a6a)}
+
 .starter-card{margin:10px 0;padding:10px 12px;border:1px solid var(--edge-2,rgba(90,60,28,.35));border-radius:6px;background:rgba(90,60,28,.03)}
 .starter-kit{margin:8px 0}
 .starter-items{gap:4px}
@@ -3424,10 +3451,26 @@ html.watch .ency-lack { color: #c05a4a; }
 
 /* dark-mode overrides for starter panel */
 @media(prefers-color-scheme:dark){
+
+  :root:not([data-theme="light"]) .rep-card{border-color:rgba(233,214,168,.12);background:rgba(233,214,168,.03)}
+  :root:not([data-theme="light"]) .rep-state-known{color:#5ac8b8}
+  :root:not([data-theme="light"]) .rep-state-friendly{color:#7ac87a}
+  :root:not([data-theme="light"]) .rep-state-trusted{color:var(--gold-lt,#c9a74e)}
+  :root:not([data-theme="light"]) .rep-state-valued{color:#d4a84a}
+  :root:not([data-theme="light"]) .rep-state-cold{color:#c87a7a}
+  :root:not([data-theme="light"]) .rep-state-hostile{color:#e06060}
   :root:not([data-theme="light"]) .starter-card{border-color:rgba(233,214,168,.12);background:rgba(233,214,168,.03)}
   :root:not([data-theme="light"]) .starter-given{color:var(--gold-lt,#c9a74e)}
   :root:not([data-theme="light"]) .starter-done .starter-step-status{color:#7ac87a}
 }
+
+:root[data-theme="dark"] .rep-card{border-color:rgba(233,214,168,.12);background:rgba(233,214,168,.03)}
+:root[data-theme="dark"] .rep-state-known{color:#5ac8b8}
+:root[data-theme="dark"] .rep-state-friendly{color:#7ac87a}
+:root[data-theme="dark"] .rep-state-trusted{color:var(--gold-lt,#c9a74e)}
+:root[data-theme="dark"] .rep-state-valued{color:#d4a84a}
+:root[data-theme="dark"] .rep-state-cold{color:#c87a7a}
+:root[data-theme="dark"] .rep-state-hostile{color:#e06060}
 :root[data-theme="dark"] .starter-card{border-color:rgba(233,214,168,.12);background:rgba(233,214,168,.03)}
 :root[data-theme="dark"] .starter-given{color:var(--gold-lt,#c9a74e)}
 :root[data-theme="dark"] .starter-done .starter-step-status{color:#7ac87a}

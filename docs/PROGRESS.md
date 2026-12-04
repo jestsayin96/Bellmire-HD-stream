@@ -1,3 +1,5 @@
+
+- S279 (2026-12-03T22:32:48-06:00) — crafting system foundation (System 26): crafting.gd 127 lines, wraps forge/armoury/brew/oil/repair, 7 craft stats per hero, hub_actions craft kind (22nd), all 5 gates pass, commit 870902480
 ## D-S278 — Achievements (System 32) foundation — 2026-12-03 21:17 CT
 
 **New file: `scripts/achievements.gd`** (165 lines, class Achievements)

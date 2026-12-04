@@ -926,6 +926,25 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["deeds_total"] = 0
         row["title"] = ""
         row["deeds_recent"] = []
+    # S279 (additive): crafting stats for the hub Crafting panel.
+    var _cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
+    if _cr:
+        var _cd: Dictionary = _cr.hero_snapshot(id)
+        row["craft_total"] = _cd.get("craft_total", 0)
+        row["craft_forge"] = _cd.get("craft_forge", 0)
+        row["craft_armour"] = _cd.get("craft_armour", 0)
+        row["craft_brew"] = _cd.get("craft_brew", 0)
+        row["craft_oil"] = _cd.get("craft_oil", 0)
+        row["craft_repair"] = _cd.get("craft_repair", 0)
+        row["craft_level"] = _cd.get("craft_level", 0)
+    else:
+        row["craft_total"] = 0
+        row["craft_forge"] = 0
+        row["craft_armour"] = 0
+        row["craft_brew"] = 0
+        row["craft_oil"] = 0
+        row["craft_repair"] = 0
+        row["craft_level"] = 0
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

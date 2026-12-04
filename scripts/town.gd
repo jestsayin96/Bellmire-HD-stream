@@ -75,7 +75,7 @@ const KIT_MAT_NAMES := ["MI_Brick", "MI_UnevenBrick", "MI_Plaster", "MI_RockTrim
 ## terracotta, so tinting it red would just oversaturate.
 const LIVERY_TINT := {
     "blue":   Color(0.58, 0.68, 0.95),
-    "green":  Color(0.78, 0.85, 0.74),   # D26: was (0.62,0.84,0.60) - read as bright green paint on terracotta; now a subtle weathered sage
+    "green":  Color(0.60, 0.65, 0.72),   # D27 (Mr. E 4 Dec): sage read as grass under sun and blended with the lawn; now muted slate so green district reads as slate-tile roof
     "red":    Color(1.00, 1.00, 1.00),
     "yellow": Color(1.00, 0.88, 0.52),
 }
@@ -377,6 +377,7 @@ var season: Node  # Season (System 30)
 var achievements: Node  # Achievements (System 32)
 var crafting: Node  # Crafting (System 26)
 var scout: Node  # Scout (System 27)
+var bounty: Node  # Bounty Board (System 28)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -603,6 +604,11 @@ func _ready() -> void:
     scout.name = "Scout"
     add_child(scout)
     scout.call_deferred("setup", self)
+    var _BountyScript = load("res://scripts/bounty.gd")
+    bounty = _BountyScript.new()
+    bounty.name = "Bounty"
+    add_child(bounty)
+    bounty.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

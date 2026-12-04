@@ -241,6 +241,7 @@
     <button type="button" role="tab" id="tab-starter" data-tab="starter" aria-controls="starter" aria-selected="false" tabindex="-1">Starter Kit</button>
     <button type="button" role="tab" id="tab-goldsinks" data-tab="goldsinks" aria-controls="goldsinks" aria-selected="false" tabindex="-1">Gold Sinks</button>
     <button type="button" role="tab" id="tab-fishing"   data-tab="fishing"   aria-controls="fishing"   aria-selected="false" tabindex="-1">The Ford</button>
+    <button type="button" role="tab" id="tab-specialize" data-tab="specialize" aria-controls="specialize" aria-selected="false" tabindex="-1">Paths</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -756,6 +757,15 @@
         <p id="fishingStatus" class="panel-note"></p>
       </header>
       <div id="fishingBody" class="panel-body"></div>
+    </section>
+
+                                <!-- H127: Specialize panel ("Paths of the Trade") — read-only display of hero specialization path, available paths, lock status. -->
+    <section class="panel" id="specialize" role="tabpanel" aria-labelledby="tab-specialize" tabindex="0">
+      <header class="panel-head">
+        <h2>Paths of the Trade</h2>
+        <p id="specializeStatus" class="panel-note"></p>
+      </header>
+      <div id="specializeBody" class="panel-body"></div>
     </section>
 
                                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->

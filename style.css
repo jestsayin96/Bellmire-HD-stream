@@ -3515,3 +3515,21 @@ html.watch .ency-lack { color: #c05a4a; }
 .fi-ladder-score { font-size: .88rem; opacity: .82; }
 .fi-tips { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
 .fi-tip  { font-size: .85rem; font-style: italic; margin-top: .25rem; }
+
+/* H127: SPECIALIZE panel ("Paths of the Trade") */
+.sp-card { padding: .75rem 1rem; }
+.sp-row  { display: flex; align-items: center; gap: .55rem; padding: .35rem .5rem; border-radius: .3rem; background: var(--card-bg, rgba(0,0,0,.08)); margin-bottom: .3rem; }
+.sp-icon { flex-shrink: 0; image-rendering: pixelated; }
+.sp-info  { display: flex; flex-direction: column; gap: .1rem; }
+.sp-label { font-size: .82rem; opacity: .7; }
+.sp-value { font-weight: 600; font-size: .92rem; }
+.sp-lock  { margin: .6rem 0; padding: .5rem .75rem; border-radius: .3rem; background: var(--warn-bg, rgba(200,160,60,.12)); color: var(--accent-gold, #c9a84c); font-size: .88rem; }
+.sp-list-head { margin: .75rem 0 .35rem; font-size: .95rem; }
+.sp-paths { display: flex; flex-direction: column; gap: .3rem; }
+.sp-path-row { display: flex; align-items: center; gap: .55rem; padding: .35rem .5rem; border-radius: .3rem; background: var(--card-bg, rgba(0,0,0,.08)); }
+.sp-path-name { font-weight: 600; font-size: .92rem; }
+.sp-badge { font-size: .75rem; padding: .1rem .4rem; border-radius: .2rem; font-weight: 600; }
+.sp-badge-chosen { background: var(--accent-gold, #c9a84c); color: var(--bg, #1a1a2e); }
+.sp-badge-locked { background: var(--muted-bg, rgba(255,255,255,.06)); opacity: .6; }
+.sp-badge-open   { background: var(--success-bg, rgba(80,180,80,.15)); color: var(--success, #5ab45a); }
+.sp-note  { font-size: .82rem; font-style: italic; opacity: .65; margin-top: .6rem; }

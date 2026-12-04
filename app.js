@@ -5699,6 +5699,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const GOLDSINKS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_gold_sinks_text && typeof LORE_FROZEN.hub_gold_sinks_text === "object") ? LORE_FROZEN.hub_gold_sinks_text : {};
     // H126: text dict (hub_fishing_text) for the Fishing panel.
     const FISHING_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_fishing_text && typeof LORE_FROZEN.hub_fishing_text === "object") ? LORE_FROZEN.hub_fishing_text : {};
+    // H127: text dict (hub_specialize_text) for the Specialize panel.
+    const SPECIALIZE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_specialize_text && typeof LORE_FROZEN.hub_specialize_text === "object") ? LORE_FROZEN.hub_specialize_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6166,7 +6168,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","goldsinks","fishing","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8348,7 +8350,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); paintSpecialize(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -11059,6 +11061,90 @@ function finderOpen(r) {
     card.append(tipSec);
     fishRoot.append(card);
   }
+
+  // H127: Specialize panel ("Paths of the Trade") — read-only display of hero's
+  // specialization path, available paths for their class, lock status.
+  // SPECIALIZE_TEXT from hub_specialize_text. All DOM through el() — no innerHTML.
+  const specRoot = $("specializeBody"), specStat = $("specializeStatus");
+  function paintSpecialize() {
+    if (!specRoot) return;
+    specRoot.replaceChildren();
+    const T = SPECIALIZE_TEXT;
+    if (authOn === null && !session) { specRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      specRoot.append(el("p", "", T.sign_in || "Sign in to view your hero’s path."));
+      if (authOn === false) { specRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      specRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const h = myHeroRow();
+    if (!h) { specRoot.append(el("p", "panel-empty", T.error_no_hero || "No hero found.")); return; }
+    const cls = cleanName(h.class || "").toLowerCase();
+    const lvl = Number(h.level) || 0;
+    const specName = cleanName(h.spec_name || "");
+    const unlocked = lvl >= SPEC_AT;
+    const classPaths = PATHS[cls];
+    const frag = document.createDocumentFragment();
+    /* intro */
+    const intro = (T.intro || "At level {level}, a hero may choose a specialization path.").replace(/\{level\}/g, String(SPEC_AT));
+    if (specStat) specStat.textContent = intro;
+    /* hero info card */
+    var card = el("div", "sp-card");
+    /* class row */
+    var row = el("div", "sp-row");
+    var ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_ledger.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    var info = el("div", "sp-info"); info.append(el("span", "sp-label", T.class_line || "Class"), el("span", "sp-value", cleanName(h.class || ""))); row.append(info);
+    card.append(row);
+    /* level row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_fork.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.level_line || "Level"), el("span", "sp-value", String(lvl))); row.append(info);
+    card.append(row);
+    /* current path row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = specName ? "web/icons/specialize/spec_chosen.png" : (unlocked ? "web/icons/specialize/spec_open.png" : "web/icons/specialize/spec_locked.png"); ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.yours || "Your Path"), el("span", "sp-value", specName || (T.yours_none || "You have not chosen a path yet."))); row.append(info);
+    card.append(row);
+    frag.append(card);
+    /* lock banner */
+    if (!unlocked) {
+      var lockMsg = (T.locked || "Paths unlock at level {level}.").replace(/\{level\}/g, String(SPEC_AT));
+      frag.append(el("p", "sp-lock", lockMsg));
+    }
+    /* available paths list */
+    frag.append(el("h3", "sp-list-head", T.list || "Available Paths"));
+    if (!classPaths || classPaths.length === 0) {
+      frag.append(el("p", "panel-empty", T.list_empty || "No paths are defined for this class."));
+    } else {
+      var pathsWrap = el("div", "sp-paths"); pathsWrap.setAttribute("role", "list");
+      for (var pi = 0; pi < classPaths.length; pi++) {
+        var stem = classPaths[pi][0], dispName = classPaths[pi][1];
+        var pRow = el("div", "sp-path-row"); pRow.setAttribute("role", "listitem");
+        pRow.setAttribute("aria-label", (T.aria_path || "Specialization path") + ": " + cleanName(dispName));
+        ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_list.png"; ico.alt = ""; ico.width = 20; ico.height = 20; ico.className = "sp-icon";
+        pRow.append(ico);
+        info = el("div", "sp-info"); info.append(el("span", "sp-path-name", cleanName(dispName)));
+        if (specName && specName.toLowerCase() === dispName.toLowerCase()) {
+          info.append(el("span", "sp-badge sp-badge-chosen", T.path_chosen || "Chosen"));
+        } else if (!unlocked) {
+          info.append(el("span", "sp-badge sp-badge-locked", T.locked_short || "Locked"));
+        } else {
+          info.append(el("span", "sp-badge sp-badge-open", T.open_short || "Open"));
+        }
+        pRow.append(info);
+        pathsWrap.append(pRow);
+      }
+      frag.append(pathsWrap);
+    }
+    /* respec note */
+    frag.append(el("p", "sp-note", T.respec_note || "Respecialization is not available."));
+    specRoot.append(frag);
+  }
+
         // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.

@@ -1,3 +1,9 @@
+## C-351 (CONTENT, 3 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_starter_text (System 14), hub_fishing_text (System 16), plus _note_c351. Plain copy, tokens for all amounts/names/items/counts, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when the starter-kit and fishing panels land. Dead until wired, on purpose.
+
 ## D272 — 2 Dec 2026, 20:37 CT — Starter kit (System 14)
 
 ### What

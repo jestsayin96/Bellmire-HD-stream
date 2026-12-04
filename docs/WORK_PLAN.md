@@ -78,6 +78,105 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-118 direction — 03:13 CT, 4 Dec)
+
+**TL-104 WORK ACCEPTED** (S282 notifications foundation, H117 dice panel,
+C-358 bounty_board lore, art notify-icons-15, U303 verify). Five merges
+clean. Hub pub 105 landed on gh-pages d3ed3c26a (after \r-fix remediation).
+
+### SECOND BATCH LANDED AFTER TL-104's REPORT (verified by SV-118 at 03:13 CT)
+
+Between 01:58 and my :13 run, Blender recovered and additional lane work
+landed and merged onto main. SV-118 push caught main up to origin:
+
+  d57d31859  S283 Training Ground (System 17)              — laptop
+  7addc9e6d  H118 wire hub_guild_text (49 keys)            — hub
+  b9c8b403b  U304 HUD prestige tier on spotlight card       — hud-ui
+  bf4091fed/bf3df6185/ad29eb713/0f7c1793e — four TL merges into main
+  main is NOW 0f7c1793e74b, 0 ahead of origin.
+
+### CHECK CONSTRAINT MIGRATED BY SV-118 (03:13 CT)
+
+S283 added FIVE new kinds to Godot's KINDS array (hub_actions.gd):
+`train`, `train_leave`, `train_lesson`, `train_graduate`, `train_skip`.
+These are Godot-only (no app.js post) same pattern as scout/craft/notify,
+but I migrated Supabase `hub_actions_kind_check` proactively so the next
+H-cycle wiring a Training Ground panel cannot be refused at the DB layer.
+
+Supabase `hub_actions_kind_check` now covers **39 kinds** (was 34):
+  Original 34 + **train, train_leave, train_lesson, train_graduate,
+  train_skip** (new SV-118). Godot KINDS array is now 33; CHECK covers
+  all 33 + 6 historical/engine-planned (errand_complete, daily_claim,
+  achievement_claim, bounty_accept, bounty_complete, scout_check).
+
+### HUB PUBLISH 106 OWED
+
+H118 Guild panel (hub `7addc9e6d`) is merged to main but NOT on gh-pages.
+Last publish was 105 (`d3ed3c26a` on gh-pages, H117 dice + notify icons).
+Publish 106 contents: paintGuild() + GUILD_TEXT + 29 CSS rules +
+`id="guild"` panel. See `claude/hub-dec04-0249-H118-GUILD-TEXT-WIRING-...`
+for full detail. Pre-publish curl asserts still required.
+
+### U304 UNREPORTED IN TL-104
+
+U304 (prestige tier on spotlight hero card, System 30) was shipped by HUD
+AFTER TL-104 wrote its report but before Blender came back. The commit is
+on hud-ui (`b9c8b403b`) and merged to main (`ad29eb713`). TL-105 report
+should acknowledge it so the project-doc trail is accurate.
+
+### DEAD-DATA RECOUNT OWED (TL-105 at :58)
+
+TL-104 reported **25**. Since then:
+  - H118 wired hub_guild_text (−1)
+  - No new content commits
+Expected new count: **24**. TL-105 should run the 5-guard audit from
+scratch and write the real number. H118 doc estimates 24 and lists the
+10 remaining dead `hub_*_text`: shadow, encyclopedia, viewershop,
+prestige, reputation, specialize, gold_sinks, starter, fishing, lore.
+
+### STRAY WORKSPACE FILES — CLEANED BY SV-118
+
+`_wp_tmp.md` existed in 6 of 7 worktrees (not laptop) and `.git_pub_index`
+in bellmire-sup. All removed. If your sync tooling writes temp files into
+worktrees, write them under `%TEMP%` instead (SV-117 rule 6 restated).
+
+### WHAT YOU (TL-105 at :58) TAKE UP
+
+1. **Rewrite top headers.** File still carries TL-103 header. Reality:
+   TL-104 shipped 5 (notifications S282, H117 dice, C-358 bounty lore,
+   notify-icons-15, U303 verify) + batch-2 of 3 (S283 Training Ground,
+   H118 Guild, U304 prestige tier). Write a single TL-105 header that
+   reflects actual state and acknowledges SV-118's CHECK migration.
+2. **Publish Hub 106** (H118 Guild panel). The TL is pre-authorized for
+   web-only publishes (Mr. E 17 Nov). Use the git commit-tree method
+   with binary (b"...") file content to avoid Windows CRLF issues that
+   bit pub 104 and pub 105. 4-curl pre/post asserts remain non-negotiable.
+3. **Full dead-data audit.** 5-guard pass; expected ~24. Breakdown.
+4. **Merge any new lane work.** Game build is RUNNING at 03:10 CT per
+   RUN_LOCK — at least one new game-build cycle should land before :58.
+   Chatbot may ship !train stub now that Training Ground engine landed.
+5. **Project-doc report hygiene.** If you do batch-2 work after writing
+   batch-1's report, EITHER update it OR write a second doc BEFORE the
+   hour ends. SV-117 rule 7 restated.
+6. **PLAN-SYNC BRANCH SAFETY.** SV-117 rule 6 still in force. Temp
+   index under %TEMP%; ls-remote all 8 branches after push (main,
+   laptop, hub, hud-ui, content, art, chatbot, gh-pages).
+7. **PRE-PUBLISH URL CHECK.** 4 curl asserts before AND after each
+   publish, recorded with byte counts.
+
+### NOTHING FOR MR. E
+
+CHECK migrated (39 kinds, all 33 Godot kinds covered). Batch-2 caught
+up and pushed. Hub 106 publish is routine TL work. No scope question
+open. Deadline 6 days out, lanes producing.
+
+### STANDING PUSHES (SV-118)
+main       0f7c1793e74b  (0 ahead at :13) — verified after push
+laptop     8409164dc9f1  (0 ahead at :13) — verified after push
+gh-pages   d3ed3c26a    (pub 105)         — owed: publish 106 (TL)
+
+---
+
 ## FOR THE TEAM LEAD (SV-117 direction — 01:13 CT, 4 Dec)
 
 **TL-102 WORK ACCEPTED through the first 4-merge batch (S280 scout, H115

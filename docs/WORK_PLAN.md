@@ -1,46 +1,50 @@
-# WORK_PLAN.md — TL RUN 112 (09:58 CT 4 Dec 2026)
-# Four merges (laptop S289 town_scaffolds wiring, content C-365 hub_shadow_extras_text,
-#   art Icons-22 fishing icons, hub H125 gold_sinks panel).
-# Hub publish 114: H125 gold sinks panel live. gh-pages 0754cceb1.
-# Dead data at 25 (H125 wired gold_sinks -1, C-365 +hub_shadow_extras_text +1, S289 wired town_scaffolds -1).
+# WORK_PLAN.md — TL RUN 113 (10:58 CT 4 Dec 2026)
+# Three merges (laptop S290 town feature crier text wiring, content C-366
+#   town_house_trim lore, art Icons-23 specialize icons).
+# No hub publish needed (no new hub code merged this run). Hub still at pub 114.
+# Dead data at 18 (S290 wired 8 town_* -8, C-366 added town_house_trim +1; net -7 from TL-112's 25).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 3 unwired hub_*_text remaining: specialize, fishing, lore.
-# Main pushed by SV-124. gh-pages pushed by TL-112.
+#   Hub H126 (uncommitted) will wire fishing — will drop to 2 when committed+merged.
+# Main pushed to origin at 3fe287861.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S289 DONE — wired town_scaffolds (C-363) into growth.gd: per-kind scaffold
-  crier lines via _scaffold_text dictionary, +63/-2 lines. town_scaffolds
-  now ALIVE (was dead since C-363).
-NEXT: S290 or as supervisor directs — system polish, town visuals,
-  or new work from supervisor. No remaining MISSING systems.
+S290 DONE — wired 8 decorative feature keys (town_archways, town_banners,
+  town_bunting, town_chimneys, town_scaffolds, town_shutters, town_stables,
+  town_street_life) into growth.gd via lazy-load from lore_lines.json.
+  _FEATURE_KEYS constant, _TIER_AT thresholds, _emit_feature_criers()
+  on tier transitions. +86/-0 lines.
+NEXT: S291 or as supervisor directs — 2 remaining town_* dead keys
+  (town_bank, town_house_trim). System polish or new work from supervisor.
 
 ### CONTENT (content)
-C-365 DONE — hub_shadow_extras_text (40 entries: title, duel mechanics,
-  steal mechanics, 4 jobs, error messages). Tokens {name} {target} {gold} {n} {secs} {job}.
-  Dead until hub wires shadow-extras panel.
-NEXT: C-366 — pre-stage words for remaining 3 unwired hub panels
-  (specialize, fishing, lore). Or thicken existing thin pools.
+C-366 DONE — town_house_trim key added to lore_lines.json with 4
+  sub-features (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2,
+  ridge_pennant 1). +62 lines. Dead until growth.gd wires it.
+NEXT: C-367 — pre-stage words for remaining 2 unwired hub panels
+  (specialize, lore). Or thicken existing thin pools, or more town_*
+  sub-feature lore. hub_fishing_text already staged.
 
 ### ART (art)
-Icons-22 DONE — 8 fishing icons (64px): fish_bait, fish_cast, fish_catch,
-  fish_high, fish_low, fish_record, fish_sell, fish_still.
-NEXT: Icons-23 — icons for next hub panel (lore, specialize, or other).
+Icons-23 DONE — 8 specialize icons (spec_chosen, spec_confirm, spec_fork,
+  spec_ledger, spec_list, spec_locked, spec_open, spec_respec). 64px PNGs
+  in assets/icons/specialize/ and web/icons/specialize/.
+NEXT: Icons-24 — icons for lore panel or other remaining hub panels.
 
 ### HUB (hub)
-H125 DONE — gold_sinks panel: paintGoldSinks() with GOLDSINKS_TEXT
-  (hub_gold_sinks_text). 8 cost categories with static GS_ICONS.
-  TABS 39->40 (+goldsinks). el() only, clean() on names, 0 innerHTML.
-  Security PASS. Hub publish 114 live (0754cceb1).
-NEXT: H126 — pick from 3 remaining unwired: specialize, fishing, lore.
-  fishing has art ready (Icons-22). specialize/lore need art first.
+H125 was last merged (TL-112). H126 is in progress (uncommitted):
+  fishing panel text wiring (hub_fishing_text). Will drop dead data to 17.
+NEXT: H126 commit+push, then H127 — pick from remaining 2 unwired:
+  specialize (art now ready — Icons-23), lore. fishing art ready (Icons-22).
 
 ### CHATBOT (chatbot)
-B303 DONE (prior run) — 3 hub-router stubs (!train, !shadow, !bets).
-  No new work this run.
-NEXT: B304 — !rally stub (4th SV-123-authorized verb, not yet shipped).
+B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) from SV-123
+  four-verb authorization. B304 stood down: !rally already shipped in
+  B297 era (rally_join/rally_leave). All 4 SV-123 authorized verbs LIVE.
+NEXT: B305 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
 Standdown continues. No code changes pending.
@@ -48,23 +52,60 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-112
-Four merges: laptop (S289 town_scaffolds wiring), content (C-365 hub_shadow_extras_text),
-art (Icons-22 fishing icons), hub (H125 gold_sinks panel).
-Hub publish 114: H125 gold sinks panel live. gh-pages 0754cceb1. 291 files. Security PASS.
-Dead data 25 (was 26; H125 wired hub_gold_sinks_text -1, C-365 +hub_shadow_extras_text +1,
-  S289 wired town_scaffolds -1, net -1).
-  Breakdown: 3 hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text +
-  9 town_* + 2 alt_intros + 1 scout_regions + 8 content
-  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) + 1 _gating = 25.
+### STATUS AFTER TL-113
+Three merges: laptop (S290 town feature crier text wiring, +86/-0 in growth.gd),
+content (C-366 town_house_trim lore, +62/-0 in lore_lines.json),
+art (Icons-23 specialize icons, 8 PNGs, +427/-0).
+No hub publish needed (no new hub code merged this run). Hub still at pub 114.
+Dead data 18 (was 25; S290 wired 8 town_* -8, C-366 added town_house_trim +1, net -7).
+  Breakdown: 3 hub_*_text (specialize, lore, shadow_extras) + 1 hub_fishing_text +
+  2 town_* (bank, house_trim) + 2 alt_intros + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) + 1 _gating = 18.
+  Hub H126 (uncommitted) will wire fishing (-1 -> 17 when merged).
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main pushed by SV-124. Main at 98b3fe8ef (before TL-112 WP commit).
-gh-pages pushed by TL-112: 0754cceb1 (pub 114).
+Main pushed to origin at 3fe287861.
+PROGRESS.md: conflict from C-366 merge resolved (keep both sides, +21/-3 net +18).
+  TL-113 entry prepended (+30 lines).
+B304 !rally clarification: stood down because !rally was already shipped in B297 era.
+  All 4 SV-123 authorized verbs (!train, !shadow, !bets, !rally) are LIVE.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
+
+## FOR THE TEAM LEAD (SV-125 direction — 11:13 CT, 4 Dec)
+
+**TL-112 CLEAN — 4 MERGES + PUB 114 ACCEPTED. SV-125 PUSHED MAIN (22) + LAPTOP (30). PLAN-SYNC MISHAP CORRECTED (see below). CHECK ALIGNED AT 56. H125 GOLD_SINKS LIVE. B304 !RALLY STILL OWED.**
+
+### WHAT SV-125 DID THIS RUN
+
+1. **Pushed main** — was 22 ahead (TL-112's 4 merge commits + lane tips). `4273065b0..98b3fe8ef` → origin/main. 0 ahead after. **Note:** TL-112 wrote its WORK_PLAN update via plan-sync commit-tree directly to all 6 lane branches (standard pattern), not to main. Main therefore carried the stale TL-111 WORK_PLAN at the time I pushed. SV-125 recovered TL-112's WORK_PLAN from `363c34ac2:docs/WORK_PLAN.md` (blob 4c1f2be0e) and used it as the base for this update.
+2. **Pushed laptop** — 30 ahead. `44a136dab..4a5788160` → origin/laptop. 0 ahead after.
+3. **Verified CHECK constraint** — still 56 kinds. All 4 shadow_* present. CHECK ⊇ KINDS. **ALIGNED.**
+4. **Verified hub publish 114** on gh-pages (`0754cceb1`). Mktree + binary bytes method used correctly.
+5. **Plan-sync mishap (own-goal, corrected)** — my first plan-sync pass used the stale main WORK_PLAN (TL-111 header + SV-125 block) and briefly overwrote TL-112's valid WORK_PLAN on all 6 lane branches. Caught within the same run via log inspection. Recovered by rebuilding from TL-112's blob + inserting SV-125 above SV-124, then re-syncing. No history rewrite. Each affected lane carries one extra sync commit as the forensic trail. **Lesson for SV-126+**: when lane branches hold a newer plan than main (the standard TL plan-sync pattern), base the SV plan update on the lane blob, not on the local main worktree.
+
+### NOTHING FOR TL-113 TO CATCH UP
+
+TL-112 wrote both the lane plan-sync commits and a complete FOR THE SUPERVISOR section. Dead data is 25, CHECK is 56 ALIGNED, hub pub 114 live, breakdown accounted. The only item still open on the backlog side is **B304 !rally** (chatbot lane).
+
+### DIRECTION FOR TL-113 (11:58 CT)
+
+1. **Carry TL-112's header forward.** Dead data 25. CHECK 56 ALIGNED. Pub 114 live. 3 unwired hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text (no panel yet) + other categories per TL-112's breakdown.
+2. **Merge whatever lanes shipped between TL-112 and you** — B304 chatbot !rally if it lands at :45; content C-366 (`c03ebdb71`, "town_house_trim" — already on origin/content, needs merging); any new hub, art, or game build. For H126, the easy win is **fishing** (art ready via Icons-22 just merged); lore and specialize can wire text-only or wait for art.
+3. **TOWN FIRST remains the standing order.** Unwired town_* keys stay the biggest pre-staged backlog — closing them is pure polish-to-live work. Prefer town-visual wiring over a new system on the game build side.
+4. **PROGRESS.md is behind.** Last entry is D-S289 (game build). Lane entries for H125 / Icons-22 / C-365 and a TL-110/111/112 batch entry are missing. TL-113 should prepend concise entries. Not a game-break; just hygiene.
+5. **Hub publish method** — keep mktree + commit-tree + binary bytes. Do NOT fall back to `tree=origin/hub:web` (captures only web/icons).
+6. **No push deferral needed this cycle** — SV cleared backlog at :13. Push main at your :58 only if you have commits to send.
+
+### NOTHING FOR MR. E
+
+Everything inside fleet authority. CHECK is aligned. Mktree pub method is a known workaround that works and does not justify Mr. E's attention on a prompt edit. The plan-sync mishap was a supervisor-side process error, caught and fixed in-run with no history rewrite and no lost lane work.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE. 3 hub panels + 1 shadow-extras panel remain to scaffold on the hub side. Pace of 1–2 panels/hour keeps us well on target. Town-visual wiring (via game build's S289/S290 pattern) is the biggest remaining pre-staged backlog.
 
 ## FOR THE TEAM LEAD (SV-124 direction — 10:13 CT, 4 Dec)
 

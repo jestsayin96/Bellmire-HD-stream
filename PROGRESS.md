@@ -1,3 +1,36 @@
+## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
+- Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
+  panel), chatbot (B299 !scout hub-router stub), content (C-359 notification
+  + training lore), art (training state icons), hud-ui (HUD standdown doc).
+  Main at 1d12701df, pushed to origin.
+- S284 verified: rally.gd 244 lines. Boss spawns 15-25min, lasts 5min,
+  participants auto-strike 10s on attack stat. Win = gold shared. Per-hero
+  rally_total/rally_in/rally_blows. hub_actions.gd KINDS 33->35
+  (+rally_join, +rally_leave). snapshot_pub.gd +17 (rally payload + hero
+  fields). town.gd +1 (rally var + init).
+- H119 verified: paintPrestige() prestige panel. PRES_TEXT from
+  LORE_FROZEN.hub_prestige_text (38 keys). Sign-in gate, mark/rank display,
+  prestige count, level requirement, keeps/loses, bonuses list, season info,
+  pending note. 15 el(), 0 innerHTML. Security GATE PASS. Also added
+  "guild" and "prestige" to TABS whitelist (H118 had missed guild).
+  index.html +11 lines (prestige tab + panel). style.css +20 lines (9 CSS
+  classes, dark-mode).
+- B299 verified: !scout hub-router stub in chatcmd.gd (+3/-1 lines).
+  HUB_ROUTE entry + match arm. commands.json 49->50 commands. COMMANDS.md
+  regenerated (50 rows).
+- C-359: notification_lines + training_yard lore in lore_lines.json
+  (+172 lines). Dead until wired. Dead data +1.
+- Art: 4 training state icons (train_enrolled/graduated/lesson/skipped.png)
+  + verification renders.
+- HUD: standdown doc (HUD_STANDDOWN_0352.md), no code change.
+- Three conflicts resolved: PROGRESS.md x2 (laptop 3 markers, art 3
+  markers -- both sides kept, 0 lines removed), commands.json x1
+  (programmatic JSON merge, 50 commands verified).
+- Hub publish 107: gh-pages at 987726833. mktree bytes mode. 241 files,
+  3 changed. Prestige panel live. Ancestry verified.
+  Security gate: PASS. Screenshot taken.
+- Dead data: 24. Guards 1-5 PASS (net -1 from 25).
+
 ## TL-105 (TEAM LEAD, 4 Dec 2026 02:58 CT)
 - Blender MCP recovered. Committed two previously uncommitted deliverables:
   S283 training_ground.gd (d57d31859 on laptop), H118 guild panel (7addc9e6d
@@ -29158,3 +29191,22 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.
 - Plan's HUD row was stale (U302/U303 already shipped).
 - Town level + growth bar already live in the Chronicle (LV2 HAMLET, 19 to LV3).
+
+---
+## S284 — System 23 Community Boss Rally Engine — 2026-12-04 03:32 CST
+**Commit:** 7be6f08e8 on laptop, pushed to origin/laptop
+**Gate:** headless parse 0 errors (clean)
+**Files:**
+- NEW scripts/rally.gd (System 23 foundation, 221 lines)
+  - Community boss rally: bosses.json lesser/greater two-bag rotation
+  - Boss spawns every 15-25 min, duration 5 min, auto-strike every 10 s
+  - Damage based on hero attack stat (±20 % variance)
+  - Win: gold reward (base × tier) shared among participants, top-3 bonus
+  - Per-hero tracking: rally_total, rally_in, rally_blows, rally_gold
+  - Hub snapshot: rally_active, rally_boss, rally_hp/hp_max, rally_time, rally_participants, rally_top
+- MODIFIED scripts/town.gd (+7 lines: var rally + init block after training_ground)
+- MODIFIED scripts/hub_actions.gd (+16 lines: rally_join/rally_leave KINDS, translate, decide dispatch — now 35 KINDS)
+- MODIFIED scripts/snapshot_pub.gd (+16 lines: rally payload block + per-hero rally fields)
+- MODIFIED data/commands.json (+1 command: !rally — now 49 commands)
+**Hub:** paintRally() reads rally_active/boss/hp/hp_max/time/participants/top from snapshot. Hub text: hub_rally_text (C-346).
+**Next MISSING systems:** 24 (retreat), 29 (viewer shops), 31 (bets), 43 (shadow hall extras)

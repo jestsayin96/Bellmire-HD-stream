@@ -4037,9 +4037,20 @@ function loreTales(box, src) {
 }
 
 function renderLore() {
+  // H128: LORE_TEXT from hub_lore_text. All DOM through el() -- no innerHTML.
+  const tt = $("loreTitle"); if (tt) tt.textContent = LORE_TEXT.title || "Lore of the valley";
+  const ey = $("loreEyebrow"); if (ey) ey.textContent = LORE_TEXT.eyebrow || "What the town itself says";
+  const nt = $("loreNote"); if (nt) nt.textContent = LORE_TEXT.note || "Bundled from the town's own words - no live fetch, refreshed when the hub is republished.";
   const stamp = $("loreStamp");
-  if (stamp) { stamp.textContent = "frozen from the game's own words (" + LORE_SRC_SHA + ", " + LORE_SRC_DATE + ")"; }
+  if (stamp) {
+    if (LORE_SRC_DATE) {
+      stamp.textContent = (LORE_TEXT.stamp || "Words as of {time}").replace("{time}", LORE_SRC_DATE);
+    } else {
+      stamp.textContent = LORE_TEXT.stamp_unknown || "Date unknown";
+    }
+  }
   const chipBox = $("loreChips");
+  if (chipBox) chipBox.setAttribute("aria-label", LORE_TEXT.chapters_label || "Pick a lore chapter");
   if (chipBox && !chipBox.firstChild) {
     for (const c of LORE_CHAPTERS) {
       const btn = el("button", "chip lorecard", "");
@@ -4047,6 +4058,7 @@ function renderLore() {
       btn.setAttribute("type", "button");
       btn.setAttribute("role", "tab");
       btn.dataset.tab = c.id;
+      if (LORE_TEXT.aria_chapter) btn.setAttribute("aria-label", LORE_TEXT.aria_chapter.replace("{name}", c.label));
       btn.addEventListener("click", () => { loreTab = c.id; renderLore(); });
       chipBox.append(btn);
     }
@@ -4064,7 +4076,7 @@ function renderLore() {
   const src = (MOCK === "lore") ? LORE_FROZEN_MOCK : LORE_FROZEN;
   const ch  = LORE_CHAPTERS.find(c => c.id === loreTab) || LORE_CHAPTERS[0];
   try { ch.build(body, src); }
-  catch (e) { body.append(el("p", "lore-line", "A chapter could not be drawn.")); }
+  catch (e) { body.append(el("p", "lore-line", LORE_TEXT.err_load || "The lore could not be read.")); }
 }
 
 
@@ -5701,6 +5713,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const FISHING_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_fishing_text && typeof LORE_FROZEN.hub_fishing_text === "object") ? LORE_FROZEN.hub_fishing_text : {};
     // H127: text dict (hub_specialize_text) for the Specialize panel.
     const SPECIALIZE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_specialize_text && typeof LORE_FROZEN.hub_specialize_text === "object") ? LORE_FROZEN.hub_specialize_text : {};
+    // H128: text dict (hub_lore_text) for the Lore panel.
+    const LORE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_lore_text && typeof LORE_FROZEN.hub_lore_text === "object") ? LORE_FROZEN.hub_lore_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM

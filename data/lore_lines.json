@@ -26845,5 +26845,26 @@
       ]
     }
   },
-  "_note_c366": "C-366: town_house_trim added (staked_lot, hanging_sign_lamp, stone_plinth, ridge_pennant for growth.gd props that had no lines). READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c366": "C-366: town_house_trim added (staked_lot, hanging_sign_lamp, stone_plinth, ridge_pennant for growth.gd props that had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
+  "town_market_carts": {
+    "_note": "C-368 / town-first: market_carts = the vendor carts and barrel clusters along the main roads (S265, growth.gd _market_carts, every ~30 m on alternating sides, town level 3+). Three prop variants cycle along the road (a stall cart with a barrel; barrels with apples and a carrot crate; a stall with an apple crate and a bucket). tiers[3] keyed to town_buildings.tier_levels 1/5/9. The tier 1 crier is spoken when the first carts roll out (level 3). NO `see` key on purpose: the same props stand at every tier. Tier 1 is patched and make-do, tier 3 is a busy market road. READ BY: nothing yet. Dead until growth.gd wires it (add \"town_market_carts\" to _FEATURE_KEYS, same shape as town_street_lanterns).",
+    "tiers": [
+      {
+        "name": "The Handcart",
+        "crier": "A handcart and a barrel at the roadside. Somebody is selling turnips off the tailboard.",
+        "plaque": "Pay on the spot."
+      },
+      {
+        "name": "The Road Stalls",
+        "crier": "Stalls and crate stacks along the main road, apples and carrots on show. The traders call their prices.",
+        "plaque": "Fresh today."
+      },
+      {
+        "name": "The Market Road",
+        "crier": "A stall every few paces, barrels full, crates stacked square. The road is busy from first light to the bell.",
+        "plaque": "Buy before it sells."
+      }
+    ]
+  },
+  "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose."
 }

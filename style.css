@@ -3302,3 +3302,35 @@ html.watch .pres-bonus-list li { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .pres-season { border-top-color: rgba(233,214,168,.12); }
 html.watch .pres-ready { color: var(--gold-lt, #c9a74e); }
 
+/* H120: Shadow Hall panel ──────────────────────────────────────── */
+.shadow-card { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(40,25,10,.30); border-radius: 6px; background: rgba(40,25,10,.04); }
+.shadow-member { margin: 8px 0; }
+.shadow-member-line { margin: 4px 0; }
+.shadow-in { font-weight: 600; color: #3a2a1a; }
+.shadow-standing { margin: 8px 0; padding: 6px 8px; border-left: 3px solid #3a2a1a; border-radius: 0 4px 4px 0; background: rgba(40,25,10,.06); }
+.shadow-stand-line { margin: 4px 0; }
+.shadow-dark { color: #5a1a1a; font-weight: 600; }
+.shadow-grey { color: #6a6a5a; font-style: italic; }
+.shadow-light { color: #2a5a2a; }
+.shadow-hall-info { margin: 8px 0; padding: 6px 8px; border-top: 1px solid rgba(40,25,10,.18); }
+.shadow-board { margin: 8px 0; }
+.shadow-board-list { list-style: none; padding: 0; margin: 4px 0; }
+.shadow-job { padding: 4px 8px; margin: 2px 0; border-bottom: 1px solid rgba(40,25,10,.15); }
+.shadow-job:last-child { border-bottom: none; }
+.shadow-job-name { font-weight: 600; }
+.shadow-job-detail { font-size: .92em; }
+.shadow-jail { margin: 8px 0; padding: 6px 8px; border-left: 3px solid #7a2a1a; border-radius: 0 4px 4px 0; background: rgba(90,20,10,.05); }
+.shadow-jail-line { margin: 4px 0; }
+.shadow-jail-held { font-weight: 600; color: #7a2a1a; }
+html.watch .shadow-card { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
+html.watch .shadow-in { color: var(--parch, #e9d6a8); }
+html.watch .shadow-standing { border-left-color: rgba(233,214,168,.18); background: rgba(233,214,168,.04); }
+html.watch .shadow-dark { color: #d47a7a; }
+html.watch .shadow-grey { color: #a8a898; }
+html.watch .shadow-light { color: #7ac87a; }
+html.watch .shadow-hall-info { border-top-color: rgba(233,214,168,.12); }
+html.watch .shadow-job { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .shadow-jail { border-left-color: #c05a4a; background: rgba(180,50,30,.06); }
+html.watch .shadow-jail-held { color: #c05a4a; }
+
+

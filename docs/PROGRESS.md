@@ -98,3 +98,16 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: 1 global field (bet_round), 3 per-hero fields
     (bet_active, bet_option, bet_amount).
   - Parse: 0 errors. Gates: hub_actions 0, delve OK.
+- **D-S286 — retreat engine foundation (System 24)** (4 Dec 2026, game build)
+  - retreat.gd: new 173-line foundation for viewer-requested retreat. COOLDOWN=300s,
+    COST_PER_FLOOR=5g, MIN_FLOOR=2. request(), cancel(), status(), pop_pending(),
+    hero_snapshot(). Dict-based state: _state[uid] = {pending, last_request, floor_at}.
+    Checks chat.away for scar presence, reads delve.floor_no for cost calc.
+  - town.gd: wired var retreat: Node, node setup after bets.
+  - hub_actions.gd: 3 KINDs (retreat, retreat_cancel, retreat_status), translate() +
+    decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 6 per-hero fields (retreat_in_scar, retreat_ready,
+    retreat_cooldown, retreat_cost, retreat_party, retreat_pending).
+  - delve.gd: _floor_decision() checks retreat.pop_pending() before auto oil/HP logic.
+    Viewer retreat honored between floors, says "[name] calls the retreat".
+  - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK.

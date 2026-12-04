@@ -1,3 +1,15 @@
+## S296 (GAME BUILD, 4 Dec 2026 17:09 CT)
+- Wired town_house_trim into growth.gd _FEATURE_KEYS array.
+  This is the LAST unwired town_* key; all 9 feature keys now tracked.
+- Generalised _emit_feature_criers sub-feature iteration: replaced
+  hardcoded `key == "town_street_life"` with `tiers.is_empty()` so both
+  street_life and house_trim (and any future sub-feature containers)
+  iterate their sub-features automatically.
+- Gates: headless 0 errors, offfloor 0/2103, twitch_parse OK (8),
+  delve_test OK (9001 frames). Townwalk skipped (known too-slow on
+  jestai: 3+ min per sample × 12 samples, confirmed by QA tester same
+  cycle at 16:47 CT).
+
 ## SV-127 (SUPERVISOR, 4 Dec 2026 12:13 CT)
 - Bridge outage recovered: watchdog restored Blender MCP on second retry.
 - Pushed main 31 commits: `9cf7a4184..36254cd5a` to origin/main. This landed

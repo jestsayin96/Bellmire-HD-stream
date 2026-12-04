@@ -28881,3 +28881,18 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
 - lore_lines.json: hub_reputation_text (System 39), hub_dice_text (System 38), hub_specialize_text (System 40), hub_gold_sinks_text (System 20), plus _note_c350. Plain copy, tokens for all amounts/names/levels/counts, no invented odds, prices, timers or bonuses. No floor count stated.
 - Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: hub app.js could read these dicts when those panels land. Dead until wired, on purpose. Dead data now 20 keys beyond core.
+
+## U295 STAND-DOWN 2026-12-02T18:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ 27c2c910): scripts/dropbag.gd still does NOT exist (only bank.gd, inn.gd). No timer state to read; nothing to display.
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 18:42:32-06:00 QA). Lock released: never taken.
+Also committed: the six untracked renders/u293_* PNGs (U293 evidence, left over from the prior firing).
+Candidate not taken (not in plan, W2 is 60 commits behind laptop and lacks bank.gd/inn.gd): bank balance on the spotlight hero card, read straight from h["bank"].
+Mr. E decision: (1) want a per-viewer bank line on the spotlight card? Bank is per-viewer, there is no town-wide total to put on the band. (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).
+
+
+## U297 STAND-DOWN 2026-12-02T21:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ fc2682ab, S273 errand_accept): scripts/dropbag.gd still does NOT exist (state layer has bank/inn/daily/starter_kit/errand only; dropbag icons exist, no engine). No timer state to read; nothing to display.
+Town-level progression display (standing order 1) is already shipped (U217/U253/U275/U293 town band: LV plate, 12-tier bar, "n to LV x", tier chips).
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 21:32 -0600 S273). Lock released: never taken.
+Candidates not taken (not in plan): bank balance / inn room / daily streak chip on the spotlight card (all per-viewer state, no town-wide value for the band).
+Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero card now, ahead of dropbag? (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).

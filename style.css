@@ -3474,3 +3474,19 @@ html.watch .ency-lack { color: #c05a4a; }
 :root[data-theme="dark"] .starter-card{border-color:rgba(233,214,168,.12);background:rgba(233,214,168,.03)}
 :root[data-theme="dark"] .starter-given{color:var(--gold-lt,#c9a74e)}
 :root[data-theme="dark"] .starter-done .starter-step-status{color:#7ac87a}
+
+/* ================================================================ H125: GOLD SINKS panel */
+.gs-card { padding: .75rem 1rem; }
+.gs-sub { font-style: italic; margin-top: .15rem; }
+.gs-purse { margin: .75rem 0 .5rem; padding: .5rem .75rem; border-radius: .35rem; background: var(--card-bg, rgba(0,0,0,.12)); }
+.gs-gold { font-size: 1.1rem; font-weight: 600; color: var(--accent-gold, #c9a84c); }
+.gs-costs { margin-top: .75rem; }
+.gs-cost-list { list-style: none; padding: 0; margin: .35rem 0 0; display: grid; gap: .45rem; }
+.gs-row { display: flex; align-items: center; gap: .55rem; padding: .35rem .5rem; border-radius: .3rem; background: var(--card-bg, rgba(0,0,0,.08)); }
+.gs-icon { flex-shrink: 0; image-rendering: pixelated; }
+.gs-info { display: flex; flex-direction: column; gap: .1rem; }
+.gs-cat-name { font-weight: 600; font-size: .92rem; }
+.gs-cat-line { font-size: .85rem; opacity: .82; }
+.gs-tax-note { margin-top: .3rem; font-style: italic; }
+.gs-spent { margin-top: .75rem; padding-top: .5rem; border-top: 1px solid var(--rule, rgba(255,255,255,.08)); }
+.gs-spent-line { font-size: 1rem; font-weight: 600; color: var(--accent-gold, #c9a84c); }

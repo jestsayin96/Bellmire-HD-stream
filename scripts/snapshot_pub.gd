@@ -1023,6 +1023,23 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bet_active"] = false
         row["bet_option"] = ""
         row["bet_amount"] = 0
+    # S286 (additive): retreat stats for the hub Retreat panel.
+    var _rt: Node = town.get_node("Retreat") if town and town.has_node("Retreat") else null
+    if _rt and _rt.has_method("hero_snapshot"):
+        var _rd2: Dictionary = _rt.hero_snapshot(id)
+        row["retreat_in_scar"] = _rd2.get("retreat_in_scar", false)
+        row["retreat_ready"] = _rd2.get("retreat_ready", false)
+        row["retreat_cooldown"] = _rd2.get("retreat_cooldown", 0)
+        row["retreat_cost"] = _rd2.get("retreat_cost", 0)
+        row["retreat_party"] = _rd2.get("retreat_party", "")
+        row["retreat_pending"] = _rd2.get("retreat_pending", false)
+    else:
+        row["retreat_in_scar"] = false
+        row["retreat_ready"] = false
+        row["retreat_cooldown"] = 0
+        row["retreat_cost"] = 0
+        row["retreat_party"] = ""
+        row["retreat_pending"] = false
     # S282 (additive): notification stats for the hub.
     var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
     if _nn:

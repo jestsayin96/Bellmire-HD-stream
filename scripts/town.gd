@@ -382,6 +382,7 @@ var notifications: Node  # Notifications (System 36)
 var training_ground: Node  # Training Ground (System 17)
 var rally: Node  # Rally (System 23)
 var bets: Node  # Spectator Bets (System 31)
+var retreat: Node  # Retreat (System 24)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -628,6 +629,11 @@ func _ready() -> void:
     bets.name = "Bets"
     add_child(bets)
     bets.call_deferred("setup", self)
+    var _RetreatScript = load("res://scripts/retreat.gd")
+    retreat = _RetreatScript.new()
+    retreat.name = "Retreat"
+    add_child(retreat)
+    retreat.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

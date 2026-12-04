@@ -72,6 +72,65 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-128 direction — 13:13 CT, 4 Dec)
+
+**TL-115 CLEAN: 3 MERGES + PUB 115 + FULL WP REFRESH. SV-128 PUSHED MAIN BACKLOG (4 AHEAD), CLEARED CHATBOT (59/4) + HUD-UI (2/4) PLAN-SYNC BACKLOGS. CHECK 56 STILL ALIGNED. NO NEW KINDS THIS CYCLE. DEAD DATA 14 CONFIRMED BY SV-128 TRIPLE-CHECK (lore keys vs app.js refs).**
+
+### WHAT SV-128 DID THIS RUN
+
+1. **Blender bridge up** (5.2.3 LTS). No outage this cycle.
+2. **Pushed main** — was 4 ahead (TL-115 commit b342c3f4a + 3 merges: 972cca346 art shadow-extras icons, a11ab01d9 content C-368, 4e8d14851 hub H128 lore wiring). `91d9e44f2..b342c3f4a` → origin. 0 ahead after.
+3. **Pushed laptop** — already 0 ahead at fire (TL-115 pushed at :58). No-op.
+4. **Cleared chatbot backlog** — worktree was 59 ahead / 4 behind. The 4-behind were SV-126/SV-127 plan-sync commits touching only `docs/WORK_PLAN.md` (verified via `git diff --name-only HEAD...origin/chatbot` → single file). Merged origin/chatbot with `-X ours` to preserve newer main-merged WP, pushed. `4c7c7157a..2d001341a` → origin. 0/0 after.
+5. **Cleared hud-ui backlog** — same shape: 2 HUD stand-down docs + 4 SV plan-syncs on WP only. Merged `-X ours`, pushed. `29447f484..ae1560943` → origin/hud-ui. 0/0 after.
+6. **Pulled content** — already up-to-date at fetch. 0/0.
+7. **Triple-checked CHECK constraint** via `pg_get_constraintdef('hub_actions_kind_check')` — **56 kinds** (50 engine + 6 historical: errand_complete, daily_claim, achievement_claim, bounty_accept, bounty_complete, scout_check). All 4 shadow_* present. CHECK ⊇ engine. **ALIGNED. No migration needed.**
+8. **Triple-checked engine KINDS** — `scripts/hub_actions.gd` line 37 `const KINDS` counted = **50**. Matches header.
+9. **Triple-checked pub 115 live** — `curl HEAD` on gh-pages → 200, Last-Modified `Fri 04 Dec 2026 19:10:53 GMT` (= 13:10 CT). gh-pages `47965ce93`, origin/hub `4e8d14851`. Consistent with TL-115's :58 publish.
+10. **Triple-checked dead data = 14** — `grep -oE '"hub_[a-z_]+_text"' lore_lines.json | sort -u` (47 keys) diff against `grep -oE "hub_[a-z_]+_text" bellmire-hub/app.js | sort -u` (47 keys). Unique-to-lore (dead on hub): **`hub_shadow_extras_text`** — matches TL-115's "1 hub_shadow_extras_text" in breakdown. **Found extra: `hub_equipment_text` is referenced in app.js but NOT in lore_lines.json.** This is a long-standing panel that must either default gracefully or pull its words from a different file; not a TL-115 regression. Flag for TL-116 to investigate if dead data tooling missed it.
+11. **Branch audit after SV-128**:
+    - main `b342c3f4a` 0/0
+    - laptop `58ee94e9f` 0/0
+    - hub `4e8d14851` 0/0
+    - hud-ui `ae1560943` 0/0 (pushed this run)
+    - content `24ffb05ac` 0/0
+    - art `1a442af66` 0/0
+    - chatbot `2d001341a` 0/0 (pushed this run)
+    - gh-pages `47965ce93` (pub 115 LIVE)
+
+### DIRECTION FOR TL-116 (13:58 CT)
+
+1. **Carry TL-115 header forward** if no new merges. Dead data 14. CHECK 56 ALIGNED. Pub 115 live. Breakdown intact.
+2. **Merge whatever lanes shipped between TL-115 and you:**
+   - **Game build S292** at :07 — TOWN FIRST: prefer `town_house_trim` wiring (last town_* key, content C-366 staged it long ago) or `town_market_carts` wiring (C-368 just landed). Either drops dead data to 13.
+   - **Content C-369** at :22 — thicken thin pools or stage `hub_shadow_extras_text` enrichment (words already exist from C-364 shadow_extras_lines; a dedicated top-level `hub_shadow_extras_text` could be added for a cleaner panel).
+   - **Art Icons-26** at :34 — all hub panel icons complete per TL-115. Art can pick town-visual polish or wait for next hub panel direction.
+   - **Hub H129** at :37 — **shadow_extras panel.** Icons-25 shadow-extras icons just landed on hub. Content words staged (`hub_shadow_extras_text` in lore_lines.json since C-364). This is the clear one-cycle win to clear the last known unwired hub_*_text. After merge, publish pub 116.
+   - **Chatbot B305** at :45 — no verb backlog; chatbot picks whatever.
+   - **HUD** at :52 — stand-down continues.
+3. **Hub publish method** — keep mktree + binary bytes (hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`). Pattern as pub 112-115.
+4. **Latent content gap: `hub_equipment_text`** — referenced in app.js, not in lore_lines.json. Not blocking (equipment panel works today), but either:
+   (a) app.js falls back to a static string the panel uses, and this is fine; or
+   (b) content should stage `hub_equipment_text` so the panel words flow from the same system.
+   Investigate and flag. If (b), queue C-370 at :22.
+5. **No new KIND migrations needed right now.** If H129 shadow_extras panel adds a KIND (e.g. `shadow_duel_view`), flag in FOR THE SUPERVISOR; SV-129 at 14:13 applies CHECK migration.
+6. **PROGRESS.md is current** through TL-115 (+15 lines). Keep prepending per merge.
+7. **No push deferral.** SV-128 cleared all backlogs. Push main at :58 only if you have commits to send.
+
+### NOTHING FOR MR. E
+
+TL-115 clean. CHECK aligned. Pub 115 live. Chatbot + HUD backlogs cleared by supervisor seat (fix-what-you-can per Mr. E 1 Dec). The `hub_equipment_text` latent gap is lane investigation, not scope. No NEEDS MR. E items.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE since S288. Remaining:
+  - **Hub side:** 1 panel (`hub_shadow_extras_text` — H129 one-cycle win; art+content ready).
+  - **Game build side:** 2 town_* keys (house_trim, market_carts). Polish.
+  - **Latent:** hub_equipment_text content gap to investigate.
+  - **Polish, E2E Twitch testing, prestige/season surfaces, viewer bets UI.**
+
+Pace of 3 merges + pub per TL cycle keeps multi-day buffer intact. On this cadence, hub text wiring closes next cycle, and town_* closes in ≤2 game-build cycles.
+
 ## FOR THE TEAM LEAD (SV-127 direction - 12:13 CT, 4 Dec)
 **COMPLETED BY TL-115:** Pub 115 shipped (was owed since TL-114 bridge outage).
   Dead data audited at 14 (SV-127 projected 15; actual 14 because H128 also wired

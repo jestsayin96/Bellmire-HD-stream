@@ -1,0 +1,66 @@
+{
+ "rep_stranger": {
+  "name": "Standing: Stranger, Door Shut",
+  "group": "reputation",
+  "rarity": "common",
+  "opaque": 0.313,
+  "span": 0.688,
+  "subject_frac": 0.246
+ },
+ "rep_known": {
+  "name": "Standing: Known, Door Ajar",
+  "group": "reputation",
+  "rarity": "common",
+  "opaque": 0.313,
+  "span": 0.688,
+  "subject_frac": 0.247
+ },
+ "rep_friendly": {
+  "name": "Standing: Friendly, Loaf on the Step",
+  "group": "reputation",
+  "rarity": "uncommon",
+  "opaque": 0.292,
+  "span": 0.648,
+  "subject_frac": 0.253
+ },
+ "rep_trusted": {
+  "name": "Standing: Trusted, Key on the Peg",
+  "group": "reputation",
+  "rarity": "uncommon",
+  "opaque": 0.304,
+  "span": 0.664,
+  "subject_frac": 0.25
+ },
+ "rep_valued": {
+  "name": "Standing: Valued, Cup at the Hearth",
+  "group": "reputation",
+  "rarity": "rare",
+  "opaque": 0.292,
+  "span": 0.648,
+  "subject_frac": 0.267
+ },
+ "rep_cold": {
+  "name": "Standing: Cold, Ash and Shutters",
+  "group": "reputation",
+  "rarity": "common",
+  "opaque": 0.328,
+  "span": 0.688,
+  "subject_frac": 0.284
+ },
+ "rep_hostile": {
+  "name": "Standing: Hostile, Door Barred",
+  "group": "reputation",
+  "rarity": "uncommon",
+  "opaque": 0.313,
+  "span": 0.688,
+  "subject_frac": 0.246
+ },
+ "rep_perk": {
+  "name": "Standing: What Good Name Buys",
+  "group": "reputation",
+  "rarity": "rare",
+  "opaque": 0.191,
+  "span": 0.82,
+  "subject_frac": 0.173
+ }
+}

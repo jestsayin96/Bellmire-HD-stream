@@ -3051,3 +3051,26 @@ html.watch .bets-won { color: var(--teal, #3aa6a0); }
 html.watch .retreat-card { border-color: rgba(233,214,168,.12); }
 html.watch .retreat-ready { color: var(--teal, #3aa6a0); }
 html.watch .retreat-cd { color: var(--gold-lt, #c9a74e); }
+
+/* ---- H110: Errand / Jobs panel (System 15) ---- */
+.errand-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.errand-current { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--teal-ink, #1f6f6a); border-radius: 5px; background: var(--parch-dk, rgba(90,60,28,.06)); }
+.errand-board { margin: 8px 0; }
+.errand-list { list-style: none; padding: 0; margin: 4px 0; }
+.errand-row { padding: 6px 8px; margin: 3px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.errand-row:last-child { border-bottom: none; }
+.errand-title { font-weight: 600; font-size: .93rem; }
+.errand-giver { font-size: .88rem; color: var(--ink-soft); }
+.errand-pay { font-size: .88rem; color: var(--gold-dk, #8a5a0a); font-weight: 600; }
+.errand-kind { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.errand-progress { font-size: .93rem; font-weight: 600; color: var(--teal-ink, #1f6f6a); margin: 4px 0; }
+.errand-done { font-weight: 600; color: var(--teal-ink, #1f6f6a); }
+.errand-total { margin-top: 6px; font-weight: 600; }
+.errand-take { font-size: .82rem; padding: 2px 10px; margin-left: auto; }
+
+html.watch .errand-card { border-color: rgba(233,214,168,.12); }
+html.watch .errand-current { border-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.08); }
+html.watch .errand-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .errand-progress { color: var(--teal, #3aa6a0); }
+html.watch .errand-done { color: var(--teal, #3aa6a0); }
+html.watch .errand-pay { color: var(--gold-lt, #c9a74e); }

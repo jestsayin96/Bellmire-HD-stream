@@ -1,3 +1,68 @@
+## TL-108 — 3 merges + hub publish 109 — 2026-12-04 05:58 CT
+
+Three merges to main:
+- S286 (laptop): retreat engine foundation (System 24) — retreat.gd 173 lines,
+  COOLDOWN=300s, COST_PER_FLOOR=5g, MIN_FLOOR=2, request/cancel/status +
+  pop_pending() for delve integration. hub_actions.gd KINDS 37->40
+  (+retreat, +retreat_cancel, +retreat_status). snapshot_pub.gd +17 lines
+  (6 retreat fields). delve.gd +20 lines (_floor_decision retreat hook).
+  town.gd +6 lines retreat node wiring.
+- H121 (hub): encyclopedia panel — paintEncyclopedia() with ENCY_TEXT from
+  hub_encyclopedia_text (36 keys), sub-tabs Drops/Materials/Recipes,
+  search bar, filter All/Known/Unknown, detail overlay. app.js +228 lines,
+  index.html +10, style.css +27. 21 el() calls, 0 innerHTML. Security PASS.
+  NOTE: "encyclopedia" NOT in TABS whitelist (35 tabs) — flagged for hub lane.
+- Art Icons-18 (art): 8 icons — retreat_horn/rearguard/rout/safe (retreat),
+  shadow_hall_1/2/3/job (shadow). 128px, wear-tracks-state pattern.
+
+Hub publish 109 (gh-pages): encyclopedia panel live, 7-entry mktree,
+  curl verified root+app.js+style.css+og.png all 200 OK.
+Dead data 23 (was 23 at TL-107; C-361 +notification_lines, H121 -encyclopedia, net 0).
+  Breakdown: 7 hub_*_text (viewershop, reputation, specialize, gold_sinks,
+  starter, fishing, lore) + 9 town_* + 3 core + 3 content + 1 strains._gating.
+KINDS 40 (was 37; +retreat, +retreat_cancel, +retreat_status).
+CHECK 43 (SV-120). Migration 43->46 owed for 3 retreat kinds — flagged for supervisor.
+Plan synced to all 7 branches.
+
+## TL-101 — 3 merges + hub publish 102 — 2026-12-03 23:58 CT
+
+Three merges to main:
+- B298 (chatbot): hub-router stub rewords — store/take/upgrade in commands.json,
+  chatcmd.gd HUB_ROUTE, COMMANDS.md. 48 commands unchanged.
+- H114 (hub): commands panel — CMD_TEXT from LORE_FROZEN.hub_commands_text,
+  CMD_GROUPS (48 commands / 7 groups), renderCommands() with search/filter/copy,
+  el()-only DOM (1349 el(), 31 innerHTML page-owned). app.js v58, style.css v45.
+  Security gate PASS.
+- U302 (hud-ui): dropbag chip fix staged — HUD_GATE_U302.md stand-down log +
+  _u302_bags.gd test harness. Patch ready, needs Godot verify.
+
+Hub publish 102 (gh-pages 50d270c9d): commands panel live, 7-entry mktree,
+  curl verified root+app.js+style.css+og.png all 200 OK.
+Dead data 26 (was 27; H114 wired hub_commands_text, -1).
+
+
+- S279 (2026-12-03T22:32:48-06:00) — crafting system foundation (System 26): crafting.gd 127 lines, wraps forge/armoury/brew/oil/repair, 7 craft stats per hero, hub_actions craft kind (22nd), all 5 gates pass, commit 870902480
+## D-S278 — Achievements (System 32) foundation — 2026-12-03 21:17 CT
+
+**New file: `scripts/achievements.gd`** (165 lines, class Achievements)
+
+- 14 deed definitions: daily check-in (4), errands (3), prestige (3),
+  morality (2), shadow hall (1), hidden (1).
+- Per-hero tracking in `h["deeds"]` dict (deed_id -> earned timestamp).
+- Auto-scan `check_all(user_id)`: compares hero stats to thresholds,
+  awards newly-met deeds. Called every snapshot cycle.
+- Title system: deeds can unlock wearable titles; `set_title()` / `available_titles()`.
+- Recent deeds list (`h["deeds_recent"]`, last 5) for hub panel.
+- `hero_snapshot()` + `deed_progress()` helpers for snapshot_pub.gd.
+
+**Wiring:**
+- `town.gd`: +1 var declaration, +5 lines setup (load + add_child pattern).
+- `snapshot_pub.gd`: +14 lines — calls `check_all()` then publishes
+  `deeds_earned`, `deeds_total`, `title`, `deeds_recent` per hero.
+
+**Gate:** Parse 0 errors (RC 0). TWITCH_PARSE OK (8 checks).
+  offfloor/townwalk timed out on material loading (no errors, same as S277).
+
 # Build Progress
 
 D-S276: morality + shadow hall foundation (System 44)
@@ -9,3 +74,68 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: _sheet() publishes morality, alignment, shadow_hall,
     jailed fields to hub profile.
   - Parse: 0 errors. Gate: clean headless.
+
+- **D281 — System 28 (Bounty Board) engine foundation** (4 Dec 2026)
+  - bounty.gd: 200-line foundation. 13-entry CATALOGUE across combat,
+    delving, errands, crafting, scouting, daily. Daily rotating board of 4
+    via Fisher-Yates with day seed. accept(), check(), claim(), abandon().
+    Per-hero tracking: bounty_active, bounty_at, bounty_base, bounty_target,
+    bounty_progress, bounty_total, bounty_last_claim. hero_snapshot() exports
+    6 fields; board_snapshot() returns today's 4 entries.
+  - town.gd: wired var bounty: Node, node setup after scout.
+  - hub_actions.gd: 4 KINDS (bounty, bounty_check, bounty_claim,
+    bounty_abandon), translate() + decide() dispatch.
+  - snapshot_pub.gd: 6 per-hero bounty fields + bounty_board global block.
+  - Parse: 0 errors. Gates: offfloor 0/2247, twitch OK, townwalk runs,
+    delve OK.
+
+- **D282 — System 36 (Hub Notifications) engine foundation** (4 Dec 2026)
+  - notifications.gd: 125-line foundation. 15 notification types (level_up,
+    item_found, death, achievement, bounty_done, bounty_failed, scout_done,
+    craft_done, gold_earned, party_change, raid_survived, season_reward,
+    quest_done, errand_done, general). push() / push_uid() append timestamped
+    notes per hero (MAX_NOTES=50). mark_read() / mark_read_before() clear
+    unread. hero_snapshot() exports notify_unread, notify_total, notify_recent
+    (last 20). hub_mark_read() action-queue endpoint.
+  - town.gd: wired var notifications: Node, node setup after bounty.
+  - hub_actions.gd: 1 KIND (notify_read), translate() + decide() dispatch.
+  - snapshot_pub.gd: 3 per-hero notification fields (notify_unread,
+    notify_total, notify_recent).
+  - Parse: 0 errors. Gates: offfloor 0, twitch OK, townwalk runs, delve OK.
+- **C-358 — bounty board words (System 28)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `bounty_board` (panel, tiers, stat_labels, game_lines, entries x13 keyed by bounty.gd CATALOGUE id; names match exactly) + `_note_c358`. 216 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale (C-357 already landed), so took the next gap.
+
+- **TL-104 — Five merges, hub publish 105, dead data 25** (4 Dec 2026 01:58 CT)
+  - Merged: laptop S282 (notifications.gd System 36, 125-line foundation, 15 types,
+    KINDS 28 notify_read, 3 snapshot fields), hub H117 (dice table panel 33 keys,
+    0 innerHTML 26 el 12 clean), content C-358 (bounty_board lore System 28 catalogue),
+    art notification icons (15 type PNGs), hud-ui U303 verify (season chip fit renders).
+  - Dead data: 25 (was 26; H117 wired hub_dice_text -1, C-358 bounty_board false-positive
+    +0 — string exists as snapshot field name). 11 hub + 9 town + 2 alt + 1 dye + 2 C-357.
+  - PROGRESS.md assert: +16/-0. Plan synced 7/7.
+- **D-S285 — spectator bets foundation (System 31)** (4 Dec 2026, game build)
+  - bets.gd: new 127-line foundation for spectator betting. MIN_BET=5,
+    MAX_BET=500, HOUSE_CUT=0.05, ROUND_TIMEOUT=300s, COOLDOWN=30s.
+    open_round(), place_bet(), resolve(), check_bets(), hero_snapshot(),
+    snapshot_data(), _process() timeout, _timeout() refund. Dict-based
+    state: active["bets"], active["pool"], active["topic"].
+  - town.gd: wired var bets: Node, node setup after training_ground.
+  - hub_actions.gd: 2 KINDs (bet_place, bet_check), translate() + decide() dispatch.
+  - snapshot_pub.gd: 1 global field (bet_round), 3 per-hero fields
+    (bet_active, bet_option, bet_amount).
+  - Parse: 0 errors. Gates: hub_actions 0, delve OK.
+- **D-S286 — retreat engine foundation (System 24)** (4 Dec 2026, game build)
+  - retreat.gd: new 173-line foundation for viewer-requested retreat. COOLDOWN=300s,
+    COST_PER_FLOOR=5g, MIN_FLOOR=2. request(), cancel(), status(), pop_pending(),
+    hero_snapshot(). Dict-based state: _state[uid] = {pending, last_request, floor_at}.
+    Checks chat.away for scar presence, reads delve.floor_no for cost calc.
+  - town.gd: wired var retreat: Node, node setup after bets.
+  - hub_actions.gd: 3 KINDs (retreat, retreat_cancel, retreat_status), translate() +
+    decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 6 per-hero fields (retreat_in_scar, retreat_ready,
+    retreat_cooldown, retreat_cost, retreat_party, retreat_pending).
+  - delve.gd: _floor_decision() checks retreat.pop_pending() before auto oil/HP logic.
+    Viewer retreat honored between floors, says "[name] calls the retreat".
+  - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK.
+- **C-361 — spectator bet words (System 31)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 223 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.

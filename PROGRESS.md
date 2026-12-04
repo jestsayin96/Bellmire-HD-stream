@@ -29271,3 +29271,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   1 strains._gating + 1 town_scaffolds.
 **PROGRESS.md conflict (content merge):** kept both sides, stripped 3 marker lines exactly.
 **All missing systems remain DONE.**
+
+---
+## C-365 — 09:24 CT, 4 Dec 2026 — hub_shadow_extras_text
+**TAKE THIS NEXT gave:** C-365 (pre-stage words for specialize, gold_sinks, fishing, lore). Stale: all four hub_*_text keys already exist (32/36/51/24 keys). Miniboss roster is full (70 of 70 in by_key). Took the real gap: hub words for the System 43 shadow extras panel (duel, confiscate, jobs), which hub_shadow_text does not cover.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** hub_shadow_extras_text (title, duel/steal/jobs sections, four job names keyed to shadow_hall.gd JOB_NAMES, replies, errors), _note_c365. Tokens {name} {target} {gold} {n} {secs} {job}.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (needs a hub shadow-extras panel; engine kinds shadow_duel, shadow_confiscate, shadow_job, shadow_status).

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cjndnim0ygdfo"
-path="res://.godot/imported/gloock-latin-ext-400.woff2-7dcbf26dced7d605b3f5cc839ee5d01c.fontdata"
+path="res://.godot/imported/gloock-latin-ext-400.woff2-5590e0b32e94d401210f4137b2160485.fontdata"
 
 [deps]
 
-source_file="res://web/fonts/gloock-latin-ext-400.woff2"
-dest_files=["res://.godot/imported/gloock-latin-ext-400.woff2-7dcbf26dced7d605b3f5cc839ee5d01c.fontdata"]
+source_file="res://fonts/gloock-latin-ext-400.woff2"
+dest_files=["res://.godot/imported/gloock-latin-ext-400.woff2-5590e0b32e94d401210f4137b2160485.fontdata"]
 
 [params]
 

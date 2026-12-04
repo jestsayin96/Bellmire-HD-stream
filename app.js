@@ -5577,6 +5577,8 @@ const RET_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_retreat_text && typeof LORE_FRO
 const ERRAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_errand_text && typeof LORE_FROZEN.hub_errand_text === "object") ? LORE_FROZEN.hub_errand_text : {};
 // H111: C-342 text dict (hub_achievements_text) for the Deeds panel (System 32).
 const DEEDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_achievements_text && typeof LORE_FROZEN.hub_achievements_text === "object") ? LORE_FROZEN.hub_achievements_text : {};
+// H112: C-342 text dict (hub_bounty_text) for the Bounty Board panel (System 28).
+const BOUNTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bounty_text && typeof LORE_FROZEN.hub_bounty_text === "object") ? LORE_FROZEN.hub_bounty_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6044,7 +6046,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8226,7 +8228,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9058,6 +9060,104 @@ function finderOpen(r) {
   }
 
 
+  // H112: Bounty Board panel (System 28). Read-only until engine System 28 lands.
+  // No new hub_actions kind. Data from snapshot (town bounty_board + hero bounty fields).
+  // BOUNTY_TEXT from hub_bounty_text (C-342). All DOM through el() — no innerHTML.
+  const bountyRoot = $("bountyBody"), bountyStat = $("bountyStatus");
+  function paintBounty() {
+    if (!bountyRoot) return;
+    bountyRoot.replaceChildren();
+    if (authOn === null && !session) { bountyRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      bountyRoot.append(el("p", "", BOUNTY_TEXT.sign_in || "Sign in to read the bounties"));
+      if (authOn === false) { bountyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      bountyRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    bountyRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "bounty-card");
+    card.append(el("h3", "room-h", BOUNTY_TEXT.title || "Bounty board"));
+    card.append(el("p", "note", BOUNTY_TEXT.intro || "A bounty is a price on a head. Whoever brings it down collects."));
+    if (!h) {
+      card.append(el("p", "note", BOUNTY_TEXT.unpublished || "The board has not reported in yet."));
+      bountyRoot.append(card);
+      return;
+    }
+    // Open bounties from town snapshot
+    const t = last;
+    const board = (t && t.bounty_board && typeof t.bounty_board === "object") ? t.bounty_board : null;
+    const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
+    const openCard = el("div", "bounty-open");
+    openCard.append(el("h4", "room-h", BOUNTY_TEXT.open || "Open bounties"));
+    if (posted.length === 0) {
+      openCard.append(el("p", "note", BOUNTY_TEXT.open_empty || "No bounties are posted."));
+    } else {
+      const ul = el("ul", "room-list bounty-list");
+      posted.slice(0, 15).forEach(function(bounty) {
+        if (!bounty || typeof bounty !== "object") return;
+        const target = bounty.target ? clean(String(bounty.target), 40) : "???";
+        const where = bounty.where ? clean(String(bounty.where), 40) : "";
+        const reward = bounty.reward != null ? clean(String(bounty.reward), 20) : "";
+        const poster = bounty.posted_by ? clean(String(bounty.posted_by), 40) : "";
+        const expires = bounty.expires ? clean(String(bounty.expires), 30) : "";
+        const status = bounty.status ? clean(String(bounty.status), 20) : "open";
+        const claimed = bounty.claimed_by ? clean(String(bounty.claimed_by), 40) : "";
+        const li = el("li", "room-row bounty-row");
+        li.setAttribute("aria-label", (BOUNTY_TEXT.aria_bounty || "Bounty on {name}, {gold} gold").replace("{name}", target).replace("{gold}", reward));
+        li.append(el("b", "bounty-target", (BOUNTY_TEXT.target || "Target: {name}").replace("{name}", target)));
+        if (where) li.append(el("span", "bounty-where note", " " + (BOUNTY_TEXT.where || "Last seen: {place}").replace("{place}", where)));
+        if (reward) li.append(el("span", "bounty-reward", " " + (BOUNTY_TEXT.reward || "Reward: {gold} gold").replace("{gold}", reward)));
+        if (poster) li.append(el("span", "bounty-poster note", " " + (BOUNTY_TEXT.posted_by || "Posted by {name}").replace("{name}", poster)));
+        if (expires) li.append(el("span", "bounty-expires note", " " + (BOUNTY_TEXT.expires || "Stands for {time}.").replace("{time}", expires)));
+        // Status badge
+        const statusKey = "status_" + status;
+        const statusLabel = BOUNTY_TEXT[statusKey] || status;
+        const badge = el("span", "bounty-status tag", statusLabel);
+        if (status === "claimed" && claimed) {
+          li.append(el("span", "bounty-claimed note", " " + (BOUNTY_TEXT.claimed_by || "Claimed by {name}").replace("{name}", claimed)));
+        }
+        li.append(badge);
+        ul.append(li);
+      });
+      openCard.append(ul);
+    }
+    card.append(openCard);
+    // Post note (read-only reminder — no post action until engine System 28 lands)
+    card.append(el("p", "note bounty-post-note", BOUNTY_TEXT.post_note || "The reward leaves your purse when you post. It is paid out when the target falls."));
+    // History from hero snapshot
+    const heroHistory = (h.bounties && Array.isArray(h.bounties)) ? h.bounties : null;
+    if (heroHistory != null) {
+      const histCard = el("div", "bounty-history");
+      histCard.append(el("h4", "room-h", BOUNTY_TEXT.history || "Recent bounties"));
+      if (heroHistory.length === 0) {
+        histCard.append(el("p", "note", BOUNTY_TEXT.history_empty || "No bounties yet."));
+      } else {
+        const hul = el("ul", "room-list bounty-list");
+        heroHistory.slice(0, 10).forEach(function(b) {
+          if (!b || typeof b !== "object") return;
+          const bTarget = b.target ? clean(String(b.target), 40) : "???";
+          const bReward = b.reward != null ? clean(String(b.reward), 20) : "";
+          const bStatus = b.status ? clean(String(b.status), 20) : "";
+          const li = el("li", "room-row bounty-row bounty-hist-row");
+          li.append(el("b", "bounty-target", bTarget));
+          if (bReward) li.append(el("span", "bounty-reward", " " + (BOUNTY_TEXT.reward || "Reward: {gold} gold").replace("{gold}", bReward)));
+          if (bStatus) {
+            const sKey = "status_" + bStatus;
+            li.append(el("span", "bounty-status tag", BOUNTY_TEXT[sKey] || bStatus));
+          }
+          hul.append(li);
+        });
+        histCard.append(hul);
+      }
+      card.append(histCard);
+    }
+    bountyRoot.append(card);
+  }
+
+
   // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
@@ -9201,5 +9301,6 @@ function finderOpen(r) {
   if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
   if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
   if ($("deeds")) new MutationObserver(sync).observe($("deeds"), { attributes: true, attributeFilter: ["class"] });
+  if ($("bounty")) new MutationObserver(sync).observe($("bounty"), { attributes: true, attributeFilter: ["class"] });
 
 })();

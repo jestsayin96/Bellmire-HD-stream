@@ -3102,4 +3102,27 @@ html.watch .deeds-title-line { color: var(--gold-lt, #c9a74e); }
 html.watch .deeds-row { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .deed-earned .deed-badge { color: var(--teal, #3aa6a0); border-color: var(--teal, #3aa6a0); }
 html.watch .deeds-recent { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+/* H112: Bounty Board panel (System 28) */
+.bounty-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.bounty-open { margin: 8px 0; }
+.bounty-list { list-style: none; padding: 0; margin: 4px 0; }
+.bounty-row { padding: 6px 8px; margin: 3px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bounty-row:last-child { border-bottom: none; }
+.bounty-target { font-weight: 600; font-size: .93rem; }
+.bounty-where { font-size: .88rem; }
+.bounty-reward { font-size: .88rem; color: var(--gold-dk, #8a5a0a); font-weight: 600; }
+.bounty-poster { font-size: .85rem; }
+.bounty-expires { font-size: .85rem; color: var(--ink-soft); }
+.bounty-status { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; margin-left: auto; }
+.bounty-claimed { font-size: .85rem; color: var(--ink-soft); }
+.bounty-post-note { font-style: italic; margin: 8px 0; }
+.bounty-history { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--gold-dk, #8a5a0a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.bounty-hist-row { border-bottom: none; }
+#bountyStatus { color: var(--ink); font-style: normal; }
+
+html.watch .bounty-card { border-color: rgba(233,214,168,.12); }
+html.watch .bounty-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .bounty-reward { color: var(--gold-lt, #c9a74e); }
+html.watch .bounty-history { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
+
 

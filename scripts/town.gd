@@ -373,6 +373,7 @@ var daily: Daily
 var errand: Errand
 var dropbag: Dropbag
 var morality: Morality
+var season: Node  # Season (System 30)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -579,6 +580,11 @@ func _ready() -> void:
     morality.name = "Morality"
     add_child(morality)
     morality.call_deferred("setup", self)
+    var _SeasonScript = load("res://scripts/season.gd")
+    season = _SeasonScript.new()
+    season.name = "Season"
+    add_child(season)
+    season.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

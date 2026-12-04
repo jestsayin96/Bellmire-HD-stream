@@ -151,7 +151,9 @@ static func chip() -> StyleBoxFlat:
 ## files read these and carry no literal colour, size or radius of their own.
 ## Sizes are 1080p pixels (run them through px()).
 ## TYPE SCALE (named roles). Floor: nothing a viewer must read is under T_CAPTION.
-const T_WORDMARK := 46     # the Chronicle wordmark / a spotlight card title (Gloock)
+const T_WORDMARK := 46     # the Chronicle wordmark ONLY (banner text, OK large). U300: no other element reads this.
+const T_PANE_LABEL := 26   # U300: spotlight lane titles - DIRECTOR / BITS / SUBSCRIBER / CHANNEL POINTS - and a Chronicle card title
+const T_PANE_SUBHEAD := 19 # U300: one step down - "Now watching: <subject>" and the Chronicle card sub line
 const T_SECTION := 30      # a panel title
 const T_BODY := 26         # body copy on a panel
 const T_CHRONICLE := 21    # Chronicle body (Mr. E approved, L61)

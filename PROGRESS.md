@@ -28,6 +28,13 @@
 
 ---
 ---
+## C-368 — 12:40 CT, 4 Dec 2026 — town market carts
+**TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: C-367 already shipped as miniboss lines, and hub_specialize_text and hub_lore_text both exist. Took backlog 1 (town first).
+**Added:** `town_market_carts` in lore_lines.json, 3 tiers (The Handcart / The Road Stalls / The Market Road), each with name, crier and plaque, keyed to tier_levels 1/5/9. Covers the S265 `_market_carts` props in growth.gd, the last town prop with no lines. Plus `_note_c368`.
+**Checks:** all five data files parse; 234 pre-existing keys equal; the file diff is additive except the comma on the previous last line.
+**New data file:** none.
+**Code wiring implied:** add "town_market_carts" to `_FEATURE_KEYS` in growth.gd (same shape as town_street_lanterns). Dead until then, on purpose. Dead data +1.
+
 ## TL-113 (TEAM LEAD, 4 Dec 2026 10:58 CT)
 - Three merges into main: laptop S290 (town visual feature crier text
   wiring, +86/-0 in growth.gd), content C-366 (town_house_trim lore,

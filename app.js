@@ -5686,6 +5686,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const GUILD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_guild_text && typeof LORE_FROZEN.hub_guild_text === "object") ? LORE_FROZEN.hub_guild_text : {};
     // H119: text dict (hub_prestige_text) for the Prestige panel.
     const PRES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_prestige_text && typeof LORE_FROZEN.hub_prestige_text === "object") ? LORE_FROZEN.hub_prestige_text : {};
+    // H120: text dict (hub_shadow_text) for the Shadow Hall panel.
+    const SHADOW_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_text && typeof LORE_FROZEN.hub_shadow_text === "object") ? LORE_FROZEN.hub_shadow_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6153,7 +6155,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8335,7 +8337,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10019,6 +10021,118 @@ function finderOpen(r) {
     card.append(el("p", "note pres-pending", PRES_TEXT.pending || "Sent. The registrar will note it when the game next checks in."));
 
     presRoot.append(card);
+  }
+
+  // H120: Shadow Hall panel (System 44 morality engine). Dedicated view of the
+  // hall, dark work board, jail status, and morality standing. Read-only until
+  // shadow_join/shadow_leave/shadow_take hub_actions kinds land in the engine.
+  // SHADOW_TEXT from hub_shadow_text (40 keys). All DOM through el() — no innerHTML.
+  const shadowRoot = $("shadowBody"), shadowStat = $("shadowStatus");
+  function paintShadow() {
+    if (!shadowRoot) return;
+    shadowRoot.replaceChildren();
+    if (authOn === null && !session) { shadowRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      shadowRoot.append(el("p", "", SHADOW_TEXT.sign_in || "Sign in to see the hall"));
+      if (authOn === false) { shadowRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      shadowRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    shadowRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "shadow-card hub-card");
+    card.append(el("h3", "room-h", SHADOW_TEXT.title || "The Shadow Hall"));
+    card.append(el("p", "note", SHADOW_TEXT.intro || "A second hall for those who take the dark work. The town does not speak of it, and those inside keep their own counsel."));
+    if (!h) {
+      card.append(el("p", "note", SHADOW_TEXT.unpublished || "The hall has not reported in yet."));
+      shadowRoot.append(card);
+      return;
+    }
+
+    // --- MEMBERSHIP section ---
+    var memDiv = el("div", "shadow-member");
+    var inHall = !!h.shadow_hall;
+    if (inHall) {
+      memDiv.append(el("p", "shadow-member-line shadow-in", SHADOW_TEXT.member || "You are in the Shadow Hall."));
+    } else {
+      memDiv.append(el("p", "shadow-member-line", SHADOW_TEXT.member_none || "You are not in the Shadow Hall."));
+    }
+    card.append(memDiv);
+
+    // --- WHERE YOU STAND section ---
+    var standDiv = el("div", "shadow-standing");
+    standDiv.append(el("h4", "room-h", SHADOW_TEXT.standing_title || "Where you stand"));
+    var rawAlign = h.alignment != null ? String(h.alignment).toLowerCase() : "";
+    if (rawAlign === "shadow" || rawAlign === "shady") {
+      standDiv.append(el("p", "shadow-stand-line shadow-dark", SHADOW_TEXT.standing_dark || "The town knows you by your deeds."));
+    } else if (rawAlign === "neutral") {
+      standDiv.append(el("p", "shadow-stand-line shadow-grey", SHADOW_TEXT.standing_grey || "The town is unsure of you."));
+    } else {
+      standDiv.append(el("p", "shadow-stand-line shadow-light", SHADOW_TEXT.standing_light || "The town knows you as honest."));
+    }
+    var rawScore = h.morality != null ? h.morality : null;
+    if (rawScore != null && Number.isFinite(+rawScore)) {
+      standDiv.append(el("p", "note", (SHADOW_TEXT.morality_line || "Name in the town: {n}").replace("{n}", clean(String(+rawScore), 10))));
+    }
+    standDiv.append(el("p", "note", SHADOW_TEXT.morality_note || "Honest work raises it. Dark work lowers it. The town keeps count."));
+    card.append(standDiv);
+
+    // --- HALL LEVEL section ---
+    var hallDiv = el("div", "shadow-hall-info");
+    var hallLvl = h.shadow_hall_level != null ? h.shadow_hall_level : null;
+    if (hallLvl != null && Number.isFinite(+hallLvl)) {
+      hallDiv.append(el("p", "", (SHADOW_TEXT.hall_level || "The hall is level {level}.").replace("{level}", clean(String(+hallLvl), 10))));
+    }
+    hallDiv.append(el("p", "note", SHADOW_TEXT.hall_grow || "The hall grows as its members do."));
+    hallDiv.append(el("p", "note", SHADOW_TEXT.hall_note || "What the hall takes, the town may take back."));
+    card.append(hallDiv);
+
+    // --- DARK BOARD section ---
+    var boardDiv = el("div", "shadow-board");
+    boardDiv.append(el("h4", "room-h", SHADOW_TEXT.board_title || "The dark board"));
+    var darkBoard = (h.shadow_board && Array.isArray(h.shadow_board)) ? h.shadow_board : [];
+    if (darkBoard.length === 0) {
+      boardDiv.append(el("p", "note", SHADOW_TEXT.board_empty || "No dark work is posted."));
+    } else {
+      var boardList = el("ul", "room-list shadow-board-list");
+      darkBoard.slice(0, 10).forEach(function(job) {
+        if (!job || typeof job !== "object") return;
+        var li = el("li", "room-row shadow-job");
+        var jobName = job.name ? clean(String(job.name), 60) : "";
+        var jobLine = el("p", "shadow-job-name", (SHADOW_TEXT.job_line || "{job}").replace("{job}", jobName));
+        jobLine.setAttribute("aria-label", (SHADOW_TEXT.aria_job || "Dark work: {job}").replace("{job}", jobName));
+        li.append(jobLine);
+        if (job.pay != null) {
+          li.append(el("p", "note shadow-job-detail", (SHADOW_TEXT.job_pay || "Pay: {pay}").replace("{pay}", clean(String(job.pay), 20))));
+        }
+        if (job.risk != null) {
+          li.append(el("p", "note shadow-job-detail", (SHADOW_TEXT.job_risk || "Risk: {risk}").replace("{risk}", clean(String(job.risk), 20))));
+        }
+        boardList.append(li);
+      });
+      boardDiv.append(boardList);
+    }
+    card.append(boardDiv);
+
+    // --- JAIL section ---
+    var jailDiv = el("div", "shadow-jail");
+    jailDiv.append(el("h4", "room-h", SHADOW_TEXT.jail_title || "The cells"));
+    var jailed = !!h.jailed;
+    if (jailed) {
+      var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
+      if (jailTime) {
+        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", (SHADOW_TEXT.jail_in || "You are held for {time}.").replace("{time}", jailTime)));
+      } else {
+        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
+      }
+    } else {
+      jailDiv.append(el("p", "shadow-jail-line", SHADOW_TEXT.jail_out || "You are free."));
+    }
+    card.append(jailDiv);
+
+    shadowRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

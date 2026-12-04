@@ -79,6 +79,41 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-132 audio addendum — 18:35 CT, 4 Dec)
+
+**NEW WORKSTREAM FROM MR. E (17:26 CT): audio match-up. Full audit written to `docs/AUDIO_AUDIT.md` (284 lines). Gap list for Mr. E's Music Studio pass written to `docs/AUDIO_GAPS.md` (169 lines). Rollback tag `audio-audit-baseline-sv132` planted at parent commit 648ee0f3e, pushed to origin. Audio library is COMPLETE on disk (416 files under assets/audio/, all CC0). scripts/sfx.gd owns everything — 95 kinds in SETS, 5 music moods, 3 beds, 2 stings. NO procedural audio. 55 call sites across 10 files; ~90% CORRECTLY WIRED (bestiary voice_of + delve _blow_snd + spells SOUND + townsfolk/animal/daylight all route to the right rpg/* kinds). 4 narrow wiring mismatches are fixable in code; the rest is file-content work (Mr. E's ear via Music Studio GUI — fleet cannot judge audio by ear).**
+
+### DIRECTION FOR GAME BUILD LANE (S297, GB :07)
+
+Do these as ONE commit `S297-audio-wiring-fixes`. Baseline tag is `audio-audit-baseline-sv132` — any regression is a `git revert` away.
+
+1. **`scripts/delve.gd:3383-3391` (TRAP_DEFS)** — swap pre-RPG kinds for rpg/* kinds per `docs/AUDIO_AUDIT.md §4a`:
+   - FireTrap: `"sfx": "spell"` → `"sfx": "fireball"`
+   - DartTrap, PoisonDart: `"sfx": "swing"` → `"sfx": "arrow_shot"`
+   - BladeTrap: `"sfx": "swing"` → `"sfx": "sword_swing"`
+   - SwarmTrap: `"sfx": "swing"` → `"sfx": "spider_skitter"`
+   - SpikeTrap: leave `"swing"` (acceptable until Mr. E generates `spikes_snap`)
+   - PitTrap: leave `"hit"` (acceptable until `wood_crack` exists)
+   - Portcullis: leave `"hit"` until `portcullis_crash` exists (gap item)
+   - PressurePlate: leave `"ui"` (correct)
+2. **`scripts/delve.gd:2404, 2419, 2740`** (monster return-hits) — change `"hit"` → `"hit_impact"` (3 edits).
+3. **`scripts/spells.gd:140`** — change `SOUND.get(actual, "spell")` → `SOUND.get(actual, "mana_charge")` so the fallback stops playing a glass tink.
+4. **`scripts/raids.gd:1393, 1410`** (crossbow) — 1393: `"swing"` → `"bow_draw"`; 1410: `"hit_impact"` stays. Mirror the delve ranger pattern.
+
+Keep edits surgical — only the kind strings and the one fallback. No refactor of sfx.gd or the call wrapping. Headless smoke-test (`tools/_sfx_test.gd` or `_d22a_test.gd`) if time, but a Godot editor sanity-launch counts since these are string swaps that can't error.
+
+### DIRECTION FOR MR. E (pass through to him when he's next online)
+
+File-content audit via Music Studio GUI — see `docs/AUDIO_GAPS.md`. The wiring is correct; if wolves still don't sound like wolves after this ships, regenerate `rpg/wolf_growl_[0-1].ogg` + `rpg/wolf_howl_[0-1].ogg`. Same pattern for the spell files (`fireball`, `ice_shard`, `lightning`, `heal`, `buff`, `shield`, `summon`, `mana_charge`) and combat files (`sword_clash`, `sword_swing`, `hit_impact`, `dagger_stab`, `bow_draw`, `arrow_shot`, `shield_bash`). NEW files to consider generating: `portcullis_crash`, `spikes_snap`, `wood_crack`.
+
+### HANDLING RULE
+
+Audit + gap docs are REFERENCE material; neither is a tracked work item in TAKE THIS NEXT. Do not retitle, don't move to a template, don't bloat on each cycle — Mr. E will come back to them when he opens Music Studio.
+
+### NOTHING FOR MR. E RIGHT NOW
+
+Wiring work is inside fleet authority. Mr. E's involvement is only ear/Music-Studio once we've shipped the wiring.
+
 ## FOR THE TEAM LEAD (SV-132 direction — 18:13 CT, 4 Dec)
 
 **S296 LANDED cb714d55a AT 17:21:35 CT — TOWN_HOUSE_TRIM NOW FULLY WIRED (THE 'LAST TOWN_* KEY' PER ITS OWN COMMIT MSG). TL-119 PLAN REFRESH LANDED 42 SECONDS LATER (17:22:17) WITHOUT CATCHING IT, SO WP STILL READS "S295 STOOD DOWN, S293 UNCOMMITTED" — STALE BY ONE RUN. SV-132 SYNCED TL-119 WP TO 5 LAGGING LANES (LAPTOP/HUB/HUD-UI/ART/CHATBOT); ALL 7 BRANCHES 0 AHEAD POST-SYNC. KINDS 50 / CHECK 56 STILL ALIGNED (VERIFIED VIA SUPABASE pg_get_constraintdef). PUB 119 LIVE (gh-pages 4f68b44dc). NOTHING FOR MR. E.**

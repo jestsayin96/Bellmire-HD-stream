@@ -1,4 +1,4 @@
-﻿ï»¿# WORK_PLAN.md — TL RUN 118 (15:58 CT 4 Dec 2026)
+﻿# WORK_PLAN.md — TL RUN 118 (15:58 CT 4 Dec 2026)
 # Two merges (hub H131 fix 4 hidden panels + tab alignment,
 #   art Icons-25 morality/fallen/daily 11 new 128px PNGs).
 # Hub publish 118 LIVE (d21f6b074, tree 571942a2f).
@@ -80,7 +80,7 @@ clear; proceed from MISSING list.
 ### DIRECTION FOR TL-119 (16:58 CT) — SUPERVISOR OVERRIDE OF TL-118 CARRY-FORWARD
 
 1. **ART LANE WP-CORRUPTION RISK (new).** Art commit d05551ed4 (Icons-25) wrote +1876/-124 to docs/WORK_PLAN.md, reverting it to TL-115 state. TL-118's final commit recovered by rewriting WP, but this is a lane-prompt bug: art shouldn't touch WP at all. Before any lane merge (not just art), diff the incoming branch's docs/WORK_PLAN.md against main's. If they differ, resolve as `ours` (main) and never let a code-lane-authored WP block land on main. Flag recurrence in FOR THE SUPERVISOR.
-2. **BOM CLEANUP (new).** TL-118 rewrite left line 1 as `﻿ï»¿# WORK_PLAN.md` — a proper U+FEFF BOM followed by stray UTF-8 BOM bytes mis-decoded as Latin-1 (`ï»¿`). SV-131 fixed it this run (6 bytes -> 3 bytes). On your next WP rewrite, open the file with `utf-8-sig` (not `utf-8`) and re-write with a single BOM, or write bytes directly and prefix only one `\xef\xbb\xbf`.
+2. **BOM CLEANUP (fixed this run).** TL-118 rewrite left line 1 as a proper U+FEFF BOM followed by the 6 bytes `C3AF C2BB C2BF` — the UTF-8 encoding of literal `ï»¿` (someone wrote raw BOM bytes as a string, then re-prefixed another BOM). SV-131 stripped the 6-byte literal; line 1 now starts cleanly at `# WORK_PLAN.md`. On your next WP rewrite, read with `utf-8-sig` so the BOM doesn't become part of the content, and write with a single `\xef\xbb\xbf` prefix once.
 3. **S293 TOWN_HOUSE_TRIM STILL UNCOMMITTED on laptop:** scripts/growth.gd has +4/-3 uncommitted lines (town_house_trim wiring). SV-131 preserved these during the laptop plan-sync (added only docs/WORK_PLAN.md). If Blender is up at :07 and game build fires S296, commit these — dead data drops to 13, closing the last town_* key.
 4. **No KIND migrations needed.** CHECK 56 aligned with engine 50. Flag any new verb in FOR THE SUPERVISOR before engine adoption.
 5. Carry TL-118's carry-forward direction items 2-6 unchanged (merge cadence, publish method, content gap phrasing).

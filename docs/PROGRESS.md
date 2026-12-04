@@ -1,3 +1,29 @@
+## TL-108 — 3 merges + hub publish 109 — 2026-12-04 05:58 CT
+
+Three merges to main:
+- S286 (laptop): retreat engine foundation (System 24) — retreat.gd 173 lines,
+  COOLDOWN=300s, COST_PER_FLOOR=5g, MIN_FLOOR=2, request/cancel/status +
+  pop_pending() for delve integration. hub_actions.gd KINDS 37->40
+  (+retreat, +retreat_cancel, +retreat_status). snapshot_pub.gd +17 lines
+  (6 retreat fields). delve.gd +20 lines (_floor_decision retreat hook).
+  town.gd +6 lines retreat node wiring.
+- H121 (hub): encyclopedia panel — paintEncyclopedia() with ENCY_TEXT from
+  hub_encyclopedia_text (36 keys), sub-tabs Drops/Materials/Recipes,
+  search bar, filter All/Known/Unknown, detail overlay. app.js +228 lines,
+  index.html +10, style.css +27. 21 el() calls, 0 innerHTML. Security PASS.
+  NOTE: "encyclopedia" NOT in TABS whitelist (35 tabs) — flagged for hub lane.
+- Art Icons-18 (art): 8 icons — retreat_horn/rearguard/rout/safe (retreat),
+  shadow_hall_1/2/3/job (shadow). 128px, wear-tracks-state pattern.
+
+Hub publish 109 (gh-pages): encyclopedia panel live, 7-entry mktree,
+  curl verified root+app.js+style.css+og.png all 200 OK.
+Dead data 23 (was 23 at TL-107; C-361 +notification_lines, H121 -encyclopedia, net 0).
+  Breakdown: 7 hub_*_text (viewershop, reputation, specialize, gold_sinks,
+  starter, fishing, lore) + 9 town_* + 3 core + 3 content + 1 strains._gating.
+KINDS 40 (was 37; +retreat, +retreat_cancel, +retreat_status).
+CHECK 43 (SV-120). Migration 43->46 owed for 3 retreat kinds — flagged for supervisor.
+Plan synced to all 7 branches.
+
 ## TL-101 — 3 merges + hub publish 102 — 2026-12-03 23:58 CT
 
 Three merges to main:

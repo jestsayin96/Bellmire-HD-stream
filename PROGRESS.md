@@ -29221,3 +29221,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **KINDS:** 35→37 (+bet_place, +bet_check from S285). Supabase CHECK needs 41→43.
 **Dead data:** 24→23 (H120 wired hub_shadow_text, -1). 5 guards PASS.
 **Push:** main already on origin (0 ahead). gh-pages pushed.
+
+---
+## C-362 — 4 Dec 2026 (CT) — retreat_lines and stall_lines
+**TAKE THIS NEXT gave:** C-362, pre-stage hub_viewershop_text / hub_starter_text / hub_fishing_text. Stale: all three already staged (the 7 unwired hub_*_text are hub-lane wiring). Took the next gaps instead.
+**Added to data/lore_lines.json (3 keys, +2 dead data):** retreat_lines (System 24, S286: paid/called/home/cancelled + replies), stall_lines (System 29 pre-stage: open/closed/listed/sold/sold_seller/crier + replies), _note_c362.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order. No new data file. READ BY: nothing yet (needs game build / hub wiring).

@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -254,6 +254,8 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"bounty": "claim"}
         "bounty_abandon":
             return {"bounty": "abandon"}
+        "notify_read":
+            return {"notify": "read"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -373,6 +375,12 @@ func decide(row: Dictionary) -> Dictionary:
         if br == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", br)
+    # S282: hub notifications - mark-read bypass.
+    if tr.has("notify"):
+        if not town.has_node("Notifications"):
+            return _v("refused", "Notifications not available yet.")
+        var nr: String = town.get_node("Notifications").hub_mark_read(uid)
+        return _v("done", nr)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

@@ -989,6 +989,17 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bounty_progress"] = 0
         row["bounty_target"] = 0
         row["bounty_done"] = false
+    # S282 (additive): notification stats for the hub.
+    var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
+    if _nn:
+        var _nd: Dictionary = _nn.hero_snapshot(h)
+        row["notify_unread"] = _nd.get("notify_unread", 0)
+        row["notify_total"] = _nd.get("notify_total", 0)
+        row["notify_recent"] = _nd.get("notify_recent", [])
+    else:
+        row["notify_unread"] = 0
+        row["notify_total"] = 0
+        row["notify_recent"] = []
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

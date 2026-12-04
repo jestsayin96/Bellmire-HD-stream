@@ -417,11 +417,13 @@ class ChronicleScroll extends Control:
 			var bag_s := int(town.get("bag_s", 0))
 			var bag_time := "%d:%02d" % [bag_s / 60, bag_s % 60]
 			var bag_txt := ""
-			for bcand in ["BAGS %d  %s" % [bag_n, bag_time], bag_time]:
+			for bcand in ["BAGS %d  %s" % [bag_n, bag_time], "BAGS %s" % bag_time, bag_time]:   # U302: keep the word before dropping to a bare time
 				var bce := plate_end + _q(6.0) + font.get_string_size(String(bcand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(12.0)
 				if cap_wt <= r.end.x - nw_t - _p(20.0) - (bce + _p(10.0)) - _p(70.0):
 					bag_txt = String(bcand)
 					break
+			if bag_s <= 60:
+				bag_txt = "BAGS %s" % bag_time   # U302: a despawn warning (<=60 s) outranks the caption - always the word + time, caption elides
 			if bag_txt != "":
 				var bsz := font.get_string_size(bag_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
 				var bchip_h := minf(r.size.y * 0.76, _q(30.0))

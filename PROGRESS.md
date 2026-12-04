@@ -29232,3 +29232,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-362 (pre-stage hub texts). Stale: already done in C-362. Took town growth/building text instead (standing order 1).
 **Added to data/lore_lines.json (2 keys, +1 dead data):** town_scaffolds (3 tiers keyed to 1/5/9, plus up/down crier lines for house, market_hall, stables, guild, bathhouse, mage_tower), _note_c363. For growth.gd _raise_scaffold_at.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs growth.gd wiring by the game build lane).
+
+## C-364 — 4 Dec 2026 (CT) — shadow_extras_lines
+**TAKE THIS NEXT gave:** C-363 (pre-stage words for the unwired hub panels or next MISSING gap). Stale: town_scaffolds was already C-363 and the hub texts are all staged. S288 shadow_hall.gd (System 43) just landed with bare English strings, so took that gap.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery keyed to JOB_NAMES, plain replies per engine case), _note_c364. Tokens {name} {target} {gold} {n} {secs}.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs shadow_hall.gd wiring by the game build lane).

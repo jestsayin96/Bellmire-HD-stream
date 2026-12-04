@@ -738,7 +738,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "help":     out = help_line(arg)
         "hub", "site", "guildhall":
                     out = _hub()
-        "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily":
+        "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout":
                     out = _hub_route(verb)
         "satchel", "sell", "prices":
                     out = _satchel_line()
@@ -1379,6 +1379,7 @@ const HUB_ROUTE := {
     "checkin": "Your daily check-in is on the hub.",
     "errand": "Town jobs are on the hub.",
     "daily": "Your daily check-in is on the hub.",
+    "scout": "Scouting is done on the hub, under Scout.",
 }
 
 func _hub_route(verb: String) -> String:

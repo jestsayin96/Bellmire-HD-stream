@@ -3,7 +3,7 @@
   "hub_url": "https://jestsayin96.github.io/Bellmire-HD-stream/",
   "cooldown_s": 1.5,
   "twitch_cooldown_s": 3.0,
-  "order": ["enlist", "hero", "rank", "catchup", "inventory", "weapon", "armour", "delve", "muster", "party", "solo", "fish", "forge", "armoury", "brew", "repair", "oil", "wear", "dye", "reroll", "respec", "paths", "specialize", "guild", "rep", "memorial", "deepest", "deadliest", "richest", "patrons", "look", "hub", "satchel", "caravan", "festival", "dice", "town", "bestiary", "miniboss", "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "help"],
+  "order": ["enlist", "hero", "rank", "catchup", "inventory", "weapon", "armour", "delve", "muster", "party", "solo", "fish", "forge", "armoury", "brew", "repair", "oil", "wear", "dye", "reroll", "respec", "paths", "specialize", "guild", "rep", "memorial", "deepest", "deadliest", "richest", "patrons", "look", "hub", "satchel", "caravan", "festival", "dice", "town", "bestiary", "miniboss", "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout", "help"],
   "commands": {
     "enlist":    {"aliases": [], "args": "[class] [people]", "cost": "free", "needs_hero": false, "short": "Raise your hero: a calling and a people, either order. Leave either out and the valley picks.",
                   "what": "Raise your hero. Callings: knight, warden, barbarian, rogue, duelist, ranger, mage, sage, cleric, paladin, necromancer, monk, druid, warlock, bard. Peoples: human, elf, dwarf, halfling, orc, scarkin. Either order; leave either out and the valley picks.",
@@ -148,6 +148,9 @@
     "daily":   {"aliases": [], "args": "", "cost": "free", "needs_hero": false, "short": "Your daily check-in. Done on the hub, under Daily check-in.",
                   "what": "Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there.",
                   "example": "!daily"},
+    "scout":     {"aliases": [], "args": "", "cost": "free", "needs_hero": false, "short": "Scouting. Done on the hub, under Scout.",
+                  "what": "Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there.",
+                  "example": "!scout"},
     "help":      {"aliases": ["commands"], "args": "[command]", "cost": "free", "needs_hero": false, "short": "The command list; !help <command> for one in detail. On the hub too, under Commands.",
                   "what": "The command list; !help <command> for one in detail. The same list is on the hub, under Commands. Chat is for talking and for the short commands; gear, the satchel, the counters and your party are managed on the hub, in your own room at the inn.",
                   "example": "!help forge"}

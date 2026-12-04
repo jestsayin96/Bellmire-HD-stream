@@ -1,3 +1,9 @@
+## C-353 (CONTENT, 3 Dec 2026 20:40 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging (C-352 had already landed; took TL-98 steer: hub_morality_text now that S276 landed System 44).
+- lore_lines.json: hub_morality_text (Name in Town: score, five alignment tiers, scale, how it moves, hall and cell links, toasts, names list; 52 keys), plus _note_c353. Plain copy; no thresholds, jail lengths or amounts; tokens {n} {tier} {time} {name}. Tier keys match morality.gd tier_of(). No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read hub_morality_text when a morality panel lands (snapshot already carries morality via snapshot_pub.gd). Dead until wired, on purpose.
+
 ## C-352 (CONTENT, 3 Dec 2026 2026-12-03 19:24 CT)
 - TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
 - lore_lines.json: hub_commands_text (Chat commands tab) and hub_lore_text (Lore tab), plus _note_c352. Both panels' chrome is hardcoded in app.js today. Plain copy, tokens for counts/names/commands, no invented command names, cooldowns, odds, prices or timers. No floor count stated.

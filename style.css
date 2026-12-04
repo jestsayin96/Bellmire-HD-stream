@@ -3333,6 +3333,31 @@ html.watch .shadow-job { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .shadow-jail { border-left-color: #c05a4a; background: rgba(180,50,30,.06); }
 html.watch .shadow-jail-held { color: #c05a4a; }
 
+/* H129: Hall Business (shadow extras) — duels, light fingers, paid work ── */
+.shx-card { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(40,25,10,.30); border-radius: 6px; background: rgba(40,25,10,.04); }
+.shx-not-member { margin: 8px 0; padding: 6px 8px; border-left: 3px solid #7a5a3a; border-radius: 0 4px 4px 0; background: rgba(40,25,10,.06); font-style: italic; }
+.shx-cells-warn { margin: 8px 0; padding: 6px 8px; border-left: 3px solid #7a2a1a; border-radius: 0 4px 4px 0; background: rgba(90,20,10,.05); font-weight: 600; color: #7a2a1a; }
+.shx-section { margin: 10px 0; padding: 8px 0; border-top: 1px solid rgba(40,25,10,.18); }
+.shx-section:first-child { border-top: none; }
+.shx-section-head { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.shx-section-title { font-weight: 600; font-size: 1.02em; }
+.shx-icon { width: 24px; height: 24px; flex-shrink: 0; }
+.shx-icon-sm { width: 18px; height: 18px; flex-shrink: 0; }
+.shx-help { font-size: .92em; margin: 2px 0 6px; color: rgba(40,25,10,.65); }
+.shx-row { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+.shx-job-grid { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.shx-job-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid rgba(40,25,10,.12); }
+.shx-job-row:last-child { border-bottom: none; }
+.shx-job-name { font-weight: 500; }
+.shx-cells-note { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; padding: 6px 8px; border-top: 1px solid rgba(40,25,10,.18); }
+html.watch .shx-card { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
+html.watch .shx-not-member { border-left-color: rgba(233,214,168,.18); background: rgba(233,214,168,.04); }
+html.watch .shx-cells-warn { border-left-color: #c05a4a; background: rgba(180,50,30,.06); color: #c05a4a; }
+html.watch .shx-section { border-top-color: rgba(233,214,168,.12); }
+html.watch .shx-help { color: rgba(233,214,168,.55); }
+html.watch .shx-job-row { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .shx-cells-note { border-top-color: rgba(233,214,168,.12); }
+
 /* H121: Encyclopedia (The Ledger of Things) — drops, materials, recipes discovery */
 .ency-card { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(40,25,10,.30); border-radius: 6px; background: rgba(40,25,10,.04); }
 .ency-tabs { display: flex; gap: 6px; margin: 8px 0; flex-wrap: wrap; }

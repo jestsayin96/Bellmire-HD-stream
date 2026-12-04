@@ -5715,6 +5715,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const SPECIALIZE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_specialize_text && typeof LORE_FROZEN.hub_specialize_text === "object") ? LORE_FROZEN.hub_specialize_text : {};
     // H128: text dict (hub_lore_text) for the Lore panel.
     const LORE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_lore_text && typeof LORE_FROZEN.hub_lore_text === "object") ? LORE_FROZEN.hub_lore_text : {};
+    // H129: text dict (hub_shadow_extras_text) for the Hall Business panel.
+    const SHADOW_EXTRAS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_extras_text && typeof LORE_FROZEN.hub_shadow_extras_text === "object") ? LORE_FROZEN.hub_shadow_extras_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8364,7 +8366,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); paintSpecialize(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); paintSpecialize(); paintShadowExtras(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10160,6 +10162,121 @@ function finderOpen(r) {
     card.append(jailDiv);
 
     shadowRoot.append(card);
+  }
+
+  // H129: Hall Business panel (hub_shadow_extras_text, 40 keys). Duels, light
+  // fingers, paid work (smuggling/sabotage/extortion/forgery). Read-only viewer
+  // of snapshot shadow-extras data. SHADOW_EXTRAS_TEXT from hub_shadow_extras_text.
+  // All DOM through el() — no innerHTML.
+  const shxRoot = $("shadowextrasBody"), shxStat = $("shadowextrasStatus");
+  function paintShadowExtras() {
+    if (!shxRoot) return;
+    shxRoot.replaceChildren();
+    if (authOn === null && !session) { shxRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      shxRoot.append(el("p", "", SHADOW_EXTRAS_TEXT.sign_in || "Sign in to see the hall\u2019s business"));
+      if (authOn === false) { shxRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      shxRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    shxRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "shx-card hub-card");
+    card.append(el("h3", "room-h", SHADOW_EXTRAS_TEXT.title || "Hall Business"));
+    card.append(el("p", "note", SHADOW_EXTRAS_TEXT.intro || "Members of the Shadow Hall settle things their own way. The town looks the other way until it cannot."));
+    if (!h) {
+      card.append(el("p", "note", SHADOW_EXTRAS_TEXT.unpublished || "The hall has not reported in yet."));
+      shxRoot.append(card);
+      return;
+    }
+
+    // Members-only gate: non-members see the note and nothing else
+    var inHall = !!h.shadow_hall;
+    if (!inHall) {
+      card.append(el("p", "shx-not-member", SHADOW_EXTRAS_TEXT.members_only || "Only members of the Shadow Hall may do this."));
+      shxRoot.append(card);
+      return;
+    }
+
+    // Cells warning: held members see a banner before the sections
+    var held = !!h.jailed;
+    if (held) {
+      card.append(el("p", "shx-cells-warn", SHADOW_EXTRAS_TEXT.err_cells || "You cannot do that while you are held."));
+    }
+
+    // --- DUELS section ---
+    var duelSec = el("div", "shx-section");
+    var duelHead = el("div", "shx-section-head");
+    var duelIco = document.createElement("img");
+    duelIco.src = "web/icons/shadow/shadow_duel.png"; duelIco.alt = ""; duelIco.className = "shx-icon"; duelIco.width = 24; duelIco.height = 24;
+    duelHead.appendChild(duelIco);
+    duelHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.duel_title || "Duels"));
+    duelSec.appendChild(duelHead);
+    duelSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.duel_help || "Name a member and put gold on the table. The better blade takes it."));
+    var duelWins = h.shadow_duel_wins != null ? h.shadow_duel_wins : null;
+    if (duelWins != null && Number.isFinite(+duelWins)) {
+      var dRow = el("div", "shx-row");
+      var dRIco = document.createElement("img");
+      dRIco.src = "web/icons/shadow/shadow_record.png"; dRIco.alt = ""; dRIco.className = "shx-icon-sm"; dRIco.width = 18; dRIco.height = 18;
+      dRow.appendChild(dRIco);
+      dRow.appendChild(el("span", "", (SHADOW_EXTRAS_TEXT.duel_record || "Duels won: {n}").replace("{n}", clean(String(+duelWins), 10))));
+      duelSec.appendChild(dRow);
+    } else {
+      duelSec.appendChild(el("p", "note", SHADOW_EXTRAS_TEXT.duel_empty || "No duels have been fought."));
+    }
+    card.appendChild(duelSec);
+
+    // --- LIGHT FINGERS section ---
+    var stealSec = el("div", "shx-section");
+    var stealHead = el("div", "shx-section-head");
+    var stealIco = document.createElement("img");
+    stealIco.src = "web/icons/shadow/shadow_steal.png"; stealIco.alt = ""; stealIco.className = "shx-icon"; stealIco.width = 24; stealIco.height = 24;
+    stealHead.appendChild(stealIco);
+    stealHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.steal_title || "Light fingers"));
+    stealSec.appendChild(stealHead);
+    stealSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.steal_help || "Lift a purse. A bad hand ends in the cells."));
+    card.appendChild(stealSec);
+
+    // --- PAID WORK section ---
+    var jobsSec = el("div", "shx-section");
+    var jobsHead = el("div", "shx-section-head");
+    var jobsIco = document.createElement("img");
+    jobsIco.src = "web/icons/shadow/shadow_job.png"; jobsIco.alt = ""; jobsIco.className = "shx-icon"; jobsIco.width = 24; jobsIco.height = 24;
+    jobsHead.appendChild(jobsIco);
+    jobsHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.jobs_title || "Paid work"));
+    jobsSec.appendChild(jobsHead);
+    jobsSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.jobs_help || "The hall pays for four kinds of work."));
+    var jobTypes = [
+      { key: "smuggling", icon: "shadow_job_smuggling.png" },
+      { key: "sabotage",  icon: "shadow_job_sabotage.png" },
+      { key: "extortion", icon: "shadow_job_extortion.png" },
+      { key: "forgery",   icon: "shadow_job_forgery.png" }
+    ];
+    var jobGrid = el("div", "shx-job-grid");
+    jobTypes.forEach(function(jt) {
+      var jRow = el("div", "shx-job-row");
+      var jIco = document.createElement("img");
+      jIco.src = "web/icons/shadow/" + jt.icon; jIco.alt = ""; jIco.className = "shx-icon-sm"; jIco.width = 18; jIco.height = 18;
+      jRow.appendChild(jIco);
+      var textKey = "job_" + jt.key;
+      jRow.appendChild(el("span", "shx-job-name", SHADOW_EXTRAS_TEXT[textKey] || jt.key));
+      jRow.setAttribute("aria-label", (SHADOW_EXTRAS_TEXT.aria_job || "Hall work: {job}").replace("{job}", SHADOW_EXTRAS_TEXT[textKey] || jt.key));
+      jobGrid.appendChild(jRow);
+    });
+    jobsSec.appendChild(jobGrid);
+    card.appendChild(jobsSec);
+
+    // --- CELLS note ---
+    var cellsDiv = el("div", "shx-cells-note");
+    var cellsIco = document.createElement("img");
+    cellsIco.src = "web/icons/shadow/shadow_cells.png"; cellsIco.alt = ""; cellsIco.className = "shx-icon-sm"; cellsIco.width = 18; cellsIco.height = 18;
+    cellsDiv.appendChild(cellsIco);
+    cellsDiv.appendChild(el("span", "note", SHADOW_EXTRAS_TEXT.cells_note || "A member in the cells cannot do any of this."));
+    card.appendChild(cellsDiv);
+
+    shxRoot.append(card);
   }
 
 

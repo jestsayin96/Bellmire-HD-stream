@@ -25828,5 +25828,176 @@
       }
     }
   },
-  "_note_c358": "C-358 (4 Dec 2026): the WORK_PLAN content row (hub_dice_text, hub_encyclopedia_text, hub_events_text) was stale: all three were staged long ago and H116 has wired events. Every town prop already has words (C-343 to C-356) and C-357 covered scout and crafting. So this took the next gap: S281 bounty.gd shipped a 13-entry CATALOGUE of goal bounties (a daily board of four) with no flavour text, and the existing hub_bounty_text describes a different, player-posted design. New top-level block bounty_board = {panel, tiers, stat_labels, game_lines, entries{id: {name, posted, done}}}. Names match bounty.gd CATALOGUE exactly; ids are the game's ids. Plain copy, short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
+  "_note_c358": "C-358 (4 Dec 2026): the WORK_PLAN content row (hub_dice_text, hub_encyclopedia_text, hub_events_text) was stale: all three were staged long ago and H116 has wired events. Every town prop already has words (C-343 to C-356) and C-357 covered scout and crafting. So this took the next gap: S281 bounty.gd shipped a 13-entry CATALOGUE of goal bounties (a daily board of four) with no flavour text, and the existing hub_bounty_text describes a different, player-posted design. New top-level block bounty_board = {panel, tiers, stat_labels, game_lines, entries{id: {name, posted, done}}}. Names match bounty.gd CATALOGUE exactly; ids are the game's ids. Plain copy, short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
+  "notification_lines": {
+    "_note": "C-359 / System 36 (notifications.gd, S282): words for the hero inbox. types = readable label for each of the 15 TYPES in notifications.gd (same ids). lines = ready-made plain text a pusher can hand to push(h, type, text); tokens {name} {level} {item} {gold} {n} {region} {stat} {rank} {party} are filled by the game; keep each under 200 chars (push() cuts there). panel = hub inbox strings. READ BY: nothing yet. Dead until wired, on purpose. No figures, no floor count stated.",
+    "panel": {
+      "title": "Notices",
+      "bell": "Notices",
+      "empty": "Nothing new.",
+      "unread": "{n} unread",
+      "mark_read": "Mark all read",
+      "marked": "All read.",
+      "sign_in": "Sign in to read your notices",
+      "newest": "Newest first"
+    },
+    "types": {
+      "level_up": "Level up",
+      "item_found": "Item found",
+      "death": "Fallen",
+      "achievement": "Deed",
+      "bounty_done": "Bounty paid",
+      "bounty_failed": "Bounty lost",
+      "scout_done": "Scout back",
+      "craft_done": "Craft done",
+      "gold_earned": "Gold",
+      "party_change": "Party",
+      "raid_survived": "Raid survived",
+      "season_reward": "Season",
+      "quest_done": "Quest done",
+      "errand_done": "Errand done",
+      "general": "News"
+    },
+    "lines": {
+      "level_up": [
+        "{name} reached level {level}.",
+        "Level {level}. {name} is a little harder to kill.",
+        "{name} is level {level} now."
+      ],
+      "item_found": [
+        "{name} found {item}.",
+        "{item} came up out of the dark with {name}.",
+        "{name} carried home {item}."
+      ],
+      "death": [
+        "{name} fell. Their bag is on the floor.",
+        "{name} is dead. The bag waits where they dropped it.",
+        "{name} did not come back. Go and fetch the bag."
+      ],
+      "achievement": [
+        "Deed earned: {item}.",
+        "{name} earned a deed: {item}.",
+        "The town has marked a deed for {name}: {item}."
+      ],
+      "bounty_done": [
+        "Bounty paid: {item}. {gold} gold.",
+        "The board paid {name} {gold} gold for {item}.",
+        "{item} is done. {gold} gold from the board."
+      ],
+      "bounty_failed": [
+        "Bounty lost: {item}.",
+        "{item} is off the board. Nothing paid.",
+        "{name} let {item} lapse."
+      ],
+      "scout_done": [
+        "{name} is back from {region}.",
+        "The scout from {region} has reported.",
+        "{region} has been walked. The report is ready."
+      ],
+      "craft_done": [
+        "{item} is finished.",
+        "The bench is clear. {item} is ready.",
+        "{name} made {item}."
+      ],
+      "gold_earned": [
+        "{gold} gold into the purse.",
+        "{name} earned {gold} gold.",
+        "{gold} gold paid to {name}."
+      ],
+      "party_change": [
+        "{name} joined {party}.",
+        "{name} left {party}.",
+        "The party has changed. {party}."
+      ],
+      "raid_survived": [
+        "{name} lived through the raid.",
+        "The raid is over. {name} is still standing.",
+        "{name} held the gate and walked away."
+      ],
+      "season_reward": [
+        "The season is closed. Reward: {item}.",
+        "Season reward for {name}: {item}.",
+        "A new season. {item} is yours."
+      ],
+      "quest_done": [
+        "Quest done: {item}.",
+        "{name} finished {item}.",
+        "{item} is closed. Well done."
+      ],
+      "errand_done": [
+        "Errand done: {item}.",
+        "{name} ran the errand. {gold} gold.",
+        "{item} is done. The town thanks you."
+      ],
+      "general": [
+        "Word from the town.",
+        "The crier has news for {name}.",
+        "A note for {name}."
+      ]
+    }
+  },
+  "training_yard": {
+    "_note": "C-359 / System 17 (training_ground.gd, S283): Godric Fordbright's plain lines for the practice yard. lessons is keyed by the six LESSON_MAP ids (move strike guard potion gear party); each has name (matches hub_training_text lesson_* wording), say (Godric's line as the lesson starts) and done (his line when it is marked). enter/leave/graduate/skip/already are one-line replacements for the engine's replies; tokens {gold} {n} {total} are filled by the game. READ BY: nothing yet. Dead until wired, on purpose. No floor count stated.",
+    "speaker": "Godric Fordbright",
+    "enter": [
+      "The yard is open. Godric nods.",
+      "Mind the dummies. They do not mind you.",
+      "Down you go. Nothing is lost here."
+    ],
+    "leave": [
+      "Out you go. Come back when you like.",
+      "The yard will keep.",
+      "Godric lifts a hand as you climb out."
+    ],
+    "lessons": {
+      "move": {
+        "name": "Walk the yard",
+        "say": "Walk the yard. Learn the ground before the ground teaches you.",
+        "done": "Good. Feet first."
+      },
+      "strike": {
+        "name": "Strike a dummy",
+        "say": "Hit the dummy. Hit it again. It will not mind.",
+        "done": "That landed. Good."
+      },
+      "guard": {
+        "name": "Guard against a blow",
+        "say": "Lift your guard. Take the blow on the shield, not the face.",
+        "done": "You stood. Good."
+      },
+      "potion": {
+        "name": "Drink a potion",
+        "say": "Drink it before you need it. Then you know the taste.",
+        "done": "Not so bad, was it."
+      },
+      "gear": {
+        "name": "Wear a piece of gear",
+        "say": "Put it on. Check the straps. Straps fail first.",
+        "done": "It fits. Good."
+      },
+      "party": {
+        "name": "Join a party",
+        "say": "Find a band. Nobody comes back from the scar alone, or not often.",
+        "done": "Good. Stay close to them."
+      }
+    },
+    "lesson_done": "Lesson done. {gold} gold. {n} of {total}.",
+    "all_done": "All {total} lessons done. Step out and finish.",
+    "graduate": [
+      "Training done. The scar is open to you.",
+      "Godric nods. You are done here. {gold} gold.",
+      "Go on, then. The scar is open."
+    ],
+    "skip": [
+      "Skipped. The scar is open when you are ready.",
+      "Godric shrugs. It is your neck.",
+      "No lessons, then. Be careful."
+    ],
+    "already": [
+      "You have done that one.",
+      "Already done. Try another.",
+      "Godric has seen that one."
+    ]
+  },
+  "_note_c359": "C-359 (4 Dec 2026): newest systems had no words. S282 notifications.gd (15 types) pushes whatever text callers pass, and nobody had written any; S283 training_ground.gd (six lessons, Godric watching) only had hub panel strings. New top-level blocks notification_lines = {panel, types, lines} and training_yard = {enter, leave, lessons{move..party}{name,say,done}, graduate, skip, already}. Type ids and lesson ids match the .gd files exactly. Plain short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file."
 }

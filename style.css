@@ -3171,4 +3171,36 @@ html.watch .morality-hall-member { color: var(--parch, #e9d6a8); }
 html.watch .morality-jail-section { border-left-color: rgba(233,214,168,.12); background: rgba(233,214,168,.04); }
 html.watch .morality-jail-held { color: #d47050; }
 
-
+/* H115: Dropped Bags panel (System 19) — bags left by fallen heroes */
+.dropbag-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.dropbag-yours { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.dropbag-info { margin: 6px 0; }
+.dropbag-where { font-weight: 600; font-size: .93rem; color: var(--teal-ink, #1f6f6a); margin: 2px 0; }
+.dropbag-contents { margin: 4px 0; font-size: .88rem; }
+.dropbag-contents-label { font-weight: 600; }
+.dropbag-gold { color: var(--gold-dk, #8a5a0a); }
+.dropbag-items { color: var(--ink-soft); }
+.dropbag-empty { color: var(--ink-soft); font-style: italic; }
+.dropbag-window { margin: 6px 0; padding: 6px 8px; border-left: 2px solid var(--edge-2, rgba(90,60,28,.25)); border-radius: 0 4px 4px 0; background: rgba(90,60,28,.03); }
+.dropbag-window-label { font-weight: 600; font-size: .85rem; display: block; margin-bottom: 2px; }
+.dropbag-window-line { margin: 2px 0; font-size: .88rem; }
+.dropbag-window-open { color: var(--teal-ink, #1f6f6a); font-weight: 600; }
+.dropbag-window-gone { color: var(--ink-soft); font-style: italic; }
+.dropbag-repair { font-style: italic; margin-top: 6px; }
+.dropbag-floor { margin: 10px 0; }
+.dropbag-list { margin: 6px 0; padding: 0; list-style: none; }
+.dropbag-row { padding: 6px 8px; border-bottom: 1px solid var(--edge-2, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.dropbag-row:last-child { border-bottom: none; }
+.dropbag-owner { flex-shrink: 0; }
+.dropbag-floor-n { font-size: .85rem; color: var(--ink-soft); }
+.dropbag-window-brief { font-size: .82rem; color: var(--ink-soft); }
+.dropbag-open { color: var(--teal-ink, #1f6f6a); font-weight: 600; }
+.dropbag-pending { font-style: italic; margin-top: 8px; }
+html.watch .dropbag-card { border-color: rgba(233,214,168,.12); }
+html.watch .dropbag-yours { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+html.watch .dropbag-where { color: var(--teal, #3aa6a0); }
+html.watch .dropbag-gold { color: var(--gold-lt, #c9a74e); }
+html.watch .dropbag-window { border-left-color: rgba(233,214,168,.18); background: rgba(233,214,168,.04); }
+html.watch .dropbag-window-open { color: var(--teal, #3aa6a0); }
+html.watch .dropbag-row { border-bottom-color: rgba(233,214,168,.08); }
+html.watch .dropbag-open { color: var(--teal, #3aa6a0); }

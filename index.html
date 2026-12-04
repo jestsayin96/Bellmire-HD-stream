@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -231,6 +231,7 @@
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
     <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
     <button type="button" role="tab" id="tab-morality" data-tab="morality" aria-controls="morality" aria-selected="false" tabindex="-1">Name</button>
+    <button type="button" role="tab" id="tab-dropbag" data-tab="dropbag" aria-controls="dropbag" aria-selected="false" tabindex="-1">Bags</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -634,6 +635,18 @@
       <p class="chatstatus" id="moralityStatus" role="status" aria-live="polite"></p>
       <div id="moralityBody" role="region" aria-label="Morality alignment, shadow hall and jail status" tabindex="0"></div>
     </section>
+
+    <!-- H115: Dropped Bags panel (System 19). What fallen heroes left behind.
+         Data from snapshot (hero dropbag fields from S274, town dropbags array).
+         No hub_actions kind (read-only until engine System 19 actions land).
+         DROPBAG_TEXT from hub_dropbag_text (C-342).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="dropbag" role="tabpanel" aria-labelledby="tab-dropbag" tabindex="0">
+      <h2 class="title">Dropped Bags</h2>
+      <p class="eyebrow">What fallen heroes left behind</p>
+      <p class="chatstatus" id="dropbagStatus" role="status" aria-live="polite"></p>
+      <div id="dropbagBody" role="region" aria-label="Dropped bags and owner windows" tabindex="0"></div>
+    </section>
                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
@@ -718,6 +731,6 @@
   </div>
 </div>
 
-<script src="app.js?v=58" defer></script>
+<script src="app.js?v=59" defer></script>
 </body>
 </html>

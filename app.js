@@ -5682,6 +5682,8 @@ const DROPBAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dropbag_text && typeof LORE
 const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_FROZEN.hub_events_text === "object") ? LORE_FROZEN.hub_events_text : {};
     // H117: text dict (hub_dice_text) for the Dice Table panel.
     const DICE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dice_text && typeof LORE_FROZEN.hub_dice_text === "object") ? LORE_FROZEN.hub_dice_text : {};
+    // H118: text dict (hub_guild_text) for the Guild panel.
+    const GUILD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_guild_text && typeof LORE_FROZEN.hub_guild_text === "object") ? LORE_FROZEN.hub_guild_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8331,7 +8333,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9725,6 +9727,153 @@ function finderOpen(r) {
 
       diceTableRoot.appendChild(card);
     }
+
+
+  // H118: Guild panel (hub_guild_text, 49 keys). Guild management — your guild,
+  // vault, members roll, all guilds list.
+  // No hub_actions kind (read-only until engine guild system lands).
+  // GUILD_TEXT from hub_guild_text. All DOM through el() — no innerHTML.
+  const guildRoot = $("guildBody"), guildStat = $("guildStatus");
+  function paintGuild() {
+    if (!guildRoot) return;
+    guildRoot.replaceChildren();
+    if (authOn === null && !session) { guildRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      guildRoot.append(el("p", "", GUILD_TEXT.sign_in || "Sign in to see your guild"));
+      if (authOn === false) { guildRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      guildRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    guildRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "guild-card hub-card");
+    card.append(el("h3", "room-h", GUILD_TEXT.title || "Guilds"));
+    card.append(el("p", "note", GUILD_TEXT.intro || "A guild is a standing company. Members share a hall, a vault and a name."));
+    if (!h) {
+      card.append(el("p", "note", GUILD_TEXT.unpublished || "The guild rolls have not reported in yet."));
+      guildRoot.append(card);
+      return;
+    }
+    // Town-level guilds from snapshot
+    var t = last;
+    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : null;
+    var allGuilds = (guildData && Array.isArray(guildData.list)) ? guildData.list : [];
+
+    // Viewer's own guild (from hero row)
+    var myGuild = (h.guild && typeof h.guild === "object") ? h.guild : null;
+
+    // --- YOUR GUILD section ---
+    var yoursDiv = el("div", "guild-yours");
+    yoursDiv.append(el("h4", "room-h", GUILD_TEXT.yours || "Your guild"));
+    if (!myGuild) {
+      yoursDiv.append(el("p", "note", GUILD_TEXT.yours_none || "You belong to no guild."));
+    } else {
+      var gName = myGuild.name ? clean(String(myGuild.name), 60) : "";
+      var gRank = myGuild.rank ? String(myGuild.rank).toLowerCase() : "";
+      var gMotto = myGuild.motto ? clean(String(myGuild.motto), 120) : "";
+      var gRep = myGuild.standing;
+      var gMembers = myGuild.members;
+
+      // Name
+      if (gName) {
+        yoursDiv.append(el("p", "guild-name", (GUILD_TEXT.name_line || "{name}").replace("{name}", gName)));
+      }
+      // Rank
+      if (gRank) {
+        var rankKey = "rank_" + gRank;
+        var rankLabel = GUILD_TEXT[rankKey] || gRank;
+        yoursDiv.append(el("p", "guild-rank note", rankLabel));
+      }
+      // Motto
+      if (gMotto) {
+        yoursDiv.append(el("p", "guild-motto", (GUILD_TEXT.motto || "“{motto}”").replace("{motto}", gMotto)));
+      }
+      // Standing
+      if (gRep != null) {
+        var repDiv = el("div", "guild-rep");
+        repDiv.append(el("h5", "room-h", GUILD_TEXT.rep_title || "Standing"));
+        repDiv.append(el("p", "", (GUILD_TEXT.rep_line || "Standing: {n}").replace("{n}", clean(String(gRep), 20))));
+        repDiv.append(el("p", "note", GUILD_TEXT.rep_note || "Standing grows when members do the guild’s work."));
+        yoursDiv.append(repDiv);
+      }
+      // Member count
+      if (gMembers != null) {
+        yoursDiv.append(el("p", "guild-members note", (GUILD_TEXT.members || "Members: {n}").replace("{n}", clean(String(gMembers), 10))));
+      }
+
+      // --- VAULT sub-section ---
+      var vault = (myGuild.vault && typeof myGuild.vault === "object") ? myGuild.vault : null;
+      var vaultDiv = el("div", "guild-vault");
+      vaultDiv.append(el("h5", "room-h", GUILD_TEXT.vault_title || "Shared vault"));
+      if (!vault) {
+        vaultDiv.append(el("p", "note", GUILD_TEXT.vault_empty || "The vault is empty."));
+      } else {
+        if (vault.gold != null) {
+          vaultDiv.append(el("p", "", (GUILD_TEXT.vault_gold || "Gold: {gold}").replace("{gold}", clean(String(vault.gold), 20))));
+        }
+        if (vault.items != null) {
+          vaultDiv.append(el("p", "", (GUILD_TEXT.vault_items || "Items: {n}").replace("{n}", clean(String(vault.items), 20))));
+        }
+        vaultDiv.append(el("p", "note", GUILD_TEXT.vault_note || "What is in the vault belongs to the guild. Leaders say who may take."));
+      }
+      yoursDiv.append(vaultDiv);
+
+      // --- MEMBERS ROLL sub-section ---
+      var roll = (myGuild.roll && Array.isArray(myGuild.roll)) ? myGuild.roll : [];
+      var rollDiv = el("div", "guild-roll");
+      rollDiv.append(el("h5", "room-h", GUILD_TEXT.members_title || "Roll"));
+      if (roll.length === 0) {
+        rollDiv.append(el("p", "note", GUILD_TEXT.members_empty || "The roll is empty."));
+      } else {
+        var ul = el("ul", "room-list guild-member-list");
+        roll.slice(0, 30).forEach(function(m) {
+          if (!m || typeof m !== "object") return;
+          var mName = m.name ? clean(String(m.name), 40) : "?";
+          var mRank = m.rank ? String(m.rank).toLowerCase() : "";
+          var mRankKey = "rank_" + mRank;
+          var mRankLabel = GUILD_TEXT[mRankKey] || mRank;
+          var li = el("li", "room-row guild-member-row");
+          li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", mName).replace("{n}", String(roll.length)));
+          li.append(el("b", "guild-member-name", mName));
+          if (mRankLabel) { li.append(el("span", "guild-member-rank tag", mRankLabel)); }
+          ul.append(li);
+        });
+        rollDiv.append(ul);
+      }
+      yoursDiv.append(rollDiv);
+    }
+    card.append(yoursDiv);
+
+    // --- ALL GUILDS LIST ---
+    var listDiv = el("div", "guild-list-section");
+    listDiv.append(el("h4", "room-h", GUILD_TEXT.list || "Guilds in Bellmire"));
+    if (allGuilds.length === 0) {
+      listDiv.append(el("p", "note", GUILD_TEXT.list_empty || "No guilds have been founded."));
+    } else {
+      var gul = el("ul", "room-list guild-all-list");
+      allGuilds.slice(0, 30).forEach(function(g) {
+        if (!g || typeof g !== "object") return;
+        var gn = g.name ? clean(String(g.name), 60) : "?";
+        var gm = g.members;
+        var gmotto = g.motto ? clean(String(g.motto), 120) : "";
+        var li = el("li", "room-row guild-all-row");
+        li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", gn).replace("{n}", gm != null ? clean(String(gm), 10) : "?"));
+        li.append(el("b", "guild-all-name", (GUILD_TEXT.name_line || "{name}").replace("{name}", gn)));
+        if (gm != null) { li.append(el("span", "guild-all-members note", (GUILD_TEXT.members || "Members: {n}").replace("{n}", clean(String(gm), 10)))); }
+        if (gmotto) { li.append(el("span", "guild-all-motto note", (GUILD_TEXT.motto || "“{motto}”").replace("{motto}", gmotto))); }
+        gul.append(li);
+      });
+      listDiv.append(gul);
+    }
+    card.append(listDiv);
+
+    // Pending note
+    card.append(el("p", "note guild-pending-note", GUILD_TEXT.pending || "Sent. The guild clerk will answer when the game next checks in."));
+
+    guildRoot.append(card);
+  }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).

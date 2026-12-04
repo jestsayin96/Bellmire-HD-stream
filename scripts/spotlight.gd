@@ -929,9 +929,16 @@ func _hero_label(h: Dictionary, uid: String) -> String:
 	var nm := String(h.get("name", uid))
 	var sp := String(h.get("species", "")).capitalize()
 	var cl := String(h.get("class", "")).capitalize()
+	var who := nm
 	if sp != "" and cl != "":
-		return "%s the %s %s" % [nm, sp, cl]
-	return nm
+		who = "%s the %s %s" % [nm, sp, cl]
+	# U304: System 30 - the hero's prestige tier rides the card ("Veteran"); newcomers (no prestige yet) stay bare.
+	var pv := int(h.get("prestige", 0))
+	if pv > 0:
+		var tier := String((load("res://scripts/season.gd") as GDScript).call("prestige_tier", pv))
+		if tier != "" and tier != "newcomer":
+			who += " \u00b7 " + tier.capitalize()
+	return who
 
 ## L57: the subject the DIRECTOR pane is framing - the auto-director's current pick, else
 ## the eye's selection, else none (the eye is touring the town).

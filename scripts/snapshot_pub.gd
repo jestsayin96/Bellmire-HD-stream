@@ -912,6 +912,20 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["prestige"] = _sn.prestige(id) if _sn else 0
     row["prestige_tier"] = _sn.tier(id) if _sn else "newcomer"
     row["season_days_left"] = _sn.days_remaining() if _sn else 0
+    # S278 (additive): deeds & title fields for the hub Deeds panel.
+    var _ach: Node = town.get_node("Achievements") if town and town.has_node("Achievements") else null
+    if _ach:
+        _ach.check_all(id)  # scan stats, award any new deeds
+        var _ad: Dictionary = _ach.hero_snapshot(id)
+        row["deeds_earned"] = _ad.get("deeds_earned", 0)
+        row["deeds_total"] = _ad.get("deeds_total", 0)
+        row["title"] = _ad.get("title", "")
+        row["deeds_recent"] = _ad.get("deeds_recent", [])
+    else:
+        row["deeds_earned"] = 0
+        row["deeds_total"] = 0
+        row["title"] = ""
+        row["deeds_recent"] = []
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

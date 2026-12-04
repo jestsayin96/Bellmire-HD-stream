@@ -374,6 +374,7 @@ var errand: Errand
 var dropbag: Dropbag
 var morality: Morality
 var season: Node  # Season (System 30)
+var achievements: Node  # Achievements (System 32)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -585,6 +586,11 @@ func _ready() -> void:
     season.name = "Season"
     add_child(season)
     season.call_deferred("setup", self)
+    var _AchievementsScript = load("res://scripts/achievements.gd")
+    achievements = _AchievementsScript.new()
+    achievements.name = "Achievements"
+    add_child(achievements)
+    achievements.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

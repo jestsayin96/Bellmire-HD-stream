@@ -51,6 +51,25 @@
 - **No snapshot field used as URL, src, href, selector or style.**
 - **No new innerHTML sites.**
 
+## Hall Business panel (H129) security notes
+
+- **paintShadowExtras()**: all DOM built with `el()`/textContent. No innerHTML.
+- **SHADOW_EXTRAS_TEXT**: sourced from `LORE_FROZEN.hub_shadow_extras_text` — page-owned,
+  frozen at load, never from snapshot.
+- **hero.shadow_hall, hero.jailed, hero.shadow_duel_wins**: all rendered via
+  el()/textContent only. `clean()` applied to numeric duel_wins via `String(+duelWins)`.
+- **Icon paths**: all static string literals from `web/icons/shadow/` —
+  `shadow_duel.png`, `shadow_steal.png`, `shadow_job.png`, `shadow_record.png`,
+  `shadow_cells.png`, `shadow_job_smuggling.png`, `shadow_job_sabotage.png`,
+  `shadow_job_extortion.png`, `shadow_job_forgery.png`. Never from snapshot data.
+- **Job types**: iterated from hardcoded `jobTypes[]` array — keys and icon filenames
+  are page-owned string literals, never from snapshot.
+- **aria-label**: built from SHADOW_EXTRAS_TEXT (page-owned) + textKey lookup
+  (page-owned key). Never snapshot data in attribute.
+- **No new CSP origins** added.
+- **No snapshot field used as URL, src, href, selector or style.**
+- **No new innerHTML sites.**
+
 ## Previous builds
 
 - H100: el() 871, innerHTML 17, eval 0, Function 0. CSP unchanged.

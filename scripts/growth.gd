@@ -389,6 +389,20 @@ func _upgrade(plot: Dictionary) -> void:
             _prop(produce, PROPS, "Bag", pp + Vector3(pr_side * 0.85, 0.0, 0.3), 0.5, 1.2)
     _layer(3, produce)
     _lod(produce, 65.0)       # S268: street-side produce displays
+    # S275: market-town window flower boxes — small wooden planters with flowers
+    # below the upper windows on the front face, one on each side of the door.
+    # Adds colour to house facades visible from the stream camera at L3+.
+    var wbox := Node3D.new()
+    h.add_child(wbox)
+    for sgn in [-1.0, 1.0]:
+        var wx := door.x + float(sgn) * 2.4
+        var wz := door.z - 0.05  # flush with front wall
+        _box(wbox, Vector3(0.9, 0.28, 0.32), Vector3(wx, 1.72, wz), _wood)
+        _box(wbox, Vector3(0.82, 0.04, 0.26), Vector3(wx, 1.86, wz), _soil)
+        var fnm: String = ["Flower_3_Group", "Flower_4_Group"][int(absf(wx * 5.0 + h.position.z * 3.0)) % 2]
+        _prop(wbox, NATURE, fnm, Vector3(wx, 1.87, wz), 0.0, 0.42)
+    _layer(3, wbox)
+    _lod(wbox, 80.0)      # S275: window flower boxes
     # market town: a hanging sign in the district's colour and a lamp by the door
     var signs := Node3D.new()
     h.add_child(signs)

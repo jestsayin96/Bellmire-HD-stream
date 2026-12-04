@@ -36,7 +36,7 @@ func _process(_dt: float) -> bool:
 		var now := int(Time.get_unix_time_from_system())
 		var life: int = Roster.BAG_LIFE_S
 		# (tag, scale, bag count, seconds left)
-		for sc in [1.0]:
+		for sc in [1.0, 1.25, 1.5]:
 			_cases.append(["n", sc, 3, 272, 12, 5])
 			_cases.append(["hot", sc, 12, 45, 1, 0])
 			_cases.append(["big", sc, 99, 7199, 123, 6])

@@ -47,9 +47,9 @@ Prices are list prices: the counter is a CHA check (haggling), and guild rank ta
 | `!miniboss` | !elite, !elites | [name] | free | The 70 elites that hold a chamber alone, one to a chamber. Ask with no name for how many stand and how to ask; ask by name, or by the trade it keeps as its mark, for one of them: what it is called, what it was, and how it looks when you come through the door. Asking changes nothing - it only reports. Every line of their feed is on the hub. (no hero needed) | `!miniboss Ordrik` |
 | `!bank` |  |  | free | The bank, where gold is kept from the dungeon. It is run on the hub, under The bank. This command only points you there. (no hero needed) | `!bank` |
 | `!room` |  |  | free | Your room at the inn. It is kept on the hub, under The inn. This command only points you there. (no hero needed) | `!room` |
-| `!store` |  |  | free | What you have put by in store. It is kept on the hub, in your room. This command only points you there. (no hero needed) | `!store` |
-| `!take` |  |  | free | Taking what you put by out of store. It is done on the hub, in your room. This command only points you there. (no hero needed) | `!take` |
-| `!upgrade` |  |  | free | Upgrades are bought and kept on the hub, not in chat. This command only points you there. (no hero needed) | `!upgrade` |
+| `!store` |  |  | free | Putting things by in your room. It is done on the hub, under The inn. This command only points you there. (no hero needed) | `!store` |
+| `!take` |  |  | free | Taking what you put by out of your room. It is done on the hub, under The inn. This command only points you there. (no hero needed) | `!take` |
+| `!upgrade` |  |  | free | Room upgrades are bought on the hub, under The inn, not in chat. This command only points you there. (no hero needed) | `!upgrade` |
 | `!checkin` |  |  | free | Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there. (no hero needed) | `!checkin` |
 | `!errand` |  |  | free | The town's errands. They are taken on the hub, under Town jobs. This command only points you there. (no hero needed) | `!errand` |
 | `!daily` |  |  | free | Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there. (no hero needed) | `!daily` |

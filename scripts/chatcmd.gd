@@ -1373,9 +1373,9 @@ static func hub_url() -> String:
 const HUB_ROUTE := {
     "bank": "The bank is on the hub.",
     "room": "Your room at the inn is on the hub.",
-    "store": "Your stores are on the hub, in your room.",
-    "take": "Taking from store is done on the hub, in your room.",
-    "upgrade": "Upgrades are done on the hub.",
+    "store": "Storing is done on the hub, under The inn.",
+    "take": "Taking from your room is done on the hub, under The inn.",
+    "upgrade": "Room upgrades are done on the hub, under The inn.",
     "checkin": "Your daily check-in is on the hub.",
     "errand": "Town jobs are on the hub.",
     "daily": "Your daily check-in is on the hub.",

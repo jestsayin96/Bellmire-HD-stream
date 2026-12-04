@@ -559,9 +559,10 @@
       "aliases": [],
       "args": "",
       "cost": "free",
-      "needs_hero": true,
-      "short": "Join the community boss rally. Stand with the town against a great beast.",
-      "what": "When a beast rises against the town, join the rally to fight it. Each hero strikes on a timer based on their attack. Everyone who struck a blow shares in the spoils when the beast falls."
+      "needs_hero": false,
+      "short": "The town rally. Joined on the hub, under Rally.",
+      "what": "The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there.",
+      "example": "!rally"
     },
     "scout": {
       "aliases": [],

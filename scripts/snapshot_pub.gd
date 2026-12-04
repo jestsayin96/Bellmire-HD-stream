@@ -211,6 +211,12 @@ func build_payload() -> Dictionary:
         out.merge(_rl.snapshot_data())
     else:
         out["rally_active"] = false
+    # S285: spectator bets snapshot
+    var _bt: Node = town.get_node("Bets") if town and town.has_node("Bets") else null
+    if _bt and _bt.has_method("snapshot_data"):
+        out.merge(_bt.snapshot_data())
+    else:
+        out["bet_round"] = false
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -1006,6 +1012,17 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["rally_total"] = 0
         row["rally_in"] = false
         row["rally_blows"] = 0
+    # S285 (additive): spectator bet stats for the hub.
+    var _bt: Node = town.get_node("Bets") if town and town.has_node("Bets") else null
+    if _bt and _bt.has_method("hero_snapshot"):
+        var _bd: Dictionary = _bt.hero_snapshot(id)
+        row["bet_active"] = _bd.get("bet_active", false)
+        row["bet_option"] = _bd.get("bet_option", "")
+        row["bet_amount"] = _bd.get("bet_amount", 0)
+    else:
+        row["bet_active"] = false
+        row["bet_option"] = ""
+        row["bet_amount"] = 0
     # S282 (additive): notification stats for the hub.
     var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
     if _nn:

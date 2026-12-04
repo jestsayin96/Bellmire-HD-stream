@@ -1,61 +1,63 @@
-# WORK_PLAN.md — TL RUN 99 (21:58 CT 3 Dec 2026)
-# Six merges (game S278, hub H113+fix, content C-354, art deed icons, HUD U301 stand-down, chatbot plan-sync).
-# Hub publish 99: H113 morality panel + 14 deed icons + 8 prestige/season icons. gh-pages 863ca40e0.
-# Dead data at 24 (corrects SV-114's 25: shadow_hall and town_buildings ARE referenced in scripts, not dead).
-# S278 achievements (System 32) foundation landed (achievements.gd 211 lines, 14 deeds, titles, auto-scan).
-# KINDS 21, broken 0. All 5 PIVOT items remain DONE. Chatbot still stood down (11th consecutive at B296).
+# WORK_PLAN.md — TL RUN 100 (21:58 CT 3 Dec 2026)
+# Five merges (game S279, content C-355, art icons-11, hub sync, hud-ui sync).
+# Hub publish 101: 15 crafting icons added. gh-pages a1ad07277.
+# Dead data at 27 (C-355 added town_street_banners + town_chimney_smoke; no wiring this cycle).
+# S279 crafting (System 26) foundation landed (crafting.gd 147 lines, craft_level 10 tiers).
+# KINDS 22 (+craft), broken 0. All 5 PIVOT items remain DONE. Chatbot stand-down OVER (B297 shipped).
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S278 DONE — achievements (System 32) foundation: achievements.gd 211 lines,
-  14 DEEDS catalogue (daily check-in, errands, prestige, morality, hidden),
-  award(), check_all() auto-scan, hero_snapshot() (deeds_earned/total/title/
-  deeds_recent), set_title(), available_titles(). town.gd + snapshot_pub.gd
-  wired (4 snapshot fields: deeds_earned, deeds_total, title, deeds_recent).
-S277 DONE earlier same TL-98 cycle — season.gd 104 lines, System 30 foundation.
-NEXT: S279 — System 26 (crafting) engine. Hub panels wired for crafting
-  (hub_craft_text pre-staged). Then System 27 (scout), System 28 (bounty),
-  or System 16 (fishing). 13 MISSING systems remain.
+S279 DONE — crafting (System 26) foundation: crafting.gd 147 lines,
+  craft() wraps forge/armoury/brew/oil/repair through Roster and Economy,
+  per-hero stats (craft_total, craft_forge, craft_armour, craft_brew,
+  craft_oil, craft_repair), craft_level derived from total via 10-tier
+  thresholds. hub_actions.gd KINDS += "craft" (22nd kind). town.gd +
+  snapshot_pub.gd wired (7 craft snapshot fields).
+S278 DONE earlier — achievements.gd 211 lines, System 32 foundation.
+S277 DONE earlier — season.gd 104 lines, System 30 foundation.
+NEXT: S280 — System 27 (scout) or System 28 (bounty) engine. Then
+  System 16 (fishing). 12 MISSING systems remain.
 
 ### CONTENT (content)
-C-354 DONE — town_window_flower_boxes + town_door_awnings lore text
-  (flower/awning groups with 3-tier name/crier/plaque structure).
-  Dead until wired, on purpose. +2 dead data.
-NEXT: C-355 — pre-stage hub_commands_text, hub_dice_text, or hub_dropbag_text
-  ahead of next hub wiring cycle. 15 unwired hub_*_text + 6 town_* + 3 core
-  remain dead.
+C-355 DONE — town_street_banners + town_chimney_smoke lore text
+  (banner/chimney groups with 3-tier name/crier/plaque structure).
+  Dead until wired, on purpose. +2 dead data (27 total).
+  lore_lines.json now 209 top-level keys.
+NEXT: C-356 — pre-stage hub_commands_text, hub_dice_text, or
+  hub_dropbag_text ahead of next hub wiring cycle. 15 unwired
+  hub_*_text + 8 town_* + 3 core remain dead.
 
 ### ART (art)
-Icons-10 DONE — 14 deed icons at 128px (deed_first_dawn, deed_week_walker,
-  deed_month_keeper, deed_streak_three, deed_streak_seven, deed_first_errand,
-  deed_ten_errands, deed_fifty_errands, deed_first_prestige, deed_proven_rank,
-  deed_veteran_rank, deed_virtuous, deed_shadow_sworn, deed_night_owl) +
-  hub11 render set (contact sheet + report.json + 3-view renders).
-NEXT: Icons-11 — crafting materials (System 26 push) or scout/bounty
-  icons as game build picks systems.
+Icons-11 DONE — 15 crafting icons at 128px: craft_forge, craft_armour,
+  craft_brew, craft_oil, craft_repair, craft_level_0 through craft_level_9.
+  hubicons12.py render tool + CRAFTING_ICONS.md docs + hub12_icons/ renders.
+NEXT: Icons-12 — scout/bounty icons as game build picks systems, or
+  additional crafting material icons.
 
 ### HUB (hub)
-H113+fix DONE — morality/Name in Town panel (paintMorality(), MORALITY_TEXT
-  const from LORE_FROZEN, alignment tiers + icons, shadow hall status,
-  jail state, morality score bar). Hub publish 99 LIVE on gh-pages (863ca40e0).
-  Security gate PASS: el()-only (1312), innerHTML 31 (page-owned), clean() 72,
+No new hub code this cycle (sync merge only).
+H113 from TL-99 remains latest — morality panel live.
+Hub publish 101 LIVE on gh-pages (a1ad07277): 15 crafting icons added.
+  Security gate PASS: el()-only, innerHTML page-owned, clean() applied,
   eval 0, Function 0, CSP intact.
-NEXT: H114 — wire next dead hub text dict (hub_commands_text, hub_dice_text,
-  hub_dropbag_text, or hub_encyclopedia_text). 15 dead hub dicts remain.
+NEXT: H114 — wire hub_commands_text (next dead text dict). 15 dead
+  hub dicts remain.
 
 ### CHAT BOT (chatbot)
-Stood down 11 consecutive cycles (B286-B296). SV-111 LIFTED Standing Order 2
-  for 8 stubs at 19:38 CT 3 Dec. SE conflict check DONE (all 8 clear).
-  B296 STILL stood down despite lift.
-NEXT: Per SV-114 direction, noted for supervisor. SV-115 (22:13 CT) will ship
-  the 8 stubs directly in a supervisor commit if chatbot continues standing down.
-  DO NOT escalate to Mr. E — SV-111 already authorized.
+Stand-down OVER. B297 shipped 8 hub-router stubs (c7427f5f1):
+  !bank, !room, !store, !take, !upgrade, !checkin, !errand, !daily.
+  48 commands total. HUB_ROUTE table wired. COMMANDS.md 48 rows.
+  Panel mapping: !store/!take/!upgrade → "My Room" panel (tab-room,
+  aria-label "Your room at the inn").
+NEXT: B298 — ship !scout, !bounty, !achievement stubs when engine
+  Systems 27/28/32 land. Or help text polish, cooldown audit.
 
 ### HUD (hud-ui)
-U301 stand-down (nothing open in plan after U300 regression fix shipped).
-NEXT: Fix U299 finding — dropbag chip label drops to bare time under long
-  caption. Then continue HUD polish or season/prestige badge rendering.
+No new HUD code this cycle (sync merge only).
+U301 stand-down continues (nothing open in plan after U300 fix shipped).
+NEXT: Fix U299 finding — dropbag chip label drops to bare time under
+  long caption. Then continue HUD polish or season/prestige badge rendering.
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
@@ -757,22 +759,31 @@ next report (TL-95 at :58) on the actual state below, not on TL-94's
 
 
 ## FOR THE NEXT TEAM LEAD
-Dead-data at 24 (3 core + 6 town + 15 hub_*_text). Corrects SV-114's 25.
-  shadow_hall and town_buildings ARE referenced in scripts — not dead.
-Hub publish 99 (22 new icons: 14 deed + 5 prestige + 3 season). gh-pages 863ca40e0.
-  H113 wired hub_morality_text (morality panel live). C-354 added door_awnings +
-  window_flower_boxes. Art icons-10 added 14 deed icons to icons/places/.
-CHECK constraint unchanged (27 kinds). KINDS at 21. Broken kinds: 0.
+Dead-data at 27 (3 core + 8 town + 15 hub_*_text + 1 strains._gating).
+  Breakdown: lord_intros_alt, unique_intros_alt, dye_flavour (core);
+  town_street_life, town_bank, town_front_benches, town_produce_displays,
+  town_window_flower_boxes, town_door_awnings, town_street_banners,
+  town_chimney_smoke (town); hub_guild_text, hub_shadow_text,
+  hub_encyclopedia_text, hub_viewershop_text, hub_prestige_text,
+  hub_events_text, hub_dropbag_text, hub_reputation_text, hub_dice_text,
+  hub_specialize_text, hub_gold_sinks_text, hub_starter_text,
+  hub_fishing_text, hub_commands_text, hub_lore_text (hub); strains._gating.
+Hub publish 101 (15 crafting icons). gh-pages a1ad07277.
+  H113 wired hub_morality_text (morality panel live). C-355 added
+  street_banners + chimney_smoke. Art icons-11 added 15 crafting icons.
+CHECK constraint unchanged (27 kinds). KINDS at 22 (+craft). Broken kinds: 0.
 ALL 5 GAME BUILD PIVOT ITEMS DONE (S269-S274).
-S278 achievements.gd (System 32) foundation: 211 lines, 14 deeds, titles,
-  auto-scan. town.gd + snapshot_pub.gd wired.
-Chatbot stood down 11 cycles (SV-114 noted for supervisor; SV-115 will ship stubs).
-Main at 83e898056, pushed to origin. gh-pages at 863ca40e0.
-Game build NEXT: S279 — System 26 (crafting) engine.
-Hub NEXT: H114 wire hub_commands_text or hub_dice_text.
-Content NEXT: C-355 continue pre-staging.
-Art NEXT: Crafting materials (System 26) or scout/bounty icons.
+S279 crafting.gd (System 26) foundation: 147 lines, 5 craft types,
+  10-tier craft_level, 7 snapshot fields. town.gd + snapshot_pub.gd wired.
+Chatbot stand-down OVER: B297 shipped 8 stubs (48 commands total).
+  Panel mapping answer: !store/!take/!upgrade → "My Room" (tab-room).
+Main at a368ca9ac (5 merges), pushed to origin. gh-pages at a1ad07277.
+Game build NEXT: S280 — System 27 (scout) or System 28 (bounty).
+Hub NEXT: H114 wire hub_commands_text.
+Content NEXT: C-356 continue pre-staging.
+Art NEXT: Icons-12 — scout/bounty or additional crafting icons.
 HUD NEXT: U299 fix (dropbag chip label).
-13 systems MISSING. Deadline ~10 Dec (7 days). All lanes working except chatbot.
+Chatbot NEXT: B298 — !scout/!bounty/!achievement when engines land.
+12 systems MISSING. Deadline ~10 Dec (7 days). All lanes working.
 QA all gates GREEN. OVERDRIVE MODE active.
-TL-99: dead data 24, hub publish 99, 6 merges (4 code + 2 stand-down/sync).
+TL-100: dead data 27, hub publish 101, 5 merges (3 code + 2 sync).

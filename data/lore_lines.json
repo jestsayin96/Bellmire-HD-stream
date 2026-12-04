@@ -25707,4 +25707,126 @@
       }
     ]
   }
+,
+  "bounty_board": {
+    "_note": "C-358 / System 28 (bounty.gd CATALOGUE, S281): words for the daily bounty board. entries is keyed by the game's bounty id; name is the exact CATALOGUE name string, so the hub can match on id and check on name. posted = one plain line for the board card, done = the line when the reward is paid. game_lines = plain replacements for the engine's terse replies, tokens {name} {desc} {gold} {n} {total} {stat}. stat_labels = readable word for each hero stat the bounty counts. tiers = label for tier 1 to 3. panel = hub strings. Tokens are filled by the game. No figures, no floor count stated in any flavour line. NO `see` key on purpose. NOTE: hub_bounty_text (C-342) was staged for a player-posted bounty on a target; this block is the catalogue board the engine actually shipped. Both stay. READ BY: nothing yet. Dead until wired, on purpose.",
+    "panel": {
+      "title": "The Board",
+      "sign_in": "Sign in to take a bounty",
+      "intro": "The town posts four bounties a day. Take one. Finish it. Collect.",
+      "today": "Today's board",
+      "today_empty": "The board is bare today.",
+      "tier": "Tier",
+      "reward": "Reward: {gold} gold",
+      "accept": "Take it",
+      "progress": "Progress: {n} of {total} {stat}",
+      "claim": "Collect",
+      "abandon": "Drop it",
+      "active": "Your bounty",
+      "none_active": "You have no bounty. Take one from the board.",
+      "done": "Done. Collect your reward.",
+      "total": "Bounties paid: {total}",
+      "cooldown": "The clerk is counting. Come back shortly.",
+      "pending": "Sent. The board will update when the game next checks in.",
+      "unpublished": "The board has not reported in yet."
+    },
+    "tiers": [
+      "Plain work",
+      "Hard work",
+      "Heavy work"
+    ],
+    "stat_labels": {
+      "kills": "kills",
+      "floors": "floors cleared",
+      "errand_total": "errands done",
+      "craft_total": "things crafted",
+      "scout_total": "scouts done",
+      "daily_best": "days in a row"
+    },
+    "game_lines": {
+      "accepted": "Bounty taken: {name}. {desc}",
+      "dead": "The dead take no bounties.",
+      "busy": "You already hold one ({name}). Finish it or drop it first.",
+      "same": "That one is already yours. Check how it stands.",
+      "not_posted": "That bounty is not on the board today.",
+      "unknown": "The clerk has no such bounty.",
+      "none_active": "You hold no bounty. The board is by the square.",
+      "expired": "That bounty was taken down. Look at the board for a new one.",
+      "complete": "{name} is done. Collect your pay.",
+      "progress": "{name}: {n} of {total} {stat}.",
+      "none_claim": "You have nothing to collect.",
+      "not_done": "{name} is not done yet. {n} of {total}.",
+      "claimed": "Paid: {name}. {gold} gold.",
+      "none_drop": "You have no bounty to drop.",
+      "abandoned": "Dropped: {name}. The clerk strikes your name off."
+    },
+    "entries": {
+      "slay_ten": {
+        "name": "Pest Control",
+        "posted": "Something has been at the cellars. The clerk wants it stopped.",
+        "done": "The clerk counts the tails and pays."
+      },
+      "slay_fifty": {
+        "name": "Dungeon Sweep",
+        "posted": "The lower rooms fill up again. Someone has to clear them.",
+        "done": "The clerk marks the rooms swept and pays."
+      },
+      "slay_hundred": {
+        "name": "Beast Breaker",
+        "posted": "A long list of beasts and a short purse for the one who ends it.",
+        "done": "The clerk reads the tally twice. Then he pays."
+      },
+      "clear_three": {
+        "name": "Shallow Diver",
+        "posted": "A short trip below. Go down, clear it, come home.",
+        "done": "You came back up on your feet. The clerk pays."
+      },
+      "clear_ten": {
+        "name": "Depths Walker",
+        "posted": "The deeper rooms need walking. The town wants them walked.",
+        "done": "Your boots are proof enough. The clerk pays."
+      },
+      "clear_thirty": {
+        "name": "Underking",
+        "posted": "Nobody has held the whole dark. The board pays for it anyway.",
+        "done": "The clerk stands when you come in. He pays in full."
+      },
+      "errand_five": {
+        "name": "Willing Worker",
+        "posted": "The town has small jobs and few hands.",
+        "done": "Small jobs, done. The clerk pays."
+      },
+      "errand_twenty": {
+        "name": "Town Hand",
+        "posted": "Half the street has your name down for something.",
+        "done": "The street speaks well of you. The clerk pays."
+      },
+      "craft_five": {
+        "name": "Forge Starter",
+        "posted": "The smith wants proof you can hold a hammer.",
+        "done": "The smith nods at the work. The clerk pays."
+      },
+      "craft_twenty": {
+        "name": "Workshop Regular",
+        "posted": "A steady hand at the counter. The bench has your mark.",
+        "done": "The bench is worn where you stand. The clerk pays."
+      },
+      "scout_three": {
+        "name": "Wide Eyes",
+        "posted": "The roads want looking at. Go and look.",
+        "done": "You saw the roads. The clerk pays for what you saw."
+      },
+      "scout_ten": {
+        "name": "Trailblazer",
+        "posted": "The map has gaps. Fill a few.",
+        "done": "The map has fewer gaps. The clerk pays."
+      },
+      "streak_five": {
+        "name": "Faithful",
+        "posted": "Show your face at the square, day after day.",
+        "done": "Five mornings, no gap. The clerk pays."
+      }
+    }
+  },
+  "_note_c358": "C-358 (4 Dec 2026): the WORK_PLAN content row (hub_dice_text, hub_encyclopedia_text, hub_events_text) was stale: all three were staged long ago and H116 has wired events. Every town prop already has words (C-343 to C-356) and C-357 covered scout and crafting. So this took the next gap: S281 bounty.gd shipped a 13-entry CATALOGUE of goal bounties (a daily board of four) with no flavour text, and the existing hub_bounty_text describes a different, player-posted design. New top-level block bounty_board = {panel, tiers, stat_labels, game_lines, entries{id: {name, posted, done}}}. Names match bounty.gd CATALOGUE exactly; ids are the game's ids. Plain copy, short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file."
 }

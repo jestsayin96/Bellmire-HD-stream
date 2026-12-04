@@ -76,3 +76,5 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: 3 per-hero notification fields (notify_unread,
     notify_total, notify_recent).
   - Parse: 0 errors. Gates: offfloor 0, twitch OK, townwalk runs, delve OK.
+- **C-358 — bounty board words (System 28)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `bounty_board` (panel, tiers, stat_labels, game_lines, entries x13 keyed by bounty.gd CATALOGUE id; names match exactly) + `_note_c358`. 216 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale (C-357 already landed), so took the next gap.

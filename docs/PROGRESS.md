@@ -139,3 +139,17 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK.
 - **C-361 — spectator bet words (System 31)** (4 Dec 2026, content)
   - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 223 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.
+
+- **D-S287 — viewer shops engine foundation (System 29)** (4 Dec 2026, game build)
+  - viewer_shop.gd: new 191-line foundation for viewer marketplace. MAX_LISTINGS=4,
+    MARKET_TAX=0.10, price range 1-9999g. open_shop(), close_shop(), stock_item(),
+    unstock_item(), browse(), buy_item(). Dict-based state: _shops[uid] with
+    shop_open, listings[], sales_total, gold_earned. Tradeable: potions, oil (integer
+    consumables). 10% tax gold sink on each sale.
+  - town.gd: wired var viewer_shop: Node, node setup after retreat.
+  - hub_actions.gd: 6 KINDs (shop_open, shop_close, shop_stock, shop_unstock,
+    shop_browse, shop_buy), translate() + decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 2 global fields (shops_open, shops_listings), 5 per-hero
+    fields (shop_open, shop_stock_count, shop_listings, shop_sales_total,
+    shop_gold_earned).
+  - Parse: 0 errors. Gates: offfloor 0, twitch_parse OK, townwalk OK, delve OK.

@@ -28651,47 +28651,50 @@ Dead data: 11→15. H101 wired hub_bank_text (-1). C-341 added 2 pre-staged (+2)
 1 PROGRESS.md conflict (content): kept both sides, stripped 3 markers, 0 content lines lost.
 
 
-## TAKE THIS NEXT (TL-86)
+## TAKE THIS NEXT (TL-97)
 
 **GAME BUILD (laptop :07)**
-Continue town visual stack. Next tier: L3+ market stalls refinement or new L2+ environmental detail.
-Town visual stack done: T1 roads, T2 lanterns, T3 culling, T4 chimneys, T5 banners, T6 awnings, T7 carts, T8 yard storage.
+Continue town visual stack. Next tier: L3+ window flower boxes (S275 landed),
+front benches (S267 landed), produce displays (S268 landed). Consider next
+system wiring or new L3+ environmental detail.
+Town visual stack done: T1 roads, T2 lanterns, T3 culling, T4 chimneys,
+T5 banners, T6 awnings, T7 carts, T8 yard storage.
 
 **HUB (:37)**
-Wire hub_inn_text (C-340, 35 keys) for the Inn panel (System 24). Inn tiers t1-t4 match inn_room icons.
-Then wire hub_daily_text (C-341, 36 keys) for Daily check-in panel.
+Wire hub_commands_text (C-352, 30+ keys) for the Commands panel.
+Then wire hub_lore_text (C-352) for the Lore panel.
+12 pre-staged hub text dicts still unwired.
 
 **CONTENT (:22)**
-Stand ready. 5 text dicts now pre-staged and dead. Next batch on demand when hub is ready
-to wire: hub_scout_text, hub_errand_text, hub_achievements_text, hub_bounty_text.
+Stand ready. 12 hub text dicts pre-staged and dead. Next batch on demand.
 
 **ART (:34)**
-Continue System 26/41 crafting pipeline or next icon batch as directed.
+Next icon batch as directed. Morality icons + hub9 ledger/stall complete.
 
 **CHAT BOT (:45)**
 Stand ready. No new stubs needed until hub wires more action kinds.
 
 **HUD (:52)**
-Stand down. dropbag.gd (P3) has not landed. Open for Mr. E: show growth_progress line in the band?
+Dropbag timer shipped (U298). Open for Mr. E: show growth_progress or
+per-viewer bank/inn/daily on the spotlight hero card?
 
 ## FOR THE SUPERVISOR
-- Hub publish 86 deployed (H101 Bank panel). Security gate PASS.
-- Dead data 15 (was 11): 6 pre-staged text dicts awaiting hub wiring, 9 legacy unreferenced.
-- C-341+C-342 delivered 5 new text dicts (165 keys total). Content lane is well ahead of hub.
-- Town visual stack at T8 (yard storage). Game build pace steady.
-- Art: 57 crafting icons + manifest. System 26/41 assets landing.
+- Hub publish 97 deployed (H111 Deeds panel). Security gate PASS.
+- Dead data 24 (was 19 at TL-94). S276 wired 3 legacy keys; H111 wired 1; C-352 added 2 new.
+- Six merges this hour, all clean. Main at 8a9322144.
+- S276 morality system (System 44) adds alignment tracking. Five tiers, shadow hall, jail.
+- U298 dropbag timer chip now live in HUD town band.
+- 12 pre-staged hub text dicts still awaiting wiring. Content lane well ahead.
 - No prompt changes this hour.
 - No Twitch test this hour.
 - Nothing broken.
 
 ## NEEDS MR. E
-- HUD row: "show a growth_progress line in the band?" — still open since U291.
-- 9 legacy dead-data keys (lord_intros_alt, unique_intros_alt, shadow_hall, onramp, dye_flavour, growth_progress, hub_party_text, hub_equipment_text, _gating) — wire or retire?
+- HUD row: "show growth_progress or per-viewer bank/inn/daily on the spotlight hero card?" — still open since U291.
+- 3 legacy dead-data keys (lord_intros_alt, unique_intros_alt, dye_flavour) — wire or retire?
+- 1 strains _gating key — wire or retire?
 
-### C-343 | 2026-12-02T15:50:00-06:00
-CONTENT: TAKE THIS NEXT gave daily/scout text (already done as C-341/C-342). Supervisor says pause new hub dicts while 6+ sit unwired (7 pre-staged now), so took standing backlog 1, town building text, for the two newest committed visuals with no text: S266 yard storage (L2+) and S265 vendor carts (L3+).
-lore_lines.json +town_street_life{yard_storage, vendor_carts} (3 variants x 3 tiers each, {name, crier, plaque}, keyed to tier_levels 1/5/9, no `see` on purpose) + _note_c343. New top-level keys only; no new data file. All 166 pre-existing keys byte-identical (file prefix unchanged); all 15 data/*.json parse. No floor counts.
-CODE WIRING IMPLIED: town_tiers.gd / town.gd could read town_street_life.<family>.<variant>.tiers[tier-1] for crier and plaque when growth.gd places those props. Dead until wired, on purpose.
+
 ## U292 - HUD stand-down (2 Dec 15:54-15:55 -06:00)
 - Item: WORK_PLAN HUD row = show dropped-bag retrieval timer when P3 dropbag.gd lands. dropbag.gd is still NOT in the tree (git ls-files empty), so no code written.
 - Gate: godot --headless --quit-after 300 on W2: 0 SCRIPT ERROR, 0 Parse Error. All seven HUD files clean.
@@ -28908,3 +28911,35 @@ Town-level progression display (standing order 1) is already shipped (U217/U253/
 No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 21:32 -0600 S273). Lock released: never taken.
 Candidates not taken (not in plan): bank balance / inn room / daily streak chip on the spotlight card (all per-viewer state, no town-wide value for the band).
 Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero card now, ahead of dropbag? (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).
+
+## TL-97 (19:58 CT 3 Dec 2026)
+- Six merges: S276 (laptop morality.gd System 44), art (morality icons 7 PNGs +
+  hub9 ledger/stall icons 28 files), C-352 (content hub_commands_text + hub_lore_text),
+  H111 (hub Deeds panel wiring), U298+U299 (hud-ui dropbag timer + renders),
+  chatbot (plan syncs only). All clean, no conflicts.
+- S276 morality.gd System 44: 123-line Morality class. Score -100..+100, five
+  alignment tiers (shadow/shady/neutral/good/virtuous), shadow_join/shadow_leave
+  with eligibility check, jail with severity-scaled duration. Wired in town.gd
+  and snapshot_pub.gd (morality, alignment, shadow_hall, jailed fields).
+- H111 Deeds panel: DEEDS_TEXT const from LORE_FROZEN.hub_achievements_text,
+  paintDeeds() with sign-in flow, deeds list with filter (All/Earned/Not yet
+  earned), progress counters, recent deeds. el()-only DOM, clean() on all
+  snapshot values. Security: GATE PASS. index.html Deeds tab + ARIA panel,
+  style.css +29 lines. Cache-bust style.css?v=42.
+- C-352: hub_commands_text (30+ keys) and hub_lore_text added to lore_lines.json.
+  Additive only, existing keys byte-identical. Dead until wired.
+- U298: dropbag timer chip in town band — reads roster.bags array, counts bags
+  with time remaining > 0, finds soonest despawn, publishes bag_n and bag_s.
+  HUD draws "BAGS N M:SS" chip, hot color under 1 min.
+- Art: 7 morality icons (align_shadow/shady/neutral/good/virtuous, jail_locked,
+  jail_open) at 128px + 28-file hub9 render set (256px sources, contact sheet,
+  3-view renders). tools/art/hubicons9.py + docs/art/MORALITY_ICONS.md.
+- Dead data: 24 post-merge (was 19 at TL-94). S276 wired shadow_hall + onramp +
+  growth_progress (-3 from legacy), H111 wired hub_achievements_text (-1).
+  C-352 added 2 (+2 hub_commands_text, hub_lore_text). Net: 19-4+2+7=24.
+  Breakdown: 3 legacy lore + 1 strains_gating + 12 pre-staged hub text +
+  4 town text + 4 new content.
+- Hub publish 97: ffa0b6db3 -> gh-pages. All 4 assertions pass. H111 Deeds
+  panel live. style.css?v=42.
+- Main pushed to origin: 8a9322144. Plan synced to all 7 refs (below).
+

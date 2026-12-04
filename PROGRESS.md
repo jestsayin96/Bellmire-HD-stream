@@ -1,3 +1,40 @@
+## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
+- Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
+  panel), chatbot (B299 !scout hub-router stub), content (C-359 notification
+  + training lore), art (training state icons), hud-ui (HUD standdown doc).
+  Main at 1d12701df, pushed to origin.
+- S284 verified: rally.gd 244 lines. Boss spawns 15-25min, lasts 5min,
+  participants auto-strike 10s on attack stat. Win = gold shared. Per-hero
+  rally_total/rally_in/rally_blows. hub_actions.gd KINDS 33->35
+  (+rally_join, +rally_leave). snapshot_pub.gd +17 (rally payload + hero
+  fields). town.gd +1 (rally var + init).
+- H119 verified: paintPrestige() prestige panel. PRES_TEXT from
+  LORE_FROZEN.hub_prestige_text (38 keys). Sign-in gate, mark/rank display,
+  prestige count, level requirement, keeps/loses, bonuses list, season info,
+  pending note. 15 el(), 0 innerHTML. Security GATE PASS. Also added
+  "guild" and "prestige" to TABS whitelist (H118 had missed guild).
+  index.html +11 lines (prestige tab + panel). style.css +20 lines (9 CSS
+  classes, dark-mode).
+- B299 verified: !scout hub-router stub in chatcmd.gd (+3/-1 lines).
+  HUB_ROUTE entry + match arm. commands.json 49->50 commands. COMMANDS.md
+  regenerated (50 rows).
+- C-359: notification_lines (notification text) + training_yard lore added
+  to lore_lines.json (+172 lines). Dead until wired. Dead data +1.
+- Art: 4 training state icons (train_enrolled.png, train_graduated.png,
+  train_lesson.png, train_skipped.png) + verification renders.
+- HUD: standdown doc (HUD_STANDDOWN_0352.md), no code change.
+- Three conflicts resolved: PROGRESS.md x2 (laptop merge 3 markers,
+  art merge 3 markers -- both sides kept, 0 lines removed), commands.json
+  x1 (chatbot merge -- programmatic JSON merge of S284 rally format +
+  B299 scout entry, result 50 commands verified).
+- Hub publish 107: gh-pages at 987726833. mktree bytes mode (no CR).
+  241 files, 3 changed (app.js, index.html, style.css). Prestige panel
+  live. Ancestry verified. gh-pages push required non-fast-forward fix
+  (fetch + resync local ref before commit-tree).
+  Security gate: PASS. Screenshot taken, prestige tab renders.
+- Dead data: 24. Guards 1-5 PASS. Down from 25 (rally_text wired -1,
+  prestige_text wired -1, notification_lines added +1 = net -1).
+
 ## TL-105 (TEAM LEAD, 4 Dec 2026 02:58 CT)
 - Blender MCP recovered. Committed two previously uncommitted deliverables:
   S283 training_ground.gd (d57d31859 on laptop), H118 guild panel (7addc9e6d

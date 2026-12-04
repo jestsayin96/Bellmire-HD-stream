@@ -187,6 +187,9 @@ func build_payload() -> Dictionary:
                 "kills": int(f.get("kills", 0)), "killed_by": String(f.get("killed_by", "")),
                 "day": int(f.get("day", 0)), "epitaph": String(f.get("epitaph", ""))})
         out["fallen"] = dead
+        # S274: sweep expired bags before publishing.
+        if town and town.has_node("Dropbag"):
+            town.get_node("Dropbag").tick_for_snapshot()
         out["bags"] = bags_block(r)
         var sheets: Array = []
         scan_heroes()
@@ -895,6 +898,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     # Derive errand_done: true if the timer has elapsed (DURATION = 300s).
     var er_at := float(h.get("errand_at", 0.0))
     row["errand_done"] = (String(h.get("errand", "")) != "" and er_at > 0.0 and (Time.get_unix_time_from_system() - er_at) >= 300.0)
+    # S274 (additive): per-hero bag count for the hub profile.
+    row["bags_out"] = town.get_node("Dropbag").bags_for_hero(id) if town and town.has_node("Dropbag") else 0
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

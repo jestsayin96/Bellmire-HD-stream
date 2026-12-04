@@ -1,3 +1,39 @@
+## TL-100 (TEAM LEAD, 3 Dec 2026 21:58 CT)
+- Six merges (3 code + 2 sync + 1 chatbot pre-round): laptop S279 (crafting.gd
+  147 lines, System 26 foundation), content C-355 (town_street_banners +
+  town_chimney_smoke in lore_lines.json), art icons-11 (15 crafting icons in
+  assets/icons/crafting/ + web/icons/crafting/, hubicons12 render set). Hub and
+  hud-ui received plan syncs only. B297 chatbot stubs (8 hub-router entries in
+  chatcmd.gd, 8 commands.json entries, 8 COMMANDS.md rows) merged pre-round
+  (cfa4ab65f, already on origin/main via SV-115).
+- S279 crafting.gd (System 26): 147 lines. craft() wraps forge/armoury/brew/oil/
+  repair through Roster and Economy. Per-hero stats: craft_total, craft_forge,
+  craft_armour, craft_brew, craft_oil, craft_repair. craft_level derived from
+  total via 10-tier thresholds. town.gd + snapshot_pub.gd wired (7 craft fields
+  per snapshot). hub_actions.gd gains "craft" kind (22nd). KINDS now 22.
+- C-355: town_street_banners (1 variant, 2 tiers at levels 5+9) and
+  town_chimney_smoke (1 variant, 3 tiers at level 4+). Dead until wired (+2 dead).
+- Art icons-11: 5 counter icons (craft_forge, craft_armour, craft_brew, craft_oil,
+  craft_repair) + 10-step craft level ladder (craft_level_0..9). 128px game +
+  web copies. hubicons12.py + contact sheet + 3-view renders. CRAFTING_ICONS.md.
+- Hub publish 101: a1ad07277 on gh-pages. Full 7-entry mktree from HEAD.
+  15 new crafting icons in icons/crafting/. Live URL verified 200 (root, app.js,
+  style.css, icons/crafting/craft_forge.png).
+- Dead data: 27 (was 25 at SV-115). +2 from C-355 (town_street_banners,
+  town_chimney_smoke). Breakdown: 3 core (lord_intros_alt, unique_intros_alt,
+  dye_flavour) + 8 town (town_street_life, town_bank, town_front_benches,
+  town_produce_displays, town_window_flower_boxes, town_door_awnings,
+  town_street_banners, town_chimney_smoke) + 15 hub_*_text (guild, shadow,
+  encyclopedia, viewershop, prestige, events, dropbag, reputation, dice,
+  specialize, gold_sinks, starter, fishing, commands, lore) + 1 strains._gating
+  = 27. All 5 guards PASS.
+- SV-115 emergency hub restore discovered on HEAD (6e66aa11d). Pub 97-99 had
+  broken gh-pages (missing .nojekyll, app.js, index.html, style.css, og.png,
+  fonts/). SV-115 restored as pub 100. No TL action needed; pub 101 built clean.
+- KINDS 22, broken 0. CHECK constraint unchanged (27 kinds in constraint).
+- Chatbot panel answer: !store, !take, !upgrade map to "My Room" (tab-room,
+  aria-label "Your room at the inn"). These are inn unit functions from S270.
+
 ## C-355 (CONTENT, 3 Dec 2026 22:26 CT)
 - TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three were already staged (C-352, C-350, C-349), so took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
 - lore_lines.json: town_street_banners (S263; one variant, 2 tiers keyed to levels 5 and 9 since banners start at level 5) and town_chimney_smoke (S262; one variant, 3 tiers, first spoken at level 4), plus _note_c355. {name, crier, plaque}, plain copy, no figures. No floor count stated.

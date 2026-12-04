@@ -23943,7 +23943,39 @@
       "cellarcask": "Dark brown, an old cask.",
       "townbell": "Brown-bronze, the town bell.",
       "quarryred": "Brown-red, the red vein in the stone.",
-      "northwood": "Dark green. The wood to the north."
+      "northwood": "Dark green. The wood to the north.",
+      "_alt": {
+        "black": "Black. Nothing shows on it.",
+        "white": "White until the first mud.",
+        "red": "A plain loud red.",
+        "blue": "Steady blue. Holds its colour.",
+        "green": "A dull field green.",
+        "gold": "Yellow that wants to be gold.",
+        "purple": "Was dear once. Cheaper now.",
+        "teal": "Green-blue, like the weir in shade.",
+        "brown": "Brown. It hides the mud.",
+        "grey": "Grey, like most of the days here.",
+        "ash": "Ash grey from a cold hearth.",
+        "moss": "Moss green off the north wall.",
+        "wine": "Dark wine, from the Feast Hall.",
+        "rust": "Rust, from iron left in rain.",
+        "bone": "Bone white. It takes dirt.",
+        "char": "Charred wood black. It rubs off.",
+        "copper": "Bright copper, before it turns.",
+        "plum": "A soft, bruised plum.",
+        "slate": "Wet slate grey.",
+        "ochre": "Yellow earth from the clay pit.",
+        "indigo": "Deep blue. Black in lamplight.",
+        "sage": "Dusty green, from the herb bed.",
+        "crimson": "Deep red. The Captain's colour.",
+        "mire": "Black-green, off the mire floor.",
+        "river": "Cold blue-green, like the river.",
+        "ember": "The last orange of a banked fire.",
+        "iron": "Dark grey, like a gate bar.",
+        "oak": "Oiled oak brown.",
+        "wheat": "Ripe wheat. Wears the sun well.",
+        "frost": "Pale blue, the first frost."
+      }
   },
   "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
   "_note_c325": "C-325 / hub display copy: quest_starters 8 -> 16, +8 starters at town levels 7,7,9,9,10,10,11,12 (each tied to a real works feature). Same shape as C-299. READ BY: hub quest cards when wired. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
@@ -26150,6 +26182,48 @@
         "name": "Grandmaster",
         "line": "The best smith in town. The town says so first."
       }
+    ],
+    "levels_alt": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is yours. It is empty."
+      },
+      {
+        "name": "Apprentice",
+        "line": "A few pieces made. Most hold."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith no longer watches your work."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Buyers take your work without asking."
+      },
+      {
+        "name": "Smith",
+        "line": "Folk know your mark."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "Your failures are the fewest on the street."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Other smiths send you their worst jobs."
+      },
+      {
+        "name": "Master",
+        "line": "Buyers ask for your work by name."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall asks what you make of a piece."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "No smith in town is better. They say so themselves."
+      }
     ]
   }
 ,
@@ -26378,6 +26452,83 @@
         "Word from the town.",
         "The crier has news for {name}.",
         "A note for {name}."
+      ]
+    },
+    "lines_alt": {
+      "level_up": [
+        "{name} is level {level}. Still breathing.",
+        "Level {level} for {name}. The town noticed.",
+        "{name} climbed to level {level}."
+      ],
+      "item_found": [
+        "{name} dug up {item}.",
+        "{item} is {name}'s now.",
+        "{name} came out with {item}."
+      ],
+      "death": [
+        "{name} went down. The bag is still there.",
+        "{name} is dead. Fetch the bag before someone else does.",
+        "{name} is gone from the floor. Their bag is not."
+      ],
+      "achievement": [
+        "{name} has a new deed: {item}.",
+        "Deed marked: {item}.",
+        "The town wrote down {item} for {name}."
+      ],
+      "bounty_done": [
+        "The board paid {gold} gold for {item}.",
+        "{name} closed {item}. {gold} gold.",
+        "{item} is finished. Take the {gold} gold."
+      ],
+      "bounty_failed": [
+        "{item} ran out. No coin.",
+        "The board struck {item}. Nothing paid.",
+        "{name} missed {item}. It is gone."
+      ],
+      "scout_done": [
+        "{name} walked {region} and is home.",
+        "The report from {region} is in.",
+        "{region} is scouted. Come and read it."
+      ],
+      "craft_done": [
+        "{item} is off the bench.",
+        "The smith set {item} aside for you.",
+        "{name} finished {item}."
+      ],
+      "gold_earned": [
+        "{name} took in {gold} gold.",
+        "{gold} gold landed in the purse.",
+        "The purse is {gold} gold heavier."
+      ],
+      "party_change": [
+        "{name} is in {party} now.",
+        "{name} walked out of {party}.",
+        "{party} has a new shape."
+      ],
+      "raid_survived": [
+        "{name} came through the raid.",
+        "The raid is done. {name} lived.",
+        "{name} was at the gate and is still here."
+      ],
+      "season_reward": [
+        "The season ended. {item} is waiting.",
+        "{name} is owed {item} for the season.",
+        "Season closed. Collect {item}."
+      ],
+      "quest_done": [
+        "{name} closed {item}.",
+        "{item} is done. Good work.",
+        "Quest finished: {item}."
+      ],
+      "errand_done": [
+        "{name} finished {item}. {gold} gold.",
+        "Errand closed: {item}.",
+        "{item} is run. The town is glad."
+      ],
+      "general": [
+        "The crier has a word for {name}.",
+        "There is news. It is for {name}.",
+        "A message waits for {name}."
       ]
     }
   },
@@ -26997,5 +27148,6 @@
     ]
   },
   "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
-  "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file."
+  "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
+  "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file."
 }

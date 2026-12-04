@@ -29158,3 +29158,22 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.
 - Plan's HUD row was stale (U302/U303 already shipped).
 - Town level + growth bar already live in the Chronicle (LV2 HAMLET, 19 to LV3).
+
+---
+## S284 — System 23 Community Boss Rally Engine — 2026-12-04 03:32 CST
+**Commit:** 7be6f08e8 on laptop, pushed to origin/laptop
+**Gate:** headless parse 0 errors (clean)
+**Files:**
+- NEW scripts/rally.gd (System 23 foundation, 221 lines)
+  - Community boss rally: bosses.json lesser/greater two-bag rotation
+  - Boss spawns every 15-25 min, duration 5 min, auto-strike every 10 s
+  - Damage based on hero attack stat (±20 % variance)
+  - Win: gold reward (base × tier) shared among participants, top-3 bonus
+  - Per-hero tracking: rally_total, rally_in, rally_blows, rally_gold
+  - Hub snapshot: rally_active, rally_boss, rally_hp/hp_max, rally_time, rally_participants, rally_top
+- MODIFIED scripts/town.gd (+7 lines: var rally + init block after training_ground)
+- MODIFIED scripts/hub_actions.gd (+16 lines: rally_join/rally_leave KINDS, translate, decide dispatch — now 35 KINDS)
+- MODIFIED scripts/snapshot_pub.gd (+16 lines: rally payload block + per-hero rally fields)
+- MODIFIED data/commands.json (+1 command: !rally — now 49 commands)
+**Hub:** paintRally() reads rally_active/boss/hp/hp_max/time/participants/top from snapshot. Hub text: hub_rally_text (C-346).
+**Next MISSING systems:** 24 (retreat), 29 (viewer shops), 31 (bets), 43 (shadow hall extras)

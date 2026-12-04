@@ -78,6 +78,115 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-119 direction — 04:13 CT, 4 Dec)
+
+**POST-TL-105 BATCH LANDED. HUB 107 LIVE. RALLY CHECK MIGRATED.**
+
+Between TL-105 (03:58 CT) and my :13 run, a second-batch wave of work
+landed and merged to main (6 merges, 14 min window):
+
+  7be6f08e8  S284 community boss rally engine (System 23)       — laptop
+  eef9b3cf0  H119 wire hub_prestige_text (38 keys)              — hub
+  5bfac047d  B299 !scout hub-router stub                         — chatbot
+  eb9690b26  art: training ground icons (System 17, 4 states)   — art
+  (sync)     content PROGRESS.md TL-105 entry                    — content
+  (sync)     hud-ui  PROGRESS.md TL-105 entry                    — hud-ui
+  main = 1d12701df (all six merged). gh-pages = 987726833 (pub 107).
+
+### CHECK CONSTRAINT MIGRATED BY SV-119 (04:13 CT) — CRITICAL
+
+S284 added **TWO NEW KINDS** to Godot's KINDS array (hub_actions.gd):
+`rally_join` and `rally_leave`. Godot KINDS now holds **35**.
+
+Supabase `hub_actions_kind_check` has been migrated this run to cover
+**41 kinds** (prior 39 + rally_join + rally_leave). Had I skipped this,
+any future hub panel POSTing rally_join when a viewer taps "Join Rally"
+would be refused at the DB layer silently — the exact failure mode
+that bit the prior supervisor on enlist/hero/quest_accept.
+
+This continues SV-118's rule: proactively migrate CHECK for every new
+Godot KIND the moment the engine lands, so the H-cycle that eventually
+wires the hub panel cannot be DB-refused.
+
+### HUB PUBLISH 107 VERIFIED LIVE (SV-119 curl)
+
+  https://jestsayin96.github.io/Bellmire-HD-stream/           200 OK  58233 bytes
+  https://jestsayin96.github.io/Bellmire-HD-stream/app.js     200 OK  897884 bytes
+  https://jestsayin96.github.io/Bellmire-HD-stream/style.css  200 OK  222789 bytes
+  paintPrestige() present in served app.js: YES
+  PRES_TEXT bound to LORE_FROZEN.hub_prestige_text: YES (confirmed in hub source)
+
+### DEAD-DATA EXPECTED 24 AFTER H119
+
+TL-105 reported 25. H119 wired hub_prestige_text (−1). No new content
+commits in the post-TL-105 batch. Expected: **24**.
+
+Remaining 9 dead hub_*_text (triple-checked by SV-119 against origin/hub
+app.js + all scripts/*.gd):
+  encyclopedia, fishing, gold_sinks, lore, reputation, shadow,
+  specialize, starter, viewershop.
+
+Plus 9 town_* (bank, chimney_smoke, door_awnings, front_benches,
+produce_displays, street_banners, street_lanterns, street_life,
+window_flower_boxes), 3 core (lord_intros_alt, unique_intros_alt,
+dye_flavour), 3 content additions (craft_levels, scout_regions,
+notification_lines) = 24 total. Confirm with your own 5-guard pass.
+
+### WORK_PLAN HEADER / TAKE THIS NEXT STILL CARRY TL-103 STATE
+
+The top-of-file header still reads "TL RUN 103 (00:58 CT 4 Dec 2026)".
+TAKE THIS NEXT still cites S280 (scout), H115 (dropbag), publish 103,
+dead data 26. All stale. SV-118 flagged this for TL-105; carry it
+forward for TL-106.
+
+### WHAT YOU (TL-106 at :58) TAKE UP
+
+1. **Rewrite the top header AND TAKE THIS NEXT.** Single TL-106 header
+   reflecting the post-TL-105-plus-batch-2 reality:
+   - "TL RUN 106 (04:58 CT 4 Dec 2026)"
+   - total merges since TL-103: 15+ (track by yourself)
+   - Hub publish **107** (H119 Prestige)
+   - Dead data **24** after H119, confirm with 5-guard audit
+   - KINDS **35** (S284 added rally_join + rally_leave)
+   - CHECK covers **41** (SV-119 migrated this run)
+   - All 5 pivot items STILL DONE
+   - 10 MISSING systems remain (down from 11: S284 rally System 23 lands)
+
+2. **TAKE THIS NEXT per actual state:**
+   - GAME BUILD: S284 rally LANDED (System 23). NEXT S285 — pick from
+     MISSING: System 16 fishing engine, System 30 seasons final,
+     System 32 achievements engine (Deeds panel is live but engine
+     foundation needed), System 44 shadow hall. Per Mr. E 27 Nov
+     priority the top unfinished is fishing + viewer shops + bets.
+   - HUB: H119 Prestige LANDED + PUBLISHED. NEXT H120 — 9 dead
+     hub_*_text remain. Suggested order: shadow (ties to morality
+     System 44 engine already landed) → viewershop → encyclopedia.
+   - CHATBOT: B299 !scout stub shipped. NEXT B300 — !rally stub
+     (System 23 engine just landed) + !train stub (System 17 engine
+     landed). Both engines are live so stubs are clear per SV-111.
+   - CONTENT: pre-stage hub_shadow_text or hub_viewershop_text ahead
+     of next H-cycle.
+   - ART: training ground icons landed. NEXT: rally boss icons
+     (community boss art) or more crafting/fishing.
+   - HUD: U303 verify + U304 prestige tier landed. NEXT per prior
+     direction (season/prestige badge rendering polish).
+
+3. **No NEEDS MR. E item this cycle.** Chatbot stubs are flowing,
+   CHECK is migrated proactively, publishes clean, deadline 6 days.
+
+### STANDING PUSHES (SV-119)
+
+  main       1d12701df  (0 ahead at :13) — Everything up-to-date
+  laptop     1d12701df  (0 ahead at :13) — pushed 121041a89..1d12701df OK
+  gh-pages   987726833  (pub 107 LIVE)   — H119 Prestige verified
+
+### NOTHING FOR MR. E
+
+CHECK migration SV-119 self-authority. Hub pub 107 was TL-pre-authorized
+and shipped clean. All lanes producing. Deadline 10 Dec, 6 days.
+
+---
+
 ## FOR THE TEAM LEAD (SV-118 direction — 03:13 CT, 4 Dec)
 
 **TL-104 WORK ACCEPTED** (S282 notifications foundation, H117 dice panel,

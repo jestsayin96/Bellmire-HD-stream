@@ -59,6 +59,18 @@ var _scaffolds: Array = []  # [{"node": Node3D, "until": float, "kind": String}]
 var _scaffold_parent: Node3D
 var _scaffold_text: Dictionary = {}  # S289: town_scaffolds from lore_lines.json (C-363)
 var _scaffold_text_tried := false
+# S290: town visual feature text from lore_lines.json (8 decorative features).
+# Lazy-loaded once, then _feature_tier tracks each feature's current tier (1-3)
+# so show_level() can emit crier lines on tier transitions.
+const _FEATURE_KEYS := ["town_chimney_smoke", "town_door_awnings", "town_front_benches",
+    "town_produce_displays", "town_street_banners", "town_street_lanterns",
+    "town_street_life", "town_window_flower_boxes"]
+# Economy-level thresholds for tiers 1/2/3 (from town_buildings.tier_levels)
+const _TIER_AT := [1, 5, 9]
+var _feature_text: Dictionary = {}   # key -> {tiers: [{name,crier,plaque},...], ...}
+var _feature_text_tried := false
+var _feature_tier: Dictionary = {}   # key -> int (0 = not yet shown, 1-3 = current tier)
+var _econ_level := 0                 # raw economy level before visual clamping
 
 func setup(t) -> void:
     town = t
@@ -98,6 +110,8 @@ func show_level(lv: int, quiet := false) -> void:
     # D32: economy now has 12 tiers but the visual build has 6 stages. Map two
     # tiers per stage so construction spreads across the longer climb, and keep
     # `level` in 1..6 - the contract town.gd's garrison sizing reads.
+    var old_econ := _econ_level       # S290: raw economy level for tier crier text
+    _econ_level = lv                  # S290: store before clamping
     lv = clampi((lv + 1) / 2, 1, TOP_LEVEL)
     var was := level
     level = lv
@@ -192,6 +206,9 @@ func show_level(lv: int, quiet := false) -> void:
             if not said:
                 feed.append("Builders raise scaffolding across Bellmire.")
                 if town.has_method("tag_feed"): town.tag_feed("growth")
+    # S290: emit crier text for decorative features whose tier just advanced
+    if not quiet and old_econ > 0 and _econ_level > old_econ:
+        _emit_feature_criers(old_econ, _econ_level)
 func stats() -> Dictionary:
     var built := 0
     for plot in houses:
@@ -1138,3 +1155,72 @@ func _scaffold_line(kind: String, dir: String) -> String:
     if arr is Array and not (arr as Array).is_empty():
         return String((arr as Array).pick_random())
     return ""
+
+## S290: lazy-load all 8 town_* decorative feature texts from lore_lines.json.
+## Each key has tiers[]{name, crier, plaque} used for crier lines on tier-up.
+func _feature_text_ready() -> bool:
+    if not _feature_text.is_empty():
+        return true
+    if _feature_text_tried:
+        return false
+    _feature_text_tried = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var d = JSON.parse_string(f.get_as_text())
+        if d is Dictionary:
+            for key in _FEATURE_KEYS:
+                var val = (d as Dictionary).get(key)
+                if val is Dictionary:
+                    _feature_text[key] = val as Dictionary
+    return not _feature_text.is_empty()
+
+## S290: compute the tier (1-3) for a given economy level using _TIER_AT.
+## Returns 0 if below the first threshold.
+func _econ_to_tier(econ_lv: int) -> int:
+    var t := 0
+    for threshold in _TIER_AT:
+        if econ_lv >= int(threshold):
+            t += 1
+    return t
+
+## S290: emit crier text for each decorative feature whose tier advanced.
+## Called from show_level() after the visual layer toggle.
+func _emit_feature_criers(old_econ: int, new_econ: int) -> void:
+    if not _feature_text_ready():
+        return
+    var old_tier := _econ_to_tier(old_econ)
+    var new_tier := _econ_to_tier(new_econ)
+    if new_tier <= old_tier:
+        return
+    var feed: Array = town.feed
+    for key in _FEATURE_KEYS:
+        if not _feature_text.has(key):
+            continue
+        var data: Dictionary = _feature_text[key] as Dictionary
+        var tiers = data.get("tiers", [])
+        if not (tiers is Array):
+            continue
+        # S290: for street_life, iterate sub-features (yard_storage, vendor_carts)
+        if key == "town_street_life":
+            for sub_key in (data as Dictionary).keys():
+                if sub_key.begins_with("_"):
+                    continue
+                var sub = (data as Dictionary)[sub_key]
+                if sub is Dictionary and (sub as Dictionary).has("tiers"):
+                    _emit_sub_crier(sub_key, (sub as Dictionary)["tiers"] as Array,
+                        old_tier, new_tier, feed)
+            continue
+        _emit_sub_crier(key, tiers as Array, old_tier, new_tier, feed)
+
+## S290: emit crier for one feature/sub-feature if its tier advanced.
+func _emit_sub_crier(label: String, tiers: Array, old_tier: int,
+        new_tier: int, feed: Array) -> void:
+    # Emit crier for each newly-crossed tier (old_tier+1 .. new_tier)
+    for t in range(old_tier, new_tier):
+        if t < tiers.size():
+            var entry = tiers[t]
+            if entry is Dictionary:
+                var crier = (entry as Dictionary).get("crier", "")
+                if crier is String and String(crier) != "":
+                    feed.append(String(crier))
+                    if town.has_method("tag_feed"): town.tag_feed("growth")

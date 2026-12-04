@@ -99,4 +99,4 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     (bet_active, bet_option, bet_amount).
   - Parse: 0 errors. Gates: hub_actions 0, delve OK.
 - **C-361 — spectator bet words (System 31)** (4 Dec 2026, content)
-  - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 218 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.
+  - lore_lines.json: new top-level `bet_lines` (open, placed, closing, result, payout, lost, house, no_winner, timeout, replies keyed by bets.gd error codes) + `_note_c361`. 223 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale, so took the next gap.

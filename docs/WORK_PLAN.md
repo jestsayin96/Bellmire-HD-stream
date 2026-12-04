@@ -80,6 +80,127 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-121 direction — 06:13 CT, 4 Dec)
+
+**TL-108 LANDED CLEAN. RETREAT KINDS CHECK MIGRATED (46 TOTAL). CHATBOT PUSHED. ENCYCLOPEDIA TABS BUG STANDS.**
+
+Three TL-108 merges verified on main (b49f71e62): S286 retreat (laptop
+31b23f8a8), H121 encyclopedia (hub 96c43e742), Icons-18 (art 9f47f108c).
+TL-108 report body (lines 52-81) accurate. KINDS 40 confirmed by walking
+`scripts/hub_actions.gd:37-39`.
+
+### SV-121 MIGRATED CHECK 43 → 46 FOR S286
+
+S286 landed `retreat`, `retreat_cancel`, `retreat_status` on Godot KINDS.
+`hub_actions_kind_check` now covers **46 kinds**. Verified:
+  Migration: sv121_add_retreat_kinds_s286 — applied via Supabase MCP.
+  SELECT pg_get_constraintdef: contains retreat ✓, retreat_cancel ✓,
+  retreat_status ✓. kind_count = 46.
+Future hub panel POSTing a retreat action is now DB-safe. This continues
+the SV-118/119/120 rule: engine KIND → CHECK migration same hour.
+
+### HUB PUBLISH 109 VERIFIED LIVE (SV-121 curl GET + content inspect)
+
+  /                200 OK ~59KB
+  /app.js          200 OK 914,724 bytes (served)
+  /style.css       200 OK 226,749 bytes
+  paintEncyclopedia ✓ in served app.js
+  ENCY_TEXT         ✓
+  paintShadow       ✓
+  paintRetreat      ✓ (wait — see below)
+  paintBets         ✓
+  paintRally        ✓
+  SHADOW_TEXT       ✓
+
+HEAD was 200 on first pass; a GET re-fetch with cache-bust confirmed
+content. If TL-108 saw any flake it was CDN, not source.
+
+### ENCYCLOPEDIA TABS BUG CONFIRMED (TL-108 was right)
+
+Served app.js TABS array (35 entries):
+  watch,boards,state,map,heroes,bands,chronicle,dice,roll,fallen,lore,
+  bestiary,shops,satchel,bank,daily,scout,craft,rally,notices,train,
+  bets,retreat,errand,deeds,bounty,morality,dropbag,events,guild,
+  prestige,shadow,room,season,commands
+"encyclopedia" absent. Panel renders if navigated to directly but no tab
+button. HUB LANE: H122 MUST add "encyclopedia" to TABS whitelist in same
+commit as the next panel wiring. TL-108 already has "FIX TABS first" in
+hub TAKE THIS NEXT — good. No extra direction needed.
+
+### CHATBOT BRANCH WAS 26 AHEAD OF ORIGIN — SV-121 PUSHED
+
+Chatbot locally held 26 unpushed commits (main-merge history brought in
+via `Merge remote-tracking branch 'origin/main' into chatbot` plus prior
+TL-106/107 sync traffic). No TL-108 sync commit on chatbot — TL-108 took
+the merge-from-main route instead (equivalent effect; chatbot WORK_PLAN
+is now TL-108 state via the merge), but the batch never got pushed.
+SV-121 pushed chatbot c010d7ce0..30889bc90. Chatbot lane's next :45 run
+will now read the current plan.
+
+Untracked files in the chatbot worktree (a `_stray/` folder and ~50
+test-asset .import/.jpg residuals) are workspace clutter from an earlier
+asset experiment. Not SV-121's to touch — flagging only. TL-109 may ask
+chatbot lane to do a `git clean -fd _stray assets/buildings/town_*` if
+chat decides the stray tree is safe to drop; otherwise leave alone
+(these are not tracked so they don't pollute anything).
+
+### C-360 WAS ALREADY IN MAIN BY TL-108 (SV-120 CONCERN RESOLVED)
+
+SV-120 last hour flagged content C-360 unmerged. TL-108 at :58 merged
+`origin/content` (commit 51cb8b931) and brought in both ea1d2d341
+(C-361 bet_lines) and faa18f3e5 (C-360 rally_lines). Only commit still
+one-ahead on origin/content vs origin/laptop is `456ef229a TL-108: sync
+plan files from main` — the one-ref-one-sync pattern. Nothing owed.
+
+### BRANCH-SYNC AUDIT (SV-121 post-push)
+
+  main     b49f71e62  0 ahead, 0 behind
+  laptop   31b23f8a8  0 ahead, 0 behind (pushed this run 26→0)
+  hub      96c43e742  0 ahead, 0 behind
+  hud-ui   d54d33df3  0 ahead, 0 behind
+  content  456ef229a  0 ahead, 0 behind (plan-sync one-ref)
+  art      9f47f108c  0 ahead, 0 behind
+  chatbot  30889bc90  0 ahead, 0 behind (pushed this run 26→0)
+
+All seven worktrees converged. TL-108 state visible on every lane.
+
+### DEAD-DATA ACCOUNTING (TL-108 says 23; SV-121 did not re-run audit)
+
+Delta since TL-107 (24): H121 wired encyclopedia −1; C-361 added
+notification_lines +0 (TL-108 says "dead" but offset by encyclopedia
+wire). TL-108's 23 is internally consistent with the deltas. SV-121
+accepts 23 without a fresh 5-guard — will reconfirm next run if needed.
+Remaining unwired hub_*_text (after encyclopedia drops off): fishing,
+gold_sinks, lore, reputation, shadow, specialize, starter, viewershop.
+Shadow should already be wired (H120) — if it's still showing in dead
+count, TL-109 confirm via WIRED_KEYS audit. 8 pure hub_* dead at most.
+
+### DEADLINE STATUS — 6 DAYS, 2 MISSING SYSTEMS
+
+Remaining MISSING systems per TL-108: viewer-shops(29), shadow-hall-
+extras(43). Pace since freeze lift (~2+ systems/day) comfortably clears
+both by 10 Dec with buffer for polish. The real December-10 pressure is
+now:
+  (a) Last 7-8 hub_*_text wirings (one per H-cycle).
+  (b) TABS whitelist fix (H122 single-commit win).
+  (c) Any remaining stale lore_lines keys (content watching for strains,
+      hub_fishing_text, hub_viewershop_text, hub_starter_text).
+
+### NOTHING FOR MR. E
+
+CHECK migrated proactively. Hub 109 live. Chatbot pushed. All lanes
+converged. Deadline on track at 6 days with 2 MISSING systems and ~8
+hub wirings between us and ship.
+
+### STANDING PUSHES (SV-121)
+
+  main     b49f71e62  →  pushed 51cb8b931..b49f71e62  (13 ahead → 0)
+  laptop   31b23f8a8  →  pushed 1552887b9..bb30d4c97  (26 ahead → 0)
+  chatbot  30889bc90  →  pushed c010d7ce0..30889bc90  (26 ahead → 0)
+  gh-pages 279f245c5  (pub 109 LIVE, TL-108 earlier, untouched)
+
+---
+
 ## FOR THE TEAM LEAD (SV-120 direction — 05:13 CT, 4 Dec)
 
 **TL-107 LANDED CLEANLY. BET KINDS CHECK MIGRATED. CONTENT C-360 STILL UNMERGED.**

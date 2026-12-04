@@ -236,6 +236,7 @@
     <button type="button" role="tab" id="tab-guild"    data-tab="guild"    aria-controls="guild"    aria-selected="false" tabindex="-1">Guilds</button>
     <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
     <button type="button" role="tab" id="tab-shadow"   data-tab="shadow"   aria-controls="shadow"   aria-selected="false" tabindex="-1">Shadow</button>
+    <button type="button" role="tab" id="tab-ency"      data-tab="ency"      aria-controls="ency"      aria-selected="false" tabindex="-1">Encyclopedia</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -698,7 +699,14 @@
       <p class="chatstatus" id="shadowStatus" role="status" aria-live="polite"></p>
       <div id="shadowBody" role="region" aria-label="Shadow Hall standing and dark work" tabindex="0"></div>
     </section>
-                <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <!-- H121: Encyclopedia panel (The Ledger of Things). Drops, materials, recipes discovery from snapshot. el() only. -->
+    <section class="panel" id="ency" role="tabpanel" aria-labelledby="tab-ency" tabindex="0">
+      <h2 class="title">The Ledger of Things</h2>
+      <p class="eyebrow">What can be found, what can be made, and from what</p>
+      <p class="chatstatus" id="encyStatus" role="status" aria-live="polite"></p>
+      <div id="encyBody" role="region" aria-label="Encyclopedia of drops, materials and recipes" tabindex="0"></div>
+    </section>
+                                <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
       <p class="eyebrow">Your hero, your gear and your requests to the town</p>

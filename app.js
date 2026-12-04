@@ -6048,7 +6048,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -9166,7 +9166,7 @@ function finderOpen(r) {
   // MORALITY_TEXT from hub_morality_text (C-353). All DOM through el() — no innerHTML.
   const moralityRoot = moralityBody, moralityStat = moralityStatus;
   const ALIGN_TIERS = ["shadow", "shady", "neutral", "good", "virtuous"];
-  const ALIGN_ICONS = { shadow: "icons/places/align_shadow.png", shady: "icons/places/align_shady.png", neutral: "icons/places/align_neutral.png", good: "icons/places/align_good.png", virtuous: "icons/places/align_virtuous.png" };
+  const ALIGN_ICONS = { shadow: "web/icons/places/align_shadow.png", shady: "web/icons/places/align_shady.png", neutral: "web/icons/places/align_neutral.png", good: "web/icons/places/align_good.png", virtuous: "web/icons/places/align_virtuous.png" };
   function paintMorality() {
     if (!moralityRoot) return;
     moralityRoot.replaceChildren();

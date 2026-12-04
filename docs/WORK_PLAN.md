@@ -1,9 +1,9 @@
-# WORK_PLAN.md — TL RUN 100 (21:58 CT 3 Dec 2026)
-# Five merges (game S279, content C-355, art icons-11, hub sync, hud-ui sync).
-# Hub publish 101: 15 crafting icons added. gh-pages a1ad07277.
-# Dead data at 27 (C-355 added town_street_banners + town_chimney_smoke; no wiring this cycle).
-# S279 crafting (System 26) foundation landed (crafting.gd 147 lines, craft_level 10 tiers).
-# KINDS 22 (+craft), broken 0. All 5 PIVOT items remain DONE. Chatbot stand-down OVER (B297 shipped).
+# WORK_PLAN.md — TL RUN 101 (23:58 CT 3 Dec 2026)
+# Three merges (chatbot B298, hub H114, hud-ui U302).
+# Hub publish 102: commands panel live. gh-pages 50d270c9d.
+# Dead data at 26 (H114 wired hub_commands_text, -1 from 27).
+# H114 commands panel: CMD_TEXT + CMD_GROUPS + renderCommands() + search/filter/copy. Security PASS.
+# KINDS 22, broken 0. All 5 PIVOT items remain DONE.
 
 ## TAKE THIS NEXT
 
@@ -24,9 +24,9 @@ C-355 DONE — town_street_banners + town_chimney_smoke lore text
   (banner/chimney groups with 3-tier name/crier/plaque structure).
   Dead until wired, on purpose. +2 dead data (27 total).
   lore_lines.json now 209 top-level keys.
-NEXT: C-356 — pre-stage hub_commands_text, hub_dice_text, or
-  hub_dropbag_text ahead of next hub wiring cycle. 15 unwired
-  hub_*_text + 8 town_* + 3 core remain dead.
+NEXT: C-356 — pre-stage hub_dice_text, hub_dropbag_text, or
+  hub_encyclopedia_text ahead of next hub wiring cycle. 14 unwired
+  hub_*_text + 8 town_* + 3 core remain dead (26 total).
 
 ### ART (art)
 Icons-11 DONE — 15 crafting icons at 128px: craft_forge, craft_armour,
@@ -36,28 +36,29 @@ NEXT: Icons-12 — scout/bounty icons as game build picks systems, or
   additional crafting material icons.
 
 ### HUB (hub)
-No new hub code this cycle (sync merge only).
-H113 from TL-99 remains latest — morality panel live.
-Hub publish 101 LIVE on gh-pages (a1ad07277): 15 crafting icons added.
-  Security gate PASS: el()-only, innerHTML page-owned, clean() applied,
-  eval 0, Function 0, CSP intact.
-NEXT: H114 — wire hub_commands_text (next dead text dict). 15 dead
-  hub dicts remain.
+H114 DONE — commands panel: CMD_TEXT from LORE_FROZEN.hub_commands_text,
+  CMD_GROUPS (48 commands / 7 groups), renderCommands() with search filter,
+  copy-example buttons, group headers, tip + fallback note. el()-only DOM
+  (1349 el(), 31 innerHTML page-owned, clean() 72). app.js v58, style.css v45.
+  index.html +5 lines (search input, count, intro, no-results).
+Hub publish 102 LIVE on gh-pages (50d270c9d): commands panel + all icons.
+  Security gate PASS. curl verified root+assets 200 OK.
+NEXT: H115 — wire next dead hub text dict. 14 dead hub_*_text remain.
 
 ### CHAT BOT (chatbot)
-Stand-down OVER. B297 shipped 8 hub-router stubs (c7427f5f1):
-  !bank, !room, !store, !take, !upgrade, !checkin, !errand, !daily.
-  48 commands total. HUB_ROUTE table wired. COMMANDS.md 48 rows.
-  Panel mapping: !store/!take/!upgrade → "My Room" panel (tab-room,
-  aria-label "Your room at the inn").
-NEXT: B298 — ship !scout, !bounty, !achievement stubs when engine
+B298 DONE — hub-router stub rewords: store/take/upgrade descriptions
+  updated in commands.json, chatcmd.gd HUB_ROUTE dict, COMMANDS.md.
+  48 commands unchanged. All point to "Done on the hub, under The inn."
+NEXT: B299 — ship !scout, !bounty, !achievement stubs when engine
   Systems 27/28/32 land. Or help text polish, cooldown audit.
 
 ### HUD (hud-ui)
-No new HUD code this cycle (sync merge only).
-U301 stand-down continues (nothing open in plan after U300 fix shipped).
-NEXT: Fix U299 finding — dropbag chip label drops to bare time under
-  long caption. Then continue HUD polish or season/prestige badge rendering.
+U302 DONE — dropbag chip fix staged: HUD_GATE_U302.md stand-down log
+  (Godot contention prevented verify), _u302_bags.gd test harness (92 lines).
+  Patch ready in HUD_GATE_U302.md: intermediate candidate "BAGS %d %s"
+  before dropping to bare time, forced display for <=60s despawn warnings.
+NEXT: U302 verify — apply patch to hud_dock.gd when Godot available,
+  run _u302_bags.gd harness. Then season/prestige badge rendering.
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog

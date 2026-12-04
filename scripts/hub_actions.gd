@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -271,6 +271,11 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"rally": "join"}
         "rally_leave":
             return {"rally": "leave"}
+        "bet_place":
+            var _bopt := clean(args.get("option", ""))
+            return {"bet": "place", "bet_option": _bopt, "bet_amount": int(args.get("amount", 0))}
+        "bet_check":
+            return {"bet": "check"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -424,6 +429,30 @@ func decide(row: Dictionary) -> Dictionary:
         if rresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", rresult)
+    # S285: spectator bets — place/check bypass.
+    if tr.has("bet"):
+        if not town.has_node("Bets"):
+            return _v("refused", "The betting parlour is not open yet.")
+        var bt: Node = town.get_node("Bets")
+        var bresult := ""
+        var bd: Dictionary = {}
+        match String(tr["bet"]):
+            "place":
+                bd = bt.place_bet(uid, String(tr.get("bet_option", "")), int(tr.get("bet_amount", 0)))
+                if bd.has("err"):
+                    bresult = "Bet failed: " + String(bd["err"])
+                else:
+                    bresult = str(bd.get("amount", 0)) + "g bet on " + String(bd.get("option", ""))
+            "check":
+                bd = bt.check_bets(uid)
+                if not bd.get("active", false):
+                    bresult = "No active round."
+                else:
+                    bresult = "Round: " + String(bd.get("topic", "")) + " | " + str(bd.get("bet_count", 0)) + " bets"
+            _: return _v("refused", "Unknown bet action.")
+        if bresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", bresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

@@ -248,6 +248,23 @@ func _push_town(delta: float) -> void:
         var tiers := _get_tiers(int(tp.get("level", 1)))
         if not tiers.is_empty():
             tp["tiers"] = tiers
+    # U298: System 19 - corpse-run bags still on a floor: how many, and the soonest despawn (roster.bags, read-only)
+    var ros: Variant = get_parent().get("roster") if get_parent() != null else null
+    if ros != null and is_instance_valid(ros):
+        var bgs: Variant = (ros as Object).get("bags")
+        if bgs is Array:
+            var nowt := int(Time.get_unix_time_from_system())
+            var bn := 0
+            var soon := 1 << 30
+            for b in (bgs as Array):
+                if b is Dictionary:
+                    var left := Roster.BAG_LIFE_S - (nowt - int((b as Dictionary).get("t", nowt)))
+                    if left > 0:
+                        bn += 1
+                        soon = mini(soon, left)
+            if bn > 0:
+                tp["bag_n"] = bn
+                tp["bag_s"] = soon
     cs.set_town(tp)
     if absf(cs.band_h() - had) > 0.5:
         _place_chrome()

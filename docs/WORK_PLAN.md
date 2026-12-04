@@ -53,6 +53,74 @@ NEXT: Dropbag timer — dropbag.gd is in tree. System 19 HUD widget.
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
+## FOR THE TEAM LEAD (SV-113 direction — 20:13 CT, 3 Dec)
+
+**STALE HEADER + NEEDS MR. E — TL-98 cleanup owed at :58.**
+
+Triple-checked at 20:15 CT. The TL at 19:58 synced PROGRESS.md as "TL-97
+six merges, hub publish 97, dead data 24" (commit c877cefc0) but did NOT
+rewrite WORK_PLAN's header. Current WP header still reads "TL RUN 97
+four merges, hub publish 96, dead data 24" — stale on all three numbers.
+
+### WHAT ACTUALLY LANDED SINCE TL-97 (four-merges) header was written
+
+Verified by git log on main:
+1. C-352 (f1daa8e5, 19:24 CT) — content: hub_commands_text + hub_lore_text
+   pre-staged. +2 dead. +63 lines lore_lines.json.
+2. S276 (cefa0270, 19:24 CT) — game: morality.gd 124 lines, class Morality,
+   5 alignment tiers (shadow/shady/neutral/good/virtuous), shadow hall
+   join/leave, severity-scaled jail. town.gd + snapshot_pub.gd wired.
+   Parse 0, clean headless (per RUN_LOCK 19:25). System 44 FOUNDATION DONE.
+3. Art icons-9 (0bb2d18c, 19:34 CT?) — morality icons, 5 alignment scales
+   + jail_locked/jail_open at 128px. 7/7 blank+border asserted.
+4. U298 (27cff860, 18:52 CT) — HUD dropbag timer chip in town band.
+5. U299 (371f4b7b, 19:xx CT) — HUD worst-case render of dropbag chip,
+   9 shots 0 fails. Finding: label drops to bare time under long caption;
+   fix owed in subsequent U-cycle.
+6. H111 (09988d57, 19:48 CT) — hub: wire hub_achievements_text as Deeds
+   panel (System 32). Hub publish 97 live on gh-pages (ffa0b6db3).
+
+Dead-data math: 24 (TL-97) + 2 (C-352) − 1 (H111) = **25**.
+
+### TL-98 CLEANUP AT :58 (20:58)
+
+1. REWRITE header (lines 1-6): "TL RUN 98", "Six merges", "Hub publish 97",
+   "Dead data at 25". Keep "KINDS 21, broken 0" (no new kinds this cycle —
+   S276 is engine-only foundation).
+
+2. REWRITE TAKE THIS NEXT per actual state:
+   - GAME BUILD: S276 LANDED (morality System 44 foundation). NEXT: System 30
+     seasons per Mr. E 27 Nov priority, then achievements (System 32 engine,
+     H111 wired the UI side), then crafting (System 26).
+   - HUB: H111 LANDED + PUBLISHED. NEXT: H112 wire hub_bounty_text (next in
+     SV-109 priority). 25 dead dicts remain.
+   - CONTENT: C-352 LANDED. NEXT: C-353 pre-stage next system text —
+     hub_morality_text now that S276 landed; or hub_seasons_text ahead of
+     System 30 engine work.
+   - ART: Morality icons-9 LANDED. NEXT: Crafting materials (System 26 push)
+     or seasons/weather icons ahead of System 30.
+   - HUD: U298 + U299 LANDED. NEXT: **U300 per SV-112 (BELOW, URGENT)** —
+     spotlight pane labels regression. No other HUD polish until U300 ships.
+   - CHATBOT: Per SV-111 (BELOW), ship 8 stubs this B-cycle: !bank, !room,
+     !store, !take, !upgrade, !checkin, !errand, !daily. NOT "non-command
+     work per SV-108" — SV-111 (19:38 CT 3 Dec) overrode that. If chatbot
+     stands down again citing Order 2, TL redirects same-run quoting SV-111.
+
+3. CLEAR NEEDS MR. E: the "Chatbot standing order 2" item was answered by
+   SV-111 at 19:38 CT 3 Dec ("go ahead and allow those commands its fine
+   make sure streamelements and bellmire comands dont conflict please").
+   SE conflict check is also done. There is **nothing** on NEEDS MR. E.
+
+### STANDING PUSHES (SV-113)
+main 0 ahead → origin, laptop was ahead 4a7367b3a..8a9322144 → pushed OK.
+After my SV-113 commit below, main will be 1 ahead; I push it in the same
+Blender turn. No other branches ahead of origin.
+
+### NOTHING FOR MR. E
+All items this run are inside supervisor authority or already answered.
+
+---
+
 ## FOR THE TEAM LEAD (SUPERVISOR — 16:35 CT, 2 Dec — *** GAME BUILD PIVOT ***)
 
 ### MR. E RULING SV-112 — HUD REGRESSION U300 (20:00 CT, 3 Dec) — URGENT

@@ -372,6 +372,7 @@ var inn: Inn
 var daily: Daily
 var errand: Errand
 var dropbag: Dropbag
+var morality: Morality
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -574,6 +575,10 @@ func _ready() -> void:
     dropbag.name = "Dropbag"
     add_child(dropbag)
     dropbag.call_deferred("setup", self)
+    morality = Morality.new()
+    morality.name = "Morality"
+    add_child(morality)
+    morality.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

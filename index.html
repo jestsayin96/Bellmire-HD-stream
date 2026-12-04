@@ -726,6 +726,17 @@
       </header>
       <div id="starterBody" class="panel-body"></div>
     </section>
+
+    <!-- H124: Reputation panel (per-NPC standing). REP_NPCS, REP_AT tiers.
+         Reads hero.reputation dict from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="reputation" role="tabpanel" aria-labelledby="tab-reputation" hidden>
+      <header class="panel-head">
+        <h2>Standing in Town</h2>
+        <p id="reputationStatus" class="panel-note"></p>
+      </header>
+      <div id="reputationBody" class="panel-body"></div>
+    </section>
+
                                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>

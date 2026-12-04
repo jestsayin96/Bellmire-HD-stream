@@ -1,12 +1,13 @@
-﻿# WORK_PLAN.md — TL RUN 118 (15:58 CT 4 Dec 2026)
-# Two merges (hub H131 fix 4 hidden panels + tab alignment,
-#   art Icons-25 morality/fallen/daily 11 new 128px PNGs).
-# Hub publish 118 LIVE (d21f6b074, tree 571942a2f).
-# Dead data at 14 (13 lore + 1 strains._gating; unchanged from TL-117).
+﻿# WORK_PLAN.md — TL RUN 119 (17:58 CT 4 Dec 2026)
+# Three merges (hub H132 panel normalisations, content C-371 _alt pools,
+#   art farm t1/t2/t3 meshes + renders + farmgen + ladder doc).
+# Hub publish 119 LIVE (4f68b44dc, tree from mktree binary-bytes).
+# Dead data at 13 (corrected from TL-118's 14: town_house_trim was
+#   already wired by S290 at growth.gd line 66).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
-# Main pushed (17a8b3f22, 0 ahead of origin).
+# Main pushed (5f82aba2e, 0 ahead of origin).
 
 ## TAKE THIS NEXT
 
@@ -17,27 +18,29 @@ NEXT: S296 — commit S293's town_house_trim wiring (gates 1-3 passed in S293,
   townwalk + delve_test still needed). This is the LAST unwired town_* key.
 
 ### CONTENT (content)
-C-370 DONE (TL-117) — landmark_events _alt variants (+17 entries: to_2_alt
-  and to_3_alt for hall, chapel, barracks, market_hall, inn, granary,
-  watermill, sawmill, windmill). Additive only.
-NEXT: C-371 or as supervisor directs — thicken remaining thin pools
-  (bet_lines, rally_lines, retreat_lines, shadow_extras_lines, stall_lines),
-  or audit alt_intros breakdown (SV-129 flag: top-level alt_intros absent
-  from lore_lines.json, but TL-116 counted "2 alt_intros" in dead data).
+C-371 DONE (TL-119) — _alt pools for rally_lines (9 alts), bet_lines (12 alts),
+  retreat_lines (4 alts), stall_lines (10 alts), shadow_extras_lines duel (3 alts)
+  + confiscate (2 alts) + jobs (4 alts). Plus _note_c371. All sub-keys under
+  existing top-level keys; dead data delta 0. +46/-8 in lore_lines.json.
+NEXT: C-372 or as supervisor directs — continue thickening thin pools
+  (craft_lines, dye_lines, notify_lines still have no _alt variants),
+  or audit alt_intros breakdown (SV-129 flag).
 
 ### ART (art)
-Icons-25 DONE (TL-118) — 11 new 128px PNGs: morality (5: shadow, shady,
-  neutral, good, virtuous), fallen (2: empty, stone), daily (3+1: ready,
-  done, missed, streak). Contact sheet + 21 verification renders.
-NEXT: Icons-27 or as supervisor directs — next building tier ladder
-  (bank/market_hall/stables/guild tiers). Z-up grid, contact sheet.
+Farm DONE (TL-119) — town_farm_t1.glb (122KB), t2 (290KB), t3 (674KB).
+  Z-up, front=+Z. 14 render PNGs in renders/art/town/farm/.
+  farmgen.py (272 lines) + TOWN_FARM_LADDER.md documenting 3 tiers,
+  fit proof, known weaknesses, wiring instructions.
+NEXT: Icons-27 or next building tier ladder (bank/market_hall/stables/guild)
+  or as supervisor directs. Z-up grid, contact sheet.
 
 ### HUB (hub)
-H131 DONE (TL-118) — fixed 4 hidden panels (viewershop, starter,
-  reputation, goldsinks) by removing hidden attribute, adding tabindex="0".
-  Tab button whitespace normalisation. All el()-only.
-  Hub publish 118 LIVE (d21f6b074).
-NEXT: H132 or as supervisor directs — no unwired hub_*_text remaining.
+H132 DONE (TL-119) — normalised 6 panels (viewershop, starter, reputation,
+  goldsinks, fishing, specialize) from old <header class="panel-head">
+  structure to established convention: <h2 class="title">, <p class="eyebrow">,
+  <p class="chatstatus">, <div role="region">. +31/-34 in index.html.
+  Hub publish 119 LIVE (4f68b44dc).
+NEXT: H133 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)
@@ -50,23 +53,26 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-118
-Two merges: hub (H131 fix 4 hidden panels + tab alignment),
-  art (Icons-25: 11 new 128px PNGs — morality 5, fallen 2, daily 4).
-Hub publish 118 LIVE (d21f6b074). Security gate PASS: el() 1927, CSP
-  present, 0 hidden sections on tabpanels, app.js unchanged, style.css
-  unchanged. Screenshot verified.
-Dead data 14 (unchanged from TL-117). No new keys added, no keys wired.
-  Breakdown: 2 town_* (house_trim, market_carts) + 2 alt_intros
-  (lord_intros_alt, unique_intros_alt) + 1 scout_regions + 8 content
-  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
-  + 1 strains._gating = 14.
+### STATUS AFTER TL-119
+Three merges: hub H132 (6 panel normalisations +31/-34), content C-371
+  (_alt pools +46/-8), art farm (3 .glb meshes + 14 renders + generator +
+  ladder doc).
+Hub publish 119 LIVE (4f68b44dc). Security gate PASS: el() 1927, CSP
+  present, app.js unchanged (054fa90de), style.css unchanged.
+  Screenshot verified — renders correctly.
+Dead data corrected to 13 (TL-118 reported 14, but town_house_trim was
+  wired by S290 at growth.gd line 66). Breakdown: 1 town_* (market_carts)
+  + 2 alt_intros (lord_intros_alt, unique_intros_alt) + 1 scout_regions
+  + 8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
+  + 1 strains._gating = 13.
   5 guards PASS.
+Art WP corruption (SV-131 flag): art branch WP matched main — no corruption
+  this cycle. No ours-resolution needed.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main pushed (17a8b3f22, 0 ahead of origin).
+Main pushed (5f82aba2e, 0 ahead of origin).
 Game build S295 stood down (Blender bridge down). S293 town_house_trim
   still uncommitted on laptop disk.
-PROGRESS.md: H131 + Icons-25 entries added. Assert +N/-0 PASS.
+PROGRESS.md: TL-119 entry prepended (+29/-0). Assert PASS.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
@@ -116,6 +122,7 @@ No items. hub_equipment_text retracted by SV-129 (not a gap). CHECK aligned. All
 
 **6 days to ~10 Dec.** Remaining:
   - **Hub side:** 0 unwired hub_*_text keys. Next hub cycles are panel polish / verb-wire.
-  - **Game build side:** 2 town_* keys (house_trim, market_carts). S293's house_trim uncommitted on disk.
+  - **Game build side:** 1 town_* key (market_carts). town_house_trim wired by S290.
+    S293 uncommitted wiring on disk — commit pending S296.
+  - **Art side:** farm meshes shipped. Next ladder TBD.
   - **Polish:** E2E Twitch testing, prestige/season surfaces, viewer bets UI, alt_intros audit.
-

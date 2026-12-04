@@ -379,6 +379,7 @@ var crafting: Node  # Crafting (System 26)
 var scout: Node  # Scout (System 27)
 var bounty: Node  # Bounty Board (System 28)
 var notifications: Node  # Notifications (System 36)
+var training_ground: Node  # Training Ground (System 17)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -615,6 +616,11 @@ func _ready() -> void:
     notifications.name = "Notifications"
     add_child(notifications)
     notifications.call_deferred("setup", self)
+    var _TrainScript = load("res://scripts/training_ground.gd")
+    training_ground = _TrainScript.new()
+    training_ground.name = "TrainingGround"
+    add_child(training_ground)
+    training_ground.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

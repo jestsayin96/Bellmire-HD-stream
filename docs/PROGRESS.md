@@ -62,3 +62,28 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
   - snapshot_pub.gd: 6 per-hero bounty fields + bounty_board global block.
   - Parse: 0 errors. Gates: offfloor 0/2247, twitch OK, townwalk runs,
     delve OK.
+
+- **D282 — System 36 (Hub Notifications) engine foundation** (4 Dec 2026)
+  - notifications.gd: 125-line foundation. 15 notification types (level_up,
+    item_found, death, achievement, bounty_done, bounty_failed, scout_done,
+    craft_done, gold_earned, party_change, raid_survived, season_reward,
+    quest_done, errand_done, general). push() / push_uid() append timestamped
+    notes per hero (MAX_NOTES=50). mark_read() / mark_read_before() clear
+    unread. hero_snapshot() exports notify_unread, notify_total, notify_recent
+    (last 20). hub_mark_read() action-queue endpoint.
+  - town.gd: wired var notifications: Node, node setup after bounty.
+  - hub_actions.gd: 1 KIND (notify_read), translate() + decide() dispatch.
+  - snapshot_pub.gd: 3 per-hero notification fields (notify_unread,
+    notify_total, notify_recent).
+  - Parse: 0 errors. Gates: offfloor 0, twitch OK, townwalk runs, delve OK.
+- **C-358 — bounty board words (System 28)** (4 Dec 2026, content)
+  - lore_lines.json: new top-level `bounty_board` (panel, tiers, stat_labels, game_lines, entries x13 keyed by bounty.gd CATALOGUE id; names match exactly) + `_note_c358`. 216 top-level keys. READ BY: nothing yet; dead until wired, on purpose (+1 dead data). Additive; every pre-existing key unchanged; no new data file. WORK_PLAN content row was stale (C-357 already landed), so took the next gap.
+
+- **TL-104 — Five merges, hub publish 105, dead data 25** (4 Dec 2026 01:58 CT)
+  - Merged: laptop S282 (notifications.gd System 36, 125-line foundation, 15 types,
+    KINDS 28 notify_read, 3 snapshot fields), hub H117 (dice table panel 33 keys,
+    0 innerHTML 26 el 12 clean), content C-358 (bounty_board lore System 28 catalogue),
+    art notification icons (15 type PNGs), hud-ui U303 verify (season chip fit renders).
+  - Dead data: 25 (was 26; H117 wired hub_dice_text -1, C-358 bounty_board false-positive
+    +0 — string exists as snapshot field name). 11 hub + 9 town + 2 alt + 1 dye + 2 C-357.
+  - PROGRESS.md assert: +16/-0. Plan synced 7/7.

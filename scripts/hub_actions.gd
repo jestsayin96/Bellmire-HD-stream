@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -254,6 +254,19 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"bounty": "claim"}
         "bounty_abandon":
             return {"bounty": "abandon"}
+        "notify_read":
+            return {"notify": "read"}
+        "train":
+            return {"train": "enter"}
+        "train_leave":
+            return {"train": "leave"}
+        "train_lesson":
+            var ln := clean(args.get("lesson", ""))
+            return {"train": "lesson", "lesson_name": ln} if ln != "" else {"refuse": "Name the lesson."}
+        "train_graduate":
+            return {"train": "graduate"}
+        "train_skip":
+            return {"train": "skip"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -373,6 +386,27 @@ func decide(row: Dictionary) -> Dictionary:
         if br == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", br)
+    # S282: hub notifications - mark-read bypass.
+    if tr.has("notify"):
+        if not town.has_node("Notifications"):
+            return _v("refused", "Notifications not available yet.")
+        var nr: String = town.get_node("Notifications").hub_mark_read(uid)
+        return _v("done", nr)
+    # S283: training ground dispatch.
+    if tr.has("train"):
+        if not town.has_node("TrainingGround"):
+            return _v("refused", "The training yard is not open yet.")
+        var tg: Node = town.get_node("TrainingGround")
+        var tresult := ""
+        match String(tr["train"]):
+            "enter": tresult = tg.enter(uid)
+            "leave": tresult = tg.leave(uid)
+            "lesson": tresult = tg.lesson(uid, String(tr.get("lesson_name", "")))
+            "graduate": tresult = tg.graduate(uid)
+            "skip": tresult = tg.skip(uid)
+        if tresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", tresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

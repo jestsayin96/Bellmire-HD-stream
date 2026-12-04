@@ -989,6 +989,42 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bounty_progress"] = 0
         row["bounty_target"] = 0
         row["bounty_done"] = false
+    # S282 (additive): notification stats for the hub.
+    var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
+    if _nn:
+        var _nd: Dictionary = _nn.hero_snapshot(h)
+        row["notify_unread"] = _nd.get("notify_unread", 0)
+        row["notify_total"] = _nd.get("notify_total", 0)
+        row["notify_recent"] = _nd.get("notify_recent", [])
+    else:
+        row["notify_unread"] = 0
+        row["notify_total"] = 0
+        row["notify_recent"] = []
+    # S283 (additive): training ground stats for the hub.
+    var _tg: Node = town.get_node("TrainingGround") if town and town.has_node("TrainingGround") else null
+    if _tg:
+        var _td: Dictionary = _tg.hero_snapshot(id)
+        row["training_in"] = _td.get("training_in", false)
+        row["training_graduated"] = _td.get("training_graduated", false)
+        row["training_visits"] = _td.get("training_visits", 0)
+        row["training_lessons_done"] = _td.get("training_lessons_done", 0)
+        row["training_l_move"] = _td.get("training_l_move", false)
+        row["training_l_strike"] = _td.get("training_l_strike", false)
+        row["training_l_guard"] = _td.get("training_l_guard", false)
+        row["training_l_potion"] = _td.get("training_l_potion", false)
+        row["training_l_gear"] = _td.get("training_l_gear", false)
+        row["training_l_party"] = _td.get("training_l_party", false)
+    else:
+        row["training_in"] = false
+        row["training_graduated"] = false
+        row["training_visits"] = 0
+        row["training_lessons_done"] = 0
+        row["training_l_move"] = false
+        row["training_l_strike"] = false
+        row["training_l_guard"] = false
+        row["training_l_potion"] = false
+        row["training_l_gear"] = false
+        row["training_l_party"] = false
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

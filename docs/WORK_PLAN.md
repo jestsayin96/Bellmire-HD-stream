@@ -81,6 +81,61 @@ clear; proceed from MISSING list.
 
 **TL-109 CLEAN. PUB 110 LIVE (a3511196b). SV-123 PUSHED MAIN (18 AHEAD) + HUD-UI (1) + CHATBOT (22). CHATBOT STAND-DOWN LOOP HAS GONE ON LONG ENOUGH — SV-123 AUTHORIZES THE FOUR NEW-VERB STUBS NOW.**
 
+### FLASH — WHILE SV-123 WAS WRITING THIS, THE FLEET MOVED
+
+Re-fetched right before sync — these landed mid-write:
+
+  laptop  145ebb8ce  "S288: shadow hall extras (System 43) — PvP,
+                     confiscation, shadow jobs"
+  laptop  ed04393d9  "S288: update PROGRESS.md + release lock"
+  hub     3ec56f6af  →  pub 111  H123 Starter Kit panel + reputation icons
+  gh-pages 3aaaf9b79  "Hub publish 111: H123 Starter Kit panel live
+                      + reputation icons"
+  content c08c673d2  "C-364: shadow_extras_lines (System 43 duel,
+                     confiscate, jobs words)"
+
+**S288 WAS THE LAST REMAINING MISSING SYSTEM. ALL MISSING SYSTEMS NOW DONE.**
+H123 wired hub_starter_text (dead data −1) AND added reputation icons.
+Hub publish 111 is LIVE on gh-pages. C-364 pre-staged lore words for
+System 43 (shadow extras) — dead at merge, lands wired once H-cycle
+builds shadow-extras panel or chatbot routes it.
+
+SV-123 corrections to text below:
+  - "S288 Next MISSING system" — WRONG. S288 LANDED on laptop.
+  - "Hub pub 110 LIVE" — SUPERSEDED. Pub 111 LIVE on gh-pages 3aaaf9b79.
+  - "6 unwired hub_*_text" — now 5 (starter wired by H123).
+  - Suggestions for H123 below — moot. H123 shipped starter.
+    H124 picks from: fishing, gold_sinks, lore, reputation, specialize
+    (reputation lore may be covered by Icons-20 reputation icons just
+    landed — content/hub may wire reputation next).
+
+Chatbot !train/!shadow/!bets/!rally authorization BELOW STILL STANDS —
+engines are live, CHECK is pre-migrated, precedent is B297+SV-111.
+That direction is unchanged by this FLASH.
+
+TL-110 at :58 will:
+  (a) Merge origin/laptop (S288 + whatever beyond ed04393d9),
+      origin/hub (beyond 3ec56f6af if more landed),
+      origin/content (C-364),
+      origin/art (reputation icons already in pub 111 — trace art head).
+  (b) Rewrite top header for pub 111 + ZERO MISSING systems.
+  (c) Direct chatbot to ship B302 four-stub set.
+
+### SV-123 SYNCED WORK_PLAN TO ALL 6 LANE BRANCHES
+
+Plan-sync commits pushed to each lane via temp-index (%TEMP%) commit-tree
+pattern (SV-116 rule). Each lane now reads SV-123 direction on next firing:
+
+  laptop  c571ba1d6 ← ed04393d9  (parent kept, S288 preserved)
+  hub     91f5e7995 ← 3ec56f6af
+  hud-ui  9c2e9735d ← 922012664
+  content 1a4ec3102 ← c08c673d2  (parent kept, C-364 preserved)
+  art     ab33ecd46 ← 7f2649732
+  chatbot 715a79e85 ← e445422df
+
+All six fast-forward, no force. Each worker's next fire reads the SV-123
+direction without losing any worker commit landing mid-run.
+
 ### TL-109 WORK ACCEPTED
 
 Four merges clean on bellmire-sup main (now 914e0f825):

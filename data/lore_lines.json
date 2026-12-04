@@ -25588,5 +25588,26 @@
       }
     ]
   },
-  "_note_c355": "C-355 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_street_banners (S263, 1 variant x 2 tiers, level 5+) and town_chimney_smoke (S262, 1 variant x 3 tiers, level 4+). Plain copy, no figures, no floor count. Shapes match town_door_awnings and town_front_benches {name, crier, plaque}. The hub text rows in WORK_PLAN's TAKE THIS NEXT (commands, dice, dropbag) were already pre-staged in C-350/C-352/C-349, so this took the next backlog item (town growth text). READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file."
+  "_note_c355": "C-355 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_street_banners (S263, 1 variant x 2 tiers, level 5+) and town_chimney_smoke (S262, 1 variant x 3 tiers, level 4+). Plain copy, no figures, no floor count. Shapes match town_door_awnings and town_front_benches {name, crier, plaque}. The hub text rows in WORK_PLAN's TAKE THIS NEXT (commands, dice, dropbag) were already pre-staged in C-350/C-352/C-349, so this took the next backlog item (town growth text). READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
+  "_note_c356": "C-356 / town-first (3 Dec 2026): new top-level block town_street_lanterns for the prop the game build placed with no words: street lanterns (D-S252, growth.gd _street_lanterns, from town level 3, one post about every 14 m along the main roads, alternating sides; wooden post, arm and a glowing lantern head). One variant only, matching the one committed build. First appears at level 3, inside tier 1 (levels 1 to 4), so tiers is [3] keyed to town_buildings.tier_levels 1/5/9 as usual, {name, crier, plaque}; the tier 1 crier is spoken when the first lanterns are lit (level 3). NO `see` key on purpose: the committed prop is the same at every tier. Tier 1 is a few lamps and a taper, tier 3 is a kept, lit street. Plain copy, no figures, no floor count. The WORK_PLAN hub rows (commands, dice, dropbag) were already pre-staged in earlier cycles, so this took the next backlog item. READ BY: nothing yet. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
+  "town_street_lanterns": {
+    "_note": "C-356 / town-first: street_lanterns = the lantern posts along the main roads (D-S252, growth.gd _street_lanterns, town level 3+). One variant, 3 tiers keyed to town_buildings.tier_levels 1/5/9. NO `see` key on purpose. READ BY: nothing yet. Dead until wired, on purpose.",
+    "tiers": [
+      {
+        "name": "The First Lamps",
+        "crier": "A few lantern posts on the main road, lit at dusk with a taper. The road has an edge in the dark now.",
+        "plaque": "Lit at dusk."
+      },
+      {
+        "name": "The Road Lamps",
+        "crier": "Lantern posts all along the main roads, trimmed and filled. The lamplighter walks his round before the bell.",
+        "plaque": "Trim and fill."
+      },
+      {
+        "name": "The Lit Streets",
+        "crier": "Lamps every few paces, glass clean, oil full. You can walk home at midnight and see your feet.",
+        "plaque": "Lit all night."
+      }
+    ]
+  }
 }

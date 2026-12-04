@@ -29107,3 +29107,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.
 - Plan's HUD row was stale (U302/U303 already shipped).
 - Town level + growth bar already live in the Chronicle (LV2 HAMLET, 19 to LV3).
+
+## C-359 (4 Dec 2026, CT)
+- WORK_PLAN content row was stale (C-357 already shipped). Took the newest systems with no words: S282 notifications (System 36) and S283 training ground (System 17).
+- lore_lines.json +3 keys (216 -> 219): `notification_lines` (panel, 15 type labels, 3 plain lines per type with {tokens}), `training_yard` (Godric's lines: enter, leave, 6 lessons name/say/done, graduate, skip, already), `_note_c359`.
+- Dead until wired, on purpose. +2 dead data. No new data file. Existing keys byte-identical.
+- Wiring implied: notifications.gd callers can pick from notification_lines.lines[type] and fill tokens before push(); hub inbox can read .panel and .types; training_ground.gd replies can read training_yard.*.

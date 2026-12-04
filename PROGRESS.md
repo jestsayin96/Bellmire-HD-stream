@@ -15,6 +15,11 @@
 - hub_scout_text already staged in lore_lines.json (pre-existing).
 - Gate tests: parse 0 errors, offfloor 0, twitch_parse OK (8), townwalk OK,
   delve_test OK.
+## C-356 (CONTENT, 3 Dec 2026 23:30 CT)
+- TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three already exist (hub_commands_text is wired by H114; dice and dropbag staged earlier), so took standing order 1: TOWN FIRST, a prop the game build placed with no words.
+- lore_lines.json: town_street_lanterns (D-S252; one variant, 3 tiers keyed to levels 1/5/9, first spoken at level 3 when the lanterns are lit), plus _note_c356. {name, crier, plaque}, plain copy, no figures. No floor count stated.
+- Additive only: every pre-existing key unchanged; items, bosses, potions, drops and lore_lines parse. No new data file.
+- CODE WIRING IMPLIED: none required. growth.gd _street_lanterns already places the props; a lane could read this beside town_street_banners when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +1 block).
 
 ## TL-100 (TEAM LEAD, 3 Dec 2026 21:58 CT)
 - Six merges (3 code + 2 sync + 1 chatbot pre-round): laptop S279 (crafting.gd

@@ -25552,5 +25552,41 @@
       }
     ]
   },
-  "_note_c354": "C-354 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_window_flower_boxes (S275, 2 variants x 3 tiers) and town_door_awnings (S264, 1 variant x 2 tiers, level 5+). Plain copy, no figures, no floor count. Shapes match town_produce_displays / town_front_benches {name, crier, plaque}. READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file."
+  "_note_c354": "C-354 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_window_flower_boxes (S275, 2 variants x 3 tiers) and town_door_awnings (S264, 1 variant x 2 tiers, level 5+). Plain copy, no figures, no floor count. Shapes match town_produce_displays / town_front_benches {name, crier, plaque}. READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
+  "town_street_banners": {
+    "_note": "C-355 / town-first: street_banners = the livery-coloured cloth banners on wooden poles along the main roads, one every ~20 m, alternating sides (S263, growth.gd _street_banners, town level 5+). One variant only, matching the one committed build (pole, finial, crossbar, hanging cloth). Because it first appears at level 5, tiers has TWO entries keyed to town_buildings.tier_levels 5 and 9 (tier 2 and tier 3); there is no tier-1 banner. The first entry's crier is spoken when the banners first go up (level 5). NO `see` key on purpose: the prop is the same at both tiers. Tier 2 is plain and serviceable, tier 3 is prosperous. READ BY: nothing yet. Dead until wired, on purpose.",
+    "tiers": [
+      {
+        "name": "The Road Banners",
+        "crier": "Cloth banners on tall poles along the main roads, in the district colours. The town has colours now.",
+        "plaque": "The road is kept."
+      },
+      {
+        "name": "The Livery Banners",
+        "crier": "Fresh-dyed banners, hung straight and brushed free of dust. Travellers know whose road this is.",
+        "plaque": "Colours of the town."
+      }
+    ]
+  },
+  "town_chimney_smoke": {
+    "_note": "C-355 / town-first: chimney_smoke = the thin wisp of smoke from the stone chimney on each house (S262, growth.gd _upgrade, houses at town level 4+, walled-town stone plinth and chimney). One variant only, matching the one committed effect. First appears at level 4, inside tier 1 (levels 1 to 4), so tiers[3] keyed to town_buildings.tier_levels 1/5/9 as usual; the tier 1 crier is spoken when the smoke first rises (level 4). NO `see` key on purpose: the wisp looks the same at every tier. Tier 1 is a thin make-do fire, tier 3 is a warm, well-fed hearth. READ BY: nothing yet. Dead until wired, on purpose.",
+    "tiers": [
+      {
+        "name": "The First Chimneys",
+        "crier": "Stone chimneys on the houses, and a thin thread of smoke from each. The hearths are lit.",
+        "plaque": "Bank the fire."
+      },
+      {
+        "name": "The Hearth Smoke",
+        "crier": "Steady smoke from every chimney at dusk. The soup is on and the wood is dry.",
+        "plaque": "Sweep the flue."
+      },
+      {
+        "name": "The Evening Smoke",
+        "crier": "Chimneys swept, hearths full, smoke rising straight in the still air. Nobody goes hungry here.",
+        "plaque": "A warm house."
+      }
+    ]
+  },
+  "_note_c355": "C-355 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_street_banners (S263, 1 variant x 2 tiers, level 5+) and town_chimney_smoke (S262, 1 variant x 3 tiers, level 4+). Plain copy, no figures, no floor count. Shapes match town_door_awnings and town_front_benches {name, crier, plaque}. The hub text rows in WORK_PLAN's TAKE THIS NEXT (commands, dice, dropbag) were already pre-staged in C-350/C-352/C-349, so this took the next backlog item (town growth text). READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file."
 }

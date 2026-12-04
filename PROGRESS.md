@@ -1,3 +1,9 @@
+## C-355 (CONTENT, 3 Dec 2026 22:26 CT)
+- TAKE THIS NEXT gave: CONTENT row, pre-stage hub_commands_text, hub_dice_text or hub_dropbag_text. All three were already staged (C-352, C-350, C-349), so took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
+- lore_lines.json: town_street_banners (S263; one variant, 2 tiers keyed to levels 5 and 9 since banners start at level 5) and town_chimney_smoke (S262; one variant, 3 tiers, first spoken at level 4), plus _note_c355. {name, crier, plaque}, plain copy, no figures. No floor count stated.
+- Additive only: every pre-existing key unchanged; items, bosses, potions, drops and lore_lines parse. No new data file.
+- CODE WIRING IMPLIED: none required. growth.gd already places both props; a lane could read these beside town_door_awnings when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +2 blocks).
+
 ## C-354 (CONTENT, 3 Dec 2026 21:30 CT)
 - TAKE THIS NEXT gave: CONTENT row, pre-stage next text (its named items, hub_morality_text and hub_seasons_text, were already covered by C-353 and the existing hub_season_text). Took standing order 1 instead: TOWN FIRST, props the game build placed with no words.
 - lore_lines.json: town_window_flower_boxes (S275; flower_3_group and flower_4_group, 3 tiers each, {name, crier, plaque}) and town_door_awnings (S264; one variant, 2 tiers keyed to levels 5 and 9, since awnings start at level 5), plus _note_c354. Plain copy, no figures. No floor count stated.

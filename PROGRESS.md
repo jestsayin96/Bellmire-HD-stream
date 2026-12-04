@@ -29277,3 +29277,22 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-365 (pre-stage words for specialize, gold_sinks, fishing, lore). Stale: all four hub_*_text keys already exist (32/36/51/24 keys). Miniboss roster is full (70 of 70 in by_key). Took the real gap: hub words for the System 43 shadow extras panel (duel, confiscate, jobs), which hub_shadow_text does not cover.
 **Added to data/lore_lines.json (2 keys, +1 dead data):** hub_shadow_extras_text (title, duel/steal/jobs sections, four job names keyed to shadow_hall.gd JOB_NAMES, replies, errors), _note_c365. Tokens {name} {target} {gold} {n} {secs} {job}.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (needs a hub shadow-extras panel; engine kinds shadow_duel, shadow_confiscate, shadow_job, shadow_status).
+
+---
+## TL-112 — 09:58 CT, 4 Dec 2026 — Four merges, Hub publish 114
+**Merges:** laptop S289 (town_scaffolds wired into growth.gd, +63/-2),
+  content C-365 (hub_shadow_extras_text, 40 entries for System 43 shadow panel),
+  art Icons-22 (8 fishing icon PNGs), hub H125 (gold_sinks panel, TABS 39→40).
+**Hub publish 114:** gh-pages via mktree bytes mode (Windows \r fix).
+  H125 Gold Sinks panel now LIVE. paintGoldSinks() with 8 cost categories
+  (repair/forge/oil/respec/reroll/dye/room/tax). Security gate PASS: el()-only,
+  no innerHTML on snapshot values, clean(item,40) on user item names, static icon paths.
+  291 files total. gh-pages 0754cceb1.
+**KINDS:** 50 (unchanged). Supabase CHECK at 56 (50 engine + 6 historical). ALIGNED (SV-124).
+**Dead data:** 26→25 (-1). Delta: H125 wired hub_gold_sinks_text (-1),
+  C-365 added hub_shadow_extras_text (+1), S289 wired town_scaffolds (-1). Net -1.
+  Breakdown: 3 hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text +
+  9 town_* + 2 alt_intros + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) + 1 _gating = 25.
+  5 guards PASS.
+**PROGRESS.md:** conflict-free append (+16/-0).

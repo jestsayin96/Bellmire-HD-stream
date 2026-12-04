@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -237,6 +237,9 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "errand_accept":
             var eid := clean(args.get("errand", ""))
             return {"errand": eid} if eid != "" else {"refuse": "Name the job to take."}
+        "craft":
+            var cc := clean(args.get("counter", ""))
+            return {"craft": cc} if cc != "" else {"refuse": "Name what to craft (forge, armoury, brew, oil, repair)."}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -313,6 +316,16 @@ func decide(row: Dictionary) -> Dictionary:
         if eresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", eresult)
+    # S279: crafting - bypasses chat_line, the crafting unit decides directly.
+    if tr.has("craft"):
+        if not town.has_node("Crafting"):
+            return _v("refused", "The workshop is not open yet.")
+        var ck: Node = town.get_node("Crafting")
+        var cr: Dictionary = ck.craft(uid, String(tr["craft"]))
+        if not cr.get("ok", false):
+            var ce: String = String(cr.get("err", "Craft failed."))
+            return _v("refused", ce)
+        return _v("done", "Crafted: %s" % String(tr["craft"]))
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

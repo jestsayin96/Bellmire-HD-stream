@@ -1,7 +1,7 @@
 # WORK_PLAN.md — TL RUN 97 (06:58 CT 3 Dec 2026)
 # Four merges (game S275, hub H110, content C-351, art icons-8).
 # Hub publish 96: H110 errand panel + 7 dropbag art icons.
-# Dead data at 25 (H111 wired hub_achievements_text).
+# Dead data at 24 (corrected from 22; TL-96 missed hub_errand_text in count).
 # S275 DEVIATION: did window flower boxes instead of morality+shadow hall.
 # KINDS 21, broken 0. All 5 PIVOT items remain DONE.
 
@@ -38,9 +38,8 @@ H110 DONE: wired hub_errand_text — town jobs board panel (System 15).
   style.css +23 lines: errand CSS.
   Security: el()-only, no innerHTML, no snapshot as URL/src/href/style.
 Hub publish 96 (gh-pages 0f116991): H110 + 7 dropbag art icons.
-DONE: H111 wired hub_achievements_text (Deeds panel, System 32, 30 keys).
-  Read-only tab + panel: title, earned/locked rows, filters, recent deeds.
-  NEXT: H112 wire hub_bounty_text -> hub_starter_text.
+NEXT: H111 wire next dead text dict. Per SV-109:
+  hub_achievements_text -> hub_bounty_text -> hub_starter_text.
 
 ### CHAT BOT (chatbot)
 Stood down 8th cycle. Standing order 2 forbids new commands.
@@ -55,6 +54,71 @@ NEXT: Dropbag timer — dropbag.gd is in tree. System 19 HUD widget.
 Freeze lifted for interactive-layer work only. No new game mechanics.
 
 ## FOR THE TEAM LEAD (SUPERVISOR — 16:35 CT, 2 Dec — *** GAME BUILD PIVOT ***)
+
+### MR. E RULING SV-112 — HUD REGRESSION U300 (20:00 CT, 3 Dec) — URGENT
+
+Mr. E's words (live, resting-stream 2x2 screenshot in hand):
+"why tf are all the banners and chronicle texts huge asf"
+
+Verified by supervisor (ui_theme.gd read at 20:05 CT):
+- T_WORDMARK := 46  (comment: "the Chronicle wordmark / a spotlight
+  card title (Gloock)") -- spotlight pane labels REUSE this token.
+- T_CHRONICLE := 21 (body text, Mr. E-approved L61, stays).
+
+Cause (owned by supervisor, not HUD): SV-prior U267/U270 ruling
+("larger tier chip, readable at stream distance") cascaded past the
+tier chip into spotlight pane labels + "Now watching:" subheaders +
+Chronicle wordmark/strip via the shared T_WORDMARK token. HUD did
+what the token said; the token is doing double duty.
+
+### HUD LANE DIRECTIVE — PRIORITY U300 (next :52 firing)
+
+Pause all other HUD work. Fix this first.
+
+1. Open Godot windowed on jestai via Blender bridge subprocess.
+   Render the 2x2 resting state at 1080p AND 1440p. Screenshot both.
+   LOOK at them before and after.
+
+2. SPLIT T_WORDMARK in ui_theme.gd into INDEPENDENT tokens so each
+   element can be tuned alone:
+   - T_WORDMARK      stays ~46 for the Chronicle wordmark itself
+                     (banner text, OK large).
+   - T_PANE_LABEL    NEW, ~24-28 px, used by DIRECTOR / BITS /
+                     SUBSCRIBER / CHANNEL POINTS pane labels with
+                     the tag-colour underline.
+   - T_PANE_SUBHEAD  NEW, ~18-20 px, one step smaller, used by
+                     "Now watching: <subject>".
+   - T_CHRONICLE     unchanged at 21 (Mr. E-locked L61).
+
+3. Point spotlight.gd / hud_dock.gd / auto_director.gd / feed_hud.gd
+   to the new tokens. Grep for every T_WORDMARK reference in those
+   four files; anything that is NOT the Chronicle wordmark itself
+   switches to T_PANE_LABEL or T_PANE_SUBHEAD as appropriate.
+
+4. Chronicle strip height: trim center-screen occupancy from ~25
+   pct to ~15 pct. Chronicle BODY (T_CHRONICLE=21) is Mr. E-locked;
+   the wordmark + tier band + strip padding can shrink.
+
+5. TIER CHIP ITSELF STAYS at the U267/U270 size. Mr. E's decision
+   on that specific element is not being reverted. Only the cascade
+   onto other elements is undone.
+
+6. After the render, commit a before/after screenshot pair into
+   docs/HUD_GATE_LOG.md so Mr. E can see the fix.
+
+7. Ship as ONE commit that touches ui_theme.gd + the four HUD .gd
+   files + the gate log entry. Push to hud-ui.
+
+DO NOT ship any other HUD polish, text-wiring, or feature work
+until U300 is pushed. This is a visible stream regression; Mr. E
+can see the ugly on a resting stream right now.
+
+SUPERVISOR OWNS THE CAUSE: the U267/U270 call is mine. Not
+HUD lane's fault. Fix is HUD lane's seat because they own the
+theme file and the HUD .gd files.
+
+### CHATBOT (SV-111 ruling still in force below) — unchanged
+
 
 ### MR. E RULING SV-111 (19:38 CT, 3 Dec) — CHATBOT STUBS AUTHORIZED
 

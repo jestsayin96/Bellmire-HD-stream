@@ -25609,5 +25609,102 @@
         "plaque": "Lit all night."
       }
     ]
+  },
+  "_note_c357": "C-357 (4 Dec 2026): the WORK_PLAN row named hub_dice_text, hub_encyclopedia_text and hub_events_text, but all three were already pre-staged, and every town prop in growth.gd already has words (C-343 to C-356). So this took the next gap: the game's new scout and crafting systems have no flavour text. Two new top-level blocks. scout_regions = the 8 regions in scout.gd REGIONS (S280), keyed by the game's region id (ridgeline, old_road, pine_hollow, crag_pass, mire_edge, burnt_wood, scar_approach, broken_tower); each is {name, blurb, sent, back}. name is the exact string the game stores in scout_region; danger 1 for the first three, 2 for the next three, 3 for the last two, so the blurb gets plainer-quiet to graver. blurb = one line for the hub card, sent = what the crier says when a scout goes there, back = the line when the scout returns. The lost-scout line already lives in hub_scout_text.lost. craft_levels = the 10 craft ranks from crafting.gd LEVELS [0,5,15,30,50,80,120,170,230,300] crafts; levels[i] is the rank at craft_level i, {name, line}. The art set craft_level_0 to craft_level_9 matches by index. Plain copy, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
+  "scout_regions": {
+    "_note": "C-357: scout_regions = flavour for the 8 scout.gd regions (S280), keyed by region id; {name, blurb, sent, back}. name matches the game's scout_region string. READ BY: nothing yet. Dead until wired, on purpose.",
+    "ridgeline": {
+      "name": "the Ridgeline",
+      "blurb": "The high ground north of the town. You can see a long way from it.",
+      "sent": "A scout climbs to the Ridgeline to look over the land.",
+      "back": "The scout came down off the Ridgeline with dust to the knees."
+    },
+    "old_road": {
+      "name": "the Old Road",
+      "blurb": "The first road, mostly grass now. It still goes where it went.",
+      "sent": "A scout takes the Old Road, keeping to the verge.",
+      "back": "The scout is back from the Old Road, footsore but whole."
+    },
+    "pine_hollow": {
+      "name": "Pine Hollow",
+      "blurb": "A dip in the pines where the wind drops. Good for herbs.",
+      "sent": "A scout slips into Pine Hollow, quiet as a cat.",
+      "back": "The scout is out of Pine Hollow with needles in the hair."
+    },
+    "crag_pass": {
+      "name": "the Crag Pass",
+      "blurb": "A narrow cut between two rock faces. Anything in it sees you coming.",
+      "sent": "A scout goes up into the Crag Pass. Rock falls there.",
+      "back": "The scout is back from the Crag Pass, scraped but standing."
+    },
+    "mire_edge": {
+      "name": "the Mire Edge",
+      "blurb": "Where the firm ground gives out. The mud keeps what it takes.",
+      "sent": "A scout picks a way along the Mire Edge, one boot at a time.",
+      "back": "The scout is back from the Mire Edge, wet to the waist."
+    },
+    "burnt_wood": {
+      "name": "the Burnt Wood",
+      "blurb": "Black trunks and ash. Nothing grows and something still walks.",
+      "sent": "A scout enters the Burnt Wood. The ash shows every step.",
+      "back": "The scout is out of the Burnt Wood, grey with ash."
+    },
+    "scar_approach": {
+      "name": "the Scar Approach",
+      "blurb": "The last road before the scar. The town's banners stop here.",
+      "sent": "A scout goes down the Scar Approach. Pray for a quiet one.",
+      "back": "The scout came back from the Scar Approach and will not say much."
+    },
+    "broken_tower": {
+      "name": "the Broken Tower",
+      "blurb": "A tower with half its stair. Someone has been up it lately.",
+      "sent": "A scout goes to the Broken Tower to see who keeps it.",
+      "back": "The scout is back from the Broken Tower, and kept their voice low."
+    }
+  },
+  "craft_levels": {
+    "_note": "C-357: craft_levels = the 10 craft ranks from crafting.gd LEVELS [0,5,15,30,50,80,120,170,230,300]; levels[i] is the rank at craft_level i, {name, line}. Matches art craft_level_0 to craft_level_9. READ BY: nothing yet. Dead until wired, on purpose.",
+    "levels": [
+      {
+        "name": "Newcomer",
+        "line": "Nothing made yet. The bench is clean."
+      },
+      {
+        "name": "Apprentice",
+        "line": "You have made a few things. Most of them stand up."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith lets you work unwatched."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your work sells without a word from you."
+      },
+      {
+        "name": "Smith",
+        "line": "You have a mark, and folk know it."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "Fewer failures than the rest of the street."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Other smiths bring you their hard jobs."
+      },
+      {
+        "name": "Master",
+        "line": "Your pieces are asked for by name."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall asks your opinion of other people's work."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "The best smith in town. The town says so first."
+      }
+    ]
   }
 }

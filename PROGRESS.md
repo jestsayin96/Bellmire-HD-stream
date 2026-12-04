@@ -29060,3 +29060,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   panel live. style.css?v=42.
 - Main pushed to origin: 8a9322144. Plan synced to all 7 refs (below).
 
+## C-357 (4 Dec 2026, 00:3x CT)
+- WORK_PLAN row named hub_dice_text, hub_encyclopedia_text, hub_events_text: all three already pre-staged earlier, and every growth.gd town prop already has text. Took the next gap: scout and crafting flavour.
+- lore_lines.json +3 keys (211 -> 214): `scout_regions` (8 regions from scout.gd S280, each {name, blurb, sent, back}), `craft_levels` (10 ranks from crafting.gd LEVELS, {name, line}), `_note_c357`.
+- Dead until wired, on purpose. +2 dead data. No new data file. Existing keys byte-identical.
+- Wiring implied: hub scout panel can read scout_regions[region_id].{name,blurb,back}; crier can read .sent on send; hub/HUD craft rank can read craft_levels.levels[craft_level].

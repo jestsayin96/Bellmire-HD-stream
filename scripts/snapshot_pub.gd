@@ -900,6 +900,11 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["errand_done"] = (String(h.get("errand", "")) != "" and er_at > 0.0 and (Time.get_unix_time_from_system() - er_at) >= 300.0)
     # S274 (additive): per-hero bag count for the hub profile.
     row["bags_out"] = town.get_node("Dropbag").bags_for_hero(id) if town and town.has_node("Dropbag") else 0
+    # S276 (additive): morality + shadow hall fields for the hub profile.
+    row["morality"] = int(h.get("morality", 0))
+    row["alignment"] = Morality.tier_of(int(h.get("morality", 0)))
+    row["shadow_hall"] = bool(h.get("shadow_hall", false))
+    row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

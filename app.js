@@ -5697,6 +5697,10 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const REP_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_reputation_text && typeof LORE_FROZEN.hub_reputation_text === "object") ? LORE_FROZEN.hub_reputation_text : {};
     // H125: text dict (hub_gold_sinks_text) for the Gold Sinks panel.
     const GOLDSINKS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_gold_sinks_text && typeof LORE_FROZEN.hub_gold_sinks_text === "object") ? LORE_FROZEN.hub_gold_sinks_text : {};
+    // H126: text dict (hub_fishing_text) for the Fishing panel.
+    const FISHING_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_fishing_text && typeof LORE_FROZEN.hub_fishing_text === "object") ? LORE_FROZEN.hub_fishing_text : {};
+    // H127: text dict (hub_specialize_text) for the Specialize panel.
+    const SPECIALIZE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_specialize_text && typeof LORE_FROZEN.hub_specialize_text === "object") ? LORE_FROZEN.hub_specialize_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6164,7 +6168,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","goldsinks","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8346,7 +8350,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); paintSpecialize(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -10922,6 +10926,223 @@ function finderOpen(r) {
     card.append(spentSection);
 
     gsRoot.append(card);
+  }
+
+  // H126: Fishing panel ("The Ford") -- read-only display, no hub_actions kind yet.
+  // FISHING_TEXT from hub_fishing_text. All DOM through el() -- no innerHTML.
+  const fishRoot = $("fishingBody"), fishStat = $("fishingStatus");
+  const FISH_SPECIES = ["mud_carp","river_perch","bellmire_trout","silver_pike","mountain_char","glowfin_eel","grinning_carp"];
+  const FISH_RARITY = { mud_carp: "Common, 2g", river_perch: "Common, 3g", bellmire_trout: "Uncommon, 6g", silver_pike: "Uncommon, 9g", mountain_char: "Rare, 18g", glowfin_eel: "Very Rare, 40g", grinning_carp: "Legendary, 120g" };
+  const FISH_ICONS = {
+    mud_carp:       "web/icons/fishing/mud_carp.png",
+    river_perch:    "web/icons/fishing/river_perch.png",
+    bellmire_trout: "web/icons/fishing/bellmire_trout.png",
+    silver_pike:    "web/icons/fishing/silver_pike.png",
+    mountain_char:  "web/icons/fishing/mountain_char.png",
+    glowfin_eel:    "web/icons/fishing/glowfin_eel.png",
+    grinning_carp:  "web/icons/fishing/grinning_carp.png",
+    bait:           "web/icons/fishing/fish_bait.png",
+    cast:           "web/icons/fishing/fish_cast.png",
+    catch_icon:     "web/icons/fishing/fish_catch.png",
+    sell:           "web/icons/fishing/fish_sell.png",
+    record:         "web/icons/fishing/fish_record.png",
+    river_low:      "web/icons/fishing/fish_low.png",
+    river_high:     "web/icons/fishing/fish_high.png",
+    river_still:    "web/icons/fishing/fish_still.png"
+  };
+  function paintFishing() {
+    if (!fishRoot) return;
+    fishRoot.replaceChildren();
+    if (authOn === null && !session) { fishRoot.append(el("p", "note", "Checking whether sign-in is open...")); return; }
+    if (!session) {
+      fishRoot.append(el("p", "", FISHING_TEXT.sign_in || "Sign in to see the ford"));
+      if (authOn === false) { fishRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      fishRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    fishRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "fi-card hub-card");
+    card.append(el("h3", "room-h", FISHING_TEXT.title || "The Ford"));
+    card.append(el("p", "note", FISHING_TEXT.intro || "The ford at the low bridge, where patient hands try their luck."));
+    card.append(el("p", "note fi-sub", FISHING_TEXT.subtitle || "Line, hook and a patient hour."));
+    /* river status */
+    var rivSec = el("div", "fi-river");
+    rivSec.append(el("h4", "room-h", FISHING_TEXT.river_title || "River"));
+    var rivRow = el("div", "fi-row");
+    var rivImg = el("img", "fi-icon"); rivImg.width = 32; rivImg.height = 32; rivImg.alt = ""; rivImg.loading = "lazy";
+    var rivState = (h && h.fishing) ? h.fishing.river : "still";
+    if (rivState === "low") rivImg.src = FISH_ICONS.river_low;
+    else if (rivState === "high") rivImg.src = FISH_ICONS.river_high;
+    else rivImg.src = FISH_ICONS.river_still;
+    rivRow.append(rivImg);
+    var rivText = FISHING_TEXT["river_" + (rivState || "still")] || "The water is calm.";
+    rivRow.append(el("span", "fi-river-line", rivText));
+    rivSec.append(rivRow);
+    if (FISHING_TEXT.time_line) rivSec.append(el("p", "note fi-time", FISHING_TEXT.time_line));
+    card.append(rivSec);
+    /* your catch */
+    var catSec = el("div", "fi-catch");
+    catSec.append(el("h4", "room-h", FISHING_TEXT.yours || "Your Catch"));
+    if (h && h.fishing && h.fishing.count > 0) {
+      var catRow = el("div", "fi-row");
+      var catImg = el("img", "fi-icon"); catImg.src = FISH_ICONS.catch_icon; catImg.width = 32; catImg.height = 32; catImg.alt = ""; catImg.loading = "lazy";
+      catRow.append(catImg);
+      var catInfo = el("span", "fi-info");
+      catInfo.append(el("span", "fi-catch-count", (FISHING_TEXT.catch_count || "Total caught: ") + String(h.fishing.count)));
+      if (h.fishing.best) catInfo.append(el("span", "fi-catch-best", (FISHING_TEXT.catch_best || "Best: ") + clean(h.fishing.best, 30)));
+      catRow.append(catInfo);
+      catSec.append(catRow);
+    } else if (h) {
+      catSec.append(el("p", "note", FISHING_TEXT.yours_none || FISHING_TEXT.catch_none || "No fish caught yet."));
+    }
+    card.append(catSec);
+    if (!h) {
+      card.append(el("p", "note", FISHING_TEXT.unpublished || "The fishing ledger has not reported in yet."));
+    }
+    /* species almanac */
+    var spSec = el("div", "fi-species");
+    spSec.append(el("h4", "room-h", "Species"));
+    var spList = el("ul", "room-list fi-species-list");
+    for (var si = 0; si < FISH_SPECIES.length; si++) {
+      var sp = FISH_SPECIES[si];
+      var spRow = el("li", "room-row fi-row");
+      var spImg = el("img", "fi-icon"); spImg.src = FISH_ICONS[sp] || ""; spImg.width = 32; spImg.height = 32; spImg.alt = ""; spImg.loading = "lazy";
+      spRow.append(spImg);
+      var spInfo = el("span", "fi-info");
+      var spLabel = sp.split("_").map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+      spInfo.append(el("span", "fi-species-name", spLabel));
+      if (FISH_RARITY[sp]) spInfo.append(el("span", "fi-species-rarity", FISH_RARITY[sp]));
+      spRow.append(spInfo);
+      spRow.setAttribute("aria-label", spLabel + (FISH_RARITY[sp] ? " - " + FISH_RARITY[sp] : ""));
+      spList.append(spRow);
+    }
+    spSec.append(spList);
+    card.append(spSec);
+    /* records */
+    var recSec = el("div", "fi-records");
+    recSec.append(el("h4", "room-h", FISHING_TEXT.record_title || "Records"));
+    if (h && h.fishing && h.fishing.records && h.fishing.records.length) {
+      for (var ri = 0; ri < h.fishing.records.length; ri++) {
+        var recRow = el("div", "fi-row");
+        var recImg = el("img", "fi-icon"); recImg.src = FISH_ICONS.record; recImg.width = 32; recImg.height = 32; recImg.alt = ""; recImg.loading = "lazy";
+        recRow.append(recImg);
+        recRow.append(el("span", "fi-record-line", clean(h.fishing.records[ri], 60)));
+        recSec.append(recRow);
+      }
+    } else {
+      recSec.append(el("p", "note", FISHING_TEXT.record_empty || "No records yet."));
+    }
+    card.append(recSec);
+    /* ladder */
+    var ladSec = el("div", "fi-ladder");
+    ladSec.append(el("h4", "room-h", FISHING_TEXT.ladder_title || "Ladder"));
+    if (h && h.fishing && h.fishing.ladder && h.fishing.ladder.length) {
+      for (var ldi = 0; ldi < h.fishing.ladder.length; ldi++) {
+        var ent = h.fishing.ladder[ldi];
+        var ladRow = el("div", "fi-row");
+        ladRow.append(el("span", "fi-ladder-rank", String(ent.rank || "-")));
+        ladRow.append(el("span", "fi-ladder-name", clean(ent.name || "", 24)));
+        ladRow.append(el("span", "fi-ladder-score", String(ent.score || 0)));
+        ladSec.append(ladRow);
+      }
+    } else {
+      ladSec.append(el("p", "note", FISHING_TEXT.ladder_empty || "No anglers yet."));
+    }
+    card.append(ladSec);
+    /* tips */
+    var tipSec = el("div", "fi-tips");
+    tipSec.append(el("h4", "room-h", "Tips"));
+    if (FISHING_TEXT.tip_one) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_one));
+    if (FISHING_TEXT.tip_two) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_two));
+    if (FISHING_TEXT.tip_three) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_three));
+    card.append(tipSec);
+    fishRoot.append(card);
+  }
+
+  // H127: Specialize panel ("Paths of the Trade") — read-only display of hero's
+  // specialization path, available paths for their class, lock status.
+  // SPECIALIZE_TEXT from hub_specialize_text. All DOM through el() — no innerHTML.
+  const specRoot = $("specializeBody"), specStat = $("specializeStatus");
+  function paintSpecialize() {
+    if (!specRoot) return;
+    specRoot.replaceChildren();
+    const T = SPECIALIZE_TEXT;
+    if (authOn === null && !session) { specRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      specRoot.append(el("p", "", T.sign_in || "Sign in to view your hero’s path."));
+      if (authOn === false) { specRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      specRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const h = myHeroRow();
+    if (!h) { specRoot.append(el("p", "panel-empty", T.error_no_hero || "No hero found.")); return; }
+    const cls = cleanName(h.class || "").toLowerCase();
+    const lvl = Number(h.level) || 0;
+    const specName = cleanName(h.spec_name || "");
+    const unlocked = lvl >= SPEC_AT;
+    const classPaths = PATHS[cls];
+    const frag = document.createDocumentFragment();
+    /* intro */
+    const intro = (T.intro || "At level {level}, a hero may choose a specialization path.").replace(/\{level\}/g, String(SPEC_AT));
+    if (specStat) specStat.textContent = intro;
+    /* hero info card */
+    var card = el("div", "sp-card");
+    /* class row */
+    var row = el("div", "sp-row");
+    var ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_ledger.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    var info = el("div", "sp-info"); info.append(el("span", "sp-label", T.class_line || "Class"), el("span", "sp-value", cleanName(h.class || ""))); row.append(info);
+    card.append(row);
+    /* level row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_fork.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.level_line || "Level"), el("span", "sp-value", String(lvl))); row.append(info);
+    card.append(row);
+    /* current path row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = specName ? "web/icons/specialize/spec_chosen.png" : (unlocked ? "web/icons/specialize/spec_open.png" : "web/icons/specialize/spec_locked.png"); ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.yours || "Your Path"), el("span", "sp-value", specName || (T.yours_none || "You have not chosen a path yet."))); row.append(info);
+    card.append(row);
+    frag.append(card);
+    /* lock banner */
+    if (!unlocked) {
+      var lockMsg = (T.locked || "Paths unlock at level {level}.").replace(/\{level\}/g, String(SPEC_AT));
+      frag.append(el("p", "sp-lock", lockMsg));
+    }
+    /* available paths list */
+    frag.append(el("h3", "sp-list-head", T.list || "Available Paths"));
+    if (!classPaths || classPaths.length === 0) {
+      frag.append(el("p", "panel-empty", T.list_empty || "No paths are defined for this class."));
+    } else {
+      var pathsWrap = el("div", "sp-paths"); pathsWrap.setAttribute("role", "list");
+      for (var pi = 0; pi < classPaths.length; pi++) {
+        var stem = classPaths[pi][0], dispName = classPaths[pi][1];
+        var pRow = el("div", "sp-path-row"); pRow.setAttribute("role", "listitem");
+        pRow.setAttribute("aria-label", (T.aria_path || "Specialization path") + ": " + cleanName(dispName));
+        ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_list.png"; ico.alt = ""; ico.width = 20; ico.height = 20; ico.className = "sp-icon";
+        pRow.append(ico);
+        info = el("div", "sp-info"); info.append(el("span", "sp-path-name", cleanName(dispName)));
+        if (specName && specName.toLowerCase() === dispName.toLowerCase()) {
+          info.append(el("span", "sp-badge sp-badge-chosen", T.path_chosen || "Chosen"));
+        } else if (!unlocked) {
+          info.append(el("span", "sp-badge sp-badge-locked", T.locked_short || "Locked"));
+        } else {
+          info.append(el("span", "sp-badge sp-badge-open", T.open_short || "Open"));
+        }
+        pRow.append(info);
+        pathsWrap.append(pRow);
+      }
+      frag.append(pathsWrap);
+    }
+    /* respec note */
+    frag.append(el("p", "sp-note", T.respec_note || "Respecialization is not available."));
+    specRoot.append(frag);
   }
 
         // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

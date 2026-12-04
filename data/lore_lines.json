@@ -14958,6 +14958,21 @@
           "Wardgrim has been through the stores.",
           "Issue day. Nobody asked for it."
         ],
+        "act": [
+          "He opens another crate and counts it out.",
+          "A shield comes off the rack and goes into a hand.",
+          "The ledger gets a new line. So does the rack.",
+          "Spears issued. Nobody signed.",
+          "The stores are one crate lighter and the garrison one man heavier.",
+          "He reads the count aloud and the count is wrong, in his favour."
+        ],
+        "broken": [
+          "The rack is bare. Nothing left to issue.",
+          "The ledger drops shut. The count is lost.",
+          "The key snaps in the lock. The stores stay shut.",
+          "He counts again and comes up short.",
+          "The crate is empty. He looks into it anyway."
+        ],
         "fall": [
           "Wardgrim is down. The stores are shut.",
           "The ledger stays open at the last line.",
@@ -14980,6 +14995,21 @@
           "A lamp swings from a bundle the size of a cart.",
           "He walks slow. He has a lot on his back.",
           "Boots heavy on the boards, and the load comes in first."
+        ],
+        "act": [
+          "Another crate goes up on the stack.",
+          "He hauls a sack onto the pile without looking.",
+          "The load leans. He leans back.",
+          "A crate slides across the floor and stops at your feet.",
+          "He takes a bigger load than the last.",
+          "Boxes up to the beam, and he is still adding."
+        ],
+        "broken": [
+          "The stack goes over and the load is on the floor.",
+          "The strap breaks. The crates go where they like.",
+          "He is flat under his own load.",
+          "The rope parts and the sacks spill.",
+          "The top crate falls. The rest follow."
         ],
         "fall": [
           "Millstone is down. The crates come with him.",
@@ -15004,6 +15034,21 @@
           "Wattle and rope, and a man behind it.",
           "Wattle creaks, and the room is in two halves."
         ],
+        "act": [
+          "Another hurdle goes up across the room.",
+          "A hurdle swings across your path and stands.",
+          "Split grey wicker, set in a row.",
+          "He drives a stake and hangs a panel on it.",
+          "The room is smaller by one hurdle.",
+          "The pen closes a little."
+        ],
+        "broken": [
+          "The stake pulls out. The hurdle falls.",
+          "A panel splits down the middle.",
+          "The wicker comes apart in his hands.",
+          "The row is down. The way is open.",
+          "The last stake leans and gives."
+        ],
         "fall": [
           "Bramblejaw is down. The hurdles lie flat.",
           "A hurdle just went down between you.",
@@ -15026,6 +15071,21 @@
           "The spare arm hangs on its peg. The other two are busy.",
           "Sawdust on the floor, and a pin as thick as a wrist.",
           "It is a joint that learned to walk."
+        ],
+        "act": [
+          "The pin turns and one half swings out.",
+          "Both halves work, and neither works alone.",
+          "A peg goes home with a knock.",
+          "One half holds you. The other half hits.",
+          "The joint clacks shut.",
+          "It pulls itself tight and comes on."
+        ],
+        "broken": [
+          "The pin works loose. The halves drift apart.",
+          "The joint gapes. It cannot close.",
+          "The peg shears off. Nothing holds.",
+          "Half of it is lying down. The other half has not noticed.",
+          "The tenon splits."
         ],
         "fall": [
           "The pin is out. Both halves lie where they stood.",
@@ -15050,6 +15110,21 @@
           "It has been soaking something for a week. It is done waiting.",
           "It has dressed worse than you."
         ],
+        "act": [
+          "A fresh hide goes up on the line.",
+          "It pulls a wet hide taut and pegs it.",
+          "The pit slops over. The floor stinks.",
+          "Another hide, another peg.",
+          "It scrapes the flesh side and flings the scrapings.",
+          "Bark liquor on the floor, and the floor is slick."
+        ],
+        "broken": [
+          "The line breaks and the hides go in the pit.",
+          "The scraper slips and cuts the hand that held it.",
+          "The pegs pull out. The hide curls.",
+          "The pit is knocked over and runs out across the floor.",
+          "The liquor spills. It is only water now."
+        ],
         "fall": [
           "Flenscar goes down in its own pit.",
           "The hides come off the lines and into the water.",
@@ -15072,6 +15147,21 @@
           "A toll, and it has a face.",
           "It has been here since the floor was laid. The rent is due.",
           "The box is open. The count has started."
+        ],
+        "act": [
+          "The chain clinks. Something is owed.",
+          "He opens the box and writes a line.",
+          "A share is taken from one of you.",
+          "The lord's due is called aloud.",
+          "The box is a little fuller than before.",
+          "The chain pulls tight and holds."
+        ],
+        "broken": [
+          "The box lid slams and cuts him off.",
+          "The chain parts. The share goes back.",
+          "The key spins away across the floor.",
+          "The ledger is torn. Nothing is owed.",
+          "The box tips and the tally spills."
         ],
         "fall": [
           "Lockwarden is down. The box is yours.",
@@ -15096,6 +15186,21 @@
           "Keep your brews corked.",
           "The tap is open and it is not for you."
         ],
+        "act": [
+          "The tap runs and something is poured.",
+          "A cup is filled and held out. Do not take it.",
+          "The tun gurgles. The room smells of sour malt.",
+          "He draws another and drinks it himself.",
+          "The dregs slop across the floor.",
+          "He tips the tun and the floor goes slick."
+        ],
+        "broken": [
+          "The bung flies out. The tun runs dry.",
+          "The tap sticks. Nothing comes.",
+          "The cup is dashed from his hand.",
+          "The hoop slips and the staves part.",
+          "The last of the tun is on the floor."
+        ],
         "fall": [
           "Dregsallow is down. The tun runs dry.",
           "The tap drips, then stops.",
@@ -15118,6 +15223,21 @@
           "Four collars hang off it. They are not ornaments.",
           "It was the prison's press. It kept the habit.",
           "It collects the ones who fall. It is patient about it."
+        ],
+        "act": [
+          "The yoke comes down on someone.",
+          "Chains drag across the stone. A collar snaps shut.",
+          "The screw turns another notch.",
+          "The beam grinds and the floor shakes.",
+          "The press creaks. Something in it gives.",
+          "Another collar, another turn."
+        ],
+        "broken": [
+          "The screw cracks. The yoke is slack.",
+          "A collar springs open and drops.",
+          "The beam jams and holds still.",
+          "The chain parts. The yoke swings free.",
+          "The press stops. Whatever was in it comes out."
         ],
         "fall": [
           "Crushwright is down. The yoke comes off whoever it held.",
@@ -15142,6 +15262,21 @@
           "A market officer's stick, and a market officer's patience.",
           "He was the treasury's measure. He kept the habit."
         ],
+        "act": [
+          "The stick comes across and shaves the heap.",
+          "He levels one of you off at the rim.",
+          "The scale tips. The stick is already moving.",
+          "A measure is struck and the surplus is taken.",
+          "He draws the stick flat across the top.",
+          "Struck level, and not a grain over."
+        ],
+        "broken": [
+          "The stick snaps in his grip.",
+          "The scale tips and will not come back.",
+          "The measure falls over. The heap is a heap again.",
+          "The beam sticks. Nothing is level.",
+          "The stick is out of his hand and across the room."
+        ],
         "fall": [
           "Murkspit is down. The stick slips out of his hand.",
           "The beam swings and settles. Nobody is being measured.",
@@ -15164,6 +15299,21 @@
           "He lifts the cloth out and looks at it. Then he looks at you.",
           "Every sheet on the frame is a different colour. None of them are finished.",
           "Venomshade has chosen someone."
+        ],
+        "act": [
+          "The paddle lifts and drips. Someone is stained.",
+          "A cloth goes into the vat and comes out another colour.",
+          "Steam rolls off the vat and stings.",
+          "He wrings a cloth and the floor runs red.",
+          "One of you is marked and stays marked.",
+          "The vat bubbles. The colour spreads."
+        ],
+        "broken": [
+          "The paddle breaks in the vat.",
+          "The vat is knocked and the dye runs out.",
+          "The cloth comes off the pole and falls in.",
+          "The steam thins. The stain stops spreading.",
+          "The vat goes cold and still."
         ],
         "fall": [
           "Venomshade is down. The vat goes on steaming.",
@@ -15188,6 +15338,21 @@
           "The sword on the floor is green to the hilt. It was somebody's.",
           "Verdigris. It gets into everything he touches, and he touches iron."
         ],
+        "act": [
+          "A plate is dipped and comes up green.",
+          "The vinegar fumes thicken.",
+          "Your edge goes dull and pitted.",
+          "He scrapes a plate and the dust blows over you.",
+          "The air stings. The iron flakes.",
+          "Another sheet goes into the pan to cure."
+        ],
+        "broken": [
+          "The pan is overturned and the vinegar runs.",
+          "The scraper breaks on a plate.",
+          "The fumes thin. The metal stops turning.",
+          "The plates slide off the stack and ring on the floor.",
+          "The pan is dry. Nothing is curing."
+        ],
         "fall": [
           "Corrodan is down. The plates go on curing.",
           "The scraper slips out of his hand and lies on the floor.",
@@ -15210,6 +15375,21 @@
           "The mould is warm. Someone has been using it all morning.",
           "He taps the box with a rammer, twice, the way you check a loaf.",
           "Whatever he makes, he makes to order. Today's order is you."
+        ],
+        "act": [
+          "The crucible tips and a copy takes shape in the sand.",
+          "A mould is packed and broken open. It is empty.",
+          "Hot metal runs, and a shape fills.",
+          "He stamps the sand flat and pours again.",
+          "The flask is lifted. A second one of you stands in it.",
+          "Sparks off the pour. The copy sets."
+        ],
+        "broken": [
+          "The flask cracks. The pour runs out.",
+          "The mould collapses before it sets.",
+          "The crucible falls and rings.",
+          "The sand is wet. The cast will not take.",
+          "The copy slumps and is only sand."
         ],
         "fall": [
           "Ashform is down. The pour runs out across the sand.",
@@ -15234,6 +15414,21 @@
           "Rats, mostly. It has been a good season.",
           "Leave the small ones standing. He goes hungry in an empty room."
         ],
+        "act": [
+          "Another tail goes into the cage.",
+          "A trap snaps in the corner. He does not look.",
+          "The cage rattles. It is fuller than before.",
+          "Something small runs between your feet. It was sent.",
+          "He whistles low and the walls answer.",
+          "The tally lamp swings. One more is counted."
+        ],
+        "broken": [
+          "The cage door bursts and the rats pour out.",
+          "The tally lamp is knocked out.",
+          "The cord on his hip is cut and the tails fall.",
+          "He steps in his own trap.",
+          "The cage is empty and so is the room."
+        ],
         "fall": [
           "Skivven is down. The cage hits the floor.",
           "The tally lamp gutters. Nobody is counting now.",
@@ -15256,6 +15451,21 @@
           "The collar clicks shut on one of you. The chain goes tight.",
           "He has driven oxen forty years. You are not the first team.",
           "Hit him, and the one in the collar pays half."
+        ],
+        "act": [
+          "The beam settles on another shoulder.",
+          "A bow clacks shut round a neck.",
+          "He drives one of you ahead of the rest.",
+          "The chain runs out and he hauls it back.",
+          "A goad, a shove, and the yoke goes on.",
+          "Slow, steady, and always forward."
+        ],
+        "broken": [
+          "The beam cracks across the middle.",
+          "A bow springs open and drops.",
+          "The chain parts. Nobody is driven.",
+          "The goad breaks. He has nothing to push with.",
+          "The yoke slides off and lies on the floor."
         ],
         "fall": [
           "Yokebane is down. The chain goes slack.",
@@ -15280,6 +15490,21 @@
           "Two of you, then. One to hold his eye, one to go round.",
           "He does not step out. He turns the board."
         ],
+        "act": [
+          "The board swings round to face you.",
+          "It plants its post and the board stands up.",
+          "Whichever of you steps in, the face turns that way.",
+          "A bolt strikes the board and drops.",
+          "The pavise rocks, settles, and holds.",
+          "The pole is driven a hand deeper."
+        ],
+        "broken": [
+          "The post splits. The board leans.",
+          "The board is turned from you at last.",
+          "The face of it is split from top to bottom.",
+          "The pole is wrenched out of the floor.",
+          "The pavise topples and shows its back."
+        ],
         "fall": [
           "Shieldmaw is down. The board is only a board.",
           "The post gives. The pavise leans and lies flat.",
@@ -15302,6 +15527,21 @@
           "He comes for whoever moved last.",
           "Swing, step or drink. Whoever does it, he turns that way.",
           "Five lights hang off him, and the fog sits round each one."
+        ],
+        "act": [
+          "Another light lifts off the fen.",
+          "A pole sounds the boards and finds the soft place.",
+          "The lights move together and lead one of you away.",
+          "The reeds hiss. The boards shift.",
+          "He leans on the pole and the floor gives a little.",
+          "Five lights, then six."
+        ],
+        "broken": [
+          "A light goes out. Then another.",
+          "The pole slips on the boards.",
+          "The hood is knocked askew and he cannot find the way.",
+          "The lights scatter and are only marsh gas.",
+          "The boards hold still."
         ],
         "fall": [
           "Bogwarden is down. The lights go out one at a time.",
@@ -15326,6 +15566,21 @@
           "A pair of nippers, and a stand hung with comfits. Somebody made these by hand.",
           "It hands one to the nearest of you, and waits."
         ],
+        "act": [
+          "A tier of sugar sets hard over the last.",
+          "The air smells of burnt honey and the stand grows.",
+          "Syrup runs down the sides and sets.",
+          "Another shell of sugar goes on.",
+          "It hardens while you watch.",
+          "A glaze goes on, glittering and brittle."
+        ],
+        "broken": [
+          "A crack runs through the glaze.",
+          "The shell chips away in sheets.",
+          "The sugar is soft. The stand sags.",
+          "A tier slides off and breaks on the floor.",
+          "The glaze is wet. It will not set."
+        ],
         "fall": [
           "Brindle is down. The stand comes apart in tiers.",
           "The shell was sugar all the way through.",
@@ -15348,6 +15603,21 @@
           "Tip the basin and your own healing comes back.",
           "His gown is undyed wool, washed grey. An old trade, long practised.",
           "He has seen a great many wounds. He keeps them open."
+        ],
+        "act": [
+          "The fleam goes in and the basin fills.",
+          "He holds the basin up and reads it.",
+          "A cut, a pour, a quiet word.",
+          "The basin is fuller than it was.",
+          "He bleeds one of you and is in no hurry about it.",
+          "A linen strip goes round the cut. Too late."
+        ],
+        "broken": [
+          "The basin spills across the floor.",
+          "The fleam bends on bone.",
+          "The linen falls from his hands and unrolls.",
+          "He drops the basin and the rest of it with it.",
+          "The cut is not made. The basin stays empty."
         ],
         "fall": [
           "Gulworth is down. The basin goes over and runs across the floor.",
@@ -15525,6 +15795,21 @@
           "Swing at the man, or swing at his wall. The same blow will not do both.",
           "A bricklayer who is paid by the course keeps his tools cleaner than his coat."
         ],
+        "act": [
+          "Another block goes onto the wall.",
+          "He lays a course and smears it level.",
+          "The hod is lighter by one. The wall is taller by one.",
+          "Lime slaps down and a block is set in it.",
+          "A bare place in the room fills in.",
+          "The trowel rings and the wall rises."
+        ],
+        "broken": [
+          "The plank snaps under him.",
+          "The hod tips and the blocks go everywhere.",
+          "The course comes down in a heap.",
+          "The lime is dry. The blocks will not stay.",
+          "The wall leans and goes over."
+        ],
         "fall": [
           "Wetwall is down. The trowel lies in the lime where it fell.",
           "The hod tips and the last blocks roll out across the floor.",
@@ -15547,6 +15832,21 @@
           "The seal is warm, and the lead is soft and bright where it bit.",
           "Win on what is already in your hands, or break the press.",
           "The room smells of lamp oil and cold lead. Somebody is keeping tally."
+        ],
+        "act": [
+          "The press comes down and a pack is shut.",
+          "A lead blank is clamped and stamped.",
+          "The strip on his hip is shorter by one.",
+          "Another seal goes on, and nothing goes out.",
+          "He crimps the lead and the pack is his.",
+          "A stamp, a click, and one more thing is sealed."
+        ],
+        "broken": [
+          "The press jams on a blank.",
+          "The lead cracks. The seal will not hold.",
+          "The press opens in his hands.",
+          "The strip is cut from his hip and falls.",
+          "The stamp slips and the pack comes open."
         ],
         "fall": [
           "Leadbite is down. The press lies open on the bench.",
@@ -15571,6 +15871,21 @@
           "The cask is new, and the wood is pale where the adze went through it.",
           "The cellar smells of damp oak and cold iron. Somebody is keeping tally."
         ],
+        "act": [
+          "A hoop is driven down over the cask.",
+          "The mallet rings and the hoop sets.",
+          "Another hoop comes off the post.",
+          "He raises the cask and shuts one of you in it.",
+          "Iron on oak. The cask is tight.",
+          "The post is lighter by a hoop."
+        ],
+        "broken": [
+          "A hoop bursts and the staves part.",
+          "The mallet head flies off.",
+          "The cask splits and lets everything out.",
+          "The hoops slide off the post and roll.",
+          "The staves spring and the cask falls apart."
+        ],
         "fall": [
           "Hoopfast is down. The mallet lies on the cask.",
           "The hoops on the post stop ringing. Nobody counts the ones that are left.",
@@ -15593,6 +15908,21 @@
           "Jam the dog in the ratchet plate and the turn stops. It costs you a turn on the floor and not on the thing hitting you.",
           "The drum is pale oak, scrubbed white. The iron is the darkest thing in the room.",
           "The guardroom smells of lamp oil and cold mail. Somebody has come to relieve the watch."
+        ],
+        "act": [
+          "The capstan turns one notch.",
+          "The dog drops into the next notch.",
+          "The lamp is trimmed and the drum is turned.",
+          "The bars come round and the gate winds up.",
+          "He leans on the capstan and it clicks.",
+          "Four notches, then four more."
+        ],
+        "broken": [
+          "The dog jumps its notch. The drum runs back.",
+          "The lamp goes out.",
+          "The ratchet plate cracks.",
+          "The capstan spins and nobody holds it.",
+          "The winch lets go and the gate drops."
         ],
         "fall": [
           "Watchturn is down. The bars hang slack in the drum.",
@@ -15617,6 +15947,21 @@
           "The slab is cut with names in rows, and the ends of the rows are ragged. The grit on the floor is fresh.",
           "A dust mask, a hood, and two cold eyes under it. The crypt is quiet. He has all the time there is."
         ],
+        "act": [
+          "The stone goes over the slab and a name is gone.",
+          "Grit pours at his boots.",
+          "He rubs a line and the line is bare.",
+          "One more name is taken off the wall.",
+          "The stone rasps. The heap of grit grows.",
+          "A hand's width of the slab is smooth again."
+        ],
+        "broken": [
+          "The stone breaks in his hands.",
+          "The names stay. He cannot reach them.",
+          "The slab holds. The grit stops falling.",
+          "He rubs and nothing comes away.",
+          "The stone slips and he takes the skin off his own hand."
+        ],
         "fall": [
           "Scourstone is down. The stone lies where it fell, and the slab keeps what is on it.",
           "The names stay cut. Nobody rubs them out now.",
@@ -15640,6 +15985,21 @@
           "A plank for a seat, and one pale seat only. A boot sits on it, left behind by the last passenger.",
           "He does not hurry and he does not speak. The river never asked anyone twice."
         ],
+        "act": [
+          "The pole goes down and the punt moves.",
+          "The black water laps and goes still.",
+          "He hauls a peg and sets another.",
+          "The punt slides on, and the wet floor with it.",
+          "The pole is lifted, dripping, and set again.",
+          "A hand held out for the fare. Nobody pays."
+        ],
+        "broken": [
+          "The pole sticks in the floor and will not come.",
+          "The punt grounds. It is only a boat on a floor.",
+          "The peg is knocked from his hand.",
+          "The wet floor dries.",
+          "The pole snaps and the punt goes still."
+        ],
         "fall": [
           "Slackwater is down. The pole floats off on its own, and the punt rides low and empty.",
           "The last peg is drawn. He has to put the one he holds down, and nobody is left to take.",
@@ -15662,6 +16022,21 @@
           "Hauling against him buys a yard. The next turn takes it back.",
           "The iron pawl drops into the ratchet every tooth. The drum does not give a single turn back.",
           "Greased iron, new hemp, a man in wool the colour of the timber. He has not stopped since you came in."
+        ],
+        "act": [
+          "The bar goes round and the drum turns.",
+          "Another length of rope comes in.",
+          "He leans on the bar and the frame groans.",
+          "The hook comes up with something on it.",
+          "The drum creaks. Pale rope piles at his feet.",
+          "Haul, and haul again."
+        ],
+        "broken": [
+          "The bar slips and the drum runs out.",
+          "The rope parts. The hook falls.",
+          "The frame cracks. The drum is stuck.",
+          "The bar spins loose in his hands.",
+          "The drum goes slack and the rope lies in a heap."
         ],
         "fall": [
           "Haulback is down. The bar swings loose and the drum runs out its last length of rope.",
@@ -16796,6 +17171,7 @@
     "_note_c234": "C-234: badger (Forestall, the 67th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - four pale full sacks on a yoke, the town's own stamp on them - and the one rule: he is leaving, and every sack that leaves the floor is gone from the granary. Put him down and what is still on the yoke stays to be carried up. No number beyond the four sacks art's own body shows. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"badger\": \"Forestall\".",
     "_note_c236": "C-236: mower (Oneswath, the 68th body, art lane, committed on main). Arrive/act/broken/fall = 9/8/4/8 like the recent set. Names the one readable thing only - the long honed blade level at ankle height, the only bright thing on him - and the one rule the picture shows: stand off in the open and the stroke takes everyone on one beat; close inside and it goes over. No number, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME row is the game build's: \"mower\": \"Oneswath\".",
     "_note_c238": "C-238: shearman (Cutloose, the 69th body) and hammerman (Alltold, the 70th and last, art lane, both committed on main - shearman.glb and hammerman.glb, minibosses.py CANON). Arrive/act/broken/fall = 9/8/4/8 like mower. Shearman: names the one readable thing - the open shears with a cord cut through the jaws - and the one rule the picture shows: the lines between the party are cut, nothing one delver does reaches another. Hammerman: names the dished plate on his chest, the ring of pits that light one at a time as it is struck, and that he does not answer while it fills; the pay-back stroke is on whoever put the most in. No number of pits, no floor count. Zero-hit key by design; NO LANE IS TO WIRE IT. MB_NAME rows are the game build's: \"shearman\": \"Cutloose\", \"hammerman\": \"Alltold\".",
+    "_note_c367": "C-367 / backlog 2: act (6) and broken (5) lines added to the 25 miniboss keys that had only arrive and fall (quartermaster, loader, hurdleman, jointer, tanner, reeve, tapster, pressman, strickler, dyer, greener, moulder, ratcatcher, drover, paviser, fenman, comfitmaker, leech, dauber, sealer, hooper, relief, scraper, ferryman, winder). Roster stays at 70, no new keys. Shape matches the 45 keys that already carry act and broken. Lines are mechanic-neutral and carry no {name}. READ BY: nothing yet; the build picks them up by phase name if it reads act and broken.",
     "_note_c319": "C-319: broken pool +1 line for 45 minibosses (4->5). Plain text, no tokens. Not wired by key; same list read as before."
   },
   "phase2_words_alt": {
@@ -26409,5 +26785,65 @@
     "unpublished": "The hall has not reported in yet.",
     "aria_job": "Hall work: {job}"
   },
-  "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose."
+  "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose.",
+  "town_house_trim": {
+    "_note": "C-366 / town-first: town_house_trim = the four house-dressing props in growth.gd with no lines until now. staked_lot (_lot, S255: pegs, a paper line, cleared earth, timber on sleepers and a nail crate on a plot not yet built, every level). hanging_sign_lamp (_upgrade, level 3+ on the 6-step scale: a cloth sign in the district colour on a bracket and a lamp by the door). stone_plinth (_upgrade, level 4+: a stone footing round the back and sides, and a chimney). ridge_pennant (_upgrade, level 6: a pennant on the ridge). Each variant is tiers[] keyed to town_buildings.tier_levels 1/5/9. staked_lot has three tiers, hanging_sign_lamp and stone_plinth have two (tiers 5 and 9, they do not exist at tier 1), ridge_pennant has one (tier 9). Props are the same at every tier, so NO `see` key on purpose. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose.",
+    "staked_lot": {
+      "tiers": [
+        {
+          "name": "The Staked Plot",
+          "crier": "Four pegs and a bit of cord round bare earth. A heap of timber waits under a tarp.",
+          "plaque": "Plot taken."
+        },
+        {
+          "name": "The Marked Lot",
+          "crier": "Pegs driven true and a clean line strung. The timber is stacked off the ground.",
+          "plaque": "Line is true."
+        },
+        {
+          "name": "The Surveyed Lot",
+          "crier": "Pegs numbered, line taut, nails counted into a crate. The wrights start Monday.",
+          "plaque": "Surveyed and entered."
+        }
+      ]
+    },
+    "hanging_sign_lamp": {
+      "tiers": [
+        {
+          "name": "The Door Board",
+          "crier": "A painted board on a bracket and a lamp by the door. The paint is still wet.",
+          "plaque": "Open when lit."
+        },
+        {
+          "name": "The Shop Sign",
+          "crier": "A sign in the district colour swings over the door. The lamp has a glass now.",
+          "plaque": "Come in."
+        }
+      ]
+    },
+    "stone_plinth": {
+      "tiers": [
+        {
+          "name": "The Footing",
+          "crier": "Stone laid round the foot of the house, and a chimney on the roof. The damp stays out.",
+          "plaque": "Dry feet."
+        },
+        {
+          "name": "The Stone Sill",
+          "crier": "A squared stone sill, tight at every joint. The chimney draws clean.",
+          "plaque": "Built to stay."
+        }
+      ]
+    },
+    "ridge_pennant": {
+      "tiers": [
+        {
+          "name": "The Ridge Pennant",
+          "crier": "A pennant on the ridge of every roof, snapping in the wind. You can find the town from the road.",
+          "plaque": "Fly it straight."
+        }
+      ]
+    }
+  },
+  "_note_c366": "C-366: town_house_trim added (staked_lot, hanging_sign_lamp, stone_plinth, ridge_pennant for growth.gd props that had no lines). READ BY: nothing yet. Dead until wired, on purpose."
 }

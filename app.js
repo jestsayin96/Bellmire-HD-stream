@@ -3011,36 +3011,129 @@ const FALLBACK_CMDS = { order: ["enlist", "hero", "delve", "help"], commands: {
   delve: { short: "Go down into the scar with your hero.", example: "!delve" },
   help: { args: "[command]", short: "The command list; !help <command> for one in detail.", example: "!help forge" } } };
 
+// H114: command-to-group map (client-side; server group field wins if present).
+const CMD_GROUPS = { enlist:"hero",hero:"hero",rank:"hero",catchup:"hero",reroll:"hero",respec:"hero",paths:"hero",specialize:"hero",
+  party:"party",muster:"party",solo:"party",
+  delve:"quests",errand:"quests",
+  inventory:"gear",weapon:"gear",armour:"gear",forge:"gear",armoury:"gear",brew:"gear",repair:"gear",oil:"gear",wear:"gear",dye:"gear",satchel:"gear",upgrade:"gear",
+  look:"town",town:"town",bestiary:"town",miniboss:"town",guild:"town",rep:"town",memorial:"town",hub:"town",festival:"town",checkin:"town",daily:"town",room:"town",caravan:"town",
+  bank:"gold",store:"gold",take:"gold",fish:"gold",dice:"gold",patrons:"gold",
+  help:"other",deepest:"other",deadliest:"other",richest:"other" };
+
 function renderCommands(c) {
-  const src = c && c.commands && Object.keys(c.commands).length ? c : FALLBACK_CMDS;
+  const isFallback = !(c && c.commands && Object.keys(c.commands).length);
+  const src = isFallback ? FALLBACK_CMDS : c;
   const cs = src.commands;
   const order = arr(src.order).filter((k) => cs[k]).concat(Object.keys(cs).filter((k) => !arr(src.order).includes(k)));
   const box = $("cmdList");
   box.replaceChildren();
-  for (const k of order) {
-    const d = cs[k] || {};
-    const det = el("details", "cmd");
-    const sum = el("summary");
-    const nm = el("span", "cname", "!" + k);        // k is a command key, not viewer text, but still textContent
-    sum.append(nm);
-    if (d.args) sum.append(el("span", "cargs", d.args));   // the <colour> canary: textContent keeps the brackets literal
-    sum.append(el("span", "cshort", d.short || d.what || ""));
-    det.append(sum);
-    const body = el("div", "cbody2");
-    if (d.what && d.what !== d.short) body.append(el("div", null, d.what));
-    if (d.cost) { const r = el("div"); r.append(el("b", null, "Cost: "), document.createTextNode(String(d.cost))); body.append(r); }
-    if (d.needs_hero) body.append(el("div", null, "Needs a living hero."));
-    if (arr(d.aliases).length) {
-      const al = el("div", null, "Also: ");
-      d.aliases.forEach((a, i) => { if (i) al.append(document.createTextNode(" ")); al.append(el("code", null, "!" + a)); });
-      body.append(al);
-    }
-    if (d.example) { const r = el("div"); r.append(document.createTextNode("Try: "), el("code", null, d.example)); body.append(r); }
-    det.append(body);
-    box.append(det);
+  // Intro line
+  const introEl = $("cmdIntro");
+  if (introEl) introEl.textContent = CMD_TEXT.intro || "";
+  // Search setup
+  const searchEl = $("cmdSearch");
+  if (searchEl) {
+    searchEl.placeholder = CMD_TEXT.search_hint || CMD_TEXT.search_label || "Find a command";
+    searchEl.setAttribute("aria-label", CMD_TEXT.search_label || "Find a command");
+    if (isFallback) { searchEl.hidden = true; } else { searchEl.hidden = false; }
   }
+  // Count
+  const count = order.length;
+  const hdr = $("cmdHdr");
+  if (hdr) hdr.textContent = count === 1 ? (CMD_TEXT.count_one || "1 command") : (CMD_TEXT.count_n || "{n} commands").replace("{n}", String(count));
+  // "No results" element
+  const noneEl = $("cmdNone");
+  if (noneEl) { noneEl.hidden = true; noneEl.textContent = CMD_TEXT.search_none || "No command matches that."; }
+  // Fallback note
+  if (isFallback && CMD_TEXT.fallback_note) {
+    box.append(el("div", "cmd-note", CMD_TEXT.fallback_note));
+  }
+  // "New here?" tip
+  if (!isFallback && CMD_TEXT.new_title) {
+    const tip = el("div", "cmd-tip");
+    tip.append(el("strong", null, CMD_TEXT.new_title));
+    if (CMD_TEXT.new_line) tip.append(document.createTextNode(" " + CMD_TEXT.new_line));
+    box.append(tip);
+  }
+  // Build grouped command list
+  const groupOrder = ["hero","party","quests","gear","town","gold","other"];
+  const groupLabels = { hero: CMD_TEXT.group_hero || "Hero", party: CMD_TEXT.group_party || "Party",
+    quests: CMD_TEXT.group_quests || "Quests", gear: CMD_TEXT.group_gear || "Gear and shop",
+    town: CMD_TEXT.group_town || "Town", gold: CMD_TEXT.group_gold || "Gold and bank",
+    other: CMD_TEXT.group_other || "Other" };
+  const useGroups = !isFallback && count > 6;
+  const grouped = {};
+  for (const g of groupOrder) grouped[g] = [];
+  for (const k of order) { const gk = (cs[k] && cs[k].group) || CMD_GROUPS[k] || "other"; grouped[gk] ? grouped[gk].push(k) : (grouped.other.push(k)); }
+  for (const g of groupOrder) {
+    if (!grouped[g].length) continue;
+    if (useGroups) box.append(el("h3", "cmd-group", groupLabels[g] || g));
+    for (const k of grouped[g]) {
+      const d = cs[k] || {};
+      const det = el("details", "cmd");
+      det.setAttribute("data-cmd", k);
+      const ariaLabel = (CMD_TEXT.aria_cmd || "{cmd}").replace("{cmd}", "!" + k);
+      det.setAttribute("aria-label", ariaLabel);
+      const sum = el("summary");
+      sum.append(el("span", "cname", "!" + k));
+      if (d.args) sum.append(el("span", "cargs", d.args));
+      sum.append(el("span", "cshort", d.short || d.what || ""));
+      det.append(sum);
+      const body = el("div", "cbody2");
+      if (d.what && d.what !== d.short) body.append(el("div", null, d.what));
+      if (d.cost) { const r = el("div"); r.append(el("b", null, "Cost: "), document.createTextNode(String(d.cost))); body.append(r); }
+      if (d.needs_hero) body.append(el("div", "cmd-dim", CMD_TEXT.need_hero || "Needs a living hero."));
+      if (arr(d.aliases).length) {
+        const al = el("div", null, "Also: ");
+        d.aliases.forEach((a, i) => { if (i) al.append(document.createTextNode(" ")); al.append(el("code", null, "!" + a)); });
+        body.append(al);
+      }
+      if (d.example) {
+        const r = el("div", "cmd-ex");
+        r.append(document.createTextNode((CMD_TEXT.example_label || "Try") + ": "), el("code", null, d.example));
+        const cb = el("button", "cmd-copy", CMD_TEXT.copy || "Copy");
+        cb.type = "button";
+        cb.addEventListener("click", function() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.example).then(function() {
+              cb.textContent = CMD_TEXT.copied || "Copied.";
+              setTimeout(function() { cb.textContent = CMD_TEXT.copy || "Copy"; }, 1400);
+            }, function() { cb.textContent = CMD_TEXT.copy_failed || "Could not copy."; setTimeout(function() { cb.textContent = CMD_TEXT.copy || "Copy"; }, 2000); });
+          }
+        });
+        r.append(cb);
+        body.append(r);
+      }
+      det.append(body);
+      box.append(det);
+    }
+  }
+  // Search handler (attach once)
+  if (searchEl && !searchEl._cmdBound) {
+    searchEl._cmdBound = true;
+    searchEl.addEventListener("input", function() {
+      const q = searchEl.value.trim().toLowerCase();
+      let vis = 0;
+      box.querySelectorAll(".cmd").forEach(function(d) {
+        const show = !q || (d.getAttribute("data-cmd") || "").includes(q) || (d.textContent || "").toLowerCase().includes(q);
+        d.hidden = !show;
+        if (show) vis++;
+      });
+      if (hdr) hdr.textContent = vis === 1 ? (CMD_TEXT.count_one || "1 command") : (CMD_TEXT.count_n || "{n} commands").replace("{n}", String(vis));
+      if (noneEl) noneEl.hidden = vis > 0;
+      box.querySelectorAll(".cmd-group").forEach(function(gh) {
+        let next = gh.nextElementSibling, anyVis = false;
+        while (next && !next.classList.contains("cmd-group")) {
+          if (next.classList.contains("cmd") && !next.hidden) anyVis = true;
+          next = next.nextElementSibling;
+        }
+        gh.hidden = !anyVis;
+      });
+    });
+  }
+  // Re-apply filter if search has text
+  if (searchEl && searchEl.value.trim()) { searchEl.dispatchEvent(new Event("input")); }
 }
-
 // ============================================================ THE DIE
 // A true CSS 3D icosahedron. The value is chosen first (crypto.getRandomValues
 // with rejection sampling so all twenty faces are equally likely), then the die
@@ -5581,6 +5674,8 @@ const DEEDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_achievements_text && typeof L
 const BOUNTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bounty_text && typeof LORE_FROZEN.hub_bounty_text === "object") ? LORE_FROZEN.hub_bounty_text : {};
 // H113: C-353 text dict (hub_morality_text) for the Name in Town panel (System 44).
 const MORALITY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_morality_text && typeof LORE_FROZEN.hub_morality_text === "object") ? LORE_FROZEN.hub_morality_text : {};
+// H114: C-352 text dict (hub_commands_text) for the Commands reference panel.
+const CMD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_commands_text && typeof LORE_FROZEN.hub_commands_text === "object") ? LORE_FROZEN.hub_commands_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM

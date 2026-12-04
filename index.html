@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -427,6 +427,12 @@
 
     <section class="plain" id="commands" role="tabpanel" aria-labelledby="tab-commands" tabindex="0">
       <h2 class="title light">Chat commands <small>type them in Twitch chat</small></h2>
+      <div id="cmdIntro" class="cmd-intro"></div>
+      <div class="cmd-bar">
+        <input type="text" id="cmdSearch" class="cmd-search" autocomplete="off">
+        <span id="cmdHdr" class="cmd-count"></span>
+      </div>
+      <div id="cmdNone" class="cmd-none" hidden></div>
       <div class="cmds" id="cmdList"></div>
     </section>
 
@@ -712,6 +718,6 @@
   </div>
 </div>
 
-<script src="app.js?v=57" defer></script>
+<script src="app.js?v=58" defer></script>
 </body>
 </html>

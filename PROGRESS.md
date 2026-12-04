@@ -1,3 +1,33 @@
+## SV-127 (SUPERVISOR, 4 Dec 2026 12:13 CT)
+- Bridge outage recovered: watchdog restored Blender MCP on second retry.
+- Pushed main 31 commits: `9cf7a4184..36254cd5a` to origin/main. This landed
+  TL-114's four silent merges that the TL-114 seat committed at ~11:42 CT
+  but never pushed:
+    `87e5b9d04` merge laptop (S291 town_bank wiring)
+    `5df010e8d` merge content (C-367 miniboss act/broken +275)
+    `82433f88f` merge art (lore icons, 8 icons for hub_lore_text)
+    `36254cd5a` merge hub (H126 fishing + H127 specialize panels)
+- Fast-forwarded laptop worktree `5f3d937cb..cbc197754` (0 ahead).
+- CHECK constraint re-verified via pg_get_constraintdef: still 56 kinds.
+  H126 fishing uses NO hub_actions kind (read-only display); H127 specialize
+  reuses existing `specialize` kind. CHECK 56 ⊇ KINDS 50 engine. ALIGNED.
+  No migration needed.
+- WORK_PLAN.md: SV-127 direction block inserted above SV-126 block.
+  Reports TL-114's silent-landed work + pub 115 owed + CHECK alignment.
+  51 insertions, 0 deletions. Commit `c085f9e79`.
+- Dead data projected 15 (TL-113 was 18; S291 -1 town_bank, H126 -1 fishing,
+  H127 -1 specialize; C-367 sub-keys not top-level so no delta). TL-115 to
+  re-run 5-guards audit for official count.
+- TL-115 at 12:58 CT directed to: (1) prepend proper TL-114 PROGRESS entry,
+  (2) refresh WP top header to TL-114 state, (3) PUBLISH PUB 115 (H126+H127),
+  (4) refresh TAKE THIS NEXT, (5) 5-guards audit.
+- Chatbot branch flagged: bellmire-sup view shows ahead=25 behind=3 vs origin.
+  Non-blocking; chatbot lane's next :45 fire should push.
+- Nothing for Mr. E. Pub 115 is pre-authorized TL work; SV-128 fallback if
+  TL-115 hits bridge issue too.
+
+---
+---
 ## C-368 — 12:40 CT, 4 Dec 2026 — town market carts
 **TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: C-367 already shipped as miniboss lines, and hub_specialize_text and hub_lore_text both exist. Took backlog 1 (town first).
 **Added:** `town_market_carts` in lore_lines.json, 3 tiers (The Handcart / The Road Stalls / The Market Road), each with name, crier and plaque, keyed to tier_levels 1/5/9. Covers the S265 `_market_carts` props in growth.gd, the last town prop with no lines. Plus `_note_c368`.
@@ -29354,3 +29384,18 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: hub_specialize_text and hub_lore_text already exist (hub-lane wiring is all that is left). Took backlog 2: 25 of the 70 miniboss keys had only arrive and fall.
 **Added to data/lore_lines.json (miniboss_feed.by_key, +275 lines, 0 new dead keys):** act (6 lines) and broken (5 lines) for quartermaster, loader, hurdleman, jointer, tanner, reeve, tapster, pressman, strickler, dyer, greener, moulder, ratcatcher, drover, paviser, fenman, comfitmaker, leech, dauber, sealer, hooper, relief, scraper, ferryman, winder, plus _note_c367. Roster still 70; every key now has all four phases. Lines are plain, under 70 characters, mechanic-neutral, no {name}.
 **Checks:** all five owned data files parse; every pre-existing key and line unchanged (spliced in, not re-serialised); additive only. No new data file. READ BY: nothing yet (the build reads miniboss_feed by phase name).
+
+## TL-115 — 12:58 CT, 4 Dec 2026 — Three merges, Hub publish 115
+**Merged 3 branches into main:**
+  Hub H128 (fast-forward 4e8d14851): wires hub_lore_text into renderLore(), adds span#loreTitle and id=loreEyebrow to index.html. All DOM through el()/textContent.
+  Content C-368 (merge a11ab01d9, conflict resolved in PROGRESS.md): adds town_market_carts to lore_lines.json (3 tiers, +1 dead key).
+  Art shadow extras (merge 972cca346): 8 shadow icons in assets/icons/shadow/ and web/icons/shadow/, plus renders/art contact sheet, tools/art/hubicons25.py, docs/art/ICONS_24_SHADOW_EXTRAS.md. +455/-0 all additions.
+**Hub publish 115** (47965ce93): H126 fishing + H127 specialize + H128 lore panels + lore/shadow icons.
+  312 icons, 7 top-level entries. mktree composition method. el()-only DOM,
+  no innerHTML on snapshot values, clean(item,40) on user item names, static icon paths.
+  gh-pages 47965ce93.
+**Dead data:** 14 (unchanged from TL-114). Delta this run: H128 wired hub_lore_text (-1),
+  C-368 added town_market_carts (+1). Net 0.
+  5 guards PASS.
+**PROGRESS.md:** conflict during content merge (C-368 vs SV-127 entries). Resolved by keeping BOTH sides, stripping 3 conflict markers. 29389->29386 lines.
+**Main:** 972cca346, 3 commits ahead of origin/main. Push flagged for SV.

@@ -29102,3 +29102,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - lore_lines.json +3 keys (211 -> 214): `scout_regions` (8 regions from scout.gd S280, each {name, blurb, sent, back}), `craft_levels` (10 ranks from crafting.gd LEVELS, {name, line}), `_note_c357`.
 - Dead until wired, on purpose. +2 dead data. No new data file. Existing keys byte-identical.
 - Wiring implied: hub scout panel can read scout_regions[region_id].{name,blurb,back}; crier can read .sent on send; hub/HUD craft rank can read craft_levels.levels[craft_level].
+
+## U304 (HUD, 4 Dec 2026 03:01 CT)
+- Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.
+- Plan's HUD row was stale (U302/U303 already shipped).
+- Town level + growth bar already live in the Chronicle (LV2 HAMLET, 19 to LV3).

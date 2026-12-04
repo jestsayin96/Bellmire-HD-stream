@@ -26513,7 +26513,16 @@
       "err_not_in": "You are not in the rally.",
       "err_dead": "You cannot join while you are down.",
       "err_scar": "You cannot join while you are in the scar."
-    }
+    },
+    "call_alt": {"1": ["{name} is out in the dark. Take up arms.", "{name} was seen at the treeline. Ready the gate.", "The watch calls it: {name} is coming."], "2": ["{name} comes for the town. Every hand to the wall.", "{name} is no small thing. Rally at the gate.", "The bell is rung twice. {name} is here."]},
+    "halfway_alt": ["{name} is hurt. Press on.", "The beast is half spent. Keep it up.", "{name} staggers. One more push."],
+    "last_minute_alt": ["Little time is left. Strike while you can.", "The beast tires of waiting. Hurry.", "The bell is almost silent. Now or never."],
+    "fallen_alt": ["{name} is dead. The wall held.", "{name} falls at the gate. Good work.", "The beast is down. Share the spoils."],
+    "lapsed_alt": ["{name} turned and left. Nothing was settled.", "{name} is gone, and still whole.", "The beast withdrew. The rally is spent."],
+    "no_one_alt": ["The bell rang and no one came. {name} left.", "{name} found an empty gate and went away."],
+    "strike_alt": ["{hero} swings at {name}.", "{hero} drives a blow home.", "{hero} holds the line and cuts.", "{hero} lands a clean hit on {name}."],
+    "top_alt": ["{hero} dealt the most blows.", "{hero} was first in the fight.", "Most blows struck: {hero}."],
+    "reward_alt": ["The town pays {gold} gold to those who fought.", "{gold} gold for each blow struck.", "Your share of the fight is {gold} gold."]
   },
   "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "bet_lines": {
@@ -26577,7 +26586,16 @@
       "check_mine": "Your bet: {amount} gold on {option}.",
       "check_unbet": "You have not bet on this round.",
       "limits": "Bets run from {min} to {max} gold."
-    }
+    },
+    "open_alt": ["The clerk opens the book: {topic}.", "Wagers wanted. {topic}.", "Step up and bet. {topic}.", "The book is open on {topic}."],
+    "placed_alt": ["{amount} gold on {option}. The clerk writes it down.", "You are on {option} for {amount} gold.", "Stake taken: {amount} gold, {option}."],
+    "closing_alt": ["The clerk is nearly done taking bets.", "Time is short to wager.", "The book closes soon."],
+    "result_alt": ["The book is shut. {option} won.", "{option} wins. The pot was {total} gold.", "It is {option}. Winners, to the clerk."],
+    "payout_alt": ["{gold} gold is yours.", "You backed well. {gold} gold.", "The clerk counts out {gold} gold."],
+    "lost_alt": ["Wrong side. {gold} gold gone.", "The clerk takes your {gold} gold.", "You lose {gold} gold. Try again."],
+    "house_alt": ["{gold} gold stays with the town.", "The town takes {gold} gold from the book."],
+    "no_winner_alt": ["Nobody bet on {option}. The town keeps the pot.", "{option} won with no backers. The pot stays here."],
+    "timeout_alt": ["The book ran out. Stakes go back.", "No result came. Every stake is returned.", "The clerk gives the gold back. No result."]
   },
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "retreat_lines": {
@@ -26613,7 +26631,11 @@
       "ready": "A retreat from floor {n} costs {gold} gold. Ready.",
       "cost_line": "A retreat from floor {n} costs {gold} gold. Wait {secs} seconds.",
       "cancel_ok": "Retreat cancelled. The gold is not refunded."
-    }
+    },
+    "paid_alt": ["{name} hands over {gold} gold. The party will go back.", "The captain takes {gold} gold from {name}. Turn back.", "{gold} gold paid. The party leaves after this floor."],
+    "called_alt": ["The horn blows. The party pulls back.", "{name} calls it. Back to the surface.", "The party turns for the gate."],
+    "home_alt": ["The party is through the gate.", "Home again, tired and alive.", "The band is back inside the walls."],
+    "cancelled_alt": ["{name} stays in. The fee is kept.", "The retreat is off. The gold is not returned.", "{name} thinks better of it. No refund."]
   },
   "stall_lines": {
     "_note": "C-362 / System 29 (viewer stalls, not built yet): pre-staged in-game words so the game build has crier text when it lands. hub_viewershop_text (C-338 era) is the hub panel and is unchanged. open = a stall opens, token {name}; closed = a stall shuts, {name}; listed = item put on the shelf, {item} {gold}; sold = a sale, {item} {name} {gold}; sold_seller = told to the stall owner, {item} {name} {gold}; crier = street crier filler about the stalls; replies = plain text per likely engine case (stall_open, stall_closed, no_stall, listed, delisted, bought, collected, bad_price, broke, gone, own_stall, in_scar, no_hero) with tokens {name} {item} {gold}. Amounts and names are tokens; no invented prices, cuts or limits, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
@@ -26662,7 +26684,13 @@
       "own_stall": "You cannot buy from your own stall.",
       "in_scar": "You cannot reach the street while you are in the scar.",
       "no_hero": "You need a hero to run a stall."
-    }
+    },
+    "open_alt": ["{name} sets up a stall.", "{name}'s stall is open. Have a look.", "A table goes out: {name}'s."],
+    "closed_alt": ["{name} closes up for now.", "{name}'s table is bare. Closed.", "{name} takes the stall down."],
+    "listed_alt": ["{name} puts {item} up at {gold} gold.", "New on the shelf: {item}, {gold} gold.", "{item} for sale. {gold} gold."],
+    "sold_alt": ["{name} takes {item} at {gold} gold.", "{item} is bought by {name}. {gold} gold.", "Sold to {name}: {item}."],
+    "sold_seller_alt": ["{name} took your {item}. {gold} gold.", "Your {item} is sold. {gold} gold waits for you.", "{item} went to {name} for {gold} gold."],
+    "crier_alt": ["Stalls are open. Buy from a neighbour.", "Heroes sell to heroes. Walk the street.", "The owner sets the price. Fair is fair.", "The town takes its share. The owner keeps the rest."]
   },
   "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
   "town_scaffolds": {
@@ -26789,7 +26817,10 @@
         "{target} turns {name} aside. {gold} gold changes hands.",
         "{name} is bested by {target} and pays {gold} gold.",
         "{name} loses the duel and {gold} gold. The ring goes quiet."
-      ]
+      ],
+      "challenge_alt": ["{name} names {target}. The yard clears a ring.", "{name} and {target} step in. The coins are down.", "{name} draws on {target}. The Hall watches."],
+      "win_alt": ["{name} wins. {target} pays {gold} gold.", "{target} is beaten. {name} takes {gold} gold.", "{name} is the faster blade. {gold} gold from {target}."],
+      "lose_alt": ["{name} falls to {target}. {gold} gold goes over.", "{target} wins. {name} pays {gold} gold.", "{name} is put down by {target}. {gold} gold lost."]
     },
     "confiscate": {
       "ok": [
@@ -26801,7 +26832,9 @@
         "{name} is caught with a hand in {target}'s purse. The guard has them.",
         "A shout, a grab, a cell. {name} tried {target} and failed.",
         "{target} felt it. {name} is in irons."
-      ]
+      ],
+      "ok_alt": ["{name} takes {gold} gold from {target}. Clean work.", "{target} never feels it. {name} is {gold} gold up.", "A quick hand. {name} has {gold} gold of {target}'s."],
+      "caught_alt": ["{name} is seized with {target}'s purse. Off to the cells.", "{target} shouts. {name} is taken.", "{name} is caught at it. Irons."]
     },
     "jobs": {
       "smuggling": [
@@ -26819,7 +26852,11 @@
       "forgery": [
         "A seal, a signature, a clean copy. {name} is paid {gold} gold.",
         "{name} writes a letter nobody wrote. {gold} gold."
-      ]
+      ],
+      "smuggling_alt": ["{name} gets a load past the watch. {gold} gold.", "A sealed crate crosses the gate. {name} is paid {gold} gold."],
+      "sabotage_alt": ["A wheel comes off a cart. {name} is paid {gold} gold.", "A lock is jammed overnight. {name} collects {gold} gold."],
+      "extortion_alt": ["A stallholder pays the Hall. {name} carries {gold} gold home.", "{name} makes a call. It pays {gold} gold."],
+      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",
@@ -26959,5 +26996,6 @@
       }
     ]
   },
-  "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
+  "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file."
 }

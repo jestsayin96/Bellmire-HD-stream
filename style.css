@@ -3282,3 +3282,23 @@ html.watch .guild-all-row { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .guild-rep { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
 html.watch .guild-vault { border-color: rgba(233,214,168,.12); }
 html.watch .guild-list-section { border-top-color: rgba(233,214,168,.12); }
+/* H119: Prestige panel CSS — beginning again (mark, rank, count, bonuses, season) */
+.pres-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.pres-rank { margin: 8px 0; }
+.pres-count { margin: 6px 0; }
+.pres-ready { font-weight: 600; color: var(--gold-dk, #8a5a0a); }
+.pres-level { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 0 4px 4px 0; background: rgba(90,60,28,.04); }
+.pres-keeps { margin: 8px 0; padding: 6px 8px; border: 1px solid var(--edge-1, rgba(90,60,28,.18)); border-radius: 4px; }
+.pres-bonus { margin: 8px 0; }
+.pres-bonus-list { list-style: none; padding: 0; margin: 4px 0; }
+.pres-bonus-list li { padding: 3px 8px; margin: 2px 0; border-bottom: 1px solid var(--edge-1, rgba(90,60,28,.18)); }
+.pres-bonus-list li:last-child { border-bottom: none; }
+.pres-season { margin: 8px 0; padding: 6px 8px; border-top: 1px solid var(--edge-1, rgba(90,60,28,.18)); }
+.pres-pending { font-style: italic; margin: 8px 0; }
+html.watch .pres-card { border-color: rgba(233,214,168,.12); }
+html.watch .pres-level { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
+html.watch .pres-keeps { border-color: rgba(233,214,168,.12); }
+html.watch .pres-bonus-list li { border-bottom-color: rgba(233,214,168,.10); }
+html.watch .pres-season { border-top-color: rgba(233,214,168,.12); }
+html.watch .pres-ready { color: var(--gold-lt, #c9a74e); }
+

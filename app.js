@@ -5684,6 +5684,8 @@ const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_F
     const DICE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dice_text && typeof LORE_FROZEN.hub_dice_text === "object") ? LORE_FROZEN.hub_dice_text : {};
     // H118: text dict (hub_guild_text) for the Guild panel.
     const GUILD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_guild_text && typeof LORE_FROZEN.hub_guild_text === "object") ? LORE_FROZEN.hub_guild_text : {};
+    // H119: text dict (hub_prestige_text) for the Prestige panel.
+    const PRES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_prestige_text && typeof LORE_FROZEN.hub_prestige_text === "object") ? LORE_FROZEN.hub_prestige_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6151,7 +6153,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8333,7 +8335,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9873,6 +9875,150 @@ function finderOpen(r) {
     card.append(el("p", "note guild-pending-note", GUILD_TEXT.pending || "Sent. The guild clerk will answer when the game next checks in."));
 
     guildRoot.append(card);
+  }
+
+
+  // H119: Prestige panel (hub_prestige_text, 38 keys). Beginning again —
+  // your mark, rank, count, level requirement, bonuses, season.
+  // No hub_actions kind (read-only until engine prestige_reset kind lands).
+  // PRES_TEXT from hub_prestige_text. All DOM through el() — no innerHTML.
+  const presRoot = $("presBody"), presStat = $("presStatus");
+  function paintPrestige() {
+    if (!presRoot) return;
+    presRoot.replaceChildren();
+    if (authOn === null && !session) { presRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      presRoot.append(el("p", "", PRES_TEXT.sign_in || "Sign in to see your standing"));
+      if (authOn === false) { presRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      presRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    presRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "pres-card hub-card");
+    card.append(el("h3", "room-h", PRES_TEXT.title || "Prestige"));
+    card.append(el("p", "note", PRES_TEXT.intro || "A hero who has gone as far as they can may start again."));
+    if (!h) {
+      card.append(el("p", "note", PRES_TEXT.unpublished || "The registrar has not reported in yet."));
+      presRoot.append(card);
+      return;
+    }
+    // Prestige data from hero row
+    var pData = (h.prestige && typeof h.prestige === "object") ? h.prestige : null;
+    var pCount = pData ? pData.count : null;
+    var pRank = pData ? pData.rank : null;
+    var pRankName = pData ? pData.rank_name : null;
+    var pNextName = pData ? pData.next_name : null;
+    var pTotalRanks = pData ? pData.total : null;
+    var pLevel = pData ? pData.level_need : null;
+    var pReady = pData ? pData.ready : false;
+    var pBonuses = (pData && Array.isArray(pData.bonuses)) ? pData.bonuses : [];
+    var pKeeps = (pData && Array.isArray(pData.keeps)) ? pData.keeps : [];
+    var pLoses = (pData && Array.isArray(pData.loses)) ? pData.loses : [];
+
+    // --- YOUR MARK section ---
+    var rankDiv = el("div", "pres-rank");
+    rankDiv.append(el("h4", "room-h", PRES_TEXT.rank_title || "Your mark"));
+    if (pRank == null || pRank === 0) {
+      rankDiv.append(el("p", "note", PRES_TEXT.rank_none || "No mark yet."));
+    } else {
+      var rankLabel = (PRES_TEXT.rank_line || "Mark {n}: {name}").replace("{n}", clean(String(pRank), 10)).replace("{name}", pRankName ? clean(String(pRankName), 40) : "");
+      var rankP = el("p", "", rankLabel);
+      if (pTotalRanks != null) { rankP.setAttribute("aria-label", (PRES_TEXT.aria_rank || "Mark {n} of {total}").replace("{n}", clean(String(pRank), 10)).replace("{total}", clean(String(pTotalRanks), 10))); }
+      rankDiv.append(rankP);
+    }
+    if (pNextName) {
+      rankDiv.append(el("p", "note", (PRES_TEXT.rank_next || "Next mark: {name}").replace("{name}", clean(String(pNextName), 40))));
+    }
+    card.append(rankDiv);
+
+    // --- PRESTIGE COUNT ---
+    var countDiv = el("div", "pres-count");
+    if (pCount == null || pCount === 0) {
+      countDiv.append(el("p", "note", PRES_TEXT.count_none || "Never begun again."));
+    } else if (pCount === 1) {
+      countDiv.append(el("p", "", PRES_TEXT.count_one || "Begun again once."));
+    } else {
+      countDiv.append(el("p", "", (PRES_TEXT.count_n || "Begun again {n} times.").replace("{n}", clean(String(pCount), 10))));
+    }
+    card.append(countDiv);
+
+    // --- LEVEL REQUIREMENT ---
+    var levelDiv = el("div", "pres-level");
+    if (pReady) {
+      levelDiv.append(el("p", "pres-ready", PRES_TEXT.ready || "You may begin again."));
+    } else {
+      levelDiv.append(el("p", "note", (PRES_TEXT.not_ready || "You are not ready. Reach level {level} first.").replace("{level}", pLevel != null ? clean(String(pLevel), 10) : "?")));
+    }
+    if (pLevel != null) {
+      levelDiv.append(el("p", "note", (PRES_TEXT.level_need || "Needed: level {level}").replace("{level}", clean(String(pLevel), 10))));
+    }
+    if (h.level != null) {
+      levelDiv.append(el("p", "note", (PRES_TEXT.level_now || "Your level: {level}").replace("{level}", clean(String(h.level), 10))));
+    }
+    card.append(levelDiv);
+
+    // --- KEEPS / LOSES ---
+    if (pKeeps.length > 0 || pLoses.length > 0) {
+      var klDiv = el("div", "pres-keeps");
+      if (pKeeps.length > 0) {
+        var keepList = pKeeps.map(function(k) { return clean(String(k), 40); }).join(", ");
+        klDiv.append(el("p", "", (PRES_TEXT.keeps || "You keep: {list}").replace("{list}", keepList)));
+      } else {
+        klDiv.append(el("p", "", (PRES_TEXT.keeps || "You keep: {list}").replace("{list}", PRES_TEXT.keeps_name || "your name and your marks")));
+      }
+      if (pLoses.length > 0) {
+        var loseList = pLoses.map(function(k) { return clean(String(k), 40); }).join(", ");
+        klDiv.append(el("p", "", (PRES_TEXT.loses || "You lose: {list}").replace("{list}", loseList)));
+      } else {
+        klDiv.append(el("p", "", (PRES_TEXT.loses || "You lose: {list}").replace("{list}", PRES_TEXT.loses_level || "your level")));
+      }
+      card.append(klDiv);
+    }
+
+    // --- BONUSES ---
+    var bonusDiv = el("div", "pres-bonus");
+    bonusDiv.append(el("h4", "room-h", PRES_TEXT.bonus_title || "What the mark gives"));
+    if (pBonuses.length === 0) {
+      bonusDiv.append(el("p", "note", PRES_TEXT.bonus_none || "Nothing yet."));
+    } else {
+      var bul = el("ul", "room-list pres-bonus-list");
+      pBonuses.slice(0, 20).forEach(function(bLine) {
+        var li = el("li", "room-row", (PRES_TEXT.bonus_line || "{bonus}").replace("{bonus}", clean(String(bLine), 80)));
+        bul.append(li);
+      });
+      bonusDiv.append(bul);
+    }
+    card.append(bonusDiv);
+
+    // --- SEASON ---
+    var t = last;
+    var sSeason = (t && t.season && typeof t.season === "object") ? t.season : null;
+    var sDiv = el("div", "pres-season");
+    sDiv.append(el("h4", "room-h", PRES_TEXT.season_title || "This season"));
+    if (sSeason) {
+      if (sSeason.number != null) {
+        sDiv.append(el("p", "", (PRES_TEXT.season_line || "Season {n}").replace("{n}", clean(String(sSeason.number), 10))));
+      }
+      if (sSeason.ended) {
+        sDiv.append(el("p", "note", PRES_TEXT.season_ended || "This season is over."));
+      } else if (sSeason.ends) {
+        sDiv.append(el("p", "note", (PRES_TEXT.season_ends || "The season ends in {time}.").replace("{time}", clean(String(sSeason.ends), 40))));
+      }
+    } else {
+      sDiv.append(el("p", "note", PRES_TEXT.season_ended || "This season is over."));
+    }
+    card.append(sDiv);
+
+    // --- NOTE ---
+    card.append(el("p", "note", PRES_TEXT.note || "Beginning again cannot be undone."));
+
+    // Pending note
+    card.append(el("p", "note pres-pending", PRES_TEXT.pending || "Sent. The registrar will note it when the game next checks in."));
+
+    presRoot.append(card);
   }
 
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.

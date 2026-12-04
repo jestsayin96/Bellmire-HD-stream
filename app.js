@@ -5678,6 +5678,8 @@ const MORALITY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_morality_text && typeof LO
 const CMD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_commands_text && typeof LORE_FROZEN.hub_commands_text === "object") ? LORE_FROZEN.hub_commands_text : {};
 // H115: C-342 text dict (hub_dropbag_text) for the Dropped Bags panel (System 19).
 const DROPBAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dropbag_text && typeof LORE_FROZEN.hub_dropbag_text === "object") ? LORE_FROZEN.hub_dropbag_text : {};
+// H116: text dict (hub_events_text) for the Town Events panel.
+const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_FROZEN.hub_events_text === "object") ? LORE_FROZEN.hub_events_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6145,7 +6147,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8327,7 +8329,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9480,6 +9482,143 @@ function finderOpen(r) {
     }
     card.append(floorSection);
     dropbagRoot.append(card);
+  }
+
+  // H116: Town Events panel. Current, coming and recent events.
+  // No hub_actions kind (read-only until engine events system lands).
+  // EVENTS_TEXT from hub_events_text. All DOM through el() — no innerHTML.
+  const eventsRoot = $("eventsBody"), eventsStat = $("eventsStatus");
+  function paintEvents() {
+    if (!eventsRoot) return;
+    eventsRoot.replaceChildren();
+    if (authOn === null && !session) { eventsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      eventsRoot.append(el("p", "", EVENTS_TEXT.sign_in || "Sign in to take part"));
+      if (authOn === false) { eventsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      eventsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    eventsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "events-card");
+    card.append(el("h3", "room-h", EVENTS_TEXT.title || "Town Events"));
+    card.append(el("p", "note", EVENTS_TEXT.subtitle || "What is happening in town, and what has passed."));
+    if (!h) {
+      card.append(el("p", "note", EVENTS_TEXT.unpublished || "The town crier has not reported in yet."));
+      eventsRoot.append(card);
+      return;
+    }
+    // Town events from snapshot
+    const t = last;
+    const evArr = (t && Array.isArray(t.town_events)) ? t.town_events : [];
+    // Split into now (status open/active), soon (status pending/scheduled), past (status over/ended)
+    const now = [], soon = [], past = [];
+    evArr.forEach(function(ev) {
+      if (!ev || typeof ev !== "object") return;
+      const st = (ev.status && typeof ev.status === "string") ? ev.status.toLowerCase() : "";
+      if (st === "over" || st === "ended" || st === "lost" || st === "turned") past.push(ev);
+      else if (st === "pending" || st === "scheduled" || st === "coming") soon.push(ev);
+      else now.push(ev);
+    });
+    // Now section
+    var nowSec = el("div", "events-now");
+    nowSec.append(el("h4", "room-h", EVENTS_TEXT.now_title || "Now"));
+    if (now.length === 0) {
+      nowSec.append(el("p", "note", EVENTS_TEXT.now_none || "Nothing is happening in town."));
+    } else {
+      var ul = el("ul", "room-list events-list");
+      now.slice(0, 10).forEach(function(ev) { ul.append(renderEvent(ev)); });
+      nowSec.append(ul);
+    }
+    card.append(nowSec);
+    // Soon section
+    var soonSec = el("div", "events-soon");
+    soonSec.append(el("h4", "room-h", EVENTS_TEXT.soon_title || "Coming"));
+    if (soon.length === 0) {
+      soonSec.append(el("p", "note", EVENTS_TEXT.soon_none || "Nothing is called for yet."));
+    } else {
+      var sul = el("ul", "room-list events-list");
+      soon.slice(0, 10).forEach(function(ev) { sul.append(renderEvent(ev)); });
+      soonSec.append(sul);
+    }
+    card.append(soonSec);
+    // Past section
+    var pastSec = el("div", "events-past");
+    pastSec.append(el("h4", "room-h", EVENTS_TEXT.past_title || "Recent"));
+    if (past.length === 0) {
+      pastSec.append(el("p", "note", EVENTS_TEXT.past_empty || "Nothing has happened yet."));
+    } else {
+      var pul = el("ul", "room-list events-list");
+      past.slice(0, 15).forEach(function(ev) { pul.append(renderEvent(ev)); });
+      pastSec.append(pul);
+    }
+    card.append(pastSec);
+    // Count line
+    var total = evArr.length;
+    if (total > 0) {
+      var countText = total === 1
+        ? (EVENTS_TEXT.count_one || "{n} event on record").replace("{n}", String(total))
+        : (EVENTS_TEXT.count_n || "{n} events on record").replace("{n}", String(total));
+      card.append(el("p", "note events-count", countText));
+    }
+    eventsRoot.append(card);
+  }
+  function renderEvent(ev) {
+    var name = ev.name ? clean(String(ev.name), 60) : "";
+    var kind = ev.kind ? clean(String(ev.kind), 20) : "";
+    var status = ev.status ? clean(String(ev.status), 20) : "";
+    var effect = ev.effect ? clean(String(ev.effect), 120) : "";
+    var damage = ev.damage ? clean(String(ev.damage), 120) : "";
+    var repaired = ev.repaired ? clean(String(ev.repaired), 120) : "";
+    var li = el("li", "room-row events-row");
+    var label = (EVENTS_TEXT.aria_event || "{name}, {state}").replace("{name}", name || "event").replace("{state}", status || "unknown");
+    li.setAttribute("aria-label", label);
+    // Kind badge
+    if (kind) {
+      var kindKey = "kind_" + kind.toLowerCase();
+      var kindLabel = EVENTS_TEXT[kindKey] || kind;
+      li.append(el("span", "events-kind tag", kindLabel));
+    }
+    // Name
+    if (name) {
+      li.append(el("b", "events-name", (EVENTS_TEXT.name_line || "{name}").replace("{name}", name)));
+    }
+    // Status badge
+    if (status) {
+      var statusKey = "status_" + status.toLowerCase();
+      var statusLabel = EVENTS_TEXT[statusKey] || status;
+      li.append(el("span", "events-status tag", statusLabel));
+    }
+    // Day
+    if (ev.day != null) {
+      li.append(el("span", "events-day note", (EVENTS_TEXT.day_line || "Day {n}").replace("{n}", clean(String(ev.day), 10))));
+    }
+    // Started/ended timing
+    if (ev.started_ago) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.started || "Began {time} ago").replace("{time}", clean(String(ev.started_ago), 30))));
+    }
+    if (ev.ends_in) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.ends_in || "Ends in {time}").replace("{time}", clean(String(ev.ends_in), 30))));
+    }
+    if (ev.ended_ago) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.ended || "Ended {time} ago").replace("{time}", clean(String(ev.ended_ago), 30))));
+    }
+    // Effect
+    if (effect) {
+      li.append(el("span", "events-effect note", (EVENTS_TEXT.effect_line || "{effect}").replace("{effect}", effect)));
+    } else if (ev.effect === undefined && status && status.toLowerCase() !== "over") {
+      li.append(el("span", "events-effect note", EVENTS_TEXT.effect_none || "No effect on the town."));
+    }
+    // Damage / repaired
+    if (damage) {
+      li.append(el("span", "events-damage note", (EVENTS_TEXT.damage_line || "Damage: {list}").replace("{list}", damage)));
+    }
+    if (repaired) {
+      li.append(el("span", "events-repaired note", (EVENTS_TEXT.repaired_line || "Repaired: {list}").replace("{list}", repaired)));
+    }
+    return li;
   }
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).

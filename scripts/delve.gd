@@ -1694,6 +1694,26 @@ func b_pos(m: Dictionary) -> Vector3:
 func _floor_decision(alive: Array) -> void:
 		if alive.is_empty():
 			return
+		# S286: viewer-requested retreat — if any party member asked to retreat, honour it.
+		var _rt_node = null
+		if town and town.has_node("Retreat"):
+			_rt_node = town.get_node("Retreat")
+		if _rt_node:
+			var _uids: Array = []
+			for _m in alive:
+				_uids.append(String(_m["uid"]))
+			var _who: String = _rt_node.pop_pending(_uids)
+			if _who != "":
+				decided["viewer_retreat"] = int(decided.get("viewer_retreat", 0)) + 1
+				decisions += 1
+				var _rname := ""
+				for _m in alive:
+					if String(_m["uid"]) == _who:
+						_rname = String(_m["h"].get("name", _who))
+						break
+				_say("%s calls the retreat — the party turns back." % _rname)
+				_finish()
+				return
 		var frac := 0.0
 		for m in alive:
 			frac += float(m["hp"]) / float(m["max"])

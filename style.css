@@ -3125,4 +3125,35 @@ html.watch .bounty-row { border-bottom-color: rgba(233,214,168,.10); }
 html.watch .bounty-reward { color: var(--gold-lt, #c9a74e); }
 html.watch .bounty-history { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
 
+/* H113: Name in Town panel (System 44) — morality alignment, shadow hall, jail */
+.morality-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.morality-tier-section { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.morality-tier-icon { flex-shrink: 0; border-radius: 4px; image-rendering: pixelated; }
+.morality-tier-line { font-weight: 600; font-size: .93rem; color: var(--teal-ink, #1f6f6a); margin: 2px 0; flex: 1 1 auto; min-width: 160px; }
+.morality-blurb { font-size: .88rem; color: var(--ink-soft); margin: 2px 0; width: 100%; }
+.morality-score-section { margin: 10px 0; padding: 6px 0; }
+.morality-score-line { font-weight: 600; font-size: 1.1rem; margin: 4px 0; }
+.morality-scale { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.morality-scale-bar { flex: 1; height: 8px; background: linear-gradient(to right, #3a2a1a, var(--teal-ink, #1f6f6a)); border-radius: 4px; position: relative; min-width: 120px; }
+.morality-scale-marker { position: absolute; top: -4px; width: 10px; height: 16px; background: var(--gold-dk, #8a5a0a); border: 2px solid var(--parch, #e9d6a8); border-radius: 3px; transform: translateX(-50%); }
+.morality-scale-label { font-size: .78rem; color: var(--ink-soft); white-space: nowrap; }
+.morality-how-section { margin: 10px 0; padding: 6px 0; }
+.morality-hall-section { margin: 10px 0; padding: 8px 10px; border-left: 3px solid #3a2a1a; border-radius: 0 6px 6px 0; background: rgba(40,25,10,.06); }
+.morality-hall-line { margin: 4px 0; }
+.morality-hall-member { font-weight: 600; color: #3a2a1a; }
+.morality-hall-open { font-style: italic; }
+.morality-jail-section { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
+.morality-jail-line { margin: 4px 0; }
+.morality-jail-held { font-weight: 600; color: #7a2a0a; }
+html.watch .morality-card { border-color: rgba(233,214,168,.12); }
+html.watch .morality-tier-section { border-left-color: var(--teal, #3aa6a0); background: rgba(233,214,168,.04); }
+html.watch .morality-tier-line { color: var(--teal, #3aa6a0); }
+html.watch .morality-score-line { color: var(--parch, #e9d6a8); }
+html.watch .morality-scale-bar { background: linear-gradient(to right, #1a1a1a, var(--teal, #3aa6a0)); }
+html.watch .morality-scale-marker { background: var(--gold-lt, #c9a74e); border-color: var(--ink, #1a1310); }
+html.watch .morality-hall-section { border-left-color: rgba(233,214,168,.18); background: rgba(233,214,168,.04); }
+html.watch .morality-hall-member { color: var(--parch, #e9d6a8); }
+html.watch .morality-jail-section { border-left-color: rgba(233,214,168,.12); background: rgba(233,214,168,.04); }
+html.watch .morality-jail-held { color: #d47050; }
+
 

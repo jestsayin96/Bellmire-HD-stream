@@ -3226,3 +3226,29 @@ html.watch .events-status { background: rgba(58,166,160,.1); color: var(--teal, 
 html.watch .events-damage { color: var(--warn-lt, #c97a3a); }
 html.watch .events-repaired { color: var(--teal, #3aa6a0); }
 
+/* H117: Dice Table panel -------------------------------------------------- */
+.dice-table-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.18)); border-radius: 6px; background: var(--card-bg, rgba(245,235,220,.55)); }
+.dice-table-limits { display: flex; gap: 16px; margin: 8px 0; font-size: .88rem; }
+.dice-table-limits span { padding: 2px 8px; border-radius: 3px; background: rgba(31,111,106,.06); color: var(--teal-ink, #1f6f6a); font-weight: 600; }
+.dice-table-players { margin: 10px 0; }
+.dice-table-players h4 { font-size: .93rem; margin: 0 0 6px; }
+.dice-table-players ul { margin: 4px 0; padding: 0; list-style: none; }
+.dice-table-players li { padding: 4px 8px; border-bottom: 1px solid var(--edge-2, rgba(90,60,28,.18)); display: flex; gap: 8px; font-size: .88rem; }
+.dice-table-players li:last-child { border-bottom: none; }
+.dice-table-throws { margin: 10px 0; }
+.dice-table-throws h4 { font-size: .93rem; margin: 0 0 6px; }
+.dice-table-throws ul { margin: 4px 0; padding: 0; list-style: none; }
+.dice-table-throws li { padding: 4px 8px; border-bottom: 1px solid var(--edge-2, rgba(90,60,28,.18)); display: flex; gap: 8px; font-size: .88rem; }
+.dice-table-throws li:last-child { border-bottom: none; }
+.dice-table-own { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); background: rgba(31,111,106,.03); }
+.dice-table-own h4 { font-size: .93rem; margin: 0 0 6px; }
+.dice-table-own p { margin: 3px 0; font-size: .88rem; }
+.dice-table-record { margin: 6px 0; padding: 6px 8px; border-left: 2px solid var(--edge-2, rgba(90,60,28,.18)); }
+.dice-table-record h5 { font-size: .85rem; margin: 0 0 4px; }
+.dice-table-record p { margin: 2px 0; font-size: .85rem; }
+html.watch .dice-table-card { border-color: rgba(233,214,168,.12); }
+html.watch .dice-table-players li { border-bottom-color: rgba(233,214,168,.08); }
+html.watch .dice-table-throws li { border-bottom-color: rgba(233,214,168,.08); }
+html.watch .dice-table-own { border-left-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.04); }
+html.watch .dice-table-limits span { background: rgba(58,166,160,.08); color: var(--teal, #3aa6a0); }
+html.watch .dice-table-record { border-left-color: rgba(233,214,168,.18); }

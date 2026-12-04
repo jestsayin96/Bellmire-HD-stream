@@ -5680,6 +5680,8 @@ const CMD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_commands_text && typeof LORE_FR
 const DROPBAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dropbag_text && typeof LORE_FROZEN.hub_dropbag_text === "object") ? LORE_FROZEN.hub_dropbag_text : {};
 // H116: text dict (hub_events_text) for the Town Events panel.
 const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_FROZEN.hub_events_text === "object") ? LORE_FROZEN.hub_events_text : {};
+    // H117: text dict (hub_dice_text) for the Dice Table panel.
+    const DICE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dice_text && typeof LORE_FROZEN.hub_dice_text === "object") ? LORE_FROZEN.hub_dice_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8329,7 +8331,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9620,6 +9622,110 @@ function finderOpen(r) {
     }
     return li;
   }
+    // H117: Dice Table panel (hub_dice_text, 33 keys). Tavern dice game — stakes, throws, records.
+    const diceTableRoot = $("diceTableBody"), diceTableStat = $("diceTableStatus");
+    function paintDiceTable() {
+      if (!diceTableRoot) return;
+      diceTableRoot.textContent = "";
+      if (!me) {
+        diceTableStat.textContent = DICE_TEXT.sign_in || "Sign in to play";
+        return;
+      }
+      diceTableStat.textContent = DICE_TEXT.intro || "";
+      const last = latestSnap();
+      if (!last) { diceTableStat.textContent = DICE_TEXT.unpublished || "Unpublished"; return; }
+
+      const card = document.createElement("div");
+      card.className = "dice-table-card hub-card";
+
+      // Title row
+      const hdr = document.createElement("div");
+      hdr.className = "hub-card-header";
+      hdr.appendChild(el("h3", DICE_TEXT.title || "The Dice Table"));
+      hdr.appendChild(el("p", DICE_TEXT.subtitle || ""));
+      card.appendChild(hdr);
+
+      const dt = last.dice_table;
+      if (!dt || typeof dt !== "object") {
+        card.appendChild(el("p", DICE_TEXT.unpublished || "Unpublished"));
+        diceTableRoot.appendChild(card);
+        return;
+      }
+
+      // Stake limits
+      const limitsDiv = document.createElement("div");
+      limitsDiv.className = "dice-table-limits";
+      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
+      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
+      card.appendChild(limitsDiv);
+
+      // Table — who is playing
+      const tableDiv = document.createElement("div");
+      tableDiv.className = "dice-table-players";
+      tableDiv.appendChild(el("h4", DICE_TEXT.table || "At the Table"));
+      const players = Array.isArray(dt.players) ? dt.players.slice(0, 20) : [];
+      if (players.length === 0) {
+        tableDiv.appendChild(el("p", DICE_TEXT.table_empty || "No one is playing"));
+      } else {
+        const ul = document.createElement("ul");
+        for (const p of players) {
+          const li = document.createElement("li");
+          li.appendChild(el("span", clean(String(p.name ?? "?"), 40)));
+          if (p.stake != null) { li.appendChild(el("span", " " + (DICE_TEXT.stake_label || "stake") + ": " + clean(String(p.stake), 20))); }
+          ul.appendChild(li);
+        }
+        tableDiv.appendChild(ul);
+      }
+      card.appendChild(tableDiv);
+
+      // Last throws
+      const throwsDiv = document.createElement("div");
+      throwsDiv.className = "dice-table-throws";
+      throwsDiv.appendChild(el("h4", DICE_TEXT.last_title || "Last Throws"));
+      const throws = Array.isArray(dt.last_throws) ? dt.last_throws.slice(0, 15) : [];
+      if (throws.length === 0) {
+        throwsDiv.appendChild(el("p", DICE_TEXT.last_empty || "No throws yet"));
+      } else {
+        const ul = document.createElement("ul");
+        for (const t of throws) {
+          const li = document.createElement("li");
+          li.appendChild(el("span", clean(String(t.name ?? "?"), 40)));
+          li.appendChild(el("span", " " + clean(String(t.result ?? "?"), 60)));
+          ul.appendChild(li);
+        }
+        throwsDiv.appendChild(ul);
+      }
+      card.appendChild(throwsDiv);
+
+      // Viewer own section
+      const ownDiv = document.createElement("div");
+      ownDiv.className = "dice-table-own";
+      ownDiv.appendChild(el("h4", DICE_TEXT.yours || "Your Play"));
+      const own = (typeof dt.viewer === "object" && dt.viewer) ? dt.viewer : null;
+      if (!own) {
+        ownDiv.appendChild(el("p", DICE_TEXT.yours_none || "You have not played"));
+      } else {
+        if (own.pending) { ownDiv.appendChild(el("p", DICE_TEXT.pending || "Waiting for dealer...")); }
+        if (own.last_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
+        if (own.stake_line != null) { ownDiv.appendChild(el("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
+        if (own.dealer_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
+        if (own.outcome === "win") { ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
+        else if (own.outcome === "lose") { ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
+        else if (own.outcome === "tie") { ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
+        // Record
+        const recDiv = document.createElement("div");
+        recDiv.className = "dice-table-record";
+        recDiv.appendChild(el("h5", DICE_TEXT.record_title || "Record"));
+        if (own.record != null) { recDiv.appendChild(el("p", (DICE_TEXT.record_line || "W/L") + ": " + clean(String(own.record), 60))); }
+        if (own.net != null) { recDiv.appendChild(el("p", (DICE_TEXT.net_line || "Net") + ": " + clean(String(own.net), 40))); }
+        if (own.streak != null) { recDiv.appendChild(el("p", (DICE_TEXT.streak_line || "Streak") + ": " + clean(String(own.streak), 40))); }
+        ownDiv.appendChild(recDiv);
+      }
+      card.appendChild(ownDiv);
+
+      diceTableRoot.appendChild(card);
+    }
+
     // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.

@@ -1,47 +1,46 @@
-# WORK_PLAN.md — TL RUN 115 (12:58 CT 4 Dec 2026)
-# Three merges (hub H128 lore text wiring, content C-368 town_market_carts,
-#   art shadow extras icons).
-# Hub publish 115 shipped (H126 fishing + H127 specialize + H128 lore + lore/shadow icons).
-# Dead data at 14 (H128 wired hub_lore_text -1, C-368 added town_market_carts +1; net 0 from TL-114's 14).
+# WORK_PLAN.md — TL RUN 116 (13:58 CT 4 Dec 2026)
+# Three merges (hub H129 Hall Business panel, content C-369 thicken town_scaffolds,
+#   art bathhouse+mage_tower tier ladders 26 renders).
+# Hub publish 116 shipped (H129 Hall Business / shadow extras panel). 1a54e473b.
+# Dead data at 13 (H129 wired hub_shadow_extras_text -1, from TL-115's 14).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
-# 0 unwired hub_*_text remaining. All three (specialize, fishing, lore) wired by H126/H127/H128.
-# Main 4 ahead of origin (3 merges + PROGRESS entry). Push flagged for SV.
+# 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
+# Main 0 ahead of origin (pushed by SV-128). 3 TL-116 merges pushed by SV-128.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S291 DONE (TL-114) — wired town_bank into growth.gd.
-NEXT: S292 or as supervisor directs — 1 remaining town_* dead key
+S293 stood down (TL-116 era) — Blender bridge down at fire time, no code changes.
+  S291 DONE (TL-114) — wired town_bank into growth.gd.
+NEXT: S293+ or as supervisor directs — 1 remaining town_* dead key
   (town_house_trim). town_market_carts also dead (C-368). System polish
   or new work from supervisor.
 
 ### CONTENT (content)
-C-368 DONE — town_market_carts added to lore_lines.json (3 tiers,
-  name/crier/plaque). +1 dead key. C-367 also done (miniboss act/broken
-  lines +275, 0 new dead keys).
-NEXT: C-369 or as supervisor directs — thicken existing thin pools,
-  more town_* sub-feature lore, or new content from supervisor.
-  All hub_*_text panels now wired (specialize, fishing, lore).
+C-369 DONE (TL-116) — thickened 12 town_scaffolds pools (house, market_hall,
+  stables, guild, bathhouse, mage_tower × up/down). Each pool +2 lines (+24 total).
+  No new keys added. C-368 also done (town_market_carts).
+NEXT: C-370 or as supervisor directs — hub_equipment_text content gap
+  (SV-128 flagged), more town_* lore, or new content from supervisor.
 
 ### ART (art)
-Shadow extras DONE (TL-115) — 8 shadow icons (cells, duel, extortion,
-  forgery, sabotage, smuggling, record, steal) in assets/icons/shadow/
-  and web/icons/shadow/. +455/-0 all additions. Icons-24 lore icons
-  also done (TL-114, 8 lore icons).
-NEXT: Icons-25 or as supervisor directs — all hub panel icons complete.
+Bathhouse + mage tower tier ladders DONE (TL-116) — 26 PNG renders
+  (t1-t3, 4 angles each + side-by-side). docs/art/TOWN_BATHHOUSE_MAGE_TOWER_LADDER.md.
+  Shadow extras icons also done (TL-115).
+NEXT: Icons-27 or as supervisor directs — town visual polish continues.
 
 ### HUB (hub)
-H128 DONE (TL-115) — wires hub_lore_text into renderLore(), adds
-  span#loreTitle and id=loreEyebrow to index.html. All DOM el()/textContent.
-  H126 fishing and H127 specialize also done (TL-114). All 3 hub_*_text
-  panels now wired. Hub publish 115 shipped (47965ce93).
-NEXT: H129 or as supervisor directs — no unwired hub_*_text remaining.
+H129 DONE (TL-116) — wires hub_shadow_extras_text into Hall Business panel.
+  paintShadowExtras() with el()/clean() DOM, sign-in flow, members-only gate.
+  Duels, light fingers, paid work (smuggling/sabotage/extortion/forgery) sections.
+  25 new CSS lines (.shx-* classes). Hub publish 116 shipped (1a54e473b).
+NEXT: H130 or as supervisor directs — no unwired hub_*_text remaining.
+  hub_equipment_text latent gap to investigate (SV-128 flag).
 
 ### CHATBOT (chatbot)
-B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) from SV-123
-  four-verb authorization. B304 stood down: !rally already shipped in
-  B297 era (rally_join/rally_leave). All 4 SV-123 authorized verbs LIVE.
+B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) from SV-123.
+  B304 stood down: !rally already shipped in B297 era. All 4 SV-123 verbs LIVE.
 NEXT: B305 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
@@ -50,23 +49,22 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-115
-Three merges: hub (H128 lore text wiring, +18/-4 in app.js, +4/-4 in index.html),
-content (C-368 town_market_carts, +23/-1 in lore_lines.json),
-art (shadow extras icons, 8 PNGs + tools/renders/docs, +455/-0).
-Hub publish 115 shipped (47965ce93): H126 fishing + H127 specialize + H128 lore
-  panels + lore/shadow icons. 312 icons. el()-only DOM, security gate PASS.
-Dead data 14 (was 14 at TL-114; H128 wired hub_lore_text -1, C-368 added
-  town_market_carts +1, net 0). 5 guards PASS.
-  Breakdown: 1 hub_shadow_extras_text + 2 town_* (house_trim, market_carts) +
-  2 alt_intros + 1 scout_regions + 8 content
-  (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) + 0 _gating = 14.
-  All 3 hub_*_text panels now wired (specialize H127, fishing H126, lore H128).
+### STATUS AFTER TL-116
+Three merges: hub (H129 Hall Business panel, shadowextras tab + paintShadowExtras()
+  + 25 CSS lines), content (C-369 thicken town_scaffolds ×12 pools, +24 lines),
+  art (bathhouse+mage_tower tier ladders, 26 PNG renders t1-t3).
+Hub publish 116 shipped (1a54e473b): H129 Hall Business (shadow extras) panel.
+  312 icons (unchanged). el()-only DOM, clean() on snapshot values, hardcoded icon
+  paths. Security gate PASS. Screenshot verified — Hall Business tab visible
+  between Shadow and Encyclopedia, panel loads correctly.
+Dead data 13 (was 14 at TL-115; H129 wired hub_shadow_extras_text -1).
+  5 guards PASS.
+  Breakdown: 2 town_* (house_trim, market_carts) + 2 alt_intros + 1 scout_regions +
+  8 content (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) = 13.
+  0 hub_*_text remaining. 0 _gating.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main 4 ahead of origin (3 merges + PROGRESS). Push needed.
-PROGRESS.md: conflict from C-368 merge resolved (keep both sides, strip 3 markers).
-  TL-115 entry appended (+15 lines).
-
+Main 0 ahead of origin (SV-128 pushed at 13:13 CT; TL-116 merges on top).
+PROGRESS.md: TL-116 entry prepended per merge.
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog

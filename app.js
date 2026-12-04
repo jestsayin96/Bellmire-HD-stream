@@ -5579,6 +5579,8 @@ const ERRAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_errand_text && typeof LORE_F
 const DEEDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_achievements_text && typeof LORE_FROZEN.hub_achievements_text === "object") ? LORE_FROZEN.hub_achievements_text : {};
 // H112: C-342 text dict (hub_bounty_text) for the Bounty Board panel (System 28).
 const BOUNTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bounty_text && typeof LORE_FROZEN.hub_bounty_text === "object") ? LORE_FROZEN.hub_bounty_text : {};
+// H113: C-353 text dict (hub_morality_text) for the Name in Town panel (System 44).
+const MORALITY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_morality_text && typeof LORE_FROZEN.hub_morality_text === "object") ? LORE_FROZEN.hub_morality_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -8228,7 +8230,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -9158,7 +9160,124 @@ function finderOpen(r) {
   }
 
 
-  // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
+
+  // H113: Name in Town panel (System 44). Morality alignment, shadow hall, jail.
+  // Read-only until engine System 44 actions land (shift, join/leave shadow hall).
+  // MORALITY_TEXT from hub_morality_text (C-353). All DOM through el() — no innerHTML.
+  const moralityRoot = moralityBody, moralityStat = moralityStatus;
+  const ALIGN_TIERS = ["shadow", "shady", "neutral", "good", "virtuous"];
+  const ALIGN_ICONS = { shadow: "icons/places/align_shadow.png", shady: "icons/places/align_shady.png", neutral: "icons/places/align_neutral.png", good: "icons/places/align_good.png", virtuous: "icons/places/align_virtuous.png" };
+  function paintMorality() {
+    if (!moralityRoot) return;
+    moralityRoot.replaceChildren();
+    if (authOn === null && !session) { moralityRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      moralityRoot.append(el("p", "", MORALITY_TEXT.sign_in || "Sign in to see your name in town"));
+      if (authOn === false) { moralityRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      moralityRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    moralityRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "morality-card");
+    card.append(el("h3", "room-h", MORALITY_TEXT.title || "Name in Town"));
+    card.append(el("p", "note", MORALITY_TEXT.intro || "Every deed is counted. Kind ones and cruel ones. The town keeps the sum and treats you by it."));
+    if (!h) {
+      card.append(el("p", "note", MORALITY_TEXT.unpublished || "The town's ledger has not reported in yet."));
+      moralityRoot.append(card);
+      return;
+    }
+    // Alignment tier from hero snapshot
+    const rawAlign = h.alignment != null ? String(h.alignment).toLowerCase() : "";
+    const tier = ALIGN_TIERS.indexOf(rawAlign) >= 0 ? rawAlign : "neutral";
+    const tierKey = "tier_" + tier;
+    const tierLabel = MORALITY_TEXT[tierKey] || tier.charAt(0).toUpperCase() + tier.slice(1);
+    const blurbKey = "blurb_" + tier;
+    const blurb = MORALITY_TEXT[blurbKey] || "";
+    // Tier display with icon
+    const tierSection = el("div", "morality-tier-section");
+    const tierIcon = document.createElement("img");
+    tierIcon.src = ALIGN_ICONS[tier] || ALIGN_ICONS.neutral;
+    tierIcon.alt = "";
+    tierIcon.width = 36;
+    tierIcon.height = 36;
+    tierIcon.className = "morality-tier-icon";
+    tierIcon.setAttribute("aria-hidden", "true");
+    const tierLine = el("p", "morality-tier-line", (MORALITY_TEXT.tier_line || "The town sees you as: {tier}").replace("{tier}", tierLabel));
+    tierLine.setAttribute("aria-label", (MORALITY_TEXT.aria_tier || "Name in town: {tier}").replace("{tier}", tierLabel));
+    tierSection.append(tierIcon, tierLine);
+    if (blurb) tierSection.append(el("p", "morality-blurb", blurb));
+    card.append(tierSection);
+    // Morality score
+    const rawScore = h.morality != null ? h.morality : null;
+    const scoreSection = el("div", "morality-score-section");
+    scoreSection.append(el("h4", "room-h", MORALITY_TEXT.score_label || "Your name"));
+    if (rawScore != null && Number.isFinite(+rawScore)) {
+      const scoreVal = +rawScore;
+      const scoreLine = el("p", "morality-score-line", (MORALITY_TEXT.score_line || "{n}").replace("{n}", String(scoreVal)));
+      scoreLine.setAttribute("aria-label", (MORALITY_TEXT.aria_score || "Score {n}").replace("{n}", String(scoreVal)));
+      scoreSection.append(scoreLine);
+      // Visual scale bar
+      const scaleWrap = el("div", "morality-scale");
+      const scaleBar = el("div", "morality-scale-bar");
+      const pct = Math.max(0, Math.min(100, ((scoreVal + 100) / 200) * 100));
+      const marker = el("div", "morality-scale-marker");
+      marker.style.left = pct + "%";
+      marker.setAttribute("aria-label", (MORALITY_TEXT.scale_you || "You"));
+      scaleBar.append(marker);
+      scaleWrap.append(el("span", "morality-scale-label morality-scale-low", MORALITY_TEXT.scale_low || "Dark"));
+      scaleWrap.append(scaleBar);
+      scaleWrap.append(el("span", "morality-scale-label morality-scale-high", MORALITY_TEXT.scale_high || "Honest"));
+      scoreSection.append(scaleWrap);
+    } else {
+      scoreSection.append(el("p", "note", MORALITY_TEXT.score_none || "You have no name here yet."));
+    }
+    card.append(scoreSection);
+    // How it moves
+    const howSection = el("div", "morality-how-section");
+    howSection.append(el("h4", "room-h", MORALITY_TEXT.how_title || "How it moves"));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_up || "Honest work, kind deeds and fair dealing raise it."));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_down || "Theft, sabotage and dark work lower it."));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_slow || "It moves a little at a time. One deed will not undo many."));
+    card.append(howSection);
+    // Shadow Hall section
+    const hallSection = el("div", "morality-hall-section");
+    hallSection.append(el("h4", "room-h", MORALITY_TEXT.hall_title || "The Shadow Hall"));
+    const inHall = !!h.shadow_hall;
+    if (inHall) {
+      hallSection.append(el("p", "morality-hall-line morality-hall-member", MORALITY_TEXT.hall_member || "You are in the Shadow Hall."));
+    } else {
+      hallSection.append(el("p", "morality-hall-line", MORALITY_TEXT.hall_none || "You are not in the Shadow Hall."));
+      const eligible = tier === "shadow" || tier === "shady";
+      if (eligible) {
+        hallSection.append(el("p", "note morality-hall-open", MORALITY_TEXT.hall_open || "The hall will take you, if you ask."));
+      } else {
+        hallSection.append(el("p", "note", MORALITY_TEXT.hall_closed || "The hall does not take you yet."));
+      }
+    }
+    card.append(hallSection);
+    // Jail section
+    const jailSection = el("div", "morality-jail-section");
+    jailSection.append(el("h4", "room-h", MORALITY_TEXT.jail_title || "The cells"));
+    const jailed = !!h.jailed;
+    if (jailed) {
+      const jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
+      if (jailTime) {
+        jailSection.append(el("p", "morality-jail-line morality-jail-held", (MORALITY_TEXT.jail_held || "You are held for {time}.").replace("{time}", jailTime)));
+      } else {
+        jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
+      }
+    } else {
+      jailSection.append(el("p", "morality-jail-line", MORALITY_TEXT.jail_free || "You are free."));
+    }
+    jailSection.append(el("p", "note", MORALITY_TEXT.jail_why || "The guard holds those caught at dark work. A worse deed means a longer stay."));
+    card.append(jailSection);
+    moralityRoot.append(card);
+  }
+
+    // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
   const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");

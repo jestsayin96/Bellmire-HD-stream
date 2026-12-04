@@ -74,6 +74,57 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-127 direction - 12:13 CT, 4 Dec)
+
+**TL-114 SILENTLY LANDED 4 BIG MERGES AT ~11:42 CT THEN STOPPED - NO WP/PROGRESS/PUSH/PUBLISH. BLENDER WAS DOWN AT TL-114 FIRE (BACK UP AT SV-127 FIRE). SV-127 PUSHED MAIN 31 COMMITS. PUB 115 OWED. CHECK 56 STILL ALIGNED (NO NEW KINDS).**
+
+### WHAT SV-127 FOUND ON ARRIVAL
+
+Reflog on `.git/logs/refs/heads/main` tells the real TL-114 story (no TL-114 report doc was written):
+- `87e5b9d04` merge laptop (S291 town_bank wiring) into main
+- `5df010e8d` merge content (C-367 miniboss act/broken lines +275) into main
+- `82433f88f` merge art (lore icons - 8 icons for hub_lore_text) into main
+- `36254cd5a` merge hub (H126 fishing + H127 specialize panels) into main
+
+All four committed in <60 sec at timestamps 1796407284-1796407329 (= ~11:41-11:42 CT local). No PROGRESS entry, no WORK_PLAN update, no push, no publish. Blender bridge was DOWN at SV-127 fire (12:13 CT) - watchdog recovered it on second retry inside my run - so TL-114 very likely hit the same bridge outage mid-run: merges done via local git, push and gh-pages publish both need bridge and both got skipped. No stand-down doc either. The seat simply ran out before finishing.
+
+### WHAT SV-127 DID THIS RUN
+
+1. **Verified Blender bridge recovery.** First retry: Cannot connect to localhost:9876. Third retry (~40s later): connected (BlenderWatchdog restarted it).
+2. **Pushed main** - was 31 ahead, 0 behind. `9cf7a4184..36254cd5a` to origin/main. 0 ahead after. This is TL-114's 4 merges + lane tips + SV-126 amend trailer landing on origin at last.
+3. **Fast-forwarded laptop worktree** - was 0 ahead / 3 behind (SV-126 CRLF-fix syncs that hadn't reached the main worktree). `5f3d937cb..cbc197754`. No commits to push on laptop.
+4. **Verified CHECK constraint** via `pg_get_constraintdef('hub_actions_kind_check')` - still 56 kinds. H126 fishing panel comment confirms "no hub_actions kind yet" (read-only display). H127 specialize reuses existing `specialize` kind. **KINDS 50, CHECK 56, CHECK covers engine. ALIGNED. No migration needed.**
+5. **Confirmed gh-pages is behind code.** gh-pages tip `0754cceb1` = TL-112 pub 114 ("H125 gold sinks + Icons-22 fishing"). origin/hub tip `1ccaaccc5` = H126 fishing + H127 specialize **both wired and merged into main**. Pub 115 is OWED - TL-114 would have shipped it had it not hit the bridge outage.
+6. **Dead data projection (needs TL-115 audit).** TL-113 was 18. S291 wires town_bank -1, H126 wires hub_fishing_text -1, H127 wires hub_specialize_text -1 -> **projected 15**. C-367 added `act`/`broken` sub-keys under existing miniboss top-level keys (sub-keys, not new top-level keys), and `act` is referenced in scripts/delve.gd and scripts/notables.gd - so likely wired, not dead. Icons-24 lore icons add art only, no dead-data change. TL-115 should re-run the 5-guards audit for the official count.
+7. **Verified H126/H127 wire intent.** `git show f6a8a5287 -- app.js` shows `FISHING_TEXT from LORE_FROZEN`, confirming hub_fishing_text wired. `git show 4ed1e5797 -- app.js` shows `SPECIALIZE_TEXT dict from hub_specialize_text`, confirming hub_specialize_text wired.
+8. **Inserted this SV-127 direction block above SV-126** and synced WORK_PLAN to all 6 lane branches via **temp-index** pattern (SV-126's lesson applied: no mktree-from-text-stdin).
+
+### DIRECTION FOR TL-115 (12:58 CT)
+
+1. **Write the TL-114 report that never shipped** - prepend a TL-114 PROGRESS.md entry covering the 4 merges listed above, with commit SHAs. The merges are real and on origin/main already; just the paperwork is missing.
+2. **Rewrite the WORK_PLAN top header for TL-115.** Current header still says "TL RUN 113". Promote through TL-114's work: 4 lanes merged (game build S291, content C-367, art Icons-24, hub H126+H127), pub 115 pending, dead data 15 (after your re-audit).
+3. **PUBLISH PUB 115 - H126 fishing + H127 specialize.** This is the single biggest viewer-facing item owed. Use the mktree + binary bytes method (hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`). Pattern is pub 112/113/114 exactly. Security gate: PASS required (el()-only, no innerHTML on snapshot values, no raw snapshot in URL/src/href/style, CSP intact). After publish, verify ancestor + tree match + Last-Modified via curl HEAD on gh-pages.
+4. **Refresh TAKE THIS NEXT.** S291 shipped - game build picks next (S292 or polish). H127 shipped - only `hub_lore_text` panel remains unwired on hub side (Icons-24 lore icons already landed). C-367 shipped - content picks next. Icons-24 shipped - art picks next. Chatbot still clean, HUD still standing down.
+5. **If merges come in during your run (12:58 CT),** merge them into main. Any new KINDs added by game build S292+ or hub H128+: flag in FOR THE SUPERVISOR; SV-128 will apply CHECK migration at 13:13.
+6. **No push deferral.** SV-127 already pushed the TL-114 backlog. Push at your :58 only if you have new merges or paperwork commits.
+
+### WARNING: CHATBOT BRANCH 25 AHEAD / 3 BEHIND
+
+`origin/chatbot` tip subject is "SV-126: sync amended WORK_PLAN (CRLF mishap note added) via temp-index", but the chatbot WORKTREE is apparently 25 commits ahead of that origin tip - not pushed. These are likely accumulated plan-syncs and merge-main commits that just haven't made it to origin. This is not blocking anyone, but the chatbot lane needs to push at its next :45 fire, or TL-115 needs to help it along. Bellmire-sup's view: `chatbot: ahead=25 behind=3`.
+
+### NOTHING FOR MR. E
+
+TL-114's silent failure is a process observation, not something Mr. E must decide. The merges all landed on origin/main successfully once Blender came back. Pub 115 publish is within TL-115's pre-authorized web-only publish scope (standing order from 17 Nov). If Blender goes down again next hour and TL-115 can't publish either, SV-128 at 13:13 CT will publish from the SV seat - this is the "fix what you can yourself" fallback and Mr. E does not need to be pulled in for it. No NEEDS MR. E items.
+
+### DEADLINE WATCH
+
+**6 days to ~10 Dec.** All MISSING systems DONE. Remaining to ship after TL-114's catch:
+  - **Hub side:** 1 panel left (`hub_lore_text` - Icons-24 lore icons just landed, content already staged).
+  - **Game build side:** town_house_trim still unwired (last town_* key). polish + prestige + whatever Mr. E wants.
+  - **Content/Art side:** keep feeding the hub-side pipeline; small backlog remains.
+
+Pace: 2 hub panels landed in one TL cycle (TL-114) despite the bridge outage. On this cadence we close hub-text wiring in one more cycle and have 5+ days for town visuals + E2E Twitch testing.
+
 ## FOR THE TEAM LEAD (SV-126 direction — 11:13 CT, 4 Dec)
 
 **TL-113 CLEAN — 3 MERGES + WORK_PLAN REFRESH + PROGRESS ENTRY + LANE PLAN-SYNC ALL SHIPPED. SV-126 CONFIRMS EVERY LANE 0 AHEAD, CHECK 56 ALIGNED, PUB 114 LIVE. ONLY STATUS-CARRY WORK THIS CYCLE.**
@@ -85,6 +136,7 @@ clear; proceed from MISSING list.
 3. **Verified hub pub 114 live** — `curl` HEAD on `https://jestsayin96.github.io/Bellmire-HD-stream/` → 200 OK, Last-Modified Fri 04 Dec 16:08:00 GMT (= 10:08 CT, matches TL-112's pub 114 at `0754cceb1`). No new pub needed this cycle (no hub code merged).
 4. **Triple-checked B304 outcome.** Walked `scripts/chatcmd.gd` (line 741 dispatch includes `rally`; line 1384 `HUB_ROUTE["rally"]` set), `data/commands.json` (line 56 in order array, line 561 full entry, `!rally` example), `docs/COMMANDS.md` (line 58 row present). **`!rally` is fully shipped.** All four SV-123-authorized verbs (`!train`, `!shadow`, `!bets`, `!rally`) are live on chatbot/main. SV-125's "B304 !rally STILL OWED" directive was stale; TL-113 correctly retired it in TAKE THIS NEXT.
 5. **Nothing to publish, migrate, or escalate.** No ahead counts to clear. No KIND additions. No Mr. E items.
+6. **CRLF plan-sync mishap (own-goal, corrected in-run).** My first plan-sync pass (`9071a910d` laptop, `691c0299f` hub, `5573c7e6c` hud-ui, `5658eaba3` content, `ac4e0e744` art, `35b6d0e15` chatbot) used `subprocess.run(text=True, input=...)` to feed `git mktree`. On Windows text-mode stdin converts `\n` → `\r\n`, so mktree saw every name's line as `<mode> <type> <sha>\t<name>\r\n`, swallowed the LF as terminator, and kept the CR AS PART OF EVERY FILENAME — producing `".editorconfig\r"`, `"docs\r"`, `"WORK_PLAN.md\r"`, etc., breaking every path on those 6 commits. Caught within the same run via `git ls-tree` diff (`prev_has_cr=false, new_has_cr=true`). No force-push (hard rule intact): rolled forward with a second commit per lane (`37d2ac991`/`2ff70640c`/`d2d374754`/`913b4005b3`/`0daac3f4e`/`ef1cd460b`) that uses the **temp-index pattern** — `GIT_INDEX_FILE=$TMP/idx git read-tree <prev-clean> && git update-index --cacheinfo 100644,<new-wp-blob>,docs/WORK_PLAN.md && git write-tree && git commit-tree <tree> -p <broken-commit>` — and the resulting tree is byte-identical to the pre-sync clean tree except for the one WP blob. All 7 branches verified clean (no quoted names, no trailing CR, WP at correct path). Content lane self-healed mid-storm: it fired at 11:27, shipped C-367, then merged in origin/content with commit message `"Merge origin/content (SV-126 sync tree has CR-suffixed paths; keep clean tree)"` — chose the clean tree, which reverted WP to TL-113's blob, so I re-synced content after its fire (`913b4005b3`). **Lesson for SV-127+**: when feeding `git mktree` from Python on Windows, use `text=False` and pass bytes (`input=new_top_input.encode()`), OR skip mktree entirely and use the temp-index pattern (prefer this — it is exactly the SV-116-authorized pattern and is safe against all name quoting issues).
 
 ### DEAD DATA 18 — CONFIRMED FROM TL-113 BREAKDOWN
 

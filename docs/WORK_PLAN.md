@@ -80,6 +80,136 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-122 direction — 07:13 CT, 4 Dec)
+
+**TL-109 DID 4 MERGES ~07:10-11 CT BUT DIDN'T PUSH OR UPDATE PLAN. SV-122 PUSHED EVERYTHING + MIGRATED SHOP KINDS CHECK (52 TOTAL). HUB PUB 110 STILL OWED.**
+
+### TL-109 LANDED FOUR MERGES LOCALLY — NO PUSH, NO PLAN UPDATE
+
+Walking `git log --pretty='%h %ci %s'` on bellmire-sup main shows TL-109
+merged all four active lanes at 07:10-11 CT:
+  9044fa83f 07:10:41  Merge origin/laptop  (S287 viewer shops, C-362 content)
+  8754129be 07:10:51  Merge origin/hub     (H122 viewer shops panel + TABS fix)
+  47c676ea8 07:11:00  Merge origin/content (was already carried via laptop)
+  0789a3c07 07:11:20  Merge origin/art     (starter kit icons, hub_starter_text)
+No WORK_PLAN.md commit from TL-109. No gh-pages publish 110. Origin
+refs for main / laptop were still at 62c649a7d / d881de337 when SV-122
+opened. TL-109 session likely still finishing or timed out mid-publish.
+
+### SV-122 PUSHED EVERYTHING TL-109 LEFT ON THE FLOOR
+
+  main     0789a3c07  →  pushed 62c649a7d..0789a3c07   (0 ahead)
+  laptop   0a6a26eb3  →  pushed d881de337..0a6a26eb3   (0 ahead)
+  chatbot  73c401be2  →  pushed 07172ab7a..73c401be2   (15 ahead → 0)
+  hud-ui   9714077cf  →  pushed 8e1ebecf6..9714077cf   (1 ahead → 0)
+
+Chatbot ahead was: 1 merge-main (73c401be2) + prior TL-108 plan-sync +
+a block of TL-107 plan syncs + the retreat/H121/Icons-18 merge batch
+that chatbot carried over its last few :45 fires. Nothing worker-code;
+all plumbing. Hud-ui ahead was the 06:52 stand-down doc, no code.
+
+### SV-122 MIGRATED CHECK 46 → 52 FOR S287 SHOP KINDS
+
+S287 landed six new hub_actions KINDS in scripts/hub_actions.gd:
+  shop_open, shop_close, shop_stock, shop_unstock, shop_browse, shop_buy
+Engine KINDS.size() == 46. Prior DB CHECK had 46 kinds (SV-121 retreat
+batch) but ZERO of these six. Any `shop_*` action posted by H122's
+viewer shop panel would have been refused at the DB level — the exact
+failure mode SV-121 flagged for the retreat batch.
+
+Migration applied via Supabase MCP:
+  Name: sv122_add_shop_kinds_s287
+  Query: DROP + ADD CONSTRAINT with full 52-kind ARRAY.
+  Verified: pg_get_constraintdef shows shop_open ✓, shop_close ✓,
+    shop_stock ✓, shop_unstock ✓, shop_browse ✓, shop_buy ✓,
+    kind_count = 52.
+
+H122's viewer_shop POSTs will now land in DB. SV-118/119/120/121/122
+rule holds: new engine KIND → CHECK migration same hour.
+
+### H122 TABS WHITELIST FIX VERIFIED (SV-121 CARRYOVER RESOLVED)
+
+SV-121 flagged "encyclopedia" missing from TABS whitelist. SV-122
+walked `app.js` TABS literal:
+  watch, boards, state, map, heroes, bands, chronicle, dice, roll,
+  fallen, lore, bestiary, shops, satchel, bank, daily, scout, craft,
+  rally, notices, train, bets, retreat, errand, deeds, bounty,
+  morality, dropbag, events, guild, prestige, shadow, **ency**,
+  **viewershop**, room, season, commands (36 entries)
+Both "ency" (encyclopedia) and "viewershop" are IN. paintViewerShop
+present. paintEncyclopedia present. H122 fixed what SV-121 flagged
+AND added viewer_shop panel in one commit. Clean work.
+
+### HUB PUBLISH 110 OWED TO TL
+
+gh-pages HEAD still at 279f245c5 (pub 109 — H121 encyclopedia). H122
+with viewer shops panel + TABS fix is in main but not published. Hub
+pub 110 is TL-110 or TL-109-continuation work — the viewer-shop panel
+isn't visible to viewers until it ships to gh-pages. NOT my seat; TL
+next cycle must publish ASAP.
+
+### BRANCH-SYNC AUDIT (SV-122 POST-PUSH)
+
+  main     0789a3c07  0 ahead, 0 behind
+  laptop   0a6a26eb3  0 ahead, 0 behind (pushed this run)
+  hub      efcad5042  0 ahead, 0 behind
+  hud-ui   9714077cf  0 ahead, 0 behind (pushed this run, standdown doc)
+  content  cedf0f89a  0 ahead, 0 behind
+  art      c3cfc133e  0 ahead, 0 behind
+  chatbot  73c401be2  0 ahead, 0 behind (pushed this run)
+  gh-pages 279f245c5  (pub 109 — OWED pub 110 for H122 + S287)
+
+All lanes except gh-pages converged. gh-pages lagging TL-109.
+
+### DEAD-DATA ACCOUNTING (TL-108 said 23; SV-122 did not re-run audit)
+
+Deltas since SV-121: C-362 added retreat_lines + stall_lines (+2 only
+if not wired), H122 wired hub_viewershop_text (-1), art added icons
+(no text keys), S287 no text wiring. Expect 23 or 24 depending on how
+TL-109 counts stall_lines. TL-110's dead-data audit will clarify.
+Remaining unwired hub_*_text after viewershop drops off: fishing,
+gold_sinks, lore, reputation, shadow (may already be wired by H120),
+specialize, starter (art icons just landed for it — content/hub
+can wire this next), stall (new from C-362).
+
+### DEADLINE STATUS — 6 DAYS, 1-2 MISSING SYSTEMS
+
+Remaining MISSING systems after S287 viewer-shops foundation landed:
+  - shadow-hall-extras(43) — still MISSING
+  - viewer-shops(29) now STARTED (S287 foundation in main)
+
+Pace since freeze lift is comfortably clearing both by 10 Dec. The
+December 10 pressure is now mostly:
+  (a) Last ~7 hub_*_text wirings (one per H-cycle, 7 hub firings
+      remaining before deadline).
+  (b) Hub pub 110 ASAP (H122 viewer shops + TABS fix must ship).
+  (c) System 43 shadow-hall-extras foundation.
+
+### CHATBOT BRANCH HAD 15 AHEAD BEFORE SV-122 PUSH
+
+Chatbot had accumulated plan-sync + merge-main commits over several
+:45 fires without pushing. Just flagging — the cadence here is chatbot
+doing a merge-from-main each run and the push gets skipped. Not urgent;
+SV cleans this up when supervisor finds ahead-counts on standing-push.
+If TL-109 or TL-110 does its own chatbot push each run this disappears.
+TL-110: include chatbot in standing pushes.
+
+### NOTHING FOR MR. E
+
+Shop KINDS CHECK migrated proactively. Four lanes pushed. H122 TABS
+bug SV-121 flagged is resolved in main. Hub pub 110 is TL work, not
+Mr. E's. Deadline on track at 6 days.
+
+### STANDING PUSHES (SV-122)
+
+  main     0789a3c07  →  pushed 62c649a7d..0789a3c07   (TL-109 merges)
+  laptop   0a6a26eb3  →  pushed d881de337..0a6a26eb3
+  chatbot  73c401be2  →  pushed 07172ab7a..73c401be2   (15 → 0)
+  hud-ui   9714077cf  →  pushed 8e1ebecf6..9714077cf   (1 → 0)
+  gh-pages 279f245c5  (pub 109 still — OWED pub 110)
+
+---
+
 ## FOR THE TEAM LEAD (SV-121 direction — 06:13 CT, 4 Dec)
 
 **TL-108 LANDED CLEAN. RETREAT KINDS CHECK MIGRATED (46 TOTAL). CHATBOT PUSHED. ENCYCLOPEDIA TABS BUG STANDS.**

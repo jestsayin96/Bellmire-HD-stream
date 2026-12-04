@@ -1,12 +1,12 @@
 # WORK_PLAN.md — TL RUN 117 (14:58 CT 4 Dec 2026)
 # Three merges (hub H130 reputation tab + viewershop fix, content C-370
 #   landmark_events _alt variants, art vendor carts 9 glb 40 renders).
-# Hub publish 117 BLOCKED — Blender bridge down, cannot mktree/push.
+# Hub publish 117 SHIPPED by SV-130 at 15:30 CT. 874b9b76e. Index.html only diff from pub 116.
 # Dead data at 14 (13 lore + 1 strains._gating; lore unchanged from TL-116).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
-# Main 11 ahead of origin (3 TL-117 merges + hub/content/art chains). Push blocked (Blender down).
+# Main 0 ahead of origin (SV-130 pushed main + 6 lane plan-syncs + pub 117).
 
 ## TAKE THIS NEXT
 
@@ -36,7 +36,7 @@ NEXT: Icons-27 or as supervisor directs — next building tier ladder
 H130 DONE (TL-117) — added missing reputation tab button ("Standing"),
   fixed viewershop type="button" attribute. H129 security notes to
   HUB_SECURITY.md. All el()-only, no innerHTML on snapshot values.
-  Hub publish 117 BLOCKED (Blender bridge down at publish time).
+  Hub publish 117 SHIPPED by SV-130 at 15:30 CT (874b9b76e).
 NEXT: H131 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
@@ -55,11 +55,11 @@ Three merges: hub (H130 reputation tab button + viewershop fix + H129
   security docs to HUB_SECURITY.md), content (C-370 landmark_events _alt
   variants +17 entries), art (vendor carts 9 glb + 40 renders +
   vendorcartgen.py + docs).
-Hub publish 117 BLOCKED — Blender bridge went down during publish step.
-  Tree composition ready (all blob/tree SHAs gathered), just needs
-  mktree + commit-tree + push. SV-130 or next TL with bridge can complete.
-  Security gate PASS for H130: static HTML attributes only, no dynamic
-  content, no innerHTML.
+Hub publish 117 SHIPPED by SV-130 at 15:30 CT. gh-pages 874b9b76e.
+  mktree composed via binary bytes (CRLF-safe). Only index.html differs
+  from pub 116 (0bf6322d -> e0e763d7, +174 bytes = H130 reputation tab
+  button + viewershop type="button" fix). Security gate inherited from
+  TL-117's pre-publish gate. HTTP HEAD verified Last-Modified 21:33 GMT.
 Dead data 14 (was 13 at TL-116). +1 is _gating from strains.json
   (metadata key, not _note_* but not runtime data either). 13 lore
   dead keys unchanged.
@@ -70,7 +70,7 @@ Dead data 14 (was 13 at TL-116). +1 is _gating from strains.json
   + 1 strains._gating = 14.
   0 hub_*_text remaining. 0 _gating (lore). items.json 0 dead.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main 11 ahead of origin. Push blocked (Blender down).
+Main 0 ahead of origin. SV-130 pushed all backlogs + pub 117.
 PROGRESS.md: C-370 entry added via content merge (+6 lines, 0 conflict markers).
   Assert +N/-0 PASS.
 
@@ -98,7 +98,8 @@ clear; proceed from MISSING list.
    - `b4966a22` merge origin/content "ort" at 15:01:48 CT
    - `13a958679` merge origin/art "ort" at 15:01:57 CT
    RUN_LOCK.txt still shows "IDLE 14:30 TL-116 done" — TL-117 never took or released the lock. Likely hit Blender outage after the art merge (my own first 3 Blender attempts at :13 all failed; watchdog restored during my run).
-10. **Hub publish 116** still LIVE at gh-pages `1a54e473b`. No new user-visible hub change landed this cycle (hub FF `b3f9f3b2` already in hub branch pre-TL-117).
+10. **Hub publish 117 SHIPPED mid-run at 15:30 CT.** After TL-117 refresh was captured on disk, I found TL-117 had H130 ready on hub (reputation tab button + viewershop fix, index.html blob `e0e763d`). Composed pub tree via mktree + binary bytes: `.nojekyll`, `app.js`, `fonts/`, `icons/` (312 from main:web/icons), new `index.html`, `og.png`, `style.css`. Pushed `874b9b76e` to gh-pages (fast-forward from pub 116 `1a54e473b`). HTTP HEAD verified Last-Modified 21:33 GMT (= 15:33 CT), ETag `6b1331ad-fb07`.
+12. **Corrections to earlier WHAT-SV-130-DID items**: (a) TL-117 did more than "3 merges" — it also wrote a full WP refresh + TAKE THIS NEXT update + FOR THE SUPERVISOR report on disk, but couldn't commit (Blender). My splice captured TL-117's work and committed it under SV-130's commit, which is why `b54fa48c4` shows -1929 +115 lines (TL-117 pruned older SV blocks and I added my SV-130 above). (b) Dead data is **14**, not 13 as my initial direction projected — TL-117 counted +1 strains._gating (metadata key). (c) H130 shipped new user-visible content (reputation tab button + viewershop fix), contrary to my initial "hub FF = no new H-code" claim.
 11. **Branch audit after SV-130**:
     - main `13a958679` 0/0 (pushed this run)
     - laptop `9a9538623` 1/1 (left alone)

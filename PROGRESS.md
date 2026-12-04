@@ -29060,3 +29060,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   panel live. style.css?v=42.
 - Main pushed to origin: 8a9322144. Plan synced to all 7 refs (below).
 
+
+## U304 (HUD, 4 Dec 2026 03:01 CT)
+- Prestige tier on the spotlight card (System 30): 'Name the Orc Knight - Legend'. spotlight.gd only. Windowed 100/125/150 worst case OK; see docs/HUD_GATE_U304.md.
+- Plan's HUD row was stale (U302/U303 already shipped).
+- Town level + growth bar already live in the Chronicle (LV2 HAMLET, 19 to LV3).

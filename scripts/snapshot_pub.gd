@@ -1000,6 +1000,31 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["notify_unread"] = 0
         row["notify_total"] = 0
         row["notify_recent"] = []
+    # S283 (additive): training ground stats for the hub.
+    var _tg: Node = town.get_node("TrainingGround") if town and town.has_node("TrainingGround") else null
+    if _tg:
+        var _td: Dictionary = _tg.hero_snapshot(id)
+        row["training_in"] = _td.get("training_in", false)
+        row["training_graduated"] = _td.get("training_graduated", false)
+        row["training_visits"] = _td.get("training_visits", 0)
+        row["training_lessons_done"] = _td.get("training_lessons_done", 0)
+        row["training_l_move"] = _td.get("training_l_move", false)
+        row["training_l_strike"] = _td.get("training_l_strike", false)
+        row["training_l_guard"] = _td.get("training_l_guard", false)
+        row["training_l_potion"] = _td.get("training_l_potion", false)
+        row["training_l_gear"] = _td.get("training_l_gear", false)
+        row["training_l_party"] = _td.get("training_l_party", false)
+    else:
+        row["training_in"] = false
+        row["training_graduated"] = false
+        row["training_visits"] = 0
+        row["training_lessons_done"] = 0
+        row["training_l_move"] = false
+        row["training_l_strike"] = false
+        row["training_l_guard"] = false
+        row["training_l_potion"] = false
+        row["training_l_gear"] = false
+        row["training_l_party"] = false
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

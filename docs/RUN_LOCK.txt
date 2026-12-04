@@ -1,1 +1,10 @@
-IDLE 2026-12-02T16:39:30-06:00 - S268 produce displays
+IDLE
+
+RUNNING 2026-12-02 20:42 -06:00 (QA tester)
+IDLE 2026-12-02 20:50 -06:00
+
+RUNNING 2026-12-02 21:24 -0600 (game build)
+IDLE 2026-12-02 21:32 -0600 - S273 errand_accept
+
+RUNNING 2026-12-02 22:09 -0600 (game build)
+IDLE 2026-12-02 22:28 -0600 - S274 dropbag partial (parse 0, gates timed out)

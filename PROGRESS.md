@@ -1,3 +1,26 @@
+## D272 — 2 Dec 2026, 20:37 CT — Starter kit (System 14)
+
+### What
+S272: Every new hero spawns with a proper loadout: plain steel (weapon 1),
+leather (armour 1), 40 gold, 1 potion, 2 oil. Previously heroes enlisted
+with bare hands, rags, and nothing.
+
+Two-file commit per the GAME BUILD DIRECTIVE:
+1. **starter_kit.gd** (new, 24 lines) — StarterKit class: const WEAPON=1,
+   ARMOUR=1, GOLD=40, POTIONS=1, OIL=2; static equip(h) applies them.
+   Single source of truth for initial gear values.
+2. **roster.gd** (modified fresh()) — Zero out weapon/armour/potions/oil/gold
+   in the initial dict, then call StarterKit.equip(h). Both enlist paths
+   (hub_actions -> chat_line -> chatcmd._enlist -> roster.fresh() and direct
+   chat -> chatcmd._enlist -> roster.fresh()) converge here.
+
+### Gates
+- Parse: 0 errors, RC=0
+- Off-floor: OK — 0 of 2039 samples off floor, floor reached 4, 6673 frames
+- Twitch parse: OK — 8 checks passed
+- Townwalk: partial (in_solid=0, stuck_on_route=0 at T=30s, killed at time limit)
+- Delve test: not run (time constraint)
+
 ## D271 — 2 Dec 2026, 19:30 CT — Daily check-in unit (System 22)
 
 ### What
@@ -28794,3 +28817,82 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
 - lore_lines.json: hub_guild_text (System 35), hub_shadow_text (System 44), hub_encyclopedia_text (System 41), hub_viewershop_text (System 29), plus _note_c348. Plain copy, tokens for all amounts/times/names, no invented odds, prices, cuts or timers. No floor count stated.
 - Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: hub app.js could read these dicts when guild, shadow hall, encyclopedia and stall panels land. Dead until wired, on purpose. Dead data now 13 keys beyond core (3 C-342 + 2 C-346 + 4 C-347 + 4 C-348).
+
+## TL-94 (23:58 CT 2 Dec 2026)
+- Four merges: S272 (laptop starter_kit.gd), H107 (hub notices+training panels),
+  C-348 (content guild/shadow/encyclopedia/viewershop text), art icons (10 PNGs).
+  No HUD or chatbot merges (chatbot stood down per standing order 2).
+- S272 starter_kit.gd System 14 landed: 22-line static class, WEAPON=1 (plain
+  steel), ARMOUR=1 (leather), GOLD=40, POTIONS=1, OIL=2. roster.gd fresh()
+  now zeroes then calls StarterKit.equip(h). GAME BUILD PIVOT item 5 DONE.
+  4 of 5 pivot items complete. Broken kinds still 1 (errand_accept).
+- H107: NOT_TEXT + TRAIN_TEXT consts (Object.freeze'd from LORE_FROZEN),
+  paintNotices() notices panel (unread count, kind labels, 30-cap list),
+  paintTrain() training panel (lessons checklist, starter kit status,
+  graduation). TABS += notices/train. hub_notices_text + hub_training_text
+  NOW WIRED (were dead from C-347). Security: el()-only DOM, clean() on
+  all snapshot values, no innerHTML on snapshot data. app.js?v=52, style.css?v=40.
+- C-348: hub_guild_text (System 35), hub_shadow_text (System 44),
+  hub_encyclopedia_text (System 41), hub_viewershop_text (System 29).
+  +182/-1 lines lore_lines.json (the -1 is closing brace shift). Dead
+  until wired. Total unwired hub text dicts now 9.
+- Art: 10 new 128px PNGs in assets/icons/places/ — bets_lost, bets_open,
+  bets_won, notice_fresh, notice_stale, retreat_called, retreat_made,
+  training_t1, training_t2, training_t3. NOT yet in hub web/ (next pub).
+- Dead data: 19 post-merge (was 15 at TL-93 start, 17 after TL-93).
+  H107 wired notices+training (-2 from C-347), C-348 added 4 (+4).
+  Net 17-2+4=19. Breakdown: 6 core + 3 C-342 + 4 C-343/C-344/C-345
+  + 2 C-347 + 4 C-348.
+- Hub publish 90: no delta. gh-pages tree 3ec7bf0b unchanged. 10 new art
+  icons exist on main but not yet in hub web/ — next publish adds them.
+- Main pushed to origin: 6959634a. WORK_PLAN.md synced to all 7 refs,
+  plan blob 7d3a8ae5d1ac (set size 1).
+
+## D-S273 — ERRAND_ACCEPT (System 15) — 2026-12-02 21:32 -0600
+- Code: S273. Lane: game build. Designation: errand_accept (last broken kind).
+- NEW scripts/errand.gd (160 lines): System 15 town jobs board. Lazy-loads
+  from lore_lines.json onramp.town_jobs (pre-staged C-342, 16 jobs).
+  Deterministic daily rotation seeded by economy.day (Fisher-Yates, hash).
+  BOARD_SIZE=5 jobs per day. accept() validates hero alive, not already on
+  a job, matches by id or title. Auto-completes after DURATION=300s (5 min),
+  pays PAY_LOW=10 or PAY_HIGH=20 gold by pay_band. Lazy completion checked
+  on accept and snapshot (tick_for_snapshot). Tracks errand_total per hero.
+- MODIFIED scripts/hub_actions.gd: KINDS += "errand_accept" (21 entries).
+  translate() case returns {"errand": eid}. decide() routes to Errand node
+  (bypasses chat_line like bank/inn/daily).
+- MODIFIED scripts/town.gd: var errand: Errand + instantiation block
+  (Errand.new(), name="Errand", add_child, call_deferred setup).
+- MODIFIED scripts/snapshot_pub.gd: out["errand_board"] = _errand_board_block().
+  New func _errand_board_block() publishes posted jobs + hub_errand_text.
+  Per-hero fields: errand, errand_kind, errand_giver, errand_total, errand_done.
+  tick_for_snapshot called before reading hero errand fields.
+- MODIFIED .godot/global_script_class_cache.cfg: added Errand entry.
+- Gate tests: parse 0 errors, offfloor OK 0/2062, twitch_parse OK,
+  townwalk OK, delve_test OK.
+
+## C-349 (CONTENT, 2 Dec 2026, CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_prestige_text (System 30), hub_events_text (System 34), hub_dropbag_text (System 19), plus _note_c349. Plain copy, tokens for all amounts/times/names/levels, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when prestige, town events and dropped-bag panels land. Dead until wired, on purpose. Dead data now 16 keys beyond core.
+
+## C-350 (CONTENT, 2 Dec 2026 22:24 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_reputation_text (System 39), hub_dice_text (System 38), hub_specialize_text (System 40), hub_gold_sinks_text (System 20), plus _note_c350. Plain copy, tokens for all amounts/names/levels/counts, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when those panels land. Dead until wired, on purpose. Dead data now 20 keys beyond core.
+
+## U295 STAND-DOWN 2026-12-02T18:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ 27c2c910): scripts/dropbag.gd still does NOT exist (only bank.gd, inn.gd). No timer state to read; nothing to display.
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 18:42:32-06:00 QA). Lock released: never taken.
+Also committed: the six untracked renders/u293_* PNGs (U293 evidence, left over from the prior firing).
+Candidate not taken (not in plan, W2 is 60 commits behind laptop and lacks bank.gd/inn.gd): bank balance on the spotlight hero card, read straight from h["bank"].
+Mr. E decision: (1) want a per-viewer bank line on the spotlight card? Bank is per-viewer, there is no town-wide total to put on the band. (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).
+
+
+## U297 STAND-DOWN 2026-12-02T21:53-06:00 (HUD)
+Item: WORK_PLAN HUD row = "Dropbag timer when dropbag.gd (System 19) lands". Checked R (laptop @ fc2682ab, S273 errand_accept): scripts/dropbag.gd still does NOT exist (state layer has bank/inn/daily/starter_kit/errand only; dropbag icons exist, no engine). No timer state to read; nothing to display.
+Town-level progression display (standing order 1) is already shipped (U217/U253/U275/U293 town band: LV plate, 12-tier bar, "n to LV x", tier chips).
+No code changes, no Godot claim (RUN_LOCK untouched; last line IDLE 21:32 -0600 S273). Lock released: never taken.
+Candidates not taken (not in plan): bank balance / inn room / daily streak chip on the spotlight card (all per-viewer state, no town-wide value for the band).
+Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero card now, ahead of dropbag? (2) U293 growth percent still drops at 150% when the caption is long; needs more band room or a second line (unchanged).

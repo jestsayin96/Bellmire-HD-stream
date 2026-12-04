@@ -1,0 +1,74 @@
+{
+ "scout_ridgeline": {
+  "name": "Scout: the Ridgeline",
+  "group": "scout",
+  "rarity": "common",
+  "opaque": 0.234,
+  "span": 0.691,
+  "subject_frac": 0.234
+ },
+ "scout_old_road": {
+  "name": "Scout: the Old Road",
+  "group": "scout",
+  "rarity": "common",
+  "opaque": 0.191,
+  "span": 0.754,
+  "subject_frac": 0.126
+ },
+ "scout_pine_hollow": {
+  "name": "Scout: Pine Hollow",
+  "group": "scout",
+  "rarity": "common",
+  "opaque": 0.225,
+  "span": 0.641,
+  "subject_frac": 0.221
+ },
+ "scout_crag_pass": {
+  "name": "Scout: the Crag Pass",
+  "group": "scout",
+  "rarity": "uncommon",
+  "opaque": 0.301,
+  "span": 0.719,
+  "subject_frac": 0.245
+ },
+ "scout_mire_edge": {
+  "name": "Scout: the Mire Edge",
+  "group": "scout",
+  "rarity": "uncommon",
+  "opaque": 0.176,
+  "span": 0.637,
+  "subject_frac": 0.16
+ },
+ "scout_burnt_wood": {
+  "name": "Scout: the Burnt Wood",
+  "group": "scout",
+  "rarity": "uncommon",
+  "opaque": 0.183,
+  "span": 0.629,
+  "subject_frac": 0.168
+ },
+ "scout_scar_approach": {
+  "name": "Scout: the Scar Approach",
+  "group": "scout",
+  "rarity": "rare",
+  "opaque": 0.184,
+  "span": 0.637,
+  "subject_frac": 0.177
+ },
+ "scout_broken_tower": {
+  "name": "Scout: the Broken Tower",
+  "group": "scout",
+  "rarity": "rare",
+  "opaque": 0.289,
+  "span": 0.684,
+  "subject_frac": 0.234
+ },
+ "scout_lost": {
+  "name": "Scout: lost",
+  "group": "scout",
+  "rarity": "common",
+  "opaque": 0.182,
+  "span": 0.652,
+  "subject_frac": 0.156
+ }
+}

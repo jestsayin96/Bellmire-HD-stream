@@ -945,6 +945,23 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["craft_oil"] = 0
         row["craft_repair"] = 0
         row["craft_level"] = 0
+    # S280 (additive): scouting stats for the hub Scout panel.
+    var _sc: Node = town.get_node("Scout") if town and town.has_node("Scout") else null
+    if _sc:
+        var _sd: Dictionary = _sc.hero_snapshot(id)
+        row["scout_total"] = _sd.get("scout_total", 0)
+        row["scout_out"] = _sd.get("scout_out", "")
+        row["scout_region"] = _sd.get("scout_region", "")
+        row["scout_time_left"] = _sd.get("scout_time_left", 0)
+        row["scout_done"] = _sd.get("scout_done", false)
+        row["scout_cooldown"] = _sd.get("scout_cooldown", 0)
+    else:
+        row["scout_total"] = 0
+        row["scout_out"] = ""
+        row["scout_region"] = ""
+        row["scout_time_left"] = 0
+        row["scout_done"] = false
+        row["scout_cooldown"] = 0
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

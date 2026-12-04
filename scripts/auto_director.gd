@@ -159,7 +159,7 @@ func restyle() -> void:
     if _banner == null:
         return
     _banner.add_theme_stylebox_override("normal", UiTheme.chip())
-    _banner.add_theme_font_size_override("font_size", UiTheme.px(28))
+    _banner.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
     _banner.add_theme_color_override("font_color", UiTheme.INK)
     _banner.offset_top = UiTheme.px(16)
     _banner.reset_size()

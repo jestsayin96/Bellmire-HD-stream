@@ -43,3 +43,11 @@ bank balance chip, inn room status chip, daily streak chip (daily.gd landed in S
 - hud-ui is 4 ahead / 104 behind laptop (bank.gd, inn.gd, daily.gd not in W2), so any chip cannot be built or windowed-tested here without a merge of laptop.
 - Unplanned candidates for Mr. E: daily streak chip (snapshot already carries daily_streak/daily_done_today), bank balance chip, inn room chip. Bank/inn snapshot fields not seen in snapshot_pub.gd (not mine) - owner must expose.
 - No Godot run, no code change. RUN_LOCK not written (no claim).
+
+
+## U300 - 2026-12-03 21:02-0600 - HUD regression fix (SV-112)
+- Split T_WORDMARK (ui_theme.gd): T_WORDMARK 46 now Chronicle wordmark only; NEW T_PANE_LABEL 26 (lane titles DIRECTOR/BITS/SUBSCRIBER/CHANNEL POINTS, Chronicle card title); NEW T_PANE_SUBHEAD 19 ("Now watching:" lines, auto_director banner, card sub line). T_CHRONICLE 21 and the tier chip untouched.
+- Finding: in this tree spotlight.gd used literal px(30)/px(24) and auto_director px(28), feed_hud read T_WORDMARK only for the lord-card title (46). All now read the tokens. feed_hud card margins trimmed (6/10 -> 3/5).
+- Render (windowed 1920 wide, window clamped to 1061 high; 2560 and 1440 height NOT honoured): renders/cycles/20261203_u300/before_1920x1061_s150.png vs after_1920x1061_s150.png (also s100, s125, 2560-wide after). Lane titles 30->26, Now-watching 24->19 px at 1080p; text fits panes at 150%.
+- NOT done: Chronicle strip 25% -> 15% occupancy - at rest the band/scroll is unchanged in render (only card margins trimmed); needs a design call on band/scroll geometry (hud_dock.gd). No true 1440p render.
+- Gate: headless --quit-after 300 - no error in my files; unrelated SCRIPT ERROR snapshot_pub.gd:271 (_text_dicts on town.gd) - not mine, hub/game lane.

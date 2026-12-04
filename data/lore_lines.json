@@ -26619,61 +26619,85 @@
       "house": {
         "up": [
           "Poles go up round a house. It is getting a new room.",
-          "A scaffold at a house door. The family sleeps next door tonight."
+          "A scaffold at a house door. The family sleeps next door tonight.",
+          "The wrights stake out a house. Beams come off the cart.",
+          "A scaffold goes up at the house. The dog watches from the step."
         ],
         "down": [
           "The scaffold is down. The house is bigger and the door still sticks.",
-          "Poles stacked and gone. The house has its new room."
+          "Poles stacked and gone. The house has its new room.",
+          "Scaffold off the house. The new wall is still damp.",
+          "The wrights have left the house. The shutters close properly now."
         ]
       },
       "market_hall": {
         "up": [
           "Poles round the market hall. The traders shout over the hammers.",
-          "The market hall is under scaffold. Stalls move to the square."
+          "The market hall is under scaffold. Stalls move to the square.",
+          "Wrights climb the market hall. The stall rents are paid anyway.",
+          "Scaffold on the market hall. The bell rings under the hammers."
         ],
         "down": [
           "The scaffold is off the market hall. The roof is longer.",
-          "Market hall open again, a bay wider."
+          "Market hall open again, a bay wider.",
+          "The market hall is clear of poles. Stalls move back under the roof.",
+          "Scaffold gone from the market hall. The new bay smells of cut pine."
         ]
       },
       "stables": {
         "up": [
           "Poles round the stables. The horses stand in the yard and complain.",
-          "Scaffold at the stables. The grooms mind the hooves."
+          "Scaffold at the stables. The grooms mind the hooves.",
+          "Poles at the stables. The hay moves to the yard.",
+          "The stables are being enlarged. The stable cat supervises."
         ],
         "down": [
           "The stables are done. More stalls, same smell.",
-          "The scaffold is down at the stables. The horses are back in."
+          "The scaffold is down at the stables. The horses are back in.",
+          "The stables stand finished. The horses test the new stalls.",
+          "Scaffold off the stables. The rafters are raw and the hay is back."
         ]
       },
       "guild": {
         "up": [
           "Poles round the guild hall. The clerks work in the yard with their ink.",
-          "A scaffold at the guild hall. The notices go up on the poles."
+          "A scaffold at the guild hall. The notices go up on the poles.",
+          "The guild hall is under poles. Members meet on the steps.",
+          "Wrights at the guild hall. The seal stays locked inside."
         ],
         "down": [
           "The guild hall stands finished. The scaffold goes to the next job.",
-          "Guild hall done. A bigger room for the same arguments."
+          "Guild hall done. A bigger room for the same arguments.",
+          "Guild hall finished. The new room already has a dispute in it.",
+          "Scaffold down at the guild hall. The door is wider, the benches are not."
         ]
       },
       "bathhouse": {
         "up": [
           "Poles round the bathhouse. The steam stops and the grumbling starts.",
-          "Scaffold at the bathhouse. Nobody is clean this week."
+          "Scaffold at the bathhouse. Nobody is clean this week.",
+          "Poles at the bathhouse. The boiler is cold and the town is not pleased.",
+          "Scaffold round the bathhouse. Buckets only until further notice."
         ],
         "down": [
           "The bathhouse is open. The scaffold is down and the water is hot.",
-          "Bathhouse done. A bigger tub, and a queue for it."
+          "Bathhouse done. A bigger tub, and a queue for it.",
+          "Bathhouse done. The pool is deeper and the boiler is lit.",
+          "The bathhouse scaffold is gone. The first tub is already taken."
         ]
       },
       "mage_tower": {
         "up": [
           "Scaffold round the mage tower. The mage asks the wrights not to touch the top.",
-          "Poles at the tower. A wright climbs, and a cat climbs after."
+          "Poles at the tower. A wright climbs, and a cat climbs after.",
+          "The wrights go up the mage tower. The mage keeps the top floor shut.",
+          "Scaffold at the tower. Something sparks and the wrights back away."
         ],
         "down": [
           "The tower scaffold is down. It is taller, and nobody is sure how.",
-          "Poles gone from the tower. The top still hums a little."
+          "Poles gone from the tower. The top still hums a little.",
+          "The tower scaffold is down. The stones sit a little too well.",
+          "Poles away from the tower. The weathervane points at nothing."
         ]
       }
     }

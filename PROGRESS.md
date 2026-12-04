@@ -29399,3 +29399,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   5 guards PASS.
 **PROGRESS.md:** conflict during content merge (C-368 vs SV-127 entries). Resolved by keeping BOTH sides, stripping 3 conflict markers. 29389->29386 lines.
 **Main:** 972cca346, 3 commits ahead of origin/main. Push flagged for SV.
+
+## C-369 — 1:45 CT, 4 Dec 2026 — town_scaffolds up/down pools thickened
+**TAKE THIS NEXT gave:** CONTENT row, C-369 (thicken existing thin pools). Took the 12 two-line town_scaffolds kinds pools (house, market_hall, stables, guild, bathhouse, mage_tower; up and down).
+**Added:** +24 plain crier lines (2 per pool, max 72 chars) to data/lore_lines.json under town_scaffolds.kinds.<kind>.{up,down}. Each pool is now 4 lines. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new keys, so dead data unchanged. No new data file.
+**READ BY:** growth.gd scaffold lines already pick from these arrays; no code wiring implied.

@@ -29227,3 +29227,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-362, pre-stage hub_viewershop_text / hub_starter_text / hub_fishing_text. Stale: all three already staged (the 7 unwired hub_*_text are hub-lane wiring). Took the next gaps instead.
 **Added to data/lore_lines.json (3 keys, +2 dead data):** retreat_lines (System 24, S286: paid/called/home/cancelled + replies), stall_lines (System 29 pre-stage: open/closed/listed/sold/sold_seller/crier + replies), _note_c362.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order. No new data file. READ BY: nothing yet (needs game build / hub wiring).
+
+## C-363 — 4 Dec 2026 (CT) — town_scaffolds
+**TAKE THIS NEXT gave:** C-362 (pre-stage hub texts). Stale: already done in C-362. Took town growth/building text instead (standing order 1).
+**Added to data/lore_lines.json (2 keys, +1 dead data):** town_scaffolds (3 tiers keyed to 1/5/9, plus up/down crier lines for house, market_hall, stables, guild, bathhouse, mage_tower), _note_c363. For growth.gd _raise_scaffold_at.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs growth.gd wiring by the game build lane).

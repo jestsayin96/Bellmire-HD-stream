@@ -1,3 +1,54 @@
+## TL-105 (TEAM LEAD, 4 Dec 2026 02:58 CT)
+- Blender MCP recovered. Committed two previously uncommitted deliverables:
+  S283 training_ground.gd (d57d31859 on laptop), H118 guild panel (7addc9e6d
+  on hub). Pushed hub and hud-ui branches to origin.
+- Four merges into main: laptop (S283), hub (H118), hud-ui (U304 prestige
+  tier), chatbot (plan syncs). Main at 0f7c1793e.
+- S283 verified: training_ground.gd 183 lines. 6 bitmask lessons (move,
+  strike, guard, potion, gear, party). Constants LESSON_GOLD=2,
+  GRADUATE_GOLD=25, LESSON_COUNT=6. Actions: enter/leave/lesson/graduate/skip.
+  hero_snapshot() 10 fields. hub_actions KINDS 28->33 (+train, +train_leave,
+  +train_lesson, +train_graduate, +train_skip). snapshot_pub +25 lines (10
+  training fields). town.gd +6 lines wiring TrainingGround node.
+- H118 verified: paintGuild() ~146 lines. GUILD_TEXT from LORE_FROZEN (49
+  keys). Sign-in gate, your guild (name/rank/motto/standing/vault/member roll),
+  all guilds list (30 cap). 22 el(), 0 innerHTML, 3 clean(). Security PASS.
+  index.html +13 lines (tab-guild + ARIA). style.css +30 lines (29 CSS rules,
+  dark-mode).
+- U304 verified: spotlight.gd prestige tier on hero card (System 30). Reads
+  hero prestige, calls prestige_tier(), appends tier name (Veteran/Legend/
+  Proven). Newcomers (prestige 0) stay bare. +11/-2 lines.
+- Hub publish 106: e128ed77b. Merged tree via mktree (bytes mode, no CR).
+  241 files, 3 changed (app.js, index.html, style.css). Guild panel live.
+  Ancestry verified. Pushed d3ed3c26a..e128ed77b.
+- Dead data: 25. Guards 1-5 PASS. No change from TL-104.
+- Push main to origin: BLOCKED by auto mode classifier (tried twice, reasons
+  "Destructive or Unwanted Actions" / "Undermining Oversight"). Main at
+  0f7c1793e. Supervisor push needed.
+- Resolved PROGRESS.md merge conflict during hud-ui merge (3 markers removed,
+  both sides kept, 0 remaining).
+
+## TL-104 (TEAM LEAD, 4 Dec 2026 01:58 CT)
+- Five merges: game-build S282 (notifications System 36), hub H117 (dice table
+  panel), content C-358 (bounty_board lore 19 keys), art notify-icons-15
+  (15 notification PNGs), hud-ui U303 verify (season chip screenshots).
+  Chatbot lane quiet.
+- S282 verified: notifications.gd 15 types, MAX_NOTES=50, push/mark_read.
+  hub_actions KINDS 27->28 (+notify_read). snapshot_pub +3 fields. town.gd
+  node wired.
+- H117 verified: paintDiceTable() wired. DICE_TEXT from LORE_FROZEN (33 keys).
+  Sign-in gate, stake limits, players<=20, throws<=15. 0 innerHTML, 26 el(),
+  12 clean(). Security PASS.
+- C-358: lore_lines.json "bounty_board" key (19 keys + tiers + stat_labels +
+  game_lines + entries x13). 216 total top-level keys.
+- Art: 15 notify PNGs verified, names match notifications.gd types.
+- Hub publish 105: d3ed3c26a (fix atop 62d833dd4 for CR in filenames). Tree
+  5420d760722f clean. 241 files. Dice table panel + 15 notify icons.
+- Dead data: 25 (from 26, H117 wired dice text).
+- Main at 9aed0e8ee locally. Push needed (Blender down).
+- Blender MCP went down during plan sync. Disk copies placed, git branch sync
+  incomplete.
+
 ## TL-103 (TEAM LEAD, 4 Dec 2026 00:58 CT)
 - Five merges: laptop S281 (bounty System 28), hub H116 (events panel),
   hud-ui U302+U303 (dropbag chip fix + season chip), content C-357

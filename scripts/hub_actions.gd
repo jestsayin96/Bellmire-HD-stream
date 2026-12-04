@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy", "shadow_duel", "shadow_confiscate", "shadow_job", "shadow_status"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -304,6 +304,18 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             var _sb_qty := int(args.get("qty", args.get("amount", 1)))
             if _sb_seller == "": return {"refuse": "Name the seller."}
             return {"shop": "buy", "shop_seller": _sb_seller, "shop_slot": _sb_slot, "shop_qty": _sb_qty}
+        "shadow_duel":
+            var _st := clean(args.get("target", ""))
+            if _st == "": return {"refuse": "Name who to challenge."}
+            return {"shadow": "duel", "shadow_target": _st}
+        "shadow_confiscate":
+            var _sc := clean(args.get("target", ""))
+            if _sc == "": return {"refuse": "Name your mark."}
+            return {"shadow": "confiscate", "shadow_target": _sc}
+        "shadow_job":
+            return {"shadow": "job"}
+        "shadow_status":
+            return {"shadow": "status"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -514,6 +526,21 @@ func decide(row: Dictionary) -> Dictionary:
         if vresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", vresult)
+    # S288: shadow hall extras — duel/confiscate/job/status bypass.
+    if tr.has("shadow"):
+        if not town.has_node("ShadowHall"):
+            return _v("refused", "The shadow hall is not open yet.")
+        var sh: Node = town.get_node("ShadowHall")
+        var sresult := ""
+        match String(tr["shadow"]):
+            "duel": sresult = sh.duel(uid, String(tr.get("shadow_target", "")))
+            "confiscate": sresult = sh.confiscate(uid, String(tr.get("shadow_target", "")))
+            "job": sresult = sh.job(uid)
+            "status": sresult = sh.status(uid)
+            _: return _v("refused", "Unknown shadow action.")
+        if sresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", sresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

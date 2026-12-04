@@ -194,3 +194,17 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     starter_new_enlisted, starter_potion_oil, starter_step_delve, starter_step_quest,
     starter_step_return, starter_step_wear. Wear-tracks-state pattern (sack→kit→lit door).
     256px renders in renders/art/hub19_icons/. Web copies in web/icons/starter/.
+- **D-S288 — shadow hall extras (System 43)** (4 Dec 2026, game build)
+  - shadow_hall.gd: new 248-line foundation for shadow hall PvP, theft, and jobs.
+    DUEL_COOLDOWN=300s, DUEL_STAKE=50g (dice d20+level/3), CONFISCATE_CHANCE=0.35,
+    CONFISCATE_JAIL=1.5 severity, JOB_COOLDOWN=180s, JOB_PAY 30-80g, JOB_SHIFT=-5.
+    duel(), confiscate(), job(), status(), _resolve_uid() name lookup.
+    hero_snapshot() (4 fields), snapshot_data() (2 global fields).
+    Requires morality.gd (S276) for membership, jail, score shifting.
+  - town.gd: wired var shadow_hall: Node, node setup after viewer_shop.
+  - hub_actions.gd: 4 KINDs (shadow_duel, shadow_confiscate, shadow_job,
+    shadow_status), translate() + decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 2 global fields (shadow_hall_members, shadow_duels_today),
+    4 per-hero fields (shadow_duel_wins, shadow_duel_losses, shadow_jobs_done,
+    shadow_confiscations).
+  - Parse: 0 errors. LAST MISSING SYSTEM — all 43 systems now have engine code.

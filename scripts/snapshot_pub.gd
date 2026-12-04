@@ -217,6 +217,13 @@ func build_payload() -> Dictionary:
         out.merge(_bt.snapshot_data())
     else:
         out["bet_round"] = false
+    # S287: viewer shops snapshot
+    var _vs: Node = town.get_node("ViewerShop") if town and town.has_node("ViewerShop") else null
+    if _vs and _vs.has_method("snapshot_data"):
+        out.merge(_vs.snapshot_data())
+    else:
+        out["shops_open"] = 0
+        out["shops_listings"] = 0
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -1040,6 +1047,21 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["retreat_cost"] = 0
         row["retreat_party"] = ""
         row["retreat_pending"] = false
+    # S287 (additive): viewer shop stats for the hub.
+    var _vs2: Node = town.get_node("ViewerShop") if town and town.has_node("ViewerShop") else null
+    if _vs2 and _vs2.has_method("hero_snapshot"):
+        var _vd: Dictionary = _vs2.hero_snapshot(id)
+        row["shop_open"] = _vd.get("shop_open", false)
+        row["shop_stock_count"] = _vd.get("shop_stock_count", 0)
+        row["shop_listings"] = _vd.get("shop_listings", [])
+        row["shop_sales_total"] = _vd.get("shop_sales_total", 0)
+        row["shop_gold_earned"] = _vd.get("shop_gold_earned", 0)
+    else:
+        row["shop_open"] = false
+        row["shop_stock_count"] = 0
+        row["shop_listings"] = []
+        row["shop_sales_total"] = 0
+        row["shop_gold_earned"] = 0
     # S282 (additive): notification stats for the hub.
     var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
     if _nn:

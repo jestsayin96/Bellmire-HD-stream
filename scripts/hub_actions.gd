@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -282,6 +282,28 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"retreat": "cancel"}
         "retreat_status":
             return {"retreat": "status"}
+        "shop_open":
+            return {"shop": "open"}
+        "shop_close":
+            return {"shop": "close"}
+        "shop_stock":
+            var _si := clean(args.get("item", ""))
+            var _sq := int(args.get("qty", args.get("amount", 1)))
+            var _sp := int(args.get("price", args.get("ask", 0)))
+            if _si == "": return {"refuse": "Name what to stock (potions or oil)."}
+            if _sp <= 0: return {"refuse": "Set an ask price."}
+            return {"shop": "stock", "shop_item": _si, "shop_qty": _sq, "shop_ask": _sp}
+        "shop_unstock":
+            var _ss := int(args.get("slot", 0))
+            return {"shop": "unstock", "shop_slot": _ss}
+        "shop_browse":
+            return {"shop": "browse"}
+        "shop_buy":
+            var _sb_seller := clean(args.get("seller", ""))
+            var _sb_slot := int(args.get("slot", 0))
+            var _sb_qty := int(args.get("qty", args.get("amount", 1)))
+            if _sb_seller == "": return {"refuse": "Name the seller."}
+            return {"shop": "buy", "shop_seller": _sb_seller, "shop_slot": _sb_slot, "shop_qty": _sb_qty}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -473,6 +495,25 @@ func decide(row: Dictionary) -> Dictionary:
         if rresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", rresult)
+    # S287: viewer shops — open/close/stock/unstock/browse/buy bypass.
+    if tr.has("shop"):
+        if not town.has_node("ViewerShop"):
+            return _v("refused", "The marketplace is not open yet.")
+        var vs: Node = town.get_node("ViewerShop")
+        var vresult := ""
+        match String(tr["shop"]):
+            "open": vresult = vs.open_shop(uid)
+            "close": vresult = vs.close_shop(uid)
+            "stock": vresult = vs.stock_item(uid, String(tr.get("shop_item", "")), int(tr.get("shop_qty", 1)), int(tr.get("shop_ask", 0)))
+            "unstock": vresult = vs.unstock_item(uid, int(tr.get("shop_slot", 0)))
+            "browse":
+                var bd: Dictionary = vs.browse(uid)
+                vresult = "%d shops open" % int(bd.get("count", 0))
+            "buy": vresult = vs.buy_item(uid, String(tr.get("shop_seller", "")), int(tr.get("shop_slot", 0)), int(tr.get("shop_qty", 1)))
+            _: return _v("refused", "Unknown shop action.")
+        if vresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", vresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

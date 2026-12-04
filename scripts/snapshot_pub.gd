@@ -205,6 +205,12 @@ func build_payload() -> Dictionary:
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     out["errand_board"] = _errand_board_block()  # S273: errand board rotation
     out["bounty_board"] = _bounty_board_block()  # S281: bounty board rotation
+    # S284: community boss rally snapshot
+    var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
+    if _rl and _rl.has_method("snapshot_data"):
+        out.merge(_rl.snapshot_data())
+    else:
+        out["rally_active"] = false
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -989,6 +995,17 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bounty_progress"] = 0
         row["bounty_target"] = 0
         row["bounty_done"] = false
+    # S284 (additive): rally stats for the hub Rally panel.
+    var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
+    if _rl and _rl.has_method("hero_snapshot"):
+        var _rd: Dictionary = _rl.hero_snapshot(id)
+        row["rally_total"] = _rd.get("rally_total", 0)
+        row["rally_in"] = _rd.get("rally_in", false)
+        row["rally_blows"] = _rd.get("rally_blows", 0)
+    else:
+        row["rally_total"] = 0
+        row["rally_in"] = false
+        row["rally_blows"] = 0
     # S282 (additive): notification stats for the hub.
     var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
     if _nn:

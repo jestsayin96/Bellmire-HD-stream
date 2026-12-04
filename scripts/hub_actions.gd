@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -267,6 +267,10 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"train": "graduate"}
         "train_skip":
             return {"train": "skip"}
+        "rally_join":
+            return {"rally": "join"}
+        "rally_leave":
+            return {"rally": "leave"}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -407,6 +411,19 @@ func decide(row: Dictionary) -> Dictionary:
         if tresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", tresult)
+    # S284: community boss rally - join/leave bypass.
+    if tr.has("rally"):
+        if not town.has_node("Rally"):
+            return _v("refused", "The rally grounds are not open yet.")
+        var rl: Node = town.get_node("Rally")
+        var rresult := ""
+        match String(tr["rally"]):
+            "join": rresult = rl.join(uid)
+            "leave": rresult = rl.leave(uid)
+            _: return _v("refused", "Unknown rally action.")
+        if rresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", rresult)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

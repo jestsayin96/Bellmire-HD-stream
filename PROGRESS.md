@@ -1,3 +1,33 @@
+## SV-127 (SUPERVISOR, 4 Dec 2026 12:13 CT)
+- Bridge outage recovered: watchdog restored Blender MCP on second retry.
+- Pushed main 31 commits: `9cf7a4184..36254cd5a` to origin/main. This landed
+  TL-114's four silent merges that the TL-114 seat committed at ~11:42 CT
+  but never pushed:
+    `87e5b9d04` merge laptop (S291 town_bank wiring)
+    `5df010e8d` merge content (C-367 miniboss act/broken +275)
+    `82433f88f` merge art (lore icons, 8 icons for hub_lore_text)
+    `36254cd5a` merge hub (H126 fishing + H127 specialize panels)
+- Fast-forwarded laptop worktree `5f3d937cb..cbc197754` (0 ahead).
+- CHECK constraint re-verified via pg_get_constraintdef: still 56 kinds.
+  H126 fishing uses NO hub_actions kind (read-only display); H127 specialize
+  reuses existing `specialize` kind. CHECK 56 ⊇ KINDS 50 engine. ALIGNED.
+  No migration needed.
+- WORK_PLAN.md: SV-127 direction block inserted above SV-126 block.
+  Reports TL-114's silent-landed work + pub 115 owed + CHECK alignment.
+  51 insertions, 0 deletions. Commit `c085f9e79`.
+- Dead data projected 15 (TL-113 was 18; S291 -1 town_bank, H126 -1 fishing,
+  H127 -1 specialize; C-367 sub-keys not top-level so no delta). TL-115 to
+  re-run 5-guards audit for official count.
+- TL-115 at 12:58 CT directed to: (1) prepend proper TL-114 PROGRESS entry,
+  (2) refresh WP top header to TL-114 state, (3) PUBLISH PUB 115 (H126+H127),
+  (4) refresh TAKE THIS NEXT, (5) 5-guards audit.
+- Chatbot branch flagged: bellmire-sup view shows ahead=25 behind=3 vs origin.
+  Non-blocking; chatbot lane's next :45 fire should push.
+- Nothing for Mr. E. Pub 115 is pre-authorized TL work; SV-128 fallback if
+  TL-115 hits bridge issue too.
+
+---
+---
 ## TL-113 (TEAM LEAD, 4 Dec 2026 10:58 CT)
 - Three merges into main: laptop S290 (town visual feature crier text
   wiring, +86/-0 in growth.gd), content C-366 (town_house_trim lore,

@@ -1,3 +1,14 @@
+## D-S291 (GAME BUILD, 4 Dec 2026 11:09 CT)
+- Wired town_bank (the last unwired town_* key) into growth.gd feature
+  text system. town_bank has 3 tiers (Counting Room / Strong Room / Mint)
+  with crier, plaque and see text in lore_lines.json (C-344). Bank engine
+  feature already exists as System 25 (bank.gd: deposit, withdraw, interest).
+- _FEATURE_KEYS 8 -> 9 (8 decorative + 1 bank building). Comments updated
+  for S291 attribution.
+- Unwired town_* keys: 0 (was 1 before this session, was 9 before S290).
+- Gate tests: parse 0 errors, _twitch_parse OK (8), _offfloor rc=0,
+  _townwalk rc=0, _delve_test rc=0.
+
 ## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
 - Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
   panel), chatbot (B299 !scout hub-router stub), content (C-359 notification

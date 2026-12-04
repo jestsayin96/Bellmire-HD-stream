@@ -410,6 +410,27 @@ class ChronicleScroll extends Control:
 			draw_rect(chip, Color(GOLD.r, GOLD.g, GOLD.b, 0.7), false, maxf(1.0, _q(1.0)))
 			draw_string(font, Vector2(chip.position.x + _q(6.0), r.position.y + (r.size.y + csz.y * 0.62) * 0.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, UiTheme.WORD_HI)
 			plate_end = chip.end.x
+		# U298: System 19 - corpse-run bags on a floor: "BAGS 2  4:32" (count, soonest despawn). Like the tier chip, the
+		# caption outranks it: full text, then bare time, else nothing. Under a minute the text goes hot.
+		var bag_n := int(town.get("bag_n", 0))
+		if bag_n > 0:
+			var bag_s := int(town.get("bag_s", 0))
+			var bag_time := "%d:%02d" % [bag_s / 60, bag_s % 60]
+			var bag_txt := ""
+			for bcand in ["BAGS %d  %s" % [bag_n, bag_time], bag_time]:
+				var bce := plate_end + _q(6.0) + font.get_string_size(String(bcand), HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x + _q(12.0)
+				if cap_wt <= r.end.x - nw_t - _p(20.0) - (bce + _p(10.0)) - _p(70.0):
+					bag_txt = String(bcand)
+					break
+			if bag_txt != "":
+				var bsz := font.get_string_size(bag_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs)
+				var bchip_h := minf(r.size.y * 0.76, _q(30.0))
+				var bchip := Rect2(Vector2(plate_end + _q(6.0), r.position.y + (r.size.y - bchip_h) * 0.5), Vector2(bsz.x + _q(12.0), bchip_h))
+				var bcol := Color(1.0, 0.55, 0.35) if bag_s <= 60 else UiTheme.WORD_HI
+				draw_rect(bchip, Color(UiTheme.INK.r, UiTheme.INK.g, UiTheme.INK.b, 0.85))
+				draw_rect(bchip, Color(bcol.r, bcol.g, bcol.b, 0.7), false, maxf(1.0, _q(1.0)))
+				draw_string(font, Vector2(bchip.position.x + _q(6.0), r.position.y + (r.size.y + bsz.y * 0.62) * 0.5), bag_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs, bcol)
+				plate_end = bchip.end.x
 		# the right end: the 12-tier bar, then what is still needed
 		var bar_w := clampf(r.size.x * 0.34, _p(120.0), _p(300.0))
 		var bar := Rect2(r.end.x - bar_w, r.position.y + r.size.y * 0.18, bar_w, r.size.y * 0.64)

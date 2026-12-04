@@ -5254,6 +5254,9 @@ let questQueueAccept = null;
 // Set by the My Room module (H33): files an `enlist` REQUEST in the hub queue.
 // Returns false at once when the viewer has no hub session or the desk is not open.
 let hubQueueEnlist = null;
+// Set by the My Room module (H110): files an `errand_accept` REQUEST in the hub queue.
+// Returns false at once when the viewer has no hub session or the desk is not open.
+let errandQueueAccept = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -5570,6 +5573,8 @@ const TRAIN_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_training_text && typeof LORE_
 const BETS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bets_text && typeof LORE_FROZEN.hub_bets_text === "object") ? LORE_FROZEN.hub_bets_text : {};
 
 const RET_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_retreat_text && typeof LORE_FROZEN.hub_retreat_text === "object") ? LORE_FROZEN.hub_retreat_text : {};
+// H110: C-347 text dict (hub_errand_text) for the Town Jobs panel (System 15).
+const ERRAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_errand_text && typeof LORE_FROZEN.hub_errand_text === "object") ? LORE_FROZEN.hub_errand_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -7053,6 +7058,7 @@ function finderOpen(r) {
     { kind: "room_store",   group: actGroup("Inn"),   label: actLabel("room_store", "Store an item"),       args: [["item", "Item name"]] },
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
     { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
+    { kind: "errand_accept", group: actGroup("Jobs"), label: actLabel("errand_accept", "Take a town job"), args: [["errand", "Job name"]] },
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -7204,6 +7210,15 @@ function finderOpen(r) {
     const a = ACTIONS.find((x) => x.kind === "enlist"); if (!a) return false;
     send(a, {}).then((ok) => {
       if (ok) say(ACT_KINDS.enlist && typeof ACT_KINDS.enlist.queued === "string" ? cleanName(ACT_KINDS.enlist.queued).trim().slice(0, 120) : "Enlist request filed.");
+    });
+    return true;
+  };
+  // H110: errand accept from the Jobs panel. Files an errand_accept request.
+  errandQueueAccept = (errandName) => {
+    if (!session || desk !== "open" || !errandName) return false;
+    const a = ACTIONS.find((x) => x.kind === "errand_accept"); if (!a) return false;
+    send(a, { errand: errandName }).then((ok) => {
+      if (ok) say(ACT_KINDS.errand_accept && typeof ACT_KINDS.errand_accept.queued === "string" ? cleanName(ACT_KINDS.errand_accept.queued).trim().slice(0, 120) : "Job request filed.");
     });
     return true;
   };
@@ -8209,7 +8224,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8926,6 +8941,119 @@ function finderOpen(r) {
     retRoot.append(card);
   }
 
+  // ================================================================ H110: ERRAND / JOBS PANEL (System 15)
+  // Town jobs board: carry, message, help. Hero takes one job at a time.
+  // Data from snapshot: town.errand_board.posted[] + hero errand fields.
+  // hub_actions kind: errand_accept. ERRAND_TEXT from hub_errand_text (C-347).
+  // All DOM through el() — no innerHTML.
+  const errandRoot = $("errandBody"), errandStat = $("errandStatus");
+  function paintErrand() {
+    if (!errandRoot) return;
+    errandRoot.replaceChildren();
+    if (authOn === null && !session) { errandRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      errandRoot.append(el("p", "", ERRAND_TEXT.sign_in || "Sign in to take a job"));
+      if (authOn === false) { errandRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      errandRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    errandRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "errand-card");
+    card.append(el("h3", "room-h", ERRAND_TEXT.title || "Town jobs"));
+    card.append(el("p", "note", ERRAND_TEXT.intro || "The town pays small coin for small work. No fighting. Take one job at a time."));
+    if (!h) {
+      card.append(el("p", "note", ERRAND_TEXT.unpublished || "The job board has not reported in yet."));
+      errandRoot.append(card);
+      return;
+    }
+    // Current errand (hero-level fields)
+    const curName = h.errand ? clean(String(h.errand), 60) : "";
+    const curKind = h.errand_kind ? clean(String(h.errand_kind), 20) : "";
+    const curGiver = h.errand_giver ? clean(String(h.errand_giver), 40) : "";
+    const curTotal = typeof h.errand_total === "number" ? h.errand_total : 0;
+    const curDone = !!h.errand_done;
+    if (curName) {
+      const curCard = el("div", "errand-current");
+      curCard.append(el("h4", "room-h", ERRAND_TEXT.current || "Your job"));
+      const pLine = (ERRAND_TEXT.progress || "{job} for {giver}.").replace("{job}", curName).replace("{giver}", curGiver || "someone");
+      curCard.append(el("p", "errand-progress", pLine));
+      if (curKind) {
+        const kindKey = "kind_" + curKind;
+        const kindLabel = ERRAND_TEXT[kindKey] || curKind;
+        curCard.append(el("span", "errand-kind tag", kindLabel));
+      }
+      if (curDone) {
+        curCard.append(el("p", "note errand-done", (ERRAND_TEXT.status_done || "Done")));
+        // "Hand in" button — file complete via errand_accept (the engine reads it)
+        const hBtn = el("button", "chip on", ERRAND_TEXT.complete || "Hand in"); hBtn.type = "button";
+        hBtn.addEventListener("click", () => {
+          if (errandQueueAccept && errandQueueAccept(curName)) {
+            if (errandStat) errandStat.textContent = ERRAND_TEXT.pending || "Sent. The clerk will note it when the game next checks in.";
+          }
+        });
+        curCard.append(hBtn);
+      } else {
+        curCard.append(el("p", "note", (ERRAND_TEXT.err_notyet || "The work is not done yet.")));
+      }
+      card.append(curCard);
+    } else {
+      card.append(el("p", "note", ERRAND_TEXT.current_none || "You have no job."));
+    }
+    // Job board from town snapshot
+    const t = last;
+    const board = (t && t.errand_board && typeof t.errand_board === "object") ? t.errand_board : null;
+    const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
+    const boardCard = el("div", "errand-board");
+    boardCard.append(el("h4", "room-h", ERRAND_TEXT.board || "Jobs on offer"));
+    if (posted.length === 0) {
+      boardCard.append(el("p", "note", ERRAND_TEXT.board_empty || "No jobs on offer just now. Check back later."));
+    } else {
+      const ul = el("ul", "room-list errand-list");
+      posted.slice(0, 10).forEach(function(job) {
+        if (!job || typeof job !== "object") return;
+        const title = job.title ? clean(String(job.title), 60) : (job.id ? clean(String(job.id), 60) : "?");
+        const giver = job.giver ? clean(String(job.giver), 40) : "";
+        const pay = job.pay_band ? clean(String(job.pay_band), 20) : (job.offer ? clean(String(job.offer), 20) : "");
+        const kind = job.kind ? clean(String(job.kind), 20) : "";
+        const li = el("li", "room-row errand-row");
+        li.setAttribute("aria-label", (ERRAND_TEXT.aria_job || "Job: {job}, from {giver}").replace("{job}", title).replace("{giver}", giver));
+        li.append(el("b", "errand-title", title));
+        if (giver) li.append(el("span", "errand-giver", " " + (ERRAND_TEXT.giver || "From {giver}").replace("{giver}", giver)));
+        if (pay) li.append(el("span", "errand-pay", " " + (ERRAND_TEXT.pay || "Pay: {pay}").replace("{pay}", pay)));
+        if (kind) {
+          const kindKey = "kind_" + kind;
+          const kindLabel = ERRAND_TEXT[kindKey] || kind;
+          li.append(el("span", "errand-kind tag", kindLabel));
+        }
+        // Accept button (only if hero has no current errand)
+        if (!curName) {
+          const aBtn = el("button", "chip on errand-take", ERRAND_TEXT.accept || "Take the job"); aBtn.type = "button";
+          aBtn.addEventListener("click", () => {
+            if (errandQueueAccept && errandQueueAccept(title)) {
+              if (errandStat) errandStat.textContent = ERRAND_TEXT.pending || "Sent. The clerk will note it when the game next checks in.";
+            }
+          });
+          li.append(aBtn);
+        }
+        ul.append(li);
+      });
+      boardCard.append(ul);
+    }
+    card.append(boardCard);
+    // Total jobs done
+    if (curTotal > 0) {
+      card.append(el("p", "note errand-total", (ERRAND_TEXT.total || "Jobs done: {n}").replace("{n}", String(curTotal))));
+    }
+    // Pending errand_accept requests in queue
+    const pending = rows.filter((r) => r.kind === "errand_accept" && r.status === "queued");
+    if (pending.length > 0) {
+      card.append(el("p", "note", ERRAND_TEXT.pending || "Sent. The clerk will note it when the game next checks in."));
+    }
+    errandRoot.append(card);
+  }
 
   // H109 (SV): init block moved here from ~line 8287 to fix
   // "Cannot access 'dailyRoot' before initialization" in paintDaily.
@@ -8943,5 +9071,6 @@ function finderOpen(r) {
   if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
   if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
   if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
+  if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
 
 })();

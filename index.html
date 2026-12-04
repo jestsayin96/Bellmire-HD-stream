@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -230,6 +230,7 @@
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
     <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
+    <button type="button" role="tab" id="tab-morality" data-tab="morality" aria-controls="morality" aria-selected="false" tabindex="-1">Name</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -616,7 +617,18 @@
       <div id="bountyBody" role="region" aria-label="Bounty board and bounty history" tabindex="0"></div>
     </section>
 
-            <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <!-- H113: Name in Town panel (System 44). Morality alignment, shadow hall, jail.
+         Data from snapshot (hero morality/alignment/shadow_hall/jailed fields from S276).
+         No hub_actions kind (read-only until engine System 44 actions land).
+         MORALITY_TEXT from hub_morality_text (C-353).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="morality" role="tabpanel" aria-labelledby="tab-morality" tabindex="0">
+      <h2 class="title">Name in Town</h2>
+      <p class="eyebrow">What Bellmire thinks you are</p>
+      <p class="chatstatus" id="moralityStatus" role="status" aria-live="polite"></p>
+      <div id="moralityBody" role="region" aria-label="Morality alignment, shadow hall and jail status" tabindex="0"></div>
+    </section>
+                <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
       <p class="eyebrow">Your hero, your gear and your requests to the town</p>
@@ -700,6 +712,6 @@
   </div>
 </div>
 
-<script src="app.js?v=56" defer></script>
+<script src="app.js?v=57" defer></script>
 </body>
 </html>

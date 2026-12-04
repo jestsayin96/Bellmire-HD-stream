@@ -59,12 +59,12 @@ var _scaffolds: Array = []  # [{"node": Node3D, "until": float, "kind": String}]
 var _scaffold_parent: Node3D
 var _scaffold_text: Dictionary = {}  # S289: town_scaffolds from lore_lines.json (C-363)
 var _scaffold_text_tried := false
-# S290: town visual feature text from lore_lines.json (8 decorative features).
+# S290/S291: town visual feature text from lore_lines.json (9 features: 8 decorative + bank building).
 # Lazy-loaded once, then _feature_tier tracks each feature's current tier (1-3)
 # so show_level() can emit crier lines on tier transitions.
-const _FEATURE_KEYS := ["town_chimney_smoke", "town_door_awnings", "town_front_benches",
-    "town_produce_displays", "town_street_banners", "town_street_lanterns",
-    "town_street_life", "town_window_flower_boxes"]
+const _FEATURE_KEYS := ["town_bank", "town_chimney_smoke", "town_door_awnings",
+    "town_front_benches", "town_produce_displays", "town_street_banners",
+    "town_street_lanterns", "town_street_life", "town_window_flower_boxes"]
 # Economy-level thresholds for tiers 1/2/3 (from town_buildings.tier_levels)
 const _TIER_AT := [1, 5, 9]
 var _feature_text: Dictionary = {}   # key -> {tiers: [{name,crier,plaque},...], ...}
@@ -1156,7 +1156,7 @@ func _scaffold_line(kind: String, dir: String) -> String:
         return String((arr as Array).pick_random())
     return ""
 
-## S290: lazy-load all 8 town_* decorative feature texts from lore_lines.json.
+## S290/S291: lazy-load all 9 town_* feature texts from lore_lines.json.
 ## Each key has tiers[]{name, crier, plaque} used for crier lines on tier-up.
 func _feature_text_ready() -> bool:
     if not _feature_text.is_empty():

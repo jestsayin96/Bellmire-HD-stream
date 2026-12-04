@@ -1,3 +1,33 @@
+## SV-127 (SUPERVISOR, 4 Dec 2026 12:13 CT)
+- Bridge outage recovered: watchdog restored Blender MCP on second retry.
+- Pushed main 31 commits: `9cf7a4184..36254cd5a` to origin/main. This landed
+  TL-114's four silent merges that the TL-114 seat committed at ~11:42 CT
+  but never pushed:
+    `87e5b9d04` merge laptop (S291 town_bank wiring)
+    `5df010e8d` merge content (C-367 miniboss act/broken +275)
+    `82433f88f` merge art (lore icons, 8 icons for hub_lore_text)
+    `36254cd5a` merge hub (H126 fishing + H127 specialize panels)
+- Fast-forwarded laptop worktree `5f3d937cb..cbc197754` (0 ahead).
+- CHECK constraint re-verified via pg_get_constraintdef: still 56 kinds.
+  H126 fishing uses NO hub_actions kind (read-only display); H127 specialize
+  reuses existing `specialize` kind. CHECK 56 ⊇ KINDS 50 engine. ALIGNED.
+  No migration needed.
+- WORK_PLAN.md: SV-127 direction block inserted above SV-126 block.
+  Reports TL-114's silent-landed work + pub 115 owed + CHECK alignment.
+  51 insertions, 0 deletions. Commit `c085f9e79`.
+- Dead data projected 15 (TL-113 was 18; S291 -1 town_bank, H126 -1 fishing,
+  H127 -1 specialize; C-367 sub-keys not top-level so no delta). TL-115 to
+  re-run 5-guards audit for official count.
+- TL-115 at 12:58 CT directed to: (1) prepend proper TL-114 PROGRESS entry,
+  (2) refresh WP top header to TL-114 state, (3) PUBLISH PUB 115 (H126+H127),
+  (4) refresh TAKE THIS NEXT, (5) 5-guards audit.
+- Chatbot branch flagged: bellmire-sup view shows ahead=25 behind=3 vs origin.
+  Non-blocking; chatbot lane's next :45 fire should push.
+- Nothing for Mr. E. Pub 115 is pre-authorized TL work; SV-128 fallback if
+  TL-115 hits bridge issue too.
+
+---
+---
 ## TL-113 (TEAM LEAD, 4 Dec 2026 10:58 CT)
 - Three merges into main: laptop S290 (town visual feature crier text
   wiring, +86/-0 in growth.gd), content C-366 (town_house_trim lore,
@@ -28,6 +58,18 @@
 - No hub publish needed (no new hub code merged this run).
 
 ---
+---
+## D-S291 (GAME BUILD, 4 Dec 2026 11:09 CT)
+- Wired town_bank (the last unwired town_* key) into growth.gd feature
+  text system. town_bank has 3 tiers (Counting Room / Strong Room / Mint)
+  with crier, plaque and see text in lore_lines.json (C-344). Bank engine
+  feature already exists as System 25 (bank.gd: deposit, withdraw, interest).
+- _FEATURE_KEYS 8 -> 9 (8 decorative + 1 bank building). Comments updated
+  for S291 attribution.
+- Unwired town_* keys: 0 (was 1 before this session, was 9 before S290).
+- Gate tests: parse 0 errors, _twitch_parse OK (8), _offfloor rc=0,
+  _townwalk rc=0, _delve_test rc=0.
+
 ## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
 - Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
   panel), chatbot (B299 !scout hub-router stub), content (C-359 notification
@@ -29330,3 +29372,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** C-366 (pre-stage words for specialize, fishing, lore). Stale: hub_specialize_text, hub_fishing_text and hub_lore_text already exist. Took backlog 1 (town first): growth.gd dresses houses with staked lots, hanging signs, door lamps, stone plinths, chimneys and ridge pennants that had no lines.
 **Added to data/lore_lines.json (2 keys, +1 dead data):** town_house_trim (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2, ridge_pennant 1; name/crier/plaque, no `see`), _note_c366.
 **Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (growth.gd could wire it like town_scaffolds).
+
+## C-367 — 11:35 CT, 4 Dec 2026 — miniboss act and broken lines
+**TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: hub_specialize_text and hub_lore_text already exist (hub-lane wiring is all that is left). Took backlog 2: 25 of the 70 miniboss keys had only arrive and fall.
+**Added to data/lore_lines.json (miniboss_feed.by_key, +275 lines, 0 new dead keys):** act (6 lines) and broken (5 lines) for quartermaster, loader, hurdleman, jointer, tanner, reeve, tapster, pressman, strickler, dyer, greener, moulder, ratcatcher, drover, paviser, fenman, comfitmaker, leech, dauber, sealer, hooper, relief, scraper, ferryman, winder, plus _note_c367. Roster still 70; every key now has all four phases. Lines are plain, under 70 characters, mechanic-neutral, no {name}.
+**Checks:** all five owned data files parse; every pre-existing key and line unchanged (spliced in, not re-serialised); additive only. No new data file. READ BY: nothing yet (the build reads miniboss_feed by phase name).

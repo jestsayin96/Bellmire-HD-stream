@@ -29432,3 +29432,9 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Main:** 17a8b3f22 (0 ahead of origin). Pushed.
 **Game build:** S295 stood down (Blender bridge down). S293 town_house_trim
   still uncommitted on laptop disk.
+
+## C-371 - 4:30 CT, 4 Dec 2026 - _alt pools for the eight thin runtime-text blocks
+**TAKE THIS NEXT gave:** CONTENT row, C-371 (thicken remaining thin pools: bet, rally, retreat, shadow_extras, stall lines).
+**Added:** +105 plain lines in data/lore_lines.json as `_alt` siblings inside existing blocks, same tokens as the base pool: rally_lines (call_alt 1/2, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Plus top-level `_note_c371`. Replies untouched. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (only a `_note_` key added, no pool keys). No new data file.
+**READ BY:** nothing yet. Code wiring implied: rally.gd, bets.gd, retreat.gd, the stalls build and shadow_hall.gd could pick from the base pool or its `_alt` at random, as delve.gd does.

@@ -232,6 +232,7 @@
     <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
     <button type="button" role="tab" id="tab-morality" data-tab="morality" aria-controls="morality" aria-selected="false" tabindex="-1">Name</button>
     <button type="button" role="tab" id="tab-dropbag" data-tab="dropbag" aria-controls="dropbag" aria-selected="false" tabindex="-1">Bags</button>
+    <button type="button" role="tab" id="tab-events"  data-tab="events"  aria-controls="events"  aria-selected="false" tabindex="-1">Events</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -646,6 +647,18 @@
       <p class="eyebrow">What fallen heroes left behind</p>
       <p class="chatstatus" id="dropbagStatus" role="status" aria-live="polite"></p>
       <div id="dropbagBody" role="region" aria-label="Dropped bags and owner windows" tabindex="0"></div>
+    </section>
+
+    <!-- H116: Town Events panel. Current, coming and recent events.
+         Data from snapshot (town events array — not yet in engine).
+         No hub_actions kind (read-only until engine events system lands).
+         EVENTS_TEXT from hub_events_text.
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="events" role="tabpanel" aria-labelledby="tab-events" tabindex="0">
+      <h2 class="title">Town Events</h2>
+      <p class="eyebrow">What is happening in town, and what has passed</p>
+      <p class="chatstatus" id="eventsStatus" role="status" aria-live="polite"></p>
+      <div id="eventsBody" role="region" aria-label="Town events current and recent" tabindex="0"></div>
     </section>
                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">

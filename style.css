@@ -3204,3 +3204,25 @@ html.watch .dropbag-window { border-left-color: rgba(233,214,168,.18); backgroun
 html.watch .dropbag-window-open { color: var(--teal, #3aa6a0); }
 html.watch .dropbag-row { border-bottom-color: rgba(233,214,168,.08); }
 html.watch .dropbag-open { color: var(--teal, #3aa6a0); }
+/* H116: Town Events panel — el()-only, read-only until engine events system lands. */
+.events-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }
+.events-now, .events-soon, .events-past { margin: 8px 0; }
+.events-list { margin: 6px 0; padding: 0; list-style: none; }
+.events-row { padding: 6px 8px; border-bottom: 1px solid var(--edge-2, rgba(90,60,28,.18)); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.events-row:last-child { border-bottom: none; }
+.events-kind { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; padding: 1px 6px; border-radius: 3px; background: rgba(90,60,28,.08); color: var(--ink-soft); flex-shrink: 0; }
+.events-name { flex-shrink: 0; }
+.events-status { font-size: .78rem; padding: 1px 6px; border-radius: 3px; background: rgba(31,111,106,.08); color: var(--teal-ink, #1f6f6a); flex-shrink: 0; }
+.events-day { font-size: .85rem; color: var(--ink-soft); }
+.events-time { font-size: .85rem; color: var(--ink-soft); }
+.events-effect { font-size: .88rem; color: var(--ink-soft); font-style: italic; }
+.events-damage { font-size: .88rem; color: var(--warn, #8a3a0a); }
+.events-repaired { font-size: .88rem; color: var(--teal-ink, #1f6f6a); }
+.events-count { margin-top: 8px; font-size: .82rem; }
+html.watch .events-card { border-color: rgba(233,214,168,.12); }
+html.watch .events-row { border-bottom-color: rgba(233,214,168,.08); }
+html.watch .events-kind { background: rgba(233,214,168,.08); color: var(--ink-soft); }
+html.watch .events-status { background: rgba(58,166,160,.1); color: var(--teal, #3aa6a0); }
+html.watch .events-damage { color: var(--warn-lt, #c97a3a); }
+html.watch .events-repaired { color: var(--teal, #3aa6a0); }
+

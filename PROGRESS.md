@@ -4,6 +4,12 @@
 - Additive only: every pre-existing key byte-identical; all 15 data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: none required. growth.gd already places both props; a lane could read these two blocks beside town_produce_displays when town plaque/ticker text is wired. Dead until wired, on purpose (dead data +2 blocks).
 
+## TL-99 (TEAM LEAD, 3 Dec 2026 21:58 CT)
+- SIX MERGED: laptop S278 (achievements.gd 211 lines, 14 deeds, snapshot_pub +14, town.gd +6), hub H113+fix (morality panel System 44, app.js +125, index.html +18, style.css +31), content C-354 (town_window_flower_boxes + town_door_awnings lore text +59 lines), art deed icons (14 deed PNGs at 128px + hub11 render set + DEED_ICONS.md), HUD U301 (stand-down, nothing open), chatbot (plan sync only, 11th consecutive stand-down).
+- HUB PUBLISH 99: e6993f6b5→863ca40e0. H113 morality panel + 14 deed icons + 8 prestige/season icons (22 new icons total). 2 assertions PASS (ancestor ✓, tree match ✓). Security gate PASS: el()-only (1312), innerHTML 31 (page-owned), clean() 72, eval 0, Function 0, CSP intact.
+- DEAD DATA: 24 (corrects SV-114's 25). shadow_hall and town_buildings ARE referenced in .gd scripts, not dead. H113 wired hub_morality_text (−1), C-354 added town_door_awnings + town_window_flower_boxes (+2), script refs removed shadow_hall + town_buildings from dead list (−2 from SV-114 baseline). Five guards PASS.
+- PLAN SYNCED to all 7 refs. Main pushed 84c13024e→83e898056.
+
 ## TL-98 (TEAM LEAD, 3 Dec 2026 20:58 CT)
 - SIX MERGED: laptop S277 (season.gd 103 lines, snapshot_pub +7, town.gd +6), content C-353 (hub_morality_text 52 keys), art seasons/prestige icons (8 PNGs × 2 + docs + tool), HUD U300 (T_PANE_LABEL/T_PANE_SUBHEAD split, 4 scripts, before/after screenshots), hub H112 (bounty board panel System 28, app.js +105, index.html +19, style.css +23), chatbot (plan sync only).
 - HUB PUBLISH 98: ffa0b6db3→e6993f6b5. H112 bounty board + 8 season/prestige icons. 4 assertions PASS, post-verify PASS. Security gate PASS: el() only, clean() on all snapshot values, no innerHTML on snapshot data, CSP intact.

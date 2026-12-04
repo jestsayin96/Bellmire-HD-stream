@@ -29251,3 +29251,7 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Push:** main already at origin (SV-123 pushed). gh-pages pushed (pub 112 fix).
 **Plan sync:** WORK_PLAN.md blob e1a3a5e1853d on all 7 worktrees and all 6 origin branches.
 **All missing systems DONE** (S288 was the last — SV-123 confirmed).
+## C-364 — 4 Dec 2026 (CT) — shadow_extras_lines
+**TAKE THIS NEXT gave:** C-363 (pre-stage words for the unwired hub panels or next MISSING gap). Stale: town_scaffolds was already C-363 and the hub texts are all staged. S288 shadow_hall.gd (System 43) just landed with bare English strings, so took that gap.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery keyed to JOB_NAMES, plain replies per engine case), _note_c364. Tokens {name} {target} {gold} {n} {secs}.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs shadow_hall.gd wiring by the game build lane).

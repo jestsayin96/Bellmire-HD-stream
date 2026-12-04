@@ -240,6 +240,8 @@
             <button role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
     <button type="button" role="tab" id="tab-starter" data-tab="starter" aria-controls="starter" aria-selected="false" tabindex="-1">Starter Kit</button>
     <button type="button" role="tab" id="tab-goldsinks" data-tab="goldsinks" aria-controls="goldsinks" aria-selected="false" tabindex="-1">Gold Sinks</button>
+    <button type="button" role="tab" id="tab-fishing"   data-tab="fishing"   aria-controls="fishing"   aria-selected="false" tabindex="-1">The Ford</button>
+    <button type="button" role="tab" id="tab-specialize" data-tab="specialize" aria-controls="specialize" aria-selected="false" tabindex="-1">Paths</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -461,8 +463,8 @@
       as literal text).
     -->
     <section class="panel" id="lore" role="tabpanel" aria-labelledby="tab-lore" tabindex="0">
-      <h2 class="title">Lore of the valley <small id="loreStamp"></small></h2>
-      <p class="eyebrow">What the town itself says</p>
+      <h2 class="title"><span id="loreTitle">Lore of the valley</span> <small id="loreStamp"></small></h2>
+      <p class="eyebrow" id="loreEyebrow">What the town itself says</p>
       <div class="chips" id="loreChips" role="tablist" aria-label="Pick a lore chapter"></div>
       <div class="lore" id="loreBody"></div>
       <p class="note" id="loreNote">Bundled from the town's own words - no live fetch, refreshed when the hub is republished.</p>
@@ -746,6 +748,24 @@
         <p id="goldsinksStatus" class="panel-note"></p>
       </header>
       <div id="goldsinksBody" class="panel-body"></div>
+    </section>
+
+                                <!-- H126: Fishing panel ("The Ford") — read-only display of river status, catch, species, records, ladder. -->
+    <section class="panel" id="fishing" role="tabpanel" aria-labelledby="tab-fishing" tabindex="0">
+      <header class="panel-head">
+        <h2>The Ford</h2>
+        <p id="fishingStatus" class="panel-note"></p>
+      </header>
+      <div id="fishingBody" class="panel-body"></div>
+    </section>
+
+                                <!-- H127: Specialize panel ("Paths of the Trade") — read-only display of hero specialization path, available paths, lock status. -->
+    <section class="panel" id="specialize" role="tabpanel" aria-labelledby="tab-specialize" tabindex="0">
+      <header class="panel-head">
+        <h2>Paths of the Trade</h2>
+        <p id="specializeStatus" class="panel-note"></p>
+      </header>
+      <div id="specializeBody" class="panel-body"></div>
     </section>
 
                                 <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->

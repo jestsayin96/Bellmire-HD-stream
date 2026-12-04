@@ -26409,5 +26409,65 @@
     "unpublished": "The hall has not reported in yet.",
     "aria_job": "Hall work: {job}"
   },
-  "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose."
+  "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose.",
+  "town_house_trim": {
+    "_note": "C-366 / town-first: town_house_trim = the four house-dressing props in growth.gd with no lines until now. staked_lot (_lot, S255: pegs, a paper line, cleared earth, timber on sleepers and a nail crate on a plot not yet built, every level). hanging_sign_lamp (_upgrade, level 3+ on the 6-step scale: a cloth sign in the district colour on a bracket and a lamp by the door). stone_plinth (_upgrade, level 4+: a stone footing round the back and sides, and a chimney). ridge_pennant (_upgrade, level 6: a pennant on the ridge). Each variant is tiers[] keyed to town_buildings.tier_levels 1/5/9. staked_lot has three tiers, hanging_sign_lamp and stone_plinth have two (tiers 5 and 9, they do not exist at tier 1), ridge_pennant has one (tier 9). Props are the same at every tier, so NO `see` key on purpose. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose.",
+    "staked_lot": {
+      "tiers": [
+        {
+          "name": "The Staked Plot",
+          "crier": "Four pegs and a bit of cord round bare earth. A heap of timber waits under a tarp.",
+          "plaque": "Plot taken."
+        },
+        {
+          "name": "The Marked Lot",
+          "crier": "Pegs driven true and a clean line strung. The timber is stacked off the ground.",
+          "plaque": "Line is true."
+        },
+        {
+          "name": "The Surveyed Lot",
+          "crier": "Pegs numbered, line taut, nails counted into a crate. The wrights start Monday.",
+          "plaque": "Surveyed and entered."
+        }
+      ]
+    },
+    "hanging_sign_lamp": {
+      "tiers": [
+        {
+          "name": "The Door Board",
+          "crier": "A painted board on a bracket and a lamp by the door. The paint is still wet.",
+          "plaque": "Open when lit."
+        },
+        {
+          "name": "The Shop Sign",
+          "crier": "A sign in the district colour swings over the door. The lamp has a glass now.",
+          "plaque": "Come in."
+        }
+      ]
+    },
+    "stone_plinth": {
+      "tiers": [
+        {
+          "name": "The Footing",
+          "crier": "Stone laid round the foot of the house, and a chimney on the roof. The damp stays out.",
+          "plaque": "Dry feet."
+        },
+        {
+          "name": "The Stone Sill",
+          "crier": "A squared stone sill, tight at every joint. The chimney draws clean.",
+          "plaque": "Built to stay."
+        }
+      ]
+    },
+    "ridge_pennant": {
+      "tiers": [
+        {
+          "name": "The Ridge Pennant",
+          "crier": "A pennant on the ridge of every roof, snapping in the wind. You can find the town from the road.",
+          "plaque": "Fly it straight."
+        }
+      ]
+    }
+  },
+  "_note_c366": "C-366: town_house_trim added (staked_lot, hanging_sign_lamp, stone_plinth, ridge_pennant for growth.gd props that had no lines). READ BY: nothing yet. Dead until wired, on purpose."
 }

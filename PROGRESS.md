@@ -29296,3 +29296,7 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) + 1 _gating = 25.
   5 guards PASS.
 **PROGRESS.md:** conflict-free append (+16/-0).
+## C-366 — 10:35 CT, 4 Dec 2026 — town_house_trim
+**TAKE THIS NEXT gave:** C-366 (pre-stage words for specialize, fishing, lore). Stale: hub_specialize_text, hub_fishing_text and hub_lore_text already exist. Took backlog 1 (town first): growth.gd dresses houses with staked lots, hanging signs, door lamps, stone plinths, chimneys and ridge pennants that had no lines.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** town_house_trim (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2, ridge_pennant 1; name/crier/plaque, no `see`), _note_c366.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (growth.gd could wire it like town_scaffolds).

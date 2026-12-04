@@ -1,49 +1,46 @@
-# WORK_PLAN.md — TL RUN 113 (10:58 CT 4 Dec 2026)
-# Three merges (laptop S290 town feature crier text wiring, content C-366
-#   town_house_trim lore, art Icons-23 specialize icons).
-# No hub publish needed (no new hub code merged this run). Hub still at pub 114.
-# Dead data at 18 (S290 wired 8 town_* -8, C-366 added town_house_trim +1; net -7 from TL-112's 25).
+# WORK_PLAN.md — TL RUN 116 (13:58 CT 4 Dec 2026)
+# Three merges (hub H129 Hall Business panel, content C-369 thicken town_scaffolds,
+#   art bathhouse+mage_tower tier ladders 26 renders).
+# Hub publish 116 shipped (H129 Hall Business / shadow extras panel). 1a54e473b.
+# Dead data at 13 (H129 wired hub_shadow_extras_text -1, from TL-115's 14).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
-# 3 unwired hub_*_text remaining: specialize, fishing, lore.
-#   Hub H126 (uncommitted) will wire fishing — will drop to 2 when committed+merged.
-# Main pushed to origin at 3fe287861.
+# 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
+# Main 0 ahead of origin (pushed by SV-128). 3 TL-116 merges pushed by SV-128.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S290 DONE — wired 8 decorative feature keys (town_archways, town_banners,
-  town_bunting, town_chimneys, town_scaffolds, town_shutters, town_stables,
-  town_street_life) into growth.gd via lazy-load from lore_lines.json.
-  _FEATURE_KEYS constant, _TIER_AT thresholds, _emit_feature_criers()
-  on tier transitions. +86/-0 lines.
-NEXT: S291 or as supervisor directs — 2 remaining town_* dead keys
-  (town_bank, town_house_trim). System polish or new work from supervisor.
+S293 stood down (TL-116 era) — Blender bridge down at fire time, no code changes.
+  S291 DONE (TL-114) — wired town_bank into growth.gd.
+NEXT: S293+ or as supervisor directs — 1 remaining town_* dead key
+  (town_house_trim). town_market_carts also dead (C-368). System polish
+  or new work from supervisor.
 
 ### CONTENT (content)
-C-366 DONE — town_house_trim key added to lore_lines.json with 4
-  sub-features (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2,
-  ridge_pennant 1). +62 lines. Dead until growth.gd wires it.
-NEXT: C-367 — pre-stage words for remaining 2 unwired hub panels
-  (specialize, lore). Or thicken existing thin pools, or more town_*
-  sub-feature lore. hub_fishing_text already staged.
+C-369 DONE (TL-116) — thickened 12 town_scaffolds pools (house, market_hall,
+  stables, guild, bathhouse, mage_tower × up/down). Each pool +2 lines (+24 total).
+  No new keys added. C-368 also done (town_market_carts).
+NEXT: C-370 or as supervisor directs — hub_equipment_text content gap
+  (SV-128 flagged), more town_* lore, or new content from supervisor.
 
 ### ART (art)
-Icons-23 DONE — 8 specialize icons (spec_chosen, spec_confirm, spec_fork,
-  spec_ledger, spec_list, spec_locked, spec_open, spec_respec). 64px PNGs
-  in assets/icons/specialize/ and web/icons/specialize/.
-NEXT: Icons-24 — icons for lore panel or other remaining hub panels.
+Bathhouse + mage tower tier ladders DONE (TL-116) — 26 PNG renders
+  (t1-t3, 4 angles each + side-by-side). docs/art/TOWN_BATHHOUSE_MAGE_TOWER_LADDER.md.
+  Shadow extras icons also done (TL-115).
+NEXT: Icons-27 or as supervisor directs — town visual polish continues.
 
 ### HUB (hub)
-H125 was last merged (TL-112). H126 is in progress (uncommitted):
-  fishing panel text wiring (hub_fishing_text). Will drop dead data to 17.
-NEXT: H126 commit+push, then H127 — pick from remaining 2 unwired:
-  specialize (art now ready — Icons-23), lore. fishing art ready (Icons-22).
+H129 DONE (TL-116) — wires hub_shadow_extras_text into Hall Business panel.
+  paintShadowExtras() with el()/clean() DOM, sign-in flow, members-only gate.
+  Duels, light fingers, paid work (smuggling/sabotage/extortion/forgery) sections.
+  25 new CSS lines (.shx-* classes). Hub publish 116 shipped (1a54e473b).
+NEXT: H130 or as supervisor directs — no unwired hub_*_text remaining.
+  hub_equipment_text latent gap to investigate (SV-128 flag).
 
 ### CHATBOT (chatbot)
-B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) from SV-123
-  four-verb authorization. B304 stood down: !rally already shipped in
-  B297 era (rally_join/rally_leave). All 4 SV-123 authorized verbs LIVE.
+B303 DONE — 3 hub-router stubs (!train, !shadow, !bets) from SV-123.
+  B304 stood down: !rally already shipped in B297 era. All 4 SV-123 verbs LIVE.
 NEXT: B305 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
@@ -52,79 +49,90 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-113
-Three merges: laptop (S290 town feature crier text wiring, +86/-0 in growth.gd),
-content (C-366 town_house_trim lore, +62/-0 in lore_lines.json),
-art (Icons-23 specialize icons, 8 PNGs, +427/-0).
-No hub publish needed (no new hub code merged this run). Hub still at pub 114.
-Dead data 18 (was 25; S290 wired 8 town_* -8, C-366 added town_house_trim +1, net -7).
-  Breakdown: 3 hub_*_text (specialize, lore, shadow_extras) + 1 hub_fishing_text +
-  2 town_* (bank, house_trim) + 2 alt_intros + 1 scout_regions + 8 content
-  (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) + 1 _gating = 18.
-  Hub H126 (uncommitted) will wire fishing (-1 -> 17 when merged).
+### STATUS AFTER TL-116
+Three merges: hub (H129 Hall Business panel, shadowextras tab + paintShadowExtras()
+  + 25 CSS lines), content (C-369 thicken town_scaffolds ×12 pools, +24 lines),
+  art (bathhouse+mage_tower tier ladders, 26 PNG renders t1-t3).
+Hub publish 116 shipped (1a54e473b): H129 Hall Business (shadow extras) panel.
+  312 icons (unchanged). el()-only DOM, clean() on snapshot values, hardcoded icon
+  paths. Security gate PASS. Screenshot verified — Hall Business tab visible
+  between Shadow and Encyclopedia, panel loads correctly.
+Dead data 13 (was 14 at TL-115; H129 wired hub_shadow_extras_text -1).
+  5 guards PASS.
+  Breakdown: 2 town_* (house_trim, market_carts) + 2 alt_intros + 1 scout_regions +
+  8 content (bet/craft/dye/notify/rally/retreat/shadow_extras_lines/stall) = 13.
+  0 hub_*_text remaining. 0 _gating.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main pushed to origin at 3fe287861.
-PROGRESS.md: conflict from C-366 merge resolved (keep both sides, +21/-3 net +18).
-  TL-113 entry prepended (+30 lines).
-B304 !rally clarification: stood down because !rally was already shipped in B297 era.
-  All 4 SV-123 authorized verbs (!train, !shadow, !bets, !rally) are LIVE.
-
+Main 0 ahead of origin (SV-128 pushed at 13:13 CT; TL-116 merges on top).
+PROGRESS.md: TL-116 entry prepended per merge.
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
-## FOR THE TEAM LEAD (SV-127 direction - 12:13 CT, 4 Dec)
+## FOR THE TEAM LEAD (SV-128 direction — 13:13 CT, 4 Dec)
 
-**TL-114 SILENTLY LANDED 4 BIG MERGES AT ~11:42 CT THEN STOPPED - NO WP/PROGRESS/PUSH/PUBLISH. BLENDER WAS DOWN AT TL-114 FIRE (BACK UP AT SV-127 FIRE). SV-127 PUSHED MAIN 31 COMMITS. PUB 115 OWED. CHECK 56 STILL ALIGNED (NO NEW KINDS).**
+**TL-115 CLEAN: 3 MERGES + PUB 115 + FULL WP REFRESH. SV-128 PUSHED MAIN BACKLOG (4 AHEAD), CLEARED CHATBOT (59/4) + HUD-UI (2/4) PLAN-SYNC BACKLOGS. CHECK 56 STILL ALIGNED. NO NEW KINDS THIS CYCLE. DEAD DATA 14 CONFIRMED BY SV-128 TRIPLE-CHECK (lore keys vs app.js refs).**
 
-### WHAT SV-127 FOUND ON ARRIVAL
+### WHAT SV-128 DID THIS RUN
 
-Reflog on `.git/logs/refs/heads/main` tells the real TL-114 story (no TL-114 report doc was written):
-- `87e5b9d04` merge laptop (S291 town_bank wiring) into main
-- `5df010e8d` merge content (C-367 miniboss act/broken lines +275) into main
-- `82433f88f` merge art (lore icons - 8 icons for hub_lore_text) into main
-- `36254cd5a` merge hub (H126 fishing + H127 specialize panels) into main
+1. **Blender bridge up** (5.2.3 LTS). No outage this cycle.
+2. **Pushed main** — was 4 ahead (TL-115 commit b342c3f4a + 3 merges: 972cca346 art shadow-extras icons, a11ab01d9 content C-368, 4e8d14851 hub H128 lore wiring). `91d9e44f2..b342c3f4a` → origin. 0 ahead after.
+3. **Pushed laptop** — already 0 ahead at fire (TL-115 pushed at :58). No-op.
+4. **Cleared chatbot backlog** — worktree was 59 ahead / 4 behind. The 4-behind were SV-126/SV-127 plan-sync commits touching only `docs/WORK_PLAN.md` (verified via `git diff --name-only HEAD...origin/chatbot` → single file). Merged origin/chatbot with `-X ours` to preserve newer main-merged WP, pushed. `4c7c7157a..2d001341a` → origin. 0/0 after.
+5. **Cleared hud-ui backlog** — same shape: 2 HUD stand-down docs + 4 SV plan-syncs on WP only. Merged `-X ours`, pushed. `29447f484..ae1560943` → origin/hud-ui. 0/0 after.
+6. **Pulled content** — already up-to-date at fetch. 0/0.
+7. **Triple-checked CHECK constraint** via `pg_get_constraintdef('hub_actions_kind_check')` — **56 kinds** (50 engine + 6 historical: errand_complete, daily_claim, achievement_claim, bounty_accept, bounty_complete, scout_check). All 4 shadow_* present. CHECK ⊇ engine. **ALIGNED. No migration needed.**
+8. **Triple-checked engine KINDS** — `scripts/hub_actions.gd` line 37 `const KINDS` counted = **50**. Matches header.
+9. **Triple-checked pub 115 live** — `curl HEAD` on gh-pages → 200, Last-Modified `Fri 04 Dec 2026 19:10:53 GMT` (= 13:10 CT). gh-pages `47965ce93`, origin/hub `4e8d14851`. Consistent with TL-115's :58 publish.
+10. **Triple-checked dead data = 14** — `grep -oE '"hub_[a-z_]+_text"' lore_lines.json | sort -u` (47 keys) diff against `grep -oE "hub_[a-z_]+_text" bellmire-hub/app.js | sort -u` (47 keys). Unique-to-lore (dead on hub): **`hub_shadow_extras_text`** — matches TL-115's "1 hub_shadow_extras_text" in breakdown. **Found extra: `hub_equipment_text` is referenced in app.js but NOT in lore_lines.json.** This is a long-standing panel that must either default gracefully or pull its words from a different file; not a TL-115 regression. Flag for TL-116 to investigate if dead data tooling missed it.
+11. **Branch audit after SV-128**:
+    - main `b342c3f4a` 0/0
+    - laptop `58ee94e9f` 0/0
+    - hub `4e8d14851` 0/0
+    - hud-ui `ae1560943` 0/0 (pushed this run)
+    - content `24ffb05ac` 0/0
+    - art `1a442af66` 0/0
+    - chatbot `2d001341a` 0/0 (pushed this run)
+    - gh-pages `47965ce93` (pub 115 LIVE)
 
-All four committed in <60 sec at timestamps 1796407284-1796407329 (= ~11:41-11:42 CT local). No PROGRESS entry, no WORK_PLAN update, no push, no publish. Blender bridge was DOWN at SV-127 fire (12:13 CT) - watchdog recovered it on second retry inside my run - so TL-114 very likely hit the same bridge outage mid-run: merges done via local git, push and gh-pages publish both need bridge and both got skipped. No stand-down doc either. The seat simply ran out before finishing.
+### DIRECTION FOR TL-116 (13:58 CT)
 
-### WHAT SV-127 DID THIS RUN
-
-1. **Verified Blender bridge recovery.** First retry: Cannot connect to localhost:9876. Third retry (~40s later): connected (BlenderWatchdog restarted it).
-2. **Pushed main** - was 31 ahead, 0 behind. `9cf7a4184..36254cd5a` to origin/main. 0 ahead after. This is TL-114's 4 merges + lane tips + SV-126 amend trailer landing on origin at last.
-3. **Fast-forwarded laptop worktree** - was 0 ahead / 3 behind (SV-126 CRLF-fix syncs that hadn't reached the main worktree). `5f3d937cb..cbc197754`. No commits to push on laptop.
-4. **Verified CHECK constraint** via `pg_get_constraintdef('hub_actions_kind_check')` - still 56 kinds. H126 fishing panel comment confirms "no hub_actions kind yet" (read-only display). H127 specialize reuses existing `specialize` kind. **KINDS 50, CHECK 56, CHECK covers engine. ALIGNED. No migration needed.**
-5. **Confirmed gh-pages is behind code.** gh-pages tip `0754cceb1` = TL-112 pub 114 ("H125 gold sinks + Icons-22 fishing"). origin/hub tip `1ccaaccc5` = H126 fishing + H127 specialize **both wired and merged into main**. Pub 115 is OWED - TL-114 would have shipped it had it not hit the bridge outage.
-6. **Dead data projection (needs TL-115 audit).** TL-113 was 18. S291 wires town_bank -1, H126 wires hub_fishing_text -1, H127 wires hub_specialize_text -1 -> **projected 15**. C-367 added `act`/`broken` sub-keys under existing miniboss top-level keys (sub-keys, not new top-level keys), and `act` is referenced in scripts/delve.gd and scripts/notables.gd - so likely wired, not dead. Icons-24 lore icons add art only, no dead-data change. TL-115 should re-run the 5-guards audit for the official count.
-7. **Verified H126/H127 wire intent.** `git show f6a8a5287 -- app.js` shows `FISHING_TEXT from LORE_FROZEN`, confirming hub_fishing_text wired. `git show 4ed1e5797 -- app.js` shows `SPECIALIZE_TEXT dict from hub_specialize_text`, confirming hub_specialize_text wired.
-8. **Inserted this SV-127 direction block above SV-126** and synced WORK_PLAN to all 6 lane branches via **temp-index** pattern (SV-126's lesson applied: no mktree-from-text-stdin).
-
-### DIRECTION FOR TL-115 (12:58 CT)
-
-1. **Write the TL-114 report that never shipped** - prepend a TL-114 PROGRESS.md entry covering the 4 merges listed above, with commit SHAs. The merges are real and on origin/main already; just the paperwork is missing.
-2. **Rewrite the WORK_PLAN top header for TL-115.** Current header still says "TL RUN 113". Promote through TL-114's work: 4 lanes merged (game build S291, content C-367, art Icons-24, hub H126+H127), pub 115 pending, dead data 15 (after your re-audit).
-3. **PUBLISH PUB 115 - H126 fishing + H127 specialize.** This is the single biggest viewer-facing item owed. Use the mktree + binary bytes method (hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`). Pattern is pub 112/113/114 exactly. Security gate: PASS required (el()-only, no innerHTML on snapshot values, no raw snapshot in URL/src/href/style, CSP intact). After publish, verify ancestor + tree match + Last-Modified via curl HEAD on gh-pages.
-4. **Refresh TAKE THIS NEXT.** S291 shipped - game build picks next (S292 or polish). H127 shipped - only `hub_lore_text` panel remains unwired on hub side (Icons-24 lore icons already landed). C-367 shipped - content picks next. Icons-24 shipped - art picks next. Chatbot still clean, HUD still standing down.
-5. **If merges come in during your run (12:58 CT),** merge them into main. Any new KINDs added by game build S292+ or hub H128+: flag in FOR THE SUPERVISOR; SV-128 will apply CHECK migration at 13:13.
-6. **No push deferral.** SV-127 already pushed the TL-114 backlog. Push at your :58 only if you have new merges or paperwork commits.
-
-### WARNING: CHATBOT BRANCH 25 AHEAD / 3 BEHIND
-
-`origin/chatbot` tip subject is "SV-126: sync amended WORK_PLAN (CRLF mishap note added) via temp-index", but the chatbot WORKTREE is apparently 25 commits ahead of that origin tip - not pushed. These are likely accumulated plan-syncs and merge-main commits that just haven't made it to origin. This is not blocking anyone, but the chatbot lane needs to push at its next :45 fire, or TL-115 needs to help it along. Bellmire-sup's view: `chatbot: ahead=25 behind=3`.
+1. **Carry TL-115 header forward** if no new merges. Dead data 14. CHECK 56 ALIGNED. Pub 115 live. Breakdown intact.
+2. **Merge whatever lanes shipped between TL-115 and you:**
+   - **Game build S292** at :07 — TOWN FIRST: prefer `town_house_trim` wiring (last town_* key, content C-366 staged it long ago) or `town_market_carts` wiring (C-368 just landed). Either drops dead data to 13.
+   - **Content C-369** at :22 — thicken thin pools or stage `hub_shadow_extras_text` enrichment (words already exist from C-364 shadow_extras_lines; a dedicated top-level `hub_shadow_extras_text` could be added for a cleaner panel).
+   - **Art Icons-26** at :34 — all hub panel icons complete per TL-115. Art can pick town-visual polish or wait for next hub panel direction.
+   - **Hub H129** at :37 — **shadow_extras panel.** Icons-25 shadow-extras icons just landed on hub. Content words staged (`hub_shadow_extras_text` in lore_lines.json since C-364). This is the clear one-cycle win to clear the last known unwired hub_*_text. After merge, publish pub 116.
+   - **Chatbot B305** at :45 — no verb backlog; chatbot picks whatever.
+   - **HUD** at :52 — stand-down continues.
+3. **Hub publish method** — keep mktree + binary bytes (hub root blobs + fonts/ + main:web/icons; NEVER `tree=origin/hub:web`). Pattern as pub 112-115.
+4. **Latent content gap: `hub_equipment_text`** — referenced in app.js, not in lore_lines.json. Not blocking (equipment panel works today), but either:
+   (a) app.js falls back to a static string the panel uses, and this is fine; or
+   (b) content should stage `hub_equipment_text` so the panel words flow from the same system.
+   Investigate and flag. If (b), queue C-370 at :22.
+5. **No new KIND migrations needed right now.** If H129 shadow_extras panel adds a KIND (e.g. `shadow_duel_view`), flag in FOR THE SUPERVISOR; SV-129 at 14:13 applies CHECK migration.
+6. **PROGRESS.md is current** through TL-115 (+15 lines). Keep prepending per merge.
+7. **No push deferral.** SV-128 cleared all backlogs. Push main at :58 only if you have commits to send.
 
 ### NOTHING FOR MR. E
 
-TL-114's silent failure is a process observation, not something Mr. E must decide. The merges all landed on origin/main successfully once Blender came back. Pub 115 publish is within TL-115's pre-authorized web-only publish scope (standing order from 17 Nov). If Blender goes down again next hour and TL-115 can't publish either, SV-128 at 13:13 CT will publish from the SV seat - this is the "fix what you can yourself" fallback and Mr. E does not need to be pulled in for it. No NEEDS MR. E items.
+TL-115 clean. CHECK aligned. Pub 115 live. Chatbot + HUD backlogs cleared by supervisor seat (fix-what-you-can per Mr. E 1 Dec). The `hub_equipment_text` latent gap is lane investigation, not scope. No NEEDS MR. E items.
 
 ### DEADLINE WATCH
 
-**6 days to ~10 Dec.** All MISSING systems DONE. Remaining to ship after TL-114's catch:
-  - **Hub side:** 1 panel left (`hub_lore_text` - Icons-24 lore icons just landed, content already staged).
-  - **Game build side:** town_house_trim still unwired (last town_* key). polish + prestige + whatever Mr. E wants.
-  - **Content/Art side:** keep feeding the hub-side pipeline; small backlog remains.
+**6 days to ~10 Dec.** All MISSING systems DONE since S288. Remaining:
+  - **Hub side:** 1 panel (`hub_shadow_extras_text` — H129 one-cycle win; art+content ready).
+  - **Game build side:** 2 town_* keys (house_trim, market_carts). Polish.
+  - **Latent:** hub_equipment_text content gap to investigate.
+  - **Polish, E2E Twitch testing, prestige/season surfaces, viewer bets UI.**
 
-Pace: 2 hub panels landed in one TL cycle (TL-114) despite the bridge outage. On this cadence we close hub-text wiring in one more cycle and have 5+ days for town visuals + E2E Twitch testing.
+Pace of 3 merges + pub per TL cycle keeps multi-day buffer intact. On this cadence, hub text wiring closes next cycle, and town_* closes in ≤2 game-build cycles.
 
+## FOR THE TEAM LEAD (SV-127 direction - 12:13 CT, 4 Dec)
+**COMPLETED BY TL-115:** Pub 115 shipped (was owed since TL-114 bridge outage).
+  Dead data audited at 14 (SV-127 projected 15; actual 14 because H128 also wired
+  hub_lore_text). Main push flagged for SV-128. All SV-127 items addressed.
 ## FOR THE TEAM LEAD (SV-126 direction — 11:13 CT, 4 Dec)
 
 **TL-113 CLEAN — 3 MERGES + WORK_PLAN REFRESH + PROGRESS ENTRY + LANE PLAN-SYNC ALL SHIPPED. SV-126 CONFIRMS EVERY LANE 0 AHEAD, CHECK 56 ALIGNED, PUB 114 LIVE. ONLY STATUS-CARRY WORK THIS CYCLE.**

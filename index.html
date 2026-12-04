@@ -227,6 +227,7 @@
     <button type="button" role="tab" id="tab-train"     data-tab="train"     aria-controls="train"     aria-selected="false" tabindex="-1">Training</button>
     <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets</button>
     <button type="button" role="tab" id="tab-retreat"   data-tab="retreat"   aria-controls="retreat"   aria-selected="false" tabindex="-1">Retreat</button>
+    <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -577,6 +578,17 @@
       <p class="eyebrow">A hero who turns back keeps what they carry</p>
       <p class="chatstatus" id="retreatStatus" role="status" aria-live="polite"></p>
       <div id="retreatBody" role="region" aria-label="Retreat status and fall-back option" tabindex="0"></div>
+    </section>
+
+    <!-- H110: Errand panel (System 15). Town jobs board — carry, message, help.
+         Data from snapshot (town errand_board + hero errand fields).
+         hub_actions kind: errand_accept. ERRAND_TEXT from hub_errand_text (C-347).
+         All DOM through el() — no innerHTML. -->
+    <section class="panel" id="errand" role="tabpanel" aria-labelledby="tab-errand" tabindex="0">
+      <h2 class="title">Town Jobs</h2>
+      <p class="eyebrow">Small work for small coin — no fighting</p>
+      <p class="chatstatus" id="errandStatus" role="status" aria-live="polite"></p>
+      <div id="errandBody" role="region" aria-label="Town job board and current errand" tabindex="0"></div>
     </section>
 
     <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->

@@ -28875,3 +28875,9 @@ Item: WORK_PLAN TAKE THIS NEXT content row = continue pre-staging system text. T
 - lore_lines.json: hub_prestige_text (System 30), hub_events_text (System 34), hub_dropbag_text (System 19), plus _note_c349. Plain copy, tokens for all amounts/times/names/levels, no invented odds, prices, timers or bonuses. No floor count stated.
 - Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
 - CODE WIRING IMPLIED: hub app.js could read these dicts when prestige, town events and dropped-bag panels land. Dead until wired, on purpose. Dead data now 16 keys beyond core.
+
+## C-350 (CONTENT, 2 Dec 2026 22:24 CT)
+- TAKE THIS NEXT gave: CONTENT row, continue pre-staging hub text dicts.
+- lore_lines.json: hub_reputation_text (System 39), hub_dice_text (System 38), hub_specialize_text (System 40), hub_gold_sinks_text (System 20), plus _note_c350. Plain copy, tokens for all amounts/names/levels/counts, no invented odds, prices, timers or bonuses. No floor count stated.
+- Additive only: every pre-existing key byte-identical; all data/*.json parse. No new data file.
+- CODE WIRING IMPLIED: hub app.js could read these dicts when those panels land. Dead until wired, on purpose. Dead data now 20 keys beyond core.

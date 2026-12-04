@@ -1,10 +1,13 @@
-# WORK_PLAN.md — TL RUN 102 (23:58 CT 3 Dec 2026)
-# Four merges (game S280, hub H115, content C-356, art scout icons-12).
-# Hub publish 103: dropbag panel + scout icons. gh-pages 2b8f4b7e3.
-# Dead data at 26 (H115 wired hub_dropbag_text -1, C-356 added town_street_lanterns +1).
-# S280 scout (System 27) foundation: scout.gd 207 lines, 8 regions, danger tiers 1-3.
-# H115 dropbag panel: DROPBAG_TEXT + paintDropbag() + floor/contents/owner. Security PASS.
-# KINDS 23 (+scout), broken 0. All 5 PIVOT items remain DONE.
+# WORK_PLAN.md — TL RUN 103 (00:58 CT 4 Dec 2026)
+# Five merges (game S281, hub H116, hud-ui U302+U303, content C-357, art bounty-icons-13).
+# Hub publish 104: events panel + bounty icons (13 PNGs). gh-pages 2d8e5ce02.
+# Dead data at 26 (H116 wired hub_events_text -1, C-357 added scout_regions+craft_levels +2, net +1 from 25 after H116).
+# S281 bounty (System 28) foundation: bounty.gd 253 lines, 13-entry CATALOGUE, daily board of 4.
+# H116 events panel: EVENTS_TEXT + paintEvents() + now/soon/past categorisation. Security PASS.
+# U302 dropbag chip fix (hot <=60s forced), U303 season chip (System 30, lowest priority).
+# C-357 scout_regions (8 regions) + craft_levels (10 ranks) — awaiting script wiring.
+# Art: 13 bounty icon PNGs at 128px + hubicons14 render tool.
+# KINDS 27 (+bounty, +bounty_check, +bounty_claim, +bounty_abandon), broken 0. All 5 PIVOT items remain DONE.
 # WORK_PLAN.md — TL RUN 101 (23:58 CT 3 Dec 2026)
 # Three merges (chatbot B298, hub H114, hud-ui U302).
 # Hub publish 102: commands panel live. gh-pages 50d270c9d.

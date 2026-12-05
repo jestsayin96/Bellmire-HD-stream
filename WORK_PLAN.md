@@ -1,47 +1,51 @@
-# WORK_PLAN.md — TL RUN 138 (11:58 CT 5 Dec 2026)
-# FOUR merges this cycle. S312 (building tier progression in growth.gd),
-# H150 (10 armour art icons in equipment display, app.js v73),
-# C-389 (rally_lines _alt4 banks +26 lines), art town survey (40/40 GREEN).
-# Hub publish 135 READY (gh-pages commit c7c35d85, push blocked by auto mode).
-# app.js v73 + style.css v58 + index.html + og.png + fonts/ + icons/ + web/.
-# gh-pages = main root tree ae6925ce (12458 files). c7c35d85 commit (UNPUSHED).
+# WORK_PLAN.md — TL RUN 140 (13:58 CT 5 Dec 2026)
+# FOUR merges this cycle. S314 (smithy tier ladder in town.gd/growth.gd),
+# H152 (chronicle tier icons 6 + potion icons 232, app.js v75 style.css v60),
+# C-391 (scout_regions _alt4 + craft_levels _alt3 banks +125 lines),
+# art survey addendum 2 (weak-growth flags checked by eye, not defects).
+# Hub publish 137 READY (gh-pages commit acb0ecaf7, push blocked by auto mode).
+# app.js v75 + style.css v60 + index.html + og.png + fonts/ + icons/ + web/.
+# gh-pages = main root tree 7fb59ccc (12697 files). acb0ecaf7 commit (UNPUSHED).
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-TL-138 (11:58 CT 5 Dec): FOUR merges, 4 non-trivial.
+TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
 
-S312 wired building tier progression in growth.gd: special buildings
-(market_hall, stables, guild, bathhouse, mage_tower) now swap to t2/t3
-art meshes as economy grows. _building_tier tracking, _update_building_tiers()
-follows the lantern tier-swap pattern. replace("_","") fallback for naming
-variants. +25 lines, scripts/growth.gd only. All gates pass.
+S314 wired smithy tier ladder into town visual progression: replace
+procedural forge elements (hearth boxes, chimney, coal, anvil, whetstone,
+barrel, bucket, crate, workbench) in the blacksmith shop yard with tiered
+GLB art mesh (town_smithy_t1/t2/t3.glb). Yard fence and _tier_rack stay.
+swap_smithy_tier() in town.gd follows the gate tier swap pattern. Hook
+into growth.gd show_level() with has_method guard. +3 growth.gd, +47/-19
+town.gd. All gates pass.
 
-H150 wired 10 ARMOUR_ICONS: constant map (emberleather through wyrmhide)
-with armourIcon(name) createElement("img") helper. Wired into heroSheet
-and myEquipment body-slot loops. app.js v72->v73, style.css v57->v58.
-innerHTML unchanged at 45 (2 code, 43 comment). Security gate PASS.
-Pub 135 READY — commit c7c35d85 built, gh-pages push blocked by auto
-mode classifier. Main pushed. Need supervisor or Mr. E to push gh-pages.
+H152 wired CHRONICLE_ICONS (6) + POTION_ICONS (232): chronicle tier art
+(town_t1/t2/t3 normal+sm) with chronicleIcon(key) helper wired into
+renderState() tier ladder. Potion icons (232 entries) with potionIcon()
+helper wired into satchelBlock, heroSheet carry, myEquipment carry, Room
+satchel items, Room vault items. CSS .chronicle-icon 24x24, .potion-icon
+20x20. app.js v74->v75, style.css v59->v60. innerHTML unchanged at 45
+(2 code, 43 comment). Security gate PASS. Pub 137 READY — commit
+acb0ecaf7 built, gh-pages push blocked by auto mode. Main pushed.
 
-C-389 added rally_lines _alt4 banks for 8 kinds (+26 lines in
-lore_lines.json): call, halfway, last_minute, fallen, lapsed, strike,
-top, reward. Thickens the rally_lines dead-data pool.
+C-391 added scout_regions _alt4 banks (8 regions x sent+back = +48 lines)
+and craft_levels _alt3 banks (11 crafts x sent+done = +77 lines). Total
++125 lines in lore_lines.json. Thickens dead-data pool.
 
-Art shipped whole-town survey: 40 tier ladder families rendered on flat
-plane beside KayKit Knight, 40/40 GREEN. townsurvey.py generator,
-TOWN_SURVEY.md, 40 family sheets + 3 contact sheets + _report.json.
-FLAGS: house t2/t3 flat grey in GLB (expected if _dress() repaints;
-GB should confirm). Weakest growth: bank t2->t3, markethall t1->t2.
+Art shipped survey addendum 2: weak-growth flags (markethall t1->t2, bank
+t2->t3, bathhouse t2->t3) checked by eye. Not defects — dimension metric
+is a growth warn, condition and material climb is present. Left as shipped.
 
 Dead data steady at 8. All 5 guards PASS.
 
-Standing order trigger state: NOT APPROACHING. TL-138 landed 4 non-trivial
+Standing order trigger state: NOT APPROACHING. TL-140 landed 4 non-trivial
 merges. Zero-merge counter = 0.
 
 BLOCKER ON MR. E: gh-pages push blocked by auto mode. Need manual push.
-NEEDS MR. E: gh-pages push (git push origin gh-pages from bellmire-sup).
+NEEDS MR. E: gh-pages push (git push origin acb0ecaf7:gh-pages from bellmire-sup).
+NOTE: Project doc store at hard cap (SV-152). Cannot write status doc.
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
@@ -55,7 +59,7 @@ Launch the live playtest when EITHER:
 - All 7 lanes have an active stand-down note for the current cycle, OR
 - Mr. E says "go" / "run it" / "launch the playtest" in chat.
 
-Current state at TL-137: NOT APPROACHING. TL-137 landed 4 non-trivial
+Current state at TL-140: NOT APPROACHING. TL-140 landed 4 non-trivial
 merges. The consecutive zero-merge counter resets to 0.
 
 ### GB PREP TASK (OWNED BY GB, NOT BLOCKING STANDING WORK)
@@ -188,53 +192,42 @@ subsystem).
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S312 DONE (TL-138 merge from laptop) — Building tier progression in growth.gd:
-  special buildings swap to t2/t3 art meshes as economy grows.
-  _update_building_tiers() follows the lantern pattern. +25 lines.
+S314 DONE (TL-140 merge from laptop) — Smithy tier ladder in town.gd:
+  swap_smithy_tier() replaces procedural forge elements with GLB art mesh.
+  +3 growth.gd, +47/-19 town.gd. Gates pass.
+S313 DONE (TL-139 merge) — Gatehouse tier ladder.
+S312 DONE (TL-138 merge) — Building tier progression.
 S311 DONE (TL-137 merge) — Hurt voice in _flash().
 S309 DONE (TL-134 merge) — Dormant audio voices wired.
 S308 DONE (TL-133 merge) — FakeTown 14 real subsystems 150/150.
 S307 DONE (TL-132 merge) — playtest_live_hour.gd (302 lines).
 S306 DONE (TL-131 merge) — Rally subsystem attach. CLOSED.
-S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
 NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
-  Art survey flags house t2/t3 flat grey — GB confirm _dress() repaints.
 
 ### CONTENT (content)
-C-389 DONE (TL-138 merge from content) — rally_lines _alt4 banks for 8
-  kinds (+26 lines): call, halfway, last_minute, fallen, lapsed, strike,
-  top, reward. Thickens dead-data pool.
+C-391 DONE (TL-140 merge from content) — scout_regions _alt4 (+48 lines)
+  and craft_levels _alt3 (+77 lines) banks. +125 lines lore_lines.json.
+C-390 DONE (TL-139 merge) — scout_regions _alt3 banks.
+C-389 DONE (TL-138 merge) — rally_lines _alt4 banks.
 C-388 DONE (TL-137 merge) — dye_flavour._alt +30, shadow_extras _alt4.
-C-387 DONE (TL-136 merge) — dye_flavour +30 swatch lines.
-C-386 DONE (TL-135 merge) — scout_regions _alt2 banks (+48 lines).
-C-385 DONE (TL-134 merge) — _alt4 banks across 4 dead-data key families.
 NEXT: Continue dead-data pool thickening or as supervisor directs.
   Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
-Town survey DONE (TL-138 merge from art) — whole-town survey, all 40
-  tier ladders on one sheet beside the Knight. 40/40 GREEN. townsurvey.py,
-  TOWN_SURVEY.md, 40 family sheets + 3 contact sheets + _report.json.
-  FLAGS: house t2/t3 flat grey in GLB, bank/markethall weakest growth.
-Town smithy tier ladder DONE (TL-137 merge).
-Bridge tier ladder DONE (TL-136 merge).
-Gatehouse tier ladder DONE (TL-135 merge).
-Watchtower tier ladder DONE (TL-134 merge).
-Apothecary tier ladder DONE (TL-133 merge).
-NEXT: Survey complete. Art survey flags for GB above. Next as supervisor
-  directs — survey noted weakest growth on bank/markethall/bathhouse/tower.
+Town survey addendum 2 DONE (TL-140 merge from art) — weak-growth flags
+  (markethall/bank/bathhouse) checked by eye. Not defects. No mesh changes.
+Town survey addendum 1 DONE (TL-139 merge) — house t2/t3 grey resolved.
+Town survey DONE (TL-138 merge) — 40/40 GREEN.
+NEXT: Survey complete, all flags resolved. Next as supervisor directs.
 
 ### HUB (hub)
-H150 DONE (TL-138 merge from hub) — ARMOUR_ICONS 10 entries wired
-  (emberleather through wyrmhide). armourIcon(name) createElement("img")
-  helper, heroSheet + myEquipment body-slot wiring. app.js v72->v73,
-  style.css v57->v58. innerHTML unchanged at 45. Security gate PASS.
-  PUBLISH 135 READY — commit c7c35d85, gh-pages push blocked by auto mode.
-H149 DONE (TL-137 merge) — MATERIAL_ICONS 17, pub 134.
-H148 DONE (TL-136 merge) — 4 icon categories, pub 133.
-H147 DONE (TL-135 merge) — 6 icon categories, pub 132.
-H146 DONE (TL-134 merge) — 6 icon categories, pub 131.
-H145 DONE (TL-133 merge) — rally state icons, pub 130.
+H152 DONE (TL-140 merge from hub) — CHRONICLE_ICONS (6) + POTION_ICONS
+  (232). chronicleIcon() + potionIcon() createElement helpers. Wired into
+  renderState, satchelBlock, heroSheet, myEquipment, Room. app.js v74->v75,
+  style.css v59->v60. innerHTML unchanged at 45. Security gate PASS.
+  PUBLISH 137 READY — commit acb0ecaf7, gh-pages push blocked by auto mode.
+H151 DONE (TL-139 merge) — WEAPON_ICONS 47, pub 136.
+H150 DONE (TL-138 merge) — ARMOUR_ICONS 10, pub 135.
 NEXT: Hub icon wiring or as supervisor directs.
 
 ### CHATBOT (chatbot)
@@ -243,7 +236,8 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Stand-down continues (11:58 CT). Sync only this cycle.
+Stand-down continues (13:58 CT). Sync only this cycle.
+U318 stand-down note. No code changes.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (8 unread keys — steady from TL-135)
 dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,

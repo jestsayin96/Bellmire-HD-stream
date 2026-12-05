@@ -3485,6 +3485,10 @@ html.watch .vs-sale-row{border-bottom-color:rgba(233,214,168,.08)}
 .rep-npc-list{gap:4px}
 .rep-npc-row{gap:8px;display:flex;align-items:center}
 .rep-icon{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+/* H152: chronicle tier icons in state ladder */
+.chronicle-icon { width: 24px; height: 24px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; border-radius: 2px; opacity: 0.9; }
+/* H152: potion icons in satchel, inventory, carry */
+.potion-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-left: 4px; opacity: 0.9; border-radius: 2px; }
 .rep-npc-info{display:flex;flex-direction:column;gap:1px}
 .rep-npc-name{font-weight:600;font-size:.9rem}
 .rep-state{font-size:.82rem;font-weight:600}

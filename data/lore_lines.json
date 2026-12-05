@@ -25240,6 +25240,23 @@
     "crier": "A worn bench, a clean bucket and a street that knows your name. Somebody is always sitting.",
     "plaque": "Sit a while."
    }
+  ],
+  "tiers_alt": [
+   {
+    "name": "The Stump Seat",
+    "crier": "A stump and a bucket by the door. Old men sit on it and say it is fine.",
+    "plaque": "Fine for now."
+   },
+   {
+    "name": "The Plain Bench",
+    "crier": "A sawn bench, planed smooth, and a bucket with a rope handle. Neighbours trade news over it.",
+    "plaque": "Pass the news."
+   },
+   {
+    "name": "The Worn Bench",
+    "crier": "An oak bench, rubbed pale by years of sitting. The bucket is scoured every Sunday.",
+    "plaque": "Worn by good use."
+   }
   ]
  },
  "_note_c344": "C-344 added 2 Dec 2026 CST. town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} for the committed bank building ladder (art town_bank_t1/t2/t3.glb), and town_front_benches{tiers[3]{name,crier,plaque}} for S267 front benches at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
@@ -26220,6 +26237,18 @@
         "crier": "A fresh-dyed awning on oiled posts, in the district livery. Callers wait under it out of the sun.",
         "plaque": "Wait in the shade."
       }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Canvas Shade",
+        "crier": "Patched canvas on two posts over the door. It keeps the worst of the rain off the step.",
+        "plaque": "Patched, not leaking."
+      },
+      {
+        "name": "The Striped Awning",
+        "crier": "A striped awning on painted posts, fringe trimmed. The step stays dry and the shop stays cool.",
+        "plaque": "Cool at the door."
+      }
     ]
   },
   "_note_c354": "C-354 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_window_flower_boxes (S275, 2 variants x 3 tiers) and town_door_awnings (S264, 1 variant x 2 tiers, level 5+). Plain copy, no figures, no floor count. Shapes match town_produce_displays / town_front_benches {name, crier, plaque}. READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
@@ -26235,6 +26264,18 @@
         "name": "The Livery Banners",
         "crier": "Fresh-dyed banners, hung straight and brushed free of dust. Travellers know whose road this is.",
         "plaque": "Colours of the town."
+      }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Pole Cloths",
+        "crier": "Plain cloth on poles along the road, the district colour a little faded. Better than bare poles.",
+        "plaque": "Raised at dawn."
+      },
+      {
+        "name": "The Bright Banners",
+        "crier": "Deep-dyed banners with a fringe, brushed each week. Riders see them from the far hill.",
+        "plaque": "Seen from the hill."
       }
     ]
   },
@@ -26255,6 +26296,23 @@
         "name": "The Evening Smoke",
         "crier": "Chimneys swept, hearths full, smoke rising straight in the still air. Nobody goes hungry here.",
         "plaque": "A warm house."
+      }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Thin Smoke",
+        "crier": "One thread of smoke from each new chimney. Folk lean in to check it draws.",
+        "plaque": "Keep it small."
+      },
+      {
+        "name": "The Dusk Smoke",
+        "crier": "Smoke from every roof at supper. The wood is stacked and the chimneys draw well.",
+        "plaque": "Dry wood burns."
+      },
+      {
+        "name": "The Still Smoke",
+        "crier": "Straight grey columns over the roofs, bread in the ovens. A cold chimney is news.",
+        "plaque": "Hearth is lit."
       }
     ]
   },
@@ -26277,6 +26335,23 @@
         "name": "The Lit Streets",
         "crier": "Lamps every few paces, glass clean, oil full. You can walk home at midnight and see your feet.",
         "plaque": "Lit all night."
+      }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Taper Posts",
+        "crier": "Lantern posts on the main road, each with a candle stub in horn. The lamplighter lights them one by one.",
+        "plaque": "Mind the flame."
+      },
+      {
+        "name": "The Oil Lamps",
+        "crier": "Oil lamps on iron brackets, wicks trimmed, glass wiped. The watch checks them on its round.",
+        "plaque": "Wick and glass."
+      },
+      {
+        "name": "The Lamp Road",
+        "crier": "A lamp at every corner and every gate, bright till dawn. The lamplighter has an apprentice now.",
+        "plaque": "Never dark."
       }
     ]
   },
@@ -27361,5 +27436,6 @@
   "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
   "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
   "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does.",
-  "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file."
+  "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
+  "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file."
 }

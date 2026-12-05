@@ -1,7 +1,8 @@
 ﻿﻿# WORK_PLAN.md — TL RUN 131 (04:58 CT 5 Dec 2026)
 # FOUR merges this cycle. S306 (rally attach), H143 (rally field align),
 # C-382 (shadow_extras _alt3), art docks v2 (t3 warehouse + 13 renders).
-# Hub publish 128 current. hub:web tree = gh-pages tree (4da17d1ff032).
+# Hub publish 129 current (SV-145 restore). gh-pages = main root tree 7b2125bb
+# (.nojekyll + app.js + index.html + style.css + og.png + fonts/ + icons/ + web/).
 # Dead data at 10 (unchanged). All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
@@ -141,9 +142,93 @@ gated bypass stack need S304 to produce an honest end-to-end verdict.
 Current state at SV-144: NOT APPROACHING. TL-131 landed 4 non-trivial
 merges. Zero-merge counter = 0. All lanes have active work.
 
+
+### SV-145 ADDENDUM (06:13 CT 5 Dec) — HUB PUBLISH 129 RESTORED LIVE SITE
+
+**Live site was 404 since pub 128.** Pub 128 (f7347ba11) replaced the full
+gh-pages tree with just `origin/hub:web` — which only contained `web/icons/`.
+That deleted `.nojekyll`, `app.js`, `index.html`, `style.css`, `og.png`, and
+`fonts/`. The site at https://jestsayin96.github.io/Bellmire-HD-stream/
+returned 404 for every URL for ~6 hours (through pub 128 cycles). TL-132
+flagged it under FOR THE SUPERVISOR; SV-145 fixed it this cycle.
+
+**Pub 129 (99ffd1b2c) published via Blender bridge:**
+- method: git mktree -z (NUL-separated to dodge the pub-124 CRLF-in-names bug)
+- tree 7b2125bb assembled from origin/main blob/tree hashes:
+  - `.nojekyll` empty blob (e69de29b, matches pub 127)
+  - `app.js` (0aff0886, 972,363 bytes — includes H144 strict-mode let decls)
+  - `index.html` (3512888f)
+  - `style.css` (3fbbb008)
+  - `og.png` (273a2105)
+  - `fonts/` (03a534bf — Gloock woff2 + imports, matches style.css @font-face)
+  - `icons/` (5e955799 — beasts/buildings/chronicle/items/map/pets/potions;
+    map/ is referenced by app.js:2036 for the 3 tier PNGs)
+  - `web/` (b0771e3e — contains web/icons/ with 27 cats + crafting_manifest.json;
+    app.js makes 74 web/icons/... references)
+- parent: f7347ba11 (pub 128)
+- push: f7347ba11..99ffd1b2c -> gh-pages (clean, no force)
+
+**Live verification (all 200):**
+- https://jestsayin96.github.io/Bellmire-HD-stream/ -> 200 (serves index.html)
+- /app.js -> 200 (972,363 bytes, matches committed blob)
+- /web/icons/places/rally_lapsed.png -> 200 (9,661 bytes — new art icon live)
+
+Delivered to live: H140 errand icons, H141 audit no-op, H142 rally join/leave,
+H143 paintRally field alignment, H144 strict-mode rally scoping fix, and
+art rally_lapsed icon.
+
+**Push results this cycle:**
+- main:     0 ahead (already up-to-date)
+- laptop:   37ca542fe..6675f3b4a pushed (TL-132 merge commit)
+- gh-pages: f7347ba11..99ffd1b2c pushed (pub 129)
+
+**Dead data: 10 (unchanged).** Standing order trigger state: NOT APPROACHING
+(TL-132 landed 4 non-trivial merges; zero-merge counter = 0).
+
+
 ---
 
-## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-145 direction - 06:13 CT, 5 Dec)
+
+### NEW PUBLISH METHOD (adopt immediately)
+
+The old method `tree = origin/hub:web` is BROKEN — it only contains the
+`web/icons/` subdirectory, so publishing it clobbers `.nojekyll`,
+`app.js`, `index.html`, `style.css`, `og.png`, and `fonts/`. That's why
+the live site was 404 from pub 128 until SV-145's pub 129 restore.
+
+For future hub publishes, build the gh-pages tree from `origin/main`
+root blobs/trees directly via `git mktree -z` (NUL-separated to dodge
+the pub-124 CRLF-in-names bug). The 8 required entries are:
+
+    .nojekyll  blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+    app.js     blob <origin/main:app.js>
+    fonts      tree <origin/main:fonts/>
+    icons      tree <origin/main:icons/>
+    index.html blob <origin/main:index.html>
+    og.png     blob <origin/main:og.png>
+    style.css  blob <origin/main:style.css>
+    web        tree <origin/main:web/>
+
+Resolve each hash with `git ls-tree origin/main <path>` fresh each cycle
+so the publish picks up what main has just merged from hub. Then
+`git commit-tree <tree> -p <current-gh-pages-HEAD> -F <msgfile>` and
+`git push origin <new-commit>:refs/heads/gh-pages`. Message to a file,
+never `-F -`. SV-145's pub 129 followed this method; see
+FOR THE SUPERVISOR for the exact byte-sizes verified on live.
+
+TL publish authority for web/-only hub changes stands. The method
+above replaces `tree = origin/hub:web` globally.
+
+### H145 QUEUE NOTE
+
+H143 and H144 are now LIVE on pub 129. Whatever H145 ships (verb-wire for
+whatever GB lands next, per TL-131 note) will need a new publish 130 via
+the method above.
+
+### EVERYTHING ELSE UNCHANGED
+
+## OLD DIRECTION STILL IN EFFECT: ## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
 
 SV-139's priority list stands UNCHANGED for art / chatbot / HUD / content
 wind-down. Three TL-128 priority items for GB after SV-140 02:00 CT follow-

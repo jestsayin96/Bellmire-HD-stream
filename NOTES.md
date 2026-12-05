@@ -2989,3 +2989,22 @@ Guard logic unchanged — works naturally with the new field mapping:
 Version bump: app.js v65 → v66.
 No style.css change, no CSP change, no new CSP origin.
 Security: all DOM through el(), no innerHTML on snapshot values, no snapshot→URL.
+
+---
+
+## H144  Fix hubRallyJoin / hubRallyLeave strict-mode scoping (5 Dec 2026)
+
+Pre-existing bug from H142: `hubRallyJoin` and `hubRallyLeave` were assigned
+at L7386-7401 without `let` declarations. In strict mode (`"use strict"` at
+line 1) this is a ReferenceError — the rally Join/Leave buttons threw on click.
+
+Fix: added `let hubRallyJoin = null;` and `let hubRallyLeave = null;`
+declarations after line 5380 (after `errandQueueAccept`), matching the
+existing pattern for queue functions (satQueueWear, questQueueAccept,
+hubQueueEnlist, errandQueueAccept). The assignments inside the IIFE at
+L7389/7397 now close over the module-scope `let` bindings.
+
+No new features, no layout change, no style.css change.
+Version bump: app.js v66 → v67.
+No CSP change, no new CSP origin.
+Security: all DOM through el(), no innerHTML on snapshot values, no snapshot→URL.

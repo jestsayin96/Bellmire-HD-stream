@@ -357,3 +357,11 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
 
 ## HUD firing 2026-12-05 02:52 -06:00 - STOOD DOWN
 WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item to pick up. Lock last line was IDLE 02:48 CT (QA tester); no Godot claim made, no code changes. Released/never held: lock untouched.
+### D303 — S307 playtest_live_hour.gd (2026-12-05 05:19 CT)
+- **Item**: S306-prep → S307: wrote `scripts/qa/playtest_live_hour.gd` (60-min live synthetic playtest harness)
+- **What**: MainLoop script loads real Town.tscn, seeds 20 heroes, injects weighted-random viewer actions every 5-15s, snapshots state JSON + viewport capture every 60s, writes verdict markdown at T=60min
+- **Key design**: extends SceneTree, 5-frame boot wait, KIND_WEIGHTS distribution (enlist 20, hero 15, buy 15, wear 10, party 10, specialize 5, etc.), STUB_ARGS from S302, error counting with verdict pass/fail logic
+- **Gates**: offfloor ✓, twitch_parse 8/8 ✓, delve_test ✓, headless parse ✓
+
+## HUD firing 2026-12-05 05:52 -06:00 - STOOD DOWN
+WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor directs." No HUD item handed out; nothing outside my seven files taken. Lock last line IDLE 05:20:40-06:00 (S307); no Godot claim made, no code changes. Lock untouched. Town level/progression display not started: no row authorizes it and the row says stand down.

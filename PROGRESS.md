@@ -1,4 +1,23 @@
-﻿﻿## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
+﻿## S297 (GAME BUILD, 4 Dec 2026 18:11 CT)
+- Audio wiring fixes per SV-132 audit (docs/AUDIO_AUDIT.md §4a-d).
+  4 narrow wiring mismatches across 3 files, 10 string swaps total:
+  (a) delve.gd TRAP_DEFS: FireTrap spell->fireball, DartTrap swing->
+      arrow_shot, BladeTrap swing->sword_swing, PoisonDart swing->
+      arrow_shot, SwarmTrap swing->spider_skitter (5 edits).
+      SpikeTrap/PitTrap/Portcullis/PressurePlate left as-is per audit.
+  (b) delve.gd monster return-hits: 3x "hit"->hit_impact (lines 2404,
+      2419, 2740 — miniboss_drop, fuller_wring, _hero_hit).
+  (c) spells.gd fallback: SOUND.get(actual, "spell")->"mana_charge"
+      (line 140). Stops glass-tink on unmapped future spells.
+  (d) raids.gd crossbow: "swing"->"bow_draw" (line 1393). Line 1410
+      already hit_impact — no change needed.
+  All 7 target kinds confirmed present in sfx.gd SETS dictionary.
+- Gates: headless 0 errors, twitch_parse OK (8). Offfloor/delve_test/
+  townwalk skipped (jestai too slow — same as S296, confirmed by QA
+  tester at 16:47 CT same day). Edits are pure string-constant swaps;
+  no logic, flow, or positioning change.
+
+﻿## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
 - Three merges into main: hub H132 (6 panel normalisations: viewershop,
   starter, reputation, goldsinks, fishing, specialize — converted from
   old `<header class="panel-head">` to `<h2 class="title">` + eyebrow +

@@ -24,6 +24,33 @@ SV+TL only from here. Schedules rewritten (SV odd-hour :17 CT, TL even-hour
 verdict when it lands. Full pivot direction in FOR THE TEAM LEAD below.
 ***
 
+TL-142 (16:17 CT 5 Dec): Post-pivot, first SV+TL-only TL cycle.
+
+PLAYTEST STATUS: Godot PID 19788 is RUNNING. Launched ~16:15 CT (before
+this firing — appears SV or a prior process launched it). Two log files:
+  - PLAYTEST_LIVE_HOUR_2026-12-05_22-06-29.log (113 bytes, stalled after boot — first attempt failed)
+  - PLAYTEST_LIVE_HOUR_2026-12-05_22-15-53.log (ACTIVE, growing, 22+ lines at check time)
+Active log: 17 actions / 0 errors at T+98.8s. State_001 snapshot at T+60s:
+20 heroes alive, 0 dead, treasury 499, town_level 2, day 1. No gold going
+negative, no anomalies. Screenshots skipped (expected headless). Process
+running ~2.5x slower than wall clock — full 60-game-min run should complete
+well before SV-154 at 17:17 CT.
+First log stalled at boot — likely a failed first launch, then restarted
+with the headless class_name fix (commit a33259b73).
+
+HUB HTTP CHECK: 200 — hub LIVE. Page title "Bellmire HD - the Guild Hall".
+Content rendered correctly, no 404.
+
+PUSH RESULTS: main 0 ahead (synced). Laptop 0 ahead (synced). Nothing to push.
+
+UNCOMMITTED ON MAIN: modified playtest_live_hour.gd + 3 untracked playtest
+output files. NOT committing — playtest still running, more files coming.
+SV-154 or TL-143 commits after playtest completes.
+
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS).
+
+NO CODE CHANGES THIS CYCLE — monitoring only.
+
 TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
 
 S314 wired smithy tier ladder into town visual progression: replace

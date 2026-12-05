@@ -1,9 +1,10 @@
-﻿# WORK_PLAN.md — TL RUN 123 (20:58 CT 4 Dec 2026)
-# Four merges (laptop S298 market_carts, content C-375 tiers_alt 5 pools,
-#   art street-banner-ladder t1/t2/t3.glb + 13 renders,
-#   hub H136 19 CSS variables + 3 bug fixes).
-# Hub publish 124 LIVE (1784d2d25, panel-polish CSS tokens, filename fix).
-# Dead data at 11 (down from 12 — market_carts wired by S298).
+ï»¿# WORK_PLAN.md — TL RUN 124 (21:58 CT 4 Dec 2026)
+# Four merges (laptop S299 street-lantern mesh wiring + count badges,
+#   content C-376 _alt2 banks for 12 thin pools,
+#   art market-hall t1/t2/t3.glb + 13 renders,
+#   hub H137 panel polish watch-mode CSS + count badges).
+# Hub publish 125 LIVE (d8aa3d2e9, panel polish + count badges, style.css v50).
+# Dead data at 11 (unchanged from TL-123).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
@@ -92,37 +93,38 @@ NEEDS MR. E: Nothing. 6 days to ~10 Dec deadline. Fleet healthy.
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S298 DONE (6ccd42294, TL-123 merge) — town_market_carts wired at growth.gd:
-  _FEATURE_KEYS += "town_market_carts" (last town_* dead-data key).
-  Dead data 12 → 11.
+S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring in growth.gd:
+  replaced procedural geometry with PackedScene instantiation from .glb files.
+  _lantern_nodes, _lantern_tier, _LANTERN_GLB added. show_level() calls
+  _update_lantern_tier(). lanterngen.py (258 lines) + 13 renders +
+  TOWN_STREET_LANTERN_LADDER.md.
+S298 DONE (6ccd42294, TL-123 merge) — town_market_carts wired at growth.gd.
 S297 DONE (06785dec0, SV-133 push) — 10 audio-wiring edits per SV-132b.
-S296 DONE (cb714d55a, TL-119 era) — town_house_trim wired.
-NEXT: S299 — next MISSING-list pick or feature wiring, as supervisor directs.
+NEXT: S300 — next MISSING-list pick or feature wiring, as supervisor directs.
 
 ### CONTENT (content)
-C-375 DONE (fba7e807f, TL-123 merge) — tiers_alt arrays for 5 thin town prop
-  pools (lanterns, chimney smoke, awnings, banners, front benches).
-  +78 lines of {name, crier, plaque} entries in lore_lines.json. Dead data delta 0.
-C-374 DONE (TL-122) — archery-range mesh_see + market_carts tiers_alt.
-NEXT: C-376 or as supervisor directs — continue thickening thin pools
-  or audit alt_intros breakdown (SV-129 flag).
+C-376 DONE (TL-124 merge) — _alt2 variant arrays for 12 thin dead-data pools
+  in lore_lines.json. Pure additions under existing top-level keys; dead-data
+  delta 0.
+C-375 DONE (fba7e807f, TL-123 merge) — tiers_alt arrays for 5 thin town prop pools.
+NEXT: C-377 or as supervisor directs — continue thickening thin pools
+  or start AUDIO_AUDIT.md / AUDIO_GAPS.md (D1).
 
 ### ART (art)
-Street-banner-ladder DONE (e5a85e8aa, TL-123 merge) — street_banner_t1/t2/t3.glb
-  (33K/34K/61K), 13 renders (front/side/back/hero per tier + side-by-side),
-  bannergen.py (260 lines), TOWN_STREET_BANNER_LADDER.md.
-Street-lantern-ladder DONE (TL-122) — street_lantern_t1/t2/t3.glb + 13 renders.
-NEXT: Next building tier ladder (bank/market_hall/stables/guild)
+Market-hall-ladder DONE (TL-124 merge) — town_markethall_t1/t2/t3.glb
+  (290K/463K/719K), 13 renders, markethallgen.py (399 lines),
+  TOWN_MARKET_HALL_LADDER.md.
+Street-banner-ladder DONE (TL-123) — street_banner_t1/t2/t3.glb + 13 renders.
+NEXT: Next building tier ladder (bank/stables/guild)
   or as supervisor directs. Z-up grid, contact sheet.
 
 ### HUB (hub)
-H136 DONE (3b3a8e86c, TL-123 merge) — 19 CSS variable definitions in :root
-  (--edge-1, --card-bg, --accent-gold, --rule, --muted, --border, --text,
-  --heading, --accent, --surface, --surface-alt, --bg, --body, --warn-bg,
-  --warn-lt, --muted-bg, --success, --success-bg, --parch-dk).
-  Fixes 3 visible bugs: --rule invisible, --bg dark fallback, --muted-bg invisible.
-  style.css?v=49. Hub publish 124 LIVE (1784d2d25). Security gate PASS.
-NEXT: H137 or as supervisor directs — no unwired hub_*_text remaining.
+H137 DONE (fdae2602e, TL-124 merge) — panel polish: consolidated dark-mode
+  CSS into unified html.watch selectors (viewer-shops, reputation, starter,
+  gold-sinks). Count badges for Bets/Bounties/Events tabs in app.js.
+  style.css?v=50. Hub publish 125 LIVE (d8aa3d2e9). Security gate PASS.
+H136 DONE (3b3a8e86c, TL-123 merge) — 19 CSS variable definitions.
+NEXT: H138 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)

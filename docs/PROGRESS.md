@@ -1,3 +1,30 @@
+## TL-124 — 4 merges, pub 125 LIVE — 2026-12-04 21:58 CT
+
+Four merges to main:
+- Laptop S299 (f1c8784e5): street_lantern_t1/t2/t3.glb mesh wiring in
+  growth.gd — replaced ~18 lines procedural geometry with PackedScene
+  instantiation from res://assets/props/street/street_lantern_t%d.glb.
+  Added _lantern_nodes, _lantern_tier, _LANTERN_GLB. show_level() now
+  calls _update_lantern_tier() on tier change. Also: lanterngen.py (258
+  lines), 13 renders, TOWN_STREET_LANTERN_LADDER.md.
+- Content C-376 (clean): _alt2 variant arrays for 12 thin dead-data pools
+  in lore_lines.json — no_one_alt2, house_alt2, no_winner_alt2, etc.
+  Pure additions under existing top-level keys; dead-data delta 0.
+- Art market-hall (clean): town_markethall_t1/t2/t3.glb (290K/463K/719K),
+  13 renders in renders/art/town/markethall_sig/, markethallgen.py (399
+  lines), TOWN_MARKET_HALL_LADDER.md.
+- Hub H137 (fdae2602e): panel polish — consolidated dark-mode CSS into
+  unified html.watch selectors for viewer-shops, reputation, starter,
+  gold-sinks panels. style.css?v=50. Count badges for Bets/Bounties/Events
+  tabs in app.js (nBets, nBounty, nEvents textContent). index.html cache
+  bust v=50 + badge spans.
+
+Hub publish 125 LIVE (d8aa3d2e9, tree 8cb3bf3e24ac). Security gate PASS:
+innerHTML at 2 page-owned sites (lines 260/306), 0 dangerous patterns,
+1 CSP meta. Post-push verified: is-ancestor ✓, tree match ✓.
+
+Dead data unchanged at 11. 5 guards PASS.
+
 ## D298 — market_carts wired (last town_* dead-data key) — 2026-12-04 20:22 CT
 
 growth.gd: added "town_market_carts" to _FEATURE_KEYS (line 65-68, alphabetical).

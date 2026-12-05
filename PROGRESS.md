@@ -29668,7 +29668,7 @@ No web/ changes to publish.
 **Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare, no original line removed); no floor count.
 **Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If shadow_hall.gd is wired, it can pick from base + _alt/_alt2/_alt3 arrays.
 
-## C-383 - rally_lines _alt3 pools (5 Dec 2026, CT)
-- Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c383.
+## C-384 - rally_lines _alt3 pools (5 Dec 2026, CT)
+- Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c384.
 - All files parse; pre-existing keys unchanged. No new data file. Dead data stays 10.
 - Wiring implied: rally.gd may pick from base, _alt, _alt2, _alt3 pools per key. Nothing wired by content.

@@ -3045,6 +3045,7 @@ html.watch .train-kit-ready { color: var(--gold-lt, #c9a74e); }
 .bets-lost { font-size: .88rem; color: var(--ink-soft); font-style: italic; }
 .bets-push { font-size: .88rem; color: var(--gold-dk, #8a5a0a); font-style: italic; }
 .bets-note { font-style: italic; }
+.bets-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
 
 html.watch .bets-card { border-color: rgba(233,214,168,.12); }
 html.watch .bets-open, html.watch .bets-settled, html.watch .bets-mine { border-left-color: var(--gold-lt, #c9a74e); background: rgba(233,214,168,.04); }
@@ -3219,6 +3220,7 @@ html.watch .dropbag-open { color: var(--teal, #3aa6a0); }
 .events-damage { font-size: .88rem; color: var(--warn, #8a3a0a); }
 .events-repaired { font-size: .88rem; color: var(--teal-ink, #1f6f6a); }
 .events-count { margin-top: 8px; font-size: .82rem; }
+.events-icon { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; margin-right: 2px; }
 html.watch .events-card { border-color: rgba(233,214,168,.12); }
 html.watch .events-row { border-bottom-color: rgba(233,214,168,.08); }
 html.watch .events-kind { background: rgba(233,214,168,.08); color: var(--ink-soft); }

@@ -1,3 +1,33 @@
+## H152 — Chronicle tier icons (6) + Potion icons (232) wired
+**Date:** 2026-12-05  
+**Cache:** app.js v75, style.css v60
+
+### What changed
+- **CHRONICLE_ICONS** (6 entries): town_t1, town_t1_sm, town_t2, town_t2_sm, town_t3, town_t3_sm
+  - `chronicleIcon(key)` helper — createElement("img"), page-constant paths only
+  - Wired into renderState() tier ladder: each rung gets an era icon (_sm variant), era derived from rung position (thirds of N tiers → era 1/2/3)
+- **POTION_ICONS** (232 entries): abbots_last_mercy through wyrmwake_cup
+  - `potionIcon(name)` helper — createElement("img"), page-constant paths only
+  - Wired into 5 display points:
+    1. satchelBlock — potion items show PNG art next to SVG glyph
+    2. heroSheet carry — brew chip gets potion art when h.brews is set
+    3. myEquipment carry — same pattern
+    4. Room tab satchel items — potion items get PNG art
+    5. Room tab vault items — potion items get PNG art
+- **CSS:** .chronicle-icon (24×24, margin-right 4px, border-radius 2px), .potion-icon (20×20, margin-left 4px, border-radius 2px)
+- **Files added:** web/icons/chronicle/ (6 PNGs), web/icons/potions/ (232 PNGs)
+
+### Security
+- innerHTML count: 45 (unchanged — 2 actual, 43 comment annotations)
+- CSP meta: unchanged
+- All icon src values are page-owned constant paths (web/icons/*.png), never snapshot fields
+- All DOM through createElement/el()/textContent — no innerHTML for any icon
+- No snapshot field used as URL/src/href/style
+- Honest states: no changes to mock/state/fail paths
+
+### Dead data
+8 keys: dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines, shadow_extras_lines
+
 # H151 — 47 weapon art icons wired into equipment display
 
 **Agent**: Hub Build

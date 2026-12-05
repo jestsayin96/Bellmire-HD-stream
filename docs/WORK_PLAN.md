@@ -1,9 +1,9 @@
 ﻿ï»¿# WORK_PLAN.md — TL RUN 121 (18:58 CT 4 Dec 2026)
-# Three merges (laptop S296+S297 town_house_trim + audio wiring,
-#   content C-373 growth_tiers _alt pools, hub H134 bet/event icons).
+# Four merges (laptop S296+S297 town_house_trim + audio wiring,
+#   content C-373 growth_tiers _alt pools, hub H134 bet/event icons,
+#   art archery-range town_range_t1/t2/t3.glb + 14 renders).
 # Hub publish 122 LIVE (41127667f, web/icons/ path duplication added).
-# Dead data at 12 (unchanged — S297 wiring-only, C-373 sub-keys under
-#   existing dead parents, H134 icon constants only).
+# Dead data at 12 (unchanged — 342 keys checked across 16 data files).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
@@ -30,6 +30,9 @@ NEXT: C-374 or as supervisor directs — continue thickening thin pools
   or audit alt_intros breakdown (SV-129 flag).
 
 ### ART (art)
+Archery-range DONE (da550bee0, TL-121) — town_range_t1/t2/t3.glb (87K/244K/630K),
+  14 renders (front/side/back/hero per tier + side-by-side + top),
+  rangegen.py (302 lines), TOWN_RANGE_LADDER.md (site_003).
 Icons-27 DONE (TL-120) — 5 bet state icons, 6 event kind icons.
   Both assets/icons/ and web/icons/ paths. hubicons27.py generator (406 lines).
 NEXT: Next building tier ladder (bank/market_hall/stables/guild)

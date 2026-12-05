@@ -1,0 +1,106 @@
+{
+ "bounty_slay_ten": {
+  "name": "Bounty: Pest Control",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.196,
+  "span": 0.656,
+  "subject_frac": 0.062
+ },
+ "bounty_slay_fifty": {
+  "name": "Bounty: Dungeon Sweep",
+  "group": "bounty",
+  "rarity": "uncommon",
+  "opaque": 0.211,
+  "span": 0.656,
+  "subject_frac": 0.108
+ },
+ "bounty_slay_hundred": {
+  "name": "Bounty: Beast Breaker",
+  "group": "bounty",
+  "rarity": "rare",
+  "opaque": 0.224,
+  "span": 0.676,
+  "subject_frac": 0.118
+ },
+ "bounty_clear_three": {
+  "name": "Bounty: Shallow Diver",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.208,
+  "span": 0.656,
+  "subject_frac": 0.122
+ },
+ "bounty_clear_ten": {
+  "name": "Bounty: Depths Walker",
+  "group": "bounty",
+  "rarity": "uncommon",
+  "opaque": 0.254,
+  "span": 0.691,
+  "subject_frac": 0.175
+ },
+ "bounty_clear_thirty": {
+  "name": "Bounty: Underking",
+  "group": "bounty",
+  "rarity": "rare",
+  "opaque": 0.228,
+  "span": 0.676,
+  "subject_frac": 0.151
+ },
+ "bounty_errand_five": {
+  "name": "Bounty: Willing Worker",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.195,
+  "span": 0.656,
+  "subject_frac": 0.091
+ },
+ "bounty_errand_twenty": {
+  "name": "Bounty: Town Hand",
+  "group": "bounty",
+  "rarity": "uncommon",
+  "opaque": 0.2,
+  "span": 0.648,
+  "subject_frac": 0.123
+ },
+ "bounty_craft_five": {
+  "name": "Bounty: Forge Starter",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.189,
+  "span": 0.656,
+  "subject_frac": 0.078
+ },
+ "bounty_craft_twenty": {
+  "name": "Bounty: Workshop Regular",
+  "group": "bounty",
+  "rarity": "uncommon",
+  "opaque": 0.191,
+  "span": 0.656,
+  "subject_frac": 0.112
+ },
+ "bounty_scout_three": {
+  "name": "Bounty: Wide Eyes",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.193,
+  "span": 0.656,
+  "subject_frac": 0.07
+ },
+ "bounty_scout_ten": {
+  "name": "Bounty: Trailblazer",
+  "group": "bounty",
+  "rarity": "uncommon",
+  "opaque": 0.219,
+  "span": 0.656,
+  "subject_frac": 0.077
+ },
+ "bounty_streak_five": {
+  "name": "Bounty: Faithful",
+  "group": "bounty",
+  "rarity": "common",
+  "opaque": 0.19,
+  "span": 0.656,
+  "subject_frac": 0.081
+ }
+}

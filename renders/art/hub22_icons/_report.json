@@ -1,0 +1,66 @@
+{
+ "fish_cast": {
+  "name": "Fishing: Cast, Rod Over the Ford",
+  "group": "fishing",
+  "rarity": "common",
+  "opaque": 0.156,
+  "span": 0.613,
+  "subject_frac": 0.099
+ },
+ "fish_bait": {
+  "name": "Fishing: Bait, Tin of Worms",
+  "group": "fishing",
+  "rarity": "common",
+  "opaque": 0.166,
+  "span": 0.723,
+  "subject_frac": 0.096
+ },
+ "fish_catch": {
+  "name": "Fishing: Catch, One Fish on the Stone",
+  "group": "fishing",
+  "rarity": "common",
+  "opaque": 0.165,
+  "span": 0.637,
+  "subject_frac": 0.091
+ },
+ "fish_low": {
+  "name": "The Ford: Low, Stones Showing",
+  "group": "fishing",
+  "rarity": "common",
+  "opaque": 0.172,
+  "span": 0.719,
+  "subject_frac": 0.164
+ },
+ "fish_still": {
+  "name": "The Ford: Still, Stones Just Dry",
+  "group": "fishing",
+  "rarity": "common",
+  "opaque": 0.178,
+  "span": 0.637,
+  "subject_frac": 0.169
+ },
+ "fish_high": {
+  "name": "The Ford: Running High, Stones Gone",
+  "group": "fishing",
+  "rarity": "uncommon",
+  "opaque": 0.199,
+  "span": 0.637,
+  "subject_frac": 0.19
+ },
+ "fish_sell": {
+  "name": "Fishing: Sell, Catch on the Table",
+  "group": "fishing",
+  "rarity": "uncommon",
+  "opaque": 0.229,
+  "span": 0.637,
+  "subject_frac": 0.101
+ },
+ "fish_record": {
+  "name": "Fishing: The Ford's Best, Fish on the Plank",
+  "group": "fishing",
+  "rarity": "rare",
+  "opaque": 0.243,
+  "span": 0.637,
+  "subject_frac": 0.121
+ }
+}

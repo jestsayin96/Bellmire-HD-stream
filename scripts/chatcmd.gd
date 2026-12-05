@@ -738,6 +738,8 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "help":     out = help_line(arg)
         "hub", "site", "guildhall":
                     out = _hub()
+        "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout", "rally", "train", "shadow", "bets":
+                    out = _hub_route(verb)
         "satchel", "sell", "prices":
                     out = _satchel_line()
         "caravan", "trader", "cargo":
@@ -1361,6 +1363,33 @@ func _patrons() -> String:
 ## disagree about it.
 static func hub_url() -> String:
     return String(commands().get("hub_url", ""))
+
+## B297 (Mr. E lifted Standing Order 2 for these eight verbs, 3 Dec, on SV-111): HUB ROUTER STUBS.
+## B303 (SV-123 + TL-110, 4 Dec) adds three more under the same pattern: train, shadow, bets. `rally` was already here.
+## No engine call, no state read, no write. Each verb says where its panel is on the hub and
+## stops. The panels already exist (The bank, The inn, Daily check-in, Town jobs). `!bank` and the
+## rest are fallbacks that point, which is what order 2 asks of a command. `!room` and `!store`
+## and `!take` share the inn / your room; `!checkin` and `!daily` are one panel under two names.
+## The body is under 70 characters; _with_hub adds the tail, so the URL cannot be the part cut.
+const HUB_ROUTE := {
+    "bank": "The bank is on the hub.",
+    "room": "Your room at the inn is on the hub.",
+    "store": "Storing is done on the hub, under The inn.",
+    "take": "Taking from your room is done on the hub, under The inn.",
+    "upgrade": "Room upgrades are done on the hub, under The inn.",
+    "checkin": "Your daily check-in is on the hub.",
+    "errand": "Town jobs are on the hub.",
+    "daily": "Your daily check-in is on the hub.",
+    "scout": "Scouting is done on the hub, under Scout.",
+    "rally": "The town rally is joined on the hub, under Rally.",
+    "train": "Training is done on the hub, under Training.",
+    "shadow": "The Shadow Hall is on the hub, under Shadow.",
+    "bets": "Bets are placed on the hub, under Bets.",
+}
+
+func _hub_route(verb: String) -> String:
+    var body := String(HUB_ROUTE.get(verb, ""))
+    return "" if body == "" else _with_hub(body)
 
 ## a short pointer onto the end of an answer, or nothing if no URL is set
 static func _hub_tail() -> String:

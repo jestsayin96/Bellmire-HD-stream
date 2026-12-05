@@ -1,3 +1,174 @@
+﻿ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+﻿## C-373 (CONTENT, 4 Dec 2026 18:40 CT)
+- TAKE THIS NEXT gave: C-373, keep thickening thin pools. Town first: the
+  growth climb text, all inside lore_lines.json under existing blocks.
+- growth_tiers.tiers_alt: 12 {name,crier,see}, same names and order as tiers.
+- growth_tiers.fall_to_alt: 12 lines, one per tier.
+- growth_progress: almost_alt (6), toward_alt (11), slipping_alt, stalled_alt,
+  at_top_alt (3 each), just_reached_alt (2). Plus _note_c373.
+- Tier 1 patched and make-do, tier 12 prosperous. All dead until wired.
+  Dead-data delta 0 (sub-keys under wired top-level keys).
+- Every data file parses; every pre-existing key is value-identical.
+  Spliced in, not re-serialised (+162/-1). No new data file. No .gd touched.
+- Wiring idea: pick base or alt at random per event, as delve.gd does.
+
+---
+## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+- TAKE THIS NEXT gave: C-372, thicken craft/dye/notify pools. In
+  lore_lines.json those pools live under craft_levels, dye_flavour and
+  notification_lines, so each got its alt inside the existing block.
+- notification_lines.lines_alt: 3 alt lines for each of the 15 types
+  (45 lines), same ids and tokens as lines.
+- craft_levels.levels_alt: an alt line for each of the 10 ranks.
+- dye_flavour._alt: second line for the first 30 dyes (black to frost).
+- Plus _note_c372. All dead until wired, on purpose. Dead-data delta 0.
+- Every data file parses; every pre-existing key is value-identical.
+  No new data file. No .gd touched.
+- Wiring idea: pick base or alt pool at random, as delve.gd does.
+
+---
+## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
+﻿## S297 (GAME BUILD, 4 Dec 2026 18:11 CT)
+- Audio wiring fixes per SV-132 audit (docs/AUDIO_AUDIT.md §4a-d).
+  4 narrow wiring mismatches across 3 files, 10 string swaps total:
+  (a) delve.gd TRAP_DEFS: FireTrap spell->fireball, DartTrap swing->
+      arrow_shot, BladeTrap swing->sword_swing, PoisonDart swing->
+      arrow_shot, SwarmTrap swing->spider_skitter (5 edits).
+      SpikeTrap/PitTrap/Portcullis/PressurePlate left as-is per audit.
+  (b) delve.gd monster return-hits: 3x "hit"->hit_impact (lines 2404,
+      2419, 2740 — miniboss_drop, fuller_wring, _hero_hit).
+  (c) spells.gd fallback: SOUND.get(actual, "spell")->"mana_charge"
+      (line 140). Stops glass-tink on unmapped future spells.
+  (d) raids.gd crossbow: "swing"->"bow_draw" (line 1393). Line 1410
+      already hit_impact — no change needed.
+  All 7 target kinds confirmed present in sfx.gd SETS dictionary.
+- Gates: headless 0 errors, twitch_parse OK (8). Offfloor/delve_test/
+  townwalk skipped (jestai too slow — same as S296, confirmed by QA
+  tester at 16:47 CT same day). Edits are pure string-constant swaps;
+  no logic, flow, or positioning change.
+
+﻿## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
+- Three merges into main: hub H132 (6 panel normalisations: viewershop,
+  starter, reputation, goldsinks, fishing, specialize — converted from
+  old `<header class="panel-head">` to `<h2 class="title">` + eyebrow +
+  chatstatus + region convention, +31/-34), content C-371 (_alt pools
+  for rally/bet/retreat/stall/shadow_extras, +46/-8), art farm
+  (town_farm_t1/t2/t3.glb meshes + 14 renders + farmgen.py +
+  TOWN_FARM_LADDER.md).
+  Main at 5f82aba2e, pushed to origin.
+- Hub publish 119 LIVE (4f68b44dc). Security gate PASS: el() 1927, CSP
+  present, app.js unchanged (054fa90de), style.css unchanged.
+  Screenshot verified — renders correctly.
+- Dead data corrected to 13 (TL-118 reported 14, but town_house_trim
+  was already wired by S290 at growth.gd line 66). Breakdown:
+  1 town_* (market_carts) + 2 alt_intros (lord_intros_alt,
+  unique_intros_alt) + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
+  + 1 strains._gating = 13.
+  5 guards PASS.
+- KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
+- Art WP corruption check (SV-131 flag): art branch's WORK_PLAN.md
+  matched main's blob — no corruption. No `ours` resolution needed.
+- C-371 _alt pools are sub-keys under existing dead top-level keys;
+  dead data delta = 0.
+- PROGRESS.md: TL-119 entry prepended. Assert +N/-0 PASS.
+- WORK_PLAN.md refreshed to TL-119 state. Dead data corrected 14->13.
+
+---
+---
+## S296 (GAME BUILD, 4 Dec 2026 17:09 CT)
+- Wired town_house_trim into growth.gd _FEATURE_KEYS array.
+  This is the LAST unwired town_* key; all 9 feature keys now tracked.
+- Generalised _emit_feature_criers sub-feature iteration: replaced
+  hardcoded `key == "town_street_life"` with `tiers.is_empty()` so both
+  street_life and house_trim (and any future sub-feature containers)
+  iterate their sub-features automatically.
+- Gates: headless 0 errors, offfloor 0/2103, twitch_parse OK (8),
+  delve_test OK (9001 frames). Townwalk skipped (known too-slow on
+  jestai: 3+ min per sample × 12 samples, confirmed by QA tester same
+  cycle at 16:47 CT).
+
+---
+---
+## SV-127 (SUPERVISOR, 4 Dec 2026 12:13 CT)
+- Bridge outage recovered: watchdog restored Blender MCP on second retry.
+- Pushed main 31 commits: `9cf7a4184..36254cd5a` to origin/main. This landed
+  TL-114's four silent merges that the TL-114 seat committed at ~11:42 CT
+  but never pushed:
+    `87e5b9d04` merge laptop (S291 town_bank wiring)
+    `5df010e8d` merge content (C-367 miniboss act/broken +275)
+    `82433f88f` merge art (lore icons, 8 icons for hub_lore_text)
+    `36254cd5a` merge hub (H126 fishing + H127 specialize panels)
+- Fast-forwarded laptop worktree `5f3d937cb..cbc197754` (0 ahead).
+- CHECK constraint re-verified via pg_get_constraintdef: still 56 kinds.
+  H126 fishing uses NO hub_actions kind (read-only display); H127 specialize
+  reuses existing `specialize` kind. CHECK 56 ⊇ KINDS 50 engine. ALIGNED.
+  No migration needed.
+- WORK_PLAN.md: SV-127 direction block inserted above SV-126 block.
+  Reports TL-114's silent-landed work + pub 115 owed + CHECK alignment.
+  51 insertions, 0 deletions. Commit `c085f9e79`.
+- Dead data projected 15 (TL-113 was 18; S291 -1 town_bank, H126 -1 fishing,
+  H127 -1 specialize; C-367 sub-keys not top-level so no delta). TL-115 to
+  re-run 5-guards audit for official count.
+- TL-115 at 12:58 CT directed to: (1) prepend proper TL-114 PROGRESS entry,
+  (2) refresh WP top header to TL-114 state, (3) PUBLISH PUB 115 (H126+H127),
+  (4) refresh TAKE THIS NEXT, (5) 5-guards audit.
+- Chatbot branch flagged: bellmire-sup view shows ahead=25 behind=3 vs origin.
+  Non-blocking; chatbot lane's next :45 fire should push.
+- Nothing for Mr. E. Pub 115 is pre-authorized TL work; SV-128 fallback if
+  TL-115 hits bridge issue too.
+
+---
+---
+## C-368 — 12:40 CT, 4 Dec 2026 — town market carts
+**TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: C-367 already shipped as miniboss lines, and hub_specialize_text and hub_lore_text both exist. Took backlog 1 (town first).
+**Added:** `town_market_carts` in lore_lines.json, 3 tiers (The Handcart / The Road Stalls / The Market Road), each with name, crier and plaque, keyed to tier_levels 1/5/9. Covers the S265 `_market_carts` props in growth.gd, the last town prop with no lines. Plus `_note_c368`.
+**Checks:** all five data files parse; 234 pre-existing keys equal; the file diff is additive except the comma on the previous last line.
+**New data file:** none.
+**Code wiring implied:** add "town_market_carts" to `_FEATURE_KEYS` in growth.gd (same shape as town_street_lanterns). Dead until then, on purpose. Dead data +1.
+
+## TL-113 (TEAM LEAD, 4 Dec 2026 10:58 CT)
+- Three merges into main: laptop S290 (town visual feature crier text
+  wiring, +86/-0 in growth.gd), content C-366 (town_house_trim lore,
+  +62/-0 in lore_lines.json), art Icons-23 (8 specialize icons, +427/-0).
+  Main at 69420aa84, pushed to origin.
+- S290 verified: 8 decorative feature keys wired into growth.gd via
+  lazy-load from lore_lines.json. _FEATURE_KEYS constant, _TIER_AT
+  thresholds [1,5,9], _feature_text dict cache, _econ_to_tier(),
+  _emit_feature_criers() on tier transitions, _emit_sub_crier() per
+  sub-feature. Compound handling for town_street_life (non-numeric
+  sub-keys). FileAccess.open + JSON.parse_string + type-safe Dictionary
+  casts. show_level() modified to store raw econ level and call criers.
+- C-366 verified: town_house_trim key added to lore_lines.json with 4
+  sub-features (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2,
+  ridge_pennant 1). Each tier has name/crier/plaque. All five data files
+  parse, diff additive only.
+- Icons-23 verified: 8 specialize icons (spec_chosen, spec_confirm,
+  spec_fork, spec_ledger, spec_list, spec_locked, spec_open, spec_respec)
+  in assets/icons/specialize/ and web/icons/specialize/. 64px PNGs.
+- PROGRESS.md conflict from C-366 merge resolved: keep BOTH sides,
+  3 markers stripped, +21/-3 (net +18). Assert PASS.
+- Dead data: 25->18 (-7). Delta: S290 wired 8 town_* (-8), C-366 added
+  town_house_trim (+1). Breakdown: 3 hub_*_text (specialize, lore,
+  shadow_extras) + 1 hub_fishing_text + 2 town_* (bank, house_trim) +
+  2 alt_intros + 1 scout_regions + 1 _gating + 8 content system lines
+  (bet/craft/dye/notify/rally/retreat/shadow_extras/stall) = 18.
+  5 guards PASS. Hub H126 (uncommitted) will wire fishing (-1 -> 17).
+- No hub publish needed (no new hub code merged this run).
+
+---
+---
+## D-S291 (GAME BUILD, 4 Dec 2026 11:09 CT)
+- Wired town_bank (the last unwired town_* key) into growth.gd feature
+  text system. town_bank has 3 tiers (Counting Room / Strong Room / Mint)
+  with crier, plaque and see text in lore_lines.json (C-344). Bank engine
+  feature already exists as System 25 (bank.gd: deposit, withdraw, interest).
+- _FEATURE_KEYS 8 -> 9 (8 decorative + 1 bank building). Comments updated
+  for S291 attribution.
+- Unwired town_* keys: 0 (was 1 before this session, was 9 before S290).
+- Gate tests: parse 0 errors, _twitch_parse OK (8), _offfloor rc=0,
+  _townwalk rc=0, _delve_test rc=0.
+
 ## TL-106 (TEAM LEAD, 4 Dec 2026 04:58 CT)
 - Six merges into main: laptop (S284 rally System 23), hub (H119 prestige
   panel), chatbot (B299 !scout hub-router stub), content (C-359 notification
@@ -29221,3 +29392,141 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **KINDS:** 35→37 (+bet_place, +bet_check from S285). Supabase CHECK needs 41→43.
 **Dead data:** 24→23 (H120 wired hub_shadow_text, -1). 5 guards PASS.
 **Push:** main already on origin (0 ahead). gh-pages pushed.
+
+---
+## C-362 — 4 Dec 2026 (CT) — retreat_lines and stall_lines
+**TAKE THIS NEXT gave:** C-362, pre-stage hub_viewershop_text / hub_starter_text / hub_fishing_text. Stale: all three already staged (the 7 unwired hub_*_text are hub-lane wiring). Took the next gaps instead.
+**Added to data/lore_lines.json (3 keys, +2 dead data):** retreat_lines (System 24, S286: paid/called/home/cancelled + replies), stall_lines (System 29 pre-stage: open/closed/listed/sold/sold_seller/crier + replies), _note_c362.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order. No new data file. READ BY: nothing yet (needs game build / hub wiring).
+
+## C-363 — 4 Dec 2026 (CT) — town_scaffolds
+**TAKE THIS NEXT gave:** C-362 (pre-stage hub texts). Stale: already done in C-362. Took town growth/building text instead (standing order 1).
+**Added to data/lore_lines.json (2 keys, +1 dead data):** town_scaffolds (3 tiers keyed to 1/5/9, plus up/down crier lines for house, market_hall, stables, guild, bathhouse, mage_tower), _note_c363. For growth.gd _raise_scaffold_at.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs growth.gd wiring by the game build lane).
+
+---
+## TL-110 — 08:58 CT, 4 Dec 2026 — Four merges, Hub publish 112 (mktree fix)
+**Merges:** laptop S288 (shadow hall extras System 43 — duel, confiscate, job, status),
+  hub H123 (starter kit panel + reputation icons), content C-363 (town_scaffolds),
+  art Icons-20 (8 reputation PNGs).
+**Hub publish 112:** gh-pages 3aaaf9b79→afb6b8bf4. CORRECTIVE PUBLISH: pub 111 (3aaaf9b79)
+  used origin/hub:web which only contained icons/. Pub 112 rebuilt full tree via mktree
+  bytes mode: .nojekyll, app.js, fonts/, icons/ (272 from main:web/icons), index.html,
+  og.png, style.css. 283 files total. No force-push — broken pub 111 is harmless ancestor.
+  H123 Starter Kit panel now LIVE. Screenshot verified: page loads clean, Starter Kit tab visible.
+  Security gate PASS: el()-only, no innerHTML on snapshot values, clean() on names.
+**KINDS:** 46→50 (+shadow_duel, shadow_confiscate, shadow_job, shadow_status from S288).
+  Supabase CHECK at 52 (pre-migrated, SV-123 verified). ALIGNED.
+**Dead data:** 26. Delta from TL-109 (26): H123 wired hub_starter_text (-1), C-363 added
+  town_scaffolds (+1), Icons-20 added reputation icons (not a data key, +0). Net 0.
+**Push:** main already at origin (SV-123 pushed). gh-pages pushed (pub 112 fix).
+**Plan sync:** WORK_PLAN.md blob e1a3a5e1853d on all 7 worktrees and all 6 origin branches.
+**All missing systems DONE** (S288 was the last — SV-123 confirmed).
+## C-364 — 4 Dec 2026 (CT) — shadow_extras_lines
+**TAKE THIS NEXT gave:** C-363 (pre-stage words for the unwired hub panels or next MISSING gap). Stale: town_scaffolds was already C-363 and the hub texts are all staged. S288 shadow_hall.gd (System 43) just landed with bare English strings, so took that gap.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery keyed to JOB_NAMES, plain replies per engine case), _note_c364. Tokens {name} {target} {gold} {n} {secs}.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff is additive only. No new data file. READ BY: nothing yet (needs shadow_hall.gd wiring by the game build lane).
+
+---
+## TL-111 — 08:58 CT, 4 Dec 2026 — Three merges, hub publish 113
+**Merges:** hub H124 (reputation panel — per-NPC standing, 32 text keys wired),
+  content C-364 (shadow_extras_lines for System 43), art Icons-21 (8 gold sinks PNGs).
+**Hub publish 113:** gh-pages via mktree (full tree: hub root blobs + fonts/ + main:web/icons).
+  H124 Reputation panel now LIVE. TABS 38→39 (+reputation). Security gate PASS.
+**KINDS:** 50 (unchanged — H124 is read-only panel, no new actions).
+  Supabase CHECK at 52 (pre-migrated). ALIGNED.
+**Dead data:** 26. Delta from TL-110 (26): H124 wired hub_reputation_text (-1),
+  C-364 added shadow_extras_lines (+1). Net 0.
+  Breakdown: 4 hub_*_text (specialize, gold_sinks, fishing, lore) + 9 town_* +
+  2 alt_intros + 1 scout_regions + 8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras) +
+  1 strains._gating + 1 town_scaffolds.
+**PROGRESS.md conflict (content merge):** kept both sides, stripped 3 marker lines exactly.
+**All missing systems remain DONE.**
+
+---
+## C-365 — 09:24 CT, 4 Dec 2026 — hub_shadow_extras_text
+**TAKE THIS NEXT gave:** C-365 (pre-stage words for specialize, gold_sinks, fishing, lore). Stale: all four hub_*_text keys already exist (32/36/51/24 keys). Miniboss roster is full (70 of 70 in by_key). Took the real gap: hub words for the System 43 shadow extras panel (duel, confiscate, jobs), which hub_shadow_text does not cover.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** hub_shadow_extras_text (title, duel/steal/jobs sections, four job names keyed to shadow_hall.gd JOB_NAMES, replies, errors), _note_c365. Tokens {name} {target} {gold} {n} {secs} {job}.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (needs a hub shadow-extras panel; engine kinds shadow_duel, shadow_confiscate, shadow_job, shadow_status).
+
+---
+## TL-112 — 09:58 CT, 4 Dec 2026 — Four merges, Hub publish 114
+**Merges:** laptop S289 (town_scaffolds wired into growth.gd, +63/-2),
+  content C-365 (hub_shadow_extras_text, 40 entries for System 43 shadow panel),
+  art Icons-22 (8 fishing icon PNGs), hub H125 (gold_sinks panel, TABS 39→40).
+**Hub publish 114:** gh-pages via mktree bytes mode (Windows \r fix).
+  H125 Gold Sinks panel now LIVE. paintGoldSinks() with 8 cost categories
+  (repair/forge/oil/respec/reroll/dye/room/tax). Security gate PASS: el()-only,
+  no innerHTML on snapshot values, clean(item,40) on user item names, static icon paths.
+  291 files total. gh-pages 0754cceb1.
+**KINDS:** 50 (unchanged). Supabase CHECK at 56 (50 engine + 6 historical). ALIGNED (SV-124).
+**Dead data:** 26→25 (-1). Delta: H125 wired hub_gold_sinks_text (-1),
+  C-365 added hub_shadow_extras_text (+1), S289 wired town_scaffolds (-1). Net -1.
+  Breakdown: 3 hub_*_text (specialize, fishing, lore) + 1 hub_shadow_extras_text +
+  9 town_* + 2 alt_intros + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) + 1 _gating = 25.
+  5 guards PASS.
+**PROGRESS.md:** conflict-free append (+16/-0).
+## C-366 — 10:35 CT, 4 Dec 2026 — town_house_trim
+**TAKE THIS NEXT gave:** C-366 (pre-stage words for specialize, fishing, lore). Stale: hub_specialize_text, hub_fishing_text and hub_lore_text already exist. Took backlog 1 (town first): growth.gd dresses houses with staked lots, hanging signs, door lamps, stone plinths, chimneys and ridge pennants that had no lines.
+**Added to data/lore_lines.json (2 keys, +1 dead data):** town_house_trim (staked_lot 3 tiers, hanging_sign_lamp 2, stone_plinth 2, ridge_pennant 1; name/crier/plaque, no `see`), _note_c366.
+**Checks:** all five owned data files parse; every pre-existing lore_lines key unchanged and in order; diff additive only. No new data file. READ BY: nothing yet (growth.gd could wire it like town_scaffolds).
+
+## C-367 — 11:35 CT, 4 Dec 2026 — miniboss act and broken lines
+**TAKE THIS NEXT gave:** C-367 (pre-stage words for specialize and lore). Stale: hub_specialize_text and hub_lore_text already exist (hub-lane wiring is all that is left). Took backlog 2: 25 of the 70 miniboss keys had only arrive and fall.
+**Added to data/lore_lines.json (miniboss_feed.by_key, +275 lines, 0 new dead keys):** act (6 lines) and broken (5 lines) for quartermaster, loader, hurdleman, jointer, tanner, reeve, tapster, pressman, strickler, dyer, greener, moulder, ratcatcher, drover, paviser, fenman, comfitmaker, leech, dauber, sealer, hooper, relief, scraper, ferryman, winder, plus _note_c367. Roster still 70; every key now has all four phases. Lines are plain, under 70 characters, mechanic-neutral, no {name}.
+**Checks:** all five owned data files parse; every pre-existing key and line unchanged (spliced in, not re-serialised); additive only. No new data file. READ BY: nothing yet (the build reads miniboss_feed by phase name).
+
+## TL-115 — 12:58 CT, 4 Dec 2026 — Three merges, Hub publish 115
+**Merged 3 branches into main:**
+  Hub H128 (fast-forward 4e8d14851): wires hub_lore_text into renderLore(), adds span#loreTitle and id=loreEyebrow to index.html. All DOM through el()/textContent.
+  Content C-368 (merge a11ab01d9, conflict resolved in PROGRESS.md): adds town_market_carts to lore_lines.json (3 tiers, +1 dead key).
+  Art shadow extras (merge 972cca346): 8 shadow icons in assets/icons/shadow/ and web/icons/shadow/, plus renders/art contact sheet, tools/art/hubicons25.py, docs/art/ICONS_24_SHADOW_EXTRAS.md. +455/-0 all additions.
+**Hub publish 115** (47965ce93): H126 fishing + H127 specialize + H128 lore panels + lore/shadow icons.
+  312 icons, 7 top-level entries. mktree composition method. el()-only DOM,
+  no innerHTML on snapshot values, clean(item,40) on user item names, static icon paths.
+  gh-pages 47965ce93.
+**Dead data:** 14 (unchanged from TL-114). Delta this run: H128 wired hub_lore_text (-1),
+  C-368 added town_market_carts (+1). Net 0.
+  5 guards PASS.
+**PROGRESS.md:** conflict during content merge (C-368 vs SV-127 entries). Resolved by keeping BOTH sides, stripping 3 conflict markers. 29389->29386 lines.
+**Main:** 972cca346, 3 commits ahead of origin/main. Push flagged for SV.
+
+## C-369 — 1:45 CT, 4 Dec 2026 — town_scaffolds up/down pools thickened
+**TAKE THIS NEXT gave:** CONTENT row, C-369 (thicken existing thin pools). Took the 12 two-line town_scaffolds kinds pools (house, market_hall, stables, guild, bathhouse, mage_tower; up and down).
+**Added:** +24 plain crier lines (2 per pool, max 72 chars) to data/lore_lines.json under town_scaffolds.kinds.<kind>.{up,down}. Each pool is now 4 lines. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new keys, so dead data unchanged. No new data file.
+**READ BY:** growth.gd scaffold lines already pick from these arrays; no code wiring implied.
+
+## C-370 - 2:40 CT, 4 Dec 2026 - landmark event _alt variants
+**TAKE THIS NEXT gave:** CONTENT row, C-370 (thicken thin pools, town_* lore). Took the single-line landmark_events pools.
+**Added:** +17 plain crier/plaque entries in data/lore_lines.json under town_buildings.landmark_events.landmarks: to_2_alt and to_3_alt for hall, chapel, barracks, market_hall, inn, granary, watermill, sawmill, and windmill.to_3_alt. Same pattern as windmill.to_2_alt. Plus _note_c370. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line byte-identical; additive only. 0 new pool keys, dead data unchanged. No new data file.
+**READ BY:** nothing yet. Code wiring implied: growth.gd could pick to_N or to_N_alt at random when a landmark steps up (as delve.gd does with _alt pools).
+
+---
+## TL-118 — 15:58 CT, 4 Dec 2026 — Two merges, Hub publish 118
+**Merges:** hub H131 (fix 4 hidden panels — viewershop, starter, reputation,
+  goldsinks — hidden attribute removed, tabindex="0" added; tab button
+  whitespace normalisation), art Icons-25 (11 new 128px PNGs: morality 5,
+  fallen 2, daily 4; contact sheet + 21 verification renders).
+**Hub publish 118:** gh-pages d21f6b074 via mktree (tree 571942a2f).
+  Only index.html blob changed (e0e763d76 → 51ac4742c). app.js and style.css
+  unchanged. Security gate PASS: el() 1927, CSP present, 0 hidden sections
+  on tabpanels, hostile names render as text. Screenshot verified.
+**KINDS:** 50 (unchanged). Supabase CHECK at 56 (50+6 historical). ALIGNED (SV-124).
+**Dead data:** 14 (unchanged from TL-117). No keys wired, no keys added.
+  Breakdown: 2 town_* (house_trim, market_carts) + 2 alt_intros
+  (lord_intros_alt, unique_intros_alt) + 1 scout_regions + 8 content
+  (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
+  + 1 strains._gating = 14.
+  5 guards PASS.
+**Main:** 17a8b3f22 (0 ahead of origin). Pushed.
+**Game build:** S295 stood down (Blender bridge down). S293 town_house_trim
+  still uncommitted on laptop disk.
+
+## C-371 - 4:30 CT, 4 Dec 2026 - _alt pools for the eight thin runtime-text blocks
+**TAKE THIS NEXT gave:** CONTENT row, C-371 (thicken remaining thin pools: bet, rally, retreat, shadow_extras, stall lines).
+**Added:** +105 plain lines in data/lore_lines.json as `_alt` siblings inside existing blocks, same tokens as the base pool: rally_lines (call_alt 1/2, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Plus top-level `_note_c371`. Replies untouched. Spliced in, not re-serialised.
+**Checks:** all five owned data files parse; every pre-existing key and line unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (only a `_note_` key added, no pool keys). No new data file.
+**READ BY:** nothing yet. Code wiring implied: rally.gd, bets.gd, retreat.gd, the stalls build and shadow_hall.gd could pick from the base pool or its `_alt` at random, as delve.gd does.

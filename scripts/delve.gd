@@ -1694,6 +1694,26 @@ func b_pos(m: Dictionary) -> Vector3:
 func _floor_decision(alive: Array) -> void:
 		if alive.is_empty():
 			return
+		# S286: viewer-requested retreat — if any party member asked to retreat, honour it.
+		var _rt_node = null
+		if town and town.has_node("Retreat"):
+			_rt_node = town.get_node("Retreat")
+		if _rt_node:
+			var _uids: Array = []
+			for _m in alive:
+				_uids.append(String(_m["uid"]))
+			var _who: String = _rt_node.pop_pending(_uids)
+			if _who != "":
+				decided["viewer_retreat"] = int(decided.get("viewer_retreat", 0)) + 1
+				decisions += 1
+				var _rname := ""
+				for _m in alive:
+					if String(_m["uid"]) == _who:
+						_rname = String(_m["h"].get("name", _who))
+						break
+				_say("%s calls the retreat — the party turns back." % _rname)
+				_finish()
+				return
 		var frac := 0.0
 		for m in alive:
 			frac += float(m["hp"]) / float(m["max"])
@@ -2381,7 +2401,7 @@ func _rammer_drop(mon: Monster, alive: Array) -> void:
 		_give(o, "slowed", 1.5)                       # the ground jumps under them
 		_hero_hit(o)
 		Delve.rammer_struck += 1
-	Sfx.at("hit", mon.global_position)
+	Sfx.at("hit_impact", mon.global_position)
 	if mon.is_inside_tree():
 		mon.nova(MB_DROP_R)                           # S39: the count is SEEN - a shock ring the size of the pile
 	Delve.setpieces_fired["miniboss_drop"] = int(Delve.setpieces_fired.get("miniboss_drop", 0)) + 1
@@ -2396,7 +2416,7 @@ func _fuller_wring(mon: Monster, live_heroes: Array, store: float) -> void:
 		o["hp"] = float(o["hp"]) - _soak(o, base * (0.5 if save >= 12 + floor_no / 4 else 1.0))
 		_hero_hit(o)
 		Delve.fuller_struck += 1
-	Sfx.at("hit", mon.global_position)
+	Sfx.at("hit_impact", mon.global_position)
 	if mon.is_inside_tree():
 		mon.nova(MB_WRING_R)                          # the wring is SEEN - a ring the size of the stocks
 	Delve.setpieces_fired["miniboss_wring"] = int(Delve.setpieces_fired.get("miniboss_wring", 0)) + 1
@@ -2717,7 +2737,7 @@ func _hero_hit(m: Dictionary) -> void:
 	var b: HeroBody = m["body"]
 	if is_instance_valid(b) and b.is_inside_tree():
 		Rig.play(b._anim, "Hit_A")
-		Sfx.at("hit", b.global_position)
+		Sfx.at("hit_impact", b.global_position)
 		_hurt_snd(m)                  # S2: a cry, now and then
 	if float(m["hp"]) > 0.0:
 		return
@@ -3362,13 +3382,13 @@ const TRAP_REACH := 0.9
 const TRAPS := {
 	"SpikeTrap":     {"noun": "a spiked plate", "what": "spikes!", "dice": [2, 6], "sfx": "swing", "name": "a spike trap"},
 	"PressurePlate": {"noun": "a plate", "what": "darts!", "dice": [3, 4], "sfx": "ui", "name": "a pressure plate"},
-	"FireTrap":      {"noun": "a grate", "what": "fire!", "dice": [2, 8], "sfx": "spell", "name": "a fire grate"},
-	"DartTrap":      {"noun": "a loose flagstone", "what": "darts!", "dice": [3, 4], "sfx": "swing", "name": "a dart trap"},
-	"BladeTrap":     {"noun": "a slot in the floor", "what": "a blade!", "dice": [2, 8], "sfx": "swing", "name": "a blade trap"},
+	"FireTrap":      {"noun": "a grate", "what": "fire!", "dice": [2, 8], "sfx": "fireball", "name": "a fire grate"},
+	"DartTrap":      {"noun": "a loose flagstone", "what": "darts!", "dice": [3, 4], "sfx": "arrow_shot", "name": "a dart trap"},
+	"BladeTrap":     {"noun": "a slot in the floor", "what": "a blade!", "dice": [2, 8], "sfx": "sword_swing", "name": "a blade trap"},
 	"PitTrap":       {"noun": "rotten boards", "what": "the floor drops away!", "dice": [2, 6], "sfx": "hit", "name": "a pit"},
-	"PoisonDart":    {"noun": "a loose flagstone", "what": "green darts!", "dice": [1, 4], "sfx": "swing", "name": "a poison-dart trap"},
+	"PoisonDart":    {"noun": "a loose flagstone", "what": "green darts!", "dice": [1, 4], "sfx": "arrow_shot", "name": "a poison-dart trap"},
 	"Portcullis":    {"noun": "a portcullis", "what": "the portcullis crashes down!", "dice": [2, 8], "sfx": "hit", "name": "a portcullis"},
-	"SwarmTrap":     {"noun": "a grated floor", "what": "the bars drop open - something is coming up through them!", "dice": [1, 1], "sfx": "swing", "name": "a swarm grate"},
+	"SwarmTrap":     {"noun": "a grated floor", "what": "the bars drop open - something is coming up through them!", "dice": [1, 1], "sfx": "spider_skitter", "name": "a swarm grate"},
 }
 ## ---- S156: SYSTEM 40's REMAINDER - the paths' bespoke ways (Roster.SPEC_WAYS). Each is a
 ## number that changes in the delve, never a label: who the creature hits, whether a trap goes

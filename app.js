@@ -2243,17 +2243,21 @@ function renderBags(raw) {
   }
   box.append(list);
 }
+// H147: fallen memorial icons — src from page-owned FALLEN_ICONS, safe for img.src (security invariant #2)
+var FALLEN_ICONS = { empty: "web/icons/fallen/fallen_empty.png", stone: "web/icons/fallen/fallen_stone.png" };
+function fallenIcon(key) { var src = FALLEN_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "fallen-icon"; img.width = 22; img.height = 22; return img; }
 function renderFallen(fs) {
   $("nFallen").textContent = fs.length ? fs.length : "";
   const box = $("fallenList");
   box.replaceChildren();
-  if (!fs.length) { box.append(el("p", "empty", FL_TEXT.empty || "No one has fallen. Yet.")); return; }
+  if (!fs.length) { var feIco = fallenIcon("empty"); if (feIco) box.append(feIco); box.append(el("p", "empty", FL_TEXT.empty || "No one has fallen. Yet.")); return; }
   for (let fi = 0; fi < fs.length; fi++) {
     const f = fs[fi];
     if (f == null || typeof f !== "object") continue;
     const g = el("article", "grave");
     g.dataset.fi = String(fi);            // H24: integer the page owns, so the finder can land here
     const head = el("div", "ghead");
+    var fsIco = fallenIcon("stone"); if (fsIco) head.append(fsIco);
     head.append(coat(nameOf(f), "md"));
     const who = el("div", "gwho");
     who.append(document.createTextNode(nameOf(f)));
@@ -8487,6 +8491,9 @@ function finderOpen(r) {
   // "unpublished" until daily.gd ships in the engine. No new hub_actions kind added
   // (per hub directive — game build must close 8-kind backlog first). DAILY_TEXT from
   // hub_daily_text (C-342). All DOM through el() — no innerHTML.
+  // H147: daily check-in icons — src from page-owned DAILY_ICONS, safe for img.src (security invariant #2)
+  var DAILY_ICONS = { done: "web/icons/daily/daily_done.png", missed: "web/icons/daily/daily_missed.png", ready: "web/icons/daily/daily_ready.png", streak: "web/icons/daily/daily_streak.png" };
+  function dailyIcon(key) { var src = DAILY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "daily-icon"; img.width = 20; img.height = 20; return img; }
   const dailyRoot = $("dailyBody"), dailyStat = $("dailyStatus");
   function paintDaily() {
     if (!dailyRoot) return;
@@ -8525,6 +8532,7 @@ function finderOpen(r) {
       if (streak != null && streak > 0) {
         const sEl = el("p", "daily-streak");
         const sText = streak === 1 ? (DAILY_TEXT.streak_one || "Streak: 1 day") : (DAILY_TEXT.streak || "Streak: {n} days").replace("{n}", num(streak));
+        var dsIco = dailyIcon("streak"); if (dsIco) sEl.append(dsIco);
         sEl.append(el("b", "daily-streak-num", sText));
         sEl.setAttribute("aria-label", (DAILY_TEXT.aria_streak || "Streak of {n} days").replace("{n}", num(streak)));
         card.append(sEl);
@@ -8545,8 +8553,10 @@ function finderOpen(r) {
       }
       // Status line
       if (doneToday) {
+        var ddIco = dailyIcon("done"); if (ddIco) card.append(ddIco);
         card.append(el("p", "daily-done", DAILY_TEXT.done_today || "You have checked in today. Come back tomorrow."));
       } else {
+        var drIco = dailyIcon("ready"); if (drIco) card.append(drIco);
         card.append(el("p", "daily-ready", DAILY_TEXT.ready || "You have not checked in today."));
       }
     }
@@ -9115,6 +9125,9 @@ function finderOpen(r) {
   // retreat_in_scar, retreat_party, retreat_cost). "unpublished" until retreat
   // system ships. No new hub_actions kind added (per hub directive). RET_TEXT
   // from hub_retreat_text (C-347). All DOM through el() — no innerHTML.
+  // H147: retreat icons — src from page-owned RETREAT_ICONS, safe for img.src (security invariant #2)
+  var RETREAT_ICONS = { horn: "web/icons/retreat/retreat_horn.png", rearguard: "web/icons/retreat/retreat_rearguard.png", rout: "web/icons/retreat/retreat_rout.png", safe: "web/icons/retreat/retreat_safe.png" };
+  function retreatIcon(key) { var src = RETREAT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "retreat-icon"; img.width = 22; img.height = 22; return img; }
   const retRoot = $("retreatBody"), retStat = $("retreatStatus");
   function paintRetreat() {
     if (!retRoot) return;
@@ -9145,15 +9158,19 @@ function finderOpen(r) {
     const isParty = !!h.retreat_party;
     const cost = h.retreat_cost != null ? h.retreat_cost : null;
     if (!inScar) {
+      var rsIco = retreatIcon("safe"); if (rsIco) card.append(rsIco);
       card.append(el("p", "retreat-unavail", RET_TEXT.unavailable || "You are not in the scar. There is nothing to fall back from."));
     } else if (cooldown) {
+      var rrIco = retreatIcon("rout"); if (rrIco) card.append(rrIco);
       card.append(el("p", "retreat-cd", (RET_TEXT.cooldown || "You can fall back again in {time}.").replace("{time}", cooldown)));
     } else if (ready) {
+      var rhIco = retreatIcon("horn"); if (rhIco) card.append(rhIco);
       card.append(el("p", "retreat-ready", RET_TEXT.ready || "You can fall back."));
     }
     // Party vs solo
     if (inScar) {
       if (isParty) {
+        var rgIco = retreatIcon("rearguard"); if (rgIco) card.append(rgIco);
         card.append(el("p", "retreat-party", RET_TEXT.party_note || "Your band goes with you. Everyone is called back together."));
       } else {
         card.append(el("p", "retreat-solo", RET_TEXT.solo_note || "You go back alone."));
@@ -9777,6 +9794,9 @@ function finderOpen(r) {
     return li;
   }
     // H117: Dice Table panel (hub_dice_text, 33 keys). Tavern dice game — stakes, throws, records.
+    // H147: dice table icons — src from page-owned DICE_ICONS, safe for img.src (security invariant #2)
+    var DICE_ICONS = { lose: "web/icons/dice/dice_lose.png", stake: "web/icons/dice/dice_stake.png", tie: "web/icons/dice/dice_tie.png", win: "web/icons/dice/dice_win.png" };
+    function diceIcon(key) { var src = DICE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dice-icon"; img.width = 20; img.height = 20; return img; }
     const diceTableRoot = $("diceTableBody"), diceTableStat = $("diceTableStatus");
     function paintDiceTable() {
       if (!diceTableRoot) return;
@@ -9809,6 +9829,7 @@ function finderOpen(r) {
       // Stake limits
       const limitsDiv = document.createElement("div");
       limitsDiv.className = "dice-table-limits";
+      var dsIco2 = diceIcon("stake"); if (dsIco2) limitsDiv.appendChild(dsIco2);
       limitsDiv.appendChild(el("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
       limitsDiv.appendChild(el("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
       card.appendChild(limitsDiv);
@@ -9844,6 +9865,7 @@ function finderOpen(r) {
         for (const t of throws) {
           const li = document.createElement("li");
           li.appendChild(el("span", clean(String(t.name ?? "?"), 40)));
+          var dKey = String(t.result ?? "").toLowerCase(); if (dKey === "win" || dKey === "lose" || dKey === "tie") { var dtIco = diceIcon(dKey); if (dtIco) li.appendChild(dtIco); }
           li.appendChild(el("span", " " + clean(String(t.result ?? "?"), 60)));
           ul.appendChild(li);
         }
@@ -9863,9 +9885,9 @@ function finderOpen(r) {
         if (own.last_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
         if (own.stake_line != null) { ownDiv.appendChild(el("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
         if (own.dealer_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
-        if (own.outcome === "win") { ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
-        else if (own.outcome === "lose") { ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
-        else if (own.outcome === "tie") { ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
+        if (own.outcome === "win") { var dwIco = diceIcon("win"); if (dwIco) ownDiv.appendChild(dwIco); ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
+        else if (own.outcome === "lose") { var dlIco = diceIcon("lose"); if (dlIco) ownDiv.appendChild(dlIco); ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
+        else if (own.outcome === "tie") { var dtiIco = diceIcon("tie"); if (dtiIco) ownDiv.appendChild(dtiIco); ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
         // Record
         const recDiv = document.createElement("div");
         recDiv.className = "dice-table-record";
@@ -10409,6 +10431,9 @@ function finderOpen(r) {
   // H121: Encyclopedia panel (hub_encyclopedia_text, 36 keys). The Ledger of Things —
   // drops, materials, recipes discovery. Read-only viewer of snapshot encyclopedia data.
   // ENCY_TEXT from hub_encyclopedia_text. All DOM through el() — no innerHTML.
+  // H147: encyclopedia/lore icons — src from page-owned LORE_ICONS, safe for img.src (security invariant #2)
+  var LORE_ICONS = { book: "web/icons/lore/lore_book.png", chapters: "web/icons/lore/lore_chapters.png", crier: "web/icons/lore/lore_crier.png", empty: "web/icons/lore/lore_empty.png", plaque: "web/icons/lore/lore_plaque.png", stone: "web/icons/lore/lore_stone.png", turn: "web/icons/lore/lore_turn.png", unpublished: "web/icons/lore/lore_unpublished.png" };
+  function loreIcon(key) { var src = LORE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "lore-icon"; img.width = 20; img.height = 20; return img; }
   const encyRoot = $("encyBody"), encyStat = $("encyStatus");
   function paintEncyclopedia() {
     if (!encyRoot) return;
@@ -10425,6 +10450,7 @@ function finderOpen(r) {
     encyRoot.append(top);
     var h = myHeroRow();
     var card = el("div", "ency-card hub-card");
+    var lbIco = loreIcon("book"); if (lbIco) card.append(lbIco);
     card.append(el("h3", "room-h", ENCY_TEXT.title || "The Ledger of Things"));
     card.append(el("p", "note", ENCY_TEXT.intro || "The town keeps a record of every drop and every recipe. You see what your hands have already met."));
     if (!h) {
@@ -10550,6 +10576,7 @@ function finderOpen(r) {
       // Count line
       if (totalCount === 0) {
         var emptyKey = "empty_" + activeTab;
+        var leIco = loreIcon("empty"); if (leIco) contentDiv.append(leIco);
         contentDiv.append(el("p", "note", ENCY_TEXT[emptyKey] || "No entries are recorded."));
         return;
       }
@@ -10576,6 +10603,7 @@ function finderOpen(r) {
         var entryName = it.known ? clean(String(it.name || ""), 60) : (ENCY_TEXT.unknown_name || "???");
         var state = it.known ? (ENCY_TEXT.known || "Known") : (ENCY_TEXT.unknown || "Not yet found");
         li.setAttribute("aria-label", (ENCY_TEXT.aria_entry || "{name}, {state}").replace("{name}", entryName).replace("{state}", state));
+        if (it.known) { var ltIco = loreIcon("turn"); if (ltIco) li.append(ltIco); }
         var nameP = el("p", "ency-entry-name", entryName);
         li.append(nameP);
         li.append(el("span", "ency-entry-state", state));
@@ -10634,6 +10662,9 @@ function finderOpen(r) {
   // Town stalls from snapshot (town.viewer_stalls[]), hero stall from hero fields.
   // No hub_actions kind yet (System 29 not shipped). Read-only until engine lands.
   // SHOP_VS_TEXT from hub_viewershop_text (C-348). All DOM through el() — no innerHTML.
+  // H147: viewer shop icons — src from page-owned SHOP_ICONS, safe for img.src (security invariant #2)
+  var SHOP_ICONS = { closed: "web/icons/shops/shop_closed.png", open: "web/icons/shops/shop_open.png", sold: "web/icons/shops/shop_sold.png", stocked: "web/icons/shops/shop_stocked.png" };
+  function shopIcon(key) { var src = SHOP_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "shop-icon"; img.width = 20; img.height = 20; return img; }
   const vsRoot = $("viewershopBody"), vsStat = $("viewershopStatus");
   function paintViewershop() {
     if (!vsRoot) return;
@@ -10678,6 +10709,7 @@ function finderOpen(r) {
           : (SHOP_VS_TEXT.owner || "{name}\u2019s stall").replace("{name}", ownerName);
         li.append(el("b", "vs-name", stallName));
         li.append(el("span", "vs-owner", " \u2014 " + ownerLabel));
+        var shIco = shopIcon(stall.open ? "open" : "closed"); if (shIco) li.append(shIco);
         const status = stall.open ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed");
         li.append(el("span", "vs-status" + (stall.open ? " vs-open" : " vs-closed"), " \u00b7 " + status));
         if (stall.stock_count != null) {
@@ -10698,7 +10730,7 @@ function finderOpen(r) {
             if (item.qty != null && item.qty > 1) {
               sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
             }
-            if (item.sold) {
+            if (item.sold) { var slIco = shopIcon("sold"); if (slIco) sli.append(slIco);
               sli.append(el("span", "vs-sold-tag", " " + (SHOP_VS_TEXT.sold || "Sold")));
             }
             shelf.append(sli);
@@ -10720,6 +10752,7 @@ function finderOpen(r) {
     } else {
       const sName = clean(String(h.stall_name), 40);
       myStall.append(el("p", "vs-mystall-name", (SHOP_VS_TEXT.stall_name || "Stall name") + ": " + sName));
+      var msIco = shopIcon(!!h.stall_open ? "open" : "closed"); if (msIco) myStall.append(msIco);
       const myOpen = !!h.stall_open;
       myStall.append(el("span", "vs-status" + (myOpen ? " vs-open" : " vs-closed"),
         myOpen ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed")));

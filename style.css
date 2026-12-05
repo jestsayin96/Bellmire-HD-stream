@@ -3128,6 +3128,11 @@ html.watch .retreat-cd { color: var(--gold-lt, #c9a74e); }
 .lore-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
 .retreat-icon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 5px; }
 .shop-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
+/* H148: four icon categories wired — dropbag, prestige, shadow, deeds */
+.dropbag-icon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 5px; }
+.prestige-icon { width: 24px; height: 24px; flex-shrink: 0; vertical-align: middle; margin-right: 6px; display: block; margin-bottom: 4px; }
+.shadow-icon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 5px; }
+.deed-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
 
 html.watch .errand-card { border-color: rgba(233,214,168,.12); }
 html.watch .errand-current { border-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.08); }

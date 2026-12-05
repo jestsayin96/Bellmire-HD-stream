@@ -9545,6 +9545,8 @@ function finderOpen(r) {
   // No new hub_actions kind (read-only until engine System 19 actions land).
   // DROPBAG_TEXT from hub_dropbag_text (C-342). All DOM through el() — no innerHTML.
   const dropbagRoot = $("dropbagBody"), dropbagStat = $("dropbagStatus");
+  const DROPBAG_ICONS = { fresh: "web/icons/places/dropbag_fresh.png", open: "web/icons/places/dropbag_open.png", gone: "web/icons/places/dropbag_gone.png", fading: "web/icons/places/dropbag_fading.png", gold: "web/icons/places/dropbag_gold.png", oil: "web/icons/places/dropbag_oil.png", potions: "web/icons/places/dropbag_potions.png" };
+  function dropbagIcon(key) { var src = DROPBAG_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dropbag-icon"; img.width = 22; img.height = 22; return img; }
   function paintDropbag() {
     if (!dropbagRoot) return;
     dropbagRoot.replaceChildren();
@@ -9575,6 +9577,7 @@ function finderOpen(r) {
       yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
     } else {
       const bagInfo = el("div", "dropbag-info");
+      var dbSt = myBag.gone ? "gone" : myBag.window_open ? "open" : "fresh"; var dbIc = dropbagIcon(dbSt); if (dbIc) bagInfo.append(dbIc);
       // Where it lies
       const floorN = myBag.floor != null ? String(myBag.floor) : "";
       if (floorN) {
@@ -9624,6 +9627,7 @@ function finderOpen(r) {
       floorBags.slice(0, 20).forEach(function(bag) {
         if (!bag || typeof bag !== "object") return;
         const li = el("li", "room-row dropbag-row");
+        var fbSt = bag.window_open ? "open" : "fresh"; var fbIc = dropbagIcon(fbSt); if (fbIc) li.append(fbIc);
         const owner = bag.name ? clean(String(bag.name), 40) : "?";
         li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", owner)));
         // Floor
@@ -10062,6 +10066,8 @@ function finderOpen(r) {
   // No hub_actions kind (read-only until engine prestige_reset kind lands).
   // PRES_TEXT from hub_prestige_text. All DOM through el() — no innerHTML.
   const presRoot = $("presBody"), presStat = $("presStatus");
+  const PRESTIGE_ICONS = { newcomer: "web/icons/places/prestige_newcomer.png", proven: "web/icons/places/prestige_proven.png", veteran: "web/icons/places/prestige_veteran.png", elite: "web/icons/places/prestige_elite.png", legend: "web/icons/places/prestige_legend.png" };
+  function prestigeIcon(key) { var src = PRESTIGE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "prestige-icon"; img.width = 24; img.height = 24; return img; }
   function paintPrestige() {
     if (!presRoot) return;
     presRoot.replaceChildren();
@@ -10107,6 +10113,7 @@ function finderOpen(r) {
       var rankP = el("p", "", rankLabel);
       if (pTotalRanks != null) { rankP.setAttribute("aria-label", (PRES_TEXT.aria_rank || "Mark {n} of {total}").replace("{n}", clean(String(pRank), 10)).replace("{total}", clean(String(pTotalRanks), 10))); }
       rankDiv.append(rankP);
+      var presKey = pRankName ? String(pRankName).toLowerCase().trim() : "newcomer"; var presIc = prestigeIcon(presKey); if (presIc) rankDiv.append(presIc);
     }
     if (pNextName) {
       rankDiv.append(el("p", "note", (PRES_TEXT.rank_next || "Next mark: {name}").replace("{name}", clean(String(pNextName), 40))));
@@ -10205,6 +10212,8 @@ function finderOpen(r) {
   // shadow_join/shadow_leave/shadow_take hub_actions kinds land in the engine.
   // SHADOW_TEXT from hub_shadow_text (40 keys). All DOM through el() — no innerHTML.
   const shadowRoot = $("shadowBody"), shadowStat = $("shadowStatus");
+  const SHADOW_ICONS = { cells: "web/icons/shadow/shadow_cells.png", duel: "web/icons/shadow/shadow_duel.png", hall_1: "web/icons/shadow/shadow_hall_1.png", hall_2: "web/icons/shadow/shadow_hall_2.png", hall_3: "web/icons/shadow/shadow_hall_3.png", job: "web/icons/shadow/shadow_job.png", job_extortion: "web/icons/shadow/shadow_job_extortion.png", job_forgery: "web/icons/shadow/shadow_job_forgery.png", job_sabotage: "web/icons/shadow/shadow_job_sabotage.png", job_smuggling: "web/icons/shadow/shadow_job_smuggling.png", record: "web/icons/shadow/shadow_record.png", steal: "web/icons/shadow/shadow_steal.png" };
+  function shadowIcon(key) { var src = SHADOW_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "shadow-icon"; img.width = 22; img.height = 22; return img; }
   function paintShadow() {
     if (!shadowRoot) return;
     shadowRoot.replaceChildren();
@@ -10261,6 +10270,7 @@ function finderOpen(r) {
     var hallLvl = h.shadow_hall_level != null ? h.shadow_hall_level : null;
     if (hallLvl != null && Number.isFinite(+hallLvl)) {
       hallDiv.append(el("p", "", (SHADOW_TEXT.hall_level || "The hall is level {level}.").replace("{level}", clean(String(+hallLvl), 10))));
+      var hallKey = +hallLvl >= 3 ? "hall_3" : +hallLvl >= 2 ? "hall_2" : "hall_1"; var hallIc = shadowIcon(hallKey); if (hallIc) hallDiv.append(hallIc);
     }
     hallDiv.append(el("p", "note", SHADOW_TEXT.hall_grow || "The hall grows as its members do."));
     hallDiv.append(el("p", "note", SHADOW_TEXT.hall_note || "What the hall takes, the town may take back."));
@@ -10277,6 +10287,7 @@ function finderOpen(r) {
       darkBoard.slice(0, 10).forEach(function(job) {
         if (!job || typeof job !== "object") return;
         var li = el("li", "room-row shadow-job");
+        var jnLow = (job.name ? String(job.name) : "").toLowerCase().replace(/[^a-z]/g, ""); var jIc = shadowIcon("job_" + jnLow) || shadowIcon("job"); if (jIc) li.append(jIc);
         var jobName = job.name ? clean(String(job.name), 60) : "";
         var jobLine = el("p", "shadow-job-name", (SHADOW_TEXT.job_line || "{job}").replace("{job}", jobName));
         jobLine.setAttribute("aria-label", (SHADOW_TEXT.aria_job || "Dark work: {job}").replace("{job}", jobName));
@@ -10296,6 +10307,7 @@ function finderOpen(r) {
     // --- JAIL section ---
     var jailDiv = el("div", "shadow-jail");
     jailDiv.append(el("h4", "room-h", SHADOW_TEXT.jail_title || "The cells"));
+    var cellIc = shadowIcon("cells"); if (cellIc) jailDiv.append(cellIc);
     var jailed = !!h.jailed;
     if (jailed) {
       var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
@@ -11439,6 +11451,8 @@ function finderOpen(r) {
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
   const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");
+  const DEED_ICONS = { earned: "web/icons/places/deed_earned.png", locked: "web/icons/places/deed_locked.png", fifty_errands: "web/icons/places/deed_fifty_errands.png", first_dawn: "web/icons/places/deed_first_dawn.png", first_errand: "web/icons/places/deed_first_errand.png", first_prestige: "web/icons/places/deed_first_prestige.png", month_keeper: "web/icons/places/deed_month_keeper.png", night_owl: "web/icons/places/deed_night_owl.png", proven_rank: "web/icons/places/deed_proven_rank.png", shadow_sworn: "web/icons/places/deed_shadow_sworn.png", streak_seven: "web/icons/places/deed_streak_seven.png", streak_three: "web/icons/places/deed_streak_three.png", ten_errands: "web/icons/places/deed_ten_errands.png", veteran_rank: "web/icons/places/deed_veteran_rank.png", virtuous: "web/icons/places/deed_virtuous.png", week_walker: "web/icons/places/deed_week_walker.png" };
+  function deedIcon(key) { var src = DEED_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "deed-icon"; img.width = 20; img.height = 20; return img; }
   function paintDeeds() {
     if (!deedsRoot) return;
     deedsRoot.replaceChildren();
@@ -11509,6 +11523,7 @@ function finderOpen(r) {
           const isHidden = !!d.hidden && !isEarned;
           const li = el("li", "deeds-row" + (isEarned ? " deed-earned" : " deed-locked"));
           li.setAttribute("aria-label", (DEEDS_TEXT.aria_deed || "{name}, {state}").replace("{name}", name).replace("{state}", isEarned ? (DEEDS_TEXT.earned || "Earned") : (DEEDS_TEXT.locked || "Not yet earned")));
+          var dKey = isHidden ? "locked" : (function(){ var n = (d.name != null ? String(d.name) : "").toLowerCase().replace(/\bof\b|\bthe\b|\ba\b/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); return DEED_ICONS[n] ? n : (isEarned ? "earned" : "locked"); })(); var dIc = deedIcon(dKey); if (dIc) li.append(dIc);
           if (isHidden) {
             li.append(el("span", "deed-name deed-hidden-name", DEEDS_TEXT.hidden || "A hidden deed. Keep walking."));
           } else {
@@ -11551,6 +11566,7 @@ function finderOpen(r) {
       const rul = el("ul", "room-list deeds-list");
       recentDeeds.slice(0, 5).forEach(function(d) {
         const li = el("li", "deeds-row deed-earned deed-recent-item");
+        var rdKey = (function(){ var n = (d.name ? String(d.name) : "").toLowerCase().replace(/\bof\b|\bthe\b|\ba\b/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); return DEED_ICONS[n] ? n : "earned"; })(); var rdIc = deedIcon(rdKey); if (rdIc) li.append(rdIc);
         li.append(el("b", "deed-name", clean(String(d.name || ""), 60)));
         if (d.earned_on) li.append(el("span", "deed-date note", " \u2014 " + (DEEDS_TEXT.earned_on || "Earned {date}").replace("{date}", clean(String(d.earned_on), 20))));
         rul.append(li);

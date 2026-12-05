@@ -1,5 +1,28 @@
 # Research notes for the hub's phase-1 elevation
 
+## H148 — Icon wiring: dropbag, prestige, shadow, deeds (4 categories, 40 icons)
+
+**What changed**
+- Added 4 icon constant maps: DROPBAG_ICONS (7 icons), PRESTIGE_ICONS (5), SHADOW_ICONS (12), DEED_ICONS (16)
+- Added 4 icon helper functions: dropbagIcon(), prestigeIcon(), shadowIcon(), deedIcon()
+- Added 4 CSS classes: .dropbag-icon, .prestige-icon, .shadow-icon, .deed-icon
+- Wired icons into paintDropbag: status icon (fresh/open/gone) on user's bag + each floor bag row
+- Wired icons into paintPrestige: rank tier icon (newcomer/proven/veteran/elite/legend) in YOUR MARK section
+- Wired icons into paintShadow: hall level icon (hall_1/2/3), job type icons on dark board, cells icon in jail section
+- Wired icons into paintDeeds: specific deed icon per deed name (16 named deeds), earned/locked fallback, recent deeds
+- Bumped cache: app.js v70→v71, style.css v55→v56
+
+**Security**
+- innerHTML count: 45 (unchanged)
+- All new DOM through el() + createElement — no innerHTML for any icon
+- Icon paths are page-owned constants — no snapshot value used as src
+- CSP meta unchanged
+
+**Files touched**
+- app.js: v70→v71 (4 icon maps, 4 helpers, 8 insertion points across 4 paint functions)
+- style.css: v55→v56 (5 CSS rules added)
+- index.html: cache bust bumps only
+
 ## H147 — Six more icon categories wired (26 icons across 6 panels)
 - Added 6 ICON maps + 6 helper functions:
   - DAILY_ICONS (4 icons) — streak, done, ready, missed status icons

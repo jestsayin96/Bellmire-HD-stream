@@ -67,6 +67,87 @@ BLOCKER ON MR. E: None. Node was the last paused item and it is live.
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
 
 
+## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
+
+Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
+work on i want you guys to run the game and have someone monitor it for
+an hour". Standing order active through 10 Dec deadline.
+
+### TRIGGER CONDITION (watch for this each SV cycle)
+Launch the live playtest when EITHER:
+- Two consecutive TL cycles land 0 non-trivial merges (only syncs and
+  stand-down notes, no feature code), OR
+- All 7 lanes have an active stand-down note for the current cycle, OR
+- Mr. E says "go" / "run it" / "launch the playtest" in chat.
+
+Current state at SV-139: NOT YET. Fleet still shipping (S301/S302 harness,
+C-379 dead-data pools, H139 count badges, icons-28 art, U308 HUD standdown).
+Likely trigger date: 7-8 Dec depending on remaining work velocity.
+
+### GB PREP TASK (OWNED BY GB, NOT BLOCKING STANDING WORK)
+Author `scripts/qa/playtest_live_hour.gd` - a 60-minute MainLoop script:
+- Full Town boot with ALL subsystem gates flipped open (viewer_shop,
+  betting_parlour, rally_grounds, retreat, training_yard, marketplace,
+  shadow_hall, delve, shop_*, bank, inn, errands, etc.)
+- Every 5-15s, synthesize 1-3 fake hub_actions rows from a weighted
+  viewer distribution:
+    enlist 20%, hero 15%, buy 15%, wear 10%, party_* (any) 10%,
+    specialize 5%, respec 5%, dye 5%, quest 3%, bank 3%, errand 3%,
+    train 2%, scout 2%, rally 1%, bet 1%
+- Run each through town.chat_line() end-to-end, catch runtime errors
+- Snapshot full state to `docs/playtest_live/state_<minute>.json` every 60s
+- Take viewport screenshot to `renders/playtest_live/frame_<minute>.png` every 60s
+- Append to `docs/PLAYTEST_LIVE_HOUR_<ts>.log` all errors/warnings/chat_line calls
+- At T=60min, write `docs/PLAYTEST_LIVE_HOUR_<ts>.md` with verdict
+  (GAME IS DONE / GAME BROKE WITH <list>), counts by KIND, error summary
+- Exit clean after 60 min
+
+Launch command template (SV executes when trigger fires):
+    cd "C:\hd adventure\bellmire-sup"
+    start /B "" "D:\1game\Godot_v4.7.2-stable_win64_console.exe" ^
+      --headless --path . ^
+      --script res://scripts/qa/playtest_live_hour.gd ^
+      --quit-after 3600
+
+### MONITOR SCHEDULED TASK (SV creates when trigger fires)
+Name: "PlaytestMonitor"
+Cron: every 10 min for 6 ticks starting T+10 after launch (one-shot
+      style via 6 separate one-shot triggers, or a cron set to fire
+      every 10 min with a cutoff file to self-disable at T+60)
+Prompt (standalone, fresh session each fire):
+  "You are the LIVE PLAYTEST MONITOR for Bellmire HD. A 60-min headless
+   Godot run is in progress. Via Blender bridge on jestai, tail the
+   latest docs/PLAYTEST_LIVE_HOUR_*.log and look at the latest
+   docs/playtest_live/state_*.json. Report: minute elapsed, total
+   hub_actions processed, errors by KIND, any state anomalies (gold
+   going negative, roster deaths, RLS refusals, snapshot writes).
+   Send Mr. E a PushNotification only if an actual failure appears
+   (runtime error, 30+ sec silence, crashed process). Otherwise just
+   write a short tick entry in Project doc
+   claude/playtest-monitor-<date>-tick<N>.md and return. At tick 6
+   (T+60), read the final verdict .md, write a summary to
+   claude/playtest-monitor-<date>-FINAL.md, and push-notify Mr. E
+   with the one-line verdict."
+
+### DEFAULT PLAYTEST MODE
+Synthetic viewer traffic (fake hub_actions injected by the harness).
+This is the default so SV can run anytime. If Mr. E later asks to
+time it to a real stream, swap the synthetic injector for a "listen
+to live Supabase hub_actions" mode and launch during his stream
+window.
+
+### DELIVERABLES SV MUST HAVE READY BEFORE TRIGGER FIRES
+1. scripts/qa/playtest_live_hour.gd committed on main (GB builds)
+2. renders/playtest_live/ and docs/playtest_live/ directories in repo
+   (empty .keep files is fine)
+3. Monitor scheduled-task prompt verified under create_trigger
+   (SV-140+ can dry-run)
+4. Confirmation that Godot will launch headless without blocking the
+   Blender bridge (test with a 30-sec script first)
+
+Carry forward in every SV FOR-THE-SUPERVISOR section until executed
+and reported DONE.
+
 ## FOR THE TEAM LEAD (SV-139 direction - 00:13 CT, 5 Dec)
 
 The main critical-path blockers are GONE. Node + ffmpeg + music-studio all

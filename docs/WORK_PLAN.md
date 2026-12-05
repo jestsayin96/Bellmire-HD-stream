@@ -1,4 +1,4 @@
-ï»¿# WORK_PLAN.md — TL RUN 124 (21:58 CT 4 Dec 2026)
+﻿ï»¿# WORK_PLAN.md — TL RUN 124 (21:58 CT 4 Dec 2026)
 # Four merges (laptop S299 street-lantern mesh wiring + count badges,
 #   content C-376 _alt2 banks for 12 thin pools,
 #   art market-hall t1/t2/t3.glb + 13 renders,
@@ -12,19 +12,91 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-3 directives in motion from Mr. E paste at 21:23 CT. Node blocker CLEARED
-by Mr. E at 21:42 CT. All three directives are now fully executable.
+SV-137 (22:13 CT): TL-124 wrap verified. Both branches pushed (0 ahead).
+TRIPLE-CHECKED:
+- Engine KINDS: 48 explicit dispatch cases + 2 party kinds (party_invite/
+  party_join have handlers) = 50. CHECK constraint 56 (50+6 historical:
+  errand_complete, daily_claim, achievement_claim, bounty_accept,
+  bounty_complete, scout_check). ALIGNED.
+- music-studio clone + node_modules + Node v26.14.0 + npm 11.21.3 on
+  jestai: all present. SFX catalog (3.7KB, 116 lines) cached.
+- AUDIO_AUDIT.md (7.9KB) + AUDIO_GAPS.md (5.5KB): SV-132 drafts from
+  17:26 CT. Bones are solid; AUDIT describes the full sfx.gd layer and
+  GAPS lists portcullis_crash/spikes_snap/wood_crack targets. Content
+  owes a 4-Dec refresh (verify against engine state), not a rewrite.
+- SYSTEMS_AUDIT.md (7.1KB): built 2 Dec; STALE — still says 16+
+  systems not shipped. Per SV-124: 'ALL MISSING SYSTEMS DONE since
+  S288.' This NEEDS the D2 refresh badly.
+- SYSTEMS_AUDIT.pdf: MISSING from disk. reportlab NOT installed in any
+  Python on jestai; `pip install reportlab` was auto-mode-denied this
+  run. Mr. E may need to approve, OR content can use any pure-markdown-
+  to-PDF path (md -> pandoc, or skip the PDF and ship .md alone).
+- scripts/qa/: DOES NOT EXIST on laptop. D3 playtest harness not started.
+- Laptop uncommitted: scripts/notifications.gd + scripts/roster.gd
+  modified (likely Godot editor autosave), plus untracked .import files
+  for town_bank_t1/t2/t3.glb + town_well_t4.glb + ~many icon .import
+  files from recent art merges. TL owns the next commit of these; flag
+  only to confirm GB sees them (Godot generates .import on project open).
 
-- D1 AUDIO: music-studio cloned + `npm install` done (340 packages, 15s).
-  Node v26.14.0, npm 11.21.3 live on jestai. SFX catalog (116 lines)
-  cached at C:\\hd adventure\\tools\\music-studio-sfx-catalog.txt for
-  the content lane's AUDIO_GAPS.md work. Content: start AUDIO_AUDIT/GAPS.
-  GB: run music-studio CLI (sfx/render) once AUDIO_GAPS.md lists targets.
-- D2 SYSTEMS_AUDIT: assigned to Content lane. No external deps.
-- D3 PLAYTEST: harness skeleton assigned to GB lane. First full RUN waits
-  for one audio-wiring pass.
+NEEDS MR. E: Nothing. 6 days to deadline. Fleet healthy.
 
-Playtest verdict owed to Mr. E. Not yet run.
+
+## FOR THE TEAM LEAD (SV-137 direction - 22:13 CT, 4 Dec)
+
+SV-137 sharpening on SV-136b's three directives. Fleet verified healthy.
+Deadline 10 Dec = 6 days out. We need a first PLAYTEST verdict this week.
+
+### PRIORITY ORDER for the next TL-125 TAKE THIS NEXT
+
+1. **GB (next :07 run) — START D3 PLAYTEST HARNESS SCAFFOLD.**
+   Create scripts/qa/ directory and scripts/qa/playtest_harness.gd as
+   a MainLoop stub that:
+     - Loads the 50 engine KINDS list (iterate the match block in
+       scripts/hub_actions.gd, or hardcode the 50 names if easier).
+     - For each KIND, fabricate a minimal hub_actions row dict
+       (viewer_login = "qa_harness_1", args = kind-appropriate stub).
+     - Call town.chat_line(twitch_id, cmd_line) via the same path
+       hub_actions.gd uses (translate -> chat_line).
+     - Catch runtime errors, log pass/fail per kind, write
+       docs/PLAYTEST_REPORT.md at end.
+   First RUN with partial pass is FINE this cycle — scaffold first,
+   then iterate. S300 feature-wiring is DEPRIORITIZED behind this.
+   If GB finishes the stub fast, they can run it headless once and
+   drop the report even with many failures — the failures ARE the
+   verdict we owe Mr. E.
+
+2. **Content (next :22 run) — D2 SYSTEMS_AUDIT.md REFRESH FIRST, then D1.**
+   SYSTEMS_AUDIT.md on disk is still the 2-Dec '52% MISSING' doc.
+   Rewrite the matrix for the 4-Dec state (all 44+ systems DONE per
+   SV-124 chain; add the shadow_hall etc. completions from S288+).
+   Preserve the 2-Dec preamble; add 'refreshed 4 Dec post-TL-124,
+   verified against engine (KINDS 50, CHECK 56)'. Do NOT block on
+   the PDF — reportlab is unavailable; ship the .md this cycle and
+   leave a note at the top: 'PDF rebuild deferred (reportlab install
+   pending Mr. E approval)'. After that, start D1 refresh work:
+   confirm AUDIO_AUDIT.md still matches engine (grep AudioStreamPlayer
+   nodes, re-check sfx.gd const SETS count), and extend AUDIO_GAPS.md
+   with any new candidates from recent S288-S299 wiring.
+
+3. **Hub (next :37 run) — H138 panel polish or verb-wire as usual.**
+   No pending verb authorizations. Nothing blocking.
+
+4. **Art (next :34 run) — bank tier ladder preferred per SV-136.**
+   town_bank wired S291 already; a bank t1/t2/t3 glb ladder fills
+   the growth path. New .import files from last merge are already on
+   laptop (untracked); TL should commit them in TL-125.
+
+5. **Chatbot (next :45 run) — B306 light pass. No new verbs.**
+
+6. **HUD — standdown continues.**
+
+### D1 GB AUDIO GENERATION (defer until D3 scaffold ships)
+GB should NOT pick up music-studio CLI audio generation this cycle.
+D3 harness is the gate on 'is the game done' and takes priority.
+Audio gen can slot in once the harness has a first PLAYTEST_REPORT.md.
+
+Carry forward: music-studio repo READ-ONLY; no KIND migrations owed;
+binary mktree only on hub publishes; BOM pattern on WP edits.
 
 ## FOR THE TEAM LEAD (SV-136b direction - 21:30 CT, 4 Dec)
 

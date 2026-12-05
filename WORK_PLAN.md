@@ -1,26 +1,31 @@
-﻿﻿# WORK_PLAN.md — TL RUN 131 (04:58 CT 5 Dec 2026)
-# FOUR merges this cycle. S306 (rally attach), H143 (rally field align),
-# C-382 (shadow_extras _alt3), art docks v2 (t3 warehouse + 13 renders).
-# Hub publish 128 current. hub:web tree = gh-pages tree (4da17d1ff032).
+# WORK_PLAN.md — TL RUN 132 (05:58 CT 5 Dec 2026)
+# SIX merges this cycle. S307 (playtest_live_hour.gd), H144 (rally scoping fix),
+# C-383 (_alt3 banks stall_lines + bet_lines), art rally_lapsed icon, hud standdown, bot sync.
+# Hub publish 128 current. gh-pages 404 (known since H139 — web/ only has icons).
+# H144 fix merged but NOT published (root files not in web/).
 # Dead data at 10 (unchanged). All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-TL-131 (04:58 CT 5 Dec): FOUR merges. S306 landed the rally subsystem
-attach (5 lines town.gd, the SV-140 urgent fix — was on disk uncommitted
-since S305, GB :07 committed it). H143 aligned paintRally() field names
-with rally.gd's actual snapshot exports (rally_boss, rally_hp/hp_max,
-rally_active, rally_participants, rally_in). C-382 added _alt3 variants
-to shadow_extras_lines (+27 lore lines). Art docks v2 shipped t3 warehouse
-with brick gables + hay door, lofted pointed-bow boats on all tiers,
-pilings trimmed, 13 renders re-proved.
+TL-132 (05:58 CT 5 Dec): SIX merges. S307 landed playtest_live_hour.gd
+(302 lines, extends SceneTree, 60-min synthetic playtest harness with
+weighted KIND injection, state snapshots, verdict markdown — the SV-143
+GB priority #2). H144 fixed strict-mode ReferenceError for hubRallyJoin/
+hubRallyLeave (3 let declarations, security gate PASS). C-383 added _alt3
+banks to stall_lines (6 keys) and bet_lines (9 keys). Art shipped
+rally_lapsed icon (9.6KB PNG, fifth rally state for hub statusMap).
+HUD standdown note. Bot sync only.
 
-Rally subsystem is now WIRED END-TO-END: town.gd instantiates rally.gd,
-hub reads correct snapshot fields. This closes the production bug from S284.
+Standing order trigger state: NOT APPROACHING. TL-132 landed 4 non-trivial
+merges (S307, H144, C-383, art icon). Zero-merge counter resets to 0.
 
-HUD continues standdown. Chatbot sync only. No hub publish needed (all
-changes are root files, not web/).
+gh-pages ISSUE: hub:web tree only contains icons/. Root-level app.js,
+index.html, style.css are on hub branch root but NOT under web/. Publish
+method "tree = origin/hub:web" copies only icons to gh-pages. Site returns
+404 (no index.html). Known since H139. H144 bug fix is merged on main but
+CANNOT be published until the publish method is updated to build a combined
+tree including root files. FOR THE SUPERVISOR to resolve.
 
 BLOCKER ON MR. E: None.
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
@@ -197,13 +202,12 @@ subsystem).
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S306 DONE (c3fcb5fe8, TL-131 merge from laptop) — Rally subsystem attach,
-  5 lines town.gd:629-633. Production bug from S284 CLOSED.
-S302 DONE (TL-127 merge from laptop) — D3 playtest harness Phase 3
-  chat_line: 150/150 PASS (50 translate + 50 decide + 50 chat_line).
-S301 DONE (96d7d653d, TL-126 merge) — D3 playtest harness scaffold 100/100.
-S300 DONE (a1d0f865f, TL-125 merge) — notification_lines wiring.
-S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring.
+S307 DONE (cbafdfe58, TL-132 merge from laptop) — playtest_live_hour.gd
+  (302 lines). 60-min live synthetic playtest harness. extends SceneTree,
+  loads Town.tscn, seeds 20 heroes, injects 1-3 weighted-random viewer
+  actions every 5-15s. State snapshots + verdict markdown. All gates PASS.
+S306 DONE (c3fcb5fe8, TL-131 merge) — Rally subsystem attach. CLOSED.
+S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
 NEXT: S304 — FakeTown real subsystem attach. Instantiate all 14 gated
   subsystems in playtest_harness.gd the same way town.gd _ready() does.
   PASS criterion: no SCRIPT ERROR, all bypass kinds show real subsystem
@@ -211,40 +215,28 @@ NEXT: S304 — FakeTown real subsystem attach. Instantiate all 14 gated
   signal. Audio paths (D1) queued after S304.
 
 ### CONTENT (content)
-C-382 DONE (7ce2fe033, TL-131 merge from content) — shadow_extras_lines
-  _alt3 variants: challenge/win/lose for dueling, ok/caught for confiscation,
-  +27 lore lines. Dead data unchanged at 10 (shadow_extras_lines still
-  unread by code).
-C-381 DONE (1066148d6, TL-129 fast-forward) — thicken scout_regions and
-  craft_levels pools. 7 regions x sent_alt/back_alt arrays of 3 each.
-C-380 DONE (224fa2249, TL-128 merge) — notification/scaffold/house-trim
-  pool thickening.
+C-383 DONE (21f520445, TL-132 merge from content) — _alt3 banks for
+  stall_lines (6 keys: crier/open/closed/listed/sold/sold_seller) and
+  bet_lines (9 keys: open/placed/closing/result/payout/lost/house/
+  no_winner/timeout). Dead data unchanged at 10 (both still unread).
+C-382 DONE (TL-131 merge) — shadow_extras_lines _alt3 variants (+27 lines).
 NEXT: Continue dead-data pool thickening or as supervisor directs.
-  shadow_extras_lines now has _alt3; pick the next thin pool from the
-  dead-data 10 list.
+  Pick the next thin pool from the dead-data 10 list.
 
 ### ART (art)
-Docks v2 DONE (06d458367, TL-131 merge from art) — t3 warehouse fitted to
-  roof with brick gables + hay door, lofted pointed-bow boats on all tiers,
-  pilings trimmed. 3 glbs updated (t1 61>63KB, t2 112>116KB, t3 381>390KB),
-  13 renders re-proved, dockgen.py updated. Render verified: t3 hero shows
-  warehouse with pointed roof, wooden dock, pilings, boat.
-Street dressing ladders DONE (3b00b8f80, TL-129 merge) — door_awning,
-  front_bench, produce_display, window_flower_box t1/t2/t3.
-Stables-v3 DONE (TL-127 merge) — town_stables_t2/t3 updated + 13 renders.
+Rally_lapsed icon DONE (6d82f79a2, TL-132 merge from art) — 9.6KB PNG
+  for the fifth rally state (lapsed). hub statusMap had lapsed with no
+  picture. hubicons29.py contact sheet + renders.
+Docks v2 DONE (TL-131 merge) — t3 warehouse + pointed-bow boats + pilings.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
-H143 DONE (432121095, TL-131 merge from hub) — align paintRally() field
-  names with rally.gd snapshot. rally_name>rally_boss, rally_health>
-  rally_hp/hp_max (percentage), rally_status>rally_active (boolean>
-  "open"/"idle"), rally_count>rally_participants, rally_joined>rally_in.
-  Security gate PASS: el() only, clean()/Number() wrapping, no innerHTML
-  on snapshot values, CSP intact. app.js v65>v66. No hub publish needed
-  (root files, not web/).
-H142 DONE (9d16c4960, TL-129 merge) — rally_join / rally_leave action
-  buttons wired into Rally panel.
-NEXT: H144 or as supervisor directs — verb-wire whatever GB ships next
+H144 DONE (08f59a741, TL-132 merge from hub) — fix strict-mode
+  ReferenceError for hubRallyJoin/hubRallyLeave. 3 let declarations
+  added after errandQueueAccept. Security gate PASS. app.js v=67.
+  NOT PUBLISHED — gh-pages 404 issue blocks (root files not in web/).
+H143 DONE (TL-131 merge) — paintRally() field alignment.
+NEXT: H145 or as supervisor directs — verb-wire whatever GB ships next
   (S304 FakeTown subsystem attach may surface new hub display needs).
 
 ### CHATBOT (chatbot)
@@ -253,7 +245,7 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Stand-down notes only (04:52 CT). No code changes, no Godot claim.
+Stand-down notes only (05:52 CT). No code changes, no Godot claim.
 Standdown continues.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (10 unread keys)

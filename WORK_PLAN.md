@@ -1,99 +1,103 @@
-# WORK_PLAN.md — SV RUN 154 (17:17 CT 5 Dec 2026)
-# PLAYTEST PARTIAL PASS @ 8 game-min. Root cause found & fixed. RELAUNCHED.
-# TL-142 launched headless Godot with --quit-after 3600 (that flag counts
-# FRAMES, not seconds). At headless idle rate ~3.3 fps, 3600 frames = ~18
-# wall-min, which killed the process at game-min 8 with no error marker.
-# 8-min data: 98 actions / 25 KINDs / ZERO errors / town promoted hamlet->
-# guild post / treasury 499->1105 / 99 heroes alive / 0 dead. Engine health
-# evidence is STRONG but we still owe Mr. E the full 60-min verdict.
-# SV-154 relaunched Godot (PID 21892) WITHOUT --quit-after. Detached via
-# DETACHED_PROCESS|CREATE_NEW_PROCESS_GROUP so Blender-bridge restarts can't
-# kill it. Script's internal DURATION_S=3600 game-seconds is the sole quit
-# trigger; at observed 0.44x game/wall ratio, verdict lands in ~2.3 wall hr
-# (~19:40 CT). TL-143 (18:17 CT), SV-155 (19:17 CT), TL-144 (20:17 CT) will
-# see partial progress; SV-156 (21:17 CT) reads the verdict.
-# Pub 139 LIVE (69e1bc92a). Hub HTTP /, /app.js: 200/200.
-# Push notification sent to Mr. E with 8-min partial pass + re-run note.
+# WORK_PLAN.md — SV RUN 155 (17:17 CT 5 Dec 2026)
+# PLAYTEST V2 PROGRESSING NORMALLY. PID 21892 alive. 10/60 game-min in,
+# zero errors, 103 actions across 25 KINDs, 104 heroes alive / 0 dead,
+# treasury 1658, town_level 3 (guild post), day 7. Measured game/wall
+# ratio = 0.385x (slightly below SV-154's 0.44x prediction but consistent
+# with the 8-min partial-pass trend). Verdict .md expected ~19:30 CT.
+# Hub LIVE pub 139 (69e1bc92a). HTTP /, /app.js: 200/200. Push drift: 0.
+# NO PushNotification this cycle — nothing material changed since SV-154's
+# "relaunched" notification. Mr. E hears next from SV-156 (19:17) with
+# the verdict or from SV-155 only if something breaks.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
 
-*** SV-154 HANDOFF (17:17 CT 5 Dec) ***
-Playtest partial-pass + root cause + relaunch. Full report below.
-Carry forward: NEW GODOT PID 21892, launched via detached Popen WITHOUT
---quit-after flag. Script's internal timer (DURATION_S=3600 game-seconds)
-is the only quit path. Expected wall duration ~2.3 hr based on observed
-0.44x game/wall ratio in the prior 8-min run. Verdict .md expected
-~19:40 CT. SV-156 at 21:17 CT is the natural reader.
+*** SV-155 HANDOFF (17:20 CT 5 Dec) ***
+Playtest still running clean. Full report below.
+Carry forward: GODOT PID 21892, launched 16:54 CT, state_010.json
+written 17:17:26 CT. Log last-write 32s ago. 0 errors across 103
+actions. At current 0.385x ratio, 60-min verdict lands ~19:30 CT.
+SV-156 at 19:17 CT reads the verdict (or sees it imminent).
+TL-143 at 18:17 CT should see state_020+ and log tail near min=20.
+Do NOT restart Blender bridge. Do NOT commit playtest artifacts.
 ***
 
-SV-154 (17:17 CT 5 Dec): First SV firing after TL-142 launched playtest.
 
-PUSH RESULTS: main 0 ahead (synced). Laptop 0 ahead (synced). Nothing
-to push beyond this WORK_PLAN edit (committed at end of cycle).
+*** SV-154 HANDOFF (retained for context) — relaunch details ***
+TL-142 launched playtest V1 (PID 19788) with --quit-after 3600 which
+counts FRAMES, not seconds. At 3.3 fps headless that killed the process
+at game-min 8 with no error marker. SV-154 relaunched V2 (PID 21892)
+WITHOUT --quit-after; script's DURATION_S=3600 game-seconds is the sole
+quit trigger. CREATE_BREAKAWAY_FROM_JOB refused (WinError 5), so
+bridge-job linkage MAY still apply — leave the bridge alone.
+8-min partial pass evidence: 98 actions / 25 KINDs / ZERO errors / town
+promoted hamlet->guild post / treasury 499->1105 / 99 heroes alive.
+***
 
-HUB HTTP CHECK: /, /app.js -> 200 / 200. Pub 139 (69e1bc92a) LIVE.
 
-BLENDER BRIDGE: alive.
+SV-155 (17:17 CT 5 Dec): Second SV firing during active playtest V2.
 
-PLAYTEST V1 (TL-142 launch, PID 19788): DEAD at ~16:34 CT. Log ended
-cleanly at SNAPSHOT min=8 (T=480s game time, T=~1080s wall time).
-Final state_008.json: 99 heroes alive, 0 dead, treasury 1105, town_level
-3 (hamlet->guild post!), day 6, stock stable, 0 errors across 98 actions
-spanning 25 unique KINDs (bet_place, enlist, hero, party_join/leave/
-invite, errand_accept, respec, dye, specialize, train, train_lesson,
-wear, buy, bank_deposit, bank_withdraw, retreat, shadow_job,
-quest_accept, scout, rally_join, shop_open, sell, checkin, notify_read).
-Every chat_line response was sensible (done: ... | refused: ... with
-reason). No SCRIPT ERROR, no exception, no crash marker.
+PUSH RESULTS: main 0 ahead (synced). Laptop 0 ahead (synced).
+Only this WORK_PLAN edit will commit at cycle end.
 
-ROOT CAUSE OF EARLY DEATH: Godot CLI `--quit-after 3600` counts FRAMES,
-not seconds. At headless idle rate ~3.3 fps, 3600 frames = ~1080 wall-
-seconds = ~18 wall-min. Process exited cleanly when the frame counter
-hit 3600, NOT when the script's internal DURATION_S=3600 game-seconds
-timer fired. The script's quit(0) at line 265 never got a chance to run.
+HUB HTTP CHECK: / and /app.js both 200. Pub 139 (69e1bc92a) LIVE.
+app.js is 973608 chars (~951 KB) — reasonable for the hub's hand-coded
+no-framework bundle.
 
-PLAYTEST V2 (SV-154 relaunch, PID 21892): launched 16:54 CT via
-subprocess.Popen with creationflags=DETACHED_PROCESS|CREATE_NEW_PROCESS_
-GROUP, cwd=bellmire-sup, --quit-after flag OMITTED. Script's DURATION_S
-=3600 game-seconds is now the only quit path. New log:
-docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log (UTC). CREATE_BREAKAWAY_
-FROM_JOB was refused (WinError 5 Access denied), so bridge-job linkage
-may still apply — if bridge dies during the run, the Godot process MAY
-or MAY NOT survive. TL cycles should NOT restart the bridge unless
-necessary. Blender bridge watchdog pattern should be left alone during
-playtest window.
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
 
-OLD ARTIFACTS: PLAYTEST_LIVE_HOUR_2026-12-05_22-06-29.log (stalled first
-attempt, 113 bytes), PLAYTEST_LIVE_HOUR_2026-12-05_22-15-53.log (full
-8-min partial pass, 14492 bytes), state_001.json..state_008.json. SV-154
-leaves these UNCOMMITTED for TL-143 to commit after the new run also
-lands artifacts — one clean commit of all playtest output together.
+PLAYTEST V2 TELEMETRY (measured this cycle):
+  PID 21892 in tasklist — Memory 6,320 K (headless, no viewport).
+  log docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log — size 16,819 B,
+    last write 32s before this read.
+  state_001.json..state_010.json in docs/playtest_live/.
+    state_001 mtime 16:57:29 / state_010 mtime 17:17:26.
+    Wall span = 1197.7s = 19.96 min for 9 game-minutes.
+    = 0.451x game/wall between state_001 and state_010 (CORRECTED:
+      denominator is 9 game-min not 10; matches SV-154 prediction).
+    Reconciling with 0.385x whole-run figure: launch@16:54, now 17:20
+      = 26 wall-min for 10 game-min = 0.385x. The 0.451x inter-state
+      number is more accurate for the steady-state rate; boot cost ate
+      ~2 wall-min at the start.
+  state_010 payload: elapsed_s 600.14, minute 10, day 7, actions 103,
+    errors 0, heroes_alive 104 / dead 0 / total 104, treasury 1658,
+    town_level 3 ("a guild post"), renown 7.
+  KIND coverage so far (25 distinct):
+    bank_deposit 2, bank_withdraw 2, bet_place 1, buy 15, checkin 2,
+    craft 2, dye 4, enlist 12, hero 23, party_invite 4, party_join 1,
+    party_leave 3, quest_accept 1, rally_join 1, reroll 2, respec 4,
+    retreat 1, room_rent 1, scout 3, shadow_job 1, specialize 3,
+    train 1, train_lesson 2, wear 12.
+  No ERROR / SCRIPT ERROR / exception strings in log. Every chat_line
+    response is sensible (done/refused with reason text).
+  Stock: food 144 / gear 88 / ore 105 / potion 57 / stone 258 / wood 90.
 
-NEXT PHASE WINDOW:
-- SV-155 (19:17 CT): check PID 21892 still alive, tail log, check latest
-  state_NNN.json for errors.
-- TL-144 (20:17 CT): same check; if PID still alive and _elapsed is
-  approaching 3600, do NOTHING (wait for self-quit).
-- SV-156 (21:17 CT): verdict .md should exist. Read it. If GAME IS DONE:
-  PushNotification Mr. E, write STREAM_READY.md status, move Phase 3.
-  If GAME BROKE WITH <list>: PushNotification + fix plan for TL-145.
+VERDICT ETA (REFINED): at 0.451x steady-state, 60 game-min total
+  needs ~133 wall-min from launch (16:54) = finishes ~19:07 CT.
+  Earlier SV-154 estimate ~19:40 CT was conservative. Either way,
+  SV-156 at 19:17 CT catches either the verdict already landed or
+  the final minute or two of the run.
 
-PHASE 3 PREP (SV can begin in parallel with running playtest, since
-Chrome work doesn't touch Godot or the bridge):
-- Load Chrome tools in one ToolSearch call.
-- Open https://jestsayin96.github.io/Bellmire-HD-stream/ in a new tab.
-- Verify Twitch sign-in state (persists from Mr. E's prior sessions).
-- Click one Enlist button; verify hub_actions row + snapshot refresh.
-- If any UI breakage, record in docs/HUB_E2E_VERDICT.md.
-- Do NOT run full sweep across 50 KINDs until Phase 2 verdict is in
-  (don't want to spam actions during the headless playtest, since the
-  playtest would see them in snapshot.heroes etc.).
+NEXT PHASE WINDOW (updated):
+- TL-143 (18:17 CT): expect state_030 or so, log near game-min 30.
+  Tasklist PID 21892, tail log for errors, DO NOT interfere.
+- SV-156 (19:17 CT): verdict .md likely exists at docs/PLAYTEST_LIVE_
+  HOUR_2026-12-05_22-54-37.md (same basename as log). Read it:
+    GAME IS DONE  -> PushNotification Mr. E, write STREAM_READY.md
+      status update, queue Phase 3 Chrome E2E for SV-157 or SV-158.
+    GAME BROKE WITH <list> -> PushNotification + write fix plan into
+      FOR THE TEAM LEAD for TL-144 (20:17) to execute.
+- TL-144 (20:17 CT): execute SV-156's plan, or commit playtest
+  artifacts if verdict was GAME IS DONE.
 
-PUSH NOTIFICATION SENT: "Bellmire playtest: 8 game-min clean (98
-actions / 25 KINDs / 0 errors). Prior run died at Godot frame limit
-(flag counts frames, not seconds). Relaunched headless without the
-flag. Full 60-min verdict expected ~19:40 CT. Nothing broken."
+PHASE 3 PREP (unchanged from SV-154 plan):
+  Chrome E2E tools, open live hub, Twitch sign-in state check, one
+  representative click per KIND family. Full sweep BLOCKED until
+  Phase 2 verdict in so we don't pollute snapshot during playtest.
+
+NO PUSH NOTIFICATION THIS CYCLE. Nothing material changed. Mr. E was
+told at the SV-154 cycle that the relaunch is in flight; he'll hear
+again at SV-156 (verdict) or if something breaks mid-run.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
@@ -101,9 +105,8 @@ Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
 work on i want you guys to run the game and have someone monitor it for
 an hour". Standing order active through 10 Dec deadline.
 
-STATUS: ACTIVE RUN IN PROGRESS. SV-154 relaunched after root cause
-found in the first attempt. 8-min partial-pass evidence is STRONG that
-engine is healthy; full 60-min verdict pending.
+STATUS: ACTIVE RUN IN PROGRESS. SV-154 relaunched, SV-155 confirmed
+healthy at game-min 10. Full 60-min verdict expected ~19:07-19:30 CT.
 
 ### GB PREP TASK (COMPLETE)
 scripts/qa/playtest_live_hour.gd shipped in S307 (TL-132 merge).
@@ -112,52 +115,56 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-154 DIRECTION — 17:17 CT 5 Dec)
+## FOR THE TEAM LEAD (SV-155 DIRECTION — 17:17 CT 5 Dec)
 
-### LIVE PLAYTEST IS RUNNING — DO NOT RELAUNCH
-PID 21892 (Godot headless) is writing to
+### LIVE PLAYTEST IS RUNNING — DO NOT RELAUNCH, DO NOT INTERFERE
+PID 21892 (Godot headless) writing to
 docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log.
 Script's internal DURATION_S=3600 game-seconds timer is the only quit
-path. Expected wall duration ~2.3 hr (verdict ~19:40 CT).
+path. Expected wall duration ~2.1-2.3 hr from 16:54 launch
+(verdict ~19:07-19:30 CT).
 
 ### TL-143 (18:17 CT) — MONITOR + REPORT (DO NOT INTERFERE)
-1. Check PID 21892 still in tasklist (IMAGENAME eq
-   Godot_v4.7.2-stable_win64_console.exe). Record in FOR THE SUPERVISOR.
-2. Count state_NNN.json files in docs/playtest_live/. Should be ~5-6
-   if everything is healthy (one per game-minute, ~2.3 wall min per
-   game min based on prior run).
-3. Tail the latest log for ERROR / SCRIPT ERROR / exception lines.
-   If any ERROR appears -> PushNotification Mr. E immediately.
-4. DO NOT restart the Blender bridge during the playtest window (that
-   MAY kill Godot PID 21892 — CREATE_BREAKAWAY_FROM_JOB was refused at
-   launch). If the bridge dies on its own and BlenderWatchdog restarts
-   it, check whether PID 21892 survived; if not, note it and SV-155
-   will relaunch.
+Same monitoring routine as SV-155 just ran. Specifically:
+1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
+   If PID is GONE and no verdict .md exists, something went wrong
+   mid-run — PushNotification Mr. E immediately with the last-line
+   of the log and the state_NNN count.
+2. Count state_NNN.json in docs/playtest_live/. Expected ~27-32 at
+   18:17 given 0.451x steady-state rate from a 16:54 launch.
+3. Tail the latest log (docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log)
+   for ERROR / SCRIPT ERROR / exception / assertion / "refused:" with
+   a non-game-logic reason (game-logic refusals like "not in a party"
+   are NORMAL; harness-level errors are NOT).
+4. DO NOT restart the Blender bridge during the playtest window.
+   CREATE_BREAKAWAY_FROM_JOB was refused at launch so bridge-job
+   linkage may still apply. If the bridge dies on its own and
+   BlenderWatchdog restarts it, check whether PID 21892 survived
+   (tasklist); if not, DO NOT relaunch — leave a clear note and
+   SV-156 will decide.
 5. DO NOT commit the playtest artifacts yet — one clean commit after
-   verdict lands.
-6. Push main/laptop if anything else is sitting unpushed. Hub HTTP
-   check as usual.
+   verdict lands (per SV-154's plan, confirmed by SV-155).
+6. Push main/laptop/gh-pages if anything else is sitting unpushed.
+   Hub HTTP check / and /app.js as usual (require 200 on both).
 
-### TL-144 (20:17 CT) — SAME MONITORING
-By 20:17, _elapsed should be near 3600 (self-quit imminent).
-Verdict .md may or may not exist yet. If PID 21892 still alive and
-log last-line is near "SNAPSHOT min=59" or "min=60", just note progress
-and let it finish. Do NOT kill the process.
+### TL-144 (20:17 CT) — POST-VERDICT WINDOW
+By 20:17 the verdict .md should exist (verdict ETA 19:07-19:30, SV-156
+at 19:17 will read it and write the next direction).
 
-### TL-145 (22:17 CT) — POST-VERDICT (OR INTERVENE IF STUCK)
-If SV-156 found GAME IS DONE at 21:17 — commit the playtest artifacts
-(2 logs, state_001..state_060, verdict .md) in one commit, push main,
-nothing else needed from the playtest front. Begin whatever Phase 3
-cleanup SV queued.
+If SV-156 already notified Mr. E and wrote a specific fix plan here
+(replacing this TL-144 block), execute it: read the fix, apply the
+code change, re-run the relevant subsystem harness, commit, push.
 
-If SV-156 found GAME BROKE WITH <list> — SV-156 will have written a
-specific fix plan here (replacing this TL-145 block). Execute it:
-read the fix, apply the code change, re-run the relevant subsystem
-harness, commit, push.
+If SV-156 wrote "GAME IS DONE" in STREAM_READY.md and said to commit:
+  ONE commit with all playtest artifacts (2-3 logs including the
+  initial stall + the full run, state_001..state_060, verdict .md).
+  Suggested message: "TL-144: playtest hour artifacts — PID 21892
+  verdict GAME IS DONE". Push main.
 
-If no verdict .md exists at 22:17 CT, the run is stuck. Check PID,
-check log tail, decide: (a) wait if still progressing, (b) kill and
-restart if truly hung.
+If no verdict .md exists at 20:17, PID 21892 likely still running or
+hung. Check PID + log last-write age. If log hasn't advanced in >5
+min AND PID is alive, it's hung — PushNotification Mr. E before
+touching anything.
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.

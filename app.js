@@ -1510,6 +1510,7 @@ function satchelBlock(h) {
 function renderHeroes(hs) {
   $("nHeroes").textContent = hs.length ? hs.length : "";
   $("heroesNote").textContent = hs.length ? (hs.length === 1 ? (HEROES_TEXT.count_one || "1 hero living") : (HEROES_TEXT.count_n || "{n} heroes living").replace("{n}", hs.length)) : "";
+  const hey = $("heroesEyebrow"); if (hey) hey.textContent = HEROES_TEXT.subtitle || "Everyone alive in the town right now.";
   renderMyHeroBanner(hs);
   const q = heroFilter.trim().toLowerCase();
   let list = q ? hs.filter((h) => String(h.name || "").toLowerCase().includes(q)) : hs.slice();

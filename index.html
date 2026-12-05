@@ -334,6 +334,7 @@
 
     <section class="panel" id="heroes" role="tabpanel" aria-labelledby="tab-heroes" tabindex="0">
       <h2 class="title">Heroes of the valley <small id="heroesNote"></small></h2>
+      <p class="eyebrow" id="heroesEyebrow">Everyone alive in the town right now.</p>
       <!--
         Phase 2 (H6) sign-in. Device-code OAuth so a viewer can spotlight THEIR OWN hero
         instead of scrolling for it. Mr. E's public client id is registered, so the button
@@ -373,7 +374,8 @@
     </section>
 
     <section class="panel" id="chronicle" role="tabpanel" aria-labelledby="tab-chronicle" tabindex="0">
-      <h2 class="title">The Chronicle <small>what the town reports</small></h2>
+      <h2 class="title">The Chronicle</h2>
+      <p class="eyebrow">What the town reports</p>
       <div class="away hide" id="chronAway" aria-live="polite"></div>
       <div class="ctools hide" id="chronTools">
         <label>Hero <select id="chronHero" aria-label="Show only lines naming one hero"></select></label>
@@ -860,6 +862,6 @@
   </div>
 </div>
 
-<script src="app.js?v=59" defer></script>
+<script src="app.js?v=60" defer></script>
 </body>
 </html>

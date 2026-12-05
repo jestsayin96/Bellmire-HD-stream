@@ -26362,49 +26362,129 @@
       "name": "the Ridgeline",
       "blurb": "The high ground north of the town. You can see a long way from it.",
       "sent": "A scout climbs to the Ridgeline to look over the land.",
-      "back": "The scout came down off the Ridgeline with dust to the knees."
+      "back": "The scout came down off the Ridgeline with dust to the knees.",
+      "sent_alt": [
+        "A scout takes the ridge path at first light.",
+        "A scout goes up the Ridgeline with a spyglass and a heel of bread.",
+        "A scout climbs north to watch the land from the top."
+      ],
+      "back_alt": [
+        "The scout is down from the Ridgeline with a sore neck and a long report.",
+        "The scout came off the Ridgeline windburnt and talkative.",
+        "The scout is back from the Ridgeline. The view was good."
+      ]
     },
     "old_road": {
       "name": "the Old Road",
       "blurb": "The first road, mostly grass now. It still goes where it went.",
       "sent": "A scout takes the Old Road, keeping to the verge.",
-      "back": "The scout is back from the Old Road, footsore but whole."
+      "back": "The scout is back from the Old Road, footsore but whole.",
+      "sent_alt": [
+        "A scout walks the Old Road, counting the stones.",
+        "A scout follows the Old Road where it still shows.",
+        "A scout heads down the Old Road on foot."
+      ],
+      "back_alt": [
+        "The scout is back from the Old Road with grass in the boots.",
+        "The scout walked the Old Road to its end and came home.",
+        "The scout is in from the Old Road. The ruts are older than they look."
+      ]
     },
     "pine_hollow": {
       "name": "Pine Hollow",
       "blurb": "A dip in the pines where the wind drops. Good for herbs.",
       "sent": "A scout slips into Pine Hollow, quiet as a cat.",
-      "back": "The scout is out of Pine Hollow with needles in the hair."
+      "back": "The scout is out of Pine Hollow with needles in the hair.",
+      "sent_alt": [
+        "A scout goes into Pine Hollow, walking soft.",
+        "A scout takes the deer track down into Pine Hollow.",
+        "A scout slips among the pines to see what the hollow holds."
+      ],
+      "back_alt": [
+        "The scout is back from Pine Hollow, smelling of resin.",
+        "The scout is out of the pines with a pocket of herbs.",
+        "The scout came up from Pine Hollow. It was quiet, which is a report."
+      ]
     },
     "crag_pass": {
       "name": "the Crag Pass",
       "blurb": "A narrow cut between two rock faces. Anything in it sees you coming.",
       "sent": "A scout goes up into the Crag Pass. Rock falls there.",
-      "back": "The scout is back from the Crag Pass, scraped but standing."
+      "back": "The scout is back from the Crag Pass, scraped but standing.",
+      "sent_alt": [
+        "A scout starts up the Crag Pass, one eye on the rock above.",
+        "A scout enters the Crag Pass with a rope and a short prayer.",
+        "A scout goes through the cut, keeping close to the wall."
+      ],
+      "back_alt": [
+        "The scout is out of the Crag Pass with a torn sleeve.",
+        "The scout came through the Crag Pass and is glad of flat ground.",
+        "The scout is back from the Crag Pass, skinned at the knee."
+      ]
     },
     "mire_edge": {
       "name": "the Mire Edge",
       "blurb": "Where the firm ground gives out. The mud keeps what it takes.",
       "sent": "A scout picks a way along the Mire Edge, one boot at a time.",
-      "back": "The scout is back from the Mire Edge, wet to the waist."
+      "back": "The scout is back from the Mire Edge, wet to the waist.",
+      "sent_alt": [
+        "A scout tests the ground along the Mire Edge with a pole.",
+        "A scout walks the Mire Edge, stepping where the reeds are thick.",
+        "A scout goes out along the Mire Edge before the fog lifts."
+      ],
+      "back_alt": [
+        "The scout is back from the Mire Edge, muddy to the hip.",
+        "The scout came in from the Mire Edge short one boot lace.",
+        "The scout is out of the mire and wants a dry floor."
+      ]
     },
     "burnt_wood": {
       "name": "the Burnt Wood",
       "blurb": "Black trunks and ash. Nothing grows and something still walks.",
       "sent": "A scout enters the Burnt Wood. The ash shows every step.",
-      "back": "The scout is out of the Burnt Wood, grey with ash."
+      "back": "The scout is out of the Burnt Wood, grey with ash.",
+      "sent_alt": [
+        "A scout picks a way between the black trunks.",
+        "A scout goes into the Burnt Wood with a rag over the mouth.",
+        "A scout walks the Burnt Wood, watching the ash for tracks."
+      ],
+      "back_alt": [
+        "The scout is back from the Burnt Wood, sooted to the eyes.",
+        "The scout came out of the Burnt Wood with grey boots and a grim face.",
+        "The scout is in from the Burnt Wood. The ash held some tracks."
+      ]
     },
     "scar_approach": {
       "name": "the Scar Approach",
       "blurb": "The last road before the scar. The town's banners stop here.",
       "sent": "A scout goes down the Scar Approach. Pray for a quiet one.",
-      "back": "The scout came back from the Scar Approach and will not say much."
+      "back": "The scout came back from the Scar Approach and will not say much.",
+      "sent_alt": [
+        "A scout goes down the Scar Approach, slowly.",
+        "A scout takes the last road to the scar. The banners stop behind.",
+        "A scout walks the Scar Approach with the lamp shuttered."
+      ],
+      "back_alt": [
+        "The scout is back from the Scar Approach and wants to sit down.",
+        "The scout came up from the Scar Approach and said it was fine. It was not fine.",
+        "The scout is in from the Scar Approach, pale and in one piece."
+      ]
     },
     "broken_tower": {
       "name": "the Broken Tower",
       "blurb": "A tower with half its stair. Someone has been up it lately.",
       "sent": "A scout goes to the Broken Tower to see who keeps it.",
-      "back": "The scout is back from the Broken Tower, and kept their voice low."
+      "back": "The scout is back from the Broken Tower, and kept their voice low.",
+      "sent_alt": [
+        "A scout climbs toward the Broken Tower, staying off the skyline.",
+        "A scout watches the Broken Tower from the trees.",
+        "A scout goes to look at the Broken Tower's door."
+      ],
+      "back_alt": [
+        "The scout is back from the Broken Tower with a name to give.",
+        "The scout came down from the Broken Tower with fresh boot prints in the notes.",
+        "The scout is in from the Broken Tower. Someone does live there."
+      ]
     }
   },
   "craft_levels": {
@@ -26491,6 +26571,48 @@
       {
         "name": "Grandmaster",
         "line": "No smith in town is better. They say so themselves."
+      }
+    ],
+    "levels_alt2": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is bare. Start with something small."
+      },
+      {
+        "name": "Apprentice",
+        "line": "A few pieces made. The smith checks them."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith leaves you the forge on his half-days."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your work goes out without a second look."
+      },
+      {
+        "name": "Smith",
+        "line": "Your mark is on the work, and folk look for it."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "Your rejects are fewer than anyone's."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Smiths ask you to look at what they cannot fix."
+      },
+      {
+        "name": "Master",
+        "line": "Orders come in with your name on them."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall asks you to judge other work."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "No smith in town beats yours, and the town agrees."
       }
     ]
   }
@@ -27484,5 +27606,6 @@
   "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file.",
   "_note_c376": "C-376 (4 Dec 2026, CT): _alt2 banks (3-4 lines each) for the thinnest dead-data pools, same tokens as the base pool. bet_lines house, no_winner; rally_lines no_one; retreat_lines paid, called, home, cancelled; stall_lines crier; shadow_extras_lines jobs smuggling, sabotage, extortion, forgery. Plain declaratives, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
   "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load.",
-  "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up."
+  "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up.",
+  "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays."
 }

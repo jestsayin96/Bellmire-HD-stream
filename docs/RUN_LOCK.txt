@@ -10,3 +10,10 @@ IDLE 2026-12-04T18:19:22-06:00 - S297 audio wiring fixes committed 06785dec0, pu
 RUNNING 2026-12-04T19:02:20-06:00 (team lead TL-121)
 IDLE 2026-12-04T19:04:09-06:00 - TL-121: 4 merges (S296+S297 5cb5530be, C-373 01fda5f83, H134 67854ea80, art da550bee0), pub 122 (41127667f), dead data 12, WP synced (c76df4a6e), main pushed
 RUNNING 2026-12-04T20:08:00-06:00 (game build)
+IDLE 2026-12-04T20:25:00-06:00 - S298 market_carts wired (last town_* key), committed 6ccd42294, pushed to laptop
+
+RUNNING 2026-12-04T20:41:38-06:00 (QA tester)
+IDLE 2026-12-04T20:43:05-06:00 - QA tester: headless parse clean (0 SCRIPT ERROR, 0 Parse Error, rc 0)
+
+RUNNING 2026-12-04T21:08:00-06:00 (game build)
+2026-12-04T21:29:59-06:00 | gamebuild-S299 | IDLE

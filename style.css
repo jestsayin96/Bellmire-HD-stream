@@ -71,6 +71,27 @@
   --gold-lt: #c9a54a;
   --ink-crim: #8a2a1a;
   --parch-pale: #f5ecd3;
+
+  /* ── H136 panel-polish tokens ─────────────────────────── */
+  --edge-1: rgba(109,72,36,.15);
+  --card-bg: rgba(90,60,28,.03);
+  --accent-gold: var(--gold);
+  --rule: var(--edge-2);
+  --muted: var(--ink-soft);
+  --border: var(--edge-2);
+  --text: var(--ink);
+  --heading: var(--ink-red);
+  --accent: var(--gold);
+  --surface: var(--parch-card);
+  --surface-alt: var(--parch-2);
+  --bg: var(--parch);
+  --body: var(--parch);
+  --warn-bg: rgba(176,106,18,.1);
+  --warn-lt: #c97a3a;
+  --muted-bg: rgba(90,60,28,.06);
+  --success: #2a7a3a;
+  --success-bg: rgba(42,122,58,.1);
+  --parch-dk: rgba(90,60,28,.06);
 }
 
 * { box-sizing: border-box; }

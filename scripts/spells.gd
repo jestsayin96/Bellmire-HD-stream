@@ -137,7 +137,7 @@ static func cast(kind: String, caster: Node3D, target, in_scar := false, more: A
     cast_counts[actual] = int(cast_counts.get(actual, 0)) + 1
     _flash(root, hand, col, 0.4)
     Sfx.at("mana_charge", hand, -8.0)
-    Sfx.at(String(SOUND.get(actual, "spell")), hand, -2.0)
+    Sfx.at(String(SOUND.get(actual, "mana_charge")), hand, -2.0)
     if in_scar:
         Sfx.at("curse", hand, -4.0)
     match actual:

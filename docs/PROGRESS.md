@@ -1,3 +1,22 @@
+﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
+
+One merge to main:
+- Art archery-range (da550bee0): town_range_t1/t2/t3.glb (87K/244K/630K),
+  14 renders (front/side/back/hero per tier + side-by-side + top),
+  rangegen.py (302 lines), TOWN_RANGE_LADDER.md (site_003, landmark "range",
+  Z-up grid, 13×20m footprint). Pure additions: 19 new files, 0 modifications.
+  Visual verification: side-by-side render confirms 3-tier progression
+  (small practice yard → medium tower → large fortified compound).
+
+Already merged by supervisor before this run:
+- Laptop S296+S297 (5cb5530be): town_house_trim + audio wiring fixes.
+- Content C-373 (01fda5f83): _alt pools for growth_tiers.
+- Hub H134 (67854ea80): bet-state + event-kind icons.
+
+Hub publish 122 LIVE (41127667f). gh-pages tree verified current at blob level.
+Dead data at 12 (unchanged). 342 keys, 16 data files, 5 guards PASS.
+KINDS 50. CHECK 56. ALIGNED.
+
 - **D-S290 — town visual feature crier text wiring (8 town_* keys)** (4 Dec 2026, game build)
   - growth.gd: wired 8 town_* decorative feature content keys from lore_lines.json
     (town_chimney_smoke, town_door_awnings, town_front_benches, town_produce_displays,

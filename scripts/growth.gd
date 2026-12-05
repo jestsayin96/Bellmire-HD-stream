@@ -63,7 +63,7 @@ var _scaffold_text_tried := false
 # Lazy-loaded once, then _feature_tier tracks each feature's current tier (1-3)
 # so show_level() can emit crier lines on tier transitions.
 const _FEATURE_KEYS := ["town_bank", "town_chimney_smoke", "town_door_awnings",
-    "town_front_benches", "town_produce_displays", "town_street_banners",
+    "town_front_benches", "town_house_trim", "town_produce_displays", "town_street_banners",
     "town_street_lanterns", "town_street_life", "town_window_flower_boxes"]
 # Economy-level thresholds for tiers 1/2/3 (from town_buildings.tier_levels)
 const _TIER_AT := [1, 5, 9]
@@ -1200,8 +1200,9 @@ func _emit_feature_criers(old_econ: int, new_econ: int) -> void:
         var tiers = data.get("tiers", [])
         if not (tiers is Array):
             continue
-        # S290: for street_life, iterate sub-features (yard_storage, vendor_carts)
-        if key == "town_street_life":
+        # S293: sub-feature containers (street_life, house_trim) have no direct tiers;
+        # iterate their sub-features instead
+        if tiers.is_empty():
             for sub_key in (data as Dictionary).keys():
                 if sub_key.begins_with("_"):
                     continue

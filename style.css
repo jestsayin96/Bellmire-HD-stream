@@ -3106,6 +3106,7 @@ html.watch .retreat-cd { color: var(--gold-lt, #c9a74e); }
 .errand-done { font-weight: 600; color: var(--teal-ink, #1f6f6a); }
 .errand-total { margin-top: 6px; font-weight: 600; }
 .errand-take { font-size: .82rem; padding: 2px 10px; margin-left: auto; }
+.errand-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
 
 html.watch .errand-card { border-color: rgba(233,214,168,.12); }
 html.watch .errand-current { border-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.08); }

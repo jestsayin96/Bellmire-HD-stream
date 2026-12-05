@@ -29686,3 +29686,6 @@ WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As 
 
 ## U314 (2026-12-05 09:53 -0600) HUD stand-down
 WORK_PLAN HUD row: stand-down continues, NEXT: as supervisor directs. RUN_LOCK last line IDLE 07:25:40 -0600, lock free but not claimed. No code changes, no Godot run.
+
+## U315 (2026-12-05 10:52 -0600) HUD STAND-DOWN
+WORK_PLAN HUD row (R working copy) still reads 'Stand-down continues... As supervisor directs.' No item to take. No Godot claim, no code changes, RUN_LOCK untouched (last line IDLE 10:50 QA). Released at 10:53 -0600 (never claimed). Mr. E: say if the HUD town-level/progression display should be queued as a WORK_PLAN row.

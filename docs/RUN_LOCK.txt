@@ -22,3 +22,5 @@ RUNNING 2026-12-04T21:08:00-06:00 (game build)
 2026-12-04T21:29:59-06:00 | gamebuild-S299 | IDLE
 
 IDLE 2026-12-04T21:16:26 - TL-123: 4 merges, pub 124 (filename fix), WP synced all 7, dead data 11
+
+IDLE 2026-12-04T21:58:00 - TL-124: 4 merges, pub 125 (panel polish + count badges), WP synced all 7, dead data 11

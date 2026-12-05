@@ -1,5 +1,42 @@
 # Research notes for the hub's phase-1 elevation
 
+## H138 — Lore & bestiary card normalisation
+
+### Problem
+Four card containers in the Lore and Bestiary panels (.lore-tier,
+.lore-lord, .lore-tale, .beast) were the last places using
+hardcoded `rgba(246,236,209,.55)` for their parchment background
+instead of the CSS variable `var(--parch-card)` introduced in H97.
+They also used `border-radius: 7px` instead of the standard `6px`
+used by guild-card, shadow-card, ency-card, rep-card, and all
+other panel cards added from H118 onward.
+
+Additionally, while these cards had text-level watch-mode overrides
+(beast-name, lore-tier-name, etc.) from H97, the card containers
+themselves had no `html.watch` border/background overrides —
+the only cards without them.
+
+### Changes
+1. **Background**: Replaced hardcoded `rgba(246,236,209,.55)` with
+   `var(--parch-card, rgba(246,236,209,.55))` on all four classes.
+   The fallback preserves the visual for any downstream code reading
+   the raw value.
+2. **Border-radius**: 7px → 6px on .lore-tier, .lore-lord,
+   .lore-tale, .beast — matching the standard card radius.
+3. **Watch-mode overrides**: Added `html.watch .beast`,
+   `html.watch .lore-tier`, `html.watch .lore-lord`,
+   `html.watch .lore-tale` with `border-color: rgba(233,214,168,.12);
+   background: rgba(233,214,168,.03)` — the same pattern used by
+   shadow-card, ency-card, shx-card, and rep-card.
+
+### No change
+- Lore and Bestiary panels are hidden in watch mode
+  (`html.watch main > section:not(#chronicle):not(#bands)
+  { display: none }`), so the watch overrides are defensive only —
+  ready if the panel visibility rule ever changes.
+- No app.js or index.html changes.
+- No new CSS variables introduced. --parch-card was already defined.
+
 ## H137 — Panel polish: card wrappers, watch-mode overrides, dark-mode mechanism
 
 ### Problem

@@ -128,6 +128,9 @@ var _rejected := 0
 var _overlap_dropped := 0
 var _wall_info := {}
 var wall_parts: Array = []     # wall blocks, merlons, towers, gate arches (D3: palisade -> stone)
+var _gate_tower_nodes: Array = []  # S313: [{pos: Vector3, node: Node3D}]
+var _gate_span_nodes: Array = []   # S313: [{pos: Vector3, yaw: float, xscale: float, node: Node3D}]
+var _gate_tier := 1                # S313: decorative tier of gate art meshes
 var growth = null              # scripts/growth.gd - what the town level shows (D3)
 var _sound_level := 0          # S1: the last level shown (the fanfare plays only going up)
 var tiers = null               # S172: scripts/town_tiers.gd, the bellmire-town/2 reader (words only, for now)
@@ -2743,6 +2746,16 @@ func _build_wall() -> void:
 
 func _tower(p: Vector3, gate: bool) -> void:
     var g := height_at(p.x, p.z)
+    if gate:
+        # S313: load gatetower art mesh (origin at ground, buries 1.0 m)
+        var gpath := "res://assets/buildings/town_gatetower_t1.glb"
+        if ResourceLoader.exists(gpath):
+            var nd: Node3D = (load(gpath) as PackedScene).instantiate()
+            nd.position = Vector3(p.x, g, p.z)
+            add_child(nd)
+            _gate_tower_nodes.append({"pos": Vector3(p.x, g, p.z), "node": nd})
+            return
+    # non-gate towers (or gate with missing GLB): procedural cylinder + cone
     var h := WALL_H + (5.0 if gate else 2.6)
     var t := MeshInstance3D.new()
     var cm := CylinderMesh.new()
@@ -2771,9 +2784,20 @@ func _gatehouse(a: Vector3, b: Vector3) -> Vector3:
     var d := b - a
     var w := d.length()
     var g := maxf(height_at(a.x, a.z), height_at(b.x, b.z))
-    if w < 26.0:
+    var _yaw := atan2(-d.z, d.x)
+    # S313: load gatespan art mesh instead of procedural box
+    var span_path := "res://assets/buildings/town_gatespan_t1.glb"
+    if ResourceLoader.exists(span_path):
+        var nd: Node3D = (load(span_path) as PackedScene).instantiate()
+        nd.position = Vector3(mid.x, g, mid.z)
+        nd.rotation.y = _yaw
+        var xs := (w - 5.0) / 16.0
+        nd.scale.x = xs
+        add_child(nd)
+        _gate_span_nodes.append({"pos": Vector3(mid.x, g, mid.z), "yaw": _yaw, "xscale": xs, "node": nd})
+    elif w < 26.0:
         wall_parts.append(_box(Vector3(w, 2.6, WALL_T + 0.6), Vector3(mid.x, g + WALL_H + 1.6, mid.z),
-             _stone(), atan2(-d.z, d.x)))
+             _stone(), _yaw))
     var out := Vector3(mid.x, 0.0, mid.z).normalized()
     if absf(out.z) > 0.9 and out.z > 0.0:
         return Vector3(snappedf(mid.x, 0.1), 0.0, snappedf(mid.z, 0.1))   # bridge road already runs south
@@ -2786,6 +2810,41 @@ func _gatehouse(a: Vector3, b: Vector3) -> Vector3:
         s0 += 3.0
     _road_strip(lane, 7.0)
     return Vector3(snappedf(mid.x, 0.1), 0.0, snappedf(mid.z, 0.1))
+
+## S313: swap gate tower and span meshes to match decorative tier.
+## Art: town_gatetower_t{1,2,3}.glb (towers) + town_gatespan_t{1,2,3}.glb (spans).
+## Called from growth.gd show_level() alongside building tier swaps.
+func swap_gate_tier(new_tier: int) -> void:
+    if new_tier < 1 or new_tier == _gate_tier:
+        return
+    _gate_tier = new_tier
+    var bld := "res://assets/buildings/"
+    for info in _gate_tower_nodes:
+        var path := bld + "town_gatetower_t%d.glb" % new_tier
+        if not ResourceLoader.exists(path):
+            continue
+        var old: Node3D = info["node"]
+        if not is_instance_valid(old):
+            continue
+        var nd: Node3D = (load(path) as PackedScene).instantiate()
+        nd.position = info["pos"]
+        add_child(nd)
+        old.queue_free()
+        info["node"] = nd
+    for info in _gate_span_nodes:
+        var path := bld + "town_gatespan_t%d.glb" % new_tier
+        if not ResourceLoader.exists(path):
+            continue
+        var old: Node3D = info["node"]
+        if not is_instance_valid(old):
+            continue
+        var nd: Node3D = (load(path) as PackedScene).instantiate()
+        nd.position = info["pos"]
+        nd.rotation.y = info["yaw"]
+        nd.scale.x = info["xscale"]
+        add_child(nd)
+        old.queue_free()
+        info["node"] = nd
 
 ## ---------------------------------------------------------------- footprints
 ## Houses were spaced 4.6 m apart along a frontage when they are 8-12 m wide,

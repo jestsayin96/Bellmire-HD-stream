@@ -1,3 +1,62 @@
+# H151 — 47 weapon art icons wired into equipment display
+
+**Agent**: Hub Build
+**Timestamp**: 05 Dec 2026, ~17:30 CT
+**Branch**: hub
+
+## What changed
+
+Wired 47 weapon art icons (web/icons/weapons/w_*.png) into both equipment display
+panels: heroSheet (character sheet gear-by-slot) and myEquipment (Room tab). When
+a hero's weapon-slot name matches one of 47 known weapons, the weapon art icon
+(20x20, lazy-loaded) appears alongside the slot entry. Follows the H150 armour
+icon pattern exactly.
+
+### Files touched
+
+| File | Change |
+|------|--------|
+| app.js | v73->v74. Added WEAPON_ICONS constant map (47 entries), weaponArtIcon(name) helper (createElement, page-owned src), wired into heroSheet and myEquipment weapon-slot loops |
+| style.css | v58->v59. Added .weapon-icon CSS class |
+| index.html | Cache-bust bumps: app.js?v=74, style.css?v=59 |
+| NOTES.md | H151 entry prepended |
+
+### Icons wired (47)
+
+**Arcane (12)**: ashen_staff, bell_founder_s_mace, dragontooth_mace, dragontooth_staff,
+emberwand, hazel_wand, lamp_chased_mace, reed_singer_s_wand, rune_banded_mace,
+rune_wrapped_staff, shepherd_s_staff, vestry_mace
+
+**Axe (9)**: bearded_greataxe, bell_yard_greataxe, dragontooth_axe, emberhaft,
+lamp_etched_greataxe, millstone_axe, rune_cut_hewer, woodsman_s_hatchet,
+woodyard_greataxe
+
+**Blade (15)**: bellsteel_knife, chandler_s_wick_knife, emberline_sword,
+fishwife_s_knife, guild_stamped_dagger, guild_marked_longsword, heron_folded_blade,
+ironmonger_s_blade, lamp_etched_dagger, lamplit_runeblade, militia_sabre,
+ropecutter_s_knife, sunderfang, wyrmfang_longsword
+
+**Open (5)**: banded_quarterstaff, dragontooth_quarterstaff, ferrywatch_knuckles,
+rune_stitched_wraps, pilgrim_s_quarterstaff
+
+**Ranged (7)**: dragontooth_arbalest, emberbolt_crossbow, guild_arbalest,
+hunter_s_crossbow, reedcutter, runed_arbalest, twin_staved_crossbow
+
+### How it works
+1. Snapshot weapon name normalised: lowercase, non-alphanumeric -> underscore
+2. Key checked against page-owned WEAPON_ICONS constant map (whitelist)
+3. Only whitelisted page-constant paths used as img.src (security invariant #2)
+4. img element built with createElement (security invariant #1)
+5. Triggered by slot source "w" (weapon slot) in heroSheet and myEquipment
+
+### Security
+- innerHTML count unchanged at 45 (verified by grep)
+- All new img.src values are page-owned constants, never snapshot data
+- CSP meta tag preserved
+- Pattern identical to H150 armour icons
+
+---
+
 # H150 — 10 armour art icons wired into equipment display
 
 **Agent**: Hub Build

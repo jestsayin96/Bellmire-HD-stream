@@ -29551,3 +29551,6 @@ WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdow
 
 ## U309 HUD stand-down (2026-12-05 00:52 -06:00)
 WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - standdown continues (U309)'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last RUNNING/IDLE line: IDLE 2026-12-05T00:43:01-06:00 (free), not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
+
+## U310 HUD stand-down (2026-12-05 01:53 -06:00)
+WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.

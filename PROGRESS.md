@@ -1,3 +1,9 @@
+## C-376 (CONTENT, 4 Dec 2026 21:45 CT) - _alt2 banks for the thinnest dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row, C-376 (thicken thin pools; prefer dead-data pools).
+**Added:** +38 plain lines in data/lore_lines.json as `_alt2` siblings inside existing blocks: bet_lines (house, no_winner), rally_lines (no_one), retreat_lines (paid, called, home, cancelled), stall_lines (crier), shadow_extras_lines jobs (smuggling, sabotage, extortion, forgery). Same tokens as base pools. Plus top-level `_note_c376`. Spliced in line by line.
+**Checks:** all five owned data files parse; every pre-existing key and value unchanged; additive only. Dead data unchanged at 11. No new data file.
+**READ BY:** nothing yet. Wiring implied: rally.gd, bets.gd, retreat.gd, stalls build, shadow_hall.gd may pick from base, `_alt` or `_alt2` at random.
+
 ## C-375 (CONTENT, 4 Dec 2026 20:40 CT)
 - TAKE THIS NEXT gave: C-375, continue thickening thin pools, town first.
 - tiers_alt added to five thin town prop pools in lore_lines.json, same
@@ -29556,3 +29562,20 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added:** +105 plain lines in data/lore_lines.json as `_alt` siblings inside existing blocks, same tokens as the base pool: rally_lines (call_alt 1/2, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Plus top-level `_note_c371`. Replies untouched. Spliced in, not re-serialised.
 **Checks:** all five owned data files parse; every pre-existing key and line unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (only a `_note_` key added, no pool keys). No new data file.
 **READ BY:** nothing yet. Code wiring implied: rally.gd, bets.gd, retreat.gd, the stalls build and shadow_hall.gd could pick from the base pool or its `_alt` at random, as delve.gd does.
+
+---
+## D-S299 — 9:29 CT, 4 Dec 2026 — Street lantern tier mesh wiring
+**TAKE THIS NEXT gave:** item (4), town visual progression (standing orders 27 Nov).
+**Changed:** `scripts/growth.gd` — replaced procedural `_street_lanterns()` with
+  tiered GLB mesh instancing from `street_lantern_t1/t2/t3.glb` art delivery.
+  New storage: `_lantern_nodes` array, `_lantern_tier` int, `_LANTERN_GLB` const.
+  New helpers: `_load_lantern(tier)` returns PackedScene, `_update_lantern_tier(new_tier)`
+  hot-swaps meshes on all placed lantern nodes. Tier swap check added in
+  `show_level()` before layer visibility, using `_econ_to_tier()`. Warm-light
+  OmniLight3D per lantern with distance fade. `_layer(3, nd)` unchanged —
+  lanterns still appear at visual level 3+ (economy 5+).
+**Art used:** street_lantern_t1.glb (32K), t2 (34K), t3 (61K) per
+  `docs/art/TOWN_STREET_LANTERN_LADDER.md`. Origin at post foot, +Z faces street.
+**Gates:** headless parse 0 errors, _offfloor RC=0, _twitch_parse 8/8 OK,
+  _delve_test RC=0, _townwalk timed out (pre-existing since S295).
+**Dead data:** 12 (unchanged). No data files touched.

@@ -1,5 +1,57 @@
 # Research notes for the hub's phase-1 elevation
 
+## H137 — Panel polish: card wrappers, watch-mode overrides, dark-mode mechanism
+
+### Problem
+Six panels (H122 Viewer Shops, H123 Starter Kit, H124 Reputation,
+H125 Gold Sinks, H126 Fishing, H127 Specialize) shipped with two
+categories of CSS inconsistency that cause functional issues in watch
+mode (the hub's dark theme, toggled by `html.watch` class).
+
+**Category A — wrong dark-mode mechanism (H122/H123/H124):**
+These panels used `@media(prefers-color-scheme:dark)` with
+`:root:not([data-theme="light"])` and `:root[data-theme="dark"]` selectors
+for their dark-mode overrides. The hub does NOT use system dark-mode
+detection or data-theme attributes — it toggles the `html.watch` class
+via JavaScript. Result: these panels' dark colours only fired when the
+OS was in dark mode, not when the hub's watch mode was toggled. All 40+
+other panels use `html.watch .xxx` correctly.
+
+**Category B — missing card wrappers and no dark overrides (H125/H126/H127):**
+These panels had minimal *-card rules (`padding: .75rem 1rem` only) with
+no margin, border, or border-radius — missing the standard card pattern
+used by every other panel (`margin: 10px 0; padding: 10px 12px;
+border: 1px solid var(--edge-2, ...); border-radius: 6px`). They also
+had zero `html.watch` overrides, meaning they rendered with light-theme
+backgrounds and invisible white-alpha rule lines in watch mode.
+
+### Changes
+1. **H122 vs-card**: border-radius 8px → 6px (standard).
+2. **H122**: Replaced `@media(prefers-color-scheme:dark)` +
+   `:root[data-theme="dark"]` duplicates with `html.watch` overrides.
+   Added vs-card, vs-row border-color and vs-sale-row overrides.
+3. **H123/H124**: Replaced `@media(prefers-color-scheme:dark)` +
+   `:root[data-theme="dark"]` duplicates with `html.watch` overrides
+   (comment updated to "watch-mode overrides for reputation + starter").
+4. **H125 gs-card**: Added `margin: 10px 0; border: 1px solid
+   var(--edge-2, ...); border-radius: 6px`. Padding normalised from
+   `.75rem 1rem` to `10px 12px`. Added 6 html.watch overrides (card,
+   purse, gold, row, spent, spent-line).
+5. **H126 fi-card**: Same card wrapper fix. Added 6 html.watch overrides
+   (card, row, ladder-rank, records, ladder, tips).
+6. **H127 sp-card**: Same card wrapper fix. Added 5 html.watch overrides
+   (card, row, path-row, lock, badge-chosen).
+
+### Security
+- CSS only — no JS changes, no innerHTML, no DOM string injection.
+- CSP unchanged. el() count unchanged.
+- style.css?v=49 → v=50 cache bust.
+
+### Net line change
+3581 → 3580 lines (removed duplicate @media blocks, added html.watch rules).
+
+---
+
 ## H136 — Panel-polish CSS variables — 19 missing :root tokens defined
 
 ### Problem

@@ -320,6 +320,7 @@ function renderNothing(failed) {
   { const nb = $("nJobs"); if (nb) nb.textContent = ""; }
   { const nb = $("nDeeds"); if (nb) nb.textContent = ""; }
   { const nb = $("nCmds"); if (nb) nb.textContent = ""; }
+  { const nb = $("nRally"); if (nb) nb.textContent = ""; }
   try { renderRail({}); } catch (e) {}
   renderCommands(null);
   renderRolls(null);
@@ -7216,6 +7217,8 @@ function finderOpen(r) {
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
     { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
     { kind: "errand_accept", group: actGroup("Jobs"), label: actLabel("errand_accept", "Take a town job"), args: [["errand", "Job name"]] },
+    { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
+    { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -7376,6 +7379,23 @@ function finderOpen(r) {
     const a = ACTIONS.find((x) => x.kind === "errand_accept"); if (!a) return false;
     send(a, { errand: errandName }).then((ok) => {
       if (ok) say(ACT_KINDS.errand_accept && typeof ACT_KINDS.errand_accept.queued === "string" ? cleanName(ACT_KINDS.errand_accept.queued).trim().slice(0, 120) : "Job request filed.");
+    });
+    return true;
+  };
+  // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
+  hubRallyJoin = () => {
+    if (!session || desk !== "open") return false;
+    const a = ACTIONS.find((x) => x.kind === "rally_join"); if (!a) return false;
+    send(a, {}).then((ok) => {
+      if (ok) rallySay(ACT_KINDS.rally_join && typeof ACT_KINDS.rally_join.queued === "string" ? cleanName(ACT_KINDS.rally_join.queued).trim().slice(0, 120) : "Rally request filed.");
+    });
+    return true;
+  };
+  hubRallyLeave = () => {
+    if (!session || desk !== "open") return false;
+    const a = ACTIONS.find((x) => x.kind === "rally_leave"); if (!a) return false;
+    send(a, {}).then((ok) => {
+      if (ok) rallySay(ACT_KINDS.rally_leave && typeof ACT_KINDS.rally_leave.queued === "string" ? cleanName(ACT_KINDS.rally_leave.queued).trim().slice(0, 120) : "Leave request filed.");
     });
     return true;
   };
@@ -8707,6 +8727,11 @@ function finderOpen(r) {
   // No new hub_actions kind added (per hub directive — game build must close 2-kind
   // backlog first). RALLY_TEXT from hub_rally_text (C-346). All DOM through el() — no innerHTML.
   const rallyRoot = $("rallyBody"), rallyStat = $("rallyStatus");
+  const rallySay = (m, bad) => {
+    if (!rallyStat) return;
+    rallyStat.textContent = m || ""; rallyStat.className = "chatstatus" + (bad ? " bad" : "");
+    if (m) { try { rallyStat.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  };
   function paintRally() {
     if (!rallyRoot) return;
     rallyRoot.replaceChildren();
@@ -8767,6 +8792,18 @@ function finderOpen(r) {
       const myBlows = h.rally_blows != null ? Number(h.rally_blows) : 0;
       card.append(el("p", myIn ? "rally-in" : "rally-out", myIn ? (RALLY_TEXT.you_in || "You are in the rally.") : (RALLY_TEXT.you_out || "You have not joined the rally.")));
       if (myIn && myBlows > 0) card.append(el("p", "rally-blows", (RALLY_TEXT.your_part || "Your blows: {n}").replace("{n}", String(myBlows))));
+      // H142: join / leave buttons — only when desk is open and rally is active
+      if (desk === "open" && rallyStatus === "open") {
+        if (!myIn) {
+          const jb = el("button", "chip on rally-join-btn", RALLY_TEXT.join_btn || "Join the rally"); jb.type = "button";
+          jb.addEventListener("click", function() { hubRallyJoin(); });
+          card.append(jb);
+        } else {
+          const lb = el("button", "chip rally-leave-btn", RALLY_TEXT.leave_btn || "Leave the rally"); lb.type = "button";
+          lb.addEventListener("click", function() { hubRallyLeave(); });
+          card.append(lb);
+        }
+      }
     }
     // Top contributors
     const topList = Array.isArray(town.rally_top) ? town.rally_top : [];
@@ -8790,6 +8827,8 @@ function finderOpen(r) {
     if (rallyStatus === "won" && RALLY_TEXT.won_line) card.append(el("p", "rally-won", RALLY_TEXT.won_line.replace("{name}", rallyName)));
     if (rallyStatus === "lost" && RALLY_TEXT.lost_line) card.append(el("p", "rally-lost", RALLY_TEXT.lost_line.replace("{name}", rallyName)));
     rallyRoot.append(card);
+    // H142: count badge — show rally_count when rally is open
+    { const nb = $("nRally"); if (nb) nb.textContent = (rallyStatus === "open" && rallied) ? rallied : ""; }
   }
 
   // ================================================================ H107: NOTICES PANEL (System 36)

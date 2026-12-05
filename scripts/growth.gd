@@ -72,6 +72,10 @@ var _feature_text: Dictionary = {}   # key -> {tiers: [{name,crier,plaque},...],
 var _feature_text_tried := false
 var _feature_tier: Dictionary = {}   # key -> int (0 = not yet shown, 1-3 = current tier)
 var _econ_level := 0                 # raw economy level before visual clamping
+# S299: tiered street lantern meshes (art: street_lantern_t1/t2/t3.glb)
+var _lantern_nodes: Array = []   # [{nd: Node3D, mesh: Node3D}]
+var _lantern_tier := 0
+const _LANTERN_GLB := "res://assets/props/street/street_lantern_t%d.glb"
 
 func setup(t) -> void:
     town = t
@@ -113,6 +117,10 @@ func show_level(lv: int, quiet := false) -> void:
     # `level` in 1..6 - the contract town.gd's garrison sizing reads.
     var old_econ := _econ_level       # S290: raw economy level for tier crier text
     _econ_level = lv                  # S290: store before clamping
+    # S299: swap lantern art meshes if the decorative tier changed
+    var _new_lt := _econ_to_tier(_econ_level)
+    if _new_lt != _lantern_tier:
+        _update_lantern_tier(_new_lt)
     lv = clampi((lv + 1) / 2, 1, TOP_LEVEL)
     var was := level
     level = lv
@@ -872,9 +880,19 @@ func _mage_tower(nd: Node3D, plot: Dictionary) -> void:
 
 ## D-S252: street lanterns along main roads from level 3 (market town)
 func _street_lanterns() -> void:
+    ## S299: load tiered GLB meshes instead of procedural geometry.
+    ## Art: street_lantern_t{1,2,3}.glb (origin at post foot, front +Z faces
+    ## the street so the arm overhangs the road). Tier selected by economy level
+    ## via _econ_to_tier() and _TIER_AT [1,5,9]. Nodes tracked in _lantern_nodes
+    ## for tier swapping when economy advances.
     var segs: Array = town._road_segs
     if segs.is_empty():
         return
+    var init_tier := maxi(_econ_to_tier(_econ_level), 1)
+    var sc: PackedScene = _load_lantern(init_tier)
+    if sc == null:
+        return
+    _lantern_tier = init_tier
     var step := 7          # every 7th segment ~ 14 m
     var side := 1.0
     var count := 0
@@ -899,23 +917,9 @@ func _street_lanterns() -> void:
             nd.position = Vector3(lx, town.height_at(lx, lz), lz)
             nd.rotation.y = atan2(-perp.x * side, -perp.z * side)
             add_child(nd)
-            # post
-            var post := _cyl(nd, 0.07, 0.09, 3.2, Vector3(0, 1.6, 0), _wood, 8)
-            post.visibility_range_end = 140.0
-            post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            # arm
-            var arm := _box(nd, Vector3(0.06, 0.06, 0.65), Vector3(0, 3.0, 0.3), _wood)
-            arm.visibility_range_end = 140.0
-            arm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            # lantern head
-            var head := _box(nd, Vector3(0.22, 0.32, 0.22), Vector3(0, 2.84, 0.6), _glowmat)
-            head.visibility_range_end = 140.0
-            head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            # cap
-            var cap := _box(nd, Vector3(0.3, 0.06, 0.3), Vector3(0, 3.02, 0.6), _dark)
-            cap.visibility_range_end = 140.0
-            cap.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-            # warm light - daylight.gd picks this up automatically
+            var mi: Node3D = sc.instantiate()
+            nd.add_child(mi)
+            # warm light beside the lantern head - daylight.gd picks this up
             var l := OmniLight3D.new()
             l.light_color = Color(1.0, 0.82, 0.55)
             l.light_energy = 1.3
@@ -925,9 +929,35 @@ func _street_lanterns() -> void:
             l.distance_fade_begin = 50.0
             l.distance_fade_length = 10.0
             nd.add_child(l)
+            _lantern_nodes.append({nd = nd, mesh = mi})
             _layer(3, nd)
             side *= -1.0
         count += 1
+
+func _load_lantern(tier: int) -> PackedScene:
+    var path := _LANTERN_GLB % tier
+    if FileAccess.file_exists(path + ".import") and ResourceLoader.exists(path):
+        return load(path)
+    return null
+
+## S299: swap every placed lantern to a new tier mesh.
+func _update_lantern_tier(new_tier: int) -> void:
+    if new_tier < 1 or new_tier == _lantern_tier:
+        return
+    var sc: PackedScene = _load_lantern(new_tier)
+    if sc == null:
+        return
+    _lantern_tier = new_tier
+    for entry in _lantern_nodes:
+        var nd: Node3D = entry["nd"] as Node3D
+        if not is_instance_valid(nd):
+            continue
+        var old_mesh: Node3D = entry["mesh"] as Node3D
+        if is_instance_valid(old_mesh):
+            old_mesh.queue_free()
+        var mi: Node3D = sc.instantiate()
+        nd.add_child(mi)
+        entry["mesh"] = mi
 
 
 ## S263: street banners along main roads at L5+ (free city)

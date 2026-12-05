@@ -29530,3 +29530,10 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added:** +105 plain lines in data/lore_lines.json as `_alt` siblings inside existing blocks, same tokens as the base pool: rally_lines (call_alt 1/2, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Plus top-level `_note_c371`. Replies untouched. Spliced in, not re-serialised.
 **Checks:** all five owned data files parse; every pre-existing key and line unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (only a `_note_` key added, no pool keys). No new data file.
 **READ BY:** nothing yet. Code wiring implied: rally.gd, bets.gd, retreat.gd, the stalls build and shadow_hall.gd could pick from the base pool or its `_alt` at random, as delve.gd does.
+
+## U304 - HUD 2026-12-04T19:54:50-06:00: STOOD DOWN (no concrete HUD item)
+- WORK_PLAN TAKE THIS NEXT HUD row: "Standdown continues. No code changes pending." Nothing to take; team lead ticks, not me.
+- Standing order 1 (town level + progress) already live since U217: LV chip, tier word (U267/U270), bar, "N to LV n+1" (U275), percent (U293), season chip (U303). Re-checked by grep, no regression.
+- Headless --quit-after 300 on hud-ui TIMED OUT at 100 s (no output captured, no SCRIPT/Parse Error seen). No HUD file edited this run, so nothing new to break.
+- No windowed Godot claim; RUN_LOCK untouched (last line IDLE TL-121 19:04:09-06:00). Lock never taken.
+- Uncommitted docs/WORK_PLAN.md in W2 is not mine; left alone.

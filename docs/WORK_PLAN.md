@@ -1,13 +1,11 @@
-﻿﻿# WORK_PLAN.md — TL RUN 127 (00:58 CT 5 Dec 2026)
-# Six merges (laptop S302 D3 playtest harness Phase 3 chat_line 150/150 PASS,
-#   content C-379 _alt2 variant banks lore_lines.json rally+bet thickening,
-#   art stables-v3 tier ladder t2+t3.glb + 13 renders STABLES_TIER_LADDER.md,
-#   hub H140 errand icons ERRAND_ICONS const + errandIcon() el()-only,
-#   chatbot sync, hud-ui sync).
-# Hub publish 128 LIVE (f7347ba11, H140 errand icons + count badges).
-# Dead data at 10 (unchanged — strains.json:_gating is metadata not data).
-# S302 150/150 PASS: translate(50) + decide(50) + chat_line(50) end-to-end.
-# Rally attach bug surfaced by SV-140 — S303 queued urgent for GB.
+﻿﻿# WORK_PLAN.md — TL RUN 128 (01:58 CT 5 Dec 2026)
+# Four merges (content C-380 notification/scaffold/house-trim pool thickening,
+#   hub H141 stood down (KIND audit dismissed per SV-140, no code changes),
+#   hud-ui U309/U310 stand-down notes, chatbot sync).
+# No hub publish (H141 notes-only, pub 128 current).
+# Dead data at 10 (unchanged).
+# S303 Rally attach NOT yet shipped — expected GB 02:07 CT.
+# S304 queued (real FakeTown subsystem attach, fixes misleading 150/150).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 # Main pushed after WP sync.
@@ -510,12 +508,14 @@ NEXT: S303 — URGENT: Fix Rally subsystem attach in town.gd (5 lines,
   FakeTown gains Rally as 15th gated subsystem.
 
 ### CONTENT (content)
-C-379 DONE (TL-127 merge) — _alt2 variant banks for rally_lines (8 banks:
-  halfway/last_minute/fallen/lapsed/strike/top/reward/call) and bet_lines.
-  Pure additions thickening dead-data pools.
+C-380 DONE (224fa2249, TL-128 merge) — thicken notification, scaffold and
+  house-trim pools in lore_lines.json. notification_lines.lines_alt2 (15
+  types × 3 lines), town_scaffolds.tiers_alt (3 tiers), town_house_trim
+  tiers_alt variants. +16/-7 lines (net +9). Pure additive, dead data
+  unchanged at 10.
+C-379 DONE (TL-127 merge) — _alt2 variant banks for rally/bet thickening.
 C-378 DONE (f0ca7f9cb, TL-126 merge) — AUDIO_GAPS.md addendum +53 lines.
-C-377 DONE (098efe6da, TL-125 merge) — SYSTEMS_AUDIT.md refreshed.
-NEXT: C-380 or as supervisor directs — continue dead-data pool thickening
+NEXT: C-381 or as supervisor directs — continue dead-data pool thickening
   or D1 audio audit support.
 
 ### ART (art)
@@ -528,16 +528,15 @@ Town-docks-ladder DONE (2348238e1, TL-125 merge) — t1/t2/t3.glb + renders.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
-H140 DONE (TL-127 merge) — ERRAND_ICONS constant (6 icon paths, page-owned).
-  errandIcon(key) function using document.createElement("img"). Wired into
-  paintErrand() for current/done/job icons. style.css .errand-icon class.
-  app.js v64, style.css v51. Security gate PASS (el() only, no innerHTML,
-  constants not snapshot text, CSP intact).
+H141 DONE (TL-128 merge) — stood down. KIND coverage audit dismissed by
+  SV-140 addenda (app.js uses generic STATUS_TXT paint for all kinds,
+  Rally already has full UI panel at 8748-8792 waiting on snapshot data).
+  No code changes. No hub publish needed. Pub 128 remains current.
+H140 DONE (TL-127 merge) — ERRAND_ICONS + errandIcon() el()-only. app.js v64.
   Hub publish 128 LIVE (f7347ba11). Security gate PASS.
 H139 DONE (83314931d, TL-126 merge) — count badges 6 remaining tabs.
-H138 DONE (4fac1dbf0, TL-125 merge) — lore & bestiary card normalisation.
-NEXT: H141 or as supervisor directs — optional KIND coverage audit
-  (SV-140 direction) or verb-wire whatever GB ships.
+NEXT: H142 or as supervisor directs — verb-wire whatever GB ships (S303
+  Rally attach, then S304 FakeTown subsystem attach).
 
 ### CHATBOT (chatbot)
 Sync only this cycle (WP sync).
@@ -545,7 +544,9 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Standdown continues. Sync only this cycle (WP sync).
+U310 stand-down note (TL-128 merge) — no code changes, no Godot claim.
+U309 stand-down note (TL-128 merge) — no code changes, no Godot claim.
+Standdown continues.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (10 unread keys)
 lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour, craft_levels,

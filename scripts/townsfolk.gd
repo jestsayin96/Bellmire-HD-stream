@@ -1884,6 +1884,13 @@ func _number(amount: float, crit: bool) -> void:
 func _death_fx() -> void:
     if _mdl == null or not is_instance_valid(_mdl):
         return
+    # S309: death cry on raid kills — dormant voice files now wired
+    var _now := Time.get_ticks_msec()
+    if _now - _voice_last >= VOICE_GAP:
+        _voice_last = _now
+        var vk := voice_sex() + "_death"
+        voices[vk] = int(voices.get(vk, 0)) + 1
+        Sfx.at(vk, global_position + Vector3(0, 1.7, 0), -4.0)
     if DisplayServer.get_name() == "headless":
         _flash_red = true
         _flash_t = 0.5

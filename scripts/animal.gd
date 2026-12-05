@@ -52,7 +52,8 @@ var _scan_t := 0.0
 ## (and the dog voices) at zero. Each animal gives its own species call now and
 ## then: raid-gated, 3D-attenuated so far ones fade, never the whole yard at once.
 const VOICE := {"Pug": "dog_bark", "Corgi": "dog_bark", "Cat": "cat_meow",
-    "Horse": "horse_neigh", "Foal": "horse_whinny", "Pig": "boar_grunt"}
+    "Horse": "horse_neigh", "Foal": "horse_whinny", "Pig": "boar_grunt",
+    "Wolf": "wolf_howl"}    # S309: dormant voice file wired
 static var voice_on := true
 static var voices := {}          # kind sounded -> count (tests)
 var _voice_t := -1.0

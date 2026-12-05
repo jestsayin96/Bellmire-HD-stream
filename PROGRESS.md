@@ -29585,3 +29585,8 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Added:** docs/SYSTEMS_AUDIT.md rewritten as a 4 Dec matrix (28 DONE, 5 PARTIAL, 0 MISSING, grouped rows once), verified by grep over 69 scripts/*.gd, file line counts and hub_actions.gd KINDS (50; CHECK 56). 2 Dec original preserved verbatim underneath. PDF deferred note at top (reportlab not approved). docs/AUDIO_AUDIT.md: appended a re-check note (sfx.gd 661 lines, SETS 95 kinds).
 **Remaining PARTIAL:** shield logic (8), quest board size (18), shared map (33), NPC reputation (39), encyclopedia display (41). Evidence is code presence, not a played run.
 **Data files:** none touched; all five owned files unchanged. No new data file. Dead data unchanged. No code wiring implied.
+
+## C-378 - 23:30 CT, 4 Dec 2026 - D1 AUDIO_GAPS.md extension
+**TAKE THIS NEXT gave:** CONTENT row, C-378: re-grep scripts for audio since SV-132 and append new gaps to AUDIO_GAPS.md (append only).
+**Added:** docs/AUDIO_GAPS.md addendum. Every sfx.gd path exists on disk and no caller uses an unknown kind. Trap rewires partly landed (fire, dart, blade, swarm); Portcullis, SpikeTrap, PitTrap still on stand-ins. One new gap: pressure_plate_click (PressurePlate plays a UI click). Listed dormant kinds with files but no callers (townsfolk hurt/death/gasp/laugh etc., four animal calls, goblin_cackle, debuff, teleport, spell, unlock, menu_back).
+**Data files:** none touched; all five owned files unchanged. No new data file. Dead data unchanged (10). Code wiring implied: TRAP_DEFS sfx values, townsfolk hurt/death hooks, SETS rows for new files.

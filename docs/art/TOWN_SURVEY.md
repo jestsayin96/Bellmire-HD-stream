@@ -62,3 +62,7 @@ WHAT THIS CANNOT SEE: the engine's `_dress`, wall stretch, terrain. It judges GL
 | vendor_barrel_cluster | 1.6x1.2x0.7 / 1.8x1.2x0.8 / 2.4x1.5x1.6 | 16788 / 23481 / 61004 | - | 0 |
 | vendor_produce_stall | 1.6x0.8x1.9 / 2.2x1.2x2.0 / 2.5x1.5x2.6 | 24130 / 54475 / 73804 | - | 0 |
 | vendor_stall_cart | 2.8x1.1x1.1 / 3.1x1.3x1.9 / 3.5x1.5x2.1 | 15416 / 32256 / 44414 | - | 0 |
+
+
+## ADDENDUM 5 Dec 2026 12:50 CT - HOUSE t2/t3 "FLAT GREY" FLAG RESOLVED (NOT A DEFECT)
+Checked the shipped GLBs directly (GLB JSON chunk, all 12 `town_house_{a,b,c,d}_t{1,2,3}.glb`): every material is named `MI_*` (t2: Brick, RockTrim, WoodTrim, WoodTrim_Wear, MetalOrnaments, Plaster, RoundTiles, UnevenBrick, WindowGlass; t3 adds Dirt, Vine). All names are in `town.gd` `KIT_MAT_NAMES`, and `_dress()` (town.gd ~1181) recurses over the whole mesh by material name, running on each tier's mesh (town.gd note ~254: "_dress runs on each tier"). So t2 and t3 are repainted with the kit's real materials in-engine; the grey is only the textureless GLB seen standalone. No game-build action needed. No art change made.

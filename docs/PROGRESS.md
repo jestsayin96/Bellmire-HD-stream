@@ -1,4 +1,5 @@
 ## D302 — S303/S306 Rally subsystem attach (production fix) — 2026-12-05 04:32 CT
+D1  S313  town.gd + growth.gd  gatehouse tier wiring — gate towers and spans now load town_gatetower_t{1,2,3}.glb and town_gatespan_t{1,2,3}.glb art meshes instead of procedural cylinders/cones/boxes; _tower(gate=true) instances t1 at construction, swap_gate_tier() replaces all gate art on tier change; growth.gd calls swap_gate_tier() alongside building tier swaps; spans positioned with yaw and x-scale per art doc; gate nodes excluded from wall_parts so material_override does not apply
 D1  S312  growth.gd  building tier progression — special buildings (market_hall, stables, guild, bathhouse, mage_tower) now swap to t2/t3 art meshes as economy grows via _update_building_tiers(); follows lantern tier-swap pattern; market_hall naming mismatch handled with replace fallback
 
 scripts/town.gd: 5-line Rally subsystem attach at lines 629-633, between

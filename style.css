@@ -1057,10 +1057,7 @@ html.overlay #bands { display: none !important; }
 .wrap[data-tabbed="1"] main section.tab-hidden { display: none; }
 .wrap[data-tabbed="1"] main > .duo { display: block; }
 .wrap[data-tabbed="1"] main > .duo > section { margin-top: 0; }
-.wrap[data-tabbed="1"] nav a[aria-selected="true"] {
-  background: var(--teal); color: var(--on-teal); border-color: var(--teal);
-}
-.wrap[data-tabbed="1"] nav a[aria-selected="true"] .n { color: var(--on-teal); }
+/* H135: removed dead nav a[aria-selected] rules — all tabs are <button>, not <a> */
 .wrap[data-tabbed="1"] main > section[role="tabpanel"]:focus-visible {
   outline: none; box-shadow: inset 0 0 0 2px rgba(35,166,160,.35);
 }
@@ -1964,7 +1961,8 @@ html:not(.overlay):not(.watch) .stage-top nav { scrollbar-width: none; }
    =========================================================================== */
 @media (min-width: 561px) {
   html:not(.overlay):not(.watch) .stage-top nav {
-    flex-wrap: wrap; overflow: visible; row-gap: 6px;
+    flex-wrap: wrap; overflow: visible; overflow-y: auto; row-gap: 6px;
+    max-height: 7.6em; /* ~3 rows of tabs; H135 — 35+ tabs no longer eat the stage */
     -webkit-mask-image: none; mask-image: none;
   }
 }

@@ -1,39 +1,43 @@
-# WORK_PLAN.md — TL RUN 134 (07:58 CT 5 Dec 2026)
-# SIX merges this cycle. S309 (dormant audio voices: death cry + wolf howl),
-# H146 (6 icon categories, 64 icons across 6 panels), C-385 (_alt4 banks +28 lines),
-# art watchtower tier ladder (3 GLB + 16 renders), HUD stand-down, chatbot sync.
-# Hub publish 131 current (TL-134). gh-pages = main root tree after pub 131.
-# (.nojekyll + app.js v69 + index.html + style.css v54 + og.png + fonts/ + icons/ + web/).
+﻿# WORK_PLAN.md — TL RUN 135 (09:16 CT 5 Dec 2026)
+# SIX merges this cycle. H147 (6 icon categories, 26 icons),
+# C-386 (scout_regions _alt2 banks, +48 lines),
+# art gatehouse tier ladder (6 GLB, 26 renders, gategen.py 655 lines),
+# U313 stand-down, chatbot sync, laptop sync.
+# CRITICAL: restored 9,571 files deleted by TL-134 WP commit (7754483f4).
+# Hub publish 131 current (includes H147 — tree hashes match).
+# app.js v70 + style.css v55 + index.html + og.png + fonts/ + icons/ + web/.
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-TL-134 (07:58 CT 5 Dec): SIX merges. S309 wired dormant audio voices:
-Wolf VOICE entry in animal.gd, _death_fx() in townsfolk.gd (+7 lines)
-fires gender-prefixed death cry on raid kills via Sfx.at(). Wolf howl
-and death cries were already in sfx.gd SETS — now they have callers.
+TL-135 (09:16 CT 5 Dec): SIX merges, 3 non-trivial. CRITICAL FIX:
+TL-134's WORK_PLAN.md commit (7754483f4) accidentally deleted 9,571 files
+(892,431 lines) from main. Discovered during TL-135 merge prep — git
+fast-forwarded main to hub tip (web-only tree). Fixed by restoring all
+files from last good state (abdd54b0a) while keeping TL-134's WP content.
+Committed as 2a633c122. No data loss — all lane branches were intact.
 
-H146 wired 6 icon categories (64 icons total): SCOUT_ICONS (9),
-CRAFT_ICONS (15), NOTIFY_ICONS (15), TRAIN_ICONS (4), BOUNTY_ICONS (13),
-GUILD_ICONS (6). Each has a page-owned constant map, createElement helper,
-and CSS class. Wired into paintScout/paintCraft/paintNotices/paintTrain/
-paintBounty/paintGuild. app.js v68->v69, style.css v53->v54. innerHTML
-count unchanged at 45. Security gate PASS. Published as pub 131.
+H147 wired 6 more icon categories (26 icons total): FALLEN_ICONS (2),
+DAILY_ICONS (4), RETREAT_ICONS (4), DICE_ICONS (4), LORE_ICONS (8),
+SHOP_ICONS (4). Same createElement("img") pattern as H146. app.js v69->v70,
+style.css v54->v55. innerHTML unchanged at 45. Security gate PASS.
+Pub 131 already includes H147 content (origin/hub:web tree == gh-pages
+tree — TL-134 published from hub tip that included H147).
 
-C-385 added 9 _alt4 pools across 4 dead-data key families (+28 lines):
-rally_lines (no_one_alt4), bet_lines (house_alt4, no_winner_alt4,
-timeout_alt4), retreat_lines (paid_alt4, called_alt4, home_alt4,
-cancelled_alt4), stall_lines (crier_alt4). Same shape/tokens as base.
+C-386 added sent_alt2 and back_alt2 banks for 8 scout regions in
+lore_lines.json (+48 lines, 3 lines each). Continues dead-data pool
+thickening on scout_regions.
 
-Art shipped town watchtower tier ladder: 3 GLB meshes (t1 190KB timber,
-t2 256KB rubble+hoarding, t3 290KB ashlar+crenellations), 16 renders,
-towergen.py (504 lines), TOWN_TOWER_LADDER.md (68 lines).
+Art shipped town gatehouse tier ladder: 6 GLB meshes (3 gate towers t1
+192KB/t2 281KB/t3 280KB + 3 gate spans t1 128KB/t2 217KB/t3 290KB),
+26 renders (8 ladder composites + 18 per-tier), gategen.py (655 lines),
+TOWN_GATEHOUSE_LADDER.md (61 lines).
 
 Dead data steady at 8. All 5 guards PASS.
 
-Standing order trigger state: NOT APPROACHING. TL-134 landed 4 non-trivial
-merges (S309, H146, C-385, art watchtower). Zero-merge counter = 0.
+Standing order trigger state: NOT APPROACHING. TL-135 landed 3 non-trivial
+merges (H147, C-386, art gatehouse). Zero-merge counter = 0.
 
 BLOCKER ON MR. E: None.
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
@@ -50,7 +54,7 @@ Launch the live playtest when EITHER:
 - All 7 lanes have an active stand-down note for the current cycle, OR
 - Mr. E says "go" / "run it" / "launch the playtest" in chat.
 
-Current state at TL-133: NOT APPROACHING. TL-133 landed 4 non-trivial
+Current state at TL-135: NOT APPROACHING. TL-135 landed 3 non-trivial
 merges. The consecutive zero-merge counter resets to 0.
 
 ### GB PREP TASK (OWNED BY GB, NOT BLOCKING STANDING WORK)
@@ -183,6 +187,7 @@ subsystem).
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
+S310 stood down (TL-135 held lock, no code changes).
 S309 DONE (496e07096, TL-134 merge from laptop) — Dormant audio voices
   wired. Wolf VOICE entry in animal.gd, _death_fx() in townsfolk.gd
   (+7 lines) fires gender-prefixed death cry on raid kills. wolf_howl,
@@ -195,34 +200,43 @@ NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
   GB continues wiring dormant audio or whatever SV assigns next.
 
 ### CONTENT (content)
-C-385 DONE (687a2d0bb, TL-134 merge from content) — _alt4 banks across
-  4 dead-data key families (+28 lines): rally_lines (no_one_alt4),
-  bet_lines (house/no_winner/timeout_alt4), retreat_lines (paid/called/
-  home/cancelled_alt4), stall_lines (crier_alt4). Same shape/tokens.
+C-386 DONE (b85d31f0b, TL-135 merge from content) — scout_regions _alt2
+  banks: sent_alt2 and back_alt2 for 8 regions (+48 lines, 3 lines each).
+  Continues dead-data pool thickening.
+C-385 DONE (687a2d0bb, TL-134 merge) — _alt4 banks across 4 dead-data key
+  families (+28 lines): rally_lines (no_one_alt4), bet_lines (house/
+  no_winner/timeout_alt4), retreat_lines (paid/called/home/cancelled_alt4),
+  stall_lines (crier_alt4). Same shape/tokens.
 C-383/C-384 DONE (b74b9532d, TL-133 merge) — _alt3 rally_lines 9 pools.
 C-383 DONE (21f520445, TL-132 merge) — _alt3 stall_lines + bet_lines.
 NEXT: Continue dead-data pool thickening or as supervisor directs.
   Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
-Watchtower tier ladder DONE (8bddda770, TL-134 merge from art) —
+Gatehouse tier ladder DONE (a1a2809bb, TL-135 merge from art) —
+  6 GLB meshes (3 gate towers t1 192KB/t2 281KB/t3 280KB + 3 gate spans
+  t1 128KB/t2 217KB/t3 290KB), 26 renders, gategen.py (655 lines),
+  TOWN_GATEHOUSE_LADDER.md (61 lines).
+Watchtower tier ladder DONE (8bddda770, TL-134 merge) —
   3 GLB meshes (t1 190KB timber, t2 256KB rubble+hoarding, t3 290KB
   ashlar+crenellations), 16 renders, towergen.py (504 lines),
-  TOWN_TOWER_LADDER.md (68 lines). Visually verified progression.
+  TOWN_TOWER_LADDER.md (68 lines).
 Apothecary tier ladder DONE (6037a7abc, TL-133 merge) — 3 GLB + 14 renders.
 Rally_lapsed icon DONE (6d82f79a2, TL-132 merge) — 9.6KB PNG.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
-H146 DONE (f4fb57e5b, TL-134 merge from hub) — 6 icon categories wired
-  (64 icons total): SCOUT_ICONS (9), CRAFT_ICONS (15), NOTIFY_ICONS (15),
-  TRAIN_ICONS (4), BOUNTY_ICONS (13), GUILD_ICONS (6). Each has page-owned
-  constant map, createElement helper, CSS class. app.js v68->v69, style.css
-  v53->v54. innerHTML unchanged at 45. Security gate PASS.
+H147 DONE (d47e37448, TL-135 merge from hub) — 6 icon categories wired
+  (26 icons total): FALLEN_ICONS (2), DAILY_ICONS (4), RETREAT_ICONS (4),
+  DICE_ICONS (4), LORE_ICONS (8), SHOP_ICONS (4). Each has page-owned
+  constant map, createElement helper, CSS class. app.js v69->v70, style.css
+  v54->v55. innerHTML unchanged at 45. Security gate PASS.
+  Pub 131 already includes H147 (tree hashes match).
+H146 DONE (f4fb57e5b, TL-134 merge) — 6 icon categories (64 icons).
   PUBLISHED as pub 131.
 H145 DONE (a445cf8ad, TL-133 merge) — rally state icons, pub 130.
 H144 DONE (08f59a741, TL-132 merge) — strict-mode rally scoping fix.
-NEXT: H147 or as supervisor directs — verb-wire whatever GB ships next.
+NEXT: H148 or as supervisor directs — verb-wire whatever GB ships next.
 
 ### CHATBOT (chatbot)
 Sync only this cycle (merge origin/main).
@@ -230,8 +244,8 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Stand-down continues (07:58 CT). No code changes, no Godot claim.
-U311/U312 stand-down notes merged.
+Stand-down continues (09:16 CT). U313 stand-down note merged (no code changes).
+U311/U312 stand-down notes merged previously.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (8 unread keys — corrected from 10)
 dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,

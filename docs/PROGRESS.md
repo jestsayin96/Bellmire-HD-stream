@@ -354,3 +354,6 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     kind expires (no spam for multi-scaffold removals). 2 new vars, 2 new funcs,
     show_level and _process updated. +1339 bytes.
   - Parse: 0 errors. Town visual progression standing order item 4.
+
+## HUD firing 2026-12-05 02:52 -06:00 - STOOD DOWN
+WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item to pick up. Lock last line was IDLE 02:48 CT (QA tester); no Godot claim made, no code changes. Released/never held: lock untouched.

@@ -8577,6 +8577,9 @@ function finderOpen(r) {
   // (hero.scout_status, hero.scout_report). "unpublished" until scout system ships.
   // No new hub_actions kind added (per hub directive). SCOUT_TEXT from hub_scout_text (C-342).
   // All DOM through el() — no innerHTML.
+  // H146: scout location icons — src from page-owned SCOUT_ICONS, safe for img.src (security invariant #2)
+  var SCOUT_ICONS = { broken_tower: "web/icons/scout/scout_broken_tower.png", burnt_wood: "web/icons/scout/scout_burnt_wood.png", crag_pass: "web/icons/scout/scout_crag_pass.png", lost: "web/icons/scout/scout_lost.png", mire_edge: "web/icons/scout/scout_mire_edge.png", old_road: "web/icons/scout/scout_old_road.png", pine_hollow: "web/icons/scout/scout_pine_hollow.png", ridgeline: "web/icons/scout/scout_ridgeline.png", scar_approach: "web/icons/scout/scout_scar_approach.png" };
+  function scoutIcon(key) { var src = SCOUT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "scout-icon"; img.width = 24; img.height = 24; return img; }
   const scoutRoot = $("scoutBody"), scoutStat = $("scoutStatus");
   function paintScout() {
     if (!scoutRoot) return;
@@ -8618,7 +8621,7 @@ function finderOpen(r) {
       if (scoutReport && typeof scoutReport === "object") {
         const rCard = el("div", "scout-report");
         rCard.append(el("h4", "room-h", SCOUT_TEXT.report || "Report"));
-        if (scoutReport.heading) rCard.append(el("p", "scout-heading", (SCOUT_TEXT.heading || "Where they went") + ": " + clean(String(scoutReport.heading), 60)));
+        if (scoutReport.heading) { var headKey = String(scoutReport.heading).toLowerCase().replace(/[^a-z_]/g, "_"); var sIco = scoutIcon(headKey); if (sIco) rCard.append(sIco); rCard.append(el("p", "scout-heading", (SCOUT_TEXT.heading || "Where they went") + ": " + clean(String(scoutReport.heading), 60))); }
         if (scoutReport.found) rCard.append(el("p", "", (SCOUT_TEXT.found || "They found: {item}").replace("{item}", clean(String(scoutReport.found), 60))));
         else rCard.append(el("p", "note", SCOUT_TEXT.found_nothing || "They found nothing worth carrying."));
         if (scoutReport.saw) rCard.append(el("p", "", (SCOUT_TEXT.saw || "They saw: {name}").replace("{name}", clean(String(scoutReport.saw), 60))));
@@ -8659,6 +8662,10 @@ function finderOpen(r) {
   // (hero.craft_recipes, hero.smithy_level). "unpublished" until crafting system ships.
   // No new hub_actions kind added (per hub directive — game build must close 2-kind
   // backlog first). CRAFT_TEXT from hub_craft_text (C-346). All DOM through el() — no innerHTML.
+  // H146: crafting icons — src from page-owned CRAFT_ICONS, safe for img.src (security invariant #2)
+  var CRAFT_ICONS = { armour: "web/icons/crafting/craft_armour.png", brew: "web/icons/crafting/craft_brew.png", forge: "web/icons/crafting/craft_forge.png", oil: "web/icons/crafting/craft_oil.png", repair: "web/icons/crafting/craft_repair.png", level_0: "web/icons/crafting/craft_level_0.png", level_1: "web/icons/crafting/craft_level_1.png", level_2: "web/icons/crafting/craft_level_2.png", level_3: "web/icons/crafting/craft_level_3.png", level_4: "web/icons/crafting/craft_level_4.png", level_5: "web/icons/crafting/craft_level_5.png", level_6: "web/icons/crafting/craft_level_6.png", level_7: "web/icons/crafting/craft_level_7.png", level_8: "web/icons/crafting/craft_level_8.png", level_9: "web/icons/crafting/craft_level_9.png" };
+  function craftIcon(key) { var src = CRAFT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "craft-icon"; img.width = 20; img.height = 20; return img; }
+  function craftLevelIcon(lvl) { var n = Math.max(0, Math.min(9, Math.floor(+lvl || 0))); return craftIcon("level_" + n); }
   const craftRoot = $("craftBody"), craftStat = $("craftStatus");
   function paintCraft() {
     if (!craftRoot) return;
@@ -8685,6 +8692,7 @@ function finderOpen(r) {
     const recipes = Array.isArray(h.craft_recipes) ? h.craft_recipes : [];
     const sLevel = h.smithy_level != null ? Number(h.smithy_level) : 0;
     if (sLevel > 0) {
+      var cLvlIco = craftLevelIcon(sLevel); if (cLvlIco) card.append(cLvlIco);
       card.append(el("p", "craft-level", (CRAFT_TEXT.smithy_now || "Your smithy is level {level}").replace("{level}", String(sLevel))));
     }
     if (!recipes.length) {
@@ -8696,6 +8704,7 @@ function finderOpen(r) {
         if (!r || typeof r !== "object") return;
         const li = el("li", "room-row");
         const rName = clean(String(r.output || r.name || "unknown"), 60);
+        var cTypeKey = r.craft_type ? String(r.craft_type).toLowerCase() : ""; var cTIco = craftIcon(cTypeKey); if (cTIco) li.append(cTIco);
         li.append(el("b", "", (CRAFT_TEXT.output || "Makes: {item}").replace("{item}", rName)));
         if (r.tier != null) li.append(el("span", "craft-tier", " " + (CRAFT_TEXT.tier_line || "Tier {tier}").replace("{tier}", String(r.tier))));
         if (r.cost != null) li.append(el("span", "craft-cost", " — " + (CRAFT_TEXT.cost || "Fee: {gold} gold").replace("{gold}", String(r.cost))));
@@ -8850,6 +8859,9 @@ function finderOpen(r) {
   // Data from snapshot (hero.notices array). "unpublished" until notices system ships.
   // No new hub_actions kind added (per hub directive). NOT_TEXT from
   // hub_notices_text (C-347). All DOM through el() — no innerHTML.
+  // H146: notice type icons — src from page-owned NOTIFY_ICONS, safe for img.src (security invariant #2)
+  var NOTIFY_ICONS = { achievement: "web/icons/notify/notify_achievement.png", bounty_done: "web/icons/notify/notify_bounty_done.png", bounty_failed: "web/icons/notify/notify_bounty_failed.png", craft_done: "web/icons/notify/notify_craft_done.png", death: "web/icons/notify/notify_death.png", errand_done: "web/icons/notify/notify_errand_done.png", general: "web/icons/notify/notify_general.png", gold_earned: "web/icons/notify/notify_gold_earned.png", item_found: "web/icons/notify/notify_item_found.png", level_up: "web/icons/notify/notify_level_up.png", party_change: "web/icons/notify/notify_party_change.png", quest_done: "web/icons/notify/notify_quest_done.png", raid_survived: "web/icons/notify/notify_raid_survived.png", scout_done: "web/icons/notify/notify_scout_done.png", season_reward: "web/icons/notify/notify_season_reward.png" };
+  function notifyIcon(key) { var src = NOTIFY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "notify-icon"; img.width = 18; img.height = 18; return img; }
   const noticesRoot = $("noticesBody"), noticesStat = $("noticesStatus");
   function paintNotices() {
     if (!noticesRoot) return;
@@ -8902,6 +8914,7 @@ function finderOpen(r) {
       if (!n || typeof n !== "object") return;
       const li = el("li", n.read ? "room-row notice-read" : "room-row notice-new");
       const kind = n.kind ? clean(String(n.kind), 20) : "note";
+      var nType = n.notify_type ? String(n.notify_type).toLowerCase() : ""; var nIco = notifyIcon(nType) || notifyIcon("general"); if (nIco) li.append(nIco);
       const kindLabel = kindLabels[kind] || kind;
       li.append(el("span", "notice-kind", "[" + kindLabel + "]"));
       const msg = n.text ? clean(String(n.text), 200) : (NOT_TEXT.note || "…");
@@ -8918,6 +8931,9 @@ function finderOpen(r) {
   // Data from snapshot (hero.training fields). "unpublished" until training system ships.
   // No new hub_actions kind added (per hub directive). TRAIN_TEXT from
   // hub_training_text (C-347). All DOM through el() — no innerHTML.
+  // H146: training status icons — src from page-owned TRAIN_ICONS, safe for img.src (security invariant #2)
+  var TRAIN_ICONS = { enrolled: "web/icons/training/train_enrolled.png", graduated: "web/icons/training/train_graduated.png", lesson: "web/icons/training/train_lesson.png", skipped: "web/icons/training/train_skipped.png" };
+  function trainIcon(key) { var src = TRAIN_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "train-icon"; img.width = 20; img.height = 20; return img; }
   const trainRoot = $("trainBody"), trainStat = $("trainStatus");
   function paintTrain() {
     if (!trainRoot) return;
@@ -8966,6 +8982,7 @@ function finderOpen(r) {
     lessons.forEach(function(l) {
       const done = !!doneLessons[l.key];
       const li = el("li", done ? "room-row train-done" : "room-row train-todo");
+      var tLIco = trainIcon(done ? "lesson" : "skipped"); if (tLIco) li.append(tLIco);
       li.append(el("span", "", (done ? "✓ " : "○ ") + l.label));
       ul.append(li);
     });
@@ -8984,6 +9001,7 @@ function finderOpen(r) {
     card.append(kitCard);
     // Graduation
     if (totalDone >= lessons.length) {
+      var gradIco = trainIcon("graduated"); if (gradIco) card.append(gradIco);
       card.append(el("p", "train-graduate", TRAIN_TEXT.graduate || "You have completed all lessons!"));
       if (TRAIN_TEXT.graduate_hint) card.append(el("p", "note train-grad-hint", TRAIN_TEXT.graduate_hint));
     }
@@ -9288,6 +9306,9 @@ function finderOpen(r) {
   // H112: Bounty Board panel (System 28). Read-only until engine System 28 lands.
   // No new hub_actions kind. Data from snapshot (town bounty_board + hero bounty fields).
   // BOUNTY_TEXT from hub_bounty_text (C-342). All DOM through el() — no innerHTML.
+  // H146: bounty icons — src from page-owned BOUNTY_ICONS, safe for img.src (security invariant #2)
+  var BOUNTY_ICONS = { clear_ten: "web/icons/bounty/bounty_clear_ten.png", clear_thirty: "web/icons/bounty/bounty_clear_thirty.png", clear_three: "web/icons/bounty/bounty_clear_three.png", craft_five: "web/icons/bounty/bounty_craft_five.png", craft_twenty: "web/icons/bounty/bounty_craft_twenty.png", errand_five: "web/icons/bounty/bounty_errand_five.png", errand_twenty: "web/icons/bounty/bounty_errand_twenty.png", scout_ten: "web/icons/bounty/bounty_scout_ten.png", scout_three: "web/icons/bounty/bounty_scout_three.png", slay_fifty: "web/icons/bounty/bounty_slay_fifty.png", slay_hundred: "web/icons/bounty/bounty_slay_hundred.png", slay_ten: "web/icons/bounty/bounty_slay_ten.png", streak_five: "web/icons/bounty/bounty_streak_five.png" };
+  function bountyIcon(key) { var src = BOUNTY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "bounty-icon"; img.width = 22; img.height = 22; return img; }
   const bountyRoot = $("bountyBody"), bountyStat = $("bountyStatus");
   function paintBounty() {
     if (!bountyRoot) return;
@@ -9332,6 +9353,7 @@ function finderOpen(r) {
         const claimed = bounty.claimed_by ? clean(String(bounty.claimed_by), 40) : "";
         const li = el("li", "room-row bounty-row");
         li.setAttribute("aria-label", (BOUNTY_TEXT.aria_bounty || "Bounty on {name}, {gold} gold").replace("{name}", target).replace("{gold}", reward));
+        var bTypeKey = bounty.bounty_type ? String(bounty.bounty_type).toLowerCase() : ""; var bIco = bountyIcon(bTypeKey); if (bIco) li.append(bIco);
         li.append(el("b", "bounty-target", (BOUNTY_TEXT.target || "Target: {name}").replace("{name}", target)));
         if (where) li.append(el("span", "bounty-where note", " " + (BOUNTY_TEXT.where || "Last seen: {place}").replace("{place}", where)));
         if (reward) li.append(el("span", "bounty-reward", " " + (BOUNTY_TEXT.reward || "Reward: {gold} gold").replace("{gold}", reward)));
@@ -9863,6 +9885,9 @@ function finderOpen(r) {
   // vault, members roll, all guilds list.
   // No hub_actions kind (read-only until engine guild system lands).
   // GUILD_TEXT from hub_guild_text. All DOM through el() — no innerHTML.
+  // H146: guild icons — src from page-owned GUILD_ICONS, safe for img.src (security invariant #2)
+  var GUILD_ICONS = { leader: "web/icons/guild/guild_leader.png", officer: "web/icons/guild/guild_officer.png", member: "web/icons/guild/guild_member.png", recruit: "web/icons/guild/guild_recruit.png", vault_empty: "web/icons/guild/guild_vault_empty.png", vault_full: "web/icons/guild/guild_vault_full.png" };
+  function guildIcon(key) { var src = GUILD_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "guild-icon"; img.width = 22; img.height = 22; return img; }
   const guildRoot = $("guildBody"), guildStat = $("guildStatus");
   function paintGuild() {
     if (!guildRoot) return;
@@ -9912,6 +9937,7 @@ function finderOpen(r) {
       }
       // Rank
       if (gRank) {
+        var gMyRkIco = guildIcon(gRank); if (gMyRkIco) yoursDiv.append(gMyRkIco);
         var rankKey = "rank_" + gRank;
         var rankLabel = GUILD_TEXT[rankKey] || gRank;
         yoursDiv.append(el("p", "guild-rank note", rankLabel));
@@ -9938,8 +9964,10 @@ function finderOpen(r) {
       var vaultDiv = el("div", "guild-vault");
       vaultDiv.append(el("h5", "room-h", GUILD_TEXT.vault_title || "Shared vault"));
       if (!vault) {
+        var veIco = guildIcon("vault_empty"); if (veIco) vaultDiv.append(veIco);
         vaultDiv.append(el("p", "note", GUILD_TEXT.vault_empty || "The vault is empty."));
       } else {
+        var vfIco = guildIcon("vault_full"); if (vfIco) vaultDiv.append(vfIco);
         if (vault.gold != null) {
           vaultDiv.append(el("p", "", (GUILD_TEXT.vault_gold || "Gold: {gold}").replace("{gold}", clean(String(vault.gold), 20))));
         }
@@ -9966,6 +9994,7 @@ function finderOpen(r) {
           var mRankLabel = GUILD_TEXT[mRankKey] || mRank;
           var li = el("li", "room-row guild-member-row");
           li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", mName).replace("{n}", String(roll.length)));
+          var gRkIco = guildIcon(mRank); if (gRkIco) li.append(gRkIco);
           li.append(el("b", "guild-member-name", mName));
           if (mRankLabel) { li.append(el("span", "guild-member-rank tag", mRankLabel)); }
           ul.append(li);

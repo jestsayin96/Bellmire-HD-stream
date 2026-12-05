@@ -3114,6 +3114,13 @@ html.watch .retreat-cd { color: var(--gold-lt, #c9a74e); }
 .errand-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
 /* H145: rally state icons — 24px for the larger rally card context */
 .rally-icon { width: 24px; height: 24px; flex-shrink: 0; vertical-align: middle; margin-right: 6px; display: block; margin-bottom: 4px; }
+/* H146: six icon categories wired — scout, crafting, notify, training, bounty, guild */
+.scout-icon { width: 24px; height: 24px; flex-shrink: 0; vertical-align: middle; margin-right: 6px; display: block; margin-bottom: 4px; }
+.craft-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
+.notify-icon { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
+.train-icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; margin-right: 4px; }
+.bounty-icon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 5px; }
+.guild-icon { width: 22px; height: 22px; flex-shrink: 0; vertical-align: middle; margin-right: 5px; }
 
 html.watch .errand-card { border-color: rgba(233,214,168,.12); }
 html.watch .errand-current { border-color: var(--teal, #3aa6a0); background: rgba(58,166,160,.08); }

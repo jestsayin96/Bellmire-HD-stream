@@ -282,7 +282,7 @@ func _quest_starters_block() -> Dictionary:
 func _errand_board_block() -> Dictionary:
     if not town or not town.has_node("Errand"):
         return {}
-    var er: Errand = town.get_node("Errand")
+    var er: Node = town.get_node("Errand")
     var posted: Array = []
     for j: Dictionary in er.posted():
         posted.append({
@@ -938,7 +938,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["bags_out"] = town.get_node("Dropbag").bags_for_hero(id) if town and town.has_node("Dropbag") else 0
     # S276 (additive): morality + shadow hall fields for the hub profile.
     row["morality"] = int(h.get("morality", 0))
-    row["alignment"] = Morality.tier_of(int(h.get("morality", 0)))
+    row["alignment"] = load("res://scripts/morality.gd").tier_of(int(h.get("morality", 0)))
     row["shadow_hall"] = bool(h.get("shadow_hall", false))
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
     # S277 (additive): season & prestige fields for the hub profile.

@@ -9475,6 +9475,9 @@ function finderOpen(r) {
   const moralityRoot = moralityBody, moralityStat = moralityStatus;
   const ALIGN_TIERS = ["shadow", "shady", "neutral", "good", "virtuous"];
   const ALIGN_ICONS = { shadow: "web/icons/places/align_shadow.png", shady: "web/icons/places/align_shady.png", neutral: "web/icons/places/align_neutral.png", good: "web/icons/places/align_good.png", virtuous: "web/icons/places/align_virtuous.png" };
+  // H153: morality tier icons — src from page-owned MORALITY_ICONS, safe for img.src (security invariant #2)
+  const MORALITY_ICONS = { shadow: "web/icons/morality/mor_shadow.png", shady: "web/icons/morality/mor_shady.png", neutral: "web/icons/morality/mor_neutral.png", good: "web/icons/morality/mor_good.png", virtuous: "web/icons/morality/mor_virtuous.png" };
+  function moralityIcon(tier) { var k = String(tier || "").toLowerCase(); var src = MORALITY_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "morality-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
   function paintMorality() {
     if (!moralityRoot) return;
     moralityRoot.replaceChildren();
@@ -9507,7 +9510,7 @@ function finderOpen(r) {
     // Tier display with icon
     const tierSection = el("div", "morality-tier-section");
     const tierIcon = document.createElement("img");
-    tierIcon.src = ALIGN_ICONS[tier] || ALIGN_ICONS.neutral;
+    tierIcon.src = MORALITY_ICONS[tier] || MORALITY_ICONS.neutral;
     tierIcon.alt = "";
     tierIcon.width = 36;
     tierIcon.height = 36;
@@ -10871,6 +10874,9 @@ function finderOpen(r) {
   // recently enlisted heroes, and tips for getting started.
   // STARTER_TEXT from hub_starter_text (C-348). All DOM through el() — no innerHTML.
   const starterRoot = $("starterBody"), starterStat = $("starterStatus");
+  // H153: starter kit icons — src from page-owned STARTER_ICONS, safe for img.src (security invariant #2)
+  var STARTER_ICONS = { step_wear: "web/icons/starter/starter_step_wear.png", step_quest: "web/icons/starter/starter_step_quest.png", step_delve: "web/icons/starter/starter_step_delve.png", step_return: "web/icons/starter/starter_step_return.png", potion_oil: "web/icons/starter/starter_potion_oil.png", kit_handed: "web/icons/starter/starter_kit_handed.png", kit_waiting: "web/icons/starter/starter_kit_waiting.png", new_enlisted: "web/icons/starter/starter_new_enlisted.png" };
+  function starterIcon(key) { var k = String(key || "").toLowerCase(); var src = STARTER_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "starter-icon"; img.width = 24; img.height = 24; img.loading = "lazy"; return img; }
   function paintStarter() {
     if (!starterRoot) return;
     starterRoot.replaceChildren();
@@ -10910,7 +10916,7 @@ function finderOpen(r) {
     if (wName) {
       var wLi = el("li", "room-row starter-row");
       wLi.append(el("img", "starter-icon", ""));
-      wLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; wLi.lastChild.alt = "";
+      wLi.lastChild.src = STARTER_ICONS.step_wear; wLi.lastChild.alt = "";
       wLi.lastChild.width = 24; wLi.lastChild.height = 24; wLi.lastChild.loading = "lazy";
       wLi.append(el("span", "", (STARTER_TEXT.weapon_line || "Weapon: {item}").replace("{item}", wName)));
       kitList.append(wLi);
@@ -10919,7 +10925,7 @@ function finderOpen(r) {
     if (aName) {
       var aLi = el("li", "room-row starter-row");
       aLi.append(el("img", "starter-icon", ""));
-      aLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; aLi.lastChild.alt = "";
+      aLi.lastChild.src = STARTER_ICONS.step_wear; aLi.lastChild.alt = "";
       aLi.lastChild.width = 24; aLi.lastChild.height = 24; aLi.lastChild.loading = "lazy";
       aLi.append(el("span", "", (STARTER_TEXT.armour_line || "Armour: {item}").replace("{item}", aName)));
       kitList.append(aLi);
@@ -10927,7 +10933,7 @@ function finderOpen(r) {
     if (h.gold != null) {
       var gLi = el("li", "room-row starter-row");
       gLi.append(el("img", "starter-icon", ""));
-      gLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; gLi.lastChild.alt = "";
+      gLi.lastChild.src = STARTER_ICONS.potion_oil; gLi.lastChild.alt = "";
       gLi.lastChild.width = 24; gLi.lastChild.height = 24; gLi.lastChild.loading = "lazy";
       gLi.append(el("span", "", (STARTER_TEXT.gold_line || "Gold: {gold}").replace("{gold}", String(h.gold))));
       kitList.append(gLi);
@@ -10935,7 +10941,7 @@ function finderOpen(r) {
     if (h.potions != null && +h.potions > 0) {
       var pLi = el("li", "room-row starter-row");
       pLi.append(el("img", "starter-icon", ""));
-      pLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; pLi.lastChild.alt = "";
+      pLi.lastChild.src = STARTER_ICONS.potion_oil; pLi.lastChild.alt = "";
       pLi.lastChild.width = 24; pLi.lastChild.height = 24; pLi.lastChild.loading = "lazy";
       pLi.append(el("span", "", (STARTER_TEXT.potion_line || "Potions: {n}").replace("{n}", String(h.potions))));
       kitList.append(pLi);
@@ -10943,7 +10949,7 @@ function finderOpen(r) {
     if (h.oil != null && +h.oil > 0) {
       var oLi = el("li", "room-row starter-row");
       oLi.append(el("img", "starter-icon", ""));
-      oLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; oLi.lastChild.alt = "";
+      oLi.lastChild.src = STARTER_ICONS.potion_oil; oLi.lastChild.alt = "";
       oLi.lastChild.width = 24; oLi.lastChild.height = 24; oLi.lastChild.loading = "lazy";
       oLi.append(el("span", "", (STARTER_TEXT.oil_line || "Oil: {n}").replace("{n}", String(h.oil))));
       kitList.append(oLi);
@@ -10960,10 +10966,10 @@ function finderOpen(r) {
     var stepsSection = el("div", "starter-steps");
     stepsSection.append(el("h4", "room-h", STARTER_TEXT.first_steps || "First steps"));
     var steps = [
-      { key: "step_wear",   icon: "web/icons/starter/starter_step_wear.png",   check: function() { return wName != null; } },
-      { key: "step_quest",  icon: "web/icons/starter/starter_step_quest.png",  check: function() { return h.quest && String(h.quest).length > 0; } },
-      { key: "step_delve",  icon: "web/icons/starter/starter_step_delve.png",  check: function() { return h.delves != null && +h.delves > 0; } },
-      { key: "step_return", icon: "web/icons/starter/starter_step_return.png", check: function() { return h.kills != null && +h.kills > 0; } }
+      { key: "step_wear",   icon: STARTER_ICONS.step_wear,   check: function() { return wName != null; } },
+      { key: "step_quest",  icon: STARTER_ICONS.step_quest,  check: function() { return h.quest && String(h.quest).length > 0; } },
+      { key: "step_delve",  icon: STARTER_ICONS.step_delve,  check: function() { return h.delves != null && +h.delves > 0; } },
+      { key: "step_return", icon: STARTER_ICONS.step_return, check: function() { return h.kills != null && +h.kills > 0; } }
     ];
     var stepList = el("ul", "room-list starter-checklist");
     for (var si = 0; si < steps.length; si++) {
@@ -11002,7 +11008,7 @@ function finderOpen(r) {
         var rh = newHeroes[ri];
         var rli = el("li", "room-row starter-new-row");
         rli.append(el("img", "starter-icon", ""));
-        rli.lastChild.src = "web/icons/starter/starter_new_enlisted.png"; rli.lastChild.alt = "";
+        rli.lastChild.src = STARTER_ICONS.new_enlisted; rli.lastChild.alt = "";
         rli.lastChild.width = 24; rli.lastChild.height = 24; rli.lastChild.loading = "lazy";
         var rName = clean(String(rh.name || "?"), 30);
         rli.append(el("span", "starter-new-name", (STARTER_TEXT.new_line || "{name} took the guild\u2019s kit.").replace("{name}", rName)));
@@ -11412,6 +11418,9 @@ function finderOpen(r) {
   // specialization path, available paths for their class, lock status.
   // SPECIALIZE_TEXT from hub_specialize_text. All DOM through el() — no innerHTML.
   const specRoot = $("specializeBody"), specStat = $("specializeStatus");
+  // H153: specialize path icons — src from page-owned SPECIALIZE_ICONS, safe for img.src (security invariant #2)
+  var SPECIALIZE_ICONS = { chosen: "web/icons/specialize/spec_chosen.png", confirm: "web/icons/specialize/spec_confirm.png", fork: "web/icons/specialize/spec_fork.png", ledger: "web/icons/specialize/spec_ledger.png", list: "web/icons/specialize/spec_list.png", locked: "web/icons/specialize/spec_locked.png", open: "web/icons/specialize/spec_open.png", respec: "web/icons/specialize/spec_respec.png" };
+  function specializeIcon(key) { var k = String(key || "").toLowerCase(); var src = SPECIALIZE_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "sp-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
   function paintSpecialize() {
     if (!specRoot) return;
     specRoot.replaceChildren();
@@ -11439,19 +11448,19 @@ function finderOpen(r) {
     var card = el("div", "sp-card");
     /* class row */
     var row = el("div", "sp-row");
-    var ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_ledger.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    var ico = document.createElement("img"); ico.src = SPECIALIZE_ICONS.ledger; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
     row.append(ico);
     var info = el("div", "sp-info"); info.append(el("span", "sp-label", T.class_line || "Class"), el("span", "sp-value", cleanName(h.class || ""))); row.append(info);
     card.append(row);
     /* level row */
     row = el("div", "sp-row");
-    ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_fork.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    ico = document.createElement("img"); ico.src = SPECIALIZE_ICONS.fork; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
     row.append(ico);
     info = el("div", "sp-info"); info.append(el("span", "sp-label", T.level_line || "Level"), el("span", "sp-value", String(lvl))); row.append(info);
     card.append(row);
     /* current path row */
     row = el("div", "sp-row");
-    ico = document.createElement("img"); ico.src = specName ? "web/icons/specialize/spec_chosen.png" : (unlocked ? "web/icons/specialize/spec_open.png" : "web/icons/specialize/spec_locked.png"); ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    ico = document.createElement("img"); ico.src = specName ? SPECIALIZE_ICONS.chosen : (unlocked ? SPECIALIZE_ICONS.open : SPECIALIZE_ICONS.locked); ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
     row.append(ico);
     info = el("div", "sp-info"); info.append(el("span", "sp-label", T.yours || "Your Path"), el("span", "sp-value", specName || (T.yours_none || "You have not chosen a path yet."))); row.append(info);
     card.append(row);
@@ -11471,7 +11480,7 @@ function finderOpen(r) {
         var stem = classPaths[pi][0], dispName = classPaths[pi][1];
         var pRow = el("div", "sp-path-row"); pRow.setAttribute("role", "listitem");
         pRow.setAttribute("aria-label", (T.aria_path || "Specialization path") + ": " + cleanName(dispName));
-        ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_list.png"; ico.alt = ""; ico.width = 20; ico.height = 20; ico.className = "sp-icon";
+        ico = document.createElement("img"); ico.src = SPECIALIZE_ICONS.list; ico.alt = ""; ico.width = 20; ico.height = 20; ico.className = "sp-icon";
         pRow.append(ico);
         info = el("div", "sp-info"); info.append(el("span", "sp-path-name", cleanName(dispName)));
         if (specName && specName.toLowerCase() === dispName.toLowerCase()) {

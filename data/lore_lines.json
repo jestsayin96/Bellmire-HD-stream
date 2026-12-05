@@ -26915,6 +26915,48 @@
         "line": "No smith in town beats yours, and the town agrees."
       }
     ],
+    "levels_alt4": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is clear and the tools are borrowed."
+      },
+      {
+        "name": "Apprentice",
+        "line": "Your first pieces are rough. They hold."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith leaves you the slow orders."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your name is on the tally board."
+      },
+      {
+        "name": "Smith",
+        "line": "Your mark is on the work. Folk look for it."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "Fewer pieces come back to you."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Other smiths send their hard jobs your way."
+      },
+      {
+        "name": "Master",
+        "line": "A piece of yours is worth the wait."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall asks you when work is in doubt."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "Nothing better is made in Bellmire."
+      }
+    ],
     "levels_alt3": [
       {
         "name": "Newcomer",
@@ -27583,7 +27625,19 @@
     "paid_alt3": ["{name} pays {gold} gold. The party goes back.", "{gold} gold to the captain from {name}. The retreat is called.", "{name} has paid {gold} gold. Back after this floor."],
     "called_alt3": ["The horn sounds. The party turns for home.", "{name} calls the retreat. The party falls back.", "The party leaves the dark and heads up."],
     "home_alt3": ["The party is back in town, tired.", "They are home. The gate closes behind them.", "The band is back. Count the hurt."],
-    "cancelled_alt3": ["{name} calls it off. The fee is gone.", "The retreat is off. No refund.", "{name} stays in. The captain keeps the gold."]
+    "cancelled_alt3": ["{name} calls it off. The fee is gone.", "The retreat is off. No refund.", "{name} stays in. The captain keeps the gold."],
+    "replies_alt": {
+      "not_in_scar": "Your hero is not in the scar.",
+      "cooldown": "The captain will not turn back for another {secs} seconds.",
+      "too_early": "The party has barely gone in. Too soon to turn back.",
+      "broke": "Turning back from floor {n} costs {gold} gold. You are short.",
+      "paid_ok": "{name} paid {gold} gold. The party will turn back after this floor.",
+      "none_pending": "No retreat is waiting.",
+      "pending": "A retreat is called. The party turns back after this floor.",
+      "ready": "Turning back from floor {n} costs {gold} gold. You may call it.",
+      "cost_line": "Turning back from floor {n} costs {gold} gold. Wait {secs} seconds.",
+      "cancel_ok": "The retreat is withdrawn. The gold stays with the captain."
+    }
   },
   "stall_lines": {
     "_note": "C-362 / System 29 (viewer stalls, not built yet): pre-staged in-game words so the game build has crier text when it lands. hub_viewershop_text (C-338 era) is the hub panel and is unchanged. open = a stall opens, token {name}; closed = a stall shuts, {name}; listed = item put on the shelf, {item} {gold}; sold = a sale, {item} {name} {gold}; sold_seller = told to the stall owner, {item} {name} {gold}; crier = street crier filler about the stalls; replies = plain text per likely engine case (stall_open, stall_closed, no_stall, listed, delisted, bought, collected, bad_price, broke, gone, own_stall, in_scar, no_hero) with tokens {name} {item} {gold}. Amounts and names are tokens; no invented prices, cuts or limits, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
@@ -28018,5 +28072,6 @@
   "_note_c387": "C-387: dye_flavour._alt extended by 30 swatch lines (blood through rot, same keys as dye_flavour, plain voice, no figures, no floor count). READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from dye_flavour[key] or dye_flavour._alt[key].",
   "_note_c388": "C-388: dye_flavour._alt extended by 30 swatch lines (hoarfrost through crierred, same keys as dye_flavour, plain voice, no figures, no floor count); shadow_extras_lines _alt4 banks added for duel challenge/win/lose, confiscate ok/caught and jobs smuggling/sabotage/extortion/forgery (3 lines each, same tokens as base pools). READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose.",
-  "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose.",
+  "_note_c392": "C-392: craft_levels levels_alt4 (10 ranks, same names as levels) and retreat_lines replies_alt (same 10 case keys and tokens as replies). Plain voice. No figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose."
 }

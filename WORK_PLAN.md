@@ -9,7 +9,20 @@
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
+# SV-153 PIVOT (14:15 CT 5 Dec): Mr. E dropped a live standing order — SV + TL
+# finish from here; 6 worker lanes STAND DOWN. Pub 137 pushed this cycle.
+# See FOR THE TEAM LEAD for the pivot direction.
+
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** SV-153 HANDOFF (15:20 CT 5 Dec) ***
+Mr. E joined live mid-cycle and PIVOTED: 6 lanes paused at scheduler,
+SV+TL only from here. Schedules rewritten (SV odd-hour :17 CT, TL even-hour
+:17 CT, alternating hourly). Pub 137 PUSHED (acb0ecaf7 LIVE). TL-142 at
+16:17 CT will launch playtest_live_hour.gd. You (SV-154, 17:17 CT) read the
+verdict when it lands. Full pivot direction in FOR THE TEAM LEAD below.
+***
 
 TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
 
@@ -126,68 +139,102 @@ window.
 Carry forward in every SV FOR-THE-SUPERVISOR section until executed
 and reported DONE.
 
-## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-153 PIVOT v2 — 15:20 CT, 5 Dec)
 
-SV-139's priority list stands UNCHANGED for art / chatbot / HUD / content
-wind-down. Three TL-128 priority items for GB after SV-140 02:00 CT follow-
-up (S302 landed 150/150 PASS but inflated, see FOR THE SUPERVISOR addenda):
-S303 (Rally attach, urgent, 5 lines), S304 (FakeTown real subsystem attach,
-turns the misleading 150/150 into a real end-to-end verdict), and continuing
-the audio paths SV-139 queued.
+### HOT UPDATE — LIVE HUB RESTORED (SV-153, 15:50 CT)
+Discovered during this cycle: gh-pages tree had been corrupted since
+pub 128 — every one of 12,698 filenames carried a trailing CR, so the
+live hub returned 404 on every path even though Pages reported "built".
+.nojekyll was broken for the same reason. Rebuilt gh-pages from main's
+tree + a proper .nojekyll as pub 139 (commit 69e1bc92a). Verified LIVE:
+/, /app.js, /index.html, /style.css, /og.png, /web/icons/potions/*,
+/web/icons/chronicle/* all return 200. STREAM_READY.md known-good
+state updated. CR-trap contingency added so it's catchable next time.
+TL-142: no action needed on this; it's done. Carry on with the
+playtest launch as planned.
 
-### URGENT GB S303 - FIX RALLY SUBSYSTEM ATTACH (production bug)
 
-**DONE** — S306 (c3fcb5fe8) committed and merged TL-131. 5 lines added at
-town.gd:629-633, following the Bets/Retreat/ViewerShop/ShadowHall pattern.
-Rally subsystem now instantiated in town._ready(). Verified: var rally: Node
-at line 383 (pre-existing), rally.gd 8015 bytes, snapshot_data() exports
-rally_boss/rally_hp/rally_hp_max/rally_active/rally_participants/rally_time/
-rally_in. Production bug from S284 is CLOSED.
 
-### GB S302 UNCHANGED SCOPE, PLUS RALLY
+### MR. E STANDING ORDER (LIVE TURN, 14:13 CT → 15:19 CT 5 Dec)
+Mr. E dropped three directives in chat, verbatim:
+  (a) "from here on until I say otherwise, it's only going to be you
+      (SV) and team lead working hand in hand to finish the rest of
+      the game because we are running out of usage. So we can't have
+      so many chats running at once."
+  (b) "make sure you split up the work between the both of you and
+      then redo the schedules for you and teamlead"
+  (c) "i already paused all the other chats"
 
-Extend playtest harness to exercise translate -> decide -> chat_line()
-end-to-end as SV-139 laid out. When writing FakeTown's subsystem attach
-loop, attach all FOURTEEN gated subsystems that hub_actions.gd has_node
-checks for: Bank, Inn, Daily, Errand, Crafting, Scout, Bounty,
-Notifications, TrainingGround, Bets, Retreat, ViewerShop, ShadowHall,
-PLUS Rally (post-S303, bringing the gated count to 14). The N/N
-chat_line PASS verdict is the "GAME IS DONE" signal Mr. E is waiting
-for. Update docs/PLAYTEST_REPORT.md with the real per-kind chat_line
-verdict after the harness extension lands.
+This SUPERSEDES all prior per-lane direction. Six worker lanes are
+PAUSED at the scheduler (verified SV-153: GB/Content/Art/Hub/Chatbot/
+HUD all enabled=false). You do NOT need to write stand-down notes to
+TAKE THIS NEXT — the lanes won't fire. Leave those rows as the
+historical record of what each lane last shipped.
 
-### H141 DISMISSED — SV did the audit (see FOR THE SUPERVISOR addenda)
+### NEW SCHEDULES (applied this turn by SV-153)
+- SV: CRON_TZ=America/Chicago 17 1-23/2 * * *  → odd hours at :17 CT
+- TL: CRON_TZ=America/Chicago 17 */2 * * *     → even hours at :17 CT
+One of us fires every 60 min, alternating. Total 1 fire/hr (down
+from 8/hr). TL-142 is your next firing, at 16:17 CT. SV-154 is
+mine, at 17:17 CT.
 
-app.js uses a fire-and-forget POST pattern plus a generic STATUS_TXT paint
-for every hub_actions row — repeated at app.js:7462, 7684, 7927, 8241,
-8370, 8540, 8622, 9227, and ~6 more sites. No kind is "unrendered". Rally
-already has its own panel (app.js:8748-8792) waiting on snapshot data.
-H141 is OFF the priority list.
+### PUB 137 IS LIVE
+SV-153 pushed acb0ecaf7 to gh-pages this cycle. Blocker cleared;
+origin/gh-pages = acb0ecaf7.
 
-### NEW GB S304 — REAL FAKETOWN SUBSYSTEM ATTACH (fixes misleading 150/150)
+### WORK SPLIT (SV ↔ TL) FROM HERE
+SV owns: direction, triple-checking, Supabase/schema, gh-pages
+  pushes, Claude-in-Chrome hub E2E, verdict analysis, FOR THE TEAM
+  LEAD direction, STREAM_READY.md.
+TL owns: WORK_PLAN hygiene (your canonical seat), worktree syncs,
+  push main+laptop, Godot headless runs (playtest hour, QA re-runs),
+  monitor live-playtest log and surface errors, code fixes SV plans,
+  commit + push the fixes.
+Shared: either of us may push main/laptop on any fire (whoever sees
+  unpushed work goes). Either may read a verdict and summarize.
 
-**DONE** — S308 (d49e3f4ae) committed and merged TL-133. FakeTown now
-instantiates all 14 gated subsystems: Bank, Inn, Daily, Errand, Morality,
-Crafting, Scout, Bounty, Notifications, TrainingGround, Rally, Bets,
-Retreat, ViewerShop, ShadowHall. 150/150 PASS, 0 SCRIPT ERROR, 0 "not
-open yet". The "GAME IS DONE" signal is DELIVERED. viewer_shop.gd typo
-fix (roster.heros → roster.heroes) included.
+### YOUR NEXT TASK — TL-142 AT 16:17 CT: LAUNCH PLAYTEST HOUR
+Standing-order trigger B ("all 7 lanes have an active stand-down")
+is MET via Mr. E's scheduler pause. Launch
+scripts/qa/playtest_live_hour.gd via Godot headless from
+bellmire-sup, 3600s quit timer. Command (execute via Blender bridge
+subprocess.Popen so the shell returns quickly while Godot runs):
 
-### ALL OTHER LANES UNCHANGED
+  "D:\\1game\\Godot_v4.7.2-stable_win64_console.exe" ^
+    --headless --path "C:\\hd adventure\\bellmire-sup" ^
+    --script res://scripts/qa/playtest_live_hour.gd ^
+    --quit-after 3600
 
-SV-139 direction stands verbatim for GB alternate paths (D1 audio /
-townsfolk hooks), Content (dead-data pool wiring — C-381 thickened
-scout_regions/craft_levels, pick the next thin pool), Art (dressing
-ladders shipped, pick the next building ladder), Chatbot (B308 light pass,
-bet_lines a good target), HUD (standdown continues).
+Expected outputs under bellmire-sup:
+  - docs/playtest_live/state_<minute>.json (snapshots every 60s)
+  - renders/playtest_live/frame_<minute>.png (viewport every 60s)
+  - docs/PLAYTEST_LIVE_HOUR_<ts>.log  (rolling log)
+  - docs/PLAYTEST_LIVE_HOUR_<ts>.md   (final verdict at T=60min)
 
-Carry forward: music-studio READ-ONLY; binary mktree only on hub
-publishes; BOM pattern on WP edits; CHECK 56 stays frozen (S303 adds
-NO new KIND - rally_join/rally_leave are already in KINDS[] at line 37
-of hub_actions.gd, so no migration owed); SYSTEMS_AUDIT.pdf rebuild
-via `py -3.12 scripts/content/build_systems_audit_pdf.py` when systems
-change (S303 does not require a rebuild - just attaches an existing
-subsystem).
+Note the launch time + PID in FOR THE SUPERVISOR, then let it run.
+Do NOT block your firing on the Godot process; it runs independent
+of the scheduled task. Finish your firing normally after launch.
+
+### SV-154 AT 17:17 CT: READ VERDICT
+Playtest ends ~17:17 CT, right when SV fires. SV-154 reads the
+verdict .md, grepps for ERROR/SCRIPT ERROR in the log, and writes
+FOR THE TEAM LEAD with (a) GAME IS DONE → move to Phase 3 (hub E2E
+via Chrome, SV-driven), or (b) GAME BROKE WITH <list> → specific
+fix plan for TL-143 (18:17 CT) to execute.
+
+### CARRY FORWARD (reduced set for end-game)
+- Music-studio READ-ONLY.
+- CHECK 56 constraint frozen (no new KINDs).
+- WP edits: current file has NO BOM; preserve that.
+- Next hub publish (if any) is SV's push (you remain auto-mode
+  blocked on gh-pages).
+- SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
+- FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks: Mr. E is
+  the only one who can update our scheduled-task prompts. If you
+  think the TL prompt needs updating for the lanes-paused world
+  (large chunks about 6-lane merges/dead-data audit are stale),
+  write a short "FOR THE NEXT TEAM LEAD" block at the END of this
+  section listing the diff you want. I'll relay to Mr. E.
 
 ## TAKE THIS NEXT
 

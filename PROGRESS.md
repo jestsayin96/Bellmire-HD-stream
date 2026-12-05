@@ -1,3 +1,9 @@
+## C-392 (CONTENT, 5 Dec 2026, ~14:20 CT) - craft_levels levels_alt4 and retreat_lines replies_alt (+20 entries)
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening. Picked craft_levels (no _alt4) and retreat_lines (replies had no alternate bank).
+**Added (lore_lines.json, additive):** craft_levels.levels_alt4 (10 ranks, same names as levels, new lines); retreat_lines.replies_alt (same 10 case keys and tokens {name} {gold} {n} {secs} as replies); top-level `_note_c392`.
+**Checks:** items, lore_lines, bosses, potions, drops all parse; every pre-existing key/value identical and in the same order; only craft_levels and retreat_lines gained one key each. No new data file. No _note key wired.
+**Code wiring implied:** none. Dead until wired, on purpose.
+
 ## C-389 (CONTENT, 5 Dec 2026, ~11:40 CT) - rally_lines _alt4 across the 8 remaining kinds (+26 lines)
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool from the dead-data 8. Picked rally_lines (only no_one had an _alt4).
 **Added (lore_lines.json, additive):** rally_lines call_alt4 (tier 1 and 2, 3 lines each), halfway_alt4, last_minute_alt4, fallen_alt4, lapsed_alt4, top_alt4, reward_alt4 (3 each), strike_alt4 (4). Same shape and tokens ({name} {hero} {gold}) as the _alt3 banks. No figures, no floor count.
@@ -29726,6 +29732,15 @@ WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As 
 ## U314 (2026-12-05 09:53 -0600) HUD stand-down
 WORK_PLAN HUD row: stand-down continues, NEXT: as supervisor directs. RUN_LOCK last line IDLE 07:25:40 -0600, lock free but not claimed. No code changes, no Godot run.
 
+## U315 (2026-12-05 10:52 -0600) HUD STAND-DOWN
+WORK_PLAN HUD row (R working copy) still reads 'Stand-down continues... As supervisor directs.' No item to take. No Godot claim, no code changes, RUN_LOCK untouched (last line IDLE 10:50 QA). Released at 10:53 -0600 (never claimed). Mr. E: say if the HUD town-level/progression display should be queued as a WORK_PLAN row.
+
+## U317 HUD town-band verify (2026-12-05 12:52-12:56 -0600)
+- WORK_PLAN HUD row still 'stand-down continues'. Standing order 3 forbids idling, so I verified the shipped town-level display instead of standing down. No code changes.
+- Headless --quit-after 300: rc 0, zero SCRIPT ERROR / Parse Error.
+- Windowed 1920x1061 render via tools/_u300_shot.gd at 100/125/150% (renders/cycles/20261203_u300/u317_*). Looked at 150%: Chronicle town band shows LV 2, WALL T1, tier name, 12-segment progress bar, '19 to LV 3'; legible, nothing clipped, season chip not overlapping. Corner labels and clock clear.
+- Lock: RUNNING 12:52 (HUD), IDLE 12:56:36 -0600. Claim was ~4 min.
+- Mr. E: HUD row has no item; say if you want a concrete row (e.g. town-level-up celebration banner).
 ## C-390 (CONTENT, 5 Dec 2026, ~12:30 CT) - scout_regions _alt3 banks
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (the only family still without _alt3).
 **Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt3 and back_alt3, 3 lines each, all 8 regions. Plus top-level `_note_c390`.

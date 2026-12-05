@@ -110,3 +110,56 @@ without changing that license line — the Kenney/RandomMind files are CC0
 upstream and should stay as-is unless Mr. E deliberately replaces one.
 
 Ship Date: 4 Dec 2026 18:30 CT  |  SV-132
+
+
+---
+
+## C-378 ADDENDUM - 4 Dec 2026 23:30 CT (re-grep since SV-132)
+
+Appended by the content lane. Method: grep of 69 scripts/*.gd against
+the 103 kinds in scripts/sfx.gd SETS, plus a file-exists check on every
+path SETS names. Evidence is code presence, not an ear test.
+
+### Result 1 - no missing files
+Every `sfx/`, `rpg/`, `music/`, `amb/` path named in sfx.gd exists under
+assets/audio/. Nothing is called that has no file. No kind literal passed
+to `Sfx.at/play` is absent from SETS (two dynamic builds, `footstep_` +
+surface and `<sex>_attack_yell`, resolve to real kinds).
+
+### Result 2 - trap rewires: partly landed
+Since SV-132, delve.gd TRAP_DEFS now plays: FireTrap `fireball`,
+DartTrap and PoisonDart `arrow_shot`, BladeTrap `sword_swing`,
+SwarmTrap `spider_skitter`. Still on stand-ins, so the three NEW
+suggestions above remain open:
+- Portcullis -> `hit` (wants portcullis_crash)
+- SpikeTrap -> `swing` (wants spikes_snap)
+- PitTrap -> `hit` (wants wood_crack)
+
+### NEW gap - pressure_plate_click
+- Suggested filename: `assets/audio/rpg/pressure_plate_click_0.ogg`, `_1.ogg`
+- Description: a stone plate sinking under a boot - one dry stone click,
+  then a short ratchet of hidden gear. 0.5-1 s. One voice.
+- Currently used by: `delve.gd` TRAP_DEFS PressurePlate - plays `ui`
+  (click1 / switch2), which is a menu click, not a floor.
+- Priority: optional. `footstep_stone` is a serviceable stand-in.
+
+### Dormant kinds (file exists, no caller found in scripts)
+Nothing is wrong with these files. The engine just never asks for them.
+Wire later, or leave. Mr. E need not regenerate any of them.
+- Townsfolk voices: `female_` and `male_` death, effort, gasp, hurt, jump,
+  laugh. Only `_attack_yell` and `_grunt` have callers (townsfolk.gd:434).
+  Best hook: `_hurt` and `_death` on townsfolk during raids.
+- Animals: `bear_roar`, `eagle_cry`, `lion_roar`, `wolf_howl`. Reached
+  only if animal.gd's voice table names them (not confirmed).
+- Monsters: `goblin_cackle`.
+- Spell and UI: `debuff`, `teleport`, `spell`, `unlock`, `menu_back`.
+- Footsteps: reached by townsfolk.gd:235 only, so animals and delvers
+  are silent underfoot.
+
+### Code wiring these imply (not mine to do)
+1. TRAP_DEFS `sfx` values for Portcullis, SpikeTrap, PitTrap,
+   PressurePlate, once the new kinds and SETS rows exist.
+2. Townsfolk `_hurt` and `_death` hooks onto the existing voice kinds.
+3. sfx.gd SETS rows for any file Mr. E generates from this list.
+
+C-378 | content lane | 4 Dec 2026 23:30 CT

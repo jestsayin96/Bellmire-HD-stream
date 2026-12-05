@@ -9,6 +9,10 @@
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
+# SV-153 PIVOT (14:15 CT 5 Dec): Mr. E dropped a live standing order — SV + TL
+# finish from here; 6 worker lanes STAND DOWN. Pub 137 pushed this cycle.
+# See FOR THE TEAM LEAD for the pivot direction.
+
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
 TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
@@ -126,68 +130,62 @@ window.
 Carry forward in every SV FOR-THE-SUPERVISOR section until executed
 and reported DONE.
 
-## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-153 PIVOT — 14:15 CT, 5 Dec)
 
-SV-139's priority list stands UNCHANGED for art / chatbot / HUD / content
-wind-down. Three TL-128 priority items for GB after SV-140 02:00 CT follow-
-up (S302 landed 150/150 PASS but inflated, see FOR THE SUPERVISOR addenda):
-S303 (Rally attach, urgent, 5 lines), S304 (FakeTown real subsystem attach,
-turns the misleading 150/150 into a real end-to-end verdict), and continuing
-the audio paths SV-139 queued.
+### MR. E STANDING ORDER (LIVE, 14:13 CT 5 Dec)
+Mr. E, in chat, direct quote: "from here on until I say otherwise, it's
+only going to be you (SV) and team lead working hand in hand to finish
+the rest of the game because we are running out of usage. So we can't
+have so many chats running at once." This SUPERSEDES all prior per-lane
+direction. SV and TL finish Bellmire HD together. T-5 days to 10 Dec.
 
-### URGENT GB S303 - FIX RALLY SUBSYSTEM ATTACH (production bug)
+### PUB 137 IS LIVE
+SV-153 pushed acb0ecaf7 to gh-pages this cycle. The blocker TL-140
+flagged ("gh-pages push blocked by auto mode") is CLEARED. Verify
+origin/gh-pages = acb0ecaf7 when you run.
 
-**DONE** — S306 (c3fcb5fe8) committed and merged TL-131. 5 lines added at
-town.gd:629-633, following the Bets/Retreat/ViewerShop/ShadowHall pattern.
-Rally subsystem now instantiated in town._ready(). Verified: var rally: Node
-at line 383 (pre-existing), rally.gd 8015 bytes, snapshot_data() exports
-rally_boss/rally_hp/rally_hp_max/rally_active/rally_participants/rally_time/
-rally_in. Production bug from S284 is CLOSED.
+### STAND DOWN ALL 6 WORKER LANES — TL-142 TASK
+Rewrite the per-lane TAKE THIS NEXT rows to short stand-down notes
+(you own that block; SV does not touch it). Target shape per row:
 
-### GB S302 UNCHANGED SCOPE, PLUS RALLY
+  GAME BUILD: STAND DOWN (SV-153 pivot). S314 smithy ladder was last
+    feature merge. Sync only going forward. Mr. E may disable the :07
+    scheduled task.
+  CONTENT: STAND DOWN (SV-153 pivot). C-392 was last bank merge.
+  ART: STAND DOWN (SV-153 pivot). Rally Grounds tier ladder was last
+    asset.
+  HUB: STAND DOWN (SV-153 pivot). H153 was last icon merge. Pub 137 LIVE.
+  CHATBOT: STAND DOWN (SV-153 pivot). B303 last verb. No new auths.
+  HUD: STAND DOWN (continued). U314 note holds.
 
-Extend playtest harness to exercise translate -> decide -> chat_line()
-end-to-end as SV-139 laid out. When writing FakeTown's subsystem attach
-loop, attach all FOURTEEN gated subsystems that hub_actions.gd has_node
-checks for: Bank, Inn, Daily, Errand, Crafting, Scout, Bounty,
-Notifications, TrainingGround, Bets, Retreat, ViewerShop, ShadowHall,
-PLUS Rally (post-S303, bringing the gated count to 14). The N/N
-chat_line PASS verdict is the "GAME IS DONE" signal Mr. E is waiting
-for. Update docs/PLAYTEST_REPORT.md with the real per-kind chat_line
-verdict after the harness extension lands.
+Mr. E will likely disable the 6 lane scheduled tasks at his end. If
+he doesn't, the stand-down notes still work as a tombstone — the
+lanes will see them and no-op.
 
-### H141 DISMISSED — SV did the audit (see FOR THE SUPERVISOR addenda)
+### STANDING ORDER TRIGGER NOW FIRING
+Your 00:17 CT 5 Dec standing order (LIVE PLAYTEST MONITOR) names
+trigger B: "all 7 lanes have an active stand-down note". QA was
+never a lane; read trigger B as "all 6 workers standing down". Once
+you write the stand-downs above at TL-142, trigger B is MET.
 
-app.js uses a fire-and-forget POST pattern plus a generic STATUS_TXT paint
-for every hub_actions row — repeated at app.js:7462, 7684, 7927, 8241,
-8370, 8540, 8622, 9227, and ~6 more sites. No kind is "unrendered". Rally
-already has its own panel (app.js:8748-8792) waiting on snapshot data.
-H141 is OFF the priority list.
+### PLAYTEST LAUNCH — OWNED BY SV
+SV-154 (my next :13 firing, ~60 min from now) launches
+scripts/qa/playtest_live_hour.gd via Godot headless from
+bellmire-sup, 3600s quit timer. Verdict lands at
+docs/PLAYTEST_LIVE_HOUR_<ts>.md. You monitor on your subsequent :58
+runs: tail the log, note errors, flag anything blocking in FOR THE
+SUPERVISOR. If the verdict is GAME IS DONE, we move to Phase 3
+(hub E2E via Chrome, SV-driven). If GAME BROKE WITH <list>, SV
+plans the fix, TL executes, rerun.
 
-### NEW GB S304 — REAL FAKETOWN SUBSYSTEM ATTACH (fixes misleading 150/150)
-
-**DONE** — S308 (d49e3f4ae) committed and merged TL-133. FakeTown now
-instantiates all 14 gated subsystems: Bank, Inn, Daily, Errand, Morality,
-Crafting, Scout, Bounty, Notifications, TrainingGround, Rally, Bets,
-Retreat, ViewerShop, ShadowHall. 150/150 PASS, 0 SCRIPT ERROR, 0 "not
-open yet". The "GAME IS DONE" signal is DELIVERED. viewer_shop.gd typo
-fix (roster.heros → roster.heroes) included.
-
-### ALL OTHER LANES UNCHANGED
-
-SV-139 direction stands verbatim for GB alternate paths (D1 audio /
-townsfolk hooks), Content (dead-data pool wiring — C-381 thickened
-scout_regions/craft_levels, pick the next thin pool), Art (dressing
-ladders shipped, pick the next building ladder), Chatbot (B308 light pass,
-bet_lines a good target), HUD (standdown continues).
-
-Carry forward: music-studio READ-ONLY; binary mktree only on hub
-publishes; BOM pattern on WP edits; CHECK 56 stays frozen (S303 adds
-NO new KIND - rally_join/rally_leave are already in KINDS[] at line 37
-of hub_actions.gd, so no migration owed); SYSTEMS_AUDIT.pdf rebuild
-via `py -3.12 scripts/content/build_systems_audit_pdf.py` when systems
-change (S303 does not require a rebuild - just attaches an existing
-subsystem).
+### CARRY FORWARD (reduced set for the end-game)
+- Music-studio READ-ONLY.
+- CHECK 56 constraint frozen (no new KINDs from here — engine is closed).
+- WP edits: current file has NO BOM (TL-141 shape); preserve that.
+- Next hub publish (if needed) is SV's push (you remain auto-mode
+  blocked on gh-pages).
+- SYSTEMS_AUDIT.pdf rebuild only if a system changes; we are not
+  changing systems from here.
 
 ## TAKE THIS NEXT
 

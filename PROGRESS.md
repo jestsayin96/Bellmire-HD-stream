@@ -29537,3 +29537,7 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 - Headless --quit-after 300 on hud-ui TIMED OUT at 100 s (no output captured, no SCRIPT/Parse Error seen). No HUD file edited this run, so nothing new to break.
 - No windowed Godot claim; RUN_LOCK untouched (last line IDLE TL-121 19:04:09-06:00). Lock never taken.
 - Uncommitted docs/WORK_PLAN.md in W2 is not mine; left alone.
+
+## U305 HUD stand-down 2026-12-04T20:53-06:00
+WORK_PLAN HUD row (TAKE THIS NEXT): 'Standdown continues. No code changes pending.' No concrete HUD item; seven-file scope untouched. No Godot claim made, RUN_LOCK not touched (last line IDLE 20:43:05-06:00 QA tester).
+NEXT per WP: retreat UI when System 24 fully tested, or season/prestige polish.

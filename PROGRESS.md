@@ -1,4 +1,18 @@
-﻿## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
+﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+- TAKE THIS NEXT gave: C-372, thicken craft/dye/notify pools. In
+  lore_lines.json those pools live under craft_levels, dye_flavour and
+  notification_lines, so each got its alt inside the existing block.
+- notification_lines.lines_alt: 3 alt lines for each of the 15 types
+  (45 lines), same ids and tokens as lines.
+- craft_levels.levels_alt: an alt line for each of the 10 ranks.
+- dye_flavour._alt: second line for the first 30 dyes (black to frost).
+- Plus _note_c372. All dead until wired, on purpose. Dead-data delta 0.
+- Every data file parses; every pre-existing key is value-identical.
+  No new data file. No .gd touched.
+- Wiring idea: pick base or alt pool at random, as delve.gd does.
+
+---
+## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
 - Three merges into main: hub H132 (6 panel normalisations: viewershop,
   starter, reputation, goldsinks, fishing, specialize — converted from
   old `<header class="panel-head">` to `<h2 class="title">` + eyebrow +

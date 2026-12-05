@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -225,14 +225,14 @@
     <button type="button" role="tab" id="tab-rally"     data-tab="rally"     aria-controls="rally"     aria-selected="false" tabindex="-1">Rally</button>
     <button type="button" role="tab" id="tab-notices"   data-tab="notices"   aria-controls="notices"   aria-selected="false" tabindex="-1">Notices</button>
     <button type="button" role="tab" id="tab-train"     data-tab="train"     aria-controls="train"     aria-selected="false" tabindex="-1">Training</button>
-    <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets</button>
+    <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets<span class="n" id="nBets"></span></button>
     <button type="button" role="tab" id="tab-retreat"   data-tab="retreat"   aria-controls="retreat"   aria-selected="false" tabindex="-1">Retreat</button>
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
-    <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
+    <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties<span class="n" id="nBounty"></span></button>
     <button type="button" role="tab" id="tab-morality"  data-tab="morality"  aria-controls="morality"  aria-selected="false" tabindex="-1">Name</button>
     <button type="button" role="tab" id="tab-dropbag"   data-tab="dropbag"   aria-controls="dropbag"   aria-selected="false" tabindex="-1">Bags</button>
-    <button type="button" role="tab" id="tab-events"    data-tab="events"    aria-controls="events"    aria-selected="false" tabindex="-1">Events</button>
+    <button type="button" role="tab" id="tab-events"    data-tab="events"    aria-controls="events"    aria-selected="false" tabindex="-1">Events<span class="n" id="nEvents"></span></button>
     <button type="button" role="tab" id="tab-guild"    data-tab="guild"    aria-controls="guild"    aria-selected="false" tabindex="-1">Guilds</button>
     <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
     <button type="button" role="tab" id="tab-shadow"   data-tab="shadow"   aria-controls="shadow"   aria-selected="false" tabindex="-1">Shadow</button>
@@ -862,6 +862,6 @@
   </div>
 </div>
 
-<script src="app.js?v=61" defer></script>
+<script src="app.js?v=62" defer></script>
 </body>
 </html>

@@ -2966,3 +2966,26 @@ kinds already exist in the engine (KINDS[] line 37/39), so wiring the hub now me
 work immediately when S303 lands. No breaking change: when rally data is absent, paintRally()
 short-circuits at the "not reported in" check before the button code runs.
 
+
+## H143 — Rally field-name alignment (2026-12-05 04:49 CT)
+
+S306 attached the Rally subsystem (rally.gd). paintRally() was written
+against assumed field names; now the hub reads the actual rally.gd
+snapshot fields:
+
+- `rally_name` → `rally_boss` (the boss's name)
+- `rally_health` (expected 0-100%) → computed from `rally_hp / rally_hp_max * 100`
+- `rally_time` (raw seconds from rally.gd) → formatted as M:SS string
+- `rally_status` (expected string) → derived from `rally_active` boolean:
+  true → "open", false → "idle", undefined → null (unpublished)
+- `rally_count` → `rally_participants`
+- `rally_joined` → `rally_in`
+
+Guard logic unchanged — works naturally with the new field mapping:
+- rally_active undefined → "unpublished" (Rally not in snapshot)
+- rally_active false → "No beast threatens the town"
+- rally_active true → full rally card with boss, HP bar, timer, participants
+
+Version bump: app.js v65 → v66.
+No style.css change, no CSP change, no new CSP origin.
+Security: all DOM through el(), no innerHTML on snapshot values, no snapshot→URL.

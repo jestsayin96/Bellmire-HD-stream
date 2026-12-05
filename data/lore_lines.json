@@ -26372,6 +26372,16 @@
         "The scout is down from the Ridgeline with a sore neck and a long report.",
         "The scout came off the Ridgeline windburnt and talkative.",
         "The scout is back from the Ridgeline. The view was good."
+      ],
+      "sent_alt2": [
+        "A scout goes up the Ridgeline before the wind gets up.",
+        "A scout takes the north path to the high ground.",
+        "A scout climbs the Ridgeline to count smoke."
+      ],
+      "back_alt2": [
+        "The scout is down from the Ridgeline. Nothing moved on the plain.",
+        "The scout came off the Ridgeline with a cold nose and a clear map.",
+        "The scout is back from the Ridgeline and hungry."
       ]
     },
     "old_road": {
@@ -26388,6 +26398,16 @@
         "The scout is back from the Old Road with grass in the boots.",
         "The scout walked the Old Road to its end and came home.",
         "The scout is in from the Old Road. The ruts are older than they look."
+      ],
+      "sent_alt2": [
+        "A scout follows the Old Road past the last milestone.",
+        "A scout takes the Old Road at a walk.",
+        "A scout goes out the Old Road, watching the ditches."
+      ],
+      "back_alt2": [
+        "The scout is back from the Old Road with burrs on the cloak.",
+        "The scout came in off the Old Road. No fresh wheel marks.",
+        "The scout is in from the Old Road, dusty and unhurried."
       ]
     },
     "pine_hollow": {
@@ -26404,6 +26424,16 @@
         "The scout is back from Pine Hollow, smelling of resin.",
         "The scout is out of the pines with a pocket of herbs.",
         "The scout came up from Pine Hollow. It was quiet, which is a report."
+      ],
+      "sent_alt2": [
+        "A scout steps down into Pine Hollow, careful of the roots.",
+        "A scout goes to Pine Hollow to check the snares.",
+        "A scout takes the shaded path into the pines."
+      ],
+      "back_alt2": [
+        "The scout is back from Pine Hollow with bark on the sleeves.",
+        "The scout is out of Pine Hollow. The deer trails were fresh.",
+        "The scout came up from the hollow smelling of pine and damp."
       ]
     },
     "crag_pass": {
@@ -26420,6 +26450,16 @@
         "The scout is out of the Crag Pass with a torn sleeve.",
         "The scout came through the Crag Pass and is glad of flat ground.",
         "The scout is back from the Crag Pass, skinned at the knee."
+      ],
+      "sent_alt2": [
+        "A scout goes into the Crag Pass with a hand on the wall.",
+        "A scout climbs the pass, testing each foothold.",
+        "A scout takes the Crag Pass at dawn, when the rock is dry."
+      ],
+      "back_alt2": [
+        "The scout is out of the Crag Pass, dust in the hair.",
+        "The scout is back from the pass with a bruised shoulder.",
+        "The scout came down the Crag Pass faster than they went up."
       ]
     },
     "mire_edge": {
@@ -26436,6 +26476,16 @@
         "The scout is back from the Mire Edge, muddy to the hip.",
         "The scout came in from the Mire Edge short one boot lace.",
         "The scout is out of the mire and wants a dry floor."
+      ],
+      "sent_alt2": [
+        "A scout steps out along the Mire Edge, pole first.",
+        "A scout follows the reed line at the Mire Edge.",
+        "A scout goes to the Mire Edge to watch the fog."
+      ],
+      "back_alt2": [
+        "The scout is back from the Mire Edge, boots full.",
+        "The scout is in from the mire with mud to the elbows.",
+        "The scout came back from the Mire Edge and left the boots at the door."
       ]
     },
     "burnt_wood": {
@@ -26452,6 +26502,16 @@
         "The scout is back from the Burnt Wood, sooted to the eyes.",
         "The scout came out of the Burnt Wood with grey boots and a grim face.",
         "The scout is in from the Burnt Wood. The ash held some tracks."
+      ],
+      "sent_alt2": [
+        "A scout goes into the Burnt Wood, treading light.",
+        "A scout walks the char line at the edge of the Burnt Wood.",
+        "A scout enters the Burnt Wood with a wet cloth over the face."
+      ],
+      "back_alt2": [
+        "The scout is out of the Burnt Wood, black to the knees.",
+        "The scout is back from the Burnt Wood with ash in the teeth.",
+        "The scout came out of the burnt trees and coughed for a while."
       ]
     },
     "scar_approach": {
@@ -26468,6 +26528,16 @@
         "The scout is back from the Scar Approach and wants to sit down.",
         "The scout came up from the Scar Approach and said it was fine. It was not fine.",
         "The scout is in from the Scar Approach, pale and in one piece."
+      ],
+      "sent_alt2": [
+        "A scout takes the Scar Approach with the lamp low.",
+        "A scout goes down toward the scar, keeping to the ditch.",
+        "A scout walks the Scar Approach and does not hurry."
+      ],
+      "back_alt2": [
+        "The scout is back from the Scar Approach, quiet and tired.",
+        "The scout came in from the Scar Approach and asked for water.",
+        "The scout is up from the Scar Approach. The report is short."
       ]
     },
     "broken_tower": {
@@ -26484,6 +26554,16 @@
         "The scout is back from the Broken Tower with a name to give.",
         "The scout came down from the Broken Tower with fresh boot prints in the notes.",
         "The scout is in from the Broken Tower. Someone does live there."
+      ],
+      "sent_alt2": [
+        "A scout circles the Broken Tower, staying in the trees.",
+        "A scout goes to see whether the Broken Tower has a light.",
+        "A scout approaches the Broken Tower from the downwind side."
+      ],
+      "back_alt2": [
+        "The scout is back from the Broken Tower with notes on the stair.",
+        "The scout is in from the Broken Tower. There was a fire, not long ago.",
+        "The scout came down from the Broken Tower with a count of the windows."
       ]
     }
   },
@@ -27651,5 +27731,6 @@
   "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up.",
   "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays.",
   "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays.",
-  "_note_c385": "C-385 (5 Dec 2026, CT): _alt4 banks for the thinnest dead-data pools: retreat_lines (paid, called, home, cancelled; 3 each), bet_lines (house, no_winner, timeout; 3 each), rally_lines (no_one; 3), stall_lines (crier; 4). Same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3/_alt4 arrays."
+  "_note_c385": "C-385 (5 Dec 2026, CT): _alt4 banks for the thinnest dead-data pools: retreat_lines (paid, called, home, cancelled; 3 each), bet_lines (house, no_winner, timeout; 3 each), rally_lines (no_one; 3), stall_lines (crier; 4). Same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3/_alt4 arrays.",
+  "_note_c386": "C-386 (5 Dec 2026, CT): scout_regions gains sent_alt2 and back_alt2 (3 lines each across the 8 regions, 48 lines). Same shape and tone as sent_alt/back_alt, no tokens, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from sent + sent_alt + sent_alt2 (and back likewise)."
 }

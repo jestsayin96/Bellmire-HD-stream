@@ -1,0 +1,66 @@
+{
+ "shadow_duel": {
+  "name": "Duels, Crossed Blades and Gold on the Board",
+  "group": "shadow",
+  "rarity": "uncommon",
+  "opaque": 0.176,
+  "span": 0.652,
+  "subject_frac": 0.098
+ },
+ "shadow_steal": {
+  "name": "Light Fingers, Slit Purse and Dagger",
+  "group": "shadow",
+  "rarity": "uncommon",
+  "opaque": 0.175,
+  "span": 0.703,
+  "subject_frac": 0.09
+ },
+ "shadow_job_smuggling": {
+  "name": "Smuggling, Crate with a False Lid",
+  "group": "shadow",
+  "rarity": "common",
+  "opaque": 0.202,
+  "span": 0.637,
+  "subject_frac": 0.13
+ },
+ "shadow_job_sabotage": {
+  "name": "Sabotage, Broken Wheel and Cut Rope",
+  "group": "shadow",
+  "rarity": "common",
+  "opaque": 0.185,
+  "span": 0.637,
+  "subject_frac": 0.068
+ },
+ "shadow_job_extortion": {
+  "name": "Extortion, Pouch Pinned to the Post",
+  "group": "shadow",
+  "rarity": "uncommon",
+  "opaque": 0.195,
+  "span": 0.703,
+  "subject_frac": 0.084
+ },
+ "shadow_job_forgery": {
+  "name": "Forgery, Two Sheets and a Seal",
+  "group": "shadow",
+  "rarity": "rare",
+  "opaque": 0.134,
+  "span": 0.73,
+  "subject_frac": 0.081
+ },
+ "shadow_cells": {
+  "name": "Held, Barred Cell Door",
+  "group": "shadow",
+  "rarity": "common",
+  "opaque": 0.278,
+  "span": 0.715,
+  "subject_frac": 0.186
+ },
+ "shadow_record": {
+  "name": "Duels Won, Tally on the Stone",
+  "group": "shadow",
+  "rarity": "common",
+  "opaque": 0.226,
+  "span": 0.637,
+  "subject_frac": 0.133
+ }
+}

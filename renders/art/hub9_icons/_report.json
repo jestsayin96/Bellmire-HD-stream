@@ -1,0 +1,58 @@
+{
+ "align_shadow": {
+  "name": "Alignment: shadow",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.194,
+  "span": 0.73,
+  "subject_frac": 0.122
+ },
+ "align_shady": {
+  "name": "Alignment: shady",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.225,
+  "span": 0.727,
+  "subject_frac": 0.139
+ },
+ "align_neutral": {
+  "name": "Alignment: neutral",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.235,
+  "span": 0.691,
+  "subject_frac": 0.142
+ },
+ "align_good": {
+  "name": "Alignment: good",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.223,
+  "span": 0.629,
+  "subject_frac": 0.134
+ },
+ "align_virtuous": {
+  "name": "Alignment: virtuous",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.202,
+  "span": 0.617,
+  "subject_frac": 0.122
+ },
+ "jail_locked": {
+  "name": "Jail cell, locked",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.494,
+  "span": 0.816,
+  "subject_frac": 0.482
+ },
+ "jail_open": {
+  "name": "Jail cell, released",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.477,
+  "span": 0.801,
+  "subject_frac": 0.46
+ }
+}

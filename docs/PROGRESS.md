@@ -1,3 +1,25 @@
+## D300 — notification_lines wired (5 event types) — 2026-12-04 22:28 CT
+
+notifications.gd: lazy-load notification_lines block from lore_lines.json
+(C-359 lines + C-372 lines_alt). New _lines_ready() caches data on first call.
+New push_line(h, type, tokens) picks a random template, substitutes {name},
+{item}, {gold}, {level} tokens, and calls push().
+
+roster.gd: _notify() helper (get_parent() pattern matching _e3po); wired
+level_up and death events.
+
+bounty.gd: wired bounty_done and bounty_failed via town.notifications.push_line().
+
+errand.gd: wired errand_done via town.notifications.push_line() (captures errand
+name before _clear resets it).
+
+5 of 15 notification types now have live callers. Dead data drops from 11 to 10
+(notification_lines now has engine readers).
+
+Gates: headless parse 0 errors, twitch_parse 8/8 OK.
+Offfloor: test script has pre-existing parse error (Monster type not in scope);
+not related to S300 changes.
+
 ## D298 — market_carts wired (last town_* dead-data key) — 2026-12-04 20:22 CT
 
 growth.gd: added "town_market_carts" to _FEATURE_KEYS (line 65-68, alphabetical).

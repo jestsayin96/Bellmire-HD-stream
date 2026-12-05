@@ -11051,6 +11051,82 @@
     "_note_variants_c64": "C-64: +2 appears_alt, +2 while_alt, +2 cleared_alt on every bandit camp (20) and monster camp (19), and +3 each on wandering_boss (243 lines). Every new while_alt restates the SAME implementable cost as that camp's canonical while - reworded, never widened. name, leader, of, appears, while, cleared and note UNCHANGED. Additive; dead until wired."
   },
   "growth_tiers": {
+    "tiers_alt": [
+      {
+        "name": "Crossing",
+        "crier": "Somebody drives a stake in at the ford. Others follow. They call it Bellmire.",
+        "see": "Patched huts, a mended cart, a fire that stays lit."
+      },
+      {
+        "name": "Hamlet",
+        "crier": "A well is dug and lined with stone. Bellmire is a hamlet.",
+        "see": "A stone-lipped well, new thatch, a gate on the garden."
+      },
+      {
+        "name": "The Guild Post",
+        "crier": "The guild nails up a sign and hangs a door. Bellmire has a Guild Post.",
+        "see": "A small post with a ledger inside, and a lamp on a pole."
+      },
+      {
+        "name": "Village",
+        "crier": "Enough roofs for a village. The cart-track has a name.",
+        "see": "A cart-track with homes on both sides, a pen, a few hens."
+      },
+      {
+        "name": "Market Day",
+        "crier": "Stalls go up on the square. Strangers come with coin.",
+        "see": "Canvas stalls, a scale, a crowd on market day."
+      },
+      {
+        "name": "The Chapel",
+        "crier": "The bell goes up in its tower. Folk are buried with a word said.",
+        "see": "A stone chapel, a squat tower, and a walled yard of graves."
+      },
+      {
+        "name": "Craft Row",
+        "crier": "Forges light along Craft Row. The mill wheel never stops.",
+        "see": "Chimneys smoking in a line, anvils ringing, the wheel turning."
+      },
+      {
+        "name": "The Garrison",
+        "crier": "The guard gets a yard and a captain's chair. The Commander takes the wall.",
+        "see": "Barracks, a drill yard, a watch on the wall, spears racked."
+      },
+      {
+        "name": "Market Town",
+        "crier": "Carts queue at the gate. Bellmire is a market town, with the stamps to prove it.",
+        "see": "Paved square, painted stalls, the Ferryman busy at the Ford."
+      },
+      {
+        "name": "The First Wall",
+        "crier": "Masons close the gap with stone. The first wall is finished.",
+        "see": "Fresh-cut stone round the heart of town, a barred gate on the road."
+      },
+      {
+        "name": "Walled Town",
+        "crier": "The wall closes and the towers are manned. Bellmire is walled.",
+        "see": "Curtain wall, four towers, a banner for every quarter."
+      },
+      {
+        "name": "City in all but Charter",
+        "crier": "Bellmire has the size of a city and lacks only the paper. The scar is still there.",
+        "see": "Streets thick with people, a ring of homes beyond the wall, every gate busy."
+      }
+    ],
+    "fall_to_alt": [
+      "Bellmire is a crossing again. The huts are patched and the fire is lit.",
+      "Bellmire is a hamlet again. The well is sound.",
+      "Bellmire is a Guild Post again. The door is shut and the lamp is lit.",
+      "Bellmire is a village again. The hens are back in the lane.",
+      "Bellmire is a market again. The stalls are up, and fewer.",
+      "Bellmire is a chapel town again. The bell still rings.",
+      "Craft Row is smaller, and the forges are still lit.",
+      "The garrison is thinner. The yard is still drilled.",
+      "Bellmire is a market town again. The carts still come.",
+      "The wall holds, and the town behind it is smaller.",
+      "Bellmire is walled again. The towers are fewer.",
+      "Bellmire is a big town again. The gates stay open."
+    ],
     "_note": "Town growth stages (D31/D32) - the town levels far too fast, so this is a long, earned climb. For each: the stage name, the crier's line on reaching it, and what a viewer should SEE appear. Complements town_levels_for_the_desktop (coarser, 7 levels). Dead until wired.",
     "tiers": [
       {
@@ -23980,6 +24056,90 @@
   "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
   "_note_c325": "C-325 / hub display copy: quest_starters 8 -> 16, +8 starters at town levels 7,7,9,9,10,10,11,12 (each tied to a real works feature). Same shape as C-299. READ BY: hub quest cards when wired. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
   "growth_progress": {
+    "almost_alt": [
+      "{tier} is nearly here.",
+      "Not far now. {tier} is next.",
+      "A little more and the town is {tier}.",
+      "The bar is almost full. {tier} waits.",
+      "Hold the pace. {tier} is close.",
+      "Close to {tier}. Keep the town fed."
+    ],
+    "toward_alt": [
+      {
+        "level": 1,
+        "next": "Hamlet",
+        "line": "Next: Hamlet. The huts need clean water."
+      },
+      {
+        "level": 2,
+        "next": "The Guild Post",
+        "line": "Next: The Guild Post. The guild is looking for a door."
+      },
+      {
+        "level": 3,
+        "next": "Village",
+        "line": "Next: Village. The post needs more roofs round it."
+      },
+      {
+        "level": 4,
+        "next": "Market Day",
+        "line": "Next: Market Day. The village has grain to sell."
+      },
+      {
+        "level": 5,
+        "next": "The Chapel",
+        "line": "Next: The Chapel. The market has dead to bury."
+      },
+      {
+        "level": 6,
+        "next": "Craft Row",
+        "line": "Next: Craft Row. The chapel needs iron and stone."
+      },
+      {
+        "level": 7,
+        "next": "The Garrison",
+        "line": "Next: The Garrison. The row needs a watch."
+      },
+      {
+        "level": 8,
+        "next": "Market Town",
+        "line": "Next: Market Town. The garrison keeps the road open."
+      },
+      {
+        "level": 9,
+        "next": "The First Wall",
+        "line": "Next: The First Wall. The masons are waiting on the order."
+      },
+      {
+        "level": 10,
+        "next": "Walled Town",
+        "line": "Next: Walled Town. The wall needs its towers."
+      },
+      {
+        "level": 11,
+        "next": "City in all but Charter",
+        "line": "Next: City in all but Charter. The town has outgrown its wall."
+      }
+    ],
+    "slipping_alt": [
+      "The bar is dropping. Mind the town.",
+      "The town is losing ground. Mind the gates.",
+      "The bar is slipping. Keep the wall manned."
+    ],
+    "stalled_alt": [
+      "The bar is flat. The town waits for news.",
+      "Nothing has changed. Bellmire waits on the heroes.",
+      "The bar holds where it is."
+    ],
+    "at_top_alt": [
+      "Bellmire is at the top. The bar stays full.",
+      "Nothing higher to build. The bar is full.",
+      "The top of the climb. The bar is full."
+    ],
+    "just_reached_alt": [
+      "{tier}. The bar is empty and the climb starts again.",
+      "{tier}. A fresh bar for the next stage."
+    ],
     "label": "Toward {tier}",
     "percent": "{pct}% of the way to {tier}",
     "to_go": "{n} to go",
@@ -27149,5 +27309,6 @@
   },
   "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
-  "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file."
+  "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
+  "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does."
 }

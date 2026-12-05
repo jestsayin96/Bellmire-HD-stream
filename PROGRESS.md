@@ -29545,3 +29545,6 @@ NEXT per WP: retreat UI when System 24 fully tested, or season/prestige polish.
 ## U306 HUD stand-down 2026-12-04T21:55-06:00
 WORK_PLAN TAKE THIS NEXT HUD row (R working copy and W2 at abe39e2dd): 'Standdown continues. No code changes pending. NEXT: As supervisor directs.' The SV-136/136b directives (audio, systems audit, playtest harness) are fleet-owned and name no HUD item. Seven-file scope untouched, no Godot claim, RUN_LOCK not touched (last line IDLE 21:29:59-06:00 gamebuild-S299; lock was free). Standing order 1 (town level + progress) already live since U217/U275/U293.
 For Mr. E: if you want HUD work picked up, the supervisor needs to put a HUD item in TAKE THIS NEXT (candidates: retreat UI once System 24 is tested, season/prestige polish).
+
+## U308 HUD stand-down (2026-12-04 23:53 -06:00)
+WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdown continues, no code changes pending. RUN_LOCK last line is S301 IDLE 23:26 CT, so lock was free, but no Godot claim was made. No files touched. Nothing for Mr. E to decide.

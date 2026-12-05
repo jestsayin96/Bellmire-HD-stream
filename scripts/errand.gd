@@ -142,6 +142,10 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	var pay := int(h.get("errand_pay", PAY_LOW))
 	h["gold"] = int(h.get("gold", 0)) + pay
 	h["errand_total"] = int(h.get("errand_total", 0)) + 1
+	# S300: notification_lines wiring (capture errand name before _clear resets it)
+	var _ename := String(h.get("errand", ""))
+	if town and town.has_node("Notifications"):
+		town.notifications.push_line(h, "errand_done", {"name": h.get("name", ""), "item": _ename, "gold": str(pay)})
 	_clear(h, user_id)
 
 func _clear(h: Dictionary, user_id: String) -> void:

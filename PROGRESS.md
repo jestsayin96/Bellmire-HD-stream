@@ -29725,3 +29725,9 @@ WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As 
 
 ## U314 (2026-12-05 09:53 -0600) HUD stand-down
 WORK_PLAN HUD row: stand-down continues, NEXT: as supervisor directs. RUN_LOCK last line IDLE 07:25:40 -0600, lock free but not claimed. No code changes, no Godot run.
+
+## C-390 (CONTENT, 5 Dec 2026, ~12:30 CT) - scout_regions _alt3 banks
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (the only family still without _alt3).
+**Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt3 and back_alt3, 3 lines each, all 8 regions. Plus top-level `_note_c390`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical vs HEAD (recursive); diff 82 insertions, 1 deletion (closing brace line). No floor count.
+**Data files:** lore_lines.json only. No new data file. **Code wiring implied:** none required; READ BY nothing yet. scout.gd/hub can pick from sent + sent_alt..sent_alt3 (back likewise). Dead data stays 8.

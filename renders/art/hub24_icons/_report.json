@@ -1,0 +1,66 @@
+{
+ "lore_book": {
+  "name": "The Town Book, Chained on Its Slab",
+  "group": "lore",
+  "rarity": "common",
+  "opaque": 0.177,
+  "span": 0.637,
+  "subject_frac": 0.099
+ },
+ "lore_crier": {
+  "name": "The Crier Says, Bell and Notice on the Post",
+  "group": "lore",
+  "rarity": "common",
+  "opaque": 0.196,
+  "span": 0.637,
+  "subject_frac": 0.079
+ },
+ "lore_plaque": {
+  "name": "The Plaque Reads, Board Between Two Posts",
+  "group": "lore",
+  "rarity": "common",
+  "opaque": 0.229,
+  "span": 0.637,
+  "subject_frac": 0.116
+ },
+ "lore_stone": {
+  "name": "The Stone Reads, Carved Standing Stone",
+  "group": "lore",
+  "rarity": "uncommon",
+  "opaque": 0.226,
+  "span": 0.648,
+  "subject_frac": 0.138
+ },
+ "lore_chapters": {
+  "name": "Lore Chapters, Bound Volumes on the Shelf",
+  "group": "lore",
+  "rarity": "uncommon",
+  "opaque": 0.266,
+  "span": 0.637,
+  "subject_frac": 0.203
+ },
+ "lore_turn": {
+  "name": "Another Line, Page Turning",
+  "group": "lore",
+  "rarity": "uncommon",
+  "opaque": 0.165,
+  "span": 0.637,
+  "subject_frac": 0.087
+ },
+ "lore_empty": {
+  "name": "Chapter Empty, Bare Shelf and Pale Shadow",
+  "group": "lore",
+  "rarity": "common",
+  "opaque": 0.272,
+  "span": 0.637,
+  "subject_frac": 0.195
+ },
+ "lore_unpublished": {
+  "name": "Not Yet Published, Tied and Sealed Scroll",
+  "group": "lore",
+  "rarity": "rare",
+  "opaque": 0.159,
+  "span": 0.637,
+  "subject_frac": 0.081
+ }
+}

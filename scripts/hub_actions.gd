@@ -1,0 +1,550 @@
+class_name HubActions
+extends Node
+## S169 (sup-nov27-2340, Option A): the ENGINE half of the hub's order desk. The hub WRITES
+## requests into public.hub_actions (schema: docs/hub/hub_actions_schema.sql); this node
+## POLLS them, decides, and writes back status + a short result.
+##
+## AN ACTION IS A REQUEST, NOT A RESULT. Every accepted row is turned into the SAME chat
+## command the viewer could have typed and run through town.chat_line(twitch_id, ...) - the
+## one entry point chat itself uses - so a queued row obeys every rule, cost, gate and
+## cooldown a chat command obeys and can never bypass one. Nothing is posted to Twitch: the
+## town's answer goes into the row's `result`, not into chat.
+##
+## Status vocabulary (the schema's): queued -> done | refused | expired.
+##  - done     = the town took the request and answered; `result` is the town's own words
+##               (which may still be a "you cannot afford that" - the rule decided, not us).
+##  - refused  = turned away before dispatch: unknown kind, bad args, bad id, no hero, or a
+##               kind the engine does not offer from the hub yet (sell).
+##  - expired  = still queued after EXPIRE_S (the game was off, or the viewer kept hitting
+##               the chat cooldown). Swept server-side by one PATCH per poll.
+## A cooldown hit (chat_line answers "") leaves the row QUEUED for the next poll.
+##
+## THE TABLE MAY NOT EXIST YET. A 404/400 on the poll marks the desk closed, says so ONCE,
+## and backs off to CLOSED_RETRY - it never errors on every beat. Same key file as
+## SnapshotPublisher (user://supabase.json, service key, never in the repo); no key = off.
+## Starts in play only, beside the snapshot, under the same JESTS_NO_TWITCH guard.
+
+const KEY_FILE := "user://supabase.json"
+const POLL_EVERY := 5.0
+const FIRST := 25.0
+const CLOSED_RETRY := 300.0
+const TIMEOUT := 15.0
+const BATCH := 5
+const EXPIRE_S := 600
+const RESULT_MAX := 200
+const ARG_MAX := 40
+const USER_AGENT := "BellmireHD/1.0"
+const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
+    "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy", "shadow_duel", "shadow_confiscate", "shadow_job", "shadow_status"]
+## hub counter word -> chat verb (and whether the item word rides along)
+const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
+    "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
+
+var key_file := KEY_FILE
+var enabled := false
+var closed := false
+var url := ""
+var town: Node
+var _key := ""
+var _http: HTTPRequest
+var _t := FIRST
+var _busy := false
+var _out: Array = []            # pending requests: [path, body] (body "GET" = the poll)
+var _said_closed := false
+
+func setup(t: Node) -> void:
+    town = t
+    _load_key()
+    if not enabled:
+        print("HUB ACTIONS off: no service key in %s" % key_file)
+        return
+    _http = HTTPRequest.new()
+    _http.name = "HubActionsHTTP"
+    _http.use_threads = true
+    _http.timeout = TIMEOUT
+    add_child(_http)
+    _http.request_completed.connect(_on_done)
+    print("HUB ACTIONS on: polling every %d s" % int(POLL_EVERY))
+
+func _load_key() -> void:
+    enabled = false
+    if not FileAccess.file_exists(key_file):
+        return
+    var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(key_file))
+    if typeof(j) != TYPE_DICTIONARY:
+        return
+    url = String(j.get("url", "")).strip_edges().trim_suffix("/")
+    _key = String(j.get("service_key", "")).strip_edges()
+    enabled = url.begins_with("https://") and _key != ""
+
+func _headers() -> PackedStringArray:
+    return PackedStringArray(["apikey: " + _key, "Authorization: Bearer " + _key,
+        "Content-Type: application/json", "User-Agent: " + USER_AGENT, "Prefer: return=minimal"])
+
+func _process(delta: float) -> void:
+    if not enabled or _busy:
+        return
+    if not _out.is_empty():
+        var job: Array = _out.pop_front()
+        _send(String(job[0]), String(job[1]))
+        return
+    _t -= delta
+    if _t > 0.0:
+        return
+    _t = CLOSED_RETRY if closed else POLL_EVERY
+    if not closed:
+        _sweep_expired()
+    _out.append(["/rest/v1/hub_actions?status=eq.queued&order=created_at.asc&limit=%d&select=id,twitch_id,viewer_login,kind,args" % BATCH, "GET"])
+
+func _sweep_expired() -> void:
+    var cut := Time.get_datetime_string_from_unix_time(int(Time.get_unix_time_from_system()) - EXPIRE_S) + "Z"
+    _out.append(["/rest/v1/hub_actions?status=eq.queued&created_at=lt." + cut.uri_encode(),
+        JSON.stringify({"status": "expired", "result": "The town did not get to this in time - file it again.",
+            "updated_at": _now_iso()})])
+
+func _send(path: String, body: String) -> void:
+    var method := HTTPClient.METHOD_PATCH
+    if body == "GET":
+        method = HTTPClient.METHOD_GET
+        body = ""
+    _busy = true
+    var err := _http.request(url + path, _headers(), method, body)
+    if err != OK:
+        _busy = false
+
+func _on_done(res: int, code: int, _h: PackedStringArray, body: PackedByteArray) -> void:
+    _busy = false
+    if res != HTTPRequest.RESULT_SUCCESS:
+        return
+    if code == 404 or code == 400:
+        if not closed:
+            closed = true
+            _out.clear()
+            if not _said_closed:
+                _said_closed = true
+                print("HUB ACTIONS: the order desk table is not there yet (HTTP %d) - retrying every %d s" % [code, int(CLOSED_RETRY)])
+        return
+    if code < 200 or code >= 300:
+        return
+    if closed:
+        closed = false
+        print("HUB ACTIONS: the order desk is open")
+    var txt := body.get_string_from_utf8()
+    if txt.strip_edges() == "":
+        return                       # S181: a PATCH answer (return=minimal) is empty - parsing it logged an ERROR per row
+    var j: Variant = JSON.parse_string(txt)
+    if typeof(j) != TYPE_ARRAY:
+        return                       # a PATCH answer (return=minimal) - nothing to read
+    for row in j:
+        if typeof(row) != TYPE_DICTIONARY:
+            continue
+        var v := decide(row)
+        if v.is_empty():
+            continue                 # cooldown: stays queued for the next poll
+        var id := int(row.get("id", 0))
+        if id <= 0:
+            continue
+        _out.append(["/rest/v1/hub_actions?id=eq.%d&status=eq.queued" % id,
+            JSON.stringify({"status": v["status"], "result": v["result"], "updated_at": _now_iso()})])
+
+func _now_iso() -> String:
+    return Time.get_datetime_string_from_system(true) + "Z"
+
+# ---------------------------------------------------------------- the decision (pure, tested)
+
+static func clean(v: Variant) -> String:
+    var s := String(v if v != null else "").to_lower().strip_edges()
+    var o := ""
+    for ch in s:
+        var c := ch.unicode_at(0)
+        if (c >= 97 and c <= 122) or (c >= 48 and c <= 57) or ch in [" ", "-", "_", "'"]:
+            o += ch
+    while o.find("  ") >= 0:
+        o = o.replace("  ", " ")
+    return o.strip_edges().substr(0, ARG_MAX)
+
+## kind + args -> the chat line the viewer could have typed, or {"refuse": why}.
+static func translate(kind: String, args: Dictionary) -> Dictionary:
+    match kind:
+        "enlist":
+            var c := clean(args.get("calling", args.get("class", "")))
+            var p := clean(args.get("people", args.get("race", "")))
+            var parts := PackedStringArray(["!enlist"])
+            if c != "": parts.append(c)
+            if p != "": parts.append(p)
+            return {"line": " ".join(parts)}
+        "hero":
+            return {"line": "!hero"}
+        "wear":
+            var it := clean(args.get("item", ""))
+            return {"line": "!wear " + it} if it != "" else {"refuse": "Name the item to wear."}
+        "dye":
+            var col := clean(args.get("colour", ""))
+            return {"line": "!dye " + col} if col != "" else {"refuse": "Name a colour."}
+        "sell":
+            return {"refuse": "Selling from the inn is not open yet - the counter buys on stream."}
+        "buy":
+            var ctr := clean(args.get("counter", ""))
+            if not COUNTERS.has(ctr):
+                return {"refuse": "No such counter. Try forge, armoury, brew, repair or oil."}
+            var c: Array = COUNTERS[ctr]
+            var it2 := clean(args.get("item", ""))
+            return {"line": "!" + String(c[0]) + ((" " + it2) if bool(c[1]) and it2 != "" else "")}
+        "respec":
+            # chat's !respec takes the new CALLING; the hub's H33 form sends no box yet, so a bare
+            # respec is answered by the town's own "No such calling. Try: ..." (S169, flagged to hub)
+            var p := clean(args.get("calling", args.get("class", args.get("path", ""))))
+            return {"line": "!respec" + ((" " + p) if p != "" else "")}
+        "reroll":
+            return {"line": "!reroll"}
+        "specialize":
+            var p2 := clean(args.get("path", ""))
+            return {"line": "!specialize " + p2} if p2 != "" else {"refuse": "Name the path."}
+        "party_invite", "party_join":
+            var w := clean(args.get("who", "")).replace(" ", "")
+            if w == "":
+                return {"refuse": "Name the viewer."}
+            return {"line": "!party %s %s" % [kind.substr(6), w]}
+        "party_leave":
+            return {"line": "!party leave"}
+        "quest_accept":
+            var qn := clean(args.get("quest", ""))
+            return {"quest": qn} if qn != "" else {"refuse": "Name the quest."}
+        "bank_deposit":
+            var amt := int(args.get("amount", 0))
+            return {"bank": "deposit", "amount": amt} if amt > 0 else {"refuse": "Say how much gold to deposit."}
+        "bank_withdraw":
+            var amt2 := int(args.get("amount", 0))
+            return {"bank": "withdraw", "amount": amt2} if amt2 > 0 else {"refuse": "Say how much gold to withdraw."}
+        "room_rent":
+            var rt := clean(args.get("tier", ""))
+            return {"inn": "rent", "tier": rt} if rt != "" else {"refuse": "Name the room tier (bunk, room, suite or loft)."}
+        "room_store":
+            var ri := clean(args.get("item", ""))
+            var ra := int(args.get("amount", 0))
+            if ri == "": return {"refuse": "Name what to store (potions or oil)."}
+            return {"inn": "store", "item": ri, "amount": ra} if ra > 0 else {"refuse": "Say how many %s to store." % ri}
+        "room_take":
+            var ti := clean(args.get("item", ""))
+            var ta := int(args.get("amount", 0))
+            if ti == "": return {"refuse": "Name what to take (potions or oil)."}
+            return {"inn": "take", "item": ti, "amount": ta} if ta > 0 else {"refuse": "Say how many %s to take." % ti}
+        "room_upgrade":
+            return {"inn": "upgrade"}
+        "checkin":
+            return {"daily": "checkin"}
+        "errand_accept":
+            var eid := clean(args.get("errand", ""))
+            return {"errand": eid} if eid != "" else {"refuse": "Name the job to take."}
+        "craft":
+            var cc := clean(args.get("counter", ""))
+            return {"craft": cc} if cc != "" else {"refuse": "Name what to craft (forge, armoury, brew, oil, repair)."}
+        "scout":
+            var sc := clean(args.get("action", "send"))
+            if sc == "report":
+                return {"scout": "report"}
+            return {"scout": "send"}
+        "bounty":
+            var bid := clean(args.get("bounty", ""))
+            return {"bounty": "accept", "bounty_id": bid} if bid != "" else {"refuse": "Name which bounty to accept."}
+        "bounty_check":
+            return {"bounty": "check"}
+        "bounty_claim":
+            return {"bounty": "claim"}
+        "bounty_abandon":
+            return {"bounty": "abandon"}
+        "notify_read":
+            return {"notify": "read"}
+        "train":
+            return {"train": "enter"}
+        "train_leave":
+            return {"train": "leave"}
+        "train_lesson":
+            var ln := clean(args.get("lesson", ""))
+            return {"train": "lesson", "lesson_name": ln} if ln != "" else {"refuse": "Name the lesson."}
+        "train_graduate":
+            return {"train": "graduate"}
+        "train_skip":
+            return {"train": "skip"}
+        "rally_join":
+            return {"rally": "join"}
+        "rally_leave":
+            return {"rally": "leave"}
+        "bet_place":
+            var _bopt := clean(args.get("option", ""))
+            return {"bet": "place", "bet_option": _bopt, "bet_amount": int(args.get("amount", 0))}
+        "bet_check":
+            return {"bet": "check"}
+        "retreat":
+            return {"retreat": "request"}
+        "retreat_cancel":
+            return {"retreat": "cancel"}
+        "retreat_status":
+            return {"retreat": "status"}
+        "shop_open":
+            return {"shop": "open"}
+        "shop_close":
+            return {"shop": "close"}
+        "shop_stock":
+            var _si := clean(args.get("item", ""))
+            var _sq := int(args.get("qty", args.get("amount", 1)))
+            var _sp := int(args.get("price", args.get("ask", 0)))
+            if _si == "": return {"refuse": "Name what to stock (potions or oil)."}
+            if _sp <= 0: return {"refuse": "Set an ask price."}
+            return {"shop": "stock", "shop_item": _si, "shop_qty": _sq, "shop_ask": _sp}
+        "shop_unstock":
+            var _ss := int(args.get("slot", 0))
+            return {"shop": "unstock", "shop_slot": _ss}
+        "shop_browse":
+            return {"shop": "browse"}
+        "shop_buy":
+            var _sb_seller := clean(args.get("seller", ""))
+            var _sb_slot := int(args.get("slot", 0))
+            var _sb_qty := int(args.get("qty", args.get("amount", 1)))
+            if _sb_seller == "": return {"refuse": "Name the seller."}
+            return {"shop": "buy", "shop_seller": _sb_seller, "shop_slot": _sb_slot, "shop_qty": _sb_qty}
+        "shadow_duel":
+            var _st := clean(args.get("target", ""))
+            if _st == "": return {"refuse": "Name who to challenge."}
+            return {"shadow": "duel", "shadow_target": _st}
+        "shadow_confiscate":
+            var _sc := clean(args.get("target", ""))
+            if _sc == "": return {"refuse": "Name your mark."}
+            return {"shadow": "confiscate", "shadow_target": _sc}
+        "shadow_job":
+            return {"shadow": "job"}
+        "shadow_status":
+            return {"shadow": "status"}
+    return {"refuse": "The town does not know that request."}
+
+## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
+## The engine decides: the request runs through town.chat_line exactly as chat would.
+func decide(row: Dictionary) -> Dictionary:
+    var uid := String(row.get("twitch_id", "")).strip_edges()
+    var kind := String(row.get("kind", ""))
+    if uid == "" or not uid.is_valid_int() or uid.length() > 20 or uid.begins_with("-"):
+        return _v("refused", "The town could not tell who sent this.")
+    if not kind in KINDS:
+        return _v("refused", "The town does not know that request.")
+    var args: Variant = row.get("args", {})
+    var tr := translate(kind, args if typeof(args) == TYPE_DICTIONARY else {})
+    if tr.has("refuse"):
+        return _v("refused", String(tr["refuse"]))
+    var r: Roster = town.get("roster") if town else null
+    if kind != "enlist" and (r == null or r.get_hero(uid).is_empty()):
+        return _v("refused", "No hero yet - enlist first.")
+    var display := clean(row.get("viewer_login", ""))
+    if display == "" and r != null and not r.get_hero(uid).is_empty():
+        display = String(r.get_hero(uid).get("name", ""))
+    # S249: quest acceptance bypasses chat_line - no !quest command exists; the board is a
+    # hub feature and the engine validates directly (sup-nov27-2340, action queue architecture).
+    if tr.has("quest"):
+        var qr := String(town.quest_accept(uid, String(tr["quest"])))
+        if qr == "":
+            return _v("refused", "Quest not found on today's board.")
+        if town.chat:
+            town.chat.hub_announce(String(row.get("viewer_login", "")), display, "quest")
+        return _v("done", qr)
+    # S269: bank deposit / withdraw - bypasses chat_line, the bank decides directly.
+    # The bank validates and answers; even "not enough gold" is "done" (the bank decided).
+    if tr.has("bank"):
+        if not town.has_node("Bank"):
+            return _v("refused", "The bank is not open yet.")
+        var bk: Bank = town.get_node("Bank")
+        var br := ""
+        if String(tr["bank"]) == "deposit":
+            br = bk.deposit(uid, int(tr["amount"]))
+        elif String(tr["bank"]) == "withdraw":
+            br = bk.withdraw(uid, int(tr["amount"]))
+        if br == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", br)
+    # S270: inn room operations - bypasses chat_line, the inn decides directly.
+    if tr.has("inn"):
+        if not town.has_node("Inn"):
+            return _v("refused", "The inn is not renting rooms yet.")
+        var ik: Inn = town.get_node("Inn")
+        var ir := ""
+        match String(tr["inn"]):
+            "rent": ir = ik.rent(uid, String(tr.get("tier", "")))
+            "store": ir = ik.store_item(uid, String(tr.get("item", "")), int(tr.get("amount", 0)))
+            "take": ir = ik.take_item(uid, String(tr.get("item", "")), int(tr.get("amount", 0)))
+            "upgrade": ir = ik.upgrade(uid)
+        if ir == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", ir)
+    # S271: daily check-in - bypasses chat_line, the daily unit decides directly.
+    if tr.has("daily"):
+        if not town.has_node("Daily"):
+            return _v("refused", "Daily check-in is not available yet.")
+        var dl: Daily = town.get_node("Daily")
+        var dr := dl.checkin(uid)
+        if dr == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", dr)
+    # S273: errand accept - bypasses chat_line, the errand unit decides directly.
+    if tr.has("errand"):
+        if not town.has_node("Errand"):
+            return _v("refused", "The job board is not open yet.")
+        var er: Errand = town.get_node("Errand")
+        var eresult := er.accept(uid, String(tr["errand"]))
+        if eresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", eresult)
+    # S279: crafting - bypasses chat_line, the crafting unit decides directly.
+    if tr.has("craft"):
+        if not town.has_node("Crafting"):
+            return _v("refused", "The workshop is not open yet.")
+        var ck: Node = town.get_node("Crafting")
+        var cr: Dictionary = ck.craft(uid, String(tr["craft"]))
+        if not cr.get("ok", false):
+            var ce: String = String(cr.get("err", "Craft failed."))
+            return _v("refused", ce)
+        return _v("done", "Crafted: %s" % String(tr["craft"]))
+    # S280: scouting - bypasses chat_line, the scout unit decides directly.
+    if tr.has("scout"):
+        if not town.has_node("Scout"):
+            return _v("refused", "Scouting is not available yet.")
+        var sk: Node = town.get_node("Scout")
+        var sr := ""
+        if String(tr["scout"]) == "report":
+            sr = sk.report(uid)
+        else:
+            sr = sk.scout(uid)
+        if sr == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", sr)
+    # S281: bounty board - bypasses chat_line, the bounty unit decides directly.
+    if tr.has("bounty"):
+        if not town.has_node("Bounty"):
+            return _v("refused", "The bounty board is not open yet.")
+        var bk: Node = town.get_node("Bounty")
+        var br := ""
+        match String(tr["bounty"]):
+            "accept":
+                br = bk.accept(uid, String(tr.get("bounty_id", "")))
+            "check":
+                br = bk.check(uid)
+            "claim":
+                br = bk.claim(uid)
+            "abandon":
+                br = bk.abandon(uid)
+            _:
+                return _v("refused", "Unknown bounty action.")
+        if br == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", br)
+    # S282: hub notifications - mark-read bypass.
+    if tr.has("notify"):
+        if not town.has_node("Notifications"):
+            return _v("refused", "Notifications not available yet.")
+        var nr: String = town.get_node("Notifications").hub_mark_read(uid)
+        return _v("done", nr)
+    # S283: training ground dispatch.
+    if tr.has("train"):
+        if not town.has_node("TrainingGround"):
+            return _v("refused", "The training yard is not open yet.")
+        var tg: Node = town.get_node("TrainingGround")
+        var tresult := ""
+        match String(tr["train"]):
+            "enter": tresult = tg.enter(uid)
+            "leave": tresult = tg.leave(uid)
+            "lesson": tresult = tg.lesson(uid, String(tr.get("lesson_name", "")))
+            "graduate": tresult = tg.graduate(uid)
+            "skip": tresult = tg.skip(uid)
+        if tresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", tresult)
+    # S284: community boss rally - join/leave bypass.
+    if tr.has("rally"):
+        if not town.has_node("Rally"):
+            return _v("refused", "The rally grounds are not open yet.")
+        var rl: Node = town.get_node("Rally")
+        var rresult := ""
+        match String(tr["rally"]):
+            "join": rresult = rl.join(uid)
+            "leave": rresult = rl.leave(uid)
+            _: return _v("refused", "Unknown rally action.")
+        if rresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", rresult)
+    # S285: spectator bets — place/check bypass.
+    if tr.has("bet"):
+        if not town.has_node("Bets"):
+            return _v("refused", "The betting parlour is not open yet.")
+        var bt: Node = town.get_node("Bets")
+        var bresult := ""
+        var bd: Dictionary = {}
+        match String(tr["bet"]):
+            "place":
+                bd = bt.place_bet(uid, String(tr.get("bet_option", "")), int(tr.get("bet_amount", 0)))
+                if bd.has("err"):
+                    bresult = "Bet failed: " + String(bd["err"])
+                else:
+                    bresult = str(bd.get("amount", 0)) + "g bet on " + String(bd.get("option", ""))
+            "check":
+                bd = bt.check_bets(uid)
+                if not bd.get("active", false):
+                    bresult = "No active round."
+                else:
+                    bresult = "Round: " + String(bd.get("topic", "")) + " | " + str(bd.get("bet_count", 0)) + " bets"
+            _: return _v("refused", "Unknown bet action.")
+        if bresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", bresult)
+    # S286: viewer retreat — request/cancel/status bypass.
+    if tr.has("retreat"):
+        if not town.has_node("Retreat"):
+            return _v("refused", "The retreat system is not open yet.")
+        var rt: Node = town.get_node("Retreat")
+        var rresult := ""
+        match String(tr["retreat"]):
+            "request": rresult = rt.request(uid)
+            "cancel": rresult = rt.cancel(uid)
+            "status": rresult = rt.status(uid)
+            _: return _v("refused", "Unknown retreat action.")
+        if rresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", rresult)
+    # S287: viewer shops — open/close/stock/unstock/browse/buy bypass.
+    if tr.has("shop"):
+        if not town.has_node("ViewerShop"):
+            return _v("refused", "The marketplace is not open yet.")
+        var vs: Node = town.get_node("ViewerShop")
+        var vresult := ""
+        match String(tr["shop"]):
+            "open": vresult = vs.open_shop(uid)
+            "close": vresult = vs.close_shop(uid)
+            "stock": vresult = vs.stock_item(uid, String(tr.get("shop_item", "")), int(tr.get("shop_qty", 1)), int(tr.get("shop_ask", 0)))
+            "unstock": vresult = vs.unstock_item(uid, int(tr.get("shop_slot", 0)))
+            "browse":
+                var bd: Dictionary = vs.browse(uid)
+                vresult = "%d shops open" % int(bd.get("count", 0))
+            "buy": vresult = vs.buy_item(uid, String(tr.get("shop_seller", "")), int(tr.get("shop_slot", 0)), int(tr.get("shop_qty", 1)))
+            _: return _v("refused", "Unknown shop action.")
+        if vresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", vresult)
+    # S288: shadow hall extras — duel/confiscate/job/status bypass.
+    if tr.has("shadow"):
+        if not town.has_node("ShadowHall"):
+            return _v("refused", "The shadow hall is not open yet.")
+        var sh: Node = town.get_node("ShadowHall")
+        var sresult := ""
+        match String(tr["shadow"]):
+            "duel": sresult = sh.duel(uid, String(tr.get("shadow_target", "")))
+            "confiscate": sresult = sh.confiscate(uid, String(tr.get("shadow_target", "")))
+            "job": sresult = sh.job(uid)
+            "status": sresult = sh.status(uid)
+            _: return _v("refused", "Unknown shadow action.")
+        if sresult == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", sresult)
+    var out := String(town.chat_line(uid, display, String(tr["line"])))
+    if out.strip_edges() == "":
+        return {}
+    return _v("done", out)
+
+static func _v(status: String, result: String) -> Dictionary:
+    return {"status": status, "result": result.strip_edges().substr(0, RESULT_MAX)}

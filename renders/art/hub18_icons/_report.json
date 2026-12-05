@@ -1,0 +1,66 @@
+{
+ "retreat_horn": {
+  "name": "Retreat: Horn Sounded",
+  "group": "retreat",
+  "rarity": "common",
+  "opaque": 0.182,
+  "span": 0.676,
+  "subject_frac": 0.082
+ },
+ "retreat_rout": {
+  "name": "Retreat: Rout",
+  "group": "retreat",
+  "rarity": "common",
+  "opaque": 0.137,
+  "span": 0.793,
+  "subject_frac": 0.079
+ },
+ "retreat_rearguard": {
+  "name": "Retreat: Rearguard",
+  "group": "retreat",
+  "rarity": "uncommon",
+  "opaque": 0.205,
+  "span": 0.727,
+  "subject_frac": 0.148
+ },
+ "retreat_safe": {
+  "name": "Retreat: Safe Behind the Gate",
+  "group": "retreat",
+  "rarity": "rare",
+  "opaque": 0.385,
+  "span": 0.793,
+  "subject_frac": 0.324
+ },
+ "shadow_hall_1": {
+  "name": "Shadow Hall: Back Room",
+  "group": "shadow",
+  "rarity": "common",
+  "opaque": 0.202,
+  "span": 0.637,
+  "subject_frac": 0.099
+ },
+ "shadow_hall_2": {
+  "name": "Shadow Hall: Hooded Lamp",
+  "group": "shadow",
+  "rarity": "uncommon",
+  "opaque": 0.206,
+  "span": 0.637,
+  "subject_frac": 0.084
+ },
+ "shadow_hall_3": {
+  "name": "Shadow Hall: Strongbox",
+  "group": "shadow",
+  "rarity": "rare",
+  "opaque": 0.217,
+  "span": 0.637,
+  "subject_frac": 0.143
+ },
+ "shadow_job": {
+  "name": "Shadow Hall: Posted Job",
+  "group": "shadow",
+  "rarity": "uncommon",
+  "opaque": 0.253,
+  "span": 0.656,
+  "subject_frac": 0.142
+ }
+}

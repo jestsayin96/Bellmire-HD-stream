@@ -27155,7 +27155,16 @@
     "result_alt2": ["{option} wins the round. The pot is {total} gold.", "The clerk calls it: {option}.", "{option} came in. Winners, see the clerk."],
     "payout_alt2": ["You win {gold} gold.", "{gold} gold for a good call.", "The clerk pays {gold} gold. Well bet."],
     "lost_alt2": ["Your side lost. {gold} gold gone.", "The clerk keeps {gold} gold of yours.", "Not your round. {gold} gold lost."],
-    "timeout_alt2": ["The round lapsed. Stakes go back.", "The clerk returns every stake. No result.", "Nothing was settled. Your gold is returned."]
+    "timeout_alt2": ["The round lapsed. Stakes go back.", "The clerk returns every stake. No result.", "Nothing was settled. Your gold is returned."],
+    "open_alt3": ["Wagers wanted. {topic}.", "The clerk opens the book on {topic}.", "Name your side. {topic}.", "The book is open. {topic}."],
+    "placed_alt3": ["The clerk writes it down: {option}, {amount} gold.", "You stand on {option} with {amount} gold.", "{amount} gold taken. {option}."],
+    "closing_alt3": ["The book closes shortly.", "Time is short. Place your bets.", "The clerk reaches for the ledger. Last wagers."],
+    "result_alt3": ["The book is shut. {option} wins.", "{option} wins. The pot was {total} gold.", "The result stands: {option}."],
+    "payout_alt3": ["The clerk counts out {gold} gold to you.", "You backed well. {gold} gold.", "{gold} gold is yours."],
+    "lost_alt3": ["Wrong side. {gold} gold gone.", "The book took your {gold} gold.", "Better luck next book. {gold} gold lost."],
+    "house_alt3": ["The book gives the town {gold} gold.", "{gold} gold stays with the town."],
+    "no_winner_alt3": ["{option} had no backers. The town keeps the pot.", "Nobody bet on {option}. The pot stays with the town."],
+    "timeout_alt3": ["The round ran out. Stakes are returned.", "No result. The clerk hands back your gold.", "The book lapsed. Your stake comes back."]
   },
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "retreat_lines": {
@@ -27265,7 +27274,12 @@
     "listed_alt2": ["{name} lists {item} at {gold} gold.", "On offer: {item}, {gold} gold.", "{item} goes up for {gold} gold."],
     "sold_alt2": ["{item} goes to {name} for {gold} gold.", "{name} pays {gold} gold for {item}.", "A sale: {item} to {name}."],
     "sold_seller_alt2": ["{name} bought your {item}. {gold} gold is yours.", "Your {item} found a buyer: {name}. {gold} gold.", "{item} sold to {name}. {gold} gold waits."],
-    "crier_alt3": ["Walk the street. Stalls are open.", "Buy from a hero today. Prices are fair.", "The street has stalls. Have a look.", "Owners set prices. The town takes a cut."]
+    "crier_alt3": ["Walk the street. Stalls are open.", "Buy from a hero today. Prices are fair.", "The street has stalls. Have a look.", "Owners set prices. The town takes a cut."],
+    "open_alt3": ["{name} unfolds a table. Stall's open.", "{name} has goods out. Come and look.", "Open for trade: {name}."],
+    "closed_alt3": ["{name} covers the table. Closed.", "{name} calls it a day. Stall's shut.", "No more trade at {name}'s today."],
+    "listed_alt3": ["{item} on the table. {gold} gold.", "{name} asks {gold} gold for {item}.", "Up for sale: {item}, {gold} gold."],
+    "sold_alt3": ["{name} carries off {item}. {gold} gold paid.", "{item} changes hands. {name} pays {gold} gold.", "Done. {name} has the {item}."],
+    "sold_seller_alt3": ["Sale made: {item} to {name}. {gold} gold waits.", "{name} paid {gold} gold for your {item}.", "Your {item} is gone. {gold} gold is at the stall."]
   },
   "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
   "town_scaffolds": {
@@ -27399,7 +27413,10 @@
       "lose_alt": ["{name} falls to {target}. {gold} gold goes over.", "{target} wins. {name} pays {gold} gold.", "{name} is put down by {target}. {gold} gold lost."],
       "challenge_alt2": ["{name} calls {target} out. The yard watches.", "{name} and {target} face off. Coins on the table.", "{target} is named. {name} draws."],
       "win_alt2": ["{name} wins the duel. {target} pays {gold} gold.", "{target} is beaten. {gold} gold goes to {name}.", "{name} is quicker. {gold} gold changes hands."],
-      "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."]
+      "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."],
+      "challenge_alt3": ["{name} calls out {target}. Nobody leaves the yard.", "{target} is named. {name} sets down a stake.", "{name} and {target} square up. The Hall makes room."],
+      "win_alt3": ["{name} wins and {target} pays {gold} gold.", "{target} yields. {name} takes {gold} gold.", "One clean cut. {gold} gold goes to {name}."],
+      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."]
     },
     "confiscate": {
       "ok": [
@@ -27415,7 +27432,9 @@
       "ok_alt": ["{name} takes {gold} gold from {target}. Clean work.", "{target} never feels it. {name} is {gold} gold up.", "A quick hand. {name} has {gold} gold of {target}'s."],
       "caught_alt": ["{name} is seized with {target}'s purse. Off to the cells.", "{target} shouts. {name} is taken.", "{name} is caught at it. Irons."],
       "ok_alt2": ["{name} takes {gold} gold from {target} and walks on.", "{target} feels nothing. {name} has {gold} gold.", "A slow hand. {name} lifts {gold} gold."],
-      "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."]
+      "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."],
+      "ok_alt3": ["{name} slips {gold} gold from {target}. No one looks up.", "{target} walks on lighter. {name} has {gold} gold.", "A brush in the crowd. {name} is {gold} gold up."],
+      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."]
     },
     "jobs": {
       "smuggling": [
@@ -27441,7 +27460,11 @@
       "extortion_alt": ["A stallholder pays the Hall. {name} carries {gold} gold home.", "{name} makes a call. It pays {gold} gold."],
       "extortion_alt2": ["{name} leans on a baker. The Hall gets {gold} gold.", "A quiet word, a full purse. {name} carries {gold} gold to the Hall.", "A tavern keeper pays {name} {gold} gold and says nothing."],
       "forgery_alt2": ["{name} passes a false deed. {gold} gold.", "A pardon with a borrowed seal. {name} is paid {gold} gold.", "{name} inks a tally that never was. {gold} gold."],
-      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."]
+      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."],
+      "smuggling_alt3": ["A crate marked flour is not flour. {name} is paid {gold} gold.", "{name} walks a mule through the postern. {gold} gold.", "Casks cross the ford by night. {name} takes {gold} gold."],
+      "sabotage_alt3": ["A bridge plank is sawn half through. {name} is paid {gold} gold.", "A lamp is left dry on the stair. {name} collects {gold} gold.", "A gate pin goes missing. {name} is paid {gold} gold."],
+      "extortion_alt3": ["{name} stands in a doorway. The tailor pays {gold} gold.", "A butcher counts out {gold} gold for {name}. No words.", "The Hall's friend calls. {name} leaves with {gold} gold."],
+      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",
@@ -27607,5 +27630,6 @@
   "_note_c376": "C-376 (4 Dec 2026, CT): _alt2 banks (3-4 lines each) for the thinnest dead-data pools, same tokens as the base pool. bet_lines house, no_winner; rally_lines no_one; retreat_lines paid, called, home, cancelled; stall_lines crier; shadow_extras_lines jobs smuggling, sabotage, extortion, forgery. Plain declaratives, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
   "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load.",
   "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up.",
-  "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays."
+  "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays.",
+  "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays."
 }

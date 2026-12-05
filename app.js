@@ -5378,6 +5378,9 @@ let hubQueueEnlist = null;
 // Set by the My Room module (H110): files an `errand_accept` REQUEST in the hub queue.
 // Returns false at once when the viewer has no hub session or the desk is not open.
 let errandQueueAccept = null;
+// H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
+let hubRallyJoin = null;
+let hubRallyLeave = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -8749,10 +8752,12 @@ function finderOpen(r) {
     const card = el("div", "rally-card");
     card.append(el("h3", "room-h", RALLY_TEXT.title || "Rally"));
     card.append(el("p", "note", RALLY_TEXT.intro || "When a great beast comes for the town, everyone stands together."));
-    const rallyName = town.rally_name ? clean(String(town.rally_name), 60) : null;
-    const rallyHealth = town.rally_health != null ? Number(town.rally_health) : null;
-    const rallyTime = town.rally_time ? clean(String(town.rally_time), 30) : null;
-    const rallyStatus = town.rally_status ? clean(String(town.rally_status), 20) : null;
+    // H143: read actual rally.gd snapshot fields (rally_boss, rally_hp/rally_hp_max, rally_active, rally_participants)
+    const rallyName = town.rally_boss ? clean(String(town.rally_boss), 60) : null;
+    const rallyHealth = (town.rally_hp != null && town.rally_hp_max > 0) ? Math.round((Number(town.rally_hp) / Number(town.rally_hp_max)) * 100) : null;
+    const rallyTimeSec = town.rally_time != null ? Number(town.rally_time) : null;
+    const rallyTime = rallyTimeSec != null ? (Math.floor(rallyTimeSec / 60) + ":" + (rallyTimeSec % 60 < 10 ? "0" : "") + (rallyTimeSec % 60)) : null;
+    const rallyStatus = town.rally_active === true ? "open" : (town.rally_active === false ? "idle" : null);
     if (!rallyName && !rallyStatus) {
       card.append(el("p", "note", RALLY_TEXT.unpublished || "The rally has not reported in yet."));
       rallyRoot.append(card);
@@ -8783,12 +8788,12 @@ function finderOpen(r) {
     }
     if (rallyTime) card.append(el("p", "rally-time", (RALLY_TEXT.time_left || "Time left: {time}").replace("{time}", rallyTime)));
     // Participant count
-    const rallied = town.rally_count != null ? Number(town.rally_count) : null;
+    const rallied = town.rally_participants != null ? Number(town.rally_participants) : null; // H143: rally_count → rally_participants
     if (rallied != null) card.append(el("p", "rally-count", (RALLY_TEXT.rallied || "{n} standing in the rally").replace("{n}", String(rallied))));
     // Viewer's own status
     const h = myHeroRow();
     if (h) {
-      const myIn = !!h.rally_joined;
+      const myIn = !!h.rally_in; // H143: rally_joined → rally_in
       const myBlows = h.rally_blows != null ? Number(h.rally_blows) : 0;
       card.append(el("p", myIn ? "rally-in" : "rally-out", myIn ? (RALLY_TEXT.you_in || "You are in the rally.") : (RALLY_TEXT.you_out || "You have not joined the rally.")));
       if (myIn && myBlows > 0) card.append(el("p", "rally-blows", (RALLY_TEXT.your_part || "Your blows: {n}").replace("{n}", String(myBlows))));

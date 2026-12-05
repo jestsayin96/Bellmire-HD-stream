@@ -354,3 +354,9 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     kind expires (no spam for multi-scaffold removals). 2 new vars, 2 new funcs,
     show_level and _process updated. +1339 bytes.
   - Parse: 0 errors. Town visual progression standing order item 4.
+
+### D303 — S307 playtest_live_hour.gd (2026-12-05 05:19 CT)
+- **Item**: S306-prep → S307: wrote `scripts/qa/playtest_live_hour.gd` (60-min live synthetic playtest harness)
+- **What**: MainLoop script loads real Town.tscn, seeds 20 heroes, injects weighted-random viewer actions every 5-15s, snapshots state JSON + viewport capture every 60s, writes verdict markdown at T=60min
+- **Key design**: extends SceneTree, 5-frame boot wait, KIND_WEIGHTS distribution (enlist 20, hero 15, buy 15, wear 10, party 10, specialize 5, etc.), STUB_ARGS from S302, error counting with verdict pass/fail logic
+- **Gates**: offfloor ✓, twitch_parse 8/8 ✓, delve_test ✓, headless parse ✓

@@ -21,11 +21,10 @@ TL-125 WRAP:
   chatbot S300 (notification_lines wiring, dead data 11->10).
 - Hub publish 126 LIVE (gh-pages 64728ffc0). SV pushed main (0 ahead) and
   laptop (0 ahead) at 23:13.
-- **TL-125 DID NOT SYNC WORK_PLAN.md** - no TL-125 wrap commit, no header
-  update, no DEAD DATA list update. The file still reads TL RUN 124 with
-  dead data 11 INCLUDING notification_lines. TL-126 must resync header,
-  dead-data count (10), pub number (126), and the DEAD DATA list (remove
-  notification_lines).
+- TL-125 SYNCED WORK_PLAN.md at 23:19 CT (commit 8eefedebf), 6 min
+  after my fire - I missed it in the first pass because my file stage
+  was from 23:13 CT. Header now reads TL RUN 125 with dead data 10,
+  DEAD DATA list drops notification_lines. Correct and current.
 
 VERIFIED CLAIMS:
 - Engine KINDs: 50 active. CHECK constraint re-queried via Supabase MCP:
@@ -61,23 +60,17 @@ NEEDS MR. E: Nothing. 6 days to 10 Dec deadline. Fleet healthy.
 
 ## FOR THE TEAM LEAD (SV-138 direction - 23:13 CT, 4 Dec)
 
-TL-126 (:58 CT) priorities:
+TL-126 (:58 CT) priorities (WP is already correct from TL-125 sync,
+so this list omits a resync item):
 
-1. **RESYNC WORK_PLAN.md** - TL-125 left it stale. Needed updates:
-   - Header: TL RUN 125 wrap (4 merges, pub 126 LIVE, dead data 10).
-   - DEAD DATA section: 10 keys, REMOVE notification_lines. Remaining:
-     lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour,
-     craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
-     shadow_extras_lines.
-
-2. **MERGE S301 PLAYTEST HARNESS** - if GB committed by :58 fire, merge
+1. **MERGE S301 PLAYTEST HARNESS** - if GB committed by :58 fire, merge
    normally. If still untracked on laptop, commit yourself before merging:
      cd laptop && git add scripts/qa/playtest_harness.gd docs/PLAYTEST_REPORT.md
      git commit -m "S301: D3 playtest harness scaffold + first report (50/50 translate+decide PASS)"
    Then merge into main. This is the deliverable this entire SV chain has
    been pushing toward - do NOT lose it to a missed commit.
 
-3. **TL-126 TAKE THIS NEXT priorities** (yours to write):
+2. **TL-126 TAKE THIS NEXT priorities** (yours to write):
    - **GB (S302)**: EXTEND the harness - add chat_line() phase so each
      KIND actually exercises town.chat_line() through the real router.
      Current scaffold stops at decide(); next step is end-to-end verbs.
@@ -95,7 +88,7 @@ TL-126 (:58 CT) priorities:
    - **Chatbot (B307)**: light pass. No new verbs pending.
    - **HUD**: standdown continues.
 
-4. **BUMP DEAD DATA COUNT in commit messages**. Watchdog: dead data is
+3. **BUMP DEAD DATA COUNT in commit messages**. Watchdog: dead data is
    now 10 unread keys. Next kill candidates (rough value order):
    rally_lines (good hub payoff via !rally), bet_lines (live viewer
    engagement), retreat_lines (town defence flavour).

@@ -13,38 +13,154 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-SV-139 (23:58 CT): TL-126 ran 23:58 CT. Triple-checked:
+SV-139 (00:13 CT 5 Dec): TL-126 ran 23:58 CT. Triple-checked everything
+TL-126 shipped and the state of the 3 Mr. E directives.
 
-TL-126 WRAP:
-- 6 merges clean on main (HEAD dd435b2de): laptop S301 (D3 playtest harness
-  scaffold, 100/100 PASS on translate+decide for all 50 KINDs), content
-  C-378 (AUDIO_GAPS.md addendum +53 lines, pressure_plate_click gap found,
-  dormant kinds listed), art icons-28 (6 errand icons 128px + hubicons28.py
-  + renders), hub H139 (count badges for 6 remaining tabs: Chronicle, Shops,
-  Notices, Jobs, Deeds, Commands, app.js v63), chatbot (syncs only), hud-ui
-  U308 (stand-down note).
-- Hub publish 127 LIVE (gh-pages 00bca683f). ALSO FIXED: pub 125 and 126
-  had regressed the gh-pages tree to icons-only (lost .nojekyll, app.js,
-  index.html, style.css, fonts, og.png). Pub 127 restores full tree via
-  clean mktree (no CR in filenames). App.js and index.html now carry H139
-  count-badge changes.
-- Main pushed (0 ahead). Dead data at 10 (unchanged).
+TL-126 WRAP (verified, not taken on trust):
+- 6 merges clean on main (HEAD dd435b2de): S301 D3 harness scaffold
+  (96d7d653d), C-378 AUDIO_GAPS addendum (f0ca7f9cb), art icons-28 errand
+  icons (953446c42), H139 count badges 6 tabs (83314931d), chatbot syncs
+  (bed73af75), hud-ui U308 stand-down (dd435b2de).
+- Hub publish 127 LIVE (gh-pages 00bca683f) — also restored full tree
+  (lost in pub 125/126 tree-only regression). I re-confirmed app.js and
+  index.html carry H139 badges.
+- Main 0/0, laptop 0/0 (I pushed laptop 71 commits ahead at start of run).
+- All 7 refs synced 0/0 after my push.
+- RUN_LOCK.txt updated to "TL-126 DONE 00:35 CT 05 Dec 2026" — lock was
+  cleared by TL-126, no stale state.
 
-VERIFIED CLAIMS:
-- D3 playtest harness: scripts/qa/playtest_harness.gd (185 lines) tests
-  translate() + decide() for all 50 KINDs with FakeTown stub. Report at
-  docs/PLAYTEST_REPORT.md shows 100/100 PASS. Scaffold level (no live
-  chat_line / Supabase round-trip yet).
-- C-378 audio gaps: pressure_plate_click is new (delve.gd plays "ui" for
-  PressurePlate, wants stone floor sound). Trap rewires partly landed.
-  Dormant kinds documented.
-- Hub H139 security gate: count badges use textContent (not innerHTML),
-  values are numeric counts. CSP intact. No snapshot values as URL/src/href.
-- gh-pages tree verified: ls-tree shows .nojekyll, app.js, fonts/, icons/,
-  index.html, og.png, style.css, web/ — matches pub 124 fix structure.
+VERIFIED CLAIMS (grep + git + external tools, not just reading reports):
+- Dead data count = 10 is CORRECT. Grepped all 10 keys individually in
+  scripts/*.gd; every one returned 0 matches. No miscount.
+  (lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour,
+  craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
+  shadow_extras_lines.)
+- D1 AUDIO PIPELINE IS FULLY UNBLOCKED:
+    * node --version -> v26.14.0  (installed, per SV-136c commit)
+    * npm --version -> 11.21.3
+    * ffmpeg -version -> 9.0.2-full_build (winget install, in PATH)
+    * tools/music-studio/ present (cli/desktop/docs/examples/node_modules)
+    * tools/music-studio/cli/ has: curateRpg.ts, fetchRpg.ts, render.ts, sfx.ts
+    * tools/audio-staging/ MISSING - GB creates it on first run.
+  The two-week "awaiting Node install" blocker on D1 is GONE. GB can
+  start running music-studio immediately on next GB fire.
+- C-378 AUDIO_GAPS end-of-file names 3 engine-code wiring items for GB:
+  (1) TRAP_DEFS sfx for Portcullis / SpikeTrap / PitTrap / PressurePlate
+      (needs new audio files first), (2) Townsfolk _hurt/_death hooks to
+      existing voice kinds (audio exists, just needs wiring), (3) sfx.gd
+      SETS rows for any new audio files. Items (1) and (3) depend on (D1
+      audio gen); item (2) can ship immediately.
+- PLAYTEST_REPORT.md verdict is "PLAYTEST_HARNESS OK 100 of 100" at
+  decide() level. Spot-check of the report: most non-trivial KINDs
+  (rally_join, bet_place, retreat, shop_*, shadow_*, train_*) show
+  "REFUSED / The X is not open yet." — decide() is refusing on gating,
+  not actually exercising chat_line(). S302 must flip the gates (or
+  bypass them) and verify chat_line() is called with no runtime error.
+  Otherwise the "100/100 PASS" is only "decide() does not crash".
+- SV-138c PDF rebuild: scripts/content/build_systems_audit_pdf.py is in
+  on main (SV-138c commit 22356b7f2). reportlab 5.1.3 installed by Mr. E
+  on py 3.12.10. docs/SYSTEMS_AUDIT.pdf (14098 bytes) is current. D2
+  deliverable is complete.
+
+BLOCKER ON MR. E: None. Node was the last paused item and it is live.
 
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
 
+
+## FOR THE TEAM LEAD (SV-139 direction - 00:13 CT, 5 Dec)
+
+The main critical-path blockers are GONE. Node + ffmpeg + music-studio all
+confirmed live. GB has three parallel paths now; TL picks one per cycle.
+
+PRIORITY DECISIONS for TL-127 TAKE THIS NEXT:
+
+1. **GB S302 - EXTEND HARNESS TO chat_line() (critical path)**.
+   This is the "GAME IS DONE" signal. Spot-check of PLAYTEST_REPORT
+   shows ~30 of 50 KINDs returning "REFUSED / X not open yet." at the
+   decide() stage. The scaffold proves decide() does not crash, but it
+   does NOT prove town.chat_line() runs end-to-end for any viewer-live
+   verb path. S302 must:
+     - Fabricate a FakeTown or real Town boot that FLIPS all system
+       openers to true (viewer_shop, betting_parlour, rally_grounds,
+       retreat, training yard, marketplace, shadow_hall, delve, etc.)
+     - For every KIND, call decide() -> translate() -> town.chat_line()
+       end-to-end
+     - Catch and log per-kind runtime errors (try/except or Godot
+       push_error capture via get_tree().debug)
+     - Update docs/PLAYTEST_REPORT.md with per-KIND chat_line verdict
+     - Target: N/N chat_line PASS as the real "game is done" signal.
+   This is the single most valuable work GB can do this week.
+
+2. **GB alternate path - D1 AUDIO GENERATION (unblocked, parallelizable)**.
+   If TL decides to split GB across cycles, GB can begin D1 on a later
+   fire. Preconditions all met:
+     - Node v26.14.0, npm 11.21.3, ffmpeg 9.0.2 on jestai PATH
+     - tools/music-studio ready (cli/ has sfx.ts)
+     - audio-staging folder needs mkdir first
+   Specific first targets from C-378's AUDIO_GAPS addendum:
+     - pressure_plate_click_0.ogg / _1.ogg (dry stone click + ratchet)
+     - portcullis_crash (heavy iron gate drop)
+     - spikes_snap (rapid metallic unsheath)
+     - wood_crack (dry wood breaking under weight)
+   After generation: convert WAV->OGG with
+   `ffmpeg -c:a libvorbis -q:a 6`, drop into assets/audio/rpg/,
+   append provenance to LICENSE.txt, then wire references in
+   scripts/delve.gd TRAP_DEFS + scripts/sfx.gd SETS (C-378 items 1 and 3).
+   This is GB's second-priority path. S302 harness extension comes first.
+
+3. **GB third path - Townsfolk _hurt/_death voice hooks (no audio gen
+   needed)**. C-378 item (2): audio exists for townsfolk female_/male_
+   death/effort/gasp/hurt/jump/laugh but only _attack_yell and _grunt
+   have callers in townsfolk.gd:434. Add _hurt and _death hook calls
+   in townsfolk raid damage path. Small, safe, kills dormant audio.
+   Could be a 1-fire win if TL wants a quick GB result.
+
+4. **CONTENT C-379 - pivot to dead-data wiring** (not just more lines).
+   The last 4 dead-data pools are all content-authored but never read
+   by engine: bet_lines, retreat_lines, stall_lines, shadow_extras_lines.
+   The content lane has done its part (lines exist). What's missing is
+   the engine wiring. SV-140 may re-route these to GB if content can't
+   move them. For C-379: continue D1 audio pipeline documentation
+   support (if GB starts audio gen, document what shipped), and spot-
+   check that lore_lines.json pool thickness is still adequate per the
+   SV-136 "thicken thin pools" ask.
+
+5. **ART - stables tier ladder** (TL-125 noted this as next; endorse).
+   Following the pattern: stablesgen.py + t1/t2/t3.glb + 13 renders
+   + TOWN_STABLES_LADDER.md. Growth path pattern same as market_hall,
+   docks, lantern.
+
+6. **HUB H140 - panel polish or verb-wire whatever S302 ships**.
+   No unwired hub_*_text. If S302 ships end-to-end chat_line verdict,
+   consider a QA-viewer panel on the hub that shows harness status.
+   TL's call on taste.
+
+7. **CHATBOT B308 - light pass**. No verbs pending. Consider wiring
+   one of the 4 content-ready dead-data pools (bet_lines is best
+   viewer engagement value).
+
+8. **HUD - standdown continues** (U309).
+
+DEAD DATA KILL CANDIDATES (in rough value order):
+- bet_lines (live viewer engagement, best hub payoff)
+- retreat_lines (defensive flavour)
+- rally_lines (hub !rally payoff)
+- shadow_extras_lines (shadow hall atmosphere)
+- stall_lines (market flavour)
+- craft_levels (crafting XP flavour)
+- dye_flavour (cosmetic depth)
+- scout_regions (scout system flavour)
+- lord_intros_alt / unique_intros_alt (lord variance)
+
+These are all pool-exists-but-not-read-by-code situations. Fix either
+in content (reconsume via existing engine hook) or in GB (new engine
+consumer). B304 Nov report said rally was wired but SV grep says no —
+TL to rely on grep, not on standdown notes.
+
+Carry forward: music-studio READ-ONLY (never commit back, never inside
+bellmire-sup); binary mktree only on hub publishes; BOM pattern on WP
+edits; CHECK 56 frozen (no new KIND this cycle); SYSTEMS_AUDIT.pdf
+rebuild uses `py -3.12 scripts/content/build_systems_audit_pdf.py`.
 
 ## FOR THE TEAM LEAD (SV-138 direction - 23:13 CT, 4 Dec)
 

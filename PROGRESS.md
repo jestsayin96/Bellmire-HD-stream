@@ -1,3 +1,9 @@
+## C-387 (CONTENT, 5 Dec 2026, ~09:35 CT) - dye_flavour._alt extended
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered only 30 of 282 dyes).
+**Added (lore_lines.json, additive, 30 lines):** dye_flavour._alt for blood, pitch, dusk, fog, verdigris, saffron, clay, lichen, storm, candle, garnet, pine, tin, murk, harlred, scarglass, carp, bell, chronicle, mourning, oilskin, cider, forge, snow, peat, woad, madder, tallow, thaw, rot. Plus `_note_c387`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Hub dye swatch can use dye_flavour[key] or dye_flavour._alt[key]. Dead data stays 8.
+
 ## C-386 (CONTENT, 5 Dec 2026 08:4x CT) - scout_regions _alt2 banks
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (only dead-data family with no _alt2; sent/back had one base line plus 3 alts each).
 **Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt2 and back_alt2, 3 lines each, all 8 regions. Plus top-level `_note_c386`.

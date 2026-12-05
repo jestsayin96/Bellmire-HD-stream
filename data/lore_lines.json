@@ -26939,6 +26939,7 @@
     "fallen_alt": ["{name} is dead. The wall held.", "{name} falls at the gate. Good work.", "The beast is down. Share the spoils."],
     "lapsed_alt": ["{name} turned and left. Nothing was settled.", "{name} is gone, and still whole.", "The beast withdrew. The rally is spent."],
     "no_one_alt": ["The bell rang and no one came. {name} left.", "{name} found an empty gate and went away."],
+    "no_one_alt2": ["The gate stood empty. {name} went back into the dark.", "No one came to the bell. {name} left.", "{name} waited at the wall. Nobody stood. It turned away."],
     "strike_alt": ["{hero} swings at {name}.", "{hero} drives a blow home.", "{hero} holds the line and cuts.", "{hero} lands a clean hit on {name}."],
     "top_alt": ["{hero} dealt the most blows.", "{hero} was first in the fight.", "Most blows struck: {hero}."],
     "reward_alt": ["The town pays {gold} gold to those who fought.", "{gold} gold for each blow struck.", "Your share of the fight is {gold} gold."]
@@ -27013,7 +27014,9 @@
     "payout_alt": ["{gold} gold is yours.", "You backed well. {gold} gold.", "The clerk counts out {gold} gold."],
     "lost_alt": ["Wrong side. {gold} gold gone.", "The clerk takes your {gold} gold.", "You lose {gold} gold. Try again."],
     "house_alt": ["{gold} gold stays with the town.", "The town takes {gold} gold from the book."],
+    "house_alt2": ["The book pays the town {gold} gold.", "{gold} gold of the pot goes to the town.", "The town's share is {gold} gold."],
     "no_winner_alt": ["Nobody bet on {option}. The town keeps the pot.", "{option} won with no backers. The pot stays here."],
+    "no_winner_alt2": ["{option} won and nobody had it. The town takes the pot.", "Not one bet on {option}. The pot goes to the town.", "{option} came in unbacked. The town keeps the stakes."],
     "timeout_alt": ["The book ran out. Stakes go back.", "No result came. Every stake is returned.", "The clerk gives the gold back. No result."]
   },
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
@@ -27052,8 +27055,12 @@
       "cancel_ok": "Retreat cancelled. The gold is not refunded."
     },
     "paid_alt": ["{name} hands over {gold} gold. The party will go back.", "The captain takes {gold} gold from {name}. Turn back.", "{gold} gold paid. The party leaves after this floor."],
+    "paid_alt2": ["{name} hands over {gold} gold. The party turns back.", "The captain takes {gold} gold from {name}. Back after this floor.", "{gold} gold paid. {name} has called the retreat."],
     "called_alt": ["The horn blows. The party pulls back.", "{name} calls it. Back to the surface.", "The party turns for the gate."],
+    "called_alt2": ["The horn blows. The party goes up.", "{name} calls it. The party breaks off.", "The captain turns the party round."],
     "home_alt": ["The party is through the gate.", "Home again, tired and alive.", "The band is back inside the walls."],
+    "home_alt2": ["The party is through the gate.", "They are home, and most of them are whole.", "The band is back inside the walls."],
+    "cancelled_alt2": ["{name} stays in. The fee is not returned.", "The retreat is called off. The fee is kept.", "{name} waves it off. The captain keeps the gold."],
     "cancelled_alt": ["{name} stays in. The fee is kept.", "The retreat is off. The gold is not returned.", "{name} thinks better of it. No refund."]
   },
   "stall_lines": {
@@ -27109,6 +27116,7 @@
     "listed_alt": ["{name} puts {item} up at {gold} gold.", "New on the shelf: {item}, {gold} gold.", "{item} for sale. {gold} gold."],
     "sold_alt": ["{name} takes {item} at {gold} gold.", "{item} is bought by {name}. {gold} gold.", "Sold to {name}: {item}."],
     "sold_seller_alt": ["{name} took your {item}. {gold} gold.", "Your {item} is sold. {gold} gold waits for you.", "{item} went to {name} for {gold} gold."],
+    "crier_alt2": ["Stalls open on the street. Come and see.", "Heroes sell what they found. Prices are theirs.", "Look along the street. There is a stall for most things.", "Fair trade among neighbours. The town takes its cut."],
     "crier_alt": ["Stalls are open. Buy from a neighbour.", "Heroes sell to heroes. Walk the street.", "The owner sets the price. Fair is fair.", "The town takes its share. The owner keeps the rest."]
   },
   "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
@@ -27273,8 +27281,12 @@
         "{name} writes a letter nobody wrote. {gold} gold."
       ],
       "smuggling_alt": ["{name} gets a load past the watch. {gold} gold.", "A sealed crate crosses the gate. {name} is paid {gold} gold."],
+      "smuggling_alt2": ["A false-bottomed cart rolls through. {name} is paid {gold} gold.", "{name} slips a bale past the watch. {gold} gold.", "Sacks change hands at the back gate. {name} takes {gold} gold."],
       "sabotage_alt": ["A wheel comes off a cart. {name} is paid {gold} gold.", "A lock is jammed overnight. {name} collects {gold} gold."],
+      "sabotage_alt2": ["A well rope frays overnight. {name} is paid {gold} gold.", "A barrel is holed in the cellar. {name} collects {gold} gold.", "A cart is loosed on the hill. {name} is paid {gold} gold."],
       "extortion_alt": ["A stallholder pays the Hall. {name} carries {gold} gold home.", "{name} makes a call. It pays {gold} gold."],
+      "extortion_alt2": ["{name} leans on a baker. The Hall gets {gold} gold.", "A quiet word, a full purse. {name} carries {gold} gold to the Hall.", "A tavern keeper pays {name} {gold} gold and says nothing."],
+      "forgery_alt2": ["{name} passes a false deed. {gold} gold.", "A pardon with a borrowed seal. {name} is paid {gold} gold.", "{name} inks a tally that never was. {gold} gold."],
       "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."]
     },
     "replies": {
@@ -27437,5 +27449,6 @@
   "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
   "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does.",
   "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
-  "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file."
+  "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file.",
+  "_note_c376": "C-376 (4 Dec 2026, CT): _alt2 banks (3-4 lines each) for the thinnest dead-data pools, same tokens as the base pool. bet_lines house, no_winner; rally_lines no_one; retreat_lines paid, called, home, cancelled; stall_lines crier; shadow_extras_lines jobs smuggling, sabotage, extortion, forgery. Plain declaratives, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. No new data file."
 }

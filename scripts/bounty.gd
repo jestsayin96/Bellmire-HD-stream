@@ -182,6 +182,9 @@ func claim(user_id: String) -> String:
 	h["bounty_total"] = int(h.get("bounty_total", 0)) + 1
 	h["bounty_last_claim"] = Time.get_unix_time_from_system()
 	_clear_bounty(h, user_id)
+	# S300: notification_lines wiring
+	if town and town.has_node("Notifications"):
+		town.notifications.push_line(h, "bounty_done", {"name": h.get("name", ""), "item": def_dict["name"], "gold": str(gold)})
 	return "Bounty complete: %s — +%d gold." % [def_dict["name"], gold]
 
 # ── abandon ───────────────────────────────────────────────
@@ -195,6 +198,9 @@ func abandon(user_id: String) -> String:
 		return "No bounty to abandon."
 	var name := _name_for(active)
 	_clear_bounty(h, user_id)
+	# S300: notification_lines wiring
+	if town and town.has_node("Notifications"):
+		town.notifications.push_line(h, "bounty_failed", {"name": h.get("name", ""), "item": name})
 	return "Bounty abandoned: %s." % name
 
 # ── internals ─────────────────────────────────────────────

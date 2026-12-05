@@ -1015,22 +1015,22 @@ html.overlay #bands { display: none !important; }
 }
 .lore-growth   { list-style: none; padding: 0; margin: 2px 0 0; display: grid; gap: 10px; }
 .lore-tier     {
-  background: rgba(246, 236, 209, .55); border: 1px solid var(--edge-2);
-  border-radius: 7px; padding: 8px 10px;
+  background: var(--parch-card, rgba(246,236,209,.55)); border: 1px solid var(--edge-2);
+  border-radius: 6px; padding: 8px 10px;
 }
 .lore-tier-head{ display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
 .lore-tier-name{ font-family: "Gloock", Georgia, serif; color: var(--ink-red); font-size: 1rem; }
 .lore-lords    { display: grid; gap: 8px; }
 .lore-lord     {
-  background: rgba(246, 236, 209, .55); border: 1px solid var(--edge-2);
-  border-radius: 7px; padding: 8px 10px;
+  background: var(--parch-card, rgba(246,236,209,.55)); border: 1px solid var(--edge-2);
+  border-radius: 6px; padding: 8px 10px;
 }
 .lore-lord-name{ display: flex; align-items: center; gap: 6px; }
 .lore-lord-key { font-family: "Gloock", Georgia, serif; color: var(--ink-red); text-transform: capitalize; }
 .lore-tales    { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .lore-tale     {
-  background: rgba(246, 236, 209, .55); border: 1px solid var(--edge-2);
-  border-radius: 7px; padding: 9px 11px; display: grid; gap: 4px;
+  background: var(--parch-card, rgba(246,236,209,.55)); border: 1px solid var(--edge-2);
+  border-radius: 6px; padding: 9px 11px; display: grid; gap: 4px;
 }
 .lore-tale-head{ display: flex; align-items: center; gap: 6px; margin: 0 0 2px; }
 .lore-tale-name{ font-family: "Gloock", Georgia, serif; color: var(--ink-red); font-size: 1rem; text-transform: capitalize; }
@@ -1048,8 +1048,8 @@ html.overlay #bands { display: none !important; }
 .beast-count { margin: 4px 0 8px; color: var(--ink-soft); font-size: .85rem; }
 .beast-grid  { display: grid; align-items: start; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .beast {
-  background: rgba(246, 236, 209, .55); border: 1px solid var(--edge-2);
-  border-radius: 7px; padding: 9px 11px; display: grid; gap: 5px; align-content: start;
+  background: var(--parch-card, rgba(246,236,209,.55)); border: 1px solid var(--edge-2);
+  border-radius: 6px; padding: 9px 11px; display: grid; gap: 5px; align-content: start;
   overflow-wrap: anywhere;
 }
 .beast-head { display: flex; align-items: center; gap: 10px; }
@@ -2431,6 +2431,7 @@ html.watch .beast-camp    { color: var(--parch-lo); opacity: .75; }
 html.watch .beast-facts dt { color: var(--dead); }
 html.watch .beast-facts dd { color: var(--parch-lo); }
 html.watch .beast-count   { color: var(--dead); }
+html.watch .beast          { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
 
 /* H97: lore watch overrides */
 html.watch .lore-ic           { color: var(--gold-dk); }
@@ -2439,6 +2440,9 @@ html.watch .lore-line.see     { color: var(--dead); }
 html.watch .lore-tier-name    { color: var(--gold-dk); }
 html.watch .lore-lord-key     { color: var(--gold-dk); }
 html.watch .lore-tale-name    { color: var(--gold-dk); }
+html.watch .lore-tier          { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
+html.watch .lore-lord          { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
+html.watch .lore-tale          { border-color: rgba(233,214,168,.12); background: rgba(233,214,168,.03); }
 
 /* H97: away banner watch overrides */
 html.watch .away          { background: rgba(255,255,255,.02); border-color: rgba(233,214,168,.12); border-left-color: var(--gold-dk); }

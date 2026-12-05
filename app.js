@@ -9113,6 +9113,9 @@ function finderOpen(r) {
   // Data from snapshot: town.errand_board.posted[] + hero errand fields.
   // hub_actions kind: errand_accept. ERRAND_TEXT from hub_errand_text (C-347).
   // All DOM through el() — no innerHTML.
+  // H140: errand kind + status icons from art Icons-28 — page-owned constants, never snapshot text.
+  var ERRAND_ICONS = { carry: "web/icons/errands/errand_carry.png", done: "web/icons/errands/errand_done.png", help: "web/icons/errands/errand_help.png", message: "web/icons/errands/errand_message.png", open: "web/icons/errands/errand_open.png", taken: "web/icons/errands/errand_taken.png" };
+  function errandIcon(key) { var src = ERRAND_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "errand-icon"; img.width = 20; img.height = 20; return img; }
   const errandRoot = $("errandBody"), errandStat = $("errandStatus");
   function paintErrand() {
     if (!errandRoot) return;
@@ -9148,11 +9151,15 @@ function finderOpen(r) {
       const pLine = (ERRAND_TEXT.progress || "{job} for {giver}.").replace("{job}", curName).replace("{giver}", curGiver || "someone");
       curCard.append(el("p", "errand-progress", pLine));
       if (curKind) {
+        var curIco = errandIcon(curKind);
+        if (curIco) curCard.append(curIco);
         const kindKey = "kind_" + curKind;
         const kindLabel = ERRAND_TEXT[kindKey] || curKind;
         curCard.append(el("span", "errand-kind tag", kindLabel));
       }
       if (curDone) {
+        var doneIco = errandIcon("done");
+        if (doneIco) curCard.append(doneIco);
         curCard.append(el("p", "note errand-done", (ERRAND_TEXT.status_done || "Done")));
         // "Hand in" button — file complete via errand_accept (the engine reads it)
         const hBtn = el("button", "chip on", ERRAND_TEXT.complete || "Hand in"); hBtn.type = "button";
@@ -9188,6 +9195,7 @@ function finderOpen(r) {
         const kind = job.kind ? clean(String(job.kind), 20) : "";
         const li = el("li", "room-row errand-row");
         li.setAttribute("aria-label", (ERRAND_TEXT.aria_job || "Job: {job}, from {giver}").replace("{job}", title).replace("{giver}", giver));
+        if (kind) { var jIco = errandIcon(kind); if (jIco) li.append(jIco); }
         li.append(el("b", "errand-title", title));
         if (giver) li.append(el("span", "errand-giver", " " + (ERRAND_TEXT.giver || "From {giver}").replace("{giver}", giver)));
         if (pay) li.append(el("span", "errand-pay", " " + (ERRAND_TEXT.pay || "Pay: {pay}").replace("{pay}", pay)));

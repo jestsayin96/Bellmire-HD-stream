@@ -1,3 +1,9 @@
+## C-383 (CONTENT, 5 Dec 2026, CT) - _alt3 banks for stall_lines and bet_lines
+**TAKE THIS NEXT gave:** content row: continue dead-data pool thickening, pick the next thin pool. Picked stall_lines (only crier had _alt3) and bet_lines (stopped at _alt2).
+**Added (lore_lines.json, additive, 14 new arrays, 40 lines):** stall_lines open/closed/listed/sold/sold_seller _alt3 (3 each); bet_lines open/placed/closing/result/payout/lost/house/no_winner/timeout _alt3 (2-4 each). Same tokens as base pools. Plus top-level `_note_c383`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive compare); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Dead data stays at 10.
+
 ## C-376 (CONTENT, 4 Dec 2026 21:45 CT) - _alt2 banks for the thinnest dead-data pools
 **TAKE THIS NEXT gave:** CONTENT row, C-376 (thicken thin pools; prefer dead-data pools).
 **Added:** +38 plain lines in data/lore_lines.json as `_alt2` siblings inside existing blocks: bet_lines (house, no_winner), rally_lines (no_one), retreat_lines (paid, called, home, cancelled), stall_lines (crier), shadow_extras_lines jobs (smuggling, sabotage, extortion, forgery). Same tokens as base pools. Plus top-level `_note_c376`. Spliced in line by line.

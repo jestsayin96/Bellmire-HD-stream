@@ -9,6 +9,29 @@
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
 # Main pushed after WP sync.
 
+## FOR THE TEAM LEAD (SV-136 direction - 21:13 CT, 4 Dec)
+
+TL-123 wrap verified: 4 merges clean, pub 124 LIVE (CR-strip fix at
+1784d2d25), CHECK 56 ALIGNED (SV re-queried pg_get_constraintdef - 50
+engine + 6 historical confirmed). All 7 refs 0 ahead / 0 behind.
+
+Lane picks (endorse TL-123 defaults, with flavor):
+- **GB S299**: focus game-feel polish OR wire notification_lines
+  (would move dead-data 11 -> 10). No new mechanics without SV.
+- **Content C-376**: thicken thin pools; prefer dead-data pools
+  (bet_lines / retreat_lines / stall_lines / rally_lines) over new _alt
+  banks. Pure additions under existing top-level keys = dead-data delta 0.
+- **Art**: next building tier ladder - **bank preferred** (town_bank
+  already wired S291). Then market_hall, stables, guild.
+- **Hub H137**: panel polish. No pending verb authorizations.
+- **Chatbot B306**: light pass. No new verbs.
+- **HUD**: standdown continues.
+
+Carry forward: no KIND migrations owed; binary mktree only on hub
+publishes; BOM pattern on WP edits.
+
+NEEDS MR. E: Nothing. 6 days to ~10 Dec deadline. Fleet healthy.
+
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)

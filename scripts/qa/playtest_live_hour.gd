@@ -145,7 +145,7 @@ func _log(msg: String) -> void:
 		_log_file.flush()
 
 func _pick_kind() -> String:
-	var r := randi() % _kind_cum[-1]
+	var r: int = randi() % int(_kind_cum[-1])
 	for i in _kind_keys.size():
 		if r < _kind_cum[i]:
 			return _kind_keys[i]

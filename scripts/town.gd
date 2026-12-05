@@ -374,12 +374,12 @@ var _farm_frames := []       # [hp, fw, sd, side sign]
 var animals: Array = []
 var roster: Roster
 var chat: ChatCmd
-var bank: Bank
-var inn: Inn
-var daily: Daily
-var errand: Errand
-var dropbag: Dropbag
-var morality: Morality
+var bank: Node  # Bank (System 25)
+var inn: Node  # Inn (System 37)
+var daily: Node  # Daily (System 22)
+var errand: Node  # Errand (System 15)
+var dropbag: Node  # Dropbag (S274)
+var morality: Node  # Morality (System 44)
 var season: Node  # Season (System 30)
 var achievements: Node  # Achievements (System 32)
 var crafting: Node  # Crafting (System 26)
@@ -574,27 +574,27 @@ func _ready() -> void:
     economy.town = self
     add_child(economy)
     economy.changed.connect(_stock_piles)
-    bank = Bank.new()
+    bank = load("res://scripts/bank.gd").new()
     bank.name = "Bank"
     add_child(bank)
     bank.call_deferred("setup", self)
-    inn = Inn.new()
+    inn = load("res://scripts/inn.gd").new()
     inn.name = "Inn"
     add_child(inn)
     inn.call_deferred("setup", self)
-    daily = Daily.new()
+    daily = load("res://scripts/daily.gd").new()
     daily.name = "Daily"
     add_child(daily)
     daily.call_deferred("setup", self)
-    errand = Errand.new()
+    errand = load("res://scripts/errand.gd").new()
     errand.name = "Errand"
     add_child(errand)
     errand.call_deferred("setup", self)
-    dropbag = Dropbag.new()
+    dropbag = load("res://scripts/dropbag.gd").new()
     dropbag.name = "Dropbag"
     add_child(dropbag)
     dropbag.call_deferred("setup", self)
-    morality = Morality.new()
+    morality = load("res://scripts/morality.gd").new()
     morality.name = "Morality"
     add_child(morality)
     morality.call_deferred("setup", self)

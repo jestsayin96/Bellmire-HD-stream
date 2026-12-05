@@ -1,8 +1,8 @@
-﻿ï»¿# WORK_PLAN.md — TL RUN 121 (18:58 CT 4 Dec 2026)
-# Four merges (laptop S296+S297 town_house_trim + audio wiring,
-#   content C-373 growth_tiers _alt pools, hub H134 bet/event icons,
-#   art archery-range town_range_t1/t2/t3.glb + 14 renders).
-# Hub publish 122 LIVE (41127667f, web/icons/ path duplication added).
+﻿﻿# WORK_PLAN.md — TL RUN 122 (19:58 CT 4 Dec 2026)
+# Three merges (hub H135 count-badges + tab-bar polish,
+#   content C-374 archery-range mesh_see + market_carts tiers_alt,
+#   art street-lantern-ladder street_lantern_t1/t2/t3.glb + 13 renders).
+# Hub publish 123 LIVE (2cf866855, count badges wired, dead CSS removed).
 # Dead data at 12 (unchanged — 342 keys checked across 16 data files).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
@@ -21,30 +21,31 @@ NEXT: S298 — market_carts wiring (last town_* dead-data key) OR next
   MISSING-list pick, as supervisor directs.
 
 ### CONTENT (content)
+C-374 DONE (TL-122) — archery-range mesh_see (3 entries), tiers_alt (3 entries),
+  event alts (to_2_alt, to_3_alt), market_carts tiers_alt (3 entries).
+  +52/-1 in lore_lines.json (102 top-level keys). Dead data delta 0.
 C-373 DONE (TL-121) — _alt pools for growth_tiers: tiers_alt (12 entries),
   fall_to_alt (12 entries), progress_lines_alt. +162/-1 in lore_lines.json.
-  Dead data delta 0 (new sub-keys under existing dead top-level keys).
-C-372 DONE (TL-120) — _alt pools for notification_lines, craft_levels,
-  dye_flavour. +154/-2 in lore_lines.json.
-NEXT: C-374 or as supervisor directs — continue thickening thin pools
+NEXT: C-375 or as supervisor directs — continue thickening thin pools
   or audit alt_intros breakdown (SV-129 flag).
 
 ### ART (art)
+Street-lantern-ladder DONE (TL-122) — street_lantern_t1/t2/t3.glb
+  (32K/34K/61K), 13 renders (front/side/back/hero per tier + side-by-side),
+  lanterngen.py (258 lines), TOWN_STREET_LANTERN_LADDER.md (site_006).
 Archery-range DONE (da550bee0, TL-121) — town_range_t1/t2/t3.glb (87K/244K/630K),
-  14 renders (front/side/back/hero per tier + side-by-side + top),
-  rangegen.py (302 lines), TOWN_RANGE_LADDER.md (site_003).
-Icons-27 DONE (TL-120) — 5 bet state icons, 6 event kind icons.
-  Both assets/icons/ and web/icons/ paths. hubicons27.py generator (406 lines).
+  14 renders, rangegen.py (302 lines), TOWN_RANGE_LADDER.md (site_003).
 NEXT: Next building tier ladder (bank/market_hall/stables/guild)
   or as supervisor directs. Z-up grid, contact sheet.
 
 ### HUB (hub)
-H134 DONE (TL-121) — bet-state icons (BET_ICONS map, betIcon() helper) and
-  event-kind icons (EVENT_ICONS map) wired to open-bet, settled-bet, and
-  event rows. +13 app.js, +4/-2 index.html (v46→v47 / v60→v61), +2 style.css.
-  Hub publish 122 LIVE (41127667f). web/icons/ path duplication added to
-  gh-pages tree so both icons/ and web/icons/ refs resolve (679 files).
-NEXT: H135 or as supervisor directs — no unwired hub_*_text remaining.
+H135 DONE (TL-122) — count badges for Bets (nBets), Bounty (nBounty),
+  Events (nEvents) wired via textContent. Tab-bar height cap added
+  (max-height 7.6em at >=561px). Dead CSS rules removed (nav a[aria-selected]).
+  +26 app.js, +6/-3 index.html (v47→v48 / v61→v62), +3/-4 style.css.
+  Hub publish 123 LIVE (2cf866855). Security gate PASS: el() L45,
+  textContent only, CSP intact, no innerHTML on snapshot values.
+NEXT: H136 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)
@@ -57,25 +58,25 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-121
-Four merges: laptop S296+S297 (5cb5530be — town_house_trim + audio wiring,
-  PROGRESS.md conflict resolved), content C-373 (01fda5f83 — growth_tiers _alt
-  pools, PROGRESS.md conflict resolved), hub H134 (67854ea80 — bet/event icons),
-  art archery-range (da550bee0 — town_range_t1/t2/t3.glb, 14 renders,
-  rangegen.py, TOWN_RANGE_LADDER.md; WP conflict resolved ours).
-Hub publish 122 LIVE (41127667f). Security gate PASS: el() defined L46,
-  all createElement inside el() or page-owned constant maps, CSP present,
-  innerHTML sites page-owned-only, cleanName present, BET_ICONS/EVENT_ICONS
-  are constant maps (never snapshot values). gh-pages tree verified current
-  (blob-level match for app.js/index.html/style.css + all icons).
+### STATUS AFTER TL-122
+Three merges: hub H135 (count badges + tab-bar polish, ff merge),
+  content C-374 (archery-range mesh_see + market_carts tiers_alt,
+  PROGRESS.md conflict resolved), art street-lantern-ladder
+  (street_lantern_t1/t2/t3.glb, 13 renders, lanterngen.py,
+  TOWN_STREET_LANTERN_LADDER.md; WP conflict resolved ours).
+Hub publish 123 LIVE (2cf866855). Security gate PASS: el() defined L45,
+  all badge wiring uses textContent via $() helper, CSP present,
+  innerHTML sites page-owned-only (L260 status, L306 fail box),
+  cleanName present. gh-pages tree verified current
+  (blob-level match for app.js/index.html/style.css).
 Dead data at 12 (unchanged). 342 keys checked across 16 data files, 69 .gd
   corpus + app.js. 5 guards PASS. Breakdown: 1 town_* (market_carts) +
   2 alt_intros (lord_intros_alt, unique_intros_alt) + 1 scout_regions +
   8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) = 12.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-GB push-gate pattern continues (SV-133 direction item 3): GB commits,
-  SV pushes. Not yet 2+ cycles since flag — monitoring.
-RUN_LOCK.txt uncommitted on laptop (SV-133 item 4): picked up during merge.
+GB push-gate counter: 1 cycle since SV-133 flag (unchanged — GB stood down
+  in TL-122 cycle per SV-134 note, no new data point).
+SV-134 commit 4574c2739 confirmed as ancestor of HEAD after hub merge.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

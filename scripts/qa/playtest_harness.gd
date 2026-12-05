@@ -1,5 +1,5 @@
 extends SceneTree
-## D3 playtest harness S302 (extends S301). Tests all 50 hub_actions KINDS through
+## D3 playtest harness S304 (extends S302). Attaches all 14 gated subsystems to FakeTown
 ## three phases: translate -> decide -> chat_line. Phase 3 exercises town.chat_line()
 ## through the real ChatCmd router for every KIND that produces a {"line": ...} from
 ## translate(); KINDs that bypass chat_line (bank, inn, etc.) are marked BYPASS.
@@ -17,6 +17,21 @@ class FakeTown extends Node3D:
 	var feed: Array = []
 	var people: Array = []
 	var lines: Array = []
+	var bank: Bank
+	var inn: Inn
+	var daily: Daily
+	var errand: Errand
+	var morality: Morality
+	var crafting: Node
+	var scout: Node
+	var bounty: Node
+	var notifications: Node
+	var training_ground: Node
+	var rally: Node
+	var bets: Node
+	var retreat: Node
+	var viewer_shop: Node
+	var shadow_hall: Node
 	func chat_line(uid: String, display: String, msg: String) -> String:
 		lines.append([uid, msg])
 		return chat.handle(uid, display, msg)
@@ -84,7 +99,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	print("PLAYTEST HARNESS S302 — testing %d KINDS x 3 phases" % HubActions.KINDS.size())
+	print("PLAYTEST HARNESS S304 — testing %d KINDS x 3 phases (14 real subsystems)" % HubActions.KINDS.size())
 	var town := FakeTown.new()
 	root.add_child(town)
 	town.roster = Roster.new()
@@ -92,6 +107,78 @@ func _run() -> void:
 	town.economy.town = town
 	town.chat = ChatCmd.new(town.roster)
 	town.add_child(town.chat)
+	# S304: instantiate all 14 gated subsystems the same way town.gd _ready() does.
+	# This turns every bypass kind's "X is not open yet" into a real subsystem answer.
+	town.bank = Bank.new()
+	town.bank.name = "Bank"
+	town.add_child(town.bank)
+	town.bank.setup(town)
+	town.inn = Inn.new()
+	town.inn.name = "Inn"
+	town.add_child(town.inn)
+	town.inn.setup(town)
+	town.daily = Daily.new()
+	town.daily.name = "Daily"
+	town.add_child(town.daily)
+	town.daily.setup(town)
+	town.errand = Errand.new()
+	town.errand.name = "Errand"
+	town.add_child(town.errand)
+	town.errand.setup(town)
+	town.morality = Morality.new()
+	town.morality.name = "Morality"
+	town.add_child(town.morality)
+	town.morality.setup(town)
+	var _CraftingScript = load("res://scripts/crafting.gd")
+	town.crafting = _CraftingScript.new()
+	town.crafting.name = "Crafting"
+	town.add_child(town.crafting)
+	town.crafting.setup(town)
+	var _ScoutScript = load("res://scripts/scout.gd")
+	town.scout = _ScoutScript.new()
+	town.scout.name = "Scout"
+	town.add_child(town.scout)
+	town.scout.setup(town)
+	var _BountyScript = load("res://scripts/bounty.gd")
+	town.bounty = _BountyScript.new()
+	town.bounty.name = "Bounty"
+	town.add_child(town.bounty)
+	town.bounty.setup(town)
+	var _NotifScript = load("res://scripts/notifications.gd")
+	town.notifications = _NotifScript.new()
+	town.notifications.name = "Notifications"
+	town.add_child(town.notifications)
+	town.notifications.setup(town)
+	var _TrainScript = load("res://scripts/training_ground.gd")
+	town.training_ground = _TrainScript.new()
+	town.training_ground.name = "TrainingGround"
+	town.add_child(town.training_ground)
+	town.training_ground.setup(town)
+	var _RallyScript = load("res://scripts/rally.gd")
+	town.rally = _RallyScript.new()
+	town.rally.name = "Rally"
+	town.add_child(town.rally)
+	town.rally.setup(town)
+	var _BetsScript = load("res://scripts/bets.gd")
+	town.bets = _BetsScript.new()
+	town.bets.name = "Bets"
+	town.add_child(town.bets)
+	town.bets.setup(town)
+	var _RetreatScript = load("res://scripts/retreat.gd")
+	town.retreat = _RetreatScript.new()
+	town.retreat.name = "Retreat"
+	town.add_child(town.retreat)
+	town.retreat.setup(town)
+	var _ViewerShopScript = load("res://scripts/viewer_shop.gd")
+	town.viewer_shop = _ViewerShopScript.new()
+	town.viewer_shop.name = "ViewerShop"
+	town.add_child(town.viewer_shop)
+	town.viewer_shop.setup(town)
+	var _ShadowHallScript = load("res://scripts/shadow_hall.gd")
+	town.shadow_hall = _ShadowHallScript.new()
+	town.shadow_hall.name = "ShadowHall"
+	town.add_child(town.shadow_hall)
+	town.shadow_hall.setup(town)
 	# Enlist a test hero so most commands find one
 	town.roster.fresh("99001", "qa_harness_1", "knight", "human")
 
@@ -192,7 +279,7 @@ func _write_report() -> void:
 			else: fail_c += 1
 	var total := _results.size()
 	var fails := fail_t + fail_d + fail_c
-	var md := "# Playtest Report — S302 Harness\n\n"
+	var md := "# Playtest Report — S304 Harness (14 real subsystems)\n\n"
 	md += "Generated: %s\n\n" % Time.get_datetime_string_from_system(true)
 	md += "## Summary\n\n"
 	md += "| Phase | Pass | Fail | Total |\n"

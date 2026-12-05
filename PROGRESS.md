@@ -29702,3 +29702,6 @@ WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As 
 - WORK_PLAN HUD row (TAKE THIS NEXT, top block): "Stand-down continues. NEXT: As supervisor directs." No HUD item assigned.
 - RUN_LOCK last line: IDLE 08:47:30 -0600 (QA tester). Lock free; I did NOT claim it. No Godot run, no code changes.
 - Standing order 1 (town level/progression display) remains my share; waiting on supervisor to put it in the HUD row.
+
+## U314 (2026-12-05 09:53 -0600) HUD stand-down
+WORK_PLAN HUD row: stand-down continues, NEXT: as supervisor directs. RUN_LOCK last line IDLE 07:25:40 -0600, lock free but not claimed. No code changes, no Godot run.

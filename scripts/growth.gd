@@ -127,6 +127,12 @@ func show_level(lv: int, quiet := false) -> void:
     var _new_bt := _econ_to_tier(_econ_level)
     if _new_bt != _building_tier:
         _update_building_tiers(_new_bt)
+    # S313: swap gate tower/span art meshes if the decorative tier changed
+    if town.has_method("swap_gate_tier"):
+        town.swap_gate_tier(_new_bt)
+    # S314: swap smithy yard art mesh if the decorative tier changed
+    if town.has_method("swap_smithy_tier"):
+        town.swap_smithy_tier(_new_bt)
     lv = clampi((lv + 1) / 2, 1, TOP_LEVEL)
     var was := level
     level = lv

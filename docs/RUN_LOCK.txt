@@ -1,3 +1,4 @@
+TL-139 IDLE 13:13 CT 05 Dec 2026
 IDLE 2026-12-05 06:24:32 S308 FakeTown real subsystem attach committed and pushed
 RUNNING 2026-12-05 06:41:38 -0600 (QA tester) gate batteries
 IDLE 2026-12-05 06:46:39 -0600 (QA tester) gate batteries done
@@ -15,3 +16,19 @@ RUNNING 2026-12-05T10:43:00 -0600 (QA tester) parse + gate batteries
 IDLE 2026-12-05T10:50:00 -0600 (QA tester) parse clean, gates run
 
 RUNNING 2026-12-05T11:10:10 -0600 (game build) S312 town visual progression
+
+IDLE 2026-12-05T11:31:54 -0600 (game build) S312 building tier progression committed and pushed
+
+RUNNING 2026-12-05T12:10:05 -0600 (game build) S313 town visual progression + one-liners
+IDLE 2026-12-05T12:25:40 -0600 (game build) S313 gatehouse tier ladder wired committed and pushed
+
+RUNNING 2026-12-05T12:42:30 -0600 (QA tester) test batteries
+
+IDLE 2026-12-05T12:50:40 -0600 (QA tester) gates produced no output; aborted, no code changes
+
+RUNNING 2026-12-05T12:53:05 -0600 (HUD) U317 town band verify
+IDLE 2026-12-05T12:56:36 -0600 (HUD) U317 town band verify done, no code changes
+
+RUNNING 2026-12-05T13:09:00 -0600 (game build) S314 town visual progression
+
+IDLE 2026-12-05T13:29:27 -0600 (game build) S314 smithy tier ladder wired, committed and pushed

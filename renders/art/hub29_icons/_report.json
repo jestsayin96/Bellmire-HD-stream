@@ -1,0 +1,10 @@
+{
+ "rally_lapsed": {
+  "name": "Rally lapsed",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.215,
+  "span": 0.77,
+  "subject_frac": 0.172
+ }
+}

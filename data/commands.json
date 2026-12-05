@@ -1,0 +1,972 @@
+{
+  "_source": "L14: the one source of truth for chat commands. ChatCmd answers !help / !commands and !help <cmd> from it; tools/_commands_doc.gd writes docs/COMMANDS.md from it (the hub / website reads the same file). Costs are the list price before the haggle (a CHA check at the counter) and the guild-rank discount.",
+  "hub_url": "https://jestsayin96.github.io/Bellmire-HD-stream/",
+  "cooldown_s": 1.5,
+  "twitch_cooldown_s": 3.0,
+  "order": [
+    "enlist",
+    "hero",
+    "rank",
+    "catchup",
+    "inventory",
+    "weapon",
+    "armour",
+    "delve",
+    "muster",
+    "party",
+    "solo",
+    "fish",
+    "forge",
+    "armoury",
+    "brew",
+    "repair",
+    "oil",
+    "wear",
+    "dye",
+    "reroll",
+    "respec",
+    "paths",
+    "specialize",
+    "guild",
+    "rep",
+    "memorial",
+    "deepest",
+    "deadliest",
+    "richest",
+    "patrons",
+    "look",
+    "hub",
+    "satchel",
+    "caravan",
+    "festival",
+    "dice",
+    "town",
+    "bestiary",
+    "miniboss",
+    "bank",
+    "room",
+    "store",
+    "take",
+    "upgrade",
+    "checkin",
+    "errand",
+    "daily",
+    "scout",
+    "help",
+    "rally",
+    "train",
+    "shadow",
+    "bets"
+  ],
+  "commands": {
+    "enlist": {
+      "aliases": [],
+      "args": "[class] [people]",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Raise your hero: a calling and a people, either order. Leave either out and the valley picks.",
+      "what": "Raise your hero. Callings: knight, warden, barbarian, rogue, duelist, ranger, mage, sage, cleric, paladin, necromancer, monk, druid, warlock, bard. Peoples: human, elf, dwarf, halfling, orc, scarkin. Either order; leave either out and the valley picks.",
+      "example": "!enlist knight dwarf"
+    },
+    "hero": {
+      "aliases": [
+        "stats",
+        "sheet",
+        "me"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Your hero's sheet. On the hub too, under My Room.",
+      "what": "Your hero's sheet: people and calling, rank, level, AC, HP, to-hit, abilities, saves, weapon and its dice, armour, potions, oil, gold, record, and any gear the dungeon wore, with what the smith wants to mend it. On the hub too, under My Room.",
+      "example": "!hero"
+    },
+    "rank": {
+      "aliases": [
+        "ranked",
+        "ladder"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Your letter on the Adventurer's Guild ladder. On the hub too, under Guild Roll.",
+      "what": "Where you stand on the Adventurer's Guild ladder, F up to S, with the score behind it and what the next letter still wants. The floors you walked ALONE count heaviest - the ladder means to measure the player, not the party. Gear counts as it is carried, so a letter can go down as well as up. On the hub too, under Guild Roll.",
+      "example": "!rank"
+    },
+    "catchup": {
+      "aliases": [
+        "mystory",
+        "since"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "What your hero did while you were away, in a line.",
+      "what": "What happened to your hero while you were away: what they did, how it went, and where they stand now. One line, kept short on purpose - the Chronicle of every day in full, and the sheet behind it, are on the hub.",
+      "example": "!catchup"
+    },
+    "inventory": {
+      "aliases": [
+        "inv",
+        "bag",
+        "items"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "What your hero carries, down to the best fish caught. On the hub too, under My Room.",
+      "what": "What your hero carries: title, weapon, armour, accessories, dye, brews, oil, gold, and the best fish caught. On the hub too, under My Room.",
+      "example": "!inventory"
+    },
+    "weapon": {
+      "aliases": [
+        "steel"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "The named steel you carry and its rarity step. On the hub too, under My Room.",
+      "what": "The weapon your hero carries by name, its step on the rarity ladder, the tier it was forged at, and its damage dice. The smithy forges the next tier - !forge. On the hub too, under My Room.",
+      "example": "!weapon"
+    },
+    "armour": {
+      "aliases": [
+        "armor"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "The mail you wear, its rarity step, and your AC. On the hub too, under My Room.",
+      "what": "The armour your hero wears by name, its step on the rarity ladder, the tier it was made at, and the armour class it leaves you. The armoury sells the next tier - !armoury. On the hub too, under My Room.",
+      "example": "!armour"
+    },
+    "delve": {
+      "aliases": [],
+      "args": "",
+      "cost": "free (bring oil)",
+      "needs_hero": true,
+      "short": "Go down with the next party. Bring your own oil; out of oil, the dark wins.",
+      "what": "Walk to the scar and go down with the next party. Everyone brings their own oil and it is pooled at the mouth; out of oil, the dark wins.",
+      "example": "!delve"
+    },
+    "muster": {
+      "aliases": [
+        "mustered"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Who is waiting at the dungeon mouth, and where you stand.",
+      "what": "Who is waiting at the dungeon mouth, in the order their names went in, and where you stand in the line. The muster takes ten from chat. A hero sent down by a channel-point errand is counted too, however they were sent.",
+      "example": "!muster"
+    },
+    "party": {
+      "aliases": [
+        "parties"
+      ],
+      "args": "[invite/join/leave/list/kick/disband] [name]",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Your own party: gather friends and go down together. On the hub too, under My Room.",
+      "what": "Your own party, kept apart from the open muster. !party on its own gathers one, or shows the party you are already in. invite, join, leave, list, kick and disband do the rest. Ten is the most the scar takes together, and only the leader invites or turns anyone out. Invite, join and leave are on the hub too, on the request form in My Room.",
+      "example": "!party invite ash"
+    },
+    "solo": {
+      "aliases": [
+        "alone"
+      ],
+      "args": "",
+      "cost": "free (bring oil)",
+      "needs_hero": true,
+      "short": "Go down alone, at once, without waiting for a party.",
+      "what": "Go down into the scar alone and at once, without joining the muster and without holding anyone else up. Nothing is split - the whole purse and every scrap of XP is yours. Nothing is shared either: no second sword, and nobody to pull you back up.",
+      "example": "!solo"
+    },
+    "fish": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Walk to a dock and fish: junk to rare catches.",
+      "what": "Walk to a dock and fish: junk to rare catches.",
+      "example": "!fish"
+    },
+    "forge": {
+      "aliases": [],
+      "args": "[kind | list]",
+      "short": "Next weapon tier at the smithy, in a kind of your calling (!forge list). On the hub too, under Shops.",
+      "cost": "60 / 160 / 420 / 1100 gold by tier (rework at the top: a quarter)",
+      "needs_hero": true,
+      "what": "Buy the next weapon tier at the smithy, in your calling's kinds: sword, greatsword, dagger, spear / axe, mace, greataxe / staff, sceptre, wand / crossbow, bow / quarterstaff, wraps. !forge list shows yours and the next price. The best tiers need Bellmire to grow; scarforged steel is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Shops.",
+      "example": "!forge spear"
+    },
+    "armoury": {
+      "aliases": [
+        "armory"
+      ],
+      "args": "",
+      "short": "Next armour tier: leather, chainmail, plate, warded plate. On the hub too, under Shops.",
+      "cost": "50 / 150 / 400 / 1000 gold by tier",
+      "needs_hero": true,
+      "what": "Buy the next armour tier: leather, chainmail, plate, warded plate. It shows: boots, pauldrons, a helm. Scarwoven mail is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Shops.",
+      "example": "!armoury"
+    },
+    "brew": {
+      "aliases": [],
+      "args": "[potion] [n]",
+      "short": "Brews at the apothecary; no name buys Mending. On the hub too, under Shops.",
+      "cost": "Mending 35; others 12-500 gold",
+      "needs_hero": true,
+      "what": "Buy brews at the apothecary. No name buys Draughts of Mending. Names: mending, greater, superior, supreme, antidote, emberward, hearthwarm, quickwater (haste), ogre (strength), shadow (unseen), bravecup (heroism), owl (darkvision). Heroes drink them below when they need to. Buying at a counter is on the hub too, under Shops.",
+      "example": "!brew quickwater 2"
+    },
+    "repair": {
+      "aliases": [
+        "mend"
+      ],
+      "args": "",
+      "short": "Have the smith mend gear the dungeon wore. On the hub too, under Shops.",
+      "cost": "40 gold for a broken common piece, 600 gold for a broken legendary one - less the more of the piece is left, and your guild rate comes off it",
+      "needs_hero": true,
+      "what": "The smith mends your weapon and armour back to new. Gear wears when you fall below: while a quarter of a piece is left you feel nothing, under that you swing soft, and at nothing left a weapon hits like a bare fist and armour counts for none. The price is the piece's tier against how worn it is, so mending early is cheap. All or nothing - if you cannot pay for the whole job nothing is taken and nothing is mended. !hero shows what is worn and what the smith wants. Buying at a counter is on the hub too, under Shops.",
+      "example": "!repair"
+    },
+    "oil": {
+      "aliases": [
+        "lamp",
+        "torch"
+      ],
+      "args": "[n]",
+      "cost": "12 gold a flask",
+      "needs_hero": true,
+      "short": "Buy lamp oil: a flask lights a floor. Buying at a counter is on the hub too, under Shops.",
+      "what": "Buy lamp oil: one flask lights a floor for two delvers. A floor costs a flask at least, however few go down. Buying at a counter is on the hub too, under Shops.",
+      "example": "!oil 3"
+    },
+    "wear": {
+      "aliases": [],
+      "args": "<item> | off <slot>",
+      "short": "Buy and wear an accessory or a cosmetic. On the hub too, under My Room.",
+      "cost": "30-520 gold, once",
+      "needs_hero": true,
+      "what": "Buy and wear an accessory (rings, amulets, cloaks, boots, gloves - small bonuses) or a cosmetic (hats, banners, a pet, a title). Owned things are worn again for nothing. !wear off ring takes one off. Wearing and swapping are on the hub too, on the request form in My Room.",
+      "example": "!wear corgi"
+    },
+    "dye": {
+      "aliases": [],
+      "args": "<colour>",
+      "cost": "25 gold",
+      "needs_hero": true,
+      "short": "Dye an item: your armour and cloak, ten colours. On the hub too, under My Room.",
+      "what": "Dyeing is on the hub too, on the request form in My Room. Dye your armour and cloak: black, white, red, blue, green, gold, purple, teal, brown, grey.",
+      "example": "!dye teal"
+    },
+    "reroll": {
+      "aliases": [],
+      "args": "",
+      "short": "Throw your scores again. On the hub too, under My Room.",
+      "cost": "120 gold",
+      "needs_hero": true,
+      "what": "Throw your hero's ability scores again - a worse throw keeps the old ones. There is no dead hero to replace: a fallen hero wakes in town. Reroll is on the hub too, on the request form in My Room.",
+      "example": "!reroll"
+    },
+    "respec": {
+      "aliases": [],
+      "args": "<class>",
+      "cost": "200 gold",
+      "needs_hero": true,
+      "short": "Take up another calling, keeping your hero. On the hub too, under My Room.",
+      "what": "Take up another calling, keeping your hero. Respec is on the hub too, on the request form in My Room.",
+      "example": "!respec cleric"
+    },
+    "paths": {
+      "aliases": [
+        "path",
+        "roads"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "The roads your calling can take. On the hub too, under My Room.",
+      "what": "The roads open to your hero's calling - each road's name, what it does, and the first gift it brings. Reading costs nothing and commits nothing. A hero already on a road is told which road, and that it is for good. On the hub too, under My Room.",
+      "example": "!paths"
+    },
+    "specialize": {
+      "aliases": [
+        "spec"
+      ],
+      "args": "<path>",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Take one of your calling's roads. Once, and for good. On the hub too, under My Room.",
+      "what": "Sets your hero on one of the roads !paths lists, from the level that road opens. It is permanent - no second choice and no retrain - and the hero learns that road's gifts. Name no road and the roads are named back to you. Specialize is on the hub too, on the request form in My Room: the same one choice, for good.",
+      "example": "!specialize tracker"
+    },
+    "guild": {
+      "aliases": [
+        "ranks"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
+      "what": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
+      "example": "!guild"
+    },
+    "rep": {
+      "aliases": [
+        "standing",
+        "reputation"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "Where your hero stands with the five who keep ledgers.",
+      "what": "Your hero's standing with each townsperson who keeps a ledger - the smithy, the innkeeper, the fishmonger, the chandler and the trader - the count with each and the next mark it reaches. Trade with them and the count rises. Asking changes nothing - it only reports.",
+      "example": "!rep"
+    },
+    "memorial": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The falls, newest first - a war record, not a graveyard. On the hub too, under The Fallen.",
+      "what": "The falls, newest first. Every one of them woke in town - a war record, not a graveyard. On the hub too, under The Fallen.",
+      "example": "!memorial"
+    },
+    "deepest": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Who has been furthest down. On the hub too, under Boards.",
+      "what": "Who has been furthest down. On the hub too, under Boards.",
+      "example": "!deepest"
+    },
+    "deadliest": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Who has killed the most. On the hub too, under Boards.",
+      "what": "Who has killed the most. On the hub too, under Boards.",
+      "example": "!deadliest"
+    },
+    "richest": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Who carries the most gold. On the hub too, under Boards.",
+      "what": "Who carries the most gold. On the hub too, under Boards.",
+      "example": "!richest"
+    },
+    "patrons": {
+      "aliases": [
+        "benefactors"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Those who have kept the valley going.",
+      "what": "Those who have kept the valley going.",
+      "example": "!patrons"
+    },
+    "look": {
+      "aliases": [
+        "spotlight",
+        "watch"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": true,
+      "short": "A 10 s spotlight pane on your hero, when the channel-points lane is free.",
+      "what": "Ask for a look at your hero: a 10-second pane in the channel-points lane (teal), only when nobody has redeemed it or is waiting. Cheers, subs and redeems get their own longer panes.",
+      "example": "!look"
+    },
+    "hub": {
+      "aliases": [
+        "site",
+        "guildhall"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Bellmire's own page: your full sheet, the Chronicle, the Satchel, the Bestiary.",
+      "what": "Bellmire's own page. Your hero's full sheet, the Chronicle of every day, the Satchel and what the counter pays, crests, the Hall of the Fallen, the Bestiary and the Night Watch. Search it by name.",
+      "example": "!hub"
+    },
+    "satchel": {
+      "aliases": [
+        "sell",
+        "prices"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "What the counter would pay for what you carry: two fifths of shop cost. On the hub too, under Satchel.",
+      "what": "What the counter would pay for what your hero carries. Anything you own and are not wearing is priced at two fifths of its shop cost, per item. Your own Satchel, priced row by row, is on the hub.",
+      "example": "!satchel"
+    },
+    "caravan": {
+      "aliases": [
+        "trader",
+        "cargo"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "A trade caravan comes up the west road, trades at the market, and goes.",
+      "what": "A caravan master walks in from the west road with a wagon, stands at the market a while, then settles the trade against Bellmire's own prices: it sells the town the goods the town is short of and buys up whatever the town has too much of. Then it takes the road back out. A festival brings one in sooner. Twenty-eight carts are written, each with a name, a road it came from and a load, and how far the town has grown decides which of them can turn up. Asking changes nothing - it only reports. The caravan's arrival and what it traded go into the Chronicle on the hub.",
+      "example": "!caravan"
+    },
+    "festival": {
+      "aliases": [
+        "feast"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "A festival gathers the town in the market square.",
+      "what": "A festival gathers Bellmire in the market square - music, stalls, a crowd, and a caravan is likelier while it runs. The town growing a level calls one. A festival a viewer paid for is theirs: the square is strung with gold in their name.",
+      "example": "!festival"
+    },
+    "dice": {
+      "aliases": [],
+      "args": "[stake] [name]",
+      "cost": "the stake you name",
+      "needs_hero": true,
+      "short": "Throw the tavern dice - against the house, or against another hero.",
+      "what": "The tavern keeps a pair of dice. Ask with nothing and your hero throws for luck alone - no stake, no gold moves. Name a stake and you play the house: highest of twenty wins, the house wins ties, and the house keeps a tenth of the pot off a win. The least the tavern takes is 1 gold and the most it will hold is 25 for each level the town has grown, so the stakes rise as Bellmire does. Name a stake and a hero and you dare them instead: nothing moves until they answer with !dice accept, and a dare left on the table lapses after a minute. A duel takes the whole stake off the loser - no cut, and a tie is thrown again.",
+      "example": "!dice 20"
+    },
+    "town": {
+      "aliases": [
+        "bellmire"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "What Bellmire is: its tier, its souls, its treasury, and what has grown.",
+      "what": "Bellmire's own standing: the tier it has grown into and that tier's number, the day, how many souls live there, what is in the treasury, how many houses are up and which of the market hall, stables, guild hall, bathhouse and mage tower are open, which landmarks have grown past their founding and what each is called now, and the score the next tier needs. Asking changes nothing - it only reports. The town's day-by-day Chronicle is on the hub.",
+      "example": "!town"
+    },
+    "bestiary": {
+      "aliases": [
+        "beasts",
+        "monsters"
+      ],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "What haunts the dark, depth by depth, and the eight lords.",
+      "what": "What haunts the dark, depth by depth: each beast's real size, its habits in a fight, where it is at home, and the eight lords that hold the deep. The whole Bestiary is on the hub.",
+      "example": "!bestiary"
+    },
+    "miniboss": {
+      "aliases": [
+        "elite",
+        "elites"
+      ],
+      "args": "[name]",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The 70 elites that hold a chamber alone, each by name.",
+      "what": "The 70 elites that hold a chamber alone, one to a chamber. Ask with no name for how many stand and how to ask; ask by name, or by the trade it keeps as its mark, for one of them: what it is called, what it was, and how it looks when you come through the door. Asking changes nothing - it only reports. Every line of their feed is on the hub.",
+      "example": "!miniboss Ordrik"
+    },
+    "bank": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The bank. Gold is kept and drawn on the hub, under The bank.",
+      "what": "The bank, where gold is kept from the dungeon. It is run on the hub, under The bank. This command only points you there.",
+      "example": "!bank"
+    },
+    "room": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Your room at the inn. It is kept on the hub, under The inn.",
+      "what": "Your room at the inn. It is kept on the hub, under The inn. This command only points you there.",
+      "example": "!room"
+    },
+    "store": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Storing things in your room. Done on the hub, under The inn.",
+      "what": "Putting things by in your room. It is done on the hub, under The inn. This command only points you there.",
+      "example": "!store"
+    },
+    "take": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Taking things out of your room. Done on the hub, under The inn.",
+      "what": "Taking what you put by out of your room. It is done on the hub, under The inn. This command only points you there.",
+      "example": "!take"
+    },
+    "upgrade": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Room upgrades. Done on the hub, under The inn.",
+      "what": "Room upgrades are bought on the hub, under The inn, not in chat. This command only points you there.",
+      "example": "!upgrade"
+    },
+    "checkin": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Your daily check-in. Done on the hub, under Daily check-in.",
+      "what": "Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there.",
+      "example": "!checkin"
+    },
+    "errand": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Town jobs. Taken on the hub, under Town jobs.",
+      "what": "The town's errands. They are taken on the hub, under Town jobs. This command only points you there.",
+      "example": "!errand"
+    },
+    "daily": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Your daily check-in. Done on the hub, under Daily check-in.",
+      "what": "Your daily check-in. It is done on the hub, under Daily check-in. This command only points you there.",
+      "example": "!daily"
+    },
+    "help": {
+      "aliases": [
+        "commands"
+      ],
+      "args": "[command]",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The command list; !help <command> for one in detail. On the hub too, under Commands.",
+      "what": "The command list; !help <command> for one in detail. The same list is on the hub, under Commands. Chat is for talking and for the short commands; gear, the satchel, the counters and your party are managed on the hub, in your own room at the inn.",
+      "example": "!help forge"
+    },
+    "rally": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The town rally. Joined on the hub, under Rally.",
+      "what": "The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there.",
+      "example": "!rally"
+    },
+    "train": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Training. Done on the hub, under Training.",
+      "what": "Your hero's training. It is done on the hub, under Training. This command only points you there.",
+      "example": "!train"
+    },
+    "shadow": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "The Shadow Hall. Entered on the hub, under Shadow.",
+      "what": "The Shadow Hall. It is entered on the hub, under Shadow. This command only points you there.",
+      "example": "!shadow"
+    },
+    "bets": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Bets on the delvers. Placed on the hub, under Bets.",
+      "what": "Bets on who comes back. They are placed on the hub, under Bets. This command only points you there.",
+      "example": "!bets"
+    },
+    "scout": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Scouting. Done on the hub, under Scout.",
+      "what": "Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there.",
+      "example": "!scout"
+    }
+  },
+  "ask": {
+    "_why": "L69: a viewer who does not know the commands still gets an answer. A line with NO leading ! is flattened to words and matched against these phrases; the first topic in `order` that matches answers. A topic with `reply` is a shared answer and is said to the channel at most once every `gap_s` seconds, so twelve people asking the same thing in a burst get one answer instead of twelve. A topic with `cmd` runs that command for the asker instead - their own sheet differs per viewer, so those are never held back. A pattern with + wants every one of those words present; any other pattern is the phrase itself, matched on a word boundary. A new answer is an edit here, not in code.",
+    "gap_s": 45.0,
+    "max_len": 140,
+    "order": [
+      "missed",
+      "myhero",
+      "join",
+      "real",
+      "what",
+      "gear",
+      "gold",
+      "bits",
+      "commands",
+      "hub",
+      "bug",
+      "suggest",
+      "afk",
+      "died",
+      "howdelve",
+      "howbands",
+      "standing",
+      "permadeath",
+      "creator",
+      "howoil",
+      "thanks"
+    ],
+    "topics": {
+      "missed": {
+        "cmd": "catchup",
+        "phrases": [
+          "what did i miss",
+          "did i miss",
+          "catch me up",
+          "what happened to my",
+          "miss+anything",
+          "what+miss+hero",
+          "hero+been",
+          "hero+up+to"
+        ]
+      },
+      "myhero": {
+        "cmd": "hero",
+        "phrases": [
+          "my hero",
+          "my stats",
+          "my sheet",
+          "my character",
+          "my guy",
+          "my knight",
+          "hero+mine"
+        ]
+      },
+      "join": {
+        "reply": "Anyone can play. Type !enlist and you have a hero in Bellmire - name a calling and a people if you want them, or the valley picks. Then !oil, then !delve.",
+        "phrases": [
+          "how do i join",
+          "how to join",
+          "how do i play",
+          "how to play",
+          "can i play",
+          "can i join",
+          "how do i get in",
+          "can i get a hero",
+          "how+get+hero",
+          "how+make+hero",
+          "how+create+hero",
+          "how+join",
+          "join+game",
+          "where do i start",
+          "where to start",
+          "where+start",
+          "new here",
+          "im new",
+          "i am new",
+          "first time here",
+          "new to this"
+        ]
+      },
+      "real": {
+        "reply": "Real game. Bellmire is built in Godot and runs on this machine while the stream is up. Every hero, every delve and every death is written down.",
+        "phrases": [
+          "is this a real game",
+          "real game",
+          "is this real",
+          "actual game",
+          "this+real+game"
+        ]
+      },
+      "what": {
+        "reply": "Bellmire is a town with a hole under it. Viewers each get a hero, send them down for gold and gear, and the town grows or buries them. !enlist to get one.",
+        "phrases": [
+          "what is this",
+          "whats this",
+          "what game",
+          "what are we playing",
+          "what is bellmire",
+          "what am i watching",
+          "whats going on",
+          "what+this+game"
+        ]
+      },
+      "gear": {
+        "reply": "Gold buys it in town: !forge for a weapon, !armoury for armour, !wear for rings, cloaks and the like. On the hub too, under Shops. The best steel is only found below.",
+        "phrases": [
+          "how do i get gear",
+          "how do i buy",
+          "get better gear",
+          "how+get+gear",
+          "how+get+weapon",
+          "how+get+armour",
+          "how+get+armor",
+          "how+get+sword",
+          "how+buy+gear",
+          "how+upgrade"
+        ]
+      },
+      "gold": {
+        "reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter also pays two fifths of shop cost for anything you own and are not wearing - !satchel. On the hub too, under Satchel.",
+        "phrases": [
+          "how do i get gold",
+          "how+get+gold",
+          "how+make+gold",
+          "how+get+money",
+          "how+make+money",
+          "how+earn",
+          "need gold"
+        ]
+      },
+      "bits": {
+        "reply": "Cheering lights a pane on your hero for the channel to watch - the bigger the cheer, the longer it holds. Subs and point redeems get their own pane.",
+        "phrases": [
+          "what are the bits for",
+          "what do bits do",
+          "what do the bits do",
+          "bits+for",
+          "bits+do",
+          "bits+what",
+          "why+cheer"
+        ]
+      },
+      "commands": {
+        "cmd": "help",
+        "phrases": [
+          "what commands",
+          "what can i type",
+          "list of commands",
+          "what are the commands",
+          "what can i do",
+          "how+commands"
+        ]
+      },
+      "hub": {
+        "cmd": "hub",
+        "phrases": [
+          "is there a website",
+          "is there a site",
+          "is there a page",
+          "wheres the page",
+          "where+website",
+          "where+site",
+          "wheres+website",
+          "wheres+site",
+          "wheres+page",
+          "link+site",
+          "website+link"
+        ]
+      },
+      "bug": {
+        "reply": "If you found a bug, head to the guild hall and use the Suggestion Box - !hub to get there. The builders read every one.",
+        "phrases": [
+          "bug",
+          "broken",
+          "glitch",
+          "not working",
+          "found a bug",
+          "report a bug",
+          "bug+report"
+        ]
+      },
+      "suggest": {
+        "reply": "Got an idea for Bellmire? The guild hall has a Suggestion Box - !hub and look for it. Every suggestion gets read.",
+        "phrases": [
+          "suggestion",
+          "feature request",
+          "you should add",
+          "idea for",
+          "i have an idea",
+          "suggest+feature",
+          "add+to+game"
+        ]
+      },
+      "afk": {
+        "reply": "The game runs itself while the streamer is away - your hero keeps living, fighting and trading. !hero to check on yours.",
+        "phrases": [
+          "is anyone here",
+          "is the streamer here",
+          "streamer+away",
+          "are you a bot",
+          "is this a bot",
+          "afk",
+          "anyone+home"
+        ]
+      },
+      "died": {
+        "reply": "A fall is not the end. Your hero wakes in Bellmire with the same gear and the fall on their record. What they carried stays on the floor - go back down for it. !hero shows the damage.",
+        "phrases": [
+          "i died",
+          "am i dead",
+          "respawn",
+          "dead+hero",
+          "hero+died",
+          "hero+dead",
+          "my hero+dead"
+        ]
+      },
+      "howdelve": {
+        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere.",
+        "phrases": [
+          "how does delving work",
+          "what is a delve",
+          "what does delve do",
+          "how+delve",
+          "delve+work",
+          "what+delve"
+        ]
+      },
+      "howbands": {
+        "reply": "A band is a party of heroes delving together. !muster joins the next one forming - bands share the danger and split what they find.",
+        "phrases": [
+          "what are bands",
+          "what is a band",
+          "how do parties work",
+          "how+bands",
+          "how+party",
+          "band+work",
+          "what+band"
+        ]
+      },
+      "standing": {
+        "reply": "Standing is your place on the guild roll - earned by gold, kills and surviving. The deeper you go, the faster it climbs. !guild shows the ranks. On the hub too, under Guild Roll.",
+        "phrases": [
+          "what is standing",
+          "what does standing do",
+          "how do i rank up",
+          "how+rank",
+          "how+standing",
+          "what+standing"
+        ]
+      },
+      "permadeath": {
+        "reply": "Death is not the end of a hero. They wake in town, keep their gear and their level, and the fall goes on their record. What they were carrying stays on the floor until someone fetches it.",
+        "phrases": [
+          "what happens when i die",
+          "permadeath",
+          "perma death",
+          "is death permanent",
+          "do i lose my hero",
+          "what+happens+die"
+        ]
+      },
+      "creator": {
+        "reply": "Built by JestSayin96 - the game, the bot, the guild hall, all of it. Come watch it grow.",
+        "phrases": [
+          "who made this",
+          "who is jestsayin",
+          "who made the game",
+          "who built this",
+          "who+made+game",
+          "who+built+game",
+          "who+created"
+        ]
+      },
+      "howoil": {
+        "reply": "Oil lights your lamp for the scar. No lamp, no delve. !oil before you !delve - the town gives one free.",
+        "phrases": [
+          "what is oil",
+          "why oil",
+          "need oil",
+          "what+oil",
+          "why+need+oil",
+          "oil+for",
+          "what does oil do"
+        ]
+      },
+      "thanks": {
+        "reply": "The town appreciates you.",
+        "phrases": [
+          "thanks bot",
+          "good bot",
+          "ty bot",
+          "thank you bot",
+          "thx bot",
+          "thanks+bellmirebro",
+          "good+bellmirebro"
+        ]
+      }
+    }
+  },
+  "foreign": {
+    "_why": "Other apps reading the same chat (Mr. E, Nov 11). Bellmire never answers these, and never nudges a word that is one of them, starts with one of their prefixes, or is a near miss of one - a viewer's !hug works in the overlay, and a 'No !hug here' in the Chronicle would read as a broken game. A new overlay command is an edit here, not in code. Never add a Bellmire command that matches one.",
+    "fightoverlay": {
+      "prefixes": [
+        "v"
+      ],
+      "exact": [
+        "jump",
+        "dance",
+        "sit",
+        "wave",
+        "hat",
+        "charge",
+        "color",
+        "random",
+        "hideavatar",
+        "hug",
+        "attack",
+        "slap",
+        "punch",
+        "bomb",
+        "explode",
+        "avatar",
+        "class",
+        "accept",
+        "royale",
+        "join",
+        "basketball",
+        "hoop",
+        "shoot",
+        "boss",
+        "megaboss",
+        "lounge",
+        "war",
+        "fight",
+        "village",
+        "log",
+        "roll",
+        "feed",
+        "8ball",
+        "mass",
+        "vshop",
+        "vbuy",
+        "vpoints",
+        "vgive",
+        "vtop",
+        "vduel",
+        "vslots",
+        "vcoins",
+        "vgold",
+        "vlb",
+        "vleaderboard",
+        "vstats",
+        "vroll",
+        "vhelp",
+        "vcommands"
+      ]
+    },
+    "chat_bots": {
+      "prefixes": [],
+      "exact": [
+        "discord",
+        "so"
+      ]
+    }
+  }
+}

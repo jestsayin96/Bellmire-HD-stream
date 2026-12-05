@@ -1,0 +1,90 @@
+{
+ "bet_open": {
+  "name": "Bet Open, Stake Held in a Sealed Chest",
+  "group": "bets",
+  "rarity": "common",
+  "opaque": 0.234,
+  "span": 0.668,
+  "subject_frac": 0.167
+ },
+ "bet_won": {
+  "name": "Bet Won, Chest Open and Heaped",
+  "group": "bets",
+  "rarity": "uncommon",
+  "opaque": 0.233,
+  "span": 0.637,
+  "subject_frac": 0.169
+ },
+ "bet_lost": {
+  "name": "Bet Lost, Chest Open and Empty",
+  "group": "bets",
+  "rarity": "common",
+  "opaque": 0.217,
+  "span": 0.637,
+  "subject_frac": 0.133
+ },
+ "bet_push": {
+  "name": "Bet Pushed, Stakes Level on the Scale",
+  "group": "bets",
+  "rarity": "common",
+  "opaque": 0.237,
+  "span": 0.691,
+  "subject_frac": 0.144
+ },
+ "bet_closed": {
+  "name": "Bets Closed, Shutters Barred",
+  "group": "bets",
+  "rarity": "common",
+  "opaque": 0.252,
+  "span": 0.637,
+  "subject_frac": 0.184
+ },
+ "ev_festival": {
+  "name": "Festival, Maypole and Ribbons",
+  "group": "events",
+  "rarity": "uncommon",
+  "opaque": 0.173,
+  "span": 0.664,
+  "subject_frac": 0.139
+ },
+ "ev_raid": {
+  "name": "Raid, Broken Palisade and Arrow",
+  "group": "events",
+  "rarity": "common",
+  "opaque": 0.198,
+  "span": 0.637,
+  "subject_frac": 0.118
+ },
+ "ev_fire": {
+  "name": "Fire, Charred Frame and Embers",
+  "group": "events",
+  "rarity": "common",
+  "opaque": 0.189,
+  "span": 0.637,
+  "subject_frac": 0.097
+ },
+ "ev_dragon": {
+  "name": "Dragon, Scorched Ground and a Fang",
+  "group": "events",
+  "rarity": "rare",
+  "opaque": 0.162,
+  "span": 0.637,
+  "subject_frac": 0.104
+ },
+ "ev_market": {
+  "name": "Market Day, Stall and Awning",
+  "group": "events",
+  "rarity": "uncommon",
+  "opaque": 0.246,
+  "span": 0.633,
+  "subject_frac": 0.187
+ },
+ "ev_quiet": {
+  "name": "Nothing Happening, Still Bell",
+  "group": "events",
+  "rarity": "common",
+  "opaque": 0.185,
+  "span": 0.715,
+  "subject_frac": 0.069
+ }
+}

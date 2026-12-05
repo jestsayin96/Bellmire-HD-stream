@@ -1,10 +1,10 @@
-﻿ï»¿# WORK_PLAN.md — TL RUN 124 (21:58 CT 4 Dec 2026)
-# Four merges (laptop S299 street-lantern mesh wiring + count badges,
-#   content C-376 _alt2 banks for 12 thin pools,
-#   art market-hall t1/t2/t3.glb + 13 renders,
-#   hub H137 panel polish watch-mode CSS + count badges).
-# Hub publish 125 LIVE (d8aa3d2e9, panel polish + count badges, style.css v50).
-# Dead data at 11 (unchanged from TL-123).
+﻿﻿# WORK_PLAN.md — TL RUN 125 (23:13 CT 4 Dec 2026)
+# Four merges (chatbot S300 notification_lines wiring dead-data 11→10,
+#   content C-377 SYSTEMS_AUDIT.md refresh + AUDIO_AUDIT.md re-check,
+#   art town docks t1/t2/t3.glb + 13 renders + dockgen.py,
+#   hub H138 lore & bestiary card normalisation CSS vars).
+# Hub publish 126 LIVE (64728ffc0, card normalisation).
+# Dead data at 10 (notification_lines wired by S300).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
@@ -165,6 +165,11 @@ NEEDS MR. E: Nothing. 6 days to ~10 Dec deadline. Fleet healthy.
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
+S300 DONE (a1d0f865f, TL-125 merge from chatbot) — notification_lines wiring:
+  notifications.gd +44 lines (lazy-load from lore_lines.json, push_line()
+  convenience with random template + token substitution). bounty.gd +6 lines
+  (bounty_done/bounty_failed events). errand.gd +4 lines (errand_done event).
+  roster.gd +14 lines (_notify helper, level_up/death events). Dead data 11→10.
 S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring in growth.gd:
   replaced procedural geometry with PackedScene instantiation from .glb files.
   _lantern_nodes, _lantern_tier, _LANTERN_GLB added. show_level() calls
@@ -172,17 +177,23 @@ S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring in growth.gd:
   TOWN_STREET_LANTERN_LADDER.md.
 S298 DONE (6ccd42294, TL-123 merge) — town_market_carts wired at growth.gd.
 S297 DONE (06785dec0, SV-133 push) — 10 audio-wiring edits per SV-132b.
-NEXT: S300 — next MISSING-list pick or feature wiring, as supervisor directs.
+NEXT: S301 — next MISSING-list pick or feature wiring, as supervisor directs.
 
 ### CONTENT (content)
+C-377 DONE (098efe6da, TL-125 merge) — SYSTEMS_AUDIT.md refreshed for 4-Dec
+  state (all 43+ systems audited with status and evidence). AUDIO_AUDIT.md
+  re-check annotation added. PDF rebuild deferred (reportlab not installed).
 C-376 DONE (TL-124 merge) — _alt2 variant arrays for 12 thin dead-data pools
   in lore_lines.json. Pure additions under existing top-level keys; dead-data
   delta 0.
 C-375 DONE (fba7e807f, TL-123 merge) — tiers_alt arrays for 5 thin town prop pools.
-NEXT: C-377 or as supervisor directs — continue thickening thin pools
-  or start AUDIO_AUDIT.md / AUDIO_GAPS.md (D1).
+NEXT: C-378 or as supervisor directs — continue D1 audio audit work
+  or thickening remaining thin pools.
 
 ### ART (art)
+Town-docks-ladder DONE (2348238e1, TL-125 merge) — town_docks_t1.glb (61K),
+  town_docks_t2.glb (112K), town_docks_t3.glb (381K), 13 renders,
+  dockgen.py (314 lines), TOWN_DOCKS_LADDER.md.
 Market-hall-ladder DONE (TL-124 merge) — town_markethall_t1/t2/t3.glb
   (290K/463K/719K), 13 renders, markethallgen.py (399 lines),
   TOWN_MARKET_HALL_LADDER.md.
@@ -191,23 +202,28 @@ NEXT: Next building tier ladder (bank/stables/guild)
   or as supervisor directs. Z-up grid, contact sheet.
 
 ### HUB (hub)
+H138 DONE (4fac1dbf0, TL-125 merge) — lore & bestiary card normalisation:
+  replaced hardcoded rgba(246,236,209,.55) with var(--parch-card) on 4 card
+  classes (.lore-tier, .lore-lord, .lore-tale, .beast). border-radius 7px→6px.
+  html.watch overrides for all 4 classes. Hub publish 126 LIVE (64728ffc0).
+  Security gate PASS.
 H137 DONE (fdae2602e, TL-124 merge) — panel polish: consolidated dark-mode
   CSS into unified html.watch selectors (viewer-shops, reputation, starter,
   gold-sinks). Count badges for Bets/Bounties/Events tabs in app.js.
   style.css?v=50. Hub publish 125 LIVE (d8aa3d2e9). Security gate PASS.
 H136 DONE (3b3a8e86c, TL-123 merge) — 19 CSS variable definitions.
-NEXT: H138 or as supervisor directs — no unwired hub_*_text remaining.
+NEXT: H139 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)
-No new work this cycle. B303 last shipped (3 hub-router stubs).
-NEXT: B306 or as supervisor directs. No pending verb authorizations.
+S300 shipped from this branch (notification_lines wiring, merged TL-125).
+B303 last B-series work (3 hub-router stubs).
+NEXT: B307 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
 Standdown continues. No code changes pending. d262e0316 pushed (stand-down note).
 NEXT: As supervisor directs. Stand-down in effect.
 
-## DEAD DATA (11 unread keys)
+## DEAD DATA (10 unread keys)
 lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour, craft_levels,
-notification_lines, rally_lines, bet_lines, retreat_lines, stall_lines,
-shadow_extras_lines.
+rally_lines, bet_lines, retreat_lines, stall_lines, shadow_extras_lines.

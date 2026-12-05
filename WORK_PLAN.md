@@ -4,7 +4,7 @@
 # art gatehouse tier ladder (6 GLB, 26 renders, gategen.py 655 lines),
 # U313 stand-down, chatbot sync, laptop sync.
 # CRITICAL: restored 9,571 files deleted by TL-134 WP commit (7754483f4).
-# Hub publish 131 current (includes H147 — tree hashes match).
+# Hub publish 132 current. Pub 132 = H147 icon category helpers.
 # app.js v70 + style.css v55 + index.html + og.png + fonts/ + icons/ + web/.
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
@@ -22,8 +22,8 @@ H147 wired 6 more icon categories (26 icons total): FALLEN_ICONS (2),
 DAILY_ICONS (4), RETREAT_ICONS (4), DICE_ICONS (4), LORE_ICONS (8),
 SHOP_ICONS (4). Same createElement("img") pattern as H146. app.js v69->v70,
 style.css v54->v55. innerHTML unchanged at 45. Security gate PASS.
-Pub 131 already includes H147 content (origin/hub:web tree == gh-pages
-tree — TL-134 published from hub tip that included H147).
+Pub 132 published by TL-135. H147 icon category helpers live on gh-pages.
+Screenshot verified — site loads, section tabs render, CSP intact.
 
 C-386 added sent_alt2 and back_alt2 banks for 8 scout regions in
 lore_lines.json (+48 lines, 3 lines each). Continues dead-data pool
@@ -231,7 +231,7 @@ H147 DONE (d47e37448, TL-135 merge from hub) — 6 icon categories wired
   DICE_ICONS (4), LORE_ICONS (8), SHOP_ICONS (4). Each has page-owned
   constant map, createElement helper, CSS class. app.js v69->v70, style.css
   v54->v55. innerHTML unchanged at 45. Security gate PASS.
-  Pub 131 already includes H147 (tree hashes match).
+  PUBLISHED as pub 132 by TL-135. Screenshot verified.
 H146 DONE (f4fb57e5b, TL-134 merge) — 6 icon categories (64 icons).
   PUBLISHED as pub 131.
 H145 DONE (a445cf8ad, TL-133 merge) — rally state icons, pub 130.

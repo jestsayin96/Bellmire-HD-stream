@@ -6,3 +6,4 @@ IDLE 2026-12-05 06:51:41 -0600 (QA tester) gate re-run done
 RUNNING 2026-12-05T07:11:27 -0600 (game build) S309 one-liners + snapshot freq
 
 IDLE 2026-12-05 07:25:40 -0600 S309 dormant audio voices wired, committed and pushed
+RUNNING 2026-12-05T10:14:24 -0600 (game build) S311 hurt voice + dormant audio wiring

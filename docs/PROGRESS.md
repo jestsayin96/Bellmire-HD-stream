@@ -378,3 +378,9 @@ WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor direc
 - **What**: Townsfolk death cry: added `voice_sex() + "_death"` call in `_death_fx()` so defenders cry out when killed during raids. Uses existing `female_death_*.ogg` and `male_death_*.ogg` files (already in sfx.gd SETS, never called). Respects VOICE_GAP throttle to prevent sound spam during mass casualties. Animal wolf howl: added `"Wolf": "wolf_howl"` to animal.gd VOICE dict — Wolf is spawned in town (town.gd:4431) but had no voice entry; `wolf_howl_*.ogg` files already in sfx.gd SETS.
 - **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor rc=0 ✓
 - **Files**: scripts/townsfolk.gd (+7 lines), scripts/animal.gd (+1 line)
+
+### D311 — S311 Wire townsfolk hurt voice (2026-12-05 10:25 CT)
+- **Item**: Audio paths (D1) — wire dormant hurt voice files into game code
+- **What**: Townsfolk hurt cry: added `voice_sex() + "_hurt"` call in `_flash()` so defenders cry out when hit during raids. Uses existing `female_hurt_*.ogg` and `male_hurt_*.ogg` files (already in sfx.gd SETS at 0.12 master vol, never called). 40% trigger chance (lighter than death's 100%), -6.0 dB (quieter than death's -4.0). Respects VOICE_GAP throttle. Follows S309 death-cry pattern exactly.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk runs ✓, delve_test OK ✓, offfloor rc=0 ✓
+- **Files**: scripts/townsfolk.gd (+7 lines in _flash())

@@ -75,7 +75,7 @@ const KIT_MAT_NAMES := ["MI_Brick", "MI_UnevenBrick", "MI_Plaster", "MI_RockTrim
 ## terracotta, so tinting it red would just oversaturate.
 const LIVERY_TINT := {
     "blue":   Color(0.58, 0.68, 0.95),
-    "green":  Color(0.78, 0.85, 0.74),   # D26: was (0.62,0.84,0.60) - read as bright green paint on terracotta; now a subtle weathered sage
+    "green":  Color(0.60, 0.65, 0.72),   # D27 (Mr. E 4 Dec): sage read as grass under sun and blended with the lawn; now muted slate so green district reads as slate-tile roof
     "red":    Color(1.00, 1.00, 1.00),
     "yellow": Color(1.00, 0.88, 0.52),
 }
@@ -374,6 +374,17 @@ var errand: Errand
 var dropbag: Dropbag
 var morality: Morality
 var season: Node  # Season (System 30)
+var achievements: Node  # Achievements (System 32)
+var crafting: Node  # Crafting (System 26)
+var scout: Node  # Scout (System 27)
+var bounty: Node  # Bounty Board (System 28)
+var notifications: Node  # Notifications (System 36)
+var training_ground: Node  # Training Ground (System 17)
+var rally: Node  # Rally (System 23)
+var bets: Node  # Spectator Bets (System 31)
+var retreat: Node  # Retreat (System 24)
+var viewer_shop: Node  # Viewer Shops (System 29)
+var shadow_hall: Node  # Shadow Hall extras (System 43)
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -585,6 +596,56 @@ func _ready() -> void:
     season.name = "Season"
     add_child(season)
     season.call_deferred("setup", self)
+    var _AchievementsScript = load("res://scripts/achievements.gd")
+    achievements = _AchievementsScript.new()
+    achievements.name = "Achievements"
+    add_child(achievements)
+    achievements.call_deferred("setup", self)
+    var _CraftingScript = load("res://scripts/crafting.gd")
+    crafting = _CraftingScript.new()
+    crafting.name = "Crafting"
+    add_child(crafting)
+    crafting.call_deferred("setup", self)
+    var _ScoutScript = load("res://scripts/scout.gd")
+    scout = _ScoutScript.new()
+    scout.name = "Scout"
+    add_child(scout)
+    scout.call_deferred("setup", self)
+    var _BountyScript = load("res://scripts/bounty.gd")
+    bounty = _BountyScript.new()
+    bounty.name = "Bounty"
+    add_child(bounty)
+    bounty.call_deferred("setup", self)
+    var _NotifyScript = load("res://scripts/notifications.gd")
+    notifications = _NotifyScript.new()
+    notifications.name = "Notifications"
+    add_child(notifications)
+    notifications.call_deferred("setup", self)
+    var _TrainScript = load("res://scripts/training_ground.gd")
+    training_ground = _TrainScript.new()
+    training_ground.name = "TrainingGround"
+    add_child(training_ground)
+    training_ground.call_deferred("setup", self)
+    var _BetsScript = load("res://scripts/bets.gd")
+    bets = _BetsScript.new()
+    bets.name = "Bets"
+    add_child(bets)
+    bets.call_deferred("setup", self)
+    var _RetreatScript = load("res://scripts/retreat.gd")
+    retreat = _RetreatScript.new()
+    retreat.name = "Retreat"
+    add_child(retreat)
+    retreat.call_deferred("setup", self)
+    var _ViewerShopScript = load("res://scripts/viewer_shop.gd")
+    viewer_shop = _ViewerShopScript.new()
+    viewer_shop.name = "ViewerShop"
+    add_child(viewer_shop)
+    viewer_shop.call_deferred("setup", self)
+    var _ShadowHallScript = load("res://scripts/shadow_hall.gd")
+    shadow_hall = _ShadowHallScript.new()
+    shadow_hall.name = "ShadowHall"
+    add_child(shadow_hall)
+    shadow_hall.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

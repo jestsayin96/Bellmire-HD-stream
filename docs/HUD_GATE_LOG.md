@@ -51,3 +51,11 @@ bank balance chip, inn room status chip, daily streak chip (daily.gd landed in S
 - Render (windowed 1920 wide, window clamped to 1061 high; 2560 and 1440 height NOT honoured): renders/cycles/20261203_u300/before_1920x1061_s150.png vs after_1920x1061_s150.png (also s100, s125, 2560-wide after). Lane titles 30->26, Now-watching 24->19 px at 1080p; text fits panes at 150%.
 - NOT done: Chronicle strip 25% -> 15% occupancy - at rest the band/scroll is unchanged in render (only card margins trimmed); needs a design call on band/scroll geometry (hud_dock.gd). No true 1440p render.
 - Gate: headless --quit-after 300 - no error in my files; unrelated SCRIPT ERROR snapshot_pub.gd:271 (_text_dicts on town.gd) - not mine, hub/game lane.
+
+
+## U301 stand-down (2026-12-03 21:55 -0600) - no code change, no Godot run
+- WORK_PLAN HUD row is stale (still says "Dropbag timer"); U298 chip + U299 render already landed and U300 (b5af6067b, SV-112) is merged into hud-ui. Nothing in the plan's HUD row is open.
+- Open leftover from SV-112 item 4 (Chronicle strip ~25% -> ~15% occupancy) NOT done on purpose: hud_dock.gd STRIP=0.273 is Mr. E's own L39b ruling (Nov 13, annotated screenshot: "the box was too SHORT", ~0.37w x ~0.27h, extra height = more readable lines). SV-112 asks to undo that. Conflicts with a direct Mr. E ruling -> needs Mr. E to pick a height (e.g. 0.273 keep / 0.20 / 0.15). One-constant change once decided.
+- U299 "dropbag label drops to bare time under long caption" is the designed fallback (caption outranks chip: full text, then bare time, else nothing), not a bug. Left as is.
+- Town level + growth band (Standing Order 1) already shipped U217..U293; nothing open.
+- RUN_LOCK: RUNNING written 21:53 (no Godot launched), IDLE written at release.

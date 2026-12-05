@@ -204,6 +204,33 @@ func build_payload() -> Dictionary:
     out["quest_board"] = _quest_board_block()  # S220: quest board rotation
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     out["errand_board"] = _errand_board_block()  # S273: errand board rotation
+    out["bounty_board"] = _bounty_board_block()  # S281: bounty board rotation
+    # S284: community boss rally snapshot
+    var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
+    if _rl and _rl.has_method("snapshot_data"):
+        out.merge(_rl.snapshot_data())
+    else:
+        out["rally_active"] = false
+    # S285: spectator bets snapshot
+    var _bt: Node = town.get_node("Bets") if town and town.has_node("Bets") else null
+    if _bt and _bt.has_method("snapshot_data"):
+        out.merge(_bt.snapshot_data())
+    else:
+        out["bet_round"] = false
+    # S287: viewer shops snapshot
+    var _vs: Node = town.get_node("ViewerShop") if town and town.has_node("ViewerShop") else null
+    if _vs and _vs.has_method("snapshot_data"):
+        out.merge(_vs.snapshot_data())
+    else:
+        out["shops_open"] = 0
+        out["shops_listings"] = 0
+    # S288 (additive): shadow hall global snapshot
+    var _sh: Node = town.get_node("ShadowHall") if town and town.has_node("ShadowHall") else null
+    if _sh and _sh.has_method("snapshot_data"):
+        out.merge(_sh.snapshot_data())
+    else:
+        out["shadow_hall_members"] = 0
+        out["shadow_duels_today"] = 0
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -309,6 +336,15 @@ const ROLL_TIERS := ["crit", "good", "mixed", "bad", "fumble"]
 ## ADDITIVE - an empty array until a viewer rolls, and the hub shows its honest empty state.
 ## by/what/result/cost are W1a-cleaned (control chars stripped, capped); tier is only ever
 ## one of the five words the hub's TIER_ALIAS whitelists.
+# ---------------------------------------------------------------- S281 the bounty board
+
+## S281 (additive): the bounty board block for the hub. Rotates daily.
+func _bounty_board_block() -> Array[Dictionary]:
+    var _bn: Node = town.get_node("Bounty") if town and town.has_node("Bounty") else null
+    if _bn == null:
+        return []
+    return _bn.board_snapshot()
+
 func _rolls() -> Array:
     var out: Array = []
     var src = town.get("viewer_rolls") if town else null
@@ -912,6 +948,176 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["prestige"] = _sn.prestige(id) if _sn else 0
     row["prestige_tier"] = _sn.tier(id) if _sn else "newcomer"
     row["season_days_left"] = _sn.days_remaining() if _sn else 0
+    # S278 (additive): deeds & title fields for the hub Deeds panel.
+    var _ach: Node = town.get_node("Achievements") if town and town.has_node("Achievements") else null
+    if _ach:
+        _ach.check_all(id)  # scan stats, award any new deeds
+        var _ad: Dictionary = _ach.hero_snapshot(id)
+        row["deeds_earned"] = _ad.get("deeds_earned", 0)
+        row["deeds_total"] = _ad.get("deeds_total", 0)
+        row["title"] = _ad.get("title", "")
+        row["deeds_recent"] = _ad.get("deeds_recent", [])
+    else:
+        row["deeds_earned"] = 0
+        row["deeds_total"] = 0
+        row["title"] = ""
+        row["deeds_recent"] = []
+    # S279 (additive): crafting stats for the hub Crafting panel.
+    var _cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
+    if _cr:
+        var _cd: Dictionary = _cr.hero_snapshot(id)
+        row["craft_total"] = _cd.get("craft_total", 0)
+        row["craft_forge"] = _cd.get("craft_forge", 0)
+        row["craft_armour"] = _cd.get("craft_armour", 0)
+        row["craft_brew"] = _cd.get("craft_brew", 0)
+        row["craft_oil"] = _cd.get("craft_oil", 0)
+        row["craft_repair"] = _cd.get("craft_repair", 0)
+        row["craft_level"] = _cd.get("craft_level", 0)
+    else:
+        row["craft_total"] = 0
+        row["craft_forge"] = 0
+        row["craft_armour"] = 0
+        row["craft_brew"] = 0
+        row["craft_oil"] = 0
+        row["craft_repair"] = 0
+        row["craft_level"] = 0
+    # S280 (additive): scouting stats for the hub Scout panel.
+    var _sc: Node = town.get_node("Scout") if town and town.has_node("Scout") else null
+    if _sc:
+        var _sd: Dictionary = _sc.hero_snapshot(id)
+        row["scout_total"] = _sd.get("scout_total", 0)
+        row["scout_out"] = _sd.get("scout_out", "")
+        row["scout_region"] = _sd.get("scout_region", "")
+        row["scout_time_left"] = _sd.get("scout_time_left", 0)
+        row["scout_done"] = _sd.get("scout_done", false)
+        row["scout_cooldown"] = _sd.get("scout_cooldown", 0)
+    else:
+        row["scout_total"] = 0
+        row["scout_out"] = ""
+        row["scout_region"] = ""
+        row["scout_time_left"] = 0
+        row["scout_done"] = false
+        row["scout_cooldown"] = 0
+    # S281 (additive): bounty stats for the hub Bounty panel.
+    var _bn: Node = town.get_node("Bounty") if town and town.has_node("Bounty") else null
+    if _bn:
+        var _bd: Dictionary = _bn.hero_snapshot(id)
+        row["bounty_total"] = _bd.get("bounty_total", 0)
+        row["bounty_active"] = _bd.get("bounty_active", "")
+        row["bounty_name"] = _bd.get("bounty_name", "")
+        row["bounty_progress"] = _bd.get("bounty_progress", 0)
+        row["bounty_target"] = _bd.get("bounty_target", 0)
+        row["bounty_done"] = _bd.get("bounty_done", false)
+    else:
+        row["bounty_total"] = 0
+        row["bounty_active"] = ""
+        row["bounty_name"] = ""
+        row["bounty_progress"] = 0
+        row["bounty_target"] = 0
+        row["bounty_done"] = false
+    # S284 (additive): rally stats for the hub Rally panel.
+    var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
+    if _rl and _rl.has_method("hero_snapshot"):
+        var _rd: Dictionary = _rl.hero_snapshot(id)
+        row["rally_total"] = _rd.get("rally_total", 0)
+        row["rally_in"] = _rd.get("rally_in", false)
+        row["rally_blows"] = _rd.get("rally_blows", 0)
+    else:
+        row["rally_total"] = 0
+        row["rally_in"] = false
+        row["rally_blows"] = 0
+    # S285 (additive): spectator bet stats for the hub.
+    var _bt: Node = town.get_node("Bets") if town and town.has_node("Bets") else null
+    if _bt and _bt.has_method("hero_snapshot"):
+        var _bd: Dictionary = _bt.hero_snapshot(id)
+        row["bet_active"] = _bd.get("bet_active", false)
+        row["bet_option"] = _bd.get("bet_option", "")
+        row["bet_amount"] = _bd.get("bet_amount", 0)
+    else:
+        row["bet_active"] = false
+        row["bet_option"] = ""
+        row["bet_amount"] = 0
+    # S286 (additive): retreat stats for the hub Retreat panel.
+    var _rt: Node = town.get_node("Retreat") if town and town.has_node("Retreat") else null
+    if _rt and _rt.has_method("hero_snapshot"):
+        var _rd2: Dictionary = _rt.hero_snapshot(id)
+        row["retreat_in_scar"] = _rd2.get("retreat_in_scar", false)
+        row["retreat_ready"] = _rd2.get("retreat_ready", false)
+        row["retreat_cooldown"] = _rd2.get("retreat_cooldown", 0)
+        row["retreat_cost"] = _rd2.get("retreat_cost", 0)
+        row["retreat_party"] = _rd2.get("retreat_party", "")
+        row["retreat_pending"] = _rd2.get("retreat_pending", false)
+    else:
+        row["retreat_in_scar"] = false
+        row["retreat_ready"] = false
+        row["retreat_cooldown"] = 0
+        row["retreat_cost"] = 0
+        row["retreat_party"] = ""
+        row["retreat_pending"] = false
+    # S287 (additive): viewer shop stats for the hub.
+    var _vs2: Node = town.get_node("ViewerShop") if town and town.has_node("ViewerShop") else null
+    if _vs2 and _vs2.has_method("hero_snapshot"):
+        var _vd: Dictionary = _vs2.hero_snapshot(id)
+        row["shop_open"] = _vd.get("shop_open", false)
+        row["shop_stock_count"] = _vd.get("shop_stock_count", 0)
+        row["shop_listings"] = _vd.get("shop_listings", [])
+        row["shop_sales_total"] = _vd.get("shop_sales_total", 0)
+        row["shop_gold_earned"] = _vd.get("shop_gold_earned", 0)
+    else:
+        row["shop_open"] = false
+        row["shop_stock_count"] = 0
+        row["shop_listings"] = []
+        row["shop_sales_total"] = 0
+        row["shop_gold_earned"] = 0
+    # S288 (additive): shadow hall per-hero stats.
+    var _sh2: Node = town.get_node("ShadowHall") if town and town.has_node("ShadowHall") else null
+    if _sh2 and _sh2.has_method("hero_snapshot"):
+        var _shd: Dictionary = _sh2.hero_snapshot(id)
+        row["shadow_duel_wins"] = _shd.get("shadow_duel_wins", 0)
+        row["shadow_duel_losses"] = _shd.get("shadow_duel_losses", 0)
+        row["shadow_jobs_done"] = _shd.get("shadow_jobs_done", 0)
+        row["shadow_confiscations"] = _shd.get("shadow_confiscations", 0)
+    else:
+        row["shadow_duel_wins"] = 0
+        row["shadow_duel_losses"] = 0
+        row["shadow_jobs_done"] = 0
+        row["shadow_confiscations"] = 0
+    # S282 (additive): notification stats for the hub.
+    var _nn: Node = town.get_node("Notifications") if town and town.has_node("Notifications") else null
+    if _nn:
+        var _nd: Dictionary = _nn.hero_snapshot(h)
+        row["notify_unread"] = _nd.get("notify_unread", 0)
+        row["notify_total"] = _nd.get("notify_total", 0)
+        row["notify_recent"] = _nd.get("notify_recent", [])
+    else:
+        row["notify_unread"] = 0
+        row["notify_total"] = 0
+        row["notify_recent"] = []
+    # S283 (additive): training ground stats for the hub.
+    var _tg: Node = town.get_node("TrainingGround") if town and town.has_node("TrainingGround") else null
+    if _tg:
+        var _td: Dictionary = _tg.hero_snapshot(id)
+        row["training_in"] = _td.get("training_in", false)
+        row["training_graduated"] = _td.get("training_graduated", false)
+        row["training_visits"] = _td.get("training_visits", 0)
+        row["training_lessons_done"] = _td.get("training_lessons_done", 0)
+        row["training_l_move"] = _td.get("training_l_move", false)
+        row["training_l_strike"] = _td.get("training_l_strike", false)
+        row["training_l_guard"] = _td.get("training_l_guard", false)
+        row["training_l_potion"] = _td.get("training_l_potion", false)
+        row["training_l_gear"] = _td.get("training_l_gear", false)
+        row["training_l_party"] = _td.get("training_l_party", false)
+    else:
+        row["training_in"] = false
+        row["training_graduated"] = false
+        row["training_visits"] = 0
+        row["training_lessons_done"] = 0
+        row["training_l_move"] = false
+        row["training_l_strike"] = false
+        row["training_l_guard"] = false
+        row["training_l_potion"] = false
+        row["training_l_gear"] = false
+        row["training_l_party"] = false
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

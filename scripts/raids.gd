@@ -1390,7 +1390,7 @@ func _loose(archer: Townsfolk, r: Dictionary) -> void:
             bolt.look_at(b, Vector3.UP)
             bolt.rotate_object_local(Vector3.RIGHT, PI * 0.5)
     fly.call(0.0)
-    Sfx.at("swing", from, -8.0)
+    Sfx.at("bow_draw", from, -8.0)
     var tw := town.create_tween()
     tw.tween_method(fly, 0.0, 1.0, fl)
     tw.tween_callback(func() -> void:

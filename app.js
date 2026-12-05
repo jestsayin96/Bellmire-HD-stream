@@ -1510,6 +1510,7 @@ function satchelBlock(h) {
 function renderHeroes(hs) {
   $("nHeroes").textContent = hs.length ? hs.length : "";
   $("heroesNote").textContent = hs.length ? (hs.length === 1 ? (HEROES_TEXT.count_one || "1 hero living") : (HEROES_TEXT.count_n || "{n} heroes living").replace("{n}", hs.length)) : "";
+  const hey = $("heroesEyebrow"); if (hey) hey.textContent = HEROES_TEXT.subtitle || "Everyone alive in the town right now.";
   renderMyHeroBanner(hs);
   const q = heroFilter.trim().toLowerCase();
   let list = q ? hs.filter((h) => String(h.name || "").toLowerCase().includes(q)) : hs.slice();
@@ -3011,36 +3012,129 @@ const FALLBACK_CMDS = { order: ["enlist", "hero", "delve", "help"], commands: {
   delve: { short: "Go down into the scar with your hero.", example: "!delve" },
   help: { args: "[command]", short: "The command list; !help <command> for one in detail.", example: "!help forge" } } };
 
+// H114: command-to-group map (client-side; server group field wins if present).
+const CMD_GROUPS = { enlist:"hero",hero:"hero",rank:"hero",catchup:"hero",reroll:"hero",respec:"hero",paths:"hero",specialize:"hero",
+  party:"party",muster:"party",solo:"party",
+  delve:"quests",errand:"quests",
+  inventory:"gear",weapon:"gear",armour:"gear",forge:"gear",armoury:"gear",brew:"gear",repair:"gear",oil:"gear",wear:"gear",dye:"gear",satchel:"gear",upgrade:"gear",
+  look:"town",town:"town",bestiary:"town",miniboss:"town",guild:"town",rep:"town",memorial:"town",hub:"town",festival:"town",checkin:"town",daily:"town",room:"town",caravan:"town",
+  bank:"gold",store:"gold",take:"gold",fish:"gold",dice:"gold",patrons:"gold",
+  help:"other",deepest:"other",deadliest:"other",richest:"other" };
+
 function renderCommands(c) {
-  const src = c && c.commands && Object.keys(c.commands).length ? c : FALLBACK_CMDS;
+  const isFallback = !(c && c.commands && Object.keys(c.commands).length);
+  const src = isFallback ? FALLBACK_CMDS : c;
   const cs = src.commands;
   const order = arr(src.order).filter((k) => cs[k]).concat(Object.keys(cs).filter((k) => !arr(src.order).includes(k)));
   const box = $("cmdList");
   box.replaceChildren();
-  for (const k of order) {
-    const d = cs[k] || {};
-    const det = el("details", "cmd");
-    const sum = el("summary");
-    const nm = el("span", "cname", "!" + k);        // k is a command key, not viewer text, but still textContent
-    sum.append(nm);
-    if (d.args) sum.append(el("span", "cargs", d.args));   // the <colour> canary: textContent keeps the brackets literal
-    sum.append(el("span", "cshort", d.short || d.what || ""));
-    det.append(sum);
-    const body = el("div", "cbody2");
-    if (d.what && d.what !== d.short) body.append(el("div", null, d.what));
-    if (d.cost) { const r = el("div"); r.append(el("b", null, "Cost: "), document.createTextNode(String(d.cost))); body.append(r); }
-    if (d.needs_hero) body.append(el("div", null, "Needs a living hero."));
-    if (arr(d.aliases).length) {
-      const al = el("div", null, "Also: ");
-      d.aliases.forEach((a, i) => { if (i) al.append(document.createTextNode(" ")); al.append(el("code", null, "!" + a)); });
-      body.append(al);
-    }
-    if (d.example) { const r = el("div"); r.append(document.createTextNode("Try: "), el("code", null, d.example)); body.append(r); }
-    det.append(body);
-    box.append(det);
+  // Intro line
+  const introEl = $("cmdIntro");
+  if (introEl) introEl.textContent = CMD_TEXT.intro || "";
+  // Search setup
+  const searchEl = $("cmdSearch");
+  if (searchEl) {
+    searchEl.placeholder = CMD_TEXT.search_hint || CMD_TEXT.search_label || "Find a command";
+    searchEl.setAttribute("aria-label", CMD_TEXT.search_label || "Find a command");
+    if (isFallback) { searchEl.hidden = true; } else { searchEl.hidden = false; }
   }
+  // Count
+  const count = order.length;
+  const hdr = $("cmdHdr");
+  if (hdr) hdr.textContent = count === 1 ? (CMD_TEXT.count_one || "1 command") : (CMD_TEXT.count_n || "{n} commands").replace("{n}", String(count));
+  // "No results" element
+  const noneEl = $("cmdNone");
+  if (noneEl) { noneEl.hidden = true; noneEl.textContent = CMD_TEXT.search_none || "No command matches that."; }
+  // Fallback note
+  if (isFallback && CMD_TEXT.fallback_note) {
+    box.append(el("div", "cmd-note", CMD_TEXT.fallback_note));
+  }
+  // "New here?" tip
+  if (!isFallback && CMD_TEXT.new_title) {
+    const tip = el("div", "cmd-tip");
+    tip.append(el("strong", null, CMD_TEXT.new_title));
+    if (CMD_TEXT.new_line) tip.append(document.createTextNode(" " + CMD_TEXT.new_line));
+    box.append(tip);
+  }
+  // Build grouped command list
+  const groupOrder = ["hero","party","quests","gear","town","gold","other"];
+  const groupLabels = { hero: CMD_TEXT.group_hero || "Hero", party: CMD_TEXT.group_party || "Party",
+    quests: CMD_TEXT.group_quests || "Quests", gear: CMD_TEXT.group_gear || "Gear and shop",
+    town: CMD_TEXT.group_town || "Town", gold: CMD_TEXT.group_gold || "Gold and bank",
+    other: CMD_TEXT.group_other || "Other" };
+  const useGroups = !isFallback && count > 6;
+  const grouped = {};
+  for (const g of groupOrder) grouped[g] = [];
+  for (const k of order) { const gk = (cs[k] && cs[k].group) || CMD_GROUPS[k] || "other"; grouped[gk] ? grouped[gk].push(k) : (grouped.other.push(k)); }
+  for (const g of groupOrder) {
+    if (!grouped[g].length) continue;
+    if (useGroups) box.append(el("h3", "cmd-group", groupLabels[g] || g));
+    for (const k of grouped[g]) {
+      const d = cs[k] || {};
+      const det = el("details", "cmd");
+      det.setAttribute("data-cmd", k);
+      const ariaLabel = (CMD_TEXT.aria_cmd || "{cmd}").replace("{cmd}", "!" + k);
+      det.setAttribute("aria-label", ariaLabel);
+      const sum = el("summary");
+      sum.append(el("span", "cname", "!" + k));
+      if (d.args) sum.append(el("span", "cargs", d.args));
+      sum.append(el("span", "cshort", d.short || d.what || ""));
+      det.append(sum);
+      const body = el("div", "cbody2");
+      if (d.what && d.what !== d.short) body.append(el("div", null, d.what));
+      if (d.cost) { const r = el("div"); r.append(el("b", null, "Cost: "), document.createTextNode(String(d.cost))); body.append(r); }
+      if (d.needs_hero) body.append(el("div", "cmd-dim", CMD_TEXT.need_hero || "Needs a living hero."));
+      if (arr(d.aliases).length) {
+        const al = el("div", null, "Also: ");
+        d.aliases.forEach((a, i) => { if (i) al.append(document.createTextNode(" ")); al.append(el("code", null, "!" + a)); });
+        body.append(al);
+      }
+      if (d.example) {
+        const r = el("div", "cmd-ex");
+        r.append(document.createTextNode((CMD_TEXT.example_label || "Try") + ": "), el("code", null, d.example));
+        const cb = el("button", "cmd-copy", CMD_TEXT.copy || "Copy");
+        cb.type = "button";
+        cb.addEventListener("click", function() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(d.example).then(function() {
+              cb.textContent = CMD_TEXT.copied || "Copied.";
+              setTimeout(function() { cb.textContent = CMD_TEXT.copy || "Copy"; }, 1400);
+            }, function() { cb.textContent = CMD_TEXT.copy_failed || "Could not copy."; setTimeout(function() { cb.textContent = CMD_TEXT.copy || "Copy"; }, 2000); });
+          }
+        });
+        r.append(cb);
+        body.append(r);
+      }
+      det.append(body);
+      box.append(det);
+    }
+  }
+  // Search handler (attach once)
+  if (searchEl && !searchEl._cmdBound) {
+    searchEl._cmdBound = true;
+    searchEl.addEventListener("input", function() {
+      const q = searchEl.value.trim().toLowerCase();
+      let vis = 0;
+      box.querySelectorAll(".cmd").forEach(function(d) {
+        const show = !q || (d.getAttribute("data-cmd") || "").includes(q) || (d.textContent || "").toLowerCase().includes(q);
+        d.hidden = !show;
+        if (show) vis++;
+      });
+      if (hdr) hdr.textContent = vis === 1 ? (CMD_TEXT.count_one || "1 command") : (CMD_TEXT.count_n || "{n} commands").replace("{n}", String(vis));
+      if (noneEl) noneEl.hidden = vis > 0;
+      box.querySelectorAll(".cmd-group").forEach(function(gh) {
+        let next = gh.nextElementSibling, anyVis = false;
+        while (next && !next.classList.contains("cmd-group")) {
+          if (next.classList.contains("cmd") && !next.hidden) anyVis = true;
+          next = next.nextElementSibling;
+        }
+        gh.hidden = !anyVis;
+      });
+    });
+  }
+  // Re-apply filter if search has text
+  if (searchEl && searchEl.value.trim()) { searchEl.dispatchEvent(new Event("input")); }
 }
-
 // ============================================================ THE DIE
 // A true CSS 3D icosahedron. The value is chosen first (crypto.getRandomValues
 // with rejection sampling so all twenty faces are equally likely), then the die
@@ -3944,9 +4038,20 @@ function loreTales(box, src) {
 }
 
 function renderLore() {
+  // H128: LORE_TEXT from hub_lore_text. All DOM through el() -- no innerHTML.
+  const tt = $("loreTitle"); if (tt) tt.textContent = LORE_TEXT.title || "Lore of the valley";
+  const ey = $("loreEyebrow"); if (ey) ey.textContent = LORE_TEXT.eyebrow || "What the town itself says";
+  const nt = $("loreNote"); if (nt) nt.textContent = LORE_TEXT.note || "Bundled from the town's own words - no live fetch, refreshed when the hub is republished.";
   const stamp = $("loreStamp");
-  if (stamp) { stamp.textContent = "frozen from the game's own words (" + LORE_SRC_SHA + ", " + LORE_SRC_DATE + ")"; }
+  if (stamp) {
+    if (LORE_SRC_DATE) {
+      stamp.textContent = (LORE_TEXT.stamp || "Words as of {time}").replace("{time}", LORE_SRC_DATE);
+    } else {
+      stamp.textContent = LORE_TEXT.stamp_unknown || "Date unknown";
+    }
+  }
   const chipBox = $("loreChips");
+  if (chipBox) chipBox.setAttribute("aria-label", LORE_TEXT.chapters_label || "Pick a lore chapter");
   if (chipBox && !chipBox.firstChild) {
     for (const c of LORE_CHAPTERS) {
       const btn = el("button", "chip lorecard", "");
@@ -3954,6 +4059,7 @@ function renderLore() {
       btn.setAttribute("type", "button");
       btn.setAttribute("role", "tab");
       btn.dataset.tab = c.id;
+      if (LORE_TEXT.aria_chapter) btn.setAttribute("aria-label", LORE_TEXT.aria_chapter.replace("{name}", c.label));
       btn.addEventListener("click", () => { loreTab = c.id; renderLore(); });
       chipBox.append(btn);
     }
@@ -3971,7 +4077,7 @@ function renderLore() {
   const src = (MOCK === "lore") ? LORE_FROZEN_MOCK : LORE_FROZEN;
   const ch  = LORE_CHAPTERS.find(c => c.id === loreTab) || LORE_CHAPTERS[0];
   try { ch.build(body, src); }
-  catch (e) { body.append(el("p", "lore-line", "A chapter could not be drawn.")); }
+  catch (e) { body.append(el("p", "lore-line", LORE_TEXT.err_load || "The lore could not be read.")); }
 }
 
 
@@ -5579,6 +5685,39 @@ const ERRAND_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_errand_text && typeof LORE_F
 const DEEDS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_achievements_text && typeof LORE_FROZEN.hub_achievements_text === "object") ? LORE_FROZEN.hub_achievements_text : {};
 // H112: C-342 text dict (hub_bounty_text) for the Bounty Board panel (System 28).
 const BOUNTY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_bounty_text && typeof LORE_FROZEN.hub_bounty_text === "object") ? LORE_FROZEN.hub_bounty_text : {};
+// H113: C-353 text dict (hub_morality_text) for the Name in Town panel (System 44).
+const MORALITY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_morality_text && typeof LORE_FROZEN.hub_morality_text === "object") ? LORE_FROZEN.hub_morality_text : {};
+// H114: C-352 text dict (hub_commands_text) for the Commands reference panel.
+const CMD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_commands_text && typeof LORE_FROZEN.hub_commands_text === "object") ? LORE_FROZEN.hub_commands_text : {};
+// H115: C-342 text dict (hub_dropbag_text) for the Dropped Bags panel (System 19).
+const DROPBAG_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dropbag_text && typeof LORE_FROZEN.hub_dropbag_text === "object") ? LORE_FROZEN.hub_dropbag_text : {};
+// H116: text dict (hub_events_text) for the Town Events panel.
+const EVENTS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_events_text && typeof LORE_FROZEN.hub_events_text === "object") ? LORE_FROZEN.hub_events_text : {};
+    // H117: text dict (hub_dice_text) for the Dice Table panel.
+    const DICE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_dice_text && typeof LORE_FROZEN.hub_dice_text === "object") ? LORE_FROZEN.hub_dice_text : {};
+    // H118: text dict (hub_guild_text) for the Guild panel.
+    const GUILD_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_guild_text && typeof LORE_FROZEN.hub_guild_text === "object") ? LORE_FROZEN.hub_guild_text : {};
+    // H119: text dict (hub_prestige_text) for the Prestige panel.
+    const PRES_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_prestige_text && typeof LORE_FROZEN.hub_prestige_text === "object") ? LORE_FROZEN.hub_prestige_text : {};
+    // H120: text dict (hub_shadow_text) for the Shadow Hall panel.
+    const SHADOW_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_text && typeof LORE_FROZEN.hub_shadow_text === "object") ? LORE_FROZEN.hub_shadow_text : {};
+    // H121: text dict (hub_encyclopedia_text) for the Encyclopedia panel.
+    const ENCY_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_encyclopedia_text && typeof LORE_FROZEN.hub_encyclopedia_text === "object") ? LORE_FROZEN.hub_encyclopedia_text : {};
+    const SHOP_VS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_viewershop_text && typeof LORE_FROZEN.hub_viewershop_text === "object") ? LORE_FROZEN.hub_viewershop_text : {};
+    // H123: text dict (hub_starter_text) for the Starter Kit panel.
+    const STARTER_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_starter_text && typeof LORE_FROZEN.hub_starter_text === "object") ? LORE_FROZEN.hub_starter_text : {};
+    // H124: text dict (hub_reputation_text) for the Reputation panel.
+    const REP_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_reputation_text && typeof LORE_FROZEN.hub_reputation_text === "object") ? LORE_FROZEN.hub_reputation_text : {};
+    // H125: text dict (hub_gold_sinks_text) for the Gold Sinks panel.
+    const GOLDSINKS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_gold_sinks_text && typeof LORE_FROZEN.hub_gold_sinks_text === "object") ? LORE_FROZEN.hub_gold_sinks_text : {};
+    // H126: text dict (hub_fishing_text) for the Fishing panel.
+    const FISHING_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_fishing_text && typeof LORE_FROZEN.hub_fishing_text === "object") ? LORE_FROZEN.hub_fishing_text : {};
+    // H127: text dict (hub_specialize_text) for the Specialize panel.
+    const SPECIALIZE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_specialize_text && typeof LORE_FROZEN.hub_specialize_text === "object") ? LORE_FROZEN.hub_specialize_text : {};
+    // H128: text dict (hub_lore_text) for the Lore panel.
+    const LORE_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_lore_text && typeof LORE_FROZEN.hub_lore_text === "object") ? LORE_FROZEN.hub_lore_text : {};
+    // H129: text dict (hub_shadow_extras_text) for the Hall Business panel.
+    const SHADOW_EXTRAS_TEXT = (LORE_FROZEN && LORE_FROZEN.hub_shadow_extras_text && typeof LORE_FROZEN.hub_shadow_extras_text === "object") ? LORE_FROZEN.hub_shadow_extras_text : {};
 // H105: C-7 text dict (hub_equipment_text) for equipment descriptions.
 // Keyed by lowercase display name. Source: data/items.json hub_equipment_text +
 // equipment.weapons/.armour .name fields. el()-only: descriptions reach DOM
@@ -6046,7 +6185,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -8228,7 +8367,7 @@ function finderOpen(r) {
     bankRoot.append(rCard);
   }
 
-  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); placeStat(); }
+  function paint() { paintProfile(); paintBody(); paintBank(); paintDaily(); paintScout(); paintCraft(); paintRally(); paintNotices(); paintTrain(); paintBets(); paintRetreat(); paintErrand(); paintDeeds(); paintBounty(); paintMorality(); paintDropbag(); paintEvents(); paintDiceTable(); paintGuild(); paintPrestige(); paintShadow(); paintEncyclopedia(); paintViewershop(); paintStarter(); paintReputation(); paintGoldSinks(); paintFishing(); paintSpecialize(); paintShadowExtras(); placeStat(); }
   function paintBody() {
     root.replaceChildren();
     if (!session) { formNode = null; partyNode = null; questLogNode = null; statAnchor = null; }
@@ -8793,6 +8932,9 @@ function finderOpen(r) {
   // town bets_open / bets_settled). "unpublished" until bets system ships.
   // No new hub_actions kind added (per hub directive). BETS_TEXT from
   // hub_bets_text (C-347). All DOM through el() — no innerHTML.
+  // H134: bet state icons from art Icons-27 — page-owned constants, never snapshot text.
+  var BET_ICONS = { open: "web/icons/bets/bet_open.png", closed: "web/icons/bets/bet_closed.png", won: "web/icons/bets/bet_won.png", lost: "web/icons/bets/bet_lost.png", push: "web/icons/bets/bet_push.png" };
+  function betIcon(key) { var src = BET_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "bets-icon"; img.width = 20; img.height = 20; return img; }
   const betsRoot = $("betsBody"), betsStat = $("betsStatus");
   function paintBets() {
     if (!betsRoot) return;
@@ -8828,6 +8970,8 @@ function finderOpen(r) {
       openBets.slice(0, 20).forEach(function(bet) {
         if (!bet || typeof bet !== "object") return;
         const li = el("li", "room-row bets-row");
+        var bIco = betIcon(bet.closed ? "closed" : "open");
+        if (bIco) li.append(bIco);
         const subj = bet.name ? clean(String(bet.name), 40) : "?";
         li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
         if (bet.odds != null) li.append(el("span", "bets-odds", " " + (BETS_TEXT.odds || "Pays {odds} to 1").replace("{odds}", String(bet.odds))));
@@ -8861,6 +9005,8 @@ function finderOpen(r) {
       settled.slice(0, 10).forEach(function(sb) {
         if (!sb || typeof sb !== "object") return;
         const li = el("li", "room-row bets-row bets-done");
+        var sIco = betIcon(sb.result === "won" ? "won" : sb.result === "lost" ? "lost" : sb.result === "push" ? "push" : "closed");
+        if (sIco) li.append(sIco);
         const subj = sb.name ? clean(String(sb.name), 40) : "?";
         li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
         if (sb.result === "won") li.append(el("span", "bets-won", " " + (BETS_TEXT.won || "You won {gold} gold.").replace("{gold}", String(sb.gold || 0))));
@@ -9158,7 +9304,1993 @@ function finderOpen(r) {
   }
 
 
-  // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
+
+  // H113: Name in Town panel (System 44). Morality alignment, shadow hall, jail.
+  // Read-only until engine System 44 actions land (shift, join/leave shadow hall).
+  // MORALITY_TEXT from hub_morality_text (C-353). All DOM through el() — no innerHTML.
+  const moralityRoot = moralityBody, moralityStat = moralityStatus;
+  const ALIGN_TIERS = ["shadow", "shady", "neutral", "good", "virtuous"];
+  const ALIGN_ICONS = { shadow: "web/icons/places/align_shadow.png", shady: "web/icons/places/align_shady.png", neutral: "web/icons/places/align_neutral.png", good: "web/icons/places/align_good.png", virtuous: "web/icons/places/align_virtuous.png" };
+  function paintMorality() {
+    if (!moralityRoot) return;
+    moralityRoot.replaceChildren();
+    if (authOn === null && !session) { moralityRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      moralityRoot.append(el("p", "", MORALITY_TEXT.sign_in || "Sign in to see your name in town"));
+      if (authOn === false) { moralityRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      moralityRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    moralityRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "morality-card");
+    card.append(el("h3", "room-h", MORALITY_TEXT.title || "Name in Town"));
+    card.append(el("p", "note", MORALITY_TEXT.intro || "Every deed is counted. Kind ones and cruel ones. The town keeps the sum and treats you by it."));
+    if (!h) {
+      card.append(el("p", "note", MORALITY_TEXT.unpublished || "The town's ledger has not reported in yet."));
+      moralityRoot.append(card);
+      return;
+    }
+    // Alignment tier from hero snapshot
+    const rawAlign = h.alignment != null ? String(h.alignment).toLowerCase() : "";
+    const tier = ALIGN_TIERS.indexOf(rawAlign) >= 0 ? rawAlign : "neutral";
+    const tierKey = "tier_" + tier;
+    const tierLabel = MORALITY_TEXT[tierKey] || tier.charAt(0).toUpperCase() + tier.slice(1);
+    const blurbKey = "blurb_" + tier;
+    const blurb = MORALITY_TEXT[blurbKey] || "";
+    // Tier display with icon
+    const tierSection = el("div", "morality-tier-section");
+    const tierIcon = document.createElement("img");
+    tierIcon.src = ALIGN_ICONS[tier] || ALIGN_ICONS.neutral;
+    tierIcon.alt = "";
+    tierIcon.width = 36;
+    tierIcon.height = 36;
+    tierIcon.className = "morality-tier-icon";
+    tierIcon.setAttribute("aria-hidden", "true");
+    const tierLine = el("p", "morality-tier-line", (MORALITY_TEXT.tier_line || "The town sees you as: {tier}").replace("{tier}", tierLabel));
+    tierLine.setAttribute("aria-label", (MORALITY_TEXT.aria_tier || "Name in town: {tier}").replace("{tier}", tierLabel));
+    tierSection.append(tierIcon, tierLine);
+    if (blurb) tierSection.append(el("p", "morality-blurb", blurb));
+    card.append(tierSection);
+    // Morality score
+    const rawScore = h.morality != null ? h.morality : null;
+    const scoreSection = el("div", "morality-score-section");
+    scoreSection.append(el("h4", "room-h", MORALITY_TEXT.score_label || "Your name"));
+    if (rawScore != null && Number.isFinite(+rawScore)) {
+      const scoreVal = +rawScore;
+      const scoreLine = el("p", "morality-score-line", (MORALITY_TEXT.score_line || "{n}").replace("{n}", String(scoreVal)));
+      scoreLine.setAttribute("aria-label", (MORALITY_TEXT.aria_score || "Score {n}").replace("{n}", String(scoreVal)));
+      scoreSection.append(scoreLine);
+      // Visual scale bar
+      const scaleWrap = el("div", "morality-scale");
+      const scaleBar = el("div", "morality-scale-bar");
+      const pct = Math.max(0, Math.min(100, ((scoreVal + 100) / 200) * 100));
+      const marker = el("div", "morality-scale-marker");
+      marker.style.left = pct + "%";
+      marker.setAttribute("aria-label", (MORALITY_TEXT.scale_you || "You"));
+      scaleBar.append(marker);
+      scaleWrap.append(el("span", "morality-scale-label morality-scale-low", MORALITY_TEXT.scale_low || "Dark"));
+      scaleWrap.append(scaleBar);
+      scaleWrap.append(el("span", "morality-scale-label morality-scale-high", MORALITY_TEXT.scale_high || "Honest"));
+      scoreSection.append(scaleWrap);
+    } else {
+      scoreSection.append(el("p", "note", MORALITY_TEXT.score_none || "You have no name here yet."));
+    }
+    card.append(scoreSection);
+    // How it moves
+    const howSection = el("div", "morality-how-section");
+    howSection.append(el("h4", "room-h", MORALITY_TEXT.how_title || "How it moves"));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_up || "Honest work, kind deeds and fair dealing raise it."));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_down || "Theft, sabotage and dark work lower it."));
+    howSection.append(el("p", "note", MORALITY_TEXT.how_slow || "It moves a little at a time. One deed will not undo many."));
+    card.append(howSection);
+    // Shadow Hall section
+    const hallSection = el("div", "morality-hall-section");
+    hallSection.append(el("h4", "room-h", MORALITY_TEXT.hall_title || "The Shadow Hall"));
+    const inHall = !!h.shadow_hall;
+    if (inHall) {
+      hallSection.append(el("p", "morality-hall-line morality-hall-member", MORALITY_TEXT.hall_member || "You are in the Shadow Hall."));
+    } else {
+      hallSection.append(el("p", "morality-hall-line", MORALITY_TEXT.hall_none || "You are not in the Shadow Hall."));
+      const eligible = tier === "shadow" || tier === "shady";
+      if (eligible) {
+        hallSection.append(el("p", "note morality-hall-open", MORALITY_TEXT.hall_open || "The hall will take you, if you ask."));
+      } else {
+        hallSection.append(el("p", "note", MORALITY_TEXT.hall_closed || "The hall does not take you yet."));
+      }
+    }
+    card.append(hallSection);
+    // Jail section
+    const jailSection = el("div", "morality-jail-section");
+    jailSection.append(el("h4", "room-h", MORALITY_TEXT.jail_title || "The cells"));
+    const jailed = !!h.jailed;
+    if (jailed) {
+      const jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
+      if (jailTime) {
+        jailSection.append(el("p", "morality-jail-line morality-jail-held", (MORALITY_TEXT.jail_held || "You are held for {time}.").replace("{time}", jailTime)));
+      } else {
+        jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
+      }
+    } else {
+      jailSection.append(el("p", "morality-jail-line", MORALITY_TEXT.jail_free || "You are free."));
+    }
+    jailSection.append(el("p", "note", MORALITY_TEXT.jail_why || "The guard holds those caught at dark work. A worse deed means a longer stay."));
+    card.append(jailSection);
+    moralityRoot.append(card);
+  }
+
+  // H115: Dropped Bags panel (System 19). What fallen heroes left behind.
+  // No new hub_actions kind (read-only until engine System 19 actions land).
+  // DROPBAG_TEXT from hub_dropbag_text (C-342). All DOM through el() — no innerHTML.
+  const dropbagRoot = $("dropbagBody"), dropbagStat = $("dropbagStatus");
+  function paintDropbag() {
+    if (!dropbagRoot) return;
+    dropbagRoot.replaceChildren();
+    if (authOn === null && !session) { dropbagRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      dropbagRoot.append(el("p", "", DROPBAG_TEXT.sign_in || "Sign in to see your bag"));
+      if (authOn === false) { dropbagRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      dropbagRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    dropbagRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "dropbag-card");
+    card.append(el("h3", "room-h", DROPBAG_TEXT.title || "Dropped Bags"));
+    card.append(el("p", "note", DROPBAG_TEXT.intro || "When a hero falls, what they carried stays where they fell. The owner may fetch it first."));
+    if (!h) {
+      card.append(el("p", "note", DROPBAG_TEXT.unpublished || "The bag ledger has not reported in yet."));
+      dropbagRoot.append(card);
+      return;
+    }
+    // Your bag section
+    const yourSection = el("div", "dropbag-yours");
+    yourSection.append(el("h4", "room-h", DROPBAG_TEXT.yours || "Your bag"));
+    const myBag = h.dropbag && typeof h.dropbag === "object" ? h.dropbag : null;
+    if (!myBag) {
+      yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
+    } else {
+      const bagInfo = el("div", "dropbag-info");
+      // Where it lies
+      const floorN = myBag.floor != null ? String(myBag.floor) : "";
+      if (floorN) {
+        bagInfo.append(el("p", "dropbag-where", (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", floorN)));
+      } else {
+        bagInfo.append(el("p", "dropbag-where", DROPBAG_TEXT.floor_unknown || "Place unknown"));
+      }
+      // Contents
+      const contentsDiv = el("div", "dropbag-contents");
+      contentsDiv.append(el("span", "dropbag-contents-label", DROPBAG_TEXT.contents || "Inside"));
+      const goldVal = myBag.gold != null ? myBag.gold : 0;
+      const itemsVal = myBag.items != null ? myBag.items : 0;
+      if (+goldVal > 0 || +itemsVal > 0) {
+        if (+goldVal > 0) contentsDiv.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(goldVal))));
+        if (+itemsVal > 0) contentsDiv.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(itemsVal))));
+      } else {
+        contentsDiv.append(el("span", "dropbag-empty", " " + (DROPBAG_TEXT.empty_line || "Nothing inside.")));
+      }
+      bagInfo.append(contentsDiv);
+      // Owner window
+      const windowDiv = el("div", "dropbag-window");
+      windowDiv.append(el("span", "dropbag-window-label", DROPBAG_TEXT.window_title || "Owner's time"));
+      if (myBag.window_left) {
+        const wt = clean(String(myBag.window_left), 30);
+        const wLine = el("p", "dropbag-window-line", (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", wt));
+        wLine.setAttribute("aria-label", (DROPBAG_TEXT.aria_window || "Owner's time left: {time}").replace("{time}", wt));
+        windowDiv.append(wLine);
+      } else if (myBag.window_open) {
+        windowDiv.append(el("p", "dropbag-window-line dropbag-window-open", DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it."));
+      } else if (myBag.gone) {
+        windowDiv.append(el("p", "dropbag-window-line dropbag-window-gone", DROPBAG_TEXT.window_gone || "The bag is gone."));
+      }
+      bagInfo.append(windowDiv);
+      yourSection.append(bagInfo);
+      if (DROPBAG_TEXT.repair_note) yourSection.append(el("p", "note dropbag-repair", DROPBAG_TEXT.repair_note));
+    }
+    card.append(yourSection);
+    // Bags on the floor from town snapshot
+    const t = last;
+    const floorBags = (t && Array.isArray(t.dropbags)) ? t.dropbags : [];
+    const floorSection = el("div", "dropbag-floor");
+    floorSection.append(el("h4", "room-h", DROPBAG_TEXT.list || "Bags on the floor"));
+    if (floorBags.length === 0) {
+      floorSection.append(el("p", "note", DROPBAG_TEXT.list_empty || "No bags are waiting."));
+    } else {
+      const ul = el("ul", "room-list dropbag-list");
+      floorBags.slice(0, 20).forEach(function(bag) {
+        if (!bag || typeof bag !== "object") return;
+        const li = el("li", "room-row dropbag-row");
+        const owner = bag.name ? clean(String(bag.name), 40) : "?";
+        li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", owner)));
+        // Floor
+        const fn = bag.floor != null ? String(bag.floor) : "";
+        if (fn) li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", fn)));
+        else li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_unknown || "Place unknown")));
+        // Contents summary
+        const bg = bag.gold != null ? +bag.gold : 0;
+        const bi = bag.items != null ? +bag.items : 0;
+        if (bg > 0) li.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(bg))));
+        if (bi > 0) li.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(bi))));
+        // Window status
+        if (bag.window_left) {
+          li.append(el("span", "dropbag-window-brief", " " + (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", clean(String(bag.window_left), 30))));
+        } else if (bag.window_open) {
+          li.append(el("span", "dropbag-window-brief dropbag-open", " " + (DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it.")));
+        }
+        ul.append(li);
+      });
+      floorSection.append(ul);
+    }
+    card.append(floorSection);
+    dropbagRoot.append(card);
+  }
+
+  // H116: Town Events panel. Current, coming and recent events.
+  // No hub_actions kind (read-only until engine events system lands).
+  // EVENTS_TEXT from hub_events_text. All DOM through el() — no innerHTML.
+  const eventsRoot = $("eventsBody"), eventsStat = $("eventsStatus");
+  function paintEvents() {
+    if (!eventsRoot) return;
+    eventsRoot.replaceChildren();
+    if (authOn === null && !session) { eventsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      eventsRoot.append(el("p", "", EVENTS_TEXT.sign_in || "Sign in to take part"));
+      if (authOn === false) { eventsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      eventsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    eventsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "events-card");
+    card.append(el("h3", "room-h", EVENTS_TEXT.title || "Town Events"));
+    card.append(el("p", "note", EVENTS_TEXT.subtitle || "What is happening in town, and what has passed."));
+    if (!h) {
+      card.append(el("p", "note", EVENTS_TEXT.unpublished || "The town crier has not reported in yet."));
+      eventsRoot.append(card);
+      return;
+    }
+    // Town events from snapshot
+    const t = last;
+    const evArr = (t && Array.isArray(t.town_events)) ? t.town_events : [];
+    // Split into now (status open/active), soon (status pending/scheduled), past (status over/ended)
+    const now = [], soon = [], past = [];
+    evArr.forEach(function(ev) {
+      if (!ev || typeof ev !== "object") return;
+      const st = (ev.status && typeof ev.status === "string") ? ev.status.toLowerCase() : "";
+      if (st === "over" || st === "ended" || st === "lost" || st === "turned") past.push(ev);
+      else if (st === "pending" || st === "scheduled" || st === "coming") soon.push(ev);
+      else now.push(ev);
+    });
+    // Now section
+    var nowSec = el("div", "events-now");
+    nowSec.append(el("h4", "room-h", EVENTS_TEXT.now_title || "Now"));
+    if (now.length === 0) {
+      nowSec.append(el("p", "note", EVENTS_TEXT.now_none || "Nothing is happening in town."));
+    } else {
+      var ul = el("ul", "room-list events-list");
+      now.slice(0, 10).forEach(function(ev) { ul.append(renderEvent(ev)); });
+      nowSec.append(ul);
+    }
+    card.append(nowSec);
+    // Soon section
+    var soonSec = el("div", "events-soon");
+    soonSec.append(el("h4", "room-h", EVENTS_TEXT.soon_title || "Coming"));
+    if (soon.length === 0) {
+      soonSec.append(el("p", "note", EVENTS_TEXT.soon_none || "Nothing is called for yet."));
+    } else {
+      var sul = el("ul", "room-list events-list");
+      soon.slice(0, 10).forEach(function(ev) { sul.append(renderEvent(ev)); });
+      soonSec.append(sul);
+    }
+    card.append(soonSec);
+    // Past section
+    var pastSec = el("div", "events-past");
+    pastSec.append(el("h4", "room-h", EVENTS_TEXT.past_title || "Recent"));
+    if (past.length === 0) {
+      pastSec.append(el("p", "note", EVENTS_TEXT.past_empty || "Nothing has happened yet."));
+    } else {
+      var pul = el("ul", "room-list events-list");
+      past.slice(0, 15).forEach(function(ev) { pul.append(renderEvent(ev)); });
+      pastSec.append(pul);
+    }
+    card.append(pastSec);
+    // Count line
+    var total = evArr.length;
+    if (total > 0) {
+      var countText = total === 1
+        ? (EVENTS_TEXT.count_one || "{n} event on record").replace("{n}", String(total))
+        : (EVENTS_TEXT.count_n || "{n} events on record").replace("{n}", String(total));
+      card.append(el("p", "note events-count", countText));
+    }
+    eventsRoot.append(card);
+  }
+  // H134: event kind icons from art Icons-27 — page-owned constants, never snapshot text.
+  var EVENT_ICONS = { dragon: "web/icons/events/ev_dragon.png", festival: "web/icons/events/ev_festival.png", fire: "web/icons/events/ev_fire.png", market: "web/icons/events/ev_market.png", quiet: "web/icons/events/ev_quiet.png", raid: "web/icons/events/ev_raid.png" };
+  function renderEvent(ev) {
+    var name = ev.name ? clean(String(ev.name), 60) : "";
+    var kind = ev.kind ? clean(String(ev.kind), 20) : "";
+    var status = ev.status ? clean(String(ev.status), 20) : "";
+    var effect = ev.effect ? clean(String(ev.effect), 120) : "";
+    var damage = ev.damage ? clean(String(ev.damage), 120) : "";
+    var repaired = ev.repaired ? clean(String(ev.repaired), 120) : "";
+    var li = el("li", "room-row events-row");
+    var label = (EVENTS_TEXT.aria_event || "{name}, {state}").replace("{name}", name || "event").replace("{state}", status || "unknown");
+    li.setAttribute("aria-label", label);
+    // Kind icon (H134) — page-owned path, never snapshot text as src
+    var evKindLower = kind ? kind.toLowerCase() : "";
+    var evIconSrc = EVENT_ICONS[evKindLower];
+    if (evIconSrc) { var evIco = document.createElement("img"); evIco.src = evIconSrc; evIco.alt = ""; evIco.className = "events-icon"; evIco.width = 18; evIco.height = 18; li.append(evIco); }
+    // Kind badge
+    if (kind) {
+      var kindKey = "kind_" + kind.toLowerCase();
+      var kindLabel = EVENTS_TEXT[kindKey] || kind;
+      li.append(el("span", "events-kind tag", kindLabel));
+    }
+    // Name
+    if (name) {
+      li.append(el("b", "events-name", (EVENTS_TEXT.name_line || "{name}").replace("{name}", name)));
+    }
+    // Status badge
+    if (status) {
+      var statusKey = "status_" + status.toLowerCase();
+      var statusLabel = EVENTS_TEXT[statusKey] || status;
+      li.append(el("span", "events-status tag", statusLabel));
+    }
+    // Day
+    if (ev.day != null) {
+      li.append(el("span", "events-day note", (EVENTS_TEXT.day_line || "Day {n}").replace("{n}", clean(String(ev.day), 10))));
+    }
+    // Started/ended timing
+    if (ev.started_ago) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.started || "Began {time} ago").replace("{time}", clean(String(ev.started_ago), 30))));
+    }
+    if (ev.ends_in) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.ends_in || "Ends in {time}").replace("{time}", clean(String(ev.ends_in), 30))));
+    }
+    if (ev.ended_ago) {
+      li.append(el("span", "events-time note", (EVENTS_TEXT.ended || "Ended {time} ago").replace("{time}", clean(String(ev.ended_ago), 30))));
+    }
+    // Effect
+    if (effect) {
+      li.append(el("span", "events-effect note", (EVENTS_TEXT.effect_line || "{effect}").replace("{effect}", effect)));
+    } else if (ev.effect === undefined && status && status.toLowerCase() !== "over") {
+      li.append(el("span", "events-effect note", EVENTS_TEXT.effect_none || "No effect on the town."));
+    }
+    // Damage / repaired
+    if (damage) {
+      li.append(el("span", "events-damage note", (EVENTS_TEXT.damage_line || "Damage: {list}").replace("{list}", damage)));
+    }
+    if (repaired) {
+      li.append(el("span", "events-repaired note", (EVENTS_TEXT.repaired_line || "Repaired: {list}").replace("{list}", repaired)));
+    }
+    return li;
+  }
+    // H117: Dice Table panel (hub_dice_text, 33 keys). Tavern dice game — stakes, throws, records.
+    const diceTableRoot = $("diceTableBody"), diceTableStat = $("diceTableStatus");
+    function paintDiceTable() {
+      if (!diceTableRoot) return;
+      diceTableRoot.textContent = "";
+      if (!me) {
+        diceTableStat.textContent = DICE_TEXT.sign_in || "Sign in to play";
+        return;
+      }
+      diceTableStat.textContent = DICE_TEXT.intro || "";
+      const last = latestSnap();
+      if (!last) { diceTableStat.textContent = DICE_TEXT.unpublished || "Unpublished"; return; }
+
+      const card = document.createElement("div");
+      card.className = "dice-table-card hub-card";
+
+      // Title row
+      const hdr = document.createElement("div");
+      hdr.className = "hub-card-header";
+      hdr.appendChild(el("h3", DICE_TEXT.title || "The Dice Table"));
+      hdr.appendChild(el("p", DICE_TEXT.subtitle || ""));
+      card.appendChild(hdr);
+
+      const dt = last.dice_table;
+      if (!dt || typeof dt !== "object") {
+        card.appendChild(el("p", DICE_TEXT.unpublished || "Unpublished"));
+        diceTableRoot.appendChild(card);
+        return;
+      }
+
+      // Stake limits
+      const limitsDiv = document.createElement("div");
+      limitsDiv.className = "dice-table-limits";
+      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
+      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
+      card.appendChild(limitsDiv);
+
+      // Table — who is playing
+      const tableDiv = document.createElement("div");
+      tableDiv.className = "dice-table-players";
+      tableDiv.appendChild(el("h4", DICE_TEXT.table || "At the Table"));
+      const players = Array.isArray(dt.players) ? dt.players.slice(0, 20) : [];
+      if (players.length === 0) {
+        tableDiv.appendChild(el("p", DICE_TEXT.table_empty || "No one is playing"));
+      } else {
+        const ul = document.createElement("ul");
+        for (const p of players) {
+          const li = document.createElement("li");
+          li.appendChild(el("span", clean(String(p.name ?? "?"), 40)));
+          if (p.stake != null) { li.appendChild(el("span", " " + (DICE_TEXT.stake_label || "stake") + ": " + clean(String(p.stake), 20))); }
+          ul.appendChild(li);
+        }
+        tableDiv.appendChild(ul);
+      }
+      card.appendChild(tableDiv);
+
+      // Last throws
+      const throwsDiv = document.createElement("div");
+      throwsDiv.className = "dice-table-throws";
+      throwsDiv.appendChild(el("h4", DICE_TEXT.last_title || "Last Throws"));
+      const throws = Array.isArray(dt.last_throws) ? dt.last_throws.slice(0, 15) : [];
+      if (throws.length === 0) {
+        throwsDiv.appendChild(el("p", DICE_TEXT.last_empty || "No throws yet"));
+      } else {
+        const ul = document.createElement("ul");
+        for (const t of throws) {
+          const li = document.createElement("li");
+          li.appendChild(el("span", clean(String(t.name ?? "?"), 40)));
+          li.appendChild(el("span", " " + clean(String(t.result ?? "?"), 60)));
+          ul.appendChild(li);
+        }
+        throwsDiv.appendChild(ul);
+      }
+      card.appendChild(throwsDiv);
+
+      // Viewer own section
+      const ownDiv = document.createElement("div");
+      ownDiv.className = "dice-table-own";
+      ownDiv.appendChild(el("h4", DICE_TEXT.yours || "Your Play"));
+      const own = (typeof dt.viewer === "object" && dt.viewer) ? dt.viewer : null;
+      if (!own) {
+        ownDiv.appendChild(el("p", DICE_TEXT.yours_none || "You have not played"));
+      } else {
+        if (own.pending) { ownDiv.appendChild(el("p", DICE_TEXT.pending || "Waiting for dealer...")); }
+        if (own.last_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
+        if (own.stake_line != null) { ownDiv.appendChild(el("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
+        if (own.dealer_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
+        if (own.outcome === "win") { ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
+        else if (own.outcome === "lose") { ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
+        else if (own.outcome === "tie") { ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
+        // Record
+        const recDiv = document.createElement("div");
+        recDiv.className = "dice-table-record";
+        recDiv.appendChild(el("h5", DICE_TEXT.record_title || "Record"));
+        if (own.record != null) { recDiv.appendChild(el("p", (DICE_TEXT.record_line || "W/L") + ": " + clean(String(own.record), 60))); }
+        if (own.net != null) { recDiv.appendChild(el("p", (DICE_TEXT.net_line || "Net") + ": " + clean(String(own.net), 40))); }
+        if (own.streak != null) { recDiv.appendChild(el("p", (DICE_TEXT.streak_line || "Streak") + ": " + clean(String(own.streak), 40))); }
+        ownDiv.appendChild(recDiv);
+      }
+      card.appendChild(ownDiv);
+
+      diceTableRoot.appendChild(card);
+    }
+
+
+  // H118: Guild panel (hub_guild_text, 49 keys). Guild management — your guild,
+  // vault, members roll, all guilds list.
+  // No hub_actions kind (read-only until engine guild system lands).
+  // GUILD_TEXT from hub_guild_text. All DOM through el() — no innerHTML.
+  const guildRoot = $("guildBody"), guildStat = $("guildStatus");
+  function paintGuild() {
+    if (!guildRoot) return;
+    guildRoot.replaceChildren();
+    if (authOn === null && !session) { guildRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      guildRoot.append(el("p", "", GUILD_TEXT.sign_in || "Sign in to see your guild"));
+      if (authOn === false) { guildRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      guildRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    guildRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "guild-card hub-card");
+    card.append(el("h3", "room-h", GUILD_TEXT.title || "Guilds"));
+    card.append(el("p", "note", GUILD_TEXT.intro || "A guild is a standing company. Members share a hall, a vault and a name."));
+    if (!h) {
+      card.append(el("p", "note", GUILD_TEXT.unpublished || "The guild rolls have not reported in yet."));
+      guildRoot.append(card);
+      return;
+    }
+    // Town-level guilds from snapshot
+    var t = last;
+    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : null;
+    var allGuilds = (guildData && Array.isArray(guildData.list)) ? guildData.list : [];
+
+    // Viewer's own guild (from hero row)
+    var myGuild = (h.guild && typeof h.guild === "object") ? h.guild : null;
+
+    // --- YOUR GUILD section ---
+    var yoursDiv = el("div", "guild-yours");
+    yoursDiv.append(el("h4", "room-h", GUILD_TEXT.yours || "Your guild"));
+    if (!myGuild) {
+      yoursDiv.append(el("p", "note", GUILD_TEXT.yours_none || "You belong to no guild."));
+    } else {
+      var gName = myGuild.name ? clean(String(myGuild.name), 60) : "";
+      var gRank = myGuild.rank ? String(myGuild.rank).toLowerCase() : "";
+      var gMotto = myGuild.motto ? clean(String(myGuild.motto), 120) : "";
+      var gRep = myGuild.standing;
+      var gMembers = myGuild.members;
+
+      // Name
+      if (gName) {
+        yoursDiv.append(el("p", "guild-name", (GUILD_TEXT.name_line || "{name}").replace("{name}", gName)));
+      }
+      // Rank
+      if (gRank) {
+        var rankKey = "rank_" + gRank;
+        var rankLabel = GUILD_TEXT[rankKey] || gRank;
+        yoursDiv.append(el("p", "guild-rank note", rankLabel));
+      }
+      // Motto
+      if (gMotto) {
+        yoursDiv.append(el("p", "guild-motto", (GUILD_TEXT.motto || "“{motto}”").replace("{motto}", gMotto)));
+      }
+      // Standing
+      if (gRep != null) {
+        var repDiv = el("div", "guild-rep");
+        repDiv.append(el("h5", "room-h", GUILD_TEXT.rep_title || "Standing"));
+        repDiv.append(el("p", "", (GUILD_TEXT.rep_line || "Standing: {n}").replace("{n}", clean(String(gRep), 20))));
+        repDiv.append(el("p", "note", GUILD_TEXT.rep_note || "Standing grows when members do the guild’s work."));
+        yoursDiv.append(repDiv);
+      }
+      // Member count
+      if (gMembers != null) {
+        yoursDiv.append(el("p", "guild-members note", (GUILD_TEXT.members || "Members: {n}").replace("{n}", clean(String(gMembers), 10))));
+      }
+
+      // --- VAULT sub-section ---
+      var vault = (myGuild.vault && typeof myGuild.vault === "object") ? myGuild.vault : null;
+      var vaultDiv = el("div", "guild-vault");
+      vaultDiv.append(el("h5", "room-h", GUILD_TEXT.vault_title || "Shared vault"));
+      if (!vault) {
+        vaultDiv.append(el("p", "note", GUILD_TEXT.vault_empty || "The vault is empty."));
+      } else {
+        if (vault.gold != null) {
+          vaultDiv.append(el("p", "", (GUILD_TEXT.vault_gold || "Gold: {gold}").replace("{gold}", clean(String(vault.gold), 20))));
+        }
+        if (vault.items != null) {
+          vaultDiv.append(el("p", "", (GUILD_TEXT.vault_items || "Items: {n}").replace("{n}", clean(String(vault.items), 20))));
+        }
+        vaultDiv.append(el("p", "note", GUILD_TEXT.vault_note || "What is in the vault belongs to the guild. Leaders say who may take."));
+      }
+      yoursDiv.append(vaultDiv);
+
+      // --- MEMBERS ROLL sub-section ---
+      var roll = (myGuild.roll && Array.isArray(myGuild.roll)) ? myGuild.roll : [];
+      var rollDiv = el("div", "guild-roll");
+      rollDiv.append(el("h5", "room-h", GUILD_TEXT.members_title || "Roll"));
+      if (roll.length === 0) {
+        rollDiv.append(el("p", "note", GUILD_TEXT.members_empty || "The roll is empty."));
+      } else {
+        var ul = el("ul", "room-list guild-member-list");
+        roll.slice(0, 30).forEach(function(m) {
+          if (!m || typeof m !== "object") return;
+          var mName = m.name ? clean(String(m.name), 40) : "?";
+          var mRank = m.rank ? String(m.rank).toLowerCase() : "";
+          var mRankKey = "rank_" + mRank;
+          var mRankLabel = GUILD_TEXT[mRankKey] || mRank;
+          var li = el("li", "room-row guild-member-row");
+          li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", mName).replace("{n}", String(roll.length)));
+          li.append(el("b", "guild-member-name", mName));
+          if (mRankLabel) { li.append(el("span", "guild-member-rank tag", mRankLabel)); }
+          ul.append(li);
+        });
+        rollDiv.append(ul);
+      }
+      yoursDiv.append(rollDiv);
+    }
+    card.append(yoursDiv);
+
+    // --- ALL GUILDS LIST ---
+    var listDiv = el("div", "guild-list-section");
+    listDiv.append(el("h4", "room-h", GUILD_TEXT.list || "Guilds in Bellmire"));
+    if (allGuilds.length === 0) {
+      listDiv.append(el("p", "note", GUILD_TEXT.list_empty || "No guilds have been founded."));
+    } else {
+      var gul = el("ul", "room-list guild-all-list");
+      allGuilds.slice(0, 30).forEach(function(g) {
+        if (!g || typeof g !== "object") return;
+        var gn = g.name ? clean(String(g.name), 60) : "?";
+        var gm = g.members;
+        var gmotto = g.motto ? clean(String(g.motto), 120) : "";
+        var li = el("li", "room-row guild-all-row");
+        li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", gn).replace("{n}", gm != null ? clean(String(gm), 10) : "?"));
+        li.append(el("b", "guild-all-name", (GUILD_TEXT.name_line || "{name}").replace("{name}", gn)));
+        if (gm != null) { li.append(el("span", "guild-all-members note", (GUILD_TEXT.members || "Members: {n}").replace("{n}", clean(String(gm), 10)))); }
+        if (gmotto) { li.append(el("span", "guild-all-motto note", (GUILD_TEXT.motto || "“{motto}”").replace("{motto}", gmotto))); }
+        gul.append(li);
+      });
+      listDiv.append(gul);
+    }
+    card.append(listDiv);
+
+    // Pending note
+    card.append(el("p", "note guild-pending-note", GUILD_TEXT.pending || "Sent. The guild clerk will answer when the game next checks in."));
+
+    guildRoot.append(card);
+  }
+
+
+  // H119: Prestige panel (hub_prestige_text, 38 keys). Beginning again —
+  // your mark, rank, count, level requirement, bonuses, season.
+  // No hub_actions kind (read-only until engine prestige_reset kind lands).
+  // PRES_TEXT from hub_prestige_text. All DOM through el() — no innerHTML.
+  const presRoot = $("presBody"), presStat = $("presStatus");
+  function paintPrestige() {
+    if (!presRoot) return;
+    presRoot.replaceChildren();
+    if (authOn === null && !session) { presRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      presRoot.append(el("p", "", PRES_TEXT.sign_in || "Sign in to see your standing"));
+      if (authOn === false) { presRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      presRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    presRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "pres-card hub-card");
+    card.append(el("h3", "room-h", PRES_TEXT.title || "Prestige"));
+    card.append(el("p", "note", PRES_TEXT.intro || "A hero who has gone as far as they can may start again."));
+    if (!h) {
+      card.append(el("p", "note", PRES_TEXT.unpublished || "The registrar has not reported in yet."));
+      presRoot.append(card);
+      return;
+    }
+    // Prestige data from hero row
+    var pData = (h.prestige && typeof h.prestige === "object") ? h.prestige : null;
+    var pCount = pData ? pData.count : null;
+    var pRank = pData ? pData.rank : null;
+    var pRankName = pData ? pData.rank_name : null;
+    var pNextName = pData ? pData.next_name : null;
+    var pTotalRanks = pData ? pData.total : null;
+    var pLevel = pData ? pData.level_need : null;
+    var pReady = pData ? pData.ready : false;
+    var pBonuses = (pData && Array.isArray(pData.bonuses)) ? pData.bonuses : [];
+    var pKeeps = (pData && Array.isArray(pData.keeps)) ? pData.keeps : [];
+    var pLoses = (pData && Array.isArray(pData.loses)) ? pData.loses : [];
+
+    // --- YOUR MARK section ---
+    var rankDiv = el("div", "pres-rank");
+    rankDiv.append(el("h4", "room-h", PRES_TEXT.rank_title || "Your mark"));
+    if (pRank == null || pRank === 0) {
+      rankDiv.append(el("p", "note", PRES_TEXT.rank_none || "No mark yet."));
+    } else {
+      var rankLabel = (PRES_TEXT.rank_line || "Mark {n}: {name}").replace("{n}", clean(String(pRank), 10)).replace("{name}", pRankName ? clean(String(pRankName), 40) : "");
+      var rankP = el("p", "", rankLabel);
+      if (pTotalRanks != null) { rankP.setAttribute("aria-label", (PRES_TEXT.aria_rank || "Mark {n} of {total}").replace("{n}", clean(String(pRank), 10)).replace("{total}", clean(String(pTotalRanks), 10))); }
+      rankDiv.append(rankP);
+    }
+    if (pNextName) {
+      rankDiv.append(el("p", "note", (PRES_TEXT.rank_next || "Next mark: {name}").replace("{name}", clean(String(pNextName), 40))));
+    }
+    card.append(rankDiv);
+
+    // --- PRESTIGE COUNT ---
+    var countDiv = el("div", "pres-count");
+    if (pCount == null || pCount === 0) {
+      countDiv.append(el("p", "note", PRES_TEXT.count_none || "Never begun again."));
+    } else if (pCount === 1) {
+      countDiv.append(el("p", "", PRES_TEXT.count_one || "Begun again once."));
+    } else {
+      countDiv.append(el("p", "", (PRES_TEXT.count_n || "Begun again {n} times.").replace("{n}", clean(String(pCount), 10))));
+    }
+    card.append(countDiv);
+
+    // --- LEVEL REQUIREMENT ---
+    var levelDiv = el("div", "pres-level");
+    if (pReady) {
+      levelDiv.append(el("p", "pres-ready", PRES_TEXT.ready || "You may begin again."));
+    } else {
+      levelDiv.append(el("p", "note", (PRES_TEXT.not_ready || "You are not ready. Reach level {level} first.").replace("{level}", pLevel != null ? clean(String(pLevel), 10) : "?")));
+    }
+    if (pLevel != null) {
+      levelDiv.append(el("p", "note", (PRES_TEXT.level_need || "Needed: level {level}").replace("{level}", clean(String(pLevel), 10))));
+    }
+    if (h.level != null) {
+      levelDiv.append(el("p", "note", (PRES_TEXT.level_now || "Your level: {level}").replace("{level}", clean(String(h.level), 10))));
+    }
+    card.append(levelDiv);
+
+    // --- KEEPS / LOSES ---
+    if (pKeeps.length > 0 || pLoses.length > 0) {
+      var klDiv = el("div", "pres-keeps");
+      if (pKeeps.length > 0) {
+        var keepList = pKeeps.map(function(k) { return clean(String(k), 40); }).join(", ");
+        klDiv.append(el("p", "", (PRES_TEXT.keeps || "You keep: {list}").replace("{list}", keepList)));
+      } else {
+        klDiv.append(el("p", "", (PRES_TEXT.keeps || "You keep: {list}").replace("{list}", PRES_TEXT.keeps_name || "your name and your marks")));
+      }
+      if (pLoses.length > 0) {
+        var loseList = pLoses.map(function(k) { return clean(String(k), 40); }).join(", ");
+        klDiv.append(el("p", "", (PRES_TEXT.loses || "You lose: {list}").replace("{list}", loseList)));
+      } else {
+        klDiv.append(el("p", "", (PRES_TEXT.loses || "You lose: {list}").replace("{list}", PRES_TEXT.loses_level || "your level")));
+      }
+      card.append(klDiv);
+    }
+
+    // --- BONUSES ---
+    var bonusDiv = el("div", "pres-bonus");
+    bonusDiv.append(el("h4", "room-h", PRES_TEXT.bonus_title || "What the mark gives"));
+    if (pBonuses.length === 0) {
+      bonusDiv.append(el("p", "note", PRES_TEXT.bonus_none || "Nothing yet."));
+    } else {
+      var bul = el("ul", "room-list pres-bonus-list");
+      pBonuses.slice(0, 20).forEach(function(bLine) {
+        var li = el("li", "room-row", (PRES_TEXT.bonus_line || "{bonus}").replace("{bonus}", clean(String(bLine), 80)));
+        bul.append(li);
+      });
+      bonusDiv.append(bul);
+    }
+    card.append(bonusDiv);
+
+    // --- SEASON ---
+    var t = last;
+    var sSeason = (t && t.season && typeof t.season === "object") ? t.season : null;
+    var sDiv = el("div", "pres-season");
+    sDiv.append(el("h4", "room-h", PRES_TEXT.season_title || "This season"));
+    if (sSeason) {
+      if (sSeason.number != null) {
+        sDiv.append(el("p", "", (PRES_TEXT.season_line || "Season {n}").replace("{n}", clean(String(sSeason.number), 10))));
+      }
+      if (sSeason.ended) {
+        sDiv.append(el("p", "note", PRES_TEXT.season_ended || "This season is over."));
+      } else if (sSeason.ends) {
+        sDiv.append(el("p", "note", (PRES_TEXT.season_ends || "The season ends in {time}.").replace("{time}", clean(String(sSeason.ends), 40))));
+      }
+    } else {
+      sDiv.append(el("p", "note", PRES_TEXT.season_ended || "This season is over."));
+    }
+    card.append(sDiv);
+
+    // --- NOTE ---
+    card.append(el("p", "note", PRES_TEXT.note || "Beginning again cannot be undone."));
+
+    // Pending note
+    card.append(el("p", "note pres-pending", PRES_TEXT.pending || "Sent. The registrar will note it when the game next checks in."));
+
+    presRoot.append(card);
+  }
+
+  // H120: Shadow Hall panel (System 44 morality engine). Dedicated view of the
+  // hall, dark work board, jail status, and morality standing. Read-only until
+  // shadow_join/shadow_leave/shadow_take hub_actions kinds land in the engine.
+  // SHADOW_TEXT from hub_shadow_text (40 keys). All DOM through el() — no innerHTML.
+  const shadowRoot = $("shadowBody"), shadowStat = $("shadowStatus");
+  function paintShadow() {
+    if (!shadowRoot) return;
+    shadowRoot.replaceChildren();
+    if (authOn === null && !session) { shadowRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      shadowRoot.append(el("p", "", SHADOW_TEXT.sign_in || "Sign in to see the hall"));
+      if (authOn === false) { shadowRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      shadowRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    shadowRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "shadow-card hub-card");
+    card.append(el("h3", "room-h", SHADOW_TEXT.title || "The Shadow Hall"));
+    card.append(el("p", "note", SHADOW_TEXT.intro || "A second hall for those who take the dark work. The town does not speak of it, and those inside keep their own counsel."));
+    if (!h) {
+      card.append(el("p", "note", SHADOW_TEXT.unpublished || "The hall has not reported in yet."));
+      shadowRoot.append(card);
+      return;
+    }
+
+    // --- MEMBERSHIP section ---
+    var memDiv = el("div", "shadow-member");
+    var inHall = !!h.shadow_hall;
+    if (inHall) {
+      memDiv.append(el("p", "shadow-member-line shadow-in", SHADOW_TEXT.member || "You are in the Shadow Hall."));
+    } else {
+      memDiv.append(el("p", "shadow-member-line", SHADOW_TEXT.member_none || "You are not in the Shadow Hall."));
+    }
+    card.append(memDiv);
+
+    // --- WHERE YOU STAND section ---
+    var standDiv = el("div", "shadow-standing");
+    standDiv.append(el("h4", "room-h", SHADOW_TEXT.standing_title || "Where you stand"));
+    var rawAlign = h.alignment != null ? String(h.alignment).toLowerCase() : "";
+    if (rawAlign === "shadow" || rawAlign === "shady") {
+      standDiv.append(el("p", "shadow-stand-line shadow-dark", SHADOW_TEXT.standing_dark || "The town knows you by your deeds."));
+    } else if (rawAlign === "neutral") {
+      standDiv.append(el("p", "shadow-stand-line shadow-grey", SHADOW_TEXT.standing_grey || "The town is unsure of you."));
+    } else {
+      standDiv.append(el("p", "shadow-stand-line shadow-light", SHADOW_TEXT.standing_light || "The town knows you as honest."));
+    }
+    var rawScore = h.morality != null ? h.morality : null;
+    if (rawScore != null && Number.isFinite(+rawScore)) {
+      standDiv.append(el("p", "note", (SHADOW_TEXT.morality_line || "Name in the town: {n}").replace("{n}", clean(String(+rawScore), 10))));
+    }
+    standDiv.append(el("p", "note", SHADOW_TEXT.morality_note || "Honest work raises it. Dark work lowers it. The town keeps count."));
+    card.append(standDiv);
+
+    // --- HALL LEVEL section ---
+    var hallDiv = el("div", "shadow-hall-info");
+    var hallLvl = h.shadow_hall_level != null ? h.shadow_hall_level : null;
+    if (hallLvl != null && Number.isFinite(+hallLvl)) {
+      hallDiv.append(el("p", "", (SHADOW_TEXT.hall_level || "The hall is level {level}.").replace("{level}", clean(String(+hallLvl), 10))));
+    }
+    hallDiv.append(el("p", "note", SHADOW_TEXT.hall_grow || "The hall grows as its members do."));
+    hallDiv.append(el("p", "note", SHADOW_TEXT.hall_note || "What the hall takes, the town may take back."));
+    card.append(hallDiv);
+
+    // --- DARK BOARD section ---
+    var boardDiv = el("div", "shadow-board");
+    boardDiv.append(el("h4", "room-h", SHADOW_TEXT.board_title || "The dark board"));
+    var darkBoard = (h.shadow_board && Array.isArray(h.shadow_board)) ? h.shadow_board : [];
+    if (darkBoard.length === 0) {
+      boardDiv.append(el("p", "note", SHADOW_TEXT.board_empty || "No dark work is posted."));
+    } else {
+      var boardList = el("ul", "room-list shadow-board-list");
+      darkBoard.slice(0, 10).forEach(function(job) {
+        if (!job || typeof job !== "object") return;
+        var li = el("li", "room-row shadow-job");
+        var jobName = job.name ? clean(String(job.name), 60) : "";
+        var jobLine = el("p", "shadow-job-name", (SHADOW_TEXT.job_line || "{job}").replace("{job}", jobName));
+        jobLine.setAttribute("aria-label", (SHADOW_TEXT.aria_job || "Dark work: {job}").replace("{job}", jobName));
+        li.append(jobLine);
+        if (job.pay != null) {
+          li.append(el("p", "note shadow-job-detail", (SHADOW_TEXT.job_pay || "Pay: {pay}").replace("{pay}", clean(String(job.pay), 20))));
+        }
+        if (job.risk != null) {
+          li.append(el("p", "note shadow-job-detail", (SHADOW_TEXT.job_risk || "Risk: {risk}").replace("{risk}", clean(String(job.risk), 20))));
+        }
+        boardList.append(li);
+      });
+      boardDiv.append(boardList);
+    }
+    card.append(boardDiv);
+
+    // --- JAIL section ---
+    var jailDiv = el("div", "shadow-jail");
+    jailDiv.append(el("h4", "room-h", SHADOW_TEXT.jail_title || "The cells"));
+    var jailed = !!h.jailed;
+    if (jailed) {
+      var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
+      if (jailTime) {
+        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", (SHADOW_TEXT.jail_in || "You are held for {time}.").replace("{time}", jailTime)));
+      } else {
+        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
+      }
+    } else {
+      jailDiv.append(el("p", "shadow-jail-line", SHADOW_TEXT.jail_out || "You are free."));
+    }
+    card.append(jailDiv);
+
+    shadowRoot.append(card);
+  }
+
+  // H129: Hall Business panel (hub_shadow_extras_text, 40 keys). Duels, light
+  // fingers, paid work (smuggling/sabotage/extortion/forgery). Read-only viewer
+  // of snapshot shadow-extras data. SHADOW_EXTRAS_TEXT from hub_shadow_extras_text.
+  // All DOM through el() — no innerHTML.
+  const shxRoot = $("shadowextrasBody"), shxStat = $("shadowextrasStatus");
+  function paintShadowExtras() {
+    if (!shxRoot) return;
+    shxRoot.replaceChildren();
+    if (authOn === null && !session) { shxRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      shxRoot.append(el("p", "", SHADOW_EXTRAS_TEXT.sign_in || "Sign in to see the hall\u2019s business"));
+      if (authOn === false) { shxRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      shxRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    shxRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "shx-card hub-card");
+    card.append(el("h3", "room-h", SHADOW_EXTRAS_TEXT.title || "Hall Business"));
+    card.append(el("p", "note", SHADOW_EXTRAS_TEXT.intro || "Members of the Shadow Hall settle things their own way. The town looks the other way until it cannot."));
+    if (!h) {
+      card.append(el("p", "note", SHADOW_EXTRAS_TEXT.unpublished || "The hall has not reported in yet."));
+      shxRoot.append(card);
+      return;
+    }
+
+    // Members-only gate: non-members see the note and nothing else
+    var inHall = !!h.shadow_hall;
+    if (!inHall) {
+      card.append(el("p", "shx-not-member", SHADOW_EXTRAS_TEXT.members_only || "Only members of the Shadow Hall may do this."));
+      shxRoot.append(card);
+      return;
+    }
+
+    // Cells warning: held members see a banner before the sections
+    var held = !!h.jailed;
+    if (held) {
+      card.append(el("p", "shx-cells-warn", SHADOW_EXTRAS_TEXT.err_cells || "You cannot do that while you are held."));
+    }
+
+    // --- DUELS section ---
+    var duelSec = el("div", "shx-section");
+    var duelHead = el("div", "shx-section-head");
+    var duelIco = document.createElement("img");
+    duelIco.src = "web/icons/shadow/shadow_duel.png"; duelIco.alt = ""; duelIco.className = "shx-icon"; duelIco.width = 24; duelIco.height = 24;
+    duelHead.appendChild(duelIco);
+    duelHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.duel_title || "Duels"));
+    duelSec.appendChild(duelHead);
+    duelSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.duel_help || "Name a member and put gold on the table. The better blade takes it."));
+    var duelWins = h.shadow_duel_wins != null ? h.shadow_duel_wins : null;
+    if (duelWins != null && Number.isFinite(+duelWins)) {
+      var dRow = el("div", "shx-row");
+      var dRIco = document.createElement("img");
+      dRIco.src = "web/icons/shadow/shadow_record.png"; dRIco.alt = ""; dRIco.className = "shx-icon-sm"; dRIco.width = 18; dRIco.height = 18;
+      dRow.appendChild(dRIco);
+      dRow.appendChild(el("span", "", (SHADOW_EXTRAS_TEXT.duel_record || "Duels won: {n}").replace("{n}", clean(String(+duelWins), 10))));
+      duelSec.appendChild(dRow);
+    } else {
+      duelSec.appendChild(el("p", "note", SHADOW_EXTRAS_TEXT.duel_empty || "No duels have been fought."));
+    }
+    card.appendChild(duelSec);
+
+    // --- LIGHT FINGERS section ---
+    var stealSec = el("div", "shx-section");
+    var stealHead = el("div", "shx-section-head");
+    var stealIco = document.createElement("img");
+    stealIco.src = "web/icons/shadow/shadow_steal.png"; stealIco.alt = ""; stealIco.className = "shx-icon"; stealIco.width = 24; stealIco.height = 24;
+    stealHead.appendChild(stealIco);
+    stealHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.steal_title || "Light fingers"));
+    stealSec.appendChild(stealHead);
+    stealSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.steal_help || "Lift a purse. A bad hand ends in the cells."));
+    card.appendChild(stealSec);
+
+    // --- PAID WORK section ---
+    var jobsSec = el("div", "shx-section");
+    var jobsHead = el("div", "shx-section-head");
+    var jobsIco = document.createElement("img");
+    jobsIco.src = "web/icons/shadow/shadow_job.png"; jobsIco.alt = ""; jobsIco.className = "shx-icon"; jobsIco.width = 24; jobsIco.height = 24;
+    jobsHead.appendChild(jobsIco);
+    jobsHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.jobs_title || "Paid work"));
+    jobsSec.appendChild(jobsHead);
+    jobsSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.jobs_help || "The hall pays for four kinds of work."));
+    var jobTypes = [
+      { key: "smuggling", icon: "shadow_job_smuggling.png" },
+      { key: "sabotage",  icon: "shadow_job_sabotage.png" },
+      { key: "extortion", icon: "shadow_job_extortion.png" },
+      { key: "forgery",   icon: "shadow_job_forgery.png" }
+    ];
+    var jobGrid = el("div", "shx-job-grid");
+    jobTypes.forEach(function(jt) {
+      var jRow = el("div", "shx-job-row");
+      var jIco = document.createElement("img");
+      jIco.src = "web/icons/shadow/" + jt.icon; jIco.alt = ""; jIco.className = "shx-icon-sm"; jIco.width = 18; jIco.height = 18;
+      jRow.appendChild(jIco);
+      var textKey = "job_" + jt.key;
+      jRow.appendChild(el("span", "shx-job-name", SHADOW_EXTRAS_TEXT[textKey] || jt.key));
+      jRow.setAttribute("aria-label", (SHADOW_EXTRAS_TEXT.aria_job || "Hall work: {job}").replace("{job}", SHADOW_EXTRAS_TEXT[textKey] || jt.key));
+      jobGrid.appendChild(jRow);
+    });
+    jobsSec.appendChild(jobGrid);
+    card.appendChild(jobsSec);
+
+    // --- CELLS note ---
+    var cellsDiv = el("div", "shx-cells-note");
+    var cellsIco = document.createElement("img");
+    cellsIco.src = "web/icons/shadow/shadow_cells.png"; cellsIco.alt = ""; cellsIco.className = "shx-icon-sm"; cellsIco.width = 18; cellsIco.height = 18;
+    cellsDiv.appendChild(cellsIco);
+    cellsDiv.appendChild(el("span", "note", SHADOW_EXTRAS_TEXT.cells_note || "A member in the cells cannot do any of this."));
+    card.appendChild(cellsDiv);
+
+    shxRoot.append(card);
+  }
+
+
+  // H121: Encyclopedia panel (hub_encyclopedia_text, 36 keys). The Ledger of Things —
+  // drops, materials, recipes discovery. Read-only viewer of snapshot encyclopedia data.
+  // ENCY_TEXT from hub_encyclopedia_text. All DOM through el() — no innerHTML.
+  const encyRoot = $("encyBody"), encyStat = $("encyStatus");
+  function paintEncyclopedia() {
+    if (!encyRoot) return;
+    encyRoot.replaceChildren();
+    if (authOn === null && !session) { encyRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      encyRoot.append(el("p", "", ENCY_TEXT.signin_note || "Sign in to see which entries you have found."));
+      if (authOn === false) { encyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      encyRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    encyRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "ency-card hub-card");
+    card.append(el("h3", "room-h", ENCY_TEXT.title || "The Ledger of Things"));
+    card.append(el("p", "note", ENCY_TEXT.intro || "The town keeps a record of every drop and every recipe. You see what your hands have already met."));
+    if (!h) {
+      card.append(el("p", "note", ENCY_TEXT.unpublished || "The ledger has not reported in yet."));
+      encyRoot.append(card);
+      return;
+    }
+
+    // --- Sub-tab bar: Drops / Materials / Recipes ---
+    var activeTab = "drops";
+    var tabBar = el("div", "ency-tabs");
+    var tabs = [
+      { key: "drops",     label: ENCY_TEXT.tab_drops     || "Drops" },
+      { key: "materials", label: ENCY_TEXT.tab_materials  || "Materials" },
+      { key: "recipes",   label: ENCY_TEXT.tab_recipes    || "Recipes" }
+    ];
+    var tabBtns = {};
+    tabs.forEach(function(t) {
+      var btn = el("button", "chip" + (t.key === activeTab ? " on" : ""), t.label);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", t.key === activeTab ? "true" : "false");
+      btn.addEventListener("click", function() {
+        activeTab = t.key;
+        renderContent();
+      });
+      tabBtns[t.key] = btn;
+      tabBar.append(btn);
+    });
+    card.append(tabBar);
+
+    // --- Search bar ---
+    var searchVal = "";
+    var searchRow = el("div", "ency-search-row");
+    var searchBox = el("input", "suggest-input ency-search");
+    searchBox.type = "text";
+    searchBox.placeholder = ENCY_TEXT.search || "Search the ledger";
+    searchBox.setAttribute("aria-label", ENCY_TEXT.search || "Search the ledger");
+    searchBox.addEventListener("input", function() {
+      searchVal = searchBox.value.toLowerCase().trim();
+      renderContent();
+    });
+    searchRow.append(searchBox);
+    card.append(searchRow);
+
+    // --- Filter bar: All / Known / Unknown ---
+    var activeFilter = "all";
+    var filterBar = el("div", "ency-filters");
+    var filters = [
+      { key: "all",     label: ENCY_TEXT.filter_all     || "All" },
+      { key: "known",   label: ENCY_TEXT.filter_known   || "Known" },
+      { key: "unknown", label: ENCY_TEXT.filter_unknown  || "Not yet found" }
+    ];
+    var filterBtns = {};
+    filters.forEach(function(f) {
+      var btn = el("button", "chip" + (f.key === activeFilter ? " on" : ""), f.label);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", f.key === activeFilter ? "true" : "false");
+      btn.addEventListener("click", function() {
+        activeFilter = f.key;
+        renderContent();
+      });
+      filterBtns[f.key] = btn;
+      filterBar.append(btn);
+    });
+    card.append(filterBar);
+
+    // --- Content area ---
+    var contentDiv = el("div", "ency-content");
+    card.append(contentDiv);
+
+    // --- Detail overlay ---
+    var detailDiv = el("div", "ency-detail");
+    detailDiv.style.display = "none";
+    card.append(detailDiv);
+
+    // Footer note
+    card.append(el("p", "note", ENCY_TEXT.note || "The ledger lists names and uses. Rates and prices are not shown."));
+
+    function renderContent() {
+      // Update tab button states
+      Object.keys(tabBtns).forEach(function(k) {
+        tabBtns[k].className = "chip" + (k === activeTab ? " on" : "");
+        tabBtns[k].setAttribute("aria-pressed", k === activeTab ? "true" : "false");
+      });
+      Object.keys(filterBtns).forEach(function(k) {
+        filterBtns[k].className = "chip" + (k === activeFilter ? " on" : "");
+        filterBtns[k].setAttribute("aria-pressed", k === activeFilter ? "true" : "false");
+      });
+      detailDiv.style.display = "none";
+      detailDiv.replaceChildren();
+      contentDiv.replaceChildren();
+
+      var items = [];
+      if (activeTab === "drops") {
+        items = (h.encyclopedia_drops && Array.isArray(h.encyclopedia_drops)) ? h.encyclopedia_drops : [];
+      } else if (activeTab === "materials") {
+        items = (h.encyclopedia_materials && Array.isArray(h.encyclopedia_materials)) ? h.encyclopedia_materials : [];
+      } else {
+        items = (h.encyclopedia_recipes && Array.isArray(h.encyclopedia_recipes)) ? h.encyclopedia_recipes : [];
+      }
+
+      // Count total and known
+      var totalCount = items.length;
+      var knownItems = items.filter(function(it) { return it && typeof it === "object" && it.known; });
+      var knownCount = knownItems.length;
+
+      // Apply filter
+      var filtered = items.filter(function(it) {
+        if (!it || typeof it !== "object") return false;
+        if (activeFilter === "known" && !it.known) return false;
+        if (activeFilter === "unknown" && it.known) return false;
+        return true;
+      });
+
+      // Apply search
+      if (searchVal) {
+        filtered = filtered.filter(function(it) {
+          var name = it.known ? (it.name || "").toLowerCase() : "";
+          return name.indexOf(searchVal) !== -1;
+        });
+      }
+
+      // Count line
+      if (totalCount === 0) {
+        var emptyKey = "empty_" + activeTab;
+        contentDiv.append(el("p", "note", ENCY_TEXT[emptyKey] || "No entries are recorded."));
+        return;
+      }
+      if (knownCount > 0 || totalCount > 0) {
+        var countLine = (ENCY_TEXT.count || "Found: {n} of {total}")
+          .replace("{n}", String(knownCount))
+          .replace("{total}", String(totalCount));
+        contentDiv.append(el("p", "ency-count", countLine));
+      }
+      if (knownCount === 0) {
+        contentDiv.append(el("p", "note", ENCY_TEXT.count_none || "Nothing found yet."));
+      }
+
+      if (filtered.length === 0 && searchVal) {
+        contentDiv.append(el("p", "note", ENCY_TEXT.search_empty || "Nothing matches."));
+        return;
+      }
+
+      // Entry list
+      var list = el("ul", "room-list ency-list");
+      filtered.slice(0, 50).forEach(function(it) {
+        if (!it || typeof it !== "object") return;
+        var li = el("li", "room-row ency-entry" + (it.known ? " ency-known" : " ency-unknown"));
+        var entryName = it.known ? clean(String(it.name || ""), 60) : (ENCY_TEXT.unknown_name || "???");
+        var state = it.known ? (ENCY_TEXT.known || "Known") : (ENCY_TEXT.unknown || "Not yet found");
+        li.setAttribute("aria-label", (ENCY_TEXT.aria_entry || "{name}, {state}").replace("{name}", entryName).replace("{state}", state));
+        var nameP = el("p", "ency-entry-name", entryName);
+        li.append(nameP);
+        li.append(el("span", "ency-entry-state", state));
+        if (it.known) {
+          li.style.cursor = "pointer";
+          li.addEventListener("click", function() { showDetail(it); });
+        }
+        list.append(li);
+      });
+      contentDiv.append(list);
+    }
+
+    function showDetail(it) {
+      detailDiv.replaceChildren();
+      detailDiv.style.display = "block";
+      var backBtn = el("button", "chip", ENCY_TEXT.detail_back || "Back");
+      backBtn.type = "button";
+      backBtn.addEventListener("click", function() {
+        detailDiv.style.display = "none";
+        detailDiv.replaceChildren();
+      });
+      detailDiv.append(backBtn);
+      detailDiv.append(el("h4", "room-h", clean(String(it.name || ""), 60)));
+
+      if (activeTab === "drops") {
+        if (it.source)  detailDiv.append(el("p", "", (ENCY_TEXT.drop_from   || "Dropped by {name}").replace("{name}",  clean(String(it.source), 60))));
+        if (it.place)   detailDiv.append(el("p", "", (ENCY_TEXT.drop_where  || "Found in {place}").replace("{place}",  clean(String(it.place), 60))));
+        if (it.rarity)  detailDiv.append(el("p", "", (ENCY_TEXT.drop_rarity || "Rarity: {rarity}").replace("{rarity}", clean(String(it.rarity), 30))));
+      } else if (activeTab === "materials") {
+        if (it.recipe_count != null) {
+          var n = +it.recipe_count;
+          detailDiv.append(el("p", "", n > 0
+            ? (ENCY_TEXT.mat_use || "Used in {n} recipes").replace("{n}", clean(String(n), 10))
+            : (ENCY_TEXT.mat_use_none || "Not used in any recipe.")));
+        }
+        if (it.source) detailDiv.append(el("p", "", (ENCY_TEXT.mat_from || "Comes from {source}").replace("{source}", clean(String(it.source), 60))));
+      } else {
+        if (it.makes)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_makes || "Makes {item}").replace("{item}",  clean(String(it.makes), 60))));
+        if (it.needs)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_needs || "Needs {list}").replace("{list}",  clean(String(it.needs), 120))));
+        if (it.tier != null) detailDiv.append(el("p", "", (ENCY_TEXT.recipe_tier || "Tier {tier}").replace("{tier}",  clean(String(it.tier), 10))));
+        if (it.place)  detailDiv.append(el("p", "", (ENCY_TEXT.recipe_at   || "Made at {place}").replace("{place}", clean(String(it.place), 60))));
+        if (it.have_all) {
+          detailDiv.append(el("p", "ency-have", ENCY_TEXT.recipe_have || "You hold what it needs."));
+        } else if (it.lack) {
+          detailDiv.append(el("p", "ency-lack", (ENCY_TEXT.recipe_lack || "You lack: {list}").replace("{list}", clean(String(it.lack), 120))));
+        }
+      }
+    }
+
+    renderContent();
+    encyRoot.append(card);
+  }
+
+  // ================================================================ H122: VIEWER SHOPS PANEL (System 29)
+  // Viewer-run stalls: a hero sets up a stall and sells items to other viewers.
+  // Town stalls from snapshot (town.viewer_stalls[]), hero stall from hero fields.
+  // No hub_actions kind yet (System 29 not shipped). Read-only until engine lands.
+  // SHOP_VS_TEXT from hub_viewershop_text (C-348). All DOM through el() — no innerHTML.
+  const vsRoot = $("viewershopBody"), vsStat = $("viewershopStatus");
+  function paintViewershop() {
+    if (!vsRoot) return;
+    vsRoot.replaceChildren();
+    if (authOn === null && !session) { vsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      vsRoot.append(el("p", "", SHOP_VS_TEXT.sign_in || "Sign in to run a stall"));
+      if (authOn === false) { vsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      vsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    vsRoot.append(top);
+    const h = myHeroRow();
+    const card = el("div", "vs-card hub-card");
+    card.append(el("h3", "room-h", SHOP_VS_TEXT.title || "Stalls"));
+    card.append(el("p", "note", SHOP_VS_TEXT.intro || "Any hero may set up a stall and sell to the others. The town takes a small cut and keeps the street tidy."));
+    if (!h) {
+      card.append(el("p", "note", SHOP_VS_TEXT.unpublished || "The street has not reported in yet."));
+      vsRoot.append(card);
+      return;
+    }
+
+    // --- Browse stalls from town snapshot ---
+    const t = last;
+    const stalls = (t && Array.isArray(t.viewer_stalls)) ? t.viewer_stalls : [];
+    const browseCard = el("div", "vs-browse");
+    browseCard.append(el("h4", "room-h", SHOP_VS_TEXT.browse || "Stalls in the street"));
+    if (stalls.length === 0) {
+      browseCard.append(el("p", "note", SHOP_VS_TEXT.browse_empty || "No stalls are open."));
+    } else {
+      const ul = el("ul", "room-list vs-list");
+      stalls.slice(0, 30).forEach(function(stall) {
+        if (!stall || typeof stall !== "object") return;
+        const li = el("li", "room-row vs-row");
+        const stallName = stall.name ? clean(String(stall.name), 40) : "?";
+        const ownerName = stall.owner ? clean(String(stall.owner), 30) : "?";
+        const isYours = stall.owner && h.name && String(stall.owner).toLowerCase() === String(h.name).toLowerCase();
+        const ownerLabel = isYours
+          ? (SHOP_VS_TEXT.owner_yours || "Your stall")
+          : (SHOP_VS_TEXT.owner || "{name}\u2019s stall").replace("{name}", ownerName);
+        li.append(el("b", "vs-name", stallName));
+        li.append(el("span", "vs-owner", " \u2014 " + ownerLabel));
+        const status = stall.open ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed");
+        li.append(el("span", "vs-status" + (stall.open ? " vs-open" : " vs-closed"), " \u00b7 " + status));
+        if (stall.stock_count != null) {
+          li.append(el("span", "vs-count", " \u00b7 " + (SHOP_VS_TEXT.qty || "Quantity: {n}").replace("{n}", String(stall.stock_count)) ));
+        }
+        li.setAttribute("aria-label", (SHOP_VS_TEXT.aria_stall || "Stall of {name}, {n} items").replace("{name}", ownerName).replace("{n}", String(stall.stock_count || 0)));
+        // Shelf items (if stall has stock array)
+        if (stall.open && Array.isArray(stall.stock) && stall.stock.length > 0) {
+          const shelf = el("ul", "room-list vs-shelf");
+          stall.stock.slice(0, 10).forEach(function(item) {
+            if (!item || typeof item !== "object") return;
+            const sli = el("li", "room-row vs-shelf-item");
+            const iName = item.name ? clean(String(item.name), 40) : "?";
+            sli.append(el("span", "vs-item-name", iName));
+            if (item.price != null) {
+              sli.append(el("span", "vs-price", " " + (SHOP_VS_TEXT.price_each || "{gold} gold each").replace("{gold}", String(item.price))));
+            }
+            if (item.qty != null && item.qty > 1) {
+              sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
+            }
+            if (item.sold) {
+              sli.append(el("span", "vs-sold-tag", " " + (SHOP_VS_TEXT.sold || "Sold")));
+            }
+            shelf.append(sli);
+          });
+          li.append(shelf);
+        }
+        ul.append(li);
+      });
+      browseCard.append(ul);
+    }
+    card.append(browseCard);
+
+    // --- Your stall (hero-level fields) ---
+    const myStall = el("div", "vs-mine");
+    myStall.append(el("h4", "room-h", SHOP_VS_TEXT.owner_yours || "Your stall"));
+    const hasStall = !!h.stall_name;
+    if (!hasStall) {
+      myStall.append(el("p", "note", SHOP_VS_TEXT.stall_none || "You have no stall."));
+    } else {
+      const sName = clean(String(h.stall_name), 40);
+      myStall.append(el("p", "vs-mystall-name", (SHOP_VS_TEXT.stall_name || "Stall name") + ": " + sName));
+      const myOpen = !!h.stall_open;
+      myStall.append(el("span", "vs-status" + (myOpen ? " vs-open" : " vs-closed"),
+        myOpen ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed")));
+      // Shelf
+      const myShelf = (h.stall_stock && Array.isArray(h.stall_stock)) ? h.stall_stock : [];
+      const shelfDiv = el("div", "vs-my-shelf");
+      shelfDiv.append(el("h5", "room-h", SHOP_VS_TEXT.shelf || "On the shelf"));
+      if (myShelf.length === 0) {
+        shelfDiv.append(el("p", "note", SHOP_VS_TEXT.shelf_empty || "The shelf is empty."));
+      } else {
+        const sul = el("ul", "room-list vs-shelf");
+        myShelf.slice(0, 20).forEach(function(item) {
+          if (!item || typeof item !== "object") return;
+          const sli = el("li", "room-row vs-shelf-item");
+          const iName = item.name ? clean(String(item.name), 40) : "?";
+          sli.append(el("span", "vs-item-name", iName));
+          if (item.price != null) sli.append(el("span", "vs-price", " " + (SHOP_VS_TEXT.price_each || "{gold} gold each").replace("{gold}", String(item.price))));
+          if (item.qty != null && item.qty > 1) sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
+          sul.append(sli);
+        });
+        shelfDiv.append(sul);
+      }
+      myStall.append(shelfDiv);
+      // Earnings
+      if (h.stall_earned != null && h.stall_earned > 0) {
+        myStall.append(el("p", "vs-earned", (SHOP_VS_TEXT.earned || "Waiting for you: {gold} gold").replace("{gold}", String(h.stall_earned))));
+      }
+      // Recent sales
+      const sales = (h.stall_history && Array.isArray(h.stall_history)) ? h.stall_history : [];
+      if (sales.length > 0) {
+        const histDiv = el("div", "vs-history");
+        histDiv.append(el("h5", "room-h", SHOP_VS_TEXT.history || "Recent sales"));
+        const hul = el("ul", "room-list vs-sales");
+        sales.slice(0, 10).forEach(function(sale) {
+          if (!sale || typeof sale !== "object") return;
+          const hli = el("li", "room-row vs-sale-row");
+          const line = (SHOP_VS_TEXT.sold_line || "{item} sold to {name} for {gold} gold.")
+            .replace("{item}", clean(String(sale.item || "?"), 40))
+            .replace("{name}", clean(String(sale.buyer || "?"), 30))
+            .replace("{gold}", String(sale.gold || 0));
+          hli.append(el("span", "", line));
+          hul.append(hli);
+        });
+        histDiv.append(hul);
+        myStall.append(histDiv);
+      } else {
+        myStall.append(el("p", "note", SHOP_VS_TEXT.history_empty || "No sales yet."));
+      }
+    }
+    card.append(myStall);
+
+    // Footer notes
+    if (SHOP_VS_TEXT.cut_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.cut_note));
+    if (SHOP_VS_TEXT.price_note) card.append(el("p", "note vs-note", SHOP_VS_TEXT.price_note));
+    vsRoot.append(card);
+  }
+
+  // ================================================================ H123: STARTER KIT PANEL
+  // The guild post's day-one kit: what every new hero gets, first-steps checklist,
+  // recently enlisted heroes, and tips for getting started.
+  // STARTER_TEXT from hub_starter_text (C-348). All DOM through el() — no innerHTML.
+  const starterRoot = $("starterBody"), starterStat = $("starterStatus");
+  function paintStarter() {
+    if (!starterRoot) return;
+    starterRoot.replaceChildren();
+    if (authOn === null && !session) { starterRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      starterRoot.append(el("p", "", STARTER_TEXT.sign_in || "Sign in to see your kit"));
+      if (authOn === false) { starterRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      starterRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    starterRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "starter-card hub-card");
+    card.append(el("h3", "room-h", STARTER_TEXT.title || "Your Starter Kit"));
+    card.append(el("p", "note", STARTER_TEXT.intro || "Every new hero leaves the guild post with the same plain kit. It is not much. It is enough to start."));
+    card.append(el("p", "note starter-sub", STARTER_TEXT.subtitle || "Plain steel, leather and a little coin."));
+    if (!h) {
+      card.append(el("p", "note", STARTER_TEXT.unpublished || "The starter kit has not reported in yet."));
+      starterRoot.append(card);
+      return;
+    }
+
+    // --- Your kit summary ---
+    var kitSection = el("div", "starter-kit");
+    kitSection.append(el("h4", "room-h", STARTER_TEXT.yours || "Your kit"));
+    if (h.kit_given) {
+      kitSection.append(el("p", "starter-given", STARTER_TEXT.kit_given || "Your kit was handed over at the post."));
+    } else {
+      kitSection.append(el("p", "note", STARTER_TEXT.kit_none || "No kit has been handed to you yet."));
+    }
+
+    // Kit items list (weapon, armour, gold, potions, oil from hero sheet)
+    var kitList = el("ul", "room-list starter-items");
+    var wName = (h.weapon && h.weapon.name) ? clean(String(h.weapon.name), 40) : null;
+    if (wName) {
+      var wLi = el("li", "room-row starter-row");
+      wLi.append(el("img", "starter-icon", ""));
+      wLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; wLi.lastChild.alt = "";
+      wLi.lastChild.width = 24; wLi.lastChild.height = 24; wLi.lastChild.loading = "lazy";
+      wLi.append(el("span", "", (STARTER_TEXT.weapon_line || "Weapon: {item}").replace("{item}", wName)));
+      kitList.append(wLi);
+    }
+    var aName = (h.armour && h.armour.name) ? clean(String(h.armour.name), 40) : ((h.armor && h.armor.name) ? clean(String(h.armor.name), 40) : null);
+    if (aName) {
+      var aLi = el("li", "room-row starter-row");
+      aLi.append(el("img", "starter-icon", ""));
+      aLi.lastChild.src = "web/icons/starter/starter_step_wear.png"; aLi.lastChild.alt = "";
+      aLi.lastChild.width = 24; aLi.lastChild.height = 24; aLi.lastChild.loading = "lazy";
+      aLi.append(el("span", "", (STARTER_TEXT.armour_line || "Armour: {item}").replace("{item}", aName)));
+      kitList.append(aLi);
+    }
+    if (h.gold != null) {
+      var gLi = el("li", "room-row starter-row");
+      gLi.append(el("img", "starter-icon", ""));
+      gLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; gLi.lastChild.alt = "";
+      gLi.lastChild.width = 24; gLi.lastChild.height = 24; gLi.lastChild.loading = "lazy";
+      gLi.append(el("span", "", (STARTER_TEXT.gold_line || "Gold: {gold}").replace("{gold}", String(h.gold))));
+      kitList.append(gLi);
+    }
+    if (h.potions != null && +h.potions > 0) {
+      var pLi = el("li", "room-row starter-row");
+      pLi.append(el("img", "starter-icon", ""));
+      pLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; pLi.lastChild.alt = "";
+      pLi.lastChild.width = 24; pLi.lastChild.height = 24; pLi.lastChild.loading = "lazy";
+      pLi.append(el("span", "", (STARTER_TEXT.potion_line || "Potions: {n}").replace("{n}", String(h.potions))));
+      kitList.append(pLi);
+    }
+    if (h.oil != null && +h.oil > 0) {
+      var oLi = el("li", "room-row starter-row");
+      oLi.append(el("img", "starter-icon", ""));
+      oLi.lastChild.src = "web/icons/starter/starter_potion_oil.png"; oLi.lastChild.alt = "";
+      oLi.lastChild.width = 24; oLi.lastChild.height = 24; oLi.lastChild.loading = "lazy";
+      oLi.append(el("span", "", (STARTER_TEXT.oil_line || "Oil: {n}").replace("{n}", String(h.oil))));
+      kitList.append(oLi);
+    }
+    if (kitList.children.length === 0) {
+      kitSection.append(el("p", "note", STARTER_TEXT.kit_list_empty || "The post has not reported its kit."));
+    } else {
+      kitSection.append(el("p", "room-h starter-list-h", STARTER_TEXT.kit_list || "What the post gives"));
+      kitSection.append(kitList);
+    }
+    card.append(kitSection);
+
+    // --- First steps checklist ---
+    var stepsSection = el("div", "starter-steps");
+    stepsSection.append(el("h4", "room-h", STARTER_TEXT.first_steps || "First steps"));
+    var steps = [
+      { key: "step_wear",   icon: "web/icons/starter/starter_step_wear.png",   check: function() { return wName != null; } },
+      { key: "step_quest",  icon: "web/icons/starter/starter_step_quest.png",  check: function() { return h.quest && String(h.quest).length > 0; } },
+      { key: "step_delve",  icon: "web/icons/starter/starter_step_delve.png",  check: function() { return h.delves != null && +h.delves > 0; } },
+      { key: "step_return", icon: "web/icons/starter/starter_step_return.png", check: function() { return h.kills != null && +h.kills > 0; } }
+    ];
+    var stepList = el("ul", "room-list starter-checklist");
+    for (var si = 0; si < steps.length; si++) {
+      var s = steps[si];
+      var done = s.check();
+      var sli = el("li", "room-row starter-step" + (done ? " starter-done" : ""));
+      sli.append(el("img", "starter-icon", ""));
+      sli.lastChild.src = s.icon; sli.lastChild.alt = "";
+      sli.lastChild.width = 24; sli.lastChild.height = 24; sli.lastChild.loading = "lazy";
+      sli.append(el("span", "starter-step-label", STARTER_TEXT[s.key] || s.key));
+      sli.append(el("span", "starter-step-status" + (done ? " done" : ""), done ? (STARTER_TEXT.step_done || "Done") : (STARTER_TEXT.step_todo || "Not yet")));
+      sli.setAttribute("aria-label", (STARTER_TEXT.aria_kit || "{item}").replace("{item}", STARTER_TEXT[s.key] || s.key) + " \u2014 " + (done ? (STARTER_TEXT.step_done || "Done") : (STARTER_TEXT.step_todo || "Not yet")));
+      stepList.append(sli);
+    }
+    stepsSection.append(stepList);
+    card.append(stepsSection);
+
+    // --- Recently enlisted heroes from the town snapshot ---
+    var recentSection = el("div", "starter-recent");
+    recentSection.append(el("h4", "room-h", STARTER_TEXT.new_title || "New to Bellmire"));
+    var allHeroes = arr(last && last.payload && last.payload.heroes);
+    // Collect heroes at level 1 as "recently enlisted"
+    var newHeroes = [];
+    for (var ni = 0; ni < allHeroes.length && newHeroes.length < 10; ni++) {
+      var nh = allHeroes[ni];
+      if (nh && +nh.level === 1 && nh.delves != null && +nh.delves <= 1) {
+        newHeroes.push(nh);
+      }
+    }
+    if (newHeroes.length === 0) {
+      recentSection.append(el("p", "note", STARTER_TEXT.new_recent_empty || "No one has enlisted lately."));
+    } else {
+      recentSection.append(el("p", "note", STARTER_TEXT.new_recent || "Newly enlisted"));
+      var nul = el("ul", "room-list starter-new-list");
+      for (var ri = 0; ri < newHeroes.length; ri++) {
+        var rh = newHeroes[ri];
+        var rli = el("li", "room-row starter-new-row");
+        rli.append(el("img", "starter-icon", ""));
+        rli.lastChild.src = "web/icons/starter/starter_new_enlisted.png"; rli.lastChild.alt = "";
+        rli.lastChild.width = 24; rli.lastChild.height = 24; rli.lastChild.loading = "lazy";
+        var rName = clean(String(rh.name || "?"), 30);
+        rli.append(el("span", "starter-new-name", (STARTER_TEXT.new_line || "{name} took the guild\u2019s kit.").replace("{name}", rName)));
+        nul.append(rli);
+      }
+      recentSection.append(nul);
+    }
+    card.append(recentSection);
+
+    // --- Tips ---
+    var tipsSection = el("div", "starter-tips");
+    var tipKeys = ["tip_wear", "tip_oil", "tip_potion", "tip_bank", "tip_sell", "tip_next"];
+    var hasTips = false;
+    for (var ti = 0; ti < tipKeys.length; ti++) {
+      if (STARTER_TEXT[tipKeys[ti]]) { hasTips = true; break; }
+    }
+    if (hasTips) {
+      var tipUl = el("ul", "room-list starter-tip-list");
+      for (var ti2 = 0; ti2 < tipKeys.length; ti2++) {
+        var tipVal = STARTER_TEXT[tipKeys[ti2]];
+        if (tipVal) {
+          var tli = el("li", "room-row starter-tip");
+          tli.append(el("span", "starter-tip-text", tipVal));
+          tipUl.append(tli);
+        }
+      }
+      tipsSection.append(tipUl);
+    }
+    card.append(tipsSection);
+
+    starterRoot.append(card);
+  }
+
+
+  // ================================================================ H124: REPUTATION PANEL
+  // Standing with townsfolk (per-NPC reputation counts). Engine: REP_NPCS, REP_AT tiers.
+  // REP_TEXT from hub_reputation_text (C-348). All DOM through el() — no innerHTML.
+  // snapshot_pub does not yet export per-NPC reputation — panel handles absence gracefully.
+  const repRoot = $("reputationBody"), repStat = $("reputationStatus");
+  const REP_NPCS = ["smithy", "innkeeper", "fishmonger", "chandler", "trader"];
+  const REP_AT = [10, 25, 50, 100];
+  const REP_STATE_KEYS = ["state_stranger", "state_known", "state_friendly", "state_trusted", "state_valued"];
+  const REP_ICONS = {
+    stranger: "web/icons/reputation/rep_known.png",
+    known:    "web/icons/reputation/rep_known.png",
+    friendly: "web/icons/reputation/rep_friendly.png",
+    trusted:  "web/icons/reputation/rep_friendly.png",
+    valued:   "web/icons/reputation/rep_friendly.png",
+    cold:     "web/icons/reputation/rep_cold.png",
+    hostile:  "web/icons/reputation/rep_hostile.png"
+  };
+  function repTier(n) {
+    n = +n || 0;
+    if (n < 0) return n <= -50 ? "hostile" : "cold";
+    for (var i = REP_AT.length - 1; i >= 0; i--) { if (n >= REP_AT[i]) return REP_STATE_KEYS[i + 1].replace("state_", ""); }
+    return "stranger";
+  }
+  function repStateLabel(tier) {
+    return REP_TEXT["state_" + tier] || tier;
+  }
+  function paintReputation() {
+    if (!repRoot) return;
+    repRoot.replaceChildren();
+    if (authOn === null && !session) { repRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      repRoot.append(el("p", "", REP_TEXT.sign_in || "Sign in to see your standing"));
+      if (authOn === false) { repRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      repRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    repRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "rep-card hub-card");
+    card.append(el("h3", "room-h", REP_TEXT.title || "Standing in Town"));
+    card.append(el("p", "note", REP_TEXT.intro || "Townsfolk keep their own counts."));
+    card.append(el("p", "note rep-sub", REP_TEXT.subtitle || "Who thinks well of you, and who does not."));
+    if (!h) {
+      card.append(el("p", "note", REP_TEXT.unpublished || "The standing ledger has not reported in yet."));
+      repRoot.append(card);
+      return;
+    }
+    var rep = h.reputation;
+    if (!rep || typeof rep !== "object") {
+      card.append(el("p", "note", REP_TEXT.unpublished || "The standing ledger has not reported in yet."));
+      repRoot.append(card);
+      return;
+    }
+
+    // --- Your standing with each NPC ---
+    var standSection = el("div", "rep-standings");
+    standSection.append(el("h4", "room-h", REP_TEXT.yours || "Your standing"));
+    var hasAny = false;
+    var npcList = el("ul", "room-list rep-npc-list");
+    for (var ni = 0; ni < REP_NPCS.length; ni++) {
+      var npc = REP_NPCS[ni];
+      var pts = rep[npc];
+      if (pts == null) continue;
+      hasAny = true;
+      pts = +pts || 0;
+      var tier = repTier(pts);
+      var label = repStateLabel(tier);
+      var npcName = clean(String(npc), 30);
+      var roleName = npcName.charAt(0).toUpperCase() + npcName.slice(1);
+      var li = el("li", "room-row rep-npc-row");
+      var icon = el("img", "rep-icon", "");
+      icon.src = REP_ICONS[tier] || REP_ICONS.stranger;
+      icon.alt = ""; icon.width = 28; icon.height = 28; icon.loading = "lazy";
+      li.append(icon);
+      var info = el("span", "rep-npc-info");
+      info.append(el("span", "rep-npc-name", (REP_TEXT.npc_line || "{name}, {role}").replace("{name}", roleName).replace("{role}", roleName)));
+      info.append(el("span", "rep-state rep-state-" + tier, label));
+      info.append(el("span", "rep-pts note", (REP_TEXT.points_line || "{n} points").replace("{n}", String(pts))));
+      li.append(info);
+      li.setAttribute("aria-label", (REP_TEXT.aria_standing || "Standing with {name}: {state}").replace("{name}", roleName).replace("{state}", label));
+      npcList.append(li);
+    }
+    if (!hasAny) {
+      standSection.append(el("p", "note", REP_TEXT.yours_none || "No one in town has formed a view of you yet."));
+    } else {
+      standSection.append(npcList);
+    }
+    card.append(standSection);
+
+    // --- How standing moves ---
+    var howSection = el("div", "rep-how");
+    howSection.append(el("h4", "room-h", REP_TEXT.how_title || "How standing moves"));
+    if (REP_TEXT.how_help) howSection.append(el("p", "rep-how-line", REP_TEXT.how_help));
+    if (REP_TEXT.how_harm) howSection.append(el("p", "rep-how-line", REP_TEXT.how_harm));
+    card.append(howSection);
+
+    // --- Perks ---
+    var perkSection = el("div", "rep-perks");
+    perkSection.append(el("h4", "room-h", REP_TEXT.perk_title || "What it earns"));
+    var perkStrs = [];
+    for (var pi = 0; pi < REP_AT.length; pi++) {
+      var pTier = REP_STATE_KEYS[pi + 1].replace("state_", "");
+      var pLabel = repStateLabel(pTier);
+      var perkDesc = (REP_TEXT.perk_line || "{effect}").replace("{effect}", pLabel + ": " + (pi + 1) * 2 + "% discount");
+      perkStrs.push(perkDesc);
+    }
+    if (perkStrs.length > 0) {
+      var pul = el("ul", "room-list rep-perk-list");
+      for (var pk = 0; pk < perkStrs.length; pk++) {
+        var pli = el("li", "room-row rep-perk-row");
+        var pIcon = el("img", "rep-icon", "");
+        pIcon.src = "web/icons/reputation/rep_perk.png";
+        pIcon.alt = ""; pIcon.width = 24; pIcon.height = 24; pIcon.loading = "lazy";
+        pli.append(pIcon);
+        pli.append(el("span", "rep-perk-text", perkStrs[pk]));
+        pul.append(pli);
+      }
+      perkSection.append(pul);
+    } else {
+      perkSection.append(el("p", "note", REP_TEXT.perk_none || "Nothing yet."));
+    }
+    if (REP_TEXT.perk_hidden) perkSection.append(el("p", "note rep-hidden", REP_TEXT.perk_hidden));
+    card.append(perkSection);
+
+    repRoot.append(card);
+  }
+
+
+  // ================================================================ H125: GOLD SINKS PANEL
+  // "Where Gold Goes" — read-only breakdown of costs in town.
+  // GOLDSINKS_TEXT from hub_gold_sinks_text. All DOM through el() — no innerHTML.
+  // snapshot_pub does not yet export per-hero gold_sinks — panel handles absence gracefully.
+  const gsRoot = $("goldsinksBody"), gsStat = $("goldsinksStatus");
+  const GS_CATS = ["repair", "forge", "oil", "respec", "reroll", "dye", "room", "tax"];
+  const GS_ICONS = {
+    repair: "web/icons/gold_sinks/sink_repair.png",
+    forge:  "web/icons/gold_sinks/sink_forge.png",
+    oil:    "web/icons/gold_sinks/sink_oil.png",
+    respec: "web/icons/gold_sinks/sink_respec.png",
+    reroll: "web/icons/gold_sinks/sink_reroll.png",
+    dye:    "web/icons/gold_sinks/sink_dye.png",
+    room:   "web/icons/gold_sinks/sink_room.png",
+    tax:    "web/icons/gold_sinks/sink_tax.png"
+  };
+  function paintGoldSinks() {
+    if (!gsRoot) return;
+    gsRoot.replaceChildren();
+    if (authOn === null && !session) { gsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
+    if (!session) {
+      gsRoot.append(el("p", "", GOLDSINKS_TEXT.sign_in || "Sign in to see your costs"));
+      if (authOn === false) { gsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      gsRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    gsRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "gs-card hub-card");
+    card.append(el("h3", "room-h", GOLDSINKS_TEXT.title || "Where Gold Goes"));
+    card.append(el("p", "note", GOLDSINKS_TEXT.intro || "Gold leaves the purse in a few set places. Here they are in one list."));
+    card.append(el("p", "note gs-sub", GOLDSINKS_TEXT.subtitle || "The smithy, the repair bench and the tax collector."));
+
+    // --- Your purse ---
+    if (h && h.gold != null) {
+      var purseRow = el("div", "gs-purse");
+      purseRow.append(el("h4", "room-h", GOLDSINKS_TEXT.yours || "Your purse"));
+      purseRow.append(el("p", "gs-gold", (GOLDSINKS_TEXT.gold_line || "{gold} gold").replace("{gold}", String(h.gold))));
+      card.append(purseRow);
+    }
+
+    if (!h) {
+      card.append(el("p", "note", GOLDSINKS_TEXT.unpublished || "The cost ledger has not reported in yet."));
+      gsRoot.append(card);
+      return;
+    }
+
+    // --- Cost categories ---
+    var costsSection = el("div", "gs-costs");
+    costsSection.append(el("h4", "room-h", GOLDSINKS_TEXT.list || "Costs in town"));
+    var sinks = h.gold_sinks;
+    if (!sinks || typeof sinks !== "object") {
+      costsSection.append(el("p", "note", GOLDSINKS_TEXT.list_empty || "No costs have been reported."));
+    } else {
+      var hasCost = false;
+      var costList = el("ul", "room-list gs-cost-list");
+      for (var ci = 0; ci < GS_CATS.length; ci++) {
+        var cat = GS_CATS[ci];
+        var catData = sinks[cat];
+        if (catData == null) continue;
+        hasCost = true;
+        var gold = typeof catData === "object" ? (+catData.gold || 0) : (+catData || 0);
+        var item = typeof catData === "object" && catData.item ? String(catData.item) : null;
+        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || cat.charAt(0).toUpperCase() + cat.slice(1);
+        var lineKey = cat + "_line";
+        var lineTpl = GOLDSINKS_TEXT[lineKey] || "{gold} gold";
+        var lineText = lineTpl.replace("{gold}", String(gold));
+        if (item) lineText = lineText.replace("{item}", clean(item, 40));
+        var li = el("li", "room-row gs-row");
+        var icon = el("img", "gs-icon", "");
+        icon.src = GS_ICONS[cat] || "";
+        icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
+        li.append(icon);
+        var info = el("span", "gs-info");
+        info.append(el("span", "gs-cat-name", catTitle));
+        info.append(el("span", "gs-cat-line", lineText));
+        li.append(info);
+        li.setAttribute("aria-label", (GOLDSINKS_TEXT.aria_cost || "{name}: {gold} gold").replace("{name}", catTitle).replace("{gold}", String(gold)));
+        costList.append(li);
+      }
+      if (!hasCost) {
+        costsSection.append(el("p", "note", GOLDSINKS_TEXT.list_empty || "No costs have been reported."));
+      } else {
+        costsSection.append(costList);
+      }
+      // Tax note
+      if (sinks.tax != null && GOLDSINKS_TEXT.tax_note) {
+        costsSection.append(el("p", "note gs-tax-note", GOLDSINKS_TEXT.tax_note));
+      }
+    }
+    card.append(costsSection);
+
+    // --- Spent so far ---
+    var spentSection = el("div", "gs-spent");
+    spentSection.append(el("h4", "room-h", GOLDSINKS_TEXT.spent_title || "Spent so far"));
+    if (sinks && typeof sinks === "object" && sinks.spent != null) {
+      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent))));
+    } else {
+      spentSection.append(el("p", "note", GOLDSINKS_TEXT.spent_none || "You have spent nothing yet."));
+    }
+    card.append(spentSection);
+
+    gsRoot.append(card);
+  }
+
+  // H126: Fishing panel ("The Ford") -- read-only display, no hub_actions kind yet.
+  // FISHING_TEXT from hub_fishing_text. All DOM through el() -- no innerHTML.
+  const fishRoot = $("fishingBody"), fishStat = $("fishingStatus");
+  const FISH_SPECIES = ["mud_carp","river_perch","bellmire_trout","silver_pike","mountain_char","glowfin_eel","grinning_carp"];
+  const FISH_RARITY = { mud_carp: "Common, 2g", river_perch: "Common, 3g", bellmire_trout: "Uncommon, 6g", silver_pike: "Uncommon, 9g", mountain_char: "Rare, 18g", glowfin_eel: "Very Rare, 40g", grinning_carp: "Legendary, 120g" };
+  const FISH_ICONS = {
+    mud_carp:       "web/icons/fishing/mud_carp.png",
+    river_perch:    "web/icons/fishing/river_perch.png",
+    bellmire_trout: "web/icons/fishing/bellmire_trout.png",
+    silver_pike:    "web/icons/fishing/silver_pike.png",
+    mountain_char:  "web/icons/fishing/mountain_char.png",
+    glowfin_eel:    "web/icons/fishing/glowfin_eel.png",
+    grinning_carp:  "web/icons/fishing/grinning_carp.png",
+    bait:           "web/icons/fishing/fish_bait.png",
+    cast:           "web/icons/fishing/fish_cast.png",
+    catch_icon:     "web/icons/fishing/fish_catch.png",
+    sell:           "web/icons/fishing/fish_sell.png",
+    record:         "web/icons/fishing/fish_record.png",
+    river_low:      "web/icons/fishing/fish_low.png",
+    river_high:     "web/icons/fishing/fish_high.png",
+    river_still:    "web/icons/fishing/fish_still.png"
+  };
+  function paintFishing() {
+    if (!fishRoot) return;
+    fishRoot.replaceChildren();
+    if (authOn === null && !session) { fishRoot.append(el("p", "note", "Checking whether sign-in is open...")); return; }
+    if (!session) {
+      fishRoot.append(el("p", "", FISHING_TEXT.sign_in || "Sign in to see the ford"));
+      if (authOn === false) { fishRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      var b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      fishRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+    fishRoot.append(top);
+    var h = myHeroRow();
+    var card = el("div", "fi-card hub-card");
+    card.append(el("h3", "room-h", FISHING_TEXT.title || "The Ford"));
+    card.append(el("p", "note", FISHING_TEXT.intro || "The ford at the low bridge, where patient hands try their luck."));
+    card.append(el("p", "note fi-sub", FISHING_TEXT.subtitle || "Line, hook and a patient hour."));
+    /* river status */
+    var rivSec = el("div", "fi-river");
+    rivSec.append(el("h4", "room-h", FISHING_TEXT.river_title || "River"));
+    var rivRow = el("div", "fi-row");
+    var rivImg = el("img", "fi-icon"); rivImg.width = 32; rivImg.height = 32; rivImg.alt = ""; rivImg.loading = "lazy";
+    var rivState = (h && h.fishing) ? h.fishing.river : "still";
+    if (rivState === "low") rivImg.src = FISH_ICONS.river_low;
+    else if (rivState === "high") rivImg.src = FISH_ICONS.river_high;
+    else rivImg.src = FISH_ICONS.river_still;
+    rivRow.append(rivImg);
+    var rivText = FISHING_TEXT["river_" + (rivState || "still")] || "The water is calm.";
+    rivRow.append(el("span", "fi-river-line", rivText));
+    rivSec.append(rivRow);
+    if (FISHING_TEXT.time_line) rivSec.append(el("p", "note fi-time", FISHING_TEXT.time_line));
+    card.append(rivSec);
+    /* your catch */
+    var catSec = el("div", "fi-catch");
+    catSec.append(el("h4", "room-h", FISHING_TEXT.yours || "Your Catch"));
+    if (h && h.fishing && h.fishing.count > 0) {
+      var catRow = el("div", "fi-row");
+      var catImg = el("img", "fi-icon"); catImg.src = FISH_ICONS.catch_icon; catImg.width = 32; catImg.height = 32; catImg.alt = ""; catImg.loading = "lazy";
+      catRow.append(catImg);
+      var catInfo = el("span", "fi-info");
+      catInfo.append(el("span", "fi-catch-count", (FISHING_TEXT.catch_count || "Total caught: ") + String(h.fishing.count)));
+      if (h.fishing.best) catInfo.append(el("span", "fi-catch-best", (FISHING_TEXT.catch_best || "Best: ") + clean(h.fishing.best, 30)));
+      catRow.append(catInfo);
+      catSec.append(catRow);
+    } else if (h) {
+      catSec.append(el("p", "note", FISHING_TEXT.yours_none || FISHING_TEXT.catch_none || "No fish caught yet."));
+    }
+    card.append(catSec);
+    if (!h) {
+      card.append(el("p", "note", FISHING_TEXT.unpublished || "The fishing ledger has not reported in yet."));
+    }
+    /* species almanac */
+    var spSec = el("div", "fi-species");
+    spSec.append(el("h4", "room-h", "Species"));
+    var spList = el("ul", "room-list fi-species-list");
+    for (var si = 0; si < FISH_SPECIES.length; si++) {
+      var sp = FISH_SPECIES[si];
+      var spRow = el("li", "room-row fi-row");
+      var spImg = el("img", "fi-icon"); spImg.src = FISH_ICONS[sp] || ""; spImg.width = 32; spImg.height = 32; spImg.alt = ""; spImg.loading = "lazy";
+      spRow.append(spImg);
+      var spInfo = el("span", "fi-info");
+      var spLabel = sp.split("_").map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+      spInfo.append(el("span", "fi-species-name", spLabel));
+      if (FISH_RARITY[sp]) spInfo.append(el("span", "fi-species-rarity", FISH_RARITY[sp]));
+      spRow.append(spInfo);
+      spRow.setAttribute("aria-label", spLabel + (FISH_RARITY[sp] ? " - " + FISH_RARITY[sp] : ""));
+      spList.append(spRow);
+    }
+    spSec.append(spList);
+    card.append(spSec);
+    /* records */
+    var recSec = el("div", "fi-records");
+    recSec.append(el("h4", "room-h", FISHING_TEXT.record_title || "Records"));
+    if (h && h.fishing && h.fishing.records && h.fishing.records.length) {
+      for (var ri = 0; ri < h.fishing.records.length; ri++) {
+        var recRow = el("div", "fi-row");
+        var recImg = el("img", "fi-icon"); recImg.src = FISH_ICONS.record; recImg.width = 32; recImg.height = 32; recImg.alt = ""; recImg.loading = "lazy";
+        recRow.append(recImg);
+        recRow.append(el("span", "fi-record-line", clean(h.fishing.records[ri], 60)));
+        recSec.append(recRow);
+      }
+    } else {
+      recSec.append(el("p", "note", FISHING_TEXT.record_empty || "No records yet."));
+    }
+    card.append(recSec);
+    /* ladder */
+    var ladSec = el("div", "fi-ladder");
+    ladSec.append(el("h4", "room-h", FISHING_TEXT.ladder_title || "Ladder"));
+    if (h && h.fishing && h.fishing.ladder && h.fishing.ladder.length) {
+      for (var ldi = 0; ldi < h.fishing.ladder.length; ldi++) {
+        var ent = h.fishing.ladder[ldi];
+        var ladRow = el("div", "fi-row");
+        ladRow.append(el("span", "fi-ladder-rank", String(ent.rank || "-")));
+        ladRow.append(el("span", "fi-ladder-name", clean(ent.name || "", 24)));
+        ladRow.append(el("span", "fi-ladder-score", String(ent.score || 0)));
+        ladSec.append(ladRow);
+      }
+    } else {
+      ladSec.append(el("p", "note", FISHING_TEXT.ladder_empty || "No anglers yet."));
+    }
+    card.append(ladSec);
+    /* tips */
+    var tipSec = el("div", "fi-tips");
+    tipSec.append(el("h4", "room-h", "Tips"));
+    if (FISHING_TEXT.tip_one) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_one));
+    if (FISHING_TEXT.tip_two) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_two));
+    if (FISHING_TEXT.tip_three) tipSec.append(el("p", "note fi-tip", FISHING_TEXT.tip_three));
+    card.append(tipSec);
+    fishRoot.append(card);
+  }
+
+  // H127: Specialize panel ("Paths of the Trade") — read-only display of hero's
+  // specialization path, available paths for their class, lock status.
+  // SPECIALIZE_TEXT from hub_specialize_text. All DOM through el() — no innerHTML.
+  const specRoot = $("specializeBody"), specStat = $("specializeStatus");
+  function paintSpecialize() {
+    if (!specRoot) return;
+    specRoot.replaceChildren();
+    const T = SPECIALIZE_TEXT;
+    if (authOn === null && !session) { specRoot.append(el("p", "note", "Checking whether sign-in is open…")); return; }
+    if (!session) {
+      specRoot.append(el("p", "", T.sign_in || "Sign in to view your hero’s path."));
+      if (authOn === false) { specRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
+      const b = el("button", "chip on room-login", "Log in with Twitch"); b.type = "button"; b.addEventListener("click", login);
+      specRoot.append(b, el("p", "note quiet", "This page never sees your Twitch password."));
+      return;
+    }
+    const h = myHeroRow();
+    if (!h) { specRoot.append(el("p", "panel-empty", T.error_no_hero || "No hero found.")); return; }
+    const cls = cleanName(h.class || "").toLowerCase();
+    const lvl = Number(h.level) || 0;
+    const specName = cleanName(h.spec_name || "");
+    const unlocked = lvl >= SPEC_AT;
+    const classPaths = PATHS[cls];
+    const frag = document.createDocumentFragment();
+    /* intro */
+    const intro = (T.intro || "At level {level}, a hero may choose a specialization path.").replace(/\{level\}/g, String(SPEC_AT));
+    if (specStat) specStat.textContent = intro;
+    /* hero info card */
+    var card = el("div", "sp-card");
+    /* class row */
+    var row = el("div", "sp-row");
+    var ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_ledger.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    var info = el("div", "sp-info"); info.append(el("span", "sp-label", T.class_line || "Class"), el("span", "sp-value", cleanName(h.class || ""))); row.append(info);
+    card.append(row);
+    /* level row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_fork.png"; ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.level_line || "Level"), el("span", "sp-value", String(lvl))); row.append(info);
+    card.append(row);
+    /* current path row */
+    row = el("div", "sp-row");
+    ico = document.createElement("img"); ico.src = specName ? "web/icons/specialize/spec_chosen.png" : (unlocked ? "web/icons/specialize/spec_open.png" : "web/icons/specialize/spec_locked.png"); ico.alt = ""; ico.width = 24; ico.height = 24; ico.className = "sp-icon";
+    row.append(ico);
+    info = el("div", "sp-info"); info.append(el("span", "sp-label", T.yours || "Your Path"), el("span", "sp-value", specName || (T.yours_none || "You have not chosen a path yet."))); row.append(info);
+    card.append(row);
+    frag.append(card);
+    /* lock banner */
+    if (!unlocked) {
+      var lockMsg = (T.locked || "Paths unlock at level {level}.").replace(/\{level\}/g, String(SPEC_AT));
+      frag.append(el("p", "sp-lock", lockMsg));
+    }
+    /* available paths list */
+    frag.append(el("h3", "sp-list-head", T.list || "Available Paths"));
+    if (!classPaths || classPaths.length === 0) {
+      frag.append(el("p", "panel-empty", T.list_empty || "No paths are defined for this class."));
+    } else {
+      var pathsWrap = el("div", "sp-paths"); pathsWrap.setAttribute("role", "list");
+      for (var pi = 0; pi < classPaths.length; pi++) {
+        var stem = classPaths[pi][0], dispName = classPaths[pi][1];
+        var pRow = el("div", "sp-path-row"); pRow.setAttribute("role", "listitem");
+        pRow.setAttribute("aria-label", (T.aria_path || "Specialization path") + ": " + cleanName(dispName));
+        ico = document.createElement("img"); ico.src = "web/icons/specialize/spec_list.png"; ico.alt = ""; ico.width = 20; ico.height = 20; ico.className = "sp-icon";
+        pRow.append(ico);
+        info = el("div", "sp-info"); info.append(el("span", "sp-path-name", cleanName(dispName)));
+        if (specName && specName.toLowerCase() === dispName.toLowerCase()) {
+          info.append(el("span", "sp-badge sp-badge-chosen", T.path_chosen || "Chosen"));
+        } else if (!unlocked) {
+          info.append(el("span", "sp-badge sp-badge-locked", T.locked_short || "Locked"));
+        } else {
+          info.append(el("span", "sp-badge sp-badge-open", T.open_short || "Open"));
+        }
+        pRow.append(info);
+        pathsWrap.append(pRow);
+      }
+      frag.append(pathsWrap);
+    }
+    /* respec note */
+    frag.append(el("p", "sp-note", T.respec_note || "Respecialization is not available."));
+    specRoot.append(frag);
+  }
+
+        // H111: Deeds panel (System 32). Achievement tracking — earned deeds, locked deeds, titles.
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
   const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");

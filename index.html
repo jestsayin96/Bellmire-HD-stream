@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -230,6 +230,20 @@
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs</button>
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds</button>
     <button type="button" role="tab" id="tab-bounty"    data-tab="bounty"    aria-controls="bounty"    aria-selected="false" tabindex="-1">Bounties</button>
+    <button type="button" role="tab" id="tab-morality"  data-tab="morality"  aria-controls="morality"  aria-selected="false" tabindex="-1">Name</button>
+    <button type="button" role="tab" id="tab-dropbag"   data-tab="dropbag"   aria-controls="dropbag"   aria-selected="false" tabindex="-1">Bags</button>
+    <button type="button" role="tab" id="tab-events"    data-tab="events"    aria-controls="events"    aria-selected="false" tabindex="-1">Events</button>
+    <button type="button" role="tab" id="tab-guild"    data-tab="guild"    aria-controls="guild"    aria-selected="false" tabindex="-1">Guilds</button>
+    <button type="button" role="tab" id="tab-prestige" data-tab="prestige" aria-controls="prestige" aria-selected="false" tabindex="-1">Prestige</button>
+    <button type="button" role="tab" id="tab-shadow"   data-tab="shadow"   aria-controls="shadow"   aria-selected="false" tabindex="-1">Shadow</button>
+    <button type="button" role="tab" id="tab-shadowextras" data-tab="shadowextras" aria-controls="shadowextras" aria-selected="false" tabindex="-1">Hall Business</button>
+    <button type="button" role="tab" id="tab-ency"      data-tab="ency"      aria-controls="ency"      aria-selected="false" tabindex="-1">Encyclopedia</button>
+    <button type="button" role="tab" id="tab-viewershop" data-tab="viewershop" aria-controls="viewershop" aria-selected="false" tabindex="-1">Viewer Shops</button>
+    <button type="button" role="tab" id="tab-starter" data-tab="starter" aria-controls="starter" aria-selected="false" tabindex="-1">Starter Kit</button>
+    <button type="button" role="tab" id="tab-reputation" data-tab="reputation" aria-controls="reputation" aria-selected="false" tabindex="-1">Standing</button>
+    <button type="button" role="tab" id="tab-goldsinks" data-tab="goldsinks" aria-controls="goldsinks" aria-selected="false" tabindex="-1">Gold Sinks</button>
+    <button type="button" role="tab" id="tab-fishing"   data-tab="fishing"   aria-controls="fishing"   aria-selected="false" tabindex="-1">The Ford</button>
+    <button type="button" role="tab" id="tab-specialize" data-tab="specialize" aria-controls="specialize" aria-selected="false" tabindex="-1">Paths</button>
     <button type="button" role="tab" id="tab-room"      data-tab="room"      aria-controls="room"      aria-selected="false" tabindex="-1">My Room</button>
     <button type="button" role="tab" id="tab-season"    data-tab="season"    aria-controls="season"    aria-selected="false" tabindex="-1">Season</button>
     <button type="button" role="tab" id="tab-commands"  data-tab="commands"  aria-controls="commands"  aria-selected="false" tabindex="-1">Commands</button>
@@ -313,10 +327,14 @@
         <ol class="rollfeed" id="rollFeed"></ol>
         <p class="note quiet" id="rollNote"></p>
       </div>
+      <!-- H117: Dice Table panel -->
+      <p class="chatstatus" id="diceTableStatus"></p>
+      <div id="diceTableBody"></div>
     </section>
 
     <section class="panel" id="heroes" role="tabpanel" aria-labelledby="tab-heroes" tabindex="0">
       <h2 class="title">Heroes of the valley <small id="heroesNote"></small></h2>
+      <p class="eyebrow" id="heroesEyebrow">Everyone alive in the town right now.</p>
       <!--
         Phase 2 (H6) sign-in. Device-code OAuth so a viewer can spotlight THEIR OWN hero
         instead of scrolling for it. Mr. E's public client id is registered, so the button
@@ -356,7 +374,8 @@
     </section>
 
     <section class="panel" id="chronicle" role="tabpanel" aria-labelledby="tab-chronicle" tabindex="0">
-      <h2 class="title">The Chronicle <small>what the town reports</small></h2>
+      <h2 class="title">The Chronicle</h2>
+      <p class="eyebrow">What the town reports</p>
       <div class="away hide" id="chronAway" aria-live="polite"></div>
       <div class="ctools hide" id="chronTools">
         <label>Hero <select id="chronHero" aria-label="Show only lines naming one hero"></select></label>
@@ -426,6 +445,12 @@
 
     <section class="plain" id="commands" role="tabpanel" aria-labelledby="tab-commands" tabindex="0">
       <h2 class="title light">Chat commands <small>type them in Twitch chat</small></h2>
+      <div id="cmdIntro" class="cmd-intro"></div>
+      <div class="cmd-bar">
+        <input type="text" id="cmdSearch" class="cmd-search" autocomplete="off">
+        <span id="cmdHdr" class="cmd-count"></span>
+      </div>
+      <div id="cmdNone" class="cmd-none" hidden></div>
       <div class="cmds" id="cmdList"></div>
     </section>
 
@@ -442,8 +467,8 @@
       as literal text).
     -->
     <section class="panel" id="lore" role="tabpanel" aria-labelledby="tab-lore" tabindex="0">
-      <h2 class="title">Lore of the valley <small id="loreStamp"></small></h2>
-      <p class="eyebrow">What the town itself says</p>
+      <h2 class="title"><span id="loreTitle">Lore of the valley</span> <small id="loreStamp"></small></h2>
+      <p class="eyebrow" id="loreEyebrow">What the town itself says</p>
       <div class="chips" id="loreChips" role="tablist" aria-label="Pick a lore chapter"></div>
       <div class="lore" id="loreBody"></div>
       <p class="note" id="loreNote">Bundled from the town's own words - no live fetch, refreshed when the hub is republished.</p>
@@ -616,7 +641,144 @@
       <div id="bountyBody" role="region" aria-label="Bounty board and bounty history" tabindex="0"></div>
     </section>
 
-            <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <!-- H113: Name in Town panel (System 44). Morality alignment, shadow hall, jail.
+         Data from snapshot (hero morality/alignment/shadow_hall/jailed fields from S276).
+         No hub_actions kind (read-only until engine System 44 actions land).
+         MORALITY_TEXT from hub_morality_text (C-353).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="morality" role="tabpanel" aria-labelledby="tab-morality" tabindex="0">
+      <h2 class="title">Name in Town</h2>
+      <p class="eyebrow">What Bellmire thinks you are</p>
+      <p class="chatstatus" id="moralityStatus" role="status" aria-live="polite"></p>
+      <div id="moralityBody" role="region" aria-label="Morality alignment, shadow hall and jail status" tabindex="0"></div>
+    </section>
+
+    <!-- H115: Dropped Bags panel (System 19). What fallen heroes left behind.
+         Data from snapshot (hero dropbag fields from S274, town dropbags array).
+         No hub_actions kind (read-only until engine System 19 actions land).
+         DROPBAG_TEXT from hub_dropbag_text (C-342).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="dropbag" role="tabpanel" aria-labelledby="tab-dropbag" tabindex="0">
+      <h2 class="title">Dropped Bags</h2>
+      <p class="eyebrow">What fallen heroes left behind</p>
+      <p class="chatstatus" id="dropbagStatus" role="status" aria-live="polite"></p>
+      <div id="dropbagBody" role="region" aria-label="Dropped bags and owner windows" tabindex="0"></div>
+    </section>
+
+    <!-- H116: Town Events panel. Current, coming and recent events.
+         Data from snapshot (town events array — not yet in engine).
+         No hub_actions kind (read-only until engine events system lands).
+         EVENTS_TEXT from hub_events_text.
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="events" role="tabpanel" aria-labelledby="tab-events" tabindex="0">
+      <h2 class="title">Town Events</h2>
+      <p class="eyebrow">What is happening in town, and what has passed</p>
+      <p class="chatstatus" id="eventsStatus" role="status" aria-live="polite"></p>
+      <div id="eventsBody" role="region" aria-label="Town events current and recent" tabindex="0"></div>
+    </section>
+
+    <!-- H118: Guild panel. Guild management, vault, members, all guilds list.
+         Data from snapshot (hero guild fields, town guilds — not yet in engine).
+         No hub_actions kind (read-only until engine guild system lands).
+         GUILD_TEXT from hub_guild_text.
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="guild" role="tabpanel" aria-labelledby="tab-guild" tabindex="0">
+      <h2 class="title">Guilds</h2>
+      <p class="eyebrow">A standing company — a hall, a vault and a name</p>
+      <p class="chatstatus" id="guildStatus" role="status" aria-live="polite"></p>
+      <div id="guildBody" role="region" aria-label="Guild management and all guilds in town" tabindex="0"></div>
+    </section>
+    <!-- H119: Prestige panel (System 30). Beginning again — mark, rank, count, bonuses, season.
+         No hub_actions kind (read-only until engine prestige_reset kind lands).
+         PRES_TEXT from hub_prestige_text.
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="prestige" role="tabpanel" aria-labelledby="tab-prestige" tabindex="0">
+      <h2 class="title">Prestige</h2>
+      <p class="eyebrow">Begin again — the name is kept, the climb starts over</p>
+      <p class="chatstatus" id="presStatus" role="status" aria-live="polite"></p>
+      <div id="presBody" role="region" aria-label="Prestige standing and beginning again" tabindex="0"></div>
+    </section>
+
+    <!-- H120: Shadow Hall panel (read-only). SHADOW_TEXT from hub_shadow_text (40 keys).
+         No hub_actions kind yet (read-only until engine shadow_join/shadow_leave/shadow_take land).
+         All DOM through el() - no innerHTML. -->
+    <section class="panel" id="shadow" role="tabpanel" aria-labelledby="tab-shadow" tabindex="0">
+      <h2 class="title">The Shadow Hall</h2>
+      <p class="eyebrow">Dark work for those the town does not speak of</p>
+      <p class="chatstatus" id="shadowStatus" role="status" aria-live="polite"></p>
+      <div id="shadowBody" role="region" aria-label="Shadow Hall standing and dark work" tabindex="0"></div>
+    </section>
+
+    <!-- H129: Hall Business panel (read-only). SHADOW_EXTRAS_TEXT from hub_shadow_extras_text (40 keys).
+         Duels, light fingers, paid work. All DOM through el() - no innerHTML. -->
+    <section class="panel" id="shadowextras" role="tabpanel" aria-labelledby="tab-shadowextras" tabindex="0">
+      <h2 class="title">Hall Business</h2>
+      <p class="eyebrow">Duels, light fingers and paid work</p>
+      <p class="chatstatus" id="shadowextrasStatus" role="status" aria-live="polite"></p>
+      <div id="shadowextrasBody" role="region" aria-label="Shadow Hall duels, stealing and paid work" tabindex="0"></div>
+    </section>
+    <!-- H121: Encyclopedia panel (The Ledger of Things). Drops, materials, recipes discovery from snapshot. el() only. -->
+    <section class="panel" id="ency" role="tabpanel" aria-labelledby="tab-ency" tabindex="0">
+      <h2 class="title">The Ledger of Things</h2>
+      <p class="eyebrow">What can be found, what can be made, and from what</p>
+      <p class="chatstatus" id="encyStatus" role="status" aria-live="polite"></p>
+      <div id="encyBody" role="region" aria-label="Encyclopedia of drops, materials and recipes" tabindex="0"></div>
+    </section>
+
+    <!-- H122: Viewer Shops panel. What other viewers have on offer.
+         Reads hero.viewer_shop fields from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" tabindex="0">
+      <h2 class="title">Viewer Shops</h2>
+      <p class="eyebrow">What the town's best smiths and sellers have on offer</p>
+      <p class="chatstatus" id="viewershopStatus" role="status" aria-live="polite"></p>
+      <div id="viewershopBody" role="region" aria-label="Viewer shops and their wares" tabindex="0"></div>
+    </section>
+
+    <!-- H123: Starter Kit panel (System 0 / day-one kit). What the guild post gives
+         every new hero, first-steps checklist, recently enlisted, tips. el() only. -->
+    <section class="panel" id="starter" role="tabpanel" aria-labelledby="tab-starter" tabindex="0">
+      <h2 class="title">Your Starter Kit</h2>
+      <p class="eyebrow">What the guild post gives every new hero</p>
+      <p class="chatstatus" id="starterStatus" role="status" aria-live="polite"></p>
+      <div id="starterBody" role="region" aria-label="Starter kit and first steps" tabindex="0"></div>
+    </section>
+
+    <!-- H124: Reputation panel (per-NPC standing). REP_NPCS, REP_AT tiers.
+         Reads hero.reputation dict from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="reputation" role="tabpanel" aria-labelledby="tab-reputation" tabindex="0">
+      <h2 class="title">Standing in Town</h2>
+      <p class="eyebrow">How the townfolk regard you</p>
+      <p class="chatstatus" id="reputationStatus" role="status" aria-live="polite"></p>
+      <div id="reputationBody" role="region" aria-label="Reputation with each NPC" tabindex="0"></div>
+    </section>
+
+    <!-- H125: Gold Sinks panel (read-only cost breakdown).
+         Reads hero.gold_sinks dict from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="goldsinks" role="tabpanel" aria-labelledby="tab-goldsinks" tabindex="0">
+      <h2 class="title">Where Gold Goes</h2>
+      <p class="eyebrow">Every coin spent has a destination</p>
+      <p class="chatstatus" id="goldsinksStatus" role="status" aria-live="polite"></p>
+      <div id="goldsinksBody" role="region" aria-label="Gold sinks breakdown" tabindex="0"></div>
+    </section>
+
+    <!-- H126: Fishing panel ("The Ford") — read-only display of river status, catch, species, records, ladder. -->
+    <section class="panel" id="fishing" role="tabpanel" aria-labelledby="tab-fishing" tabindex="0">
+      <h2 class="title">The Ford</h2>
+      <p class="eyebrow">The river gives up what it will</p>
+      <p class="chatstatus" id="fishingStatus" role="status" aria-live="polite"></p>
+      <div id="fishingBody" role="region" aria-label="River fishing status and records" tabindex="0"></div>
+    </section>
+
+    <!-- H127: Specialize panel ("Paths of the Trade") — read-only display of hero
+         specialization path, available paths, lock status. el() only — no innerHTML. -->
+    <section class="panel" id="specialize" role="tabpanel" aria-labelledby="tab-specialize" tabindex="0">
+      <h2 class="title">Paths of the Trade</h2>
+      <p class="eyebrow">A craft once chosen shapes the work ahead</p>
+      <p class="chatstatus" id="specializeStatus" role="status" aria-live="polite"></p>
+      <div id="specializeBody" role="region" aria-label="Specialization paths and progress" tabindex="0"></div>
+    </section>
+
+    <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
       <p class="eyebrow">Your hero, your gear and your requests to the town</p>
@@ -700,6 +862,6 @@
   </div>
 </div>
 
-<script src="app.js?v=56" defer></script>
+<script src="app.js?v=61" defer></script>
 </body>
 </html>

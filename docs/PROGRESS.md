@@ -1,3 +1,37 @@
+﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
+
+One merge to main:
+- Art archery-range (da550bee0): town_range_t1/t2/t3.glb (87K/244K/630K),
+  14 renders (front/side/back/hero per tier + side-by-side + top),
+  rangegen.py (302 lines), TOWN_RANGE_LADDER.md (site_003, landmark "range",
+  Z-up grid, 13×20m footprint). Pure additions: 19 new files, 0 modifications.
+  Visual verification: side-by-side render confirms 3-tier progression
+  (small practice yard → medium tower → large fortified compound).
+
+Already merged by supervisor before this run:
+- Laptop S296+S297 (5cb5530be): town_house_trim + audio wiring fixes.
+- Content C-373 (01fda5f83): _alt pools for growth_tiers.
+- Hub H134 (67854ea80): bet-state + event-kind icons.
+
+Hub publish 122 LIVE (41127667f). gh-pages tree verified current at blob level.
+Dead data at 12 (unchanged). 342 keys, 16 data files, 5 guards PASS.
+KINDS 50. CHECK 56. ALIGNED.
+
+- **D-S290 — town visual feature crier text wiring (8 town_* keys)** (4 Dec 2026, game build)
+  - growth.gd: wired 8 town_* decorative feature content keys from lore_lines.json
+    (town_chimney_smoke, town_door_awnings, town_front_benches, town_produce_displays,
+    town_street_banners, town_street_lanterns, town_street_life, town_window_flower_boxes).
+    Lazy-load via _feature_text_ready() matching S289 scaffold pattern.
+    _econ_level tracks raw economy level before visual clamping. _econ_to_tier()
+    maps economy level to tier 1-3 using _TIER_AT thresholds [1, 5, 9].
+    show_level() now calls _emit_feature_criers() on tier transitions, emitting
+    per-feature crier text from tiers[]{crier} to feed. town_street_life handled
+    as compound key with sub-features (yard_storage, vendor_carts). 7 new vars/consts,
+    5 new funcs (_feature_text_ready, _econ_to_tier, _emit_feature_criers,
+    _emit_sub_crier + vars), show_level updated. +85 lines. Dead data wires 8 of 9
+    unwired town_* keys (town_bank remains — building not yet in engine).
+  - Parse: 0 errors. Town visual progression standing order item 4.
+
 ## TL-109 — 4 merges + hub publish 110 — 2026-12-04 07:58 CT
 
 Four merges to main:
@@ -194,3 +228,27 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     starter_new_enlisted, starter_potion_oil, starter_step_delve, starter_step_quest,
     starter_step_return, starter_step_wear. Wear-tracks-state pattern (sack→kit→lit door).
     256px renders in renders/art/hub19_icons/. Web copies in web/icons/starter/.
+- **D-S288 — shadow hall extras (System 43)** (4 Dec 2026, game build)
+  - shadow_hall.gd: new 248-line foundation for shadow hall PvP, theft, and jobs.
+    DUEL_COOLDOWN=300s, DUEL_STAKE=50g (dice d20+level/3), CONFISCATE_CHANCE=0.35,
+    CONFISCATE_JAIL=1.5 severity, JOB_COOLDOWN=180s, JOB_PAY 30-80g, JOB_SHIFT=-5.
+    duel(), confiscate(), job(), status(), _resolve_uid() name lookup.
+    hero_snapshot() (4 fields), snapshot_data() (2 global fields).
+    Requires morality.gd (S276) for membership, jail, score shifting.
+  - town.gd: wired var shadow_hall: Node, node setup after viewer_shop.
+  - hub_actions.gd: 4 KINDs (shadow_duel, shadow_confiscate, shadow_job,
+    shadow_status), translate() + decide() dispatch bypassing chat_line.
+  - snapshot_pub.gd: 2 global fields (shadow_hall_members, shadow_duels_today),
+    4 per-hero fields (shadow_duel_wins, shadow_duel_losses, shadow_jobs_done,
+    shadow_confiscations).
+  - Parse: 0 errors. LAST MISSING SYSTEM — all 43 systems now have engine code.
+- **D-S289 — town_scaffolds content wiring (C-363)** (4 Dec 2026, game build)
+  - growth.gd: wired town_scaffolds (C-363) from lore_lines.json into scaffold
+    system. Lazy-load via _scaffold_text_ready() matching hour-cries pattern.
+    _scaffold_line(kind, dir) picks random per-kind "up"/"down" crier text.
+    show_level() now emits per-kind crier lines on scaffold raise (deduped by
+    building kind); fallback to generic message if content not loaded.
+    _process() emits per-kind "down" crier text only when last scaffold of that
+    kind expires (no spam for multi-scaffold removals). 2 new vars, 2 new funcs,
+    show_level and _process updated. +1339 bytes.
+  - Parse: 0 errors. Town visual progression standing order item 4.

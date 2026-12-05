@@ -1,17 +1,14 @@
-# WORK_PLAN.md — TL RUN 140 (13:58 CT 5 Dec 2026)
-# FOUR merges this cycle. S314 (smithy tier ladder in town.gd/growth.gd),
-# H152 (chronicle tier icons 6 + potion icons 232, app.js v75 style.css v60),
-# C-391 (scout_regions _alt4 + craft_levels _alt3 banks +125 lines),
-# art survey addendum 2 (weak-growth flags checked by eye, not defects).
-# Hub publish 137 READY (gh-pages commit acb0ecaf7, push blocked by auto mode).
-# app.js v75 + style.css v60 + index.html + og.png + fonts/ + icons/ + web/.
-# gh-pages = main root tree 7fb59ccc (12697 files). acb0ecaf7 commit (UNPUSHED).
-# Dead data at 8. All 5 guards PASS.
+# WORK_PLAN.md — TL RUN 142 (16:17 CT 5 Dec 2026)
+# PLAYTEST HOUR LAUNCHED. PID 19788, headless Godot 4.7.2, 60-min run.
+# Fixed 22 class_name resolution failures across 5 files before launch:
+# town.gd (12), hub_actions.gd (6), snapshot_pub.gd (2), roster.gd (1),
+# playtest_live_hour.gd (1). All use load() pattern for headless compat.
+# Commits: a33259b73 (21 fixes, 4 scripts), 7d7414551 (HubActions fix).
+# Main pushed to 7d7414551. Laptop synced to 079d86e84.
+# Pub 139 LIVE (69e1bc92a, SV-153 fix). Dead data at 8.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
-# 0 unwired hub_*_text remaining.
-# SV-153 PIVOT (14:15 CT 5 Dec): Mr. E dropped a live standing order — SV + TL
-# finish from here; 6 worker lanes STAND DOWN. Pub 137 pushed this cycle.
-# See FOR THE TEAM LEAD for the pivot direction.
+# Playtest running: 24+ actions, 0 errors through minute 2.
+# SV-154 at 17:17 CT reads the verdict.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 

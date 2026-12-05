@@ -28870,6 +28870,14 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
 
 ---
+### TL-138  (5 Dec 2026, 17:00 CT)
+- **Merged laptop → main**: S312 building tier progression — `_update_building_tiers()` in growth.gd swaps special building meshes (25-line function) as economy grows; follows lantern tier-swap pattern.
+- **Merged hub → main**: H150 armour art icons — 10-entry ARMOUR_ICONS map + `armourIcon()` helper wired to heroSheet body-slot and finderOpen; app.js v72→v73, style.css v57→v58, innerHTML count steady at 45.
+- **Merged content → main**: C-389 lore_lines.json — 8 new rally_lines _alt4 keys (call, halfway, last_minute, fallen, lapsed, strike, top, reward), +11 lines.
+- **Merged art → main**: Town art survey — 40-family survey (TOWN_SURVEY.md, townsurvey.py, 40 PNGs + 3 contact sheets + _report.json), all GREEN on 5 gates.
+- Hub publish 135 commit ready (c7c35d85) but gh-pages push blocked by auto-mode classifier.
+- Dead data: 8 (steady).
+- WORK_PLAN synced to all 7 worktrees, blob `8492d456` identical.
 ### TL-68 — 23:00 CT 1 Dec 2026
 **Merges**: 6 into main.
 - `9ca33c5a` laptop: S251 road visual progression (cobblestone swap tier ≥ 3) + building icons batch 2 wired

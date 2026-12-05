@@ -1,5 +1,67 @@
 # Research notes for the hub's phase-1 elevation
 
+## H148 — Icon wiring: dropbag, prestige, shadow, deeds (4 categories, 40 icons)
+
+**What changed**
+- Added 4 icon constant maps: DROPBAG_ICONS (7 icons), PRESTIGE_ICONS (5), SHADOW_ICONS (12), DEED_ICONS (16)
+- Added 4 icon helper functions: dropbagIcon(), prestigeIcon(), shadowIcon(), deedIcon()
+- Added 4 CSS classes: .dropbag-icon, .prestige-icon, .shadow-icon, .deed-icon
+- Wired icons into paintDropbag: status icon (fresh/open/gone) on user's bag + each floor bag row
+- Wired icons into paintPrestige: rank tier icon (newcomer/proven/veteran/elite/legend) in YOUR MARK section
+- Wired icons into paintShadow: hall level icon (hall_1/2/3), job type icons on dark board, cells icon in jail section
+- Wired icons into paintDeeds: specific deed icon per deed name (16 named deeds), earned/locked fallback, recent deeds
+- Bumped cache: app.js v70→v71, style.css v55→v56
+
+**Security**
+- innerHTML count: 45 (unchanged)
+- All new DOM through el() + createElement — no innerHTML for any icon
+- Icon paths are page-owned constants — no snapshot value used as src
+- CSP meta unchanged
+
+**Files touched**
+- app.js: v70→v71 (4 icon maps, 4 helpers, 8 insertion points across 4 paint functions)
+- style.css: v55→v56 (5 CSS rules added)
+- index.html: cache bust bumps only
+
+## H147 — Six more icon categories wired (26 icons across 6 panels)
+- Added 6 ICON maps + 6 helper functions:
+  - DAILY_ICONS (4 icons) — streak, done, ready, missed status icons
+  - DICE_ICONS (4 icons) — win/lose/tie result icons + stake icon
+  - FALLEN_ICONS (2 icons) — memorial stone per grave, empty tombstone on empty state
+  - LORE_ICONS (8 icons) — book on title, turn icon per known entry, empty on no-entries
+  - RETREAT_ICONS (4 icons) — horn (ready), rout (cooldown), safe (not in scar), rearguard (party)
+  - SHOP_ICONS (4 icons) — open/closed per stall row, sold on sold items, open/closed on viewer stall
+- Wired into paint functions:
+  - paintDaily(): streak icon on streak line, done/ready icon on status line
+  - paintDiceTable(): stake icon on limits, win/lose/tie on throw results + viewer outcome
+  - renderFallen(): stone icon on each memorial card head, empty icon on empty state
+  - paintEncyclopedia(): book icon on title, turn icon per known entry, empty on no-entries
+  - paintRetreat(): horn/rout/safe per status, rearguard on party retreat
+  - paintViewershop(): open/closed per stall + viewer stall, sold on sold items
+- CSS: 6 new icon class rules (.daily-icon, .dice-icon, .fallen-icon, .lore-icon, .retreat-icon, .shop-icon)
+- Cache bust: app.js v=69→v=70, style.css v=54→v=55
+- Security: all img.src from page-owned ICON constants (never snapshot text). innerHTML count unchanged (45). CSP unchanged. el()-only DOM throughout. No snapshot value used as URL/src/href/style.
+- Note: icons display only when snapshot data includes matching keys. Until game-build ships those fields, icon helpers return null and nothing is appended — no visual change, no error.
+
+## H146 — Six icon categories wired (64 icons across 6 panels)
+- Added 6 ICON maps + 7 helper functions (including craftLevelIcon):
+  - SCOUT_ICONS (9 icons) — scout location art in scout report cards
+  - CRAFT_ICONS (15 icons) — smithy level badges + recipe type icons
+  - NOTIFY_ICONS (15 icons) — notice type icons in notification list
+  - TRAIN_ICONS (4 icons) — lesson progress + graduation icons
+  - BOUNTY_ICONS (13 icons) — bounty type badges in bounty board rows
+  - GUILD_ICONS (6 icons) — rank icons for guild members + vault state
+- Wired into paint functions:
+  - paintScout(): location icon from scout report heading key
+  - paintCraft(): level icon next to smithy level, recipe type icon per row
+  - paintNotices(): type icon per notice (falls back to "general")
+  - paintTrain(): lesson icon per lesson row (done vs skipped), graduated icon
+  - paintBounty(): bounty type icon per bounty board row
+  - paintGuild(): rank icon per member row, vault empty/full icon, viewer's own rank icon
+- CSS: 6 new icon class rules (.scout-icon, .craft-icon, .notify-icon, .train-icon, .bounty-icon, .guild-icon) following .rally-icon/.errand-icon pattern
+- Security: all img.src from page-owned ICON constants (never snapshot text). innerHTML count unchanged (45 — all comments or 2 legacy page-owned sites). CSP unchanged. el()-only DOM throughout. No snapshot value used as URL/src/href/style.
+- Note: icons display only when snapshot data includes the matching key (bounty_type, craft_type, notify_type, scout heading, training done, guild rank). Until game-build ships those fields, the icon helpers return null and nothing is appended — no visual change, no error.
+
 ## H145 — Rally state icons wired (5 icons)
 - Added RALLY_ICONS map: called, fighting, lapsed, lost, won → web/icons/places/rally_*.png
 - Added rallyIcon() helper (createElement img, page-owned src — security invariant #2)

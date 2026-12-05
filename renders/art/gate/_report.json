@@ -1,0 +1,299 @@
+{
+ "errors": [],
+ "tiers": {
+  "tower_t1": {
+   "span": [
+    5.847,
+    5.551,
+    11.89
+   ],
+   "x": [
+    -2.953,
+    2.894
+   ],
+   "y": [
+    -2.75,
+    2.801
+   ],
+   "z": [
+    -1.0,
+    10.89
+   ],
+   "top_m": 10.89,
+   "n_tri": 3376,
+   "n_surface": 5,
+   "glb_ok": true,
+   "glb_kb": 187.6,
+   "reimport_y": [
+    -2.75,
+    2.801
+   ]
+  },
+  "tower_t2": {
+   "span": [
+    5.9,
+    5.9,
+    14.6
+   ],
+   "x": [
+    -2.95,
+    2.95
+   ],
+   "y": [
+    -2.95,
+    2.95
+   ],
+   "z": [
+    -1.0,
+    13.6
+   ],
+   "top_m": 13.6,
+   "n_tri": 5106,
+   "n_surface": 7,
+   "glb_ok": true,
+   "glb_kb": 274.9,
+   "reimport_y": [
+    -2.95,
+    2.95
+   ]
+  },
+  "tower_t3": {
+   "span": [
+    6.1,
+    6.1,
+    15.1
+   ],
+   "x": [
+    -3.05,
+    3.05
+   ],
+   "y": [
+    -3.05,
+    3.05
+   ],
+   "z": [
+    -1.0,
+    14.1
+   ],
+   "top_m": 14.1,
+   "n_tri": 5072,
+   "n_surface": 8,
+   "glb_ok": true,
+   "glb_kb": 273.3,
+   "reimport_y": [
+    -3.05,
+    3.05
+   ]
+  },
+  "span_t1": {
+   "span": [
+    16.017,
+    2.299,
+    5.605
+   ],
+   "x": [
+    -8.009,
+    8.009
+   ],
+   "y": [
+    -1.179,
+    1.12
+   ],
+   "z": [
+    -0.55,
+    5.055
+   ],
+   "top_m": 5.055,
+   "n_tri": 2288,
+   "n_surface": 4,
+   "glb_ok": true,
+   "glb_kb": 124.8
+  },
+  "span_t2": {
+   "span": [
+    16.0,
+    2.1,
+    7.789
+   ],
+   "x": [
+    -8.0,
+    8.0
+   ],
+   "y": [
+    -1.05,
+    1.05
+   ],
+   "z": [
+    -1.0,
+    6.789
+   ],
+   "top_m": 6.789,
+   "n_tri": 3936,
+   "n_surface": 6,
+   "glb_ok": true,
+   "glb_kb": 212.1
+  },
+  "span_t3": {
+   "span": [
+    16.0,
+    2.34,
+    9.6
+   ],
+   "x": [
+    -8.0,
+    8.0
+   ],
+   "y": [
+    -1.17,
+    1.17
+   ],
+   "z": [
+    -1.0,
+    8.6
+   ],
+   "top_m": 8.6,
+   "n_tri": 5262,
+   "n_surface": 6,
+   "glb_ok": true,
+   "glb_kb": 283.2
+  }
+ },
+ "shots": {
+  "ladder_front": {
+   "opaque_px": 430993,
+   "frac": 0.2394,
+   "border_px": 264
+  },
+  "ladder_front_nogr": {
+   "opaque_px": 267807,
+   "frac": 0.1488,
+   "border_px": 0
+  },
+  "ladder_3q": {
+   "opaque_px": 773803,
+   "frac": 0.4299,
+   "border_px": 837
+  },
+  "ladder_3q_nogr": {
+   "opaque_px": 427992,
+   "frac": 0.2378,
+   "border_px": 0
+  },
+  "ladder_side": {
+   "opaque_px": 679765,
+   "frac": 0.3776,
+   "border_px": 1098
+  },
+  "ladder_side_nogr": {
+   "opaque_px": 107152,
+   "frac": 0.0595,
+   "border_px": 0
+  },
+  "ladder_back": {
+   "opaque_px": 430545,
+   "frac": 0.2392,
+   "border_px": 264
+  },
+  "ladder_back_nogr": {
+   "opaque_px": 267291,
+   "frac": 0.1485,
+   "border_px": 0
+  },
+  "t1_front": {
+   "opaque_px": 969957,
+   "frac": 0.5987,
+   "border_px": 2530
+  },
+  "t1_3q": {
+   "opaque_px": 1011751,
+   "frac": 0.6245,
+   "border_px": 2093
+  },
+  "t1_side": {
+   "opaque_px": 1017246,
+   "frac": 0.6279,
+   "border_px": 2840
+  },
+  "t1_back": {
+   "opaque_px": 966627,
+   "frac": 0.5967,
+   "border_px": 2532
+  },
+  "t2_front": {
+   "opaque_px": 955341,
+   "frac": 0.5897,
+   "border_px": 2406
+  },
+  "t2_3q": {
+   "opaque_px": 930740,
+   "frac": 0.5745,
+   "border_px": 1910
+  },
+  "t2_side": {
+   "opaque_px": 1237535,
+   "frac": 0.7639,
+   "border_px": 1742
+  },
+  "t2_back": {
+   "opaque_px": 955396,
+   "frac": 0.5898,
+   "border_px": 2406
+  },
+  "t3_front": {
+   "opaque_px": 991993,
+   "frac": 0.6123,
+   "border_px": 2390
+  },
+  "t3_3q": {
+   "opaque_px": 955635,
+   "frac": 0.5899,
+   "border_px": 1871
+  },
+  "t3_side": {
+   "opaque_px": 1526400,
+   "frac": 0.9422,
+   "border_px": 3396
+  },
+  "t3_back": {
+   "opaque_px": 991993,
+   "frac": 0.6123,
+   "border_px": 2390
+  },
+  "t1_hero": {
+   "opaque_px": 851485,
+   "frac": 0.5256,
+   "border_px": 518
+  },
+  "t1_hero_nogr": {
+   "opaque_px": 601837,
+   "frac": 0.3715,
+   "border_px": 0
+  },
+  "t2_hero": {
+   "opaque_px": 882193,
+   "frac": 0.5446,
+   "border_px": 2254
+  },
+  "t2_hero_nogr": {
+   "opaque_px": 646295,
+   "frac": 0.3989,
+   "border_px": 0
+  },
+  "t3_hero": {
+   "opaque_px": 916647,
+   "frac": 0.5658,
+   "border_px": 2242
+  },
+  "t3_hero_nogr": {
+   "opaque_px": 680297,
+   "frac": 0.4199,
+   "border_px": 0
+  }
+ },
+ "luminance": {
+  "t1": 0.3641,
+  "t2": 0.4809,
+  "t3": 0.5956
+ },
+ "verdict": "GREEN"
+}

@@ -27399,7 +27399,10 @@
       "lose_alt": ["{name} falls to {target}. {gold} gold goes over.", "{target} wins. {name} pays {gold} gold.", "{name} is put down by {target}. {gold} gold lost."],
       "challenge_alt2": ["{name} calls {target} out. The yard watches.", "{name} and {target} face off. Coins on the table.", "{target} is named. {name} draws."],
       "win_alt2": ["{name} wins the duel. {target} pays {gold} gold.", "{target} is beaten. {gold} gold goes to {name}.", "{name} is quicker. {gold} gold changes hands."],
-      "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."]
+      "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."],
+      "challenge_alt3": ["{name} calls out {target}. Nobody leaves the yard.", "{target} is named. {name} sets down a stake.", "{name} and {target} square up. The Hall makes room."],
+      "win_alt3": ["{name} wins and {target} pays {gold} gold.", "{target} yields. {name} takes {gold} gold.", "One clean cut. {gold} gold goes to {name}."],
+      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."]
     },
     "confiscate": {
       "ok": [
@@ -27415,7 +27418,9 @@
       "ok_alt": ["{name} takes {gold} gold from {target}. Clean work.", "{target} never feels it. {name} is {gold} gold up.", "A quick hand. {name} has {gold} gold of {target}'s."],
       "caught_alt": ["{name} is seized with {target}'s purse. Off to the cells.", "{target} shouts. {name} is taken.", "{name} is caught at it. Irons."],
       "ok_alt2": ["{name} takes {gold} gold from {target} and walks on.", "{target} feels nothing. {name} has {gold} gold.", "A slow hand. {name} lifts {gold} gold."],
-      "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."]
+      "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."],
+      "ok_alt3": ["{name} slips {gold} gold from {target}. No one looks up.", "{target} walks on lighter. {name} has {gold} gold.", "A brush in the crowd. {name} is {gold} gold up."],
+      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."]
     },
     "jobs": {
       "smuggling": [
@@ -27441,7 +27446,11 @@
       "extortion_alt": ["A stallholder pays the Hall. {name} carries {gold} gold home.", "{name} makes a call. It pays {gold} gold."],
       "extortion_alt2": ["{name} leans on a baker. The Hall gets {gold} gold.", "A quiet word, a full purse. {name} carries {gold} gold to the Hall.", "A tavern keeper pays {name} {gold} gold and says nothing."],
       "forgery_alt2": ["{name} passes a false deed. {gold} gold.", "A pardon with a borrowed seal. {name} is paid {gold} gold.", "{name} inks a tally that never was. {gold} gold."],
-      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."]
+      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."],
+      "smuggling_alt3": ["A crate marked flour is not flour. {name} is paid {gold} gold.", "{name} walks a mule through the postern. {gold} gold.", "Casks cross the ford by night. {name} takes {gold} gold."],
+      "sabotage_alt3": ["A bridge plank is sawn half through. {name} is paid {gold} gold.", "A lamp is left dry on the stair. {name} collects {gold} gold.", "A gate pin goes missing. {name} is paid {gold} gold."],
+      "extortion_alt3": ["{name} stands in a doorway. The tailor pays {gold} gold.", "A butcher counts out {gold} gold for {name}. No words.", "The Hall's friend calls. {name} leaves with {gold} gold."],
+      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",

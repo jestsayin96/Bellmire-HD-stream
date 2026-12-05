@@ -24,10 +24,13 @@ Rendered front/side/back/hero with the Knight standing on the deck of every tier
 ## BLANK-AND-BORDER CHECK
 Every PNG asserted: opaque > 100 px, 4-edge border = 0, frame fraction > 4%. All 13 passed (12 per-tier + side-by-side).
 
-## KNOWN GAPS
-- t3 warehouse: the gable end under the MegaKit roof is open (a triangle of sky shows in the front view). Needs a gable infill piece; not done this run.
-- Boats are plain tubs (bow wedge + thwarts), fine at game distance, rough in close-up.
-- Brick/cobble materials keep MegaKit names so town.gd `_dress()` can swap textures by name; the proofs use flat tints.
+## V2 (5 Dec 2026, ~04:45 CT) - the two gaps above are CLOSED
+- t3 warehouse rebuilt to fit the MegaKit roof it wears: walls 4.2 x 6.0 m (was a 4.6 x 3.6 box under a 5.5 x 7.6 roof), brick gable infill at both ends, a hay door and two windows on the front. No sky shows through the gable in front, side or back views.
+- Every boat (all three tiers) is now a lofted shell with wall thickness: full stern, pointed bow, sheer rising to the stem, flat bottom lifting at the bow. Hull colour still tracks wear (t1 darkest/plainest).
+- Pilings no longer poke under the proof water plane (-0.75 m, was -1.6 m). The wagon moved beside the warehouse, off the quay.
+- Footprints now: t1 3.64 / 7.59 / 2.55, t2 8.62 / 11.57 / 3.71, t3 12.54 / 18.79 / 7.17 (x / depth / height). Pier root and door marker unchanged at the origin, deck tops unchanged.
+- Checked: t3 front, side, back, hero and t1 side (worst case) plus the three-tier side-by-side, all LOOKED AT. All 13 PNGs pass the generator's opaque and 4-edge-border assert (border = 0).
+- Still open: brick/cobble use flat tints in the proofs; boats are still unpainted hulls (no planking lines).
 
 ## WIRING (game build)
 Nothing is wired. town.gd `_build_docks()` currently builds timber docks from props; it can load `assets/buildings/town_docks_t{1,2,3}.glb` by town tier at each dock end (position/forward from `docks[]`). Water level is the game's river surface, not in the glb. If the plot is tight, drop nodes `Prop_Wagon` (t3) and the boats' hulls to trim the footprint.

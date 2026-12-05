@@ -29620,3 +29620,8 @@ WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdow
 **Added (lore_lines.json, additive, nested):** notification_lines.lines_alt2 (3 lines for each of 15 types), town_scaffolds.tiers_alt (3), town_house_trim tiers_alt in staked_lot (3), hanging_sign_lamp (2), stone_plinth (2), ridge_pennant (1). About 56 lines. New top-level _note_c380 only.
 **Checks:** lore_lines.json parses; every pre-existing key/value is identical (recursive compare); tokens match sibling banks; no floor count.
 **Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If wired, *_alt2 / tiers_alt can fold into the base pools.
+## U309 HUD stand-down (2026-12-05 00:52 -06:00)
+WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - standdown continues (U309)'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last RUNNING/IDLE line: IDLE 2026-12-05T00:43:01-06:00 (free), not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
+
+## U310 HUD stand-down (2026-12-05 01:53 -06:00)
+WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.

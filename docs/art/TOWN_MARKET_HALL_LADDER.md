@@ -22,7 +22,7 @@ Footprint (m, x/depth/height): t1 8.25/9.68/8.01, t2 8.90/9.68/8.02, t3 9.00/9.6
 Rendered front/side/back/hero with the Knight beside it on every tier, ground as body. Looked at t1 side (worst case: roof reads as a wall of tile, open frame beneath - fine), t2 hero, t3 front/back, side-by-side.
 
 ## BLANK-AND-BORDER CHECK
-Every PNG asserted: opaque > 100 px, 4-edge border = 0, frame fraction > 4%. All 17 passed (13 per-tier + side-by-side; t3 hero etc.).
+Every PNG asserted: opaque > 100 px, 4-edge border = 0, frame fraction > 4%. All 13 passed (12 per-tier + side-by-side).
 
 ## WIRING (game build)
 Nothing is wired. growth.gd / town.gd should pick `assets/buildings/town_markethall_t{1,2,3}.glb` by tier for a market hall plot; no bellmire.json plot exists yet. Materials keep MegaKit names (town.gd _dress() swaps by name).

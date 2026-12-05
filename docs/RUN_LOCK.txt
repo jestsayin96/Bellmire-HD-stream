@@ -29,3 +29,5 @@ RUNNING 2026-12-04T22:10:03-06:00 (game build)
 2026-12-04T22:29:00-06:00 | gamebuild-S300 | IDLE
 
 RUNNING 2026-12-04T23:08:00-06:00 (game build)
+
+S301 IDLE 23:26 CT — D3 playtest harness committed & pushed (a653f11cd)

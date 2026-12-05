@@ -188,4 +188,4 @@ func _ensure(user_id: String) -> Dictionary:
 func _hero(user_id: String) -> Dictionary:
 	if not town or not town.roster:
 		return {}
-	return town.roster.heros.get(user_id, {})
+	return town.roster.heroes.get(user_id, {})

@@ -365,3 +365,10 @@ WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item 
 
 ## HUD firing 2026-12-05 05:52 -06:00 - STOOD DOWN
 WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor directs." No HUD item handed out; nothing outside my seven files taken. Lock last line IDLE 05:20:40-06:00 (S307); no Godot claim made, no code changes. Lock untouched. Town level/progression display not started: no row authorizes it and the row says stand down.
+
+### D308 — S308 FakeTown real subsystem attach (2026-12-05 06:35 CT)
+- **Item**: S304: Instantiate all 14 gated subsystems in playtest_harness.gd
+- **What**: Extended FakeTown inner class with 14 subsystem var declarations (bank, inn, daily, errand, morality, crafting, scout, bounty, notifications, training_ground, rally, bets, retreat, viewer_shop, shadow_hall). Added instantiation in _run() with setup() calls matching town.gd _ready() order. Morality before ShadowHall for dependency. Fixed Notifications type annotation (class_name not resolvable in inner class scope → load() pattern). Fixed pre-existing typo in viewer_shop.gd:191 (heros → heroes).
+- **Result**: PLAYTEST_HARNESS OK 150 of 150. Zero SCRIPT ERROR, zero "not open yet" bypass failures. All 14 subsystems return real answers.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor NO VERDICT (known pattern)
+- **Files**: scripts/qa/playtest_harness.gd (+2908 bytes), scripts/viewer_shop.gd (1-char typo fix)

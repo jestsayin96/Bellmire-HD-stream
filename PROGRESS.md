@@ -29548,3 +29548,6 @@ For Mr. E: if you want HUD work picked up, the supervisor needs to put a HUD ite
 
 ## U308 HUD stand-down (2026-12-04 23:53 -06:00)
 WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdown continues, no code changes pending. RUN_LOCK last line is S301 IDLE 23:26 CT, so lock was free, but no Godot claim was made. No files touched. Nothing for Mr. E to decide.
+
+## U309 HUD stand-down (2026-12-05 00:52 -06:00)
+WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - standdown continues (U309)'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last RUNNING/IDLE line: IDLE 2026-12-05T00:43:01-06:00 (free), not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.

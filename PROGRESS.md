@@ -29674,3 +29674,7 @@ No web/ changes to publish.
 - Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c384.
 - All files parse; pre-existing keys unchanged. No new data file. Dead data stays 10.
 - Wiring implied: rally.gd may pick from base, _alt, _alt2, _alt3 pools per key. Nothing wired by content.
+
+
+## U312 HUD stand-down (2026-12-05 07:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 2026-12-05 07:25:40 -0600 (game build S309); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293 (town band in hud_dock.gd). Carry-over: U303 season-chip margin fix still marked unverified; no row authorizes a windowed verify. Nothing for Mr. E to decide.

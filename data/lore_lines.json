@@ -18400,6 +18400,31 @@
             "plaque": "Marks on the board.",
             "see": "A roofed shooting line, tall targets, a board of names."
           }
+        ],
+        "mesh_see": [
+          "One straw bale on two leaning stakes with a daubed ring, a scratched line, a broken fence and a bow against a post.",
+          "Three painted straw butts on plank stands, a board-faced earth backstop, a plank line, rope lane markers, a shed with a bench and a rack of three bows.",
+          "Five-ring painted targets on stands, a cut-stone butt wall, a stone-kerbed line with distance stones, a tiled pavilion over a rack of five bows, a banner pole and a lettered score board."
+        ],
+        "tiers_alt": [
+          {
+            "name": "The Straw Bale",
+            "crier": "One bale on two stakes, a ring daubed on it. The fence has gaps and the arrows find them.",
+            "plaque": "Mind the gaps.",
+            "see": "One straw bale with a daubed ring, a scratched line, a broken fence."
+          },
+          {
+            "name": "The Painted Butts",
+            "crier": "Three butts with painted rings and a board backstop. A rope marks the lane. The shed has a bench.",
+            "plaque": "Behind the rope.",
+            "see": "Three painted butts, a boarded backstop, a plank line, rope lane markers, a shed."
+          },
+          {
+            "name": "The Score Yard",
+            "crier": "Five-ring targets, a stone wall behind them and a pavilion for the wet. Scores go up on the board.",
+            "plaque": "Scores on the board.",
+            "see": "Five-ring targets, a stone butt wall, distance stones, a tiled pavilion, a score board."
+          }
         ]
       },
       "farm": {
@@ -18969,6 +18994,14 @@
           "to_3": {
             "crier": "The archers' yard has a roof for wet days. The arrows still go astray. The roof is not blamed.",
             "plaque": "Draw. Loose. Fetch."
+          },
+          "to_2_alt": {
+            "crier": "The bale is gone and three painted butts stand on planks. The fence is mended.",
+            "plaque": "Behind the rope."
+          },
+          "to_3_alt": {
+            "crier": "A stone wall stands behind the targets and a tiled roof covers the line. The score board is lettered.",
+            "plaque": "Scores on the board."
           }
         },
         "farm": {
@@ -25207,6 +25240,23 @@
     "crier": "A worn bench, a clean bucket and a street that knows your name. Somebody is always sitting.",
     "plaque": "Sit a while."
    }
+  ],
+  "tiers_alt": [
+   {
+    "name": "The Stump Seat",
+    "crier": "A stump and a bucket by the door. Old men sit on it and say it is fine.",
+    "plaque": "Fine for now."
+   },
+   {
+    "name": "The Plain Bench",
+    "crier": "A sawn bench, planed smooth, and a bucket with a rope handle. Neighbours trade news over it.",
+    "plaque": "Pass the news."
+   },
+   {
+    "name": "The Worn Bench",
+    "crier": "An oak bench, rubbed pale by years of sitting. The bucket is scoured every Sunday.",
+    "plaque": "Worn by good use."
+   }
   ]
  },
  "_note_c344": "C-344 added 2 Dec 2026 CST. town_bank{tiers[3]{name,crier,plaque,see},events{to_2,to_3}} for the committed bank building ladder (art town_bank_t1/t2/t3.glb), and town_front_benches{tiers[3]{name,crier,plaque}} for S267 front benches at houses (L3+), no `see` on purpose. New top-level keys, no new data file. Dead until wired; content worker never touches code. No line states a dungeon floor count.",
@@ -26187,6 +26237,18 @@
         "crier": "A fresh-dyed awning on oiled posts, in the district livery. Callers wait under it out of the sun.",
         "plaque": "Wait in the shade."
       }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Canvas Shade",
+        "crier": "Patched canvas on two posts over the door. It keeps the worst of the rain off the step.",
+        "plaque": "Patched, not leaking."
+      },
+      {
+        "name": "The Striped Awning",
+        "crier": "A striped awning on painted posts, fringe trimmed. The step stays dry and the shop stays cool.",
+        "plaque": "Cool at the door."
+      }
     ]
   },
   "_note_c354": "C-354 / town-first (3 Dec 2026): two new top-level text blocks for town props the game build committed with no words yet: town_window_flower_boxes (S275, 2 variants x 3 tiers) and town_door_awnings (S264, 1 variant x 2 tiers, level 5+). Plain copy, no figures, no floor count. Shapes match town_produce_displays / town_front_benches {name, crier, plaque}. READ BY: nothing yet; growth.gd already places the props, a lane would read these when town ticker/plaque text is wired. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
@@ -26202,6 +26264,18 @@
         "name": "The Livery Banners",
         "crier": "Fresh-dyed banners, hung straight and brushed free of dust. Travellers know whose road this is.",
         "plaque": "Colours of the town."
+      }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Pole Cloths",
+        "crier": "Plain cloth on poles along the road, the district colour a little faded. Better than bare poles.",
+        "plaque": "Raised at dawn."
+      },
+      {
+        "name": "The Bright Banners",
+        "crier": "Deep-dyed banners with a fringe, brushed each week. Riders see them from the far hill.",
+        "plaque": "Seen from the hill."
       }
     ]
   },
@@ -26222,6 +26296,23 @@
         "name": "The Evening Smoke",
         "crier": "Chimneys swept, hearths full, smoke rising straight in the still air. Nobody goes hungry here.",
         "plaque": "A warm house."
+      }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Thin Smoke",
+        "crier": "One thread of smoke from each new chimney. Folk lean in to check it draws.",
+        "plaque": "Keep it small."
+      },
+      {
+        "name": "The Dusk Smoke",
+        "crier": "Smoke from every roof at supper. The wood is stacked and the chimneys draw well.",
+        "plaque": "Dry wood burns."
+      },
+      {
+        "name": "The Still Smoke",
+        "crier": "Straight grey columns over the roofs, bread in the ovens. A cold chimney is news.",
+        "plaque": "Hearth is lit."
       }
     ]
   },
@@ -26245,6 +26336,23 @@
         "crier": "Lamps every few paces, glass clean, oil full. You can walk home at midnight and see your feet.",
         "plaque": "Lit all night."
       }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Taper Posts",
+        "crier": "Lantern posts on the main road, each with a candle stub in horn. The lamplighter lights them one by one.",
+        "plaque": "Mind the flame."
+      },
+      {
+        "name": "The Oil Lamps",
+        "crier": "Oil lamps on iron brackets, wicks trimmed, glass wiped. The watch checks them on its round.",
+        "plaque": "Wick and glass."
+      },
+      {
+        "name": "The Lamp Road",
+        "crier": "A lamp at every corner and every gate, bright till dawn. The lamplighter has an apprentice now.",
+        "plaque": "Never dark."
+      }
     ]
   },
   "_note_c357": "C-357 (4 Dec 2026): the WORK_PLAN row named hub_dice_text, hub_encyclopedia_text and hub_events_text, but all three were already pre-staged, and every town prop in growth.gd already has words (C-343 to C-356). So this took the next gap: the game's new scout and crafting systems have no flavour text. Two new top-level blocks. scout_regions = the 8 regions in scout.gd REGIONS (S280), keyed by the game's region id (ridgeline, old_road, pine_hollow, crag_pass, mire_edge, burnt_wood, scar_approach, broken_tower); each is {name, blurb, sent, back}. name is the exact string the game stores in scout_region; danger 1 for the first three, 2 for the next three, 3 for the last two, so the blurb gets plainer-quiet to graver. blurb = one line for the hub card, sent = what the crier says when a scout goes there, back = the line when the scout returns. The lost-scout line already lives in hub_scout_text.lost. craft_levels = the 10 craft ranks from crafting.gd LEVELS [0,5,15,30,50,80,120,170,230,300] crafts; levels[i] is the rank at craft_level i, {name, line}. The art set craft_level_0 to craft_level_9 matches by index. Plain copy, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. Additive; no existing key touched. No new data file.",
@@ -26254,49 +26362,129 @@
       "name": "the Ridgeline",
       "blurb": "The high ground north of the town. You can see a long way from it.",
       "sent": "A scout climbs to the Ridgeline to look over the land.",
-      "back": "The scout came down off the Ridgeline with dust to the knees."
+      "back": "The scout came down off the Ridgeline with dust to the knees.",
+      "sent_alt": [
+        "A scout takes the ridge path at first light.",
+        "A scout goes up the Ridgeline with a spyglass and a heel of bread.",
+        "A scout climbs north to watch the land from the top."
+      ],
+      "back_alt": [
+        "The scout is down from the Ridgeline with a sore neck and a long report.",
+        "The scout came off the Ridgeline windburnt and talkative.",
+        "The scout is back from the Ridgeline. The view was good."
+      ]
     },
     "old_road": {
       "name": "the Old Road",
       "blurb": "The first road, mostly grass now. It still goes where it went.",
       "sent": "A scout takes the Old Road, keeping to the verge.",
-      "back": "The scout is back from the Old Road, footsore but whole."
+      "back": "The scout is back from the Old Road, footsore but whole.",
+      "sent_alt": [
+        "A scout walks the Old Road, counting the stones.",
+        "A scout follows the Old Road where it still shows.",
+        "A scout heads down the Old Road on foot."
+      ],
+      "back_alt": [
+        "The scout is back from the Old Road with grass in the boots.",
+        "The scout walked the Old Road to its end and came home.",
+        "The scout is in from the Old Road. The ruts are older than they look."
+      ]
     },
     "pine_hollow": {
       "name": "Pine Hollow",
       "blurb": "A dip in the pines where the wind drops. Good for herbs.",
       "sent": "A scout slips into Pine Hollow, quiet as a cat.",
-      "back": "The scout is out of Pine Hollow with needles in the hair."
+      "back": "The scout is out of Pine Hollow with needles in the hair.",
+      "sent_alt": [
+        "A scout goes into Pine Hollow, walking soft.",
+        "A scout takes the deer track down into Pine Hollow.",
+        "A scout slips among the pines to see what the hollow holds."
+      ],
+      "back_alt": [
+        "The scout is back from Pine Hollow, smelling of resin.",
+        "The scout is out of the pines with a pocket of herbs.",
+        "The scout came up from Pine Hollow. It was quiet, which is a report."
+      ]
     },
     "crag_pass": {
       "name": "the Crag Pass",
       "blurb": "A narrow cut between two rock faces. Anything in it sees you coming.",
       "sent": "A scout goes up into the Crag Pass. Rock falls there.",
-      "back": "The scout is back from the Crag Pass, scraped but standing."
+      "back": "The scout is back from the Crag Pass, scraped but standing.",
+      "sent_alt": [
+        "A scout starts up the Crag Pass, one eye on the rock above.",
+        "A scout enters the Crag Pass with a rope and a short prayer.",
+        "A scout goes through the cut, keeping close to the wall."
+      ],
+      "back_alt": [
+        "The scout is out of the Crag Pass with a torn sleeve.",
+        "The scout came through the Crag Pass and is glad of flat ground.",
+        "The scout is back from the Crag Pass, skinned at the knee."
+      ]
     },
     "mire_edge": {
       "name": "the Mire Edge",
       "blurb": "Where the firm ground gives out. The mud keeps what it takes.",
       "sent": "A scout picks a way along the Mire Edge, one boot at a time.",
-      "back": "The scout is back from the Mire Edge, wet to the waist."
+      "back": "The scout is back from the Mire Edge, wet to the waist.",
+      "sent_alt": [
+        "A scout tests the ground along the Mire Edge with a pole.",
+        "A scout walks the Mire Edge, stepping where the reeds are thick.",
+        "A scout goes out along the Mire Edge before the fog lifts."
+      ],
+      "back_alt": [
+        "The scout is back from the Mire Edge, muddy to the hip.",
+        "The scout came in from the Mire Edge short one boot lace.",
+        "The scout is out of the mire and wants a dry floor."
+      ]
     },
     "burnt_wood": {
       "name": "the Burnt Wood",
       "blurb": "Black trunks and ash. Nothing grows and something still walks.",
       "sent": "A scout enters the Burnt Wood. The ash shows every step.",
-      "back": "The scout is out of the Burnt Wood, grey with ash."
+      "back": "The scout is out of the Burnt Wood, grey with ash.",
+      "sent_alt": [
+        "A scout picks a way between the black trunks.",
+        "A scout goes into the Burnt Wood with a rag over the mouth.",
+        "A scout walks the Burnt Wood, watching the ash for tracks."
+      ],
+      "back_alt": [
+        "The scout is back from the Burnt Wood, sooted to the eyes.",
+        "The scout came out of the Burnt Wood with grey boots and a grim face.",
+        "The scout is in from the Burnt Wood. The ash held some tracks."
+      ]
     },
     "scar_approach": {
       "name": "the Scar Approach",
       "blurb": "The last road before the scar. The town's banners stop here.",
       "sent": "A scout goes down the Scar Approach. Pray for a quiet one.",
-      "back": "The scout came back from the Scar Approach and will not say much."
+      "back": "The scout came back from the Scar Approach and will not say much.",
+      "sent_alt": [
+        "A scout goes down the Scar Approach, slowly.",
+        "A scout takes the last road to the scar. The banners stop behind.",
+        "A scout walks the Scar Approach with the lamp shuttered."
+      ],
+      "back_alt": [
+        "The scout is back from the Scar Approach and wants to sit down.",
+        "The scout came up from the Scar Approach and said it was fine. It was not fine.",
+        "The scout is in from the Scar Approach, pale and in one piece."
+      ]
     },
     "broken_tower": {
       "name": "the Broken Tower",
       "blurb": "A tower with half its stair. Someone has been up it lately.",
       "sent": "A scout goes to the Broken Tower to see who keeps it.",
-      "back": "The scout is back from the Broken Tower, and kept their voice low."
+      "back": "The scout is back from the Broken Tower, and kept their voice low.",
+      "sent_alt": [
+        "A scout climbs toward the Broken Tower, staying off the skyline.",
+        "A scout watches the Broken Tower from the trees.",
+        "A scout goes to look at the Broken Tower's door."
+      ],
+      "back_alt": [
+        "The scout is back from the Broken Tower with a name to give.",
+        "The scout came down from the Broken Tower with fresh boot prints in the notes.",
+        "The scout is in from the Broken Tower. Someone does live there."
+      ]
     }
   },
   "craft_levels": {
@@ -26383,6 +26571,48 @@
       {
         "name": "Grandmaster",
         "line": "No smith in town is better. They say so themselves."
+      }
+    ],
+    "levels_alt2": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is bare. Start with something small."
+      },
+      {
+        "name": "Apprentice",
+        "line": "A few pieces made. The smith checks them."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith leaves you the forge on his half-days."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your work goes out without a second look."
+      },
+      {
+        "name": "Smith",
+        "line": "Your mark is on the work, and folk look for it."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "Your rejects are fewer than anyone's."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Smiths ask you to look at what they cannot fix."
+      },
+      {
+        "name": "Master",
+        "line": "Orders come in with your name on them."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall asks you to judge other work."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "No smith in town beats yours, and the town agrees."
       }
     ]
   }
@@ -26614,7 +26844,8 @@
         "A note for {name}."
       ]
     },
-    "lines_alt": {
+    "lines_alt2": {"level_up": ["{name} is level {level}. The town is glad of it.", "Level {level}. {name} has earned a better chair.", "{name} is up to level {level}."], "item_found": ["{name} came home with {item}.", "{item} was in the dark, and now it is with {name}.", "{name} pulled {item} out of the rubble."], "death": ["{name} is down. The bag waits on the floor.", "{name} fell. Someone should fetch the bag.", "{name} did not walk out. The bag did not either."], "achievement": ["A deed is written for {name}: {item}.", "{name} has done {item}. The town noted it.", "Deed: {item}. It belongs to {name}."], "bounty_done": ["{item} is closed. {name} is paid {gold} gold.", "The board owes {name} {gold} gold for {item}. It has paid.", "{gold} gold for {item}. A fair day's work."], "bounty_failed": ["{item} has lapsed. No pay.", "{name} was too slow for {item}. The board moves on.", "The board has crossed off {item}. Nothing owed."], "scout_done": ["The scout is back from {region}. The notes are ready.", "{name} has walked {region}. Read the report.", "{region} is mapped. {name} is home."], "craft_done": ["{item} is cooled and ready.", "{name} has finished {item}. It is on the shelf.", "The bench is quiet. {item} is done."], "gold_earned": ["{name} is {gold} gold up.", "{gold} gold added to the purse.", "The purse takes in {gold} gold."], "party_change": ["{name} is on the roll of {party} now. Check it.", "The roll for {party} has changed.", "{name} has moved. {party} is not the same."], "raid_survived": ["The raid is over. {name} is still on their feet.", "{name} stood at the wall and is still here.", "{name} saw the raid out."], "season_reward": ["The season is shut. {item} is for {name}.", "{name} has earned {item} this season.", "Season's end. Take {item}."], "quest_done": ["{name} has closed {item}.", "Quest done: {item}. Well earned.", "{item} is finished. The board is lighter."], "errand_done": ["{name} ran {item}. {gold} gold.", "The errand is done: {item}. The town is grateful.", "{item} is closed. {gold} gold in hand."], "general": ["The crier has something for {name}.", "There is a word waiting for {name}.", "News from the town, for {name}."]},
+      "lines_alt": {
       "level_up": [
         "{name} is level {level}. Still breathing.",
         "Level {level} for {name}. The town noticed.",
@@ -26831,10 +27062,29 @@
     "fallen_alt": ["{name} is dead. The wall held.", "{name} falls at the gate. Good work.", "The beast is down. Share the spoils."],
     "lapsed_alt": ["{name} turned and left. Nothing was settled.", "{name} is gone, and still whole.", "The beast withdrew. The rally is spent."],
     "no_one_alt": ["The bell rang and no one came. {name} left.", "{name} found an empty gate and went away."],
+    "no_one_alt2": ["The gate stood empty. {name} went back into the dark.", "No one came to the bell. {name} left.", "{name} waited at the wall. Nobody stood. It turned away."],
     "strike_alt": ["{hero} swings at {name}.", "{hero} drives a blow home.", "{hero} holds the line and cuts.", "{hero} lands a clean hit on {name}."],
     "top_alt": ["{hero} dealt the most blows.", "{hero} was first in the fight.", "Most blows struck: {hero}."],
-    "reward_alt": ["The town pays {gold} gold to those who fought.", "{gold} gold for each blow struck.", "Your share of the fight is {gold} gold."]
+    "reward_alt": ["The town pays {gold} gold to those who fought.", "{gold} gold for each blow struck.", "Your share of the fight is {gold} gold."],
+    "halfway_alt2": ["{name} is down to half. Keep it up.", "Half the beast is spent. Hold the line.", "{name} slows. Strike while it does."],
+    "last_minute_alt2": ["The hour is nearly gone. Strike now.", "Little time is left. Do not stop.", "The beast will leave soon. Hit it now."],
+    "fallen_alt2": ["{name} is dead. The town is safe.", "The gate held. {name} is down.", "{name} falls. Well done, all of you.", "The beast lies still. Count the spoils."],
+    "lapsed_alt2": ["{name} left the field alive. Nothing is settled.", "The beast turned and went. It is not finished.", "{name} slipped off into the dark. The rally ends."],
+    "strike_alt2": ["{hero} strikes {name}.", "{hero} lands a hit.", "{hero} gives no ground and cuts.", "{hero} puts a blow into {name}."],
+    "top_alt2": ["{hero} led the blows.", "{hero} struck most of all.", "Top striker: {hero}."],
+    "reward_alt2": ["{gold} gold is paid out for the fight.", "Everyone who struck gets {gold} gold.", "The town pays {gold} gold. Take it."],
+    "call_alt2": {"1": ["{name} is near. Bar the gate and arm up.", "The watch has seen {name} on the road. Rally.", "{name} is close. Take what you can carry."], "2": ["{name} is at the wall. The whole town stands.", "{name} comes for the gate. Every hand is wanted.", "Ring the bell again. {name} is here."]},
+    "call_alt3": {"1": ["{name} is on the north road. Take up arms.", "The watch calls it: {name}. Muster at the gate.", "{name} has come up from the mire. Stand ready."], "2": ["{name} is too big for the watch alone. Everyone, to the wall.", "{name} is at the gate. Leave your work and fight.", "The great bell rings. {name} is come."]},
+    "halfway_alt3": ["{name} is slowing. Press on.", "The beast is half done. Keep at it.", "Half down. {name} still stands."],
+    "last_minute_alt3": ["Little time left. Strike while you can.", "The beast is nearly out of reach. Hurry.", "The bell will not ring much longer."],
+    "fallen_alt3": ["{name} is dead. Bar the gate and rest.", "The rally has won. {name} is down.", "{name} fell at the gate. Well done."],
+    "lapsed_alt3": ["{name} walked off, unbeaten. The rally ends.", "The beast is gone back to the dark. It will return.", "{name} outlasted the rally."],
+    "no_one_alt3": ["The bell rang and no one came. {name} went on its way.", "{name} found the gate empty and left."],
+    "strike_alt3": ["{hero} drives a blow into {name}.", "{hero} swings at {name} and connects.", "{hero} will not give ground.", "{hero} lands a clean hit."],
+    "top_alt3": ["{hero} dealt the most.", "The most blows were {hero}'s.", "{hero} fought hardest."],
+    "reward_alt3": ["{gold} gold is shared among those who fought.", "Take your share: {gold} gold.", "The town pays {gold} gold for the beast."]
   },
+  "_note_c384": "C-384 (5 Dec 2026, CT): rally_lines _alt3 variants, same shape and tokens as the base and _alt2 pools: call_alt3{1,2} x3, halfway_alt3, last_minute_alt3, fallen_alt3, lapsed_alt3, strike_alt3 x4, top_alt3, reward_alt3 x3, no_one_alt3 x2. +28 lines. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead data unchanged at 10 (rally_lines still unread).",
   "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "bet_lines": {
     "_note": "C-361 / System 31 (bets.gd, S285): in-game words for spectator bets. bets.gd returns bare error codes and has no crier text; hub_bets_text (C-346) is the hub panel. open = round opens, tokens {topic}; options are named by the game. placed = {option} {amount}. closing = crier warning before the round times out. result = round settled, tokens {option} {total}; payout = {gold} to a winner; lost = {gold}; house = the town's cut, {gold}; no_winner = nobody backed the winner, stakes go to the house; timeout = round lapsed, stakes returned. replies = plain text per engine error code (round_active, cooldown, no_round, bad_option, already_bet, no_hero, broke, bad_winner) plus place_ok and check lines, tokens {min} {max} {n}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
@@ -26905,8 +27155,26 @@
     "payout_alt": ["{gold} gold is yours.", "You backed well. {gold} gold.", "The clerk counts out {gold} gold."],
     "lost_alt": ["Wrong side. {gold} gold gone.", "The clerk takes your {gold} gold.", "You lose {gold} gold. Try again."],
     "house_alt": ["{gold} gold stays with the town.", "The town takes {gold} gold from the book."],
+    "house_alt2": ["The book pays the town {gold} gold.", "{gold} gold of the pot goes to the town.", "The town's share is {gold} gold."],
     "no_winner_alt": ["Nobody bet on {option}. The town keeps the pot.", "{option} won with no backers. The pot stays here."],
-    "timeout_alt": ["The book ran out. Stakes go back.", "No result came. Every stake is returned.", "The clerk gives the gold back. No result."]
+    "no_winner_alt2": ["{option} won and nobody had it. The town takes the pot.", "Not one bet on {option}. The pot goes to the town.", "{option} came in unbacked. The town keeps the stakes."],
+    "timeout_alt": ["The book ran out. Stakes go back.", "No result came. Every stake is returned.", "The clerk gives the gold back. No result."],
+    "open_alt2": ["The clerk is taking wagers on {topic}.", "Bets are wanted. {topic}.", "The book is open. {topic}. Place your stakes."],
+    "placed_alt2": ["{amount} gold on {option}. Written down.", "The clerk marks {amount} gold on {option}.", "You put {amount} gold on {option}."],
+    "closing_alt2": ["Last bets, please.", "The clerk is about to close the book.", "Not long left to wager."],
+    "result_alt2": ["{option} wins the round. The pot is {total} gold.", "The clerk calls it: {option}.", "{option} came in. Winners, see the clerk."],
+    "payout_alt2": ["You win {gold} gold.", "{gold} gold for a good call.", "The clerk pays {gold} gold. Well bet."],
+    "lost_alt2": ["Your side lost. {gold} gold gone.", "The clerk keeps {gold} gold of yours.", "Not your round. {gold} gold lost."],
+    "timeout_alt2": ["The round lapsed. Stakes go back.", "The clerk returns every stake. No result.", "Nothing was settled. Your gold is returned."],
+    "open_alt3": ["Wagers wanted. {topic}.", "The clerk opens the book on {topic}.", "Name your side. {topic}.", "The book is open. {topic}."],
+    "placed_alt3": ["The clerk writes it down: {option}, {amount} gold.", "You stand on {option} with {amount} gold.", "{amount} gold taken. {option}."],
+    "closing_alt3": ["The book closes shortly.", "Time is short. Place your bets.", "The clerk reaches for the ledger. Last wagers."],
+    "result_alt3": ["The book is shut. {option} wins.", "{option} wins. The pot was {total} gold.", "The result stands: {option}."],
+    "payout_alt3": ["The clerk counts out {gold} gold to you.", "You backed well. {gold} gold.", "{gold} gold is yours."],
+    "lost_alt3": ["Wrong side. {gold} gold gone.", "The book took your {gold} gold.", "Better luck next book. {gold} gold lost."],
+    "house_alt3": ["The book gives the town {gold} gold.", "{gold} gold stays with the town."],
+    "no_winner_alt3": ["{option} had no backers. The town keeps the pot.", "Nobody bet on {option}. The pot stays with the town."],
+    "timeout_alt3": ["The round ran out. Stakes are returned.", "No result. The clerk hands back your gold.", "The book lapsed. Your stake comes back."]
   },
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "retreat_lines": {
@@ -26944,9 +27212,17 @@
       "cancel_ok": "Retreat cancelled. The gold is not refunded."
     },
     "paid_alt": ["{name} hands over {gold} gold. The party will go back.", "The captain takes {gold} gold from {name}. Turn back.", "{gold} gold paid. The party leaves after this floor."],
+    "paid_alt2": ["{name} hands over {gold} gold. The party turns back.", "The captain takes {gold} gold from {name}. Back after this floor.", "{gold} gold paid. {name} has called the retreat."],
     "called_alt": ["The horn blows. The party pulls back.", "{name} calls it. Back to the surface.", "The party turns for the gate."],
+    "called_alt2": ["The horn blows. The party goes up.", "{name} calls it. The party breaks off.", "The captain turns the party round."],
     "home_alt": ["The party is through the gate.", "Home again, tired and alive.", "The band is back inside the walls."],
-    "cancelled_alt": ["{name} stays in. The fee is kept.", "The retreat is off. The gold is not returned.", "{name} thinks better of it. No refund."]
+    "home_alt2": ["The party is through the gate.", "They are home, and most of them are whole.", "The band is back inside the walls."],
+    "cancelled_alt2": ["{name} stays in. The fee is not returned.", "The retreat is called off. The fee is kept.", "{name} waves it off. The captain keeps the gold."],
+    "cancelled_alt": ["{name} stays in. The fee is kept.", "The retreat is off. The gold is not returned.", "{name} thinks better of it. No refund."],
+    "paid_alt3": ["{name} pays {gold} gold. The party goes back.", "{gold} gold to the captain from {name}. The retreat is called.", "{name} has paid {gold} gold. Back after this floor."],
+    "called_alt3": ["The horn sounds. The party turns for home.", "{name} calls the retreat. The party falls back.", "The party leaves the dark and heads up."],
+    "home_alt3": ["The party is back in town, tired.", "They are home. The gate closes behind them.", "The band is back. Count the hurt."],
+    "cancelled_alt3": ["{name} calls it off. The fee is gone.", "The retreat is off. No refund.", "{name} stays in. The captain keeps the gold."]
   },
   "stall_lines": {
     "_note": "C-362 / System 29 (viewer stalls, not built yet): pre-staged in-game words so the game build has crier text when it lands. hub_viewershop_text (C-338 era) is the hub panel and is unchanged. open = a stall opens, token {name}; closed = a stall shuts, {name}; listed = item put on the shelf, {item} {gold}; sold = a sale, {item} {name} {gold}; sold_seller = told to the stall owner, {item} {name} {gold}; crier = street crier filler about the stalls; replies = plain text per likely engine case (stall_open, stall_closed, no_stall, listed, delisted, bought, collected, bad_price, broke, gone, own_stall, in_scar, no_hero) with tokens {name} {item} {gold}. Amounts and names are tokens; no invented prices, cuts or limits, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
@@ -27001,7 +27277,19 @@
     "listed_alt": ["{name} puts {item} up at {gold} gold.", "New on the shelf: {item}, {gold} gold.", "{item} for sale. {gold} gold."],
     "sold_alt": ["{name} takes {item} at {gold} gold.", "{item} is bought by {name}. {gold} gold.", "Sold to {name}: {item}."],
     "sold_seller_alt": ["{name} took your {item}. {gold} gold.", "Your {item} is sold. {gold} gold waits for you.", "{item} went to {name} for {gold} gold."],
-    "crier_alt": ["Stalls are open. Buy from a neighbour.", "Heroes sell to heroes. Walk the street.", "The owner sets the price. Fair is fair.", "The town takes its share. The owner keeps the rest."]
+    "crier_alt2": ["Stalls open on the street. Come and see.", "Heroes sell what they found. Prices are theirs.", "Look along the street. There is a stall for most things.", "Fair trade among neighbours. The town takes its cut."],
+    "crier_alt": ["Stalls are open. Buy from a neighbour.", "Heroes sell to heroes. Walk the street.", "The owner sets the price. Fair is fair.", "The town takes its share. The owner keeps the rest."],
+    "open_alt2": ["{name} puts out a table.", "A stall opens: {name}'s.", "{name} is open for trade."],
+    "closed_alt2": ["{name}'s stall is shut.", "{name} is done for now. The table is cleared.", "The stall of {name} is closed."],
+    "listed_alt2": ["{name} lists {item} at {gold} gold.", "On offer: {item}, {gold} gold.", "{item} goes up for {gold} gold."],
+    "sold_alt2": ["{item} goes to {name} for {gold} gold.", "{name} pays {gold} gold for {item}.", "A sale: {item} to {name}."],
+    "sold_seller_alt2": ["{name} bought your {item}. {gold} gold is yours.", "Your {item} found a buyer: {name}. {gold} gold.", "{item} sold to {name}. {gold} gold waits."],
+    "crier_alt3": ["Walk the street. Stalls are open.", "Buy from a hero today. Prices are fair.", "The street has stalls. Have a look.", "Owners set prices. The town takes a cut."],
+    "open_alt3": ["{name} unfolds a table. Stall's open.", "{name} has goods out. Come and look.", "Open for trade: {name}."],
+    "closed_alt3": ["{name} covers the table. Closed.", "{name} calls it a day. Stall's shut.", "No more trade at {name}'s today."],
+    "listed_alt3": ["{item} on the table. {gold} gold.", "{name} asks {gold} gold for {item}.", "Up for sale: {item}, {gold} gold."],
+    "sold_alt3": ["{name} carries off {item}. {gold} gold paid.", "{item} changes hands. {name} pays {gold} gold.", "Done. {name} has the {item}."],
+    "sold_seller_alt3": ["Sale made: {item} to {name}. {gold} gold waits.", "{name} paid {gold} gold for your {item}.", "Your {item} is gone. {gold} gold is at the stall."]
   },
   "_note_c362": "C-362 (4 Dec 2026, CT): the WORK_PLAN content row (pre-stage hub_viewershop_text, hub_starter_text or hub_fishing_text) was stale: all three were staged long ago (the 7 'unwired' ones are hub-lane work, not content). So this took the next gaps: S286 retreat.gd (System 24) shipped with bare English strings and no crier text, and System 29 viewer stalls is the next game build with no in-game words. New top-level blocks retreat_lines and stall_lines, each {_note, crier-style arrays, replies{...}}. Tokens {name} {gold} {item} {n} {secs}. No invented figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
   "town_scaffolds": {
@@ -27023,7 +27311,8 @@
         "plaque": "Pegged and true."
       }
     ],
-    "kinds": {
+    "tiers_alt": [{"name": "The Leaning Poles", "crier": "Poles tied with cord and a plank or two between them. It sways when the wind comes up.", "plaque": "Do not climb."}, {"name": "The Plank Frame", "crier": "A braced frame, planks laid two high. The pennant is up and the hammers have started.", "plaque": "Hammers at work."}, {"name": "The Master's Scaffold", "crier": "Pegged poles, planks fixed flat, rails at every level. It would stand the winter if it had to.", "plaque": "Built for the job."}],
+      "kinds": {
       "house": {
         "up": [
           "Poles go up round a house. It is getting a new room.",
@@ -27131,7 +27420,13 @@
       ],
       "challenge_alt": ["{name} names {target}. The yard clears a ring.", "{name} and {target} step in. The coins are down.", "{name} draws on {target}. The Hall watches."],
       "win_alt": ["{name} wins. {target} pays {gold} gold.", "{target} is beaten. {name} takes {gold} gold.", "{name} is the faster blade. {gold} gold from {target}."],
-      "lose_alt": ["{name} falls to {target}. {gold} gold goes over.", "{target} wins. {name} pays {gold} gold.", "{name} is put down by {target}. {gold} gold lost."]
+      "lose_alt": ["{name} falls to {target}. {gold} gold goes over.", "{target} wins. {name} pays {gold} gold.", "{name} is put down by {target}. {gold} gold lost."],
+      "challenge_alt2": ["{name} calls {target} out. The yard watches.", "{name} and {target} face off. Coins on the table.", "{target} is named. {name} draws."],
+      "win_alt2": ["{name} wins the duel. {target} pays {gold} gold.", "{target} is beaten. {gold} gold goes to {name}.", "{name} is quicker. {gold} gold changes hands."],
+      "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."],
+      "challenge_alt3": ["{name} calls out {target}. Nobody leaves the yard.", "{target} is named. {name} sets down a stake.", "{name} and {target} square up. The Hall makes room."],
+      "win_alt3": ["{name} wins and {target} pays {gold} gold.", "{target} yields. {name} takes {gold} gold.", "One clean cut. {gold} gold goes to {name}."],
+      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."]
     },
     "confiscate": {
       "ok": [
@@ -27145,7 +27440,11 @@
         "{target} felt it. {name} is in irons."
       ],
       "ok_alt": ["{name} takes {gold} gold from {target}. Clean work.", "{target} never feels it. {name} is {gold} gold up.", "A quick hand. {name} has {gold} gold of {target}'s."],
-      "caught_alt": ["{name} is seized with {target}'s purse. Off to the cells.", "{target} shouts. {name} is taken.", "{name} is caught at it. Irons."]
+      "caught_alt": ["{name} is seized with {target}'s purse. Off to the cells.", "{target} shouts. {name} is taken.", "{name} is caught at it. Irons."],
+      "ok_alt2": ["{name} takes {gold} gold from {target} and walks on.", "{target} feels nothing. {name} has {gold} gold.", "A slow hand. {name} lifts {gold} gold."],
+      "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."],
+      "ok_alt3": ["{name} slips {gold} gold from {target}. No one looks up.", "{target} walks on lighter. {name} has {gold} gold.", "A brush in the crowd. {name} is {gold} gold up."],
+      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."]
     },
     "jobs": {
       "smuggling": [
@@ -27165,9 +27464,17 @@
         "{name} writes a letter nobody wrote. {gold} gold."
       ],
       "smuggling_alt": ["{name} gets a load past the watch. {gold} gold.", "A sealed crate crosses the gate. {name} is paid {gold} gold."],
+      "smuggling_alt2": ["A false-bottomed cart rolls through. {name} is paid {gold} gold.", "{name} slips a bale past the watch. {gold} gold.", "Sacks change hands at the back gate. {name} takes {gold} gold."],
       "sabotage_alt": ["A wheel comes off a cart. {name} is paid {gold} gold.", "A lock is jammed overnight. {name} collects {gold} gold."],
+      "sabotage_alt2": ["A well rope frays overnight. {name} is paid {gold} gold.", "A barrel is holed in the cellar. {name} collects {gold} gold.", "A cart is loosed on the hill. {name} is paid {gold} gold."],
       "extortion_alt": ["A stallholder pays the Hall. {name} carries {gold} gold home.", "{name} makes a call. It pays {gold} gold."],
-      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."]
+      "extortion_alt2": ["{name} leans on a baker. The Hall gets {gold} gold.", "A quiet word, a full purse. {name} carries {gold} gold to the Hall.", "A tavern keeper pays {name} {gold} gold and says nothing."],
+      "forgery_alt2": ["{name} passes a false deed. {gold} gold.", "A pardon with a borrowed seal. {name} is paid {gold} gold.", "{name} inks a tally that never was. {gold} gold."],
+      "forgery_alt": ["A stamp and a steady hand. {name} is paid {gold} gold.", "{name} copies a writ. {gold} gold."],
+      "smuggling_alt3": ["A crate marked flour is not flour. {name} is paid {gold} gold.", "{name} walks a mule through the postern. {gold} gold.", "Casks cross the ford by night. {name} takes {gold} gold."],
+      "sabotage_alt3": ["A bridge plank is sawn half through. {name} is paid {gold} gold.", "A lamp is left dry on the stair. {name} collects {gold} gold.", "A gate pin goes missing. {name} is paid {gold} gold."],
+      "extortion_alt3": ["{name} stands in a doorway. The tailor pays {gold} gold.", "A butcher counts out {gold} gold for {name}. No words.", "The Hall's friend calls. {name} leaves with {gold} gold."],
+      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",
@@ -27229,7 +27536,7 @@
   "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose.",
   "town_house_trim": {
     "_note": "C-366 / town-first: town_house_trim = the four house-dressing props in growth.gd with no lines until now. staked_lot (_lot, S255: pegs, a paper line, cleared earth, timber on sleepers and a nail crate on a plot not yet built, every level). hanging_sign_lamp (_upgrade, level 3+ on the 6-step scale: a cloth sign in the district colour on a bracket and a lamp by the door). stone_plinth (_upgrade, level 4+: a stone footing round the back and sides, and a chimney). ridge_pennant (_upgrade, level 6: a pennant on the ridge). Each variant is tiers[] keyed to town_buildings.tier_levels 1/5/9. staked_lot has three tiers, hanging_sign_lamp and stone_plinth have two (tiers 5 and 9, they do not exist at tier 1), ridge_pennant has one (tier 9). Props are the same at every tier, so NO `see` key on purpose. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose.",
-    "staked_lot": {
+    "staked_lot": {"tiers_alt": [{"name": "The Pegged Plot", "crier": "Pegs in the dirt and a string between them. A tarp over the timber.", "plaque": "Claimed."}, {"name": "The Squared Lot", "crier": "Corners measured and the string pulled tight. The timber is off the mud.", "plaque": "Measured twice."}, {"name": "The Entered Lot", "crier": "Pegs marked and the lot written in the register. The nail crate is counted and locked.", "plaque": "On the books."}], 
       "tiers": [
         {
           "name": "The Staked Plot",
@@ -27248,7 +27555,7 @@
         }
       ]
     },
-    "hanging_sign_lamp": {
+    "hanging_sign_lamp": {"tiers_alt": [{"name": "The Painted Board", "crier": "A board with a name on it, hung from a bracket. The lamp is lit at dusk.", "plaque": "Lit at dusk."}, {"name": "The Hung Sign", "crier": "A lettered sign in the district colour and a lamp behind glass. Strangers find the door.", "plaque": "Find the door."}], 
       "tiers": [
         {
           "name": "The Door Board",
@@ -27262,7 +27569,7 @@
         }
       ]
     },
-    "stone_plinth": {
+    "stone_plinth": {"tiers_alt": [{"name": "The Rubble Footing", "crier": "Fieldstones packed round the foot of the wall, and a chimney that smokes a little.", "plaque": "Mostly dry."}, {"name": "The Dressed Sill", "crier": "Cut stone at the base, mortared tight. The chimney draws well.", "plaque": "Cut and set."}], 
       "tiers": [
         {
           "name": "The Footing",
@@ -27276,7 +27583,7 @@
         }
       ]
     },
-    "ridge_pennant": {
+    "ridge_pennant": {"tiers_alt": [{"name": "The Roof Flag", "crier": "A flag on every ridge. It tells you the wind, and where the town is.", "plaque": "Flies high."}], 
       "tiers": [
         {
           "name": "The Ridge Pennant",
@@ -27305,10 +27612,34 @@
         "crier": "A stall every few paces, barrels full, crates stacked square. The road is busy from first light to the bell.",
         "plaque": "Buy before it sells."
       }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Tailboard",
+        "crier": "A cart tipped on its shafts, a barrel beside it. Turnips are sold by the handful.",
+        "plaque": "Cash only."
+      },
+      {
+        "name": "The Crate Row",
+        "crier": "Crates in a row along the verge, apples on top. The prices are chalked on a slate.",
+        "plaque": "Prices on the slate."
+      },
+      {
+        "name": "The Cart Market",
+        "crier": "Carts nose to tail along the road, awnings out, crates stacked square. Each trader keeps to his own length.",
+        "plaque": "Mind the wheels."
+      }
     ]
   },
   "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
   "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
-  "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does."
+  "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does.",
+  "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
+  "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file.",
+  "_note_c376": "C-376 (4 Dec 2026, CT): _alt2 banks (3-4 lines each) for the thinnest dead-data pools, same tokens as the base pool. bet_lines house, no_winner; rally_lines no_one; retreat_lines paid, called, home, cancelled; stall_lines crier; shadow_extras_lines jobs smuggling, sabotage, extortion, forgery. Plain declaratives, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
+  "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load.",
+  "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up.",
+  "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays.",
+  "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays."
 }

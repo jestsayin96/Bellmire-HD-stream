@@ -626,6 +626,11 @@ func _ready() -> void:
     training_ground.name = "TrainingGround"
     add_child(training_ground)
     training_ground.call_deferred("setup", self)
+    var _RallyScript = load("res://scripts/rally.gd")
+    rally = _RallyScript.new()
+    rally.name = "Rally"
+    add_child(rally)
+    rally.call_deferred("setup", self)
     var _BetsScript = load("res://scripts/bets.gd")
     bets = _BetsScript.new()
     bets.name = "Bets"

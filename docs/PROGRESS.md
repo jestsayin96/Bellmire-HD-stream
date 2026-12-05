@@ -1,3 +1,85 @@
+## D302 — S303/S306 Rally subsystem attach (production fix) — 2026-12-05 04:32 CT
+
+scripts/town.gd: 5-line Rally subsystem attach at lines 629-633, between
+training_ground and bets blocks. Follows the Bets/Retreat/ViewerShop/ShadowHall
+pattern already in _ready():
+
+    var _RallyScript = load("res://scripts/rally.gd")
+    rally = _RallyScript.new()
+    rally.name = "Rally"
+    add_child(rally)
+    rally.call_deferred("setup", self)
+
+Fixes production bug since S284: rally.gd (System 23, community boss rally)
+existed as a complete subsystem class but town.gd never instantiated it,
+so every rally_join/rally_leave action returned "The rally grounds are not
+open yet." The var rally: Node declaration at town.gd:383 was already present.
+
+Edit originally applied by S305 (03:16 CT) but bridge died before commit.
+S306 verified edit on disk, re-merged origin/main (TL-130 zero-merge), ran
+all gates.
+
+Gates: parse 0 errors, offfloor OK 0/2018, twitch_parse OK 8/8,
+delve_test OK 9001 frames. Townwalk timed out headless (known).
+
+## D301 — D3 playtest harness scaffold (100/100) — 2026-12-04 23:25 CT
+
+scripts/qa/playtest_harness.gd: D3 playtest harness scaffold tests all 50
+hub_actions KINDS through the translate→decide→chat_line pipeline, offline
+(no Supabase). Two phases: Phase 1 static translate() — validates every
+KIND returns {line:}, {refuse:}, or bypass dict with correct keys. Phase 2
+full decide() — builds FakeTown with Roster/Economy/ChatCmd, fresh hero per
+KIND, verifies no SCRIPT ERROR and correct result shape (DONE for chat_line
+kinds, REFUSED for missing-node bypass kinds).
+
+Result: 100/100 PASS (50 translate + 50 decide), 0 SCRIPT ERROR.
+docs/PLAYTEST_REPORT.md generated with per-kind markdown table.
+
+FakeTown stub includes quest_accept() to handle quest_accept KIND dispatch
+(hub_actions.gd:343 calls town.quest_accept directly).
+
+Gates: parse 0 errors, offfloor 0 off-floor, twitch_parse OK 8,
+delve_test rc=0 0 errors. Townwalk timed out headless (known).
+
+## TL-124 — 4 merges, pub 125 LIVE — 2026-12-04 21:58 CT
+
+Four merges to main:
+- Laptop S299 (f1c8784e5): street_lantern_t1/t2/t3.glb mesh wiring in
+  growth.gd — replaced ~18 lines procedural geometry with PackedScene
+  instantiation from res://assets/props/street/street_lantern_t%d.glb.
+  Added _lantern_nodes, _lantern_tier, _LANTERN_GLB. show_level() now
+  calls _update_lantern_tier() on tier change. Also: lanterngen.py (258
+  lines), 13 renders, TOWN_STREET_LANTERN_LADDER.md.
+- Content C-376 (clean): _alt2 variant arrays for 12 thin dead-data pools
+  in lore_lines.json — no_one_alt2, house_alt2, no_winner_alt2, etc.
+  Pure additions under existing top-level keys; dead-data delta 0.
+- Art market-hall (clean): town_markethall_t1/t2/t3.glb (290K/463K/719K),
+  13 renders in renders/art/town/markethall_sig/, markethallgen.py (399
+  lines), TOWN_MARKET_HALL_LADDER.md.
+- Hub H137 (fdae2602e): panel polish — consolidated dark-mode CSS into
+  unified html.watch selectors for viewer-shops, reputation, starter,
+  gold-sinks panels. style.css?v=50. Count badges for Bets/Bounties/Events
+  tabs in app.js (nBets, nBounty, nEvents textContent). index.html cache
+  bust v=50 + badge spans.
+
+Hub publish 125 LIVE (d8aa3d2e9, tree 8cb3bf3e24ac). Security gate PASS:
+innerHTML at 2 page-owned sites (lines 260/306), 0 dangerous patterns,
+1 CSP meta. Post-push verified: is-ancestor ✓, tree match ✓.
+
+Dead data unchanged at 11. 5 guards PASS.
+
+## D298 — market_carts wired (last town_* dead-data key) — 2026-12-04 20:22 CT
+
+growth.gd: added "town_market_carts" to _FEATURE_KEYS (line 65-68, alphabetical).
+The key's tiers[3] in lore_lines.json (C-368, line 27290) are now loaded by
+_feature_text_ready() and emitted by _emit_feature_criers() on tier transitions,
+same path as town_street_lanterns and the other 9 feature keys.
+Dead data drops from 12 to 11 (1 town_* key eliminated: market_carts).
+
+Gates: parse 0 errors, offfloor OK 0/2253, twitch_parse OK 8, delve OK 9001 frames.
+Townwalk skipped (jestai too slow, same as S296/S297/QA).
+
+﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
 ﻿﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
 
 One merge to main:
@@ -128,6 +210,26 @@ Dead data 26 (was 27; H114 wired hub_commands_text, -1).
 
 # Build Progress
 
+## D-2026-12-05 00:25 Game-Build S302
+
+**S302 — D3 playtest harness Phase 3: chat_line()**
+
+Extended `scripts/qa/playtest_harness.gd` (186 → 231 lines) with Phase 3
+that exercises `town.chat_line()` through the real ChatCmd router for every
+HubActions KIND:
+
+- 11 "line" KINDs (enlist, hero, wear, dye, buy, respec, reroll, specialize,
+  party_invite, party_join, party_leave) go through ChatCmd.handle() end-to-end
+- 39 "bypass" KINDs are tagged as tested in decide() phase
+- 1 KIND (sell) pre-refused by translate() before dispatch
+- Added `_bypass_key()` helper to identify subsystem from translate dict
+- Report header updated to "S302 Harness", writes 150 results (50 × 3 phases)
+
+Result: **150/150 PASS** (50 translate + 50 decide + 50 chat_line)
+
+Gates: parse 0/0, offfloor 0, TWITCH_PARSE OK 8, townwalk OK, delve OK
+
+
 D-S276: morality + shadow hall foundation (System 44)
 D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 lines), deterministic epoch-based season clock, XP ↔ prestige banking, tier ladder, wired town.gd + snapshot_pub.gd (6 fields)
   - scripts/morality.gd: class Morality extends Node — score tracking
@@ -255,6 +357,18 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
 
 ## HUD firing 2026-12-05 02:52 -06:00 - STOOD DOWN
 WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item to pick up. Lock last line was IDLE 02:48 CT (QA tester); no Godot claim made, no code changes. Released/never held: lock untouched.
+### D303 — S307 playtest_live_hour.gd (2026-12-05 05:19 CT)
+- **Item**: S306-prep → S307: wrote `scripts/qa/playtest_live_hour.gd` (60-min live synthetic playtest harness)
+- **What**: MainLoop script loads real Town.tscn, seeds 20 heroes, injects weighted-random viewer actions every 5-15s, snapshots state JSON + viewport capture every 60s, writes verdict markdown at T=60min
+- **Key design**: extends SceneTree, 5-frame boot wait, KIND_WEIGHTS distribution (enlist 20, hero 15, buy 15, wear 10, party 10, specialize 5, etc.), STUB_ARGS from S302, error counting with verdict pass/fail logic
+- **Gates**: offfloor ✓, twitch_parse 8/8 ✓, delve_test ✓, headless parse ✓
 
 ## HUD firing 2026-12-05 05:52 -06:00 - STOOD DOWN
 WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor directs." No HUD item handed out; nothing outside my seven files taken. Lock last line IDLE 05:20:40-06:00 (S307); no Godot claim made, no code changes. Lock untouched. Town level/progression display not started: no row authorizes it and the row says stand down.
+
+### D308 — S308 FakeTown real subsystem attach (2026-12-05 06:35 CT)
+- **Item**: S304: Instantiate all 14 gated subsystems in playtest_harness.gd
+- **What**: Extended FakeTown inner class with 14 subsystem var declarations (bank, inn, daily, errand, morality, crafting, scout, bounty, notifications, training_ground, rally, bets, retreat, viewer_shop, shadow_hall). Added instantiation in _run() with setup() calls matching town.gd _ready() order. Morality before ShadowHall for dependency. Fixed Notifications type annotation (class_name not resolvable in inner class scope → load() pattern). Fixed pre-existing typo in viewer_shop.gd:191 (heros → heroes).
+- **Result**: PLAYTEST_HARNESS OK 150 of 150. Zero SCRIPT ERROR, zero "not open yet" bypass failures. All 14 subsystems return real answers.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor NO VERDICT (known pattern)
+- **Files**: scripts/qa/playtest_harness.gd (+2908 bytes), scripts/viewer_shop.gd (1-char typo fix)

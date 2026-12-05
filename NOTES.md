@@ -1,5 +1,194 @@
 # Research notes for the hub's phase-1 elevation
 
+## H145 — Rally state icons wired (5 icons)
+- Added RALLY_ICONS map: called, fighting, lapsed, lost, won → web/icons/places/rally_*.png
+- Added rallyIcon() helper (createElement img, page-owned src — security invariant #2)
+- Rally status logic extended: reads town.rally_state string when game-build ships it; until then derives from rally_active boolean
+- Icon display in rally card: "called" when rally opens at full HP, "fighting" when HP < max, "won"/"lost"/"lapsed" for outcomes
+- Won/lost/lapsed summary section now shows corresponding icon alongside text
+- CSS: .rally-icon rule (24×24, block display, bottom margin)
+- Cache bust: app.js v=67→v=68, style.css v=52→v=53
+- Security: all img.src from page-owned RALLY_ICONS constant (never snapshot text). innerHTML count unchanged (2). CSP unchanged. el()-only DOM.
+- Note to game-build: rally.gd snapshot_data() does not yet publish outcome ("won"/"lost"/"lapsed") — it sends rally_active:false with no state string. When rally_state is added to the snapshot dict, the hub will display the correct icon automatically.
+
+## H139 — Count badges for 6 remaining tabs
+
+### What
+Added count-badge `<span class="n">` elements to 6 tabs that lacked them:
+Chronicle, Shops, Notices, Jobs, Deeds, Commands. Wired badge
+population in their respective render/paint functions and added
+clearing in renderNothing(). Bumped app.js cache-bust to v=63.
+
+### Tabs and their counts
+| Tab | Badge ID | Count source |
+|-----|----------|-------------|
+| Chronicle | nChron | entries.length (live + remembered) |
+| Shops | nShops | shops.length (open shops) |
+| Notices | nNotices | unread (unread notice count) |
+| Jobs | nJobs | posted.length (jobs on offer) |
+| Deeds | nDeeds | earnedCount (earned deeds) |
+| Commands | nCmds | count (available commands) |
+
+### Pattern
+Follows the existing badge pattern from H135:
+- HTML: `<span class="n" id="nXxx"></span>` inside the tab button
+- JS set: `{ const nb = $("nXxx"); if (nb) nb.textContent = val ? val : ""; }`
+- JS clear in renderNothing: same pattern with empty string
+- CSS: already styled by `nav button .n` (line 278, style.css)
+
+### Early-return handling
+paintChronicle has two early returns (no data, empty entries) —
+both clear the badge to empty. Auth-gated panels (Notices, Jobs,
+Deeds) follow the same pattern as existing auth-gated badges
+(nBets, nBounty, nEvents): badge set only on the data-available
+path, cleared by renderNothing on full reset.
+
+### Files changed
+- index.html: 6 badge spans added, app.js?v=62 → v=63
+- app.js: 9 edit sites (6 clears in renderNothing + 3 chronicle
+  paths + 5 renderer sets = 14 total badge references)
+
+## H138 — Lore & bestiary card normalisation
+
+### Problem
+Four card containers in the Lore and Bestiary panels (.lore-tier,
+.lore-lord, .lore-tale, .beast) were the last places using
+hardcoded `rgba(246,236,209,.55)` for their parchment background
+instead of the CSS variable `var(--parch-card)` introduced in H97.
+They also used `border-radius: 7px` instead of the standard `6px`
+used by guild-card, shadow-card, ency-card, rep-card, and all
+other panel cards added from H118 onward.
+
+Additionally, while these cards had text-level watch-mode overrides
+(beast-name, lore-tier-name, etc.) from H97, the card containers
+themselves had no `html.watch` border/background overrides —
+the only cards without them.
+
+### Changes
+1. **Background**: Replaced hardcoded `rgba(246,236,209,.55)` with
+   `var(--parch-card, rgba(246,236,209,.55))` on all four classes.
+   The fallback preserves the visual for any downstream code reading
+   the raw value.
+2. **Border-radius**: 7px → 6px on .lore-tier, .lore-lord,
+   .lore-tale, .beast — matching the standard card radius.
+3. **Watch-mode overrides**: Added `html.watch .beast`,
+   `html.watch .lore-tier`, `html.watch .lore-lord`,
+   `html.watch .lore-tale` with `border-color: rgba(233,214,168,.12);
+   background: rgba(233,214,168,.03)` — the same pattern used by
+   shadow-card, ency-card, shx-card, and rep-card.
+
+### No change
+- Lore and Bestiary panels are hidden in watch mode
+  (`html.watch main > section:not(#chronicle):not(#bands)
+  { display: none }`), so the watch overrides are defensive only —
+  ready if the panel visibility rule ever changes.
+- No app.js or index.html changes.
+- No new CSS variables introduced. --parch-card was already defined.
+
+## H137 — Panel polish: card wrappers, watch-mode overrides, dark-mode mechanism
+
+### Problem
+Six panels (H122 Viewer Shops, H123 Starter Kit, H124 Reputation,
+H125 Gold Sinks, H126 Fishing, H127 Specialize) shipped with two
+categories of CSS inconsistency that cause functional issues in watch
+mode (the hub's dark theme, toggled by `html.watch` class).
+
+**Category A — wrong dark-mode mechanism (H122/H123/H124):**
+These panels used `@media(prefers-color-scheme:dark)` with
+`:root:not([data-theme="light"])` and `:root[data-theme="dark"]` selectors
+for their dark-mode overrides. The hub does NOT use system dark-mode
+detection or data-theme attributes — it toggles the `html.watch` class
+via JavaScript. Result: these panels' dark colours only fired when the
+OS was in dark mode, not when the hub's watch mode was toggled. All 40+
+other panels use `html.watch .xxx` correctly.
+
+**Category B — missing card wrappers and no dark overrides (H125/H126/H127):**
+These panels had minimal *-card rules (`padding: .75rem 1rem` only) with
+no margin, border, or border-radius — missing the standard card pattern
+used by every other panel (`margin: 10px 0; padding: 10px 12px;
+border: 1px solid var(--edge-2, ...); border-radius: 6px`). They also
+had zero `html.watch` overrides, meaning they rendered with light-theme
+backgrounds and invisible white-alpha rule lines in watch mode.
+
+### Changes
+1. **H122 vs-card**: border-radius 8px → 6px (standard).
+2. **H122**: Replaced `@media(prefers-color-scheme:dark)` +
+   `:root[data-theme="dark"]` duplicates with `html.watch` overrides.
+   Added vs-card, vs-row border-color and vs-sale-row overrides.
+3. **H123/H124**: Replaced `@media(prefers-color-scheme:dark)` +
+   `:root[data-theme="dark"]` duplicates with `html.watch` overrides
+   (comment updated to "watch-mode overrides for reputation + starter").
+4. **H125 gs-card**: Added `margin: 10px 0; border: 1px solid
+   var(--edge-2, ...); border-radius: 6px`. Padding normalised from
+   `.75rem 1rem` to `10px 12px`. Added 6 html.watch overrides (card,
+   purse, gold, row, spent, spent-line).
+5. **H126 fi-card**: Same card wrapper fix. Added 6 html.watch overrides
+   (card, row, ladder-rank, records, ladder, tips).
+6. **H127 sp-card**: Same card wrapper fix. Added 5 html.watch overrides
+   (card, row, path-row, lock, badge-chosen).
+
+### Security
+- CSS only — no JS changes, no innerHTML, no DOM string injection.
+- CSP unchanged. el() count unchanged.
+- style.css?v=49 → v=50 cache bust.
+
+### Net line change
+3581 → 3580 lines (removed duplicate @media blocks, added html.watch rules).
+
+---
+
+## H136 — Panel-polish CSS variables — 19 missing :root tokens defined
+
+### Problem
+Newer panels (gs- Gold Sinks, fi- Fishing/Ford, sp- Specialize/Paths,
+vs- Viewer Shops, rep- Reputation, starter- Starter Kit) used ~19 CSS
+custom properties that had no `:root` definition. Each callsite carried
+an inline `var(--name, <fallback>)`, but several fallbacks assumed a dark
+background (e.g. `--rule: rgba(255,255,255,.08)` = invisible white line
+on parchment, `--bg: #1a1a2e` = dark blue-black) and others left the
+property empty on browsers that don't support the fallback syntax.
+
+### Audit method
+1. Extracted every `var(--` token from the full 240 KB style.css.
+2. Cross-referenced against `:root` definitions (main block + rarity +
+   live-dot blocks).
+3. Excluded JS-set inline variables (--grow, --fill, --hp, --xp, etc.).
+4. Confirmed each remaining variable has at least one `var()` reference
+   but no `:root` definition.
+
+### Tokens added (after --parch-pale in main :root block)
+| Token | Value | Rationale |
+|-------|-------|-----------|
+| --edge-1 | rgba(109,72,36,.15) | Average of two existing fallbacks |
+| --card-bg | rgba(90,60,28,.03) | Subtle parchment card tint |
+| --accent-gold | var(--gold) | Maps to palette gold #c6922f |
+| --rule | var(--edge-2) | Replaces WRONG white-on-parchment fallback |
+| --muted | var(--ink-soft) | Maps to #6a4d30 |
+| --border | var(--edge-2) | Consistent with rule lines |
+| --text | var(--ink) | Maps to #2a1c10 |
+| --heading | var(--ink-red) | Maps to #7c3320 |
+| --accent | var(--gold) | General accent = gold |
+| --surface | var(--parch-card) | Maps to #f2e2bd |
+| --surface-alt | var(--parch-2) | Maps to #e0ca97 |
+| --bg | var(--parch) | Replaces WRONG dark fallback #1a1a2e |
+| --body | var(--parch) | Page body background |
+| --warn-bg | rgba(176,106,18,.1) | Warm amber tint |
+| --warn-lt | #c97a3a | Warning highlight (already had watch override) |
+| --muted-bg | rgba(90,60,28,.06) | Replaces WRONG white fallback |
+| --success | #2a7a3a | Earthy green, not neon |
+| --success-bg | rgba(42,122,58,.1) | Subtle green tint |
+| --parch-dk | rgba(90,60,28,.06) | Slightly darker parchment |
+
+### Watch-mode overrides: not needed
+- 11 var()-based tokens automatically inherit watch-mode palette values
+- 8 hardcoded rgba/hex tokens are neutral enough for both modes
+- Newer panels are hidden in watch mode anyway (display:none at L1437)
+
+### Fixes three visible bugs
+1. `--rule` horizontal lines were invisible (white @ 8% on cream bg)
+2. `--bg` fallback was dark blue-black (#1a1a2e) on parchment page
+3. `--muted-bg` backgrounds were invisible (white @ 6% on cream bg)
+
 ## H101 — Bank panel (System 25) — new hub_actions kinds bank_deposit, bank_withdraw
 
 New Bank tab between Satchel and My Room. Deposit/withdraw gold via the
@@ -2717,3 +2906,116 @@ using the C-342 pre-staged text dictionaries from lore_lines.json.
 **Text dicts wired**
 - hub_daily_text: 35 keys (title, sign_in, intro, button, done_today, ready, streak, streak_one, streak_none, best, total, last, next_reset, checkin_ok, checkin_first, checkin_again, streak_kept, streak_broken, streak_broken_best, reward, reward_gold, reward_none, milestone, milestone_next, week_row, day_done, day_missed, day_today, day_ahead, err_busy, err_signin, pending, history, history_empty, unpublished, aria_streak)
 - hub_scout_text: 34 keys (title, sign_in, intro, button, ready, away, away_for, back, none, report, report_empty, heading, found, found_nothing, saw, saw_nothing, danger_low, danger_mid, danger_high, safe_route, traps, tracks, sent_ok, return_ok, lost, cooldown, err_busy, err_out, err_signin, pending, history, history_empty, unpublished, aria_report)
+
+---
+
+## H141 — STOOD DOWN (5 Dec 2026, 01:55 UTC)
+
+**Assignment**: SV-140 ADDENDA dismissed H141 (KIND coverage audit) — the hub
+already renders every kind through STATUS_TXT[r.status] + r.result at ≥8
+paint sites, and the Rally panel (app.js:8706-8738) has its own paintRally()
+with empty-state text. No kind goes unrendered.
+
+**No new verbs to wire**: S303 (Rally real attach) has not shipped from the
+game-build lane. S304 (FakeTown real subsystem attach) is queued but not
+started. The hub has nothing new to consume.
+
+**Visual audit (7 screenshots reviewed)**:
+- ?state=empty — PASS (error banner, error card, Suggestion Box all correct)
+- ?state=fail — PASS (test-mode banner text, layout intact)
+- ?state=stale — PASS (offline banner, correct empty state)
+- ?mock=crowd (Heroes tab) — PASS (tab highlighted, Welcome card, 3 CTAs)
+- ?mock=chronicle (Chronicle tab) — PASS (tab highlighted, correct layout)
+- ?mock=rally (Rally tab) — PASS (tab highlighted, Rally header visible)
+- ?mock=jobs (Jobs tab) — PASS (tab highlighted, Town Jobs header visible)
+
+No visual bugs, no misalignment, no style breakage across any state.
+
+**Security check**:
+- innerHTML: only lines 260, 306 (page-owned strings, not snapshot data) — PASS
+- No eval/new Function/document.write/insertAdjacentHTML/outerHTML — PASS
+- CSP meta intact — PASS
+- No TODO/FIXME/HACK — PASS
+- el() used for all snapshot DOM — PASS
+
+**Code stats**: app.js v64 (969,549 bytes), style.css v51 (244,483 bytes),
+index.html (65,464 bytes). Cache-bust versions unchanged.
+
+**Dead data**: 10 unread keys (unchanged from H140).
+
+**Result**: No code changes. Notes-only commit. Hub is clean and waiting for
+the next game-build verb (S303 Rally attach or S304 FakeTown subsystems).
+
+
+## H142 — Rally verb-wire (rally_join / rally_leave)   2026-12-05 08:51 UTC
+
+### What changed
+1. **ACTIONS array** (app.js ~7220-7221): Added rally_join and rally_leave — arg-less, group "Rally".
+   These kinds already exist in hub_actions.gd KINDS[] (line 37/39); the hub was the gap.
+2. **hubRallyJoin / hubRallyLeave** (app.js ~7386-7401): Fire-and-forget dispatchers following
+   the hubQueueEnlist / errandQueueAccept pattern. Status feedback through rallySay().
+3. **rallySay** (app.js ~8730): Status function for the Rally panel, following bankSay pattern.
+4. **paintRally buttons** (app.js ~8795-8807): When desk === "open" AND rallyStatus === "open"
+   AND the viewer has a hero: shows "Join the rally" if not joined, "Leave the rally" if joined.
+   All DOM through el() — no innerHTML. Buttons use "chip on" / "chip" class pattern.
+5. **nRally count badge** (index.html line 225, app.js ~8831): Badge on Rally tab shows rally_count
+   when rally is open; cleared in renderNothing() (app.js line 323).
+6. **CSS** (style.css ~3011-3015): rally-join-btn, rally-leave-btn + watch-mode overrides.
+   Join uses standard "chip on" (teal). Leave uses transparent with ink-soft border.
+7. **Cache-bust**: app.js v64→v65, style.css v51→v52.
+
+### Security invariants
+- ALL new DOM through el(). Zero innerHTML on snapshot values.
+- No snapshot field used as URL/src/href/style.
+- CSP meta tag untouched.
+- Honest states: rally panel shows "Checking" / "Sign in" / "Not switched on" correctly.
+- Hostile names: rally_name, rally_top[].name all go through clean() + el().
+
+### S303 status
+S303 (Rally attach) has NOT shipped — GB stood down twice (lock timing). The rally_join/rally_leave
+kinds already exist in the engine (KINDS[] line 37/39), so wiring the hub now means the buttons
+work immediately when S303 lands. No breaking change: when rally data is absent, paintRally()
+short-circuits at the "not reported in" check before the button code runs.
+
+
+## H143 — Rally field-name alignment (2026-12-05 04:49 CT)
+
+S306 attached the Rally subsystem (rally.gd). paintRally() was written
+against assumed field names; now the hub reads the actual rally.gd
+snapshot fields:
+
+- `rally_name` → `rally_boss` (the boss's name)
+- `rally_health` (expected 0-100%) → computed from `rally_hp / rally_hp_max * 100`
+- `rally_time` (raw seconds from rally.gd) → formatted as M:SS string
+- `rally_status` (expected string) → derived from `rally_active` boolean:
+  true → "open", false → "idle", undefined → null (unpublished)
+- `rally_count` → `rally_participants`
+- `rally_joined` → `rally_in`
+
+Guard logic unchanged — works naturally with the new field mapping:
+- rally_active undefined → "unpublished" (Rally not in snapshot)
+- rally_active false → "No beast threatens the town"
+- rally_active true → full rally card with boss, HP bar, timer, participants
+
+Version bump: app.js v65 → v66.
+No style.css change, no CSP change, no new CSP origin.
+Security: all DOM through el(), no innerHTML on snapshot values, no snapshot→URL.
+
+---
+
+## H144  Fix hubRallyJoin / hubRallyLeave strict-mode scoping (5 Dec 2026)
+
+Pre-existing bug from H142: `hubRallyJoin` and `hubRallyLeave` were assigned
+at L7386-7401 without `let` declarations. In strict mode (`"use strict"` at
+line 1) this is a ReferenceError — the rally Join/Leave buttons threw on click.
+
+Fix: added `let hubRallyJoin = null;` and `let hubRallyLeave = null;`
+declarations after line 5380 (after `errandQueueAccept`), matching the
+existing pattern for queue functions (satQueueWear, questQueueAccept,
+hubQueueEnlist, errandQueueAccept). The assignments inside the IIFE at
+L7389/7397 now close over the module-scope `let` bindings.
+
+No new features, no layout change, no style.css change.
+Version bump: app.js v66 → v67.
+No CSP change, no new CSP origin.
+Security: all DOM through el(), no innerHTML on snapshot values, no snapshot→URL.

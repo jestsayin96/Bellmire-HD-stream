@@ -153,6 +153,14 @@ def stables_t1():
     animal("Horse",-1.2,-2.0,0,2.0)                         # ONE horse, tied at the rail, under no roof
     rename_materials(); door_marker(-4.2,"Door_Stables_T1")
 
+
+ROOF_Z=0.55   # v3: the 9 m round-tile roof read as a barn; squash pitch so a stable roof sits low
+def roof_low():
+    objs=put("Roof_RoundTiles_8x8",0,0,H)+put("Roof_Front_Brick8",0,-4,H,0)+put("Roof_Front_Brick8",0,4,H,180)
+    for o in objs:
+        if o.parent is None: o.scale.z*=ROOF_Z
+    bpy.context.view_layer.update()
+
 def stables_t2():
     """sound: plaster on three sides, tiled roof, four stalls with fenced fronts."""
     clear_scene()
@@ -167,8 +175,7 @@ def stables_t2():
     for x in (-2,0,2): animal("Horse",x,2.2,0,2.3)           # three stalled, facing out
     animal("Horse",-1.9,-5.3,0,2.3); animal("Horse",2.0,-5.2,20,2.3)   # two tied out front, where the road can see them
     rail(-3,3,-6.4,1.0); trough(0.1,-5.5,1.4)
-    put("Roof_RoundTiles_8x8",0,0,H)
-    put("Roof_Front_Brick8",0,-4,H,0); put("Roof_Front_Brick8",0,4,H,180)
+    roof_low()
     put("Prop_Chimney",3,3,H)
     rename_materials(); door_marker(-4.2,"Door_Stables_T2")
 
@@ -185,8 +192,7 @@ def stables_t3():
     for x in (-3,-1,1,3): put("Floor_UnevenBrick",x,-6,0)
     for x in (-3,-1,1,3): box("StallDiv",x,2.0,0.6,0.1,3.2,1.2)
     for x in (-3.5,-1.5,0.5,2.5): hay(x+0.9,3.2,1.0,0.8,0.5)
-    put("Roof_RoundTiles_8x8",0,0,H)
-    put("Roof_Front_Brick8",0,-4,H,0); put("Roof_Front_Brick8",0,4,H,180)
+    roof_low()
     put("Prop_Chimney",3,3,H); put("Prop_Chimney2",-3,3,H)
     put("Prop_MetalFence_Ornament",-3,-6.9,0,0); put("Prop_MetalFence_Ornament",3,-6.9,0,0)
     trough(-3.2,-4.9,1.8)

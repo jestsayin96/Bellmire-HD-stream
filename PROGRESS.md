@@ -1,3 +1,42 @@
+## C-383 (CONTENT, 5 Dec 2026, CT) - _alt3 banks for stall_lines and bet_lines
+**TAKE THIS NEXT gave:** content row: continue dead-data pool thickening, pick the next thin pool. Picked stall_lines (only crier had _alt3) and bet_lines (stopped at _alt2).
+**Added (lore_lines.json, additive, 14 new arrays, 40 lines):** stall_lines open/closed/listed/sold/sold_seller _alt3 (3 each); bet_lines open/placed/closing/result/payout/lost/house/no_winner/timeout _alt3 (2-4 each). Same tokens as base pools. Plus top-level `_note_c383`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive compare); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Dead data stays at 10.
+
+## C-376 (CONTENT, 4 Dec 2026 21:45 CT) - _alt2 banks for the thinnest dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row, C-376 (thicken thin pools; prefer dead-data pools).
+**Added:** +38 plain lines in data/lore_lines.json as `_alt2` siblings inside existing blocks: bet_lines (house, no_winner), rally_lines (no_one), retreat_lines (paid, called, home, cancelled), stall_lines (crier), shadow_extras_lines jobs (smuggling, sabotage, extortion, forgery). Same tokens as base pools. Plus top-level `_note_c376`. Spliced in line by line.
+**Checks:** all five owned data files parse; every pre-existing key and value unchanged; additive only. Dead data unchanged at 11. No new data file.
+**READ BY:** nothing yet. Wiring implied: rally.gd, bets.gd, retreat.gd, stalls build, shadow_hall.gd may pick from base, `_alt` or `_alt2` at random.
+
+## C-375 (CONTENT, 4 Dec 2026 20:40 CT)
+- TAKE THIS NEXT gave: C-375, continue thickening thin pools, town first.
+- tiers_alt added to five thin town prop pools in lore_lines.json, same
+  {name,crier,plaque} shape and order as each base tiers, no see key:
+  town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3),
+  town_street_banners (2, tiers 2 and 3), town_front_benches (3).
+- Plus top-level _note_c375. Spliced in, not re-serialised.
+**Checks:** all owned data files parse; every pre-existing key unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (no new pool keys). No new data file.
+**READ BY:** nothing yet. Code wiring implied: growth.gd could pick base tiers or tiers_alt at random for these five keys, same as the C-373/C-374 alt pools.
+
+## C-374 (CONTENT, 4 Dec 2026 19:25 CT)
+- TAKE THIS NEXT gave: C-374, thicken thin pools, town first. The art lane
+  committed the archery range ladder (town_range_t1/t2/t3.glb) at 18:50 CT and
+  the range site text did not match it, so that came first.
+- town_buildings.sites.range: mesh_see (3, what the three models show, tier 1
+  first, same pattern as sites.mine.mesh_see) and tiers_alt (3 {name,crier,plaque,see}).
+- town_buildings.site_events.sites.range: to_2_alt and to_3_alt {crier,plaque}.
+- town_market_carts.tiers_alt (3 {name,crier,plaque}, no see) for the S298 wiring.
+- Plus _note_c374. Tier 1 patched and make-do, tier 3 established. No floor counts.
+- Every data file parses; every pre-existing key is value-identical (deep-equal
+  after removing the additions). Spliced in, not re-serialised. No new data file.
+  No .gd touched. All dead until wired.
+- Wiring idea: pick base or _alt at random per event, as delve.gd does; show
+  sites.range.mesh_see on the State tab like mine.mesh_see.
+
+---
+ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 ﻿ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 ﻿## C-373 (CONTENT, 4 Dec 2026 18:40 CT)
 - TAKE THIS NEXT gave: C-373, keep thickening thin pools. Town first: the
@@ -29531,6 +29570,33 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **Checks:** all five owned data files parse; every pre-existing key and line unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (only a `_note_` key added, no pool keys). No new data file.
 **READ BY:** nothing yet. Code wiring implied: rally.gd, bets.gd, retreat.gd, the stalls build and shadow_hall.gd could pick from the base pool or its `_alt` at random, as delve.gd does.
 
+---
+## D-S299 — 9:29 CT, 4 Dec 2026 — Street lantern tier mesh wiring
+**TAKE THIS NEXT gave:** item (4), town visual progression (standing orders 27 Nov).
+**Changed:** `scripts/growth.gd` — replaced procedural `_street_lanterns()` with
+  tiered GLB mesh instancing from `street_lantern_t1/t2/t3.glb` art delivery.
+  New storage: `_lantern_nodes` array, `_lantern_tier` int, `_LANTERN_GLB` const.
+  New helpers: `_load_lantern(tier)` returns PackedScene, `_update_lantern_tier(new_tier)`
+  hot-swaps meshes on all placed lantern nodes. Tier swap check added in
+  `show_level()` before layer visibility, using `_econ_to_tier()`. Warm-light
+  OmniLight3D per lantern with distance fade. `_layer(3, nd)` unchanged —
+  lanterns still appear at visual level 3+ (economy 5+).
+**Art used:** street_lantern_t1.glb (32K), t2 (34K), t3 (61K) per
+  `docs/art/TOWN_STREET_LANTERN_LADDER.md`. Origin at post foot, +Z faces street.
+**Gates:** headless parse 0 errors, _offfloor RC=0, _twitch_parse 8/8 OK,
+  _delve_test RC=0, _townwalk timed out (pre-existing since S295).
+**Dead data:** 12 (unchanged). No data files touched.
+
+## C-377 - 22:35 CT, 4 Dec 2026 - D2 SYSTEMS_AUDIT.md refresh (+ AUDIO_AUDIT re-check)
+**TAKE THIS NEXT gave:** CONTENT row, "C-377 or as supervisor directs"; SV-137 directed D2 SYSTEMS_AUDIT.md refresh first, then D1 re-check.
+**Added:** docs/SYSTEMS_AUDIT.md rewritten as a 4 Dec matrix (28 DONE, 5 PARTIAL, 0 MISSING, grouped rows once), verified by grep over 69 scripts/*.gd, file line counts and hub_actions.gd KINDS (50; CHECK 56). 2 Dec original preserved verbatim underneath. PDF deferred note at top (reportlab not approved). docs/AUDIO_AUDIT.md: appended a re-check note (sfx.gd 661 lines, SETS 95 kinds).
+**Remaining PARTIAL:** shield logic (8), quest board size (18), shared map (33), NPC reputation (39), encyclopedia display (41). Evidence is code presence, not a played run.
+**Data files:** none touched; all five owned files unchanged. No new data file. Dead data unchanged. No code wiring implied.
+
+## C-378 - 23:30 CT, 4 Dec 2026 - D1 AUDIO_GAPS.md extension
+**TAKE THIS NEXT gave:** CONTENT row, C-378: re-grep scripts for audio since SV-132 and append new gaps to AUDIO_GAPS.md (append only).
+**Added:** docs/AUDIO_GAPS.md addendum. Every sfx.gd path exists on disk and no caller uses an unknown kind. Trap rewires partly landed (fire, dart, blade, swarm); Portcullis, SpikeTrap, PitTrap still on stand-ins. One new gap: pressure_plate_click (PressurePlate plays a UI click). Listed dormant kinds with files but no callers (townsfolk hurt/death/gasp/laugh etc., four animal calls, goblin_cackle, debuff, teleport, spell, unlock, menu_back).
+**Data files:** none touched; all five owned files unchanged. No new data file. Dead data unchanged (10). Code wiring implied: TRAP_DEFS sfx values, townsfolk hurt/death hooks, SETS rows for new files.
 ## U304 - HUD 2026-12-04T19:54:50-06:00: STOOD DOWN (no concrete HUD item)
 - WORK_PLAN TAKE THIS NEXT HUD row: "Standdown continues. No code changes pending." Nothing to take; team lead ticks, not me.
 - Standing order 1 (town level + progress) already live since U217: LV chip, tier word (U267/U270), bar, "N to LV n+1" (U275), percent (U293), season chip (U303). Re-checked by grep, no regression.
@@ -29549,6 +29615,17 @@ For Mr. E: if you want HUD work picked up, the supervisor needs to put a HUD ite
 ## U308 HUD stand-down (2026-12-04 23:53 -06:00)
 WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdown continues, no code changes pending. RUN_LOCK last line is S301 IDLE 23:26 CT, so lock was free, but no Godot claim was made. No files touched. Nothing for Mr. E to decide.
 
+## C-379 - 00:45 CT, 5 Dec 2026 - Thicken dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row, C-379: continue D1 audio work or thicken remaining thin pools. SV-136 says prefer dead-data pools; audio grep was done in C-378, so took the pools.
+**Added:** nested _alt2/_alt3 banks in data/lore_lines.json: rally_lines (call_alt2 by tier, halfway, last_minute, fallen, lapsed, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, timeout), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller, crier_alt3), shadow_extras_lines duel and confiscate. About 60 lines. New top-level _note_c379 only.
+**Checks:** all five owned files parse; every pre-existing key/value in lore_lines.json is identical (recursive compare). Tokens match sibling banks; no floor count.
+**Data files:** lore_lines.json only. No new data file. Dead data stays 10 (nested additions). **Code wiring implied:** none required; if the wiring lane reads these pools it may fold *_alt2/_alt3 into the base arrays.
+
+## C-380 (5 Dec 2026, 01:5x CT) - spot-check pool thickness, thicken thin town and notice pools
+**TAKE THIS NEXT gave:** content row 4, spot-check lore_lines.json pool thickness; no engine wiring from this lane.
+**Added (lore_lines.json, additive, nested):** notification_lines.lines_alt2 (3 lines for each of 15 types), town_scaffolds.tiers_alt (3), town_house_trim tiers_alt in staked_lot (3), hanging_sign_lamp (2), stone_plinth (2), ridge_pennant (1). About 56 lines. New top-level _note_c380 only.
+**Checks:** lore_lines.json parses; every pre-existing key/value is identical (recursive compare); tokens match sibling banks; no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If wired, *_alt2 / tiers_alt can fold into the base pools.
 ## U309 HUD stand-down (2026-12-05 00:52 -06:00)
 WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - standdown continues (U309)'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last RUNNING/IDLE line: IDLE 2026-12-05T00:43:01-06:00 (free), not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
 
@@ -29557,3 +29634,43 @@ WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD it
 
 ## U311 HUD stand-down (2026-12-05 06:53 -06:00)
 WORK_PLAN TAKE THIS NEXT HUD row (R working copy): 'Standdown continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 06:51:41 -06:00 (QA tester); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
+## C-381 (5 Dec 2026, 02:3x CT) - thicken scout_regions and craft_levels
+**TAKE THIS NEXT gave:** content row, C-381: continue dead-data pool thickening (NEXT line under CONTENT). No engine wiring from this lane.
+**Added (lore_lines.json, additive):** scout_regions.<region>.sent_alt and back_alt, 3 lines each for all 8 regions (48 lines); craft_levels.levels_alt2, 10 ranks with the same names as levels (10 lines); top-level _note_c381 only.
+**Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If scout/crafting code is wired, it can pick from base + _alt arrays.
+
+
+## TL-130 — 05 Dec 2026, 03:58 CT
+
+**Zero-merge cycle.** No new lane commits since TL-129 DONE (03:28 CT).
+First consecutive zero-merge cycle — approaching live-playtest trigger.
+
+**Dead-data audit:** 10 unread keys (stable). 5 guards PASS.
+
+**S305 state:** Rally attach edit on disk (town.gd lines 629-633) but
+uncommitted — bridge died during S305 townwalk test. Bridge recovered
+for TL-130. GB :07 (S306) should finish: verify edit, run remaining
+gates, commit + push.
+
+**Hub:** Pub 128 current. hub:web tree == gh-pages tree (4da17d1ff032).
+No web/ changes to publish.
+
+**WP synced:** All 7 worktrees committed + pushed, one-blob PASS
+(823989852e63).
+
+**Lock:** TL-130 START 03:58, DONE ~04:28 CT. No Godot launched.
+
+**Prompts changed:** 0. **Twitch tests:** 0. **Broken:** nothing new.
+
+
+## C-382 (5 Dec 2026, 04:3x CT) - thicken shadow_extras_lines
+**TAKE THIS NEXT gave:** content row, C-382: continue dead-data pool thickening. Picked shadow_extras_lines (thinnest per-key pools: jobs had 2-3 each). No engine wiring from this lane.
+**Added (lore_lines.json, additive, 27 lines):** shadow_extras_lines.duel.challenge_alt3/win_alt3/lose_alt3, confiscate.ok_alt3/caught_alt3, jobs.smuggling_alt3/sabotage_alt3/extortion_alt3/forgery_alt3, 3 lines each, same tokens as the base arrays ({name} {target} {gold}).
+**Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare, no original line removed); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If shadow_hall.gd is wired, it can pick from base + _alt/_alt2/_alt3 arrays.
+
+## C-384 - rally_lines _alt3 pools (5 Dec 2026, CT)
+- Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c384.
+- All files parse; pre-existing keys unchanged. No new data file. Dead data stays 10.
+- Wiring implied: rally.gd may pick from base, _alt, _alt2, _alt3 pools per key. Nothing wired by content.

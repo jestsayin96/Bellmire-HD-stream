@@ -30,3 +30,11 @@ Generator: `tools/art/stablestiergen.py` (`animal()`); the pack's stray `Icosphe
 Measured (m, incl. yard/animals): t1 8.26x7.36x3.49, t2 9.95x11.55x9.13, t3 10.83x12.08x9.13 (plot 9.48x9.94 - t2/t3 yards run past the plot front; game build may nudge them back 1.5-2 m).
 Checks: every render asserted non-blank, border==0, >6% of frame; side-by-side looked at (horses upright, facing front, visible at all three tiers - t2's first try hid them inside the walls, moved out front).
 WIRING: none new - same town_stables_t1/t2/t3.glb names, re-exported in place.
+
+
+## v3 - LOW ROOF + RENDERS RESTORED (art lane, 5 Dec 2026, ~00:50 CST)
+- The stables_tiers renders had been lost from the tree in the old index-contamination restore; regenerated all 13 (blank/border/size gate: all pass, border=0, 10.9-21.1% opaque).
+- Fixed the logged rough edge: t2/t3 roof pitch squashed to 0.55 (`roof_low()` in stablestiergen.py). Height 9.13 m -> 6.43 m; reads as a stable, not a barn. t1 unchanged (3.49 m).
+- Measured (m): t1 8.26x7.36x3.49; t2 9.95x11.55x6.43; t3 10.83x12.08x6.43. Door markers unchanged (T1/T2 +Z 4.2, T3 +Z 6.9).
+- Looked at: side-by-side (wear steps lean-to -> plaster and tile -> stone, arches, iron fence), t2 side. Horses present at all tiers.
+- Game build: meshes overwritten in place at the same paths; no wiring change. specialgen.py town_stables.glb (Y-up) still untouched.

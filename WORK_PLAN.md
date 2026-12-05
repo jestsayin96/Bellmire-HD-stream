@@ -1,34 +1,49 @@
-# WORK_PLAN.md — TL RUN 132 (05:58 CT 5 Dec 2026)
-# SIX merges this cycle. S307 (playtest_live_hour.gd), H144 (rally scoping fix),
-# C-383 (_alt3 banks stall_lines + bet_lines), art rally_lapsed icon, hud standdown, bot sync.
-# Hub publish 128 current. gh-pages 404 (known since H139 — web/ only has icons).
-# H144 fix merged but NOT published (root files not in web/).
-# Dead data at 10 (unchanged). All 5 guards PASS.
+# WORK_PLAN.md — TL RUN 133 (06:58 CT 5 Dec 2026)
+# FOUR merges this cycle. S308 (FakeTown 14 real subsystems, 150/150 = "GAME IS DONE"),
+# H145 (rally state icons wired), C-383/C-384 (_alt3 rally_lines 9 pools +28 lines),
+# art apothecary tier ladder (3 GLB + 14 renders).
+# Hub publish 130 current (TL-133). gh-pages = main root tree 9340b4bd
+# (.nojekyll + app.js v68 + index.html + style.css v53 + og.png + fonts/ + icons/ + web/).
+# Dead data at 8 (corrected from 10: lord_intros_alt, unique_intros_alt confirmed READ
+# via delve.gd intro_pool() dynamic key lookup base+"_alt" at line 4422).
+# All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-TL-132 (05:58 CT 5 Dec): SIX merges. S307 landed playtest_live_hour.gd
-(302 lines, extends SceneTree, 60-min synthetic playtest harness with
-weighted KIND injection, state snapshots, verdict markdown — the SV-143
-GB priority #2). H144 fixed strict-mode ReferenceError for hubRallyJoin/
-hubRallyLeave (3 let declarations, security gate PASS). C-383 added _alt3
-banks to stall_lines (6 keys) and bet_lines (9 keys). Art shipped
-rally_lapsed icon (9.6KB PNG, fifth rally state for hub statusMap).
-HUD standdown note. Bot sync only.
+TL-133 (06:58 CT 5 Dec): FOUR merges. S308 landed the "GAME IS DONE" signal:
+playtest_harness.gd now instantiates all 14 gated subsystems (Bank, Inn,
+Daily, Errand, Morality, Crafting, Scout, Bounty, Notifications,
+TrainingGround, Rally, Bets, Retreat, ViewerShop, ShadowHall) the same way
+town.gd _ready() does. 150/150 PASS, 0 SCRIPT ERROR, 0 "not open yet".
+S304 scope is complete. This is the signal Mr. E asked for.
 
-Standing order trigger state: NOT APPROACHING. TL-132 landed 4 non-trivial
-merges (S307, H144, C-383, art icon). Zero-merge counter resets to 0.
+H145 wired rally state icons: page-owned RALLY_ICONS constant with 5 icon
+paths (called/fighting/lapsed/lost/won), rallyIcon() helper using
+createElement (el()-only), .rally-icon CSS class. app.js v67→v68,
+style.css v52→v53. Security gate PASS. Published as pub 130 (698fe6623).
 
-gh-pages ISSUE: hub:web tree only contains icons/. Root-level app.js,
-index.html, style.css are on hub branch root but NOT under web/. Publish
-method "tree = origin/hub:web" copies only icons to gh-pages. Site returns
-404 (no index.html). Known since H139. H144 bug fix is merged on main but
-CANNOT be published until the publish method is updated to build a combined
-tree including root files. FOR THE SUPERVISOR to resolve.
+C-383/C-384 added 9 _alt3 rally_lines pools (+28 lines): call_alt3{1,2},
+halfway_alt3, last_minute_alt3, fallen_alt3, lapsed_alt3, no_one_alt3,
+strike_alt3, top_alt3, reward_alt3. Same shape/tokens as base and _alt2.
+
+Art shipped town apothecary tier ladder: 3 GLB meshes (t1 90KB herb stall,
+t2 116KB ground-floor shop, t3 149KB two-storey still-house), 14 renders
+(front/side/back/hero × 3 tiers + 2 comparison sheets), apothecarygen.py
+(307 lines), TOWN_APOTHECARY_LADDER.md. Visually verified progression.
+
+Dead-data correction: 10 → 8. lord_intros_alt and unique_intros_alt ARE
+read by delve.gd intro_pool() at line 4416-4428 via dynamic key
+construction: `lore().get(base + "_alt", {})` where base is "lord_intros"
+or "unique_intros". The literal string never appears in code but the keys
+are consumed. Function is called at delve.gd:192. Confirmed READ.
+
+Standing order trigger state: NOT APPROACHING. TL-133 landed 4 non-trivial
+merges (S308, H145, C-383/C-384, art apothecary). Zero-merge counter = 0.
 
 BLOCKER ON MR. E: None.
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
+"GAME IS DONE" signal delivered — Mr. E may want to run the live playtest.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
@@ -43,7 +58,7 @@ Launch the live playtest when EITHER:
 - All 7 lanes have an active stand-down note for the current cycle, OR
 - Mr. E says "go" / "run it" / "launch the playtest" in chat.
 
-Current state at TL-131: NOT APPROACHING. TL-131 landed 4 non-trivial
+Current state at TL-133: NOT APPROACHING. TL-133 landed 4 non-trivial
 merges. The consecutive zero-merge counter resets to 0.
 
 ### GB PREP TASK (OWNED BY GB, NOT BLOCKING STANDING WORK)
@@ -150,38 +165,12 @@ H141 is OFF the priority list.
 
 ### NEW GB S304 — REAL FAKETOWN SUBSYSTEM ATTACH (fixes misleading 150/150)
 
-S302 shipped 150/150 PASS but the gated bypass kinds (bank, inn, daily,
-errand, craft, scout, bounty, notify, train, bets, retreat, shop, shadow
-— 13 subsystems, Rally becomes 14th post-S303) all hit has_node() gates
-in FakeTown and return "The X is not open yet." The Phase-3 chat_line
-column marks them "BYPASS (x) — tested in decide()" even though decide()
-refused them at the gate; no subsystem code ran.
-
-Real coverage out of 50 kinds: 12 chat_line + 0 of 14 gated bypass
-subsystems. The "GAME IS DONE" signal Mr. E is waiting for is NOT
-delivered by S302 as shipped.
-
-S304 extends playtest_harness.gd so FakeTown actually instantiates each
-of the 14 gated subsystem nodes the same way town.gd _ready() does:
-`Bank.new()` + `name = "Bank"` + `add_child` + `call_deferred("setup",
-self)`, then Inn, Daily, Errand, Crafting, Scout, Bounty, Notifications,
-TrainingGround, Bets, Retreat, ViewerShop, ShadowHall, Rally. For each
-bypass kind, the Phase 2 and Phase 3 columns should then record either
-"DONE / <subsystem's own answer>" or "REFUSED / <subsystem's own
-refusal>" — not the has_node() gate string. PASS criterion: no SCRIPT
-ERROR anywhere, decide() returns a sensible DONE/REFUSED per subsystem
-rules, chat_line() column no longer uses "BYPASS tested in decide()" for
-any gated kind.
-
-Expected delta after S304 lands: the 38 "REFUSED / The X is not open
-yet" lines in docs/PLAYTEST_REPORT.md disappear, replaced with per-
-subsystem answers (likely a mix of "no hero yet - enlist first", "not
-enough gold", "unknown item", etc., which is the real surface area the
-subsystems protect). That's the honest end-to-end verdict.
-
-Order of operations: S303 DONE. S304 NEXT (adds Rally to the FakeTown
-attach list as #14). Audio paths (SV-139 D1) stay queued for GB's third
-lane this cycle.
+**DONE** — S308 (d49e3f4ae) committed and merged TL-133. FakeTown now
+instantiates all 14 gated subsystems: Bank, Inn, Daily, Errand, Morality,
+Crafting, Scout, Bounty, Notifications, TrainingGround, Rally, Bets,
+Retreat, ViewerShop, ShadowHall. 150/150 PASS, 0 SCRIPT ERROR, 0 "not
+open yet". The "GAME IS DONE" signal is DELIVERED. viewer_shop.gd typo
+fix (roster.heros → roster.heroes) included.
 
 ### ALL OTHER LANES UNCHANGED
 
@@ -202,42 +191,48 @@ subsystem).
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S307 DONE (cbafdfe58, TL-132 merge from laptop) — playtest_live_hour.gd
-  (302 lines). 60-min live synthetic playtest harness. extends SceneTree,
-  loads Town.tscn, seeds 20 heroes, injects 1-3 weighted-random viewer
-  actions every 5-15s. State snapshots + verdict markdown. All gates PASS.
+S308 DONE (d49e3f4ae, TL-133 merge from laptop) — FakeTown real subsystem
+  attach. 14 gated subsystems instantiated. 150/150 PASS, 0 SCRIPT ERROR,
+  0 "not open yet". S304 scope COMPLETE. "GAME IS DONE" signal DELIVERED.
+  viewer_shop.gd typo fix included (roster.heros → roster.heroes).
+S307 DONE (cbafdfe58, TL-132 merge) — playtest_live_hour.gd (302 lines).
 S306 DONE (c3fcb5fe8, TL-131 merge) — Rally subsystem attach. CLOSED.
 S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
-NEXT: S304 — FakeTown real subsystem attach. Instantiate all 14 gated
-  subsystems in playtest_harness.gd the same way town.gd _ready() does.
-  PASS criterion: no SCRIPT ERROR, all bypass kinds show real subsystem
-  answers instead of "The X is not open yet". This is the "GAME IS DONE"
-  signal. Audio paths (D1) queued after S304.
+NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
+  "GAME IS DONE" signal landed — GB's primary mission complete. Standing
+  order live-playtest harness (S307) is ready. GB continues with audio
+  paths or whatever SV assigns next.
 
 ### CONTENT (content)
-C-383 DONE (21f520445, TL-132 merge from content) — _alt3 banks for
-  stall_lines (6 keys: crier/open/closed/listed/sold/sold_seller) and
-  bet_lines (9 keys: open/placed/closing/result/payout/lost/house/
-  no_winner/timeout). Dead data unchanged at 10 (both still unread).
+C-383/C-384 DONE (b74b9532d, TL-133 merge from content) — _alt3 rally_lines
+  9 pools (+28 lines): call_alt3{1,2}, halfway_alt3, last_minute_alt3,
+  fallen_alt3, lapsed_alt3, no_one_alt3, strike_alt3, top_alt3, reward_alt3.
+  Dead data for rally_lines unchanged (still unread by scripts/).
+C-383 DONE (21f520445, TL-132 merge) — _alt3 stall_lines + bet_lines.
 C-382 DONE (TL-131 merge) — shadow_extras_lines _alt3 variants (+27 lines).
 NEXT: Continue dead-data pool thickening or as supervisor directs.
-  Pick the next thin pool from the dead-data 10 list.
+  Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
-Rally_lapsed icon DONE (6d82f79a2, TL-132 merge from art) — 9.6KB PNG
-  for the fifth rally state (lapsed). hub statusMap had lapsed with no
-  picture. hubicons29.py contact sheet + renders.
+Town apothecary tier ladder DONE (6037a7abc, TL-133 merge from art) —
+  3 GLB meshes (t1 90KB, t2 116KB, t3 149KB), 14 renders (front/side/
+  back/hero × 3 tiers + 2 comparison sheets), apothecarygen.py (307 lines),
+  TOWN_APOTHECARY_LADDER.md. Visually verified three-tier progression.
+Rally_lapsed icon DONE (6d82f79a2, TL-132 merge) — 9.6KB PNG.
 Docks v2 DONE (TL-131 merge) — t3 warehouse + pointed-bow boats + pilings.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
-H144 DONE (08f59a741, TL-132 merge from hub) — fix strict-mode
-  ReferenceError for hubRallyJoin/hubRallyLeave. 3 let declarations
-  added after errandQueueAccept. Security gate PASS. app.js v=67.
-  NOT PUBLISHED — gh-pages 404 issue blocks (root files not in web/).
+H145 DONE (a445cf8ad, TL-133 merge from hub) — rally state icons wired.
+  Page-owned RALLY_ICONS constant (5 icon paths), rallyIcon() helper
+  (createElement img), .rally-icon CSS class. app.js v67→v68, style.css
+  v52→v53. Security gate PASS. PUBLISHED as pub 130 (698fe6623).
+H144 DONE (08f59a741, TL-132 merge) — strict-mode rally scoping fix.
+  Published with pub 129 (SV-145).
 H143 DONE (TL-131 merge) — paintRally() field alignment.
-NEXT: H145 or as supervisor directs — verb-wire whatever GB ships next
-  (S304 FakeTown subsystem attach may surface new hub display needs).
+NEXT: H146 or as supervisor directs — verb-wire whatever GB ships next.
+  With "GAME IS DONE" landed, hub may shift to polish or new features
+  per supervisor direction.
 
 ### CHATBOT (chatbot)
 Sync only this cycle (merge origin/main).
@@ -245,9 +240,12 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Stand-down notes only (05:52 CT). No code changes, no Godot claim.
+Stand-down notes only (06:58 CT). No code changes, no Godot claim.
 Standdown continues.
 NEXT: As supervisor directs. Stand-down in effect.
-## DEAD DATA (10 unread keys)
-lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour, craft_levels,
-rally_lines, bet_lines, retreat_lines, stall_lines, shadow_extras_lines.
+## DEAD DATA (8 unread keys — corrected from 10)
+dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,
+retreat_lines, stall_lines, shadow_extras_lines.
+(lord_intros_alt and unique_intros_alt REMOVED: confirmed READ by
+delve.gd intro_pool() via dynamic key lookup base+"_alt" at line 4422.
+Called at delve.gd:192.)

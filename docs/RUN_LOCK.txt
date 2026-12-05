@@ -1,11 +1,2 @@
-﻿IDLE
-
-IDLE 2026-12-04T16:32:00-06:00 - S295 stood down, townwalk test too slow for headless mode on this machine (3+ min per 10 game-sec sample, needs 12 samples)
-RUNNING 2026-12-04T16:41:43-06:00 (QA tester)
-
-IDLE 2026-12-04T16:47:38-06:00 - QA tester: gates run (twitch_parse, commands_doc, offfloor, delve OK; l14 1 FAIL armoury reply names chainmail not leather; s58 windowed-only; townwalk skipped as too slow)
-RUNNING 2026-12-04T17:09:00-06:00 (game build)
-IDLE 2026-12-04T18:19:22-06:00 - S297 audio wiring fixes committed 06785dec0, push blocked by auto-mode classifier
-
-RUNNING 2026-12-04T19:02:20-06:00 (team lead TL-121)
-IDLE 2026-12-04T19:04:09-06:00 - TL-121: 4 merges (S296+S297 5cb5530be, C-373 01fda5f83, H134 67854ea80, art da550bee0), pub 122 (41127667f), dead data 12, WP synced, main pushed
+IDLE 2026-12-05T05:20:40-06:00 - S307 playtest_live_hour.gd committed and pushed
+RUNNING 2026-12-05T06:08:34-06:00 (game build)

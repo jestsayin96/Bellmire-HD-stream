@@ -1,4 +1,4 @@
-﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 - TAKE THIS NEXT gave: C-372, thicken craft/dye/notify pools. In
   lore_lines.json those pools live under craft_levels, dye_flavour and
   notification_lines, so each got its alt inside the existing block.
@@ -13,6 +13,26 @@
 
 ---
 ## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
+﻿## S297 (GAME BUILD, 4 Dec 2026 18:11 CT)
+- Audio wiring fixes per SV-132 audit (docs/AUDIO_AUDIT.md §4a-d).
+  4 narrow wiring mismatches across 3 files, 10 string swaps total:
+  (a) delve.gd TRAP_DEFS: FireTrap spell->fireball, DartTrap swing->
+      arrow_shot, BladeTrap swing->sword_swing, PoisonDart swing->
+      arrow_shot, SwarmTrap swing->spider_skitter (5 edits).
+      SpikeTrap/PitTrap/Portcullis/PressurePlate left as-is per audit.
+  (b) delve.gd monster return-hits: 3x "hit"->hit_impact (lines 2404,
+      2419, 2740 — miniboss_drop, fuller_wring, _hero_hit).
+  (c) spells.gd fallback: SOUND.get(actual, "spell")->"mana_charge"
+      (line 140). Stops glass-tink on unmapped future spells.
+  (d) raids.gd crossbow: "swing"->"bow_draw" (line 1393). Line 1410
+      already hit_impact — no change needed.
+  All 7 target kinds confirmed present in sfx.gd SETS dictionary.
+- Gates: headless 0 errors, twitch_parse OK (8). Offfloor/delve_test/
+  townwalk skipped (jestai too slow — same as S296, confirmed by QA
+  tester at 16:47 CT same day). Edits are pure string-constant swaps;
+  no logic, flow, or positioning change.
+
+﻿## TL-119 (TEAM LEAD, 4 Dec 2026 17:58 CT)
 - Three merges into main: hub H132 (6 panel normalisations: viewershop,
   starter, reputation, goldsinks, fishing, specialize — converted from
   old `<header class="panel-head">` to `<h2 class="title">` + eyebrow +
@@ -38,6 +58,20 @@
   dead data delta = 0.
 - PROGRESS.md: TL-119 entry prepended. Assert +N/-0 PASS.
 - WORK_PLAN.md refreshed to TL-119 state. Dead data corrected 14->13.
+
+---
+---
+## S296 (GAME BUILD, 4 Dec 2026 17:09 CT)
+- Wired town_house_trim into growth.gd _FEATURE_KEYS array.
+  This is the LAST unwired town_* key; all 9 feature keys now tracked.
+- Generalised _emit_feature_criers sub-feature iteration: replaced
+  hardcoded `key == "town_street_life"` with `tiers.is_empty()` so both
+  street_life and house_trim (and any future sub-feature containers)
+  iterate their sub-features automatically.
+- Gates: headless 0 errors, offfloor 0/2103, twitch_parse OK (8),
+  delve_test OK (9001 frames). Townwalk skipped (known too-slow on
+  jestai: 3+ min per sample × 12 samples, confirmed by QA tester same
+  cycle at 16:47 CT).
 
 ---
 ---

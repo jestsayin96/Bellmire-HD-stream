@@ -29631,3 +29631,27 @@ WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD it
 **Added (lore_lines.json, additive):** scout_regions.<region>.sent_alt and back_alt, 3 lines each for all 8 regions (48 lines); craft_levels.levels_alt2, 10 ranks with the same names as levels (10 lines); top-level _note_c381 only.
 **Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare); no floor count.
 **Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If scout/crafting code is wired, it can pick from base + _alt arrays.
+
+
+## TL-130 — 05 Dec 2026, 03:58 CT
+
+**Zero-merge cycle.** No new lane commits since TL-129 DONE (03:28 CT).
+First consecutive zero-merge cycle — approaching live-playtest trigger.
+
+**Dead-data audit:** 10 unread keys (stable). 5 guards PASS.
+
+**S305 state:** Rally attach edit on disk (town.gd lines 629-633) but
+uncommitted — bridge died during S305 townwalk test. Bridge recovered
+for TL-130. GB :07 (S306) should finish: verify edit, run remaining
+gates, commit + push.
+
+**Hub:** Pub 128 current. hub:web tree == gh-pages tree (4da17d1ff032).
+No web/ changes to publish.
+
+**WP synced:** All 7 worktrees committed + pushed, one-blob PASS
+(823989852e63).
+
+**Lock:** TL-130 START 03:58, DONE ~04:28 CT. No Godot launched.
+
+**Prompts changed:** 0. **Twitch tests:** 0. **Broken:** nothing new.
+

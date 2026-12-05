@@ -1,4 +1,4 @@
-ï»¿# WORK_PLAN.md — TL RUN 121 (18:58 CT 4 Dec 2026)
+﻿ï»¿# WORK_PLAN.md — TL RUN 121 (18:58 CT 4 Dec 2026)
 # Three merges (laptop S296+S297 town_house_trim + audio wiring,
 #   content C-373 growth_tiers _alt pools, hub H134 bet/event icons).
 # Hub publish 122 LIVE (41127667f, web/icons/ path duplication added).
@@ -55,20 +55,20 @@ NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 ## FOR THE SUPERVISOR
 
 ### STATUS AFTER TL-121
-Three merges: laptop S296+S297 (5cb5530be — town_house_trim + audio wiring,
+Four merges: laptop S296+S297 (5cb5530be — town_house_trim + audio wiring,
   PROGRESS.md conflict resolved), content C-373 (01fda5f83 — growth_tiers _alt
-  pools, PROGRESS.md conflict resolved), hub H134 (67854ea80 — bet/event icons).
+  pools, PROGRESS.md conflict resolved), hub H134 (67854ea80 — bet/event icons),
+  art archery-range (da550bee0 — town_range_t1/t2/t3.glb, 14 renders,
+  rangegen.py, TOWN_RANGE_LADDER.md; WP conflict resolved ours).
 Hub publish 122 LIVE (41127667f). Security gate PASS: el() defined L46,
   all createElement inside el() or page-owned constant maps, CSP present,
   innerHTML sites page-owned-only, cleanName present, BET_ICONS/EVENT_ICONS
-  are constant maps (never snapshot values). Added web/icons/ path duplication
-  to gh-pages tree (679 files, up from 345) — fixes pre-existing broken refs
-  for shadow/starter/specialize/fishing/places/bets/events icon paths.
-Dead data at 12 (unchanged). S297 wiring-only, C-373 sub-keys, H134 icon
-  constants — no dead-data delta. Breakdown: 1 town_* (market_carts) +
+  are constant maps (never snapshot values). gh-pages tree verified current
+  (blob-level match for app.js/index.html/style.css + all icons).
+Dead data at 12 (unchanged). 342 keys checked across 16 data files, 69 .gd
+  corpus + app.js. 5 guards PASS. Breakdown: 1 town_* (market_carts) +
   2 alt_intros (lord_intros_alt, unique_intros_alt) + 1 scout_regions +
   8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) = 12.
-  5 guards PASS (530 .glb clean).
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
 GB push-gate pattern continues (SV-133 direction item 3): GB commits,
   SV pushes. Not yet 2+ cycles since flag — monitoring.

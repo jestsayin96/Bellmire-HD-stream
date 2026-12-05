@@ -5378,6 +5378,9 @@ let hubQueueEnlist = null;
 // Set by the My Room module (H110): files an `errand_accept` REQUEST in the hub queue.
 // Returns false at once when the viewer has no hub session or the desk is not open.
 let errandQueueAccept = null;
+// H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
+let hubRallyJoin = null;
+let hubRallyLeave = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }

@@ -15,3 +15,7 @@ RUNNING 2026-12-05T10:43:00 -0600 (QA tester) parse + gate batteries
 IDLE 2026-12-05T10:50:00 -0600 (QA tester) parse clean, gates run
 
 RUNNING 2026-12-05T11:10:10 -0600 (game build) S312 town visual progression
+
+IDLE 2026-12-05T11:31:54 -0600 (game build) S312 building tier progression committed and pushed
+
+RUNNING 2026-12-05T12:10:05 -0600 (game build) S313 town visual progression + one-liners

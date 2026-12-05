@@ -1,3 +1,9 @@
+## C-376 (CONTENT, 4 Dec 2026 21:45 CT) - _alt2 banks for the thinnest dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row, C-376 (thicken thin pools; prefer dead-data pools).
+**Added:** +38 plain lines in data/lore_lines.json as `_alt2` siblings inside existing blocks: bet_lines (house, no_winner), rally_lines (no_one), retreat_lines (paid, called, home, cancelled), stall_lines (crier), shadow_extras_lines jobs (smuggling, sabotage, extortion, forgery). Same tokens as base pools. Plus top-level `_note_c376`. Spliced in line by line.
+**Checks:** all five owned data files parse; every pre-existing key and value unchanged; additive only. Dead data unchanged at 11. No new data file.
+**READ BY:** nothing yet. Wiring implied: rally.gd, bets.gd, retreat.gd, stalls build, shadow_hall.gd may pick from base, `_alt` or `_alt2` at random.
+
 ## C-375 (CONTENT, 4 Dec 2026 20:40 CT)
 - TAKE THIS NEXT gave: C-375, continue thickening thin pools, town first.
 - tiers_alt added to five thin town prop pools in lore_lines.json, same

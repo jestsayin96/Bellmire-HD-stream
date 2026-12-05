@@ -1,3 +1,10 @@
+## C-386 (CONTENT, 5 Dec 2026 08:4x CT) - scout_regions _alt2 banks
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (only dead-data family with no _alt2; sent/back had one base line plus 3 alts each).
+**Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt2 and back_alt2, 3 lines each, all 8 regions. Plus top-level `_note_c386`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment); git diff 82 insertions, 1 deletion (closing line). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. scout.gd/hub can pick from sent + sent_alt + sent_alt2 (back likewise). Dead data stays 8.
+**WARNING for team lead:** origin/main commit 7754483f4 (TL-134 pub 131 sync) deletes 9,573 files; main's tree is now only docs/icons/RUN_LOCK.txt/WORK_PLAN.md. Content did NOT merge main this run (merge reset locally, never pushed). Lane branches are intact. Restore main before next lane sync.
+
 ## C-385 (CONTENT, 5 Dec 2026 07:24 CT) - _alt4 banks for the thinnest dead-data pools
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool.
 **Added (lore_lines.json, additive, 9 new arrays, 28 lines):** retreat_lines paid/called/home/cancelled _alt4 (3 each); bet_lines house/no_winner/timeout _alt4 (3 each); rally_lines no_one _alt4 (3); stall_lines crier _alt4 (4). Same tokens as base pools. Plus top-level `_note_c385`.

@@ -29580,7 +29580,7 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
   _delve_test RC=0, _townwalk timed out (pre-existing since S295).
 **Dead data:** 12 (unchanged). No data files touched.
 
-## C-377 - %H:%M CT, 4 Dec 2026 - D2 SYSTEMS_AUDIT.md refresh (+ AUDIO_AUDIT re-check)
+## C-377 - 22:35 CT, 4 Dec 2026 - D2 SYSTEMS_AUDIT.md refresh (+ AUDIO_AUDIT re-check)
 **TAKE THIS NEXT gave:** CONTENT row, "C-377 or as supervisor directs"; SV-137 directed D2 SYSTEMS_AUDIT.md refresh first, then D1 re-check.
 **Added:** docs/SYSTEMS_AUDIT.md rewritten as a 4 Dec matrix (28 DONE, 5 PARTIAL, 0 MISSING, grouped rows once), verified by grep over 69 scripts/*.gd, file line counts and hub_actions.gd KINDS (50; CHECK 56). 2 Dec original preserved verbatim underneath. PDF deferred note at top (reportlab not approved). docs/AUDIO_AUDIT.md: appended a re-check note (sfx.gd 661 lines, SETS 95 kinds).
 **Remaining PARTIAL:** shield logic (8), quest board size (18), shared map (33), NPC reputation (39), encyclopedia display (41). Evidence is code presence, not a played run.

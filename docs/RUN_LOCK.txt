@@ -29,3 +29,5 @@ RUNNING 2026-12-05T12:53:05 -0600 (HUD) U317 town band verify
 IDLE 2026-12-05T12:56:36 -0600 (HUD) U317 town band verify done, no code changes
 
 RUNNING 2026-12-05T13:09:00 -0600 (game build) S314 town visual progression
+
+IDLE 2026-12-05T13:29:27 -0600 (game build) S314 smithy tier ladder wired, committed and pushed

@@ -1,3 +1,14 @@
+## D298 — market_carts wired (last town_* dead-data key) — 2026-12-04 20:22 CT
+
+growth.gd: added "town_market_carts" to _FEATURE_KEYS (line 65-68, alphabetical).
+The key's tiers[3] in lore_lines.json (C-368, line 27290) are now loaded by
+_feature_text_ready() and emitted by _emit_feature_criers() on tier transitions,
+same path as town_street_lanterns and the other 9 feature keys.
+Dead data drops from 12 to 11 (1 town_* key eliminated: market_carts).
+
+Gates: parse 0 errors, offfloor OK 0/2253, twitch_parse OK 8, delve OK 9001 frames.
+Townwalk skipped (jestai too slow, same as S296/S297/QA).
+
 ﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
 
 One merge to main:

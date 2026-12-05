@@ -1,3 +1,13 @@
+## C-375 (CONTENT, 4 Dec 2026 20:40 CT)
+- TAKE THIS NEXT gave: C-375, continue thickening thin pools, town first.
+- tiers_alt added to five thin town prop pools in lore_lines.json, same
+  {name,crier,plaque} shape and order as each base tiers, no see key:
+  town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3),
+  town_street_banners (2, tiers 2 and 3), town_front_benches (3).
+- Plus top-level _note_c375. Spliced in, not re-serialised.
+**Checks:** all owned data files parse; every pre-existing key unchanged (deep-equal after removing the additions); additive only. Dead data unchanged (no new pool keys). No new data file.
+**READ BY:** nothing yet. Code wiring implied: growth.gd could pick base tiers or tiers_alt at random for these five keys, same as the C-373/C-374 alt pools.
+
 ## C-374 (CONTENT, 4 Dec 2026 19:25 CT)
 - TAKE THIS NEXT gave: C-374, thicken thin pools, town first. The art lane
   committed the archery range ladder (town_range_t1/t2/t3.glb) at 18:50 CT and

@@ -150,3 +150,8 @@ These three go in `docs/AUDIO_GAPS.md` for Mr. E's Music Studio pass.
   kinds resolve in SETS, no silent callers measured in this pass).
 
 Ship Date: 4 Dec 2026 18:30 CT  |  SV-132
+
+
+## 4 Dec 2026 22:30 CT re-check (content)
+
+sfx.gd is 661 lines; const SETS has 95 kinds (audit above said 661 lines / 95 kinds); AudioStreamPlayer appears 31 times across scripts/*.gd. Structure unchanged: code-driven, file-backed, no generator. S297 audio-wiring edits landed since this audit was drafted; AUDIO_GAPS.md targets not yet re-checked against them.

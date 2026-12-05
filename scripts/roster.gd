@@ -264,6 +264,7 @@ func _e3po(cat: String, sub := "") -> void:
     if n != null and n.has_method("_e3po_say"):
         n._e3po_say(cat, sub)
 
+
 ## S300: push a notification line via the sibling Notifications node.
 ## Same pattern as _e3po: a child of town reaches siblings via get_parent().
 ## No-ops in the test harness where Roster is standalone.

@@ -47,7 +47,7 @@ func setup(t: Node) -> void:
 	town = t
 
 ## S300: lazy-load notification_lines from lore_lines.json (C-359 content).
-## Template text for each notification type, plus alt pool (C-372).
+
 func _lines_ready() -> bool:
 	if not _lines.is_empty():
 		return true
@@ -69,9 +69,7 @@ func _lines_ready() -> bool:
 	return not _lines.is_empty()
 
 ## S300: push a notification with a data-driven line from lore_lines.json.
-## Picks a random line from lines + lines_alt for the given type,
-## formats token placeholders ({name}, {item}, {gold}, {level}, etc.),
-## and pushes via push().
+
 func push_line(h: Dictionary, type: String, tokens: Dictionary = {}) -> void:
 	if not _lines_ready():
 		return

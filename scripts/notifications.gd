@@ -47,6 +47,7 @@ func setup(t: Node) -> void:
 	town = t
 
 ## S300: lazy-load notification_lines from lore_lines.json (C-359 content).
+
 func _lines_ready() -> bool:
 	if not _lines.is_empty():
 		return true
@@ -68,6 +69,7 @@ func _lines_ready() -> bool:
 	return not _lines.is_empty()
 
 ## S300: push a notification with a data-driven line from lore_lines.json.
+
 func push_line(h: Dictionary, type: String, tokens: Dictionary = {}) -> void:
 	if not _lines_ready():
 		return

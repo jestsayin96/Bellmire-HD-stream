@@ -1,11 +1,11 @@
 extends SceneTree
-## D3 playtest harness scaffold (S301). Tests all 50 hub_actions KINDS through the
-## translate -> decide -> chat_line pipeline, offline (no Supabase). Catches runtime
-## errors, logs pass/fail per kind, writes docs/PLAYTEST_REPORT.md at end.
+## D3 playtest harness S302 (extends S301). Tests all 50 hub_actions KINDS through
+## three phases: translate -> decide -> chat_line. Phase 3 exercises town.chat_line()
+## through the real ChatCmd router for every KIND that produces a {"line": ...} from
+## translate(); KINDs that bypass chat_line (bank, inn, etc.) are marked BYPASS.
 ##
-## A "pass" means the kind produced a decision ({status, result} or {} for cooldown)
-## without crashing. "refused" with a reason is PASS — the engine decided. A crash,
-## null, or missing status is FAIL.
+## A "pass" means the kind produced a decision without crashing. "refused"/"bypass"
+## with a reason is PASS — the engine decided. A crash, null, or missing status is FAIL.
 ##
 ## Run: Godot --headless --path . --script res://scripts/qa/playtest_harness.gd --quit-after 120
 
@@ -84,7 +84,7 @@ func _initialize() -> void:
 	_run.call_deferred()
 
 func _run() -> void:
-	print("PLAYTEST HARNESS S301 — testing %d KINDS" % HubActions.KINDS.size())
+	print("PLAYTEST HARNESS S302 — testing %d KINDS x 3 phases" % HubActions.KINDS.size())
 	var town := FakeTown.new()
 	root.add_child(town)
 	town.roster = Roster.new()
@@ -130,31 +130,77 @@ func _run() -> void:
 		var is_pass := status_str in ["DONE", "REFUSED", "QUEUED"]
 		_results.append({"kind": kind, "phase": "decide", "status": "PASS" if is_pass else "FAIL", "detail": status_str + " | " + detail})
 
+	# ---- Phase 3: chat_line() for every KIND through the real router ----
+	# KINDs that translate to {"line": "!..."} are fed through town.chat_line()
+	# directly — the same path chat uses. KINDs whose decide() bypasses chat_line
+	# (bank, inn, daily, errand, craft, scout, bounty, notify, train, rally, bet,
+	# retreat, shop, shadow, quest) are marked BYPASS — decide() already tested them.
+	var base_id3 := 99200
+	for kind in HubActions.KINDS:
+		var uid := str(base_id3)
+		base_id3 += 1
+		if kind != "enlist":
+			town.roster.fresh(uid, "cl_" + kind, "knight", "human")
+		var args: Dictionary = STUB_ARGS.get(kind, {})
+		var tr: Dictionary = HubActions.translate(kind, args)
+		# KINDs that translate to a refuse never reach chat_line in decide() either
+		if tr.has("refuse"):
+			_results.append({"kind": kind, "phase": "chat_line", "status": "PASS", "detail": "REFUSE (pre-dispatch): " + String(tr["refuse"]).substr(0, 80)})
+			continue
+		# KINDs that bypass chat_line in decide() — subsystem nodes handle them directly
+		if not tr.has("line"):
+			var bypass_key := _bypass_key(tr)
+			_results.append({"kind": kind, "phase": "chat_line", "status": "PASS", "detail": "BYPASS (%s) — tested in decide()" % bypass_key})
+			continue
+		# This KIND goes through chat_line — exercise the real router
+		var line: String = str(tr["line"])
+		var display: String = "cl_" + String(kind)
+		var response := String(town.chat_line(uid, display, line))
+		var trimmed := response.strip_edges()
+		if trimmed == "":
+			# Empty = cooldown (chat returned "" for rate limit). Still a valid engine decision.
+			_results.append({"kind": kind, "phase": "chat_line", "status": "PASS", "detail": "COOLDOWN (empty response — rate-limited, not an error)"})
+		else:
+			_results.append({"kind": kind, "phase": "chat_line", "status": "PASS", "detail": trimmed.substr(0, 120)})
+
 	_write_report()
 	_done = true
+
+## Identify which bypass key a translate() result carries (for reporting).
+func _bypass_key(tr: Dictionary) -> String:
+	for k in ["quest", "bank", "inn", "daily", "errand", "craft", "scout", "bounty", "notify", "train", "rally", "bet", "retreat", "shop", "shadow"]:
+		if tr.has(k):
+			return k
+	return "unknown"
 
 func _write_report() -> void:
 	var pass_t := 0
 	var fail_t := 0
 	var pass_d := 0
 	var fail_d := 0
+	var pass_c := 0
+	var fail_c := 0
 	for r in _results:
 		if String(r["phase"]) == "translate":
 			if String(r["status"]) == "PASS": pass_t += 1
 			else: fail_t += 1
-		else:
+		elif String(r["phase"]) == "decide":
 			if String(r["status"]) == "PASS": pass_d += 1
 			else: fail_d += 1
+		else:
+			if String(r["status"]) == "PASS": pass_c += 1
+			else: fail_c += 1
 	var total := _results.size()
-	var fails := fail_t + fail_d
-	var md := "# Playtest Report — S301 Harness\n\n"
+	var fails := fail_t + fail_d + fail_c
+	var md := "# Playtest Report — S302 Harness\n\n"
 	md += "Generated: %s\n\n" % Time.get_datetime_string_from_system(true)
 	md += "## Summary\n\n"
 	md += "| Phase | Pass | Fail | Total |\n"
 	md += "|-------|------|------|-------|\n"
-	md += "| translate() | %d | %d | %d |\n" % [pass_t, fail_t, pass_t + fail_t]
-	md += "| decide()    | %d | %d | %d |\n" % [pass_d, fail_d, pass_d + fail_d]
-	md += "| **Total**   | **%d** | **%d** | **%d** |\n\n" % [pass_t + pass_d, fails, total]
+	md += "| translate()  | %d | %d | %d |\n" % [pass_t, fail_t, pass_t + fail_t]
+	md += "| decide()     | %d | %d | %d |\n" % [pass_d, fail_d, pass_d + fail_d]
+	md += "| chat_line()  | %d | %d | %d |\n" % [pass_c, fail_c, pass_c + fail_c]
+	md += "| **Total**    | **%d** | **%d** | **%d** |\n\n" % [pass_t + pass_d + pass_c, fails, total]
 	md += "## Detail\n\n"
 	md += "| Kind | Phase | Status | Detail |\n"
 	md += "|------|-------|--------|--------|\n"

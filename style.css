@@ -2985,6 +2985,9 @@ html.watch .craft-card { border-color: rgba(233,214,168,.12); }
 html.watch .craft-mat-ok { color: var(--teal, #3aa6a0); }
 html.watch .craft-locked { color: var(--gold-lt, #c9a74e); }
 html.watch .craft-mat-short { color: var(--gold-lt, #c9a74e); }
+/* H149: crafting material art icons */
+.material-icon { vertical-align: middle; margin-right: 4px; opacity: 0.9; }
+.craft-mat-row { display: flex; align-items: center; gap: 2px; }
 
 /* ---- Rally panel (H106, System 23) ---- */
 .rally-card { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--edge-2, rgba(90,60,28,.35)); border-radius: 6px; }

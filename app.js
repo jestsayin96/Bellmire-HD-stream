@@ -8676,6 +8676,9 @@ function finderOpen(r) {
   var CRAFT_ICONS = { armour: "web/icons/crafting/craft_armour.png", brew: "web/icons/crafting/craft_brew.png", forge: "web/icons/crafting/craft_forge.png", oil: "web/icons/crafting/craft_oil.png", repair: "web/icons/crafting/craft_repair.png", level_0: "web/icons/crafting/craft_level_0.png", level_1: "web/icons/crafting/craft_level_1.png", level_2: "web/icons/crafting/craft_level_2.png", level_3: "web/icons/crafting/craft_level_3.png", level_4: "web/icons/crafting/craft_level_4.png", level_5: "web/icons/crafting/craft_level_5.png", level_6: "web/icons/crafting/craft_level_6.png", level_7: "web/icons/crafting/craft_level_7.png", level_8: "web/icons/crafting/craft_level_8.png", level_9: "web/icons/crafting/craft_level_9.png" };
   function craftIcon(key) { var src = CRAFT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "craft-icon"; img.width = 20; img.height = 20; return img; }
   function craftLevelIcon(lvl) { var n = Math.max(0, Math.min(9, Math.floor(+lvl || 0))); return craftIcon("level_" + n); }
+  // H149: crafting material art — src from page-owned MATERIAL_ICONS, safe for img.src (security invariant #2)
+  var MATERIAL_ICONS = { bell_bronze: "web/icons/materials/bell_bronze.png", bellsteel_bar: "web/icons/materials/bellsteel_bar.png", bone_shard: "web/icons/materials/bone_shard.png", dragon_tooth: "web/icons/materials/dragon_tooth.png", ember_coal: "web/icons/materials/ember_coal.png", guild_steel_ingot: "web/icons/materials/guild_steel_ingot.png", hazel_heartwood: "web/icons/materials/hazel_heartwood.png", iron_ore: "web/icons/materials/iron_ore.png", lamp_glass: "web/icons/materials/lamp_glass.png", linen_thread: "web/icons/materials/linen_thread.png", reed_bundle: "web/icons/materials/reed_bundle.png", rune_slate: "web/icons/materials/rune_slate.png", tanned_hide: "web/icons/materials/tanned_hide.png", timber: "web/icons/materials/timber.png", waxed_cord: "web/icons/materials/waxed_cord.png", wool_cloth: "web/icons/materials/wool_cloth.png", wyrm_scale: "web/icons/materials/wyrm_scale.png" };
+  function materialIcon(key) { var src = MATERIAL_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "material-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
   const craftRoot = $("craftBody"), craftStat = $("craftStatus");
   function paintCraft() {
     if (!craftRoot) return;
@@ -8725,7 +8728,8 @@ function finderOpen(r) {
           const mUl = el("ul", "craft-mats");
           r.materials.slice(0, 10).forEach(function(m) {
             if (!m || typeof m !== "object") return;
-            const mLi = el("li", "");
+            const mLi = el("li", "craft-mat-row");
+            var mKey = String(m.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var mIco = materialIcon(mKey); if (mIco) mLi.append(mIco);
             const mName = clean(String(m.name || "material"), 40);
             const have = m.have != null ? Number(m.have) : 0;
             const need = m.need != null ? Number(m.need) : 1;

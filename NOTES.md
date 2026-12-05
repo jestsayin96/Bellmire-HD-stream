@@ -1,5 +1,27 @@
 # Research notes for the hub's phase-1 elevation
 
+## H149 — Crafting material art icons (17 icons)
+
+**What changed**
+- Added MATERIAL_ICONS constant map (17 entries: bell_bronze, bellsteel_bar, bone_shard, dragon_tooth, ember_coal, guild_steel_ingot, hazel_heartwood, iron_ore, lamp_glass, linen_thread, reed_bundle, rune_slate, tanned_hide, timber, waxed_cord, wool_cloth, wyrm_scale)
+- Added materialIcon(key) helper: looks up page-owned map, returns createElement("img") or null
+- Wired into paintCraft material list: each recipe material row now shows its matching icon (20x20, lazy-loaded)
+- Key normalization: m.name from snapshot lowercased + non-alphanumeric stripped -> lookup against MATERIAL_ICONS whitelist. No match = no icon (graceful fallback)
+- Added CSS: .material-icon (vertical-align, margin, opacity), .craft-mat-row (flex alignment)
+- Bumped cache: app.js v71->v72, style.css v56->v57
+
+**Security**
+- innerHTML count: 2 actual assignments (lines 260, 306) — both page-owned, unchanged
+- 43 comment references to innerHTML (security annotations) — unchanged
+- All new DOM through createElement + el() — no innerHTML for any icon
+- Icon src comes ONLY from page-owned MATERIAL_ICONS constant — snapshot m.name used only as whitelist lookup key, never as URL/src/href/style
+- CSP meta unchanged
+- No new CSP origin
+
+**Files touched**
+- app.js: v71->v72 (MATERIAL_ICONS map + materialIcon() at line 8679-8681, craft material forEach wiring at line 8731-8732)
+- style.css: v56->v57 (2 CSS rules at line 2988-2990)
+- index.html: cache bust bumps only (app.js?v=72, style.css?v=57)
 ## H148 — Icon wiring: dropbag, prestige, shadow, deeds (4 categories, 40 icons)
 
 **What changed**

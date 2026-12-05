@@ -1,0 +1,66 @@
+{
+ "prestige_newcomer": {
+  "name": "Prestige: newcomer",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.22,
+  "span": 0.637,
+  "subject_frac": 0.107
+ },
+ "prestige_proven": {
+  "name": "Prestige: proven",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.227,
+  "span": 0.637,
+  "subject_frac": 0.116
+ },
+ "prestige_veteran": {
+  "name": "Prestige: veteran",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.233,
+  "span": 0.637,
+  "subject_frac": 0.123
+ },
+ "prestige_elite": {
+  "name": "Prestige: elite",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.238,
+  "span": 0.637,
+  "subject_frac": 0.129
+ },
+ "prestige_legend": {
+  "name": "Prestige: legend",
+  "group": "places",
+  "rarity": "legendary",
+  "opaque": 0.227,
+  "span": 0.637,
+  "subject_frac": 0.124
+ },
+ "season_fresh": {
+  "name": "Season: just begun",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.241,
+  "span": 0.73,
+  "subject_frac": 0.156
+ },
+ "season_late": {
+  "name": "Season: running out",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.239,
+  "span": 0.73,
+  "subject_frac": 0.155
+ },
+ "season_banked": {
+  "name": "Season: banked into prestige",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.239,
+  "span": 0.738,
+  "subject_frac": 0.167
+ }
+}

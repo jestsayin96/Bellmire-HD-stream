@@ -1,0 +1,705 @@
+{
+ "count": 140,
+ "icons": {
+  "w_blade_ironmonger": {
+   "kind": "weapons",
+   "name": "Ironmonger's Blade",
+   "file": "weapons/w_blade_ironmonger.png"
+  },
+  "w_blade_ford_cutlass": {
+   "kind": "weapons",
+   "name": "Ford Cutlass",
+   "file": "weapons/w_blade_ford_cutlass.png"
+  },
+  "w_blade_militia_sabre": {
+   "kind": "weapons",
+   "name": "Militia Sabre",
+   "file": "weapons/w_blade_militia_sabre.png"
+  },
+  "w_blade_guildmarked": {
+   "kind": "weapons",
+   "name": "Guild-Marked Longsword",
+   "file": "weapons/w_blade_guildmarked.png"
+  },
+  "w_blade_heron_fold": {
+   "kind": "weapons",
+   "name": "Heron-Folded Blade",
+   "file": "weapons/w_blade_heron_fold.png"
+  },
+  "w_blade_bellwright": {
+   "kind": "weapons",
+   "name": "Bellwright's Falchion",
+   "file": "weapons/w_blade_bellwright.png"
+  },
+  "w_blade_stonewick": {
+   "kind": "weapons",
+   "name": "Stonewick Backsword",
+   "file": "weapons/w_blade_stonewick.png"
+  },
+  "w_blade_emberline": {
+   "kind": "weapons",
+   "name": "Emberline Sword",
+   "file": "weapons/w_blade_emberline.png"
+  },
+  "w_blade_lamplit": {
+   "kind": "weapons",
+   "name": "Lamplit Runeblade",
+   "file": "weapons/w_blade_lamplit.png"
+  },
+  "w_blade_stitchwound": {
+   "kind": "weapons",
+   "name": "Stitchwound Sabre",
+   "file": "weapons/w_blade_stitchwound.png"
+  },
+  "w_blade_ferryman_rune": {
+   "kind": "weapons",
+   "name": "Ferryman's Rune-Blade",
+   "file": "weapons/w_blade_ferryman_rune.png"
+  },
+  "w_blade_wyrmfang": {
+   "kind": "weapons",
+   "name": "Wyrmfang Longsword",
+   "file": "weapons/w_blade_wyrmfang.png"
+  },
+  "w_blade_ashdrake": {
+   "kind": "weapons",
+   "name": "Tooth of the Ash Drake",
+   "file": "weapons/w_blade_ashdrake.png"
+  },
+  "w_blade_coldbrand": {
+   "kind": "weapons",
+   "name": "Cold-White Brand",
+   "file": "weapons/w_blade_coldbrand.png"
+  },
+  "w_blade_sunderfang": {
+   "kind": "weapons",
+   "name": "Sunderfang",
+   "file": "weapons/w_blade_sunderfang.png"
+  },
+  "w_blade_scarfang": {
+   "kind": "weapons",
+   "name": "Scarfang",
+   "file": "weapons/w_blade_scarfang.png"
+  },
+  "w_blade_seamedge": {
+   "kind": "weapons",
+   "name": "Seam-Edge",
+   "file": "weapons/w_blade_seamedge.png"
+  },
+  "w_blade_fishwife_knife": {
+   "kind": "weapons",
+   "name": "Fishwife's Knife",
+   "file": "weapons/w_blade_fishwife_knife.png"
+  },
+  "w_blade_watchman_dagger": {
+   "kind": "weapons",
+   "name": "Watchman's Dagger",
+   "file": "weapons/w_blade_watchman_dagger.png"
+  },
+  "w_blade_ropecutter_knife": {
+   "kind": "weapons",
+   "name": "Ropecutter's Knife",
+   "file": "weapons/w_blade_ropecutter_knife.png"
+  },
+  "w_blade_guild_stamped_dagger": {
+   "kind": "weapons",
+   "name": "Guild-Stamped Dagger",
+   "file": "weapons/w_blade_guild_stamped_dagger.png"
+  },
+  "w_blade_chandler_wick_knife": {
+   "kind": "weapons",
+   "name": "Chandler's Wick-Knife",
+   "file": "weapons/w_blade_chandler_wick_knife.png"
+  },
+  "w_blade_sallow_gate_dagger": {
+   "kind": "weapons",
+   "name": "Sallow-Gate Dagger",
+   "file": "weapons/w_blade_sallow_gate_dagger.png"
+  },
+  "w_blade_lamp_etched_dagger": {
+   "kind": "weapons",
+   "name": "Lamp-Etched Dagger",
+   "file": "weapons/w_blade_lamp_etched_dagger.png"
+  },
+  "w_blade_bellsteel_knife": {
+   "kind": "weapons",
+   "name": "Bellsteel Knife",
+   "file": "weapons/w_blade_bellsteel_knife.png"
+  },
+  "w_blade_seam_parting_dagger": {
+   "kind": "weapons",
+   "name": "Seam-Parting Dagger",
+   "file": "weapons/w_blade_seam_parting_dagger.png"
+  },
+  "w_axe_woodsman": {
+   "kind": "weapons",
+   "name": "Woodsman's Hatchet",
+   "file": "weapons/w_axe_woodsman.png"
+  },
+  "w_axe_hewers_axe": {
+   "kind": "weapons",
+   "name": "Hewer's Axe",
+   "file": "weapons/w_axe_hewers_axe.png"
+  },
+  "w_axe_toll_cleaver": {
+   "kind": "weapons",
+   "name": "Toll Cleaver",
+   "file": "weapons/w_axe_toll_cleaver.png"
+  },
+  "w_axe_woodyard_greataxe": {
+   "kind": "weapons",
+   "name": "Woodyard Greataxe",
+   "file": "weapons/w_axe_woodyard_greataxe.png"
+  },
+  "w_axe_charcoal_greataxe": {
+   "kind": "weapons",
+   "name": "Charcoal-Burner's Greataxe",
+   "file": "weapons/w_axe_charcoal_greataxe.png"
+  },
+  "w_axe_millstone_axe": {
+   "kind": "weapons",
+   "name": "Millstone Axe",
+   "file": "weapons/w_axe_millstone_axe.png"
+  },
+  "w_axe_bearded_greataxe": {
+   "kind": "weapons",
+   "name": "Bearded Greataxe",
+   "file": "weapons/w_axe_bearded_greataxe.png"
+  },
+  "w_axe_ferrywarden": {
+   "kind": "weapons",
+   "name": "Ferrywarden's Axe",
+   "file": "weapons/w_axe_ferrywarden.png"
+  },
+  "w_axe_runed_hewer": {
+   "kind": "weapons",
+   "name": "Rune-Cut Hewer",
+   "file": "weapons/w_axe_runed_hewer.png"
+  },
+  "w_axe_emberhaft": {
+   "kind": "weapons",
+   "name": "Emberhaft",
+   "file": "weapons/w_axe_emberhaft.png"
+  },
+  "w_axe_wallbreaker": {
+   "kind": "weapons",
+   "name": "Wallbreaker",
+   "file": "weapons/w_axe_wallbreaker.png"
+  },
+  "w_axe_gutterlord": {
+   "kind": "weapons",
+   "name": "Gutterlord's Axe",
+   "file": "weapons/w_axe_gutterlord.png"
+  },
+  "w_axe_lamp_etched_greataxe": {
+   "kind": "weapons",
+   "name": "Lamp-Etched Greataxe",
+   "file": "weapons/w_axe_lamp_etched_greataxe.png"
+  },
+  "w_axe_bellyard_greataxe": {
+   "kind": "weapons",
+   "name": "Bell-Yard Greataxe",
+   "file": "weapons/w_axe_bellyard_greataxe.png"
+  },
+  "w_axe_dragontooth_axe": {
+   "kind": "weapons",
+   "name": "Dragontooth Axe",
+   "file": "weapons/w_axe_dragontooth_axe.png"
+  },
+  "w_axe_wyrmsplitter": {
+   "kind": "weapons",
+   "name": "Wyrmsplitter",
+   "file": "weapons/w_axe_wyrmsplitter.png"
+  },
+  "w_axe_ashmaul": {
+   "kind": "weapons",
+   "name": "Ash-Maul Greataxe",
+   "file": "weapons/w_axe_ashmaul.png"
+  },
+  "w_axe_scarcleaver": {
+   "kind": "weapons",
+   "name": "Scarcleaver",
+   "file": "weapons/w_axe_scarcleaver.png"
+  },
+  "w_axe_seamsplitter": {
+   "kind": "weapons",
+   "name": "Seamsplitter",
+   "file": "weapons/w_axe_seamsplitter.png"
+  },
+  "w_arcane_hazel_wand": {
+   "kind": "weapons",
+   "name": "Hazel Wand",
+   "file": "weapons/w_arcane_hazel_wand.png"
+  },
+  "w_arcane_walking_staff": {
+   "kind": "weapons",
+   "name": "Hedge-Witch's Staff",
+   "file": "weapons/w_arcane_walking_staff.png"
+  },
+  "w_arcane_tallow_rod": {
+   "kind": "weapons",
+   "name": "Tallow-Wrapped Rod",
+   "file": "weapons/w_arcane_tallow_rod.png"
+  },
+  "w_arcane_shepherd_staff": {
+   "kind": "weapons",
+   "name": "Shepherd's Staff",
+   "file": "weapons/w_arcane_shepherd_staff.png"
+  },
+  "w_arcane_lamplighter_staff": {
+   "kind": "weapons",
+   "name": "Lamplighter's Staff",
+   "file": "weapons/w_arcane_lamplighter_staff.png"
+  },
+  "w_arcane_ashen_staff": {
+   "kind": "weapons",
+   "name": "Ashen Staff",
+   "file": "weapons/w_arcane_ashen_staff.png"
+  },
+  "w_arcane_reed_wand": {
+   "kind": "weapons",
+   "name": "Reed-Singer's Wand",
+   "file": "weapons/w_arcane_reed_wand.png"
+  },
+  "w_arcane_bellglass_staff": {
+   "kind": "weapons",
+   "name": "Bellglass Staff",
+   "file": "weapons/w_arcane_bellglass_staff.png"
+  },
+  "w_arcane_runewrapped_staff": {
+   "kind": "weapons",
+   "name": "Rune-Wrapped Staff",
+   "file": "weapons/w_arcane_runewrapped_staff.png"
+  },
+  "w_arcane_emberwand": {
+   "kind": "weapons",
+   "name": "Emberwand",
+   "file": "weapons/w_arcane_emberwand.png"
+  },
+  "w_arcane_scarlamp_staff": {
+   "kind": "weapons",
+   "name": "Scarlamp Staff",
+   "file": "weapons/w_arcane_scarlamp_staff.png"
+  },
+  "w_arcane_ferryman_wand": {
+   "kind": "weapons",
+   "name": "Ferryman's Wand",
+   "file": "weapons/w_arcane_ferryman_wand.png"
+  },
+  "w_arcane_dragontooth_staff": {
+   "kind": "weapons",
+   "name": "Dragontooth Staff",
+   "file": "weapons/w_arcane_dragontooth_staff.png"
+  },
+  "w_arcane_coldflame_wand": {
+   "kind": "weapons",
+   "name": "Coldflame Wand",
+   "file": "weapons/w_arcane_coldflame_wand.png"
+  },
+  "w_arcane_ashdrake_rod": {
+   "kind": "weapons",
+   "name": "Ash-Drake's Rod",
+   "file": "weapons/w_arcane_ashdrake_rod.png"
+  },
+  "w_arcane_scarwand": {
+   "kind": "weapons",
+   "name": "Scarwand",
+   "file": "weapons/w_arcane_scarwand.png"
+  },
+  "w_arcane_seam_staff": {
+   "kind": "weapons",
+   "name": "Staff of the Open Seam",
+   "file": "weapons/w_arcane_seam_staff.png"
+  },
+  "w_arcane_vestry_mace": {
+   "kind": "weapons",
+   "name": "Vestry Mace",
+   "file": "weapons/w_arcane_vestry_mace.png"
+  },
+  "w_arcane_almoners_mace": {
+   "kind": "weapons",
+   "name": "Almoner's Mace",
+   "file": "weapons/w_arcane_almoners_mace.png"
+  },
+  "w_arcane_bellfounder_mace": {
+   "kind": "weapons",
+   "name": "Bell-Founder's Mace",
+   "file": "weapons/w_arcane_bellfounder_mace.png"
+  },
+  "w_arcane_lamp_chased_mace": {
+   "kind": "weapons",
+   "name": "Lamp-Chased Mace",
+   "file": "weapons/w_arcane_lamp_chased_mace.png"
+  },
+  "w_arcane_rune_banded_mace": {
+   "kind": "weapons",
+   "name": "Rune-Banded Mace",
+   "file": "weapons/w_arcane_rune_banded_mace.png"
+  },
+  "w_arcane_dragontooth_mace": {
+   "kind": "weapons",
+   "name": "Dragontooth Mace",
+   "file": "weapons/w_arcane_dragontooth_mace.png"
+  },
+  "w_ranged_hunters_crossbow": {
+   "kind": "weapons",
+   "name": "Hunter's Crossbow",
+   "file": "weapons/w_ranged_hunters_crossbow.png"
+  },
+  "w_ranged_ford_stalker": {
+   "kind": "weapons",
+   "name": "Ford-Stalker's Crossbow",
+   "file": "weapons/w_ranged_ford_stalker.png"
+  },
+  "w_ranged_lookout_arbalest": {
+   "kind": "weapons",
+   "name": "Lookout's Light Arbalest",
+   "file": "weapons/w_ranged_lookout_arbalest.png"
+  },
+  "w_ranged_guild_arbalest": {
+   "kind": "weapons",
+   "name": "Guild Arbalest",
+   "file": "weapons/w_ranged_guild_arbalest.png"
+  },
+  "w_ranged_twin_stave": {
+   "kind": "weapons",
+   "name": "Twin-Staved Crossbow",
+   "file": "weapons/w_ranged_twin_stave.png"
+  },
+  "w_ranged_reedcutter": {
+   "kind": "weapons",
+   "name": "Reedcutter",
+   "file": "weapons/w_ranged_reedcutter.png"
+  },
+  "w_ranged_runed_arbalest": {
+   "kind": "weapons",
+   "name": "Runed Arbalest",
+   "file": "weapons/w_ranged_runed_arbalest.png"
+  },
+  "w_ranged_emberbolt": {
+   "kind": "weapons",
+   "name": "Emberbolt Crossbow",
+   "file": "weapons/w_ranged_emberbolt.png"
+  },
+  "w_ranged_warrens_thrum": {
+   "kind": "weapons",
+   "name": "Warren's Thrum",
+   "file": "weapons/w_ranged_warrens_thrum.png"
+  },
+  "w_ranged_ferryman_bow": {
+   "kind": "weapons",
+   "name": "Ferryman's Heavy Crossbow",
+   "file": "weapons/w_ranged_ferryman_bow.png"
+  },
+  "w_ranged_dragontooth_arbalest": {
+   "kind": "weapons",
+   "name": "Dragontooth Arbalest",
+   "file": "weapons/w_ranged_dragontooth_arbalest.png"
+  },
+  "w_ranged_wyrmstring": {
+   "kind": "weapons",
+   "name": "Wyrmstring",
+   "file": "weapons/w_ranged_wyrmstring.png"
+  },
+  "w_ranged_ashbolt_great": {
+   "kind": "weapons",
+   "name": "Ash-Bolt Greatbow",
+   "file": "weapons/w_ranged_ashbolt_great.png"
+  },
+  "w_ranged_scarbow": {
+   "kind": "weapons",
+   "name": "Scarbow",
+   "file": "weapons/w_ranged_scarbow.png"
+  },
+  "w_ranged_seamstring": {
+   "kind": "weapons",
+   "name": "Seamstring",
+   "file": "weapons/w_ranged_seamstring.png"
+  },
+  "w_open_walking_quarterstaff": {
+   "kind": "weapons",
+   "name": "Pilgrim's Quarterstaff",
+   "file": "weapons/w_open_walking_quarterstaff.png"
+  },
+  "w_open_hand_wraps": {
+   "kind": "weapons",
+   "name": "Road-Weathered Wraps",
+   "file": "weapons/w_open_hand_wraps.png"
+  },
+  "w_open_banded_staff": {
+   "kind": "weapons",
+   "name": "Banded Quarterstaff",
+   "file": "weapons/w_open_banded_staff.png"
+  },
+  "w_open_ferry_knuckles": {
+   "kind": "weapons",
+   "name": "Ferrywatch Knuckles",
+   "file": "weapons/w_open_ferry_knuckles.png"
+  },
+  "w_open_runed_wraps": {
+   "kind": "weapons",
+   "name": "Rune-Stitched Wraps",
+   "file": "weapons/w_open_runed_wraps.png"
+  },
+  "w_open_emberstaff": {
+   "kind": "weapons",
+   "name": "Emberstaff Quarterstaff",
+   "file": "weapons/w_open_emberstaff.png"
+  },
+  "w_open_dragontooth_staff_open": {
+   "kind": "weapons",
+   "name": "Dragontooth Quarterstaff",
+   "file": "weapons/w_open_dragontooth_staff_open.png"
+  },
+  "w_open_coldfist_wraps": {
+   "kind": "weapons",
+   "name": "Cold-White Wraps",
+   "file": "weapons/w_open_coldfist_wraps.png"
+  },
+  "w_open_scarstaff_open": {
+   "kind": "weapons",
+   "name": "Scar-Grown Quarterstaff",
+   "file": "weapons/w_open_scarstaff_open.png"
+  },
+  "w_kit_knight": {
+   "kind": "weapons",
+   "name": "Worn Arming Sword",
+   "file": "weapons/w_kit_knight.png"
+  },
+  "w_kit_warden": {
+   "kind": "weapons",
+   "name": "Gatekeeper's Hatchet",
+   "file": "weapons/w_kit_warden.png"
+  },
+  "w_kit_barbarian": {
+   "kind": "weapons",
+   "name": "Rough Wood-Axe",
+   "file": "weapons/w_kit_barbarian.png"
+  },
+  "w_kit_rogue": {
+   "kind": "weapons",
+   "name": "Pawn-Shop Shortknife",
+   "file": "weapons/w_kit_rogue.png"
+  },
+  "w_kit_duelist": {
+   "kind": "weapons",
+   "name": "Borrowed Rapier",
+   "file": "weapons/w_kit_duelist.png"
+  },
+  "w_kit_ranger": {
+   "kind": "weapons",
+   "name": "Hunting Crossbow",
+   "file": "weapons/w_kit_ranger.png"
+  },
+  "w_kit_mage": {
+   "kind": "weapons",
+   "name": "Ink-Stained Wand",
+   "file": "weapons/w_kit_mage.png"
+  },
+  "w_kit_sage": {
+   "kind": "weapons",
+   "name": "Pilgrim's Ash Staff",
+   "file": "weapons/w_kit_sage.png"
+  },
+  "w_kit_cleric": {
+   "kind": "weapons",
+   "name": "Parish Iron Mace",
+   "file": "weapons/w_kit_cleric.png"
+  },
+  "w_kit_paladin": {
+   "kind": "weapons",
+   "name": "Oath-Sworn Longsword",
+   "file": "weapons/w_kit_paladin.png"
+  },
+  "w_kit_necromancer": {
+   "kind": "weapons",
+   "name": "Grave-Wood Stick",
+   "file": "weapons/w_kit_necromancer.png"
+  },
+  "w_kit_monk": {
+   "kind": "weapons",
+   "name": "Plain Quarterstaff",
+   "file": "weapons/w_kit_monk.png"
+  },
+  "w_kit_druid": {
+   "kind": "weapons",
+   "name": "Hazel Gnarlstick",
+   "file": "weapons/w_kit_druid.png"
+  },
+  "w_kit_warlock": {
+   "kind": "weapons",
+   "name": "Pact-Scratched Wand",
+   "file": "weapons/w_kit_warlock.png"
+  },
+  "w_kit_bard": {
+   "kind": "weapons",
+   "name": "Stage Dagger",
+   "file": "weapons/w_kit_bard.png"
+  },
+  "a_reed_robe": {
+   "kind": "armour",
+   "name": "Reed-Cloth Robe",
+   "file": "armour/a_reed_robe.png"
+  },
+  "a_tanners_jerkin": {
+   "kind": "armour",
+   "name": "Tanner's Jerkin",
+   "file": "armour/a_tanners_jerkin.png"
+  },
+  "a_ford_leathers": {
+   "kind": "armour",
+   "name": "Ford Leathers",
+   "file": "armour/a_ford_leathers.png"
+  },
+  "a_padded_gambeson": {
+   "kind": "armour",
+   "name": "Padded Gambeson",
+   "file": "armour/a_padded_gambeson.png"
+  },
+  "a_guild_vestments": {
+   "kind": "armour",
+   "name": "Guild Vestments",
+   "file": "armour/a_guild_vestments.png"
+  },
+  "a_studded_brigandine": {
+   "kind": "armour",
+   "name": "Studded Brigandine",
+   "file": "armour/a_studded_brigandine.png"
+  },
+  "a_militia_hauberk": {
+   "kind": "armour",
+   "name": "Militia Hauberk",
+   "file": "armour/a_militia_hauberk.png"
+  },
+  "a_bellwright_mail": {
+   "kind": "armour",
+   "name": "Bellwright's Mail",
+   "file": "armour/a_bellwright_mail.png"
+  },
+  "a_runed_vestment": {
+   "kind": "armour",
+   "name": "Rune-Hemmed Vestment",
+   "file": "armour/a_runed_vestment.png"
+  },
+  "a_emberleather": {
+   "kind": "armour",
+   "name": "Emberleather Coat",
+   "file": "armour/a_emberleather.png"
+  },
+  "a_plate_of_the_wall": {
+   "kind": "armour",
+   "name": "Plate of the Wall",
+   "file": "armour/a_plate_of_the_wall.png"
+  },
+  "a_ferryman_plate": {
+   "kind": "armour",
+   "name": "Ferryman's Plate",
+   "file": "armour/a_ferryman_plate.png"
+  },
+  "a_dragonsilk_robe": {
+   "kind": "armour",
+   "name": "Dragonsilk Robe",
+   "file": "armour/a_dragonsilk_robe.png"
+  },
+  "a_wyrmhide_coat": {
+   "kind": "armour",
+   "name": "Wyrmhide Coat",
+   "file": "armour/a_wyrmhide_coat.png"
+  },
+  "a_warded_plate_a": {
+   "kind": "armour",
+   "name": "Wardplate of the Ash Gate",
+   "file": "armour/a_warded_plate_a.png"
+  },
+  "a_dragontooth_hauberk": {
+   "kind": "armour",
+   "name": "Dragontooth Hauberk",
+   "file": "armour/a_dragontooth_hauberk.png"
+  },
+  "a_scarwoven_hauberk": {
+   "kind": "armour",
+   "name": "Scarwoven Hauberk",
+   "file": "armour/a_scarwoven_hauberk.png"
+  },
+  "a_seamwoven_vestment": {
+   "kind": "armour",
+   "name": "Seamwoven Vestment",
+   "file": "armour/a_seamwoven_vestment.png"
+  },
+  "a_kit_knight": {
+   "kind": "armour",
+   "name": "Patched Gambeson",
+   "file": "armour/a_kit_knight.png"
+  },
+  "a_kit_warden": {
+   "kind": "armour",
+   "name": "Wall-Duty Jerkin",
+   "file": "armour/a_kit_warden.png"
+  },
+  "a_kit_barbarian": {
+   "kind": "armour",
+   "name": "Hide Scraps",
+   "file": "armour/a_kit_barbarian.png"
+  },
+  "a_kit_rogue": {
+   "kind": "armour",
+   "name": "Dark Wool Cloak and Tunic",
+   "file": "armour/a_kit_rogue.png"
+  },
+  "a_kit_duelist": {
+   "kind": "armour",
+   "name": "Fencing Shirt and Waistcoat",
+   "file": "armour/a_kit_duelist.png"
+  },
+  "a_kit_ranger": {
+   "kind": "armour",
+   "name": "Mossy Hunting Leathers",
+   "file": "armour/a_kit_ranger.png"
+  },
+  "a_kit_mage": {
+   "kind": "armour",
+   "name": "Apprentice's Threadbare Robe",
+   "file": "armour/a_kit_mage.png"
+  },
+  "a_kit_sage": {
+   "kind": "armour",
+   "name": "Scribe's Plain Habit",
+   "file": "armour/a_kit_sage.png"
+  },
+  "a_kit_cleric": {
+   "kind": "armour",
+   "name": "Parish Vestments",
+   "file": "armour/a_kit_cleric.png"
+  },
+  "a_kit_paladin": {
+   "kind": "armour",
+   "name": "Squire's Tabard and Padding",
+   "file": "armour/a_kit_paladin.png"
+  },
+  "a_kit_necromancer": {
+   "kind": "armour",
+   "name": "Black Mourning Robes",
+   "file": "armour/a_kit_necromancer.png"
+  },
+  "a_kit_monk": {
+   "kind": "armour",
+   "name": "Undyed Linen Wrap",
+   "file": "armour/a_kit_monk.png"
+  },
+  "a_kit_druid": {
+   "kind": "armour",
+   "name": "Bramble-Woven Cloak",
+   "file": "armour/a_kit_druid.png"
+  },
+  "a_kit_warlock": {
+   "kind": "armour",
+   "name": "Patchwork Cloak",
+   "file": "armour/a_kit_warlock.png"
+  },
+  "a_kit_bard": {
+   "kind": "armour",
+   "name": "Motley Jerkin",
+   "file": "armour/a_kit_bard.png"
+  }
+ }
+}

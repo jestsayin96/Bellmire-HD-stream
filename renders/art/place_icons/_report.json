@@ -1,0 +1,50 @@
+{
+ "bank": {
+  "name": "The Bank",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.3,
+  "span": 0.637,
+  "subject_frac": 0.276
+ },
+ "inn_room_t1": {
+  "name": "Room, tier 1",
+  "group": "places",
+  "rarity": "common",
+  "opaque": 0.205,
+  "span": 0.676,
+  "subject_frac": 0.177
+ },
+ "inn_room_t2": {
+  "name": "Room, tier 2",
+  "group": "places",
+  "rarity": "uncommon",
+  "opaque": 0.224,
+  "span": 0.672,
+  "subject_frac": 0.187
+ },
+ "inn_room_t3": {
+  "name": "Room, tier 3",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.275,
+  "span": 0.766,
+  "subject_frac": 0.222
+ },
+ "inn_room_t4": {
+  "name": "Room, tier 4",
+  "group": "places",
+  "rarity": "very rare",
+  "opaque": 0.287,
+  "span": 0.848,
+  "subject_frac": 0.285
+ },
+ "shadow_hall_sigil": {
+  "name": "Shadow Hall",
+  "group": "places",
+  "rarity": "rare",
+  "opaque": 0.284,
+  "span": 0.645,
+  "subject_frac": 0.193
+ }
+}

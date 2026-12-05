@@ -1,3 +1,9 @@
+## C-392 (CONTENT, 5 Dec 2026, ~14:20 CT) - craft_levels levels_alt4 and retreat_lines replies_alt (+20 entries)
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening. Picked craft_levels (no _alt4) and retreat_lines (replies had no alternate bank).
+**Added (lore_lines.json, additive):** craft_levels.levels_alt4 (10 ranks, same names as levels, new lines); retreat_lines.replies_alt (same 10 case keys and tokens {name} {gold} {n} {secs} as replies); top-level `_note_c392`.
+**Checks:** items, lore_lines, bosses, potions, drops all parse; every pre-existing key/value identical and in the same order; only craft_levels and retreat_lines gained one key each. No new data file. No _note key wired.
+**Code wiring implied:** none. Dead until wired, on purpose.
+
 ## C-389 (CONTENT, 5 Dec 2026, ~11:40 CT) - rally_lines _alt4 across the 8 remaining kinds (+26 lines)
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool from the dead-data 8. Picked rally_lines (only no_one had an _alt4).
 **Added (lore_lines.json, additive):** rally_lines call_alt4 (tier 1 and 2, 3 lines each), halfway_alt4, last_minute_alt4, fallen_alt4, lapsed_alt4, top_alt4, reward_alt4 (3 each), strike_alt4 (4). Same shape and tokens ({name} {hero} {gold}) as the _alt3 banks. No figures, no floor count.

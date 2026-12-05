@@ -1,3 +1,22 @@
+## D301 — D3 playtest harness scaffold (100/100) — 2026-12-04 23:25 CT
+
+scripts/qa/playtest_harness.gd: D3 playtest harness scaffold tests all 50
+hub_actions KINDS through the translate→decide→chat_line pipeline, offline
+(no Supabase). Two phases: Phase 1 static translate() — validates every
+KIND returns {line:}, {refuse:}, or bypass dict with correct keys. Phase 2
+full decide() — builds FakeTown with Roster/Economy/ChatCmd, fresh hero per
+KIND, verifies no SCRIPT ERROR and correct result shape (DONE for chat_line
+kinds, REFUSED for missing-node bypass kinds).
+
+Result: 100/100 PASS (50 translate + 50 decide), 0 SCRIPT ERROR.
+docs/PLAYTEST_REPORT.md generated with per-kind markdown table.
+
+FakeTown stub includes quest_accept() to handle quest_accept KIND dispatch
+(hub_actions.gd:343 calls town.quest_accept directly).
+
+Gates: parse 0 errors, offfloor 0 off-floor, twitch_parse OK 8,
+delve_test rc=0 0 errors. Townwalk timed out headless (known).
+
 ## TL-124 — 4 merges, pub 125 LIVE — 2026-12-04 21:58 CT
 
 Four merges to main:

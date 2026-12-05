@@ -1,3 +1,27 @@
+## D302 — S303/S306 Rally subsystem attach (production fix) — 2026-12-05 04:32 CT
+
+scripts/town.gd: 5-line Rally subsystem attach at lines 629-633, between
+training_ground and bets blocks. Follows the Bets/Retreat/ViewerShop/ShadowHall
+pattern already in _ready():
+
+    var _RallyScript = load("res://scripts/rally.gd")
+    rally = _RallyScript.new()
+    rally.name = "Rally"
+    add_child(rally)
+    rally.call_deferred("setup", self)
+
+Fixes production bug since S284: rally.gd (System 23, community boss rally)
+existed as a complete subsystem class but town.gd never instantiated it,
+so every rally_join/rally_leave action returned "The rally grounds are not
+open yet." The var rally: Node declaration at town.gd:383 was already present.
+
+Edit originally applied by S305 (03:16 CT) but bridge died before commit.
+S306 verified edit on disk, re-merged origin/main (TL-130 zero-merge), ran
+all gates.
+
+Gates: parse 0 errors, offfloor OK 0/2018, twitch_parse OK 8/8,
+delve_test OK 9001 frames. Townwalk timed out headless (known).
+
 ## D301 — D3 playtest harness scaffold (100/100) — 2026-12-04 23:25 CT
 
 scripts/qa/playtest_harness.gd: D3 playtest harness scaffold tests all 50
@@ -330,3 +354,6 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
     kind expires (no spam for multi-scaffold removals). 2 new vars, 2 new funcs,
     show_level and _process updated. +1339 bytes.
   - Parse: 0 errors. Town visual progression standing order item 4.
+
+## HUD firing 2026-12-05 02:52 -06:00 - STOOD DOWN
+WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item to pick up. Lock last line was IDLE 02:48 CT (QA tester); no Godot claim made, no code changes. Released/never held: lock untouched.

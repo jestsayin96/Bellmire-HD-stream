@@ -29655,3 +29655,9 @@ No web/ changes to publish.
 
 **Prompts changed:** 0. **Twitch tests:** 0. **Broken:** nothing new.
 
+
+## C-382 (5 Dec 2026, 04:3x CT) - thicken shadow_extras_lines
+**TAKE THIS NEXT gave:** content row, C-382: continue dead-data pool thickening. Picked shadow_extras_lines (thinnest per-key pools: jobs had 2-3 each). No engine wiring from this lane.
+**Added (lore_lines.json, additive, 27 lines):** shadow_extras_lines.duel.challenge_alt3/win_alt3/lose_alt3, confiscate.ok_alt3/caught_alt3, jobs.smuggling_alt3/sabotage_alt3/extortion_alt3/forgery_alt3, 3 lines each, same tokens as the base arrays ({name} {target} {gold}).
+**Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare, no original line removed); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If shadow_hall.gd is wired, it can pick from base + _alt/_alt2/_alt3 arrays.

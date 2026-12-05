@@ -38,8 +38,56 @@ const TYPES := [
 
 var town: Node
 
+# S300: notification_lines from data/lore_lines.json (C-359 content).
+var _lines: Dictionary = {}
+var _lines_alt: Dictionary = {}
+var _lines_tried := false
+
 func setup(t: Node) -> void:
 	town = t
+
+## S300: lazy-load notification_lines from lore_lines.json (C-359 content).
+## Template text for each notification type, plus alt pool (C-372).
+func _lines_ready() -> bool:
+	if not _lines.is_empty():
+		return true
+	if _lines_tried:
+		return false
+	_lines_tried = true
+	var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+	if f:
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			var nl = (d as Dictionary).get("notification_lines")
+			if nl is Dictionary:
+				var l = (nl as Dictionary).get("lines")
+				if l is Dictionary:
+					_lines = l as Dictionary
+				var la = (nl as Dictionary).get("lines_alt")
+				if la is Dictionary:
+					_lines_alt = la as Dictionary
+	return not _lines.is_empty()
+
+## S300: push a notification with a data-driven line from lore_lines.json.
+## Picks a random line from lines + lines_alt for the given type,
+## formats token placeholders ({name}, {item}, {gold}, {level}, etc.),
+## and pushes via push().
+func push_line(h: Dictionary, type: String, tokens: Dictionary = {}) -> void:
+	if not _lines_ready():
+		return
+	var pool: Array = []
+	var base = _lines.get(type, [])
+	if base is Array:
+		pool.append_array(base as Array)
+	var alt = _lines_alt.get(type, [])
+	if alt is Array:
+		pool.append_array(alt as Array)
+	if pool.is_empty():
+		return
+	var line: String = String(pool.pick_random())
+	for key in tokens:
+		line = line.replace("{%s}" % key, String(tokens[key]))
+	push(h, type, line)
 
 ## Push a notification for one hero (by hero dict).
 ## type must be one of TYPES; unknown types become "general".

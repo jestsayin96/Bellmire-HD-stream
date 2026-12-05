@@ -264,6 +264,17 @@ func _e3po(cat: String, sub := "") -> void:
     if n != null and n.has_method("_e3po_say"):
         n._e3po_say(cat, sub)
 
+## S300: push a notification line via the sibling Notifications node.
+## Same pattern as _e3po: a child of town reaches siblings via get_parent().
+## No-ops in the test harness where Roster is standalone.
+func _notify(h: Dictionary, type: String, tokens: Dictionary = {}) -> void:
+    var p := get_parent()
+    if p == null:
+        return
+    var n = p.get("notifications")
+    if n != null and n.has_method("push_line"):
+        n.push_line(h, type, tokens)
+
 # ----------------------------------------------------------------- lifecycle
 func fresh(user_id: String, display: String, cls := "", species := "") -> Dictionary:
     # D37: a returning viewer - uid was in the roster already and their old hero
@@ -785,6 +796,7 @@ func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> vo
         var s: String = STATS[rng.randi() % STATS.size()]
         h["stats"][s] = int(h["stats"][s]) + 1
         Sfx.play("level_up", -4.0)          # S2
+        _notify(h, "level_up", {"name": h["name"], "level": str(int(h["level"]))})  # S300
         announced.emit("%s reaches level %d (+1 %s)." % [h["name"], int(h["level"]), s],
             Color(0.95, 0.86, 0.45))
         # L48: a level-up that unlocks something SAYS so, by name and by what it does. A stat
@@ -1179,6 +1191,7 @@ func drop_bag(user_id: String, floor_no: int) -> Dictionary:
     h["potions"] = 0
     h["oil"] = 0
     bags.append(bag)
+    _notify(h, "death", {"name": h["name"]})                   # S300
     return bag
 
 ## S161: a bag's state for `who` right now: "owner" (theirs, inside the hour),

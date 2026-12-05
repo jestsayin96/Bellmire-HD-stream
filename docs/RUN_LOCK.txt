@@ -1,3 +1,4 @@
+RUNNING 2026-12-04T21:58:00-06:00 (team lead TL-124)
 ï»¿IDLE
 
 IDLE 2026-12-04T16:32:00-06:00 - S295 stood down, townwalk test too slow for headless mode on this machine (3+ min per 10 game-sec sample, needs 12 samples)
@@ -20,14 +21,16 @@ IDLE 2026-12-04T20:43:05-06:00 - QA tester: headless parse clean (0 SCRIPT ERROR
 RUNNING 2026-12-04T21:08:00-06:00 (game build)
 2026-12-04T21:29:59-06:00 | gamebuild-S299 | IDLE
 
-IDLE 2026-12-04T21:16:26-06:00 - TL-123: 4 merges, pub 124 (filename fix), WP synced all 7, dead data 11
+IDLE 2026-12-04T21:16:26 - TL-123: 4 merges, pub 124 (filename fix), WP synced all 7, dead data 11
 
-RUNNING 2026-12-04T21:58:00-06:00 (team lead TL-124)
-IDLE 2026-12-04T21:58:00-06:00 - TL-124: 4 merges, pub 125 (panel polish + count badges), WP synced all 7, dead data 11
+IDLE 2026-12-04T21:58:00 - TL-124: 4 merges, pub 125 (panel polish + count badges), WP synced all 7, dead data 11
 
 RUNNING 2026-12-04T22:10:03-06:00 (game build)
 2026-12-04T22:29:00-06:00 | gamebuild-S300 | IDLE
 
-RUNNING 2026-12-04T23:08:00-06:00 (game build)
+IDLE 2026-12-04T23:13:00-06:00 - TL-125: 4 merges (S300+C-377+docks+H138), pub 126 (64728ffc0), WP synced all 7, dead data 10
 
+RUNNING 2026-12-04T23:08:00-06:00 (game build)
 S301 IDLE 23:26 CT — D3 playtest harness committed & pushed (a653f11cd)
+
+RUNNING 2026-12-05T00:08:00-06:00 (game build)

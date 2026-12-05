@@ -1,24 +1,29 @@
-## D300 — notification_lines wired (5 event types) — 2026-12-04 22:28 CT
+## TL-124 — 4 merges, pub 125 LIVE — 2026-12-04 21:58 CT
 
-notifications.gd: lazy-load notification_lines block from lore_lines.json
-(C-359 lines + C-372 lines_alt). New _lines_ready() caches data on first call.
-New push_line(h, type, tokens) picks a random template, substitutes {name},
-{item}, {gold}, {level} tokens, and calls push().
+Four merges to main:
+- Laptop S299 (f1c8784e5): street_lantern_t1/t2/t3.glb mesh wiring in
+  growth.gd — replaced ~18 lines procedural geometry with PackedScene
+  instantiation from res://assets/props/street/street_lantern_t%d.glb.
+  Added _lantern_nodes, _lantern_tier, _LANTERN_GLB. show_level() now
+  calls _update_lantern_tier() on tier change. Also: lanterngen.py (258
+  lines), 13 renders, TOWN_STREET_LANTERN_LADDER.md.
+- Content C-376 (clean): _alt2 variant arrays for 12 thin dead-data pools
+  in lore_lines.json — no_one_alt2, house_alt2, no_winner_alt2, etc.
+  Pure additions under existing top-level keys; dead-data delta 0.
+- Art market-hall (clean): town_markethall_t1/t2/t3.glb (290K/463K/719K),
+  13 renders in renders/art/town/markethall_sig/, markethallgen.py (399
+  lines), TOWN_MARKET_HALL_LADDER.md.
+- Hub H137 (fdae2602e): panel polish — consolidated dark-mode CSS into
+  unified html.watch selectors for viewer-shops, reputation, starter,
+  gold-sinks panels. style.css?v=50. Count badges for Bets/Bounties/Events
+  tabs in app.js (nBets, nBounty, nEvents textContent). index.html cache
+  bust v=50 + badge spans.
 
-roster.gd: _notify() helper (get_parent() pattern matching _e3po); wired
-level_up and death events.
+Hub publish 125 LIVE (d8aa3d2e9, tree 8cb3bf3e24ac). Security gate PASS:
+innerHTML at 2 page-owned sites (lines 260/306), 0 dangerous patterns,
+1 CSP meta. Post-push verified: is-ancestor ✓, tree match ✓.
 
-bounty.gd: wired bounty_done and bounty_failed via town.notifications.push_line().
-
-errand.gd: wired errand_done via town.notifications.push_line() (captures errand
-name before _clear resets it).
-
-5 of 15 notification types now have live callers. Dead data drops from 11 to 10
-(notification_lines now has engine readers).
-
-Gates: headless parse 0 errors, twitch_parse 8/8 OK.
-Offfloor: test script has pre-existing parse error (Monster type not in scope);
-not related to S300 changes.
+Dead data unchanged at 11. 5 guards PASS.
 
 ## D298 — market_carts wired (last town_* dead-data key) — 2026-12-04 20:22 CT
 

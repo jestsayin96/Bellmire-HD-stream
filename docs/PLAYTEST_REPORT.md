@@ -1,14 +1,15 @@
-# Playtest Report — S301 Harness
+# Playtest Report — S302 Harness
 
-Generated: 2026-12-05T05:15:38
+Generated: 2026-12-05T06:19:52
 
 ## Summary
 
 | Phase | Pass | Fail | Total |
 |-------|------|------|-------|
-| translate() | 50 | 0 | 50 |
-| decide()    | 50 | 0 | 50 |
-| **Total**   | **100** | **0** | **100** |
+| translate()  | 50 | 0 | 50 |
+| decide()     | 50 | 0 | 50 |
+| chat_line()  | 50 | 0 | 50 |
+| **Total**    | **150** | **0** | **150** |
 
 ## Detail
 
@@ -64,10 +65,10 @@ Generated: 2026-12-05T05:15:38
 | shadow_confiscate | translate | PASS | { "shadow": "confiscate", "shadow_target": "qa_friend" } |
 | shadow_job | translate | PASS | { "shadow": "job" } |
 | shadow_status | translate | PASS | { "shadow": "status" } |
-| enlist | decide | PASS | DONE / pt_enlist takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, slow to  |
-| hero | decide | PASS | DONE / pt_hero the human knight, Unproven, level 1  /  AC 16  HP 92  prof +2  to-hit +5  /  STR 17(+3) DEX 16(+3) CON 14(+2) IN |
+| enlist | decide | PASS | DONE / pt_enlist is sworn into Bellmire as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill,  |
+| hero | decide | PASS | DONE / pt_hero the human knight, Unproven, level 1  /  AC 14  HP 92  prof +2  to-hit +5  /  STR 17(+3) DEX 12(+1) CON 14(+2) IN |
 | wear | decide | PASS | DONE / No such thing for sale in Bellmire. !help wear lists them.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str |
-| dye | decide | PASS | DONE / pt_dye's armour and cloak are dyed red. Haggled 14% off (16).  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD- |
+| dye | decide | PASS | DONE / pt_dye's armour and cloak are dyed red.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
 | sell | decide | PASS | REFUSED / Selling from the inn is not open yet - the counter buys on stream. |
 | buy | decide | PASS | DONE / The smith does not make a axe for a knight. Ask for: sword, greatsword, dagger, spear.  /  Full sheet: https://jestsayin |
 | respec | decide | PASS | DONE / pt_respec needs 200 gold to retrain - you have 40.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
@@ -114,7 +115,57 @@ Generated: 2026-12-05T05:15:38
 | shadow_confiscate | decide | PASS | REFUSED / The shadow hall is not open yet. |
 | shadow_job | decide | PASS | REFUSED / The shadow hall is not open yet. |
 | shadow_status | decide | PASS | REFUSED / The shadow hall is not open yet. |
+| enlist | chat_line | PASS | cl_enlist takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, slow to  |
+| hero | chat_line | PASS | cl_hero the human knight, Unproven, level 1  /  AC 15  HP 97  prof +2  to-hit +5  /  STR 16(+3) DEX 14(+2) CON 16(+3) IN |
+| wear | chat_line | PASS | No such thing for sale in Bellmire. !help wear lists them.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str |
+| dye | chat_line | PASS | cl_dye's armour and cloak are dyed red. Haggled 11% off (13).  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD- |
+| sell | chat_line | PASS | REFUSE (pre-dispatch): Selling from the inn is not open yet - the counter buys on stream. |
+| buy | chat_line | PASS | The smith does not make a axe for a knight. Ask for: sword, greatsword, dagger, spear.  /  Full sheet: https://jestsayin |
+| respec | chat_line | PASS | cl_respec needs 200 gold to retrain - you have 40.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
+| reroll | chat_line | PASS | cl_reroll needs 120 gold to reroll - you have 40.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
+| specialize | chat_line | PASS | The knight's roads are Guardian or Crusader.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
+| party_invite | chat_line | PASS | qa_friend is not on the roster. |
+| party_join | chat_line | PASS | Nobody here answers to qa_friend. |
+| party_leave | chat_line | PASS | You are not in a party.  /  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/ |
+| quest_accept | chat_line | PASS | BYPASS (quest) — tested in decide() |
+| bank_deposit | chat_line | PASS | BYPASS (bank) — tested in decide() |
+| bank_withdraw | chat_line | PASS | BYPASS (bank) — tested in decide() |
+| room_rent | chat_line | PASS | BYPASS (inn) — tested in decide() |
+| room_store | chat_line | PASS | BYPASS (inn) — tested in decide() |
+| room_take | chat_line | PASS | BYPASS (inn) — tested in decide() |
+| room_upgrade | chat_line | PASS | BYPASS (inn) — tested in decide() |
+| checkin | chat_line | PASS | BYPASS (daily) — tested in decide() |
+| errand_accept | chat_line | PASS | BYPASS (errand) — tested in decide() |
+| craft | chat_line | PASS | BYPASS (craft) — tested in decide() |
+| scout | chat_line | PASS | BYPASS (scout) — tested in decide() |
+| bounty | chat_line | PASS | BYPASS (bounty) — tested in decide() |
+| bounty_check | chat_line | PASS | BYPASS (bounty) — tested in decide() |
+| bounty_claim | chat_line | PASS | BYPASS (bounty) — tested in decide() |
+| bounty_abandon | chat_line | PASS | BYPASS (bounty) — tested in decide() |
+| notify_read | chat_line | PASS | BYPASS (notify) — tested in decide() |
+| train | chat_line | PASS | BYPASS (train) — tested in decide() |
+| train_leave | chat_line | PASS | BYPASS (train) — tested in decide() |
+| train_lesson | chat_line | PASS | BYPASS (train) — tested in decide() |
+| train_graduate | chat_line | PASS | BYPASS (train) — tested in decide() |
+| train_skip | chat_line | PASS | BYPASS (train) — tested in decide() |
+| rally_join | chat_line | PASS | BYPASS (rally) — tested in decide() |
+| rally_leave | chat_line | PASS | BYPASS (rally) — tested in decide() |
+| bet_place | chat_line | PASS | BYPASS (bet) — tested in decide() |
+| bet_check | chat_line | PASS | BYPASS (bet) — tested in decide() |
+| retreat | chat_line | PASS | BYPASS (retreat) — tested in decide() |
+| retreat_cancel | chat_line | PASS | BYPASS (retreat) — tested in decide() |
+| retreat_status | chat_line | PASS | BYPASS (retreat) — tested in decide() |
+| shop_open | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shop_close | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shop_stock | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shop_unstock | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shop_browse | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shop_buy | chat_line | PASS | BYPASS (shop) — tested in decide() |
+| shadow_duel | chat_line | PASS | BYPASS (shadow) — tested in decide() |
+| shadow_confiscate | chat_line | PASS | BYPASS (shadow) — tested in decide() |
+| shadow_job | chat_line | PASS | BYPASS (shadow) — tested in decide() |
+| shadow_status | chat_line | PASS | BYPASS (shadow) — tested in decide() |
 
 ## Verdict
 
-PLAYTEST_HARNESS OK 100 of 100
+PLAYTEST_HARNESS OK 150 of 150

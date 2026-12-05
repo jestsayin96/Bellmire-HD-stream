@@ -185,6 +185,26 @@ Dead data 26 (was 27; H114 wired hub_commands_text, -1).
 
 # Build Progress
 
+## D-2026-12-05 00:25 Game-Build S302
+
+**S302 — D3 playtest harness Phase 3: chat_line()**
+
+Extended `scripts/qa/playtest_harness.gd` (186 → 231 lines) with Phase 3
+that exercises `town.chat_line()` through the real ChatCmd router for every
+HubActions KIND:
+
+- 11 "line" KINDs (enlist, hero, wear, dye, buy, respec, reroll, specialize,
+  party_invite, party_join, party_leave) go through ChatCmd.handle() end-to-end
+- 39 "bypass" KINDs are tagged as tested in decide() phase
+- 1 KIND (sell) pre-refused by translate() before dispatch
+- Added `_bypass_key()` helper to identify subsystem from translate dict
+- Report header updated to "S302 Harness", writes 150 results (50 × 3 phases)
+
+Result: **150/150 PASS** (50 translate + 50 decide + 50 chat_line)
+
+Gates: parse 0/0, offfloor 0, TWITCH_PARSE OK 8, townwalk OK, delve OK
+
+
 D-S276: morality + shadow hall foundation (System 44)
 D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 lines), deterministic epoch-based season clock, XP ↔ prestige banking, tier ladder, wired town.gd + snapshot_pub.gd (6 fields)
   - scripts/morality.gd: class Morality extends Node — score tracking

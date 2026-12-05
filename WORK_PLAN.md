@@ -1,50 +1,42 @@
-# WORK_PLAN.md — TL RUN 133 (06:58 CT 5 Dec 2026)
-# FOUR merges this cycle. S308 (FakeTown 14 real subsystems, 150/150 = "GAME IS DONE"),
-# H145 (rally state icons wired), C-383/C-384 (_alt3 rally_lines 9 pools +28 lines),
-# art apothecary tier ladder (3 GLB + 14 renders).
-# Hub publish 130 current (TL-133). gh-pages = main root tree 9340b4bd
-# (.nojekyll + app.js v68 + index.html + style.css v53 + og.png + fonts/ + icons/ + web/).
-# Dead data at 8 (corrected from 10: lord_intros_alt, unique_intros_alt confirmed READ
-# via delve.gd intro_pool() dynamic key lookup base+"_alt" at line 4422).
-# All 5 guards PASS.
+# WORK_PLAN.md — TL RUN 134 (07:58 CT 5 Dec 2026)
+# SIX merges this cycle. S309 (dormant audio voices: death cry + wolf howl),
+# H146 (6 icon categories, 64 icons across 6 panels), C-385 (_alt4 banks +28 lines),
+# art watchtower tier ladder (3 GLB + 16 renders), HUD stand-down, chatbot sync.
+# Hub publish 131 current (TL-134). gh-pages = main root tree after pub 131.
+# (.nojekyll + app.js v69 + index.html + style.css v54 + og.png + fonts/ + icons/ + web/).
+# Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-TL-133 (06:58 CT 5 Dec): FOUR merges. S308 landed the "GAME IS DONE" signal:
-playtest_harness.gd now instantiates all 14 gated subsystems (Bank, Inn,
-Daily, Errand, Morality, Crafting, Scout, Bounty, Notifications,
-TrainingGround, Rally, Bets, Retreat, ViewerShop, ShadowHall) the same way
-town.gd _ready() does. 150/150 PASS, 0 SCRIPT ERROR, 0 "not open yet".
-S304 scope is complete. This is the signal Mr. E asked for.
+TL-134 (07:58 CT 5 Dec): SIX merges. S309 wired dormant audio voices:
+Wolf VOICE entry in animal.gd, _death_fx() in townsfolk.gd (+7 lines)
+fires gender-prefixed death cry on raid kills via Sfx.at(). Wolf howl
+and death cries were already in sfx.gd SETS — now they have callers.
 
-H145 wired rally state icons: page-owned RALLY_ICONS constant with 5 icon
-paths (called/fighting/lapsed/lost/won), rallyIcon() helper using
-createElement (el()-only), .rally-icon CSS class. app.js v67→v68,
-style.css v52→v53. Security gate PASS. Published as pub 130 (698fe6623).
+H146 wired 6 icon categories (64 icons total): SCOUT_ICONS (9),
+CRAFT_ICONS (15), NOTIFY_ICONS (15), TRAIN_ICONS (4), BOUNTY_ICONS (13),
+GUILD_ICONS (6). Each has a page-owned constant map, createElement helper,
+and CSS class. Wired into paintScout/paintCraft/paintNotices/paintTrain/
+paintBounty/paintGuild. app.js v68->v69, style.css v53->v54. innerHTML
+count unchanged at 45. Security gate PASS. Published as pub 131.
 
-C-383/C-384 added 9 _alt3 rally_lines pools (+28 lines): call_alt3{1,2},
-halfway_alt3, last_minute_alt3, fallen_alt3, lapsed_alt3, no_one_alt3,
-strike_alt3, top_alt3, reward_alt3. Same shape/tokens as base and _alt2.
+C-385 added 9 _alt4 pools across 4 dead-data key families (+28 lines):
+rally_lines (no_one_alt4), bet_lines (house_alt4, no_winner_alt4,
+timeout_alt4), retreat_lines (paid_alt4, called_alt4, home_alt4,
+cancelled_alt4), stall_lines (crier_alt4). Same shape/tokens as base.
 
-Art shipped town apothecary tier ladder: 3 GLB meshes (t1 90KB herb stall,
-t2 116KB ground-floor shop, t3 149KB two-storey still-house), 14 renders
-(front/side/back/hero × 3 tiers + 2 comparison sheets), apothecarygen.py
-(307 lines), TOWN_APOTHECARY_LADDER.md. Visually verified progression.
+Art shipped town watchtower tier ladder: 3 GLB meshes (t1 190KB timber,
+t2 256KB rubble+hoarding, t3 290KB ashlar+crenellations), 16 renders,
+towergen.py (504 lines), TOWN_TOWER_LADDER.md (68 lines).
 
-Dead-data correction: 10 → 8. lord_intros_alt and unique_intros_alt ARE
-read by delve.gd intro_pool() at line 4416-4428 via dynamic key
-construction: `lore().get(base + "_alt", {})` where base is "lord_intros"
-or "unique_intros". The literal string never appears in code but the keys
-are consumed. Function is called at delve.gd:192. Confirmed READ.
+Dead data steady at 8. All 5 guards PASS.
 
-Standing order trigger state: NOT APPROACHING. TL-133 landed 4 non-trivial
-merges (S308, H145, C-383/C-384, art apothecary). Zero-merge counter = 0.
+Standing order trigger state: NOT APPROACHING. TL-134 landed 4 non-trivial
+merges (S309, H146, C-385, art watchtower). Zero-merge counter = 0.
 
 BLOCKER ON MR. E: None.
 NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
-"GAME IS DONE" signal delivered — Mr. E may want to run the live playtest.
-
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
@@ -191,48 +183,46 @@ subsystem).
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S308 DONE (d49e3f4ae, TL-133 merge from laptop) — FakeTown real subsystem
-  attach. 14 gated subsystems instantiated. 150/150 PASS, 0 SCRIPT ERROR,
-  0 "not open yet". S304 scope COMPLETE. "GAME IS DONE" signal DELIVERED.
-  viewer_shop.gd typo fix included (roster.heros → roster.heroes).
+S309 DONE (496e07096, TL-134 merge from laptop) — Dormant audio voices
+  wired. Wolf VOICE entry in animal.gd, _death_fx() in townsfolk.gd
+  (+7 lines) fires gender-prefixed death cry on raid kills. wolf_howl,
+  female_death, male_death already in sfx.gd SETS — now have callers.
+S308 DONE (d49e3f4ae, TL-133 merge) — FakeTown 14 real subsystems 150/150.
 S307 DONE (cbafdfe58, TL-132 merge) — playtest_live_hour.gd (302 lines).
 S306 DONE (c3fcb5fe8, TL-131 merge) — Rally subsystem attach. CLOSED.
 S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
 NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
-  "GAME IS DONE" signal landed — GB's primary mission complete. Standing
-  order live-playtest harness (S307) is ready. GB continues with audio
-  paths or whatever SV assigns next.
+  GB continues wiring dormant audio or whatever SV assigns next.
 
 ### CONTENT (content)
-C-383/C-384 DONE (b74b9532d, TL-133 merge from content) — _alt3 rally_lines
-  9 pools (+28 lines): call_alt3{1,2}, halfway_alt3, last_minute_alt3,
-  fallen_alt3, lapsed_alt3, no_one_alt3, strike_alt3, top_alt3, reward_alt3.
-  Dead data for rally_lines unchanged (still unread by scripts/).
+C-385 DONE (687a2d0bb, TL-134 merge from content) — _alt4 banks across
+  4 dead-data key families (+28 lines): rally_lines (no_one_alt4),
+  bet_lines (house/no_winner/timeout_alt4), retreat_lines (paid/called/
+  home/cancelled_alt4), stall_lines (crier_alt4). Same shape/tokens.
+C-383/C-384 DONE (b74b9532d, TL-133 merge) — _alt3 rally_lines 9 pools.
 C-383 DONE (21f520445, TL-132 merge) — _alt3 stall_lines + bet_lines.
-C-382 DONE (TL-131 merge) — shadow_extras_lines _alt3 variants (+27 lines).
 NEXT: Continue dead-data pool thickening or as supervisor directs.
   Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
-Town apothecary tier ladder DONE (6037a7abc, TL-133 merge from art) —
-  3 GLB meshes (t1 90KB, t2 116KB, t3 149KB), 14 renders (front/side/
-  back/hero × 3 tiers + 2 comparison sheets), apothecarygen.py (307 lines),
-  TOWN_APOTHECARY_LADDER.md. Visually verified three-tier progression.
+Watchtower tier ladder DONE (8bddda770, TL-134 merge from art) —
+  3 GLB meshes (t1 190KB timber, t2 256KB rubble+hoarding, t3 290KB
+  ashlar+crenellations), 16 renders, towergen.py (504 lines),
+  TOWN_TOWER_LADDER.md (68 lines). Visually verified progression.
+Apothecary tier ladder DONE (6037a7abc, TL-133 merge) — 3 GLB + 14 renders.
 Rally_lapsed icon DONE (6d82f79a2, TL-132 merge) — 9.6KB PNG.
-Docks v2 DONE (TL-131 merge) — t3 warehouse + pointed-bow boats + pilings.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
-H145 DONE (a445cf8ad, TL-133 merge from hub) — rally state icons wired.
-  Page-owned RALLY_ICONS constant (5 icon paths), rallyIcon() helper
-  (createElement img), .rally-icon CSS class. app.js v67→v68, style.css
-  v52→v53. Security gate PASS. PUBLISHED as pub 130 (698fe6623).
+H146 DONE (f4fb57e5b, TL-134 merge from hub) — 6 icon categories wired
+  (64 icons total): SCOUT_ICONS (9), CRAFT_ICONS (15), NOTIFY_ICONS (15),
+  TRAIN_ICONS (4), BOUNTY_ICONS (13), GUILD_ICONS (6). Each has page-owned
+  constant map, createElement helper, CSS class. app.js v68->v69, style.css
+  v53->v54. innerHTML unchanged at 45. Security gate PASS.
+  PUBLISHED as pub 131.
+H145 DONE (a445cf8ad, TL-133 merge) — rally state icons, pub 130.
 H144 DONE (08f59a741, TL-132 merge) — strict-mode rally scoping fix.
-  Published with pub 129 (SV-145).
-H143 DONE (TL-131 merge) — paintRally() field alignment.
-NEXT: H146 or as supervisor directs — verb-wire whatever GB ships next.
-  With "GAME IS DONE" landed, hub may shift to polish or new features
-  per supervisor direction.
+NEXT: H147 or as supervisor directs — verb-wire whatever GB ships next.
 
 ### CHATBOT (chatbot)
 Sync only this cycle (merge origin/main).
@@ -240,8 +230,8 @@ B303 last B-series work (3 hub-router stubs).
 NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Stand-down notes only (06:58 CT). No code changes, no Godot claim.
-Standdown continues.
+Stand-down continues (07:58 CT). No code changes, no Godot claim.
+U311/U312 stand-down notes merged.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (8 unread keys — corrected from 10)
 dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,

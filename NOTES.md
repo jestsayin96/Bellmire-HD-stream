@@ -2895,3 +2895,42 @@ using the C-342 pre-staged text dictionaries from lore_lines.json.
 **Text dicts wired**
 - hub_daily_text: 35 keys (title, sign_in, intro, button, done_today, ready, streak, streak_one, streak_none, best, total, last, next_reset, checkin_ok, checkin_first, checkin_again, streak_kept, streak_broken, streak_broken_best, reward, reward_gold, reward_none, milestone, milestone_next, week_row, day_done, day_missed, day_today, day_ahead, err_busy, err_signin, pending, history, history_empty, unpublished, aria_streak)
 - hub_scout_text: 34 keys (title, sign_in, intro, button, ready, away, away_for, back, none, report, report_empty, heading, found, found_nothing, saw, saw_nothing, danger_low, danger_mid, danger_high, safe_route, traps, tracks, sent_ok, return_ok, lost, cooldown, err_busy, err_out, err_signin, pending, history, history_empty, unpublished, aria_report)
+
+---
+
+## H141 — STOOD DOWN (5 Dec 2026, 01:55 UTC)
+
+**Assignment**: SV-140 ADDENDA dismissed H141 (KIND coverage audit) — the hub
+already renders every kind through STATUS_TXT[r.status] + r.result at ≥8
+paint sites, and the Rally panel (app.js:8706-8738) has its own paintRally()
+with empty-state text. No kind goes unrendered.
+
+**No new verbs to wire**: S303 (Rally real attach) has not shipped from the
+game-build lane. S304 (FakeTown real subsystem attach) is queued but not
+started. The hub has nothing new to consume.
+
+**Visual audit (7 screenshots reviewed)**:
+- ?state=empty — PASS (error banner, error card, Suggestion Box all correct)
+- ?state=fail — PASS (test-mode banner text, layout intact)
+- ?state=stale — PASS (offline banner, correct empty state)
+- ?mock=crowd (Heroes tab) — PASS (tab highlighted, Welcome card, 3 CTAs)
+- ?mock=chronicle (Chronicle tab) — PASS (tab highlighted, correct layout)
+- ?mock=rally (Rally tab) — PASS (tab highlighted, Rally header visible)
+- ?mock=jobs (Jobs tab) — PASS (tab highlighted, Town Jobs header visible)
+
+No visual bugs, no misalignment, no style breakage across any state.
+
+**Security check**:
+- innerHTML: only lines 260, 306 (page-owned strings, not snapshot data) — PASS
+- No eval/new Function/document.write/insertAdjacentHTML/outerHTML — PASS
+- CSP meta intact — PASS
+- No TODO/FIXME/HACK — PASS
+- el() used for all snapshot DOM — PASS
+
+**Code stats**: app.js v64 (969,549 bytes), style.css v51 (244,483 bytes),
+index.html (65,464 bytes). Cache-bust versions unchanged.
+
+**Dead data**: 10 unread keys (unchanged from H140).
+
+**Result**: No code changes. Notes-only commit. Hub is clean and waiting for
+the next game-build verb (S303 Rally attach or S304 FakeTown subsystems).

@@ -255,3 +255,6 @@ D-S277 | 2026-12-03 | seasons & prestige (System 30) foundation: season.gd (104 
 
 ## HUD firing 2026-12-05 02:52 -06:00 - STOOD DOWN
 WORK_PLAN TAKE THIS NEXT row 8: "HUD - standdown continues (U309)". No HUD item to pick up. Lock last line was IDLE 02:48 CT (QA tester); no Godot claim made, no code changes. Released/never held: lock untouched.
+
+## HUD firing 2026-12-05 05:52 -06:00 - STOOD DOWN
+WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor directs." No HUD item handed out; nothing outside my seven files taken. Lock last line IDLE 05:20:40-06:00 (S307); no Godot claim made, no code changes. Lock untouched. Town level/progression display not started: no row authorizes it and the row says stand down.

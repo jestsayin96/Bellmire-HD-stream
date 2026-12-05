@@ -205,8 +205,9 @@ S306 DONE (TL-131 merge) — Rally subsystem attach. CLOSED.
 NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
 
 ### CONTENT (content)
-C-391 DONE (TL-140 merge from content) — scout_regions _alt4 (+48 lines)
-  and craft_levels _alt3 (+77 lines) banks. +125 lines lore_lines.json.
+C-392 DONE (TL-141 merge from content) — craft_levels levels_alt4 (10
+  ranks) + retreat_lines replies_alt (10 reply strings). +63 lore_lines.json.
+C-391 DONE (TL-140 merge) — scout_regions _alt4 + craft_levels _alt3.
 C-390 DONE (TL-139 merge) — scout_regions _alt3 banks.
 C-389 DONE (TL-138 merge) — rally_lines _alt4 banks.
 C-388 DONE (TL-137 merge) — dye_flavour._alt +30, shadow_extras _alt4.
@@ -214,18 +215,19 @@ NEXT: Continue dead-data pool thickening or as supervisor directs.
   Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
-Town survey addendum 2 DONE (TL-140 merge from art) — weak-growth flags
-  (markethall/bank/bathhouse) checked by eye. Not defects. No mesh changes.
+Rally Grounds tier ladder DONE (TL-141 merge from art) — 3 GLBs
+  (town_rally_t1/t2/t3), 20 renders, rallygen.py. First mesh for System 23.
+Town survey addendum 2 DONE (TL-140 merge) — weak-growth flags checked.
 Town survey addendum 1 DONE (TL-139 merge) — house t2/t3 grey resolved.
 Town survey DONE (TL-138 merge) — 40/40 GREEN.
-NEXT: Survey complete, all flags resolved. Next as supervisor directs.
+NEXT: Retreat, Shadow Hall or Training Ground tier ladder, or as supervisor directs.
 
 ### HUB (hub)
-H152 DONE (TL-140 merge from hub) — CHRONICLE_ICONS (6) + POTION_ICONS
-  (232). chronicleIcon() + potionIcon() createElement helpers. Wired into
-  renderState, satchelBlock, heroSheet, myEquipment, Room. app.js v74->v75,
-  style.css v59->v60. innerHTML unchanged at 45. Security gate PASS.
-  PUBLISH 137 READY — commit acb0ecaf7, gh-pages push blocked by auto mode.
+H153 DONE (TL-141 merge from hub) — MORALITY_ICONS (5) + SPECIALIZE_ICONS
+  (8) + STARTER_ICONS (8). moralityIcon(), specializeIcon(), starterIcon()
+  createElement helpers. app.js 24 ins 15 del. innerHTML unchanged at 45.
+  Security gate PASS. Pub 137 still UNPUSHED (acb0ecaf7, auto mode blocks).
+H152 DONE (TL-140 merge) — CHRONICLE_ICONS (6) + POTION_ICONS (232).
 H151 DONE (TL-139 merge) — WEAPON_ICONS 47, pub 136.
 H150 DONE (TL-138 merge) — ARMOUR_ICONS 10, pub 135.
 NEXT: Hub icon wiring or as supervisor directs.

@@ -1,4 +1,216 @@
+## H152 — Chronicle tier icons (6) + Potion icons (232) wired
+**Date:** 2026-12-05  
+**Cache:** app.js v75, style.css v60
+
+### What changed
+- **CHRONICLE_ICONS** (6 entries): town_t1, town_t1_sm, town_t2, town_t2_sm, town_t3, town_t3_sm
+  - `chronicleIcon(key)` helper — createElement("img"), page-constant paths only
+  - Wired into renderState() tier ladder: each rung gets an era icon (_sm variant), era derived from rung position (thirds of N tiers → era 1/2/3)
+- **POTION_ICONS** (232 entries): abbots_last_mercy through wyrmwake_cup
+  - `potionIcon(name)` helper — createElement("img"), page-constant paths only
+  - Wired into 5 display points:
+    1. satchelBlock — potion items show PNG art next to SVG glyph
+    2. heroSheet carry — brew chip gets potion art when h.brews is set
+    3. myEquipment carry — same pattern
+    4. Room tab satchel items — potion items get PNG art
+    5. Room tab vault items — potion items get PNG art
+- **CSS:** .chronicle-icon (24×24, margin-right 4px, border-radius 2px), .potion-icon (20×20, margin-left 4px, border-radius 2px)
+- **Files added:** web/icons/chronicle/ (6 PNGs), web/icons/potions/ (232 PNGs)
+
+### Security
+- innerHTML count: 45 (unchanged — 2 actual, 43 comment annotations)
+- CSP meta: unchanged
+- All icon src values are page-owned constant paths (web/icons/*.png), never snapshot fields
+- All DOM through createElement/el()/textContent — no innerHTML for any icon
+- No snapshot field used as URL/src/href/style
+- Honest states: no changes to mock/state/fail paths
+
+### Dead data
+8 keys: dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines, shadow_extras_lines
+
+# H151 — 47 weapon art icons wired into equipment display
+
+**Agent**: Hub Build
+**Timestamp**: 05 Dec 2026, ~17:30 CT
+**Branch**: hub
+
+## What changed
+
+Wired 47 weapon art icons (web/icons/weapons/w_*.png) into both equipment display
+panels: heroSheet (character sheet gear-by-slot) and myEquipment (Room tab). When
+a hero's weapon-slot name matches one of 47 known weapons, the weapon art icon
+(20x20, lazy-loaded) appears alongside the slot entry. Follows the H150 armour
+icon pattern exactly.
+
+### Files touched
+
+| File | Change |
+|------|--------|
+| app.js | v73->v74. Added WEAPON_ICONS constant map (47 entries), weaponArtIcon(name) helper (createElement, page-owned src), wired into heroSheet and myEquipment weapon-slot loops |
+| style.css | v58->v59. Added .weapon-icon CSS class |
+| index.html | Cache-bust bumps: app.js?v=74, style.css?v=59 |
+| NOTES.md | H151 entry prepended |
+
+### Icons wired (47)
+
+**Arcane (12)**: ashen_staff, bell_founder_s_mace, dragontooth_mace, dragontooth_staff,
+emberwand, hazel_wand, lamp_chased_mace, reed_singer_s_wand, rune_banded_mace,
+rune_wrapped_staff, shepherd_s_staff, vestry_mace
+
+**Axe (9)**: bearded_greataxe, bell_yard_greataxe, dragontooth_axe, emberhaft,
+lamp_etched_greataxe, millstone_axe, rune_cut_hewer, woodsman_s_hatchet,
+woodyard_greataxe
+
+**Blade (15)**: bellsteel_knife, chandler_s_wick_knife, emberline_sword,
+fishwife_s_knife, guild_stamped_dagger, guild_marked_longsword, heron_folded_blade,
+ironmonger_s_blade, lamp_etched_dagger, lamplit_runeblade, militia_sabre,
+ropecutter_s_knife, sunderfang, wyrmfang_longsword
+
+**Open (5)**: banded_quarterstaff, dragontooth_quarterstaff, ferrywatch_knuckles,
+rune_stitched_wraps, pilgrim_s_quarterstaff
+
+**Ranged (7)**: dragontooth_arbalest, emberbolt_crossbow, guild_arbalest,
+hunter_s_crossbow, reedcutter, runed_arbalest, twin_staved_crossbow
+
+### How it works
+1. Snapshot weapon name normalised: lowercase, non-alphanumeric -> underscore
+2. Key checked against page-owned WEAPON_ICONS constant map (whitelist)
+3. Only whitelisted page-constant paths used as img.src (security invariant #2)
+4. img element built with createElement (security invariant #1)
+5. Triggered by slot source "w" (weapon slot) in heroSheet and myEquipment
+
+### Security
+- innerHTML count unchanged at 45 (verified by grep)
+- All new img.src values are page-owned constants, never snapshot data
+- CSP meta tag preserved
+- Pattern identical to H150 armour icons
+
+---
+
+# H150 — 10 armour art icons wired into equipment display
+
+**Agent**: Hub Build
+**Timestamp**: 05 Dec 2026, ~16:30 CT
+**Branch**: hub
+
+## What changed
+
+Wired 10 armour art icons (web/icons/armour/a_*.png) into both equipment display
+panels: heroSheet (character sheet gear-by-slot) and myEquipment (Room tab). When
+a hero's body-slot armour name matches one of 10 known pieces, the armour art icon
+(20x20, lazy-loaded) appears alongside the slot entry.
+
+### Files touched
+
+| File | Change |
+|------|--------|
+| app.js | v72->v73. Added ARMOUR_ICONS constant map (10 entries), armourIcon(name) helper (createElement, page-owned src), wired into heroSheet and myEquipment body-slot loops |
+| style.css | v57->v58. Added .armour-icon CSS class |
+| index.html | Cache-bust bumps: app.js?v=73, style.css?v=58 |
+| NOTES.md | H150 entry prepended |
+
+### Icons wired (10)
+emberleather_coat, guild_vestments, militia_hauberk, padded_gambeson,
+plate_of_the_wall, reed_cloth_robe, rune_hemmed_vestment, tanner_s_jerkin,
+wardplate_of_the_ash_gate, wyrmhide_coat
+
+### How it works
+1. Snapshot armour name normalised: lowercase, non-alphanumeric -> underscore
+2. Key checked against page-owned ARMOUR_ICONS constant map (whitelist)
+3. Match -> createElement("img") with src from constant map, appended to slot cell
+4. No match -> no icon shown, text-only display (graceful degradation)
+
+### Wiring points (2)
+- heroSheet() gear-by-slot loop: body slot (src==="a") after cell.append(tx)
+- myEquipment() gear slot loop: same pattern, Room tab equipment display
+
+---
+
 # Research notes for the hub's phase-1 elevation
+
+## H149 — Crafting material art icons (17 icons)
+
+**What changed**
+- Added MATERIAL_ICONS constant map (17 entries: bell_bronze, bellsteel_bar, bone_shard, dragon_tooth, ember_coal, guild_steel_ingot, hazel_heartwood, iron_ore, lamp_glass, linen_thread, reed_bundle, rune_slate, tanned_hide, timber, waxed_cord, wool_cloth, wyrm_scale)
+- Added materialIcon(key) helper: looks up page-owned map, returns createElement("img") or null
+- Wired into paintCraft material list: each recipe material row now shows its matching icon (20x20, lazy-loaded)
+- Key normalization: m.name from snapshot lowercased + non-alphanumeric stripped -> lookup against MATERIAL_ICONS whitelist. No match = no icon (graceful fallback)
+- Added CSS: .material-icon (vertical-align, margin, opacity), .craft-mat-row (flex alignment)
+- Bumped cache: app.js v71->v72, style.css v56->v57
+
+**Security**
+- innerHTML count: 2 actual assignments (lines 260, 306) — both page-owned, unchanged
+- 43 comment references to innerHTML (security annotations) — unchanged
+- All new DOM through createElement + el() — no innerHTML for any icon
+- Icon src comes ONLY from page-owned MATERIAL_ICONS constant — snapshot m.name used only as whitelist lookup key, never as URL/src/href/style
+- CSP meta unchanged
+- No new CSP origin
+
+**Files touched**
+- app.js: v71->v72 (MATERIAL_ICONS map + materialIcon() at line 8679-8681, craft material forEach wiring at line 8731-8732)
+- style.css: v56->v57 (2 CSS rules at line 2988-2990)
+- index.html: cache bust bumps only (app.js?v=72, style.css?v=57)
+## H148 — Icon wiring: dropbag, prestige, shadow, deeds (4 categories, 40 icons)
+
+**What changed**
+- Added 4 icon constant maps: DROPBAG_ICONS (7 icons), PRESTIGE_ICONS (5), SHADOW_ICONS (12), DEED_ICONS (16)
+- Added 4 icon helper functions: dropbagIcon(), prestigeIcon(), shadowIcon(), deedIcon()
+- Added 4 CSS classes: .dropbag-icon, .prestige-icon, .shadow-icon, .deed-icon
+- Wired icons into paintDropbag: status icon (fresh/open/gone) on user's bag + each floor bag row
+- Wired icons into paintPrestige: rank tier icon (newcomer/proven/veteran/elite/legend) in YOUR MARK section
+- Wired icons into paintShadow: hall level icon (hall_1/2/3), job type icons on dark board, cells icon in jail section
+- Wired icons into paintDeeds: specific deed icon per deed name (16 named deeds), earned/locked fallback, recent deeds
+- Bumped cache: app.js v70→v71, style.css v55→v56
+
+**Security**
+- innerHTML count: 45 (unchanged)
+- All new DOM through el() + createElement — no innerHTML for any icon
+- Icon paths are page-owned constants — no snapshot value used as src
+- CSP meta unchanged
+
+**Files touched**
+- app.js: v70→v71 (4 icon maps, 4 helpers, 8 insertion points across 4 paint functions)
+- style.css: v55→v56 (5 CSS rules added)
+- index.html: cache bust bumps only
+
+## H147 — Six more icon categories wired (26 icons across 6 panels)
+- Added 6 ICON maps + 6 helper functions:
+  - DAILY_ICONS (4 icons) — streak, done, ready, missed status icons
+  - DICE_ICONS (4 icons) — win/lose/tie result icons + stake icon
+  - FALLEN_ICONS (2 icons) — memorial stone per grave, empty tombstone on empty state
+  - LORE_ICONS (8 icons) — book on title, turn icon per known entry, empty on no-entries
+  - RETREAT_ICONS (4 icons) — horn (ready), rout (cooldown), safe (not in scar), rearguard (party)
+  - SHOP_ICONS (4 icons) — open/closed per stall row, sold on sold items, open/closed on viewer stall
+- Wired into paint functions:
+  - paintDaily(): streak icon on streak line, done/ready icon on status line
+  - paintDiceTable(): stake icon on limits, win/lose/tie on throw results + viewer outcome
+  - renderFallen(): stone icon on each memorial card head, empty icon on empty state
+  - paintEncyclopedia(): book icon on title, turn icon per known entry, empty on no-entries
+  - paintRetreat(): horn/rout/safe per status, rearguard on party retreat
+  - paintViewershop(): open/closed per stall + viewer stall, sold on sold items
+- CSS: 6 new icon class rules (.daily-icon, .dice-icon, .fallen-icon, .lore-icon, .retreat-icon, .shop-icon)
+- Cache bust: app.js v=69→v=70, style.css v=54→v=55
+- Security: all img.src from page-owned ICON constants (never snapshot text). innerHTML count unchanged (45). CSP unchanged. el()-only DOM throughout. No snapshot value used as URL/src/href/style.
+- Note: icons display only when snapshot data includes matching keys. Until game-build ships those fields, icon helpers return null and nothing is appended — no visual change, no error.
+
+## H146 — Six icon categories wired (64 icons across 6 panels)
+- Added 6 ICON maps + 7 helper functions (including craftLevelIcon):
+  - SCOUT_ICONS (9 icons) — scout location art in scout report cards
+  - CRAFT_ICONS (15 icons) — smithy level badges + recipe type icons
+  - NOTIFY_ICONS (15 icons) — notice type icons in notification list
+  - TRAIN_ICONS (4 icons) — lesson progress + graduation icons
+  - BOUNTY_ICONS (13 icons) — bounty type badges in bounty board rows
+  - GUILD_ICONS (6 icons) — rank icons for guild members + vault state
+- Wired into paint functions:
+  - paintScout(): location icon from scout report heading key
+  - paintCraft(): level icon next to smithy level, recipe type icon per row
+  - paintNotices(): type icon per notice (falls back to "general")
+  - paintTrain(): lesson icon per lesson row (done vs skipped), graduated icon
+  - paintBounty(): bounty type icon per bounty board row
+  - paintGuild(): rank icon per member row, vault empty/full icon, viewer's own rank icon
+- CSS: 6 new icon class rules (.scout-icon, .craft-icon, .notify-icon, .train-icon, .bounty-icon, .guild-icon) following .rally-icon/.errand-icon pattern
+- Security: all img.src from page-owned ICON constants (never snapshot text). innerHTML count unchanged (45 — all comments or 2 legacy page-owned sites). CSP unchanged. el()-only DOM throughout. No snapshot value used as URL/src/href/style.
+- Note: icons display only when snapshot data includes the matching key (bounty_type, craft_type, notify_type, scout heading, training done, guild rank). Until game-build ships those fields, the icon helpers return null and nothing is appended — no visual change, no error.
 
 ## H145 — Rally state icons wired (5 icons)
 - Added RALLY_ICONS map: called, fighting, lapsed, lost, won → web/icons/places/rally_*.png

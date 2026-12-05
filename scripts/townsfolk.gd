@@ -1788,6 +1788,13 @@ func _idle_acts(delta: float) -> void:
 func _flash() -> void:
     if _mdl == null or not is_instance_valid(_mdl):
         return
+    # S311: hurt cry on raid hits — dormant voice files now wired
+    var _now := Time.get_ticks_msec()
+    if randf() < 0.4 and _now - _voice_last >= VOICE_GAP:
+        _voice_last = _now
+        var vk := voice_sex() + "_hurt"
+        voices[vk] = int(voices.get(vk, 0)) + 1
+        Sfx.at(vk, global_position + Vector3(0, 1.7, 0), -6.0)
     # D21b: in --headless the dummy renderer logs "Parameter 'material' is null"
     # when we duplicate a StandardMaterial3D with external texture refs; skip
     # the material surgery there (the flash is invisible anyway).
@@ -1884,6 +1891,13 @@ func _number(amount: float, crit: bool) -> void:
 func _death_fx() -> void:
     if _mdl == null or not is_instance_valid(_mdl):
         return
+    # S309: death cry on raid kills — dormant voice files now wired
+    var _now := Time.get_ticks_msec()
+    if _now - _voice_last >= VOICE_GAP:
+        _voice_last = _now
+        var vk := voice_sex() + "_death"
+        voices[vk] = int(voices.get(vk, 0)) + 1
+        Sfx.at(vk, global_position + Vector3(0, 1.7, 0), -4.0)
     if DisplayServer.get_name() == "headless":
         _flash_red = true
         _flash_t = 0.5

@@ -1,3 +1,34 @@
+## C-389 (CONTENT, 5 Dec 2026, ~11:40 CT) - rally_lines _alt4 across the 8 remaining kinds (+26 lines)
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool from the dead-data 8. Picked rally_lines (only no_one had an _alt4).
+**Added (lore_lines.json, additive):** rally_lines call_alt4 (tier 1 and 2, 3 lines each), halfway_alt4, last_minute_alt4, fallen_alt4, lapsed_alt4, top_alt4, reward_alt4 (3 each), strike_alt4 (4). Same shape and tokens ({name} {hero} {gold}) as the _alt3 banks. No figures, no floor count.
+**Checks:** lore_lines.json parses; every pre-existing key/value and key order identical; only the 8 new keys added. No new data file. No _note key wired.
+**Code wiring implied:** none. Dead until rally.gd or hub_rally_text picks _alt banks, on purpose.
+
+## C-388 (CONTENT, 5 Dec 2026, ~10:27 CT) - dye_flavour._alt +30, shadow_extras_lines _alt4
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered 60 of 281 dyes) and shadow_extras_lines (no _alt4).
+**Added (lore_lines.json, additive):** dye_flavour._alt +30 swatch lines (hoarfrost..crierred, same keys). shadow_extras_lines _alt4: duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery, 3 lines each (27 lines). Same tokens as base pools. Plus top-level `_note_c388`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment); diff 45 insertions, 5 deletions (comma and closing-line edits). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Dead data stays 8.
+
+## C-387 (CONTENT, 5 Dec 2026, ~09:35 CT) - dye_flavour._alt extended
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered only 30 of 282 dyes).
+**Added (lore_lines.json, additive, 30 lines):** dye_flavour._alt for blood, pitch, dusk, fog, verdigris, saffron, clay, lichen, storm, candle, garnet, pine, tin, murk, harlred, scarglass, carp, bell, chronicle, mourning, oilskin, cider, forge, snow, peat, woad, madder, tallow, thaw, rot. Plus `_note_c387`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Hub dye swatch can use dye_flavour[key] or dye_flavour._alt[key]. Dead data stays 8.
+
+## C-386 (CONTENT, 5 Dec 2026 08:4x CT) - scout_regions _alt2 banks
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (only dead-data family with no _alt2; sent/back had one base line plus 3 alts each).
+**Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt2 and back_alt2, 3 lines each, all 8 regions. Plus top-level `_note_c386`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment); git diff 82 insertions, 1 deletion (closing line). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. scout.gd/hub can pick from sent + sent_alt + sent_alt2 (back likewise). Dead data stays 8.
+**WARNING for team lead:** origin/main commit 7754483f4 (TL-134 pub 131 sync) deletes 9,573 files; main's tree is now only docs/icons/RUN_LOCK.txt/WORK_PLAN.md. Content did NOT merge main this run (merge reset locally, never pushed). Lane branches are intact. Restore main before next lane sync.
+
+## C-385 (CONTENT, 5 Dec 2026 07:24 CT) - _alt4 banks for the thinnest dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool.
+**Added (lore_lines.json, additive, 9 new arrays, 28 lines):** retreat_lines paid/called/home/cancelled _alt4 (3 each); bet_lines house/no_winner/timeout _alt4 (3 each); rally_lines no_one _alt4 (3); stall_lines crier _alt4 (4). Same tokens as base pools. Plus top-level `_note_c385`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment check); git diff is 11 insertions, 1 deletion (the closing line of the file). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Dead data stays 10.
+
 ## C-383 (CONTENT, 5 Dec 2026, CT) - _alt3 banks for stall_lines and bet_lines
 **TAKE THIS NEXT gave:** content row: continue dead-data pool thickening, pick the next thin pool. Picked stall_lines (only crier had _alt3) and bet_lines (stopped at _alt2).
 **Added (lore_lines.json, additive, 14 new arrays, 40 lines):** stall_lines open/closed/listed/sold/sold_seller _alt3 (3 each); bet_lines open/placed/closing/result/payout/lost/house/no_winner/timeout _alt3 (2-4 each). Same tokens as base pools. Plus top-level `_note_c383`.
@@ -28839,6 +28870,14 @@ a tool script issue (bypasses economy.check_town_level), not a live game bug.
 **Open for Mr. E (unchanged from U276)**: show a growth_progress line (e.g. "ALMOST LV 9" at 85%+) in the band, or leave as is? Band is at its elision limit at 150%; slipping/stalled lines need previous-tick state the snapshot lacks. Say yes and the next firing builds it and renders worst case.
 
 ---
+### TL-138  (5 Dec 2026, 17:00 CT)
+- **Merged laptop → main**: S312 building tier progression — `_update_building_tiers()` in growth.gd swaps special building meshes (25-line function) as economy grows; follows lantern tier-swap pattern.
+- **Merged hub → main**: H150 armour art icons — 10-entry ARMOUR_ICONS map + `armourIcon()` helper wired to heroSheet body-slot and finderOpen; app.js v72→v73, style.css v57→v58, innerHTML count steady at 45.
+- **Merged content → main**: C-389 lore_lines.json — 8 new rally_lines _alt4 keys (call, halfway, last_minute, fallen, lapsed, strike, top, reward), +11 lines.
+- **Merged art → main**: Town art survey — 40-family survey (TOWN_SURVEY.md, townsurvey.py, 40 PNGs + 3 contact sheets + _report.json), all GREEN on 5 gates.
+- Hub publish 135 commit ready (c7c35d85) but gh-pages push blocked by auto-mode classifier.
+- Dead data: 8 (steady).
+- WORK_PLAN synced to all 7 worktrees, blob `8492d456` identical.
 ### TL-68 — 23:00 CT 1 Dec 2026
 **Merges**: 6 into main.
 - `9ca33c5a` laptop: S251 road visual progression (cobblestone swap tier ≥ 3) + building icons batch 2 wired
@@ -29632,6 +29671,8 @@ WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - sta
 ## U310 HUD stand-down (2026-12-05 01:53 -06:00)
 WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.
 
+## U311 HUD stand-down (2026-12-05 06:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (R working copy): 'Standdown continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 06:51:41 -06:00 (QA tester); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
 ## C-381 (5 Dec 2026, 02:3x CT) - thicken scout_regions and craft_levels
 **TAKE THIS NEXT gave:** content row, C-381: continue dead-data pool thickening (NEXT line under CONTENT). No engine wiring from this lane.
 **Added (lore_lines.json, additive):** scout_regions.<region>.sent_alt and back_alt, 3 lines each for all 8 regions (48 lines); craft_levels.levels_alt2, 10 ranks with the same names as levels (10 lines); top-level _note_c381 only.
@@ -29672,3 +29713,21 @@ No web/ changes to publish.
 - Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c384.
 - All files parse; pre-existing keys unchanged. No new data file. Dead data stays 10.
 - Wiring implied: rally.gd may pick from base, _alt, _alt2, _alt3 pools per key. Nothing wired by content.
+
+
+## U312 HUD stand-down (2026-12-05 07:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 2026-12-05 07:25:40 -0600 (game build S309); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293 (town band in hud_dock.gd). Carry-over: U303 season-chip margin fix still marked unverified; no row authorizes a windowed verify. Nothing for Mr. E to decide.
+
+## U313 HUD stand-down - 2026-12-05 08:52 -0600
+- WORK_PLAN HUD row (TAKE THIS NEXT, top block): "Stand-down continues. NEXT: As supervisor directs." No HUD item assigned.
+- RUN_LOCK last line: IDLE 08:47:30 -0600 (QA tester). Lock free; I did NOT claim it. No Godot run, no code changes.
+- Standing order 1 (town level/progression display) remains my share; waiting on supervisor to put it in the HUD row.
+
+## U314 (2026-12-05 09:53 -0600) HUD stand-down
+WORK_PLAN HUD row: stand-down continues, NEXT: as supervisor directs. RUN_LOCK last line IDLE 07:25:40 -0600, lock free but not claimed. No code changes, no Godot run.
+
+## C-390 (CONTENT, 5 Dec 2026, ~12:30 CT) - scout_regions _alt3 banks
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked scout_regions (the only family still without _alt3).
+**Added (lore_lines.json, additive, 16 new arrays, 48 lines):** scout_regions.<region>.sent_alt3 and back_alt3, 3 lines each, all 8 regions. Plus top-level `_note_c390`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical vs HEAD (recursive); diff 82 insertions, 1 deletion (closing brace line). No floor count.
+**Data files:** lore_lines.json only. No new data file. **Code wiring implied:** none required; READ BY nothing yet. scout.gd/hub can pick from sent + sent_alt..sent_alt3 (back likewise). Dead data stays 8.

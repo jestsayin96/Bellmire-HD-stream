@@ -128,6 +128,13 @@ var _rejected := 0
 var _overlap_dropped := 0
 var _wall_info := {}
 var wall_parts: Array = []     # wall blocks, merlons, towers, gate arches (D3: palisade -> stone)
+var _gate_tower_nodes: Array = []  # S313: [{pos: Vector3, node: Node3D}]
+var _gate_span_nodes: Array = []   # S313: [{pos: Vector3, yaw: float, xscale: float, node: Node3D}]
+var _gate_tier := 1                # S313: decorative tier of gate art meshes
+var _smithy_node: Node3D = null    # S314: current smithy yard GLB instance
+var _smithy_pos := Vector3.ZERO    # S314: smithy GLB position (for swap)
+var _smithy_yaw := 0.0             # S314: smithy GLB rotation (for swap)
+var _smithy_tier := 1              # S314: decorative tier of smithy art mesh
 var growth = null              # scripts/growth.gd - what the town level shows (D3)
 var _sound_level := 0          # S1: the last level shown (the fanfare plays only going up)
 var tiers = null               # S172: scripts/town_tiers.gd, the bellmire-town/2 reader (words only, for now)
@@ -2743,6 +2750,16 @@ func _build_wall() -> void:
 
 func _tower(p: Vector3, gate: bool) -> void:
     var g := height_at(p.x, p.z)
+    if gate:
+        # S313: load gatetower art mesh (origin at ground, buries 1.0 m)
+        var gpath := "res://assets/buildings/town_gatetower_t1.glb"
+        if ResourceLoader.exists(gpath):
+            var nd: Node3D = (load(gpath) as PackedScene).instantiate()
+            nd.position = Vector3(p.x, g, p.z)
+            add_child(nd)
+            _gate_tower_nodes.append({"pos": Vector3(p.x, g, p.z), "node": nd})
+            return
+    # non-gate towers (or gate with missing GLB): procedural cylinder + cone
     var h := WALL_H + (5.0 if gate else 2.6)
     var t := MeshInstance3D.new()
     var cm := CylinderMesh.new()
@@ -2771,9 +2788,20 @@ func _gatehouse(a: Vector3, b: Vector3) -> Vector3:
     var d := b - a
     var w := d.length()
     var g := maxf(height_at(a.x, a.z), height_at(b.x, b.z))
-    if w < 26.0:
+    var _yaw := atan2(-d.z, d.x)
+    # S313: load gatespan art mesh instead of procedural box
+    var span_path := "res://assets/buildings/town_gatespan_t1.glb"
+    if ResourceLoader.exists(span_path):
+        var nd: Node3D = (load(span_path) as PackedScene).instantiate()
+        nd.position = Vector3(mid.x, g, mid.z)
+        nd.rotation.y = _yaw
+        var xs := (w - 5.0) / 16.0
+        nd.scale.x = xs
+        add_child(nd)
+        _gate_span_nodes.append({"pos": Vector3(mid.x, g, mid.z), "yaw": _yaw, "xscale": xs, "node": nd})
+    elif w < 26.0:
         wall_parts.append(_box(Vector3(w, 2.6, WALL_T + 0.6), Vector3(mid.x, g + WALL_H + 1.6, mid.z),
-             _stone(), atan2(-d.z, d.x)))
+             _stone(), _yaw))
     var out := Vector3(mid.x, 0.0, mid.z).normalized()
     if absf(out.z) > 0.9 and out.z > 0.0:
         return Vector3(snappedf(mid.x, 0.1), 0.0, snappedf(mid.z, 0.1))   # bridge road already runs south
@@ -2786,6 +2814,58 @@ func _gatehouse(a: Vector3, b: Vector3) -> Vector3:
         s0 += 3.0
     _road_strip(lane, 7.0)
     return Vector3(snappedf(mid.x, 0.1), 0.0, snappedf(mid.z, 0.1))
+
+## S313: swap gate tower and span meshes to match decorative tier.
+## Art: town_gatetower_t{1,2,3}.glb (towers) + town_gatespan_t{1,2,3}.glb (spans).
+## Called from growth.gd show_level() alongside building tier swaps.
+func swap_gate_tier(new_tier: int) -> void:
+    if new_tier < 1 or new_tier == _gate_tier:
+        return
+    _gate_tier = new_tier
+    var bld := "res://assets/buildings/"
+    for info in _gate_tower_nodes:
+        var path := bld + "town_gatetower_t%d.glb" % new_tier
+        if not ResourceLoader.exists(path):
+            continue
+        var old: Node3D = info["node"]
+        if not is_instance_valid(old):
+            continue
+        var nd: Node3D = (load(path) as PackedScene).instantiate()
+        nd.position = info["pos"]
+        add_child(nd)
+        old.queue_free()
+        info["node"] = nd
+    for info in _gate_span_nodes:
+        var path := bld + "town_gatespan_t%d.glb" % new_tier
+        if not ResourceLoader.exists(path):
+            continue
+        var old: Node3D = info["node"]
+        if not is_instance_valid(old):
+            continue
+        var nd: Node3D = (load(path) as PackedScene).instantiate()
+        nd.position = info["pos"]
+        nd.rotation.y = info["yaw"]
+        nd.scale.x = info["xscale"]
+        add_child(nd)
+        old.queue_free()
+        info["node"] = nd
+
+## S314: swap smithy yard art mesh when decorative tier changes.
+## Called from growth.gd show_level() alongside building/gate tier swaps.
+func swap_smithy_tier(new_tier: int) -> void:
+    if new_tier < 1 or new_tier == _smithy_tier:
+        return
+    _smithy_tier = new_tier
+    var path := "res://assets/buildings/town_smithy_t%d.glb" % new_tier
+    if not ResourceLoader.exists(path):
+        return
+    if _smithy_node != null and is_instance_valid(_smithy_node):
+        _smithy_node.queue_free()
+    var nd: Node3D = (load(path) as PackedScene).instantiate()
+    nd.position = _smithy_pos
+    nd.rotation.y = _smithy_yaw
+    add_child(nd)
+    _smithy_node = nd
 
 ## ---------------------------------------------------------------- footprints
 ## Houses were spaced 4.6 m apart along a frontage when they are 8-12 m wide,
@@ -5703,25 +5783,19 @@ func _dress_shops() -> void:
         match kind:
             "blacksmith":
                 _tier_rack(y + side * -1.8 + f * 1.4, f, side, "axe")
-                # forge: stone hearth with live coals, a chimney behind it
-                var hp := y + side * 1.5 + f * -2.6
-                _box(Vector3(2.6, 1.1, 1.9), Vector3(hp.x, g + 0.55, hp.z), _stone(), atan2(f.x, f.z))
-                var coal := StandardMaterial3D.new()
-                coal.albedo_color = Color(0.2, 0.05, 0.0)
-                coal.emission_enabled = true
-                coal.emission = Color(1.0, 0.42, 0.08)
-                coal.emission_energy_multiplier = 3.0
-                _box(Vector3(1.9, 0.12, 1.3), Vector3(hp.x, g + 1.12, hp.z), coal, atan2(f.x, f.z))
-                var cp := hp - f * 0.8
-                _box(Vector3(1.1, 5.5, 1.0), Vector3(cp.x, g + 2.75, cp.z), _stone(), atan2(f.x, f.z))
-                _glow(Vector3(hp.x, g + 1.8, hp.z), Color(1.0, 0.55, 0.2), 2.2, 7.0)
-                _yard("Anvil", y, side, f, 0.6, 0.4, 0.4)
-                _yard("Whetstone", y, side, f, -2.4, 0.2, 1.2)
-                _yard("Barrel", y, side, f, 3.0, -2.6)
-                _yard("Bucket_Wooden_1", y, side, f, 2.6, -1.2)
-                _yard("Crate_Metal", y, side, f, -2.6, -2.8, 0.3)
-                var wb := _yard("Workbench", y, side, f, -1.2, -3.0)
-                _on_top("Pickaxe_Bronze", wb, 0.0, 0.0, 0.5)
+                # S314: load smithy yard art mesh (replaces procedural forge)
+                var sp := y + side * 1.0 + f * -1.8
+                var sy := atan2(f.x, f.z)
+                var spath := "res://assets/buildings/town_smithy_t1.glb"
+                if ResourceLoader.exists(spath):
+                    var snd: Node3D = (load(spath) as PackedScene).instantiate()
+                    snd.position = Vector3(sp.x, g, sp.z)
+                    snd.rotation.y = sy
+                    add_child(snd)
+                    _smithy_node = snd
+                    _smithy_pos = Vector3(sp.x, g, sp.z)
+                    _smithy_yaw = sy
+                _glow(Vector3(sp.x, g + 1.8, sp.z), Color(1.0, 0.55, 0.2), 2.2, 7.0)
             "armorer":
                 _tier_rack(y + side * 0.6 + f * -1.6, f, side, "blade")
                 _yard("WeaponStand", y, side, f, -2.4, -3.0)

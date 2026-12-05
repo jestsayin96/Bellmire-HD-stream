@@ -1,3 +1,19 @@
+## C-374 (CONTENT, 4 Dec 2026 19:25 CT)
+- TAKE THIS NEXT gave: C-374, thicken thin pools, town first. The art lane
+  committed the archery range ladder (town_range_t1/t2/t3.glb) at 18:50 CT and
+  the range site text did not match it, so that came first.
+- town_buildings.sites.range: mesh_see (3, what the three models show, tier 1
+  first, same pattern as sites.mine.mesh_see) and tiers_alt (3 {name,crier,plaque,see}).
+- town_buildings.site_events.sites.range: to_2_alt and to_3_alt {crier,plaque}.
+- town_market_carts.tiers_alt (3 {name,crier,plaque}, no see) for the S298 wiring.
+- Plus _note_c374. Tier 1 patched and make-do, tier 3 established. No floor counts.
+- Every data file parses; every pre-existing key is value-identical (deep-equal
+  after removing the additions). Spliced in, not re-serialised. No new data file.
+  No .gd touched. All dead until wired.
+- Wiring idea: pick base or _alt at random per event, as delve.gd does; show
+  sites.range.mesh_see on the State tab like mine.mesh_see.
+
+---
 ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 ﻿## C-373 (CONTENT, 4 Dec 2026 18:40 CT)
 - TAKE THIS NEXT gave: C-373, keep thickening thin pools. Town first: the

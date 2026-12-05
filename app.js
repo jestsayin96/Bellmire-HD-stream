@@ -311,6 +311,9 @@ function renderNothing(failed) {
   $("nHeroes").textContent = "";
   $("nFallen").textContent = "";
   { const nb = $("nBands"); if (nb) nb.textContent = ""; }
+  { const nb = $("nBets"); if (nb) nb.textContent = ""; }
+  { const nb = $("nBounty"); if (nb) nb.textContent = ""; }
+  { const nb = $("nEvents"); if (nb) nb.textContent = ""; }
   try { renderRail({}); } catch (e) {}
   renderCommands(null);
   renderRolls(null);
@@ -9019,6 +9022,8 @@ function finderOpen(r) {
     }
     if (BETS_TEXT.note) card.append(el("p", "note bets-note", BETS_TEXT.note));
     betsRoot.append(card);
+    // H135: count badge on the Bets tab
+    { const nb = $("nBets"); if (nb) nb.textContent = openBets.length ? openBets.length : ""; }
   }
 
   // ================================================================ H108: RETREAT PANEL (System 24)
@@ -9301,6 +9306,8 @@ function finderOpen(r) {
       card.append(histCard);
     }
     bountyRoot.append(card);
+    // H135: count badge on the Bounties tab
+    { const nb = $("nBounty"); if (nb) nb.textContent = posted.length ? posted.length : ""; }
   }
 
 
@@ -9609,6 +9616,8 @@ function finderOpen(r) {
       card.append(el("p", "note events-count", countText));
     }
     eventsRoot.append(card);
+    // H135: count badge on the Events tab
+    { const nb = $("nEvents"); if (nb) nb.textContent = evArr.length ? evArr.length : ""; }
   }
   // H134: event kind icons from art Icons-27 — page-owned constants, never snapshot text.
   var EVENT_ICONS = { dragon: "web/icons/events/ev_dragon.png", festival: "web/icons/events/ev_festival.png", fire: "web/icons/events/ev_fire.png", market: "web/icons/events/ev_market.png", quiet: "web/icons/events/ev_quiet.png", raid: "web/icons/events/ev_raid.png" };

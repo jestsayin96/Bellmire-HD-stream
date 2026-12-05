@@ -18400,6 +18400,31 @@
             "plaque": "Marks on the board.",
             "see": "A roofed shooting line, tall targets, a board of names."
           }
+        ],
+        "mesh_see": [
+          "One straw bale on two leaning stakes with a daubed ring, a scratched line, a broken fence and a bow against a post.",
+          "Three painted straw butts on plank stands, a board-faced earth backstop, a plank line, rope lane markers, a shed with a bench and a rack of three bows.",
+          "Five-ring painted targets on stands, a cut-stone butt wall, a stone-kerbed line with distance stones, a tiled pavilion over a rack of five bows, a banner pole and a lettered score board."
+        ],
+        "tiers_alt": [
+          {
+            "name": "The Straw Bale",
+            "crier": "One bale on two stakes, a ring daubed on it. The fence has gaps and the arrows find them.",
+            "plaque": "Mind the gaps.",
+            "see": "One straw bale with a daubed ring, a scratched line, a broken fence."
+          },
+          {
+            "name": "The Painted Butts",
+            "crier": "Three butts with painted rings and a board backstop. A rope marks the lane. The shed has a bench.",
+            "plaque": "Behind the rope.",
+            "see": "Three painted butts, a boarded backstop, a plank line, rope lane markers, a shed."
+          },
+          {
+            "name": "The Score Yard",
+            "crier": "Five-ring targets, a stone wall behind them and a pavilion for the wet. Scores go up on the board.",
+            "plaque": "Scores on the board.",
+            "see": "Five-ring targets, a stone butt wall, distance stones, a tiled pavilion, a score board."
+          }
         ]
       },
       "farm": {
@@ -18969,6 +18994,14 @@
           "to_3": {
             "crier": "The archers' yard has a roof for wet days. The arrows still go astray. The roof is not blamed.",
             "plaque": "Draw. Loose. Fetch."
+          },
+          "to_2_alt": {
+            "crier": "The bale is gone and three painted butts stand on planks. The fence is mended.",
+            "plaque": "Behind the rope."
+          },
+          "to_3_alt": {
+            "crier": "A stone wall stands behind the targets and a tiled roof covers the line. The score board is lettered.",
+            "plaque": "Scores on the board."
           }
         },
         "farm": {
@@ -27305,10 +27338,28 @@
         "crier": "A stall every few paces, barrels full, crates stacked square. The road is busy from first light to the bell.",
         "plaque": "Buy before it sells."
       }
+    ],
+    "tiers_alt": [
+      {
+        "name": "The Tailboard",
+        "crier": "A cart tipped on its shafts, a barrel beside it. Turnips are sold by the handful.",
+        "plaque": "Cash only."
+      },
+      {
+        "name": "The Crate Row",
+        "crier": "Crates in a row along the verge, apples on top. The prices are chalked on a slate.",
+        "plaque": "Prices on the slate."
+      },
+      {
+        "name": "The Cart Market",
+        "crier": "Carts nose to tail along the road, awnings out, crates stacked square. Each trader keeps to his own length.",
+        "plaque": "Mind the wheels."
+      }
     ]
   },
   "_note_c368": "C-368: town_market_carts added (the S265 market carts and barrel clusters in growth.gd, which had no lines). READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c371": "C-371 (4 Dec 2026, CT): thickened the thin runtime-text pools named in the WORK_PLAN content row. Added an _alt sibling inside each existing block, same shape as the pool it pairs with: rally_lines (call_alt{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout), retreat_lines (paid, called, home, cancelled), stall_lines (open, closed, listed, sold, sold_seller, crier), shadow_extras_lines (duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery). Same tokens as the base pool in each case; replies untouched. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its _alt pool at random, as delve.gd does. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
   "_note_c372": "C-372 (4 Dec 2026, CT): thickened the three thin pools named in the WORK_PLAN content row. notification_lines.lines_alt = 3 alt lines for each of the 15 types, same ids and same tokens as lines. craft_levels.levels_alt = an alt line for each of the 10 ranks, same names. dye_flavour._alt = a second line for the first 30 dyes (black to frost), same keys; underscore key, so any loop that skips _note skips it too. Same voice as the base pool: plain, short. No floor count, no invented figures. READ BY: nothing yet. Dead until wired, on purpose. Wiring idea: pick from the base pool or its alt pool at random. Additive; no existing key touched. Spliced in, not re-serialised. No new data file.",
-  "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does."
+  "_note_c373": "C-373 (4 Dec): _alt pools for the town growth climb. growth_tiers.tiers_alt = 12 {name,crier,see}, same names and order as tiers; growth_tiers.fall_to_alt = 12 lines, one per tier in fall_to order. growth_progress gets almost_alt (6, {tier}), toward_alt (11, same shape as toward), slipping_alt/stalled_alt/at_top_alt (3 each), just_reached_alt (2, {tier}). Tier 1 is patched and make-do, tier 12 is prosperous. Dead until wired. Wiring idea: pick base or alt at random per event, as delve.gd does.",
+  "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file."
 }

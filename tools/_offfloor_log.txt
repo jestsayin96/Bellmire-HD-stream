@@ -1,0 +1,14 @@
+RC: 0
+STDOUT:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FEED Somebody oiled the gate hinge. Quietly. Just in case.
+FEED They carry 24 flasks of oil between them.
+L28C_EMITTERS floor 1 mess: 2 (cap 12), creatures 0; lights 61 (shadowed 1)
+L28D_DECALS floor 1 mess: 18 (cap 24)
+FEED Floor 1 - a tomb, remade as a mess hall: 1 slime, 1 cave bat, 1 cave spider.
+FEED Every niche has a name scratched out of it.
+FEED Hero2 casts Smite at cave bat.
+
+STDERR:
+

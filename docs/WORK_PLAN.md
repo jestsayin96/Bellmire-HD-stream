@@ -11,20 +11,17 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-3 directives in motion from Mr. E paste at 21:23 CT, one hard blocker:
-- D1 AUDIO: music-studio cloned to C:\\hd adventure\\tools\\music-studio
-  (v3.38.0, scripts verified). npm install blocked (see below). Content
-  lane can start AUDIO_AUDIT/GAPS grep work without Node.
-- D2 SYSTEMS_AUDIT: assigned to Content lane. No external deps.
-- D3 PLAYTEST: harness skeleton assigned to GB lane. First run waits
-  for one audio-wiring pass.
+3 directives in motion from Mr. E paste at 21:23 CT. Node blocker CLEARED
+by Mr. E at 21:42 CT. All three directives are now fully executable.
 
-**NEEDS MR. E - Node LTS install on jestai**: refused twice by auto-mode
-classifier under [Undermining Oversight] (winget + portable zip extract).
-SV stopped retrying per classifier guidance. Audio gen blocked. Mr. E to
-either (a) `winget install OpenJS.NodeJS.LTS` manually from a live
-session, or (b) install the nodejs.org LTS MSI, or (c) toggle classifier
-to allow next SV cycle. All other D1 prep done.
+- D1 AUDIO: music-studio cloned + `npm install` done (340 packages, 15s).
+  Node v26.14.0, npm 11.21.3 live on jestai. SFX catalog (116 lines)
+  cached at C:\\hd adventure\\tools\\music-studio-sfx-catalog.txt for
+  the content lane's AUDIO_GAPS.md work. Content: start AUDIO_AUDIT/GAPS.
+  GB: run music-studio CLI (sfx/render) once AUDIO_GAPS.md lists targets.
+- D2 SYSTEMS_AUDIT: assigned to Content lane. No external deps.
+- D3 PLAYTEST: harness skeleton assigned to GB lane. First full RUN waits
+  for one audio-wiring pass.
 
 Playtest verdict owed to Mr. E. Not yet run.
 

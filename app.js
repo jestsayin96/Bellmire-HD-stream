@@ -95,6 +95,23 @@ function classIcon(cls) {
   return "blade";   // rogue, duelist, bard, and the rest carry a blade
 }
 
+// H150: armour art — src from page-owned ARMOUR_ICONS, safe for img.src (security invariant #2)
+// Keys: snapshot armour name normalised (lowercase, non-alnum → _). Values: page-constant paths.
+var ARMOUR_ICONS = { emberleather_coat: "web/icons/armour/a_emberleather.png", guild_vestments: "web/icons/armour/a_guild_vestments.png", militia_hauberk: "web/icons/armour/a_militia_hauberk.png", padded_gambeson: "web/icons/armour/a_padded_gambeson.png", plate_of_the_wall: "web/icons/armour/a_plate_of_the_wall.png", reed_cloth_robe: "web/icons/armour/a_reed_robe.png", rune_hemmed_vestment: "web/icons/armour/a_runed_vestment.png", tanner_s_jerkin: "web/icons/armour/a_tanners_jerkin.png", wardplate_of_the_ash_gate: "web/icons/armour/a_warded_plate_a.png", wyrmhide_coat: "web/icons/armour/a_wyrmhide_coat.png" };
+function armourIcon(name) { var k = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var src = ARMOUR_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "armour-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
+// H151: weapon art — src from page-owned WEAPON_ICONS, safe for img.src (security invariant #2)
+// Keys: snapshot weapon name normalised (lowercase, non-alnum → _). Values: page-constant paths.
+var WEAPON_ICONS = { ashen_staff: "web/icons/weapons/w_arcane_ashen_staff.png", bell_founder_s_mace: "web/icons/weapons/w_arcane_bellfounder_mace.png", dragontooth_mace: "web/icons/weapons/w_arcane_dragontooth_mace.png", dragontooth_staff: "web/icons/weapons/w_arcane_dragontooth_staff.png", emberwand: "web/icons/weapons/w_arcane_emberwand.png", hazel_wand: "web/icons/weapons/w_arcane_hazel_wand.png", lamp_chased_mace: "web/icons/weapons/w_arcane_lamp_chased_mace.png", reed_singer_s_wand: "web/icons/weapons/w_arcane_reed_wand.png", rune_banded_mace: "web/icons/weapons/w_arcane_rune_banded_mace.png", rune_wrapped_staff: "web/icons/weapons/w_arcane_runewrapped_staff.png", shepherd_s_staff: "web/icons/weapons/w_arcane_shepherd_staff.png", vestry_mace: "web/icons/weapons/w_arcane_vestry_mace.png", bearded_greataxe: "web/icons/weapons/w_axe_bearded_greataxe.png", bell_yard_greataxe: "web/icons/weapons/w_axe_bellyard_greataxe.png", dragontooth_axe: "web/icons/weapons/w_axe_dragontooth_axe.png", emberhaft: "web/icons/weapons/w_axe_emberhaft.png", lamp_etched_greataxe: "web/icons/weapons/w_axe_lamp_etched_greataxe.png", millstone_axe: "web/icons/weapons/w_axe_millstone_axe.png", rune_cut_hewer: "web/icons/weapons/w_axe_runed_hewer.png", woodsman_s_hatchet: "web/icons/weapons/w_axe_woodsman.png", woodyard_greataxe: "web/icons/weapons/w_axe_woodyard_greataxe.png", bellsteel_knife: "web/icons/weapons/w_blade_bellsteel_knife.png", chandler_s_wick_knife: "web/icons/weapons/w_blade_chandler_wick_knife.png", emberline_sword: "web/icons/weapons/w_blade_emberline.png", fishwife_s_knife: "web/icons/weapons/w_blade_fishwife_knife.png", guild_stamped_dagger: "web/icons/weapons/w_blade_guild_stamped_dagger.png", guild_marked_longsword: "web/icons/weapons/w_blade_guildmarked.png", heron_folded_blade: "web/icons/weapons/w_blade_heron_fold.png", ironmonger_s_blade: "web/icons/weapons/w_blade_ironmonger.png", lamp_etched_dagger: "web/icons/weapons/w_blade_lamp_etched_dagger.png", lamplit_runeblade: "web/icons/weapons/w_blade_lamplit.png", militia_sabre: "web/icons/weapons/w_blade_militia_sabre.png", ropecutter_s_knife: "web/icons/weapons/w_blade_ropecutter_knife.png", sunderfang: "web/icons/weapons/w_blade_sunderfang.png", wyrmfang_longsword: "web/icons/weapons/w_blade_wyrmfang.png", banded_quarterstaff: "web/icons/weapons/w_open_banded_staff.png", dragontooth_quarterstaff: "web/icons/weapons/w_open_dragontooth_staff_open.png", ferrywatch_knuckles: "web/icons/weapons/w_open_ferry_knuckles.png", rune_stitched_wraps: "web/icons/weapons/w_open_runed_wraps.png", pilgrim_s_quarterstaff: "web/icons/weapons/w_open_walking_quarterstaff.png", dragontooth_arbalest: "web/icons/weapons/w_ranged_dragontooth_arbalest.png", emberbolt_crossbow: "web/icons/weapons/w_ranged_emberbolt.png", guild_arbalest: "web/icons/weapons/w_ranged_guild_arbalest.png", hunter_s_crossbow: "web/icons/weapons/w_ranged_hunters_crossbow.png", reedcutter: "web/icons/weapons/w_ranged_reedcutter.png", runed_arbalest: "web/icons/weapons/w_ranged_runed_arbalest.png", twin_staved_crossbow: "web/icons/weapons/w_ranged_twin_stave.png" };
+function weaponArtIcon(name) { var k = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var src = WEAPON_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "weapon-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
+// H152: chronicle tier art
+// Keys: tier level key (town_t1, town_t1_sm etc.). Values: page-constant paths.
+var CHRONICLE_ICONS = { town_t1: "web/icons/chronicle/town_t1.png", town_t1_sm: "web/icons/chronicle/town_t1_sm.png", town_t2: "web/icons/chronicle/town_t2.png", town_t2_sm: "web/icons/chronicle/town_t2_sm.png", town_t3: "web/icons/chronicle/town_t3.png", town_t3_sm: "web/icons/chronicle/town_t3_sm.png" };
+function chronicleIcon(key) { var src = CHRONICLE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "chronicle-icon"; img.width = 24; img.height = 24; img.loading = "lazy"; return img; }
+// H152: potion art
+// Keys: snapshot potion name normalised (lowercase, non-alnum > _). Values: page-constant paths.
+var POTION_ICONS = { abbots_last_mercy: "web/icons/potions/abbots_last_mercy.png", alehouse_nerve: "web/icons/potions/alehouse_nerve.png", alewifes_short: "web/icons/potions/alewifes_short.png", almshouse_broth: "web/icons/potions/almshouse_broth.png", antidote: "web/icons/potions/antidote.png", bakers_pennyworth: "web/icons/potions/bakers_pennyworth.png", banner_bearers_cup: "web/icons/potions/banner_bearers_cup.png", bannerbrew: "web/icons/potions/bannerbrew.png", bargemans_draught: "web/icons/potions/bargemans_draught.png", bellfounders_pour: "web/icons/potions/bellfounders_pour.png", bellmasters_spur: "web/icons/potions/bellmasters_spur.png", bellows_boys_dipper: "web/icons/potions/bellows_boys_dipper.png", bellows_breath: "web/icons/potions/bellows_breath.png", bellringers_breath: "web/icons/potions/bellringers_breath.png", bellwater: "web/icons/potions/bellwater.png", bishops_mercy: "web/icons/potions/bishops_mercy.png", bramble_wine: "web/icons/potions/bramble_wine.png", bravecup: "web/icons/potions/bravecup.png", brewers_bracing: "web/icons/potions/brewers_bracing.png", brightbone: "web/icons/potions/brightbone.png", cairn_lantern: "web/icons/potions/cairn_lantern.png", candlemakers_sight: "web/icons/potions/candlemakers_sight.png", carrot_broth: "web/icons/potions/carrot_broth.png", carters_flask: "web/icons/potions/carters_flask.png", cartwrights_linchpin: "web/icons/potions/cartwrights_linchpin.png", cellar_cider: "web/icons/potions/cellar_cider.png", chalkdraught: "web/icons/potions/chalkdraught.png", chandlers_cooling: "web/icons/potions/chandlers_cooling.png", chandlers_light: "web/icons/potions/chandlers_light.png", chapelwater: "web/icons/potions/chapelwater.png", chapterhouse_cordial: "web/icons/potions/chapterhouse_cordial.png", charter_scarwine: "web/icons/potions/charter_scarwine.png", clearfen: "web/icons/potions/clearfen.png", clearsight: "web/icons/potions/clearsight.png", cloisterbrew: "web/icons/potions/cloisterbrew.png", cobblers_salve: "web/icons/potions/cobblers_salve.png", cold_slate_cup: "web/icons/potions/cold_slate_cup.png", coldcount: "web/icons/potions/coldcount.png", collierbrew: "web/icons/potions/collierbrew.png", commanders_flask: "web/icons/potions/commanders_flask.png", coopers_measure: "web/icons/potions/coopers_measure.png", coracle_dram: "web/icons/potions/coracle_dram.png", couriers_draught: "web/icons/potions/couriers_draught.png", criers_cup: "web/icons/potions/criers_cup.png", crowfeather_draught: "web/icons/potions/crowfeather_draught.png", crownwatch_cup: "web/icons/potions/crownwatch_cup.png", deepdraught: "web/icons/potions/deepdraught.png", deeplast: "web/icons/potions/deeplast.png", deepstill: "web/icons/potions/deepstill.png", deepwell_mending: "web/icons/potions/deepwell_mending.png", dewcap_drops: "web/icons/potions/dewcap_drops.png", dogwood_wash: "web/icons/potions/dogwood_wash.png", doorkeep: "web/icons/potions/doorkeep.png", drillyard_pint: "web/icons/potions/drillyard_pint.png", drovers_brace: "web/icons/potions/drovers_brace.png", dyers_vat: "web/icons/potions/dyers_vat.png", emberdregs: "web/icons/potions/emberdregs.png", emberward: "web/icons/potions/emberward.png", fellstill: "web/icons/potions/fellstill.png", fenward: "web/icons/potions/fenward.png", ferrymans_nip: "web/icons/potions/ferrymans_nip.png", ferrymans_warmer: "web/icons/potions/ferrymans_warmer.png", ferrywater: "web/icons/potions/ferrywater.png", fieldmend: "web/icons/potions/fieldmend.png", fletchers_dram: "web/icons/potions/fletchers_dram.png", foglane_cup: "web/icons/potions/foglane_cup.png", fogwalkers_draught: "web/icons/potions/fogwalkers_draught.png", fordwater: "web/icons/potions/fordwater.png", forgemasters_quench: "web/icons/potions/forgemasters_quench.png", founders_measure: "web/icons/potions/founders_measure.png", foxfire: "web/icons/potions/foxfire.png", fullers_ward: "web/icons/potions/fullers_ward.png", gaolers_calm: "web/icons/potions/gaolers_calm.png", gatehouse_brandy: "web/icons/potions/gatehouse_brandy.png", gatekeepers_nerve: "web/icons/potions/gatekeepers_nerve.png", gatewater: "web/icons/potions/gatewater.png", glassblowers_clear: "web/icons/potions/glassblowers_clear.png", glaziers_light: "web/icons/potions/glaziers_light.png", gleaners_cup: "web/icons/potions/gleaners_cup.png", grainmeasure: "web/icons/potions/grainmeasure.png", gravecloth_draught: "web/icons/potions/gravecloth_draught.png", gravediggers_hush: "web/icons/potions/gravediggers_hush.png", gravewardens_pour: "web/icons/potions/gravewardens_pour.png", gravewater: "web/icons/potions/gravewater.png", greater: "web/icons/potions/greater.png", guild_hall_restorative: "web/icons/potions/guild_hall_restorative.png", guildmend: "web/icons/potions/guildmend.png", hammermans_heft: "web/icons/potions/hammermans_heft.png", haywards_cup: "web/icons/potions/haywards_cup.png", hearthfire_cordial: "web/icons/potions/hearthfire_cordial.png", hearthkeepers_pour: "web/icons/potions/hearthkeepers_pour.png", hearthside_posset: "web/icons/potions/hearthside_posset.png", hearthstone_loosener: "web/icons/potions/hearthstone_loosener.png", hearthwarm: "web/icons/potions/hearthwarm.png", hedgecutters_dram: "web/icons/potions/hedgecutters_dram.png", hedgeward: "web/icons/potions/hedgeward.png", hedgewitch_fog: "web/icons/potions/hedgewitch_fog.png", high_table_cup: "web/icons/potions/high_table_cup.png", hillgiants_breakfast: "web/icons/potions/hillgiants_breakfast.png", hospitallers_drip: "web/icons/potions/hospitallers_drip.png", hostsilence: "web/icons/potions/hostsilence.png", hushwine: "web/icons/potions/hushwine.png", icehouse_ladle: "web/icons/potions/icehouse_ladle.png", icewardens_sip: "web/icons/potions/icewardens_sip.png", infirmary_mending: "web/icons/potions/infirmary_mending.png", keepwater: "web/icons/potions/keepwater.png", kennelwater: "web/icons/potions/kennelwater.png", kilnmans_brace: "web/icons/potions/kilnmans_brace.png", kingsguard_tonic: "web/icons/potions/kingsguard_tonic.png", kingsmend: "web/icons/potions/kingsmend.png", kingsrest: "web/icons/potions/kingsrest.png", knitbone: "web/icons/potions/knitbone.png", lamplighters_draught: "web/icons/potions/lamplighters_draught.png", lamplighters_measure: "web/icons/potions/lamplighters_measure.png", lampsmoke_clearwater: "web/icons/potions/lampsmoke_clearwater.png", lampwater: "web/icons/potions/lampwater.png", lastlight: "web/icons/potions/lastlight.png", limeburners_cup: "web/icons/potions/limeburners_cup.png", long_march_tonic: "web/icons/potions/long_march_tonic.png", long_winter_reserve: "web/icons/potions/long_winter_reserve.png", longmend: "web/icons/potions/longmend.png", longwatch: "web/icons/potions/longwatch.png", lordsmeasure: "web/icons/potions/lordsmeasure.png", marrow_broth: "web/icons/potions/marrow_broth.png", marshlight_vial: "web/icons/potions/marshlight_vial.png", masons_water: "web/icons/potions/masons_water.png", mending: "web/icons/potions/mending.png", millrace: "web/icons/potions/millrace.png", millwrights_haste: "web/icons/potions/millwrights_haste.png", miners_draught: "web/icons/potions/miners_draught.png", mirestep: "web/icons/potions/mirestep.png", mirethistle: "web/icons/potions/mirethistle.png", mirewine: "web/icons/potions/mirewine.png", mortuary_salts: "web/icons/potions/mortuary_salts.png", mudlarks_hush: "web/icons/potions/mudlarks_hush.png", mustering_cup: "web/icons/potions/mustering_cup.png", netmenders_dram: "web/icons/potions/netmenders_dram.png", night_porters_cup: "web/icons/potions/night_porters_cup.png", nightdraught: "web/icons/potions/nightdraught.png", ogre: "web/icons/potions/ogre.png", orchardwater: "web/icons/potions/orchardwater.png", ostlers_bottle: "web/icons/potions/ostlers_bottle.png", owl: "web/icons/potions/owl.png", owlwings_wash: "web/icons/potions/owlwings_wash.png", oxdraught: "web/icons/potions/oxdraught.png", pennymend: "web/icons/potions/pennymend.png", pennywhistle_cure: "web/icons/potions/pennywhistle_cure.png", pikemans_resolve: "web/icons/potions/pikemans_resolve.png", pilgrims_staff_tea: "web/icons/potions/pilgrims_staff_tea.png", pitchwater: "web/icons/potions/pitchwater.png", plasterers_cup: "web/icons/potions/plasterers_cup.png", potters_glaze: "web/icons/potions/potters_glaze.png", quarryblood: "web/icons/potions/quarryblood.png", quarrymans_bitter: "web/icons/potions/quarrymans_bitter.png", quarrymans_nerve: "web/icons/potions/quarrymans_nerve.png", quarrymend: "web/icons/potions/quarrymend.png", quickwater: "web/icons/potions/quickwater.png", quietwater: "web/icons/potions/quietwater.png", ratcatchers_dram: "web/icons/potions/ratcatchers_dram.png", ratnip: "web/icons/potions/ratnip.png", ratters_nip: "web/icons/potions/ratters_nip.png", reedcutters_brew: "web/icons/potions/reedcutters_brew.png", reedlight_vial: "web/icons/potions/reedlight_vial.png", reeves_measure: "web/icons/potions/reeves_measure.png", reliquary_wine: "web/icons/potions/reliquary_wine.png", ropers_eyewash: "web/icons/potions/ropers_eyewash.png", ropewalk_dram: "web/icons/potions/ropewalk_dram.png", rushlight: "web/icons/potions/rushlight.png", saltboilers_last: "web/icons/potions/saltboilers_last.png", salters_cure: "web/icons/potions/salters_cure.png", saltwatch: "web/icons/potions/saltwatch.png", sawyers_dram: "web/icons/potions/sawyers_dram.png", scar_salt_dram: "web/icons/potions/scar_salt_dram.png", scarbite: "web/icons/potions/scarbite.png", scarkeepers_vow: "web/icons/potions/scarkeepers_vow.png", scarlots_draw: "web/icons/potions/scarlots_draw.png", scarquiet: "web/icons/potions/scarquiet.png", scarsworn_vial: "web/icons/potions/scarsworn_vial.png", scarwater: "web/icons/potions/scarwater.png", scarwort_tea: "web/icons/potions/scarwort_tea.png", seamwater: "web/icons/potions/seamwater.png", sextons_tonic: "web/icons/potions/sextons_tonic.png", shadow: "web/icons/potions/shadow.png", shepherds_flask: "web/icons/potions/shepherds_flask.png", shieldwrights_dram: "web/icons/potions/shieldwrights_dram.png", shinglers_dram: "web/icons/potions/shinglers_dram.png", sickroom_barley: "web/icons/potions/sickroom_barley.png", slate_roof_cordial: "web/icons/potions/slate_roof_cordial.png", smelters_gulp: "web/icons/potions/smelters_gulp.png", smithsdram: "web/icons/potions/smithsdram.png", smokehouse_tonic: "web/icons/potions/smokehouse_tonic.png", snuffers_salve: "web/icons/potions/snuffers_salve.png", steadynerve: "web/icons/potions/steadynerve.png", stevedores_heft: "web/icons/potions/stevedores_heft.png", stillblood: "web/icons/potions/stillblood.png", stillwater_deep: "web/icons/potions/stillwater_deep.png", stonecutters_pour: "web/icons/potions/stonecutters_pour.png", stonewater: "web/icons/potions/stonewater.png", stormcallers_draught: "web/icons/potions/stormcallers_draught.png", superior: "web/icons/potions/superior.png", supreme: "web/icons/potions/supreme.png", sweetwater: "web/icons/potions/sweetwater.png", tallow_cup: "web/icons/potions/tallow_cup.png", tallowsalve: "web/icons/potions/tallowsalve.png", tanners_bitters: "web/icons/potions/tanners_bitters.png", tanners_long_cure: "web/icons/potions/tanners_long_cure.png", thatchers_cup: "web/icons/potions/thatchers_cup.png", thatchers_rub: "web/icons/potions/thatchers_rub.png", thawbottle: "web/icons/potions/thawbottle.png", thistle_tea: "web/icons/potions/thistle_tea.png", threshers_pint: "web/icons/potions/threshers_pint.png", tilers_draught: "web/icons/potions/tilers_draught.png", tinkers_phial: "web/icons/potions/tinkers_phial.png", tithe_barn_ale: "web/icons/potions/tithe_barn_ale.png", tollwater: "web/icons/potions/tollwater.png", turners_oil: "web/icons/potions/turners_oil.png", wallmend: "web/icons/potions/wallmend.png", wallwrights_mortar: "web/icons/potions/wallwrights_mortar.png", wardens_ward: "web/icons/potions/wardens_ward.png", wardwater: "web/icons/potions/wardwater.png", watchmans_pint: "web/icons/potions/watchmans_pint.png", weavers_thread: "web/icons/potions/weavers_thread.png", wellhead_draught: "web/icons/potions/wellhead_draught.png", wheelwrights_turn: "web/icons/potions/wheelwrights_turn.png", wickmenders_sip: "web/icons/potions/wickmenders_sip.png", willow_bark_tea: "web/icons/potions/willow_bark_tea.png", winter_vigil: "web/icons/potions/winter_vigil.png", wintercarters_dram: "web/icons/potions/wintercarters_dram.png", winterwatch: "web/icons/potions/winterwatch.png", woundwort_water: "web/icons/potions/woundwort_water.png", wyrmsbane: "web/icons/potions/wyrmsbane.png", wyrmwake_cup: "web/icons/potions/wyrmwake_cup.png" };
+function potionIcon(name) { var k = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var src = POTION_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "potion-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
+
 // esc() is kept for the two legacy innerHTML sites that remain (status line and
 // the "nothing yet" messages) - both build from the page's OWN strings, never
 // from the snapshot. New code does not use it.
@@ -476,6 +493,10 @@ function renderState(t, p) {
       const li = el("li", "rung " + st);
       if (st === "now") li.setAttribute("aria-current", "step");
       const body = el("div", "rg-body");
+      // H152: chronicle tier art on each rung
+      var tierEra = Math.min(3, Math.max(1, Math.ceil((i + 1) * 3 / N)));
+      var cIco = chronicleIcon("town_t" + tierEra + "_sm");
+      if (cIco) body.append(cIco);
       body.append(el("span", "rg-name", String(tr.name)));
       if (st === "now" && tr.see) body.append(el("span", "rg-see", String(tr.see)));
       li.append(el("span", "rg-dot", String(i + 1)), body,
@@ -1497,6 +1518,8 @@ function satchelBlock(h) {
   for (const r of rows) {
     const li = el("li", "sitem");
     li.append(icon(r.icon, "sic"));
+    // H152: potion art for potion items
+    if (r.icon === "potion") { var pIco = potionIcon(r.name); if (pIco) li.append(pIco); }
     const nm = el("span", "sname");
     nm.append(document.createTextNode(r.name));                 // viewer text: textContent
     if (r.qty > 1) nm.append(el("span", "sqty", " \u00d7" + r.qty));
@@ -1948,6 +1971,11 @@ function heroSheet(h, mode) {
       if (!known) unpubSlots.push(label.toLowerCase());
     }
     cell.append(tx);    // H23.3: the slot text block was built but never attached
+
+    // H150: armour art in body slot — icon from page-owned ARMOUR_ICONS whitelist
+    if (src === "a" && val) { var aIco = armourIcon(val); if (aIco) cell.append(aIco); }
+    // H151: weapon art in weapon slot — icon from page-owned WEAPON_ICONS whitelist
+    if (src === "w" && val) { var wIco = weaponArtIcon(val); if (wIco) cell.append(wIco); }
     grid.append(cell);
   }
   if (unpubSlots.length) gaps.push("gear slots (" + unpubSlots.join(", ") + ")");
@@ -1981,6 +2009,8 @@ function heroSheet(h, mode) {
     const carry = el("div", "carry");
     const brew = h.brews ? String(h.brews) : (+h.potions ? `${num(h.potions)} Mending` : "no brews");
     carry.append(carryChip("potion", brew), carryChip("flask", `${num(h.oil)} oil`), carryChip("coin", `${num(h.gold)} gold`));
+    // H152: potion art next to carried brew
+    if (h.brews) { var pIco = potionIcon(h.brews); if (pIco) carry.firstChild.append(pIco); }
     cr.append(carry);
     sheet.append(cr);
     // Satchel (H11): appears only when the snapshot carries items to sell; never faked.
@@ -2243,17 +2273,21 @@ function renderBags(raw) {
   }
   box.append(list);
 }
+// H147: fallen memorial icons — src from page-owned FALLEN_ICONS, safe for img.src (security invariant #2)
+var FALLEN_ICONS = { empty: "web/icons/fallen/fallen_empty.png", stone: "web/icons/fallen/fallen_stone.png" };
+function fallenIcon(key) { var src = FALLEN_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "fallen-icon"; img.width = 22; img.height = 22; return img; }
 function renderFallen(fs) {
   $("nFallen").textContent = fs.length ? fs.length : "";
   const box = $("fallenList");
   box.replaceChildren();
-  if (!fs.length) { box.append(el("p", "empty", FL_TEXT.empty || "No one has fallen. Yet.")); return; }
+  if (!fs.length) { var feIco = fallenIcon("empty"); if (feIco) box.append(feIco); box.append(el("p", "empty", FL_TEXT.empty || "No one has fallen. Yet.")); return; }
   for (let fi = 0; fi < fs.length; fi++) {
     const f = fs[fi];
     if (f == null || typeof f !== "object") continue;
     const g = el("article", "grave");
     g.dataset.fi = String(fi);            // H24: integer the page owns, so the finder can land here
     const head = el("div", "ghead");
+    var fsIco = fallenIcon("stone"); if (fsIco) head.append(fsIco);
     head.append(coat(nameOf(f), "md"));
     const who = el("div", "gwho");
     who.append(document.createTextNode(nameOf(f)));
@@ -7768,6 +7802,10 @@ function finderOpen(r) {
         cell.title = known ? label + " is empty." : "Not published yet.";
       }
       cell.append(tx);
+      // H150: armour art in body slot — icon from page-owned ARMOUR_ICONS whitelist
+      if (src === "a" && val) { var aIco = armourIcon(val); if (aIco) cell.append(aIco); }
+      // H151: weapon art in weapon slot — icon from page-owned WEAPON_ICONS whitelist
+      if (src === "w" && val) { var wIco = weaponArtIcon(val); if (wIco) cell.append(wIco); }
       grid.append(cell);
     }
     box.append(grid);
@@ -7775,6 +7813,8 @@ function finderOpen(r) {
     const carry = el("div", "carry");
     const brew = h.brews ? String(h.brews) : (+h.potions ? num(h.potions) + " Mending" : "no brews");
     carry.append(carryChip("potion", brew), carryChip("flask", num(h.oil) + " oil"), carryChip("coin", num(h.gold) + " gold"));
+    // H152: potion art next to carried brew
+    if (h.brews) { var pIco = potionIcon(h.brews); if (pIco) carry.firstChild.append(pIco); }
     box.append(carry);
     return box;
   }
@@ -7816,6 +7856,8 @@ function finderOpen(r) {
         const li = el("li", "rinv-row");
         const rc = rarityClass(r.rarity); if (rc) li.classList.add(rc);
         li.append(icon(satchelIconId(r.slot), "rinv-ic"));
+        // H152: potion art for potion items in inventory
+        if (satchelIconId(r.slot) === "potion") { var pIco = potionIcon(r.name); if (pIco) li.append(pIco); }
         const nm = el("span", "rinv-name", r.name);
         if (r.qty > 1) nm.append(el("small", "rinv-qty", " \u00d7" + num(r.qty)));
         li.append(nm);
@@ -7852,6 +7894,8 @@ function finderOpen(r) {
         vrows.slice(0, 30).forEach((r) => {
           const li = el("li", "rinv-row");
           li.append(icon(satchelIconId(r.slot), "rinv-ic"));
+          // H152: potion art for potion items in vault
+          if (satchelIconId(r.slot) === "potion") { var pIco = potionIcon(r.name); if (pIco) li.append(pIco); }
           li.append(el("span", "rinv-name", r.name + (r.qty > 1 ? " \u00d7" + num(r.qty) : "")));
           vul.append(li);
         });
@@ -8487,6 +8531,9 @@ function finderOpen(r) {
   // "unpublished" until daily.gd ships in the engine. No new hub_actions kind added
   // (per hub directive — game build must close 8-kind backlog first). DAILY_TEXT from
   // hub_daily_text (C-342). All DOM through el() — no innerHTML.
+  // H147: daily check-in icons — src from page-owned DAILY_ICONS, safe for img.src (security invariant #2)
+  var DAILY_ICONS = { done: "web/icons/daily/daily_done.png", missed: "web/icons/daily/daily_missed.png", ready: "web/icons/daily/daily_ready.png", streak: "web/icons/daily/daily_streak.png" };
+  function dailyIcon(key) { var src = DAILY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "daily-icon"; img.width = 20; img.height = 20; return img; }
   const dailyRoot = $("dailyBody"), dailyStat = $("dailyStatus");
   function paintDaily() {
     if (!dailyRoot) return;
@@ -8525,6 +8572,7 @@ function finderOpen(r) {
       if (streak != null && streak > 0) {
         const sEl = el("p", "daily-streak");
         const sText = streak === 1 ? (DAILY_TEXT.streak_one || "Streak: 1 day") : (DAILY_TEXT.streak || "Streak: {n} days").replace("{n}", num(streak));
+        var dsIco = dailyIcon("streak"); if (dsIco) sEl.append(dsIco);
         sEl.append(el("b", "daily-streak-num", sText));
         sEl.setAttribute("aria-label", (DAILY_TEXT.aria_streak || "Streak of {n} days").replace("{n}", num(streak)));
         card.append(sEl);
@@ -8545,8 +8593,10 @@ function finderOpen(r) {
       }
       // Status line
       if (doneToday) {
+        var ddIco = dailyIcon("done"); if (ddIco) card.append(ddIco);
         card.append(el("p", "daily-done", DAILY_TEXT.done_today || "You have checked in today. Come back tomorrow."));
       } else {
+        var drIco = dailyIcon("ready"); if (drIco) card.append(drIco);
         card.append(el("p", "daily-ready", DAILY_TEXT.ready || "You have not checked in today."));
       }
     }
@@ -8577,6 +8627,9 @@ function finderOpen(r) {
   // (hero.scout_status, hero.scout_report). "unpublished" until scout system ships.
   // No new hub_actions kind added (per hub directive). SCOUT_TEXT from hub_scout_text (C-342).
   // All DOM through el() — no innerHTML.
+  // H146: scout location icons — src from page-owned SCOUT_ICONS, safe for img.src (security invariant #2)
+  var SCOUT_ICONS = { broken_tower: "web/icons/scout/scout_broken_tower.png", burnt_wood: "web/icons/scout/scout_burnt_wood.png", crag_pass: "web/icons/scout/scout_crag_pass.png", lost: "web/icons/scout/scout_lost.png", mire_edge: "web/icons/scout/scout_mire_edge.png", old_road: "web/icons/scout/scout_old_road.png", pine_hollow: "web/icons/scout/scout_pine_hollow.png", ridgeline: "web/icons/scout/scout_ridgeline.png", scar_approach: "web/icons/scout/scout_scar_approach.png" };
+  function scoutIcon(key) { var src = SCOUT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "scout-icon"; img.width = 24; img.height = 24; return img; }
   const scoutRoot = $("scoutBody"), scoutStat = $("scoutStatus");
   function paintScout() {
     if (!scoutRoot) return;
@@ -8618,7 +8671,7 @@ function finderOpen(r) {
       if (scoutReport && typeof scoutReport === "object") {
         const rCard = el("div", "scout-report");
         rCard.append(el("h4", "room-h", SCOUT_TEXT.report || "Report"));
-        if (scoutReport.heading) rCard.append(el("p", "scout-heading", (SCOUT_TEXT.heading || "Where they went") + ": " + clean(String(scoutReport.heading), 60)));
+        if (scoutReport.heading) { var headKey = String(scoutReport.heading).toLowerCase().replace(/[^a-z_]/g, "_"); var sIco = scoutIcon(headKey); if (sIco) rCard.append(sIco); rCard.append(el("p", "scout-heading", (SCOUT_TEXT.heading || "Where they went") + ": " + clean(String(scoutReport.heading), 60))); }
         if (scoutReport.found) rCard.append(el("p", "", (SCOUT_TEXT.found || "They found: {item}").replace("{item}", clean(String(scoutReport.found), 60))));
         else rCard.append(el("p", "note", SCOUT_TEXT.found_nothing || "They found nothing worth carrying."));
         if (scoutReport.saw) rCard.append(el("p", "", (SCOUT_TEXT.saw || "They saw: {name}").replace("{name}", clean(String(scoutReport.saw), 60))));
@@ -8659,6 +8712,13 @@ function finderOpen(r) {
   // (hero.craft_recipes, hero.smithy_level). "unpublished" until crafting system ships.
   // No new hub_actions kind added (per hub directive — game build must close 2-kind
   // backlog first). CRAFT_TEXT from hub_craft_text (C-346). All DOM through el() — no innerHTML.
+  // H146: crafting icons — src from page-owned CRAFT_ICONS, safe for img.src (security invariant #2)
+  var CRAFT_ICONS = { armour: "web/icons/crafting/craft_armour.png", brew: "web/icons/crafting/craft_brew.png", forge: "web/icons/crafting/craft_forge.png", oil: "web/icons/crafting/craft_oil.png", repair: "web/icons/crafting/craft_repair.png", level_0: "web/icons/crafting/craft_level_0.png", level_1: "web/icons/crafting/craft_level_1.png", level_2: "web/icons/crafting/craft_level_2.png", level_3: "web/icons/crafting/craft_level_3.png", level_4: "web/icons/crafting/craft_level_4.png", level_5: "web/icons/crafting/craft_level_5.png", level_6: "web/icons/crafting/craft_level_6.png", level_7: "web/icons/crafting/craft_level_7.png", level_8: "web/icons/crafting/craft_level_8.png", level_9: "web/icons/crafting/craft_level_9.png" };
+  function craftIcon(key) { var src = CRAFT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "craft-icon"; img.width = 20; img.height = 20; return img; }
+  function craftLevelIcon(lvl) { var n = Math.max(0, Math.min(9, Math.floor(+lvl || 0))); return craftIcon("level_" + n); }
+  // H149: crafting material art — src from page-owned MATERIAL_ICONS, safe for img.src (security invariant #2)
+  var MATERIAL_ICONS = { bell_bronze: "web/icons/materials/bell_bronze.png", bellsteel_bar: "web/icons/materials/bellsteel_bar.png", bone_shard: "web/icons/materials/bone_shard.png", dragon_tooth: "web/icons/materials/dragon_tooth.png", ember_coal: "web/icons/materials/ember_coal.png", guild_steel_ingot: "web/icons/materials/guild_steel_ingot.png", hazel_heartwood: "web/icons/materials/hazel_heartwood.png", iron_ore: "web/icons/materials/iron_ore.png", lamp_glass: "web/icons/materials/lamp_glass.png", linen_thread: "web/icons/materials/linen_thread.png", reed_bundle: "web/icons/materials/reed_bundle.png", rune_slate: "web/icons/materials/rune_slate.png", tanned_hide: "web/icons/materials/tanned_hide.png", timber: "web/icons/materials/timber.png", waxed_cord: "web/icons/materials/waxed_cord.png", wool_cloth: "web/icons/materials/wool_cloth.png", wyrm_scale: "web/icons/materials/wyrm_scale.png" };
+  function materialIcon(key) { var src = MATERIAL_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "material-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
   const craftRoot = $("craftBody"), craftStat = $("craftStatus");
   function paintCraft() {
     if (!craftRoot) return;
@@ -8685,6 +8745,7 @@ function finderOpen(r) {
     const recipes = Array.isArray(h.craft_recipes) ? h.craft_recipes : [];
     const sLevel = h.smithy_level != null ? Number(h.smithy_level) : 0;
     if (sLevel > 0) {
+      var cLvlIco = craftLevelIcon(sLevel); if (cLvlIco) card.append(cLvlIco);
       card.append(el("p", "craft-level", (CRAFT_TEXT.smithy_now || "Your smithy is level {level}").replace("{level}", String(sLevel))));
     }
     if (!recipes.length) {
@@ -8696,6 +8757,7 @@ function finderOpen(r) {
         if (!r || typeof r !== "object") return;
         const li = el("li", "room-row");
         const rName = clean(String(r.output || r.name || "unknown"), 60);
+        var cTypeKey = r.craft_type ? String(r.craft_type).toLowerCase() : ""; var cTIco = craftIcon(cTypeKey); if (cTIco) li.append(cTIco);
         li.append(el("b", "", (CRAFT_TEXT.output || "Makes: {item}").replace("{item}", rName)));
         if (r.tier != null) li.append(el("span", "craft-tier", " " + (CRAFT_TEXT.tier_line || "Tier {tier}").replace("{tier}", String(r.tier))));
         if (r.cost != null) li.append(el("span", "craft-cost", " — " + (CRAFT_TEXT.cost || "Fee: {gold} gold").replace("{gold}", String(r.cost))));
@@ -8706,7 +8768,8 @@ function finderOpen(r) {
           const mUl = el("ul", "craft-mats");
           r.materials.slice(0, 10).forEach(function(m) {
             if (!m || typeof m !== "object") return;
-            const mLi = el("li", "");
+            const mLi = el("li", "craft-mat-row");
+            var mKey = String(m.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var mIco = materialIcon(mKey); if (mIco) mLi.append(mIco);
             const mName = clean(String(m.name || "material"), 40);
             const have = m.have != null ? Number(m.have) : 0;
             const need = m.need != null ? Number(m.need) : 1;
@@ -8850,6 +8913,9 @@ function finderOpen(r) {
   // Data from snapshot (hero.notices array). "unpublished" until notices system ships.
   // No new hub_actions kind added (per hub directive). NOT_TEXT from
   // hub_notices_text (C-347). All DOM through el() — no innerHTML.
+  // H146: notice type icons — src from page-owned NOTIFY_ICONS, safe for img.src (security invariant #2)
+  var NOTIFY_ICONS = { achievement: "web/icons/notify/notify_achievement.png", bounty_done: "web/icons/notify/notify_bounty_done.png", bounty_failed: "web/icons/notify/notify_bounty_failed.png", craft_done: "web/icons/notify/notify_craft_done.png", death: "web/icons/notify/notify_death.png", errand_done: "web/icons/notify/notify_errand_done.png", general: "web/icons/notify/notify_general.png", gold_earned: "web/icons/notify/notify_gold_earned.png", item_found: "web/icons/notify/notify_item_found.png", level_up: "web/icons/notify/notify_level_up.png", party_change: "web/icons/notify/notify_party_change.png", quest_done: "web/icons/notify/notify_quest_done.png", raid_survived: "web/icons/notify/notify_raid_survived.png", scout_done: "web/icons/notify/notify_scout_done.png", season_reward: "web/icons/notify/notify_season_reward.png" };
+  function notifyIcon(key) { var src = NOTIFY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "notify-icon"; img.width = 18; img.height = 18; return img; }
   const noticesRoot = $("noticesBody"), noticesStat = $("noticesStatus");
   function paintNotices() {
     if (!noticesRoot) return;
@@ -8902,6 +8968,7 @@ function finderOpen(r) {
       if (!n || typeof n !== "object") return;
       const li = el("li", n.read ? "room-row notice-read" : "room-row notice-new");
       const kind = n.kind ? clean(String(n.kind), 20) : "note";
+      var nType = n.notify_type ? String(n.notify_type).toLowerCase() : ""; var nIco = notifyIcon(nType) || notifyIcon("general"); if (nIco) li.append(nIco);
       const kindLabel = kindLabels[kind] || kind;
       li.append(el("span", "notice-kind", "[" + kindLabel + "]"));
       const msg = n.text ? clean(String(n.text), 200) : (NOT_TEXT.note || "…");
@@ -8918,6 +8985,9 @@ function finderOpen(r) {
   // Data from snapshot (hero.training fields). "unpublished" until training system ships.
   // No new hub_actions kind added (per hub directive). TRAIN_TEXT from
   // hub_training_text (C-347). All DOM through el() — no innerHTML.
+  // H146: training status icons — src from page-owned TRAIN_ICONS, safe for img.src (security invariant #2)
+  var TRAIN_ICONS = { enrolled: "web/icons/training/train_enrolled.png", graduated: "web/icons/training/train_graduated.png", lesson: "web/icons/training/train_lesson.png", skipped: "web/icons/training/train_skipped.png" };
+  function trainIcon(key) { var src = TRAIN_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "train-icon"; img.width = 20; img.height = 20; return img; }
   const trainRoot = $("trainBody"), trainStat = $("trainStatus");
   function paintTrain() {
     if (!trainRoot) return;
@@ -8966,6 +9036,7 @@ function finderOpen(r) {
     lessons.forEach(function(l) {
       const done = !!doneLessons[l.key];
       const li = el("li", done ? "room-row train-done" : "room-row train-todo");
+      var tLIco = trainIcon(done ? "lesson" : "skipped"); if (tLIco) li.append(tLIco);
       li.append(el("span", "", (done ? "✓ " : "○ ") + l.label));
       ul.append(li);
     });
@@ -8984,6 +9055,7 @@ function finderOpen(r) {
     card.append(kitCard);
     // Graduation
     if (totalDone >= lessons.length) {
+      var gradIco = trainIcon("graduated"); if (gradIco) card.append(gradIco);
       card.append(el("p", "train-graduate", TRAIN_TEXT.graduate || "You have completed all lessons!"));
       if (TRAIN_TEXT.graduate_hint) card.append(el("p", "note train-grad-hint", TRAIN_TEXT.graduate_hint));
     }
@@ -9097,6 +9169,9 @@ function finderOpen(r) {
   // retreat_in_scar, retreat_party, retreat_cost). "unpublished" until retreat
   // system ships. No new hub_actions kind added (per hub directive). RET_TEXT
   // from hub_retreat_text (C-347). All DOM through el() — no innerHTML.
+  // H147: retreat icons — src from page-owned RETREAT_ICONS, safe for img.src (security invariant #2)
+  var RETREAT_ICONS = { horn: "web/icons/retreat/retreat_horn.png", rearguard: "web/icons/retreat/retreat_rearguard.png", rout: "web/icons/retreat/retreat_rout.png", safe: "web/icons/retreat/retreat_safe.png" };
+  function retreatIcon(key) { var src = RETREAT_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "retreat-icon"; img.width = 22; img.height = 22; return img; }
   const retRoot = $("retreatBody"), retStat = $("retreatStatus");
   function paintRetreat() {
     if (!retRoot) return;
@@ -9127,15 +9202,19 @@ function finderOpen(r) {
     const isParty = !!h.retreat_party;
     const cost = h.retreat_cost != null ? h.retreat_cost : null;
     if (!inScar) {
+      var rsIco = retreatIcon("safe"); if (rsIco) card.append(rsIco);
       card.append(el("p", "retreat-unavail", RET_TEXT.unavailable || "You are not in the scar. There is nothing to fall back from."));
     } else if (cooldown) {
+      var rrIco = retreatIcon("rout"); if (rrIco) card.append(rrIco);
       card.append(el("p", "retreat-cd", (RET_TEXT.cooldown || "You can fall back again in {time}.").replace("{time}", cooldown)));
     } else if (ready) {
+      var rhIco = retreatIcon("horn"); if (rhIco) card.append(rhIco);
       card.append(el("p", "retreat-ready", RET_TEXT.ready || "You can fall back."));
     }
     // Party vs solo
     if (inScar) {
       if (isParty) {
+        var rgIco = retreatIcon("rearguard"); if (rgIco) card.append(rgIco);
         card.append(el("p", "retreat-party", RET_TEXT.party_note || "Your band goes with you. Everyone is called back together."));
       } else {
         card.append(el("p", "retreat-solo", RET_TEXT.solo_note || "You go back alone."));
@@ -9288,6 +9367,9 @@ function finderOpen(r) {
   // H112: Bounty Board panel (System 28). Read-only until engine System 28 lands.
   // No new hub_actions kind. Data from snapshot (town bounty_board + hero bounty fields).
   // BOUNTY_TEXT from hub_bounty_text (C-342). All DOM through el() — no innerHTML.
+  // H146: bounty icons — src from page-owned BOUNTY_ICONS, safe for img.src (security invariant #2)
+  var BOUNTY_ICONS = { clear_ten: "web/icons/bounty/bounty_clear_ten.png", clear_thirty: "web/icons/bounty/bounty_clear_thirty.png", clear_three: "web/icons/bounty/bounty_clear_three.png", craft_five: "web/icons/bounty/bounty_craft_five.png", craft_twenty: "web/icons/bounty/bounty_craft_twenty.png", errand_five: "web/icons/bounty/bounty_errand_five.png", errand_twenty: "web/icons/bounty/bounty_errand_twenty.png", scout_ten: "web/icons/bounty/bounty_scout_ten.png", scout_three: "web/icons/bounty/bounty_scout_three.png", slay_fifty: "web/icons/bounty/bounty_slay_fifty.png", slay_hundred: "web/icons/bounty/bounty_slay_hundred.png", slay_ten: "web/icons/bounty/bounty_slay_ten.png", streak_five: "web/icons/bounty/bounty_streak_five.png" };
+  function bountyIcon(key) { var src = BOUNTY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "bounty-icon"; img.width = 22; img.height = 22; return img; }
   const bountyRoot = $("bountyBody"), bountyStat = $("bountyStatus");
   function paintBounty() {
     if (!bountyRoot) return;
@@ -9332,6 +9414,7 @@ function finderOpen(r) {
         const claimed = bounty.claimed_by ? clean(String(bounty.claimed_by), 40) : "";
         const li = el("li", "room-row bounty-row");
         li.setAttribute("aria-label", (BOUNTY_TEXT.aria_bounty || "Bounty on {name}, {gold} gold").replace("{name}", target).replace("{gold}", reward));
+        var bTypeKey = bounty.bounty_type ? String(bounty.bounty_type).toLowerCase() : ""; var bIco = bountyIcon(bTypeKey); if (bIco) li.append(bIco);
         li.append(el("b", "bounty-target", (BOUNTY_TEXT.target || "Target: {name}").replace("{name}", target)));
         if (where) li.append(el("span", "bounty-where note", " " + (BOUNTY_TEXT.where || "Last seen: {place}").replace("{place}", where)));
         if (reward) li.append(el("span", "bounty-reward", " " + (BOUNTY_TEXT.reward || "Reward: {gold} gold").replace("{gold}", reward)));
@@ -9506,6 +9589,8 @@ function finderOpen(r) {
   // No new hub_actions kind (read-only until engine System 19 actions land).
   // DROPBAG_TEXT from hub_dropbag_text (C-342). All DOM through el() — no innerHTML.
   const dropbagRoot = $("dropbagBody"), dropbagStat = $("dropbagStatus");
+  const DROPBAG_ICONS = { fresh: "web/icons/places/dropbag_fresh.png", open: "web/icons/places/dropbag_open.png", gone: "web/icons/places/dropbag_gone.png", fading: "web/icons/places/dropbag_fading.png", gold: "web/icons/places/dropbag_gold.png", oil: "web/icons/places/dropbag_oil.png", potions: "web/icons/places/dropbag_potions.png" };
+  function dropbagIcon(key) { var src = DROPBAG_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dropbag-icon"; img.width = 22; img.height = 22; return img; }
   function paintDropbag() {
     if (!dropbagRoot) return;
     dropbagRoot.replaceChildren();
@@ -9536,6 +9621,7 @@ function finderOpen(r) {
       yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
     } else {
       const bagInfo = el("div", "dropbag-info");
+      var dbSt = myBag.gone ? "gone" : myBag.window_open ? "open" : "fresh"; var dbIc = dropbagIcon(dbSt); if (dbIc) bagInfo.append(dbIc);
       // Where it lies
       const floorN = myBag.floor != null ? String(myBag.floor) : "";
       if (floorN) {
@@ -9585,6 +9671,7 @@ function finderOpen(r) {
       floorBags.slice(0, 20).forEach(function(bag) {
         if (!bag || typeof bag !== "object") return;
         const li = el("li", "room-row dropbag-row");
+        var fbSt = bag.window_open ? "open" : "fresh"; var fbIc = dropbagIcon(fbSt); if (fbIc) li.append(fbIc);
         const owner = bag.name ? clean(String(bag.name), 40) : "?";
         li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", owner)));
         // Floor
@@ -9755,6 +9842,9 @@ function finderOpen(r) {
     return li;
   }
     // H117: Dice Table panel (hub_dice_text, 33 keys). Tavern dice game — stakes, throws, records.
+    // H147: dice table icons — src from page-owned DICE_ICONS, safe for img.src (security invariant #2)
+    var DICE_ICONS = { lose: "web/icons/dice/dice_lose.png", stake: "web/icons/dice/dice_stake.png", tie: "web/icons/dice/dice_tie.png", win: "web/icons/dice/dice_win.png" };
+    function diceIcon(key) { var src = DICE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dice-icon"; img.width = 20; img.height = 20; return img; }
     const diceTableRoot = $("diceTableBody"), diceTableStat = $("diceTableStatus");
     function paintDiceTable() {
       if (!diceTableRoot) return;
@@ -9787,6 +9877,7 @@ function finderOpen(r) {
       // Stake limits
       const limitsDiv = document.createElement("div");
       limitsDiv.className = "dice-table-limits";
+      var dsIco2 = diceIcon("stake"); if (dsIco2) limitsDiv.appendChild(dsIco2);
       limitsDiv.appendChild(el("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
       limitsDiv.appendChild(el("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
       card.appendChild(limitsDiv);
@@ -9822,6 +9913,7 @@ function finderOpen(r) {
         for (const t of throws) {
           const li = document.createElement("li");
           li.appendChild(el("span", clean(String(t.name ?? "?"), 40)));
+          var dKey = String(t.result ?? "").toLowerCase(); if (dKey === "win" || dKey === "lose" || dKey === "tie") { var dtIco = diceIcon(dKey); if (dtIco) li.appendChild(dtIco); }
           li.appendChild(el("span", " " + clean(String(t.result ?? "?"), 60)));
           ul.appendChild(li);
         }
@@ -9841,9 +9933,9 @@ function finderOpen(r) {
         if (own.last_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
         if (own.stake_line != null) { ownDiv.appendChild(el("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
         if (own.dealer_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
-        if (own.outcome === "win") { ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
-        else if (own.outcome === "lose") { ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
-        else if (own.outcome === "tie") { ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
+        if (own.outcome === "win") { var dwIco = diceIcon("win"); if (dwIco) ownDiv.appendChild(dwIco); ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
+        else if (own.outcome === "lose") { var dlIco = diceIcon("lose"); if (dlIco) ownDiv.appendChild(dlIco); ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
+        else if (own.outcome === "tie") { var dtiIco = diceIcon("tie"); if (dtiIco) ownDiv.appendChild(dtiIco); ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
         // Record
         const recDiv = document.createElement("div");
         recDiv.className = "dice-table-record";
@@ -9863,6 +9955,9 @@ function finderOpen(r) {
   // vault, members roll, all guilds list.
   // No hub_actions kind (read-only until engine guild system lands).
   // GUILD_TEXT from hub_guild_text. All DOM through el() — no innerHTML.
+  // H146: guild icons — src from page-owned GUILD_ICONS, safe for img.src (security invariant #2)
+  var GUILD_ICONS = { leader: "web/icons/guild/guild_leader.png", officer: "web/icons/guild/guild_officer.png", member: "web/icons/guild/guild_member.png", recruit: "web/icons/guild/guild_recruit.png", vault_empty: "web/icons/guild/guild_vault_empty.png", vault_full: "web/icons/guild/guild_vault_full.png" };
+  function guildIcon(key) { var src = GUILD_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "guild-icon"; img.width = 22; img.height = 22; return img; }
   const guildRoot = $("guildBody"), guildStat = $("guildStatus");
   function paintGuild() {
     if (!guildRoot) return;
@@ -9912,6 +10007,7 @@ function finderOpen(r) {
       }
       // Rank
       if (gRank) {
+        var gMyRkIco = guildIcon(gRank); if (gMyRkIco) yoursDiv.append(gMyRkIco);
         var rankKey = "rank_" + gRank;
         var rankLabel = GUILD_TEXT[rankKey] || gRank;
         yoursDiv.append(el("p", "guild-rank note", rankLabel));
@@ -9938,8 +10034,10 @@ function finderOpen(r) {
       var vaultDiv = el("div", "guild-vault");
       vaultDiv.append(el("h5", "room-h", GUILD_TEXT.vault_title || "Shared vault"));
       if (!vault) {
+        var veIco = guildIcon("vault_empty"); if (veIco) vaultDiv.append(veIco);
         vaultDiv.append(el("p", "note", GUILD_TEXT.vault_empty || "The vault is empty."));
       } else {
+        var vfIco = guildIcon("vault_full"); if (vfIco) vaultDiv.append(vfIco);
         if (vault.gold != null) {
           vaultDiv.append(el("p", "", (GUILD_TEXT.vault_gold || "Gold: {gold}").replace("{gold}", clean(String(vault.gold), 20))));
         }
@@ -9966,6 +10064,7 @@ function finderOpen(r) {
           var mRankLabel = GUILD_TEXT[mRankKey] || mRank;
           var li = el("li", "room-row guild-member-row");
           li.setAttribute("aria-label", (GUILD_TEXT.aria_guild || "Guild {name}, {n} members").replace("{name}", mName).replace("{n}", String(roll.length)));
+          var gRkIco = guildIcon(mRank); if (gRkIco) li.append(gRkIco);
           li.append(el("b", "guild-member-name", mName));
           if (mRankLabel) { li.append(el("span", "guild-member-rank tag", mRankLabel)); }
           ul.append(li);
@@ -10011,6 +10110,8 @@ function finderOpen(r) {
   // No hub_actions kind (read-only until engine prestige_reset kind lands).
   // PRES_TEXT from hub_prestige_text. All DOM through el() — no innerHTML.
   const presRoot = $("presBody"), presStat = $("presStatus");
+  const PRESTIGE_ICONS = { newcomer: "web/icons/places/prestige_newcomer.png", proven: "web/icons/places/prestige_proven.png", veteran: "web/icons/places/prestige_veteran.png", elite: "web/icons/places/prestige_elite.png", legend: "web/icons/places/prestige_legend.png" };
+  function prestigeIcon(key) { var src = PRESTIGE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "prestige-icon"; img.width = 24; img.height = 24; return img; }
   function paintPrestige() {
     if (!presRoot) return;
     presRoot.replaceChildren();
@@ -10056,6 +10157,7 @@ function finderOpen(r) {
       var rankP = el("p", "", rankLabel);
       if (pTotalRanks != null) { rankP.setAttribute("aria-label", (PRES_TEXT.aria_rank || "Mark {n} of {total}").replace("{n}", clean(String(pRank), 10)).replace("{total}", clean(String(pTotalRanks), 10))); }
       rankDiv.append(rankP);
+      var presKey = pRankName ? String(pRankName).toLowerCase().trim() : "newcomer"; var presIc = prestigeIcon(presKey); if (presIc) rankDiv.append(presIc);
     }
     if (pNextName) {
       rankDiv.append(el("p", "note", (PRES_TEXT.rank_next || "Next mark: {name}").replace("{name}", clean(String(pNextName), 40))));
@@ -10154,6 +10256,8 @@ function finderOpen(r) {
   // shadow_join/shadow_leave/shadow_take hub_actions kinds land in the engine.
   // SHADOW_TEXT from hub_shadow_text (40 keys). All DOM through el() — no innerHTML.
   const shadowRoot = $("shadowBody"), shadowStat = $("shadowStatus");
+  const SHADOW_ICONS = { cells: "web/icons/shadow/shadow_cells.png", duel: "web/icons/shadow/shadow_duel.png", hall_1: "web/icons/shadow/shadow_hall_1.png", hall_2: "web/icons/shadow/shadow_hall_2.png", hall_3: "web/icons/shadow/shadow_hall_3.png", job: "web/icons/shadow/shadow_job.png", job_extortion: "web/icons/shadow/shadow_job_extortion.png", job_forgery: "web/icons/shadow/shadow_job_forgery.png", job_sabotage: "web/icons/shadow/shadow_job_sabotage.png", job_smuggling: "web/icons/shadow/shadow_job_smuggling.png", record: "web/icons/shadow/shadow_record.png", steal: "web/icons/shadow/shadow_steal.png" };
+  function shadowIcon(key) { var src = SHADOW_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "shadow-icon"; img.width = 22; img.height = 22; return img; }
   function paintShadow() {
     if (!shadowRoot) return;
     shadowRoot.replaceChildren();
@@ -10210,6 +10314,7 @@ function finderOpen(r) {
     var hallLvl = h.shadow_hall_level != null ? h.shadow_hall_level : null;
     if (hallLvl != null && Number.isFinite(+hallLvl)) {
       hallDiv.append(el("p", "", (SHADOW_TEXT.hall_level || "The hall is level {level}.").replace("{level}", clean(String(+hallLvl), 10))));
+      var hallKey = +hallLvl >= 3 ? "hall_3" : +hallLvl >= 2 ? "hall_2" : "hall_1"; var hallIc = shadowIcon(hallKey); if (hallIc) hallDiv.append(hallIc);
     }
     hallDiv.append(el("p", "note", SHADOW_TEXT.hall_grow || "The hall grows as its members do."));
     hallDiv.append(el("p", "note", SHADOW_TEXT.hall_note || "What the hall takes, the town may take back."));
@@ -10226,6 +10331,7 @@ function finderOpen(r) {
       darkBoard.slice(0, 10).forEach(function(job) {
         if (!job || typeof job !== "object") return;
         var li = el("li", "room-row shadow-job");
+        var jnLow = (job.name ? String(job.name) : "").toLowerCase().replace(/[^a-z]/g, ""); var jIc = shadowIcon("job_" + jnLow) || shadowIcon("job"); if (jIc) li.append(jIc);
         var jobName = job.name ? clean(String(job.name), 60) : "";
         var jobLine = el("p", "shadow-job-name", (SHADOW_TEXT.job_line || "{job}").replace("{job}", jobName));
         jobLine.setAttribute("aria-label", (SHADOW_TEXT.aria_job || "Dark work: {job}").replace("{job}", jobName));
@@ -10245,6 +10351,7 @@ function finderOpen(r) {
     // --- JAIL section ---
     var jailDiv = el("div", "shadow-jail");
     jailDiv.append(el("h4", "room-h", SHADOW_TEXT.jail_title || "The cells"));
+    var cellIc = shadowIcon("cells"); if (cellIc) jailDiv.append(cellIc);
     var jailed = !!h.jailed;
     if (jailed) {
       var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
@@ -10380,6 +10487,9 @@ function finderOpen(r) {
   // H121: Encyclopedia panel (hub_encyclopedia_text, 36 keys). The Ledger of Things —
   // drops, materials, recipes discovery. Read-only viewer of snapshot encyclopedia data.
   // ENCY_TEXT from hub_encyclopedia_text. All DOM through el() — no innerHTML.
+  // H147: encyclopedia/lore icons — src from page-owned LORE_ICONS, safe for img.src (security invariant #2)
+  var LORE_ICONS = { book: "web/icons/lore/lore_book.png", chapters: "web/icons/lore/lore_chapters.png", crier: "web/icons/lore/lore_crier.png", empty: "web/icons/lore/lore_empty.png", plaque: "web/icons/lore/lore_plaque.png", stone: "web/icons/lore/lore_stone.png", turn: "web/icons/lore/lore_turn.png", unpublished: "web/icons/lore/lore_unpublished.png" };
+  function loreIcon(key) { var src = LORE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "lore-icon"; img.width = 20; img.height = 20; return img; }
   const encyRoot = $("encyBody"), encyStat = $("encyStatus");
   function paintEncyclopedia() {
     if (!encyRoot) return;
@@ -10396,6 +10506,7 @@ function finderOpen(r) {
     encyRoot.append(top);
     var h = myHeroRow();
     var card = el("div", "ency-card hub-card");
+    var lbIco = loreIcon("book"); if (lbIco) card.append(lbIco);
     card.append(el("h3", "room-h", ENCY_TEXT.title || "The Ledger of Things"));
     card.append(el("p", "note", ENCY_TEXT.intro || "The town keeps a record of every drop and every recipe. You see what your hands have already met."));
     if (!h) {
@@ -10521,6 +10632,7 @@ function finderOpen(r) {
       // Count line
       if (totalCount === 0) {
         var emptyKey = "empty_" + activeTab;
+        var leIco = loreIcon("empty"); if (leIco) contentDiv.append(leIco);
         contentDiv.append(el("p", "note", ENCY_TEXT[emptyKey] || "No entries are recorded."));
         return;
       }
@@ -10547,6 +10659,7 @@ function finderOpen(r) {
         var entryName = it.known ? clean(String(it.name || ""), 60) : (ENCY_TEXT.unknown_name || "???");
         var state = it.known ? (ENCY_TEXT.known || "Known") : (ENCY_TEXT.unknown || "Not yet found");
         li.setAttribute("aria-label", (ENCY_TEXT.aria_entry || "{name}, {state}").replace("{name}", entryName).replace("{state}", state));
+        if (it.known) { var ltIco = loreIcon("turn"); if (ltIco) li.append(ltIco); }
         var nameP = el("p", "ency-entry-name", entryName);
         li.append(nameP);
         li.append(el("span", "ency-entry-state", state));
@@ -10605,6 +10718,9 @@ function finderOpen(r) {
   // Town stalls from snapshot (town.viewer_stalls[]), hero stall from hero fields.
   // No hub_actions kind yet (System 29 not shipped). Read-only until engine lands.
   // SHOP_VS_TEXT from hub_viewershop_text (C-348). All DOM through el() — no innerHTML.
+  // H147: viewer shop icons — src from page-owned SHOP_ICONS, safe for img.src (security invariant #2)
+  var SHOP_ICONS = { closed: "web/icons/shops/shop_closed.png", open: "web/icons/shops/shop_open.png", sold: "web/icons/shops/shop_sold.png", stocked: "web/icons/shops/shop_stocked.png" };
+  function shopIcon(key) { var src = SHOP_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "shop-icon"; img.width = 20; img.height = 20; return img; }
   const vsRoot = $("viewershopBody"), vsStat = $("viewershopStatus");
   function paintViewershop() {
     if (!vsRoot) return;
@@ -10649,6 +10765,7 @@ function finderOpen(r) {
           : (SHOP_VS_TEXT.owner || "{name}\u2019s stall").replace("{name}", ownerName);
         li.append(el("b", "vs-name", stallName));
         li.append(el("span", "vs-owner", " \u2014 " + ownerLabel));
+        var shIco = shopIcon(stall.open ? "open" : "closed"); if (shIco) li.append(shIco);
         const status = stall.open ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed");
         li.append(el("span", "vs-status" + (stall.open ? " vs-open" : " vs-closed"), " \u00b7 " + status));
         if (stall.stock_count != null) {
@@ -10669,7 +10786,7 @@ function finderOpen(r) {
             if (item.qty != null && item.qty > 1) {
               sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
             }
-            if (item.sold) {
+            if (item.sold) { var slIco = shopIcon("sold"); if (slIco) sli.append(slIco);
               sli.append(el("span", "vs-sold-tag", " " + (SHOP_VS_TEXT.sold || "Sold")));
             }
             shelf.append(sli);
@@ -10691,6 +10808,7 @@ function finderOpen(r) {
     } else {
       const sName = clean(String(h.stall_name), 40);
       myStall.append(el("p", "vs-mystall-name", (SHOP_VS_TEXT.stall_name || "Stall name") + ": " + sName));
+      var msIco = shopIcon(!!h.stall_open ? "open" : "closed"); if (msIco) myStall.append(msIco);
       const myOpen = !!h.stall_open;
       myStall.append(el("span", "vs-status" + (myOpen ? " vs-open" : " vs-closed"),
         myOpen ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed")));
@@ -11377,6 +11495,8 @@ function finderOpen(r) {
   // No new hub_actions kind (read-only until engine System 32 lands).
   // DEEDS_TEXT from hub_achievements_text (C-342). All DOM through el() — no innerHTML.
   const deedsRoot = $("deedsBody"), deedsStat = $("deedsStatus");
+  const DEED_ICONS = { earned: "web/icons/places/deed_earned.png", locked: "web/icons/places/deed_locked.png", fifty_errands: "web/icons/places/deed_fifty_errands.png", first_dawn: "web/icons/places/deed_first_dawn.png", first_errand: "web/icons/places/deed_first_errand.png", first_prestige: "web/icons/places/deed_first_prestige.png", month_keeper: "web/icons/places/deed_month_keeper.png", night_owl: "web/icons/places/deed_night_owl.png", proven_rank: "web/icons/places/deed_proven_rank.png", shadow_sworn: "web/icons/places/deed_shadow_sworn.png", streak_seven: "web/icons/places/deed_streak_seven.png", streak_three: "web/icons/places/deed_streak_three.png", ten_errands: "web/icons/places/deed_ten_errands.png", veteran_rank: "web/icons/places/deed_veteran_rank.png", virtuous: "web/icons/places/deed_virtuous.png", week_walker: "web/icons/places/deed_week_walker.png" };
+  function deedIcon(key) { var src = DEED_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "deed-icon"; img.width = 20; img.height = 20; return img; }
   function paintDeeds() {
     if (!deedsRoot) return;
     deedsRoot.replaceChildren();
@@ -11447,6 +11567,7 @@ function finderOpen(r) {
           const isHidden = !!d.hidden && !isEarned;
           const li = el("li", "deeds-row" + (isEarned ? " deed-earned" : " deed-locked"));
           li.setAttribute("aria-label", (DEEDS_TEXT.aria_deed || "{name}, {state}").replace("{name}", name).replace("{state}", isEarned ? (DEEDS_TEXT.earned || "Earned") : (DEEDS_TEXT.locked || "Not yet earned")));
+          var dKey = isHidden ? "locked" : (function(){ var n = (d.name != null ? String(d.name) : "").toLowerCase().replace(/\bof\b|\bthe\b|\ba\b/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); return DEED_ICONS[n] ? n : (isEarned ? "earned" : "locked"); })(); var dIc = deedIcon(dKey); if (dIc) li.append(dIc);
           if (isHidden) {
             li.append(el("span", "deed-name deed-hidden-name", DEEDS_TEXT.hidden || "A hidden deed. Keep walking."));
           } else {
@@ -11489,6 +11610,7 @@ function finderOpen(r) {
       const rul = el("ul", "room-list deeds-list");
       recentDeeds.slice(0, 5).forEach(function(d) {
         const li = el("li", "deeds-row deed-earned deed-recent-item");
+        var rdKey = (function(){ var n = (d.name ? String(d.name) : "").toLowerCase().replace(/\bof\b|\bthe\b|\ba\b/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); return DEED_ICONS[n] ? n : "earned"; })(); var rdIc = deedIcon(rdKey); if (rdIc) li.append(rdIc);
         li.append(el("b", "deed-name", clean(String(d.name || ""), 60)));
         if (d.earned_on) li.append(el("span", "deed-date note", " \u2014 " + (DEEDS_TEXT.earned_on || "Earned {date}").replace("{date}", clean(String(d.earned_on), 20))));
         rul.append(li);

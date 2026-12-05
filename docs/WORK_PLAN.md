@@ -6,6 +6,12 @@
 # Hub publish 137 READY (gh-pages commit acb0ecaf7, push blocked by auto mode).
 # app.js v75 + style.css v60 + index.html + og.png + fonts/ + icons/ + web/.
 # gh-pages = main root tree 7fb59ccc (12697 files). acb0ecaf7 commit (UNPUSHED).
+﻿# WORK_PLAN.md — TL RUN 139 (12:58 CT 5 Dec 2026)
+# FOUR merges this cycle. S313 (gatehouse tier ladder art wired),
+# H151 (47 weapon art icons), C-390 (scout_regions _alt3 banks, +48 lines),
+# art town survey addendum (house t2/t3 grey flag resolved).
+# Hub publish 135 current (SV-151 swept). Pub 136 pending.
+# app.js v74 + style.css v59 + index.html + og.png + fonts/ + icons/ + web/.
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
@@ -42,6 +48,30 @@ Dead data steady at 8. All 5 guards PASS.
 
 Standing order trigger state: NOT APPROACHING. TL-140 landed 4 non-trivial
 merges. Zero-merge counter = 0.
+TL-139 (12:58 CT 5 Dec): FOUR merges, all non-trivial.
+
+S313 wired gatehouse tier ladder art meshes into town.gd (+63 lines).
+New _gate_tower_nodes/_gate_span_nodes arrays track gate art. _tower(gate=true)
+loads town_gatetower_t1.glb, _gatehouse() loads town_gatespan_t1.glb with yaw
+and x-scale. New swap_gate_tier(new_tier) replaces all gate art on tier change
+(t1/t2/t3 variants). growth.gd calls swap_gate_tier when building tier changes
+(+3 lines). All 6 GLB files verified present in assets/buildings/.
+
+H151 wired 47 weapon art icons via WEAPON_ICONS constant map + weaponArtIcon()
+helper. Categories: Arcane (12), Axe (9), Blade (15), Open (5), Ranged (7) = 48
+total entries. Same createElement pattern as H150. app.js v73->v74, style.css
+v58->v59. innerHTML unchanged at 45. Security gate PASS. Pub 136 pending.
+
+C-390 added sent_alt3 and back_alt3 banks for 8 scout regions in
+lore_lines.json (+83 lines). Continues dead-data pool thickening.
+
+Art shipped town survey addendum: house t2/t3 flat grey flag is NOT a defect,
+all MI_* material names present in GLBs, _dress() repaints them in-engine.
+
+Dead data steady at 8. All 5 guards PASS.
+
+Standing order trigger state: NOT APPROACHING. TL-139 landed 4 non-trivial
+merges (S313, H151, C-390, art addendum). Zero-merge counter = 0.
 
 BLOCKER ON MR. E: gh-pages push blocked by auto mode. Need manual push.
 NEEDS MR. E: gh-pages push (git push origin acb0ecaf7:gh-pages from bellmire-sup).
@@ -190,6 +220,7 @@ change (S303 does not require a rebuild - just attaches an existing
 subsystem).
 
 ## TAKE THIS NEXT
+## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
 S314 DONE (TL-140 merge from laptop) — Smithy tier ladder in town.gd:
@@ -210,8 +241,28 @@ C-391 DONE (TL-140 merge from content) — scout_regions _alt4 (+48 lines)
 C-390 DONE (TL-139 merge) — scout_regions _alt3 banks.
 C-389 DONE (TL-138 merge) — rally_lines _alt4 banks.
 C-388 DONE (TL-137 merge) — dye_flavour._alt +30, shadow_extras _alt4.
+S313 DONE (3e6912d3e, TL-139 merge from laptop) — Gatehouse tier ladder
+  art wired into town.gd. _gate_tower_nodes/_gate_span_nodes arrays,
+  _tower(gate=true), _gatehouse(), swap_gate_tier(new_tier). growth.gd
+  calls swap_gate_tier on building tier change (+3 lines). 6 GLB verified.
+S310 stood down (TL-135 held lock, no code changes).
+S309 DONE (496e07096, TL-134 merge) — Dormant audio voices wired.
+S308 DONE (d49e3f4ae, TL-133 merge) — FakeTown 14 real subsystems 150/150.
+S307 DONE (cbafdfe58, TL-132 merge) — playtest_live_hour.gd (302 lines).
+S306 DONE (c3fcb5fe8, TL-131 merge) — Rally subsystem attach. CLOSED.
+S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
+NEXT: Continue town visual progression or as supervisor directs.
+
+### CONTENT (content)
+C-390 DONE (464e1ca59, TL-139 merge from content) — scout_regions _alt3
+  banks: sent_alt3 and back_alt3 for 8 regions (+83 lines, 3 lines each).
+  Also added _note_c390 key. Continues dead-data pool thickening.
+C-386 DONE (b85d31f0b, TL-135 merge) — scout_regions _alt2 banks (+48 lines).
+C-385 DONE (687a2d0bb, TL-134 merge) — _alt4 banks across 4 dead-data key
+  families (+28 lines).
+C-383/C-384 DONE (b74b9532d, TL-133 merge) — _alt3 rally_lines 9 pools.
+C-383 DONE (21f520445, TL-132 merge) — _alt3 stall_lines + bet_lines.
 NEXT: Continue dead-data pool thickening or as supervisor directs.
-  Pick the next thin pool from the dead-data 8 list.
 
 ### ART (art)
 Town survey addendum 2 DONE (TL-140 merge from art) — weak-growth flags
@@ -229,15 +280,40 @@ H152 DONE (TL-140 merge from hub) — CHRONICLE_ICONS (6) + POTION_ICONS
 H151 DONE (TL-139 merge) — WEAPON_ICONS 47, pub 136.
 H150 DONE (TL-138 merge) — ARMOUR_ICONS 10, pub 135.
 NEXT: Hub icon wiring or as supervisor directs.
+Town survey addendum DONE (7db036970, TL-139 merge from art) —
+  house t2/t3 flat grey flag resolved (NOT a defect, _dress() repaints).
+Gatehouse tier ladder DONE (a1a2809bb, TL-135 merge) —
+  6 GLB meshes, 26 renders, gategen.py (655 lines).
+Watchtower tier ladder DONE (8bddda770, TL-134 merge) —
+  3 GLB meshes, 16 renders, towergen.py (504 lines).
+Apothecary tier ladder DONE (6037a7abc, TL-133 merge) — 3 GLB + 14 renders.
+Rally_lapsed icon DONE (6d82f79a2, TL-132 merge) — 9.6KB PNG.
+NEXT: Next building tier ladder or as supervisor directs.
+
+### HUB (hub)
+H151 DONE (2981c13e1, TL-139 merge from hub) — 47 weapon art icons wired
+  via WEAPON_ICONS constant map + weaponArtIcon() helper. Categories:
+  Arcane (12), Axe (9), Blade (15), Open (5), Ranged (7). app.js v73->v74,
+  style.css v58->v59. innerHTML unchanged at 45. Security gate PASS.
+H149 DONE (TL-138 merge) — 17 material icons wired.
+H148 DONE (TL-138 merge) — 4 icon categories, 8 wiring points.
+H147 DONE (d47e37448, TL-135 merge) — 6 icon categories (26 icons).
+H146 DONE (f4fb57e5b, TL-134 merge) — 6 icon categories (64 icons).
+H145 DONE (a445cf8ad, TL-133 merge) — rally state icons, pub 130.
+H144 DONE (08f59a741, TL-132 merge) — strict-mode rally scoping fix.
+NEXT: H152 continue icon wiring (chronicle 6 icons, potions 232 icons)
+  or as supervisor directs.
 
 ### CHATBOT (chatbot)
 Sync only this cycle (merge origin/main).
 B303 last B-series work (3 hub-router stubs).
-NEXT: B308 or as supervisor directs. No pending verb authorizations.
+NEXT: Chat-line Phase 4 command cooldowns or as supervisor directs.
 
 ### HUD (hud-ui)
 Stand-down continues (13:58 CT). Sync only this cycle.
 U318 stand-down note. No code changes.
+Stand-down continues (12:58 CT). No code changes.
+U311/U312/U313 stand-down notes merged previously.
 NEXT: As supervisor directs. Stand-down in effect.
 ## DEAD DATA (8 unread keys — steady from TL-135)
 dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,

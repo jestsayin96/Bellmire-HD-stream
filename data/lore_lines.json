@@ -24083,7 +24083,67 @@
         "iron": "Dark grey, like a gate bar.",
         "oak": "Oiled oak brown.",
         "wheat": "Ripe wheat. Wears the sun well.",
-        "frost": "Pale blue, the first frost."
+        "frost": "Pale blue, the first frost.",
+        "blood": "Red gone brown. Best not to ask.",
+        "pitch": "Black and glossy, like tar.",
+        "dusk": "Purple-grey. The lamps are not lit yet.",
+        "fog": "Pale grey. You cannot see past it.",
+        "verdigris": "Green that grows on old bronze.",
+        "saffron": "Deep yellow. A little goes far.",
+        "clay": "The red of the clay bank.",
+        "lichen": "Grey-green. Grows on the old walls.",
+        "storm": "Blue-grey. Rain before the day is out.",
+        "candle": "Warm yellow, like one candle in a window.",
+        "garnet": "A deep red, close to wine.",
+        "pine": "Dark green, near black. Smells of resin.",
+        "tin": "Dull grey. A kettle colour.",
+        "murk": "Green-brown, like standing water.",
+        "harlred": "Harl's banner red, faded by weather.",
+        "scarglass": "Pale violet. Light through Scar glass.",
+        "carp": "Flat grey-green. A mud carp's back.",
+        "bell": "Brass yellow, like the bell in the square.",
+        "chronicle": "Dark blue ink. The Chronicle's cover.",
+        "mourning": "Grey for the fallen. Worn quietly.",
+        "oilskin": "Green-black. Sheds the rain.",
+        "cider": "Amber. Pressed in the autumn.",
+        "forge": "Orange, the moment before the hammer falls.",
+        "snow": "White and hard to keep clean.",
+        "peat": "Brown cut from the bog.",
+        "woad": "Vat blue. It stinks until it dries.",
+        "madder": "Red from a root. Plain and lasting.",
+        "tallow": "Pale cream, like a poor man's candle.",
+        "thaw": "Grey-blue. The road's first melt.",
+        "rot": "Wet brown. Timber going soft.",
+        "hoarfrost": "Rime on the rails before the sun is up.",
+        "cinderfall": "Grey-brown, like the street after a bad night.",
+        "meltwater": "Pale spring water running off the thatch.",
+        "lampblack": "The black a lamp leaves on the ceiling.",
+        "clapper": "Dull gold. A bell tongue worn smooth.",
+        "ossuary": "Dry bone white. Quiet and clean.",
+        "gravewyrm": "Green-grey, the shade of deep wet earth.",
+        "nightwing": "Black, with a shine only when it moves.",
+        "duchess": "Pale pearl. It looks dearer than it is.",
+        "mourncoil": "A tight dark teal. Hard to read by lamplight.",
+        "hollow": "Olive, from a log nobody turned over.",
+        "toll": "Toll-box brown. Handled by many.",
+        "barracks": "Issue brown-grey. Nobody chose it.",
+        "grainsack": "The tan of a sack that has carried a lot.",
+        "tannin": "Oak-bark brown. Stains the fingers.",
+        "blueglass": "Window blue, thin and clear.",
+        "sedge": "Yellow-green off the marsh edge.",
+        "quarry": "Stone-dust grey. It gets everywhere.",
+        "lampoil": "Pale gold, held up to a flame.",
+        "soot": "Chimney black. Rubs onto sleeves.",
+        "brick": "Plain red-brown, like the kiln wall.",
+        "flaxen": "Pale yellow, like the stalk before retting.",
+        "bellbronze": "Warm bronze, fresh from the mould.",
+        "fenwater": "Still and green-black. Don't drink it.",
+        "lampwick": "Honey yellow, the flame's own edge.",
+        "quarrydust": "Powdered stone, grey with a little brown.",
+        "hostbone": "Off-white, the colour of the long table.",
+        "wickash": "Dull grey, what a candle leaves.",
+        "fordmud": "Dark brown. It stays on the boots a week.",
+        "crierred": "The Crier's red, faded at the cuff."
       }
   },
   "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
@@ -26372,6 +26432,36 @@
         "The scout is down from the Ridgeline with a sore neck and a long report.",
         "The scout came off the Ridgeline windburnt and talkative.",
         "The scout is back from the Ridgeline. The view was good."
+      ],
+      "sent_alt2": [
+        "A scout goes up the Ridgeline before the wind gets up.",
+        "A scout takes the north path to the high ground.",
+        "A scout climbs the Ridgeline to count smoke."
+      ],
+      "back_alt2": [
+        "The scout is down from the Ridgeline. Nothing moved on the plain.",
+        "The scout came off the Ridgeline with a cold nose and a clear map.",
+        "The scout is back from the Ridgeline and hungry."
+      ],
+      "sent_alt3": [
+        "A scout climbs the Ridgeline with a coil of rope and a flask.",
+        "A scout heads up the ridge to watch the north road.",
+        "A scout takes the Ridgeline at dawn to see who stirs."
+      ],
+      "back_alt3": [
+        "The scout is down from the Ridgeline with a map and a blister.",
+        "The scout came off the Ridgeline. The north road is empty.",
+        "The scout is back from the Ridgeline, hoarse from the wind."
+      ],
+      "sent_alt4": [
+        "A scout goes up the Ridgeline with a cold supper.",
+        "A scout takes the ridge to watch the weather come in.",
+        "A scout climbs north and sits where the road can be seen."
+      ],
+      "back_alt4": [
+        "The scout is down from the Ridgeline. The north was clear.",
+        "The scout came off the Ridgeline with a red nose and a short list.",
+        "The scout is back from the Ridgeline. Nothing on the road."
       ]
     },
     "old_road": {
@@ -26388,6 +26478,36 @@
         "The scout is back from the Old Road with grass in the boots.",
         "The scout walked the Old Road to its end and came home.",
         "The scout is in from the Old Road. The ruts are older than they look."
+      ],
+      "sent_alt2": [
+        "A scout follows the Old Road past the last milestone.",
+        "A scout takes the Old Road at a walk.",
+        "A scout goes out the Old Road, watching the ditches."
+      ],
+      "back_alt2": [
+        "The scout is back from the Old Road with burrs on the cloak.",
+        "The scout came in off the Old Road. No fresh wheel marks.",
+        "The scout is in from the Old Road, dusty and unhurried."
+      ],
+      "sent_alt3": [
+        "A scout follows the Old Road past the last milestone.",
+        "A scout walks the Old Road and reads the ruts.",
+        "A scout takes the grass-grown road, bow unstrung."
+      ],
+      "back_alt3": [
+        "The scout is in from the Old Road. Fresh tracks, not many.",
+        "The scout came back down the Old Road with mud to the knee.",
+        "The scout is back from the Old Road and wants a stool."
+      ],
+      "sent_alt4": [
+        "A scout walks the Old Road to see what the rain moved.",
+        "A scout goes down the Old Road looking for new wheel marks.",
+        "A scout takes the Old Road at a steady pace."
+      ],
+      "back_alt4": [
+        "The scout is back from the Old Road. One cart, going away.",
+        "The scout came in off the Old Road with a full water skin.",
+        "The scout is in from the Old Road and has little to report."
       ]
     },
     "pine_hollow": {
@@ -26404,6 +26524,36 @@
         "The scout is back from Pine Hollow, smelling of resin.",
         "The scout is out of the pines with a pocket of herbs.",
         "The scout came up from Pine Hollow. It was quiet, which is a report."
+      ],
+      "sent_alt2": [
+        "A scout steps down into Pine Hollow, careful of the roots.",
+        "A scout goes to Pine Hollow to check the snares.",
+        "A scout takes the shaded path into the pines."
+      ],
+      "back_alt2": [
+        "The scout is back from Pine Hollow with bark on the sleeves.",
+        "The scout is out of Pine Hollow. The deer trails were fresh.",
+        "The scout came up from the hollow smelling of pine and damp."
+      ],
+      "sent_alt3": [
+        "A scout slips into Pine Hollow where the wind dies.",
+        "A scout goes to Pine Hollow to see what the herbwives left.",
+        "A scout enters the pines and walks softly."
+      ],
+      "back_alt3": [
+        "The scout is out of Pine Hollow smelling of resin.",
+        "The scout came from Pine Hollow with needles in the hair.",
+        "The scout is back from Pine Hollow. It was quiet."
+      ],
+      "sent_alt4": [
+        "A scout enters Pine Hollow with soft boots.",
+        "A scout goes to Pine Hollow to check the snares.",
+        "A scout takes the needle path into the hollow."
+      ],
+      "back_alt4": [
+        "The scout is back from Pine Hollow. The snares were empty.",
+        "The scout came out of Pine Hollow with sap on the sleeve.",
+        "The scout is in from Pine Hollow. Nothing stirred."
       ]
     },
     "crag_pass": {
@@ -26420,6 +26570,36 @@
         "The scout is out of the Crag Pass with a torn sleeve.",
         "The scout came through the Crag Pass and is glad of flat ground.",
         "The scout is back from the Crag Pass, skinned at the knee."
+      ],
+      "sent_alt2": [
+        "A scout goes into the Crag Pass with a hand on the wall.",
+        "A scout climbs the pass, testing each foothold.",
+        "A scout takes the Crag Pass at dawn, when the rock is dry."
+      ],
+      "back_alt2": [
+        "The scout is out of the Crag Pass, dust in the hair.",
+        "The scout is back from the pass with a bruised shoulder.",
+        "The scout came down the Crag Pass faster than they went up."
+      ],
+      "sent_alt3": [
+        "A scout edges into the Crag Pass, back to the stone.",
+        "A scout climbs to the Crag Pass to watch the narrows.",
+        "A scout goes up to the pass before the light changes."
+      ],
+      "back_alt3": [
+        "The scout is back from the Crag Pass with scraped hands.",
+        "The scout came through the Crag Pass. Nothing was waiting.",
+        "The scout is down from the Crag Pass with a short report."
+      ],
+      "sent_alt4": [
+        "A scout climbs to the Crag Pass and tests each hold.",
+        "A scout goes up the pass while the stone is dry.",
+        "A scout watches the Crag Pass from the lower ledge."
+      ],
+      "back_alt4": [
+        "The scout is down from the Crag Pass with a torn sleeve.",
+        "The scout came back from the Crag Pass. The narrows were clear.",
+        "The scout is in from the Crag Pass and wants water."
       ]
     },
     "mire_edge": {
@@ -26436,6 +26616,36 @@
         "The scout is back from the Mire Edge, muddy to the hip.",
         "The scout came in from the Mire Edge short one boot lace.",
         "The scout is out of the mire and wants a dry floor."
+      ],
+      "sent_alt2": [
+        "A scout steps out along the Mire Edge, pole first.",
+        "A scout follows the reed line at the Mire Edge.",
+        "A scout goes to the Mire Edge to watch the fog."
+      ],
+      "back_alt2": [
+        "The scout is back from the Mire Edge, boots full.",
+        "The scout is in from the mire with mud to the elbows.",
+        "The scout came back from the Mire Edge and left the boots at the door."
+      ],
+      "sent_alt3": [
+        "A scout tests the ground at the Mire Edge, step by step.",
+        "A scout goes to the Mire Edge with a long staff.",
+        "A scout walks the firm line where the mud begins."
+      ],
+      "back_alt3": [
+        "The scout is back from the Mire Edge, wet to the thigh.",
+        "The scout came out of the Mire Edge without a boot.",
+        "The scout is in from the Mire Edge. The fog was thick."
+      ],
+      "sent_alt4": [
+        "A scout goes along the Mire Edge on the planks.",
+        "A scout walks the Mire Edge, probing with a pole.",
+        "A scout takes the fen path before the fog thickens."
+      ],
+      "back_alt4": [
+        "The scout is back from the Mire Edge with mud to the waist.",
+        "The scout came in from the Mire Edge. The planks held.",
+        "The scout is in from the Mire Edge, cold and quiet."
       ]
     },
     "burnt_wood": {
@@ -26452,6 +26662,36 @@
         "The scout is back from the Burnt Wood, sooted to the eyes.",
         "The scout came out of the Burnt Wood with grey boots and a grim face.",
         "The scout is in from the Burnt Wood. The ash held some tracks."
+      ],
+      "sent_alt2": [
+        "A scout goes into the Burnt Wood, treading light.",
+        "A scout walks the char line at the edge of the Burnt Wood.",
+        "A scout enters the Burnt Wood with a wet cloth over the face."
+      ],
+      "back_alt2": [
+        "The scout is out of the Burnt Wood, black to the knees.",
+        "The scout is back from the Burnt Wood with ash in the teeth.",
+        "The scout came out of the burnt trees and coughed for a while."
+      ],
+      "sent_alt3": [
+        "A scout enters the Burnt Wood, ash to the ankle.",
+        "A scout goes to the Burnt Wood with a cloth over the face.",
+        "A scout walks the black trunks and listens."
+      ],
+      "back_alt3": [
+        "The scout is out of the Burnt Wood, grey from head to boot.",
+        "The scout came back from the Burnt Wood. Something had passed.",
+        "The scout is in from the Burnt Wood and will not say much."
+      ],
+      "sent_alt4": [
+        "A scout goes into the Burnt Wood and keeps to the open ground.",
+        "A scout walks the Burnt Wood with a rag over the mouth.",
+        "A scout enters the black trees and listens."
+      ],
+      "back_alt4": [
+        "The scout is out of the Burnt Wood, sooty to the eyes.",
+        "The scout came back from the Burnt Wood. The ash showed tracks.",
+        "The scout is in from the Burnt Wood and washes first."
       ]
     },
     "scar_approach": {
@@ -26468,6 +26708,36 @@
         "The scout is back from the Scar Approach and wants to sit down.",
         "The scout came up from the Scar Approach and said it was fine. It was not fine.",
         "The scout is in from the Scar Approach, pale and in one piece."
+      ],
+      "sent_alt2": [
+        "A scout takes the Scar Approach with the lamp low.",
+        "A scout goes down toward the scar, keeping to the ditch.",
+        "A scout walks the Scar Approach and does not hurry."
+      ],
+      "back_alt2": [
+        "The scout is back from the Scar Approach, quiet and tired.",
+        "The scout came in from the Scar Approach and asked for water.",
+        "The scout is up from the Scar Approach. The report is short."
+      ],
+      "sent_alt3": [
+        "A scout goes to the Scar Approach, past the last banner.",
+        "A scout walks the final road toward the scar.",
+        "A scout takes the Scar Approach and keeps low."
+      ],
+      "back_alt3": [
+        "The scout is back from the Scar Approach, quiet and pale.",
+        "The scout came off the Scar Approach with a full report.",
+        "The scout is in from the Scar Approach. The banners held."
+      ],
+      "sent_alt4": [
+        "A scout takes the Scar Approach and stays below the skyline.",
+        "A scout goes toward the scar and counts the banners.",
+        "A scout walks the last stretch of road to the scar."
+      ],
+      "back_alt4": [
+        "The scout is back from the Scar Approach with a clear count.",
+        "The scout came off the Scar Approach. The ground was cold.",
+        "The scout is in from the Scar Approach and sits a while."
       ]
     },
     "broken_tower": {
@@ -26484,6 +26754,36 @@
         "The scout is back from the Broken Tower with a name to give.",
         "The scout came down from the Broken Tower with fresh boot prints in the notes.",
         "The scout is in from the Broken Tower. Someone does live there."
+      ],
+      "sent_alt2": [
+        "A scout circles the Broken Tower, staying in the trees.",
+        "A scout goes to see whether the Broken Tower has a light.",
+        "A scout approaches the Broken Tower from the downwind side."
+      ],
+      "back_alt2": [
+        "The scout is back from the Broken Tower with notes on the stair.",
+        "The scout is in from the Broken Tower. There was a fire, not long ago.",
+        "The scout came down from the Broken Tower with a count of the windows."
+      ],
+      "sent_alt3": [
+        "A scout climbs toward the Broken Tower, one hand on the wall.",
+        "A scout goes to the Broken Tower to check the stair.",
+        "A scout circles the Broken Tower before going in."
+      ],
+      "back_alt3": [
+        "The scout is down from the Broken Tower with dust on the cloak.",
+        "The scout is back from the Broken Tower. The stair holds.",
+        "The scout came out of the Broken Tower and counted the doors."
+      ],
+      "sent_alt4": [
+        "A scout goes to the Broken Tower to look at the upper floors.",
+        "A scout climbs the rubble to the Broken Tower door.",
+        "A scout checks the Broken Tower stair before dusk."
+      ],
+      "back_alt4": [
+        "The scout is down from the Broken Tower. The stair is worse.",
+        "The scout came out of the Broken Tower with plaster in the hair.",
+        "The scout is back from the Broken Tower. The door still opens."
       ]
     }
   },
@@ -26613,6 +26913,48 @@
       {
         "name": "Grandmaster",
         "line": "No smith in town beats yours, and the town agrees."
+      }
+    ],
+    "levels_alt3": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is swept and waiting."
+      },
+      {
+        "name": "Apprentice",
+        "line": "A handful of pieces. The smith finds little to fix."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith hands you the keys on slow days."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your pieces sell before they cool."
+      },
+      {
+        "name": "Smith",
+        "line": "Folk can tell your work across the street."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "You turn out fewer bad pieces than most."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Smiths bring you the jobs they gave up on."
+      },
+      {
+        "name": "Master",
+        "line": "Buyers wait for your work and not another's."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall sends its disputes about work to you."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "No one in town makes better. Ask anyone."
       }
     ]
   }
@@ -26989,6 +27331,18 @@
   "_note_c359": "C-359 (4 Dec 2026): newest systems had no words. S282 notifications.gd (15 types) pushes whatever text callers pass, and nobody had written any; S283 training_ground.gd (six lessons, Godric watching) only had hub panel strings. New top-level blocks notification_lines = {panel, types, lines} and training_yard = {enter, leave, lessons{move..party}{name,say,done}, graduate, skip, already}. Type ids and lesson ids match the .gd files exactly. Plain short declaratives, no invented rewards or counts, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+2 dead data). Additive; no existing key touched. No new data file.",
   "rally_lines": {
     "_note": "C-360 / System 23 (rally.gd, S284): in-game words for the community boss rally. rally.gd only has four terse _say strings and six terse join/leave replies; hub_rally_text (C-346) is the hub panel. call = line when a beast rises, split by boss_tier (lesser=1, greater=2), token {name}. halfway and last_minute are crier lines the engine could post when boss_hp crosses half and time_left drops under 60. fallen = {name}; lapsed = {name}; no_one = lapsed with nobody in the rally. strike = a short bark for one blow, tokens {hero} {name}. top = credit for the top striker, token {hero}. reward = token {gold}. replies = plain replacements for the join/leave strings, same meaning, token {name}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "no_one_alt4": ["{name} came to an empty gate and left.", "The bell rang. No one stood. {name} turned away.", "Nobody came out. {name} went back to the dark."],
+    "call_alt4": {
+      "1": ["{name} is at the ford. Take up arms.", "{name} was seen on the old road. Muster.", "The watch rings the bell. {name} is near."],
+      "2": ["{name} is the worst the watch has seen. All hands to the wall.", "{name} comes for the town itself. Everyone fights.", "The great bell rings twice. {name} is here."]
+    },
+    "halfway_alt4": ["{name} is bleeding. Keep striking.", "Half the beast is gone. Do not ease off.", "{name} has slowed. Press the advantage."],
+    "last_minute_alt4": ["The bell is nearly done. One more push.", "Time is short. Hit {name} now.", "The beast will turn soon. Strike."],
+    "fallen_alt4": ["{name} is down. The gate holds.", "The beast is dead. The rally did it.", "{name} will not rise again. Well fought."],
+    "lapsed_alt4": ["{name} slipped away. The rally ends.", "The beast got clear of the wall. It will be back.", "Time ran out. {name} lives."],
+    "strike_alt4": ["{hero} cuts into {name}.", "{hero} hits hard and holds the line.", "{hero} lands a heavy blow.", "{hero} strikes and steps back."],
+    "top_alt4": ["{hero} struck the most.", "{hero} did the most harm to the beast.", "Most of the damage was {hero}'s."],
+    "reward_alt4": ["The town pays out {gold} gold to the rally.", "{gold} gold, split among the fighters.", "{gold} gold for the beast. Divide it fairly."],
     "call": {
       "1": [
         "{name} comes out of the dark. Rally.",
@@ -27088,6 +27442,9 @@
   "_note_c360": "C-360 (4 Dec 2026, CT): S284 rally.gd (System 23) landed with only terse _say strings, so rally_lines is a new top-level block = {_note, call{1,2}, halfway, last_minute, fallen, lapsed, no_one, strike, top, reward, replies{join_ok, leave_ok, err_none_join, err_none_leave, err_already, err_not_in, err_dead, err_scar}}. call is split by boss_tier to match rally.gd. Tokens {name} {hero} {gold}. replies keep the engine's exact meanings. Plain short declaratives, no invented numbers, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "bet_lines": {
     "_note": "C-361 / System 31 (bets.gd, S285): in-game words for spectator bets. bets.gd returns bare error codes and has no crier text; hub_bets_text (C-346) is the hub panel. open = round opens, tokens {topic}; options are named by the game. placed = {option} {amount}. closing = crier warning before the round times out. result = round settled, tokens {option} {total}; payout = {gold} to a winner; lost = {gold}; house = the town's cut, {gold}; no_winner = nobody backed the winner, stakes go to the house; timeout = round lapsed, stakes returned. replies = plain text per engine error code (round_active, cooldown, no_round, bad_option, already_bet, no_hero, broke, bad_winner) plus place_ok and check lines, tokens {min} {max} {n}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "house_alt4": ["The town's share of the book is {gold} gold.", "{gold} gold is set aside for the town.", "The clerk puts {gold} gold in the town chest."],
+    "no_winner_alt4": ["Nobody backed {option}. The town takes the pot.", "{option} won and no one had it. The pot stays here.", "No wager on {option}. The clerk locks the pot away."],
+    "timeout_alt4": ["The round timed out. Every stake goes back.", "No result came. The clerk returns the gold.", "The book ran dry of time. Stakes are returned."],
     "open": [
       "The wagering is open: {topic}.",
       "Place your bets. {topic}.",
@@ -27179,6 +27536,10 @@
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "retreat_lines": {
     "_note": "C-362 / System 24 (retreat.gd, S286): in-game words for the viewer-called retreat. retreat.gd returns bare English strings and has no crier text; hub_retreat_text (C-346) is the hub panel. paid = fee taken, tokens {name} {gold}; called = crier line when the party turns back, token {name}; home = band reaches town; cancelled = viewer withdrew; replies = plain text per engine case (not_in_scar, cooldown, too_early, broke, none_pending, pending, ready, cost_line, place) with tokens {gold} {n} {secs}. {n} is the floor the game reports; no figures beyond tokens, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose.",
+    "paid_alt4": ["{name} pays {gold} gold. The captain turns the party.", "{gold} gold from {name}. The party will go back.", "The fee is {gold} gold, paid by {name}. Back after this floor."],
+    "called_alt4": ["The horn goes. The party heads for the surface.", "{name} calls the retreat. Weapons down, feet up the stair.", "The party gives up the floor and turns back."],
+    "home_alt4": ["The party limps through the gate.", "Home again. The lamps are still lit.", "The band is back inside the walls."],
+    "cancelled_alt4": ["{name} changes course. The fee stays spent.", "The retreat is withdrawn. The captain keeps the gold.", "{name} will not turn back. No refund."],
     "paid": [
       "{name} pays {gold} gold. The party will turn back.",
       "{gold} gold to the captain. {name} calls the retreat.",
@@ -27226,6 +27587,7 @@
   },
   "stall_lines": {
     "_note": "C-362 / System 29 (viewer stalls, not built yet): pre-staged in-game words so the game build has crier text when it lands. hub_viewershop_text (C-338 era) is the hub panel and is unchanged. open = a stall opens, token {name}; closed = a stall shuts, {name}; listed = item put on the shelf, {item} {gold}; sold = a sale, {item} {name} {gold}; sold_seller = told to the stall owner, {item} {name} {gold}; crier = street crier filler about the stalls; replies = plain text per likely engine case (stall_open, stall_closed, no_stall, listed, delisted, bought, collected, bad_price, broke, gone, own_stall, in_scar, no_hero) with tokens {name} {item} {gold}. Amounts and names are tokens; no invented prices, cuts or limits, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
+    "crier_alt4": ["Stalls are out along the street. Take a look.", "Heroes sell their spare goods here. Prices are set by the owner.", "A stall may have what you need. Walk the street.", "The town takes its cut. The seller keeps the rest."],
     "open": [
       "{name} opens a stall in the street.",
       "A new stall: {name}'s.",
@@ -27426,7 +27788,10 @@
       "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."],
       "challenge_alt3": ["{name} calls out {target}. Nobody leaves the yard.", "{target} is named. {name} sets down a stake.", "{name} and {target} square up. The Hall makes room."],
       "win_alt3": ["{name} wins and {target} pays {gold} gold.", "{target} yields. {name} takes {gold} gold.", "One clean cut. {gold} gold goes to {name}."],
-      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."]
+      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."],
+      "challenge_alt4": ["{name} points a finger at {target}. The yard goes quiet.", "{target} is called out by {name}. Bets are laid.", "{name} and {target} meet in the yard. Steel is drawn."],
+      "win_alt4": ["{name} wins. {gold} gold leaves {target}'s purse.", "{target} yields. {name} counts out {gold} gold.", "{name} stands over {target}. {gold} gold is theirs."],
+      "lose_alt4": ["{target} wins the ring. {name} hands over {gold} gold.", "{name} is down. {target} takes {gold} gold.", "{name} yields to {target} and pays {gold} gold."]
     },
     "confiscate": {
       "ok": [
@@ -27444,7 +27809,9 @@
       "ok_alt2": ["{name} takes {gold} gold from {target} and walks on.", "{target} feels nothing. {name} has {gold} gold.", "A slow hand. {name} lifts {gold} gold."],
       "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."],
       "ok_alt3": ["{name} slips {gold} gold from {target}. No one looks up.", "{target} walks on lighter. {name} has {gold} gold.", "A brush in the crowd. {name} is {gold} gold up."],
-      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."]
+      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."],
+      "ok_alt4": ["{name} eases {gold} gold from {target}. A clean lift.", "{target} turns away. {name} has {gold} gold.", "A soft step and a light hand. {name} takes {gold} gold from {target}."],
+      "caught_alt4": ["{target} spots {name}. The guard is called.", "{name} is caught short of the clasp. Irons.", "A hand on a wrist. {name} is taken to the cells."]
     },
     "jobs": {
       "smuggling": [
@@ -27474,7 +27841,11 @@
       "smuggling_alt3": ["A crate marked flour is not flour. {name} is paid {gold} gold.", "{name} walks a mule through the postern. {gold} gold.", "Casks cross the ford by night. {name} takes {gold} gold."],
       "sabotage_alt3": ["A bridge plank is sawn half through. {name} is paid {gold} gold.", "A lamp is left dry on the stair. {name} collects {gold} gold.", "A gate pin goes missing. {name} is paid {gold} gold."],
       "extortion_alt3": ["{name} stands in a doorway. The tailor pays {gold} gold.", "A butcher counts out {gold} gold for {name}. No words.", "The Hall's friend calls. {name} leaves with {gold} gold."],
-      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."]
+      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."],
+      "smuggling_alt4": ["A bale of wool hides what {name} carries. {gold} gold.", "{name} pays the gate boy and passes. {gold} gold clear.", "Lamp oil in a flour sack. {name} is paid {gold} gold."],
+      "sabotage_alt4": ["A cellar door is wedged shut. {name} is paid {gold} gold.", "A wagon pin is pulled loose. {name} collects {gold} gold.", "A water butt runs dry by morning. {name} is paid {gold} gold."],
+      "extortion_alt4": ["The cooper pays up. {name} takes {gold} gold to the Hall.", "{name} sits at the stall and waits. {gold} gold is paid.", "A short talk with a miller. {name} leaves with {gold} gold."],
+      "forgery_alt4": ["A tithe receipt that was never given. {name} is paid {gold} gold.", "{name} signs a name that is not theirs. {gold} gold.", "A cleaned page and a new hand. {name} is paid {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",
@@ -27641,5 +28012,11 @@
   "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load.",
   "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up.",
   "_note_c381": "C-381 / thicken thin dead-data pools: scout_regions.<region>.sent_alt and back_alt (3 each, 8 regions, 48 lines) and craft_levels.levels_alt2 (10 ranks, same names as levels). Same shape as the base pools: strings for sent/back, {name,line} for ranks. No tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. If the wiring lane reads scout_regions or craft_levels it can pick from base + _alt arrays.",
-  "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays."
+  "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays.",
+  "_note_c385": "C-385 (5 Dec 2026, CT): _alt4 banks for the thinnest dead-data pools: retreat_lines (paid, called, home, cancelled; 3 each), bet_lines (house, no_winner, timeout; 3 each), rally_lines (no_one; 3), stall_lines (crier; 4). Same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3/_alt4 arrays.",
+  "_note_c386": "C-386 (5 Dec 2026, CT): scout_regions gains sent_alt2 and back_alt2 (3 lines each across the 8 regions, 48 lines). Same shape and tone as sent_alt/back_alt, no tokens, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from sent + sent_alt + sent_alt2 (and back likewise).",
+  "_note_c387": "C-387: dye_flavour._alt extended by 30 swatch lines (blood through rot, same keys as dye_flavour, plain voice, no figures, no floor count). READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from dye_flavour[key] or dye_flavour._alt[key].",
+  "_note_c388": "C-388: dye_flavour._alt extended by 30 swatch lines (hoarfrost through crierred, same keys as dye_flavour, plain voice, no figures, no floor count); shadow_extras_lines _alt4 banks added for duel challenge/win/lose, confiscate ok/caught and jobs smuggling/sabotage/extortion/forgery (3 lines each, same tokens as base pools). READ BY: nothing yet. Dead until wired, on purpose.",
+  "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose.",
+  "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose."
 }

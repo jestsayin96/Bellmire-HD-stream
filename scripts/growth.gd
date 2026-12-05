@@ -75,6 +75,7 @@ var _econ_level := 0                 # raw economy level before visual clamping
 # S299: tiered street lantern meshes (art: street_lantern_t1/t2/t3.glb)
 var _lantern_nodes: Array = []   # [{nd: Node3D, mesh: Node3D}]
 var _lantern_tier := 0
+var _building_tier := 0               # S312: decorative tier of special buildings
 const _LANTERN_GLB := "res://assets/props/street/street_lantern_t%d.glb"
 
 func setup(t) -> void:
@@ -106,6 +107,7 @@ func setup(t) -> void:
         _upgrade(plot)
         _lot(plot)
     _pick_specials()
+    _building_tier = 1   # S312: specials load t1 at setup
     _street_lanterns()
     _street_banners()
     _market_carts()
@@ -121,6 +123,16 @@ func show_level(lv: int, quiet := false) -> void:
     var _new_lt := _econ_to_tier(_econ_level)
     if _new_lt != _lantern_tier:
         _update_lantern_tier(_new_lt)
+    # S312: swap special building art meshes if the decorative tier changed
+    var _new_bt := _econ_to_tier(_econ_level)
+    if _new_bt != _building_tier:
+        _update_building_tiers(_new_bt)
+    # S313: swap gate tower/span art meshes if the decorative tier changed
+    if town.has_method("swap_gate_tier"):
+        town.swap_gate_tier(_new_bt)
+    # S314: swap smithy yard art mesh if the decorative tier changed
+    if town.has_method("swap_smithy_tier"):
+        town.swap_smithy_tier(_new_bt)
     lv = clampi((lv + 1) / 2, 1, TOP_LEVEL)
     var was := level
     level = lv
@@ -958,6 +970,25 @@ func _update_lantern_tier(new_tier: int) -> void:
         var mi: Node3D = sc.instantiate()
         nd.add_child(mi)
         entry["mesh"] = mi
+
+
+## S312: swap all special building meshes to the new decorative tier.
+## Follows the same _econ_to_tier / _TIER_AT pattern as street lanterns.
+func _update_building_tiers(new_tier: int) -> void:
+    if new_tier < 1 or new_tier == _building_tier:
+        return
+    _building_tier = new_tier
+    var bld := "res://assets/buildings/"
+    for key in specials:
+        var path := bld + "town_%s_t%d.glb" % [key, new_tier]
+        if not ResourceLoader.exists(path):
+            # S312: handle naming variants (e.g. market_hall -> markethall)
+            var alt := bld + "town_%s_t%d.glb" % [key.replace("_", ""), new_tier]
+            if ResourceLoader.exists(alt):
+                path = alt
+            else:
+                continue
+        swap_special_mesh(key, path)
 
 
 ## S263: street banners along main roads at L5+ (free city)

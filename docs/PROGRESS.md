@@ -1,4 +1,6 @@
 ## D302 — S303/S306 Rally subsystem attach (production fix) — 2026-12-05 04:32 CT
+D1  S313  town.gd + growth.gd  gatehouse tier wiring — gate towers and spans now load town_gatetower_t{1,2,3}.glb and town_gatespan_t{1,2,3}.glb art meshes instead of procedural cylinders/cones/boxes; _tower(gate=true) instances t1 at construction, swap_gate_tier() replaces all gate art on tier change; growth.gd calls swap_gate_tier() alongside building tier swaps; spans positioned with yaw and x-scale per art doc; gate nodes excluded from wall_parts so material_override does not apply
+D1  S312  growth.gd  building tier progression — special buildings (market_hall, stables, guild, bathhouse, mage_tower) now swap to t2/t3 art meshes as economy grows via _update_building_tiers(); follows lantern tier-swap pattern; market_hall naming mismatch handled with replace fallback
 
 scripts/town.gd: 5-line Rally subsystem attach at lines 629-633, between
 training_ground and bets blocks. Follows the Bets/Retreat/ViewerShop/ShadowHall
@@ -372,3 +374,20 @@ WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor direc
 - **Result**: PLAYTEST_HARNESS OK 150 of 150. Zero SCRIPT ERROR, zero "not open yet" bypass failures. All 14 subsystems return real answers.
 - **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor NO VERDICT (known pattern)
 - **Files**: scripts/qa/playtest_harness.gd (+2908 bytes), scripts/viewer_shop.gd (1-char typo fix)
+
+### D309 — S309 Wire dormant audio voices (2026-12-05 07:20 CT)
+- **Item**: Audio paths (D1) — wire dormant voice files into game code
+- **What**: Townsfolk death cry: added `voice_sex() + "_death"` call in `_death_fx()` so defenders cry out when killed during raids. Uses existing `female_death_*.ogg` and `male_death_*.ogg` files (already in sfx.gd SETS, never called). Respects VOICE_GAP throttle to prevent sound spam during mass casualties. Animal wolf howl: added `"Wolf": "wolf_howl"` to animal.gd VOICE dict — Wolf is spawned in town (town.gd:4431) but had no voice entry; `wolf_howl_*.ogg` files already in sfx.gd SETS.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor rc=0 ✓
+- **Files**: scripts/townsfolk.gd (+7 lines), scripts/animal.gd (+1 line)
+
+### D311 — S311 Wire townsfolk hurt voice (2026-12-05 10:25 CT)
+- **Item**: Audio paths (D1) — wire dormant hurt voice files into game code
+- **What**: Townsfolk hurt cry: added `voice_sex() + "_hurt"` call in `_flash()` so defenders cry out when hit during raids. Uses existing `female_hurt_*.ogg` and `male_hurt_*.ogg` files (already in sfx.gd SETS at 0.12 master vol, never called). 40% trigger chance (lighter than death's 100%), -6.0 dB (quieter than death's -4.0). Respects VOICE_GAP throttle. Follows S309 death-cry pattern exactly.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk runs ✓, delve_test OK ✓, offfloor rc=0 ✓
+- **Files**: scripts/townsfolk.gd (+7 lines in _flash())
+
+### C391 — scout_regions _alt4 + craft_levels _alt3 (2026-12-05 13:40 CT)
+- **Item**: CONTENT row, dead-data pool thickening (no new row; TAKE THIS NEXT said continue).
+- **What**: scout_regions sent_alt4 and back_alt4, 3 lines each for all 8 regions (48 lines). craft_levels levels_alt3, 10 ranks with the same names as levels. _note_c391 added. Plain voice. READ BY: nothing yet.
+- **Gates**: lore_lines.json, items, bosses, potions, drops all parse; every pre-existing key unchanged. No new data file.

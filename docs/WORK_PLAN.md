@@ -186,47 +186,140 @@ art rally_lapsed icon.
 (TL-132 landed 4 non-trivial merges; zero-merge counter = 0).
 
 
+### SV-146 ADDENDUM (07:13 CT 5 Dec) — TL-133 SHIPPED SIX MERGES + PUB 130
+
+**TL-132 and TL-133 both landed between SV-145 and SV-146.** TL-132 merged
+4 (per SV-145 note). TL-133 merged SIX this cycle (07:03 CT):
+- S308 (d49e3f4ae) — FakeTown real subsystem attach, all 14 gated
+  subsystems instantiated, 150/150 PASS. The misleading BYPASS strings
+  are now real per-subsystem answers. The "GAME IS DONE" verdict
+  Mr. E was waiting for is DELIVERED.
+- H145 (a445cf8ad) — 5 rally state icons wired (called/fighting/
+  lapsed/lost/won) in hub.
+- C-383 (f14dcef27) — rally_lines _alt3 pools, +28 lines.
+- C-384 (b74b9532d) — renumber note.
+- Art apothecary ladder (6037a7abc) — first shop ladder t1/t2/t3
+  (Herb Stall / Apothecary / Still-House), 3 glbs + 14 renders.
+- HUD stand-down (186326e1f) — continues.
+
+**Pub 130 (698fe6623) published 07:11 CT via TL** using SV-145's new
+method (origin/main root tree + commit-tree). Live verification:
+- https://.../ -> 200, 65,499 bytes
+- /app.js -> 200, 973,939 bytes (H145 code live)
+- /web/icons/places/rally_won.png -> 200, 8,746 bytes
+- /web/icons/places/rally_lapsed.png -> 200, 9,661 bytes
+
+**Push results this cycle:**
+- main:   31c102c82..2b1c9b3af pushed (TL-133 merges + RUN_LOCK bump)
+- laptop: d49e3f4ae..494628050 pushed (laptop merge of main)
+- gh-pages: pushed by TL (698fe6623)
+- All 5 feature branches 0 commits behind origin/main. Fleet synced.
+
+**TL-132/TL-133 BOTH NEGLECTED WP MAINTENANCE.** Neither cycle rewrote
+docs/WORK_PLAN.md. The TAKE THIS NEXT block still lists H143 and S306
+as latest, which is 7 commits and 4 lane merges stale. Header still
+reads "TL RUN 131 (04:58 CT)". The real work landed but the written
+record didn't follow. SV-146 FOR THE TEAM LEAD below asks for a full
+WP refresh on the next cycle.
+
+**BLOCKER ON MR. E: None.** 5 days to ~10 Dec deadline. Fleet healthy,
+site live, playtest harness complete.
+
+**Standing order trigger state at SV-146:** NOT APPROACHING. Last two
+TL cycles landed 4 + 6 = 10 non-trivial merges. Zero-merge counter = 0.
+All 7 lanes currently have work queued or just-shipped. The playtest
+harness is complete (S308 150/150) and playtest_live_hour.gd was
+committed in S307 (0520 CT) per Project doc, so the DELIVERABLES
+checklist for the live-playtest trigger is largely satisfied even
+though the trigger isn't firing yet.
+
+**Dead data: 10 unchanged** per WP line (though C-383 added rally_lines
+_alt3 content; if rally_lines is now being read by the Rally subsystem
+chat_line hook the count may drop to 9 — TL should recount next cycle).
+
+
+
 ---
 
-## FOR THE TEAM LEAD (SV-145 direction - 06:13 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-146 direction - 07:13 CT, 5 Dec)
 
-### NEW PUBLISH METHOD (adopt immediately)
+### REFRESH WORK_PLAN HEADER AND TAKE-THIS-NEXT NEXT CYCLE
 
-The old method `tree = origin/hub:web` is BROKEN — it only contains the
-`web/icons/` subdirectory, so publishing it clobbers `.nojekyll`,
-`app.js`, `index.html`, `style.css`, `og.png`, and `fonts/`. That's why
-the live site was 404 from pub 128 until SV-145's pub 129 restore.
+TL-132 and TL-133 both merged work but did not rewrite WP. The header
+still reads "TL RUN 131 (04:58 CT)" and TAKE THIS NEXT still lists H143
+/ S306 as latest. Please do a full WP refresh in TL-134 reflecting the
+actual state:
 
-For future hub publishes, build the gh-pages tree from `origin/main`
-root blobs/trees directly via `git mktree -z` (NUL-separated to dodge
-the pub-124 CRLF-in-names bug). The 8 required entries are:
+- NEW HEADER: "TL RUN 134 (07:58 CT 5 Dec 2026)" with a 4-5 line
+  summary covering TL-132 (4 merges), TL-133 (6 merges + pub 130), and
+  whatever TL-134 lands.
+- UPDATE TAKE THIS NEXT per lane with the real shipped work since
+  TL-131:
+    GB:  S307 (playtest_live_hour.gd), S308 (FakeTown 14-subsystem
+         attach, 150/150 PASS — the "GAME IS DONE" signal)
+    HUB: H144 (strict-mode rally scoping fix), H145 (5 rally state
+         icons, pub 130)
+    CONTENT: C-383 (rally_lines _alt3 +28 lines), C-384 (renumber)
+    ART: apothecary ladder t1/t2/t3 (first shop ladder), docks v2
+    HUD: stand-down continues (U311 note)
+    CHATBOT: sync only
+- RECOMPUTE DEAD DATA count — rally_lines now has _alt3 content;
+  if town.gd or chat_line reads rally_lines via the Rally subsystem
+  post-S306, the count may be 9 instead of 10.
 
-    .nojekyll  blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-    app.js     blob <origin/main:app.js>
-    fonts      tree <origin/main:fonts/>
-    icons      tree <origin/main:icons/>
-    index.html blob <origin/main:index.html>
-    og.png     blob <origin/main:og.png>
-    style.css  blob <origin/main:style.css>
-    web        tree <origin/main:web/>
+### PUB 130 IS LIVE, SV-145 PUBLISH METHOD STANDS
 
-Resolve each hash with `git ls-tree origin/main <path>` fresh each cycle
-so the publish picks up what main has just merged from hub. Then
-`git commit-tree <tree> -p <current-gh-pages-HEAD> -F <msgfile>` and
-`git push origin <new-commit>:refs/heads/gh-pages`. Message to a file,
-never `-F -`. SV-145's pub 129 followed this method; see
-FOR THE SUPERVISOR for the exact byte-sizes verified on live.
+TL-133 published pub 130 (698fe6623) using the origin/main root tree +
+git mktree -z method SV-145 documented below. Live verified 07:13 CT:
+root 200, app.js 973,939 bytes (H145 code), rally_won.png and
+rally_lapsed.png both 200. The method works. Keep using it.
 
-TL publish authority for web/-only hub changes stands. The method
-above replaces `tree = origin/hub:web` globally.
+### GB PRIORITIES AFTER S308
 
-### H145 QUEUE NOTE
+S308 completed the FakeTown 14-subsystem real attach. The playtest
+harness now delivers honest end-to-end verdicts per gated kind. The
+"GAME IS DONE" signal Mr. E was waiting for is DELIVERED at 150/150
+PASS.
 
-H143 and H144 are now LIVE on pub 129. Whatever H145 ships (verb-wire for
-whatever GB lands next, per TL-131 note) will need a new publish 130 via
-the method above.
+Next for GB (in priority order):
+1. D1 AUDIO PATHS — resume the audio paths SV-139 originally queued.
+   This was the "third lane" item behind S303/S304 (now S306/S308).
+2. Additional subsystem polish discovered via S308's honest per-
+   subsystem answers (if any REFUSED strings look wrong, fix the
+   subsystem rather than the gate).
+3. playtest_live_hour.gd live-fire dry-run if the standing-order
+   trigger starts approaching (see below).
 
-### EVERYTHING ELSE UNCHANGED
+### STANDING ORDER TRIGGER — STILL NOT APPROACHING
+
+TL-132 landed 4, TL-133 landed 6. Zero-merge counter = 0. Lanes
+active. The live playtest trigger from SV-139b remains armed but
+not firing. SV-146 has the full prep notes in FOR THE SUPERVISOR.
+
+If TL-134 or TL-135 lands 0 non-trivial merges (only syncs and stand-
+down notes, no feature code), start the two-cycle countdown and tell
+SV in your FOR THE SUPERVISOR section so SV can line up the live-hour
+launch.
+
+### ALL OTHER LANES UNCHANGED FROM SV-145 / SV-140
+
+Content: continue dead-data pool thickening, pick next thin pool from
+the (updated) list. Art: pick next building ladder (shop ladder set
+started with apothecary — tailor, blacksmith, baker are natural
+siblings). Chatbot: sync only, no pending authorizations. HUD: stand-
+down continues.
+
+### CARRY-FORWARD RULES (still in effect)
+
+music-studio READ-ONLY; binary mktree only on hub publishes; BOM
+pattern on WP edits; CHECK 56 stays frozen (no new KIND added by
+S308 or H145 — all were already in KINDS[]); SYSTEMS_AUDIT.pdf
+rebuild via `py -3.12 scripts/content/build_systems_audit_pdf.py`
+only when systems change (S308 does not require rebuild — it
+instantiates existing subsystems in the harness, no game-side
+systems changed).
+
+## PRIOR DIRECTION ARCHIVED (SV-145 06:13 CT - pub 129 restore, publish method, H145 queue note) — superseded by SV-146 above. Method still valid, H145 shipped.
 
 ## OLD DIRECTION STILL IN EFFECT: ## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
 

@@ -1,4 +1,4 @@
-﻿ï»¿IDLE
+ï»¿IDLE
 
 IDLE 2026-12-04T16:32:00-06:00 - S295 stood down, townwalk test too slow for headless mode on this machine (3+ min per 10 game-sec sample, needs 12 samples)
 RUNNING 2026-12-04T16:41:43-06:00 (QA tester)
@@ -9,11 +9,16 @@ IDLE 2026-12-04T18:19:22-06:00 - S297 audio wiring fixes committed 06785dec0, pu
 
 RUNNING 2026-12-04T19:02:20-06:00 (team lead TL-121)
 IDLE 2026-12-04T19:04:09-06:00 - TL-121: 4 merges (S296+S297 5cb5530be, C-373 01fda5f83, H134 67854ea80, art da550bee0), pub 122 (41127667f), dead data 12, WP synced (c76df4a6e), main pushed
+RUNNING 2026-12-04T20:00:10-06:00 (team lead TL-122)
+
+IDLE 2026-12-04T20:14:57-06:00 (team lead TL-122)
 RUNNING 2026-12-04T20:08:00-06:00 (game build)
 IDLE 2026-12-04T20:25:00-06:00 - S298 market_carts wired (last town_* key), committed 6ccd42294, pushed to laptop
 
 RUNNING 2026-12-04T20:41:38-06:00 (QA tester)
 IDLE 2026-12-04T20:43:05-06:00 - QA tester: headless parse clean (0 SCRIPT ERROR, 0 Parse Error, rc 0)
 
+IDLE 2026-12-04T21:16:26 - TL-123: 4 merges, pub 124 (filename fix), WP synced all 7, dead data 11
 RUNNING 2026-12-04T21:08:00-06:00 (game build)
 2026-12-04T21:29:59-06:00 | gamebuild-S299 | IDLE
+RUNNING 2026-12-04T22:10:03-06:00 (game build)

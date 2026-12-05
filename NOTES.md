@@ -1,5 +1,57 @@
 # Research notes for the hub's phase-1 elevation
 
+## H136 — Panel-polish CSS variables — 19 missing :root tokens defined
+
+### Problem
+Newer panels (gs- Gold Sinks, fi- Fishing/Ford, sp- Specialize/Paths,
+vs- Viewer Shops, rep- Reputation, starter- Starter Kit) used ~19 CSS
+custom properties that had no `:root` definition. Each callsite carried
+an inline `var(--name, <fallback>)`, but several fallbacks assumed a dark
+background (e.g. `--rule: rgba(255,255,255,.08)` = invisible white line
+on parchment, `--bg: #1a1a2e` = dark blue-black) and others left the
+property empty on browsers that don't support the fallback syntax.
+
+### Audit method
+1. Extracted every `var(--` token from the full 240 KB style.css.
+2. Cross-referenced against `:root` definitions (main block + rarity +
+   live-dot blocks).
+3. Excluded JS-set inline variables (--grow, --fill, --hp, --xp, etc.).
+4. Confirmed each remaining variable has at least one `var()` reference
+   but no `:root` definition.
+
+### Tokens added (after --parch-pale in main :root block)
+| Token | Value | Rationale |
+|-------|-------|-----------|
+| --edge-1 | rgba(109,72,36,.15) | Average of two existing fallbacks |
+| --card-bg | rgba(90,60,28,.03) | Subtle parchment card tint |
+| --accent-gold | var(--gold) | Maps to palette gold #c6922f |
+| --rule | var(--edge-2) | Replaces WRONG white-on-parchment fallback |
+| --muted | var(--ink-soft) | Maps to #6a4d30 |
+| --border | var(--edge-2) | Consistent with rule lines |
+| --text | var(--ink) | Maps to #2a1c10 |
+| --heading | var(--ink-red) | Maps to #7c3320 |
+| --accent | var(--gold) | General accent = gold |
+| --surface | var(--parch-card) | Maps to #f2e2bd |
+| --surface-alt | var(--parch-2) | Maps to #e0ca97 |
+| --bg | var(--parch) | Replaces WRONG dark fallback #1a1a2e |
+| --body | var(--parch) | Page body background |
+| --warn-bg | rgba(176,106,18,.1) | Warm amber tint |
+| --warn-lt | #c97a3a | Warning highlight (already had watch override) |
+| --muted-bg | rgba(90,60,28,.06) | Replaces WRONG white fallback |
+| --success | #2a7a3a | Earthy green, not neon |
+| --success-bg | rgba(42,122,58,.1) | Subtle green tint |
+| --parch-dk | rgba(90,60,28,.06) | Slightly darker parchment |
+
+### Watch-mode overrides: not needed
+- 11 var()-based tokens automatically inherit watch-mode palette values
+- 8 hardcoded rgba/hex tokens are neutral enough for both modes
+- Newer panels are hidden in watch mode anyway (display:none at L1437)
+
+### Fixes three visible bugs
+1. `--rule` horizontal lines were invisible (white @ 8% on cream bg)
+2. `--bg` fallback was dark blue-black (#1a1a2e) on parchment page
+3. `--muted-bg` backgrounds were invisible (white @ 6% on cream bg)
+
 ## H101 — Bank panel (System 25) — new hub_actions kinds bank_deposit, bank_withdraw
 
 New Bank tab between Satchel and My Room. Deposit/withdraw gold via the

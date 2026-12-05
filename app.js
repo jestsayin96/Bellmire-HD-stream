@@ -95,6 +95,11 @@ function classIcon(cls) {
   return "blade";   // rogue, duelist, bard, and the rest carry a blade
 }
 
+// H150: armour art — src from page-owned ARMOUR_ICONS, safe for img.src (security invariant #2)
+// Keys: snapshot armour name normalised (lowercase, non-alnum → _). Values: page-constant paths.
+var ARMOUR_ICONS = { emberleather_coat: "web/icons/armour/a_emberleather.png", guild_vestments: "web/icons/armour/a_guild_vestments.png", militia_hauberk: "web/icons/armour/a_militia_hauberk.png", padded_gambeson: "web/icons/armour/a_padded_gambeson.png", plate_of_the_wall: "web/icons/armour/a_plate_of_the_wall.png", reed_cloth_robe: "web/icons/armour/a_reed_robe.png", rune_hemmed_vestment: "web/icons/armour/a_runed_vestment.png", tanner_s_jerkin: "web/icons/armour/a_tanners_jerkin.png", wardplate_of_the_ash_gate: "web/icons/armour/a_warded_plate_a.png", wyrmhide_coat: "web/icons/armour/a_wyrmhide_coat.png" };
+function armourIcon(name) { var k = String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); var src = ARMOUR_ICONS[k]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "armour-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
+
 // esc() is kept for the two legacy innerHTML sites that remain (status line and
 // the "nothing yet" messages) - both build from the page's OWN strings, never
 // from the snapshot. New code does not use it.
@@ -1948,6 +1953,9 @@ function heroSheet(h, mode) {
       if (!known) unpubSlots.push(label.toLowerCase());
     }
     cell.append(tx);    // H23.3: the slot text block was built but never attached
+
+    // H150: armour art in body slot — icon from page-owned ARMOUR_ICONS whitelist
+    if (src === "a" && val) { var aIco = armourIcon(val); if (aIco) cell.append(aIco); }
     grid.append(cell);
   }
   if (unpubSlots.length) gaps.push("gear slots (" + unpubSlots.join(", ") + ")");
@@ -7772,6 +7780,8 @@ function finderOpen(r) {
         cell.title = known ? label + " is empty." : "Not published yet.";
       }
       cell.append(tx);
+      // H150: armour art in body slot — icon from page-owned ARMOUR_ICONS whitelist
+      if (src === "a" && val) { var aIco = armourIcon(val); if (aIco) cell.append(aIco); }
       grid.append(cell);
     }
     box.append(grid);

@@ -1,3 +1,42 @@
+# H150 — 10 armour art icons wired into equipment display
+
+**Agent**: Hub Build
+**Timestamp**: 05 Dec 2026, ~16:30 CT
+**Branch**: hub
+
+## What changed
+
+Wired 10 armour art icons (web/icons/armour/a_*.png) into both equipment display
+panels: heroSheet (character sheet gear-by-slot) and myEquipment (Room tab). When
+a hero's body-slot armour name matches one of 10 known pieces, the armour art icon
+(20x20, lazy-loaded) appears alongside the slot entry.
+
+### Files touched
+
+| File | Change |
+|------|--------|
+| app.js | v72->v73. Added ARMOUR_ICONS constant map (10 entries), armourIcon(name) helper (createElement, page-owned src), wired into heroSheet and myEquipment body-slot loops |
+| style.css | v57->v58. Added .armour-icon CSS class |
+| index.html | Cache-bust bumps: app.js?v=73, style.css?v=58 |
+| NOTES.md | H150 entry prepended |
+
+### Icons wired (10)
+emberleather_coat, guild_vestments, militia_hauberk, padded_gambeson,
+plate_of_the_wall, reed_cloth_robe, rune_hemmed_vestment, tanner_s_jerkin,
+wardplate_of_the_ash_gate, wyrmhide_coat
+
+### How it works
+1. Snapshot armour name normalised: lowercase, non-alphanumeric -> underscore
+2. Key checked against page-owned ARMOUR_ICONS constant map (whitelist)
+3. Match -> createElement("img") with src from constant map, appended to slot cell
+4. No match -> no icon shown, text-only display (graceful degradation)
+
+### Wiring points (2)
+- heroSheet() gear-by-slot loop: body slot (src==="a") after cell.append(tx)
+- myEquipment() gear slot loop: same pattern, Room tab equipment display
+
+---
+
 # Research notes for the hub's phase-1 elevation
 
 ## H149 — Crafting material art icons (17 icons)

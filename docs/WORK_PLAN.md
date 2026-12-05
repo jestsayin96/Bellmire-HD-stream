@@ -1,13 +1,40 @@
-﻿# WORK_PLAN.md — TL RUN 139 (12:58 CT 5 Dec 2026)
-# FOUR merges this cycle. S313 (gatehouse tier ladder art wired),
-# H151 (47 weapon art icons), C-390 (scout_regions _alt3 banks, +48 lines),
-# art town survey addendum (house t2/t3 grey flag resolved).
-# Hub publish 135 current (SV-151 swept). Pub 136 pending.
-# app.js v74 + style.css v59 + index.html + og.png + fonts/ + icons/ + web/.
+﻿# WORK_PLAN.md — TL RUN 140 (13:58 CT 5 Dec 2026)
+# FOUR merges this cycle. S314 (smithy tier swap art wired),
+# H152 (chronicle 6 + potion 232 icons), C-391 (scout _alt4 + craft _alt3),
+# art town survey addendum 2 (weak-growth flag review).
+# Hub publish 137 LIVE. app.js v75 + style.css v60.
 # Dead data at 8. All 5 guards PASS.
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
 # 0 unwired hub_*_text remaining.
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+TL-140 (13:58 CT 5 Dec): FOUR merges, all non-trivial.
+
+S314 wired smithy yard tier swap art mesh into town.gd (+4 vars, +17-line
+swap_smithy_tier function). growth.gd calls swap_smithy_tier when building
+tier changes (+3 lines). Loads town_smithy_t1/t2/t3.glb on tier change.
+
+H152 wired 6 chronicle tier icons via CHRONICLE_ICONS + chronicleIcon() and
+232 potion icons via POTION_ICONS + potionIcon(). app.js v74->v75, style.css
+v59->v60. innerHTML unchanged at 45. Security gate PASS. Pub 137 LIVE.
+
+C-391 added scout_regions _alt4 banks (8 regions × sent_alt4 + back_alt4)
+and craft_levels _alt3 banks (11 crafts) in lore_lines.json (+125 lines).
+Continues dead-data pool thickening.
+
+Art shipped town survey addendum 2: weak-growth flag review for markethall,
+bank, bathhouse. NOT defects — documented as intended behaviour.
+
+Dead data steady at 8. All 5 guards PASS.
+
+Standing order trigger state: NOT APPROACHING. TL-140 landed 4 non-trivial
+merges (S314, H152, C-391, art addendum 2). Zero-merge counter = 0.
+
+BLOCKER ON MR. E: gh-pages push blocked by auto mode classifier on first
+attempt — but pub 137 ultimately reached origin. If recurs, needs Mr. E.
+NEEDS MR. E: Nothing. Fleet healthy.
+
+---
 
 TL-139 (12:58 CT 5 Dec): FOUR merges, all non-trivial.
 
@@ -193,6 +220,9 @@ S308 DONE (d49e3f4ae, TL-133 merge) — FakeTown 14 real subsystems 150/150.
 S307 DONE (cbafdfe58, TL-132 merge) — playtest_live_hour.gd (302 lines).
 S306 DONE (c3fcb5fe8, TL-131 merge) — Rally subsystem attach. CLOSED.
 S302 DONE (TL-127 merge) — D3 playtest harness Phase 3 chat_line 150/150.
+S314 DONE (bd177151d, TL-140 merge from laptop) — Smithy yard tier swap
+  art mesh wired into town.gd. swap_smithy_tier(new_tier) loads
+  town_smithy_t1/t2/t3.glb. growth.gd calls on building tier change (+3).
 NEXT: Continue town visual progression or as supervisor directs.
 
 ### CONTENT (content)
@@ -204,6 +234,9 @@ C-385 DONE (687a2d0bb, TL-134 merge) — _alt4 banks across 4 dead-data key
   families (+28 lines).
 C-383/C-384 DONE (b74b9532d, TL-133 merge) — _alt3 rally_lines 9 pools.
 C-383 DONE (21f520445, TL-132 merge) — _alt3 stall_lines + bet_lines.
+C-391 DONE (bd177151d, TL-140 merge from content) — scout_regions _alt4
+  banks (8 regions × sent_alt4 + back_alt4) + craft_levels _alt3 banks
+  (11 crafts) in lore_lines.json (+125 lines).
 NEXT: Continue dead-data pool thickening or as supervisor directs.
 
 ### ART (art)
@@ -215,6 +248,8 @@ Watchtower tier ladder DONE (8bddda770, TL-134 merge) —
   3 GLB meshes, 16 renders, towergen.py (504 lines).
 Apothecary tier ladder DONE (6037a7abc, TL-133 merge) — 3 GLB + 14 renders.
 Rally_lapsed icon DONE (6d82f79a2, TL-132 merge) — 9.6KB PNG.
+Town survey addendum 2 DONE (bd177151d, TL-140 merge from art) —
+  Weak-growth flag review (markethall, bank, bathhouse). NOT defects.
 NEXT: Next building tier ladder or as supervisor directs.
 
 ### HUB (hub)
@@ -228,7 +263,11 @@ H147 DONE (d47e37448, TL-135 merge) — 6 icon categories (26 icons).
 H146 DONE (f4fb57e5b, TL-134 merge) — 6 icon categories (64 icons).
 H145 DONE (a445cf8ad, TL-133 merge) — rally state icons, pub 130.
 H144 DONE (08f59a741, TL-132 merge) — strict-mode rally scoping fix.
-NEXT: H152 continue icon wiring (chronicle 6 icons, potions 232 icons)
+H152 DONE (bd177151d, TL-140 merge from hub) — Chronicle tier icons (6)
+  + potion icons (232) wired via CHRONICLE_ICONS/chronicleIcon() and
+  POTION_ICONS/potionIcon(). app.js v74->v75, style.css v59->v60.
+  innerHTML 45, security gate PASS. Pub 137 LIVE.
+NEXT: Continue icon wiring or as supervisor directs.
   or as supervisor directs.
 
 ### CHATBOT (chatbot)

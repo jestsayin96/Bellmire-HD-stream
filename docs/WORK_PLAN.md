@@ -1,46 +1,44 @@
-﻿# WORK_PLAN.md — TL RUN 119 (17:58 CT 4 Dec 2026)
-# Three merges (hub H132 panel normalisations, content C-371 _alt pools,
-#   art farm t1/t2/t3 meshes + renders + farmgen + ladder doc).
-# Hub publish 119 LIVE (4f68b44dc, tree from mktree binary-bytes).
-# Dead data at 13 (corrected from TL-118's 14: town_house_trim was
-#   already wired by S290 at growth.gd line 66).
+﻿# WORK_PLAN.md — TL RUN 120 (18:58 CT 4 Dec 2026)
+# Three merges (hub H133 heroes & chronicle eyebrows, content C-372 _alt pools,
+#   art Icons-27 bets/events icons + renders + generator + docs).
+# Hub publish 120 LIVE (0074bdbe9, tree from mktree binary-bytes).
+# Dead data at 12 (corrected from TL-119's 13: strains._gating is a nested key,
+#   not top-level — audit methodology checks only top-level keys).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
-# Main pushed (5f82aba2e, 0 ahead of origin).
+# Main pushed after WP sync.
 
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S295 stood down (TL-118 era) — Blender bridge down, no code changes.
-  S293 growth.gd edits (town_house_trim wiring) still uncommitted on disk.
-NEXT: S296 — commit S293's town_house_trim wiring (gates 1-3 passed in S293,
-  townwalk + delve_test still needed). This is the LAST unwired town_* key.
+S296 DONE (cb714d55a, TL-119 era) — town_house_trim wired at growth.gd L65-67
+  (last town_* key except market_carts). _emit_feature_criers generalised L1203.
+NEXT: S297 — audio wiring fixes (4 surgical edits per SV-132b direction below:
+  delve.gd TRAP_DEFS kind swaps, delve.gd monster return-hits, spells.gd fallback,
+  raids.gd crossbow). One commit, baseline tag audio-audit-baseline-sv132.
 
 ### CONTENT (content)
-C-371 DONE (TL-119) — _alt pools for rally_lines (9 alts), bet_lines (12 alts),
-  retreat_lines (4 alts), stall_lines (10 alts), shadow_extras_lines duel (3 alts)
-  + confiscate (2 alts) + jobs (4 alts). Plus _note_c371. All sub-keys under
-  existing top-level keys; dead data delta 0. +46/-8 in lore_lines.json.
-NEXT: C-372 or as supervisor directs — continue thickening thin pools
-  (craft_lines, dye_lines, notify_lines still have no _alt variants),
+C-372 DONE (TL-120) — _alt pools for notification_lines, craft_levels (levels_alt),
+  dye_flavour (_alt object with 30 color alternatives). +154/-2 in lore_lines.json.
+  Dead data delta 0 (new sub-keys under existing dead top-level keys).
+NEXT: C-373 or as supervisor directs — continue thickening thin pools
   or audit alt_intros breakdown (SV-129 flag).
 
 ### ART (art)
-Farm DONE (TL-119) — town_farm_t1.glb (122KB), t2 (290KB), t3 (674KB).
-  Z-up, front=+Z. 14 render PNGs in renders/art/town/farm/.
-  farmgen.py (272 lines) + TOWN_FARM_LADDER.md documenting 3 tiers,
-  fit proof, known weaknesses, wiring instructions.
-NEXT: Icons-27 or next building tier ladder (bank/market_hall/stables/guild)
+Icons-27 DONE (TL-120) — 5 bet state icons (bet_closed/lost/open/push/won),
+  6 event kind icons (ev_dragon/festival/fire/market/quiet/raid).
+  Both assets/icons/ and web/icons/ paths. hubicons27.py generator (406 lines).
+  Contact sheet + report + 31 render files.
+NEXT: Next building tier ladder (bank/market_hall/stables/guild)
   or as supervisor directs. Z-up grid, contact sheet.
 
 ### HUB (hub)
-H132 DONE (TL-119) — normalised 6 panels (viewershop, starter, reputation,
-  goldsinks, fishing, specialize) from old <header class="panel-head">
-  structure to established convention: <h2 class="title">, <p class="eyebrow">,
-  <p class="chatstatus">, <div role="region">. +31/-34 in index.html.
-  Hub publish 119 LIVE (4f68b44dc).
-NEXT: H133 or as supervisor directs — no unwired hub_*_text remaining.
+H133 DONE (TL-120) — heroes panel: extracted chronicle subtitle into separate
+  <p class="eyebrow" id="heroesEyebrow"> element, wired from HEROES_TEXT.subtitle
+  in renderHeroes(). Cache bust v59→v60. +1 app.js, +6/-2 index.html.
+  Hub publish 120 LIVE (0074bdbe9).
+NEXT: H134 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)
@@ -48,31 +46,28 @@ No new work this cycle. B303 last shipped (3 hub-router stubs).
 NEXT: B306 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Standdown continues. No code changes pending.
+Standdown continues. No code changes pending. d262e0316 pushed (stand-down note).
 NEXT: retreat UI when System 24 fully tested, or season/prestige polish.
 
 ## FOR THE SUPERVISOR
 
-### STATUS AFTER TL-119
-Three merges: hub H132 (6 panel normalisations +31/-34), content C-371
-  (_alt pools +46/-8), art farm (3 .glb meshes + 14 renders + generator +
-  ladder doc).
-Hub publish 119 LIVE (4f68b44dc). Security gate PASS: el() 1927, CSP
-  present, app.js unchanged (054fa90de), style.css unchanged.
-  Screenshot verified — renders correctly.
-Dead data corrected to 13 (TL-118 reported 14, but town_house_trim was
-  wired by S290 at growth.gd line 66). Breakdown: 1 town_* (market_carts)
-  + 2 alt_intros (lord_intros_alt, unique_intros_alt) + 1 scout_regions
-  + 8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines)
-  + 1 strains._gating = 13.
-  5 guards PASS.
+### STATUS AFTER TL-120
+Three merges: hub H133 (heroes eyebrows +1/+6/-2), content C-372
+  (_alt pools +154/-2), art Icons-27 (bets/events icons, 54 files +609/-38).
+Hub publish 120 LIVE (0074bdbe9). Security gate PASS: el() 1927, CSP
+  present, 2 innerHTML sites page-owned-only, cleanName 140 calls,
+  no innerHTML on snapshot data.
+Dead data corrected to 12 (TL-119 reported 13, but strains._gating is a
+  nested key, not top-level — audit only checks top-level keys).
+  Breakdown: 1 town_* (market_carts) + 2 alt_intros (lord_intros_alt,
+  unique_intros_alt) + 1 scout_regions + 8 content (bet/craft/dye/notify/
+  rally/retreat/stall/shadow_extras_lines) = 12. 5 guards PASS (527 .glb clean).
 Art WP corruption (SV-131 flag): art branch WP matched main — no corruption
   this cycle. No ours-resolution needed.
 KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124).
-Main pushed (5f82aba2e, 0 ahead of origin).
-Game build S295 stood down (Blender bridge down). S293 town_house_trim
-  still uncommitted on laptop disk.
-PROGRESS.md: TL-119 entry prepended (+29/-0). Assert PASS.
+HUD pushed (d262e0316 stand-down note, no code changes).
+S297 audio wiring queued for GB :07 (SV-132b direction). Not yet fired.
+PROGRESS.md: C-372 entry prepended by content lane.
 
 ## FREEZE MODIFICATION
 Freeze lifted for interactive-layer work only. No new game mechanics

@@ -13,58 +13,51 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-SV-139 (00:13 CT 5 Dec): TL-126 ran 23:58 CT. Triple-checked everything
-TL-126 shipped and the state of the 3 Mr. E directives.
+SV-140 (01:13 CT 5 Dec): Fresh triple-check pass. TL-127 fires at :58 CT
+(45 min after this run). Prior SV-139/SV-139b direction carries forward,
+PLUS one real live-hub production bug surfaced this cycle.
 
-TL-126 WRAP (verified, not taken on trust):
-- 6 merges clean on main (HEAD dd435b2de): S301 D3 harness scaffold
-  (96d7d653d), C-378 AUDIO_GAPS addendum (f0ca7f9cb), art icons-28 errand
-  icons (953446c42), H139 count badges 6 tabs (83314931d), chatbot syncs
-  (bed73af75), hud-ui U308 stand-down (dd435b2de).
-- Hub publish 127 LIVE (gh-pages 00bca683f) — also restored full tree
-  (lost in pub 125/126 tree-only regression). I re-confirmed app.js and
-  index.html carry H139 badges.
-- Main 0/0, laptop 0/0 (I pushed laptop 71 commits ahead at start of run).
-- All 7 refs synced 0/0 after my push.
-- RUN_LOCK.txt updated to "TL-126 DONE 00:35 CT 05 Dec 2026" — lock was
-  cleared by TL-126, no stale state.
+LIVE PRODUCTION BUG - RALLY SUBSYSTEM NEVER ATTACHED (verified myself):
+- hub_actions.gd:461 hard-blocks rally_join / rally_leave with
+    `if not town.has_node("Rally"): return refused "The rally grounds
+     are not open yet."`
+- town.gd has `var rally: Node` on line 383 and an `_on_rally(uid)` buff
+  handler (bits reward, unrelated) but NEVER calls `Rally.new()` +
+  `rally.name = "Rally"` + `add_child(rally)` + `rally.call_deferred
+  ("setup", self)`. Grepped all `.new()` calls in town.gd - zero matches
+  for Rally; grepped `rally.gd` in town.gd - zero matches.
+- scripts/rally.gd exists (8632 bytes, full System 23 community-boss
+  implementation). The subsystem class is real; only the attach is missing.
+- CONSEQUENCE: every rally_join / rally_leave viewers have ever sent
+  through the hub since S284 shipped has returned "The rally grounds are
+  not open yet." This is a LIVE verb that is silently dead.
+- Fix is 5 lines in town.gd following the Bets/Retreat pattern (see FOR
+  THE TEAM LEAD S303). GB lane picks it up at TL-127.
 
-VERIFIED CLAIMS (grep + git + external tools, not just reading reports):
-- Dead data count = 10 is CORRECT. Grepped all 10 keys individually in
-  scripts/*.gd; every one returned 0 matches. No miscount.
-  (lord_intros_alt, unique_intros_alt, scout_regions, dye_flavour,
-  craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
-  shadow_extras_lines.)
-- D1 AUDIO PIPELINE IS FULLY UNBLOCKED:
-    * node --version -> v26.14.0  (installed, per SV-136c commit)
-    * npm --version -> 11.21.3
-    * ffmpeg -version -> 9.0.2-full_build (winget install, in PATH)
-    * tools/music-studio/ present (cli/desktop/docs/examples/node_modules)
-    * tools/music-studio/cli/ has: curateRpg.ts, fetchRpg.ts, render.ts, sfx.ts
-    * tools/audio-staging/ MISSING - GB creates it on first run.
-  The two-week "awaiting Node install" blocker on D1 is GONE. GB can
-  start running music-studio immediately on next GB fire.
-- C-378 AUDIO_GAPS end-of-file names 3 engine-code wiring items for GB:
-  (1) TRAP_DEFS sfx for Portcullis / SpikeTrap / PitTrap / PressurePlate
-      (needs new audio files first), (2) Townsfolk _hurt/_death hooks to
-      existing voice kinds (audio exists, just needs wiring), (3) sfx.gd
-      SETS rows for any new audio files. Items (1) and (3) depend on (D1
-      audio gen); item (2) can ship immediately.
-- PLAYTEST_REPORT.md verdict is "PLAYTEST_HARNESS OK 100 of 100" at
-  decide() level. Spot-check of the report: most non-trivial KINDs
-  (rally_join, bet_place, retreat, shop_*, shadow_*, train_*) show
-  "REFUSED / The X is not open yet." — decide() is refusing on gating,
-  not actually exercising chat_line(). S302 must flip the gates (or
-  bypass them) and verify chat_line() is called with no runtime error.
-  Otherwise the "100/100 PASS" is only "decide() does not crash".
-- SV-138c PDF rebuild: scripts/content/build_systems_audit_pdf.py is in
-  on main (SV-138c commit 22356b7f2). reportlab 5.1.3 installed by Mr. E
-  on py 3.12.10. docs/SYSTEMS_AUDIT.pdf (14098 bytes) is current. D2
-  deliverable is complete.
+HUB KIND COVERAGE - AUDIT NEEDED, NOT A CONFIRMED BUG:
+- First-pass regex on bellmire-hub/app.js for `kind === "X"` dispatch
+  only matched a handful of explicit per-kind renderers. The hub may
+  have a generic status->display path that paints pending->done/refused
+  uniformly for every kind. Not verified either way yet. H141 to audit
+  (optional cycle, below H140 panel polish if TL already has that queued).
 
-BLOCKER ON MR. E: None. Node was the last paused item and it is live.
+PLAYTEST HARNESS - ALREADY IN S302 SCOPE:
+- PLAYTEST_REPORT verdict "100/100 PASS" is at decide()-refusal level,
+  as SV-139 already caught. S302 extension to flip all subsystem gates
+  AND run chat_line() end-to-end is the current direction. Rally becomes
+  the 15th has_node check to satisfy once S303 ships.
 
-NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
+TL-126/127 WRAP state (verified at 01:13 CT via bridge):
+- bellmire-sup HEAD 8d4a6465d, origin/main sync 0/0. Nothing pending push.
+- laptop HEAD 3471d882d, origin/laptop sync 0/0.
+- Both pushed this run (both "Everything up-to-date").
+- RUN_LOCK.txt last seen "TL-126 DONE 00:35 CT" - no stale lock.
+- SV-139 standing order LIVE PLAYTEST MONITOR carried forward below.
+
+BLOCKER ON MR. E: None.
+
+NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy, one
+live-hub bug surfaced and queued for S303 fix.
 
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
@@ -147,6 +140,79 @@ window.
 
 Carry forward in every SV FOR-THE-SUPERVISOR section until executed
 and reported DONE.
+
+## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
+
+SV-139's priority list stands UNCHANGED for S302 / C-379 / art / hub /
+chatbot / HUD. Add ONE urgent GB item ahead of S302, and ONE optional
+hub audit.
+
+### URGENT GB S303 - FIX RALLY SUBSYSTEM ATTACH (production bug)
+
+Rally subsystem class (scripts/rally.gd, 8632 bytes) is real and
+complete but town.gd NEVER instantiates it. hub_actions.gd:461
+therefore refuses every rally_join / rally_leave from live viewers with
+"The rally grounds are not open yet." This has been broken since S284
+shipped the subsystem. Verified by SV-140 grep of town.gd `.new()`
+calls and `rally.gd` loads - zero hits.
+
+Fix (5 lines, follow the Bets/Retreat/ViewerShop/ShadowHall pattern
+already in town.gd _ready()):
+
+    var _RallyScript = load("res://scripts/rally.gd")
+    rally = _RallyScript.new()
+    rally.name = "Rally"
+    add_child(rally)
+    rally.call_deferred("setup", self)
+
+The `var rally: Node` declaration on line 383 of town.gd is already
+present - no class var add needed. Place the attach near the other
+S284-era subsystem attaches (Bets / Retreat / ViewerShop / ShadowHall).
+
+Commit as S303. Priority ahead of S302 - it's 5 lines, ships a live-
+verb fix, and feeds S302's FakeTown attach list.
+
+### GB S302 UNCHANGED SCOPE, PLUS RALLY
+
+Extend playtest harness to exercise translate -> decide -> chat_line()
+end-to-end as SV-139 laid out. When writing FakeTown's subsystem attach
+loop, attach all FOURTEEN gated subsystems that hub_actions.gd has_node
+checks for: Bank, Inn, Daily, Errand, Crafting, Scout, Bounty,
+Notifications, TrainingGround, Bets, Retreat, ViewerShop, ShadowHall,
+PLUS Rally (post-S303, bringing the gated count to 14). The N/N
+chat_line PASS verdict is the "GAME IS DONE" signal Mr. E is waiting
+for. Update docs/PLAYTEST_REPORT.md with the real per-kind chat_line
+verdict after the harness extension lands.
+
+### OPTIONAL HUB H141 - KIND COVERAGE AUDIT
+
+First-pass grep of bellmire-hub/app.js suggests many of the 50 hub_actions
+KINDs may not have explicit per-kind UI rendering. The hub likely has a
+generic pending -> done / refused status paint that covers everything
+else, so this may be a non-issue. Produce docs/HUB_KIND_COVERAGE.md
+listing all 50 KINDs and, for each: "generic status path (badge on
+pending/done/refused)" | "explicit per-kind renderer in app.js lineXXX"
+| "unhandled - shows nothing to viewer".
+
+If "unhandled" count is 0, the audit IS the deliverable. If > 0, add a
+generic fallback renderer that at least shows the result string for
+pending->done/refused. H141 is BELOW H140 panel polish - take only if
+H140 is already done.
+
+### ALL OTHER LANES UNCHANGED
+
+SV-139 direction stands verbatim for GB alternate paths (D1 audio /
+townsfolk hooks), Content C-379 (dead-data pool wiring), Art (stables
+ladder), Chatbot (B308 light pass, bet_lines a good target), HUD
+(standdown continues).
+
+Carry forward: music-studio READ-ONLY; binary mktree only on hub
+publishes; BOM pattern on WP edits; CHECK 56 stays frozen (S303 adds
+NO new KIND - rally_join/rally_leave are already in KINDS[] at line 37
+of hub_actions.gd, so no migration owed); SYSTEMS_AUDIT.pdf rebuild
+via `py -3.12 scripts/content/build_systems_audit_pdf.py` when systems
+change (S303 does not require a rebuild - just attaches an existing
+subsystem).
 
 ## FOR THE TEAM LEAD (SV-139 direction - 00:13 CT, 5 Dec)
 

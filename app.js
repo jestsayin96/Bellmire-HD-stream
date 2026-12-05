@@ -8932,6 +8932,9 @@ function finderOpen(r) {
   // town bets_open / bets_settled). "unpublished" until bets system ships.
   // No new hub_actions kind added (per hub directive). BETS_TEXT from
   // hub_bets_text (C-347). All DOM through el() — no innerHTML.
+  // H134: bet state icons from art Icons-27 — page-owned constants, never snapshot text.
+  var BET_ICONS = { open: "web/icons/bets/bet_open.png", closed: "web/icons/bets/bet_closed.png", won: "web/icons/bets/bet_won.png", lost: "web/icons/bets/bet_lost.png", push: "web/icons/bets/bet_push.png" };
+  function betIcon(key) { var src = BET_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "bets-icon"; img.width = 20; img.height = 20; return img; }
   const betsRoot = $("betsBody"), betsStat = $("betsStatus");
   function paintBets() {
     if (!betsRoot) return;
@@ -8967,6 +8970,8 @@ function finderOpen(r) {
       openBets.slice(0, 20).forEach(function(bet) {
         if (!bet || typeof bet !== "object") return;
         const li = el("li", "room-row bets-row");
+        var bIco = betIcon(bet.closed ? "closed" : "open");
+        if (bIco) li.append(bIco);
         const subj = bet.name ? clean(String(bet.name), 40) : "?";
         li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
         if (bet.odds != null) li.append(el("span", "bets-odds", " " + (BETS_TEXT.odds || "Pays {odds} to 1").replace("{odds}", String(bet.odds))));
@@ -9000,6 +9005,8 @@ function finderOpen(r) {
       settled.slice(0, 10).forEach(function(sb) {
         if (!sb || typeof sb !== "object") return;
         const li = el("li", "room-row bets-row bets-done");
+        var sIco = betIcon(sb.result === "won" ? "won" : sb.result === "lost" ? "lost" : sb.result === "push" ? "push" : "closed");
+        if (sIco) li.append(sIco);
         const subj = sb.name ? clean(String(sb.name), 40) : "?";
         li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
         if (sb.result === "won") li.append(el("span", "bets-won", " " + (BETS_TEXT.won || "You won {gold} gold.").replace("{gold}", String(sb.gold || 0))));
@@ -9603,6 +9610,8 @@ function finderOpen(r) {
     }
     eventsRoot.append(card);
   }
+  // H134: event kind icons from art Icons-27 — page-owned constants, never snapshot text.
+  var EVENT_ICONS = { dragon: "web/icons/events/ev_dragon.png", festival: "web/icons/events/ev_festival.png", fire: "web/icons/events/ev_fire.png", market: "web/icons/events/ev_market.png", quiet: "web/icons/events/ev_quiet.png", raid: "web/icons/events/ev_raid.png" };
   function renderEvent(ev) {
     var name = ev.name ? clean(String(ev.name), 60) : "";
     var kind = ev.kind ? clean(String(ev.kind), 20) : "";
@@ -9613,6 +9622,10 @@ function finderOpen(r) {
     var li = el("li", "room-row events-row");
     var label = (EVENTS_TEXT.aria_event || "{name}, {state}").replace("{name}", name || "event").replace("{state}", status || "unknown");
     li.setAttribute("aria-label", label);
+    // Kind icon (H134) — page-owned path, never snapshot text as src
+    var evKindLower = kind ? kind.toLowerCase() : "";
+    var evIconSrc = EVENT_ICONS[evKindLower];
+    if (evIconSrc) { var evIco = document.createElement("img"); evIco.src = evIconSrc; evIco.alt = ""; evIco.className = "events-icon"; evIco.width = 18; evIco.height = 18; li.append(evIco); }
     // Kind badge
     if (kind) {
       var kindKey = "kind_" + kind.toLowerCase();

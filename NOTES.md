@@ -2934,3 +2934,35 @@ index.html (65,464 bytes). Cache-bust versions unchanged.
 
 **Result**: No code changes. Notes-only commit. Hub is clean and waiting for
 the next game-build verb (S303 Rally attach or S304 FakeTown subsystems).
+
+
+## H142 — Rally verb-wire (rally_join / rally_leave)   2026-12-05 08:51 UTC
+
+### What changed
+1. **ACTIONS array** (app.js ~7220-7221): Added rally_join and rally_leave — arg-less, group "Rally".
+   These kinds already exist in hub_actions.gd KINDS[] (line 37/39); the hub was the gap.
+2. **hubRallyJoin / hubRallyLeave** (app.js ~7386-7401): Fire-and-forget dispatchers following
+   the hubQueueEnlist / errandQueueAccept pattern. Status feedback through rallySay().
+3. **rallySay** (app.js ~8730): Status function for the Rally panel, following bankSay pattern.
+4. **paintRally buttons** (app.js ~8795-8807): When desk === "open" AND rallyStatus === "open"
+   AND the viewer has a hero: shows "Join the rally" if not joined, "Leave the rally" if joined.
+   All DOM through el() — no innerHTML. Buttons use "chip on" / "chip" class pattern.
+5. **nRally count badge** (index.html line 225, app.js ~8831): Badge on Rally tab shows rally_count
+   when rally is open; cleared in renderNothing() (app.js line 323).
+6. **CSS** (style.css ~3011-3015): rally-join-btn, rally-leave-btn + watch-mode overrides.
+   Join uses standard "chip on" (teal). Leave uses transparent with ink-soft border.
+7. **Cache-bust**: app.js v64→v65, style.css v51→v52.
+
+### Security invariants
+- ALL new DOM through el(). Zero innerHTML on snapshot values.
+- No snapshot field used as URL/src/href/style.
+- CSP meta tag untouched.
+- Honest states: rally panel shows "Checking" / "Sign in" / "Not switched on" correctly.
+- Hostile names: rally_name, rally_top[].name all go through clean() + el().
+
+### S303 status
+S303 (Rally attach) has NOT shipped — GB stood down twice (lock timing). The rally_join/rally_leave
+kinds already exist in the engine (KINDS[] line 37/39), so wiring the hub now means the buttons
+work immediately when S303 lands. No breaking change: when rally data is absent, paintRally()
+short-circuits at the "not reported in" check before the button code runs.
+

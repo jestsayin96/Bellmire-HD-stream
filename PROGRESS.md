@@ -29625,3 +29625,9 @@ WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - sta
 
 ## U310 HUD stand-down (2026-12-05 01:53 -06:00)
 WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.
+
+## C-381 (5 Dec 2026, 02:3x CT) - thicken scout_regions and craft_levels
+**TAKE THIS NEXT gave:** content row, C-381: continue dead-data pool thickening (NEXT line under CONTENT). No engine wiring from this lane.
+**Added (lore_lines.json, additive):** scout_regions.<region>.sent_alt and back_alt, 3 lines each for all 8 regions (48 lines); craft_levels.levels_alt2, 10 ranks with the same names as levels (10 lines); top-level _note_c381 only.
+**Checks:** lore_lines.json, items, bosses, potions and drops all parse; every pre-existing key/value identical (recursive compare); no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If scout/crafting code is wired, it can pick from base + _alt arrays.

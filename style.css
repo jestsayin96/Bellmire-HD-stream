@@ -3008,6 +3008,11 @@ html.watch .craft-mat-short { color: var(--gold-lt, #c9a74e); }
 .rally-lost { font-size: .92rem; color: var(--gold-dk, #8a5a0a); font-weight: 600; margin: 6px 0; }
 .rally-top { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--teal-ink, #1f6f6a); border-radius: 0 6px 6px 0; background: rgba(90,60,28,.04); }
 .rally-reward { font-style: italic; }
+.rally-join-btn { margin: 8px 0 4px; font-size: .88rem; }
+.rally-leave-btn { margin: 8px 0 4px; font-size: .88rem; background: transparent; color: var(--ink-soft); border: 1px solid var(--edge-2, rgba(90,60,28,.35)); }
+.rally-leave-btn:hover { color: var(--ink); border-color: var(--gold-dk, #8a5a0a); }
+html.watch .rally-leave-btn { color: var(--chalk-soft, rgba(233,214,168,.6)); border-color: rgba(233,214,168,.2); }
+html.watch .rally-leave-btn:hover { color: var(--chalk); border-color: var(--gold-lt, #c9a74e); }
 #rallyStatus { color: var(--ink); font-style: normal; }
 html.watch .rally-card { border-color: rgba(233,214,168,.12); }
 html.watch .rally-healthfill { background: var(--teal, #3aa6a0); }

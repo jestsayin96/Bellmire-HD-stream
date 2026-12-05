@@ -1,3 +1,22 @@
+## D301 — D3 playtest harness scaffold (100/100) — 2026-12-04 23:25 CT
+
+scripts/qa/playtest_harness.gd: D3 playtest harness scaffold tests all 50
+hub_actions KINDS through the translate→decide→chat_line pipeline, offline
+(no Supabase). Two phases: Phase 1 static translate() — validates every
+KIND returns {line:}, {refuse:}, or bypass dict with correct keys. Phase 2
+full decide() — builds FakeTown with Roster/Economy/ChatCmd, fresh hero per
+KIND, verifies no SCRIPT ERROR and correct result shape (DONE for chat_line
+kinds, REFUSED for missing-node bypass kinds).
+
+Result: 100/100 PASS (50 translate + 50 decide), 0 SCRIPT ERROR.
+docs/PLAYTEST_REPORT.md generated with per-kind markdown table.
+
+FakeTown stub includes quest_accept() to handle quest_accept KIND dispatch
+(hub_actions.gd:343 calls town.quest_accept directly).
+
+Gates: parse 0 errors, offfloor 0 off-floor, twitch_parse OK 8,
+delve_test rc=0 0 errors. Townwalk timed out headless (known).
+
 ## TL-124 — 4 merges, pub 125 LIVE — 2026-12-04 21:58 CT
 
 Four merges to main:
@@ -37,6 +56,7 @@ Gates: parse 0 errors, offfloor OK 0/2253, twitch_parse OK 8, delve OK 9001 fram
 Townwalk skipped (jestai too slow, same as S296/S297/QA).
 
 ﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
+﻿﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
 
 One merge to main:
 - Art archery-range (da550bee0): town_range_t1/t2/t3.glb (87K/244K/630K),

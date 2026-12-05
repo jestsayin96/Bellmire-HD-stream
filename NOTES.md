@@ -1,5 +1,42 @@
 # Research notes for the hub's phase-1 elevation
 
+## H139 — Count badges for 6 remaining tabs
+
+### What
+Added count-badge `<span class="n">` elements to 6 tabs that lacked them:
+Chronicle, Shops, Notices, Jobs, Deeds, Commands. Wired badge
+population in their respective render/paint functions and added
+clearing in renderNothing(). Bumped app.js cache-bust to v=63.
+
+### Tabs and their counts
+| Tab | Badge ID | Count source |
+|-----|----------|-------------|
+| Chronicle | nChron | entries.length (live + remembered) |
+| Shops | nShops | shops.length (open shops) |
+| Notices | nNotices | unread (unread notice count) |
+| Jobs | nJobs | posted.length (jobs on offer) |
+| Deeds | nDeeds | earnedCount (earned deeds) |
+| Commands | nCmds | count (available commands) |
+
+### Pattern
+Follows the existing badge pattern from H135:
+- HTML: `<span class="n" id="nXxx"></span>` inside the tab button
+- JS set: `{ const nb = $("nXxx"); if (nb) nb.textContent = val ? val : ""; }`
+- JS clear in renderNothing: same pattern with empty string
+- CSS: already styled by `nav button .n` (line 278, style.css)
+
+### Early-return handling
+paintChronicle has two early returns (no data, empty entries) —
+both clear the badge to empty. Auth-gated panels (Notices, Jobs,
+Deeds) follow the same pattern as existing auth-gated badges
+(nBets, nBounty, nEvents): badge set only on the data-available
+path, cleared by renderNothing on full reset.
+
+### Files changed
+- index.html: 6 badge spans added, app.js?v=62 → v=63
+- app.js: 9 edit sites (6 clears in renderNothing + 3 chronicle
+  paths + 5 renderer sets = 14 total badge references)
+
 ## H138 — Lore & bestiary card normalisation
 
 ### Problem

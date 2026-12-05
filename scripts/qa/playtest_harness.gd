@@ -1,0 +1,185 @@
+extends SceneTree
+## D3 playtest harness scaffold (S301). Tests all 50 hub_actions KINDS through the
+## translate -> decide -> chat_line pipeline, offline (no Supabase). Catches runtime
+## errors, logs pass/fail per kind, writes docs/PLAYTEST_REPORT.md at end.
+##
+## A "pass" means the kind produced a decision ({status, result} or {} for cooldown)
+## without crashing. "refused" with a reason is PASS — the engine decided. A crash,
+## null, or missing status is FAIL.
+##
+## Run: Godot --headless --path . --script res://scripts/qa/playtest_harness.gd --quit-after 120
+
+## ---- fake town wired just enough for decide() to reach chat_line ----
+class FakeTown extends Node3D:
+	var roster: Roster
+	var economy: Economy
+	var chat: ChatCmd
+	var feed: Array = []
+	var people: Array = []
+	var lines: Array = []
+	func chat_line(uid: String, display: String, msg: String) -> String:
+		lines.append([uid, msg])
+		return chat.handle(uid, display, msg)
+	func quest_accept(_uid: String, _quest: String) -> String:
+		return "Quest '%s' is not on today's board (stub)." % _quest
+
+## ---- stub args for every KIND so translate() has something to chew on ----
+const STUB_ARGS := {
+	"enlist":           {"calling": "knight", "people": "human"},
+	"hero":             {},
+	"wear":             {"item": "iron sword"},
+	"dye":              {"colour": "red"},
+	"sell":             {"item": "potion"},
+	"buy":              {"counter": "forge", "item": "axe"},
+	"respec":           {"calling": "mage"},
+	"reroll":           {},
+	"specialize":       {"path": "fire"},
+	"party_invite":     {"who": "qa_friend"},
+	"party_join":       {"who": "qa_friend"},
+	"party_leave":      {},
+	"quest_accept":     {"quest": "goblin_hunt"},
+	"bank_deposit":     {"amount": 10},
+	"bank_withdraw":    {"amount": 5},
+	"room_rent":        {"tier": "bunk"},
+	"room_store":       {"item": "potions", "amount": 2},
+	"room_take":        {"item": "potions", "amount": 1},
+	"room_upgrade":     {},
+	"checkin":          {},
+	"errand_accept":    {"errand": "fetch_wood"},
+	"craft":            {"counter": "forge"},
+	"scout":            {"action": "send"},
+	"bounty":           {"bounty": "wolf_pack"},
+	"bounty_check":     {},
+	"bounty_claim":     {},
+	"bounty_abandon":   {},
+	"notify_read":      {},
+	"train":            {},
+	"train_leave":      {},
+	"train_lesson":     {"lesson": "swordplay"},
+	"train_graduate":   {},
+	"train_skip":       {},
+	"rally_join":       {},
+	"rally_leave":      {},
+	"bet_place":        {"option": "red", "amount": 5},
+	"bet_check":        {},
+	"retreat":          {},
+	"retreat_cancel":   {},
+	"retreat_status":   {},
+	"shop_open":        {},
+	"shop_close":       {},
+	"shop_stock":       {"item": "potions", "qty": 1, "price": 10},
+	"shop_unstock":     {"slot": 1},
+	"shop_browse":      {},
+	"shop_buy":         {"seller": "qa_friend", "slot": 1, "qty": 1},
+	"shadow_duel":      {"target": "qa_friend"},
+	"shadow_confiscate": {"target": "qa_friend"},
+	"shadow_job":       {},
+	"shadow_status":    {},
+}
+
+var _results: Array = []   # [{kind, phase, status, detail}]
+var _done := false
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	print("PLAYTEST HARNESS S301 — testing %d KINDS" % HubActions.KINDS.size())
+	var town := FakeTown.new()
+	root.add_child(town)
+	town.roster = Roster.new()
+	town.economy = Economy.new()
+	town.economy.town = town
+	town.chat = ChatCmd.new(town.roster)
+	town.add_child(town.chat)
+	# Enlist a test hero so most commands find one
+	town.roster.fresh("99001", "qa_harness_1", "knight", "human")
+
+	var ha := HubActions.new()
+	ha.key_file = "user://_playtest_no_key.json"
+	root.add_child(ha)
+	ha.setup(town)
+
+	# ---- Phase 1: static translate() for every KIND ----
+	for kind in HubActions.KINDS:
+		var args: Dictionary = STUB_ARGS.get(kind, {})
+		var tr: Dictionary = HubActions.translate(kind, args)
+		var ok := tr.has("line") or tr.has("refuse") or tr.has("quest") or tr.has("bank") or tr.has("inn") or tr.has("daily") or tr.has("errand") or tr.has("craft") or tr.has("scout") or tr.has("bounty") or tr.has("notify") or tr.has("train") or tr.has("rally") or tr.has("bet") or tr.has("retreat") or tr.has("shop") or tr.has("shadow")
+		_results.append({"kind": kind, "phase": "translate", "status": "PASS" if ok else "FAIL", "detail": str(tr).substr(0, 120)})
+
+	# ---- Phase 2: full decide() for every KIND (needs hero for most) ----
+	# Reset cooldowns between kinds by using different twitch IDs
+	var base_id := 99100
+	for kind in HubActions.KINDS:
+		var uid := str(base_id)
+		base_id += 1
+		# Enlist a fresh hero for each ID so "no hero" isn't the blocker
+		if kind != "enlist":
+			town.roster.fresh(uid, "pt_" + kind, "knight", "human")
+		var args: Dictionary = STUB_ARGS.get(kind, {})
+		var row := {"twitch_id": uid, "viewer_login": "pt_" + kind, "kind": kind, "args": args}
+		var v: Dictionary = ha.decide(row)
+		var status_str := ""
+		if v.is_empty():
+			status_str = "QUEUED"  # cooldown, still valid
+		elif v.has("status"):
+			status_str = String(v["status"]).to_upper()
+		else:
+			status_str = "FAIL_NO_STATUS"
+		var detail := String(v.get("result", "(queued)")).substr(0, 120)
+		var is_pass := status_str in ["DONE", "REFUSED", "QUEUED"]
+		_results.append({"kind": kind, "phase": "decide", "status": "PASS" if is_pass else "FAIL", "detail": status_str + " | " + detail})
+
+	_write_report()
+	_done = true
+
+func _write_report() -> void:
+	var pass_t := 0
+	var fail_t := 0
+	var pass_d := 0
+	var fail_d := 0
+	for r in _results:
+		if String(r["phase"]) == "translate":
+			if String(r["status"]) == "PASS": pass_t += 1
+			else: fail_t += 1
+		else:
+			if String(r["status"]) == "PASS": pass_d += 1
+			else: fail_d += 1
+	var total := _results.size()
+	var fails := fail_t + fail_d
+	var md := "# Playtest Report — S301 Harness\n\n"
+	md += "Generated: %s\n\n" % Time.get_datetime_string_from_system(true)
+	md += "## Summary\n\n"
+	md += "| Phase | Pass | Fail | Total |\n"
+	md += "|-------|------|------|-------|\n"
+	md += "| translate() | %d | %d | %d |\n" % [pass_t, fail_t, pass_t + fail_t]
+	md += "| decide()    | %d | %d | %d |\n" % [pass_d, fail_d, pass_d + fail_d]
+	md += "| **Total**   | **%d** | **%d** | **%d** |\n\n" % [pass_t + pass_d, fails, total]
+	md += "## Detail\n\n"
+	md += "| Kind | Phase | Status | Detail |\n"
+	md += "|------|-------|--------|--------|\n"
+	for r in _results:
+		md += "| %s | %s | %s | %s |\n" % [r["kind"], r["phase"], r["status"], String(r["detail"]).replace("|", "/")]
+	md += "\n## Verdict\n\n"
+	if fails == 0:
+		md += "PLAYTEST_HARNESS OK %d of %d\n" % [total, total]
+	else:
+		md += "PLAYTEST_HARNESS FAIL %d failures out of %d\n" % [fails, total]
+	var f := FileAccess.open("res://docs/PLAYTEST_REPORT.md", FileAccess.WRITE)
+	if f:
+		f.store_string(md)
+		f.close()
+	# Also print the verdict line
+	for r in _results:
+		var tag := "PASS" if String(r["status"]) == "PASS" else "FAIL"
+		print("%s %s/%s: %s" % [tag, r["phase"], r["kind"], r["detail"]])
+	if fails == 0:
+		print("PLAYTEST_HARNESS OK %d of %d" % [total, total])
+	else:
+		print("PLAYTEST_HARNESS FAIL %d failures out of %d" % [fails, total])
+
+func _process(_dt: float) -> bool:
+	if _done:
+		quit(0)
+		return true
+	return false

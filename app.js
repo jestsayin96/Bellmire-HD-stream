@@ -314,6 +314,12 @@ function renderNothing(failed) {
   { const nb = $("nBets"); if (nb) nb.textContent = ""; }
   { const nb = $("nBounty"); if (nb) nb.textContent = ""; }
   { const nb = $("nEvents"); if (nb) nb.textContent = ""; }
+  { const nb = $("nChron"); if (nb) nb.textContent = ""; }
+  { const nb = $("nShops"); if (nb) nb.textContent = ""; }
+  { const nb = $("nNotices"); if (nb) nb.textContent = ""; }
+  { const nb = $("nJobs"); if (nb) nb.textContent = ""; }
+  { const nb = $("nDeeds"); if (nb) nb.textContent = ""; }
+  { const nb = $("nCmds"); if (nb) nb.textContent = ""; }
   try { renderRail({}); } catch (e) {}
   renderCommands(null);
   renderRolls(null);
@@ -2832,6 +2838,7 @@ function paintChronicle() {
   if (!hasData) {
     note.textContent = "The chronicle will appear here once the town reports it.";
     note.className = "note quiet";
+    { const nb = $("nChron"); if (nb) nb.textContent = ""; }
     return;
   }
   chronMemEnsure();
@@ -2847,9 +2854,11 @@ function paintChronicle() {
   const rem = chronMem.filter((r) => !liveKeys.has(histKey(r)))
     .map((r) => Object.assign(chronShape(r), { rem: true, ts: histTs(r), n: r.n || 0 }));
   const entries = live.concat(rem).sort((x, y) => y.ts - x.ts);
+  { const nb = $("nChron"); if (nb) nb.textContent = entries.length ? entries.length : ""; }
   if (!entries.length) {
     note.textContent = "Nothing has been written in the chronicle yet.";
     note.className = "note quiet";
+    { const nb = $("nChron"); if (nb) nb.textContent = ""; }
     return;
   }
 
@@ -3043,6 +3052,7 @@ function renderCommands(c) {
   }
   // Count
   const count = order.length;
+  { const nb = $("nCmds"); if (nb) nb.textContent = count ? count : ""; }
   const hdr = $("cmdHdr");
   if (hdr) hdr.textContent = count === 1 ? (CMD_TEXT.count_one || "1 command") : (CMD_TEXT.count_n || "{n} commands").replace("{n}", String(count));
   // "No results" element
@@ -5230,6 +5240,7 @@ function renderShops(p) {
   lastShopP = p;
   box.textContent = "";
   const shops = arr(p && p.shops).filter((s) => s && typeof s === "object");
+  { const nb = $("nShops"); if (nb) nb.textContent = shops.length ? shops.length : ""; }
   const caravan = p && (p.caravan || p.trader);
   const orders = arr(p && p.orders).filter((o) => o && typeof o === "object");
   if (!shops.length && !caravan) {
@@ -8812,6 +8823,7 @@ function finderOpen(r) {
     }
     // Unread count
     const unread = notices.filter(function(n) { return n && typeof n === "object" && !n.read; }).length;
+    { const nb = $("nNotices"); if (nb) nb.textContent = unread ? unread : ""; }
     if (unread === 0) {
       card.append(el("p", "notice-allread", NOT_TEXT.all_read || "All caught up — no unread notices."));
     } else if (unread === 1) {
@@ -9161,6 +9173,7 @@ function finderOpen(r) {
     const t = last;
     const board = (t && t.errand_board && typeof t.errand_board === "object") ? t.errand_board : null;
     const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
+    { const nb = $("nJobs"); if (nb) nb.textContent = posted.length ? posted.length : ""; }
     const boardCard = el("div", "errand-board");
     boardCard.append(el("h4", "room-h", ERRAND_TEXT.board || "Jobs on offer"));
     if (posted.length === 0) {
@@ -11345,6 +11358,7 @@ function finderOpen(r) {
     const lockedDeeds = deedsList.filter(function(d) { return d && !d.earned; });
     const total = deedsList.length;
     const earnedCount = earnedDeeds.length;
+    { const nb = $("nDeeds"); if (nb) nb.textContent = earnedCount ? earnedCount : ""; }
     // Count line
     if (earnedCount > 0) {
       card.append(el("p", "deeds-count", (DEEDS_TEXT.count || "Deeds earned: {n} of {total}").replace("{n}", String(earnedCount)).replace("{total}", String(total))));

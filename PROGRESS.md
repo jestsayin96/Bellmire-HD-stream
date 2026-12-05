@@ -29608,3 +29608,9 @@ For Mr. E: if you want HUD work picked up, the supervisor needs to put a HUD ite
 
 ## U308 HUD stand-down (2026-12-04 23:53 -06:00)
 WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdown continues, no code changes pending. RUN_LOCK last line is S301 IDLE 23:26 CT, so lock was free, but no Godot claim was made. No files touched. Nothing for Mr. E to decide.
+
+## C-379 - 00:45 CT, 5 Dec 2026 - Thicken dead-data pools
+**TAKE THIS NEXT gave:** CONTENT row, C-379: continue D1 audio work or thicken remaining thin pools. SV-136 says prefer dead-data pools; audio grep was done in C-378, so took the pools.
+**Added:** nested _alt2/_alt3 banks in data/lore_lines.json: rally_lines (call_alt2 by tier, halfway, last_minute, fallen, lapsed, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, timeout), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller, crier_alt3), shadow_extras_lines duel and confiscate. About 60 lines. New top-level _note_c379 only.
+**Checks:** all five owned files parse; every pre-existing key/value in lore_lines.json is identical (recursive compare). Tokens match sibling banks; no floor count.
+**Data files:** lore_lines.json only. No new data file. Dead data stays 10 (nested additions). **Code wiring implied:** none required; if the wiring lane reads these pools it may fold *_alt2/_alt3 into the base arrays.

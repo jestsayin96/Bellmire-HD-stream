@@ -1,4 +1,19 @@
-ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+﻿## C-373 (CONTENT, 4 Dec 2026 18:40 CT)
+- TAKE THIS NEXT gave: C-373, keep thickening thin pools. Town first: the
+  growth climb text, all inside lore_lines.json under existing blocks.
+- growth_tiers.tiers_alt: 12 {name,crier,see}, same names and order as tiers.
+- growth_tiers.fall_to_alt: 12 lines, one per tier.
+- growth_progress: almost_alt (6), toward_alt (11), slipping_alt, stalled_alt,
+  at_top_alt (3 each), just_reached_alt (2). Plus _note_c373.
+- Tier 1 patched and make-do, tier 12 prosperous. All dead until wired.
+  Dead-data delta 0 (sub-keys under wired top-level keys).
+- Every data file parses; every pre-existing key is value-identical.
+  Spliced in, not re-serialised (+162/-1). No new data file. No .gd touched.
+- Wiring idea: pick base or alt at random per event, as delve.gd does.
+
+---
+## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 - TAKE THIS NEXT gave: C-372, thicken craft/dye/notify pools. In
   lore_lines.json those pools live under craft_levels, dye_flavour and
   notification_lines, so each got its alt inside the existing block.

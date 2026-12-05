@@ -1,4 +1,5 @@
 ## D302 — S303/S306 Rally subsystem attach (production fix) — 2026-12-05 04:32 CT
+D1  S312  growth.gd  building tier progression — special buildings (market_hall, stables, guild, bathhouse, mage_tower) now swap to t2/t3 art meshes as economy grows via _update_building_tiers(); follows lantern tier-swap pattern; market_hall naming mismatch handled with replace fallback
 
 scripts/town.gd: 5-line Rally subsystem attach at lines 629-633, between
 training_ground and bets blocks. Follows the Bets/Retreat/ViewerShop/ShadowHall

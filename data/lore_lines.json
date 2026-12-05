@@ -27130,6 +27130,17 @@
   "rally_lines": {
     "_note": "C-360 / System 23 (rally.gd, S284): in-game words for the community boss rally. rally.gd only has four terse _say strings and six terse join/leave replies; hub_rally_text (C-346) is the hub panel. call = line when a beast rises, split by boss_tier (lesser=1, greater=2), token {name}. halfway and last_minute are crier lines the engine could post when boss_hp crosses half and time_left drops under 60. fallen = {name}; lapsed = {name}; no_one = lapsed with nobody in the rally. strike = a short bark for one blow, tokens {hero} {name}. top = credit for the top striker, token {hero}. reward = token {gold}. replies = plain replacements for the join/leave strings, same meaning, token {name}. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose.",
     "no_one_alt4": ["{name} came to an empty gate and left.", "The bell rang. No one stood. {name} turned away.", "Nobody came out. {name} went back to the dark."],
+    "call_alt4": {
+      "1": ["{name} is at the ford. Take up arms.", "{name} was seen on the old road. Muster.", "The watch rings the bell. {name} is near."],
+      "2": ["{name} is the worst the watch has seen. All hands to the wall.", "{name} comes for the town itself. Everyone fights.", "The great bell rings twice. {name} is here."]
+    },
+    "halfway_alt4": ["{name} is bleeding. Keep striking.", "Half the beast is gone. Do not ease off.", "{name} has slowed. Press the advantage."],
+    "last_minute_alt4": ["The bell is nearly done. One more push.", "Time is short. Hit {name} now.", "The beast will turn soon. Strike."],
+    "fallen_alt4": ["{name} is down. The gate holds.", "The beast is dead. The rally did it.", "{name} will not rise again. Well fought."],
+    "lapsed_alt4": ["{name} slipped away. The rally ends.", "The beast got clear of the wall. It will be back.", "Time ran out. {name} lives."],
+    "strike_alt4": ["{hero} cuts into {name}.", "{hero} hits hard and holds the line.", "{hero} lands a heavy blow.", "{hero} strikes and steps back."],
+    "top_alt4": ["{hero} struck the most.", "{hero} did the most harm to the beast.", "Most of the damage was {hero}'s."],
+    "reward_alt4": ["The town pays out {gold} gold to the rally.", "{gold} gold, split among the fighters.", "{gold} gold for the beast. Divide it fairly."],
     "call": {
       "1": [
         "{name} comes out of the dark. Rally.",

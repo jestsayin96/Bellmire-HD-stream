@@ -723,63 +723,60 @@
       <div id="encyBody" role="region" aria-label="Encyclopedia of drops, materials and recipes" tabindex="0"></div>
     </section>
 
-      <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" tabindex="0">
-        <header class="panel-head">
-          <h2>Viewer Shops</h2>
-          <p id="viewershopStatus" class="panel-note"></p>
-        </header>
-        <div id="viewershopBody" class="panel-body"></div>
-      </section>
+    <!-- H122: Viewer Shops panel. What other viewers have on offer.
+         Reads hero.viewer_shop fields from snapshot. el() only — no innerHTML. -->
+    <section class="panel" id="viewershop" role="tabpanel" aria-labelledby="tab-viewershop" tabindex="0">
+      <h2 class="title">Viewer Shops</h2>
+      <p class="eyebrow">What the town's best smiths and sellers have on offer</p>
+      <p class="chatstatus" id="viewershopStatus" role="status" aria-live="polite"></p>
+      <div id="viewershopBody" role="region" aria-label="Viewer shops and their wares" tabindex="0"></div>
+    </section>
 
     <!-- H123: Starter Kit panel (System 0 / day-one kit). What the guild post gives
          every new hero, first-steps checklist, recently enlisted, tips. el() only. -->
     <section class="panel" id="starter" role="tabpanel" aria-labelledby="tab-starter" tabindex="0">
-      <header class="panel-head">
-        <h2>Your Starter Kit</h2>
-        <p id="starterStatus" class="panel-note"></p>
-      </header>
-      <div id="starterBody" class="panel-body"></div>
+      <h2 class="title">Your Starter Kit</h2>
+      <p class="eyebrow">What the guild post gives every new hero</p>
+      <p class="chatstatus" id="starterStatus" role="status" aria-live="polite"></p>
+      <div id="starterBody" role="region" aria-label="Starter kit and first steps" tabindex="0"></div>
     </section>
 
     <!-- H124: Reputation panel (per-NPC standing). REP_NPCS, REP_AT tiers.
          Reads hero.reputation dict from snapshot. el() only — no innerHTML. -->
     <section class="panel" id="reputation" role="tabpanel" aria-labelledby="tab-reputation" tabindex="0">
-      <header class="panel-head">
-        <h2>Standing in Town</h2>
-        <p id="reputationStatus" class="panel-note"></p>
-      </header>
-      <div id="reputationBody" class="panel-body"></div>
+      <h2 class="title">Standing in Town</h2>
+      <p class="eyebrow">How the townfolk regard you</p>
+      <p class="chatstatus" id="reputationStatus" role="status" aria-live="polite"></p>
+      <div id="reputationBody" role="region" aria-label="Reputation with each NPC" tabindex="0"></div>
     </section>
 
     <!-- H125: Gold Sinks panel (read-only cost breakdown).
          Reads hero.gold_sinks dict from snapshot. el() only — no innerHTML. -->
     <section class="panel" id="goldsinks" role="tabpanel" aria-labelledby="tab-goldsinks" tabindex="0">
-      <header class="panel-head">
-        <h2>Where Gold Goes</h2>
-        <p id="goldsinksStatus" class="panel-note"></p>
-      </header>
-      <div id="goldsinksBody" class="panel-body"></div>
+      <h2 class="title">Where Gold Goes</h2>
+      <p class="eyebrow">Every coin spent has a destination</p>
+      <p class="chatstatus" id="goldsinksStatus" role="status" aria-live="polite"></p>
+      <div id="goldsinksBody" role="region" aria-label="Gold sinks breakdown" tabindex="0"></div>
     </section>
 
     <!-- H126: Fishing panel ("The Ford") — read-only display of river status, catch, species, records, ladder. -->
     <section class="panel" id="fishing" role="tabpanel" aria-labelledby="tab-fishing" tabindex="0">
-      <header class="panel-head">
-        <h2>The Ford</h2>
-        <p id="fishingStatus" class="panel-note"></p>
-      </header>
-      <div id="fishingBody" class="panel-body"></div>
+      <h2 class="title">The Ford</h2>
+      <p class="eyebrow">The river gives up what it will</p>
+      <p class="chatstatus" id="fishingStatus" role="status" aria-live="polite"></p>
+      <div id="fishingBody" role="region" aria-label="River fishing status and records" tabindex="0"></div>
     </section>
 
-                                <!-- H127: Specialize panel ("Paths of the Trade") — read-only display of hero specialization path, available paths, lock status. -->
+    <!-- H127: Specialize panel ("Paths of the Trade") — read-only display of hero
+         specialization path, available paths, lock status. el() only — no innerHTML. -->
     <section class="panel" id="specialize" role="tabpanel" aria-labelledby="tab-specialize" tabindex="0">
-      <header class="panel-head">
-        <h2>Paths of the Trade</h2>
-        <p id="specializeStatus" class="panel-note"></p>
-      </header>
-      <div id="specializeBody" class="panel-body"></div>
+      <h2 class="title">Paths of the Trade</h2>
+      <p class="eyebrow">A craft once chosen shapes the work ahead</p>
+      <p class="chatstatus" id="specializeStatus" role="status" aria-live="polite"></p>
+      <div id="specializeBody" role="region" aria-label="Specialization paths and progress" tabindex="0"></div>
     </section>
 
-                                <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
+    <!-- My Room (H33, sup-nov27-2340): the viewer's own dashboard behind Twitch sign-in via Supabase Auth. Built by app.js with el() only. -->
     <section class="panel" id="room" role="tabpanel" aria-labelledby="tab-room" tabindex="0">
       <h2 class="title">Your Room at the Inn</h2>
       <p class="eyebrow">Your hero, your gear and your requests to the town</p>

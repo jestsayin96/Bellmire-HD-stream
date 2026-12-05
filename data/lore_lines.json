@@ -26452,6 +26452,16 @@
         "The scout is down from the Ridgeline with a map and a blister.",
         "The scout came off the Ridgeline. The north road is empty.",
         "The scout is back from the Ridgeline, hoarse from the wind."
+      ],
+      "sent_alt4": [
+        "A scout goes up the Ridgeline with a cold supper.",
+        "A scout takes the ridge to watch the weather come in.",
+        "A scout climbs north and sits where the road can be seen."
+      ],
+      "back_alt4": [
+        "The scout is down from the Ridgeline. The north was clear.",
+        "The scout came off the Ridgeline with a red nose and a short list.",
+        "The scout is back from the Ridgeline. Nothing on the road."
       ]
     },
     "old_road": {
@@ -26488,6 +26498,16 @@
         "The scout is in from the Old Road. Fresh tracks, not many.",
         "The scout came back down the Old Road with mud to the knee.",
         "The scout is back from the Old Road and wants a stool."
+      ],
+      "sent_alt4": [
+        "A scout walks the Old Road to see what the rain moved.",
+        "A scout goes down the Old Road looking for new wheel marks.",
+        "A scout takes the Old Road at a steady pace."
+      ],
+      "back_alt4": [
+        "The scout is back from the Old Road. One cart, going away.",
+        "The scout came in off the Old Road with a full water skin.",
+        "The scout is in from the Old Road and has little to report."
       ]
     },
     "pine_hollow": {
@@ -26524,6 +26544,16 @@
         "The scout is out of Pine Hollow smelling of resin.",
         "The scout came from Pine Hollow with needles in the hair.",
         "The scout is back from Pine Hollow. It was quiet."
+      ],
+      "sent_alt4": [
+        "A scout enters Pine Hollow with soft boots.",
+        "A scout goes to Pine Hollow to check the snares.",
+        "A scout takes the needle path into the hollow."
+      ],
+      "back_alt4": [
+        "The scout is back from Pine Hollow. The snares were empty.",
+        "The scout came out of Pine Hollow with sap on the sleeve.",
+        "The scout is in from Pine Hollow. Nothing stirred."
       ]
     },
     "crag_pass": {
@@ -26560,6 +26590,16 @@
         "The scout is back from the Crag Pass with scraped hands.",
         "The scout came through the Crag Pass. Nothing was waiting.",
         "The scout is down from the Crag Pass with a short report."
+      ],
+      "sent_alt4": [
+        "A scout climbs to the Crag Pass and tests each hold.",
+        "A scout goes up the pass while the stone is dry.",
+        "A scout watches the Crag Pass from the lower ledge."
+      ],
+      "back_alt4": [
+        "The scout is down from the Crag Pass with a torn sleeve.",
+        "The scout came back from the Crag Pass. The narrows were clear.",
+        "The scout is in from the Crag Pass and wants water."
       ]
     },
     "mire_edge": {
@@ -26596,6 +26636,16 @@
         "The scout is back from the Mire Edge, wet to the thigh.",
         "The scout came out of the Mire Edge without a boot.",
         "The scout is in from the Mire Edge. The fog was thick."
+      ],
+      "sent_alt4": [
+        "A scout goes along the Mire Edge on the planks.",
+        "A scout walks the Mire Edge, probing with a pole.",
+        "A scout takes the fen path before the fog thickens."
+      ],
+      "back_alt4": [
+        "The scout is back from the Mire Edge with mud to the waist.",
+        "The scout came in from the Mire Edge. The planks held.",
+        "The scout is in from the Mire Edge, cold and quiet."
       ]
     },
     "burnt_wood": {
@@ -26632,6 +26682,16 @@
         "The scout is out of the Burnt Wood, grey from head to boot.",
         "The scout came back from the Burnt Wood. Something had passed.",
         "The scout is in from the Burnt Wood and will not say much."
+      ],
+      "sent_alt4": [
+        "A scout goes into the Burnt Wood and keeps to the open ground.",
+        "A scout walks the Burnt Wood with a rag over the mouth.",
+        "A scout enters the black trees and listens."
+      ],
+      "back_alt4": [
+        "The scout is out of the Burnt Wood, sooty to the eyes.",
+        "The scout came back from the Burnt Wood. The ash showed tracks.",
+        "The scout is in from the Burnt Wood and washes first."
       ]
     },
     "scar_approach": {
@@ -26668,6 +26728,16 @@
         "The scout is back from the Scar Approach, quiet and pale.",
         "The scout came off the Scar Approach with a full report.",
         "The scout is in from the Scar Approach. The banners held."
+      ],
+      "sent_alt4": [
+        "A scout takes the Scar Approach and stays below the skyline.",
+        "A scout goes toward the scar and counts the banners.",
+        "A scout walks the last stretch of road to the scar."
+      ],
+      "back_alt4": [
+        "The scout is back from the Scar Approach with a clear count.",
+        "The scout came off the Scar Approach. The ground was cold.",
+        "The scout is in from the Scar Approach and sits a while."
       ]
     },
     "broken_tower": {
@@ -26704,6 +26774,16 @@
         "The scout is down from the Broken Tower with dust on the cloak.",
         "The scout is back from the Broken Tower. The stair holds.",
         "The scout came out of the Broken Tower and counted the doors."
+      ],
+      "sent_alt4": [
+        "A scout goes to the Broken Tower to look at the upper floors.",
+        "A scout climbs the rubble to the Broken Tower door.",
+        "A scout checks the Broken Tower stair before dusk."
+      ],
+      "back_alt4": [
+        "The scout is down from the Broken Tower. The stair is worse.",
+        "The scout came out of the Broken Tower with plaster in the hair.",
+        "The scout is back from the Broken Tower. The door still opens."
       ]
     }
   },
@@ -26833,6 +26913,48 @@
       {
         "name": "Grandmaster",
         "line": "No smith in town beats yours, and the town agrees."
+      }
+    ],
+    "levels_alt3": [
+      {
+        "name": "Newcomer",
+        "line": "The bench is swept and waiting."
+      },
+      {
+        "name": "Apprentice",
+        "line": "A handful of pieces. The smith finds little to fix."
+      },
+      {
+        "name": "Hand",
+        "line": "The smith hands you the keys on slow days."
+      },
+      {
+        "name": "Journeyman",
+        "line": "Your pieces sell before they cool."
+      },
+      {
+        "name": "Smith",
+        "line": "Folk can tell your work across the street."
+      },
+      {
+        "name": "Skilled Smith",
+        "line": "You turn out fewer bad pieces than most."
+      },
+      {
+        "name": "Master's Hand",
+        "line": "Smiths bring you the jobs they gave up on."
+      },
+      {
+        "name": "Master",
+        "line": "Buyers wait for your work and not another's."
+      },
+      {
+        "name": "Guild Master",
+        "line": "The Hall sends its disputes about work to you."
+      },
+      {
+        "name": "Grandmaster",
+        "line": "No one in town makes better. Ask anyone."
       }
     ]
   }
@@ -27895,5 +28017,6 @@
   "_note_c386": "C-386 (5 Dec 2026, CT): scout_regions gains sent_alt2 and back_alt2 (3 lines each across the 8 regions, 48 lines). Same shape and tone as sent_alt/back_alt, no tokens, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from sent + sent_alt + sent_alt2 (and back likewise).",
   "_note_c387": "C-387: dye_flavour._alt extended by 30 swatch lines (blood through rot, same keys as dye_flavour, plain voice, no figures, no floor count). READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from dye_flavour[key] or dye_flavour._alt[key].",
   "_note_c388": "C-388: dye_flavour._alt extended by 30 swatch lines (hoarfrost through crierred, same keys as dye_flavour, plain voice, no figures, no floor count); shadow_extras_lines _alt4 banks added for duel challenge/win/lose, confiscate ok/caught and jobs smuggling/sabotage/extortion/forgery (3 lines each, same tokens as base pools). READ BY: nothing yet. Dead until wired, on purpose.",
-  "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose.",
+  "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose."
 }

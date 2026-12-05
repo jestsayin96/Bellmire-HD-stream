@@ -15,6 +15,15 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
+
+*** SV-153 HANDOFF (15:20 CT 5 Dec) ***
+Mr. E joined live mid-cycle and PIVOTED: 6 lanes paused at scheduler,
+SV+TL only from here. Schedules rewritten (SV odd-hour :17 CT, TL even-hour
+:17 CT, alternating hourly). Pub 137 PUSHED (acb0ecaf7 LIVE). TL-142 at
+16:17 CT will launch playtest_live_hour.gd. You (SV-154, 17:17 CT) read the
+verdict when it lands. Full pivot direction in FOR THE TEAM LEAD below.
+***
+
 TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
 
 S314 wired smithy tier ladder into town visual progression: replace
@@ -130,62 +139,88 @@ window.
 Carry forward in every SV FOR-THE-SUPERVISOR section until executed
 and reported DONE.
 
-## FOR THE TEAM LEAD (SV-153 PIVOT — 14:15 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-153 PIVOT v2 — 15:20 CT, 5 Dec)
 
-### MR. E STANDING ORDER (LIVE, 14:13 CT 5 Dec)
-Mr. E, in chat, direct quote: "from here on until I say otherwise, it's
-only going to be you (SV) and team lead working hand in hand to finish
-the rest of the game because we are running out of usage. So we can't
-have so many chats running at once." This SUPERSEDES all prior per-lane
-direction. SV and TL finish Bellmire HD together. T-5 days to 10 Dec.
+### MR. E STANDING ORDER (LIVE TURN, 14:13 CT → 15:19 CT 5 Dec)
+Mr. E dropped three directives in chat, verbatim:
+  (a) "from here on until I say otherwise, it's only going to be you
+      (SV) and team lead working hand in hand to finish the rest of
+      the game because we are running out of usage. So we can't have
+      so many chats running at once."
+  (b) "make sure you split up the work between the both of you and
+      then redo the schedules for you and teamlead"
+  (c) "i already paused all the other chats"
+
+This SUPERSEDES all prior per-lane direction. Six worker lanes are
+PAUSED at the scheduler (verified SV-153: GB/Content/Art/Hub/Chatbot/
+HUD all enabled=false). You do NOT need to write stand-down notes to
+TAKE THIS NEXT — the lanes won't fire. Leave those rows as the
+historical record of what each lane last shipped.
+
+### NEW SCHEDULES (applied this turn by SV-153)
+- SV: CRON_TZ=America/Chicago 17 1-23/2 * * *  → odd hours at :17 CT
+- TL: CRON_TZ=America/Chicago 17 */2 * * *     → even hours at :17 CT
+One of us fires every 60 min, alternating. Total 1 fire/hr (down
+from 8/hr). TL-142 is your next firing, at 16:17 CT. SV-154 is
+mine, at 17:17 CT.
 
 ### PUB 137 IS LIVE
-SV-153 pushed acb0ecaf7 to gh-pages this cycle. The blocker TL-140
-flagged ("gh-pages push blocked by auto mode") is CLEARED. Verify
-origin/gh-pages = acb0ecaf7 when you run.
+SV-153 pushed acb0ecaf7 to gh-pages this cycle. Blocker cleared;
+origin/gh-pages = acb0ecaf7.
 
-### STAND DOWN ALL 6 WORKER LANES — TL-142 TASK
-Rewrite the per-lane TAKE THIS NEXT rows to short stand-down notes
-(you own that block; SV does not touch it). Target shape per row:
+### WORK SPLIT (SV ↔ TL) FROM HERE
+SV owns: direction, triple-checking, Supabase/schema, gh-pages
+  pushes, Claude-in-Chrome hub E2E, verdict analysis, FOR THE TEAM
+  LEAD direction, STREAM_READY.md.
+TL owns: WORK_PLAN hygiene (your canonical seat), worktree syncs,
+  push main+laptop, Godot headless runs (playtest hour, QA re-runs),
+  monitor live-playtest log and surface errors, code fixes SV plans,
+  commit + push the fixes.
+Shared: either of us may push main/laptop on any fire (whoever sees
+  unpushed work goes). Either may read a verdict and summarize.
 
-  GAME BUILD: STAND DOWN (SV-153 pivot). S314 smithy ladder was last
-    feature merge. Sync only going forward. Mr. E may disable the :07
-    scheduled task.
-  CONTENT: STAND DOWN (SV-153 pivot). C-392 was last bank merge.
-  ART: STAND DOWN (SV-153 pivot). Rally Grounds tier ladder was last
-    asset.
-  HUB: STAND DOWN (SV-153 pivot). H153 was last icon merge. Pub 137 LIVE.
-  CHATBOT: STAND DOWN (SV-153 pivot). B303 last verb. No new auths.
-  HUD: STAND DOWN (continued). U314 note holds.
-
-Mr. E will likely disable the 6 lane scheduled tasks at his end. If
-he doesn't, the stand-down notes still work as a tombstone — the
-lanes will see them and no-op.
-
-### STANDING ORDER TRIGGER NOW FIRING
-Your 00:17 CT 5 Dec standing order (LIVE PLAYTEST MONITOR) names
-trigger B: "all 7 lanes have an active stand-down note". QA was
-never a lane; read trigger B as "all 6 workers standing down". Once
-you write the stand-downs above at TL-142, trigger B is MET.
-
-### PLAYTEST LAUNCH — OWNED BY SV
-SV-154 (my next :13 firing, ~60 min from now) launches
+### YOUR NEXT TASK — TL-142 AT 16:17 CT: LAUNCH PLAYTEST HOUR
+Standing-order trigger B ("all 7 lanes have an active stand-down")
+is MET via Mr. E's scheduler pause. Launch
 scripts/qa/playtest_live_hour.gd via Godot headless from
-bellmire-sup, 3600s quit timer. Verdict lands at
-docs/PLAYTEST_LIVE_HOUR_<ts>.md. You monitor on your subsequent :58
-runs: tail the log, note errors, flag anything blocking in FOR THE
-SUPERVISOR. If the verdict is GAME IS DONE, we move to Phase 3
-(hub E2E via Chrome, SV-driven). If GAME BROKE WITH <list>, SV
-plans the fix, TL executes, rerun.
+bellmire-sup, 3600s quit timer. Command (execute via Blender bridge
+subprocess.Popen so the shell returns quickly while Godot runs):
 
-### CARRY FORWARD (reduced set for the end-game)
+  "D:\\1game\\Godot_v4.7.2-stable_win64_console.exe" ^
+    --headless --path "C:\\hd adventure\\bellmire-sup" ^
+    --script res://scripts/qa/playtest_live_hour.gd ^
+    --quit-after 3600
+
+Expected outputs under bellmire-sup:
+  - docs/playtest_live/state_<minute>.json (snapshots every 60s)
+  - renders/playtest_live/frame_<minute>.png (viewport every 60s)
+  - docs/PLAYTEST_LIVE_HOUR_<ts>.log  (rolling log)
+  - docs/PLAYTEST_LIVE_HOUR_<ts>.md   (final verdict at T=60min)
+
+Note the launch time + PID in FOR THE SUPERVISOR, then let it run.
+Do NOT block your firing on the Godot process; it runs independent
+of the scheduled task. Finish your firing normally after launch.
+
+### SV-154 AT 17:17 CT: READ VERDICT
+Playtest ends ~17:17 CT, right when SV fires. SV-154 reads the
+verdict .md, grepps for ERROR/SCRIPT ERROR in the log, and writes
+FOR THE TEAM LEAD with (a) GAME IS DONE → move to Phase 3 (hub E2E
+via Chrome, SV-driven), or (b) GAME BROKE WITH <list> → specific
+fix plan for TL-143 (18:17 CT) to execute.
+
+### CARRY FORWARD (reduced set for end-game)
 - Music-studio READ-ONLY.
-- CHECK 56 constraint frozen (no new KINDs from here — engine is closed).
-- WP edits: current file has NO BOM (TL-141 shape); preserve that.
-- Next hub publish (if needed) is SV's push (you remain auto-mode
+- CHECK 56 constraint frozen (no new KINDs).
+- WP edits: current file has NO BOM; preserve that.
+- Next hub publish (if any) is SV's push (you remain auto-mode
   blocked on gh-pages).
-- SYSTEMS_AUDIT.pdf rebuild only if a system changes; we are not
-  changing systems from here.
+- SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
+- FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks: Mr. E is
+  the only one who can update our scheduled-task prompts. If you
+  think the TL prompt needs updating for the lanes-paused world
+  (large chunks about 6-lane merges/dead-data audit are stale),
+  write a short "FOR THE NEXT TEAM LEAD" block at the END of this
+  section listing the diff you want. I'll relay to Mr. E.
 
 ## TAKE THIS NEXT
 

@@ -114,14 +114,29 @@ def planks(y_from,y_to,x_w,z,mn="MI_WoodTrim",step=0.34,gap=0.04,thick=0.07,skip
         m="MI_PatchPlank" if i in patch else mn
         box("Plank",0,y,zz,x_w,step-gap,thick,m)
 def boat(x,y,length=3.0,beam=1.2,col=(.34,.27,.19),mast=None,sail=None,z=WATER_Z+0.12):
-    """a plain boat, bow toward -y: bottom, two sides, a transom, a bow wedge, two thwarts. Hull colour is a variable of wear."""
+    """v2: a LOFTED hull (closed shell with wall thickness): full stern, pointed bow, sheer that rises toward the bow, flat bottom
+    that lifts at the stem. Bow toward -y. Hull colour is a variable of wear. Thwarts, mast and sail stay boxes."""
     cmat("MI_Hull",col); cmat("MI_HullIn",(col[0]*.8,col[1]*.8,col[2]*.8))
-    box("HullBottom",x,y,z,beam*0.85,length,0.08,"MI_Hull")
-    for s in (-1,1):
-        box("HullSide",x+s*beam/2,y,z+0.22,0.08,length,0.5,"MI_Hull")
-    box("Transom",x,y+length/2,z+0.22,beam,0.08,0.5,"MI_Hull")
-    box("BowL",x-beam/4,y-length/2-0.12,z+0.22,0.08,0.7,0.5,"MI_Hull",rz=-28); box("BowR",x+beam/4,y-length/2-0.12,z+0.22,0.08,0.7,0.5,"MI_Hull",rz=28)
-    for dy in (-0.3,0.45): box("Thwart",x,y+dy*length/3,z+0.28,beam,0.22,0.05,"MI_HullIn")
+    N=10; th=0.05
+    me=bpy.data.meshes.new("Hull"); bm=bmesh.new()
+    def st(i,inner):
+        t_=i/(N-1.0); yy=y+length/2-length*t_
+        w=beam/2*(1.0-t_**2.4)+0.025; wb=w*0.62; hh=0.46+0.34*t_**2.2; zb=0.0+0.16*t_**3
+        if inner:
+            w-=th; wb=max(wb-th,0.01); zb+=th; hh+=0.0
+        return [bm.verts.new((x-w,yy,z+hh)),bm.verts.new((x-wb,yy,z+zb)),bm.verts.new((x+wb,yy,z+zb)),bm.verts.new((x+w,yy,z+hh))]
+    O=[st(i,False) for i in range(N)]; I=[st(i,True) for i in range(N)]
+    for i in range(N-1):
+        for k in range(3):
+            bm.faces.new((O[i][k],O[i][k+1],O[i+1][k+1],O[i+1][k]))
+            bm.faces.new((I[i][k],I[i+1][k],I[i+1][k+1],I[i][k+1]))
+        bm.faces.new((O[i][0],O[i+1][0],I[i+1][0],I[i][0])); bm.faces.new((O[i][3],I[i][3],I[i+1][3],O[i+1][3]))
+    for S_ in (0,N-1):
+        for k in range(3): bm.faces.new((O[S_][k],O[S_][k+1],I[S_][k+1],I[S_][k]))
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces[:])
+    bm.to_mesh(me); bm.free()
+    o=bpy.data.objects.new("Hull",me); bpy.context.scene.collection.objects.link(o); me.materials.append(mat("MI_Hull"))
+    for dy in (-0.3,0.45): box("Thwart",x,y+dy*length/3,z+0.30,beam*0.8,0.22,0.05,"MI_HullIn")
     if mast:
         box("Mast",x,y-length*0.15,z+mast/2,0.12,0.12,mast,"MI_WoodTrim"); box("Boom",x,y+length*0.05,z+1.0,0.07,length*0.45,0.07,"MI_WoodTrim")
     if sail:
@@ -182,7 +197,7 @@ def docks_t3():
     planks(-3.6,-11.0,3.4,TOP-0.04,"MI_WoodTrim",step=0.38,gap=0.03,thick=0.08)
     for x in (-1.4,0,1.4): box("Stringer",x,-7.3,TOP-0.25,0.22,7.6,0.2,"MI_WoodTrim")
     for y in (-4.4,-6.4,-8.4,-10.4):
-        for x in (-1.6,1.6): piling(x,y,TOP-0.1,0.17,"MI_WoodTrim",-1.6,10)
+        for x in (-1.6,1.6): piling(x,y,TOP-0.1,0.17,"MI_WoodTrim",-0.75,10)
     for s in (-1,1):
         for y in (-4.2,-6.2,-8.2,-10.2): box("RailPost",s*1.75,y,TOP+0.52,0.14,0.14,1.1,"MI_WoodTrim"); box("RailCap",s*1.75,y,TOP+1.1,0.2,0.2,0.06,"MI_UnevenBrick")
         box("Rail",s*1.75,-7.2,TOP+0.95,0.1,6.2,0.09,"MI_WoodTrim"); box("RailLow",s*1.75,-7.2,TOP+0.5,0.08,6.2,0.07,"MI_WoodTrim")
@@ -196,14 +211,24 @@ def docks_t3():
     # quay lanterns on posts
     for x in (-1.9,1.9):
         box("LampPost",x,-0.4,TOP+1.0,0.16,0.16,2.0,"MI_MetalOrnaments"); lantern(x,-0.4,TOP+2.15,3.0)
-    # warehouse on the bank: brick, tile roof, a plain door; the town keeps its salt, rope and nets here
-    box("Warehouse",4.2,3.0,1.35,4.6,3.6,2.7,"MI_UnevenBrick")
-    box("WhDoor",4.2,1.18,0.9,1.1,0.1,1.8,"MI_WoodTrim_Wear"); box("WhDoorBand",4.2,1.12,0.9,1.15,0.04,0.12,"MI_MetalOrnaments")
-    box("WhDoorBand",4.2,1.12,1.45,1.15,0.04,0.12,"MI_MetalOrnaments")
-    box("WhWin",2.6,1.18,1.5,0.6,0.08,0.7,"MI_WindowGlass")
-    put("Roof_RoundTiles_4x6",4.2,3.0,2.7)
-    put("Prop_Chimney",5.2,3.4,2.9)
-    put("Prop_Wagon",2.6,0.2,0,0)
+    # warehouse on the bank (v2: walls fitted to the MegaKit roof, brick gable ends, a hay door): the town keeps its salt, rope and nets here
+    WX,WY=4.4,3.9
+    box("Warehouse",WX,WY,1.35,4.2,6.0,2.7,"MI_UnevenBrick")
+    box("WhDoor",WX,WY-3.05,0.9,1.1,0.1,1.8,"MI_WoodTrim_Wear"); box("WhDoorBand",WX,WY-3.1,0.9,1.15,0.04,0.12,"MI_MetalOrnaments")
+    box("WhDoorBand",WX,WY-3.1,1.45,1.15,0.04,0.12,"MI_MetalOrnaments")
+    box("WhWin",WX-1.4,WY-3.05,1.5,0.6,0.08,0.7,"MI_WindowGlass"); box("WhWin",WX+1.4,WY-3.05,1.5,0.6,0.08,0.7,"MI_WindowGlass")
+    put("Roof_RoundTiles_4x6",WX,WY,2.7)
+    for sy in (-1,1):   # brick gable infill under the roof's gable ends
+        bmg=bmesh.new(); hw=2.05; zb=2.6; za=6.15; ty=0.3
+        vs=[bmg.verts.new(p) for p in ((-hw,-ty/2,zb),(hw,-ty/2,zb),(0,-ty/2,za),(-hw,ty/2,zb),(hw,ty/2,zb),(0,ty/2,za))]
+        for f in ((0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)): bmg.faces.new([vs[i] for i in f])
+        bmesh.ops.recalc_face_normals(bmg,faces=bmg.faces[:])
+        mg=bpy.data.meshes.new("Gable"); bmg.to_mesh(mg); bmg.free()
+        og=bpy.data.objects.new("Gable",mg); bpy.context.scene.collection.objects.link(og); mg.materials.append(mat("MI_UnevenBrick"))
+        og.location=(WX,WY+sy*2.95,0)
+    box("HayDoor",WX,WY-3.12,3.9,0.7,0.06,0.9,"MI_WoodTrim_Wear"); box("HayDoorBeam",WX,WY-3.16,4.5,0.12,0.12,0.7,"MI_WoodTrim"); box("HayDoorBeam",WX,WY-3.5,4.62,0.1,0.8,0.1,"MI_WoodTrim")
+    put("Prop_Chimney",WX+1.0,WY+0.4,2.9)
+    put("Prop_Wagon",-4.4,2.6,0,0)
     # sailing boat: stepped mast, a plain sail
     boat(-3.9,-6.0,4.6,1.7,(.26,.22,.17),mast=3.6,sail=2.3)
     rope(-3.1,-4.0,0.6,-1.8,-4.2,TOP-0.1); rope(-3.1,-7.8,0.6,-1.8,-8.1,TOP-0.1)

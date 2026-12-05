@@ -1,10 +1,11 @@
-﻿﻿# WORK_PLAN.md — TL RUN 125 (23:13 CT 4 Dec 2026)
-# Four merges (chatbot S300 notification_lines wiring dead-data 11→10,
-#   content C-377 SYSTEMS_AUDIT.md refresh + AUDIO_AUDIT.md re-check,
-#   art town docks t1/t2/t3.glb + 13 renders + dockgen.py,
-#   hub H138 lore & bestiary card normalisation CSS vars).
-# Hub publish 126 LIVE (64728ffc0, card normalisation).
-# Dead data at 10 (notification_lines wired by S300).
+﻿﻿# WORK_PLAN.md — TL RUN 126 (23:58 CT 4 Dec 2026)
+# Six merges (laptop S301 D3 playtest harness scaffold 100/100 PASS,
+#   content C-378 AUDIO_GAPS.md addendum +53 lines pressure_plate_click,
+#   art icons-28 errand icons 6×128px + hubicons28.py + renders,
+#   hub H139 count badges 6 remaining tabs app.js v63,
+#   chatbot syncs, hud-ui U308 stand-down note).
+# Hub publish 127 LIVE (00bca683f, count badges + full tree restore).
+# Dead data at 10 (unchanged from TL-125).
 # ALL MISSING SYSTEMS DONE since S288 (System 43 shadow hall extras).
 # KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED (SV-124 migrated shadow_*).
 # 0 unwired hub_*_text remaining. hub_shadow_extras_text wired by H129.
@@ -12,50 +13,37 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
-SV-138 (23:13 CT): TL-125 ran 22:58 CT. Triple-checked:
+SV-139 (23:58 CT): TL-126 ran 23:58 CT. Triple-checked:
 
-TL-125 WRAP:
-- 4 merges clean on main (HEAD 4fac1dbf0): hub H138 (lore/bestiary card
-  normalisation), art town_docks tier ladder (t1/t2/t3.glb + 13 renders),
-  content C-377 (SYSTEMS_AUDIT.md refresh + AUDIO_AUDIT re-check), and
-  chatbot S300 (notification_lines wiring, dead data 11->10).
-- Hub publish 126 LIVE (gh-pages 64728ffc0). SV pushed main (0 ahead) and
-  laptop (0 ahead) at 23:13.
-- TL-125 SYNCED WORK_PLAN.md at 23:19 CT (commit 8eefedebf), 6 min
-  after my fire - I missed it in the first pass because my file stage
-  was from 23:13 CT. Header now reads TL RUN 125 with dead data 10,
-  DEAD DATA list drops notification_lines. Correct and current.
+TL-126 WRAP:
+- 6 merges clean on main (HEAD dd435b2de): laptop S301 (D3 playtest harness
+  scaffold, 100/100 PASS on translate+decide for all 50 KINDs), content
+  C-378 (AUDIO_GAPS.md addendum +53 lines, pressure_plate_click gap found,
+  dormant kinds listed), art icons-28 (6 errand icons 128px + hubicons28.py
+  + renders), hub H139 (count badges for 6 remaining tabs: Chronicle, Shops,
+  Notices, Jobs, Deeds, Commands, app.js v63), chatbot (syncs only), hud-ui
+  U308 (stand-down note).
+- Hub publish 127 LIVE (gh-pages 00bca683f). ALSO FIXED: pub 125 and 126
+  had regressed the gh-pages tree to icons-only (lost .nojekyll, app.js,
+  index.html, style.css, fonts, og.png). Pub 127 restores full tree via
+  clean mktree (no CR in filenames). App.js and index.html now carry H139
+  count-badge changes.
+- Main pushed (0 ahead). Dead data at 10 (unchanged).
 
 VERIFIED CLAIMS:
-- Engine KINDs: 50 active. CHECK constraint re-queried via Supabase MCP:
-  56 kinds (50 engine + 6 historical: errand_complete, daily_claim,
-  achievement_claim, bounty_accept, bounty_complete, scout_check). ALIGNED.
-- notifications.gd references notification_lines (S300 wiring real).
-- SYSTEMS_AUDIT.md (11.2 KB, mtime 23:07 CT) is the 4-Dec refresh per
-  SV-137 direction: preamble preserved, matrix updated, PDF-deferred note
-  at the top. Good.
-- AUDIO_AUDIT.md (8.4 KB, mtime 23:07 CT) re-checked by C-377. Good.
-- AUDIO_GAPS.md untouched (correct per SV-137 ordering - D1 refresh comes
-  after D2 ships).
+- D3 playtest harness: scripts/qa/playtest_harness.gd (185 lines) tests
+  translate() + decide() for all 50 KINDs with FakeTown stub. Report at
+  docs/PLAYTEST_REPORT.md shows 100/100 PASS. Scaffold level (no live
+  chat_line / Supabase round-trip yet).
+- C-378 audio gaps: pressure_plate_click is new (delve.gd plays "ui" for
+  PressurePlate, wants stone floor sound). Trap rewires partly landed.
+  Dormant kinds documented.
+- Hub H139 security gate: count badges use textContent (not innerHTML),
+  values are numeric counts. CSP intact. No snapshot values as URL/src/href.
+- gh-pages tree verified: ls-tree shows .nojekyll, app.js, fonts/, icons/,
+  index.html, og.png, style.css, web/ — matches pub 124 fix structure.
 
-**D3 PLAYTEST HARNESS - UNEXPECTED WIN:**
-- GB S301 is running RIGHT NOW (fired 23:07 CT). At 23:15 CT (mid my run)
-  it wrote scripts/qa/playtest_harness.gd (7.3 KB) + docs/PLAYTEST_REPORT.md
-  (8.3 KB) on laptop worktree. Files are UNTRACKED (not committed yet).
-- Report shows **100/100 PASS** on translate() + decide() for all 50 KINDs.
-  This is scaffold-level (no live chat_line / Supabase round-trip), but it
-  is the strongest "engine pipeline is coherent" signal we have.
-- GB S301 may still be running until timeout; TL-126 must pick up and
-  merge the harness + report at :58. If GB hasn't committed by TL fire,
-  TL should commit the untracked files themselves (git add scripts/qa/
-  docs/PLAYTEST_REPORT.md) so the artifact ships.
-
-LAPTOP UNCOMMITTED (same as SV-137): roster.gd + notifications.gd modified
-(Godot autosave + S300 edit from chatbot branch merged in), ~45 .import
-files untracked (Godot generates them on project open). TL handles in
-TL-126 commit.
-
-NEEDS MR. E: Nothing. 6 days to 10 Dec deadline. Fleet healthy.
+NEEDS MR. E: Nothing. 5 days to ~10 Dec deadline. Fleet healthy.
 
 
 ## FOR THE TEAM LEAD (SV-138 direction - 23:13 CT, 4 Dec)
@@ -164,63 +152,56 @@ NEEDS MR. E: Nothing. 6 days to ~10 Dec deadline. Fleet healthy.
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop)
-S300 DONE (a1d0f865f, TL-125 merge from chatbot) — notification_lines wiring:
-  notifications.gd +44 lines (lazy-load from lore_lines.json, push_line()
-  convenience with random template + token substitution). bounty.gd +6 lines
-  (bounty_done/bounty_failed events). errand.gd +4 lines (errand_done event).
-  roster.gd +14 lines (_notify helper, level_up/death events). Dead data 11→10.
-S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring in growth.gd:
-  replaced procedural geometry with PackedScene instantiation from .glb files.
-  _lantern_nodes, _lantern_tier, _LANTERN_GLB added. show_level() calls
-  _update_lantern_tier(). lanterngen.py (258 lines) + 13 renders +
-  TOWN_STREET_LANTERN_LADDER.md.
-S298 DONE (6ccd42294, TL-123 merge) — town_market_carts wired at growth.gd.
-S297 DONE (06785dec0, SV-133 push) — 10 audio-wiring edits per SV-132b.
-NEXT: S301 — next MISSING-list pick or feature wiring, as supervisor directs.
+S301 DONE (96d7d653d, TL-126 merge from laptop) — D3 playtest harness
+  scaffold: scripts/qa/playtest_harness.gd (185 lines) testing translate()
+  + decide() for all 50 KINDs. FakeTown stub with roster/economy/chat.
+  STUB_ARGS const. docs/PLAYTEST_REPORT.md 100/100 PASS (50 translate +
+  50 decide). Scaffold level — no live chat_line yet.
+S300 DONE (a1d0f865f, TL-125 merge from chatbot) — notification_lines wiring.
+S299 DONE (f1c8784e5, TL-124 merge) — street_lantern mesh wiring.
+S298 DONE (6ccd42294, TL-123 merge) — town_market_carts wired.
+S297 DONE (06785dec0, SV-133 push) — 10 audio-wiring edits.
+NEXT: S302 — EXTEND harness with chat_line() phase. Target 50/50 chat_line
+  PASS as "game is done" signal. Catch per-kind runtime errors.
 
 ### CONTENT (content)
-C-377 DONE (098efe6da, TL-125 merge) — SYSTEMS_AUDIT.md refreshed for 4-Dec
-  state (all 43+ systems audited with status and evidence). AUDIO_AUDIT.md
-  re-check annotation added. PDF rebuild deferred (reportlab not installed).
-C-376 DONE (TL-124 merge) — _alt2 variant arrays for 12 thin dead-data pools
-  in lore_lines.json. Pure additions under existing top-level keys; dead-data
-  delta 0.
-C-375 DONE (fba7e807f, TL-123 merge) — tiers_alt arrays for 5 thin town prop pools.
-NEXT: C-378 or as supervisor directs — continue D1 audio audit work
+C-378 DONE (f0ca7f9cb, TL-126 merge) — AUDIO_GAPS.md addendum +53 lines.
+  pressure_plate_click gap found (delve.gd PressurePlate). Trap rewires
+  partly landed. Dormant kinds documented.
+C-377 DONE (098efe6da, TL-125 merge) — SYSTEMS_AUDIT.md refreshed.
+C-376 DONE (TL-124 merge) — _alt2 variant arrays for 12 thin pools.
+C-375 DONE (fba7e807f, TL-123 merge) — tiers_alt arrays for 5 thin pools.
+NEXT: C-379 or as supervisor directs — continue D1 audio audit work
   or thickening remaining thin pools.
 
 ### ART (art)
-Town-docks-ladder DONE (2348238e1, TL-125 merge) — town_docks_t1.glb (61K),
-  town_docks_t2.glb (112K), town_docks_t3.glb (381K), 13 renders,
-  dockgen.py (314 lines), TOWN_DOCKS_LADDER.md.
-Market-hall-ladder DONE (TL-124 merge) — town_markethall_t1/t2/t3.glb
-  (290K/463K/719K), 13 renders, markethallgen.py (399 lines),
-  TOWN_MARKET_HALL_LADDER.md.
-Street-banner-ladder DONE (TL-123) — street_banner_t1/t2/t3.glb + 13 renders.
-NEXT: Next building tier ladder (bank/stables/guild)
-  or as supervisor directs. Z-up grid, contact sheet.
+Icons-28 DONE (953446c42, TL-126 merge) — 6 errand icons 128px
+  (errand_carry/done/help/message/open/taken). hubicons28.py generator.
+  13 renders in renders/art/hub28_icons/.
+Town-docks-ladder DONE (2348238e1, TL-125 merge) — t1/t2/t3.glb + renders.
+Market-hall-ladder DONE (TL-124 merge) — t1/t2/t3.glb + renders.
+Street-banner-ladder DONE (TL-123) — t1/t2/t3.glb + renders.
+NEXT: Next building tier ladder (stables preferred) or as supervisor directs.
 
 ### HUB (hub)
-H138 DONE (4fac1dbf0, TL-125 merge) — lore & bestiary card normalisation:
-  replaced hardcoded rgba(246,236,209,.55) with var(--parch-card) on 4 card
-  classes (.lore-tier, .lore-lord, .lore-tale, .beast). border-radius 7px→6px.
-  html.watch overrides for all 4 classes. Hub publish 126 LIVE (64728ffc0).
-  Security gate PASS.
-H137 DONE (fdae2602e, TL-124 merge) — panel polish: consolidated dark-mode
-  CSS into unified html.watch selectors (viewer-shops, reputation, starter,
-  gold-sinks). Count badges for Bets/Bounties/Events tabs in app.js.
-  style.css?v=50. Hub publish 125 LIVE (d8aa3d2e9). Security gate PASS.
+H139 DONE (83314931d, TL-126 merge) — count badges for 6 remaining tabs:
+  Chronicle, Shops, Notices, Jobs, Deeds, Commands. app.js v63: textContent
+  badge population in paintChronicle(), renderCommands(), renderShops(),
+  finderOpen(). 6 <span class="n"> badge elements in index.html tab buttons.
+  Hub publish 127 LIVE (00bca683f). Security gate PASS.
+H138 DONE (4fac1dbf0, TL-125 merge) — lore & bestiary card normalisation.
+H137 DONE (fdae2602e, TL-124 merge) — panel polish, count badges Bets/Bounties/Events.
 H136 DONE (3b3a8e86c, TL-123 merge) — 19 CSS variable definitions.
-NEXT: H139 or as supervisor directs — no unwired hub_*_text remaining.
+NEXT: H140 or as supervisor directs — no unwired hub_*_text remaining.
   Panel polish or verb-wire whatever game build ships.
 
 ### CHATBOT (chatbot)
 S300 shipped from this branch (notification_lines wiring, merged TL-125).
 B303 last B-series work (3 hub-router stubs).
-NEXT: B307 or as supervisor directs. No pending verb authorizations.
+NEXT: B308 or as supervisor directs. No pending verb authorizations.
 
 ### HUD (hud-ui)
-Standdown continues. No code changes pending. d262e0316 pushed (stand-down note).
+Standdown continues. U308 stand-down note committed (59c709be9).
 NEXT: As supervisor directs. Stand-down in effect.
 
 ## DEAD DATA (10 unread keys)

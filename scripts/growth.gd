@@ -63,8 +63,9 @@ var _scaffold_text_tried := false
 # Lazy-loaded once, then _feature_tier tracks each feature's current tier (1-3)
 # so show_level() can emit crier lines on tier transitions.
 const _FEATURE_KEYS := ["town_bank", "town_chimney_smoke", "town_door_awnings",
-    "town_front_benches", "town_house_trim", "town_produce_displays", "town_street_banners",
-    "town_street_lanterns", "town_street_life", "town_window_flower_boxes"]
+    "town_front_benches", "town_house_trim", "town_market_carts", "town_produce_displays",
+    "town_street_banners", "town_street_lanterns", "town_street_life",
+    "town_window_flower_boxes"]
 # Economy-level thresholds for tiers 1/2/3 (from town_buildings.tier_levels)
 const _TIER_AT := [1, 5, 9]
 var _feature_text: Dictionary = {}   # key -> {tiers: [{name,crier,plaque},...], ...}

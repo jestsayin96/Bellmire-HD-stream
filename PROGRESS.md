@@ -29614,3 +29614,9 @@ WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdow
 **Added:** nested _alt2/_alt3 banks in data/lore_lines.json: rally_lines (call_alt2 by tier, halfway, last_minute, fallen, lapsed, strike, top, reward), bet_lines (open, placed, closing, result, payout, lost, timeout), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller, crier_alt3), shadow_extras_lines duel and confiscate. About 60 lines. New top-level _note_c379 only.
 **Checks:** all five owned files parse; every pre-existing key/value in lore_lines.json is identical (recursive compare). Tokens match sibling banks; no floor count.
 **Data files:** lore_lines.json only. No new data file. Dead data stays 10 (nested additions). **Code wiring implied:** none required; if the wiring lane reads these pools it may fold *_alt2/_alt3 into the base arrays.
+
+## C-380 (5 Dec 2026, 01:5x CT) - spot-check pool thickness, thicken thin town and notice pools
+**TAKE THIS NEXT gave:** content row 4, spot-check lore_lines.json pool thickness; no engine wiring from this lane.
+**Added (lore_lines.json, additive, nested):** notification_lines.lines_alt2 (3 lines for each of 15 types), town_scaffolds.tiers_alt (3), town_house_trim tiers_alt in staked_lot (3), hanging_sign_lamp (2), stone_plinth (2), ridge_pennant (1). About 56 lines. New top-level _note_c380 only.
+**Checks:** lore_lines.json parses; every pre-existing key/value is identical (recursive compare); tokens match sibling banks; no floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. If wired, *_alt2 / tiers_alt can fold into the base pools.

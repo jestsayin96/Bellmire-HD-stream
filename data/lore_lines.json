@@ -26722,7 +26722,8 @@
         "A note for {name}."
       ]
     },
-    "lines_alt": {
+    "lines_alt2": {"level_up": ["{name} is level {level}. The town is glad of it.", "Level {level}. {name} has earned a better chair.", "{name} is up to level {level}."], "item_found": ["{name} came home with {item}.", "{item} was in the dark, and now it is with {name}.", "{name} pulled {item} out of the rubble."], "death": ["{name} is down. The bag waits on the floor.", "{name} fell. Someone should fetch the bag.", "{name} did not walk out. The bag did not either."], "achievement": ["A deed is written for {name}: {item}.", "{name} has done {item}. The town noted it.", "Deed: {item}. It belongs to {name}."], "bounty_done": ["{item} is closed. {name} is paid {gold} gold.", "The board owes {name} {gold} gold for {item}. It has paid.", "{gold} gold for {item}. A fair day's work."], "bounty_failed": ["{item} has lapsed. No pay.", "{name} was too slow for {item}. The board moves on.", "The board has crossed off {item}. Nothing owed."], "scout_done": ["The scout is back from {region}. The notes are ready.", "{name} has walked {region}. Read the report.", "{region} is mapped. {name} is home."], "craft_done": ["{item} is cooled and ready.", "{name} has finished {item}. It is on the shelf.", "The bench is quiet. {item} is done."], "gold_earned": ["{name} is {gold} gold up.", "{gold} gold added to the purse.", "The purse takes in {gold} gold."], "party_change": ["{name} is on the roll of {party} now. Check it.", "The roll for {party} has changed.", "{name} has moved. {party} is not the same."], "raid_survived": ["The raid is over. {name} is still on their feet.", "{name} stood at the wall and is still here.", "{name} saw the raid out."], "season_reward": ["The season is shut. {item} is for {name}.", "{name} has earned {item} this season.", "Season's end. Take {item}."], "quest_done": ["{name} has closed {item}.", "Quest done: {item}. Well earned.", "{item} is finished. The board is lighter."], "errand_done": ["{name} ran {item}. {gold} gold.", "The errand is done: {item}. The town is grateful.", "{item} is closed. {gold} gold in hand."], "general": ["The crier has something for {name}.", "There is a word waiting for {name}.", "News from the town, for {name}."]},
+      "lines_alt": {
       "level_up": [
         "{name} is level {level}. Still breathing.",
         "Level {level} for {name}. The town noticed.",
@@ -27164,7 +27165,8 @@
         "plaque": "Pegged and true."
       }
     ],
-    "kinds": {
+    "tiers_alt": [{"name": "The Leaning Poles", "crier": "Poles tied with cord and a plank or two between them. It sways when the wind comes up.", "plaque": "Do not climb."}, {"name": "The Plank Frame", "crier": "A braced frame, planks laid two high. The pennant is up and the hammers have started.", "plaque": "Hammers at work."}, {"name": "The Master's Scaffold", "crier": "Pegged poles, planks fixed flat, rails at every level. It would stand the winter if it had to.", "plaque": "Built for the job."}],
+      "kinds": {
       "house": {
         "up": [
           "Poles go up round a house. It is getting a new room.",
@@ -27379,7 +27381,7 @@
   "_note_c365": "C-365: hub_shadow_extras_text added (hub words for the System 43 shadow extras panel). READ BY: nothing yet. Dead until the hub wires it, on purpose.",
   "town_house_trim": {
     "_note": "C-366 / town-first: town_house_trim = the four house-dressing props in growth.gd with no lines until now. staked_lot (_lot, S255: pegs, a paper line, cleared earth, timber on sleepers and a nail crate on a plot not yet built, every level). hanging_sign_lamp (_upgrade, level 3+ on the 6-step scale: a cloth sign in the district colour on a bracket and a lamp by the door). stone_plinth (_upgrade, level 4+: a stone footing round the back and sides, and a chimney). ridge_pennant (_upgrade, level 6: a pennant on the ridge). Each variant is tiers[] keyed to town_buildings.tier_levels 1/5/9. staked_lot has three tiers, hanging_sign_lamp and stone_plinth have two (tiers 5 and 9, they do not exist at tier 1), ridge_pennant has one (tier 9). Props are the same at every tier, so NO `see` key on purpose. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose.",
-    "staked_lot": {
+    "staked_lot": {"tiers_alt": [{"name": "The Pegged Plot", "crier": "Pegs in the dirt and a string between them. A tarp over the timber.", "plaque": "Claimed."}, {"name": "The Squared Lot", "crier": "Corners measured and the string pulled tight. The timber is off the mud.", "plaque": "Measured twice."}, {"name": "The Entered Lot", "crier": "Pegs marked and the lot written in the register. The nail crate is counted and locked.", "plaque": "On the books."}], 
       "tiers": [
         {
           "name": "The Staked Plot",
@@ -27398,7 +27400,7 @@
         }
       ]
     },
-    "hanging_sign_lamp": {
+    "hanging_sign_lamp": {"tiers_alt": [{"name": "The Painted Board", "crier": "A board with a name on it, hung from a bracket. The lamp is lit at dusk.", "plaque": "Lit at dusk."}, {"name": "The Hung Sign", "crier": "A lettered sign in the district colour and a lamp behind glass. Strangers find the door.", "plaque": "Find the door."}], 
       "tiers": [
         {
           "name": "The Door Board",
@@ -27412,7 +27414,7 @@
         }
       ]
     },
-    "stone_plinth": {
+    "stone_plinth": {"tiers_alt": [{"name": "The Rubble Footing", "crier": "Fieldstones packed round the foot of the wall, and a chimney that smokes a little.", "plaque": "Mostly dry."}, {"name": "The Dressed Sill", "crier": "Cut stone at the base, mortared tight. The chimney draws well.", "plaque": "Cut and set."}], 
       "tiers": [
         {
           "name": "The Footing",
@@ -27426,7 +27428,7 @@
         }
       ]
     },
-    "ridge_pennant": {
+    "ridge_pennant": {"tiers_alt": [{"name": "The Roof Flag", "crier": "A flag on every ridge. It tells you the wind, and where the town is.", "plaque": "Flies high."}], 
       "tiers": [
         {
           "name": "The Ridge Pennant",
@@ -27481,5 +27483,6 @@
   "_note_c374": "C-374 (4 Dec 2026, CT) / town-first: archery range text brought up to the committed art (town_range_t1/t2/t3.glb, rangegen.py, 4 Dec). town_buildings.sites.range gains mesh_see (3, index 0 = tier 1, same pattern as sites.mine.mesh_see) describing what the three models show, and tiers_alt (3 {name,crier,plaque,see}, same shape and order as sites.range.tiers). town_buildings.site_events.sites.range gains to_2_alt and to_3_alt {crier,plaque}. town_market_carts gains tiers_alt (3 {name,crier,plaque}, no `see`, same as its base tiers) for the S298 wiring. Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
   "_note_c375": "C-375 (4 Dec 2026, CT) / town-first: tiers_alt added to five thin town prop pools, same {name,crier,plaque} shape and order as each base tiers (no `see`, same as base): town_street_lanterns (3), town_chimney_smoke (3), town_door_awnings (2, tiers 2 and 3), town_street_banners (2, tiers 2 and 3), town_front_benches (3). Tier 1 is patched and make-do, tier 3 is established. No floor counts. READ BY: nothing yet. Dead until wired, on purpose (alt pools, same pattern as C-373/C-374). No new data file.",
   "_note_c376": "C-376 (4 Dec 2026, CT): _alt2 banks (3-4 lines each) for the thinnest dead-data pools, same tokens as the base pool. bet_lines house, no_winner; rally_lines no_one; retreat_lines paid, called, home, cancelled; stall_lines crier; shadow_extras_lines jobs smuggling, sabotage, extortion, forgery. Plain declaratives, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. No new data file.",
-  "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load."
+  "_note_c379": "C-379 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as thicken the dead-data pools without new top-level keys. Pure additions of nested alt banks inside rally_lines (call_alt2 split by boss tier, halfway_alt2, last_minute_alt2, fallen_alt2, lapsed_alt2, strike_alt2, top_alt2, reward_alt2), bet_lines (open, placed, closing, result, payout, lost, timeout _alt2), retreat_lines (paid_alt3, called_alt3, home_alt3, cancelled_alt3), stall_lines (open, closed, listed, sold, sold_seller _alt2 and crier_alt3) and shadow_extras_lines.duel/confiscate (challenge, win, lose, ok, caught _alt2). Same tokens as the sibling banks, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and _alt3 banks are read only if the wiring lane picks them up; the engine may fold them into the base pool at load.",
+  "_note_c380": "C-380 (5 Dec 2026, CT): TAKE THIS NEXT gave the content row as spot-check lore_lines.json pool thickness and keep pools adequate, no engine wiring. Pure additions, no new top-level keys: notification_lines.lines_alt2 (3 lines for each of the 15 types, same tokens as lines and lines_alt), town_scaffolds.tiers_alt (3 tiers, same {name,crier,plaque} shape as tiers, keyed to tier_levels 1/5/9), and tiers_alt inside town_house_trim.staked_lot (3), hanging_sign_lamp (2), stone_plinth (2) and ridge_pennant (1), matching the tier counts of the base variants. Tier 1 is lashed and make-do, tier 3 is pegged and square. No figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. The _alt2 and tiers_alt banks are read only if the wiring lane picks them up."
 }

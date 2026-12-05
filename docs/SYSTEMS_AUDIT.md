@@ -1,3 +1,59 @@
+# Bellmire HD - Supervisor Systems Audit
+
+Refreshed 4 Dec 2026 (CT) post-TL-124, verified against engine: scripts/ has 69 .gd files; hub_actions.gd KINDS = 50; Supabase CHECK = 56 (50 + 6 historical). Method: grep of scripts/ per system, file line counts, KINDS list. Evidence is code presence, not a played run. The D3 playtest harness is the real verdict and has not run yet.
+
+PDF rebuild deferred (reportlab install pending Mr. E approval). docs/SYSTEMS_AUDIT.pdf is the stale 2 Dec copy or absent; this .md is authoritative.
+
+## 4 Dec Status Matrix
+
+| # | System | Status | Evidence |
+|---|--------|--------|----------|
+| 1-7, 9, 10 | Rarity ladder, named weapons/armour/accessories, potion vials, weapon/armour variety, hero bodies, 12 creature bodies | DONE | Carried from 2 Dec; not re-audited this pass |
+| 8 | Shield variety | PARTIAL | Models placed; shield logic still unverified |
+| 14 | Starter Kit | DONE | starter_kit.gd (22 lines), 17 refs |
+| 15 | Town Jobs (!errand) | DONE | errand.gd (164 lines), KIND errand_accept |
+| 16 | Fishing economy | DONE | fishing.gd, angler.gd, data/fishing.json |
+| 17 | Training Ground | DONE | training_ground.gd (183 lines), KINDs train, train_leave, train_lesson, train_graduate, train_skip |
+| 18 | Quest Board | PARTIAL | KIND quest_accept; board size vs spec (10-15 rotating) unverified |
+| 19 | Death Penalty | DONE | dropbag.gd (68 lines); 1-hour owner window not re-verified |
+| 20 | Gold Sinks | DONE | gear.gd, viewer_shop.gd; hub gold-sinks panel (H125); viewer tax unverified |
+| 21 | Viewer Profile (!me) | DONE | KIND hero; chatcmd.gd |
+| 22 | Daily Check-in / Streaks | DONE | daily.gd (73 lines), KIND checkin |
+| 23 | Community Boss Raid (!rally) | DONE | rally.gd (54 refs), KINDs rally_join, rally_leave |
+| 24 | Retreat | DONE | retreat.gd (37 refs), KINDs retreat, retreat_cancel, retreat_status |
+| 25 | The Bank | DONE | bank.gd (105 lines), KINDs bank_deposit, bank_withdraw |
+| 26 | Crafting | DONE | crafting.gd (42 refs), KIND craft, data/recipes.json |
+| 27 | Scouting | DONE | scout.gd (56 refs), KIND scout |
+| 28 | Bounty Board | DONE | bounty.gd (83 refs), KINDs bounty, bounty_check, bounty_claim, bounty_abandon |
+| 29 | Viewer Shops | DONE | viewer_shop.gd (191 lines), KINDs shop_open, shop_close, shop_stock, shop_unstock, shop_browse, shop_buy |
+| 30 | Seasons and Prestige | DONE | season.gd (103 lines) |
+| 31 | Spectator Bets | DONE | bets.gd (27 refs), KINDs bet_place, bet_check |
+| 32 | Achievements / Titles | DONE | achievements.gd (211 lines) |
+| 33 | Shared Dungeon Map | PARTIAL | Map tab on hub; town_nav.gd, 23 map refs in chatcmd.gd; shared-state depth unverified |
+| 34 | Town Events | DONE | festival 65 refs in town.gd, raids.gd, rally.gd |
+| 35 | Guilds (shared vault, reputation) | DONE | guild refs in chatcmd.gd, roster.gd, growth.gd; dual-guild via morality.gd |
+| 36 | Hub Notifications | DONE | notifications.gd (188 lines), KIND notify_read |
+| 37 | The Inn | DONE | inn.gd (143 lines), KINDs room_rent, room_store, room_take, room_upgrade |
+| 38 | Tavern Games (!dice) | DONE | dice.gd, economy.gd |
+| 39 | NPC Reputation | PARTIAL | Only 7 refs, all in roster.gd; silent discount unverified |
+| 40 | Class Specialization | DONE | KIND specialize; roster.gd, chatcmd.gd |
+| 41 | Encyclopedia and Crafting Hub | PARTIAL | bestiary.gd (875 lines), drops/materials/recipes json; hub display not confirmed by this audit |
+| 42 | Party System | DONE | party_frames.gd; KINDs party_invite, party_join, party_leave; kick/disband unverified |
+| 43 | Shadow Hall extras | DONE | KINDs shadow_duel, shadow_confiscate, shadow_job, shadow_status |
+| 44 | Morality and Dual Guild | DONE | morality.gd (123 lines), shadow_hall.gd (248 lines) |
+
+## Tallies (rows above, grouped rows count once)
+
+- DONE: 28 of 33
+- PARTIAL: 5 of 33
+- MISSING: 0 of 33
+
+Remaining PARTIALs are unverified depth, not missing systems: shield logic (8), quest board size (18), shared map (33), NPC reputation discount (39), encyclopedia display (41). Do not call the game done until the D3 playtest report says so.
+
+---
+
+# Historical record: 2 Dec 2026 original (preserved unchanged)
+
 # Bellmire HD — Supervisor Systems Audit
 
 Built 2 Dec 2026 after supervisor falsely claimed 'feature-complete' when 16+ of the 44-system design were not shipped. This is the honest state of the game. Read before telling Mr. E the game is done. Companion PDF: docs/SYSTEMS_AUDIT.pdf.

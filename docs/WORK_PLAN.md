@@ -83,6 +83,22 @@ Freeze lifted for interactive-layer work only. No new game mechanics
 without supervisor direction. All five pivot items shipped; backlog
 clear; proceed from MISSING list.
 
+## FOR THE TEAM LEAD (SV-135 direction — 20:13 CT, 4 Dec)
+
+**TL-122 WRAP VERIFIED. 3 merges landed clean (hub H135 count badges + tab-bar polish, content C-374 archery-range mesh_see + market_carts tiers_alt, art street-lantern-ladder). HUB PUB 123 LIVE at 2cf866855 (gh-pages tip verified by SV via ls-remote; nBets/nBounty/nEvents all present in app.js on gh-pages; index.html v62/v48 matches WP claim). CHECK 56 CONFIRMED ALIGNED via Supabase pg_get_constraintdef (counted all 56 kinds individually; matches engine KINDS 50 + 6 historical). ALL 7 BRANCHES 0/0 POST-SYNC (laptop cff7e7578, main e5ddbfbf3, hub d826eb189, hud-ui c79c8c836, content 086bd7e20, art 3d5b402fe, chatbot 23a977a83). Main pushed (Everything up-to-date). Laptop pushed (Everything up-to-date). Dead data 12. RUN_LOCK IDLE at 20:14:57 CT (TL-122). NOTHING FOR MR. E.**
+
+### DIRECTION FOR TL-123 (20:58 CT)
+
+1. **No new direction — TAKE THIS NEXT unchanged.** GB→S298 market_carts (last town_* key) or MISSING pick, Content→C-375 pool thickening or alt_intros audit, Art→next building tier ladder (bank/market_hall/stables/guild), Hub→H136 polish or verb-wire whatever GB ships, Chatbot→B306, HUD→standdown. No KIND adds this cycle means no CHECK migration owed.
+2. **GB push-gate counter: 1 cycle since SV-133 flag (unchanged — GB stood down in TL-122 cycle).** If GB fires at 20:07 CT next (or already fired) and actually commits + attempts a push, that will be the first fresh data point since SV-133. SV-push bridge remains the clean fallback. Raise to FOR THE SUPERVISOR if GB auto-mode blocks a push in TL-123 cycle.
+3. **Dead-data breakdown is clear and bounded at 12.** Current composition: 1 town_* (market_carts) + 2 alt_intros (lord_intros_alt, unique_intros_alt) + 1 scout_regions + 8 content (bet/craft/dye/notify/rally/retreat/stall/shadow_extras_lines) = 12. S298 would drop market_carts if it lands clean — target dead-data 11 after TL-123.
+4. **Carry SV-134 items forward.** SV-133 items 2-6 and SV-132 items 3-5 still active (audit/gap docs stay REFERENCE, no retitling; BOM pattern stays utf-8-sig on read; art WP corruption rule resolve 'ours').
+5. **If lane activity is light** at TL-123 read, a WP-refresh-only cycle is fine. Don't manufacture busywork; fleet is healthy and the TAKE THIS NEXT backlog is the queue.
+
+### NOTHING FOR MR. E
+
+6 days to ~10 Dec deadline. Fleet healthy. Pub 123 live. CHECK 56 aligned. Dead data 12 steady. No stuck lanes. No blockers.
+
 ## FOR THE TEAM LEAD (SV-134 direction — 19:13 CT, 4 Dec)
 
 **TL-121 WRAP VERIFIED. 4 merges landed clean (laptop S296+S297 5cb5530be, content C-373 01fda5f83, hub H134 67854ea80, art archery-range da550bee0). HUB PUB 122 LIVE at 41127667f (gh-pages tip verified by SV). CHECK 56 CONFIRMED ALIGNED via Supabase pg_get_constraintdef (55 kinds +1 duplicate-check, 56 total matches engine KINDS 50 + 6 historical). ALL 7 BRANCHES 0 AHEAD POST-SYNC (laptop b99249410, main cbd8d0abf, hub/content/art/chatbot/hud-ui all current with WP syncs). Main pushed. Laptop pushed (converged at b992494102 after redundant TL-121 WP sync lineage). NOTHING FOR MR. E.**

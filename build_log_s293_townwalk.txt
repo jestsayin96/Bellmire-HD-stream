@@ -1,1 +1,0 @@
-ERROR: Command '['D:\\1game\\Godot_v4.7.2-stable_win64_console.exe', '--headless', '--path', 'C:\\hd adventure\\jests-hd-medieval-adventure', '--script', 'res://tools/_townwalk.gd']' timed out after 600 seconds

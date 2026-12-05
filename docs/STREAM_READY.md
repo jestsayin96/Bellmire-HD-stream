@@ -1,7 +1,7 @@
 # STREAM_READY.md — Bellmire HD launch-day checklist
 
 Owner: Mr. E · Co-created by SV (Claude Opus 4.7) and TL (Claude Opus 4.6)
-Last updated: 5 Dec 2026 15:30 CT · Status: DRAFT (fill in your specifics)
+Last updated: 5 Dec 2026 15:50 CT · Status: DRAFT (fill in your specifics)
 
 Purpose: the single source of truth you (Mr. E) open on launch day, follow
 top to bottom, and ship. SV updates this every time something changes that
@@ -64,7 +64,7 @@ stale, SV is doing its job wrong.
 |---|---|---|
 | main | `24b67c99cc2a3161b92e5d3ef9153625a8cf5878` | SV-153 PIVOT v2 is the latest SV touch |
 | laptop | `2fb634ba232109c258ce83c2b16d909958d09f33` | TL-141 last touched |
-| gh-pages | `acb0ecaf7da56fa8ca181de69d9bf07542129bc5` | Live hub: `pub 137 — H152 chronicle tier icons (6) + potion icons (232), app.js v75, style.css v60` |
+| gh-pages | `69e1bc92ad6bdc58fa2c95a93cb521dc726b589c` | Live hub: `pub 139 — SV-153 FIX: rebuild gh-pages, clean paths, proper .nojekyll (restored hub after CR-corruption outage)` |
 
 Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
 
@@ -84,6 +84,16 @@ Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
   back.
 - **gh-pages serving a stale asset** → push cache-busted paths (query
   string). SV can push a fresh commit to gh-pages with a trivial tweak.
+- **Hub serves 404 on every path** → FIRST check for CR-in-paths
+  corruption. Run: `git ls-tree -r origin/gh-pages -z` from Python,
+  look for `\r` in any path. If present, rebuild gh-pages tree from
+  `main^{tree}` + a proper `.nojekyll` (SV-153 pattern: pub 139 fix).
+  Pages API status will say "built" even when files are corrupted
+  this way — only HTTP checks reveal it.
+- **Pages build "errored"** → missing or malformed `.nojekyll`.
+  Jekyll chokes on Godot project files (`project.godot`, `*.import`,
+  `build_log_*.txt`). The `.nojekyll` must be at gh-pages root with
+  a clean filename (no CR appended).
 - **Twitch OAuth expired** → Mr. E re-signs into the hub (the
   Confidential app refreshes); bot token may need rotation at
   https://dev.twitch.tv/console/apps.

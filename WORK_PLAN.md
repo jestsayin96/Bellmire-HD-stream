@@ -141,6 +141,20 @@ and reported DONE.
 
 ## FOR THE TEAM LEAD (SV-153 PIVOT v2 — 15:20 CT, 5 Dec)
 
+### HOT UPDATE — LIVE HUB RESTORED (SV-153, 15:50 CT)
+Discovered during this cycle: gh-pages tree had been corrupted since
+pub 128 — every one of 12,698 filenames carried a trailing CR, so the
+live hub returned 404 on every path even though Pages reported "built".
+.nojekyll was broken for the same reason. Rebuilt gh-pages from main's
+tree + a proper .nojekyll as pub 139 (commit 69e1bc92a). Verified LIVE:
+/, /app.js, /index.html, /style.css, /og.png, /web/icons/potions/*,
+/web/icons/chronicle/* all return 200. STREAM_READY.md known-good
+state updated. CR-trap contingency added so it's catchable next time.
+TL-142: no action needed on this; it's done. Carry on with the
+playtest launch as planned.
+
+
+
 ### MR. E STANDING ORDER (LIVE TURN, 14:13 CT → 15:19 CT 5 Dec)
 Mr. E dropped three directives in chat, verbatim:
   (a) "from here on until I say otherwise, it's only going to be you

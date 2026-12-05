@@ -1,3 +1,9 @@
+## C-389 (CONTENT, 5 Dec 2026, ~11:40 CT) - rally_lines _alt4 across the 8 remaining kinds (+26 lines)
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool from the dead-data 8. Picked rally_lines (only no_one had an _alt4).
+**Added (lore_lines.json, additive):** rally_lines call_alt4 (tier 1 and 2, 3 lines each), halfway_alt4, last_minute_alt4, fallen_alt4, lapsed_alt4, top_alt4, reward_alt4 (3 each), strike_alt4 (4). Same shape and tokens ({name} {hero} {gold}) as the _alt3 banks. No figures, no floor count.
+**Checks:** lore_lines.json parses; every pre-existing key/value and key order identical; only the 8 new keys added. No new data file. No _note key wired.
+**Code wiring implied:** none. Dead until rally.gd or hub_rally_text picks _alt banks, on purpose.
+
 ## C-388 (CONTENT, 5 Dec 2026, ~10:27 CT) - dye_flavour._alt +30, shadow_extras_lines _alt4
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered 60 of 281 dyes) and shadow_extras_lines (no _alt4).
 **Added (lore_lines.json, additive):** dye_flavour._alt +30 swatch lines (hoarfrost..crierred, same keys). shadow_extras_lines _alt4: duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery, 3 lines each (27 lines). Same tokens as base pools. Plus top-level `_note_c388`.

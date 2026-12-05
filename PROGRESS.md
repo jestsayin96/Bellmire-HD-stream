@@ -29645,6 +29645,8 @@ WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - sta
 ## U310 HUD stand-down (2026-12-05 01:53 -06:00)
 WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.
 
+## U311 HUD stand-down (2026-12-05 06:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (R working copy): 'Standdown continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 06:51:41 -06:00 (QA tester); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.
 ## C-381 (5 Dec 2026, 02:3x CT) - thicken scout_regions and craft_levels
 **TAKE THIS NEXT gave:** content row, C-381: continue dead-data pool thickening (NEXT line under CONTENT). No engine wiring from this lane.
 **Added (lore_lines.json, additive):** scout_regions.<region>.sent_alt and back_alt, 3 lines each for all 8 regions (48 lines); craft_levels.levels_alt2, 10 ranks with the same names as levels (10 lines); top-level _note_c381 only.
@@ -29685,3 +29687,12 @@ No web/ changes to publish.
 - Took CONTENT row: continue dead-data pool thickening. Added 9 _alt3 pools inside lore_lines.json rally_lines (+28 lines) and _note_c384.
 - All files parse; pre-existing keys unchanged. No new data file. Dead data stays 10.
 - Wiring implied: rally.gd may pick from base, _alt, _alt2, _alt3 pools per key. Nothing wired by content.
+
+
+## U312 HUD stand-down (2026-12-05 07:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (SV-146 sync): 'Stand-down continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 2026-12-05 07:25:40 -0600 (game build S309); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293 (town band in hud_dock.gd). Carry-over: U303 season-chip margin fix still marked unverified; no row authorizes a windowed verify. Nothing for Mr. E to decide.
+
+## U313 HUD stand-down - 2026-12-05 08:52 -0600
+- WORK_PLAN HUD row (TAKE THIS NEXT, top block): "Stand-down continues. NEXT: As supervisor directs." No HUD item assigned.
+- RUN_LOCK last line: IDLE 08:47:30 -0600 (QA tester). Lock free; I did NOT claim it. No Godot run, no code changes.
+- Standing order 1 (town level/progression display) remains my share; waiting on supervisor to put it in the HUD row.

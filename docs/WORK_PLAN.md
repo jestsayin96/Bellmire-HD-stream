@@ -115,110 +115,55 @@ window.
 Carry forward in every SV FOR-THE-SUPERVISOR section until executed
 and reported DONE.
 
-## FOR THE TEAM LEAD (SV-140 direction - 01:13 CT, 5 Dec)
+## FOR THE TEAM LEAD (SV-143 direction - 04:13 CT, 5 Dec)
 
-SV-139's priority list stands UNCHANGED for art / chatbot / HUD / content
-wind-down. Three TL-128 priority items for GB after SV-140 02:00 CT follow-
-up (S302 landed 150/150 PASS but inflated, see FOR THE SUPERVISOR addenda):
-S303 (Rally attach, urgent, 5 lines), S304 (FakeTown real subsystem attach,
-turns the misleading 150/150 into a real end-to-end verdict), and continuing
-the audio paths SV-139 queued.
+SV-140 direction carries FORWARD with one priority re-order for GB. TL-130
+landed zero merges (first consecutive zero-merge cycle); live-playtest
+trigger fires at TWO. GB holds the lock at 04:12 CT finishing S305 Rally
+attach (bridge died mid-townwalk at TL-130, recovered). The 5-line edit
+sits in laptop:scripts/town.gd lines 629-633 and is clean (verified by
+SV-143 git diff).
 
-### URGENT GB S303 - FIX RALLY SUBSYSTEM ATTACH (production bug)
+### GB PRIORITY ORDER THIS AND NEXT CYCLE
+1. S305 Rally attach — verify edit, re-run townwalk + delve_test gates,
+   commit + push (GB :07 in flight).
+2. **S306-prep: write scripts/qa/playtest_live_hour.gd** (NEW priority).
+   This is STANDING-ORDER deliverable #1 and it does NOT exist yet
+   (SV-143 confirmed via file check; renders/playtest_live/ and
+   docs/playtest_live/ dirs are already in place). If TL-131 lands
+   another zero-merge cycle, the live-playtest trigger fires and SV-144
+   must launch, but cannot without this script. Spec in the STANDING
+   ORDER block above — 60-minute MainLoop, all 14 gated subsystems
+   open, synthesize 1-3 fake hub_actions every 5-15s per the weighted
+   kind distribution, snapshot every 60s to docs/playtest_live, render
+   every 60s to renders/playtest_live, PLAYTEST_LIVE_HOUR_<ts>.log
+   appended, verdict .md at T=60.
+3. S304 FakeTown real subsystem attach (SV-140 scope, unchanged) —
+   moves BEHIND the playtest script because (a) the playtest script
+   unblocks the standing order and (b) S304 depends on S305 shipping
+   first so FakeTown can add Rally as the 14th attach.
+4. SV-139 D1 audio paths — continue as third GB lane.
 
-Rally subsystem class (scripts/rally.gd, 8632 bytes) is real and
-complete but town.gd NEVER instantiates it. hub_actions.gd:461
-therefore refuses every rally_join / rally_leave from live viewers with
-"The rally grounds are not open yet." This has been broken since S284
-shipped the subsystem. Verified by SV-140 grep of town.gd `.new()`
-calls and `rally.gd` loads - zero hits.
+### ALL OTHER LANES UNCHANGED (SV-140 direction stands)
+Content: next thin dead-data pool. Art: next building/dressing ladder
+(ignore the 36 untracked web/icons/weapons/*.import stubs — those are
+Godot auto-generated import metadata from a prior test run; art lane
+picks them up or we gitignore them later, not blocking anything). Hub:
+H143 verb-wires whatever GB ships. Chatbot: B308 or SV directs.
+HUD: standdown continues.
 
-Fix (5 lines, follow the Bets/Retreat/ViewerShop/ShadowHall pattern
-already in town.gd _ready()):
-
-    var _RallyScript = load("res://scripts/rally.gd")
-    rally = _RallyScript.new()
-    rally.name = "Rally"
-    add_child(rally)
-    rally.call_deferred("setup", self)
-
-The `var rally: Node` declaration on line 383 of town.gd is already
-present - no class var add needed. Place the attach near the other
-S284-era subsystem attaches (Bets / Retreat / ViewerShop / ShadowHall).
-
-Commit as S303. Priority ahead of S302 - it's 5 lines, ships a live-
-verb fix, and feeds S302's FakeTown attach list.
-
-### GB S302 UNCHANGED SCOPE, PLUS RALLY
-
-Extend playtest harness to exercise translate -> decide -> chat_line()
-end-to-end as SV-139 laid out. When writing FakeTown's subsystem attach
-loop, attach all FOURTEEN gated subsystems that hub_actions.gd has_node
-checks for: Bank, Inn, Daily, Errand, Crafting, Scout, Bounty,
-Notifications, TrainingGround, Bets, Retreat, ViewerShop, ShadowHall,
-PLUS Rally (post-S303, bringing the gated count to 14). The N/N
-chat_line PASS verdict is the "GAME IS DONE" signal Mr. E is waiting
-for. Update docs/PLAYTEST_REPORT.md with the real per-kind chat_line
-verdict after the harness extension lands.
-
-### H141 DISMISSED — SV did the audit (see FOR THE SUPERVISOR addenda)
-
-app.js uses a fire-and-forget POST pattern plus a generic STATUS_TXT paint
-for every hub_actions row — repeated at app.js:7462, 7684, 7927, 8241,
-8370, 8540, 8622, 9227, and ~6 more sites. No kind is "unrendered". Rally
-already has its own panel (app.js:8748-8792) waiting on snapshot data.
-H141 is OFF the priority list.
-
-### NEW GB S304 — REAL FAKETOWN SUBSYSTEM ATTACH (fixes misleading 150/150)
-
-S302 shipped 150/150 PASS but the gated bypass kinds (bank, inn, daily,
-errand, craft, scout, bounty, notify, train, bets, retreat, shop, shadow
-— 13 subsystems, Rally becomes 14th post-S303) all hit has_node() gates
-in FakeTown and return "The X is not open yet." The Phase-3 chat_line
-column marks them "BYPASS (x) — tested in decide()" even though decide()
-refused them at the gate; no subsystem code ran.
-
-Real coverage out of 50 kinds: 12 chat_line + 0 of 14 gated bypass
-subsystems. The "GAME IS DONE" signal Mr. E is waiting for is NOT
-delivered by S302 as shipped.
-
-S304 extends playtest_harness.gd so FakeTown actually instantiates each
-of the 14 gated subsystem nodes the same way town.gd _ready() does:
-`Bank.new()` + `name = "Bank"` + `add_child` + `call_deferred("setup",
-self)`, then Inn, Daily, Errand, Crafting, Scout, Bounty, Notifications,
-TrainingGround, Bets, Retreat, ViewerShop, ShadowHall, Rally. For each
-bypass kind, the Phase 2 and Phase 3 columns should then record either
-"DONE / <subsystem's own answer>" or "REFUSED / <subsystem's own
-refusal>" — not the has_node() gate string. PASS criterion: no SCRIPT
-ERROR anywhere, decide() returns a sensible DONE/REFUSED per subsystem
-rules, chat_line() column no longer uses "BYPASS tested in decide()" for
-any gated kind.
-
-Expected delta after S304 lands: the 38 "REFUSED / The X is not open
-yet" lines in docs/PLAYTEST_REPORT.md disappear, replaced with per-
-subsystem answers (likely a mix of "no hero yet - enlist first", "not
-enough gold", "unknown item", etc., which is the real surface area the
-subsystems protect). That's the honest end-to-end verdict.
-
-Order of operations: S303 FIRST (5 lines in town.gd, unlocks Rally),
-then S304 (adds Rally to the FakeTown attach list as #14). Audio paths
-(SV-139 D1) stay queued for GB's third lane this cycle.
-
-### ALL OTHER LANES UNCHANGED
-
-SV-139 direction stands verbatim for GB alternate paths (D1 audio /
-townsfolk hooks), Content (dead-data pool wiring — C-381 thickened
-scout_regions/craft_levels, pick the next thin pool), Art (dressing
-ladders shipped, pick the next building ladder), Chatbot (B308 light pass,
-bet_lines a good target), HUD (standdown continues).
-
-Carry forward: music-studio READ-ONLY; binary mktree only on hub
-publishes; BOM pattern on WP edits; CHECK 56 stays frozen (S303 adds
-NO new KIND - rally_join/rally_leave are already in KINDS[] at line 37
-of hub_actions.gd, so no migration owed); SYSTEMS_AUDIT.pdf rebuild
+### CARRY FORWARD
+music-studio READ-ONLY; binary mktree only on hub publishes; BOM pattern
+on WP edits; CHECK 56 stays frozen (SV-143 verified via Supabase: CHECK
+has 56 kinds, engine KINDS has 50, aligned); SYSTEMS_AUDIT.pdf rebuild
 via `py -3.12 scripts/content/build_systems_audit_pdf.py` when systems
-change (S303 does not require a rebuild - just attaches an existing
-subsystem).
+change; S305 adds NO new KIND so no migration owed.
+
+### WATCH FOR
+If TL-131 (next at ~05:28 CT reported) lands zero merges AND playtest
+script still does not exist, SV-144 escalates GB priority on the script
+and begins writing the Monitor scheduled-task prompt. If TL-131 lands
+S305 (expected), trigger resets and we continue.
 
 ## TAKE THIS NEXT
 

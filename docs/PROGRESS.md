@@ -56,6 +56,7 @@ Gates: parse 0 errors, offfloor OK 0/2253, twitch_parse OK 8, delve OK 9001 fram
 Townwalk skipped (jestai too slow, same as S296/S297/QA).
 
 ﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
+﻿﻿## TL-121 — 1 merge (art) + dead-data audit — 2026-12-04 18:58 CT
 
 One merge to main:
 - Art archery-range (da550bee0): town_range_t1/t2/t3.glb (87K/244K/630K),

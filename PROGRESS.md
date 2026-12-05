@@ -31,6 +31,7 @@
 
 ---
 ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
+﻿ï»¿ï»¿﻿## C-372 (CONTENT, 4 Dec 2026 17:35 CT)
 ﻿## C-373 (CONTENT, 4 Dec 2026 18:40 CT)
 - TAKE THIS NEXT gave: C-373, keep thickening thin pools. Town first: the
   growth climb text, all inside lore_lines.json under existing blocks.
@@ -29590,3 +29591,20 @@ Mr. E decision: (1) want a per-viewer bank/inn/daily line on the spotlight hero 
 **TAKE THIS NEXT gave:** CONTENT row, C-378: re-grep scripts for audio since SV-132 and append new gaps to AUDIO_GAPS.md (append only).
 **Added:** docs/AUDIO_GAPS.md addendum. Every sfx.gd path exists on disk and no caller uses an unknown kind. Trap rewires partly landed (fire, dart, blade, swarm); Portcullis, SpikeTrap, PitTrap still on stand-ins. One new gap: pressure_plate_click (PressurePlate plays a UI click). Listed dormant kinds with files but no callers (townsfolk hurt/death/gasp/laugh etc., four animal calls, goblin_cackle, debuff, teleport, spell, unlock, menu_back).
 **Data files:** none touched; all five owned files unchanged. No new data file. Dead data unchanged (10). Code wiring implied: TRAP_DEFS sfx values, townsfolk hurt/death hooks, SETS rows for new files.
+## U304 - HUD 2026-12-04T19:54:50-06:00: STOOD DOWN (no concrete HUD item)
+- WORK_PLAN TAKE THIS NEXT HUD row: "Standdown continues. No code changes pending." Nothing to take; team lead ticks, not me.
+- Standing order 1 (town level + progress) already live since U217: LV chip, tier word (U267/U270), bar, "N to LV n+1" (U275), percent (U293), season chip (U303). Re-checked by grep, no regression.
+- Headless --quit-after 300 on hud-ui TIMED OUT at 100 s (no output captured, no SCRIPT/Parse Error seen). No HUD file edited this run, so nothing new to break.
+- No windowed Godot claim; RUN_LOCK untouched (last line IDLE TL-121 19:04:09-06:00). Lock never taken.
+- Uncommitted docs/WORK_PLAN.md in W2 is not mine; left alone.
+
+## U305 HUD stand-down 2026-12-04T20:53-06:00
+WORK_PLAN HUD row (TAKE THIS NEXT): 'Standdown continues. No code changes pending.' No concrete HUD item; seven-file scope untouched. No Godot claim made, RUN_LOCK not touched (last line IDLE 20:43:05-06:00 QA tester).
+NEXT per WP: retreat UI when System 24 fully tested, or season/prestige polish.
+
+## U306 HUD stand-down 2026-12-04T21:55-06:00
+WORK_PLAN TAKE THIS NEXT HUD row (R working copy and W2 at abe39e2dd): 'Standdown continues. No code changes pending. NEXT: As supervisor directs.' The SV-136/136b directives (audio, systems audit, playtest harness) are fleet-owned and name no HUD item. Seven-file scope untouched, no Godot claim, RUN_LOCK not touched (last line IDLE 21:29:59-06:00 gamebuild-S299; lock was free). Standing order 1 (town level + progress) already live since U217/U275/U293.
+For Mr. E: if you want HUD work picked up, the supervisor needs to put a HUD item in TAKE THIS NEXT (candidates: retreat UI once System 24 is tested, season/prestige polish).
+
+## U308 HUD stand-down (2026-12-04 23:53 -06:00)
+WORK_PLAN HUD row (TOP block, line 222) and TL-126 priorities both say: standdown continues, no code changes pending. RUN_LOCK last line is S301 IDLE 23:26 CT, so lock was free, but no Godot claim was made. No files touched. Nothing for Mr. E to decide.

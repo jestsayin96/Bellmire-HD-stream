@@ -1,0 +1,122 @@
+{
+ "craft_forge": {
+  "name": "Craft: Forge",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.172,
+  "span": 0.828,
+  "subject_frac": 0.092
+ },
+ "craft_armour": {
+  "name": "Craft: Armoury",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.206,
+  "span": 0.637,
+  "subject_frac": 0.117
+ },
+ "craft_brew": {
+  "name": "Craft: Brew",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.209,
+  "span": 0.637,
+  "subject_frac": 0.123
+ },
+ "craft_oil": {
+  "name": "Craft: Oil",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.17,
+  "span": 0.637,
+  "subject_frac": 0.061
+ },
+ "craft_repair": {
+  "name": "Craft: Repair",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.156,
+  "span": 0.629,
+  "subject_frac": 0.089
+ },
+ "craft_level_0": {
+  "name": "Craft level 0",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.195,
+  "span": 0.637,
+  "subject_frac": 0.104
+ },
+ "craft_level_1": {
+  "name": "Craft level 1",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.195,
+  "span": 0.637,
+  "subject_frac": 0.104
+ },
+ "craft_level_2": {
+  "name": "Craft level 2",
+  "group": "crafting",
+  "rarity": "common",
+  "opaque": 0.206,
+  "span": 0.637,
+  "subject_frac": 0.109
+ },
+ "craft_level_3": {
+  "name": "Craft level 3",
+  "group": "crafting",
+  "rarity": "uncommon",
+  "opaque": 0.271,
+  "span": 0.645,
+  "subject_frac": 0.173
+ },
+ "craft_level_4": {
+  "name": "Craft level 4",
+  "group": "crafting",
+  "rarity": "uncommon",
+  "opaque": 0.234,
+  "span": 0.637,
+  "subject_frac": 0.134
+ },
+ "craft_level_5": {
+  "name": "Craft level 5",
+  "group": "crafting",
+  "rarity": "uncommon",
+  "opaque": 0.214,
+  "span": 0.688,
+  "subject_frac": 0.14
+ },
+ "craft_level_6": {
+  "name": "Craft level 6",
+  "group": "crafting",
+  "rarity": "rare",
+  "opaque": 0.23,
+  "span": 0.695,
+  "subject_frac": 0.17
+ },
+ "craft_level_7": {
+  "name": "Craft level 7",
+  "group": "crafting",
+  "rarity": "rare",
+  "opaque": 0.353,
+  "span": 0.848,
+  "subject_frac": 0.3
+ },
+ "craft_level_8": {
+  "name": "Craft level 8",
+  "group": "crafting",
+  "rarity": "very rare",
+  "opaque": 0.355,
+  "span": 0.848,
+  "subject_frac": 0.302
+ },
+ "craft_level_9": {
+  "name": "Craft level 9",
+  "group": "crafting",
+  "rarity": "legendary",
+  "opaque": 0.299,
+  "span": 0.77,
+  "subject_frac": 0.256
+ }
+}

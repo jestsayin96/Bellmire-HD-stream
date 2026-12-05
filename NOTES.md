@@ -1,5 +1,66 @@
+# H150 — 10 armour art icons wired into equipment display
+
+**Agent**: Hub Build
+**Timestamp**: 05 Dec 2026, ~16:30 CT
+**Branch**: hub
+
+## What changed
+
+Wired 10 armour art icons (web/icons/armour/a_*.png) into both equipment display
+panels: heroSheet (character sheet gear-by-slot) and myEquipment (Room tab). When
+a hero's body-slot armour name matches one of 10 known pieces, the armour art icon
+(20x20, lazy-loaded) appears alongside the slot entry.
+
+### Files touched
+
+| File | Change |
+|------|--------|
+| app.js | v72->v73. Added ARMOUR_ICONS constant map (10 entries), armourIcon(name) helper (createElement, page-owned src), wired into heroSheet and myEquipment body-slot loops |
+| style.css | v57->v58. Added .armour-icon CSS class |
+| index.html | Cache-bust bumps: app.js?v=73, style.css?v=58 |
+| NOTES.md | H150 entry prepended |
+
+### Icons wired (10)
+emberleather_coat, guild_vestments, militia_hauberk, padded_gambeson,
+plate_of_the_wall, reed_cloth_robe, rune_hemmed_vestment, tanner_s_jerkin,
+wardplate_of_the_ash_gate, wyrmhide_coat
+
+### How it works
+1. Snapshot armour name normalised: lowercase, non-alphanumeric -> underscore
+2. Key checked against page-owned ARMOUR_ICONS constant map (whitelist)
+3. Match -> createElement("img") with src from constant map, appended to slot cell
+4. No match -> no icon shown, text-only display (graceful degradation)
+
+### Wiring points (2)
+- heroSheet() gear-by-slot loop: body slot (src==="a") after cell.append(tx)
+- myEquipment() gear slot loop: same pattern, Room tab equipment display
+
+---
+
 # Research notes for the hub's phase-1 elevation
 
+## H149 — Crafting material art icons (17 icons)
+
+**What changed**
+- Added MATERIAL_ICONS constant map (17 entries: bell_bronze, bellsteel_bar, bone_shard, dragon_tooth, ember_coal, guild_steel_ingot, hazel_heartwood, iron_ore, lamp_glass, linen_thread, reed_bundle, rune_slate, tanned_hide, timber, waxed_cord, wool_cloth, wyrm_scale)
+- Added materialIcon(key) helper: looks up page-owned map, returns createElement("img") or null
+- Wired into paintCraft material list: each recipe material row now shows its matching icon (20x20, lazy-loaded)
+- Key normalization: m.name from snapshot lowercased + non-alphanumeric stripped -> lookup against MATERIAL_ICONS whitelist. No match = no icon (graceful fallback)
+- Added CSS: .material-icon (vertical-align, margin, opacity), .craft-mat-row (flex alignment)
+- Bumped cache: app.js v71->v72, style.css v56->v57
+
+**Security**
+- innerHTML count: 2 actual assignments (lines 260, 306) — both page-owned, unchanged
+- 43 comment references to innerHTML (security annotations) — unchanged
+- All new DOM through createElement + el() — no innerHTML for any icon
+- Icon src comes ONLY from page-owned MATERIAL_ICONS constant — snapshot m.name used only as whitelist lookup key, never as URL/src/href/style
+- CSP meta unchanged
+- No new CSP origin
+
+**Files touched**
+- app.js: v71->v72 (MATERIAL_ICONS map + materialIcon() at line 8679-8681, craft material forEach wiring at line 8731-8732)
+- style.css: v56->v57 (2 CSS rules at line 2988-2990)
+- index.html: cache bust bumps only (app.js?v=72, style.css?v=57)
 ## H148 — Icon wiring: dropbag, prestige, shadow, deeds (4 categories, 40 icons)
 
 **What changed**

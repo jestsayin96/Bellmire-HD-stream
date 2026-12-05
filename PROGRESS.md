@@ -29554,3 +29554,6 @@ WORK_PLAN TAKE THIS NEXT (TL-127 priorities, SV-139b layered) item 8: 'HUD - sta
 
 ## U310 HUD stand-down (2026-12-05 01:53 -06:00)
 WORK_PLAN TAKE THIS NEXT item 8: 'HUD - standdown continues'. No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: 'TL-127 RUNNING 00:58 CT 05 Dec 2026' with no same-lane IDLE, so the lock is held by the team lead; not touched. Standing order 1 (town level + progress) already live per U217/U275/U293. Nothing for Mr. E to decide.
+
+## U311 HUD stand-down (2026-12-05 06:53 -06:00)
+WORK_PLAN TAKE THIS NEXT HUD row (R working copy): 'Standdown continues. NEXT: As supervisor directs.' No concrete HUD item; seven-file scope untouched, no code changes, no Godot claim. RUN_LOCK last line: IDLE 06:51:41 -06:00 (QA tester); lock free, not touched. Standing order 1 (town level + progress) live since U217/U275/U293. Nothing for Mr. E to decide.

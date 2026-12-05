@@ -1,36 +1,6 @@
-RUNNING 2026-12-04T21:58:00-06:00 (team lead TL-124)
-ï»¿IDLE
-
-IDLE 2026-12-04T16:32:00-06:00 - S295 stood down, townwalk test too slow for headless mode on this machine (3+ min per 10 game-sec sample, needs 12 samples)
-RUNNING 2026-12-04T16:41:43-06:00 (QA tester)
-
-IDLE 2026-12-04T16:47:38-06:00 - QA tester: gates run (twitch_parse, commands_doc, offfloor, delve OK; l14 1 FAIL armoury reply names chainmail not leather; s58 windowed-only; townwalk skipped as too slow)
-RUNNING 2026-12-04T17:09:00-06:00 (game build)
-IDLE 2026-12-04T18:19:22-06:00 - S297 audio wiring fixes committed 06785dec0, push blocked by auto-mode classifier
-
-RUNNING 2026-12-04T19:02:20-06:00 (team lead TL-121)
-IDLE 2026-12-04T19:04:09-06:00 - TL-121: 4 merges (S296+S297 5cb5530be, C-373 01fda5f83, H134 67854ea80, art da550bee0), pub 122 (41127667f), dead data 12, WP synced (c76df4a6e), main pushed
-RUNNING 2026-12-04T20:00:10-06:00 (team lead TL-122)
-IDLE 2026-12-04T20:14:57-06:00 (team lead TL-122)
-RUNNING 2026-12-04T20:08:00-06:00 (game build)
-IDLE 2026-12-04T20:25:00-06:00 - S298 market_carts wired (last town_* key), committed 6ccd42294, pushed to laptop
-
-RUNNING 2026-12-04T20:41:38-06:00 (QA tester)
-IDLE 2026-12-04T20:43:05-06:00 - QA tester: headless parse clean (0 SCRIPT ERROR, 0 Parse Error, rc 0)
-
-RUNNING 2026-12-04T21:08:00-06:00 (game build)
-2026-12-04T21:29:59-06:00 | gamebuild-S299 | IDLE
-
-IDLE 2026-12-04T21:16:26 - TL-123: 4 merges, pub 124 (filename fix), WP synced all 7, dead data 11
-
-IDLE 2026-12-04T21:58:00 - TL-124: 4 merges, pub 125 (panel polish + count badges), WP synced all 7, dead data 11
-
-RUNNING 2026-12-04T22:10:03-06:00 (game build)
-2026-12-04T22:29:00-06:00 | gamebuild-S300 | IDLE
-
-IDLE 2026-12-04T23:13:00-06:00 - TL-125: 4 merges (S300+C-377+docks+H138), pub 126 (64728ffc0), WP synced all 7, dead data 10
-
-RUNNING 2026-12-04T23:08:00-06:00 (game build)
-S301 IDLE 23:26 CT — D3 playtest harness committed & pushed (a653f11cd)
-
-RUNNING 2026-12-05T00:08:00-06:00 (game build)
+IDLE
+S302 ccf440796 game build 2026-12-05T00:26:24-06:00
+S301 a653f11cd game build 2026-12-05T23:26:00-06:00
+TL-125 e39ebc1b6 team lead 2026-12-05T22:30:00-06:00
+TL-124 7e6e5c73b team lead 2026-12-05T21:58:00-06:00
+TL-123 60f3e6975 team lead 2026-12-05T19:58:00-06:00

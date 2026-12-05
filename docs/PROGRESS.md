@@ -372,3 +372,9 @@ WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor direc
 - **Result**: PLAYTEST_HARNESS OK 150 of 150. Zero SCRIPT ERROR, zero "not open yet" bypass failures. All 14 subsystems return real answers.
 - **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor NO VERDICT (known pattern)
 - **Files**: scripts/qa/playtest_harness.gd (+2908 bytes), scripts/viewer_shop.gd (1-char typo fix)
+
+### D309 — S309 Wire dormant audio voices (2026-12-05 07:20 CT)
+- **Item**: Audio paths (D1) — wire dormant voice files into game code
+- **What**: Townsfolk death cry: added `voice_sex() + "_death"` call in `_death_fx()` so defenders cry out when killed during raids. Uses existing `female_death_*.ogg` and `male_death_*.ogg` files (already in sfx.gd SETS, never called). Respects VOICE_GAP throttle to prevent sound spam during mass casualties. Animal wolf howl: added `"Wolf": "wolf_howl"` to animal.gd VOICE dict — Wolf is spawned in town (town.gd:4431) but had no voice entry; `wolf_howl_*.ogg` files already in sfx.gd SETS.
+- **Gates**: parse 0 errors ✓, twitch_parse 8/8 ✓, townwalk rc=0 ✓, delve_test rc=0 ✓, offfloor rc=0 ✓
+- **Files**: scripts/townsfolk.gd (+7 lines), scripts/animal.gd (+1 line)

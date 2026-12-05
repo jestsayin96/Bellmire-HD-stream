@@ -271,7 +271,7 @@ func _process(dt: float) -> bool:
 		if _boot_frame < 5:
 			return false
 		# Town should be ready now — wire up HubActions
-		_ha = HubActions.new()
+		_ha = load("res://scripts/hub_actions.gd").new()
 		_ha.key_file = "user://_playtest_no_key.json"
 		root.add_child(_ha)
 		_ha.setup(_town)

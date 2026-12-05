@@ -1,3 +1,9 @@
+## C-388 (CONTENT, 5 Dec 2026, ~10:27 CT) - dye_flavour._alt +30, shadow_extras_lines _alt4
+**TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered 60 of 281 dyes) and shadow_extras_lines (no _alt4).
+**Added (lore_lines.json, additive):** dye_flavour._alt +30 swatch lines (hoarfrost..crierred, same keys). shadow_extras_lines _alt4: duel challenge/win/lose, confiscate ok/caught, jobs smuggling/sabotage/extortion/forgery, 3 lines each (27 lines). Same tokens as base pools. Plus top-level `_note_c388`.
+**Checks:** lore_lines, items, bosses, potions, drops all parse; every pre-existing key/value identical (recursive containment); diff 45 insertions, 5 deletions (comma and closing-line edits). No floor count.
+**Data files:** lore_lines.json only. No new data file created. **Code wiring implied:** none required; READ BY nothing yet. Dead data stays 8.
+
 ## C-387 (CONTENT, 5 Dec 2026, ~09:35 CT) - dye_flavour._alt extended
 **TAKE THIS NEXT gave:** CONTENT row: continue dead-data pool thickening, pick the next thin pool. Picked dye_flavour (_alt covered only 30 of 282 dyes).
 **Added (lore_lines.json, additive, 30 lines):** dye_flavour._alt for blood, pitch, dusk, fog, verdigris, saffron, clay, lichen, storm, candle, garnet, pine, tin, murk, harlred, scarglass, carp, bell, chronicle, mourning, oilskin, cider, forge, snow, peat, woad, madder, tallow, thaw, rot. Plus `_note_c387`.

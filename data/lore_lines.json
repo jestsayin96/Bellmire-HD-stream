@@ -24113,7 +24113,37 @@
         "madder": "Red from a root. Plain and lasting.",
         "tallow": "Pale cream, like a poor man's candle.",
         "thaw": "Grey-blue. The road's first melt.",
-        "rot": "Wet brown. Timber going soft."
+        "rot": "Wet brown. Timber going soft.",
+        "hoarfrost": "Rime on the rails before the sun is up.",
+        "cinderfall": "Grey-brown, like the street after a bad night.",
+        "meltwater": "Pale spring water running off the thatch.",
+        "lampblack": "The black a lamp leaves on the ceiling.",
+        "clapper": "Dull gold. A bell tongue worn smooth.",
+        "ossuary": "Dry bone white. Quiet and clean.",
+        "gravewyrm": "Green-grey, the shade of deep wet earth.",
+        "nightwing": "Black, with a shine only when it moves.",
+        "duchess": "Pale pearl. It looks dearer than it is.",
+        "mourncoil": "A tight dark teal. Hard to read by lamplight.",
+        "hollow": "Olive, from a log nobody turned over.",
+        "toll": "Toll-box brown. Handled by many.",
+        "barracks": "Issue brown-grey. Nobody chose it.",
+        "grainsack": "The tan of a sack that has carried a lot.",
+        "tannin": "Oak-bark brown. Stains the fingers.",
+        "blueglass": "Window blue, thin and clear.",
+        "sedge": "Yellow-green off the marsh edge.",
+        "quarry": "Stone-dust grey. It gets everywhere.",
+        "lampoil": "Pale gold, held up to a flame.",
+        "soot": "Chimney black. Rubs onto sleeves.",
+        "brick": "Plain red-brown, like the kiln wall.",
+        "flaxen": "Pale yellow, like the stalk before retting.",
+        "bellbronze": "Warm bronze, fresh from the mould.",
+        "fenwater": "Still and green-black. Don't drink it.",
+        "lampwick": "Honey yellow, the flame's own edge.",
+        "quarrydust": "Powdered stone, grey with a little brown.",
+        "hostbone": "Off-white, the colour of the long table.",
+        "wickash": "Dull grey, what a candle leaves.",
+        "fordmud": "Dark brown. It stays on the boots a week.",
+        "crierred": "The Crier's red, faded at the cuff."
       }
   },
   "_note_c324": "C324 / hub quest-and-interaction data: `dye_flavour` gives each of the 281 dyes in items.json `dyes` one plain line the hub shows beside the swatch. Keyed by the same dye id; every dye is covered. Quest notes (quest_board) and quest_starters descs already read as one-liners; equipment, accessories, cosmetics and shop_stock already carry flavour, so no gap there. READ BY: nothing yet. Dead until wired, on purpose. Nobody wires this note.",
@@ -27545,7 +27575,10 @@
       "lose_alt2": ["{target} wins. {name} pays {gold} gold.", "{name} is beaten and {gold} gold poorer.", "{target} takes {gold} gold from {name}."],
       "challenge_alt3": ["{name} calls out {target}. Nobody leaves the yard.", "{target} is named. {name} sets down a stake.", "{name} and {target} square up. The Hall makes room."],
       "win_alt3": ["{name} wins and {target} pays {gold} gold.", "{target} yields. {name} takes {gold} gold.", "One clean cut. {gold} gold goes to {name}."],
-      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."]
+      "lose_alt3": ["{target} is the better blade. {name} pays {gold} gold.", "{name} yields to {target}. {gold} gold lost.", "{name} goes down. {target} takes {gold} gold."],
+      "challenge_alt4": ["{name} points a finger at {target}. The yard goes quiet.", "{target} is called out by {name}. Bets are laid.", "{name} and {target} meet in the yard. Steel is drawn."],
+      "win_alt4": ["{name} wins. {gold} gold leaves {target}'s purse.", "{target} yields. {name} counts out {gold} gold.", "{name} stands over {target}. {gold} gold is theirs."],
+      "lose_alt4": ["{target} wins the ring. {name} hands over {gold} gold.", "{name} is down. {target} takes {gold} gold.", "{name} yields to {target} and pays {gold} gold."]
     },
     "confiscate": {
       "ok": [
@@ -27563,7 +27596,9 @@
       "ok_alt2": ["{name} takes {gold} gold from {target} and walks on.", "{target} feels nothing. {name} has {gold} gold.", "A slow hand. {name} lifts {gold} gold."],
       "caught_alt2": ["{name} is caught with {target}'s purse. The guard has them.", "{target} turns. {name} is seized.", "{name} is taken in the act. Irons."],
       "ok_alt3": ["{name} slips {gold} gold from {target}. No one looks up.", "{target} walks on lighter. {name} has {gold} gold.", "A brush in the crowd. {name} is {gold} gold up."],
-      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."]
+      "caught_alt3": ["{target} grabs {name}'s wrist. The guard comes.", "{name} is seen at {target}'s purse. Taken.", "A cry goes up. {name} is marched to the cells."],
+      "ok_alt4": ["{name} eases {gold} gold from {target}. A clean lift.", "{target} turns away. {name} has {gold} gold.", "A soft step and a light hand. {name} takes {gold} gold from {target}."],
+      "caught_alt4": ["{target} spots {name}. The guard is called.", "{name} is caught short of the clasp. Irons.", "A hand on a wrist. {name} is taken to the cells."]
     },
     "jobs": {
       "smuggling": [
@@ -27593,7 +27628,11 @@
       "smuggling_alt3": ["A crate marked flour is not flour. {name} is paid {gold} gold.", "{name} walks a mule through the postern. {gold} gold.", "Casks cross the ford by night. {name} takes {gold} gold."],
       "sabotage_alt3": ["A bridge plank is sawn half through. {name} is paid {gold} gold.", "A lamp is left dry on the stair. {name} collects {gold} gold.", "A gate pin goes missing. {name} is paid {gold} gold."],
       "extortion_alt3": ["{name} stands in a doorway. The tailor pays {gold} gold.", "A butcher counts out {gold} gold for {name}. No words.", "The Hall's friend calls. {name} leaves with {gold} gold."],
-      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."]
+      "forgery_alt3": ["A new seal on an old charter. {name} is paid {gold} gold.", "{name} lifts a hand from a ledger. {gold} gold.", "A pass for a man who is not there. {name} is paid {gold} gold."],
+      "smuggling_alt4": ["A bale of wool hides what {name} carries. {gold} gold.", "{name} pays the gate boy and passes. {gold} gold clear.", "Lamp oil in a flour sack. {name} is paid {gold} gold."],
+      "sabotage_alt4": ["A cellar door is wedged shut. {name} is paid {gold} gold.", "A wagon pin is pulled loose. {name} collects {gold} gold.", "A water butt runs dry by morning. {name} is paid {gold} gold."],
+      "extortion_alt4": ["The cooper pays up. {name} takes {gold} gold to the Hall.", "{name} sits at the stall and waits. {gold} gold is paid.", "A short talk with a miller. {name} leaves with {gold} gold."],
+      "forgery_alt4": ["A tithe receipt that was never given. {name} is paid {gold} gold.", "{name} signs a name that is not theirs. {gold} gold.", "A cleaned page and a new hand. {name} is paid {gold} gold."]
     },
     "replies": {
       "not_member": "Only Shadow Hall members may do this.",
@@ -27763,5 +27802,6 @@
   "_note_c383": "C-383 (5 Dec 2026, CT): _alt3 banks for stall_lines (open, closed, listed, sold, sold_seller; 3 lines each) and bet_lines (open, placed, closing, result, payout, lost, house, no_winner, timeout; 2-4 lines each), same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3 arrays.",
   "_note_c385": "C-385 (5 Dec 2026, CT): _alt4 banks for the thinnest dead-data pools: retreat_lines (paid, called, home, cancelled; 3 each), bet_lines (house, no_winner, timeout; 3 each), rally_lines (no_one; 3), stall_lines (crier; 4). Same tokens as the base pools. Plain, no figures beyond tokens, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from base + _alt/_alt2/_alt3/_alt4 arrays.",
   "_note_c386": "C-386 (5 Dec 2026, CT): scout_regions gains sent_alt2 and back_alt2 (3 lines each across the 8 regions, 48 lines). Same shape and tone as sent_alt/back_alt, no tokens, no figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from sent + sent_alt + sent_alt2 (and back likewise).",
-  "_note_c387": "C-387: dye_flavour._alt extended by 30 swatch lines (blood through rot, same keys as dye_flavour, plain voice, no figures, no floor count). READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from dye_flavour[key] or dye_flavour._alt[key]."
+  "_note_c387": "C-387: dye_flavour._alt extended by 30 swatch lines (blood through rot, same keys as dye_flavour, plain voice, no figures, no floor count). READ BY: nothing yet. Dead until wired, on purpose. A wiring lane can pick from dye_flavour[key] or dye_flavour._alt[key].",
+  "_note_c388": "C-388: dye_flavour._alt extended by 30 swatch lines (hoarfrost through crierred, same keys as dye_flavour, plain voice, no figures, no floor count); shadow_extras_lines _alt4 banks added for duel challenge/win/lose, confiscate ok/caught and jobs smuggling/sabotage/extortion/forgery (3 lines each, same tokens as base pools). READ BY: nothing yet. Dead until wired, on purpose."
 }

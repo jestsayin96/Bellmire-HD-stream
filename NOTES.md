@@ -1,5 +1,16 @@
 # Research notes for the hub's phase-1 elevation
 
+## H145 — Rally state icons wired (5 icons)
+- Added RALLY_ICONS map: called, fighting, lapsed, lost, won → web/icons/places/rally_*.png
+- Added rallyIcon() helper (createElement img, page-owned src — security invariant #2)
+- Rally status logic extended: reads town.rally_state string when game-build ships it; until then derives from rally_active boolean
+- Icon display in rally card: "called" when rally opens at full HP, "fighting" when HP < max, "won"/"lost"/"lapsed" for outcomes
+- Won/lost/lapsed summary section now shows corresponding icon alongside text
+- CSS: .rally-icon rule (24×24, block display, bottom margin)
+- Cache bust: app.js v=67→v=68, style.css v=52→v=53
+- Security: all img.src from page-owned RALLY_ICONS constant (never snapshot text). innerHTML count unchanged (2). CSP unchanged. el()-only DOM.
+- Note to game-build: rally.gd snapshot_data() does not yet publish outcome ("won"/"lost"/"lapsed") — it sends rally_active:false with no state string. When rally_state is added to the snapshot dict, the hub will display the correct icon automatically.
+
 ## H139 — Count badges for 6 remaining tabs
 
 ### What

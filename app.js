@@ -8729,6 +8729,9 @@ function finderOpen(r) {
   // (town rally fields). "unpublished" until rally system ships.
   // No new hub_actions kind added (per hub directive — game build must close 2-kind
   // backlog first). RALLY_TEXT from hub_rally_text (C-346). All DOM through el() — no innerHTML.
+  // H145: rally state icons from art — page-owned constants, never snapshot text.
+  var RALLY_ICONS = { called: "web/icons/places/rally_called.png", fighting: "web/icons/places/rally_fighting.png", lapsed: "web/icons/places/rally_lapsed.png", lost: "web/icons/places/rally_lost.png", won: "web/icons/places/rally_won.png" };
+  function rallyIcon(key) { var src = RALLY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "rally-icon"; img.width = 24; img.height = 24; return img; }
   const rallyRoot = $("rallyBody"), rallyStat = $("rallyStatus");
   const rallySay = (m, bad) => {
     if (!rallyStat) return;
@@ -8757,7 +8760,9 @@ function finderOpen(r) {
     const rallyHealth = (town.rally_hp != null && town.rally_hp_max > 0) ? Math.round((Number(town.rally_hp) / Number(town.rally_hp_max)) * 100) : null;
     const rallyTimeSec = town.rally_time != null ? Number(town.rally_time) : null;
     const rallyTime = rallyTimeSec != null ? (Math.floor(rallyTimeSec / 60) + ":" + (rallyTimeSec % 60 < 10 ? "0" : "") + (rallyTimeSec % 60)) : null;
-    const rallyStatus = town.rally_active === true ? "open" : (town.rally_active === false ? "idle" : null);
+    // H145: rally_state string (won/lost/lapsed) when game-build ships it; until then derive from rally_active boolean.
+    const rallyStateStr = typeof town.rally_state === "string" ? town.rally_state.toLowerCase() : null;
+    const rallyStatus = rallyStateStr && (rallyStateStr === "won" || rallyStateStr === "lost" || rallyStateStr === "lapsed") ? rallyStateStr : (town.rally_active === true ? "open" : (town.rally_active === false ? "idle" : null));
     if (!rallyName && !rallyStatus) {
       card.append(el("p", "note", RALLY_TEXT.unpublished || "The rally has not reported in yet."));
       rallyRoot.append(card);
@@ -8774,6 +8779,9 @@ function finderOpen(r) {
     if (stKey && RALLY_TEXT[stKey]) {
       card.append(el("p", "rally-status rally-st-" + clean(rallyStatus || "unknown", 10), RALLY_TEXT[stKey]));
     }
+    // H145: rally state icon — src from page-owned RALLY_ICONS, safe for img.src (security invariant #2)
+    { var rIcoKey = (rallyStatus === "open") ? ((town.rally_hp != null && Number(town.rally_hp) < Number(town.rally_hp_max)) ? "fighting" : "called") : (rallyStatus === "won" || rallyStatus === "lost" || rallyStatus === "lapsed") ? rallyStatus : null;
+      var rIco = rIcoKey ? rallyIcon(rIcoKey) : null; if (rIco) card.append(rIco); }
     card.append(el("p", "rally-active", (RALLY_TEXT.active || "The town is rallying against {name}.").replace("{name}", rallyName)));
     card.append(el("p", "rally-boss", (RALLY_TEXT.boss || "The beast: {name}").replace("{name}", rallyName)));
     if (rallyHealth != null) {
@@ -8829,8 +8837,9 @@ function finderOpen(r) {
     }
     if (RALLY_TEXT.reward_note) card.append(el("p", "note rally-reward", RALLY_TEXT.reward_note));
     // Won/lost summary
-    if (rallyStatus === "won" && RALLY_TEXT.won_line) card.append(el("p", "rally-won", RALLY_TEXT.won_line.replace("{name}", rallyName)));
-    if (rallyStatus === "lost" && RALLY_TEXT.lost_line) card.append(el("p", "rally-lost", RALLY_TEXT.lost_line.replace("{name}", rallyName)));
+    if (rallyStatus === "won") { var wIco = rallyIcon("won"); if (wIco) card.append(wIco); if (RALLY_TEXT.won_line) card.append(el("p", "rally-won", RALLY_TEXT.won_line.replace("{name}", rallyName))); }
+    if (rallyStatus === "lost") { var lIco = rallyIcon("lost"); if (lIco) card.append(lIco); if (RALLY_TEXT.lost_line) card.append(el("p", "rally-lost", RALLY_TEXT.lost_line.replace("{name}", rallyName))); }
+    if (rallyStatus === "lapsed") { var laIco = rallyIcon("lapsed"); if (laIco) card.append(laIco); }
     rallyRoot.append(card);
     // H142: count badge — show rally_count when rally is open
     { const nb = $("nRally"); if (nb) nb.textContent = (rallyStatus === "open" && rallied) ? rallied : ""; }

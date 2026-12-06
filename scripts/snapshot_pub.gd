@@ -514,6 +514,11 @@ func _town_block(e: Economy) -> Dictionary:
     var out := {"name": e.town_name, "level": e.town_level, "souls": e.population(),
         "day": e.day, "treasury": e.treasury, "renown": e.renown,
         "next_level_at": e.next_level_at(), "score": e.town_score()}
+    # D-TL150: how much gold the treasury still needs for the next tier
+    var ntgn := 0
+    if e.town_level < Economy.UPGRADE_COSTS.size():
+        ntgn = maxi(0, int(Economy.UPGRADE_COSTS[e.town_level]) - int(e.treasury))
+    out["next_tier_gold_needed"] = ntgn
     # D19b additions, all additive (payload v stays 1; the hub ignores what it
     # does not know): the hub only gets a number that is real.
     var rd = town.get("raids") if town else null

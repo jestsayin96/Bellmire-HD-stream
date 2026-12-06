@@ -14,7 +14,7 @@ const BASE_PRICE := {"food": 4.0, "wood": 5.0, "stone": 7.0,
 var stock := {"food": 60.0, "wood": 40.0, "stone": 25.0,
               "ore": 18.0, "gear": 6.0, "potion": 5.0}
 var demand := {}
-var treasury := 400
+var treasury := 0
 var town: Node3D
 var _beat := {}            # townsfolk -> seconds to next produce
 var _chatter := 15.0
@@ -89,6 +89,12 @@ const TOWN_LEVELS := [
     {"at": 960,  "name": "a walled town"},
     {"at": 1140, "name": "a city in all but charter"},
 ]
+## D-TL150: gold gate for tier upgrades per docs/TOWN_ECONOMY.md.
+## UPGRADE_COSTS[i] is the treasury cost to reach tier (i+1).
+## Index-aligned with TOWN_LEVELS. A tier rise now requires
+## BOTH score >= threshold AND treasury >= cost.
+const UPGRADE_COSTS := [0, 500, 1500, 3500, 7500, 15000, 30000, 60000,
+                        110000, 200000, 350000, 600000]
 var renown := 0
 var day := 1
 var clock := 0.30                # 0..1 through the day; start at dawn (old sim)
@@ -100,7 +106,7 @@ func is_night() -> bool:
     var h := hour()
     return h < 6.0 or h > 18.5
 var town_level := 1
-var town_name := "a crossing"
+var town_name := "Bellmire"
 # D32: the content writer's crier lines for reaching a tier (growth_tiers.tiers)
 var _gt_lore: Array = []
 var _gt_loaded := false
@@ -159,7 +165,21 @@ func _crier_for(level: int) -> String:
     return ""
 
 func check_town_level(founding := false) -> int:
-    var want := level_for(town_score())
+    var score_want := level_for(town_score())
+    # D-TL150: gold-gated upgrade per docs/TOWN_ECONOMY.md. A tier rise
+    # requires treasury >= UPGRADE_COSTS[tier]. Score can still demote
+    # (pop/renown loss). Treasury does NOT prevent demotion. Founding
+    # bypasses the gold gate.
+    var want := score_want
+    if not founding and score_want > town_level:
+        want = town_level
+        for next_lv in range(town_level + 1, score_want + 1):
+            var ci := next_lv - 1
+            if ci < UPGRADE_COSTS.size() and treasury >= UPGRADE_COSTS[ci]:
+                treasury -= UPGRADE_COSTS[ci]
+                want = next_lv
+            else:
+                break
     if want == town_level and not founding:
         return 0
     var was := town_level
@@ -192,7 +212,10 @@ func check_town_level(founding := false) -> int:
             if c != "":
                 feed.append(c)
             else:
-                feed.append("Bellmire grows into %s.  (town level %d)" % [town_name, town_level])
+                var _cost_line := ""
+                if l - 1 < UPGRADE_COSTS.size() and UPGRADE_COSTS[l - 1] > 0:
+                    _cost_line = " \u2014 the treasury paid %d gold" % UPGRADE_COSTS[l - 1]
+                feed.append("Bellmire grows into %s%s.  (town level %d)" % [town_name, _cost_line, town_level])
             _tag("growth")
         # D63.6: the town growing a level is a reason for a festival
         if town.has_method("start_festival"):

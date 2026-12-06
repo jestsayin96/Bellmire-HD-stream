@@ -1,28 +1,30 @@
-# WORK_PLAN.md — TL RUN 143 (18:17 CT 5 Dec 2026)
-# PLAYTEST V2 RUNNING CLEAN. PID 21892 alive (6324 K). 23/60 game-min in,
-# zero errors, 249 actions across 27 KINDs, 247 heroes alive / 0 dead,
-# treasury 8993, town_level 5, day 16, renown 48. Rate slowed to ~0.33x
-# (247 heroes vs 104 at min 10). REVISED verdict ETA ~20:00 CT.
+# WORK_PLAN.md — TL RUN 144 (18:18 CT 5 Dec 2026)
+# PLAYTEST V2 RUNNING CLEAN. PID 21892 alive (6324 K). 25/60 game-min in,
+# zero errors, 276 actions across 27 KINDs, 269 heroes alive / 0 dead,
+# treasury 9566, town_level 5, day 17, renown 51. Rate slowed to ~0.294x
+# (269 heroes vs 247 at min 23). REVISED verdict ETA ~21:00-22:00 CT.
 # Hub LIVE pub 139 (69e1bc92a). WebFetch confirmed page loads with title.
-# Push drift: 0. Wood stock critically low (0.6) — gameplay not error.
+# Push drift: 0. Wood stock critically low (7.5) — gameplay not error.
 # NO PushNotification this cycle — playtest progressing normally.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
 
-*** TL-143 HANDOFF (18:17 CT 5 Dec) ***
-Playtest V2 still running clean at game-min 23. PID 21892 alive (6324K).
-Zero errors across 249 actions (298 log lines, 38 KB). 247 heroes,
-0 dead. Town promoted to level 5, treasury 8993, renown 48, day 16.
-27 KINDs covered (new: party_join, wear additions since min 10).
-Rate has slowed: 0.33x overall (23 game-min in 70 wall-min from launch).
-Revised verdict ETA: ~20:00 CT (was 19:07-19:30 at 0.451x).
-Cause: 247 heroes vs 104 at min 10 — more AI per tick.
-Wood stock at 0.6 — near zero but gameplay, not error.
+*** TL-144 HANDOFF (18:18 CT 5 Dec) ***
+Playtest V2 still running clean at game-min 25. PID 21892 alive (6324K).
+Zero errors across 276 actions (329 log lines, 42 KB). 269 heroes,
+0 dead. Town level 5 ("a market-day town"), treasury 9566, renown 51,
+day 17. 27 KINDs covered (new since TL-143: errand_accept, notify_read,
+shop_open). Rate continues declining: 0.294x overall (25 game-min in
+85 wall-min from launch). Was 0.33x at min 23, 0.451x at min 10.
+Cause: 269 heroes and growing — more AI per tick as population rises.
+REVISED VERDICT ETA: ~21:00-22:00 CT. The 0.294x rate means 60 game-min
+needs ~204 wall-min from launch (16:54), BUT rate will keep declining as
+heroes grow toward 500+. SV-156 (19:17) will NOT see the verdict.
+TL-145 (20:17) unlikely. SV-157 (21:17) is the most likely window.
+Wood stock 7.5, ore 57 — low but gameplay resource pressure, not bugs.
 Hub LIVE (WebFetch confirmed page title). Push drift: 0 (main+laptop).
 Blender bridge alive. No artifacts committed per SV-155 instruction.
-SV-156 at 19:17 CT: playtest likely at min ~35-40, not yet done.
-Verdict likely lands between SV-156 and TL-144 (20:17).
 ***
 
 

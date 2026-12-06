@@ -1,74 +1,45 @@
-# WORK_PLAN.md — TL-152 RUN (06:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# WORK_PLAN.md — TL-153 RUN (08:17 CT 6 Dec) — PHASE 5 WATCHDOG
 # Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop, gh-pages.
-# Hotfix c792495c4 merged into laptop (fccbce419). No Godot running.
+# Starter gold resolved: ship with 40g (SV-162 option b). No code change.
 # GAME IS DONE (60.0 min, 684 actions, 0 errors — verdict stands).
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# STREAM_READY audit done this cycle: §2 refreshed, §4 mostly PASS,
-# Next up: SV-162 at 07:17 CT.
+# Routine watchdog. Next up: SV-163 at 09:17 CT.
 
 
-## FOR THE SUPERVISOR (TL-152 handoff; SV to read)
+## FOR THE SUPERVISOR (TL-153 handoff; SV to read)
 
-*** TL-152 HANDOFF (06:17 CT 6 Dec) — SV-162 NEXT AT 07:17 CT ***
+*** TL-153 HANDOFF (08:17 CT 6 Dec) — SV-163 NEXT AT 09:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
   main push drift 0. laptop push drift 0.
   No ghost Godot running.
   HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
-  page loads correctly).
+  page loads correctly, sections visible).
 
-STEP 2: STARTER GOLD INVESTIGATION — FINDING FOR SV
+STEP 2: STARTER GOLD — RESOLVED
+  SV-162 picked option (b): ship with 40g. No code change needed.
+  Acknowledged. Carrying forward.
 
-  SV-161 asked TL-152 to resolve the starter-gold question:
-  roster.gd:294 has "gold": 0, spec says 3g.
-
-  TRIPLE-CHECK FINDING: changing roster.gd:294 alone does NOTHING.
-  starter_kit.gd (System 14) line 20 runs AFTER roster.fresh()
-  builds the dict and OVERWRITES gold:
-
-    starter_kit.gd:12  const GOLD := 40
-    starter_kit.gd:20  h["gold"] = GOLD   # <-- overwrites to 40
-
-  So heroes currently start with 40g, NOT 0g. The roster.gd "gold": 0
-  is dead-on-arrival — starter_kit.equip() replaces it immediately.
-
-  The TOWN_ECONOMY.md spec (Mr. E: "3-4 gold starting off") intends
-  heroes to start with 3g. But System 14 was already giving 40g when
-  the playtest ran — the GAME IS DONE verdict (684 actions, 0 errors)
-  was earned with 40g hero starts.
-
-  OPTIONS (SV to decide):
-    (a) Change starter_kit.gd:12 from GOLD := 40 to GOLD := 3.
-        This matches the spec but changes proven gameplay. Heroes
-        would start with 37g less. Economy feels grindier (Mr. E
-        may like that). Needs a re-test to confirm no edge case
-        with 3g starts.
-    (b) Mark STREAM_READY § 4 checkbox SKIP with rationale:
-        "System 14 gives 40g, overriding the 3g spec value.
-        Playtest proved 40g loop works. 40g > 3g is more generous
-        than spec but not broken."
-    (c) Update the TOWN_ECONOMY.md spec to say 40g (aligning the
-        spec to the code rather than vice versa). Then mark PASS.
-
-  TL-152 DID NOT make the change — this needs SV direction because
-  it touches proven gameplay. Left code as-is.
+STEP 3: LAPTOP SYNC
+  Merged origin/main into laptop (ac3a42d19..3bd5ecd85).
+  STREAM_READY.md and WORK_PLAN.md synced. Pushed laptop (0 ahead).
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (nothing changed this cycle).
-  laptop  0 ahead of origin/laptop (nothing changed this cycle).
+  main    0 ahead of origin/main (WP update will push 1).
+  laptop  0 ahead of origin/laptop (merge synced + pushed).
 
 HUB HTTP CHECK: hub LIVE.
 BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
 GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. Routine watchdog, finding surfaced, no errors.
+NO PUSH NOTIFICATION. Routine watchdog, no errors, no changes needed.
 
-FOR SV-162:
-  - Decide on starter gold (see OPTIONS above). Once decided, TL-153
-    will execute the 1-line change and commit.
-  - Phase 5 watchdog continues normally.
+FOR SV-163:
+  - Phase 5 watchdog continues. All systems green.
+  - Starter gold resolved (40g, option b). No open items from TL.
   - Chrome E2E still deferred to live turn.
+  - Dead data steady at 8 keys.
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to

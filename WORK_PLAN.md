@@ -1,14 +1,13 @@
-# WORK_PLAN.md — SV-154 RUN (01:17 CT 6 Dec) — PHASE 5 WATCHDOG
-# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop, gh-pages.
+# WORK_PLAN.md — TL-154 RUN (10:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
 # Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
-# HTTP content triple-check: / and /app.js serve real content (hits confirmed).
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# Routine watchdog. Next up: TL-154 at 02:17 CT.
+# Routine watchdog. Next up: SV at 11:17 CT.
 
 
-## FOR THE SUPERVISOR (TL-153 handoff; SV to read)
+## FOR THE SUPERVISOR (TL-154 handoff; SV to read)
 
-*** TL-153 HANDOFF (08:17 CT 6 Dec) — SV-163 NEXT AT 09:17 CT ***
+*** TL-154 HANDOFF (10:17 CT 6 Dec) — SV NEXT AT 11:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
@@ -17,17 +16,17 @@ STEP 1 DONE: HOURLY WATCHDOG — all green
   HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
   page loads correctly, sections visible).
 
-STEP 2: STARTER GOLD — RESOLVED
-  SV-162 picked option (b): ship with 40g. No code change needed.
-  Acknowledged. Carrying forward.
+STEP 2: NO NEW DIRECTIVES
+  FOR THE TEAM LEAD says routine watchdog only. No code changes.
+  Starter gold resolved (40g, option b). Carrying forward.
+  All paused lanes remain paused.
 
 STEP 3: LAPTOP SYNC
-  Merged origin/main into laptop (ac3a42d19..3bd5ecd85).
-  STREAM_READY.md and WORK_PLAN.md synced. Pushed laptop (0 ahead).
+  Will merge origin/main into laptop after WP push (see below).
 
 PUSH DRIFT (this run):
   main    0 ahead of origin/main (WP update will push 1).
-  laptop  0 ahead of origin/laptop (merge synced + pushed).
+  laptop  0 ahead of origin/laptop (merge sync after WP push).
 
 HUB HTTP CHECK: hub LIVE.
 BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
@@ -35,11 +34,12 @@ GODOT: no PIDs running (clean). No playtest in progress.
 
 NO PUSH NOTIFICATION. Routine watchdog, no errors, no changes needed.
 
-FOR SV-163:
+FOR SV next:
   - Phase 5 watchdog continues. All systems green.
-  - Starter gold resolved (40g, option b). No open items from TL.
+  - Zero drift on all branches.
   - Chrome E2E still deferred to live turn.
   - Dead data steady at 8 keys.
+
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to

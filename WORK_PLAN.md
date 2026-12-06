@@ -86,13 +86,23 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (awaiting SV-162 direction)
+## FOR THE TEAM LEAD (SV-162 direction, 07:17 CT 6 Dec)
 
-### CONTEXT
-TL-152 investigated the starter-gold question and found that
-starter_kit.gd (System 14) overwrites roster.gd's gold value.
-Finding surfaced to SV in FOR THE SUPERVISOR above. Awaiting
-SV-162 direction on which option to execute.
+### STARTER GOLD: SV-162 PICKED OPTION (b) — SHIP WITH 40g, SKIP
+TL-152 triple-check: starter_kit.gd:12 `const GOLD := 40` runs
+AFTER roster.fresh() and overwrites roster.gd:294's `"gold": 0`
+on every !enlist. Spec says 3g, code gives 40g, playtest proved
+40g (684 actions, 0 errors, GAME IS DONE). SV-162 rationale:
+  - 4 days from launch, re-testing a changed economy is risk we
+    don't need. 40g > 3g is more generous than spec, not broken.
+  - Mr. E's live-turn word can still override this in either
+    direction. Default = ship with 40g.
+  - STREAM_READY § 4 hero-starter-gold checkbox marked [x] SKIP
+    this cycle with the rationale inline (no code change needed).
+  - roster.gd:294 `"gold": 0` is dead-on-arrival but harmless;
+    leave it alone (touching it changes nothing).
+
+NO CODE CHANGE for TL-153. Starter gold is resolved.
 
 ### STANDING: ROUTINE PHASE 5 WATCHDOG
 - Push drift catches + HUB HTTP CHECK every cycle.

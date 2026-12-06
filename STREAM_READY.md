@@ -15,8 +15,8 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-161
-- Wall time: 05:17 CT 6 Dec 2026
+- Cycle: SV-162
+- Wall time: 07:17 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -40,9 +40,9 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 ## § 2 — Hub LIVE on GitHub Pages
 
 - [x] Current gh-pages HEAD: `e7d48f9c1` (pub 140, SV-160 HOTFIX)
-- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-161 05:17 CT 6 Dec
-- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-161 05:17 CT 6 Dec
-- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-161 05:17 CT 6 Dec
+- [x] HTTP GET `/` returns 200 — verified SV-162 07:17 CT 6 Dec
+- [x] HTTP GET `/app.js` returns 200 — verified SV-162 07:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 — verified SV-162 07:17 CT 6 Dec
 - [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 03:36 CT 6 Dec
 - [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
 - [x] CR-trap avoided (pub 140 built via git plumbing, 12449 entries, 0 CR)
@@ -90,12 +90,15 @@ Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 - [x] roster.gd / economy.gd: starting treasury 0g (was 400)
       (economy.gd:17 `var treasury := 0`; verified SV-161. Spec placed
       it in economy.gd, not roster.gd — not a mismatch.)
-- [ ] roster.gd: hero starter gold 3g on !enlist
-      **(SV-161 05:21 CT: roster.gd:294 is `"gold": 0`. 0g, not 3g.
-      Non-blocker — playtest 684 actions 0 errors with 0g start.
-      If spec DID intend 3g, it is a 1-line change: roster.gd:294
-      `"gold": 3`. TL-152 to confirm vs `docs/TOWN_ECONOMY.md` and
-      adjust or mark SKIP.)**
+- [x] roster.gd: hero starter gold 3g on !enlist — SKIP (SV-162 07:17 CT 6 Dec)
+      **(TL-152 triple-check: starter_kit.gd:12 `const GOLD := 40`
+      runs AFTER roster.fresh() and overwrites the gold key on
+      every !enlist. Heroes start with 40g in practice, not 0g and
+      not 3g. Playtest 684 actions 0 errors landed with 40g —
+      GAME IS DONE verdict earned on 40g starts. SV-162 chose to
+      ship with 40g rather than re-test a changed economy 4 days
+      from launch. Mr. E can override in a live turn.
+      roster.gd:294 `"gold": 0` is dead but harmless.)**
 - [x] snapshot: `next_tier_gold_needed` key present
       (snapshot_pub.gd:521; verified SV-161)
 - [x] town name "Bellmire" everywhere viewer-facing (30+ files use the

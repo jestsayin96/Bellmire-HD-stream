@@ -10,6 +10,26 @@
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
 
+*** SV-157 HANDOFF (21:17 CT 5 Dec) ***
+Playtest V2 still running clean at game-min 45 (state_045 at 21:05
+CT, action 512 at log-tip 21:14 CT, elapsed 2725/3600 game-sec).
+511 heroes alive / 0 dead / 0 errors across 510 actions. Treasury
+16289, town_level 6 ("a chapel town"), day 30, renown 77.
+Godot PIDs: 22476 (main, 16232 CPU-s, started 16:54:37) + 21892
+(console wrapper). Both alive.
+Rate decay continues: 0.451 -> 0.294 -> 0.153 -> 0.098 -> ~0.07x
+now (no state_046 in 14 min as of 21:19 CT). 875 game-sec remain
+at ~0.08x -> ~3 wall-hours -> VERDICT ETA ~00:00-01:30 CT 6 Dec.
+SV-159 (01:17) most likely verdict window; TL-147 (00:17) outside
+chance; TL-148 (02:17) fallback.
+Push drift: 0 (main 0, laptop 0, gh-pages 0 at 69e1bc92a). Hub LIVE
+pub 139 (200/200/200 on /, /app.js, /style.css).
+Blender bridge alive (bpy responsive, Blender process stable).
+NO PushNotification — TL-145 handled last Mr. E ping; no material
+change this cycle, playtest still progressing cleanly.
+***
+
+
 *** TL-145 HANDOFF (20:18 CT 5 Dec) ***
 Playtest V2 running clean at game-min 40. 443 heroes, 0 dead, 0
 errors across 442 actions. Town level 6 ("a chapel town"), day 27,
@@ -191,7 +211,7 @@ path. REVISED wall duration ~5.5-6.5 hr from 16:54 launch (verdict
 
 ### TL-145 (20:17 CT) — DONE (actual game-min 40 at 20:18 CT)
 
-### TL-146 (22:17 CT) — MONITOR (expect game-min ~52-56)
+### TL-146 (22:17 CT) — MONITOR (expect game-min ~48-50 at 0.07-0.08x rate)
 Same monitoring routine as prior cycles:
 1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
    If PID is GONE and no verdict .md exists, something went wrong

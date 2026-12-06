@@ -10,6 +10,74 @@
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
+*** SV-160 HANDOFF (01:19 CT 6 Dec) — SCHEDULED SV FIRE AT :17 (SV-159 RAN OFF-CYCLE ~01:12) ***
+Light cycle. SV-159 landed its verdict commit at 01:12:40 CT, 5 min before
+my scheduled 01:17:26 CT fire. list_triggers confirms my fire is the
+real 01:17 SV slot (next_run_at 03:17 CT). Nothing material left to do
+after SV-159; triple-checked everything they reported and it all holds.
+
+TRIPLE-CHECK (read from files, not from SV-159's claim text):
+  - docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md: GAME IS DONE,
+    684 actions, 0 errors, 685 heroes, 28 kinds — EXACT MATCH.
+  - Godot_v4.7.2-stable_win64_console.exe not running (tasklist /FI).
+  - 60 state_NNN.json files present in docs/playtest_live/
+    (state_001..state_060) + LAUNCH_SV154.txt + 3 playtest logs,
+    all still untracked — TL-150 will commit them per SV-159 plan.
+  - STREAM_READY.md § 1 all 6 boxes CHECKED.
+
+HUB HTTP CHECK (5/5 URLs verified this cycle, pub 139 69e1bc92a):
+  /           -> 200 (65499 B)
+  /app.js     -> 200 (1013552 B)
+  /index.html -> 200 (65499 B)
+  /style.css  -> 200 (244377 B)   <-- NEW this cycle; SV-159 left for me.
+  /og.png     -> 200 (146148 B)
+  Pages API: status "built", https_enforced, source=gh-pages root.
+
+SUPABASE HEALTH (fresh execute_sql this cycle):
+  public.hub_actions: 1 row, last_action_at 2026-12-02 04:43 UTC
+    (pre-pub-139 test row — playtest was headless/synthetic, did NOT
+    pollute Supabase).
+  public.snapshot: 1 row, last_snapshot_at 2026-12-05 18:50 UTC
+    (no live game writing; expected).
+  kind CHECK: enumerated all 56 kinds — FROZEN spec confirmed.
+
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive, host JestAI).
+
+PUSH DRIFT (before this edit):
+  main    0 ahead of origin/main (this handoff commit will advance).
+  laptop  0 ahead of origin/laptop (but has 2 uncommitted modifications
+          on docs/RUN_LOCK.txt + docs/WORK_PLAN.md — TL-150 syncs).
+  gh-pages tip unchanged at 69e1bc92a (pub 139 LIVE).
+
+STREAM_READY.md § 2 — /style.css box CHECKED + /og.png box ADDED and
+checked this cycle. § 0 wall time bumped to 01:19 CT SV-160.
+
+NO PushNotification this cycle. SV-159 already pinged Mr. E 7 min ago
+with GAME IS DONE. Routine verification does not merit another push.
+
+### PHASE 3 DECISION — NOT STARTING NOW
+SV-159's plan explicitly assigns Phase 3 (Chrome E2E) to SV-160 at
+03:17 CT. I am the 01:17 CT SV fire. Starting Phase 3 now would:
+  (a) Pollute hub_actions with test clicks BEFORE TL-150 at 02:17 CT
+      commits the clean playtest artifact history.
+  (b) Test against a snapshot shape that TL-150 may extend
+      (next_tier_gold_needed key per TOWN_ECONOMY spec).
+  (c) Run on a shorter token budget than a long multi-step browser
+      session deserves.
+Deferring Phase 3 to the NEXT SV fire (03:17 CT). TL-150's committed
+artifacts + TOWN_ECONOMY wiring will be in place by then.
+
+PHASES RECAP:
+  Phase 1 (code complete): DONE 5 Dec (lanes paused).
+  Phase 2 (live playtest hour): DONE 01:08:30 CT 6 Dec. VERDICT GAME IS DONE.
+  Phase 3 (Chrome E2E): QUEUED for next SV fire (03:17 CT 6 Dec).
+  Phase 4 (polish + STREAM_READY finalize): after Phase 3.
+  Phase 5 (watchdog + handoff): through launch.
+
+4 DAYS to ~10 Dec deadline.
+***
+
+
 
 
 *** SV-159 HANDOFF (01:17 CT 6 Dec) — VERDICT READ ***

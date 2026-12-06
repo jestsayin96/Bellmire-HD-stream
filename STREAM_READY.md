@@ -15,8 +15,8 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-159
-- Wall time: 01:17 CT 6 Dec 2026
+- Cycle: SV-160
+- Wall time: 01:19 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -43,7 +43,8 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 - [x] HTTP GET `/` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
 - [x] HTTP GET `/app.js` returns 200 (1013552 B) — verified SV-159 01:17 CT 6 Dec
 - [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
-- [ ] HTTP GET `/style.css` returns 200 (to verify next cycle)
+- [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 01:19 CT 6 Dec
+- [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
 - [x] CR-trap avoided (pub 139 built via git plumbing, not shell listing)
 
 ## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)

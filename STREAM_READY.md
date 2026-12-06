@@ -15,30 +15,36 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-158
-- Wall time: 23:17 CT 5 Dec 2026
-- Days to ~10 Dec deadline: 5
+- Cycle: SV-160
+- Wall time: 01:19 CT 6 Dec 2026
+- Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
 
-- [ ] 60 game-min playtest completed. Verdict file:
+- [x] 60 game-min playtest completed. Verdict file:
       `docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md`
-- [ ] Verdict: GAME IS DONE | GAME BROKE | (not yet)
-- [ ] Hero count at end: ___ alive / ___ dead
-- [ ] Error lines in log: ___ (expected 0)
-- [ ] Actions executed: ___
-- [ ] Final state: day ___, town_level ___, renown ___, treasury ___
+- [x] Verdict: **GAME IS DONE** (dropped 01:08:30 CT 6 Dec, both Godot PIDs 21892 + 22476 exited cleanly)
+- [x] Hero count at end: 685 alive / 0 dead
+- [x] Error lines in log: 0 (no SCRIPT ERROR / PARSE ERROR / Traceback / assertion / USER ERROR / ERR_ / Exception)
+- [x] Actions executed: 684
+- [x] Final state: day 40, town_level 7 ("a crafters' row"), renown 98, treasury 21674
 
-**As of SV-158:** at game-min 54/60, 609 heroes, 0 dead, 0 errors
-across 613 actions. 360 game-sec remain. Verdict ETA 00:00-01:00 CT
-6 Dec (TL-147 window).
+**As of SV-159 (01:17 CT 6 Dec):** VERDICT LANDED. 60.0 min clean, 684
+actions across 28 KINDs (enlist 114, hero 108, buy 86, wear 56,
+respec 41, dye 35, specialize 29, party 48, errand 17, scout 16,
+quest 16, bank 15, shadow_job 9, rally_join 8, bounty 7, train+lesson
+14, room_rent 7, retreat 6, shop_open 6, sell 5, bet_place 4, reroll 4,
+craft 4, notify_read 8, checkin 6). Mr. E notified. TL-150 to commit
+artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 
 ## § 2 — Hub LIVE on GitHub Pages
 
 - [x] Current gh-pages HEAD: `69e1bc92a` (pub 139)
-- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-158 23:17 CT
-- [x] HTTP GET `/app.js` returns 200 (1013552 B) — verified SV-158
-- [ ] HTTP GET `/style.css` returns 200 (to verify next cycle)
+- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/app.js` returns 200 (1013552 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 01:19 CT 6 Dec
+- [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
 - [x] CR-trap avoided (pub 139 built via git plumbing, not shell listing)
 
 ## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)

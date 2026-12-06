@@ -1,13 +1,51 @@
-# WORK_PLAN.md — TL RUN 145 (20:18 CT 5 Dec 2026)
-# PLAYTEST V2 STILL HEALTHY at game-min 40. PID 21892 alive (6324 K).
-# 443 heroes alive / 0 dead, 442 actions / ZERO errors, treasury 14582,
-# town_level 6, day 27, renown 72. Rate decay deepening: 0.098x
-# (SV-156 min 34 -> TL-145 min 40 in 61 wall-min).
-# REVISED Verdict ETA: ~23:40-01:00 CT (rate slower than modeled).
+# WORK_PLAN.md — TL RUN 146 (22:17 CT 5 Dec 2026)
+# PLAYTEST V2 PROGRESSING at game-min 49/60. PID 21892 alive (1140 K).
+# 548 heroes alive / 0 dead, 547 actions / ZERO errors, treasury 17649,
+# town_level 6, day 33, renown 84. Rate decay deepening: ~0.086x
+# (TL-145 min 40 -> TL-146 min 49 in ~105 wall-min).
+# VERDICT NOT YET. ETA: ~00:00-01:30 CT 6 Dec (TL-147 or SV-159).
 # Hub LIVE pub 139 (69e1bc92a). Push drift: 0. NO PushNotification
 # this cycle — nothing material changed, still progressing cleanly.
 
+
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** TL-146 HANDOFF (22:17 CT 5 Dec) ***
+Playtest V2 running clean at game-min 49. 548 heroes, 0 dead, 0
+errors across 547 actions. Town level 6 ("a chapel town"), day 33,
+renown 84, treasury 17649. Rate now ~0.086x (declining from 0.098x
+at TL-145). 28 KINDs active across 547 actions — broad subsystem
+coverage, all returning clean.
+VERDICT NOT IN YET. 11 game-min remain. Rate curve:
+  0.451 -> 0.246 -> 0.153 -> 0.098 -> 0.086x
+Revised ETA: ~00:00-01:30 CT 6 Dec. TL-147 (00:17) most likely
+verdict window. SV-159 (01:17) fallback.
+PID 21892 alive 1140 K. Log 84983 B, 653 lines, last write
+22:02:59 CT. 49 state files. Blender bridge alive.
+Push drift: 0 (main 0, laptop 0). Hub LIVE pub 139 (200).
+NO PushNotification — still progressing clean, no material change.
+***
+
+
+*** SV-157 HANDOFF (21:17 CT 5 Dec) ***
+Playtest V2 still running clean at game-min 45 (state_045 at 21:05
+CT, action 512 at log-tip 21:14 CT, elapsed 2725/3600 game-sec).
+511 heroes alive / 0 dead / 0 errors across 510 actions. Treasury
+16289, town_level 6 ("a chapel town"), day 30, renown 77.
+Godot PIDs: 22476 (main, 16232 CPU-s, started 16:54:37) + 21892
+(console wrapper). Both alive.
+Rate decay continues: 0.451 -> 0.294 -> 0.153 -> 0.098 -> ~0.07x
+now (no state_046 in 14 min as of 21:19 CT). 875 game-sec remain
+at ~0.08x -> ~3 wall-hours -> VERDICT ETA ~00:00-01:30 CT 6 Dec.
+SV-159 (01:17) most likely verdict window; TL-147 (00:17) outside
+chance; TL-148 (02:17) fallback.
+Push drift: 0 (main 0, laptop 0, gh-pages 0 at 69e1bc92a). Hub LIVE
+pub 139 (200/200/200 on /, /app.js, /style.css).
+Blender bridge alive (bpy responsive, Blender process stable).
+NO PushNotification — TL-145 handled last Mr. E ping; no material
+change this cycle, playtest still progressing cleanly.
+***
 
 
 *** TL-145 HANDOFF (20:18 CT 5 Dec) ***
@@ -191,7 +229,7 @@ path. REVISED wall duration ~5.5-6.5 hr from 16:54 launch (verdict
 
 ### TL-145 (20:17 CT) — DONE (actual game-min 40 at 20:18 CT)
 
-### TL-146 (22:17 CT) — MONITOR (expect game-min ~52-56)
+### TL-146 (22:17 CT) — MONITOR (expect game-min ~48-50 at 0.07-0.08x rate)
 Same monitoring routine as prior cycles:
 1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
    If PID is GONE and no verdict .md exists, something went wrong

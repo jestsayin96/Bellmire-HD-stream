@@ -15,8 +15,8 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-164
-- Wall time: 13:17 CT 6 Dec 2026
+- Cycle: SV-164 (cont. 14:15 CT)
+- Wall time: 14:15 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -57,28 +57,45 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 
 ## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)
 
-- [ ] Launched Chrome against https://jestsayin96.github.io/Bellmire-HD-stream/
-- [ ] Signed in with Twitch (confidential app qofa1q25xnijkt747ijwwpk3bu78bx)
-- [ ] Verified representative click across 50 KINDs:
-  - [ ] Enlist
-  - [ ] Hero
-  - [ ] Buy
-  - [ ] Wear
-  - [ ] Specialize
-  - [ ] Party Join
-  - [ ] Quest Accept
-  - [ ] Bank Deposit
-  - [ ] Rally Join
-  - [ ] Bet Place
-  - [ ] Retreat
-- [ ] For each: click → hub_actions row → snapshot update → engine chat_line
-- [ ] Documented in `docs/HUB_E2E_VERDICT.md`
+### Part A — Walkthrough + OAuth round-trip (SV-164 cont., live turn w/ BellmireBro)
+- [x] Launched Chrome against https://jestsayin96.github.io/Bellmire-HD-stream/
+      (served app.js?v=76, pub 141 cbf5ef51f)
+- [x] Walked all 48 top-level `data-tab` entries programmatically
+      (full list in `docs/HUB_WALKTHROUGH_VERDICT.md`). ZERO JS errors
+      across all 48 tabs (console.error + window.onerror +
+      unhandledrejection hooked). ZERO blank tabs (min body 289,898 B,
+      max 452,186 B).
+- [x] Signed in with Twitch as BellmireBro (confidential app
+      qofa1q25xnijkt747ijwwpk3bu78bx). OAuth auto-approved from
+      existing cookie; header shows `bellmirebro` + `Sign Out` +
+      auto-routes to My Room.
+- [x] Signed out cleanly. Header returned to `Sign In`; My Room
+      shows the signed-out `Log in with Twitch` card.
+- [x] Documented in `docs/HUB_WALKTHROUGH_VERDICT.md`.
 
-**SV-161 NOTE (05:21 CT 6 Dec):** Phase 3 Chrome E2E deferred to a
-LIVE turn when Mr. E can approve Twitch OAuth flow if session not
-cached in his real Chrome. Scheduled runs should NOT touch his
-Twitch account unprompted. Pre-flight already passed via built-in
-browser (SV-160 03:36 CT console == 0 errors).
+### Part B — hub_action post-back → engine chat_line (deferred)
+- [ ] Click a hub button -> row in `public.hub_actions` -> engine
+      read -> `chat_line` posted. Baseline: 0 rows in last 2 hours
+      (SV-164 cont. 14:15 CT), table is clean going into launch week.
+- [ ] Representative KIND coverage (enlist, buy, wear, specialize,
+      rally_join, bet_place, retreat, bank, scout, craft, train, …).
+- [ ] Documented in `docs/HUB_E2E_VERDICT.md`.
+
+**Part B route:** TL's C2 debug verbs (`!testaction <kind>`,
+`!testrally`, `!testbot`, commit 22469335e, owner-gated for
+jestsayin96) already exercise the DOWNSTREAM half of this pipeline
+without needing a hub click. The UPSTREAM half (hub button -> row)
+will be proven on stream day by Mr. E tapping any hub button and
+watching Supabase, or synthetically by TL's C1 harness once SV
+lands `docs/HUB_E2E_SPEC.md`.
+
+**Why Part B was NOT done in SV-164 cont.:** engine is cold (no
+Godot PIDs). Any inserted row would queue for the next engine
+start and create unwanted BellmireBro state (the bot does not play).
+Walking the hub as BellmireBro to verify OAuth is safe because
+sign-in alone writes no hub_actions row; clicking any ACTION button
+would. The OAuth test is the valuable thing D1-D4 of Mr. E's
+checklist was waiting on — now done.
 
 ## § 4 — TOWN_ECONOMY wiring (gold-gated tier upgrades)
 

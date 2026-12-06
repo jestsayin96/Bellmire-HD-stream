@@ -16,7 +16,7 @@ supervisor repo is `bellmire-sup` (this file lives here).
 ## § 0 — Last updated
 
 - Cycle: SV-160
-- Wall time: 01:19 CT 6 Dec 2026
+- Wall time: 03:38 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -39,13 +39,18 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 
 ## § 2 — Hub LIVE on GitHub Pages
 
-- [x] Current gh-pages HEAD: `69e1bc92a` (pub 139)
-- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
-- [x] HTTP GET `/app.js` returns 200 (1013552 B) — verified SV-159 01:17 CT 6 Dec
-- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
-- [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 01:19 CT 6 Dec
+- [x] Current gh-pages HEAD: `e7d48f9c1` (pub 140, SV-160 HOTFIX)
+- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-160 03:36 CT 6 Dec
+- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-160 03:36 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-160 03:36 CT 6 Dec
+- [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 03:36 CT 6 Dec
 - [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
-- [x] CR-trap avoided (pub 139 built via git plumbing, not shell listing)
+- [x] CR-trap avoided (pub 140 built via git plumbing, 12449 entries, 0 CR)
+- [x] Fresh-tab console shows ZERO JS errors (built-in browser, 03:36 CT)
+- [x] SV-160 hotfix: paintDiceTable ReferenceError (me -> session) at
+      app.js:9855; main c792495c4, hub 1c38b69dc, gh-pages e7d48f9c1.
+      Prior pub 139 (69e1bc92a) silently broke 12 paintXxx fns on every
+      page load — the ReferenceError aborted paint() mid-dispatch.
 
 ## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)
 
@@ -158,3 +163,33 @@ playtest, so the Godot PIDs may be in the bridge's job object. If
 BlenderWatchdog restarts the bridge, check whether Godot survived
 (`tasklist /FI "PID eq 21892"` and `/FI "PID eq 22476"`). If not,
 do NOT auto-relaunch — leave a note for the next SV and wait.
+
+### Hub JS runtime errors (paint() aborts mid-dispatch)
+
+Symptom: hub page loads, some tabs render, but tabs after a
+certain point in `paint()`'s dispatch list render blank. Pattern:
+a ReferenceError inside one paintXxxx throws, killing paint()
+before later paintXxxx calls run.
+
+Detection (safe, read-only):
+1. Built-in browser `preview_start` on the hub.
+2. `read_console_messages` with `onlyErrors: true`.
+3. If the error is in a paintXxxx, read the surrounding lines of
+   app.js on branch `hub` (bellmire-hub worktree) and compare to
+   a sibling paintXxxx's gate pattern (the standard is
+   `!session`, with `who()` for the signed-in name).
+
+Fix path (SV-160 pub 140 pattern):
+1. Edit app.js on hub branch in bellmire-hub worktree.
+2. Commit on hub, push hub.
+3. Cherry-pick onto main from bellmire-sup (hub branch is behind
+   main on WORK_PLAN so --no-ff merge will conflict; cherry-pick
+   isolates the app.js change).
+4. Push main.
+5. Build gh-pages via plumbing from main's tree (CR-trap pattern
+   above). pub N = last gh-pages pub N + 1.
+6. Push gh-pages. Poll `gh api .../pages/builds` until `built`.
+7. Verify: open the hub in a FRESH browser tab (close any cached
+   tab first — index.html references `app.js?v=75` with a static
+   query string, so the browser will reuse its cached copy even
+   after a hard reload of the root). Check console errors == 0.

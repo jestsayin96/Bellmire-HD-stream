@@ -145,7 +145,7 @@ func _log(msg: String) -> void:
 		_log_file.flush()
 
 func _pick_kind() -> String:
-	var r := randi() % _kind_cum[-1]
+	var r: int = randi() % int(_kind_cum[-1])
 	for i in _kind_keys.size():
 		if r < _kind_cum[i]:
 			return _kind_keys[i]
@@ -271,7 +271,7 @@ func _process(dt: float) -> bool:
 		if _boot_frame < 5:
 			return false
 		# Town should be ready now — wire up HubActions
-		_ha = HubActions.new()
+		_ha = load("res://scripts/hub_actions.gd").new()
 		_ha.key_file = "user://_playtest_no_key.json"
 		root.add_child(_ha)
 		_ha.setup(_town)

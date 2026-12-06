@@ -1,0 +1,35 @@
+{
+	"actions_total": 24,
+	"day": 2,
+	"elapsed_s": 120.0,
+	"errors_by_kind": {},
+	"errors_total": 0,
+	"heroes_alive": 25,
+	"heroes_dead": 0,
+	"heroes_total": 25,
+	"kind_counts": {
+		"buy": 6,
+		"checkin": 1,
+		"craft": 1,
+		"dye": 1,
+		"enlist": 1,
+		"hero": 7,
+		"respec": 2,
+		"scout": 1,
+		"train": 1,
+		"wear": 3
+	},
+	"minute": 2,
+	"renown": 0,
+	"stock": {
+		"food": 93.6088235294118,
+		"gear": 20.1411764705882,
+		"ore": 35.2941176470588,
+		"potion": 17.4705882352941,
+		"stone": 72.6470588235295,
+		"wood": 42.029411764706
+	},
+	"town_level": 2,
+	"town_name": "a hamlet",
+	"treasury": 580
+}

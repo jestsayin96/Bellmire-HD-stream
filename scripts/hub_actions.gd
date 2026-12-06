@@ -351,7 +351,7 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("bank"):
         if not town.has_node("Bank"):
             return _v("refused", "The bank is not open yet.")
-        var bk: Bank = town.get_node("Bank")
+        var bk: Node = town.get_node("Bank")
         var br := ""
         if String(tr["bank"]) == "deposit":
             br = bk.deposit(uid, int(tr["amount"]))
@@ -364,7 +364,7 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("inn"):
         if not town.has_node("Inn"):
             return _v("refused", "The inn is not renting rooms yet.")
-        var ik: Inn = town.get_node("Inn")
+        var ik: Node = town.get_node("Inn")
         var ir := ""
         match String(tr["inn"]):
             "rent": ir = ik.rent(uid, String(tr.get("tier", "")))
@@ -378,8 +378,8 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("daily"):
         if not town.has_node("Daily"):
             return _v("refused", "Daily check-in is not available yet.")
-        var dl: Daily = town.get_node("Daily")
-        var dr := dl.checkin(uid)
+        var dl: Node = town.get_node("Daily")
+        var dr: String = dl.checkin(uid)
         if dr == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", dr)
@@ -387,8 +387,8 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("errand"):
         if not town.has_node("Errand"):
             return _v("refused", "The job board is not open yet.")
-        var er: Errand = town.get_node("Errand")
-        var eresult := er.accept(uid, String(tr["errand"]))
+        var er: Node = town.get_node("Errand")
+        var eresult: String = er.accept(uid, String(tr["errand"]))
         if eresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", eresult)

@@ -1,0 +1,117 @@
+[     0.0] PLAYTEST_LIVE_HOUR START at 2026-12-05_22-15-53
+[     0.0] Town.tscn instantiated, waiting for _ready
+[     0.7] BOOT OK — 3975 children, 20 starter heroes, HubActions wired
+[     6.8] ACTION 1 bet_place uid=10001 -> done: Bet failed: no_round
+[    21.1] ACTION 2 enlist uid=10002 -> done: syn_enlist_10002 the human paladin, Unproven, level 1  |  AC 15  HP 90  prof +2  to-hit +5  |  STR 16(+3) DEX 14(+2) CON
+[    26.8] ACTION 3 party_join uid=10003 -> done: qa_friend is not on the roster.
+[    37.9] ACTION 4 errand_accept uid=10004 -> done: That job is not on the board.
+[    43.6] ACTION 5 party_invite uid=10005 -> done: The roster has no qa_friend.
+[    43.6] ACTION 6 respec uid=10006 -> done: syn_respec_10006 needs 200 gold to retrain - you have 40.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stre
+[    57.6] ACTION 7 enlist uid=10007 -> done: syn_enlist_10007 the halfling duelist, Unproven, level 1  |  AC 15  HP 57  prof +2  to-hit +6  |  STR 12(+1) DEX 18(+4) 
+[    57.6] ACTION 8 party_invite uid=10008 -> done: No hero named qa_friend.
+[    60.0] SNAPSHOT min=1 heroes=20 actions=8 errors=0
+[    60.0] SCREENSHOT skipped (headless or no viewport)
+[    71.1] ACTION 9 party_leave uid=10009 -> done: You are not in a party.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[    71.1] ACTION 10 checkin uid=10010 -> done: Checked in! Day 1 streak. +12 gold.
+[    71.1] ACTION 11 errand_accept uid=10011 -> done: That job is not on the board.
+[    78.3] ACTION 12 dye uid=10012 -> done: syn_dye_10012's armour and cloak are dyed red. Haggled 17% off (19).  |  Full sheet: https://jestsayin96.github.io/Bellm
+[    78.3] ACTION 13 specialize uid=10013 -> done: The duelist's roads are Blademaster or Swashbuckler.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[    90.8] ACTION 14 errand_accept uid=10014 -> done: That job is not on the board.
+[    90.8] ACTION 15 party_invite uid=10015 -> done: The roster has no qa_friend.
+[    98.8] ACTION 16 notify_read uid=10016 -> done: No unread notifications.
+[    98.8] ACTION 17 party_leave uid=10017 -> done: You are not in a party.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[   111.1] ACTION 18 sell uid=10018 -> refused: Selling from the inn is not open yet - the counter buys on stream.
+[   117.5] ACTION 19 train uid=10019 -> done: You step down to the practice yard. Godric nods.
+[   117.5] ACTION 20 specialize uid=10020 -> done: The barbarian's roads are Berserker or Chieftain.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[   117.5] ACTION 21 buy uid=10021 -> done: The smith does not make a axe for a knight. Ask for: sword, greatsword, dagger, spear.  |  Full sheet: https://jestsayin
+[   120.0] SNAPSHOT min=2 heroes=22 actions=21 errors=0
+[   120.0] SCREENSHOT skipped (headless or no viewport)
+[   123.9] ACTION 22 wear uid=10022 -> done: No such thing for sale in Bellmire. !help wear lists them.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str
+[   123.9] ACTION 23 enlist uid=10023 -> done: syn_enlist_10023 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   123.9] ACTION 24 dye uid=10024 -> done: syn_dye_10024's armour and cloak are dyed red. A natural 1 - the smith takes offence and charges a tenth over.  |  Full 
+[   135.4] ACTION 25 train uid=10025 -> done: You step down to the practice yard. Godric nods.
+[   142.1] ACTION 26 hero uid=10026 -> done: syn_hero_10026 the dwarf druid, Unproven, level 1  |  AC 10  HP 64  prof +2  to-hit +5  |  STR 7(-2) DEX 9(-1) CON 11(+0
+[   142.1] ACTION 27 dye uid=10027 -> done: syn_dye_10027's armour and cloak are dyed red. Haggled 16% off (18).  |  Full sheet: https://jestsayin96.github.io/Bellm
+[   142.1] ACTION 28 hero uid=10028 -> done: syn_hero_10028 the dwarf monk, Unproven, level 1  |  AC 14  HP 83  prof +2  to-hit +5  |  STR 13(+1) DEX 16(+3) CON 17(+
+[   155.1] ACTION 29 buy uid=10029 -> done: The smith does not make a axe for a cleric. Ask for: staff, sceptre, wand.  |  Full sheet: https://jestsayin96.github.io
+[   155.1] ACTION 30 hero uid=10030 -> done: syn_hero_10030 the halfling warden, Unproven, level 1  |  AC 14  HP 95  prof +2  to-hit +5  |  STR 17(+3) DEX 13(+1) CON
+[   160.7] ACTION 31 enlist uid=10031 -> done: syn_enlist_10031 rises as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, slow to fi
+[   160.7] ACTION 32 sell uid=10032 -> refused: Selling from the inn is not open yet - the counter buys on stream.
+[   174.1] ACTION 33 hero uid=10033 -> done: syn_hero_10033 the elf warden, Unproven, level 1  |  AC 17  HP 100  prof +2  to-hit +5  |  STR 16(+3) DEX 18(+4) CON 15(
+[   174.1] ACTION 34 wear uid=10034 -> done: No such thing for sale in Bellmire. !help wear lists them.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str
+[   174.1] ACTION 35 hero uid=10035 -> done: syn_hero_10035 the human barbarian, Unproven, level 1  |  AC 12  HP 98  prof +2  to-hit +4  |  STR 15(+2) DEX 13(+1) CON
+[   180.0] SNAPSHOT min=3 heroes=36 actions=35 errors=0
+[   180.0] SCREENSHOT skipped (headless or no viewport)
+[   180.8] ACTION 36 specialize uid=10036 -> done: The cleric's roads are Templar or Hospitaller.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[   190.4] ACTION 37 party_invite uid=10037 -> done: Nobody here answers to qa_friend.
+[   190.4] ACTION 38 buy uid=10038 -> done: The smith does not make a axe for a warlock. Ask for: staff, sceptre, wand.  |  Full sheet: https://jestsayin96.github.i
+[   201.5] ACTION 39 shadow_job uid=10039 -> done: Only shadow hall members may take shadow jobs.
+[   214.7] ACTION 40 hero uid=10040 -> done: syn_hero_10040 the dwarf sage, Unproven, level 1  |  AC 13  HP 70  prof +2  to-hit +4  |  STR 10(+0) DEX 14(+2) CON 14(+
+[   214.7] ACTION 41 specialize uid=10041 -> done: The druid's roads are Wildheart or Grovekeeper.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[   225.1] ACTION 42 buy uid=10042 -> done: syn_buy_10042 needs 160 gold for a Millstone Axe - you have 40.  |  Full sheet: https://jestsayin96.github.io/Bellmire-H
+[   225.1] ACTION 43 buy uid=10043 -> done: The smith does not make a axe for a cleric. Ask for: staff, sceptre, wand.  |  Full sheet: https://jestsayin96.github.io
+[   225.1] ACTION 44 enlist uid=10044 -> done: syn_enlist_10044 is sworn into Bellmire as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to
+[   234.7] ACTION 45 party_join uid=10045 -> done: No hero named qa_friend.
+[   234.7] ACTION 46 buy uid=10046 -> done: The smith does not make a axe for a mage. Ask for: staff, sceptre, wand.  |  Full sheet: https://jestsayin96.github.io/B
+[   240.0] SNAPSHOT min=4 heroes=47 actions=46 errors=0
+[   240.0] SCREENSHOT skipped (headless or no viewport)
+[   247.2] ACTION 47 quest_accept uid=10047 -> refused: Quest not found on today's board.
+[   247.2] ACTION 48 enlist uid=10048 -> done: syn_enlist_10048 rises as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, slow to fi
+[   247.2] ACTION 49 buy uid=10049 -> done: The smith does not make a axe for a monk. Ask for: quarterstaff, wraps.  |  Full sheet: https://jestsayin96.github.io/Be
+[   261.9] ACTION 50 buy uid=10050 -> done: The smith does not make a axe for a rogue. Ask for: sword, greatsword, dagger, spear.  |  Full sheet: https://jestsayin9
+[   261.9] ACTION 51 hero uid=10051 -> done: syn_hero_10051 the human warden, Unproven, level 1  |  AC 14  HP 100  prof +2  to-hit +5  |  STR 17(+3) DEX 13(+1) CON 1
+[   261.9] ACTION 52 errand_accept uid=10052 -> done: That job is not on the board.
+[   275.9] ACTION 53 bank_deposit uid=10053 -> done: syn_bank_deposit_10053 deposits 10 gold. Bank: 10, purse: 30.
+[   284.8] ACTION 54 buy uid=10054 -> done: The smith does not make a axe for a cleric. Ask for: staff, sceptre, wand.  |  Full sheet: https://jestsayin96.github.io
+[   284.8] ACTION 55 hero uid=10055 -> done: syn_hero_10055 the human warden, Unproven, level 1  |  AC 12  HP 100  prof +2  to-hit +6  |  STR 18(+4) DEX 8(-1) CON 15
+[   284.8] ACTION 56 hero uid=10056 -> done: syn_hero_10056 the human bard, Unproven, level 1  |  AC 11  HP 62  prof +2  to-hit +6  |  STR 12(+1) DEX 11(+0) CON 11(+
+[   292.4] ACTION 57 bank_deposit uid=10057 -> done: syn_bank_deposit_10057 deposits 10 gold. Bank: 10, purse: 30.
+[   292.4] ACTION 58 train uid=10058 -> done: You step down to the practice yard. Godric nods.
+[   292.4] ACTION 59 hero uid=10059 -> done: syn_hero_10059 the human bard, Unproven, level 1  |  AC 12  HP 67  prof +2  to-hit +5  |  STR 14(+2) DEX 13(+1) CON 13(+
+[   300.0] SNAPSHOT min=5 heroes=60 actions=59 errors=0
+[   300.0] SCREENSHOT skipped (headless or no viewport)
+[   306.7] ACTION 60 dye uid=10060 -> done: syn_dye_10060's armour and cloak are dyed red. Haggled 16% off (18).  |  Full sheet: https://jestsayin96.github.io/Bellm
+[   321.1] ACTION 61 quest_accept uid=10061 -> refused: Quest not found on today's board.
+[   321.1] ACTION 62 enlist uid=10062 -> done: syn_enlist_10062 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   326.9] ACTION 63 party_join uid=10063 -> done: The roster has no qa_friend.
+[   326.9] ACTION 64 enlist uid=10064 -> done: syn_enlist_10064 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   326.9] ACTION 65 wear uid=10065 -> done: No such thing for sale in Bellmire. !help wear lists them.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str
+[   338.8] ACTION 66 enlist uid=10066 -> done: syn_enlist_10066 is sworn into Bellmire as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to
+[   338.8] ACTION 67 hero uid=10067 -> done: syn_hero_10067 the halfling ranger, Unproven, level 1  |  AC 15  HP 75  prof +2  to-hit +6  |  STR 14(+2) DEX 19(+4) CON
+[   338.8] ACTION 68 respec uid=10068 -> done: syn_respec_10068 needs 200 gold to retrain - you have 40.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stre
+[   347.3] ACTION 69 wear uid=10069 -> done: No such thing for sale in Bellmire. !help wear lists them.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-str
+[   356.1] ACTION 70 buy uid=10070 -> done: The smith does not make a axe for a duelist. Ask for: sword, greatsword, dagger, spear.  |  Full sheet: https://jestsayi
+[   360.0] SNAPSHOT min=6 heroes=71 actions=70 errors=0
+[   360.0] SCREENSHOT skipped (headless or no viewport)
+[   363.9] ACTION 71 bank_withdraw uid=10071 -> done: syn_bank_withdraw_10071 has 0 gold in the bank - not enough to withdraw 5.
+[   363.9] ACTION 72 buy uid=10072 -> done: The smith does not make a axe for a rogue. Ask for: sword, greatsword, dagger, spear.  |  Full sheet: https://jestsayin9
+[   363.9] ACTION 73 enlist uid=10073 -> done: syn_enlist_10073 rises as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, slow to fi
+[   372.7] ACTION 74 bank_withdraw uid=10074 -> done: syn_bank_withdraw_10074 has 0 gold in the bank - not enough to withdraw 5.
+[   372.7] ACTION 75 specialize uid=10075 -> done: The knight's roads are Guardian or Crusader.  |  Full sheet: https://jestsayin96.github.io/Bellmire-HD-stream/
+[   381.2] ACTION 76 dye uid=10076 -> done: syn_dye_10076's armour and cloak are dyed red. Haggled 15% off (17).  |  Full sheet: https://jestsayin96.github.io/Bellm
+[   388.4] ACTION 77 errand_accept uid=10077 -> done: That job is not on the board.
+[   388.4] ACTION 78 party_join uid=10078 -> done: The roster has no qa_friend.
+[   388.4] ACTION 79 retreat uid=10079 -> done: Your hero is not in the scar right now.
+[   400.3] ACTION 80 enlist uid=10080 -> done: syn_enlist_10080 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   400.3] ACTION 81 hero uid=10081 -> done: syn_hero_10081 the human paladin, Unproven, level 1  |  AC 14  HP 85  prof +2  to-hit +4  |  STR 15(+2) DEX 13(+1) CON 1
+[   400.3] ACTION 82 enlist uid=10082 -> done: syn_enlist_10082 is sworn into Bellmire as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to
+[   414.9] ACTION 83 hero uid=10083 -> done: syn_hero_10083 the dwarf monk, Unproven, level 1  |  AC 13  HP 73  prof +2  to-hit +4  |  STR 12(+1) DEX 14(+2) CON 12(+
+[   420.0] SNAPSHOT min=7 heroes=84 actions=83 errors=0
+[   420.0] SCREENSHOT skipped (headless or no viewport)
+[   427.1] ACTION 84 shop_open uid=10084 -> done: You open your market stall.
+[   427.1] ACTION 85 train_lesson uid=10085 -> done: Enter the training yard first.
+[   427.1] ACTION 86 hero uid=10086 -> done: syn_hero_10086 the human monk, Unproven, level 1  |  AC 16  HP 73  prof +2  to-hit +5  |  STR 13(+1) DEX 16(+3) CON 12(+
+[   434.7] ACTION 87 hero uid=10087 -> done: syn_hero_10087 the human knight, Unproven, level 1  |  AC 16  HP 92  prof +2  to-hit +5  |  STR 17(+3) DEX 16(+3) CON 15
+[   434.7] ACTION 88 enlist uid=10088 -> done: syn_enlist_10088 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   434.7] ACTION 89 party_invite uid=10089 -> done: Nobody here answers to qa_friend.
+[   444.9] ACTION 90 buy uid=10090 -> done: The smith does not make a axe for a bard. Ask for: sword, greatsword, dagger, spear.  |  Full sheet: https://jestsayin96
+[   444.9] ACTION 91 party_invite uid=10091 -> done: No hero named qa_friend.
+[   444.9] ACTION 92 enlist uid=10092 -> done: syn_enlist_10092 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   458.3] ACTION 93 shop_open uid=10093 -> done: You open your market stall.
+[   458.3] ACTION 94 scout uid=10094 -> done: Scout sent to the Broken Tower. Back in 10 min.
+[   458.3] ACTION 95 rally_join uid=10095 -> done: There is no rally to join.
+[   472.8] ACTION 96 enlist uid=10096 -> done: syn_enlist_10096 takes the oath as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to kill, s
+[   472.8] ACTION 97 enlist uid=10097 -> done: syn_enlist_10097 is sworn into Bellmire as a human knight (valley-born, like most of Bellmire). Stout, shielded. Hard to
+[   472.8] ACTION 98 shop_open uid=10098 -> done: You open your market stall.
+[   480.0] SNAPSHOT min=8 heroes=99 actions=98 errors=0
+[   480.0] SCREENSHOT skipped (headless or no viewport)

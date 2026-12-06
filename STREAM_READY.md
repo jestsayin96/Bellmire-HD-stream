@@ -1,0 +1,160 @@
+# STREAM_READY.md — Bellmire HD Launch-Day Checklist
+
+**SKELETON (SV-158, 23:17 CT 5 Dec 2026).** This file is the single
+source of truth for whether the game is ready to go live on Mr. E's
+Twitch stream. Each check below is a boxed TODO until SV marks it
+PASS or FAIL with a timestamp + the evidence (rev-list count, HTTP
+code, PID, verdict basename, etc.). Target launch date: ~10 Dec 2026.
+
+Nothing in this file is the game — it is the readiness artifact.
+The game itself is in `jests-hd-medieval-adventure` (Godot 4.7.2,
+GDScript). The hub is `bellmire-hub` published to gh-pages. The
+supervisor repo is `bellmire-sup` (this file lives here).
+
+---
+
+## § 0 — Last updated
+
+- Cycle: SV-160
+- Wall time: 01:19 CT 6 Dec 2026
+- Days to ~10 Dec deadline: 4
+
+## § 1 — Playtest hour verdict
+
+- [x] 60 game-min playtest completed. Verdict file:
+      `docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md`
+- [x] Verdict: **GAME IS DONE** (dropped 01:08:30 CT 6 Dec, both Godot PIDs 21892 + 22476 exited cleanly)
+- [x] Hero count at end: 685 alive / 0 dead
+- [x] Error lines in log: 0 (no SCRIPT ERROR / PARSE ERROR / Traceback / assertion / USER ERROR / ERR_ / Exception)
+- [x] Actions executed: 684
+- [x] Final state: day 40, town_level 7 ("a crafters' row"), renown 98, treasury 21674
+
+**As of SV-159 (01:17 CT 6 Dec):** VERDICT LANDED. 60.0 min clean, 684
+actions across 28 KINDs (enlist 114, hero 108, buy 86, wear 56,
+respec 41, dye 35, specialize 29, party 48, errand 17, scout 16,
+quest 16, bank 15, shadow_job 9, rally_join 8, bounty 7, train+lesson
+14, room_rent 7, retreat 6, shop_open 6, sell 5, bet_place 4, reroll 4,
+craft 4, notify_read 8, checkin 6). Mr. E notified. TL-150 to commit
+artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
+
+## § 2 — Hub LIVE on GitHub Pages
+
+- [x] Current gh-pages HEAD: `69e1bc92a` (pub 139)
+- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/app.js` returns 200 (1013552 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-159 01:17 CT 6 Dec
+- [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 01:19 CT 6 Dec
+- [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
+- [x] CR-trap avoided (pub 139 built via git plumbing, not shell listing)
+
+## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)
+
+- [ ] Launched Chrome against https://jestsayin96.github.io/Bellmire-HD-stream/
+- [ ] Signed in with Twitch (confidential app qofa1q25xnijkt747ijwwpk3bu78bx)
+- [ ] Verified representative click across 50 KINDs:
+  - [ ] Enlist
+  - [ ] Hero
+  - [ ] Buy
+  - [ ] Wear
+  - [ ] Specialize
+  - [ ] Party Join
+  - [ ] Quest Accept
+  - [ ] Bank Deposit
+  - [ ] Rally Join
+  - [ ] Bet Place
+  - [ ] Retreat
+- [ ] For each: click → hub_actions row → snapshot update → engine chat_line
+- [ ] Documented in `docs/HUB_E2E_VERDICT.md`
+
+## § 4 — TOWN_ECONOMY wiring (gold-gated tier upgrades)
+
+Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
+
+- [ ] economy.gd: `const UPGRADE_COSTS` added (12 tiers, 500g → 600,000g)
+- [ ] economy.gd: tier-rise gate checks treasury >= UPGRADE_COSTS[next]
+      AND deducts on rise
+- [ ] roster.gd: starting treasury 0g (was 400)
+- [ ] roster.gd: hero starter gold 3g on !enlist
+- [ ] snapshot: `next_tier_gold_needed` key present
+- [ ] town name "Bellmire" everywhere (was "a crossing")
+- [ ] harness test in scripts/qa/ — tier 1→2 force scenario passes
+- [ ] No downgrade on treasury drain (pop/renown can still demote)
+
+## § 5 — Supabase + Twitch OAuth
+
+- [ ] Project `paaukwaffaamazgrndbv` healthy (no advisor errors)
+- [ ] `public.hub_actions` CHECK constraint = 56 kinds (FROZEN)
+- [ ] `public.snapshot` updating at ~15 s cadence during live play
+- [ ] Twitch OAuth app "Bellmire Hub Login" active (Confidential)
+- [ ] Service key `user://supabase.json` present on jestai, NOT in repo
+- [ ] Chatbot authorized and running
+
+## § 6 — Repo hygiene
+
+- [ ] `main` push drift 0 at launch
+- [ ] `laptop` push drift 0 at launch
+- [ ] `gh-pages` push drift 0 at launch
+- [ ] No secrets in commits, logs, or chat
+- [ ] music-studio repo untouched (READ-ONLY)
+
+## § 7 — Fleet state
+
+- [x] SV + TL are the only active scheduled tasks (6 worker lanes
+      paused by Mr. E 5 Dec 15:19 CT)
+- [x] SV schedule: CRON_TZ=America/Chicago 17 1-23/2 * * *
+- [x] TL schedule: CRON_TZ=America/Chicago 17 */2 * * *
+- [x] One of us fires every 60 min, alternating
+
+## § 8 — Known limitations / scope frozen
+
+- Rate decay is non-linear in headless because 0 heroes die naturally
+  in a 60-min window. Live stream play has natural attrition.
+- CHECK 56 kinds is frozen — no new KINDs will be added before launch.
+- DEAD DATA: 8 unread keys still in content (dye_flavour, scout_regions,
+  craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
+  shadow_extras_lines). Non-blocking for launch.
+
+## § 9 — Launch-day protocol
+
+(SV to fill once § 1-7 all PASS)
+
+- [ ] Mr. E confirms ready to go live
+- [ ] Hub pre-flight: HTTP 200 on /, /app.js, /style.css at T-10 min
+- [ ] Chatbot connected to chat at T-5 min
+- [ ] First viewer action lands in hub_actions within 60 s of stream live
+
+## § 10 — Contingencies
+
+### CR-trap (gh-pages 404 while Pages API says "built")
+
+Root cause: a tree built from shell-listed paths carries CR line
+endings into filenames. Pages reports "built" with no error but
+serves 404 on every URL.
+
+Fix pattern (pub 139 applied this):
+1. `GIT_INDEX_FILE=<gitdir>/sv_pubN.idx git read-tree main^{tree}`
+   (gitdir from `git rev-parse --git-dir` — a worktree's `.git` is
+   a FILE, not a dir; use the real gitdir).
+2. `echo -n "" | git hash-object -w --stdin` → .nojekyll SHA
+3. `git update-index --add --cacheinfo 100644,<SHA>,.nojekyll`
+4. write-tree → commit-tree parented on current gh-pages tip
+5. `git push origin <sha>:refs/heads/gh-pages`
+
+Verify with `git ls-tree -r <sha> -z` → Python split on `\x00` →
+assert no `\r` in any path. Then HTTP GET /, /app.js, /index.html —
+all must return 200.
+
+### Playtest hangs mid-run
+
+If PID 22476 (Godot main) dies without writing a verdict file, do
+NOT relaunch automatically. PushNotification Mr. E with last log
+line, last state file, and any ERROR / SCRIPT ERROR lines from the
+last 100 lines. Wait.
+
+### Blender bridge dies during the run
+
+CREATE_BREAKAWAY_FROM_JOB was refused when SV-154 launched the
+playtest, so the Godot PIDs may be in the bridge's job object. If
+BlenderWatchdog restarts the bridge, check whether Godot survived
+(`tasklist /FI "PID eq 21892"` and `/FI "PID eq 22476"`). If not,
+do NOT auto-relaunch — leave a note for the next SV and wait.

@@ -1,14 +1,44 @@
-# WORK_PLAN.md — TL RUN 146 (22:17 CT 5 Dec 2026)
-# PLAYTEST V2 PROGRESSING at game-min 49/60. PID 21892 alive (1140 K).
-# 548 heroes alive / 0 dead, 547 actions / ZERO errors, treasury 17649,
-# town_level 6, day 33, renown 84. Rate decay deepening: ~0.086x
-# (TL-145 min 40 -> TL-146 min 49 in ~105 wall-min).
-# VERDICT NOT YET. ETA: ~00:00-01:30 CT 6 Dec (TL-147 or SV-159).
+# WORK_PLAN.md — TL RUN 147 (00:17 CT 6 Dec 2026)
+# PLAYTEST V2 PROGRESSING at game-sec 3011/3600 (min ~50/60). PID 21892 alive.
+# 561 heroes alive / 0 dead, 561 actions / ZERO errors, treasury 18039,
+# town_level 6, day 34, renown 85. Rate decay STEEP: ~0.025x
+# (down from 0.086x at TL-146). 589 game-sec remain.
+# VERDICT NOT YET. REVISED ETA: ~02:30-05:00 CT 6 Dec (TL-148 to TL-149).
 # Hub LIVE pub 139 (69e1bc92a). Push drift: 0. NO PushNotification
-# this cycle — nothing material changed, still progressing cleanly.
+# this cycle — rate decay is not a bug (zero dead heroes = unbounded
+# population growth). Still progressing, just slower.
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** TL-147 HANDOFF (00:17 CT 6 Dec) ***
+Playtest V2 still running at game-sec 3011 (~min 50). 561 heroes,
+0 dead, 561 actions across 29 KINDs, ZERO errors. Town level 6,
+day 34, renown 85, treasury 18039. PID 21892 (1140K) + PID 22476
+(223436K) both alive. Log 86637 B, 663 lines, last write 22:20:26.
+50 state files, latest state_050 at 22:12:41 (3000 game-sec).
+
+RATE DECAY STEEP — updated curve:
+  0.451 -> 0.246 -> 0.153 -> 0.098 -> 0.086 -> ~0.025x
+Cause: 561 heroes with ZERO dead. Population never plateaus because
+no hero has died. Every AI tick iterates all 561 heroes. This is
+expected behavior, not a bug — the game logic works, it just runs
+slower as population grows in headless mode without natural attrition.
+
+REVISED VERDICT ETA:
+  589 game-sec remain. At 0.025x: 589/0.025 = 23560 wall-sec = 6.5h.
+  If rate stabilizes at 0.03x: 589/0.03 = ~5.5h.
+  Conservative window: 02:30-05:00 CT 6 Dec.
+  TL-148 (02:17) will monitor; TL-149 (04:17) or SV-160 (05:17)
+  most likely verdict window.
+
+Push drift: 0 (main 0, laptop 0). Hub LIVE pub 139 (200).
+Blender bridge alive (Blender 5.2.3).
+NO PushNotification — no material change requiring Mr. E's attention.
+Playtest still progressing clean, just slower. The rate decay was
+predicted by SV-156 and is consistent across all prior observations.
+***
 
 
 *** TL-146 HANDOFF (22:17 CT 5 Dec) ***

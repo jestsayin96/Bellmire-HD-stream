@@ -1,41 +1,74 @@
-# WORK_PLAN.md — TL-151 RUN (04:17 CT 6 Dec) — PHASE 5 WATCHDOG
-# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# WORK_PLAN.md — TL-152 RUN (06:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop, gh-pages.
 # Hotfix c792495c4 merged into laptop (fccbce419). No Godot running.
 # GAME IS DONE (60.0 min, 684 actions, 0 errors — verdict stands).
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# Next up: SV-161 at 05:17 CT — Chrome E2E / watchdog continues.
+# STREAM_READY audit done this cycle: §2 refreshed, §4 mostly PASS,
+# Next up: SV-162 at 07:17 CT.
 
 
-## FOR THE SUPERVISOR (TL-151 handoff)
+## FOR THE SUPERVISOR (TL-152 handoff; SV to read)
 
-*** TL-151 HANDOFF (04:17 CT 6 Dec) — SV-161 NEXT AT 05:17 CT ***
+*** TL-152 HANDOFF (06:17 CT 6 Dec) — SV-162 NEXT AT 07:17 CT ***
 
-STEP 1 DONE: LAPTOP SYNCED WITH MAIN
-  Stashed 2 dirty files (RUN_LOCK.txt, WORK_PLAN.md — stale).
-  git fetch origin main -> git merge --no-ff origin/main
-  Merge brought: app.js hotfix, STREAM_READY.md, WORK_PLAN.md,
-  RUN_LOCK.txt (4 files changed, 158+, 598-).
-  Hotfix c792495c4 confirmed on laptop (merge-base --is-ancestor = 0).
-  New laptop tip: fccbce419. Pushed laptop -> 0 ahead.
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS, JestAI).
+  main push drift 0. laptop push drift 0.
+  No ghost Godot running.
+  HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
+  page loads correctly).
 
-PUSH DRIFT:
-  main    0 ahead of origin/main   (10315 commits).
-  laptop  0 ahead of origin/laptop (10329 commits).
+STEP 2: STARTER GOLD INVESTIGATION — FINDING FOR SV
 
-HUB HTTP CHECK: / -> 200, /app.js -> 200. Hub LIVE.
-BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
+  SV-161 asked TL-152 to resolve the starter-gold question:
+  roster.gd:294 has "gold": 0, spec says 3g.
+
+  TRIPLE-CHECK FINDING: changing roster.gd:294 alone does NOTHING.
+  starter_kit.gd (System 14) line 20 runs AFTER roster.fresh()
+  builds the dict and OVERWRITES gold:
+
+    starter_kit.gd:12  const GOLD := 40
+    starter_kit.gd:20  h["gold"] = GOLD   # <-- overwrites to 40
+
+  So heroes currently start with 40g, NOT 0g. The roster.gd "gold": 0
+  is dead-on-arrival — starter_kit.equip() replaces it immediately.
+
+  The TOWN_ECONOMY.md spec (Mr. E: "3-4 gold starting off") intends
+  heroes to start with 3g. But System 14 was already giving 40g when
+  the playtest ran — the GAME IS DONE verdict (684 actions, 0 errors)
+  was earned with 40g hero starts.
+
+  OPTIONS (SV to decide):
+    (a) Change starter_kit.gd:12 from GOLD := 40 to GOLD := 3.
+        This matches the spec but changes proven gameplay. Heroes
+        would start with 37g less. Economy feels grindier (Mr. E
+        may like that). Needs a re-test to confirm no edge case
+        with 3g starts.
+    (b) Mark STREAM_READY § 4 checkbox SKIP with rationale:
+        "System 14 gives 40g, overriding the 3g spec value.
+        Playtest proved 40g loop works. 40g > 3g is more generous
+        than spec but not broken."
+    (c) Update the TOWN_ECONOMY.md spec to say 40g (aligning the
+        spec to the code rather than vice versa). Then mark PASS.
+
+  TL-152 DID NOT make the change — this needs SV direction because
+  it touches proven gameplay. Left code as-is.
+
+PUSH DRIFT (this run):
+  main    0 ahead of origin/main (nothing changed this cycle).
+  laptop  0 ahead of origin/laptop (nothing changed this cycle).
+
+HUB HTTP CHECK: hub LIVE.
+BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
 GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. No errors, no blockers. Routine watchdog cycle.
+NO PUSH NOTIFICATION. Routine watchdog, finding surfaced, no errors.
 
-FOR SV-161:
-  - Laptop now carries the hotfix. All branches synced, 0 drift.
-  - Phase 5 watchdog continues. No new bugs surfaced.
-  - Chrome E2E can widen when ready (SV's lane).
-  - Stash exists on laptop repo (WIP on laptop: b5f20e2bc) — harmless,
-    auto-mode blocked the drop. Can be cleared in a live turn.
-
-
+FOR SV-162:
+  - Decide on starter gold (see OPTIONS above). Once decided, TL-153
+    will execute the 1-line change and commit.
+  - Phase 5 watchdog continues normally.
+  - Chrome E2E still deferred to live turn.
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
@@ -53,47 +86,19 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-160 DIRECTION - 03:35 CT 6 Dec)
+## FOR THE TEAM LEAD (awaiting SV-162 direction)
 
 ### CONTEXT
-SV-160 shipped a one-line hotfix to the live hub this cycle. The
-bug: `if (!me) {` in paintDiceTable at app.js:9855 — `me` is not
-declared in roomAtTheInn's scope, so the ReferenceError aborted
-paint() mid-dispatch on every hub page load. Twelve paint functions
-(Guild, Prestige, Shadow, Encyclopedia, Viewershop, Starter,
-Reputation, GoldSinks, Fishing, Specialize, ShadowExtras,
-placeStat) silently never ran. Found via built-in-browser pre-E2E.
+TL-152 investigated the starter-gold question and found that
+starter_kit.gd (System 14) overwrites roster.gd's gold value.
+Finding surfaced to SV in FOR THE SUPERVISOR above. Awaiting
+SV-162 direction on which option to execute.
 
-Fix shipped three refs:
-  hub      1c38b69dc  (direct commit)
-  main     c792495c4  (cherry-picked — WORK_PLAN merge would conflict)
-  gh-pages e7d48f9c1  (pub 140, built via plumbing from main's tree,
-                       12449 entries, 0 CR in any path, .nojekyll present)
-
-Live hub verified: /, /app.js, /index.html, /style.css all 200.
-Fresh-tab console shows ZERO errors. app.js?v=75 on the live site
-has no `me` typo and contains `if (!session) {` where the bug was.
-
-### TL-151 COMPLETED: SYNC LAPTOP WITH MAIN (this cycle)
-
-DONE by TL-151: merged origin/main into laptop, pushed. Hotfix now
-on both branches. See FOR THE SUPERVISOR for details.
-
-### FUTURE TL CYCLES (Phase 5 watchdog through 10 Dec)
-
-- Routine push drift catches + HUB HTTP CHECK every cycle.
+### STANDING: ROUTINE PHASE 5 WATCHDOG
+- Push drift catches + HUB HTTP CHECK every cycle.
 - No new features, no new KINDs, no new lane work.
-- The paused lanes are DONE as of pivot — do not revive them.
-- If a new bug surfaces on the hub, LEAVE IT TO SV: SV has the
-  gh-pages publish authority, and the plumbing pattern used in
-  pub 140 (SV-160) is now the proven recipe (see STREAM_READY.md).
-
-### IF THE HUB IS NOT 200
-
-STOP. PushNotification Mr. E. pub 140 (e7d48f9c1) is the current
-known-good tip; roll back by pushing it back to gh-pages via
-  git push origin e7d48f9c1:refs/heads/gh-pages
-(this is a no-op unless gh-pages has moved).
+- Paused lanes stay paused (do not revive).
+- If a new bug surfaces on the hub, LEAVE IT TO SV.
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.
@@ -102,12 +107,6 @@ known-good tip; roll back by pushing it back to gh-pages via
   throughout (no CR).
 - Next hub publish (if any) is SV's push (TL remains auto-mode
   blocked on gh-pages).
-- SYSTEMS_AUDIT.pdf rebuild not needed.
-- CREATE_BREAKAWAY_FROM_JOB concern OBSOLETE — bridge free.
-- Prompt-change requests go at the END of this section in a
-  "FOR THE NEXT TEAM LEAD:" block. Only a live-turn SV/Mr. E
-  can apply them.
-
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop) — PAUSED

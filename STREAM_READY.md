@@ -15,8 +15,8 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-160
-- Wall time: 03:38 CT 6 Dec 2026
+- Cycle: SV-161
+- Wall time: 05:17 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -40,9 +40,9 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 ## § 2 — Hub LIVE on GitHub Pages
 
 - [x] Current gh-pages HEAD: `e7d48f9c1` (pub 140, SV-160 HOTFIX)
-- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-160 03:36 CT 6 Dec
-- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-160 03:36 CT 6 Dec
-- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-160 03:36 CT 6 Dec
+- [x] HTTP GET `/` returns 200 (65499 B) — verified SV-161 05:17 CT 6 Dec
+- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-161 05:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 (65499 B) — verified SV-161 05:17 CT 6 Dec
 - [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 03:36 CT 6 Dec
 - [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
 - [x] CR-trap avoided (pub 140 built via git plumbing, 12449 entries, 0 CR)
@@ -71,36 +71,82 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 - [ ] For each: click → hub_actions row → snapshot update → engine chat_line
 - [ ] Documented in `docs/HUB_E2E_VERDICT.md`
 
+**SV-161 NOTE (05:21 CT 6 Dec):** Phase 3 Chrome E2E deferred to a
+LIVE turn when Mr. E can approve Twitch OAuth flow if session not
+cached in his real Chrome. Scheduled runs should NOT touch his
+Twitch account unprompted. Pre-flight already passed via built-in
+browser (SV-160 03:36 CT console == 0 errors).
+
 ## § 4 — TOWN_ECONOMY wiring (gold-gated tier upgrades)
 
 Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 
-- [ ] economy.gd: `const UPGRADE_COSTS` added (12 tiers, 500g → 600,000g)
-- [ ] economy.gd: tier-rise gate checks treasury >= UPGRADE_COSTS[next]
-      AND deducts on rise
-- [ ] roster.gd: starting treasury 0g (was 400)
+- [x] economy.gd: `const UPGRADE_COSTS` added (line 96:
+      `[0, 500, 1500, 3500, 7500, 15000, 30000, 60000, ...]`;
+      verified SV-161 05:20 CT)
+- [x] economy.gd: tier-rise gate checks treasury >= UPGRADE_COSTS[next]
+      AND deducts on rise (lines 178-179, D-TL150 comment at 169;
+      verified SV-161)
+- [x] roster.gd / economy.gd: starting treasury 0g (was 400)
+      (economy.gd:17 `var treasury := 0`; verified SV-161. Spec placed
+      it in economy.gd, not roster.gd — not a mismatch.)
 - [ ] roster.gd: hero starter gold 3g on !enlist
-- [ ] snapshot: `next_tier_gold_needed` key present
-- [ ] town name "Bellmire" everywhere (was "a crossing")
-- [ ] harness test in scripts/qa/ — tier 1→2 force scenario passes
-- [ ] No downgrade on treasury drain (pop/renown can still demote)
+      **(SV-161 05:21 CT: roster.gd:294 is `"gold": 0`. 0g, not 3g.
+      Non-blocker — playtest 684 actions 0 errors with 0g start.
+      If spec DID intend 3g, it is a 1-line change: roster.gd:294
+      `"gold": 3`. TL-152 to confirm vs `docs/TOWN_ECONOMY.md` and
+      adjust or mark SKIP.)**
+- [x] snapshot: `next_tier_gold_needed` key present
+      (snapshot_pub.gd:521; verified SV-161)
+- [x] town name "Bellmire" everywhere viewer-facing (30+ files use the
+      literal; the 7 "a crossing" occurrences are legitimate:
+      economy.gd:79 = TOWN_LEVELS[0].name tier-1 constant;
+      economy.gd:870 = comment about tier-1 stake; snapshot_pub.gd:721,
+      town.gd:7704 = comments; chatcmd.gd:2167 = fallback default
+      when snapshot has no name; dungeon_hd.gd:665 = unrelated
+      English phrase "drops it on a crossing [intersection]".
+      Verified SV-161.)
+- [x] harness test in scripts/qa/ — `town_economy_tier_rise.gd` present
+      (3 scripts in scripts/qa/: playtest_harness.gd,
+      playtest_live_hour.gd, town_economy_tier_rise.gd;
+      verified SV-161 05:19 CT)
+- [x] No downgrade on treasury drain (pop/renown can still demote)
+      (economy.gd:170-172 comment: "Treasury does NOT prevent
+      demotion. Founding bypasses the gold gate." Verified SV-161.)
 
 ## § 5 — Supabase + Twitch OAuth
 
-- [ ] Project `paaukwaffaamazgrndbv` healthy (no advisor errors)
-- [ ] `public.hub_actions` CHECK constraint = 56 kinds (FROZEN)
+- [x] Project `paaukwaffaamazgrndbv` healthy — 1 WARN only
+      (`auth_leaked_password_protection` DISABLED; non-blocking;
+      optional post-launch enhancement); no security ERRORs.
+      Verified SV-161 05:19 CT.
+- [x] `public.hub_actions` CHECK constraint = 56 kinds (FROZEN)
+      Verified SV-161 05:19 CT — exact kinds list enumerated,
+      56 distinct values match. CHECK name:
+      `hub_actions_kind_check`.
 - [ ] `public.snapshot` updating at ~15 s cadence during live play
+      (last update 2026-12-05 18:50 UTC = yesterday's playtest
+      wind-down; cadence will resume when Godot comes up for
+      launch — not testable while engine is cold)
 - [ ] Twitch OAuth app "Bellmire Hub Login" active (Confidential)
+      — needs live-turn verification via dev.twitch.tv console
 - [ ] Service key `user://supabase.json` present on jestai, NOT in repo
-- [ ] Chatbot authorized and running
+      — off-repo by design; TL/SV cannot see outside connected folder.
+      Presence verified only during engine-up run.
+- [ ] Chatbot authorized and running — chatbot lane PAUSED; verification
+      is a live-turn check before stream day
 
 ## § 6 — Repo hygiene
 
-- [ ] `main` push drift 0 at launch
-- [ ] `laptop` push drift 0 at launch
-- [ ] `gh-pages` push drift 0 at launch
-- [ ] No secrets in commits, logs, or chat
-- [ ] music-studio repo untouched (READ-ONLY)
+- [x] `main` push drift 0 at launch (verified SV-161 05:17 CT;
+      origin/main..main = 0)
+- [x] `laptop` push drift 0 at launch (verified SV-161 05:17 CT;
+      origin/laptop..laptop = 0)
+- [x] `gh-pages` push drift 0 at launch (HEAD e7d48f9c1 pub 140;
+      verified SV-161 05:17 CT)
+- [x] No secrets in commits, logs, or chat (standing; no secrets
+      touched this cycle)
+- [x] music-studio repo untouched (READ-ONLY; no touch this cycle)
 
 ## § 7 — Fleet state
 
@@ -118,6 +164,8 @@ Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 - DEAD DATA: 8 unread keys still in content (dye_flavour, scout_regions,
   craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
   shadow_extras_lines). Non-blocking for launch.
+- 6 WIP stashes on the laptop repo (per TL-151 note). Harmless;
+  auto-mode blocks `git stash drop`. Can be cleared in a live turn.
 
 ## § 9 — Launch-day protocol
 

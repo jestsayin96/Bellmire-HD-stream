@@ -1,15 +1,47 @@
-# WORK_PLAN.md — TL RUN 148 (00:17 CT 6 Dec 2026)
-# PLAYTEST V2 PROGRESSING at game-sec 3381/3600 (min 56/60). PID 21892 + 22476 alive.
-# 635 heroes alive / 0 dead, 638 actions / ZERO errors, treasury 20250,
-# town_level 6, day 38, renown 93. Rate ~0.055x (measured SV-158 -> TL-148).
-# 219 game-sec remain. VERDICT ETA: ~01:06 CT 6 Dec. SV-159 (01:17)
-# is the most likely verdict-read window; TL-149 (02:17) is the fallback.
+# WORK_PLAN.md — TL RUN 149 (00:17 CT 6 Dec)
+# PLAYTEST V2 PROGRESSING at game-sec 3462/3600 (min 57/60). PID 21892 + 22476 alive.
+# 645 heroes alive / 0 dead, 652 actions / ZERO errors, treasury 20337,
+# town_level 6, day 38, renown 94. Rate ~0.055x (holding from TL-148).
+# 138 game-sec remain. VERDICT ETA: ~01:00-01:15 CT 6 Dec. SV-159 (01:17)
+# is the most likely verdict-read window.
 # Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main and laptop.
 # Blender bridge alive. NO PushNotification — playtest progressing clean.
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
+
+
+*** TL-149 HANDOFF (00:17 CT 6 Dec) ***
+Playtest V2 still running at game-sec 3462 (~min 57). 645 heroes,
+0 dead, 652 actions across 29 KINDs, ZERO errors. Town level 6,
+day 38, renown 94, treasury 20337. PID 21892 (1140K) + PID 22476
+(264648K) both alive. Log 100479 B, 769 lines, last write 00:19 CT.
+57 state files, latest state_057 at 00:06:36 (3420 game-sec).
+
+NO VERDICT FILE YET. 138 game-sec remain (3600 - 3462).
+
+RATE (measured):
+  state_056 (3360s) at 23:55:53 -> state_057 (3420s) at 00:06:36
+  = 60 game-sec / 643 wall-sec = 0.093x for that burst.
+  state_057 (3420s) at 00:06:36 -> log-tip 3462.6s at ~00:19
+  = 42.6 game-sec / ~760 wall-sec = 0.056x.
+  Rate holding steady at ~0.05-0.06x, consistent with TL-148's
+  0.055x measurement. NOT accelerating further decay.
+  138 game-sec remain. At 0.055x: 138/0.055 = 2509 wall-sec
+  = ~42 min -> verdict ~01:02 CT Dec 6.
+  SV-159 (01:17 CT) is the MOST LIKELY verdict-read window.
+
+MEMORY: PID 22476 stable at 264648K (was 265152K at TL-148).
+Hero count still rising (635 -> 645) but memory stable — GC
+reclaiming. Normal behavior.
+
+Push drift: 0 (main d005a6c7c, laptop 6aedbb112). Hub LIVE pub 139
+(WebFetch returned "Bellmire HD - the Guild Hall" page content).
+Blender bridge alive (5.2.3).
+NO PushNotification — playtest progressing clean, verdict imminent
+but not yet. SV-159 is well-positioned to catch it.
+***
 
 *** TL-148 HANDOFF (00:17 CT 6 Dec) ***
 Playtest V2 still running at game-sec 3381 (~min 56). 635 heroes,

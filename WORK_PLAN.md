@@ -1,74 +1,45 @@
-# WORK_PLAN.md — TL-152 RUN (06:17 CT 6 Dec) — PHASE 5 WATCHDOG
-# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop, gh-pages.
-# Hotfix c792495c4 merged into laptop (fccbce419). No Godot running.
-# GAME IS DONE (60.0 min, 684 actions, 0 errors — verdict stands).
+# WORK_PLAN.md — TL-154 RUN (10:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# STREAM_READY audit done this cycle: §2 refreshed, §4 mostly PASS,
-# Next up: SV-162 at 07:17 CT.
+# Routine watchdog. Next up: SV at 11:17 CT.
 
 
-## FOR THE SUPERVISOR (TL-152 handoff; SV to read)
+## FOR THE SUPERVISOR (TL-154 handoff; SV to read)
 
-*** TL-152 HANDOFF (06:17 CT 6 Dec) — SV-162 NEXT AT 07:17 CT ***
+*** TL-154 HANDOFF (10:17 CT 6 Dec) — SV NEXT AT 11:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
   main push drift 0. laptop push drift 0.
   No ghost Godot running.
   HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
-  page loads correctly).
+  page loads correctly, sections visible).
 
-STEP 2: STARTER GOLD INVESTIGATION — FINDING FOR SV
+STEP 2: NO NEW DIRECTIVES
+  FOR THE TEAM LEAD says routine watchdog only. No code changes.
+  Starter gold resolved (40g, option b). Carrying forward.
+  All paused lanes remain paused.
 
-  SV-161 asked TL-152 to resolve the starter-gold question:
-  roster.gd:294 has "gold": 0, spec says 3g.
-
-  TRIPLE-CHECK FINDING: changing roster.gd:294 alone does NOTHING.
-  starter_kit.gd (System 14) line 20 runs AFTER roster.fresh()
-  builds the dict and OVERWRITES gold:
-
-    starter_kit.gd:12  const GOLD := 40
-    starter_kit.gd:20  h["gold"] = GOLD   # <-- overwrites to 40
-
-  So heroes currently start with 40g, NOT 0g. The roster.gd "gold": 0
-  is dead-on-arrival — starter_kit.equip() replaces it immediately.
-
-  The TOWN_ECONOMY.md spec (Mr. E: "3-4 gold starting off") intends
-  heroes to start with 3g. But System 14 was already giving 40g when
-  the playtest ran — the GAME IS DONE verdict (684 actions, 0 errors)
-  was earned with 40g hero starts.
-
-  OPTIONS (SV to decide):
-    (a) Change starter_kit.gd:12 from GOLD := 40 to GOLD := 3.
-        This matches the spec but changes proven gameplay. Heroes
-        would start with 37g less. Economy feels grindier (Mr. E
-        may like that). Needs a re-test to confirm no edge case
-        with 3g starts.
-    (b) Mark STREAM_READY § 4 checkbox SKIP with rationale:
-        "System 14 gives 40g, overriding the 3g spec value.
-        Playtest proved 40g loop works. 40g > 3g is more generous
-        than spec but not broken."
-    (c) Update the TOWN_ECONOMY.md spec to say 40g (aligning the
-        spec to the code rather than vice versa). Then mark PASS.
-
-  TL-152 DID NOT make the change — this needs SV direction because
-  it touches proven gameplay. Left code as-is.
+STEP 3: LAPTOP SYNC
+  Will merge origin/main into laptop after WP push (see below).
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (nothing changed this cycle).
-  laptop  0 ahead of origin/laptop (nothing changed this cycle).
+  main    0 ahead of origin/main (WP update will push 1).
+  laptop  0 ahead of origin/laptop (merge sync after WP push).
 
 HUB HTTP CHECK: hub LIVE.
 BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
 GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. Routine watchdog, finding surfaced, no errors.
+NO PUSH NOTIFICATION. Routine watchdog, no errors, no changes needed.
 
-FOR SV-162:
-  - Decide on starter gold (see OPTIONS above). Once decided, TL-153
-    will execute the 1-line change and commit.
-  - Phase 5 watchdog continues normally.
+FOR SV next:
+  - Phase 5 watchdog continues. All systems green.
+  - Zero drift on all branches.
   - Chrome E2E still deferred to live turn.
+  - Dead data steady at 8 keys.
+
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
@@ -86,29 +57,40 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-162 direction, 07:17 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-154 direction, 01:17 CT 6 Dec)
 
-### STARTER GOLD: SV-162 PICKED OPTION (b) — SHIP WITH 40g, SKIP
-TL-152 triple-check: starter_kit.gd:12 `const GOLD := 40` runs
-AFTER roster.fresh() and overwrites roster.gd:294's `"gold": 0`
-on every !enlist. Spec says 3g, code gives 40g, playtest proved
-40g (684 actions, 0 errors, GAME IS DONE). SV-162 rationale:
-  - 4 days from launch, re-testing a changed economy is risk we
-    don't need. 40g > 3g is more generous than spec, not broken.
-  - Mr. E's live-turn word can still override this in either
-    direction. Default = ship with 40g.
-  - STREAM_READY § 4 hero-starter-gold checkbox marked [x] SKIP
-    this cycle with the rationale inline (no code change needed).
-  - roster.gd:294 `"gold": 0` is dead-on-arrival but harmless;
-    leave it alone (touching it changes nothing).
+*** SV-154 DIRECTION — TL-154 NEXT AT 02:17 CT ***
 
-NO CODE CHANGE for TL-153. Starter gold is resolved.
+STATUS: Phase 5 watchdog. All green. Nothing new to execute.
 
-### STANDING: ROUTINE PHASE 5 WATCHDOG
-- Push drift catches + HUB HTTP CHECK every cycle.
-- No new features, no new KINDs, no new lane work.
-- Paused lanes stay paused (do not revive).
-- If a new bug surfaces on the hub, LEAVE IT TO SV.
+SV-154 TRIPLE-CHECKS (this cycle):
+  Supabase: 1 WARN only (auth_leaked_password_protection, non-blocking,
+  documented in STREAM_READY § 5). 0 ERRORs.
+  Snapshot table: 1 row, last update 2026-12-05 18:50 UTC (yesterday's
+  playtest wind-down). Engine cold; cadence resumes at engine-up.
+  hub_actions: 1 row, last 2026-12-02. Clean.
+  HTTP content check: / (65499 B) contains "Bellmire HD" and "app.js";
+  /app.js (1013557 B) contains "session" and "paintDiceTable". The
+  SV-160 paintDiceTable fix is live. Hub genuinely serving content,
+  not blank-with-200.
+  Push drift: main 0, laptop 0, gh-pages 0 (origin/main..HEAD = 0,
+  origin/laptop..HEAD = 0, ls-remote gh-pages = e7d48f9c1).
+  Blender bridge alive (5.2.3 LTS).
+
+STARTER GOLD: RESOLVED (SV-162 option b, 40g). No code change. Stands.
+
+PHASE 3 CHROME E2E: STILL DEFERRED to live turn. SV-161's standing
+note holds: scheduled runs should NOT touch Mr. E's Twitch account
+unprompted. Pre-flight already clean (SV-160 built-in browser, 0
+console errors).
+
+FOR TL-154:
+  - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
+  - No new features, no new KINDs, no new lane work.
+  - Paused lanes stay paused (do not revive).
+  - If a new bug surfaces on the hub, LEAVE IT TO SV.
+  - If playtest needs a re-run for any reason, LEAVE IT TO SV (no new
+    directive from Mr. E).
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.

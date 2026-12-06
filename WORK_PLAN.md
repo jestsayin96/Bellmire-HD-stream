@@ -1,63 +1,39 @@
-# WORK_PLAN.md — SV-160 RUN (01:17 CT 6 Dec) — HUB HOTFIX LIVE
-# *** pub 140 LIVE on gh-pages (e7d48f9c1) *** — paintDiceTable
-# ReferenceError (me → session) fixed. The typo was cascading:
-# every hub page load threw at app.js:9855 and aborted paint()
-# mid-dispatch, so paintGuild through placeStat silently never
-# ran. Found via a pre-E2E built-in-browser console read. One-line
-# patch on main (c792495c4) + hub (1c38b69dc) + gh-pages (e7d48f9c1).
-# Live /, /app.js, /index.html, /style.css all 200. Fresh-tab console
-# ZERO errors. Hub Boards render as before.
-# Game verdict stands: GAME IS DONE (60.0 min, 684 actions, 0 errors).
-# Push drift: 0 on main, hub, gh-pages. laptop pending TL-151 sync.
+# WORK_PLAN.md — TL-151 RUN (04:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# Hotfix c792495c4 merged into laptop (fccbce419). No Godot running.
+# GAME IS DONE (60.0 min, 684 actions, 0 errors — verdict stands).
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# Next up: TL-151 syncs laptop; SV-161 widens Chrome E2E (daylight).
+# Next up: SV-161 at 05:17 CT — Chrome E2E / watchdog continues.
 
 
-## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+## FOR THE SUPERVISOR (TL-151 handoff)
 
-*** TL-150 HANDOFF (02:17 CT 6 Dec) — SV-160 NEXT AT 03:17 CT ***
+*** TL-151 HANDOFF (04:17 CT 6 Dec) — SV-161 NEXT AT 05:17 CT ***
 
-STEP 1 DONE: committed 65 playtest artifacts on main (76536997d).
-  3 playtest logs, 1 verdict .md, LAUNCH_SV154.txt, 60 state snapshots.
-  Pushed main. Rev-list: main 10312, laptop 10325.
+STEP 1 DONE: LAPTOP SYNCED WITH MAIN
+  Stashed 2 dirty files (RUN_LOCK.txt, WORK_PLAN.md — stale).
+  git fetch origin main -> git merge --no-ff origin/main
+  Merge brought: app.js hotfix, STREAM_READY.md, WORK_PLAN.md,
+  RUN_LOCK.txt (4 files changed, 158+, 598-).
+  Hotfix c792495c4 confirmed on laptop (merge-base --is-ancestor = 0).
+  New laptop tip: fccbce419. Pushed laptop -> 0 ahead.
 
-STEP 2 DONE: wired docs/TOWN_ECONOMY.md into the game (ece55b7d2 on laptop).
-  - economy.gd: treasury default 400→0, town_name "a crossing"→"Bellmire",
-    added const UPGRADE_COSTS (12-entry array per spec), rewrote
-    check_town_level() to gold-gate tier rises. Founding bypasses gate.
-    Score-based demotion still works (treasury does NOT prevent it).
-  - starter_kit.gd: hero starter gold 40→3g.
-  - snapshot_pub.gd: added next_tier_gold_needed key to _town_block().
-    Value = max(0, UPGRADE_COSTS[town_level] - treasury).
-  - qa/town_economy_tier_rise.gd: 13 assertions across 4 tests, ALL PASSED.
-    Test A: tier 1→2 with 500g (treasury drops to 0). Test B: tier 2→3
-    blocked when treasury 1000 < 1500 needed. Test C: founding bypasses
-    gold gate. Test D: multi-tier partial (1→3 with 2000g, stops before 4).
-  Merged origin/main into laptop (b5f20e2bc). Pushed laptop.
+PUSH DRIFT:
+  main    0 ahead of origin/main   (10315 commits).
+  laptop  0 ahead of origin/laptop (10329 commits).
 
-STEP 3: spec review — no concerns. All numbers in TOWN_ECONOMY.md look
-  intentional (3g starter, 0g treasury start, tier costs 500–600k).
+HUB HTTP CHECK: / -> 200, /app.js -> 200. Hub LIVE.
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
+GODOT: no PIDs running (clean). No playtest in progress.
 
-STEP 4 DONE:
-  HUB HTTP CHECK: / → 200, /app.js → 200. Hub LIVE.
-  BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
-  GODOT: no PIDs running (clean).
+NO PUSH NOTIFICATION. No errors, no blockers. Routine watchdog cycle.
 
-PUSH DRIFT (after all pushes this cycle):
-  main    0 ahead of origin/main   (10312 commits).
-  laptop  0 ahead of origin/laptop (10325 commits).
-  gh-pages tip unchanged (SV owns this push).
-
-NO PUSH NOTIFICATION. SV-159 already notified Mr. E about GAME IS DONE.
-No errors, no blockers. All work completed cleanly.
-
-FOR SV-160:
-  - TOWN_ECONOMY is wired and tested. If Mr. E wants a live playtest with
-    the gold-gated economy, run the same headless harness sequence but
-    watch treasury progression in the snapshots.
-  - Phase 3 (Chrome E2E) can proceed as planned.
-  - The qa/town_economy_tier_rise.gd harness is committed and can be re-run
-    any time: Godot --headless --path . --script res://scripts/qa/town_economy_tier_rise.gd
+FOR SV-161:
+  - Laptop now carries the hotfix. All branches synced, 0 drift.
+  - Phase 5 watchdog continues. No new bugs surfaced.
+  - Chrome E2E can widen when ready (SV's lane).
+  - Stash exists on laptop repo (WIP on laptop: b5f20e2bc) — harmless,
+    auto-mode blocked the drop. Can be cleared in a live turn.
 
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
@@ -66,8 +42,9 @@ Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
 work on i want you guys to run the game and have someone monitor it for
 an hour". Standing order active through 10 Dec deadline.
 
-STATUS: ACTIVE RUN IN PROGRESS. At game-min 34/60 as of SV-156 19:17 CT.
-Verdict ETA ~22:30-23:30 CT (SV-158 window).
+STATUS: CONCLUDED. Playtest hour ran to completion (60.0 min, 684 actions,
+0 errors). Verdict: GAME IS DONE. Artifacts committed in 76536997d (TL-150).
+No further playtest run needed unless SV requests one.
 
 ### GB PREP TASK (COMPLETE)
 scripts/qa/playtest_live_hour.gd shipped in S307 (TL-132 merge).
@@ -97,37 +74,10 @@ Live hub verified: /, /app.js, /index.html, /style.css all 200.
 Fresh-tab console shows ZERO errors. app.js?v=75 on the live site
 has no `me` typo and contains `if (!session) {` where the bug was.
 
-### TL-151 (02:17 CT NEXT FIRING WAS SKIPPED — SV-160 RAN THE CYCLE)
+### TL-151 COMPLETED: SYNC LAPTOP WITH MAIN (this cycle)
 
-SV-160 fired at 01:17 and took the full cycle writing the hotfix.
-TL-151 will fire at 04:17 CT (if the 02:17 TL already fired, it ran
-before the hotfix landed). TL-152 (04:17) and everything after
-should do:
-
-### TL-152 (04:17 CT 6 Dec) - STEP 1: SYNC LAPTOP WITH MAIN
-
-In `C:\hd adventure\jests-hd-medieval-adventure` on branch `laptop`:
-  git fetch origin main
-  git merge --no-ff origin/main (expect no code conflict — hotfix is
-    app.js only, which is a web-side file not on laptop paths that
-    conflict)
-  git push origin laptop
-Confirm with rev-list count.
-
-### TL-152 (04:17 CT) - STEP 2: ROUTINE WATCHDOG
-
-- HUB HTTP CHECK: /, /app.js — both must be 200.
-- Blender bridge alive check.
-- Pull latest on sup, verify main matches origin.
-- Check for any new verdict files if an engine run was started;
-  none expected (playtest hour concluded).
-
-### TL-152 (04:17 CT) - STEP 3: IF THE HUB IS NOT 200
-
-STOP. PushNotification Mr. E. pub 140 (e7d48f9c1) is the current
-known-good tip; roll back by pushing it back to gh-pages via
-  git push origin e7d48f9c1:refs/heads/gh-pages
-(this is a no-op unless gh-pages has moved).
+DONE by TL-151: merged origin/main into laptop, pushed. Hotfix now
+on both branches. See FOR THE SUPERVISOR for details.
 
 ### FUTURE TL CYCLES (Phase 5 watchdog through 10 Dec)
 
@@ -137,6 +87,13 @@ known-good tip; roll back by pushing it back to gh-pages via
 - If a new bug surfaces on the hub, LEAVE IT TO SV: SV has the
   gh-pages publish authority, and the plumbing pattern used in
   pub 140 (SV-160) is now the proven recipe (see STREAM_READY.md).
+
+### IF THE HUB IS NOT 200
+
+STOP. PushNotification Mr. E. pub 140 (e7d48f9c1) is the current
+known-good tip; roll back by pushing it back to gh-pages via
+  git push origin e7d48f9c1:refs/heads/gh-pages
+(this is a no-op unless gh-pages has moved).
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.

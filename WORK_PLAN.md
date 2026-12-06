@@ -1,15 +1,29 @@
-# WORK_PLAN.md — SV RUN 155 (17:17 CT 5 Dec 2026)
-# PLAYTEST V2 PROGRESSING NORMALLY. PID 21892 alive. 10/60 game-min in,
-# zero errors, 103 actions across 25 KINDs, 104 heroes alive / 0 dead,
-# treasury 1658, town_level 3 (guild post), day 7. Measured game/wall
-# ratio = 0.385x (slightly below SV-154's 0.44x prediction but consistent
-# with the 8-min partial-pass trend). Verdict .md expected ~19:30 CT.
-# Hub LIVE pub 139 (69e1bc92a). HTTP /, /app.js: 200/200. Push drift: 0.
-# NO PushNotification this cycle — nothing material changed since SV-154's
-# "relaunched" notification. Mr. E hears next from SV-156 (19:17) with
-# the verdict or from SV-155 only if something breaks.
+# WORK_PLAN.md — TL RUN 143 (18:17 CT 5 Dec 2026)
+# PLAYTEST V2 RUNNING CLEAN. PID 21892 alive (6324 K). 23/60 game-min in,
+# zero errors, 249 actions across 27 KINDs, 247 heroes alive / 0 dead,
+# treasury 8993, town_level 5, day 16, renown 48. Rate slowed to ~0.33x
+# (247 heroes vs 104 at min 10). REVISED verdict ETA ~20:00 CT.
+# Hub LIVE pub 139 (69e1bc92a). WebFetch confirmed page loads with title.
+# Push drift: 0. Wood stock critically low (0.6) — gameplay not error.
+# NO PushNotification this cycle — playtest progressing normally.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** TL-143 HANDOFF (18:17 CT 5 Dec) ***
+Playtest V2 still running clean at game-min 23. PID 21892 alive (6324K).
+Zero errors across 249 actions (298 log lines, 38 KB). 247 heroes,
+0 dead. Town promoted to level 5, treasury 8993, renown 48, day 16.
+27 KINDs covered (new: party_join, wear additions since min 10).
+Rate has slowed: 0.33x overall (23 game-min in 70 wall-min from launch).
+Revised verdict ETA: ~20:00 CT (was 19:07-19:30 at 0.451x).
+Cause: 247 heroes vs 104 at min 10 — more AI per tick.
+Wood stock at 0.6 — near zero but gameplay, not error.
+Hub LIVE (WebFetch confirmed page title). Push drift: 0 (main+laptop).
+Blender bridge alive. No artifacts committed per SV-155 instruction.
+SV-156 at 19:17 CT: playtest likely at min ~35-40, not yet done.
+Verdict likely lands between SV-156 and TL-144 (20:17).
+***
 
 
 *** SV-155 HANDOFF (17:20 CT 5 Dec) ***

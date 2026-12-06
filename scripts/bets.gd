@@ -15,8 +15,65 @@ var round_id: int = 0
 var last_end: float = 0.0
 var history: Array[Dictionary] = []
 
+# ── E2: bet_lines from data/lore_lines.json (C-361 content) ──
+var _bl: Dictionary = {}
+var _bl_tried := false
+
 func setup(t: Node) -> void:
 	town = t
+
+# ── E2: lazy-load bet_lines from lore_lines.json ─────────
+func _bl_ready() -> bool:
+	if not _bl.is_empty():
+		return true
+	if _bl_tried:
+		return false
+	_bl_tried = true
+	var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+	if f:
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			var bl = (d as Dictionary).get("bet_lines")
+			if bl is Dictionary:
+				_bl = bl as Dictionary
+	return not _bl.is_empty()
+
+## E2: pick a random line from base + alt pools, replace tokens.
+func _bl_pick(key: String, tokens: Dictionary = {}) -> String:
+	if not _bl_ready():
+		return ""
+	var pool: Array = []
+	var base = _bl.get(key)
+	if base is Array:
+		pool.append_array(base as Array)
+	for suffix in ["_alt", "_alt2", "_alt3", "_alt4"]:
+		var alt = _bl.get(key + suffix)
+		if alt is Array:
+			pool.append_array(alt as Array)
+	if pool.is_empty():
+		return ""
+	var line: String = String(pool.pick_random())
+	for k in tokens:
+		line = line.replace("{%s}" % k, String(tokens[k]))
+	return line
+
+## E2: pick a reply string from the replies dict.
+func _bl_reply(key: String, tokens: Dictionary = {}) -> String:
+	if not _bl_ready():
+		return ""
+	var pool: Array = []
+	for suffix in ["", "_alt", "_alt2", "_alt3", "_alt4"]:
+		var rd = _bl.get("replies" + suffix)
+		if rd is Dictionary:
+			var val = (rd as Dictionary).get(key, "")
+			if val is String and String(val) != "":
+				pool.append(val)
+	if pool.is_empty():
+		return ""
+	var line: String = String(pool.pick_random())
+	for k in tokens:
+		line = line.replace("{%s}" % k, String(tokens[k]))
+	return line
 
 func open_round(topic: String, options: Array) -> Dictionary:
 	if active.size() > 0:
@@ -30,6 +87,10 @@ func open_round(topic: String, options: Array) -> Dictionary:
 		pool[opt] = 0
 	active = {"id": round_id, "topic": topic, "options": options,
 		"pool": pool, "bets": {}, "started": now}
+	# E2: crier announcement
+	var line := _bl_pick("open", {"topic": topic})
+	if line != "":
+		_say(line)
 	return {"ok": true, "round_id": round_id}
 
 func place_bet(user_id: String, option: String, amount: int) -> Dictionary:
@@ -78,6 +139,18 @@ func resolve(winner: String) -> Dictionary:
 	history.push_back(result)
 	if history.size() > 10:
 		history.pop_front()
+	# E2: crier announcements for result
+	var line := _bl_pick("result", {"option": winner, "total": str(total)})
+	if line != "":
+		_say(line)
+	if house > 0:
+		var hline := _bl_pick("house", {"gold": str(house)})
+		if hline != "":
+			_say(hline)
+	if w_pool == 0:
+		var nwline := _bl_pick("no_winner", {"option": winner})
+		if nwline != "":
+			_say(nwline)
 	active = {}
 	last_end = Time.get_unix_time_from_system()
 	return result
@@ -112,6 +185,10 @@ func _process(_delta: float) -> void:
 		_timeout()
 
 func _timeout() -> void:
+	# E2: crier announcement
+	var line := _bl_pick("timeout")
+	if line != "":
+		_say(line)
 	for uid in active["bets"]:
 		var b: Dictionary = active["bets"][uid]
 		var h: Dictionary = _hero(uid)
@@ -124,3 +201,8 @@ func _hero(user_id: String) -> Dictionary:
 	if not town or not town.roster:
 		return {}
 	return town.roster.heros.get(user_id, {})
+
+func _say(line: String) -> void:
+	if town and town.has_method("feed_line"):
+		town.feed_line(line)
+	print("BETS: " + line)

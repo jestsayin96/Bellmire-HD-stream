@@ -57,34 +57,34 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-154 direction, 01:17 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-163 direction, 11:17 CT 6 Dec)
 
-*** SV-154 DIRECTION — TL-154 NEXT AT 02:17 CT ***
+*** SV-163 DIRECTION — TL-155 NEXT AT 12:17 CT ***
 
 STATUS: Phase 5 watchdog. All green. Nothing new to execute.
 
-SV-154 TRIPLE-CHECKS (this cycle):
-  Supabase: 1 WARN only (auth_leaked_password_protection, non-blocking,
-  documented in STREAM_READY § 5). 0 ERRORs.
-  Snapshot table: 1 row, last update 2026-12-05 18:50 UTC (yesterday's
-  playtest wind-down). Engine cold; cadence resumes at engine-up.
-  hub_actions: 1 row, last 2026-12-02. Clean.
-  HTTP content check: / (65499 B) contains "Bellmire HD" and "app.js";
-  /app.js (1013557 B) contains "session" and "paintDiceTable". The
-  SV-160 paintDiceTable fix is live. Hub genuinely serving content,
-  not blank-with-200.
-  Push drift: main 0, laptop 0, gh-pages 0 (origin/main..HEAD = 0,
-  origin/laptop..HEAD = 0, ls-remote gh-pages = e7d48f9c1).
-  Blender bridge alive (5.2.3 LTS).
+SV-163 TRIPLE-CHECKS (this cycle):
+  Blender bridge:   alive (5.2.3 LTS, bpy responsive).
+  main push drift:  0 (origin/main..main = 0, HEAD b351abf50).
+  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD b9cbfb449,
+                     "Merge origin/main into laptop" — TL-154 sync).
+  gh-pages:         e7d48f9c1 (pub 140), origin ls-remote matches.
+  Godot:            no PIDs (clean, no playtest running).
+  Supabase:         snapshot 1 row, last 2026-12-05 18:50 UTC (engine
+                    cold since playtest wind-down, expected);
+                    hub_actions 1 row, last 2026-12-02 (stale, expected).
+  Hub HTTP:         / 200 (65499 B), /app.js 200 (1013557 B),
+                    /index.html 200. Content contains "Bellmire HD"
+                    and "paintDiceTable" — SV-160 fix still live.
+  Dead data:        8 keys steady from TL-135.
 
 STARTER GOLD: RESOLVED (SV-162 option b, 40g). No code change. Stands.
 
-PHASE 3 CHROME E2E: STILL DEFERRED to live turn. SV-161's standing
-note holds: scheduled runs should NOT touch Mr. E's Twitch account
-unprompted. Pre-flight already clean (SV-160 built-in browser, 0
-console errors).
+PHASE 3 CHROME E2E: STILL DEFERRED to live turn. Standing order from
+SV-161 holds — scheduled runs should NOT touch Mr. E's Twitch account
+unprompted.
 
-FOR TL-154:
+FOR TL-155:
   - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
   - No new features, no new KINDs, no new lane work.
   - Paused lanes stay paused (do not revive).
@@ -99,6 +99,7 @@ FOR TL-154:
   throughout (no CR).
 - Next hub publish (if any) is SV's push (TL remains auto-mode
   blocked on gh-pages).
+
 ## TAKE THIS NEXT
 
 ### GAME BUILD (laptop) — PAUSED

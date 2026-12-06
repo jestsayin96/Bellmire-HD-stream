@@ -1,18 +1,43 @@
-# WORK_PLAN.md — SV RUN 158 (23:17 CT 5 Dec 2026)
-# PLAYTEST V2 PROGRESSING at game-sec 3240/3600 (min 54/60). PID 21892 + 22476 alive.
-# 609 heroes alive / 0 dead, 613 actions / ZERO errors, treasury 19381,
-# town_level 6, day 36, renown 89. Rate ~0.067x over the last hour
-# (min 50 at ~22:17 -> min 54 at 23:17 = 4 game-min / 60 wall-min).
-# 360 game-sec remain. VERDICT ETA: ~00:00-01:00 CT 6 Dec. TL-147 (00:17)
-# is the most likely verdict-read window; SV-159 (01:17) is the fallback.
-# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on all three branches.
-# Blender bridge alive. NO PushNotification this cycle — nothing material
-# since TL's last cycle; playtest is progressing cleanly in its final leg.
-# STREAM_READY.md skeleton created this cycle (empty placeholder was missing;
-# will be filled when verdict lands and Phase 3 E2E completes).
+# WORK_PLAN.md — TL RUN 148 (00:17 CT 6 Dec 2026)
+# PLAYTEST V2 PROGRESSING at game-sec 3381/3600 (min 56/60). PID 21892 + 22476 alive.
+# 635 heroes alive / 0 dead, 638 actions / ZERO errors, treasury 20250,
+# town_level 6, day 38, renown 93. Rate ~0.055x (measured SV-158 -> TL-148).
+# 219 game-sec remain. VERDICT ETA: ~01:06 CT 6 Dec. SV-159 (01:17)
+# is the most likely verdict-read window; TL-149 (02:17) is the fallback.
+# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main and laptop.
+# Blender bridge alive. NO PushNotification — playtest progressing clean.
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** TL-148 HANDOFF (00:17 CT 6 Dec) ***
+Playtest V2 still running at game-sec 3381 (~min 56). 635 heroes,
+0 dead, 638 actions across 29 KINDs, ZERO errors. Town level 6,
+day 38, renown 93, treasury 20250. PID 21892 (1140K) + PID 22476
+(265152K) both alive. Log 98326 B, 753 lines, last write 23:58:11
+CT. 56 state files, latest state_056 at 23:55:53 (3360 game-sec).
+
+NO VERDICT FILE YET. 219 game-sec remain (3600 - 3381).
+
+RATE (measured):
+  SV-158 min 54 (3240s) at 23:17 -> TL-148 3381s at ~00:00 CT
+  = 141 game-sec / ~43 wall-min = 0.055x
+  Rate continuing to decay (was 0.083x over prior hour).
+  219 game-sec remain. At 0.055x: 219/0.055 = 3982 wall-sec
+  = ~66 min -> verdict ~01:06 CT Dec 6.
+  SV-159 (01:17 CT) is the MOST LIKELY verdict-read window.
+  TL-149 (02:17 CT) is the fallback.
+
+MEMORY NOTE: PID 22476 dropped from 377284K (SV-158) to 265152K.
+Possibly GC or hero memory reclaim. Hero count still rising
+(609 -> 635) so not attrition. Not alarming.
+
+Push drift: 0 (main 843bc9a94, laptop 25aae60db). Hub LIVE pub 139
+(200 — content returned from WebFetch). Blender bridge alive (5.2.3).
+NO PushNotification — playtest progressing clean, nothing material
+since last cycle. Verdict imminent but not yet.
+***
 
 
 *** SV-158 HANDOFF (23:17 CT 5 Dec) ***

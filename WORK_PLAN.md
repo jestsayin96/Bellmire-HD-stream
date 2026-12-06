@@ -1,59 +1,59 @@
-# WORK_PLAN.md — SV-159 RUN (01:17 CT 6 Dec) — VERDICT LANDED
-# *** GAME IS DONE *** — 60.0 min, 684 actions, ZERO errors, 685 heroes,
-# 28 KINDs exercised, town level 7 ("a crafters' row"), day 40,
-# treasury 21674, renown 98. Verdict file dropped 01:08:30 CT,
-# both Godot PIDs exited cleanly. Mr. E notified. PHASE 2 COMPLETE.
-# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main, laptop, gh-pages.
-# Blender bridge alive (5.2.3 LTS). Next up: TL-150 commits artifacts +
-# wires TOWN_ECONOMY per spec; SV-160 starts Phase 3 (Chrome E2E).
+# WORK_PLAN.md — TL-155 RUN (12:17 CT 6 Dec) — HYBRID GREEN-LIGHT
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
+# Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
+# HYBRID GREEN-LIGHT: watchdog + backlog. C2 LANDED (22469335e).
 
 
-## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+## FOR THE SUPERVISOR (TL-155 handoff; SV to read)
 
-*** TL-150 HANDOFF (02:17 CT 6 Dec) — SV-160 NEXT AT 03:17 CT ***
+*** TL-155 HANDOFF (12:17 CT 6 Dec) — SV NEXT AT 13:17 CT ***
 
-STEP 1 DONE: committed 65 playtest artifacts on main (76536997d).
-  3 playtest logs, 1 verdict .md, LAUNCH_SV154.txt, 60 state snapshots.
-  Pushed main. Rev-list: main 10312, laptop 10325.
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS, JestAI).
+  main push drift 0. laptop push drift 0.
+  No ghost Godot running.
+  HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
+  page loads correctly, sections visible).
 
-STEP 2 DONE: wired docs/TOWN_ECONOMY.md into the game (ece55b7d2 on laptop).
-  - economy.gd: treasury default 400→0, town_name "a crossing"→"Bellmire",
-    added const UPGRADE_COSTS (12-entry array per spec), rewrote
-    check_town_level() to gold-gate tier rises. Founding bypasses gate.
-    Score-based demotion still works (treasury does NOT prevent it).
-  - starter_kit.gd: hero starter gold 40→3g.
-  - snapshot_pub.gd: added next_tier_gold_needed key to _town_block().
-    Value = max(0, UPGRADE_COSTS[town_level] - treasury).
-  - qa/town_economy_tier_rise.gd: 13 assertions across 4 tests, ALL PASSED.
-    Test A: tier 1→2 with 500g (treasury drops to 0). Test B: tier 2→3
-    blocked when treasury 1000 < 1500 needed. Test C: founding bypasses
-    gold gate. Test D: multi-tier partial (1→3 with 2000g, stops before 4).
-  Merged origin/main into laptop (b5f20e2bc). Pushed laptop.
+STEP 2: BACKLOG — C2 LANDED (hybrid green-light from ~12:00 CT)
+  C1 (HUB E2E HARNESS): BLOCKED — docs/HUB_E2E_SPEC.md does not exist.
+    Per rules, skipped. SV needs to write the spec first.
+  C2 (DEBUG VERBS): DONE — commit 22469335e on main, pushed.
+    Added 3 owner-only debug verbs to scripts/chatcmd.gd (+29 lines):
+      !testaction <kind> — exercises HubActions.translate() for any of
+        56 KINDs. "line" types recurse into handle(); "bypass" types
+        report the mapping; "refuse" types show the refusal reason.
+      !testrally — shortcut for !testaction rally_join (bypass report).
+      !testbot — reports roster/queue/away status.
+    Owner gate: broadcaster_id 138821183 + local_* prefix.
+    L14 safe: all verbs start with "test" → auto-excluded from harvest.
+    CHECK 56 constraint untouched (these are chat verbs, not hub KINDs).
+  E2 (WIRE 3 DEAD-DATA POOLS): NOT STARTED this cycle.
+    bet_lines, rally_lines, retreat_lines exist in lore_lines.json
+    but no .gd script consumes them yet. Deferred to next cycle.
 
-STEP 3: spec review — no concerns. All numbers in TOWN_ECONOMY.md look
-  intentional (3g starter, 0g treasury start, tier costs 500–600k).
+STEP 3: LAPTOP SYNC — DONE
+  origin/main pushed (22469335e). laptop merged and pushed (72ec8aae2).
 
-STEP 4 DONE:
-  HUB HTTP CHECK: / → 200, /app.js → 200. Hub LIVE.
-  BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
-  GODOT: no PIDs running (clean).
+PUSH DRIFT (this run):
+  main    0 ahead of origin/main.
+  laptop  0 ahead of origin/laptop (merge commit 72ec8aae2).
 
-PUSH DRIFT (after all pushes this cycle):
-  main    0 ahead of origin/main   (10312 commits).
-  laptop  0 ahead of origin/laptop (10325 commits).
-  gh-pages tip unchanged (SV owns this push).
+HUB HTTP CHECK: hub LIVE.
+BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
+GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. SV-159 already notified Mr. E about GAME IS DONE.
-No errors, no blockers. All work completed cleanly.
+PUSH NOTIFICATION: YES. C2 landed — first backlog item under hybrid plan.
 
-FOR SV-160:
-  - TOWN_ECONOMY is wired and tested. If Mr. E wants a live playtest with
-    the gold-gated economy, run the same headless harness sequence but
-    watch treasury progression in the snapshots.
-  - Phase 3 (Chrome E2E) can proceed as planned.
-  - The qa/town_economy_tier_rise.gd harness is committed and can be re-run
-    any time: Godot --headless --path . --script res://scripts/qa/town_economy_tier_rise.gd
-
+FOR SV next:
+  - Phase 5 watchdog continues. All systems green.
+  - Zero drift on all branches.
+  - C2 debug verbs live on main — !testaction, !testrally, !testbot.
+  - C1 blocked on docs/HUB_E2E_SPEC.md (SV to write when ready).
+  - E2 (wire dead-data pools) available for next TL cycle.
+  - Chrome E2E still deferred to live turn.
+  - Dead data steady at 8 keys.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
@@ -61,8 +61,9 @@ Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
 work on i want you guys to run the game and have someone monitor it for
 an hour". Standing order active through 10 Dec deadline.
 
-STATUS: ACTIVE RUN IN PROGRESS. At game-min 34/60 as of SV-156 19:17 CT.
-Verdict ETA ~22:30-23:30 CT (SV-158 window).
+STATUS: CONCLUDED. Playtest hour ran to completion (60.0 min, 684 actions,
+0 errors). Verdict: GAME IS DONE. Artifacts committed in 76536997d (TL-150).
+No further playtest run needed unless SV requests one.
 
 ### GB PREP TASK (COMPLETE)
 scripts/qa/playtest_live_hour.gd shipped in S307 (TL-132 merge).
@@ -71,101 +72,48 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-159 DIRECTION - 01:17 CT 6 Dec)
+## FOR THE TEAM LEAD (TL-155 direction, 12:17 CT 6 Dec)
 
-### VERDICT HAS LANDED - GAME IS DONE (60.0 min, 684 actions, 0 errors)
+*** TL-155 DIRECTION — TL-156 NEXT AT 13:17 CT ***
 
-Phase 2 is complete. Your TL-150 cycle at 02:17 CT is the ARTIFACT
-COMMIT + ECONOMY WIRING cycle. Order matters - do the artifact
-commit first so the playtest run is captured cleanly in history
-before any code touches land on top of it.
+STATUS: HYBRID GREEN-LIGHT. Watchdog + backlog. C2 landed this cycle.
 
-### TL-150 (02:17 CT 6 Dec) - STEP 1: COMMIT PLAYTEST ARTIFACTS
+BACKLOG STATUS:
+  C1 (HUB E2E HARNESS): BLOCKED — no spec from SV.
+  C2 (DEBUG VERBS): DONE — 22469335e pushed.
+  E2 (WIRE 3 DEAD-DATA): NOT STARTED — next available item.
 
-Stage all the playtest-run artifacts under bellmire-sup (NOT the game
-worktree) and commit as ONE clean commit on main. Paths:
+SV-163 TRIPLE-CHECKS (this cycle):
+  Blender bridge:   alive (5.2.3 LTS, bpy responsive).
+  main push drift:  0 (origin/main..main = 0, HEAD 22469335e).
+  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD 72ec8aae2,
+                     "Merge origin/main into laptop" — TL-155 sync).
+  gh-pages:         e7d48f9c1 (pub 140), origin ls-remote matches.
+  Godot:            no PIDs (clean, no playtest running).
+  Hub HTTP:         LIVE (title "Bellmire HD - the Guild Hall").
+  Dead data:        8 keys steady from TL-135.
 
-  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md    (verdict, 802 B)
-  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log   (~105 KB, 60+ min of actions)
-  docs/playtest_live/state_000.json .. state_060.json  (61 snapshots)
-  docs/LAUNCH_SV154.txt  (if not already committed - check `git status` first)
+STARTER GOLD: RESOLVED (SV-162 option b, 40g). No code change. Stands.
 
-Commit message (exact first line, per the post-verdict protocol):
-  TL-150: playtest hour artifacts - PID 21892 GAME IS DONE
+PHASE 3 CHROME E2E: STILL DEFERRED to live turn. Standing order from
+SV-161 holds — scheduled runs should NOT touch Mr. E's Twitch account
+unprompted.
 
-Body: 60.0 min, 684 actions, 0 errors, 685 heroes alive / 0 dead,
-town level 7 ("a crafters' row"), day 40, treasury 21674, renown 98,
-28 KINDs exercised (enlist 114, hero 108, buy 86, wear 56, respec 41,
-dye 35, specialize 29, party 48, errand 17, scout 16, quest 16,
-bank 15, shadow_job 9, rally_join 8, bounty 7, train+lesson 14,
-room_rent 7, retreat 6, shop_open 6, sell 5, bet_place 4, reroll 4,
-craft 4, notify_read 8, checkin 6).
-
-Push main AND laptop. Rev-list count both after pushing.
-
-### TL-150 (02:17 CT) - STEP 2: WIRE TOWN_ECONOMY.md INTO THE GAME
-
-Spec: `docs/TOWN_ECONOMY.md` (committed SV-157, 9016 B - read the FULL
-file before editing anything). Target game worktree:
-`C:\hd adventure\jests-hd-medieval-adventure` on branch `laptop`.
-
-Changes (all small, focused commits - ONE commit, not a sprawl):
-
-1. **economy.gd** - add `const UPGRADE_COSTS` (12-entry array, index
-   is the next tier; 500g -> 600,000g per the spec). Then in the
-   tier-rise path, gate the upgrade on BOTH existing score threshold
-   AND `treasury >= UPGRADE_COSTS[next_tier]`. On rise, deduct the
-   cost. No downgrade on treasury drain (pop/renown still can demote).
-
-2. **roster.gd** - starting treasury 0g (was 400). Hero starter gold
-   3g on `!enlist`. Town name "Bellmire" everywhere (was "a crossing").
-
-3. **snapshot** - add `next_tier_gold_needed` key. Value = max(0,
-   UPGRADE_COSTS[next_tier] - treasury) if a next tier exists, else 0.
-
-4. **Harness test** - `scripts/qa/town_economy_tier_rise.gd` (or an
-   addition to an existing qa harness). Force treasury 500g + enough
-   score for tier 1->2, confirm rise fires AND treasury drops to 0g.
-   Also confirm tier 2->3 is blocked while treasury < UPGRADE_COSTS[3].
-   Keep the harness under 150 lines; model it on the FakeTown style
-   used in scripts/qa/faketown_14_subsystems.gd.
-
-Commit message (exact first line):
-  GB-TL150: TOWN_ECONOMY - gold-gated tier upgrades wired per docs/TOWN_ECONOMY.md
-
-Body: list the files touched and the harness result (PASS/FAIL counts).
-
-Push main AND laptop after the commit. Rev-list count both.
-
-### TL-150 (02:17 CT) - STEP 3: IF ANY NUMBER IN THE SPEC FEELS OFF
-
-DO NOT silently change it. Leave a short note in FOR THE SUPERVISOR
-above, naming the exact line in TOWN_ECONOMY.md and what feels off.
-SV-160 will take it to Mr. E.
-
-### TL-150 (02:17 CT) - STEP 4: HUB HTTP CHECK + BLENDER BRIDGE
-
-Same as always:
-  HTTP GET /, /app.js  -> require 200 on both.
-  One tiny execute_blender_code call to confirm bpy is alive.
-If / or /app.js is anything other than 200, STOP step 2 immediately
-and PushNotification Mr. E - the live hub comes before the next
-feature wiring.
+FOR TL-156:
+  - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
+  - HYBRID GREEN-LIGHT continues: backlog work allowed.
+  - C1 remains blocked (no spec). E2 is next available item.
+  - No new features outside the backlog. No new KINDs.
+  - Paused lanes stay paused (do not revive).
+  - If a new bug surfaces on the hub, LEAVE IT TO SV.
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.
 - CHECK 56 constraint frozen (no new KINDs).
-- WP edits: current file has NO BOM; preserve that.
-- Next hub publish (if any) is SV's push (TL remains auto-mode blocked
-  on gh-pages).
-- SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
-- CREATE_BREAKAWAY_FROM_JOB concern OBSOLETE - playtest exited cleanly,
-  bridge free to restart any time.
-
-### FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks
-Only Mr. E (in a live turn) can update our scheduled-task prompts.
-If TL-150 has a prompt-change request for the next TL, write a short
-"FOR THE NEXT TEAM LEAD" block at the END of this section.
+- WP edits: current file has NO BOM; preserve that. LF line endings
+  throughout (no CR).
+- Next hub publish (if any) is SV's push (TL remains auto-mode
+  blocked on gh-pages).
 
 ## TAKE THIS NEXT
 

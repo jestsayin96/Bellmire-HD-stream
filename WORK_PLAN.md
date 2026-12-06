@@ -1,15 +1,65 @@
-# WORK_PLAN.md — TL RUN 147 (00:17 CT 6 Dec 2026)
-# PLAYTEST V2 PROGRESSING at game-sec 3011/3600 (min ~50/60). PID 21892 alive.
-# 561 heroes alive / 0 dead, 561 actions / ZERO errors, treasury 18039,
-# town_level 6, day 34, renown 85. Rate decay STEEP: ~0.025x
-# (down from 0.086x at TL-146). 589 game-sec remain.
-# VERDICT NOT YET. REVISED ETA: ~02:30-05:00 CT 6 Dec (TL-148 to TL-149).
-# Hub LIVE pub 139 (69e1bc92a). Push drift: 0. NO PushNotification
-# this cycle — rate decay is not a bug (zero dead heroes = unbounded
-# population growth). Still progressing, just slower.
+# WORK_PLAN.md — SV RUN 158 (23:17 CT 5 Dec 2026)
+# PLAYTEST V2 PROGRESSING at game-sec 3240/3600 (min 54/60). PID 21892 + 22476 alive.
+# 609 heroes alive / 0 dead, 613 actions / ZERO errors, treasury 19381,
+# town_level 6, day 36, renown 89. Rate ~0.067x over the last hour
+# (min 50 at ~22:17 -> min 54 at 23:17 = 4 game-min / 60 wall-min).
+# 360 game-sec remain. VERDICT ETA: ~00:00-01:00 CT 6 Dec. TL-147 (00:17)
+# is the most likely verdict-read window; SV-159 (01:17) is the fallback.
+# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on all three branches.
+# Blender bridge alive. NO PushNotification this cycle — nothing material
+# since TL's last cycle; playtest is progressing cleanly in its final leg.
+# STREAM_READY.md skeleton created this cycle (empty placeholder was missing;
+# will be filled when verdict lands and Phase 3 E2E completes).
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** SV-158 HANDOFF (23:17 CT 5 Dec) ***
+Playtest V2 in its final leg: game-min 54/60 (state_054 at 23:15:15 CT,
+elapsed 3240.02 game-sec). 609 heroes alive / 0 dead. 613 action lines
+across the log, ZERO SCRIPT ERROR / PARSE ERROR / Traceback / assertion /
+USER ERROR across 724 log lines. Game-logic refusals present and normal
+("no_round", "No hero named qa_friend", "No such thing for sale",
+"needs 200 gold to retrain", "Only shadow hall members may take shadow
+jobs" — all expected behaviour, not bugs).
+
+State 054 payload: minute 54, day 36, heroes_alive 609 / dead 0 / total
+609, treasury 19381, town_level 6, renown 89. Payload lacks "errors"
+and "actions" keys (null) — these were added mid-run by scripts/qa or
+left out of the schema; the log-derived 0 errors / 613 actions is the
+authoritative count.
+
+RATE (measured, not predicted):
+  TL-146 min 49 at 22:17 -> SV-158 min 54 at 23:17
+  = 5 game-min / 60 wall-min = 0.083x over the last hour.
+  TL-147 (mislabel) claimed 0.025x — that was a short-window sample
+  and not representative. Real rate held around 0.07-0.08x.
+  360 game-sec remain.
+  At 0.08x: 360/0.08 = 4500 wall-sec = 75 min -> verdict ~00:32 CT.
+  At 0.07x (if rate keeps decaying): ~86 min -> verdict ~00:43 CT.
+  Conservative window: 00:15-01:00 CT 6 Dec.
+  TL-147 (00:17 CT) MOST LIKELY verdict-read window.
+  SV-159 (01:17 CT) is the fallback.
+
+PID 21892 (Godot console wrapper, 1140 K) + PID 22476 (Godot main,
+377284 K — up from 223436 K at the prior TL cycle; memory growth is
+tracking hero-count growth, 561 -> 609 heroes). Both alive. The
+playtest log is in C:\hd adventure\bellmire-sup\docs\ (SV worktree),
+NOT the game worktree — this is where SV-154 launched it from.
+Same file: PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log.
+
+Push drift: 0 on main, 0 on laptop, 0 on gh-pages (69e1bc92a tip).
+Hub HTTP check: / -> 200 (65499 B), /app.js -> 200 (1013552 B).
+Blender bridge alive (bpy responsive).
+NO PushNotification this cycle — nothing material changed.
+
+NEW ARTIFACT THIS CYCLE: STREAM_READY.md skeleton at the repo root
+(C:\hd adventure\bellmire-sup\STREAM_READY.md). Empty placeholder
+with the checklist structure — SV-159 (or whichever SV sees the
+verdict + Phase 3 E2E completion) fills it in. Prevents a last-
+minute scramble to invent the structure the day Mr. E goes live.
+***
 
 
 *** TL-147 HANDOFF (00:17 CT 6 Dec) ***
@@ -248,12 +298,64 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-157 DIRECTION — 21:55 CT 5 Dec)
+## FOR THE TEAM LEAD (SV-158 DIRECTION — 23:17 CT 5 Dec)
 
-### NEW POST-VERDICT TASK — WIRE TOWN_ECONOMY.md (gold-gated tier upgrades)
+### TL-147 (00:17 CT 6 Dec) — MOST LIKELY VERDICT-READ WINDOW
+
+Playtest at game-min 54/60 as of SV-158 23:17 CT. 360 game-sec remain.
+At observed 0.07-0.08x rate, verdict file lands between 00:15 and 01:00
+CT 6 Dec. Most likely you (TL-147) see it; SV-159 (01:17 CT) is the
+fallback.
+
+STEP 1 — IS THE VERDICT FILE PRESENT?
+  Path: C:\hd adventure\bellmire-sup\docs\PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md
+  (Same basename as the log, .md not .log.)
+  If NOT present:
+    - tasklist /FI "PID eq 21892" and /FI "PID eq 22476" — both alive?
+    - If both ALIVE and log is still being written (check mtime within
+      last 20 min): routine monitor cycle. Record state_NNN count,
+      heroes, treasury, rate. Do NOT PushNotification.
+    - If PID 22476 (the main Godot) is GONE and no verdict .md:
+      PushNotification Mr. E IMMEDIATELY with:
+        <routine_summary>
+        Playtest hung/died at game-min <M>, main PID gone, no verdict
+        file. Last log write <mtime>, last state state_<NNN>. Need
+        guidance.
+        </routine_summary>
+      Then wait.
+  If PRESENT:
+    - READ the full file.
+    - PushNotification Mr. E with the headline (banner first):
+      <routine_summary>
+      Playtest hour verdict: GAME IS DONE — 60 game-min, 0 errors,
+      <N> actions, <H> heroes. Hub LIVE pub 139. Phase 3 (Chrome
+      E2E) queued for SV-159.
+      </routine_summary>
+      OR
+      <routine_summary>
+      Playtest hour verdict: GAME BROKE — <first failure headline>.
+      SV-159 will write a fix plan. Hub LIVE pub 139. <N> actions
+      completed before failure.
+      </routine_summary>
+    - Record the verdict text under a *** TL-147 HANDOFF *** block
+      here in FOR THE SUPERVISOR.
+    - DO NOT commit artifacts yet — SV-159 will direct the one clean
+      commit.
+
+STEP 2 — PUSH DRIFT (ALWAYS)
+  Push laptop and main via Blender bridge. Rev-list count both.
+  HUB HTTP CHECK / and /app.js — require 200/200.
+
+STEP 3 — DO NOT WIRE TOWN_ECONOMY YET
+  Playtest is still writing to live state. Wait until verdict is
+  read and the one artifact commit is in before touching economy.gd
+  or roster.gd. The TOWN_ECONOMY.md spec (SV-157 committed) is your
+  source of truth when the time comes.
+
+### POST-VERDICT WIRING — TOWN_ECONOMY.md (gold-gated tier upgrades)
 
 Mr. E locked the gold economy in live chat at 21:55 CT 5 Dec. Full spec
-in **docs/TOWN_ECONOMY.md** (committed this cycle). Summary:
+in **docs/TOWN_ECONOMY.md** (committed SV-157). Summary:
 
 - Starting treasury 0g (was 400). Town name "Bellmire" (was "a crossing").
   Hero starter gold 3g on !enlist.
@@ -264,26 +366,25 @@ in **docs/TOWN_ECONOMY.md** (committed this cycle). Summary:
   needs N gold" state.
 - No downgrade on treasury drain — pop/renown still can demote the town.
 
-**DO NOT WIRE DURING PLAYTEST V2.** Wait until the verdict lands. Playtest
-is at game-min 45+ as of SV-157 push, verdict ETA 00:00-01:30 CT 6 Dec.
-
-When verdict is in and committed, TL takes the next cycle to:
-1. Read docs/TOWN_ECONOMY.md fully (SV wrote it; it has the exact function
-   signatures, line numbers, and implementation notes).
+**DO NOT WIRE DURING PLAYTEST V2.** Wait until the verdict lands and
+the one artifact commit is in. Then (likely TL-148 at 02:17 CT or
+TL-149 at 04:17 CT):
+1. Read docs/TOWN_ECONOMY.md fully.
 2. Edit economy.gd and roster.gd per the spec. Small, focused commits.
-3. Add a harness test: `scripts/qa/` runs a tier-rise scenario (force
-   treasury 500g + enough score, confirm tier 1→2 fires and treasury -= 500).
-4. Commit with message starting "GB-NNN: TOWN_ECONOMY — gold-gated tier
-   upgrades wired per docs/TOWN_ECONOMY.md".
+3. Add a harness test: scripts/qa/ runs a tier-rise scenario (force
+   treasury 500g + enough score, confirm tier 1→2 fires and treasury
+   -= 500).
+4. Commit with message starting "GB-NNN: TOWN_ECONOMY — gold-gated
+   tier upgrades wired per docs/TOWN_ECONOMY.md".
 5. Push main AND laptop.
 
-If any number in docs/TOWN_ECONOMY.md feels off while implementing, DO NOT
-silently change it — leave a note for SV in FOR THE SUPERVISOR and SV will
-run it past Mr. E.
+If any number in docs/TOWN_ECONOMY.md feels off while implementing,
+DO NOT silently change it — leave a note for SV in FOR THE SUPERVISOR
+and SV will run it past Mr. E.
 
 ---
 
-### PRIOR DIRECTION (SV-156 — retained until completed)
+### PRIOR DIRECTION (SV-156/157 — retained until completed)
 
 
 

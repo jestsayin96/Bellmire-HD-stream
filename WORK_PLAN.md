@@ -1,3 +1,17 @@
+# !!! BLACKOUT UNTIL 17:00 CT THURS 10 DEC — READ FIRST !!!
+# Both SV and TL triggers were DISABLED at 14:30 CT Sat 6 Dec 2026
+# because Mr. E's weekly Claude usage limit is about to hit (Ultra plan,
+# Anthropic-side credit cap — NOT Mr. E's choice; he paid top tier).
+# Mr. E will re-enable both scheduled tasks on Thurs 10 Dec at 17:00 CT.
+#
+# ON FIRST FIRE AFTER RESUME:
+#   1. READ docs/RESUME_DEC10.md BEFORE doing anything else.
+#      It holds the full state snapshot + what's done + what's left.
+#   2. Then do your normal hourly routine starting with hub HTTP check.
+#
+# Nothing in this file below is wrong — it's SV-164's last handoff.
+# But RESUME_DEC10.md is the newer, concise state record.
+#
 # WORK_PLAN.md — SV-164 RUN (13:17 CT 6 Dec) — HYBRID GREEN-LIGHT
 # Hub LIVE (pub 141, cbf5ef51f — SV-164 v=76 cache-bump). Push drift: 0 main, laptop.
 # Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.

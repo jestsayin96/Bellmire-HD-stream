@@ -1,7 +1,7 @@
 # STREAM_READY.md — Bellmire HD launch-day checklist
 
 Owner: Mr. E · Co-created by SV (Claude Opus 4.7) and TL (Claude Opus 4.6)
-Last updated: 5 Dec 2026 15:50 CT · Status: DRAFT (fill in your specifics)
+Last updated: 5 Dec 2026 21:55 CT · Status: DRAFT (fill in your specifics)
 
 Purpose: the single source of truth you (Mr. E) open on launch day, follow
 top to bottom, and ship. SV updates this every time something changes that
@@ -25,8 +25,94 @@ stale, SV is doing its job wrong.
       (not in the repo). Check in the Godot user folder.
 - [ ] BellmireBro Twitch bot has a valid oauth token that is NOT in the
       repo. Bot can post to jestsayin96's chat.
+- [ ] PRE-STREAM WIPE READINESS: identify the exact Godot user://
+      folder path on jestai and fill it into the T-2h section below.
+      Confirm `user://supabase.json` sits there with the service key.
 - [ ] `C:\hd adventure\trial-and-error-reference` not touched.
 - [ ] music-studio untouched (READ-ONLY).
+
+## T-2 hours — PRE-STREAM WIPE (critical — removes all test heroes)
+
+The playtest hero roster is 100% synthetic (every uid begins with `syn_`),
+plus the handful of pre-playtest real-test heroes still showing on the
+pub-139 snapshot (town level 2, 52 souls as of the 12:50 PM Dec 5 snap).
+NONE of those belong in the live-stream town — the only real heroes are
+viewers who type `!enlist` once the stream is on. NPCs (merchants,
+barkeeps, guards, patrol knights, bandits, monsters, quest-givers) are
+authored content and MUST stay.
+
+Mr. E confirmed (SV-157 live chat, 21:40 CT 5 Dec): fresh town name
+**"Bellmire"**, day 1, treasury seed **0g** (poor town by a dungeon),
+renown 0 — a clean Hamlet start. Hero starter gold on `!enlist` is
+**3g** (set in `Roster.fresh()` — see docs/TOWN_ECONOMY.md for the full
+gold economy and tier-up cost schedule locked 21:55 CT).
+
+### Step 1 — Supabase wipe (SV executes via MCP)
+
+```sql
+-- Nuke every hub_action row (both syn_* test and real-test leftovers).
+TRUNCATE public.hub_actions;
+
+-- Reset the single snapshot row to seeded-empty state. The engine's
+-- SnapshotPublisher will upsert over this within 15 s of launch, but
+-- seeding it means the hub never shows stale pre-stream data if the
+-- engine is slow to boot.
+UPDATE public.snapshot
+   SET day        = 1,
+       phase      = 'Day',
+       weather    = 'Clear',
+       town_level = 1,
+       town_name  = 'Bellmire',      -- Mr. E locked (name of the game)
+       treasury   = 0,               -- Mr. E locked (poor town by a dungeon)
+       renown     = 0,
+       heroes_alive = 0,
+       heroes_dead  = 0,
+       heroes_total = 0,
+       actions_total = 0,
+       errors_total  = 0,
+       kind_counts   = '{}'::jsonb,
+       updated_at    = now()
+ WHERE id = 1;
+```
+
+SV verifies with `SELECT count(*) FROM public.hub_actions;` (must return
+0) and `SELECT day, town_level, heroes_total, treasury FROM public.snapshot;`
+(must return the seeded row).
+
+### Step 2 — Local Godot save wipe (Mr. E executes on jestai)
+
+The engine cold-boots to day 1 Hamlet only if its `user://` save data
+is gone. On Windows that's `%APPDATA%\Godotpp_userdata\<project-name>\`
+(SV: resolve the exact folder name on jestai and fill in here before
+launch day — the Godot project name is set in `project.godot`).
+
+- **DELETE** every file in that folder EXCEPT `supabase.json` (the
+  service key — losing it kills snapshot publishing).
+- Keep `supabase.json` untouched. Verify by `dir %APPDATA%\Godotpp_userdata\<name>\supabase.json` → should still exist with its original size.
+
+Alternative (cleaner): rename the whole folder to `<name>_prestream_backup`,
+then copy ONLY `supabase.json` into a fresh empty `<name>\` folder. This
+preserves the test state in case we want to replay it.
+
+### Step 3 — Hub verification (SV)
+
+After Step 1+2, SV opens the live hub in a browser (no sign-in needed)
+and confirms:
+
+- Last-word banner reads something like "just started" (not "9 hours ago").
+- Town Level shows 1, Souls 0, Day 1.
+- `LIVE IN BELLMIRE` sidebar shows zero heroes.
+- No `syn_*` names anywhere.
+
+If any of those fail, DO NOT GO LIVE. Re-run Steps 1-2 and investigate.
+
+### Step 4 — Lock the wipe timing
+
+The wipe happens at T-2h so there's a two-hour buffer: if the Supabase
+snapshot writer has any drift or the hub's CDN caches the old state,
+it clears well before viewers arrive. Do NOT wipe within 15 min of go-live.
+
+---
 
 ## T-30 minutes (pre-show)
 
@@ -62,7 +148,7 @@ stale, SV is doing its job wrong.
 
 | Branch | Commit | Note |
 |---|---|---|
-| main | `24b67c99cc2a3161b92e5d3ef9153625a8cf5878` | SV-153 PIVOT v2 is the latest SV touch |
+| main | `bef9522f0` | SV-157 playtest-V2 handoff + T-2h pre-stream wipe step added |
 | laptop | `2fb634ba232109c258ce83c2b16d909958d09f33` | TL-141 last touched |
 | gh-pages | `69e1bc92ad6bdc58fa2c95a93cb521dc726b589c` | Live hub: `pub 139 — SV-153 FIX: rebuild gh-pages, clean paths, proper .nojekyll (restored hub after CR-corruption outage)` |
 

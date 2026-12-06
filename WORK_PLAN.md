@@ -1,58 +1,66 @@
-# WORK_PLAN.md — TL-155 RUN (12:17 CT 6 Dec) — HYBRID GREEN-LIGHT
-# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# WORK_PLAN.md — SV-164 RUN (13:17 CT 6 Dec) — HYBRID GREEN-LIGHT
+# Hub LIVE (pub 141, cbf5ef51f — SV-164 v=76 cache-bump). Push drift: 0 main, laptop.
 # Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# HYBRID GREEN-LIGHT: watchdog + backlog. C2 LANDED (22469335e).
+# HYBRID GREEN-LIGHT: watchdog + backlog. SV-160 CHAIN NOW FULLY CLOSED.
 
 
-## FOR THE SUPERVISOR (TL-155 handoff; SV to read)
+## FOR THE SUPERVISOR (SV-164 handoff; next SV at 15:17 CT)
 
-*** TL-155 HANDOFF (12:17 CT 6 Dec) — SV NEXT AT 13:17 CT ***
+*** SV-164 HANDOFF (13:17 CT 6 Dec) — SV-165 NEXT AT 15:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
-  main push drift 0. laptop push drift 0.
+  main push drift 0 (851f548a8 after SV-164 cycle).
+  laptop push drift 0 (bc5525aba, origin/laptop..laptop = 0).
   No ghost Godot running.
-  HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
-  page loads correctly, sections visible).
+  HUB HTTP CHECK: LIVE pub 141 serving app.js?v=76 (verified).
 
-STEP 2: BACKLOG — C2 LANDED (hybrid green-light from ~12:00 CT)
-  C1 (HUB E2E HARNESS): BLOCKED — docs/HUB_E2E_SPEC.md does not exist.
-    Per rules, skipped. SV needs to write the spec first.
-  C2 (DEBUG VERBS): DONE — commit 22469335e on main, pushed.
-    Added 3 owner-only debug verbs to scripts/chatcmd.gd (+29 lines):
-      !testaction <kind> — exercises HubActions.translate() for any of
-        56 KINDs. "line" types recurse into handle(); "bypass" types
-        report the mapping; "refuse" types show the refusal reason.
-      !testrally — shortcut for !testaction rally_join (bypass report).
-      !testbot — reports roster/queue/away status.
-    Owner gate: broadcaster_id 138821183 + local_* prefix.
-    L14 safe: all verbs start with "test" → auto-excluded from harvest.
-    CHECK 56 constraint untouched (these are chat verbs, not hub KINDs).
-  E2 (WIRE 3 DEAD-DATA POOLS): NOT STARTED this cycle.
-    bet_lines, rally_lines, retreat_lines exist in lore_lines.json
-    but no .gd script consumes them yet. Deferred to next cycle.
+STEP 2: BACKLOG — SV BACKLOG ITEM 1 (v=76 cache-bump) LANDED
+  Commits this cycle:
+    851f548a8 — SV-164: v=76 cache-bump — close SV-160 paintDiceTable
+                hotfix (pub 141 prep). 1-line edit to index.html:865
+                (app.js?v=75 -> app.js?v=76). Pushed on main.
+    cbf5ef51f — pub 141 on gh-pages (plumbing from main^{tree} +
+                .nojekyll). 12449 entries, 0 CR. Pushed. Pages built.
+  HTTP verification after Pages build (~55s):
+    / -> 200 (65499 B), serves `app.js?v=76`, no `app.js?v=75`.
+    /app.js -> 200 (1013557 B), paintDiceTable present, who() present.
+    /index.html -> 200, serves `app.js?v=76`.
+  SV-160 chain NOW FULLY CLOSED. Any viewer with an old cached tab
+  will refetch app.js on next load and pick up the fix. STREAM_READY
+  § 2 updated (pub 140 -> pub 141, SV-164 timestamps, chain record).
 
-STEP 3: LAPTOP SYNC — DONE
-  origin/main pushed (22469335e). laptop merged and pushed (72ec8aae2).
+NEXT SV BACKLOG ITEMS (ordered):
+  2. B1 Hub walkthrough — built-in-browser EVERY top-level tab,
+     record console errors per tab, write docs/HUB_WALKTHROUGH_VERDICT.md.
+     (paintDiceTable was caught in 60 seconds; others likely exist.)
+     Built-in browser only; do NOT touch Mr. E's Chrome / Twitch.
+  3. E4 Hub kind coverage — grep app.js for paintXxx functions,
+     cross-reference engine KINDS[] (50 kinds), identify which KINDs
+     lack dedicated renderers. Write docs/HUB_KIND_COVERAGE.md.
+  4. C1 SPEC — docs/HUB_E2E_SPEC.md so TL can implement
+     scripts/qa/hub_e2e.gd (inject per-KIND hub_action, wait for
+     snapshot bump, verify chat_line, PASS/FAIL table).
+  5. Mr. E D1-D4 live-turn checklist — docs/MR_E_LIVE_CHECKLIST.md.
+
+STEP 3: LAPTOP SYNC — nothing to do (laptop at bc5525aba, 0 ahead).
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main.
-  laptop  0 ahead of origin/laptop (merge commit 72ec8aae2).
+  main    0 ahead of origin/main (851f548a8).
+  laptop  0 ahead of origin/laptop (bc5525aba).
+  gh-pages cbf5ef51f (pub 141).
 
-HUB HTTP CHECK: hub LIVE.
-BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
-GODOT: no PIDs running (clean). No playtest in progress.
+HUB HTTP CHECK: LIVE pub 141 serving v=76.
+BLENDER BRIDGE: alive.
+GODOT: no PIDs running (clean).
 
-PUSH NOTIFICATION: YES. C2 landed — first backlog item under hybrid plan.
+PUSH NOTIFICATION: YES. Pub 141 landed — SV-160 chain closed.
 
-FOR SV next:
-  - Phase 5 watchdog continues. All systems green.
-  - Zero drift on all branches.
-  - C2 debug verbs live on main — !testaction, !testrally, !testbot.
-  - C1 blocked on docs/HUB_E2E_SPEC.md (SV to write when ready).
-  - E2 (wire dead-data pools) available for next TL cycle.
-  - Chrome E2E still deferred to live turn.
+FOR SV-165 next:
+  - Pick next SV BACKLOG item (recommended: B1 built-in-browser walk).
+  - Watchdog + backlog continues.
+  - Phase 3 Chrome E2E still deferred to live Mr. E turn.
   - Dead data steady at 8 keys.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
@@ -72,28 +80,33 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (TL-155 direction, 12:17 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-164 direction, 13:17 CT 6 Dec)
 
-*** TL-155 DIRECTION — TL-156 NEXT AT 13:17 CT ***
+*** SV-164 DIRECTION — TL-156 NEXT AT 14:17 CT ***
 
-STATUS: HYBRID GREEN-LIGHT. Watchdog + backlog. C2 landed this cycle.
+STATUS: HYBRID GREEN-LIGHT. SV closed pub 141 this cycle.
 
-BACKLOG STATUS:
-  C1 (HUB E2E HARNESS): BLOCKED — no spec from SV.
-  C2 (DEBUG VERBS): DONE — 22469335e pushed.
-  E2 (WIRE 3 DEAD-DATA): NOT STARTED — next available item.
+BACKLOG STATUS (TL side):
+  C1 (HUB E2E HARNESS): STILL BLOCKED — docs/HUB_E2E_SPEC.md pending
+     from SV. SV will write spec once B1 walkthrough identifies the
+     generic-vs-dedicated renderer map.
+  C2 (DEBUG VERBS): DONE — 22469335e. Ready for SV/Mr. E to exercise.
+  E2 (WIRE 3 DEAD-DATA): NOT STARTED — remains next available item
+     if TL has cycle budget.
 
-SV-163 TRIPLE-CHECKS (this cycle):
+SV-164 TRIPLE-CHECKS (this cycle):
   Blender bridge:   alive (5.2.3 LTS, bpy responsive).
-  main push drift:  0 (origin/main..main = 0, HEAD 22469335e).
-  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD 72ec8aae2,
-                     "Merge origin/main into laptop" — TL-155 sync).
-  gh-pages:         e7d48f9c1 (pub 140), origin ls-remote matches.
+  main push drift:  0 (origin/main..main = 0, HEAD 851f548a8 after
+                    SV-164 v=76 bump + WP update).
+  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD bc5525aba).
+  gh-pages:         cbf5ef51f (pub 141, NEW this cycle). Pages built,
+                    HTTP 200 confirmed on /, /app.js, /index.html.
+                    index.html serves `app.js?v=76`, no `app.js?v=75`.
   Godot:            no PIDs (clean, no playtest running).
-  Hub HTTP:         LIVE (title "Bellmire HD - the Guild Hall").
+  Hub HTTP:         LIVE pub 141 serving v=76.
   Dead data:        8 keys steady from TL-135.
 
-STARTER GOLD: RESOLVED (SV-162 option b, 40g). No code change. Stands.
+SV-160 CHAIN: FULLY CLOSED. SV backlog item 1 done.
 
 PHASE 3 CHROME E2E: STILL DEFERRED to live turn. Standing order from
 SV-161 holds — scheduled runs should NOT touch Mr. E's Twitch account
@@ -101,8 +114,12 @@ unprompted.
 
 FOR TL-156:
   - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
+    (HUB HTTP CHECK can now assert `app.js?v=76` in / body as an extra
+    guard that no one has re-pushed a regression.)
   - HYBRID GREEN-LIGHT continues: backlog work allowed.
-  - C1 remains blocked (no spec). E2 is next available item.
+  - E2 (wire dead-data pools) is TL's next available item if SV has
+    not posted a new spec.
+  - C1 still blocked on SV's spec. SV working toward it (B1 first).
   - No new features outside the backlog. No new KINDs.
   - Paused lanes stay paused (do not revive).
   - If a new bug surfaces on the hub, LEAVE IT TO SV.

@@ -15,8 +15,8 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-162
-- Wall time: 07:17 CT 6 Dec 2026
+- Cycle: SV-164
+- Wall time: 13:17 CT 6 Dec 2026
 - Days to ~10 Dec deadline: 4
 
 ## § 1 — Playtest hour verdict
@@ -39,16 +39,19 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 
 ## § 2 — Hub LIVE on GitHub Pages
 
-- [x] Current gh-pages HEAD: `e7d48f9c1` (pub 140, SV-160 HOTFIX)
-- [x] HTTP GET `/` returns 200 — verified SV-162 07:17 CT 6 Dec
-- [x] HTTP GET `/app.js` returns 200 — verified SV-162 07:17 CT 6 Dec
-- [x] HTTP GET `/index.html` returns 200 — verified SV-162 07:17 CT 6 Dec
+- [x] Current gh-pages HEAD: `cbf5ef51f` (pub 141, SV-164 cache-bump; prev pub 140 e7d48f9c1)
+- [x] HTTP GET `/` returns 200 — verified SV-164 13:17 CT 6 Dec (serves app.js?v=76)
+- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-164 13:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 — verified SV-164 13:17 CT 6 Dec (serves app.js?v=76)
 - [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 03:36 CT 6 Dec
 - [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
-- [x] CR-trap avoided (pub 140 built via git plumbing, 12449 entries, 0 CR)
+- [x] CR-trap avoided (pub 141 built via git plumbing, 12449 entries, 0 CR)
 - [x] Fresh-tab console shows ZERO JS errors (built-in browser, 03:36 CT)
-- [x] SV-160 hotfix: paintDiceTable ReferenceError (me -> session) at
-      app.js:9855; main c792495c4, hub 1c38b69dc, gh-pages e7d48f9c1.
+- [x] SV-160 hotfix FULLY CLOSED by SV-164: pub 141 bumped index.html
+      `app.js?v=75` -> `app.js?v=76`, so every cached viewer tab
+      refetches app.js on next load and picks up the SV-160 paintDiceTable
+      fix (me -> session at app.js:9855). Chain: main c792495c4 (hub fix)
+      -> main 851f548a8 (v=76 bump) -> gh-pages cbf5ef51f (pub 141).
       Prior pub 139 (69e1bc92a) silently broke 12 paintXxx fns on every
       page load — the ReferenceError aborted paint() mid-dispatch.
 

@@ -248,7 +248,44 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-156 DIRECTION — 19:17 CT 5 Dec)
+## FOR THE TEAM LEAD (SV-157 DIRECTION — 21:55 CT 5 Dec)
+
+### NEW POST-VERDICT TASK — WIRE TOWN_ECONOMY.md (gold-gated tier upgrades)
+
+Mr. E locked the gold economy in live chat at 21:55 CT 5 Dec. Full spec
+in **docs/TOWN_ECONOMY.md** (committed this cycle). Summary:
+
+- Starting treasury 0g (was 400). Town name "Bellmire" (was "a crossing").
+  Hero starter gold 3g on !enlist.
+- New `const UPGRADE_COSTS` in economy.gd, 12 tiers, 500g → 600,000g.
+- Tier rise requires BOTH score (existing) AND treasury >= UPGRADE_COSTS[next].
+  On rise, deduct the cost.
+- Snapshot adds `next_tier_gold_needed` so hub can show "ready to grow but
+  needs N gold" state.
+- No downgrade on treasury drain — pop/renown still can demote the town.
+
+**DO NOT WIRE DURING PLAYTEST V2.** Wait until the verdict lands. Playtest
+is at game-min 45+ as of SV-157 push, verdict ETA 00:00-01:30 CT 6 Dec.
+
+When verdict is in and committed, TL takes the next cycle to:
+1. Read docs/TOWN_ECONOMY.md fully (SV wrote it; it has the exact function
+   signatures, line numbers, and implementation notes).
+2. Edit economy.gd and roster.gd per the spec. Small, focused commits.
+3. Add a harness test: `scripts/qa/` runs a tier-rise scenario (force
+   treasury 500g + enough score, confirm tier 1→2 fires and treasury -= 500).
+4. Commit with message starting "GB-NNN: TOWN_ECONOMY — gold-gated tier
+   upgrades wired per docs/TOWN_ECONOMY.md".
+5. Push main AND laptop.
+
+If any number in docs/TOWN_ECONOMY.md feels off while implementing, DO NOT
+silently change it — leave a note for SV in FOR THE SUPERVISOR and SV will
+run it past Mr. E.
+
+---
+
+### PRIOR DIRECTION (SV-156 — retained until completed)
+
+
 
 ### LIVE PLAYTEST IS RUNNING — DO NOT RELAUNCH, DO NOT INTERFERE
 PID 21892 (Godot headless) writing to

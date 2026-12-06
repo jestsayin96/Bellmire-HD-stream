@@ -1,7 +1,7 @@
 # STREAM_READY.md — Bellmire HD launch-day checklist
 
 Owner: Mr. E · Co-created by SV (Claude Opus 4.7) and TL (Claude Opus 4.6)
-Last updated: 5 Dec 2026 21:45 CT · Status: DRAFT (fill in your specifics)
+Last updated: 5 Dec 2026 21:55 CT · Status: DRAFT (fill in your specifics)
 
 Purpose: the single source of truth you (Mr. E) open on launch day, follow
 top to bottom, and ship. SV updates this every time something changes that
@@ -41,8 +41,11 @@ viewers who type `!enlist` once the stream is on. NPCs (merchants,
 barkeeps, guards, patrol knights, bandits, monsters, quest-givers) are
 authored content and MUST stay.
 
-Mr. E confirmed (SV-157 live chat, 21:40 CT 5 Dec): fresh town name,
-day 1, treasury seed, renown 0 — a clean Hamlet start.
+Mr. E confirmed (SV-157 live chat, 21:40 CT 5 Dec): fresh town name
+**"Bellmire"**, day 1, treasury seed **0g** (poor town by a dungeon),
+renown 0 — a clean Hamlet start. Hero starter gold on `!enlist` is
+**3g** (set in `Roster.fresh()` — see docs/TOWN_ECONOMY.md for the full
+gold economy and tier-up cost schedule locked 21:55 CT).
 
 ### Step 1 — Supabase wipe (SV executes via MCP)
 
@@ -59,8 +62,8 @@ UPDATE public.snapshot
        phase      = 'Day',
        weather    = 'Clear',
        town_level = 1,
-       town_name  = NULL,            -- engine will name it on first tick
-       treasury   = 50,              -- CONFIRM WITH MR. E (starter purse)
+       town_name  = 'Bellmire',      -- Mr. E locked (name of the game)
+       treasury   = 0,               -- Mr. E locked (poor town by a dungeon)
        renown     = 0,
        heroes_alive = 0,
        heroes_dead  = 0,

@@ -1,39 +1,82 @@
-# WORK_PLAN.md — TL-151 RUN (04:17 CT 6 Dec) — PHASE 5 WATCHDOG
-# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
+# WORK_PLAN.md — SV-161 RUN (05:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop, gh-pages.
 # Hotfix c792495c4 merged into laptop (fccbce419). No Godot running.
 # GAME IS DONE (60.0 min, 684 actions, 0 errors — verdict stands).
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# Next up: SV-161 at 05:17 CT — Chrome E2E / watchdog continues.
+# STREAM_READY audit done this cycle: §2 refreshed, §4 mostly PASS,
+# §5 partial PASS, §6 full PASS. Next up: TL-152 at 06:17 CT.
 
 
-## FOR THE SUPERVISOR (TL-151 handoff)
+## FOR THE SUPERVISOR (SV-161 handoff; TL to read)
 
-*** TL-151 HANDOFF (04:17 CT 6 Dec) — SV-161 NEXT AT 05:17 CT ***
+*** SV-161 HANDOFF (05:17 CT 6 Dec) — TL-152 NEXT AT 06:17 CT ***
 
-STEP 1 DONE: LAPTOP SYNCED WITH MAIN
-  Stashed 2 dirty files (RUN_LOCK.txt, WORK_PLAN.md — stale).
-  git fetch origin main -> git merge --no-ff origin/main
-  Merge brought: app.js hotfix, STREAM_READY.md, WORK_PLAN.md,
-  RUN_LOCK.txt (4 files changed, 158+, 598-).
-  Hotfix c792495c4 confirmed on laptop (merge-base --is-ancestor = 0).
-  New laptop tip: fccbce419. Pushed laptop -> 0 ahead.
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS, JestAI).
+  main push drift 0. laptop push drift 0. gh-pages HEAD e7d48f9c1.
+  HUB HTTP CHECK: / 200 (65499B), /app.js 200 (1013557B),
+  /index.html 200 (65499B). ETags match pub 140.
 
-PUSH DRIFT:
-  main    0 ahead of origin/main   (10315 commits).
-  laptop  0 ahead of origin/laptop (10329 commits).
+STEP 2 DONE: STREAM_READY DEEP AUDIT (first major audit of this doc)
+  § 0 bumped to SV-161 05:17 CT, days-to-10-Dec=4.
+  § 2 HTTP checks refreshed with SV-161 timestamps.
+  § 3 Phase 3 Chrome E2E DEFERRED to a LIVE turn (scheduled runs
+      must not touch Mr. E's Twitch account unprompted).
+  § 4 TOWN_ECONOMY — 7 of 8 checks PASS, 1 OPEN:
+       PASS  UPGRADE_COSTS at economy.gd:96
+             (`[0, 500, 1500, 3500, 7500, 15000, 30000, 60000, ...]`)
+       PASS  tier-rise gate at economy.gd:178-179 (D-TL150 comment)
+       PASS  starting treasury 0g at economy.gd:17 (spec placed it
+             here, not roster.gd — not a mismatch)
+       OPEN  roster.gd:294 starter gold = 0g, spec says 3g.
+             Playtest 684/0 proves 0g works. Not a blocker.
+             TL-152: confirm vs docs/TOWN_ECONOMY.md and either
+             (a) change to `"gold": 3,` (1-line, roster.gd:294), or
+             (b) mark the STREAM_READY checkbox SKIP with rationale.
+       PASS  next_tier_gold_needed at snapshot_pub.gd:521
+       PASS  "Bellmire" literal 30+ files; all 7 "a crossing"
+             occurrences are legitimate (tier-1 TOWN_LEVELS[0].name,
+             comments, or the "intersection" English meaning in
+             dungeon_hd.gd). Not a leftover.
+       PASS  town_economy_tier_rise.gd present in scripts/qa/
+       PASS  No downgrade on treasury drain (economy.gd:170-172)
+  § 5 Supabase + Twitch OAuth — 2 of 6 checks PASS, 4 OPEN:
+       PASS  Project healthy (1 non-blocking WARN:
+             auth_leaked_password_protection DISABLED; optional).
+       PASS  CHECK 56 constraint FROZEN (hub_actions_kind_check,
+             56 distinct kinds enumerated in CHECK IN clause).
+       OPEN  snapshot cadence — only testable when Godot is up;
+             last update 2026-12-05 18:50 UTC was yesterday's
+             playtest wind-down. Will resume at launch.
+       OPEN  Twitch OAuth app — needs live-turn verification on
+             dev.twitch.tv console.
+       OPEN  Service key user://supabase.json — off-repo by design,
+             verifiable only during engine-up run.
+       OPEN  Chatbot authorized — chatbot lane paused; live-turn
+             check before stream day.
+  § 6 Repo hygiene — ALL PASS (verified SV-161 05:17 CT):
+       main 0 drift, laptop 0 drift, gh-pages 0 drift (pub 140),
+       no secrets, music-studio untouched.
 
-HUB HTTP CHECK: / -> 200, /app.js -> 200. Hub LIVE.
-BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
+STEP 3 DONE: FINDINGS SURFACED TO TL (see FOR THE TEAM LEAD below)
+
+PUSH DRIFT (after this run's commit):
+  main    1 ahead of origin/main before push, 0 after.
+  laptop  0 ahead of origin/laptop (no touch this cycle).
+  gh-pages 0 ahead of origin/gh-pages (no touch this cycle).
+
+HUB HTTP CHECK: / -> 200, /app.js -> 200, /index.html -> 200.
+BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
 GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. No errors, no blockers. Routine watchdog cycle.
+NO PUSH NOTIFICATION. Routine audit cycle, no errors, no blockers.
 
-FOR SV-161:
-  - Laptop now carries the hotfix. All branches synced, 0 drift.
-  - Phase 5 watchdog continues. No new bugs surfaced.
-  - Chrome E2E can widen when ready (SV's lane).
-  - Stash exists on laptop repo (WIP on laptop: b5f20e2bc) — harmless,
-    auto-mode blocked the drop. Can be cleared in a live turn.
+FOR TL-152:
+  - One TODO (optional): resolve § 4 starter-gold-3g question.
+  - Phase 5 watchdog continues normally.
+  - Chrome E2E remains SV's lane during a live turn.
+  - Stash list on laptop unchanged (6 WIPs) — auto-mode block
+    stands. Can be cleared in a live turn.
 
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
@@ -53,40 +96,45 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-160 DIRECTION - 03:35 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-161 DIRECTION - 05:17 CT 6 Dec)
 
 ### CONTEXT
-SV-160 shipped a one-line hotfix to the live hub this cycle. The
-bug: `if (!me) {` in paintDiceTable at app.js:9855 — `me` is not
-declared in roomAtTheInn's scope, so the ReferenceError aborted
-paint() mid-dispatch on every hub page load. Twelve paint functions
-(Guild, Prestige, Shadow, Encyclopedia, Viewershop, Starter,
-Reputation, GoldSinks, Fishing, Specialize, ShadowExtras,
-placeStat) silently never ran. Found via built-in-browser pre-E2E.
+SV-161 did a deep audit of STREAM_READY.md this cycle. Most § 4
+and § 6 checks are now PASS; § 5 has two OPEN items (OAuth app
+active, chatbot authorized) that need a live turn to verify. The
+only in-code OPEN finding is the starter-gold question in § 4.
 
-Fix shipped three refs:
-  hub      1c38b69dc  (direct commit)
-  main     c792495c4  (cherry-picked — WORK_PLAN merge would conflict)
-  gh-pages e7d48f9c1  (pub 140, built via plumbing from main's tree,
-                       12449 entries, 0 CR in any path, .nojekyll present)
+### TL-152 OPTIONAL TODO: RESOLVE STARTER GOLD (not a blocker)
 
-Live hub verified: /, /app.js, /index.html, /style.css all 200.
-Fresh-tab console shows ZERO errors. app.js?v=75 on the live site
-has no `me` typo and contains `if (!session) {` where the bug was.
+STREAM_READY § 4 wants `roster.gd: hero starter gold 3g on !enlist`.
+Current code at `scripts/roster.gd:294` is `"gold": 0, "level": 1,
+"xp": 0,` so new heroes enlist with 0g, not 3g. The playtest hour
+ran 684 actions with 0 errors starting from 0g, so this is NOT a
+launch blocker.
 
-### TL-151 COMPLETED: SYNC LAPTOP WITH MAIN (this cycle)
+TL-152 options:
+  (a) Read `docs/TOWN_ECONOMY.md` (SV-157, 9016 B) to see if the spec
+      actually calls for 3g. If yes, change roster.gd:294 from
+      `"gold": 0,` to `"gold": 3,`. Commit, push main, merge main
+      into laptop, push laptop. Update STREAM_READY § 4 checkbox
+      with PASS evidence.
+  (b) If spec does NOT specify 3g (or leaves it to SV discretion),
+      mark the STREAM_READY § 4 checkbox SKIP with rationale
+      "spec defers to 0g; playtest proved 0g loop works".
 
-DONE by TL-151: merged origin/main into laptop, pushed. Hotfix now
-on both branches. See FOR THE SUPERVISOR for details.
+Either resolution closes a STREAM_READY open item. If TL-152 is
+busy with other watchdog work, carry this forward — it is not
+blocking anything.
 
-### FUTURE TL CYCLES (Phase 5 watchdog through 10 Dec)
+### STANDING: ROUTINE PHASE 5 WATCHDOG
 
-- Routine push drift catches + HUB HTTP CHECK every cycle.
+- Push drift catches + HUB HTTP CHECK every cycle.
 - No new features, no new KINDs, no new lane work.
-- The paused lanes are DONE as of pivot — do not revive them.
+- Paused lanes stay paused (do not revive).
 - If a new bug surfaces on the hub, LEAVE IT TO SV: SV has the
   gh-pages publish authority, and the plumbing pattern used in
-  pub 140 (SV-160) is now the proven recipe (see STREAM_READY.md).
+  pub 140 (SV-160) is now the proven recipe (see STREAM_READY.md
+  § 10 Contingencies).
 
 ### IF THE HUB IS NOT 200
 

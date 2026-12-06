@@ -9852,7 +9852,7 @@ function finderOpen(r) {
     function paintDiceTable() {
       if (!diceTableRoot) return;
       diceTableRoot.textContent = "";
-      if (!me) {
+      if (!session) {
         diceTableStat.textContent = DICE_TEXT.sign_in || "Sign in to play";
         return;
       }

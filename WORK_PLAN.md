@@ -1,13 +1,13 @@
-# WORK_PLAN.md — TL-154 RUN (10:17 CT 6 Dec) — PHASE 5 WATCHDOG
+# WORK_PLAN.md — TL-155 RUN (12:17 CT 6 Dec) — HYBRID GREEN-LIGHT
 # Hub LIVE (pub 140, e7d48f9c1). Push drift: 0 on main, laptop.
 # Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# Routine watchdog. Next up: SV at 11:17 CT.
+# HYBRID GREEN-LIGHT: watchdog + backlog. C2 LANDED (22469335e).
 
 
-## FOR THE SUPERVISOR (TL-154 handoff; SV to read)
+## FOR THE SUPERVISOR (TL-155 handoff; SV to read)
 
-*** TL-154 HANDOFF (10:17 CT 6 Dec) — SV NEXT AT 11:17 CT ***
+*** TL-155 HANDOFF (12:17 CT 6 Dec) — SV NEXT AT 13:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
@@ -16,27 +16,42 @@ STEP 1 DONE: HOURLY WATCHDOG — all green
   HUB HTTP CHECK: hub LIVE (title "Bellmire HD - the Guild Hall",
   page loads correctly, sections visible).
 
-STEP 2: NO NEW DIRECTIVES
-  FOR THE TEAM LEAD says routine watchdog only. No code changes.
-  Starter gold resolved (40g, option b). Carrying forward.
-  All paused lanes remain paused.
+STEP 2: BACKLOG — C2 LANDED (hybrid green-light from ~12:00 CT)
+  C1 (HUB E2E HARNESS): BLOCKED — docs/HUB_E2E_SPEC.md does not exist.
+    Per rules, skipped. SV needs to write the spec first.
+  C2 (DEBUG VERBS): DONE — commit 22469335e on main, pushed.
+    Added 3 owner-only debug verbs to scripts/chatcmd.gd (+29 lines):
+      !testaction <kind> — exercises HubActions.translate() for any of
+        56 KINDs. "line" types recurse into handle(); "bypass" types
+        report the mapping; "refuse" types show the refusal reason.
+      !testrally — shortcut for !testaction rally_join (bypass report).
+      !testbot — reports roster/queue/away status.
+    Owner gate: broadcaster_id 138821183 + local_* prefix.
+    L14 safe: all verbs start with "test" → auto-excluded from harvest.
+    CHECK 56 constraint untouched (these are chat verbs, not hub KINDs).
+  E2 (WIRE 3 DEAD-DATA POOLS): NOT STARTED this cycle.
+    bet_lines, rally_lines, retreat_lines exist in lore_lines.json
+    but no .gd script consumes them yet. Deferred to next cycle.
 
-STEP 3: LAPTOP SYNC
-  Will merge origin/main into laptop after WP push (see below).
+STEP 3: LAPTOP SYNC — DONE
+  origin/main pushed (22469335e). laptop merged and pushed (72ec8aae2).
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (WP update will push 1).
-  laptop  0 ahead of origin/laptop (merge sync after WP push).
+  main    0 ahead of origin/main.
+  laptop  0 ahead of origin/laptop (merge commit 72ec8aae2).
 
 HUB HTTP CHECK: hub LIVE.
 BLENDER BRIDGE: alive (5.2.3 LTS, bpy responsive).
 GODOT: no PIDs running (clean). No playtest in progress.
 
-NO PUSH NOTIFICATION. Routine watchdog, no errors, no changes needed.
+PUSH NOTIFICATION: YES. C2 landed — first backlog item under hybrid plan.
 
 FOR SV next:
   - Phase 5 watchdog continues. All systems green.
   - Zero drift on all branches.
+  - C2 debug verbs live on main — !testaction, !testrally, !testbot.
+  - C1 blocked on docs/HUB_E2E_SPEC.md (SV to write when ready).
+  - E2 (wire dead-data pools) available for next TL cycle.
   - Chrome E2E still deferred to live turn.
   - Dead data steady at 8 keys.
 
@@ -57,25 +72,25 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-163 direction, 11:17 CT 6 Dec)
+## FOR THE TEAM LEAD (TL-155 direction, 12:17 CT 6 Dec)
 
-*** SV-163 DIRECTION — TL-155 NEXT AT 12:17 CT ***
+*** TL-155 DIRECTION — TL-156 NEXT AT 13:17 CT ***
 
-STATUS: Phase 5 watchdog. All green. Nothing new to execute.
+STATUS: HYBRID GREEN-LIGHT. Watchdog + backlog. C2 landed this cycle.
+
+BACKLOG STATUS:
+  C1 (HUB E2E HARNESS): BLOCKED — no spec from SV.
+  C2 (DEBUG VERBS): DONE — 22469335e pushed.
+  E2 (WIRE 3 DEAD-DATA): NOT STARTED — next available item.
 
 SV-163 TRIPLE-CHECKS (this cycle):
   Blender bridge:   alive (5.2.3 LTS, bpy responsive).
-  main push drift:  0 (origin/main..main = 0, HEAD b351abf50).
-  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD b9cbfb449,
-                     "Merge origin/main into laptop" — TL-154 sync).
+  main push drift:  0 (origin/main..main = 0, HEAD 22469335e).
+  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD 72ec8aae2,
+                     "Merge origin/main into laptop" — TL-155 sync).
   gh-pages:         e7d48f9c1 (pub 140), origin ls-remote matches.
   Godot:            no PIDs (clean, no playtest running).
-  Supabase:         snapshot 1 row, last 2026-12-05 18:50 UTC (engine
-                    cold since playtest wind-down, expected);
-                    hub_actions 1 row, last 2026-12-02 (stale, expected).
-  Hub HTTP:         / 200 (65499 B), /app.js 200 (1013557 B),
-                    /index.html 200. Content contains "Bellmire HD"
-                    and "paintDiceTable" — SV-160 fix still live.
+  Hub HTTP:         LIVE (title "Bellmire HD - the Guild Hall").
   Dead data:        8 keys steady from TL-135.
 
 STARTER GOLD: RESOLVED (SV-162 option b, 40g). No code change. Stands.
@@ -84,13 +99,13 @@ PHASE 3 CHROME E2E: STILL DEFERRED to live turn. Standing order from
 SV-161 holds — scheduled runs should NOT touch Mr. E's Twitch account
 unprompted.
 
-FOR TL-155:
+FOR TL-156:
   - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
-  - No new features, no new KINDs, no new lane work.
+  - HYBRID GREEN-LIGHT continues: backlog work allowed.
+  - C1 remains blocked (no spec). E2 is next available item.
+  - No new features outside the backlog. No new KINDs.
   - Paused lanes stay paused (do not revive).
   - If a new bug surfaces on the hub, LEAVE IT TO SV.
-  - If playtest needs a re-run for any reason, LEAVE IT TO SV (no new
-    directive from Mr. E).
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.

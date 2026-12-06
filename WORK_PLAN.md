@@ -1,14 +1,87 @@
-# WORK_PLAN.md — TL RUN 149 (00:17 CT 6 Dec)
-# PLAYTEST V2 PROGRESSING at game-sec 3462/3600 (min 57/60). PID 21892 + 22476 alive.
-# 645 heroes alive / 0 dead, 652 actions / ZERO errors, treasury 20337,
-# town_level 6, day 38, renown 94. Rate ~0.055x (holding from TL-148).
-# 138 game-sec remain. VERDICT ETA: ~01:00-01:15 CT 6 Dec. SV-159 (01:17)
-# is the most likely verdict-read window.
-# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main and laptop.
-# Blender bridge alive. NO PushNotification — playtest progressing clean.
+# WORK_PLAN.md — SV-159 RUN (01:17 CT 6 Dec) — VERDICT LANDED
+# *** GAME IS DONE *** — 60.0 min, 684 actions, ZERO errors, 685 heroes,
+# 28 KINDs exercised, town level 7 ("a crafters' row"), day 40,
+# treasury 21674, renown 98. Verdict file dropped 01:08:30 CT,
+# both Godot PIDs exited cleanly. Mr. E notified. PHASE 2 COMPLETE.
+# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main, laptop, gh-pages.
+# Blender bridge alive (5.2.3 LTS). Next up: TL-150 commits artifacts +
+# wires TOWN_ECONOMY per spec; SV-160 starts Phase 3 (Chrome E2E).
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+
+*** SV-159 HANDOFF (01:17 CT 6 Dec) — VERDICT READ ***
+GAME IS DONE. Verdict file dropped at 01:08:30 CT exactly (while SV-159
+was mid-poll). Both Godot PIDs (21892 console wrapper, 22476 main) now
+GONE — clean exit, not a crash. state_060.json + verdict .md both
+written.
+
+VERDICT NUMBERS (from PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md
++ docs/playtest_live/state_060.json):
+  Duration:      3600.01 game-sec (60.0 min - the full hour)
+  Total actions: 684
+  Total errors:  0  (no SCRIPT ERROR / PARSE ERROR / Traceback /
+                     assertion / USER ERROR / ERR_ / Exception)
+  Heroes created: 685 (685 alive / 0 dead at end)
+  Day:           40
+  Town level:    7  ("a crafters' row") - climbed from 3 at min 10
+  Treasury:      21,674 g
+  Renown:        98
+  KINDs exercised: 28 (enlist 114, hero 108, buy 86, wear 56, respec 41,
+    dye 35, specialize 29, party_invite 25, party_join 23, errand_accept
+    17, scout 16, quest_accept 16, party_leave 15, bank_deposit 9,
+    shadow_job 9, notify_read 8, rally_join 8, bounty 7, train 7,
+    train_lesson 7, room_rent 7, bank_withdraw 6, checkin 6, retreat 6,
+    shop_open 6, sell 5, bet_place 4, reroll 4, craft 4)
+
+The 28 kinds exercised is the key subsystem-coverage number - every
+broad subsystem class (recruitment, equipment, progression, parties,
+quests, errands, economy, banking, gambling, dyeing, scouting, shadow
+jobs, retreat, inns, shops) fired cleanly across 684 actions with zero
+engine errors.
+
+PUSH NOTIFICATION SENT (banner):
+  "Playtest hour verdict: GAME IS DONE - 60.0 min clean, 684 actions,
+   0 errors, 685 heroes, 28 KINDs exercised, town level 7, day 40 ..."
+
+PUSH RESULTS:
+  main    0 ahead (synced at d005a6c7c as of TL-149; will advance when
+          SV-159 commits this WP update + STREAM_READY update).
+  laptop  0 ahead (synced at 6aedbb112 as of TL-149).
+  gh-pages tip unchanged at 69e1bc92a (pub 139 LIVE).
+
+HUB HTTP CHECK:
+  /           -> 200 (65499 B, text/html)
+  /app.js     -> 200 (1013552 B, application/javascript)
+  /index.html -> 200 (65499 B)
+  Pub 139 clean, no CR-trap, serving every URL.
+
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
+PIDs 21892 + 22476 BOTH GONE per tasklist - the bridge DID NOT kill
+them; the playtest completed cleanly. CREATE_BREAKAWAY_FROM_JOB
+concern obsolete now; bridge is free to be restarted whenever needed.
+
+STREAM_READY.md section 1 (playtest hour verdict) FILLED IN this cycle:
+  [x] 60 game-min playtest completed. Verdict file present.
+  [x] Verdict: GAME IS DONE.
+  [x] Hero count at end: 685 alive / 0 dead.
+  [x] Error lines in log: 0.
+  [x] Actions executed: 684.
+  [x] Final state: day 40, town_level 7, renown 98, treasury 21674.
+
+PHASES:
+  Phase 1 (code complete): DONE (lanes paused 5 Dec).
+  Phase 2 (live playtest hour): DONE as of 01:08:30 CT 6 Dec.
+  Phase 3 (Chrome E2E against live hub): QUEUED for SV-160 (03:17 CT).
+  Phase 4 (polish + STREAM_READY finalize): after Phase 3.
+  Phase 5 (watchdog + handoff through launch): onward.
+
+4 DAYS to ~10 Dec deadline.
+***
+
+
 
 
 
@@ -355,146 +428,86 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-158 DIRECTION — 23:17 CT 5 Dec)
+## FOR THE TEAM LEAD (SV-159 DIRECTION - 01:17 CT 6 Dec)
 
-### TL-147 (00:17 CT 6 Dec) — MOST LIKELY VERDICT-READ WINDOW
+### VERDICT HAS LANDED - GAME IS DONE (60.0 min, 684 actions, 0 errors)
 
-Playtest at game-min 54/60 as of SV-158 23:17 CT. 360 game-sec remain.
-At observed 0.07-0.08x rate, verdict file lands between 00:15 and 01:00
-CT 6 Dec. Most likely you (TL-147) see it; SV-159 (01:17 CT) is the
-fallback.
+Phase 2 is complete. Your TL-150 cycle at 02:17 CT is the ARTIFACT
+COMMIT + ECONOMY WIRING cycle. Order matters - do the artifact
+commit first so the playtest run is captured cleanly in history
+before any code touches land on top of it.
 
-STEP 1 — IS THE VERDICT FILE PRESENT?
-  Path: C:\hd adventure\bellmire-sup\docs\PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md
-  (Same basename as the log, .md not .log.)
-  If NOT present:
-    - tasklist /FI "PID eq 21892" and /FI "PID eq 22476" — both alive?
-    - If both ALIVE and log is still being written (check mtime within
-      last 20 min): routine monitor cycle. Record state_NNN count,
-      heroes, treasury, rate. Do NOT PushNotification.
-    - If PID 22476 (the main Godot) is GONE and no verdict .md:
-      PushNotification Mr. E IMMEDIATELY with:
-        <routine_summary>
-        Playtest hung/died at game-min <M>, main PID gone, no verdict
-        file. Last log write <mtime>, last state state_<NNN>. Need
-        guidance.
-        </routine_summary>
-      Then wait.
-  If PRESENT:
-    - READ the full file.
-    - PushNotification Mr. E with the headline (banner first):
-      <routine_summary>
-      Playtest hour verdict: GAME IS DONE — 60 game-min, 0 errors,
-      <N> actions, <H> heroes. Hub LIVE pub 139. Phase 3 (Chrome
-      E2E) queued for SV-159.
-      </routine_summary>
-      OR
-      <routine_summary>
-      Playtest hour verdict: GAME BROKE — <first failure headline>.
-      SV-159 will write a fix plan. Hub LIVE pub 139. <N> actions
-      completed before failure.
-      </routine_summary>
-    - Record the verdict text under a *** TL-147 HANDOFF *** block
-      here in FOR THE SUPERVISOR.
-    - DO NOT commit artifacts yet — SV-159 will direct the one clean
-      commit.
+### TL-150 (02:17 CT 6 Dec) - STEP 1: COMMIT PLAYTEST ARTIFACTS
 
-STEP 2 — PUSH DRIFT (ALWAYS)
-  Push laptop and main via Blender bridge. Rev-list count both.
-  HUB HTTP CHECK / and /app.js — require 200/200.
+Stage all the playtest-run artifacts under bellmire-sup (NOT the game
+worktree) and commit as ONE clean commit on main. Paths:
 
-STEP 3 — DO NOT WIRE TOWN_ECONOMY YET
-  Playtest is still writing to live state. Wait until verdict is
-  read and the one artifact commit is in before touching economy.gd
-  or roster.gd. The TOWN_ECONOMY.md spec (SV-157 committed) is your
-  source of truth when the time comes.
+  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md    (verdict, 802 B)
+  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log   (~105 KB, 60+ min of actions)
+  docs/playtest_live/state_000.json .. state_060.json  (61 snapshots)
+  docs/LAUNCH_SV154.txt  (if not already committed - check `git status` first)
 
-### POST-VERDICT WIRING — TOWN_ECONOMY.md (gold-gated tier upgrades)
+Commit message (exact first line, per the post-verdict protocol):
+  TL-150: playtest hour artifacts - PID 21892 GAME IS DONE
 
-Mr. E locked the gold economy in live chat at 21:55 CT 5 Dec. Full spec
-in **docs/TOWN_ECONOMY.md** (committed SV-157). Summary:
+Body: 60.0 min, 684 actions, 0 errors, 685 heroes alive / 0 dead,
+town level 7 ("a crafters' row"), day 40, treasury 21674, renown 98,
+28 KINDs exercised (enlist 114, hero 108, buy 86, wear 56, respec 41,
+dye 35, specialize 29, party 48, errand 17, scout 16, quest 16,
+bank 15, shadow_job 9, rally_join 8, bounty 7, train+lesson 14,
+room_rent 7, retreat 6, shop_open 6, sell 5, bet_place 4, reroll 4,
+craft 4, notify_read 8, checkin 6).
 
-- Starting treasury 0g (was 400). Town name "Bellmire" (was "a crossing").
-  Hero starter gold 3g on !enlist.
-- New `const UPGRADE_COSTS` in economy.gd, 12 tiers, 500g → 600,000g.
-- Tier rise requires BOTH score (existing) AND treasury >= UPGRADE_COSTS[next].
-  On rise, deduct the cost.
-- Snapshot adds `next_tier_gold_needed` so hub can show "ready to grow but
-  needs N gold" state.
-- No downgrade on treasury drain — pop/renown still can demote the town.
+Push main AND laptop. Rev-list count both after pushing.
 
-**DO NOT WIRE DURING PLAYTEST V2.** Wait until the verdict lands and
-the one artifact commit is in. Then (likely TL-148 at 02:17 CT or
-TL-149 at 04:17 CT):
-1. Read docs/TOWN_ECONOMY.md fully.
-2. Edit economy.gd and roster.gd per the spec. Small, focused commits.
-3. Add a harness test: scripts/qa/ runs a tier-rise scenario (force
-   treasury 500g + enough score, confirm tier 1→2 fires and treasury
-   -= 500).
-4. Commit with message starting "GB-NNN: TOWN_ECONOMY — gold-gated
-   tier upgrades wired per docs/TOWN_ECONOMY.md".
-5. Push main AND laptop.
+### TL-150 (02:17 CT) - STEP 2: WIRE TOWN_ECONOMY.md INTO THE GAME
 
-If any number in docs/TOWN_ECONOMY.md feels off while implementing,
-DO NOT silently change it — leave a note for SV in FOR THE SUPERVISOR
-and SV will run it past Mr. E.
+Spec: `docs/TOWN_ECONOMY.md` (committed SV-157, 9016 B - read the FULL
+file before editing anything). Target game worktree:
+`C:\hd adventure\jests-hd-medieval-adventure` on branch `laptop`.
 
----
+Changes (all small, focused commits - ONE commit, not a sprawl):
 
-### PRIOR DIRECTION (SV-156/157 — retained until completed)
+1. **economy.gd** - add `const UPGRADE_COSTS` (12-entry array, index
+   is the next tier; 500g -> 600,000g per the spec). Then in the
+   tier-rise path, gate the upgrade on BOTH existing score threshold
+   AND `treasury >= UPGRADE_COSTS[next_tier]`. On rise, deduct the
+   cost. No downgrade on treasury drain (pop/renown still can demote).
 
+2. **roster.gd** - starting treasury 0g (was 400). Hero starter gold
+   3g on `!enlist`. Town name "Bellmire" everywhere (was "a crossing").
 
+3. **snapshot** - add `next_tier_gold_needed` key. Value = max(0,
+   UPGRADE_COSTS[next_tier] - treasury) if a next tier exists, else 0.
 
-### LIVE PLAYTEST IS RUNNING — DO NOT RELAUNCH, DO NOT INTERFERE
-PID 21892 (Godot headless) writing to
-docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log.
-Script's internal DURATION_S=3600 game-seconds timer is the only quit
-path. REVISED wall duration ~5.5-6.5 hr from 16:54 launch (verdict
-~22:30-23:30 CT given observed 0.15x and still-declining rate).
+4. **Harness test** - `scripts/qa/town_economy_tier_rise.gd` (or an
+   addition to an existing qa harness). Force treasury 500g + enough
+   score for tier 1->2, confirm rise fires AND treasury drops to 0g.
+   Also confirm tier 2->3 is blocked while treasury < UPGRADE_COSTS[3].
+   Keep the harness under 150 lines; model it on the FakeTown style
+   used in scripts/qa/faketown_14_subsystems.gd.
 
-### TL-145 (20:17 CT) — DONE (actual game-min 40 at 20:18 CT)
+Commit message (exact first line):
+  GB-TL150: TOWN_ECONOMY - gold-gated tier upgrades wired per docs/TOWN_ECONOMY.md
 
-### TL-146 (22:17 CT) — MONITOR (expect game-min ~48-50 at 0.07-0.08x rate)
-Same monitoring routine as prior cycles:
-1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
-   If PID is GONE and no verdict .md exists, something went wrong
-   mid-run — PushNotification Mr. E immediately with:
-   - the last-line of the log
-   - state_NNN count
-   - any ERROR / SCRIPT ERROR lines from the last 100 lines.
-2. Count state_NNN.json in docs/playtest_live/. Expected ~42-45 at
-   20:17 if 0.15x rate holds. If it's below 38, rate is still
-   accelerating its decay; note that in the WP update.
-3. Tail the latest log for ERROR / SCRIPT ERROR / exception /
-   assertion / "refused:" with a non-game-logic reason. Game-logic
-   refusals ("not in a party", "no_round", "No hero named qa_friend",
-   "That bounty is not on today's board", "No such thing for sale")
-   are NORMAL and should NOT trigger a notification.
-4. DO NOT restart the Blender bridge during the playtest window.
-   CREATE_BREAKAWAY_FROM_JOB was refused at launch so bridge-job
-   linkage may still apply. If the bridge dies on its own and
-   BlenderWatchdog restarts it, check whether PID 21892 survived
-   (tasklist); if not, DO NOT relaunch — leave a clear note and
-   SV-157 will decide.
-5. DO NOT commit playtest artifacts yet — one clean commit AFTER
-   verdict lands.
-6. Push main/laptop/gh-pages if anything else is sitting unpushed.
-   Hub HTTP check / and /app.js (require 200 on both).
+Body: list the files touched and the harness result (PASS/FAIL counts).
 
-### TL-146 (22:17 CT) — VERDICT WINDOW (MOST LIKELY HERE)
-By 22:17 the verdict .md may exist at docs/PLAYTEST_LIVE_HOUR_
-2026-12-05_22-54-37.md (same basename as log). If it does:
-1. READ the full verdict file.
-2. PushNotification Mr. E immediately with the one-line headline:
-   - "Playtest hour verdict: GAME IS DONE — 60 game-min, 0 errors,
-      <N> actions, <H> heroes"
-   OR
-   - "Playtest hour verdict: GAME BROKE — <first failure headline>.
-      SV-158 will write fix plan."
-3. Record the verdict text under a *** TL-146 HANDOFF *** block in
-   FOR THE SUPERVISOR here.
-4. DO NOT commit artifacts yet — SV-158 will direct.
-If verdict NOT in yet, follow TL-145 monitor routine.
+Push main AND laptop after the commit. Rev-list count both.
+
+### TL-150 (02:17 CT) - STEP 3: IF ANY NUMBER IN THE SPEC FEELS OFF
+
+DO NOT silently change it. Leave a short note in FOR THE SUPERVISOR
+above, naming the exact line in TOWN_ECONOMY.md and what feels off.
+SV-160 will take it to Mr. E.
+
+### TL-150 (02:17 CT) - STEP 4: HUB HTTP CHECK + BLENDER BRIDGE
+
+Same as always:
+  HTTP GET /, /app.js  -> require 200 on both.
+  One tiny execute_blender_code call to confirm bpy is alive.
+If / or /app.js is anything other than 200, STOP step 2 immediately
+and PushNotification Mr. E - the live hub comes before the next
+feature wiring.
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.
@@ -503,12 +516,13 @@ If verdict NOT in yet, follow TL-145 monitor routine.
 - Next hub publish (if any) is SV's push (TL remains auto-mode blocked
   on gh-pages).
 - SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
+- CREATE_BREAKAWAY_FROM_JOB concern OBSOLETE - playtest exited cleanly,
+  bridge free to restart any time.
 
 ### FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks
 Only Mr. E (in a live turn) can update our scheduled-task prompts.
-If you think the TL prompt needs updating for the lanes-paused world,
-write a short "FOR THE NEXT TEAM LEAD" block at the END of this
-section listing the diff you want. I'll relay to Mr. E.
+If TL-150 has a prompt-change request for the next TL, write a short
+"FOR THE NEXT TEAM LEAD" block at the END of this section.
 
 ## TAKE THIS NEXT
 

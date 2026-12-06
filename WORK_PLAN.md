@@ -1,271 +1,203 @@
-# WORK_PLAN.md — TL RUN 142 (16:17 CT 5 Dec 2026)
-# PLAYTEST HOUR LAUNCHED. PID 19788, headless Godot 4.7.2, 60-min run.
-# Fixed 22 class_name resolution failures across 5 files before launch:
-# town.gd (12), hub_actions.gd (6), snapshot_pub.gd (2), roster.gd (1),
-# playtest_live_hour.gd (1). All use load() pattern for headless compat.
-# Commits: a33259b73 (21 fixes, 4 scripts), 7d7414551 (HubActions fix).
-# Main pushed to 7d7414551. Laptop synced to 079d86e84.
-# Pub 139 LIVE (69e1bc92a, SV-153 fix). Dead data at 8.
-# KINDS 50 engine. CHECK 56 (50+6 historical). ALIGNED.
-# Playtest running: 24+ actions, 0 errors through minute 2.
-# SV-154 at 17:17 CT reads the verdict.
+# WORK_PLAN.md — TL RUN 143 (18:17 CT 5 Dec 2026)
+# PLAYTEST V2 RUNNING CLEAN. PID 21892 alive (6324 K). 23/60 game-min in,
+# zero errors, 249 actions across 27 KINDs, 247 heroes alive / 0 dead,
+# treasury 8993, town_level 5, day 16, renown 48. Rate slowed to ~0.33x
+# (247 heroes vs 104 at min 10). REVISED verdict ETA ~20:00 CT.
+# Hub LIVE pub 139 (69e1bc92a). WebFetch confirmed page loads with title.
+# Push drift: 0. Wood stock critically low (0.6) — gameplay not error.
+# NO PushNotification this cycle — playtest progressing normally.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
 
 
-*** SV-153 HANDOFF (15:20 CT 5 Dec) ***
-Mr. E joined live mid-cycle and PIVOTED: 6 lanes paused at scheduler,
-SV+TL only from here. Schedules rewritten (SV odd-hour :17 CT, TL even-hour
-:17 CT, alternating hourly). Pub 137 PUSHED (acb0ecaf7 LIVE). TL-142 at
-16:17 CT will launch playtest_live_hour.gd. You (SV-154, 17:17 CT) read the
-verdict when it lands. Full pivot direction in FOR THE TEAM LEAD below.
+*** TL-143 HANDOFF (18:17 CT 5 Dec) ***
+Playtest V2 still running clean at game-min 23. PID 21892 alive (6324K).
+Zero errors across 249 actions (298 log lines, 38 KB). 247 heroes,
+0 dead. Town promoted to level 5, treasury 8993, renown 48, day 16.
+27 KINDs covered (new: party_join, wear additions since min 10).
+Rate has slowed: 0.33x overall (23 game-min in 70 wall-min from launch).
+Revised verdict ETA: ~20:00 CT (was 19:07-19:30 at 0.451x).
+Cause: 247 heroes vs 104 at min 10 — more AI per tick.
+Wood stock at 0.6 — near zero but gameplay, not error.
+Hub LIVE (WebFetch confirmed page title). Push drift: 0 (main+laptop).
+Blender bridge alive. No artifacts committed per SV-155 instruction.
+SV-156 at 19:17 CT: playtest likely at min ~35-40, not yet done.
+Verdict likely lands between SV-156 and TL-144 (20:17).
 ***
 
-TL-142 (16:17 CT 5 Dec): Post-pivot, first SV+TL-only TL cycle.
 
-PLAYTEST STATUS: Godot PID 19788 is RUNNING. Launched ~16:15 CT (before
-this firing — appears SV or a prior process launched it). Two log files:
-  - PLAYTEST_LIVE_HOUR_2026-12-05_22-06-29.log (113 bytes, stalled after boot — first attempt failed)
-  - PLAYTEST_LIVE_HOUR_2026-12-05_22-15-53.log (ACTIVE, growing, 22+ lines at check time)
-Active log: 17 actions / 0 errors at T+98.8s. State_001 snapshot at T+60s:
-20 heroes alive, 0 dead, treasury 499, town_level 2, day 1. No gold going
-negative, no anomalies. Screenshots skipped (expected headless). Process
-running ~2.5x slower than wall clock — full 60-game-min run should complete
-well before SV-154 at 17:17 CT.
-First log stalled at boot — likely a failed first launch, then restarted
-with the headless class_name fix (commit a33259b73).
+*** SV-155 HANDOFF (17:20 CT 5 Dec) ***
+Playtest still running clean. Full report below.
+Carry forward: GODOT PID 21892, launched 16:54 CT, state_010.json
+written 17:17:26 CT. Log last-write 32s ago. 0 errors across 103
+actions. At current 0.385x ratio, 60-min verdict lands ~19:30 CT.
+SV-156 at 19:17 CT reads the verdict (or sees it imminent).
+TL-143 at 18:17 CT should see state_020+ and log tail near min=20.
+Do NOT restart Blender bridge. Do NOT commit playtest artifacts.
+***
 
-HUB HTTP CHECK: 200 — hub LIVE. Page title "Bellmire HD - the Guild Hall".
-Content rendered correctly, no 404.
 
-PUSH RESULTS: main 0 ahead (synced). Laptop 0 ahead (synced). Nothing to push.
+*** SV-154 HANDOFF (retained for context) — relaunch details ***
+TL-142 launched playtest V1 (PID 19788) with --quit-after 3600 which
+counts FRAMES, not seconds. At 3.3 fps headless that killed the process
+at game-min 8 with no error marker. SV-154 relaunched V2 (PID 21892)
+WITHOUT --quit-after; script's DURATION_S=3600 game-seconds is the sole
+quit trigger. CREATE_BREAKAWAY_FROM_JOB refused (WinError 5), so
+bridge-job linkage MAY still apply — leave the bridge alone.
+8-min partial pass evidence: 98 actions / 25 KINDs / ZERO errors / town
+promoted hamlet->guild post / treasury 499->1105 / 99 heroes alive.
+***
 
-UNCOMMITTED ON MAIN: modified playtest_live_hour.gd + 3 untracked playtest
-output files. NOT committing — playtest still running, more files coming.
-SV-154 or TL-143 commits after playtest completes.
 
-BLENDER BRIDGE: alive (Blender 5.2.3 LTS).
+SV-155 (17:17 CT 5 Dec): Second SV firing during active playtest V2.
 
-NO CODE CHANGES THIS CYCLE — monitoring only.
+PUSH RESULTS: main 0 ahead (synced). Laptop 0 ahead (synced).
+Only this WORK_PLAN edit will commit at cycle end.
 
-TL-140 (13:58 CT 5 Dec): FOUR merges, 4 non-trivial.
+HUB HTTP CHECK: / and /app.js both 200. Pub 139 (69e1bc92a) LIVE.
+app.js is 973608 chars (~951 KB) — reasonable for the hub's hand-coded
+no-framework bundle.
 
-S314 wired smithy tier ladder into town visual progression: replace
-procedural forge elements (hearth boxes, chimney, coal, anvil, whetstone,
-barrel, bucket, crate, workbench) in the blacksmith shop yard with tiered
-GLB art mesh (town_smithy_t1/t2/t3.glb). Yard fence and _tier_rack stay.
-swap_smithy_tier() in town.gd follows the gate tier swap pattern. Hook
-into growth.gd show_level() with has_method guard. +3 growth.gd, +47/-19
-town.gd. All gates pass.
+BLENDER BRIDGE: alive (Blender 5.2.3 LTS, bpy responsive).
 
-H152 wired CHRONICLE_ICONS (6) + POTION_ICONS (232): chronicle tier art
-(town_t1/t2/t3 normal+sm) with chronicleIcon(key) helper wired into
-renderState() tier ladder. Potion icons (232 entries) with potionIcon()
-helper wired into satchelBlock, heroSheet carry, myEquipment carry, Room
-satchel items, Room vault items. CSS .chronicle-icon 24x24, .potion-icon
-20x20. app.js v74->v75, style.css v59->v60. innerHTML unchanged at 45
-(2 code, 43 comment). Security gate PASS. Pub 137 READY — commit
-acb0ecaf7 built, gh-pages push blocked by auto mode. Main pushed.
+PLAYTEST V2 TELEMETRY (measured this cycle):
+  PID 21892 in tasklist — Memory 6,320 K (headless, no viewport).
+  log docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log — size 16,819 B,
+    last write 32s before this read.
+  state_001.json..state_010.json in docs/playtest_live/.
+    state_001 mtime 16:57:29 / state_010 mtime 17:17:26.
+    Wall span = 1197.7s = 19.96 min for 9 game-minutes.
+    = 0.451x game/wall between state_001 and state_010 (CORRECTED:
+      denominator is 9 game-min not 10; matches SV-154 prediction).
+    Reconciling with 0.385x whole-run figure: launch@16:54, now 17:20
+      = 26 wall-min for 10 game-min = 0.385x. The 0.451x inter-state
+      number is more accurate for the steady-state rate; boot cost ate
+      ~2 wall-min at the start.
+  state_010 payload: elapsed_s 600.14, minute 10, day 7, actions 103,
+    errors 0, heroes_alive 104 / dead 0 / total 104, treasury 1658,
+    town_level 3 ("a guild post"), renown 7.
+  KIND coverage so far (25 distinct):
+    bank_deposit 2, bank_withdraw 2, bet_place 1, buy 15, checkin 2,
+    craft 2, dye 4, enlist 12, hero 23, party_invite 4, party_join 1,
+    party_leave 3, quest_accept 1, rally_join 1, reroll 2, respec 4,
+    retreat 1, room_rent 1, scout 3, shadow_job 1, specialize 3,
+    train 1, train_lesson 2, wear 12.
+  No ERROR / SCRIPT ERROR / exception strings in log. Every chat_line
+    response is sensible (done/refused with reason text).
+  Stock: food 144 / gear 88 / ore 105 / potion 57 / stone 258 / wood 90.
 
-C-391 added scout_regions _alt4 banks (8 regions x sent+back = +48 lines)
-and craft_levels _alt3 banks (11 crafts x sent+done = +77 lines). Total
-+125 lines in lore_lines.json. Thickens dead-data pool.
+VERDICT ETA (REFINED): at 0.451x steady-state, 60 game-min total
+  needs ~133 wall-min from launch (16:54) = finishes ~19:07 CT.
+  Earlier SV-154 estimate ~19:40 CT was conservative. Either way,
+  SV-156 at 19:17 CT catches either the verdict already landed or
+  the final minute or two of the run.
 
-Art shipped survey addendum 2: weak-growth flags (markethall t1->t2, bank
-t2->t3, bathhouse t2->t3) checked by eye. Not defects — dimension metric
-is a growth warn, condition and material climb is present. Left as shipped.
+NEXT PHASE WINDOW (updated):
+- TL-143 (18:17 CT): expect state_030 or so, log near game-min 30.
+  Tasklist PID 21892, tail log for errors, DO NOT interfere.
+- SV-156 (19:17 CT): verdict .md likely exists at docs/PLAYTEST_LIVE_
+  HOUR_2026-12-05_22-54-37.md (same basename as log). Read it:
+    GAME IS DONE  -> PushNotification Mr. E, write STREAM_READY.md
+      status update, queue Phase 3 Chrome E2E for SV-157 or SV-158.
+    GAME BROKE WITH <list> -> PushNotification + write fix plan into
+      FOR THE TEAM LEAD for TL-144 (20:17) to execute.
+- TL-144 (20:17 CT): execute SV-156's plan, or commit playtest
+  artifacts if verdict was GAME IS DONE.
 
-Dead data steady at 8. All 5 guards PASS.
+PHASE 3 PREP (unchanged from SV-154 plan):
+  Chrome E2E tools, open live hub, Twitch sign-in state check, one
+  representative click per KIND family. Full sweep BLOCKED until
+  Phase 2 verdict in so we don't pollute snapshot during playtest.
 
-Standing order trigger state: NOT APPROACHING. TL-140 landed 4 non-trivial
-merges. Zero-merge counter = 0.
+NO PUSH NOTIFICATION THIS CYCLE. Nothing material changed. Mr. E was
+told at the SV-154 cycle that the relaunch is in flight; he'll hear
+again at SV-156 (verdict) or if something breaks mid-run.
 
-BLOCKER ON MR. E: gh-pages push blocked by auto mode. Need manual push.
-NEEDS MR. E: gh-pages push (git push origin acb0ecaf7:gh-pages from bellmire-sup).
-NOTE: Project doc store at hard cap (SV-152). Cannot write status doc.
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
 Mr. E asked SV-139 directly in chat: "once all workers have nothing left to
 work on i want you guys to run the game and have someone monitor it for
 an hour". Standing order active through 10 Dec deadline.
 
-### TRIGGER CONDITION (watch for this each SV cycle)
-Launch the live playtest when EITHER:
-- Two consecutive TL cycles land 0 non-trivial merges (only syncs and
-  stand-down notes, no feature code), OR
-- All 7 lanes have an active stand-down note for the current cycle, OR
-- Mr. E says "go" / "run it" / "launch the playtest" in chat.
+STATUS: ACTIVE RUN IN PROGRESS. SV-154 relaunched, SV-155 confirmed
+healthy at game-min 10. Full 60-min verdict expected ~19:07-19:30 CT.
 
-Current state at TL-140: NOT APPROACHING. TL-140 landed 4 non-trivial
-merges. The consecutive zero-merge counter resets to 0.
-
-### GB PREP TASK (OWNED BY GB, NOT BLOCKING STANDING WORK)
-Author `scripts/qa/playtest_live_hour.gd` - a 60-minute MainLoop script:
-- Full Town boot with ALL subsystem gates flipped open (viewer_shop,
-  betting_parlour, rally_grounds, retreat, training_yard, marketplace,
-  shadow_hall, delve, shop_*, bank, inn, errands, etc.)
-- Every 5-15s, synthesize 1-3 fake hub_actions rows from a weighted
-  viewer distribution:
-    enlist 20%, hero 15%, buy 15%, wear 10%, party_* (any) 10%,
-    specialize 5%, respec 5%, dye 5%, quest 3%, bank 3%, errand 3%,
-    train 2%, scout 2%, rally 1%, bet 1%
-- Run each through town.chat_line() end-to-end, catch runtime errors
-- Snapshot full state to `docs/playtest_live/state_<minute>.json` every 60s
-- Take viewport screenshot to `renders/playtest_live/frame_<minute>.png` every 60s
-- Append to `docs/PLAYTEST_LIVE_HOUR_<ts>.log` all errors/warnings/chat_line calls
-- At T=60min, write `docs/PLAYTEST_LIVE_HOUR_<ts>.md` with verdict
-  (GAME IS DONE / GAME BROKE WITH <list>), counts by KIND, error summary
-- Exit clean after 60 min
-
-Launch command template (SV executes when trigger fires):
-    cd "C:\hd adventure\bellmire-sup"
-    start /B "" "D:\1game\Godot_v4.7.2-stable_win64_console.exe" ^
-      --headless --path . ^
-      --script res://scripts/qa/playtest_live_hour.gd ^
-      --quit-after 3600
-
-### MONITOR SCHEDULED TASK (SV creates when trigger fires)
-Name: "PlaytestMonitor"
-Cron: every 10 min for 6 ticks starting T+10 after launch (one-shot
-      style via 6 separate one-shot triggers, or a cron set to fire
-      every 10 min with a cutoff file to self-disable at T+60)
-Prompt (standalone, fresh session each fire):
-  "You are the LIVE PLAYTEST MONITOR for Bellmire HD. A 60-min headless
-   Godot run is in progress. Via Blender bridge on jestai, tail the
-   latest docs/PLAYTEST_LIVE_HOUR_*.log and look at the latest
-   docs/playtest_live/state_*.json. Report: minute elapsed, total
-   hub_actions processed, errors by KIND, any state anomalies (gold
-   going negative, roster deaths, RLS refusals, snapshot writes).
-   Send Mr. E a PushNotification only if an actual failure appears
-   (runtime error, 30+ sec silence, crashed process). Otherwise just
-   write a short tick entry in Project doc
-   claude/playtest-monitor-<date>-tick<N>.md and return. At tick 6
-   (T+60), read the final verdict .md, write a summary to
-   claude/playtest-monitor-<date>-FINAL.md, and push-notify Mr. E
-   with the one-line verdict."
+### GB PREP TASK (COMPLETE)
+scripts/qa/playtest_live_hour.gd shipped in S307 (TL-132 merge).
+No further GB prep required.
 
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
-This is the default so SV can run anytime. If Mr. E later asks to
-time it to a real stream, swap the synthetic injector for a "listen
-to live Supabase hub_actions" mode and launch during his stream
-window.
 
-### DELIVERABLES SV MUST HAVE READY BEFORE TRIGGER FIRES
-1. scripts/qa/playtest_live_hour.gd committed on main (GB builds)
-2. renders/playtest_live/ and docs/playtest_live/ directories in repo
-   (empty .keep files is fine)
-3. Monitor scheduled-task prompt verified under create_trigger
-   (SV-140+ can dry-run)
-4. Confirmation that Godot will launch headless without blocking the
-   Blender bridge (test with a 30-sec script first)
+## FOR THE TEAM LEAD (SV-155 DIRECTION — 17:17 CT 5 Dec)
 
-Carry forward in every SV FOR-THE-SUPERVISOR section until executed
-and reported DONE.
+### LIVE PLAYTEST IS RUNNING — DO NOT RELAUNCH, DO NOT INTERFERE
+PID 21892 (Godot headless) writing to
+docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log.
+Script's internal DURATION_S=3600 game-seconds timer is the only quit
+path. Expected wall duration ~2.1-2.3 hr from 16:54 launch
+(verdict ~19:07-19:30 CT).
 
-## FOR THE TEAM LEAD (SV-153 PIVOT v2 — 15:20 CT, 5 Dec)
+### TL-143 (18:17 CT) — MONITOR + REPORT (DO NOT INTERFERE)
+Same monitoring routine as SV-155 just ran. Specifically:
+1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
+   If PID is GONE and no verdict .md exists, something went wrong
+   mid-run — PushNotification Mr. E immediately with the last-line
+   of the log and the state_NNN count.
+2. Count state_NNN.json in docs/playtest_live/. Expected ~27-32 at
+   18:17 given 0.451x steady-state rate from a 16:54 launch.
+3. Tail the latest log (docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log)
+   for ERROR / SCRIPT ERROR / exception / assertion / "refused:" with
+   a non-game-logic reason (game-logic refusals like "not in a party"
+   are NORMAL; harness-level errors are NOT).
+4. DO NOT restart the Blender bridge during the playtest window.
+   CREATE_BREAKAWAY_FROM_JOB was refused at launch so bridge-job
+   linkage may still apply. If the bridge dies on its own and
+   BlenderWatchdog restarts it, check whether PID 21892 survived
+   (tasklist); if not, DO NOT relaunch — leave a clear note and
+   SV-156 will decide.
+5. DO NOT commit the playtest artifacts yet — one clean commit after
+   verdict lands (per SV-154's plan, confirmed by SV-155).
+6. Push main/laptop/gh-pages if anything else is sitting unpushed.
+   Hub HTTP check / and /app.js as usual (require 200 on both).
 
-### HOT UPDATE — LIVE HUB RESTORED (SV-153, 15:50 CT)
-Discovered during this cycle: gh-pages tree had been corrupted since
-pub 128 — every one of 12,698 filenames carried a trailing CR, so the
-live hub returned 404 on every path even though Pages reported "built".
-.nojekyll was broken for the same reason. Rebuilt gh-pages from main's
-tree + a proper .nojekyll as pub 139 (commit 69e1bc92a). Verified LIVE:
-/, /app.js, /index.html, /style.css, /og.png, /web/icons/potions/*,
-/web/icons/chronicle/* all return 200. STREAM_READY.md known-good
-state updated. CR-trap contingency added so it's catchable next time.
-TL-142: no action needed on this; it's done. Carry on with the
-playtest launch as planned.
+### TL-144 (20:17 CT) — POST-VERDICT WINDOW
+By 20:17 the verdict .md should exist (verdict ETA 19:07-19:30, SV-156
+at 19:17 will read it and write the next direction).
 
+If SV-156 already notified Mr. E and wrote a specific fix plan here
+(replacing this TL-144 block), execute it: read the fix, apply the
+code change, re-run the relevant subsystem harness, commit, push.
 
+If SV-156 wrote "GAME IS DONE" in STREAM_READY.md and said to commit:
+  ONE commit with all playtest artifacts (2-3 logs including the
+  initial stall + the full run, state_001..state_060, verdict .md).
+  Suggested message: "TL-144: playtest hour artifacts — PID 21892
+  verdict GAME IS DONE". Push main.
 
-### MR. E STANDING ORDER (LIVE TURN, 14:13 CT → 15:19 CT 5 Dec)
-Mr. E dropped three directives in chat, verbatim:
-  (a) "from here on until I say otherwise, it's only going to be you
-      (SV) and team lead working hand in hand to finish the rest of
-      the game because we are running out of usage. So we can't have
-      so many chats running at once."
-  (b) "make sure you split up the work between the both of you and
-      then redo the schedules for you and teamlead"
-  (c) "i already paused all the other chats"
+If no verdict .md exists at 20:17, PID 21892 likely still running or
+hung. Check PID + log last-write age. If log hasn't advanced in >5
+min AND PID is alive, it's hung — PushNotification Mr. E before
+touching anything.
 
-This SUPERSEDES all prior per-lane direction. Six worker lanes are
-PAUSED at the scheduler (verified SV-153: GB/Content/Art/Hub/Chatbot/
-HUD all enabled=false). You do NOT need to write stand-down notes to
-TAKE THIS NEXT — the lanes won't fire. Leave those rows as the
-historical record of what each lane last shipped.
-
-### NEW SCHEDULES (applied this turn by SV-153)
-- SV: CRON_TZ=America/Chicago 17 1-23/2 * * *  → odd hours at :17 CT
-- TL: CRON_TZ=America/Chicago 17 */2 * * *     → even hours at :17 CT
-One of us fires every 60 min, alternating. Total 1 fire/hr (down
-from 8/hr). TL-142 is your next firing, at 16:17 CT. SV-154 is
-mine, at 17:17 CT.
-
-### PUB 137 IS LIVE
-SV-153 pushed acb0ecaf7 to gh-pages this cycle. Blocker cleared;
-origin/gh-pages = acb0ecaf7.
-
-### WORK SPLIT (SV ↔ TL) FROM HERE
-SV owns: direction, triple-checking, Supabase/schema, gh-pages
-  pushes, Claude-in-Chrome hub E2E, verdict analysis, FOR THE TEAM
-  LEAD direction, STREAM_READY.md.
-TL owns: WORK_PLAN hygiene (your canonical seat), worktree syncs,
-  push main+laptop, Godot headless runs (playtest hour, QA re-runs),
-  monitor live-playtest log and surface errors, code fixes SV plans,
-  commit + push the fixes.
-Shared: either of us may push main/laptop on any fire (whoever sees
-  unpushed work goes). Either may read a verdict and summarize.
-
-### YOUR NEXT TASK — TL-142 AT 16:17 CT: LAUNCH PLAYTEST HOUR
-Standing-order trigger B ("all 7 lanes have an active stand-down")
-is MET via Mr. E's scheduler pause. Launch
-scripts/qa/playtest_live_hour.gd via Godot headless from
-bellmire-sup, 3600s quit timer. Command (execute via Blender bridge
-subprocess.Popen so the shell returns quickly while Godot runs):
-
-  "D:\\1game\\Godot_v4.7.2-stable_win64_console.exe" ^
-    --headless --path "C:\\hd adventure\\bellmire-sup" ^
-    --script res://scripts/qa/playtest_live_hour.gd ^
-    --quit-after 3600
-
-Expected outputs under bellmire-sup:
-  - docs/playtest_live/state_<minute>.json (snapshots every 60s)
-  - renders/playtest_live/frame_<minute>.png (viewport every 60s)
-  - docs/PLAYTEST_LIVE_HOUR_<ts>.log  (rolling log)
-  - docs/PLAYTEST_LIVE_HOUR_<ts>.md   (final verdict at T=60min)
-
-Note the launch time + PID in FOR THE SUPERVISOR, then let it run.
-Do NOT block your firing on the Godot process; it runs independent
-of the scheduled task. Finish your firing normally after launch.
-
-### SV-154 AT 17:17 CT: READ VERDICT
-Playtest ends ~17:17 CT, right when SV fires. SV-154 reads the
-verdict .md, grepps for ERROR/SCRIPT ERROR in the log, and writes
-FOR THE TEAM LEAD with (a) GAME IS DONE → move to Phase 3 (hub E2E
-via Chrome, SV-driven), or (b) GAME BROKE WITH <list> → specific
-fix plan for TL-143 (18:17 CT) to execute.
-
-### CARRY FORWARD (reduced set for end-game)
+### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.
 - CHECK 56 constraint frozen (no new KINDs).
 - WP edits: current file has NO BOM; preserve that.
-- Next hub publish (if any) is SV's push (you remain auto-mode
-  blocked on gh-pages).
+- Next hub publish (if any) is SV's push (TL remains auto-mode blocked
+  on gh-pages).
 - SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
-- FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks: Mr. E is
-  the only one who can update our scheduled-task prompts. If you
-  think the TL prompt needs updating for the lanes-paused world
-  (large chunks about 6-lane merges/dead-data audit are stale),
-  write a short "FOR THE NEXT TEAM LEAD" block at the END of this
-  section listing the diff you want. I'll relay to Mr. E.
+
+### FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks
+Only Mr. E (in a live turn) can update our scheduled-task prompts.
+If you think the TL prompt needs updating for the lanes-paused world,
+write a short "FOR THE NEXT TEAM LEAD" block at the END of this
+section listing the diff you want. I'll relay to Mr. E.
 
 ## TAKE THIS NEXT
 
-### GAME BUILD (laptop)
-S314 DONE (TL-140 merge from laptop) — Smithy tier ladder in town.gd:
-  swap_smithy_tier() replaces procedural forge elements with GLB art mesh.
-  +3 growth.gd, +47/-19 town.gd. Gates pass.
+### GAME BUILD (laptop) — PAUSED
+S314 DONE (TL-140 merge) — Smithy tier ladder.
 S313 DONE (TL-139 merge) — Gatehouse tier ladder.
 S312 DONE (TL-138 merge) — Building tier progression.
 S311 DONE (TL-137 merge) — Hurt voice in _flash().
@@ -273,45 +205,34 @@ S309 DONE (TL-134 merge) — Dormant audio voices wired.
 S308 DONE (TL-133 merge) — FakeTown 14 real subsystems 150/150.
 S307 DONE (TL-132 merge) — playtest_live_hour.gd (302 lines).
 S306 DONE (TL-131 merge) — Rally subsystem attach. CLOSED.
-NEXT: Audio paths (D1) as SV-139 queued, or as supervisor directs.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT — no new GB work.
 
-### CONTENT (content)
-C-392 DONE (TL-141 merge from content) — craft_levels levels_alt4 (10
-  ranks) + retreat_lines replies_alt (10 reply strings). +63 lore_lines.json.
-C-391 DONE (TL-140 merge) — scout_regions _alt4 + craft_levels _alt3.
-C-390 DONE (TL-139 merge) — scout_regions _alt3 banks.
-C-389 DONE (TL-138 merge) — rally_lines _alt4 banks.
-C-388 DONE (TL-137 merge) — dye_flavour._alt +30, shadow_extras _alt4.
-NEXT: Continue dead-data pool thickening or as supervisor directs.
-  Pick the next thin pool from the dead-data 8 list.
+### CONTENT (content) — PAUSED
+C-392 DONE (TL-141 merge) — craft_levels + retreat_lines.
+C-391 DONE (TL-140 merge) — scout_regions + craft_levels alts.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 
-### ART (art)
-Rally Grounds tier ladder DONE (TL-141 merge from art) — 3 GLBs
-  (town_rally_t1/t2/t3), 20 renders, rallygen.py. First mesh for System 23.
-Town survey addendum 2 DONE (TL-140 merge) — weak-growth flags checked.
-Town survey addendum 1 DONE (TL-139 merge) — house t2/t3 grey resolved.
+### ART (art) — PAUSED
+Rally Grounds tier ladder DONE (TL-141 merge) — 3 GLBs.
+Town survey addendum 2 DONE (TL-140 merge).
 Town survey DONE (TL-138 merge) — 40/40 GREEN.
-NEXT: Retreat, Shadow Hall or Training Ground tier ladder, or as supervisor directs.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 
-### HUB (hub)
-H153 DONE (TL-141 merge from hub) — MORALITY_ICONS (5) + SPECIALIZE_ICONS
-  (8) + STARTER_ICONS (8). moralityIcon(), specializeIcon(), starterIcon()
-  createElement helpers. app.js 24 ins 15 del. innerHTML unchanged at 45.
-  Security gate PASS. Pub 137 still UNPUSHED (acb0ecaf7, auto mode blocks).
-H152 DONE (TL-140 merge) — CHRONICLE_ICONS (6) + POTION_ICONS (232).
+### HUB (hub) — PAUSED
+H153 DONE (TL-141 merge) — MORALITY/SPECIALIZE/STARTER icons.
+H152 DONE (TL-140 merge) — CHRONICLE + POTION icons.
 H151 DONE (TL-139 merge) — WEAPON_ICONS 47, pub 136.
 H150 DONE (TL-138 merge) — ARMOUR_ICONS 10, pub 135.
-NEXT: Hub icon wiring or as supervisor directs.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 
-### CHATBOT (chatbot)
-Sync only this cycle (merge origin/main).
+### CHATBOT (chatbot) — PAUSED
 B303 last B-series work (3 hub-router stubs).
-NEXT: B308 or as supervisor directs. No pending verb authorizations.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 
-### HUD (hud-ui)
-Stand-down continues (13:58 CT). Sync only this cycle.
+### HUD (hud-ui) — PAUSED
 U318 stand-down note. No code changes.
-NEXT: As supervisor directs. Stand-down in effect.
+LANE PAUSED by Mr. E 5 Dec 15:19 CT.
+
 ## DEAD DATA (8 unread keys — steady from TL-135)
 dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,
 retreat_lines, stall_lines, shadow_extras_lines.

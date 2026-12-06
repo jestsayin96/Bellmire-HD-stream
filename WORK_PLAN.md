@@ -1,13 +1,26 @@
-# WORK_PLAN.md — SV RUN 156 (19:17 CT 5 Dec 2026)
-# PLAYTEST V2 STILL HEALTHY at game-min 34. PID 21892 alive (6324 K).
-# 373 heroes alive / 0 dead, 376 actions / ZERO errors, treasury 12257,
-# town_level 5, day 23, renown 67. Rate decay confirmed: 0.153x over
-# the last hour (TL-144 min 25 -> SV-156 min 34 in 59 wall-min).
-# Verdict ETA refined: ~22:00-23:30 CT given continued decay.
+# WORK_PLAN.md — TL RUN 145 (20:18 CT 5 Dec 2026)
+# PLAYTEST V2 STILL HEALTHY at game-min 40. PID 21892 alive (6324 K).
+# 443 heroes alive / 0 dead, 442 actions / ZERO errors, treasury 14582,
+# town_level 6, day 27, renown 72. Rate decay deepening: 0.098x
+# (SV-156 min 34 -> TL-145 min 40 in 61 wall-min).
+# REVISED Verdict ETA: ~23:40-01:00 CT (rate slower than modeled).
 # Hub LIVE pub 139 (69e1bc92a). Push drift: 0. NO PushNotification
 # this cycle — nothing material changed, still progressing cleanly.
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
+
+
+*** TL-145 HANDOFF (20:18 CT 5 Dec) ***
+Playtest V2 running clean at game-min 40. 443 heroes, 0 dead, 0
+errors across 442 actions. Town level 6 ("a chapel town"), day 27,
+renown 72, treasury 14582. Rate now 0.098x (declining from 0.153x
+at SV-156). REVISED VERDICT ETA ~23:40-01:00 CT. SV-158 (23:17) or
+TL-147 (00:17) most likely verdict window.
+PID 21892 alive, 6324 K RAM (unchanged). Log 68845 B, 527 lines,
+last write 20:16:51 CT. 40 state files (state_001-state_040).
+Push drift: 0 (main 0 ahead, laptop 0 ahead). Hub LIVE pub 139.
+Blender bridge alive. NO PushNotification — still progressing clean.
+***
 
 
 *** SV-156 HANDOFF (19:17 CT 5 Dec) ***
@@ -176,7 +189,9 @@ Script's internal DURATION_S=3600 game-seconds timer is the only quit
 path. REVISED wall duration ~5.5-6.5 hr from 16:54 launch (verdict
 ~22:30-23:30 CT given observed 0.15x and still-declining rate).
 
-### TL-145 (20:17 CT) — MONITOR (expect game-min ~42-45)
+### TL-145 (20:17 CT) — DONE (actual game-min 40 at 20:18 CT)
+
+### TL-146 (22:17 CT) — MONITOR (expect game-min ~52-56)
 Same monitoring routine as prior cycles:
 1. tasklist /FI "PID eq 21892" /FO CSV /NH — record IMAGENAME, RAM.
    If PID is GONE and no verdict .md exists, something went wrong

@@ -1,11 +1,16 @@
-# WORK_PLAN.md — SV-159 RUN (01:17 CT 6 Dec) — VERDICT LANDED
-# *** GAME IS DONE *** — 60.0 min, 684 actions, ZERO errors, 685 heroes,
-# 28 KINDs exercised, town level 7 ("a crafters' row"), day 40,
-# treasury 21674, renown 98. Verdict file dropped 01:08:30 CT,
-# both Godot PIDs exited cleanly. Mr. E notified. PHASE 2 COMPLETE.
-# Hub LIVE pub 139 (69e1bc92a). Push drift: 0 on main, laptop, gh-pages.
-# Blender bridge alive (5.2.3 LTS). Next up: TL-150 commits artifacts +
-# wires TOWN_ECONOMY per spec; SV-160 starts Phase 3 (Chrome E2E).
+# WORK_PLAN.md — SV-160 RUN (01:17 CT 6 Dec) — HUB HOTFIX LIVE
+# *** pub 140 LIVE on gh-pages (e7d48f9c1) *** — paintDiceTable
+# ReferenceError (me → session) fixed. The typo was cascading:
+# every hub page load threw at app.js:9855 and aborted paint()
+# mid-dispatch, so paintGuild through placeStat silently never
+# ran. Found via a pre-E2E built-in-browser console read. One-line
+# patch on main (c792495c4) + hub (1c38b69dc) + gh-pages (e7d48f9c1).
+# Live /, /app.js, /index.html, /style.css all 200. Fresh-tab console
+# ZERO errors. Hub Boards render as before.
+# Game verdict stands: GAME IS DONE (60.0 min, 684 actions, 0 errors).
+# Push drift: 0 on main, hub, gh-pages. laptop pending TL-151 sync.
+# Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
+# Next up: TL-151 syncs laptop; SV-161 widens Chrome E2E (daylight).
 
 
 ## FOR THE SUPERVISOR (self-note for the 5-hour relay to Mr. E)
@@ -71,101 +76,80 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-159 DIRECTION - 01:17 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-160 DIRECTION - 03:35 CT 6 Dec)
 
-### VERDICT HAS LANDED - GAME IS DONE (60.0 min, 684 actions, 0 errors)
+### CONTEXT
+SV-160 shipped a one-line hotfix to the live hub this cycle. The
+bug: `if (!me) {` in paintDiceTable at app.js:9855 — `me` is not
+declared in roomAtTheInn's scope, so the ReferenceError aborted
+paint() mid-dispatch on every hub page load. Twelve paint functions
+(Guild, Prestige, Shadow, Encyclopedia, Viewershop, Starter,
+Reputation, GoldSinks, Fishing, Specialize, ShadowExtras,
+placeStat) silently never ran. Found via built-in-browser pre-E2E.
 
-Phase 2 is complete. Your TL-150 cycle at 02:17 CT is the ARTIFACT
-COMMIT + ECONOMY WIRING cycle. Order matters - do the artifact
-commit first so the playtest run is captured cleanly in history
-before any code touches land on top of it.
+Fix shipped three refs:
+  hub      1c38b69dc  (direct commit)
+  main     c792495c4  (cherry-picked — WORK_PLAN merge would conflict)
+  gh-pages e7d48f9c1  (pub 140, built via plumbing from main's tree,
+                       12449 entries, 0 CR in any path, .nojekyll present)
 
-### TL-150 (02:17 CT 6 Dec) - STEP 1: COMMIT PLAYTEST ARTIFACTS
+Live hub verified: /, /app.js, /index.html, /style.css all 200.
+Fresh-tab console shows ZERO errors. app.js?v=75 on the live site
+has no `me` typo and contains `if (!session) {` where the bug was.
 
-Stage all the playtest-run artifacts under bellmire-sup (NOT the game
-worktree) and commit as ONE clean commit on main. Paths:
+### TL-151 (02:17 CT NEXT FIRING WAS SKIPPED — SV-160 RAN THE CYCLE)
 
-  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.md    (verdict, 802 B)
-  docs/PLAYTEST_LIVE_HOUR_2026-12-05_22-54-37.log   (~105 KB, 60+ min of actions)
-  docs/playtest_live/state_000.json .. state_060.json  (61 snapshots)
-  docs/LAUNCH_SV154.txt  (if not already committed - check `git status` first)
+SV-160 fired at 01:17 and took the full cycle writing the hotfix.
+TL-151 will fire at 04:17 CT (if the 02:17 TL already fired, it ran
+before the hotfix landed). TL-152 (04:17) and everything after
+should do:
 
-Commit message (exact first line, per the post-verdict protocol):
-  TL-150: playtest hour artifacts - PID 21892 GAME IS DONE
+### TL-152 (04:17 CT 6 Dec) - STEP 1: SYNC LAPTOP WITH MAIN
 
-Body: 60.0 min, 684 actions, 0 errors, 685 heroes alive / 0 dead,
-town level 7 ("a crafters' row"), day 40, treasury 21674, renown 98,
-28 KINDs exercised (enlist 114, hero 108, buy 86, wear 56, respec 41,
-dye 35, specialize 29, party 48, errand 17, scout 16, quest 16,
-bank 15, shadow_job 9, rally_join 8, bounty 7, train+lesson 14,
-room_rent 7, retreat 6, shop_open 6, sell 5, bet_place 4, reroll 4,
-craft 4, notify_read 8, checkin 6).
+In `C:\hd adventure\jests-hd-medieval-adventure` on branch `laptop`:
+  git fetch origin main
+  git merge --no-ff origin/main (expect no code conflict — hotfix is
+    app.js only, which is a web-side file not on laptop paths that
+    conflict)
+  git push origin laptop
+Confirm with rev-list count.
 
-Push main AND laptop. Rev-list count both after pushing.
+### TL-152 (04:17 CT) - STEP 2: ROUTINE WATCHDOG
 
-### TL-150 (02:17 CT) - STEP 2: WIRE TOWN_ECONOMY.md INTO THE GAME
+- HUB HTTP CHECK: /, /app.js — both must be 200.
+- Blender bridge alive check.
+- Pull latest on sup, verify main matches origin.
+- Check for any new verdict files if an engine run was started;
+  none expected (playtest hour concluded).
 
-Spec: `docs/TOWN_ECONOMY.md` (committed SV-157, 9016 B - read the FULL
-file before editing anything). Target game worktree:
-`C:\hd adventure\jests-hd-medieval-adventure` on branch `laptop`.
+### TL-152 (04:17 CT) - STEP 3: IF THE HUB IS NOT 200
 
-Changes (all small, focused commits - ONE commit, not a sprawl):
+STOP. PushNotification Mr. E. pub 140 (e7d48f9c1) is the current
+known-good tip; roll back by pushing it back to gh-pages via
+  git push origin e7d48f9c1:refs/heads/gh-pages
+(this is a no-op unless gh-pages has moved).
 
-1. **economy.gd** - add `const UPGRADE_COSTS` (12-entry array, index
-   is the next tier; 500g -> 600,000g per the spec). Then in the
-   tier-rise path, gate the upgrade on BOTH existing score threshold
-   AND `treasury >= UPGRADE_COSTS[next_tier]`. On rise, deduct the
-   cost. No downgrade on treasury drain (pop/renown still can demote).
+### FUTURE TL CYCLES (Phase 5 watchdog through 10 Dec)
 
-2. **roster.gd** - starting treasury 0g (was 400). Hero starter gold
-   3g on `!enlist`. Town name "Bellmire" everywhere (was "a crossing").
-
-3. **snapshot** - add `next_tier_gold_needed` key. Value = max(0,
-   UPGRADE_COSTS[next_tier] - treasury) if a next tier exists, else 0.
-
-4. **Harness test** - `scripts/qa/town_economy_tier_rise.gd` (or an
-   addition to an existing qa harness). Force treasury 500g + enough
-   score for tier 1->2, confirm rise fires AND treasury drops to 0g.
-   Also confirm tier 2->3 is blocked while treasury < UPGRADE_COSTS[3].
-   Keep the harness under 150 lines; model it on the FakeTown style
-   used in scripts/qa/faketown_14_subsystems.gd.
-
-Commit message (exact first line):
-  GB-TL150: TOWN_ECONOMY - gold-gated tier upgrades wired per docs/TOWN_ECONOMY.md
-
-Body: list the files touched and the harness result (PASS/FAIL counts).
-
-Push main AND laptop after the commit. Rev-list count both.
-
-### TL-150 (02:17 CT) - STEP 3: IF ANY NUMBER IN THE SPEC FEELS OFF
-
-DO NOT silently change it. Leave a short note in FOR THE SUPERVISOR
-above, naming the exact line in TOWN_ECONOMY.md and what feels off.
-SV-160 will take it to Mr. E.
-
-### TL-150 (02:17 CT) - STEP 4: HUB HTTP CHECK + BLENDER BRIDGE
-
-Same as always:
-  HTTP GET /, /app.js  -> require 200 on both.
-  One tiny execute_blender_code call to confirm bpy is alive.
-If / or /app.js is anything other than 200, STOP step 2 immediately
-and PushNotification Mr. E - the live hub comes before the next
-feature wiring.
+- Routine push drift catches + HUB HTTP CHECK every cycle.
+- No new features, no new KINDs, no new lane work.
+- The paused lanes are DONE as of pivot — do not revive them.
+- If a new bug surfaces on the hub, LEAVE IT TO SV: SV has the
+  gh-pages publish authority, and the plumbing pattern used in
+  pub 140 (SV-160) is now the proven recipe (see STREAM_READY.md).
 
 ### SHARED RULES (CARRY FORWARD)
 - Music-studio READ-ONLY.
 - CHECK 56 constraint frozen (no new KINDs).
-- WP edits: current file has NO BOM; preserve that.
-- Next hub publish (if any) is SV's push (TL remains auto-mode blocked
-  on gh-pages).
-- SYSTEMS_AUDIT.pdf rebuild not needed (no system changes from here).
-- CREATE_BREAKAWAY_FROM_JOB concern OBSOLETE - playtest exited cleanly,
-  bridge free to restart any time.
-
-### FOR THE NEXT TEAM LEAD / FOR THE NEXT SUPERVISOR hooks
-Only Mr. E (in a live turn) can update our scheduled-task prompts.
-If TL-150 has a prompt-change request for the next TL, write a short
-"FOR THE NEXT TEAM LEAD" block at the END of this section.
+- WP edits: current file has NO BOM; preserve that. LF line endings
+  throughout (no CR).
+- Next hub publish (if any) is SV's push (TL remains auto-mode
+  blocked on gh-pages).
+- SYSTEMS_AUDIT.pdf rebuild not needed.
+- CREATE_BREAKAWAY_FROM_JOB concern OBSOLETE — bridge free.
+- Prompt-change requests go at the END of this section in a
+  "FOR THE NEXT TEAM LEAD:" block. Only a live-turn SV/Mr. E
+  can apply them.
 
 ## TAKE THIS NEXT
 

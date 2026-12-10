@@ -612,6 +612,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s cheers %d bits for Bellmire!" % [who, bits])
             _spot(uid, "bits", bits_seconds(bits), "cheered %d bits" % bits)
             _do_bits_tier(uid, bits, who)
+            Sfx.play("twitch_cheer")        # D-SV165
         "channel.custom_power_up_redemption.add":
             # a bought Power-up: its bit cost drives the same town-wide tier as a cheer
             var pu: Dictionary = e.get("custom_power_up", {}) if typeof(e.get("custom_power_up")) == TYPE_DICTIONARY else {}
@@ -624,16 +625,19 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s redeems %s (%d bits) for Bellmire!" % [who, ptitle, pbits])
             _spot(uid, "bits", bits_seconds(pbits), "redeemed %s" % ptitle)
             _do_bits_tier(uid, pbits, who)
+            Sfx.play("twitch_cheer")        # D-SV165: Power-up buy uses bit tier audio
         "channel.subscribe":
             if bool(e.get("is_gift", false)):
                 _feed_line("%s is gifted a place in the guild." % who)    # the gifter has the pane
                 return
             _feed_line("%s joins the guild of Bellmire!" % who)
             _spot(uid, "subs", 30.0, "subscribed")
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.subscription.message":
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
             _spot(uid, "subs", 30.0, "resubscribed - %d months" % months)
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.subscription.gift":
             var n := int(e.get("total", 1))
             if bool(e.get("is_anonymous", false)) or uid == "":
@@ -641,8 +645,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 return
             _feed_line("%s gifts %d guild place%s!" % [who, n, "" if n == 1 else "s"])
             _spot(uid, "subs", 30.0, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.follow":
             _feed_line("%s now follows the banner of Bellmire." % who)
+            Sfx.play("twitch_follow")       # D-SV165
         "channel.channel_points_custom_reward_redemption.add":
             var rw: Dictionary = e.get("reward", {})
             var rid := String(rw.get("id", ""))
@@ -934,6 +940,7 @@ func viewer_roll(uid: String, who: String, text := "", face := 0, cost := "") ->
         _:
             out = _roll_law(nm, tier, intent.get("law", {}))
     var verdict := _roll_verdict(tier)
+    Sfx.play("dice_roll")                              # D-SV165: viewer's d20 for the town
     _feed_line("%s rolls a %d to %s - %s. %s" % [nm, n, String(out["doing"]), String(ROLL_WORDS[tier]), String(out["line"])])
     if town and town.has_method("tag_feed"):
         town.call("tag_feed", "town", [nm])
@@ -1379,6 +1386,7 @@ func saw_viewer(uid: String, login: String, first := false) -> bool:
     if _has_hero_strict(uid):
         _say_log("TWITCH_EVENTSUB D70 first-timer %s already has a hero - not welcomed" % lg)
         return false
+    Sfx.play("twitch_welcome")                         # D-SV165: first-timer chime
     _on_twitch_reply(lg, welcome_line)
     _say_log("TWITCH_EVENTSUB D70 welcomed first-timer %s" % lg)
     return true

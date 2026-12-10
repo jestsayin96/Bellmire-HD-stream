@@ -15,9 +15,9 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-164 (cont. 14:15 CT)
-- Wall time: 14:15 CT 6 Dec 2026
-- Days to ~10 Dec deadline: 4
+- Cycle: SV-165 (post-blackout re-wake)
+- Wall time: ~17:40 CT 10 Dec 2026
+- Days to ~10 Dec deadline: 0 — LAUNCH DAY
 
 ## § 1 — Playtest hour verdict
 
@@ -190,14 +190,22 @@ Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 - 6 WIP stashes on the laptop repo (per TL-151 note). Harmless;
   auto-mode blocks `git stash drop`. Can be cleared in a live turn.
 
-## § 9 — Launch-day protocol
+## § 9 — Launch-day protocol — SEE `docs/MR_E_LIVE_CHECKLIST.md`
 
-(SV to fill once § 1-7 all PASS)
+Full click-by-click 45-min pre-flight + Go-Live sequence in
+`docs/MR_E_LIVE_CHECKLIST.md` (SV-165).
 
-- [ ] Mr. E confirms ready to go live
-- [ ] Hub pre-flight: HTTP 200 on /, /app.js, /style.css at T-10 min
-- [ ] Chatbot connected to chat at T-5 min
-- [ ] First viewer action lands in hub_actions within 60 s of stream live
+Summary (fills on live turn):
+- [x] Hub pre-flight: HTTP 200 on /, /app.js, /index.html at SV-165
+      re-wake (17:40 CT 10 Dec, pub 141 cbf5ef51f, app.js?v=76)
+- [ ] Godot interactive engine up (Town.tscn); `TWITCH joined #jestsayin96`
+      + EventSub connect + first snapshot push all in Output panel
+- [ ] BellmireBro replies to `!testbot` (D2 — Send Chat Message works)
+- [ ] Hub button → hub_actions row → chat_line (D1 + Phase 3 Part B)
+- [ ] Channel-point redemption fires spotlight overlay (D3 — EventSub)
+- [ ] OBS game capture + overlay sources tuned (D4)
+- [ ] Mr. E confirms ready → Start Streaming
+- [ ] First viewer action lands in hub_actions within 60 s of go-live
 
 ## § 10 — Contingencies
 

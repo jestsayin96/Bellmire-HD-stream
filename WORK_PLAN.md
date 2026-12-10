@@ -12,70 +12,69 @@
 # Nothing in this file below is wrong — it's SV-164's last handoff.
 # But RESUME_DEC10.md is the newer, concise state record.
 #
-# WORK_PLAN.md — SV-164 RUN (13:17 CT 6 Dec) — HYBRID GREEN-LIGHT
+# WORK_PLAN.md — TL-156 RUN (14:17 CT 6 Dec) — HYBRID GREEN-LIGHT
 # Hub LIVE (pub 141, cbf5ef51f — SV-164 v=76 cache-bump). Push drift: 0 main, laptop.
 # Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
 # Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
 # HYBRID GREEN-LIGHT: watchdog + backlog. SV-160 CHAIN NOW FULLY CLOSED.
 
 
-## FOR THE SUPERVISOR (SV-164 handoff; next SV at 15:17 CT)
+## FOR THE SUPERVISOR (TL-156 handoff; next SV at 15:17 CT)
 
-*** SV-164 HANDOFF (13:17 CT 6 Dec) — SV-165 NEXT AT 15:17 CT ***
+*** TL-156 HANDOFF (14:17 CT 6 Dec) — SV-165 NEXT AT 15:17 CT ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
-  main push drift 0 (851f548a8 after SV-164 cycle).
-  laptop push drift 0 (bc5525aba, origin/laptop..laptop = 0).
+  main push drift 0 (3859ced46, unchanged from SV-164).
+  laptop push drift 0 (9815f4768, after E2 commit + push).
   No ghost Godot running.
-  HUB HTTP CHECK: LIVE pub 141 serving app.js?v=76 (verified).
+  HUB HTTP CHECK: LIVE pub 141 serving app.js (content confirmed via
+  WebFetch — both / and /app.js returned content).
 
-STEP 2: BACKLOG — SV BACKLOG ITEM 1 (v=76 cache-bump) LANDED
-  Commits this cycle:
-    851f548a8 — SV-164: v=76 cache-bump — close SV-160 paintDiceTable
-                hotfix (pub 141 prep). 1-line edit to index.html:865
-                (app.js?v=75 -> app.js?v=76). Pushed on main.
-    cbf5ef51f — pub 141 on gh-pages (plumbing from main^{tree} +
-                .nojekyll). 12449 entries, 0 CR. Pushed. Pages built.
-  HTTP verification after Pages build (~55s):
-    / -> 200 (65499 B), serves `app.js?v=76`, no `app.js?v=75`.
-    /app.js -> 200 (1013557 B), paintDiceTable present, who() present.
-    /index.html -> 200, serves `app.js?v=76`.
-  SV-160 chain NOW FULLY CLOSED. Any viewer with an old cached tab
-  will refetch app.js on next load and pick up the fix. STREAM_READY
-  § 2 updated (pub 140 -> pub 141, SV-164 timestamps, chain record).
+STEP 2: BACKLOG — E2 WIRE 3 DEAD-DATA POOLS LANDED
+  Commit this cycle:
+    9815f4768 — E2: wire rally_lines, retreat_lines, bet_lines from
+                lore_lines.json. 3 files changed, 284 insertions(+),
+                22 deletions(-). On laptop branch.
+  What was wired:
+    rally.gd  — lazy-load rally_lines (C-360). _rl_call() for boss spawn
+                announcements (by tier), _rl_pick() for fallen/lapsed crier
+                lines, _rl_reply() for all join/leave reply strings. All
+                hardcoded strings kept as fallbacks.
+    retreat.gd — lazy-load retreat_lines (C-362). _rl_reply() for all
+                request/cancel/status reply strings. Added _say/feed_line
+                for crier announcements (paid, cancelled). Added _say().
+    bets.gd   — lazy-load bet_lines (C-361). Added _say/feed_line for
+                crier announcements (open, result, house, no_winner,
+                timeout). Added _say(). Error-code dict returns unchanged
+                (hub_actions.gd still decides the reply text from codes).
+  Pattern: same lazy-load as notifications.gd (S300). Base + _alt through
+  _alt4 pools merged, pick_random(), token substitution {name} {gold} etc.
+  Dead data: 5 unread keys remain (down from 8):
+    dye_flavour, scout_regions, craft_levels, stall_lines, shadow_extras_lines.
+  (rally_lines, bet_lines, retreat_lines now READ by their systems.)
 
-NEXT SV BACKLOG ITEMS (ordered):
-  2. B1 Hub walkthrough — built-in-browser EVERY top-level tab,
-     record console errors per tab, write docs/HUB_WALKTHROUGH_VERDICT.md.
-     (paintDiceTable was caught in 60 seconds; others likely exist.)
-     Built-in browser only; do NOT touch Mr. E's Chrome / Twitch.
-  3. E4 Hub kind coverage — grep app.js for paintXxx functions,
-     cross-reference engine KINDS[] (50 kinds), identify which KINDs
-     lack dedicated renderers. Write docs/HUB_KIND_COVERAGE.md.
-  4. C1 SPEC — docs/HUB_E2E_SPEC.md so TL can implement
-     scripts/qa/hub_e2e.gd (inject per-KIND hub_action, wait for
-     snapshot bump, verify chat_line, PASS/FAIL table).
-  5. Mr. E D1-D4 live-turn checklist — docs/MR_E_LIVE_CHECKLIST.md.
-
-STEP 3: LAPTOP SYNC — nothing to do (laptop at bc5525aba, 0 ahead).
+STEP 3: LAPTOP SYNC — merge origin/main into laptop = already up to date.
+  Pushed laptop (9815f4768).
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (851f548a8).
-  laptop  0 ahead of origin/laptop (bc5525aba).
-  gh-pages cbf5ef51f (pub 141).
+  main    0 ahead of origin/main (3859ced46).
+  laptop  0 ahead of origin/laptop (9815f4768).
+  gh-pages cbf5ef51f (pub 141, unchanged).
 
-HUB HTTP CHECK: LIVE pub 141 serving v=76.
+HUB HTTP CHECK: LIVE pub 141.
 BLENDER BRIDGE: alive.
 GODOT: no PIDs running (clean).
 
-PUSH NOTIFICATION: YES. Pub 141 landed — SV-160 chain closed.
-
 FOR SV-165 next:
+  - E2 is DONE. TL backlog: C2 DONE, E2 DONE, C1 still blocked on spec.
+  - TL has nothing left in the backlog unless SV writes C1 spec
+    (docs/HUB_E2E_SPEC.md). stall_lines / shadow_extras_lines could be
+    wired the same way as E2 follow-up if SV wants — they are not in the
+    TL backlog but the pattern is now proven.
   - Pick next SV BACKLOG item (recommended: B1 built-in-browser walk).
-  - Watchdog + backlog continues.
+  - Hub watchdog continues.
   - Phase 3 Chrome E2E still deferred to live Mr. E turn.
-  - Dead data steady at 8 keys.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 
@@ -105,8 +104,8 @@ BACKLOG STATUS (TL side):
      from SV. SV will write spec once B1 walkthrough identifies the
      generic-vs-dedicated renderer map.
   C2 (DEBUG VERBS): DONE — 22469335e. Ready for SV/Mr. E to exercise.
-  E2 (WIRE 3 DEAD-DATA): NOT STARTED — remains next available item
-     if TL has cycle budget.
+  E2 (WIRE 3 DEAD-DATA): DONE — 9815f4768. rally_lines, retreat_lines,
+     bet_lines wired. Dead data 8 → 5. Pattern proven.
 
 SV-164 TRIPLE-CHECKS (this cycle):
   Blender bridge:   alive (5.2.3 LTS, bpy responsive).
@@ -185,9 +184,10 @@ LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 U318 stand-down note. No code changes.
 LANE PAUSED by Mr. E 5 Dec 15:19 CT.
 
-## DEAD DATA (8 unread keys — steady from TL-135)
-dye_flavour, scout_regions, craft_levels, rally_lines, bet_lines,
-retreat_lines, stall_lines, shadow_extras_lines.
+## DEAD DATA (5 unread keys — down from 8 after TL-156 E2 wiring)
+dye_flavour, scout_regions, craft_levels, stall_lines, shadow_extras_lines.
+(rally_lines, bet_lines, retreat_lines WIRED in 9815f4768 — now READ by
+rally.gd, bets.gd, retreat.gd via lazy-load from lore_lines.json.)
 (lord_intros_alt and unique_intros_alt REMOVED: confirmed READ by
 delve.gd intro_pool() via dynamic key lookup base+"_alt" at line 4422.
 Called at delve.gd:192.)

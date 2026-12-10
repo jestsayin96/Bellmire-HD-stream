@@ -124,6 +124,7 @@ const SETS := {
     "twitch_sub": ["sfx/twitch_sub_0.ogg", "sfx/twitch_sub_1.ogg"],
     "twitch_cheer": ["sfx/twitch_cheer_0.ogg", "sfx/twitch_cheer_1.ogg"],
     "twitch_welcome": ["sfx/twitch_welcome_0.ogg", "sfx/twitch_welcome_1.ogg"],
+    "twitch_redeem": ["sfx/twitch_redeem_0.ogg", "sfx/twitch_redeem_1.ogg"],
     "dice_roll": ["sfx/dice_roll_0.ogg", "sfx/dice_roll_1.ogg", "sfx/dice_roll_2.ogg"],
     # ui / economy
     "chest_open": ["rpg/chest_open_0.ogg", "rpg/chest_open_1.ogg"],
@@ -190,7 +191,7 @@ const BURST_MAX := 8           # ...at most this many low-priority starts
 const LOW_FAR := 60.0          # D22a: low-priority sounds farther than this from the ear are skipped
 ## priority of a kind when the pool is full: higher keeps its voice. Unlisted = 2.
 const PRIO := {"horn": 5, "death": 5, "bell": 5, "roar": 4, "level_up": 4,
-    "twitch_sub": 5, "twitch_cheer": 4, "twitch_follow": 4, "twitch_welcome": 4, "dice_roll": 3,
+    "twitch_sub": 5, "twitch_cheer": 4, "twitch_follow": 4, "twitch_welcome": 4, "twitch_redeem": 4, "dice_roll": 3,
     "hit": 3, "hit_impact": 3, "sword_clash": 3, "fireball": 3, "lightning": 3, "dragon_fire_breath": 3,
     "dragon_roar": 3, "orc_roar": 3, "troll_roar": 3}
 const FADE := 3.0
@@ -206,7 +207,7 @@ const GAP := {"hit": 0.06, "swing": 0.06, "spell": 0.1, "coin": 0.15, "splash": 
     "boar_grunt": 0.4, "bird_chirp": 0.3, "crow_caw": 0.6, "owl_hoot": 1.0, "cricket_chirp": 0.3,
     "wolf_howl": 1.0, "wolf_growl": 0.4, "eagle_cry": 1.0,
     # D-SV165 Twitch/dice: notifications are discrete moments, throttle so a burst of follows/cheers does not pile
-    "twitch_follow": 1.0, "twitch_sub": 0.8, "twitch_cheer": 0.5, "twitch_welcome": 1.0, "dice_roll": 0.2,
+    "twitch_follow": 1.0, "twitch_sub": 0.8, "twitch_cheer": 0.5, "twitch_welcome": 1.0, "twitch_redeem": 0.6, "dice_roll": 0.2,
     "male_laugh": 0.3, "female_laugh": 0.3, "male_grunt": 0.12, "female_grunt": 0.12,
     "male_effort": 0.1, "female_effort": 0.1, "male_hurt": 0.12, "female_hurt": 0.12}
 

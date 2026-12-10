@@ -673,6 +673,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var rc := _receipt_open(uid, login, String(want.get("action", "spotlight")),
                     String(e.get("id", "")), rid)
             _do_reward(uid, want, String(rw.get("title", want["title"])))
+            Sfx.play("twitch_redeem")       # D-SV165: sparkle on channel-point reward granted
             _settle_receipt(rc, String(e.get("id", "")), rid)
 
 ## Mr. E: a redeemed reward -> the right action. Every one also spotlights the

@@ -227,7 +227,11 @@ func build(n: int) -> void:
     await get_tree().process_frame
     _dress()
     await get_tree().process_frame
-    _people()
+    # SV-176 e11: _people is itself a coroutine (yields between monster
+    # packs), so build must await it. Without this await delve resumes
+    # before _people finishes - its monsters would be spawning while
+    # delve is already reading dun.monsters for HP scaling.
+    await _people()
     await get_tree().process_frame
     _atmos()
     await get_tree().process_frame
@@ -813,6 +817,11 @@ func _dress() -> void:
         if c.x > -999:
             _place_solid(DungeonParts.scar_glass(_rng.randi(), 5 + _rng.randi() % 6), c, 1.0)
 
+## SV-176 e11: coroutine so build() can await between each monster pack.
+## Each Monster.new() loads a model + animations + script - 3-9 of them
+## stacked on one frame hit ~1000 ms (observed 1 FPS frames on floor 2).
+## Yielding after each pack spreads that over as many frames as there
+## are packs (1-5 typical), each frame 100-300 ms instead of 1000+.
 func _people() -> void:
     var spawns: Array = info.get("spawns", [])
     var root: Node3D = info["root"]
@@ -854,6 +863,11 @@ func _people() -> void:
             root.add_child(m)
             monsters.append(m)
             placed += 1
+        # SV-176 e11: yield after each pack so 3-9 Monster.new() calls
+        # don't stack on one frame. Each pack is 1-3 monsters; yielding
+        # per pack caps the per-frame monster-spawn cost at a pack's
+        # worth (~100-300 ms) instead of a floor's worth (~1000 ms).
+        await get_tree().process_frame
     # L2: now and then a rare unique holds an ordinary floor the way a lord holds
     # its own (Bestiary.unique_for; never two of the same running)
     var u := {} if bool(info.get("boss", false)) else Bestiary.unique_for(floor_no, force_unique if force_unique >= 0.0 else randf())

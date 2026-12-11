@@ -4493,11 +4493,21 @@ func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: 
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()
     wood.uv1_triplanar = true
     wood.albedo_color = Color(0.5, 0.38, 0.27)
+    # SV-176 e6: the trough body is 1.8x0.45x0.6 at Y=base+0.22, so its TOP
+    # face is at Y=base+0.445. The water body (1.6x0.03x0.42) was at
+    # Y=base+0.43, which put its TOP face at Y=base+0.445 - EXACTLY the
+    # trough's rim height. Identical Y's co-planar faces z-fight, which is
+    # the "water glitching in pen troughs" Mr E has been reporting: the
+    # painted water surface and the wood rim flicker against each other
+    # whenever the camera moves. Dropping the water box by 3 cm puts its
+    # top at base+0.415, well under the rim so the wood frames the water
+    # from above as intended. Still above the trough interior floor
+    # (base+0.22-0.225=base-0.005), so water remains visible.
     _box(Vector3(1.8, 0.45, 0.6), Vector3(tr.x, height_at(tr.x, tr.z) + 0.22, tr.z), wood, atan2(sd.x, sd.z))
     var wtr := StandardMaterial3D.new()
     wtr.albedo_color = Color(0.15, 0.3, 0.38)
     wtr.roughness = 0.1
-    _box(Vector3(1.6, 0.03, 0.42), Vector3(tr.x, height_at(tr.x, tr.z) + 0.43, tr.z), wtr, atan2(sd.x, sd.z))
+    _box(Vector3(1.6, 0.03, 0.42), Vector3(tr.x, height_at(tr.x, tr.z) + 0.40, tr.z), wtr, atan2(sd.x, sd.z))
     _pens.append(c)
 
 func _spawn_animals() -> void:

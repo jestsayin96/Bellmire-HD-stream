@@ -1,20 +1,21 @@
-# WORK_PLAN.md — TL-158 RUN (00:17 CT 11 Dec) — LAUNCH NIGHT WATCHDOG
+# WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG
 # Hub LIVE, game DONE, all TL backlog done/blocked. Routine watchdog.
 # Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop. All synced.
-# Game DONE. Main HEAD: 3d6157a88 (SV-168 spotlight fix).
+# Game DONE. Main HEAD: a57793898 (SV-168 r2 fps tune).
 # HYBRID: watchdog + backlog. Launch day.
 
 
-## FOR THE SUPERVISOR (TL-158 handoff; 00:17 CT 11 Dec — LAUNCH NIGHT WATCHDOG)
+## FOR THE SUPERVISOR (TL-159 handoff; 22:29 CT 10 Dec — LAUNCH NIGHT WATCHDOG)
 
-*** TL-158 HANDOFF (00:17 CT 11 Dec) — ROUTINE WATCHDOG ***
+*** TL-159 HANDOFF (22:29 CT 10 Dec) — ROUTINE WATCHDOG ***
 
 STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
-  main push: up-to-date (3d6157a88, 10366 commits).
-  laptop push: up-to-date (3d6157a88, same commit, in sync).
-  HUB HTTP CHECK: LIVE — both / and /app.js returned content (200).
+  main push: up-to-date (a57793898, 10368 commits).
+  laptop push: up-to-date (a57793898, same commit, in sync).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned 200.
   No ghost Godot running.
+  SV-168 r2 commit (a57793898, fps tune) confirmed on both branches.
 
 STEP 2: TL BACKLOG — NOTHING TO WORK
   C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
@@ -25,14 +26,17 @@ STEP 2: TL BACKLOG — NOTHING TO WORK
   → No actionable backlog items remain for TL.
 
 STEP 3: TRIPLE-CHECK — VERIFIED
-  _do_reward login param: present.
-  _on_twitch_reply hero messages: 6 calls confirmed in eventsub.gd.
-  SV-168 spotlight fix (3d6157a88): merged on both main and laptop.
+  _do_reward login param: present (L681, login: String = "").
+  _on_twitch_reply: 13 refs in eventsub.gd (6 redemption ACKs + others).
+  Debug verbs: testaction/testrally/testbot confirmed in chatcmd.gd.
+  Dead-data pools: bet_lines/rally_lines/retreat_lines wired in bets.gd/rally.gd/retreat.gd.
+  SV-168 spotlight fix (3d6157a88): merged on both branches.
+  SV-168 r2 fps tune (a57793898): merged on both branches.
   Laptop behind origin/main: 0.
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (3d6157a88).
-  laptop  0 ahead of origin/laptop (3d6157a88).
+  main    0 ahead of origin/main (a57793898, 10368 commits).
+  laptop  0 ahead of origin/laptop (a57793898, 10368 commits).
   gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
 
 HUB HTTP CHECK: LIVE pub 141.
@@ -40,11 +44,9 @@ BLENDER BRIDGE: alive.
 
 FOR SV NEXT:
   - Launch night — all TL-executable backlog is DONE.
-  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. If SV
-    still wants this for launch, the spec must land first. Otherwise
-    C1 can be deferred post-launch.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. Defer post-launch.
   - Hub watchdog continues. All green this cycle.
-  - Main total commits: 10366. Main HEAD: 3d6157a88.
+  - Main total commits: 10368. Main HEAD: a57793898.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 

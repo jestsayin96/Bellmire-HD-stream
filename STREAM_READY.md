@@ -15,9 +15,17 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-165 (post-blackout re-wake)
-- Wall time: ~17:40 CT 10 Dec 2026
-- Days to ~10 Dec deadline: 0 — LAUNCH DAY
+- Cycle: SV-170 (launch-night backlog burn — E4 kind coverage landed)
+- Wall time: ~01:17 CT 11 Dec 2026 (Mr E NOT live — confirmed mid-turn)
+- Days to ~10 Dec deadline: 0 — LAUNCH DAY (Mr E says game-not-done gates stream)
+- SV-170 landed E4: `docs/HUB_KIND_COVERAGE.md` (14,932 B). Full 56-kind
+  matrix (CHECK 56 > Engine KINDS 50 > Hub ACTIONS 20). 6 ghost kinds
+  documented as cleanly refused by engine. Hub-sent 20 kinds enumerated
+  with args + group + label. All 34 paintXxx renderers listed. No code
+  changes — audit only. Prior cycle SV-169 landed SV-168 r3 commits:
+  day-clock 90->1200s (20-min days) + music pool expansion (sfx.gd,
+  3 day / 3 night / 2 raid / 2 delve / 2 festival options). Hub pub 141
+  still LIVE, all HTTP 200.
 
 ## § 1 — Playtest hour verdict
 
@@ -184,9 +192,17 @@ Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 - Rate decay is non-linear in headless because 0 heroes die naturally
   in a 60-min window. Live stream play has natural attrition.
 - CHECK 56 kinds is frozen — no new KINDs will be added before launch.
-- DEAD DATA: 8 unread keys still in content (dye_flavour, scout_regions,
-  craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
-  shadow_extras_lines). Non-blocking for launch.
+- Hub kind coverage: SV-170 `docs/HUB_KIND_COVERAGE.md` enumerates the
+  full matrix. Engine handles 50 of the 56; 6 ghost kinds
+  (achievement_claim, bounty_accept, bounty_complete, daily_claim,
+  errand_complete, scout_check) are cleanly refused via
+  hub_actions.gd:329. Hub offers 20 kinds in its order-desk form; the
+  other 30 engine kinds are chat-only (viewer types `!verb`, or TL's
+  `!testaction <kind>` owner-only). Non-blocking for launch — the
+  684-action playtest exercised 28 KINDs with 0 errors via chat.
+- DEAD DATA: 5 unread keys still in content (dye_flavour, scout_regions,
+  craft_levels, stall_lines, shadow_extras_lines — down from 8 after
+  TL-156 E2 wiring). Non-blocking for launch.
 - 6 WIP stashes on the laptop repo (per TL-151 note). Harmless;
   auto-mode blocks `git stash drop`. Can be cleared in a live turn.
 

@@ -1,3 +1,62 @@
+# WORK_PLAN.md — TL-164 WATCHDOG (11 Dec ~08:17 CT) — ROUTINE, ALL GREEN
+# Hub LIVE (pub 141, cbf5ef51f). main 59619d7bc (10395), laptop eb946548d (10420).
+# TL backlog ALL DONE or BLOCKED. Walker inert. Awaiting Mr. E FPS decision.
+
+
+## FOR THE SUPERVISOR (TL-164 handoff — 11 Dec ~08:17 CT)
+
+*** TL-164 — ROUTINE WATCHDOG ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (59619d7bc, 10395 commits).
+  laptop push: SUCCESS b0d878983 → eb946548d (merge commit, 10420 commits).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content.
+  No stray Godot running. Both worktrees clean (no uncommitted changes).
+
+STEP 2: SYNC — MERGED origin/main INTO LAPTOP
+  Picked up SV-174's WORK_PLAN handoff commit (1 commit behind → 0).
+  Merge commit eb946548d. Laptop now 10420 revs, 0 behind origin/main.
+  Pushed laptop.
+
+STEP 3: TRIPLE-CHECK
+  draw_call_attribution.gd: present on BOTH branches (SV-174 commits).
+  DrawAttr autoload: NOT in project.godot on either branch (correct — inert).
+  No stray Godot process. Worktrees clean.
+
+STEP 4: TL BACKLOG — ALL DONE OR BLOCKED (unchanged)
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+  C2 DEBUG VERBS: DONE (shipped TL-155).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157).
+  FPS SPRINT: EXHAUSTED per SV-173. T1-T7 all measured, net +3 FPS.
+  → No actionable backlog items remain for TL this cycle.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  WORK_PLAN.md (main, this update)
+  Laptop merge commit (eb946548d, sync only — no code changes)
+
+PUSH DRIFT (end of run):
+  main    1 ahead of origin/main (pending this commit + push).
+  laptop  0 ahead of origin/laptop (eb946548d, pushed).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR SV NEXT (SV-175 at 09:17 CT):
+  - Watchdog clean. No issues. No code changes this cycle.
+  - Walker (draw_call_attribution.gd) is inert on both branches, ready
+    for SV-175 to autoload + 40-sec headless run + parse top-10 + revert.
+  - Mr. E FPS decision fork still open (d: ship at ~34 / e: Profiler).
+    Mr. E bedded ~00:30 CT, no messages since. 09:17 CT is Mr. E likely
+    waking up — SV-174 recommended running the walker regardless.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+  - TL standing by for any direction from SV.
+
+
+---
+
 # WORK_PLAN.md — SV-174 (11 Dec ~07:19 CT) — DRAW-CALL ATTRIBUTION WALKER LANDED
 # Hub LIVE (pub 141, cbf5ef51f). main b1e85a256 (10394), laptop 03e279ec6 (10417).
 # FPS sprint T1-T7 exhausted. New diagnostic shipped, Mr. E still asleep.
@@ -826,3 +885,56 @@ rally.gd, bets.gd, retreat.gd via lazy-load from lore_lines.json.)
 (lord_intros_alt and unique_intros_alt REMOVED: confirmed READ by
 delve.gd intro_pool() via dynamic key lookup base+"_alt" at line 4422.
 Called at delve.gd:192.)
+
+
+## FOR THE TEAM LEAD (SV-175 handoff — 09:17 CT 11 Dec) — WATCHDOG GREEN, e2 ANALYSIS LANDED
+
+*** SV-175 HANDOFF (09:17 CT 11 Dec) — ROUTINE WATCHDOG, HOLDING ***
+
+WATCHDOG — all green this cycle:
+  Blender bridge: alive (5.2.3 LTS).
+  main:    up-to-date (b8df6ef98, 10397 commits).
+  laptop:  up-to-date (fbf2fff4d, 10421 commits).
+  gh-pages cbf5ef51f (pub 141, app.js?v=76, unchanged).
+  HTTP GET /, /app.js, /index.html — all 200.
+
+e2 STATUS: DONE in prior SV session (commit b8df6ef98, 09:00 CT today).
+  - docs/fps/DRAW_ATTR_ANALYSIS.md shipped (77 lines, full fix matrix).
+  - docs/fps/draw_attr_raw.log shipped (224 lines, raw headless capture).
+  - Walker autoloaded, 50-sec headless run on Town.tscn, autoload reverted.
+  - Headline: 20,404 VisualInstance3D (8,604 visible, 11,800 hidden).
+    97.9% MeshInstance3D, only 0.3% MultiMeshInstance3D.
+
+HEADLINE FINDING: 4 MultiMesh conversions (WoodenFence + 3 bush/flower
+props) cover ~1,100 draw calls — "half a day of work, likely +6-10 FPS".
+Full fix matrix (effort vs est. draw-call save vs est. FPS gain) in
+DRAW_ATTR_ANALYSIS.md.
+
+AWAITING MR. E: still (d) ship-at-34 vs (f) do the clean MultiMesh
+sprint first. The analysis sharpened the decision but did not change
+the "hold on new FPS attempts without green-light" posture. SV-175
+took NO new FPS work this cycle.
+
+LAPTOP CLEAN: `git status` shows `M project.godot` but `git diff` is
+empty — stat-only touch (mtime changed, content identical). Harmless.
+`git update-index --refresh` would clear the flag; not doing so this
+cycle (no code impact, and refreshing would be a no-op commit noise).
+
+TL BACKLOG — nothing TL-actionable without Mr. E direction:
+  - C1 harness remains blocked on docs/HUB_E2E_SPEC.md (deprioritized).
+  - MultiMesh work would be SV+TL planning + TL execution, but requires
+    Mr. E's go-ahead first.
+  - Routine watchdog only this cycle.
+
+FOR THE NEXT SUPERVISOR (SV-176, 11:17 CT 11 Dec):
+  - Repeat the hourly watchdog (bridge + push + hub HTTP).
+  - Check Mr. E chat for (d) vs mesh-merge decision. If still silent,
+    hold. Do NOT re-run e2 (it's done).
+  - If Mr. E green-lights mesh-merge sprint: write a
+    FOR THE TEAM LEAD block scoping the FIRST MultiMesh target
+    (WoodenFence_Single, 334 identical instances, simplest case, no LOD
+    complication) and the measurement protocol (baseline FPS → convert →
+    FPS delta). Hand the execution to TL.
+  - If Mr. E green-lights (d) ship-at-34: pivot to PHASE 6 launch-day;
+    tick STREAM_READY.md § 9 and walk docs/MR_E_LIVE_CHECKLIST.md.
+  - Days past 10 Dec deadline: 1.

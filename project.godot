@@ -19,63 +19,40 @@ config/icon="res://icon.svg"
 
 Lore="*res://scripts/lore.gd"
 
-[physics]
+[debug]
 
-3d/physics_engine="Jolt Physics"
-common/physics_ticks_per_second=30
-
-[rendering]
-
-; SV-170 (11 Dec launch night, Mr. E live turn): switched Forward+ -> Mobile renderer.
-; Mr. E reported "looks like 5fps", both Town and Dungeon equally bad, no OBS. SV-168 r2
-; already disabled every expensive post-effect (TAA/MSAA/SSAO/SSIL/SSR/debanding/vol-fog),
-; so Forward+'s cost was from the pipeline itself on a laptop GPU, not from fancy effects.
-; Mobile is Vulkan-backed, keeps directional+omni+spot lights, standard materials, and
-; supports every feature we still use. Expected ~2-3x FPS lift on laptop iGPU/mid-dGPU.
-renderer/rendering_method="mobile"
-rendering_device/driver.windows="d3d12"
-; SV-168 launch night: aggressive perf tune — Mr. E wants 60 fps minimum.
-; Round 1 (TAA/MSAA off) reclaimed per-pixel. Round 2 here: drop internal 3D
-; render resolution to 75% with FSR2 upscale (big win on Forward+), shrink
-; shadow atlas, and lower MSAA 2D to 0. Visual quality trade is acceptable
-; for launch — can revisit after the stream stabilizes.
-anti_aliasing/quality/use_taa=false
-anti_aliasing/quality/msaa_3d=0
-anti_aliasing/quality/msaa_2d=0
-anti_aliasing/quality/use_debanding=false
-; SV-171 r4: kill DisplayServer vsync too (prior setting was the wrong knob -
-; rendering_device/vsync/vsync_mode=0 does nothing when display/window vsync
-; is still default Enabled; log confirmed "Requested V-Sync mode: Enabled"
-; giving stepdown artifacts of 60/30/20 FPS). This exposes true FPS ceiling.
-rendering_device/vsync/vsync_mode=0
-scaling_3d/mode=1
-scaling_3d/scale=0.6
-scaling_3d/fsr_sharpness=0.2
-lights_and_shadows/directional_shadow/size=1024
-lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
-; SV-171 r4: fully disable positional shadows (dungeon spot lights were
-; shadow-casting; the single remaining shadow caster in town is the sun,
-; which SV-171 r4 also disables in town.gd:1244). atlas_size=0 is the kill switch.
-lights_and_shadows/positional_shadow/atlas_size=0
-lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
-mesh_lod/lod_change/threshold_pixels=4.0
+settings/stdout/print_fps=true
 
 [display]
 
-; SV-171 r4: the REAL vsync knob. Prior "rendering_device/vsync/vsync_mode=0"
-; was ignored - Godot uses DisplayServer vsync, which defaults to Enabled.
 window/vsync/vsync_mode=0
+
+[physics]
+
+common/physics_ticks_per_second=30
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="mobile"
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+; SV-171 r5: mode 0 (bilinear) not mode 1 (FSR 1.0) — FSR 1.0 sharpening
+; at scale=0.6 with no MSAA/TAA produced grainy sand artifacts.
+scaling_3d/mode=0
+scaling_3d/scale=0.6
+scaling_3d/fsr_sharpness=0.2
+mesh_lod/lod_change/threshold_pixels=4.0
+lights_and_shadows/positional_shadow/atlas_size=0
+rendering_device/vsync/vsync_mode=0
 
 [rendering.environment]
 
-; SV-168 launch tune: kill the most expensive env effects
 ssao/quality=0
 ssil/quality=0
 glow/upscale_mode=0
 volumetric_fog/use_filter=0
 volumetric_fog/volume_size=32
 screen_space_reflection/roughness_quality=0
-
-[debug]
-
-settings/stdout/print_fps=true

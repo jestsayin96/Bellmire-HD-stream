@@ -3619,3 +3619,10 @@ html.watch .sp-row { background: rgba(233,214,168,.06); }
 html.watch .sp-path-row { background: rgba(233,214,168,.06); }
 html.watch .sp-lock { background: rgba(200,160,60,.08); color: var(--gold-lt, #c9a74e); }
 html.watch .sp-badge-chosen { color: var(--night, #130d08); }
+
+/* SV-176 e21: Shops tab Order button, injected into .gc-foot by shopCard() in app.js. */
+.gcard .gc-order { font: inherit; font-size: .72rem; font-weight: 700; padding: 2px 10px; border: 1px solid var(--edge-2); border-radius: 999px; background: var(--parch-2, #f3dea4); color: var(--ink); cursor: pointer; line-height: 1.2; white-space: nowrap; transition: background .12s ease, color .12s ease; }
+.gcard .gc-order:hover:not(:disabled), .gcard .gc-order:focus-visible { background: var(--teal-ink, #275c5f); color: #fff; outline: none; }
+.gcard .gc-order:disabled { opacity: .6; cursor: default; background: var(--parch-2, #f3dea4); color: var(--ink); }
+/* Keep the foot a tidy pill + price + button row even when it wraps to two lines. */
+.gcard .gc-foot { align-items: center; row-gap: 3px; }

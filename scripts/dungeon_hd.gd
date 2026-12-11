@@ -863,15 +863,16 @@ func _people() -> void:
             root.add_child(m)
             monsters.append(m)
             placed += 1
-            # SV-176 e12: yield after EACH individual Monster.new (not
-            # just after each pack). The first time a monster type is
-            # instantiated in a session, Godot cold-loads its model +
-            # animations + script; on a fresh town's first floor those
-            # 3-9 cold loads stacked to a 3096 ms single frame even with
-            # e11's per-pack yield. Per-monster yield spreads each cold
-            # load (~300-1000 ms) over its own frame, so no single frame
-            # eats the whole floor.
-            await get_tree().process_frame
+            # SV-176 e18: wait for THIS monster's _ready + its e15
+            # internal yields to resolve before spawning the next.
+            # e12's bare process_frame wasn't enough - multiple
+            # monsters' internal yields converged on the same frame and
+            # compounded into 500-1000 ms spikes even post preload (e14).
+            # Awaiting setup_complete serializes the per-monster cost:
+            # at most ONE Monster is mid-build at a time, so each frame
+            # carries one monster's current phase, not a stack of
+            # overlapping phases.
+            await m.setup_complete
     # L2: now and then a rare unique holds an ordinary floor the way a lord holds
     # its own (Bestiary.unique_for; never two of the same running)
     var u := {} if bool(info.get("boss", false)) else Bestiary.unique_for(floor_no, force_unique if force_unique >= 0.0 else randf())
@@ -898,6 +899,10 @@ func _people() -> void:
                     far = cp
             lord.position = far if fd >= 0.0 else _out_of_props(Vector3.ZERO)
             root.add_child(lord)
+            # SV-176 e18: wait for lord's _ready + internal yields to
+            # resolve so delve's post-build HP scaling sees a complete
+            # lord.def / lord.max_hp.
+            await lord.setup_complete
             lord.call_deferred("entrance")
     _set_pieces()
 

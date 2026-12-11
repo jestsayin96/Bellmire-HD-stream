@@ -961,16 +961,57 @@ func _init_river() -> void:
         x += 15.0
 
 ## Distance from a point to the river centreline, in the XZ plane.
-func river_dist(x: float, z: float) -> float:
-    var best := 1e9
-    var p := Vector2(x, z)
-    for i in range(river_pts.size() - 1):
+## SV-176 e7: cache each river segment's (a, b-a, (b-a).length_squared())
+## at generation time so river_dist does not rebuild Vector2s on every
+## call. SV-175's proc_timer attribution put river_dist at ~6.54 ms / 173
+## calls / frame; most of that cost was per-segment Vec2 allocation. The
+## cache turns the inner loop into a few floats and a squared-distance
+## compare, with one sqrt at the very end. Same public signature.
+var _river_seg_cache_version := -1
+var _river_seg_a: PackedVector2Array = PackedVector2Array()
+var _river_seg_ab: PackedVector2Array = PackedVector2Array()
+var _river_seg_abls: PackedFloat32Array = PackedFloat32Array()
+
+func _river_seg_cache_refresh() -> void:
+    _river_seg_a = PackedVector2Array()
+    _river_seg_ab = PackedVector2Array()
+    _river_seg_abls = PackedFloat32Array()
+    var n := river_pts.size() - 1
+    if n < 1:
+        _river_seg_cache_version = river_pts.size()
+        return
+    _river_seg_a.resize(n)
+    _river_seg_ab.resize(n)
+    _river_seg_abls.resize(n)
+    for i in range(n):
         var a := Vector2(river_pts[i].x, river_pts[i].z)
         var b := Vector2(river_pts[i + 1].x, river_pts[i + 1].z)
         var ab := b - a
-        var t := clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
-        best = minf(best, p.distance_to(a + ab * t))
-    return best
+        _river_seg_a[i] = a
+        _river_seg_ab[i] = ab
+        _river_seg_abls[i] = maxf(ab.length_squared(), 1e-9)
+    _river_seg_cache_version = river_pts.size()
+
+func river_dist(x: float, z: float) -> float:
+    var rn := river_pts.size()
+    if rn < 2:
+        return 1e9
+    if _river_seg_cache_version != rn:
+        _river_seg_cache_refresh()
+    var best_sq := 1e18
+    var n := _river_seg_a.size()
+    for i in range(n):
+        var a: Vector2 = _river_seg_a[i]
+        var ab: Vector2 = _river_seg_ab[i]
+        var pax := x - a.x
+        var paz := z - a.y
+        var t := clampf((pax * ab.x + paz * ab.y) / _river_seg_abls[i], 0.0, 1.0)
+        var dx := pax - ab.x * t
+        var dz := paz - ab.y * t
+        var dsq := dx * dx + dz * dz
+        if dsq < best_sq:
+            best_sq = dsq
+    return sqrt(best_sq)
 
 func _init_noise() -> void:
     _noise = FastNoiseLite.new()

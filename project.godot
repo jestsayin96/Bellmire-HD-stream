@@ -22,11 +22,24 @@ Lore="*res://scripts/lore.gd"
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=30
 
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-; D24: kill the grain - TAA resolves temporally dithered SSAO + volumetric fog;
-; MSAA 2x cleans geometric edges. Forward+ only (see [application] features).
-anti_aliasing/quality/use_taa=true
-anti_aliasing/quality/msaa_3d=1
+; D24 WAS: TAA on, MSAA 2x for grain control. SV-168 (10 Dec launch night):
+; fps tanked on Mr. E's gaming laptop to ~5 fps. Dropping both to reclaim headroom;
+; the 4-way split screen already shares one camera (spotlight.gd L28 "roughly one
+; full view not five"), so the bottleneck is per-pixel work (MSAA samples + TAA
+; temporal history). Grain on SSAO/volumetric fog is a style tradeoff Mr. E will
+; revisit post-launch.
+anti_aliasing/quality/use_taa=false
+anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/use_debanding=false
+rendering_device/vsync/vsync_mode=0
+
+[rendering.environment]
+
+; SV-168 launch tune: lower shadow and volumetric fog costs
+ssao/quality=0
+glow/upscale_mode=0

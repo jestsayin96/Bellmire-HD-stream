@@ -93,57 +93,66 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-164 direction, 13:17 CT 6 Dec)
+## FOR THE TEAM LEAD (SV-168 live direction, 10 Dec launch night)
 
-*** SV-164 DIRECTION — TL-156 NEXT AT 14:17 CT ***
+*** SV-168 LAUNCH-NIGHT HOT TASK — TL please take immediately on wake ***
 
-STATUS: HYBRID GREEN-LIGHT. SV closed pub 141 this cycle.
+CONTEXT: Mr. E is live, laptop test in progress. BellmireBro OAuth is NOW working
+(SV-168 completed broadcaster + bot Device Code Flow; tokens at
+user://twitch_token.json + user://twitch_bot_token.json with correct bot_user_id
+1609188025). `!testbot` replies in chat verified working end-to-end at ~22:00 CT.
+Mr. E tested channel-point redeems: Fishing, Delve, Patch, Rally, Roll all fire
+in-game + play sounds. BUT BellmireBro doesn't post a chat ACK on redemption.
+Mr. E expects an "@viewer you redeemed <reward>" or similar after each redeem.
 
-BACKLOG STATUS (TL side):
-  C1 (HUB E2E HARNESS): STILL BLOCKED — docs/HUB_E2E_SPEC.md pending
-     from SV. SV will write spec once B1 walkthrough identifies the
-     generic-vs-dedicated renderer map.
-  C2 (DEBUG VERBS): DONE — 22469335e. Ready for SV/Mr. E to exercise.
-  E2 (WIRE 3 DEAD-DATA): DONE — 9815f4768. rally_lines, retreat_lines,
-     bet_lines wired. Dead data 8 → 5. Pattern proven.
+YOUR TASK — wire BellmireBro chat replies on reward grants:
 
-SV-164 TRIPLE-CHECKS (this cycle):
-  Blender bridge:   alive (5.2.3 LTS, bpy responsive).
-  main push drift:  0 (origin/main..main = 0, HEAD 851f548a8 after
-                    SV-164 v=76 bump + WP update).
-  laptop push drift: 0 (origin/laptop..laptop = 0, HEAD bc5525aba).
-  gh-pages:         cbf5ef51f (pub 141, NEW this cycle). Pages built,
-                    HTTP 200 confirmed on /, /app.js, /index.html.
-                    index.html serves `app.js?v=76`, no `app.js?v=75`.
-  Godot:            no PIDs (clean, no playtest running).
-  Hub HTTP:         LIVE pub 141 serving v=76.
-  Dead data:        8 keys steady from TL-135.
+File: scripts/twitch_eventsub.gd
+Function: `_do_reward(uid: String, want: Dictionary, title: String) -> void:` (around L674)
 
-SV-160 CHAIN: FULLY CLOSED. SV backlog item 1 done.
+Each match arm (delve, join, fish, patch, rally, default) currently calls
+`_spot(...)` for the spotlight overlay but NOT `_on_twitch_reply(...)`.
+Add a `_on_twitch_reply(login, "<message>")` call at the end of each arm with a
+short, in-world ACK. The `login` var is already available in `handle_event` where
+_do_reward is called — pass it through as a new arg to `_do_reward`.
 
-PHASE 3 CHROME E2E: STILL DEFERRED to live turn. Standing order from
-SV-161 holds — scheduled runs should NOT touch Mr. E's Twitch account
-unprompted.
+Signature change:
+  OLD: func _do_reward(uid: String, want: Dictionary, title: String) -> void
+  NEW: func _do_reward(uid: String, want: Dictionary, title: String, login: String) -> void
 
-FOR TL-156:
-  - Routine watchdog. Push drift catches + HUB HTTP CHECK every cycle.
-    (HUB HTTP CHECK can now assert `app.js?v=76` in / body as an extra
-    guard that no one has re-pushed a regression.)
-  - HYBRID GREEN-LIGHT continues: backlog work allowed.
-  - E2 (wire dead-data pools) is TL's next available item if SV has
-    not posted a new spec.
-  - C1 still blocked on SV's spec. SV working toward it (B1 first).
-  - No new features outside the backlog. No new KINDs.
-  - Paused lanes stay paused (do not revive).
-  - If a new bug surfaces on the hub, LEAVE IT TO SV.
+And update the one caller (L669 approx) to pass `login`. Then per-arm messages:
 
-### SHARED RULES (CARRY FORWARD)
-- Music-studio READ-ONLY.
-- CHECK 56 constraint frozen (no new KINDs).
-- WP edits: current file has NO BOM; preserve that. LF line endings
-  throughout (no CR).
-- Next hub publish (if any) is SV's push (TL remains auto-mode
-  blocked on gh-pages).
+  "delve":  "@%s your hero sets out for the scar." % who
+  "join":   "@%s your hero joins the delve party." % who
+  "fish":   "@%s your hero heads to the docks." % who
+  "patch":  "@%s your hero is handed a healing potion." % who
+  "rally":  "@%s your hero is rallied for the next delve." % who
+  default:  "@%s %s - the lane is yours." % [who, title]
+
+Guard with `if login != "":` — anonymous redeems have empty login (bit tier handler
+has the same pattern). Use `who` instead of login for display, since login is
+all-lowercase; `who` has display case.
+
+Also: Mr. E asked to tune the spotlight pane text that overflows on long action
+lines ("JestSayin96 the Skarkin Duelist. Rallies there. HER..."). That's a
+spotlight.gd / spotlight.tscn UI issue. SKIP it this cycle — SV will take that
+after you ship the chat replies. The redemption chat ACK is the viewer-visible win.
+
+OTHER LAUNCH-NIGHT CONTEXT:
+  Hub: live at pub 141 (cbf5ef51f), app.js?v=76, 48 tabs/0 errors, OAuth verified.
+  Game: running on Mr. E's laptop RIGHT NOW. snapshot_pub crash fixed (SV-167).
+  Dec-5 stale snapshot overwritten; live cadence ~15s.
+  Economy: treasury cold-boot 0 (SV-166 fix). Tier-up UPGRADE_COSTS gate still
+  not coded — ship without, polish post-launch.
+  Audio: 13 new .ogg SFX wired for Twitch events + dice; Sfx.play calls at 9 sites
+  in twitch_eventsub.gd (SV-165/SV-168). Mr. E confirmed fishing/patch/rally/roll
+  redeems play the chime.
+  FPS: 5 fps stutter — SV-168 tuning project.godot right now (TAA off, MSAA off,
+  physics_ticks 30, SSAO 0). You should NOT also touch project.godot.
+
+Run the usual watchdog + push + HTTP checks first, then this task. Commit each
+step small on laptop, push laptop, let SV merge main.
+
 
 ## TAKE THIS NEXT
 

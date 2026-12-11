@@ -61,17 +61,25 @@ var _paid_last := {"bits": "", "points": ""}   # Mr. E: bits/points panes rest o
 static func bits_seconds(n: int) -> float:
 	return 30.0 if n >= 100 else (20.0 if n >= 50 else 15.0)
 
-## the town's spotlight node (made on first use)
+## the town's spotlight node (made on first use). Shares the "_hud_spot"
+## metadata cache with HudDock.spot() so repeat lookups skip the get_children()
+## walk on Town. The Spotlight itself is persistent (never queue_free'd in this
+## codebase) so the cache is stable; is_instance_valid() guards the rare case.
 static func of(t: Node) -> Spotlight:
 	if t == null:
 		return null
+	var cached: Variant = t.get_meta("_hud_spot") if t.has_meta("_hud_spot") else null
+	if cached is Spotlight and is_instance_valid(cached):
+		return cached
 	for c in t.get_children():
 		if c is Spotlight:
+			t.set_meta("_hud_spot", c)
 			return c
 	var s := Spotlight.new()
 	s.name = "Spotlight"
 	t.add_child(s)
 	s.setup(t)
+	t.set_meta("_hud_spot", s)
 	return s
 
 ## the API: put a hero in a lane for some seconds (queued if the lane is busy)
@@ -93,6 +101,71 @@ func setup(t: Node3D) -> void:
 		(ch as ChatCmd).spot = func(uid: String, lane: String, secs: float, why: String) -> String: return put(uid, lane, secs, why)
 	UiTheme.watch(self)
 	_relayout(true)
+	# SV-176 e19: fake-patron test harness. Mr E can't fire real bits
+	# (own account rule), and the subs pane needs a visible rotation to
+	# tune against. Pick 2 alive heroes 20 s after boot and seed them
+	# into _subs_seen (auto-rotation handled by _subs_pick) + _paid_last
+	# for bits / points (both panes "rest" on the last redeemer). A 15 s
+	# timer then alternates the bits + points assignment so the panes
+	# visibly swap subject. Flip FAKE_PATRONS_ON to false to turn off.
+	if FAKE_PATRONS_ON:
+		_fake_seed_t = Timer.new()
+		_fake_seed_t.wait_time = FAKE_PATRONS_START_S
+		_fake_seed_t.one_shot = true
+		_fake_seed_t.timeout.connect(_fake_patrons_begin)
+		add_child(_fake_seed_t)
+		_fake_seed_t.start()
+
+const FAKE_PATRONS_ON := true
+const FAKE_PATRONS_START_S := 20.0        # delay after boot so heroes exist
+const FAKE_PATRONS_CYCLE_S := 15.0        # bits/points swap cadence
+var _fake_seed_t: Timer = null
+var _fake_cycle_t: Timer = null
+var _fake_uids: Array = []
+var _fake_i := 0
+
+func _fake_patrons_begin() -> void:
+	_fake_patrons_pick()
+	_fake_cycle_t = Timer.new()
+	_fake_cycle_t.wait_time = FAKE_PATRONS_CYCLE_S
+	_fake_cycle_t.one_shot = false
+	_fake_cycle_t.timeout.connect(_fake_patrons_tick)
+	add_child(_fake_cycle_t)
+	_fake_cycle_t.start()
+
+func _fake_patrons_pick() -> void:
+	var r = town.get("roster") if town else null
+	if r == null:
+		return
+	var alive: Array = []
+	for uid in r.heroes:
+		if r.is_alive(uid):
+			alive.append(String(uid))
+		if alive.size() >= 2:
+			break
+	if alive.size() < 2:
+		# retry in 10 s if the roster is still warming up
+		var retry := Timer.new()
+		retry.wait_time = 10.0
+		retry.one_shot = true
+		retry.timeout.connect(_fake_patrons_pick)
+		add_child(retry)
+		retry.start()
+		return
+	_fake_uids = alive
+	for uid in alive:
+		_subs_note(uid)
+	_paid_last["bits"] = alive[0]
+	_paid_last["points"] = alive[1]
+	print("[SV176-DEV] fake patrons seeded: subs=%s  bits=%s  points=%s" % [alive, alive[0], alive[1]])
+
+func _fake_patrons_tick() -> void:
+	if _fake_uids.size() < 2:
+		return
+	_fake_i = (_fake_i + 1) % _fake_uids.size()
+	# alternate the bits + points "last redeemer" so both panes swap subject
+	_paid_last["bits"] = _fake_uids[_fake_i]
+	_paid_last["points"] = _fake_uids[(_fake_i + 1) % _fake_uids.size()]
 
 func restyle() -> void:
 	for k in _panes:
@@ -395,14 +468,17 @@ func _amb_pick(l: String) -> void:
 				c.append([2.0, hs[uid]])
 	var folk := town.find_children("*", "Townsfolk", false, false)
 	folk.shuffle()
-	for f in folk.slice(0, 12):
+	# SV-176 e20: draw from a wider sample of townspeople and weight them
+	# higher so the ambient pane lands on a named villager by default,
+	# not on livestock. Was 12 / [1.5] - now 24 / [3.0].
+	for f in folk.slice(0, 24):
 		if (f as Node3D).is_visible_in_tree():
-			c.append([1.5, f])
-	var am = town.get("animals")
-	if am is Array:
-		for a2 in am:
-			if a2 is Node3D and is_instance_valid(a2) and (a2 as Node3D).is_visible_in_tree():
-				c.append([0.35, a2])   # L38: livestock is scenery, not a story - last resort
+			c.append([3.0, f])
+	# SV-176 e20: livestock REMOVED from the ambient pool per Mr E. The
+	# low weight (0.35) still occasionally won when few townsfolk were
+	# in view, and the subs / channel-points panes kept settling on
+	# cattle. If everything else is empty, the pane holds its last
+	# subject (A.get("node")) rather than cutting to scenery.
 	# L38: skip what another pane already shows - and anything standing within AMB_APART of
 	# it. Excluding only the exact NODE put two lanes on the same stretch of river in the
 	# first pass; the viewer reads that as one shot shown twice.
@@ -537,13 +613,13 @@ func _make_pane(k: String) -> Dictionary:
 	box.add_child(svc)
 	var vp := SubViewport.new()
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	vp.msaa_3d = Viewport.MSAA_2X                           # D49: 2x MSAA so all four panes match (bump to 4X only if edges still crawl; watch D23 FPS)
-	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA     # D49: cheap FXAA on top
+	vp.msaa_3d = Viewport.MSAA_DISABLED                     # D49 WAS 2x — SV-168 r2: MSAA off on panes to match main viewport; FSR2 upscale handles edges
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED # D49 WAS FXAA — SV-168 r2: off, FSR2 handles AA cheaply
 	if k != "director":
 		# FPS (the desktop is chasing stutter): the small panes skip omni/spot shadows,
 		# take coarser LODs and see 150 m, not the whole valley
 		vp.positional_shadow_atlas_size = 0
-		vp.mesh_lod_threshold = 4.0
+		vp.mesh_lod_threshold = 8.0   # T6: coarser LODs on small panes — 4.0 kept distant bodies detailed at no visible gain
 	svc.add_child(vp)
 	var cam := Camera3D.new()
 	cam.fov = 50.0
@@ -821,8 +897,13 @@ func _now_watching(k: String) -> void:
 	chip.content_margin_bottom = UiTheme.px(4)
 	lb.add_theme_stylebox_override("normal", chip)
 	lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
-	lb.clip_text = true
-	lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# SV-168 r2: autowrap to a second line when the font-shrink floor is hit, so
+	# "JestSayin96 the Skarkin Duelist — rolled a 18 for t..." no longer gets clipped.
+	# The chip stylebox grows to the wrapped label height; content_margin_top/bottom
+	# at L820-821 are preserved so the chip keeps its padding.
+	lb.clip_text = false
+	lb.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lb.text = txt
 	# L62: paint the lane-kind chip at the brighter paid colour (or the muted ambient edge)
 	if kind_lb:
@@ -846,6 +927,13 @@ func _now_watching(k: String) -> void:
 	var pr := pane_rect(k)
 	var m := float(UiTheme.px(10))
 	var left_col := pr.position.x < HudDock.screen().x * 0.5 - 1.0
+	# SV-176 e16: the bottom-row panes (SUBSCRIBER + CHANNEL POINTS) put
+	# their labels in the OUTER BOTTOM CORNER instead of the top corner,
+	# per Mr E's ask: KIND chip on the bottom edge of the pane with
+	# "Now watching: ..." right above it. Top-row panes (DIRECTOR + BITS)
+	# keep the top-corner layout. The outer-side logic (left_col) still
+	# picks which edge the chip hugs.
+	var bottom_row := k == "subs" or k == "points"
 	var kind_h := kind_lb.get_combined_minimum_size().y if kind_lb else 0.0
 	var kind_w := kind_lb.get_combined_minimum_size().x if kind_lb else 0.0
 	var gap := float(UiTheme.px(4))
@@ -858,42 +946,72 @@ func _now_watching(k: String) -> void:
 	var lo := m                              # inner edge of the usable band (pane-local)
 	var hi := pr.size.x - m                  # outer edge
 	var cbox := HudDock.centre(town)
-	if cbox.size.x > 0.0 and pr.position.y + top_y + stack_h > cbox.position.y and pr.position.y + top_y < cbox.end.y:
+	# For TOP-row panes the Chronicle box can overlap the TOP labels - the
+	# clearance check narrows the usable band. For BOTTOM-row panes the
+	# labels live at the pane's BOTTOM edge, far from the Chronicle, so no
+	# clearance is needed.
+	if not bottom_row and cbox.size.x > 0.0 and pr.position.y + top_y + stack_h > cbox.position.y and pr.position.y + top_y < cbox.end.y:
 		if left_col:
 			hi = minf(hi, cbox.position.x - pr.position.x - m)
 		else:
 			lo = maxf(lo, cbox.end.x - pr.position.x + m)
 	var room := maxf(40.0, hi - lo)
-	# U248: at 150% "Now watching: a townspers..." was ellipsised. Step the font down (same idea as the
-	# kind chip below) until the whole line fits the room, floor px(16); only then does the ellipsis cut.
+	# U248 / SV-168 (10 Dec, Mr. E live): at 150% "Now watching: a townspers..." was ellipsised. Step the
+	# font down (same idea as the kind chip below) until the whole line fits the room, floor px(12)
+	# (was px(16) — launch-night tune: Mr. E saw "JestSayin96 the Skarkin Duelist. Rallies there. HER..."
+	# clip on a long hero name + action, so the floor was too tall for the tightest cases). Only at
+	# the lowered floor does the ellipsis cut.
 	var lfont := lb.get_theme_font("font")
 	var lfs := fs
-	while lfs > UiTheme.px(16) and lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26)) > room:
+	while lfs > UiTheme.px(12) and lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26)) > room:
 		lfs -= 1
 	if lfs != fs:
 		lb.add_theme_font_size_override("font_size", lfs)
 		want = lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26))
 		label_h = lb.get_combined_minimum_size().y
+	# SV-168 r2: lock width to room so autowrap kicks in; recompute height to accommodate 2 lines.
+	# SV-176 e16: only force the min width when the text actually needs
+	# to wrap (want > room). For short text like "Now watching: Bellmire"
+	# the prior unconditional `custom_minimum_size.x = room` stretched
+	# the chip to the full pane width, which Mr E saw as a "huge box".
+	# When the text fits, let the chip size to its content.
+	if want > room:
+		lb.custom_minimum_size.x = room
+	else:
+		lb.custom_minimum_size.x = 0
+	label_h = lb.get_combined_minimum_size().y
 	lb.size = Vector2(minf(want, room), label_h)
 	# left column flush to the inner edge; right column flush so its right edge meets the outer
 	var x := lo if left_col else maxf(lo, hi - lb.size.x)
 	# L62: the kind title sits above the now-watching line, aligned on the same outer edge
 	if kind_lb:
-		# L74: at 150% "CHANNEL POINTS . ambient" ran off the right edge of the screen. Step the title
-		# font down until the whole chip fits the room beside the Chronicle box.
+		# L74 / SV-168 (10 Dec): at 150% "CHANNEL POINTS . ambient" ran off the right edge of the screen.
+		# Step the title font down until the whole chip fits the room beside the Chronicle box; floor
+		# px(12) matches the "Now watching" line floor so both chips scale consistently on tight panes.
 		var kfont := kind_lb.get_theme_font("font")
 		var kfs := UiTheme.px(UiTheme.T_PANE_LABEL)
 		var kpad := float(UiTheme.px(28) + maxi(2, UiTheme.px(2)) * 2)
-		while kfs > UiTheme.px(16) and kfont.get_string_size(kind_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + kpad > room:
+		while kfs > UiTheme.px(12) and kfont.get_string_size(kind_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + kpad > room:
 			kfs -= 1
 		kind_lb.add_theme_font_size_override("font_size", kfs)
 		kind_w = kind_lb.get_combined_minimum_size().x
 		kind_h = kind_lb.get_combined_minimum_size().y
 		kind_lb.size = Vector2(minf(kind_w, room), kind_h)
 		var kx := lo if left_col else maxf(lo, hi - kind_lb.size.x)
-		kind_lb.position = Vector2(roundf(kx), roundf(top_y))
-		top_y += kind_h + gap
-	lb.position = Vector2(roundf(x), roundf(top_y))
+		if bottom_row:
+			# SV-176 e16: bottom row - KIND at the pane's bottom edge,
+			# "Now watching" directly above it. Both labels still hug
+			# the OUTER side (left on subs, right on points).
+			var kind_y := pr.size.y - m - kind_h
+			var label_y := kind_y - gap - label_h
+			kind_lb.position = Vector2(roundf(kx), roundf(kind_y))
+			lb.position = Vector2(roundf(x), roundf(label_y))
+		else:
+			kind_lb.position = Vector2(roundf(kx), roundf(top_y))
+			top_y += kind_h + gap
+			lb.position = Vector2(roundf(x), roundf(top_y))
+	else:
+		lb.position = Vector2(roundf(x), roundf(top_y))
 
 ## L57: a readable name for whatever a pane follows - a viewer's hero (in town or below) by
 ## name, else a gentle descriptor. "" when there is nothing nameable.

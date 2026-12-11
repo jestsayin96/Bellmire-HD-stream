@@ -9,7 +9,7 @@ class_name StarterKit
 
 const WEAPON := 1       # plain steel (Roster.WEAPONS[1])
 const ARMOUR := 1       # leather (Roster.ARMOUR[1])
-const GOLD := 40        # a small purse to get started
+const GOLD := 3        # a small purse to get started
 const POTIONS := 1      # one healing potion
 const OIL := 2          # two flasks of lamp oil
 

@@ -873,3 +873,104 @@ static func voice_of(d: Dictionary) -> String:
         if words.contains(String(pair[0])):
             return String(pair[1])
     return String(FAMILY_VOICE.get(String(d.get("family", "")), ""))
+
+## SV-176 e13 (original) / e14 (this version): preload every monster /
+## weapon .glb at boot AND instantiate a throwaway copy of each one so
+## Godot's full prep chain runs once per type (shader compile, texture
+## upload, material setup, animation-library parse, mesh index build) -
+## not just the PackedScene bytes. e13's load()-only version left the
+## instantiate() cost on the hot path, which is why floor loads still
+## hit 500-1000 ms per new monster type after that fix. e14 pays the
+## FULL cost at boot, so mid-game Monster.new's _ready chain is warm
+## at every layer.
+##
+## Pass `host` (town) so instantiated nodes briefly enter the scene
+## tree - that is what forces Godot to run _ready / fire resource
+## loaders. Each throwaway is free'd inside the same call, so the net
+## node-count delta is zero.
+##
+## Boot cost: ~3-8 s. Idempotent via _preloaded; no-op after first call.
+static var _preloaded := false
+
+static func preload_all(host: Node = null) -> void:
+    if _preloaded:
+        return
+    _preloaded = true
+    var paths: Dictionary = {}
+    var monster_paths: Dictionary = {}
+    for key in TYPES:
+        var v: Dictionary = TYPES[key]
+        var mp: String = String(v.get("path", ""))
+        if mp != "":
+            monster_paths[mp] = true
+            paths[mp] = true
+        for pk in ["hand", "off"]:
+            var p: String = String(v.get(pk, ""))
+            if p != "":
+                paths[p] = true
+        if v.has("paths"):
+            for p2 in (v["paths"] as Array):
+                monster_paths[String(p2)] = true
+                paths[String(p2)] = true
+    for key in BOSS_DEFS:
+        var v2: Dictionary = BOSS_DEFS[key]
+        for pk in ["hand", "off"]:
+            var p: String = String(v2.get(pk, ""))
+            if p != "":
+                paths[p] = true
+    for key in UNIQUES:
+        var v3: Dictionary = UNIQUES[key]
+        for pk in ["hand", "off"]:
+            var p: String = String(v3.get(pk, ""))
+            if p != "":
+                paths[p] = true
+    # Imp / puglin graft their animations from the Universal Animation
+    # Library at Monster._graft_ual time; preload the libs too.
+    paths["res://assets/monsters/UAL1.glb"] = true
+    paths["res://assets/monsters/UAL2.glb"] = true
+    monster_paths["res://assets/monsters/UAL1.glb"] = true
+    monster_paths["res://assets/monsters/UAL2.glb"] = true
+    # 1) warm the PackedScene cache for EVERY path.
+    var loaded := 0
+    var cached_scenes: Array = []
+    for p in paths:
+        var sp: String = String(p)
+        if ResourceLoader.exists(sp):
+            cached_scenes.append(load(sp))
+            loaded += 1
+    # 2) instantiate + free each MONSTER .glb once so meshes / anims /
+    #    materials / textures / shaders go through Godot's full prep.
+    #    Weapons are small and cheap; skip the instantiate step for
+    #    them (just the PackedScene cache from step 1 is enough).
+    var warmed := 0
+    if host != null:
+        for p in monster_paths:
+            var sp2: String = String(p)
+            if not ResourceLoader.exists(sp2):
+                continue
+            var ps: PackedScene = load(sp2) as PackedScene
+            if ps == null:
+                continue
+            var inst: Node = ps.instantiate()
+            # Add to host so _ready fires on children (AnimationPlayers,
+            # MeshInstance3Ds), triggering material + shader preparation.
+            host.add_child(inst)
+            # Walk once so Godot touches every mesh surface; then free.
+            var stack: Array = [inst]
+            while not stack.is_empty():
+                var c: Node = stack.pop_back()
+                if c is MeshInstance3D:
+                    var mi: MeshInstance3D = c
+                    if mi.mesh:
+                        for i in range(mi.mesh.get_surface_count()):
+                            mi.mesh.surface_get_material(i)
+                for g in c.get_children():
+                    stack.append(g)
+            inst.queue_free()
+            warmed += 1
+    print("[BESTIARY] preloaded %d .glbs, instantiated %d monster bodies" % [loaded, warmed])
+    # Keep cached_scenes alive for the rest of the run so they don't
+    # get freed by resource-cache eviction between floor loads.
+    _scene_refs = cached_scenes
+
+static var _scene_refs: Array = []

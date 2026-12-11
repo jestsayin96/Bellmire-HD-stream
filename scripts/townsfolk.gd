@@ -163,6 +163,7 @@ var _lod_acc := 0.0
 ## body walking faces the way it goes, so it never walks backwards in a walk
 var _gp := Vector3.INF
 var _vs := 0.0
+var _phys_n := 0        # T3 FPS: frame counter for rate-limited off_wagons check
 ## D42: footstep sounds - one step per stride of real travel, surface-aware.
 static var foot_sfx := true
 var _stride := 0.0
@@ -273,20 +274,85 @@ func _ease_turn(delta: float, jump: bool) -> void:
 var _face := 0.0
 var _face_ok := false
 
-## S136: override the UACP "Skin" surface only (the single switch is UACP_SKIN above).
+## S136: override the UACP "Skin" surface (the single switch is UACP_SKIN above).
+## SV-176 e4: also tint the UACP "Face" surface. The uacp pack ships Face at
+## baseColorFactor (1.0, 1.0, 0.9733) - near-white with a yellow tip - as a
+## neutral white that artists would normally tint to a per-character face
+## texture. The pack has no face texture, so the raw material renders bright
+## white-yellow in-scene, which is what Mr E has called "butter-yellow
+## citizens". The Face polygons cover the head (ears/nose/forehead) under
+## the hair, so untinted they wash out whichever uacp character the pack
+## drew with a thin hair cap (Viking_Male, Viking_Female, OldClassy_Male,
+## Rogue_Hooded's shaped head slice). Tinting Face to the same UACP_SKIN
+## colour as Skin keeps the head reading as one skin tone.
 static func uacp_skin(root: Node, col: Color) -> int:
     var n := 0
+    const UACP_SKIN_SURFS := ["Skin", "Face"]
     for mi in root.find_children("*", "MeshInstance3D", true, false):
         var m := mi as MeshInstance3D
         if m.mesh == null:
             continue
         for i in m.mesh.get_surface_count():
             var mat := m.mesh.surface_get_material(i)
-            if mat is BaseMaterial3D and String(mat.resource_name) == "Skin":
+            if mat is BaseMaterial3D and UACP_SKIN_SURFS.has(String(mat.resource_name)):
                 var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
                 d.albedo_color = col
                 m.set_surface_override_material(i, d)
                 n += 1
+    return n
+
+## SV-176 e17: per-townsperson clothing variation. The UACP pack ships
+## every character with 4-6 flat-color surfaces (Shirt, Vest, Pants, Hat,
+## Clothes, Band, DarkClothes) and no texture, which Mr E has described
+## as "single color, like it's not rendering". Every townsperson of the
+## same role ends up identical. Fix: for each non-skin surface, apply a
+## small per-townsperson HSV shift (seed = `seed_f`) so every character's
+## clothes read as its own. The livery (district banner) also layers in
+## so folk from the same district share an undertone. Non-Skin/Face/Hair
+## surfaces only - skin stays UACP_SKIN, hair stays natural.
+static func uacp_variate(root: Node, livery: Color, seed_f: int) -> int:
+    var n := 0
+    const KEEP := ["Skin", "Face", "Hair", "Teeth"]
+    var rng := RandomNumberGenerator.new()
+    rng.seed = hash(seed_f)
+    # A small per-townsperson hue + value jitter, and a gentle pull toward
+    # the district livery. Caps kept tight so a shirt stays recognisably
+    # its base colour (we are NOT re-coloring, just varying).
+    var hue_jit := rng.randf_range(-0.07, 0.07)
+    var sat_jit := rng.randf_range(0.90, 1.10)
+    var val_jit := rng.randf_range(0.85, 1.12)
+    var liv_mix := rng.randf_range(0.10, 0.22)
+    for mi in root.find_children("*", "MeshInstance3D", true, false):
+        var m := mi as MeshInstance3D
+        if m.mesh == null:
+            continue
+        for i in m.mesh.get_surface_count():
+            var mat := m.mesh.surface_get_material(i)
+            if not (mat is BaseMaterial3D):
+                continue
+            var rn := String(mat.resource_name)
+            if KEEP.has(rn):
+                continue
+            var base := (mat as BaseMaterial3D).albedo_color
+            # Skip white-ish Face holdouts and transparent materials.
+            if base.a < 0.05:
+                continue
+            # HSV jitter the base; keep the tint perceptually close.
+            var h := base.h + hue_jit
+            if h < 0.0:
+                h += 1.0
+            elif h >= 1.0:
+                h -= 1.0
+            var tinted := Color.from_hsv(h,
+                clampf(base.s * sat_jit, 0.0, 1.0),
+                clampf(base.v * val_jit, 0.0, 1.0),
+                base.a)
+            # Gentle pull toward the livery so district families read.
+            tinted = tinted.lerp(livery, liv_mix)
+            var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+            d.albedo_color = tinted
+            m.set_surface_override_material(i, d)
+            n += 1
     return n
 
 func set_lod(l: int) -> void:
@@ -313,6 +379,10 @@ func _ready() -> void:
             _mdl.scale = Vector3.ONE * UACP_K
             if UACP_SKIN.a > 0.0:
                 uacp_skin(_mdl, UACP_SKIN)
+            # SV-176 e17: vary each UACP townsperson's clothes so they
+            # don't all look identical. Uses `gear_seed` (per-person) +
+            # district livery so same-district folk share an undertone.
+            uacp_variate(_mdl, livery, gear_seed if gear_seed != 0 else hash(person_name))
         if tint != Color(1, 1, 1):
             Rig.tint(_mdl, tint)
         _anim = Rig.find(_mdl)
@@ -1008,12 +1078,15 @@ func _tow_pose_at(o: Vector3, yaw: float) -> Vector3:
 
 func _physics_process(delta: float) -> void:
     # D16c: a wagon is not in the navmesh - one rolling into someone (walking
-    # or stood still) shoves them aside; never a foot inside a wagon. Every
-    # frame, before the LOD skip: a far body must not lag inside one either.
+    # or stood still) shoves them aside; never a foot inside a wagon.
+    # T3 FPS: stationary folk (_vs < 0.01) skip the per-frame shove query;
+    # a 10-tick fallback catches the rare parked-on-top edge case.
     if town != null and not inside and visible and town.has_method("off_wagons"):
-        var wq: Vector3 = town.call("off_wagons", global_position, self)
-        if wq != global_position:
-            global_position = town.call("keep_walkable", wq)
+        if _vs >= 0.01 or _phys_n % 10 == 0:
+            var wq: Vector3 = town.call("off_wagons", global_position, self)
+            if wq != global_position:
+                global_position = town.call("keep_walkable", wq)
+    _phys_n += 1
     if lod == 1 and _anim and visible:
         _anim.advance(delta)            # D50: the 60-120 m band poses every tick (smooth)
     if lod > 0:

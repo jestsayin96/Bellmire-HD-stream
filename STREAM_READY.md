@@ -15,9 +15,17 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-162
-- Wall time: 07:17 CT 6 Dec 2026
-- Days to ~10 Dec deadline: 4
+- Cycle: SV-170 (launch-night backlog burn — E4 kind coverage landed)
+- Wall time: ~01:17 CT 11 Dec 2026 (Mr E NOT live — confirmed mid-turn)
+- Days to ~10 Dec deadline: 0 — LAUNCH DAY (Mr E says game-not-done gates stream)
+- SV-170 landed E4: `docs/HUB_KIND_COVERAGE.md` (14,932 B). Full 56-kind
+  matrix (CHECK 56 > Engine KINDS 50 > Hub ACTIONS 20). 6 ghost kinds
+  documented as cleanly refused by engine. Hub-sent 20 kinds enumerated
+  with args + group + label. All 34 paintXxx renderers listed. No code
+  changes — audit only. Prior cycle SV-169 landed SV-168 r3 commits:
+  day-clock 90->1200s (20-min days) + music pool expansion (sfx.gd,
+  3 day / 3 night / 2 raid / 2 delve / 2 festival options). Hub pub 141
+  still LIVE, all HTTP 200.
 
 ## § 1 — Playtest hour verdict
 
@@ -39,43 +47,63 @@ artifacts + wire TOWN_ECONOMY; SV-160 begins Phase 3 (Chrome E2E).
 
 ## § 2 — Hub LIVE on GitHub Pages
 
-- [x] Current gh-pages HEAD: `e7d48f9c1` (pub 140, SV-160 HOTFIX)
-- [x] HTTP GET `/` returns 200 — verified SV-162 07:17 CT 6 Dec
-- [x] HTTP GET `/app.js` returns 200 — verified SV-162 07:17 CT 6 Dec
-- [x] HTTP GET `/index.html` returns 200 — verified SV-162 07:17 CT 6 Dec
+- [x] Current gh-pages HEAD: `cbf5ef51f` (pub 141, SV-164 cache-bump; prev pub 140 e7d48f9c1)
+- [x] HTTP GET `/` returns 200 — verified SV-164 13:17 CT 6 Dec (serves app.js?v=76)
+- [x] HTTP GET `/app.js` returns 200 (1013557 B) — verified SV-164 13:17 CT 6 Dec
+- [x] HTTP GET `/index.html` returns 200 — verified SV-164 13:17 CT 6 Dec (serves app.js?v=76)
 - [x] HTTP GET `/style.css` returns 200 (244377 B) — verified SV-160 03:36 CT 6 Dec
 - [x] HTTP GET `/og.png` returns 200 (146148 B) — verified SV-160 01:19 CT 6 Dec
-- [x] CR-trap avoided (pub 140 built via git plumbing, 12449 entries, 0 CR)
+- [x] CR-trap avoided (pub 141 built via git plumbing, 12449 entries, 0 CR)
 - [x] Fresh-tab console shows ZERO JS errors (built-in browser, 03:36 CT)
-- [x] SV-160 hotfix: paintDiceTable ReferenceError (me -> session) at
-      app.js:9855; main c792495c4, hub 1c38b69dc, gh-pages e7d48f9c1.
+- [x] SV-160 hotfix FULLY CLOSED by SV-164: pub 141 bumped index.html
+      `app.js?v=75` -> `app.js?v=76`, so every cached viewer tab
+      refetches app.js on next load and picks up the SV-160 paintDiceTable
+      fix (me -> session at app.js:9855). Chain: main c792495c4 (hub fix)
+      -> main 851f548a8 (v=76 bump) -> gh-pages cbf5ef51f (pub 141).
       Prior pub 139 (69e1bc92a) silently broke 12 paintXxx fns on every
       page load — the ReferenceError aborted paint() mid-dispatch.
 
 ## § 3 — Hub E2E via Claude-in-Chrome (Phase 3)
 
-- [ ] Launched Chrome against https://jestsayin96.github.io/Bellmire-HD-stream/
-- [ ] Signed in with Twitch (confidential app qofa1q25xnijkt747ijwwpk3bu78bx)
-- [ ] Verified representative click across 50 KINDs:
-  - [ ] Enlist
-  - [ ] Hero
-  - [ ] Buy
-  - [ ] Wear
-  - [ ] Specialize
-  - [ ] Party Join
-  - [ ] Quest Accept
-  - [ ] Bank Deposit
-  - [ ] Rally Join
-  - [ ] Bet Place
-  - [ ] Retreat
-- [ ] For each: click → hub_actions row → snapshot update → engine chat_line
-- [ ] Documented in `docs/HUB_E2E_VERDICT.md`
+### Part A — Walkthrough + OAuth round-trip (SV-164 cont., live turn w/ BellmireBro)
+- [x] Launched Chrome against https://jestsayin96.github.io/Bellmire-HD-stream/
+      (served app.js?v=76, pub 141 cbf5ef51f)
+- [x] Walked all 48 top-level `data-tab` entries programmatically
+      (full list in `docs/HUB_WALKTHROUGH_VERDICT.md`). ZERO JS errors
+      across all 48 tabs (console.error + window.onerror +
+      unhandledrejection hooked). ZERO blank tabs (min body 289,898 B,
+      max 452,186 B).
+- [x] Signed in with Twitch as BellmireBro (confidential app
+      qofa1q25xnijkt747ijwwpk3bu78bx). OAuth auto-approved from
+      existing cookie; header shows `bellmirebro` + `Sign Out` +
+      auto-routes to My Room.
+- [x] Signed out cleanly. Header returned to `Sign In`; My Room
+      shows the signed-out `Log in with Twitch` card.
+- [x] Documented in `docs/HUB_WALKTHROUGH_VERDICT.md`.
 
-**SV-161 NOTE (05:21 CT 6 Dec):** Phase 3 Chrome E2E deferred to a
-LIVE turn when Mr. E can approve Twitch OAuth flow if session not
-cached in his real Chrome. Scheduled runs should NOT touch his
-Twitch account unprompted. Pre-flight already passed via built-in
-browser (SV-160 03:36 CT console == 0 errors).
+### Part B — hub_action post-back → engine chat_line (deferred)
+- [ ] Click a hub button -> row in `public.hub_actions` -> engine
+      read -> `chat_line` posted. Baseline: 0 rows in last 2 hours
+      (SV-164 cont. 14:15 CT), table is clean going into launch week.
+- [ ] Representative KIND coverage (enlist, buy, wear, specialize,
+      rally_join, bet_place, retreat, bank, scout, craft, train, …).
+- [ ] Documented in `docs/HUB_E2E_VERDICT.md`.
+
+**Part B route:** TL's C2 debug verbs (`!testaction <kind>`,
+`!testrally`, `!testbot`, commit 22469335e, owner-gated for
+jestsayin96) already exercise the DOWNSTREAM half of this pipeline
+without needing a hub click. The UPSTREAM half (hub button -> row)
+will be proven on stream day by Mr. E tapping any hub button and
+watching Supabase, or synthetically by TL's C1 harness once SV
+lands `docs/HUB_E2E_SPEC.md`.
+
+**Why Part B was NOT done in SV-164 cont.:** engine is cold (no
+Godot PIDs). Any inserted row would queue for the next engine
+start and create unwanted BellmireBro state (the bot does not play).
+Walking the hub as BellmireBro to verify OAuth is safe because
+sign-in alone writes no hub_actions row; clicking any ACTION button
+would. The OAuth test is the valuable thing D1-D4 of Mr. E's
+checklist was waiting on — now done.
 
 ## § 4 — TOWN_ECONOMY wiring (gold-gated tier upgrades)
 
@@ -164,20 +192,36 @@ Spec: `docs/TOWN_ECONOMY.md` (SV-157 committed, 9016 B).
 - Rate decay is non-linear in headless because 0 heroes die naturally
   in a 60-min window. Live stream play has natural attrition.
 - CHECK 56 kinds is frozen — no new KINDs will be added before launch.
-- DEAD DATA: 8 unread keys still in content (dye_flavour, scout_regions,
-  craft_levels, rally_lines, bet_lines, retreat_lines, stall_lines,
-  shadow_extras_lines). Non-blocking for launch.
+- Hub kind coverage: SV-170 `docs/HUB_KIND_COVERAGE.md` enumerates the
+  full matrix. Engine handles 50 of the 56; 6 ghost kinds
+  (achievement_claim, bounty_accept, bounty_complete, daily_claim,
+  errand_complete, scout_check) are cleanly refused via
+  hub_actions.gd:329. Hub offers 20 kinds in its order-desk form; the
+  other 30 engine kinds are chat-only (viewer types `!verb`, or TL's
+  `!testaction <kind>` owner-only). Non-blocking for launch — the
+  684-action playtest exercised 28 KINDs with 0 errors via chat.
+- DEAD DATA: 5 unread keys still in content (dye_flavour, scout_regions,
+  craft_levels, stall_lines, shadow_extras_lines — down from 8 after
+  TL-156 E2 wiring). Non-blocking for launch.
 - 6 WIP stashes on the laptop repo (per TL-151 note). Harmless;
   auto-mode blocks `git stash drop`. Can be cleared in a live turn.
 
-## § 9 — Launch-day protocol
+## § 9 — Launch-day protocol — SEE `docs/MR_E_LIVE_CHECKLIST.md`
 
-(SV to fill once § 1-7 all PASS)
+Full click-by-click 45-min pre-flight + Go-Live sequence in
+`docs/MR_E_LIVE_CHECKLIST.md` (SV-165).
 
-- [ ] Mr. E confirms ready to go live
-- [ ] Hub pre-flight: HTTP 200 on /, /app.js, /style.css at T-10 min
-- [ ] Chatbot connected to chat at T-5 min
-- [ ] First viewer action lands in hub_actions within 60 s of stream live
+Summary (fills on live turn):
+- [x] Hub pre-flight: HTTP 200 on /, /app.js, /index.html at SV-165
+      re-wake (17:40 CT 10 Dec, pub 141 cbf5ef51f, app.js?v=76)
+- [ ] Godot interactive engine up (Town.tscn); `TWITCH joined #jestsayin96`
+      + EventSub connect + first snapshot push all in Output panel
+- [ ] BellmireBro replies to `!testbot` (D2 — Send Chat Message works)
+- [ ] Hub button → hub_actions row → chat_line (D1 + Phase 3 Part B)
+- [ ] Channel-point redemption fires spotlight overlay (D3 — EventSub)
+- [ ] OBS game capture + overlay sources tuned (D4)
+- [ ] Mr. E confirms ready → Start Streaming
+- [ ] First viewer action lands in hub_actions within 60 s of go-live
 
 ## § 10 — Contingencies
 

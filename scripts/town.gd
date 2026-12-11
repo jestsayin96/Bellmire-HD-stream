@@ -565,6 +565,17 @@ var people: Array[Townsfolk] = []
 var _market_pos := Vector3.ZERO
 
 func _ready() -> void:
+    # SV-176 e13 / e14: warm the resource cache AND prime Godot's
+    # material / shader / texture pipeline for every Bestiary monster
+    # at boot by instantiating a throwaway copy of each .glb once.
+    # e13's load()-only version wasn't enough - per-type instantiate
+    # cost still showed up on the hot path at ~500-1000 ms per new
+    # monster type. e14 passes `self` so Bestiary can briefly add each
+    # throwaway to the tree, which forces _ready on child nodes and
+    # triggers Godot's full prep chain. Costs ~3-8 s at boot, zero net
+    # nodes after (every throwaway is queue_free'd inside the call),
+    # mid-game Monster.new's _ready chain is warm at every layer.
+    Bestiary.preload_all(self)
     _settler = _TownSettler.new()           # D91c: after every walker's physics step
     _settler.t = self
     _settler.process_physics_priority = 1000
@@ -961,16 +972,57 @@ func _init_river() -> void:
         x += 15.0
 
 ## Distance from a point to the river centreline, in the XZ plane.
-func river_dist(x: float, z: float) -> float:
-    var best := 1e9
-    var p := Vector2(x, z)
-    for i in range(river_pts.size() - 1):
+## SV-176 e7: cache each river segment's (a, b-a, (b-a).length_squared())
+## at generation time so river_dist does not rebuild Vector2s on every
+## call. SV-175's proc_timer attribution put river_dist at ~6.54 ms / 173
+## calls / frame; most of that cost was per-segment Vec2 allocation. The
+## cache turns the inner loop into a few floats and a squared-distance
+## compare, with one sqrt at the very end. Same public signature.
+var _river_seg_cache_version := -1
+var _river_seg_a: PackedVector2Array = PackedVector2Array()
+var _river_seg_ab: PackedVector2Array = PackedVector2Array()
+var _river_seg_abls: PackedFloat32Array = PackedFloat32Array()
+
+func _river_seg_cache_refresh() -> void:
+    _river_seg_a = PackedVector2Array()
+    _river_seg_ab = PackedVector2Array()
+    _river_seg_abls = PackedFloat32Array()
+    var n := river_pts.size() - 1
+    if n < 1:
+        _river_seg_cache_version = river_pts.size()
+        return
+    _river_seg_a.resize(n)
+    _river_seg_ab.resize(n)
+    _river_seg_abls.resize(n)
+    for i in range(n):
         var a := Vector2(river_pts[i].x, river_pts[i].z)
         var b := Vector2(river_pts[i + 1].x, river_pts[i + 1].z)
         var ab := b - a
-        var t := clampf((p - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
-        best = minf(best, p.distance_to(a + ab * t))
-    return best
+        _river_seg_a[i] = a
+        _river_seg_ab[i] = ab
+        _river_seg_abls[i] = maxf(ab.length_squared(), 1e-9)
+    _river_seg_cache_version = river_pts.size()
+
+func river_dist(x: float, z: float) -> float:
+    var rn := river_pts.size()
+    if rn < 2:
+        return 1e9
+    if _river_seg_cache_version != rn:
+        _river_seg_cache_refresh()
+    var best_sq := 1e18
+    var n := _river_seg_a.size()
+    for i in range(n):
+        var a: Vector2 = _river_seg_a[i]
+        var ab: Vector2 = _river_seg_ab[i]
+        var pax := x - a.x
+        var paz := z - a.y
+        var t := clampf((pax * ab.x + paz * ab.y) / _river_seg_abls[i], 0.0, 1.0)
+        var dx := pax - ab.x * t
+        var dz := paz - ab.y * t
+        var dsq := dx * dx + dz * dz
+        if dsq < best_sq:
+            best_sq = dsq
+    return sqrt(best_sq)
 
 func _init_noise() -> void:
     _noise = FastNoiseLite.new()
@@ -1215,11 +1267,13 @@ func _build() -> void:
     e.ambient_light_energy = 0.85
     # D24: TAA now resolves SSAO's temporal dither, so SSAO stays for contact
     # shadow, but softened (lower intensity + detail) so it reads as shade, not grit.
-    e.ssao_enabled = true
-    e.ssao_radius = 1.8
-    e.ssao_intensity = 1.3
-    e.ssao_detail = 0.3
-    e.ssao_power = 1.5
+    # SV-176 e16: SSAO disabled - the Forward Mobile renderer we use does
+    # not support SSAO, so every boot logged
+    #   WARNING: SSAO is only available when using Forward+ or Compatibility
+    # Turning it off kills the warning; sun-shadow + AgX tonemap handle
+    # contact shading well enough on their own. If we move to Forward+
+    # later, re-enable the four ssao_* tuning lines below.
+    e.ssao_enabled = false
     e.tonemap_mode = Environment.TONE_MAPPER_AGX
     # D19a night bloom: emissive windows, lamps and braziers glow after dark
     e.glow_enabled = true
@@ -1241,7 +1295,14 @@ func _build() -> void:
     var sun := DirectionalLight3D.new()
     sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(38.0), 0.0)
     sun.light_energy = 1.5
+    # SV-171 r7: sun shadow BACK ON. PROF data proved the bottleneck was CPU
+    # (_process ~30 ms/frame), not GPU — so r4's shadow kill never bought us
+    # the FPS it cost in visual depth. Restoring the tuned shadow params too.
     sun.shadow_enabled = true
+    sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+    sun.directional_shadow_max_distance = 80.0
+    sun.shadow_bias = 0.03
+    sun.shadow_blur = 0.6
     add_child(sun)
 
     # continuous ground - there are no hex plates in this build
@@ -2491,6 +2552,18 @@ func _dress_greens() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 909
     var flowers := ["Flower_3_Group", "Flower_4_Group"]
+    # SV-176 e2: collect flower transforms per type and lay them as one
+    # MultiMesh per type after the main loop; each flower was a separate
+    # draw call before (Flower_3_Group ~196 + Flower_4_Group ~215 = ~411
+    # instances, ~409 draw calls recoverable per SV-175 attribution).
+    # Flowers DO NOT register a collision/navmesh footprint - _solid_of
+    # early-returns on box.size.y * sc < 0.35 when the mesh isn't a Bush,
+    # so moving them off the scene tree into a MultiMesh does not touch
+    # physics or navigation. Trees and bushes stay as individual Node3Ds
+    # so their _solid_of footprints keep carving the navmesh.
+    var flower_xf: Dictionary = {}
+    for fk in flowers:
+        flower_xf[fk] = ([] as Array[Transform3D])
     var lane_end := Hex.pos(Hex.COLS - 2, int(Hex.ROWS / 2))
     var greened := 0
     for cell in district_of:
@@ -2521,13 +2594,51 @@ func _dress_greens() -> void:
             else:
                 nm = flowers[rng.randi() % flowers.size()]
             var sc := rng.randf_range(0.85, 1.3) if is_tree else rng.randf_range(0.6, 1.0)
-            if bool(_spawn(NATURE, nm, tp, rng.randf_range(0.0, TAU), sc)):
+            var yaw := rng.randf_range(0.0, TAU)
+            if nm.begins_with("Flower_"):
+                # SV-176 e2: batched below as a MultiMesh instead of
+                # spawning one Node3D per flower (same yaw/scale ranges
+                # the old _spawn path used; height_at matches the lift
+                # _spawn applied inside the instantiated node).
+                var g := height_at(tp.x, tp.z)
+                var b := Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc, sc))
+                (flower_xf[nm] as Array[Transform3D]).append(
+                    Transform3D(b, Vector3(tp.x, g, tp.z)))
+                _nature_made += 1
+                greened += 1
+                # flower beds are walked over - no _objs entry, matching
+                # the pre-SV-176 branch (that only appended for trees/Bush*).
+                continue
+            if bool(_spawn(NATURE, nm, tp, yaw, sc)):
                 _nature_made += 1
                 greened += 1
                 # trees and bushes block the navmesh; flower beds are walked over
                 if is_tree or nm.begins_with("Bush"):
                     _objs.append([tp, rad])
-    print("D27_GREENS placed %d flora on the grass islands" % greened)
+    # SV-176 e2: one MultiMeshInstance3D per flower type (~411 instances
+    # -> 2 draw calls, ~409 recoverable). cast_shadow OFF + 260 m
+    # visibility range mirror _meadow() so camera cost stays bounded.
+    var mm_total := 0
+    for fk in flowers:
+        var xs: Array[Transform3D] = flower_xf[fk]
+        if xs.is_empty():
+            continue
+        var mesh := _mesh_of(NATURE + String(fk) + ".gltf")
+        if mesh == null:
+            continue
+        var mm := MultiMesh.new()
+        mm.transform_format = MultiMesh.TRANSFORM_3D
+        mm.mesh = mesh
+        mm.instance_count = xs.size()
+        for i in range(xs.size()):
+            mm.set_instance_transform(i, xs[i])
+        var mmi := MultiMeshInstance3D.new()
+        mmi.multimesh = mm
+        mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        mmi.visibility_range_end = 260.0
+        add_child(mmi)
+        mm_total += xs.size()
+    print("D27_GREENS placed %d flora on the grass islands (SV-176 e2: %d flowers on 2 MMs)" % [greened, mm_total])
 
 ## The spine is carried out to the wall later, so nothing may stand on that
 ## line - a house had been built right across the inside of the west gate.
@@ -3602,11 +3713,24 @@ func _build_range(wood: Material) -> void:
             ring.rotation.z = PI * 0.5
             ring.position = Vector3(tp.x - 0.18 - float(r) * 0.005, g + 1.3, tp.z)
             add_child(ring)
-    # a low fence round the lane
-    for k in range(9):
-        for sgn in [-1.0, 1.0]:
-            var fp := line + f * (2.0 + float(k) * 3.0) + side * (7.5 * float(sgn))
-            _spawn_raw(MKPROPS, "Prop_WoodenFence_Single", Vector3(fp.x, height_at(fp.x, fp.z), fp.z), PI * 0.5, 1.0)
+    # a low fence round the lane (SV-175 MultiMesh: 18 instances -> 1 draw call)
+    var _rng_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
+    if _rng_fence_mesh:
+        var _rng_fx: Array[Transform3D] = []
+        var _rng_b := Basis(Vector3.UP, PI * 0.5)
+        for k in range(9):
+            for sgn in [-1.0, 1.0]:
+                var fp := line + f * (2.0 + float(k) * 3.0) + side * (7.5 * float(sgn))
+                _rng_fx.append(Transform3D(_rng_b, Vector3(fp.x, height_at(fp.x, fp.z), fp.z)))
+        var _rng_mm := MultiMesh.new()
+        _rng_mm.transform_format = MultiMesh.TRANSFORM_3D
+        _rng_mm.mesh = _rng_fence_mesh
+        _rng_mm.instance_count = _rng_fx.size()
+        for i in range(_rng_fx.size()):
+            _rng_mm.set_instance_transform(i, _rng_fx[i])
+        var _rng_mmi := MultiMeshInstance3D.new()
+        _rng_mmi.multimesh = _rng_mm
+        add_child(_rng_mmi)
     _objs.append([line + f * 14.0, 16.0])
     _site("range", line - f * 2.0, line - f * 0.5)
 
@@ -4390,6 +4514,9 @@ func _animal(kind: String, c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: 
     animals.append(a)
 
 func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: Vector3) -> void:
+    # SV-175 MultiMesh: one MM per pen (was ~30 draw calls / pen -> 1)
+    var _pen_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
+    var _pen_fx: Array[Transform3D] = []
     var corners := [[-1.0, -1.0, 1.0, -1.0], [1.0, -1.0, 1.0, 1.0], [1.0, 1.0, -1.0, 1.0], [-1.0, 1.0, -1.0, -1.0]]
     for cr in corners:
         var p0 := c + sd * (hw * float(cr[0])) + fw * (hd * float(cr[1]))
@@ -4403,17 +4530,38 @@ func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: 
             if gate_side and absf(float(k) - float(n) * 0.5) < 0.6:
                 continue
             var q := p0 + dirv * (2.0 * (float(k) + 0.5))
-            _spawn_raw(MKPROPS, "Prop_WoodenFence_Single", Vector3(q.x, height_at(q.x, q.z), q.z), atan2(dirv.x, dirv.z) - PI * 0.5, 1.0)
+            var _pen_b := Basis(Vector3.UP, atan2(dirv.x, dirv.z) - PI * 0.5)
+            _pen_fx.append(Transform3D(_pen_b, Vector3(q.x, height_at(q.x, q.z), q.z)))
+    if _pen_fence_mesh and not _pen_fx.is_empty():
+        var _pen_mm := MultiMesh.new()
+        _pen_mm.transform_format = MultiMesh.TRANSFORM_3D
+        _pen_mm.mesh = _pen_fence_mesh
+        _pen_mm.instance_count = _pen_fx.size()
+        for i in range(_pen_fx.size()):
+            _pen_mm.set_instance_transform(i, _pen_fx[i])
+        var _pen_mmi := MultiMeshInstance3D.new()
+        _pen_mmi.multimesh = _pen_mm
+        add_child(_pen_mmi)
     # trough + hay inside
     var tr := c + sd * (hw - 1.2) + fw * (hd - 1.4)
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()
     wood.uv1_triplanar = true
     wood.albedo_color = Color(0.5, 0.38, 0.27)
+    # SV-176 e6: the trough body is 1.8x0.45x0.6 at Y=base+0.22, so its TOP
+    # face is at Y=base+0.445. The water body (1.6x0.03x0.42) was at
+    # Y=base+0.43, which put its TOP face at Y=base+0.445 - EXACTLY the
+    # trough's rim height. Identical Y's co-planar faces z-fight, which is
+    # the "water glitching in pen troughs" Mr E has been reporting: the
+    # painted water surface and the wood rim flicker against each other
+    # whenever the camera moves. Dropping the water box by 3 cm puts its
+    # top at base+0.415, well under the rim so the wood frames the water
+    # from above as intended. Still above the trough interior floor
+    # (base+0.22-0.225=base-0.005), so water remains visible.
     _box(Vector3(1.8, 0.45, 0.6), Vector3(tr.x, height_at(tr.x, tr.z) + 0.22, tr.z), wood, atan2(sd.x, sd.z))
     var wtr := StandardMaterial3D.new()
     wtr.albedo_color = Color(0.15, 0.3, 0.38)
     wtr.roughness = 0.1
-    _box(Vector3(1.6, 0.03, 0.42), Vector3(tr.x, height_at(tr.x, tr.z) + 0.43, tr.z), wtr, atan2(sd.x, sd.z))
+    _box(Vector3(1.6, 0.03, 0.42), Vector3(tr.x, height_at(tr.x, tr.z) + 0.40, tr.z), wtr, atan2(sd.x, sd.z))
     _pens.append(c)
 
 func _spawn_animals() -> void:
@@ -4421,6 +4569,18 @@ func _spawn_animals() -> void:
     rng.seed = 7070
     # one pen per farmstead, on the far side from the house's road
     var herds := [["Cow", 4], ["Sheep", 6], ["Pig", 4]]
+    # SV-176 e5: the pen is 8x6, half-diagonal sqrt(64+36) = 10 m. The old
+    # checks used radius 6 m, which was inside the pen itself - so a pen's
+    # footprint could land right under a house, and Mr E has seen one
+    # fenced around a building. Use 10 m (the pen's actual footprint) for
+    # every placement gate, and re-check the FALLBACK position too: when
+    # the first slot (21 m to one side of the farmhouse) failed, the old
+    # path trusted `hp - to_road * 16.0` without re-running is_clear, so
+    # the fallback could still fence a house. Now the fallback is checked
+    # the same way, and the pen is skipped if neither slot is clear.
+    var hw := 8.0
+    var hd := 6.0
+    var pen_r := sqrt(hw * hw + hd * hd)        # ~10 m, matches the pen
     for i in range(_farm_frames.size()):
         var ff: Array = _farm_frames[i]
         var hp: Vector3 = ff[0]
@@ -4429,12 +4589,11 @@ func _spawn_animals() -> void:
         var sg: float = float(ff[3])
         var to_road: Vector3 = ff[4]
         var pc := hp + sd * (sg * 21.0)          # clear of the farmhouse wall
-        if not is_clear(pc, 6.0) or _in_field(pc, 6.0) or road_dist(pc) < 8.0:
+        if not is_clear(pc, pen_r) or _in_house(pc, pen_r) or _in_field(pc, pen_r) or road_dist(pc) < pen_r:
             pc = hp - to_road * 16.0
-        if _in_field(pc, 6.0) or road_dist(pc) < 8.0 or river_dist(pc.x, pc.z) < RIVER_W + RIVER_BANK + 10.0:
+        if not is_clear(pc, pen_r) or _in_house(pc, pen_r) or _in_field(pc, pen_r) or road_dist(pc) < pen_r \
+                or river_dist(pc.x, pc.z) < RIVER_W + RIVER_BANK + 10.0:
             continue
-        var hw := 8.0
-        var hd := 6.0
         _pen(pc, fw, sd, hw, hd, (hp - pc).normalized())
         _objs.append([pc, 10.0])
         var hk: Array = herds[i % herds.size()]

@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Jests HD Medieval Adventure"
 run/main_scene="res://Town.tscn"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -26,6 +26,13 @@ common/physics_ticks_per_second=30
 
 [rendering]
 
+; SV-170 (11 Dec launch night, Mr. E live turn): switched Forward+ -> Mobile renderer.
+; Mr. E reported "looks like 5fps", both Town and Dungeon equally bad, no OBS. SV-168 r2
+; already disabled every expensive post-effect (TAA/MSAA/SSAO/SSIL/SSR/debanding/vol-fog),
+; so Forward+'s cost was from the pipeline itself on a laptop GPU, not from fancy effects.
+; Mobile is Vulkan-backed, keeps directional+omni+spot lights, standard materials, and
+; supports every feature we still use. Expected ~2-3x FPS lift on laptop iGPU/mid-dGPU.
+renderer/rendering_method="mobile"
 rendering_device/driver.windows="d3d12"
 ; SV-168 launch night: aggressive perf tune — Mr. E wants 60 fps minimum.
 ; Round 1 (TAA/MSAA off) reclaimed per-pixel. Round 2 here: drop internal 3D
@@ -37,7 +44,7 @@ anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/msaa_2d=0
 anti_aliasing/quality/use_debanding=false
 rendering_device/vsync/vsync_mode=0
-scaling_3d/mode=2
+scaling_3d/mode=1
 scaling_3d/scale=0.75
 scaling_3d/fsr_sharpness=0.2
 lights_and_shadows/directional_shadow/size=2048

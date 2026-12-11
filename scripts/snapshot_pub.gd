@@ -295,7 +295,10 @@ func _errand_board_block() -> Dictionary:
             "pay_band": int(j.get("pay_band", 1)),
         })
     # hub_errand_text from lore_lines.json (pre-staged C-342)
-    var ll: Dictionary = town._text_dicts.get("hub_errand_text", {}) if town._text_dicts is Dictionary else {}
+    # D-SV167: C-342 never shipped _text_dicts on town.gd. Use town.get() to
+    # avoid "Invalid access" throw when the property is missing.
+    var td = town.get("_text_dicts")
+    var ll: Dictionary = td.get("hub_errand_text", {}) if td is Dictionary else {}
     return {
         "posted": posted,
         "hub_text": ll,

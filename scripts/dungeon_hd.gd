@@ -863,11 +863,15 @@ func _people() -> void:
             root.add_child(m)
             monsters.append(m)
             placed += 1
-        # SV-176 e11: yield after each pack so 3-9 Monster.new() calls
-        # don't stack on one frame. Each pack is 1-3 monsters; yielding
-        # per pack caps the per-frame monster-spawn cost at a pack's
-        # worth (~100-300 ms) instead of a floor's worth (~1000 ms).
-        await get_tree().process_frame
+            # SV-176 e12: yield after EACH individual Monster.new (not
+            # just after each pack). The first time a monster type is
+            # instantiated in a session, Godot cold-loads its model +
+            # animations + script; on a fresh town's first floor those
+            # 3-9 cold loads stacked to a 3096 ms single frame even with
+            # e11's per-pack yield. Per-monster yield spreads each cold
+            # load (~300-1000 ms) over its own frame, so no single frame
+            # eats the whole floor.
+            await get_tree().process_frame
     # L2: now and then a rare unique holds an ordinary floor the way a lord holds
     # its own (Bestiary.unique_for; never two of the same running)
     var u := {} if bool(info.get("boss", false)) else Bestiary.unique_for(floor_no, force_unique if force_unique >= 0.0 else randf())

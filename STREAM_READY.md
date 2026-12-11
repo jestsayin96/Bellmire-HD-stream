@@ -15,9 +15,13 @@ supervisor repo is `bellmire-sup` (this file lives here).
 
 ## § 0 — Last updated
 
-- Cycle: SV-165 (post-blackout re-wake)
-- Wall time: ~17:40 CT 10 Dec 2026
+- Cycle: SV-169 (launch-night hot-task sweep)
+- Wall time: ~22:56 CT 10 Dec 2026 (Mr E live on stream)
 - Days to ~10 Dec deadline: 0 — LAUNCH DAY
+- SV-169 landed SV-168 r3 commits: day-clock 90->1200s (20-min days)
+  + music pool expansion (sfx.gd, 3 day / 3 night / 2 raid / 2 delve /
+  2 festival options). Both branches at 10370 commits + WP cleanup
+  at 10371. Hub pub 141 still LIVE, all HTTP 200.
 
 ## § 1 — Playtest hour verdict
 

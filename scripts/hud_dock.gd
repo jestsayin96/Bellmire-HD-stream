@@ -105,7 +105,7 @@ static func sort(lb: Label3D) -> void:
 static func spot(t: Node) -> Spotlight:
 	if t == null:
 		return null
-	var cached = t.get_meta("_hud_spot", null)
+	var cached: Variant = t.get_meta("_hud_spot") if t.has_meta("_hud_spot") else null
 	if cached is Spotlight and is_instance_valid(cached):
 		return cached
 	for c in t.get_children():

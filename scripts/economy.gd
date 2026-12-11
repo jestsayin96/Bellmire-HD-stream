@@ -64,9 +64,14 @@ var _dis_trade_frozen := false
 var disasters_survived := 0
 
 ## ---- town level (old sim.gd). Earned by holding people and being worth
-## talking about; gold left out on purpose. Checked once a day (90 s), and a
+## talking about; gold left out on purpose. Checked once a day, and a
 ## town can fall back down. Raids are gated on it (from level 3).
-const DAY_SECONDS := 90.0
+## SV-168 launch-night slowdown: 90 s (~1.5 min/day) felt frantic on stream -
+## Mr E wanted 15-20 min real-time per in-game day so chat has room to watch
+## one afternoon unfold before a raid. 1200 s = 20 min real-time days. This
+## scales the sun arc, the day counter, and all DIS_*_DAYS cooldowns together,
+## so disasters stay at the SAME in-game cadence they were tuned for.
+const DAY_SECONDS := 1200.0
 ## D32: TWELVE earned tiers. The town was levelling far too fast - it FOUNDED at
 ## level 3 of 6 (score ~153) and auto-climbed to 5 on settlers alone. Names and
 ## crier lines are the content writer's (data/lore_lines.json "growth_tiers").

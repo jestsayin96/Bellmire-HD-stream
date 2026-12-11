@@ -141,13 +141,19 @@ const SETS := {
 }
 ## D22b/D38: generated with music-studio v3.5.2 - day playful_pizzicato x playful (bed), night
 ## ambient_calm x lowkey (bed), raid epic_cinematic x hype (music), delve lofi_chill x lowkey (bed)
+## SV-168 launch-night rotation: Mr E was hearing the same loop every real minute
+## because each mood had only ONE track. Added the RandomMind CC0 alternates
+## (assets/audio/LICENSE.txt) to each mood so _switch picks randomly from a pool.
+## Day/night now have THREE options each, raid/delve TWO, festival TWO. The
+## music-studio beds (bellmire_*) sit first so the Bellmire-native sound is still
+## the most likely pick; the CC0 tracks are the variety.
 const MUSIC := {
-    "day": ["music/bellmire_day.ogg"],
-    "night": ["music/bellmire_night.ogg"],
-    "raid": ["music/bellmire_raid.ogg"],
-    "delve": ["music/bellmire_delve.ogg"],
-    # D63.2: a festival lifts the music - the CC0 minstrel dance (RandomMind, assets/audio/LICENSE.txt)
-    "festival": ["music/day_minstrel_dance.ogg"],
+    "day": ["music/bellmire_day.ogg", "music/day_old_tower_inn.ogg", "music/day_minstrel_dance.ogg"],
+    "night": ["music/bellmire_night.ogg", "music/night_bards_tale.ogg", "music/night_exploration.ogg"],
+    "raid": ["music/bellmire_raid.ogg", "music/raid_battle.ogg"],
+    "delve": ["music/bellmire_delve.ogg", "music/night_exploration.ogg"],
+    # D63.2: a festival lifts the music - the CC0 minstrel dance / old tower inn
+    "festival": ["music/day_minstrel_dance.ogg", "music/day_old_tower_inn.ogg"],
 }
 ## the older CC0 loops (RandomMind) - used only if a generated file is missing
 const MUSIC_OLD := {

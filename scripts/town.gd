@@ -1241,12 +1241,15 @@ func _build() -> void:
     var sun := DirectionalLight3D.new()
     sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(38.0), 0.0)
     sun.light_energy = 1.5
-    sun.shadow_enabled = true
-    # SV-168 r2 launch tune: cheaper sun shadows
-    sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-    sun.directional_shadow_max_distance = 80.0
-    sun.shadow_bias = 0.03
-    sun.shadow_blur = 0.6
+    # SV-171 r4: kill sun shadow entirely. 20 FPS on a 2060 at scale=0.6 means
+    # the shadowmap pass is a prime cost; flatter town is worth playable fps.
+    # Tuned params held commented so we can revert if a shadowless town looks
+    # too plastic once we isolate the actual bottleneck.
+    sun.shadow_enabled = false
+    # sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+    # sun.directional_shadow_max_distance = 80.0
+    # sun.shadow_bias = 0.03
+    # sun.shadow_blur = 0.6
     add_child(sun)
 
     # continuous ground - there are no hex plates in this build

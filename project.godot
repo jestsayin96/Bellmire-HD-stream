@@ -62,3 +62,7 @@ glow/upscale_mode=0
 volumetric_fog/use_filter=0
 volumetric_fog/volume_size=32
 screen_space_reflection/roughness_quality=0
+
+[debug]
+
+settings/stdout/print_fps=true

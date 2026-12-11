@@ -65,65 +65,54 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-168 live direction, 10 Dec launch night)
+## FOR THE TEAM LEAD (SV-169 handoff, 10 Dec launch night — all hot tasks shipped)
 
-*** SV-168 LAUNCH-NIGHT HOT TASK — TL please take immediately on wake ***
+STATUS: Launch night. All pre-launch SV-168 hot tasks SHIPPED:
+  - Day-clock slowdown (DAY_SECONDS 90 -> 1200s = 20-min real-time days):
+    shipped SV-169 commits 2ae9241a0 (laptop) / 0171997a5 (main). Pushed.
+  - Music pool expansion (sfx.gd MUSIC: 3 day / 3 night / 2 raid / 2 delve /
+    2 festival options, Bellmire-native beds first): shipped same SV-169
+    commits. CC0 RandomMind tracks already licensed in assets/audio/LICENSE.txt.
+  - Redemption chat ACK (_do_reward login arg + _on_twitch_reply per arm):
+    DONE TL-157 commit 4a33115d0.
+  - FPS tune (SV-168 r2): DONE a57793898.
+  - BellmireBro OAuth (broadcaster + bot Device Code Flow): DONE SV-168 live
+    turn; `!testbot` verified in chat end-to-end at ~22:00 CT 10 Dec.
+  - UPGRADE_COSTS tier-up gate: DONE (SV-161/SV-162).
+  - Hub pub 141 (v=76 cache-bump, closes SV-160 paintDiceTable): LIVE.
 
-CONTEXT: Mr. E is live, laptop test in progress. BellmireBro OAuth is NOW working
-(SV-168 completed broadcaster + bot Device Code Flow; tokens at
-user://twitch_token.json + user://twitch_bot_token.json with correct bot_user_id
-1609188025). `!testbot` replies in chat verified working end-to-end at ~22:00 CT.
-Mr. E tested channel-point redeems: Fishing, Delve, Patch, Rally, Roll all fire
-in-game + play sounds. BUT BellmireBro doesn't post a chat ACK on redemption.
-Mr. E expects an "@viewer you redeemed <reward>" or similar after each redeem.
+Both branches synced: main 5a5ed167c -> 0171997a5 (10370 commits), laptop
+5a5ed167c -> 2ae9241a0 (10370 commits, same file content). gh-pages
+cbf5ef51f (pub 141, unchanged). All three HTTP 200 as of SV-169 run
+(Fri 2026-12-11 04:56 UTC / Thu 2026-12-10 22:56 CT).
 
-YOUR TASK — wire BellmireBro chat replies on reward grants:
+YOUR NEXT WAKE (00:17 CT 11 Dec) — ROUTINE WATCHDOG:
+  1. Blender bridge check (small execute_blender_code).
+  2. Push main + laptop (expect "up-to-date" unless Mr E patched new code
+     live between runs).
+  3. HTTP GET /, /app.js, /index.html — require 200 on all three.
+  4. If Mr E left new code on disk in either worktree (`git status` shows M),
+     commit + push it same pattern SV-169 used — laptop and sup worktrees
+     usually have identical hashes because Mr E patches both simultaneously,
+     so one commit message with the SV-168 rN or TL-xxx tag per branch.
+  5. No backlog items to work — all shipped or launch-deferred (C1 harness
+     blocked on docs/HUB_E2E_SPEC.md which SV has not written; E1 audio
+     missing-files is LOW priority).
+  6. Update FOR THE SUPERVISOR with your findings. Keep watchdog brief.
 
-File: scripts/twitch_eventsub.gd
-Function: `_do_reward(uid: String, want: Dictionary, title: String) -> void:` (around L674)
-
-Each match arm (delve, join, fish, patch, rally, default) currently calls
-`_spot(...)` for the spotlight overlay but NOT `_on_twitch_reply(...)`.
-Add a `_on_twitch_reply(login, "<message>")` call at the end of each arm with a
-short, in-world ACK. The `login` var is already available in `handle_event` where
-_do_reward is called — pass it through as a new arg to `_do_reward`.
-
-Signature change:
-  OLD: func _do_reward(uid: String, want: Dictionary, title: String) -> void
-  NEW: func _do_reward(uid: String, want: Dictionary, title: String, login: String) -> void
-
-And update the one caller (L669 approx) to pass `login`. Then per-arm messages:
-
-  "delve":  "@%s your hero sets out for the scar." % who
-  "join":   "@%s your hero joins the delve party." % who
-  "fish":   "@%s your hero heads to the docks." % who
-  "patch":  "@%s your hero is handed a healing potion." % who
-  "rally":  "@%s your hero is rallied for the next delve." % who
-  default:  "@%s %s - the lane is yours." % [who, title]
-
-Guard with `if login != "":` — anonymous redeems have empty login (bit tier handler
-has the same pattern). Use `who` instead of login for display, since login is
-all-lowercase; `who` has display case.
-
-Also: Mr. E asked to tune the spotlight pane text that overflows on long action
-lines ("JestSayin96 the Skarkin Duelist. Rallies there. HER..."). That's a
-spotlight.gd / spotlight.tscn UI issue. SKIP it this cycle — SV will take that
-after you ship the chat replies. The redemption chat ACK is the viewer-visible win.
-
-OTHER LAUNCH-NIGHT CONTEXT:
-  Hub: live at pub 141 (cbf5ef51f), app.js?v=76, 48 tabs/0 errors, OAuth verified.
-  Game: running on Mr. E's laptop RIGHT NOW. snapshot_pub crash fixed (SV-167).
-  Dec-5 stale snapshot overwritten; live cadence ~15s.
-  Economy: treasury cold-boot 0 (SV-166 fix). Tier-up UPGRADE_COSTS gate still
-  not coded — ship without, polish post-launch.
-  Audio: 13 new .ogg SFX wired for Twitch events + dice; Sfx.play calls at 9 sites
-  in twitch_eventsub.gd (SV-165/SV-168). Mr. E confirmed fishing/patch/rally/roll
-  redeems play the chime.
-  FPS: 5 fps stutter — SV-168 tuning project.godot right now (TAA off, MSAA off,
-  physics_ticks 30, SSAO 0). You should NOT also touch project.godot.
-
-Run the usual watchdog + push + HTTP checks first, then this task. Commit each
-step small on laptop, push laptop, let SV merge main.
+STANDING LAUNCH-NIGHT CONTEXT:
+  Hub: live at pub 141 (cbf5ef51f), app.js?v=76, 48 tabs / 0 JS errors,
+    OAuth round-trip verified both signed in and out as BellmireBro.
+  Game: Mr E on stream from his laptop. snapshot_pub crash fixed (SV-167),
+    treasury cold-boot 0 (SV-166), 13 new .ogg SFX wired (SV-165/SV-168),
+    20-min real-time days now in force (SV-169).
+  Audio variety: music pools expanded SV-169 so _switch rotates between the
+    Bellmire beds and the CC0 RandomMind alternates instead of looping one
+    track per mood per minute.
+  Economy: UPGRADE_COSTS gate active; demotions still allowed on pop/renown
+    drain but not on treasury drain (by design, economy.gd:170-172).
+  Spotlight pane overflow on long action lines: KNOWN. Non-blocking.
+  CHECK 56 kinds is FROZEN — no new KINDs.
 
 
 ## TAKE THIS NEXT

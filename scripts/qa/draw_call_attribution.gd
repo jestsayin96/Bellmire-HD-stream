@@ -74,31 +74,33 @@ func _report() -> void:
 	print("DRAW_ATTR visible=", visible_total, " hidden=", hidden_total,
 		" total=", (visible_total + hidden_total))
 	print("DRAW_ATTR --- by scene owner (top ", TOP_SCENES, " of ", scene_items.size(), ") ---")
-	var shown := min(TOP_SCENES, scene_items.size())
+	var shown: int = min(TOP_SCENES, scene_items.size())
 	for i in range(shown):
-		var row = scene_items[i]
-		var pct := 0.0
+		var row: Array = scene_items[i]
+		var pct: float = 0.0
 		if visible_total > 0:
-			pct = 100.0 * float(row[1]) / float(visible_total)
+			pct = 100.0 * float(int(row[1])) / float(visible_total)
 		print("DRAW_ATTR SCENE %2d. %-40s vis=%5d hid=%5d (%.1f%%)" % [
 			i + 1, String(row[0]), int(row[1]), int(row[2]), pct
 		])
 	if scene_items.size() > shown:
-		var rest_vis := 0
-		var rest_hid := 0
+		var rest_vis: int = 0
+		var rest_hid: int = 0
 		for i in range(shown, scene_items.size()):
-			rest_vis += int(scene_items[i][1])
-			rest_hid += int(scene_items[i][2])
+			var r2: Array = scene_items[i]
+			rest_vis += int(r2[1])
+			rest_hid += int(r2[2])
 		print("DRAW_ATTR SCENE  . <rest %d scenes>                       vis=%5d hid=%5d" % [
 			scene_items.size() - shown, rest_vis, rest_hid
 		])
 	print("DRAW_ATTR --- by type ---")
-	for row in type_items:
-		var pct := 0.0
+	for t in type_items:
+		var trow: Array = t
+		var pct: float = 0.0
 		if visible_total > 0:
-			pct = 100.0 * float(row[1]) / float(visible_total)
+			pct = 100.0 * float(int(trow[1])) / float(visible_total)
 		print("DRAW_ATTR TYPE  %-30s = %5d (%.1f%%)" % [
-			String(row[0]), int(row[1]), pct
+			String(trow[0]), int(trow[1]), pct
 		])
 	print("DRAW_ATTR ---- end ----")
 

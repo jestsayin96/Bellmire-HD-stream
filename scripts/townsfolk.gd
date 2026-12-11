@@ -301,6 +301,60 @@ static func uacp_skin(root: Node, col: Color) -> int:
                 n += 1
     return n
 
+## SV-176 e17: per-townsperson clothing variation. The UACP pack ships
+## every character with 4-6 flat-color surfaces (Shirt, Vest, Pants, Hat,
+## Clothes, Band, DarkClothes) and no texture, which Mr E has described
+## as "single color, like it's not rendering". Every townsperson of the
+## same role ends up identical. Fix: for each non-skin surface, apply a
+## small per-townsperson HSV shift (seed = `seed_f`) so every character's
+## clothes read as its own. The livery (district banner) also layers in
+## so folk from the same district share an undertone. Non-Skin/Face/Hair
+## surfaces only - skin stays UACP_SKIN, hair stays natural.
+static func uacp_variate(root: Node, livery: Color, seed_f: int) -> int:
+    var n := 0
+    const KEEP := ["Skin", "Face", "Hair", "Teeth"]
+    var rng := RandomNumberGenerator.new()
+    rng.seed = hash(seed_f)
+    # A small per-townsperson hue + value jitter, and a gentle pull toward
+    # the district livery. Caps kept tight so a shirt stays recognisably
+    # its base colour (we are NOT re-coloring, just varying).
+    var hue_jit := rng.randf_range(-0.07, 0.07)
+    var sat_jit := rng.randf_range(0.90, 1.10)
+    var val_jit := rng.randf_range(0.85, 1.12)
+    var liv_mix := rng.randf_range(0.10, 0.22)
+    for mi in root.find_children("*", "MeshInstance3D", true, false):
+        var m := mi as MeshInstance3D
+        if m.mesh == null:
+            continue
+        for i in m.mesh.get_surface_count():
+            var mat := m.mesh.surface_get_material(i)
+            if not (mat is BaseMaterial3D):
+                continue
+            var rn := String(mat.resource_name)
+            if KEEP.has(rn):
+                continue
+            var base := (mat as BaseMaterial3D).albedo_color
+            # Skip white-ish Face holdouts and transparent materials.
+            if base.a < 0.05:
+                continue
+            # HSV jitter the base; keep the tint perceptually close.
+            var h := base.h + hue_jit
+            if h < 0.0:
+                h += 1.0
+            elif h >= 1.0:
+                h -= 1.0
+            var tinted := Color.from_hsv(h,
+                clampf(base.s * sat_jit, 0.0, 1.0),
+                clampf(base.v * val_jit, 0.0, 1.0),
+                base.a)
+            # Gentle pull toward the livery so district families read.
+            tinted = tinted.lerp(livery, liv_mix)
+            var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+            d.albedo_color = tinted
+            m.set_surface_override_material(i, d)
+            n += 1
+    return n
+
 func set_lod(l: int) -> void:
     if l == lod:
         return
@@ -325,6 +379,10 @@ func _ready() -> void:
             _mdl.scale = Vector3.ONE * UACP_K
             if UACP_SKIN.a > 0.0:
                 uacp_skin(_mdl, UACP_SKIN)
+            # SV-176 e17: vary each UACP townsperson's clothes so they
+            # don't all look identical. Uses `gear_seed` (per-person) +
+            # district livery so same-district folk share an undertone.
+            uacp_variate(_mdl, livery, gear_seed if gear_seed != 0 else hash(person_name))
         if tint != Color(1, 1, 1):
             Rig.tint(_mdl, tint)
         _anim = Rig.find(_mdl)

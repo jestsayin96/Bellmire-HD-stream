@@ -8,6 +8,15 @@ extends Node3D
 ## target; casters throw Spells, the rest swing/bite), DEAD.
 
 enum S { IDLE, PATROL, ATTACK, DEAD }
+
+## SV-176 e18: emitted at the end of _ready AFTER every yield has
+## resolved. Callers that need to wait for the Monster to be fully
+## constructed (dungeon_hd._people spawning serially) can
+## `await m.setup_complete` instead of guessing at a frame count.
+## Also emitted on every early-return path (bad body load, tree-exit
+## mid-build) so awaiters never deadlock.
+signal setup_complete
+
 var def: Dictionary = {}
 var state: int = S.PATROL
 var home := Vector3.ZERO
@@ -34,6 +43,7 @@ func _ready() -> void:
         phase_count = 3
     var ps: PackedScene = load(String(def.get("path", "")))
     if ps == null:
+        setup_complete.emit()          # SV-176 e18: wake awaiters on failure too
         return
     _body = ps.instantiate()
     add_child(_body)
@@ -47,6 +57,7 @@ func _ready() -> void:
     # cleanly if the floor was freed under us mid-build.
     await get_tree().process_frame
     if not is_inside_tree() or _body == null:
+        setup_complete.emit()          # SV-176 e18
         return
     # scale to a real height from the body's own bounds, measured in body space
     var hb := _local_bounds(_body)
@@ -89,6 +100,7 @@ func _ready() -> void:
     # loaded and instantiated and BoneAttachment3D'd per hand).
     await get_tree().process_frame
     if not is_inside_tree() or _body == null:
+        setup_complete.emit()          # SV-176 e18
         return
     if String(def.get("hand", "")) != "":
         Gear.equip(_body, String(def["hand"]), "handslot.r", "weapon", float(def.get("wscale", 1.0)), float(def.get("wglow", 0.0)))
@@ -100,6 +112,8 @@ func _ready() -> void:
         _trappings()            # L29a sets phase_count at the top of _ready, before any bail-out
     _label()
     Monster.voice(self, false)            # S2: it makes itself known (one voice a beat, the biggest / nearest)
+    # SV-176 e18: fully constructed; waiters on setup_complete proceed.
+    setup_complete.emit()
 
 static var _ual: Array = []
 

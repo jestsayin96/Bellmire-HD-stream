@@ -1267,11 +1267,13 @@ func _build() -> void:
     e.ambient_light_energy = 0.85
     # D24: TAA now resolves SSAO's temporal dither, so SSAO stays for contact
     # shadow, but softened (lower intensity + detail) so it reads as shade, not grit.
-    e.ssao_enabled = true
-    e.ssao_radius = 1.8
-    e.ssao_intensity = 1.3
-    e.ssao_detail = 0.3
-    e.ssao_power = 1.5
+    # SV-176 e16: SSAO disabled - the Forward Mobile renderer we use does
+    # not support SSAO, so every boot logged
+    #   WARNING: SSAO is only available when using Forward+ or Compatibility
+    # Turning it off kills the warning; sun-shadow + AgX tonemap handle
+    # contact shading well enough on their own. If we move to Forward+
+    # later, re-enable the four ssao_* tuning lines below.
+    e.ssao_enabled = false
     e.tonemap_mode = Environment.TONE_MAPPER_AGX
     # D19a night bloom: emissive windows, lamps and braziers glow after dark
     e.glow_enabled = true

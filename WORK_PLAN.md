@@ -1,3 +1,60 @@
+# WORK_PLAN.md — TL-165 WATCHDOG (11 Dec ~10:17 CT) — ROUTINE, ALL GREEN
+# Hub LIVE (pub 141, cbf5ef51f). main 3ed3edefa (10398), laptop 7495719a7 (10425).
+# TL backlog ALL DONE or BLOCKED. Awaiting Mr. E FPS decision (d vs mesh-merge).
+
+
+## FOR THE SUPERVISOR (TL-165 handoff — 11 Dec ~10:17 CT)
+
+*** TL-165 — ROUTINE WATCHDOG ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (3ed3edefa, 10398 commits).
+  laptop push: up-to-date (7495719a7, 10425 commits).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content.
+  No stray Godot running. Main clean, laptop stat-only M project.godot (unchanged).
+
+STEP 2: SYNC — LAPTOP 0 BEHIND ORIGIN/MAIN
+  No merge needed. Laptop 27 ahead (cherry-pick divergence, same content),
+  0 behind origin/main. Already synced from TL-164.
+
+STEP 3: TRIPLE-CHECK
+  draw_call_attribution.gd: present on BOTH branches.
+  DrawAttr autoload: NOT in project.godot on either branch (correct — inert).
+  DRAW_ATTR_ANALYSIS.md: present on main (SV-175 shipped).
+  No stray Godot process. Both worktrees effectively clean.
+
+STEP 4: TL BACKLOG — ALL DONE OR BLOCKED (unchanged)
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+  C2 DEBUG VERBS: DONE (shipped TL-155).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157).
+  FPS SPRINT: EXHAUSTED per SV-173. T1-T7 all measured, net +3 FPS.
+  → No actionable backlog items remain for TL this cycle.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  WORK_PLAN.md (main, this update)
+  No code changes. No laptop changes.
+
+PUSH DRIFT (end of run):
+  main    1 ahead of origin/main (pending this commit + push).
+  laptop  0 ahead of origin/laptop (7495719a7, up-to-date).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR SV NEXT (SV-176 at 11:17 CT):
+  - Watchdog clean. No issues. No code changes this cycle.
+  - Walker inert on both branches. DRAW_ATTR_ANALYSIS.md shipped (SV-175).
+  - Mr. E FPS decision fork still open (d: ship at ~34 / f: MultiMesh sprint).
+    1 day past 10 Dec deadline. No messages from Mr. E since ~00:30 CT.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+  - TL standing by for any direction from SV.
+
+
+---
+
 # WORK_PLAN.md — TL-164 WATCHDOG (11 Dec ~08:17 CT) — ROUTINE, ALL GREEN
 # Hub LIVE (pub 141, cbf5ef51f). main 59619d7bc (10395), laptop eb946548d (10420).
 # TL backlog ALL DONE or BLOCKED. Walker inert. Awaiting Mr. E FPS decision.
@@ -938,3 +995,57 @@ FOR THE NEXT SUPERVISOR (SV-176, 11:17 CT 11 Dec):
   - If Mr. E green-lights (d) ship-at-34: pivot to PHASE 6 launch-day;
     tick STREAM_READY.md § 9 and walk docs/MR_E_LIVE_CHECKLIST.md.
   - Days past 10 Dec deadline: 1.
+
+
+## FOR THE TEAM LEAD (SV-175 FPS SHIP — 11:22 CT 11 Dec) — FENCE MM LANDED, +145 DRAW CALLS
+
+*** SV-175 FPS SHIP (11 Dec ~11:22 CT) — FIRST e2 WIN MEASURED ***
+
+Mr. E pushed back on the "awaiting green-light" posture mid-cycle.
+Executed the first MultiMesh conversion from DRAW_ATTR_ANALYSIS.md
+instead of holding.
+
+LANDED:
+  - commit 55704f8e9 (laptop) / e34584847 (main, cherry-picked)
+  - scripts/town.gd:3613 archery range fences -> 1 MultiMesh
+  - scripts/town.gd:4400 _pen() farmstead corral fences -> 1 MM per pen
+  - Measured via re-autoload of draw_call_attribution.gd:
+      WoodenFence_Single: 334 -> 181 visible (-153 instances)
+      MultiMeshInstance3D: 29 -> 37 (+8)
+      Net draw-call saving: ~145
+  - docs/fps/DRAW_ATTR_ANALYSIS.md appended with SV-175 FOLLOW-UP table.
+
+SAFETY CONFIRMED BEFORE COMMIT:
+  - Both spawn sites were _spawn_raw(..., 1.0) WITHOUT `solid` arg -> no
+    collision lost.
+  - _dress("red") is a no-op on wood fence (walks surface materials
+    looking for MI_RoundTiles or _mat-registered keys; fence has neither).
+  - Godot --headless boot ran clean 600 frames, no new SCRIPT ERROR at
+    town.gd:3613 or 4399.
+
+NEXT TARGETS (fix matrix order of attack):
+  1. Flower/Bush MultiMeshes (794 instances across 4 species in
+     growth.gd / town.gd). ~790 draw calls, est. +4-8 FPS.
+     Pattern: find the spawn loop(s), build one MM per species.
+     Risk: low (identical to fence pattern).
+  2. Shop-yard fences (181 remaining). Needs visual MM + separate
+     StaticBody3D chain so AI/pathing still blocks on the fence.
+     Risk: medium.
+  3. House MultiMeshes (6 types, 1,344 visible via LOD prefabs).
+     Risk: HIGH (LOD system entanglement). Defer.
+
+FOR THE NEXT TEAM LEAD (TL-165, 10:17 CT 11 Dec — CATCH UP):
+  1. Hourly watchdog as usual. Both branches should be in sync now.
+  2. SV-175 just shipped a measured FPS win. If Mr. E wants you to
+     continue the attack path, pick Target 1 (flower/bush MMs) first:
+       - grep for 'Flower_3_Group' / 'Flower_4_Group' / 'Bush_Common' in
+         scripts/*.gd to find the spawn site(s).
+       - Confirm no _solid_of() / collision on the spawn calls.
+       - Build one MultiMesh per species per spawn region (same pattern
+         as SV-175 commit 55704f8e9).
+       - Re-autoload scripts/qa/draw_call_attribution.gd for the
+         measurement (project.godot [autoload]
+         DrawAttr="*res://scripts/qa/draw_call_attribution.gd"; 45 sec
+         headless boot; REVERT the autoload).
+  3. If TL isn't picking up FPS work, just do the watchdog — SV-176
+     will continue from here.

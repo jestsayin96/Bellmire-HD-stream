@@ -15,9 +15,14 @@ Lower-is-better: `_process ms`, `_physics ms`.
 | TL-160 T3 | 4bcfaf8ec | ~31 | 36 | 20 | 36 | 28* | off_wagons skip-when-still (townsfolk.gd). Flat vs r7 — wagon shove already cheap. *one 163ms physics spike skews avg |
 | SV-172 T2 (TL-161 measured) | 095f298ec | ~32 | 38 | 25 | 27* | 27 | HudDock.spot + Spotlight.of metadata cache. _process down ~4ms vs r7 (31→27). FPS +1 (30.7→31.8). *skip startup PROF; all-4 avg=29.5. Keep: net positive. |
 | TL-161 T6 | 89e26985e | ~34 | 40 | 25 | 29 | 27 | Pane mesh_lod_threshold 4.0→8.0. draw_calls floor 3636→3149 (-500). prims floor 2.36M→1.95M. FPS +1.8 vs T2. Keep. |
+| SV-173 T7 | 5ed0821a8 | ~33 | 37 | 22 | — | — | Pane cam.far 150m→100m on bits/subs/points. 17-sample steady headless: avg 32.7 (vs T6 33.6), floor 22 (vs 25), peak 37 (vs 40). All three slightly worse — within noise but trending wrong. **REVERTED** (c406be9a6 main / 1b38ac935 laptop). Panes update 1/3 frames so far-clip savings are diluted; 150m likely wasn't fill-bound. |
 
-Target: FPS ≥ 60 sustained. Currently blocked on CPU-bound `_process`
-being ~30 ms/frame; need to cut it in half.
+Target: FPS ≥ 60 sustained. **Real bottleneck per TL-162 profiler: CPU-side
+rendering (~25 ms/frame) for 3000-5000 draw calls.** GDScript `_process` is
+only 1.4 ms/frame — already 4% of the frame budget. Further script
+micro-opts cannot close the gap; path forward is mesh-merging / MultiMesh
+for many-instance nodes (townsfolk, buildings), more aggressive distance
+culling, OR Mr. E's call to ship at ~34 FPS and label the stream pre-alpha.
 
 ## Next cycle(s): autonomous work starts after SV-171 r7
 

@@ -1,3 +1,103 @@
+# WORK_PLAN.md — SV-173 FPS SPRINT (11 Dec, after TL-162) — T7 REVERTED, PLAYBOOK EXHAUSTED
+# Hub LIVE (pub 141, cbf5ef51f). main c406be9a6 (10391), laptop 1b38ac935 (10409).
+# T1-T7 all measured. Net gain +3 FPS (30.7→33.6). Rendering is the real cap.
+
+
+## FOR THE SUPERVISOR / FOR THE TEAM LEAD (SV-173 handoff — 11 Dec, post-TL-162)
+
+*** SV-173 — FPS SPRINT CYCLE 4 — T7 MEASURED + REVERTED ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: SUCCESS — 13a266be3 → c406be9a6 (2 new commits: T7 + revert).
+  laptop push: SUCCESS — 508d9cb11 → 1b38ac935 (2 new commits: T7 + revert).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned 200.
+  Godot killed cleanly after 70-sec measurement run. No stray process.
+
+STEP 2: T7 PANE FAR-CLIP — SHIPPED → MEASURED → REVERTED
+
+  Followed TL-161's suggestion (c). spotlight.gd:558: non-director/wide
+  pane cam.far 150m→100m (bits, subs, points panes).
+
+  Headless measurement (70-sec run, 17-sample steady-state):
+    FPS avg = 32.7 (T6 baseline: 33.6 → **-0.9**)
+    FPS floor = 22 (T6: 25 → **-3**)
+    FPS peak = 37 (T6: 40 → **-3**)
+    PROF: 0 samples captured (PROF emitter not instrumented this run)
+
+  VERDICT: Within sample noise, but all three metrics worse. Per playbook
+  "if regressed, revert in a NEW commit" — DONE (c406be9a6/1b38ac935).
+  Likely cause: 3 small panes update once every 3 frames, so far-clip
+  savings are diluted; 150m likely wasn't fill-bound to begin with.
+
+STEP 3: SPRINT STATUS — T1-T7 EXHAUSTED
+
+  | Target | Status | Delta |
+  |---|---|---|
+  | T1 ChronicleScroll cache | N/A | queue_redraw only on resize/hash |
+  | T2 HudDock.spot cache | DONE (SV-172) | +1 FPS, -4ms _process |
+  | T3 off_wagons skip | DONE (TL-160) | Flat |
+  | T4 river_dist cache | SKIP (TL-161) | Sparse runtime calls |
+  | T5 Chronicle fold-in | N/A | Depends on T1 |
+  | T6 mesh_lod_threshold | DONE (TL-161) | +1.8 FPS |
+  | T7 pane far-clip 150→100 | REVERTED (SV-173) | -0.9 FPS (noise) |
+
+  **Cumulative sprint gain: +3 FPS (30.7 → 33.6). Playbook exhausted.**
+
+STEP 4: THE FORK FOR MR. E
+
+  TL-162 proved rendering (not GDScript) is the 25ms bottleneck. The
+  remaining micro-opt options from TL-161/TL-162 are:
+    (a) Mesh-merging / MultiMesh for townsfolk + buildings (days of work,
+        potentially +10-20 FPS, risks regressions in animation/picking)
+    (b) More aggressive townsfolk LOD distance (quick knob, likely +1-2 FPS)
+    (c) Reduce material complexity on far objects (needs shader audit)
+    (d) **Ship at ~34 FPS and label the stream pre-alpha** (fastest path;
+        game is playable, Twitch sim readability is fine at this rate)
+    (e) Mr. E runs the Godot editor Profiler for a top-10 rendering-stage
+        breakdown (needs him; isolates draw-call submission vs shading
+        vs shadow pass)
+
+  **SV recommendation: (d) + (e).** We're 1 day past deadline (10 Dec).
+  Game is playable at 34 FPS. Mr. E's "choppy" verdict was before T2 and
+  T6 both landed. Worth asking him for a fresh live impression + a short
+  Profiler snapshot before committing to the (a) day-of-work path.
+
+  **NOT push-notifying Mr. E** this cycle. He went to bed ~00:30 CT and
+  the T7 revert is not a milestone. Next natural moment to ask: his first
+  live session tomorrow.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  scripts/spotlight.gd (T7 edit + revert on both branches, net zero)
+  docs/FPS_BASELINE.md (T7 row + REVERT note, corrected stale paragraph)
+  docs/fps/godot_fps_t7.log (70-sec raw capture, 29 FPS samples)
+  WORK_PLAN.md (this block)
+
+FOR TL NEXT (TL-163 if TL schedule still enabled):
+  - Options (a)/(b)/(c) above remain open; SV recommends standing down
+    on micro-opts and waiting for Mr. E's (e) call.
+  - If TL wants to try (b) — the quick townsfolk LOD knob — the lever is
+    in townsfolk.gd LOD distance thresholds (currently LOD 0 is "close").
+    Dropping LOD 0 cutoff from ~60m to ~40m would halve LOD 0 count on a
+    typical crowd. Risk: visible pop as townsfolk LOD down sooner.
+  - For a cheap draw-call attribution diagnostic before trying (b), SV
+    can write a scene-tree walker next cycle that counts VisualInstance3D
+    nodes by immediate-parent scene name — tells us if it's townsfolk,
+    buildings, panes, or something else that dominates.
+  - C1 E2E harness: still blocked on HUB_E2E_SPEC.md. Low priority.
+
+FOR SV NEXT (SV-174 next odd hour at :17 CT):
+  - Watchdog + both pushes + hub HTTP (unchanged).
+  - If Mr. E has replied in chat with a verdict on current playability or
+    a Profiler top-10, act on it.
+  - If silence, hold on micro-opts. Write the draw-call-attribution
+    walker. One cycle to run it, one to analyze, then present findings.
+  - If Mr. E green-lights (d) ship-at-34, pivot WORK_PLAN to PHASE 6
+    launch-day checklist in STREAM_READY.md.
+
+
+---
+
 # WORK_PLAN.md — TL-162 FPS PROFILER (11 Dec ~04:17 CT) — RENDERING IS THE BOTTLENECK
 # Hub LIVE (pub 141, cbf5ef51f). main 10389 (9d668b0cc), laptop 10407 (6ef32c5e9).
 # PROFILER FINDING: GDScript _process is ~1.4ms/frame. Rendering is ~25ms. Script opt dead end.

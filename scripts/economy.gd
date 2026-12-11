@@ -105,14 +105,18 @@ var day := 1
 var clock := 0.30                # 0..1 through the day; start at dawn (old sim)
 
 # SV-171 FPS/time sprint diagnostic — prints runtime DAY_SECONDS + clock
-# advancement rate so we can see whether (a) a stale .godot/ cache is
-# serving pre-SV-169 bytecode, or (b) _process is being called multiple
-# times per frame, or (c) Engine.time_scale is not 1.0 at launch. Remove
-# the _diag_* vars and the _ready / _process diagnostic block once the
-# time bug is resolved.
+# advancement rate (clock bug now confirmed fixed; kept one more cycle so
+# we see _process call count alongside the r5 profiler probe below).
 var _diag_elapsed := 0.0
 var _diag_frames := 0
 var _diag_clock_start := -1.0
+
+# SV-171 r5 PROFILER probe: 30 FPS on a 2060 after killing all shadows means
+# the bottleneck is NOT the GPU-ish knobs we've been tuning. This prints the
+# per-frame cost split (gdscript vs physics vs render) every ~5 sec so we
+# know whether the ceiling is CPU (townsfolk AI, timers, Twitch polling) or
+# GPU (draw calls, primitives) bound. Different bottleneck = different fix.
+var _prof_elapsed := 0.0
 
 func _ready() -> void:
     print("[ECO-DIAG] DAY_SECONDS=", DAY_SECONDS, "  clock_init=", clock, "  time_scale=", Engine.time_scale)
@@ -353,6 +357,19 @@ func _process(delta: float) -> void:
         _diag_elapsed = 0.0
         _diag_frames = 0
         _diag_clock_start = clock
+    # SV-171 r5 PROFILER probe: where does the frame budget actually go?
+    _prof_elapsed += delta
+    if _prof_elapsed >= 5.0:
+        _prof_elapsed = 0.0
+        var tp: float = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+        var tpp: float = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+        var dcalls: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+        var prims: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+        var vram: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024.0 * 1024.0)
+        var ncount: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+        print("[PROF] _process=", snapped(tp, 0.1), "ms  _physics=", snapped(tpp, 0.1),
+              "ms  draw_calls=", dcalls, "  prims=", prims,
+              "  vram=", snapped(vram, 0.1), "MiB  nodes=", ncount)
     var any := false
     for p in town.get("people"):
         if not is_instance_valid(p):

@@ -48,9 +48,14 @@ anti_aliasing/quality/use_debanding=false
 ; is still default Enabled; log confirmed "Requested V-Sync mode: Enabled"
 ; giving stepdown artifacts of 60/30/20 FPS). This exposes true FPS ceiling.
 rendering_device/vsync/vsync_mode=0
-scaling_3d/mode=1
+; SV-171 r5 VISUAL: mode 1 (FSR 1.0 sharpening) was producing the grainy
+; "sand" look Mr. E reported - FSR 1.0 is spatial-only sharpening that, at
+; scale=0.6 with no MSAA/TAA on the Mobile renderer (which does not support
+; TAA or FSR 2), sharpens under-sampled pixels into dithering artifacts.
+; Mode 0 (plain bilinear) is softer but NOT grainy. Visual trade worth it.
+scaling_3d/mode=0
 scaling_3d/scale=0.6
-scaling_3d/fsr_sharpness=0.2
+; scaling_3d/fsr_sharpness=0.2  ; unused when mode=0 bilinear
 lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 ; SV-171 r4: fully disable positional shadows (dungeon spot lights were

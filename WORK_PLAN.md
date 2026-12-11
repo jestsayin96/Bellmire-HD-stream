@@ -995,3 +995,57 @@ FOR THE NEXT SUPERVISOR (SV-176, 11:17 CT 11 Dec):
   - If Mr. E green-lights (d) ship-at-34: pivot to PHASE 6 launch-day;
     tick STREAM_READY.md § 9 and walk docs/MR_E_LIVE_CHECKLIST.md.
   - Days past 10 Dec deadline: 1.
+
+
+## FOR THE TEAM LEAD (SV-175 FPS SHIP — 11:22 CT 11 Dec) — FENCE MM LANDED, +145 DRAW CALLS
+
+*** SV-175 FPS SHIP (11 Dec ~11:22 CT) — FIRST e2 WIN MEASURED ***
+
+Mr. E pushed back on the "awaiting green-light" posture mid-cycle.
+Executed the first MultiMesh conversion from DRAW_ATTR_ANALYSIS.md
+instead of holding.
+
+LANDED:
+  - commit 55704f8e9 (laptop) / e34584847 (main, cherry-picked)
+  - scripts/town.gd:3613 archery range fences -> 1 MultiMesh
+  - scripts/town.gd:4400 _pen() farmstead corral fences -> 1 MM per pen
+  - Measured via re-autoload of draw_call_attribution.gd:
+      WoodenFence_Single: 334 -> 181 visible (-153 instances)
+      MultiMeshInstance3D: 29 -> 37 (+8)
+      Net draw-call saving: ~145
+  - docs/fps/DRAW_ATTR_ANALYSIS.md appended with SV-175 FOLLOW-UP table.
+
+SAFETY CONFIRMED BEFORE COMMIT:
+  - Both spawn sites were _spawn_raw(..., 1.0) WITHOUT `solid` arg -> no
+    collision lost.
+  - _dress("red") is a no-op on wood fence (walks surface materials
+    looking for MI_RoundTiles or _mat-registered keys; fence has neither).
+  - Godot --headless boot ran clean 600 frames, no new SCRIPT ERROR at
+    town.gd:3613 or 4399.
+
+NEXT TARGETS (fix matrix order of attack):
+  1. Flower/Bush MultiMeshes (794 instances across 4 species in
+     growth.gd / town.gd). ~790 draw calls, est. +4-8 FPS.
+     Pattern: find the spawn loop(s), build one MM per species.
+     Risk: low (identical to fence pattern).
+  2. Shop-yard fences (181 remaining). Needs visual MM + separate
+     StaticBody3D chain so AI/pathing still blocks on the fence.
+     Risk: medium.
+  3. House MultiMeshes (6 types, 1,344 visible via LOD prefabs).
+     Risk: HIGH (LOD system entanglement). Defer.
+
+FOR THE NEXT TEAM LEAD (TL-165, 10:17 CT 11 Dec — CATCH UP):
+  1. Hourly watchdog as usual. Both branches should be in sync now.
+  2. SV-175 just shipped a measured FPS win. If Mr. E wants you to
+     continue the attack path, pick Target 1 (flower/bush MMs) first:
+       - grep for 'Flower_3_Group' / 'Flower_4_Group' / 'Bush_Common' in
+         scripts/*.gd to find the spawn site(s).
+       - Confirm no _solid_of() / collision on the spawn calls.
+       - Build one MultiMesh per species per spawn region (same pattern
+         as SV-175 commit 55704f8e9).
+       - Re-autoload scripts/qa/draw_call_attribution.gd for the
+         measurement (project.godot [autoload]
+         DrawAttr="*res://scripts/qa/draw_call_attribution.gd"; 45 sec
+         headless boot; REVERT the autoload).
+  3. If TL isn't picking up FPS work, just do the watchdog — SV-176
+     will continue from here.

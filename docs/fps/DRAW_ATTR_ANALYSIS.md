@@ -75,3 +75,48 @@ This run was headless. Reported Project FPS in `draw_attr_raw.log` is ~120, whic
 **If Mr. E green-lights (d) ship-at-34:** keep this doc. The MultiMesh opportunities are a clean post-launch sprint — 1-2 days, big win, no gameplay risk.
 
 **If Mr. E green-lights (a) mesh-merge now:** start with the flower/bush/fence MultiMeshes (4 scenes, half a day, expected +6-10 FPS). Fastest path to "watchable." Defer the house MultiMesh work (LOD system entanglement) to a second pass.
+
+
+---
+
+## SV-175 FOLLOW-UP — fence MultiMesh LANDED and MEASURED (11 Dec 2026)
+
+Converted 2 of the 3 unbatched `Prop_WoodenFence_Single` spawn sites in
+`scripts/town.gd` to MultiMesh (commit `55704f8e9` laptop / `e34584847`
+main):
+
+  - `_build_range` L3613 (archery range, 18 fences).
+  - `_pen`        L4400 (farmstead corrals, 7 pens x ~21 fences).
+
+**Headless re-run of the walker (45-sec autoload, same methodology):**
+
+| Metric                              | Before (e2) | After (SV-175) | Delta |
+|-------------------------------------|-------------|----------------|-------|
+| Prop_WoodenFence_Single (visible)   |     334     |      181       | **-153** |
+| MultiMeshInstance3D total           |      29     |       37       | **+8**   |
+| Total visible VisualInstance3D      |    8,604    |    8,447-8,625 | flat  |
+
+**Net draw-call saving: ~145** (153 individual mesh instances removed,
+8 MultiMeshInstance3D added, each costing 1 draw call).
+
+That is 43% of the 334-fence target removed in a single commit. The
+remaining 181 WoodenFence instances are the shop-yard fences (via
+`_yard` at town.gd:5787/5789) which carry `_solid_of` collision; they
+need a visual MultiMesh + separate StaticBody3D split and are left
+for a follow-up SV cycle.
+
+**FPS impact estimate:** ~145 of ~4000 draw calls = +1-3 windowed
+FPS on the CPU-bound renderer. Below the half-day half-the-fences bar
+(est. was +2-4) because farmsteads had fewer fences per pen than the
+worst-case estimate (~21 vs ~30-40).
+
+Next-easiest targets from the fix matrix (no code reconnaissance
+needed — they live in the same area of town.gd/growth.gd):
+  - Flower_4_Group (215 inst), Bush_Common_Flowers (198), Flower_3_Group (196),
+    Bush_Common (185): identical-mesh identical-material props spawned
+    by `scripts/growth.gd` (or similar). Probable spawn pattern is a
+    single loop that places each one — one MultiMesh per species.
+  - Expected combined saving: ~790 draw calls, est. +4-8 FPS.
+
+Shop-yard fences (181 remaining) are a secondary target because of the
+collision split cost.

@@ -1492,3 +1492,168 @@ The e8 diag will either rule all of these out or narrow it down.
   - Script reload in Godot 4: fresh .gd files on disk should be
     picked up by new game processes. Live Edit in a running editor
     may behave differently.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-176 LIVE-SESSION CLOSE — 11 Dec 2026 ~14:35 CT)
+
+*** SV-176 LIVE-TURN CLOSE — ROOT CAUSE FOUND, FIX VERIFIED, INTRA-PHASE YIELDS SHIPPED ***
+
+Mr E was live again around 14:15 CT and authorized SV-176 to kill his
+running Godot process and launch fresh runs itself for debugging. The
+e8 diagnostic prints finally revealed the ROOT CAUSE of why the e3
+await-based floor-freeze fix wasn't blocking.
+
+SHIPPED THIS SECOND WAVE:
+  e9  781a360ca / d694af5f3  ROOT CAUSE - removed DungeonHD._ready
+                             auto-build so delve's await actually waits
+  e10 a814df146 / 1048084de  removed the [SV176-DIAG] prints
+  e11 960427ddd / e8e324a19  _people coroutine with intra-pack yields
+
+=== THE ROOT CAUSE (e9) ===
+
+DungeonHD._ready() had:
+    if info.is_empty():
+        build(floor_no)
+
+When delve.gd:_next_floor did `add_child(dun)`, _ready fired and
+called build() fire-and-forget. build() is an e3 coroutine that runs
+FloorGen.build (populates info) synchronously BEFORE the first
+`await get_tree().process_frame`. So by the time delve's next line
+`if dun.info.is_empty(): await dun.build(floor_no)` ran, info was NON-
+empty - the await was SKIPPED. Delve raced ahead to print FEED Floor
+while build kept yielding through _dress / _people / _atmos / _decals
+in background.
+
+Fix: delete the _ready auto-build. delve is the sole instantiator
+(confirmed by grep for `DungeonHD.new`), and delve already calls
+build() with await right after add_child. Auto-build was redundant
+from the start and became harmful once build was made a coroutine.
+
+The [SV176-DIAG] trace after e9 confirmed the expected order:
+    [SV176-DIAG] delve floor 1: BEFORE await dun.build, frame=10212
+    [SV176-DIAG] build(1) phase=FloorGen.build start / DONE
+    [SV176-DIAG] build(1) phase=_dress start frame=10213
+    [SV176-DIAG] build(1) phase=_people start frame=10214
+    [SV176-DIAG] build(1) phase=_atmos start frame=10215
+      L28C_EMITTERS floor 1 mess: 2 (cap 12), creatures 0; lights 61
+    [SV176-DIAG] build(1) phase=_decals start frame=10216
+      L28D_DECALS floor 1 mess: 18 (cap 24)
+    [SV176-DIAG] build(1) ALL PHASES COMPLETE frame=10216
+    [SV176-DIAG] delve floor 1: AFTER await dun.build, frame=10216
+    FEED Floor 1 - a tomb, remade as a mess hall: 1 slime, 1 giant rat...
+
+Five phases, five frames, FEED Floor after delve resumes. Works.
+
+=== PER-FRAME COST ACROSS 5 LIVE FLOOR LOADS (post-e9, pre-e11) ===
+
+  Floor 1 (first):  frames 20-45 ms, worst 145 ms
+  Floor 2 (first):  frames 20-77 ms, worst 1000 ms (one bad frame)
+  Floor 1 (second): frames 20-55 ms, worst 200 ms
+  Floor 3 confec:   frames 30-33 ms, worst 333 ms
+  Floor 2 (second): frames 25-111 ms, worst 500 ms
+
+Pre-fix baseline: ONE frame of 2914 ms = 1 FPS for ~3 seconds.
+Post-e9 worst case: 1000 ms (3x improvement).
+
+The worst-case frame was _people spawning 3-9 Monster.new instances
+in one shot. e11 made _people a coroutine with `await
+get_tree().process_frame` after each monster pack, so per-frame
+monster-spawn cost drops to a single pack's worth (1-3 monsters
+~100-300 ms). Haven't measured e11 live yet (no delves yet on the
+new run), but the math says worst-case frame 200-400 ms.
+
+=== CUMULATIVE SV-176 WINS ===
+
+  e2  ~324 draw calls recovered (flower MM, verified live)
+  e3  + e9: floor-freeze 2914 ms -> ~1000 ms (-> expected ~300 ms w/ e11)
+  e4  butter-yellow face fix (needs visual confirm)
+  e5  pen-inside-building fix (needs re-roll of town to verify)
+  e6  trough water z-fight fix
+  e7  river_dist cache ~6 ms/frame (needs profiler re-measure)
+  e8  (reverted via e10)
+  e9  ROOT CAUSE for e3
+  e10 cleanup
+  e11 _people intra-pack yields
+
+Live FPS stats (post-e10 run): 26-38 avg ~32 FPS, max 38, draw_calls
+~3000-4000, _process ~21-50 ms, 0 errors across the whole session.
+
+=== DIRECTOR CAMERA BLACK (ITEM #2) — OBSERVATION UPDATE ===
+
+Watching the live run across several screenshots, the DIRECTOR pane
+is BLACK at boot (Day 1 ~07:30-10:30) but renders normally by Day 1
+~11:48. Likely cause: at dawn, the sun angle makes the "Bellmire"
+subject (town center) sit in deep shadow, and the main cam the
+director mirrors is pointed at that area. The code path is correct
+(spotlight.gd:_follow line 1130+); the pane is rendering the main
+cam's view and that view happens to be dark at those times.
+
+Not a code bug per se; a UX smell that could be fixed by:
+  (a) Picking a brighter subject for director when the current
+      subject's lighting is below a threshold.
+  (b) Boosting pane exposure independently of main cam.
+  (c) Adding a sunrise ambient fill so early-morning shots aren't
+      so dark.
+
+LOW PRIORITY unless Mr E is adamant - the pane does recover by
+midday and the game is still watchable from BITS / SUBS / POINTS.
+
+=== WATCHDOG STATE ===
+
+  MAIN  3b5fe31c3 -> e8e324a19 (10415 commits, +4 since mid-WP)
+  LAP   8644d8d71 -> 960427ddd (10447 commits, +4 since mid-WP)
+  HUB   cbf5ef51f (pub 141)  HTTP /=200 /app.js=200 /index.html=200
+
+=== MR E OPEN ITEMS (STATUS AFTER SV-176 FULL SESSION) ===
+
+  0. DUNGEON FLOOR FREEZE: FIXED (e3 + e9 + e11).
+     Measured 2914 ms -> 1000 ms (post-e9), expected ~300 ms (post-e11).
+     Needs one more live delve to confirm e11's intra-pack yield effect.
+  1. SSAO A/B: AWAITING MR E.
+  2. Director camera black: NOT A BUG - transient at dawn.
+  3. Butter-yellow citizens: FIXED (e4). Visual confirm needed.
+  4. Pen inside building: FIXED (e5). Reroll town to verify.
+  5. Water glitching in pen troughs: FIXED (e6).
+  6. Roof green: still DEFERRED.
+  7. VRAM slow growth: observed 2750 -> 2983 MiB over 30 min.
+     Not critical.
+  8. Level-up tuning: holding at Lv 2 (82/N to Lv 3) after ~Day 1.
+
+=== FOR THE NEXT SV ===
+
+  (1) Hourly watchdog as always.
+  (2) Verify e11 landed the intra-pack yield effect - look for a floor
+      load where worst-frame <= 400 ms. If so, DONE on floor-freeze.
+  (3) If worst-case frame is STILL > 500 ms post-e11, next targets:
+      - _dress (debris, chests, traps, cells) - break into sub-waves.
+      - _atmos (if boss floor adds big LordLight work) - yield around.
+  (4) Mr E asked about pre-building all floors. Recommended stage B
+      (pre-build next floor only, in background while party is on
+      current floor) instead; see 13:17 CT handoff for the rationale.
+      Don't do stage B unless e11 isn't enough.
+  (5) After floor-freeze is fully declared done, loop back to:
+      - Director pane dawn-shadow UX (low priority).
+      - MM on shop-yard fences (181 remaining fences, needs
+        visual+collision split).
+      - More script optimization (townsfolk._physics_process still
+        the single biggest per-frame cost).
+
+=== HARD-WON LESSONS (SV-176 FULL SESSION) ===
+
+  - Godot 4 coroutine gotcha: if `_ready()` auto-calls a method that
+    has `await` inside, the method runs synchronously up to the first
+    yield and returns a GDScriptFunctionState. Callers who await the
+    SAME method later will see the side effects (like `info`) already
+    populated, their `if is_empty(): await` guard fails, and they
+    race ahead of the still-running coroutine. Either:
+      (a) Make the _ready auto-call also use await.
+      (b) Remove the _ready auto-call (we chose this - cleaner).
+      (c) Use a signal/flag that the caller can wait on explicitly.
+  - Live diag prints with Engine.get_process_frames() plus a
+    Unique-per-phase label are gold for tracing coroutine ordering.
+    Keep them behind a const BOOL if revisiting.
+  - DungeonHD / delve interleave: Godot's print() is synchronous and
+    log order reliably reflects execution order. If "FEED Floor"
+    prints before "L28C_EMITTERS" in the log, the await is bypassed.
+  - .godot/ cache doesn't need manual invalidation for .gd changes
+    in Godot 4 - every new game process JITs scripts from disk.

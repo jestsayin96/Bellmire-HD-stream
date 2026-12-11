@@ -206,15 +206,22 @@ func build(n: int) -> void:
     # during the yields. _dress/_people/_atmos/_decals read info but do
     # not read each other's output, so the order and the yields between
     # them are safe.
+    print("[SV176-DIAG] build(%d) phase=FloorGen.build start frame=%d" % [n, Engine.get_process_frames()])
     info = FloorGen.build(self, n, Vector3.ZERO)
+    print("[SV176-DIAG] build(%d) phase=FloorGen.build DONE, info.keys=%s, about to yield" % [n, info.keys()])
     await get_tree().process_frame
+    print("[SV176-DIAG] build(%d) phase=_dress start frame=%d" % [n, Engine.get_process_frames()])
     _dress()
     await get_tree().process_frame
+    print("[SV176-DIAG] build(%d) phase=_people start frame=%d" % [n, Engine.get_process_frames()])
     _people()
     await get_tree().process_frame
+    print("[SV176-DIAG] build(%d) phase=_atmos start frame=%d" % [n, Engine.get_process_frames()])
     _atmos()
     await get_tree().process_frame
+    print("[SV176-DIAG] build(%d) phase=_decals start frame=%d" % [n, Engine.get_process_frames()])
     _decals()
+    print("[SV176-DIAG] build(%d) ALL PHASES COMPLETE frame=%d" % [n, Engine.get_process_frames()])
 
 ## ---------------------------------------------------------------- L28d: detail decals
 ## self-made textures (tools/_l28_decals.gd -> assets/dungeon_look, CC0) projected on floor

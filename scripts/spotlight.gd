@@ -859,6 +859,13 @@ func _now_watching(k: String) -> void:
 	var pr := pane_rect(k)
 	var m := float(UiTheme.px(10))
 	var left_col := pr.position.x < HudDock.screen().x * 0.5 - 1.0
+	# SV-176 e16: the bottom-row panes (SUBSCRIBER + CHANNEL POINTS) put
+	# their labels in the OUTER BOTTOM CORNER instead of the top corner,
+	# per Mr E's ask: KIND chip on the bottom edge of the pane with
+	# "Now watching: ..." right above it. Top-row panes (DIRECTOR + BITS)
+	# keep the top-corner layout. The outer-side logic (left_col) still
+	# picks which edge the chip hugs.
+	var bottom_row := k == "subs" or k == "points"
 	var kind_h := kind_lb.get_combined_minimum_size().y if kind_lb else 0.0
 	var kind_w := kind_lb.get_combined_minimum_size().x if kind_lb else 0.0
 	var gap := float(UiTheme.px(4))
@@ -871,7 +878,11 @@ func _now_watching(k: String) -> void:
 	var lo := m                              # inner edge of the usable band (pane-local)
 	var hi := pr.size.x - m                  # outer edge
 	var cbox := HudDock.centre(town)
-	if cbox.size.x > 0.0 and pr.position.y + top_y + stack_h > cbox.position.y and pr.position.y + top_y < cbox.end.y:
+	# For TOP-row panes the Chronicle box can overlap the TOP labels - the
+	# clearance check narrows the usable band. For BOTTOM-row panes the
+	# labels live at the pane's BOTTOM edge, far from the Chronicle, so no
+	# clearance is needed.
+	if not bottom_row and cbox.size.x > 0.0 and pr.position.y + top_y + stack_h > cbox.position.y and pr.position.y + top_y < cbox.end.y:
 		if left_col:
 			hi = minf(hi, cbox.position.x - pr.position.x - m)
 		else:
@@ -891,7 +902,15 @@ func _now_watching(k: String) -> void:
 		want = lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26))
 		label_h = lb.get_combined_minimum_size().y
 	# SV-168 r2: lock width to room so autowrap kicks in; recompute height to accommodate 2 lines.
-	lb.custom_minimum_size.x = room
+	# SV-176 e16: only force the min width when the text actually needs
+	# to wrap (want > room). For short text like "Now watching: Bellmire"
+	# the prior unconditional `custom_minimum_size.x = room` stretched
+	# the chip to the full pane width, which Mr E saw as a "huge box".
+	# When the text fits, let the chip size to its content.
+	if want > room:
+		lb.custom_minimum_size.x = room
+	else:
+		lb.custom_minimum_size.x = 0
 	label_h = lb.get_combined_minimum_size().y
 	lb.size = Vector2(minf(want, room), label_h)
 	# left column flush to the inner edge; right column flush so its right edge meets the outer
@@ -911,9 +930,20 @@ func _now_watching(k: String) -> void:
 		kind_h = kind_lb.get_combined_minimum_size().y
 		kind_lb.size = Vector2(minf(kind_w, room), kind_h)
 		var kx := lo if left_col else maxf(lo, hi - kind_lb.size.x)
-		kind_lb.position = Vector2(roundf(kx), roundf(top_y))
-		top_y += kind_h + gap
-	lb.position = Vector2(roundf(x), roundf(top_y))
+		if bottom_row:
+			# SV-176 e16: bottom row - KIND at the pane's bottom edge,
+			# "Now watching" directly above it. Both labels still hug
+			# the OUTER side (left on subs, right on points).
+			var kind_y := pr.size.y - m - kind_h
+			var label_y := kind_y - gap - label_h
+			kind_lb.position = Vector2(roundf(kx), roundf(kind_y))
+			lb.position = Vector2(roundf(x), roundf(label_y))
+		else:
+			kind_lb.position = Vector2(roundf(kx), roundf(top_y))
+			top_y += kind_h + gap
+			lb.position = Vector2(roundf(x), roundf(top_y))
+	else:
+		lb.position = Vector2(roundf(x), roundf(top_y))
 
 ## L57: a readable name for whatever a pane follows - a viewer's hero (in town or below) by
 ## name, else a gentle descriptor. "" when there is nothing nameable.

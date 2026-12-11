@@ -81,18 +81,18 @@ const DAY_SECONDS := 1200.0
 ## delving grind, not a free gift. town_name keeps the lowercase grammatical form
 ## that slots into the feed lines; the proper names live in the crier line.
 const TOWN_LEVELS := [
-    {"at": 0,    "name": "a crossing"},
-    {"at": 120,  "name": "a hamlet"},
-    {"at": 175,  "name": "a guild post"},
-    {"at": 230,  "name": "a village"},
-    {"at": 290,  "name": "a market-day town"},
-    {"at": 360,  "name": "a chapel town"},
-    {"at": 440,  "name": "a crafters' row"},
-    {"at": 540,  "name": "a garrison town"},
-    {"at": 660,  "name": "a market town"},
-    {"at": 800,  "name": "a walled heart"},
-    {"at": 960,  "name": "a walled town"},
-    {"at": 1140, "name": "a city in all but charter"},
+    {"at": 0,    "min_day": 1,  "name": "a crossing"},
+    {"at": 250,  "min_day": 3,  "name": "a hamlet"},
+    {"at": 380,  "min_day": 6,  "name": "a guild post"},
+    {"at": 520,  "min_day": 10, "name": "a village"},
+    {"at": 680,  "min_day": 14, "name": "a market-day town"},
+    {"at": 860,  "min_day": 18, "name": "a chapel town"},
+    {"at": 1060, "min_day": 22, "name": "a crafters' row"},
+    {"at": 1280, "min_day": 26, "name": "a garrison town"},
+    {"at": 1520, "min_day": 30, "name": "a market town"},
+    {"at": 1780, "min_day": 34, "name": "a walled heart"},
+    {"at": 2060, "min_day": 38, "name": "a walled town"},
+    {"at": 2360, "min_day": 42, "name": "a city in all but charter"},
 ]
 ## D-TL150: gold gate for tier upgrades per docs/TOWN_ECONOMY.md.
 ## UPGRADE_COSTS[i] is the treasury cost to reach tier (i+1).
@@ -197,6 +197,13 @@ func check_town_level(founding := false) -> int:
         want = town_level
         for next_lv in range(town_level + 1, score_want + 1):
             var ci := next_lv - 1
+            # D-TL: day-gate per tier (Mr E 11 Dec 2026 — LV2 on Day 1 was too fast).
+            # `min_day` lives in TOWN_LEVELS; a tier only opens once day >= its min_day,
+            # regardless of score. Treasury gold gate still applies on top.
+            var tier_entry: Dictionary = TOWN_LEVELS[ci] if ci < TOWN_LEVELS.size() else {}
+            var min_day_req: int = int(tier_entry.get("min_day", 1))
+            if day < min_day_req:
+                break
             if ci < UPGRADE_COSTS.size() and treasury >= UPGRADE_COSTS[ci]:
                 treasury -= UPGRADE_COSTS[ci]
                 want = next_lv

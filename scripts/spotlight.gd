@@ -555,7 +555,7 @@ func _make_pane(k: String) -> Dictionary:
 	svc.add_child(vp)
 	var cam := Camera3D.new()
 	cam.fov = 50.0
-	cam.far = 1500.0 if k in ["director", "wide"] else 150.0
+	cam.far = 1500.0 if k in ["director", "wide"] else 100.0   # T7: 150->100m on bits/subs/points (fewer distant draws per pane)
 	vp.add_child(cam)
 	cam.current = true
 	var frame := Panel.new()

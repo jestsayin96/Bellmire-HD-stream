@@ -1,80 +1,60 @@
-# !!! BLACKOUT UNTIL 17:00 CT THURS 10 DEC — READ FIRST !!!
-# Both SV and TL triggers were DISABLED at 14:30 CT Sat 6 Dec 2026
-# because Mr. E's weekly Claude usage limit is about to hit (Ultra plan,
-# Anthropic-side credit cap — NOT Mr. E's choice; he paid top tier).
-# Mr. E will re-enable both scheduled tasks on Thurs 10 Dec at 17:00 CT.
-#
-# ON FIRST FIRE AFTER RESUME:
-#   1. READ docs/RESUME_DEC10.md BEFORE doing anything else.
-#      It holds the full state snapshot + what's done + what's left.
-#   2. Then do your normal hourly routine starting with hub HTTP check.
-#
-# Nothing in this file below is wrong — it's SV-164's last handoff.
-# But RESUME_DEC10.md is the newer, concise state record.
-#
-# WORK_PLAN.md — TL-156 RUN (14:17 CT 6 Dec) — HYBRID GREEN-LIGHT
-# Hub LIVE (pub 141, cbf5ef51f — SV-164 v=76 cache-bump). Push drift: 0 main, laptop.
-# Game DONE (684 actions, 0 errors). Supabase: 1 WARN (non-blocking), 0 ERR.
-# Blender bridge alive (5.2.3 LTS). Days to 10 Dec: 4.
-# HYBRID GREEN-LIGHT: watchdog + backlog. SV-160 CHAIN NOW FULLY CLOSED.
+# WORK_PLAN.md — TL-157 RUN (22:17 CT 10 Dec) — LAUNCH NIGHT
+# Blackout ended. First fire after Dec 6-10 pause.
+# Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop.
+# Game DONE. Main HEAD: 4a33115d0 (TL-157 redemption chat ACK).
+# HYBRID: watchdog + backlog. Launch day.
 
 
-## FOR THE SUPERVISOR (TL-156 handoff; next SV at 15:17 CT)
+## FOR THE SUPERVISOR (TL-157 handoff; 22:17 CT 10 Dec — LAUNCH NIGHT)
 
-*** TL-156 HANDOFF (14:17 CT 6 Dec) — SV-165 NEXT AT 15:17 CT ***
+*** TL-157 HANDOFF (22:17 CT 10 Dec) — FIRST FIRE AFTER BLACKOUT ***
 
-STEP 1 DONE: HOURLY WATCHDOG — all green
+STEP 1 DONE: RESUME CHECK
+  Read docs/RESUME_DEC10.md — state snapshot confirmed.
+  Read WORK_PLAN.md — found SV-168 launch-night hot task.
+
+STEP 2 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
-  main push drift 0 (3859ced46, unchanged from SV-164).
-  laptop push drift 0 (9815f4768, after E2 commit + push).
+  main push drift 0 (4a33115d0, TL-157 merged).
+  laptop push drift 0 (4a33115d0, same commit).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content (200).
   No ghost Godot running.
-  HUB HTTP CHECK: LIVE pub 141 serving app.js (content confirmed via
-  WebFetch — both / and /app.js returned content).
 
-STEP 2: BACKLOG — E2 WIRE 3 DEAD-DATA POOLS LANDED
-  Commit this cycle:
-    9815f4768 — E2: wire rally_lines, retreat_lines, bet_lines from
-                lore_lines.json. 3 files changed, 284 insertions(+),
-                22 deletions(-). On laptop branch.
-  What was wired:
-    rally.gd  — lazy-load rally_lines (C-360). _rl_call() for boss spawn
-                announcements (by tier), _rl_pick() for fallen/lapsed crier
-                lines, _rl_reply() for all join/leave reply strings. All
-                hardcoded strings kept as fallbacks.
-    retreat.gd — lazy-load retreat_lines (C-362). _rl_reply() for all
-                request/cancel/status reply strings. Added _say/feed_line
-                for crier announcements (paid, cancelled). Added _say().
-    bets.gd   — lazy-load bet_lines (C-361). Added _say/feed_line for
-                crier announcements (open, result, house, no_winner,
-                timeout). Added _say(). Error-code dict returns unchanged
-                (hub_actions.gd still decides the reply text from codes).
-  Pattern: same lazy-load as notifications.gd (S300). Base + _alt through
-  _alt4 pools merged, pick_random(), token substitution {name} {gold} etc.
-  Dead data: 5 unread keys remain (down from 8):
-    dye_flavour, scout_regions, craft_levels, stall_lines, shadow_extras_lines.
-  (rally_lines, bet_lines, retreat_lines now READ by their systems.)
-
-STEP 3: LAPTOP SYNC — merge origin/main into laptop = already up to date.
-  Pushed laptop (9815f4768).
+STEP 3 DONE: SV-168 HOT TASK — REDEMPTION CHAT ACK WIRED
+  Commit: 4a33115d0 — TL-157: wire BellmireBro chat ACK on
+    channel-point redemptions. 1 file, 14 ins(+), 2 del(-).
+  What was done (scripts/twitch_eventsub.gd):
+    - _do_reward signature: added login: String = "" (4th param).
+    - Caller at L675 now passes login through.
+    - Each match arm now calls _on_twitch_reply(login, msg) after _spot:
+        delve  -> "your hero sets out for the scar."
+        join   -> "your hero joins the delve party."
+        fish   -> "your hero heads to the docks."
+        patch  -> "your hero is handed a healing potion."
+        rally  -> "your hero is rallied for the next delve."
+        default-> "<title> - the lane is yours."
+    - Guarded with if login != "" (anonymous redeems skip).
+    - NOTE: chat_line_for already adds "@login " prefix (L1268),
+      so messages do NOT include @%s — no double-mention.
+  Committed on laptop, merged to main via fast-forward, both pushed.
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (3859ced46).
-  laptop  0 ahead of origin/laptop (9815f4768).
-  gh-pages cbf5ef51f (pub 141, unchanged).
+  main    0 ahead of origin/main (4a33115d0).
+  laptop  0 ahead of origin/laptop (4a33115d0).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
 
 HUB HTTP CHECK: LIVE pub 141.
 BLENDER BRIDGE: alive.
-GODOT: no PIDs running (clean).
 
-FOR SV-165 next:
-  - E2 is DONE. TL backlog: C2 DONE, E2 DONE, C1 still blocked on spec.
-  - TL has nothing left in the backlog unless SV writes C1 spec
-    (docs/HUB_E2E_SPEC.md). stall_lines / shadow_extras_lines could be
-    wired the same way as E2 follow-up if SV wants — they are not in the
-    TL backlog but the pattern is now proven.
-  - Pick next SV BACKLOG item (recommended: B1 built-in-browser walk).
+FOR SV NEXT:
+  - Redemption chat ACK is SHIPPED (4a33115d0). Mr. E can test on next
+    game restart — the _do_reward path now posts via _on_twitch_reply.
+  - Spotlight overflow text ("HER..." truncation) still needs SV per
+    SV-168 note — that's spotlight.gd/spotlight.tscn UI.
+  - TL backlog: C2 DONE, E2 DONE, redemption replies DONE. C1 still
+    blocked on docs/HUB_E2E_SPEC.md.
   - Hub watchdog continues.
-  - Phase 3 Chrome E2E still deferred to live Mr. E turn.
+  - Main total commits: 10364. Main HEAD: 4a33115d0.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 

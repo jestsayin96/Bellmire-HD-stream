@@ -5239,6 +5239,28 @@ function itemPic(name, cls) {
   return box;
 }
 let lastShopP = null;
+// SV-176: pick the likeliest counter word for a (shop, item) pair so the Order button can fire with one click.
+// Hub COUNTERS: forge (weapons), armoury (armour, no item word), brew (potions), repair (mend any gear), oil.
+// The engine (hub_actions.gd COUNTERS) is the authority; this is only a sensible default.
+function inferCounterForShop(shopName, itemName) {
+  const s = String(shopName || "").toLowerCase();
+  const i = String(itemName || "").toLowerCase();
+  const potionRe = /potion|elixir|tonic|draught|phial|vial|cordial|flask|dram|tea|cup|pour|water|wine|mead|ale|brew/;
+  const oilRe = /oil|whetstone|wick|wax|tallow|candle|lantern|lamp/;
+  if (/smith|forge|blacksmith|weapon/.test(s)) { if (/mend|repair|broken|cracked/.test(i)) return "repair"; return "forge"; }
+  if (/armou?r/.test(s)) return "armoury";
+  if (/apothec|alche|herbal/.test(s)) return "brew";
+  if (/mend|repair/.test(s)) return "repair";
+  if (/chandler/.test(s)) return "oil";
+  if (/general|good|trader|stall|market|shop/.test(s)) {
+    if (potionRe.test(i)) return "brew";
+    if (oilRe.test(i)) return "oil";
+    return "brew";
+  }
+  if (potionRe.test(i)) return "brew";
+  if (oilRe.test(i)) return "oil";
+  return "forge";
+}
 // H32 pass 4: a stock item as a CARD (picture, name, category pill, price) with a hover/focus PREVIEW that
 // reveals more without a click - the way Twitch previews a stream. The preview is an overlay INSIDE the card's
 // fixed box, so nothing reflows. Every string goes through el()/textContent; the picture is itemPic() (a
@@ -5258,6 +5280,38 @@ function shopCard(g, passing, shopName) {
   const price = el("span", "gcost");
   price.append(icon("coin"), document.createTextNode(" " + cost));
   foot.append(price);
+  // SV-176: Order button, visible on every real shop item. Fires the hub `buy` kind with an inferred counter.
+  if (!passing && shopName) {
+    const orderBtn = el("button", "gc-order");
+    orderBtn.type = "button";
+    orderBtn.textContent = "Order";
+    orderBtn.title = "Send a buy request to the town (counter picked from the shop name)";
+    const fireOrder = (ev) => {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (orderBtn.disabled) return;
+      const ctr = inferCounterForShop(shopName, nm);
+      const ok = (typeof shopQueueBuy === "function" && shopQueueBuy) ? shopQueueBuy(ctr, nm) : false;
+      if (ok) {
+        orderBtn.disabled = true;
+        orderBtn.textContent = "Ordered - " + ctr;
+        setTimeout(() => { if (orderBtn && orderBtn.isConnected) { orderBtn.disabled = false; orderBtn.textContent = "Order"; } }, 2600);
+      } else {
+        const rs = document.getElementById("roomStatus");
+        if (rs) { rs.textContent = "Sign in on the Room tab first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        orderBtn.textContent = "Sign in first";
+        setTimeout(() => { if (orderBtn && orderBtn.isConnected) orderBtn.textContent = "Order"; }, 2600);
+      }
+    };
+    orderBtn.addEventListener("click", fireOrder);
+    foot.append(orderBtn);
+    // Clicking anywhere on the card (except a button) also orders.
+    li.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (t && t.closest && t.closest("button")) return;
+      fireOrder(ev);
+    });
+    li.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fireOrder(ev); } });
+  }
   li.append(foot);
   const peek = el("span", "gc-peek");
   peek.append(itemPic(nm, "big"));
@@ -5415,6 +5469,9 @@ let errandQueueAccept = null;
 // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
 let hubRallyJoin = null;
 let hubRallyLeave = null;
+// SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
+// Returns false at once (no network) when the viewer has no hub session or the desk is not open.
+let shopQueueBuy = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -7389,6 +7446,14 @@ function finderOpen(r) {
       if (ok) satSay(ACT_KINDS.wear && typeof ACT_KINDS.wear.queued === "string" ? cleanName(ACT_KINDS.wear.queued).trim().slice(0, 120) : "Wear request filed.", "ok");
       else satSay(clean(stat.textContent, 160) || "The inn did not take that request.", "warn");
     });
+    return true;
+  };
+  // SV-176: Shops-tab Order button files a `buy` REQUEST with the picked counter.
+  // The engine still validates COUNTERS and the item name; this only files the choice.
+  shopQueueBuy = (counter, item) => {
+    if (!session || desk !== "open" || !item || !counter) return false;
+    const a = ACTIONS.find((x) => x.kind === "buy"); if (!a) return false;
+    send(a, { counter: counter, item: item });
     return true;
   };
   // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:

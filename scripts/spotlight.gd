@@ -551,7 +551,7 @@ func _make_pane(k: String) -> Dictionary:
 		# FPS (the desktop is chasing stutter): the small panes skip omni/spot shadows,
 		# take coarser LODs and see 150 m, not the whole valley
 		vp.positional_shadow_atlas_size = 0
-		vp.mesh_lod_threshold = 4.0
+		vp.mesh_lod_threshold = 8.0   # T6: coarser LODs on small panes — 4.0 kept distant bodies detailed at no visible gain
 	svc.add_child(vp)
 	var cam := Camera3D.new()
 	cam.fov = 50.0

@@ -1,0 +1,30 @@
+[ECO-DIAG] DAY_SECONDS=1200.0  clock_init=0.3  time_scale=1.0
+Project FPS: 12 (83.33 mspf)
+Project FPS: 27 (37.03 mspf)
+Project FPS: 27 (37.03 mspf)
+[ECO-DIAG] 99 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1206.5; time_scale=1.0)
+[PROF] _process=37.7ms  _physics=37.8ms  draw_calls=3707  prims=2365101  vram=2794.3MiB  nodes=27126
+Project FPS: 26 (38.46 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 162 _process calls over 5.07s real; clock +0.0042 (observed DAY_SECONDS=1214.3; time_scale=1.0)
+[PROF] _process=21.1ms  _physics=28.1ms  draw_calls=3636  prims=2362688  vram=2794.4MiB  nodes=27143
+Project FPS: 26 (38.46 mspf)
+Project FPS: 36 (27.77 mspf)
+Project FPS: 38 (26.31 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 36 (27.77 mspf)
+[ECO-DIAG] 176 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1186.2; time_scale=1.0)
+[PROF] _process=34.7ms  _physics=28.9ms  draw_calls=5065  prims=2271173  vram=2795.8MiB  nodes=27152
+Project FPS: 36 (27.77 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+[ECO-DIAG] 167 _process calls over 5.12s real; clock +0.0041 (observed DAY_SECONDS=1243.8; time_scale=1.0)
+[PROF] _process=24.3ms  _physics=25.0ms  draw_calls=5709  prims=2411364  vram=2794.4MiB  nodes=27153
+Project FPS: 27 (37.03 mspf)
+Project FPS: 25 (40.00 mspf)
+Project FPS: 32 (31.25 mspf)

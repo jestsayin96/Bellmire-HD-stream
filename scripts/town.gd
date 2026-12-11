@@ -565,12 +565,17 @@ var people: Array[Townsfolk] = []
 var _market_pos := Vector3.ZERO
 
 func _ready() -> void:
-    # SV-176 e13: warm the resource cache for every Bestiary monster +
-    # weapon .glb at boot. e12 cut floor-build stalls to 30-170 ms warm
-    # but cold loads of new monster types still hit 500-1000 ms on first
-    # appearance. Preloading here pays the ~2-5 s cost once at boot so
-    # mid-game Monster._ready load() calls return instantly from cache.
-    Bestiary.preload_all()
+    # SV-176 e13 / e14: warm the resource cache AND prime Godot's
+    # material / shader / texture pipeline for every Bestiary monster
+    # at boot by instantiating a throwaway copy of each .glb once.
+    # e13's load()-only version wasn't enough - per-type instantiate
+    # cost still showed up on the hot path at ~500-1000 ms per new
+    # monster type. e14 passes `self` so Bestiary can briefly add each
+    # throwaway to the tree, which forces _ready on child nodes and
+    # triggers Godot's full prep chain. Costs ~3-8 s at boot, zero net
+    # nodes after (every throwaway is queue_free'd inside the call),
+    # mid-game Monster.new's _ready chain is warm at every layer.
+    Bestiary.preload_all(self)
     _settler = _TownSettler.new()           # D91c: after every walker's physics step
     _settler.t = self
     _settler.process_physics_priority = 1000

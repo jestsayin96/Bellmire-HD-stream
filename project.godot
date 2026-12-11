@@ -43,15 +43,28 @@ anti_aliasing/quality/use_taa=false
 anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/msaa_2d=0
 anti_aliasing/quality/use_debanding=false
+; SV-171 r4: kill DisplayServer vsync too (prior setting was the wrong knob -
+; rendering_device/vsync/vsync_mode=0 does nothing when display/window vsync
+; is still default Enabled; log confirmed "Requested V-Sync mode: Enabled"
+; giving stepdown artifacts of 60/30/20 FPS). This exposes true FPS ceiling.
 rendering_device/vsync/vsync_mode=0
 scaling_3d/mode=1
 scaling_3d/scale=0.6
 scaling_3d/fsr_sharpness=0.2
 lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
-lights_and_shadows/positional_shadow/atlas_size=1024
+; SV-171 r4: fully disable positional shadows (dungeon spot lights were
+; shadow-casting; the single remaining shadow caster in town is the sun,
+; which SV-171 r4 also disables in town.gd:1244). atlas_size=0 is the kill switch.
+lights_and_shadows/positional_shadow/atlas_size=0
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
 mesh_lod/lod_change/threshold_pixels=4.0
+
+[display]
+
+; SV-171 r4: the REAL vsync knob. Prior "rendering_device/vsync/vsync_mode=0"
+; was ignored - Godot uses DisplayServer vsync, which defaults to Enabled.
+window/vsync/vsync_mode=0
 
 [rendering.environment]
 

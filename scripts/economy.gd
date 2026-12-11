@@ -104,6 +104,19 @@ var renown := 0
 var day := 1
 var clock := 0.30                # 0..1 through the day; start at dawn (old sim)
 
+# SV-171 FPS/time sprint diagnostic — prints runtime DAY_SECONDS + clock
+# advancement rate so we can see whether (a) a stale .godot/ cache is
+# serving pre-SV-169 bytecode, or (b) _process is being called multiple
+# times per frame, or (c) Engine.time_scale is not 1.0 at launch. Remove
+# the _diag_* vars and the _ready / _process diagnostic block once the
+# time bug is resolved.
+var _diag_elapsed := 0.0
+var _diag_frames := 0
+var _diag_clock_start := -1.0
+
+func _ready() -> void:
+    print("[ECO-DIAG] DAY_SECONDS=", DAY_SECONDS, "  clock_init=", clock, "  time_scale=", Engine.time_scale)
+
 func hour() -> float:
     return clock * 24.0
 
@@ -325,6 +338,21 @@ func _produce(role: String) -> void:
 func _process(delta: float) -> void:
     if town == null:
         return
+    # SV-171 FPS/time sprint diagnostic: observe actual clock advance rate
+    if _diag_clock_start < 0.0:
+        _diag_clock_start = clock
+    _diag_frames += 1
+    _diag_elapsed += delta
+    if _diag_elapsed >= 5.0:
+        var dc: float = clock - _diag_clock_start
+        var eff_ds: float = (_diag_elapsed / dc) if dc > 0.0 else -1.0
+        print("[ECO-DIAG] ", _diag_frames, " _process calls over ",
+              snapped(_diag_elapsed, 0.01), "s real; clock +",
+              snapped(dc, 0.0001), " (observed DAY_SECONDS=",
+              snapped(eff_ds, 0.1), "; time_scale=", Engine.time_scale, ")")
+        _diag_elapsed = 0.0
+        _diag_frames = 0
+        _diag_clock_start = clock
     var any := false
     for p in town.get("people"):
         if not is_instance_valid(p):

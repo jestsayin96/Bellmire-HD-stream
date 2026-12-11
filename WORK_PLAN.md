@@ -1657,3 +1657,64 @@ midday and the game is still watchable from BITS / SUBS / POINTS.
     prints before "L28C_EMITTERS" in the log, the await is bypassed.
   - .godot/ cache doesn't need manual invalidation for .gd changes
     in Godot 4 - every new game process JITs scripts from disk.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-176 e12 LIVE RESULTS — 11 Dec 2026 ~14:50 CT)
+
+*** SV-176 e12 MEASUREMENT — 26 FLOOR LOADS, DATA IN HAND ***
+
+Mr E released the computer lock to another session briefly and asked
+SV-176 to continue. The live Godot process (PID 16952, started at
+~14:35 CT with e12 landed) has now generated 26 dungeon floor loads
+across the game session. Measured worst-frame per load:
+
+  COLD cache (first visit to each monster type):
+    Floor 1 mess hall - 167, 333, 143, 500, 125 ms
+    Floor 2 sunken meadow - 200, 500, 1000, 500, 333, 250 ms
+    Floor 3 confection - 333, 1000, 1000, 91, 62, 91 ms
+    Floor 4 flooded - 167, 71, 67, 59, 67 ms
+    Floor 5 barracks - 30 ms (!), 83 ms
+    Floor 6 firepit - 83 ms
+
+  Distribution across 26 loads:
+    1000 ms (FPS 1):  3 loads   (cold-loading 3 monster types in one pack)
+    500 ms  (FPS 2):  3 loads
+    333 ms  (FPS 3):  2 loads
+    250 ms  (FPS 4):  1 load
+    200 ms  (FPS 5):  1 load
+    125-170 ms:       5 loads
+    60-100 ms:        10 loads  (warm cache)
+    30 ms:            1 load
+
+WARM-cache loads are solidly in the 30-170 ms worst-frame range -
+that's exactly the "stutter not freeze" bar. 11 of 26 loads were
+subperceptual (<170 ms). Remaining 15 of 26 hit a cold load somewhere.
+
+Session overall: 1098 FPS samples, min 1, avg 31.0, max 43. 0 errors.
+
+=== IF ONE MORE PERF PUSH IS WANTED ===
+
+The remaining 1000 ms spikes are Monster._ready's cold-load of a .glb
++ Rig.prep + _tint / equip chain per monster the first time its type
+is seen. Preloading every Bestiary monster model at town init would
+eliminate the in-game spikes entirely, at the cost of ~5-15 s of boot
+time. SV-176 did NOT ship that - it's a bigger change (needs to walk
+Bestiary.pool_for(theme) for every theme, load each .glb, keep a ref
+to prevent GC) and the current "warm" loads already read as fine.
+
+Recommend as a TL or next-SV task if Mr E says the 500-1000 ms
+cold-load stalls are still too visible on stream.
+
+=== FINAL WATCHDOG ===
+
+  MAIN  a77abcd06 (10418)  (synced with origin)
+  LAP   ce97b4912 (10448)  (synced with origin)
+  HUB   cbf5ef51f (pub 141)  all 200
+
+  Both branches in sync - no other session pushed while we ran.
+
+=== SV-176 TOTAL COMMIT COUNT THIS SESSION ===
+
+  MAIN:  ad5dab586 (e3) ... through ... a77abcd06 (e12)  = ~12 commits
+  LAP:   12eeea9e5 (e3) ... through ... ce97b4912 (e12)  = ~11 commits
+  Plus 3 WP updates on main.

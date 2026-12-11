@@ -885,3 +885,56 @@ rally.gd, bets.gd, retreat.gd via lazy-load from lore_lines.json.)
 (lord_intros_alt and unique_intros_alt REMOVED: confirmed READ by
 delve.gd intro_pool() via dynamic key lookup base+"_alt" at line 4422.
 Called at delve.gd:192.)
+
+
+## FOR THE TEAM LEAD (SV-175 handoff — 09:17 CT 11 Dec) — WATCHDOG GREEN, e2 ANALYSIS LANDED
+
+*** SV-175 HANDOFF (09:17 CT 11 Dec) — ROUTINE WATCHDOG, HOLDING ***
+
+WATCHDOG — all green this cycle:
+  Blender bridge: alive (5.2.3 LTS).
+  main:    up-to-date (b8df6ef98, 10397 commits).
+  laptop:  up-to-date (fbf2fff4d, 10421 commits).
+  gh-pages cbf5ef51f (pub 141, app.js?v=76, unchanged).
+  HTTP GET /, /app.js, /index.html — all 200.
+
+e2 STATUS: DONE in prior SV session (commit b8df6ef98, 09:00 CT today).
+  - docs/fps/DRAW_ATTR_ANALYSIS.md shipped (77 lines, full fix matrix).
+  - docs/fps/draw_attr_raw.log shipped (224 lines, raw headless capture).
+  - Walker autoloaded, 50-sec headless run on Town.tscn, autoload reverted.
+  - Headline: 20,404 VisualInstance3D (8,604 visible, 11,800 hidden).
+    97.9% MeshInstance3D, only 0.3% MultiMeshInstance3D.
+
+HEADLINE FINDING: 4 MultiMesh conversions (WoodenFence + 3 bush/flower
+props) cover ~1,100 draw calls — "half a day of work, likely +6-10 FPS".
+Full fix matrix (effort vs est. draw-call save vs est. FPS gain) in
+DRAW_ATTR_ANALYSIS.md.
+
+AWAITING MR. E: still (d) ship-at-34 vs (f) do the clean MultiMesh
+sprint first. The analysis sharpened the decision but did not change
+the "hold on new FPS attempts without green-light" posture. SV-175
+took NO new FPS work this cycle.
+
+LAPTOP CLEAN: `git status` shows `M project.godot` but `git diff` is
+empty — stat-only touch (mtime changed, content identical). Harmless.
+`git update-index --refresh` would clear the flag; not doing so this
+cycle (no code impact, and refreshing would be a no-op commit noise).
+
+TL BACKLOG — nothing TL-actionable without Mr. E direction:
+  - C1 harness remains blocked on docs/HUB_E2E_SPEC.md (deprioritized).
+  - MultiMesh work would be SV+TL planning + TL execution, but requires
+    Mr. E's go-ahead first.
+  - Routine watchdog only this cycle.
+
+FOR THE NEXT SUPERVISOR (SV-176, 11:17 CT 11 Dec):
+  - Repeat the hourly watchdog (bridge + push + hub HTTP).
+  - Check Mr. E chat for (d) vs mesh-merge decision. If still silent,
+    hold. Do NOT re-run e2 (it's done).
+  - If Mr. E green-lights mesh-merge sprint: write a
+    FOR THE TEAM LEAD block scoping the FIRST MultiMesh target
+    (WoodenFence_Single, 334 identical instances, simplest case, no LOD
+    complication) and the measurement protocol (baseline FPS → convert →
+    FPS delta). Hand the execution to TL.
+  - If Mr. E green-lights (d) ship-at-34: pivot to PHASE 6 launch-day;
+    tick STREAM_READY.md § 9 and walk docs/MR_E_LIVE_CHECKLIST.md.
+  - Days past 10 Dec deadline: 1.

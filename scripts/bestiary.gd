@@ -873,3 +873,50 @@ static func voice_of(d: Dictionary) -> String:
         if words.contains(String(pair[0])):
             return String(pair[1])
     return String(FAMILY_VOICE.get(String(d.get("family", "")), ""))
+
+## SV-176 e13: preload every monster / weapon .glb path once at boot
+## so Monster._ready's load() hits the resource cache instead of paying
+## a 300-1000 ms cold-load the first time each type appears in a floor
+## load. Godot caches PackedScene by path, so calling load() here just
+## warms that cache; subsequent load() calls return the cached ref.
+## Idempotent via _preloaded flag; no-op after the first call per run.
+## Costs ~2-5 s at town boot; eliminates mid-game cold-load stalls.
+static var _preloaded := false
+
+static func preload_all() -> void:
+    if _preloaded:
+        return
+    _preloaded = true
+    var paths: Dictionary = {}
+    for key in TYPES:
+        var v: Dictionary = TYPES[key]
+        for pk in ["path", "hand", "off"]:
+            var p: String = String(v.get(pk, ""))
+            if p != "":
+                paths[p] = true
+        if v.has("paths"):
+            for p2 in (v["paths"] as Array):
+                paths[String(p2)] = true
+    for key in BOSS_DEFS:
+        var v2: Dictionary = BOSS_DEFS[key]
+        for pk in ["hand", "off"]:
+            var p: String = String(v2.get(pk, ""))
+            if p != "":
+                paths[p] = true
+    for key in UNIQUES:
+        var v3: Dictionary = UNIQUES[key]
+        for pk in ["hand", "off"]:
+            var p: String = String(v3.get(pk, ""))
+            if p != "":
+                paths[p] = true
+    # Imp / puglin graft their animations from the Universal Animation
+    # Library at Monster._graft_ual time; preload the libs too.
+    paths["res://assets/monsters/UAL1.glb"] = true
+    paths["res://assets/monsters/UAL2.glb"] = true
+    var n := 0
+    for p in paths:
+        var sp: String = String(p)
+        if ResourceLoader.exists(sp):
+            load(sp)
+            n += 1
+    print("[BESTIARY] preloaded %d monster/weapon resources" % n)

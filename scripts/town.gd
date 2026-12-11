@@ -2498,6 +2498,18 @@ func _dress_greens() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 909
     var flowers := ["Flower_3_Group", "Flower_4_Group"]
+    # SV-176 e2: collect flower transforms per type and lay them as one
+    # MultiMesh per type after the main loop; each flower was a separate
+    # draw call before (Flower_3_Group ~196 + Flower_4_Group ~215 = ~411
+    # instances, ~409 draw calls recoverable per SV-175 attribution).
+    # Flowers DO NOT register a collision/navmesh footprint - _solid_of
+    # early-returns on box.size.y * sc < 0.35 when the mesh isn't a Bush,
+    # so moving them off the scene tree into a MultiMesh does not touch
+    # physics or navigation. Trees and bushes stay as individual Node3Ds
+    # so their _solid_of footprints keep carving the navmesh.
+    var flower_xf: Dictionary = {}
+    for fk in flowers:
+        flower_xf[fk] = ([] as Array[Transform3D])
     var lane_end := Hex.pos(Hex.COLS - 2, int(Hex.ROWS / 2))
     var greened := 0
     for cell in district_of:
@@ -2528,13 +2540,51 @@ func _dress_greens() -> void:
             else:
                 nm = flowers[rng.randi() % flowers.size()]
             var sc := rng.randf_range(0.85, 1.3) if is_tree else rng.randf_range(0.6, 1.0)
-            if bool(_spawn(NATURE, nm, tp, rng.randf_range(0.0, TAU), sc)):
+            var yaw := rng.randf_range(0.0, TAU)
+            if nm.begins_with("Flower_"):
+                # SV-176 e2: batched below as a MultiMesh instead of
+                # spawning one Node3D per flower (same yaw/scale ranges
+                # the old _spawn path used; height_at matches the lift
+                # _spawn applied inside the instantiated node).
+                var g := height_at(tp.x, tp.z)
+                var b := Basis(Vector3.UP, yaw).scaled(Vector3(sc, sc, sc))
+                (flower_xf[nm] as Array[Transform3D]).append(
+                    Transform3D(b, Vector3(tp.x, g, tp.z)))
+                _nature_made += 1
+                greened += 1
+                # flower beds are walked over - no _objs entry, matching
+                # the pre-SV-176 branch (that only appended for trees/Bush*).
+                continue
+            if bool(_spawn(NATURE, nm, tp, yaw, sc)):
                 _nature_made += 1
                 greened += 1
                 # trees and bushes block the navmesh; flower beds are walked over
                 if is_tree or nm.begins_with("Bush"):
                     _objs.append([tp, rad])
-    print("D27_GREENS placed %d flora on the grass islands" % greened)
+    # SV-176 e2: one MultiMeshInstance3D per flower type (~411 instances
+    # -> 2 draw calls, ~409 recoverable). cast_shadow OFF + 260 m
+    # visibility range mirror _meadow() so camera cost stays bounded.
+    var mm_total := 0
+    for fk in flowers:
+        var xs: Array[Transform3D] = flower_xf[fk]
+        if xs.is_empty():
+            continue
+        var mesh := _mesh_of(NATURE + String(fk) + ".gltf")
+        if mesh == null:
+            continue
+        var mm := MultiMesh.new()
+        mm.transform_format = MultiMesh.TRANSFORM_3D
+        mm.mesh = mesh
+        mm.instance_count = xs.size()
+        for i in range(xs.size()):
+            mm.set_instance_transform(i, xs[i])
+        var mmi := MultiMeshInstance3D.new()
+        mmi.multimesh = mm
+        mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        mmi.visibility_range_end = 260.0
+        add_child(mmi)
+        mm_total += xs.size()
+    print("D27_GREENS placed %d flora on the grass islands (SV-176 e2: %d flowers on 2 MMs)" % [greened, mm_total])
 
 ## The spine is carried out to the wall later, so nothing may stand on that
 ## line - a house had been built right across the inside of the west gate.

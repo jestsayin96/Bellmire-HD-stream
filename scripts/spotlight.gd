@@ -101,71 +101,6 @@ func setup(t: Node3D) -> void:
 		(ch as ChatCmd).spot = func(uid: String, lane: String, secs: float, why: String) -> String: return put(uid, lane, secs, why)
 	UiTheme.watch(self)
 	_relayout(true)
-	# SV-176 e19: fake-patron test harness. Mr E can't fire real bits
-	# (own account rule), and the subs pane needs a visible rotation to
-	# tune against. Pick 2 alive heroes 20 s after boot and seed them
-	# into _subs_seen (auto-rotation handled by _subs_pick) + _paid_last
-	# for bits / points (both panes "rest" on the last redeemer). A 15 s
-	# timer then alternates the bits + points assignment so the panes
-	# visibly swap subject. Flip FAKE_PATRONS_ON to false to turn off.
-	if FAKE_PATRONS_ON:
-		_fake_seed_t = Timer.new()
-		_fake_seed_t.wait_time = FAKE_PATRONS_START_S
-		_fake_seed_t.one_shot = true
-		_fake_seed_t.timeout.connect(_fake_patrons_begin)
-		add_child(_fake_seed_t)
-		_fake_seed_t.start()
-
-const FAKE_PATRONS_ON := true
-const FAKE_PATRONS_START_S := 20.0        # delay after boot so heroes exist
-const FAKE_PATRONS_CYCLE_S := 15.0        # bits/points swap cadence
-var _fake_seed_t: Timer = null
-var _fake_cycle_t: Timer = null
-var _fake_uids: Array = []
-var _fake_i := 0
-
-func _fake_patrons_begin() -> void:
-	_fake_patrons_pick()
-	_fake_cycle_t = Timer.new()
-	_fake_cycle_t.wait_time = FAKE_PATRONS_CYCLE_S
-	_fake_cycle_t.one_shot = false
-	_fake_cycle_t.timeout.connect(_fake_patrons_tick)
-	add_child(_fake_cycle_t)
-	_fake_cycle_t.start()
-
-func _fake_patrons_pick() -> void:
-	var r = town.get("roster") if town else null
-	if r == null:
-		return
-	var alive: Array = []
-	for uid in r.heroes:
-		if r.is_alive(uid):
-			alive.append(String(uid))
-		if alive.size() >= 2:
-			break
-	if alive.size() < 2:
-		# retry in 10 s if the roster is still warming up
-		var retry := Timer.new()
-		retry.wait_time = 10.0
-		retry.one_shot = true
-		retry.timeout.connect(_fake_patrons_pick)
-		add_child(retry)
-		retry.start()
-		return
-	_fake_uids = alive
-	for uid in alive:
-		_subs_note(uid)
-	_paid_last["bits"] = alive[0]
-	_paid_last["points"] = alive[1]
-	print("[SV176-DEV] fake patrons seeded: subs=%s  bits=%s  points=%s" % [alive, alive[0], alive[1]])
-
-func _fake_patrons_tick() -> void:
-	if _fake_uids.size() < 2:
-		return
-	_fake_i = (_fake_i + 1) % _fake_uids.size()
-	# alternate the bits + points "last redeemer" so both panes swap subject
-	_paid_last["bits"] = _fake_uids[_fake_i]
-	_paid_last["points"] = _fake_uids[(_fake_i + 1) % _fake_uids.size()]
 
 func restyle() -> void:
 	for k in _panes:
@@ -468,14 +403,18 @@ func _amb_pick(l: String) -> void:
 				c.append([2.0, hs[uid]])
 	var folk := town.find_children("*", "Townsfolk", false, false)
 	folk.shuffle()
-	for f in folk.slice(0, 12):
+	# SV-176 e20: draw from a wider sample of townspeople and weight them
+	# higher so the ambient pane lands on a named villager by default,
+	# not on livestock. Was 12 / [1.5] - now 24 / [3.0].
+	for f in folk.slice(0, 24):
 		if (f as Node3D).is_visible_in_tree():
-			c.append([1.5, f])
-	var am = town.get("animals")
-	if am is Array:
-		for a2 in am:
-			if a2 is Node3D and is_instance_valid(a2) and (a2 as Node3D).is_visible_in_tree():
-				c.append([0.35, a2])   # L38: livestock is scenery, not a story - last resort
+			c.append([3.0, f])
+	# SV-176 e20: livestock REMOVED from the ambient pool per Mr E. The
+	# low weight (0.35) still occasionally won when few townsfolk were
+	# in view, and the subs / channel-points panes kept settling on
+	# cattle. The pool now holds delvers, anglers, heroes, townsfolk
+	# only; if everything else is empty, the pane holds its last subject
+	# via A.get("node") rather than cutting to scenery.
 	# L38: skip what another pane already shows - and anything standing within AMB_APART of
 	# it. Excluding only the exact NODE put two lanes on the same stretch of river in the
 	# first pass; the viewer reads that as one shot shown twice.

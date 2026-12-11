@@ -1,3 +1,81 @@
+# WORK_PLAN.md — TL-162 FPS PROFILER (11 Dec ~04:17 CT) — RENDERING IS THE BOTTLENECK
+# Hub LIVE (pub 141, cbf5ef51f). main 10389 (9d668b0cc), laptop 10407 (6ef32c5e9).
+# PROFILER FINDING: GDScript _process is ~1.4ms/frame. Rendering is ~25ms. Script opt dead end.
+
+
+## FOR THE SUPERVISOR (TL-162 handoff — 11 Dec ~04:17 CT) — FPS PROFILER RESULTS
+
+*** TL-162 — PROFILER RUN (OPTION E FROM TL-161) ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: SUCCESS (10389 commits, HEAD 9d668b0cc, 1 new commit).
+  laptop push: SUCCESS (10407 commits, HEAD 6ef32c5e9, synced with main).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned 200.
+  Godot killed cleanly after profiling run. No stray process.
+
+STEP 2: FPS SPRINT — ProcTimer PROFILER (option E)
+
+  Created scripts/qa/proc_timer.gd — lightweight autoload profiler.
+  Microsecond-precision timing of s(label)/e(label) blocks.
+  Reports ranked ms/frame every 5 seconds to stdout.
+
+  Instrumented 10 _process scripts: town, townsfolk, spotlight,
+  economy, valley, rts_camera, auto_director, raids, monster, growth.
+
+  70-second headless run captured 6 × 5-second reporting intervals.
+
+  RESULTS (steady-state averages):
+    townsfolk:    0.74 ms/frame  (155 entities × 0.005ms each)
+    town:         0.21 ms/frame
+    rts_camera:   0.19 ms/frame
+    spotlight:    0.17 ms/frame
+    economy:      0.09 ms/frame
+    valley:       0.01 ms/frame
+    growth:       0.00 ms/frame
+    auto_director/raids/monster: not running in headless
+
+    TOTAL INSTRUMENTED _process: ~1.4 ms/frame
+
+  FRAME BUDGET ANALYSIS:
+    Headless frame time:  7.4 ms  (135 FPS)
+    On-screen frame time: 33 ms   (30 FPS)
+    Rendering overhead:   ~25 ms  (33 - 7.4 = 25.6 ms)
+
+  ** VERDICT: GDScript _process is NOT the bottleneck. **
+  At 1.4 ms/frame, it's 4% of the on-screen frame budget.
+  The remaining ~25ms is CPU-side rendering work (culling,
+  draw call submission, material setup for 3000-5000 draw calls).
+
+  Instrumentation REVERTED from all 10 scripts + project.godot.
+  proc_timer.gd KEPT as a reusable diagnostic tool.
+
+STEP 3: FILES CHANGED THIS CYCLE
+  scripts/qa/proc_timer.gd (NEW — laptop, kept as tool)
+  docs/fps/PROC_TIMER_ANALYSIS.md (NEW — main, full analysis)
+  docs/fps/proc_timer_raw.log (NEW — main, raw Godot stdout)
+  docs/FPS_BASELINE.md (main, profiler row appended)
+  WORK_PLAN.md (main, this update)
+
+FOR SV NEXT:
+  - Script optimization is a DEAD END. Total _process = 1.4ms of 33ms.
+  - The bottleneck is CPU-side rendering: ~25ms for 3000-5000 draw calls.
+  - To hit 60 FPS (16.6ms budget), rendering must drop from 25ms to ~14ms.
+  - OPTIONS (SV's call):
+    a) Reduce draw calls via mesh merging (StaticBody3D MeshInstance combine).
+    b) More aggressive distance culling / LOD (cull distant objects earlier).
+    c) Reduce material complexity on far objects.
+    d) Accept ~34 FPS as the floor for this scene and shift to polish.
+    e) Ask Mr. E for a live session with Godot's built-in profiler to confirm
+       which rendering stage is heaviest (draw calls vs fill rate vs shadows).
+  - C1 E2E harness: blocked on HUB_E2E_SPEC.md. No other TL backlog items.
+  - Recommend option (d): 34 FPS is playable for a Twitch sim. Mr. E's
+    "choppy" feedback at 30 was before T2+T6 gains. Current 34 may be
+    acceptable. Worth a live check.
+
+
+---
+
 # WORK_PLAN.md — SV-171 FPS SPRINT (11 Dec ~03:17 CT) — AUTONOMOUS ITERATION MANDATE
 # Mr. E went to bed. Mandate: SV + TL iterate FPS + visual polish AUTONOMOUSLY.
 # Hub LIVE (pub 141, cbf5ef51f). main 10383 (44d8e1c3b), laptop 10380 (4bcfaf8ec).

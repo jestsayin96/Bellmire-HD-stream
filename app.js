@@ -5267,6 +5267,8 @@ function inferCounterForShop(shopName, itemName) {
 // whitelist lookup, never a snapshot URL); rarity picks a page-owned frame class via SHOP_RARITY.
 function shopCard(g, passing, shopName) {
   const li = el("li", "gcard" + (passing ? " passing" : ""));
+  // SV-177: per-card counter override. "" means auto-infer; the peek <select> sets it.
+  let chosenCounter = "";
   const rc = rarityClass(g && g.rarity);
   if (rc) li.classList.add(rc);
   const nm = g && g.name != null && String(g.name).trim() ? ctrlStrip(g.name).slice(0, 60) : "(unnamed)";
@@ -5289,7 +5291,7 @@ function shopCard(g, passing, shopName) {
     const fireOrder = (ev) => {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       if (orderBtn.disabled) return;
-      const ctr = inferCounterForShop(shopName, nm);
+      const ctr = chosenCounter || inferCounterForShop(shopName, nm);
       const ok = (typeof shopQueueBuy === "function" && shopQueueBuy) ? shopQueueBuy(ctr, nm) : false;
       if (ok) {
         orderBtn.disabled = true;
@@ -5320,6 +5322,35 @@ function shopCard(g, passing, shopName) {
   if (rar) peek.append(el("span", "gc-pline", cap(rar) + (rc ? "" : "")));
   if (passing) peek.append(el("span", "gc-pline", "Passing through with the caravan"));
   else if (shopName) peek.append(el("span", "gc-pline", "At " + ctrlStrip(shopName).slice(0, 40)));
+  // SV-177: per-card counter override lives in the peek overlay (visible on hover/focus). Keyboard + mouse both work.
+  if (!passing && shopName) {
+    const _COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
+    const _inferred = inferCounterForShop(shopName, nm);
+    const row = el("label", "gc-cctr-row");
+    row.append(document.createTextNode("Counter:\u00a0"));
+    const sel = document.createElement("select");
+    sel.className = "gc-cctr";
+    sel.title = "Override which counter handles this buy (default is picked from the shop and item name).";
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "";
+    autoOpt.textContent = "auto \u00b7 " + _inferred;
+    sel.append(autoOpt);
+    for (const c of _COUNTERS) {
+      const o = document.createElement("option");
+      o.value = c;
+      o.textContent = cap(c);
+      sel.append(o);
+    }
+    sel.addEventListener("click", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("mousedown", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("keydown", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("change", (ev) => {
+      ev.stopPropagation();
+      chosenCounter = String(sel.value || "");
+    });
+    row.append(sel);
+    peek.append(row);
+  }
   li.append(peek);
   return li;
 }

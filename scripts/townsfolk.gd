@@ -163,6 +163,7 @@ var _lod_acc := 0.0
 ## body walking faces the way it goes, so it never walks backwards in a walk
 var _gp := Vector3.INF
 var _vs := 0.0
+var _phys_n := 0        # T3 FPS: frame counter for rate-limited off_wagons check
 ## D42: footstep sounds - one step per stride of real travel, surface-aware.
 static var foot_sfx := true
 var _stride := 0.0
@@ -1008,12 +1009,15 @@ func _tow_pose_at(o: Vector3, yaw: float) -> Vector3:
 
 func _physics_process(delta: float) -> void:
     # D16c: a wagon is not in the navmesh - one rolling into someone (walking
-    # or stood still) shoves them aside; never a foot inside a wagon. Every
-    # frame, before the LOD skip: a far body must not lag inside one either.
+    # or stood still) shoves them aside; never a foot inside a wagon.
+    # T3 FPS: stationary folk (_vs < 0.01) skip the per-frame shove query;
+    # a 10-tick fallback catches the rare parked-on-top edge case.
     if town != null and not inside and visible and town.has_method("off_wagons"):
-        var wq: Vector3 = town.call("off_wagons", global_position, self)
-        if wq != global_position:
-            global_position = town.call("keep_walkable", wq)
+        if _vs >= 0.01 or _phys_n % 10 == 0:
+            var wq: Vector3 = town.call("off_wagons", global_position, self)
+            if wq != global_position:
+                global_position = town.call("keep_walkable", wq)
+    _phys_n += 1
     if lod == 1 and _anim and visible:
         _anim.advance(delta)            # D50: the 60-120 m band poses every tick (smooth)
     if lod > 0:

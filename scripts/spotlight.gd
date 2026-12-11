@@ -61,17 +61,25 @@ var _paid_last := {"bits": "", "points": ""}   # Mr. E: bits/points panes rest o
 static func bits_seconds(n: int) -> float:
 	return 30.0 if n >= 100 else (20.0 if n >= 50 else 15.0)
 
-## the town's spotlight node (made on first use)
+## the town's spotlight node (made on first use). Shares the "_hud_spot"
+## metadata cache with HudDock.spot() so repeat lookups skip the get_children()
+## walk on Town. The Spotlight itself is persistent (never queue_free'd in this
+## codebase) so the cache is stable; is_instance_valid() guards the rare case.
 static func of(t: Node) -> Spotlight:
 	if t == null:
 		return null
+	var cached = t.get_meta("_hud_spot", null)
+	if cached is Spotlight and is_instance_valid(cached):
+		return cached
 	for c in t.get_children():
 		if c is Spotlight:
+			t.set_meta("_hud_spot", c)
 			return c
 	var s := Spotlight.new()
 	s.name = "Spotlight"
 	t.add_child(s)
 	s.setup(t)
+	t.set_meta("_hud_spot", s)
 	return s
 
 ## the API: put a hero in a lane for some seconds (queued if the lane is busy)

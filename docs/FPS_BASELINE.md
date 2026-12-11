@@ -13,6 +13,7 @@ Lower-is-better: `_process ms`, `_physics ms`.
 | SV-171 r6 (Mr.E) | ad8a90706 | ~38-40 | 45 | 28 | 30 | 20 | physics_ticks 30→20 (REGRESSED anim smoothness) |
 | SV-171 r7 (Mr.E) | 53845510c | ~31 | 40 | 19 | 31 | 24 | REVERTED r6 phys ticks, scale 1.0, sun shadow on — TL-160 measured (38 FPS samples, 7 PROF) |
 | TL-160 T3 | 4bcfaf8ec | ~31 | 36 | 20 | 36 | 28* | off_wagons skip-when-still (townsfolk.gd). Flat vs r7 — wagon shove already cheap. *one 163ms physics spike skews avg |
+| SV-172 T2 | (pending commit) | ? | ? | ? | ? | ? | HudDock.spot + Spotlight.of metadata cache on `_hud_spot`. Awaiting fresh-Godot measurement — existing Godot instance is running older code. Expected delta: 2-4 ms/frame on _process (PROF showed 1674 ms / 556 calls). |
 
 Target: FPS ≥ 60 sustained. Currently blocked on CPU-bound `_process`
 being ~30 ms/frame; need to cut it in half.

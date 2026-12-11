@@ -37,6 +37,17 @@ func _ready() -> void:
         return
     _body = ps.instantiate()
     add_child(_body)
+    # SV-176 e15: spread per-monster _ready cost across frames so the
+    # first spawn of each type doesn't stack everything into one frame.
+    # instantiate + add_child fires _ready on the body's whole
+    # AnimationPlayer / MeshInstance3D subtree - the single heaviest
+    # step; _tint duplicates every material; Gear.equip loads + inst's
+    # a weapon .gltf + attaches to a bone. Yield between the heaviest
+    # chunks. Each yield checks is_inside_tree + _body so we bail
+    # cleanly if the floor was freed under us mid-build.
+    await get_tree().process_frame
+    if not is_inside_tree() or _body == null:
+        return
     # scale to a real height from the body's own bounds, measured in body space
     var hb := _local_bounds(_body)
     if def.has("h") and hb.size.y > 0.01:
@@ -73,6 +84,12 @@ func _ready() -> void:
         _tint(_body, tint, glow)
     if String(def.get("particle", "")) != "":
         _strain_motes(String(def["particle"]), glow if glow != Color(0, 0, 0) else tint)
+    # SV-176 e15: second yield before the weapon loads/instantiates -
+    # these are the other big per-instance cost (a weapon .gltf is
+    # loaded and instantiated and BoneAttachment3D'd per hand).
+    await get_tree().process_frame
+    if not is_inside_tree() or _body == null:
+        return
     if String(def.get("hand", "")) != "":
         Gear.equip(_body, String(def["hand"]), "handslot.r", "weapon", float(def.get("wscale", 1.0)), float(def.get("wglow", 0.0)))
     if String(def.get("off", "")) != "":

@@ -864,11 +864,14 @@ func _now_watching(k: String) -> void:
 		else:
 			lo = maxf(lo, cbox.end.x - pr.position.x + m)
 	var room := maxf(40.0, hi - lo)
-	# U248: at 150% "Now watching: a townspers..." was ellipsised. Step the font down (same idea as the
-	# kind chip below) until the whole line fits the room, floor px(16); only then does the ellipsis cut.
+	# U248 / SV-168 (10 Dec, Mr. E live): at 150% "Now watching: a townspers..." was ellipsised. Step the
+	# font down (same idea as the kind chip below) until the whole line fits the room, floor px(12)
+	# (was px(16) — launch-night tune: Mr. E saw "JestSayin96 the Skarkin Duelist. Rallies there. HER..."
+	# clip on a long hero name + action, so the floor was too tall for the tightest cases). Only at
+	# the lowered floor does the ellipsis cut.
 	var lfont := lb.get_theme_font("font")
 	var lfs := fs
-	while lfs > UiTheme.px(16) and lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26)) > room:
+	while lfs > UiTheme.px(12) and lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26)) > room:
 		lfs -= 1
 	if lfs != fs:
 		lb.add_theme_font_size_override("font_size", lfs)
@@ -879,12 +882,13 @@ func _now_watching(k: String) -> void:
 	var x := lo if left_col else maxf(lo, hi - lb.size.x)
 	# L62: the kind title sits above the now-watching line, aligned on the same outer edge
 	if kind_lb:
-		# L74: at 150% "CHANNEL POINTS . ambient" ran off the right edge of the screen. Step the title
-		# font down until the whole chip fits the room beside the Chronicle box.
+		# L74 / SV-168 (10 Dec): at 150% "CHANNEL POINTS . ambient" ran off the right edge of the screen.
+		# Step the title font down until the whole chip fits the room beside the Chronicle box; floor
+		# px(12) matches the "Now watching" line floor so both chips scale consistently on tight panes.
 		var kfont := kind_lb.get_theme_font("font")
 		var kfs := UiTheme.px(UiTheme.T_PANE_LABEL)
 		var kpad := float(UiTheme.px(28) + maxi(2, UiTheme.px(2)) * 2)
-		while kfs > UiTheme.px(16) and kfont.get_string_size(kind_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + kpad > room:
+		while kfs > UiTheme.px(12) and kfont.get_string_size(kind_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + kpad > room:
 			kfs -= 1
 		kind_lb.add_theme_font_size_override("font_size", kfs)
 		kind_w = kind_lb.get_combined_minimum_size().x

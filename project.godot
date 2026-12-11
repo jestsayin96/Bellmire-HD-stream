@@ -27,19 +27,31 @@ common/physics_ticks_per_second=30
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-; D24 WAS: TAA on, MSAA 2x for grain control. SV-168 (10 Dec launch night):
-; fps tanked on Mr. E's gaming laptop to ~5 fps. Dropping both to reclaim headroom;
-; the 4-way split screen already shares one camera (spotlight.gd L28 "roughly one
-; full view not five"), so the bottleneck is per-pixel work (MSAA samples + TAA
-; temporal history). Grain on SSAO/volumetric fog is a style tradeoff Mr. E will
-; revisit post-launch.
+; SV-168 launch night: aggressive perf tune — Mr. E wants 60 fps minimum.
+; Round 1 (TAA/MSAA off) reclaimed per-pixel. Round 2 here: drop internal 3D
+; render resolution to 75% with FSR2 upscale (big win on Forward+), shrink
+; shadow atlas, and lower MSAA 2D to 0. Visual quality trade is acceptable
+; for launch — can revisit after the stream stabilizes.
 anti_aliasing/quality/use_taa=false
 anti_aliasing/quality/msaa_3d=0
+anti_aliasing/quality/msaa_2d=0
 anti_aliasing/quality/use_debanding=false
 rendering_device/vsync/vsync_mode=0
+scaling_3d/mode=2
+scaling_3d/scale=0.75
+scaling_3d/fsr_sharpness=0.2
+lights_and_shadows/directional_shadow/size=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
+lights_and_shadows/positional_shadow/atlas_size=1024
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+mesh_lod/lod_change/threshold_pixels=2.0
 
 [rendering.environment]
 
-; SV-168 launch tune: lower shadow and volumetric fog costs
+; SV-168 launch tune: kill the most expensive env effects
 ssao/quality=0
+ssil/quality=0
 glow/upscale_mode=0
+volumetric_fog/use_filter=0
+volumetric_fog/volume_size=32
+screen_space_reflection/roughness_quality=0

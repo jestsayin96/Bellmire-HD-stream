@@ -537,8 +537,8 @@ func _make_pane(k: String) -> Dictionary:
 	box.add_child(svc)
 	var vp := SubViewport.new()
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	vp.msaa_3d = Viewport.MSAA_2X                           # D49: 2x MSAA so all four panes match (bump to 4X only if edges still crawl; watch D23 FPS)
-	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA     # D49: cheap FXAA on top
+	vp.msaa_3d = Viewport.MSAA_DISABLED                     # D49 WAS 2x — SV-168 r2: MSAA off on panes to match main viewport; FSR2 upscale handles edges
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED # D49 WAS FXAA — SV-168 r2: off, FSR2 handles AA cheaply
 	if k != "director":
 		# FPS (the desktop is chasing stutter): the small panes skip omni/spot shadows,
 		# take coarser LODs and see 150 m, not the whole valley
@@ -821,8 +821,13 @@ func _now_watching(k: String) -> void:
 	chip.content_margin_bottom = UiTheme.px(4)
 	lb.add_theme_stylebox_override("normal", chip)
 	lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
-	lb.clip_text = true
-	lb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	# SV-168 r2: autowrap to a second line when the font-shrink floor is hit, so
+	# "JestSayin96 the Skarkin Duelist — rolled a 18 for t..." no longer gets clipped.
+	# The chip stylebox grows to the wrapped label height; content_margin_top/bottom
+	# at L820-821 are preserved so the chip keeps its padding.
+	lb.clip_text = false
+	lb.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lb.text = txt
 	# L62: paint the lane-kind chip at the brighter paid colour (or the muted ambient edge)
 	if kind_lb:
@@ -877,6 +882,9 @@ func _now_watching(k: String) -> void:
 		lb.add_theme_font_size_override("font_size", lfs)
 		want = lfont.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs).x + float(UiTheme.px(26))
 		label_h = lb.get_combined_minimum_size().y
+	# SV-168 r2: lock width to room so autowrap kicks in; recompute height to accommodate 2 lines.
+	lb.custom_minimum_size.x = room
+	label_h = lb.get_combined_minimum_size().y
 	lb.size = Vector2(minf(want, room), label_h)
 	# left column flush to the inner edge; right column flush so its right edge meets the outer
 	var x := lo if left_col else maxf(lo, hi - lb.size.x)

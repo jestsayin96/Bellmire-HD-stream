@@ -1242,6 +1242,11 @@ func _build() -> void:
     sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(38.0), 0.0)
     sun.light_energy = 1.5
     sun.shadow_enabled = true
+    # SV-168 r2 launch tune: cheaper sun shadows
+    sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+    sun.directional_shadow_max_distance = 80.0
+    sun.shadow_bias = 0.03
+    sun.shadow_blur = 0.6
     add_child(sun)
 
     # continuous ground - there are no hex plates in this build

@@ -1049,3 +1049,184 @@ FOR THE NEXT TEAM LEAD (TL-165, 10:17 CT 11 Dec — CATCH UP):
          headless boot; REVERT the autoload).
   3. If TL isn't picking up FPS work, just do the watchdog — SV-176
      will continue from here.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-175 END — 11 Dec 2026 ~13:00 CT)
+
+*** SV-175 FINAL HANDOFF — LIVE-TURN SESSION WITH MR E ***
+
+MR E WAS LIVE FROM ~09:20 CT TO ~13:00 CT ON LAPTOP. The following
+shipped during this session, in order:
+
+SHIPPED THIS SESSION (chronological):
+  1. 3ed3edefa  SV-175 watchdog: all green, holding
+  2. b8df6ef98  SV-174 FPS e2: draw-call attribution run + analysis (prior SV)
+  3. 29359bcc5  SV-175 FPS: fence MM measured (-145 draw calls)
+     - town.gd:3613 archery range fences -> 1 MultiMesh
+     - town.gd:4400 _pen() farmstead corrals -> 1 MM per pen
+     - Walker re-measurement: Prop_WoodenFence_Single 334->181 visible,
+       MultiMeshInstance3D 29->37 (+8), net ~145 draw calls saved.
+     - docs/fps/DRAW_ATTR_ANALYSIS.md + draw_attr_raw_sv175.log committed.
+  4. 2c1a98160  SV-175 live-turn: town-level tuning + 8 UID warnings fix
+     - TOWN_LEVELS thresholds doubled (120->250 for LV2, scaling to 2360)
+     - Added `min_day` per tier: LV2 d3, LV3 d6, LV4 d10, ..., max d42.
+     - check_town_level() breaks upgrade loop if day < tier's min_day.
+     - Removed `uid=""` from 8 MI_*.tres files -> 25 boot warnings gone.
+  5. c283bfd09  SV-175 live-turn: fix 2 _hud_spot get_meta errors
+     - Gated `get_meta("_hud_spot", null)` with has_meta() first.
+     - Patched Spotlight.of() (spotlight.gd:71) + HudDock.spot() (hud_dock.gd:108).
+
+ALSO SHIPPED (not in a git commit — per-machine config regen):
+  - C:\hd adventure\jests-hd-medieval-adventure\local\twitch.cfg
+    regenerated with client_id s4lpypbhumi34uocr0jqrscsxmjz2u,
+    broadcaster_user_id 138821183, bot_user_id 1609188025.
+    (local/ is gitignored; survives user-folder wipes.)
+
+SAVE-FOLDER STATE (Mr E ran this live from editor + F5):
+  user://roster.json, town_stats.json, d70_viewers.json,
+  snapshot_heroes.json, director.log, twitch.cfg DELETED mid-session for
+  a clean test of the new level tuning. Secrets kept: supabase.json,
+  twitch_bot_token.json, twitch_rewards.json, twitch_token.json. OVERREACH:
+  SV accidentally deleted 3 PNG renders (l1_new_creatures.png,
+  l1_new_strains.png, l1_ways_shot_breath.png, totalling 4.3MB). These
+  are gone. If Mr E asks where they went, SV owns it.
+
+WHAT MR E CONFIRMED IS WORKING:
+  - Twitch reconnect clean: `bot token valid`, `broadcaster token refreshed`,
+    `subscribed 7 of 7` in the fresh-session log.
+  - Level-up tuning holding: no `Bellmire grows into...` feed lines in a
+    long play session that included many dungeon delves.
+  - Errors at 0 after the hud_spot patch (next launch): 25 UID warnings
+    gone + 2 hud_spot errors gone. Only remaining: 1 SSAO WARNING.
+
+=== THE BIG FREEZE — ROOT CAUSE FOUND ===
+
+Mr E reported "~5-sec freeze every 30-60s on all cameras". SV found it
+in user://logs/godot.log tail:
+
+    FEED Floor 5 - a buried town, remade as a barrack room: ...
+    FEED The Grubmother rises. Vast, slow, and patient.
+    [PROF] _process=1993.7ms  _physics=20.2ms  draw_calls=2281  ...
+    Project FPS: 1
+
+**DUNGEON FLOOR LOAD = a 500-2000ms main-thread stall** (longer when
+a lord/boss spawns too). Node count jumps 1500-2200 per floor load.
+_next_floor() at delve.gd:125 calls DungeonHD.build() at dungeon_hd.gd:187
+which runs FloorGen.build + _dress + _people + _atmos + _decals all in
+one synchronous frame.
+
+FIX PATH (NEXT SV OR TL TO EXECUTE):
+  (A) Incremental build: make `DungeonHD.build()` yield between phases
+      with `await get_tree().process_frame`. Each phase (geometry, dress,
+      people, atmos, decals) gets its own frame. Spreads the 2000ms over
+      5+ frames = ~400ms per frame, still a stutter but not a freeze.
+      Delve.gd:140 needs `await dun.build(floor_no)` to match.
+  (B) Pre-build next floor in background: when the party reaches the
+      exit, start building floor N+1 as invisible. When they descend,
+      reparent the pre-built floor (instant). More complex, better UX.
+
+RECOMMEND (A) FIRST — ships the biggest stream-quality win in ~30-60 min.
+Risk: if any mid-build state is consumed before the yield, it breaks;
+need to trace which state FloorGen writes to dun that _dress/_people
+read back. The build() entry is at dungeon_hd.gd:187 (100 lines).
+
+=== OTHER OPEN ITEMS FROM MR E ===
+
+These are HIS asks, in rough priority order (he hasn't picked one — SV
+should ask or act):
+
+  1. SSAO/renderer decision (AWAITING MR E):
+     (A) Switch to Forward+ renderer (heavier GPU, prettier, enables SSAO
+         properly, aligns with his "use the GPU more" comment).
+     (B) Disable SSAO in code (stays on Forward Mobile, 1 warning gone).
+     Config is in project.godot [rendering] section.
+
+  2. Director camera not tracking — the DIRECTOR quadrant (top-left) is
+     BLACK in both screenshots. `auto_director.gd` logic not picking a
+     target. Likely a camera.tscn or spotlight rig issue. Needs recon.
+
+  3. Butter-yellow citizens — some character .glb files show as pure
+     yellow (visible in screenshot 2). Likely material fallback (missing
+     texture). Candidates: Rogue_Hooded, OldClassy_Male, Viking_Female,
+     Viking_Male — these also RIG-warned about missing anim clips.
+
+  4. Pen inside a building — layout bug in `_build_farms` (town.gd:4285).
+     Pen placement doesn't check building footprints. NOT from SV-175
+     fence MM (those changes only moved rendering, not positions).
+
+  5. Water glitching in pen troughs — animated water material or
+     Z-fighting in `_pen` trough spawn.
+
+  6. Roof green (not terracotta) — DEFERRED. Needs live `_dress` trace
+     (add a one-line debug print to Town._dress, boot game, read the log,
+     revert the print). Investigation so far: town_house_a/b/c/d_t1.glb
+     have baseColorFactor = terracotta (correct); MI_RoundTiles.tres has
+     terracotta texture (confirmed via PIL avg RGB 0.69/0.335/0.179);
+     LIVERY_TINT green=(0.60,0.65,0.72) muted slate; math says green
+     roofs should be dark brown. Something between `_dress` and the live
+     render is different. Likely a per-house mesh with a DIFFERENT
+     material key not matched by "MI_RoundTiles".
+
+  7. VRAM slow growth — 2767MB baseline, 3318MB observed peak during
+     deep delves. Long-session leak. Not critical but note for later.
+
+  8. Level-up tuning may need another tighten — confirm with Mr E after
+     he plays more; current gate blocks LV2 before Day 3.
+
+=== STREAM-FACING ERROR STATUS ===
+
+After the next launch (c283bfd09 picked up):
+  - 25 UID warnings: GONE
+  - 2 hud_spot ERRORs: GONE
+  - SSAO warning: 1 remaining (pending Mr E's A/B)
+  - All RIG warnings (missing anim clips on Knight/Viking/Rogue_Hooded/
+    OldClassy): still fire but are PRINT statements, not Godot errors
+    (not counted in the Errors panel).
+
+=== CURRENT COMMIT STATE ===
+
+main (bellmire-sup): HEAD c283bfd09 (10402 commits).
+laptop (jests-hd...): HEAD after merge (10432+ commits).
+gh-pages: cbf5ef51f (pub 141 LIVE, app.js?v=76) — untouched.
+HUB HTTP: /, /app.js, /index.html all 200.
+
+=== FOR THE NEXT SV ===
+
+Priority order:
+  (1) Hourly watchdog (bridge + pushes + HTTP) as always.
+  (2) Pick the floor-freeze fix path (A or B above) and SHIP IT. This is
+      the single biggest stream-quality item left. Reference:
+      dungeon_hd.gd:187 build() + delve.gd:125 _next_floor().
+  (3) If Mr E has weighed in on SSAO, apply his choice.
+  (4) If Mr E has pointed to a specific butter-yellow char or a specific
+      pen-inside-building, tackle that. Otherwise keep MM attack path:
+      flowers (Flower_3_Group 196 + Flower_4_Group 215 = 411 instances,
+      ~409 draw calls recoverable). Flowers are SAFE (confirmed: _solid_of
+      early-returns on size<0.35, no collision to preserve). Spawn site:
+      town.gd:2494 _dress_greens + town.gd:3746 _planter + growth.gd:385/454
+      (garden boxes, HARDER because per-house LOD).
+  (5) NEVER proactively delete anything in user:// — if Mr E wants clean
+      state, ASK which files, don't guess. SV-175 deleted 3 PNGs it
+      shouldn't have.
+
+=== FOR THE NEXT TL ===
+
+If SV hasn't shipped the floor-freeze fix yet and TL has budget: TL can
+take (A) incremental build. The function is well-isolated. Pattern:
+
+    func build(n: int) -> void:
+        # ... existing setup ...
+        info = FloorGen.build(self, n, Vector3.ZERO)
+        await get_tree().process_frame  # yield 1
+        _dress()
+        await get_tree().process_frame  # yield 2
+        _people()
+        await get_tree().process_frame  # yield 3
+        _atmos()
+        await get_tree().process_frame  # yield 4
+        _decals()
+
+Then delve.gd:140 needs `await dun.build(floor_no)`. Caller change is
+small; search for `.build(floor_no)` and `.build(n)` in delve.gd.
+Validate: `godot --headless --path lap --script res://scripts/qa/val_dungeon.gd`
+with a loader for dungeon_hd.gd.

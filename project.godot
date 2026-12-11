@@ -29,12 +29,11 @@ window/vsync/vsync_mode=0
 
 [physics]
 
-; SV-171 r6: 30 Hz -> 20 Hz. PROF data showed _physics ~25 ms/tick (Jolt
-; + wagon-avoidance query per townsfolk per tick). Cutting tick rate by
-; 33% cuts total physics CPU by the same, freeing frame budget for render.
-; Visual trade: hero movement may feel very slightly less snappy; negligible
-; for a top-down town sim where everyone walks or stands.
-common/physics_ticks_per_second=20
+; SV-171 r7: revert r6's 20 Hz back to 30. r6 introduced a "running on
+; one leg" animation stutter because townsfolk _anim.advance(delta) is
+; driven from _physics_process (townsfolk.gd:1018, 1028), so at 20 Hz
+; the animations visibly step at half rate. +8 FPS wasn't worth it.
+common/physics_ticks_per_second=30
 3d/physics_engine="Jolt Physics"
 
 [rendering]
@@ -44,7 +43,10 @@ renderer/rendering_method="mobile"
 lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
-scaling_3d/scale=0.6
+; SV-171 r7: scale 0.6 -> 1.0 (native resolution). PROF data proved
+; the GPU was idle (draw_calls ~1200 of a 2060's ~5000 budget, prims
+; ~1M, vram 2.8/6 GiB). Scale was costing us grain for nothing.
+scaling_3d/scale=1.0
 scaling_3d/fsr_sharpness=0.2
 mesh_lod/lod_change/threshold_pixels=4.0
 lights_and_shadows/positional_shadow/atlas_size=0

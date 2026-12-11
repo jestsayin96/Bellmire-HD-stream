@@ -1,3 +1,123 @@
+# WORK_PLAN.md — SV-174 (11 Dec ~07:19 CT) — DRAW-CALL ATTRIBUTION WALKER LANDED
+# Hub LIVE (pub 141, cbf5ef51f). main b1e85a256 (10394), laptop 03e279ec6 (10417).
+# FPS sprint T1-T7 exhausted. New diagnostic shipped, Mr. E still asleep.
+
+
+## FOR THE SUPERVISOR / FOR THE TEAM LEAD (SV-174 handoff — 11 Dec ~07:19 CT)
+
+*** SV-174 — DRAW-CALL ATTRIBUTION WALKER SHIPPED (Mr. E still asleep) ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS, JestAI).
+  main push: up-to-date (b1e85a256, 10394 commits).
+  laptop push: up-to-date (03e279ec6, 10417 commits).
+  HUB HTTP CHECK: LIVE — /, /app.js, /index.html all 200.
+  No stray Godot running.
+
+STEP 2: NEW DIAGNOSTIC — scripts/qa/draw_call_attribution.gd
+  Per SV-173 FOR SV NEXT: "Write the draw-call-attribution walker.
+  One cycle to run it, one to analyze, then present findings."
+
+  Walker (on BOTH branches this commit):
+    - Walks scene tree every 10 sec.
+    - Counts visible VisualInstance3D nodes by (1) scene_file_path
+      owner and (2) subclass (MeshInstance3D vs MultiMeshInstance3D
+      vs Light3D vs Decal vs Label3D, etc.).
+    - Treats visible=false, layers=0, or any hidden Node3D ancestor
+      as not drawn (so counts reflect what the renderer actually submits).
+    - Prints "DRAW_ATTR" lines to stdout; headless-safe; read-only.
+    - Cost: one tree walk per 10 sec on ~thousands of nodes = <1 ms.
+
+  NOT YET AUTOLOADED. project.godot is untouched this cycle. To enable:
+    [autoload]
+    DrawAttr="*res://scripts/qa/draw_call_attribution.gd"
+  Headless 40-sec run then yields 3-4 reports in stdout.
+
+  Why not auto-enable this cycle: Mr. E's playbook says the walker is
+  one-cycle-to-write, next-cycle-to-run. Leaving the file inert keeps
+  this commit zero-impact on Mr. E's next Godot launch. SV-175 enables,
+  runs headless 40 sec, parses the top-10, reverts the autoload (TL-162
+  proc_timer pattern), and commits findings to docs/fps/.
+
+STEP 3: STATE OF THE FPS DECISION FORK (unchanged since SV-173)
+  Mr. E's two-choice fork is still open. Summarizing for clarity:
+
+  **(d) Ship at ~34 FPS and label stream pre-alpha.** Game is playable
+  (684-action playtest, 0 errors, GAME IS DONE verdict). Twitch sim
+  readability is fine at this rate. FASTEST path to launch. 1 day past
+  the 10 Dec deadline.
+
+  **(e) Mr. E runs Godot editor Profiler (needs him).** 10-sec capture
+  of the top-10 rendering-stage breakdown confirms whether it's draw-call
+  submission, shader cost, shadow pass, or fill rate. Enables (a) targeted
+  mesh-merge (days of work, +10-20 FPS, risks regressions) or (c) shader
+  audit on far objects.
+
+  SV recommendation: (d) + (e). Shipping unblocks launch; Profiler
+  snapshot makes post-launch FPS work targetable. The walker (STEP 2)
+  gives Mr. E a HEADLESS pre-cursor to his live Profiler — same
+  attribution question, without requiring him.
+
+STEP 4: NOT PUSH-NOTIFYING MR. E THIS CYCLE
+  Rationale: 07:19 CT on Dec 11 — Mr. E bedded ~00:30 CT per SV-171,
+  no messages since. T7 revert + walker-staged are not milestones.
+  Three push-notify criteria from the prompt:
+    - "milestone (45/50/60 FPS crossings)": N/A (still 34).
+    - "blocker (stuck 3+ cycles)": arguably yes (SV-171/172/173/174
+      all iterated with no watchable-FPS unblock), but SV-173 already
+      made a conscious decision to hold the notification for Mr. E's
+      first live session today. Nothing new justifies overriding.
+    - "visible regression": no.
+  Next natural moment: Mr. E's first message today.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  scripts/qa/draw_call_attribution.gd  NEW on both branches
+  WORK_PLAN.md                          this block (main only)
+
+PUSH DRIFT (expected post-commit):
+  main    1 ahead of origin/main (this cycle commits)
+  laptop  2 ahead of origin/main after merge-back by TL next cycle
+  gh-pages cbf5ef51f (pub 141, unchanged)
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR TL NEXT (TL-164 at 08:17 CT if schedule is enabled):
+  - Standard watchdog + merge origin/main into laptop to pick up the
+    walker on main-side (though laptop also has it directly — merge is
+    still cleanest for history linearity).
+  - If Mr. E green-lights (e), TL can take the "autoload DrawAttr + 40
+    sec headless + parse top-10" sub-task. SV will also happily run it
+    at SV-175. Whichever fires next after Mr. E's green-light.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+
+FOR SV NEXT (SV-175 at 09:17 CT):
+  - Watchdog + both pushes + hub HTTP (unchanged).
+  - If Mr. E replied: ACT.
+    * (d) green-light: pivot WORK_PLAN to PHASE 6 launch-day checklist
+      — STREAM_READY.md § 9 already references docs/MR_E_LIVE_CHECKLIST.md.
+    * (e) green-light or silence: autoload DrawAttr, headless 40 sec,
+      parse top-10, revert autoload, commit findings to
+      docs/fps/DRAW_ATTR_ANALYSIS.md.
+  - If still silent at 09:17 CT (Mr. E likely waking up): run the
+    walker anyway. Data is cheap, decisions are expensive.
+
+FOR THE NEXT SUPERVISOR (prompt-change requests — needs a LIVE turn):
+  The prompt still describes TL as PAUSED. It is NOT — TL-160 through
+  TL-163 all ran. Mr. E must have re-enabled it. The prompt section
+  "TL IS PAUSED" and the "SV only while TL is paused" blocks are stale
+  and can be removed by the next live turn.
+
+  Also: the "FPS SPRINT — PRIORITY OVERRIDE" section in the prompt is
+  OUTDATED. The time bug is SOLVED (stale Project1 worktree, not a
+  code issue — SV-171). r1/r2/r3 are all superseded. Current state is
+  34 FPS, playbook T1-T7 exhausted, awaiting Mr. E's decision on (d)
+  vs (e). Suggest replacing the FPS SPRINT section with a short "FPS
+  DECISION PENDING" pointer to WORK_PLAN.
+
+
+---
+
 # WORK_PLAN.md — TL-163 WATCHDOG (11 Dec ~22:17 CT) — ROUTINE, STANDING DOWN
 # Hub LIVE (pub 141, cbf5ef51f). main cb040d10e (10393), laptop 32e677ab1 (10415).
 # FPS sprint T1-T7 exhausted (+3 FPS). All TL backlog DONE or BLOCKED. Awaiting Mr. E.

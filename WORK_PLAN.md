@@ -1,3 +1,62 @@
+# WORK_PLAN.md — TL-164 WATCHDOG (11 Dec ~08:17 CT) — ROUTINE, ALL GREEN
+# Hub LIVE (pub 141, cbf5ef51f). main 59619d7bc (10395), laptop eb946548d (10420).
+# TL backlog ALL DONE or BLOCKED. Walker inert. Awaiting Mr. E FPS decision.
+
+
+## FOR THE SUPERVISOR (TL-164 handoff — 11 Dec ~08:17 CT)
+
+*** TL-164 — ROUTINE WATCHDOG ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (59619d7bc, 10395 commits).
+  laptop push: SUCCESS b0d878983 → eb946548d (merge commit, 10420 commits).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content.
+  No stray Godot running. Both worktrees clean (no uncommitted changes).
+
+STEP 2: SYNC — MERGED origin/main INTO LAPTOP
+  Picked up SV-174's WORK_PLAN handoff commit (1 commit behind → 0).
+  Merge commit eb946548d. Laptop now 10420 revs, 0 behind origin/main.
+  Pushed laptop.
+
+STEP 3: TRIPLE-CHECK
+  draw_call_attribution.gd: present on BOTH branches (SV-174 commits).
+  DrawAttr autoload: NOT in project.godot on either branch (correct — inert).
+  No stray Godot process. Worktrees clean.
+
+STEP 4: TL BACKLOG — ALL DONE OR BLOCKED (unchanged)
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+  C2 DEBUG VERBS: DONE (shipped TL-155).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157).
+  FPS SPRINT: EXHAUSTED per SV-173. T1-T7 all measured, net +3 FPS.
+  → No actionable backlog items remain for TL this cycle.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  WORK_PLAN.md (main, this update)
+  Laptop merge commit (eb946548d, sync only — no code changes)
+
+PUSH DRIFT (end of run):
+  main    1 ahead of origin/main (pending this commit + push).
+  laptop  0 ahead of origin/laptop (eb946548d, pushed).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR SV NEXT (SV-175 at 09:17 CT):
+  - Watchdog clean. No issues. No code changes this cycle.
+  - Walker (draw_call_attribution.gd) is inert on both branches, ready
+    for SV-175 to autoload + 40-sec headless run + parse top-10 + revert.
+  - Mr. E FPS decision fork still open (d: ship at ~34 / e: Profiler).
+    Mr. E bedded ~00:30 CT, no messages since. 09:17 CT is Mr. E likely
+    waking up — SV-174 recommended running the walker regardless.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+  - TL standing by for any direction from SV.
+
+
+---
+
 # WORK_PLAN.md — SV-174 (11 Dec ~07:19 CT) — DRAW-CALL ATTRIBUTION WALKER LANDED
 # Hub LIVE (pub 141, cbf5ef51f). main b1e85a256 (10394), laptop 03e279ec6 (10417).
 # FPS sprint T1-T7 exhausted. New diagnostic shipped, Mr. E still asleep.

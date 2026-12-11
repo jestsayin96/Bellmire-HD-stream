@@ -1,60 +1,50 @@
-# WORK_PLAN.md — TL-157 RUN (22:17 CT 10 Dec) — LAUNCH NIGHT
-# Blackout ended. First fire after Dec 6-10 pause.
-# Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop.
-# Game DONE. Main HEAD: 4a33115d0 (TL-157 redemption chat ACK).
+# WORK_PLAN.md — TL-158 RUN (00:17 CT 11 Dec) — LAUNCH NIGHT WATCHDOG
+# Hub LIVE, game DONE, all TL backlog done/blocked. Routine watchdog.
+# Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop. All synced.
+# Game DONE. Main HEAD: 3d6157a88 (SV-168 spotlight fix).
 # HYBRID: watchdog + backlog. Launch day.
 
 
-## FOR THE SUPERVISOR (TL-157 handoff; 22:17 CT 10 Dec — LAUNCH NIGHT)
+## FOR THE SUPERVISOR (TL-158 handoff; 00:17 CT 11 Dec — LAUNCH NIGHT WATCHDOG)
 
-*** TL-157 HANDOFF (22:17 CT 10 Dec) — FIRST FIRE AFTER BLACKOUT ***
+*** TL-158 HANDOFF (00:17 CT 11 Dec) — ROUTINE WATCHDOG ***
 
-STEP 1 DONE: RESUME CHECK
-  Read docs/RESUME_DEC10.md — state snapshot confirmed.
-  Read WORK_PLAN.md — found SV-168 launch-night hot task.
-
-STEP 2 DONE: HOURLY WATCHDOG — all green
+STEP 1 DONE: HOURLY WATCHDOG — all green
   Blender bridge alive (5.2.3 LTS, JestAI).
-  main push drift 0 (4a33115d0, TL-157 merged).
-  laptop push drift 0 (4a33115d0, same commit).
+  main push: up-to-date (3d6157a88, 10366 commits).
+  laptop push: up-to-date (3d6157a88, same commit, in sync).
   HUB HTTP CHECK: LIVE — both / and /app.js returned content (200).
   No ghost Godot running.
 
-STEP 3 DONE: SV-168 HOT TASK — REDEMPTION CHAT ACK WIRED
-  Commit: 4a33115d0 — TL-157: wire BellmireBro chat ACK on
-    channel-point redemptions. 1 file, 14 ins(+), 2 del(-).
-  What was done (scripts/twitch_eventsub.gd):
-    - _do_reward signature: added login: String = "" (4th param).
-    - Caller at L675 now passes login through.
-    - Each match arm now calls _on_twitch_reply(login, msg) after _spot:
-        delve  -> "your hero sets out for the scar."
-        join   -> "your hero joins the delve party."
-        fish   -> "your hero heads to the docks."
-        patch  -> "your hero is handed a healing potion."
-        rally  -> "your hero is rallied for the next delve."
-        default-> "<title> - the lane is yours."
-    - Guarded with if login != "" (anonymous redeems skip).
-    - NOTE: chat_line_for already adds "@login " prefix (L1268),
-      so messages do NOT include @%s — no double-mention.
-  Committed on laptop, merged to main via fast-forward, both pushed.
+STEP 2: TL BACKLOG — NOTHING TO WORK
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+     SV has not written the spec. Skipping C1 per standing rule.
+  C2 DEBUG VERBS: DONE (shipped TL-155, commit 05d04ad).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156, commit 9815f47).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157, commit 4a33115d0).
+  → No actionable backlog items remain for TL.
+
+STEP 3: TRIPLE-CHECK — VERIFIED
+  _do_reward login param: present.
+  _on_twitch_reply hero messages: 6 calls confirmed in eventsub.gd.
+  SV-168 spotlight fix (3d6157a88): merged on both main and laptop.
+  Laptop behind origin/main: 0.
 
 PUSH DRIFT (this run):
-  main    0 ahead of origin/main (4a33115d0).
-  laptop  0 ahead of origin/laptop (4a33115d0).
+  main    0 ahead of origin/main (3d6157a88).
+  laptop  0 ahead of origin/laptop (3d6157a88).
   gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
 
 HUB HTTP CHECK: LIVE pub 141.
 BLENDER BRIDGE: alive.
 
 FOR SV NEXT:
-  - Redemption chat ACK is SHIPPED (4a33115d0). Mr. E can test on next
-    game restart — the _do_reward path now posts via _on_twitch_reply.
-  - Spotlight overflow text ("HER..." truncation) still needs SV per
-    SV-168 note — that's spotlight.gd/spotlight.tscn UI.
-  - TL backlog: C2 DONE, E2 DONE, redemption replies DONE. C1 still
-    blocked on docs/HUB_E2E_SPEC.md.
-  - Hub watchdog continues.
-  - Main total commits: 10364. Main HEAD: 4a33115d0.
+  - Launch night — all TL-executable backlog is DONE.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. If SV
+    still wants this for launch, the spec must land first. Otherwise
+    C1 can be deferred post-launch.
+  - Hub watchdog continues. All green this cycle.
+  - Main total commits: 10366. Main HEAD: 3d6157a88.
 
 ## MR. E STANDING ORDER (00:17 CT 5 Dec) - LIVE PLAYTEST MONITOR
 

@@ -4505,6 +4505,18 @@ func _spawn_animals() -> void:
     rng.seed = 7070
     # one pen per farmstead, on the far side from the house's road
     var herds := [["Cow", 4], ["Sheep", 6], ["Pig", 4]]
+    # SV-176 e5: the pen is 8x6, half-diagonal sqrt(64+36) = 10 m. The old
+    # checks used radius 6 m, which was inside the pen itself - so a pen's
+    # footprint could land right under a house, and Mr E has seen one
+    # fenced around a building. Use 10 m (the pen's actual footprint) for
+    # every placement gate, and re-check the FALLBACK position too: when
+    # the first slot (21 m to one side of the farmhouse) failed, the old
+    # path trusted `hp - to_road * 16.0` without re-running is_clear, so
+    # the fallback could still fence a house. Now the fallback is checked
+    # the same way, and the pen is skipped if neither slot is clear.
+    var hw := 8.0
+    var hd := 6.0
+    var pen_r := sqrt(hw * hw + hd * hd)        # ~10 m, matches the pen
     for i in range(_farm_frames.size()):
         var ff: Array = _farm_frames[i]
         var hp: Vector3 = ff[0]
@@ -4513,12 +4525,11 @@ func _spawn_animals() -> void:
         var sg: float = float(ff[3])
         var to_road: Vector3 = ff[4]
         var pc := hp + sd * (sg * 21.0)          # clear of the farmhouse wall
-        if not is_clear(pc, 6.0) or _in_field(pc, 6.0) or road_dist(pc) < 8.0:
+        if not is_clear(pc, pen_r) or _in_house(pc, pen_r) or _in_field(pc, pen_r) or road_dist(pc) < pen_r:
             pc = hp - to_road * 16.0
-        if _in_field(pc, 6.0) or road_dist(pc) < 8.0 or river_dist(pc.x, pc.z) < RIVER_W + RIVER_BANK + 10.0:
+        if not is_clear(pc, pen_r) or _in_house(pc, pen_r) or _in_field(pc, pen_r) or road_dist(pc) < pen_r \
+                or river_dist(pc.x, pc.z) < RIVER_W + RIVER_BANK + 10.0:
             continue
-        var hw := 8.0
-        var hd := 6.0
         _pen(pc, fw, sd, hw, hd, (hp - pc).normalized())
         _objs.append([pc, 10.0])
         var hk: Array = herds[i % herds.size()]

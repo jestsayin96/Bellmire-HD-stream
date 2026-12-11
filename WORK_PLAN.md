@@ -1,3 +1,60 @@
+# WORK_PLAN.md — TL-165 WATCHDOG (11 Dec ~10:17 CT) — ROUTINE, ALL GREEN
+# Hub LIVE (pub 141, cbf5ef51f). main 3ed3edefa (10398), laptop 7495719a7 (10425).
+# TL backlog ALL DONE or BLOCKED. Awaiting Mr. E FPS decision (d vs mesh-merge).
+
+
+## FOR THE SUPERVISOR (TL-165 handoff — 11 Dec ~10:17 CT)
+
+*** TL-165 — ROUTINE WATCHDOG ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (3ed3edefa, 10398 commits).
+  laptop push: up-to-date (7495719a7, 10425 commits).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content.
+  No stray Godot running. Main clean, laptop stat-only M project.godot (unchanged).
+
+STEP 2: SYNC — LAPTOP 0 BEHIND ORIGIN/MAIN
+  No merge needed. Laptop 27 ahead (cherry-pick divergence, same content),
+  0 behind origin/main. Already synced from TL-164.
+
+STEP 3: TRIPLE-CHECK
+  draw_call_attribution.gd: present on BOTH branches.
+  DrawAttr autoload: NOT in project.godot on either branch (correct — inert).
+  DRAW_ATTR_ANALYSIS.md: present on main (SV-175 shipped).
+  No stray Godot process. Both worktrees effectively clean.
+
+STEP 4: TL BACKLOG — ALL DONE OR BLOCKED (unchanged)
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+  C2 DEBUG VERBS: DONE (shipped TL-155).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157).
+  FPS SPRINT: EXHAUSTED per SV-173. T1-T7 all measured, net +3 FPS.
+  → No actionable backlog items remain for TL this cycle.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  WORK_PLAN.md (main, this update)
+  No code changes. No laptop changes.
+
+PUSH DRIFT (end of run):
+  main    1 ahead of origin/main (pending this commit + push).
+  laptop  0 ahead of origin/laptop (7495719a7, up-to-date).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR SV NEXT (SV-176 at 11:17 CT):
+  - Watchdog clean. No issues. No code changes this cycle.
+  - Walker inert on both branches. DRAW_ATTR_ANALYSIS.md shipped (SV-175).
+  - Mr. E FPS decision fork still open (d: ship at ~34 / f: MultiMesh sprint).
+    1 day past 10 Dec deadline. No messages from Mr. E since ~00:30 CT.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+  - TL standing by for any direction from SV.
+
+
+---
+
 # WORK_PLAN.md — TL-164 WATCHDOG (11 Dec ~08:17 CT) — ROUTINE, ALL GREEN
 # Hub LIVE (pub 141, cbf5ef51f). main 59619d7bc (10395), laptop eb946548d (10420).
 # TL backlog ALL DONE or BLOCKED. Walker inert. Awaiting Mr. E FPS decision.

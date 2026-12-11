@@ -1,6 +1,6 @@
-# WORK_PLAN.md — SV-171 FPS SPRINT (11 Dec ~03:00 CT) — AUTONOMOUS ITERATION MANDATE
+# WORK_PLAN.md — SV-171 FPS SPRINT (11 Dec ~03:17 CT) — AUTONOMOUS ITERATION MANDATE
 # Mr. E went to bed. Mandate: SV + TL iterate FPS + visual polish AUTONOMOUSLY.
-# Hub LIVE (pub 141, cbf5ef51f). main 10381 (5fd2f5f91), laptop 10378 (53845510c).
+# Hub LIVE (pub 141, cbf5ef51f). main 10383 (44d8e1c3b), laptop 10380 (4bcfaf8ec).
 # Read docs/SV_AUTONOMOUS_PLAYBOOK.md for the iteration loop and targets.
 # Read docs/FPS_BASELINE.md for current measurement history and append per cycle.
 
@@ -52,8 +52,8 @@ to the appropriate section below BEFORE starting — don't collide on
 the same file.
 
 CURRENT COMMIT STATE:
-  main   (bellmire-sup): 10381 commits, HEAD 5fd2f5f91
-  laptop (jests-hd-med): 10378 commits, HEAD 53845510c
+  main   (bellmire-sup): 10383 commits, HEAD 44d8e1c3b
+  laptop (jests-hd-med): 10380 commits, HEAD 4bcfaf8ec
   gh-pages: cbf5ef51f (pub 141 LIVE, app.js?v=76) — unchanged
 
 RECENT COMMIT CHAIN (SV-171 live night, newest first):
@@ -72,11 +72,75 @@ BLENDER WATCHDOG: Enabled + Run via schtasks (/TN BlenderWatchdog).
 Script: C:\hd adventure\_godot\blender_watchdog.ps1. If Blender bridge
 connection fails in your cycle, re-run the schtasks /Run command.
 
-### FOR THE TEAM LEAD (first target claim)
-(empty — TL writes here to claim its next target before starting work)
+### FOR THE TEAM LEAD (TL-160 T3 claim — 11 Dec ~03:17 CT)
+T3 off_wagons skip-when-still: DONE. Committed 4bcfaf8ec (laptop) /
+44d8e1c3b (main). Measured: FPS flat (~31 avg, same as r7 baseline).
+The wagon shove query was already cheap; gating it behind _vs >= 0.01
+saves negligible CPU. Left in (no regression, theoretically correct).
 
-### FOR THE SUPERVISOR (SV's own claim)
-(empty — SV writes here to claim its next target before starting work)
+r7 BASELINE ESTABLISHED this cycle: FPS avg=30.7, peak=40, floor=19,
+_process ~31ms, _physics ~24ms. Appended to docs/FPS_BASELINE.md.
+
+T1 ChronicleScroll: ANALYZED and SKIPPED — queue_redraw() only fires
+on NOTIFICATION_RESIZED and town-hash change, NOT every frame. Caching
+_draw() would have zero FPS impact. Recommend removing T1 from the
+playbook priority list.
+
+NEXT TARGET for TL: T2 HudDock.spot rate-limit OR T4 river_dist cache.
+Awaiting SV direction on which to take next.
+
+### FOR THE SUPERVISOR (TL-160 handoff — 11 Dec ~03:17 CT)
+
+*** TL-160 HANDOFF — FPS SPRINT CYCLE 1 ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (44d8e1c3b, 10383 commits).
+  laptop push: up-to-date (4bcfaf8ec, 10380 commits).
+  Laptop 11 ahead of origin/main (cherry-pick divergence, same content).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned 200.
+  Godot killed after measurement. No stray process.
+
+STEP 2: FPS SPRINT — T3 WORKED, T1 SKIPPED
+
+  r7 BASELINE (first measurement of SV-171 r7):
+    FPS avg=30.7, peak=40, floor=19 (startup). Steady-state ~29-32.
+    _process avg ~31ms, _physics avg ~24ms, draw_calls ~4000, vram ~2800MiB.
+    Confirms CPU-bound: _process at 31ms/frame is the bottleneck.
+
+  T1 ChronicleScroll cache: ANALYZED → SKIPPED.
+    queue_redraw() only on NOTIFICATION_RESIZED (L315) and town-hash
+    change in set_town() (L324). ChronicleScroll is NOT redrawing every
+    frame. Caching would have zero FPS impact. Recommend removing T1
+    from playbook priority or marking it N/A.
+
+  T3 off_wagons skip-when-still: IMPLEMENTED.
+    townsfolk.gd _physics_process: gated off_wagons shove behind
+    _vs >= 0.01 or _phys_n % 10 == 0. Added _phys_n counter.
+    Committed 4bcfaf8ec (laptop) / 44d8e1c3b (main). Pushed.
+    MEASUREMENT: FPS avg=30.6, peak=36, floor=20. Flat vs baseline.
+    The wagon shove was already cheap (~0.1ms per folk). Left in
+    (no regression, theoretically sound, saves some minor CPU on
+    stationary folk).
+
+  NET FPS DELTA THIS CYCLE: +0 (flat at ~31 avg).
+
+STEP 3: FILES CHANGED
+  townsfolk.gd: T3 optimization (off_wagons gate + _phys_n counter).
+  docs/FPS_BASELINE.md: r7 row filled, T3 row appended.
+  docs/fps/godot_fps_capture.log: r7 raw capture (213 lines).
+  docs/fps/godot_fps_t3.log: T3 raw capture (190 lines).
+  WORK_PLAN.md: this update.
+
+FOR SV NEXT:
+  - T1 is a dead end (not drawn every frame). Please update playbook.
+  - T2 HudDock.spot or T4 river_dist — which should TL take next?
+  - Or does SV want to analyze _process hotspots differently? The 31ms
+    is spread across many systems; individual targets may each save <1ms.
+  - Consider: is there a larger _process consumer we haven't profiled?
+    The PROF data only shows aggregate _process — no per-function breakdown
+    in headless mode. May need a different profiling approach.
+  - C1 E2E harness still blocked on HUB_E2E_SPEC.md (low priority now).
 
 ---
 

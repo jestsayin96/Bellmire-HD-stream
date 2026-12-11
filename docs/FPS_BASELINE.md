@@ -11,7 +11,8 @@ Lower-is-better: `_process ms`, `_physics ms`.
 | SV-171 r4 (Mr.E) | 2267480a6 | ~30 | 42 | 22 | 30 | 25 | +sun shadow off +positional atlas 0 +real vsync off |
 | SV-171 r5 (Mr.E) | cbd147f4e | ~30 | 42 | 22 | 30 | 25 | scaling mode 1→0 (grain fix, visual), PROF probe added |
 | SV-171 r6 (Mr.E) | ad8a90706 | ~38-40 | 45 | 28 | 30 | 20 | physics_ticks 30→20 (REGRESSED anim smoothness) |
-| SV-171 r7 (Mr.E) | 53845510c | ? | ? | ? | ? | ? | REVERTED r6 phys ticks, scale 0.6→1.0, sun shadow back on — awaiting measurement |
+| SV-171 r7 (Mr.E) | 53845510c | ~31 | 40 | 19 | 31 | 24 | REVERTED r6 phys ticks, scale 1.0, sun shadow on — TL-160 measured (38 FPS samples, 7 PROF) |
+| TL-160 T3 | 4bcfaf8ec | ~31 | 36 | 20 | 36 | 28* | off_wagons skip-when-still (townsfolk.gd). Flat vs r7 — wagon shove already cheap. *one 163ms physics spike skews avg |
 
 Target: FPS ≥ 60 sustained. Currently blocked on CPU-bound `_process`
 being ~30 ms/frame; need to cut it in half.

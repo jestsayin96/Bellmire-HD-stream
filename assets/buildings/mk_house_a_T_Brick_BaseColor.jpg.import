@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b32rxy46ff7hi"
-path="res://.godot/imported/mk_house_a_T_Brick_BaseColor.jpg-3322003560491c3e822fa6ad8d0818f2.ctex"
+path.s3tc="res://.godot/imported/mk_house_a_T_Brick_BaseColor.jpg-3322003560491c3e822fa6ad8d0818f2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9a60b6489c221b027cf6ef69039c42ce"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/buildings/mk_house_a_T_Brick_BaseColor.jpg"
-dest_files=["res://.godot/imported/mk_house_a_T_Brick_BaseColor.jpg-3322003560491c3e822fa6ad8d0818f2.ctex"]
+dest_files=["res://.godot/imported/mk_house_a_T_Brick_BaseColor.jpg-3322003560491c3e822fa6ad8d0818f2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

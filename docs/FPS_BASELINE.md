@@ -1,0 +1,25 @@
+# FPS Baseline — Bellmire HD performance tracking
+
+Format: one row per measurement cycle. Captured from `[PROF]` + `Project FPS:`
+lines in Godot stdout. Higher-is-better columns: `FPS avg`, `FPS peak`.
+Lower-is-better: `_process ms`, `_physics ms`.
+
+| Cycle | Commit (laptop) | FPS avg | FPS peak | FPS floor | _process ms | _physics ms (tick) | Notes |
+|-------|-----------------|---------|----------|-----------|-------------|---------------------|-------|
+| SV-170 r1+r2+r3 (Mr.E) | c974e5754 | ~20 | 25 | 17 | — | — | Mobile renderer + shadow 1024/scale 0.6/LOD 4 + print_fps (first clean parse) |
+| SV-171 ECO-DIAG (Mr.E) | 282826248 | ~20 | 25 | 17 | — | — | diagnostic only, no perf change |
+| SV-171 r4 (Mr.E) | 2267480a6 | ~30 | 42 | 22 | 30 | 25 | +sun shadow off +positional atlas 0 +real vsync off |
+| SV-171 r5 (Mr.E) | cbd147f4e | ~30 | 42 | 22 | 30 | 25 | scaling mode 1→0 (grain fix, visual), PROF probe added |
+| SV-171 r6 (Mr.E) | ad8a90706 | ~38-40 | 45 | 28 | 30 | 20 | physics_ticks 30→20 (REGRESSED anim smoothness) |
+| SV-171 r7 (Mr.E) | 53845510c | ? | ? | ? | ? | ? | REVERTED r6 phys ticks, scale 0.6→1.0, sun shadow back on — awaiting measurement |
+
+Target: FPS ≥ 60 sustained. Currently blocked on CPU-bound `_process`
+being ~30 ms/frame; need to cut it in half.
+
+## Next cycle(s): autonomous work starts after SV-171 r7
+
+See `docs/SV_AUTONOMOUS_PLAYBOOK.md` for the iteration loop and target
+priority (T1 ChronicleScroll cache → T2 HudDock.spot rate-limit →
+T3 off_wagons skip-when-still → T4 river_dist cache → ...).
+
+Each autonomous cycle appends one row here with the measured delta.

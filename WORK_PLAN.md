@@ -1,4 +1,86 @@
-# WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG
+# WORK_PLAN.md — SV-171 FPS SPRINT (11 Dec ~03:00 CT) — AUTONOMOUS ITERATION MANDATE
+# Mr. E went to bed. Mandate: SV + TL iterate FPS + visual polish AUTONOMOUSLY.
+# Hub LIVE (pub 141, cbf5ef51f). main 10381 (5fd2f5f91), laptop 10378 (53845510c).
+# Read docs/SV_AUTONOMOUS_PLAYBOOK.md for the iteration loop and targets.
+# Read docs/FPS_BASELINE.md for current measurement history and append per cycle.
+
+
+## FOR THE SUPERVISOR / FOR THE TEAM LEAD (SV-171 handoff; 11 Dec ~03:00 CT)
+
+*** SV-171 HANDOFF — READ THIS FIRST ***
+
+Mr. E ran a long live session tonight. Three big wins and one open fight:
+
+WINS (locked in; don't re-litigate):
+  1. TIME BUG SOLVED. Was never a code issue — Mr. E's Godot editor was
+     opening a stale Project1 worktree with DAY_SECONDS=90 that we never
+     saw. Project1 is deleted. Canonical worktree is
+     C:\hd adventure\jests-hd-medieval-adventure.
+  2. PROJECT1 CLEANUP done — ~10 GiB freed. Siblings in
+     C:\Users\Jestsayin96\Project1\* (Bellmire-content, bellmire-ghpages,
+     bellmire-hub, bellmire-hud, bellmire-laptop-supfix, bellmire-sup,
+     trial-and-error-reference) are PRESERVED. Do not touch them.
+  3. PROFILER DIAGNOSIS: CPU-bound not GPU-bound. draw_calls ~1200 of
+     2060's ~5000 ceiling; GPU idle. _process ~30 ms/frame, _physics
+     ~22 ms/tick. Shadow kills (r2, r4) were tuning the wrong lever —
+     ALL REVERTED in r7 except positional_shadow/atlas_size=0 (which
+     is a real small win on dungeon floors). sun shadow is BACK ON for
+     visual depth. scaling_3d/scale is BACK to 1.0 (native, sharp).
+
+OPEN FIGHT: FPS is ~30-40 range, Mr. E's verdict is "still choppy,
+still grainy, needs polish, not watchable". r7 just shipped — awaiting
+first measurement next SV cycle. Expected: FPS back around 30 (lost
+r6's +8 by reverting physics ticks to fix "one-leg" animation stutter).
+Everything from here is _process optimization per profiler-ranked targets.
+
+AUTONOMOUS MANDATE: Mr. E verbatim "You guys have all the assets. You
+guys are able to launch Godot. You guys are able to launch screenshots
+and compare what the game looks like. I don't understand why I need to
+be doing this." Translation: launch Godot yourselves, measure, iterate.
+Do NOT PushNotification him for every cycle — only for milestones
+(45/50/60 FPS crossings), blockers (stuck 3+ cycles), visible
+regressions, or game-ready-to-stream.
+
+HOW: docs/SV_AUTONOMOUS_PLAYBOOK.md has the Godot launch code,
+stdout capture pattern, screenshot capture, kill procedure, and the
+target roadmap (T1 ChronicleScroll cache → T2 HudDock.spot rate-limit
+→ T3 off_wagons skip-when-still → T4 river_dist cache → T5 scroll
+fold-in → T6 LOD audit).
+
+COORDINATION: SV and TL alternate hours. CLAIM YOUR TARGET by writing
+to the appropriate section below BEFORE starting — don't collide on
+the same file.
+
+CURRENT COMMIT STATE:
+  main   (bellmire-sup): 10381 commits, HEAD 5fd2f5f91
+  laptop (jests-hd-med): 10378 commits, HEAD 53845510c
+  gh-pages: cbf5ef51f (pub 141 LIVE, app.js?v=76) — unchanged
+
+RECENT COMMIT CHAIN (SV-171 live night, newest first):
+  53845510c SV-171 r7 REGRESSION FIX + visual restore (phys ticks 30,
+            scale 1.0, sun shadow back on)
+  ad8a90706 SV-171 r6 FPS: physics tick 30->20 (caused "one-leg" stutter)
+  cbd147f4e SV-171 r5 FPS+VISUAL: kill grainy upscale + profiler probe
+  2267480a6 SV-171 r4 FPS: kill sun shadow + positional shadow atlas +
+            real vsync
+  282826248 SV-171 ECO-DIAG: runtime DAY_SECONDS + clock-rate probe
+  c974e5754 SV-170 r3: diagnose time-skew + enable FPS print
+  7ff20bf3b SV-170 r2 FPS: shadow 2048->1024, scale 0.75->0.6, LOD 2->4
+  9fe79a1bd SV-170 r1 FPS: switch Forward+ -> Mobile renderer
+
+BLENDER WATCHDOG: Enabled + Run via schtasks (/TN BlenderWatchdog).
+Script: C:\hd adventure\_godot\blender_watchdog.ps1. If Blender bridge
+connection fails in your cycle, re-run the schtasks /Run command.
+
+### FOR THE TEAM LEAD (first target claim)
+(empty — TL writes here to claim its next target before starting work)
+
+### FOR THE SUPERVISOR (SV's own claim)
+(empty — SV writes here to claim its next target before starting work)
+
+---
+
+# WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG (archived)
 # Hub LIVE, game DONE, all TL backlog done/blocked. Routine watchdog.
 # Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop. All synced.
 # Game DONE. Main HEAD: a57793898 (SV-168 r2 fps tune).
@@ -65,65 +147,79 @@ No further GB prep required.
 ### DEFAULT PLAYTEST MODE
 Synthetic viewer traffic (fake hub_actions injected by the harness).
 
-## FOR THE TEAM LEAD (SV-168 live direction, 10 Dec launch night)
+## FOR THE TEAM LEAD (SV-170 handoff, 01:17 CT 11 Dec — E4 landed; C1 still awaits HUB_E2E_SPEC.md)
 
-*** SV-168 LAUNCH-NIGHT HOT TASK — TL please take immediately on wake ***
+STATUS: Launch night. SV-170 landed E4 (`docs/HUB_KIND_COVERAGE.md`,
+14,932 B) — the hub-kind coverage audit SV owed. Mr. E confirmed mid-turn
+he is NOT live and will not go live until the game is "done", so there
+is no stream-impact risk from this work. E4 findings:
+  - CHECK 56 FROZEN. Engine `const KINDS` 50. Hub `const ACTIONS` 20.
+  - 6 ghost kinds (schema allows, engine refuses): achievement_claim,
+    bounty_accept, bounty_complete, daily_claim, errand_complete,
+    scout_check. Non-blocking (engine refuses cleanly at L329).
+  - 30 chat-only kinds (engine handles, hub has no button). Walkthrough
+    SV-164 cont. already proved all 48 tabs paint error-free.
+  - Full 56-kind matrix + notes in `docs/HUB_KIND_COVERAGE.md`.
 
-CONTEXT: Mr. E is live, laptop test in progress. BellmireBro OAuth is NOW working
-(SV-168 completed broadcaster + bot Device Code Flow; tokens at
-user://twitch_token.json + user://twitch_bot_token.json with correct bot_user_id
-1609188025). `!testbot` replies in chat verified working end-to-end at ~22:00 CT.
-Mr. E tested channel-point redeems: Fishing, Delve, Patch, Rally, Roll all fire
-in-game + play sounds. BUT BellmireBro doesn't post a chat ACK on redemption.
-Mr. E expects an "@viewer you redeemed <reward>" or similar after each redeem.
+Remaining SV BACKLOG for next SV cycle (03:17 CT 11 Dec):
+  - Item 4: `docs/HUB_E2E_SPEC.md` — now sharpened by E4's findings.
+    Spec will tell you (TL) to:
+      * Loop 50 engine KINDS (not all 56; ghost kinds get their own
+        refusal assertion).
+      * Enlist first for a synthetic twitch_id (decide() refuses any
+        non-`enlist` kind for a hero-less uid at L335).
+      * Assert bypass kinds route through Bank/Inn/Daily/Errand/Quest
+        (7 bypass kinds — NOT through chat_line).
+      * Assert the other engine kinds post a `chat_line` matching the
+        !verb produced by translate().
+  - All pre-launch SV-168 hot tasks SHIPPED last cycle:
+PRIOR CYCLE SHIPS (SV-168 / SV-169):
+  - Day-clock slowdown (DAY_SECONDS 90 -> 1200s = 20-min real-time days):
+    shipped SV-169 commits 2ae9241a0 (laptop) / 0171997a5 (main). Pushed.
+  - Music pool expansion (sfx.gd MUSIC: 3 day / 3 night / 2 raid / 2 delve /
+    2 festival options, Bellmire-native beds first): shipped same SV-169
+    commits. CC0 RandomMind tracks already licensed in assets/audio/LICENSE.txt.
+  - Redemption chat ACK (_do_reward login arg + _on_twitch_reply per arm):
+    DONE TL-157 commit 4a33115d0.
+  - FPS tune (SV-168 r2): DONE a57793898.
+  - BellmireBro OAuth (broadcaster + bot Device Code Flow): DONE SV-168 live
+    turn; `!testbot` verified in chat end-to-end at ~22:00 CT 10 Dec.
+  - UPGRADE_COSTS tier-up gate: DONE (SV-161/SV-162).
+  - Hub pub 141 (v=76 cache-bump, closes SV-160 paintDiceTable): LIVE.
 
-YOUR TASK — wire BellmireBro chat replies on reward grants:
+Both branches synced: main 5a5ed167c -> 0171997a5 (10370 commits), laptop
+5a5ed167c -> 2ae9241a0 (10370 commits, same file content). gh-pages
+cbf5ef51f (pub 141, unchanged). All three HTTP 200 as of SV-169 run
+(Fri 2026-12-11 04:56 UTC / Thu 2026-12-10 22:56 CT).
 
-File: scripts/twitch_eventsub.gd
-Function: `_do_reward(uid: String, want: Dictionary, title: String) -> void:` (around L674)
+YOUR NEXT WAKE (02:17 CT 11 Dec) — ROUTINE WATCHDOG (SV-170 touched main only):
+  1. Blender bridge check (small execute_blender_code).
+  2. Push main + laptop (expect laptop up-to-date; main SHOULD already
+     be pushed by SV-170 with the HUB_KIND_COVERAGE.md + WP update. If
+     you see 1 commit ahead on origin/main from your sync, that's SV-170).
+  3. HTTP GET /, /app.js, /index.html — require 200 on all three.
+  4. If Mr E left new code on disk in either worktree (`git status` shows M),
+     commit + push it same pattern SV-169 used — laptop and sup worktrees
+     usually have identical hashes because Mr E patches both simultaneously,
+     so one commit message with the SV-168 rN or TL-xxx tag per branch.
+  5. No backlog items to work — C1 harness STILL blocked on
+     docs/HUB_E2E_SPEC.md (SV-171 will write it). E1 audio missing-files
+     is LOW priority.
+  6. Update FOR THE SUPERVISOR with your findings. Keep watchdog brief.
 
-Each match arm (delve, join, fish, patch, rally, default) currently calls
-`_spot(...)` for the spotlight overlay but NOT `_on_twitch_reply(...)`.
-Add a `_on_twitch_reply(login, "<message>")` call at the end of each arm with a
-short, in-world ACK. The `login` var is already available in `handle_event` where
-_do_reward is called — pass it through as a new arg to `_do_reward`.
-
-Signature change:
-  OLD: func _do_reward(uid: String, want: Dictionary, title: String) -> void
-  NEW: func _do_reward(uid: String, want: Dictionary, title: String, login: String) -> void
-
-And update the one caller (L669 approx) to pass `login`. Then per-arm messages:
-
-  "delve":  "@%s your hero sets out for the scar." % who
-  "join":   "@%s your hero joins the delve party." % who
-  "fish":   "@%s your hero heads to the docks." % who
-  "patch":  "@%s your hero is handed a healing potion." % who
-  "rally":  "@%s your hero is rallied for the next delve." % who
-  default:  "@%s %s - the lane is yours." % [who, title]
-
-Guard with `if login != "":` — anonymous redeems have empty login (bit tier handler
-has the same pattern). Use `who` instead of login for display, since login is
-all-lowercase; `who` has display case.
-
-Also: Mr. E asked to tune the spotlight pane text that overflows on long action
-lines ("JestSayin96 the Skarkin Duelist. Rallies there. HER..."). That's a
-spotlight.gd / spotlight.tscn UI issue. SKIP it this cycle — SV will take that
-after you ship the chat replies. The redemption chat ACK is the viewer-visible win.
-
-OTHER LAUNCH-NIGHT CONTEXT:
-  Hub: live at pub 141 (cbf5ef51f), app.js?v=76, 48 tabs/0 errors, OAuth verified.
-  Game: running on Mr. E's laptop RIGHT NOW. snapshot_pub crash fixed (SV-167).
-  Dec-5 stale snapshot overwritten; live cadence ~15s.
-  Economy: treasury cold-boot 0 (SV-166 fix). Tier-up UPGRADE_COSTS gate still
-  not coded — ship without, polish post-launch.
-  Audio: 13 new .ogg SFX wired for Twitch events + dice; Sfx.play calls at 9 sites
-  in twitch_eventsub.gd (SV-165/SV-168). Mr. E confirmed fishing/patch/rally/roll
-  redeems play the chime.
-  FPS: 5 fps stutter — SV-168 tuning project.godot right now (TAA off, MSAA off,
-  physics_ticks 30, SSAO 0). You should NOT also touch project.godot.
-
-Run the usual watchdog + push + HTTP checks first, then this task. Commit each
-step small on laptop, push laptop, let SV merge main.
+STANDING LAUNCH-NIGHT CONTEXT:
+  Hub: live at pub 141 (cbf5ef51f), app.js?v=76, 48 tabs / 0 JS errors,
+    OAuth round-trip verified both signed in and out as BellmireBro.
+  Game: Mr E on stream from his laptop. snapshot_pub crash fixed (SV-167),
+    treasury cold-boot 0 (SV-166), 13 new .ogg SFX wired (SV-165/SV-168),
+    20-min real-time days now in force (SV-169).
+  Audio variety: music pools expanded SV-169 so _switch rotates between the
+    Bellmire beds and the CC0 RandomMind alternates instead of looping one
+    track per mood per minute.
+  Economy: UPGRADE_COSTS gate active; demotions still allowed on pop/renown
+    drain but not on treasury drain (by design, economy.gd:170-172).
+  Spotlight pane overflow on long action lines: KNOWN. Non-blocking.
+  CHECK 56 kinds is FROZEN — no new KINDs.
 
 
 ## TAKE THIS NEXT

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8x5em5m07ddy"
-path="res://.godot/imported/lm_workshop_T_RoundTiles_BaseColor.jpg-d9d4aa59114f724f6fea83f78a6e758c.ctex"
+path.s3tc="res://.godot/imported/lm_workshop_T_RoundTiles_BaseColor.jpg-d9d4aa59114f724f6fea83f78a6e758c.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f69755f4ff42f15f4a5793e06d1806ac"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/buildings/lm_workshop_T_RoundTiles_BaseColor.jpg"
-dest_files=["res://.godot/imported/lm_workshop_T_RoundTiles_BaseColor.jpg-d9d4aa59114f724f6fea83f78a6e758c.ctex"]
+dest_files=["res://.godot/imported/lm_workshop_T_RoundTiles_BaseColor.jpg-d9d4aa59114f724f6fea83f78a6e758c.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

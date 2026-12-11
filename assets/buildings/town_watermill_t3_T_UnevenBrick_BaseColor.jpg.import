@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://clgdco5c6wtqr"
-path="res://.godot/imported/town_watermill_t3_T_UnevenBrick_BaseColor.jpg-f2c3eabe1c273e2cc2e31774a9f1956f.ctex"
+path.s3tc="res://.godot/imported/town_watermill_t3_T_UnevenBrick_BaseColor.jpg-f2c3eabe1c273e2cc2e31774a9f1956f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "9c390a1d1623a31111833d22a44c63a7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/buildings/town_watermill_t3_T_UnevenBrick_BaseColor.jpg"
-dest_files=["res://.godot/imported/town_watermill_t3_T_UnevenBrick_BaseColor.jpg-f2c3eabe1c273e2cc2e31774a9f1956f.ctex"]
+dest_files=["res://.godot/imported/town_watermill_t3_T_UnevenBrick_BaseColor.jpg-f2c3eabe1c273e2cc2e31774a9f1956f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

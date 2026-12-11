@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm2li2sveut06"
-path="res://.godot/imported/town_sawmill_t1_T_RockTrim_BaseColor.jpg-717ac82d71001a07eddb55e5305c4f21.ctex"
+path.s3tc="res://.godot/imported/town_sawmill_t1_T_RockTrim_BaseColor.jpg-717ac82d71001a07eddb55e5305c4f21.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4b3aaa160e72df92f25acbe7cea6b7d6"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/buildings/town_sawmill_t1_T_RockTrim_BaseColor.jpg"
-dest_files=["res://.godot/imported/town_sawmill_t1_T_RockTrim_BaseColor.jpg-717ac82d71001a07eddb55e5305c4f21.ctex"]
+dest_files=["res://.godot/imported/town_sawmill_t1_T_RockTrim_BaseColor.jpg-717ac82d71001a07eddb55e5305c4f21.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

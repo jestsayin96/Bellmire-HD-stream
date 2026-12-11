@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://du83v5k2tnmf3"
-path="res://.godot/imported/mk_house_b_T_WoodTrim_BaseColor.jpg-e6f6ef30a98175f9b162e33a13e0afab.ctex"
+path.s3tc="res://.godot/imported/mk_house_b_T_WoodTrim_BaseColor.jpg-e6f6ef30a98175f9b162e33a13e0afab.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a77a89ecf0bac723195c2a8a231730fc"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/buildings/mk_house_b_T_WoodTrim_BaseColor.jpg"
-dest_files=["res://.godot/imported/mk_house_b_T_WoodTrim_BaseColor.jpg-e6f6ef30a98175f9b162e33a13e0afab.ctex"]
+dest_files=["res://.godot/imported/mk_house_b_T_WoodTrim_BaseColor.jpg-e6f6ef30a98175f9b162e33a13e0afab.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

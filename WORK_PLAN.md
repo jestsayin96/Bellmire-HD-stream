@@ -1,4 +1,86 @@
-# WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG
+# WORK_PLAN.md — SV-171 FPS SPRINT (11 Dec ~03:00 CT) — AUTONOMOUS ITERATION MANDATE
+# Mr. E went to bed. Mandate: SV + TL iterate FPS + visual polish AUTONOMOUSLY.
+# Hub LIVE (pub 141, cbf5ef51f). main 10381 (5fd2f5f91), laptop 10378 (53845510c).
+# Read docs/SV_AUTONOMOUS_PLAYBOOK.md for the iteration loop and targets.
+# Read docs/FPS_BASELINE.md for current measurement history and append per cycle.
+
+
+## FOR THE SUPERVISOR / FOR THE TEAM LEAD (SV-171 handoff; 11 Dec ~03:00 CT)
+
+*** SV-171 HANDOFF — READ THIS FIRST ***
+
+Mr. E ran a long live session tonight. Three big wins and one open fight:
+
+WINS (locked in; don't re-litigate):
+  1. TIME BUG SOLVED. Was never a code issue — Mr. E's Godot editor was
+     opening a stale Project1 worktree with DAY_SECONDS=90 that we never
+     saw. Project1 is deleted. Canonical worktree is
+     C:\hd adventure\jests-hd-medieval-adventure.
+  2. PROJECT1 CLEANUP done — ~10 GiB freed. Siblings in
+     C:\Users\Jestsayin96\Project1\* (Bellmire-content, bellmire-ghpages,
+     bellmire-hub, bellmire-hud, bellmire-laptop-supfix, bellmire-sup,
+     trial-and-error-reference) are PRESERVED. Do not touch them.
+  3. PROFILER DIAGNOSIS: CPU-bound not GPU-bound. draw_calls ~1200 of
+     2060's ~5000 ceiling; GPU idle. _process ~30 ms/frame, _physics
+     ~22 ms/tick. Shadow kills (r2, r4) were tuning the wrong lever —
+     ALL REVERTED in r7 except positional_shadow/atlas_size=0 (which
+     is a real small win on dungeon floors). sun shadow is BACK ON for
+     visual depth. scaling_3d/scale is BACK to 1.0 (native, sharp).
+
+OPEN FIGHT: FPS is ~30-40 range, Mr. E's verdict is "still choppy,
+still grainy, needs polish, not watchable". r7 just shipped — awaiting
+first measurement next SV cycle. Expected: FPS back around 30 (lost
+r6's +8 by reverting physics ticks to fix "one-leg" animation stutter).
+Everything from here is _process optimization per profiler-ranked targets.
+
+AUTONOMOUS MANDATE: Mr. E verbatim "You guys have all the assets. You
+guys are able to launch Godot. You guys are able to launch screenshots
+and compare what the game looks like. I don't understand why I need to
+be doing this." Translation: launch Godot yourselves, measure, iterate.
+Do NOT PushNotification him for every cycle — only for milestones
+(45/50/60 FPS crossings), blockers (stuck 3+ cycles), visible
+regressions, or game-ready-to-stream.
+
+HOW: docs/SV_AUTONOMOUS_PLAYBOOK.md has the Godot launch code,
+stdout capture pattern, screenshot capture, kill procedure, and the
+target roadmap (T1 ChronicleScroll cache → T2 HudDock.spot rate-limit
+→ T3 off_wagons skip-when-still → T4 river_dist cache → T5 scroll
+fold-in → T6 LOD audit).
+
+COORDINATION: SV and TL alternate hours. CLAIM YOUR TARGET by writing
+to the appropriate section below BEFORE starting — don't collide on
+the same file.
+
+CURRENT COMMIT STATE:
+  main   (bellmire-sup): 10381 commits, HEAD 5fd2f5f91
+  laptop (jests-hd-med): 10378 commits, HEAD 53845510c
+  gh-pages: cbf5ef51f (pub 141 LIVE, app.js?v=76) — unchanged
+
+RECENT COMMIT CHAIN (SV-171 live night, newest first):
+  53845510c SV-171 r7 REGRESSION FIX + visual restore (phys ticks 30,
+            scale 1.0, sun shadow back on)
+  ad8a90706 SV-171 r6 FPS: physics tick 30->20 (caused "one-leg" stutter)
+  cbd147f4e SV-171 r5 FPS+VISUAL: kill grainy upscale + profiler probe
+  2267480a6 SV-171 r4 FPS: kill sun shadow + positional shadow atlas +
+            real vsync
+  282826248 SV-171 ECO-DIAG: runtime DAY_SECONDS + clock-rate probe
+  c974e5754 SV-170 r3: diagnose time-skew + enable FPS print
+  7ff20bf3b SV-170 r2 FPS: shadow 2048->1024, scale 0.75->0.6, LOD 2->4
+  9fe79a1bd SV-170 r1 FPS: switch Forward+ -> Mobile renderer
+
+BLENDER WATCHDOG: Enabled + Run via schtasks (/TN BlenderWatchdog).
+Script: C:\hd adventure\_godot\blender_watchdog.ps1. If Blender bridge
+connection fails in your cycle, re-run the schtasks /Run command.
+
+### FOR THE TEAM LEAD (first target claim)
+(empty — TL writes here to claim its next target before starting work)
+
+### FOR THE SUPERVISOR (SV's own claim)
+(empty — SV writes here to claim its next target before starting work)
+
+---
+
+# WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG (archived)
 # Hub LIVE, game DONE, all TL backlog done/blocked. Routine watchdog.
 # Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop. All synced.
 # Game DONE. Main HEAD: a57793898 (SV-168 r2 fps tune).

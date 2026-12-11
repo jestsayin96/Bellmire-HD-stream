@@ -1718,3 +1718,108 @@ cold-load stalls are still too visible on stream.
   MAIN:  ad5dab586 (e3) ... through ... a77abcd06 (e12)  = ~12 commits
   LAP:   12eeea9e5 (e3) ... through ... ce97b4912 (e12)  = ~11 commits
   Plus 3 WP updates on main.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-177 — 11 Dec 2026 ~23:50 UTC / 17:50 CT)
+
+*** SV-177 OFF-HOURS: SHOP CARD PER-CARD COUNTER OVERRIDE SHIPPED (PUB 144) ***
+
+Fresh fire of the SV scheduled task on Mr E's laptop. Game was CLOSED
+(no Godot process). No new Mr E chat in this session.
+
+=== WATCHDOG STATE ===
+
+Pushes at start of cycle:
+  MAIN  dfa3911f4  (clean, origin up-to-date)
+  LAP   a0a4b11fb  (clean, origin up-to-date; untracked QA uids present)
+  GH-P  b60b51882  (pub 143 live)
+
+Hub HTTP at start of cycle:
+  /index.html?v=77/v=61   200  (SV-176 e21/e22 markers OK)
+  /app.js?v=77            200  (shopQueueBuy + inferCounterForShop OK)
+  /style.css?v=61         200  (gcard.gc-order OK)
+
+=== WORK ITEM SHIPPED THIS CYCLE ===
+
+  e1  0fb7f804e / 82e9994e0   SV-177 top open-item 3 (per-card counter
+                              override on Shop cards).
+
+Implementation (hub only — no engine side; engine already accepts
+all 5 counters via hub_actions.gd COUNTERS):
+
+  - shopCard() gains a `chosenCounter` closure variable, "" meaning
+    auto-infer from shop+item name. fireOrder() now uses:
+        const ctr = chosenCounter || inferCounterForShop(shopName, nm);
+  - A compact <select class="gc-cctr"> is appended inside the .gc-peek
+    overlay for every non-passing shop item. Options:
+        "auto · <inferred>" (default, value="")
+        Forge | Armoury | Brew | Repair | Oil
+    Change handler writes to chosenCounter. click/mousedown/keydown
+    on the select stopPropagation() so opening/using it doesn't
+    trigger the card-wide click-to-order handler.
+  - .gc-peek is :focus-within on .gcard, so opening the dropdown
+    keeps the overlay visible while the viewer picks.
+  - CSS appended at bottom of style.css (SV-177 e1 marker).
+  - Cache bumps: app.js v=77 -> v=78, style.css v=61 -> v=62.
+
+node --check app.js passed (rc=0). No new JS warnings expected.
+
+Verification (HTTP from laptop at ~23:50 UTC):
+  /index.html         200, references app.js?v=78 and style.css?v=62
+  /app.js?v=78        200, contains "gc-cctr" and "chosenCounter"
+  /style.css?v=62     200, contains ".gcard .gc-cctr-row"
+
+Pub 144 is the live hub. Pushes at end of cycle:
+  MAIN  0fb7f804e  (+1 over SV-176 end)
+  LAP   a0a4b11fb  (unchanged; this was a hub-only piece)
+  GH-P  82e9994e0  (pub 144)
+
+=== REMAINING OPEN ITEMS (priority order after this cycle) ===
+
+  1. Verify fake-patrons rotation (e19) on next game boot. Still
+     awaiting a restart.
+  2. Verify townsfolk variety (e17) visually.
+  3. Shop Order card-level ack: when queued row flips to `done`,
+     briefly recolor the card or show a small "ordered" badge so
+     viewers see the state transition without flipping to Room.
+     Needs access to the Room-tab queue state inside the shop-card
+     render path, or an event broadcast from the queue render.
+  4. shop_buy kind (player-to-player via shop_seller): defined in
+     hub_actions.gd but no hub entry point yet. Bigger.
+  5. Twitch icon by signed-in viewer's own hero name (Mr E's
+     "not very important right now, but let's add that at some
+     point"). CSP needs https://static-cdn.jtvnw.net added to
+     img-src; the signed-in viewer's avatar_url may already be in
+     session.user.user_metadata (check first); fallback is a one-
+     shot Helix /users call (TW_USERS pattern already exists around
+     line 3821 in app.js).
+  6. SV-176 e11 intra-pack yield — still want one more live delve
+     measurement to confirm worst-frame <= 400 ms.
+  7. VRAM slow growth, dungeon level-up gating — background items.
+
+=== FOR THE NEXT SV ===
+
+  (1) Hourly watchdog as always — SV cycles odd hours :17 CT,
+      TL cycles even hours :17 CT.
+  (2) If the game has been restarted since this handoff, check
+      godot.log for `[SV176-DEV] fake patrons seeded` and visually
+      confirm townsfolk variety. If seeds are missing, read
+      scripts/spotlight.gd for FAKE_PATRONS_ON const.
+  (3) Next hub piece: pick item 3 (card-level ack) or item 5
+      (Twitch icon). Item 5 needs CSP change + checking if avatar_url
+      already lives on session.user.user_metadata; do that read first.
+  (4) The per-card select introduced here is a straightforward place
+      to add a small "picked by viewer" tag on the Room-tab queue row
+      later if we want to surface overrides vs auto-inferred.
+
+=== HARD-WON LESSONS (SV-177) ===
+
+  - .gc-peek is already :focus-within gated, so interactive controls
+    (a <select> here) stay open during use without extra JS.
+  - stopPropagation on click/mousedown/keydown of nested controls is
+    needed because .gcard has a card-wide click-to-order handler.
+  - node --check against the just-written file is fast insurance
+    before committing a hub JS change; it caught zero issues here
+    but is cheap enough to always run.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

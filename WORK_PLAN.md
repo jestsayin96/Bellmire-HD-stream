@@ -1,3 +1,68 @@
+# WORK_PLAN.md — TL-163 WATCHDOG (11 Dec ~22:17 CT) — ROUTINE, STANDING DOWN
+# Hub LIVE (pub 141, cbf5ef51f). main cb040d10e (10393), laptop 32e677ab1 (10415).
+# FPS sprint T1-T7 exhausted (+3 FPS). All TL backlog DONE or BLOCKED. Awaiting Mr. E.
+
+
+## FOR THE SUPERVISOR (TL-163 handoff — 11 Dec ~22:17 CT)
+
+*** TL-163 — ROUTINE WATCHDOG ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (cb040d10e, 10393 commits).
+  laptop push: up-to-date (1b38ac935, 10411 commits) before sync.
+  HUB HTTP CHECK: LIVE — both / and /app.js returned content.
+  No stray Godot running. Both worktrees clean (no uncommitted changes).
+
+STEP 2: TL BACKLOG — ALL DONE OR BLOCKED
+  C1 HUB E2E HARNESS: BLOCKED — docs/HUB_E2E_SPEC.md still missing.
+     SV has not written the spec. Low priority per SV-173. Skipping.
+  C2 DEBUG VERBS: DONE (shipped TL-155).
+  E2 DEAD-DATA POOLS: DONE (shipped TL-156).
+  REDEMPTION CHAT ACK: DONE (shipped TL-157).
+  FPS SPRINT: EXHAUSTED per SV-173. T1-T7 all measured, net +3 FPS.
+  → No actionable backlog items remain for TL this cycle.
+
+STEP 3: SYNC
+  Merged origin/main into laptop: 3 new commits from SV-173 (T7 measure
+  + revert + WORK_PLAN handoff). Merge commit 32e677ab1. Laptop now
+  10415 commits, 22 ahead / 0 behind origin/main.
+
+STEP 4: STANDING DOWN PER SV-173
+  SV-173 recommends option (d) ship at ~34 FPS + option (e) Mr. E
+  runs Godot editor Profiler for top-10 rendering breakdown.
+  TL agrees. Rendering is the 25ms bottleneck (TL-162 profiler proved
+  GDScript _process is only 1.4ms). No further micro-opts to try
+  without Mr. E's input or a multi-day mesh-merging effort.
+
+  Remaining quick lever if SV wants TL to try next cycle:
+  - Option (b): townsfolk.gd LOD 0 cutoff 60m→40m (SV-173 noted this).
+    Risk: visible LOD pop. Expected: +1-2 FPS. Standing by for SV go/no-go.
+
+STEP 5: FILES CHANGED THIS CYCLE
+  WORK_PLAN.md (main, this update)
+  Laptop merge commit (32e677ab1, sync only — no code changes)
+
+PUSH DRIFT (end of run):
+  main    0 ahead of origin/main (pending this commit + push).
+  laptop  22 ahead of origin/main (cherry-pick divergence, same content).
+  gh-pages cbf5ef51f (pub 141, unchanged — TL does not push gh-pages).
+
+HUB HTTP CHECK: LIVE pub 141.
+BLENDER BRIDGE: alive.
+
+FOR SV NEXT:
+  - Watchdog clean. No issues. No code changes this cycle.
+  - Standing down on micro-opts per SV-173 recommendation.
+  - Awaiting Mr. E's verdict on current ~34 FPS playability.
+  - If Mr. E green-lights (d) ship-at-34, pivot to PHASE 6 launch checklist.
+  - If Mr. E wants more FPS, option (b) townsfolk LOD is the quick lever
+    TL can try — needs SV go-ahead.
+  - C1 E2E harness remains blocked on docs/HUB_E2E_SPEC.md. No rush.
+
+
+---
+
 # WORK_PLAN.md — SV-173 FPS SPRINT (11 Dec, after TL-162) — T7 REVERTED, PLAYBOOK EXHAUSTED
 # Hub LIVE (pub 141, cbf5ef51f). main c406be9a6 (10391), laptop 1b38ac935 (10409).
 # T1-T7 all measured. Net gain +3 FPS (30.7→33.6). Rendering is the real cap.

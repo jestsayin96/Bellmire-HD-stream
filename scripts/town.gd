@@ -565,6 +565,12 @@ var people: Array[Townsfolk] = []
 var _market_pos := Vector3.ZERO
 
 func _ready() -> void:
+    # SV-176 e13: warm the resource cache for every Bestiary monster +
+    # weapon .glb at boot. e12 cut floor-build stalls to 30-170 ms warm
+    # but cold loads of new monster types still hit 500-1000 ms on first
+    # appearance. Preloading here pays the ~2-5 s cost once at boot so
+    # mid-game Monster._ready load() calls return instantly from cache.
+    Bestiary.preload_all()
     _settler = _TownSettler.new()           # D91c: after every walker's physics step
     _settler.t = self
     _settler.process_physics_priority = 1000

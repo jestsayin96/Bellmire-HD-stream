@@ -123,6 +123,14 @@ func _nav_reset() -> void:
 	_prog.clear()
 
 func _next_floor() -> void:
+	# SV-176 e3: hold the state machine out while dun.build is yielding
+	# across frames (dungeon_hd.gd:187 spreads a 1500-2200ms node spawn
+	# over 5 frames). Without this guard the "descend" arm of the match
+	# in _physics_process keeps calling _next_floor every tick until the
+	# await resolves, which would re-free the fresh dun. _initiative()
+	# sets state back to "fight" at the end of this function when the
+	# floor is fully dressed, so nothing else has to clear "building".
+	state = "building"
 	_nav_reset()
 	_back_to = ""                  # D83: whatever pulled them back into a fight was on the last floor
 	floor_no += 1
@@ -137,7 +145,7 @@ func _next_floor() -> void:
 	dun.position = Vector3(float(lane) * 700.0, DELVE_Y, 0)
 	add_child(dun)
 	if dun.info.is_empty():
-		dun.build(floor_no)
+		await dun.build(floor_no)
 	# FloorGen's entry/exit are relative to the floor's own origin
 	var entry: Vector3 = dun.info["entry"] + dun.global_position
 	var i := 0

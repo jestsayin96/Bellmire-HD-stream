@@ -193,10 +193,27 @@ func build(n: int) -> void:
     monsters.clear()
     _reach = {}
     _rng.seed = hash("hd:%d" % n)
+    # SV-176 e3: floor loads were a hard 1500-2200 ms main-thread stall
+    # (measured on floor 5 + Grubmother boss: _process=1993.7 ms, 1 FPS
+    # for ~2 s, the "5-sec freeze" Mr E reported). Spawning 1500-2200
+    # nodes in a single frame was the cause. FloorGen.build populates
+    # `info` (entry/exit/cells/keep_clear/theme_name) synchronously,
+    # so a caller that awaits build() sees a usable info the moment
+    # the first yield lands; the four heavy phases then get one frame
+    # each, so the stall is spread over 5 frames instead of one. Delve
+    # at delve.gd:140 uses `await dun.build(n)` and sets state="building"
+    # before the call so the state machine does not re-enter _next_floor
+    # during the yields. _dress/_people/_atmos/_decals read info but do
+    # not read each other's output, so the order and the yields between
+    # them are safe.
     info = FloorGen.build(self, n, Vector3.ZERO)
+    await get_tree().process_frame
     _dress()
+    await get_tree().process_frame
     _people()
+    await get_tree().process_frame
     _atmos()
+    await get_tree().process_frame
     _decals()
 
 ## ---------------------------------------------------------------- L28d: detail decals

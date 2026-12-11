@@ -3626,3 +3626,10 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .gcard .gc-order:disabled { opacity: .6; cursor: default; background: var(--parch-2, #f3dea4); color: var(--ink); }
 /* Keep the foot a tidy pill + price + button row even when it wraps to two lines. */
 .gcard .gc-foot { align-items: center; row-gap: 3px; }
+
+/* SV-177 e1: per-card counter override select inside the Shop card peek overlay. The peek stays visible via
+   :focus-within on .gcard, so opening the <select> doesn't dismiss the overlay. The row is sized small to
+   avoid pushing other peek lines around. */
+.gcard .gc-cctr-row { margin-top: 4px; font-size: .72rem; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 2px; max-width: 100%; }
+.gcard .gc-cctr { font: inherit; font-size: .72rem; padding: 1px 6px; border: 1px solid var(--edge-2); border-radius: 4px; background: var(--parch-2, #f3dea4); color: var(--ink); cursor: pointer; max-width: 120px; }
+.gcard .gc-cctr:focus-visible { outline: 2px solid var(--teal-ink, #275c5f); outline-offset: 1px; }

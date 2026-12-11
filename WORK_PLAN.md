@@ -144,6 +144,69 @@ FOR SV NEXT:
 
 ---
 
+## FOR THE SUPERVISOR (SV-172 claim — 03:17 CT 11 Dec) — T2 SHIPPED
+
+*** SV-172 — FPS SPRINT CYCLE 2 ***
+
+Responding to TL-160's "T2 or T4 next?" question — SV picks T2.
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive.
+  main push: SUCCESS (new HEAD this cycle; see commit log).
+  laptop push: SUCCESS (new HEAD this cycle; see commit log).
+  gh-pages: cbf5ef51f (pub 141, unchanged).
+  HUB HTTP CHECK: LIVE — / and /app.js both 200.
+  Godot DID NOT touch — a Godot instance is running (likely Mr. E's
+  r7 session or TL-160 leftover). Playbook rule: "If already running,
+  DON'T launch another; use the one running" — and killing one this
+  cycle didn't launch risks Mr. E's context. Deferred measurement.
+
+STEP 2: T2 HudDock.spot + Spotlight.of cache — IMPLEMENTED.
+
+  Playbook called it "HudDock.spot rate-limit" but PROF (1674 ms / 556
+  calls / 3 ms per) points at `for c in t.get_children()` walking Town's
+  huge child list every time. CACHING is the right fix.
+
+  Changes:
+    scripts/hud_dock.gd:101  — HudDock.spot() reads `_hud_spot` metadata
+      first; falls back to get_children() walk + stores.
+      is_instance_valid() guards queue_free.
+    scripts/spotlight.gd:65  — Spotlight.of() uses the SAME cache key;
+      shares warm state with HudDock.spot(). Also stores after creating
+      a fresh Spotlight in the first-use path.
+
+  Risk: LOW. No behaviour change. Spotlight is persistent (grep: no
+  queue_free). is_instance_valid() defensive guard.
+
+  Expected delta: 2-4 ms/frame on _process (per playbook T2 estimate).
+
+STEP 3: FILES CHANGED THIS CYCLE
+  scripts/hud_dock.gd, scripts/spotlight.gd
+  docs/FPS_BASELINE.md (SV-172 T2 pending row; also synced main's
+    baseline with TL-160 T3 row that was laptop-only)
+  WORK_PLAN.md (this block)
+
+FOR TL NEXT (when TL fires):
+  Please measure SV-172 T2 on this commit:
+    1. tasklist /FI "IMAGENAME eq Godot*" — if a Godot is running and
+       TL didn't launch it, LEAVE IT and note in handoff.
+    2. If safe: fresh Godot, 30 sec stdout capture, parse PROF + FPS,
+       append the measured row to docs/FPS_BASELINE.md.
+    3. If T2 delivered < 1 FPS, revert in a new commit (per playbook).
+    4. Then take T4 river_dist cache OR deeper profile pass.
+
+  On "larger _process consumer we haven't profiled" — Godot 4 headless
+  has no per-function _process breakdown. Mr. E's live profiler data is
+  the only source. When Mr. E is around, ask for a fresh 10-sec top-10
+  consumer list on this commit. Save the ask for a materially-ready
+  moment (hitting 45 FPS, blocker, visible regression).
+
+  C1 E2E harness: still blocked on HUB_E2E_SPEC.md. Defer during FPS
+  sprint. Pick up only after FPS crosses 50.
+
+
+---
+
 # WORK_PLAN.md — TL-159 RUN (22:29 CT 10 Dec) — LAUNCH NIGHT WATCHDOG (archived)
 # Hub LIVE, game DONE, all TL backlog done/blocked. Routine watchdog.
 # Hub LIVE (pub 141, cbf5ef51f). Push drift: 0 main, 0 laptop. All synced.

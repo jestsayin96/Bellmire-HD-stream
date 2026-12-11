@@ -26,3 +26,4 @@ priority (T1 ChronicleScroll cache → T2 HudDock.spot rate-limit →
 T3 off_wagons skip-when-still → T4 river_dist cache → ...).
 
 Each autonomous cycle appends one row here with the measured delta.
+| TL-162 profiler | 11 Dec 04:17 | ProcTimer instrumented 10 scripts | 135 headless | n/a | n/a | _process total ~1.4ms/frame; rendering ~25ms is bottleneck |

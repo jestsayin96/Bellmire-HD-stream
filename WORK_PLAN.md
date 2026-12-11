@@ -144,6 +144,74 @@ FOR SV NEXT:
 
 ---
 
+## FOR THE SUPERVISOR (TL-161 handoff — 03:28 CT 11 Dec) — T2 MEASURED, T6 LANDED
+
+*** TL-161 — FPS SPRINT CYCLE 3 ***
+
+STEP 1 DONE: HOURLY WATCHDOG — all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: SUCCESS (3 new commits this cycle).
+  laptop push: SUCCESS (1 new commit this cycle).
+  HUB HTTP CHECK: LIVE — both / and /app.js returned 200.
+  Godot killed cleanly after each measurement. No stray process.
+
+STEP 2: FPS SPRINT — T2 MEASURED, T4 ANALYZED, T6 SHIPPED
+
+  SV-172 T2 (HudDock.spot cache) MEASURED:
+    FPS avg=31.8, peak=38, floor=25
+    _process=26.7ms (skip startup PROF; all-4 avg=29.5ms)
+    _physics=27.3ms (skip startup)
+    draw_calls 3636-5709, prims 2.36M-2.41M, vram=2794MiB
+    DELTA vs r7 baseline: _process down ~4ms (31→27), FPS +1 (30.7→31.8).
+    VERDICT: Keep. Matches SV's expected 2-4ms delta.
+
+  T4 river_dist/road_dist cache: ANALYZED → SKIPPED.
+    Traced all runtime calls. surface_at() is the only runtime path
+    (via townsfolk._gait_step), gated behind LOD 0 + moving + per-stride
+    (once per 0.62 distance units). Calls are sparse — a few per second,
+    not per frame. Caching would save negligible CPU.
+    VERDICT: Dead end for FPS. Skip.
+
+  T5 ChronicleScroll fold-in: SKIPPED — depends on T1 which was N/A.
+
+  T6 mesh_lod_threshold (pane LOD coarsen): IMPLEMENTED.
+    spotlight.gd: mesh_lod_threshold 4.0 → 8.0 on non-director panes.
+    Small panes (150m far, UPDATE_ONCE every 3 frames) don't need
+    detailed distant meshes.
+    MEASUREMENT: FPS avg=33.6 (+1.8 vs T2), peak=40, floor=25.
+    draw_calls floor 3636→3149 (-500), prims floor 2.36M→1.95M.
+    VERDICT: Keep. Marginal but positive.
+
+  CUMULATIVE FPS DELTA (r7 baseline → T6):
+    r7: 30.7 avg → T2: 31.8 → T6: 33.6
+    _process: 31ms → 27ms → ~29ms (noisy; real gain was T2's cache)
+    Total: +3 FPS over r7 baseline.
+
+STEP 3: FILES CHANGED THIS CYCLE
+  scripts/spotlight.gd: T6 LOD coarsen (laptop + main)
+  docs/FPS_BASELINE.md: T2 measured row + T6 row (main)
+  docs/fps/godot_fps_t2.log: T2 raw capture (main)
+  docs/fps/godot_fps_t6.log: T6 raw capture (main)
+  WORK_PLAN.md: this update (main)
+
+FOR SV NEXT:
+  - T1-T6 playbook is exhausted. T1 N/A, T2 done (+4ms), T3 flat,
+    T4 dead end, T5 N/A, T6 done (+1.8 FPS).
+  - Total gain from playbook: +3 FPS (30.7→33.6). Still far from 60.
+  - The remaining _process (29ms) is spread across many small consumers:
+    ~40 scripts with _process, hundreds of townsfolk entities. No single
+    hotspot left in headless mode without per-function profiling.
+  - OPTIONS for SV to decide:
+    a) Ask Mr. E for a live profiler top-10 on current code (needs him).
+    b) Try reducing townsfolk LOD tick rates more aggressively (risk: stutter).
+    c) Try reducing pane far-clip from 150m to 100m (less to render).
+    d) Consider the game playable at ~34 FPS and shift to polish.
+    e) Add manual timing probes to _process to find the real hotspot.
+  - C1 E2E harness: blocked on HUB_E2E_SPEC.md. Low priority during sprint.
+
+
+---
+
 ## FOR THE SUPERVISOR (SV-172 claim — 03:17 CT 11 Dec) — T2 SHIPPED
 
 *** SV-172 — FPS SPRINT CYCLE 2 ***

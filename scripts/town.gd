@@ -3609,11 +3609,24 @@ func _build_range(wood: Material) -> void:
             ring.rotation.z = PI * 0.5
             ring.position = Vector3(tp.x - 0.18 - float(r) * 0.005, g + 1.3, tp.z)
             add_child(ring)
-    # a low fence round the lane
-    for k in range(9):
-        for sgn in [-1.0, 1.0]:
-            var fp := line + f * (2.0 + float(k) * 3.0) + side * (7.5 * float(sgn))
-            _spawn_raw(MKPROPS, "Prop_WoodenFence_Single", Vector3(fp.x, height_at(fp.x, fp.z), fp.z), PI * 0.5, 1.0)
+    # a low fence round the lane (SV-175 MultiMesh: 18 instances -> 1 draw call)
+    var _rng_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
+    if _rng_fence_mesh:
+        var _rng_fx: Array[Transform3D] = []
+        var _rng_b := Basis(Vector3.UP, PI * 0.5)
+        for k in range(9):
+            for sgn in [-1.0, 1.0]:
+                var fp := line + f * (2.0 + float(k) * 3.0) + side * (7.5 * float(sgn))
+                _rng_fx.append(Transform3D(_rng_b, Vector3(fp.x, height_at(fp.x, fp.z), fp.z)))
+        var _rng_mm := MultiMesh.new()
+        _rng_mm.transform_format = MultiMesh.TRANSFORM_3D
+        _rng_mm.mesh = _rng_fence_mesh
+        _rng_mm.instance_count = _rng_fx.size()
+        for i in range(_rng_fx.size()):
+            _rng_mm.set_instance_transform(i, _rng_fx[i])
+        var _rng_mmi := MultiMeshInstance3D.new()
+        _rng_mmi.multimesh = _rng_mm
+        add_child(_rng_mmi)
     _objs.append([line + f * 14.0, 16.0])
     _site("range", line - f * 2.0, line - f * 0.5)
 
@@ -4397,6 +4410,9 @@ func _animal(kind: String, c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: 
     animals.append(a)
 
 func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: Vector3) -> void:
+    # SV-175 MultiMesh: one MM per pen (was ~30 draw calls / pen -> 1)
+    var _pen_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
+    var _pen_fx: Array[Transform3D] = []
     var corners := [[-1.0, -1.0, 1.0, -1.0], [1.0, -1.0, 1.0, 1.0], [1.0, 1.0, -1.0, 1.0], [-1.0, 1.0, -1.0, -1.0]]
     for cr in corners:
         var p0 := c + sd * (hw * float(cr[0])) + fw * (hd * float(cr[1]))
@@ -4410,7 +4426,18 @@ func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: 
             if gate_side and absf(float(k) - float(n) * 0.5) < 0.6:
                 continue
             var q := p0 + dirv * (2.0 * (float(k) + 0.5))
-            _spawn_raw(MKPROPS, "Prop_WoodenFence_Single", Vector3(q.x, height_at(q.x, q.z), q.z), atan2(dirv.x, dirv.z) - PI * 0.5, 1.0)
+            var _pen_b := Basis(Vector3.UP, atan2(dirv.x, dirv.z) - PI * 0.5)
+            _pen_fx.append(Transform3D(_pen_b, Vector3(q.x, height_at(q.x, q.z), q.z)))
+    if _pen_fence_mesh and not _pen_fx.is_empty():
+        var _pen_mm := MultiMesh.new()
+        _pen_mm.transform_format = MultiMesh.TRANSFORM_3D
+        _pen_mm.mesh = _pen_fence_mesh
+        _pen_mm.instance_count = _pen_fx.size()
+        for i in range(_pen_fx.size()):
+            _pen_mm.set_instance_transform(i, _pen_fx[i])
+        var _pen_mmi := MultiMeshInstance3D.new()
+        _pen_mmi.multimesh = _pen_mm
+        add_child(_pen_mmi)
     # trough + hay inside
     var tr := c + sd * (hw - 1.2) + fw * (hd - 1.4)
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()

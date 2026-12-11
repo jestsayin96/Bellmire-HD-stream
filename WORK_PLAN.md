@@ -1230,3 +1230,130 @@ Then delve.gd:140 needs `await dun.build(floor_no)`. Caller change is
 small; search for `.build(floor_no)` and `.build(n)` in delve.gd.
 Validate: `godot --headless --path lap --script res://scripts/qa/val_dungeon.gd`
 with a loader for dungeon_hd.gd.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-176 — 11 Dec 2026 ~13:17 CT)
+
+*** SV-176 — FLOOR-FREEZE FIX SHIPPED (THE ONE SV-175 FLAGGED) ***
+
+SHIPPED THIS CYCLE:
+  - laptop 12eeea9e5  SV-176 e3: yield between dungeon floor-build phases
+  - main   ad5dab586  (cherry-pick of 12eeea9e5)
+
+  Pushed both; origin/main=ad5dab586, origin/laptop=12eeea9e5.
+  laptop rev-count 10438, main rev-count 10405.
+
+WHAT CHANGED (26 lines):
+  - scripts/dungeon_hd.gd:187 `build(n)` now awaits
+    `get_tree().process_frame` between FloorGen.build / _dress /
+    _people / _atmos / _decals. Each heavy phase gets its own frame.
+  - scripts/delve.gd:125 `_next_floor()` sets `state = "building"`
+    as its first line (prevents physics match from re-firing
+    _next_floor during the yields; _initiative() still sets state
+    back to "fight" at the end).
+  - scripts/delve.gd:140 changed `dun.build(floor_no)` to
+    `await dun.build(floor_no)`.
+
+PHASE DEPENDENCIES AUDITED:
+  - _dress reads info only.
+  - _people reads info; writes `monsters` and `lord`.
+  - _atmos reads info AND `lord` (set by _people) -> phase order matters.
+  - _decals reads info only.
+  No phase reads another phase's output through anything other than
+  `info` (populated by FloorGen.build BEFORE first yield) or `lord`
+  (set by _people before _atmos runs). The fix is dependency-safe.
+
+VALIDATION:
+  - Headless parse: both files load clean (sv176_syntax_check.gd, rc=0).
+  - Hub HTTP: /, /app.js, /index.html all 200 (post-push).
+  - No runtime test yet — needs Mr E to F5 and descend a floor.
+
+EXPECTED STREAM IMPACT:
+  Before: 1 frame at 1993.7 ms (1 FPS for ~2 s, visible freeze).
+  After:  5 frames at ~400 ms each worst case (still a stutter,
+    but no hard freeze, and camera + chat keep updating).
+  The stutter can be smoothed further by stage B (pre-build next
+  floor in background) if Mr E thinks 400ms is still too much.
+  Not doing B this cycle because A should be enough and B is a
+  larger change.
+
+HOW TO TELL IT WORKED:
+  - Launch game, send a party to a dungeon.
+  - Watch user://logs/godot.log for `Floor N -` feed lines.
+  - The next-line PROF should show `_process < 500 ms` instead of
+    the ~2000 ms SV-175 observed.
+  - Viewer side: floor transitions are a stutter, not a lock-up.
+
+RISK / ROLLBACK:
+  - If the fix causes a crash on first floor load, roll back:
+    `git revert ad5dab586` on main + `git revert 12eeea9e5` on
+    laptop, push both. Likely crash site: delve.gd:142
+    `dun.info["entry"]` if build fails to await properly.
+  - If the "building" state has a side effect somewhere outside the
+    match statement, roll back the delve.gd:125 state= line only
+    (revert adds the line, leave build() awaited).
+
+=== WATCHDOG ===
+
+  - MAIN  a664dbc2a -> ad5dab586 (1 commit, SV-176)
+  - LAP   5ab968ab2 -> 12eeea9e5 (1 commit, SV-176)
+  - HUB   cbf5ef51f (pub 141) HTTP /=200 /app.js=200 /index.html=200
+  - No pre-existing dirty files committed by SV-176 (project.godot
+    editor-noise reverted; stray .uid files for draw_call_attribution
+    and proc_timer left untracked for the next cycle to decide).
+
+=== MR E OPEN ITEMS (STATUS AFTER SV-176) ===
+
+  0. DUNGEON FLOOR FREEZE: FIX SHIPPED (THIS CYCLE). Needs Mr E
+     to F5 and verify. If PROF `_process` stays under 500ms on a
+     floor load, close this item.
+  1. SSAO / renderer A/B: AWAITING MR E.
+  2. Director camera black: NOT TOUCHED.
+  3. Butter-yellow citizens: NOT TOUCHED.
+  4. Pen inside building: NOT TOUCHED.
+  5. Water glitching in pen troughs: NOT TOUCHED.
+  6. Roof green (not terracotta): DEFERRED (needs live _dress trace).
+  7. VRAM slow growth: NOT TOUCHED (long-session leak, note only).
+  8. Level-up gating: holding, Mr E to confirm after more play.
+
+=== LATENT ITEMS FOR THE NEXT TL/SV ===
+
+  - Stray .uid files in scripts/qa/ for draw_call_attribution.gd
+    and proc_timer.gd are untracked. Other QA scripts' .uids are
+    tracked (playtest_harness, playtest_live_hour,
+    town_economy_tier_rise). For consistency, add them with:
+      cd lap && git add scripts/qa/draw_call_attribution.gd.uid \
+        scripts/qa/proc_timer.gd.uid
+    and commit "SV-N: track .uid files for SV-174 QA scripts".
+  - project.godot editor-noise: Godot editor strips comments in the
+    [physics] and [rendering] sections every time Mr E opens it in
+    the editor. SV-176 reverted the strip (preserves SV-171 context
+    comments). This fight is losable long-term; we can accept it on
+    next strip.
+
+=== FOR THE NEXT SV ===
+
+Priority order:
+  (1) Hourly watchdog (bridge + pushes + HTTP).
+  (2) If Mr E has confirmed the floor-freeze fix works, move on to
+      next MM target (flowers, SV-175 handoff lists the recipe:
+      town.gd:2494 _dress_greens, flowers-only, _solid_of safe,
+      ~409 draw calls recoverable).
+  (3) If Mr E has weighed in on SSAO, apply his choice (A Forward+,
+      or B disable SSAO on project.godot [rendering]).
+  (4) If floor freeze still happens, consider stage B (pre-build
+      next floor while party is still on current floor).
+  (5) NEVER proactively delete user:// files (SV-175 learned this
+      the hard way; see that handoff).
+
+=== HARD-WON LESSONS (SV-176) ===
+
+  - When adding `await` to a function, trace the state machine that
+    calls it: a per-tick match that calls the function needs a
+    guard state during the await, or it will re-enter every tick.
+  - Godot editor strips project.godot comments and default-value
+    settings on every launch. Don't fight this unless the comments
+    are load-bearing documentation.
+  - scripts/dungeon_hd.gd uses 4-space indent; scripts/delve.gd
+    uses tabs. Edits must preserve each file's convention or Godot
+    silently throws indentation errors.

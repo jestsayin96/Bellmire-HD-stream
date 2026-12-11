@@ -274,16 +274,27 @@ func _ease_turn(delta: float, jump: bool) -> void:
 var _face := 0.0
 var _face_ok := false
 
-## S136: override the UACP "Skin" surface only (the single switch is UACP_SKIN above).
+## S136: override the UACP "Skin" surface (the single switch is UACP_SKIN above).
+## SV-176 e4: also tint the UACP "Face" surface. The uacp pack ships Face at
+## baseColorFactor (1.0, 1.0, 0.9733) - near-white with a yellow tip - as a
+## neutral white that artists would normally tint to a per-character face
+## texture. The pack has no face texture, so the raw material renders bright
+## white-yellow in-scene, which is what Mr E has called "butter-yellow
+## citizens". The Face polygons cover the head (ears/nose/forehead) under
+## the hair, so untinted they wash out whichever uacp character the pack
+## drew with a thin hair cap (Viking_Male, Viking_Female, OldClassy_Male,
+## Rogue_Hooded's shaped head slice). Tinting Face to the same UACP_SKIN
+## colour as Skin keeps the head reading as one skin tone.
 static func uacp_skin(root: Node, col: Color) -> int:
     var n := 0
+    const UACP_SKIN_SURFS := ["Skin", "Face"]
     for mi in root.find_children("*", "MeshInstance3D", true, false):
         var m := mi as MeshInstance3D
         if m.mesh == null:
             continue
         for i in m.mesh.get_surface_count():
             var mat := m.mesh.surface_get_material(i)
-            if mat is BaseMaterial3D and String(mat.resource_name) == "Skin":
+            if mat is BaseMaterial3D and UACP_SKIN_SURFS.has(String(mat.resource_name)):
                 var d := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
                 d.albedo_color = col
                 m.set_surface_override_material(i, d)

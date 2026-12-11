@@ -156,8 +156,25 @@ func _mk(nm: String) -> Node3D:
     return n
 
 func _ready() -> void:
-    if info.is_empty():
-        build(floor_no)
+    # SV-176 e9: ROOT CAUSE of the floor-freeze regression. _ready fired
+    # build(floor_no) on add_child, fire-and-forget. build() is a
+    # coroutine (e3's awaits), so it ran FloorGen.build synchronously
+    # before its first yield - which populated `info`. Delve's
+    # `if dun.info.is_empty(): await dun.build(...)` guard then saw a
+    # non-empty info and SKIPPED THE AWAIT entirely. Delve continued
+    # straight to placing heroes and printing "FEED Floor N", while
+    # dun.build kept yielding in background through _dress / _people /
+    # _atmos / _decals. The 1500-2200 ms stall came back on the bad
+    # cases because nobody was waiting to coordinate the phases.
+    #
+    # Delve.gd:_next_floor is the one and only caller that instantiates
+    # a DungeonHD (grep confirmed), and it always calls build() right
+    # after add_child, so the _ready auto-build was redundant from the
+    # start. Removing it makes delve's `await dun.build(floor_no)` the
+    # single entrypoint; the state="building" guard then holds the
+    # physics state machine out for the full 5-frame build window,
+    # and FEED Floor prints after _decals as intended.
+    pass
 
 ## L28b: the air of this floor for a camera looking into it (FloorGen.make_env, by theme,
 ## made once each: full for the director's camera, cheap - no SSAO - for the lane panes)

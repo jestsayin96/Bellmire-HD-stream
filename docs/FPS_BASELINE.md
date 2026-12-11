@@ -14,6 +14,7 @@ Lower-is-better: `_process ms`, `_physics ms`.
 | SV-171 r7 (Mr.E) | 53845510c | ~31 | 40 | 19 | 31 | 24 | REVERTED r6 phys ticks, scale 1.0, sun shadow on — TL-160 measured (38 FPS samples, 7 PROF) |
 | TL-160 T3 | 4bcfaf8ec | ~31 | 36 | 20 | 36 | 28* | off_wagons skip-when-still (townsfolk.gd). Flat vs r7 — wagon shove already cheap. *one 163ms physics spike skews avg |
 | SV-172 T2 (TL-161 measured) | 095f298ec | ~32 | 38 | 25 | 27* | 27 | HudDock.spot + Spotlight.of metadata cache. _process down ~4ms vs r7 (31→27). FPS +1 (30.7→31.8). *skip startup PROF; all-4 avg=29.5. Keep: net positive. |
+| TL-161 T6 | 89e26985e | ~34 | 40 | 25 | 29 | 27 | Pane mesh_lod_threshold 4.0→8.0. draw_calls floor 3636→3149 (-500). prims floor 2.36M→1.95M. FPS +1.8 vs T2. Keep. |
 
 Target: FPS ≥ 60 sustained. Currently blocked on CPU-bound `_process`
 being ~30 ms/frame; need to cut it in half.

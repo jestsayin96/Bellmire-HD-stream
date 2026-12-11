@@ -1357,3 +1357,138 @@ Priority order:
   - scripts/dungeon_hd.gd uses 4-space indent; scripts/delve.gd
     uses tabs. Edits must preserve each file's convention or Godot
     silently throws indentation errors.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-176 LIVE SESSION ADDENDUM — 11 Dec 2026 ~14:10 CT)
+
+*** SV-176 LIVE-TURN WITH MR E — 6 FIXES + 1 DIAG SHIPPED ***
+
+After the first SV-176 handoff (floor-freeze fix on its own at 13:17
+CT), Mr E came live and said "keep working, take more initiative."
+SV-176 then shipped five more fixes plus a diagnostic patch, with the
+Godot editor opened on the laptop and the game under live screenshot /
+log monitoring via the remote-devices computer_app_* tools.
+
+SHIPPED THIS SESSION (chronological):
+  e3  12eeea9e5 / ad5dab586  floor-freeze: await yields between build phases
+  e2  4a73b47f4 / 135a375c3  flower MM (~324 draw calls recovered)
+  e4  0a49c6a30 / aaf145f2b  butter-yellow face (uacp_skin -> Skin + Face)
+  e5  d3f0e25d1 / 8b0a554a0  pen-inside-building (pen_r = sqrt(hw^2+hd^2))
+  e6  0c7ad9f24 / 9d6dc6349  trough water z-fight (3 cm drop under rim)
+  e7  8c987138e / 71988b643  river_dist cache (~6 ms/frame expected)
+  e8  8644d8d71 / 0c0e126c2  diag prints for floor-freeze debug (SEE BELOW)
+  WP updates landed in sup/main interleaved.
+
+LIVE OBSERVATIONS WITH GAME WINDOWED AND READABLE:
+  - Boot clean: 0 errors, 1 SSAO warning (still awaiting Mr E's A/B).
+  - Flower MM measurement CONFIRMED live on each run:
+      "D27_GREENS placed 636 flora on the grass islands
+       (SV-176 e2: 326 flowers on 2 MMs)"
+  - FPS: 15-32 range, avg ~24, draw_calls 2744-4012 (down from SV-175's
+    typical 3400-5098, so the flower MM is paying out).
+  - nodes: 25k-31k (grows with floors loaded, no run-away leak).
+  - vram: 2750-2980 MiB (slow drift as content accumulates).
+
+=== THE OUTSTANDING PUZZLE ===
+
+e3 is NOT working as expected in the live run. SV-176 shipped the
+await-based floor-freeze fix, isolated-repro'd that `await
+b.build(n)` on a Node3D-with-internal-await DOES wait for the
+coroutine to complete, but the live godot.log consistently shows:
+
+    FEED Floor N - ..., remade as ...     (from delve.gd:179 _say)
+    <3-4 FPS prints = frames pass>
+    L28C_EMITTERS floor N ...             (from dungeon_hd.gd:464 _atmos)
+    L28D_DECALS floor N ...               (from dungeon_hd.gd:399 _decals)
+
+If the await were blocking delve's _next_floor, L28C/L28D would print
+BEFORE FEED Floor. Observed order says delve is NOT waiting - so the
+coroutine is being fired-and-forgotten somehow in the real call chain
+(_physics_process state-machine match arm, line delve.gd:1314).
+
+Even so, _process spikes on floor loads are much smaller than SV-175's
+2000ms baseline: measured 107ms / 63ms / 28ms / 88ms on five normal
+loads. ONE bad load (Floor 3 confection, 52 lights, 3 creatures) hit
+2914ms _process. That's basically SV-175's baseline, so for the worst
+floors the fix gave zero help.
+
+e8 adds [SV176-DIAG] prints at:
+  - delve.gd:148   BEFORE/AFTER the await
+  - dungeon_hd.gd  every build phase, with Engine.get_process_frames()
+
+Mr E has been asked to F5-restart so the next dungeon load shows the
+diag trace. His current PID 16612 run was started at ~14:06 CT, after
+e5 but BEFORE e6/e7/e8 - so it has e2/e3/e4/e5 only, and the diag
+prints won't fire until restart.
+
+=== HYPOTHESES FOR WHY e3 ISN'T BLOCKING ===
+
+  (1) Godot 4 treats `await func_call()` differently when the function
+      is a method on a Node3D vs a standalone func. UNLIKELY - my test
+      used a Node subclass and it worked.
+  (2) The `-> void` return type on build() makes await return early.
+      UNLIKELY - test confirmed.
+  (3) Multiple concurrent delves (3 lanes) fight each other's
+      coroutines. POSSIBLE but how?
+  (4) Live Godot F5 (--debug) uses a cached pre-await version of
+      dungeon_hd.gd instead of the on-disk version. UNLIKELY - .gd
+      files are JIT'd fresh in Godot 4.
+  (5) Script resource hot-reload happens mid-run in the editor and
+      invalidates the coroutine state. POSSIBLE.
+  (6) The state machine's "descend" arm actually DOES re-fire
+      _next_floor despite state="building", because something else
+      resets state. Need to trace.
+
+The e8 diag will either rule all of these out or narrow it down.
+
+=== WATCHDOG STATE (14:10 CT) ===
+
+  - MAIN  71988b643 -> 0c0e126c2 (10412 commits)
+  - LAP   8c987138e -> 8644d8d71 (10444 commits)
+  - HUB   cbf5ef51f (pub 141)  HTTP /=200 /app.js=200 /index.html=200
+
+=== MR E OPEN ITEMS (STATUS) ===
+
+  0. DUNGEON FLOOR FREEZE: PARTIAL - most floors fast, worst case
+     still 2914 ms. e8 diag deployed, awaiting restart to debug.
+  1. SSAO A/B: AWAITING MR E.
+  2. Director camera black: NOT REPRODUCIBLE in current screenshots.
+     Pane shows wide-shot at various angles; "black" earlier may have
+     been dawn shadows or specific camera target. Keep watching.
+  3. Butter-yellow citizens: FIXED (e4). Verify once Mr E restarts.
+  4. Pen inside building: FIXED (e5). Verify once Mr E restarts.
+  5. Water glitching in pen troughs: FIXED (e6). Needs restart.
+  6. Roof green: still DEFERRED.
+  7. VRAM slow growth: 2750 -> 2983 MiB observed over ~30 min game time.
+     Not critical.
+  8. Level-up tuning: holding at Lv 2 (77/N to next) after ~Day 2.
+
+=== FOR THE NEXT SV ===
+
+  (1) Hourly watchdog as always.
+  (2) Once Mr E restarts: read godot.log for [SV176-DIAG] lines
+      around each floor load. The DIAG pattern will show whether
+      await is working. If yes, the 2914 ms spike is a single-phase
+      issue (e.g. _atmos with 52 lights takes 2 s by itself) and
+      needs intra-phase yields. If no, revisit e3 with a different
+      approach (e.g. call_deferred for each phase).
+  (3) Once e3 is confirmed working: REMOVE the [SV176-DIAG] prints
+      from delve.gd and dungeon_hd.gd in a revert commit.
+  (4) If e3 ends up unfixable this way, the alternative stage B
+      (pre-build next floor in background) is a bigger change but
+      sidesteps the problem entirely.
+  (5) Keep MM-ing non-flower assets. Per SV-175 attribution, bushes
+      are UNSAFE (collision via _solid_of) but shop-yard fences
+      (181 remaining) can split visual+collision.
+
+=== HARD-WON LESSONS (SV-176) ===
+
+  - Godot editor has NO classic menu bar - `computer_app_menu list=null`
+    returns "no classic menu bar on this window". Must use
+    `computer_app_click` on the visible button, or launch game
+    directly via subprocess instead of driving F5.
+  - `Engine.get_main_loop()` returns null during SceneTree._init.
+    Use `get_tree()` from the Node itself in test scripts.
+  - Script reload in Godot 4: fresh .gd files on disk should be
+    picked up by new game processes. Live Edit in a running editor
+    may behave differently.

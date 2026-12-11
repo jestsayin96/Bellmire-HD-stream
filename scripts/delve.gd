@@ -145,9 +145,7 @@ func _next_floor() -> void:
 	dun.position = Vector3(float(lane) * 700.0, DELVE_Y, 0)
 	add_child(dun)
 	if dun.info.is_empty():
-		print("[SV176-DIAG] delve floor %d: BEFORE await dun.build, frame=%d" % [floor_no, Engine.get_process_frames()])
 		await dun.build(floor_no)
-		print("[SV176-DIAG] delve floor %d: AFTER await dun.build, frame=%d, info.keys=%s" % [floor_no, Engine.get_process_frames(), dun.info.keys()])
 	# FloorGen's entry/exit are relative to the floor's own origin
 	var entry: Vector3 = dun.info["entry"] + dun.global_position
 	var i := 0

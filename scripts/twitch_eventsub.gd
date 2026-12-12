@@ -609,6 +609,11 @@ func _fetch_subs() -> void:
         if spot:
             for uid in all_uids:
                 spot._subs_note(uid)
+            # SV-182-D: expired-sub filter. Seed Spotlight with the CURRENT
+            # set so _subs_pick drops a subscriber who has lapsed since the
+            # last fetch. Refreshed every SUBS_REFRESH (10 min).
+            if spot.has_method("set_subs_current"):
+                spot.set_subs_current(all_uids)
     _subs_refresh_t = SUBS_REFRESH
 
 func _tick_subs_refresh(delta: float) -> void:
@@ -619,12 +624,19 @@ func _tick_subs_refresh(delta: float) -> void:
 
 # ---------------------------------------------------------------- events -> the town
 
-static func bits_seconds(bits: int) -> float:
-    if bits >= 100:
-        return 30.0
-    if bits >= 50:
-        return 20.0
-    return 15.0
+# SV-182-B: flat 2-minute bits hold. Bits lane now CYCLES - every cheerer
+# gets 2 min, in order, forever (Spotlight._process re-appends done bits
+# entries to the queue). Tier-based hold lengths don't earn their keep
+# anymore now that the cycle rewards being there first.
+static func bits_seconds(_bits: int) -> float:
+    return 120.0
+
+# SV-182-D: sub pane celebration time by tier. Twitch's 1000/2000/3000 are
+# T1/T2/T3; T2 stays twice T1, T3 twice again. Capped by SUB_STACK_CAP
+# (1800s) in Spotlight.put() when a resub lands atop a current one.
+const SUB_TIER_S := {"1000": 300.0, "2000": 480.0, "3000": 600.0}
+static func sub_seconds(tier: String) -> float:
+    return float(SUB_TIER_S.get(tier, 300.0))
 
 ## SV-181-B: push a Twitch-event cut to the AutoDirector. Resolves the
 ## director lazily via town.director() and the position via town.director_pos
@@ -705,7 +717,9 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 _feed_line("%s is gifted a place in the guild." % who)    # the gifter has the pane
                 return
             _feed_line("%s joins the guild of Bellmire!" % who)
-            _spot(uid, "subs", 30.0, "subscribed")
+            # SV-182-D: tier-aware celebration time. T1=5min, T2=8min, T3=10min.
+            var sub_secs := sub_seconds(String(e.get("tier", "1000")))
+            _spot(uid, "subs", sub_secs, "subscribed")
             _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":
@@ -713,7 +727,9 @@ func handle_event(kind: String, e: Dictionary) -> void:
         "channel.subscription.message":
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
-            _spot(uid, "subs", 30.0, "resubscribed - %d months" % months)
+            # SV-182-D: tier-aware. Stacking onto a current hold caps at SUB_STACK_CAP (30 min).
+            var resub_secs := sub_seconds(String(e.get("tier", "1000")))
+            _spot(uid, "subs", resub_secs, "resubscribed - %d months" % months)
             _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":
@@ -725,7 +741,11 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 _push_cut("inn_crowd", "inn")                             # SV-181-B
                 return
             _feed_line("%s gifts %d guild place%s!" % [who, n, "" if n == 1 else "s"])
-            _spot(uid, "subs", 30.0, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
+            # SV-182-D: tier-aware per gift; a bomb of 10 T1 gifts credits the gifter
+            # with 10x the T1 time (capped by SUB_STACK_CAP at stack time).
+            var gift_tier := String(e.get("tier", "1000"))
+            var gift_secs: float = sub_seconds(gift_tier) * float(max(1, n))
+            _spot(uid, "subs", gift_secs, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
             _push_cut("inn_crowd", "inn")                                 # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":

@@ -43,7 +43,12 @@ const AMB_MAX := 30.0
 ## Scope: Twitch sends us subscription EVENTS, not a roster of current subscribers, so the
 ## list builds as subs happen rather than being known at boot. (roster.patrons persists
 ## GIVERS, but that includes bit-cheerers, so it is deliberately NOT treated as subs.)
-const SUBS_ROT := 15.0
+# SV-182-D: 60s rotation when the paid queue is empty. Was 15s before -
+# too fast for the 2x2 grid to read as "a subscriber".
+const SUBS_ROT := 60.0
+# SV-182-D: 30-min cap on stacked sub spotlights (resubs / gift sprees
+# shouldn't own the pane past half an hour).
+const SUB_STACK_CAP := 1800.0
 
 var town: Node3D
 var labels_shown := true
@@ -56,10 +61,21 @@ var _amb_rng := RandomNumberGenerator.new()
 var _subs_seen: Array = []     # L35: uids seen in the subs lane, newest first
 var _subs_i := 0               # L35: where the idle rotation has got to
 var _paid_last := {"bits": "", "points": ""}   # Mr. E: bits/points panes rest on the last redeemer
+# SV-182-D: expired-sub filter. Seeded by TwitchEventSub._fetch_subs() with
+# the CURRENT subscribers. _subs_pick() only considers uids in this set so
+# a lapsed subscriber drops out of the rotation next tick. Empty means the
+# filter is not yet available (pre-fetch) - _subs_pick behaves as today.
+var _subs_current: Dictionary = {}
+# SV-182-D: a current sub with no hero gets one !enlist tag per session so
+# the subs pane doesn't silently stall on them. Keyed by uid -> true.
+var _subs_tagged: Dictionary = {}
 
 ## bits -> seconds in the bits lane
-static func bits_seconds(n: int) -> float:
-	return 30.0 if n >= 100 else (20.0 if n >= 50 else 15.0)
+## SV-182-B: always 2 minutes regardless of bit count. Mr E's call -
+## the bits pane cycles through every cheerer forever once anyone has
+## cheered, so a short hold doesn't earn its slot anymore.
+static func bits_seconds(_n: int) -> float:
+	return 120.0
 
 ## the town's spotlight node (made on first use). Shares the "_hud_spot"
 ## metadata cache with HudDock.spot() so repeat lookups skip the get_children()
@@ -99,6 +115,15 @@ func setup(t: Node3D) -> void:
 	var ch = t.get("chat")
 	if ch is ChatCmd:
 		(ch as ChatCmd).spot = func(uid: String, lane: String, secs: float, why: String) -> String: return put(uid, lane, secs, why)
+	# SV-182-E: raid override - the 4-pane grid stays visible but each
+	# non-director lane pins to a raid subject (Jestiny / a defender / a
+	# raider) for the duration. Signals come from scripts/raids.gd.
+	var rd = t.get("raids")
+	if rd:
+		if rd.has_signal("bits_summon_started"):
+			rd.bits_summon_started.connect(_on_raid_override_start)
+		if rd.has_signal("bits_summon_ended"):
+			rd.bits_summon_ended.connect(_on_raid_override_end)
 	UiTheme.watch(self)
 	_relayout(true)
 	# SV-176 e19: fake-patron test harness. Mr E can't fire real bits
@@ -116,7 +141,13 @@ func setup(t: Node3D) -> void:
 		add_child(_fake_seed_t)
 		_fake_seed_t.start()
 
-const FAKE_PATRONS_ON := true
+# SV-182-B/C: fake-patron harness OFF for launch. Was true (dev tool to
+# get the panes visibly swapping), is now false - the production paths
+# below drive each pane cleanly:
+#   bits   -> paid cycle, 2 min per cheerer, forever once anyone cheers
+#   points -> rests on last redeemer (_paid_last["points"])
+#   subs   -> rotates current subs every SUBS_ROT (60s), newest first
+const FAKE_PATRONS_ON := false
 const FAKE_PATRONS_START_S := 20.0        # delay after boot so heroes exist
 const FAKE_PATRONS_CYCLE_S := 15.0        # bits/points swap cadence
 var _fake_seed_t: Timer = null
@@ -199,6 +230,33 @@ func put(uid: String, lane: String, seconds: float, reason: String) -> String:
 	elif paid_lane == "bits" or paid_lane == "points":
 		_paid_last[paid_lane] = uid
 	var L: Dictionary = lanes[lane]
+	# SV-182-E: during a bits_summon raid, paid moments queue but do NOT
+	# interrupt the raid override panes. They'll naturally take their lane
+	# via _process() once _raid_override flips false.
+	if _raid_override and lane != "subs":
+		if (L["q"] as Array).size() >= QUEUE_MAX:
+			return "The %s spotlight queue is full." % lane
+		(L["q"] as Array).append({"uid": uid, "seconds": seconds, "left": seconds, "reason": reason})
+		return "%s waits for the raid to pass (%s queue #%d) - %s." % [nm, lane, (L["q"] as Array).size(), reason]
+	# SV-182-D: subs stacking. If the same uid is already current OR in the
+	# queue, extend their seconds up to SUB_STACK_CAP rather than enqueueing
+	# a duplicate. Lets a Tier 3 resub land cleanly atop their Tier 1 that's
+	# still on screen instead of starving the queue.
+	if lane == "subs":
+		if not (L["cur"] as Dictionary).is_empty() and String((L["cur"] as Dictionary).get("uid", "")) == uid:
+			var cur_d := L["cur"] as Dictionary
+			var new_left: float = minf(float(cur_d["left"]) + seconds, SUB_STACK_CAP)
+			var new_secs: float = minf(float(cur_d["seconds"]) + seconds, SUB_STACK_CAP)
+			cur_d["left"] = new_left
+			cur_d["seconds"] = new_secs
+			return "%s's spotlight extended to %d seconds - %s." % [nm, int(new_left), reason]
+		for existing in (L["q"] as Array):
+			if existing is Dictionary and String(existing.get("uid", "")) == uid:
+				var ne: float = minf(float(existing["left"]) + seconds, SUB_STACK_CAP)
+				var ns: float = minf(float(existing["seconds"]) + seconds, SUB_STACK_CAP)
+				existing["left"] = ne
+				existing["seconds"] = ns
+				return "%s's queued spotlight extended to %d seconds - %s." % [nm, int(ne), reason]
 	var e := {"uid": uid, "seconds": seconds, "left": seconds, "reason": reason}
 	if (L["cur"] as Dictionary).is_empty():
 		L["cur"] = e
@@ -245,7 +303,15 @@ func _process(delta: float) -> void:
 			continue
 		cur["left"] = float(cur["left"]) - real
 		if float(cur["left"]) <= 0.0 or not _hero_ok(String(cur["uid"])):
+			# SV-182-B: the bits lane CYCLES - a finished bits paid moment is
+			# re-appended to its own queue so every cheerer gets their 2 min
+			# again, forever once anyone has cheered. Other lanes drop the
+			# finished moment and fall back to their resting / rotation.
+			var done := cur
 			L["cur"] = (L["q"] as Array).pop_front() if not (L["q"] as Array).is_empty() else {}
+			if l == "bits" and _hero_ok(String(done.get("uid", ""))):
+				done["left"] = float(done.get("seconds", 120.0))
+				(L["q"] as Array).append(done)
 			if (L["cur"] as Dictionary).is_empty():
 				(_amb[l] as Dictionary)["t"] = 0.0   # re-pick the resting subject at once
 			changed = true
@@ -270,6 +336,13 @@ func _subs_note(uid: String) -> void:
 ## L35: the idle subs lane picks a SUBSCRIBER's hero, newest first, rotating every
 ## SUBS_ROT seconds. Skips anyone another pane already holds, so no subject shows twice.
 ## No subscriber hero standing up right now -> the ordinary ambient pick, never blank (L32a).
+## SV-182-D:
+##  - filter to CURRENT subs (_subs_current, seeded by _fetch_subs); if the filter
+##    hasn't loaded yet, fall through to the legacy all-seen rotation.
+##  - a current sub with no hero gets one !enlist tag per session so the pane
+##    doesn't silently stall on them; they stay skipped until they enlist.
+##  - top-5-followers fallback is deferred to SV-183 per directive section F.
+##    When _subs_seen is empty or none qualify, fall straight to _amb_pick.
 func _subs_pick() -> void:
 	var A: Dictionary = _amb["subs"]
 	var last = A.get("node")
@@ -282,10 +355,22 @@ func _subs_pick() -> void:
 			var an = (_amb[k] as Dictionary).get("node")
 			if an != null and is_instance_valid(an):
 				used.append(an)
+	var have_filter := not _subs_current.is_empty()
 	var n := _subs_seen.size()
 	for i in n:
 		var uid := String(_subs_seen[(_subs_i + i) % n])
+		# SV-182-D: expired-sub filter. If the filter is loaded and this uid
+		# isn't in the current-subs set, skip it - a lapsed subscriber drops
+		# out of the rotation.
+		if have_filter and not _subs_current.has(uid):
+			continue
 		var b := body_of(uid)
+		# SV-182-D: no hero -> tag once in chat with !enlist, then skip.
+		# The tag only fires for CURRENT subs so we don't nag lapsed ones.
+		if b == null and have_filter and _subs_current.has(uid) and not _subs_tagged.has(uid):
+			_subs_tagged[uid] = true
+			_enlist_nudge(uid)
+			continue
 		if b != null and is_instance_valid(b) and b.is_inside_tree() and b.is_visible_in_tree() \
 			and not used.has(b) and (n == 1 or b != last):
 			_subs_i = (_subs_i + i + 1) % n
@@ -295,6 +380,31 @@ func _subs_pick() -> void:
 				_snap("subs")
 			return
 	_amb_pick("subs")
+
+## SV-182-D: tell a sub with no hero to type !enlist. One tag per uid per
+## session, routed through TwitchEventSub.announce() so it reads as the bot
+## speaking, not the stream chat. Silent if we can't resolve the display name.
+func _enlist_nudge(uid: String) -> void:
+	if town == null:
+		return
+	var tv = town.get("twitch")
+	if tv == null or not tv.has_method("announce"):
+		return
+	var r = town.get("roster") if town else null
+	var nm := uid
+	if r is Roster:
+		var h = (r as Roster).get_hero(uid)
+		if h is Dictionary and h.has("name"):
+			nm = String(h.get("name", uid))
+	tv.call("announce", "@%s, enlist with !enlist to claim your spotlight, friend." % nm)
+
+## SV-182-D: TwitchEventSub._fetch_subs() calls this with the current-sub uid
+## set so the subs pane filters its rotation against it. A uid already in
+## _subs_seen whose status has lapsed drops out of the pick next tick.
+func set_subs_current(uids: Array) -> void:
+	_subs_current = {}
+	for u in uids:
+		_subs_current[String(u)] = true
 
 ## Mr. E: the bits / points panes rest on the LAST redeemer - they stay featured, and the
 ## pane follows their body (into a delve too) until someone new redeems. No valid body
@@ -315,6 +425,68 @@ func _rest_pick(l: String) -> void:
 ## L32a: each idle lane holds its ambient subject 20-30 s, then rotates to another
 var handoff_swaps := 0     # L64.4: how many times a pane gave up the body the director cut to
 
+# SV-182-E: raid-override state. When bits_summon_started fires the non-director
+# lanes pin to raid subjects (Jestiny / a defender / a raider) and stay there
+# until bits_summon_ended. Paid moments during the override queue (put() enforces).
+var _raid_override := false
+var _raid_pinned: Dictionary = {}       # lane -> Node3D the pane pins to
+
+func _on_raid_override_start() -> void:
+	_raid_override = true
+	_pin_raid_angles()
+	for l in LANES:
+		(_amb[l] as Dictionary)["t"] = 0.0
+	_relayout()
+
+func _on_raid_override_end() -> void:
+	_raid_override = false
+	_raid_pinned.clear()
+	for l in LANES:
+		(_amb[l] as Dictionary)["t"] = 0.0   # re-pick resting subject at once
+	_relayout()
+
+func _pin_raid_angles() -> void:
+	_raid_pinned.clear()
+	if town == null:
+		return
+	var rd = town.get("raids")
+	if rd == null:
+		return
+	# Jestiny for bits (she's the whole reason this raid fires).
+	var raiders: Array = []
+	var raw = rd.get("raiders")
+	if raw is Array:
+		raiders = raw
+	var jes: Node3D = _find_jestiny(raiders)
+	if jes != null:
+		_raid_pinned["bits"] = jes
+	# A defender hero for subs - first live hero body picked out.
+	var hs = town.get("heroes")
+	if hs is Dictionary:
+		for uid in hs:
+			var b = hs[uid]
+			if is_instance_valid(b) and (b as Node3D).is_inside_tree() and (b as Node3D).is_visible_in_tree():
+				_raid_pinned["subs"] = b
+				break
+	# A raider (not Jestiny) for points, so the pane shows the enemy line.
+	for r in raiders:
+		if not (r is Dictionary):
+			continue
+		if String(r.get("name", "")) == "Jestiny":
+			continue
+		var node = r.get("node")
+		if node != null and is_instance_valid(node) and (node as Node3D).is_inside_tree():
+			_raid_pinned["points"] = node
+			break
+
+func _find_jestiny(raiders: Array) -> Node3D:
+	for r in raiders:
+		if r is Dictionary and String(r.get("name", "")) == "Jestiny":
+			var node = r.get("node")
+			if node != null and is_instance_valid(node):
+				return node
+	return null
+
 func _amb_tick(real: float) -> void:
 	var dsub := _director_subject()
 	for l in LANES:
@@ -322,6 +494,23 @@ func _amb_tick(real: float) -> void:
 			continue
 		var A: Dictionary = _amb[l]
 		A["t"] = float(A.get("t", 0.0)) - real
+		# SV-182-E: during a raid override each lane sticks to its pinned
+		# raid subject; if the pin is stale (left the tree, died), we try
+		# to re-pin from the current raid state before falling back to
+		# normal rotation.
+		if _raid_override:
+			var pinned = _raid_pinned.get(l)
+			if pinned == null or not is_instance_valid(pinned) or not (pinned as Node3D).is_inside_tree():
+				_pin_raid_angles()
+				pinned = _raid_pinned.get(l)
+			if pinned != null and is_instance_valid(pinned):
+				if A.get("node") != pinned:
+					A["node"] = pinned
+					A["t"] = 999.0
+					if (_panes[l]["box"] as Control).visible:
+						_snap(l)
+				continue
+			# nothing pinned yet: fall through to normal picks
 		var n = A.get("node")
 		# L64.4: the director cut to the body this idle (ambient or resting-on-a-redeemer) pane
 		# is showing - the pane yields at once, to an ordinary ambient pick (which already

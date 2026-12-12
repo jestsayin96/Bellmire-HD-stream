@@ -3633,3 +3633,12 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
    with the peek's :hover/:focus-within gating at all. */
 .gcard .gc-cctr { font: inherit; font-size: .70rem; padding: 1px 4px; border: 1px solid var(--edge-2); border-radius: 4px; background: var(--parch-2, #f3dea4); color: var(--ink); cursor: pointer; max-width: 108px; min-width: 0; }
 .gcard .gc-cctr:focus-visible { outline: 2px solid var(--teal-ink, #275c5f); outline-offset: 1px; }
+
+/* SV-177 e10: per-card Shop ack badge. Shows "queued" / "ordered" / "refused" beside Order
+   so viewers see the state transition without tabbing over to Room. The "ordered" status
+   also puts a .gc-ordered class on the card itself for a subtle teal left-border highlight. */
+.gcard .gc-ack { font: inherit; font-size: .68rem; font-weight: 700; letter-spacing: .02em; padding: 1px 6px; border-radius: 999px; border: 1px solid transparent; }
+.gcard .gc-ack-queued  { background: var(--parch-2, #f3dea4); color: var(--ink); border-color: var(--edge-2, #a68b53); }
+.gcard .gc-ack-done    { background: var(--teal-ink, #275c5f); color: #fff; }
+.gcard .gc-ack-refused { background: #9a4433; color: #fff; }
+.gcard.gc-ordered { box-shadow: inset 3px 0 0 var(--teal-ink, #275c5f); }

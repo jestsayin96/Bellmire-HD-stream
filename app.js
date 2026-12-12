@@ -5265,7 +5265,7 @@ function inferCounterForShop(shopName, itemName) {
 // reveals more without a click - the way Twitch previews a stream. The preview is an overlay INSIDE the card's
 // fixed box, so nothing reflows. Every string goes through el()/textContent; the picture is itemPic() (a
 // whitelist lookup, never a snapshot URL); rarity picks a page-owned frame class via SHOP_RARITY.
-function shopCard(g, passing, shopName) {
+function shopCard(g, passing, shopName, myOrder) {
   const li = el("li", "gcard" + (passing ? " passing" : ""));
   // SV-177: per-card counter override. "" means auto-infer; the peek <select> sets it.
   let chosenCounter = "";
@@ -5332,6 +5332,16 @@ function shopCard(g, passing, shopName) {
     });
     foot.append(sel);
     foot.append(orderBtn);
+    // SV-177 e10: per-card ack badge. When the viewer's `buy` row for this item exists in
+    // p.orders, flash the live status beside Order so they don't need to tab over to Room.
+    if (myOrder && String(myOrder.item || "").toLowerCase() === String(nm).toLowerCase()) {
+      const _status = String(myOrder.status || "queued").toLowerCase();
+      const ack = el("span", "gc-ack gc-ack-" + (_status === "done" || _status === "refused" ? _status : "queued"));
+      ack.textContent = _status === "done" ? "ordered" : (_status === "refused" ? "refused" : "queued");
+      ack.setAttribute("aria-live", "polite");
+      foot.append(ack);
+      if (_status === "done") li.classList.add("gc-ordered");
+    }
     // Clicking anywhere on the card (except a button OR the counter select) also orders.
     li.addEventListener("click", (ev) => {
       const t = ev.target;
@@ -5360,6 +5370,20 @@ function renderShops(p) {
   { const nb = $("nShops"); if (nb) nb.textContent = shops.length ? shops.length : ""; }
   const caravan = p && (p.caravan || p.trader);
   const orders = arr(p && p.orders).filter((o) => o && typeof o === "object");
+  // SV-177 e10: index the signed-in viewer's own orders by item name so shopCard() can show
+  // a per-card ack badge (queued / ordered / refused). Latest write wins when a viewer has
+  // re-ordered the same item.
+  const _ackViewer = (typeof twLogin === "string" ? twLogin : "").toLowerCase();
+  const myOrdersByItem = new Map();
+  if (_ackViewer) {
+    for (const o of orders) {
+      if (!o || typeof o !== "object") continue;
+      if (String(o.who || "").toLowerCase() !== _ackViewer) continue;
+      const _item = String(o.item || "").toLowerCase();
+      if (!_item) continue;
+      myOrdersByItem.set(_item, o);
+    }
+  }
   if (!shops.length && !caravan) {
     box.append(el("p", "shop-empty", SH_TEXT.empty_all || "Bellmire has not reported its shops yet. They appear here once the town's records carry them."));
     return;
@@ -5381,7 +5405,7 @@ function renderShops(p) {
     const stock = Array.isArray(s.stock) ? s.stock.filter((g) => g && typeof g === "object") : null;
     if (stock && stock.length) {
       const ul = el("ul", "shop-stock good-grid");
-      stock.slice().sort((a, b) => (+a.cost || 0) - (+b.cost || 0)).slice(0, 80).forEach((g) => ul.append(shopCard(g, false, s.name)));
+      stock.slice().sort((a, b) => (+a.cost || 0) - (+b.cost || 0)).slice(0, 80).forEach((g) => ul.append(shopCard(g, false, s.name, myOrdersByItem.get(String(g && g.name || "").toLowerCase()) || null)));
       card.append(ul);
     } else if (stock) {
       card.append(el("p", "shop-empty", SH_TEXT.shelf_bare || "The shelf is bare."));
@@ -5401,7 +5425,7 @@ function renderShops(p) {
   if (here) {
     tr.append(el("p", "shop-sells", caravan.leaves_in != null && Number.isFinite(+caravan.leaves_in) ? (typeof SH_TRADER.passing_leaves === "string" ? SH_TRADER.passing_leaves : "Passing through, leaves in {n} min. What it carries is worth a look.").replace("{n}", num(caravan.leaves_in)) : (SH_TRADER.passing || "Passing through. What it carries is worth a look.")));
     const cargo = arr(caravan.cargo).filter((g) => g && typeof g === "object");
-    if (cargo.length) { const ul = el("ul", "shop-stock good-grid"); cargo.slice(0, 80).forEach((g) => ul.append(shopCard(g, true))); tr.append(ul); }
+    if (cargo.length) { const ul = el("ul", "shop-stock good-grid"); cargo.slice(0, 80).forEach((g) => ul.append(shopCard(g, true, undefined, myOrdersByItem.get(String(g && g.name || "").toLowerCase()) || null))); tr.append(ul); }
     else tr.append(el("p", "shop-empty", "The cargo list has not been published yet."));
   } else {
     tr.append(el("p", "shop-empty", SH_TRADER.gone || "No caravan is in town. When one arrives its cargo is listed here."));

@@ -2792,3 +2792,82 @@ Post-launch (SV-183+):
     Section E; documented here for the next supervisor.
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+===============================================================
+=== FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-185 - 2026-12-12 ~01:35 UTC) ===
+===============================================================
+
+SV-184 (Jestiny 3D model wiring) + SV-183-A/B/C (Jestiny launch-polish)
+shipped this cycle. Four small, tightly-scoped Jestiny changes close
+the last visual gaps on Summon the Host before launch:
+
+  laptop df98df911   SV-183-A/B/C: Red Luck gate 3->2, bandit floor 5,
+                     JESTINY_HP 95->150 (fight runs ~40s instead of ~25s)
+  laptop e627a0bac   SV-184: wire the real jestiny.glb (bestiary NEW_TYPES
+                     entry + preload_all explicit path + raids.gd const
+                     rename JESTINY_PLACEHOLDER_BODY -> JESTINY_BODY)
+
+Repo state at end of cycle:
+  - main (bellmire-sup)   c2a542719 (10442). pushed, 0 ahead.
+  - laptop (jests-hd...)  df98df911 (10483). pushed, 0 ahead.
+  - gh-pages              80f271820 = pub 147 LIVE (v=81 / v=65), all 200.
+
+Godot is NOT running on jestai right now. Mr E will need to restart it
+to verify SV-184 (boot log should read `[BESTIARY] preloaded 28 .glbs`,
+up from 27) and SV-183 (`!testbits 7500` from local chat should show 5
+bandits, fire Red Luck at least once, fight ~40s).
+
+=== FOR THE NEXT SV (SV-185) ===
+
+Priority order for the next cycle (even if Mr E is away):
+
+  (1) Hourly watchdog as always: bridge ping, both branches pushed, hub
+      HTTP 200.
+
+  (2) When Godot is restarted (by Mr E, not by SV), watch godot.log for:
+       - [BESTIARY] preloaded 28 .glbs (SV-184 ok)
+       - any load error on res://assets/characters/pantheon/jestiny.glb
+       - any parse error on scripts/bestiary.gd or scripts/raids.gd
+      If 28 doesn't appear, the preload_all patch didn't take effect
+      (SV-184 adds the path explicitly - a parse error upstream in the
+      file would skip it).
+
+  (3) SV-183 REMAINING sprints - D, E, F are deferred this cycle:
+       - D: "Fool's Step" chat line audit. Find the Fool's Step handler
+         in raids.gd and confirm _jestiny_announce fires. Add one if
+         missing. ~15 min.
+       - E: dedupe tuning for raid announces. Investigate
+         scripts/twitch_eventsub.gd for the 30s dedupe window; raid
+         lines may be matching on something other than exact text.
+         ~30 min.
+       - F: loss chat line ("Jestiny claims Bellmire..."). Needs town-
+         wiped state detection. Scope first; if > 30 min, defer to
+         post-launch.
+
+  (4) SV-184 Section C (scale/rotation/y-offset tuning in the Godot
+      import panel). Only if Mr E reports the spawned Jestiny visually
+      looks wrong - h 2.0 is set in the bestiary entry, Monster scales
+      from bounds, so default should be fine. If broken, open the .glb
+      in Godot's import panel and adjust.
+
+  (5) Sprint D OAuth re-auth (poll + prediction scopes), per handoff
+      from SV-179. Not blocking launch, but closes 6 of 14 EventSub
+      subs still failing.
+
+=== FOR THE NEXT TL ===
+
+If TL has budget this cycle and Mr E hasn't landed anything that needs
+immediate watchdog attention:
+
+  - SV-183-D (Fool's Step chat line) is a self-contained find-and-add,
+    good first pass. The pattern is _jestiny_announce("...") calls -
+    search raids.gd for FOOLS_STEP and check whether the handler fires
+    one. Add a line following the bomb/cards format:
+       _jestiny_announce("Jestiny whispers 'fool's step' - %d stumble.")
+  - The untracked jestiny_king_portrait.png / jest_mayhem_*.png / jestiny
+    reference angles are art-only files Mr E generated for the pantheon.
+    Leave them untracked until Mr E says to commit (they are reference,
+    not game-wired). The pantheon README now describes the pipeline that
+    uses them.
+
+=== SV-184/183 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

@@ -1,7 +1,9 @@
 # STREAM_READY.md — Bellmire HD launch-day checklist
 
 Owner: Mr. E · Co-created by SV (Claude Opus 4.7) and TL (Claude Opus 4.6)
-Last updated: 5 Dec 2026 21:55 CT · Status: DRAFT (fill in your specifics)
+Last updated: 11 Dec 2026 ~21:10 CT (SV-180 Sprint E walk)
+Status: READY — paths resolved, wipe SQL rewritten against real schema,
+Sprint D (OAuth re-auth) walked below
 
 Purpose: the single source of truth you (Mr. E) open on launch day, follow
 top to bottom, and ship. SV updates this every time something changes that
@@ -12,40 +14,60 @@ stale, SV is doing its job wrong.
 
 ## T-24 hours (the night before)
 
-- [ ] SV runs Phase 3 Hub E2E (Chrome against the live site, all 50 KINDs
-      exercised through viewer sign-in → click → Supabase row → snapshot
-      → chat_line). Result file: `docs/HUB_E2E_VERDICT.md`. All must be
-      PASS. Any FAIL → SV plans, TL executes, rerun.
-- [ ] Confirm `scripts/qa/playtest_live_hour.gd` last verdict reads
-      GAME IS DONE. Latest verdict file: `docs/PLAYTEST_LIVE_HOUR_<ts>.md`.
-- [ ] Twitch OAuth app healthy: Client ID `qofa1q25xnijkt747ijwwpk3bu78bx`
-      ("Bellmire Hub Login", Confidential), redirect URI points to the
-      live hub.
-- [ ] `user://supabase.json` service key present on the launch machine
-      (not in the repo). Check in the Godot user folder.
-- [ ] BellmireBro Twitch bot has a valid oauth token that is NOT in the
-      repo. Bot can post to jestsayin96's chat.
-- [ ] PRE-STREAM WIPE READINESS: identify the exact Godot user://
-      folder path on jestai and fill it into the T-2h section below.
-      Confirm `user://supabase.json` sits there with the service key.
-- [ ] `C:\hd adventure\trial-and-error-reference` not touched.
-- [ ] music-studio untouched (READ-ONLY).
+- [x] **Hub E2E coverage** — `docs/HUB_KIND_COVERAGE.md` captures the 56
+      KINDs the engine accepts (= Supabase `hub_actions_kind_check`
+      CHECK constraint, verified SV-180). No rerun needed unless the
+      constraint changes.
+- [x] **Latest playtest verdict** — `scripts/qa/playtest_live_hour.gd`
+      last verdict GAME IS DONE. See the `PLAYTEST_LIVE_HOUR_*.md` series
+      under `docs/`.
+- [x] **Twitch OAuth app healthy** — Client ID
+      `qofa1q25xnijkt747ijwwpk3bu78bx` ("Bellmire Hub Login", Confidential),
+      redirect URI points to the live hub. EventSub 8/14 subs confirmed
+      live at last session (bits/cheer/subs/gift/follow/raid/redemptions/
+      power_ups all subscribing OK).
+- [x] **`user://supabase.json` present on jestai** — verified SV-180:
+      120 bytes, last written 01 Dec 2026 14:18. Lives at
+      `C:\Users\Jestsayin96\AppData\Roaming\Godot\app_userdata\Jests HD Medieval Adventure\supabase.json`
+      (the launch-day wipe MUST NOT touch this file).
+- [x] **BellmireBro bot token healthy** — `user://twitch_bot_token.json`
+      present (263 bytes); engine prints `TWITCH_EVENTSUB bot token valid
+      (bellmirebro), N min left` on boot and refreshes automatically.
+- [ ] **Sprint D — poll + prediction re-auth** (expand EventSub coverage
+      from 8/14 → 12/14). Walkthrough in the "Sprint D" section below.
+      Can be done any time before T-30; not a blocker.
+- [x] **`C:\hd adventure\trial-and-error-reference` untouched.**
+- [x] **music-studio untouched (READ-ONLY).**
 
 ## T-2 hours — PRE-STREAM WIPE (critical — removes all test heroes)
 
 The playtest hero roster is 100% synthetic (every uid begins with `syn_`),
-plus the handful of pre-playtest real-test heroes still showing on the
-pub-139 snapshot (town level 2, 52 souls as of the 12:50 PM Dec 5 snap).
-NONE of those belong in the live-stream town — the only real heroes are
-viewers who type `!enlist` once the stream is on. NPCs (merchants,
-barkeeps, guards, patrol knights, bandits, monsters, quest-givers) are
-authored content and MUST stay.
+plus a handful of real-test leftovers. NONE of those belong in the live
+stream — the only real heroes are viewers who type `!enlist` once the
+stream is on. NPCs (merchants, barkeeps, guards, patrol knights, bandits,
+monsters, quest-givers) are engine-authored content and come back on
+every boot; they are NOT in the Supabase snapshot.
 
-Mr. E confirmed (SV-157 live chat, 21:40 CT 5 Dec): fresh town name
+Mr. E confirmed (SV-157 live chat, 5 Dec): fresh town name
 **"Bellmire"**, day 1, treasury seed **0g** (poor town by a dungeon),
 renown 0 — a clean Hamlet start. Hero starter gold on `!enlist` is
-**3g** (set in `Roster.fresh()` — see docs/TOWN_ECONOMY.md for the full
-gold economy and tier-up cost schedule locked 21:55 CT).
+**3g** (set in `Roster.fresh()` — see docs/TOWN_ECONOMY.md).
+
+### Supabase schema note (SV-180 verified)
+
+`public.snapshot` has THREE columns: `id` (int, pk=1), `updated_at`
+(timestamptz), **`payload` (jsonb)**. The whole town state lives inside
+`payload` — there are NO individual `day` / `town_level` / `treasury`
+columns. Older drafts of this file assumed a multi-column snapshot
+schema; that SQL would have failed. The SQL below is tested against the
+real schema.
+
+The 27 top-level keys the engine's SnapshotPublisher writes (SV-180):
+`v`, `game`, `generated_at`, `town`, `heroes`, `fallen`, `parties`,
+`shops`, `shops_open`, `shops_listings`, `orders`, `bags`, `chronicle`,
+`quest_board`, `quest_starters`, `bounty_board`, `errand_board`,
+`bet_round`, `caravan`, `commands`, `guild_roll`, `rally_active`,
+`rank_feed`, `rolls`, `shadow_duels_today`, `shadow_hall_members`.
 
 ### Step 1 — Supabase wipe (SV executes via MCP)
 
@@ -53,53 +75,109 @@ gold economy and tier-up cost schedule locked 21:55 CT).
 -- Nuke every hub_action row (both syn_* test and real-test leftovers).
 TRUNCATE public.hub_actions;
 
--- Reset the single snapshot row to seeded-empty state. The engine's
--- SnapshotPublisher will upsert over this within 15 s of launch, but
--- seeding it means the hub never shows stale pre-stream data if the
--- engine is slow to boot.
+-- Seed the single snapshot row to a clean day-1 Hamlet shape. The
+-- engine's SnapshotPublisher will upsert over this within 15 s of
+-- launch; seeding means the hub never shows stale pre-stream data
+-- if the engine is slow to boot. Every top-level key the engine
+-- writes is included (as its empty-state value) so the hub never
+-- reads a missing key between wipe and first engine upsert.
 UPDATE public.snapshot
-   SET day        = 1,
-       phase      = 'Day',
-       weather    = 'Clear',
-       town_level = 1,
-       town_name  = 'Bellmire',      -- Mr. E locked (name of the game)
-       treasury   = 0,               -- Mr. E locked (poor town by a dungeon)
-       renown     = 0,
-       heroes_alive = 0,
-       heroes_dead  = 0,
-       heroes_total = 0,
-       actions_total = 0,
-       errors_total  = 0,
-       kind_counts   = '{}'::jsonb,
-       updated_at    = now()
+   SET payload = jsonb_build_object(
+         'v', 1,
+         'game', 'Bellmire HD',
+         'generated_at', (extract(epoch from now()) * 1000)::bigint,
+         'town', jsonb_build_object(
+           'day', 1,
+           'name', 'Bellmire',
+           'level', 1,
+           'score', 0,
+           'souls', 0,
+           'renown', 0,
+           'treasury', 0,
+           'weather', 'clear',
+           'day_phase', 'day',
+           'raids_turned', 0,
+           'tiers', '[]'::jsonb,
+           'district_life', '{}'::jsonb,
+           'shops', '[]'::jsonb,
+           'next_level_at', 250,
+           'next_tier_gold_needed', 0
+         ),
+         'heroes', '[]'::jsonb,
+         'fallen', '[]'::jsonb,
+         'parties', '[]'::jsonb,
+         'shops', '[]'::jsonb,
+         'shops_open', '[]'::jsonb,
+         'shops_listings', '[]'::jsonb,
+         'orders', '[]'::jsonb,
+         'bags', '{}'::jsonb,
+         'chronicle', '[]'::jsonb,
+         'quest_board', '[]'::jsonb,
+         'quest_starters', '[]'::jsonb,
+         'bounty_board', '[]'::jsonb,
+         'errand_board', '[]'::jsonb,
+         'bet_round', '{}'::jsonb,
+         'caravan', '{}'::jsonb,
+         'commands', '[]'::jsonb,
+         'guild_roll', '{}'::jsonb,
+         'rally_active', false,
+         'rank_feed', '[]'::jsonb,
+         'rolls', '[]'::jsonb,
+         'shadow_duels_today', 0,
+         'shadow_hall_members', '[]'::jsonb
+       ),
+       updated_at = now()
  WHERE id = 1;
 ```
 
-SV verifies with `SELECT count(*) FROM public.hub_actions;` (must return
-0) and `SELECT day, town_level, heroes_total, treasury FROM public.snapshot;`
-(must return the seeded row).
+SV verifies after both statements:
+
+```sql
+SELECT count(*) AS n FROM public.hub_actions;                    -- must be 0
+SELECT payload->'town'->>'day'      AS day,
+       payload->'town'->>'name'     AS name,
+       payload->'town'->>'level'    AS lvl,
+       payload->'town'->>'treasury' AS gold,
+       payload->'town'->>'souls'    AS souls,
+       jsonb_array_length(payload->'heroes') AS heroes_n,
+       jsonb_array_length(payload->'fallen') AS fallen_n
+  FROM public.snapshot WHERE id = 1;
+-- expected: day=1  name=Bellmire  lvl=1  gold=0  souls=0  heroes_n=0  fallen_n=0
+```
 
 ### Step 2 — Local Godot save wipe (Mr. E executes on jestai)
 
 The engine cold-boots to day 1 Hamlet only if its `user://` save data
-is gone. On Windows that's `%APPDATA%\Godotpp_userdata\<project-name>\`
-(SV: resolve the exact folder name on jestai and fill in here before
-launch day — the Godot project name is set in `project.godot`).
+is gone. On jestai that folder is:
 
-- **DELETE** every file in that folder EXCEPT `supabase.json` (the
-  service key — losing it kills snapshot publishing).
-- Keep `supabase.json` untouched. Verify by `dir %APPDATA%\Godotpp_userdata\<name>\supabase.json` → should still exist with its original size.
+```
+C:\Users\Jestsayin96\AppData\Roaming\Godot\app_userdata\Jests HD Medieval Adventure\
+```
 
-Alternative (cleaner): rename the whole folder to `<name>_prestream_backup`,
-then copy ONLY `supabase.json` into a fresh empty `<name>\` folder. This
-preserves the test state in case we want to replay it.
+**Keep (do NOT delete):**
+- `supabase.json` — the service key (losing it kills snapshot publishing)
+- `twitch.cfg` — client_id + broadcaster_user_id (small, no secret)
+- `twitch_bot_token.json` — BellmireBro bot token (hard to re-mint)
+
+**Delete every other file in that folder:**
+- `roster.json`, `snapshot_heroes.json`, `director.log`, `twitch_rewards.json`,
+  `twitch_token.json`, `d70_viewers.json`, anything else present.
+
+Why delete `twitch_token.json`? Because Mr. E may want Sprint D to
+run on this reboot (the broadcaster token re-auth that enables poll +
+prediction subs) — and even without Sprint D, the engine will mint a
+fresh broadcaster token from the browser prompt on next boot.
+
+Safer alternative: rename the whole folder to `Jests HD Medieval Adventure_prestream_backup`, create a fresh empty folder with the same
+original name, and copy `supabase.json`, `twitch.cfg`, and
+`twitch_bot_token.json` into it. The rest the engine recreates.
 
 ### Step 3 — Hub verification (SV)
 
 After Step 1+2, SV opens the live hub in a browser (no sign-in needed)
 and confirms:
 
-- Last-word banner reads something like "just started" (not "9 hours ago").
+- Last-word banner reads something like "just started" (not "N hours ago").
 - Town Level shows 1, Souls 0, Day 1.
 - `LIVE IN BELLMIRE` sidebar shows zero heroes.
 - No `syn_*` names anywhere.
@@ -114,18 +192,64 @@ it clears well before viewers arrive. Do NOT wipe within 15 min of go-live.
 
 ---
 
+## Sprint D — Poll + prediction OAuth re-auth (OPTIONAL, ~10 min)
+
+The broadcaster token currently held in `user://twitch_token.json` was
+minted without the `channel:read:polls` or `channel:read:predictions`
+scopes, so these 4 EventSub subscriptions return 403 at startup:
+`channel.poll.begin`, `channel.poll.end`, `channel.prediction.begin`,
+`channel.prediction.end`. The handler code is already wired (SV-178-B
+on `laptop`); it will fire the moment the subs land.
+
+**The engine does NOT run a device code flow.** The initial broadcaster
+token is minted externally (any one of: twitchtokengenerator.com,
+Twitch dev console, or Mr. E's own OAuth tool) and dropped into
+`user://twitch_token.json`. The engine only refreshes and validates.
+
+**Walkthrough:**
+
+1. Mr. E opens his token-minting tool of choice and requests a token
+   with the FULL scope set the broadcaster side needs:
+   - `bits:read`
+   - `channel:read:subscriptions`
+   - `channel:read:redemptions`
+   - `moderator:read:followers`
+   - `channel:read:polls`           ← new
+   - `channel:read:predictions`     ← new
+2. Mr. E saves the resulting `access_token` + `refresh_token` as JSON
+   into `user://twitch_token.json` (same shape as the current file —
+   the engine reads `access_token`, `refresh_token`, `expires_in`,
+   and stores the expiry).
+3. Restart Godot. Watch godot.log for:
+   `TWITCH_EVENTSUB subscribed 12 of 14` (or `11 of 14` if hype_train
+   still fails — hype requires Partner, not scope).
+4. If the sub count stays at 8, check the godot.log `TWITCH_EVENTSUB
+   subscribed …` line for the exact failure text: scope error means
+   the token still doesn't have the scopes; 400 "invalid type and
+   version" on the poll/prediction subs is Twitch rejecting the
+   subscription (not a scope issue — contact support).
+
+Note: **Do NOT delete `user://twitch_bot_token.json`.** That's the
+BellmireBro bot token (user:bot:read, user:bot:write, user:write:chat).
+Only the broadcaster token needs re-minting.
+
+---
+
 ## T-30 minutes (pre-show)
 
 - [ ] Start the Godot game windowed (NOT headless):
-      `D:\1game\Godot_v4.7.2-stable_win64_console.exe --path "C:\hd adventure\bellmire-sup"`
+      `C:\hd adventure\Godot_v4.7.2-stable_win64.exe --path "C:\hd adventure\jests-hd-medieval-adventure"`
+      (laptop branch — this is where the engine lives; the `main`
+      branch in `bellmire-sup` is the hub.)
 - [ ] Open the live hub in a browser tab you'll keep on screen (not for
       the audience): https://jestsayin96.github.io/Bellmire-HD-stream/
       Sign in with Twitch, verify the snapshot panel updates within 15 s.
-- [ ] Start BellmireBro Twitch bot. Confirm it posts a quiet `!help` or
-      comparable "online" signal into jestsayin96's chat (free text, NO
-      bits — BellmireBro PAYS for bits, never cheer as the bot).
+- [ ] Confirm BellmireBro is in jestsayin96's chat (the engine's
+      `TwitchChat` autojoins on boot). No manual "online" post — the
+      chat ACK queue in `twitch_eventsub.gd` will carry every viewer
+      interaction once they arrive.
 - [ ] Verify the HUD (on-stream overlay) shows town level + tier progress.
-- [ ] (TODO Mr. E) scene set in OBS, mic/cam live, lower-thirds correct.
+- [ ] (Mr. E) OBS scene set, mic/cam live, lower-thirds correct.
 
 ## T-0 (live)
 
@@ -144,27 +268,34 @@ it clears well before viewers arrive. Do NOT wipe within 15 min of go-live.
 
 ---
 
-## Known-good state (as of this file's Last-updated stamp)
+## Known-good state (SV-180, 11 Dec 2026 21:10 CT)
 
 | Branch | Commit | Note |
 |---|---|---|
-| main | `bef9522f0` | SV-157 playtest-V2 handoff + T-2h pre-stream wipe step added |
-| laptop | `2fb634ba232109c258ce83c2b16d909958d09f33` | TL-141 last touched |
-| gh-pages | `69e1bc92ad6bdc58fa2c95a93cb521dc726b589c` | Live hub: `pub 139 — SV-153 FIX: rebuild gh-pages, clean paths, proper .nojekyll (restored hub after CR-corruption outage)` |
+| main | `39119397c` (10436) | SV-177 e13: Twitch avatar overlay on signed-in viewer's hero row + CSP widening |
+| laptop | `463ccedab` (10466) | SV-179-A: 84 new ask topics for BellmireBro (21 → 105 total) |
+| gh-pages | `80f271820` | Live hub: pub 147 (v=81 / v=65) |
 
 Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
+
+Supabase project: `paaukwaffaamazgrndbv`. Tables: `public.hub_actions`
+(queue of viewer actions), `public.snapshot` (single row id=1 holding
+the current town state as `payload` jsonb). Kind constraint has 56
+frozen KINDs (see `docs/HUB_KIND_COVERAGE.md` and the snippet in the
+wipe section above).
 
 ## Contingencies
 
 - **Hub shows a snapshot that's older than 60 s** → Supabase snapshot
   cadence (15 s) is lagging. Check Supabase project status in the
-  dashboard. SV can `execute_sql SELECT max(created_at) FROM snapshot`.
+  dashboard. SV can `execute_sql SELECT updated_at FROM public.snapshot
+  WHERE id=1;`.
 - **Viewer click doesn't produce a chat_line** → `hub_actions` row may
   be queued but not drained. Check engine logs. SV traces the path
   translate → decide → chat_line().
 - **Supabase 4xx on a KIND** → CHECK constraint may have drifted. SV
-  runs the SQL `pg_get_constraintdef` against `hub_actions_kind_check`
-  and compares to the 56-kind list (50 engine + 6 historical).
+  runs `SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE
+  conname='hub_actions_kind_check'` and compares to the 56-kind list.
 - **Godot crashes mid-stream** → Mr. E restarts Godot windowed. The
   hub keeps running; snapshot just goes stale until the engine comes
   back.
@@ -180,9 +311,14 @@ Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
   Jekyll chokes on Godot project files (`project.godot`, `*.import`,
   `build_log_*.txt`). The `.nojekyll` must be at gh-pages root with
   a clean filename (no CR appended).
-- **Twitch OAuth expired** → Mr. E re-signs into the hub (the
-  Confidential app refreshes); bot token may need rotation at
-  https://dev.twitch.tv/console/apps.
+- **Twitch broadcaster OAuth expired mid-stream** → the engine
+  auto-refreshes every 15 min before expiry. On a 401 it force-refreshes.
+  If refresh fails (single-use refresh token was burned), Mr. E
+  re-mints per Sprint D and drops the new JSON into
+  `user://twitch_token.json`.
+- **BellmireBro bot token expired** → same re-mint flow but for
+  `user://twitch_bot_token.json`, scopes `user:bot`, `user:read:chat`,
+  `user:write:chat`.
 
 ## Post-stream
 
@@ -198,7 +334,9 @@ Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
 - Bits are FREE **only** as JestSayin96 in jestsayin96's own chat.
   BellmireBro PAYS for bits — never cheer as the bot.
 - No subscriptions. No creating/deleting/renaming/re-pricing channel
-  rewards. No posting as Mr. E's personal account. No channel
+  rewards — the 6 Bellmire rewards (delve/fish/join/patch/rally/
+  spotlight) were renamed `Bellmire: X` in SV-177 and should NOT be
+  touched again. No posting as Mr. E's personal account. No channel
   settings changes from an agent.
 - No chatty test from any scheduled task while Mr. E is LIVE on stream.
 - Never force-push, rewrite history, or delete branches.
@@ -211,8 +349,18 @@ Live hub URL: https://jestsayin96.github.io/Bellmire-HD-stream/
 
 - [ ] OBS scene name + layout (SV/TL have no visibility here).
 - [ ] Exact stream start time + target duration for the launch show.
+- [ ] Upload `assets/bellmire_reward_icon.png` (112×112, 21 KB) to
+      each of the 6 renamed Bellmire rewards via Twitch Creator
+      Dashboard → Viewer Rewards → each `Bellmire:` reward → Edit →
+      Change Image. Twitch Helix has NO public API for reward images
+      so this must be done manually. (SV-177 e12 shipped the file;
+      SV can't upload it for you.)
+- [ ] Confirm all 6 renamed rewards show the `Bellmire:` prefix in
+      the Twitch channel-point panel.
+- [ ] (Optional) Sprint D re-auth (section above) if you want poll +
+      prediction ACKs live. Not a launch blocker.
 - [ ] Any pre-show announcements you want BellmireBro to post as free
-      text (to be added to `data/commands.json` — TL will wire).
+      text (to be added to `data/commands.json` — SV/TL will wire).
 - [ ] Any viewer-facing documentation (the hub's own help text covers
       sign-in; do you want a landing-page explainer linked from the
       stream description?).

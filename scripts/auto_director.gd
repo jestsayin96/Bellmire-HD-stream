@@ -40,6 +40,12 @@ const TWITCH_CUTS := {
     "cheer_forge":       {"min":  5.0, "max":  8.0, "pri": 60.0, "dist": 20.0, "pitch": -40.0},
     "cheer_festival":    {"min":  6.0, "max": 10.0, "pri": 75.0, "dist": 26.0, "pitch": -42.0},
     "cheer_summon":      {"min": 10.0, "max": 15.0, "pri": 95.0, "dist": 32.0, "pitch": -44.0},
+    # SV-190-E: Jestiny's intro beat - held 5s above everything else (incl.
+    # follow_welcome at 110) so the viewer SEES her clearly before combat
+    # chaos. Close push-in: short dist, tighter pitch. Fires from raids.gd
+    # _spawn_jestiny. After the 5s hold, cheer_summon / raid_shoulder take
+    # the camera.
+    "jestiny_intro":     {"min":  5.0, "max":  6.0, "pri":115.0, "dist": 10.0, "pitch": -24.0},
     "poll_square":       {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
     "prediction_oracle": {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
     "challenge_board":   {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
@@ -272,6 +278,12 @@ func _process(delta: float) -> void:
         # raid at pri 95 can't beat 110 under the generic elifs below.
         cut = true
         why = "raid_fires"
+    elif String(best.get("shot", "")) == "jestiny_intro" and String(_cur.get("shot", "")) != "jestiny_intro":
+        # SV-190-E: Jestiny's dedicated intro beat. Cut instantly, no matter
+        # what else is on screen. Pri 115 keeps it above follow_welcome (110);
+        # the 5s hold min buys the push-in before the next cut can beat it.
+        cut = true
+        why = "jestiny_intro"
     elif String(best.get("shot", "")) == "cheer_summon" and String(_cur.get("shot", "")) != "cheer_summon":
         # SV-182-F: the Host has been summoned - cut to the scar mouth
         # right away. Same reason as raid_fires: the 10-15s reveal is

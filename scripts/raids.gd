@@ -328,6 +328,14 @@ func raid(source := "") -> void:
             _bits_summon_active = true
             _bits_summon_started_at = _clock
             _bits_summon_reinforce_cd = BITS_SUMMON_REINFORCE_GAP
+            # SV-190-E: queue Jestiny's intro beat on the director. 5s hold
+            # above everything (pri 115) before combat cuts resume. Uses
+            # town.director() per the SV-181-B lookup helper - the
+            # AutoDirector lives under RtsCamera, not directly under town.
+            if town.has_method("director"):
+                var _dir = town.call("director")
+                if _dir and _dir.has_method("add_cut"):
+                    _dir.call("add_cut", "jestiny_intro", jat, "jestiny spawn")
     # S1: they announce themselves - a roar by kind at the spawn, a second voice
     # behind it (far from the camera Sfx.at keeps it quiet)
     _arrival_cry(spawn)

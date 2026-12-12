@@ -1127,8 +1127,38 @@ func _now_watching(k: String) -> void:
 			who = "Bellmire"                     # the eye roaming the town, no one subject held
 	if who == "":
 		lb.visible = false
+		# SV-203-F: option (a) chosen by Mr E - the KIND title (BITS / CHANNEL
+		# POINTS / SUBSCRIBER / DIRECTOR) stays ALWAYS visible while the pane is
+		# up, even when no viewer owns the lane. Prior behaviour hid both
+		# labels together, so BITS and CHANNEL POINTS titles disappeared the
+		# moment their ambient subject fell through. The KIND chip now paints
+		# at the muted (ambient) colour when there is no paid subject.
 		if kind_lb:
-			kind_lb.visible = false
+			var kind_only := String(KIND.get(k, k.to_upper()))
+			var kcol_only: Color = COL[k] if (k == "director") else COL.get(k, COL["wide"])
+			var kc_only := StyleBoxFlat.new()
+			kc_only.bg_color = UiTheme.chip_bg(kcol_only, 0.88)
+			kc_only.border_color = COL.get(k, COL["wide"])
+			kc_only.set_border_width_all(maxi(2, UiTheme.px(2)))
+			kc_only.set_corner_radius_all(UiTheme.CHIP_RADIUS)
+			kc_only.content_margin_left = UiTheme.px(14)
+			kc_only.content_margin_right = UiTheme.px(14)
+			kc_only.content_margin_top = UiTheme.px(3)
+			kc_only.content_margin_bottom = UiTheme.px(3)
+			kind_lb.add_theme_stylebox_override("normal", kc_only)
+			kind_lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_LABEL))
+			kind_lb.text = kind_only
+			kind_lb.visible = true
+			var pr_only := pane_rect(k)
+			var m_only := float(UiTheme.px(10))
+			var left_only := pr_only.position.x < HudDock.screen().x * 0.5 - 1.0
+			var bottom_only := k == "subs" or k == "points"
+			var kh_only := kind_lb.get_combined_minimum_size().y
+			var kw_only := kind_lb.get_combined_minimum_size().x
+			var kx_only := m_only if left_only else maxf(m_only, pr_only.size.x - m_only - kw_only)
+			var ky_only := (pr_only.size.y - m_only - kh_only) if bottom_only else m_only
+			kind_lb.size = Vector2(kw_only, kh_only)
+			kind_lb.position = Vector2(roundf(kx_only), roundf(ky_only))
 		return
 	# L62: the lane kind's title text - "DIRECTOR", "BITS", "SUBSCRIBER", "CHANNEL POINTS",
 	# with " \u00b7 ambient" appended on an idle paid lane so a viewer can tell at a glance

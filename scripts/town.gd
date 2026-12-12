@@ -414,7 +414,24 @@ var _director_cache: Node = null
 func director() -> Node:
     if _director_cache != null and is_instance_valid(_director_cache):
         return _director_cache
-    _director_cache = find_child("AutoDirector", true, false)
+    # SV-203-A: live verify (2026-12-12) showed town.director() returning a
+    # dangling Object reference even after is_instance_valid cleared it -
+    # `jestiny_intro add_cut SKIPPED  dir=<Object#null>`. The AutoDirector is
+    # always a child of the RtsCamera that town itself added at _ready; go to
+    # that rig directly and read its exported `director` property instead of
+    # relying on find_child recursion through unowned nodes.
+    _director_cache = null
+    for c in get_children():
+        if c is RtsCamera:
+            var d = c.get("director")
+            if d != null and is_instance_valid(d):
+                _director_cache = d
+                return _director_cache
+    # Fallback: deep find_child when the rig isn't yet set up (first-frame
+    # defer window) or the `director` field is still null.
+    var found := find_child("AutoDirector", true, false)
+    if found != null and is_instance_valid(found):
+        _director_cache = found
     return _director_cache
 
 ## SV-181-B: pose lookup for the AutoDirector's Twitch-event cuts. Each key
@@ -7355,6 +7372,13 @@ func _on_delve(uid: String) -> void:
 func _begin_delve() -> void:
     if delve != null or _at_mouth.is_empty():
         return
+    # SV-203-C: live verify saw a floor-1 delve start mid-Jestiny raid;
+    # heroes descended into the scar instead of defending, which is also
+    # what fed the SV-203-D MUSTER timeout (dists 200-300 m with inside
+    # =false). Hold delves for the duration of a bits_summon raid - heroes
+    # stay queued at the mouth and descend as soon as the raid wraps.
+    if raids != null and bool(raids.get("_bits_summon_active")):
+        return
     delve = Delve.new()
     delve.town = self
     delve.roster = roster
@@ -7485,6 +7509,13 @@ func _solo_enter(uid: String) -> void:
     _solo_walking.erase(uid)
     if solo_delves.has(uid) or not heroes.has(uid) or not roster.is_alive(uid):
         chat.away.erase(uid)
+        return
+    # SV-203-C: same gate as _begin_delve. A solo delver must not disappear
+    # into the scar while a bits_summon raid is burning the town. Park the
+    # walk; the viewer stays at the mouth and the away text reads that she
+    # waits. When the raid wraps, the next !solo (or re-arrival) picks up.
+    if raids != null and bool(raids.get("_bits_summon_active")):
+        chat.away[uid] = "waiting at the scar - the town is under raid"
         return
     var d := Delve.new()
     d.town = self

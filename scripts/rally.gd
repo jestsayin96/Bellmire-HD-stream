@@ -174,6 +174,15 @@ func _process(delta: float) -> void:
 			p["cd"] = STRIKE_CD
 
 func _begin_rally() -> void:
+	# SV-203-B: live verify saw Mourncoil spawn mid-Jestiny raid and wander
+	# off unbeaten because every hero was engaged with the Host. Gate the
+	# rally entirely while a bits_summon event is active; reschedule for
+	# +15 min so the rally still fires, just after the premium raid wraps.
+	if town != null:
+		var raids_node = town.get("raids")
+		if raids_node != null and bool(raids_node.get("_bits_summon_active")):
+			_spawn_timer = SPAWN_MIN           # +15 min; try again after the raid
+			return
 	var b := _draw_boss()
 	if b.is_empty():
 		_spawn_timer = 60.0

@@ -1125,14 +1125,29 @@ func _track_jestiny_damage(uid: String, dmg: float, killed: bool) -> void:
 
 ## SV-191-P: resolve a viewer's display name from the roster. Falls back to the
 ## uid if the hero dict is missing a name field.
+## SV-203-E: NPC adventurers run with user_id "npc:N" which the roster has no
+## record of, so the MVP "drew first blood" line read "@npc:8 drew first blood"
+## on live verify. For an npc-shaped uid, walk town.people looking for the
+## HeroBody whose user_id matches and use its person_name. Fall back to a
+## generic "a defender" phrasing instead of leaking an id into the chronicle.
 func _display_name(uid: String) -> String:
     if town == null:
         return uid
     var r: Roster = town.roster if "roster" in town else null
-    if r == null or r.heroes == null or not r.heroes.has(uid):
-        return uid
-    var h: Dictionary = r.heroes[uid]
-    return String(h.get("name", uid))
+    if r != null and r.heroes != null and r.heroes.has(uid):
+        var h: Dictionary = r.heroes[uid]
+        return String(h.get("name", uid))
+    # SV-203-E: NPC fallback. Look for a HeroBody in the town with this user_id.
+    var ppl = town.get("people")
+    if ppl is Array:
+        for p in (ppl as Array):
+            if is_instance_valid(p) and p is HeroBody and String((p as HeroBody).user_id) == uid:
+                var nm := String((p as HeroBody).person_name)
+                if nm != "":
+                    return nm
+    if uid.begins_with("npc:"):
+        return "a defender"
+    return uid
 
 ## D21b.4: a rider who has just struck rides OUT past his mark before turning in
 ## again. True while he is still wheeling.
@@ -1468,6 +1483,13 @@ func _spawn_jestiny(at: Vector3) -> Dictionary:
     # resolved at runtime so a missing wav during audio-pipeline landing is a
     # no-op, not a crash.
     _jestiny_play_sound(JESTINY_BELL_AUDIO, m.global_position, JESTINY_BELL_DB)
+    # SV-203-H: monitor the first-spawn draw spike. jestai (RTX 2060 6GB)
+    # dropped to 2-6 fps on live verify when 25 raiders + the scale-2.8
+    # Jestiny mesh + CPU bomb/card particles all came in together. morta
+    # (9070 XT 16GB) is the launch platform; a print here flags the spike
+    # for comparison across machines without touching the budget.
+    print("[RAIDS] jestiny_spawned  pos=", at, "  scale=", m.scale, "  at_y=", m.position.y,
+          "  monitor FPS: 2060 floor is ~10 under full host load")
     # SV-191-K: spawn taunt. Fires through _jestiny_announce so viewers see her
     # speaking in BellmireBro chat and the town feed.
     var _spawn_line: String = String(JESTINY_TAUNT_ON_SPAWN[randi() % JESTINY_TAUNT_ON_SPAWN.size()])

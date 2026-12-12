@@ -917,8 +917,10 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> Str
     match verb:
         "testbits":
             var n := maxi(1, int(arg)) if arg.is_valid_int() else 100
+            # SV-178-A3: pass the owner's login as simulated buyer so _do_bits_tier's
+            # _on_twitch_reply(buyer, ...) ACK lines actually fire during local testing.
             if bits_tier_fn.is_valid():
-                bits_tier_fn.call(uid, n)
+                bits_tier_fn.call(uid, n, login)
             return _spot(uid, "bits", Spotlight.bits_seconds(n), "cheered %d bits" % n)
         "testsub":
             return _spot(uid, "subs", Spotlight.SUB_S, "subscribed")

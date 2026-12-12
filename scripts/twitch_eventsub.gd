@@ -660,9 +660,13 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 return                   # not ours (fightoverlay's or any other) - leave it alone
             var want: Dictionary = REWARDS[key]
             if String(want.get("action", "")) == "roll":
-                # T5: a roll is for the TOWN - no hero needed to cast it
-                viewer_roll(uid, who, String(e.get("user_input", "")) if e.get("user_input") != null else "",
+                # T5: a roll is for the TOWN - no hero needed to cast it. SV-178-A1: capture the
+                # row so we can ACK the buyer in chat with the actual d20 result + outcome.
+                var _roll_row := viewer_roll(uid, who, String(e.get("user_input", "")) if e.get("user_input") != null else "",
                         0, "%d points" % int(rw.get("cost", want["cost"])))
+                if login != "":
+                    var _kind_word: String = {"build": "raised the smithy", "event": "called a festival", "law": "pushed a law"}.get(String(_roll_row.get("kind", "")), "rolled for Bellmire")
+                    _on_twitch_reply(login, "your d20 for Bellmire: rolled %d to %s - %s" % [int(_roll_row.get("n", 0)), _kind_word, String(_roll_row.get("result", ""))])
                 _settle(String(e.get("id", "")), rid, true)
                 return
             if not _has_hero(uid):
@@ -719,9 +723,9 @@ func _do_reward(uid: String, want: Dictionary, title: String, login: String = ""
         "teleport":
             if town and town.has_method("_on_teleport_home"):
                 town.call("_on_teleport_home", uid)
-            _spot(uid, "points", 15.0, "steps back into Bellmire")
+            _spot(uid, "points", 15.0, "teleports back to town")
             if login != "":
-                _on_twitch_reply(login, "your hero is pulled home to Bellmire.")
+                _on_twitch_reply(login, "the stone flashes - your hero is pulled back to Bellmire, safe.")
         _:
             _spot(uid, String(want.get("lane", "points")), float(want.get("seconds", 15.0)), "redeemed " + title)
             if login != "":
@@ -965,7 +969,9 @@ func viewer_roll(uid: String, who: String, text := "", face := 0, cost := "") ->
     Sfx.play("dice_roll")                              # D-SV165: viewer's d20 for the town
     _feed_line("%s rolls a %d to %s - %s. %s" % [nm, n, String(out["doing"]), String(ROLL_WORDS[tier]), String(out["line"])])
     if town and town.has_method("tag_feed"):
-        town.call("tag_feed", "town", [nm])
+        town.call("tag_feed", "roll", [nm])      # SV-178-A4: tag the feed row as a roll so the Chronicle surfaces it distinctly
+    if town and town.has_method("chronicle_line"):
+        town.call("chronicle_line", "%s rolls %d: %s" % [nm, n, String(out["line"])], "roll", [nm])
     var nb = town.get("notables") if town else null
     if verdict != "" and nb and nb.has_method("e3po_line"):
         nb.call("e3po_line", verdict)            # shouted above the Commander and to the Chronicle
@@ -1138,6 +1144,8 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
     if eco:
         _restock_half(eco)
     _feed_line("Bellmire's well glows - every hero is handed a Draught of Mending and the stores are restocked.")
+    if buyer != "":
+        _on_twitch_reply(buyer, "the well glows for your cheer - every hero drinks a Draught of Mending.")
 
     if tier < 1:
         return
@@ -1155,6 +1163,8 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
             var brew_name: String = String(Roster.potion(brew_key).get("name", brew_key))
             _feed_line("%s is given a %s from the grateful apothecary." % [who, brew_name])
     _feed_line("Blessed supplies arrive - the stores overflow with fresh goods!")
+    if buyer != "":
+        _on_twitch_reply(buyer, "blessed supplies answer your cheer - the stores overflow and your hero gets a brew.")
 
     if tier < 2:
         return
@@ -1177,6 +1187,8 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
             r.call("buy_armour", uid)
             h["gold"] = old_gold      # refund what wasn't spent
     _feed_line("Fortune smiles on Bellmire! Gold rains, brews flow, and the smith works overtime.")
+    if buyer != "":
+        _on_twitch_reply(buyer, "fortune smiles on your cheer - gold rains, brews flow, the smith works overtime.")
 
     if tier < 3:
         return
@@ -1201,6 +1213,8 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
         if int(h.get("armour", 0)) < top:
             h["armour"] = top
     _feed_line("A Festival of Plenty! Music fills the square, caravans race to Bellmire, and the forge burns white-hot!")
+    if buyer != "":
+        _on_twitch_reply(buyer, "your festival throws Bellmire into celebration - music, caravans, and a white-hot forge.")
 
     if tier < 4:
         return
@@ -1221,6 +1235,8 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
         top = mini(Roster.forged_max(Roster.ARMOUR), Roster.town_tier)
         h["armour"] = top
     _feed_line("THE HOST IS SUMMONED! A mighty force marches on Bellmire - every hero to the walls!")
+    if buyer != "":
+        _on_twitch_reply(buyer, "THE HOST IS SUMMONED by your cheer - a force marches on Bellmire. Every hero to the walls!")
 
 func _restock_half(eco: Node) -> void:
     var caps := {"food": 200.0, "wood": 120.0, "stone": 80.0, "ore": 50.0, "gear": 30.0, "potion": 20.0}

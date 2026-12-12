@@ -4923,6 +4923,17 @@ func tag_feed(kind: String, who: Array = []) -> void:
     while feed_tags.size() > FEED_TAG_MAX:
         feed_tags.erase(feed_tags.keys()[0])
 
+func chronicle_line(text: String, kind := "town", who: Array = []) -> void:
+    # SV-178-A4: push a line into the Chronicle with an explicit kind + who. Appends to
+    # feed (so snapshot_pub picks it up on the next scan) and raises a tag so the hub's
+    # Chronicle categorizes it distinctly rather than falling back to kind_of() keyword
+    # matching. No-op on an empty text.
+    if text.is_empty():
+        return
+    feed.append(text)
+    tag_feed(kind, who)
+    print("FEED ", text)
+
 ## D63: THE FESTIVAL IS AN EVENT, NOT A BOOLEAN. A festival has a REASON (the
 ## quiet market-day timer stays as the baseline; a raid beaten back, the town
 ## growing a level, a hero home from the scar and a viewer's gift cause one), it

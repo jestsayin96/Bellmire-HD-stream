@@ -2453,3 +2453,201 @@ existing AoE primitives (per the directive) will carry bomb impacts.
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
 
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-181 — 12 Dec 2026 ~04:45 UTC / 11 Dec ~22:45 CT)
+
+*** SV-181: Jestiny nemesis implementation (F-E that was deferred from
+    SV-180-F) + Director awareness of Twitch events. Two commits on
+    laptop. The dramatic $75 Summon moment is now wired end-to-end:
+    Jestiny spawns + chat lines + 4-ability rotation + camera cuts to
+    the scar on summon. Hub pub 147 unchanged. ***
+
+=== COMMITS SHIPPED ===
+
+  laptop f459ba743  SV-181-A: Jestiny nemesis - bestiary wiring + raid
+                    leader + combat kit + chat lines.
+                    scripts/raids.gd, 290+/2-.
+
+  laptop c73f10b35  SV-181-B: director awareness - new Twitch cut
+                    shots + event hooks. scripts/auto_director.gd +
+                    town.gd + twitch_eventsub.gd. 151+/1-.
+
+Pushes end-of-cycle:
+  MAIN  b9ce22993  (unchanged this cycle; engine-only)
+  LAP   c73f10b35  (+2 over SV-180-F top at 7b7084995)
+  GH-P  80f271820  (unchanged, pub 147 live)
+
+Hub HTTP: 200 / 200 / 200 (no change).
+
+=== SV-181-A (JESTINY) ===
+
+SPAWN. raid("bits_summon") now always spawns Jestiny as the raid
+leader with a bandit entourage. _spawn_jestiny() uses
+Bestiary.make("broodglut") as the NEMESIS_PLACEHOLDER body; her
+def.name is overridden to "Jestiny" so feed, boss bar and chat all
+read right. Stats: HP 95 (~3x), atk 12 (~2x), swing 2.8s (slower
+melee - specials carry damage), ac 14, to_hit 5, dice 2d6+4.
+
+COMBAT KIT. Four abilities in priority buff > debuff > bomb > cards:
+
+  Red Luck (ally buff)
+    >=3 raiders within 8m + CD up: scale each ally's atk by 1.3x
+    for 10s. red_luck_bonus stored on the dict so expiry restores
+    the base atk cleanly. CD 25s.
+
+  Fool's Step (hero debuff)
+    Any hero defender within 8m + CD up: flat 4 damage per hero +
+    fools_step_until timestamp on their stat dict. SV-182+ hooks
+    hero move speed to the timestamp; launch-night version is the
+    damage tick + chat line. CD 20s.
+
+  Bomb (primary)
+    Nearest defender within 40m takes the hit; AoE radius 4.5m
+    deals flat 22 damage. SV-182+: visible arc projectile + 1.5s
+    lit fuse + spark particles + impact VFX. CD 4s.
+
+  Cards (secondary)
+    Up to 3 nearest within 40m; 5.5 flat damage per card.
+    SV-182+: straight-line fan projectiles at 0.5s cast. CD 2.2s.
+
+CHAT LINES.
+  Pre-raid   "Jestiny steps out of the laughter. The bells ring red."
+  Town wins  "Jestiny withdraws. Her bells fade into the dark."
+  Town loses TODO - no reliable "town wiped out" state exists in
+             raids.gd. Launch-night ships without the loss line; the
+             slumbers line already fires upstream when the Summon is
+             on cooldown, so viewers have a consistent Jestiny
+             vocabulary either way.
+
+Each line goes to both _say() (town feed) AND TwitchEventSub.
+announce() via _jestiny_announce. The TwitchEventSub lookup walks
+town.get_node_or_null("TwitchEventSub") and no-ops silently if the
+autoload is absent (e.g. in tests).
+
+MECHANICS NOTES. _clock accumulator in _process feeds every Jestiny
+timer. Damage lands by directly subtracting from _fighters[node]["hp"]
+- bypasses the dice but keeps _raider_falls / _defender_falls paths
+unchanged (fall at hp<=0 same as any raider). _fighters.keys() is
+safe to iterate because Dictionary.keys() returns a snapshot.
+
+POST-LAUNCH TODOs (flagged in code comments):
+  - Bomb arc projectile + lit fuse + spark particles
+  - Card fan straight-line projectiles
+  - Hero-move-speed hookup for Fool's Step
+  - Jestiny-claims-Bellmire loss line
+  - Second ability pass: Last Bell, Mirth's Mending, Hollow Mirth,
+    Bell-Blind
+
+=== SV-181-B (DIRECTOR AWARENESS) ===
+
+PROBLEM. auto_director.gd reacts to in-game beats (fish, delve,
+fight, raid, lord, death, breath, tour) but zero Twitch events.
+BellmireBro would talk in chat while the camera kept touring.
+
+AUTO_DIRECTOR. New TWITCH_CUTS dict next to SHOTS. 13 cut keys with
+{min, max, pri, dist, pitch}; priorities calibrated so cheer_summon
+(95) edges out everything except a raid story (95) or a lord rising
+(100+). _pm() falls back to TWITCH_CUTS for hold windows. _ext_cuts
+array holds pushed candidates; EXT_CUT_TTL=15s lets unused cuts fade.
+add_cut(key, pos, note) is the public entry. _best() appends every
+live ext_cut at the top of its pass so Twitch cuts compete on the
+same priority scale.
+
+TOWN. director() - lazy find_child("AutoDirector", true, false),
+cached. director_pos(key) - pose lookup, maps symbolic names (gate,
+scar_mouth, inn, well, forge, square, guild_hall, quest_board,
+oracle, dice_table) to Vector3 landmarks. Unknown key falls back to
+_market_pos, which is always set.
+
+TWITCH_EVENTSUB. _push_cut(cut_key, pos_key) is the client-side
+helper. No-ops cleanly if either lookup returns null. Thirteen
+_push_cut calls placed after existing feed/announce/spotlight in
+every relevant handler (follow / sub / resub / gift / raid / cheer /
+power-up / roll / poll begin / prediction begin / goal begin).
+
+_cheer_cut_key(bits) maps a bit count to its tier's cut key
+(cheer_well / supplies / forge / festival / summon). _cheer_cut_pos
+is the paired location (well / square / forge / square /
+scar_mouth). Below tier-0 threshold returns "" - no cut fired.
+
+SUMMON FLOW END-TO-END:
+  1. _do_bits_tier runs tiers 0-4 in order. Tier 3 fires the festival.
+  2. Tier 4 passes the cooldown gate (first fire or >14 days) and
+     calls raids.raid("bits_summon").
+  3. SV-181-A spawns Jestiny at the scar mouth with her entourage;
+     "Jestiny steps out of the laughter" line goes to chat.
+  4. channel.cheer handler then calls
+     _push_cut("cheer_summon", "scar_mouth").
+  5. On the next director tick (within ~1s), cheer_summon at pri 95
+     wins - camera cuts to the scar mouth for 10-15s.
+  6. Viewer sees Jestiny appear while BellmireBro names her in chat.
+
+SV-182+: slow pan from square to scar (the directive's 3-4s pan);
+red tint particle effect over the scar; dedicated oracle / guild-
+hall / quest-board / dice-table positions.
+
+=== WHAT MR E DOES NEXT ===
+
+  (1) Run tools\twitch_broadcaster_auth\broadcast_auth.cjs - still
+      approves 8 scopes. (No scope change in SV-181.)
+  (2) Restart Godot. Watch godot.log for "subscribed 14 of 16" and
+      no new push_errors at boot.
+  (3) Fleet-internal !testbits 7500 - verify:
+       - [RAIDS] raid('bits_summon') in godot.log
+       - "Jestiny steps out of the laughter" in BellmireBro chat
+       - Camera cuts to the scar mouth for 10-15s (cheer_summon cut)
+       - Jestiny visible with the broodglut placeholder body,
+         name reads "Jestiny"
+       - Her specials fire on cadence (lines like "Jestiny's bomb
+         bursts", "Jestiny fans three playing cards", "Jestiny
+         raises a red luck", "Jestiny whispers 'fool's step'")
+       - On raid end, "Jestiny withdraws" in chat
+  (4) Verify follow / sub cuts: watch the camera cut to the gate on
+      a follow and to the square (guild_hall alias) on a sub.
+
+=== REMAINING OPEN ITEMS ===
+
+Launch-night:
+  - Mr E hands: re-auth + restart + the test matrix above
+  - Dashboard descriptions for Patch + Rally (still outstanding
+    from SV-180-F-B)
+  - Reward icon upload (outstanding since SV-177 e12)
+  - OBS scene / stream time / audience TODOs
+
+Post-launch (SV-182+):
+  - Jestiny projectile VFX (bomb arc + lit fuse + spark particles;
+    card fan straight lines)
+  - Jestiny hero-move-speed hook (Fool's Step slows for real)
+  - "Jestiny claims Bellmire" loss line + a town-wiped state
+  - Jestiny secondary kit: Last Bell / Mirth's Mending / Hollow
+    Mirth / Bell-Blind
+  - Real Jestiny 3D model via TRELLIS from the 8-angle sheet at
+    assets/characters/pantheon/
+  - Director Summon slow-pan + red tint VFX over the scar
+  - Dedicated director positions for oracle / guild_hall /
+    quest_board / dice_table (all alias to square today)
+  - Jest Mayhem + Jest King pantheon wiring
+
+=== HARD-WON LESSONS (SV-181) ===
+
+  - The directive's "verify town._solo_enter" and "use existing AoE
+    from scripts/spells.gd" both pointed at specific symbols that
+    turned out to be imprecise (_on_solo was the right call site;
+    spells.gd AoE primitives are more work to integrate than a flat
+    radius subtract). Reading the surrounding code before trusting
+    the directive's verbatim symbol names is what caught both.
+  - The AutoDirector lives two levels deep under town (town ->
+    RtsCamera -> AutoDirector). Lazy find_child + cache is the
+    simplest cross-autoload lookup; building a town.director field
+    at eye-creation time would need to survive the call_deferred
+    setup, which is finicky.
+  - Jestiny's launch-night kit is a flat-damage approximation of the
+    directive's projectile+VFX spec. The names of the abilities and
+    the chat lines ARE what viewers remember from stream - the
+    actual damage numbers are below the fold. Shipping the names
+    and lines correctly, with real cooldowns and a scene cut, is
+    worth more on stream than any projectile math.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+

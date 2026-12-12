@@ -1,5 +1,14 @@
 extends Node
 class_name Raids
+
+# SV-182-E: lifecycle signals for the Spotlight 4-pane raid override.
+# bits_summon_started fires when Jestiny spawns at the head of a Host;
+# bits_summon_ended when the raid wraps and _jestiny_present flips off.
+# Spotlight listens for both and pins the non-director panes to raid
+# subjects while the override is on (see spotlight.gd _on_raid_override_*).
+signal bits_summon_started
+signal bits_summon_ended
+
 ## PERILS - ported from the old town._raid / _peril_pass / _combat_pass /
 ## _wreck_a_building / _rebuild_pass and villager.gd's FIGHT state. The
 ## read-only original is the rulebook:
@@ -206,6 +215,10 @@ func raid(source := "") -> void:
             raiders.append(jr)
             _jestiny_present = true
             _jestiny_announce("Jestiny steps out of the laughter. The bells ring red.")
+            # SV-182-E: Spotlight pins its non-director panes to raid subjects
+            # until bits_summon_ended fires (raid wraps). Paid moments during
+            # the override queue (Spotlight.put) and pop when it's over.
+            bits_summon_started.emit()
     # S1: they announce themselves - a roar by kind at the spawn, a second voice
     # behind it (far from the camera Sfx.at keeps it quiet)
     _arrival_cry(spawn)
@@ -465,6 +478,10 @@ func _process(delta: float) -> void:
             if _jestiny_present:
                 _jestiny_present = false
                 _jestiny_announce("Jestiny withdraws. Her bells fade into the dark.")
+                # SV-182-E: release the Spotlight 4-pane raid override so the
+                # non-director panes resume their resting / rotation picks and
+                # any queued paid moments pop into their lanes next tick.
+                bits_summon_ended.emit()
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
             if randf() < 0.5 and town != null and town.has_method("start_festival"):
                 town.call_deferred("start_festival", "raid")

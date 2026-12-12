@@ -14,6 +14,12 @@ const SKL := "res://addons/kaykit_character_pack_skeletons/Characters/gltf/"
 const QUAT := "res://addons/quaternius_monsters/"
 const MON := "res://assets/monsters/"
 const ADV := "res://addons/kaykit_character_pack_adventures/Assets/gltf/"
+## SV-184: the Jestiny pantheon lives under assets/characters/pantheon/ because
+## she is a nemesis character (not a monster), generated via ComfyUI Pixal3D &
+## TRELLIS.2 from jestiny_01_front.png, decimated with gltfpack to 28K faces +
+## 1024 textures. Static body (no armature) - Monster gives it a procedural
+## step-and-rock gait in _process() when _ap == null.
+const PAN := "res://assets/characters/pantheon/"
 
 const A_KAY := {"idle": "Idle", "walk": "Walking_A", "run": "Running_A", "attack": "1H_Melee_Attack_Chop",
                 "cast": "Spellcast_Shoot", "die": "Death_A", "hit": "Hit_A"}
@@ -134,6 +140,15 @@ const NEW_TYPES := {
                    "span": 2.2581, "lift": 0.0, "family": "fiend",
                    "ways": {"basin": {"rate": 4.0, "tip": 0.30, "line": "The Leech's basin goes over - what it drank runs out across the floor."}},
                    "homes": []},
+    ## SV-184: Jestiny, the paid-raid nemesis (bits tier 4, 7500 bits, 2-week global CD).
+    ## h 2.0 is chibi-scale, matches the stream read-distance of a tall raider.
+    ## Static body (no armature); anims {} signals that so Monster takes the procedural
+    ## step-and-rock gait path. homes [] - she is NOT a random dungeon draw; she enters
+    ## only through raids.gd._spawn_jestiny on a bits_summon cheer. family "pantheon" so
+    ## she is not mis-sorted into undead/beast/fiend by anything that filters by family.
+    "jestiny":   {"name": "Jestiny", "path": PAN + "jestiny.glb", "anims": {}, "hp": 2.0, "atk": 1.5, "spd": 3.5, "h": 2.0,
+                   "lift": 0.0, "family": "pantheon", "own_body": true,
+                   "ways": {}, "homes": []},
     "scarrat":    {"name": "scar rat", "path": MON + "Rat.glb", "anims": A_RAT, "hp": 0.8, "atk": 0.9, "spd": 5.4, "h": 0.8, "lift": 0.0,
                    "family": "beast", "tint": Color(0.72, 0.88, 0.62), "glow": Color(0.20, 0.50, 0.12),
                    "ways": {"venom": 4.0, "pack": 2}, "homes": ["mess", "prison", "flooded"]},
@@ -930,6 +945,11 @@ static func preload_all(host: Node = null) -> void:
     paths["res://assets/monsters/UAL2.glb"] = true
     monster_paths["res://assets/monsters/UAL1.glb"] = true
     monster_paths["res://assets/monsters/UAL2.glb"] = true
+    # SV-184: Jestiny is a NEW_TYPES entry (not iterated above - preload_all walks
+    # TYPES only). Her .glb is on the critical path of the 7500-bit Summon raid,
+    # so the first spawn cannot be the one that pays the load cost. Add it here.
+    paths["res://assets/characters/pantheon/jestiny.glb"] = true
+    monster_paths["res://assets/characters/pantheon/jestiny.glb"] = true
     # 1) warm the PackedScene cache for EVERY path.
     var loaded := 0
     var cached_scenes: Array = []

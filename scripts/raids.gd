@@ -83,12 +83,13 @@ const SKELETONS := ["warrior", "cutpurse", "minion"]
 ## POST-LAUNCH (SV-182+): real bomb arc projectile + 1.5s fuse + spark
 ## particles, straight-line card-fan projectile, hero-move-speed hookup for
 ## Fool's Step, Last Bell / Mirth's Mending / Hollow Mirth / Bell-Blind.
-## NEMESIS_PLACEHOLDER body: broodglut from the bestiary - menacing chibi
-## silhouette; real Jestiny model lands post-launch via the TRELLIS pipeline
-## (see assets/characters/pantheon/README.md).
+## SV-184: body is the real jestiny.glb (ComfyUI Pixal3D & TRELLIS.2 pipeline,
+## decimated 700K->28K faces, 1024 PBR textures, 2.4 MB). Static mesh - Monster
+## gives it the procedural step-and-rock gait when no AnimationPlayer is found.
+## See assets/characters/pantheon/README.md for the full generation pipeline.
 const JESTINY_KEY := "jestiny"
 const JESTINY_NAME := "Jestiny"
-const JESTINY_PLACEHOLDER_BODY := "broodglut"
+const JESTINY_BODY := "jestiny"              # SV-184: was JESTINY_PLACEHOLDER_BODY = "broodglut"
 const JESTINY_HP := 95.0                     # ~3x normal raider's 30
 const JESTINY_ATK := 12.0                    # ~2x normal raider's 5.5
 const JESTINY_SPEED := 3.5
@@ -1050,15 +1051,14 @@ func _name_of(n: Node3D, st: Dictionary) -> String:
     return String((n as Townsfolk).person_name)
 
 # ========== SV-181-A: Jestiny nemesis =====================================
-## Jestiny raid-leader spawn. Uses an existing bestiary body as a
-## NEMESIS_PLACEHOLDER; the real Jestiny model lands post-launch (see
-## assets/characters/pantheon/README.md for the TRELLIS pipeline).
-## Returns the raider dict, or {} if the body could not be built.
+## Jestiny raid-leader spawn. Uses the real Jestiny .glb through the bestiary's
+## NEW_TYPES "jestiny" entry (SV-184). Returns the raider dict, or {} if the
+## body could not be built.
 func _spawn_jestiny(at: Vector3) -> Dictionary:
     var m := Monster.new()
-    var def: Dictionary = Bestiary.make(JESTINY_PLACEHOLDER_BODY)
+    var def: Dictionary = Bestiary.make(JESTINY_BODY)
     if def.is_empty():
-        print("[RAIDS] jestiny spawn: Bestiary.make('%s') empty - no body" % JESTINY_PLACEHOLDER_BODY)
+        print("[RAIDS] jestiny spawn: Bestiary.make('%s') empty - no body" % JESTINY_BODY)
         return {}
     def["name"] = JESTINY_NAME
     m.def = def

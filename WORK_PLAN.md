@@ -2286,3 +2286,170 @@ fire until the subs land.
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
 
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-180-F — 12 Dec 2026 ~04:10 UTC / 11 Dec ~22:10 CT)
+
+*** SV-180-F: Mr E's THIRD live directive this evening — a 9-change
+    launch sprint, split into 5 commits (F-A..F-E). SV shipped F-A
+    through F-D in this cycle. F-E (Jestiny nemesis combat kit) is
+    deferred to a follow-up with explicit scope rationale. Hub pub
+    147 unchanged. ***
+
+=== COMMITS SHIPPED ===
+
+  laptop 21a91ee9b  SV-180-F-A: BIT_TIERS thresholds bump +
+                    Summon the Host 14-day global cooldown.
+                    scripts/twitch_eventsub.gd. 60+/6-.
+
+  laptop 4be42447b  SV-180-F-B: delve/join solo-vs-party split
+                    + rally 10min + REWARDS sync + prompts.
+                    scripts/twitch_eventsub.gd + town.gd. 34+/20-.
+
+  laptop e751f07d0  SV-180-F-C: law expiration infrastructure.
+                    scripts/twitch_eventsub.gd + town.gd +
+                    snapshot_pub.gd. 84+/2-.
+
+  laptop 7b7084995  SV-180-F-D: community-challenge handlers +
+                    broadcast_auth.cjs 8-scope bump.
+                    scripts/twitch_eventsub.gd +
+                    tools/twitch_broadcaster_auth/broadcast_auth.cjs
+                    + its README + docs/STREAM_READY.md. 57+/26-.
+
+Pushes end-of-cycle:
+  MAIN  ddec31929  (unchanged; engine-only cycle)
+  LAP   7b7084995  (+4 over SV-179-E top at 5fdfb9e13)
+  GH-P  80f271820  (unchanged, pub 147 live)
+
+Hub HTTP: 200 / 200 / 200 (no change).
+Godot: editor PID 3396 + child game PID 17628 both alive on the pre-
+F-A code. Mr E restarts once the 8-scope re-auth is done and picks up
+all four commits together.
+
+=== CHANGE-BY-CHANGE SUMMARY ===
+
+F-A (Changes 1+2): BIT_TIERS and Summon cooldown
+  - Thresholds bumped to Mr E's dashboard prices: 250 / 500 / 1000 /
+    2500 / 7500. A guard in _do_bits_tier stops a sub-250 cheer from
+    silently firing Town Heal.
+  - Summon the Host now has a 14-day global cooldown persisted in
+    user://summon_cooldown.json. On cooldown, the Festival (tier 3)
+    has already fired by the time the tier-4 gate runs; the degraded
+    answer adds the "Jestiny still slumbers" feed line + buyer reply
+    and returns before the raid trigger + buyer boon.
+
+F-B (Changes 3+4+6): delve/join split, rally 10min, REWARDS sync
+  - "delve" reward now routes to town._on_solo(uid) (hero goes alone;
+    _on_solo gates precondition errors back to the buyer). "join"
+    unchanged (still party muster via _on_delve).
+  - Rally duration 90s -> 600s (10 min). _on_rally ALWAYS sets
+    h["rally_secs"] immediately so the buff shows in town; delve.
+    apply_rally still fires too for a live delve (not either/or).
+  - REWARDS const prices synced to the new dashboard (spotlight 500
+    ->100, delve 400->150, join 300->150, patch 250->300,
+    rally 600->500). rewards_resync stays false. Prompts updated for
+    patch, rally, and delve (dropped the "with the next party"
+    wording that no longer fits).
+
+F-C (Change 5): law expiration
+  - Laws now carry [title, tier, stamp_unix]. LAW_LIFESPAN_SECS =
+    3600 (1h real = ~3 in-game days at DAY_SECONDS=1200).
+  - _tick_laws runs every 30s in _process, drops expired rows, and
+    mirrors laws_in_effect() to town.viewer_laws for the snapshot.
+  - snapshot_pub publishes payload.laws_in_effect as {title, tier,
+    at_unix} per live law. Hub can start reading it whenever it is
+    ready; until then the field is harmless.
+  - First law pass this session fires a one-time explainer:
+    "Laws last 3 in-game days (about an hour real time) before the
+    town reconsiders."
+
+F-D (Changes 7+8): community challenges + helper scope bump
+  - _sub_list gains channel.goal.begin + channel.goal.end (skip
+    .progress intentionally - it spams). Scope needed:
+    channel:read:goals.
+  - Generic handlers: begin/end both read the goal's description, plus
+    is_achieved on end for the win/lose line split.
+  - broadcast_auth.cjs SCOPES bumped from 7 to 8 (added
+    channel:read:goals). README + STREAM_READY updated: expected sub
+    count after re-auth is now "14 of 16" (14 subs land; hype_train
+    stays failed, Partner-only).
+
+=== F-E DEFERRAL RATIONALE ===
+
+Change 9 (Jestiny nemesis combat kit) is a substantial feature: new
+raider dict fields for projectile cooldowns, two projectile types
+(bomb + card fan) riding on top of the existing melee raider pattern,
+two timed buff/debuff fields (Red Luck on allies, Fool's Step on
+heroes) with radius AoE scans, a rotation priority (buff > debuff >
+bomb > card), and the pre/post-raid chat lines. Plus the bestiary
+wiring (Jestiny as a NEMESIS_PLACEHOLDER body swap on an existing
+miniboss) and the raid-leader slot for the bits_summon path.
+
+That is a one-session feature on its own. Cramming it into this cycle
+alongside F-A..F-D risks shipping half-built projectile code that
+fails to parse and takes the live-running Godot offline.
+
+Mr E's re-auth and live-testing on F-A..F-D are NOT blocked by F-E:
+
+  - F-A Summon cooldown gate works regardless of what Summon spawns.
+    Mr E can !testbits 7500 twice and see the cooldown degrade to
+    Festival with the slumbers line, even without a Jestiny raid.
+  - F-B solo-delve / rally / price + prompt changes are all live as
+    soon as Godot restarts.
+  - F-C law expiration is live after restart; populates after any
+    viewer roll that pushes a law.
+  - F-D community challenges are live after re-auth + restart. Mr E
+    can start a Twitch Goal to see BellmireBro ACK.
+
+F-E lands in a follow-up SV cycle. Scope will be scaffolded in
+raids.gd for the bits_summon raid leader path, and spells.gd's
+existing AoE primitives (per the directive) will carry bomb impacts.
+
+=== WHAT MR E DOES NEXT ===
+
+  (1) Run tools\twitch_broadcaster_auth\broadcast_auth.cjs - approve
+      8 scopes at twitch.tv/activate.
+  (2) Restart Godot. Watch godot.log for "subscribed 14 of 16".
+      The restart also picks up SV-179-E's poll+prediction end-state
+      lines AND all four SV-180-F commits in this cycle.
+  (3) Live-test F-A: !testbits 7500 twice - second should slumber.
+  (4) Live-test F-B: redeem Delve - hero should go solo. Redeem Rally
+      - hero sheet should show 10:00 rally_secs immediately. Confirm
+      new prices in the Twitch dashboard match (and that Mr E has
+      updated the dashboard descriptions for Patch and Rally to match
+      the new prompts per directive).
+  (5) Live-test F-C: viewer rolls a law. First one fires the explainer
+      line. Hub payload.laws_in_effect populates.
+  (6) Live-test F-D: start a Twitch community challenge (any type) -
+      BellmireBro ACKs begin + end.
+
+=== REMAINING OPEN ITEMS ===
+
+  1. Sprint F-E - Jestiny nemesis combat kit (deferred, scope above).
+  2. Sprint F (originally optional) - 4 trap audio + 5 PARTIAL
+     systems. Still punt to post-launch.
+  3. Mr E manual: reward-icon upload, OBS, stream time, dashboard
+     description updates for Patch + Rally.
+
+=== HARD-WON LESSONS (SV-180-F) ===
+
+  - Big sprints split into named commits (F-A, F-B, ...) are far
+    kinder to the next SV. Each one is a reviewable unit; a bug
+    bisect against this subsurface goes straight to the right
+    change rather than sifting through a monolith.
+  - The directive's "verify town._solo_enter exists" hint turned out
+    to point at the wrong entry point. The right call site is
+    _on_solo(uid) - it is the public API that does precondition
+    gating + walk + chains to _solo_enter. Reading the containing
+    function (not just the named helper) is what caught this.
+  - laws_passed was [title, tier] for months before SV-180-F; a 3-
+    tuple schema change there is the kind of thing a snapshot
+    consumer or a debug command might read. Searched for other
+    consumers (laws_passed grep: 2 hits, both the declaration and
+    the one append). Safe.
+  - Node version matters: jestai has Node v26 so built-in fetch is
+    available in the helper. If this ever needs to run on an older
+    Node, swap to the `https` module.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+

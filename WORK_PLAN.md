@@ -3348,3 +3348,117 @@ FOR SV NEXT (SV-189 at 03:17 CT):
   - SV-183 D/E/F deferred post-launch; only pursue if Mr E signals + <30 min.
 
 === SV-188 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-190 handoff - 12 Dec ~02:47 CT)
+
+*** SV-190 - LAUNCH BLOCKER RESOLVED. 6 of 7 SECTIONS SHIPPED IN ONE CYCLE. G SKIPPED PER DIRECTIVE. ***
+
+STEP 1 DONE: WATCHDOG
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (08b3755b3 before WP update).
+  laptop push: 88e96638c -> 22f5d9994 (+6 commits shipped this cycle).
+  gh-pages tip: 80f271820 (pub 147 LIVE, unchanged - engine-only cycle).
+  HUB HTTP CHECK: 200 on /, /app.js?v=81, /style.css?v=65, plus v=82/v=66
+    pre-staged (not referenced yet).
+  No Godot process running (tasklist empty). Mr E offline/asleep; left
+    closed per cycle rule.
+
+STEP 2 DONE: READ MR E'S SV-190 DIRECTIVE (REVISION 02:50 CT)
+  Directive drafted 02:45 CT; updated 02:50 CT with SHIP-ALL-IN-ONE-CYCLE
+  request and target-machine note (morta, not jestai). Launch is on hold
+  until SV-190 verifies. SV authorized to split only if scope forces it;
+  push every section as it lands, don't hold.
+
+STEP 3 DONE: SHIPPED SECTIONS A THROUGH F ON LAPTOP
+  SV-190-A 55f73e8f3  JESTINY_HP 150 -> 10_000 (boss-tier HP for 7500-bit paid raid)
+  SV-190-B cc9510af0  bits_summon raider count 5 -> 25 (overrides MAX 8 cap)
+  SV-190-C 1fa97afd8  mixed Host composition - 15 bandits + 7 monsters + 3 mini-bosses
+                       MONSTER_POOL: hewer, cutthroat, gravecaller, scarrat,
+                                     lurker, gloombat, ashwight
+                       MINIBOSS_POOL: broodglut, lastcuff, leech
+                       Bestiary.make() with fallback to bandit on empty def.
+                       Minibosses get HP 240 / ATK 11 / SPD 3.2; monsters HP 55 / ATK 7.
+  SV-190-D 357799d82  10-min floor via reinforcement waves
+                       MIN_RAID_DURATION = 600.0, REINFORCE_FLOOR = 10, GAP = 25s.
+                       _bits_summon_active state, spawn_hint(), _bits_summon_reinforce().
+                       Loss path unchanged - only victory is time-floored.
+  SV-190-E 31454b2ba  Jestiny camera intro beat
+                       auto_director.gd: new TWITCH_CUTS "jestiny_intro"
+                         (pri 115 > follow_welcome 110, hold 5-6s, dist 10m).
+                       Scoring elif forces immediate cut on jestiny_intro.
+                       raids.gd: _spawn_jestiny hook queues the cut via
+                         town.director().add_cut("jestiny_intro", jat).
+  SV-190-F 22f5d9994  Victory loot - spoils to every active chatter
+                       chatcmd.gd handle(): stamps h["last_seen_at"] on every
+                         chat line (unix time).
+                       raids.gd: JESTINY_VICTORY_LOOT (5 epics + 6 rares),
+                         _distribute_jestiny_loot() runs on Jestiny victory
+                         (not on loss), deposits gold to h["bank"] directly,
+                         appends items to h["loot_log"], announces per-viewer
+                         chat lines (capped at 8), chronicle_line() if
+                         available, r.save() persists immediately.
+
+STEP 4 DONE: SV-190-G SKIPPED PER DIRECTIVE
+  Mr E's section-G rule: "If morta hits 60+ FPS without optimization, SKIP
+  Section G entirely." Target machine is morta (Ryzen 7 9800X3D + RX 9070 XT
+  16GB), not jestai (laptop RTX 2060). Mr E explicitly said do NOT optimize
+  against jestai's single-digit FPS dips. No profiler data from morta yet;
+  Mr E verifies live and asks for optimization if needed.
+
+STEP 5 DONE: HEADLESS PROJECT LOAD VERIFICATION
+  Ran `Godot --headless --quit-after 3 --path jests-hd-medieval-adventure`
+  after each section. All 6 passed with rc=0 and ZERO ERROR / WARNING /
+  Parse Error / Failed / Invalid lines in the output. Scripts compile
+  clean; raids.gd + auto_director.gd + chatcmd.gd all load.
+
+FILES CHANGED THIS CYCLE:
+  scripts/raids.gd              laptop, +~290 / -8  (sections A, B, C, D, E hook, F)
+  scripts/auto_director.gd      laptop, +12  (section E)
+  scripts/chatcmd.gd            laptop, +6  (section F hook)
+  claude/directive-dec12-SV190-...     Mr E's directive (read, not edited)
+  claude/supervisor-dec12-...-SV190... new project doc (about to write)
+  WORK_PLAN.md                  main, this block
+
+PUSH DRIFT (end of run):
+  main    about to be 1 ahead (this WP block). Will push.
+  laptop  0 ahead (22f5d9994, pushed cleanly, 6 of 7 SV-190 commits live).
+  gh-pages 80f271820 (pub 147 unchanged, no hub change this cycle).
+
+HUB HTTP CHECK: LIVE pub 147 (v=81 / v=65), all 200.
+BLENDER BRIDGE: alive (5.2.3 LTS).
+
+VERIFY MATRIX FOR MR E (per directive):
+  1. Reset cooldown: user://summon_cooldown.json -> {"last_at": 0.0}
+  2. Redeem Bellmire: Summon the Host (or !testbits 7500 from his own chat
+     once SV-189 dispatch bug is fixed - see directive SV-189).
+  3. Watch for:
+     * Camera intro beat - 5s of Jestiny close-push before combat
+     * 25 raiders of mixed types (bandits + monsters + 3 visible minibosses)
+     * Fight length: 10+ minutes (floor engages even if raiders die early;
+       reinforcements trickle in)
+     * Victory loot: "The Host falls" + per-viewer item lines (up to 8)
+     * h["bank"] credits for active chatters; !gold / !bank should show them
+     * Chronicle entry logged
+     * Morta FPS stays 60+ (if not, request section G follow-up)
+  4. Negative test (optional): hostile raid_strength multiplier to force
+     town wipe. Loss end line should fire IMMEDIATELY, no 10-min floor,
+     no loot distribution.
+
+FOR TL NEXT (TL at even hours :17 CT):
+  - If Godot is running when you check, confirm boot log quiet.
+  - Routine watchdog is fine otherwise. No open engine blockers.
+  - SV-189 (!testbits silent dispatch) still open, post-launch; defer.
+
+FOR SV NEXT (SV-191 at 05:17 CT):
+  - Hourly watchdog.
+  - If Mr E has verified SV-190 and reported issues, triage from godot.log.
+  - If morta FPS dips during peak combat, revisit section G (tick throttle
+    on trailing raiders, LOD, viewport cull).
+  - STREAM_READY.md (SV-180-E list) still has ~21 unchecked items; walk
+    anything that's engine-side if Mr E is around.
+  - SV-189 debug-verb dispatch bug - fix if time + Mr E approves.
+  - Any post-launch Jestiny tuning Mr E asks for (loot values, enemy
+    pools, HP scaling by viewer count, etc.).
+
+=== SV-190 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

@@ -3805,3 +3805,55 @@ PUSH NOTIFICATION: NONE SENT this cycle. Mr E already surfaced + verified; SV-19
 PUSH NOTIFICATION: NONE SENT this cycle. First cycle post Mr-E-verify; no regression, no new signal. SV-196 explicitly retired the deferred-nudge.
 
 === SV-197 WATCHDOG. NO ENGINE CHANGE. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-198 — 2026-12-12 14:30 CT / 20:30 UTC)
+
+**Routine watchdog, second cycle post Mr-E-verify + SV-196-A SSAO fix. SV-190 + SV-196-A state holds. No change.**
+
+- main `3c0f8da91` (10455) pushed, 0 ahead before this block
+- laptop `827121824` (10494) pushed, 0 ahead — unchanged since SV-196-A (13:12 CT 12 Dec)
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on `/` (65528B), `/app.js?v=81` (1022869B), `/style.css?v=65` (247166B). Sizes match the gh-pages tree blobs, byte-for-byte unchanged since SV-197
+- Godot: not running. `godot.log` mtime 12:53 CT 12 Dec — unchanged since Mr E closed after the SV-190 verify (2h ago)
+- `twitch_bot_token.json` mtime 12:46 CT 12 Dec. `twitch_token.json` mtime 12:46 CT 12 Dec — both fresh (221 min at boot per log banner, so still valid ~2h 20m after SV-198 fire)
+- `summon_cooldown.json`: `{"last_at":1797101239.911}` — unchanged (cooldown set at 12:47 CT via `!testbits`)
+- Supabase `hub_actions` rows in last 24h: **0**. Mr E hasn't come back since 12:53 CT engine close
+- `laptop` working tree: still `M project.godot` + untracked character portraits / qa scripts / `.sv179bak`. Zero behavior change (Godot auto-rewrite of defaults + comment strip). Left dirty as SV-196, SV-197 did
+
+**SV-196-A verification status:** NOT YET IN-GAME CONFIRMED.
+- The log tail was pulled by SV-197 and this cycle still shows the single SSAO warning from the 12:46-12:53 CT session — that session predates the SV-196-A commit (13:12 CT).
+- Current log has 1 boot banner, 1 SSAO warning at `floorgen.gd:490`, confirming the log IS the pre-fix session — not evidence the fix failed.
+- Precedent for the fix pattern (`e.ssao_enabled = false` on mobile): `scripts/town.gd:1313` has used this since SV-176 e16 and it does not log the warning. SV-196-A uses the same pattern. Expected to work.
+- Next Mr E boot will show one way or the other. First action: grep the new log for `environment_set_ssao`. If zero: SV-196-A confirmed; if still one: tighten the fix by wrapping the whole SSAO block in `if not _mobile:` (matches town.gd's unconditional-false shape and the C++ setter is never called).
+
+**Why no work and no push:**
+
+- No engine regression — SV-196-A fix shipped clean; no new signal since Mr E's verify.
+- Hub healthy — 200 on all three asset URLs, sizes match gh-pages tree, unchanged since pub 147.
+- No Mr E signal since his 12:46-12:53 CT verify session; no chat, no hub_action, no directive.
+- SV-196/197 standing order: "Do NOT re-send the 'all-green' nudge SV-194/195 deferred — it has been overtaken by events." Mr E already did the verify. Next push on real regression or his direct signal only.
+- SV-189 dispatch bug: post-launch. SV-183 D/E/F: post-launch unless Mr E signals. STREAM_READY.md engine items: stream-start gated.
+
+**For TL next (:17 even, 16:17 CT):** routine watchdog. If Godot comes up mid-cycle, tail log and **grep for `environment_set_ssao` to verify the SV-196-A fix held** in the new session. If Mr E resumes the verify matrix and reaches raid victory, triage `FEED ... spoils ...` / `victory` lines for the SV-190-F loot distribution.
+
+**For SV-199 next (:17 odd, 17:17 CT):**
+- Hourly watchdog.
+- If Mr E has come back online, read his log for anything reportable. Highest-value confirmations:
+  (a) SV-196-A SSAO warning gone (grep `environment_set_ssao` in new log — expected: zero hits)
+  (b) SV-190-F spoils dispatch to every active chatter (expected: `FEED ... spoils ...` / `victory` lines)
+- SV-189 (`!testbits` silent dispatch bug): defer post-launch unless Mr E signals.
+- STREAM_READY.md engine-side items: gated on Mr E being around.
+- **Do NOT re-send the "all-green" nudge SV-194/195 deferred** — retired in SV-196 and still retired. Next push notification only on a real regression or a direct Mr E signal.
+- If SV-196-A proves INSUFFICIENT when Mr E next boots (SSAO warning still fires), SV-199 or later should ship `SV-196-B`: wrap the SSAO block in `if not _mobile:` so the C++ setter is never called on mobile. Keep it a one-file / one-hunk change.
+
+### Standing orders unchanged
+
+- BITS RULE: zero live bit cheering by anyone, Mr E included. `!testbits` only.
+- Engine → laptop; hub → main. No force-push, no history rewrite.
+- Never create parallel SV scheduled task — update `trig_01UxbP6wh5ogCCQdGYdnfw7c` in place.
+- Debug verbs owner + local_* gated. `C:\hd adventure\trial-and-error-reference` untouched. `music-studio` read-only.
+- Never commit `supabase.json` or any secret. Blender bridge subprocess must never pipe `-F -` to git — tempfile first (this cycle used tempfile for the one WP commit).
+
+PUSH NOTIFICATION: NONE SENT this cycle. Second routine post Mr-E-verify; no regression, no new signal. SV-196 retired the deferred-nudge.
+
+=== SV-198 WATCHDOG. NO ENGINE CHANGE. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

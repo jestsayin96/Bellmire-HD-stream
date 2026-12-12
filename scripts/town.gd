@@ -4961,6 +4961,8 @@ func tag_feed(kind: String, who: Array = []) -> void:
         feed_tags.erase(feed_tags.keys()[0])
 
 func chronicle_line(text: String, kind := "town", who: Array = []) -> void:
+    # SV-199-J: chronicle entry sfx (throttled 1s inside AudioBank)
+    AudioBank.play_chronicle_entry()
     # SV-178-A4: push a line into the Chronicle with an explicit kind + who. Appends to
     # feed (so snapshot_pub picks it up on the next scan) and raises a tag so the hub's
     # Chronicle categorizes it distinctly rather than falling back to kind_of() keyword

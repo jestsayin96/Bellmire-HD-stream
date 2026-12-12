@@ -150,6 +150,7 @@ func buy_item(buyer_id: String, seller_id: String, slot: int, qty: int) -> Strin
 	if int(listing["qty"]) <= 0:
 		sh["listings"].remove_at(slot)
 	var unit: String = TRADEABLE[listing["item"]]["units"] if qty > 1 else TRADEABLE[listing["item"]]["unit"]
+	AudioBank.play_shop_buy()  # SV-199-H: shop buy sfx
 	return "Bought %d %s for %dg (tax %dg)." % [qty, unit, total_cost, tax]
 
 # ---------------------------------------------------------------- snapshot

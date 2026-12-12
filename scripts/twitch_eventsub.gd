@@ -702,6 +702,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _do_bits_tier(uid, bits, who)
             _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))         # SV-181-B
             Sfx.play("twitch_cheer")        # D-SV165
+            AudioBank.play_twitch_cheer(bits)  # SV-199-K: tiered cheer sfx
         "channel.custom_power_up_redemption.add":
             # a bought Power-up: its bit cost drives the same town-wide tier as a cheer
             var pu: Dictionary = e.get("custom_power_up", {}) if typeof(e.get("custom_power_up")) == TYPE_DICTIONARY else {}
@@ -727,6 +728,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _spot(uid, "subs", sub_secs, "subscribed")
             _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
+            AudioBank.play_twitch_sub()  # SV-199-K: sub alert sfx
             if login != "":
                 _on_twitch_reply(login, "welcome to Bellmire's guild hall - your hero's name goes on the roll. Type !enlist to raise one.")
         "channel.subscription.message":
@@ -759,6 +761,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s now follows the banner of Bellmire." % who)
             _push_cut("follow_welcome", "gate")                           # SV-181-B
             Sfx.play("twitch_follow")       # D-SV165
+            AudioBank.play_twitch_follow()  # SV-199-K: follow alert (2s throttle)
             if login != "":
                 _on_twitch_reply(login, "the banner of Bellmire welcomes you - type !enlist to raise a hero.")
         "channel.channel_points_custom_reward_redemption.add":
@@ -793,6 +796,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             Sfx.play("twitch_redeem")       # D-SV165: sparkle on channel-point reward granted
             _settle_receipt(rc, String(e.get("id", "")), rid)
         "channel.raid":
+            AudioBank.play_twitch_raid_incoming()  # SV-199-K: raid incoming sfx
             # SV-178-B3: viewer-event ACK. Inbound raid only (sub condition is to_broadcaster_user_id).
             var from_login := String(e.get("from_broadcaster_user_login", ""))
             var from_name := String(e.get("from_broadcaster_user_name", from_login))

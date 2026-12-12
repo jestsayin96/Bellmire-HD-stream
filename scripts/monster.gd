@@ -36,6 +36,11 @@ var move_dir := Vector3.ZERO       # D91: this step's heading, so the Crowd's yi
 func _ready() -> void:
     _rng.randomize()
     home = global_position if home == Vector3.ZERO else home
+    # SV-199-E: enemy spawn sfx by family (throttled 2s per family inside AudioBank)
+    var _spawn_fam := String(def.get("family", ""))
+    var _spawn_name := String(def.get("name", ""))
+    var _spawn_boss := bool(def.get("boss", false))
+    AudioBank.play_enemy_spawn_for(_spawn_fam, _spawn_name, _spawn_boss, self, global_position)
     # L29a: a lord's phase count is DATA, not decoration, so it is set before anything that can
     # bail out. _ready returns early when the body model will not load, and a lord that lost its
     # mesh should still fight in phases - the fight is not the model.
@@ -888,6 +893,10 @@ func _tick_flash(delta: float) -> void:
 ## death: the death animation, then sink into the floor and go
 func die() -> void:
     state = S.DEAD
+    # SV-199-D: death sfx by family / boss flag
+    var _fam := String(def.get("family", ""))
+    var _boss := bool(def.get("boss", false))
+    AudioBank.play_death_for(_fam, _boss, self, global_position)
     _play("die")
     if _ap == null and _body:
         # SYSTEM 10: no death clip - the unrigged body keels over onto its side before it sinks

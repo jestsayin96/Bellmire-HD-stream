@@ -1,4 +1,72 @@
 
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-200 - 2026-12-12 15:52 CT)
+
+**SV-200 SHIPPED to laptop:** `a3c733eef` (10498) - audit fixes (2 lines, 1 file)
+per Mr E directive `claude/directive-dec12-SV200-PRE-LIVE-VERIFY-DEEP-AUDIT.md`.
+
+**14-section deep audit before Mr E runs `!testbits 7500` for SV-191 + SV-199 live verify.**
+
+### GO/NO-GO VERDICT: SAFE TO !testbits 7500 LIVE
+
+### Only shipped fix - SV-191-L credit source wire
+`twitch_eventsub.gd._do_bits_tier` at raid dispatch site now calls
+`raids_node.call("set_summon_credit", buyer)` BEFORE the bits_summon raid
+fires. Covers both channels (channel.cheer tier-4 AND chatcmd.gd !testbits)
+because chatcmd routes through `bits_tier_fn.call(uid, n, login, true)`.
+Banner now shows "SUMMONED BY @<buyer>" instead of falling back to "THE BOSS".
+
+### Headless final gate (section 14)
+`--quit-after 10`, rc=0, 37.6s, zero of: SCRIPT ERROR / Parse Error / Trying
+to call / Invalid access / Can't open file / Nonexistent function / is true /
+read_only / [AudioBank] missing / USER ERROR / ERROR:
+
+### AUDIT HIGHLIGHTS (full detail in SV-200 wrap doc)
+- 70 AudioBank constants, every wav exists on disk (zero missing paths)
+- All SV-191 A-W sections grep-confirmed in code (A/B/C/D/F/G/I/K/L/M/N/O/P/Q/R/S/T)
+- Debug verbs gated: owner id 138821183 OR local_* prefix (lines 711, 778,
+  795, 801, 814, 823 in chatcmd.gd); testbits reachable only via local_* chat
+- Scheduled tasks: 1 SV + 1 TL (plus 1 dormant HUD worker since Dec 5),
+  no duplicates, no parallel kick triggers created this session
+- Secrets: no supabase.json / .env / twitch_secrets.json in recent commits;
+  no sbp_/xoxb-/ghp_/github_pat_ literals in source
+- Hub 200 byte-identical (65528 / 1022869 / 247166)
+
+### NON-BLOCKING FINDINGS (deferred, reported)
+1. **JESTINY_LOSS_LAUGH_AUDIO** points at nonexistent `jestiny_loss_laugh.wav`.
+   NOT fixed because `on_jestiny_loss()` is itself unreachable - town.gd's
+   wipe-detector doesn't call it (per SV-198-A doc section U). SV-201 should
+   wire the wipe-detector hook AND pick a laugh path (recommend
+   `jestiny_laugh.wav` to avoid semantic weirdness of "victory_laugh" on loss).
+2. **Sfx.gd + AudioBank overlap on Twitch events** - Sfx.play("twitch_cheer"/
+   "twitch_sub"/"twitch_follow") + AudioBank.play_twitch_cheer/sub/follow
+   now double-fire. Intentional per SV-199 wrap; may need a sonic review to
+   pick one (both or just the new tiered one). Report only.
+3. **SV-199 B/C/F (combat/hero/magic sfx)** - need hero_body.gd hooks that
+   don't exist as expected methods. Likely home: raids.gd `_engage` loop.
+4. **SV-199 I (dungeon sfx)** - no `dungeon.gd`; likely home: `delve.gd` or
+   `dungeon_hd.gd`.
+5. **SV-199 L/M (ambient + music beds)** - Sfx.gd owns mood beds; swap
+   would conflict. One-shot stingers via music.gd are ready but uncalled.
+6. **SV-189 testbits silent dispatch bug** - still open, chat echo gap
+   only, NOT Jestiny spawn. Live verify works regardless.
+7. **SV-191-X (corpse slide), Y (villager flee consumer)** - post-launch
+   polish per SV-198-A.
+
+### LIVE VERIFY CHECKLIST for Mr E's !testbits 7500
+Expect: bell on spawn (SV-191-N), red sky (SV-191-I), summon banner now
+showing @buyer (SV-200 wire), raid HUD overlay (SV-191-M), director intro
+cut (SV-191-B), phase 2 stinger at 50% HP (SV-199-A), phase 3 stinger +
+teleport at 25% HP (SV-199-A), bomb_burst + foolstep audio on specials
+(SV-199-A), victory_laugh + unique drops on killing blow (SV-191-P/Q +
+SV-199-A), withdraw bell (SV-199-A), raid summary card (SV-191-T).
+
+Repo state:
+- main: `8bd7c9980` (this WP block will advance it)
+- laptop: `a3c733eef` pushed (SV-200)
+- gh-pages: `80f271820` pub 147 LIVE, byte-identical
+
+---
+
 ## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-199 - 2026-12-12 15:35 CT)
 
 **SV-199 SHIPPED to laptop:** `0090858d5` (10497) — audio library wiring

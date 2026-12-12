@@ -6990,7 +6990,10 @@ func _on_fish(uid: String) -> void:
 ## Rally (bits/points reward): a strong combat buff on the hero's next delve
 ## (or their live delve if they are already below). Grants giant/haste/heroism/
 ## regenerating for RALLY_SECS via the delve's state system.
-const RALLY_SECS := 90.0
+## SV-180-F-B: 10 minutes (was 90s). Always sets rally_secs immediately so the
+## buff shows on the hero sheet even in town; a live delve ALSO gets
+## apply_rally pushed through (not either/or).
+const RALLY_SECS := 600.0
 
 func _on_rally(uid: String) -> void:
     if roster == null:
@@ -6999,13 +7002,12 @@ func _on_rally(uid: String) -> void:
     if h.is_empty() or not bool(h.get("alive", true)):
         return
     var hname := String(h.get("name", "A hero"))
-    # already delving -> apply to the live combatant; else leave a pending flag
-    var live := delve != null and delve.has_method("apply_rally") and bool(delve.call("apply_rally", uid, RALLY_SECS))
-    if not live:
-        h["rally_secs"] = RALLY_SECS
-        feed.append("%s is rallied - strength, speed, courage, and a healer's touch wait for their next delve." % hname)
-        tag_feed("rally", [hname])
-        print("FEED ", feed.back())
+    h["rally_secs"] = RALLY_SECS
+    if delve != null and delve.has_method("apply_rally"):
+        delve.call("apply_rally", uid, RALLY_SECS)
+    feed.append("%s is rallied - strength, speed, courage, a healer's touch. 10 minutes of it, starting now." % hname)
+    tag_feed("rally", [hname])
+    print("FEED ", feed.back())
 
 func _on_teleport_home(uid: String) -> void:
     # SV-177 e11: anti-stuck teleport reward. Drops the hero from the delve queue and

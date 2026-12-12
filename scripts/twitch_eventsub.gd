@@ -44,23 +44,27 @@ const FORBIDDEN := ["boss", "monster", "spawn", "raid", "mob", "goblin", "horde"
         "drop", "chest", "treasure", "invade", "titan"]
 ## Bellmire's rewards: key -> settings. The key is ours; Twitch gives the id.
 const REWARDS := {
-    "spotlight": {"title": "Bellmire: Spotlight my hero", "cost": 500, "action": "spotlight",
+    # SV-180-F-B: costs synced to Mr E's new dashboard prices. rewards_resync
+    # stays false, so this const is the source of truth for any future
+    # re-adopt path. 'delve' now sends the hero SOLO, so its prompt dropped
+    # the "with the next party" wording.
+    "spotlight": {"title": "Bellmire: Spotlight my hero", "cost": 100, "action": "spotlight",
         "prompt": "The eye of Bellmire turns to your hero for a while. Raise one first with !enlist.",
         "background_color": "#2AA198", "lane": "points", "seconds": 15.0},
-    "delve": {"title": "Bellmire: Send my hero delving", "cost": 400, "action": "delve",
-        "prompt": "Your hero sets out for the scar with the next party. Raise one first with !enlist.",
+    "delve": {"title": "Bellmire: Send my hero delving", "cost": 150, "action": "delve",
+        "prompt": "Your hero sets out alone for the scar. Raise one first with !enlist.",
         "background_color": "#B5462E"},
     "fish": {"title": "Bellmire: Send my hero fishing", "cost": 150, "action": "fish",
         "prompt": "Your hero heads to the docks to fish. Raise one first with !enlist.",
         "background_color": "#2E7DB5"},
-    "join": {"title": "Bellmire: Join the delve", "cost": 300, "action": "join",
+    "join": {"title": "Bellmire: Join the delve", "cost": 150, "action": "join",
         "prompt": "Your hero joins the party forming at the scar mouth. Raise one first with !enlist.",
         "background_color": "#B58E2E"},
-    "patch": {"title": "Bellmire: Patch up my hero", "cost": 250, "action": "patch",
-        "prompt": "Your hero is handed a healing potion for the next delve. Raise one first with !enlist.",
+    "patch": {"title": "Bellmire: Patch up my hero", "cost": 300, "action": "patch",
+        "prompt": "A healing potion lands in your hero's pack right now - ready for the next fight.",
         "background_color": "#4BB54B"},
-    "rally": {"title": "Bellmire: Rally my hero", "cost": 600, "action": "rally",
-        "prompt": "Your hero is rallied - stronger, swifter, fearless, and mending - for their next delve. Raise one first with !enlist.",
+    "rally": {"title": "Bellmire: Rally my hero", "cost": 500, "action": "rally",
+        "prompt": "Your hero is rallied for 10 minutes starting now - stronger, swifter, fearless, mending.",
         "background_color": "#9B59B6", "lane": "points", "seconds": 15.0},
     "teleport": {"title": "Bellmire: Teleportation stone", "cost": 1000, "action": "teleport",
         "prompt": "Pull your hero home to Bellmire from wherever they are. Anti-stuck, costs nothing to use. Raise one first with !enlist.",
@@ -811,11 +815,19 @@ func handle_event(kind: String, e: Dictionary) -> void:
 func _do_reward(uid: String, want: Dictionary, title: String, login: String = "") -> void:
     match String(want.get("action", "spotlight")):
         "delve":
-            if town and town.has_method("_on_delve"):
-                town.call("_on_delve", uid)
-            _spot(uid, "points", 15.0, "sent their hero delving")
+            # SV-180-F-B: 'delve' now routes to town._on_solo (hero goes alone);
+            # 'join' keeps calling town._on_delve (joins the open party muster).
+            # _on_solo returns "" on success or the one-line reason it cannot;
+            # that reason goes back to the viewer as the ACK so they know why.
+            var solo_why := ""
+            if town and town.has_method("_on_solo"):
+                solo_why = String(town.call("_on_solo", uid))
+            _spot(uid, "points", 15.0, "sent their hero delving alone")
             if login != "":
-                _on_twitch_reply(login, "your hero sets out for the scar.")
+                if solo_why != "":
+                    _on_twitch_reply(login, solo_why)
+                else:
+                    _on_twitch_reply(login, "your hero sets out alone into the scar.")
         "join":
             if town and town.has_method("_on_delve"):
                 town.call("_on_delve", uid)

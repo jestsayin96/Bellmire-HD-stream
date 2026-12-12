@@ -3462,3 +3462,86 @@ FOR SV NEXT (SV-191 at 05:17 CT):
     pools, HP scaling by viewer count, etc.).
 
 === SV-190 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-191 handoff - 12 Dec ~03:19 CT)
+
+*** SV-191 - ROUTINE WATCHDOG. NO WORK, NO BLOCKERS. SV-190 STATE HOLDS. ***
+
+STEP 1 DONE: WATCHDOG
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (e6201e866, 10448). 0 ahead, 0 behind.
+  laptop push: up-to-date (22f5d9994, 10493). 0 ahead, 0 behind.
+  gh-pages tip: 80f271820 (pub 147 LIVE, v=81 / v=65, unchanged).
+  HUB HTTP CHECK: 200 on /, /app.js?v=81, /style.css?v=65.
+    index 65466 bytes, app.js 1022490 bytes, style.css 246962 bytes.
+  Godot process: not running (tasklist empty). Mr E offline/asleep,
+    left closed per cycle rule. godot.log last touched 03:03 CT
+    (clean boot, 28 .glbs bestiary, all systems on, no errors);
+    engine was briefly started between SV-190 end and this cycle
+    and cleanly shut down.
+  summon_cooldown.json state: {"last_at": 0.0}, mtime 02:33 CT
+    (unchanged since SV-187's reset; Mr E has not fired a 7500-bit
+    paid summon yet).
+
+STEP 2 DONE: READ SV-190 HANDOFF + LATEST DIRECTIVES
+  SV-190 shipped Jestiny premium-event redesign (sections A through F
+  on laptop, G skipped per directive since morta is target machine).
+  Launch blocker from directive-dec12-SV190 is CLOSED. Mr E needs to
+  verify live via the matrix in supervisor-dec12-0317-SV190-...-SHIPPED
+  doc once he's awake and on morta.
+  No new directive from Mr E posted since SV-190 (last check: no
+  directive-dec12-SV191 doc exists; no fresh Mr E chat captured).
+
+STEP 3 DONE: NO WORK TAKEN THIS CYCLE
+  Open items reviewed; none actionable without Mr E:
+  - SV-189 (!testbits silent dispatch bug): directive explicitly
+    marks this POST-LAUNCH, "pick up when quiet." Launch is on hold
+    pending Mr E's live verify of SV-190, so "quiet" is not now.
+    Leaving for a later cycle.
+  - SV-183 D/E/F: deferred post-launch unless Mr E signals + <30 min.
+  - STREAM_READY.md ~21 unchecked items: remaining items are all
+    Mr E's hands only (OBS, reward icon upload, go-live script) or
+    the Sprint D broadcaster re-auth CLI which Mr E must run from
+    his signed-in browser. Nothing SV can do solo.
+  - Jestiny tuning hooks (loot values, miniboss counts, reinforce
+    wave size): all live, all documented in the SV-190 wrap. Mr E
+    tunes after watching first live run.
+
+FILES CHANGED THIS CYCLE:
+  WORK_PLAN.md                  main, this block (only change)
+  claude/supervisor-dec12-...-SV191-ROUTINE-WATCHDOG... new wrap doc
+
+PUSH DRIFT (end of run):
+  main    about to be 1 ahead (this WP block). Will push.
+  laptop  0 ahead (22f5d9994, pushed cleanly).
+  gh-pages 80f271820 (pub 147 unchanged, no hub change this cycle).
+
+HUB HTTP CHECK: LIVE pub 147 (v=81 / v=65), all 200.
+BLENDER BRIDGE: alive (5.2.3 LTS).
+
+FOR TL NEXT (TL at even hours :17 CT, next 04:17):
+  - Routine watchdog. No open engine blockers.
+  - If Godot is up when you check, confirm boot log quiet (last known
+    clean at 03:03 CT).
+  - If Mr E has run the SV-190 verify matrix and left issues in the
+    log or chat, triage from godot.log.
+
+FOR SV NEXT (SV-192 at 05:17 CT):
+  - Hourly watchdog.
+  - If Mr E ran the SV-190 verify on morta and reports anything
+    (FPS dips, loot distribution bug, camera intro timing), triage.
+  - If morta FPS dips during peak combat, revisit Section G
+    (tick throttle, LOD, viewport cull) per the SV-190 directive.
+  - SV-189 dispatch bug: fix only if Mr E signals + launch is
+    completed, OR if Mr E asks for a pre-launch fix to enable
+    smoother testing.
+  - STREAM_READY.md unchecked items: walk engine-side ones if Mr E
+    is around to walk Sprint D.
+
+PUSH NOTIFICATION: NONE SENT this cycle. State has not changed
+  materially from SV-190; no launch blocker, no regression, no
+  Mr E signal. Sending a routine "all-green" push would be noise
+  on his phone while he sleeps.
+
+=== SV-191 NO BLOCKERS. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===

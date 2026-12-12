@@ -1999,3 +1999,134 @@ Hub HTTP after push (unchanged — no hub change):
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
 
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-179-D — 12 Dec 2026 ~03:30 UTC / 11 Dec ~21:30 CT)
+
+*** SV-179-D: Mr E's live directive. Built the broadcaster re-auth
+    CLI helper (Path 1 from his two paths). Not run yet — Mr E runs
+    it with his hands when he's ready. Hub pub 147 unchanged. ***
+
+=== CONTEXT ===
+
+Fresh SV-180 cycle was ending (STREAM_READY.md walk shipped on
+e38240568/6cc14a639) when Mr E dropped a directive extending Sprint D
+with explicit authority to build the device-code tooling and walk him
+through re-auth. See the chat paste at 21:18 CT 12-11.
+
+The directive lists two paths; SV picked Path 1 (standalone CLI
+helper over an engine-side device-code flow inside
+scripts/twitch_eventsub.gd). The engine is currently healthy and
+serving 8-of-14 ACKs; editing the engine adds a parse-error risk and
+another Godot restart on top of the re-auth restart, for no gain. The
+engine's refresh path already handles whatever scope list the on-disk
+token carries, so swapping the token file is enough.
+
+=== PRE-FLIGHT VERIFICATION ===
+
+Before writing the tool SV verified:
+
+  - Twitch device-code endpoint is live. Probed with a nonsense
+    client_id via curl; got HTTP 400 "invalid client", i.e. endpoint
+    reachable and would accept a real id. Endpoint:
+    https://id.twitch.tv/oauth2/device
+  - jestai has Node v26.14.0. Built-in fetch, zero npm install.
+  - The engine's OAuth app is Public (grep at
+    scripts/twitch_eventsub.gd:227 — refresh request sends no
+    client_secret). Twitch device grant accepts a bare client_id for
+    a public client; no secret needed.
+  - Current token.json schema (read via PowerShell, keys+types only,
+    values never logged): access_token (string), expires_in (number),
+    obtained_at (number), refresh_token (string), scope (array of
+    strings), token_type (string). Helper writes the same shape.
+  - client_id lives in res://local/twitch.cfg (NOT user://twitch.cfg;
+    SV's SV-180 handoff had it right). The Mr E directive's guess of
+    user://twitch.cfg was wrong, but non-blocking.
+  - Current scope list on disk: bits:read, channel:manage:redemptions,
+    channel:read:redemptions, channel:read:subscriptions,
+    moderator:read:followers (5). Helper requests those 5 plus
+    channel:read:polls + channel:read:predictions = 7.
+
+=== COMMITS SHIPPED THIS CYCLE ===
+
+  laptop 3f2767a91  SV-179-D: broadcaster re-auth CLI helper
+                    (device-code flow, 7 scopes). New folder
+                    tools/twitch_broadcaster_auth/ with
+                    broadcast_auth.cjs (10.6 KB) and README.md
+                    (4.1 KB). 2 files, 366 insertions, syntax-
+                    checked by `node --check` both here and on
+                    jestai.
+
+  laptop 2658e8b85  SV-179-D: STREAM_READY.md Sprint D section
+                    now points at the CLI helper (doc-only).
+
+Pushes end-of-cycle:
+  MAIN  e38240568  (unchanged — doc/engine is laptop-side)
+  LAP   2658e8b85  (+2 on 463ccedab → 6cc14a639 → 3f2767a91 → 2658e8b85)
+  GH-P  80f271820  (unchanged — no hub change)
+
+Hub HTTP still all 200 (pub 147 live).
+
+=== SAFETY DECISIONS IN THE HELPER ===
+
+Per the directive's critical-safety-rules block:
+
+  - client_id read from local/twitch.cfg at runtime, never argv/env.
+    Only first 4 chars logged for sanity check.
+  - NEVER prints access_token or refresh_token on stdout/stderr, on
+    success or on failure. The error branches print status codes and
+    the raw error-JSON bodies from Twitch (which do not contain
+    tokens — they contain {"status":..., "message":...}).
+  - user_code IS printed (intentional — that's Mr E's input).
+  - Backs up user://twitch_token.json to .prev BEFORE overwriting.
+  - Validates via /oauth2/validate and REFUSES to commit if any of
+    the 7 requested scopes is missing.
+  - Hard-fails if Twitch returns no refresh_token (so the engine
+    doesn't die silently at the 4-hour expiry).
+  - Does not touch music-studio (READ-ONLY) — helper lives in its
+    own folder under tools/.
+  - Does not touch user://twitch_bot_token.json. Does not touch
+    user://twitch.cfg or res://local/twitch.cfg.
+
+=== WHAT MR E DOES WHEN HE RUNS IT ===
+
+  1. Sign in to Twitch as JestSayin96 in any browser.
+  2. From the repo root on jestai:
+     node tools\twitch_broadcaster_auth\broadcast_auth.cjs
+  3. Open the printed URL; type the printed code; approve 7 scopes.
+  4. Script finishes on its own. Close and restart Godot.
+  5. Watch godot.log for "TWITCH_EVENTSUB subscribed 12 of 14"
+     (hype_train still fails — Partner-only, not scope).
+  6. Smoke test: start a poll, then a prediction. BellmireBro ACKs.
+
+Rollback if anything looks wrong:
+  copy twitch_token.json.prev over twitch_token.json, restart Godot,
+  confirm 8-of-14 state is restored.
+
+=== REMAINING AFTER THIS CYCLE ===
+
+  - Sprint D execution (Mr E's hands, when he's ready).
+  - Sprint F (optional) — 4 trap audio files + 5 PARTIAL systems.
+    Punt to post-launch.
+  - Sprint G — live smoke test. Mr E and Claude will do this
+    tonight on the 8 live ACKs per the directive; SV doesn't need
+    to replicate. If smoke catches a bug, hand it back.
+
+=== HARD-WON LESSONS (SV-179-D) ===
+
+  - Sanity-check unknown endpoints with a nonsense-id probe before
+    committing to a design. Took 30 seconds; confirmed the device
+    endpoint exists at Twitch and saved a rebuild if the original
+    design assumption had been wrong.
+  - Token-handling safety by DEFAULT: the helper's print paths all
+    go through explicit note()/die() wrappers that never receive the
+    token object as a field. Error paths quote raw HTTP body text,
+    which is Twitch's error JSON (no tokens in it by design — tokens
+    come in SUCCESS bodies).
+  - One-file tool with a README beats a few lines added to a 1500-
+    line engine script, when the one-file tool can be tested in
+    isolation and never touches the live token until it has proven
+    the new one works.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+

@@ -2651,3 +2651,144 @@ Post-launch (SV-182+):
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
 
+
+
+================================================================
+FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-182 - 2026-12-12 ~06:00 UTC)
+================================================================
+
+Mr E's SV-182 directive (project doc
+directive-dec12-SV182-FULL-4-PANE-STREAM-LAYOUT-REDESIGN.md) is
+IN THE TREE in 3 commits on `laptop`. Launch unblocked on the pane
+layout. Repo state:
+
+  main   7ed24b8b6 (10441)  pushed, 0 ahead  - hub unchanged (pub 147 live, v=81/v=65)
+  laptop 89148f3f0 (10479)  pushed, 0 ahead  - SV-182 A, B/C/D/E (spotlight), E (raids) shipped
+
+=== WHAT LANDED ===
+
+**SV-182-A** (abd3c8a73) - director priority ladder in
+scripts/auto_director.gd:
+  - follow_welcome pri 55 -> 110, hold 5-8s -> 60-120s (new followers
+    are TOP TOP TOP per Mr E's spec)
+  - fish candidates removed from _best(); fishing still happens, the
+    director just doesn't cut to it anymore
+  - delve-walking (delve_%d) candidates removed; fight_* stays
+  - breath shot removed entirely: _breath_shot(), breath SHOTS entry,
+    and the breath-arm in _process() all gone. The grid's resting
+    panes carry the beat of quiet after a death.
+
+**SV-182-B/C/D/E (spotlight)** (2069a376e) -
+scripts/spotlight.gd + scripts/twitch_eventsub.gd:
+  - FAKE_PATRONS_ON off. The 15s dev harness that swapped bits+points
+    is retired.
+  - bits_seconds -> flat 120s (both copies, in spotlight + eventsub).
+  - bits lane CYCLES: a done bits moment is re-appended to its own
+    queue with full seconds. Every cheerer gets their 2 min, forever,
+    once anyone has cheered.
+  - points lane: no new code needed - rests on last redeemer by
+    existing _paid_last["points"] + _rest_pick.
+  - SUB_TIER_S {1000:300, 2000:480, 3000:600}. T1 5min, T2 8min, T3
+    10min. sub_seconds() helper, used in subscribe / .message /
+    .gift. Gift sprees multiply by gift count.
+  - SUB_STACK_CAP 1800s. Spotlight.put() for lane subs: if uid is
+    current or queued, extend left+seconds up to 30 min cap rather
+    than appending duplicates.
+  - SUBS_ROT 15s -> 60s.
+  - _subs_current filter. TwitchEventSub._fetch_subs feeds the
+    current-sub set in via Spotlight.set_subs_current; _subs_pick
+    filters against it so a lapsed sub drops out next tick.
+  - !enlist nudge. A current sub with no hero gets one @-tag from
+    BellmireBro per session (tracked in _subs_tagged).
+  - Follower fallback deferred to SV-183 per directive Sec F.
+
+**SV-182-E (raids)** (89148f3f0) - scripts/raids.gd:
+  - signal bits_summon_started / bits_summon_ended declared at the
+    top of Raids.
+  - started emitted from raid('bits_summon') right after
+    _spawn_jestiny succeeds and _jestiny_present flips true.
+  - ended emitted from the raid-end `raiders.is_empty()` branch in
+    _process, inside the existing `if _jestiny_present:` guard so
+    only a bits_summon raid triggers it, not a stock raid.
+  - Spotlight pin behavior (connected in setup, _pin_raid_angles,
+    _amb_tick respects override, put() queues paid during override)
+    all landed in the previous spotlight commit, already in the
+    tree.
+
+=== TESTING MATRIX (from the directive) ===
+
+Needs Mr E or a stream-available tester to walk. Fire each in order
+from local chat:
+
+  1. !testfollow            -> follow_welcome cut at pri 110, 60-120s hold
+  2. !testbits 100 uid A    -> bits pane cuts to A for 2 min
+  3. !testbits 100 uid B    -> B queues; A finishes; B runs 2 min;
+                               A re-enters queue and cycles
+  4. !testaction spotlight A -> points pane cuts to A
+  5. !testaction rally B     -> points pane cuts to B (forgets A)
+  6. Real sub event          -> subs pane at tier time (5/8/10 min)
+  7. !testbits 7500         -> raid override: all 4 panes on raid.
+                               Mid-raid redeem queues.
+                               Raid ends -> panes resume.
+
+=== OPEN AFTER SV-182 ===
+
+Launch-night (Mr E's hands):
+  - Godot restart to pick up the 3 new commits. Watch godot.log for
+    "subscribed 14 of 16" and no new push_errors at boot.
+  - Walk the testing matrix above with a stream-available tester
+    (or verify code-side). The bits-cycle (test 3) is the one piece
+    of NEW infrastructure, worth eyeballing.
+  - Reward icon upload (outstanding since SV-177 e12)
+  - Dashboard descriptions for Patch + Rally (outstanding SV-180-F-B)
+  - OBS scene / stream time / audience TODOs
+
+Post-launch (SV-183+):
+  - Follower-fallback helper (`_follower_pick`) for bits + subs when
+    no cheerers / no subs. Deferred from this sprint per directive
+    Sec F. Fall-through to _amb_pick is correct and ships the rest.
+  - Jestiny projectile VFX (bomb arc + lit fuse + spark particles;
+    card fan straight lines). SV-181 placeholder is flat damage.
+  - Fool's Step hero-move-speed hookup.
+  - "Jestiny claims Bellmire" loss line + town-wiped state detection.
+  - Jestiny secondary kit: Last Bell / Mirth's Mending / Hollow
+    Mirth / Bell-Blind.
+  - Real Jestiny 3D model via TRELLIS from the 8-angle sheet.
+  - Director Summon slow-pan + red tint VFX over the scar.
+  - Dedicated director positions for oracle / guild_hall /
+    quest_board / dice_table (all alias to square today).
+  - Jest Mayhem + Jest King pantheon wiring.
+  - Suggestion Box full build (queued from SV-181 directive).
+  - Section A's `_beat_ended()` function is now orphaned (no callers
+    after breath removal). Cheap to leave in place; Grep the file
+    once post-launch and decide whether to delete.
+  - BREATH_FROM / BREATH_TO constants likewise orphaned; same call.
+
+=== HARD-WON LESSONS (SV-182) ===
+
+  - The directive's spotlight.gd code snippets used `town.raids`
+    direct access in a couple of places, but the real code base
+    goes through `town.get("raids")` to tolerate boot-time null
+    before autoloads settle. Match the surrounding style when
+    porting a directive's pseudo-code - the directive is intent,
+    the surrounding file is form.
+  - The `put()` subs-stacking check for a queued duplicate needed
+    `existing is Dictionary` as a guard. An Array of Dictionary
+    entries in GDScript doesn't give you the typed element for
+    free - every peek through the array is a Variant until you
+    verify its type.
+  - The `_raid_override` flag has to gate `_amb_tick` BEFORE the
+    hand-off-to-director check (`dsub == n`), otherwise the director
+    cutting to Jestiny (her cheer_summon shot) would kick the pinned
+    bits pane off Jestiny the instant it lands. The current code's
+    `if _raid_override: ... continue` sits at the top of the loop
+    body, correctly.
+  - The directive asked for a bits_summon override but Mr E's spec
+    says the subs pane keeps its subs during the raid (he wants a
+    new sub mid-raid still celebrated, not pushed back). put()
+    respects that: `if _raid_override and lane != "subs"` queues
+    the moment; a new sub during a raid still takes the lane. This
+    is the one departure from a literal reading of the directive's
+    Section E; documented here for the next supervisor.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

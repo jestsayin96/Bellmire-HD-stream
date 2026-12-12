@@ -629,7 +629,91 @@
       "permadeath",
       "creator",
       "howoil",
-      "thanks"
+      "thanks",
+      "whatroll",
+      "whatdelve_reward",
+      "whatjoin_reward",
+      "whatfish_reward",
+      "whatpatch_reward",
+      "whatrally_reward",
+      "whatspotlight_reward",
+      "whatteleport_reward",
+      "whatbits",
+      "whatbits_tier0",
+      "whatbits_tier1",
+      "whatbits_tier2",
+      "whatbits_tier3",
+      "whatbits_tier4",
+      "whatxp",
+      "whathp",
+      "whatpotions",
+      "whatmp",
+      "howlevel",
+      "howforge",
+      "whatrank",
+      "whatrenown",
+      "whattreasury",
+      "whatfestivals",
+      "whatlaws",
+      "howtownlevel",
+      "whatscar",
+      "whatseason",
+      "whatsmithy",
+      "whattavern",
+      "whatdocks",
+      "whatchapel",
+      "whatmarket",
+      "whatguildhall",
+      "howenlist",
+      "howhero",
+      "howmuster",
+      "howsolo",
+      "howfish",
+      "howforge_cmd",
+      "howbrew",
+      "howrepair",
+      "howrespec",
+      "howreroll",
+      "howwear",
+      "howdye",
+      "howpaths",
+      "howspecialize",
+      "howguild",
+      "howpatrons",
+      "howcatchup",
+      "howdeadliest",
+      "howrichest",
+      "howmemorial",
+      "howdeepest",
+      "howinventory",
+      "howrep",
+      "howweapon",
+      "howarmour",
+      "whatmb_karvok",
+      "whatmb_ironhyde",
+      "whatmb_shacklemaw",
+      "whatmb_duskhollow",
+      "whatmb_gravrik",
+      "whatmb_velmok",
+      "whatmb_blisterhand",
+      "whatmb_cindrak",
+      "whatmb_tolburn",
+      "whatmb_wardgrim",
+      "whatmb_flenscar",
+      "whatmb_lockwarden",
+      "whatmb_dregsallow",
+      "whatmb_venomshade",
+      "whatmb_corrodan",
+      "whatmb_ashform",
+      "whatmb_skivven",
+      "whatmb_yokebane",
+      "whatmb_shieldmaw",
+      "whatmb_bogwarden",
+      "howsignin",
+      "whatpurchase",
+      "whatsupabase",
+      "whathub_extended",
+      "help_general"
     ],
     "topics": {
       "missed": {
@@ -899,6 +983,775 @@
           "thx bot",
           "thanks+bellmirebro",
           "good+bellmirebro"
+        ]
+      },
+      "whatroll": {
+        "reply": "Roll the d20 for Bellmire. Add a word with it: 'build' raises the smithy, 'festival' throws a party, 'law' passes a decree. 20 is triumph, 1 backfires.",
+        "phrases": [
+          "what+is+roll",
+          "what+does+roll",
+          "how+does+roll",
+          "roll+bellmire",
+          "roll+for+bellmire",
+          "what+does+d20"
+        ]
+      },
+      "whatdelve_reward": {
+        "reply": "Send my hero delving costs channel points. It queues your hero for the next delve with a free place at the mouth. Need a hero first - !enlist raises one.",
+        "phrases": [
+          "what+does+send+my+hero+delving",
+          "what+is+send+my+hero+delving",
+          "delving+reward",
+          "point+reward+delve"
+        ]
+      },
+      "whatjoin_reward": {
+        "reply": "Join the delve costs channel points. It drops your hero into whichever party is forming at the scar mouth right now. First come, first down.",
+        "phrases": [
+          "what+does+join+the+delve",
+          "what+is+join+the+delve",
+          "join+reward",
+          "join+delve+cost"
+        ]
+      },
+      "whatfish_reward": {
+        "reply": "Send my hero fishing costs channel points. Your hero walks to the docks and casts off. Fishing turns up food and small wonders - and the odd lost thing.",
+        "phrases": [
+          "what+does+send+my+hero+fishing",
+          "what+is+send+my+hero+fishing",
+          "fishing+reward",
+          "point+reward+fish"
+        ]
+      },
+      "whatpatch_reward": {
+        "reply": "Patch up my hero costs channel points. The apothecary hands your hero a healing potion for the next delve. Keep it for a bad floor.",
+        "phrases": [
+          "what+does+patch+up",
+          "what+is+patch+up",
+          "patch+reward",
+          "patch+hero+cost"
+        ]
+      },
+      "whatrally_reward": {
+        "reply": "Rally my hero costs channel points. Your hero goes stronger, swifter, fearless, and mending for their next delve. Spend it before a hard floor.",
+        "phrases": [
+          "what+does+rally",
+          "what+is+rally+reward",
+          "rally+reward",
+          "rally+hero+cost"
+        ]
+      },
+      "whatspotlight_reward": {
+        "reply": "Spotlight my hero costs channel points. The eye of Bellmire turns to your hero for a while - the pane shows what they are doing on stream.",
+        "phrases": [
+          "what+does+spotlight",
+          "what+is+spotlight+reward",
+          "spotlight+reward",
+          "spotlight+hero+cost"
+        ]
+      },
+      "whatteleport_reward": {
+        "reply": "Teleportation stone costs channel points. If your hero is stuck on the road or below, the stone pulls them home to Bellmire. Anti-stuck, no cost in game.",
+        "phrases": [
+          "what+does+teleportation",
+          "what+is+teleportation",
+          "teleport+reward",
+          "teleport+stone",
+          "what+does+stone"
+        ]
+      },
+      "whatbits": {
+        "reply": "Bits are the quick way to help the whole town. Every cheer stacks a tier - heals, supplies, fortune, festival, or the host of enemies. Bigger cheer, bigger favour.",
+        "phrases": [
+          "what+do+bits",
+          "what+are+bits",
+          "bits+do+what",
+          "how+do+bits",
+          "what+does+cheer"
+        ]
+      },
+      "whatbits_tier0": {
+        "reply": "Town Heal fires at 1 to 49 bits. The well glows and every hero drinks a Draught of Mending. Stores restock halfway up.",
+        "phrases": [
+          "what+is+town+heal",
+          "town+heal+tier",
+          "town+heal+bits",
+          "town+heal+bellmire"
+        ]
+      },
+      "whatbits_tier1": {
+        "reply": "Blessed Supplies fires at 50 to 149 bits. Heroes get more mending potions, the stores fill, and your hero draws a free brew from the apothecary.",
+        "phrases": [
+          "what+is+blessed+supplies",
+          "blessed+supplies+tier",
+          "blessed+supplies+bits",
+          "bits+tier+one"
+        ]
+      },
+      "whatbits_tier2": {
+        "reply": "Fortune's Favour fires at 150 to 499 bits. Gold rains, brews flow, and the smith works a free upgrade on your hero's weapon and armour.",
+        "phrases": [
+          "what+is+fortune",
+          "fortune+favour",
+          "fortune+bits+tier",
+          "bits+tier+two",
+          "fortune+bellmire"
+        ]
+      },
+      "whatbits_tier3": {
+        "reply": "Festival of Plenty fires at 500 to 999 bits. Music, caravans, and a white-hot forge. A gold festival starts in your name, dressed bigger and longer.",
+        "phrases": [
+          "what+is+festival+of+plenty",
+          "festival+plenty+tier",
+          "bits+tier+three",
+          "gift+festival"
+        ]
+      },
+      "whatbits_tier4": {
+        "reply": "Summon the Host fires at 1000 or more bits. A hostile force marches on Bellmire - every hero to the walls. Weapons and armour maxed for the buyer.",
+        "phrases": [
+          "what+is+summon+the+host",
+          "summon+host+tier",
+          "host+bits+tier",
+          "bits+tier+four",
+          "summon+host"
+        ]
+      },
+      "whatxp": {
+        "reply": "XP is earned by delving, fighting, searching and surviving. Every hero levels up at 20, 50, 100 - and the higher you climb, the longer the climb.",
+        "phrases": [
+          "what+is+xp",
+          "what+does+xp",
+          "how+xp",
+          "earn+xp",
+          "xp+bellmire"
+        ]
+      },
+      "whathp": {
+        "reply": "HP is a hero's hit points. Zero drops them. Rest in town, a potion mid-delve, or a healer's touch brings them back. Death knocks the level, not the hero.",
+        "phrases": [
+          "what+is+hp",
+          "what+does+hp",
+          "hit+points",
+          "how+hp",
+          "hp+bellmire"
+        ]
+      },
+      "whatpotions": {
+        "reply": "Potions are brews a hero carries. Each one heals, cures, or boosts. !brew shows the shelf at the apothecary. !inventory shows what you are holding.",
+        "phrases": [
+          "what+are+potions",
+          "how+many+potions",
+          "potions+bellmire",
+          "potion+use"
+        ]
+      },
+      "whatmp": {
+        "reply": "MP is mana for a hero's spells. Spent casting, restored at a rest and by some brews. Mages and clerics care about it most.",
+        "phrases": [
+          "what+is+mp",
+          "what+is+mana",
+          "how+mp",
+          "mana+bellmire"
+        ]
+      },
+      "howlevel": {
+        "reply": "Heroes level up by earning XP - delving, fighting, searching. Every level adds hit points, to-hit and sometimes a new path. No cap.",
+        "phrases": [
+          "how+do+heroes+level",
+          "how+level+up",
+          "how+level+work",
+          "level+up+bellmire",
+          "how+gain+level"
+        ]
+      },
+      "howforge": {
+        "reply": "The smith forges weapons and armour to the town's tier. !forge shows the menu, !armoury too. Costs gold; the counter haggles if your CHA is right.",
+        "phrases": [
+          "how+does+forge",
+          "how+forge+work",
+          "forge+mechanics",
+          "forge+bellmire",
+          "how+smithy+works"
+        ]
+      },
+      "whatrank": {
+        "reply": "Rank is how far up the guild roll a hero stands - F up to S. Earned by gold, kills and surviving the scar. !rank shows the climb; !guild the whole roll.",
+        "phrases": [
+          "what+is+rank",
+          "what+is+ranked",
+          "how+ranks+work",
+          "rank+bellmire"
+        ]
+      },
+      "whatrenown": {
+        "reply": "Renown is Bellmire's own reputation - built by heroes winning and losing. Higher renown brings better caravans, more work, bigger quests.",
+        "phrases": [
+          "what+is+renown",
+          "what+does+renown",
+          "town+renown",
+          "renown+bellmire"
+        ]
+      },
+      "whattreasury": {
+        "reply": "The treasury is Bellmire's gold - taxes, festival takings, salvage from the scar. The council spends it on the town. !town shows the state.",
+        "phrases": [
+          "what+is+treasury",
+          "town+treasury",
+          "treasury+bellmire",
+          "treasury+gold"
+        ]
+      },
+      "whatfestivals": {
+        "reply": "A festival dresses the square, fills the market, and calls a caravan. Bought with bits or sparked by a hero home from the scar. !festival tells where.",
+        "phrases": [
+          "what+are+festivals",
+          "festival+bellmire",
+          "what+is+festival",
+          "how+festival"
+        ]
+      },
+      "whatlaws": {
+        "reply": "A law is a town decree. Rolled by a viewer spending points - the d20 decides if the law passes clean, passes with a cost, or backfires on the council.",
+        "phrases": [
+          "what+is+a+law",
+          "what+does+law",
+          "law+bellmire",
+          "how+laws+work",
+          "pass+a+law",
+          "town+law"
+        ]
+      },
+      "howtownlevel": {
+        "reply": "The town levels by renown and treasury. Each level unlocks buildings, shops and systems - raids only start at market town. !town shows where it stands.",
+        "phrases": [
+          "how+town+level",
+          "town+level+up",
+          "how+town+grow",
+          "town+levels",
+          "town+tier"
+        ]
+      },
+      "whatscar": {
+        "reply": "The scar is the dungeon below Bellmire. Floors stack down; each remade every delve. Heroes go down, some come back, and the town watches the mouth.",
+        "phrases": [
+          "what+is+the+scar",
+          "scar+bellmire",
+          "what+is+dungeon",
+          "dungeon+bellmire",
+          "the+scar"
+        ]
+      },
+      "whatseason": {
+        "reply": "A season is a run of in-game time. Prestige and ranks reset at season's end; the town's level carries. !season shows which one you are in.",
+        "phrases": [
+          "what+is+a+season",
+          "season+bellmire",
+          "how+seasons+work",
+          "current+season"
+        ]
+      },
+      "whatsmithy": {
+        "reply": "The smithy forges weapons for heroes and tier upgrades for the town. !forge shows the rack. Each tier is sharper, heavier, and worth the gold.",
+        "phrases": [
+          "what+is+smithy",
+          "smithy+bellmire",
+          "what+does+smith",
+          "blacksmith+bellmire"
+        ]
+      },
+      "whattavern": {
+        "reply": "The Weary Lantern is Bellmire's inn and tavern - rooms, hot food, and a corner for every subscriber. !room shows yours.",
+        "phrases": [
+          "what+is+tavern",
+          "what+is+inn",
+          "weary+lantern",
+          "tavern+bellmire",
+          "inn+bellmire"
+        ]
+      },
+      "whatdocks": {
+        "reply": "The docks sit on the Ford River - the fishing jetty, the ferry, and the trade boats. !fish sends your hero to the rod; the catch lands in your satchel.",
+        "phrases": [
+          "what+is+docks",
+          "docks+bellmire",
+          "what+are+docks",
+          "fishing+docks"
+        ]
+      },
+      "whatchapel": {
+        "reply": "The chapel tends the fallen and the faint. Heroes who drop wake up here, mended enough to walk. The sexton knows every name on the roll.",
+        "phrases": [
+          "what+is+chapel",
+          "chapel+bellmire",
+          "what+does+chapel",
+          "church+bellmire"
+        ]
+      },
+      "whatmarket": {
+        "reply": "The market is the square with the shops and the caravan post. Stalls trade food, oil, brews and gear. !shops shows the open ones.",
+        "phrases": [
+          "what+is+market",
+          "market+bellmire",
+          "what+does+market",
+          "market+square"
+        ]
+      },
+      "whatguildhall": {
+        "reply": "The Guild Hall carries every hero's name on the roll, every rank, and the Suggestion Box. !hub takes you to it in your browser.",
+        "phrases": [
+          "what+is+guild+hall",
+          "guild+hall+bellmire",
+          "guildhall+bellmire",
+          "what+is+guildhall"
+        ]
+      },
+      "howenlist": {
+        "reply": "!enlist raises your hero in Bellmire. Add a class and a people: !enlist knight dwarf, !enlist mage elf. One hero per viewer, lost heroes stay lost.",
+        "phrases": [
+          "how+enlist",
+          "what+is+enlist",
+          "how+do+i+enlist",
+          "join+bellmire",
+          "how+join+game",
+          "how+start+playing"
+        ]
+      },
+      "howhero": {
+        "reply": "!hero shows your hero's sheet - class, level, AC, HP, weapon, gold, kills. The hub has the full sheet under My Room.",
+        "phrases": [
+          "what+does+hero+command",
+          "how+hero+work",
+          "hero+sheet",
+          "check+my+hero",
+          "what+is+hero+command"
+        ]
+      },
+      "howmuster": {
+        "reply": "!muster joins the next band forming at the scar mouth. Bands share danger and split what they find. Call it before a delve - !delve then follows.",
+        "phrases": [
+          "what+is+muster",
+          "how+muster",
+          "muster+bellmire",
+          "how+do+i+muster",
+          "join+band"
+        ]
+      },
+      "howsolo": {
+        "reply": "!solo sends your hero down alone, no band. Pays more and hits harder - the floor cannot be shared, the deaths are yours.",
+        "phrases": [
+          "what+is+solo",
+          "how+solo",
+          "solo+delve",
+          "go+down+alone"
+        ]
+      },
+      "howfish": {
+        "reply": "!fish sends your hero to the docks. The rod comes out, the catch lands in your satchel - fish, scrap, old wonders. No cost, slow pay.",
+        "phrases": [
+          "how+does+fish",
+          "how+fish+work",
+          "fish+bellmire",
+          "fishing+command"
+        ]
+      },
+      "howforge_cmd": {
+        "reply": "!forge buys weapons from the smithy up to your rank. !forge list shows the rack. Gold moves, CHA haggles, standing takes a cut.",
+        "phrases": [
+          "how+does+forge+command",
+          "forge+command",
+          "buy+weapon",
+          "buy+from+smith"
+        ]
+      },
+      "howbrew": {
+        "reply": "!brew buys potions at the apothecary - heal, cure, ward, haste. Each has a name; !brew list shows the shelf. Carry only what fits.",
+        "phrases": [
+          "how+brew",
+          "what+is+brew+command",
+          "buy+potion",
+          "potion+command",
+          "apothecary+bellmire"
+        ]
+      },
+      "howrepair": {
+        "reply": "!repair fixes gear the scar bit through. The smith sets a price. Your weapon and armour both have a wear rating; letting it fall costs more.",
+        "phrases": [
+          "how+repair",
+          "what+is+repair",
+          "repair+gear",
+          "fix+gear",
+          "repair+weapon"
+        ]
+      },
+      "howrespec": {
+        "reply": "!respec remakes your hero's stats or path, once a season. Costs gold and a day. Pick carefully - the spend stacks if you keep swapping.",
+        "phrases": [
+          "how+respec",
+          "what+is+respec",
+          "change+stats",
+          "change+class",
+          "respec+hero"
+        ]
+      },
+      "howreroll": {
+        "reply": "!reroll trades your hero in for a fresh one. All gear stays in your room. Use when a class is not for you - once per hero.",
+        "phrases": [
+          "how+reroll",
+          "what+is+reroll",
+          "new+hero",
+          "swap+hero",
+          "reroll+command"
+        ]
+      },
+      "howwear": {
+        "reply": "!wear swaps a piece of gear from your room onto your hero. !wear chain for a chain shirt, !wear cloak, !wear boots - whatever the slot takes.",
+        "phrases": [
+          "how+wear",
+          "what+is+wear",
+          "change+gear",
+          "equip+gear",
+          "wear+command"
+        ]
+      },
+      "howdye": {
+        "reply": "!dye paints a piece of your gear a different colour - cosmetic, no cost besides what the dyer charges. !dye red boots paints the boots red.",
+        "phrases": [
+          "how+dye",
+          "what+is+dye",
+          "dye+gear",
+          "change+colour",
+          "paint+gear"
+        ]
+      },
+      "howpaths": {
+        "reply": "!paths shows your class's path tree - every branch you could grow into. Pick one with !specialize once you hit the threshold.",
+        "phrases": [
+          "how+paths",
+          "what+are+paths",
+          "path+tree",
+          "class+paths",
+          "show+paths"
+        ]
+      },
+      "howspecialize": {
+        "reply": "!specialize locks a path onto your hero. Changes what spells, strikes and gear you can use. !paths shows the choices; !respec frees it.",
+        "phrases": [
+          "how+specialize",
+          "what+is+specialize",
+          "pick+path",
+          "specialize+hero"
+        ]
+      },
+      "howguild": {
+        "reply": "!guild shows the whole roll, F up to S, with the scores. Gold, kills, deepest floor - every hero in the town on one ladder.",
+        "phrases": [
+          "how+guild",
+          "what+is+guild+command",
+          "guild+roll",
+          "show+guild"
+        ]
+      },
+      "howpatrons": {
+        "reply": "!patrons shows the viewers who kept Bellmire going - subscribers, cheerers, redeemers. The town remembers who paid for the town.",
+        "phrases": [
+          "how+patrons",
+          "who+are+patrons",
+          "show+patrons",
+          "patron+list"
+        ]
+      },
+      "howcatchup": {
+        "reply": "!catchup gives you a short line about what your hero has been doing since you looked away. Death, loot, a fight, a town event.",
+        "phrases": [
+          "how+catchup",
+          "what+is+catchup",
+          "catch+me+up",
+          "my+story+bellmire"
+        ]
+      },
+      "howdeadliest": {
+        "reply": "!deadliest shows the heroes with the most kills - killers at the top. Climb by delving, finishing fights, hunting minibosses.",
+        "phrases": [
+          "how+deadliest",
+          "what+is+deadliest",
+          "most+kills",
+          "deadliest+hero"
+        ]
+      },
+      "howrichest": {
+        "reply": "!richest shows the heroes with the most gold. Earned, sold, haggled - however it lands in the purse.",
+        "phrases": [
+          "how+richest",
+          "what+is+richest",
+          "most+gold",
+          "richest+hero"
+        ]
+      },
+      "howmemorial": {
+        "reply": "!memorial lists the fallen. Every hero that dropped and never came back is on the stone. Look them up and bow.",
+        "phrases": [
+          "how+memorial",
+          "what+is+memorial",
+          "fallen+heroes",
+          "who+has+died",
+          "memorial+bellmire"
+        ]
+      },
+      "howdeepest": {
+        "reply": "!deepest shows who has reached the deepest floor so far. The scar keeps count. Climb by delving further than anyone else.",
+        "phrases": [
+          "how+deepest",
+          "what+is+deepest",
+          "deepest+floor",
+          "how+deep+bellmire"
+        ]
+      },
+      "howinventory": {
+        "reply": "!inventory shows what your hero is carrying - weapon, armour, potions, oil, gold. The hub has the full sheet with every piece named.",
+        "phrases": [
+          "how+inventory",
+          "what+is+inventory",
+          "show+inventory",
+          "check+satchel",
+          "what+do+i+have"
+        ]
+      },
+      "howrep": {
+        "reply": "!rep shows a hero's standing by faction - the guild, the chapel, the market. Favour with one often costs favour with another.",
+        "phrases": [
+          "how+rep",
+          "what+is+rep+command",
+          "faction+standing",
+          "reputation+bellmire"
+        ]
+      },
+      "howweapon": {
+        "reply": "!weapon shows what your hero is wielding. The dice tells the damage, the wear tells the shape. !forge buys better; !repair fixes.",
+        "phrases": [
+          "how+weapon",
+          "what+is+weapon+command",
+          "my+weapon",
+          "show+weapon"
+        ]
+      },
+      "howarmour": {
+        "reply": "!armour shows what your hero is wearing. Each piece adds AC and weight. !armoury buys a set, !wear swaps them, !repair fixes.",
+        "phrases": [
+          "how+armour",
+          "how+armor",
+          "what+is+armour+command",
+          "my+armour",
+          "show+armour"
+        ]
+      },
+      "whatmb_karvok": {
+        "reply": "Karvok the Drillmaster drives his crew through the deepest tunnels - whip in one hand, tally in the other. Those who fall are left for the next shift.",
+        "phrases": [
+          "who+is+karvok",
+          "what+is+karvok",
+          "drillmaster+bellmire"
+        ]
+      },
+      "whatmb_ironhyde": {
+        "reply": "Ironhyde the Scrapwright stitches himself from what the scar wrecks. Every dent on his hide was a hero that came close.",
+        "phrases": [
+          "who+is+ironhyde",
+          "what+is+ironhyde",
+          "scrapwright"
+        ]
+      },
+      "whatmb_shacklemaw": {
+        "reply": "Shacklemaw the Gaoler keeps the lower cells. Bones rattle in the wall, and he knows every name. He collects more.",
+        "phrases": [
+          "who+is+shacklemaw",
+          "what+is+shacklemaw",
+          "gaoler"
+        ]
+      },
+      "whatmb_duskhollow": {
+        "reply": "Duskhollow the Snuffer puts out every torch he finds. He hears a flint strike a mile off.",
+        "phrases": [
+          "who+is+duskhollow",
+          "what+is+duskhollow",
+          "snuffer"
+        ]
+      },
+      "whatmb_gravrik": {
+        "reply": "Gravrik the Sexton tends graves nobody else remembers. He digs new ones beside the old, and he is never without work.",
+        "phrases": [
+          "who+is+gravrik",
+          "what+is+gravrik",
+          "sexton"
+        ]
+      },
+      "whatmb_velmok": {
+        "reply": "Velmok the Tallyman writes every life in his ledger. If your name is on a page, he comes to the page to find you.",
+        "phrases": [
+          "who+is+velmok",
+          "what+is+velmok",
+          "tallyman"
+        ]
+      },
+      "whatmb_blisterhand": {
+        "reply": "Blisterhand the Cook keeps the lower kitchen's pots. The stew is thick. Nobody asks what is in it.",
+        "phrases": [
+          "who+is+blisterhand",
+          "what+is+blisterhand",
+          "cook+boss"
+        ]
+      },
+      "whatmb_cindrak": {
+        "reply": "Cindrak the Stoker feeds the furnaces that light the scar. Fire follows him; the walls remember.",
+        "phrases": [
+          "who+is+cindrak",
+          "what+is+cindrak",
+          "stoker"
+        ]
+      },
+      "whatmb_tolburn": {
+        "reply": "Tolburn the Bellman rings the dusk bell and the dawn bell. Both carry a long way. Heroes listen for them.",
+        "phrases": [
+          "who+is+tolburn",
+          "what+is+tolburn",
+          "bellman"
+        ]
+      },
+      "whatmb_wardgrim": {
+        "reply": "Wardgrim the Quartermaster owns every stockpile below. He sells by weight. He never cheats, and he never forgets.",
+        "phrases": [
+          "who+is+wardgrim",
+          "what+is+wardgrim",
+          "quartermaster"
+        ]
+      },
+      "whatmb_flenscar": {
+        "reply": "Flenscar the Tanner strips what the scar leaves. His workshop smells of lye. His gloves are old.",
+        "phrases": [
+          "who+is+flenscar",
+          "what+is+flenscar",
+          "tanner+boss"
+        ]
+      },
+      "whatmb_lockwarden": {
+        "reply": "Lockwarden the Reeve carries every key the lower doors take. Pay the toll or carve your own door.",
+        "phrases": [
+          "who+is+lockwarden",
+          "what+is+lockwarden",
+          "reeve"
+        ]
+      },
+      "whatmb_dregsallow": {
+        "reply": "Dregsallow the Tapster waters the drink for the deep crews. His cellar is rotting. His customers are too.",
+        "phrases": [
+          "who+is+dregsallow",
+          "what+is+dregsallow",
+          "tapster"
+        ]
+      },
+      "whatmb_venomshade": {
+        "reply": "Venomshade the Dyer soaks her vats with everything the scar gives. Her colours do not fade.",
+        "phrases": [
+          "who+is+venomshade",
+          "what+is+venomshade",
+          "dyer+boss"
+        ]
+      },
+      "whatmb_corrodan": {
+        "reply": "Corrodan the Greener grows what should not grow in the dark. His crop is hungry.",
+        "phrases": [
+          "who+is+corrodan",
+          "what+is+corrodan",
+          "greener"
+        ]
+      },
+      "whatmb_ashform": {
+        "reply": "Ashform the Moulder shapes clay in the kiln's shadow. The things he fires walk out of their own moulds.",
+        "phrases": [
+          "who+is+ashform",
+          "what+is+ashform",
+          "moulder"
+        ]
+      },
+      "whatmb_skivven": {
+        "reply": "Skivven the Ratcatcher follows what nobody else wants to follow. His sack moves. He likes the sound.",
+        "phrases": [
+          "who+is+skivven",
+          "what+is+skivven",
+          "ratcatcher"
+        ]
+      },
+      "whatmb_yokebane": {
+        "reply": "Yokebane the Drover herds what the scar sends up. Not all of it has legs.",
+        "phrases": [
+          "who+is+yokebane",
+          "what+is+yokebane",
+          "drover"
+        ]
+      },
+      "whatmb_shieldmaw": {
+        "reply": "Shieldmaw the Paviser carries a tower shield cut from a tomb lid. He does not move fast; he does not need to.",
+        "phrases": [
+          "who+is+shieldmaw",
+          "what+is+shieldmaw",
+          "paviser"
+        ]
+      },
+      "whatmb_bogwarden": {
+        "reply": "Bogwarden the Fenman wades the lower marsh. He knows every sinkhole - and he knows every hero that found one.",
+        "phrases": [
+          "who+is+bogwarden",
+          "what+is+bogwarden",
+          "fenman"
+        ]
+      },
+      "howsignin": {
+        "reply": "Open !hub, Sign in with Twitch on the Room tab. It does not touch your password - you approve through Twitch, then your hero shows up.",
+        "phrases": [
+          "how+sign+in",
+          "how+do+i+sign+in",
+          "twitch+sign+in",
+          "login+hub",
+          "how+log+in+hub",
+          "how+login"
+        ]
+      },
+      "whatpurchase": {
+        "reply": "Points come from watching the stream, bits are bought. Both help the town. Points are personal to your hero; bits lift the whole town a tier.",
+        "phrases": [
+          "what+are+points",
+          "points+vs+bits",
+          "how+purchase",
+          "points+bellmire",
+          "channel+points"
+        ]
+      },
+      "whatsupabase": {
+        "reply": "Supabase is the town's own ledger - rooms, heroes, orders, fallen. The hub reads it through a private key. Your data stays with the town.",
+        "phrases": [
+          "what+is+supabase",
+          "what+is+database",
+          "bellmire+database",
+          "supabase+bellmire"
+        ]
+      },
+      "whathub_extended": {
+        "reply": "The hub is the Guild Hall in your browser. Hero sheets, shops, parties, Chronicle, Suggestion Box. !hub takes you there.",
+        "phrases": [
+          "what+can+hub+do",
+          "hub+features",
+          "everything+on+hub",
+          "what+does+hub+have"
+        ]
+      },
+      "help_general": {
+        "reply": "I can help with delves, heroes, rewards, the hub, or town mechanics - try @BellmireBro what is <topic>. !help shows the commands.",
+        "phrases": [
+          "help+bellmirebro",
+          "what+can+bellmirebro",
+          "what+do+you+know",
+          "what+can+you+do",
+          "bellmirebro+help"
         ]
       }
     }

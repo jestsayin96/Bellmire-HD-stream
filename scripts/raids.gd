@@ -145,6 +145,31 @@ const BITS_SUMMON_REINFORCE_GAP := 25.0      # min seconds between reinforcement
 var _bits_summon_active := false
 var _bits_summon_started_at := 0.0
 var _bits_summon_reinforce_cd := 0.0
+
+## SV-190-F: Jestiny victory loot. Every chatter who posted within the
+## raid window (tracked via h["last_seen_at"] in chatcmd.gd) earns a
+## spoils drop when the Host falls. 3 items per viewer, 1 guaranteed
+## epic. Gold value deposits into the viewer's per-viewer bank
+## (System 25); the item name is logged to h["loot_log"] so !memorial /
+## !chronicle can surface it. Mr E tunes the gold numbers after the
+## first live run.
+const JESTINY_VICTORY_LOOT := [
+    # Epics (always at least one per active viewer)
+    {"name": "Jestiny's Bone Die",     "rarity": "epic", "gold": 500},
+    {"name": "Red Luck Coin",          "rarity": "epic", "gold": 450},
+    {"name": "Bell of the Host",       "rarity": "epic", "gold": 500},
+    {"name": "Jester's Curse Token",   "rarity": "epic", "gold": 400},
+    {"name": "Harlequin's Veil Scrap", "rarity": "epic", "gold": 400},
+    # Rares (two per active viewer)
+    {"name": "Fool's Signet",          "rarity": "rare", "gold": 220},
+    {"name": "Cracked Carnival Mask",  "rarity": "rare", "gold": 200},
+    {"name": "Bandit's Jingle Spur",   "rarity": "rare", "gold": 180},
+    {"name": "Painted Sawdust Pouch",  "rarity": "rare", "gold": 200},
+    {"name": "Mocking Laugh (bottled)", "rarity": "rare", "gold": 200},
+    {"name": "Red-silk Cuff",          "rarity": "rare", "gold": 180},
+]
+const JESTINY_VICTORY_BASE_GOLD := 200         # bonus gold to every active viewer regardless of item
+const JESTINY_VICTORY_ITEMS_PER_VIEWER := 3    # 1 epic + 2 rares
 var town: Node3D
 var economy: Economy
 var raids := 0
@@ -609,6 +634,10 @@ func _process(delta: float) -> void:
                 # non-director panes resume their resting / rotation picks and
                 # any queued paid moments pop into their lanes next tick.
                 bits_summon_ended.emit()
+                # SV-190-F: distribute spoils to every active chatter who
+                # was in the raid window. Only on a Jestiny victory - loss
+                # path (town wiped) never reaches this branch.
+                _distribute_jestiny_loot()
             # SV-190-D: close the 10-min floor state too.
             _bits_summon_active = false
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
@@ -1246,6 +1275,87 @@ func spawn_hint() -> Vector3:
 ## gate so Jestiny's Host keeps teeth on it. Uses the same Monster /
 ## Townsfolk construction the main spawn loop uses; monsters draw from the
 ## section-C MONSTER_POOL (mini-bosses do NOT reinforce - they stay unique).
+## SV-190-F: distribute Jestiny-victory spoils. For each active chatter
+## (h["last_seen_at"] >= _bits_summon_started_at), pick 1 epic + 2 rares
+## from JESTINY_VICTORY_LOOT, deposit the gold total to the hero's bank
+## slot (bypasses Bank.deposit because the gold doesn't flow from the
+## purse - it's granted), and append the items to h["loot_log"] so the
+## Chronicle / !memorial / the hub can surface them. Announces one
+## chat line per viewer (dedupe cap at 8 to avoid chat flood).
+func _distribute_jestiny_loot() -> void:
+    if town == null:
+        return
+    var r: Roster = town.roster if "roster" in town else null
+    if r == null or r.heroes == null:
+        print("[RAIDS] jestiny loot: no roster - skipped")
+        return
+    var window_start := _bits_summon_started_at
+    var now_unix := Time.get_unix_time_from_system()
+    var epics: Array = []
+    var rares: Array = []
+    for it in JESTINY_VICTORY_LOOT:
+        if String(it["rarity"]) == "epic":
+            epics.append(it)
+        else:
+            rares.append(it)
+    var active: Array = []
+    for uid in r.heroes.keys():
+        var h: Dictionary = r.heroes[uid]
+        var seen := float(h.get("last_seen_at", 0.0))
+        # Convert both to monotonic-ish comparison via unix-time minus _clock drift.
+        # If last_seen_at (unix) is within MIN_RAID_DURATION of now, the hero
+        # posted inside the raid window.
+        if seen > 0.0 and (now_unix - seen) < MIN_RAID_DURATION + 15.0:
+            active.append(uid)
+    _say("The Host falls. Spoils to Bellmire's defenders:")
+    if active.is_empty():
+        _say("(No chatter was active in the raid window - no spoils to distribute.)")
+        return
+    var es := town.get_node_or_null("TwitchEventSub")
+    var announced := 0
+    for uid in active:
+        var h: Dictionary = r.heroes[uid]
+        var picks: Array = []
+        var gold := JESTINY_VICTORY_BASE_GOLD
+        # 1 guaranteed epic
+        var e: Dictionary = epics[randi() % epics.size()]
+        picks.append(e)
+        gold += int(e["gold"])
+        # 2 rares (allow dupes if the pool is small)
+        for _i in range(JESTINY_VICTORY_ITEMS_PER_VIEWER - 1):
+            var p: Dictionary = rares[randi() % rares.size()]
+            picks.append(p)
+            gold += int(p["gold"])
+        h["bank"] = int(h.get("bank", 0)) + gold
+        h["bank_at"] = now_unix
+        if not h.has("loot_log"):
+            h["loot_log"] = []
+        var log: Array = h["loot_log"]
+        for p in picks:
+            log.append({"name": p["name"], "rarity": p["rarity"], "gold": p["gold"],
+                        "source": "jestiny_victory", "at": now_unix})
+        var names := []
+        for p in picks:
+            names.append(String(p["name"]))
+        var hname := String(h.get("name", uid))
+        var line := "@%s: %s (+%d gold banked)" % [hname, ", ".join(names), gold]
+        if announced < 8:
+            _say(line)
+            if es and es.has_method("announce"):
+                es.call("announce", line)
+            announced += 1
+    if active.size() > announced:
+        _say("(+%d more defenders received spoils to their bank.)" % (active.size() - announced))
+    # Chronicle entry if available
+    if town.has_method("chronicle_line"):
+        town.call("chronicle_line",
+            "The Host falls - Jestiny's defeat marks the Chronicle, and %d defenders are paid in spoils." % active.size(),
+            "jestiny_victory", active)
+    # Persist the roster so loot_log survives a crash before next save
+    if r.has_method("save"):
+        r.call("save")
+    print("[RAIDS] jestiny loot distributed to %d active viewers" % active.size())
+
 func _bits_summon_reinforce(from: Vector3) -> void:
     if town == null:
         return

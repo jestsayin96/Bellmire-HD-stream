@@ -671,6 +671,11 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
     var h := roster.get_hero(user_id)
     if not h.is_empty() and display != "" and h["name"] != display:
         h["name"] = display
+    # SV-190-F: mark the hero as active for Jestiny victory loot. Any chat
+    # line (command or ask) stamps last_seen_at. Raids read this to build
+    # the active-viewer set. Unix time so it survives save/load.
+    if not h.is_empty():
+        h["last_seen_at"] = Time.get_unix_time_from_system()
 
     var out := ""
     var gold0 := int(h.get("gold", 0)) if not h.is_empty() else -1      # S3: money that moves chinks

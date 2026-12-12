@@ -695,12 +695,14 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "weapon":   out = _needs(user_id, func(): return _with_hub(_weapon_line(user_id)))
         "armour":   out = _needs(user_id, func(): return _with_hub(_armour_line(user_id)))
         "delve":
-                    # SV-177 e5 (11 Dec): the free !delve verb is retired for viewers. Delving is a
-                    # channel-point redeem - "Send my hero delving" (400 pts), wired in
-                    # scripts/twitch_eventsub.gd. The owner (and local_* test ids) keep the free
-                    # path so stream management + testing still work.
+                    # SV-177 e5 (11 Dec): free !delve retired for viewers. Delving is a channel-point
+                    # redeem - "Send my hero delving" (400 pts), wired in scripts/twitch_eventsub.gd.
+                    # Owner (138821183) and local_* test ids keep the free path. SV-177 e7: the viewer
+                    # response is wrapped in _needs() so a hero-less viewer gets the usual enlist nudge,
+                    # keeping the published needs_hero:true flag honest (bootchecker raised a
+                    # COMMANDS_DATA NEEDS_HERO push_error otherwise).
                     if user_id != "138821183" and not user_id.begins_with("local_"):
-                        out = "Delves cost channel points - spend 'Send my hero delving' (400 pts), or ride along with !party once someone else is heading down."
+                        out = _needs(user_id, func(): return "Delves cost channel points - spend 'Send my hero delving' (400 pts), or ride along with !party once someone else is heading down.")
                     else:
                         out = _delve(user_id)
         "muster", "mustered":

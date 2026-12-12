@@ -76,6 +76,26 @@ var tramples := 0                # raiders caught under the hooves
 var _charge_said := false
 const SKELETONS := ["warrior", "cutpurse", "minion"]
 
+## SV-190-C: Jestiny's Host is a MIXED composition, not 25x bandits. Pools
+## pick from NEW_TYPES bodies that spawn cleanly today (SV-186 .import fix
+## in place). MONSTER_POOL is the common raiders (undead / beast / fallen
+## mix), MINIBOSS_POOL is the lord-tier catalogue. Composition sums to 25
+## per SV-190-B. BOSS_HP / BOSS_ATK give the 3 lord-tier spawns boss-tier
+## stats so they're obvious on screen (Jestiny's own 10,000 HP is separate).
+const BITS_SUMMON_HOST := {
+    "bandits":    15,
+    "monsters":    7,
+    "minibosses":  3,
+}
+const BITS_SUMMON_MONSTER_POOL := ["hewer", "cutthroat", "gravecaller",
+    "scarrat", "lurker", "gloombat", "ashwight"]
+const BITS_SUMMON_MINIBOSS_POOL := ["broodglut", "lastcuff", "leech"]
+const BITS_SUMMON_MONSTER_HP := 55.0
+const BITS_SUMMON_MONSTER_ATK := 7.0
+const BITS_SUMMON_MINIBOSS_HP := 240.0
+const BITS_SUMMON_MINIBOSS_ATK := 11.0
+const BITS_SUMMON_MINIBOSS_SPEED := 3.2
+
 ## SV-181-A: Jestiny nemesis. Raid leader on the `bits_summon` paid raid
 ## (Summon the Host, bits tier 4, 7500 bits, 14-day global cooldown).
 ## Launch-night scope: she spawns, chats, and rotates through four abilities
@@ -180,12 +200,78 @@ func raid(source := "") -> void:
         from_dungeon = false
         var gw: Vector3 = town.call("_gate", -1.0)
         spawn = gw + Vector3(gw.x, 0, gw.z).normalized() * 40.0
+    # SV-190-C: for bits_summon, build the Host as a shuffled mix (15 bandits +
+    # 7 monsters + 3 mini-bosses). For every other raid source the original
+    # single-body loop is unchanged.
+    var _comp: Array = []
+    if source == "bits_summon":
+        for _bi in range(int(BITS_SUMMON_HOST["bandits"])):
+            _comp.append(["bandit", ""])
+        for _mi in range(int(BITS_SUMMON_HOST["monsters"])):
+            _comp.append(["monster", BITS_SUMMON_MONSTER_POOL[randi() % BITS_SUMMON_MONSTER_POOL.size()]])
+        for _bi2 in range(int(BITS_SUMMON_HOST["minibosses"])):
+            _comp.append(["miniboss", BITS_SUMMON_MINIBOSS_POOL[randi() % BITS_SUMMON_MINIBOSS_POOL.size()]])
+        _comp.shuffle()
+        n = _comp.size()
     for i in range(n):
         var at := spawn + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
         at.y = float(town.call("height_at", at.x, at.z))
         var node: Node3D
         var nm := "Raider"
-        if from_dungeon:
+        var r_hp := 30.0
+        var r_atk := 5.5
+        var r_spd := 4.0
+        var r_kind := "monster" if from_dungeon else "bandit"
+        var want: String = ""
+        if source == "bits_summon":
+            var pair: Array = _comp[i]
+            want = String(pair[0])
+            if want == "bandit":
+                var b := Townsfolk.new()
+                b.role = "bandit"
+                b.model = "Rogue_Hooded.glb"
+                b.tint = Color(0.45, 0.36, 0.40)
+                b.person_name = "Bandit"
+                b.town = town
+                b.stay = true
+                node = b
+                nm = "a bandit"
+                r_kind = "bandit"
+            else:
+                var slug := String(pair[1])
+                var m2 := Monster.new()
+                m2.def = Bestiary.make(slug)
+                if m2.def.is_empty():
+                    print("[RAIDS] bits_summon: Bestiary.make('%s') empty - falling back to bandit" % slug)
+                    m2.free()
+                    var b2 := Townsfolk.new()
+                    b2.role = "bandit"
+                    b2.model = "Rogue_Hooded.glb"
+                    b2.tint = Color(0.45, 0.36, 0.40)
+                    b2.person_name = "Bandit"
+                    b2.town = town
+                    b2.stay = true
+                    node = b2
+                    nm = "a bandit"
+                    r_kind = "bandit"
+                else:
+                    m2.state = Monster.S.IDLE
+                    m2.ground_fn = Callable(town, "height_at")
+                    if want == "miniboss":
+                        r_hp = BITS_SUMMON_MINIBOSS_HP
+                        r_atk = BITS_SUMMON_MINIBOSS_ATK
+                        r_spd = BITS_SUMMON_MINIBOSS_SPEED
+                        r_kind = "miniboss"
+                    else:
+                        r_hp = BITS_SUMMON_MONSTER_HP
+                        r_atk = BITS_SUMMON_MONSTER_ATK
+                        r_spd = 4.0
+                        r_kind = "monster"
+                    m2.max_hp = r_hp
+                    m2.hp = r_hp
+                    node = m2
+                    nm = String(m2.def.get("name", "raider"))
+        elif from_dungeon:
             var m := Monster.new()
             m.def = Bestiary.make(SKELETONS[randi() % SKELETONS.size()])
             m.state = Monster.S.IDLE
@@ -206,10 +292,10 @@ func raid(source := "") -> void:
             nm = "a bandit"
         node.position = at
         town.add_child(node)
-        raiders.append({"node": node, "hp": 30.0, "max": 30.0, "atk": 5.5, "ac": 10, "to_hit": 2,
+        raiders.append({"node": node, "hp": r_hp, "max": r_hp, "atk": r_atk, "ac": 10, "to_hit": 2,
                         "dice": [1, 6], "dmod": 2, "dex": 1, "con": 1,
-                        "speed": 4.0, "name": nm, "target": null, "swing": _first_swing(true),
-                        "kind": "monster" if from_dungeon else "bandit"})
+                        "speed": r_spd, "name": nm, "target": null, "swing": _first_swing(true),
+                        "kind": r_kind})
     # SV-181-A: Jestiny leads the Host in on a bits_summon raid. She spawns
     # a step behind the bandit line and gets her own pre-raid chat line via
     # announce() on TwitchEventSub. Only one Jestiny out at a time (the

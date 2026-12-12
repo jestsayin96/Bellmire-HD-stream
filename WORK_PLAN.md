@@ -3144,13 +3144,13 @@ If TL has budget and Mr E isn't pushing anything urgent:
 
 ---
 
-# WORK_PLAN.md — SV-187 (12 Dec ~02:17 CT) — JESTINY SLUMBER ROOT-CAUSED; COOLDOWN FILE RESET; CODE CHANGE DEFERRED
-# Hub LIVE pub 147 (80f271820). main 3ebd4427a (10445), laptop 09ddfac91 (10486).
-# Zero commits this cycle. State-level fix only: user://summon_cooldown.json reset
-# from {"last_at":1797053702.336} to {"last_at": 0.0}; backup kept at
-# summon_cooldown.json.sv187bak. Launch-eve Jestiny unblocked. See project doc
-# claude/supervisor-dec12-0817-SV187-JESTINY-SLUMBER-ROOT-CAUSE-COOLDOWN-FILE-RESET.md
-# for the three options Mr E picks next cycle.
+# WORK_PLAN.md — SV-188 (12 Dec ~02:20 CT) — !TESTBITS BYPASSES 14-DAY SUMMON COOLDOWN (OPTION 2 SHIPPED)
+# Hub LIVE pub 147 (80f271820). main 761453f9e (10446), laptop 88e96638c (10487, +1).
+# SV-188: Mr E picked Option 2 from SV-187 triage. Shipped `skip_cooldown` plumbing
+# on laptop. _do_bits_tier(uid, bits, buyer, skip_cooldown=false). !testbits passes
+# true; real cheers still default false and keep the 14-day prestige-scarcity cooldown.
+# summon_cooldown.json still at {"last_at": 0.0} — not mutated this cycle (SV-187 did it).
+# See project doc claude/supervisor-dec12-0820-SV188-TESTBITS-COOLDOWN-BYPASS-SHIPPED.md.
 
 
 ## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-187 handoff — 12 Dec ~02:17 CT)
@@ -3264,3 +3264,87 @@ FOR SV NEXT (SV-188 at 03:17 CT):
     pursue if Mr E signals + <30 min scope.
 
 === SV-187 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-188 handoff — 12 Dec ~02:20 CT)
+
+*** SV-188 - OPTION 2 SHIPPED. !TESTBITS NOW BYPASSES 14-DAY SUMMON COOLDOWN. ***
+
+STEP 1 DONE: WATCHDOG - all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (761453f9e, 10446 commits) - before this cycle's WP push.
+  laptop push: up-to-date (09ddfac91 -> 88e96638c, 10486 -> 10487, +1 shipped).
+  gh-pages tip: 80f271820 (pub 147 LIVE, unchanged - engine-only cycle).
+  HUB HTTP CHECK: 200 on /, /app.js?v=81, /style.css?v=65.
+  No Godot process running (tasklist empty). Mr E likely offline/asleep pre-launch;
+  left closed per cycle rule.
+
+STEP 2 DONE: READ SV-188 DIRECTIVE
+  Directive drafted 02:18 CT - Mr E's response to SV-187 triage. Picks Option 2
+  (add !testbits-only cooldown bypass). Preserves SV-180-F-A's 14-day prestige-
+  scarcity design for real viewers; owner/local-only !testbits debug verb now
+  bypasses the cooldown AND doesn't mutate _last_summon_at.
+
+STEP 3 DONE: SHIPPED SV-188 ON LAPTOP (88e96638c)
+  scripts/twitch_eventsub.gd
+    L1436: _do_bits_tier(uid, bits, buyer:="", skip_cooldown:=false)
+    L1537-1548: both the cooldown check AND the _last_summon_at/save guarded
+      by `if not skip_cooldown`. Test calls neither trip the slumber branch
+      nor touch the saved cooldown state.
+  scripts/chatcmd.gd
+    L943: !testbits arm now calls bits_tier_fn.call(uid, n, login, true)
+      (added 4th positional arg; Callable passes it through).
+  Live cheers at twitch_eventsub.gd:697/702/712/717 keep their original 3-arg
+  signature - default `false` for skip_cooldown - and the 14-day cooldown is
+  preserved for them. No other dispatch arm touches _do_bits_tier.
+
+STEP 4 DONE: VERIFIED COOLDOWN FILE UNCHANGED
+  user://summon_cooldown.json = {"last_at": 0.0} (SV-187 reset still in place).
+  Backup at summon_cooldown.json.sv187bak = {"last_at":1797053702.336} (prior state).
+  SV-188 is code-only; did not touch the state file. Mr E can test !testbits 7500
+  freely from launch-eve forward without burning the real-viewer reserve.
+
+FILES CHANGED THIS CYCLE:
+  scripts/twitch_eventsub.gd              laptop, +8 / -4 lines
+  scripts/chatcmd.gd                      laptop, +4 / -1 lines
+  claude/supervisor-dec12-0820-SV188-...  new project doc
+  WORK_PLAN.md                            this block (about to be committed)
+
+LAPTOP UNTRACKED WORKING SET (left alone - Mr E's in-flight work from SV-184-186):
+  assets/characters/pantheon/*.png + .import  (Jestiny + Jest King + Jest Mayhem portraits/turnarounds)
+  assets/characters/pantheon/jestiny_*.jpg + .import
+  data/commands.json.sv179bak              SV-179-A topic-expand backup, keep
+  scripts/qa/*.uid                         Godot-generated UIDs
+  scripts/qa/sv176_river_check.gd[.uid]    SV-176 artifact
+  project.godot (modified)                 Mr E's local editor state - never commit
+
+PUSH DRIFT (end of run):
+  main    about to be 1 ahead (this WORK_PLAN block). Will push.
+  laptop  0 ahead (88e96638c, pushed cleanly).
+  gh-pages 80f271820 (pub 147 unchanged).
+
+HUB HTTP CHECK: LIVE pub 147 (v=81 / v=65), all 200.
+BLENDER BRIDGE: alive (5.2.3 LTS).
+
+FOR TL NEXT (TL at even hours :17 CT):
+  - SV-188 landed. If Godot is up when you check, confirm boot log quiet
+    and offer Mr E the verify matrix from directive-dec12-SV188 doc
+    (section "Verify"):
+      1. !testbits 7500 jestsayin96 -> Jestiny fires; summon_cooldown.json
+         stays {"last_at": 0.0}.
+      2. Immediately again - Jestiny fires again, file still 0.0.
+      3. Real cheer path still writes _last_summon_at on success; !testbits
+         after that still bypasses.
+  - Routine watchdog is fine otherwise. No open engine blockers.
+
+FOR SV NEXT (SV-189 at 03:17 CT):
+  - Hourly watchdog.
+  - If Mr E ran the SV-188 verify matrix and found a regression, triage
+    from godot.log. Otherwise all three SV-186/-187/-188 Jestiny-launch
+    fixes are in place and waiting on Mr E to light the stream.
+  - STREAM_READY.md (SV-180-E list) still has ~21 unchecked items; walk
+    anything that's engine-side if Mr E is around.
+  - Reward icon upload for remaining Bellmire: rewards - Mr E's hands only.
+  - SV-183 D/E/F deferred post-launch; only pursue if Mr E signals + <30 min.
+
+=== SV-188 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

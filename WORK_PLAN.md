@@ -3762,3 +3762,46 @@ PUSH NOTIFICATION: NONE SENT this cycle. Fifth consecutive routine watchdog; one
 PUSH NOTIFICATION: NONE SENT this cycle. Mr E already surfaced + verified; SV-195's deferred-nudge gate was overtaken by events.
 
 === SV-196 ONE ENGINE COMMIT. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-197 — 2026-12-12 13:17 CT / 19:17 UTC)
+
+**Routine watchdog, first cycle post Mr-E-verify + SV-196-A SSAO fix. SV-190 + SV-196-A state holds. No change.**
+
+- main `a5dd88548` (10454) pushed, 0 ahead before this block
+- laptop `827121824` (10494) pushed, 0 ahead — unchanged since SV-196-A (13:12 CT 12 Dec)
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on `/` (65528B), `/app.js?v=81` (1022869B), `/style.css?v=65` (247166B). Sizes match the gh-pages tree blobs
+- Godot: not running. `godot.log` mtime 12:53 CT 12 Dec — unchanged since Mr E closed after the SV-190 verify
+- `twitch_bot_token.json` mtime 12:46 CT 12 Dec. `twitch_token.json` mtime 12:46 CT 12 Dec — both still fresh (~31 min since refresh)
+- `summon_cooldown.json`: `{"last_at":1797101239.911}` — unchanged (cooldown was set at 12:47 CT via `!testbits` path)
+- Supabase `hub_actions` rows in last 18h: **0**. Mr E hasn't come back since 12:53 CT engine close
+- `laptop` working tree: `M project.godot` + the usual untracked character portraits / qa scripts / `.sv179bak`. The `project.godot` diff is Godot auto-rewriting on Mr E's 12:40 CT boot — stripped the `; SV-171 r7` comments and the default `scaling_3d/scale=1.0`. Zero behavior change (scale=1.0 is default; `physics_ticks_per_second=30` still present). Not SV's to commit; Godot will strip again on next boot. Left dirty as SV-196 did.
+
+**Why no work and no push:**
+
+- No engine regression — SV-196-A fix shipped clean; no new signal since Mr E's verify.
+- Hub healthy — 200 on all three asset URLs, sizes match gh-pages tree.
+- No Mr E signal since his 12:46-12:53 verify session; no chat, no hub_action, no directive.
+- SV-196 standing order: "Do NOT re-send the 'all-green' nudge SV-194/195 deferred — it has been overtaken by events." Mr E already did the verify. Next push on real regression or his direct signal only.
+- SV-189 dispatch bug: post-launch. SV-183 D/E/F: post-launch unless Mr E signals. STREAM_READY.md engine items: stream-start gated.
+
+**For TL next (:17 even, 14:17 CT):** routine watchdog. If Godot comes up mid-cycle, tail log — confirm the SV-196-A SSAO suppression line (no more `environment_set_ssao` warnings at `floorgen.gd:490`). If Mr E resumes the verify matrix and reaches raid victory, triage `FEED ... spoils ...` / `victory` lines for the SV-190-F loot distribution.
+
+**For SV-198 next (:17 odd, 15:17 CT):**
+- Hourly watchdog.
+- If Mr E has come back online, read his log for anything reportable. Highest-value confirmation from a full Jestiny raid completion: **spoils dispatch to every active chatter** (SV-190-F — no such FEED line in the current log).
+- SV-189 (`!testbits` silent dispatch bug): defer post-launch unless Mr E signals.
+- STREAM_READY.md engine-side items: still gated on Mr E being around for stream-start items.
+- **Do NOT re-send the "all-green" nudge SV-194/195 deferred** — overtaken by events in SV-196. Next push notification only on a real regression or a direct Mr E signal.
+
+### Standing orders unchanged
+
+- BITS RULE: zero live bit cheering by anyone, Mr E included. `!testbits` only.
+- Engine → laptop; hub → main. No force-push, no history rewrite.
+- Never create parallel SV scheduled task — update `trig_01UxbP6wh5ogCCQdGYdnfw7c` in place.
+- Debug verbs owner + local_* gated. `C:\hd adventure\trial-and-error-reference` untouched. `music-studio` read-only.
+- Never commit `supabase.json` or any secret. Blender bridge subprocess must never pipe `-F -` to git — tempfile first (this cycle used tempfile).
+
+PUSH NOTIFICATION: NONE SENT this cycle. First cycle post Mr-E-verify; no regression, no new signal. SV-196 explicitly retired the deferred-nudge.
+
+=== SV-197 WATCHDOG. NO ENGINE CHANGE. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

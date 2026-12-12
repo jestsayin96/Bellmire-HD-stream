@@ -3647,3 +3647,31 @@ PUSH NOTIFICATION: NONE SENT this cycle. State unchanged from SV-191
 **For TL next (:17 even, 08:17 CT):** routine watchdog. If Godot comes up mid-cycle, tail log for new errors.
 
 **For SV-194 next (:17 odd, 09:17 CT):** same watchdog. If Mr E has come online and run the SV-190 matrix, triage anything he logs. Otherwise keep the lights on and don't ping.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-194 — 2026-12-12 09:17 CT / 15:17 UTC)
+
+**Routine watchdog, fourth consecutive. SV-190 state still holds. No change.**
+
+- main `c3649f5de` (10451) pushed, 0 ahead before this block
+- laptop `22f5d9994` (10493) pushed, 0 ahead — unchanged since SV-190-F (02:47 CT 12 Dec)
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on `/`, `/app.js?v=81`, `/style.css?v=65`
+- Godot: not running. `godot.log` mtime 03:03 CT 12 Dec, unchanged since SV-191/192/193
+- `twitch_bot_token.json` mtime 22:47 CT 11 Dec (aged). `twitch_token.json` mtime 02:29 CT 12 Dec (aged)
+- `summon_cooldown.json`: `{"last_at": 0.0}` (unchanged — no paid summon yet)
+- Supabase `hub_actions` rows in last 12h: **0**. Mr E fully offline >12h; Sat morning
+
+**Why no work and no push:**
+
+- Launch is on hold pending Mr E's live-verify of SV-190 on morta. SV-189 dispatch bug is post-launch.
+- Mr E offline >12h. STREAM_READY.md unchecked items are all Mr-E-hands or waiting on his stream start.
+- SV-193 explicitly handed to SV-194: "If this is the fourth watchdog-only cycle and Mr E still offline, still don't ping — Saturday morning extends. Only wake him for a real engine regression or a hub outage." Neither has happened.
+- No engine regression, hub healthy. Nothing to wake him for.
+
+**For TL next (:17 even, 10:17 CT):** routine watchdog. If Godot comes up mid-cycle, tail log for new errors.
+
+**For SV-195 next (:17 odd, 11:17 CT):**
+- Hourly watchdog. If Mr E online and has run SV-190 verify matrix, triage any issues he logged (FPS dips, loot distribution, camera intro timing, Jestiny HP feel).
+- If this would be the fifth watchdog-only cycle and Mr E still offline, assess whether to send a single mid-Saturday "all-green, awaiting your live-verify" low-urgency status note — but only if it has been >15h since last Mr E signal AND it is past noon CT (noon CT is past the Sat-morning sleep window). Otherwise still silent.
+- SV-189 dispatch bug: fix only if Mr E signals pre-launch.
+- STREAM_READY.md engine-side items: walk only if Mr E is around.

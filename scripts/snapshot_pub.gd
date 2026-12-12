@@ -170,6 +170,7 @@ func build_payload() -> Dictionary:
         "parties": _parties(),
         "chronicle": chronicle(),
         "rolls": _rolls(),
+        "laws_in_effect": _laws_in_effect(),   # SV-180-F-C: live laws for the hub
         "shops": [],
         "caravan": _caravan_block(),
         "orders": _orders(),
@@ -347,6 +348,25 @@ func _bounty_board_block() -> Array[Dictionary]:
     if _bn == null:
         return []
     return _bn.board_snapshot()
+
+## SV-180-F-C: mirror the live-law set from town.viewer_laws, which
+## TwitchEventSub keeps in sync via _mirror_laws_to_town(). Stripped to just
+## the fields the hub needs.
+func _laws_in_effect() -> Array:
+    var out: Array = []
+    var src = town.get("viewer_laws") if town else null
+    if typeof(src) != TYPE_ARRAY:
+        return out
+    for row in (src as Array):
+        if typeof(row) != TYPE_DICTIONARY:
+            continue
+        var d: Dictionary = row
+        out.append({
+            "title":   clean_line(str(d.get("title", ""))),
+            "tier":    clean_name(str(d.get("tier", ""))),
+            "at_unix": float(d.get("at_unix", 0.0)),
+        })
+    return out
 
 func _rolls() -> Array:
     var out: Array = []

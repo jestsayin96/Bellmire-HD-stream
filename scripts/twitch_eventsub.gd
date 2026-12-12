@@ -438,6 +438,7 @@ func _schedule_retry() -> void:
 
 func _process(delta: float) -> void:
     _tick_receipts(delta)
+    _tick_laws(delta)                           # SV-180-F-C
     if not enabled or offline:
         _tick_chat(delta)
         return
@@ -1016,7 +1017,14 @@ const ROLL_WORDS := {"crit": "a triumph", "good": "it goes well", "mixed": "a mi
         "bad": "it goes badly", "fumble": "a fumble, and it backfires"}
 const ROLL_VERDICT := {"crit": "crit", "good": "high", "mixed": "low", "bad": "low", "fumble": "fumble"}
 var rolls: Array = []                # newest first: {n, by, what, result, tier, cost, at, kind}
-var laws_passed: Array = []          # [title, tier] - what the town has voted in by the die
+## SV-180-F-C: laws now expire. Each entry is [title, tier, stamp_unix]. A
+## periodic cleanup in _process drops any law older than LAW_LIFESPAN_SECS,
+## and laws_in_effect() returns the live set for the hub snapshot.
+var laws_passed: Array = []          # [title, tier, stamp_unix] - what the town has voted in by the die
+const LAW_LIFESPAN_SECS := 3600.0    # 1 h real = ~3 in-game days at DAY_SECONDS=1200
+const LAW_CLEANUP_PERIOD := 30.0     # cleanup + hub mirror every 30s
+var _law_cleanup_t: float = 0.0
+var _law_notice_shown: bool = false
 var _roll_lore := {}
 
 static func roll_tier(face: int) -> String:
@@ -1201,6 +1209,51 @@ func _roll_event(nm: String, tier: String) -> Dictionary:
             o["line"] = "The feast turns into a brawl. The guard breaks it up and the town pays 60 gold in damages."
     return o
 
+## SV-180-F-C: the live-law list - every law in laws_passed whose stamp is
+## within the LAW_LIFESPAN_SECS window. Returns an array of {title, tier,
+## at_unix}. Called by the hub snapshot via town.viewer_laws (mirrored).
+func laws_in_effect() -> Array:
+    var now := float(Time.get_unix_time_from_system())
+    var out: Array = []
+    for law in laws_passed:
+        if typeof(law) != TYPE_ARRAY or (law as Array).size() < 3:
+            continue
+        var stamp := float((law as Array)[2])
+        if now - stamp < LAW_LIFESPAN_SECS:
+            out.append({
+                "title":   String((law as Array)[0]),
+                "tier":    String((law as Array)[1]),
+                "at_unix": stamp,
+            })
+    return out
+
+## SV-180-F-C: drop expired laws from the in-memory list, then mirror the live
+## set to town.viewer_laws for the snapshot. Runs every LAW_CLEANUP_PERIOD s.
+func _tick_laws(delta: float) -> void:
+    _law_cleanup_t += delta
+    if _law_cleanup_t < LAW_CLEANUP_PERIOD:
+        return
+    _law_cleanup_t = 0.0
+    if laws_passed.is_empty():
+        return
+    var now := float(Time.get_unix_time_from_system())
+    var keep: Array = []
+    for law in laws_passed:
+        if typeof(law) != TYPE_ARRAY or (law as Array).size() < 3:
+            continue
+        if now - float((law as Array)[2]) < LAW_LIFESPAN_SECS:
+            keep.append(law)
+    if keep.size() != laws_passed.size():
+        laws_passed = keep
+    _mirror_laws_to_town()
+
+## SV-180-F-C: keep town.viewer_laws in sync with laws_in_effect() so
+## snapshot_pub can read it without reaching into this autoload directly.
+func _mirror_laws_to_town() -> void:
+    if town == null:
+        return
+    town.set("viewer_laws", laws_in_effect())
+
 ## LAW: push a proposition. Renown moves - and renown is half of the town's score, so a law can
 ## lift Bellmire a level or pull it back down.
 func _roll_law(nm: String, tier: String, law: Dictionary) -> Dictionary:
@@ -1227,7 +1280,12 @@ func _roll_law(nm: String, tier: String, law: Dictionary) -> Dictionary:
             _treasury(eco, -40)
             o["line"] = "%s is shouted down, and the backlash comes anyway. %s" % [title, bad]
     if tier != "fumble":
-        laws_passed.append([title, tier])
+        # SV-180-F-C: stamp the law so laws_in_effect() can drop it after 1h.
+        laws_passed.append([title, tier, Time.get_unix_time_from_system()])
+        if not _law_notice_shown:
+            _law_notice_shown = true
+            _feed_line("Laws last 3 in-game days (about an hour real time) before the town reconsiders.")
+        _mirror_laws_to_town()
     return o
 
 # ---------------------------------------------------------------- bit tiers

@@ -403,6 +403,10 @@ var feed_tags: Dictionary = {}
 ## T5: the viewer rolls, newest first - TwitchEventSub.viewer_roll writes it, snapshot_pub
 ## publishes it as `rolls` for the hub's die (H9/H27). The hub only displays; the game rolls.
 var viewer_rolls: Array = []
+## SV-180-F-C: the live-law mirror. TwitchEventSub.laws_in_effect() keeps this
+## in sync via _mirror_laws_to_town(); snapshot_pub publishes it as
+## `laws_in_effect` for the hub.
+var viewer_laws: Array = []
 const FEED_TAG_MAX := 256
 # D20b: civic moods the townsfolk read. A raid clears the streets - ordinary
 # folk flee indoors (is_raid_on reads raids._live); a festival gathers them in

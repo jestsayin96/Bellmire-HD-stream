@@ -1552,6 +1552,9 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
         _save_summon_cooldown()
     # trigger a raid immediately
     var raids_node = town.get("raids") if town else null
+    # SV-200: wire SV-191-L credit source so the summon banner shows @buyer
+    if raids_node and raids_node.has_method("set_summon_credit"):
+        raids_node.call("set_summon_credit", buyer)
     if raids_node and raids_node.has_method("raid"):
         raids_node.call("raid", "bits_summon")
     # if town survives, the grant comes when the raid ends (wired separately);

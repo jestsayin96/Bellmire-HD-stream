@@ -194,28 +194,31 @@ it clears well before viewers arrive. Do NOT wipe within 15 min of go-live.
 
 ---
 
-## Sprint D — Poll + prediction OAuth re-auth (OPTIONAL, ~5 min)
+## Sprint D (+ SV-180-F-D) — Poll, prediction, and community-challenge OAuth re-auth (~5 min)
 
 The broadcaster token currently held in `user://twitch_token.json` was
-minted without the `channel:read:polls` or `channel:read:predictions`
-scopes, so these 4 EventSub subscriptions return 403 at startup:
+minted without three of the broadcaster scopes the engine's handlers
+want, so 4 EventSub subscriptions return 403 at startup:
 `channel.poll.begin`, `channel.poll.end`, `channel.prediction.begin`,
-`channel.prediction.end`. The handler code is already wired (SV-178-B
-on `laptop`); it will fire the moment the subs land.
+`channel.prediction.end`. SV-180-F-D added 2 more subs on top
+(`channel.goal.begin`, `channel.goal.end` for Twitch community
+challenges) that need the same re-auth to land. All 6 handlers are
+wired dormant; they'll fire the moment the subs succeed.
 
-**A CLI helper now does the whole re-auth in one command.** SV-179-D
-built `tools/twitch_broadcaster_auth/broadcast_auth.cjs` (Node, no npm
-install — jestai has Node 26 with built-in fetch). It runs Twitch's
-device-code grant with the full 7-scope list, validates the result,
-backs up the old token, and writes the new one in the exact JSON
-shape the engine already reads.
+**A CLI helper does the whole re-auth in one command.** SV-179-D
+built `tools/twitch_broadcaster_auth/broadcast_auth.cjs` (Node, no
+npm install — jestai has Node 26 with built-in fetch). SV-180-F-D
+bumped it from 7 scopes to 8 so this one re-auth covers both sprints.
+It runs Twitch's device-code grant with the full 8-scope list,
+validates the result, backs up the old token, and writes the new one
+in the exact JSON shape the engine already reads.
 
 Current (5) scopes carried by the live token:
 `bits:read`, `channel:manage:redemptions`, `channel:read:redemptions`,
 `channel:read:subscriptions`, `moderator:read:followers`.
 
-Target (7) scope list after Sprint D: all 5 above, plus
-`channel:read:polls` and `channel:read:predictions`.
+Target (8) scope list: all 5 above, plus `channel:read:polls`,
+`channel:read:predictions`, and `channel:read:goals`.
 
 **Walkthrough:**
 
@@ -230,17 +233,19 @@ Target (7) scope list after Sprint D: all 5 above, plus
    The helper prints a verification URL (`https://www.twitch.tv/activate`
    or similar) and a 6-char `user_code`. It then polls Twitch quietly.
 3. Open the URL in the signed-in browser, enter the `user_code`,
-   approve the 7 scopes you see on screen.
+   approve the 8 scopes you see on screen.
 4. The helper finishes on its own within seconds of approval. It
    validates the new token end-to-end and REFUSES to commit unless
    every requested scope is present. On success it prints the next
    steps. On any failure it exits non-zero and nothing is written.
 5. Close and restart Godot. Watch `godot.log` for:
-   `TWITCH_EVENTSUB subscribed 12 of 14` (hype_train stays failed —
-   Partner-only, not a scope issue; so 12 is the ceiling until Mr E
-   hits Partner).
+   `TWITCH_EVENTSUB subscribed 14 of 16` (hype_train stays failed —
+   Partner-only, not a scope issue; so 14 is the ceiling until Mr E
+   hits Partner). Pre-F-D this read "12 of 14"; F-D added 2 goal subs.
 6. Smoke test: Mr E starts a 15-second poll in jestsayin96 chat.
-   BellmireBro should ACK. Same for a prediction.
+   BellmireBro should ACK. Same for a prediction. Then a Twitch
+   community challenge (any type) — BellmireBro should ACK its begin
+   and end lines.
 
 **Rollback (if the restart looks wrong):**
 

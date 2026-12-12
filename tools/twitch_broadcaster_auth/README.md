@@ -1,8 +1,9 @@
 # tools/twitch_broadcaster_auth/
 
 Standalone CLI helper that mints a NEW `user://twitch_token.json` for
-Bellmire HD's broadcaster side, with the 7-scope list Sprint D needs
-(the 5 currently held + `channel:read:polls` + `channel:read:predictions`).
+Bellmire HD's broadcaster side, with the 8-scope list Sprints D + F-D
+need (the 5 currently held + `channel:read:polls` +
+`channel:read:predictions` + `channel:read:goals`).
 
 Built for Sprint D of SV-179; see
 `docs/STREAM_READY.md` → "Sprint D" for the user-facing walkthrough and
@@ -33,13 +34,13 @@ node tools\twitch_broadcaster_auth\broadcast_auth.cjs
 
 The script prints a URL + 6-char `user_code`. Open the URL in any
 browser signed in as **JestSayin96**, type the code, approve the
-7 scopes. The script watches for the approval and finishes.
+8 scopes. The script watches for the approval and finishes.
 
 ## What it does, in order
 
 1. Resolves `client_id` from `local/twitch.cfg` at runtime. No argv,
    no env, no logging of the value beyond its first 4 chars.
-2. POSTs to `https://id.twitch.tv/oauth2/device` with the 7-scope
+2. POSTs to `https://id.twitch.tv/oauth2/device` with the 8-scope
    list. Prints the user code and URL.
 3. Polls `https://id.twitch.tv/oauth2/token` every ~5s for approval.
 4. On a successful mint, GETs `https://id.twitch.tv/oauth2/validate`

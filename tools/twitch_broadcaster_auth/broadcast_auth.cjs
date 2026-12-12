@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SV-179-D — Bellmire HD broadcaster token device-code re-auth helper.
 //
-// Mints a NEW user://twitch_token.json with the expanded 7-scope list so
+// Mints a NEW user://twitch_token.json with the expanded 8-scope list so
 // EventSub subscriptions for channel.poll.* and channel.prediction.* land
 // (currently 403 "subscription missing proper authorization" at startup).
 //
@@ -45,7 +45,10 @@ const DEVICE_URL   = 'https://id.twitch.tv/oauth2/device';
 const TOKEN_URL    = 'https://id.twitch.tv/oauth2/token';
 const VALIDATE_URL = 'https://id.twitch.tv/oauth2/validate';
 
-// Exact target scope list. The 5 currently held + 2 new.
+// Exact target scope list.
+// SV-180-F-D: channel:read:goals added for community-challenge handlers
+// (channel.goal.begin / channel.goal.end subs in twitch_eventsub.gd).
+// Total: 8 scopes. Current token carries 5; next re-auth raises it to 8.
 const SCOPES = [
     'bits:read',
     'channel:manage:redemptions',
@@ -54,6 +57,7 @@ const SCOPES = [
     'moderator:read:followers',
     'channel:read:polls',
     'channel:read:predictions',
+    'channel:read:goals',
 ];
 
 // Resolve the repo root as the parent of tools/twitch_broadcaster_auth/.
@@ -162,7 +166,7 @@ function writeAtomic(target, content) {
     note('  1. Sign in to Twitch as JestSayin96 in any browser.');
     note(`  2. Open this URL:   ${verification_uri}`);
     note(`  3. Enter this code: ${user_code}`);
-    note('  4. Approve ALL 7 scopes you see on screen.');
+    note('  4. Approve ALL 8 scopes you see on screen.');
     note('==================================================================');
     note(`  (code expires in ${expires_in}s; polling every ${pollEvery}s)`);
     note('');

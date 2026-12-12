@@ -537,6 +537,10 @@ func _sub_list() -> Array:
         #   channel.hype_train.*    - channel:read:hype_train (may fail quietly if not held)
         #   channel.poll.*          - channel:read:polls (ditto)
         #   channel.prediction.*    - channel:read:predictions (ditto)
+        # SV-180-F-D: channel.goal.* subs for community challenges. Scope:
+        #   channel.goal.*          - channel:read:goals
+        # channel.goal.progress is intentionally NOT subscribed - it would
+        # fire several times per hour and spam the chat. begin + end only.
         # Failed subs are logged by subscribe_all; handlers below are no-ops without them.
         ["channel.raid", "1", {"to_broadcaster_user_id": broadcaster_id}],
         ["channel.hype_train.begin", "1", b],
@@ -545,6 +549,8 @@ func _sub_list() -> Array:
         ["channel.poll.end", "1", b],
         ["channel.prediction.begin", "1", b],
         ["channel.prediction.end", "1", b],
+        ["channel.goal.begin", "1", b],
+        ["channel.goal.end", "1", b],
     ]
 
 func subscribe_all() -> void:
@@ -810,6 +816,21 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 # Safety net: resolved with a win_id that pointed at no outcome.
                 _feed_line("The prediction closes.")
                 announce("the prediction closes - the dice are cast.")
+        "channel.goal.begin":
+            # SV-180-F-D: community challenge begin. Generic handler - works
+            # for follower / sub / bit / any goal type Twitch supports.
+            var g_title := String(e.get("description", "a new challenge"))
+            _feed_line("The town takes up a challenge: %s" % g_title)
+            announce("the town takes up a challenge - %s. Lend a hand if you can." % g_title)
+        "channel.goal.end":
+            var ge_title := String(e.get("description", "the challenge"))
+            var achieved := bool(e.get("is_achieved", false))
+            if achieved:
+                _feed_line("Challenge met: %s" % ge_title)
+                announce("the town meets its challenge - %s. Bellmire breathes easier." % ge_title)
+            else:
+                _feed_line("Challenge missed: %s" % ge_title)
+                announce("the challenge lapses - %s. Another day, perhaps." % ge_title)
 
 ## Mr. E: a redeemed reward -> the right action. Every one also spotlights the
 ## hero so viewers watch what they paid for (the points pane then rests on them).

@@ -820,7 +820,13 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "testbits", "testsub", "testpoints":
                     # L17 test-only: the local chat box (Mr. E's keyboard) fakes a cheer / sub / redeem.
                     # Twitch users never reach these (their ids are not local_*); T1's EventSub calls the API.
-                    if not user_id.begins_with("local_"):
+                    # SV-189: owner id (Mr E, 138821183) was dropped by the local_-only gate on
+                    # live verify 2026-12-12 - `!testbits 7500` in his own Twitch chat produced
+                    # NO godot log line and no dispatch. Mirror the gate shape of testgoal /
+                    # testaction / testrally / testbot above: owner id OR local_* passes. The
+                    # rest of the path (_test_spot -> bits_tier_fn.call with skip_cooldown=true
+                    # at L948) was already right since SV-188.
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
                         return ""
                     out = _test_spot(user_id, verb, arg, arg2, login)
         _:

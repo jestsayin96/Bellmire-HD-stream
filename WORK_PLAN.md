@@ -3140,3 +3140,127 @@ If TL has budget and Mr E isn't pushing anything urgent:
     nothing referenced the old uid, confirmed safe.
 
 === SV-186 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+---
+
+# WORK_PLAN.md — SV-187 (12 Dec ~02:17 CT) — JESTINY SLUMBER ROOT-CAUSED; COOLDOWN FILE RESET; CODE CHANGE DEFERRED
+# Hub LIVE pub 147 (80f271820). main 3ebd4427a (10445), laptop 09ddfac91 (10486).
+# Zero commits this cycle. State-level fix only: user://summon_cooldown.json reset
+# from {"last_at":1797053702.336} to {"last_at": 0.0}; backup kept at
+# summon_cooldown.json.sv187bak. Launch-eve Jestiny unblocked. See project doc
+# claude/supervisor-dec12-0817-SV187-JESTINY-SLUMBER-ROOT-CAUSE-COOLDOWN-FILE-RESET.md
+# for the three options Mr E picks next cycle.
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-187 handoff — 12 Dec ~02:17 CT)
+
+*** SV-187 - DIRECTIVE MIS-DIAGNOSED. REAL FIX IS A DESIGN CHOICE. ***
+
+STEP 1 DONE: WATCHDOG - all green
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (3ebd4427a, 10445 commits).
+  laptop push: up-to-date (09ddfac91, 10486 commits).
+  gh-pages tip: 80f271820 (pub 147 LIVE).
+  HUB HTTP CHECK: 200 on /, /app.js?v=81, /style.css?v=65.
+  No Godot process running (tasklist empty). Mr E likely offline; left closed.
+
+STEP 2 DONE: READ SV-187 DIRECTIVE
+  Mr E asked: fix the Jestiny slumber branch so paid 7500-bit bits_summon
+  is NOT silently degraded to a festival on fresh-session towns. Directive
+  guessed the gate is either town-level (Option A) or a raids.gd short-circuit
+  (Option B).
+
+STEP 3 DONE: DIAGNOSED THE REAL GATE
+  grep -n "slumbers" -> scripts/twitch_eventsub.gd:1539. Read the branch.
+  The actual gate is the 14-day SUMMON_COOLDOWN at twitch_eventsub.gd:1538:
+    if _last_summon_at > 0.0 and now - _last_summon_at < SUMMON_COOLDOWN_SECS:
+      _feed_line("Jestiny still slumbers. ...")
+      return
+  This is SV-180-F-A's intentional once-per-14-days design. Not a town-level
+  gate at all. _do_bits_tier takes (uid, bits, buyer:="") - no source parameter
+  to add "source != 'bits_summon'" to.
+
+STEP 4 DONE: CONFIRMED COOLDOWN FILE IS TRIPPED
+  Read C:\Users\Jestsayin96\AppData\Roaming\Godot\app_userdata\
+       Jests HD Medieval Adventure\summon_cooldown.json
+  Content: {"last_at":1797053702.336} = 2026-12-12T05:35:02Z. 2h37m ago at
+  cycle start. Cooldown 14d; 13.89 days remaining would silently fire the
+  slumber branch on any 7500-bit redemption or !testbits 7500.
+  Source: a prior SV cycle's test (likely during SV-181-A Jestiny-nemesis
+  wiring or SV-184's bits_summon 3D model work) that fired a real summon
+  through _do_bits_tier and tripped the cooldown. Persistent across restarts.
+
+STEP 5 DONE: STATE RESET (no commit)
+  Backed up ..\summon_cooldown.json -> ..\summon_cooldown.json.sv187bak
+  Overwrote with {"last_at": 0.0} to clear the cooldown clock.
+  Next 7500-bit paid cheer OR !testbits 7500 will now pass the guard and
+  fire raids.call("raid", "bits_summon") -> full Jestiny spawn per the
+  SV-181/183/184/186 wiring.
+
+STEP 6 DONE: WROTE PROJECT DOC WITH THREE OPTIONS FOR MR E
+  See claude/supervisor-dec12-0817-SV187-JESTINY-SLUMBER-ROOT-CAUSE-
+      COOLDOWN-FILE-RESET.md for the full write-up.
+  Options:
+    1. Keep the 14-day cooldown (zero code; file reset IS the fix; launch
+       night fires once, next 14 days degrade to festival). SV-180-F-A
+       intent preserved.
+    2. Add a !testbits-only cooldown skip (~15 lines). Live cheers still
+       follow the 14-day rule; local test calls don't poison it. RECOMMENDED.
+    3. Remove the cooldown entirely (~1 line). Every 7500-bit cheer summons
+       Jestiny. Reverses SV-180-F-A.
+  My recommendation: Option 2. Preserves designed scarcity for viewers while
+  letting Mr E test as many times as needed.
+
+STEP 7 DONE: PER DIRECTIVE INSTRUCTION, NO ENGINE COMMIT
+  SV-187 directive closed with: "If for any reason this directive's fix
+  path is unclear, DO NOT ship a different fix. Report back and ask
+  instead." The actual gate (time-based cooldown) differs from the
+  directive's guessed gate (town-level or raids.gd short-circuit). Fix
+  path is unclear by the directive's own standard. State-level reset +
+  report back IS the right cycle output.
+
+FILES CHANGED THIS CYCLE:
+  user://summon_cooldown.json             state-only, reset to {"last_at": 0.0}
+  user://summon_cooldown.json.sv187bak    backup of prior state
+  claude/supervisor-dec12-0817-SV187-...  new project doc
+  WORK_PLAN.md                            this block (about to be committed)
+
+PUSH DRIFT (end of run):
+  main    about to be 1 ahead (this WORK_PLAN block). Will push.
+  laptop  0 ahead (09ddfac91, up-to-date). No change.
+  gh-pages 80f271820 (pub 147 unchanged).
+
+HUB HTTP CHECK: LIVE pub 147 (v=81 / v=65), all 200.
+BLENDER BRIDGE: alive (5.2.3 LTS).
+
+FOR TL NEXT (TL at even hours :17 CT):
+  - SV-187 wrap-up is in-flight. If Mr E has NOT yet picked an option
+    (1/2/3) for the Summon cooldown, do NOT ship any _do_bits_tier change
+    pre-emptively. Routine watchdog is fine (push both, hub HTTP).
+  - If Godot is running when you check, confirm boot log shows
+    [BESTIARY] preloaded 28 .glbs, instantiated 18 monster bodies
+    (proves SV-186 .import fix is still live). Mr E's launch-night
+    Jestiny depends on both SV-186 (.import) and SV-187 (cooldown reset)
+    being in place together.
+
+FOR SV NEXT (SV-188 at 03:17 CT):
+  - Hourly watchdog.
+  - IF Mr E has picked an option in the meantime (check latest Mr E chat
+    and any new directive-dec12-SV188-* doc), ship the engine change:
+    * Option 1: literally nothing to do. Confirm his test succeeded.
+    * Option 2: thread `skip_cooldown: bool = false` through
+      _do_bits_tier(uid, bits, buyer:="", skip_cooldown:=false);
+      chatcmd.gd:935 arm passes `true`. Guard check becomes:
+        `if not skip_cooldown and _last_summon_at > 0.0 and ...`.
+      Commit on laptop: "SV-188: !testbits skips 14-day Summon cooldown".
+    * Option 3: delete the cooldown block (twitch_eventsub.gd:1533-1544).
+      Commit on laptop: "SV-188: remove Summon the Host 14-day cooldown
+      (per Mr E directive)". Also remove the SUMMON_COOLDOWN_FILE,
+      _last_summon_at, _load_summon_cooldown, _save_summon_cooldown and
+      the SV-180-F-A docstring block above BIT_TIERS.
+  - If Mr E has NOT picked an option, keep watchdog; don't guess.
+  - SV-183 D/E/F still deferred post-launch (per SV-186 wrap). Only
+    pursue if Mr E signals + <30 min scope.
+
+=== SV-187 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

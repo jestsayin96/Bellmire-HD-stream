@@ -1,3 +1,49 @@
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-199 - 2026-12-12 15:35 CT)
+
+**SV-199 SHIPPED to laptop:** `0090858d5` (10497) — audio library wiring
+pass per Mr E directive filed 15:31 CT. 440 lines added across 8 files.
+
+**New autoloads (registered in project.godot):**
+- `scripts/audio_bank.gd` — ResourceLoader-guarded path registry + helpers
+  (pick_variant / play_3d / play_2d / throttle / per-category convenience)
+- `scripts/music.gd` — one-shot stinger player + ducked bed (coexists with
+  Sfx's existing mood beds; Sfx stays authoritative on day/night/raid)
+
+**Hooks wired (10 insertions, 5 files):**
+- raids.gd: phase2/phase3 stingers, bomb_burst, foolstep, victory_laugh
+- monster.gd: die() death sfx by family, _ready() enemy spawn sfx by family
+- town.gd: chronicle_line entry sfx (throttled 1s)
+- twitch_eventsub.gd: tiered cheer/sub/follow/raid alerts
+- viewer_shop.gd: buy_item success sfx
+
+**Headless verify:** rc=0, zero SCRIPT ERROR lines, zero [AudioBank]
+missing warnings. All wired paths exist on disk.
+
+**Deferred and REPORTED (not invented):**
+- lord.gd / enemy.gd / shop.gd / chronicle.gd / hub.gd / dungeon.gd / ui_*.gd
+  family do NOT exist in this codebase. Used closest existing analogs where
+  possible; cat B/C/F (combat+hero+magic) deferred because no attack / damage /
+  die / cast functions grep in hero_body.gd. Cat L (ambient loops) and
+  music beds M deferred (need managed streams; Sfx already owns beds).
+
+**Still open from SV-191-L:** set_summon_credit() public setter unwired at
+both call sites (twitch_eventsub.gd cheer tier 4 + chatcmd.gd !testbits
+7500). Trivial 2-line wire. SV-200 or TL can land it.
+
+**Verify on next Mr E boot:**
+- `!testbits 7500` -> expect phase stingers, bomb bursts, foolstep sfx,
+  victory laugh on killing blow, chronicle line sfx on survivor entry
+- Any cheer -> AudioBank tier plays alongside Sfx.play("twitch_cheer")
+- Any town monster dies -> cartoon_thud / monster_poof / boss_collapse
+- Any shop buy -> shop_buy sfx
+
+Repo state:
+- main: `786d03571` unchanged (this WP block adds a new commit)
+- laptop: `0090858d5` pushed (SV-199)
+- gh-pages: `80f271820` pub 147 LIVE, byte-identical
+
+---
 # WORK_PLAN.md — SV-177 e1 (11 Dec ~17:50 CT) — HUB SHOP COUNTER OVERRIDE SHIPPED
 # Hub LIVE (pub 144, 82e9994e0). main 3527bfcff (10431), laptop a0a4b11fb (10456).
 # Fleet in final-days verification pass. Latest state + handoff: see the most

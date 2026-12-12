@@ -727,26 +727,46 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("The town votes: %s" % p_title)
             announce("the town votes: %s - type your pick in chat." % p_title)
         "channel.poll.end":
+            # SV-179-E: three distinct end-states - no votes / tie / clear winner.
             var pe_title := String(e.get("title", "a vote"))
             var pe_choices: Array = e.get("choices", []) if typeof(e.get("choices")) == TYPE_ARRAY else []
-            var winner_title := ""
-            var winner_votes := 0
-            var runner_votes := 0
+            var total_votes := 0
+            var top_votes := 0
             for ch in pe_choices:
                 if typeof(ch) != TYPE_DICTIONARY:
                     continue
                 var v := int((ch as Dictionary).get("votes", 0))
-                if v > winner_votes:
-                    runner_votes = winner_votes
-                    winner_votes = v
-                    winner_title = String((ch as Dictionary).get("title", ""))
-                elif v > runner_votes:
-                    runner_votes = v
-            var margin := winner_votes - runner_votes
-            if winner_title == "":
-                _feed_line("The vote closes.")
-                announce("the vote closes - the tally is in.")
+                total_votes += v
+                if v > top_votes:
+                    top_votes = v
+            # Gather every title tied at top_votes (ignores zero-vote options).
+            # Also walks second_votes so a clear winner can report its margin.
+            var top_titles: Array = []
+            var second_votes := 0
+            if top_votes > 0:
+                for ch in pe_choices:
+                    if typeof(ch) != TYPE_DICTIONARY:
+                        continue
+                    var v2 := int((ch as Dictionary).get("votes", 0))
+                    if v2 == top_votes:
+                        top_titles.append(String((ch as Dictionary).get("title", "")))
+                    elif v2 > second_votes:
+                        second_votes = v2
+            if total_votes == 0:
+                _feed_line("The vote closes - no one voted.")
+                announce("the vote closes - and not a single soul spoke up. Bellmire shrugs.")
+            elif top_titles.size() >= 2:
+                # Tie. Name every tied option so viewers see the whole deadlock.
+                var joined := ""
+                if top_titles.size() == 2:
+                    joined = "%s and %s" % [top_titles[0], top_titles[1]]
+                else:
+                    joined = ", ".join(top_titles)
+                _feed_line("The vote closes: %s tie." % joined)
+                announce("the vote closes - %s tie. The town cannot decide." % joined)
             else:
+                var winner_title := String(top_titles[0]) if top_titles.size() > 0 else ""
+                var margin := top_votes - second_votes
                 _feed_line("The vote closes: %s wins by %d." % [winner_title, margin])
                 announce("the vote closes - %s wins by %d." % [winner_title, margin])
         "channel.prediction.begin":
@@ -755,22 +775,35 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("The town predicts: %s" % pr_title)
             announce("the town predicts: %s - lock in with channel points." % pr_title)
         "channel.prediction.end":
+            # SV-179-E: three distinct end-states - no bets / canceled or
+            # refunded / clear winner. Twitch's channel.prediction.end payload
+            # carries `status` ("resolved" or "canceled") and sums of
+            # `channel_points` per outcome.
             var pre_title := String(e.get("title", "a prediction"))
             var pre_outcomes: Array = e.get("outcomes", []) if typeof(e.get("outcomes")) == TYPE_ARRAY else []
+            var pre_status := String(e.get("status", ""))
             var win_id := String(e.get("winning_outcome_id", ""))
+            var total_points := 0
             var win_title := ""
             for o in pre_outcomes:
                 if typeof(o) != TYPE_DICTIONARY:
                     continue
-                if String((o as Dictionary).get("id", "")) == win_id:
+                total_points += int((o as Dictionary).get("channel_points", 0))
+                if win_id != "" and String((o as Dictionary).get("id", "")) == win_id:
                     win_title = String((o as Dictionary).get("title", ""))
-                    break
-            if win_title == "":
-                _feed_line("The prediction closes.")
-                announce("the prediction closes - the dice are cast.")
-            else:
+            if total_points == 0:
+                _feed_line("The prediction closes - no one bet.")
+                announce("the prediction closes - nobody gambled. The pot stays locked.")
+            elif pre_status == "canceled" or win_id == "":
+                _feed_line("The prediction closes - canceled, points refunded.")
+                announce("the prediction closes - no winner. All channel points refunded.")
+            elif win_title != "":
                 _feed_line("The prediction closes: '%s' takes it." % win_title)
                 announce("the prediction closes - '%s' takes it." % win_title)
+            else:
+                # Safety net: resolved with a win_id that pointed at no outcome.
+                _feed_line("The prediction closes.")
+                announce("the prediction closes - the dice are cast.")
 
 ## Mr. E: a redeemed reward -> the right action. Every one also spotlights the
 ## hero so viewers watch what they paid for (the points pane then rests on them).

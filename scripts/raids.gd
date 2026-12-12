@@ -66,6 +66,43 @@ var charges_landed := 0          # ... and struck home
 var tramples := 0                # raiders caught under the hooves
 var _charge_said := false
 const SKELETONS := ["warrior", "cutpurse", "minion"]
+
+## SV-181-A: Jestiny nemesis. Raid leader on the `bits_summon` paid raid
+## (Summon the Host, bits tier 4, 7500 bits, 14-day global cooldown).
+## Launch-night scope: she spawns, chats, and rotates through four abilities
+## (Red Luck, Fool's Step, Bomb, Cards) with flat damage / stat-flag effects.
+## POST-LAUNCH (SV-182+): real bomb arc projectile + 1.5s fuse + spark
+## particles, straight-line card-fan projectile, hero-move-speed hookup for
+## Fool's Step, Last Bell / Mirth's Mending / Hollow Mirth / Bell-Blind.
+## NEMESIS_PLACEHOLDER body: broodglut from the bestiary - menacing chibi
+## silhouette; real Jestiny model lands post-launch via the TRELLIS pipeline
+## (see assets/characters/pantheon/README.md).
+const JESTINY_KEY := "jestiny"
+const JESTINY_NAME := "Jestiny"
+const JESTINY_PLACEHOLDER_BODY := "broodglut"
+const JESTINY_HP := 95.0                     # ~3x normal raider's 30
+const JESTINY_ATK := 12.0                    # ~2x normal raider's 5.5
+const JESTINY_SPEED := 3.5
+const JESTINY_SWING := 2.8                   # slower melee than normal 1.1 - specials carry damage
+const JESTINY_SPECIAL_GAP := 2.5             # min seconds between any two specials
+const JESTINY_BOMB_DMG := 22.0
+const JESTINY_BOMB_RADIUS := 4.5
+const JESTINY_BOMB_CD := 4.0
+const JESTINY_CARD_DMG := 5.5                # half-bomb; 3 cards per fan
+const JESTINY_CARDS_PER_FAN := 3
+const JESTINY_CARD_CD := 2.2
+const JESTINY_BUFF_RADIUS := 8.0
+const JESTINY_DEBUFF_RADIUS := 8.0
+const JESTINY_RED_LUCK_MIN_ALLIES := 3
+const JESTINY_RED_LUCK_MULT := 1.3           # +30% allies' atk
+const JESTINY_RED_LUCK_DUR := 10.0
+const JESTINY_RED_LUCK_CD := 25.0
+const JESTINY_FOOLS_STEP_DMG := 4.0
+const JESTINY_FOOLS_STEP_DUR := 6.0          # SV-182: hero-speed hookup; today only a timestamp
+const JESTINY_FOOLS_STEP_CD := 20.0
+
+var _clock := 0.0                            # SV-181-A: absolute seconds since raids.gd loaded
+var _jestiny_present := false                # one Jestiny can be out at a time; tracks for post-raid lines
 var town: Node3D
 var economy: Economy
 var raids := 0
@@ -104,7 +141,13 @@ func raid(source := "") -> void:
         print("[RAIDS] skipped - town level ", _level(), " < ", RAIDS_FROM_LEVEL)
         return
     raids += 1
-    var from_dungeon := randf() < 0.62 if source == "" else source == "scar"
+    # SV-181-A: `bits_summon` is Jestiny leading bandits in through the gate.
+    # Standard raids still randomize dungeon-vs-road per 62/38 split.
+    var from_dungeon: bool
+    if source == "bits_summon":
+        from_dungeon = false
+    else:
+        from_dungeon = randf() < 0.62 if source == "" else source == "scar"
     var day := economy.day
     var n: int = min(8, 2 + randi() % 3 + int(day / 3) + int(economy.renown / 12))
     # D9: initiative - d20 + DEX for the raiders and for the watch; the side
@@ -151,10 +194,24 @@ func raid(source := "") -> void:
                         "dice": [1, 6], "dmod": 2, "dex": 1, "con": 1,
                         "speed": 4.0, "name": nm, "target": null, "swing": _first_swing(true),
                         "kind": "monster" if from_dungeon else "bandit"})
+    # SV-181-A: Jestiny leads the Host in on a bits_summon raid. She spawns
+    # a step behind the bandit line and gets her own pre-raid chat line via
+    # announce() on TwitchEventSub. Only one Jestiny out at a time (the
+    # 14-day cooldown in twitch_eventsub.gd enforces this upstream too).
+    if source == "bits_summon" and not _jestiny_present:
+        var jat := spawn + Vector3(0.0, 0.0, -2.5)
+        jat.y = float(town.call("height_at", jat.x, jat.z))
+        var jr := _spawn_jestiny(jat)
+        if not jr.is_empty():
+            raiders.append(jr)
+            _jestiny_present = true
+            _jestiny_announce("Jestiny steps out of the laughter. The bells ring red.")
     # S1: they announce themselves - a roar by kind at the spawn, a second voice
     # behind it (far from the camera Sfx.at keeps it quiet)
     _arrival_cry(spawn)
-    if from_dungeon:
+    if source == "bits_summon":
+        _say("Jestiny rides at the head of a Host - %d bandits with her." % n)
+    elif from_dungeon:
         _say("%d creatures boil out of the dungeon!" % n)
     else:
         _say("%d bandits are riding on the west road!" % n)
@@ -385,6 +442,7 @@ func _process(delta: float) -> void:
         return
     if not _stats_loaded:
         _load_stats()
+    _clock += delta                             # SV-181-A: feeds Jestiny timers
     _raid_t -= delta
     if _raid_t <= 0.0:
         _raid_t = randf_range(110.0, 190.0)
@@ -401,6 +459,12 @@ func _process(delta: float) -> void:
             breached = false
             _say("The attack is driven off. The gates hold.")
             raids_turned += 1
+            # SV-181-A: if Jestiny was present, mark her gone and fire the
+            # town-wins post-raid line. The loss line is a TODO - detecting
+            # a decisive town loss reliably is a post-launch cycle.
+            if _jestiny_present:
+                _jestiny_present = false
+                _jestiny_announce("Jestiny withdraws. Her bells fade into the dark.")
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
             if randf() < 0.5 and town != null and town.has_method("start_festival"):
                 town.call_deferred("start_festival", "raid")
@@ -412,6 +476,7 @@ func _process(delta: float) -> void:
     _live = true
     var defs := _defenders()
     _tick_blessings(delta)
+    _tick_jestiny(delta, defs)                  # SV-181-A: her rotation + Red Luck expiry
     _volley(delta)
     var centre: Vector3 = town.get("_market_pos")
     # breach: raiders inside the walls wreck the town
@@ -966,6 +1031,229 @@ func _name_of(n: Node3D, st: Dictionary) -> String:
     if st.has("name"):
         return String(st["name"])
     return String((n as Townsfolk).person_name)
+
+# ========== SV-181-A: Jestiny nemesis =====================================
+## Jestiny raid-leader spawn. Uses an existing bestiary body as a
+## NEMESIS_PLACEHOLDER; the real Jestiny model lands post-launch (see
+## assets/characters/pantheon/README.md for the TRELLIS pipeline).
+## Returns the raider dict, or {} if the body could not be built.
+func _spawn_jestiny(at: Vector3) -> Dictionary:
+    var m := Monster.new()
+    var def: Dictionary = Bestiary.make(JESTINY_PLACEHOLDER_BODY)
+    if def.is_empty():
+        print("[RAIDS] jestiny spawn: Bestiary.make('%s') empty - no body" % JESTINY_PLACEHOLDER_BODY)
+        return {}
+    def["name"] = JESTINY_NAME
+    m.def = def
+    m.state = Monster.S.IDLE
+    m.ground_fn = Callable(town, "height_at")
+    m.max_hp = JESTINY_HP
+    m.hp = JESTINY_HP
+    m.position = at
+    town.add_child(m)
+    return {
+        "node": m, "hp": JESTINY_HP, "max": JESTINY_HP,
+        "atk": JESTINY_ATK, "ac": 14, "to_hit": 5,
+        "dice": [2, 6], "dmod": 4, "dex": 2, "con": 3,
+        "speed": JESTINY_SPEED,
+        "name": JESTINY_NAME,
+        "target": null,
+        "swing": JESTINY_SWING,
+        "kind": JESTINY_KEY,
+        "jestiny": {
+            "special_cd":     2.0,              # warm-up before her first special
+            "red_luck_cd":    0.0,
+            "red_luck_until": 0.0,
+            "fools_step_cd":  0.0,
+            "bomb_cd":        1.5,
+            "card_cd":        0.0,
+        },
+    }
+
+## SV-181-A: also used to route her pre/post-raid chat lines through
+## BellmireBro (announce()) AND the town feed (_say()).
+func _jestiny_announce(line: String) -> void:
+    _say(line)
+    if town == null:
+        return
+    var es := town.get_node_or_null("TwitchEventSub")
+    if es and es.has_method("announce"):
+        es.call("announce", line)
+
+## Per-frame rotation. Decrements every Jestiny cooldown, expires Red Luck
+## buffs that landed on allies, then (when the global special_cd is clear)
+## picks the next ability by priority: buff > debuff > bomb > cards.
+func _tick_jestiny(delta: float, _defs: Array) -> void:
+    _jestiny_expire_red_luck()
+    for r in raiders:
+        if String(r.get("kind", "")) != JESTINY_KEY:
+            continue
+        var js: Dictionary = r.get("jestiny", {})
+        if js.is_empty():
+            continue
+        js["special_cd"]    = maxf(0.0, float(js["special_cd"])    - delta)
+        js["red_luck_cd"]   = maxf(0.0, float(js["red_luck_cd"])   - delta)
+        js["fools_step_cd"] = maxf(0.0, float(js["fools_step_cd"]) - delta)
+        js["bomb_cd"]       = maxf(0.0, float(js["bomb_cd"])       - delta)
+        js["card_cd"]       = maxf(0.0, float(js["card_cd"])       - delta)
+        if float(js["special_cd"]) > 0.0:
+            continue
+        if not is_instance_valid(r.get("node")):
+            continue
+        var pos: Vector3 = (r["node"] as Node3D).global_position
+        # 1. Red Luck when at least 3 allies are within 8m and the CD is up.
+        if float(js["red_luck_cd"]) <= 0.0:
+            var ally_hits: int = _jestiny_apply_red_luck(r, pos)
+            if ally_hits >= JESTINY_RED_LUCK_MIN_ALLIES:
+                js["red_luck_cd"] = JESTINY_RED_LUCK_CD
+                js["special_cd"]  = JESTINY_SPECIAL_GAP
+                _jestiny_announce("Jestiny raises a red luck - %d allies swing wilder." % ally_hits)
+                continue
+        # 2. Fool's Step when any hero defender is within 8m and the CD is up.
+        if float(js["fools_step_cd"]) <= 0.0:
+            var hero_hits: int = _jestiny_apply_fools_step(pos)
+            if hero_hits >= 1:
+                js["fools_step_cd"] = JESTINY_FOOLS_STEP_CD
+                js["special_cd"]    = JESTINY_SPECIAL_GAP
+                _jestiny_announce("Jestiny whispers 'fool's step' - %d heroes stagger." % hero_hits)
+                continue
+        # 3. Bomb on the nearest defender within 40m.
+        if float(js["bomb_cd"]) <= 0.0:
+            var tgt: Node3D = _jestiny_nearest_defender(pos, 40.0)
+            if tgt != null:
+                var bhit: int = _jestiny_bomb(tgt)
+                js["bomb_cd"]    = JESTINY_BOMB_CD
+                js["special_cd"] = JESTINY_SPECIAL_GAP
+                _jestiny_announce("Jestiny's bomb bursts - %d caught in the blast." % bhit)
+                continue
+        # 4. Card fan - up to 3 defenders within 40m.
+        if float(js["card_cd"]) <= 0.0:
+            var tgts: Array = _jestiny_nearest_defenders(pos, 40.0, JESTINY_CARDS_PER_FAN)
+            if tgts.size() >= 1:
+                var chits: int = _jestiny_cards(tgts)
+                js["card_cd"]    = JESTINY_CARD_CD
+                js["special_cd"] = JESTINY_SPECIAL_GAP
+                _jestiny_announce("Jestiny fans three playing cards - %d struck." % chits)
+
+## Apply Red Luck to allied raiders within 8m, scaling their atk by
+## JESTINY_RED_LUCK_MULT for JESTINY_RED_LUCK_DUR seconds. Returns how many
+## allies were buffed. Only buffs an ally that is not already red-lucked -
+## the bonus is additive and the expiry restores the pre-buff atk.
+func _jestiny_apply_red_luck(jr: Dictionary, pos: Vector3) -> int:
+    var mult: float = JESTINY_RED_LUCK_MULT
+    var until: float = _clock + JESTINY_RED_LUCK_DUR
+    var buffed: int = 0
+    for r in raiders:
+        if r == jr:
+            continue
+        if not is_instance_valid(r.get("node")):
+            continue
+        if (r["node"] as Node3D).global_position.distance_to(pos) > JESTINY_BUFF_RADIUS:
+            continue
+        if float(r.get("red_luck_until", 0.0)) > _clock:
+            continue                            # already red-lucked
+        var base_atk: float = float(r.get("atk", 0.0))
+        var bonus: float = base_atk * (mult - 1.0)
+        r["red_luck_bonus"] = bonus
+        r["atk"] = base_atk + bonus
+        r["red_luck_until"] = until
+        buffed += 1
+    return buffed
+
+## Red Luck expiry: restore any raider's original atk when their timer passes.
+func _jestiny_expire_red_luck() -> void:
+    for r in raiders:
+        if float(r.get("red_luck_until", 0.0)) <= 0.0:
+            continue
+        if _clock < float(r["red_luck_until"]):
+            continue
+        if r.has("red_luck_bonus"):
+            r["atk"] = float(r.get("atk", 0.0)) - float(r["red_luck_bonus"])
+            r.erase("red_luck_bonus")
+        r["red_luck_until"] = 0.0
+
+## Fool's Step: flat damage + a fools_step_until timestamp on every hero
+## defender within 8m of pos. SV-182+: wire the hero's move speed to this
+## timestamp. Launch-night: the damage lands and the chat line says it all.
+func _jestiny_apply_fools_step(pos: Vector3) -> int:
+    var hits: int = 0
+    var until: float = _clock + JESTINY_FOOLS_STEP_DUR
+    for d in _fighters.keys():
+        if not is_instance_valid(d) or not (d is HeroBody):
+            continue
+        if (d as Node3D).global_position.distance_to(pos) > JESTINY_DEBUFF_RADIUS:
+            continue
+        var st: Dictionary = _fighters[d]
+        st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_FOOLS_STEP_DMG)
+        st["fools_step_until"] = until
+        hits += 1
+    return hits
+
+## Bomb: flat AoE damage to every defender (hero / guard / chief / cavalry)
+## within JESTINY_BOMB_RADIUS of the target node. Returns the hit count for
+## the chat line. SV-182+: visible arc projectile + 1.5s lit fuse + spark
+## particles + impact VFX.
+func _jestiny_bomb(tgt: Node3D) -> int:
+    if not is_instance_valid(tgt):
+        return 0
+    var at: Vector3 = (tgt as Node3D).global_position
+    var hits: int = 0
+    for d in _fighters.keys():
+        if not is_instance_valid(d):
+            continue
+        if (d as Node3D).global_position.distance_to(at) > JESTINY_BOMB_RADIUS:
+            continue
+        var st: Dictionary = _fighters[d]
+        st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_BOMB_DMG)
+        hits += 1
+    return hits
+
+## Card fan: flat single-target damage per card, one card per target. SV-182+:
+## straight-line projectiles that spread in a 3-card fan.
+func _jestiny_cards(tgts: Array) -> int:
+    var hits: int = 0
+    for t in tgts:
+        if not is_instance_valid(t):
+            continue
+        if not _fighters.has(t):
+            continue
+        var st: Dictionary = _fighters[t]
+        st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_CARD_DMG)
+        hits += 1
+    return hits
+
+## Nearest hostile defender within max_range of pos, or null.
+func _jestiny_nearest_defender(pos: Vector3, max_range: float) -> Node3D:
+    var best: Node3D = null
+    var best_d: float = max_range
+    for d in _fighters.keys():
+        if not is_instance_valid(d):
+            continue
+        var dd: float = (d as Node3D).global_position.distance_to(pos)
+        if dd < best_d:
+            best_d = dd
+            best = d as Node3D
+    return best
+
+## Up to `count` nearest defenders within max_range, sorted by distance.
+func _jestiny_nearest_defenders(pos: Vector3, max_range: float, count: int) -> Array:
+    var scored: Array = []
+    for d in _fighters.keys():
+        if not is_instance_valid(d):
+            continue
+        var dd: float = (d as Node3D).global_position.distance_to(pos)
+        if dd > max_range:
+            continue
+        scored.append({"d": dd, "n": d})
+    scored.sort_custom(func(a, b): return float(a["d"]) < float(b["d"]))
+    var out: Array = []
+    for row in scored:
+        out.append(row["n"])
+        if out.size() >= count:
+            break
+    return out
+
+# ========== end SV-181-A Jestiny ==========================================
 
 func _raider_falls(r: Dictionary, _killer: String) -> void:
     raiders.erase(r)

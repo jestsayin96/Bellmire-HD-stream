@@ -1,6 +1,10 @@
-# WORK_PLAN.md — TL-165 WATCHDOG (11 Dec ~10:17 CT) — ROUTINE, ALL GREEN
-# Hub LIVE (pub 141, cbf5ef51f). main 3ed3edefa (10398), laptop 7495719a7 (10425).
-# TL backlog ALL DONE or BLOCKED. Awaiting Mr. E FPS decision (d vs mesh-merge).
+# WORK_PLAN.md — SV-177 e1 (11 Dec ~17:50 CT) — HUB SHOP COUNTER OVERRIDE SHIPPED
+# Hub LIVE (pub 144, 82e9994e0). main 3527bfcff (10431), laptop a0a4b11fb (10456).
+# Fleet in final-days verification pass. Latest state + handoff: see the most
+# recent "FOR THE TEAM LEAD + NEXT SUPERVISOR" block at the bottom of this file.
+# Older "FOR THE SUPERVISOR"/"FOR THE TEAM LEAD" blocks below are history, not
+# current direction. Commit messages carry the per-cycle detail; this file's
+# bottom block is the authoritative handoff pointer.
 
 
 ## FOR THE SUPERVISOR (TL-165 handoff — 11 Dec ~10:17 CT)

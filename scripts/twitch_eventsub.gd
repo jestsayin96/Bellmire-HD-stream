@@ -113,6 +113,7 @@ func setup(t: Node) -> void:
     town = t
     process_mode = Node.PROCESS_MODE_ALWAYS     # sockets keep alive while the game is paused
     _load_cfg()
+    _load_summon_cooldown()
     if town and town.get("chat") != null:
         var c: Object = town.get("chat")
         if c.has_signal("twitch_reply") and not c.is_connected("twitch_reply", _on_twitch_reply):
@@ -1222,13 +1223,25 @@ func _roll_law(nm: String, tier: String, law: Dictionary) -> Dictionary:
 ## personal bonuses at tier 3+. Anonymous cheers still fire the town-wide part
 ## (uid == "" means no personal bonus). All tiers include the lower ones.
 
+## SV-180-F-A: thresholds bumped to match Mr E's dashboard power-up prices.
+## Raw channel.cheer dispatches follow the same thresholds; cheering below
+## tier 0 (250 bits) no longer fires Town Heal silently - see the guard at the
+## top of _do_bits_tier.
 const BIT_TIERS := [
-    {"min": 1,    "name": "Town Heal"},
-    {"min": 50,   "name": "Blessed Supplies"},
-    {"min": 150,  "name": "Fortune's Favour"},
-    {"min": 500,  "name": "Festival of Plenty"},
-    {"min": 1000, "name": "Summon the Host"},
+    {"min":  250, "name": "Town Heal"},
+    {"min":  500, "name": "Blessed Supplies"},
+    {"min": 1000, "name": "Fortune's Favour"},
+    {"min": 2500, "name": "Festival of Plenty"},
+    {"min": 7500, "name": "Summon the Host"},
 ]
+
+## SV-180-F-A: Summon the Host is a 14-day global cooldown. A second cheer
+## within that window degrades to tier 3 (Festival of Plenty) and announces
+## that Jestiny is still slumbering. Persisted to user:// so the cooldown
+## survives Godot restarts.
+const SUMMON_COOLDOWN_FILE := "user://summon_cooldown.json"
+const SUMMON_COOLDOWN_SECS := 1_209_600.0   # 14 days
+var _last_summon_at: float = 0.0
 
 ## Which tier index (0-4) does this cheer land in?
 static func bits_tier(bits: int) -> int:
@@ -1250,6 +1263,10 @@ static func _buyer_name(buyer: String, hero: String) -> String:
 
 func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
     if town == null:
+        return
+    # SV-180-F-A: below the tier-0 threshold, nothing fires. Keeps raw
+    # channel.cheer dispatches at parity with the dashboard power-up prices.
+    if bits < int(BIT_TIERS[0]["min"]):
         return
     var tier := bits_tier(bits)
     var r = town.get("roster") if town else null
@@ -1341,7 +1358,18 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
     if tier < 4:
         return
 
-    # ---- Tier 4 (1000+): Summon the Host
+    # ---- Tier 4 (7500+): Summon the Host
+    # SV-180-F-A: 14-day global cooldown. When active, the Festival we just
+    # fired IS the degraded answer - announce that Jestiny is still slumbering
+    # and return before the raid trigger + buyer boon.
+    var now := float(Time.get_unix_time_from_system())
+    if _last_summon_at > 0.0 and now - _last_summon_at < SUMMON_COOLDOWN_SECS:
+        _feed_line("Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
+        if buyer != "":
+            _on_twitch_reply(buyer, "Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
+        return
+    _last_summon_at = now
+    _save_summon_cooldown()
     # trigger a raid immediately
     var raids_node = town.get("raids") if town else null
     if raids_node and raids_node.has_method("raid"):
@@ -1386,6 +1414,32 @@ func _random_brew_key() -> String:
     if valid.is_empty():
         return "mending"
     return String(valid[randi() % valid.size()])
+
+## SV-180-F-A: Summon-cooldown state. Persisted so the 14-day gate survives
+## Godot restarts. Read once at setup(); written whenever tier 4 actually fires.
+func _load_summon_cooldown() -> void:
+    if not FileAccess.file_exists(SUMMON_COOLDOWN_FILE):
+        _last_summon_at = 0.0
+        return
+    var f := FileAccess.open(SUMMON_COOLDOWN_FILE, FileAccess.READ)
+    if f == null:
+        _last_summon_at = 0.0
+        return
+    var text := f.get_as_text()
+    f.close()
+    var j = JSON.parse_string(text)
+    if typeof(j) == TYPE_DICTIONARY:
+        _last_summon_at = float((j as Dictionary).get("last_at", 0.0))
+    else:
+        _last_summon_at = 0.0
+
+func _save_summon_cooldown() -> void:
+    var f := FileAccess.open(SUMMON_COOLDOWN_FILE, FileAccess.WRITE)
+    if f == null:
+        _say_log("TWITCH_EVENTSUB summon cooldown save failed (open)")
+        return
+    f.store_string(JSON.stringify({"last_at": _last_summon_at}))
+    f.close()
 
 func _create_timer(secs: float, cb: Callable) -> void:
     var t := Timer.new()

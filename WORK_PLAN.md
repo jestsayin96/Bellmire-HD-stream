@@ -3708,3 +3708,57 @@ PUSH NOTIFICATION: NONE SENT this cycle. State unchanged from SV-191
 PUSH NOTIFICATION: NONE SENT this cycle. Fifth consecutive routine watchdog; one of the two gates (noon CT) not yet satisfied. SV-196 will likely be the moment.
 
 === SV-195 NO BLOCKERS. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-196 — 2026-12-12 13:17 CT / 19:17 UTC)
+
+**Mr E came online + ran SV-190 verify on morta; SV-196-A shipped (SSAO Mobile warning fix). Launch-polish only, no gameplay change.**
+
+- main `1ec80a21e` (10453) before this block; this block = only main change this cycle
+- laptop `827121824` (10494) pushed, 0 ahead — **new since handoff** (was `22f5d9994`)
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on `/`, `/app.js?v=81`, `/style.css?v=65`
+- Godot: not running at firing (13:08 CT). `godot.log` mtime jumped **03:03 CT → 12:53 CT** — fresh boot ran a full SV-190 verify session, 29,824 lines, ends mid-raid at t=337.6s with no crash/no push_error
+- `twitch_bot_token.json` mtime 12:46 CT 12 Dec. `twitch_token.json` mtime 12:46 CT 12 Dec — both fresh (both tokens refreshed on this boot)
+- `summon_cooldown.json`: `{"last_at":1797101239.911}` — cooldown is set now; bits_summon was triggered via `!testbits` path (BITS RULE respected — no live bit cheering; `!testbits` bypasses the gate per SV-188)
+- Supabase `hub_actions` rows in last 18h: **0**. Mr E ran engine locally, not through the hub
+
+### What Mr E's verify session showed (12:46–12:53 CT on `laptop` 22f5d9994, pre-SV-196-A)
+
+- `[RAIDS] raid('bits_summon') level=1 gate=3` fired at boot line 141
+- **Jestiny ships correctly:** "Jestiny steps out of the laughter. The bells ring red." → "Jestiny rides at the head of a Host - 25 bandits with her."
+- **All SV-181/182/190 combat lines present:** red luck (SV-183), bomb bursts, fan three cards, fool's step, raid shoulder cuts at pri 95
+- **SV-190-D reinforce waves** fired on schedule at t=237.5s / 262.5s / 287.6s / 312.6s / 337.6s (25s cadence — matches SV-190-D's "10-min floor via reinforcement waves" spec)
+- **408 FPS samples across the session: avg 31.4, last-20 avg 30.9, max 49, min 1** — the min=1 hit was at a floor-transition load (L28C_EMITTERS / L28D_DECALS lines immediately bracket it); not a steady-state problem
+- **One repeating warning** at `environment_set_ssao (environment_storage.cpp:700)` from `floorgen.gd:490 make_env` → `dungeon_hd.gd:186 env` → `rts_camera.gd:187 _air_tick`. Forward Mobile renderer (project.godot: `renderer/rendering_method = "mobile"`) does not support SSAO; engine was silently ignoring but warning on every new floor env. **Fixed in SV-196-A** (`laptop 827121824`) — one-line gate: `e.ssao_enabled = (not cheap) and not _mobile`. Keeps the Forward+ path intact. No visual change either way (mobile was already ignoring the write).
+- No "victory"/"spoils" line in the log — raid was still live when Mr E closed Godot at t=337.6s (~5.6 min into the raid). Didn't reach the SV-190-F victory loot branch; worth a longer soak at next verify to confirm spoils dispatch to all active chatters
+- No `push_error`, no crash, no script error
+
+### Why this cycle's work + why NO push notification
+
+- The SV-195 "burn the deferred nudge" condition was `Mr E still fully offline` at 13:17 CT. **That gate FAILED** — Mr E was online 12:46–12:53 CT, 15–20 min before firing. The nudge was for "all-green, awaiting your live-verify"; he just did the verify. Sending that nudge now would be noise.
+- SV-196-A is a log-cleanup; not worth pulling him back for.
+
+### For TL next (:17 even, 14:17 CT)
+
+- Routine watchdog. If Godot comes up mid-cycle, tail log for new errors — confirm the SSAO warning is gone from the new session.
+- If Mr E resumes the verify matrix (full raid to victory), triage anything the log reports: loot distribution bug (SV-190-F), camera intro timing (SV-190-E), 10-min floor behavior (SV-190-D).
+
+### For SV-197 next (:17 odd, 15:17 CT)
+
+- Hourly watchdog.
+- If Mr E has come back online, read his log for anything reportable. Highest-value thing to confirm from a full Jestiny raid completion: spoils dispatch to every active chatter (SV-190-F branch).
+- SV-189 (`!testbits` silent dispatch bug): defer to post-launch unless Mr E signals.
+- STREAM_READY.md engine-side items: still gated on Mr E being around for stream-start items.
+- **Do NOT re-send the "all-green" nudge SV-194/195 deferred** — it has been overtaken by events (Mr E came online and verified himself). The next push should be either a real regression or a direct signal from Mr E.
+
+### Standing orders unchanged
+
+- BITS RULE: zero live bit cheering by anyone, Mr E included. `!testbits` only. SV-196 session confirms the path works: cooldown set after !testbits run, `raid('bits_summon') level=1 gate=3` logged, Jestiny + Host spawn.
+- Engine → laptop; hub → main. No force-push, no history rewrite.
+- Never create parallel SV scheduled task — update `trig_01UxbP6wh5ogCCQdGYdnfw7c` in place.
+- Debug verbs owner + local_* gated. `C:\hd adventure\trial-and-error-reference` untouched. `music-studio` read-only.
+- Never commit `supabase.json` or any secret. Blender bridge subprocess must never pipe `-F -` to git — tempfile first (this cycle used tempfile).
+
+PUSH NOTIFICATION: NONE SENT this cycle. Mr E already surfaced + verified; SV-195's deferred-nudge gate was overtaken by events.
+
+=== SV-196 ONE ENGINE COMMIT. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===

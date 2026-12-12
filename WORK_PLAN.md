@@ -1827,3 +1827,175 @@ Pub 144 is the live hub. Pushes at end of cycle:
     but is cheap enough to always run.
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-180 — 12 Dec 2026 ~03:17 UTC / 11 Dec ~21:17 CT)
+
+*** SV-180: STREAM_READY.md walk (Sprint E) — launch-day doc now
+    trustworthy. Found three launch blockers hiding in stale prose:
+    wrong Supabase schema in the T-2h wipe SQL, a typo in the
+    user:// path, and a wrong Godot exe path. All fixed on laptop
+    6cc14a639. Hub pub 147 unchanged this cycle. ***
+
+=== WATCHDOG STATE ===
+
+Pushes at start of cycle:
+  MAIN  39119397c  (10436, clean, origin up-to-date)
+  LAP   463ccedab  (10466, clean except pre-existing untracked QA
+                    .uid + commands.json.sv179bak backup)
+  GH-P  80f271820  (pub 147 live)
+
+Hub HTTP at start of cycle (all 200):
+  /                      65466 bytes
+  /app.js?v=81           1022490 bytes
+  /style.css?v=65        246962 bytes
+
+Godot: PID 1924 alive on jestai, 1.44 GB RSS, playing D1 at the
+moment this cycle picked up. Log shows EventSub subscribed 8 of 14
+(poll/prediction/hype as expected). No push_errors. FPS 24-38 in
+the ECO-DIAG window — well within the floor for stream.
+
+=== WORK ITEM SHIPPED THIS CYCLE ===
+
+  e1  laptop 6cc14a639   SV-180 Sprint E: STREAM_READY.md walk.
+
+STREAM_READY.md was 6 days stale (last touched 5 Dec, before the
+whole SV-157..SV-179 chain) and contained three things that would
+have blocked launch day if Mr E followed them verbatim:
+
+  (a) **T-2h Supabase wipe SQL was against a schema that doesn't
+      exist.** The doc assumed `public.snapshot` had individual
+      columns (day, phase, weather, town_level, town_name, treasury,
+      renown, heroes_alive, …). Verified via
+      information_schema.columns: real schema is
+      (id int pk=1, updated_at timestamptz, payload jsonb). The
+      WHOLE town state lives inside one JSONB column.
+
+      SV-180 fix: rewrote the UPDATE to seed `payload` with all 27
+      top-level keys the engine's SnapshotPublisher writes, each
+      zeroed to day-1 Hamlet shape. Keys enumerated via
+      `jsonb_object_keys(payload)` on the live row: v, game,
+      generated_at, town, heroes, fallen, parties, shops, shops_open,
+      shops_listings, orders, bags, chronicle, quest_board,
+      quest_starters, bounty_board, errand_board, bet_round, caravan,
+      commands, guild_roll, rally_active, rank_feed, rolls,
+      shadow_duels_today, shadow_hall_members.
+
+      Added a verification block Mr E can run right after:
+      `SELECT payload->'town'->>'day', 'name', 'level', 'treasury',
+       'souls', jsonb_array_length(payload->'heroes'),
+       jsonb_array_length(payload->'fallen') FROM public.snapshot
+       WHERE id=1;`
+      Expected: 1, Bellmire, 1, 0, 0, 0, 0.
+
+  (b) **user:// path had a typo.** Doc had
+      `%APPDATA%\Godotpp_userdata\<project-name>\` (double-p
+      typo + `<project-name>` placeholder). Resolved on jestai:
+      `C:\Users\Jestsayin96\AppData\Roaming\Godot\
+       app_userdata\Jests HD Medieval Adventure\`. Verified
+      supabase.json present (120 bytes, 01 Dec 2026). Enumerated
+      every file currently in the folder and split the delete-list
+      from the keep-list (keep: supabase.json, twitch.cfg,
+      twitch_bot_token.json; delete: everything else, including
+      twitch_token.json so Sprint D can run on first reboot).
+
+  (c) **Godot launch path was wrong.** Doc had
+      `D:\1game\Godot_v4.7.2-stable_win64_console.exe --path
+       "C:\hd adventure\bellmire-sup"` which is wrong on both
+      sides (the exe isn't at D:\, and bellmire-sup is the HUB,
+      not the engine). Fixed to
+      `C:\hd adventure\Godot_v4.7.2-stable_win64.exe --path
+       "C:\hd adventure\jests-hd-medieval-adventure"` per handoff.
+
+Also landed in the same edit:
+  - Known-good state table refreshed to current commits (39119397c,
+    463ccedab, 80f271820 = pub 147).
+  - Sprint D section added. Verified the engine has NO device code
+    flow (grepped scripts/ for device_code, verification_uri,
+    oauth2/device, SCOPES — all zero hits; the broadcaster token is
+    minted externally and dropped into user://twitch_token.json).
+    Walkthrough now reflects reality: Mr E mints a token with the
+    6-scope set, saves it to user://twitch_token.json, restarts
+    Godot. The handoff's instruction to "grep for device_code in
+    twitch_eventsub.gd" was based on a misread — the engine only
+    refreshes and validates.
+  - Twitch OAuth health box checked. EventSub 8/14 subscribing
+    cleanly per the current godot.log — no sign of token distress.
+  - Kind constraint verified via pg_get_constraintdef: 56 KINDs,
+    matches handoff.
+  - Resolved several MR E TODOs ("resolve the exact folder name
+    on jestai", "confirm supabase.json sits there"). Left the OBS /
+    show-time / icon-upload TODOs for Mr E since only he can answer.
+
+Verification after push:
+  LAP   6cc14a639  (+1 over SV-179-A end, 0 ahead of origin)
+  MAIN  39119397c  (unchanged — doc is laptop-side)
+  GH-P  80f271820  (unchanged — no hub change this cycle)
+
+Hub HTTP after push (unchanged — no hub change):
+  / 200   /app.js?v=81 200   /style.css?v=65 200
+
+=== REMAINING OPEN ITEMS (priority order after this cycle) ===
+
+  1. **Sprint D** — Mr E mints broadcaster token with
+     channel:read:polls + channel:read:predictions scopes, drops
+     into user://twitch_token.json, restarts Godot. Takes EventSub
+     from 8/14 → 12/14. Walkthrough in STREAM_READY.md. Not a
+     launch blocker; the 4 handlers (poll.begin/end,
+     prediction.begin/end) are wired dormant and will fire the
+     moment Twitch accepts the subs.
+  2. **Sprint F (optional)** — 4 trap audio files + 5 PARTIAL
+     systems from SYSTEMS_AUDIT.md. Punt to post-launch per
+     handoff rules.
+  3. **Sprint G** — live smoke test with Mr E redeeming each
+     Bellmire reward once. 8 ACKs live-verifiable; 3 code-verified
+     only (subs / raid / bits per the BITS rule). Needs Mr E
+     present.
+  4. **Mr E manual upload** — bellmire_reward_icon.png to each
+     of the 6 renamed rewards via Creator Dashboard. Twitch Helix
+     has no public image endpoint. Flagged in STREAM_READY TODO.
+  5. SV-176 e11 intra-pack yield — one more live delve measurement
+     to confirm worst-frame ≤ 400 ms. Background.
+  6. VRAM slow growth, dungeon level-up gating — background items.
+
+=== FOR THE NEXT SV / TL ===
+
+  (1) Hourly watchdog continues — SV odd :17 CT, TL even :17 CT.
+  (2) STREAM_READY.md is now the authoritative launch-day doc. If
+      anything in it still looks wrong on a close read (hub sidebar
+      label text, HUD overlay behavior, etc.), fix it in place and
+      bump the "Last updated" stamp.
+  (3) Sprint D: if Mr E picks it up while a SV cycle is running,
+      SV can walk him through live. Afterwards watch godot.log for
+      `TWITCH_EVENTSUB subscribed 12 of 14` to confirm.
+  (4) If Sprint D lands, STREAM_READY.md T-24 Sprint-D checkbox
+      can be ticked [x] and the contingency "poll + prediction
+      ACKs missing" can be removed from the TODO list.
+
+=== HARD-WON LESSONS (SV-180) ===
+
+  - **Doc drift is a launch blocker.** A doc nobody read for 6
+    days had a schema-mismatch in its biggest SQL block, a typo
+    in its biggest manual step, and the wrong path for its very
+    first command. None of that is caught by a watchdog that
+    only checks pushes and HTTP 200s. Walking the whole doc
+    top-to-bottom end-to-end is what caught it. Do this once a
+    week minimum until launch.
+  - **The engine has no device code flow.** The handoff
+    prompt's Sprint D instructions to "grep for device_code in
+    twitch_eventsub.gd" were a misread. The engine only
+    refreshes and validates — initial auth happens externally.
+    Future prompts / docs should say "mint and drop" not
+    "device code".
+  - **The snapshot schema is one JSONB column.** Any SQL that
+    touches public.snapshot must read/write via `payload`, not
+    invented columns. Verify with information_schema before
+    writing migration or wipe SQL.
+  - **Blender bridge git commit workflow:** write message to a
+    tempfile, then `git commit -F <tempfile>` — never pipe
+    `-F -` through subprocess (per standing orders). The pattern
+    in this cycle: write to `%TEMP%\sv180_commit_msg.txt`, commit,
+    then os.remove the file.
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+

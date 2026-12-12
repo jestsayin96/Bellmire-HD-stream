@@ -20,6 +20,29 @@ const SHOTS := {
     "hard_cut": {"min": 4.0, "max": 7.0},          # a death: cut, hold, go
     "breath": {"min": 4.0, "max": 7.0},            # L73: the quiet after a death or a beat that resolved
 }
+
+## SV-181-B: Twitch-event cuts. Each named cut has its own hold window and a
+## priority, same as a story in the main board. Pushed by add_cut(pos_key)
+## from twitch_eventsub.gd; becomes a candidate alongside the in-game
+## stories in _best() and the normal scoring picks it like any other shot.
+## The cuts fade after EXT_CUT_TTL so a stale Twitch event never lingers.
+const TWITCH_CUTS := {
+    "follow_welcome":    {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -38.0},
+    "guild_roll":        {"min":  6.0, "max": 10.0, "pri": 65.0, "dist": 24.0, "pitch": -40.0},
+    "inn_crowd":         {"min":  6.0, "max": 10.0, "pri": 65.0, "dist": 22.0, "pitch": -38.0},
+    "raid_arrive":       {"min":  8.0, "max": 12.0, "pri": 85.0, "dist": 28.0, "pitch": -42.0},
+    "cheer_well":        {"min":  4.0, "max":  6.0, "pri": 50.0, "dist": 18.0, "pitch": -38.0},
+    "cheer_supplies":    {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
+    "cheer_forge":       {"min":  5.0, "max":  8.0, "pri": 60.0, "dist": 20.0, "pitch": -40.0},
+    "cheer_festival":    {"min":  6.0, "max": 10.0, "pri": 75.0, "dist": 26.0, "pitch": -42.0},
+    "cheer_summon":      {"min": 10.0, "max": 15.0, "pri": 95.0, "dist": 32.0, "pitch": -44.0},
+    "poll_square":       {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
+    "prediction_oracle": {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
+    "challenge_board":   {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
+    "roll_d20":          {"min":  4.0, "max":  6.0, "pri": 50.0, "dist": 18.0, "pitch": -40.0},
+}
+const EXT_CUT_TTL := 15.0
+var _ext_cuts: Array = []
 ## L73 SHOT LANGUAGE (sits on _pace - no second knob): establish -> tighten -> hold -> breathe
 const ESTABLISH_K := 1.7        # a delve's first look opens this much wider than its follow distance ...
 const ESTABLISH_PITCH := -44.0  # ... and lower, then settles in (ease, T seconds)
@@ -270,7 +293,34 @@ func _process(delta: float) -> void:
 
 ## ---- L64.2/.3 helpers
 func _pm(s: Dictionary) -> Dictionary:
-    return SHOTS.get(String(s.get("shot", "")), {"min": HOLD_MIN, "max": HOLD_MAX})
+    var sk := String(s.get("shot", ""))
+    if SHOTS.has(sk):
+        return SHOTS[sk]
+    if TWITCH_CUTS.has(sk):                        # SV-181-B: honour Twitch-cut hold windows
+        return TWITCH_CUTS[sk]
+    return {"min": HOLD_MIN, "max": HOLD_MAX}
+
+## SV-181-B: queue a Twitch-event cut. Called from twitch_eventsub.gd on
+## each wired Twitch event (follow, sub, cheer, poll begin, prediction
+## begin, community challenge begin, roll redemption). The cut becomes a
+## candidate in the next _best() pass with the TWITCH_CUTS entry's pri /
+## min / max; if the scoring picks it, the camera cuts there. Unused cuts
+## fade after EXT_CUT_TTL so a stale click never lingers.
+func add_cut(key: String, pos: Vector3, note: String = "") -> void:
+    if not TWITCH_CUTS.has(key):
+        print("DIRECTOR add_cut: unknown key '%s' - ignored" % key)
+        return
+    var spec: Dictionary = TWITCH_CUTS[key]
+    _ext_cuts.append({
+        "key":        "tw_%s_%d" % [key, int(_clock)],
+        "shot":       key,
+        "pri":        float(spec.get("pri", 50.0)),
+        "pos":        pos,
+        "dist":       float(spec.get("dist", 22.0)),
+        "pitch":      float(spec.get("pitch", -40.0)),
+        "note":       note if note != "" else "twitch:" + key,
+        "expires_at": _clock + EXT_CUT_TTL,
+    })
 
 func _hold_min(s: Dictionary) -> float:
     return float(_pm(s)["min"]) * _pace
@@ -643,6 +693,17 @@ func _tour_pick(avoid: String = "") -> Dictionary:
 func _best(avoid: String = "") -> Dictionary:
     _held_now = lane_held()
     var c: Array = []
+    # SV-181-B: Twitch-event cuts arrive via add_cut(). Drop any that have
+    # aged past EXT_CUT_TTL, then add every live one as a candidate. Each
+    # already carries its shot name, pri, pos, dist, pitch and note.
+    if not _ext_cuts.is_empty():
+        var kept: Array = []
+        for x in _ext_cuts:
+            if _clock < float(x.get("expires_at", 0.0)):
+                kept.append(x)
+        _ext_cuts = kept
+        for x in _ext_cuts:
+            c.append(x)
     # 1. a raid on Bellmire
     var rd = town.get("raids")
     if rd and bool(rd.get("_live")):

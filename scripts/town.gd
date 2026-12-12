@@ -407,6 +407,39 @@ var viewer_rolls: Array = []
 ## in sync via _mirror_laws_to_town(); snapshot_pub publishes it as
 ## `laws_in_effect` for the hub.
 var viewer_laws: Array = []
+## SV-181-B: the AutoDirector lives under RtsCamera; twitch_eventsub.gd looks
+## it up through director() to call its add_cut(). Cached once found.
+var _director_cache: Node = null
+
+func director() -> Node:
+    if _director_cache != null and is_instance_valid(_director_cache):
+        return _director_cache
+    _director_cache = find_child("AutoDirector", true, false)
+    return _director_cache
+
+## SV-181-B: pose lookup for the AutoDirector's Twitch-event cuts. Each key
+## maps to an existing town landmark; unknown keys fall back to the market
+## square (always set). twitch_eventsub.gd calls this via town.call so it
+## works from any autoload context.
+func director_pos(key: String) -> Vector3:
+    match key:
+        "gate", "town_gates":
+            return call("_gate", -1.0) if has_method("_gate") else _market_pos
+        "scar", "scar_mouth":
+            if typeof(_scar_info) == TYPE_DICTIONARY and (_scar_info as Dictionary).has("mouth"):
+                return (_scar_info as Dictionary)["mouth"]
+            return _market_pos
+        "inn":
+            return tavern_at if tavern_at != Vector3.INF else _market_pos
+        "well":
+            return _well_at if _well_at != Vector3.ZERO else _market_pos
+        "forge", "smithy":
+            return _smithy_pos if _smithy_pos != Vector3.ZERO else _market_pos
+        _:
+            # square / town_square / guild_hall / quest_board / oracle /
+            # dice_table and anything else: default to the market square.
+            return _market_pos
+
 const FEED_TAG_MAX := 256
 # D20b: civic moods the townsfolk read. A raid clears the streets - ordinary
 # folk flee indoors (is_raid_on reads raids._live); a festival gathers them in

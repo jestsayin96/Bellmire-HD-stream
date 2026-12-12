@@ -626,6 +626,48 @@ static func bits_seconds(bits: int) -> float:
         return 20.0
     return 15.0
 
+## SV-181-B: push a Twitch-event cut to the AutoDirector. Resolves the
+## director lazily via town.director() and the position via town.director_pos
+## (both no-op silently if the lookups aren't wired - handler side never
+## cares whether the director exists).
+func _push_cut(cut_key: String, pos_key: String) -> void:
+    if cut_key == "" or town == null:
+        return
+    var dir: Node = null
+    if town.has_method("director"):
+        dir = town.call("director")
+    if dir == null or not dir.has_method("add_cut"):
+        return
+    var pos: Vector3 = Vector3.ZERO
+    if town.has_method("director_pos"):
+        pos = town.call("director_pos", pos_key)
+    dir.call("add_cut", cut_key, pos)
+
+## SV-181-B: map a bit tier to its director cut key. Thresholds follow the
+## SV-180-F-A BIT_TIERS constant. Below tier 0 fires no cut.
+func _cheer_cut_key(bits: int) -> String:
+    var t := bits_tier(bits)
+    if bits < int(BIT_TIERS[0]["min"]):
+        return ""
+    match t:
+        4: return "cheer_summon"
+        3: return "cheer_festival"
+        2: return "cheer_forge"
+        1: return "cheer_supplies"
+        _: return "cheer_well"
+
+## SV-181-B: the scene location each tier should cut to.
+func _cheer_cut_pos(bits: int) -> String:
+    var t := bits_tier(bits)
+    if bits < int(BIT_TIERS[0]["min"]):
+        return ""
+    match t:
+        4: return "scar_mouth"
+        3: return "square"
+        2: return "forge"
+        1: return "square"
+        _: return "well"
+
 func handle_event(kind: String, e: Dictionary) -> void:
     var uid := String(e.get("user_id", "")) if e.get("user_id") != null else ""
     var who := String(e.get("user_name", "")) if e.get("user_name") != null else ""
@@ -636,10 +678,12 @@ func handle_event(kind: String, e: Dictionary) -> void:
             if bool(e.get("is_anonymous", false)) or uid == "":
                 _feed_line("A stranger tosses %d bits into Bellmire's well." % bits)
                 _do_bits_tier("", bits)
+                _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))     # SV-181-B
                 return
             _feed_line("%s cheers %d bits for Bellmire!" % [who, bits])
             _spot(uid, "bits", bits_seconds(bits), "cheered %d bits" % bits)
             _do_bits_tier(uid, bits, who)
+            _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))         # SV-181-B
             Sfx.play("twitch_cheer")        # D-SV165
         "channel.custom_power_up_redemption.add":
             # a bought Power-up: its bit cost drives the same town-wide tier as a cheer
@@ -649,10 +693,12 @@ func handle_event(kind: String, e: Dictionary) -> void:
             if uid == "":
                 _feed_line("A stranger spends %d bits on %s for Bellmire." % [pbits, ptitle])
                 _do_bits_tier("", pbits)
+                _push_cut(_cheer_cut_key(pbits), _cheer_cut_pos(pbits))   # SV-181-B
                 return
             _feed_line("%s redeems %s (%d bits) for Bellmire!" % [who, ptitle, pbits])
             _spot(uid, "bits", bits_seconds(pbits), "redeemed %s" % ptitle)
             _do_bits_tier(uid, pbits, who)
+            _push_cut(_cheer_cut_key(pbits), _cheer_cut_pos(pbits))       # SV-181-B
             Sfx.play("twitch_cheer")        # D-SV165: Power-up buy uses bit tier audio
         "channel.subscribe":
             if bool(e.get("is_gift", false)):
@@ -660,6 +706,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 return
             _feed_line("%s joins the guild of Bellmire!" % who)
             _spot(uid, "subs", 30.0, "subscribed")
+            _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":
                 _on_twitch_reply(login, "welcome to Bellmire's guild hall - your hero's name goes on the roll. Type !enlist to raise one.")
@@ -667,6 +714,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
             _spot(uid, "subs", 30.0, "resubscribed - %d months" % months)
+            _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":
                 _on_twitch_reply(login, "the town remembers you, %d months strong - a tankard on the house at the Weary Lantern." % months)
@@ -674,14 +722,17 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var n := int(e.get("total", 1))
             if bool(e.get("is_anonymous", false)) or uid == "":
                 _feed_line("A hooded stranger gifts %d guild places." % n)
+                _push_cut("inn_crowd", "inn")                             # SV-181-B
                 return
             _feed_line("%s gifts %d guild place%s!" % [who, n, "" if n == 1 else "s"])
             _spot(uid, "subs", 30.0, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
+            _push_cut("inn_crowd", "inn")                                 # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             if login != "":
                 announce("@%s gifts %d guild place%s - the inn fills tonight." % [login, n, "" if n == 1 else "s"])
         "channel.follow":
             _feed_line("%s now follows the banner of Bellmire." % who)
+            _push_cut("follow_welcome", "gate")                           # SV-181-B
             Sfx.play("twitch_follow")       # D-SV165
             if login != "":
                 _on_twitch_reply(login, "the banner of Bellmire welcomes you - type !enlist to raise a hero.")
@@ -700,6 +751,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 if login != "":
                     var _kind_word: String = {"build": "raised the smithy", "event": "called a festival", "law": "pushed a law"}.get(String(_roll_row.get("kind", "")), "rolled for Bellmire")
                     _on_twitch_reply(login, "your d20 for Bellmire: rolled %d to %s - %s" % [int(_roll_row.get("n", 0)), _kind_word, String(_roll_row.get("result", ""))])
+                _push_cut("roll_d20", "square")                           # SV-181-B
                 _settle(String(e.get("id", "")), rid, true)
                 return
             if not _has_hero(uid):
@@ -721,6 +773,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var from_name := String(e.get("from_broadcaster_user_name", from_login))
             var viewers := int(e.get("viewers", 0))
             _feed_line("%s raids Bellmire with %d viewer%s!" % [from_name, viewers, "" if viewers == 1 else "s"])
+            _push_cut("raid_arrive", "gate")                              # SV-181-B
             if from_login != "":
                 announce("the gates swing open for @%s's raid - welcome to Bellmire, all of you." % from_login)
         "channel.hype_train.begin":
@@ -737,6 +790,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             # SV-178-B5: poll begin broadcast. Needs channel:read:polls.
             var p_title := String(e.get("title", "a vote"))
             _feed_line("The town votes: %s" % p_title)
+            _push_cut("poll_square", "square")                            # SV-181-B
             announce("the town votes: %s - type your pick in chat." % p_title)
         "channel.poll.end":
             # SV-179-E: three distinct end-states - no votes / tie / clear winner.
@@ -785,6 +839,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             # SV-178-B6: prediction begin broadcast. Needs channel:read:predictions.
             var pr_title := String(e.get("title", "a prediction"))
             _feed_line("The town predicts: %s" % pr_title)
+            _push_cut("prediction_oracle", "square")                      # SV-181-B
             announce("the town predicts: %s - lock in with channel points." % pr_title)
         "channel.prediction.end":
             # SV-179-E: three distinct end-states - no bets / canceled or
@@ -821,6 +876,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             # for follower / sub / bit / any goal type Twitch supports.
             var g_title := String(e.get("description", "a new challenge"))
             _feed_line("The town takes up a challenge: %s" % g_title)
+            _push_cut("challenge_board", "quest_board")                   # SV-181-B
             announce("the town takes up a challenge - %s. Lend a hand if you can." % g_title)
         "channel.goal.end":
             var ge_title := String(e.get("description", "the challenge"))

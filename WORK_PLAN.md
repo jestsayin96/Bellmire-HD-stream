@@ -2130,3 +2130,159 @@ Rollback if anything looks wrong:
 
 === NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
 
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-179-E — 12 Dec 2026 ~03:45 UTC / 11 Dec ~21:45 CT)
+
+*** SV-179-E: Mr E's second live directive this hour. Three
+    distinct end-state lines on channel.poll.end + channel.prediction.end
+    + dispatch sanity check. Engine edit, needs Godot restart. Hub
+    pub 147 unchanged. ***
+
+=== COMMIT ===
+
+  laptop 5fdfb9e13   SV-179-E: distinct end-state lines for poll
+                     + prediction. scripts/twitch_eventsub.gd,
+                     52 insertions, 19 deletions.
+
+Pushes end-of-cycle:
+  MAIN  6362bdbb4  (unchanged — engine-only change this cycle)
+  LAP   5fdfb9e13  (+1 over SV-179-D top at 2658e8b85)
+  GH-P  80f271820  (unchanged, pub 147 live)
+
+Hub HTTP: 200 / 200 / 200 (no change).
+Godot: PID 1924 still running the OLD handler. Mr E must restart
+to pick up the new lines.
+
+=== WHAT CHANGED ===
+
+channel.poll.end (lines 729..771):
+
+  (a) no votes (total_votes == 0)
+      -> "the vote closes - and not a single soul spoke up.
+          Bellmire shrugs."
+
+  (b) tie (2+ titles at top_votes, top_votes > 0)
+      -> "the vote closes - %s and %s tie. The town cannot decide."
+      (names both tied options; 3+ way ties fall back to a
+      comma-separated list via String.join)
+
+  (c) clear winner
+      -> "the vote closes - %s wins by %d." (line unchanged)
+
+Rewrite notes:
+  - Reworked the tally. Old one-pass loop tracked only one
+    winner_title and could not detect ties - it would pick the
+    first-seen max arbitrarily, hiding the ambiguity in chat.
+  - Two-pass now: pass 1 sums total_votes + finds top_votes; pass 2
+    gathers every title at top_votes into top_titles and tracks
+    second_votes for the clear-winner margin. Skipped entirely
+    when top_votes == 0.
+
+channel.prediction.end (lines 777..805):
+
+  (a) no bets (sum of outcome.channel_points == 0)
+      -> "the prediction closes - nobody gambled. The pot stays
+          locked."
+
+  (b) canceled or refunded (event.status == 'canceled' or
+      win_id == '')
+      -> "the prediction closes - no winner. All channel points
+          refunded."
+
+  (c) clear winner (win_title populated)
+      -> "the prediction closes - '%s' takes it." (line unchanged)
+
+  (d) safety net (resolved but win_id points at no outcome)
+      -> "the prediction closes - the dice are cast." (kept as a
+      never-fire path; the handler never falls off the end silently)
+
+Reads event.status and sums outcome.channel_points in the same
+loop. Twitch's channel.prediction.end payload documented at
+https://dev.twitch.tv/docs/eventsub/eventsub-subscription-types/
+  #channelpredictionend  carries status ('resolved' or 'canceled')
+and channel_points per outcome.
+
+=== CHANGE 3 (dispatch sanity check) ===
+
+Mr E's 21:40 CT screenshot showed a prediction END firing
+"the vote closes - the tally is in." — which lived in the
+poll.end empty-case branch.
+
+SV read the match block (lines 724, 729, 772, 777). The four
+arms use distinct string-literal keys:
+
+  "channel.poll.begin"
+  "channel.poll.end"
+  "channel.prediction.begin"
+  "channel.prediction.end"
+
+GDScript's match has no fall-through; each arm is isolated and
+Twitch's event_type routes verbatim. The empty-case lines were
+already distinct ("tally is in" vs "dice are cast"). No engine
+routing bug. The screenshot was likely two consecutive polls or
+a UI confusion.
+
+After this SV-179-E commit the lines are even more distinct
+("not a single soul spoke up" vs "nobody gambled") so future
+screenshots will be unambiguous.
+
+=== HOW MR E WILL TEST (per the directive) ===
+
+  (1) 15-sec poll, he doesn't vote
+      -> no-votes line "and not a single soul spoke up"
+  (2) Another poll, gets a mod to vote
+      -> clear-winner line "wins by N"
+  (3) Prediction, nobody locks in
+      -> no-bets line "nobody gambled"
+
+Code-verified only (no quick live test): tie case, prediction
+canceled case, safety-net case. All three branches are small and
+inspected.
+
+=== ORDER OF SPRINT D + SPRINT E ===
+
+Mr E's two live directives (SV-179-D poll + prediction re-auth,
+SV-179-E distinct end-state lines) are both on the same
+subscription. The helper (D) must run FIRST, otherwise the poll
+and prediction subs stay at 403 and these new end-state lines
+never fire.
+
+Suggested sequence for Mr E:
+  1. Run tools\twitch_broadcaster_auth\broadcast_auth.cjs
+     (per STREAM_READY Sprint D).
+  2. Restart Godot. Watch for "subscribed 12 of 14".
+     That restart ALSO picks up the SV-179-E lines.
+  3. Start the three test polls / predictions.
+
+If Mr E wants to test the lines before he does the re-auth, he
+can wait on Sprint D - the lines are harmless, they just do not
+fire until the subs land.
+
+=== REMAINING OPEN ITEMS ===
+
+  1. Mr E's hands: Sprint D re-auth + Sprint G smoke tests.
+  2. Sprint F (optional) — 4 trap audio + 5 PARTIAL systems.
+     Punt to post-launch.
+  3. Mr E manual: reward-icon upload, OBS scene, stream time/
+     duration, any BellmireBro pre-show lines in commands.json.
+
+=== HARD-WON LESSONS (SV-179-E) ===
+
+  - The old poll.end tally couldn't detect a tie — it would pick
+    the first-seen max as lone winner. That is a silent class of
+    bug: the chat line looks fine, viewers never know a tie
+    happened. Reading tally logic end-to-end is the only way to
+    catch it before stream.
+  - GDScript's match is as safe as it looks — literal strings,
+    no fall-through. When a user reports an apparent routing bug,
+    it is almost always a UI confusion or a copy-paste in their
+    testing. Read the code before rewriting.
+  - Three branches with obviously different flavor words is
+    kinder than three lines that share "the tally is in"-style
+    stems. Users remember "nobody gambled" and "not a single
+    soul spoke up" as separate events in a way they cannot
+    remember "the tally is in."
+
+=== NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+

@@ -18,7 +18,9 @@ const SHOTS := {
     "follow": {"min": 8.0, "max": 18.0},           # tail a hero
     "shoulder": {"min": 6.0, "max": 16.0},         # over-the-shoulder on a fight, a lord, a raid
     "hard_cut": {"min": 4.0, "max": 7.0},          # a death: cut, hold, go
-    "breath": {"min": 4.0, "max": 7.0},            # L73: the quiet after a death or a beat that resolved
+    # SV-182-A: breath removed. After a death cut we go straight to the
+    # next-best candidate rather than easing back out - the 4-pane grid
+    # keeps a resting shot on screen so a quiet beat isn't needed here.
 }
 
 ## SV-181-B: Twitch-event cuts. Each named cut has its own hold window and a
@@ -27,7 +29,9 @@ const SHOTS := {
 ## stories in _best() and the normal scoring picks it like any other shot.
 ## The cuts fade after EXT_CUT_TTL so a stale Twitch event never lingers.
 const TWITCH_CUTS := {
-    "follow_welcome":    {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -38.0},
+    # SV-182-A: new followers are TOP TOP TOP. pri 110 keeps them above
+    # lord_* at 100; 60-120s hold so the welcome cut actually lands.
+    "follow_welcome":    {"min": 60.0, "max":120.0, "pri":110.0, "dist": 22.0, "pitch": -38.0},
     "guild_roll":        {"min":  6.0, "max": 10.0, "pri": 65.0, "dist": 24.0, "pitch": -40.0},
     "inn_crowd":         {"min":  6.0, "max": 10.0, "pri": 65.0, "dist": 22.0, "pitch": -38.0},
     "raid_arrive":       {"min":  8.0, "max": 12.0, "pri": 85.0, "dist": 28.0, "pitch": -42.0},
@@ -264,8 +268,8 @@ func _process(delta: float) -> void:
     elif String(best.get("shot", "")) == "hard_cut" and String(_cur.get("shot", "")) != "hard_cut":
         cut = true                              # L64.2: a death is a hard cut, at once
         why = "death"
-    elif String(_cur.get("shot", "")) in ["hard_cut", "breath"] and _held < _hold_min(_cur):
-        pass                                    # L73: hold on a death; let the quiet after it be quiet
+    elif String(_cur.get("shot", "")) == "hard_cut" and _held < _hold_min(_cur):
+        pass                                    # SV-182-A: hold on a death (breath removed - next-best takes over at _hold_min)
     elif _beat_open(_cur) and _held < _hold_max(_cur):
         pass                                    # L64.3: never cut inside a beat that has not resolved
     elif float(best["pri"]) >= cur_pri + 20.0 and _held >= minf(2.0, _hold_min(_cur)):
@@ -286,9 +290,9 @@ func _process(delta: float) -> void:
                 alt = _fallback_shot(String(_cur.get("key", "")))
             if not alt.is_empty():          # L34: nothing else to show - re-cut, never return
                 best = alt
-        if _beat_ended() and float(best["pri"]) < STORY_PRI:
-            best = _breath_shot()               # L73: a beat of quiet after a death or a resolved fight/lord
-            why = "breath"
+        # SV-182-A: breath_shot removed. The 4-pane grid keeps a resting
+        # shot of life on screen, so a quiet breath beat here is dead air
+        # instead of relief - the next-best candidate takes over directly.
         _cut(best, why)
 
 ## ---- L64.2/.3 helpers
@@ -472,10 +476,11 @@ func _beat_ended() -> bool:
         return true
     return (pk.begins_with("lord_") or pk.begins_with("fight_")) and (not _shot_alive(_cur) or not _cur_listed)
 
-## the quiet after: ease back out from where the beat ended, then the director goes on
-func _breath_shot() -> Dictionary:
-    return {"key": "breath_%d" % int(_clock), "shot": "breath", "pri": 20.0, "pos": _cur_pos, "dist": BREATH_FROM, "pitch": -52.0,
-            "note": "breath", "arc": "ease", "from_d": BREATH_FROM, "to": BREATH_TO, "T": _hold_max({"shot": "breath"})}
+## SV-182-A: _breath_shot removed per Mr E's 4-pane directive. The grid's
+## resting panes carry the beat of quiet after a death or a resolved beat,
+## so the director doesn't need its own breath-cut anymore.
+## _beat_ended() stays (no other callers today, but cheap and useful as a
+## future tap-in for state tracking).
 
 ## L72: the floor's lord while it is still climbing out of the ground (lord_fighting() is null until it is up)
 func _lord_rising(d: Delve) -> Monster:
@@ -755,24 +760,14 @@ func _best(avoid: String = "") -> Dictionary:
                 fc["from_d"] = 20.0 * ESTABLISH_K
                 fc["from_pitch"] = ESTABLISH_PITCH
             c.append(fc)
-        else:
-            var fresh_out := not _delve_seen.has(d.get_instance_id())
-            var dc := {"key": "delve_%d" % d.get_instance_id(), "pri": 45.0 + viewers + (ESTABLISH_BONUS if fresh_out else 0.0),
-                       "node": body, "dist": 22.0, "pitch": -62.0, "shot": "follow", "note": "walking", "delve_id": d.get_instance_id()}
-            if fresh_out:
-                # L73: ESTABLISH - a delve setting out is shown wide and low first, then settles to its follow
-                dc["note"] = "delve start"
-                dc["arc"] = "ease"
-                dc["from_d"] = 22.0 * ESTABLISH_K
-                dc["to"] = 22.0
-                dc["from_pitch"] = ESTABLISH_PITCH
-                dc["T"] = ESTABLISH_T
-            c.append(dc)
-    # 4. a catch coming in on the docks
-    for a in town.get("anglers"):
-        if is_instance_valid(a) and (a.state == Angler.S.REEL or a.state == Angler.S.SHOW or a.state == Angler.S.BITE):
-            c.append({"key": "fish_%d" % a.get_instance_id(), "pri": 60.0,
-                      "node": a.get_parent(), "dist": 12.0, "pitch": -28.0, "shot": "follow", "note": "catch"})
+        # SV-182-A: delve-walking (`delve_%d`) candidates removed. A party
+        # moving between rooms isn't worth a cut - fights still fire via
+        # the `st == "fight"` branch above, and the lord candidate above
+        # catches a lord rising. Walking down stays in the game, out of
+        # the director's ladder.
+    # 4. SV-182-A: fish candidates removed. Fishing still happens in the
+    # game; the director just doesn't cut to it anymore. Mr E's call -
+    # the splash wasn't earning its hold against the richer stories.
     # 5. viewers' heroes about town - L18: the freshest chatter first (36-50: ahead of a
     # random hero, behind raids, lords and fights), then anyone at random
     var hs: Dictionary = town.get("heroes")

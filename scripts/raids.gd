@@ -133,6 +133,18 @@ const JESTINY_FOOLS_STEP_CD := 20.0
 
 var _clock := 0.0                            # SV-181-A: absolute seconds since raids.gd loaded
 var _jestiny_present := false                # one Jestiny can be out at a time; tracks for post-raid lines
+
+## SV-190-D: 10-minute floor on bits_summon raids. Jestiny's Host should
+## not be driven off in under 10 min of real combat - a $75 raid earns a
+## sustained fight. While _bits_summon_active is true and the host thins,
+## we drop in reinforcement waves until the clock expires. A town loss
+## (breach state) is not blocked; only the VICTORY-end is time-floored.
+const MIN_RAID_DURATION := 600.0             # 10 minutes of real fight
+const BITS_SUMMON_REINFORCE_FLOOR := 10      # if raiders drop below this, send another wave
+const BITS_SUMMON_REINFORCE_GAP := 25.0      # min seconds between reinforcement waves
+var _bits_summon_active := false
+var _bits_summon_started_at := 0.0
+var _bits_summon_reinforce_cd := 0.0
 var town: Node3D
 var economy: Economy
 var raids := 0
@@ -312,6 +324,10 @@ func raid(source := "") -> void:
             # until bits_summon_ended fires (raid wraps). Paid moments during
             # the override queue (Spotlight.put) and pop when it's over.
             bits_summon_started.emit()
+            # SV-190-D: start the 10-min floor clock.
+            _bits_summon_active = true
+            _bits_summon_started_at = _clock
+            _bits_summon_reinforce_cd = BITS_SUMMON_REINFORCE_GAP
     # S1: they announce themselves - a roar by kind at the spawn, a second voice
     # behind it (far from the camera Sfx.at keeps it quiet)
     _arrival_cry(spawn)
@@ -558,6 +574,16 @@ func _process(delta: float) -> void:
         _rebuild_t = 22.0
         _rebuild_pass()
     _tick_ruin_fires(delta)
+    # SV-190-D: on a bits_summon raid, defer the "driven off" end until the
+    # 10-min floor has elapsed. While active we also drop reinforcement waves
+    # so the fight stays live rather than idling - defenders still have targets.
+    if _bits_summon_active and raiders.is_empty() and _live:
+        var _bs_elapsed := _clock - _bits_summon_started_at
+        if _bs_elapsed < MIN_RAID_DURATION:
+            _bits_summon_reinforce(spawn_hint())
+            return
+        else:
+            _bits_summon_active = false  # floor expired; natural end fires below
     if raiders.is_empty():
         if _live:
             _live = false
@@ -575,6 +601,8 @@ func _process(delta: float) -> void:
                 # non-director panes resume their resting / rotation picks and
                 # any queued paid moments pop into their lanes next tick.
                 bits_summon_ended.emit()
+            # SV-190-D: close the 10-min floor state too.
+            _bits_summon_active = false
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
             if randf() < 0.5 and town != null and town.has_method("start_festival"):
                 town.call_deferred("start_festival", "raid")
@@ -584,6 +612,15 @@ func _process(delta: float) -> void:
             _paths.clear()
         return
     _live = true
+    # SV-190-D: trickle reinforcements while the 10-min floor is active and the
+    # host has thinned. Cooldown prevents spam; the big top-up fires from the
+    # raiders.is_empty branch above when the host is fully cleared.
+    if _bits_summon_active:
+        _bits_summon_reinforce_cd -= delta
+        var _bs_elapsed2 := _clock - _bits_summon_started_at
+        if _bs_elapsed2 < MIN_RAID_DURATION and raiders.size() < BITS_SUMMON_REINFORCE_FLOOR and _bits_summon_reinforce_cd <= 0.0:
+            _bits_summon_reinforce(spawn_hint())
+            _bits_summon_reinforce_cd = BITS_SUMMON_REINFORCE_GAP
     var defs := _defenders()
     _tick_blessings(delta)
     _tick_jestiny(delta, defs)                  # SV-181-A: her rotation + Red Luck expiry
@@ -1188,6 +1225,73 @@ func _jestiny_announce(line: String) -> void:
     var es := town.get_node_or_null("TwitchEventSub")
     if es and es.has_method("announce"):
         es.call("announce", line)
+
+## SV-190-D: reinforcement spawn point for bits_summon's 10-min floor. Uses
+## the west gate (same spot as the initial Host) + some jitter.
+func spawn_hint() -> Vector3:
+    if town == null:
+        return Vector3.ZERO
+    var gw: Vector3 = town.call("_gate", -1.0)
+    return gw + Vector3(gw.x, 0, gw.z).normalized() * 40.0
+
+## SV-190-D: send a reinforcement wave (5 monsters + 2 bandits) toward the
+## gate so Jestiny's Host keeps teeth on it. Uses the same Monster /
+## Townsfolk construction the main spawn loop uses; monsters draw from the
+## section-C MONSTER_POOL (mini-bosses do NOT reinforce - they stay unique).
+func _bits_summon_reinforce(from: Vector3) -> void:
+    if town == null:
+        return
+    var _bs_elapsed := _clock - _bits_summon_started_at
+    print("[RAIDS] bits_summon reinforce wave at t=%.1fs (host was %d)" % [_bs_elapsed, raiders.size()])
+    _say("More of the Host push through the gate.")
+    var wave: Array = []
+    for _mi in range(5):
+        wave.append(["monster", BITS_SUMMON_MONSTER_POOL[randi() % BITS_SUMMON_MONSTER_POOL.size()]])
+    wave.append(["bandit", ""])
+    wave.append(["bandit", ""])
+    for pair in wave:
+        var at := from + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
+        at.y = float(town.call("height_at", at.x, at.z))
+        var node: Node3D = null
+        var nm := "Raider"
+        var r_hp := 30.0
+        var r_atk := 5.5
+        var r_spd := 4.0
+        var r_kind := "bandit"
+        if String(pair[0]) == "bandit":
+            var b := Townsfolk.new()
+            b.role = "bandit"
+            b.model = "Rogue_Hooded.glb"
+            b.tint = Color(0.45, 0.36, 0.40)
+            b.person_name = "Bandit"
+            b.town = town
+            b.stay = true
+            node = b
+            nm = "a bandit"
+        else:
+            var slug := String(pair[1])
+            var m := Monster.new()
+            m.def = Bestiary.make(slug)
+            if m.def.is_empty():
+                m.free()
+                continue
+            m.state = Monster.S.IDLE
+            m.ground_fn = Callable(town, "height_at")
+            r_hp = BITS_SUMMON_MONSTER_HP
+            r_atk = BITS_SUMMON_MONSTER_ATK
+            m.max_hp = r_hp
+            m.hp = r_hp
+            node = m
+            nm = String(m.def.get("name", "raider"))
+            r_kind = "monster"
+        if node == null:
+            continue
+        node.position = at
+        town.add_child(node)
+        raiders.append({"node": node, "hp": r_hp, "max": r_hp, "atk": r_atk, "ac": 10, "to_hit": 2,
+                        "dice": [1, 6], "dmod": 2, "dex": 1, "con": 1,
+                        "speed": r_spd, "name": nm, "target": null, "swing": _first_swing(true),
+                        "kind": r_kind})
 
 ## Per-frame rotation. Decrements every Jestiny cooldown, expires Red Luck
 ## buffs that landed on allies, then (when the global special_cd is clear)

@@ -318,10 +318,15 @@ static func uacp_variate(root: Node, livery: Color, seed_f: int) -> int:
     # A small per-townsperson hue + value jitter, and a gentle pull toward
     # the district livery. Caps kept tight so a shirt stays recognisably
     # its base colour (we are NOT re-coloring, just varying).
-    var hue_jit := rng.randf_range(-0.07, 0.07)
-    var sat_jit := rng.randf_range(0.90, 1.10)
-    var val_jit := rng.randf_range(0.85, 1.12)
-    var liv_mix := rng.randf_range(0.10, 0.22)
+    # SV-177 e6 (11 Dec, live): widened per-person hue + value jitter, and halved the livery
+    # pull. Mr E live-reported at pub-145 test: townsfolk all reading as the same pale-yellow
+    # ("mayonnaise") - that's the signature of the district livery dominating rather than the
+    # base shirt colors being wrong. So: more hue spread, more brightness spread, lighter
+    # livery blend. Caps still kept so shirts stay recognisably their base colour.
+    var hue_jit := rng.randf_range(-0.13, 0.13)
+    var sat_jit := rng.randf_range(0.80, 1.18)
+    var val_jit := rng.randf_range(0.78, 1.18)
+    var liv_mix := rng.randf_range(0.05, 0.14)
     for mi in root.find_children("*", "MeshInstance3D", true, false):
         var m := mi as MeshInstance3D
         if m.mesh == null:

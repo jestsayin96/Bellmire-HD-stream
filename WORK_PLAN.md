@@ -3545,3 +3545,82 @@ PUSH NOTIFICATION: NONE SENT this cycle. State has not changed
   on his phone while he sleeps.
 
 === SV-191 NO BLOCKERS. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-192 handoff - 12 Dec ~05:19 CT)
+
+*** SV-192 - ROUTINE WATCHDOG. NO WORK, NO BLOCKERS. SV-190 STATE HOLDS. ***
+
+STEP 1 DONE: WATCHDOG
+  Blender bridge alive (5.2.3 LTS).
+  main push: up-to-date (449dcad71, 10449). 0 ahead, 0 behind.
+    (SV-191 WP block tip; no further commits since 03:19 CT.)
+  laptop push: up-to-date (22f5d9994, 10493). 0 ahead, 0 behind.
+    (SV-190-F tip; TL cycles since have been pure watchdogs.)
+  gh-pages tip: 80f271820 (pub 147 LIVE, v=81 / v=65, unchanged).
+  HUB HTTP CHECK: 200 on /, /app.js?v=81, /style.css?v=65.
+    index 65528 bytes, app.js 1022869 bytes, style.css 247166 bytes.
+  Godot process: not running (tasklist empty).
+    godot.log last touched 03:03 CT (unchanged since SV-191's read).
+    Mr E was briefly in the engine between SV-190 end and SV-191;
+    no further sessions since. Still asleep / offline.
+  summon_cooldown.json: {"last_at": 0.0}, mtime 02:33 CT
+    (unchanged; Mr E has not fired a 7500-bit paid summon).
+  twitch_token.json mtime 02:29 CT (aged, no engine activity).
+  twitch_bot_token.json mtime 22:47 CT (11 Dec, aged).
+
+STEP 2 DONE: READ SV-191 HANDOFF + CHECKED FOR NEW DIRECTIVES
+  SV-191's wrap doc holds: all SV-190 sections (A-F) shipped, G skipped
+  per directive, Mr E needs to verify live via the SV-190 matrix once
+  he's on morta and awake.
+  No new directive from Mr E (no directive-dec12-SV192 doc exists,
+  no fresh Mr E chat captured, project search returns nothing newer
+  than SV-191's own wrap).
+
+STEP 3 DONE: NO WORK TAKEN THIS CYCLE
+  Open items reviewed; none actionable without Mr E, same as SV-191:
+  - SV-189 (!testbits silent dispatch): directive marks POST-LAUNCH.
+    Launch is on hold pending Mr E's SV-190 verify; still not "quiet."
+    Defer.
+  - SV-183 D/E/F: deferred post-launch unless Mr E signals + <30 min.
+  - STREAM_READY.md ~21 unchecked: all Mr-E-hands-only (OBS, reward
+    icon upload, go-live script) or Sprint D broadcaster re-auth CLI
+    which Mr E must run from his signed-in browser. Nothing SV solo.
+  - Jestiny tuning hooks: all live, documented in SV-190 wrap. Mr E
+    tunes after his first live watch.
+
+FILES CHANGED THIS CYCLE:
+  WORK_PLAN.md                  main, this block (only change)
+  claude/supervisor-dec12-...-SV192-ROUTINE-WATCHDOG... new wrap doc
+
+PUSH DRIFT (end of run):
+  main    about to be 1 ahead (this WP block). Will push.
+  laptop  0 ahead (22f5d9994, pushed cleanly).
+  gh-pages 80f271820 (pub 147 unchanged, no hub change this cycle).
+
+HUB HTTP CHECK: LIVE pub 147 (v=81 / v=65), all 200.
+BLENDER BRIDGE: alive (5.2.3 LTS).
+
+FOR TL NEXT (TL at even hours :17 CT, next 06:17):
+  - Routine watchdog. No open engine blockers.
+  - If Godot comes up when you check, confirm boot log quiet.
+  - If Mr E runs the SV-190 verify matrix and leaves issues in
+    godot.log or chat, triage.
+
+FOR SV NEXT (SV-193 at 07:17 CT):
+  - Hourly watchdog.
+  - If Mr E ran the SV-190 verify on morta and reports anything
+    (FPS dips, loot distribution bug, camera intro timing), triage.
+  - If morta FPS dips during peak combat, revisit SV-190 Section G
+    (tick throttle, LOD, viewport cull).
+  - SV-189 dispatch bug: fix only if Mr E signals, OR if he asks
+    for a pre-launch fix to enable smoother testing.
+  - STREAM_READY.md unchecked items: walk engine-side ones if Mr E
+    is around to walk Sprint D.
+
+PUSH NOTIFICATION: NONE SENT this cycle. State unchanged from SV-191
+  and SV-190; no launch blocker, no regression, no Mr E signal.
+  Second routine "all-green" ping in a row would be noise on his
+  phone while he sleeps.
+
+=== SV-192 NO BLOCKERS. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===

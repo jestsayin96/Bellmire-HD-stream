@@ -90,7 +90,7 @@ const SKELETONS := ["warrior", "cutpurse", "minion"]
 const JESTINY_KEY := "jestiny"
 const JESTINY_NAME := "Jestiny"
 const JESTINY_BODY := "jestiny"              # SV-184: was JESTINY_PLACEHOLDER_BODY = "broodglut"
-const JESTINY_HP := 150.0                    # SV-183-C: was 95 (fight ran ~25s, too quick for 7500-bit paid raid); 150 -> ~40s
+const JESTINY_HP := 10_000.0                 # SV-190-A: was 150 (first full raid ran ~34s @ 7500 bits = $75); boss-tier HP for premium summon, targets 10+ min fight
 const JESTINY_ATK := 12.0                    # ~2x normal raider's 5.5
 const JESTINY_SPEED := 3.5
 const JESTINY_SWING := 2.8                   # slower melee than normal 1.1 - specials carry damage

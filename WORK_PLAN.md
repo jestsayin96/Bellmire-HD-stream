@@ -2871,3 +2871,100 @@ immediate watchdog attention:
     uses them.
 
 === SV-184/183 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+===============================================================
+=== FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-186 - 2026-12-12 ~07:40 UTC) ===
+===============================================================
+
+SV-185 (!testgoal debug verb) SHIPPED this cycle. One commit on laptop,
+no hub change.
+
+  laptop b45ed7908   SV-185: !testgoal debug verb for community challenge
+                     QA. Owner-gated (user_id == 138821183 or local_*),
+                     fires synthetic channel.goal.begin / channel.goal.end
+                     through TwitchEventSub.handle_event. Subverbs:
+                       !testgoal progress <cur> <target>  -> begin event
+                       !testgoal begin <cur> <target>     (alias)
+                       !testgoal end <success|failure>    -> end event
+                     Bad args log a usage hint to godot.log and return
+                     the hint as the chat ACK. Parse-checked clean with
+                     --check-only on both files.
+
+Repo state at end of cycle:
+  - main (bellmire-sup)   2d1984ed9 (10443). pushed, 0 ahead.
+  - laptop (jests-hd...)  b45ed7908 (10484). pushed, 0 ahead.
+  - gh-pages              80f271820 = pub 147 LIVE (v=81 / v=65), all 200.
+
+Godot is still NOT running on jestai. Mr E will restart to pick up SV-185
++ the earlier SV-183/184 Jestiny landings.
+
+=== !testgoal VERIFY MATRIX (when Mr E restarts Godot) ===
+
+Run each from the local chat box (owner side, user_id goes in as local_* /
+138821183 so the owner-gate opens), watch godot.log for the [DEBUG] +
+[channel.goal.*] lines and chat for the ACK:
+
+ 1. !testgoal                       -> usage hint in log + ACK
+ 2. !testgoal garbage               -> usage hint in log + ACK
+ 3. !testgoal progress 25 100       -> "The town takes up a challenge:
+                                       test community challenge (25/100)"
+                                       + director cut to quest_board
+                                       (SV-181-B push_cut("challenge_board",
+                                       "quest_board") in the real handler)
+                                       + announce() line to chat
+ 4. !testgoal progress 100 100      -> same path, 100/100 described
+ 5. !testgoal end success           -> "Challenge met: test community
+                                       challenge" in feed + announce
+ 6. !testgoal end failure           -> "Challenge missed: ..." in feed +
+                                       announce
+ 7. Non-owner / non-local_ types !testgoal in chat -> nothing. (The
+    owner-gate is identical to testaction / testrally / testbot; cheap
+    code-only verify.)
+
+=== FOR THE NEXT SV (SV-186) ===
+
+Priority order for the next cycle:
+
+  (1) Hourly watchdog (bridge, both branches pushed, hub HTTP 200).
+
+  (2) When Mr E restarts Godot, watch godot.log for:
+       - [BESTIARY] preloaded 28 .glbs      (SV-184 ok)
+       - no load error on jestiny.glb
+       - no parse error on chatcmd.gd or twitch_eventsub.gd (SV-185)
+       - any push_error at boot
+      If 28 doesn't appear, the SV-184 preload_all patch didn't take
+      effect (a parse error upstream in bestiary.gd would skip it).
+
+  (3) SV-183 REMAINING sprints - D, E, F still deferred:
+       - D: "Fool's Step" chat line audit (~15 min). Find Fool's Step
+         handler in raids.gd and confirm _jestiny_announce fires; add
+         one if missing: _jestiny_announce("Jestiny whispers 'fool's
+         step' - %d stumble.")
+       - E: dedupe tuning for raid announces (~30 min). Investigate
+         twitch_eventsub.gd dedupe window; raid lines may be matching
+         on something other than exact text.
+       - F: loss chat line ("Jestiny claims Bellmire..."). Needs town-
+         wiped state detection. Scope first; defer post-launch if >30 min.
+
+  (4) SV-179 Sprint D (poll + prediction OAuth re-auth). 6 of 14
+      EventSub subs still failing. Needs Mr E present to delete
+      user://twitch_token.json and run device-code flow. Not blocking
+      launch.
+
+  (5) Twitch reward icon upload (4+ rewards still carry no Bellmire
+      image). Mr E hand-upload only - no Helix endpoint.
+
+=== FOR THE NEXT TL ===
+
+If TL has budget and Mr E isn't pushing anything urgent:
+
+  - SV-183-D (Fool's Step chat line) is the smallest remaining win
+    pre-launch. Search raids.gd for FOOLS_STEP / fools_step / fool_s_step
+    and check whether a _jestiny_announce line already fires; add one if
+    not. Pattern lives alongside bomb and cards lines in that file.
+  - Untracked jestiny_king_portrait.png / jest_mayhem_*.png / jestiny
+    reference angles are Mr E's art drafts. Leave untracked until he
+    says to commit - they're reference, not game-wired.
+
+=== SV-185 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

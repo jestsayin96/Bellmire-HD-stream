@@ -34,8 +34,10 @@ stale, SV is doing its job wrong.
       present (263 bytes); engine prints `TWITCH_EVENTSUB bot token valid
       (bellmirebro), N min left` on boot and refreshes automatically.
 - [ ] **Sprint D — poll + prediction re-auth** (expand EventSub coverage
-      from 8/14 → 12/14). Walkthrough in the "Sprint D" section below.
-      Can be done any time before T-30; not a blocker.
+      from 8/14 → 12/14). One-command CLI helper shipped SV-179-D:
+      `node tools\twitch_broadcaster_auth\broadcast_auth.cjs`.
+      Walkthrough in the "Sprint D" section below. Can be done any time
+      before T-30; not a blocker.
 - [x] **`C:\hd adventure\trial-and-error-reference` untouched.**
 - [x] **music-studio untouched (READ-ONLY).**
 
@@ -192,7 +194,7 @@ it clears well before viewers arrive. Do NOT wipe within 15 min of go-live.
 
 ---
 
-## Sprint D — Poll + prediction OAuth re-auth (OPTIONAL, ~10 min)
+## Sprint D — Poll + prediction OAuth re-auth (OPTIONAL, ~5 min)
 
 The broadcaster token currently held in `user://twitch_token.json` was
 minted without the `channel:read:polls` or `channel:read:predictions`
@@ -201,37 +203,58 @@ scopes, so these 4 EventSub subscriptions return 403 at startup:
 `channel.prediction.end`. The handler code is already wired (SV-178-B
 on `laptop`); it will fire the moment the subs land.
 
-**The engine does NOT run a device code flow.** The initial broadcaster
-token is minted externally (any one of: twitchtokengenerator.com,
-Twitch dev console, or Mr. E's own OAuth tool) and dropped into
-`user://twitch_token.json`. The engine only refreshes and validates.
+**A CLI helper now does the whole re-auth in one command.** SV-179-D
+built `tools/twitch_broadcaster_auth/broadcast_auth.cjs` (Node, no npm
+install — jestai has Node 26 with built-in fetch). It runs Twitch's
+device-code grant with the full 7-scope list, validates the result,
+backs up the old token, and writes the new one in the exact JSON
+shape the engine already reads.
+
+Current (5) scopes carried by the live token:
+`bits:read`, `channel:manage:redemptions`, `channel:read:redemptions`,
+`channel:read:subscriptions`, `moderator:read:followers`.
+
+Target (7) scope list after Sprint D: all 5 above, plus
+`channel:read:polls` and `channel:read:predictions`.
 
 **Walkthrough:**
 
-1. Mr. E opens his token-minting tool of choice and requests a token
-   with the FULL scope set the broadcaster side needs:
-   - `bits:read`
-   - `channel:read:subscriptions`
-   - `channel:read:redemptions`
-   - `moderator:read:followers`
-   - `channel:read:polls`           ← new
-   - `channel:read:predictions`     ← new
-2. Mr. E saves the resulting `access_token` + `refresh_token` as JSON
-   into `user://twitch_token.json` (same shape as the current file —
-   the engine reads `access_token`, `refresh_token`, `expires_in`,
-   and stores the expiry).
-3. Restart Godot. Watch godot.log for:
-   `TWITCH_EVENTSUB subscribed 12 of 14` (or `11 of 14` if hype_train
-   still fails — hype requires Partner, not scope).
-4. If the sub count stays at 8, check the godot.log `TWITCH_EVENTSUB
-   subscribed …` line for the exact failure text: scope error means
-   the token still doesn't have the scopes; 400 "invalid type and
-   version" on the poll/prediction subs is Twitch rejecting the
-   subscription (not a scope issue — contact support).
+1. Sign in to Twitch as **JestSayin96** (NOT BellmireBro — the
+   broadcaster token belongs to JestSayin96) in any browser.
+2. From the repo root on jestai, run:
 
-Note: **Do NOT delete `user://twitch_bot_token.json`.** That's the
-BellmireBro bot token (user:bot:read, user:bot:write, user:write:chat).
-Only the broadcaster token needs re-minting.
+   ```
+   node tools\twitch_broadcaster_auth\broadcast_auth.cjs
+   ```
+
+   The helper prints a verification URL (`https://www.twitch.tv/activate`
+   or similar) and a 6-char `user_code`. It then polls Twitch quietly.
+3. Open the URL in the signed-in browser, enter the `user_code`,
+   approve the 7 scopes you see on screen.
+4. The helper finishes on its own within seconds of approval. It
+   validates the new token end-to-end and REFUSES to commit unless
+   every requested scope is present. On success it prints the next
+   steps. On any failure it exits non-zero and nothing is written.
+5. Close and restart Godot. Watch `godot.log` for:
+   `TWITCH_EVENTSUB subscribed 12 of 14` (hype_train stays failed —
+   Partner-only, not a scope issue; so 12 is the ceiling until Mr E
+   hits Partner).
+6. Smoke test: Mr E starts a 15-second poll in jestsayin96 chat.
+   BellmireBro should ACK. Same for a prediction.
+
+**Rollback (if the restart looks wrong):**
+
+```
+copy "C:\Users\Jestsayin96\AppData\Roaming\Godot\app_userdata\Jests HD Medieval Adventure\twitch_token.json.prev" ^
+     "C:\Users\Jestsayin96\AppData\Roaming\Godot\app_userdata\Jests HD Medieval Adventure\twitch_token.json"
+```
+
+Then restart Godot. The 8-of-14 state comes back.
+
+Note: **Do NOT touch `user://twitch_bot_token.json`.** That's the
+BellmireBro bot token (user:bot, user:read:chat, user:write:chat). The
+helper does not touch it and neither should Mr E — only the
+broadcaster token (JestSayin96's) needs re-minting.
 
 ---
 

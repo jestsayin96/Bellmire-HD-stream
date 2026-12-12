@@ -124,6 +124,11 @@ func setup(t: Node) -> void:
             c.connect("twitch_reply", _on_twitch_reply)
         if "bits_tier_fn" in c:
             c.set("bits_tier_fn", Callable(self, "_do_bits_tier"))
+        # SV-185: owner-only !testgoal in chatcmd.gd calls _do_test_goal to fire a synthetic
+        # channel.goal.begin / channel.goal.end event through handle_event. Wired here so chat
+        # does not need a direct TwitchEventSub reference.
+        if "goal_test_fn" in c:
+            c.set("goal_test_fn", Callable(self, "_do_test_goal"))
     if OS.get_cmdline_args().has("--script"):
         viewers_path = "user://d70_viewers_test.json"   # harnesses never touch the real list
     _viewers_load()
@@ -1554,6 +1559,75 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
     _feed_line("THE HOST IS SUMMONED! A mighty force marches on Bellmire - every hero to the walls!")
     if buyer != "":
         _on_twitch_reply(buyer, "THE HOST IS SUMMONED by your cheer - a force marches on Bellmire. Every hero to the walls!")
+
+# ---------------------------------------------------------------- SV-185 !testgoal helper
+## Owner-only debug: fire a synthetic channel.goal.begin / channel.goal.end event through the
+## same handle_event() dispatcher real Twitch EventSub uses. Called from chatcmd.gd via the
+## wired goal_test_fn Callable; viewers never reach it (owner + local_* gated in chatcmd).
+## `rest` is the whole message after the verb, lower-cased. Examples:
+##   "progress 50 100"  -> channel.goal.begin with current=50 target=100
+##   "begin 0 100"      -> same path (alias)
+##   "end success"      -> channel.goal.end with is_achieved=true
+##   "end failure"      -> channel.goal.end with is_achieved=false
+## Bad / missing args log a one-line usage hint to godot.log and return the hint as the chat
+## ACK, matching the other debug verbs' pattern (owner sees it; chat stays quiet because it
+## only reaches this verb from local_* in the first place).
+func _do_test_goal(rest: String) -> String:
+    var parts: PackedStringArray = rest.strip_edges().split(" ", false)
+    if parts.is_empty():
+        return _do_test_goal_usage()
+    var sub := String(parts[0]).to_lower()
+    var a := String(parts[1]).to_lower() if parts.size() > 1 else ""
+    var b := String(parts[2]).to_lower() if parts.size() > 2 else ""
+    var now := Time.get_ticks_msec()
+    var started := Time.get_datetime_string_from_system(true)
+    match sub:
+        "progress", "begin":
+            var cur := int(a) if a.is_valid_int() else 0
+            var tgt := int(b) if b.is_valid_int() else 100
+            var desc := "test community challenge (%d/%d)" % [cur, tgt]
+            var e := {
+                "id": "test_goal_" + str(now),
+                "type": "subscription",
+                "description": desc,
+                "current_amount": cur,
+                "target_amount": tgt,
+                "broadcaster_user_id": broadcaster_id,
+                "broadcaster_user_login": "jestsayin96",
+                "broadcaster_user_name": "jestsayin96",
+                "started_at": started,
+            }
+            handle_event("channel.goal.begin", e)
+            _say_log("[DEBUG] !testgoal fired channel.goal.begin (%d/%d)" % [cur, tgt])
+            return "testgoal [begin]: fired channel.goal.begin (%d/%d)." % [cur, tgt]
+        "end":
+            var ok := a == "success" or a == "ok" or a == "true" or a == "1" or a == "win"
+            var fail := a == "failure" or a == "fail" or a == "false" or a == "0" or a == "lose"
+            if not ok and not fail:
+                return _do_test_goal_usage()
+            var desc2 := "test community challenge"
+            var e2 := {
+                "id": "test_goal_" + str(now),
+                "type": "subscription",
+                "description": desc2,
+                "current_amount": 100 if ok else 0,
+                "target_amount": 100,
+                "is_achieved": ok,
+                "broadcaster_user_id": broadcaster_id,
+                "broadcaster_user_login": "jestsayin96",
+                "broadcaster_user_name": "jestsayin96",
+                "started_at": started,
+                "ended_at": started,
+            }
+            handle_event("channel.goal.end", e2)
+            _say_log("[DEBUG] !testgoal fired channel.goal.end (%s)" % ("success" if ok else "failure"))
+            return "testgoal [end]: fired channel.goal.end (%s)." % ("success" if ok else "failure")
+        _:
+            return _do_test_goal_usage()
+
+func _do_test_goal_usage() -> String:
+    _say_log("[DEBUG] !testgoal usage: !testgoal progress <cur> <target> | !testgoal end <success|failure>")
+    return "testgoal: usage - !testgoal progress <cur> <target> | !testgoal end <success|failure>"
 
 func _restock_half(eco: Node) -> void:
     var caps := {"food": 200.0, "wood": 120.0, "stone": 80.0, "ore": 50.0, "gear": 30.0, "potion": 20.0}

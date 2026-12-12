@@ -134,6 +134,8 @@ var town_of: Callable
 var spot: Callable
 ## T1: the eventsub hands chat its _do_bits_tier(uid, bits) so !testbits fires town-wide effects
 var bits_tier_fn: Callable
+## SV-185: eventsub hands chat its _do_test_goal(rest) so !testgoal fires synthetic goal events
+var goal_test_fn: Callable
 ## S42c: THE ANSWERING HALF OF `wants_solo`, AND IT IS THE GAME BUILD'S ONE LINE TO SET -
 ## `chat.solo_ask = _on_solo` beside the existing connect at town.gd:5363. The town hands chat
 ## its _on_solo(uid) -> "" when the hero sets off, or the one-line reason a lone descent is
@@ -795,6 +797,21 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         return ""
                     out = "testbot: roster=%s queue=%d away=%d" % [
                         "OK" if roster else "null", delve_queue.size(), away.size()]
+        "testgoal":
+                    # SV-185: debug verb — fire a synthetic channel.goal.begin / channel.goal.end
+                    # event through TwitchEventSub.handle_event (same code path real Twitch uses).
+                    # Owner-gated exactly like testaction / testrally / testbot above. Subverbs:
+                    #   !testgoal progress <cur> <target>   -> channel.goal.begin (begin alias too)
+                    #   !testgoal end <success|failure>     -> channel.goal.end
+                    # The directive uses "progress" as the human word for the start/midway case;
+                    # real EventSub subscribes to begin + end only (progress would spam), so we
+                    # route both "progress" and "begin" through handle_event("channel.goal.begin").
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
+                        return ""
+                    if goal_test_fn.is_valid():
+                        out = String(goal_test_fn.call(rest))
+                    else:
+                        out = "testgoal: eventsub not wired (chat has no goal_test_fn)."
         "testbits", "testsub", "testpoints":
                     # L17 test-only: the local chat box (Mr. E's keyboard) fakes a cheer / sub / redeem.
                     # Twitch users never reach these (their ids are not local_*); T1's EventSub calls the API.

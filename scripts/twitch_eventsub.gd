@@ -526,6 +526,19 @@ func _sub_list() -> Array:
         # Custom Power-ups (bit-cost rewards): fire the town-wide tier for the bits spent.
         # v1, needs bits:read (already held). Payload: event.custom_power_up.{id,title,bits}.
         ["channel.custom_power_up_redemption.add", "1", b],
+        # SV-178-B: viewer-event ACKs. Scopes:
+        #   channel.raid            - none required
+        #   channel.hype_train.*    - channel:read:hype_train (may fail quietly if not held)
+        #   channel.poll.*          - channel:read:polls (ditto)
+        #   channel.prediction.*    - channel:read:predictions (ditto)
+        # Failed subs are logged by subscribe_all; handlers below are no-ops without them.
+        ["channel.raid", "1", {"to_broadcaster_user_id": broadcaster_id}],
+        ["channel.hype_train.begin", "1", b],
+        ["channel.hype_train.end", "1", b],
+        ["channel.poll.begin", "1", b],
+        ["channel.poll.end", "1", b],
+        ["channel.prediction.begin", "1", b],
+        ["channel.prediction.end", "1", b],
     ]
 
 func subscribe_all() -> void:
@@ -636,11 +649,15 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s joins the guild of Bellmire!" % who)
             _spot(uid, "subs", 30.0, "subscribed")
             Sfx.play("twitch_sub")          # D-SV165
+            if login != "":
+                _on_twitch_reply(login, "welcome to Bellmire's guild hall - your hero's name goes on the roll. Type !enlist to raise one.")
         "channel.subscription.message":
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
             _spot(uid, "subs", 30.0, "resubscribed - %d months" % months)
             Sfx.play("twitch_sub")          # D-SV165
+            if login != "":
+                _on_twitch_reply(login, "the town remembers you, %d months strong - a tankard on the house at the Weary Lantern." % months)
         "channel.subscription.gift":
             var n := int(e.get("total", 1))
             if bool(e.get("is_anonymous", false)) or uid == "":
@@ -649,9 +666,13 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s gifts %d guild place%s!" % [who, n, "" if n == 1 else "s"])
             _spot(uid, "subs", 30.0, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
             Sfx.play("twitch_sub")          # D-SV165
+            if login != "":
+                announce("@%s gifts %d guild place%s - the inn fills tonight." % [login, n, "" if n == 1 else "s"])
         "channel.follow":
             _feed_line("%s now follows the banner of Bellmire." % who)
             Sfx.play("twitch_follow")       # D-SV165
+            if login != "":
+                _on_twitch_reply(login, "the banner of Bellmire welcomes you - type !enlist to raise a hero.")
         "channel.channel_points_custom_reward_redemption.add":
             var rw: Dictionary = e.get("reward", {})
             var rid := String(rw.get("id", ""))
@@ -682,6 +703,74 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _do_reward(uid, want, String(rw.get("title", want["title"])), login)
             Sfx.play("twitch_redeem")       # D-SV165: sparkle on channel-point reward granted
             _settle_receipt(rc, String(e.get("id", "")), rid)
+        "channel.raid":
+            # SV-178-B3: viewer-event ACK. Inbound raid only (sub condition is to_broadcaster_user_id).
+            var from_login := String(e.get("from_broadcaster_user_login", ""))
+            var from_name := String(e.get("from_broadcaster_user_name", from_login))
+            var viewers := int(e.get("viewers", 0))
+            _feed_line("%s raids Bellmire with %d viewer%s!" % [from_name, viewers, "" if viewers == 1 else "s"])
+            if from_login != "":
+                announce("the gates swing open for @%s's raid - welcome to Bellmire, all of you." % from_login)
+        "channel.hype_train.begin":
+            # SV-178-B4: hype train begin broadcast. May fail subscription without channel:read:hype_train.
+            var ht_level := int(e.get("level", 1))
+            var ht_points := int(e.get("total", 0))
+            _feed_line("A hype train rolls into Bellmire! Level %d." % ht_level)
+            announce("a hype train rolls into Bellmire! Level %d, points %d." % [ht_level, ht_points])
+        "channel.hype_train.end":
+            var ht_level2 := int(e.get("level", 1))
+            _feed_line("The hype train leaves Bellmire at level %d!" % ht_level2)
+            announce("the hype train leaves Bellmire at level %d - the town roars." % ht_level2)
+        "channel.poll.begin":
+            # SV-178-B5: poll begin broadcast. Needs channel:read:polls.
+            var p_title := String(e.get("title", "a vote"))
+            _feed_line("The town votes: %s" % p_title)
+            announce("the town votes: %s - type your pick in chat." % p_title)
+        "channel.poll.end":
+            var pe_title := String(e.get("title", "a vote"))
+            var pe_choices: Array = e.get("choices", []) if typeof(e.get("choices")) == TYPE_ARRAY else []
+            var winner_title := ""
+            var winner_votes := 0
+            var runner_votes := 0
+            for ch in pe_choices:
+                if typeof(ch) != TYPE_DICTIONARY:
+                    continue
+                var v := int((ch as Dictionary).get("votes", 0))
+                if v > winner_votes:
+                    runner_votes = winner_votes
+                    winner_votes = v
+                    winner_title = String((ch as Dictionary).get("title", ""))
+                elif v > runner_votes:
+                    runner_votes = v
+            var margin := winner_votes - runner_votes
+            if winner_title == "":
+                _feed_line("The vote closes.")
+                announce("the vote closes - the tally is in.")
+            else:
+                _feed_line("The vote closes: %s wins by %d." % [winner_title, margin])
+                announce("the vote closes - %s wins by %d." % [winner_title, margin])
+        "channel.prediction.begin":
+            # SV-178-B6: prediction begin broadcast. Needs channel:read:predictions.
+            var pr_title := String(e.get("title", "a prediction"))
+            _feed_line("The town predicts: %s" % pr_title)
+            announce("the town predicts: %s - lock in with channel points." % pr_title)
+        "channel.prediction.end":
+            var pre_title := String(e.get("title", "a prediction"))
+            var pre_outcomes: Array = e.get("outcomes", []) if typeof(e.get("outcomes")) == TYPE_ARRAY else []
+            var win_id := String(e.get("winning_outcome_id", ""))
+            var win_title := ""
+            for o in pre_outcomes:
+                if typeof(o) != TYPE_DICTIONARY:
+                    continue
+                if String((o as Dictionary).get("id", "")) == win_id:
+                    win_title = String((o as Dictionary).get("title", ""))
+                    break
+            if win_title == "":
+                _feed_line("The prediction closes.")
+                announce("the prediction closes - the dice are cast.")
+            else:
+                _feed_line("The prediction closes: '%s' takes it." % win_title)
+                announce("the prediction closes - '%s' takes it." % win_title)
 
 ## Mr. E: a redeemed reward -> the right action. Every one also spotlights the
 ## hero so viewers watch what they paid for (the points pane then rests on them).

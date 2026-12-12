@@ -170,6 +170,117 @@ const JESTINY_VICTORY_LOOT := [
 ]
 const JESTINY_VICTORY_BASE_GOLD := 200         # bonus gold to every active viewer regardless of item
 const JESTINY_VICTORY_ITEMS_PER_VIEWER := 3    # 1 epic + 2 rares
+
+## SV-191-Q: unique drops for the first hit and the killing blow.
+const JESTINY_FIRST_HIT_LOOT := {"name": "Jester's Cracked Mirror", "rarity": "epic", "gold": 600}
+const JESTINY_KILLING_BLOW_LOOT := {"name": "Red-silk Shroud of the Fallen Host", "rarity": "epic", "gold": 800}
+
+## SV-191-E: miniboss visual differentiation in the bits_summon Host. 1.5x the
+## chibi scale so the viewer reads the hierarchy at once - bandit, miniboss, BOSS.
+const BITS_SUMMON_MINIBOSS_SCALE := 1.5
+
+## SV-191-F: smart chat variation. Each special picks a flavor line at random so
+## the 10-min fight does not read as the same four lines on repeat. The dedupe-
+## within-30s guard still applies but now almost never catches twice from the
+## same pool. One %d substitution per line (the hit count, matching the old call).
+const JESTINY_BOMB_FLAVORS := [
+    "Jestiny's bomb bursts - %d caught in the blast.",
+    "A powder-pouch explodes in Jestiny's grip - %d burned.",
+    "Red smoke blooms from a thrown bomb - %d stagger.",
+    "Jestiny lobs a cracker; %d hit the ground hard.",
+    "The jest ignites - %d scorched.",
+    "A fuse hisses, then roars - %d folded by the flash.",
+]
+const JESTINY_CARD_FLAVORS := [
+    "Jestiny fans three playing cards - %d struck.",
+    "Painted edges fly from Jestiny's hand - %d bleed.",
+    "Three cards cut the air; %d take the mark.",
+    "A trio of jesters spins toward the line - %d catch steel.",
+    "Jestiny flicks the fan - three cards, %d marked.",
+]
+const JESTINY_RED_LUCK_FLAVORS := [
+    "Jestiny raises a red luck - %d allies swing wilder.",
+    "A crimson sign blazes above Jestiny - %d of the Host go savage.",
+    "Jestiny calls red fortune down - %d allies find their feet.",
+    "The sign of red luck lifts - %d allies redden with it.",
+]
+const JESTINY_FOOLS_STEP_FLAVORS := [
+    "Jestiny whispers 'fool's step' - %d heroes stagger.",
+    "A hush falls - %d heroes lose the ground.",
+    "The jest finds their footing - %d heroes reel.",
+    "Jestiny slips sideways through a laugh - %d catch the step.",
+]
+
+## SV-191-K: Jestiny's mid-fight dialogue pools. Fired through _jestiny_announce
+## so viewers see her speaking in BellmireBro chat and the town feed. One pool
+## per trigger; pick-random per event.
+const JESTINY_TAUNT_ON_SPAWN := [
+    "Jestiny: Who called me? Oh, you.",
+    "Jestiny: The bells ring red. I came.",
+    "Jestiny: A jest demands an audience.",
+    "Jestiny: Bellmire. How kind of you to open the gate.",
+]
+const JESTINY_TAUNT_ON_HERO_DEATH := [
+    "Jestiny: Another jest.",
+    "Jestiny: The gate thins.",
+    "Jestiny: One less fool.",
+    "Jestiny: Red laughter, well-earned.",
+]
+const JESTINY_TAUNT_ON_MINIBOSS_DEATH := [
+    "Jestiny: My Host feels that.",
+    "Jestiny: A good blow. Try another.",
+    "Jestiny: Red grief. Mine for now.",
+]
+const JESTINY_TAUNT_ON_PHASE2 := [
+    "Jestiny: The bells quicken.",
+    "Jestiny: Faster. Harder. Redder.",
+]
+const JESTINY_TAUNT_ON_PHASE3 := [
+    "Jestiny: The Bells of Last Hour toll.",
+    "Jestiny: A good jest ends badly.",
+    "Jestiny: Red laughter, from me to you.",
+]
+
+## SV-191-R / SV-191-S: phase gates. Latched once each so a hero healing back
+## above a threshold does not re-trigger the phase line or re-boost cadence.
+const JESTINY_PHASE2_HP_FRAC := 0.50
+const JESTINY_PHASE3_HP_FRAC := 0.25
+const JESTINY_PHASE2_CADENCE_MULT := 1.0 / 1.3
+const JESTINY_PHASE3_CADENCE_MULT := 1.0 / 1.6
+
+## SV-191-G: Jestiny AI targeting. When no defender is close, she wanders to
+## the nearest standing building and wrecks it; on arrival she fires one
+## _wreck_a_building() at her position, then picks the next nearest. The
+## pathfind uses town.keep_walkable + a straight-line step (reuses raids.gd's
+## _step helper); dungeon-grade pathfinding would be overkill for a boss that
+## ignores doors anyway (she's thematically at the gate).
+const JESTINY_TARGET_ARRIVE := 3.5           # m from the building before the wreck fires
+const JESTINY_TARGET_RETHINK := 7.0          # s between re-picks if nothing is reached
+const JESTINY_WRECK_CD := 9.0                # s between wrecks she personally fires
+
+## SV-191-N / SV-191-O: audio paths. Files land in assets/audio/jestiny/ once the
+## audio pipeline (Suno + mastering) wraps. Launching with the files absent is
+## safe: AudioStreamPlayer3D.play() with a null stream is a no-op. The names
+## match what the pipeline writes.
+const JESTINY_BELL_AUDIO := "res://assets/audio/jestiny/jestiny_bell.wav"
+const JESTINY_LAUGH_AUDIO := "res://assets/audio/jestiny/jestiny_laugh.wav"
+const JESTINY_LOSS_LAUGH_AUDIO := "res://assets/audio/jestiny/jestiny_loss_laugh.wav"
+const JESTINY_BELL_DB := -4.0
+const JESTINY_LAUGH_DB := -6.0
+const JESTINY_AUDIO_MAX_DIST := 90.0         # m; positional 3D audio
+
+## SV-191-P / SV-191-Q: per-raid damage tracking. Keys are viewer uids (login).
+## Reset on each bits_summon_started; summarized at _distribute_jestiny_loot.
+var _bits_summon_dmg_by_uid: Dictionary = {}    # uid -> total dmg dealt to Jestiny this raid
+var _bits_summon_kills_by_uid: Dictionary = {}  # uid -> raiders killed this raid
+var _bits_summon_first_hit_uid: String = ""     # first viewer to hurt Jestiny
+var _bits_summon_killing_blow_uid: String = ""  # fatal-hit viewer
+var _bits_summon_banner_credit: String = ""     # @display name of the buyer for SV-191-L banner
+var _jestiny_phase := 1                         # SV-191-R/S: 1 (>50% hp), 2 (50%), 3 (<=25%)
+var _jestiny_wreck_cd := 0.0                    # SV-191-G: cooldown between her personal wrecks
+var _jestiny_target_building = null              # Dictionary plot she is walking at
+var _jestiny_target_rethink_t := 0.0            # SV-191-G: s remaining before re-pick
+
 var town: Node3D
 var economy: Economy
 var raids := 0
@@ -329,6 +440,10 @@ func raid(source := "") -> void:
             nm = "a bandit"
         node.position = at
         town.add_child(node)
+        # SV-191-E: miniboss visual differentiation. 1.5x the chibi scale so the
+        # viewer reads the hierarchy at once - bandit < miniboss < Jestiny(4x).
+        if r_kind == "miniboss":
+            node.scale = node.scale * BITS_SUMMON_MINIBOSS_SCALE
         raiders.append({"node": node, "hp": r_hp, "max": r_hp, "atk": r_atk, "ac": 10, "to_hit": 2,
                         "dice": [1, 6], "dmod": 2, "dex": 1, "con": 1,
                         "speed": r_spd, "name": nm, "target": null, "swing": _first_swing(true),
@@ -353,14 +468,52 @@ func raid(source := "") -> void:
             _bits_summon_active = true
             _bits_summon_started_at = _clock
             _bits_summon_reinforce_cd = BITS_SUMMON_REINFORCE_GAP
+            # SV-191-Q: reset per-raid damage tracking ahead of the first hit.
+            _bits_summon_dmg_by_uid.clear()
+            _bits_summon_kills_by_uid.clear()
+            _bits_summon_first_hit_uid = ""
+            _bits_summon_killing_blow_uid = ""
+            # SV-191-R/S: reset phase gates so each raid reopens phase 1->2->3.
+            _jestiny_phase = 1
+            _jestiny_wreck_cd = 0.0
+            _jestiny_target_building = null
+            _jestiny_target_rethink_t = 0.0
+            # SV-191-I: ominous raid ambience (red sky + fog + dim sun). town.gd
+            # sets the shift when _set_raid_ambience is present, otherwise
+            # this is a no-op and the sky stays normal.
+            if town.has_method("_set_raid_ambience"):
+                town.call("_set_raid_ambience", true)
+            # SV-191-L: persistent summon-credit banner. town.gd creates the UI
+            # if _set_summon_banner is present; otherwise the chat line below
+            # still fires, so viewers see the credit.
+            if _bits_summon_banner_credit != "" and town.has_method("_set_summon_banner"):
+                town.call("_set_summon_banner", _bits_summon_banner_credit)
+            # SV-191-M: raid HUD overlay (Jestiny HP bar + host count + defenders
+            # + elapsed). town.gd creates the overlay when _show_raid_hud is
+            # present; silent no-op otherwise.
+            if town.has_method("_show_raid_hud"):
+                town.call("_show_raid_hud", true)
+            # SV-191-Y: villager panic flee. town.gd routes bystanders into
+            # buildings when _raid_panic is present.
+            if town.has_method("_raid_panic"):
+                town.call("_raid_panic", true)
             # SV-190-E: queue Jestiny's intro beat on the director. 5s hold
             # above everything (pri 115) before combat cuts resume. Uses
             # town.director() per the SV-181-B lookup helper - the
             # AutoDirector lives under RtsCamera, not directly under town.
+            # SV-191-B: debug line prints why intro add_cut fails (director
+            # missing, add_cut missing, or no SV-190-E key) so the next cycle
+            # can trace the no-fire case Mr E hit on live verify.
+            var _dir_resolved = null
             if town.has_method("director"):
-                var _dir = town.call("director")
-                if _dir and _dir.has_method("add_cut"):
-                    _dir.call("add_cut", "jestiny_intro", jat, "jestiny spawn")
+                _dir_resolved = town.call("director")
+            if _dir_resolved and _dir_resolved.has_method("add_cut"):
+                _dir_resolved.call("add_cut", "jestiny_intro", jat, "jestiny spawn")
+                print("[RAIDS] jestiny_intro add_cut ok  dir=", _dir_resolved, " at=", jat)
+            else:
+                print("[RAIDS] jestiny_intro add_cut SKIPPED  has_dir_method=", town.has_method("director"),
+                      "  dir=", _dir_resolved,
+                      "  has_add_cut=", _dir_resolved.has_method("add_cut") if _dir_resolved else "no_dir")
     # S1: they announce themselves - a roar by kind at the spawn, a second voice
     # behind it (far from the camera Sfx.at keeps it quiet)
     _arrival_cry(spawn)
@@ -638,6 +791,27 @@ func _process(delta: float) -> void:
                 # was in the raid window. Only on a Jestiny victory - loss
                 # path (town wiped) never reaches this branch.
                 _distribute_jestiny_loot()
+                # SV-191-T: end-of-raid summary card. town.gd shows it for 15 s if
+                # the helper is present; no-op otherwise.
+                if town.has_method("_show_raid_summary"):
+                    town.call("_show_raid_summary", _jestiny_summary_dict("victory"))
+                # SV-191-V: trophy monument on first victory. town.gd persists it
+                # across sessions if the helper is present.
+                if town.has_method("_add_jestiny_trophy"):
+                    town.call("_add_jestiny_trophy")
+                # SV-191-W: "Survived the Host" chronicle entries for every
+                # active chatter (victory outcome).
+                _chronicle_survivors("drove off Jestiny's Host")
+            # SV-191-I/L/M/Y: lift the raid ambience, banner, HUD overlay, panic.
+            if town.has_method("_set_raid_ambience"):
+                town.call("_set_raid_ambience", false)
+            if town.has_method("_set_summon_banner"):
+                town.call("_set_summon_banner", "")
+            if town.has_method("_show_raid_hud"):
+                town.call("_show_raid_hud", false)
+            if town.has_method("_raid_panic"):
+                town.call("_raid_panic", false)
+            _bits_summon_banner_credit = ""
             # SV-190-D: close the 10-min floor state too.
             _bits_summon_active = false
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
@@ -904,16 +1078,58 @@ func _engage(me: Node3D, st: Dictionary, tg, delta: float, defending: bool) -> v
         (tn as Townsfolk)._number(dmg, crit)
         (tn as Townsfolk)._flash()
     var killer := _name_of(me, st)
+    # SV-191-Q: track per-viewer damage on Jestiny. Fires only when the hitter
+    # is a HeroBody striking the raider side. First-hit and killing-blow uids
+    # latch for the post-raid unique drops.
+    if defending and me is HeroBody and String(tg.get("kind", "")) == JESTINY_KEY and dmg > 0.0:
+        _track_jestiny_damage((me as HeroBody).user_id, dmg, float(ts["hp"]) <= 0.0)
     if crit and me is HeroBody and defending:
         var tname := String(tg.get("name", "the raider"))
         _big(killer, ("rolls a 20 - and %s falls." % tname) if float(ts["hp"]) <= 0.0 else ("rolls a 20 on %s!" % tname))
     if float(ts["hp"]) <= 0.0:
         if defending:
+            # SV-191-K: miniboss death taunt during bits_summon.
+            if _bits_summon_active and String(tg.get("kind", "")) == "monster" \
+                    and float(tg.get("max", 0.0)) >= BITS_SUMMON_MINIBOSS_HP:
+                _jestiny_announce(JESTINY_TAUNT_ON_MINIBOSS_DEATH[randi() % JESTINY_TAUNT_ON_MINIBOSS_DEATH.size()])
+            # SV-191-P: per-viewer kill tracking for the Savior MVP line.
+            if _bits_summon_active and me is HeroBody:
+                var k_uid := (me as HeroBody).user_id
+                if k_uid != "":
+                    _bits_summon_kills_by_uid[k_uid] = int(_bits_summon_kills_by_uid.get(k_uid, 0)) + 1
             _raider_falls(tg, killer)
         else:
+            # SV-191-K: hero death taunt during bits_summon.
+            if _bits_summon_active and tn is HeroBody:
+                _jestiny_announce(JESTINY_TAUNT_ON_HERO_DEATH[randi() % JESTINY_TAUNT_ON_HERO_DEATH.size()])
             _defender_falls(tn, ts, killer)
     else:
         _reel(tn)
+
+## SV-191-Q: record one viewer's blow on Jestiny. Latches the first-hit uid on
+## the first non-zero hit of the raid, and the killing-blow uid on the fatal
+## hit. Also accumulates total damage per uid for the MVP (Top Damage) callout.
+func _track_jestiny_damage(uid: String, dmg: float, killed: bool) -> void:
+    if uid == "":
+        return
+    _bits_summon_dmg_by_uid[uid] = float(_bits_summon_dmg_by_uid.get(uid, 0.0)) + float(dmg)
+    if _bits_summon_first_hit_uid == "":
+        _bits_summon_first_hit_uid = uid
+        var dn := _display_name(uid)
+        _say("@%s drew first blood against Jestiny. The Mirror is theirs." % dn)
+    if killed:
+        _bits_summon_killing_blow_uid = uid
+
+## SV-191-P: resolve a viewer's display name from the roster. Falls back to the
+## uid if the hero dict is missing a name field.
+func _display_name(uid: String) -> String:
+    if town == null:
+        return uid
+    var r: Roster = town.roster if "roster" in town else null
+    if r == null or r.heroes == null or not r.heroes.has(uid):
+        return uid
+    var h: Dictionary = r.heroes[uid]
+    return String(h.get("name", uid))
 
 ## D21b.4: a rider who has just struck rides OUT past his mark before turning in
 ## again. True while he is still wheeling.
@@ -1234,6 +1450,25 @@ func _spawn_jestiny(at: Vector3) -> Dictionary:
     m.hp = JESTINY_HP
     m.position = at
     town.add_child(m)
+    # SV-191-A: scale + y_offset override. Monster normalises the mesh to def["h"]
+    # from its own AABB, but the static jestiny.glb has reported 0.9 m on Mr E's
+    # verify even with h 2.0 - the AABB measurement is unreliable for this body.
+    # Force scale and lift from the def so she reads at ~3 chibi heights and her
+    # feet plant on the ground regardless of what Monster's AABB probe did.
+    var _jscale := float(def.get("scale", 1.0))
+    if _jscale > 0.01:
+        m.scale = Vector3.ONE * _jscale
+    var _jlift := float(def.get("y_offset", 0.0))
+    if _jlift > 0.0:
+        m.position.y += _jlift
+    # SV-191-N: diegetic bell on spawn. Positional 3D audio; file path is
+    # resolved at runtime so a missing wav during audio-pipeline landing is a
+    # no-op, not a crash.
+    _jestiny_play_sound(JESTINY_BELL_AUDIO, m.global_position, JESTINY_BELL_DB)
+    # SV-191-K: spawn taunt. Fires through _jestiny_announce so viewers see her
+    # speaking in BellmireBro chat and the town feed.
+    var _spawn_line: String = String(JESTINY_TAUNT_ON_SPAWN[randi() % JESTINY_TAUNT_ON_SPAWN.size()])
+    _jestiny_announce(_spawn_line)
     return {
         "node": m, "hp": JESTINY_HP, "max": JESTINY_HP,
         "atk": JESTINY_ATK, "ac": 14, "to_hit": 5,
@@ -1307,7 +1542,28 @@ func _distribute_jestiny_loot() -> void:
         # posted inside the raid window.
         if seen > 0.0 and (now_unix - seen) < MIN_RAID_DURATION + 15.0:
             active.append(uid)
-    _say("The Host falls. Spoils to Bellmire's defenders:")
+    _say("The Host is driven off! Honours:")
+    # SV-191-P: MVP callout - top damage dealt, killing blow, savior (most kills
+    # among raiders so far). Fires BEFORE the loot lines so the viewer sees who
+    # earned their loot. All three lines are optional - skipped if the raid had
+    # no tracked damage or no kills (test raids / reinforce-only runs).
+    var mvp_dmg: Array = _bits_summon_dmg_by_uid.keys()
+    mvp_dmg.sort_custom(func(a, b) -> bool:
+        return float(_bits_summon_dmg_by_uid[a]) > float(_bits_summon_dmg_by_uid[b]))
+    if mvp_dmg.size() > 0:
+        var top_uid := String(mvp_dmg[0])
+        var top_dmg := int(round(float(_bits_summon_dmg_by_uid[top_uid])))
+        _say("Top Damage: @%s (%d dealt)" % [_display_name(top_uid), top_dmg])
+    if _bits_summon_killing_blow_uid != "":
+        _say("Killing Blow: @%s" % _display_name(_bits_summon_killing_blow_uid))
+    var mvp_kills: Array = _bits_summon_kills_by_uid.keys()
+    mvp_kills.sort_custom(func(a, b) -> bool:
+        return int(_bits_summon_kills_by_uid[a]) > int(_bits_summon_kills_by_uid[b]))
+    if mvp_kills.size() > 0:
+        var sav_uid := String(mvp_kills[0])
+        var sav_kills := int(_bits_summon_kills_by_uid[sav_uid])
+        _say("Savior: @%s (%d of the Host felled)" % [_display_name(sav_uid), sav_kills])
+    _say("Spoils to Bellmire's defenders:")
     if active.is_empty():
         _say("(No chatter was active in the raid window - no spoils to distribute.)")
         return
@@ -1317,6 +1573,13 @@ func _distribute_jestiny_loot() -> void:
         var h: Dictionary = r.heroes[uid]
         var picks: Array = []
         var gold := JESTINY_VICTORY_BASE_GOLD
+        # SV-191-Q: first-hit and killing-blow bonus loot for the two latched uids.
+        if uid == _bits_summon_first_hit_uid:
+            picks.append(JESTINY_FIRST_HIT_LOOT)
+            gold += int(JESTINY_FIRST_HIT_LOOT["gold"])
+        if uid == _bits_summon_killing_blow_uid:
+            picks.append(JESTINY_KILLING_BLOW_LOOT)
+            gold += int(JESTINY_KILLING_BLOW_LOOT["gold"])
         # 1 guaranteed epic
         var e: Dictionary = epics[randi() % epics.size()]
         picks.append(e)
@@ -1414,20 +1677,42 @@ func _bits_summon_reinforce(from: Vector3) -> void:
 ## Per-frame rotation. Decrements every Jestiny cooldown, expires Red Luck
 ## buffs that landed on allies, then (when the global special_cd is clear)
 ## picks the next ability by priority: buff > debuff > bomb > cards.
+## SV-191-F: each announce picks a random line from its flavor pool.
+## SV-191-H: each special spawns a VFX puff at Jestiny or the target.
+## SV-191-O: each special plays a jester-laugh audio at Jestiny's position.
+## SV-191-R / SV-191-S: phase gates fire once at 50% hp and 25% hp, boosting
+## cadence and firing a phase taunt.
+## SV-191-G: when no defender is in melee range, Jestiny walks to the nearest
+## building and personally fires a wreck. This gets her moving instead of
+## parked in town square.
 func _tick_jestiny(delta: float, _defs: Array) -> void:
     _jestiny_expire_red_luck()
+    _jestiny_wreck_cd = maxf(0.0, _jestiny_wreck_cd - delta)
+    _jestiny_target_rethink_t = maxf(0.0, _jestiny_target_rethink_t - delta)
     for r in raiders:
         if String(r.get("kind", "")) != JESTINY_KEY:
             continue
         var js: Dictionary = r.get("jestiny", {})
         if js.is_empty():
             continue
-        js["special_cd"]    = maxf(0.0, float(js["special_cd"])    - delta)
-        js["red_luck_cd"]   = maxf(0.0, float(js["red_luck_cd"])   - delta)
-        js["fools_step_cd"] = maxf(0.0, float(js["fools_step_cd"]) - delta)
-        js["bomb_cd"]       = maxf(0.0, float(js["bomb_cd"])       - delta)
-        js["card_cd"]       = maxf(0.0, float(js["card_cd"])       - delta)
+        # SV-191-R/S: phase gating by HP fraction. Latched on _jestiny_phase.
+        var hp_frac := float(r.get("hp", 0.0)) / maxf(1.0, float(r.get("max", JESTINY_HP)))
+        _jestiny_check_phase_gates(hp_frac, r, js)
+        # SV-191-R/S: cadence scales by phase so phase 2 is 30% faster, phase 3 60%.
+        var cad_mult := 1.0
+        if _jestiny_phase == 2:
+            cad_mult = JESTINY_PHASE2_CADENCE_MULT
+        elif _jestiny_phase == 3:
+            cad_mult = JESTINY_PHASE3_CADENCE_MULT
+        js["special_cd"]    = maxf(0.0, float(js["special_cd"])    - delta / cad_mult)
+        js["red_luck_cd"]   = maxf(0.0, float(js["red_luck_cd"])   - delta / cad_mult)
+        js["fools_step_cd"] = maxf(0.0, float(js["fools_step_cd"]) - delta / cad_mult)
+        js["bomb_cd"]       = maxf(0.0, float(js["bomb_cd"])       - delta / cad_mult)
+        js["card_cd"]       = maxf(0.0, float(js["card_cd"])       - delta / cad_mult)
         if float(js["special_cd"]) > 0.0:
+            # SV-191-G: she still moves between specials. Pathfind to a building
+            # if nothing is burning near her.
+            _jestiny_ai_step(r, delta)
             continue
         if not is_instance_valid(r.get("node")):
             continue
@@ -1438,7 +1723,9 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
             if ally_hits >= JESTINY_RED_LUCK_MIN_ALLIES:
                 js["red_luck_cd"] = JESTINY_RED_LUCK_CD
                 js["special_cd"]  = JESTINY_SPECIAL_GAP
-                _jestiny_announce("Jestiny raises a red luck - %d allies swing wilder." % ally_hits)
+                _jestiny_announce(JESTINY_RED_LUCK_FLAVORS[randi() % JESTINY_RED_LUCK_FLAVORS.size()] % ally_hits)
+                _jestiny_vfx_at("red_luck", pos)
+                _jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
                 continue
         # 2. Fool's Step when any hero defender is within 8m and the CD is up.
         if float(js["fools_step_cd"]) <= 0.0:
@@ -1446,7 +1733,9 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
             if hero_hits >= 1:
                 js["fools_step_cd"] = JESTINY_FOOLS_STEP_CD
                 js["special_cd"]    = JESTINY_SPECIAL_GAP
-                _jestiny_announce("Jestiny whispers 'fool's step' - %d heroes stagger." % hero_hits)
+                _jestiny_announce(JESTINY_FOOLS_STEP_FLAVORS[randi() % JESTINY_FOOLS_STEP_FLAVORS.size()] % hero_hits)
+                _jestiny_vfx_at("fools_step", pos)
+                _jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
                 continue
         # 3. Bomb on the nearest defender within 40m.
         if float(js["bomb_cd"]) <= 0.0:
@@ -1455,7 +1744,9 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
                 var bhit: int = _jestiny_bomb(tgt)
                 js["bomb_cd"]    = JESTINY_BOMB_CD
                 js["special_cd"] = JESTINY_SPECIAL_GAP
-                _jestiny_announce("Jestiny's bomb bursts - %d caught in the blast." % bhit)
+                _jestiny_announce(JESTINY_BOMB_FLAVORS[randi() % JESTINY_BOMB_FLAVORS.size()] % bhit)
+                _jestiny_vfx_at("bomb", (tgt as Node3D).global_position)
+                _jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
                 continue
         # 4. Card fan - up to 3 defenders within 40m.
         if float(js["card_cd"]) <= 0.0:
@@ -1464,7 +1755,172 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
                 var chits: int = _jestiny_cards(tgts)
                 js["card_cd"]    = JESTINY_CARD_CD
                 js["special_cd"] = JESTINY_SPECIAL_GAP
-                _jestiny_announce("Jestiny fans three playing cards - %d struck." % chits)
+                _jestiny_announce(JESTINY_CARD_FLAVORS[randi() % JESTINY_CARD_FLAVORS.size()] % chits)
+                _jestiny_vfx_at("card", pos)
+                _jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
+                continue
+        # 5. SV-191-G: no special fired this frame - keep her walking at a target.
+        _jestiny_ai_step(r, delta)
+
+## SV-191-R / SV-191-S: phase gates by HP fraction. Fires the phase taunt at each
+## gate and bumps _jestiny_phase once; cadence is read in _tick_jestiny from the
+## phase and does not need re-latching here. On phase 3 she also teleports to the
+## town-square center and does a Fool's-Step-style puff, per the directive.
+func _jestiny_check_phase_gates(hp_frac: float, r: Dictionary, _js: Dictionary) -> void:
+    if _jestiny_phase <= 1 and hp_frac <= JESTINY_PHASE2_HP_FRAC:
+        _jestiny_phase = 2
+        _jestiny_announce(JESTINY_TAUNT_ON_PHASE2[randi() % JESTINY_TAUNT_ON_PHASE2.size()])
+    if _jestiny_phase <= 2 and hp_frac <= JESTINY_PHASE3_HP_FRAC:
+        _jestiny_phase = 3
+        _jestiny_announce(JESTINY_TAUNT_ON_PHASE3[randi() % JESTINY_TAUNT_ON_PHASE3.size()])
+        # SV-191-S: teleport to town-square center with a Fool's-Step puff.
+        var n: Node3D = r.get("node")
+        if is_instance_valid(n) and town != null and town.has_method("_town_center"):
+            var c: Vector3 = town.call("_town_center")
+            c.y = float(town.call("height_at", c.x, c.z))
+            _jestiny_vfx_at("fools_step", (n as Node3D).global_position)
+            n.global_position = c
+            _jestiny_vfx_at("fools_step", c)
+
+## SV-191-G: Jestiny AI step. If no defender is within 8 m she walks toward the
+## nearest standing building; on arrival within JESTINY_TARGET_ARRIVE she fires
+## one _wreck_a_building() and picks a new target. If she has no target or the
+## rethink timer expired, she re-picks. Reuses town.keep_walkable + the raids.gd
+## _step helper so no new pathfinding code is introduced.
+func _jestiny_ai_step(r: Dictionary, delta: float) -> void:
+    if town == null:
+        return
+    var n = r.get("node")
+    if not is_instance_valid(n):
+        return
+    var pos: Vector3 = (n as Node3D).global_position
+    # 1. Heroes within melee - she strikes directly, no walk.
+    if _jestiny_nearest_defender(pos, 3.5) != null:
+        return
+    # 2. Pick / re-pick target.
+    var need_new := _jestiny_target_building == null or not (_jestiny_target_building is Dictionary) \
+            or _jestiny_target_rethink_t <= 0.0
+    if need_new:
+        _jestiny_target_building = _jestiny_pick_target_building(pos)
+        _jestiny_target_rethink_t = JESTINY_TARGET_RETHINK
+    if _jestiny_target_building == null or not (_jestiny_target_building is Dictionary):
+        return
+    var plot: Dictionary = _jestiny_target_building
+    if not plot.has("pos"):
+        _jestiny_target_building = null
+        return
+    var to: Vector3 = plot["pos"]
+    to.y = float(town.call("height_at", to.x, to.z))
+    var d := pos.distance_to(to)
+    if d <= JESTINY_TARGET_ARRIVE:
+        if _jestiny_wreck_cd <= 0.0:
+            _wreck_a_building(true)
+            _jestiny_wreck_cd = JESTINY_WRECK_CD
+        _jestiny_target_building = null
+        return
+    _step(n as Node3D, to, JESTINY_SPEED, delta)
+
+## SV-191-G: nearest standing building to pos (town plot), skipping ruined, unbuilt,
+## landmark and special plots. Returns the plot dict or null.
+func _jestiny_pick_target_building(pos: Vector3) -> Variant:
+    if town == null:
+        return null
+    var plots: Variant = town.get("plots")
+    if not (plots is Array):
+        return null
+    var best: Variant = null
+    var best_d := 1.0e18
+    for plot in plots:
+        if not (plot is Dictionary):
+            continue
+        if plot.get("ruined", false) or plot.get("unbuilt", false):
+            continue
+        if plot.has("landmark") or plot.has("special"):
+            continue
+        if not plot.has("pos"):
+            continue
+        var d := _flat(plot["pos"], pos)
+        if d < best_d:
+            best_d = d
+            best = plot
+    return best
+
+## SV-191-H: VFX puff spawned at a world position, keyed by special kind. Uses
+## Godot's built-in CPUParticles3D so no external scene files are required.
+## Per the directive: bomb = red/black burst, card = white spin, fools_step =
+## red teleport puff, red_luck = crimson flare.
+func _jestiny_vfx_at(kind: String, at: Vector3) -> void:
+    if town == null:
+        return
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = true
+    p.lifetime = 0.9
+    p.explosiveness = 0.9
+    p.amount = 36
+    p.direction = Vector3.UP
+    p.initial_velocity_min = 2.5
+    p.initial_velocity_max = 5.5
+    p.gravity = Vector3(0.0, -4.0, 0.0)
+    var col := Color(1.0, 0.25, 0.20)
+    match kind:
+        "bomb":
+            col = Color(0.95, 0.20, 0.10)
+            p.amount = 56
+            p.initial_velocity_max = 8.5
+            p.scale_amount_min = 0.12
+            p.scale_amount_max = 0.28
+        "card":
+            col = Color(1.0, 1.0, 1.0)
+            p.amount = 24
+            p.lifetime = 0.5
+            p.initial_velocity_max = 10.0
+            p.direction = Vector3.FORWARD
+            p.spread = 25.0
+        "fools_step":
+            col = Color(0.85, 0.15, 0.25)
+            p.amount = 30
+            p.lifetime = 0.6
+            p.initial_velocity_max = 3.5
+        "red_luck":
+            col = Color(0.80, 0.08, 0.10)
+            p.amount = 48
+            p.lifetime = 1.2
+            p.initial_velocity_max = 4.5
+    p.color = col
+    p.position = at + Vector3(0.0, 1.0, 0.0)
+    town.add_child(p)
+    # Auto-free after lifetime + a breath. Use create_timer so parent-free is safe.
+    var pid := p.get_instance_id()
+    get_tree().create_timer(1.8).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+
+## SV-191-N / SV-191-O: play a 3D positional audio clip at pos. Launching with
+## the file absent is safe - load() of a missing path returns null and the
+## AudioStreamPlayer3D is a silent no-op. Once the audio pipeline lands the
+## files in assets/audio/jestiny/, the paths resolve and the sound plays.
+func _jestiny_play_sound(path: String, at: Vector3, db := 0.0) -> void:
+    if town == null:
+        return
+    if not ResourceLoader.exists(path):
+        return
+    var stream := load(path)
+    if stream == null:
+        return
+    var a := AudioStreamPlayer3D.new()
+    a.stream = stream
+    a.volume_db = db
+    a.max_distance = JESTINY_AUDIO_MAX_DIST
+    a.position = at
+    town.add_child(a)
+    a.play()
+    var aid := a.get_instance_id()
+    get_tree().create_timer(6.0).timeout.connect(func() -> void:
+        var o := instance_from_id(aid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
 
 ## Apply Red Luck to allied raiders within 8m, scaling their atk by
 ## JESTINY_RED_LUCK_MULT for JESTINY_RED_LUCK_DUR seconds. Returns how many
@@ -1583,6 +2039,95 @@ func _jestiny_nearest_defenders(pos: Vector3, max_range: float, count: int) -> A
         if out.size() >= count:
             break
     return out
+
+## SV-191-T: raid-summary dictionary passed to town._show_raid_summary. Keeps
+## town.gd blissfully unaware of the raids.gd internals - it reads fields by key.
+## outcome is "victory" or "loss".
+func _jestiny_summary_dict(outcome: String) -> Dictionary:
+    var top_dmg: Array = []
+    var keys := _bits_summon_dmg_by_uid.keys()
+    keys.sort_custom(func(a, b) -> bool:
+        return float(_bits_summon_dmg_by_uid[a]) > float(_bits_summon_dmg_by_uid[b]))
+    for i in range(min(5, keys.size())):
+        var uid := String(keys[i])
+        top_dmg.append({"name": _display_name(uid),
+                        "dmg": int(round(float(_bits_summon_dmg_by_uid[uid])))})
+    var dur := _clock - _bits_summon_started_at
+    return {
+        "outcome": outcome,
+        "duration_s": dur,
+        "top_damage": top_dmg,
+        "killing_blow": _display_name(_bits_summon_killing_blow_uid) if _bits_summon_killing_blow_uid != "" else "",
+        "first_hit": _display_name(_bits_summon_first_hit_uid) if _bits_summon_first_hit_uid != "" else "",
+        "raiders_killed_total": int(_bits_summon_kills_sum()),
+        "banner_credit": _bits_summon_banner_credit,
+    }
+
+func _bits_summon_kills_sum() -> int:
+    var s := 0
+    for v in _bits_summon_kills_by_uid.values():
+        s += int(v)
+    return s
+
+## SV-191-W: chronicle the raid for every active viewer. Fires one-liner per
+## active uid; town.chronicle_line batches them in the Chronicle UI.
+func _chronicle_survivors(outcome_phrase: String) -> void:
+    if town == null or not town.has_method("chronicle_line"):
+        return
+    var r: Roster = town.roster if "roster" in town else null
+    if r == null or r.heroes == null:
+        return
+    var now_unix := Time.get_unix_time_from_system()
+    var active_uids: Array = []
+    for uid in r.heroes.keys():
+        var h: Dictionary = r.heroes[uid]
+        var seen := float(h.get("last_seen_at", 0.0))
+        if seen > 0.0 and (now_unix - seen) < MIN_RAID_DURATION + 15.0:
+            active_uids.append(uid)
+    if active_uids.is_empty():
+        return
+    var date := Time.get_date_string_from_system()
+    var parts: Array = []
+    for uid in active_uids:
+        parts.append("@" + _display_name(uid))
+    var line := "On %s, %s stood against Jestiny and %s." % [date, ", ".join(parts), outcome_phrase]
+    town.call("chronicle_line", line, "jestiny_survived", active_uids)
+
+## SV-191-L: set the credit for the SV-191-L banner. twitch_eventsub.gd or
+## chatcmd.gd calls this when the bits_summon reward is redeemed so the
+## next bits_summon raid shows the buyer on-banner. Called BEFORE raid().
+func set_summon_credit(login_or_display: String) -> void:
+    _bits_summon_banner_credit = login_or_display
+
+## SV-191-U: loss tableau. Called by town.gd when it detects the town has
+## been wiped during bits_summon. Public API so town.gd can hook its own
+## wipe detector. If called while _bits_summon_active is false the call is
+## a no-op. Fires the 8 s cinematic + loss laugh + chronicle entry.
+func on_jestiny_loss() -> void:
+    if not _bits_summon_active:
+        return
+    _jestiny_announce("Jestiny claims Bellmire. The bells ring at her leisure.")
+    # Loss laugh at the town centre (silent if the audio file isn't landed yet).
+    if town != null and town.has_method("_town_center"):
+        var c: Vector3 = town.call("_town_center")
+        c.y = float(town.call("height_at", c.x, c.z))
+        _jestiny_play_sound(JESTINY_LOSS_LAUGH_AUDIO, c, JESTINY_LAUGH_DB + 2.0)
+    if town != null and town.has_method("_show_raid_summary"):
+        town.call("_show_raid_summary", _jestiny_summary_dict("loss"))
+    _chronicle_survivors("saw Bellmire fall to Jestiny's Host")
+    # Lift raid state. Spoils are NOT distributed on a loss.
+    bits_summon_ended.emit()
+    if town.has_method("_set_raid_ambience"):
+        town.call("_set_raid_ambience", false)
+    if town.has_method("_set_summon_banner"):
+        town.call("_set_summon_banner", "")
+    if town.has_method("_show_raid_hud"):
+        town.call("_show_raid_hud", false)
+    if town.has_method("_raid_panic"):
+        town.call("_raid_panic", false)
+    _bits_summon_active = false
+    _jestiny_present = false
+    _bits_summon_banner_credit = ""
 
 # ========== end SV-181-A Jestiny ==========================================
 

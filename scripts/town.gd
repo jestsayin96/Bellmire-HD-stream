@@ -4971,6 +4971,252 @@ func chronicle_line(text: String, kind := "town", who: Array = []) -> void:
     tag_feed(kind, who)
     print("FEED ", text)
 
+# ========== SV-191: Jestiny raid UI + ambience helpers ===================
+## Called from raids.gd across the Jestiny raid lifecycle. Each helper is a
+## best-effort no-op when its dependency isn't present (missing WorldEnvironment,
+## missing HUD root), so a partial build still runs clean.
+
+## SV-191-G/S/U: canonical town-centre position (market plaza). Used for her
+## phase 3 teleport (SV-191-S) and the loss tableau (SV-191-U).
+func _town_center() -> Vector3:
+    return _market_pos
+
+## SV-191-I: ambience shift during a bits_summon raid. Deep red sky, lowered sun
+## intensity, raised fog. Reverts on `on == false`. Re-finds the WorldEnvironment
+## node each call rather than caching (Godot can rebuild it on scene reload).
+var _raid_amb_saved: Dictionary = {}
+func _set_raid_ambience(on: bool) -> void:
+    var we: WorldEnvironment = null
+    for c in get_children():
+        if c is WorldEnvironment:
+            we = c
+            break
+    if we == null or we.environment == null:
+        return
+    var e: Environment = we.environment
+    var sun: DirectionalLight3D = null
+    for c in get_children():
+        if c is DirectionalLight3D:
+            sun = c
+            break
+    if on:
+        if _raid_amb_saved.is_empty():
+            _raid_amb_saved = {
+                "fog_light_color": e.fog_light_color,
+                "fog_density":     e.fog_density,
+                "ambient_energy":  e.ambient_light_energy,
+                "sun_energy":      sun.light_energy if sun else 1.5,
+            }
+            var sm := e.sky.sky_material if e.sky else null
+            if sm is ProceduralSkyMaterial:
+                _raid_amb_saved["sky_top"] = (sm as ProceduralSkyMaterial).sky_top_color
+                _raid_amb_saved["sky_horizon"] = (sm as ProceduralSkyMaterial).sky_horizon_color
+        e.fog_light_color = Color(0.70, 0.18, 0.14)
+        e.fog_density = maxf(e.fog_density, 0.0024)
+        e.ambient_light_energy = clampf(e.ambient_light_energy * 0.6, 0.0, 1.5)
+        if sun != null:
+            sun.light_energy = sun.light_energy * 0.6
+        var sm2 := e.sky.sky_material if e.sky else null
+        if sm2 is ProceduralSkyMaterial:
+            (sm2 as ProceduralSkyMaterial).sky_top_color = Color(0.46, 0.08, 0.08)
+            (sm2 as ProceduralSkyMaterial).sky_horizon_color = Color(0.68, 0.32, 0.22)
+    else:
+        if _raid_amb_saved.is_empty():
+            return
+        e.fog_light_color = _raid_amb_saved.get("fog_light_color", e.fog_light_color)
+        e.fog_density = float(_raid_amb_saved.get("fog_density", e.fog_density))
+        e.ambient_light_energy = float(_raid_amb_saved.get("ambient_energy", e.ambient_light_energy))
+        if sun != null:
+            sun.light_energy = float(_raid_amb_saved.get("sun_energy", sun.light_energy))
+        var sm3 := e.sky.sky_material if e.sky else null
+        if sm3 is ProceduralSkyMaterial and _raid_amb_saved.has("sky_top"):
+            (sm3 as ProceduralSkyMaterial).sky_top_color = _raid_amb_saved["sky_top"]
+            (sm3 as ProceduralSkyMaterial).sky_horizon_color = _raid_amb_saved["sky_horizon"]
+        _raid_amb_saved.clear()
+
+## SV-191-L: persistent credit banner at the top of the screen during the raid.
+## Lives on a dedicated CanvasLayer added under the town node. Lazily created.
+## set to "" to hide.
+var _summon_banner_layer: CanvasLayer = null
+var _summon_banner_label: Label = null
+func _set_summon_banner(credit: String) -> void:
+    if credit == "":
+        if _summon_banner_label != null and is_instance_valid(_summon_banner_label):
+            _summon_banner_label.visible = false
+        return
+    if _summon_banner_layer == null:
+        _summon_banner_layer = CanvasLayer.new()
+        _summon_banner_layer.layer = 18
+        add_child(_summon_banner_layer)
+    if _summon_banner_label == null:
+        _summon_banner_label = Label.new()
+        _summon_banner_label.anchor_left = 0.5
+        _summon_banner_label.anchor_right = 0.5
+        _summon_banner_label.anchor_top = 0.0
+        _summon_banner_label.anchor_bottom = 0.0
+        _summon_banner_label.offset_top = 20
+        _summon_banner_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+        _summon_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _summon_banner_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+        _summon_banner_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+        _summon_banner_label.add_theme_constant_override("outline_size", 6)
+        _summon_banner_label.add_theme_font_size_override("font_size", 36)
+        _summon_banner_layer.add_child(_summon_banner_label)
+    _summon_banner_label.text = "⚔ SUMMONED BY @%s" % credit
+    _summon_banner_label.visible = true
+
+## SV-191-M: scoreboard-style HUD overlay. Jestiny HP + host count + defenders +
+## elapsed. Lazily created; updated by _raid_hud_tick called from _process.
+var _raid_hud_layer: CanvasLayer = null
+var _raid_hud_label: Label = null
+var _raid_hud_on := false
+func _show_raid_hud(on: bool) -> void:
+    _raid_hud_on = on
+    if not on:
+        if _raid_hud_label != null and is_instance_valid(_raid_hud_label):
+            _raid_hud_label.visible = false
+        return
+    if _raid_hud_layer == null:
+        _raid_hud_layer = CanvasLayer.new()
+        _raid_hud_layer.layer = 17
+        add_child(_raid_hud_layer)
+    if _raid_hud_label == null:
+        _raid_hud_label = Label.new()
+        _raid_hud_label.offset_left = 20
+        _raid_hud_label.offset_top = 80
+        _raid_hud_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.72))
+        _raid_hud_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+        _raid_hud_label.add_theme_constant_override("outline_size", 5)
+        _raid_hud_label.add_theme_font_size_override("font_size", 22)
+        _raid_hud_layer.add_child(_raid_hud_label)
+    _raid_hud_label.visible = true
+    _raid_hud_update()
+
+func _raid_hud_update() -> void:
+    if not _raid_hud_on or _raid_hud_label == null:
+        return
+    var rd = get("raids")
+    if rd == null:
+        return
+    var raiders: Array = []
+    var raw = rd.get("raiders")
+    if raw is Array:
+        raiders = raw
+    # Find Jestiny for HP, count the rest for host.
+    var j_hp := 0.0
+    var j_max := 1.0
+    var host_count := 0
+    for r in raiders:
+        if not (r is Dictionary):
+            continue
+        if String(r.get("kind", "")) == "jestiny":
+            j_hp = float(r.get("hp", 0.0))
+            j_max = maxf(1.0, float(r.get("max", 1.0)))
+        else:
+            host_count += 1
+    var heroes_v = get("heroes")
+    var defenders := 0
+    if heroes_v is Dictionary:
+        for uid in (heroes_v as Dictionary).keys():
+            var b = (heroes_v as Dictionary)[uid]
+            if is_instance_valid(b) and (b as Node3D).is_inside_tree():
+                defenders += 1
+    var started_at := float(rd.get("_bits_summon_started_at")) if rd.get("_bits_summon_started_at") != null else 0.0
+    var now := float(rd.get("_clock")) if rd.get("_clock") != null else 0.0
+    var secs := int(maxf(0.0, now - started_at))
+    var elapsed := "%d:%02d" % [secs / 60, secs % 60]
+    var hp_pct := int(round(j_hp / j_max * 100.0))
+    _raid_hud_label.text = "JESTINY %d%%  |  HOST %d  |  DEFENDERS %d  |  %s" % [hp_pct, host_count, defenders, elapsed]
+
+## SV-191-T: end-of-raid summary card. Shown for 15 s, then dismissed.
+var _raid_summary_layer: CanvasLayer = null
+func _show_raid_summary(info: Dictionary) -> void:
+    if _raid_summary_layer != null and is_instance_valid(_raid_summary_layer):
+        _raid_summary_layer.queue_free()
+    _raid_summary_layer = CanvasLayer.new()
+    _raid_summary_layer.layer = 19
+    add_child(_raid_summary_layer)
+    var panel := PanelContainer.new()
+    panel.anchor_left = 0.5
+    panel.anchor_right = 0.5
+    panel.anchor_top = 0.5
+    panel.anchor_bottom = 0.5
+    panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+    panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+    _raid_summary_layer.add_child(panel)
+    var sb := StyleBoxFlat.new()
+    sb.bg_color = Color(0.08, 0.05, 0.05, 0.92)
+    sb.border_color = Color(0.86, 0.72, 0.30)
+    sb.set_border_width_all(3)
+    sb.set_corner_radius_all(8)
+    sb.content_margin_left = 32
+    sb.content_margin_right = 32
+    sb.content_margin_top = 20
+    sb.content_margin_bottom = 20
+    panel.add_theme_stylebox_override("panel", sb)
+    var vb := VBoxContainer.new()
+    vb.add_theme_constant_override("separation", 6)
+    panel.add_child(vb)
+    var title := Label.new()
+    title.text = "THE HOST IS DRIVEN OFF" if String(info.get("outcome", "")) == "victory" else "BELLMIRE HAS FALLEN"
+    title.add_theme_font_size_override("font_size", 40)
+    title.add_theme_color_override("font_color", Color(1.0, 0.86, 0.45))
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    vb.add_child(title)
+    var dur := int(info.get("duration_s", 0))
+    var dur_str := "%d:%02d" % [dur / 60, dur % 60]
+    var meta := Label.new()
+    meta.text = "Duration %s  |  Raiders felled %d" % [dur_str, int(info.get("raiders_killed_total", 0))]
+    meta.add_theme_font_size_override("font_size", 20)
+    meta.add_theme_color_override("font_color", Color(0.85, 0.85, 0.80))
+    meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    vb.add_child(meta)
+    var kb := String(info.get("killing_blow", ""))
+    var fh := String(info.get("first_hit", ""))
+    if kb != "" or fh != "":
+        var hon := Label.new()
+        var line := ""
+        if fh != "":
+            line += "First Blood @%s" % fh
+        if kb != "":
+            if line != "":
+                line += "  |  "
+            line += "Killing Blow @%s" % kb
+        hon.text = line
+        hon.add_theme_font_size_override("font_size", 20)
+        hon.add_theme_color_override("font_color", Color(1.0, 0.75, 0.25))
+        hon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        vb.add_child(hon)
+    var top: Array = info.get("top_damage", [])
+    if top.size() > 0:
+        var lh := Label.new()
+        lh.text = "— TOP DAMAGE —"
+        lh.add_theme_font_size_override("font_size", 18)
+        lh.add_theme_color_override("font_color", Color(0.90, 0.78, 0.40))
+        lh.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        vb.add_child(lh)
+        for row in top:
+            var r: Dictionary = row
+            var rl := Label.new()
+            rl.text = "@%s — %d" % [String(r.get("name", "")), int(r.get("dmg", 0))]
+            rl.add_theme_font_size_override("font_size", 20)
+            rl.add_theme_color_override("font_color", Color(1.0, 1.0, 0.95))
+            rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+            vb.add_child(rl)
+    var layer_id := _raid_summary_layer.get_instance_id()
+    get_tree().create_timer(15.0).timeout.connect(func() -> void:
+        var o := instance_from_id(layer_id)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+
+## SV-191-Y: villager panic flag. Villagers (non-hero townsfolk) check this to
+## route into a flee / cower state. Full state wiring is in townsfolk.gd; here
+## we just set a boolean the villager tick reads.
+var _raid_panic_on := false
+func _raid_panic(on: bool) -> void:
+    _raid_panic_on = on
+# ========== end SV-191 Jestiny raid helpers ===============================
+
 ## D63: THE FESTIVAL IS AN EVENT, NOT A BOOLEAN. A festival has a REASON (the
 ## quiet market-day timer stays as the baseline; a raid beaten back, the town
 ## growing a level, a hero home from the scar and a viewer's gift cause one), it
@@ -5564,6 +5810,10 @@ func _process(delta: float) -> void:
     if chat:
         _viewer_muster(delta)
     _festival_pass(delta)
+    # SV-191-M: tick the Jestiny-raid HUD overlay. Guarded internally by
+    # _raid_hud_on so the no-op cost is one bool read per frame otherwise.
+    if _raid_hud_on:
+        _raid_hud_update()
     _work_sounds(delta)
     if persist:
         _save_t -= delta

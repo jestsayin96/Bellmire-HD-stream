@@ -141,13 +141,17 @@ const NEW_TYPES := {
                    "ways": {"basin": {"rate": 4.0, "tip": 0.30, "line": "The Leech's basin goes over - what it drank runs out across the floor."}},
                    "homes": []},
     ## SV-184: Jestiny, the paid-raid nemesis (bits tier 4, 7500 bits, 2-week global CD).
-    ## h 2.0 is chibi-scale, matches the stream read-distance of a tall raider.
+    ## SV-191-A: h 2.0 made her read at 0.9m (native mesh) on live verify, visibly smaller
+    ## than the corgis. Mr E wants her 3 chibis tall (~4m). h 4.0 asks Monster to normalize
+    ## the mesh to 4m; scale 4.0 + y_offset 0.44 are the raids.gd._spawn_jestiny override
+    ## applied after add_child in case the AABB measurement fails for this static glb.
     ## Static body (no armature); anims {} signals that so Monster takes the procedural
     ## step-and-rock gait path. homes [] - she is NOT a random dungeon draw; she enters
     ## only through raids.gd._spawn_jestiny on a bits_summon cheer. family "pantheon" so
     ## she is not mis-sorted into undead/beast/fiend by anything that filters by family.
-    "jestiny":   {"name": "Jestiny", "path": PAN + "jestiny.glb", "anims": {}, "hp": 2.0, "atk": 1.5, "spd": 3.5, "h": 2.0,
+    "jestiny":   {"name": "Jestiny", "path": PAN + "jestiny.glb", "anims": {}, "hp": 2.0, "atk": 1.5, "spd": 3.5, "h": 4.0,
                    "lift": 0.0, "family": "pantheon", "own_body": true,
+                   "scale": 4.0, "y_offset": 0.44,
                    "ways": {}, "homes": []},
     "scarrat":    {"name": "scar rat", "path": MON + "Rat.glb", "anims": A_RAT, "hp": 0.8, "atk": 0.9, "spd": 5.4, "h": 0.8, "lift": 0.0,
                    "family": "beast", "tint": Color(0.72, 0.88, 0.62), "glow": Color(0.20, 0.50, 0.12),

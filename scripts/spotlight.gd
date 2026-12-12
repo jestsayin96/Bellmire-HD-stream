@@ -436,14 +436,76 @@ func _on_raid_override_start() -> void:
 	_pin_raid_angles()
 	for l in LANES:
 		(_amb[l] as Dictionary)["t"] = 0.0
+	# SV-191-D: raid-override text labels. Each pane gets a bright summary strip
+	# so viewers can read the pane's role in the fight at a glance ("Bits pane:
+	# the boss", "Points pane: THE HOST IS AT THE GATES"). Updated per tick in
+	# _raid_label_tick while the override is on.
+	_raid_label_ensure()
+	_raid_label_show(true)
 	_relayout()
 
 func _on_raid_override_end() -> void:
 	_raid_override = false
 	_raid_pinned.clear()
+	_raid_label_show(false)
 	for l in LANES:
 		(_amb[l] as Dictionary)["t"] = 0.0   # re-pick resting subject at once
 	_relayout()
+
+## SV-191-D: one Label per raid-override pane, created once and reused. Lives
+## inside each pane's own box so HudDock keeps it with the pane.
+var _raid_labels: Dictionary = {}       # lane -> Label
+
+func _raid_label_ensure() -> void:
+	for l in LANES:
+		if _raid_labels.has(l) and is_instance_valid(_raid_labels[l]):
+			continue
+		var p: Dictionary = _panes.get(l, {})
+		if p.is_empty():
+			continue
+		var box: Control = p["box"]
+		var lb := Label.new()
+		lb.add_theme_font_size_override("font_size", UiTheme.px(UiTheme.T_PANE_SUBHEAD))
+		lb.add_theme_color_override("font_color", Color(1.0, 0.92, 0.55))
+		lb.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+		lb.add_theme_constant_override("outline_size", UiTheme.px(6))
+		lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lb.visible = false
+		lb.position = Vector2(UiTheme.px(12), UiTheme.px(54))
+		box.add_child(lb)
+		_raid_labels[l] = lb
+
+func _raid_label_show(on: bool) -> void:
+	for l in LANES:
+		if not _raid_labels.has(l):
+			continue
+		var lb: Label = _raid_labels[l]
+		if is_instance_valid(lb):
+			lb.visible = on
+			if on:
+				lb.text = _raid_label_text(l)
+
+func _raid_label_text(l: String) -> String:
+	match l:
+		"bits":
+			var cred := _raid_summon_credit()
+			return "SUMMONED BY @%s" % cred if cred != "" else "THE BOSS"
+		"points":
+			return "THE HOST IS AT THE GATES"
+		"subs":
+			return "DEFENDERS OF BELLMIRE"
+	return ""
+
+## SV-191-D / SV-191-L: shared helper so the pane label and the UI banner read
+## the same credit when raids.gd set it ahead of the raid.
+func _raid_summon_credit() -> String:
+	if town == null:
+		return ""
+	var rd = town.get("raids")
+	if rd == null:
+		return ""
+	var cred: Variant = rd.get("_bits_summon_banner_credit")
+	return String(cred) if cred != null else ""
 
 func _pin_raid_angles() -> void:
 	_raid_pinned.clear()

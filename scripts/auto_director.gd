@@ -324,11 +324,29 @@ func _process(delta: float) -> void:
 ## ---- L64.2/.3 helpers
 func _pm(s: Dictionary) -> Dictionary:
     var sk := String(s.get("shot", ""))
+    # SV-191-C: during a bits_summon raid, the shoulder on the "raid" story
+    # holds 8-25 s instead of 6-16 s. Mr E's live verify showed the camera
+    # flickering out of raid every ~10 s to a tour push and back in 1 s
+    # later - the viewer never got a sustained look at Jestiny. Longer
+    # hold here keeps her on screen between tour breaths. Scheduled and
+    # rally raids keep the stock shoulder window.
+    if sk == "shoulder" and String(s.get("key", "")) == "raid" and _bits_summon_now():
+        return {"min": 8.0, "max": 25.0}
     if SHOTS.has(sk):
         return SHOTS[sk]
     if TWITCH_CUTS.has(sk):                        # SV-181-B: honour Twitch-cut hold windows
         return TWITCH_CUTS[sk]
     return {"min": HOLD_MIN, "max": HOLD_MAX}
+
+## SV-191-C: cheap check so _pm can route bits_summon raids to a longer
+## shoulder window without having to carry source through every cut dict.
+func _bits_summon_now() -> bool:
+    if town == null:
+        return false
+    var rd = town.get("raids")
+    if rd == null:
+        return false
+    return bool(rd.get("_bits_summon_active"))
 
 ## SV-181-B: queue a Twitch-event cut. Called from twitch_eventsub.gd on
 ## each wired Twitch event (follow, sub, cheer, poll begin, prediction

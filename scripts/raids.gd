@@ -90,7 +90,7 @@ const SKELETONS := ["warrior", "cutpurse", "minion"]
 const JESTINY_KEY := "jestiny"
 const JESTINY_NAME := "Jestiny"
 const JESTINY_BODY := "jestiny"              # SV-184: was JESTINY_PLACEHOLDER_BODY = "broodglut"
-const JESTINY_HP := 95.0                     # ~3x normal raider's 30
+const JESTINY_HP := 150.0                    # SV-183-C: was 95 (fight ran ~25s, too quick for 7500-bit paid raid); 150 -> ~40s
 const JESTINY_ATK := 12.0                    # ~2x normal raider's 5.5
 const JESTINY_SPEED := 3.5
 const JESTINY_SWING := 2.8                   # slower melee than normal 1.1 - specials carry damage
@@ -103,7 +103,7 @@ const JESTINY_CARDS_PER_FAN := 3
 const JESTINY_CARD_CD := 2.2
 const JESTINY_BUFF_RADIUS := 8.0
 const JESTINY_DEBUFF_RADIUS := 8.0
-const JESTINY_RED_LUCK_MIN_ALLIES := 3
+const JESTINY_RED_LUCK_MIN_ALLIES := 2       # SV-183-A: was 3 - gate never opened with only 2 bandits (the other allies are Jestiny herself)
 const JESTINY_RED_LUCK_MULT := 1.3           # +30% allies' atk
 const JESTINY_RED_LUCK_DUR := 10.0
 const JESTINY_RED_LUCK_CD := 25.0
@@ -160,6 +160,11 @@ func raid(source := "") -> void:
         from_dungeon = randf() < 0.62 if source == "" else source == "scar"
     var day := economy.day
     var n: int = min(8, 2 + randi() % 3 + int(day / 3) + int(economy.renown / 12))
+    # SV-183-B: a paid 7500-bit Summon raid is the most expensive viewer action
+    # in the game; floor the bandit count at 5 so Jestiny's Host actually looks
+    # like one. Jestiny (+1) + 5 bandits = 6 total, still under MAX 8.
+    if source == "bits_summon":
+        n = max(n, 5)
     # D9: initiative - d20 + DEX for the raiders and for the watch; the side
     # that wins swings first
     _init_raid = Dice.d20() + 1

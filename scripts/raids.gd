@@ -160,11 +160,12 @@ func raid(source := "") -> void:
         from_dungeon = randf() < 0.62 if source == "" else source == "scar"
     var day := economy.day
     var n: int = min(8, 2 + randi() % 3 + int(day / 3) + int(economy.renown / 12))
-    # SV-183-B: a paid 7500-bit Summon raid is the most expensive viewer action
-    # in the game; floor the bandit count at 5 so Jestiny's Host actually looks
-    # like one. Jestiny (+1) + 5 bandits = 6 total, still under MAX 8.
+    # SV-190-B: paid 7500-bit Summon is the most expensive viewer action - floor
+    # it at 25 raiders so Jestiny's Host actually looks like one. Jestiny (+1) +
+    # 25 raiders = 26 total. Overrides the MAX 8 cap above - bits_summon is the
+    # one source permitted to exceed it. (SV-183-B was 5; too small for $75.)
     if source == "bits_summon":
-        n = max(n, 5)
+        n = 25
     # D9: initiative - d20 + DEX for the raiders and for the watch; the side
     # that wins swings first
     _init_raid = Dice.d20() + 1

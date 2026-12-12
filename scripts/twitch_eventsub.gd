@@ -62,6 +62,9 @@ const REWARDS := {
     "rally": {"title": "Bellmire: Rally my hero", "cost": 600, "action": "rally",
         "prompt": "Your hero is rallied - stronger, swifter, fearless, and mending - for their next delve. Raise one first with !enlist.",
         "background_color": "#9B59B6", "lane": "points", "seconds": 15.0},
+    "teleport": {"title": "Bellmire: Teleportation stone", "cost": 1000, "action": "teleport",
+        "prompt": "Pull your hero home to Bellmire from wherever they are. Anti-stuck, costs nothing to use. Raise one first with !enlist.",
+        "background_color": "#7D3C98"},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)
     "roll": {"title": "Roll for Bellmire", "cost": 750, "action": "roll",
         "prompt": "A d20 for the town. Type build, festival, or a law by name - anything else and fate picks. 20 is a triumph; 1 backfires.",
@@ -713,6 +716,12 @@ func _do_reward(uid: String, want: Dictionary, title: String, login: String = ""
             _spot(uid, "points", 15.0, "rallies their hero for the next delve")
             if login != "":
                 _on_twitch_reply(login, "your hero is rallied for the next delve.")
+        "teleport":
+            if town and town.has_method("_on_teleport_home"):
+                town.call("_on_teleport_home", uid)
+            _spot(uid, "points", 15.0, "steps back into Bellmire")
+            if login != "":
+                _on_twitch_reply(login, "your hero is pulled home to Bellmire.")
         _:
             _spot(uid, String(want.get("lane", "points")), float(want.get("seconds", 15.0)), "redeemed " + title)
             if login != "":

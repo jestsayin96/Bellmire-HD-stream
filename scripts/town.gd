@@ -6996,6 +6996,28 @@ func _on_rally(uid: String) -> void:
         tag_feed("rally", [hname])
         print("FEED ", feed.back())
 
+func _on_teleport_home(uid: String) -> void:
+    # SV-177 e11: anti-stuck teleport reward. Drops the hero from the delve queue and
+    # from chat.away, same as delve.ended does for a returning survivor, so the chat
+    # bot stops thinking they are elsewhere. A live delve body (if any) finishes on
+    # its own; the viewer is "home" from the chat/snapshot POV right away.
+    if roster == null:
+        return
+    var h: Dictionary = roster.get_hero(uid)
+    if h.is_empty():
+        return
+    var hname := String(h.get("name", "A hero"))
+    var was_away := chat.away.has(uid)
+    chat.away.erase(uid)
+    chat.delve_queue.erase(uid)
+    if was_away:
+        feed.append("A column of light sets %s down in Bellmire square - the way out of wherever." % hname)
+    else:
+        feed.append("%s steps into Bellmire square - didn't see them leave." % hname)
+    tag_feed("teleport", [hname])
+    print("FEED ", feed.back())
+
+
 func _on_delve(uid: String) -> void:
     if not heroes.has(uid) or not _scar_info.has("post"):
         return

@@ -5305,32 +5305,14 @@ function shopCard(g, passing, shopName) {
       }
     };
     orderBtn.addEventListener("click", fireOrder);
-    foot.append(orderBtn);
-    // Clicking anywhere on the card (except a button) also orders.
-    li.addEventListener("click", (ev) => {
-      const t = ev.target;
-      if (t && t.closest && t.closest("button")) return;
-      fireOrder(ev);
-    });
-    li.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fireOrder(ev); } });
-  }
-  li.append(foot);
-  const peek = el("span", "gc-peek");
-  peek.append(itemPic(nm, "big"));
-  peek.append(el("span", "gc-pname", nm));
-  peek.append(el("span", "gc-pline", "Costs " + cost + " gold" + (g && g.qty != null && Number.isFinite(+g.qty) ? "  \u00b7  " + num(g.qty) + " on the shelf" : "")));
-  if (rar) peek.append(el("span", "gc-pline", cap(rar) + (rc ? "" : "")));
-  if (passing) peek.append(el("span", "gc-pline", "Passing through with the caravan"));
-  else if (shopName) peek.append(el("span", "gc-pline", "At " + ctrlStrip(shopName).slice(0, 40)));
-  // SV-177: per-card counter override lives in the peek overlay (visible on hover/focus). Keyboard + mouse both work.
-  if (!passing && shopName) {
+    // SV-177 e4: counter override lives on the card foot (always visible, not in the hover peek).
+    // Moving it out of .gc-peek fixes the bug where opening the dropdown lost hover and the peek
+    // collapsed before mousedown landed on the <select>.
     const _COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
     const _inferred = inferCounterForShop(shopName, nm);
-    const row = el("label", "gc-cctr-row");
-    row.append(document.createTextNode("Counter:\u00a0"));
     const sel = document.createElement("select");
     sel.className = "gc-cctr";
-    sel.title = "Override which counter handles this buy (default is picked from the shop and item name).";
+    sel.title = "Pick which counter handles this buy. Default is the inferred counter for this shop + item.";
     const autoOpt = document.createElement("option");
     autoOpt.value = "";
     autoOpt.textContent = "auto \u00b7 " + _inferred;
@@ -5348,9 +5330,24 @@ function shopCard(g, passing, shopName) {
       ev.stopPropagation();
       chosenCounter = String(sel.value || "");
     });
-    row.append(sel);
-    peek.append(row);
+    foot.append(sel);
+    foot.append(orderBtn);
+    // Clicking anywhere on the card (except a button OR the counter select) also orders.
+    li.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (t && t.closest && (t.closest("button") || t.closest("select"))) return;
+      fireOrder(ev);
+    });
+    li.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fireOrder(ev); } });
   }
+  li.append(foot);
+  const peek = el("span", "gc-peek");
+  peek.append(itemPic(nm, "big"));
+  peek.append(el("span", "gc-pname", nm));
+  peek.append(el("span", "gc-pline", "Costs " + cost + " gold" + (g && g.qty != null && Number.isFinite(+g.qty) ? "  \u00b7  " + num(g.qty) + " on the shelf" : "")));
+  if (rar) peek.append(el("span", "gc-pline", cap(rar) + (rc ? "" : "")));
+  if (passing) peek.append(el("span", "gc-pline", "Passing through with the caravan"));
+  else if (shopName) peek.append(el("span", "gc-pline", "At " + ctrlStrip(shopName).slice(0, 40)));
   li.append(peek);
   return li;
 }

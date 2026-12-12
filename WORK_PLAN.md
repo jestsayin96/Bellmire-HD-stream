@@ -3857,3 +3857,78 @@ PUSH NOTIFICATION: NONE SENT this cycle. First cycle post Mr-E-verify; no regres
 PUSH NOTIFICATION: NONE SENT this cycle. Second routine post Mr-E-verify; no regression, no new signal. SV-196 retired the deferred-nudge.
 
 === SV-198 WATCHDOG. NO ENGINE CHANGE. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-198-A — 2026-12-12 14:35 CT / 20:35 UTC)
+
+**Mid-cycle: Mr E came online in-session and handed SV-191 directive. Shipped laptop `dceedb9c4` (10495), 23 of 25 sections (A-W), 894 insertions across 5 files, headless import 0 errors.**
+
+- main `516c9262b` (10456) pushed, 0 ahead after the SV-198 WP block above
+- laptop `dceedb9c4` (10495) pushed, 0 ahead — SV-191 pass A-W
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on all 3 asset URLs, byte-for-byte unchanged since SV-197
+- Godot: not running. SV-191 was verified with `godot --headless --quit-after 3` → returncode 0, zero script errors across raids.gd / bestiary.gd / auto_director.gd / spotlight.gd / town.gd
+
+**What shipped in SV-191 A-W:**
+
+- **A**: Jestiny h 2.0→4.0 + scale 4.0 + y_offset 0.44 in bestiary; `_spawn_jestiny` applies scale AND y_offset post-add_child so the override lands even if Monster's AABB probe misses. She reads at ~3 chibi heights now.
+- **B**: Debug print at the SV-190-E `town.director().add_cut("jestiny_intro", ...)` site — the ok path prints `jestiny_intro add_cut ok  dir=... at=...`; the no-fire path prints every reason it failed (has_method / dir null / add_cut method). Mr E's next boot will show which one.
+- **C**: `auto_director._pm` returns `{min:8.0, max:25.0}` when `shot=="shoulder" AND key=="raid" AND town.raids._bits_summon_active`. Only bits_summon raids widen; scheduled + rally keep 6–16 s.
+- **D**: Spotlight raid-override gains text strip per pane — bits "SUMMONED BY @buyer" (reads `raids._bits_summon_banner_credit`), points "THE HOST IS AT THE GATES", subs "DEFENDERS OF BELLMIRE". Labels created lazily, shown on raid start, hidden on end.
+- **E**: Miniboss bodies get `node.scale * 1.5` at compose-wave spawn. Jestiny(4x) > miniboss(1.5x) > bandit/monster(1x).
+- **F**: 5–6-line flavor pools for bomb / card / red-luck / fools-step announces. Random pick per call keeps the 30-s dedupe guard working but almost never catches twice.
+- **G**: Jestiny AI targeting. When no defender is within 3.5 m, `_jestiny_ai_step` pathfinds via `_step(…)` to the nearest standing building (non-ruined, non-landmark, non-special) and fires `_wreck_a_building(true)` on arrival. 9 s personal cooldown.
+- **H**: `_jestiny_vfx_at(kind, pos)` spawns CPUParticles3D per special — bomb (red/black burst), card (white spin), fools_step (red puff), red_luck (crimson flare). Auto-freed after 1.8 s.
+- **I**: `town._set_raid_ambience(on)` shifts sky top/horizon to deep red, lowers sun 0.6x, ambient 0.6x, fog_light_color to red, fog_density boosted. Reverts on end from a saved snapshot.
+- **J**: Confirmed BossBar (`boss_bar.gd`) already picks up Jestiny via `find_lord()` reading Monster.hp/max_hp. No new HP bar code; the existing WoW-style top-centre bar is the display.
+- **K**: 6 taunt pools — spawn, hero_death, miniboss_death, phase2, phase3. All routed through `_jestiny_announce` (town feed + BellmireBro chat).
+- **L**: `town._set_summon_banner(credit)` draws persistent top-of-screen banner on a dedicated CanvasLayer. `raids.set_summon_credit(login)` is the public setter twitch_eventsub.gd / chatcmd.gd should call ahead of raid('bits_summon'). Unwired for now = banner shows generic until then.
+- **M**: `town._show_raid_hud(on)` + `_raid_hud_update()` ticked from town._process — "JESTINY N% | HOST N | DEFENDERS N | mm:ss" on another CanvasLayer.
+- **N / O**: `_jestiny_play_sound(path, pos, db)` spawns AudioStreamPlayer3D at pos. Paths point at `res://assets/audio/jestiny/jestiny_bell.wav` (spawn) and `jestiny_laugh.wav` (specials) and `jestiny_loss_laugh.wav` (town-wipe). ResourceLoader.exists guard → missing files are no-op, no crash. Audio pipeline lands the files, they play immediately on the next raid.
+- **P**: MVP callouts in `_distribute_jestiny_loot` BEFORE the spoils list — "Top Damage: @X (N dealt)", "Killing Blow: @Y", "Savior: @Z (N felled)".
+- **Q**: `_track_jestiny_damage(uid, dmg, killed)` fires in `_engage`'s defender-strikes-raider branch when target kind == JESTINY_KEY. First-hit uid latched on first non-zero hit (announces "@X drew first blood"); killing-blow uid latched on the fatal hit. `_distribute_jestiny_loot` prepends `JESTINY_FIRST_HIT_LOOT` (Jester's Cracked Mirror, 600g) and `JESTINY_KILLING_BLOW_LOOT` (Red-silk Shroud of the Fallen Host, 800g) to those viewers' spoils. Per-viewer kill tally in `_bits_summon_kills_by_uid` for the Savior MVP line.
+- **R**: `_jestiny_check_phase_gates` latches phase 2 at hp_frac ≤ 0.50, taunt from JESTINY_TAUNT_ON_PHASE2, cadence mult 1/1.3 (division into cooldowns = 30% faster).
+- **S**: Phase 3 at hp_frac ≤ 0.25, phase 3 taunt, cadence 1/1.6 = 60% faster, teleport to `town._town_center()` with Fool's Step VFX puff at old + new positions.
+- **T**: `town._show_raid_summary(info)` draws a PanelContainer card at screen centre for 15 s on victory AND loss. Shows title / duration / raiders felled / first blood / killing blow / top 5 damage.
+- **U**: `raids.on_jestiny_loss()` public API. Fires the loss line, loss laugh at town centre, summary card (outcome=loss), chronicle entry, ambience unwind, and lifts `_bits_summon_active`. **town.gd's wipe-detector is NOT wired to call this yet** — SV-192+ needs to hook into whatever triggers "town wiped" and `town.raids.on_jestiny_loss()`. The raids.gd side is complete.
+- **V**: `town._add_jestiny_trophy()` is hooked from raids.gd on victory. town.gd side is a stub for now — needs persistence + mesh placement in SV-192.
+- **W**: `_chronicle_survivors` fires on both victory and loss paths — one Chronicle line listing every active viewer uid as having stood against Jestiny.
+
+**Deferred post-launch (noted in commit):**
+
+- **X**: Corpse-slide physics. Pre-existing issue. Needs targeted `linear_velocity = Vector3.ZERO + sleeping = true` after 0.5 s in Townsfolk / Monster death paths. Out of scope for this cycle.
+- **Y**: Full villager flee state. `town._raid_panic(on)` sets `_raid_panic_on` boolean, but no townsfolk-side consumer yet. SV-192 wires townsfolk.gd's villager tick to check the flag and route into a flee-to-building state.
+
+**SV-196-A SSAO fix status:** untested in-game still (log mtime 12:53 CT unchanged since SV-196). Will verify on Mr E's next boot alongside SV-191.
+
+**For TL next (:17 even, 16:17 CT):**
+- Hub + repo health.
+- If Godot comes up, grep godot.log for:
+  - `environment_set_ssao` → zero = SV-196-A works; any hits = ship SV-196-B per SV-198 wrap draft
+  - `jestiny_intro add_cut` → `ok` prefix = SV-190-E hook wired; `SKIPPED` prefix = SV-191-B debug caught it, read the printed reason
+  - any SCRIPT ERROR line, especially from the 5 SV-191 files
+- If Mr E runs `!testbits 7500` and raids.gd fires bits_summon, note:
+  - Jestiny visible scale (~3 chibis = success)
+  - director held on raid shoulder for 8+ s per hold (vs flickering to tour every 10 s)
+  - CPUParticles3D puffs on each special
+  - HUD overlay text ("JESTINY N%...")
+  - Red sky shift
+  - MVP callouts at raid end
+  - First-hit / killing-blow announces
+
+**For SV-199 next (:17 odd, 17:17 CT):**
+- If SV-191 verified clean, start wrapping Section U (hook town-wipe to `raids.on_jestiny_loss()`) + V (persist trophy) + X (corpse physics) + Y (villager flee consumer).
+- If SV-196-A proves insufficient on the new log, ship SV-196-B per SV-198's drafted diff.
+- If a NEW regression surfaces from SV-191, triage by bank (CRITICAL → fix now, HIGH → fix next cycle, MEDIUM → defer).
+- Audio files for N / O / U will likely land under `C:\hd adventure\jests-hd-medieval-adventure\assets\audio\jestiny\` — confirm the paths match `JESTINY_BELL_AUDIO` / `JESTINY_LAUGH_AUDIO` / `JESTINY_LOSS_LAUGH_AUDIO` constants in raids.gd. If the pipeline writes differently-named files, update the constants rather than renaming the files.
+
+### Standing orders unchanged
+
+- BITS RULE: zero live bit cheering by anyone, Mr E included. `!testbits <n>` only.
+- Engine → laptop; hub → main. No force-push, no history rewrite.
+- Never create parallel SV scheduled task — update `trig_01UxbP6wh5ogCCQdGYdnfw7c` in place.
+- Debug verbs owner + local_* gated. `C:\hd adventure\trial-and-error-reference` untouched. `music-studio` read-only.
+- Never commit `supabase.json` or any secret. Blender bridge subprocess must never pipe `-F -` to git — tempfile first (this cycle used tempfile for the SV-191 commit).
+
+PUSH NOTIFICATION: SENT. Banner "SV-191 shipped: Jestiny full polish pass (23 of 25 sections, A-W) on laptop dceedb9c4." Full `<routine_summary>` wrapped. Launch unblocked pending Mr E's in-game verify.
+
+=== SV-198-A SV-191 FULL POLISH PASS SHIPPED. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

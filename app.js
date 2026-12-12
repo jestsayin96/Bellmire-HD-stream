@@ -1684,6 +1684,21 @@ function heroCard(h, isOpen, isMine) {
   crest.setAttribute("aria-hidden", "true");
   crest.append(icon(classIcon(h.class)));
   sg.append(crest);
+  // SV-177 e13: overlay the viewer's own Twitch profile picture on their sigil. Only on the
+  // signed-in viewer's own hero (not others). The avatar is loaded lazy with a broken-image
+  // fallback that just hides it, keeping the sigil as the base. Doesn't block render if the
+  // URL isn't resolved yet; the next paint() picks it up.
+  if (isMine && twAvatarUrl) {
+    const av = document.createElement("img");
+    av.className = "havatar";
+    av.src = twAvatarUrl;
+    av.alt = "";
+    av.setAttribute("loading", "lazy");
+    av.setAttribute("decoding", "async");
+    av.setAttribute("referrerpolicy", "no-referrer");
+    av.addEventListener("error", () => { try { av.remove(); } catch (e) {} });
+    sg.append(av);
+  }
   const idb = el("span", "hid");
   idb.append(el("span", "hname", nameOf(h) || "(no name)"));
   // name gets the full body width; the class line and the AC/HP pair share a row below it
@@ -3752,7 +3767,48 @@ const TW_USERS = "https://api.twitch.tv/helix/users";
 const TW_SCOPES = "chat:read chat:edit";         // the guild chat (H8) and nothing more; was "" before H8
 let twToken = null;                              // in memory only, this session only
 let twLogin = null;                              // the signed-in viewer's own login, memory only
+let twAvatarUrl = null;                          // SV-177 e13: viewer's own Twitch profile_image_url, memory only
 let twPolling = false;
+
+// SV-177 e13: resolve the signed-in viewer's Twitch profile picture, at most once per session.
+// Prefers session.user.user_metadata (populated by Supabase from the Twitch OAuth payload),
+// falls back to a single Helix /users call authenticated with twToken. Fails silent (no throw);
+// caller renders without an avatar if this returns null. On success, calls paint() so any
+// already-rendered hero rows pick up the image on the next paint cycle without the viewer
+// having to reload.
+async function ensureMyTwitchAvatar() {
+  if (twAvatarUrl) return twAvatarUrl;
+  // 1) Try session metadata first (no network).
+  try {
+    const m = session && session.user && session.user.user_metadata;
+    const fromMeta = m && (m.avatar_url || m.picture);
+    if (fromMeta && typeof fromMeta === "string" && fromMeta.indexOf("https://") === 0) {
+      twAvatarUrl = fromMeta;
+      try { paint(); } catch (e) {}
+      return twAvatarUrl;
+    }
+  } catch (e) {}
+  // 2) Fall back to Helix /users (no params -> token owner). Needs twToken + TWITCH_CLIENT_ID.
+  if (!twToken || !TWITCH_CLIENT_ID) return null;
+  try {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    const r = await fetch(TW_USERS, {
+      headers: { "Client-Id": TWITCH_CLIENT_ID, "Authorization": "Bearer " + twToken },
+      signal: ctl.signal,
+    });
+    clearTimeout(tm);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const u = Array.isArray(j && j.data) && j.data[0];
+    if (u && typeof u.profile_image_url === "string" && u.profile_image_url.indexOf("https://") === 0) {
+      twAvatarUrl = u.profile_image_url;
+      try { paint(); } catch (e) {}
+      return twAvatarUrl;
+    }
+  } catch (e) {}
+  return null;
+}
 
 function signinSay(html, cls) {
   const box = $("signinState");
@@ -3834,6 +3890,9 @@ async function spotlightMe() {
 
 // match the viewer's Twitch login to a hero and spotlight it. Read-only, DOM only.
 function highlightMyHero(login) {
+  // SV-177 e13: resolve the Twitch avatar for the signed-in viewer (once per session).
+  if (typeof ensureMyTwitchAvatar === "function") { ensureMyTwitchAvatar().catch(() => {}); }
+
   const p = last ? (MOCK ? withMock(last.payload) : last.payload) : null;
   const heroes = p ? arr(p.heroes) : [];
   const mine = heroes.find((h) => String(h.name || "").toLowerCase() === login);

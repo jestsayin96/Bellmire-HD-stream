@@ -97,7 +97,11 @@ func _say(line: String) -> void:
 
 ## ------------------------------------------------------------------ raid
 func raid(source := "") -> void:
-    if _level() < RAIDS_FROM_LEVEL:
+    # SV-177 e8 (11 Dec): log every call, and let a paid 'bits_summon' bypass
+    # the market-town level gate - viewers paid 1000+ bits for the host, it fires.
+    print("[RAIDS] raid('", source, "') level=", _level(), " gate=", RAIDS_FROM_LEVEL)
+    if source != "bits_summon" and _level() < RAIDS_FROM_LEVEL:
+        print("[RAIDS] skipped - town level ", _level(), " < ", RAIDS_FROM_LEVEL)
         return
     raids += 1
     var from_dungeon := randf() < 0.62 if source == "" else source == "scar"

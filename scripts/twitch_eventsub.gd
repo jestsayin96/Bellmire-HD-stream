@@ -44,22 +44,22 @@ const FORBIDDEN := ["boss", "monster", "spawn", "raid", "mob", "goblin", "horde"
         "drop", "chest", "treasure", "invade", "titan"]
 ## Bellmire's rewards: key -> settings. The key is ours; Twitch gives the id.
 const REWARDS := {
-    "spotlight": {"title": "Spotlight my hero", "cost": 500, "action": "spotlight",
+    "spotlight": {"title": "Bellmire: Spotlight my hero", "cost": 500, "action": "spotlight",
         "prompt": "The eye of Bellmire turns to your hero for a while. Raise one first with !enlist.",
         "background_color": "#2AA198", "lane": "points", "seconds": 15.0},
-    "delve": {"title": "Send my hero delving", "cost": 400, "action": "delve",
+    "delve": {"title": "Bellmire: Send my hero delving", "cost": 400, "action": "delve",
         "prompt": "Your hero sets out for the scar with the next party. Raise one first with !enlist.",
         "background_color": "#B5462E"},
-    "fish": {"title": "Send my hero fishing", "cost": 150, "action": "fish",
+    "fish": {"title": "Bellmire: Send my hero fishing", "cost": 150, "action": "fish",
         "prompt": "Your hero heads to the docks to fish. Raise one first with !enlist.",
         "background_color": "#2E7DB5"},
-    "join": {"title": "Join the delve", "cost": 300, "action": "join",
+    "join": {"title": "Bellmire: Join the delve", "cost": 300, "action": "join",
         "prompt": "Your hero joins the party forming at the scar mouth. Raise one first with !enlist.",
         "background_color": "#B58E2E"},
-    "patch": {"title": "Patch up my hero", "cost": 250, "action": "patch",
+    "patch": {"title": "Bellmire: Patch up my hero", "cost": 250, "action": "patch",
         "prompt": "Your hero is handed a healing potion for the next delve. Raise one first with !enlist.",
         "background_color": "#4BB54B"},
-    "rally": {"title": "Rally my hero", "cost": 600, "action": "rally",
+    "rally": {"title": "Bellmire: Rally my hero", "cost": 600, "action": "rally",
         "prompt": "Your hero is rallied - stronger, swifter, fearless, and mending - for their next delve. Raise one first with !enlist.",
         "background_color": "#9B59B6", "lane": "points", "seconds": 15.0},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)

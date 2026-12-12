@@ -265,6 +265,20 @@ func _process(delta: float) -> void:
     elif String(best["key"]).begins_with("lord_") and not String(_cur["key"]).begins_with("lord_"):
         cut = true                              # a lord has risen: go now
         why = "lord_rises"
+    elif String(best["key"]) == "raid" and String(_cur.get("key", "")) != "raid":
+        # SV-182-F: a raid starts - cut right away. Without this, a
+        # follow_welcome at pri 110 (SV-182-A) would hold the camera
+        # on the gate for up to 120s while the town burned, because
+        # raid at pri 95 can't beat 110 under the generic elifs below.
+        cut = true
+        why = "raid_fires"
+    elif String(best.get("shot", "")) == "cheer_summon" and String(_cur.get("shot", "")) != "cheer_summon":
+        # SV-182-F: the Host has been summoned - cut to the scar mouth
+        # right away. Same reason as raid_fires: the 10-15s reveal is
+        # the whole point of the 7500-bit tier; follow_welcome at 110
+        # beating it would bury Mr E's biggest bit moment.
+        cut = true
+        why = "summon_fires"
     elif String(best.get("shot", "")) == "hard_cut" and String(_cur.get("shot", "")) != "hard_cut":
         cut = true                              # L64.2: a death is a hard cut, at once
         why = "death"

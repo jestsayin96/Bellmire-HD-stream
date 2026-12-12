@@ -1433,7 +1433,7 @@ static func _buyer_name(buyer: String, hero: String) -> String:
             out += ch
     return out.strip_edges().left(25)
 
-func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
+func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = false) -> void:
     if town == null:
         return
     # SV-180-F-A: below the tier-0 threshold, nothing fires. Keeps raw
@@ -1534,14 +1534,18 @@ func _do_bits_tier(uid: String, bits: int, buyer := "") -> void:
     # SV-180-F-A: 14-day global cooldown. When active, the Festival we just
     # fired IS the degraded answer - announce that Jestiny is still slumbering
     # and return before the raid trigger + buyer boon.
+    # SV-188: skip_cooldown=true (passed by !testbits) bypasses both the
+    # cooldown check AND the save, so owner test calls neither trip the
+    # slumber branch nor burn the 14-day reserve for real viewers.
     var now := float(Time.get_unix_time_from_system())
-    if _last_summon_at > 0.0 and now - _last_summon_at < SUMMON_COOLDOWN_SECS:
+    if not skip_cooldown and _last_summon_at > 0.0 and now - _last_summon_at < SUMMON_COOLDOWN_SECS:
         _feed_line("Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
         if buyer != "":
             _on_twitch_reply(buyer, "Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
         return
-    _last_summon_at = now
-    _save_summon_cooldown()
+    if not skip_cooldown:
+        _last_summon_at = now
+        _save_summon_cooldown()
     # trigger a raid immediately
     var raids_node = town.get("raids") if town else null
     if raids_node and raids_node.has_method("raid"):

@@ -800,7 +800,7 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     # Twitch users never reach these (their ids are not local_*); T1's EventSub calls the API.
                     if not user_id.begins_with("local_"):
                         return ""
-                    out = _test_spot(user_id, verb, arg, arg2)
+                    out = _test_spot(user_id, verb, arg, arg2, login)
         _:
             # L69: "!how do i join" is a question with a ! on it - the ask table before silence
             var topic := ask_topic(msg.substr(1))
@@ -903,7 +903,7 @@ func _spot(uid: String, lane: String, secs: float, why: String) -> String:
     return String(spot.call(uid, lane, secs, why))
 
 ## !testbits <n> [name] / !testsub [name] / !testpoints [name]: the named hero (or your own)
-func _test_spot(user_id: String, verb: String, arg: String, arg2: String) -> String:
+func _test_spot(user_id: String, verb: String, arg: String, arg2: String, login: String = "") -> String:
     var who := arg2 if verb == "testbits" else arg
     var uid := user_id
     if who != "":

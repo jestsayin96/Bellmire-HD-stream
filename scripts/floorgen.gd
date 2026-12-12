@@ -487,7 +487,10 @@ static func make_env(theme: String, floor_y: float, boss: bool, cheap := false) 
     gt.gradient = g
     gt.width = 256
     e.adjustment_color_correction = gt
-    e.ssao_enabled = not cheap
+    # SV-196-A: SSAO is Forward+ / Compatibility only; Forward Mobile silently ignores it and
+    # warns every time make_env runs. Suppress on mobile so the log stays clean for launch.
+    var _mobile := String(ProjectSettings.get_setting("rendering/renderer/rendering_method", "forward_plus")) == "mobile"
+    e.ssao_enabled = (not cheap) and not _mobile
     e.ssao_intensity = 1.6
     # L28c: a lord's floor is graded harder - deeper shadows pulled toward the lord's colour,
     # a little more contrast and colour, the haze tinted by it

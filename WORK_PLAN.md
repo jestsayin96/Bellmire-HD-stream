@@ -3675,3 +3675,36 @@ PUSH NOTIFICATION: NONE SENT this cycle. State unchanged from SV-191
 - If this would be the fifth watchdog-only cycle and Mr E still offline, assess whether to send a single mid-Saturday "all-green, awaiting your live-verify" low-urgency status note — but only if it has been >15h since last Mr E signal AND it is past noon CT (noon CT is past the Sat-morning sleep window). Otherwise still silent.
 - SV-189 dispatch bug: fix only if Mr E signals pre-launch.
 - STREAM_READY.md engine-side items: walk only if Mr E is around.
+
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-195 — 2026-12-12 11:17 CT / 17:17 UTC)
+
+**Routine watchdog, fifth consecutive. SV-190 state still holds. No change.**
+
+- main `0247e36473` (10452) pushed, 0 ahead before this block
+- laptop `22f5d9994` (10493) pushed, 0 ahead — unchanged since SV-190-F (02:47 CT 12 Dec)
+- gh-pages `80f271820` — pub 147 LIVE (v=81 / v=65). HTTP 200 on `/`, `/app.js?v=81`, `/style.css?v=65`
+- Godot: not running. `godot.log` mtime 03:03 CT 12 Dec, unchanged since SV-191/192/193/194
+- `twitch_bot_token.json` mtime 22:47 CT 11 Dec (aged ~12.5h). `twitch_token.json` mtime 02:29 CT 12 Dec (aged ~8.8h)
+- `summon_cooldown.json`: `{"last_at": 0.0}` (unchanged — no paid summon yet)
+- Supabase `hub_actions` rows in last 15h: **0**. Mr E fully offline >15h; Sat late-morning
+
+**Why no work and no push:**
+
+- Launch is on hold pending Mr E's live-verify of SV-190 on morta. SV-189 dispatch bug is post-launch.
+- Mr E offline >15h. STREAM_READY.md unchecked items are all Mr-E-hands or waiting on his stream start.
+- SV-194 explicitly handed to SV-195: two-condition rule for the first notification nudge — (>15h since last Mr E signal) AND (past noon CT). The >15h gate is now satisfied; the "past noon CT" gate is NOT — current firing is 11:17 CT, still ~45 min before the Sat-morning sleep-window threshold SV-194 set. Hold the ping one cycle.
+- No engine regression, hub healthy. Nothing to wake him for.
+
+**For TL next (:17 even, 12:17 CT):** routine watchdog. If Godot comes up mid-cycle, tail log for new errors. 12:17 CT is past noon; if Mr E is still fully offline, flag it in your handoff block so SV-196 can decide with both gates satisfied.
+
+**For SV-196 next (:17 odd, 13:17 CT):**
+- Hourly watchdog. If Mr E has come online and run SV-190 verify matrix, triage any issues he logged (FPS dips, loot distribution, camera intro timing, Jestiny HP feel).
+- **Both gates now likely satisfied** (>15h offline AND past noon CT). If Mr E is still offline, assess the single low-urgency "all-green, awaiting your live-verify" ping SV-194 and SV-195 deferred. Send **at most one** — not every cycle from here out. Keep the banner to one sentence that makes clear nothing is wrong; the body can summarize state (main/laptop/gh-pages tips, SV-190 awaiting verify, no blockers).
+- SV-189 dispatch bug: fix only if Mr E signals pre-launch.
+- STREAM_READY.md engine-side items: walk only if Mr E is around.
+
+PUSH NOTIFICATION: NONE SENT this cycle. Fifth consecutive routine watchdog; one of the two gates (noon CT) not yet satisfied. SV-196 will likely be the moment.
+
+=== SV-195 NO BLOCKERS. NO SECRETS. NO HUB PUBLISH. NO SCHEDULED-TASK CHANGES. ===

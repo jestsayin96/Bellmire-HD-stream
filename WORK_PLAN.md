@@ -2968,3 +2968,175 @@ If TL has budget and Mr E isn't pushing anything urgent:
     says to commit - they're reference, not game-wired.
 
 === SV-185 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+===============================================================
+=== FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-186 - 2026-12-12 ~08:15 UTC) ===
+===============================================================
+
+SV-186 (jestiny.glb stale .import rescue) SHIPPED this cycle. One commit
+on laptop. Hub unchanged.
+
+  laptop 09ddfac91   SV-186: force re-import of jestiny.glb (stale
+                     .import had valid=false)
+
+=== WHAT WAS WRONG ===
+
+Mr E restarted Godot at 07:37 UTC (post-a9ed074499 repack of jestiny.glb
+without KHR_mesh_quantization) expecting the real Jestiny 3D model to
+load. godot.log at boot showed:
+
+  ERROR: Failed loading resource: res://assets/characters/pantheon/jestiny.glb.
+     at: _load (core/io/resource_loader.cpp:317)
+     GDScript backtrace (most recent call first):
+         [0] preload_all (res://scripts/bestiary.gd:959)
+         [1] _ready (res://scripts/town.gd:615)
+  ERROR: Failed loading resource: ... (second preload from line 971)
+
+Jestiny WOULD have had no visual body on bits_summon, falling back to
+broodglut placeholder or outright failing.
+
+Root cause: the jestiny.glb.import file on disk had `valid=false` from
+the pre-repack boot's failed import. Godot's import system honors that
+flag and SKIPS re-import on subsequent launches even if the source file
+changed. So repacking the .glb did nothing without clearing the stale
+.import.
+
+The .glb itself is valid. Verified via a scratch probe project
+(single-asset Godot project with just jestiny.glb): imports clean,
+produces .scn, 3 extracted material textures. No stderr. Godot 4.7.2
+is happy with the repacked file.
+
+=== WHAT THE COMMIT CONTAINS ===
+
+A fresh `assets/characters/pantheon/jestiny.glb.import` produced by
+`godot --headless --path <live_proj> --import` on the live repo. The
+new .import has `path=res://.godot/imported/jestiny.glb-95178e...scn`
+(no valid=false) and new uid `uid://kena5vu4qvod`.
+
+Grep-verified BEFORE commit: nothing else in the repo (.gd / .tscn /
+.tres / .gdshader) references the old uid `uid://dqimhwgt0tidr`. All
+jestiny.glb references are path-based (bestiary.gd:149, 951, 952,
+raids.gd:86). The uid change is invisible to game code.
+
+Side effects of the --import pass:
+ - 3 embedded material images were extracted next to the .glb
+   (jestiny_0.jpg, jestiny_1.jpg, jestiny_2.png). Not committed - they
+   regenerate on any fresh import; standard Godot embedded-image
+   workflow leaves them untracked when the source is the .glb buffer.
+ - project.godot had `scaling_3d/scale=1.0` auto-removed by Godot
+   (1.0 is default). Also removed the SV-171 r7 comments above it.
+   RESTORED via `git checkout -- project.godot` before commit, so the
+   SV-171 r7 reasoning is preserved.
+ - .godot/imported/jestiny.glb-95178e...scn + .md5 created. The
+   .godot/ dir is gitignored; the running Godot's own cache line
+   (valid=false) is still in its in-memory import map until restart.
+
+=== REPO STATE AT END OF CYCLE ===
+  - main   (bellmire-sup)   aa2ef4337 (10444). pushed, 0 ahead.
+  - laptop (jests-hd...)    09ddfac91 (10486). pushed, 0 ahead.
+  - gh-pages                80f271820 = pub 147 LIVE (v=81 / v=65), all 200.
+
+Godot is RUNNING on jestai (PIDs 16028 + 18668, started 07:37-38 UTC;
+two processes is normal - editor + running game). Log is appending
+FPS/FEED lines; game is alive. EventSub subscribed 14 of 16 at this
+boot (poll/prediction scopes now active - Sprint D re-auth already
+happened, nice!). Only 2 subs still refused: channel.hype_train.begin
+and channel.hype_train.end (both Partner-only, cannot be fixed without
+Twitch Partner status).
+
+=== WHAT MR E NEEDS TO DO ===
+
+  (1) Restart Godot. On boot, watch godot.log for:
+       - NO 'Failed loading resource' errors on jestiny.glb
+       - [BESTIARY] preloaded 28 .glbs, instantiated 18 monster bodies
+         (should go from 17 to 18 bodies because Jestiny now actually
+         instantiates - up from the pre-SV-186 failed-preload state)
+       - TWITCH_EVENTSUB subscribed 14 of 16 still (hype refused)
+  (2) Walk the SV-184 verify matrix: !testbits 7500 from local chat.
+       - [RAIDS] raid('bits_summon') should fire
+       - Jestiny should visually spawn as the real 3D model this time
+         (not broodglut placeholder)
+       - Camera cuts to scar_mouth for 10-15s
+       - Her special lines ('Jestiny's bomb bursts', 'Jestiny raises a
+         red luck', etc.) fire on cadence
+       - Red Luck should fire at least once (SV-183-A gate 3->2)
+       - Fight runs ~40s (SV-183-C JESTINY_HP 95->150)
+       - On raid end, 'Jestiny withdraws' line in BellmireBro chat
+
+=== FOR THE NEXT SV (SV-187) ===
+
+Priority order for the next cycle:
+
+  (1) Hourly watchdog (bridge, both branches pushed, hub HTTP 200).
+
+  (2) When Mr E restarts Godot (or next time godot.log mtime advances
+      past SV-186's commit timestamp 08:15 UTC), confirm:
+       - [BESTIARY] preloaded 28 .glbs, instantiated 18 bodies
+       - no 'Failed loading resource' error on jestiny.glb
+       - no new push_errors at boot
+      If still 17 bodies (i.e., the preload again failed), the .glb
+      itself may be shaped in a way Godot's scene importer rejects at
+      skeleton build time - the standalone --import passed, but the
+      preload_all call in bestiary.gd goes through load() with a real
+      scene instantiation. Fallback would be to open the .glb in a
+      real Godot editor session and inspect the Import panel error.
+
+  (3) SV-183 REMAINING sprints - D, E, F still deferred:
+       - D: 'Fool's Step' chat line audit (~15 min). Find Fool's Step
+         handler in raids.gd and confirm _jestiny_announce fires; add
+         one if missing: `_jestiny_announce("Jestiny whispers 'fool's
+         step' - %d stumble.")`
+       - E: dedupe tuning for raid announces (~30 min). Investigate
+         twitch_eventsub.gd dedupe window; raid lines may be matching
+         on something other than exact text.
+       - F: loss chat line ('Jestiny claims Bellmire...'). Needs town-
+         wiped state detection. Scope first; defer post-launch if >30 min.
+
+  (4) Twitch reward icon upload (4+ rewards still carry no Bellmire
+      image). Mr E hand-upload only - no Helix endpoint.
+
+=== FOR THE NEXT TL ===
+
+If TL has budget and Mr E isn't pushing anything urgent:
+
+  - After Mr E restarts Godot, confirm the fix landed. If it DID,
+    SV-183-D (Fool's Step chat line) is the next-smallest launch-eve
+    win. Pattern lives alongside bomb and cards lines in raids.gd;
+    search for FOOLS_STEP / fools_step / fool_s_step.
+
+  - The jestiny_0.jpg / jestiny_1.jpg / jestiny_2.png files sitting
+    next to jestiny.glb are Godot's extracted embedded textures from
+    the --import pass. They're derived from the .glb buffer views and
+    will regenerate on any clone's first import. Leave them untracked.
+
+  - The pantheon README notes jest_king_portrait.png / jest_mayhem_*
+    etc. are Mr E's reference art drafts. Still leave untracked until
+    he says to commit.
+
+=== HARD-WON LESSONS (SV-186) ===
+
+  - A Godot .import with `valid=false` is STICKY: Godot does NOT retry
+    the import on subsequent boots even if the source file's mtime
+    changed. The only fixes are (a) delete the .import so Godot sees
+    a missing-import state, or (b) run a forced reimport (headless
+    --import or Reimport in the editor). Mr E's repack commit didn't
+    bust the stickiness because the mtime-based change-detection path
+    is gated on the `valid=` flag.
+
+  - Running `godot --headless --path <live_proj> --import` while
+    another Godot process is running the project works cleanly on
+    Windows (no lock contention observed). The import pass only wrote
+    the 3 jestiny-related files into .godot/imported/ and modified
+    the one .import source file. project.godot was ALSO auto-cleaned
+    by Godot (scaling_3d/scale=1.0 removed because default) - watch
+    for this on any future --import pass and git-checkout project.godot
+    to restore comments.
+
+  - Before deleting a stale uid-bearing .import file, grep the repo
+    for that uid literal. Path-based preload() calls don't care about
+    the uid, but a .tscn with an ExtResource line like
+    `uid="uid://dqimhwgt0tidr"` would break on uid change. In SV-186
+    nothing referenced the old uid, confirmed safe.
+
+=== SV-186 NO BLOCKERS. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===

@@ -1092,6 +1092,39 @@ func _labels() -> void:
 ## the lane was bought), an idle lane's ambient subject, or the director's own pick. Placed
 ## at the pane's OUTER-top corner so it clears the central Chronicle box (which covers only
 ## each pane's INNER corner) and never crosses a pane seam (L40). F10 hides it with the chrome.
+## SV-207-I: build the raid-mode suffix for a pane's KIND chip. Returns ""
+## when no bits_summon is active (so the normal "ambient" suffix wins on the
+## idle branch and no suffix is added on the paid branch). Reads raids on
+## demand - no cached ref - so an early call before raids is parented stays
+## safe.
+func _raid_mode_suffix(k: String) -> String:
+	if town == null:
+		return ""
+	var _r = town.get("raids")
+	if _r == null or not bool(_r.get("_bits_summon_active")):
+		return ""
+	# SV-207-I: Jestiny shows as "JESTINY" on the BITS pane when she's in
+	# the active raider list. raids.raiders is an Array of dicts with a
+	# "kind" key; we scan for one matching JESTINY_KEY. (raids.gd keeps
+	# _jestiny_phase at 1 at rest, so that flag is unreliable for "is she up".)
+	var _jestiny_live := false
+	var _rs: Variant = _r.get("raiders")
+	if _rs is Array:
+		for _rr in (_rs as Array):
+			if _rr is Dictionary and String((_rr as Dictionary).get("kind", "")) == "jestiny":
+				_jestiny_live = true
+				break
+	match k:
+		"bits":
+			return " · JESTINY" if _jestiny_live else " · RAID"
+		"subs":
+			return " · DEFENDING"
+		"points":
+			return " · RAID"
+		"director":
+			return " · RAID"
+	return ""
+
 func _now_watching(k: String) -> void:
 	var p: Dictionary = _panes.get(k, {})
 	if p.is_empty():
@@ -1134,7 +1167,11 @@ func _now_watching(k: String) -> void:
 		# moment their ambient subject fell through. The KIND chip now paints
 		# at the muted (ambient) colour when there is no paid subject.
 		if kind_lb:
-			var kind_only := String(KIND.get(k, k.to_upper()))
+			# SV-207-I: also reflect the raid in the "no subject yet" chip
+			# so the pane never reads "CHANNEL POINTS" bare while a bits_summon
+			# host is burning the town.
+			var _raid_suffix_only := _raid_mode_suffix(k)
+			var kind_only := String(KIND.get(k, k.to_upper())) + _raid_suffix_only
 			var kcol_only: Color = COL[k] if (k == "director") else COL.get(k, COL["wide"])
 			var kc_only := StyleBoxFlat.new()
 			kc_only.bg_color = UiTheme.chip_bg(kcol_only, 0.88)
@@ -1163,8 +1200,19 @@ func _now_watching(k: String) -> void:
 	# L62: the lane kind's title text - "DIRECTOR", "BITS", "SUBSCRIBER", "CHANNEL POINTS",
 	# with " \u00b7 ambient" appended on an idle paid lane so a viewer can tell at a glance
 	# the lane is unspoken-for and up for grabs.
+	# SV-207-I: during an active bits_summon raid every pane reads the raid
+	# instead of "ambient", so viewers see the panes TRACKING the raid rather
+	# than idling through it. Mode suffix per pane:
+	#   bits    -> " \u00b7 RAID" (or " \u00b7 JESTINY" if she's up)
+	#   subs    -> " \u00b7 DEFENDING"
+	#   points  -> " \u00b7 RAID"
+	#   director-> " \u00b7 RAID"
+	# Reset to "ambient" as soon as _bits_summon_active flips off.
 	var kind_txt := String(KIND.get(k, k.to_upper()))
-	if ambient:
+	var _raid_suffix := _raid_mode_suffix(k)
+	if _raid_suffix != "":
+		kind_txt += _raid_suffix
+	elif ambient:
 		kind_txt += " \u00b7 ambient"
 	var txt := "Now watching: " + who
 	if paid and reason != "":

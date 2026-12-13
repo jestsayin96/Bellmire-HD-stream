@@ -409,12 +409,18 @@ func _ready() -> void:
         # SV-206-D: mayo-material fallback for any surface that imported white
         # and untextured. Role drives the family tint: bandits brown, guards /
         # chief / lookouts scholar grey, everything else villager tan.
+        # SV-207-E: runs on every townsfolk/hero _ready() - this is the post-
+        # spawn hook for settlers / recruited heroes / arriving traders that
+        # the SV-206 boot sweep missed. [MAYO-POST-SPAWN] log once per role.
         var _mayo_kind := "villager"
         if role == "bandit":
             _mayo_kind = "bandit"
         elif role == "guard" or role == "chief":
             _mayo_kind = "scholar"
         Monster.apply_mayo_fallback(_mdl, _mayo_kind)
+        if not Monster._mayo_spawn_logged.has("townsfolk|" + _mayo_kind):
+            Monster._mayo_spawn_logged["townsfolk|" + _mayo_kind] = true
+            print("[MAYO-POST-SPAWN] hook fired for townsfolk role=", role, " kind=", _mayo_kind)
     var tag := Label3D.new()
     tag.text = person_name if notable_title == "" else "%s\n%s" % [person_name, notable_title]
     tag.font_size = 64
@@ -1091,6 +1097,13 @@ func _tow_pose_at(o: Vector3, yaw: float) -> Vector3:
     return o
 
 func _physics_process(delta: float) -> void:
+    # SV-207-G: a felled body is fully frozen - no wagon push, no shared
+    # crowd shove, no route step. Keeps corpses from sliding across the
+    # square during the 25 s pre-queue_free window. (SV-191-X.)
+    if _dead_body:
+        move_dir = Vector3.ZERO
+        _route = []
+        return
     # D16c: a wagon is not in the navmesh - one rolling into someone (walking
     # or stood still) shoves them aside; never a foot inside a wagon.
     # T3 FPS: stationary folk (_vs < 0.01) skip the per-frame shove query;
@@ -1885,10 +1898,24 @@ func _idle_acts(delta: float) -> void:
     Rig.play(_anim, g)
     acts[kind] = int(acts.get(kind, 0)) + 1
 
+## SV-207-D: safety-net hold-cap for townsfolk / hero flash. Monster has its
+## own held-cap in monster.gd._tick_flash (SV-205-C / SV-207-D); townsfolk
+## had none, so a hero taking back-to-back hits during a bits_summon raid
+## re-armed the 0.12 s emission indefinitely and read as a glowing white
+## body on stream. 0.15 s matches the Monster cap.
+var _ts_flash_held_t := 0.0
+const TS_FLASH_HOLD_MAX := 0.15
+
 ## D21b: parity with Monster._flash/_number so a defender hit shows at
 ## stream distance (a townsfolk/hero taking damage from a raider).
 func _flash() -> void:
     if _mdl == null or not is_instance_valid(_mdl):
+        return
+    # SV-207-D: hold-cap. If we've been continuously flashing for > 0.15 s,
+    # refuse to re-arm; the active _arm_flash_end timer will release the
+    # emission on schedule and _ts_flash_held_t resets on _tick_flash's
+    # idle branch.
+    if _ts_flash_held_t >= TS_FLASH_HOLD_MAX:
         return
     # S311: hurt cry on raid hits — dormant voice files now wired
     var _now := Time.get_ticks_msec()
@@ -1931,9 +1958,12 @@ func _flash() -> void:
 
 func _tick_flash(delta: float) -> void:
     if _flash_t <= 0.0:
+        _ts_flash_held_t = 0.0        # SV-207-D: clear the hold-cap when flash is down
         return
     _flash_t -= delta
-    if _flash_t <= 0.0:
+    _ts_flash_held_t += delta         # SV-207-D: running total across re-arms
+    if _flash_t <= 0.0 or _ts_flash_held_t >= TS_FLASH_HOLD_MAX:
+        _ts_flash_held_t = 0.0
         _end_flash()
 
 ## D84 "the white figures": HeroBody and Cavalry override _process without
@@ -1985,6 +2015,12 @@ func _number(amount: float, crit: bool) -> void:
     tw.tween_property(lb, "modulate:a", 0.0, 0.9).set_delay(0.3)
     tw.chain().tween_callback(lb.queue_free)
 
+## SV-207-G: dead-body freeze flag - gated at _physics_process top so a
+## felled bandit / townsfolk / hero can't be dragged by residual _route
+## waypoints or a shared crowd push. Latched by _death_fx(), unlocked only
+## when the 25 s cleanup timer frees the node.
+var _dead_body := false
+
 ## D21b.2: a defender's death reads at stream distance - a longer red flash and a
 ## FELLED! banner that rises and fades. Called from raids._defender_falls at the
 ## one real death point (after CON save / grace / KO have had their say), so a
@@ -1993,6 +2029,15 @@ func _number(amount: float, crit: bool) -> void:
 func _death_fx() -> void:
     if _mdl == null or not is_instance_valid(_mdl):
         return
+    # SV-207-G: freeze the body. Clear the route, stop wandering, zero
+    # move_dir, kill any residual tow/follow. _physics_process bails on
+    # _dead_body so nothing slides the corpse.
+    _dead_body = true
+    _route = []
+    stay = true
+    move_dir = Vector3.ZERO
+    tow_hold = 0.0
+    leader = null
     # S309: death cry on raid kills — dormant voice files now wired
     var _now := Time.get_ticks_msec()
     if _now - _voice_last >= VOICE_GAP:

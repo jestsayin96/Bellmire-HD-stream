@@ -10,6 +10,10 @@ var user_id := ""
 var roster: Roster
 var errand := ""
 var _route_done: Callable
+## SV-207-H: last raider centroid we mustered toward. Trigger a route
+## refresh when the centroid has moved more than 15 m from this value, so
+## heroes track the mob instead of a stale spot.
+var _last_muster_centroid := Vector3.ZERO
 
 func setup(r: Roster, uid: String) -> void:
     roster = r
@@ -117,12 +121,18 @@ var _idle_t := 0.0             # seconds until next idle stroll
 var _idle_home := Vector3.ZERO # the spot they were first placed (wander centre)
 
 func _physics_process(delta: float) -> void:
-    # SV-205-I: force-RTB during a bits_summon raid. SV-204-7 only fired when
-    # route was already empty; heroes mid-errand kept walking to the apothecary
-    # while 25 raiders burned the town. Rebuilt: on every tick, if dist to the
-    # raider centroid > 30 m AND we're not already mustering, FORCE clear the
-    # current route + errand and send them to the mob. Overrides delve-queue /
-    # work / scout / errand priorities. Normal raids are unchanged.
+    # SV-205-I / SV-207-H: force-RTB during a bits_summon raid.
+    # SV-205-I set every hero's muster destination to centroid - 10 m (same
+    # coord for all heroes) and only refreshed when errand != "muster", so
+    # they stacked at one spot and never updated when the mob moved - live
+    # retest's "MUSTER timed out dists=[209, 278, 278, 204, 205, ...]" came
+    # from here. SV-207 rebuild:
+    #   * per-hero random offset (-6..+6 m x/z), seeded from user_id so the
+    #     same hero always lands in the same relative slot (no stacking)
+    #   * refresh when the centroid has moved >15 m from last snapshot OR
+    #     when errand != "muster" (still catches delve/work/scout overrides)
+    #   * ALWAYS overrides delve-queue / work / scout / errand, never
+    #     leaves a hero on their old errand while the town burns
     if not npc and town != null:
         var raids_node = town.get("raids")
         if raids_node != null and bool(raids_node.get("_bits_summon_active")) \
@@ -130,10 +140,23 @@ func _physics_process(delta: float) -> void:
             var c: Vector3 = raids_node.call("_raider_centroid")
             if c != Vector3.ZERO:
                 var to_c := Vector3(c.x - global_position.x, 0.0, c.z - global_position.z)
-                if to_c.length() > 30.0 and errand != "muster":
-                    # Stop 10 m shy of the mob; SV-204-2's 180 m raider
-                    # target-search sweeps them up from there.
-                    var dest := c - to_c.normalized() * 10.0
+                var moved := _last_muster_centroid == Vector3.ZERO \
+                        or Vector2(c.x - _last_muster_centroid.x, c.z - _last_muster_centroid.z).length() > 15.0
+                if to_c.length() > 30.0 and (errand != "muster" or moved):
+                    _last_muster_centroid = c
+                    # SV-207-H: uid-seeded rng gives this hero a fixed slot
+                    # around the centroid - -6..+6 m in both x and z, which
+                    # makes a ~12 m square around the mob where 8 heroes fit
+                    # without stacking. Stop 10 m shy on the approach line
+                    # so SV-204-2's 180 m raider target-search still sweeps
+                    # them up as they arrive.
+                    var seed_i := user_id.hash() if user_id != "" else randi()
+                    var rng := RandomNumberGenerator.new()
+                    rng.seed = int(seed_i)
+                    var offx := rng.randf_range(-6.0, 6.0)
+                    var offz := rng.randf_range(-6.0, 6.0)
+                    var approach := c - to_c.normalized() * 10.0
+                    var dest := approach + Vector3(offx, 0.0, offz)
                     dest.y = float(town.call("height_at", dest.x, dest.z))
                     go(dest, "muster")
     var had := not _route.is_empty()

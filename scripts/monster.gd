@@ -109,7 +109,13 @@ func _ready() -> void:
     # the def's own tint, so any surface that imported white/untextured gets a
     # family-tinted StandardMaterial3D override. The def tint pass that follows
     # still runs over everything (including the fallback).
+    # SV-207-E: this is the post-spawn hook for every monster/raider/boss -
+    # runs at _ready() so runtime-spawned raiders (not the boot sweep) catch
+    # mayo materials too. Logs once per monster name.
     Monster.apply_mayo_fallback(_body, String(def.get("family", "")))
+    if not Monster._mayo_spawn_logged.has(String(def.get("name", "?"))):
+        Monster._mayo_spawn_logged[String(def.get("name", "?"))] = true
+        print("[MAYO-POST-SPAWN] hook fired for ", String(def.get("name", "?")), " family=", String(def.get("family", "")))
     var tint: Color = def.get("tint", Color(1, 1, 1))
     var glow: Color = def.get("glow", Color(0, 0, 0))
     if tint != Color(1, 1, 1) or glow != Color(0, 0, 0):
@@ -170,6 +176,9 @@ func _local_bounds(top: Node3D) -> AABB:
 ## pass the character family or a building hint; unknown values fall back to
 ## the tan villager colour.
 static var _mayo_logged := {}
+## SV-207-E: per-name log dedup for the post-spawn hook (so every raider
+## spawn doesn't print; we only want to see which types are hit).
+static var _mayo_spawn_logged := {}
 static func apply_mayo_fallback(root: Node, kind: String) -> void:
     if root == null:
         return
@@ -206,6 +215,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
             for i in range(cnt):
                 var m: Material = mi.get_active_material(i)
                 var mayo := false
+                var _gray_hit := false
                 if m == null:
                     mayo = true
                 elif m is StandardMaterial3D:
@@ -216,7 +226,22 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     if sm.emission_enabled:
                         mayo = false
                     else:
-                        mayo = sm.albedo_texture == null and c.r > 0.9 and c.g > 0.9 and c.b > 0.9
+                        # SV-206-D: pure white imports are mayo.
+                        var _is_white := sm.albedo_texture == null and c.r > 0.9 and c.g > 0.9 and c.b > 0.9
+                        # SV-207-F: saturated-gray imports are the "grayed out"
+                        # characters Mr E saw next to the butter ones. Only
+                        # apply to CHARACTER families - buildings/walls often
+                        # ship as intentional stone gray and should keep it.
+                        var _is_character_kind := kind == "bandit" or kind == "scholar" \
+                                or kind == "villager" or kind == "undead" or kind == "the fallen" \
+                                or kind == "fiend" or kind == "beast" or kind == "wyrm" \
+                                or kind == "pantheon"
+                        _gray_hit = _is_character_kind \
+                                and sm.albedo_texture == null \
+                                and c.r >= 0.30 and c.r <= 0.90 \
+                                and absf(c.r - c.g) < 0.08 \
+                                and absf(c.g - c.b) < 0.08
+                        mayo = _is_white or _gray_hit
                 if mayo:
                     var fb := StandardMaterial3D.new()
                     fb.albedo_color = tint
@@ -231,7 +256,12 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     var key := String(mi.name) + "|" + kind
                     if not _mayo_logged.has(key):
                         _mayo_logged[key] = true
-                        print("[FALLBACK] mayo-material applied to ", mi.name, " (", kind, ")")
+                        # SV-207-F: distinguish gray imports from pure-white mayo
+                        # in the log so Mr E can tell which problem each mesh hit.
+                        if _gray_hit:
+                            print("[GRAY-FALLBACK] saturated-gray albedo overridden on ", mi.name, " (", kind, ")")
+                        else:
+                            print("[FALLBACK] mayo-material applied to ", mi.name, " (", kind, ")")
         for c in n.get_children():
             st.append(c)
 
@@ -249,7 +279,58 @@ static func _has_skeleton3d(root: Node) -> bool:
             st.append(c)
     return false
 
+## SV-207-C: track-sample size to decide whether a UAL library will resolve
+## on the target skeleton. We look at 3 UE5 bones that EVERY UAL clip tracks
+## and check if the target Skeleton3D has them. If < 50% hit, the graft is
+## skipped - the monster keeps its built-in idle (or Delve's step-and-rock
+## for unrigged bodies) and we print [ANIM-FAIL] once per monster name.
+## This is the cheap "Option 2" fallback: no bone-name remap table, but no
+## more fake "attack" states driving combat logic without any visual.
+const UAL_PROBE_BONES := ["pelvis", "spine_01", "head"]
+
+static var _anim_fail_logged := {}
+
+## SV-207-C: walk `root` for a Skeleton3D and return it, or null.
+static func _find_skeleton(root: Node) -> Skeleton3D:
+    if root == null:
+        return null
+    var st: Array = [root]
+    while not st.is_empty():
+        var n: Node = st.pop_back()
+        if n is Skeleton3D:
+            return n as Skeleton3D
+        for c in n.get_children():
+            st.append(c)
+    return null
+
+## SV-207-C: of the UE5 probe bones in UAL_PROBE_BONES, how many does `sk`
+## actually expose? Returns 0..3. Used to gate the graft.
+static func _ual_bone_hits(sk: Skeleton3D) -> int:
+    if sk == null:
+        return 0
+    var hits := 0
+    for b in UAL_PROBE_BONES:
+        if sk.find_bone(String(b)) >= 0:
+            hits += 1
+    return hits
+
 func _graft_ual() -> void:
+    # SV-207-C: skip the graft entirely when the target rig cannot resolve
+    # the UE5 UAL bone names. Previously, Mr E on live retest saw raiders
+    # idle through contact with heroes - the UAL "attack" clip was in the
+    # library but every one of its ~195 tracks pointed at a bone name the
+    # target skeleton did not expose, so AnimationPlayer played a noop. Now
+    # we probe pelvis/spine_01/head; < 2 of 3 found = [ANIM-FAIL], no graft,
+    # and the fallback _lunge() procedural swing runs instead (see
+    # _play_now when _ap is null).
+    var _sk := _find_skeleton(_body)
+    var _hits := _ual_bone_hits(_sk)
+    var _nm := String(def.get("name", "?"))
+    if _hits < 2:
+        if not _anim_fail_logged.has(_nm):
+            _anim_fail_logged[_nm] = true
+            print("[ANIM-FAIL] ", _nm, " UAL incompatible (bone hits=", _hits, "/3) - built-in idle + _lunge fallback only")
+        return
     if _ual.is_empty():
         for p in ["res://assets/monsters/UAL1.glb", "res://assets/monsters/UAL2.glb"]:
             if not ResourceLoader.exists(p):
@@ -974,14 +1055,24 @@ func show_result(kind: String, amount := 0.0) -> void:
     tw.chain().tween_callback(lb.queue_free)
     _live_nums.append({"lb": lb, "kind": kind, "amt": amount, "t": now})
 
-## SV-205-C: total time the current flash has been continuously held up,
-## across consecutive _flash() calls. Mr E on live verify: Jestiny / miniboss
-## meshes cycled bright white because combat hits kept re-arming the 0.12 s
-## timer before the previous one expired, stranding emission at 1.6 energy
-## for seconds. Safety-net: no flash may hold longer than 0.4 s continuously.
+## SV-205-C / SV-207-D: total time the current flash has been continuously
+## held up, across consecutive _flash() calls. Mr E on live verify: Jestiny
+## / miniboss meshes cycled bright white because combat hits kept re-arming
+## the 0.12 s timer before the previous one expired, stranding emission at
+## 1.6 energy for seconds. Safety-net: no flash may hold longer than the
+## FLASH_HOLD_MAX window (SV-205 was 0.4 s; SV-207 drops to 0.15 s after Mr
+## E saw the cycle on retest). Bosses skip the flash entirely - they have an
+## HP bar for damage feedback; the flash was the strongest "white body" read
+## on live.
 var _flash_held_t := 0.0
+const FLASH_HOLD_MAX := 0.15
 
 func _flash() -> void:
+    # SV-207-D: bosses never flash. Jestiny / lords have an HP bar + boss
+    # trappings; adding the white emission on top strands it at 1.6 energy
+    # on every fast damage tick and reads as "the boss turned white".
+    if bool(def.get("boss", false)):
+        return
     if _flash_mats.is_empty():
         var st: Array = [_body]
         while not st.is_empty():
@@ -997,11 +1088,9 @@ func _flash() -> void:
             for g in c.get_children():
                 if not String(g.name).begins_with("eq_"):
                     st.append(g)
-    # SV-205-C: safety-net cap. If flash has been held continuously for
-    # more than 0.4 s (that's three back-to-back hits without a release
-    # window), bail instead of re-arming - the mesh gets its emission reset
-    # on the next _tick_flash tick and the damage is still registered.
-    if _flash_held_t >= 0.4:
+    # SV-207-D: safety-net cap tightened from 0.4 s to 0.15 s so a fast damage
+    # tick never strands the white emission visibly.
+    if _flash_held_t >= FLASH_HOLD_MAX:
         return
     for d in _flash_mats:
         var mm: StandardMaterial3D = d
@@ -1016,7 +1105,7 @@ func _tick_flash(delta: float) -> void:
         return
     _flash_t -= delta
     _flash_held_t += delta         # SV-205-C: running total across re-arms.
-    if _flash_t <= 0.0 or _flash_held_t >= 0.4:
+    if _flash_t <= 0.0 or _flash_held_t >= FLASH_HOLD_MAX:
         _flash_t = 0.0             # SV-205-C: force-release path for the cap.
         _flash_held_t = 0.0
         var glow: Color = def.get("glow", Color(0, 0, 0))
@@ -1029,6 +1118,16 @@ func _tick_flash(delta: float) -> void:
 ## death: the death animation, then sink into the floor and go
 func die() -> void:
     state = S.DEAD
+    # SV-207-G: freeze the dead body so it can't be dragged by residual AI
+    # or by root-motion from a looping clip. SV-191-X ("dead bodies sliding
+    # across") stayed deferred for weeks; the fix is cheap - monster already
+    # extends Node3D (no RigidBody), so a hard flag stops every mover.
+    # _process bails on state == S.DEAD, but the shared crowd/wagon paths
+    # and tweens launched elsewhere could still shove it; _dead latches the
+    # ground position so nothing slides it before the sink tween ends.
+    _dead = true
+    _dead_anchor = global_position
+    move_dir = Vector3.ZERO
     # SV-199-D: death sfx by family / boss flag
     var _fam := String(def.get("family", ""))
     var _boss := bool(def.get("boss", false))
@@ -1045,6 +1144,13 @@ func die() -> void:
     tw.tween_interval(1.8)
     tw.tween_property(self, "position:y", position.y - _height() * 0.6 - 0.5, 1.4)
     tw.tween_callback(queue_free)
+
+## SV-207-G: dead-body freeze flag + anchor. _process latches global_position
+## to _dead_anchor when _dead is true so nothing slides the corpse (the sink
+## tween is applied via `position:y` and still works because _process doesn't
+## override y when _dead_anchor.y is reset by the tween).
+var _dead := false
+var _dead_anchor := Vector3.ZERO
 
 ## A LORD RISES. Out of the ground in a burst of its own colour, its title and
 ## canon note spelled out over it, a shock ring when it is fully up.

@@ -335,6 +335,9 @@ var _breach := 0.0
 var _rebuild_t := 22.0
 var _live := false
 var raiders: Array = []          # {node, hp, max, atk, ac, to_hit, speed, name, target, swing, kind}
+## SV-207-B: per-instance dedup for the [RAIDER-TARGET] print so we see one
+## line per raider (not per tick), and only during a bits_summon raid.
+var _raider_target_logged: Dictionary = {}
 var _fighters := {}              # defender node -> {hp, max, atk, ac, to_hit, speed, target, swing, post, yaw, stay}
 var ruins: Array = []            # {node, pos, debris}
 var _slow := 0.0
@@ -925,6 +928,9 @@ func _process(delta: float) -> void:
             _bits_summon_banner_credit = ""
             # SV-190-D: close the 10-min floor state too.
             _bits_summon_active = false
+            # SV-207-B: reset the per-raider [RAIDER-TARGET] log dedup so
+            # the next raid's prints fire fresh.
+            _raider_target_logged.clear()
             # D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
             if randf() < 0.5 and town != null and town.has_method("start_festival"):
                 town.call_deferred("start_festival", "raid")
@@ -1010,8 +1016,27 @@ func _process(delta: float) -> void:
             r["target"] = null
             tg = null
         if tg == null:
-            if _flat(n.global_position, centre) > 3.0:
-                _step(n, centre, _speed(r), delta)
+            # SV-207-B: during a bits_summon raid, don't drift to the town
+            # square when there's no target - walk to the NEAREST live
+            # defender even if it's out of the 180 m _targets() radius this
+            # tick. Prevents the "all raiders stand in the middle of town"
+            # look Mr E saw on retest. Normal (small) raids still fall back
+            # to the courtyard, which is the old wreck_centre behaviour.
+            var fallback := centre
+            if _bits_summon_active:
+                var nearest: Node3D = null
+                var nd := 1.0e18
+                for d in defs:
+                    if _fighters[d].get("ko", false):
+                        continue
+                    var dd := _flat((d as Node3D).global_position, n.global_position)
+                    if dd < nd:
+                        nd = dd
+                        nearest = d
+                if nearest != null:
+                    fallback = nearest.global_position
+            if _flat(n.global_position, fallback) > 3.0:
+                _step(n, fallback, _speed(r), delta)
                 _anim(n, "walk")
             continue
         _engage(n, r, tg, delta, false)
@@ -1069,6 +1094,19 @@ func _targets(defs: Array) -> void:
                     bd2 = dist2
                     best2 = d
             r["target"] = best2
+            # SV-207-B: single-shot per-raider telemetry so Mr E can see
+            # whether the 180 m target search is actually binding on live.
+            # Logs once per raider node (keyed by instance id) when it first
+            # finds a target, and logs a <none> line once if the raider
+            # couldn't find a defender in-range at first ask.
+            if _bits_summon_active and is_instance_valid(r.get("node")):
+                var _rid := (r["node"] as Node3D).get_instance_id()
+                if not _raider_target_logged.has(_rid):
+                    _raider_target_logged[_rid] = true
+                    var _tname := "<none>"
+                    if best2 != null and is_instance_valid(best2):
+                        _tname = String((best2 as Townsfolk).person_name) if best2 is Townsfolk else String(best2.name)
+                    print("[RAIDER-TARGET] ", String(r.get("name", "?")), " → ", _tname, " (bd2=", "%.0f" % bd2, "m)")
 
 ## a green hero hangs back unless the town is breached
 func _hangs_back(st: Dictionary) -> bool:
@@ -1958,11 +1996,14 @@ func _jestiny_check_phase_gates(hp_frac: float, r: Dictionary, _js: Dictionary) 
             n.global_position = c
             _jestiny_vfx_at("fools_step", c)
 
-## SV-191-G: Jestiny AI step. If no defender is within 8 m she walks toward the
-## nearest standing building; on arrival within JESTINY_TARGET_ARRIVE she fires
-## one _wreck_a_building() and picks a new target. If she has no target or the
-## rethink timer expired, she re-picks. Reuses town.keep_walkable + the raids.gd
-## _step helper so no new pathfinding code is introduced.
+## SV-191-G / SV-207-A: Jestiny AI step. Priority:
+##   1. Hero defender within JESTINY_ENGAGE_RADIUS (20 m) - pivot to attack
+##      them directly, don't walk past them to a building. (SV-207-A: Mr E
+##      saw her ignore the hero mob and camp the town square.)
+##   2. Hero within melee (3.5 m) - strike, no walk.
+##   3. Pick / re-pick target building (SV-207-A: excludes town_center /
+##      landmark / special plots so she can't camp the square).
+##   4. Walk to building; on arrive, wreck it and re-pick.
 func _jestiny_ai_step(r: Dictionary, delta: float) -> void:
     if town == null:
         return
@@ -1970,10 +2011,21 @@ func _jestiny_ai_step(r: Dictionary, delta: float) -> void:
     if not is_instance_valid(n):
         return
     var pos: Vector3 = (n as Node3D).global_position
-    # 1. Heroes within melee - she strikes directly, no walk.
+    # SV-207-A: 1. Hero within engage radius takes priority over building
+    # pathing. Face and step toward them - Jestiny's specials in _tick_jestiny
+    # (bomb / card / red_luck / fool's step) still gate on their own ranges,
+    # so this just prevents her from walking THROUGH a hero to a wall.
+    var hero_in_engage: Node3D = _jestiny_nearest_defender(pos, JESTINY_ENGAGE_RADIUS)
+    if hero_in_engage != null:
+        var hpos := hero_in_engage.global_position
+        var hd := pos.distance_to(hpos)
+        if hd > 3.5:
+            _step(n as Node3D, hpos, JESTINY_SPEED, delta)
+        return
+    # 2. Heroes within melee - she strikes directly, no walk.
     if _jestiny_nearest_defender(pos, 3.5) != null:
         return
-    # 2. Pick / re-pick target.
+    # 3. Pick / re-pick target.
     var need_new := _jestiny_target_building == null or not (_jestiny_target_building is Dictionary) \
             or _jestiny_target_rethink_t <= 0.0
     if need_new:
@@ -1996,8 +2048,27 @@ func _jestiny_ai_step(r: Dictionary, delta: float) -> void:
         return
     _step(n as Node3D, to, JESTINY_SPEED, delta)
 
-## SV-191-G: nearest standing building to pos (town plot), skipping ruined, unbuilt,
-## landmark and special plots. Returns the plot dict or null.
+## SV-207-A: Jestiny engages a hero within this radius before continuing to
+## a building. 20 m matches directive-dec12-SV207 §A - wide enough to catch
+## the muster mob as it arrives but narrow enough she doesn't aggro from
+## across town.
+const JESTINY_ENGAGE_RADIUS := 20.0
+
+## SV-207-A: plot roles that must never be in the Jestiny building pool.
+## town_center was always ruinable in theory but visually it's the square
+## the viewers watch - Mr E on retest: "she's still in the middle of the
+## town." Also exclude any plot flagged as the market / spawn point / fire
+## pit / notable (chief's house / barracks / tavern) - those read as
+## landmarks to the viewer even without the landmark/special keys set.
+const JESTINY_NEVER_TARGET_ROLES := [
+    "town_center", "square", "market", "fire_pit", "barracks",
+    "tavern", "chief", "shrine", "temple", "fountain",
+]
+
+## SV-191-G / SV-207-A: nearest standing building to pos (town plot),
+## skipping ruined, unbuilt, landmark and special plots. SV-207 also
+## excludes the town-center role and a short list of civic-landmark
+## roles that read as "the middle of town" to viewers.
 func _jestiny_pick_target_building(pos: Vector3) -> Variant:
     if town == null:
         return null
@@ -2012,6 +2083,14 @@ func _jestiny_pick_target_building(pos: Vector3) -> Variant:
         if plot.get("ruined", false) or plot.get("unbuilt", false):
             continue
         if plot.has("landmark") or plot.has("special"):
+            continue
+        # SV-207-A: role-based exclusion for civic landmarks the plot dict
+        # may describe without the landmark/special keys set.
+        var _role := String(plot.get("role", "")).to_lower()
+        if _role != "" and JESTINY_NEVER_TARGET_ROLES.has(_role):
+            continue
+        var _kind := String(plot.get("kind", "")).to_lower()
+        if _kind != "" and JESTINY_NEVER_TARGET_ROLES.has(_kind):
             continue
         if not plot.has("pos"):
             continue

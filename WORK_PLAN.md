@@ -4091,3 +4091,42 @@ Go/no-go: GO for Mr E's live retest. Watch godot.log for:
 - 0 SCRIPT ERROR / 0 Invalid access
 
 Wrap: `claude/supervisor-dec12-2130-SV208-RAIDS1030-FPS-MUSTER-SHIPPED.md`
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-209 - 2026-12-12 23:25 CT)
+
+SV-209 shipped `laptop 848428303`. Pre-SV-208-retest polish, 3 of 5
+directive sections landed:
+
+  §A (physics-off cull): raids.gd cull loop adds set_physics_process
+     (false)/(true) to the visibility flip, so culled raiders (> 80 m
+     from camera) really stop ticking. Closes the known SV-208 gap.
+  §B (bone-probe widening): monster.gd UAL_PROBE_BONES was case-sensitive
+     miss on UAL's `Head` (capital H). Skeleton audit via GLB JSON parse
+     confirmed UAL1/2 use UE5 convention (pelvis/spine_01/Head), kaykit
+     uses hips/spine/head lowercase. Probe fixed to `Head` so UAL
+     monsters score 3/3; ALT probe `[Hips,Spine,Head]` added for Mixamo
+     rigs. maxi(primary, alt) chosen - threshold stays at 2/3.
+  §C (defense-in-depth .has() guards): added at raids.gd ~1046, ~1055,
+     ~1061 (health bar, musterer, defender loops). Noops today because
+     they run before _engage; future-proof against reorders.
+
+Deferred until retest:
+  §D (Jestiny ability cap): contingent on retest FEED showing spam.
+  §E (threshold relaxation to _hits<1): contingent on §B not clearing.
+
+Headless --quit-after 90 is rc=0, 0 errors, 0 warnings, 0 Invalid
+access. [IS_LAPTOP_GPU] boot line still fires. SV-207/208 markers
+unchanged.
+
+Go/no-go: GO for Mr E's SV-208+SV-209 live retest. Watch godot.log for:
+- [IS_LAPTOP_GPU] true (on RTX 2060)
+- [RAIDS] bits_summon host capped for laptop GPU: 7/3/2
+- [MUSTER-CMD] 6-8 per raid
+- [RAIDER-TARGET] 10-12 per raid (host is 12)
+- [ANIM-FAIL] < 3 (§B should cut UE5 monster failures)
+- [PROF] _physics < 50 ms during active raid (§A should drop it below
+  SV-208's expected 100-120 ms)
+- 0 SCRIPT ERROR / 0 Invalid access / 0 WARNING
+
+Wrap: `claude/supervisor-dec12-2325-SV209-PHYSCULL-BONES-DEFENSE-SHIPPED.md`

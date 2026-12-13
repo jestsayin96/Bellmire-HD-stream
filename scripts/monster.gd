@@ -266,13 +266,40 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         # KayKit characters are never touched.
                         if _is_character_kind and sm.albedo_texture == null and not _is_white:
                             var _bnm := String((n as MeshInstance3D).name)
-                            if _bnm in ["Body", "Head", "Hat", "Cape", "ArmLeft", "ArmRight", "LegLeft", "LegRight"] \
-                                    or _bnm.begins_with("Body") or _bnm.begins_with("Head"):
+                            if _bnm in ["Body", "Head", "Hat", "Hood", "Cape", "ArmLeft", "ArmRight", "LegLeft", "LegRight"] \
+                                    or _bnm.begins_with("Body") or _bnm.begins_with("Head") or _bnm.begins_with("Leg") or _bnm.begins_with("Arm"):
                                 var _bmx: float = maxf(maxf(c.r, c.g), c.b)
                                 var _bmn: float = minf(minf(c.r, c.g), c.b)
                                 var _bsat: float = 0.0 if _bmx <= 0.0 else (_bmx - _bmn) / _bmx
                                 if _bsat < 0.25 and _bmx >= 0.5 and _bmx <= 0.9:
                                     _body_hit = true
+                                # FX-14: UNTEXTURED body-part branch. Five confirmed civilians (Stonehand, Quarryman,
+                                # Thatcher, both Coalfoots) are solid-colour Body meshes with no texture and no override
+                                # at val 0.75-0.96, any saturation. Any untextured body part with value > 0.60 is a
+                                # missing import. Monster kinds keep vivid colours (sat >= 0.35 stays) so a red demon is not greyed.
+                                if not _body_hit and _bmx > 0.60:
+                                    var _civ := kind == "villager" or kind == "bandit" or kind == "scholar"
+                                    if _civ or _bsat < 0.35:
+                                        _body_hit = true
+                                        var _uk := "UNTEX|" + _bnm + "|" + kind + "|" + str(c)
+                                        if not _mayo_logged.has(_uk) and _mayo_logged.size() < 400:
+                                            _mayo_logged[_uk] = true
+                                            print("[UNTEXTURED-FALLBACK] applied to ", _bnm, " (", kind, ") albedo=", c)
+                        # FX-14 second branch (Skeleton-Warrior class): a TEXTURE with a pale non-neutral albedo tint on top
+                        # (0.78,0.82,0.58 on skeleton_texture.png). sat > 0.10 spares neutral (1,1,1) identity albedos (Mage).
+                        # Monster kinds only - townsfolk clothing variation is a deliberate tint.
+                        if _is_character_kind and sm.albedo_texture != null and kind != "villager" and kind != "bandit" and kind != "scholar":
+                            var _tmx2: float = maxf(maxf(c.r, c.g), c.b)
+                            var _tmn2: float = minf(minf(c.r, c.g), c.b)
+                            var _tsat2: float = 0.0 if _tmx2 <= 0.0 else (_tmx2 - _tmn2) / _tmx2
+                            if _tmx2 > 0.60 and _tmx2 < 0.98 and _tsat2 > 0.10 and _tsat2 < 0.40:
+                                var _dsm := sm.duplicate() as StandardMaterial3D
+                                _dsm.albedo_color = Color(1, 1, 1, c.a)
+                                (n as MeshInstance3D).set_surface_override_material(i, _dsm)
+                                var _tk := "TINT|" + String((n as MeshInstance3D).name) + "|" + kind
+                                if not _mayo_logged.has(_tk):
+                                    _mayo_logged[_tk] = true
+                                    print("[TINT-STRIP] applied to ", (n as MeshInstance3D).name, " (", kind, ") old_albedo=", c)
                         _gray_hit = _is_character_kind \
                                 and sm.albedo_texture == null \
                                 and c.r >= 0.30 and c.r <= 0.90 \

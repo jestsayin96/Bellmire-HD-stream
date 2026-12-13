@@ -356,6 +356,8 @@ func _process(delta: float) -> void:
     _diag_elapsed += delta
     if _diag_elapsed >= 5.0:
         var dc: float = clock - _diag_clock_start
+        if dc < 0.0:
+            dc += 1.0          # FX-13 C: the day wrapped 1.0 -> 0.0 inside this window; that is the "negative clock" (diagnostic artifact, not a bad write)
         var eff_ds: float = (_diag_elapsed / dc) if dc > 0.0 else -1.0
         print("[ECO-DIAG] ", _diag_frames, " _process calls over ",
               snapped(_diag_elapsed, 0.01), "s real; clock +",
@@ -400,6 +402,9 @@ func _process(delta: float) -> void:
         _founded = true
         check_town_level(true)
     clock = fmod(clock + delta / DAY_SECONDS, 1.0)
+    if clock < 0.0 or is_nan(clock):
+        print("[ECO-DIAG] FX-13 C clock went invalid (", clock, ") - reset to 0")
+        clock = 0.0
     _day_t -= delta
     if _day_t <= 0.0:
         _day_t = DAY_SECONDS

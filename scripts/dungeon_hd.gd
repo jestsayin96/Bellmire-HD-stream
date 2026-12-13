@@ -903,6 +903,12 @@ func _people() -> void:
         for k in range(n):
             var m := Monster.new()
             m.def = d if k == 0 else Bestiary.make(String(d["type"]), String(d["strain"]))
+            # FX-17: depth scaling, scale = 1.0 + (floor-1) * 0.15 on HP and damage (loot untouched; lords scale via boss_def)
+            if floor_no > 1:
+                var _ds := 1.0 + float(floor_no - 1) * 0.15
+                m.def = (m.def as Dictionary).duplicate()
+                m.def["hp"] = float(m.def.get("hp", 1.0)) * _ds
+                m.def["atk"] = float(m.def.get("atk", 1.0)) * _ds
             m.state = Monster.S.PATROL
             m.roam = 3.0
             var off := Vector3.ZERO if k == 0 else Vector3(cos(float(k) * 2.1), 0, sin(float(k) * 2.1)) * 1.1

@@ -2171,8 +2171,17 @@ func _soft_separation_pass() -> void:
 		_SEP_OVERLAPS_SEEN += 1
 		if town.has_method("keep_walkable"):
 			newp = town.call("keep_walkable", newp)
-		if newp.distance_to(my_pos) < 0.001:
-			_SEP_PUSHES_BLOCKED += 1          # keep_walkable put it straight back
+			if newp.distance_to(my_pos) < 0.01:
+				# FX-4-C: 40-80% of pushes were bounced straight back by keep_walkable (the push
+				# ran into a footprint). Try sideways, then the opposite way, before giving up.
+				for rot in [PI * 0.5, -PI * 0.5, PI]:
+					var alt: Vector3 = my_pos + push.rotated(Vector3.UP, rot)
+					alt = town.call("keep_walkable", alt)
+					if alt.distance_to(my_pos) >= 0.01:
+						newp = alt
+						break
+		if newp.distance_to(my_pos) < 0.01:
+			_SEP_PUSHES_BLOCKED += 1          # every direction was solid
 			continue
 		_SEP_PUSHES_APPLIED += 1
 		global_position = newp

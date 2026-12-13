@@ -1217,6 +1217,8 @@ func _now_watching(k: String) -> void:
 	var txt := "Now watching: " + who
 	if paid and reason != "":
 		txt += " \u2014 " + reason             # em dash before the reason the lane was bought
+	if txt.length() > 72:
+		txt = txt.substr(0, 71) + "\u2026"       # FX-4: a 60-char handle never blows the chip out
 	lb.visible = true
 	var chip := StyleBoxFlat.new()
 	chip.bg_color = UiTheme.chip_bg(col, 0.90, UiTheme.WHITE)

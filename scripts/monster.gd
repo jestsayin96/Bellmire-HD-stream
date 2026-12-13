@@ -234,6 +234,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                 var m: Material = mi.get_active_material(i)
                 var mayo := false
                 var _gray_hit := false
+                var _body_hit := false
                 var _wide_hit := false
                 if m == null:
                     mayo = true
@@ -248,6 +249,20 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                 or kind == "villager" or kind == "undead" or kind == "the fallen" \
                                 or kind == "fiend" or kind == "beast" or kind == "wyrm" \
                                 or kind == "pantheon"
+                        # FX-4-A: untextured character BODY part in a pale mid-saturation colour.
+                        # Mr E's J dump of Bran Coalfoot (miner): Body albedo (0.66,0.70,0.76), tex null -
+                        # sat 0.13 / val 0.76 slipped under SV-215 _pale (sat<0.08, val>0.9) and FX-2
+                        # _gray_hit (|r-g|,|g-b| < 0.03). Gated on mesh name + no texture so textured
+                        # KayKit characters are never touched.
+                        if _is_character_kind and sm.albedo_texture == null and not _is_white:
+                            var _bnm := String((n as MeshInstance3D).name)
+                            if _bnm in ["Body", "Head", "Hat", "Cape", "ArmLeft", "ArmRight", "LegLeft", "LegRight"] \
+                                    or _bnm.begins_with("Body") or _bnm.begins_with("Head"):
+                                var _bmx: float = maxf(maxf(c.r, c.g), c.b)
+                                var _bmn: float = minf(minf(c.r, c.g), c.b)
+                                var _bsat: float = 0.0 if _bmx <= 0.0 else (_bmx - _bmn) / _bmx
+                                if _bsat < 0.25 and _bmx >= 0.5 and _bmx <= 0.9:
+                                    _body_hit = true
                         _gray_hit = _is_character_kind \
                                 and sm.albedo_texture == null \
                                 and c.r >= 0.30 and c.r <= 0.90 \
@@ -360,7 +375,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                         else:
                                             print("[WIDE-FALLBACK-MISS] ", mi.name, " kind=", kind,
                                                 " texture-centre=", _sampled, " not-flagged (", _miss_count, "/40)")
-                        mayo = _is_white or _gray_hit or _wide_hit
+                        mayo = _is_white or _gray_hit or _wide_hit or _body_hit
                 if mayo:
                     var fb := StandardMaterial3D.new()
                     # SV-211-B: per-mesh-part tint override for buildings.
@@ -399,6 +414,8 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                             print("[BUILDING-PART] ", mi.name, " (", kind, ") -> ", _fb_tint)
                         elif _gray_hit:
                             print("[GRAY-FALLBACK] saturated-gray albedo overridden on ", mi.name, " (", kind, ")")
+                        elif _body_hit:
+                            print("[WIDE-FALLBACK] untextured pale body part overridden on ", mi.name, " (", kind, ") albedo=", (m as StandardMaterial3D).albedo_color)
                         elif _wide_hit:
                             print("[WIDE-FALLBACK] low-sat/high-bright albedo overridden on ", mi.name, " (", kind, ")")
                         else:

@@ -77,7 +77,9 @@ func _ready() -> void:
             if c is Label3D and c != _shout:
                 var lb: Label3D = c
                 lb.visibility_range_end = 0.0
-                lb.visible = true
+                # FX-4: FX-3 only hid the viewer branch; the town's own adventurers (npc) are the
+                # ones in the market screenshots. No floating names for them either.
+                lb.visible = Townsfolk.show_names
                 lb.modulate = Color(0.90, 0.92, 0.98)
                 lb.outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
                 lb.outline_size = 16

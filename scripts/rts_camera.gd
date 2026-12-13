@@ -47,7 +47,7 @@ func setup(t: Node3D) -> void:
 	_layer.layer = 30
 	add_child(_layer)
 	_help = Label.new()
-	_help.text = "WASD pan · wheel zoom · right-drag rotate · Q/E turn · R/T tilt\nclick: select · F follow (your hero if none selected) · Esc clear · N names\n1 square · 2 scar · 3 gate · 4 tavern · 5 smithy · 6 armourer · 7 apothecary\nTab: jump into a delve · Space pause · [ ] speed · Enter chat · H hide\nF9 all titles · F10 hide UI + spotlight labels · F11 UI scale"
+	_help.text = "WASD pan · wheel zoom · right-drag rotate · Q/E turn · R/T tilt\nclick: select · F follow (your hero if none selected) · Esc clear · N names · , . cycle heroes · J dump colours\n1 square · 2 scar · 3 gate · 4 tavern · 5 smithy · 6 armourer · 7 apothecary\nTab: jump into a delve · Space pause · [ ] speed · Enter chat · H hide\nF9 all titles · F10 hide UI + spotlight labels · F11 UI scale"
 	_help.add_theme_font_size_override("font_size", UiTheme.px(19))
 	_help.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
 	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -325,6 +325,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_select(null)
 			KEY_N: _toggle_names()
 			KEY_J: _dump_mesh_color()
+			KEY_PERIOD: _cycle_hero(1)
+			KEY_COMMA: _cycle_hero(-1)
 			KEY_ENTER, KEY_KP_ENTER:
 				_chat.visible = true
 				_chat.text = "!"
@@ -593,7 +595,7 @@ func _fill_frame() -> void:
 						hp = float(m["hp"])
 						mx = float(m["max"])
 						where = "below, floor %d" % (c as Delve).floor_no
-		_f_name.text = String(h.get("name", hb.person_name)) + follow
+		_f_name.text = _clip_name(String(h.get("name", hb.person_name))) + follow
 		_f_sub.text = "%s %s, level %d  ·  %s  ·  %s" % ["Viewer's" if not hb.npc else "The town's", String(h.get("class", "")).capitalize(), int(h.get("level", 1)), r.rank_of(h), where]
 		var cs: Array = []
 		var chat = town.get("chat")
@@ -615,7 +617,7 @@ func _fill_frame() -> void:
 		var role := String(tf.gear_role if tf.gear_role != "" else tf.role)
 		hp = float(tf.get_meta("hp", 28.0))
 		mx = {"guard": 64.0, "chief": 40.0}.get(String(tf.role), 28.0)
-		_f_name.text = tf.person_name + follow
+		_f_name.text = _clip_name(tf.person_name) + follow
 		_f_sub.text = role.capitalize() + " of Bellmire"
 		var eco = town.get("economy")
 		var doing := "at their post" if tf.stay else ("indoors" if tf.inside else ("on the way" if not tf._route.is_empty() else "about town"))
@@ -626,6 +628,24 @@ func _fill_frame() -> void:
 
 ## N: every name in the valley on or off (townsfolk names are off by default
 ## so the square does not drown in text)
+## FX-4: the unit frame / chips must not grow with a 60-char handle
+static func _clip_name(s: String, mx := 24) -> String:
+	return s if s.length() <= mx else s.substr(0, mx - 1) + "\u2026"
+
+## FX-4: , and . step through the viewer heroes (tiny figures in a crowd are hard to click)
+func _cycle_hero(dir: int) -> void:
+	var hs: Array = []
+	for o in town.get_tree().get_nodes_in_group("viewer_heroes"):
+		if o is Node3D and (o as Node3D).visible and is_instance_valid(o):
+			hs.append(o)
+	if hs.is_empty():
+		_say_local("No heroes in view.")
+		return
+	var i := hs.find(selected)
+	i = 0 if i < 0 else posmod(i + dir, hs.size())
+	_following = true
+	_select(hs[i])
+
 ## FX-3 diagnostic (KEY_J): click a unit, press J, and the console lists every mesh surface's
 ## albedo colour / texture / sampled texture centre so a 'mayo'-looking character can be judged
 ## against the fallback detector's inputs instead of guessed at.
@@ -635,6 +655,7 @@ func _dump_mesh_color() -> void:
 		return
 	var role := String(selected.get("role")) if selected.get("role") != null else "?"
 	var n_out := 0
+	var _seen := {}
 	for mi in selected.find_children("*", "MeshInstance3D", true, false):
 		var m3 := mi as MeshInstance3D
 		if m3.mesh == null:
@@ -655,6 +676,10 @@ func _dump_mesh_color() -> void:
 							img.decompress()
 						if not img.is_compressed():
 							cen = str(img.get_pixel(img.get_width() / 2, img.get_height() / 2))
+			var _dk := String(m3.name) + "|" + col + "|" + tex_s
+			if _seen.has(_dk):
+				continue
+			_seen[_dk] = true
 			print("[MESH-COLOR] mi=", m3.name, " role=", role, " family=", selected.get_class(),
 				" albedo_color=", col, " albedo_tex=", tex_s, " tex_centre=", cen)
 			n_out += 1

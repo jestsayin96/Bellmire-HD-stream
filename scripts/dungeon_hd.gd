@@ -272,7 +272,7 @@ func build(n: int) -> void:
     # swept once more after the whole floor stands (late spawns can no longer miss the boot sweep).
     var _swept := 0
     for _c in get_children():
-        if _c is Monster and (_c as Monster).def != null:
+        if _c is Monster and not (_c as Monster).def.is_empty():
             Monster.apply_mayo_fallback(_c, String((_c as Monster).def.get("family", "")))
             _swept += 1
     print("[MAYO-SWEEP] stage=done floor=", floor_no, " monsters=", _swept)

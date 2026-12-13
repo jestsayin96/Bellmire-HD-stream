@@ -400,8 +400,11 @@ func _ready() -> void:
 	var uacp := model.begins_with("uacp/")
 	var mpath := (UACP + model.substr(5)) if uacp else (ADV + model)
 	if uacp and not ResourceLoader.exists(mpath):
+		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " -> Rogue.glb (this is how a whole family ends up with one body)")
 		uacp = false
 		mpath = ADV + "Rogue.glb"
+	elif not uacp and not ResourceLoader.exists(mpath):
+		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " (no such file)")
 	var sc: PackedScene = load(mpath)
 	if sc:
 		_mdl = sc.instantiate()

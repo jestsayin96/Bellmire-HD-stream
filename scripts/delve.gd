@@ -1163,6 +1163,47 @@ func _settle_ok(p: Vector3, r: float, _b: Node3D = null) -> bool:
 func _crowd_settle() -> void:
 	crowd_worst = Crowd.settle(_crowd_bodies(), _settle_ok)
 
+## FX-15 A: every frame, every pair of living party bodies is pushed apart to DELVER_SEP, whatever
+## state they are in (fighting, searching, waiting) - Delve._step only separated bodies that were walking.
+## Bounded by the floor's own cells only; the town's keep_walkable is never consulted.
+func _hard_sep() -> void:
+	if dun == null or not dun.info.has("cells"):
+		return
+	var cl: Dictionary = dun.info["cells"]
+	var bodies: Array = []
+	for pm in party:
+		var b = (pm as Dictionary).get("body")
+		if b != null and is_instance_valid(b) and b is Node3D and (b as Node3D).is_inside_tree():
+			bodies.append(b)
+	for i in range(bodies.size()):
+		for j in range(i + 1, bodies.size()):
+			var a: Node3D = bodies[i]
+			var b: Node3D = bodies[j]
+			var dv := Vector3(a.global_position.x - b.global_position.x, 0.0, a.global_position.z - b.global_position.z)
+			var dl := dv.length()
+			if dl >= DELVER_SEP:
+				continue
+			if dl < 0.01:
+				dv = Vector3(1.0, 0.0, 0.0) * 0.01
+				dl = 0.01
+			var half := dv / dl * ((DELVER_SEP - dl) * 0.5)
+			var pa := a.global_position + half
+			var pb := b.global_position - half
+			var oka := cl.has(_cell_of(pa))
+			var okb := cl.has(_cell_of(pb))
+			if oka and okb:
+				a.global_position = pa
+				b.global_position = pb
+			elif oka:
+				a.global_position = a.global_position + half * 2.0 if cl.has(_cell_of(a.global_position + half * 2.0)) else a.global_position
+			elif okb:
+				b.global_position = b.global_position - half * 2.0 if cl.has(_cell_of(b.global_position - half * 2.0)) else b.global_position
+			else:
+				_fx13_blocked_n += 1
+				if _fx13_blocked_n <= 5:
+					print("[COLLISION-BLOCKED] ", a.name, "/", b.name, " sep=hard reason=no_cell")
+
+var _fx13_blocked_n := 0
 const DELVER_SEP := 0.8        # FX-13: min centre distance between party-mates, metres
 var _fx13_sep_n := 0
 var _fx13_wall_logged := 0
@@ -1303,6 +1344,7 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> bool:
 func _process(delta: float) -> void:
 	if dun == null or not is_instance_valid(dun):
 		return
+	_hard_sep()
 	_tags_tick(delta)
 	_amb_tick(delta)          # S2: the quiet bed below
 	_t += delta

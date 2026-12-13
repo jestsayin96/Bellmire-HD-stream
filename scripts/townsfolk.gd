@@ -2174,6 +2174,8 @@ static func print_collision_summary() -> void:
 func _soft_separation_pass() -> void:
 	if town == null:
 		return
+	if global_position.y < -200.0:
+		return        # FX-15 A: below the valley = a dungeon floor. Delve._hard_sep owns it; town keep_walkable maths blocked 93-100% of those pushes
 	# `people` on town is the authoritative list of Townsfolk (incl. HeroBody).
 	# Fetching the group each tick would be free, but town.get("people")
 	# pointer is already walked in off_wagons - mirror that.
@@ -2218,6 +2220,8 @@ func _soft_separation_pass() -> void:
 						break
 		if newp.distance_to(my_pos) < 0.01:
 			_SEP_PUSHES_BLOCKED += 1          # every direction was solid
+			if _SEP_PUSHES_BLOCKED <= 5 or _SEP_PUSHES_BLOCKED % 200 == 0:
+				print("[COLLISION-BLOCKED] ", name, " sep=soft reason=keep_walkable n=", _SEP_PUSHES_BLOCKED)
 			continue
 		_SEP_PUSHES_APPLIED += 1
 		global_position = newp

@@ -1163,6 +1163,10 @@ func _settle_ok(p: Vector3, r: float, _b: Node3D = null) -> bool:
 func _crowd_settle() -> void:
 	crowd_worst = Crowd.settle(_crowd_bodies(), _settle_ok)
 
+const DELVER_SEP := 0.8        # FX-13: min centre distance between party-mates, metres
+var _fx13_sep_n := 0
+var _fx13_wall_logged := 0
+
 func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> bool:
 	var d := Vector3(to.x - n.global_position.x, 0, to.z - n.global_position.z)
 	if d.length() < 0.05:
@@ -1255,6 +1259,38 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> bool:
 				var over: float = (p + dir * minf(rad, G * 0.5 - 0.05)).dot(dir) - wall
 				if over > 0.0:
 					p -= dir * over
+	# FX-13 FX11-A: delvers are bodies, not points. Strict hard separation from party-mates (the shared
+	# Crowd's capped shove let two heroes end up mesh-in-mesh at a wall), and a half-width off the walls.
+	if n is Townsfolk and dun and dun.info.has("cells"):
+		var cl2: Dictionary = dun.info["cells"]
+		for pm in party:
+			var ob = (pm as Dictionary).get("body")
+			if ob == null or not is_instance_valid(ob) or ob == n or not (ob is Node3D):
+				continue
+			var dv := Vector3(p.x - (ob as Node3D).global_position.x, 0.0, p.z - (ob as Node3D).global_position.z)
+			var dl := dv.length()
+			if dl < DELVER_SEP:
+				if dl < 0.01:
+					dv = Vector3(d.z, 0.0, -d.x).normalized() * 0.01
+					dl = 0.01
+				var q2 := p + dv / dl * (DELVER_SEP - dl)
+				if cl2.has(_cell_of(q2)):
+					p = q2
+					_fx13_sep_n += 1
+		var G2: float = dun.info["grid"]
+		var cc2 := _cell_of(p)
+		if cl2.has(cc2):
+			var ctr2 := _cell_world(cc2)
+			for dir2: Vector3 in [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)]:
+				if cl2.has(cc2 + Vector2i(int(dir2.x), int(dir2.z))):
+					continue
+				var wall2: float = (ctr2 + dir2 * G2 * 0.5).dot(dir2)
+				var over2: float = (p + dir2 * 0.35).dot(dir2) - wall2
+				if over2 > 0.0:
+					p -= dir2 * over2
+					if _fx13_wall_logged < 3:
+						_fx13_wall_logged += 1
+						print("[COLLISION-WALL] ", n.name, " held off the wall at cell ", cc2)
 	p.y = n.global_position.y
 	# last guard: a step that would end beyond the walls is not taken
 	if dun and dun.info.has("cells") and not (dun.info["cells"] as Dictionary).has(_cell_of(p)) \

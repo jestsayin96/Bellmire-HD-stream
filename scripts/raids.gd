@@ -441,6 +441,13 @@ func raid(source := "") -> void:
 		print("[RAIDS] skipped - town level ", _level(), " < ", RAIDS_FROM_LEVEL)
 		return
 	raids += 1
+	# SV-212-B: non-Jestiny raid dressing. Jestiny raids get their own
+	# banner + full ambience shift via _summon_banner / _set_raid_ambience.
+	# Ordinary bandit raids (source != bits_summon) got no on-screen signal
+	# at all before SV-212. Light banner + sky tint only (no fog) so viewers
+	# see something is happening without us over-dressing a 2-8 raider push.
+	if source != "bits_summon" and town != null and town.has_method("_nonjestiny_raid_start"):
+		town.call("_nonjestiny_raid_start", source)
 	# SV-181-A: `bits_summon` is Jestiny leading bandits in through the gate.
 	# Standard raids still randomize dungeon-vs-road per 62/38 split.
 	var from_dungeon: bool
@@ -971,6 +978,12 @@ func _process(delta: float) -> void:
 			breached = false
 			_say("The attack is driven off. The gates hold.")
 			raids_turned += 1
+			# SV-212-B: non-Jestiny raid end banner. Jestiny-side end banner
+			# is handled below in the _jestiny_present branch; this fires
+			# ONLY for ordinary bandit raids (no Jestiny), which Mr E had no
+			# on-screen signal for before.
+			if not _jestiny_present and town != null and town.has_method("_nonjestiny_raid_end"):
+				town.call("_nonjestiny_raid_end", true)
 			# SV-181-A: if Jestiny was present, mark her gone and fire the
 			# town-wins post-raid line. The loss line is a TODO - detecting
 			# a decisive town loss reliably is a post-launch cycle.

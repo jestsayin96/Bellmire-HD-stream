@@ -818,6 +818,18 @@ func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> vo
             % [h["name"], rank_now], Color(0.98, 0.90, 0.52))
         hero_moment.emit(user_id, "rank", "your hero was raised to %s of the Bellmire Guild." % rank_now)
         _e3po("rank_up")       # D37: the Commander of the Guards notes the promotion
+        # SV-212-E: promotion burst visible on the hero body. Gold particle
+        # burst + scale pulse + "RANK UP" floating text above the hero.
+        # Roster lives as a child of town; roster's parent is town.
+        var _hero_body: Node3D = null
+        if is_inside_tree():
+            for _hb in get_tree().get_nodes_in_group("viewer_heroes"):
+                if is_instance_valid(_hb) and String(_hb.get("user_id")) == user_id:
+                    _hero_body = _hb as Node3D
+                    break
+        var _town := get_parent() if is_inside_tree() else null
+        if _hero_body != null and _town != null and _town.has_method("_promotion_burst"):
+            _town.call("_promotion_burst", _hero_body, "RANK UP")
     _letter_check(user_id, h)  # S167: the S-F letter rides every award (kills, gear-bought gold, floors)
     changed.emit(user_id)
 

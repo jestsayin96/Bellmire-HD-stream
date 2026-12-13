@@ -729,6 +729,13 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
             AudioBank.play_twitch_sub()  # SV-199-K: sub alert sfx
+            # SV-212-C: on-screen banner so the sub is visible, not just in chat.
+            if town and town.has_method("_set_twitch_banner"):
+                var _tier_n := 1
+                var _tier_str := String(e.get("tier", "1000"))
+                if _tier_str == "2000": _tier_n = 2
+                elif _tier_str == "3000": _tier_n = 3
+                town.call("_set_twitch_banner", "@%s subscribed - tier %d!" % [who, _tier_n], "subscribe", 5.0)
             if login != "":
                 _on_twitch_reply(login, "welcome to Bellmire's guild hall - your hero's name goes on the roll. Type !enlist to raise one.")
         "channel.subscription.message":
@@ -755,6 +762,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _spot(uid, "subs", gift_secs, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
             _push_cut("inn_crowd", "inn")                                 # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
+            # SV-212-C: on-screen banner for the gift so chat sees it land.
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "@%s gifted %d sub%s!" % [who, n, "" if n == 1 else "s"],
+                        "gift_sub", 6.0)
             if login != "":
                 announce("@%s gifts %d guild place%s - the inn fills tonight." % [login, n, "" if n == 1 else "s"])
         "channel.follow":
@@ -762,6 +773,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _push_cut("follow_welcome", "gate")                           # SV-181-B
             Sfx.play("twitch_follow")       # D-SV165
             AudioBank.play_twitch_follow()  # SV-199-K: follow alert (2s throttle)
+            # SV-212-C: on-screen banner. Short duration so a follow burst
+            # doesn't hold the slot against subsequent events.
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "@%s is now following Bellmire!" % who, "follow", 3.0)
             if login != "":
                 _on_twitch_reply(login, "the banner of Bellmire welcomes you - type !enlist to raise a hero.")
         "channel.channel_points_custom_reward_redemption.add":
@@ -803,6 +818,11 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var viewers := int(e.get("viewers", 0))
             _feed_line("%s raids Bellmire with %d viewer%s!" % [from_name, viewers, "" if viewers == 1 else "s"])
             _push_cut("raid_arrive", "gate")                              # SV-181-B
+            # SV-212-C: incoming-raid banner in bright orange for 8 s so it's
+            # obviously an event (not confused with a bandit raid).
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "@%s raids Bellmire with %d!" % [from_name, viewers],
+                        "incoming_raid", 8.0)
             if from_login != "":
                 announce("the gates swing open for @%s's raid - welcome to Bellmire, all of you." % from_login)
         "channel.hype_train.begin":

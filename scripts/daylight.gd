@@ -208,6 +208,11 @@ func goldness(h: float) -> float:
     var d := minf(absf(h - DAWN), absf(h - DUSK))
     return clampf(1.0 - d / 1.6, 0.0, 1.0)
 
+## SV-212-D: last known night/day state. Flipped via town._town_lantern_state
+## when nightness crosses 0.5 (approx dusk / dawn). town.gd walks every
+## Lantern* MeshInstance3D once and pulses emission on at night, off at day.
+var _lantern_state_sv212 := false
+
 func _process(_dt: float) -> void:
     if economy == null or sun == null:
         return
@@ -216,6 +221,14 @@ func _process(_dt: float) -> void:
     var h := hour()
     var nt := nightness(h)
     var gd := goldness(h)
+    # SV-212-D: lantern toggle. Thresh at 0.5 so there's a clean switch
+    # at dusk/dawn rather than flicker through the goldness band. Uses
+    # daylight's own `town` reference set by its setup path.
+    var _want_night := nt >= 0.5
+    if _want_night != _lantern_state_sv212:
+        _lantern_state_sv212 = _want_night
+        if town != null and town.has_method("_town_lantern_state"):
+            town.call("_town_lantern_state", _want_night)
     # sun along its arc: up at dawn, highest at mid-day, down at dusk
     var day_t := clampf((h - DAWN) / (DUSK - DAWN), 0.0, 1.0)
     var elev := sin(day_t * PI) * 58.0

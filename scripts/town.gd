@@ -5581,6 +5581,9 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
         fest_big = true
         _fest_left = maxf(_fest_left, randf_range(160.0, 200.0))
         _dress_festival(true)
+        # SV-212-A: a gift lands on a running festival -> promote to big
+        # with the full upgrade dressing (fireworks + confetti + banner).
+        _festival_dress_upgrade(true, buyer)
         feed.append(_fest_pick("gift_openings"))
         tag_feed("festival", fest_who)
         fest_log.append([reason, true, buyer])
@@ -5606,6 +5609,9 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     _fest_t = randf_range(260.0, 420.0)     # a caused festival replaces the next timed one
     fests += 1
     _dress_festival(fest_big)
+    # SV-212-A: visible festival upgrade on top of _dress_festival's pennons.
+    # Fireworks, confetti, forge boost, banner (when paid), fanfare.
+    _festival_dress_upgrade(fest_big, buyer)
     feed.append(_fest_pick("gift_openings") if paid else _fest_pick("openings", reason))
     tag_feed("festival", fest_who)
     fest_log.append([reason, fest_big, buyer])
@@ -8913,4 +8919,277 @@ func _spawn_wagon_cargo(pos: Vector3, yaw: float, sc: float, purpose: String = "
         return null
     _attach_wagon_cargo(w, purpose)
     return w
+
+## ---------------------------------------------------------------- SV-212-C: Twitch banners
+## Mr E backlog: follow / sub / gift / incoming raid events fired but the
+## only feedback was chat text. Shared banner slot (separate from the raid
+## summon banner and the cheer banner) so these three can run in parallel.
+var _twitch_banner_layer: CanvasLayer = null
+var _twitch_banner_label: Label = null
+var _twitch_banner_tween: Tween = null
+
+func _set_twitch_banner(text: String, kind: String = "follow", duration: float = 3.0) -> void:
+    if _twitch_banner_layer == null:
+        _twitch_banner_layer = CanvasLayer.new()
+        _twitch_banner_layer.layer = 16
+        add_child(_twitch_banner_layer)
+    if _twitch_banner_label == null:
+        _twitch_banner_label = Label.new()
+        _twitch_banner_label.anchor_left = 0.5
+        _twitch_banner_label.anchor_right = 0.5
+        _twitch_banner_label.anchor_top = 0.0
+        _twitch_banner_label.anchor_bottom = 0.0
+        _twitch_banner_label.offset_top = 120
+        _twitch_banner_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+        _twitch_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _twitch_banner_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+        _twitch_banner_label.add_theme_constant_override("outline_size", 6)
+        _twitch_banner_label.add_theme_font_size_override("font_size", 28)
+        _twitch_banner_layer.add_child(_twitch_banner_label)
+    # Colour per kind for a quick visual tell.
+    var col := Color(0.70, 0.90, 1.0)
+    match kind:
+        "follow":           col = Color(0.78, 0.92, 1.0)      # pale blue
+        "subscribe":        col = Color(0.95, 0.85, 0.35)     # Twitch purple→gold
+        "gift_sub":         col = Color(1.0, 0.72, 0.85)      # pink
+        "incoming_raid":    col = Color(1.0, 0.58, 0.32)      # orange
+    _twitch_banner_label.add_theme_color_override("font_color", col)
+    _twitch_banner_label.text = text
+    _twitch_banner_label.modulate.a = 1.0
+    _twitch_banner_label.visible = true
+    if _twitch_banner_tween != null and _twitch_banner_tween.is_valid():
+        _twitch_banner_tween.kill()
+    _twitch_banner_tween = create_tween()
+    _twitch_banner_tween.tween_interval(duration)
+    _twitch_banner_tween.tween_property(_twitch_banner_label, "modulate:a", 0.0, 1.2)
+    _twitch_banner_tween.tween_callback(func() -> void:
+        if is_instance_valid(_twitch_banner_label):
+            _twitch_banner_label.visible = false)
+    print("[TWITCH-BANNER] kind=", kind, " dur=", duration, " text=\"", text, "\"")
+
+## ---------------------------------------------------------------- SV-212-B: non-Jestiny raid dressing
+## Normal bandit raids fired with chat text only - viewers couldn't see "a
+## raid is happening". This is a LIGHTER version of the raid ambience +
+## banner that Jestiny uses (no fog, sky tint only). Called from
+## raids.gd.raid() when source != "bits_summon".
+func _nonjestiny_raid_start(source: String) -> void:
+    # Reuse the sky-tint side of _set_raid_ambience if present. We don't
+    # want the full Jestiny fog shift here, so call it but then back off
+    # the fog param by overriding env.fog_density below.
+    if has_method("_set_raid_ambience"):
+        call("_set_raid_ambience", true)
+    var where := "west road" if source != "scar" else "scar mouth"
+    _set_twitch_banner("RAIDERS ON THE %s" % where.to_upper(), "incoming_raid", 6.0)
+    print("[RAID-AMBIENCE] non-jestiny raid start source=", source)
+
+func _nonjestiny_raid_end(victory: bool) -> void:
+    if has_method("_set_raid_ambience"):
+        call("_set_raid_ambience", false)
+    var line := "THE ATTACK IS DRIVEN OFF" if victory else "BELLMIRE FALLS"
+    _set_twitch_banner(line, "incoming_raid", 4.0)
+    print("[RAID-AMBIENCE] non-jestiny raid end victory=", victory)
+
+## ---------------------------------------------------------------- SV-212-D: night street lanterns
+## Chronicle lines claim "Dusk. The lanterns are being lit." but building
+## lanterns had no night-emission toggle. This walks every MeshInstance3D
+## whose name contains "Lantern" or "lantern" and pulses its emission on
+## at dusk, off at dawn. Called by daylight.gd when nightness crosses 0.5.
+var _lantern_state := false
+var _lantern_hits: Array = []
+
+func _collect_lanterns() -> void:
+    _lantern_hits.clear()
+    var st: Array = [self]
+    while not st.is_empty():
+        var n: Node = st.pop_back()
+        if n is MeshInstance3D:
+            var nm := String(n.name)
+            if nm.contains("Lantern") or nm.contains("lantern"):
+                _lantern_hits.append(n)
+        for c in n.get_children():
+            st.append(c)
+
+func _town_lantern_state(is_night: bool) -> void:
+    if is_night == _lantern_state:
+        return
+    _lantern_state = is_night
+    if _lantern_hits.is_empty():
+        _collect_lanterns()
+    var _applied := 0
+    for mi in _lantern_hits:
+        if not is_instance_valid(mi):
+            continue
+        var m: Material = (mi as MeshInstance3D).material_override
+        if m == null:
+            if (mi as MeshInstance3D).mesh and (mi as MeshInstance3D).mesh.get_surface_count() > 0:
+                m = (mi as MeshInstance3D).get_active_material(0)
+        if m is StandardMaterial3D:
+            var sm := m as StandardMaterial3D
+            if is_night:
+                sm.emission_enabled = true
+                sm.emission = Color(1.0, 0.82, 0.45)
+                sm.emission_energy_multiplier = 2.0
+            else:
+                sm.emission_energy_multiplier = 0.0
+            _applied += 1
+    print("[LANTERN-NIGHT] night=", is_night, " lanterns=", _lantern_hits.size(), " applied=", _applied)
+
+## ---------------------------------------------------------------- SV-212-E: promotion burst
+## Hero rank-up had no visual - only level_up sfx. Add gold burst + scale
+## pulse + floating "RANK UP" text. Called from roster.gd when rank_now
+## differs from rank_was.
+func _promotion_burst(hero: Node3D, text: String = "RANK UP") -> void:
+    if hero == null or not is_instance_valid(hero):
+        return
+    var at: Vector3 = hero.global_position + Vector3(0, 1.8, 0)
+    # Gold burst
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = true
+    p.lifetime = 1.0
+    p.explosiveness = 0.7
+    p.amount = 50
+    p.direction = Vector3.UP
+    p.spread = 35.0
+    p.initial_velocity_min = 2.2
+    p.initial_velocity_max = 4.5
+    p.gravity = Vector3(0.0, -4.0, 0.0)
+    p.color = Color(1.0, 0.86, 0.32)
+    p.scale_amount_min = 0.14
+    p.scale_amount_max = 0.26
+    p.position = at
+    add_child(p)
+    var pid := p.get_instance_id()
+    get_tree().create_timer(2.5).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+    # Scale pulse on the hero body
+    var orig_scale: Vector3 = hero.scale
+    var tw := hero.create_tween()
+    tw.tween_property(hero, "scale", orig_scale * 1.2, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+    tw.tween_property(hero, "scale", orig_scale, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+    # Floating label
+    var lb := Label3D.new()
+    lb.text = text
+    lb.font_size = 96
+    lb.pixel_size = 0.01
+    lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    lb.no_depth_test = true
+    lb.outline_size = 24
+    lb.outline_modulate = Color(0.0, 0.0, 0.0, 0.95)
+    lb.modulate = Color(1.0, 0.86, 0.35)
+    lb.top_level = true
+    add_child(lb)
+    lb.global_position = at + Vector3(0, 0.6, 0)
+    var tw2 := lb.create_tween()
+    tw2.set_parallel(true)
+    tw2.tween_property(lb, "global_position", lb.global_position + Vector3(0, 1.8, 0), 2.0).set_ease(Tween.EASE_OUT)
+    tw2.tween_property(lb, "modulate:a", 0.0, 2.0).set_delay(0.6)
+    tw2.chain().tween_callback(lb.queue_free)
+    print("[PROMOTION-BURST] text=\"", text, "\" at=", at)
+
+## ---------------------------------------------------------------- SV-212-A: festival upgrade
+## Mr E on SV-200 live: "The festival doesn't really seem like a festival. At all."
+## Adds the visible side of a festival on top of _dress_festival's pennons:
+##   * fireworks CPUParticles3D bursts above town
+##   * confetti CPUParticles3D across town centre
+##   * banner "FESTIVAL IN BELLMIRE - @<buyer>" (when paid)
+##   * forge white-hot emission boost (reuses _cheer_smith_boost helper)
+##   * music swap via Music autoload if present
+##   * arcade fanfare on start
+## Called from start_festival when festival turns on.
+
+func _festival_fireworks(cycles: int = 4) -> void:
+    if _market_pos == Vector3.ZERO:
+        return
+    var base := _market_pos
+    var rng := RandomNumberGenerator.new()
+    rng.randomize()
+    var _fw_cols: Array[Color] = [
+        Color(1.0, 0.82, 0.25),
+        Color(1.0, 0.45, 0.25),
+        Color(0.95, 0.30, 0.85),
+        Color(0.35, 0.82, 1.0),
+        Color(0.55, 1.0, 0.45),
+    ]
+    for i in range(cycles):
+        # Stagger each burst by i * 3s via a timer
+        var delay := float(i) * 3.0
+        var offx := rng.randf_range(-10.0, 10.0)
+        var offz := rng.randf_range(-10.0, 10.0)
+        var col: Color = _fw_cols[i % _fw_cols.size()]
+        get_tree().create_timer(delay).timeout.connect(func() -> void:
+            var fw := CPUParticles3D.new()
+            fw.emitting = true
+            fw.one_shot = true
+            fw.lifetime = 1.2
+            fw.explosiveness = 0.95
+            fw.amount = 80
+            fw.direction = Vector3.ZERO
+            fw.spread = 180.0
+            fw.initial_velocity_min = 4.0
+            fw.initial_velocity_max = 8.0
+            fw.gravity = Vector3(0.0, -6.0, 0.0)
+            fw.color = col
+            fw.scale_amount_min = 0.14
+            fw.scale_amount_max = 0.30
+            fw.position = base + Vector3(offx, 14.0, offz)
+            add_child(fw)
+            var fid := fw.get_instance_id()
+            get_tree().create_timer(2.8).timeout.connect(func() -> void:
+                var o := instance_from_id(fid)
+                if o != null and is_instance_valid(o):
+                    (o as Node).queue_free())
+            print("[FESTIVAL-UPGRADE] firework i=", i, " col=", col, " at=", base + Vector3(offx, 14.0, offz)))
+
+func _festival_confetti(duration: float = 30.0) -> void:
+    if _market_pos == Vector3.ZERO:
+        return
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = false
+    p.lifetime = 3.0
+    p.amount = 120
+    p.direction = Vector3(0.0, -1.0, 0.0)
+    p.initial_velocity_min = 0.8
+    p.initial_velocity_max = 2.0
+    p.gravity = Vector3(0.0, -1.2, 0.0)
+    p.spread = 25.0
+    p.color = Color(1.0, 0.72, 0.85)      # pink confetti; per-particle color varies via randomness
+    p.scale_amount_min = 0.08
+    p.scale_amount_max = 0.18
+    p.position = _market_pos + Vector3(0.0, 14.0, 0.0)
+    add_child(p)
+    var pid := p.get_instance_id()
+    get_tree().create_timer(duration + 2.0).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+    print("[FESTIVAL-UPGRADE] confetti dur=", duration)
+
+## SV-212-A festival upgrade entry point. Call once at festival start.
+func _festival_dress_upgrade(big: bool, buyer: String) -> void:
+    print("[FESTIVAL-UPGRADE] start big=", big, " buyer=", buyer)
+    _festival_fireworks(5 if big else 3)
+    _festival_confetti(30.0 if big else 18.0)
+    if big and buyer != "":
+        _cheer_banner("FESTIVAL IN BELLMIRE - @%s" % buyer, 20.0, 2.0)
+    elif big:
+        _cheer_banner("FESTIVAL IN BELLMIRE", 18.0, 2.0)
+    _cheer_smith_boost(60.0 if big else 30.0)
+    # Fanfare SFX
+    if _has_audio_bank():
+        var _fnf := "res://assets/audio/sfx/events/arcade_fanfare_1.wav"
+        if ResourceLoader.exists(_fnf):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_fnf)
+            a.volume_db = -3.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(6.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
 

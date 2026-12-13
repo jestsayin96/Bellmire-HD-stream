@@ -836,15 +836,30 @@ func _ready() -> void:
 ## instantiation under us has landed. Townsfolk / Monster / HeroBody / Cavalry
 ## skipped - they handle their own at construction.
 func _mayo_sweep_buildings() -> void:
+    # SV-215-B: SCOPED to res://assets/buildings/ only. Before this fix,
+    # every Node3D direct child of town was swept and classified as
+    # kind="building_wall". That pulled in trees from /nature/, animals
+    # from the animals pool (Llama, Alpaca, Corgi, ShibaInu), waterlilies,
+    # potions, vases, grass clumps - all of them got the beige building
+    # wall fallback tint applied. Cruzader retest showed CommonTree_1-5,
+    # Fern_1, Plant_1, Llama, Alpaca, ShibaInu, Potion_1/2/4, waterlily_A/B,
+    # Bush_Common_Flowers logged as (building_wall) with WIDE-FALLBACK
+    # clobbering their real color. Buildings-only now. Characters still
+    # skipped (they call apply_mayo_fallback themselves at construction).
     var swept := 0
+    var skipped := 0
     for c in get_children():
         if c is Townsfolk or c is Monster or c is HeroBody or c is Cavalry:
             continue
         if not (c is Node3D):
             continue
+        var _p := String((c as Node3D).scene_file_path)
+        if not _p.begins_with("res://assets/buildings/"):
+            skipped += 1
+            continue
         Monster.apply_mayo_fallback(c, "building_wall")
         swept += 1
-    print("[MAYO-SWEEP] scanned ", swept, " direct children for mayo materials")
+    print("[MAYO-SWEEP] SV-215-B scoped: ", swept, " buildings swept, ", skipped, " non-building children skipped")
 
 func _districts() -> Array:
     var d = Lore.districts()

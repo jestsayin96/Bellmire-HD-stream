@@ -267,11 +267,19 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                             var _mn: float = minf(minf(c.r, c.g), c.b)
                             var _sat: float = 0.0 if _mx <= 0.0 else (_mx - _mn) / _mx
                             var _val: float = _mx
-                            var _pale := (_sat < 0.3) and (_val > 0.6)
-                            var _bright_flat := _val > 0.75
+                            # SV-215-A: TIGHT mayo-only match. Old thresholds
+                            # (_sat<0.3 _val>0.6 for _pale, _val>0.75 for
+                            # _bright_flat) matched the ENTIRE KayKit palette
+                            # and clobbered legitimate color on trees, animals,
+                            # villagers, props, walls - every scene surface
+                            # read "vanilla" to Mr E on cruzader retest.
+                            # Narrow _pale to actual cream/mayo (near-white,
+                            # near-grey) and kill _bright_flat entirely.
+                            var _pale := (_sat < 0.08) and (_val > 0.9)
+                            var _bright_flat := false
                             var _wrong_green := _is_building_part and c.g > 0.4 and c.g > c.r * 1.3 and c.g > c.b * 1.3
                             var _wrong_blue := _is_building_part and c.b > 0.4 and c.b > c.r * 1.3 and c.b > c.g * 1.3
-                            _wide_hit = _pale or _bright_flat or _wrong_green or _wrong_blue
+                            _wide_hit = _pale or _wrong_green or _wrong_blue
                         # SV-214-D: when a material has an albedo texture we
                         # couldn't judge before. Sample the texture's centre
                         # pixel - a flat solid-fill texture that is pale, cream,
@@ -311,15 +319,20 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                 var _tmn: float = minf(minf(_sampled.r, _sampled.g), _sampled.b)
                                 var _tsat: float = 0.0 if _tmx <= 0.0 else (_tmx - _tmn) / _tmx
                                 var _tval: float = _tmx
-                                var _tpale := (_tsat < 0.3) and (_tval > 0.6)
-                                var _tbright_flat := _tval > 0.75
+                                # SV-215-A: mirror the narrowed threshold in
+                                # the texture-sample path. Legitimate pastel
+                                # textures (KayKit everything) pass through
+                                # untouched; only actual cream-fill broken
+                                # imports still trip the fallback.
+                                var _tpale := (_tsat < 0.08) and (_tval > 0.9)
+                                var _tbright_flat := false
                                 var _twrong_green := _is_building_mesh and _sampled.g > 0.4 \
                                         and _sampled.g > _sampled.r * 1.3 \
                                         and _sampled.g > _sampled.b * 1.3
                                 var _twrong_blue := _is_building_mesh and _sampled.b > 0.4 \
                                         and _sampled.b > _sampled.r * 1.3 \
                                         and _sampled.b > _sampled.g * 1.3
-                                var _tex_hit := _tpale or _tbright_flat or _twrong_green or _twrong_blue
+                                var _tex_hit := _tpale or _twrong_green or _twrong_blue
                                 if _tex_hit:
                                     _wide_hit = true
                                 else:

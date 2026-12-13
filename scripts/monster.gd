@@ -71,7 +71,18 @@ func _ready() -> void:
     elif def.has("scale"):
         _body.scale = Vector3.ONE * float(def["scale"])
     if bool((def.get("anims", {}) as Dictionary).get("ual", false)):
-        _graft_ual()
+        # SV-205-F: only graft UAL anims onto a body that has a Skeleton3D.
+        # leech.glb ships with 0 joints and no Armature - every UAL track
+        # (~195 per clip across 43 clips) fails to resolve its
+        # `Armature/Skeleton3D:<bone>` path, piling up thousands of warnings
+        # per spawn. SV-204 §1 stripped A_TPose but the other 42 clips hit
+        # the same wall. For bodies without a skeleton, leave the AP unset -
+        # procedural step-and-rock gait (Delve's walking path) carries the
+        # mesh without animations.
+        if _has_skeleton3d(_body):
+            _graft_ual()
+        else:
+            print("[GRAFT-SKIP] no Skeleton3D on ", String(def.get("name", "?")), " - UAL anims not grafted")
     var st: Array = [_body]
     while not st.is_empty():
         var c: Node = st.pop_back()
@@ -142,6 +153,20 @@ func _local_bounds(top: Node3D) -> AABB:
             var gx := xf * (g as Node3D).transform if g is Node3D else xf
             st.append([g, gx])
     return box
+
+## SV-205-F: BFS walk for a Skeleton3D inside _body. Used to skip the UAL
+## graft when the imported GLB has no armature (leech.glb and similar).
+static func _has_skeleton3d(root: Node) -> bool:
+    if root == null:
+        return false
+    var st: Array = [root]
+    while not st.is_empty():
+        var n: Node = st.pop_back()
+        if n is Skeleton3D:
+            return true
+        for c in n.get_children():
+            st.append(c)
+    return false
 
 func _graft_ual() -> void:
     if _ual.is_empty():
@@ -868,6 +893,13 @@ func show_result(kind: String, amount := 0.0) -> void:
     tw.chain().tween_callback(lb.queue_free)
     _live_nums.append({"lb": lb, "kind": kind, "amt": amount, "t": now})
 
+## SV-205-C: total time the current flash has been continuously held up,
+## across consecutive _flash() calls. Mr E on live verify: Jestiny / miniboss
+## meshes cycled bright white because combat hits kept re-arming the 0.12 s
+## timer before the previous one expired, stranding emission at 1.6 energy
+## for seconds. Safety-net: no flash may hold longer than 0.4 s continuously.
+var _flash_held_t := 0.0
+
 func _flash() -> void:
     if _flash_mats.is_empty():
         var st: Array = [_body]
@@ -884,6 +916,12 @@ func _flash() -> void:
             for g in c.get_children():
                 if not String(g.name).begins_with("eq_"):
                     st.append(g)
+    # SV-205-C: safety-net cap. If flash has been held continuously for
+    # more than 0.4 s (that's three back-to-back hits without a release
+    # window), bail instead of re-arming - the mesh gets its emission reset
+    # on the next _tick_flash tick and the damage is still registered.
+    if _flash_held_t >= 0.4:
+        return
     for d in _flash_mats:
         var mm: StandardMaterial3D = d
         mm.emission_enabled = true
@@ -893,9 +931,13 @@ func _flash() -> void:
 
 func _tick_flash(delta: float) -> void:
     if _flash_t <= 0.0:
+        _flash_held_t = 0.0        # SV-205-C: flash down, clear the held-cap.
         return
     _flash_t -= delta
-    if _flash_t <= 0.0:
+    _flash_held_t += delta         # SV-205-C: running total across re-arms.
+    if _flash_t <= 0.0 or _flash_held_t >= 0.4:
+        _flash_t = 0.0             # SV-205-C: force-release path for the cap.
+        _flash_held_t = 0.0
         var glow: Color = def.get("glow", Color(0, 0, 0))
         for d in _flash_mats:
             var mm: StandardMaterial3D = d

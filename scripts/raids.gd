@@ -160,6 +160,27 @@ var _raid_outcome := ""
 # wraps. Holds {uid, bits, buyer, who} - enough to re-run the tier 1-3 arms
 # with the right viewer context.
 var _pending_bits_summon_rewards: Dictionary = {}
+# SV-205-E: set by town.gd's wipe detector so on_jestiny_loss fires exactly
+# once per raid. Cleared when a new bits_summon raid starts.
+var _wipe_fired := false
+# SV-205-M: bits_summon raid hard cap. When elapsed exceeds
+# MIN_RAID_DURATION_BITS_SUMMON and 3+ reinforce waves have fired, we arm a
+# 60-second force-end timer. On timeout, we call victory or on_jestiny_loss
+# depending on Jestiny HP.
+var _bits_summon_reinforce_waves := 0
+var _bits_summon_force_end_at := -1.0
+# SV-205-G: delve/rally/muster need a single-source-of-truth test for
+# whether a bits_summon raid is currently live in ANY form. Flag + raiders
+# + _live together decide. Prevents the "6 delves started mid-raid" bug
+# where _bits_summon_active briefly flipped off between reinforce waves.
+func is_bits_summon_live() -> bool:
+    if _bits_summon_active:
+        return true
+    if _jestiny_present:
+        return true
+    if _live and not raiders.is_empty():
+        return true
+    return false
 
 ## SV-190-F: Jestiny victory loot. Every chatter who posted within the
 ## raid window (tracked via h["last_seen_at"] in chatcmd.gd) earns a
@@ -535,11 +556,15 @@ func raid(source := "") -> void:
                 town.call("_raid_panic", true)
             # SV-204-3 (option a): raider HP/atk already scaled by _sv204_mult
             # above based on town level - at L1 that's 0.67x, which brings a
-            # 7500-bit Host within reach of green heroes. The defender buff
-            # (option b) was considered but skipped: it required mutating
-            # roster hp_bonus and reverting at raid end, and the scalar
-            # approach is sufficient on its own. If Mr E still sees mass
-            # death after re-test, re-open and add the buff.
+            # 7500-bit Host within reach of green heroes.
+            # SV-205-H: abort any in-progress rally so defenders focus on the Host.
+            var _rally_node = town.get("rally") if town else null
+            if _rally_node != null and _rally_node.has_method("abort_active_rally"):
+                _rally_node.call("abort_active_rally", "bits_summon took priority")
+            # SV-205-E/M: reset the per-raid detector flags and force-end timer.
+            _wipe_fired = false
+            _bits_summon_reinforce_waves = 0
+            _bits_summon_force_end_at = -1.0
             # SV-190-E: queue Jestiny's intro beat on the director. 5s hold
             # above everything (pri 115) before combat cuts resume. Uses
             # town.director() per the SV-181-B lookup helper - the
@@ -803,6 +828,38 @@ func _process(delta: float) -> void:
         _rebuild_t = 22.0
         _rebuild_pass()
     _tick_ruin_fires(delta)
+    # SV-205-M: bits_summon hard-cap. Once the soft floor
+    # (MIN_RAID_DURATION_BITS_SUMMON, 300 s) has elapsed and we've already
+    # pushed 3+ reinforce waves, arm a 60 s force-end timer. On expiry we
+    # end the raid - victory if Jestiny is dead, loss if she still stands.
+    # Prevents the "raid runs 10+ minutes" case Mr E saw where reinforcements
+    # kept raiders.size() > 0 and the natural raid-end never fired.
+    if _bits_summon_active:
+        var _bs_live := _clock - _bits_summon_started_at
+        if _bs_live >= MIN_RAID_DURATION_BITS_SUMMON and _bits_summon_reinforce_waves >= 3 \
+                and _bits_summon_force_end_at < 0.0:
+            _bits_summon_force_end_at = _clock + 60.0
+            print("[RAIDS] bits_summon force-end armed  at=", _bits_summon_force_end_at,
+                  "  elapsed=", _bs_live, "  waves=", _bits_summon_reinforce_waves)
+        if _bits_summon_force_end_at > 0.0 and _clock >= _bits_summon_force_end_at:
+            print("[RAIDS] bits_summon force-end fired")
+            # Decide victory vs loss by Jestiny's HP. Find her in raiders.
+            var _jestiny_hp_pct := 0.0
+            for _r in raiders:
+                if _r is Dictionary and String(_r.get("name", "")) == "Jestiny":
+                    var _mx := float(_r.get("max", 1.0))
+                    _jestiny_hp_pct = float(_r.get("hp", 0.0)) / max(_mx, 1.0)
+                    break
+            if _jestiny_hp_pct <= 0.0 or not _jestiny_present:
+                # No live Jestiny - clear the field so the raiders.is_empty
+                # branch below handles the victory end cleanly.
+                raiders.clear()
+            else:
+                # She's still fighting - call the loss path and stop ticking.
+                on_jestiny_loss()
+                _bits_summon_force_end_at = -1.0
+                return
+            _bits_summon_force_end_at = -1.0
     # SV-190-D: on a bits_summon raid, defer the "driven off" end until the
     # 10-min floor has elapsed. While active we also drop reinforcement waves
     # so the fight stays live rather than idling - defenders still have targets.
@@ -1534,6 +1591,22 @@ func _spawn_jestiny(at: Vector3) -> Dictionary:
     m.hp = JESTINY_HP
     m.position = at
     town.add_child(m)
+    # SV-205-J: raycast down from above the spawn point to the actual terrain
+    # height at Jestiny's x/z, and use that instead of at.y. town.height_at()
+    # can report the flat reference y while the real cobblestone or raised
+    # plot under her feet sits higher by 0.5-2 m - that sank her into the
+    # ground on live verify (pos y=4.35 with the terrain at her x/z near 6.0).
+    var _ws := town.get_world_3d()
+    if _ws != null:
+        var _ss := _ws.direct_space_state
+        if _ss != null:
+            var _from := Vector3(at.x, at.y + 10.0, at.z)
+            var _to := Vector3(at.x, at.y - 20.0, at.z)
+            var _q := PhysicsRayQueryParameters3D.create(_from, _to)
+            _q.collide_with_areas = false
+            var _hit := _ss.intersect_ray(_q)
+            if _hit.has("position"):
+                m.position.y = float(_hit["position"].y)
     # SV-191-A: scale + y_offset override. Monster normalises the mesh to def["h"]
     # from its own AABB, but the static jestiny.glb has reported 0.9 m on Mr E's
     # verify even with h 2.0 - the AABB measurement is unreliable for this body.
@@ -1713,8 +1786,10 @@ func _distribute_jestiny_loot() -> void:
 func _bits_summon_reinforce(from: Vector3) -> void:
     if town == null:
         return
+    # SV-205-M: count waves for the force-end trigger.
+    _bits_summon_reinforce_waves += 1
     var _bs_elapsed := _clock - _bits_summon_started_at
-    print("[RAIDS] bits_summon reinforce wave at t=%.1fs (host was %d)" % [_bs_elapsed, raiders.size()])
+    print("[RAIDS] bits_summon reinforce wave #%d at t=%.1fs (host was %d)" % [_bits_summon_reinforce_waves, _bs_elapsed, raiders.size()])
     _say("More of the Host push through the gate.")
     var wave: Array = []
     for _mi in range(5):
@@ -2007,11 +2082,37 @@ func _jestiny_vfx_at(kind: String, at: Vector3) -> void:
 ## the file absent is safe - load() of a missing path returns null and the
 ## AudioStreamPlayer3D is a silent no-op. Once the audio pipeline lands the
 ## files in assets/audio/jestiny/, the paths resolve and the sound plays.
+## SV-205-K: per-family play timestamps for throttling repeated Jestiny
+## sounds. Mr E on live verify: "she repeatedly just laughs. Every second."
+## The bomb/card/foolstep/red-luck/hush/crimson-sign specials fire 10+
+## times/sec during peak combat; without a throttle each one plays the laugh.
+## Keyed by audio family (the file stem minus the trailing _N), so laugh,
+## bomb, foolstep each get their own cooldown.
+var _jestiny_sound_t: Dictionary = {}
+const JESTINY_SOUND_COOLDOWN := {
+    "jestiny_laugh": 2.0,          # 2s throttle - Mr E's ask
+    "jestiny_bomb_burst": 0.5,
+    "jestiny_foolstep": 0.5,
+    "jestiny_withdraw_bell": 3.0,
+    "jestiny_victory_laugh": 6.0,
+}
+
 func _jestiny_play_sound(path: String, at: Vector3, db := 0.0) -> void:
     if town == null:
         return
     if not ResourceLoader.exists(path):
         return
+    # SV-205-K: throttle by family. Strip the "_N" variant suffix, if any.
+    var fam := path.get_file().get_basename()
+    while fam.length() > 2 and fam[-2] == "_" and fam[-1] >= "0" and fam[-1] <= "9":
+        fam = fam.substr(0, fam.length() - 2)
+    var cd: float = float(JESTINY_SOUND_COOLDOWN.get(fam, 0.0))
+    if cd > 0.0:
+        var now_ms := Time.get_ticks_msec()
+        var last_ms := int(_jestiny_sound_t.get(fam, 0))
+        if last_ms > 0 and (now_ms - last_ms) < int(cd * 1000.0):
+            return
+        _jestiny_sound_t[fam] = now_ms
     var stream := load(path)
     if stream == null:
         return

@@ -173,14 +173,32 @@ func _process(delta: float) -> void:
 			_strike(uid, p)
 			p["cd"] = STRIKE_CD
 
+## SV-205-H: abort any in-progress rally when a bits_summon raid takes over.
+## Live verify saw a rally boss (Grubmother) that spawned BEFORE a Jestiny
+## cheer stay alive through the whole Jestiny raid; SV-203-B only blocks NEW
+## _begin_rally calls, not one already running. This drops the current boss,
+## clears participants, resets the timer, and announces.
+func abort_active_rally(reason: String) -> void:
+	if not active:
+		return
+	print("RALLY: aborted mid-fight - ", reason)
+	if town != null and "feed" in town:
+		(town.get("feed") as Array).append("The Host arrives. The hunt for %s is called off." % boss_name)
+	active = false
+	boss_hp = 0
+	participants.clear()
+	outcome = "aborted"
+	_spawn_timer = randf_range(SPAWN_MIN, SPAWN_MAX)
+	boss_name = ""
+
 func _begin_rally() -> void:
-	# SV-203-B: live verify saw Mourncoil spawn mid-Jestiny raid and wander
-	# off unbeaten because every hero was engaged with the Host. Gate the
-	# rally entirely while a bits_summon event is active; reschedule for
-	# +15 min so the rally still fires, just after the premium raid wraps.
+	# SV-203-B / SV-205-G: block new rallies while a bits_summon raid is live.
+	# SV-205-H covers the opposite case - a rally already running when the raid
+	# fires - via abort_active_rally() called from raids.gd.
 	if town != null:
 		var raids_node = town.get("raids")
-		if raids_node != null and bool(raids_node.get("_bits_summon_active")):
+		if raids_node != null and raids_node.has_method("is_bits_summon_live") \
+				and bool(raids_node.call("is_bits_summon_live")):
 			_spawn_timer = SPAWN_MIN           # +15 min; try again after the raid
 			return
 	var b := _draw_boss()

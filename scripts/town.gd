@@ -5829,6 +5829,16 @@ func _process(delta: float) -> void:
     if chat:
         _viewer_muster(delta)
     _festival_pass(delta)
+    # SV-205-E: wipe detector. When no hero body in the people list has hp > 0
+    # during an active bits_summon raid, fire raids.on_jestiny_loss() exactly
+    # once (raids._wipe_fired resets at raid start). Lets the TOWN_WIPE
+    # soft-loss consolation path (SV-204-10 Option B) actually land.
+    if raids != null and bool(raids.get("_bits_summon_active")) and not bool(raids.get("_wipe_fired")):
+        if _alive_defender_count() == 0:
+            print("[WIPE-DETECTOR] all defenders down - firing on_jestiny_loss")
+            raids.set("_wipe_fired", true)
+            if raids.has_method("on_jestiny_loss"):
+                raids.call("on_jestiny_loss")
     # SV-191-M: tick the Jestiny-raid HUD overlay. Guarded internally by
     # _raid_hud_on so the no-op cost is one bool read per frame otherwise.
     if _raid_hud_on:
@@ -5899,6 +5909,19 @@ var _lod_t := 0.0
 var lod_counts := [0, 0, 0, 0]
 var lod_on := true          # tools compare FPS with it off
 var lod_unseen := true      # D23: tools A/B the unseen tier
+
+## SV-205-E: count living viewer-owned heroes (HeroBody with .npc=false and
+## .fallen=false). Does NOT count NPC townsfolk or monsters. Used by the
+## wipe detector in _process to fire raids.on_jestiny_loss() exactly once
+## when all defenders go down during a bits_summon raid.
+func _alive_defender_count() -> int:
+    var _adc := 0
+    if people is Array:
+        for p in people:
+            if is_instance_valid(p) and p is HeroBody and not (p as HeroBody).npc \
+                    and not (p as HeroBody).fallen:
+                _adc += 1
+    return _adc
 
 ## D23: the cameras that are drawing right now: [cam, tan(v_half_fov), aspect, px high]
 func lod_cams() -> Array:
@@ -7372,12 +7395,15 @@ func _on_delve(uid: String) -> void:
 func _begin_delve() -> void:
     if delve != null or _at_mouth.is_empty():
         return
-    # SV-203-C: live verify saw a floor-1 delve start mid-Jestiny raid;
-    # heroes descended into the scar instead of defending, which is also
-    # what fed the SV-203-D MUSTER timeout (dists 200-300 m with inside
-    # =false). Hold delves for the duration of a bits_summon raid - heroes
-    # stay queued at the mouth and descend as soon as the raid wraps.
-    if raids != null and bool(raids.get("_bits_summon_active")):
+    # SV-203-C / SV-205-G: hold delves for the duration of a bits_summon
+    # raid - heroes stay queued at the mouth and descend as soon as the raid
+    # wraps. SV-205-G widened the test from _bits_summon_active alone to
+    # is_bits_summon_live() so a transient flag-off between reinforce waves
+    # doesn't let a delve leak through (live verify saw 6 delves start inside
+    # one Jestiny raid; the gate was being checked during a brief window where
+    # the flag was false but raiders were still on the field).
+    if raids != null and raids.has_method("is_bits_summon_live") and bool(raids.call("is_bits_summon_live")):
+        print("[DELVE-BLOCKED] party delve held - bits_summon raid live")
         return
     delve = Delve.new()
     delve.town = self
@@ -7510,12 +7536,12 @@ func _solo_enter(uid: String) -> void:
     if solo_delves.has(uid) or not heroes.has(uid) or not roster.is_alive(uid):
         chat.away.erase(uid)
         return
-    # SV-203-C: same gate as _begin_delve. A solo delver must not disappear
-    # into the scar while a bits_summon raid is burning the town. Park the
-    # walk; the viewer stays at the mouth and the away text reads that she
-    # waits. When the raid wraps, the next !solo (or re-arrival) picks up.
-    if raids != null and bool(raids.get("_bits_summon_active")):
+    # SV-203-C / SV-205-G: solo delver uses the same widened gate as the
+    # party delve - is_bits_summon_live() covers active + raiders-on-field
+    # tail state so no delve leaks through a transient flag-off window.
+    if raids != null and raids.has_method("is_bits_summon_live") and bool(raids.call("is_bits_summon_live")):
         chat.away[uid] = "waiting at the scar - the town is under raid"
+        print("[DELVE-BLOCKED] solo delve for ", uid, " held - bits_summon raid live")
         return
     var d := Delve.new()
     d.town = self

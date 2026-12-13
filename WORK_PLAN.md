@@ -4066,3 +4066,28 @@ uncommitted .wav.import + jestiny_*.png + M project.godot from the SV-199/205
 audio wiring — LEFT UNTOUCHED by SV-207; next SV to decide commit vs clean.
 
 Wrap: `claude/supervisor-dec12-2041-SV207-TARGETING-ANIMS-MATERIALS-SHIPPED.md`
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-208 - 2026-12-12 21:30 CT)
+
+SV-208 shipped `laptop 33263377a`. Hotfix for the SV-207 retest fallout:
+raids.gd:1030 dict-access crash fixed with _fighters.has(d) guard; FPS
+collapse addressed via target-bind cache (retarget_t) + 4-per-tick
+nearest-defender throttle + IS_LAPTOP_GPU host cap (25->12 raiders on
+2060/1660/GTX/RTX20/RTX30) + 80m camera-distance culling; hero
+convergence broadened (SV-207 15m gate was too tight for a stationary
+Jestiny) + [MUSTER-CMD] print once per hero per raid.
+
+Headless --quit-after 90 is rc=0, 0 errors, 0 warnings, 0 Invalid
+access. [IS_LAPTOP_GPU] boot line fires. RAIDER-TARGET/MUSTER-CMD
+counts are 0 only because this smoke didn't script a bits_summon
+dispatch - they'll light on Mr E's live retest.
+
+Go/no-go: GO for Mr E's live retest. Watch godot.log for:
+- [IS_LAPTOP_GPU] true (on the RTX 2060 rig)
+- [RAIDS] bits_summon host capped for laptop GPU: 7/3/2
+- [MUSTER-CMD] 6-8 lines once the raid starts (one per non-engaged hero)
+- [PROF] _physics < 50 ms during active raid (was 238 ms on SV-207 retest)
+- 0 SCRIPT ERROR / 0 Invalid access
+
+Wrap: `claude/supervisor-dec12-2130-SV208-RAIDS1030-FPS-MUSTER-SHIPPED.md`

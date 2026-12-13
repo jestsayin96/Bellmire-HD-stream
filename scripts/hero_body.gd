@@ -117,6 +117,25 @@ var _idle_t := 0.0             # seconds until next idle stroll
 var _idle_home := Vector3.ZERO # the spot they were first placed (wander centre)
 
 func _physics_process(delta: float) -> void:
+    # SV-204-7: during a bits_summon raid, heroes abort whatever errand they're
+    # on and sprint toward the raider centroid so defenders aren't scattered
+    # 200-300 m away from the fight. Only fires when the hero has an open route
+    # frame (route empty) so we don't spam route recomputes. Normal raids keep
+    # the old stand-behaviour so gate guards still work there.
+    if not npc and town != null and _route.is_empty() and errand != "muster":
+        var raids_node = town.get("raids")
+        if raids_node != null and bool(raids_node.get("_bits_summon_active")) \
+                and raids_node.has_method("_raider_centroid"):
+            var c: Vector3 = raids_node.call("_raider_centroid")
+            if c != Vector3.ZERO:
+                var to_c := Vector3(c.x - global_position.x, 0.0, c.z - global_position.z)
+                # Stop 15 m shy of the mob - SV-204-2's 180 m raider target-search
+                # sweeps them up once they're close enough.
+                var dest := c
+                if to_c.length() > 20.0:
+                    dest = c - to_c.normalized() * 15.0
+                dest.y = float(town.call("height_at", dest.x, dest.z))
+                go(dest, "muster")
     var had := not _route.is_empty()
     super._physics_process(delta)
     if had and _route.is_empty() and (not npc or errand != ""):

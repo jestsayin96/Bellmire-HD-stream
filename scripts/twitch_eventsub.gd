@@ -1445,6 +1445,17 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
     if bits < int(BIT_TIERS[0]["min"]):
         return
     var tier := bits_tier(bits)
+    # SV-204-10: tier 4 now dispatches STAGED. At the moment the cheer lands,
+    # ONLY the pre-raid announce + raids.raid('bits_summon') fire. The tier 0-3
+    # arms (well / supplies / fortune / festival) are held in a pending slot
+    # on raids.gd and dispatched by _do_bits_tier_staged() 3 s after the raid
+    # wraps. Outcome decides which arms fire: VICTORY -> full tier 0-3 + festival
+    # dressing; TOWN_WIPE -> tier 0 + tier 1 + loss line (soft-loss). Keeps the
+    # director camera slot free during the raid (festival dressing at pri=unknown
+    # was spawning invisibly under raid pri 95 and tanking FPS on live verify).
+    if tier >= 4:
+        _do_bits_tier_summon_only(uid, bits, buyer, skip_cooldown)
+        return
     var r = town.get("roster") if town else null
     var eco = town.get("economy") if town else null
     var who := ""
@@ -1531,45 +1542,90 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
     if buyer != "":
         _on_twitch_reply(buyer, "your festival throws Bellmire into celebration - music, caravans, and a white-hot forge.")
 
-    if tier < 4:
-        return
+    # SV-204-10: tier 4 handled by _do_bits_tier_summon_only (early return above).
+    # Nothing to do past tier 3 here.
 
-    # ---- Tier 4 (7500+): Summon the Host
-    # SV-180-F-A: 14-day global cooldown. When active, the Festival we just
-    # fired IS the degraded answer - announce that Jestiny is still slumbering
-    # and return before the raid trigger + buyer boon.
-    # SV-188: skip_cooldown=true (passed by !testbits) bypasses both the
-    # cooldown check AND the save, so owner test calls neither trip the
-    # slumber branch nor burn the 14-day reserve for real viewers.
+## SV-204-10: tier 4 lives alone - only the pre-raid announce + raid fire NOW.
+## Tier 0-3 arms are deferred to _do_bits_tier_staged(), dispatched 3 s after
+## raid end by raids.gd._dispatch_staged_rewards(). This keeps the raid's camera
+## slot (SV-191-D, pri 95) free of festival-dressing contention and avoids the
+## FPS collapse Mr E saw when 25 raiders + Jestiny + festival spawn in one frame.
+func _do_bits_tier_summon_only(uid: String, bits: int, buyer := "", skip_cooldown: bool = false) -> void:
+    if town == null:
+        return
+    # SV-180-F-A: 14-day global cooldown. When active, do a quiet festival as
+    # degraded answer (NOT the staged tier 4 rewards).
+    # SV-188: skip_cooldown=true bypasses both check and save.
     var now := float(Time.get_unix_time_from_system())
     if not skip_cooldown and _last_summon_at > 0.0 and now - _last_summon_at < SUMMON_COOLDOWN_SECS:
         _feed_line("Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
         if buyer != "":
             _on_twitch_reply(buyer, "Jestiny still slumbers. Her bells rest. The town answers with a festival instead.")
+        # Still run the fallback tier 0-3 rewards for the unused cooldown case -
+        # the viewer paid, they should still see something.
+        _do_bits_tier(uid, 500, buyer, false)
         return
     if not skip_cooldown:
         _last_summon_at = now
         _save_summon_cooldown()
-    # trigger a raid immediately
+    # Capture the staged reward context BEFORE firing the raid, so the
+    # _dispatch_staged_rewards() call from raid-end has everything it needs.
     var raids_node = town.get("raids") if town else null
-    # SV-200: wire SV-191-L credit source so the summon banner shows @buyer
-    if raids_node and raids_node.has_method("set_summon_credit"):
-        raids_node.call("set_summon_credit", buyer)
-    if raids_node and raids_node.has_method("raid"):
-        raids_node.call("raid", "bits_summon")
-    # if town survives, the grant comes when the raid ends (wired separately);
-    # for now, give the upfront bonus
-    if r and r.has_method("grant_all"):
-        r.call("grant_all", 50, 4)
-    # top everything for buyer
-    if not h.is_empty() and r:
-        var top: int = mini(Roster.forged_max(Roster.WEAPONS), Roster.town_tier)
-        h["weapon"] = top
-        top = mini(Roster.forged_max(Roster.ARMOUR), Roster.town_tier)
-        h["armour"] = top
+    if raids_node != null:
+        var pending := {"uid": uid, "bits": bits, "buyer": buyer, "who": ""}
+        var rr = town.get("roster") if town else null
+        if uid != "" and rr and rr.has_method("get_hero"):
+            var hh = rr.call("get_hero", uid) as Dictionary
+            pending["who"] = String(hh.get("name", "")) if not hh.is_empty() else ""
+        raids_node.set("_pending_bits_summon_rewards", pending)
+        # SV-200: credit source for the SV-191-L summon banner.
+        if raids_node.has_method("set_summon_credit"):
+            raids_node.call("set_summon_credit", buyer)
+        if raids_node.has_method("raid"):
+            raids_node.call("raid", "bits_summon")
+    # The pre-raid announcement. The post-raid feed lines (well/supplies/
+    # fortune/festival) are deferred to _do_bits_tier_staged().
     _feed_line("THE HOST IS SUMMONED! A mighty force marches on Bellmire - every hero to the walls!")
     if buyer != "":
         _on_twitch_reply(buyer, "THE HOST IS SUMMONED by your cheer - a force marches on Bellmire. Every hero to the walls!")
+
+## SV-204-10: fired by raids.gd._dispatch_staged_rewards after the raid ends.
+## `outcome` is VICTORY / TIMEOUT_DRAW / TOWN_WIPE. Only VICTORY/TIMEOUT_DRAW
+## run the full tier 0-3 chain (festival IS the celebration); TOWN_WIPE runs
+## tier 0 + tier 1 FEEDs only + a consolation line, no festival dressing.
+## `bits` is clamped to the tier-3 band (<= 999) so the delegation to
+## _do_bits_tier doesn't recurse back into tier 4's summon path.
+func _do_bits_tier_staged(uid: String, bits: int, buyer: String, outcome: String) -> void:
+    if town == null:
+        return
+    # On a soft-loss wipe, run tier 0 + tier 1 and then the loss line.
+    # Clamping bits to 120 hits tier 1 band; _do_bits_tier early-returns
+    # after tier 1, so the festival/fortune arms stay silent.
+    if outcome == "TOWN_WIPE":
+        _do_bits_tier(uid, 120, buyer, true)  # tier 0 well + tier 1 supplies
+        _feed_line("The Host rides away. Bellmire's apothecary and smiths pick up what the Host left behind.")
+        if buyer != "":
+            _on_twitch_reply(buyer, "the Host rides away - Bellmire's apothecary and smiths pick up what they left behind.")
+        return
+    # VICTORY / TIMEOUT_DRAW: full tier 0-3 chain + festival dressing.
+    # Clamp bits to 999 (tier 3 max) so the call doesn't loop back into
+    # _do_bits_tier_summon_only - the raid already fired; this is the reward
+    # tail only.
+    _do_bits_tier(uid, mini(bits, 999), buyer, true)
+    # The tier-4 extras (top-tier forge for the buyer + 50 gold / 4 potions
+    # to everyone) used to ride under "THE HOST IS SUMMONED"; now they land
+    # here as the "you survived" bonus. Festival dressing already came up
+    # from the tier-3 arm of _do_bits_tier above.
+    var r = town.get("roster") if town else null
+    if r and r.has_method("grant_all"):
+        r.call("grant_all", 50, 4)
+    if uid != "" and r and r.has_method("get_hero"):
+        var hb: Dictionary = r.call("get_hero", uid) as Dictionary
+        if not hb.is_empty():
+            var top: int = mini(Roster.forged_max(Roster.WEAPONS), Roster.town_tier)
+            hb["weapon"] = top
+            top = mini(Roster.forged_max(Roster.ARMOUR), Roster.town_tier)
+            hb["armour"] = top
 
 # ---------------------------------------------------------------- SV-185 !testgoal helper
 ## Owner-only debug: fire a synthetic channel.goal.begin / channel.goal.end event through the

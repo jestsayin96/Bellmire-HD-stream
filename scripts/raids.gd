@@ -139,12 +139,27 @@ var _jestiny_present := false                # one Jestiny can be out at a time;
 ## sustained fight. While _bits_summon_active is true and the host thins,
 ## we drop in reinforcement waves until the clock expires. A town loss
 ## (breach state) is not blocked; only the VICTORY-end is time-floored.
-const MIN_RAID_DURATION := 600.0             # 10 minutes of real fight
+const MIN_RAID_DURATION := 600.0             # 10 minutes of real fight (normal raids)
+# SV-204-10: bits_summon raids get a shorter floor - 5 min, not 10. A 25-raider
+# Host under the SV-204-3 level scaling resolves in 4-7 min on live verify, and
+# forcing a 10-min floor on a cleared field leads to idle reinforcements cycling
+# nothing useful. Normal raids keep the 10-min floor; bits_summon uses this.
+const MIN_RAID_DURATION_BITS_SUMMON := 300.0
 const BITS_SUMMON_REINFORCE_FLOOR := 10      # if raiders drop below this, send another wave
 const BITS_SUMMON_REINFORCE_GAP := 25.0      # min seconds between reinforcement waves
 var _bits_summon_active := false
 var _bits_summon_started_at := 0.0
 var _bits_summon_reinforce_cd := 0.0
+# SV-204-11: raid outcome, set in _on_raid_end before rewards dispatch.
+# "" (idle) / "VICTORY" / "TOWN_WIPE" / "TIMEOUT_DRAW" (treated as victory for
+# dispatch purposes - the Host rode home but the town stands). Read by
+# twitch_eventsub.gd when it fires the staged tier 1-3 rewards.
+var _raid_outcome := ""
+# SV-204-10: pending tier-4 reward context. Set by twitch_eventsub.gd at the
+# tier-4 dispatch moment; drained by _dispatch_staged_rewards() when the raid
+# wraps. Holds {uid, bits, buyer, who} - enough to re-run the tier 1-3 arms
+# with the right viewer context.
+var _pending_bits_summon_rewards: Dictionary = {}
 
 ## SV-190-F: Jestiny victory loot. Every chatter who posted within the
 ## raid window (tracked via h["last_seen_at"] in chatcmd.gd) earns a
@@ -264,7 +279,11 @@ const JESTINY_WRECK_CD := 9.0                # s between wrecks she personally f
 ## match what the pipeline writes.
 const JESTINY_BELL_AUDIO := "res://assets/audio/jestiny/jestiny_bell.wav"
 const JESTINY_LAUGH_AUDIO := "res://assets/audio/jestiny/jestiny_laugh.wav"
-const JESTINY_LOSS_LAUGH_AUDIO := "res://assets/audio/jestiny/jestiny_loss_laugh.wav"
+# SV-204-11: the dedicated loss-laugh wav never landed (the audio pipeline wrote
+# jestiny_laugh.wav + jestiny_victory_laugh[_1..6].wav, no _loss_laugh). Point
+# at jestiny_laugh.wav as a stand-in so the loss cinematic has audio instead of
+# silence; a future pass can swap in a bespoke loss stinger.
+const JESTINY_LOSS_LAUGH_AUDIO := "res://assets/audio/jestiny/jestiny_laugh.wav"
 const JESTINY_BELL_DB := -4.0
 const JESTINY_LAUGH_DB := -6.0
 const JESTINY_AUDIO_MAX_DIST := 90.0         # m; positional 3D audio
@@ -789,7 +808,8 @@ func _process(delta: float) -> void:
     # so the fight stays live rather than idling - defenders still have targets.
     if _bits_summon_active and raiders.is_empty() and _live:
         var _bs_elapsed := _clock - _bits_summon_started_at
-        if _bs_elapsed < MIN_RAID_DURATION:
+        # SV-204-10: bits_summon-specific floor (300 s), not the 600 s normal floor.
+        if _bs_elapsed < MIN_RAID_DURATION_BITS_SUMMON:
             _bits_summon_reinforce(spawn_hint())
             return
         else:
@@ -806,6 +826,12 @@ func _process(delta: float) -> void:
             # a decisive town loss reliably is a post-launch cycle.
             if _jestiny_present:
                 _jestiny_present = false
+                # SV-204-11: tag outcome before firing anything. Elapsed vs
+                # floor time decides TIMEOUT_DRAW (floor hit with raiders
+                # cleared = technically a draw, but town is still standing
+                # so dispatch it as a VICTORY for staging purposes).
+                var _bs_el := _clock - _bits_summon_started_at
+                _raid_outcome = "TIMEOUT_DRAW" if _bs_el >= MIN_RAID_DURATION_BITS_SUMMON else "VICTORY"
                 _jestiny_announce("Jestiny withdraws. Her bells fade into the dark.")
                 # SV-182-E: release the Spotlight 4-pane raid override so the
                 # non-director panes resume their resting / rotation picks and
@@ -826,6 +852,10 @@ func _process(delta: float) -> void:
                 # SV-191-W: "Survived the Host" chronicle entries for every
                 # active chatter (victory outcome).
                 _chronicle_survivors("drove off Jestiny's Host")
+                # SV-204-10: dispatch the staged tier 1-3 rewards 3 s after
+                # the summary card goes up, so the rewards cinematic doesn't
+                # fight the raid's own closing beat for the camera slot.
+                _schedule_staged_rewards(3.0)
             # SV-191-I/L/M/Y: lift the raid ambience, banner, HUD overlay, panic.
             if town.has_method("_set_raid_ambience"):
                 town.call("_set_raid_ambience", false)
@@ -853,7 +883,8 @@ func _process(delta: float) -> void:
     if _bits_summon_active:
         _bits_summon_reinforce_cd -= delta
         var _bs_elapsed2 := _clock - _bits_summon_started_at
-        if _bs_elapsed2 < MIN_RAID_DURATION and raiders.size() < BITS_SUMMON_REINFORCE_FLOOR and _bits_summon_reinforce_cd <= 0.0:
+        # SV-204-10: bits_summon reinforcements run until the 5-min floor, not 10.
+        if _bs_elapsed2 < MIN_RAID_DURATION_BITS_SUMMON and raiders.size() < BITS_SUMMON_REINFORCE_FLOOR and _bits_summon_reinforce_cd <= 0.0:
             _bits_summon_reinforce(spawn_hint())
             _bits_summon_reinforce_cd = BITS_SUMMON_REINFORCE_GAP
     var defs := _defenders()
@@ -2181,6 +2212,10 @@ func set_summon_credit(login_or_display: String) -> void:
 func on_jestiny_loss() -> void:
     if not _bits_summon_active:
         return
+    # SV-204-11: tag outcome before firing anything. TOWN_WIPE triggers the
+    # Option-B soft-loss consolation (tier 0 + tier 1 FEEDs, no festival,
+    # no gold rain) when _dispatch_staged_rewards() runs 3 s from now.
+    _raid_outcome = "TOWN_WIPE"
     _jestiny_announce("Jestiny claims Bellmire. The bells ring at her leisure.")
     # Loss laugh at the town centre (silent if the audio file isn't landed yet).
     if town != null and town.has_method("_town_center"):
@@ -2203,8 +2238,53 @@ func on_jestiny_loss() -> void:
     _bits_summon_active = false
     _jestiny_present = false
     _bits_summon_banner_credit = ""
+    # SV-204-10: soft-loss consolation. 3 s delay so the loss cinematic
+    # completes its own hold before the consolation FEEDs land.
+    _schedule_staged_rewards(3.0)
 
 # ========== end SV-181-A Jestiny ==========================================
+
+## SV-204-10: fire the staged tier 1-3 rewards via TwitchEventSub after a short
+## delay. Which rewards fire depends on _raid_outcome:
+##   VICTORY / TIMEOUT_DRAW -> all tier 0-3 rewards + festival dressing
+##   TOWN_WIPE -> tier 0 + tier 1 FEEDs only + a loss consolation line
+## The delay lets the raid's own closing beat (victory / loss cinematic + the
+## _show_raid_summary card) hold the camera slot without the rewards cinematic
+## fighting it for pri. 3 s is enough for the raid-summary card to settle.
+func _schedule_staged_rewards(delay_s: float) -> void:
+    if _pending_bits_summon_rewards.is_empty():
+        return  # tier-4 context wasn't captured; nothing to dispatch
+    # Capture the outcome snapshot before the timer fires - raid state may
+    # mutate between now and when _dispatch runs (another raid could start).
+    var snap: Dictionary = _pending_bits_summon_rewards.duplicate()
+    snap["outcome"] = _raid_outcome
+    _pending_bits_summon_rewards = {}
+    get_tree().create_timer(delay_s).timeout.connect(func() -> void:
+        _dispatch_staged_rewards(snap))
+
+## Dispatch the tier 1-3 arms back on TwitchEventSub with the captured buyer
+## context. For TOWN_WIPE, we only fire the first two tiers (the well and the
+## supplies arrive from neighbouring villages) + a loss line. No festival
+## dressing, no gold rain, no fortune-smile forge upgrade. For VICTORY /
+## TIMEOUT_DRAW, we fire the full tier 1-3 arm (the festival IS the celebration).
+func _dispatch_staged_rewards(snap: Dictionary) -> void:
+    if town == null:
+        return
+    var es := town.get_node_or_null("TwitchEventSub")
+    if es == null:
+        return
+    var outcome: String = String(snap.get("outcome", "VICTORY"))
+    var uid: String = String(snap.get("uid", ""))
+    var bits: int = int(snap.get("bits", 7500))
+    var buyer: String = String(snap.get("buyer", ""))
+    # The bits amount routes to which tiers fire; TwitchEventSub has the full
+    # tier 0-3 chain in _do_bits_tier_staged, which this call hits. For wipe
+    # we clamp the bits to tier-1 range so only tier 0 + tier 1 arms fire.
+    var staged_bits := bits
+    if outcome == "TOWN_WIPE":
+        staged_bits = 120     # tier 1 band (50-149), skips tiers 2/3/4
+    if es.has_method("_do_bits_tier_staged"):
+        es.call("_do_bits_tier_staged", uid, staged_bits, buyer, outcome)
 
 func _raider_falls(r: Dictionary, _killer: String) -> void:
     raiders.erase(r)

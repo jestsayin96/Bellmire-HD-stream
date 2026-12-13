@@ -4130,3 +4130,51 @@ Go/no-go: GO for Mr E's SV-208+SV-209 live retest. Watch godot.log for:
 - 0 SCRIPT ERROR / 0 Invalid access / 0 WARNING
 
 Wrap: `claude/supervisor-dec12-2325-SV209-PHYSCULL-BONES-DEFENSE-SHIPPED.md`
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-210 - 2026-12-13 00:08 CT)
+
+SV-210 shipped `laptop db5f51242`. Structural visual polish pass +
+Jestiny boss scaling - 8 of 9 directive sections landed (§H deferred).
+
+  §A: raids.gd rising-edge cull on _bits_summon_active flip, tighter
+     CULL_EVERY_ACTIVE=8 during raids. [SV-210-A] print at first flip.
+  §B: JESTINY_MIN_ABILITY_GAP = 2.5 s, tick-rate-independent floor in
+     _tick_jestiny. Max one ability per 2.5 s regardless of fps.
+  §C: audit at claude/sv210-character-material-audit.md (142 GLBs
+     scanned, 109 flagged). Widened Monster.apply_mayo_fallback detector
+     adds LOW_SAT_PALE + HIGH_BRIGHT classes on character kinds only.
+  §D: audit at claude/sv210-scale-audit.md (17 bestiary entries, 0
+     outside [0.3, 4.0 m] band). Giant-pawn probably a UACP townsfolk
+     variant now covered by §C's widened detector.
+  §E: hero_body.gd label format now "{name} the {class}" single line
+     (was "name\nclass" two lines that stacked when pane-cropped).
+     _shout excluded from the styling loop.
+  §F: _is_combatant() helper filters AoE hit count to real defenders;
+     sanity clamps on fools_step (9), bomb (9), cards (3), red_luck (8).
+  §G: town.is_inside_building(p) helper + hero_body muster nudge via
+     keep_walkable, with 15m pullback fallback. [MUSTER-DEST] print.
+  §H: dungeon floor spawn defer - DEFERRED per directive (nice-to-have).
+  §I: Jestiny boss scaling - base HP 50k (was 10k), +10k per active
+     hero at spawn, x (1 + 0.3*town_lvl) town multiplier, atk 30
+     (was 12), bomb/card/fools-step damage x2. [JESTINY-SCALE] log
+     at spawn.
+
+Headless --quit-after 60 is rc=0, 0 errors, 0 warnings, 0 Invalid
+access, 0 SCRIPT ERROR. SV-207/208/209 markers still clean.
+Widened detector active (FALLBACK x9 + WIDE-FALLBACK x1 at boot).
+Audit reports live in project docs.
+
+Go/no-go: GO for Mr E's live SV-210 retest. Watch godot.log for:
+- [JESTINY-SCALE] hp= 50000 or higher, atk=30
+- [SV-210-A] rising-edge cull pass print at raid start
+- [PROF] _physics after jestiny_spawned < 100ms (§A target)
+- [MUSTER-DEST] non-zero if any hero was rescued from a building
+- AoE FEED lines reading 3-9 hits (not 11-14)
+- Jestiny FEED abilities max 4 per 10s window (§B target)
+- Jestiny fight lasts 8-15 min against 1-3 heroes
+- [WIDE-FALLBACK] + [FALLBACK] count large during spawn (expected -
+   SV-210-C widening catches many previously-slip-through assets)
+- 0 SCRIPT ERROR / 0 Invalid access
+
+Wrap: `claude/supervisor-dec13-0008-SV210-STRUCTURAL-POLISH-BOSS-SHIPPED.md`

@@ -1472,6 +1472,9 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
     _feed_line("Bellmire's well glows - every hero is handed a Draught of Mending and the stores are restocked.")
     if buyer != "":
         _on_twitch_reply(buyer, "the well glows for your cheer - every hero drinks a Draught of Mending.")
+    # SV-211-F: visual payoff for the "well glows" chat line.
+    if town and town.has_method("_cheer_sparkle_t1"):
+        town.call("_cheer_sparkle_t1", buyer, "well")
 
     if tier < 1:
         return
@@ -1481,6 +1484,10 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
         r.call("grant_all", 0, 3)    # +3 more (4 total with tier 0)
     if eco:
         _restock_full(eco)
+    # SV-211-F: shop sparkle for the supplies-arrive chat line. Tier 1
+    # (1-149 bits) gets the sparkle variant anchored at the smithy / shops.
+    if town and town.has_method("_cheer_sparkle_t1"):
+        town.call("_cheer_sparkle_t1", buyer, "shop")
     # +1 random brew to the buyer's hero
     if not h.is_empty() and r:
         var brew_key := _random_brew_key()
@@ -1515,6 +1522,10 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
     _feed_line("Fortune smiles on Bellmire! Gold rains, brews flow, and the smith works overtime.")
     if buyer != "":
         _on_twitch_reply(buyer, "fortune smiles on your cheer - gold rains, brews flow, the smith works overtime.")
+    # SV-211-F: visual payoff. Gold coin shower + smith emission boost +
+    # banner for the "fortune smiles" line.
+    if town and town.has_method("_cheer_shower_t2"):
+        town.call("_cheer_shower_t2", buyer)
 
     if tier < 3:
         return
@@ -1541,6 +1552,10 @@ func _do_bits_tier(uid: String, bits: int, buyer := "", skip_cooldown: bool = fa
     _feed_line("A Festival of Plenty! Music fills the square, caravans race to Bellmire, and the forge burns white-hot!")
     if buyer != "":
         _on_twitch_reply(buyer, "your festival throws Bellmire into celebration - music, caravans, and a white-hot forge.")
+    # SV-211-F: visual payoff. Larger gold shower + longer smith boost +
+    # banner held 5 s with 2 s fade.
+    if town and town.has_method("_cheer_fortune_t3"):
+        town.call("_cheer_fortune_t3", buyer)
 
     # SV-204-10: tier 4 handled by _do_bits_tier_summon_only (early return above).
     # Nothing to do past tier 3 here.

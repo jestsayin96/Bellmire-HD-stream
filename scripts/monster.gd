@@ -196,6 +196,16 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
         "building_roof": tint = Color(0.45, 0.30, 0.20)
         "building_wall": tint = Color(0.85, 0.75, 0.60)
         _:               tint = Color(0.75, 0.60, 0.40)
+    # SV-211-B: per-building-part tints applied only when the surface
+    # belongs to a roof / shingle / thatch / tile / door / shutter sub-
+    # mesh (detected by node name). Walls keep the stone fallback above
+    # (Mr E's directive: "building WALLS keep stone; ROOFS/DOORS/
+    # SHUTTERS/THATCH get brown-wood or iron tint"). Gates on building
+    # kinds only so the character gate is untouched.
+    var _roof_tint := Color(0.42, 0.26, 0.17)      # dark weathered wood / shingle
+    var _thatch_tint := Color(0.55, 0.42, 0.22)    # warm straw
+    var _door_tint := Color(0.36, 0.22, 0.13)      # oiled oak / iron-banded
+    var _tile_tint := Color(0.48, 0.32, 0.22)      # fired clay tile
     var st: Array = [root]
     while not st.is_empty():
         var n: Node = st.pop_back()
@@ -250,20 +260,54 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         # yellow / green, bright flat colours). The AND on
                         # the first condition rules out legitimate dark
                         # materials (skin shadows, black armour pieces) that
-                        # would otherwise be tinted brown. Character-only so
-                        # the building wall gates stay intact.
-                        if _is_character_kind and sm.albedo_texture == null and not _is_white and not _gray_hit:
+                        # would otherwise be tinted brown.
+                        # SV-211-B: EXTENDED to building ROOF/DOOR/SHUTTER
+                        # sub-meshes (NOT walls) so Mr E's green-roof
+                        # screenshot gets a proper weathered-wood fallback.
+                        # Walls are intentionally stone-tinted, so the WIDE
+                        # detector is still gated off them.
+                        var _is_building_part := false
+                        if kind == "building_wall" or kind == "building_roof":
+                            var _mlow := String((n as MeshInstance3D).name).to_lower()
+                            if _mlow.contains("roof") or _mlow.contains("shingle") \
+                                    or _mlow.contains("thatch") or _mlow.contains("tile") \
+                                    or _mlow.contains("door") or _mlow.contains("shutter"):
+                                _is_building_part = true
+                        if (_is_character_kind or _is_building_part) \
+                                and sm.albedo_texture == null and not _is_white and not _gray_hit:
                             var _mx: float = maxf(maxf(c.r, c.g), c.b)
                             var _mn: float = minf(minf(c.r, c.g), c.b)
                             var _sat: float = 0.0 if _mx <= 0.0 else (_mx - _mn) / _mx
                             var _val: float = _mx
                             var _pale := (_sat < 0.3) and (_val > 0.6)
                             var _bright_flat := _val > 0.75
-                            _wide_hit = _pale or _bright_flat
+                            # SV-211-B: also catch "wrong-color" buildings -
+                            # a green or blue roof (albedo clearly green or
+                            # blue dominant, > 0.4) is a typing mistake from
+                            # a GLB import, not a design choice.
+                            var _wrong_green := _is_building_part and c.g > 0.4 and c.g > c.r * 1.3 and c.g > c.b * 1.3
+                            var _wrong_blue := _is_building_part and c.b > 0.4 and c.b > c.r * 1.3 and c.b > c.g * 1.3
+                            _wide_hit = _pale or _bright_flat or _wrong_green or _wrong_blue
                         mayo = _is_white or _gray_hit or _wide_hit
                 if mayo:
                     var fb := StandardMaterial3D.new()
-                    fb.albedo_color = tint
+                    # SV-211-B: per-mesh-part tint override for buildings.
+                    # If this surface belongs to a roof / shingle / thatch /
+                    # tile / door / shutter sub-mesh, pick a part-appropriate
+                    # tint instead of the generic building_wall stone colour.
+                    # Mesh name matching is case-insensitive via String.to_lower.
+                    var _fb_tint := tint
+                    if kind == "building_wall" or kind == "building_roof":
+                        var _nm_lo := String((n as MeshInstance3D).name).to_lower()
+                        if _nm_lo.contains("thatch"):
+                            _fb_tint = _thatch_tint
+                        elif _nm_lo.contains("shingle") or _nm_lo.contains("roof"):
+                            _fb_tint = _roof_tint
+                        elif _nm_lo.contains("tile"):
+                            _fb_tint = _tile_tint
+                        elif _nm_lo.contains("door") or _nm_lo.contains("shutter"):
+                            _fb_tint = _door_tint
+                    fb.albedo_color = _fb_tint
                     fb.roughness = 0.75
                     # Walls and roofs get a slight triplanar tile to break up
                     # the flat colour; characters stay flat so the family tint
@@ -275,9 +319,13 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     var key := String(mi.name) + "|" + kind
                     if not _mayo_logged.has(key):
                         _mayo_logged[key] = true
-                        # SV-207-F / SV-210-C: distinguish detector classes in
-                        # the log so Mr E can tell which flavour each mesh hit.
-                        if _gray_hit:
+                        # SV-207-F / SV-210-C / SV-211-B: distinguish detector
+                        # classes in the log so Mr E can tell which flavour
+                        # each mesh hit. Building parts get their own tag.
+                        var _is_bldg_part_log := kind == "building_wall" or kind == "building_roof"
+                        if _is_bldg_part_log and _fb_tint != tint:
+                            print("[BUILDING-PART] ", mi.name, " (", kind, ") -> ", _fb_tint)
+                        elif _gray_hit:
                             print("[GRAY-FALLBACK] saturated-gray albedo overridden on ", mi.name, " (", kind, ")")
                         elif _wide_hit:
                             print("[WIDE-FALLBACK] low-sat/high-bright albedo overridden on ", mi.name, " (", kind, ")")

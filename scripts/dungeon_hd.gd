@@ -223,6 +223,11 @@ func build(n: int) -> void:
     # during the yields. _dress/_people/_atmos/_decals read info but do
     # not read each other's output, so the order and the yields between
     # them are safe.
+    # SV-211-A: tagged stage entry prints so Mr E can see the four stages
+    # land across separate frames on retest. Pre-SV-211 the whole regen
+    # fit in one frame despite the yields between stages, because _atmos
+    # and _decals were themselves monolithic single-frame functions.
+    print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
     info = FloorGen.build(self, n, Vector3.ZERO)
     await get_tree().process_frame
     _dress()
@@ -231,11 +236,21 @@ func build(n: int) -> void:
     # packs), so build must await it. Without this await delve resumes
     # before _people finishes - its monsters would be spawning while
     # delve is already reading dun.monsters for HP scaling.
+    print("[FLOOR-DEFER] stage=creatures floor=", floor_no)
     await _people()
     await get_tree().process_frame
-    _atmos()
+    # SV-211-A: _atmos is now a coroutine that yields between the heavy
+    # lord-light + embers block and the flame-embers block, so the
+    # Grubmother-floor spike doesn't recur.
+    print("[FLOOR-DEFER] stage=emitters floor=", floor_no)
+    await _atmos()
     await get_tree().process_frame
-    _decals()
+    # SV-211-A: _decals is now a coroutine that yields every 6 decals
+    # (DECAL_CAP = 24 -> 4 yields) so the per-floor regen stall is split
+    # across ~5 frames instead of landing in one.
+    print("[FLOOR-DEFER] stage=decals floor=", floor_no)
+    await _decals()
+    print("[FLOOR-DEFER] stage=done floor=", floor_no)
 
 ## ---------------------------------------------------------------- L28d: detail decals
 ## self-made textures (tools/_l28_decals.gd -> assets/dungeon_look, CC0) projected on floor
@@ -434,6 +449,11 @@ func _decals() -> void:
         d.distance_fade_length = 20.0
         root.add_child(d)
         decals += 1
+        # SV-211-A: yield every 6 decals so a 24-decal floor spreads
+        # across 4 frames instead of stalling in one. Node add_child +
+        # Decal albedo/emission texture upload is the per-decal cost.
+        if decals % 6 == 0:
+            await get_tree().process_frame
     print("L28D_DECALS floor %d %s: %d (cap %d)" % [floor_no, String(info.get("theme", "")), decals, DECAL_CAP])
 
 ## ---------------------------------------------------------------- L28c: light and fire
@@ -475,6 +495,11 @@ func _atmos() -> void:
             ash.name = "Embers_lord"
             ash.position = at + Vector3(0, 0.1, 0)
             root.add_child(ash)
+            # SV-211-A: yield between the lord-light cluster (shadowed
+            # SpotLight + OmniLight + ash GPUParticles3D - the expensive
+            # chunk) and the flame-ember array, so a Grubmother-floor
+            # regen doesn't land all of it in one frame.
+            await get_tree().process_frame
         var flames: Array = (info.get("flames", []) as Array).duplicate()
         flames.append_array(info.get("brazier_flames", []))
         FloorGen.flame_embers(root, flames, info.get("flame_col", Color(1, 0.6, 0.3)), hh.x, hh.y)

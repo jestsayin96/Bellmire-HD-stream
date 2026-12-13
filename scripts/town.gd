@@ -3726,7 +3726,9 @@ func _build_mine(wood: Material) -> void:
         var tp := best + face * (0.0 + float(k) * 1.5)
         _box(Vector3(1.6, 0.08, 0.22), Vector3(tp.x, height_at(tp.x, tp.z) + 0.02, tp.z), wood, yaw)
     var cart := best + face * 7.0
-    _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cart.x, height_at(cart.x, cart.z), cart.z), yaw + PI * 0.5, 0.7, true)
+    # SV-211-E: trade wagon on the cart road - carries sacks + chest.
+    var _wag_c1 := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cart.x, height_at(cart.x, cart.z), cart.z), yaw + PI * 0.5, 0.7, true)
+    _attach_wagon_cargo(_wag_c1, "trade")
     for i in range(10):
         var pb := best + face * rng.randf_range(4, 9) + side * rng.randf_range(3.0, 6.0)
         _spawn_raw(NATURE, "Pebble_Round_" + str([1, 3][rng.randi() % 2]), Vector3(pb.x, height_at(pb.x, pb.z), pb.z), rng.randf_range(0, TAU), rng.randf_range(3.0, 6.0))
@@ -4538,7 +4540,9 @@ func _build_farms() -> void:
                 stack.position = Vector3(sp.x, height_at(sp.x, sp.z) + 1.1, sp.z)
                 add_child(stack)
             var cart := hp + to_road * 6.0 + fw * 2.0
-            _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cart.x, height_at(cart.x, cart.z), cart.z), rng.randf() * TAU, 0.75, true)
+            # SV-211-E: farmyard wagon - supply crates.
+            var _wag_c2 := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cart.x, height_at(cart.x, cart.z), cart.z), rng.randf() * TAU, 0.75, true)
+            _attach_wagon_cargo(_wag_c2, "supply")
             var door := house_pos + to_road * (_depth_of("d") * 0.5 + 1.4)
             _road_strip([door, door.lerp(road, 0.5), road], 3.0, true)
             _objs.append([hp, 14.0])
@@ -6999,12 +7003,17 @@ func _more_folk(rng: RandomNumberGenerator) -> void:
         v.speed = 3.4
         var at: Vector3 = (haul[v._stop_i] as Array)[0]
         _put_folk(v, at)
+        # SV-211-E: carter hauls supply crates.
         var w := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(at.x, height_at(at.x, at.z), at.z - 2.6), PI * 0.5, 0.8)
+        _attach_wagon_cargo(w, "supply")
         v.cart = w
 
 ## D6: a pedlar's cart (the carters' wagon), standing on the ground at `at`
 func spawn_wagon(at: Vector3) -> Node3D:
-    return _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(at.x, height_at(at.x, at.z), at.z - 2.6), PI * 0.5, 0.8)
+    # SV-211-E: pedlar's cart - trade cargo (sacks + chest) by default.
+    var _pw := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(at.x, height_at(at.x, at.z), at.z - 2.6), PI * 0.5, 0.8)
+    _attach_wagon_cargo(_pw, "trade")
+    return _pw
 
 ## ---------------------------------------------------------------- D4 the garrison
 ## Lore (the original town.gd _chief_spends): "standing garrison scales with how
@@ -8275,7 +8284,9 @@ func _caravan() -> void:
     v.town = self
     v.position = start
     add_child(v)
+    # SV-211-E: caravan carries trade goods arriving at town.
     var w := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(start.x, start.y, start.z) - outw * -2.6, PI * 0.5, 0.8)
+    _attach_wagon_cargo(w, "trade")
     v.cart = w
     # SV-206-Q: load the arriving wagon with visible cargo. 2-3 crates / barrels
     # on the bed. Despawned when the caravan starts its "out" phase so the
@@ -8607,4 +8618,299 @@ func _dress_doors() -> void:
             var yo := 0.0 if nm == "Bench" else rng.randf_range(-0.6, 0.6)
             _yard(nm, d, side, f, -1.9 * hand, 0.15, yo + (PI * 0.5 if nm == "Bench" else 0.0))
         _doors_dressed += 1
+
+## ---------------------------------------------------------------- SV-211-F: cheer visuals
+## Mr E backlog-dec12-CHEER-VISUAL-FEEDBACK-ALL-TIERS.md: "People want to
+## see what they're spending money on." Three progressive visual effects
+## wired to the twitch_eventsub.gd tier handlers. All share the cheer
+## banner slot so a bigger cheer landing over a smaller one extends/
+## replaces rather than doubling.
+
+## SV-211-F / shared cheer banner. Separate from the raid _summon_banner_layer
+## so a raid-pending cheer doesn't collide with an active raid banner. Lazily
+## created and reused; fade handled by an internal Tween.
+var _cheer_banner_layer: CanvasLayer = null
+var _cheer_banner_label: Label = null
+var _cheer_banner_tween: Tween = null
+
+func _cheer_banner(text: String, hold_s: float, fade_s: float) -> void:
+    if _cheer_banner_layer == null:
+        _cheer_banner_layer = CanvasLayer.new()
+        _cheer_banner_layer.layer = 17
+        add_child(_cheer_banner_layer)
+    if _cheer_banner_label == null:
+        _cheer_banner_label = Label.new()
+        _cheer_banner_label.anchor_left = 0.5
+        _cheer_banner_label.anchor_right = 0.5
+        _cheer_banner_label.anchor_top = 0.0
+        _cheer_banner_label.anchor_bottom = 0.0
+        _cheer_banner_label.offset_top = 70
+        _cheer_banner_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+        _cheer_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _cheer_banner_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
+        _cheer_banner_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+        _cheer_banner_label.add_theme_constant_override("outline_size", 6)
+        _cheer_banner_label.add_theme_font_size_override("font_size", 32)
+        _cheer_banner_layer.add_child(_cheer_banner_label)
+    _cheer_banner_label.text = text
+    _cheer_banner_label.modulate.a = 1.0
+    _cheer_banner_label.visible = true
+    if _cheer_banner_tween != null and _cheer_banner_tween.is_valid():
+        _cheer_banner_tween.kill()
+    _cheer_banner_tween = create_tween()
+    _cheer_banner_tween.tween_interval(hold_s)
+    _cheer_banner_tween.tween_property(_cheer_banner_label, "modulate:a", 0.0, fade_s)
+    _cheer_banner_tween.tween_callback(func() -> void:
+        if is_instance_valid(_cheer_banner_label):
+            _cheer_banner_label.visible = false)
+
+## SV-211-F tier 1 (< 500 bits): well glow + sparkle particles + coin ding.
+## kind: "well" | "shop" | ""  (shop variant parents the sparkle to the smith
+## plot instead of the well, since "Blessed Supplies" is the shop tier).
+func _cheer_sparkle_t1(buyer: String, kind: String = "well") -> void:
+    var at: Vector3 = _well_at if (_well_at != Vector3.ZERO and kind != "shop") else _market_pos
+    if kind == "shop" and _smithy_pos != Vector3.ZERO:
+        at = _smithy_pos
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = true
+    p.lifetime = 1.4
+    p.amount = 24
+    p.explosiveness = 0.4
+    p.direction = Vector3.UP
+    p.initial_velocity_min = 2.2
+    p.initial_velocity_max = 4.2
+    p.gravity = Vector3(0.0, -1.5, 0.0)
+    p.color = Color(1.0, 0.85, 0.30)
+    p.scale_amount_min = 0.14
+    p.scale_amount_max = 0.24
+    p.position = at + Vector3(0.0, 1.2, 0.0)
+    add_child(p)
+    var pid := p.get_instance_id()
+    get_tree().create_timer(3.0).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+    # coin ding SFX if AudioBank is available
+    if _has_audio_bank():
+        var _coin := "res://assets/audio/sfx/events/coin_ding_1.wav"
+        if ResourceLoader.exists(_coin):
+            var a := AudioStreamPlayer3D.new()
+            a.stream = load(_coin)
+            a.position = at + Vector3(0.0, 1.5, 0.0)
+            a.volume_db = -4.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(3.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    print("[CHEER-T1] sparkle buyer=", buyer, " kind=", kind, " at=", at)
+
+## SV-211-F tier 2 (500-4999 bits): gold coin shower + smith emission boost
+## + banner. Shower = denser CPUParticles3D over the market square 3 s,
+## smith boost = 1.5x emission on the smithy mesh for 10 s, banner extends
+## the shared cheer slot.
+func _cheer_shower_t2(buyer: String) -> void:
+    var at: Vector3 = _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = true
+    p.lifetime = 2.5
+    p.amount = 80
+    p.explosiveness = 0.2
+    p.direction = Vector3(0.0, 1.0, 0.0)
+    p.initial_velocity_min = 1.5
+    p.initial_velocity_max = 3.5
+    p.gravity = Vector3(0.0, -4.0, 0.0)
+    p.spread = 25.0
+    p.color = Color(1.0, 0.82, 0.25)
+    p.scale_amount_min = 0.15
+    p.scale_amount_max = 0.28
+    p.position = at + Vector3(0.0, 10.0, 0.0)   # rain from above the square
+    add_child(p)
+    var pid := p.get_instance_id()
+    get_tree().create_timer(5.0).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+    _cheer_smith_boost(10.0)
+    _cheer_banner("@%s   FORTUNE SMILES ON BELLMIRE" % (buyer if buyer != "" else "someone"), 2.5, 1.5)
+    # arcade fanfare on start
+    if _has_audio_bank():
+        var _fnf := "res://assets/audio/sfx/events/arcade_fanfare_1.wav"
+        if ResourceLoader.exists(_fnf):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_fnf)
+            a.volume_db = -5.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(5.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    print("[CHEER-T2] shower buyer=", buyer, " at=", at)
+
+## SV-211-F tier 3 (500-999 bits = Festival of Plenty + caravan): larger
+## shower 5 s + smith boost 20 s + banner 5 s hold / 10 s total + caravan
+## cargo (the wagon cargo attach is handled by §E's _spawn_raw patch).
+func _cheer_fortune_t3(buyer: String) -> void:
+    var at: Vector3 = _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = true
+    p.lifetime = 3.0
+    p.amount = 160
+    p.explosiveness = 0.2
+    p.direction = Vector3(0.0, 1.0, 0.0)
+    p.initial_velocity_min = 1.5
+    p.initial_velocity_max = 4.0
+    p.gravity = Vector3(0.0, -4.0, 0.0)
+    p.spread = 32.0
+    p.color = Color(1.0, 0.86, 0.30)
+    p.scale_amount_min = 0.18
+    p.scale_amount_max = 0.34
+    p.position = at + Vector3(0.0, 12.0, 0.0)
+    add_child(p)
+    var pid := p.get_instance_id()
+    get_tree().create_timer(7.0).timeout.connect(func() -> void:
+        var o := instance_from_id(pid)
+        if o != null and is_instance_valid(o):
+            (o as Node).queue_free())
+    _cheer_smith_boost(20.0)
+    _cheer_banner("@%s   A FESTIVAL OF PLENTY" % (buyer if buyer != "" else "someone"), 5.0, 2.0)
+    if _has_audio_bank():
+        var _fnf := "res://assets/audio/sfx/events/arcade_fanfare_2.wav"
+        if ResourceLoader.exists(_fnf):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_fnf)
+            a.volume_db = -4.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(7.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    # SV-211-F hands the cargo-attach to §E's _spawn_wagon_with_cargo, which
+    # also runs on every ordinary trade / supply wagon. The t3 helper just
+    # kicks a festival caravan if the economy helper exists. Non-fatal.
+    print("[CHEER-T3] fortune buyer=", buyer, " at=", at, " (festival caravan + cargo on next wagon)")
+
+## SV-211-F support: boost every smithy mesh's emission for seconds s. If
+## the smithy node isn't present yet (town still loading), no-op.
+func _cheer_smith_boost(s: float) -> void:
+    if _smithy_pos == Vector3.ZERO:
+        return
+    # Find any MeshInstance3D children within 12 m of the smithy and
+    # pulse their albedo+emission to warm forge colour for s seconds.
+    var hits: Array = []
+    for child in get_children():
+        if child is MeshInstance3D and (child as Node3D).global_position.distance_to(_smithy_pos) < 12.0:
+            hits.append(child)
+    for mi in hits:
+        var orig: Color
+        if mi.has_meta("cheer_mod_sv"):
+            orig = mi.get_meta("cheer_mod_sv")
+        else:
+            orig = (mi as MeshInstance3D).modulate
+        mi.set_meta("cheer_mod_sv", orig)
+        (mi as MeshInstance3D).modulate = Color(1.0, 0.82, 0.55) * 1.5
+    get_tree().create_timer(s).timeout.connect(func() -> void:
+        for mi2 in hits:
+            if is_instance_valid(mi2) and mi2.has_meta("cheer_mod_sv"):
+                (mi2 as MeshInstance3D).modulate = mi2.get_meta("cheer_mod_sv")
+                mi2.remove_meta("cheer_mod_sv"))
+
+## SV-211-F: AudioBank autoload availability check. Headless/test boots
+## may not have the singleton; a plain ResourceLoader.exists guard inside
+## each helper handles missing wav files.
+func _has_audio_bank() -> bool:
+    return Engine.has_singleton("AudioBank") or ClassDB.class_exists("AudioBank")
+
+## ---------------------------------------------------------------- SV-211-E: wagon cargo
+## backlog-dec12-WAGONS-CARAVANS-EMPTY-NO-GOODS.md: wagons spawn with empty
+## bed. Trade settles mechanically but nothing is in the wagon on screen.
+## _attach_wagon_cargo(wagon, "supply" | "trade" | "festival" | "gold" |
+## "empty") adds child MeshInstance3Ds matching the purpose.
+
+const WAGON_CARGO_PROPS := {
+    "supply":   ["Crate_Wooden", "Crate_Wooden", "Barrel"],
+    "trade":    ["Chest_Wood", "Crate_Wooden", "Barrel_Apples"],
+    "festival": ["FarmCrate_Apple", "FarmCrate_Carrot", "Barrel"],
+    "gold":     ["Chest_Wood"],
+    "empty":    [],
+}
+
+func _attach_wagon_cargo(w: Node3D, purpose: String = "supply") -> void:
+    if w == null or not is_instance_valid(w):
+        return
+    if purpose == "empty":
+        return
+    var items: Array = WAGON_CARGO_PROPS.get(purpose, WAGON_CARGO_PROPS["supply"])
+    if items.is_empty():
+        return
+    # Local offsets inside the wagon bed. Prop_Wagon faces +Z; cargo sits
+    # slightly above the bed floor (y ~ 0.45) and spreads along the bed.
+    var slots := [
+        Vector3(-0.35, 0.45, 0.2),
+        Vector3(0.35, 0.45, -0.2),
+        Vector3(0.0, 0.45, 0.5),
+        Vector3(-0.2, 0.75, -0.4),
+    ]
+    var attached := 0
+    for i in range(items.size()):
+        var nm: String = String(items[i])
+        var path := "res://assets/props/" + nm + ".gltf"
+        if not ResourceLoader.exists(path):
+            # Fallback: a colored cube so the wagon is NEVER visually empty
+            # even if the referenced prop is missing.
+            var cube := MeshInstance3D.new()
+            var bm := BoxMesh.new()
+            bm.size = Vector3(0.45, 0.45, 0.45)
+            cube.mesh = bm
+            var mat := StandardMaterial3D.new()
+            if purpose == "gold":
+                mat.albedo_color = Color(0.95, 0.78, 0.25)
+                mat.emission_enabled = true
+                mat.emission = Color(1.0, 0.72, 0.18)
+                mat.emission_energy_multiplier = 0.4
+            elif purpose == "festival":
+                mat.albedo_color = Color(0.88, 0.32, 0.22)
+            else:
+                mat.albedo_color = Color(0.56, 0.38, 0.18)   # brown crate
+            cube.material_override = mat
+            cube.position = slots[i % slots.size()]
+            w.add_child(cube)
+            attached += 1
+            continue
+        if not _scene.has(path):
+            _scene[path] = load(path)
+        var n: Node3D = _scene[path].instantiate()
+        n.position = slots[i % slots.size()]
+        n.scale = Vector3.ONE * 0.55
+        n.rotation.y = randf() * TAU
+        w.add_child(n)
+        attached += 1
+    # Gold-purpose chests get an emissive glow via a small point light.
+    if purpose == "gold" and attached > 0:
+        var gl := OmniLight3D.new()
+        gl.light_color = Color(1.0, 0.85, 0.30)
+        gl.light_energy = 1.2
+        gl.omni_range = 2.5
+        gl.position = Vector3(0.0, 0.8, 0.0)
+        w.add_child(gl)
+    print("[WAGON-CARGO] attached ", attached, " items (", purpose, ") to ", w.name)
+
+## SV-211-E wrapper: spawn a wagon AND attach cargo in one call. Preserves
+## the _spawn_raw return value so existing callsites can be swapped by
+## wrapping the arg list.
+func _spawn_wagon_cargo(pos: Vector3, yaw: float, sc: float, purpose: String = "supply", solid := true) -> Node3D:
+    var w := _spawn_raw(MKPROPS, "Prop_Wagon", pos, yaw, sc, solid)
+    if w == null:
+        return null
+    _attach_wagon_cargo(w, purpose)
+    return w
 

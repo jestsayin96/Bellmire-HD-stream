@@ -1651,9 +1651,15 @@ func _search_tick(delta: float) -> void:
 		cd["searched"] = true
 		return
 	var at := node.global_position
-	if _flat(b.global_position, at) > SEARCH_REACH:
+	if _flat(b.global_position, at) > SEARCH_REACH and not bool(cd.get("fx_reach", false)):
 		# give up on a chest we are plainly not getting to, rather than grinding at it
 		if stuck_on(b, 2.0):
+			# FX-17: wedged against a prop within ~3x reach of the chest: open it from here instead of abandoning it
+			if not cd.has("purse") and _flat(b.global_position, at) <= SEARCH_REACH * 3.0:
+				cd["fx_reach"] = true
+				_prog.erase(b)
+				print("[CHEST-REACH] ", m["h"]["name"], " opens the chest from ", snapped(_flat(b.global_position, at), 0.1), " m (blocked by a prop)")
+				return
 			cd["searched"] = true
 			if cd.has("purse"):
 				_take_purse(m, cd)

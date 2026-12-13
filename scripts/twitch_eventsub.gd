@@ -71,8 +71,8 @@ const REWARDS := {
         "background_color": "#7D3C98"},
     # FX-17 #10: the viewer pays channel points to get a fallen hero's dropped bag back. The viewer types
     # the bag id or the hero's name; no match (or not theirs / expired) = settled false = refunded.
-    "reclaim": {"title": "Bellmire: Reclaim Loot Bag", "cost": 500, "action": "reclaim",
-        "prompt": "Type the bag id (or your fallen hero's name). Your dropped loot comes straight back to your hero.",
+    "reclaim": {"title": "Bellmire: Reclaim My Hero's Bag", "cost": 500, "action": "reclaim",
+        "prompt": "Type the bag id (or your fallen hero's name). Your dropped gear comes straight back to your hero.",
         "background_color": "#C9A227", "user_input": true},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)
     "roll": {"title": "Roll for Bellmire", "cost": 750, "action": "roll",
@@ -160,8 +160,14 @@ func _start() -> void:
     if tokens["bot"].size() > 0:
         await _validate("bot")
     if _token_dead["broadcaster"]:
+        _say_log("[TWITCH-REWARD] FAILED: broadcaster token is dead - rewards NOT checked (reauthorize the broadcaster)")
         return
-    await ensure_rewards()
+    # FX-18 B: a Twitch session that is not ready yet is retried, never skipped
+    for _try in 3:
+        if await ensure_rewards():
+            break
+        _say_log("[TWITCH-REWARD] retry %d/3 in 20 s" % (_try + 1))
+        await get_tree().create_timer(20.0).timeout
     _open()
     # L35: seed the subscriber pane with real channel subs
     _fetch_subs()
@@ -456,16 +462,18 @@ static func title_ok(title: String) -> bool:
 ## bootstrapping - the first run with no saved ids file, or an explicit resync
 ## ([twitch] rewards_resync=true in local/twitch.cfg or user://twitch.cfg). On a resync it
 ## adopts an existing reward by exact title before making a new one, so it never dupes.
-func ensure_rewards() -> void:
+func ensure_rewards() -> bool:
     if offline:
-        return
+        return true
+    _say_log("[TWITCH-REWARD] ensure start: %d rewards defined, %d ids saved" % [REWARDS.size(), reward_ids.size()])
     var r := await _helix("broadcaster", HTTPClient.METHOD_GET,
             "/channel_points/custom_rewards?broadcaster_id=%s&only_manageable_rewards=true" % broadcaster_id)
     if int(r["code"]) != 200:
         rewards_ok = false
         rewards_note = _err_text(r)
+        _say_log("[TWITCH-REWARD] FAILED: list http=%d body=%s" % [int(r["code"]), JSON.stringify(r["json"])])
         _say_log("TWITCH_EVENTSUB rewards unavailable (%d %s). Spotlight-by-points is off; bits, subs and follows still work. The broadcaster token needs channel:manage:redemptions." % [int(r["code"]), rewards_note])
-        return
+        return false
     var mine := {}                  # id -> title (our client's current rewards on the channel)
     for rw in (r["json"] as Dictionary).get("data", []):
         mine[String(rw["id"])] = String(rw["title"])
@@ -477,12 +485,14 @@ func ensure_rewards() -> void:
         # a stored id that is still on the channel -> keep it as-is, whatever its title/cost/
         # colour are now. This is what makes editing a reward on Twitch safe.
         if reward_ids.has(key) and mine.has(String(reward_ids[key])):
+            _say_log("[TWITCH-REWARD] already exists, skipping: %s id=%s" % [want["title"], reward_ids[key]])
             continue
         var had_saved := reward_ids.has(key)
         reward_ids.erase(key)
         # steady state (not bootstrapping): a reward we knew is gone -> the broadcaster deleted
         # it on purpose. Leave it off; do NOT recreate a ghost duplicate.
         if had_saved and not bootstrap:
+            _say_log("[TWITCH-REWARD] gone from channel, left OFF: %s" % want["title"])
             _say_log("TWITCH_EVENTSUB reward '%s' is no longer on the channel - its redemptions are off. Set [twitch] rewards_resync=true to remake it." % want["title"])
             continue
         # bootstrap/resync: adopt an existing reward by exact title (recovers a lost ids file
@@ -491,13 +501,18 @@ func ensure_rewards() -> void:
             if mine[id] == String(want["title"]):
                 reward_ids[key] = id
         if reward_ids.has(key):
+            _say_log("[TWITCH-REWARD] adopted by title: %s id=%s" % [want["title"], reward_ids[key]])
             continue
-        # no saved id and not bootstrapping -> never spawn a reward on our own
+        # no saved id and not bootstrapping -> never spawn a reward on our own. (FX-18 B tried creating "new" keys
+        # here; a reward Mr E had deleted loses its saved id after one boot, so that resurrected "Roll for Bellmire".
+        # New rewards come from rewards_resync=true, deliberately.)
         if not bootstrap:
+            _say_log("[TWITCH-REWARD] not on channel, not bootstrapping, NOT created: %s (set rewards_resync=true to make it)" % want["title"])
             continue
         if not title_ok(String(want["title"])):
             _say_log("TWITCH_EVENTSUB reward title %s uses a fightoverlay word - not made" % want["title"])
             continue
+        _say_log("[TWITCH-REWARD] attempting create: %s" % want["title"])
         var c := await _helix("broadcaster", HTTPClient.METHOD_POST,
                 "/channel_points/custom_rewards?broadcaster_id=%s" % broadcaster_id,
                 {"title": want["title"], "cost": want["cost"], "prompt": want["prompt"],
@@ -505,15 +520,18 @@ func ensure_rewards() -> void:
                  "is_user_input_required": bool(want.get("user_input", false))})
         if int(c["code"]) == 200:
             reward_ids[key] = String(c["json"]["data"][0]["id"])
+            _say_log("[TWITCH-REWARD] created: %s id=%s" % [want["title"], reward_ids[key]])
             _say_log("TWITCH_EVENTSUB made reward %s (%s)" % [want["title"], reward_ids[key]])
         else:
             rewards_note = _err_text(c)
+            _say_log("[TWITCH-REWARD] FAILED: %s http=%d body=%s" % [want["title"], int(c["code"]), JSON.stringify(c["json"])])
             _say_log("TWITCH_EVENTSUB could not make reward %s (%d %s)" % [want["title"], int(c["code"]), rewards_note])
     if rewards_resync:
         _say_log("TWITCH_EVENTSUB rewards resync done - set rewards_resync back to false to keep edits safe.")
     rewards_resync = false
     rewards_ok = not reward_ids.is_empty()
     _save_rewards()
+    return true
 
 func _err_text(r: Dictionary) -> String:
     if typeof(r["json"]) == TYPE_DICTIONARY:

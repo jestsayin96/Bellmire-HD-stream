@@ -177,6 +177,7 @@ func _local_bounds(top: Node3D) -> AABB:
 ## pass the character family or a building hint; unknown values fall back to
 ## the tan villager colour.
 static var _mayo_logged := {}
+static var _miniboss_anim_logged := {}
 ## SV-207-E: per-name log dedup for the post-spawn hook (so every raider
 ## spawn doesn't print; we only want to see which types are hit).
 static var _mayo_spawn_logged := {}
@@ -912,9 +913,27 @@ func _process(delta: float) -> void:
         if _step_h < 0.0:
             _step_h = clampf(_height() * 0.04, 0.02, 0.12)    # measured once, not every frame
         step = absf(sin(ph)) * _step_h
-        _body.rotation.z = sin(ph) * 0.07
+        # FX-17 (mini-boss/boss "just bouncing left and right"): heavy bodies lumber - a slow weight shift and a forward
+        # lean instead of the quick side rock
+        var _heavy := bool(def.get("boss", false)) or _height() > 2.4
+        if _heavy:
+            _body.rotation.z = sin(ph * 0.5) * 0.025
+            _body.rotation.x = sin(ph) * 0.03
+        else:
+            _body.rotation.z = sin(ph) * 0.07
     elif _ap == null:
         _body.rotation.z = lerpf(_body.rotation.z, 0.0, clampf(delta * 8.0, 0.0, 1.0))
+        _body.rotation.x = lerpf(_body.rotation.x, 0.0, clampf(delta * 8.0, 0.0, 1.0))
+        # fallback idle loop: breathe (a slow chest swell) and sway, so an unrigged body is never frozen
+        if not has_meta("fx17_bs"):
+            set_meta("fx17_bs", _body.scale)
+        var _bs: Vector3 = get_meta("fx17_bs")
+        var _br := sin(_t * 1.7 + float(get_instance_id() % 7)) * 0.018
+        _body.scale = Vector3(_bs.x * (1.0 - _br * 0.5), _bs.y * (1.0 + _br), _bs.z * (1.0 - _br * 0.5))
+        _body.rotation.y = sin(_t * 0.6) * 0.04
+    if _ap == null and not Monster._miniboss_anim_logged.has(String(def.get("name", "?"))):
+        Monster._miniboss_anim_logged[String(def.get("name", "?"))] = true
+        print("[MINIBOSS-ANIM] ", def.get("name", "?"), " anim_player=false playing=procedural(breathe/lumber)")
     if not _entering():
         _body.position.y = lift + bob + step
 

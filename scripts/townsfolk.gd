@@ -370,7 +370,33 @@ func set_lod(l: int) -> void:
 		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL if l > 0 \
 				else POSE_MODE
 
+## FX-13 A: every body carries one yellow ground ring ("SelectRing") so any unit can be seen and clicked.
+static func make_ring(radius: float, col: Color) -> MeshInstance3D:
+	var ring := MeshInstance3D.new()
+	ring.name = "SelectRing"
+	var tm := TorusMesh.new()
+	tm.inner_radius = radius * 0.8
+	tm.outer_radius = radius
+	ring.mesh = tm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = col
+	m.emission_enabled = true
+	m.emission = col
+	m.emission_energy_multiplier = 2.0
+	m.no_depth_test = true          # never Z-fights with plaza / hex / grass
+	m.render_priority = 10
+	ring.material_override = m
+	ring.position = Vector3(0, 0.1, 0)
+	ring.scale = Vector3(1, 0.3, 1)
+	return ring
+
+func ensure_select_ring() -> void:
+	if get_node_or_null("SelectRing") == null:
+		add_child(make_ring(0.62, Color(1.0, 0.82, 0.3)))
+
 func _ready() -> void:
+	call_deferred("ensure_select_ring")
 	var uacp := model.begins_with("uacp/")
 	var mpath := (UACP + model.substr(5)) if uacp else (ADV + model)
 	if uacp and not ResourceLoader.exists(mpath):

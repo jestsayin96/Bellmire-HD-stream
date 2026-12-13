@@ -111,21 +111,8 @@ func _ready() -> void:
             var h := roster.get_hero(user_id)
             var h_cls := String(h.get("class", "")).capitalize()
             lb.text = clamp_name(person_name) if h_cls == "" else "%s the %s" % [clamp_name(person_name), h_cls]
-    var ring := MeshInstance3D.new()
-    var tm := TorusMesh.new()
-    tm.inner_radius = 0.55
-    tm.outer_radius = 0.68
-    ring.mesh = tm
-    var m := StandardMaterial3D.new()
-    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    m.albedo_color = Color(1.0, 0.82, 0.3)
-    m.emission_enabled = true
-    m.emission = Color(1.0, 0.75, 0.25)
-    m.emission_energy_multiplier = 2.0
-    ring.material_override = m
-    ring.position = Vector3(0, 0.05, 0)
-    ring.scale = Vector3(1, 0.3, 1)
-    add_child(ring)
+    if get_node_or_null("SelectRing") == null:
+        add_child(Townsfolk.make_ring(0.68, Color(1.0, 0.82, 0.3)))
 
 ## walk somewhere along the streets; call `then` on arrival
 func go(dest: Vector3, why: String, then: Callable = Callable()) -> void:

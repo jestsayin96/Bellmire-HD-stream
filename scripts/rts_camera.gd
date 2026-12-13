@@ -36,6 +36,7 @@ var boss_bar: BossBar
 
 func setup(t: Node3D) -> void:
 	town = t
+	get_tree().create_timer(20.0).timeout.connect(selectable_audit)   # FX-13 A boot dump
 	cam = Camera3D.new()
 	cam.fov = 55.0
 	cam.far = 2000.0
@@ -325,6 +326,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_select(null)
 			KEY_N: _toggle_names()
 			KEY_J: _dump_mesh_color()
+			KEY_F8: selectable_audit()
 			KEY_PERIOD: _cycle_hero(1)
 			KEY_COMMA: _cycle_hero(-1)
 			KEY_ENTER, KEY_KP_ENTER:
@@ -416,22 +418,53 @@ func _candidates() -> Array:
 	return out
 
 func _pick(at: Vector2) -> void:
+	# FX-13 A: pick by distance to the unit's whole body (feet to head) in screen space, not one
+	# point at 1 m; nearest wins, camera depth breaks ties, and clicking empty ground selects nothing.
 	var best: Node3D = null
-	var bd := 48.0
+	var bd := 1.0e9
+	var bz := 1.0e9
 	for n in _candidates():
 		var nd: Node3D = n
 		if not nd.is_visible_in_tree():
 			continue
-		var p := nd.global_position + Vector3(0, 1.0, 0)
-		if cam.is_position_behind(p):
+		var base := nd.global_position
+		if cam.is_position_behind(base + Vector3(0, 1.0, 0)):
 			continue
-		var sp := cam.unproject_position(p)
-		var d := sp.distance_to(at)
-		if d < bd:
+		var a := cam.unproject_position(base + Vector3(0, 0.1, 0))
+		var b := cam.unproject_position(base + Vector3(0, 2.0, 0))
+		var h := a.distance_to(b)
+		var rad := clampf(h * 0.35, 18.0, 70.0)          # fat enough to click, scales with zoom
+		var ab := b - a
+		var t := 0.0
+		if ab.length_squared() > 0.0001:
+			t = clampf((at - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		var d := at.distance_to(a + ab * t)
+		if d > rad:
+			continue
+		var z := cam.global_position.distance_to(base)
+		if d < bd - 6.0 or (absf(d - bd) <= 6.0 and z < bz):
 			bd = d
+			bz = z
 			best = nd
 	_following = false          # a new pick stops following the old one
+	var ringp := false
+	if best != null:
+		ringp = best.get_node_or_null("SelectRing") != null
+	print("[PICKER] clicked=(", int(at.x), ",", int(at.y), ") hit=", (String(best.name) if best != null else "ground"), " ring_present=", ringp)
 	_select(best)
+
+## FX-13 A boot dump: one line per selectable body, so a missing ring or layer shows up by spawn path.
+func selectable_audit() -> void:
+	var n_ok := 0
+	var n_all := 0
+	for n in _candidates():
+		var nd: Node3D = n
+		var has_ring := nd.get_node_or_null("SelectRing") != null
+		n_all += 1
+		if has_ring:
+			n_ok += 1
+		print("[SELECTABLE-AUDIT] ", nd.name, " ring=", has_ring, " pick_shape=", true, " layer=", 0, " class=", nd.get_class(), " script=", nd.get_script().get_global_name() if nd.get_script() else "")
+	print("[SELECTABLE-AUDIT] total=", n_all, " with_ring=", n_ok)
 
 func _select(n: Node3D) -> void:
 	selected = n
@@ -446,6 +479,8 @@ func _select(n: Node3D) -> void:
 		m.albedo_color = Color(0.35, 1.0, 0.45)
 		m.emission_enabled = true
 		m.emission = Color(0.3, 1.0, 0.4)
+		m.no_depth_test = true
+		m.render_priority = 11
 		_ring.material_override = m
 		_ring.scale = Vector3(1, 0.25, 1)
 		_ring.top_level = true

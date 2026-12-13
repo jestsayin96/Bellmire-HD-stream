@@ -34,6 +34,7 @@ var body_r := 0.3                  # D91: centre to shoulder in the shared Crowd
 var move_dir := Vector3.ZERO       # D91: this step's heading, so the Crowd's yield can read it
 
 func _ready() -> void:
+    call_deferred("_fx13_ring")
     _rng.randomize()
     home = global_position if home == Vector3.ZERO else home
     # SV-199-E: enemy spawn sfx by family (throttled 2s per family inside AudioBank)
@@ -1461,3 +1462,8 @@ static func roar(m: Monster) -> void:
     _v_kind[kind] = now
     voiced[kind] = int(voiced.get(kind, 0)) + 1
     Sfx.at(kind, m.global_position + Vector3(0, m._height() * 0.6, 0), ROAR_DB + float(VOICE_TRIM.get(kind, 0.0)))
+
+## FX-13 A: monsters get the same yellow ground ring so the picker can find them.
+func _fx13_ring() -> void:
+    if get_node_or_null("SelectRing") == null:
+        add_child(Townsfolk.make_ring(0.9, Color(1.0, 0.82, 0.3)))

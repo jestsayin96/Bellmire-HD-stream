@@ -545,7 +545,7 @@ func decide(row: Dictionary) -> Dictionary:
                     return _v("refused", "The contract board is not open yet.")
                 var sb: Node = town.get_node("ShadowBoard")
                 var cw := String(tr.get("contract", ""))
-                sresult = sb.board_text(uid) if cw == "board" else (sb.claim(uid) if cw == "claim" else sb.accept(uid, cw))
+                sresult = sh.buyback(uid) if cw == "buyback" else (sb.board_text(uid) if cw == "board" else (sb.claim(uid) if cw == "claim" else sb.accept(uid, cw)))
             "status": sresult = sh.status(uid)
             _: return _v("refused", "Unknown shadow action.")
         if sresult == "":

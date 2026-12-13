@@ -381,6 +381,9 @@ var _raid_t := randf_range(110.0, 190.0)
 var _breach := 0.0
 var _rebuild_t := 22.0
 var _live := false
+const RAID_TIMER := 360.0           # FX-17: game-world 2-3 h ~ 5-7 real min; a raid that outlasts it loots the town and melts away
+var _raid_t0 := 0.0
+var _raid_expired := false
 var raiders: Array = []          # {node, hp, max, atk, ac, to_hit, speed, name, target, swing, kind}
 ## SV-207-B: per-instance dedup for the [RAIDER-TARGET] print so we see one
 ## line per raider (not per tick), and only during a bits_summon raid.
@@ -433,6 +436,28 @@ func _say(line: String) -> void:
 	print("FEED ", line)
 
 ## ------------------------------------------------------------------ raid
+## FX-17: the clock ran out with raiders still standing. Tier-scaled share of the treasury and of every good in the
+## stores is carried off and recorded in economy.stolen (the Dark Guild sells it back); then the raiders disappear.
+func _raid_expire() -> void:
+	if economy == null:
+		return
+	_raid_expired = true
+	var frac := clampf(0.08 + 0.03 * float(_level()), 0.08, 0.30)
+	var g := int(float(economy.treasury) * frac)
+	economy.treasury -= g
+	economy.stolen["gold"] = int(economy.stolen.get("gold", 0)) + g
+	var goods: Dictionary = economy.stolen["goods"]
+	var parts: Array = []
+	for k in economy.stock.keys():
+		var take := floorf(float(economy.stock[k]) * frac)
+		if take >= 1.0:
+			economy.stock[k] = float(economy.stock[k]) - take
+			goods[k] = float(goods.get(k, 0.0)) + take
+			parts.append("%d %s" % [int(take), String(k)])
+	print("[RAID-EXPIRE] looted gold=", g, " goods=", parts, " frac=", frac)
+	_say("Time runs out. The raiders strip the town of %d gold%s and vanish." % [g, (", " + ", ".join(parts)) if not parts.is_empty() else ""])
+	raiders.clear()
+
 func raid(source := "") -> void:
 	# SV-177 e8 (11 Dec): log every call, and let a paid 'bits_summon' bypass
 	# the market-town level gate - viewers paid 1000+ bits for the host, it fires.
@@ -976,9 +1001,9 @@ func _process(delta: float) -> void:
 			_live = false
 			_breach = 0.0
 			breached = false
-			_say("The attack is driven off. The gates hold.")
+			_say("The raiders slip away into the dark, laden with the town's coin." if _raid_expired else "The attack is driven off. The gates hold.")
 			raids_turned += 1
-			if town != null and town.get("morality") != null:   # FX-6 G: heroes standing in town when the raid broke
+			if town != null and town.get("morality") != null and not _raid_expired:   # FX-6 G: heroes standing in town when the raid broke
 				for _hb in get_tree().get_nodes_in_group("viewer_heroes"):
 					if not bool(_hb.get("npc")) and String(_hb.get("user_id")) != "":
 						town.morality.shift(String(_hb.get("user_id")), 1, "raid_defended")
@@ -1053,7 +1078,13 @@ func _process(delta: float) -> void:
 		if _paths.size() > 400:
 			_paths.clear()
 		return
+	if not _live:
+		_raid_t0 = _clock
+		_raid_expired = false
 	_live = true
+	# FX-17: timer expiry (normal raids; the host-summon keeps its own, longer clock)
+	if not _bits_summon_active and not raiders.is_empty() and _clock - _raid_t0 > RAID_TIMER:
+		_raid_expire()
 	# SV-190-D: trickle reinforcements while the 10-min floor is active and the
 	# host has thinned. Cooldown prevents spam; the big top-up fires from the
 	# raiders.is_empty branch above when the host is fully cleared.

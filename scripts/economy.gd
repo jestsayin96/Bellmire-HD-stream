@@ -14,6 +14,7 @@ const BASE_PRICE := {"food": 4.0, "wood": 5.0, "stone": 7.0,
 var stock := {"food": 60.0, "wood": 40.0, "stone": 25.0,
               "ore": 18.0, "gear": 6.0, "potion": 5.0}
 var demand := {}
+var stolen := {"gold": 0, "goods": {}}    # FX-17: what raiders carried off when a raid ran out the clock; the Dark Guild sells it back
 var treasury := 0                            # D-SV166: cold-boot default for launch (was 400)
 var town: Node3D
 var _beat := {}            # townsfolk -> seconds to next produce

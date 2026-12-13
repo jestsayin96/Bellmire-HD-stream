@@ -205,6 +205,34 @@ func job(uid: String) -> String:
 
 # ---- status ----
 
+## FX-17: the Dark Guild fence. Goods raiders carried off when a raid expired are offered back to members at 125%
+## of their base value; the hero pays gold, the town's stores and treasury get the goods back.
+func buyback(uid: String) -> String:
+	var h := _hero(uid)
+	if h.is_empty():
+		return ""
+	if not _is_member(uid):
+		return "Only Shadow Hall members may deal with the fence."
+	var eco = town.get("economy")
+	if eco == null:
+		return "The fence is closed."
+	var st: Dictionary = eco.stolen
+	var gold := int(st.get("gold", 0))
+	var goods: Dictionary = st.get("goods", {})
+	var value := float(gold)
+	for k in goods:
+		value += float(goods[k]) * float(eco.BASE_PRICE.get(k, 5.0))
+	if value < 1.0:
+		return "The fence has nothing of the town's goods."
+	var cost := int(ceil(value * 1.25))
+	if not town.roster.spend(h, cost):
+		return "The fence wants %d gold for the town's stolen goods." % cost
+	eco.treasury += gold
+	for k in goods:
+		eco.stock[k] = float(eco.stock.get(k, 0.0)) + float(goods[k])
+	eco.stolen = {"gold": 0, "goods": {}}
+	return "%s buys back the town's stolen goods from the fence for %d gold." % [String(h.get("name", "Someone")), cost]
+
 func status(uid: String) -> String:
 	var h := _hero(uid)
 	if h.is_empty():

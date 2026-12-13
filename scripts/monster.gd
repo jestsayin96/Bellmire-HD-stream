@@ -179,6 +179,8 @@ static var _mayo_logged := {}
 ## SV-207-E: per-name log dedup for the post-spawn hook (so every raider
 ## spawn doesn't print; we only want to see which types are hit).
 static var _mayo_spawn_logged := {}
+## SV-214-D: cap of 40 miss-trace prints per boot so triage buffer stays readable.
+static var _miss_count := 0
 static func apply_mayo_fallback(root: Node, kind: String) -> void:
     if root == null:
         return
@@ -232,17 +234,10 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                 elif m is StandardMaterial3D:
                     var sm := m as StandardMaterial3D
                     var c := sm.albedo_color
-                    # Skip emissive surfaces (eyes, lanterns, glow decals).
-                    # They're intentionally white + no texture, not import failures.
                     if sm.emission_enabled:
                         mayo = false
                     else:
-                        # SV-206-D: pure white imports are mayo.
                         var _is_white := sm.albedo_texture == null and c.r > 0.9 and c.g > 0.9 and c.b > 0.9
-                        # SV-207-F: saturated-gray imports are the "grayed out"
-                        # characters Mr E saw next to the butter ones. Only
-                        # apply to CHARACTER families - buildings/walls often
-                        # ship as intentional stone gray and should keep it.
                         var _is_character_kind := kind == "bandit" or kind == "scholar" \
                                 or kind == "villager" or kind == "undead" or kind == "the fallen" \
                                 or kind == "fiend" or kind == "beast" or kind == "wyrm" \
@@ -252,27 +247,20 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                 and c.r >= 0.30 and c.r <= 0.90 \
                                 and absf(c.r - c.g) < 0.08 \
                                 and absf(c.g - c.b) < 0.08
-                        # SV-210-C: wide-net detector. Mr E's retest also saw
-                        # cream, pale-yellow and pale-green character bodies
-                        # slip through gray + white. Catches "pale-and-pale"
-                        # (saturation < 0.3 AND value > 0.6: cream, washed-
-                        # out pastels) and "bright-flat" (value > 0.75: pale
-                        # yellow / green, bright flat colours). The AND on
-                        # the first condition rules out legitimate dark
-                        # materials (skin shadows, black armour pieces) that
-                        # would otherwise be tinted brown.
-                        # SV-211-B: EXTENDED to building ROOF/DOOR/SHUTTER
-                        # sub-meshes (NOT walls) so Mr E's green-roof
-                        # screenshot gets a proper weathered-wood fallback.
-                        # Walls are intentionally stone-tinted, so the WIDE
-                        # detector is still gated off them.
+                        # SV-214-D: BROADENED building detection. SV-211 only
+                        # checked meshes whose NAME contained roof/shingle/etc,
+                        # so green roofs with generic mesh names slipped past.
+                        # Now EVERY building mesh (both wall + roof kinds) is
+                        # eligible for the wrong_green / wrong_blue check.
+                        var _is_building_mesh := kind == "building_wall" or kind == "building_roof"
                         var _is_building_part := false
-                        if kind == "building_wall" or kind == "building_roof":
+                        if _is_building_mesh:
                             var _mlow := String((n as MeshInstance3D).name).to_lower()
                             if _mlow.contains("roof") or _mlow.contains("shingle") \
                                     or _mlow.contains("thatch") or _mlow.contains("tile") \
                                     or _mlow.contains("door") or _mlow.contains("shutter"):
                                 _is_building_part = true
+                        # SV-214-D/E: albedo-based wide detector (no texture).
                         if (_is_character_kind or _is_building_part) \
                                 and sm.albedo_texture == null and not _is_white and not _gray_hit:
                             var _mx: float = maxf(maxf(c.r, c.g), c.b)
@@ -281,13 +269,78 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                             var _val: float = _mx
                             var _pale := (_sat < 0.3) and (_val > 0.6)
                             var _bright_flat := _val > 0.75
-                            # SV-211-B: also catch "wrong-color" buildings -
-                            # a green or blue roof (albedo clearly green or
-                            # blue dominant, > 0.4) is a typing mistake from
-                            # a GLB import, not a design choice.
                             var _wrong_green := _is_building_part and c.g > 0.4 and c.g > c.r * 1.3 and c.g > c.b * 1.3
                             var _wrong_blue := _is_building_part and c.b > 0.4 and c.b > c.r * 1.3 and c.b > c.g * 1.3
                             _wide_hit = _pale or _bright_flat or _wrong_green or _wrong_blue
+                        # SV-214-D: when a material has an albedo texture we
+                        # couldn't judge before. Sample the texture's centre
+                        # pixel - a flat solid-fill texture that is pale, cream,
+                        # or a wrong green/blue reveals the same import-fail as
+                        # a null-texture albedo. Only sample once per material
+                        # (cache on meta of the SM itself keyed by resource id)
+                        # to avoid a GPU readback storm every frame.
+                        if not mayo and sm.albedo_texture != null \
+                                and (_is_character_kind or _is_building_mesh) \
+                                and not sm.emission_enabled:
+                            var _tex := sm.albedo_texture
+                            var _sampled: Color = Color(0, 0, 0, 0)
+                            var _have_sample := false
+                            # Cache per-texture to avoid repeat GPU reads.
+                            if _tex.has_meta("centre_sample_sv"):
+                                _sampled = _tex.get_meta("centre_sample_sv")
+                                _have_sample = true
+                            else:
+                                var _img: Image = null
+                                if _tex.has_method("get_image"):
+                                    _img = _tex.get_image()
+                                if _img != null and _img.get_width() > 0 and _img.get_height() > 0:
+                                    # SV-214-D: compressed textures (BC/DXT/ETC)
+                                    # error on get_pixel() ("Can't get_pixel() on
+                                    # compressed image, sorry." - image.cpp:3567).
+                                    # Attempt decompress; skip on failure.
+                                    if _img.is_compressed():
+                                        if _img.decompress() != OK:
+                                            _tex.set_meta("centre_sample_sv", Color(0, 0, 0, 0))
+                                            continue
+                                    _sampled = _img.get_pixel(_img.get_width() / 2, _img.get_height() / 2)
+                                    _tex.set_meta("centre_sample_sv", _sampled)
+                                    _have_sample = true
+                            if _have_sample:
+                                # Apply detector logic to the sampled centre pixel.
+                                var _tmx: float = maxf(maxf(_sampled.r, _sampled.g), _sampled.b)
+                                var _tmn: float = minf(minf(_sampled.r, _sampled.g), _sampled.b)
+                                var _tsat: float = 0.0 if _tmx <= 0.0 else (_tmx - _tmn) / _tmx
+                                var _tval: float = _tmx
+                                var _tpale := (_tsat < 0.3) and (_tval > 0.6)
+                                var _tbright_flat := _tval > 0.75
+                                var _twrong_green := _is_building_mesh and _sampled.g > 0.4 \
+                                        and _sampled.g > _sampled.r * 1.3 \
+                                        and _sampled.g > _sampled.b * 1.3
+                                var _twrong_blue := _is_building_mesh and _sampled.b > 0.4 \
+                                        and _sampled.b > _sampled.r * 1.3 \
+                                        and _sampled.b > _sampled.g * 1.3
+                                var _tex_hit := _tpale or _tbright_flat or _twrong_green or _twrong_blue
+                                if _tex_hit:
+                                    _wide_hit = true
+                                else:
+                                    # SV-214-D: miss trace - we inspected a
+                                    # building/character texture but didn't
+                                    # flag it. Mr E's screenshots should name
+                                    # specific meshes that still look wrong.
+                                    # SV-214-D: cap miss-trace output at 40
+                                    # unique entries per boot or the triage
+                                    # buffer fills with 3000+ lines of the
+                                    # same mesh names across many instances.
+                                    var _miss_key := String(mi.name) + "|miss|" + kind
+                                    if not _mayo_logged.has(_miss_key) and _miss_count < 40:
+                                        _mayo_logged[_miss_key] = true
+                                        _miss_count += 1
+                                        if _is_building_mesh:
+                                            print("[WRONG-GREEN-MISS] ", mi.name, " kind=", kind,
+                                                " texture-centre=", _sampled, " not-flagged (", _miss_count, "/40)")
+                                        else:
+                                            print("[WIDE-FALLBACK-MISS] ", mi.name, " kind=", kind,
+                                                " texture-centre=", _sampled, " not-flagged (", _miss_count, "/40)")
                         mayo = _is_white or _gray_hit or _wide_hit
                 if mayo:
                     var fb := StandardMaterial3D.new()

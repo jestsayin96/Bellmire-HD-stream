@@ -1,4 +1,11 @@
 extends Node3D
+## SV-214-C: launch gating flag. When false, the market auto-timer and the
+## hero-return chance stop trying to open a festival; only viewer-triggered
+## gift bits (which land through _fest_pending -> start_festival("gift"...))
+## can start one. Flip to true in a later cycle once viewer-facing festival
+## content has been tuned. See _festival_pass and the hero-return branch.
+const ALLOW_AUTO_FESTIVAL := false
+
 ## Bellmire.
 ##
 ## ORDER MATTERS: roads are laid FIRST, then plots are derived from the roads.
@@ -5675,7 +5682,16 @@ func _festival_pass(delta: float) -> void:
     _fest_t -= delta
     if _fest_t <= 0.0:
         _fest_t = randf_range(260.0, 420.0)
-        start_festival("market")
+        # SV-214-C: auto-firing market festival is gated off for launch. Only
+        # viewer-triggered paths (bits tier gift, which falls through to the
+        # `start_festival("gift", ...)` branch above with a real buyer) may
+        # start a festival. Leaving the branch and the timer in place so a
+        # later cycle can re-enable by flipping ALLOW_AUTO_FESTIVAL to true.
+        if ALLOW_AUTO_FESTIVAL:
+            print("[FESTIVAL-GATE] auto market festival firing (ALLOW_AUTO_FESTIVAL=true)")
+            start_festival("market")
+        else:
+            print("[FESTIVAL-GATE] auto market festival SKIPPED (gated for launch)")
 
 ## ---- D63.1: the square dresses itself
 const FEST_COLS := [Color(0.82, 0.16, 0.13), Color(0.95, 0.76, 0.20), Color(0.16, 0.36, 0.78),
@@ -7518,7 +7534,14 @@ func _begin_delve() -> void:
                     % [", ".join(home_names), "" if home_names.size() > 1 else "s"])
                 tag_feed("festival", home_names)
             elif randf() < 0.4:
-                start_festival("hero", home_names)
+                # SV-214-C: gated behind ALLOW_AUTO_FESTIVAL. Hero-return
+                # festival auto-fire is suspended for launch; viewer bits
+                # tier gifts remain the only path.
+                if ALLOW_AUTO_FESTIVAL:
+                    print("[FESTIVAL-GATE] hero-return festival firing (ALLOW_AUTO_FESTIVAL=true) survivors=", home_names)
+                    start_festival("hero", home_names)
+                else:
+                    print("[FESTIVAL-GATE] hero-return festival SKIPPED (gated for launch) survivors=", home_names)
         delve.queue_free()
         delve = null
         # S165: whoever was left at the mouth (over the cap, or arrived while this party was
@@ -8813,27 +8836,40 @@ func _cheer_fortune_t3(buyer: String) -> void:
 ## SV-211-F support: boost every smithy mesh's emission for seconds s. If
 ## the smithy node isn't present yet (town still loading), no-op.
 func _cheer_smith_boost(s: float) -> void:
+    # SV-214-A: HARD CRASH FIX. Previous SV-212-F code used .modulate on
+    # MeshInstance3D which is a CanvasItem (2D) property and throws at
+    # runtime ("Invalid access to property or key 'modulate' on a base
+    # object of type 'MeshInstance3D'"). Entire boot died inside
+    # _festival_pass -> start_festival -> _festival_dress_upgrade here.
+    # Replace with material_override duplication + emission boost; cache
+    # the ORIGINAL material_override per instance id so reset restores.
     if _smithy_pos == Vector3.ZERO:
         return
-    # Find any MeshInstance3D children within 12 m of the smithy and
-    # pulse their albedo+emission to warm forge colour for s seconds.
     var hits: Array = []
     for child in get_children():
         if child is MeshInstance3D and (child as Node3D).global_position.distance_to(_smithy_pos) < 12.0:
             hits.append(child)
     for mi in hits:
-        var orig: Color
-        if mi.has_meta("cheer_mod_sv"):
-            orig = mi.get_meta("cheer_mod_sv")
-        else:
-            orig = (mi as MeshInstance3D).modulate
-        mi.set_meta("cheer_mod_sv", orig)
-        (mi as MeshInstance3D).modulate = Color(1.0, 0.82, 0.55) * 1.5
+        var m3: MeshInstance3D = mi as MeshInstance3D
+        if m3 == null:
+            continue
+        # Cache the original material_override (or null, as null) so reset
+        # restores exactly what was there.
+        if not m3.has_meta("cheer_orig_mat_sv"):
+            m3.set_meta("cheer_orig_mat_sv", m3.material_override)
+        # Build a hot-forge material: orange emission + brighter albedo.
+        var hot := StandardMaterial3D.new()
+        hot.albedo_color = Color(1.0, 0.82, 0.55)
+        hot.emission_enabled = true
+        hot.emission = Color(1.0, 0.55, 0.20)
+        hot.emission_energy_multiplier = 2.2
+        hot.roughness = 0.4
+        m3.material_override = hot
     get_tree().create_timer(s).timeout.connect(func() -> void:
         for mi2 in hits:
-            if is_instance_valid(mi2) and mi2.has_meta("cheer_mod_sv"):
-                (mi2 as MeshInstance3D).modulate = mi2.get_meta("cheer_mod_sv")
-                mi2.remove_meta("cheer_mod_sv"))
+            if is_instance_valid(mi2) and mi2.has_meta("cheer_orig_mat_sv"):
+                (mi2 as MeshInstance3D).material_override = mi2.get_meta("cheer_orig_mat_sv")
+                mi2.remove_meta("cheer_orig_mat_sv"))
 
 ## SV-211-F: AudioBank autoload availability check. Headless/test boots
 ## may not have the singleton; a plain ResourceLoader.exists guard inside

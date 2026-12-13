@@ -1114,6 +1114,16 @@ func _physics_process(delta: float) -> void:
             if wq != global_position:
                 global_position = town.call("keep_walkable", wq)
     _phys_n += 1
+    # SV-214-F: soft person-on-person separation. Townsfolk are Node3D (not
+    # CharacterBody3D) so there is no physics collider - Mr E's retest
+    # showed figures walking inside each other. A full CharacterBody3D
+    # re-architecture is too big a swing pre-launch, so this is a cheap
+    # separation pass: every 20 physics ticks (~3 Hz), for anyone within
+    # SOFT_SEP_RADIUS and visible, apply a horizontal nudge of 1/3 the
+    # overlap. Camera-distance gated so it runs only in the near band
+    # (lod == 0 or 1) where overlaps actually read on screen.
+    if visible and not _dead_body and lod <= 1 and _phys_n % 20 == 0 and town != null:
+        _soft_separation_pass()
     # SV-206-P: non-combatant townsfolk flee to the market square under a
     # bits_summon raid instead of standing at the docks / fishing / hauling.
     # Combat roles (guard, chief, Commander, bandit) stay on their posts; the
@@ -2097,3 +2107,46 @@ func _death_label() -> void:
     tw.tween_property(lb, "global_position", p + Vector3(0, 1.8, 0), 1.6).set_ease(Tween.EASE_OUT)
     tw.tween_property(lb, "modulate:a", 0.0, 1.6).set_delay(0.5)
     tw.chain().tween_callback(lb.queue_free)
+
+## ---------------------------------------------------------------- SV-214-F: soft separation
+const SOFT_SEP_RADIUS := 0.75          # anyone closer gets nudged apart
+const SOFT_SEP_PUSH_FRAC := 0.33       # share the overlap three ways per tick
+var _sv214_collision_check_logged := false
+
+func _soft_separation_pass() -> void:
+    if town == null:
+        return
+    # `people` on town is the authoritative list of Townsfolk (incl. HeroBody).
+    # Fetching the group each tick would be free, but town.get("people")
+    # pointer is already walked in off_wagons - mirror that.
+    var people_arr: Array = town.get("people") if town.has_method("get") else []
+    if typeof(people_arr) != TYPE_ARRAY or people_arr.is_empty():
+        return
+    var my_pos := global_position
+    var moved_any := false
+    for other_any in people_arr:
+        if other_any == null or other_any == self:
+            continue
+        if not (other_any is Node3D):
+            continue
+        var other: Node3D = other_any
+        if not is_instance_valid(other) or not other.visible:
+            continue
+        var d_vec := other.global_position - my_pos
+        d_vec.y = 0.0                              # horizontal-only
+        var d: float = d_vec.length()
+        if d >= SOFT_SEP_RADIUS or d <= 0.001:
+            continue
+        # push THIS body backward by its share of the overlap
+        var overlap: float = SOFT_SEP_RADIUS - d
+        var push: Vector3 = -d_vec.normalized() * (overlap * SOFT_SEP_PUSH_FRAC)
+        var newp: Vector3 = my_pos + push
+        if town.has_method("keep_walkable"):
+            newp = town.call("keep_walkable", newp)
+        global_position = newp
+        my_pos = newp
+        moved_any = true
+    if not _sv214_collision_check_logged:
+        _sv214_collision_check_logged = true
+        print("[COLLISION-CHECK] soft-sep active role=", role, " moved=", moved_any,
+              " people=", people_arr.size())

@@ -230,7 +230,7 @@ func build(n: int) -> void:
     print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
     info = FloorGen.build(self, n, Vector3.ZERO)
     await get_tree().process_frame
-    _dress()
+    await _dress()
     await get_tree().process_frame
     # SV-176 e11: _people is itself a coroutine (yields between monster
     # packs), so build must await it. Without this await delve resumes
@@ -792,6 +792,7 @@ func _dress() -> void:
                 if c.x > -999:
                     # D88 audit: a 3.0 x 3.0 box, not a 1.9 disc (its corners stood outside the disc)
                     _place_box(DungeonParts.cell(3.0, 3.0, 2.8, i == 0), c, 1.55, 1.55, float(_rng.randi() % 4) * PI * 0.5)
+    await get_tree().process_frame  # FX-6 J: split the _dress stall across frames
     for spec in THEME_PROPS.get(theme, []):
         var c: Vector2i = take.call()
         if c.x <= -999:
@@ -815,6 +816,7 @@ func _dress() -> void:
             _place_solid(pn, c, float(spec[1]), float(_rng.randi() % 4) * PI * 0.5)
     # S61 / System 47: the batch pieces, each on its own open cell, each set on its own base
     var batch_n := 0
+    await get_tree().process_frame  # FX-6 J: split the _dress stall across frames
     for bp in THEME_BATCH.get(theme, []):
         var c: Vector2i = take.call()
         if c.x <= -999:
@@ -837,6 +839,7 @@ func _dress() -> void:
             (info["brazier_flames"] as Array).append(bz.position + DungeonParts.BRAZIER_FLAME)
     # wild-magic scarring deepens with depth: scar-glass breaks through the floor
     var scars := 0 if floor_no < 3 else mini((floor_no - 1) / 2, 5)
+    await get_tree().process_frame  # FX-6 J: split the _dress stall across frames
     for i in range(scars):
         var c: Vector2i = take.call()
         if c.x > -999:

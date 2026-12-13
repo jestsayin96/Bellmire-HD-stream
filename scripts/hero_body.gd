@@ -14,6 +14,12 @@ var _route_done: Callable
 ## refresh when the centroid has moved more than 15 m from this value, so
 ## heroes track the mob instead of a stale spot.
 var _last_muster_centroid := Vector3.ZERO
+## SV-208-C: fallback refresh timer. Forces a muster re-path every 2 s even
+## if nothing else triggers, so a hero stuck on a failed path recovers.
+var _muster_refresh_t := 0.0
+## SV-208-C: per-raid [MUSTER-CMD] dedup. Compared against raids
+## ._bits_summon_started_at so each new raid gets exactly one print per hero.
+var _last_muster_cmd_raid_at := -1.0
 
 func setup(r: Roster, uid: String) -> void:
     roster = r
@@ -140,10 +146,28 @@ func _physics_process(delta: float) -> void:
             var c: Vector3 = raids_node.call("_raider_centroid")
             if c != Vector3.ZERO:
                 var to_c := Vector3(c.x - global_position.x, 0.0, c.z - global_position.z)
+                # SV-208-C: broader pivot gate. SV-207 §H gated refresh on
+                # (errand != "muster") OR (centroid moved > 15 m). Live
+                # retest showed only 2 of 8 heroes bound to raiders - the
+                # 15 m threshold never fires for a stationary Jestiny, and
+                # heroes that got stuck in a failed path kept errand =
+                # "muster" with an empty route forever. New gate fires when
+                # the hero is > 30 m from the centroid AND any of:
+                #   * errand != "muster" (first pivot from work/scout/delve)
+                #   * _route.is_empty() (previous path finished or failed)
+                #   * centroid moved > 15 m (Jestiny or the host shifted)
+                #   * _muster_refresh_t <= 0 (fallback: force re-path every
+                #     2 s to recover from a stuck route)
                 var moved := _last_muster_centroid == Vector3.ZERO \
                         or Vector2(c.x - _last_muster_centroid.x, c.z - _last_muster_centroid.z).length() > 15.0
-                if to_c.length() > 30.0 and (errand != "muster" or moved):
+                _muster_refresh_t = maxf(0.0, _muster_refresh_t - delta)
+                var _needs_refresh := errand != "muster" \
+                        or _route.is_empty() \
+                        or moved \
+                        or _muster_refresh_t <= 0.0
+                if to_c.length() > 30.0 and _needs_refresh:
                     _last_muster_centroid = c
+                    _muster_refresh_t = 2.0
                     # SV-207-H: uid-seeded rng gives this hero a fixed slot
                     # around the centroid - -6..+6 m in both x and z, which
                     # makes a ~12 m square around the mob where 8 heroes fit
@@ -158,6 +182,18 @@ func _physics_process(delta: float) -> void:
                     var approach := c - to_c.normalized() * 10.0
                     var dest := approach + Vector3(offx, 0.0, offz)
                     dest.y = float(town.call("height_at", dest.x, dest.z))
+                    # SV-208-C: [MUSTER-CMD] instrumentation. Fires once per
+                    # hero per raid (keyed on _last_muster_cmd_raid_at) so
+                    # Mr E can confirm all 8 heroes receive the pivot. If
+                    # the log shows < 6 prints, this gate is still dark.
+                    var _raid_t := float(raids_node.get("_bits_summon_started_at"))
+                    if _last_muster_cmd_raid_at != _raid_t:
+                        _last_muster_cmd_raid_at = _raid_t
+                        print("[MUSTER-CMD] hero=", person_name,
+                                " uid=", user_id,
+                                " from=", errand,
+                                " to=(", "%.0f" % dest.x, ",", "%.0f" % dest.z, ")",
+                                " centroid_dist=", "%.0f" % to_c.length(), "m")
                     go(dest, "muster")
     var had := not _route.is_empty()
     super._physics_process(delta)

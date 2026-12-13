@@ -151,20 +151,18 @@ const NEW_TYPES := {
     ## she is not mis-sorted into undead/beast/fiend by anything that filters by family.
     ## SV-203-G: scale 4.0 -> 2.8, y_offset 0.44 -> 1.1 (first pass).
     ## SV-204-4b: scale 2.8, y_offset 2.6 (second pass - still clipping).
-    ## SV-205-A: scale 0.85, y_offset 1.71. Mr E picked 3.4 m final =
-    ## 2x the 1.7 m baseline hero. Math from the actual jestiny.glb AABB:
-    ##   native mesh height 0.898 m (feet local -0.438, crown +0.460)
-    ##   Monster normalises _body to h=4.0 => _body.scale = 4.0/0.898 = 4.455
-    ##   raids._spawn_jestiny then applies scale=0.85 on the Monster node
-    ##   final height = 0.898 * 4.455 * 0.85 = 3.40 m (target met)
-    ##   feet below Monster origin = 0.438 * 4.455 * 0.85 = 1.659 m
-    ##   y_offset = 1.659 + 0.05 hover = 1.71 (feet land at ground + 5 cm)
-    ## Head size (mesh proportions) is a separate SV-205-B Blender-side rig
-    ## rework, shipped in the next commit after Mr E visually confirms the
-    ## scale drop.
+    ## SV-205-A: scale 0.85, y_offset 1.71 (3.4 m target via mesh AABB math).
+    ## SV-206-B: Blender-bridge head rework shipped. 8,001 verts above neck
+    ## threshold z=0.14 were uniformly scaled 0.7x toward that pivot. New
+    ## native height 0.802 m (was 0.898; crown dropped from +0.460 to +0.364).
+    ## Backup copy at jestiny.glb.sv205_backup. Refit y_offset:
+    ##   _body.scale  = 4.0 / 0.802 = 4.988
+    ##   feet drop    = 0.438 * 4.988 * 0.85 = 1.857 m
+    ##   y_offset     = 1.857 + 0.05 hover = 1.91 (feet at ground + 5 cm)
+    ##   final height = 0.802 * 4.988 * 0.85 = 3.40 m (target still met)
     "jestiny":   {"name": "Jestiny", "path": PAN + "jestiny.glb", "anims": {}, "hp": 2.0, "atk": 1.5, "spd": 3.5, "h": 4.0,
                    "lift": 0.0, "family": "pantheon", "own_body": true,
-                   "scale": 0.85, "y_offset": 1.71,
+                   "scale": 0.85, "y_offset": 1.91,
                    "ways": {}, "homes": []},
     "scarrat":    {"name": "scar rat", "path": MON + "Rat.glb", "anims": A_RAT, "hp": 0.8, "atk": 0.9, "spd": 5.4, "h": 0.8, "lift": 0.0,
                    "family": "beast", "tint": Color(0.72, 0.88, 0.62), "glow": Color(0.20, 0.50, 0.12),

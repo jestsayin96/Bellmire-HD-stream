@@ -406,6 +406,15 @@ func _ready() -> void:
             Gear.strip_props(_mdl)
             Gear.dress_role(_mdl, gear_role if gear_role != "" else role, gear_seed)
             Gear.clothe(_mdl, gear_role if gear_role != "" else role, livery, rank)
+        # SV-206-D: mayo-material fallback for any surface that imported white
+        # and untextured. Role drives the family tint: bandits brown, guards /
+        # chief / lookouts scholar grey, everything else villager tan.
+        var _mayo_kind := "villager"
+        if role == "bandit":
+            _mayo_kind = "bandit"
+        elif role == "guard" or role == "chief":
+            _mayo_kind = "scholar"
+        Monster.apply_mayo_fallback(_mdl, _mayo_kind)
     var tag := Label3D.new()
     tag.text = person_name if notable_title == "" else "%s\n%s" % [person_name, notable_title]
     tag.font_size = 64
@@ -1092,6 +1101,21 @@ func _physics_process(delta: float) -> void:
             if wq != global_position:
                 global_position = town.call("keep_walkable", wq)
     _phys_n += 1
+    # SV-206-P: non-combatant townsfolk flee to the market square under a
+    # bits_summon raid instead of standing at the docks / fishing / hauling.
+    # Combat roles (guard, chief, Commander, bandit) stay on their posts; the
+    # rest route back toward the square once every ~90 ticks so we don't spam
+    # route recomputes. Hero bodies have their own SV-205-I RTB path.
+    if town != null and not (self is HeroBody) and visible and _phys_n % 90 == 0:
+        var _r = town.get("raids")
+        if _r != null and bool(_r.get("_bits_summon_active")) and role != "guard" \
+                and role != "chief" and role != "bandit" and notable_title != "Commander of the Guards":
+            var _mp: Vector3 = town.get("_market_pos")
+            if _mp != Vector3.ZERO and global_position.distance_to(_mp) > 20.0:
+                var _route_try: Array = town.call("route", global_position, _mp) if town.has_method("route") else []
+                if not _route_try.is_empty():
+                    _route = _route_try
+                    stay = false
     if lod == 1 and _anim and visible:
         _anim.advance(delta)            # D50: the 60-120 m band poses every tick (smooth)
     if lod > 0:

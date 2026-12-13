@@ -2748,6 +2748,12 @@ func _rebuild_pass(sure := false) -> void:
 ## raider within BOW_REACH. The bolt flies (ARROW_V m/s, a shallow arc) and the
 ## d20 is rolled when it lands, like the casters' spells.
 const BOW_REACH := 42.0
+# SV-206-L: tower lookouts use a widened reach during bits_summon. A 25-raider
+# Host spreads across ~180 m from the west gate to the square; the 42 m
+# ordinary-raid reach never caught them, which read as "the towers do
+# nothing" on live verify. _volley picks this value up when
+# _bits_summon_active is true.
+const BOW_REACH_BITS_SUMMON := 120.0
 const BOW_SWING := 2.4
 const BOW_ATK := 9.0
 const BOW_TO_HIT := 3
@@ -2770,7 +2776,9 @@ func _volley(delta: float) -> void:
             continue
         var me: Vector3 = (p as Node3D).global_position
         var best = null
-        var bd := BOW_REACH
+        # SV-206-L: widen the scan range while a bits_summon is live so the
+        # Host doesn't march past the towers unseen.
+        var bd := BOW_REACH_BITS_SUMMON if _bits_summon_active else BOW_REACH
         for r in raiders:
             var d := _flat((r["node"] as Node3D).global_position, me)
             if d < bd and d > 1.0:

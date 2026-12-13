@@ -819,6 +819,25 @@ func _ready() -> void:
     _spawn_animals()
     _spawn_garrison()
     _start_guild()
+    # SV-206-D: after everything is spawned, sweep buildings for pure-white
+    # untextured materials and apply the mayo fallback. Characters get their
+    # own fallback at construction time (monster.gd / townsfolk.gd).
+    call_deferred("_mayo_sweep_buildings")
+
+## SV-206-D: one-shot mayo-material sweep across every non-character direct
+## child of town. Runs once after _ready via call_deferred so any nested
+## instantiation under us has landed. Townsfolk / Monster / HeroBody / Cavalry
+## skipped - they handle their own at construction.
+func _mayo_sweep_buildings() -> void:
+    var swept := 0
+    for c in get_children():
+        if c is Townsfolk or c is Monster or c is HeroBody or c is Cavalry:
+            continue
+        if not (c is Node3D):
+            continue
+        Monster.apply_mayo_fallback(c, "building_wall")
+        swept += 1
+    print("[MAYO-SWEEP] scanned ", swept, " direct children for mayo materials")
 
 func _districts() -> Array:
     var d = Lore.districts()
@@ -982,6 +1001,19 @@ func _plots_from_roads() -> void:
         dir = dir.normalized()
         # FACADE at SETBACK from the road centre, so the centre sits further back
         var shapes: Array = DISTRICT_SHAPES.get(id, ["a"])
+        # SV-206-R: at town L1-L2, restrict the shape pool to a + b (the brown
+        # thatched cottages Mr E picked as canonical in Screenshot_190959). The
+        # taller / more decorative c + d variants (one of which Mr E rejected as
+        # "green leaf Tarzan house") are kept for L3+ when town starts to look
+        # exotic. economy.town_level may be null at _ready; default to L1.
+        var _tl := int(economy.town_level) if economy != null else 1
+        if _tl < 3:
+            var _filtered: Array = []
+            for s in shapes:
+                if String(s) == "a" or String(s) == "b":
+                    _filtered.append(s)
+            if not _filtered.is_empty():
+                shapes = _filtered
         var shape: String = String(shapes[rng.randi() % shapes.size()])
         var depth: float = float(HOUSES[shape]["depth"])
         var base := rp - dir * (SETBACK + depth * 0.5)
@@ -8237,6 +8269,10 @@ func _caravan() -> void:
     add_child(v)
     var w := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(start.x, start.y, start.z) - outw * -2.6, PI * 0.5, 0.8)
     v.cart = w
+    # SV-206-Q: load the arriving wagon with visible cargo. 2-3 crates / barrels
+    # on the bed. Despawned when the caravan starts its "out" phase so the
+    # return journey looks empty - traded goods stay in Bellmire.
+    _load_wagon_cargo(w, "supply")
     var stand := _market_pos + Vector3(randf_range(-4, 4), 0, randf_range(-4, 4))
     v._route = route(start, stand)
     v._linger = 99999.0
@@ -8277,6 +8313,9 @@ func _caravan_pass(delta: float) -> void:
                 c["t"] = float(c["t"]) - delta
                 if float(c["t"]) <= 0.0:
                     _settle_trade()
+                    # SV-206-Q: trade settled; the wagon is empty on the way out.
+                    if is_instance_valid(c["wagon"]):
+                        _unload_wagon_cargo(c["wagon"])
                     v._route = route(v.global_position, c["start"])
                     c["phase"] = "out"
             "out":
@@ -8285,6 +8324,53 @@ func _caravan_pass(delta: float) -> void:
                         (c["wagon"] as Node).queue_free()
                     v.queue_free()
                     _caravans.erase(c)
+
+## SV-206-Q: load visible cargo onto a wagon's bed. kind selects the look:
+##   supply   -> 2 wooden crates + 1 barrel (grocery run / weekly supply)
+##   trade    -> 2 chests + 1 crate   (exchange goods, trade caravan)
+##   festival -> banner cloth + barrel (gift caravan under cheer tier 3/4)
+## Reuses the existing /assets/props/ prop GLBs via _spawn_raw. The cargo is
+## kept in a group "wagon_cargo" on the wagon so _unload_wagon_cargo can find
+## and free it when the wagon heads out. Prop paths that fail to load leave
+## the bed empty with no crash.
+func _load_wagon_cargo(wagon: Node3D, kind: String) -> void:
+    if wagon == null or not is_instance_valid(wagon):
+        return
+    var picks: Array = []
+    match kind:
+        "supply":    picks = [["Crate_Wooden", Vector3(0.0, 0.42, 0.0), 0.7], \
+                              ["Crate_Wooden", Vector3(0.0, 0.42, 0.7), 0.7], \
+                              ["Barrel", Vector3(0.0, 0.42, -0.7), 0.7]]
+        "trade":     picks = [["Chest_Wood", Vector3(0.0, 0.42, 0.0), 0.65], \
+                              ["Chest_Wood", Vector3(0.0, 0.42, 0.7), 0.65], \
+                              ["Crate_Wooden", Vector3(0.0, 0.42, -0.7), 0.7]]
+        "festival":  picks = [["Barrel", Vector3(0.0, 0.42, 0.0), 0.75], \
+                              ["Banner_1", Vector3(0.0, 0.5, 0.6), 0.8]]
+        _:           picks = [["Crate_Wooden", Vector3(0.0, 0.42, 0.0), 0.7]]
+    var cargo_root := Node3D.new()
+    cargo_root.name = "wagon_cargo"
+    wagon.add_child(cargo_root)
+    for p in picks:
+        var nm: String = String(p[0])
+        var at: Vector3 = p[1]
+        var sc: float = float(p[2])
+        var path := MKPROPS + nm + ".gltf"
+        if not ResourceLoader.exists(path):
+            path = MKPROPS + nm + ".glb"
+        if not ResourceLoader.exists(path):
+            continue
+        var n: Node3D = (load(path) as PackedScene).instantiate()
+        n.position = at
+        n.scale = Vector3.ONE * sc
+        cargo_root.add_child(n)
+
+## SV-206-Q: strip the cargo pile off a wagon that is about to head out of town.
+func _unload_wagon_cargo(wagon: Node3D) -> void:
+    if wagon == null or not is_instance_valid(wagon):
+        return
+    var cr := wagon.get_node_or_null("wagon_cargo")
+    if cr != null and is_instance_valid(cr):
+        cr.queue_free()
 
 func _settle_trade() -> void:
     var spent := 0

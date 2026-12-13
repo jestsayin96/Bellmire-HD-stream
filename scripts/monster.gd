@@ -105,6 +105,11 @@ func _ready() -> void:
         _ap.seek(_rng.randf() * 1.5, true)
     if String(def.get("path", "")).contains("kaykit"):
         Gear.strip_props(_body)
+    # SV-206-D: apply mayo-fallback material after kaykit prop strip and before
+    # the def's own tint, so any surface that imported white/untextured gets a
+    # family-tinted StandardMaterial3D override. The def tint pass that follows
+    # still runs over everything (including the fallback).
+    Monster.apply_mayo_fallback(_body, String(def.get("family", "")))
     var tint: Color = def.get("tint", Color(1, 1, 1))
     var glow: Color = def.get("glow", Color(0, 0, 0))
     if tint != Color(1, 1, 1) or glow != Color(0, 0, 0):
@@ -153,6 +158,82 @@ func _local_bounds(top: Node3D) -> AABB:
             var gx := xf * (g as Node3D).transform if g is Node3D else xf
             st.append([g, gx])
     return box
+
+## SV-206-D: mayo-fallback material. Walk every MeshInstance3D under `root`
+## and apply a family-tinted StandardMaterial3D override to any surface whose
+## material has `albedo_texture == null` AND an albedo_color brighter than
+## ~0.9 (r,g,b). Fires for GLBs that imported without their materials
+## resolving - live verify saw townsfolk, bandits and some buildings ship as
+## pure-white "mayonnaise". Log once per unique MeshInstance3D node name.
+## `kind` picks the tint: bandit / scholar / villager / undead / pantheon /
+## fiend / beast / wyrm / building_wall / building_roof (free text). Sites
+## pass the character family or a building hint; unknown values fall back to
+## the tan villager colour.
+static var _mayo_logged := {}
+static func apply_mayo_fallback(root: Node, kind: String) -> void:
+    if root == null:
+        return
+    var tint: Color
+    match kind:
+        "bandit":        tint = Color(0.40, 0.25, 0.15)
+        "scholar":       tint = Color(0.50, 0.50, 0.55)
+        "villager":      tint = Color(0.75, 0.60, 0.40)
+        "undead":        tint = Color(0.60, 0.65, 0.50)
+        "the fallen":    tint = Color(0.60, 0.65, 0.50)
+        "fiend":         tint = Color(0.56, 0.30, 0.22)
+        "beast":         tint = Color(0.52, 0.42, 0.26)
+        "wyrm":          tint = Color(0.58, 0.44, 0.22)
+        "pantheon":      tint = Color(0.78, 0.22, 0.26)
+        "building_roof": tint = Color(0.45, 0.30, 0.20)
+        "building_wall": tint = Color(0.85, 0.75, 0.60)
+        _:               tint = Color(0.75, 0.60, 0.40)
+    var st: Array = [root]
+    while not st.is_empty():
+        var n: Node = st.pop_back()
+        var _is_mesh := n is MeshInstance3D and (n as MeshInstance3D).mesh != null
+        var _skip := false
+        if _is_mesh:
+            var _nm := String((n as MeshInstance3D).name)
+            for _bad in ["eq_", "Eye", "Lantern", "Light", "Glow", "Skeleton_", "Slime", \
+                        "Bat", "Sheep", "Cow", "Pig", "Chicken", "Rat", "Frog", "Snake", \
+                        "Wasp", "Spider"]:
+                if _nm.contains(_bad):
+                    _skip = true
+                    break
+        if _is_mesh and not _skip:
+            var mi: MeshInstance3D = n
+            var cnt := mi.mesh.get_surface_count()
+            for i in range(cnt):
+                var m: Material = mi.get_active_material(i)
+                var mayo := false
+                if m == null:
+                    mayo = true
+                elif m is StandardMaterial3D:
+                    var sm := m as StandardMaterial3D
+                    var c := sm.albedo_color
+                    # Skip emissive surfaces (eyes, lanterns, glow decals).
+                    # They're intentionally white + no texture, not import failures.
+                    if sm.emission_enabled:
+                        mayo = false
+                    else:
+                        mayo = sm.albedo_texture == null and c.r > 0.9 and c.g > 0.9 and c.b > 0.9
+                if mayo:
+                    var fb := StandardMaterial3D.new()
+                    fb.albedo_color = tint
+                    fb.roughness = 0.75
+                    # Walls and roofs get a slight triplanar tile to break up
+                    # the flat colour; characters stay flat so the family tint
+                    # reads clean.
+                    if kind == "building_wall" or kind == "building_roof":
+                        fb.uv1_triplanar = true
+                        fb.uv1_scale = Vector3(0.35, 0.35, 0.35)
+                    mi.set_surface_override_material(i, fb)
+                    var key := String(mi.name) + "|" + kind
+                    if not _mayo_logged.has(key):
+                        _mayo_logged[key] = true
+                        print("[FALLBACK] mayo-material applied to ", mi.name, " (", kind, ")")
+        for c in n.get_children():
+            st.append(c)
 
 ## SV-205-F: BFS walk for a Skeleton3D inside _body. Used to skip the UAL
 ## graft when the imported GLB has no armature (leech.glb and similar).

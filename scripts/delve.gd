@@ -1693,6 +1693,35 @@ const PURSE_SCALE := 4.0          # h 0.0584 m * 4 = 0.23 m: reads at the RTS ca
 var purses_dropped := 0
 var purses_taken := 0
 
+## FX-17 P1: every ordinary kill leaves a small visible coin pile where the body fell. It is a visual only
+## (the gold is already paid by the share rule), it lingers 10 s, then a delver "scoops" it with the coin chime.
+## FEED is batched: one line per 20 piles, never one per monster.
+var _drops_made := 0
+func _drop_visual(tgt: Monster) -> void:
+	if dun == null or not is_instance_valid(dun) or tgt == null or not is_instance_valid(tgt):
+		return
+	if tgt.has_meta("l29c_miniboss_purse") or dun.lord == tgt or not ResourceLoader.exists(PURSE_MODEL):
+		return
+	var ps = load(PURSE_MODEL)
+	if not (ps is PackedScene):
+		return
+	var pile: Node3D = (ps as PackedScene).instantiate()
+	pile.name = "KillDrop"
+	pile.scale = Vector3.ONE * PURSE_SCALE * 0.7
+	dun.add_child(pile)
+	var at := tgt.global_position
+	pile.global_position = Vector3(at.x, dun.global_position.y - 0.0003 * PURSE_SCALE, at.z)
+	_drops_made += 1
+	if _drops_made % 20 == 0:
+		_say("The party gathers %d scattered coin piles and trinkets." % _drops_made)
+	var tw := pile.create_tween()
+	tw.tween_interval(10.0)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(pile):
+			Sfx.play("coin", -10.0))
+	tw.tween_property(pile, "scale", Vector3.ZERO, 0.4)
+	tw.tween_callback(pile.queue_free)
+
 func _drop_purse(tgt: Monster, purse: int) -> bool:
 	if dun == null or not is_instance_valid(dun) or not ResourceLoader.exists(PURSE_MODEL):
 		return false
@@ -2170,6 +2199,7 @@ func _on_kill(tgt: Monster, by: Dictionary = {}) -> void:
 					roster.note_lord(String(m["uid"]))
 				else:
 					roster.note_miniboss(String(m["uid"]))
+	_drop_visual(tgt)
 	var ways: Dictionary = tgt.def.get("ways", {})
 	if ways.has("splits"):
 		var n := int(ways["splits"])

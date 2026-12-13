@@ -4221,3 +4221,41 @@ boot (expected - need event triggers).
 SV-213 directive filed, picks up next cycle.
 
 Wrap: claude/supervisor-dec13-0052-SV212-TIER2-FESTIVAL-BANNERS-SHIPPED.md
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-213 - 2026-12-13 01:20 CT)
+
+SV-213 shipped `laptop` HEAD 980a05d3b. FINAL Tier-3 polish cycle, 6 of 6
+sections, NO DEFERMENTS:
+
+  §A WEATHER VISUALS: _weather_state(kind, intensity) on town.gd -
+     CPUParticles3D for rain/snow/thunder + thunder-flash OmniLight3D +
+     thunder sfx reuse. daylight.set_weather() forwards into it. [WEATHER]
+     print on every state change.
+  §B RAID VICTORY DRESS: _raid_victory_dress() - "BELLMIRE STANDS" banner
+     6s hold, 3 firework cycles, arcade_fanfare_1.wav. Called from
+     _nonjestiny_raid_end(true).
+  §C RAID DEFEAT DRESS: _raid_defeat_dress() - "BELLMIRE FALLS" orange
+     banner 8s, _raid_panic(true), _raid_defeat_smoke(4), thunder_crack
+     rumble. Called from _nonjestiny_raid_end(false).
+  §D DUELIST FIX (SV-212 §F carryover): class-sensitive hat filter in
+     dress_cosmetics - skips caster-coded keys for non-casters + plain-cone
+     fallback for duelist/rogue/ranger/monk/bard. [DUELIST-TRACE] print
+     records every decision so audits are self-serve.
+  §E MUSIC BED (SV-212 §A carryover): _music_bed(path, fade) +
+     _music_bed_stop(fade) - minimal AudioStreamPlayer pair with Tween
+     crossfade, no autoload required. Hooked into start_festival(big) and
+     _end_festival. [MUSIC-BED] print.
+  §F CLEANUP: Twitch banners for hype_train.begin (incoming_raid orange),
+     poll.begin (follow blue), prediction.begin (subscribe gold) through
+     _set_twitch_banner.
+
+Headless --editor --quit is rc=0, 0 errors, every global class registered
+(Daylight, DungeonHD, Gear, HeroBody, Monster, Raids, Roster, TwitchEventSub).
+
+**THIS IS THE LAST SV CYCLE BEFORE LAUNCH RETEST.** Dec 14 target.
+Mr E on 48-hour revenue clock, 56 delve KINDs FROZEN.
+
+FINAL LAUNCH CHECKLIST walked below.
+
+Wrap: claude/supervisor-dec13-0120-SV213-TIER3-WEATHER-RAID-ENDINGS-SHIPPED.md

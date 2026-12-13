@@ -200,6 +200,7 @@ func build_payload() -> Dictionary:
         if town and town.has_node("Dropbag"):
             town.get_node("Dropbag").tick_for_snapshot()
         out["bags"] = bags_block(r)
+        out["death_bags"] = death_bags_block(r)
         var sheets: Array = []
         scan_heroes()
         var delv := _delvers()
@@ -329,10 +330,26 @@ static func bags_block(r: Roster, now := -1) -> Array:
         var age := t - int(bag.get("t", t))
         if age >= Roster.BAG_LIFE_S:
             continue
-        out.append({"name": clean_name(str(bag.get("name", "?"))), "floor": int(bag.get("floor", 0)),
+        out.append({"id": str(bag.get("id", "")), "owner": str(bag.get("owner", "")), "name": clean_name(str(bag.get("name", "?"))), "floor": int(bag.get("floor", 0)),
             "gold": int(bag.get("gold", 0)), "potions": int(bag.get("potions", 0)), "oil": int(bag.get("oil", 0)),
             "owner_left_s": maxi(0, Roster.BAG_OWNER_S - age), "left_s": maxi(0, Roster.BAG_LIFE_S - age),
             "open": age >= Roster.BAG_OWNER_S})
+        if out.size() >= BAGS_MAX:
+            break
+    return out
+
+## FX-17 #10: bags past the walk-over window that their owner may still reclaim with channel points
+## (hub: "Reclaim Loot (N channel points)"). Additive: `death_bags` in the snapshot payload.
+static func death_bags_block(r: Roster, now := -1) -> Array:
+    var t := now if now >= 0 else int(Time.get_unix_time_from_system())
+    var out: Array = []
+    for bag: Dictionary in r.bags:
+        if t >= int(bag.get("reclaim_until", 0)) or not r.reclaimable(bag, str(bag.get("owner", "")), t):
+            continue
+        out.append({"id": str(bag.get("id", "")), "owner_viewer_id": str(bag.get("owner", "")),
+            "hero_name": clean_name(str(bag.get("name", "?"))), "floor": int(bag.get("floor", 0)),
+            "contents": {"gold": int(bag.get("gold", 0)), "potions": int(bag.get("potions", 0)), "oil": int(bag.get("oil", 0))},
+            "expires_in_s": maxi(0, int(bag.get("reclaim_until", 0)) - t), "cost": Roster.RECLAIM_COST_POINTS})
         if out.size() >= BAGS_MAX:
             break
     return out

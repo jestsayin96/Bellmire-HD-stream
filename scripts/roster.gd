@@ -233,6 +233,10 @@ const DUR_BASE_LOSS := 8         # every death
 const DUR_PER_FLOOR := 3         # plus this per floor of depth
 const BAG_OWNER_S := 3600        # owner-only retrieval window
 const BAG_LIFE_S := 7200         # then anyone; gone after this
+## FX-17 #10: after the walk-over window closes, a fallen hero's bag stays RECLAIMABLE by its owner
+## for this long (channel-point reclaim from the hub). TODO Mr E: tune the window and the price.
+const RECLAIM_WINDOW_SECONDS := 7 * 24 * 3600
+const RECLAIM_COST_POINTS := 500
 var rng := RandomNumberGenerator.new()
 
 signal changed(user_id: String)
@@ -1204,6 +1208,9 @@ func drop_bag(user_id: String, floor_no: int) -> Dictionary:
     var bag := {"owner": user_id, "name": String(h["name"]), "floor": floor_no,
         "gold": int(h.get("gold", 0)), "potions": int(h.get("potions", 0)),
         "oil": int(h.get("oil", 0)), "t": int(Time.get_unix_time_from_system())}
+    bag["id"] = "%d-%s-%d" % [int(bag["t"]), user_id, floor_no]
+    bag["reclaim_until"] = int(bag["t"]) + RECLAIM_WINDOW_SECONDS
+    print("[DEATH-BAG] hero=%s owner=%s instance=floor%d contents=%dg/%dp/%do reclaim_until=%d" % [h["name"], user_id, floor_no, int(bag["gold"]), int(bag["potions"]), int(bag["oil"]), int(bag["reclaim_until"])])
     h["gold"] = 0
     h["potions"] = 0
     h["oil"] = 0
@@ -1232,6 +1239,8 @@ func take_bags(who: String, floor_no: int, now := -1) -> Dictionary:
     for bag: Dictionary in bags:
         var st := bag_state(bag, who, now)
         if st == "gone":
+            if reclaimable(bag, who, now):
+                keep.append(bag)    # FX-17: no body on the floor, but the owner may still reclaim it
             continue
         if int(bag["floor"]) == floor_no and not h.is_empty() and st in ["owner", "anyone"]:
             for k in ["gold", "potions", "oil"]:
@@ -1244,6 +1253,33 @@ func take_bags(who: String, floor_no: int, now := -1) -> Dictionary:
     if int(got["bags"]) > 0:
         changed.emit(who)
     return got
+
+## FX-17 #10: is `bag` still the owner's to reclaim (worth something, inside the reclaim window)?
+func reclaimable(bag: Dictionary, who: String, now := -1) -> bool:
+    var t := now if now >= 0 else int(Time.get_unix_time_from_system())
+    if String(bag.get("owner", "")) != who or t >= int(bag.get("reclaim_until", 0)):
+        return false
+    return int(bag.get("gold", 0)) > 0 or int(bag.get("potions", 0)) > 0 or int(bag.get("oil", 0)) > 0
+
+## FX-17 #10: the owner reclaims a dropped bag (the hub has taken the channel points). The contents
+## are delivered straight back to the hero - the orphan-delivery path of the spec, which is also the
+## fallback when the instance is gone. First call wins; returns the contents or {} if refused.
+func reclaim_bag(who: String, bag_id: String, now := -1) -> Dictionary:
+    var h := get_hero(who)
+    if h.is_empty():
+        return {}
+    for i in bags.size():
+        var bag: Dictionary = bags[i]
+        if String(bag.get("id", "")) != bag_id or not reclaimable(bag, who, now):
+            continue
+        for k in ["gold", "potions", "oil"]:
+            h[k] = int(h.get(k, 0)) + int(bag.get(k, 0))
+        bags.remove_at(i)
+        print("[DEATH-BAG-RECLAIMED] hero=%s bag=%s" % [h["name"], bag_id])
+        print("[DEATH-BAG-ORPHAN-DELIVERY] hero=%s bag=%s" % [h["name"], bag_id])
+        changed.emit(who)
+        return bag
+    return {}
 
 ## S161: delves finished, for the grace period (first 3 delves wear no gear).
 func note_delve_done(user_id: String) -> void:

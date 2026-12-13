@@ -96,7 +96,10 @@ func _ready() -> void:
         if c is Label3D and c != _shout:
             var lb: Label3D = c
             lb.visibility_range_end = 0.0
-            lb.visible = true
+            # FX-3 (Mr E): viewer heroes get NO floating nameplate - the DIRECTOR/BITS/SUBS/POINTS
+            # panes say who is being watched. The node stays (eq_title follows it, the layout pass
+            # skips hidden labels); KEY_N (Townsfolk.show_names) still forces them on for dev.
+            lb.visible = Townsfolk.show_names
             lb.modulate = Color(1.0, 0.84, 0.35)
             lb.outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
             lb.outline_size = 18

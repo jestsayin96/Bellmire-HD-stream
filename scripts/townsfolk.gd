@@ -1122,7 +1122,11 @@ func _physics_process(delta: float) -> void:
 	# SOFT_SEP_RADIUS and visible, apply a horizontal nudge of 1/3 the
 	# overlap. Camera-distance gated so it runs only in the near band
 	# (lod == 0 or 1) where overlaps actually read on screen.
-	if visible and not _dead_body and lod <= 1 and (_phys_n + (get_instance_id() & 3)) % SOFT_SEP_EVERY == 0 and town != null:
+	# FX-3: only pure idlers get separated. A body that is routing or posted (stay) was being
+	# shoved every pass inside crowds and fighting its own route (watchdog re-routes, nobody leaving
+	# the square). Walkers still push idlers off THEIR path because the idler runs the pass.
+	if visible and not _dead_body and lod <= 1 and not stay and _route.is_empty() and not inside \
+			and (_phys_n + (get_instance_id() & 3)) % SOFT_SEP_EVERY == 0 and town != null:
 		_soft_separation_pass()
 	# SV-206-P: non-combatant townsfolk flee to the market square under a
 	# bits_summon raid instead of standing at the docks / fishing / hauling.
@@ -2118,6 +2122,18 @@ const SOFT_SEP_RADIUS := 0.9           # anyone closer gets nudged apart
 const SOFT_SEP_PUSH_FRAC := 0.5        # share of the overlap pushed per pass
 const _SOFT_SEP_R2 := SOFT_SEP_RADIUS * SOFT_SEP_RADIUS
 var _sv214_collision_check_logged := false
+## FX-3: window counters for [COLLISION-SUMMARY] (printed every 15 s by Town._fx_diag)
+static var _SEP_OVERLAPS_SEEN := 0
+static var _SEP_PUSHES_APPLIED := 0
+static var _SEP_PUSHES_BLOCKED := 0
+var _sep_moved_this_tick := false
+
+static func print_collision_summary() -> void:
+	print("[COLLISION-SUMMARY] overlaps_seen=", _SEP_OVERLAPS_SEEN, " pushes_applied=", _SEP_PUSHES_APPLIED,
+		" pushes_blocked=", _SEP_PUSHES_BLOCKED, " window=15s")
+	_SEP_OVERLAPS_SEEN = 0
+	_SEP_PUSHES_APPLIED = 0
+	_SEP_PUSHES_BLOCKED = 0
 
 func _soft_separation_pass() -> void:
 	if town == null:
@@ -2152,12 +2168,14 @@ func _soft_separation_pass() -> void:
 		var overlap: float = SOFT_SEP_RADIUS - d
 		var push: Vector3 = -d_vec.normalized() * (overlap * SOFT_SEP_PUSH_FRAC)
 		var newp: Vector3 = my_pos + push
+		_SEP_OVERLAPS_SEEN += 1
 		if town.has_method("keep_walkable"):
 			newp = town.call("keep_walkable", newp)
+		if newp.distance_to(my_pos) < 0.001:
+			_SEP_PUSHES_BLOCKED += 1          # keep_walkable put it straight back
+			continue
+		_SEP_PUSHES_APPLIED += 1
 		global_position = newp
 		my_pos = newp
 		moved_any = true
-	if not _sv214_collision_check_logged and moved_any:
-		_sv214_collision_check_logged = true
-		print("[COLLISION-CHECK] soft-sep active role=", role, " moved=", moved_any,
-			  " people=", people_arr.size())
+	_sep_moved_this_tick = moved_any

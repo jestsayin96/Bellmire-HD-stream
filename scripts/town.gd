@@ -7827,12 +7827,46 @@ class _TownSettler extends Node:
     func _physics_process(_dt: float) -> void:
         if t.settle_on:
             t._town_settle()
+        t._fx_diag()
     # and once more at the END of the drawn frame: a raid moves its defenders and the folk it
     # sends running in _process, after the physics settle (a chief and a fleeing priest 3 cm
     # into each other, 17 frames of a 20-minute soak)
     func _process(_dt: float) -> void:
         if t.settle_on:
             t._town_settle()
+
+## FX-3 diagnostics, real-time (Engine.time_scale does not stretch them): [AUTONOMY] every
+## 10 s says whether routines are firing (n_idle > 50 sustained = they are not; < 10 = they are,
+## so 'nobody moves' would be a camera/render matter), [COLLISION-SUMMARY] every 15 s.
+var _fx_auto_ms := 0
+var _fx_coll_ms := 0
+
+func _fx_diag() -> void:
+    var now := Time.get_ticks_msec()
+    if _fx_auto_ms == 0:
+        _fx_auto_ms = now
+        _fx_coll_ms = now
+        return
+    if now - _fx_auto_ms >= 10000:
+        _fx_auto_ms = now
+        var n_routing := 0
+        var n_staying := 0
+        var n_idle := 0
+        var n_total := 0
+        for o in people:
+            if not is_instance_valid(o):
+                continue
+            n_total += 1
+            if o.stay:
+                n_staying += 1
+            elif not o._route.is_empty():
+                n_routing += 1
+            elif o.visible and not o.inside:
+                n_idle += 1
+        print("[AUTONOMY] n_routing=", n_routing, " n_staying=", n_staying, " n_idle=", n_idle, " n_total=", n_total)
+    if now - _fx_coll_ms >= 15000:
+        _fx_coll_ms = now
+        Townsfolk.print_collision_summary()
 
 func _settle_bodies(pinned: Dictionary) -> Array:
     var out: Array = []

@@ -324,6 +324,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_following = false
 				_select(null)
 			KEY_N: _toggle_names()
+			KEY_J: _dump_mesh_color()
 			KEY_ENTER, KEY_KP_ENTER:
 				_chat.visible = true
 				_chat.text = "!"
@@ -625,10 +626,48 @@ func _fill_frame() -> void:
 
 ## N: every name in the valley on or off (townsfolk names are off by default
 ## so the square does not drown in text)
+## FX-3 diagnostic (KEY_J): click a unit, press J, and the console lists every mesh surface's
+## albedo colour / texture / sampled texture centre so a 'mayo'-looking character can be judged
+## against the fallback detector's inputs instead of guessed at.
+func _dump_mesh_color() -> void:
+	if selected == null or not is_instance_valid(selected):
+		_say_local("J: select a unit first.")
+		return
+	var role := String(selected.get("role")) if selected.get("role") != null else "?"
+	var n_out := 0
+	for mi in selected.find_children("*", "MeshInstance3D", true, false):
+		var m3 := mi as MeshInstance3D
+		if m3.mesh == null:
+			continue
+		for i in range(m3.mesh.get_surface_count()):
+			var mat: Material = m3.get_active_material(i)
+			var col := "n/a"
+			var tex_s := "null"
+			var cen := "n/a"
+			if mat is StandardMaterial3D:
+				var sm := mat as StandardMaterial3D
+				col = str(sm.albedo_color)
+				if sm.albedo_texture != null:
+					tex_s = sm.albedo_texture.resource_path if sm.albedo_texture.resource_path != "" else "<embedded>"
+					var img: Image = sm.albedo_texture.get_image() if sm.albedo_texture.has_method("get_image") else null
+					if img != null and img.get_width() > 0:
+						if img.is_compressed():
+							img.decompress()
+						if not img.is_compressed():
+							cen = str(img.get_pixel(img.get_width() / 2, img.get_height() / 2))
+			print("[MESH-COLOR] mi=", m3.name, " role=", role, " family=", selected.get_class(),
+				" albedo_color=", col, " albedo_tex=", tex_s, " tex_centre=", cen)
+			n_out += 1
+	_say_local("J: dumped %d surfaces to the console." % n_out)
+
 func _toggle_names() -> void:
 	Townsfolk.show_names = not Townsfolk.show_names
 	for n in town.find_children("*", "Townsfolk", true, false):
 		if n is HeroBody:
+			# FX-3: viewer-hero names are off by default; N shows them for dev inspection
+			for hc in (n as Node).get_children():
+				if hc is Label3D and hc != (n as Townsfolk)._shout:
+					(hc as Label3D).visible = Townsfolk.show_names
 			continue
 		for c in (n as Node).get_children():
 			if c is Label3D and c != (n as Townsfolk)._shout:

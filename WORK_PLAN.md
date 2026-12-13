@@ -4194,3 +4194,30 @@ Audits in project:
 SV-212 + SV-213 directives already filed, queue on this slot.
 
 Wrap: claude/supervisor-dec13-0045-SV211-TIER1-CLOSE-EVERYTHING-SHIPPED.md
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-212 - 2026-12-13 00:52 CT)
+
+SV-212 shipped `laptop` HEAD. Tier-2 close-everything, 5 of 5
+sections:
+
+  §A festival upgrade: fireworks (3-5 bursts) + confetti (18-30s) +
+     banner + forge-boost + fanfare, via _festival_dress_upgrade().
+  §B non-Jestiny raid: _nonjestiny_raid_start/end with ambience
+     reuse + orange banner.
+  §C Twitch banners: _set_twitch_banner(text, kind, dur) helper
+     wired to 4 handlers (sub/gift/follow/raid).
+  §D night lanterns: daylight.gd edge-detects nightness >= 0.5 +
+     town._town_lantern_state walks & pulses Lantern* meshes.
+  §E promotion burst: town._promotion_burst(hero) with particles +
+     scale pulse + "RANK UP" label, called from roster.rank_now
+     branch.
+
+Headless --quit-after 60 is rc=0, 0 errors, 0 warnings.
+SV-211 markers stable ([WAGON-CARGO] x8, [BUILDING-PART] x3,
+[FALLBACK] x6, [MAYO-POST-SPAWN] x2). SV-212 markers quiet at
+boot (expected - need event triggers).
+
+SV-213 directive filed, picks up next cycle.
+
+Wrap: claude/supervisor-dec13-0052-SV212-TIER2-FESTIVAL-BANNERS-SHIPPED.md

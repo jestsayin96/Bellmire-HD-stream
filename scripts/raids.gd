@@ -192,6 +192,9 @@ const MIN_RAID_DURATION := 600.0             # 10 minutes of real fight (normal 
 # forcing a 10-min floor on a cleared field leads to idle reinforcements cycling
 # nothing useful. Normal raids keep the 10-min floor; bits_summon uses this.
 const MIN_RAID_DURATION_BITS_SUMMON := 300.0
+## FX-17 #8: the host-summon is a long fight (10-15 real min). If the host still stands when this runs out it
+## ESCAPES and the town pays: a number of buildings burn (tier-scaled), then the usual loss path runs.
+const HOST_SUMMON_TIMER := 720.0
 const BITS_SUMMON_REINFORCE_FLOOR := 10      # if raiders drop below this, send another wave
 const BITS_SUMMON_REINFORCE_GAP := 25.0      # min seconds between reinforcement waves
 var _bits_summon_active := false
@@ -456,6 +459,22 @@ func _raid_expire() -> void:
 			parts.append("%d %s" % [int(take), String(k)])
 	print("[RAID-EXPIRE] looted gold=", g, " goods=", parts, " frac=", frac)
 	_say("Time runs out. The raiders strip the town of %d gold%s and vanish." % [g, (", " + ", ".join(parts)) if not parts.is_empty() else ""])
+	_vanish_raiders()
+
+func _host_escape() -> void:
+	var n := clampi(2 + _level() / 2, 2, 6)
+	print("[HOST-ESCAPE] timer=", HOST_SUMMON_TIMER, " buildings_burned=", n, " level=", _level())
+	_say("The host slips the town's grasp and torches Bellmire as it goes.")
+	for i in n:
+		_wreck_a_building(true)
+	_vanish_raiders()
+	on_jestiny_loss()
+
+## FX-17: raiders that leave by timer disappear (nodes freed), not just dropped from the list.
+func _vanish_raiders() -> void:
+	for r in raiders:
+		if r is Dictionary and is_instance_valid(r.get("node")):
+			(r["node"] as Node).queue_free()
 	raiders.clear()
 
 func raid(source := "") -> void:
@@ -1085,6 +1104,9 @@ func _process(delta: float) -> void:
 	# FX-17: timer expiry (normal raids; the host-summon keeps its own, longer clock)
 	if not _bits_summon_active and not raiders.is_empty() and _clock - _raid_t0 > RAID_TIMER:
 		_raid_expire()
+	if _bits_summon_active and not raiders.is_empty() and _clock - _bits_summon_started_at > HOST_SUMMON_TIMER:
+		_host_escape()
+		return
 	# SV-190-D: trickle reinforcements while the 10-min floor is active and the
 	# host has thinned. Cooldown prevents spam; the big top-up fires from the
 	# raiders.is_empty branch above when the host is fully cleared.

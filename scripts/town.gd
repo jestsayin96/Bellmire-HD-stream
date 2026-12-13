@@ -1339,6 +1339,14 @@ func _load_materials() -> void:
         var d := base.duplicate() as StandardMaterial3D
         d.albedo_color = LIVERY_TINT.get(lv, Color.WHITE)
         _roof[lv] = d
+    # FX-2: house glbs ship their Thatch_N/Thatch_S roof meshes on MI_Grass, so
+    # every cottage wore a lawn on its roof. One shared flat straw-brown material
+    # (no grass texture) replaces it in _dress().
+    _thatch_mat = StandardMaterial3D.new()
+    _thatch_mat.albedo_color = Color(0.62, 0.48, 0.28)
+    _thatch_mat.roughness = 0.95
+
+var _thatch_mat: StandardMaterial3D = null
 
 ## Swap the glb's textureless materials for the project's shared ones, by name.
 ## glTF keeps material names, so MI_Brick in Blender arrives as MI_Brick here.
@@ -1352,7 +1360,15 @@ func _dress(node: Node, livery: String) -> void:
                 continue
             var parts: PackedStringArray = String(m.resource_name).split(".")
             var key: String = parts[0] if parts.size() > 0 else ""
-            if key == "MI_RoundTiles" and _roof.has(livery):
+            var _mlow := String(mi.name).to_lower()
+            if key == "MI_Grass" and _thatch_mat != null \
+                    and (_mlow.contains("thatch") or _mlow.contains("roof") or _mlow.contains("shingle")):
+                mi.set_surface_override_material(i, _thatch_mat)
+            elif key != "MI_RoundTiles" and _roof.has(livery) and _mat.has(key) == false \
+                    and (_mlow.contains("roof") or _mlow.contains("shingle")):
+                # FX-2: roof-named mesh on an unknown material -> livery roof, never raw glb colour
+                mi.set_surface_override_material(i, _roof[livery])
+            elif key == "MI_RoundTiles" and _roof.has(livery):
                 mi.set_surface_override_material(i, _roof[livery])
             elif _mat.has(key):
                 mi.set_surface_override_material(i, _mat[key])

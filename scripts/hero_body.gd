@@ -86,7 +86,7 @@ func _ready() -> void:
                 lb.position.y = 2.7
                 var hh := roster.get_hero(user_id)
                 var hh_cls := String(hh.get("class", "")).capitalize()
-                lb.text = person_name if hh_cls == "" else "%s the %s" % [person_name, hh_cls]
+                lb.text = clamp_name(person_name) if hh_cls == "" else "%s the %s" % [clamp_name(person_name), hh_cls]
         return
     # viewers' heroes are what the stream watches: a BOLD gold name always shown,
     # their class under it, and a soft ring of light at their feet.
@@ -105,7 +105,7 @@ func _ready() -> void:
             lb.position.y = 2.7
             var h := roster.get_hero(user_id)
             var h_cls := String(h.get("class", "")).capitalize()
-            lb.text = person_name if h_cls == "" else "%s the %s" % [person_name, h_cls]
+            lb.text = clamp_name(person_name) if h_cls == "" else "%s the %s" % [clamp_name(person_name), h_cls]
     var ring := MeshInstance3D.new()
     var tm := TorusMesh.new()
     tm.inner_radius = 0.55
@@ -318,7 +318,7 @@ func compact(on: bool) -> void:
             # SV-210-E: one-line "X the Y" to match _ready. In compact mode
             # (dungeon) the name alone is enough.
             var _cls := String(hh.get("class", "")).capitalize() if not hh.is_empty() else ""
-            lb.text = person_name if on or _cls == "" else "%s the %s" % [person_name, _cls]
+            lb.text = clamp_name(person_name) if on or _cls == "" else "%s the %s" % [clamp_name(person_name), _cls]
 
 ## ---- crowding: when a party bunches up the Name/Class pairs piled into one
 ## unreadable block. In a crowd each hero shows just their name, lifted by
@@ -366,10 +366,20 @@ func _process(delta: float) -> void:
             # SV-210-E: single-line "X the Y" format when not crowded
             # (matches _ready + compact()).
             var _cls2 := String(h.get("class", "")).capitalize() if not h.is_empty() else ""
-            var want := person_name if (crowded or _compact or _cls2 == "") else "%s the %s" % [person_name, _cls2]
+            var want := clamp_name(person_name) if (crowded or _compact or _cls2 == "") else "%s the %s" % [clamp_name(person_name), _cls2]
             if lb.text != want:
                 lb.text = want
     _crowded = crowded
+
+## FX-2: viewer display names are unbounded (a 40-char repeated-katakana name and
+## a 60-char Mozart name spanned half the screen). Nameplates show at most
+## NAME_MAX characters with an ellipsis; the full name stays in person_name for
+## the unit frame / roster.
+const NAME_MAX := 18
+static func clamp_name(s: String) -> String:
+    if s.length() <= NAME_MAX:
+        return s
+    return s.substr(0, NAME_MAX - 1) + "…"
 
 func _name_label() -> Label3D:
     for c in get_children():

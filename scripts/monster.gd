@@ -215,6 +215,12 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
         var _skip := false
         if _is_mesh:
             var _nm := String((n as MeshInstance3D).name)
+            # FX-2: the log showed a lowercase 'lantern' getting mayo'd (the list below is
+            # case-sensitive). Only lantern/glow are matched case-insensitively - lower-casing
+            # short entries like "rat"/"cow"/"bat" would swallow Pirate/Cowl/Combat meshes.
+            var _nm_skip := _nm.to_lower()
+            if _nm_skip.contains("lantern") or _nm_skip.contains("glow"):
+                _skip = true
             for _bad in ["eq_", "Eye", "Lantern", "Light", "Glow", "Skeleton_", "Slime", \
                         "Bat", "Sheep", "Cow", "Pig", "Chicken", "Rat", "Frog", "Snake", \
                         "Wasp", "Spider"]:
@@ -245,8 +251,8 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         _gray_hit = _is_character_kind \
                                 and sm.albedo_texture == null \
                                 and c.r >= 0.30 and c.r <= 0.90 \
-                                and absf(c.r - c.g) < 0.08 \
-                                and absf(c.g - c.b) < 0.08
+                                and absf(c.r - c.g) < 0.03 \
+                                and absf(c.g - c.b) < 0.03  # FX-2: truly flat grey only; pale skin (r-g~0.07) no longer trips
                         # SV-214-D: BROADENED building detection. SV-211 only
                         # checked meshes whose NAME contained roof/shingle/etc,
                         # so green roofs with generic mesh names slipped past.

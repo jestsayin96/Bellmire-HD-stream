@@ -548,8 +548,8 @@ func _sub_list() -> Array:
         # fire several times per hour and spam the chat. begin + end only.
         # Failed subs are logged by subscribe_all; handlers below are no-ops without them.
         ["channel.raid", "1", {"to_broadcaster_user_id": broadcaster_id}],
-        ["channel.hype_train.begin", "1", b],
-        ["channel.hype_train.end", "1", b],
+        ["channel.hype_train.begin", "2", b],   # FX-2: v1 is gone; Twitch documents v2 only (scope channel:read:hype_train)
+        ["channel.hype_train.end", "2", b],
         ["channel.poll.begin", "1", b],
         ["channel.poll.end", "1", b],
         ["channel.prediction.begin", "1", b],
@@ -558,22 +558,51 @@ func _sub_list() -> Array:
         ["channel.goal.end", "1", b],
     ]
 
+## FX-2: optional subs that need extra OAuth scopes (channel:read:predictions /
+## channel:read:goals). A 403 is remembered in user:// so we stop re-trying them
+## every boot; delete the file after re-authorising with those scopes.
+const OPTIONAL_SKIP_PATH := "user://eventsub_optional_skip.json"
+
+func _optional_skip_load() -> Array:
+    if not FileAccess.file_exists(OPTIONAL_SKIP_PATH):
+        return []
+    var f := FileAccess.open(OPTIONAL_SKIP_PATH, FileAccess.READ)
+    if f == null:
+        return []
+    var j = JSON.parse_string(f.get_as_text())
+    return j if typeof(j) == TYPE_ARRAY else []
+
+func _optional_skip_save(a: Array) -> void:
+    var f := FileAccess.open(OPTIONAL_SKIP_PATH, FileAccess.WRITE)
+    if f != null:
+        f.store_string(JSON.stringify(a))
+
 func subscribe_all() -> void:
     subs_ok.clear()
     subs_failed.clear()
     var sid := session_id
+    var _skip: Array = _optional_skip_load()
+    var _skipped: Array = []
     for s in _sub_list():
         if session_id != sid:
             return                       # the socket went away mid-way; the new welcome redoes it
+        if _skip.has(s[0]):
+            _skipped.append(s[0])
+            continue
         var r := await _helix("broadcaster", HTTPClient.METHOD_POST, "/eventsub/subscriptions",
                 {"type": s[0], "version": s[1], "condition": s[2],
                  "transport": {"method": "websocket", "session_id": sid}})
         if int(r["code"]) == 202 or int(r["code"]) == 409:
             subs_ok.append(s[0])
+        elif int(r["code"]) == 403 and (String(s[0]).begins_with("channel.prediction") or String(s[0]).begins_with("channel.goal")):
+            _skip.append(s[0])
+            _skipped.append(s[0])
+            _optional_skip_save(_skip)
         else:
             subs_failed.append("%s %d %s" % [s[0], int(r["code"]), _err_text(r)])
-    _say_log("TWITCH_EVENTSUB subscribed %d of %d%s" % [subs_ok.size(), _sub_list().size(),
-            "" if subs_failed.is_empty() else " - failed: " + ", ".join(subs_failed)])
+    _say_log("TWITCH_EVENTSUB subscribed %d of %d%s%s" % [subs_ok.size(), _sub_list().size(),
+            "" if subs_failed.is_empty() else " - failed: " + ", ".join(subs_failed),
+            "" if _skipped.is_empty() else " - optional, needs extra scopes (not retried): " + ", ".join(_skipped)])
 
 # ---------------------------------------------------------------- channel subscribers
 ## L35: fetch the real subscriber list from the Helix API so the subs pane has

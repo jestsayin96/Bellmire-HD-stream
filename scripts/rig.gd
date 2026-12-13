@@ -199,6 +199,14 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
         sc = clampf(vn / float(GAIT_MPS[want]), 0.7, 1.5)
     ap.speed_scale = lerpf(ap.speed_scale, sc, minf(delta * 8.0, 1.0))
 
+## FX-2: per-request substitutes, tried in order, for clips some rigs (Worker_Male,
+## Barbarian, ...) don't ship. Falls to the rig's idle only if none exist.
+const SUBSTITUTES := {
+    "Interact": ["Use_Item", "PickUp", "Cheer"],
+    "Idle_B": ["Idle", "Unarmed_Idle"],
+    "2H_Melee_Attack_Chop": ["2H_Melee_Attack_Slice", "1H_Melee_Attack_Chop", "1H_Melee_Attack_Slice_Horizontal", "Use_Item", "PickUp"],
+}
+
 static func play(ap: AnimationPlayer, nm: String, blend := 0.15) -> void:
     if ap == null:
         return
@@ -228,6 +236,13 @@ static func play(ap: AnimationPlayer, nm: String, blend := 0.15) -> void:
             ap.speed_scale = 1.0
     elif gait and ap.speed_scale != 1.0:
         ap.speed_scale = 1.0
+    if not ap.has_animation(nm) and fallback and SUBSTITUTES.has(nm):
+        # FX-2: before collapsing to idle, try a real clip that does the same job on
+        # this rig (never invented - only clips the AnimationPlayer actually has).
+        for alt in SUBSTITUTES[nm]:
+            if ap.has_animation(alt):
+                nm = alt
+                break
     if not ap.has_animation(nm):
         if not fallback:
             return

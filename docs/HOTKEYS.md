@@ -23,7 +23,9 @@ Camera and selection keys act on the **DIRECTOR pane only**. BITS / SUBS / CHANN
 | `[` / `]` | Slower / faster (1x 2x 4x 8x) |
 | Enter | Type a chat command as yourself (local only) |
 | **V** | Director: the camera runs itself (stream mode) |
-| F9 / F10 / F11 | Debug and interface toggles (F10 hides the whole interface) |
+| F9 | Hero titles: all heroes, or only the one in view |
+| F10 | Hide / show the whole interface |
+| F11 | Interface scale 100 / 125 / 150% |
 | H | Show / hide the on-screen help |
 
 ## Not built yet (requested)

@@ -317,6 +317,37 @@ func _helix(who: String, method: int, path: String, body: Variant = null) -> Dic
         return r
     return {"code": 0, "json": null}
 
+# ---------------------------------------------------------------- stream status (FX-6 D)
+# stream.online / stream.offline set these; a /streams probe at start-up (and every 5 min as a safety net)
+# covers a game launched mid-stream or a missed event. snapshot_pub.gd publishes them as payload["stream"].
+var stream_live := false
+var stream_started_at := ""
+var stream_title := ""
+var stream_game := ""
+var _stream_t := 15.0
+
+func _tick_stream(delta: float) -> void:
+    _stream_t -= delta
+    if _stream_t > 0.0:
+        return
+    _stream_t = 300.0
+    if _token_dead["broadcaster"] or String(tokens["broadcaster"].get("access_token", "")) == "":
+        _stream_t = 30.0
+        return
+    var r := await _helix("broadcaster", HTTPClient.METHOD_GET, "/streams?user_id=" + broadcaster_id)
+    if int(r["code"]) != 200 or typeof(r["json"]) != TYPE_DICTIONARY:
+        return
+    var data: Array = (r["json"] as Dictionary).get("data", [])
+    if data.is_empty():
+        stream_live = false
+        stream_started_at = ""
+    else:
+        var d: Dictionary = data[0]
+        stream_live = String(d.get("type", "")) == "live"
+        stream_started_at = String(d.get("started_at", ""))
+        stream_title = String(d.get("title", "")).substr(0, 140)
+        stream_game = String(d.get("game_name", "")).substr(0, 60)
+
 # ---------------------------------------------------------------- avatars (FX-6 B)
 # Each enlisted hero's Twitch profile picture is looked up ONCE (then re-checked weekly) with the bot token
 # via Helix /users, stored on the hero as profile_image_url, and published by snapshot_pub.gd. Only
@@ -525,6 +556,7 @@ func _process(delta: float) -> void:
     _tick_tokens(delta)
     _tick_chat(delta)
     _tick_avatars(delta)                        # FX-6 B
+    _tick_stream(delta)                         # FX-6 D
     _tick_subs_refresh(delta)
     if _token_dead["broadcaster"] or not _opened:
         return
@@ -624,6 +656,8 @@ func _sub_list() -> Array:
         # fire several times per hour and spam the chat. begin + end only.
         # Failed subs are logged by subscribe_all; handlers below are no-ops without them.
         ["channel.raid", "1", {"to_broadcaster_user_id": broadcaster_id}],
+        ["stream.online", "1", b],     # FX-6 D: no scope needed; drives the hub's LIVE / OFFLINE chip
+        ["stream.offline", "1", b],
         ["channel.hype_train.begin", "2", b],   # FX-2: v1 is gone; Twitch documents v2 only (scope channel:read:hype_train)
         ["channel.hype_train.end", "2", b],
         ["channel.poll.begin", "1", b],
@@ -930,6 +964,13 @@ func handle_event(kind: String, e: Dictionary) -> void:
                         "incoming_raid", 8.0)
             if from_login != "":
                 announce("the gates swing open for @%s's raid - welcome to Bellmire, all of you." % from_login)
+        "stream.online":
+            stream_live = true
+            stream_started_at = String(e.get("started_at", ""))
+            _feed_line("The stream is live.")
+        "stream.offline":
+            stream_live = false
+            stream_started_at = ""
         "channel.hype_train.begin":
             # SV-178-B4: hype train begin broadcast. May fail subscription without channel:read:hype_train.
             var ht_level := int(e.get("level", 1))

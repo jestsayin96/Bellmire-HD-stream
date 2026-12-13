@@ -154,6 +154,13 @@ func _process(delta: float) -> void:
 
 ## Everything the hub shows. Plain JSON types only. Twitch user ids are left out:
 ## the hub needs names, not ids.
+func _stream_block() -> Dictionary:
+    var es: Node = town.get_node_or_null("TwitchEventSub") if town else null
+    if es == null:
+        return {"live": false}
+    return {"live": bool(es.get("stream_live")), "started_at": String(es.get("stream_started_at")),
+            "title": String(es.get("stream_title")), "game": String(es.get("stream_game"))}
+
 func build_payload() -> Dictionary:
     var t0 := Time.get_ticks_usec()
     var r: Roster = town.get("roster") if town else null
@@ -163,6 +170,7 @@ func build_payload() -> Dictionary:
         "game": "Bellmire HD",
         "generated_at": Time.get_datetime_string_from_system(true) + "Z",
         "town": _town_block(e),
+        "stream": _stream_block(),             # FX-6 D
         "guild_roll": [],
         "fallen": [],
         "heroes": [],

@@ -368,6 +368,23 @@ func _process(delta: float) -> void:
 ## NAME_MAX characters with an ellipsis; the full name stays in person_name for
 ## the unit frame / roster.
 const NAME_MAX := 18
+## FX-15 B: the one name-clamp helper every pane routes through. String.length() counts characters,
+## not bytes, so Cyrillic / Japanese names count one each.
+static func display_name(raw: String, max_chars := 20) -> String:
+    if raw.length() <= max_chars:
+        return raw
+    return raw.substr(0, max_chars - 1) + "…"
+
+## any run of non-space characters longer than max_chars (a viewer name inside a feed / card line) is clamped
+static func clamp_tokens(text: String, max_chars := 24) -> String:
+    var parts := text.split(" ", true)
+    var changed := false
+    for i in range(parts.size()):
+        if parts[i].length() > max_chars:
+            parts[i] = display_name(parts[i], max_chars)
+            changed = true
+    return " ".join(parts) if changed else text
+
 static func clamp_name(s: String) -> String:
     if s.length() <= NAME_MAX:
         return s

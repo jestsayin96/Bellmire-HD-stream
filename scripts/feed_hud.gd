@@ -450,9 +450,9 @@ func card(title: String, sub: String, col: Color) -> void:
         return
     if _card == null:
         return
-    _card_title.text = title
+    _card_title.text = HeroBody.clamp_tokens(title)
     _card_title.add_theme_color_override("font_color", col.lightened(0.35))
-    _card_sub.text = sub
+    _card_sub.text = HeroBody.clamp_tokens(sub)
     var cs := _card.get_theme_stylebox("panel") as StyleBoxFlat
     if cs:
         cs.border_color = col.lerp(UiTheme.EDGE_ON_DARK, 0.4)
@@ -549,7 +549,7 @@ func _rebuild() -> void:
             fs -= 1
     for i in lines.size():
         var lb := Label.new()
-        lb.text = String(lines[i])
+        lb.text = HeroBody.clamp_tokens(String(lines[i]))
         lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         # L18 review: a !hero sheet wrapped to 5 lines and buried the left of the screen -
         # two lines an entry at most, the rest cut with an ellipsis (the full text is in chat)

@@ -213,7 +213,7 @@ func put(uid: String, lane: String, seconds: float, reason: String) -> String:
 	var h: Dictionary = _hero(uid)
 	if h.is_empty():
 		return "No hero yet - type !enlist to join the valley."
-	var nm := String(h.get("name", uid))
+	var nm := HeroBody.display_name(String(h.get("name", uid)))
 	var paid_lane := lane
 	if lane == "look":
 		# free chat: only into the channel-points lane, only when nobody is in it or waiting
@@ -1084,7 +1084,7 @@ func _lane_tag(l: String, real: float) -> void:
 	if not tag.visible:
 		return
 	var h := _hero(String(lanes[l]["cur"].get("uid", "")))
-	tag.text = String(h.get("name", ""))
+	tag.text = HeroBody.display_name(String(h.get("name", "")))
 	tag.global_position = t.global_position + Vector3(0, 2.6, 0)
 	# fixed size: glyphs ~26 px on the 1080p stream whatever the pane's height
 	var ph := maxf(64.0, pane_rect(l).size.y)
@@ -1231,7 +1231,7 @@ func _now_watching(k: String) -> void:
 		kind_txt += _raid_suffix
 	elif ambient:
 		kind_txt += " \u00b7 ambient"
-	var txt := "Now watching: " + who
+	var txt := "Now watching: " + HeroBody.clamp_tokens(who)
 	if paid and reason != "":
 		txt += " \u2014 " + reason             # em dash before the reason the lane was bought
 	if txt.length() > 72:
@@ -1398,7 +1398,7 @@ func _subject_name(n) -> String:
 func _hero_label(h: Dictionary, uid: String) -> String:
 	if h.is_empty():
 		return ""
-	var nm := String(h.get("name", uid))
+	var nm := HeroBody.display_name(String(h.get("name", uid)))
 	var sp := String(h.get("species", "")).capitalize()
 	var cl := String(h.get("class", "")).capitalize()
 	var who := nm

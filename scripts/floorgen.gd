@@ -75,7 +75,7 @@ const THEMES := {
     "workshop": {
         "name": "a workshop",
         "floors": ["floor_tile_large", "floor_wood_large_dark", "floor_tile_large_rocks"],
-        "accents": ["floor_tile_small_broken_A", "floor_tile_big_spikes"],
+        "accents": ["floor_tile_small_broken_A", "floor_dirt_small_B"],
         "light": Color(1.0, 0.56, 0.22),
         "banners": ["banner_patternB_brown", "banner_green"],
         "clusters": ["workbench", "stores", "stores", "kegs"],
@@ -137,7 +137,7 @@ const BIOMES := {
         "name": "the firepits",
         "floors": ["floor_dirt_large_rocky", "floor_dirt_large_rocky",
                    "floor_tile_large_rocks"],
-        "accents": ["floor_tile_big_spikes", "floor_dirt_small_B"],
+        "accents": ["floor_dirt_small_B", "floor_tile_small_broken_A"],
         "light": Color(1.0, 0.44, 0.16),
         "floor_tint": Color(0.52, 0.30, 0.26),
         "wall_tint": Color(0.60, 0.34, 0.28),

@@ -201,8 +201,26 @@ static func env_at(tree: SceneTree, p: Vector3, cheap := false) -> Environment:
             best = d
     return best.env(cheap) if best and bd < 200.0 else null
 
+## FX-13 B: one floor generates at a time across ALL parties (FIFO tickets). Two parties used to
+## stack geometry/creature stages on the same frames (the 1346 ms _process, FPS 1 freezes).
+static var _gen_next := 0
+static var _gen_serving := 0
+static var _gen_since := 0
+
 func build(n: int) -> void:
     floor_no = n
+    var _ticket := _gen_next
+    _gen_next += 1
+    print("[FLOOR-DEFER] REQUEST party=", get_parent().name if get_parent() else "?", " floor=", n, " _floor_generating=", _gen_serving != _ticket, " queue_len=", _gen_next - _gen_serving - 1)
+    if _gen_serving != _ticket:
+        print("[FLOOR-DEFER] queued floor=", n, " waiting_on=", _gen_serving)
+    var _w0 := Time.get_ticks_msec()
+    while _gen_serving != _ticket:
+        if Time.get_ticks_msec() - _w0 > 12000:      # a freed coroutine never released its ticket: do not deadlock
+            _gen_serving = _ticket
+            break
+        await get_tree().process_frame
+    _gen_since = Time.get_ticks_msec()
     add_to_group("dungeon_floor")
     _env = {}
     for c in get_children():
@@ -251,6 +269,8 @@ func build(n: int) -> void:
     print("[FLOOR-DEFER] stage=decals floor=", floor_no)
     await _decals()
     print("[FLOOR-DEFER] stage=done floor=", floor_no)
+    _gen_serving = maxi(_gen_serving, _ticket) + 1        # FX-13 B: release the next party in line
+    print("[FLOOR-DEFER] released ticket=", _ticket, " took_ms=", Time.get_ticks_msec() - _gen_since)
 
 ## ---------------------------------------------------------------- L28d: detail decals
 ## self-made textures (tools/_l28_decals.gd -> assets/dungeon_look, CC0) projected on floor

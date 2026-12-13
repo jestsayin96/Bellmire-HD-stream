@@ -757,6 +757,10 @@ func _ready() -> void:
         call_deferred("_selftest_delve")
     if OS.get_environment("JESTS_AUDIT") == "mayo":
         get_tree().create_timer(15.0, true, false, true).timeout.connect(_audit_mayo)
+    var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here
+    if _shot_dir != "":
+        for _st in [25.0, 50.0, 80.0]:
+            get_tree().create_timer(_st, true, false, true).timeout.connect(_save_shot.bind(_shot_dir, int(_st)))
     # the player's own eye (only when the game is played, not under a test tool)
     if not OS.get_cmdline_args().has("--script"):
         var eye := RtsCamera.new()
@@ -1355,8 +1359,44 @@ func _load_materials() -> void:
     _thatch_mat = StandardMaterial3D.new()
     _thatch_mat.albedo_color = Color(0.62, 0.48, 0.28)
     _thatch_mat.roughness = 0.95
+    _roof_tier_applied = -1
+    _apply_roof_tier()
 
 var _thatch_mat: StandardMaterial3D = null
+
+## FX-18 E: the five Blender roof-tier renders (renders/roof-tiers/roof_T1..T5) wired into the game.
+## Town level 1..5 picks the tier; the shared per-livery roof materials are updated IN PLACE so every
+## house, hall and barn roof follows the town's growth at once (flat colours exactly as rendered).
+const ROOF_TIERS := [
+    {"name": "T1_Thatch",      "col": Color(0.62, 0.50, 0.22), "rough": 1.00, "metal": 0.0},
+    {"name": "T2_WoodShingle", "col": Color(0.38, 0.24, 0.12), "rough": 0.85, "metal": 0.0},
+    {"name": "T3_ClayTile",    "col": Color(0.62, 0.26, 0.14), "rough": 0.70, "metal": 0.0},
+    {"name": "T4_Slate",       "col": Color(0.20, 0.22, 0.27), "rough": 0.50, "metal": 0.1},
+    {"name": "T5_CopperGuild", "col": Color(0.20, 0.62, 0.55), "rough": 0.35, "metal": 0.8},
+]
+var _roof_tier_applied := -1
+var _roof_tier_clock := 0.0
+
+func _apply_roof_tier() -> void:
+    var lvl := 1
+    if economy != null:
+        lvl = int(economy.town_level)
+    var t := clampi(lvl, 1, 5) - 1
+    if t == _roof_tier_applied:
+        return
+    _roof_tier_applied = t
+    var def: Dictionary = ROOF_TIERS[t]
+    for lv in _roof.keys():
+        var d := _roof[lv] as StandardMaterial3D
+        if d == null:
+            continue
+        d.albedo_texture = null
+        d.albedo_color = (def["col"] as Color).lerp(LIVERY_TINT.get(lv, Color.WHITE), 0.12)
+        d.roughness = float(def["rough"])
+        d.metallic = float(def["metal"])
+    if _thatch_mat != null:
+        _thatch_mat.albedo_color = (def["col"] as Color) if t == 0 else Color(0.62, 0.48, 0.28)
+    print("[ROOF-TIER] level=", lvl, " tier=", def["name"], " materials=", _roof.size())
 
 ## Swap the glb's textureless materials for the project's shared ones, by name.
 ## glTF keeps material names, so MI_Brick in Blender arrives as MI_Brick here.
@@ -5939,6 +5979,10 @@ func _lay_sound_beds() -> void:
 
 func _process(delta: float) -> void:
     _bunching_pass(delta)
+    _roof_tier_clock += delta
+    if _roof_tier_clock >= 2.0:
+        _roof_tier_clock = 0.0
+        _apply_roof_tier()
     _destack_pass(delta)
     if economy:
         _caravan_pass(delta)
@@ -6380,6 +6424,16 @@ var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
 
 ## FX-18 D: which townsfolk still render pale? Every body's surfaces AFTER the mayo fallback ran: role, model, mesh,
 ## texture or not, albedo. Prints one [MAYO-AUDIT] line per pale-looking untextured surface plus a per-model summary.
+func _save_shot(dir: String, secs: int) -> void:
+    var img := get_viewport().get_texture().get_image()
+    if img == null:
+        print("[SHOT] FAILED no image at ", secs)
+        return
+    DirAccess.make_dir_recursive_absolute(dir)
+    var path := "%s/shot_%03ds.png" % [dir, secs]
+    var err := img.save_png(path)
+    print("[SHOT] saved ", path, " err=", err, " size=", img.get_size())
+
 func _audit_mayo() -> void:
     var by_model := {}
     var bad := 0

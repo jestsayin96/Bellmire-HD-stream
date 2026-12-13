@@ -147,6 +147,23 @@ function when(iso) {
 }
 // a hero's sigil: the first two letters of their own name, upper-cased. No image
 // (the payload has none, and building an <img> from snapshot data is forbidden).
+// FX-5: latestSnap() = the last good snapshot payload (paintDiceTable used it but it was never defined).
+function latestSnap() { return last ? (MOCK ? withMock(last.payload) : last.payload) : null; }
+// FX-5: the one outside image the page will draw is a Twitch profile picture, and only from Twitch's own
+// picture CDN over https with a plain path. Anything else returns "" and the initials stay.
+function safeAvatar(u) {
+  const s = String(u == null ? "" : u);
+  return /^https:\/\/static-cdn\.jtvnw\.net\/jtv_user_pictures\/[A-Za-z0-9._\/-]{1,200}$/.test(s) ? s : "";
+}
+let myAvatarUrl = "";   // the signed-in viewer's own Twitch picture, from their sign-in session (memory only)
+function avatarImg(url) {
+  const im = document.createElement("img");
+  im.className = "havatar"; im.alt = ""; im.loading = "lazy"; im.decoding = "async";
+  im.referrerPolicy = "no-referrer";
+  im.addEventListener("error", () => im.remove());   // dead URL: the initials underneath show through
+  im.src = url;
+  return im;
+}
 function initials(name) {
   const letters = String(name || "").replace(/[^A-Za-z0-9]/g, "");
   return (letters.slice(0, 2) || "?").toUpperCase();
@@ -1680,6 +1697,7 @@ function heroCard(h, isOpen, isMine) {
   // the crest: the hero's initials in a class-tinted ring, with the calling's icon
   const sg = el("span", "hsigil cls-" + classIcon(h.class), initials(h.name));
   sg.title = (h.species ? cap(h.species) + " " : "") + cap(h.class || "adventurer");
+  { const av = safeAvatar(h.profile_image_url || h.avatar) || (isMine ? myAvatarUrl : ""); if (av) sg.append(avatarImg(av)); }
   const crest = el("span", "hcrest");
   crest.setAttribute("aria-hidden", "true");
   crest.append(icon(classIcon(h.class)));
@@ -8298,13 +8316,15 @@ function finderOpen(r) {
     return card;
   }
 
+    function twitchGlyph() { const i = document.createElement("img"); i.src = "icons/twitch-brand.svg"; i.alt = ""; i.width = 14; i.height = 14; i.className = "tw-glyph"; return i; }
     function paintProfile() {
     if (!pw) return;
     pw.replaceChildren();
     if (authOn === false && !session) return;       // provider not enabled - no tease
     if (authOn === null && !session) return;         // still probing
     if (!session) {
-      const b = el("button", "pw-signin", "Sign In");
+      const b = el("button", "pw-signin");
+      b.append(twitchGlyph(), document.createTextNode("Sign In"));
       b.type = "button";
       b.setAttribute("aria-label", "Sign in with Twitch");
       b.addEventListener("click", login);
@@ -8312,9 +8332,18 @@ function finderOpen(r) {
       return;
     }
     // Signed in: show name + sign out. Same who() the Room uses; el()/textContent only.
+    {
+      const m = (session.user && session.user.user_metadata) || {};
+      const url = safeAvatar(m.avatar_url || m.picture || m.profile_image_url);
+      const av = el("span", "pw-av", initials(who()));
+      if (url) av.append(avatarImg(url));
+      pw.append(av);
+      if (url && url !== myAvatarUrl) { myAvatarUrl = url; try { if (last) renderHeroes(arr(latestSnap().heroes)); } catch (e) {} }
+    }
     pw.append(el("span", "pw-name", who()));
     pw.append(el("span", "pw-sep", "\u00b7"));
-    const out = el("button", "pw-signout", "Sign Out");
+    const out = el("button", "pw-signout");
+    out.append(twitchGlyph(), document.createTextNode("Sign Out"));
     out.type = "button";
     out.addEventListener("click", logout);
     pw.append(out);
@@ -8637,8 +8666,7 @@ function finderOpen(r) {
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
-    const out = el("button", "linkbtn", "Sign out"); out.type = "button"; out.addEventListener("click", logout);
-    top.append(document.createTextNode("  ·  "), out); root.append(top);
+    root.append(top);   // FX-5: Sign out lives only in the top-right nav chip now
     const h = myHeroRow(), card = el("div", "room-hero");
     if (h) { const lv = pickNum(h.level); card.append(el("b", "", nameOf(h)), el("span", "", "  " + ((cap(h.species) + " " + cap(h.class)).trim() || "hero") + (lv ? " · level " + lv : ""))); }
     else {

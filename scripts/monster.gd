@@ -221,6 +221,15 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
             var _nm_skip := _nm.to_lower()
             if _nm_skip.contains("lantern") or _nm_skip.contains("glow"):
                 _skip = true
+            # FX-6 I: flowers/bushes/plants PLANTED inside a building scene are descendants of it; keep their real colour.
+            if not _skip and (kind == "building_wall" or kind == "building_roof"):
+                var _anc: Node = n.get_parent()
+                while _anc != null and _anc != root:
+                    var _al := String(_anc.name).to_lower()
+                    if _al.contains("flower") or _al.contains("bush") or _al.contains("fern") or _al.contains("plant") or _al.contains("grass"):
+                        _skip = true
+                        break
+                    _anc = _anc.get_parent()
             for _bad in ["eq_", "Eye", "Lantern", "Light", "Glow", "Skeleton_", "Slime", \
                         "Bat", "Sheep", "Cow", "Pig", "Chicken", "Rat", "Frog", "Snake", \
                         "Wasp", "Spider"]:

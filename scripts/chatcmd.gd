@@ -1019,6 +1019,9 @@ func _delve(user_id: String) -> String:
     var gate := _needs(user_id, func(): return "ok")
     if gate != "ok":
         return gate
+    var _jh: Dictionary = roster.get_hero(user_id) if roster else {}
+    if float(_jh.get("jail_until", 0.0)) > Time.get_unix_time_from_system():
+        return "%s is in jail and cannot delve." % String(_jh.get("name", "Someone"))
     # B17: THE UNION IS OUT OF THE GUARD TOO, AND THE GUARD STILL HOLDS. B11 kept
     # `or away.has(user_id)` for one honest reason: on `main` town._on_delve set `away`
     # WITHOUT queueing, so the queue alone let a point-redeemed errand hero !delve her way

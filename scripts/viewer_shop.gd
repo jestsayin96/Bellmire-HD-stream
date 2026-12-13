@@ -122,6 +122,8 @@ func buy_item(buyer_id: String, seller_id: String, slot: int, qty: int) -> Strin
 	var bh: Dictionary = _hero(buyer_id)
 	if bh.is_empty():
 		return ""
+	if float(bh.get("jail_until", 0.0)) > Time.get_unix_time_from_system():
+		return "%s is in jail and cannot shop." % String(bh.get("name", "Someone"))
 	if buyer_id == seller_id:
 		return "You cannot buy from yourself."
 	if not _shops.has(seller_id):

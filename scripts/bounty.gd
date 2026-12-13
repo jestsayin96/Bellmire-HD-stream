@@ -108,6 +108,8 @@ func accept(user_id: String, bounty_id: String) -> String:
 	var h := _hero(user_id)
 	if h.is_empty():
 		return ""
+	if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system():
+		return "%s is in jail and cannot work bounties." % String(h.get("name", "Someone"))
 	if not _roster().is_alive(user_id):
 		return "Dead heroes cannot take bounties."
 	# already have an active bounty?
@@ -163,6 +165,8 @@ func claim(user_id: String) -> String:
 	var h := _hero(user_id)
 	if h.is_empty():
 		return ""
+	if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system():
+		return "%s is in jail and cannot work bounties." % String(h.get("name", "Someone"))
 	var active := String(h.get("bounty_active", ""))
 	if active == "":
 		return "No bounty to claim."

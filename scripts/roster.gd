@@ -595,6 +595,7 @@ func spend(h: Dictionary, cost: int) -> bool:
 func buy_weapon(user_id: String, kind := "") -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     # L3: !forge <kind> - a kind of this hero's family (sword, spear, mace, bow...)
     if kind != "":
         var fam := String(CLASSES[h["class"]]["family"])
@@ -685,6 +686,7 @@ func _an(word: String) -> String:
 func buy_armour(user_id: String) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var nxt: int = int(h["armour"]) + 1
     if nxt >= ARMOUR.size() or bool(ARMOUR[nxt].get("found", false)):
         return "%s is already in %s - nothing better is made here." % [h["name"], ARMOUR[int(h["armour"])]["name"]]
@@ -705,6 +707,7 @@ func buy_armour(user_id: String) -> String:
 func buy_potion(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var pprice := haggle(h, cost_for(h, POTION_COST * n, "chandler"))
     if not spend(h, pprice):
         return "%s needs %d gold - you have %d." % [h["name"], pprice, int(h["gold"])]
@@ -720,6 +723,7 @@ func buy_potion(user_id: String, n := 1) -> String:
 func buy_oil(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var oprice := haggle(h, cost_for(h, OIL_COST * n, "chandler"))
     if not spend(h, oprice):
         return "%s needs %d gold for oil - you have %d." \
@@ -1832,6 +1836,7 @@ func brews_line(h: Dictionary) -> String:
 func buy_brew(user_id: String, key: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var p := potion(key)
     if p.is_empty():
         var names: Array = []

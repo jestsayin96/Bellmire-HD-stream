@@ -283,6 +283,9 @@ func _distribute_rewards() -> void:
 
 # ── hub actions: join / leave ─────────────────────────────
 func join(user_id: String) -> String:
+	var _jh: Dictionary = town.roster.get_hero(user_id) if (town and town.roster) else {}
+	if float(_jh.get("jail_until", 0.0)) > Time.get_unix_time_from_system():
+		return "%s is in jail and cannot join the rally." % String(_jh.get("name", "Someone"))
 	if not active:
 		var line := _rl_reply("err_none_join")
 		return line if line != "" else "There is no rally to join."

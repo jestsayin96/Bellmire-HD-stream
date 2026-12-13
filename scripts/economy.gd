@@ -514,7 +514,7 @@ func growth(delta: float) -> void:
 ## Replaces the housing x3 / food / treasury gate (which let a settler in every ~60 s). A death opens a
 ## slot the same way - a NEW settler fills it; nobody respawns as themselves.
 const POP_CAP := 100
-const SETTLERS_PER_LEVEL := 5
+const SETTLERS_PER_LEVEL := 15
 var _base_pop := -1
 func _pop_target() -> int:
     if _base_pop < 0:

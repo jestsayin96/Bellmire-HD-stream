@@ -4046,3 +4046,23 @@ PUSH NOTIFICATION: NONE SENT this cycle. Second routine post Mr-E-verify; no reg
 PUSH NOTIFICATION: SENT. Banner "SV-191 shipped: Jestiny full polish pass (23 of 25 sections, A-W) on laptop dceedb9c4." Full `<routine_summary>` wrapped. Launch unblocked pending Mr E's in-game verify.
 
 === SV-198-A SV-191 FULL POLISH PASS SHIPPED. NO HUB PUBLISH. NO SECRETS. NO SCHEDULED-TASK CHANGES. ===
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-207 - 2026-12-12 20:41 CT)
+
+SV-207 shipped `laptop a4e5b1931` (the directive-dec12-SV207 9-section triage).
+Headless --quit-after 60 is rc=0, 0 errors, 0 warnings. SV-207 diagnostic
+markers ([MAYO-POST-SPAWN], [GRAY-FALLBACK]) firing on boot.
+
+Go/no-go: GO for Mr E's live retest. Watch the godot.log for [ANIM-FAIL]
+(§C anim graft gate) and [RAIDER-TARGET] (§B 180m search) once a
+bits_summon raid fires — those will light up live but didn't in the short
+headless boot that had no raid.
+
+Still open from SV-206: STREAM_READY.md walk (Sprint E), poll+prediction
+OAuth re-auth (Sprint D), 4 trap audio files + 5 PARTIAL systems
+(Sprint F optional, punt if > 30 min). Working tree in laptop has ~200
+uncommitted .wav.import + jestiny_*.png + M project.godot from the SV-199/205
+audio wiring — LEFT UNTOUCHED by SV-207; next SV to decide commit vs clean.
+
+Wrap: `claude/supervisor-dec12-2041-SV207-TARGETING-ANIMS-MATERIALS-SHIPPED.md`

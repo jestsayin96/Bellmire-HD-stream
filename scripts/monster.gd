@@ -286,7 +286,15 @@ static func _has_skeleton3d(root: Node) -> bool:
 ## for unrigged bodies) and we print [ANIM-FAIL] once per monster name.
 ## This is the cheap "Option 2" fallback: no bone-name remap table, but no
 ## more fake "attack" states driving combat logic without any visual.
-const UAL_PROBE_BONES := ["pelvis", "spine_01", "head"]
+## SV-209-B: skeleton audit found UAL1/2 actually use `Head` (capital H),
+## so the SV-207 lowercase `head` missed one hit. `find_bone` in Godot 4.7
+## is case-sensitive. Fixed to `Head`. Also added an alternate probe set
+## for Mixamo-style rigs (`Hips`, `Spine`, `Head`), since the Bestiary pool
+## can carry a few rigs from that pipeline. The final hit count is
+## maxi(primary, alternate), so a rig that matches EITHER convention passes
+## the gate without lowering the stricter 2-of-3 threshold.
+const UAL_PROBE_BONES := ["pelvis", "spine_01", "Head"]
+const UAL_PROBE_BONES_ALT := ["Hips", "Spine", "Head"]
 
 static var _anim_fail_logged := {}
 
@@ -303,8 +311,10 @@ static func _find_skeleton(root: Node) -> Skeleton3D:
             st.append(c)
     return null
 
-## SV-207-C: of the UE5 probe bones in UAL_PROBE_BONES, how many does `sk`
-## actually expose? Returns 0..3. Used to gate the graft.
+## SV-207-C / SV-209-B: how many probe bones does `sk` actually expose?
+## Returns max(primary, alternate) so a rig matching either UAL convention
+## (UE5: pelvis / spine_01 / Head  OR  Mixamo-style: Hips / Spine / Head)
+## clears the gate at 2 of 3 without us having to widen the threshold.
 static func _ual_bone_hits(sk: Skeleton3D) -> int:
     if sk == null:
         return 0
@@ -312,7 +322,11 @@ static func _ual_bone_hits(sk: Skeleton3D) -> int:
     for b in UAL_PROBE_BONES:
         if sk.find_bone(String(b)) >= 0:
             hits += 1
-    return hits
+    var hits_alt := 0
+    for b in UAL_PROBE_BONES_ALT:
+        if sk.find_bone(String(b)) >= 0:
+            hits_alt += 1
+    return maxi(hits, hits_alt)
 
 func _graft_ual() -> void:
     # SV-207-C: skip the graft entirely when the target rig cannot resolve

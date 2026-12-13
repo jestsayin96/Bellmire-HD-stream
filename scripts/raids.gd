@@ -1043,6 +1043,13 @@ func _process(delta: float) -> void:
 		var rn: Node3D = rr["node"]
 		HealthBar3D.on(rn, Spells.body_height(rn) + 0.25 if rn is Monster else 2.05, true).set_hp(float(rr["hp"]), float(rr["max"]), rr["target"] != null)
 	for dd in defs:
+		# SV-209-C: defense-in-depth. This loop runs before any _engage
+		# call today so _defender_falls can't have erased dd from
+		# _fighters yet - the guard is a noop now. Added unconditionally
+		# so a future reorder that interleaves attacks doesn't reopen the
+		# same hole that crashed raids.gd:1030 on SV-207 retest.
+		if not _fighters.has(dd):
+			continue
 		var st0: Dictionary = _fighters[dd]
 		HealthBar3D.on(dd, 2.05, false).set_hp(float(st0["hp"]), float(st0["max"]), st0["target"] != null)
 	# defenders
@@ -1052,12 +1059,18 @@ func _process(delta: float) -> void:
 	var musterers: Array = []
 	if cent_r != Vector3.ZERO and _flat(cent_r, centre) > LINE_BREAK:
 		for d2 in defs:
+			# SV-209-C: defense-in-depth .has() guard.
+			if not _fighters.has(d2):
+				continue
 			var st2: Dictionary = _fighters[d2]
 			if st2.get("ko", false):
 				continue
 			if _musters(d2, st2):
 				musterers.append(d2)
 	for d in defs:
+		# SV-209-C: defense-in-depth .has() guard.
+		if not _fighters.has(d):
+			continue
 		var st: Dictionary = _fighters[d]
 		if st.get("ko", false):
 			continue
@@ -1094,10 +1107,17 @@ func _process(delta: float) -> void:
 					continue
 				var _rd := _flat((_rn as Node3D).global_position, _cam_p)
 				var _far := _rd > CULL_DIST_M
+				# SV-209-A: physics-off cull. SV-208 §B only hid culled
+				# raiders (visible = false); physics still ran, which Mr E
+				# flagged in the wrap as "if physics is still heavy after
+				# retest, SV-209 can add set_physics_process(false)".
+				# Pairs with the visibility flip so un-pausing is symmetric.
 				if _far and (_rn as Node3D).visible:
 					(_rn as Node3D).visible = false
+					(_rn as Node3D).set_physics_process(false)
 				elif not _far and not (_rn as Node3D).visible:
 					(_rn as Node3D).visible = true
+					(_rn as Node3D).set_physics_process(true)
 	# SV-208-B: per-tick throttle for the nearest-defender fallback. Only
 	# FALLBACK_SEARCHES_PER_TICK raiders run the O(defenders) distance scan
 	# each _process tick; the rest coast on their cached fallback_dest.

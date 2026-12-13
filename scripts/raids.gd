@@ -2796,6 +2796,16 @@ func _defender_falls(n: Node3D, st: Dictionary, killer: String) -> void:
 		if nb != null and nb.has_method("_e3po_felled"):
 			nb._e3po_felled(killer)
 		return
+	# FX-5: shopkeepers / landmark NPCs / notables never die - same knock-out the green-hero grace uses
+	# (_stand_down gets them back on their feet).
+	if n is Townsfolk and not (n is HeroBody) and Townsfolk.is_immortal(n as Townsfolk):
+		st["ko"] = true
+		st["hp"] = 0.0
+		st["target"] = null
+		(n as Townsfolk).stay = true
+		_anim(n, "die")
+		_say("%s is knocked senseless, but lives." % (n as Townsfolk).person_name)
+		return
 	# D9: anyone who goes down makes one CON save, DC 10 (heroes: the old
 	# take_damage; now the watch, the riders and the chief too) - a 20 stands
 	# them up with a quarter of their life, a 1 always fails

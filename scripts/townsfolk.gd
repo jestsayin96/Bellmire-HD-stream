@@ -2035,6 +2035,16 @@ func _number(amount: float, crit: bool) -> void:
 ## when the 25 s cleanup timer frees the node.
 var _dead_body := false
 
+## FX-5: shopkeepers, landmark NPCs and named notables cannot be killed - a raid or contract that
+## would fell one knocks them senseless instead (raids._defender_falls). Everyone else is mortal:
+## Town.bury() removes them for good and the settler drip fills the slot with a NEW person.
+const IMMORTAL_ROLES := ["blacksmith", "armorer", "apothecary", "store", "tavern", "innkeeper",
+	"baker", "fletcher", "miller", "chief", "priest", "healer", "smith"]
+static func is_immortal(v: Townsfolk) -> bool:
+	if v == null or not is_instance_valid(v):
+		return false
+	return v.notable_title != "" or IMMORTAL_ROLES.has(String(v.role))
+
 ## D21b.2: a defender's death reads at stream distance - a longer red flash and a
 ## FELLED! banner that rises and fades. Called from raids._defender_falls at the
 ## one real death point (after CON save / grace / KO have had their say), so a

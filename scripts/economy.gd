@@ -501,20 +501,28 @@ func growth(delta: float) -> void:
             _chief_spends()
     _settler_t -= delta
     if _settler_t <= 0.0:
-        _settler_t = randf_range(45.0, 80.0)
         if not _dis_no_growth:
             _settlers()
+        # FX-5: while the town is under its target the drip is ~5 settlers per 2 in-game days
+        _settler_t = (2.0 * DAY_SECONDS / 5.0) if population() < _pop_target() else 60.0
     _hunger_t -= delta
     if _hunger_t <= 0.0:
         _hunger_t = 20.0
         _hunger()
 
+## FX-5: population target = the founding population + 5 per town level above 1, never past POP_CAP.
+## Replaces the housing x3 / food / treasury gate (which let a settler in every ~60 s). A death opens a
+## slot the same way - a NEW settler fills it; nobody respawns as themselves.
+const POP_CAP := 100
+const SETTLERS_PER_LEVEL := 5
+var _base_pop := -1
+func _pop_target() -> int:
+    if _base_pop < 0:
+        _base_pop = population()
+    return mini(POP_CAP, _base_pop + SETTLERS_PER_LEVEL * (town_level - 1))
+
 func _settlers() -> void:
-    var housing: int = int(town.call("home_count")) * 3
-    if population() >= housing:
-        return
-    # word of a prosperous town travels
-    if stock.get("food", 0.0) < 35.0 or treasury < 120:
+    if population() >= _pop_target():
         return
     var adv: Adventurers = town.get("adventurers")
     if adv and renown >= 3 and adv.count() < 6 and randf() < 0.55:

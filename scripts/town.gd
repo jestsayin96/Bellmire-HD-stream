@@ -825,6 +825,7 @@ func _ready() -> void:
     _spawn_people()
     _spawn_animals()
     _spawn_garrison()
+    _apply_l1_population()
     _start_guild()
     # SV-206-D: after everything is spawned, sweep buildings for pure-white
     # untextured materials and apply the mayo fallback. Characters get their
@@ -6724,6 +6725,51 @@ func _home_for(rng: RandomNumberGenerator) -> Dictionary:
             return pl
     return plots[rng.randi() % plots.size()]
 
+## FX-5 (Mr E): a level-1 town is ~25 souls, not 188. 10 ordinary townsfolk plus the shopkeepers,
+## landmark NPCs and a few guards; the settler drip (economy._settlers) grows it +5 per town level
+## up to POP_CAP. Spawning stays as-is and this trims the surplus right after, so every spawn-time
+## side effect (stalls, gate posts, shop yards) is still assigned to the FIRST bodies and kept.
+## Roles not listed are left alone.
+const L1_ROLE_MAX := {"peasant": 2, "farmer": 2, "lumberjack": 1, "miner": 1, "merchant": 2,
+    "child": 1, "washer": 1, "trader": 0, "carter": 0, "crier": 0, "watch": 0, "fisher": 0,
+    "innkeeper": 0, "baker": 1, "smith": 1, "fletcher": 1, "miller": 1, "healer": 1, "priest": 1,
+    "chief": 1}
+const L1_GATEGUARDS := 2
+const L1_LOOKOUTS := 1
+
+func _apply_l1_population() -> void:
+    var seen := {}
+    var gate_n := 0
+    var look_n := 0
+    var kept := 0
+    var trimmed := 0
+    for v in people.duplicate():
+        if not is_instance_valid(v) or v is HeroBody:
+            continue
+        var role := String(v.role)
+        var drop := false
+        if role == "guard":
+            if v.gear_role == "gateguard":
+                gate_n += 1
+                drop = gate_n > L1_GATEGUARDS
+            elif v.gear_role == "lookout":
+                look_n += 1
+                drop = look_n > L1_LOOKOUTS
+            else:
+                drop = true
+        elif L1_ROLE_MAX.has(role):
+            seen[role] = int(seen.get(role, 0)) + 1
+            drop = int(seen[role]) > int(L1_ROLE_MAX[role])
+        if drop:
+            people.erase(v)
+            if v.has_meta("indoor_soul"):
+                indoor_souls -= 1
+            v.queue_free()
+            trimmed += 1
+        else:
+            kept += 1
+    print("[POP-L1] kept=", kept, " trimmed=", trimmed)
+
 func _spawn_people() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 1997
@@ -8621,6 +8667,8 @@ func _step_out() -> void:
 ## a townsfolk dies: the line, the fall, and the body cleared after a while
 func bury(v: Townsfolk, line: String) -> void:
     if not is_instance_valid(v):
+        return
+    if Townsfolk.is_immortal(v):      # FX-5: shopkeepers / landmark NPCs / notables are never buried
         return
     people.erase(v)
     if v.has_meta("indoor_soul"):

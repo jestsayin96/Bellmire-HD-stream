@@ -1053,8 +1053,11 @@ static func _bag_for(block: int) -> Array:
     return bag
 
 # Builds one floor under `parent` at `origin`. Returns entry / exit / spawn points.
+static var _bt0 := 0
+
 static func build(parent: Node3D, floor_no: int, origin: Vector3,
                   party_size: int = 4) -> Dictionary:
+    _bt0 = Time.get_ticks_usec()
     var boss: bool = Bestiary.is_boss_floor(floor_no)
     var rng := RandomNumberGenerator.new()
     rng.seed = hash("floor:%d" % floor_no)
@@ -1164,6 +1167,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var second := String(bag[bag.size() - 1])
     var layout := rng.randi() % 3
     for c: Vector2i in cells:
+        if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
+            _bt0 = Time.get_ticks_usec()
+            if not is_instance_valid(parent):
+                return {}
         if pool_cells.has(c):
             continue                    # this one is a hole
         var pos: Vector3 = cell_pos.call(c.x, c.y)
@@ -1220,6 +1228,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var n_wall := 0
     _tag = "wall"
     for c: Vector2i in cells:
+        if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
+            _bt0 = Time.get_ticks_usec()
+            if not is_instance_valid(parent):
+                return {}
         var base: Vector3 = cell_pos.call(c.x, c.y)
         for sd: Array in sides:
             var nb: Vector2i = c + (sd[0] as Vector2i)
@@ -1503,6 +1516,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
         clampi(int(float(cells.size()) / 6.5), 5, 15) + (2 if boss else 0))
     var placed := 0
     for i in range(edge_cells.size()):
+        if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
+            _bt0 = Time.get_ticks_usec()
+            if not is_instance_valid(parent):
+                return {}
         if placed >= n_clusters:
             break
         var ec: Vector2i = edge_cells[i]
@@ -1539,6 +1557,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     # Kept sparse and off-centre: the party still needs room to fight.
     var inner := []
     for c: Vector2i in cells:
+        if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
+            _bt0 = Time.get_ticks_usec()
+            if not is_instance_valid(parent):
+                return {}
         var walled := false
         for sd2: Array in sides:
             if not cells.has(c + (sd2[0] as Vector2i)):

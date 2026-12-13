@@ -246,7 +246,7 @@ func build(n: int) -> void:
     # fit in one frame despite the yields between stages, because _atmos
     # and _decals were themselves monolithic single-frame functions.
     print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
-    info = FloorGen.build(self, n, Vector3.ZERO)
+    info = await FloorGen.build(self, n, Vector3.ZERO)
     await get_tree().process_frame
     await _dress()
     await get_tree().process_frame

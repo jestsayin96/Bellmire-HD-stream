@@ -726,6 +726,17 @@ func _dump_mesh_color() -> void:
 			_seen[_dk] = true
 			print("[MESH-COLOR] mi=", m3.name, " role=", role, " family=", selected.get_class(),
 				" albedo_color=", col, " albedo_tex=", tex_s, " tex_centre=", cen)
+			# FX-13 FX10-B: [MAYO-POST-SHIP] - the numbers the detectors judge, per surface
+			var _hc := Color(1, 1, 1)
+			if mat is BaseMaterial3D:
+				_hc = (mat as BaseMaterial3D).albedo_color
+			var _hs := ""
+			if cen != "n/a":
+				var cc: Color = Color(cen.trim_prefix("(").trim_suffix(")").split(",")[0].to_float(), cen.trim_prefix("(").trim_suffix(")").split(",")[1].to_float(), cen.trim_prefix("(").trim_suffix(")").split(",")[2].to_float())
+				_hs = " tex_hsv=(%.2f,%.2f,%.2f)" % [cc.h, cc.s, cc.v]
+			print("[MAYO-POST-SHIP] ", selected.name, " mesh=", m3.name, " surf=", i, " has_texture=", tex_s != "null",
+				" albedo_hsv=(%.2f,%.2f,%.2f)" % [_hc.h, _hc.s, _hc.v], _hs,
+				" override=", m3.material_override != null, " is_mat=", mat != null and mat.get_class(), " kind=", selected.get_class())
 			n_out += 1
 	_say_local("J: dumped %d surfaces to the console." % n_out)
 

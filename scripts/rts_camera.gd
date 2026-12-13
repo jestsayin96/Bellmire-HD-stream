@@ -418,6 +418,15 @@ func _candidates() -> Array:
 	return out
 
 func _pick(at: Vector2) -> void:
+	# design rule: only the DIRECTOR pane takes Mr E's clicks; money panes ignore them silently
+	var pc: Camera3D = cam
+	if spotlight != null:
+		var dp: Dictionary = spotlight.director_pick(at)
+		if not bool(dp["ok"]):
+			return
+		at = dp["pos"]
+		if dp["cam"] != null:
+			pc = dp["cam"]
 	# FX-13 A: pick by distance to the unit's whole body (feet to head) in screen space, not one
 	# point at 1 m; nearest wins, camera depth breaks ties, and clicking empty ground selects nothing.
 	var best: Node3D = null
@@ -428,10 +437,10 @@ func _pick(at: Vector2) -> void:
 		if not nd.is_visible_in_tree():
 			continue
 		var base := nd.global_position
-		if cam.is_position_behind(base + Vector3(0, 1.0, 0)):
+		if pc.is_position_behind(base + Vector3(0, 1.0, 0)):
 			continue
-		var a := cam.unproject_position(base + Vector3(0, 0.1, 0))
-		var b := cam.unproject_position(base + Vector3(0, 2.0, 0))
+		var a := pc.unproject_position(base + Vector3(0, 0.1, 0))
+		var b := pc.unproject_position(base + Vector3(0, 2.0, 0))
 		var h := a.distance_to(b)
 		var rad := clampf(h * 0.35, 18.0, 70.0)          # fat enough to click, scales with zoom
 		var ab := b - a
@@ -441,7 +450,7 @@ func _pick(at: Vector2) -> void:
 		var d := at.distance_to(a + ab * t)
 		if d > rad:
 			continue
-		var z := cam.global_position.distance_to(base)
+		var z := pc.global_position.distance_to(base)
 		if d < bd - 6.0 or (absf(d - bd) <= 6.0 and z < bz):
 			bd = d
 			bz = z

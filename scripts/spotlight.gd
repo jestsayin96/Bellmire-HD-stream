@@ -848,6 +848,23 @@ func _frame_box(k: String, amb := false) -> StyleBoxFlat:
 	sb.border_color = COL["wide"] if amb else COL[k]
 	return sb
 
+## Design rule (Mr E, Dec 13): his clicks/hotkeys drive the DIRECTOR pane only; BITS / SUBS / CHANNEL POINTS
+## stay view-only. Returns {ok, cam, pos}: ok=false when the grid is up and the cursor is NOT over the
+## director pane; otherwise pos is the cursor in that pane's own viewport pixels and cam its camera.
+func director_pick(at: Vector2) -> Dictionary:
+	if not visible or not _panes.has("director"):
+		return {"ok": true, "cam": null, "pos": at}
+	var p: Dictionary = _panes["director"]
+	var box: Control = p["box"]
+	if not box.visible:
+		return {"ok": true, "cam": null, "pos": at}
+	var r := box.get_global_rect()
+	if not r.has_point(at) or r.size.x < 1.0 or r.size.y < 1.0:
+		return {"ok": false, "cam": null, "pos": at}
+	var vp: SubViewport = p["vp"]
+	var local := (at - r.position) * (Vector2(vp.size) / r.size)
+	return {"ok": true, "cam": p["cam"], "pos": local}
+
 func _make_pane(k: String) -> Dictionary:
 	var box := Control.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -1411,6 +1411,8 @@ func _process(delta: float) -> void:
 			elif all_up or jammed or _t > 90.0:
 				_say("%s get out alive, and come home with what they carried." % _names())
 				_finish()
+		"climb":
+			_climb_tick(delta)
 		"home":
 			pass
 	# D91: nobody ends a frame inside anybody. The settle runs LATE in the frame (a child node
@@ -3010,7 +3012,39 @@ func _bags_sweep() -> void:
 			(bn["node"] as Node3D).queue_free()
 	bag_nodes = keep
 
+## FX-17: the climb back is SHOWN. A delve from below floor 1 spends ~0.9 s per floor on the way up (cap 5 s) with the
+## party running the stairs and one line per floor, before the real hand-off home. Floor 1 goes straight out.
+var _climb_left := 0.0
+var _climb_floor := 0
 func _finish() -> void:
+	if state == "climb" or state == "home" or floor_no <= 1 or _alive().is_empty() or dun == null or not is_instance_valid(dun):
+		_finish_now()
+		return
+	state = "climb"
+	_climb_floor = floor_no
+	_climb_left = clampf(0.9 * float(floor_no), 2.5, 5.0)
+	_say("%s start the long climb up from floor %d." % [_names(), floor_no])
+	print("[CLIMB-BACK] floors=", floor_no, " secs=", _climb_left)
+
+func _climb_tick(delta: float) -> void:
+	_climb_left -= delta
+	var per := maxf(0.8, clampf(0.9 * float(floor_no), 2.5, 5.0) / float(maxi(floor_no, 1)))
+	var fl := maxi(1, int(ceil(_climb_left / per)))
+	if fl < _climb_floor:
+		_climb_floor = fl
+		_say("Floor %d. The stair keeps climbing." % fl)
+	var up: Vector3 = dun.info["entry"] + dun.global_position
+	for m in _alive():
+		var fb: HeroBody = m["body"]
+		if is_instance_valid(fb):
+			_go_file(m, up, roster.speed(m["h"]) * 1.1, delta, 0.9)
+			Rig.play(fb._anim, "Running_A")
+	if _climb_left <= 0.0:
+		state = "fight"          # leave the climb state, then the real hand-off
+		_say("The gate. The daylight. The count of fingers.")
+		_finish_now()
+
+func _finish_now() -> void:
 	for m in party:
 		var bb = m["body"]
 		if is_instance_valid(bb) and bb.has_method("compact"):

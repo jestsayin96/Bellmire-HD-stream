@@ -203,6 +203,7 @@ static func env_at(tree: SceneTree, p: Vector3, cheap := false) -> Environment:
 
 ## FX-13 B: one floor generates at a time across ALL parties (FIFO tickets). Two parties used to
 ## stack geometry/creature stages on the same frames (the 1346 ms _process, FPS 1 freezes).
+var floor_ready := false
 static var _gen_next := 0
 static var _gen_serving := 0
 static var _gen_since := 0
@@ -246,7 +247,9 @@ func build(n: int) -> void:
     # fit in one frame despite the yields between stages, because _atmos
     # and _decals were themselves monolithic single-frame functions.
     print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
+    floor_ready = false                  # FX-18 A: true only after the last stage; guards crowd settle etc.
     info = await FloorGen.build(self, n, Vector3.ZERO)
+    print("[FLOOR-DEFER] stage=cells floor=", floor_no, " cells=", (info.get("cells", {}) as Dictionary).size())
     await get_tree().process_frame
     await _dress()
     await get_tree().process_frame
@@ -277,6 +280,8 @@ func build(n: int) -> void:
             _swept += 1
     print("[MAYO-SWEEP] stage=done floor=", floor_no, " monsters=", _swept)
     print("[FLOOR-DEFER] stage=done floor=", floor_no)
+    floor_ready = true
+    print("[FLOOR-DEFER] stage=ready floor=", floor_no)
     _gen_serving = maxi(_gen_serving, _ticket) + 1        # FX-13 B: release the next party in line
     print("[FLOOR-DEFER] released ticket=", _ticket, " took_ms=", Time.get_ticks_msec() - _gen_since)
 

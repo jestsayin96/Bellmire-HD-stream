@@ -765,6 +765,8 @@ func _foes() -> Array:
 var _paths := {}                   # node -> [cells(world pts), t]
 
 func _cell_of(p: Vector3) -> Vector2i:
+	if not dun.info.has("grid"):
+		return Vector2i(-9999, -9999)       # FX-18 A: info is empty while the next floor builds
 	var G: float = dun.info["grid"]
 	var hw := (float(dun.info["w"]) - 1.0) * G * 0.5
 	var hh := (float(dun.info["h"]) - 1.0) * G * 0.5
@@ -1139,6 +1141,8 @@ func _crowd_fill() -> void:
 ## where a body of radius r may be set down: on a floor cell, r + the wall's 0.5 m clear of any
 ## wall, and out of every obstacle
 func _settle_ok(p: Vector3, r: float, _b: Node3D = null) -> bool:
+	if not dun.info.has("cells"):         # FX-18 A: floor-gen now yields; info is empty until the geometry stage lands
+		return false
 	var cells: Dictionary = dun.info["cells"]
 	var c := _cell_of(p)
 	if not cells.has(c):
@@ -1161,6 +1165,8 @@ func _settle_ok(p: Vector3, r: float, _b: Node3D = null) -> bool:
 ## D91c: the settle itself now lives in crowd.gd (Crowd.settle), shared with the town - one
 ## copy. Up to 48 bodies it checks every pair, as the loop that lived here did.
 func _crowd_settle() -> void:
+	if dun == null or not dun.info.has("cells") or not dun.floor_ready:
+		return                              # FX-18 A: nothing to settle against until the floor is ready
 	crowd_worst = Crowd.settle(_crowd_bodies(), _settle_ok)
 
 ## FX-15 A: every frame, every pair of living party bodies is pushed apart to DELVER_SEP, whatever

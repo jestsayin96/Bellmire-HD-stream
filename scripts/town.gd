@@ -753,6 +753,8 @@ func _ready() -> void:
         sfx.name = "Sfx"
         add_child(sfx)
         sfx.setup(self)
+    if OS.get_environment("JESTS_SELFTEST") == "delve":
+        call_deferred("_selftest_delve")
     # the player's own eye (only when the game is played, not under a test tool)
     if not OS.get_cmdline_args().has("--script"):
         var eye := RtsCamera.new()
@@ -6361,6 +6363,21 @@ func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:
 
 var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
 
+## FX-18 K: self-driven run (JESTS_SELFTEST=delve + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): six fake viewers
+## enlist and !delve, the clock runs at 4x, and the log carries the evidence. Posts nowhere, saves nothing.
+func _selftest_delve() -> void:
+    Engine.time_scale = 4.0
+    var V := [["1001", "JestFan", "knight"], ["1002", "MossyMage", "mage"], ["1003", "QuietArrow", "ranger"],
+              ["1004", "BigAxe", "barbarian"], ["1005", "DawnCleric", "cleric"], ["1006", "Stabbity", "rogue"]]
+    var t := 6.0
+    for i in V.size():
+        get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: chat_line(V[i][0], V[i][1], "!enlist " + V[i][2]))
+        t += 1.5
+    for i in V.size():
+        get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: chat_line(V[i][0], V[i][1], "!delve"))
+        t += 1.5
+    print("[SELFTEST] delve queued, 6 viewers, time_scale=4")
+
 func _dress_shops() -> void:
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()
     wood.uv1_triplanar = true
@@ -7329,7 +7346,7 @@ func _start_guild() -> void:
     add_child(roster)
     # heroes persist between streams (old rule: user://roster.json, saved every
     # 30 s). Test harnesses run with --script and must never touch the real save.
-    persist = not OS.get_cmdline_args().has("--script")
+    persist = not OS.get_cmdline_args().has("--script") and OS.get_environment("JESTS_NO_PERSIST") != "1"   # FX-18 K: self-driven runs never touch the real save
     if persist:
         roster.load_all()
         for uid in roster.heroes:

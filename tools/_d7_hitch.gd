@@ -113,11 +113,11 @@ func _bench() -> void:
         var a := Time.get_ticks_usec()
         d.floor_no = n
         d._rng.seed = hash("hd:%d" % n)
-        d.info = FloorGen.build(d, n, Vector3.ZERO)
+        d.info = await FloorGen.build(d, n, Vector3.ZERO)
         var b := Time.get_ticks_usec()
-        d._dress()
+        await d._dress()
         var c := Time.get_ticks_usec()
-        d._people()
+        await d._people()
         var e := Time.get_ticks_usec()
         var cnt := [0]
         var walk := func(nd: Node, me: Callable) -> void:

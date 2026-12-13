@@ -840,6 +840,8 @@ func _solid_at(p: Vector3) -> bool:
 		var dn: DungeonHD = _cam_delve.dun
 		if p.y > dn.global_position.y + DUN_WALL_TOP:
 			return false
+		if not dn.info.has("cells") or not dn.info.has("grid"):
+			return false          # FX-18 A: the next floor is still being built; nothing is solid yet
 		return not (dn.info["cells"] as Dictionary).has(_cam_delve._cell_of(p))
 	var q := Vector2(p.x, p.z)
 	for r in _near:

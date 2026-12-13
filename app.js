@@ -394,6 +394,7 @@ function render(p) {
   renderRoll(arr(p.guild_roll));
   renderFallen(arr(p.fallen));
   try { renderBags(p.bags); } catch (e) { /* the bag map must never break the rest of the page */ }
+  try { renderDeathBags(p.death_bags); } catch (e) { /* FX-17: reclaim list must never break the page */ }
   renderCommands(p.commands);
   renderRolls(p.rolls);
   renderLore();
@@ -2292,6 +2293,40 @@ function renderBags(raw) {
     list.append(li);
   }
   box.append(list);
+}
+// FX-17 #10: dropped loot bags a fallen hero's owner can still reclaim with channel points.
+// The viewer redeems "Bellmire: Reclaim Loot Bag" (500 pts) on Twitch and types the bag id or the
+// hero's name; the game checks the owner and refunds on no match. All text goes through textContent.
+const RECLAIM_POINTS = 500;
+function renderDeathBags(raw) {
+  const box = $("bagsBox");
+  if (!box || !Array.isArray(raw) || !raw.length) return;
+  const sec = el("div", "reclaimbox");
+  sec.append(el("h3", "st-h", "Dropped Loot Bags \u2014 reclaim with channel points"));
+  const ul = el("ul", "reclaimlist");
+  for (const b of raw.slice(0, 40)) {
+    if (b == null || typeof b !== "object") continue;
+    const id = ctrlStrip(String(b.id || "")).slice(0, 80);
+    if (!id) continue;
+    const c = (b.contents && typeof b.contents === "object") ? b.contents : {};
+    const li = el("li", "reclaimrow");
+    li.append(el("b", null, ctrlStrip(String(b.hero_name || "Someone")).slice(0, 40)));
+    li.append(el("span", null, " \u00b7 floor " + num(pickNum(b.floor) || 0) + " \u00b7 " + num(pickNum(c.gold) || 0) + " gold, " +
+      num(pickNum(c.potions) || 0) + " potions \u00b7 " + bagLeft(pickNum(b.expires_in_s)) + " left"));
+    const code = el("code", "bagid", id);
+    li.append(el("span", null, " "), code);
+    const btn = el("button", "reclaimbtn", "Copy bag ID \u2014 Reclaim (" + RECLAIM_POINTS + " pts)");
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      try { navigator.clipboard.writeText(id); } catch (e) { /* fallback: the id is shown beside the button */ }
+      window.open("https://www.twitch.tv/jestsayin96", "_blank", "noopener");
+      btn.textContent = "Copied \u2014 paste it into the Reclaim Loot Bag redemption";
+    });
+    li.append(el("span", null, " "), btn);
+    ul.append(li);
+  }
+  sec.append(ul);
+  box.append(sec);
 }
 // H147: fallen memorial icons — src from page-owned FALLEN_ICONS, safe for img.src (security invariant #2)
 var FALLEN_ICONS = { empty: "web/icons/fallen/fallen_empty.png", stone: "web/icons/fallen/fallen_stone.png" };

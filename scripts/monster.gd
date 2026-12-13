@@ -183,6 +183,13 @@ static var _miniboss_anim_logged := {}
 static var _mayo_spawn_logged := {}
 ## SV-214-D: cap of 40 miss-trace prints per boot so triage buffer stays readable.
 static var _miss_count := 0
+static func _is_garment_name(nm: String) -> bool:
+    var l := nm.to_lower()
+    for w in ["robe", "tunic", "shirt", "cloak", "dress", "garment", "outfit"]:
+        if l.contains(w):
+            return true
+    return false
+
 static func apply_mayo_fallback(root: Node, kind: String) -> void:
     if root == null:
         return
@@ -268,7 +275,8 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         if _is_character_kind and sm.albedo_texture == null and not _is_white:
                             var _bnm := String((n as MeshInstance3D).name)
                             if _bnm in ["Body", "Head", "Hat", "Hood", "Cape", "ArmLeft", "ArmRight", "LegLeft", "LegRight"] \
-                                    or _bnm.begins_with("Body") or _bnm.begins_with("Head") or _bnm.begins_with("Leg") or _bnm.begins_with("Arm"):
+                                    or _bnm.begins_with("Body") or _bnm.begins_with("Head") or _bnm.begins_with("Leg") or _bnm.begins_with("Arm") \
+                                    or _is_garment_name(_bnm):   # FX-8 H3: a cream robe/tunic over a fine body
                                 var _bmx: float = maxf(maxf(c.r, c.g), c.b)
                                 var _bmn: float = minf(minf(c.r, c.g), c.b)
                                 var _bsat: float = 0.0 if _bmx <= 0.0 else (_bmx - _bmn) / _bmx

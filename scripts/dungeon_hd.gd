@@ -268,6 +268,14 @@ func build(n: int) -> void:
     # across ~5 frames instead of landing in one.
     print("[FLOOR-DEFER] stage=decals floor=", floor_no)
     await _decals()
+    # FX-9 A / FX-17: the mayo hook rides the end of floor generation, so every monster the floor spawned is
+    # swept once more after the whole floor stands (late spawns can no longer miss the boot sweep).
+    var _swept := 0
+    for _c in get_children():
+        if _c is Monster and (_c as Monster).def != null:
+            Monster.apply_mayo_fallback(_c, String((_c as Monster).def.get("family", "")))
+            _swept += 1
+    print("[MAYO-SWEEP] stage=done floor=", floor_no, " monsters=", _swept)
     print("[FLOOR-DEFER] stage=done floor=", floor_no)
     _gen_serving = maxi(_gen_serving, _ticket) + 1        # FX-13 B: release the next party in line
     print("[FLOOR-DEFER] released ticket=", _ticket, " took_ms=", Time.get_ticks_msec() - _gen_since)

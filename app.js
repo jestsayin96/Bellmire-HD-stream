@@ -10335,6 +10335,33 @@ function finderOpen(r) {
     hallDiv.append(el("p", "note", SHADOW_TEXT.hall_note || "What the hall takes, the town may take back."));
     card.append(hallDiv);
 
+    // --- FX-6 E: the Dark Guild contract board. Members only; the engine publishes row.contracts for members and nothing for anyone else. ---
+    if (inHall && h.contracts && typeof h.contracts === "object") {
+      var cDiv = el("div", "shadow-contracts");
+      cDiv.append(el("h4", "room-h", "Dark Guild contracts"));
+      var cs = h.contracts;
+      cDiv.append(el("p", "note", "Rank: " + cleanName(String(cs.rank || "Cutpurse")).slice(0, 30) + " (" + (+cs.rank_pts || 0) + " pts) \u00b7 " + (+cs.total || 0) + " done. A job takes about two minutes; a failed one lands you in jail."));
+      var cAct = String(cs.active || "");
+      for (const b of (Array.isArray(cs.board) ? cs.board : [])) {
+        if (!b || typeof b !== "object") continue;
+        var row = el("div", "shadow-contract");
+        row.append(el("b", "", cleanName(String(b.name || "")).slice(0, 40)), el("span", "", "  " + cleanName(String(b.kind || "")).slice(0, 16) + " \u00b7 " + (+b.gold || 0) + "g"));
+        row.append(el("p", "note", cleanName(String(b.desc || "")).slice(0, 140)));
+        if (cAct === "" ) {
+          var tk = el("button", "chip", "Take it"); tk.type = "button";
+          tk.addEventListener("click", () => { send({ kind: "shadow_job", args: [["contract"]] }, { contract: String(b.id || "") }); });
+          row.append(tk);
+        }
+        cDiv.append(row);
+      }
+      if (cAct !== "") {
+        var cl = el("button", "chip on", +cs.ready_in > 0 ? "Claim (ready in " + (+cs.ready_in) + "s)" : "Claim the contract"); cl.type = "button";
+        cl.addEventListener("click", () => { send({ kind: "shadow_job", args: [["contract"]] }, { contract: "claim" }); });
+        cDiv.append(cl);
+      }
+      card.append(cDiv);
+    }
+
     // --- DARK BOARD section ---
     var boardDiv = el("div", "shadow-board");
     boardDiv.append(el("h4", "room-h", SHADOW_TEXT.board_title || "The dark board"));

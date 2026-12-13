@@ -1378,6 +1378,12 @@ func _subject_name(n) -> String:
 					var hh: Dictionary = m.get("h", {})
 					return _hero_label(hh, String(hh.get("id", "")))
 	if n is Townsfolk:
+		# FX-13 FX10-C: name the person ("Caravan master"), fall back to the role, then the generic line
+		var tf: Townsfolk = n
+		if String(tf.person_name) != "":
+			return HeroBody.clamp_name(String(tf.person_name))
+		if String(tf.role) != "":
+			return "the " + String(tf.role)
 		return "a townsperson"
 	var am = town.get("animals")
 	if am is Array and (am as Array).has(n):

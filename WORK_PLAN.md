@@ -4178,3 +4178,19 @@ Go/no-go: GO for Mr E's live SV-210 retest. Watch godot.log for:
 - 0 SCRIPT ERROR / 0 Invalid access
 
 Wrap: `claude/supervisor-dec13-0008-SV210-STRUCTURAL-POLISH-BOSS-SHIPPED.md`
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-211 - 2026-12-13 00:45 CT)
+
+SV-211 shipped `laptop` HEAD. Tier-1 close-everything pass, 6 of 6
+sections landed. NO deferments beyond §H (dungeon floor defer
+promoted from SV-210; LANDED in §A).
+
+Audits in project:
+- claude/sv211-building-material-audit.md (97 of 243 GLBs flagged)
+- claude/sv211-non-bestiary-char-hunt.md (62 call-sites)
+- claude/sv211-hero-class-mesh-audit.md (15 classes, 2 flagged)
+
+SV-212 + SV-213 directives already filed, queue on this slot.
+
+Wrap: claude/supervisor-dec13-0045-SV211-TIER1-CLOSE-EVERYTHING-SHIPPED.md

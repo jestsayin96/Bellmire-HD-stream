@@ -291,9 +291,79 @@ func body_of(uid: String) -> Node3D:
 		return hs[uid]
 	return null
 
+## FX-18 H: weather rendered only in the DIRECTOR pane (one world-space emitter at 40 m, 220 m wide - the
+## small panes saw a few stray drops or none). Each non-director pane now carries its own emitter that
+## follows its camera, so rain / snow / thunder reads in every pane. Called by town._weather_state.
+var _pane_weather_kind := "clear"
+func set_pane_weather(kind: String, intensity: float) -> void:
+	_pane_weather_kind = kind
+	var n := 0
+	for k in _panes.keys():
+		if String(k) == "director":
+			continue
+		var cam: Camera3D = _panes[k].get("cam", null)
+		if cam == null or not is_instance_valid(cam):
+			continue
+		var old := cam.get_parent().get_node_or_null("PaneWeather")
+		if old != null:
+			old.queue_free()
+		if kind == "clear":
+			continue
+		var p := CPUParticles3D.new()
+		p.name = "PaneWeather"
+		p.top_level = true
+		p.local_coords = false
+		p.emitting = true
+		p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+		p.emission_box_extents = Vector3(14.0, 0.2, 14.0)
+		p.direction = Vector3(0, -1, 0)
+		p.spread = 3.0
+		p.amount = int(clampf(500.0 * intensity, 250.0, 700.0))
+		p.lifetime = 1.4
+		p.gravity = Vector3(0, -12.0, 0)
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.025, 0.55)
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+		mat.albedo_color = Color(0.7, 0.82, 1.0, 0.55)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		qm.material = mat
+		if kind == "snow":
+			qm.size = Vector2(0.14, 0.14)
+			mat.albedo_color = Color(1, 1, 1, 0.9)
+			p.initial_velocity_min = 0.5
+			p.initial_velocity_max = 1.5
+			p.gravity = Vector3(0, -1.2, 0)
+			p.lifetime = 7.0
+			p.amount = 450
+		else:
+			p.initial_velocity_min = 10.0
+			p.initial_velocity_max = 14.0
+		p.mesh = qm
+		cam.get_parent().add_child(p)
+		n += 1
+	print("[WEATHER-PANES] kind=", kind, " panes=", n)
+
+func _follow_pane_weather() -> void:
+	if _pane_weather_kind == "clear":
+		return
+	for k in _panes.keys():
+		var cam: Camera3D = _panes[k].get("cam", null)
+		if cam == null or not is_instance_valid(cam):
+			continue
+		var w := cam.get_parent().get_node_or_null("PaneWeather")
+		if w == null:
+			continue
+		var fwd := -cam.global_transform.basis.z
+		fwd.y = 0.0
+		fwd = fwd.normalized() if fwd.length() > 0.01 else Vector3.ZERO
+		(w as Node3D).global_position = cam.global_position + fwd * 7.0 + Vector3(0, 9.0, 0)
+
 func _process(delta: float) -> void:
 	if _suspended:
 		return                              # L51: the Satchel holds the screen
+	_follow_pane_weather()
 	var real := delta / maxf(Engine.time_scale, 0.001)
 	var changed := false
 	for l in LANES:

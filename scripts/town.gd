@@ -472,6 +472,7 @@ const FEED_TAG_MAX := 256
 var festival := false
 var festival_at := Vector3.ZERO
 var _fest_t := randf_range(150.0, 260.0)
+var _fest_census_t := 5.0
 var _fest_left := 0.0
 static var fests := 0            # tools/_d20b_test.gd
 ## D29: the working town has a VOICE. D42 gave footfalls and folk their voices;
@@ -757,6 +758,10 @@ func _ready() -> void:
         call_deferred("_selftest_delve")
     if OS.get_environment("JESTS_AUDIT") == "mayo":
         get_tree().create_timer(15.0, true, false, true).timeout.connect(_audit_mayo)
+    if OS.get_environment("JESTS_SELFTEST") == "festival":
+        get_tree().create_timer(12.0, true, false, true).timeout.connect(func(): print("[SELFTEST] start_festival -> ", start_festival("gift", ["Tester"], "Tester")))
+    if OS.get_environment("JESTS_WEATHER") != "":
+        get_tree().create_timer(8.0, true, false, true).timeout.connect(func(): _weather_state(OS.get_environment("JESTS_WEATHER"), 0.9))
     var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here
     if _shot_dir != "":
         for _st in [25.0, 50.0, 80.0]:
@@ -5712,8 +5717,9 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     # Fireworks, confetti, forge boost, banner (when paid), fanfare.
     _festival_dress_upgrade(fest_big, buyer)
     # SV-213-E: swap to festival music bed.
-    if fest_big:
-        _music_bed("res://assets/audio/music/music_victory.wav", 2.0)
+    _music_bed("res://assets/audio/music/music_victory.wav", 2.0)        # FX-18 I: every festival has its music, not only gifted ones
+    get_tree().create_timer(2.5).timeout.connect(func() -> void:
+        print("[FESTIVAL-MUSIC] bed_playing=", _music_bed_player != null and _music_bed_player.playing, " path=", _music_bed_current_path))
     feed.append(_fest_pick("gift_openings") if paid else _fest_pick("openings", reason))
     tag_feed("festival", fest_who)
     fest_log.append([reason, fest_big, buyer])
@@ -5756,6 +5762,19 @@ func _festival_pass(delta: float) -> void:
     if economy == null:
         return
     if festival:
+        _fest_census_t -= delta
+        if _fest_census_t <= 0.0:                    # FX-18 I: evidence line - who is actually celebrating
+            _fest_census_t = 20.0
+            var _acts := {"dance": 0, "drink": 0, "haggle": 0, "cheer": 0}
+            var _near := 0
+            for _fc in get_children():
+                if _fc is Townsfolk:
+                    var _tf := _fc as Townsfolk
+                    if Vector2(_tf.global_position.x - festival_at.x, _tf.global_position.z - festival_at.z).length() <= 30.0:
+                        _near += 1
+                    if _tf._at_fest and _acts.has(_tf._fest_act):
+                        _acts[_tf._fest_act] += 1
+            print("[FESTIVAL] celebrating acts=", _acts, " within30m=", _near, " caravans=", _caravans.size(), " reason=", fest_reason)
         _fest_left -= delta
         _fest_trade(delta)
         _fest_talk(delta)
@@ -9737,6 +9756,9 @@ func _weather_state(kind: String, intensity: float = 0.6) -> void:
     if _weather_particles != null and is_instance_valid(_weather_particles):
         _weather_particles.queue_free()
         _weather_particles = null
+    for _sc in get_children():
+        if _sc is Spotlight:
+            (_sc as Spotlight).set_pane_weather(kind, intensity)     # FX-18 H: rain in every pane
     if kind == "clear":
         print("[WEATHER] state=clear (cleared)")
         return

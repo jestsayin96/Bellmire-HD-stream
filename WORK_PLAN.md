@@ -4259,3 +4259,41 @@ Mr E on 48-hour revenue clock, 56 delve KINDs FROZEN.
 FINAL LAUNCH CHECKLIST walked below.
 
 Wrap: claude/supervisor-dec13-0120-SV213-TIER3-WEATHER-RAID-ENDINGS-SHIPPED.md
+
+
+## FOR THE TEAM LEAD + NEXT SUPERVISOR (SV-214 - 2026-12-13 02:15 CT)
+
+SV-214 HOTFIX shipped `laptop` HEAD d1baf7531. 6 of 6 sections, all P0.
+
+Mr E's live retest of SV-213 died at boot with 193 debugger errors. Root
+cause: SV-212-F _cheer_smith_boost used .modulate on MeshInstance3D which
+is a CanvasItem (2D) property. Festival auto-fired at boot and cascaded.
+
+  §A MODULATE CRASH FIX: swap to material_override + StandardMaterial3D
+     emission in _cheer_smith_boost. Original material cached per-instance
+     id. Eliminates the boot-blocking crash at town.gd:8829.
+  §B DEBUGGER TRIAGE: ran --headless --quit-after 15. Pre-fix: 193 errors
+     cascading from modulate crash + compressed-texture get_pixel. Post-fix:
+     SCRIPT ERROR 0, ERROR 4 (pre-existing notables.gd dummy-storage
+     callback - harmless on real GPU), WARNING 0. Doc:
+     claude/sv214-debugger-triage.md
+  §C FESTIVAL AUTO-FIRE GATE: new ALLOW_AUTO_FESTIVAL const at top of
+     town.gd (default false). Market timer path and hero-return branch
+     both gated behind it with [FESTIVAL-GATE] prints. Viewer bits gift
+     path (_fest_pending -> "gift") untouched.
+  §D GREEN ROOF DETECTOR BROADENED: apply_mayo_fallback samples
+     albedo_texture centre pixel with is_compressed()/decompress guard.
+     Wide detector now applies to building meshes without roof/shingle/
+     tile/etc in their names. [WRONG-GREEN-MISS] trace with 40-cap.
+  §E CREAM FIGURE DETECTOR: same code path - character meshes with a
+     texture get sampled and classified. [WIDE-FALLBACK-MISS] trace.
+  §F SOFT CHARACTER SEPARATION: townsfolk is Node3D (no physics), so
+     _soft_separation_pass runs every 20 physics ticks (~3 Hz), lod<=1,
+     pushing each townsfolk 1/3 of any <0.75m overlap away through
+     keep_walkable. [COLLISION-CHECK] print once per instance. 16 fired
+     in 15s boot test.
+
+Headless 15s boot: rc=0, crash gone, festival quiet, collision active,
+detector traces readable within caps.
+
+Wrap: claude/supervisor-dec13-0215-SV214-HOTFIX-MODULATE-FESTIVAL-COLLISION-SHIPPED.md

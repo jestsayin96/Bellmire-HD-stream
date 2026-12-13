@@ -185,6 +185,8 @@ func claim(user_id: String) -> String:
 	h["gold"] = int(h.get("gold", 0)) + gold
 	h["bounty_total"] = int(h.get("bounty_total", 0)) + 1
 	h["bounty_last_claim"] = Time.get_unix_time_from_system()
+	if town and town.morality != null:
+		town.morality.shift(user_id, 1, "bounty_claim")   # FX-6 G
 	_clear_bounty(h, user_id)
 	# S300: notification_lines wiring
 	if town and town.has_node("Notifications"):

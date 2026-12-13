@@ -249,6 +249,9 @@ func _end_rally(result: String) -> void:
 				line = "%s has fallen. The town holds." % boss_name
 			_say(line)
 			_distribute_rewards()
+			if town and town.morality != null:   # FX-6 G: standing against the boss is the light side
+				for _mu in participants:
+					town.morality.shift(String(_mu), 2, "rally_boss_down")
 		"lapsed":
 			var line := _rl_pick("lapsed", {"name": boss_name})
 			if line == "":

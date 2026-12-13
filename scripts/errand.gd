@@ -146,6 +146,8 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	var _ename := String(h.get("errand", ""))
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "errand_done", {"name": h.get("name", ""), "item": _ename, "gold": str(pay)})
+	if town and town.morality != null:
+		town.morality.shift(user_id, 1, "errand_done")   # FX-6 G: honest work nudges the score up
 	_clear(h, user_id)
 
 func _clear(h: Dictionary, user_id: String) -> void:

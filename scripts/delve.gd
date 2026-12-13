@@ -1802,6 +1802,9 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			m["swing"] = float(m["swing"]) - delta * _pace(m)
 			# S64: a mending is a spell, and a spell spends mana - a dry mender holds it until the fight ends
 			if low != null and float(m["swing"]) <= 0.0 and roster.spend_mana(h):
+				if not bool(m.get("mend_good", false)) and town and town.get("morality") != null:   # FX-6 G: once per floor, no farming
+					m["mend_good"] = true
+					town.morality.shift(String(m.get("uid", "")), 1, "heal_ally")
 				m["swing"] = float(Economy.healing_rules()["mend_interval_s"])   # D99: classes.json healing.mend_interval_s
 				# L47: choosing WHO to mend is a decision - say so when it is a close call
 				if float(low["hp"]) < float(low["max"]) * 0.35:
@@ -2688,6 +2691,9 @@ func _loot(alive: Array) -> void:
 	var eco = town.get("economy") if town else null
 	if eco:
 		eco.renown += (3 if uniq else 6) if boss else 1
+	if boss and town and town.get("morality") != null:   # FX-6 G: a lord slain lifts the party
+		for _gu in _party_uids(alive):
+			town.morality.shift(String(_gu), 1, "delve_victory")
 	haul["ore"] += floor_no * 0.6
 	haul["stone"] += floor_no * 0.45
 	if sd != 1 and st >= sdc - floor_no / 3:

@@ -978,6 +978,10 @@ func _process(delta: float) -> void:
 			breached = false
 			_say("The attack is driven off. The gates hold.")
 			raids_turned += 1
+			if town != null and town.get("morality") != null:   # FX-6 G: heroes standing in town when the raid broke
+				for _hb in get_tree().get_nodes_in_group("viewer_heroes"):
+					if not bool(_hb.get("npc")) and String(_hb.get("user_id")) != "":
+						town.morality.shift(String(_hb.get("user_id")), 1, "raid_defended")
 			# SV-212-B: non-Jestiny raid end banner. Jestiny-side end banner
 			# is handled below in the _jestiny_present branch; this fires
 			# ONLY for ordinary bandit raids (no Jestiny), which Mr E had no

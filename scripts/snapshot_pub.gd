@@ -965,6 +965,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     # S274 (additive): per-hero bag count for the hub profile.
     row["bags_out"] = town.get_node("Dropbag").bags_for_hero(id) if town and town.has_node("Dropbag") else 0
     # S276 (additive): morality + shadow hall fields for the hub profile.
+    row["profile_image_url"] = String(h.get("profile_image_url", ""))   # FX-6 B: Twitch CDN picture URL, "" until fetched
     row["morality"] = int(h.get("morality", 0))
     row["alignment"] = load("res://scripts/morality.gd").tier_of(int(h.get("morality", 0)))
     row["shadow_hall"] = bool(h.get("shadow_hall", false))

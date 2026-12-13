@@ -317,6 +317,81 @@ func _helix(who: String, method: int, path: String, body: Variant = null) -> Dic
         return r
     return {"code": 0, "json": null}
 
+# ---------------------------------------------------------------- avatars (FX-6 B)
+# Each enlisted hero's Twitch profile picture is looked up ONCE (then re-checked weekly) with the bot token
+# via Helix /users, stored on the hero as profile_image_url, and published by snapshot_pub.gd. Only
+# static-cdn.jtvnw.net/jtv_user_pictures URLs are kept. Local/test ids are skipped.
+const AV_EVERY := 45.0
+const AV_BATCH := 50
+const AV_RECHECK := 604800.0
+const AV_PREFIX := "https://static-cdn.jtvnw.net/jtv_user_pictures/"
+var _av_t := 20.0
+var _av_busy := false
+
+func _av_key_ok(u: String) -> bool:
+    if u.is_valid_int():
+        return true
+    if u.begins_with("local_") or u.begins_with("test"):
+        return false
+    var re := RegEx.new()
+    re.compile("^[a-z0-9_]{3,25}$")
+    return re.search(u) != null
+
+func _tick_avatars(delta: float) -> void:
+    _av_t -= delta
+    if _av_t > 0.0 or _av_busy or town == null or not ("roster" in town) or town.roster == null:
+        return
+    _av_t = AV_EVERY
+    if _token_dead["bot"] or String(tokens["bot"].get("access_token", "")) == "":
+        return
+    var now := Time.get_unix_time_from_system()
+    var ids: Array = []
+    for uid in town.roster.heroes:
+        var u := String(uid)
+        if not _av_key_ok(u):
+            continue
+        var h: Dictionary = town.roster.heroes[uid]
+        if now - float(h.get("avatar_checked_at", 0.0)) < AV_RECHECK:
+            continue
+        ids.append(u)
+        if ids.size() >= AV_BATCH:
+            break
+    if ids.is_empty():
+        return
+    _av_busy = true
+    await _fetch_avatars(ids)
+    _av_busy = false
+
+func _fetch_avatars(ids: Array) -> void:
+    var q: Array = []
+    for u in ids:
+        q.append(("id=" if String(u).is_valid_int() else "login=") + String(u).uri_encode())
+    var r := await _helix("bot", HTTPClient.METHOD_GET, "/users?" + "&".join(q))
+    if int(r["code"]) != 200 or typeof(r["json"]) != TYPE_DICTIONARY:
+        _av_t = 300.0                       # back off; try again in 5 minutes
+        return
+    var got := {}
+    for e in (r["json"] as Dictionary).get("data", []):
+        if typeof(e) != TYPE_DICTIONARY:
+            continue
+        var url := String(e.get("profile_image_url", ""))
+        if url.begins_with(AV_PREFIX):
+            got[String(e.get("id", ""))] = url
+            got[String(e.get("login", "")).to_lower()] = url
+    var now := Time.get_unix_time_from_system()
+    var changed := false
+    for u in ids:
+        var key := String(u)
+        var h: Dictionary = town.roster.heroes.get(u, {})
+        if h.is_empty():
+            continue
+        if got.has(key.to_lower()):
+            h["profile_image_url"] = got[key.to_lower()]
+            changed = true
+        h["avatar_checked_at"] = now
+    if changed:
+        town.roster.save_all()
+
 # ---------------------------------------------------------------- rewards
 
 func _load_rewards() -> void:
@@ -449,6 +524,7 @@ func _process(delta: float) -> void:
         return
     _tick_tokens(delta)
     _tick_chat(delta)
+    _tick_avatars(delta)                        # FX-6 B
     _tick_subs_refresh(delta)
     if _token_dead["broadcaster"] or not _opened:
         return

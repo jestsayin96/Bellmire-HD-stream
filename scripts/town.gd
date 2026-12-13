@@ -755,6 +755,8 @@ func _ready() -> void:
         sfx.setup(self)
     if OS.get_environment("JESTS_SELFTEST") == "delve":
         call_deferred("_selftest_delve")
+    if OS.get_environment("JESTS_AUDIT") == "mayo":
+        get_tree().create_timer(15.0, true, false, true).timeout.connect(_audit_mayo)
     # the player's own eye (only when the game is played, not under a test tool)
     if not OS.get_cmdline_args().has("--script"):
         var eye := RtsCamera.new()
@@ -5925,6 +5927,8 @@ func _lay_sound_beds() -> void:
         sfx.bed("forge", anv, -1.0)
 
 func _process(delta: float) -> void:
+    _bunching_pass(delta)
+    _destack_pass(delta)
     if economy:
         _caravan_pass(delta)
     _update_crier_lines()          # S209: swap the crier's shout_lines on dawn/noon/dusk/night
@@ -6363,6 +6367,49 @@ func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:
 
 var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
 
+## FX-18 D: which townsfolk still render pale? Every body's surfaces AFTER the mayo fallback ran: role, model, mesh,
+## texture or not, albedo. Prints one [MAYO-AUDIT] line per pale-looking untextured surface plus a per-model summary.
+func _audit_mayo() -> void:
+    var by_model := {}
+    var bad := 0
+    for v in people:
+        if not is_instance_valid(v):
+            continue
+        var key := "%s|%s" % [v.model, v.role]
+        if not by_model.has(key):
+            by_model[key] = {"bodies": 0, "pale": 0}
+        by_model[key]["bodies"] += 1
+        var st: Array = [v]
+        while not st.is_empty():
+            var n: Node = st.pop_back()
+            for ch in n.get_children():
+                st.append(ch)
+            if not (n is MeshInstance3D) or (n as MeshInstance3D).mesh == null:
+                continue
+            var mi := n as MeshInstance3D
+            for i in mi.mesh.get_surface_count():
+                var m: Material = mi.get_active_material(i)
+                var tex := false
+                var c := Color(1, 1, 1)
+                if m is StandardMaterial3D:
+                    tex = (m as StandardMaterial3D).albedo_texture != null
+                    c = (m as StandardMaterial3D).albedo_color
+                elif m == null:
+                    c = Color(1, 1, 1)
+                else:
+                    continue
+                var mx := maxf(maxf(c.r, c.g), c.b)
+                var mn := minf(minf(c.r, c.g), c.b)
+                var sat := 0.0 if mx <= 0.0 else (mx - mn) / mx
+                if not tex and mx > 0.6 and sat < 0.35:
+                    bad += 1
+                    by_model[key]["pale"] += 1
+                    if bad <= 40:
+                        print("[MAYO-AUDIT] name=%s role=%s model=%s mesh=%s albedo=(%.2f,%.2f,%.2f) mat=%s" % [v.person_name, v.role, v.model, mi.name, c.r, c.g, c.b, "null" if m == null else m.get_class()])
+    for k in by_model:
+        print("[MAYO-AUDIT] summary ", k, " bodies=", by_model[k]["bodies"], " pale_surfaces=", by_model[k]["pale"])
+    print("[MAYO-AUDIT] total_pale_surfaces=", bad)
+
 ## FX-18 K: self-driven run (JESTS_SELFTEST=delve + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): six fake viewers
 ## enlist and !delve, the clock runs at 4x, and the log carries the evidence. Posts nowhere, saves nothing.
 func _selftest_delve() -> void:
@@ -6377,6 +6424,88 @@ func _selftest_delve() -> void:
         get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: chat_line(V[i][0], V[i][1], "!delve"))
         t += 1.5
     print("[SELFTEST] delve queued, 6 viewers, time_scale=4")
+
+## FX-18 C: every 15 s, how bunched is the town? Nearest-neighbour distance over the bodies out of doors, and the
+## pairs closer than 0.8 m that are NOT at an explicit gathering spot (market, tavern yard, festival square).
+## FX-18 C: bodies stacked inside each other (< 0.45 m) are the "4 rings in one" Mr E saw: the soft separation
+## cannot move a body whose pushes all land in a footprint (door/stall), so every 2 s a stacked body is set down on the
+## nearest walkable spot >= 0.9 m from the one it overlaps. Indoors, led, carting and stay-post bodies are left alone.
+var _destack_t := 2.0
+var _destack_total := 0
+func _destack_pass(delta: float) -> void:
+    _destack_t -= delta
+    if _destack_t > 0.0:
+        return
+    _destack_t = 2.0
+    var moved := 0
+    var n := people.size()
+    for i in n:
+        var a: Townsfolk = people[i]
+        if not is_instance_valid(a) or not a.visible or a.inside or a.stay or a.leader != null or a.cart != null or a.global_position.y < -50.0:
+            continue
+        for j in range(i + 1, n):
+            var b: Townsfolk = people[j]
+            if not is_instance_valid(b) or not b.visible or b.inside or b.global_position.y < -50.0:
+                continue
+            if Vector2(a.global_position.x - b.global_position.x, a.global_position.z - b.global_position.z).length() >= 0.45:
+                continue
+            var base := a.global_position
+            var placed := false
+            for k in 8:
+                var ang := float(k) * TAU / 8.0 + float(a.get_instance_id() % 7)
+                var cand: Vector3 = keep_walkable(base + Vector3(cos(ang), 0.0, sin(ang)) * 1.0)
+                if Vector2(cand.x - b.global_position.x, cand.z - b.global_position.z).length() >= 0.8:
+                    a.global_position = Vector3(cand.x, height_at(cand.x, cand.z), cand.z)
+                    placed = true
+                    moved += 1
+                    break
+            if placed:
+                break
+    if moved > 0:
+        _destack_total += moved
+        print("[DESTACK] moved=%d total=%d" % [moved, _destack_total])
+
+var _bunch_t := 15.0
+func _bunching_pass(delta: float) -> void:
+    _bunch_t -= delta
+    if _bunch_t > 0.0:
+        return
+    _bunch_t = 15.0
+    var pts: Array = []
+    for v in people:
+        if is_instance_valid(v) and v.visible and not v.inside and v.global_position.y > -50.0:
+            pts.append(v)
+    var n := pts.size()
+    var gather: Array = []
+    for g in [_market_pos, tavern_at]:
+        if g is Vector3 and g != Vector3.ZERO and g != Vector3.INF:
+            gather.append(g)
+    var sum_nn := 0.0
+    var close := 0
+    var worst := ""
+    var worst_d := 99.0
+    for i in n:
+        var a: Townsfolk = pts[i]
+        var nn := 99.0
+        for j in n:
+            if i == j:
+                continue
+            var b: Townsfolk = pts[j]
+            var d := Vector2(a.global_position.x - b.global_position.x, a.global_position.z - b.global_position.z).length()
+            nn = minf(nn, d)
+            if j > i and d < 0.8:
+                var at_g := false
+                for gp in gather:
+                    if Vector2(a.global_position.x - gp.x, a.global_position.z - gp.z).length() < 14.0:
+                        at_g = true
+                if not at_g:
+                    close += 1
+                    if d < worst_d:
+                        worst_d = d
+                        worst = "%s/%s role=%s/%s at=(%.0f,%.0f)" % [a.person_name, b.person_name, a.role, b.role, a.global_position.x, a.global_position.z]
+        if nn < 99.0:
+            sum_nn += nn
+    print("[BUNCHING] n=%d avg_nn=%.2f pairs_lt_0.8_outside_gathering=%d %s" % [n, sum_nn / maxf(1.0, float(n)), close, ("worst=" + worst) if worst != "" else ""])
 
 func _dress_shops() -> void:
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()

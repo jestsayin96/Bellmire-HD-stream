@@ -185,7 +185,7 @@ static var _mayo_spawn_logged := {}
 static var _miss_count := 0
 static func _is_garment_name(nm: String) -> bool:
     var l := nm.to_lower()
-    for w in ["robe", "tunic", "shirt", "cloak", "dress", "garment", "outfit"]:
+    for w in ["robe", "tunic", "shirt", "cloak", "cape", "dress", "garment", "outfit"]:
         if l.contains(w):
             return true
     return false

@@ -769,7 +769,40 @@ static func dress_cosmetics(model_root: Node, h: Dictionary) -> void:
                 kc["cloth"] = dye_col
             _build_cloak(ck, kc)
     if cos.has("hat"):
-        _hat(model_root, sk, String(cos["hat"]))
+        # SV-213-D: class-sensitive hat filter. Light-armour melee classes
+        # (duelist, rogue, ranger, monk, bard) must never wear a caster-coded
+        # hat silhouette - the fall-through case in _hat() renders a plain
+        # cone that reads as a wizard. Duelist was catching this exact path
+        # (SV-212 §F carryover). We also skip any key whose text contains
+        # wizard/mage/witch/sorcerer/pointed/star. Trace print is the audit.
+        var _hc := String(h.get("class", ""))
+        var _hk := String(cos["hat"])
+        var _is_caster_class := _hc in ["cleric", "wizard", "sorcerer", "warlock", "druid"]
+        var _is_caster_hat := false
+        var _hkl := _hk.to_lower()
+        for _pat in ["wizard", "mage", "witch", "sorcer", "pointed", "star_hat", "conical"]:
+            if _hkl.contains(_pat):
+                _is_caster_hat = true
+                break
+        # Known hat keys that gear.gd's _hat() match actually renders safely.
+        var _is_known_shape := _hk in [
+            "wide_hat", "straw_hat", "feather_cap", "crown_of_ash",
+            "guild_hood", "mire_hood", "bell_coif", "watch_helm",
+            "miller_cap", "ford_circlet", "guard_helm", "plumed_helm",
+        ]
+        var _skip := false
+        if _is_caster_hat and not _is_caster_class:
+            _skip = true
+        elif not _is_known_shape and _hc in ["duelist", "rogue", "ranger", "monk", "bard"]:
+            # Light-armour classes never fall through to the plain-cone default.
+            _skip = true
+        print("[DUELIST-TRACE] class=", _hc, " hat=", _hk,
+              " caster_class=", _is_caster_class,
+              " caster_hat=", _is_caster_hat,
+              " known=", _is_known_shape,
+              " skip=", _skip)
+        if not _skip:
+            _hat(model_root, sk, _hk)
     if cos.has("banner"):
         var it := Roster.item(String(cos["banner"]))
         var bn := _piece(sk, "chest", "eq_banner", _mat_c(Color(0.35, 0.25, 0.15), 0.0))

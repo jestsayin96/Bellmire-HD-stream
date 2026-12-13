@@ -5612,6 +5612,9 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     # SV-212-A: visible festival upgrade on top of _dress_festival's pennons.
     # Fireworks, confetti, forge boost, banner (when paid), fanfare.
     _festival_dress_upgrade(fest_big, buyer)
+    # SV-213-E: swap to festival music bed.
+    if fest_big:
+        _music_bed("res://assets/audio/music/music_victory.wav", 2.0)
     feed.append(_fest_pick("gift_openings") if paid else _fest_pick("openings", reason))
     tag_feed("festival", fest_who)
     fest_log.append([reason, fest_big, buyer])
@@ -5623,6 +5626,8 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
 func _end_festival() -> void:
     festival = false
     _strike_festival()
+    # SV-213-E: stop festival music bed; town ambience returns.
+    _music_bed_stop(3.0)
     var ln := _fest_pick("gift_closings") if fest_reason == "gift" else _fest_pick("closings")
     if fest_trades > 0:
         ln += "  (%d lots sold on the square, %d gold to the treasury)" % [fest_trades, fest_gold]
@@ -8985,9 +8990,92 @@ func _nonjestiny_raid_start(source: String) -> void:
 func _nonjestiny_raid_end(victory: bool) -> void:
     if has_method("_set_raid_ambience"):
         call("_set_raid_ambience", false)
-    var line := "THE ATTACK IS DRIVEN OFF" if victory else "BELLMIRE FALLS"
-    _set_twitch_banner(line, "incoming_raid", 4.0)
+    # SV-213-B / SV-213-C: branch on victory / defeat. SV-212 just set the
+    # twitch banner; now we add fireworks + fanfare on victory, smoke +
+    # panic + red banner on defeat.
+    if victory:
+        _raid_victory_dress()
+    else:
+        _raid_defeat_dress()
     print("[RAID-AMBIENCE] non-jestiny raid end victory=", victory)
+
+## SV-213-B: non-Jestiny raid victory. "BELLMIRE STANDS" banner 6 s hold +
+## 2 s fade, three firework CPUParticles bursts spaced 3 s, arcade fanfare.
+func _raid_victory_dress() -> void:
+    _cheer_banner("BELLMIRE STANDS", 6.0, 2.0)
+    _festival_fireworks(3)
+    if _has_audio_bank():
+        var _fnf := "res://assets/audio/sfx/events/arcade_fanfare_1.wav"
+        if ResourceLoader.exists(_fnf):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_fnf)
+            a.volume_db = -4.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(6.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    print("[RAID-VICTORY] banner + fireworks + fanfare")
+
+## SV-213-C: non-Jestiny raid defeat / wipe. "BELLMIRE FALLS" red banner
+## 8 s hold, panic state for townsfolk, smoke CPUParticles3D at 3-5 plot
+## centres, low rumble sfx reused from SV-199 weather audio. Economy
+## damage is unchanged - only the visual layer is new.
+func _raid_defeat_dress() -> void:
+    _set_twitch_banner("BELLMIRE FALLS", "incoming_raid", 8.0)
+    if has_method("_raid_panic"):
+        call("_raid_panic", true)
+    _raid_defeat_smoke(4)
+    if _has_audio_bank():
+        var _rum := "res://assets/audio/ambient/weather_thunder_crack.wav"
+        if ResourceLoader.exists(_rum):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_rum)
+            a.volume_db = -2.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(5.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    print("[RAID-DEFEAT] banner + panic + smoke + rumble")
+
+func _raid_defeat_smoke(count: int) -> void:
+    if _market_pos == Vector3.ZERO:
+        return
+    var rng := RandomNumberGenerator.new()
+    rng.randomize()
+    var fired := 0
+    for i in range(count):
+        var offx := rng.randf_range(-24.0, 24.0)
+        var offz := rng.randf_range(-24.0, 24.0)
+        var at := _market_pos + Vector3(offx, 0.0, offz)
+        at.y = float(height_at(at.x, at.z))
+        var p := CPUParticles3D.new()
+        p.emitting = true
+        p.one_shot = false
+        p.lifetime = 3.0
+        p.amount = 32
+        p.direction = Vector3.UP
+        p.initial_velocity_min = 1.0
+        p.initial_velocity_max = 2.6
+        p.gravity = Vector3(0.0, 0.4, 0.0)
+        p.spread = 25.0
+        p.color = Color(0.22, 0.18, 0.15, 0.78)
+        p.scale_amount_min = 0.9
+        p.scale_amount_max = 1.6
+        p.position = at + Vector3(0.0, 1.0, 0.0)
+        add_child(p)
+        fired += 1
+        var pid := p.get_instance_id()
+        get_tree().create_timer(32.0).timeout.connect(func() -> void:
+            var o := instance_from_id(pid)
+            if o != null and is_instance_valid(o):
+                (o as Node).queue_free())
+    print("[RAID-DEFEAT] smoke bursts fired=", fired)
 
 ## ---------------------------------------------------------------- SV-212-D: night street lanterns
 ## Chronicle lines claim "Dusk. The lanterns are being lit." but building
@@ -9192,4 +9280,180 @@ func _festival_dress_upgrade(big: bool, buyer: String) -> void:
                 var oa := instance_from_id(aid)
                 if oa != null and is_instance_valid(oa):
                     (oa as Node).queue_free())
+    # SV-213-E: swap the ambient music bed to the festival track for
+    # festival duration (SV-212 §A carryover).
+    _music_bed("res://assets/audio/music/music_victory.wav", 1.5)
+
+## ---------------------------------------------------------------- SV-213-E: music bed
+## SV-212 §A deferred this as "Music.bed autoload doesn't exist." Minimal
+## crossfading music bed on a dedicated AudioStreamPlayer so festival /
+## raid / town-day can swap tracks without clicking.
+
+var _music_bed_player: AudioStreamPlayer = null
+var _music_bed_prev: AudioStreamPlayer = null
+var _music_bed_current_path := ""
+var _music_bed_tween: Tween = null
+
+func _music_bed(path: String, fade: float = 2.0) -> void:
+    if path == _music_bed_current_path:
+        return
+    if not ResourceLoader.exists(path):
+        print("[MUSIC-BED] missing file: ", path)
+        return
+    # Ensure the main player exists.
+    if _music_bed_player == null:
+        _music_bed_player = AudioStreamPlayer.new()
+        _music_bed_player.name = "SV213_MusicBed"
+        _music_bed_player.bus = "Master"
+        _music_bed_player.volume_db = -8.0
+        add_child(_music_bed_player)
+    # Move current to _prev for the cross-fade.
+    if _music_bed_current_path != "" and _music_bed_player.playing:
+        if _music_bed_prev != null and is_instance_valid(_music_bed_prev):
+            _music_bed_prev.queue_free()
+        _music_bed_prev = _music_bed_player
+        _music_bed_player = AudioStreamPlayer.new()
+        _music_bed_player.name = "SV213_MusicBed"
+        _music_bed_player.bus = "Master"
+        _music_bed_player.volume_db = -36.0
+        add_child(_music_bed_player)
+    _music_bed_player.stream = load(path)
+    _music_bed_player.play()
+    _music_bed_current_path = path
+    if _music_bed_tween != null and _music_bed_tween.is_valid():
+        _music_bed_tween.kill()
+    _music_bed_tween = create_tween()
+    _music_bed_tween.set_parallel(true)
+    _music_bed_tween.tween_property(_music_bed_player, "volume_db", -8.0, fade)
+    if _music_bed_prev != null and is_instance_valid(_music_bed_prev):
+        _music_bed_tween.tween_property(_music_bed_prev, "volume_db", -40.0, fade)
+        var _pp := _music_bed_prev
+        get_tree().create_timer(fade + 0.3).timeout.connect(func() -> void:
+            if is_instance_valid(_pp):
+                _pp.queue_free())
+    print("[MUSIC-BED] swap to ", path, " fade=", fade)
+
+func _music_bed_stop(fade: float = 2.0) -> void:
+    if _music_bed_player == null or not _music_bed_player.playing:
+        return
+    _music_bed_current_path = ""
+    if _music_bed_tween != null and _music_bed_tween.is_valid():
+        _music_bed_tween.kill()
+    _music_bed_tween = create_tween()
+    _music_bed_tween.tween_property(_music_bed_player, "volume_db", -40.0, fade)
+    var _pp := _music_bed_player
+    get_tree().create_timer(fade + 0.3).timeout.connect(func() -> void:
+        if is_instance_valid(_pp):
+            _pp.stop())
+    print("[MUSIC-BED] stop fade=", fade)
+
+## ---------------------------------------------------------------- SV-213-A: weather visuals
+## SV-199 shipped weather AUDIO but no visuals - rain audio plays without
+## visible precipitation. _weather_state(kind, intensity) attaches / hides
+## a rain or snow CPUParticles3D over the playable area, plus a thunder
+## flash on "thunder" kind.
+
+var _weather_particles: CPUParticles3D = null
+var _weather_flash_light: OmniLight3D = null
+var _weather_last_kind := "clear"
+
+func _weather_state(kind: String, intensity: float = 0.6) -> void:
+    if kind == _weather_last_kind:
+        return
+    _weather_last_kind = kind
+    # Clear prior particles if any.
+    if _weather_particles != null and is_instance_valid(_weather_particles):
+        _weather_particles.queue_free()
+        _weather_particles = null
+    if kind == "clear":
+        print("[WEATHER] state=clear (cleared)")
+        return
+    var p := CPUParticles3D.new()
+    p.emitting = true
+    p.one_shot = false
+    # Large box above the playable area; emit from a flat plane-ish box.
+    var em_box := BoxMesh.new()
+    em_box.size = Vector3(220.0, 0.5, 220.0)
+    p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+    p.emission_box_extents = Vector3(110.0, 0.25, 110.0)
+    p.direction = Vector3(0.0, -1.0, 0.0)
+    p.spread = 4.0
+    p.amount = int(clamp(300.0 * intensity, 100.0, 600.0))
+    p.lifetime = 2.6
+    match kind:
+        "rain":
+            p.initial_velocity_min = 12.0
+            p.initial_velocity_max = 16.0
+            p.gravity = Vector3(0.0, -12.0, 0.0)
+            p.scale_amount_min = 0.03
+            p.scale_amount_max = 0.07
+            p.color = Color(0.55, 0.70, 0.95, 0.72)
+        "snow":
+            p.initial_velocity_min = 1.2
+            p.initial_velocity_max = 2.5
+            p.gravity = Vector3(0.0, -0.9, 0.0)
+            p.scale_amount_min = 0.14
+            p.scale_amount_max = 0.24
+            p.color = Color(0.98, 0.98, 1.0, 0.92)
+            p.spread = 25.0
+        "thunder":
+            p.initial_velocity_min = 14.0
+            p.initial_velocity_max = 18.0
+            p.gravity = Vector3(0.0, -14.0, 0.0)
+            p.scale_amount_min = 0.04
+            p.scale_amount_max = 0.09
+            p.color = Color(0.48, 0.60, 0.88, 0.80)
+        _:
+            p.initial_velocity_min = 4.0
+            p.initial_velocity_max = 8.0
+            p.gravity = Vector3(0.0, -8.0, 0.0)
+            p.color = Color(0.70, 0.74, 0.82, 0.70)
+    # Position over the market square + 40 m up.
+    var anchor := _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
+    p.position = anchor + Vector3(0.0, 40.0, 0.0)
+    add_child(p)
+    _weather_particles = p
+    print("[WEATHER] state=", kind, " intensity=", intensity, " amount=", p.amount, " at=", anchor + Vector3(0, 40, 0))
+    # Thunder flash: periodic light pulses while kind == "thunder".
+    if kind == "thunder":
+        _weather_schedule_flash()
+
+func _weather_schedule_flash() -> void:
+    if _weather_last_kind != "thunder":
+        return
+    var delay := randf_range(6.0, 14.0)
+    get_tree().create_timer(delay).timeout.connect(func() -> void:
+        if _weather_last_kind != "thunder":
+            return
+        _weather_flash_now()
+        _weather_schedule_flash())
+
+func _weather_flash_now() -> void:
+    if _weather_flash_light == null or not is_instance_valid(_weather_flash_light):
+        _weather_flash_light = OmniLight3D.new()
+        _weather_flash_light.name = "SV213_LightningFlash"
+        _weather_flash_light.light_color = Color(0.95, 0.96, 1.0)
+        _weather_flash_light.light_energy = 0.0
+        _weather_flash_light.omni_range = 220.0
+        _weather_flash_light.position = _market_pos + Vector3(0.0, 80.0, 0.0)
+        add_child(_weather_flash_light)
+    var fl := _weather_flash_light
+    var tw := create_tween()
+    tw.tween_property(fl, "light_energy", 5.0, 0.08)
+    tw.tween_property(fl, "light_energy", 0.0, 0.22)
+    # Thunder sfx
+    if _has_audio_bank():
+        var _th := "res://assets/audio/ambient/weather_thunder_crack.wav"
+        if ResourceLoader.exists(_th):
+            var a := AudioStreamPlayer.new()
+            a.stream = load(_th)
+            a.volume_db = -2.0
+            add_child(a)
+            a.play()
+            var aid := a.get_instance_id()
+            get_tree().create_timer(5.0).timeout.connect(func() -> void:
+                var oa := instance_from_id(aid)
+                if oa != null and is_instance_valid(oa):
+                    (oa as Node).queue_free())
+    print("[WEATHER] thunder flash")
 

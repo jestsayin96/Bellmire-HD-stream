@@ -830,6 +830,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var ht_level := int(e.get("level", 1))
             var ht_points := int(e.get("total", 0))
             _feed_line("A hype train rolls into Bellmire! Level %d." % ht_level)
+            # SV-213-F: Twitch hype-train banner (purple palette via "incoming_raid" reuse).
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "HYPE TRAIN! Level %d" % ht_level,
+                        "incoming_raid", 10.0)
             announce("a hype train rolls into Bellmire! Level %d, points %d." % [ht_level, ht_points])
         "channel.hype_train.end":
             var ht_level2 := int(e.get("level", 1))
@@ -840,6 +844,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var p_title := String(e.get("title", "a vote"))
             _feed_line("The town votes: %s" % p_title)
             _push_cut("poll_square", "square")                            # SV-181-B
+            # SV-213-F: Twitch poll banner (blue palette via "follow" reuse).
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "VOTE: %s" % p_title,
+                        "follow", 7.0)
             announce("the town votes: %s - type your pick in chat." % p_title)
         "channel.poll.end":
             # SV-179-E: three distinct end-states - no votes / tie / clear winner.
@@ -889,6 +897,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var pr_title := String(e.get("title", "a prediction"))
             _feed_line("The town predicts: %s" % pr_title)
             _push_cut("prediction_oracle", "square")                      # SV-181-B
+            # SV-213-F: Twitch prediction banner (gold via "subscribe" reuse).
+            if town and town.has_method("_set_twitch_banner"):
+                town.call("_set_twitch_banner", "PREDICTION: %s" % pr_title,
+                        "subscribe", 7.0)
             announce("the town predicts: %s - lock in with channel points." % pr_title)
         "channel.prediction.end":
             # SV-179-E: three distinct end-states - no bets / canceled or

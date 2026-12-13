@@ -158,6 +158,16 @@ func set_weather(w: String, instant := false) -> void:
     if instant:
         for k in _wx:
             _wx[k] = WEATHERS[w][k]
+    # SV-213-A: visible weather particles + thunder flash through town helper.
+    if town != null and town.has_method("_weather_state"):
+        var kind := "clear"
+        if w == "rain":
+            kind = "rain"
+        elif w == "overcast":
+            # overcast gets no precipitation but a light haze state - leave as clear.
+            kind = "clear"
+        var intensity: float = clampf(float(WEATHERS[w].get("rain", 0.0)) + 0.4, 0.4, 1.0)
+        town._weather_state(kind, intensity)
 
 func _pick_weather() -> String:
     var r := randf()

@@ -977,6 +977,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["morality"] = int(h.get("morality", 0))
     row["alignment"] = load("res://scripts/morality.gd").tier_of(int(h.get("morality", 0)))
     row["shadow_hall"] = bool(h.get("shadow_hall", false))
+    if bool(h.get("shadow_hall", false)) and town and town.has_node("ShadowBoard"):
+        row["contracts"] = town.get_node("ShadowBoard").hero_snapshot(id)   # FX-6 E: members only
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
     # S277 (additive): season & prestige fields for the hub profile.
     var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null

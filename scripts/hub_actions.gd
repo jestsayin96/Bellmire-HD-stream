@@ -313,6 +313,10 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             if _sc == "": return {"refuse": "Name your mark."}
             return {"shadow": "confiscate", "shadow_target": _sc}
         "shadow_job":
+            # FX-6 E: args.contract = "board" | "claim" | <contract id> rides the existing kind (no new CHECK value)
+            var _ct := clean(args.get("contract", ""))
+            if _ct != "":
+                return {"shadow": "contract", "contract": _ct}
             return {"shadow": "job"}
         "shadow_status":
             return {"shadow": "status"}
@@ -536,6 +540,12 @@ func decide(row: Dictionary) -> Dictionary:
             "duel": sresult = sh.duel(uid, String(tr.get("shadow_target", "")))
             "confiscate": sresult = sh.confiscate(uid, String(tr.get("shadow_target", "")))
             "job": sresult = sh.job(uid)
+            "contract":
+                if not town.has_node("ShadowBoard"):
+                    return _v("refused", "The contract board is not open yet.")
+                var sb: Node = town.get_node("ShadowBoard")
+                var cw := String(tr.get("contract", ""))
+                sresult = sb.board_text(uid) if cw == "board" else (sb.claim(uid) if cw == "claim" else sb.accept(uid, cw))
             "status": sresult = sh.status(uid)
             _: return _v("refused", "Unknown shadow action.")
         if sresult == "":

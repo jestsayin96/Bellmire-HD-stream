@@ -1,0 +1,175 @@
+extends Node
+## shadow_board.gd - the Dark Guild contract board (FX-6 E).
+## Mirrors the Bounty Board (rotating, day-seeded list; accept / claim) but is HIDDEN: only Shadow Hall
+## members can see or take it. Three contract kinds: assassinate a named townsperson, steal from a
+## shopkeeper, smuggle a run past the watch. Reward: gold + Shadow Hall rank points; each success costs
+## 1-3 morality. A failed run gets the hero caught: jail.
+## Hero keys: contract_active, contract_at, contract_total, shadow_rank_pts.
+## Reached through the hub only (kind shadow_job with args.contract = "board" | "claim" | <contract id>),
+## so the hub_actions CHECK constraint needs no change.
+
+var town: Node
+
+const MAX_BOARD := 3
+const DURATION := 120.0           # seconds the run takes before it can be claimed
+const BOARD_SEED := "bellmire-shadow"
+const RANKS := [[0, "Cutpurse"], [10, "Footpad"], [30, "Knife"], [70, "Shade"], [150, "Hand of the Hall"]]
+
+# kind: assassinate | steal | smuggle. odds = chance the run goes clean.
+const CATALOGUE: Array[Dictionary] = [
+	{"id": "quiet_end",    "name": "A Quiet End",       "kind": "assassinate", "desc": "A townsperson has outlived their welcome. Make it look natural.", "gold": 90,  "rank": 4, "moral": 3, "odds": 0.55},
+	{"id": "loose_tongue", "name": "Loose Tongue",      "kind": "assassinate", "desc": "Someone talks too much in the market. Silence them.",            "gold": 70,  "rank": 3, "moral": 2, "odds": 0.65},
+	{"id": "till_dip",     "name": "Dip the Till",      "kind": "steal",       "desc": "Lift the day's takings from a shopkeeper.",                       "gold": 45,  "rank": 2, "moral": 1, "odds": 0.75},
+	{"id": "strongbox",    "name": "The Strongbox",     "kind": "steal",       "desc": "A shop's strongbox, a quiet night, a good lock.",                 "gold": 80,  "rank": 3, "moral": 2, "odds": 0.6},
+	{"id": "gate_run",     "name": "Gate Run",          "kind": "smuggle",     "desc": "Slip a crate past the gate watch.",                               "gold": 40,  "rank": 2, "moral": 1, "odds": 0.8},
+	{"id": "river_run",    "name": "River Run",         "kind": "smuggle",     "desc": "Float contraband down the Ford after dark.",                      "gold": 65,  "rank": 3, "moral": 2, "odds": 0.7},
+]
+var _by_id: Dictionary = {}
+
+func setup(t: Node) -> void:
+	town = t
+	for i in CATALOGUE.size():
+		_by_id[CATALOGUE[i]["id"]] = i
+	print("SHADOW BOARD on: Dark Guild contracts - %d in catalogue, %d on board (members only)" % [CATALOGUE.size(), MAX_BOARD])
+
+func _roster() -> Roster:
+	return town.roster if town else null
+
+func _hero(uid: String) -> Dictionary:
+	var r := _roster()
+	return r.get_hero(uid) if r else {}
+
+func _member(h: Dictionary) -> bool:
+	return bool(h.get("shadow_hall", false))
+
+func _jailed(h: Dictionary) -> bool:
+	return float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system()
+
+func rank_title(pts: int) -> String:
+	var t: String = RANKS[0][1]
+	for r in RANKS:
+		if pts >= int(r[0]):
+			t = String(r[1])
+	return t
+
+func board() -> Array[Dictionary]:
+	var d := Time.get_date_dict_from_system()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("%s:%d:%d:%d" % [BOARD_SEED, d["year"], d["month"], d["day"]])
+	var pool: Array[int] = []
+	for i in CATALOGUE.size():
+		pool.append(i)
+	for i in range(pool.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var tmp := pool[i]
+		pool[i] = pool[j]
+		pool[j] = tmp
+	var out: Array[Dictionary] = []
+	for k in mini(MAX_BOARD, pool.size()):
+		out.append(CATALOGUE[pool[k]])
+	return out
+
+func board_text(uid: String) -> String:
+	var h := _hero(uid)
+	if h.is_empty():
+		return ""
+	if not _member(h):
+		return "The Dark Guild keeps no board for you."
+	var parts: Array[String] = []
+	for b in board():
+		parts.append("%s [%s] %dg" % [b["name"], b["id"], int(b["gold"])])
+	return "Contracts: " + "; ".join(parts)
+
+func accept(uid: String, cid: String) -> String:
+	var h := _hero(uid)
+	if h.is_empty():
+		return ""
+	if not _member(h):
+		return "The Dark Guild keeps no board for you."
+	if _jailed(h):
+		return "%s is in jail and cannot take contracts." % String(h.get("name", "Someone"))
+	if String(h.get("contract_active", "")) != "":
+		return "Finish your current contract first."
+	var ok := false
+	for b in board():
+		if String(b["id"]) == cid:
+			ok = true
+	if not ok:
+		return "That contract is not on tonight's board."
+	h["contract_active"] = cid
+	h["contract_at"] = Time.get_unix_time_from_system()
+	var r := _roster()
+	if r: r.changed.emit(uid)
+	return "Contract taken: %s. Come back in %d seconds to claim it." % [String(CATALOGUE[_by_id[cid]]["name"]), int(DURATION)]
+
+func claim(uid: String) -> String:
+	var h := _hero(uid)
+	if h.is_empty():
+		return ""
+	if not _member(h):
+		return "The Dark Guild keeps no board for you."
+	var cid := String(h.get("contract_active", ""))
+	if cid == "" or not _by_id.has(cid):
+		h["contract_active"] = ""
+		return "You hold no contract."
+	var left := DURATION - (Time.get_unix_time_from_system() - float(h.get("contract_at", 0.0)))
+	if left > 0.0:
+		return "The job is not done yet (%d s)." % int(ceil(left))
+	var c: Dictionary = CATALOGUE[_by_id[cid]]
+	var name_ := String(h.get("name", "Someone"))
+	h["contract_active"] = ""
+	h["contract_at"] = 0.0
+	var r := _roster()
+	var line := ""
+	if randf() <= float(c["odds"]):
+		h["gold"] = int(h.get("gold", 0)) + int(c["gold"])
+		h["shadow_rank_pts"] = int(h.get("shadow_rank_pts", 0)) + int(c["rank"])
+		h["contract_total"] = int(h.get("contract_total", 0)) + 1
+		if town and town.morality != null:
+			town.morality.shift(uid, -int(c["moral"]), "contract_" + String(c["kind"]))
+		line = "%s: %s is done. +%dg, +%d rank (%s)." % [c["name"], name_, int(c["gold"]), int(c["rank"]), rank_title(int(h["shadow_rank_pts"]))]
+		match String(c["kind"]):
+			"assassinate": line += _kill_one()
+			"steal": line += _skim_treasury(int(c["gold"]))
+	else:
+		if town and town.morality != null:
+			town.morality.jail(uid, 1.0)
+		line = "%s: %s is caught and thrown in jail." % [c["name"], name_]
+	if r: r.changed.emit(uid)
+	return line
+
+## the mark: an ordinary townsperson (never a shopkeeper, landmark NPC, notable or child)
+func _kill_one() -> String:
+	if town == null:
+		return ""
+	var cands: Array = []
+	for v in town.people:
+		if is_instance_valid(v) and not Townsfolk.is_immortal(v) and String(v.role) != "child" and not (v is HeroBody):
+			cands.append(v)
+	if cands.is_empty():
+		return " (no one in town is fit to be a mark)"
+	var mark: Townsfolk = cands[randi() % cands.size()]
+	var nm := String(mark.person_name)
+	town.bury(mark, "%s is found dead. The Dark Guild's work." % nm)
+	return " %s is dead." % nm
+
+func _skim_treasury(g: int) -> String:
+	var e = town.get("economy") if town else null
+	if e == null:
+		return ""
+	var take := mini(g, int(e.treasury))
+	e.treasury = int(e.treasury) - take
+	return " The town treasury is %dg lighter." % take
+
+func hero_snapshot(uid: String) -> Dictionary:
+	var h := _hero(uid)
+	if h.is_empty() or not _member(h):
+		return {}
+	var b: Array = []
+	for x in board():
+		b.append({"id": x["id"], "name": x["name"], "kind": x["kind"], "desc": x["desc"], "gold": x["gold"]})
+	var out := {"board": b, "active": String(h.get("contract_active", "")), "total": int(h.get("contract_total", 0)),
+			"rank_pts": int(h.get("shadow_rank_pts", 0)), "rank": rank_title(int(h.get("shadow_rank_pts", 0)))}
+	if String(h.get("contract_active", "")) != "":
+		out["ready_in"] = maxi(0, int(ceil(DURATION - (Time.get_unix_time_from_system() - float(h.get("contract_at", 0.0))))))
+	return out

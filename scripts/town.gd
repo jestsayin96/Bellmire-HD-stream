@@ -399,6 +399,7 @@ var bets: Node  # Spectator Bets (System 31)
 var retreat: Node  # Retreat (System 24)
 var viewer_shop: Node  # Viewer Shops (System 29)
 var shadow_hall: Node  # Shadow Hall extras (System 43)
+var shadow_board: Node  # Dark Guild contract board (FX-6 E), members only
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -730,6 +731,10 @@ func _ready() -> void:
     shadow_hall.name = "ShadowHall"
     add_child(shadow_hall)
     shadow_hall.call_deferred("setup", self)
+    shadow_board = load("res://scripts/shadow_board.gd").new()
+    shadow_board.name = "ShadowBoard"
+    add_child(shadow_board)
+    shadow_board.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy

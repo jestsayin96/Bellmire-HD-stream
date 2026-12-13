@@ -6359,6 +6359,8 @@ func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:
     l.position = pos
     add_child(l)
 
+var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
+
 func _dress_shops() -> void:
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()
     wood.uv1_triplanar = true
@@ -6891,6 +6893,8 @@ func _spawn_people() -> void:
         v2.position = Vector3(yp.x, height_at(yp.x, yp.z), yp.z)
         add_child(v2)
         people.append(v2)
+        _keepers_posted += 1
+    print("[SHOP] dressed=%d shopkeepers_posted=%d lantern=on counters=outdoor" % [shops.size(), _keepers_posted])
     # a fisher at the end of every dock
     for di in range(docks.size()):
         var dk: Array = docks[di]

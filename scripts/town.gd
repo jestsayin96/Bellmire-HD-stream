@@ -5061,6 +5061,17 @@ func tag_feed(kind: String, who: Array = []) -> void:
     while feed_tags.size() > FEED_TAG_MAX:
         feed_tags.erase(feed_tags.keys()[0])
 
+## FX-18 L: rally.gd, bets.gd and retreat.gd all announce through town.feed_line(), which did not
+## exist, so every rally / bet / retreat line was silently dropped (has_method false). Wired to the Chronicle.
+func feed_line(line: String) -> void:
+    if line.is_empty():
+        return
+    var k := "rally"
+    if line.to_lower().contains("bet"):
+        k = "town"
+    chronicle_line(line, k)
+    print("[CHRONICLE-WIRE] ", line.left(80))
+
 func chronicle_line(text: String, kind := "town", who: Array = []) -> void:
     # SV-199-J: chronicle entry sfx (throttled 1s inside AudioBank)
     AudioBank.play_chronicle_entry()

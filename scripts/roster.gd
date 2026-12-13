@@ -1196,8 +1196,16 @@ func kill(user_id: String, killed_by: String, floor_no: int, day: int) -> String
     if floor_no <= 0:
         return "%s the %s is cut down defending Bellmire by %s - and rises again. Fallen %d %s." \
             % [h["name"], h["class"], killed_by, int(h["deaths"]), "time" if int(h["deaths"]) == 1 else "times"]
-    return "%s the %s falls on floor %d to %s - and wakes in Bellmire. Fallen %d %s." \
-        % [h["name"], h["class"], floor_no, killed_by, int(h["deaths"]), "time" if int(h["deaths"]) == 1 else "times"]
+    var _bagline := ""
+    if not bag.is_empty() and (int(bag["gold"]) > 0 or int(bag["potions"]) > 0 or int(bag["oil"]) > 0):
+        var _items: Array = ["%dg" % int(bag["gold"])]
+        if int(bag["potions"]) > 0:
+            _items.append("%d potion%s" % [int(bag["potions"]), "" if int(bag["potions"]) == 1 else "s"])
+        if int(bag["oil"]) > 0:
+            _items.append("%d oil" % int(bag["oil"]))
+        _bagline = " Their bag of %s lies in the stones, waiting." % ", ".join(_items)    # FX-18 M: Chronicle line
+    return "%s the %s fell on floor %d to %s - and wakes in Bellmire. Fallen %d %s.%s" \
+        % [h["name"], h["class"], floor_no, killed_by, int(h["deaths"]), "time" if int(h["deaths"]) == 1 else "times", _bagline]
 
 ## S161: carried gold and consumables leave the hero and lie on the floor. Banked gold
 ## (System 25, not built yet) would be exempt; equipped gear never drops.

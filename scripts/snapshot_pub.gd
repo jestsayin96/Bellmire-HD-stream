@@ -57,7 +57,7 @@ const SATCHEL_KINDS := ["weapon", "armour", "potion", "oil", "gold", "trinket", 
 ## first match wins, in this order (a delve's homecoming counts its gold and a trap's
 ## damage is the delve's, so those come before "loot" / "fight"; plain floor news after)
 const CHRON_RULES := [
-    ["death", ["is killed", "killed by", "cut down", "falls on floor", "keeps them all", "no one comes home",
+    ["death", ["is killed", "killed by", "cut down", "falls on floor", "fell on floor", "keeps them all", "no one comes home",
                "slain", "laid to rest", "is buried", "burial", "!reroll", "perishes", "the fallen"]],
     ["raid", ["raider", "bandit", "raid", "boil out of", "the gates hold", "is burning", "mounted watch",
               "rides out", "torch", "rebuilt", "rebuild", "breach", "the attack"]],
@@ -476,6 +476,8 @@ func scan_feed() -> void:
     for i in range(maxi(_feed_seen, n - CHRON_MAX), n):
         var raw := str(feed[i])
         var line := clean_line(raw)
+        if is_debug_line(line):
+            continue                       # FX-18 J: a debug print must never reach the public Chronicle
         if line != "":
             var row := {"t": kind_of(line), "s": line, "at": at}
             _annotate(row, tags.get(raw, {}) if typeof(tags) == TYPE_DICTIONARY else {}, e)
@@ -508,6 +510,14 @@ func _annotate(row: Dictionary, tag: Dictionary, e: Economy) -> void:
         row["who"] = who
 
 ## the payload's chronicle: newest first, copies (the hub never edits ours)
+## FX-18 J: debug-key chatter ("J: dumped 2 surfaces to the console.") that leaked into the public Chronicle.
+static func is_debug_line(line: String) -> bool:
+    if line.begins_with("J:") or line.begins_with("F8:") or line.begins_with("F9:"):
+        return true
+    var re := RegEx.new()
+    re.compile("^[A-Z][0-9]?:.{0,2}dumped")
+    return re.search(line) != null
+
 func chronicle() -> Array:
     scan_feed()
     var out: Array = []

@@ -228,7 +228,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
             # case-sensitive). Only lantern/glow are matched case-insensitively - lower-casing
             # short entries like "rat"/"cow"/"bat" would swallow Pirate/Cowl/Combat meshes.
             var _nm_skip := _nm.to_lower()
-            if _nm_skip.contains("lantern") or _nm_skip.contains("glow"):
+            if _nm_skip.contains("lantern") or _nm_skip.contains("glow") or _nm_skip.contains("selectring"):   # FX-18 N
                 _skip = true
             # FX-6 I: flowers/bushes/plants PLANTED inside a building scene are descendants of it; keep their real colour.
             if not _skip and (kind == "building_wall" or kind == "building_roof"):

@@ -811,6 +811,22 @@ func _maybe_errand() -> bool:
 		dest_key = "tavern"
 	if dest_key == "":
 		return false
+	# FX-15 C / FX-17 #13: not everyone converges on the one spot. Each body draws from a pool that
+	# depends on its trade; a body that draws "stay" keeps to its own yard this round (errand done).
+	var pool: Array = ["market", "tavern", "stay"] if role in ["farmer", "lumberjack", "miner", "peasant"] else ["market", "tavern", "stay", "stay"]
+	var picked: String = dest_key if randf() < 0.55 else String(pool[randi() % pool.size()])
+	if picked == "stay":
+		if dest_key == "market":
+			_mkt_done = true
+		else:
+			_tav_done = true
+		if _routine_logged < 60:
+			_routine_logged += 1
+			print("[ROUTINE] picked=stay role=%s pool=%s" % [role, ",".join(PackedStringArray(pool))])
+		return false
+	if _routine_logged < 60:
+		_routine_logged += 1
+		print("[ROUTINE] picked=%s role=%s pool=%s" % [dest_key, role, ",".join(PackedStringArray(pool))])
 	var centre: Vector3
 	if dest_key == "market":
 		var mk = town.get("_market_pos")
@@ -839,14 +855,14 @@ func _maybe_errand() -> bool:
 			_tav_done = true
 		return false
 	var a := randf() * TAU
-	var spot: Vector3 = town.call("keep_walkable", centre + Vector3(cos(a), 0.0, sin(a)) * randf_range(3.0, 9.0))
+	var spot: Vector3 = town.call("keep_walkable", centre + Vector3(cos(a), 0.0, sin(a)) * randf_range(3.0, 13.0))
 	var r: Array = town.call("route", global_position, spot)
 	if r.is_empty():
 		return false
 	_route = r
 	_enter_at = Vector3.ZERO
 	_door_out = Vector3.ZERO
-	_linger = randf_range(14.0, 26.0)
+	_linger = randf_range(60.0, 120.0)        # FX-15 C: stay 60-120 s, not a 14-26 s flicker through the square
 	_wait = 0.0
 	_wd_at = Vector3.INF
 	_wd_n = 0
@@ -923,6 +939,7 @@ func _next_trip() -> Vector3:
 	return s[0]
 
 var _linger := -1.0
+static var _routine_logged := 0     # FX-15 C: cap on [ROUTINE] log lines
 var _door_out := Vector3.ZERO
 var _stuck_t := 0.0
 var _door_retry := 0

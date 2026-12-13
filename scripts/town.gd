@@ -9019,11 +9019,14 @@ func _attach_wagon_cargo(w: Node3D, purpose: String = "supply") -> void:
         return
     # Local offsets inside the wagon bed. Prop_Wagon faces +Z; cargo sits
     # slightly above the bed floor (y ~ 0.45) and spreads along the bed.
+    # FX-13/FX-10 A: Prop_Wagon mesh spans z -3.15..+0.87 (shafts at +z, in the hauler's hands);
+    # the bed's middle is z ~ -1.6, floor y ~ 0.7 (Townsfolk.CART_BODY). The old slots (z +0.2..+0.5)
+    # sat AT THE SHAFTS beside the hauler, so cargo looked strapped to the Caravan Master's back.
     var slots := [
-        Vector3(-0.35, 0.45, 0.2),
-        Vector3(0.35, 0.45, -0.2),
-        Vector3(0.0, 0.45, 0.5),
-        Vector3(-0.2, 0.75, -0.4),
+        Vector3(-0.4, 0.75, -1.2),
+        Vector3(0.4, 0.75, -1.9),
+        Vector3(0.0, 0.75, -2.5),
+        Vector3(-0.2, 1.1, -1.6),
     ]
     var attached := 0
     for i in range(items.size()):
@@ -9067,7 +9070,7 @@ func _attach_wagon_cargo(w: Node3D, purpose: String = "supply") -> void:
         gl.omni_range = 2.5
         gl.position = Vector3(0.0, 0.8, 0.0)
         w.add_child(gl)
-    print("[WAGON-CARGO] attached ", attached, " items (", purpose, ") to ", w.name)
+    print("[WAGON-CARGO] attached ", attached, " items (", purpose, ") to wagon@", w.global_position.snapped(Vector3(0.1, 0.1, 0.1)), " ", w.get_class())
 
 ## SV-211-E wrapper: spawn a wagon AND attach cargo in one call. Preserves
 ## the _spawn_raw return value so existing callsites can be swapped by

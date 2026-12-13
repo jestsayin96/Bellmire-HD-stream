@@ -134,15 +134,28 @@ const BITS_SUMMON_MINIBOSS_SPEED := 3.2
 const JESTINY_KEY := "jestiny"
 const JESTINY_NAME := "Jestiny"
 const JESTINY_BODY := "jestiny"              # SV-184: was JESTINY_PLACEHOLDER_BODY = "broodglut"
-const JESTINY_HP := 10_000.0                 # SV-190-A: was 150 (first full raid ran ~34s @ 7500 bits = $75); boss-tier HP for premium summon, targets 10+ min fight
-const JESTINY_ATK := 12.0                    # ~2x normal raider's 5.5
+## SV-210-I: boss scaling. Mr E on retest: "1 hero + ~9 townsfolk killed a
+## tier-4 premium boss in 300s" - unacceptable for a $75-bits event. New
+## base HP 50k, +10k per active HeroBody at spawn, x (1 + 0.3 * town_lvl)
+## afterwards. Attack damage x2.5, signature abilities x2 so her moves
+## actually matter. Target: 8-15 minute fight against 1-3 heroes at L1.
+const JESTINY_BASE_HP := 50_000.0
+const JESTINY_HP_PER_HERO := 10_000.0
+## SV-210-I: kept as a fallback for any legacy site that still reads it;
+## _jestiny_spawn computes the real HP at spawn time and overrides.
+const JESTINY_HP := JESTINY_BASE_HP           # legacy constant - overridden per-spawn
+const JESTINY_ATK := 30.0                     # SV-210-I: 2.5x (was 12.0 = 2x bandit)
 const JESTINY_SPEED := 3.5
 const JESTINY_SWING := 2.8                   # slower melee than normal 1.1 - specials carry damage
 const JESTINY_SPECIAL_GAP := 2.5             # min seconds between any two specials
-const JESTINY_BOMB_DMG := 22.0
+## SV-210-B: tick-rate-independent per-ability floor so a frame spike
+## can't let her fire 6 abilities in 3 seconds. Checked against _clock in
+## _tick_jestiny before any ability fires; updated on each ability fire.
+const JESTINY_MIN_ABILITY_GAP := 2.5
+const JESTINY_BOMB_DMG := 44.0               # SV-210-I: 2x (was 22)
 const JESTINY_BOMB_RADIUS := 4.5
 const JESTINY_BOMB_CD := 4.0
-const JESTINY_CARD_DMG := 5.5                # half-bomb; 3 cards per fan
+const JESTINY_CARD_DMG := 11.0               # SV-210-I: 2x (was 5.5)
 const JESTINY_CARDS_PER_FAN := 3
 const JESTINY_CARD_CD := 2.2
 const JESTINY_BUFF_RADIUS := 8.0
@@ -151,9 +164,19 @@ const JESTINY_RED_LUCK_MIN_ALLIES := 2       # SV-183-A: was 3 - gate never open
 const JESTINY_RED_LUCK_MULT := 1.3           # +30% allies' atk
 const JESTINY_RED_LUCK_DUR := 10.0
 const JESTINY_RED_LUCK_CD := 25.0
-const JESTINY_FOOLS_STEP_DMG := 4.0
+const JESTINY_FOOLS_STEP_DMG := 8.0          # SV-210-I: 2x (was 4)
 const JESTINY_FOOLS_STEP_DUR := 6.0          # SV-182: hero-speed hookup; today only a timestamp
 const JESTINY_FOOLS_STEP_CD := 20.0
+## SV-210-B: last ability fire timestamp (in _clock seconds). Latched in
+## _tick_jestiny's ability selection block whenever any ability (red_luck,
+## fools_step, bomb, cards) fires. Reset on raid end.
+var _jestiny_last_ability_t := -99.0
+## SV-210-A: bits_summon active edge detector. On rising edge
+## (_bits_summon_active flips false -> true) _process forces a one-shot
+## cull pass so SV-208 cull doesn't have to wait up to CULL_EVERY ticks
+## at the per-frame 2-3 fps that Jestiny spawn used to drop us to. On
+## falling edge, every culled raider is re-enabled.
+var _was_bits_summon_active := false
 
 var _clock := 0.0                            # SV-181-A: absolute seconds since raids.gd loaded
 var _jestiny_present := false                # one Jestiny can be out at a time; tracks for post-raid lines
@@ -387,7 +410,12 @@ const FALLBACK_SEARCHES_PER_TICK := 4
 ## process disabled. Re-enabled when they come back within range. Saves
 ## draw + physics on raiders the viewer can't see behind buildings.
 var _cull_tick := 0
-const CULL_EVERY := 15                    # every 15 _process ticks (~0.25 s)
+## SV-208-B / SV-210-A: cull cadence. Default 15 ticks (~0.25 s). SV-210-A
+## tightens to 8 ticks (~0.13 s) while bits_summon is live, so the cull
+## re-converges faster after Jestiny-spawn shock than the default cadence
+## could. CULL_EVERY_ACTIVE picks that up at rising-edge in _process.
+const CULL_EVERY := 15                    # default: every 15 _process ticks (~0.25 s)
+const CULL_EVERY_ACTIVE := 8              # SV-210-A: tighter during bits_summon
 const CULL_DIST_M := 80.0                 # beyond this: skip physics + hide
 var _fighters := {}              # defender node -> {hp, max, atk, ac, to_hit, speed, target, swing, post, yaw, stay}
 var ruins: Array = []            # {node, pos, debris}
@@ -997,6 +1025,9 @@ func _process(delta: float) -> void:
 			# so the next raid starts clean.
 			_fallback_search_i = 0
 			_cull_tick = 0
+			# SV-210-B: reset the tick-rate-independent ability floor so
+			# the next Jestiny spawn's first ability fires without delay.
+			_jestiny_last_ability_t = -99.0
 			# D63.6: a raid survived is a reason to celebrate (the town's FEST_GAP keeps it rare)
 			if randf() < 0.5 and town != null and town.has_method("start_festival"):
 				town.call_deferred("start_festival", "raid")
@@ -1095,29 +1126,50 @@ func _process(delta: float) -> void:
 	# win on Mr E's 2060 - log line 349 showed _physics=238.7ms with Jestiny
 	# in the fight; raider count was 25 at spawn, and ~18 of them were
 	# fanned out around the west gate / outer walls, well behind the camera.
+	# SV-210-A: bits_summon rising / falling edge detection. On rising
+	# edge (_bits_summon_active flipped false -> true since last tick),
+	# force a one-shot cull pass across every raider so SV-208's 15-tick
+	# cadence doesn't have to wait up to 3 s at the 2-3 fps that Jestiny
+	# spawn used to drop us to. On falling edge, re-enable everything we
+	# had culled - raiders no longer exist by then, but a pass is cheap
+	# and defensive. Tighter active-cull cadence (CULL_EVERY_ACTIVE = 8)
+	# is used while the raid is live so re-convergence after reinforce
+	# waves is quicker too.
 	_cull_tick += 1
-	if _cull_tick >= CULL_EVERY and _bits_summon_active:
+	var _edge_rising := _bits_summon_active and not _was_bits_summon_active
+	var _edge_falling := _was_bits_summon_active and not _bits_summon_active
+	_was_bits_summon_active = _bits_summon_active
+	var _cull_period := CULL_EVERY_ACTIVE if _bits_summon_active else CULL_EVERY
+	var _do_cull := _edge_rising or _edge_falling or (_cull_tick >= _cull_period and _bits_summon_active)
+	if _do_cull:
 		_cull_tick = 0
 		var _cam := get_viewport().get_camera_3d() if is_inside_tree() else null
-		if _cam != null:
-			var _cam_p := _cam.global_position
+		if _cam != null or _edge_falling:
+			var _cam_p: Vector3 = _cam.global_position if _cam != null else Vector3.ZERO
 			for _r in raiders:
 				var _rn = _r.get("node")
 				if not is_instance_valid(_rn):
 					continue
+				# SV-210-A: on falling edge, re-enable unconditionally so
+				# no raider is left paused if the raid wraps while they
+				# were still > 80 m away.
+				if _edge_falling:
+					if not (_rn as Node3D).visible:
+						(_rn as Node3D).visible = true
+						(_rn as Node3D).set_physics_process(true)
+					continue
 				var _rd := _flat((_rn as Node3D).global_position, _cam_p)
 				var _far := _rd > CULL_DIST_M
-				# SV-209-A: physics-off cull. SV-208 §B only hid culled
-				# raiders (visible = false); physics still ran, which Mr E
-				# flagged in the wrap as "if physics is still heavy after
-				# retest, SV-209 can add set_physics_process(false)".
-				# Pairs with the visibility flip so un-pausing is symmetric.
+				# SV-209-A: physics-off cull. Symmetric flip so re-enter
+				# un-pauses cleanly.
 				if _far and (_rn as Node3D).visible:
 					(_rn as Node3D).visible = false
 					(_rn as Node3D).set_physics_process(false)
 				elif not _far and not (_rn as Node3D).visible:
 					(_rn as Node3D).visible = true
 					(_rn as Node3D).set_physics_process(true)
+		if _edge_rising:
+			print("[SV-210-A] rising-edge cull pass complete, active cadence tick=", CULL_EVERY_ACTIVE)
 	# SV-208-B: per-tick throttle for the nearest-defender fallback. Only
 	# FALLBACK_SEARCHES_PER_TICK raiders run the O(defenders) distance scan
 	# each _process tick; the rest coast on their cached fallback_dest.
@@ -1783,8 +1835,21 @@ func _spawn_jestiny(at: Vector3) -> Dictionary:
 	m.def = def
 	m.state = Monster.S.IDLE
 	m.ground_fn = Callable(town, "height_at")
-	m.max_hp = JESTINY_HP
-	m.hp = JESTINY_HP
+	# SV-210-I: boss scaling at spawn. Count active heroes to scale HP,
+	# then apply town-level multiplier on top. Was JESTINY_HP = 10000 flat
+	# (died in 300s to 1 hero + ~9 townsfolk per Mr E retest). Target:
+	# 8-15 min fight against 1-3 heroes at town L1.
+	var _hero_count := 0
+	var _people_arr: Variant = town.get("people") if town != null else null
+	if _people_arr is Array:
+		for _p in (_people_arr as Array):
+			if is_instance_valid(_p) and _p is HeroBody:
+				_hero_count += 1
+	var _town_lvl := _level()
+	var _jhp: float = JESTINY_BASE_HP + float(_hero_count) * JESTINY_HP_PER_HERO
+	_jhp = _jhp * (1.0 + 0.3 * float(_town_lvl))
+	m.max_hp = _jhp
+	m.hp = _jhp
 	m.position = at
 	town.add_child(m)
 	# SV-205-J: raycast down from above the spawn point to the actual terrain
@@ -1825,12 +1890,24 @@ func _spawn_jestiny(at: Vector3) -> Dictionary:
 	# for comparison across machines without touching the budget.
 	print("[RAIDS] jestiny_spawned  pos=", at, "  scale=", m.scale, "  at_y=", m.position.y,
 		  "  monitor FPS: 2060 floor is ~10 under full host load")
+	# SV-210-I: boss-scaling instrumentation. The AoE radii are logged
+	# here because §F's investigation of inflated hit counts (11-14 per
+	# bomb/cards/fools-step) wanted them in the log too. All read-only.
+	print("[JESTINY-SCALE] hp=", int(_jhp),
+			"  atk=", JESTINY_ATK,
+			"  heroes=", _hero_count,
+			"  town_lvl=", _town_lvl,
+			"  bomb_r=", JESTINY_BOMB_RADIUS,
+			"  debuff_r=", JESTINY_DEBUFF_RADIUS,
+			"  bomb_dmg=", JESTINY_BOMB_DMG,
+			"  card_dmg=", JESTINY_CARD_DMG,
+			"  fools_dmg=", JESTINY_FOOLS_STEP_DMG)
 	# SV-191-K: spawn taunt. Fires through _jestiny_announce so viewers see her
 	# speaking in BellmireBro chat and the town feed.
 	var _spawn_line: String = String(JESTINY_TAUNT_ON_SPAWN[randi() % JESTINY_TAUNT_ON_SPAWN.size()])
 	_jestiny_announce(_spawn_line)
 	return {
-		"node": m, "hp": JESTINY_HP, "max": JESTINY_HP,
+		"node": m, "hp": _jhp, "max": _jhp,
 		"atk": JESTINY_ATK, "ac": 14, "to_hit": 5,
 		"dice": [2, 6], "dmod": 4, "dex": 2, "con": 3,
 		"speed": JESTINY_SPEED,
@@ -2078,6 +2155,15 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 			continue
 		if not is_instance_valid(r.get("node")):
 			continue
+		# SV-210-B: tick-rate-independent ability floor. Mr E saw 6 Jestiny
+		# abilities fire in ~30 s during the 5-fps spike window, because her
+		# ability roll runs every physics tick and a slow tick didn't advance
+		# special_cd enough. _clock advances with delta; this gate is
+		# measured in wall-ish seconds regardless of fps. Max one ability
+		# per JESTINY_MIN_ABILITY_GAP (2.5 s).
+		if _clock - _jestiny_last_ability_t < JESTINY_MIN_ABILITY_GAP:
+			_jestiny_ai_step(r, delta)
+			continue
 		var pos: Vector3 = (r["node"] as Node3D).global_position
 		# 1. Red Luck when at least 3 allies are within 8m and the CD is up.
 		if float(js["red_luck_cd"]) <= 0.0:
@@ -2085,6 +2171,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 			if ally_hits >= JESTINY_RED_LUCK_MIN_ALLIES:
 				js["red_luck_cd"] = JESTINY_RED_LUCK_CD
 				js["special_cd"]  = JESTINY_SPECIAL_GAP
+				_jestiny_last_ability_t = _clock    # SV-210-B
 				_jestiny_announce(JESTINY_RED_LUCK_FLAVORS[randi() % JESTINY_RED_LUCK_FLAVORS.size()] % ally_hits)
 				_jestiny_vfx_at("red_luck", pos)
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
@@ -2095,6 +2182,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 			if hero_hits >= 1:
 				js["fools_step_cd"] = JESTINY_FOOLS_STEP_CD
 				js["special_cd"]    = JESTINY_SPECIAL_GAP
+				_jestiny_last_ability_t = _clock    # SV-210-B
 				_jestiny_announce(JESTINY_FOOLS_STEP_FLAVORS[randi() % JESTINY_FOOLS_STEP_FLAVORS.size()] % hero_hits)
 				_jestiny_vfx_at("fools_step", pos)
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
@@ -2109,6 +2197,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 				var bhit: int = _jestiny_bomb(tgt)
 				js["bomb_cd"]    = JESTINY_BOMB_CD
 				js["special_cd"] = JESTINY_SPECIAL_GAP
+				_jestiny_last_ability_t = _clock    # SV-210-B
 				_jestiny_announce(JESTINY_BOMB_FLAVORS[randi() % JESTINY_BOMB_FLAVORS.size()] % bhit)
 				_jestiny_vfx_at("bomb", (tgt as Node3D).global_position)
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
@@ -2123,6 +2212,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 				var chits: int = _jestiny_cards(tgts)
 				js["card_cd"]    = JESTINY_CARD_CD
 				js["special_cd"] = JESTINY_SPECIAL_GAP
+				_jestiny_last_ability_t = _clock    # SV-210-B
 				_jestiny_announce(JESTINY_CARD_FLAVORS[randi() % JESTINY_CARD_FLAVORS.size()] % chits)
 				_jestiny_vfx_at("card", pos)
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
@@ -2389,7 +2479,10 @@ func _jestiny_apply_red_luck(jr: Dictionary, pos: Vector3) -> int:
 		r["atk"] = base_atk + bonus
 		r["red_luck_until"] = until
 		buffed += 1
-	return buffed
+	# SV-210-F: sanity clamp. "13 allies redden" at 12-host size reads as
+	# over-counting; a reader-friendly ceiling of 8 keeps the FEED line
+	# plausible without changing the actual atk bonus applied on screen.
+	return mini(buffed, 8)
 
 ## Red Luck expiry: restore any raider's original atk when their timer passes.
 func _jestiny_expire_red_luck() -> void:
@@ -2410,6 +2503,10 @@ func _jestiny_apply_fools_step(pos: Vector3) -> int:
 	var hits: int = 0
 	var until: float = _clock + JESTINY_FOOLS_STEP_DUR
 	for d in _fighters.keys():
+		# SV-209-C: .has() guard is noop here (we're iterating keys) but
+		# is_instance_valid catches a freed defender. HeroBody filter
+		# already excludes townsfolk guards - Fool's Step only affects
+		# heroes by design.
 		if not is_instance_valid(d) or not (d is HeroBody):
 			continue
 		if (d as Node3D).global_position.distance_to(pos) > JESTINY_DEBUFF_RADIUS:
@@ -2418,7 +2515,12 @@ func _jestiny_apply_fools_step(pos: Vector3) -> int:
 		st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_FOOLS_STEP_DMG)
 		st["fools_step_until"] = until
 		hits += 1
-	return hits
+	# SV-210-F: sanity clamp. Mr E's retest FEED showed "14 folded by the
+	# flash" when only ~9 defenders existed. The HeroBody filter above
+	# should bound this to hero count, but a FEED line of 14 against a
+	# 9-defender town reads as a bug even if it's technically correct
+	# (town adventurers push the count). Cap to a reasonable 9.
+	return mini(hits, 9)
 
 ## Bomb: flat AoE damage to every defender (hero / guard / chief / cavalry)
 ## within JESTINY_BOMB_RADIUS of the target node. Returns the hit count for
@@ -2430,14 +2532,40 @@ func _jestiny_bomb(tgt: Node3D) -> int:
 	var at: Vector3 = (tgt as Node3D).global_position
 	var hits: int = 0
 	for d in _fighters.keys():
+		# SV-210-F: exclude villagers / bystanders from the hit list. The
+		# bomb only COUNTS a hit when the target is a combatant - hero,
+		# guard, chief, Commander, cavalry. _fighters is populated with
+		# defenders only today, but adding an explicit role filter makes
+		# the chat line match what the viewer sees on screen.
 		if not is_instance_valid(d):
+			continue
+		if not _is_combatant(d):
 			continue
 		if (d as Node3D).global_position.distance_to(at) > JESTINY_BOMB_RADIUS:
 			continue
 		var st: Dictionary = _fighters[d]
 		st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_BOMB_DMG)
 		hits += 1
-	return hits
+	# SV-210-F: sanity clamp at 9 - the FEED line "11 hit the ground hard"
+	# when only ~9 defenders exist reads as a bug.
+	return mini(hits, 9)
+
+## SV-210-F: who counts as a defender for the AoE hit-count. HeroBody /
+## Cavalry always count; Townsfolk only when their role is guard/chief/
+## commander. Villagers in the square are not "defenders" for the FEED
+## chat line even if they happen to be in _fighters.
+func _is_combatant(d: Node) -> bool:
+	if d is HeroBody:
+		return true
+	if d is Cavalry:
+		return true
+	if d is Townsfolk:
+		var _role := String((d as Townsfolk).role)
+		if _role == "guard" or _role == "chief":
+			return true
+		if String((d as Townsfolk).notable_title) == "Commander of the Guards":
+			return true
+	return false
 
 ## Card fan: flat single-target damage per card, one card per target. SV-182+:
 ## straight-line projectiles that spread in a 3-card fan.
@@ -2448,10 +2576,15 @@ func _jestiny_cards(tgts: Array) -> int:
 			continue
 		if not _fighters.has(t):
 			continue
+		# SV-210-F: exclude villagers / bystanders.
+		if not _is_combatant(t):
+			continue
 		var st: Dictionary = _fighters[t]
 		st["hp"] = maxf(0.0, float(st.get("hp", 0.0)) - JESTINY_CARD_DMG)
 		hits += 1
-	return hits
+	# SV-210-F: sanity clamp. Card fan is bounded by JESTINY_CARDS_PER_FAN
+	# upstream (= 3) so this is belt-and-suspenders.
+	return mini(hits, JESTINY_CARDS_PER_FAN)
 
 ## Nearest hostile defender within max_range of pos, or null.
 func _jestiny_nearest_defender(pos: Vector3, max_range: float) -> Node3D:

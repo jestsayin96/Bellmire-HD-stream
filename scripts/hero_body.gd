@@ -64,6 +64,14 @@ func _ready() -> void:
     # the town's own adventurers: a bold silver name (viewers' heroes are gold), no ring.
     # Mr. E's rule: ONLY adventurers, notables, and shopkeepers get a floating name,
     # and when they do it is big and bold so it reads from the stream cam.
+    # SV-210-E: single canonical label format "{display_name} the {class}".
+    # Mr E's retest screenshot showed "JestSayin96 / Sayin96 / Duelist"
+    # rendering 3 lines overlapping - the old "\n" split made a 2-line
+    # label that layered badly over townsfolk's own 1-line _tag on
+    # close zoom, and glow()'s outline fade smeared the top line further.
+    # One-line "X the Y" reads clean at all pane sizes and is what the
+    # directive specifies.  Still iterates get_children() with `c != _shout`
+    # so a shout label (lazily created by Townsfolk) is never styled over.
     if npc:
         for c in get_children():
             if c is Label3D and c != _shout:
@@ -77,12 +85,15 @@ func _ready() -> void:
                 lb.pixel_size = 0.011
                 lb.position.y = 2.7
                 var hh := roster.get_hero(user_id)
-                lb.text = "%s\n%s" % [person_name, String(hh.get("class", "")).capitalize()]
+                var hh_cls := String(hh.get("class", "")).capitalize()
+                lb.text = person_name if hh_cls == "" else "%s the %s" % [person_name, hh_cls]
         return
     # viewers' heroes are what the stream watches: a BOLD gold name always shown,
-    # their class under it, and a soft ring of light at their feet
+    # their class under it, and a soft ring of light at their feet.
+    # SV-210-E: explicitly skip _shout when styling the main name tag so
+    # we don't rewrite a lazy shout label's text to the hero name.
     for c in get_children():
-        if c is Label3D:
+        if c is Label3D and c != _shout:
             var lb: Label3D = c
             lb.visibility_range_end = 0.0
             lb.visible = true
@@ -93,7 +104,8 @@ func _ready() -> void:
             lb.pixel_size = 0.012
             lb.position.y = 2.7
             var h := roster.get_hero(user_id)
-            lb.text = "%s\n%s" % [person_name, String(h["class"]).capitalize()]
+            var h_cls := String(h.get("class", "")).capitalize()
+            lb.text = person_name if h_cls == "" else "%s the %s" % [person_name, h_cls]
     var ring := MeshInstance3D.new()
     var tm := TorusMesh.new()
     tm.inner_radius = 0.55
@@ -182,6 +194,33 @@ func _physics_process(delta: float) -> void:
                     var approach := c - to_c.normalized() * 10.0
                     var dest := approach + Vector3(offx, 0.0, offz)
                     dest.y = float(town.call("height_at", dest.x, dest.z))
+                    # SV-210-G: muster destination validation. Mr E's retest
+                    # showed a hero clipping INSIDE a building roof - the
+                    # centroid - 10 m + random offset landed inside a
+                    # footprint. Use town's is_inside_building helper (new
+                    # in SV-210) to detect, then keep_walkable to nudge the
+                    # point out via the existing solid_at machinery. If
+                    # that still fails (two overlapping rects), fall back
+                    # to a 15 m pullback along the approach line.
+                    var _orig_dest := dest
+                    var _nudged := false
+                    if town.has_method("is_inside_building") and bool(town.call("is_inside_building", dest)):
+                        if town.has_method("keep_walkable"):
+                            dest = town.call("keep_walkable", dest)
+                            _nudged = true
+                        if bool(town.call("is_inside_building", dest)):
+                            # Fallback: 15 m pullback along the approach line,
+                            # which usually lands in open street further from
+                            # the mob than the default 10 m but still close
+                            # enough for the 180 m target search to grab us.
+                            var _back := c - to_c.normalized() * 15.0
+                            dest = Vector3(_back.x + offx, 0.0, _back.z + offz)
+                            dest.y = float(town.call("height_at", dest.x, dest.z))
+                            _nudged = true
+                        if _nudged:
+                            print("[MUSTER-DEST] ", person_name, " nudged from=(",
+                                    "%.0f" % _orig_dest.x, ",", "%.0f" % _orig_dest.z,
+                                    ") to=(", "%.0f" % dest.x, ",", "%.0f" % dest.z, ")")
                     # SV-208-C: [MUSTER-CMD] instrumentation. Fires once per
                     # hero per raid (keyed on _last_muster_cmd_raid_at) so
                     # Mr E can confirm all 8 heroes receive the pivot. If
@@ -271,12 +310,15 @@ func compact(on: bool) -> void:
     _compact = on
     var hh := roster.get_hero(user_id) if roster else {}
     for c in get_children():
-        if c is Label3D:
+        if c is Label3D and c != _shout:
             var lb: Label3D = c
             lb.font_size = 40 if on else 72
             lb.outline_size = 10 if on else lb.outline_size
             lb.position.y = 2.3 if on else 2.7
-            lb.text = person_name if on or hh.is_empty() else "%s\n%s" % [person_name, String(hh["class"]).capitalize()]
+            # SV-210-E: one-line "X the Y" to match _ready. In compact mode
+            # (dungeon) the name alone is enough.
+            var _cls := String(hh.get("class", "")).capitalize() if not hh.is_empty() else ""
+            lb.text = person_name if on or _cls == "" else "%s the %s" % [person_name, _cls]
 
 ## ---- crowding: when a party bunches up the Name/Class pairs piled into one
 ## unreadable block. In a crowd each hero shows just their name, lifted by
@@ -321,7 +363,10 @@ func _process(delta: float) -> void:
             if not _compact:
                 lb.font_size = (48 if crowded else 60) if npc else (56 if crowded else 72)
             # a crowd, or underground: the name alone, one line each
-            var want := person_name if (crowded or _compact or h.is_empty()) else "%s\n%s" % [person_name, String(h["class"]).capitalize()]
+            # SV-210-E: single-line "X the Y" format when not crowded
+            # (matches _ready + compact()).
+            var _cls2 := String(h.get("class", "")).capitalize() if not h.is_empty() else ""
+            var want := person_name if (crowded or _compact or _cls2 == "") else "%s the %s" % [person_name, _cls2]
             if lb.text != want:
                 lb.text = want
     _crowded = crowded

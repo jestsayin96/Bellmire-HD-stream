@@ -216,6 +216,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                 var m: Material = mi.get_active_material(i)
                 var mayo := false
                 var _gray_hit := false
+                var _wide_hit := false
                 if m == null:
                     mayo = true
                 elif m is StandardMaterial3D:
@@ -241,7 +242,25 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                 and c.r >= 0.30 and c.r <= 0.90 \
                                 and absf(c.r - c.g) < 0.08 \
                                 and absf(c.g - c.b) < 0.08
-                        mayo = _is_white or _gray_hit
+                        # SV-210-C: wide-net detector. Mr E's retest also saw
+                        # cream, pale-yellow and pale-green character bodies
+                        # slip through gray + white. Catches "pale-and-pale"
+                        # (saturation < 0.3 AND value > 0.6: cream, washed-
+                        # out pastels) and "bright-flat" (value > 0.75: pale
+                        # yellow / green, bright flat colours). The AND on
+                        # the first condition rules out legitimate dark
+                        # materials (skin shadows, black armour pieces) that
+                        # would otherwise be tinted brown. Character-only so
+                        # the building wall gates stay intact.
+                        if _is_character_kind and sm.albedo_texture == null and not _is_white and not _gray_hit:
+                            var _mx: float = maxf(maxf(c.r, c.g), c.b)
+                            var _mn: float = minf(minf(c.r, c.g), c.b)
+                            var _sat: float = 0.0 if _mx <= 0.0 else (_mx - _mn) / _mx
+                            var _val: float = _mx
+                            var _pale := (_sat < 0.3) and (_val > 0.6)
+                            var _bright_flat := _val > 0.75
+                            _wide_hit = _pale or _bright_flat
+                        mayo = _is_white or _gray_hit or _wide_hit
                 if mayo:
                     var fb := StandardMaterial3D.new()
                     fb.albedo_color = tint
@@ -256,10 +275,12 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     var key := String(mi.name) + "|" + kind
                     if not _mayo_logged.has(key):
                         _mayo_logged[key] = true
-                        # SV-207-F: distinguish gray imports from pure-white mayo
-                        # in the log so Mr E can tell which problem each mesh hit.
+                        # SV-207-F / SV-210-C: distinguish detector classes in
+                        # the log so Mr E can tell which flavour each mesh hit.
                         if _gray_hit:
                             print("[GRAY-FALLBACK] saturated-gray albedo overridden on ", mi.name, " (", kind, ")")
+                        elif _wide_hit:
+                            print("[WIDE-FALLBACK] low-sat/high-bright albedo overridden on ", mi.name, " (", kind, ")")
                         else:
                             print("[FALLBACK] mayo-material applied to ", mi.name, " (", kind, ")")
         for c in n.get_children():

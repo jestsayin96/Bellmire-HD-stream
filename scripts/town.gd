@@ -8184,6 +8184,14 @@ func door_emerge(door: Vector3, who: Node3D = null) -> Vector3:
     best.y = g0
     return best
 
+## SV-210-G: is a world-space point inside any building footprint?
+## Thin wrapper around solid_at() with a 0.0 margin (just the rect itself),
+## used by hero_body.gd muster to reject destinations that would land a
+## hero inside a wall or under a roof. keep_walkable() already nudges
+## out, but the raider-centroid muster call didn't go through it.
+func is_inside_building(p: Vector3) -> bool:
+    return not solid_at(p, 0.0).is_empty()
+
 func keep_walkable(p: Vector3) -> Vector3:
     # D44b: a dense footprint cluster (the 15 south-market houses) overlaps, so
     # pushing out of one rect can shove the foot into its neighbour; three

@@ -154,7 +154,20 @@ func _graft_ual() -> void:
                 var c: Node = st.pop_back()
                 if c is AnimationPlayer:
                     for ln in (c as AnimationPlayer).get_animation_library_list():
-                        _ual.append((c as AnimationPlayer).get_animation_library(ln))
+                        var lib: AnimationLibrary = (c as AnimationPlayer).get_animation_library(ln)
+                        # SV-204-1: strip A_TPose from each UAL library before caching.
+                        # The clip is authored against the UAL skeleton
+                        # (pelvis / clavicle_l / foot_l / index_01_l / ...); when
+                        # the library is grafted onto a monster whose rig doesn't
+                        # expose those bones at that exact `Armature/Skeleton3D:`
+                        # path (leech.glb ships with 0 joints), AnimationMixer's
+                        # cache_build logs a warning per track - 9,632 warnings
+                        # in one 5-min raid on live verify. Nothing in Monster.gd
+                        # or the Bestiary A_UAL map references A_TPose, so
+                        # dropping it is safe and surgical.
+                        if lib.has_animation("A_TPose"):
+                            lib.remove_animation("A_TPose")
+                        _ual.append(lib)
                 for g in c.get_children():
                     st.append(g)
             n.free()

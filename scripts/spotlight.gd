@@ -1341,7 +1341,20 @@ func _hero_label(h: Dictionary, uid: String) -> String:
 
 ## L57: the subject the DIRECTOR pane is framing - the auto-director's current pick, else
 ## the eye's selection, else none (the eye is touring the town).
+## SV-204-9: during a bits_summon raid the DIRECTOR pane was framing townspeople
+## while 25 raiders fought in the square. Prefer raid subjects first when
+## _raid_override is on: Jestiny > first live defender hero > first raider.
 func _director_subject() -> Node:
+	if _raid_override:
+		var jes = _raid_pinned.get("bits")
+		if jes != null and is_instance_valid(jes) and (jes as Node3D).is_inside_tree():
+			return jes
+		var subs_pin = _raid_pinned.get("subs")
+		if subs_pin != null and is_instance_valid(subs_pin) and (subs_pin as Node3D).is_inside_tree():
+			return subs_pin
+		var pts_pin = _raid_pinned.get("points")
+		if pts_pin != null and is_instance_valid(pts_pin) and (pts_pin as Node3D).is_inside_tree():
+			return pts_pin
 	var eye := _eye()
 	if eye == null:
 		return null

@@ -149,15 +149,16 @@ const NEW_TYPES := {
     ## step-and-rock gait path. homes [] - she is NOT a random dungeon draw; she enters
     ## only through raids.gd._spawn_jestiny on a bits_summon cheer. family "pantheon" so
     ## she is not mis-sorted into undead/beast/fiend by anything that filters by family.
-    ## SV-203-G: scale 4.0 + y_offset 0.44 made her "taller than the guard
-    ## towers" with her feet clipping below the floor on live verify. Drop
-    ## scale to 2.8 and raise y_offset to 1.1 so she stands on the ground
-    ## at ~2x hero-chibi height with her feet visible. Head remains the
-    ## TRELLIS-generated proportions - any further head shrink is a rig
-    ## bone pass, not a scale pass.
+    ## SV-203-G: scale 4.0 -> 2.8, y_offset 0.44 -> 1.1 (first pass).
+    ## SV-204-4b: live verify at scale 2.8 still showed body in the floor -
+    ## log reports pos y=4.35 with at_y=5.45 (mesh origin near crown; feet
+    ## about 2.0 m below origin). Raise y_offset to 2.6 so feet land at
+    ## ~ground level with a slight hover (floor-plant is better than clip,
+    ## and the die ragdoll in SV-191-X benefits from the lift). Head size
+    ## still a mesh issue - noted for future Blender-side rig rework.
     "jestiny":   {"name": "Jestiny", "path": PAN + "jestiny.glb", "anims": {}, "hp": 2.0, "atk": 1.5, "spd": 3.5, "h": 4.0,
                    "lift": 0.0, "family": "pantheon", "own_body": true,
-                   "scale": 2.8, "y_offset": 1.1,
+                   "scale": 2.8, "y_offset": 2.6,
                    "ways": {}, "homes": []},
     "scarrat":    {"name": "scar rat", "path": MON + "Rat.glb", "anims": A_RAT, "hp": 0.8, "atk": 0.9, "spd": 5.4, "h": 0.8, "lift": 0.0,
                    "family": "beast", "tint": Color(0.72, 0.88, 0.62), "glow": Color(0.20, 0.50, 0.12),

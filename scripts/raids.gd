@@ -361,6 +361,14 @@ func raid(source := "") -> void:
             _comp.append(["miniboss", BITS_SUMMON_MINIBOSS_POOL[randi() % BITS_SUMMON_MINIBOSS_POOL.size()]])
         _comp.shuffle()
         n = _comp.size()
+    # SV-204-3: level-aware raider stat multiplier for bits_summon.
+    # bits_summon fires at any town level (SV-186 bypass), so an L1 town
+    # faced 25 full-stat raiders + miniboss HP on live verify and every
+    # hero died in the opening 30 s. Scale raider HP/atk by 0.5 + 0.17*L:
+    # L1 -> 0.67x, L2 -> 0.84x, L3 -> 1.00x, L4+ -> capped at 1.3x.
+    var _sv204_mult := 1.0
+    if source == "bits_summon":
+        _sv204_mult = clampf(0.5 + 0.17 * float(_level()), 0.5, 1.3)
     for i in range(n):
         var at := spawn + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
         at.y = float(town.call("height_at", at.x, at.z))
@@ -415,6 +423,9 @@ func raid(source := "") -> void:
                         r_atk = BITS_SUMMON_MONSTER_ATK
                         r_spd = 4.0
                         r_kind = "monster"
+                    # SV-204-3: apply the level-aware multiplier.
+                    r_hp *= _sv204_mult
+                    r_atk *= _sv204_mult
                     m2.max_hp = r_hp
                     m2.hp = r_hp
                     node = m2
@@ -444,6 +455,12 @@ func raid(source := "") -> void:
         # viewer reads the hierarchy at once - bandit < miniboss < Jestiny(4x).
         if r_kind == "miniboss":
             node.scale = node.scale * BITS_SUMMON_MINIBOSS_SCALE
+        # SV-204-3: apply level multiplier to the bandit/dungeon default stats
+        # too. The miniboss / monster arms above already applied it inside
+        # their branch; bandits (bits_summon) still use the top-of-loop defaults.
+        if source == "bits_summon" and r_kind == "bandit":
+            r_hp *= _sv204_mult
+            r_atk *= _sv204_mult
         raiders.append({"node": node, "hp": r_hp, "max": r_hp, "atk": r_atk, "ac": 10, "to_hit": 2,
                         "dice": [1, 6], "dmod": 2, "dex": 1, "con": 1,
                         "speed": r_spd, "name": nm, "target": null, "swing": _first_swing(true),
@@ -497,6 +514,13 @@ func raid(source := "") -> void:
             # buildings when _raid_panic is present.
             if town.has_method("_raid_panic"):
                 town.call("_raid_panic", true)
+            # SV-204-3 (option a): raider HP/atk already scaled by _sv204_mult
+            # above based on town level - at L1 that's 0.67x, which brings a
+            # 7500-bit Host within reach of green heroes. The defender buff
+            # (option b) was considered but skipped: it required mutating
+            # roster hp_bonus and reverting at raid end, and the scalar
+            # approach is sufficient on its own. If Mr E still sees mass
+            # death after re-test, re-open and add the buff.
             # SV-190-E: queue Jestiny's intro beat on the director. 5s hold
             # above everything (pri 115) before combat cuts resume. Uses
             # town.director() per the SV-181-B lookup helper - the
@@ -941,7 +965,14 @@ func _targets(defs: Array) -> void:
     for r in raiders:
         if r["target"] == null:
             var best2 = null
-            var bd2 := 26.0
+            # SV-204-2: during bits_summon the Host spawns 25-strong at the west
+            # gate and heroes/guards are scattered across a ~350m town. The old
+            # 26 m acquisition radius left ~22 of them with target=null, so they
+            # all sprinted to _wreck_centre ("the courtyard") instead of fighting
+            # whoever they passed. Open the radius to 180 m when a bits_summon
+            # raid is live so raiders engage anyone they come within range of.
+            # Normal bandit raids keep the 26 m gate-stand behaviour.
+            var bd2 := 180.0 if _bits_summon_active else 26.0
             for d in defs:
                 if _fighters[d].get("ko", false):
                     continue
@@ -1116,8 +1147,12 @@ func _track_jestiny_damage(uid: String, dmg: float, killed: bool) -> void:
     if _bits_summon_first_hit_uid == "":
         _bits_summon_first_hit_uid = uid
         # SV-199-A note: first-hit sfx (keeps announce-only; no file assigned)
+        # SV-204-8: SV-203-E's _display_name already returns a hero display name
+        # like "Aldric Fenwick" for NPCs and real viewer names. The `@` prefix
+        # on live verify read "@Aldric Fenwick drew first blood" which parses as
+        # a twitch mention. Drop the `@`.
         var dn := _display_name(uid)
-        _say("@%s drew first blood against Jestiny. The Mirror is theirs." % dn)
+        _say("%s drew first blood against Jestiny. The Mirror is theirs." % dn)
     if killed:
         _bits_summon_killing_blow_uid = uid
         # SV-199-A: killing-blow victory laugh (town wins)
@@ -1892,7 +1927,12 @@ func _jestiny_vfx_at(kind: String, at: Vector3) -> void:
     p.one_shot = true
     p.lifetime = 0.9
     p.explosiveness = 0.9
-    p.amount = 36
+    # SV-204-10c: halve CPUParticles3D amount counts on each burst kind.
+    # Live verify dropped to 2-6 fps on jestai (2060) when 25 raiders plus
+    # Jestiny bombs/cards/foolstep/red_luck particles all hit one frame.
+    # 56 -> 28, 48 -> 24, etc. Visual density stays readable (particles
+    # are back-lit against the red raid sky); CPU particle cost halves.
+    p.amount = 18
     p.direction = Vector3.UP
     p.initial_velocity_min = 2.5
     p.initial_velocity_max = 5.5
@@ -1901,25 +1941,25 @@ func _jestiny_vfx_at(kind: String, at: Vector3) -> void:
     match kind:
         "bomb":
             col = Color(0.95, 0.20, 0.10)
-            p.amount = 56
+            p.amount = 28                 # was 56
             p.initial_velocity_max = 8.5
             p.scale_amount_min = 0.12
             p.scale_amount_max = 0.28
         "card":
             col = Color(1.0, 1.0, 1.0)
-            p.amount = 24
+            p.amount = 12                 # was 24
             p.lifetime = 0.5
             p.initial_velocity_max = 10.0
             p.direction = Vector3.FORWARD
             p.spread = 25.0
         "fools_step":
             col = Color(0.85, 0.15, 0.25)
-            p.amount = 30
+            p.amount = 15                 # was 30
             p.lifetime = 0.6
             p.initial_velocity_max = 3.5
         "red_luck":
             col = Color(0.80, 0.08, 0.10)
-            p.amount = 48
+            p.amount = 24                 # was 48
             p.lifetime = 1.2
             p.initial_velocity_max = 4.5
     p.color = col

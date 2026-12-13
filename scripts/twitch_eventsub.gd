@@ -69,6 +69,11 @@ const REWARDS := {
     "teleport": {"title": "Bellmire: Teleportation stone", "cost": 1000, "action": "teleport",
         "prompt": "Pull your hero home to Bellmire from wherever they are. Anti-stuck, costs nothing to use. Raise one first with !enlist.",
         "background_color": "#7D3C98"},
+    # FX-17 #10: the viewer pays channel points to get a fallen hero's dropped bag back. The viewer types
+    # the bag id or the hero's name; no match (or not theirs / expired) = settled false = refunded.
+    "reclaim": {"title": "Bellmire: Reclaim Loot Bag", "cost": 500, "action": "reclaim",
+        "prompt": "Type the bag id (or your fallen hero's name). Your dropped loot comes straight back to your hero.",
+        "background_color": "#C9A227", "user_input": true},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)
     "roll": {"title": "Roll for Bellmire", "cost": 750, "action": "roll",
         "prompt": "A d20 for the town. Type build, festival, or a law by name - anything else and fate picks. 20 is a triumph; 1 backfires.",
@@ -515,6 +520,19 @@ func _err_text(r: Dictionary) -> String:
         return String(r["json"].get("message", ""))
     return ""
 
+## FX-17 #10: find `uid`'s reclaimable bag by id or hero name and hand it back. {} = no match.
+func _reclaim_for(uid: String, q: String) -> Dictionary:
+    var r = town.get("roster") if town else null
+    if r == null or q == "":
+        return {}
+    var ql := q.to_lower()
+    for bag: Dictionary in r.bags:
+        if String(bag.get("owner", "")) != uid:
+            continue
+        if String(bag.get("id", "")).to_lower() == ql or String(bag.get("name", "")).to_lower() == ql:
+            return r.reclaim_bag(uid, String(bag.get("id", "")))
+    return {}
+
 func reward_key(reward_id: String) -> String:
     for key in reward_ids:
         if String(reward_ids[key]) == reward_id:
@@ -935,6 +953,21 @@ func handle_event(kind: String, e: Dictionary) -> void:
                     _on_twitch_reply(login, "your d20 for Bellmire: rolled %d to %s - %s" % [int(_roll_row.get("n", 0)), _kind_word, String(_roll_row.get("result", ""))])
                 _push_cut("roll_d20", "square")                           # SV-181-B
                 _settle(String(e.get("id", "")), rid, true)
+                return
+            if String(want.get("action", "")) == "reclaim":
+                var _rq := String(e.get("user_input", "")).strip_edges() if e.get("user_input") != null else ""
+                var _got := _reclaim_for(uid, _rq)
+                if _got.is_empty():
+                    _feed_line("%s tries to reclaim a loot bag, but none matches. Points returned." % who)
+                    if login != "":
+                        _on_twitch_reply(login, "no dropped bag of yours matches '%s' (or it has expired). Your points were returned." % _rq.substr(0, 40))
+                    _settle(String(e.get("id", "")), rid, false)
+                else:
+                    _feed_line("%s reclaims their fallen hero's bag: %dg, %d potion(s)." % [who, int(_got.get("gold", 0)), int(_got.get("potions", 0))])
+                    if login != "":
+                        _on_twitch_reply(login, "your bag is back with your hero: %dg, %d potion(s), %d oil." % [int(_got.get("gold", 0)), int(_got.get("potions", 0)), int(_got.get("oil", 0))])
+                    Sfx.play("twitch_redeem")
+                    _settle(String(e.get("id", "")), rid, true)
                 return
             if not _has_hero(uid):
                 _feed_line("%s calls for the spotlight, but has no hero yet - !enlist first. Points returned." % who)

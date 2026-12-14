@@ -7479,6 +7479,9 @@ function finderOpen(r) {
     { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
+    { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
+    { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
+    { kind: "shadow_confiscate", group: actGroup("Shadow"), label: actLabel("shadow_confiscate", "Confiscate from a mark"), args: [["target", "Your mark"]] },      // FX-36
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -8755,7 +8758,9 @@ function finderOpen(r) {
     const noticesOn = $("notices") && $("notices").classList.contains("active");      // FX-31
     const trainOn = $("train") && $("train").classList.contains("active");      // FX-31
     const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn;
+    const retreatOn = $("retreat") && $("retreat").classList.contains("active");      // FX-35: Cancel files through the desk
+    const shxOn = $("shadowextras") && $("shadowextras").classList.contains("active");      // FX-36: duel / confiscate forms file through the desk
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn || retreatOn || shxOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -9530,6 +9535,8 @@ function finderOpen(r) {
     // Pending state
     if (h.retreat_pending) {
       card.append(el("p", "note retreat-pending", RET_TEXT.pending || "Sent. The captain will call you back when the game next checks in."));
+      // FX-35: take the retreat back before the game acts on it (the handler takes no args)
+      card.append(actBtn(RET_TEXT.cancel || "Cancel retreat", "retreat-cancel-btn quiet", "retreat_cancel", {}));
     }
     retRoot.append(card);
   }
@@ -10721,6 +10728,19 @@ function finderOpen(r) {
   // of snapshot shadow-extras data. SHADOW_EXTRAS_TEXT from hub_shadow_extras_text.
   // All DOM through el() — no innerHTML.
   const shxRoot = $("shadowextrasBody"), shxStat = $("shadowextrasStatus");
+  // FX-36: one name box + one button that files `kind` with {target}. Enter in the box presses the button.
+  function shxTargetForm(pfx, kind, lblDef, phDef, btnDef) {
+    var form = el("form", "shx-" + pfx + "-form");
+    var lbl = el("label", "shx-lbl", (SHADOW_EXTRAS_TEXT[pfx + "_target"] || lblDef) + " ");
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.className = "shx-target"; inp.maxLength = 40; inp.autocomplete = "off";
+    inp.placeholder = SHADOW_EXTRAS_TEXT[pfx + "_target_placeholder"] || phDef;
+    inp.setAttribute("aria-label", SHADOW_EXTRAS_TEXT[pfx + "_target_placeholder"] || phDef);
+    var btn = actBtn(SHADOW_EXTRAS_TEXT[pfx + "_submit"] || btnDef, "shx-" + pfx + "-btn", kind, function() { return { target: clean(inp.value, 40).trim() }; });
+    form.addEventListener("submit", function(ev) { ev.preventDefault(); if (!btn.disabled) btn.click(); });
+    form.append(lbl, inp, btn);
+    return form;
+  }
   function paintShadowExtras() {
     if (!shxRoot) return;
     shxRoot.replaceChildren();
@@ -10777,6 +10797,8 @@ function finderOpen(r) {
     } else {
       duelSec.appendChild(el("p", "note", SHADOW_EXTRAS_TEXT.duel_empty || "No duels have been fought."));
     }
+    // FX-36: duel challenge form. The game refuses an empty name in words, which the desk status line shows.
+    if (!held) duelSec.appendChild(shxTargetForm("duel", "shadow_duel", "Challenge:", "Who to challenge", "Challenge"));
     card.appendChild(duelSec);
 
     // --- LIGHT FINGERS section ---
@@ -10789,6 +10811,15 @@ function finderOpen(r) {
     stealSec.appendChild(stealHead);
     stealSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.steal_help || "Lift a purse. A bad hand ends in the cells."));
     card.appendChild(stealSec);
+
+    // --- CONFISCATE section (FX-36) ---
+    var confSec = el("div", "shx-section");
+    var confHead = el("div", "shx-section-head");
+    confHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.conf_title || "Confiscate"));
+    confSec.appendChild(confHead);
+    confSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.conf_help || "Name your mark. The hall takes its cut."));
+    if (!held) confSec.appendChild(shxTargetForm("conf", "shadow_confiscate", "Mark:", "Mark to confiscate from", "Confiscate"));
+    card.appendChild(confSec);
 
     // --- PAID WORK section ---
     var jobsSec = el("div", "shx-section");
@@ -11496,6 +11527,35 @@ function finderOpen(r) {
     }
     card.append(standSection);
 
+    // --- Guild standing (FX-37): the game publishes h.rep = {bellmire|dark_guild: {standing, tier, label}} ---
+    var guildRep = h.rep;
+    if (guildRep && typeof guildRep === "object") {
+      var gList = el("ul", "room-list rep-npc-list rep-guild-list");
+      ["bellmire", "dark_guild"].forEach(function(fk) {
+        var g = guildRep[fk];
+        if (!g || typeof g !== "object") return;
+        if (fk === "dark_guild" && !h.shadow_hall && !(+g.standing > 0)) return;      // the hall's business stays out of sight for everyone else
+        var gTier = clean(String(g.tier || "stranger"), 20);
+        var gKey = { friend: "friendly", esteemed: "trusted", legend: "valued" }[gTier] || gTier;
+        var gli = el("li", "room-row rep-npc-row rep-guild-row");
+        var gIcon = el("img", "rep-icon", "");
+        gIcon.src = REP_ICONS[gKey] || REP_ICONS.stranger; gIcon.alt = ""; gIcon.width = 28; gIcon.height = 28; gIcon.loading = "lazy";
+        gli.append(gIcon);
+        var gInfo = el("span", "rep-npc-info");
+        gInfo.append(el("span", "rep-npc-name", clean(String(g.label || fk), 30)));
+        gInfo.append(el("span", "rep-state rep-state-" + gKey, REP_TEXT["state_" + gTier] || (gTier.charAt(0).toUpperCase() + gTier.slice(1))));
+        gInfo.append(el("span", "rep-pts note", (REP_TEXT.points_line || "{n} points").replace("{n}", String(+g.standing || 0))));
+        gli.append(gInfo);
+        gList.append(gli);
+      });
+      if (gList.children.length) {
+        var gSec = el("div", "rep-standings rep-guilds");
+        gSec.append(el("h4", "room-h", REP_TEXT.guilds || "Guild standing"));
+        gSec.append(gList);
+        card.append(gSec);
+      }
+    }
+
     // --- How standing moves ---
     var howSection = el("div", "rep-how");
     howSection.append(el("h4", "room-h", REP_TEXT.how_title || "How standing moves"));
@@ -11592,23 +11652,29 @@ function finderOpen(r) {
     } else {
       var hasCost = false;
       var costList = el("ul", "room-list gs-cost-list");
-      for (var ci = 0; ci < GS_CATS.length; ci++) {
-        var cat = GS_CATS[ci];
+      // FX-38: the hub's known categories first, then whatever else the game tallies (shop, potion, gear, retreat, ...)
+      var catList = GS_CATS.slice();
+      Object.keys(sinks).sort().forEach(function(k) { if (k !== "total" && k !== "spent" && catList.indexOf(k) < 0) catList.push(k); });
+      for (var ci = 0; ci < catList.length; ci++) {
+        var cat = catList[ci];
         var catData = sinks[cat];
         if (catData == null) continue;
         hasCost = true;
         var gold = typeof catData === "object" ? (+catData.gold || 0) : (+catData || 0);
         var item = typeof catData === "object" && catData.item ? String(catData.item) : null;
-        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || cat.charAt(0).toUpperCase() + cat.slice(1);
+        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || (cat.charAt(0).toUpperCase() + cat.slice(1)).replace(/_/g, " ");
         var lineKey = cat + "_line";
         var lineTpl = GOLDSINKS_TEXT[lineKey] || "{gold} gold";
         var lineText = lineTpl.replace("{gold}", String(gold));
         if (item) lineText = lineText.replace("{item}", clean(item, 40));
         var li = el("li", "room-row gs-row");
-        var icon = el("img", "gs-icon", "");
-        icon.src = GS_ICONS[cat] || "";
-        icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
-        li.append(icon);
+        var gsSrc = GS_ICONS[cat] || (cat === "shop_tax" ? GS_ICONS.tax : "");
+        if (gsSrc) {
+          var icon = el("img", "gs-icon", "");
+          icon.src = gsSrc;
+          icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
+          li.append(icon);
+        }
         var info = el("span", "gs-info");
         info.append(el("span", "gs-cat-name", catTitle));
         info.append(el("span", "gs-cat-line", lineText));
@@ -11622,7 +11688,7 @@ function finderOpen(r) {
         costsSection.append(costList);
       }
       // Tax note
-      if (sinks.tax != null && GOLDSINKS_TEXT.tax_note) {
+      if ((sinks.tax != null || sinks.shop_tax != null) && GOLDSINKS_TEXT.tax_note) {
         costsSection.append(el("p", "note gs-tax-note", GOLDSINKS_TEXT.tax_note));
       }
     }
@@ -11631,8 +11697,8 @@ function finderOpen(r) {
     // --- Spent so far ---
     var spentSection = el("div", "gs-spent");
     spentSection.append(el("h4", "room-h", GOLDSINKS_TEXT.spent_title || "Spent so far"));
-    if (sinks && typeof sinks === "object" && sinks.spent != null) {
-      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent))));
+    if (sinks && typeof sinks === "object" && (sinks.spent != null || sinks.total != null)) {
+      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent != null ? sinks.spent : sinks.total))));
     } else {
       spentSection.append(el("p", "note", GOLDSINKS_TEXT.spent_none || "You have spent nothing yet."));
     }
@@ -12004,6 +12070,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintDeeds(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintStarter(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintReputation(); paintGoldSinks(); } catch (e) { /* never break the page */ } });      // FX-37/38
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });
@@ -12018,5 +12085,7 @@ function finderOpen(r) {
   if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
   if ($("deeds")) new MutationObserver(sync).observe($("deeds"), { attributes: true, attributeFilter: ["class"] });
   if ($("bounty")) new MutationObserver(sync).observe($("bounty"), { attributes: true, attributeFilter: ["class"] });
+  if ($("shadowextras")) new MutationObserver(sync).observe($("shadowextras"), { attributes: true, attributeFilter: ["class"] });      // FX-36
+  if ($("viewershop")) new MutationObserver(sync).observe($("viewershop"), { attributes: true, attributeFilter: ["class"] });      // FX-31 follow-up: the Shops tab was polled only when another observer fired
 
 })();

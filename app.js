@@ -5482,6 +5482,8 @@ function shopCard(g, passing, shopName, myOrder) {
   li.tabIndex = 0;
   li.append(itemPic(nm));
   li.append(el("span", "gc-name", nm));
+  // B-10: what the good actually is, under its flavour name (written by the game, cleaned here).
+  if (g && g.plain) li.append(el("span", "gc-plain", ctrlStrip(g.plain).slice(0, 60)));
   // B-01: say which shop the good is sold at.
   if (shopName && !passing) li.append(el("span", "gc-vendor", "At " + ctrlStrip(shopName).slice(0, 40)));
   const foot = el("span", "gc-foot");

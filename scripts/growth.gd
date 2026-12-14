@@ -235,10 +235,14 @@ func show_level(lv: int, quiet := false) -> void:
                         if town.has_method("tag_feed"): town.tag_feed("growth")
                     said = true
             if not said:
+                var _sc_line: String = "Builders raise scaffolding across Bellmire."
+                var _sc_pool := _scaffold_pool()
+                if not _sc_pool.is_empty():
+                    _sc_line = String(_sc_pool[randi() % _sc_pool.size()])
                 if town.has_method("chronicle_line"):
-                    town.chronicle_line("Builders raise scaffolding across Bellmire.", "growth")
+                    town.chronicle_line(_sc_line, "growth")
                 else:
-                    feed.append("Builders raise scaffolding across Bellmire.")
+                    feed.append(_sc_line)
                     if town.has_method("tag_feed"): town.tag_feed("growth")
     # S290: emit crier text for decorative features whose tier just advanced
     if not quiet and old_econ > 0 and _econ_level > old_econ:
@@ -1309,3 +1313,20 @@ func _emit_sub_crier(label: String, tiers: Array, old_tier: int,
                     else:
                         feed.append(String(crier))
                         if town.has_method("tag_feed"): town.tag_feed("growth")
+
+
+# FX-25 followup: load scaffold-fallback variants once per session
+var _scaffold_cache: Array = []
+var _scaffold_loaded := false
+func _scaffold_pool() -> Array:
+    if _scaffold_loaded:
+        return _scaffold_cache
+    _scaffold_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var parsed: Variant = JSON.parse_string(f.get_as_text())
+        if parsed is Dictionary:
+            var v: Variant = (parsed as Dictionary).get("economy_lines", {}).get("scaffold_fallback", [])
+            if v is Array:
+                _scaffold_cache = v as Array
+    return _scaffold_cache

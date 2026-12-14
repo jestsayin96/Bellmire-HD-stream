@@ -488,10 +488,14 @@ func _end_of_day() -> void:
     treasury += tax - wages
     if treasury < 0:
         treasury = 0
+        var _coffer_line: String = "The coffer is empty — wages go unpaid."
+        var _pool := _coffer_pool()
+        if not _pool.is_empty():
+            _coffer_line = String(_pool[randi() % _pool.size()])
         if town and town.has_method("chronicle_line"):
-            town.chronicle_line("The coffer is empty — wages go unpaid.", "treasury")
+            town.chronicle_line(_coffer_line, "treasury")
         else:
-            feed.append("The coffer is empty — wages go unpaid.")
+            feed.append(_coffer_line)
             _tag("treasury")
     check_town_level()
     _counter_watch()
@@ -1227,3 +1231,20 @@ static func craft_refusal(recipe_key: String, mats: Dictionary, gold: int, smith
     if gold < int(r.get("gold", 0)):
         return "The smith wants %d gold for the work; you have %d." % [int(r.get("gold", 0)), gold]
     return ""
+
+
+# FX-25 followup: load coffer-empty variants once per session
+var _coffer_cache: Array = []
+var _coffer_loaded := false
+func _coffer_pool() -> Array:
+    if _coffer_loaded:
+        return _coffer_cache
+    _coffer_loaded = true
+    var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+    if f:
+        var parsed: Variant = JSON.parse_string(f.get_as_text())
+        if parsed is Dictionary:
+            var v: Variant = (parsed as Dictionary).get("economy_lines", {}).get("coffer_empty", [])
+            if v is Array:
+                _coffer_cache = v as Array
+    return _coffer_cache

@@ -23153,6 +23153,27 @@
       "{name} is dead. The guard will ask around. The guard knows the answer."
     ]
   },
+  "economy_lines": {
+    "_note": "FX-25 followup: variants for the two hardcoded chronicle_line sites in economy.gd and growth.gd. Keeps the same plain register as the rest of the Chronicle.",
+    "coffer_empty": [
+      "The coffer is empty — wages go unpaid.",
+      "The treasury is bare. The clerks shut the ledger.",
+      "Payday came and the purse did not. Grumbling in the streets.",
+      "Bellmire's chest rang hollow this morning. The guard was told last.",
+      "Nothing in the treasury, nothing in the pay-sacks.",
+      "The town could not make wages this week. The town knows it.",
+      "The coffer is bare. The reeve looks tired."
+    ],
+    "scaffold_fallback": [
+      "Builders raise scaffolding across Bellmire.",
+      "New scaffolding goes up by the market. Planks all the way down the lane.",
+      "Scaffolding climbs over a Bellmire roof. Hammering starts at dawn.",
+      "Carpenters set up a frame by the garrison. Something new is coming.",
+      "A new scaffold leans against a Bellmire wall. The town keeps growing.",
+      "Builders tie fresh ropes to a new frame across the Market Hall.",
+      "Scaffolding spans a roof in Bellmire. The masons whistle."
+    ]
+  },
   "_note_c255": "C-255: shadow_hall is the System 44 word set (Shadow Hall tiers, town standing, 24 criminal jobs, crime Chronicle, jail, NPC refusals, detection, guild switching, PvP bounty lines, hub text). Nothing reads it yet; the game build wires the engine half and the hub lane reads hub_text. No new data file.",
   "_note_c256": "C-256: thickens the thin phase-2 pools (sell, stone, vault) in phase2_words and phase2_words_alt. Additive; same tokens as the pools they extend. phase2_words_alt2 is untouched and stays dead on purpose.",
   "onramp": {

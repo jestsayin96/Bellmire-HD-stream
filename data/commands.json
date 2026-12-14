@@ -754,7 +754,9 @@
           "miss+anything",
           "what+miss+hero",
           "hero+been",
-          "hero+up+to"
+          "hero+up+to",
+          "whats+new",
+          "what+happened"
         ]
       },
       "myhero": {
@@ -792,7 +794,11 @@
           "im new",
           "i am new",
           "first time here",
-          "new to this"
+          "new to this",
+          "first+time",
+          "how+get+started",
+          "how+to+start",
+          "how+do+i+start"
         ]
       },
       "real": {
@@ -842,7 +848,9 @@
           "how+get+money",
           "how+make+money",
           "how+earn",
-          "need gold"
+          "need gold",
+          "how+do+i+get+rich",
+          "how+earn+gold"
         ]
       },
       "bits": {
@@ -854,7 +862,8 @@
           "bits+for",
           "bits+do",
           "bits+what",
-          "why+cheer"
+          "why+cheer",
+          "what+are+bits"
         ]
       },
       "commands": {
@@ -986,7 +995,9 @@
           "who built this",
           "who+made+game",
           "who+built+game",
-          "who+created"
+          "who+created",
+          "who+made+bellmire",
+          "who+built+this"
         ]
       },
       "howoil": {
@@ -1010,7 +1021,9 @@
           "thank you bot",
           "thx bot",
           "thanks+bellmirebro",
-          "good+bellmirebro"
+          "good+bellmirebro",
+          "thanks+bro",
+          "ty+bro"
         ]
       },
       "whatroll": {
@@ -1331,7 +1344,8 @@
           "what+is+guild+hall",
           "guild+hall+bellmire",
           "guildhall+bellmire",
-          "what+is+guildhall"
+          "what+is+guildhall",
+          "guild+hall"
         ]
       },
       "howenlist": {
@@ -1342,7 +1356,9 @@
           "how+do+i+enlist",
           "join+bellmire",
           "how+join+game",
-          "how+start+playing"
+          "how+start+playing",
+          "how+do+i+play",
+          "what+do+i+do"
         ]
       },
       "howhero": {

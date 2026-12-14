@@ -747,6 +747,10 @@ func _ready() -> void:
     _bet_life.name = "BetLife"
     add_child(_bet_life)
     _bet_life.call_deferred("setup", self)
+    var _shop_life: Node = load("res://scripts/shop_life.gd").new()      # FX-24: town adventurers run and visit market stalls
+    _shop_life.name = "ShopLife"
+    add_child(_shop_life)
+    _shop_life.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -777,6 +781,8 @@ func _ready() -> void:
         call_deferred("_selftest_shadow")
     if OS.get_environment("JESTS_SELFTEST").contains("bets"):
         call_deferred("_selftest_bets")
+    if OS.get_environment("JESTS_SELFTEST").contains("shop"):
+        call_deferred("_selftest_shop")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -10025,3 +10031,26 @@ func _selftest_bets() -> void:
         print("[SELFTEST] bets open2 -> ", bets.open_round("Selftest: a round left to expire", ["yes", "no"])))
     get_tree().create_timer(175.0, true, false, true).timeout.connect(func() -> void:
         print("[SELFTEST] bets place2 -> ", bets.place_bet("4001", "no", 40)))
+
+
+## FX-24 verification: a real viewer opens a stall and stocks it, then buys from the first stall in the street
+func _selftest_shop() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5001", "StallTester", "!enlist knight")
+        var h: Dictionary = roster.get_hero("5001")
+        h["potions"] = 4
+        h["gold"] = 300)
+    get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] shop open -> ", viewer_shop_node().open_shop("5001")))
+    get_tree().create_timer(14.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] shop stock -> ", viewer_shop_node().stock_item("5001", "potions", 3, 25)))
+    get_tree().create_timer(200.0, true, false, true).timeout.connect(func() -> void:
+        var b: Dictionary = viewer_shop_node().browse("5001")
+        for sh in b["shops"]:
+            if String(sh["seller_id"]) != "5001":
+                var it: Dictionary = (sh["items"] as Array)[0]
+                print("[SELFTEST] shop buy -> ", viewer_shop_node().buy_item("5001", String(sh["seller_id"]), int(it["slot"]), 1))
+                break)
+
+func viewer_shop_node() -> Node:
+    return get_node("ViewerShop")

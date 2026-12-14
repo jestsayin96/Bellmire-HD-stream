@@ -15,6 +15,14 @@ var _last_raid_name := ""
 var _was_rally := false
 var _last_rally_name := ""
 var _t := 0.0
+var _bag_t := 5.0               # FX-47: bag expiry check, every BAG_EVERY seconds
+const BAG_EVERY := 10.0
+const BAG_LINES := [
+	"%s's bag of %s was never fetched. The reclaim window closed, and the floor kept it.",
+	"Nobody claimed %s's bag (%s). Its time ran out in the dark.",
+	"The week is up: %s's bag of %s is lost to the delve for good.",
+	"%s never came back for the bag (%s). The stones have it now.",
+]
 
 func setup(t: Node) -> void:
 	town = t
@@ -26,6 +34,10 @@ func _process(delta: float) -> void:
 		return
 	_t = 1.0
 	_watch()
+	_bag_t -= 1.0
+	if _bag_t <= 0.0:
+		_bag_t = BAG_EVERY
+		_expire_bags()
 
 ## The festival reports its own end (town._end_festival): it is short, and a poll can miss it.
 func festival_ended(fest_name: String) -> void:
@@ -48,6 +60,29 @@ func _watch() -> void:
 	if _was_rally and not rally_on:
 		_push_past({"name": _last_rally_name, "kind": "dragon", "status": "ended"})
 	_was_rally = rally_on
+
+## FX-47: a death bag the owner never reclaimed leaves a Chronicle line when its window closes (max 3 a pass).
+func _expire_bags() -> void:
+	var r: Variant = town.get("roster") if town else null
+	if r == null or not r.has_method("expire_reclaims"):
+		return
+	var said := 0
+	for bag in r.expire_reclaims():
+		if said >= 3:
+			break
+		var inside: Array = []
+		if int(bag.get("gold", 0)) > 0:
+			inside.append("%d gold" % int(bag["gold"]))
+		if int(bag.get("potions", 0)) > 0:
+			inside.append("%d potion%s" % [int(bag["potions"]), "" if int(bag["potions"]) == 1 else "s"])
+		if int(bag.get("oil", 0)) > 0:
+			inside.append("%d oil" % int(bag["oil"]))
+		var nm := String(bag.get("name", "A hero"))
+		var line: String = String(BAG_LINES[absi(hash(String(bag.get("id", nm)))) % BAG_LINES.size()]) % [nm, ", ".join(inside)]
+		if town.has_method("chronicle_line"):
+			town.chronicle_line(line, "loot", [nm])
+		print("[DEATH-BAG-EXPIRED] hero=%s bag=%s" % [nm, String(bag.get("id", ""))])
+		said += 1
 
 func _push_past(ev: Dictionary) -> void:
 	ev["day"] = _day()

@@ -1311,6 +1311,28 @@ func reclaim_bag(who: String, bag_id: String, now := -1) -> Dictionary:
         return bag
     return {}
 
+## FX-47: bags whose owner's reclaim window ran out with the bag never claimed. Removes them from the list
+## (take_bags already drops a gone, un-reclaimable bag the next time anyone walks over it - this just does it on
+## a clock) and returns the ones that still held something and expired within the last day, so the town can
+## write one Chronicle line each. Older ones (an old save, a long gap) go quietly: no flood of stale lines.
+## A bag with no reclaim_until (a pre-FX-17 save) is never touched here.
+func expire_reclaims(now := -1) -> Array:
+    var t := now if now >= 0 else int(Time.get_unix_time_from_system())
+    var out: Array = []
+    var keep: Array = []
+    for bag: Dictionary in bags:
+        var until := int(bag.get("reclaim_until", 0))
+        var age := t - int(bag.get("t", t))
+        if until <= 0 or t < until or age < BAG_LIFE_S:
+            keep.append(bag)
+            continue
+        var worth := int(bag.get("gold", 0)) > 0 or int(bag.get("potions", 0)) > 0 or int(bag.get("oil", 0)) > 0
+        if worth and t - until < 86400:
+            out.append(bag)
+    if keep.size() != bags.size():
+        bags = keep
+    return out
+
 ## S161: delves finished, for the grace period (first 3 delves wear no gear).
 func note_delve_done(user_id: String) -> void:
     var h := get_hero(user_id)

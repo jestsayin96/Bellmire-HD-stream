@@ -433,6 +433,10 @@ func _level() -> int:
 	return force_level if force_level > 0 else economy.town_level
 
 func _say(line: String) -> void:
+	# FX-25 followup: ring the Chronicle entry chime like chronicle_line does,
+	# so raid narration sounds as weighty as town growth / E3PO lines. SFX is
+	# throttled 1s inside AudioBank so burst raid lines won't spam.
+	AudioBank.play_chronicle_entry()
 	(town.get("feed") as Array).append(line)
 	if town.has_method("tag_feed"):
 		town.call("tag_feed", "raid")       # D60

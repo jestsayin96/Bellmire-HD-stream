@@ -190,12 +190,19 @@ func show_level(lv: int, quiet := false) -> void:
         if int(plot["grow"]) > was and int(plot["grow"]) <= lv:
             built += 1
     if built > 0:
-        feed.append("%d new houses go up in Bellmire." % built)
-        if town.has_method("tag_feed"): town.tag_feed("growth")     # D60
+        # FX-25 followup: route through chronicle_line for SFX chime + log echo
+        if town.has_method("chronicle_line"):
+            town.chronicle_line("%d new houses go up in Bellmire." % built, "growth")
+        else:
+            feed.append("%d new houses go up in Bellmire." % built)
+            if town.has_method("tag_feed"): town.tag_feed("growth")     # D60
     for l in range(was + 1, lv + 1):
         for line in NEWS.get(l, []):
-            feed.append(String(line))
-            if town.has_method("tag_feed"): town.tag_feed("growth")     # D60
+            if town.has_method("chronicle_line"):
+                town.chronicle_line(String(line), "growth")
+            else:
+                feed.append(String(line))
+                if town.has_method("tag_feed"): town.tag_feed("growth")     # D60
 
     # D31a: visible construction. For every plot/special that newly turned
     # on this level-up, raise a scaffolding frame around it; _process clears
@@ -221,12 +228,18 @@ func show_level(lv: int, quiet := false) -> void:
             for k in scaffolded_kinds:
                 var line := _scaffold_line(k, "up")
                 if line != "":
-                    feed.append(line)
-                    if town.has_method("tag_feed"): town.tag_feed("growth")
+                    if town.has_method("chronicle_line"):
+                        town.chronicle_line(line, "growth")
+                    else:
+                        feed.append(line)
+                        if town.has_method("tag_feed"): town.tag_feed("growth")
                     said = true
             if not said:
-                feed.append("Builders raise scaffolding across Bellmire.")
-                if town.has_method("tag_feed"): town.tag_feed("growth")
+                if town.has_method("chronicle_line"):
+                    town.chronicle_line("Builders raise scaffolding across Bellmire.", "growth")
+                else:
+                    feed.append("Builders raise scaffolding across Bellmire.")
+                    if town.has_method("tag_feed"): town.tag_feed("growth")
     # S290: emit crier text for decorative features whose tier just advanced
     if not quiet and old_econ > 0 and _econ_level > old_econ:
         _emit_feature_criers(old_econ, _econ_level)
@@ -1291,5 +1304,8 @@ func _emit_sub_crier(label: String, tiers: Array, old_tier: int,
             if entry is Dictionary:
                 var crier = (entry as Dictionary).get("crier", "")
                 if crier is String and String(crier) != "":
-                    feed.append(String(crier))
-                    if town.has_method("tag_feed"): town.tag_feed("growth")
+                    if town.has_method("chronicle_line"):
+                        town.chronicle_line(String(crier), "growth")
+                    else:
+                        feed.append(String(crier))
+                        if town.has_method("tag_feed"): town.tag_feed("growth")

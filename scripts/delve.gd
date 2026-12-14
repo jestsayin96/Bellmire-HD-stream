@@ -55,6 +55,7 @@ func start(uids: Array) -> void:
 	_sense_floor = -1              # S156: the paths' once-a-floor ways start fresh each delve
 	_mend_floor = -1
 	_taunt_floor = -1             # FX-22-parallel: taunt narration resets per delve too
+	_aura_floor = -1              # FX-25: aura cue resets per delve too
 	for uid in uids:
 		var h: Dictionary = roster.get_hero(uid)
 		if h.is_empty() or not bool(h["alive"]):
@@ -194,6 +195,15 @@ func _next_floor() -> void:
 	else:
 		line = "Floor %d - %s, remade as %s: %s." % [floor_no, of, biome, _census()]
 	_say(line)
+	# FX-25: narrate aura once per floor so viewers see the +10%% damage buff
+	# that a Chieftain/Skald provides. The AURA_MULT itself stays passive;
+	# this just gives the spec a visible voice like taunt/mend/trapsense have.
+	if _aura_floor != floor_no:
+		var _aura_hs := _way_holders("aura")
+		if not _aura_hs.is_empty():
+			_aura_floor = floor_no
+			_say("%s the %s raises a war-cry - the party swings harder for it." %
+				[String(_aura_hs[0]["h"]["name"]), Roster.calling_of(_aura_hs[0]["h"])])
 	# L19: the old budget - one tell a delve, on its first floor (the origin's own, or one of lore_lines)
 	if floor_no == start_floor:
 		var tells: Array = [String((FloorGen.ORIGINS.get(origin_key, {}) as Dictionary).get("tell", ""))]
@@ -3615,6 +3625,7 @@ var spec_log := {"taunt": 0, "trapsense": 0, "mend_party": 0, "death_ward": 0}
 var _sense_floor := -1
 var _mend_floor := -1
 var _taunt_floor := -1          # FX-22-parallel (Dec 13): first taunt per floor narrates
+var _aura_floor := -1           # FX-25: first aura cue per floor narrates
 
 func _way_holders(way: String) -> Array:
 	var out: Array = []

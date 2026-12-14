@@ -295,6 +295,27 @@ function showStatus() {
   const r = $("retry");
   if (r) r.onclick = () => { r.disabled = true; r.textContent = "Asking…"; load(); };
   try { paintWelcome(); } catch (e) { /* the welcome must never break the status line */ }
+  try { paintBacklog(); } catch (e) { /* the banner must never break the status line */ }
+}
+
+// FX-45: the game counts the queued hub_actions rows and publishes `hub_backlog`; above BACKLOG_WARN the
+// order desk is falling behind (game hung, or a flood), so say so up top instead of letting actions vanish silently.
+const BACKLOG_WARN = 50;
+function paintBacklog() {
+  const st = $("status");
+  if (!st) return;
+  let b = $("backlogBanner");
+  if (!b) {
+    b = el("div", "status bad hide");
+    b.id = "backlogBanner";
+    b.setAttribute("role", "alert");
+    st.insertAdjacentElement("afterend", b);
+  }
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const n = p ? Number(p.hub_backlog) : NaN;
+  if (!isFinite(n) || n <= BACKLOG_WARN) { b.classList.add("hide"); b.replaceChildren(); return; }
+  b.classList.remove("hide");
+  b.replaceChildren(el("span", "", "The order desk is behind: " + Math.floor(n) + " requests are waiting. Your action may take a while, or expire after 10 minutes - try again later if it does."));
 }
 
 // ---------------------------------------------------------------- the fetch

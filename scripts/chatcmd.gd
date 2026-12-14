@@ -747,7 +747,11 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "deepest":  out = _board("deepest")
         "richest":  out = _board("gold")
         "guild", "ranks":
-                    out = _board("standing")
+                    if verb == "guild" and arg in ["found", "create", "start", "join", "leave", "quit", "deposit", "put", "withdraw", "take", "vault", "me"] and town_guilds() != null:
+                        var gname := " ".join(parts.slice(2))
+                        out = _needs(user_id, func(): return _with_hub(String(town_guilds().command(user_id, arg, gname))))
+                    else:
+                        out = _board("standing")
         "rep":      out = _needs(user_id, func(): return Roster.rep_line(roster.get_hero(user_id)))
         "deadliest": out = _board("kills")
         "patrons", "benefactors":
@@ -2368,6 +2372,10 @@ func _miniboss_line(q: String) -> String:
     if look == "":
         return _pick(HOLDS_ALONE) % head + _hub_tail()
     return "%s. %s" % [head, look] + _hub_tail()
+
+func town_guilds() -> Node:
+    var t: Node = roster.get_parent() if roster else null
+    return t.get("guilds") if t != null else null
 
 func _board(kind: String) -> String:
     var rows := roster.leaderboard(kind, 5)

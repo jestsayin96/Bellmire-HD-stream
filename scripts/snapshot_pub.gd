@@ -681,6 +681,9 @@ func _town_block(e: Economy) -> Dictionary:
             "hall": "Bellmire",
         }]
     }
+    if town and town.get("guilds") != null:       # B-08: viewer-founded guilds follow the Bellmire Guild
+        for _vg in town.guilds.list_rows():
+            out["guilds"]["list"].append(_vg)
     return out
 
 ## S204: the town's per-part tiers, read off the SAME reader the crier and the meshes use
@@ -1158,6 +1161,13 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
             "vault": 0,                  # no guild vault yet; keeps hub rendering clean
             "roll": "member",            # hub shows this as a role word
         }
+        # B-08: a hero in a viewer-founded guild shows THAT guild (founder/member, its vault) instead
+        var _gs: Node = town.get("guilds")
+        if _gs != null:
+            var _gr: Dictionary = _gs.hero_row(id)
+            if not _gr.is_empty():
+                row["guild"] = _gr
+            row["guild_found_fee"] = int(_gs.FOUND_FEE)
     # S277 (additive): season & prestige fields for the hub profile.
     var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null
     row["season_num"] = _sn.current_season() if _sn else 0

@@ -34,7 +34,7 @@ const EXPIRE_S := 600
 const RESULT_MAX := 200
 const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
-const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
+const KINDS := ["guild_found", "guild_join", "guild_leave", "guild_deposit", "guild_withdraw", "enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
     "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy", "shadow_duel", "shadow_confiscate", "shadow_job", "shadow_status", "dice_throw", "bail"]
 ## hub counter word -> chat verb (and whether the item word rides along)
@@ -246,6 +246,20 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "quest_accept":
             var qn := clean(args.get("quest", ""))
             return {"quest": qn} if qn != "" else {"refuse": "Name the quest."}
+        "guild_found":
+            var gfn := clean(args.get("name", ""))
+            return {"guild": "found", "guild_arg": gfn} if gfn != "" else {"refuse": "Name the guild."}
+        "guild_join":
+            var gjn := clean(args.get("name", ""))
+            return {"guild": "join", "guild_arg": gjn} if gjn != "" else {"refuse": "Name the guild to join."}
+        "guild_leave":
+            return {"guild": "leave", "guild_arg": ""}
+        "guild_deposit":
+            var gda := int(args.get("amount", 0))
+            return {"guild": "deposit", "guild_arg": str(gda)} if gda > 0 else {"refuse": "Say how much gold to deposit."}
+        "guild_withdraw":
+            var gwa := int(args.get("amount", 0))
+            return {"guild": "withdraw", "guild_arg": str(gwa)} if gwa > 0 else {"refuse": "Say how much gold to withdraw."}
         "bank_deposit":
             var amt := int(args.get("amount", 0))
             return {"bank": "deposit", "amount": amt} if amt > 0 else {"refuse": "Say how much gold to deposit."}
@@ -645,6 +659,15 @@ func decide(row: Dictionary) -> Dictionary:
         if String(bres.get("err", "")) == "no_hero":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done" if bool(bres.get("ok", false)) else "refused", String(bres.get("msg", "")))
+    # B-08: guilds - the guild unit decides directly.
+    if tr.has("guild"):
+        var gu: Node = town.get("guilds")
+        if gu == null:
+            return _v("refused", "The guild hall is not open yet.")
+        var gmsg2: String = String(gu.command(uid, String(tr["guild"]), String(tr.get("guild_arg", ""))))
+        if gmsg2 == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done", gmsg2)
     # B-04: sell one thing from the satchel at the counter's rate.
     if tr.has("sell"):
         var smsg: String = (town.get("roster") as Roster).sell(uid, String(tr["sell"]))

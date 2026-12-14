@@ -762,6 +762,10 @@ func _ready() -> void:
     reputation = load("res://scripts/reputation.gd").new()      # FX-37: per-viewer standing with the Bellmire Guild and the Dark Guild
     reputation.name = "Reputation"
     add_child(reputation)
+    guilds = load("res://scripts/guilds.gd").new()      # B-08: viewer-founded guilds
+    guilds.name = "Guilds"
+    add_child(guilds)
+    guilds.setup(self)
     reputation.call_deferred("setup", self)
     gold_sinks = load("res://scripts/gold_sinks.gd").new()      # FX-38: where each viewer's gold goes
     gold_sinks.name = "GoldSinks"
@@ -10146,6 +10150,8 @@ func _selftest_shop() -> void:
                 break)
 
 ## FX-37/38: hand the roster the sink tracker, and (when this run persists) load the saved standings and spend totals once.
+var guilds: Node
+
 func _link_rep_sinks() -> void:
     if _rs_linked or roster == null or gold_sinks == null or reputation == null:
         return
@@ -10153,6 +10159,8 @@ func _link_rep_sinks() -> void:
     roster.gold_sinks = gold_sinks
     if persist:
         reputation.load_all()
+        if guilds != null:
+            guilds.load_all()
         gold_sinks.load_all()
         if dice_table != null:
             dice_table.load_all()       # FX-39: the last throws survive a restart
@@ -10160,6 +10168,8 @@ func _link_rep_sinks() -> void:
 func _save_rep_sinks() -> void:
     if reputation and reputation.has_method("save_all"):
         reputation.save_all()
+    if guilds and guilds.has_method("save_all"):
+        guilds.save_all()
     if gold_sinks and gold_sinks.has_method("save_all"):
         gold_sinks.save_all()
     if dice_table and dice_table.has_method("save_all"):
@@ -10345,6 +10355,15 @@ func _selftest_goods() -> void:
                 print("[SELFTEST] DAILY streak ", st, " d100=", fr, " -> ", JSON.stringify(dly.roll_reward(roster, h, st, drng, fr)))
         h.erase("daily_last")
         print("[SELFTEST] DAILY checkin -> ", dly.checkin("5801"), " | again -> ", dly.checkin("5801"))
+        chat_line("5802", "Joiner", "!enlist knight")
+        roster.get_hero("5802")["gold"] = 300
+        h["gold"] = 2000
+        var gk := 100
+        for step in [["5801", "guild_found", {"name": "Lamp Keepers"}], ["5801", "guild_found", {"name": "Other Guild"}], ["5802", "guild_found", {"name": "lamp keepers"}], ["5802", "guild_join", {"name": "Lamp Keepers"}], ["5802", "guild_deposit", {"amount": 120}], ["5801", "guild_withdraw", {"amount": 500}], ["5801", "guild_withdraw", {"amount": 50}], ["5802", "guild_leave", {}]]:
+            gk += 1
+            print("[SELFTEST] GUILD ", step[1], JSON.stringify(step[2]), " -> ", JSON.stringify(desk.decide({"id": gk, "twitch_id": step[0], "viewer_login": "x", "kind": step[1], "args": step[2]})))
+        print("[SELFTEST] GUILD list_rows=", JSON.stringify(guilds.list_rows()), " hero_row=", JSON.stringify(guilds.hero_row("5801")), " gold=", int(h["gold"]))
+        print("[SELFTEST] GUILD chat -> ", chat_line("5803", "Chatter", "!enlist knight"), chat_line("5801", "JestsFounder", "!guild vault"))
         Engine.time_scale = 4.0
         var bg0: int = int(h["gold"])
         print("[SELFTEST] WALK bank deposit -> ", JSON.stringify(desk.decide({"id": 90, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "bank_deposit", "args": {"amount": 100}})), " gold now ", int(h["gold"]), " (was ", bg0, ")")

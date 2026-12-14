@@ -327,6 +327,33 @@ setInterval(function() {
   try { document.querySelectorAll("[data-jail-until]").forEach(jailTick1); } catch (e) { /* a clock must never break the page */ }
 }, 1000);
 
+// FX-47: a bag's reclaim window counts down live. Each bag row stores the moment its window closes; one timer
+// re-prints the countdown and, at zero, flips the row from "claim" to "expired" (button off, line struck).
+// The next snapshot is what drops the row for good; until then the page never offers a claim it cannot honour.
+function fmtWindow(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  if (sec >= 172800) return Math.floor(sec / 86400) + " days";
+  if (sec >= 86400) return "1 day " + Math.floor((sec - 86400) / 3600) + "h";
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+function bagTick1(li) {
+  const until = Number(li.dataset.bagUntil);
+  if (!isFinite(until)) return;
+  const left = Math.ceil((until - Date.now()) / 1000);
+  const note = li.querySelector(".dropbag-window-brief"), btn = li.querySelector(".reclaimbtn");
+  if (left > 0) {
+    if (note) note.textContent = " \u00b7 claim within " + fmtWindow(left);
+    return;
+  }
+  li.classList.add("dropbag-expired");
+  if (note) note.textContent = " \u00b7 the window has closed - the floor kept it";
+  if (btn) { btn.disabled = true; btn.textContent = "Expired - can no longer be reclaimed"; }
+}
+setInterval(function() {
+  try { document.querySelectorAll("[data-bag-until]").forEach(bagTick1); } catch (e) { /* a clock must never break the page */ }
+}, 1000);
+
 // FX-46: the game publishes stream.link {state: up|reconnecting|token|off, last_ping_at, retry_in}. When Twitch is
 // not reaching the game, say so under the status line with the last word received and a button that re-reads the
 // snapshot at once. The game retries its own socket on a backoff; this button cannot force that, only refresh the page.
@@ -10023,8 +10050,13 @@ function finderOpen(r) {
     if (b.potions > 0) inside.push(b.potions === 1 ? "1 potion" : Math.round(b.potions) + " potions");
     if (b.oil > 0) inside.push(Math.round(b.oil) + " oil");
     li.append(el("span", "dropbag-contents", " \u00b7 " + (inside.length ? inside.join(", ") : (DROPBAG_TEXT.empty_line || "Nothing inside."))));
-    li.append(el("span", "dropbag-window-brief", " \u00b7 " + (b.left != null ? "reclaimable for " + (b.left >= 172800 ? Math.floor(b.left / 86400) + " days" : bagLeft(b.left)) + " more" : "reclaim window unknown")));
-    const btn = el("button", "reclaimbtn", "Copy bag ID \u2014 Reclaim (" + b.cost + " pts)");
+    li.append(el("span", "dropbag-window-brief", " \u00b7 " + (b.left != null ? "claim within " + fmtWindow(b.left) : "reclaim window unknown")));
+    if (b.left != null) {    // FX-47: live countdown, claim -> expired at zero
+      const gp = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+      const base = (gp && Date.parse(gp.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
+      li.dataset.bagUntil = String(base + b.left * 1000);
+    }
+    const btn = el("button", "reclaimbtn", "Claim it: copy bag ID and reclaim (" + b.cost + " pts)");
     btn.type = "button";
     btn.addEventListener("click", () => {
       try { navigator.clipboard.writeText(b.id); } catch (e) { /* the id is shown beside the button */ }
@@ -10033,6 +10065,7 @@ function finderOpen(r) {
       try { if (window.JESTS_DEV) (window._fx20_clicks = window._fx20_clicks || []).push({ id: b.id, t: Date.now() }); } catch (e) { /* dev log only */ }
     });
     li.append(el("span", "", " "), el("code", "bagid", b.id), el("span", "", " "), btn);
+    if (b.left != null) bagTick1(li);     // FX-47: an already-closed window never shows a live button
   }
   function paintDropbag() {
     if (!dropbagRoot) return;

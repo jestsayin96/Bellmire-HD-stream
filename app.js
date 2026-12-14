@@ -5482,6 +5482,8 @@ function shopCard(g, passing, shopName, myOrder) {
   li.tabIndex = 0;
   li.append(itemPic(nm));
   li.append(el("span", "gc-name", nm));
+  // B-01: say which shop the good is sold at.
+  if (shopName && !passing) li.append(el("span", "gc-vendor", "At " + ctrlStrip(shopName).slice(0, 40)));
   const foot = el("span", "gc-foot");
   if (rar) foot.append(el("span", "gc-pill", rar));
   const price = el("span", "gcost");
@@ -5496,15 +5498,15 @@ function shopCard(g, passing, shopName, myOrder) {
     const fireOrder = (ev) => {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       if (orderBtn.disabled) return;
-      const ctr = chosenCounter || inferCounterForShop(shopName, nm);
+      const ctr = chosenCounter || "auto"; // B-01: the engine routes by item name; no vendor guessing here
       const ok = (typeof shopQueueBuy === "function" && shopQueueBuy) ? shopQueueBuy(ctr, nm) : false;
       if (ok) {
         orderBtn.disabled = true;
-        orderBtn.textContent = "Ordered - " + ctr;
+        orderBtn.textContent = "Ordered";
         setTimeout(() => { if (orderBtn && orderBtn.isConnected) { orderBtn.disabled = false; orderBtn.textContent = "Order"; } }, 2600);
       } else {
         const rs = document.getElementById("roomStatus");
-        if (rs) { rs.textContent = "Sign in on the Room tab first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        if (rs) { rs.textContent = "Sign in at the top right first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
         orderBtn.textContent = "Sign in first";
         setTimeout(() => { if (orderBtn && orderBtn.isConnected) orderBtn.textContent = "Order"; }, 2600);
       }
@@ -5520,7 +5522,7 @@ function shopCard(g, passing, shopName, myOrder) {
     sel.title = "Pick which counter handles this buy. Default is the inferred counter for this shop + item.";
     const autoOpt = document.createElement("option");
     autoOpt.value = "";
-    autoOpt.textContent = "auto \u00b7 " + _inferred;
+    autoOpt.textContent = "auto";
     sel.append(autoOpt);
     for (const c of _COUNTERS) {
       const o = document.createElement("option");
@@ -10354,15 +10356,23 @@ function finderOpen(r) {
       if (Number.isFinite(+dt.win_at)) {
         card.appendChild(el("p", "note", "Roll " + (+dt.win_at) + " or more on two dice and the house pays your stake back doubled. Anything less and it keeps the stake."));
       }
+      // B-09: show the purse right above the stake box.
+      if (myH && Number.isFinite(+myH.gold)) card.appendChild(el("p", "note dice-purse", "You have " + num(myH.gold) + " gold."));
       const form = el("div", "dice-throw-form");
       const stakeIn = document.createElement("input");
-      stakeIn.type = "number"; stakeIn.min = String(sMin); stakeIn.max = String(sMax); stakeIn.step = "5"; stakeIn.value = "10";
+      stakeIn.type = "number"; stakeIn.min = String(sMin); stakeIn.max = String(sMax); stakeIn.step = "5";
+      // B-02: the table repaints on every snapshot and rebuilt this box at "10", swallowing what the viewer typed.
+      // Keep the stake in a page-level variable, restore it on every repaint, and re-read the box at click time.
+      if (typeof window.__diceStake !== "number" || !Number.isFinite(window.__diceStake)) window.__diceStake = 10;
+      stakeIn.value = String(Math.max(sMin, Math.min(sMax, window.__diceStake)));
+      stakeIn.addEventListener("input", function() { const v = Math.round(+stakeIn.value); if (Number.isFinite(v)) window.__diceStake = v; });
       stakeIn.id = "diceStake"; stakeIn.setAttribute("aria-label", "Stake in gold");
       const stakeLab = el("label", "", "Stake (gold) "); stakeLab.setAttribute("for", "diceStake");
       const throwMsg = el("p", "note dice-throw-msg", diceNote);
       const throwBtn = actBtn("Throw the dice", "dice-throw-btn", "dice_throw", function() {
-        let n = Math.round(+stakeIn.value); if (!Number.isFinite(n)) n = sMin;
-        n = Math.max(sMin, Math.min(sMax, n)); stakeIn.value = String(n);
+        const live = document.getElementById("diceStake") || stakeIn;
+        let n = Math.round(+live.value); if (!Number.isFinite(n)) n = sMin;
+        n = Math.max(sMin, Math.min(sMax, n)); live.value = String(n); window.__diceStake = n;
         return { stake: n };
       }, function(ok) { diceNote = ok ? "The dealer has your stake - the throw lands in the list below within a few seconds." : "The table could not take that throw just now."; throwMsg.textContent = diceNote; });
       if (!myH) { throwBtn.disabled = true; throwMsg.textContent = "Enlist in the game to sit at the table."; }

@@ -3630,3 +3630,5 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .dropbag-expired { opacity: .6; }
 .dropbag-expired .dropbag-owner, .dropbag-expired .dropbag-contents { text-decoration: line-through; }
 .dropbag-expired .reclaimbtn { cursor: not-allowed; }
+
+.gc-vendor { display:block; text-align:center; font-size:.68rem; opacity:.7; margin-top:-.15rem; }

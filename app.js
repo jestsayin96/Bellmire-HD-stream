@@ -313,6 +313,21 @@ function jailTick1(node) {
   node.textContent = left > 0 ? String(node.dataset.jailTpl || "Held for {time}.").replace("{time}", fmtClock(left))
     : "Your term is served. The guard is opening the door.";
 }
+// FX-48: the guard's price. One button for both cells panels: files `bail`; the game answers on the next poll.
+var bailNote = "";
+function bailBlock(h) {
+  const box = el("div", "bail-box");
+  const cost = Number(h.jail_bail_cost) || 0;
+  if (!cost) return box;
+  const pen = Number(h.jail_bail_rep) || 0;
+  const msg = el("p", "note bail-msg", bailNote);
+  const btn = actBtn("Pay bail (" + cost + " gold)", "bail-btn", "bail", {}, function(ok) {
+    bailNote = ok ? "The guard has your gold - the door opens within a few seconds." : "The guard could not take that just now.";
+    msg.textContent = bailNote;
+  });
+  box.append(btn, el("p", "note", "Paying early costs " + cost + " gold and " + pen + " Guild standing. The price drops as your term runs down."), msg);
+  return box;
+}
 function jailClockLine(h, cls, tpl) {
   const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
   const base = (p && Date.parse(p.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
@@ -7585,6 +7600,7 @@ function finderOpen(r) {
     { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
+    { kind: "bail",         group: actGroup("Cells"),   label: actLabel("bail", "Pay bail"), args: [] },      // FX-48
     { kind: "dice_throw",   group: actGroup("Dice"),    label: actLabel("dice_throw", "Throw the dice"), args: [["stake", "Stake"]] },      // FX-39
     { kind: "craft",        group: actGroup("Craft"),    label: actLabel("craft", "Craft a piece"), args: [["recipe", "Recipe"]] },      // FX-55
     { kind: "checkin",      group: actGroup("Daily"),   label: actLabel("checkin", "Check in for the day"), args: [] },      // FX-51
@@ -10026,6 +10042,7 @@ function finderOpen(r) {
       } else {
         jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
       }
+      jailSection.append(bailBlock(h));      // FX-48
     } else {
       jailSection.append(el("p", "morality-jail-line", MORALITY_TEXT.jail_free || "You are free."));
     }
@@ -10873,6 +10890,7 @@ function finderOpen(r) {
       } else {
         jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
       }
+      jailDiv.append(bailBlock(h));      // FX-48
     } else {
       jailDiv.append(el("p", "shadow-jail-line", SHADOW_TEXT.jail_out || "You are free."));
     }

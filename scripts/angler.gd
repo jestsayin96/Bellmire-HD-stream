@@ -78,6 +78,10 @@ func _ready() -> void:
     add_child(_label)
     _go(S.IDLE, 0.5 if demo else _rng.randf_range(1.0, 4.0))
     call_deferred("_find_anim")
+    # FX-25 followup: narrate catches to the Chronicle. Angler is a child of
+    # a Townsfolk which carries the town reference.
+    if not caught.is_connected(_narrate_catch):
+        caught.connect(_narrate_catch)
 
 func _find_anim() -> void:
     var p := get_parent()
@@ -393,3 +397,29 @@ func _boot() -> Node3D:
     foot.position = Vector3(0, 0.05, 0.09)
     n.add_child(foot)
     return n
+
+
+## FX-25 followup: on each catch, write a Chronicle line via the parent
+## Townsfolk's town reference. Rarity-flavored so viewers get a sense of
+## how good the catch was. Common catches land as a plain one-liner;
+## rare+ get louder language. SFX chime fires via town.chronicle_line.
+func _narrate_catch(item: Dictionary, who_str: String) -> void:
+    var holder := get_parent()
+    var t: Node = null
+    if holder != null and holder.get("town") != null:
+        t = holder.get("town")
+    if t == null or not t.has_method("chronicle_line"):
+        return
+    var rar := String(item.get("rarity", "common"))
+    var nm := String(item.get("name", "something"))
+    var line := ""
+    match rar:
+        "legendary":
+            line = "%s pulls a LEGENDARY %s from the river." % [who_str, nm]
+        "very rare":
+            line = "%s lands a very rare %s — the dock holds its breath." % [who_str, nm]
+        "rare":
+            line = "%s hooks a rare %s." % [who_str, nm]
+        _:
+            line = "%s catches a %s." % [who_str, nm]
+    t.chronicle_line(line, "fish")

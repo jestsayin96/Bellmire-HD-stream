@@ -31,6 +31,18 @@ const CFGS := ["res://local/twitch.cfg", "user://twitch.cfg"]
 const REFRESH_EARLY := 900.0        # refresh 15 min before expiry
 const VALIDATE_EVERY := 3600.0      # Twitch asks apps to validate hourly
 const CHAT_GAP := 1.6               # s between bot messages (mod limit is 100 / 30 s)
+
+# BB-INVITE: periodic "come play" line from Bellmirebro. Only fires when a viewer has
+# said something in chat since the last invite — never spams an empty room. Only runs
+# while Godot (so twitch_eventsub) is up, which is the same as the game being live.
+const INVITE_INTERVAL := 1200.0            # 20 minutes between invites
+const INVITE_LINES := [
+    "New here? Type !enlist knight and you've got a hero in Bellmire. Ask me anything.",
+    "Lurking? Raise a hero with !enlist knight (or ranger, rogue, cleric, mage). I'll point you at the rest.",
+    "If you want to play, !enlist picks you up. If you want a tour, ask me what a delve is.",
+    "Chat's running - want in? !enlist knight gets you a hero. Just ask me anything otherwise.",
+    "Bellmire takes anyone. !enlist knight and you're a delver. Hub is !hub for the full page."
+]
 const CHAT_QUEUE_MAX := 15
 const CHAT_MAX_LEN := 480
 const SEEN_MAX := 300
@@ -114,6 +126,10 @@ var subs_failed: Array = []
 
 var _chat_q: Array = []              # [login, text]
 var _chat_t := 0.0
+# BB-INVITE: periodic invite timer and gate.
+var _invite_t := 0.0
+var _invite_chat_moved := false
+var _invite_idx := 0
 var _chat_recent := {}               # message -> unix time sent (Twitch drops repeats)
 var sent_chat: Array = []            # what was (or in dry run, would be) posted
 var spotlights: Array = []           # [uid, lane, seconds, reason] - for tests and the log
@@ -600,6 +616,7 @@ func _process(delta: float) -> void:
         return
     _tick_tokens(delta)
     _tick_chat(delta)
+    _tick_invite(delta)
     _tick_avatars(delta)                        # FX-6 B
     _tick_stream(delta)                         # FX-6 D
     _tick_subs_refresh(delta)
@@ -2097,6 +2114,23 @@ func _tick_chat(delta: float) -> void:
         return
     _send_chat(m)
 
+## BB-INVITE: fire a rotating "come play" line every INVITE_INTERVAL s, only when chat has
+## moved since the last fire. Routed through announce() so it uses the same queue, pacing,
+## dry-run hold and stale drop as every other bot line.
+func _tick_invite(delta: float) -> void:
+    _invite_t += delta
+    if _invite_t < INVITE_INTERVAL:
+        return
+    _invite_t = 0.0
+    if not _invite_chat_moved:
+        return                              # quiet room - skip this cycle; try again next interval
+    _invite_chat_moved = false
+    if INVITE_LINES.is_empty():
+        return
+    var line := String(INVITE_LINES[_invite_idx % INVITE_LINES.size()])
+    _invite_idx += 1
+    announce(line)
+
 ## The reason the current chat line cannot go out, or "" if it can. Named so every
 ## suppressed reply is logged with its cause instead of returning silently (T3).
 func _send_hold_reason() -> String:
@@ -2166,6 +2200,7 @@ static func clean_login(s: String) -> String:
 
 ## Called by TwitchChat for EVERY chat line. Returns true if a welcome was queued.
 func saw_viewer(uid: String, login: String, first := false) -> bool:
+    _invite_chat_moved = true                 # BB-INVITE: chat has moved since the last invite
     var lg := clean_login(login)
     if uid == "" or lg == "":
         return false

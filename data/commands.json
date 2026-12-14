@@ -617,6 +617,26 @@
     "gap_s": 45.0,
     "max_len": 140,
     "order": [
+      "howhub_tabs",
+      "mention_bot",
+      "howkill_count",
+      "howfounda_guild",
+      "howmyroom",
+      "howretreat",
+      "howprestige",
+      "howdice",
+      "howshopbuy",
+      "howbank",
+      "howdaily",
+      "howbounty",
+      "howerrand",
+      "howrally2",
+      "howscout",
+      "howtrain",
+      "howcraft",
+      "howbet",
+      "howsell",
+      "howshadow",
       "missed",
       "myhero",
       "join",
@@ -1760,6 +1780,230 @@
           "what+do+you+know",
           "what+can+you+do",
           "bellmirebro+help"
+        ]
+      },
+      "howshadow": {
+        "reply": "The Shadow Hall (Dark Guild) is for heroes who have gone shady - do shadowy deeds and your morality drops into the shady band. From there you join on the hub's Shadow tab. Members get hidden jobs: steal, duel, confiscate. Pays well; the town watches you closer after.",
+        "phrases": [
+          "how+join+shadow",
+          "how+join+dark+guild",
+          "join+dark+guild",
+          "join+shadow+hall",
+          "what+is+shadow+hall",
+          "what+is+dark+guild",
+          "how+shadow",
+          "shadow+hall",
+          "dark+guild",
+          "dark+guild+join",
+          "join+dark",
+          "what+is+shadow"
+        ]
+      },
+      "howsell": {
+        "reply": "Sell things one of two ways: type !sell <item> in chat, or open the Bags tab on the hub and hit Sell on a row. Price is 40% of the item's gold value. Worn gear is refused - !wear off <slot> or use My Room to take it off first.",
+        "phrases": [
+          "how+sell",
+          "how+do+i+sell",
+          "how+get+rid",
+          "how+unload",
+          "sell+item",
+          "sell+stuff",
+          "sell+gear",
+          "how+to+sell"
+        ]
+      },
+      "howbet": {
+        "reply": "The Bets tab is on the hub. When a band is in the scar you can wager gold on whether they make it back. The town holds the stake until the outcome. !bet <viewer> <gold> does the same thing in chat.",
+        "phrases": [
+          "how+bet",
+          "how+do+i+bet",
+          "how+place+bet",
+          "wager+gold",
+          "what+are+bets"
+        ]
+      },
+      "howcraft": {
+        "reply": "Crafting is on the hub's Craft tab. Drops from delves and fishing give you materials; recipes unlock as the smithy levels. !craft list shows what you can make right now; !craft <recipe> builds one.",
+        "phrases": [
+          "how+craft",
+          "what+is+crafting",
+          "how+do+i+craft",
+          "how+make+gear",
+          "what+are+recipes",
+          "how+crafting+work"
+        ]
+      },
+      "howtrain": {
+        "reply": "The Training yard is on the hub's Training tab. Your hero walks over and takes a lesson that raises a stat; each one costs gold. !train enter starts them, !train leave sends them home.",
+        "phrases": [
+          "how+train",
+          "how+do+i+train",
+          "what+is+training",
+          "how+level+stats",
+          "raise+stats",
+          "training+yard"
+        ]
+      },
+      "howscout": {
+        "reply": "Scout tab on the hub. Pick an area and your hero sends word out for intel on what lives there and how deep the trouble runs. Cheap; one scout at a time per hero.",
+        "phrases": [
+          "how+scout",
+          "what+is+scout",
+          "how+do+i+scout",
+          "what+is+scouting"
+        ]
+      },
+      "howrally2": {
+        "reply": "A town rally is called when a big threat shows up. Rally tab on the hub joins in; !rally join does the same. Everyone at the muster goes together, and a bigger band means a stronger push.",
+        "phrases": [
+          "how+rally",
+          "how+do+i+rally",
+          "what+is+rally",
+          "join+the+rally",
+          "what+is+a+rally"
+        ]
+      },
+      "howerrand": {
+        "reply": "Townsfolk post small jobs on the Jobs board (hub tab, or !errand). Take one and your hero walks to the giver; a short while later the job pays out. Finish before the deadline or it rolls off.",
+        "phrases": [
+          "how+take+job",
+          "how+take+errand",
+          "what+is+errand",
+          "what+are+jobs",
+          "how+do+jobs+work",
+          "how+jobs+work",
+          "what+are+errands"
+        ]
+      },
+      "howbounty": {
+        "reply": "The Bounty board (hub tab) rotates a few quarry each day. Take one and your hero's kills of that kind count toward it. !bounty claim finishes it. Your standing with Bellmire goes up on a claim.",
+        "phrases": [
+          "how+bounty",
+          "how+take+bounty",
+          "what+is+a+bounty",
+          "bounty+board",
+          "bounties+work",
+          "how+do+bounties",
+          "what+are+bounties"
+        ]
+      },
+      "howdaily": {
+        "reply": "The Daily tab on the hub rolls a d100 once a day for you. Low rolls pay a little gold; high rolls pay a brew or a drop. A streak grows the tier of the reward.",
+        "phrases": [
+          "how+daily",
+          "what+is+daily",
+          "how+checkin",
+          "daily+check+in",
+          "how+does+daily",
+          "what+is+check+in"
+        ]
+      },
+      "howbank": {
+        "reply": "The Bank tab on the hub keeps your gold safe past a fall. !bank deposit <gold> puts it in, !bank withdraw <gold> takes it out. Your hero walks to the bank for both.",
+        "phrases": [
+          "how+bank",
+          "what+is+bank",
+          "how+deposit",
+          "how+withdraw",
+          "bank+gold",
+          "save+gold",
+          "how+save+gold"
+        ]
+      },
+      "howshopbuy": {
+        "reply": "Shops tab on the hub lists every counter and what they stock. Click Order on a row or type !buy <item>. The engine routes to the right counter - smithy for weapons, armoury for armour, apothecary for brews, general goods for the rest.",
+        "phrases": [
+          "how+buy",
+          "how+shop",
+          "how+do+i+buy",
+          "where+to+buy",
+          "what+is+on+shelf",
+          "how+order+item",
+          "where+do+i+buy"
+        ]
+      },
+      "howdice": {
+        "reply": "The Dice tab is a 2d6 table. Stake 5+ gold and throw; 9 or higher pays your stake back doubled, anything less the house keeps. !dice <gold> from chat does the same.",
+        "phrases": [
+          "how+dice",
+          "what+is+dice",
+          "how+throw+dice",
+          "dice+table",
+          "what+is+tavern+dice"
+        ]
+      },
+      "howprestige": {
+        "reply": "When a hero reaches level 10 they can prestige at the Prestige tab - start over with a mark that carries forward. Prestiged heroes earn more and press into harder floors.",
+        "phrases": [
+          "how+prestige",
+          "what+is+prestige",
+          "how+start+over",
+          "prestige+hero",
+          "how+does+prestige"
+        ]
+      },
+      "howretreat": {
+        "reply": "The Retreat tab (or !retreat) calls your hero home from the scar. They keep what they carry. A short cooldown before you can delve again.",
+        "phrases": [
+          "how+retreat",
+          "what+is+retreat",
+          "how+leave+dungeon",
+          "come+home",
+          "pull+out",
+          "how+do+i+retreat"
+        ]
+      },
+      "howmyroom": {
+        "reply": "My Room on the hub is where you kit up: wear items, dye your gear, sort your satchel, check your purse. !room rent books an inn room as a safe place between delves.",
+        "phrases": [
+          "what+is+my+room",
+          "how+rent+room",
+          "what+is+the+inn",
+          "where+change+gear",
+          "what+is+inn"
+        ]
+      },
+      "howfounda_guild": {
+        "reply": "The Guilds tab on the hub has a Found-a-guild button - 500 gold and you have one of your own. Members put gold in the shared vault and draw from it. From chat: !guild found <name>, !guild join <name>, !guild deposit <gold>.",
+        "phrases": [
+          "how+found+guild",
+          "how+make+guild",
+          "how+start+guild",
+          "how+create+guild",
+          "found+a+guild"
+        ]
+      },
+      "howkill_count": {
+        "reply": "Kills count automatically. Deeper floors pay more. Your deepest floor and total kills sit in your hero sheet (!hero).",
+        "phrases": [
+          "do+kills+count",
+          "how+kills+count",
+          "kills+recorded",
+          "how+stats+tracked",
+          "what+counts+kills"
+        ]
+      },
+      "mention_bot": {
+        "reply": "Ask me anything about Bellmire - how to enlist, how to join the dark guild, how to sell, how to bet, what a band is, any of it. If I can answer I will.",
+        "phrases": [
+          "bellmirebro+help",
+          "hey+bellmirebro",
+          "yo+bellmirebro",
+          "bellmirebro+hello",
+          "bellmire+bro",
+          "what+is+bellmirebro",
+          "bellmirebro+hi",
+          "hi+bellmirebro"
+        ]
+      },
+      "howhub_tabs": {
+        "reply": "The hub has a tab for every system: Shops, Bank, Satchel, Daily, Jobs, Bounties, Bets, Dice, Craft, Guilds, Shadow, Rally, Training, Scout, Retreat, Prestige, My Room, plus Live, Boards, Map, Heroes, Bands, Chronicle, Lore and Bestiary for watching.",
+        "phrases": [
+          "what+tabs+hub",
+          "what+can+hub+do",
+          "what+hub+for",
+          "hub+tabs",
+          "where+find+on+hub"
         ]
       }
     }

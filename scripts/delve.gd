@@ -177,7 +177,22 @@ func _next_floor() -> void:
 	var origin_key := FloorGen.origin_for(floor_no)
 	var of := String((FloorGen.ORIGINS.get(origin_key, {}) as Dictionary).get("of", "a ruin"))
 	var biome := String(dun.info.get("theme_name", "the dark"))
-	var line := "Floor %d - %s, remade as %s: %s." % [floor_no, of, biome, _census()]
+	# FX-25: when the biome re-roll landed on the same word as the origin
+	# ("a workshop, remade as a workshop"), reword to "barely changed" so the
+	# flavor line doesn't read as a noop. Strip "a " / "an " / "the " prefix
+	# before comparing so "a workshop" == "the workshop".
+	var _of_norm := of
+	var _b_norm := biome
+	for _pfx in ["a ", "an ", "the "]:
+		if _of_norm.begins_with(_pfx):
+			_of_norm = _of_norm.substr(_pfx.length())
+		if _b_norm.begins_with(_pfx):
+			_b_norm = _b_norm.substr(_pfx.length())
+	var line: String
+	if _of_norm == _b_norm:
+		line = "Floor %d - %s, barely changed: %s." % [floor_no, of, _census()]
+	else:
+		line = "Floor %d - %s, remade as %s: %s." % [floor_no, of, biome, _census()]
 	_say(line)
 	# L19: the old budget - one tell a delve, on its first floor (the origin's own, or one of lore_lines)
 	if floor_no == start_floor:

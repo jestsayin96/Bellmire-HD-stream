@@ -159,9 +159,12 @@ func _process(delta: float) -> void:
 func _stream_block() -> Dictionary:
     var es: Node = town.get_node_or_null("TwitchEventSub") if town else null
     if es == null:
-        return {"live": false}
-    return {"live": bool(es.get("stream_live")), "started_at": String(es.get("stream_started_at")),
+        return {"live": false, "link": {"state": "off"}}
+    var b := {"live": bool(es.get("stream_live")), "started_at": String(es.get("stream_started_at")),
             "title": String(es.get("stream_title")), "game": String(es.get("stream_game"))}
+    if es.has_method("link_data"):
+        b["link"] = es.link_data()      # FX-46: the hub header's Twitch link note
+    return b
 
 func build_payload() -> Dictionary:
     var t0 := Time.get_ticks_usec()

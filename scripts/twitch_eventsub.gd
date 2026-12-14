@@ -107,6 +107,7 @@ var _backoff := 2.0
 var session_id := ""
 var _keepalive := 30.0
 var _quiet := 0.0
+var last_ping_unix := 0              # FX-46: when Twitch last said anything (welcome, keepalive or an event)
 var _seen: Array = []
 var subs_ok: Array = []
 var subs_failed: Array = []
@@ -629,6 +630,23 @@ func _process(delta: float) -> void:
             session_id = ""
             _schedule_retry()
 
+## FX-46: the link state the hub shows in its header. up = a live session that is not overdue for a keepalive;
+## reconnecting = down or waiting to retry; token = the broadcaster token is dead (needs a re-sign-in); off = no sockets (tests).
+func link_data() -> Dictionary:
+    var st := "reconnecting"
+    if offline:
+        st = "off"
+    elif _token_dead["broadcaster"]:
+        st = "token"
+    elif session_id != "" and _quiet <= _keepalive + 10.0:
+        st = "up"
+    var d := {"state": st}
+    if last_ping_unix > 0:
+        d["last_ping_at"] = Time.get_datetime_string_from_unix_time(last_ping_unix) + "Z"
+    if st == "reconnecting" and _retry_in >= 0.0:
+        d["retry_in"] = int(ceil(_retry_in))
+    return d
+
 ## one socket message. Public so the test tool can drive it with recorded frames.
 func on_message(text: String, from_next := false) -> void:
     var j: Variant = JSON.parse_string(text)
@@ -644,6 +662,7 @@ func on_message(text: String, from_next := false) -> void:
         if _seen.size() > SEEN_MAX:
             _seen.pop_front()
     _quiet = 0.0
+    last_ping_unix = int(Time.get_unix_time_from_system())
     match String(meta.get("message_type", "")):
         "session_welcome":
             var s: Dictionary = pay.get("session", {})

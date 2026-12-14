@@ -56,7 +56,7 @@ Prices are list prices: the counter is a CHA check (haggling), and guild rank ta
 | `!help` | !commands | [command] | free | The command list; !help <command> for one in detail. The same list is on the hub, under Commands. Chat is for talking and for the short commands; gear, the satchel, the counters and your party are managed on the hub, in your own room at the inn. (no hero needed) | `!help forge` |
 | `!rally` |  |  | free | The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there. (no hero needed) | `!rally` |
 | `!train` |  |  | free | Your hero's training. It is done on the hub, under Training. This command only points you there. (no hero needed) | `!train` |
-| `!shadow` |  |  | free | The Shadow Hall. It is entered on the hub, under Shadow. This command only points you there. (no hero needed) | `!shadow` |
+| `!shadow` |  | [join / leave] | free | The Shadow Hall. `!shadow` points you at the hub. `!shadow join` slips you inside once your morality is shady enough; `!shadow leave` walks you back out. | `!shadow join` |
 | `!bets` |  |  | free | Bets on who comes back. They are placed on the hub, under Bets. This command only points you there. (no hero needed) | `!bets` |
 | `!craft` |  |  | free | Turning ore and timber into gear at the smithy. It is done on the hub, under Craft. This command only points you there. (no hero needed) | `!craft` |
 | `!recipes` |  |  | free | The smithy's recipes and the materials you carry. They are seen on the hub, under Craft. This command only points you there. (no hero needed) | `!recipes` |

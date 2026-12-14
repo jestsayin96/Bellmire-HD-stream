@@ -568,12 +568,12 @@
     },
     "shadow": {
       "aliases": [],
-      "args": "",
+      "args": "join / leave",
       "cost": "free",
       "needs_hero": false,
-      "short": "The Shadow Hall. Entered on the hub, under Shadow.",
-      "what": "The Shadow Hall. It is entered on the hub, under Shadow. This command only points you there.",
-      "example": "!shadow"
+      "short": "The Shadow Hall. !shadow join slips in; !shadow leave walks out. Hub tab for status.",
+      "what": "The Shadow Hall. !shadow (no argument) points you at the hub tab. !shadow join enters the Hall once your morality has gone shady (do shady deeds first); !shadow leave walks you back out. The Hub Shadow tab shows who is in, the dark board, and your morality standing.",
+      "example": "!shadow join"
     },
     "bets": {
       "aliases": [],

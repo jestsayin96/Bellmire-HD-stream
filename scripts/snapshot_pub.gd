@@ -1011,6 +1011,12 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     if bool(h.get("shadow_hall", false)) and town and town.has_node("ShadowBoard"):
         row["contracts"] = town.get_node("ShadowBoard").hero_snapshot(id)   # FX-6 E: members only
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
+    if row["jailed"]:
+        row["jail_remaining"] = int(ceil(town.get_node("Morality").jail_remaining(id)))      # FX-22: the hub's "held for {time}"
+    if bool(h.get("shadow_hall", false)) and town and town.has_node("ShadowBoard"):
+        var _sb: Node = town.get_node("ShadowBoard")
+        row["shadow_hall_level"] = _sb.hall_level(int(h.get("shadow_rank_pts", 0)))      # FX-22: hub Shadow tab "the hall is level N"
+        row["shadow_board"] = _sb.dark_rows()
     # S277 (additive): season & prestige fields for the hub profile.
     var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null
     row["season_num"] = _sn.current_season() if _sn else 0
@@ -1392,6 +1398,11 @@ func publish() -> bool:
                 if hf != null:
                     hf.store_string(body)
                     hf.close()
+            if body.contains("\"shadow_hall\":true"):      # FX-22: keep the last snapshot with a Dark Guild member
+                var sf := FileAccess.open(dump_to.replace(".json", "_shadow.json"), FileAccess.WRITE)
+                if sf != null:
+                    sf.store_string(body)
+                    sf.close()
             if body.contains("\"status\":\"taken\""):      # keep the last snapshot with a job in progress
                 var bf := FileAccess.open(dump_to.replace(".json", "_busy.json"), FileAccess.WRITE)
                 if bf != null:

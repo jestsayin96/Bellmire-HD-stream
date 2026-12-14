@@ -36,8 +36,16 @@ func _roster() -> Roster:
 	return town.roster if town else null
 
 func _hero(uid: String) -> Dictionary:
-	var r := _roster()
+	var r: Roster = town.morality.roster_for(uid) if town and town.morality != null else _roster()
 	return r.get_hero(uid) if r else {}
+
+func _emit(uid: String) -> void:
+	var r: Roster = town.morality.roster_for(uid) if town and town.morality != null else _roster()
+	if r: r.changed.emit(uid)
+
+func _feed(text: String, who: String) -> void:
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line(text, "town", [who])
 
 func _member(h: Dictionary) -> bool:
 	return bool(h.get("shadow_hall", false))
@@ -98,8 +106,10 @@ func accept(uid: String, cid: String) -> String:
 		return "That contract is not on tonight's board."
 	h["contract_active"] = cid
 	h["contract_at"] = Time.get_unix_time_from_system()
-	var r := _roster()
-	if r: r.changed.emit(uid)
+	_emit(uid)
+	var cn := String(CATALOGUE[_by_id[cid]]["name"])
+	print("[SHADOW-CLAIM] npc=%s contract=%s name=%s" % [uid, cid, String(h.get("name", ""))])
+	_feed("%s takes a contract from the Dark Guild: %s." % [String(h.get("name", "Someone")), cn], String(h.get("name", "")))
 	return "Contract taken: %s. Come back in %d seconds to claim it." % [String(CATALOGUE[_by_id[cid]]["name"]), int(DURATION)]
 
 func claim(uid: String) -> String:
@@ -119,7 +129,6 @@ func claim(uid: String) -> String:
 	var name_ := String(h.get("name", "Someone"))
 	h["contract_active"] = ""
 	h["contract_at"] = 0.0
-	var r := _roster()
 	var line := ""
 	if randf() <= float(c["odds"]):
 		h["gold"] = int(h.get("gold", 0)) + int(c["gold"])
@@ -128,6 +137,8 @@ func claim(uid: String) -> String:
 		if town and town.morality != null:
 			town.morality.shift(uid, -int(c["moral"]), "contract_" + String(c["kind"]))
 		line = "%s: %s is done. +%dg, +%d rank (%s)." % [c["name"], name_, int(c["gold"]), int(c["rank"]), rank_title(int(h["shadow_rank_pts"]))]
+		print("[SHADOW-COMPLETE] npc=%s contract=%s result=ok gold=%d" % [uid, cid, int(c["gold"])])
+		_feed("%s finishes \"%s\" and pockets %dg in Dark Guild coin." % [name_, c["name"], int(c["gold"])], name_)
 		match String(c["kind"]):
 			"assassinate": line += _kill_one()
 			"steal": line += _skim_treasury(int(c["gold"]))
@@ -135,7 +146,9 @@ func claim(uid: String) -> String:
 		if town and town.morality != null:
 			town.morality.jail(uid, 1.0)
 		line = "%s: %s is caught and thrown in jail." % [c["name"], name_]
-	if r: r.changed.emit(uid)
+		print("[SHADOW-COMPLETE] npc=%s contract=%s result=caught" % [uid, cid])
+		_feed("%s is caught running \"%s\" and dragged to the town cells." % [name_, c["name"]], name_)
+	_emit(uid)
 	return line
 
 ## the mark: an ordinary townsperson (never a shopkeeper, landmark NPC, notable or child)
@@ -160,6 +173,21 @@ func _skim_treasury(g: int) -> String:
 	var take := mini(g, int(e.treasury))
 	e.treasury = int(e.treasury) - take
 	return " The town treasury is %dg lighter." % take
+
+## 1..5, the hero's place on the RANKS ladder (the hub's "hall level")
+func hall_level(pts: int) -> int:
+	var lv := 1
+	for i in RANKS.size():
+		if pts >= int(RANKS[i][0]):
+			lv = i + 1
+	return lv
+
+## the hub's "dark board" rows: name, pay and risk (percent chance of being caught)
+func dark_rows() -> Array:
+	var out: Array = []
+	for x in board():
+		out.append({"name": x["name"], "pay": "%dg" % int(x["gold"]), "risk": "%d%%" % int(round((1.0 - float(x["odds"])) * 100.0))})
+	return out
 
 func hero_snapshot(uid: String) -> Dictionary:
 	var h := _hero(uid)

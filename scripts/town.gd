@@ -739,6 +739,10 @@ func _ready() -> void:
     shadow_board.name = "ShadowBoard"
     add_child(shadow_board)
     shadow_board.call_deferred("setup", self)
+    var _shadow_life: Node = load("res://scripts/shadow_life.gd").new()      # FX-22: town adventurers drift, join and work for the Dark Guild
+    _shadow_life.name = "ShadowLife"
+    add_child(_shadow_life)
+    _shadow_life.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -765,6 +769,8 @@ func _ready() -> void:
         get_tree().create_timer(12.0, true, false, true).timeout.connect(func(): print("[SELFTEST] start_festival -> ", start_festival("gift", ["Tester"], "Tester")))
     if OS.get_environment("JESTS_SELFTEST").contains("errand"):
         call_deferred("_selftest_errand")
+    if OS.get_environment("JESTS_SELFTEST").contains("shadow"):
+        call_deferred("_selftest_shadow")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -9980,3 +9986,18 @@ func _errand_rival_poll(tries: int) -> void:
         get_tree().create_timer(3.0, true, false, true).timeout.connect(func() -> void: _errand_rival_poll(tries + 1))
         return
     print("[SELFTEST] errand rival accept -> ", errand.accept("2002", String(held[0])))
+
+
+## FX-22 verification: a real viewer hero joins the Dark Guild, takes a contract and claims it
+func _selftest_shadow() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("3001", "ShadowTester", "!enlist rogue"))
+    get_tree().create_timer(14.0, true, false, true).timeout.connect(func() -> void:
+        morality.shift("3001", -30, "selftest")
+        print("[SELFTEST] shadow join -> ", morality.shadow_join("3001"))
+        var b: Array = shadow_board.board()
+        print("[SELFTEST] shadow accept -> ", shadow_board.accept("3001", String((b[0] as Dictionary)["id"])))
+        var h: Dictionary = roster.get_hero("3001")
+        h["contract_at"] = float(h.get("contract_at", 0.0)) - shadow_board.DURATION)
+    get_tree().create_timer(18.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] shadow claim -> ", shadow_board.claim("3001")))

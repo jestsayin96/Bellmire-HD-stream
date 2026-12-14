@@ -38,6 +38,9 @@ func _ensure_stats(uid: String) -> Dictionary:
 func _hero(user_id: String) -> Dictionary:
 	if not town or not town.roster:
 		return {}
+	if user_id.begins_with("npc:") and town.morality != null:      # FX-22: the town's own adventurers
+		var nr: Roster = town.morality.roster_for(user_id)
+		return nr.get_hero(user_id) if nr else {}
 	return town.roster.get_hero(user_id)
 
 
@@ -200,6 +203,8 @@ func job(uid: String) -> String:
 	st["jobs_done"] = int(st["jobs_done"]) + 1
 	if town.morality != null:
 		town.morality.shift(uid, JOB_SHIFT, "shadow_job")
+	print("[SHADOW-JOB] npc=%s job=%s pay=%d" % [uid, job_type, pay])
+	town.chronicle_line("%s runs a %s job for the Dark Guild and comes back with %dg." % [String(h.get("name", "Someone")), job_type, pay], "town", [String(h.get("name", ""))])
 	return "%s completes a %s job. Earned %dg." % [String(h.get("name", "Someone")), job_type, pay]
 
 
@@ -266,11 +271,27 @@ func hero_snapshot(user_id: String) -> Dictionary:
 
 func snapshot_data() -> Dictionary:
 	var members := 0
+	var guild: Array = []
 	if town and town.morality and town.roster:
-		for uid in town.roster.heroes:
-			if town.morality.is_shadow_member(uid):
+		var rosters: Array = [town.roster]
+		if town.adventurers != null and town.adventurers.npcs != null:
+			rosters.append(town.adventurers.npcs)
+		for ro in rosters:
+			for uid in ro.heroes:
+				if not town.morality.is_shadow_member(uid):
+					continue
 				members += 1
+				var h: Dictionary = ro.heroes[uid]
+				var st: Dictionary = _stats.get(uid, {})
+				var pts := int(h.get("shadow_rank_pts", 0))
+				var row := {"name": String(h.get("name", "")), "town_band": String(uid).begins_with("npc:"),
+					"rank": town.shadow_board.rank_title(pts), "morality": int(h.get("morality", 0)),
+					"jailed": town.morality.is_jailed(uid), "contract": String(h.get("contract_active", "")),
+					"contracts_done": int(h.get("contract_total", 0)), "jobs_done": int(st.get("jobs_done", 0))}
+				guild.append(row)
+	guild = guild.slice(0, 12)
 	return {
 		"shadow_hall_members": members,
 		"shadow_duels_today": _duel_cd.size(),
+		"shadow_guild": guild,
 	}

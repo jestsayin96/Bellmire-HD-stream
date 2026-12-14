@@ -2309,7 +2309,9 @@ func _grant_haul_materials(uid: String) -> void:
 	var cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
 	if cr == null:
 		return
-	var got := Economy.haul_drops({"ore": 1.0, "wood": 1.0}, _rng)
+	# Mr E 04:24: ONE roll a floor, 50/50 ore or timber (was two rolls: ore and timber)
+	var good := "ore" if _rng.randf() < 0.5 else "wood"
+	var got := Economy.haul_drops({good: 1.0}, _rng)
 	if not got.is_empty():
 		cr.grant(uid, got, "haul")
 

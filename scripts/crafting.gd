@@ -167,8 +167,9 @@ func available(user_id: String) -> Array:
 # ══ FX-55 / System 41: materials, recipes, crafting ═══════════════════════════════════════════════════════════════
 ## Content owns data/recipes.json, materials.json and drops.json; Economy holds the static readers and the one
 ## refusal rule (craft_refusal). This is the hero's side: a stash of materials (h["materials"]), recipe discovery by
-## smithy level, and execution. A made piece goes into h["forged"] (the satchel's forged shelf). It does NOT
-## change the hero's weapon or armour tier: whether a forged piece should equip is Mr E's call (see FX-55 report).
+## smithy level, and execution. A made piece goes into h["forged"] (the satchel's forged shelf) AND (Mr E 04:24)
+## equips: the crafter's weapon / armour tier rises to the recipe's tier (never lowered, never past the forge's best),
+## so the existing gear-tier table gives the stat bump. Slot comes from the recipe id: w_ = weapon, a_ = armour.
 ## Hero dicts save with the roster, so the stash and shelf persist for free.
 
 func smithy_level() -> int:
@@ -258,6 +259,7 @@ func craft_recipe(user_id: String, key: String) -> Dictionary:
 	shelf.append(out_id)
 	h["forged"] = shelf
 	_bump(user_id, "craft_made")
+	var equip_note := _equip_forged(h, key, int(r.get("tier", 1)))
 	var piece := String(Encyclopedia_names().get(out_id, out_id))
 	var ency: Variant = town.get("encyclopedia") if town else null
 	if ency != null:
@@ -268,7 +270,20 @@ func craft_recipe(user_id: String, key: String) -> Dictionary:
 			"%s works at the smithy and turns out %s." % [hn, piece]), "craft", [hn])
 	if roster:
 		roster.changed.emit(user_id)
-	return {"ok": true, "msg": "You make %s." % piece, "item": out_id}
+	return {"ok": true, "msg": "You make %s.%s" % [piece, equip_note], "item": out_id}
+
+## equip a made piece: raise h["weapon"] / h["armour"] to the recipe's tier, capped at what the forge sells. Returns a
+## short sentence ("" when it is no better than what they carry).
+func _equip_forged(h: Dictionary, key: String, tier: int) -> String:
+	var slot := "armour" if key.begins_with("a_") else "weapon"
+	var list: Array = Roster.ARMOUR if slot == "armour" else Roster.WEAPONS
+	var t := mini(tier, Roster.forged_max(list))
+	if t <= int(h.get(slot, 0)):
+		return " It is no better than what you already carry."
+	h[slot] = t
+	if roster:
+		roster._stamp(h)
+	return " You take it up: %s tier %d." % [slot, t]
 
 ## the hero's side of the hub panel: stash, forged shelf, smithy level and the recipes at that level
 func panel_snapshot(user_id: String) -> Dictionary:

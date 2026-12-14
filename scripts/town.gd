@@ -10273,7 +10273,18 @@ func _selftest_recipe() -> void:
         print("[SELFTEST] RECIPE smithy level %d lists %d recipes; first=%s" % [cr.smithy_level(), rows.size(), JSON.stringify(rows[0]) if rows.size() > 0 else "-"])
         print("[SELFTEST] RECIPE no materials -> ", JSON.stringify(desk.decide({"id": 1, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "w_blade_ironmonger"}})))
         print("[SELFTEST] RECIPE grant -> ", cr.grant("5601", {"iron_ore": 3, "timber": 1}, "haul"))
+        h["weapon"] = 0
+        h["armour"] = 0
+        print("[SELFTEST] RECIPE before craft: weapon tier=%d atk=%s" % [int(h["weapon"]), str(roster.attack_bonus(h)) if roster.has_method("attack_bonus") else "-"])
         print("[SELFTEST] RECIPE craft -> ", JSON.stringify(desk.decide({"id": 2, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "w_blade_ironmonger"}})))
+        print("[SELFTEST] RECIPE equipped: weapon tier=%d name=%s" % [int(h["weapon"]), roster.weapon_name(h)])
+        h["materials"] = (Economy.recipes()["a_reed_robe"]["materials"] as Dictionary).duplicate()
+        h["gold"] = 100
+        var a0 := int(h["armour"])
+        var dr = desk.decide({"id": 9, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "a_reed_robe"}})
+        print("[SELFTEST] RECIPE armour craft -> ", JSON.stringify(dr), " armour tier %d -> %d" % [a0, int(h["armour"])])
+        print("[SELFTEST] RECIPE chat !craft -> ", chat_line("5602", "Smithy2", "!craft"))
+        print("[SELFTEST] RECIPE chat !recipes -> ", chat_line("5603", "Smithy3", "!recipes"))
         print("[SELFTEST] RECIPE after: gold=%d stash=%s forged=%s craft_made=%d" % [int(h["gold"]), JSON.stringify(h.get("materials", {})), JSON.stringify(h.get("forged", [])), int(cr.hero_snapshot("5601")["craft_made"])])
         print("[SELFTEST] RECIPE unknown id -> ", JSON.stringify(desk.decide({"id": 3, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "nope"}})))
         print("[SELFTEST] RECIPE old counter route still -> ", JSON.stringify(desk.decide({"id": 4, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"counter": "brew"}})))

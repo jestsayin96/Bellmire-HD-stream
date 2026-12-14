@@ -56,7 +56,9 @@
     "rally",
     "train",
     "shadow",
-    "bets"
+    "bets",
+    "craft",
+    "recipes"
   ],
   "commands": {
     "enlist": {
@@ -593,6 +595,24 @@
       "short": "Bets on the delvers. Placed on the hub, under Bets.",
       "what": "Bets on who comes back. They are placed on the hub, under Bets. This command only points you there.",
       "example": "!bets"
+    },
+    "craft": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Craft gear from materials. Done on the hub, under Craft.",
+      "what": "Turning ore and timber into gear at the smithy. It is done on the hub, under Craft. This command only points you there.",
+      "example": "!craft"
+    },
+    "recipes": {
+      "aliases": [],
+      "args": "",
+      "cost": "free",
+      "needs_hero": false,
+      "short": "Smithy recipes and your materials. Seen on the hub, under Craft.",
+      "what": "The smithy's recipes and the materials you carry. They are seen on the hub, under Craft. This command only points you there.",
+      "example": "!recipes"
     },
     "scout": {
       "aliases": [],

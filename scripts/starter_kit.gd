@@ -20,3 +20,7 @@ static func equip(h: Dictionary) -> void:
     h["gold"] = GOLD
     h["potions"] = POTIONS
     h["oil"] = OIL
+    # FX-27 prep: mark that the kit has been handed out, so the hub Starter
+    # tab can distinguish 'kit received' from 'hero exists but never got one'
+    # (lets the hub paintStarter() render a filled card instead of "unpublished").
+    h["kit_given"] = true

@@ -103,3 +103,12 @@ func _tick_interest(h: Dictionary) -> void:
 	if earned > 0:
 		h["bank"] = banked + earned
 	h["bank_at"] = now
+
+
+## FX-27 prep: per-hero snapshot for the hub Bank panel. Returns the fields
+## the hub paintBank() reads (currently just bank_balance; purse 'gold' is
+## already on the hero dict directly). Non-destructive — no interest tick
+## side effect because balance() already does one when called. Safe for
+## headless snapshots.
+func hero_snapshot(user_id: String) -> Dictionary:
+	return {"bank_balance": balance(user_id)}

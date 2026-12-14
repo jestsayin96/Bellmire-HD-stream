@@ -12,9 +12,10 @@ class_name RtsCamera
 ##   Tab             cycle through delves running below (and back to town)
 ##   Space           pause / resume            [ / ]         slower / faster (1x 2x 4x 8x)
 ##   Enter           type a chat command as yourself (no Twitch: local only)
-##   V               director: the camera runs itself (stream mode)
-##   F10             hide / show the whole interface
-##   H               show / hide this help
+##   G               hide / show the selection rings on characters (stream polish)
+##   F8              dump the selectable audit (dev)       J   dump mesh colour (dev)
+##   F9              every hero's title shows (not just the one in view)
+##   F11             cycle UI scale (100 / 125 / 150%)     H   show / hide this help
 var town: Node3D
 var cam: Camera3D
 var focus := Vector3.ZERO
@@ -48,7 +49,7 @@ func setup(t: Node3D) -> void:
 	_layer.layer = 30
 	add_child(_layer)
 	_help = Label.new()
-	_help.text = "WASD pan · wheel zoom · right-drag rotate · Q/E turn · R/T tilt\nclick: select · F follow (your hero if none selected) · Esc clear · N names · , . cycle heroes · J dump colours\n1 square · 2 scar · 3 gate · 4 tavern · 5 smithy · 6 armourer · 7 apothecary\nTab: jump into a delve · Space pause · [ ] speed · Enter chat · H hide\nF9 all titles · F10 hide UI + spotlight labels · F11 UI scale"
+	_help.text = "WASD pan · wheel zoom · right-drag rotate · Q/E turn · R/T tilt\nclick: select · F follow (your hero if none selected) · Esc clear · N names · , . cycle heroes · J dump colours\n1 square · 2 scar · 3 gate · 4 tavern · 5 smithy · 6 armourer · 7 apothecary\nTab: jump into a delve · Space pause · [ ] speed · Enter chat · G hide rings\nF8 audit · F9 all titles · F11 UI scale · H hide this help"
 	_help.add_theme_font_size_override("font_size", UiTheme.px(19))
 	_help.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
 	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
@@ -325,6 +326,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_following = false
 				_select(null)
 			KEY_N: _toggle_names()
+			KEY_G: _toggle_rings()
 			KEY_J: _dump_mesh_color()
 			KEY_F8: selectable_audit()
 			KEY_PERIOD: _cycle_hero(1)
@@ -756,6 +758,23 @@ func _toggle_names() -> void:
 				(c as Label3D).visible = Townsfolk.show_names or named
 				(c as Label3D).visibility_range_end = 60.0 if Townsfolk.show_names else (14.0 if named else 9.0)
 	_say_local("Names %s." % ("shown" if Townsfolk.show_names else "hidden"))
+
+## Toggle the selection-ring glow on every selectable body.
+## Rings help the director click precisely, but on stream they read as
+## dev furniture. G flips them off/on. Click detection is unaffected
+## (that uses the collision shape, not the visible ring).
+var _rings_visible := true
+func _toggle_rings() -> void:
+	_rings_visible = not _rings_visible
+	for n in town.find_children("*", "Townsfolk", true, false):
+		var r: Node = (n as Node).get_node_or_null("SelectRing")
+		if r is MeshInstance3D:
+			(r as MeshInstance3D).visible = _rings_visible
+	for n in town.find_children("*", "HeroBody", true, false):
+		var r: Node = (n as Node).get_node_or_null("SelectRing")
+		if r is MeshInstance3D:
+			(r as MeshInstance3D).visible = _rings_visible
+	_say_local("Selection rings %s." % ("shown" if _rings_visible else "hidden"))
 
 ## ================================================= follow camera fixes
 ## No physics bodies in this game, so the "raycast" marches the line from the

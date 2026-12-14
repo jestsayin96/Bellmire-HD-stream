@@ -54,7 +54,7 @@ func setup(t: Node3D) -> void:
 	_help.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
 	_help.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_help.add_theme_constant_override("outline_size", 6)
-	_help.position = Vector2(16, 12)
+	_help.position = Vector2(16, 80)
 	_help.visible = false            # L16 phone test: dev furniture, not stream furniture - H shows it
 	_skin_chips()
 	_layer.add_child(_help)
@@ -577,7 +577,7 @@ func _build_frame() -> void:
 	_frame.anchor_right = 1.0
 	_frame.anchor_top = 1.0
 	_frame.anchor_bottom = 1.0
-	_frame.offset_left = -UiTheme.px(400)
+	_frame.offset_left = -UiTheme.px(280)
 	_frame.offset_right = -UiTheme.px(18)
 	_frame.offset_bottom = -UiTheme.px(86)
 	_frame.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -594,7 +594,7 @@ func _build_frame() -> void:
 	_f_sub.add_theme_color_override("font_color", UiTheme.INK_SOFT)
 	v.add_child(_f_sub)
 	var hpbox := Control.new()
-	hpbox.custom_minimum_size = Vector2(UiTheme.px(340), UiTheme.px(18))
+	hpbox.custom_minimum_size = Vector2(UiTheme.px(240), UiTheme.px(16))
 	v.add_child(hpbox)
 	_f_hp = ProgressBar.new()
 	_f_hp.show_percentage = false
@@ -618,7 +618,7 @@ func _build_frame() -> void:
 	_f_body.add_theme_font_size_override("font_size", UiTheme.px(14))
 	_f_body.add_theme_color_override("font_color", UiTheme.INK)
 	_f_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_f_body.custom_minimum_size = Vector2(UiTheme.px(340), 0)
+	_f_body.custom_minimum_size = Vector2(UiTheme.px(240), 0)
 	v.add_child(_f_body)
 
 func _fill_frame() -> void:

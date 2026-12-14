@@ -1319,6 +1319,8 @@ func _party(user_id: String, sub: String, who: String) -> String:
 ## S42c: !solo - one hero goes down alone, at once, without joining the muster. The two halves
 ## of the handoff are documented at `wants_solo` and `solo_ask` at the top of this file.
 func _solo(user_id: String) -> String:
+    # Mr. E ruling Dec 14 06:24 CT: !solo is OFF for launch. Viewers must join the muster via !delve.
+    return "Solo descent is off for now - come to the muster with !delve."
     var gate := _needs(user_id, func(): return "ok")
     if gate != "ok":
         return gate

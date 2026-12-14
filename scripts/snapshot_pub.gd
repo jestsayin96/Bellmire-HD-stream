@@ -1169,7 +1169,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         "rank_name": _prestige_tier,
         "next_name": _next_name,
         "total": PRESTIGE_TIER_ORDER.size() - 1,  # 4 climbable ranks above newcomer
-        "level_need": 0,                   # prestige mechanic not yet gated by level
+        "level_need": 10,                  # FX-launch: prestige requires hero level 10 (was 0, showed nonsense "Reach level 0")
         "ready": false,                    # no prestige action wired yet
         "bonuses": [],
         "keeps": [],

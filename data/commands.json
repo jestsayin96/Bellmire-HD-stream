@@ -14,7 +14,6 @@
     "delve",
     "muster",
     "party",
-    "solo",
     "fish",
     "forge",
     "armoury",
@@ -172,17 +171,6 @@
       "short": "Your own party: gather friends and go down together. On the hub too, under My Room.",
       "what": "Your own party, kept apart from the open muster. !party on its own gathers one, or shows the party you are already in. invite, join, leave, list, kick and disband do the rest. Ten is the most the scar takes together, and only the leader invites or turns anyone out. Invite, join and leave are on the hub too, on the request form in My Room.",
       "example": "!party invite ash"
-    },
-    "solo": {
-      "aliases": [
-        "alone"
-      ],
-      "args": "",
-      "cost": "free (bring oil)",
-      "needs_hero": true,
-      "short": "Go down alone, at once, without waiting for a party.",
-      "what": "Go down into the scar alone and at once, without joining the muster and without holding anyone else up. Nothing is split - the whole purse and every scrap of XP is yours. Nothing is shared either: no second sword, and nobody to pull you back up.",
-      "example": "!solo"
     },
     "fish": {
       "aliases": [],

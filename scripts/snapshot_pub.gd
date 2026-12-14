@@ -282,7 +282,7 @@ func _quest_starters_block() -> Dictionary:
 func _errand_board_block() -> Dictionary:
     if not town or not town.has_node("Errand"):
         return {}
-    var er: Errand = town.get_node("Errand")
+    var er: Node = town.get_node("Errand")
     var posted: Array = []
     for j: Dictionary in er.posted():
         posted.append({
@@ -295,7 +295,10 @@ func _errand_board_block() -> Dictionary:
             "pay_band": int(j.get("pay_band", 1)),
         })
     # hub_errand_text from lore_lines.json (pre-staged C-342)
-    var ll: Dictionary = town._text_dicts.get("hub_errand_text", {}) if town._text_dicts is Dictionary else {}
+    # D-SV167: C-342 never shipped _text_dicts on town.gd. Use town.get() to
+    # avoid "Invalid access" throw when the property is missing.
+    var td = town.get("_text_dicts")
+    var ll: Dictionary = td.get("hub_errand_text", {}) if td is Dictionary else {}
     return {
         "posted": posted,
         "hub_text": ll,
@@ -514,6 +517,11 @@ func _town_block(e: Economy) -> Dictionary:
     var out := {"name": e.town_name, "level": e.town_level, "souls": e.population(),
         "day": e.day, "treasury": e.treasury, "renown": e.renown,
         "next_level_at": e.next_level_at(), "score": e.town_score()}
+    # D-TL150: how much gold the treasury still needs for the next tier
+    var ntgn := 0
+    if e.town_level < Economy.UPGRADE_COSTS.size():
+        ntgn = maxi(0, int(Economy.UPGRADE_COSTS[e.town_level]) - int(e.treasury))
+    out["next_tier_gold_needed"] = ntgn
     # D19b additions, all additive (payload v stays 1; the hub ignores what it
     # does not know): the hub only gets a number that is real.
     var rd = town.get("raids") if town else null
@@ -938,7 +946,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["bags_out"] = town.get_node("Dropbag").bags_for_hero(id) if town and town.has_node("Dropbag") else 0
     # S276 (additive): morality + shadow hall fields for the hub profile.
     row["morality"] = int(h.get("morality", 0))
-    row["alignment"] = Morality.tier_of(int(h.get("morality", 0)))
+    row["alignment"] = load("res://scripts/morality.gd").tier_of(int(h.get("morality", 0)))
     row["shadow_hall"] = bool(h.get("shadow_hall", false))
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
     # S277 (additive): season & prestige fields for the hub profile.

@@ -1705,6 +1705,21 @@ function heroCard(h, isOpen, isMine) {
   crest.setAttribute("aria-hidden", "true");
   crest.append(icon(classIcon(h.class)));
   sg.append(crest);
+  // SV-177 e13: overlay the viewer's own Twitch profile picture on their sigil. Only on the
+  // signed-in viewer's own hero (not others). The avatar is loaded lazy with a broken-image
+  // fallback that just hides it, keeping the sigil as the base. Doesn't block render if the
+  // URL isn't resolved yet; the next paint() picks it up.
+  if (isMine && twAvatarUrl) {
+    const av = document.createElement("img");
+    av.className = "havatar";
+    av.src = twAvatarUrl;
+    av.alt = "";
+    av.setAttribute("loading", "lazy");
+    av.setAttribute("decoding", "async");
+    av.setAttribute("referrerpolicy", "no-referrer");
+    av.addEventListener("error", () => { try { av.remove(); } catch (e) {} });
+    sg.append(av);
+  }
   const idb = el("span", "hid");
   idb.append(el("span", "hname", nameOf(h) || "(no name)"));
   // name gets the full body width; the class line and the AC/HP pair share a row below it
@@ -3777,7 +3792,48 @@ const TW_USERS = "https://api.twitch.tv/helix/users";
 const TW_SCOPES = "chat:read chat:edit";         // the guild chat (H8) and nothing more; was "" before H8
 let twToken = null;                              // in memory only, this session only
 let twLogin = null;                              // the signed-in viewer's own login, memory only
+let twAvatarUrl = null;                          // SV-177 e13: viewer's own Twitch profile_image_url, memory only
 let twPolling = false;
+
+// SV-177 e13: resolve the signed-in viewer's Twitch profile picture, at most once per session.
+// Prefers session.user.user_metadata (populated by Supabase from the Twitch OAuth payload),
+// falls back to a single Helix /users call authenticated with twToken. Fails silent (no throw);
+// caller renders without an avatar if this returns null. On success, calls paint() so any
+// already-rendered hero rows pick up the image on the next paint cycle without the viewer
+// having to reload.
+async function ensureMyTwitchAvatar() {
+  if (twAvatarUrl) return twAvatarUrl;
+  // 1) Try session metadata first (no network).
+  try {
+    const m = session && session.user && session.user.user_metadata;
+    const fromMeta = m && (m.avatar_url || m.picture);
+    if (fromMeta && typeof fromMeta === "string" && fromMeta.indexOf("https://") === 0) {
+      twAvatarUrl = fromMeta;
+      try { paint(); } catch (e) {}
+      return twAvatarUrl;
+    }
+  } catch (e) {}
+  // 2) Fall back to Helix /users (no params -> token owner). Needs twToken + TWITCH_CLIENT_ID.
+  if (!twToken || !TWITCH_CLIENT_ID) return null;
+  try {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    const r = await fetch(TW_USERS, {
+      headers: { "Client-Id": TWITCH_CLIENT_ID, "Authorization": "Bearer " + twToken },
+      signal: ctl.signal,
+    });
+    clearTimeout(tm);
+    if (!r.ok) return null;
+    const j = await r.json();
+    const u = Array.isArray(j && j.data) && j.data[0];
+    if (u && typeof u.profile_image_url === "string" && u.profile_image_url.indexOf("https://") === 0) {
+      twAvatarUrl = u.profile_image_url;
+      try { paint(); } catch (e) {}
+      return twAvatarUrl;
+    }
+  } catch (e) {}
+  return null;
+}
 
 function signinSay(html, cls) {
   const box = $("signinState");
@@ -3859,6 +3915,9 @@ async function spotlightMe() {
 
 // match the viewer's Twitch login to a hero and spotlight it. Read-only, DOM only.
 function highlightMyHero(login) {
+  // SV-177 e13: resolve the Twitch avatar for the signed-in viewer (once per session).
+  if (typeof ensureMyTwitchAvatar === "function") { ensureMyTwitchAvatar().catch(() => {}); }
+
   const p = last ? (MOCK ? withMock(last.payload) : last.payload) : null;
   const heroes = p ? arr(p.heroes) : [];
   const mine = heroes.find((h) => String(h.name || "").toLowerCase() === login);
@@ -5264,12 +5323,36 @@ function itemPic(name, cls) {
   return box;
 }
 let lastShopP = null;
+// SV-176: pick the likeliest counter word for a (shop, item) pair so the Order button can fire with one click.
+// Hub COUNTERS: forge (weapons), armoury (armour, no item word), brew (potions), repair (mend any gear), oil.
+// The engine (hub_actions.gd COUNTERS) is the authority; this is only a sensible default.
+function inferCounterForShop(shopName, itemName) {
+  const s = String(shopName || "").toLowerCase();
+  const i = String(itemName || "").toLowerCase();
+  const potionRe = /potion|elixir|tonic|draught|phial|vial|cordial|flask|dram|tea|cup|pour|water|wine|mead|ale|brew/;
+  const oilRe = /oil|whetstone|wick|wax|tallow|candle|lantern|lamp/;
+  if (/smith|forge|blacksmith|weapon/.test(s)) { if (/mend|repair|broken|cracked/.test(i)) return "repair"; return "forge"; }
+  if (/armou?r/.test(s)) return "armoury";
+  if (/apothec|alche|herbal/.test(s)) return "brew";
+  if (/mend|repair/.test(s)) return "repair";
+  if (/chandler/.test(s)) return "oil";
+  if (/general|good|trader|stall|market|shop/.test(s)) {
+    if (potionRe.test(i)) return "brew";
+    if (oilRe.test(i)) return "oil";
+    return "brew";
+  }
+  if (potionRe.test(i)) return "brew";
+  if (oilRe.test(i)) return "oil";
+  return "forge";
+}
 // H32 pass 4: a stock item as a CARD (picture, name, category pill, price) with a hover/focus PREVIEW that
 // reveals more without a click - the way Twitch previews a stream. The preview is an overlay INSIDE the card's
 // fixed box, so nothing reflows. Every string goes through el()/textContent; the picture is itemPic() (a
 // whitelist lookup, never a snapshot URL); rarity picks a page-owned frame class via SHOP_RARITY.
-function shopCard(g, passing, shopName) {
+function shopCard(g, passing, shopName, myOrder) {
   const li = el("li", "gcard" + (passing ? " passing" : ""));
+  // SV-177: per-card counter override. "" means auto-infer; the peek <select> sets it.
+  let chosenCounter = "";
   const rc = rarityClass(g && g.rarity);
   if (rc) li.classList.add(rc);
   const nm = g && g.name != null && String(g.name).trim() ? ctrlStrip(g.name).slice(0, 60) : "(unnamed)";
@@ -5283,6 +5366,74 @@ function shopCard(g, passing, shopName) {
   const price = el("span", "gcost");
   price.append(icon("coin"), document.createTextNode(" " + cost));
   foot.append(price);
+  // SV-176: Order button, visible on every real shop item. Fires the hub `buy` kind with an inferred counter.
+  if (!passing && shopName) {
+    const orderBtn = el("button", "gc-order");
+    orderBtn.type = "button";
+    orderBtn.textContent = "Order";
+    orderBtn.title = "Send a buy request to the town (counter picked from the shop name)";
+    const fireOrder = (ev) => {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (orderBtn.disabled) return;
+      const ctr = chosenCounter || inferCounterForShop(shopName, nm);
+      const ok = (typeof shopQueueBuy === "function" && shopQueueBuy) ? shopQueueBuy(ctr, nm) : false;
+      if (ok) {
+        orderBtn.disabled = true;
+        orderBtn.textContent = "Ordered - " + ctr;
+        setTimeout(() => { if (orderBtn && orderBtn.isConnected) { orderBtn.disabled = false; orderBtn.textContent = "Order"; } }, 2600);
+      } else {
+        const rs = document.getElementById("roomStatus");
+        if (rs) { rs.textContent = "Sign in on the Room tab first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        orderBtn.textContent = "Sign in first";
+        setTimeout(() => { if (orderBtn && orderBtn.isConnected) orderBtn.textContent = "Order"; }, 2600);
+      }
+    };
+    orderBtn.addEventListener("click", fireOrder);
+    // SV-177 e4: counter override lives on the card foot (always visible, not in the hover peek).
+    // Moving it out of .gc-peek fixes the bug where opening the dropdown lost hover and the peek
+    // collapsed before mousedown landed on the <select>.
+    const _COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
+    const _inferred = inferCounterForShop(shopName, nm);
+    const sel = document.createElement("select");
+    sel.className = "gc-cctr";
+    sel.title = "Pick which counter handles this buy. Default is the inferred counter for this shop + item.";
+    const autoOpt = document.createElement("option");
+    autoOpt.value = "";
+    autoOpt.textContent = "auto \u00b7 " + _inferred;
+    sel.append(autoOpt);
+    for (const c of _COUNTERS) {
+      const o = document.createElement("option");
+      o.value = c;
+      o.textContent = cap(c);
+      sel.append(o);
+    }
+    sel.addEventListener("click", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("mousedown", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("keydown", (ev) => { ev.stopPropagation(); });
+    sel.addEventListener("change", (ev) => {
+      ev.stopPropagation();
+      chosenCounter = String(sel.value || "");
+    });
+    foot.append(sel);
+    foot.append(orderBtn);
+    // SV-177 e10: per-card ack badge. When the viewer's `buy` row for this item exists in
+    // p.orders, flash the live status beside Order so they don't need to tab over to Room.
+    if (myOrder && String(myOrder.item || "").toLowerCase() === String(nm).toLowerCase()) {
+      const _status = String(myOrder.status || "queued").toLowerCase();
+      const ack = el("span", "gc-ack gc-ack-" + (_status === "done" || _status === "refused" ? _status : "queued"));
+      ack.textContent = _status === "done" ? "ordered" : (_status === "refused" ? "refused" : "queued");
+      ack.setAttribute("aria-live", "polite");
+      foot.append(ack);
+      if (_status === "done") li.classList.add("gc-ordered");
+    }
+    // Clicking anywhere on the card (except a button OR the counter select) also orders.
+    li.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (t && t.closest && (t.closest("button") || t.closest("select"))) return;
+      fireOrder(ev);
+    });
+    li.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); fireOrder(ev); } });
+  }
   li.append(foot);
   const peek = el("span", "gc-peek");
   peek.append(itemPic(nm, "big"));
@@ -5303,6 +5454,20 @@ function renderShops(p) {
   { const nb = $("nShops"); if (nb) nb.textContent = shops.length ? shops.length : ""; }
   const caravan = p && (p.caravan || p.trader);
   const orders = arr(p && p.orders).filter((o) => o && typeof o === "object");
+  // SV-177 e10: index the signed-in viewer's own orders by item name so shopCard() can show
+  // a per-card ack badge (queued / ordered / refused). Latest write wins when a viewer has
+  // re-ordered the same item.
+  const _ackViewer = (typeof twLogin === "string" ? twLogin : "").toLowerCase();
+  const myOrdersByItem = new Map();
+  if (_ackViewer) {
+    for (const o of orders) {
+      if (!o || typeof o !== "object") continue;
+      if (String(o.who || "").toLowerCase() !== _ackViewer) continue;
+      const _item = String(o.item || "").toLowerCase();
+      if (!_item) continue;
+      myOrdersByItem.set(_item, o);
+    }
+  }
   if (!shops.length && !caravan) {
     box.append(el("p", "shop-empty", SH_TEXT.empty_all || "Bellmire has not reported its shops yet. They appear here once the town's records carry them."));
     return;
@@ -5324,7 +5489,7 @@ function renderShops(p) {
     const stock = Array.isArray(s.stock) ? s.stock.filter((g) => g && typeof g === "object") : null;
     if (stock && stock.length) {
       const ul = el("ul", "shop-stock good-grid");
-      stock.slice().sort((a, b) => (+a.cost || 0) - (+b.cost || 0)).slice(0, 80).forEach((g) => ul.append(shopCard(g, false, s.name)));
+      stock.slice().sort((a, b) => (+a.cost || 0) - (+b.cost || 0)).slice(0, 80).forEach((g) => ul.append(shopCard(g, false, s.name, myOrdersByItem.get(String(g && g.name || "").toLowerCase()) || null)));
       card.append(ul);
     } else if (stock) {
       card.append(el("p", "shop-empty", SH_TEXT.shelf_bare || "The shelf is bare."));
@@ -5344,7 +5509,7 @@ function renderShops(p) {
   if (here) {
     tr.append(el("p", "shop-sells", caravan.leaves_in != null && Number.isFinite(+caravan.leaves_in) ? (typeof SH_TRADER.passing_leaves === "string" ? SH_TRADER.passing_leaves : "Passing through, leaves in {n} min. What it carries is worth a look.").replace("{n}", num(caravan.leaves_in)) : (SH_TRADER.passing || "Passing through. What it carries is worth a look.")));
     const cargo = arr(caravan.cargo).filter((g) => g && typeof g === "object");
-    if (cargo.length) { const ul = el("ul", "shop-stock good-grid"); cargo.slice(0, 80).forEach((g) => ul.append(shopCard(g, true))); tr.append(ul); }
+    if (cargo.length) { const ul = el("ul", "shop-stock good-grid"); cargo.slice(0, 80).forEach((g) => ul.append(shopCard(g, true, undefined, myOrdersByItem.get(String(g && g.name || "").toLowerCase()) || null))); tr.append(ul); }
     else tr.append(el("p", "shop-empty", "The cargo list has not been published yet."));
   } else {
     tr.append(el("p", "shop-empty", SH_TRADER.gone || "No caravan is in town. When one arrives its cargo is listed here."));
@@ -5440,6 +5605,9 @@ let errandQueueAccept = null;
 // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
 let hubRallyJoin = null;
 let hubRallyLeave = null;
+// SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
+// Returns false at once (no network) when the viewer has no hub session or the desk is not open.
+let shopQueueBuy = null;
 function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
@@ -7414,6 +7582,14 @@ function finderOpen(r) {
       if (ok) satSay(ACT_KINDS.wear && typeof ACT_KINDS.wear.queued === "string" ? cleanName(ACT_KINDS.wear.queued).trim().slice(0, 120) : "Wear request filed.", "ok");
       else satSay(clean(stat.textContent, 160) || "The inn did not take that request.", "warn");
     });
+    return true;
+  };
+  // SV-176: Shops-tab Order button files a `buy` REQUEST with the picked counter.
+  // The engine still validates COUNTERS and the item name; this only files the choice.
+  shopQueueBuy = (counter, item) => {
+    if (!session || desk !== "open" || !item || !counter) return false;
+    const a = ACTIONS.find((x) => x.kind === "buy"); if (!a) return false;
+    send(a, { counter: counter, item: item });
     return true;
   };
   // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:

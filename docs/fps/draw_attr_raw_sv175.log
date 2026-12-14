@@ -1,0 +1,7 @@
+# SV-175 draw_call_attribution raw output (post fence MultiMesh)
+# Run: 11 Dec 2026, autoload enabled 45 sec on Town.tscn, autoload reverted.
+# Walker: scripts/qa/draw_call_attribution.gd (SV-174, unchanged)
+# Baseline: docs/fps/draw_attr_raw.log (334 fence instances)
+# This run:  181 fence instances, +8 MultiMeshes
+
+[See DRAW_ATTR_ANALYSIS.md 'SV-175 FOLLOW-UP' section for the tabulated before/after.]

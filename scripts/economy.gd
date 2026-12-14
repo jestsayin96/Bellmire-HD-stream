@@ -14,7 +14,7 @@ const BASE_PRICE := {"food": 4.0, "wood": 5.0, "stone": 7.0,
 var stock := {"food": 60.0, "wood": 40.0, "stone": 25.0,
               "ore": 18.0, "gear": 6.0, "potion": 5.0}
 var demand := {}
-var treasury := 400
+var treasury := 0                            # D-SV166: cold-boot default for launch (was 400)
 var town: Node3D
 var _beat := {}            # townsfolk -> seconds to next produce
 var _chatter := 15.0
@@ -64,9 +64,14 @@ var _dis_trade_frozen := false
 var disasters_survived := 0
 
 ## ---- town level (old sim.gd). Earned by holding people and being worth
-## talking about; gold left out on purpose. Checked once a day (90 s), and a
+## talking about; gold left out on purpose. Checked once a day, and a
 ## town can fall back down. Raids are gated on it (from level 3).
-const DAY_SECONDS := 90.0
+## SV-168 launch-night slowdown: 90 s (~1.5 min/day) felt frantic on stream -
+## Mr E wanted 15-20 min real-time per in-game day so chat has room to watch
+## one afternoon unfold before a raid. 1200 s = 20 min real-time days. This
+## scales the sun arc, the day counter, and all DIS_*_DAYS cooldowns together,
+## so disasters stay at the SAME in-game cadence they were tuned for.
+const DAY_SECONDS := 1200.0
 ## D32: TWELVE earned tiers. The town was levelling far too fast - it FOUNDED at
 ## level 3 of 6 (score ~153) and auto-climbed to 5 on settlers alone. Names and
 ## crier lines are the content writer's (data/lore_lines.json "growth_tiers").
@@ -76,22 +81,45 @@ const DAY_SECONDS := 90.0
 ## delving grind, not a free gift. town_name keeps the lowercase grammatical form
 ## that slots into the feed lines; the proper names live in the crier line.
 const TOWN_LEVELS := [
-    {"at": 0,    "name": "a crossing"},
-    {"at": 120,  "name": "a hamlet"},
-    {"at": 175,  "name": "a guild post"},
-    {"at": 230,  "name": "a village"},
-    {"at": 290,  "name": "a market-day town"},
-    {"at": 360,  "name": "a chapel town"},
-    {"at": 440,  "name": "a crafters' row"},
-    {"at": 540,  "name": "a garrison town"},
-    {"at": 660,  "name": "a market town"},
-    {"at": 800,  "name": "a walled heart"},
-    {"at": 960,  "name": "a walled town"},
-    {"at": 1140, "name": "a city in all but charter"},
+    {"at": 0,    "min_day": 1,  "name": "a crossing"},
+    {"at": 250,  "min_day": 3,  "name": "a hamlet"},
+    {"at": 380,  "min_day": 6,  "name": "a guild post"},
+    {"at": 520,  "min_day": 10, "name": "a village"},
+    {"at": 680,  "min_day": 14, "name": "a market-day town"},
+    {"at": 860,  "min_day": 18, "name": "a chapel town"},
+    {"at": 1060, "min_day": 22, "name": "a crafters' row"},
+    {"at": 1280, "min_day": 26, "name": "a garrison town"},
+    {"at": 1520, "min_day": 30, "name": "a market town"},
+    {"at": 1780, "min_day": 34, "name": "a walled heart"},
+    {"at": 2060, "min_day": 38, "name": "a walled town"},
+    {"at": 2360, "min_day": 42, "name": "a city in all but charter"},
 ]
+## D-TL150: gold gate for tier upgrades per docs/TOWN_ECONOMY.md.
+## UPGRADE_COSTS[i] is the treasury cost to reach tier (i+1).
+## Index-aligned with TOWN_LEVELS. A tier rise now requires
+## BOTH score >= threshold AND treasury >= cost.
+const UPGRADE_COSTS := [0, 500, 1500, 3500, 7500, 15000, 30000, 60000,
+                        110000, 200000, 350000, 600000]
 var renown := 0
 var day := 1
 var clock := 0.30                # 0..1 through the day; start at dawn (old sim)
+
+# SV-171 FPS/time sprint diagnostic — prints runtime DAY_SECONDS + clock
+# advancement rate (clock bug now confirmed fixed; kept one more cycle so
+# we see _process call count alongside the r5 profiler probe below).
+var _diag_elapsed := 0.0
+var _diag_frames := 0
+var _diag_clock_start := -1.0
+
+# SV-171 r5 PROFILER probe: 30 FPS on a 2060 after killing all shadows means
+# the bottleneck is NOT the GPU-ish knobs we've been tuning. This prints the
+# per-frame cost split (gdscript vs physics vs render) every ~5 sec so we
+# know whether the ceiling is CPU (townsfolk AI, timers, Twitch polling) or
+# GPU (draw calls, primitives) bound. Different bottleneck = different fix.
+var _prof_elapsed := 0.0
+
+func _ready() -> void:
+    print("[ECO-DIAG] DAY_SECONDS=", DAY_SECONDS, "  clock_init=", clock, "  time_scale=", Engine.time_scale)
 
 func hour() -> float:
     return clock * 24.0
@@ -100,7 +128,7 @@ func is_night() -> bool:
     var h := hour()
     return h < 6.0 or h > 18.5
 var town_level := 1
-var town_name := "a crossing"
+var town_name := "Bellmire"
 # D32: the content writer's crier lines for reaching a tier (growth_tiers.tiers)
 var _gt_lore: Array = []
 var _gt_loaded := false
@@ -159,7 +187,28 @@ func _crier_for(level: int) -> String:
     return ""
 
 func check_town_level(founding := false) -> int:
-    var want := level_for(town_score())
+    var score_want := level_for(town_score())
+    # D-TL150: gold-gated upgrade per docs/TOWN_ECONOMY.md. A tier rise
+    # requires treasury >= UPGRADE_COSTS[tier]. Score can still demote
+    # (pop/renown loss). Treasury does NOT prevent demotion. Founding
+    # bypasses the gold gate.
+    var want := score_want
+    if not founding and score_want > town_level:
+        want = town_level
+        for next_lv in range(town_level + 1, score_want + 1):
+            var ci := next_lv - 1
+            # D-TL: day-gate per tier (Mr E 11 Dec 2026 — LV2 on Day 1 was too fast).
+            # `min_day` lives in TOWN_LEVELS; a tier only opens once day >= its min_day,
+            # regardless of score. Treasury gold gate still applies on top.
+            var tier_entry: Dictionary = TOWN_LEVELS[ci] if ci < TOWN_LEVELS.size() else {}
+            var min_day_req: int = int(tier_entry.get("min_day", 1))
+            if day < min_day_req:
+                break
+            if ci < UPGRADE_COSTS.size() and treasury >= UPGRADE_COSTS[ci]:
+                treasury -= UPGRADE_COSTS[ci]
+                want = next_lv
+            else:
+                break
     if want == town_level and not founding:
         return 0
     var was := town_level
@@ -192,7 +241,10 @@ func check_town_level(founding := false) -> int:
             if c != "":
                 feed.append(c)
             else:
-                feed.append("Bellmire grows into %s.  (town level %d)" % [town_name, town_level])
+                var _cost_line := ""
+                if l - 1 < UPGRADE_COSTS.size() and UPGRADE_COSTS[l - 1] > 0:
+                    _cost_line = " \u2014 the treasury paid %d gold" % UPGRADE_COSTS[l - 1]
+                feed.append("Bellmire grows into %s%s.  (town level %d)" % [town_name, _cost_line, town_level])
             _tag("growth")
         # D63.6: the town growing a level is a reason for a festival
         if town.has_method("start_festival"):
@@ -297,6 +349,34 @@ func _produce(role: String) -> void:
 func _process(delta: float) -> void:
     if town == null:
         return
+    # SV-171 FPS/time sprint diagnostic: observe actual clock advance rate
+    if _diag_clock_start < 0.0:
+        _diag_clock_start = clock
+    _diag_frames += 1
+    _diag_elapsed += delta
+    if _diag_elapsed >= 5.0:
+        var dc: float = clock - _diag_clock_start
+        var eff_ds: float = (_diag_elapsed / dc) if dc > 0.0 else -1.0
+        print("[ECO-DIAG] ", _diag_frames, " _process calls over ",
+              snapped(_diag_elapsed, 0.01), "s real; clock +",
+              snapped(dc, 0.0001), " (observed DAY_SECONDS=",
+              snapped(eff_ds, 0.1), "; time_scale=", Engine.time_scale, ")")
+        _diag_elapsed = 0.0
+        _diag_frames = 0
+        _diag_clock_start = clock
+    # SV-171 r5 PROFILER probe: where does the frame budget actually go?
+    _prof_elapsed += delta
+    if _prof_elapsed >= 5.0:
+        _prof_elapsed = 0.0
+        var tp: float = Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+        var tpp: float = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+        var dcalls: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))
+        var prims: int = int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+        var vram: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024.0 * 1024.0)
+        var ncount: int = int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))
+        print("[PROF] _process=", snapped(tp, 0.1), "ms  _physics=", snapped(tpp, 0.1),
+              "ms  draw_calls=", dcalls, "  prims=", prims,
+              "  vram=", snapped(vram, 0.1), "MiB  nodes=", ncount)
     var any := false
     for p in town.get("people"):
         if not is_instance_valid(p):

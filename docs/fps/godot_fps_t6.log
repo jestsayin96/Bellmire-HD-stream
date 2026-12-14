@@ -1,0 +1,23 @@
+[PROF] _process=34.3ms  _physics=36.8ms  draw_calls=3149  prims=1951435  vram=2803.7MiB  nodes=27135
+Project FPS: 28 (35.71 mspf)
+Project FPS: 40 (25.00 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 27 (37.03 mspf)
+[PROF] _process=23.1ms  _physics=243.8ms  draw_calls=5434  prims=2316026  vram=2800.8MiB  nodes=27123
+Project FPS: 37 (27.02 mspf)
+Project FPS: 39 (25.64 mspf)
+Project FPS: 37 (27.02 mspf)
+Project FPS: 40 (25.00 mspf)
+Project FPS: 34 (29.41 mspf)
+[PROF] _process=32.9ms  _physics=32.3ms  draw_calls=3741  prims=2043779  vram=2804.1MiB  nodes=27152
+Project FPS: 34 (29.41 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 34 (29.41 mspf)
+[PROF] _process=31.5ms  _physics=21.6ms  draw_calls=5738  prims=2355775  vram=2803.5MiB  nodes=27157
+Project FPS: 25 (40.00 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 36 (27.77 mspf)
+Project FPS: 33 (30.30 mspf)

@@ -55,7 +55,7 @@ func setup(t: Node3D) -> void:
     if env:
         # soft god-rays: a thin volumetric air the sun (and the lamps at night)
         # scatter through; the spotlight panes copy the env WITHOUT it (L28b).
-        env.volumetric_fog_enabled = true
+        env.volumetric_fog_enabled = false      # SV-168 launch tune: volumetric fog off, 3-5x GPU win
         env.volumetric_fog_density = 0.006
         env.volumetric_fog_length = 110.0
         env.volumetric_fog_anisotropy = 0.62

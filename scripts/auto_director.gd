@@ -41,7 +41,11 @@ const CHAT_FRESH_S := 120.0     # L18: a command in the last 2 min makes a hero 
 
 var eye: RtsCamera
 var town: Node3D
-var on := false
+# SV-176 e16: director auto-mode ON by default. Mr E's streams expect
+# the DIRECTOR pane to always be following something; having the user
+# press V to turn it on at the start of every session was a dead default.
+# V still toggles it on/off at runtime for manual-camera moments.
+var on := true
 var _cur := {}                  # the shot on screen: {key, pri, node|pos, dist, pitch}
 var _held := 0.0
 var _tick := 0.0
@@ -87,6 +91,11 @@ func setup(e: RtsCamera, t: Node3D) -> void:
     town = t
     _rng.randomize()
     UiTheme.watch(self)          # L18: the banner follows F11
+    # SV-176 e16: `on` defaults to true now, so honor that at setup time
+    # by putting the eye in quiet mode (the hand-control pause flag that
+    # _set_on toggles) without emitting the "Director ON/off" announce.
+    if on and eye:
+        eye.quiet = true
 
 func _unhandled_input(ev: InputEvent) -> void:
     if ev is InputEventKey and ev.pressed and not ev.echo:

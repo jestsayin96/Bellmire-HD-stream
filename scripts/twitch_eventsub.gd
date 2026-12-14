@@ -612,6 +612,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s cheers %d bits for Bellmire!" % [who, bits])
             _spot(uid, "bits", bits_seconds(bits), "cheered %d bits" % bits)
             _do_bits_tier(uid, bits, who)
+            Sfx.play("twitch_cheer")        # D-SV165
         "channel.custom_power_up_redemption.add":
             # a bought Power-up: its bit cost drives the same town-wide tier as a cheer
             var pu: Dictionary = e.get("custom_power_up", {}) if typeof(e.get("custom_power_up")) == TYPE_DICTIONARY else {}
@@ -624,16 +625,19 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s redeems %s (%d bits) for Bellmire!" % [who, ptitle, pbits])
             _spot(uid, "bits", bits_seconds(pbits), "redeemed %s" % ptitle)
             _do_bits_tier(uid, pbits, who)
+            Sfx.play("twitch_cheer")        # D-SV165: Power-up buy uses bit tier audio
         "channel.subscribe":
             if bool(e.get("is_gift", false)):
                 _feed_line("%s is gifted a place in the guild." % who)    # the gifter has the pane
                 return
             _feed_line("%s joins the guild of Bellmire!" % who)
             _spot(uid, "subs", 30.0, "subscribed")
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.subscription.message":
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
             _spot(uid, "subs", 30.0, "resubscribed - %d months" % months)
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.subscription.gift":
             var n := int(e.get("total", 1))
             if bool(e.get("is_anonymous", false)) or uid == "":
@@ -641,8 +645,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 return
             _feed_line("%s gifts %d guild place%s!" % [who, n, "" if n == 1 else "s"])
             _spot(uid, "subs", 30.0, "gifted %d sub%s" % [n, "" if n == 1 else "s"])
+            Sfx.play("twitch_sub")          # D-SV165
         "channel.follow":
             _feed_line("%s now follows the banner of Bellmire." % who)
+            Sfx.play("twitch_follow")       # D-SV165
         "channel.channel_points_custom_reward_redemption.add":
             var rw: Dictionary = e.get("reward", {})
             var rid := String(rw.get("id", ""))
@@ -666,25 +672,32 @@ func handle_event(kind: String, e: Dictionary) -> void:
             # marked settled after it, and checked against the hero's real state later
             var rc := _receipt_open(uid, login, String(want.get("action", "spotlight")),
                     String(e.get("id", "")), rid)
-            _do_reward(uid, want, String(rw.get("title", want["title"])))
+            _do_reward(uid, want, String(rw.get("title", want["title"])), login)
+            Sfx.play("twitch_redeem")       # D-SV165: sparkle on channel-point reward granted
             _settle_receipt(rc, String(e.get("id", "")), rid)
 
 ## Mr. E: a redeemed reward -> the right action. Every one also spotlights the
 ## hero so viewers watch what they paid for (the points pane then rests on them).
-func _do_reward(uid: String, want: Dictionary, title: String) -> void:
+func _do_reward(uid: String, want: Dictionary, title: String, login: String = "") -> void:
     match String(want.get("action", "spotlight")):
         "delve":
             if town and town.has_method("_on_delve"):
                 town.call("_on_delve", uid)
             _spot(uid, "points", 15.0, "sent their hero delving")
+            if login != "":
+                _on_twitch_reply(login, "your hero sets out for the scar.")
         "join":
             if town and town.has_method("_on_delve"):
                 town.call("_on_delve", uid)
             _spot(uid, "points", 15.0, "joined the delve party")
+            if login != "":
+                _on_twitch_reply(login, "your hero joins the delve party.")
         "fish":
             if town and town.has_method("_on_fish"):
                 town.call("_on_fish", uid)
             _spot(uid, "points", 15.0, "sent their hero fishing")
+            if login != "":
+                _on_twitch_reply(login, "your hero heads to the docks.")
         "patch":
             var r = town.get("roster") if town else null
             if r and r.has_method("get_hero"):
@@ -692,12 +705,18 @@ func _do_reward(uid: String, want: Dictionary, title: String) -> void:
                 if not h.is_empty():
                     h["potions"] = int(h.get("potions", 0)) + 1
             _spot(uid, "points", 10.0, "is handed a healing potion")
+            if login != "":
+                _on_twitch_reply(login, "your hero is handed a healing potion.")
         "rally":
             if town and town.has_method("_on_rally"):
                 town.call("_on_rally", uid)
             _spot(uid, "points", 15.0, "rallies their hero for the next delve")
+            if login != "":
+                _on_twitch_reply(login, "your hero is rallied for the next delve.")
         _:
             _spot(uid, String(want.get("lane", "points")), float(want.get("seconds", 15.0)), "redeemed " + title)
+            if login != "":
+                _on_twitch_reply(login, "%s - the lane is yours." % title)
 
 func _has_hero(uid: String) -> bool:
     if town == null or town.get("roster") == null:
@@ -934,6 +953,7 @@ func viewer_roll(uid: String, who: String, text := "", face := 0, cost := "") ->
         _:
             out = _roll_law(nm, tier, intent.get("law", {}))
     var verdict := _roll_verdict(tier)
+    Sfx.play("dice_roll")                              # D-SV165: viewer's d20 for the town
     _feed_line("%s rolls a %d to %s - %s. %s" % [nm, n, String(out["doing"]), String(ROLL_WORDS[tier]), String(out["line"])])
     if town and town.has_method("tag_feed"):
         town.call("tag_feed", "town", [nm])
@@ -1379,6 +1399,7 @@ func saw_viewer(uid: String, login: String, first := false) -> bool:
     if _has_hero_strict(uid):
         _say_log("TWITCH_EVENTSUB D70 first-timer %s already has a hero - not welcomed" % lg)
         return false
+    Sfx.play("twitch_welcome")                         # D-SV165: first-timer chime
     _on_twitch_reply(lg, welcome_line)
     _say_log("TWITCH_EVENTSUB D70 welcomed first-timer %s" % lg)
     return true

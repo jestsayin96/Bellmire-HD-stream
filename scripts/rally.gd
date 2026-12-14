@@ -42,6 +42,10 @@ var _greater_bag: Array = []
 var _spawn_timer := 0.0
 var _first := true
 
+# ── E2: rally_lines from data/lore_lines.json (C-360 content) ──
+var _rl: Dictionary = {}
+var _rl_tried := false
+
 func setup(t: Node) -> void:
 	town = t
 	_load_bosses()
@@ -60,6 +64,79 @@ func _load_bosses() -> void:
 		return
 	_lesser = j.get("lesser", [])
 	_greater = j.get("greater", [])
+
+# ── E2: lazy-load rally_lines from lore_lines.json ────────
+func _rl_ready() -> bool:
+	if not _rl.is_empty():
+		return true
+	if _rl_tried:
+		return false
+	_rl_tried = true
+	var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+	if f:
+		var d = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			var rl = (d as Dictionary).get("rally_lines")
+			if rl is Dictionary:
+				_rl = rl as Dictionary
+	return not _rl.is_empty()
+
+## E2: pick a random line from base + alt pools, replace tokens.
+## Returns "" if pool is empty or lines not loaded (caller keeps fallback).
+func _rl_pick(key: String, tokens: Dictionary = {}) -> String:
+	if not _rl_ready():
+		return ""
+	var pool: Array = []
+	var base = _rl.get(key)
+	if base is Array:
+		pool.append_array(base as Array)
+	for suffix in ["_alt", "_alt2", "_alt3", "_alt4"]:
+		var alt = _rl.get(key + suffix)
+		if alt is Array:
+			pool.append_array(alt as Array)
+	if pool.is_empty():
+		return ""
+	var line: String = String(pool.pick_random())
+	for k in tokens:
+		line = line.replace("{%s}" % k, String(tokens[k]))
+	return line
+
+## E2: pick a call line (call is a dict with "1"/"2" keys by boss tier).
+func _rl_call(tier: int, tokens: Dictionary = {}) -> String:
+	if not _rl_ready():
+		return ""
+	var pool: Array = []
+	var t := str(tier)
+	for suffix in ["", "_alt", "_alt2", "_alt3", "_alt4"]:
+		var cd = _rl.get("call" + suffix)
+		if cd is Dictionary:
+			var arr = (cd as Dictionary).get(t)
+			if arr is Array:
+				pool.append_array(arr as Array)
+	if pool.is_empty():
+		return ""
+	var line: String = String(pool.pick_random())
+	for k in tokens:
+		line = line.replace("{%s}" % k, String(tokens[k]))
+	return line
+
+## E2: pick a reply string from replies + replies_alt dicts.
+func _rl_reply(key: String, tokens: Dictionary = {}) -> String:
+	if not _rl_ready():
+		return ""
+	var pool: Array = []
+	for suffix in ["", "_alt", "_alt2", "_alt3", "_alt4"]:
+		var rd = _rl.get("replies" + suffix)
+		if rd is Dictionary:
+			var val = (rd as Dictionary).get(key, "")
+			if val is String and String(val) != "":
+				pool.append(val)
+	if pool.is_empty():
+		return ""
+	var line: String = String(pool.pick_random())
+	for k in tokens:
+		line = line.replace("{%s}" % k, String(tokens[k]))
+	return line
 
 # ── bag draw (each boss appears before any repeats) ───────
 func _draw_boss() -> Dictionary:
@@ -110,7 +187,10 @@ func _begin_rally() -> void:
 	participants.clear()
 	outcome = ""
 	active = true
-	_say("%s rises against the town. Rally to fight it!" % boss_name)
+	var line := _rl_call(boss_tier, {"name": boss_name})
+	if line == "":
+		line = "%s rises against the town. Rally to fight it!" % boss_name
+	_say(line)
 
 func _strike(uid: String, p: Dictionary) -> void:
 	if boss_hp <= 0:
@@ -137,10 +217,16 @@ func _end_rally(result: String) -> void:
 	_spawn_timer = randf_range(SPAWN_MIN, SPAWN_MAX)
 	match result:
 		"won":
-			_say("%s has fallen. The town holds." % boss_name)
+			var line := _rl_pick("fallen", {"name": boss_name})
+			if line == "":
+				line = "%s has fallen. The town holds." % boss_name
+			_say(line)
 			_distribute_rewards()
 		"lapsed":
-			_say("%s withdrew, unbroken. The rally is over." % boss_name)
+			var line := _rl_pick("lapsed", {"name": boss_name})
+			if line == "":
+				line = "%s withdrew, unbroken. The rally is over." % boss_name
+			_say(line)
 	# track rally_total on each participant
 	var r := _roster()
 	if r:
@@ -171,29 +257,37 @@ func _distribute_rewards() -> void:
 # ── hub actions: join / leave ─────────────────────────────
 func join(user_id: String) -> String:
 	if not active:
-		return "There is no rally to join."
+		var line := _rl_reply("err_none_join")
+		return line if line != "" else "There is no rally to join."
 	if participants.has(user_id):
-		return "You are already in the rally."
+		var line := _rl_reply("err_already")
+		return line if line != "" else "You are already in the rally."
 	var hero := _hero(user_id)
 	if hero.is_empty():
 		return ""
 	# check not dead
 	if hero.get("dead", false):
-		return "You cannot join while you are down."
+		var line := _rl_reply("err_dead")
+		return line if line != "" else "You cannot join while you are down."
 	# check not in scar (delve)
 	if hero.get("in_scar", false) or hero.get("delving", false):
-		return "You cannot join while you are in the scar."
+		var line := _rl_reply("err_scar")
+		return line if line != "" else "You cannot join while you are in the scar."
 	participants[user_id] = {"blows": 0, "damage": 0, "cd": 0.0,
 		"display": String(hero.get("name", ""))}
-	return "You joined the rally against %s." % boss_name
+	var line := _rl_reply("join_ok", {"name": boss_name})
+	return line if line != "" else "You joined the rally against %s." % boss_name
 
 func leave(user_id: String) -> String:
 	if not active:
-		return "There is no rally to leave."
+		var line := _rl_reply("err_none_leave")
+		return line if line != "" else "There is no rally to leave."
 	if not participants.has(user_id):
-		return "You are not in the rally."
+		var line := _rl_reply("err_not_in")
+		return line if line != "" else "You are not in the rally."
 	participants.erase(user_id)
-	return "You stepped back from the rally."
+	var line := _rl_reply("leave_ok")
+	return line if line != "" else "You stepped back from the rally."
 
 # ── snapshot data for the hub ─────────────────────────────
 func snapshot_data() -> Dictionary:

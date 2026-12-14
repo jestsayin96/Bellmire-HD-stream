@@ -1,0 +1,4 @@
+SV-154 relaunch at 23:17 UTC 5 Dec 2026
+Removed --quit-after (that counted FRAMES; at 3.3fps headless, 3600 frames = 18 wall-min = premature death at game-min 8).
+Script's internal DURATION_S=3600 game-seconds now the sole exit trigger; expected 2-2.3 hour wall run.
+Launched with DETACHED_PROCESS|CREATE_NEW_PROCESS_GROUP|CREATE_BREAKAWAY_FROM_JOB via cmd /B.

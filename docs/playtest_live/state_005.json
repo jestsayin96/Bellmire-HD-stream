@@ -1,0 +1,43 @@
+{
+	"actions_total": 51,
+	"day": 4,
+	"elapsed_s": 300.016548999999,
+	"errors_by_kind": {},
+	"errors_total": 0,
+	"heroes_alive": 52,
+	"heroes_dead": 0,
+	"heroes_total": 52,
+	"kind_counts": {
+		"bet_place": 1,
+		"buy": 9,
+		"checkin": 1,
+		"craft": 1,
+		"dye": 2,
+		"enlist": 5,
+		"hero": 12,
+		"party_invite": 1,
+		"party_leave": 1,
+		"rally_join": 1,
+		"respec": 3,
+		"retreat": 1,
+		"scout": 1,
+		"shadow_job": 1,
+		"specialize": 1,
+		"train": 1,
+		"train_lesson": 2,
+		"wear": 7
+	},
+	"minute": 5,
+	"renown": 0,
+	"stock": {
+		"food": 95.2529411764706,
+		"gear": 43.6588235294117,
+		"ore": 66.1764705882354,
+		"potion": 31.3529411764705,
+		"stone": 150.470588235294,
+		"wood": 50.6764705882355
+	},
+	"town_level": 2,
+	"town_name": "a hamlet",
+	"treasury": 810
+}

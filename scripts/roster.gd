@@ -294,7 +294,7 @@ func fresh(user_id: String, display: String, cls := "", species := "") -> Dictio
         "gold": 0, "level": 1, "xp": 0,
         "delves": 0, "kills": 0, "deepest": 0, "alive": true,
     }
-    StarterKit.equip(h)    # System 14: plain steel, leather, 40g, 1 pot, 2 oil
+    load("res://scripts/starter_kit.gd").equip(h)    # System 14: plain steel, leather, 40g, 1 pot, 2 oil
     heroes[user_id] = h
     if returning:
         _e3po("viewer_returns")

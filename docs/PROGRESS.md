@@ -391,3 +391,6 @@ WORK_PLAN (TL-131, 04:58 CT) HUD row: "Stand-down in effect, as supervisor direc
 - **Item**: CONTENT row, dead-data pool thickening (no new row; TAKE THIS NEXT said continue).
 - **What**: scout_regions sent_alt4 and back_alt4, 3 lines each for all 8 regions (48 lines). craft_levels levels_alt3, 10 ranks with the same names as levels. _note_c391 added. Plain voice. READ BY: nothing yet.
 - **Gates**: lore_lines.json, items, bosses, potions, drops all parse; every pre-existing key unchanged. No new data file.
+
+## U314 stand-down 2026-12-05T14:54:24 -0600
+HUD row in WORK_PLAN says stand-down / as supervisor directs. Town band (U217+) already live in hud_dock.gd. Headless parse of hud-ui: 0 script/parse errors. No code changes. Lock held 2026-12-05T14:52:49 -0600 to 2026-12-05T14:54:24 -0600.

@@ -156,8 +156,25 @@ func _mk(nm: String) -> Node3D:
     return n
 
 func _ready() -> void:
-    if info.is_empty():
-        build(floor_no)
+    # SV-176 e9: ROOT CAUSE of the floor-freeze regression. _ready fired
+    # build(floor_no) on add_child, fire-and-forget. build() is a
+    # coroutine (e3's awaits), so it ran FloorGen.build synchronously
+    # before its first yield - which populated `info`. Delve's
+    # `if dun.info.is_empty(): await dun.build(...)` guard then saw a
+    # non-empty info and SKIPPED THE AWAIT entirely. Delve continued
+    # straight to placing heroes and printing "FEED Floor N", while
+    # dun.build kept yielding in background through _dress / _people /
+    # _atmos / _decals. The 1500-2200 ms stall came back on the bad
+    # cases because nobody was waiting to coordinate the phases.
+    #
+    # Delve.gd:_next_floor is the one and only caller that instantiates
+    # a DungeonHD (grep confirmed), and it always calls build() right
+    # after add_child, so the _ready auto-build was redundant from the
+    # start. Removing it makes delve's `await dun.build(floor_no)` the
+    # single entrypoint; the state="building" guard then holds the
+    # physics state machine out for the full 5-frame build window,
+    # and FEED Floor prints after _decals as intended.
+    pass
 
 ## L28b: the air of this floor for a camera looking into it (FloorGen.make_env, by theme,
 ## made once each: full for the director's camera, cheap - no SSAO - for the lane panes)
@@ -193,10 +210,31 @@ func build(n: int) -> void:
     monsters.clear()
     _reach = {}
     _rng.seed = hash("hd:%d" % n)
+    # SV-176 e3: floor loads were a hard 1500-2200 ms main-thread stall
+    # (measured on floor 5 + Grubmother boss: _process=1993.7 ms, 1 FPS
+    # for ~2 s, the "5-sec freeze" Mr E reported). Spawning 1500-2200
+    # nodes in a single frame was the cause. FloorGen.build populates
+    # `info` (entry/exit/cells/keep_clear/theme_name) synchronously,
+    # so a caller that awaits build() sees a usable info the moment
+    # the first yield lands; the four heavy phases then get one frame
+    # each, so the stall is spread over 5 frames instead of one. Delve
+    # at delve.gd:140 uses `await dun.build(n)` and sets state="building"
+    # before the call so the state machine does not re-enter _next_floor
+    # during the yields. _dress/_people/_atmos/_decals read info but do
+    # not read each other's output, so the order and the yields between
+    # them are safe.
     info = FloorGen.build(self, n, Vector3.ZERO)
+    await get_tree().process_frame
     _dress()
-    _people()
+    await get_tree().process_frame
+    # SV-176 e11: _people is itself a coroutine (yields between monster
+    # packs), so build must await it. Without this await delve resumes
+    # before _people finishes - its monsters would be spawning while
+    # delve is already reading dun.monsters for HP scaling.
+    await _people()
+    await get_tree().process_frame
     _atmos()
+    await get_tree().process_frame
     _decals()
 
 ## ---------------------------------------------------------------- L28d: detail decals
@@ -779,6 +817,11 @@ func _dress() -> void:
         if c.x > -999:
             _place_solid(DungeonParts.scar_glass(_rng.randi(), 5 + _rng.randi() % 6), c, 1.0)
 
+## SV-176 e11: coroutine so build() can await between each monster pack.
+## Each Monster.new() loads a model + animations + script - 3-9 of them
+## stacked on one frame hit ~1000 ms (observed 1 FPS frames on floor 2).
+## Yielding after each pack spreads that over as many frames as there
+## are packs (1-5 typical), each frame 100-300 ms instead of 1000+.
 func _people() -> void:
     var spawns: Array = info.get("spawns", [])
     var root: Node3D = info["root"]
@@ -820,6 +863,16 @@ func _people() -> void:
             root.add_child(m)
             monsters.append(m)
             placed += 1
+            # SV-176 e18: wait for THIS monster's _ready + its e15
+            # internal yields to resolve before spawning the next.
+            # e12's bare process_frame wasn't enough - multiple
+            # monsters' internal yields converged on the same frame and
+            # compounded into 500-1000 ms spikes even post preload (e14).
+            # Awaiting setup_complete serializes the per-monster cost:
+            # at most ONE Monster is mid-build at a time, so each frame
+            # carries one monster's current phase, not a stack of
+            # overlapping phases.
+            await m.setup_complete
     # L2: now and then a rare unique holds an ordinary floor the way a lord holds
     # its own (Bestiary.unique_for; never two of the same running)
     var u := {} if bool(info.get("boss", false)) else Bestiary.unique_for(floor_no, force_unique if force_unique >= 0.0 else randf())
@@ -846,6 +899,10 @@ func _people() -> void:
                     far = cp
             lord.position = far if fd >= 0.0 else _out_of_props(Vector3.ZERO)
             root.add_child(lord)
+            # SV-176 e18: wait for lord's _ready + internal yields to
+            # resolve so delve's post-build HP scaling sees a complete
+            # lord.def / lord.max_hp.
+            await lord.setup_complete
             lord.call_deferred("entrance")
     _set_pieces()
 

@@ -97,12 +97,20 @@ static func sort(lb: Label3D) -> void:
 
 ## ---------------------------------------------------------------- the screen
 
-## the town's spotlight node, never made here
+## the town's spotlight node, never made here. Cached on the node's metadata so
+## the many per-frame callers (mode/split/pane/pane_for_delve/centre/put via centre)
+## skip the get_children() walk on Town — SV-171 PROF had this at 3 ms/call × 556
+## calls in the window. Shares key "_hud_spot" with Spotlight.of(); first call fills
+## it, is_instance_valid() invalidates automatically if the node ever queue_frees.
 static func spot(t: Node) -> Spotlight:
 	if t == null:
 		return null
+	var cached: Variant = t.get_meta("_hud_spot") if t.has_meta("_hud_spot") else null
+	if cached is Spotlight and is_instance_valid(cached):
+		return cached
 	for c in t.get_children():
 		if c is Spotlight:
+			t.set_meta("_hud_spot", c)
 			return c
 	return null
 

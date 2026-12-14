@@ -756,6 +756,35 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "catchup", "mystory", "since":
                     out = _catchup(user_id)
         "look":     out = _needs(user_id, func(): return _spot(user_id, "look", 0.0, ""))
+        "testaction":
+                    # C2: debug verb — exercise hub->game pipeline from chat. Owner-only.
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
+                        return ""
+                    if arg == "":
+                        out = "testaction: name a kind (56 valid in HubActions.KINDS)."
+                    elif not arg in HubActions.KINDS:
+                        out = "testaction: '%s' is not a valid kind." % arg
+                    else:
+                        var _tr := HubActions.translate(arg, {})
+                        if _tr.has("refuse"):
+                            out = "testaction [%s]: refused -- %s" % [arg, String(_tr["refuse"])]
+                        elif _tr.has("line"):
+                            _last.erase(user_id)
+                            return handle(user_id, display, String(_tr["line"]), login)
+                        else:
+                            out = "testaction [%s]: bypass -- %s" % [arg, str(_tr)]
+        "testrally":
+                    # C2: debug verb — rally shortcut. Owner-only.
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
+                        return ""
+                    var _tr2 := HubActions.translate("rally_join", {})
+                    out = "testrally [rally_join]: bypass -- %s" % str(_tr2)
+        "testbot":
+                    # C2: debug verb — bot status readout. Owner-only.
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
+                        return ""
+                    out = "testbot: roster=%s queue=%d away=%d" % [
+                        "OK" if roster else "null", delve_queue.size(), away.size()]
         "testbits", "testsub", "testpoints":
                     # L17 test-only: the local chat box (Mr. E's keyboard) fakes a cheer / sub / redeem.
                     # Twitch users never reach these (their ids are not local_*); T1's EventSub calls the API.

@@ -1,0 +1,373 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2060
+Requested V-Sync mode: Disabled
+
+[ECO-DIAG] DAY_SECONDS=1200.0  clock_init=0.3  time_scale=1.0
+WARNING: res://assets/kit/materials/MI_Brick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Brick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Brick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Brick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_UnevenBrick.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_UnevenBrick_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Plaster.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Plaster_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RockTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RockTrim_ORM.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_RoundTiles.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_RoundTiles_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_BaseColor.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Normal.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_WoodTrim_Wear.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_WoodTrim_Roughness.png
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:3 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_BaseColor.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:4 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Normal.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: res://assets/kit/materials/MI_Cobble.tres:5 - ext_resource, invalid UID:  - using text path instead: res://assets/kit/textures/T_Cobble_Roughness.jpg
+   at: load (scene/resources/resource_format_text.cpp:501)
+   GDScript backtrace (most recent call first):
+       [0] _load_materials (res://scripts/town.gd:1171)
+       [1] _ready (res://scripts/town.gd:725)
+WARNING: Screen-space ambient occlusion (SSAO) is only available when using the Forward+ or Compatibility renderers.
+   at: environment_set_ssao (servers/rendering/storage/environment_storage.cpp:700)
+   GDScript backtrace (most recent call first):
+       [0] _build (res://scripts/town.gd:1218)
+       [1] _ready (res://scripts/town.gd:748)
+D91F_SQUARE goods moved off a door step: 1
+D27_GREENS placed 636 flora on the grass islands
+VALLEY verges 178
+VALLEY dressed fields=4 crops=1416 fences=133
+VALLEY sites ["the Ford Mill", "the ford", "Coalfoot Steading", "Bramble End", "the Ashwood", "the Old Footing"] made { "houses": 7, "trees": 180, "walls": 9, "stones": 18, "folk": 7, "roads": 14, "crops": 1416, "fences": 133, "fields": 4 }
+D25_SWEEP dropped 1 on-road houses after valley/south roads (road_dropped total 188)
+S184_MARKET slot=2 at=(60.69187, 0.662738, -59.91091) room=21.1 m
+S185_MARKET carve=[(2.199971, 1.581922)] rebakes=0
+BANK on: System 25 (per-viewer bank, death-safe)
+INN on: System 37 (per-viewer rooms, death-safe storage)
+DAILY on: System 22 (daily check-in, streak tracker)
+ERRAND on: System 15 (town jobs board, 5-slot rotation)
+MORALITY on: System 44 (morality score, shadow hall, jail)
+SEASON on: System 30 (seasons & prestige) — season 2
+ACHIEVEMENTS on: System 32 (deeds & titles) — 14 deeds defined
+SCOUT on: System 27 (scouting, 8 regions, 600s duration)
+BOUNTY BOARD on: System 28 (bounties) — 13 in catalogue, 4 on board
+TRAINING_GROUND on: System 17 (practice yard, 6 lessons)
+RALLY on: System 23 (community boss rally) — 4 lesser, 4 greater in catalogue
+SNAPSHOT on: https://paaukwaffaamazgrndbv.supabase.co every 15 s
+HUB ACTIONS on: polling every 5 s
+TWITCH joined #jestsayin96
+TWITCH_EVENTSUB bot token valid (bellmirebro), 121 min left
+TWITCH_EVENTSUB seeded subs pane with 5 subscriber(s)
+RIG: no clip 'Idle_B' on Mage - playing its idle
+TWITCH_EVENTSUB welcome, session AgoQyJmW, keepalive 10 s
+Project FPS: 12 (83.33 mspf)
+TWITCH_EVENTSUB seeded subs pane with 5 subscriber(s)
+Project FPS: 27 (37.03 mspf)
+RIG: no clip 'Interact' on Worker_Male - playing its idle
+Project FPS: 27 (37.03 mspf)
+TWITCH_EVENTSUB subscribed 7 of 7
+[ECO-DIAG] 104 _process calls over 5.01s real; clock +0.0041 (observed DAY_SECONDS=1208.3; time_scale=1.0)
+[PROF] _process=36.8ms  _physics=33.7ms  draw_calls=5518  prims=2327989  vram=2795.2MiB  nodes=27143
+Project FPS: 29 (34.48 mspf)
+Project FPS: 34 (29.41 mspf)
+RIG: no clip '2H_Melee_Attack_Chop' on Viking_Female - playing its idle
+Project FPS: 27 (37.03 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 34 (29.41 mspf)
+[ECO-DIAG] 151 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1198.0; time_scale=1.0)
+[PROF] _process=34.2ms  _physics=163.1ms  draw_calls=5950  prims=2452775  vram=2792.4MiB  nodes=27135
+Project FPS: 24 (41.66 mspf)
+Project FPS: 36 (27.77 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 35 (28.57 mspf)
+[ECO-DIAG] 172 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1201.3; time_scale=1.0)
+[PROF] _process=23.1ms  _physics=23.7ms  draw_calls=4396  prims=2271047  vram=2794.2MiB  nodes=27161
+Project FPS: 31 (32.25 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 27 (37.03 mspf)
+[ECO-DIAG] 151 _process calls over 5.22s real; clock +0.0042 (observed DAY_SECONDS=1247.2; time_scale=1.0)
+[PROF] _process=50.0ms  _physics=27.9ms  draw_calls=6124  prims=2419094  vram=2797.4MiB  nodes=27168
+Project FPS: 29 (34.48 mspf)
+SNAPSHOT: first publish ok (200, 66684 bytes)
+Project FPS: 20 (50.00 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 34 (29.41 mspf)
+[ECO-DIAG] 147 _process calls over 5.0s real; clock +0.0043 (observed DAY_SECONDS=1154.8; time_scale=1.0)
+[PROF] _process=44.6ms  _physics=29.5ms  draw_calls=4969  prims=2326805  vram=2794.1MiB  nodes=27173
+Project FPS: 28 (35.71 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+[ECO-DIAG] 163 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1199.3; time_scale=1.0)
+[PROF] _process=24.5ms  _physics=22.3ms  draw_calls=6511  prims=2574382  vram=2796.3MiB  nodes=27203
+Project FPS: 27 (37.03 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 160 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1202.6; time_scale=1.0)
+[PROF] _process=36.4ms  _physics=21.5ms  draw_calls=3867  prims=2229285  vram=2797.8MiB  nodes=27200
+Project FPS: 31 (32.25 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 34 (29.41 mspf)
+[ECO-DIAG] 163 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1197.1; time_scale=1.0)
+[PROF] _process=25.8ms  _physics=19.8ms  draw_calls=4644  prims=2285886  vram=2794.9MiB  nodes=27202
+Project FPS: 31 (32.25 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 34 (29.41 mspf)
+[ECO-DIAG] 166 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1200.2; time_scale=1.0)
+[PROF] _process=44.2ms  _physics=19.0ms  draw_calls=4693  prims=2207659  vram=2796.9MiB  nodes=27202
+Project FPS: 32 (31.25 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 162 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1200.8; time_scale=1.0)
+[PROF] _process=32.3ms  _physics=31.2ms  draw_calls=5361  prims=2375721  vram=2799.8MiB  nodes=27210
+Project FPS: 31 (32.25 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 37 (27.02 mspf)
+Project FPS: 35 (28.57 mspf)
+[ECO-DIAG] 170 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1198.9; time_scale=1.0)
+[PROF] _process=32.0ms  _physics=21.9ms  draw_calls=3446  prims=2063694  vram=2798.5MiB  nodes=27224
+Project FPS: 36 (27.77 mspf)
+Project FPS: 35 (28.57 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 35 (28.57 mspf)
+FEED Ysolde Thatcher settles in Bellmire, looking for work.
+RALLY: The watch has seen Rattling Host on the road. Rally.
+Project FPS: 33 (30.30 mspf)
+[ECO-DIAG] 171 _process calls over 5.03s real; clock +0.0042 (observed DAY_SECONDS=1201.1; time_scale=1.0)
+[PROF] _process=82.8ms  _physics=18.7ms  draw_calls=3453  prims=2067018  vram=2802.1MiB  nodes=27237
+Project FPS: 31 (32.25 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 35 (28.57 mspf)
+[ECO-DIAG] 167 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1200.0; time_scale=1.0)
+[PROF] _process=35.4ms  _physics=19.3ms  draw_calls=3233  prims=1962847  vram=2800.4MiB  nodes=27234
+Project FPS: 34 (29.41 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 26 (38.46 mspf)
+Project FPS: 33 (30.30 mspf)
+[ECO-DIAG] 160 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1200.8; time_scale=1.0)
+[PROF] _process=24.1ms  _physics=20.5ms  draw_calls=3311  prims=2063420  vram=2802.3MiB  nodes=27236
+Project FPS: 28 (35.71 mspf)
+Project FPS: 34 (29.41 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 31 (32.25 mspf)
+[ECO-DIAG] 156 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1198.6; time_scale=1.0)
+[PROF] _process=34.6ms  _physics=18.3ms  draw_calls=3212  prims=2060845  vram=2803.9MiB  nodes=27236
+Project FPS: 32 (31.25 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 31 (32.25 mspf)
+[ECO-DIAG] 155 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1201.3; time_scale=1.0)
+[PROF] _process=27.8ms  _physics=21.2ms  draw_calls=4887  prims=2379486  vram=2804.6MiB  nodes=27265
+Project FPS: 29 (34.48 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 31 (32.25 mspf)
+[ECO-DIAG] 156 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1198.7; time_scale=1.0)
+[PROF] _process=36.0ms  _physics=18.6ms  draw_calls=5059  prims=2383048  vram=2804.1MiB  nodes=27266
+Project FPS: 33 (30.30 mspf)
+Project FPS: 33 (30.30 mspf)
+Project FPS: 28 (35.71 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 28 (35.71 mspf)
+[ECO-DIAG] 153 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1199.9; time_scale=1.0)
+[PROF] _process=31.1ms  _physics=25.9ms  draw_calls=5061  prims=2387896  vram=2804.1MiB  nodes=27265
+Project FPS: 32 (31.25 mspf)
+Project FPS: 32 (31.25 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 30 (33.33 mspf)
+[ECO-DIAG] 151 _process calls over 5.05s real; clock +0.0042 (observed DAY_SECONDS=1205.4; time_scale=1.0)
+[PROF] _process=42.6ms  _physics=24.4ms  draw_calls=4996  prims=2361139  vram=2806.3MiB  nodes=27272
+Project FPS: 24 (41.66 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 26 (38.46 mspf)
+Project FPS: 20 (50.00 mspf)
+Project FPS: 28 (35.71 mspf)
+[ECO-DIAG] 134 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1196.1; time_scale=1.0)
+[PROF] _process=30.2ms  _physics=21.6ms  draw_calls=3246  prims=2165392  vram=2806.0MiB  nodes=27269
+Project FPS: 27 (37.03 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 29 (34.48 mspf)
+[ECO-DIAG] 145 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1199.9; time_scale=1.0)
+[PROF] _process=38.0ms  _physics=23.9ms  draw_calls=5123  prims=2429651  vram=2807.9MiB  nodes=27275
+Project FPS: 27 (37.03 mspf)
+FEED Talen Hollow settles in Bellmire, looking for work.
+Project FPS: 29 (34.48 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 28 (35.71 mspf)
+Project FPS: 25 (40.00 mspf)
+[ECO-DIAG] 135 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1202.1; time_scale=1.0)
+[PROF] _process=35.9ms  _physics=30.7ms  draw_calls=5117  prims=2450618  vram=2808.6MiB  nodes=27285
+Project FPS: 24 (41.66 mspf)
+Project FPS: 26 (38.46 mspf)
+Project FPS: 28 (35.71 mspf)
+Project FPS: 27 (37.03 mspf)
+Project FPS: 28 (35.71 mspf)
+[ECO-DIAG] 137 _process calls over 5.04s real; clock +0.0042 (observed DAY_SECONDS=1198.1; time_scale=1.0)
+[PROF] _process=28.0ms  _physics=21.3ms  draw_calls=3277  prims=2160780  vram=2807.0MiB  nodes=27280
+Project FPS: 27 (37.03 mspf)
+Project FPS: 26 (38.46 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 27 (37.03 mspf)
+[ECO-DIAG] 139 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1199.3; time_scale=1.0)
+[PROF] _process=36.2ms  _physics=20.6ms  draw_calls=4998  prims=2303477  vram=2807.9MiB  nodes=27309
+Project FPS: 29 (34.48 mspf)
+Project FPS: 26 (38.46 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 147 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1200.0; time_scale=1.0)
+[PROF] _process=26.9ms  _physics=19.5ms  draw_calls=3231  prims=1990016  vram=2807.2MiB  nodes=27306
+Project FPS: 31 (32.25 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 25 (40.00 mspf)
+Project FPS: 12 (83.33 mspf)
+[ECO-DIAG] 127 _process calls over 5.03s real; clock +0.0042 (observed DAY_SECONDS=1200.0; time_scale=1.0)
+[PROF] _process=59.7ms  _physics=50.9ms  draw_calls=5039  prims=2407606  vram=2807.9MiB  nodes=27309
+Project FPS: 28 (35.71 mspf)
+Project FPS: 24 (41.66 mspf)
+Project FPS: 23 (43.47 mspf)
+Project FPS: 27 (37.03 mspf)
+Project FPS: 26 (38.46 mspf)
+[ECO-DIAG] 126 _process calls over 5.0s real; clock +0.0041 (observed DAY_SECONDS=1206.1; time_scale=1.0)
+[PROF] _process=29.7ms  _physics=18.7ms  draw_calls=4722  prims=2323341  vram=2806.1MiB  nodes=27306
+Project FPS: 22 (45.45 mspf)
+Project FPS: 28 (35.71 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 147 _process calls over 5.01s real; clock +0.0042 (observed DAY_SECONDS=1193.2; time_scale=1.0)
+[PROF] _process=35.0ms  _physics=17.3ms  draw_calls=4360  prims=2244682  vram=2804.7MiB  nodes=27306
+Project FPS: 31 (32.25 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 27 (37.03 mspf)
+Project FPS: 32 (31.25 mspf)
+[ECO-DIAG] 149 _process calls over 5.0s real; clock +0.0042 (observed DAY_SECONDS=1203.4; time_scale=1.0)
+[PROF] _process=26.5ms  _physics=16.8ms  draw_calls=3239  prims=2026034  vram=2809.9MiB  nodes=27313
+Project FPS: 28 (35.71 mspf)
+Project FPS: 29 (34.48 mspf)
+Project FPS: 30 (33.33 mspf)
+Project FPS: 31 (32.25 mspf)
+Project FPS: 31 (32.25 mspf)
+[ECO-DIAG] 150 _process calls over 5.02s real; clock +0.0042 (observed DAY_SECONDS=1196.8; time_scale=1.0)
+[PROF] _process=33.9ms  _physics=15.4ms  draw_calls=3211  prims=1999236  vram=2804.1MiB  nodes=27306

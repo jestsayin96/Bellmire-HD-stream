@@ -3188,8 +3188,18 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 ## ---- D2 spells below (the desktop's Spells, used the way raids.gd uses them).
 ## Each caster works through its book; a mending calling lays its own spell on
 ## whoever is lowest. Damage lands when the spell does, after its flight.
-const BOOKS := {"mage": ["bolt", "bolt", "chain", "fire"], "sage": ["frost", "bolt"], "cleric": ["smite", "bolt"],
-				"necromancer": ["bolt", "chain"], "druid": ["frost", "bolt"], "warlock": ["bolt", "fire"]}
+# FX-22-parallel (Dec 13): expanded from 2-4 spell books to 4-5 with more
+# variety. Mr E's FX-16 audit observation ("spells all look the same") traced
+# to sages/druids casting only frost+bolt because their books were literally
+# [frost, bolt]. Each caster still has a signature majority — mages are fire-
+# leaning, sages frost-leaning, clerics smite-leaning — but viewers will now
+# see chain, smite, and fire variations across most delves.
+const BOOKS := {"mage":        ["bolt", "fire", "chain", "fire", "bolt"],
+				"sage":        ["frost", "frost", "bolt", "smite"],
+				"cleric":      ["smite", "smite", "bolt", "fire"],
+				"necromancer": ["bolt", "chain", "chain", "fire"],
+				"druid":       ["frost", "frost", "bolt", "chain"],
+				"warlock":     ["bolt", "fire", "fire", "chain"]}
 const MENDERS := {"sage": "renew", "cleric": "ward", "paladin": "heal"}
 
 ## ---------------------------------------------------------------- L52: spells that name themselves

@@ -7921,6 +7921,21 @@ func _on_fish(uid: String) -> void:
                 var rh: Dictionary = roster.get_hero(uid) if roster else {}
                 if not rh.is_empty():
                     Roster.rep_add(rh, "fishmonger")
+                    # FIX-FISH: the fish itself lands in the hero's satchel so it can be sold.
+                    # Keyed by id, name + sell value held for the satchel renderer.
+                    if not rh.has("fish"):
+                        rh["fish"] = {}
+                    var _fid := String(item.get("id", ""))
+                    var _fname := String(item.get("name", _fid))
+                    var _fval := int(item.get("value", 0))
+                    var _frar := String(item.get("rarity", "common"))
+                    var _fmap: Dictionary = rh["fish"]
+                    if _fmap.has(_fid) and _fmap[_fid] is Dictionary:
+                        _fmap[_fid]["n"] = int(_fmap[_fid].get("n", 0)) + 1
+                    else:
+                        _fmap[_fid] = {"name": _fname, "value": _fval, "rarity": _frar, "n": 1}
+                    if roster:
+                        roster.changed.emit(uid)
                     var _fm := Economy.fishing_drops(String(item.get("id", "")), _fish_rng)     # FX-55: bone shards, reeds
                     if not _fm.is_empty() and has_node("Crafting"):
                         get_node("Crafting").grant(uid, _fm, "fish:%s" % String(item.get("id", "")))

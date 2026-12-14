@@ -11,7 +11,6 @@
     "inventory",
     "weapon",
     "armour",
-    "delve",
     "muster",
     "party",
     "fish",
@@ -140,15 +139,6 @@
       "short": "The mail you wear, its rarity step, and your AC. On the hub too, under My Room.",
       "what": "The armour your hero wears by name, its step on the rarity ladder, the tier it was made at, and the armour class it leaves you. The armoury sells the next tier - !armoury. On the hub too, under My Room.",
       "example": "!armour"
-    },
-    "delve": {
-      "aliases": [],
-      "args": "",
-      "cost": "free (bring oil)",
-      "needs_hero": true,
-      "short": "Go down with the next party. Bring your own oil; out of oil, the dark wins.",
-      "what": "Walk to the scar and go down with the next party. Everyone brings their own oil and it is pooled at the mouth; out of oil, the dark wins.",
-      "example": "!delve"
     },
     "muster": {
       "aliases": [
@@ -610,6 +600,16 @@
       "short": "Scouting. Done on the hub, under Scout.",
       "what": "Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there.",
       "example": "!scout"
+    },
+    "delve": {
+      "aliases": [],
+      "args": "",
+      "cost": "400 channel points",
+      "needs_hero": true,
+      "hidden": true,
+      "short": "Delving is a channel-points reward now - spend \"Send my hero delving\" (400 pts).",
+      "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward (400 pts) to send your hero down; ride along with !party once someone else is heading down.",
+      "example": "(channel-points reward)"
     }
   },
   "ask": {

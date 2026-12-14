@@ -70,7 +70,7 @@ var role := "peasant"
 var person_name := "Villager"
 var model := "Rogue.glb"
 var tint := Color(1, 1, 1)
-var speed := 4.2
+var speed := 8.4  # FIX-SPEED: 2x townsfolk cruise - viewer feedback (big map)
 var town: Node3D
 var home := Vector3.ZERO
 var work := Vector3.ZERO

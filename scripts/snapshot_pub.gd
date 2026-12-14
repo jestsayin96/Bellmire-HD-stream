@@ -1018,6 +1018,14 @@ func _satchel(h: Dictionary) -> Dictionary:
     add.call("Flask of lamp oil", "oil", int(h.get("oil", 0)),
         int(floorf(float(Roster.OIL_COST) * SELL_BACK)))
 
+    # FIX-FISH: caught fish in the satchel at their full `value` (fishing rewards are low).
+    for fk in (h.get("fish", {}) as Dictionary):
+        var fish_e: Dictionary = h["fish"][fk] if h["fish"][fk] is Dictionary else {}
+        if fish_e.is_empty():
+            continue
+        add.call(String(fish_e.get("name", fk)), "loot",
+            int(fish_e.get("n", 0)), maxi(1, int(fish_e.get("value", 1))))
+
     # what is worn stays out of the spare list (it is in the stated total instead)
     var worn: Dictionary = {}
     for slot in (h.get("acc", {}) as Dictionary):
@@ -1046,6 +1054,14 @@ func _satchel(h: Dictionary) -> Dictionary:
                     break
         if gi is Dictionary:
             add.call(String(gi.get("name", gk)), "loot", int(h["goods"][gk]), maxi(1, int(floorf(float(gi.get("cost", 0)) * SELL_BACK))))
+
+    # FIX-FISH: caught fish go on the satchel at their full fishing.json value (the fishmonger
+    # pays table price, not 40% - these are fresh catch, not resold gear).
+    for fid in (h.get("fish", {}) as Dictionary):
+        var fe: Dictionary = h["fish"][fid] if h["fish"][fid] is Dictionary else {}
+        if fe.is_empty():
+            continue
+        add.call(String(fe.get("name", fid)), "loot", int(fe.get("n", 0)), maxi(1, int(fe.get("value", 0))))
 
     # the stated total is everything the counter would take: the rows above plus the
     # worn pieces that never got a row of their own.

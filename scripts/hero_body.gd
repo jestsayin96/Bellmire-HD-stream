@@ -30,7 +30,7 @@ func setup(r: Roster, uid: String) -> void:
     person_name = String(h["name"])
     role = "hero"
     tint = Color(1, 1, 1)
-    speed = float(cls["spd"])
+    speed = float(cls["spd"]) * 2.0        # FIX-SPEED: 2x hero cruise - viewer feedback (big map)
 
 func refresh() -> void:
     if _mdl == null or roster == null:

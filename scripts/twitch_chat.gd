@@ -113,11 +113,22 @@ func accept(m: Dictionary) -> bool:
         var es: Node = town.get_node_or_null("TwitchEventSub")
         if es and es.has_method("saw_viewer"):
             es.call("saw_viewer", String(m["uid"]), String(m.get("login", "")).to_lower(), bool(m.get("first", false)))
-    if not text.begins_with("!"):
-        return false
     var login: String = String(m["login"]).to_lower()
     if ignore.has(login):
         return false
+    # FIX-ASK: non-"!" chat is also forwarded so chatcmd._ask_line can answer tagged questions
+    # ("@bellmirebro how do I ..."), room questions ending in "?", and plain-English asks that
+    # begin with how/what/where/when/why/can/is/does/do. Non-matches silently return "" from
+    # chatcmd. The per-user cooldown below (and chatcmd's own throttles) keep this bounded.
+    if not text.begins_with("!"):
+        var low := text.to_lower()
+        var looks_asky := low.contains("bellmirebro") or low.contains("bellmire bro") or text.contains("?")
+        if not looks_asky:
+            var first := low.split(" ", false)
+            var head := String(first[0]) if first.size() > 0 else ""
+            looks_asky = head in ["how", "what", "where", "when", "why", "can", "is", "does", "do"]
+        if not looks_asky:
+            return false
     var uid: String = String(m["uid"]) if String(m["uid"]) != "" else "tw_" + login
     var now := Time.get_ticks_msec()
     if _last.has(uid) and now - int(_last[uid]) < _cooldown_ms:

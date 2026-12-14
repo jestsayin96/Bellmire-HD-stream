@@ -621,6 +621,23 @@ func _town_block(e: Economy) -> Dictionary:
                 hc[String(tk)] = town._hour_cries[tk]
         if not hc.is_empty():
             out["hour_cries"] = hc
+    # FX-28: Guild tab stub — single "Bellmire Guild" with every enlisted viewer
+    # as a member. Multi-guild feature deferred to post-launch.
+    var _members: int = 0
+    var _total_standing: int = 0
+    if town and town.roster:
+        _members = town.roster.heroes.size()
+        for _h in town.roster.heroes.values():
+            _total_standing += int(_h.get("standing", 0))
+    out["guilds"] = {
+        "list": [{
+            "name": "Bellmire Guild",
+            "motto": "Count the flasks. Keep the door.",
+            "members": _members,
+            "standing": _total_standing,
+            "hall": "Bellmire",
+        }]
+    }
     return out
 
 ## S204: the town's per-part tiers, read off the SAME reader the crier and the meshes use
@@ -1036,6 +1053,17 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         var _sb: Node = town.get_node("ShadowBoard")
         row["shadow_hall_level"] = _sb.hall_level(int(h.get("shadow_rank_pts", 0)))      # FX-22: hub Shadow tab "the hall is level N"
         row["shadow_board"] = _sb.dark_rows()
+    # FX-28: every enlisted hero is a Bellmire Guild member
+    if r and town:
+        row["guild"] = {
+            "name": "Bellmire Guild",
+            "rank": r.rank_of(h) if r.has_method("rank_of") else String(h.get("rank", "Petitioner")),
+            "motto": "Count the flasks. Keep the door.",
+            "standing": int(h.get("standing", 0)),
+            "members": r.heroes.size(),
+            "vault": 0,                  # no guild vault yet; keeps hub rendering clean
+            "roll": "member",            # hub shows this as a role word
+        }
     # S277 (additive): season & prestige fields for the hub profile.
     var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null
     row["season_num"] = _sn.current_season() if _sn else 0

@@ -295,6 +295,112 @@ function showStatus() {
   const r = $("retry");
   if (r) r.onclick = () => { r.disabled = true; r.textContent = "Asking…"; load(); };
   try { paintWelcome(); } catch (e) { /* the welcome must never break the status line */ }
+  try { paintBacklog(); } catch (e) { /* the banner must never break the status line */ }
+  try { paintLink(); } catch (e) { /* the banner must never break the status line */ }
+}
+
+// FX-48: the cells show a live countdown. The snapshot gives `jail_remaining` (real seconds left when it was built);
+// each line stores the moment the sentence ends and one page-wide timer re-prints every line once a second.
+// A line that reaches zero says the term is served; the next snapshot is what actually frees the hero.
+function fmtClock(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+  return h > 0 ? h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0") : m + ":" + String(r).padStart(2, "0");
+}
+function jailTick1(node) {
+  const until = Number(node.dataset.jailUntil);
+  const left = Math.ceil((until - Date.now()) / 1000);
+  node.textContent = left > 0 ? String(node.dataset.jailTpl || "Held for {time}.").replace("{time}", fmtClock(left))
+    : "Your term is served. The guard is opening the door.";
+}
+function jailClockLine(h, cls, tpl) {
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const base = (p && Date.parse(p.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
+  const left = Math.max(0, Number(h.jail_remaining) || 0);
+  const line = el("p", cls, "");
+  line.dataset.jailUntil = String(base + left * 1000);
+  line.dataset.jailTpl = tpl;
+  jailTick1(line);
+  return line;
+}
+setInterval(function() {
+  try { document.querySelectorAll("[data-jail-until]").forEach(jailTick1); } catch (e) { /* a clock must never break the page */ }
+}, 1000);
+
+// FX-47: a bag's reclaim window counts down live. Each bag row stores the moment its window closes; one timer
+// re-prints the countdown and, at zero, flips the row from "claim" to "expired" (button off, line struck).
+// The next snapshot is what drops the row for good; until then the page never offers a claim it cannot honour.
+function fmtWindow(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  if (sec >= 172800) return Math.floor(sec / 86400) + " days";
+  if (sec >= 86400) return "1 day " + Math.floor((sec - 86400) / 3600) + "h";
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+function bagTick1(li) {
+  const until = Number(li.dataset.bagUntil);
+  if (!isFinite(until)) return;
+  const left = Math.ceil((until - Date.now()) / 1000);
+  const note = li.querySelector(".dropbag-window-brief"), btn = li.querySelector(".reclaimbtn");
+  if (left > 0) {
+    if (note) note.textContent = " \u00b7 claim within " + fmtWindow(left);
+    return;
+  }
+  li.classList.add("dropbag-expired");
+  if (note) note.textContent = " \u00b7 the window has closed - the floor kept it";
+  if (btn) { btn.disabled = true; btn.textContent = "Expired - can no longer be reclaimed"; }
+}
+setInterval(function() {
+  try { document.querySelectorAll("[data-bag-until]").forEach(bagTick1); } catch (e) { /* a clock must never break the page */ }
+}, 1000);
+
+// FX-46: the game publishes stream.link {state: up|reconnecting|token|off, last_ping_at, retry_in}. When Twitch is
+// not reaching the game, say so under the status line with the last word received and a button that re-reads the
+// snapshot at once. The game retries its own socket on a backoff; this button cannot force that, only refresh the page.
+function paintLink() {
+  const st = $("status");
+  if (!st) return;
+  let b = $("linkBanner");
+  if (!b) {
+    b = el("div", "status bad hide");
+    b.id = "linkBanner";
+    b.setAttribute("role", "status");
+    st.insertAdjacentElement("afterend", b);
+  }
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const lk = p && p.stream && typeof p.stream.link === "object" && p.stream.link ? p.stream.link : null;
+  const state = lk && typeof lk.state === "string" ? lk.state : "";
+  if (state !== "reconnecting" && state !== "token") { b.classList.add("hide"); b.replaceChildren(); return; }
+  const a = lk.last_ping_at ? ago(lk.last_ping_at) : null;
+  const pingTxt = a ? "Last word from Twitch " + a.text + " (" + when(lk.last_ping_at) + ")." : "No word from Twitch yet this session.";
+  const head = state === "token"
+    ? "Twitch link is down: the game's Twitch sign-in needs renewing."
+    : "Offline \u2014 reconnecting. The game lost its Twitch link and is retrying on its own.";
+  b.classList.remove("hide");
+  const btn = el("button", "", "Try now");
+  btn.type = "button";
+  btn.onclick = function() { btn.disabled = true; btn.textContent = "Asking\u2026"; load(); };
+  b.replaceChildren(el("span", "", head + " " + pingTxt + " Chat commands and channel-point rewards may not arrive until it is back."), btn);
+}
+
+// FX-45: the game counts the queued hub_actions rows and publishes `hub_backlog`; above BACKLOG_WARN the
+// order desk is falling behind (game hung, or a flood), so say so up top instead of letting actions vanish silently.
+const BACKLOG_WARN = 50;
+function paintBacklog() {
+  const st = $("status");
+  if (!st) return;
+  let b = $("backlogBanner");
+  if (!b) {
+    b = el("div", "status bad hide");
+    b.id = "backlogBanner";
+    b.setAttribute("role", "alert");
+    st.insertAdjacentElement("afterend", b);
+  }
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const n = p ? Number(p.hub_backlog) : NaN;
+  if (!isFinite(n) || n <= BACKLOG_WARN) { b.classList.add("hide"); b.replaceChildren(); return; }
+  b.classList.remove("hide");
+  b.replaceChildren(el("span", "", "The order desk is behind: " + Math.floor(n) + " requests are waiting. Your action may take a while, or expire after 10 minutes - try again later if it does."));
 }
 
 // ---------------------------------------------------------------- the fetch
@@ -9893,8 +9999,8 @@ function finderOpen(r) {
     const jailed = !!h.jailed;
     if (jailed) {
       const jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
-      if (jailTime) {
-        jailSection.append(el("p", "morality-jail-line morality-jail-held", (MORALITY_TEXT.jail_held || "You are held for {time}.").replace("{time}", jailTime)));
+      if (jailTime && Number(h.jail_remaining) > 0) {
+        jailSection.append(jailClockLine(h, "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held for {time}."));    // FX-48: live countdown
       } else {
         jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
       }
@@ -9944,8 +10050,13 @@ function finderOpen(r) {
     if (b.potions > 0) inside.push(b.potions === 1 ? "1 potion" : Math.round(b.potions) + " potions");
     if (b.oil > 0) inside.push(Math.round(b.oil) + " oil");
     li.append(el("span", "dropbag-contents", " \u00b7 " + (inside.length ? inside.join(", ") : (DROPBAG_TEXT.empty_line || "Nothing inside."))));
-    li.append(el("span", "dropbag-window-brief", " \u00b7 " + (b.left != null ? "reclaimable for " + (b.left >= 172800 ? Math.floor(b.left / 86400) + " days" : bagLeft(b.left)) + " more" : "reclaim window unknown")));
-    const btn = el("button", "reclaimbtn", "Copy bag ID \u2014 Reclaim (" + b.cost + " pts)");
+    li.append(el("span", "dropbag-window-brief", " \u00b7 " + (b.left != null ? "claim within " + fmtWindow(b.left) : "reclaim window unknown")));
+    if (b.left != null) {    // FX-47: live countdown, claim -> expired at zero
+      const gp = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+      const base = (gp && Date.parse(gp.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
+      li.dataset.bagUntil = String(base + b.left * 1000);
+    }
+    const btn = el("button", "reclaimbtn", "Claim it: copy bag ID and reclaim (" + b.cost + " pts)");
     btn.type = "button";
     btn.addEventListener("click", () => {
       try { navigator.clipboard.writeText(b.id); } catch (e) { /* the id is shown beside the button */ }
@@ -9954,6 +10065,7 @@ function finderOpen(r) {
       try { if (window.JESTS_DEV) (window._fx20_clicks = window._fx20_clicks || []).push({ id: b.id, t: Date.now() }); } catch (e) { /* dev log only */ }
     });
     li.append(el("span", "", " "), el("code", "bagid", b.id), el("span", "", " "), btn);
+    if (b.left != null) bagTick1(li);     // FX-47: an already-closed window never shows a live button
   }
   function paintDropbag() {
     if (!dropbagRoot) return;
@@ -10710,8 +10822,8 @@ function finderOpen(r) {
     var jailed = !!h.jailed;
     if (jailed) {
       var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
-      if (jailTime) {
-        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", (SHADOW_TEXT.jail_in || "You are held for {time}.").replace("{time}", jailTime)));
+      if (jailTime && Number(h.jail_remaining) > 0) {
+        jailDiv.append(jailClockLine(h, "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held for {time}."));    // FX-48: live countdown
       } else {
         jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
       }

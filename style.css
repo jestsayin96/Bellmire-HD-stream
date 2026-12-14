@@ -3625,3 +3625,8 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .hsigil { position: relative; }
 .pw-av { position: relative; display: inline-flex; width: 22px; height: 22px; border-radius: 50%; overflow: hidden; align-items: center; justify-content: center; font-size: .65rem; font-weight: 700; background: #3a2a1a; }
 .tw-glyph { width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+
+/* FX-47: a bag whose reclaim window has closed - dimmed, no live button */
+.dropbag-expired { opacity: .6; }
+.dropbag-expired .dropbag-owner, .dropbag-expired .dropbag-contents { text-decoration: line-through; }
+.dropbag-expired .reclaimbtn { cursor: not-allowed; }

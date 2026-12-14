@@ -514,6 +514,13 @@ func decide(row: Dictionary) -> Dictionary:
         match String(tr["bounty"]):
             "accept":
                 br = bk.accept(uid, String(tr.get("bounty_id", "")))
+                # B-13: say it in chat so the stream sees the take (only on a real accept)
+                if br.begins_with("Bounty accepted") and town.chat:
+                    var _bdisp := clean(row.get("viewer_login", ""))
+                    if _bdisp == "" and r != null and not r.get_hero(uid).is_empty():
+                        _bdisp = String(r.get_hero(uid).get("name", ""))
+                    town.chat._reply("hub", _bdisp, String(row.get("viewer_login", "")),
+                        "took the bounty: %s" % String(bk._name_for(String(tr.get("bounty_id", "")))))
             "check":
                 br = bk.check(uid)
             "claim":

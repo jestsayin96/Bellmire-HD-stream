@@ -240,6 +240,7 @@ const RECLAIM_COST_POINTS := 500
 var rng := RandomNumberGenerator.new()
 
 signal changed(user_id: String)
+var gold_sinks: Node = null      # FX-38: set by town; every spend() that names a hero is tallied by category
 signal announced(line: String, colour: Color)
 ## D70.2: a moment that belongs to ONE viewer - their hero died, was promoted, learned something.
 ## kind: "fell" | "rank" | "learned" | "lord" | "rare". text is GAME-generated only (no hero name,
@@ -589,10 +590,12 @@ static func rep_line(h: Dictionary) -> String:
         parts.append("%s %d%s" % [npc, n, (" (next %d)" % nxt) if nxt > 0 else ""])
     return "%s's standing - %s." % [String(h.get("name", "A hero")), ", ".join(parts)]
 
-func spend(h: Dictionary, cost: int) -> bool:
+func spend(h: Dictionary, cost: int, cat := "other", uid := "") -> bool:
     if int(h["gold"]) < cost:
         return false
     h["gold"] = int(h["gold"]) - cost
+    if gold_sinks != null and uid != "":
+        gold_sinks.spend(uid, cat, cost)      # FX-38
     Sfx.play("coin", -6.0)
     return true
 
@@ -613,7 +616,7 @@ func buy_weapon(user_id: String, kind := "") -> String:
             if bool(WEAPONS[int(h["weapon"])].get("found", false)):
                 return "No smith in Bellmire will put a hammer to scarforged steel."
             var rework := haggle(h, cost_for(h, int(int(WEAPONS[int(h["weapon"])]["cost"]) / REWORK_DIVISOR), "smithy"))
-            if not spend(h, rework):
+            if not spend(h, rework, "forge", user_id):
                 return "%s needs %d gold to have it reworked into a %s - you have %d." % [h["name"], rework, kind, int(h["gold"])]
             h["wkind"] = kind
             rep_add(h, "smithy")
@@ -634,7 +637,7 @@ func buy_weapon(user_id: String, kind := "") -> String:
         peek["wkind"] = kind
     var label := weapon_name(peek)
     var price := haggle(h, cost_for(h, int(w["cost"]), "smithy"))
-    if not spend(h, price):
+    if not spend(h, price, "forge", user_id):
         return "%s needs %d gold for %s %s - you have %d." \
             % [h["name"], price, _an(label), label, int(h["gold"])]
     h["weapon"] = nxt
@@ -699,7 +702,7 @@ func buy_armour(user_id: String) -> String:
             % [h["name"], ARMOUR[nxt]["name"]]
     var a: Dictionary = ARMOUR[nxt]
     var aprice := haggle(h, cost_for(h, int(a["cost"]), "smithy"))
-    if not spend(h, aprice):
+    if not spend(h, aprice, "forge", user_id):
         return "%s needs %d gold for %s - you have %d." \
             % [h["name"], aprice, a["name"], int(h["gold"])]
     h["armour"] = nxt
@@ -713,7 +716,7 @@ func buy_potion(user_id: String, n := 1) -> String:
     if h.is_empty(): return "no hero"
     if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var pprice := haggle(h, cost_for(h, POTION_COST * n, "chandler"))
-    if not spend(h, pprice):
+    if not spend(h, pprice, "potion", user_id):
         return "%s needs %d gold - you have %d." % [h["name"], pprice, int(h["gold"])]
     h["potions"] = int(h["potions"]) + n
     rep_add(h, "chandler")
@@ -729,7 +732,7 @@ func buy_oil(user_id: String, n := 1) -> String:
     if h.is_empty(): return "no hero"
     if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
     var oprice := haggle(h, cost_for(h, OIL_COST * n, "chandler"))
-    if not spend(h, oprice):
+    if not spend(h, oprice, "oil", user_id):
         return "%s needs %d gold for oil - you have %d." \
             % [h["name"], oprice, int(h["gold"])]
     h["oil"] = int(h.get("oil", 0)) + n
@@ -743,7 +746,7 @@ func buy_oil(user_id: String, n := 1) -> String:
 func reroll(user_id: String, prepaid := false) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
-    if not prepaid and not spend(h, cost_for(h, REROLL_COST)):
+    if not prepaid and not spend(h, cost_for(h, REROLL_COST), "reroll", user_id):
         return "%s needs %d gold to reroll - you have %d." \
             % [h["name"], REROLL_COST, int(h["gold"])]
     var before: Dictionary = h["stats"].duplicate()
@@ -777,7 +780,7 @@ func respec(user_id: String, cls: String, prepaid := false) -> String:
         return "%s is already a %s." % [h["name"], cls]
     if spec_of(h) != "":     # S155: a path is permanent, so the calling under it is too
         return "%s walks the %s's road for good - the calling cannot be changed now." % [h["name"], calling_of(h)]
-    if not prepaid and not spend(h, cost_for(h, RESPEC_COST)):
+    if not prepaid and not spend(h, cost_for(h, RESPEC_COST), "respec", user_id):
         return "%s needs %d gold to retrain - you have %d." \
             % [h["name"], RESPEC_COST, int(h["gold"])]
     var was: String = h["class"]
@@ -1909,7 +1912,7 @@ func buy_brew(user_id: String, key: String, n := 1) -> String:
     if int(p.get("tier", 1)) > town_tier:
         return "%s wants %s, but Bellmire's apothecary cannot brew it yet." % [h["name"], p["name"]]
     var price := haggle(h, cost_for(h, int(p["cost"]) * n))
-    if not spend(h, price):
+    if not spend(h, price, "potion", user_id):
         return "%s needs %d gold for %d %s - you have %d." % [h["name"], price, n, p["name"], int(h["gold"])]
     add_brew(h, key, n)
     changed.emit(user_id)
@@ -1981,7 +1984,7 @@ func wear(user_id: String, words: String) -> String:
     var note := ""
     if not owned.has(key):
         var price := haggle(h, cost_for(h, int(it["cost"])))
-        if not spend(h, price):
+        if not spend(h, price, "gear", user_id):
             return "%s needs %d gold for %s - you have %d." % [h["name"], price, it["name"], int(h["gold"])]
         owned.append(key)
         h["owned"] = owned
@@ -2015,7 +2018,7 @@ func dye(user_id: String, colour: String) -> String:
         names.shuffle()
         return "The dyer has %d colours - try %s." % [dyes.size(), ", ".join(names.slice(0, 6))]
     var price := haggle(h, cost_for(h, int(items().get("dye_cost", 25))))
-    if not spend(h, price):
+    if not spend(h, price, "dye", user_id):
         return "%s needs %d gold for the dyer - you have %d." % [h["name"], price, int(h["gold"])]
     if not h.has("cos"):
         h["cos"] = {}

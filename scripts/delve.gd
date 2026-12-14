@@ -2873,6 +2873,8 @@ func _loot(alive: Array) -> void:
 	if boss and town and town.get("morality") != null:   # FX-6 G: a lord slain lifts the party
 		for _gu in _party_uids(alive):
 			town.morality.shift(String(_gu), 1, "delve_victory")
+			if town.get("reputation") != null:
+				town.reputation.shift(String(_gu), "bellmire", 2)   # FX-37
 	haul["ore"] += floor_no * 0.6
 	haul["stone"] += floor_no * 0.45
 	if sd != 1 and st >= sdc - floor_no / 3:

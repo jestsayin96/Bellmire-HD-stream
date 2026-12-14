@@ -267,6 +267,8 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 		town.notifications.push_line(h, "errand_done", {"name": h.get("name", ""), "item": _ename, "gold": str(pay)})
 	if town and town.morality != null:
 		town.morality.shift(user_id, 1, "errand_done")   # FX-6 G: honest work nudges the score up
+	if town and town.reputation != null:
+		town.reputation.shift(user_id, "bellmire", 1)   # FX-37
 	_clear(h, user_id)
 
 func _clear(h: Dictionary, user_id: String) -> void:

@@ -123,6 +123,8 @@ func request(uid: String) -> String:
 		return line if line != "" else "Not enough gold — retreat costs %dg from floor %d (you have %dg)." % [cost, fl, gold]
 	# deduct gold and mark pending
 	r.add_gold(uid, -cost)
+	if r.gold_sinks != null:      # FX-38
+		r.gold_sinks.spend(uid, "retreat", cost)
 	s["pending"] = true
 	s["last_request"] = now
 	s["floor_at"] = fl

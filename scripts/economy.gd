@@ -1142,7 +1142,7 @@ static func repair(r: Roster, user_id: String) -> Dictionary:
     var total := int(q["total"])
     if total <= 0:
         return {"ok": true, "cost": 0, "fixed": [], "line": "%s's gear is whole - the smith has nothing to mend." % h["name"]}
-    if not r.spend(h, total):
+    if not r.spend(h, total, "repair", user_id):
         return {"ok": false, "cost": total, "fixed": [],
             "line": "%s needs %d gold to have the smith mend their gear - you have %d." % [h["name"], total, int(h.get("gold", 0))]}
     var fixed: Array = (q["slots"] as Dictionary).keys()

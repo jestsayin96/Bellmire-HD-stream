@@ -190,6 +190,8 @@ func claim(user_id: String) -> String:
 	h["bounty_last_claim"] = Time.get_unix_time_from_system()
 	if town and town.morality != null:
 		town.morality.shift(user_id, 1, "bounty_claim")   # FX-6 G
+	if town and town.reputation != null:
+		town.reputation.shift(user_id, "bellmire", 3)   # FX-37
 	_clear_bounty(h, user_id)
 	# FX-25 followup: narrate bounty completion
 	if town and town.has_method("chronicle_line"):

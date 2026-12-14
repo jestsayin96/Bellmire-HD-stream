@@ -126,6 +126,8 @@ func duel(uid: String, target_name: String) -> String:
 		st2["duel_losses"] = int(st2["duel_losses"]) + 1
 		if town.morality != null:
 			town.morality.shift(uid, -2, "duel_win")
+		if town.reputation != null and int(st["duel_wins"]) == 1:
+			town.reputation.shift(uid, "dark_guild", 5)   # FX-37: first duel win
 		return "%s defeats %s in a shadow duel! (%d vs %d) Won %dg." % [a_name, d_name, a_roll, d_roll, stake]
 	else:
 		# defender wins
@@ -172,12 +174,17 @@ func confiscate(uid: String, target_name: String) -> String:
 		st["confiscations"] = int(st["confiscations"]) + 1
 		if town.morality != null:
 			town.morality.shift(uid, -4, "confiscate")
+		if town.reputation != null:
+			town.reputation.shift(uid, "dark_guild", 1)   # FX-37
 		return "%s lifts %dg from %s's purse unnoticed." % [a_name, take, t_name]
 	else:
 		# caught — jailed
 		if town.morality != null:
 			town.morality.shift(uid, -6, "confiscate_caught")
 			town.morality.jail(uid, CONFISCATE_JAIL)
+		if town.reputation != null:
+			town.reputation.shift(uid, "dark_guild", -1)   # FX-37: caught
+			town.reputation.shift(uid, "bellmire", -1)
 		return "%s is caught stealing from %s and thrown in jail!" % [a_name, t_name]
 
 

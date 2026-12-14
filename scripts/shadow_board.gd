@@ -136,6 +136,9 @@ func claim(uid: String) -> String:
 		h["contract_total"] = int(h.get("contract_total", 0)) + 1
 		if town and town.morality != null:
 			town.morality.shift(uid, -int(c["moral"]), "contract_" + String(c["kind"]))
+		if town and town.reputation != null:
+			town.reputation.shift(uid, "dark_guild", 2)   # FX-37
+			town.reputation.shift(uid, "bellmire", -1)
 		line = "%s: %s is done. +%dg, +%d rank (%s)." % [c["name"], name_, int(c["gold"]), int(c["rank"]), rank_title(int(h["shadow_rank_pts"]))]
 		print("[SHADOW-COMPLETE] npc=%s contract=%s result=ok gold=%d" % [uid, cid, int(c["gold"])])
 		_feed(_shadow_line("dark_contract_done", {"name": name_, "contract": String(c["name"]), "gold": str(int(c["gold"]))}, "%s finishes \"%s\" and pockets %dg in Dark Guild coin." % [name_, c["name"], int(c["gold"])]), name_)
@@ -145,6 +148,9 @@ func claim(uid: String) -> String:
 	else:
 		if town and town.morality != null:
 			town.morality.jail(uid, 1.0)
+		if town and town.reputation != null:
+			town.reputation.shift(uid, "dark_guild", -1)   # FX-37: caught
+			town.reputation.shift(uid, "bellmire", -1)
 		line = "%s: %s is caught and thrown in jail." % [c["name"], name_]
 		print("[SHADOW-COMPLETE] npc=%s contract=%s result=caught" % [uid, cid])
 		_feed(_shadow_line("dark_contract_caught", {"name": name_, "contract": String(c["name"])}, "%s is caught running \"%s\" and dragged to the town cells." % [name_, c["name"]]), name_)

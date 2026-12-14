@@ -148,6 +148,9 @@ func buy_item(buyer_id: String, seller_id: String, slot: int, qty: int) -> Strin
 	var tax: int = maxi(1, int(total_cost * MARKET_TAX))
 	var seller_gets: int = total_cost - tax
 	bh["gold"] = int(bh.get("gold", 0)) - total_cost
+	if town and town.gold_sinks != null:      # FX-38: what the stall took, and what the market kept
+		town.gold_sinks.spend(buyer_id, "shop", seller_gets)
+		town.gold_sinks.spend(buyer_id, "shop_tax", tax)
 	bh[listing["item"]] = int(bh.get(listing["item"], 0)) + qty
 	var seller_h: Dictionary = _hero(seller_id)
 	if not seller_h.is_empty():

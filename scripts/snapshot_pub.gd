@@ -243,6 +243,11 @@ func build_payload() -> Dictionary:
     else:
         out["shadow_hall_members"] = 0
         out["shadow_duels_today"] = 0
+    # FX-37/38: town-wide top standing per guild and spend per category
+    if town and town.get("reputation") != null and town.reputation.has_method("snapshot_data"):
+        out.merge(town.reputation.snapshot_data())
+    if town and town.get("gold_sinks") != null and town.gold_sinks.has_method("snapshot_data"):
+        out.merge(town.gold_sinks.snapshot_data())
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -1138,6 +1143,15 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     row["bank_balance"] = int(_bk.hero_snapshot(id).get("bank_balance", 0)) if _bk and _bk.has_method("hero_snapshot") else 0
     row["kit_given"] = bool(h.get("kit_given", false))
     row["fishing"] = _fishing_row(String(h.get("name", "")))
+    # FX-37: the hub's Reputation tab reads h.reputation = {npc: points} (the roster's per-townsperson count, which the snapshot never published);
+    # the guild standings (FX-37 module) ride as h.rep = {bellmire|dark_guild: {standing, tier, label}}
+    var _npcrep: Variant = h.get("reputation", {})
+    row["reputation"] = (_npcrep as Dictionary).duplicate() if _npcrep is Dictionary else {}
+    var _rp: Node = town.reputation if town and town.get("reputation") != null else null
+    row["rep"] = _rp.hero_snapshot(id) if _rp and _rp.has_method("hero_snapshot") else {}
+    # FX-38: per-category spend totals plus "total" (hub reads h.gold_sinks)
+    var _gs: Node = town.gold_sinks if town and town.get("gold_sinks") != null else null
+    row["gold_sinks"] = _gs.hero_snapshot(id) if _gs and _gs.has_method("hero_snapshot") else {}
     # S279 (additive): crafting stats for the hub Crafting panel.
     var _cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
     if _cr:

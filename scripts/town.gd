@@ -400,6 +400,9 @@ var retreat: Node  # Retreat (System 24)
 var viewer_shop: Node  # Viewer Shops (System 29)
 var shadow_hall: Node  # Shadow Hall extras (System 43)
 var shadow_board: Node  # Dark Guild contract board (FX-6 E), members only
+var reputation: Node  # Guild standing, Bellmire Guild / Dark Guild (FX-37)
+var gold_sinks: Node  # Per-viewer gold-spend tracker (FX-38)
+var _rs_linked := false
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
 ## D60: the hub's Chronicle wants WHO a line is about and WHAT KIND of event it is. town.feed
@@ -751,6 +754,14 @@ func _ready() -> void:
     _shop_life.name = "ShopLife"
     add_child(_shop_life)
     _shop_life.call_deferred("setup", self)
+    reputation = load("res://scripts/reputation.gd").new()      # FX-37: per-viewer standing with the Bellmire Guild and the Dark Guild
+    reputation.name = "Reputation"
+    add_child(reputation)
+    reputation.call_deferred("setup", self)
+    gold_sinks = load("res://scripts/gold_sinks.gd").new()      # FX-38: where each viewer's gold goes
+    gold_sinks.name = "GoldSinks"
+    add_child(gold_sinks)
+    gold_sinks.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -783,6 +794,8 @@ func _ready() -> void:
         call_deferred("_selftest_bets")
     if OS.get_environment("JESTS_SELFTEST").contains("shop"):
         call_deferred("_selftest_shop")
+    if OS.get_environment("JESTS_SELFTEST").contains("repsink"):
+        call_deferred("_selftest_repsink")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -882,6 +895,7 @@ func _ready() -> void:
     _spawn_garrison()
     _apply_l1_population()
     _start_guild()
+    _link_rep_sinks()      # FX-37/38: roster hook + load saved standings (after persist is decided)
     # SV-206-D: after everything is spawned, sweep buildings for pure-white
     # untextured materials and apply the mayo fallback. Characters get their
     # own fallback at construction time (monster.gd / townsfolk.gd).
@@ -6081,6 +6095,7 @@ func _process(delta: float) -> void:
         if _save_t <= 0.0:
             _save_t = 30.0
             roster.save_all()
+            _save_rep_sinks()
     var tnow := Time.get_ticks_msec() / 1000.0
     for fl in _flocks:
         fl["phase"] = float(fl["phase"]) + float(fl["w"]) * delta
@@ -8780,6 +8795,7 @@ func stats() -> Dictionary:
 func _notification(what: int) -> void:
     if (what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE) and persist and roster:
         roster.save_all()
+        _save_rep_sinks()
 
 ## ================================ caravans =================================
 ## Ported from the old town._caravan: a caravan master comes in on the west
@@ -10051,6 +10067,69 @@ func _selftest_shop() -> void:
                 var it: Dictionary = (sh["items"] as Array)[0]
                 print("[SELFTEST] shop buy -> ", viewer_shop_node().buy_item("5001", String(sh["seller_id"]), int(it["slot"]), 1))
                 break)
+
+## FX-37/38: hand the roster the sink tracker, and (when this run persists) load the saved standings and spend totals once.
+func _link_rep_sinks() -> void:
+    if _rs_linked or roster == null or gold_sinks == null or reputation == null:
+        return
+    _rs_linked = true
+    roster.gold_sinks = gold_sinks
+    if persist:
+        reputation.load_all()
+        gold_sinks.load_all()
+
+func _save_rep_sinks() -> void:
+    if reputation and reputation.has_method("save_all"):
+        reputation.save_all()
+    if gold_sinks and gold_sinks.has_method("save_all"):
+        gold_sinks.save_all()
+
+## FX-37/38 verification (JESTS_SELFTEST=repsink + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): two real viewers drive the real
+## code paths (smithy, chandler, reroll, a stall sale, an errand, a bounty, a Dark Guild contract) and the totals are printed.
+func _selftest_repsink() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5201", "RepTester", "!enlist knight")
+        chat_line("5202", "StallMate", "!enlist knight")
+        var a: Dictionary = roster.get_hero("5201")
+        a["gold"] = 3000
+        a["potions"] = 0
+        var b: Dictionary = roster.get_hero("5202")
+        b["potions"] = 6
+        b["gold"] = 100)
+    get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] potion -> ", roster.buy_potion("5201", 2))
+        print("[SELFTEST] oil -> ", roster.buy_oil("5201", 2))
+        print("[SELFTEST] weapon -> ", roster.buy_weapon("5201"))
+        print("[SELFTEST] reroll -> ", roster.reroll("5201"))
+        print("[SELFTEST] room -> ", inn.rent("5201", "bunk"))
+        var ha: Dictionary = roster.get_hero("5201")
+        ha["dur_weapon"] = 40
+        print("[SELFTEST] repair -> ", Economy.repair(roster, "5201").get("line", ""))
+        print("[SELFTEST] stall open -> ", viewer_shop_node().open_shop("5202"))
+        print("[SELFTEST] stall stock -> ", viewer_shop_node().stock_item("5202", "potions", 3, 20)))
+    get_tree().create_timer(14.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] stall buy -> ", viewer_shop_node().buy_item("5201", "5202", 0, 2))
+        var ha: Dictionary = roster.get_hero("5201")
+        ha["errand"] = "Test delivery"
+        ha["errand_at"] = Time.get_unix_time_from_system() - 1000.0
+        ha["errand_pay"] = 5
+        errand.tick_for_snapshot(ha, "5201")
+        ha["bounty_active"] = "slay_ten"
+        ha["bounty_base"] = 0
+        ha["kills"] = 20
+        print("[SELFTEST] bounty -> ", bounty.claim("5201"))
+        for _i in 3:      # standing 3 -> 12 crosses the "known" line (10)
+            ha["bounty_active"] = "slay_ten"
+            ha["bounty_base"] = 0
+            bounty.claim("5201")
+        ha["shadow_hall"] = true
+        var cid := String((shadow_board.board() as Array)[0]["id"])
+        print("[SELFTEST] contract take -> ", shadow_board.accept("5201", cid))
+        ha["contract_at"] = Time.get_unix_time_from_system() - 1000.0
+        print("[SELFTEST] contract claim -> ", shadow_board.claim("5201")))
+    get_tree().create_timer(20.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] REP 5201 -> ", JSON.stringify(reputation.hero_snapshot("5201")))
+        print("[SELFTEST] SINKS 5201 -> ", JSON.stringify(gold_sinks.hero_snapshot("5201"))))
 
 func viewer_shop_node() -> Node:
     return get_node("ViewerShop")

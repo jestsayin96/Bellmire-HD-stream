@@ -67,6 +67,9 @@ func rent(user_id: String, tier_name: String) -> String:
 		return "%s needs %d gold for a %s - you have %d." \
 			% [h["name"], cost, tier_name, int(h["gold"])]
 	h["gold"] = int(h["gold"]) - cost
+	var _r0 := _roster()      # FX-38
+	if _r0 and _r0.gold_sinks != null:
+		_r0.gold_sinks.spend(user_id, "room", cost)
 	h["room_tier"] = int(t["level"])
 	var r := _roster()
 	if r:

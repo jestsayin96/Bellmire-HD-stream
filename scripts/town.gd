@@ -10337,6 +10337,14 @@ func _selftest_goods() -> void:
         print("[SELFTEST] SELL worn -> ", roster.sell("5801", String(accs[ak]["name"])))
         h["acc"] = {}
         print("[SELFTEST] SELL spare -> ", roster.sell("5801", String(accs[ak]["name"])), " owned=", h["owned"])
+        var dly: Node = get_node("Daily")
+        var drng := RandomNumberGenerator.new()
+        drng.seed = 11
+        for st in [1, 5, 12]:
+            for fr in [10, 50, 80, 98]:
+                print("[SELFTEST] DAILY streak ", st, " d100=", fr, " -> ", JSON.stringify(dly.roll_reward(roster, h, st, drng, fr)))
+        h.erase("daily_last")
+        print("[SELFTEST] DAILY checkin -> ", dly.checkin("5801"), " | again -> ", dly.checkin("5801"))
         Engine.time_scale = 4.0
         var bg0: int = int(h["gold"])
         print("[SELFTEST] WALK bank deposit -> ", JSON.stringify(desk.decide({"id": 90, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "bank_deposit", "args": {"amount": 100}})), " gold now ", int(h["gold"]), " (was ", bg0, ")")

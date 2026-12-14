@@ -192,6 +192,27 @@ func build_payload() -> Dictionary:
         "orders": _orders(),
         "bags": [],
     }
+    # FX bug prep: paintPrestige's "This season" section reads last.payload.season
+    # with {number, ended, ends}. Not published — section was always blank.
+    # Emit it here so once FU fixes paintPrestige (reads last.season, not
+    # last.payload.season), the section populates.
+    var _sn_top: Node = town.get_node("Season") if town and town.has_node("Season") else null
+    if _sn_top:
+        var _tr: int = int(_sn_top.time_remaining())
+        var _ends_str: String = ""
+        if _tr > 86400:
+            _ends_str = "%d days" % (_tr / 86400)
+        elif _tr > 3600:
+            _ends_str = "%d hours" % (_tr / 3600)
+        elif _tr > 0:
+            _ends_str = "%d minutes" % maxi(1, _tr / 60)
+        out["season"] = {
+            "number": _sn_top.current_season(),
+            "ended": _tr <= 0,
+            "ends": _ends_str,
+        }
+    else:
+        out["season"] = {"number": 0, "ended": true, "ends": ""}
     # H29.6: the hub reads p.shops at the TOP of the payload (web/app.js renderShops); the
     # town block's copy stays for anything that already reads it there.
     out["shops"] = (out["town"] as Dictionary).get("shops", [])

@@ -60,8 +60,9 @@ const SATCHEL_KINDS := ["weapon", "armour", "potion", "oil", "gold", "trinket", 
 ## first match wins, in this order (a delve's homecoming counts its gold and a trap's
 ## damage is the delve's, so those come before "loot" / "fight"; plain floor news after)
 const CHRON_RULES := [
+    # B-22: "the fallen" removed — too broad, matched townsfolk flavor lines on Day 1 and produced a false "1 death" lead
     ["death", ["is killed", "killed by", "cut down", "falls on floor", "fell on floor", "keeps them all", "no one comes home",
-               "slain", "laid to rest", "is buried", "burial", "!reroll", "perishes", "the fallen"]],
+               "slain", "laid to rest", "is buried", "burial", "!reroll", "perishes"]],
     ["raid", ["raider", "bandit", "raid", "boil out of", "the gates hold", "is burning", "mounted watch",
               "rides out", "torch", "rebuilt", "rebuild", "breach", "the attack"]],
     ["town", ["town level", "bellmire grows", "grows into", "falls back to", "souls live", "begins  ", "begins -",

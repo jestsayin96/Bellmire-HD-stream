@@ -37,6 +37,8 @@ func open_shop(user_id: String) -> String:
 		return "Wait a moment before reopening your stall."
 	s["open"] = true
 	s["last_open"] = now
+	print("[STALL-OPEN] npc=%s name=%s" % [user_id, _name(user_id)])
+	_feed("%s opens a market stall." % _name(user_id), _name(user_id))
 	return "You open your market stall."
 
 func close_shop(user_id: String) -> String:
@@ -53,6 +55,8 @@ func close_shop(user_id: String) -> String:
 		var qty: int = int(listing["qty"])
 		h[key] = int(h.get(key, 0)) + qty
 	s["listings"] = []
+	print("[STALL-CLOSE] npc=%s name=%s" % [user_id, _name(user_id)])
+	_feed("%s closes their stall." % _name(user_id), _name(user_id))
 	return "You close your stall. Unsold stock returned."
 
 # ---------------------------------------------------------------- stock / unstock
@@ -79,6 +83,8 @@ func stock_item(user_id: String, item: String, qty: int, ask: int) -> String:
 	h[item] = have - qty
 	s["listings"].append({"item": item, "qty": qty, "ask": ask})
 	s["last_stock"] = now
+	print("[STALL-STOCK] npc=%s item=%s qty=%d ask=%dg" % [user_id, item, qty, ask])
+	_feed("%s stocks %d %s at %dg each." % [_name(user_id), qty, TRADEABLE[item]["units"], ask], _name(user_id))
 	return "Listed %d %s at %dg each." % [qty, TRADEABLE[item]["units"], ask]
 
 func unstock_item(user_id: String, slot: int) -> String:
@@ -153,6 +159,11 @@ func buy_item(buyer_id: String, seller_id: String, slot: int, qty: int) -> Strin
 		sh["listings"].remove_at(slot)
 	var unit: String = TRADEABLE[listing["item"]]["units"] if qty > 1 else TRADEABLE[listing["item"]]["unit"]
 	AudioBank.play_shop_buy()  # SV-199-H: shop buy sfx
+	var hist: Array = sh.get("history", [])
+	hist.push_front({"item": String(TRADEABLE[listing["item"]]["unit"]), "buyer": String(bh.get("name", "")), "gold": seller_gets})
+	sh["history"] = hist.slice(0, 10)
+	print("[STALL-BUY] buyer=%s seller=%s item=%s qty=%d total=%dg" % [buyer_id, seller_id, listing["item"], qty, total_cost])
+	_feed("%s buys %d %s from %s's stall for %dg." % [String(bh.get("name", "Someone")), qty, unit, _name(seller_id), total_cost], String(bh.get("name", "")))
 	return "Bought %d %s for %dg (tax %dg)." % [qty, unit, total_cost, tax]
 
 # ---------------------------------------------------------------- snapshot
@@ -162,7 +173,16 @@ func hero_snapshot(user_id: String) -> Dictionary:
 	var listings: Array[Dictionary] = []
 	for l: Dictionary in s.get("listings", []):
 		listings.append({"item": l["item"], "qty": int(l["qty"]), "ask": int(l["ask"])})
+	var hname := String(_hero(user_id).get("name", ""))
+	var stock: Array = []
+	for l2 in listings:
+		stock.append({"name": String(TRADEABLE[l2["item"]]["unit"]).capitalize(), "price": int(l2["ask"]), "qty": int(l2["qty"])})
 	return {
+		"stall_name": ("%s's Stall" % hname) if (not s.is_empty() and hname != "") else "",
+		"stall_open": bool(s.get("open", false)),
+		"stall_stock": stock,
+		"stall_earned": int(s.get("gold_earned", 0)),
+		"stall_history": s.get("history", []),
 		"shop_open": s.get("open", false),
 		"shop_stock_count": listings.size(),
 		"shop_listings": listings,
@@ -178,7 +198,19 @@ func snapshot_data() -> Dictionary:
 		if sh.get("open", false):
 			open_count += 1
 			total_listings += sh["listings"].size()
-	return {"shops_open": open_count, "shops_listings": total_listings}
+	# FX-24: the hub's street: every open stall, with its shelf (viewers' and the town band's)
+	var stalls: Array = []
+	for uid2: String in _shops:
+		var sh2: Dictionary = _shops[uid2]
+		if not sh2.get("open", false) or stalls.size() >= 12:
+			continue
+		var on: String = _name(uid2)
+		var shelf: Array = []
+		for l3: Dictionary in sh2["listings"]:
+			shelf.append({"name": String(TRADEABLE[l3["item"]]["unit"]).capitalize(), "price": int(l3["ask"]), "qty": int(l3["qty"])})
+		stalls.append({"name": "%s's Stall" % on, "owner": on, "open": true, "stock_count": shelf.size(), "stock": shelf,
+			"sales_total": int(sh2.get("sales_total", 0)), "town_band": uid2.begins_with("npc:")})
+	return {"shops_open": open_count, "shops_listings": total_listings, "viewer_stalls": stalls}
 
 # ---------------------------------------------------------------- internal
 
@@ -191,4 +223,15 @@ func _ensure(user_id: String) -> Dictionary:
 func _hero(user_id: String) -> Dictionary:
 	if not town or not town.roster:
 		return {}
+	# FX-24: the town's own adventurers ("npc:N") live on Adventurers.npcs
+	if user_id.begins_with("npc:") and town.morality != null:
+		var nr: Roster = town.morality.roster_for(user_id)
+		return nr.get_hero(user_id) if nr else {}
 	return town.roster.heroes.get(user_id, {})
+
+func _name(user_id: String) -> String:
+	return String(_hero(user_id).get("name", "Someone"))
+
+func _feed(text: String, who: String) -> void:
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line(text, "town", [who])

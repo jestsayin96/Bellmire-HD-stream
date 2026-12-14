@@ -1140,6 +1140,11 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["shop_listings"] = _vd.get("shop_listings", [])
         row["shop_sales_total"] = _vd.get("shop_sales_total", 0)
         row["shop_gold_earned"] = _vd.get("shop_gold_earned", 0)
+        row["stall_name"] = _vd.get("stall_name", "")      # FX-24: the hub's "your stall" fields
+        row["stall_open"] = _vd.get("stall_open", false)
+        row["stall_stock"] = _vd.get("stall_stock", [])
+        row["stall_earned"] = _vd.get("stall_earned", 0)
+        row["stall_history"] = _vd.get("stall_history", [])
     else:
         row["shop_open"] = false
         row["shop_stock_count"] = 0
@@ -1404,6 +1409,11 @@ func publish() -> bool:
                 if tf != null:
                     tf.store_string(body)
                     tf.close()
+            if body.contains("\"viewer_stalls\":[{") and body.contains("\"stall_name\":\"") and body.contains("\"stall_open\":true"):      # FX-24: a live street with a viewer's stall in it
+                var vf := FileAccess.open(dump_to.replace(".json", "_stalls.json"), FileAccess.WRITE)
+                if vf != null:
+                    vf.store_string(body)
+                    vf.close()
             if body.contains("\"shadow_hall\":true"):      # FX-22: keep the last snapshot with a Dark Guild member
                 var sf := FileAccess.open(dump_to.replace(".json", "_shadow.json"), FileAccess.WRITE)
                 if sf != null:

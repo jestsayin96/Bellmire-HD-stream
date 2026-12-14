@@ -648,9 +648,19 @@ func _e3po_say(cat: String, sub := "") -> void:
     if is_instance_valid(_e3po):
         _e3po.shout_lines = [line]
         _e3po_amb_t = 12.0        # let this line stand before the ambient pool returns
-    var feed = town.get("feed")
-    if feed != null:
-        (feed as Array).append(line)
+    # FX-22-parallel (Dec 13): route through town.chronicle_line() so the line
+    # is (a) printed to stdout as "FEED ..." like every other Chronicle entry,
+    # (b) tagged with kind "commander" so the hub's Chronicle categorizes it
+    # distinctly rather than falling back to generic keyword matching, and (c)
+    # still appended to town.feed for snapshot_pub to pick up. Previously it
+    # appended to feed only, so the lines were silently swallowed in the audit
+    # log — Mr E's "I haven't seen E3PO" observation traced to this.
+    if town and town.has_method("chronicle_line"):
+        town.chronicle_line(line, "commander")
+    else:
+        var feed = town.get("feed") if town else null
+        if feed != null:
+            (feed as Array).append(line)
 
 ## D63b: E3PO says a given line (the festival's own, lore_lines "festivals".e3po)
 func e3po_line(line: String) -> bool:

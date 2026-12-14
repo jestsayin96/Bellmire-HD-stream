@@ -52,6 +52,8 @@ var _t := FIRST
 var _busy := false
 var _out: Array = []            # pending requests: [path, body] (body "GET" = the poll)
 var _said_closed := false
+var backlog := -1               # FX-45: queued rows waiting on the desk (-1 = not counted yet); the hub warns above BACKLOG_WARN
+const BACKLOG_WARN := 50
 
 func setup(t: Node) -> void:
     town = t
@@ -109,7 +111,11 @@ func _send(path: String, body: String) -> void:
         method = HTTPClient.METHOD_GET
         body = ""
     _busy = true
-    var err := _http.request(url + path, _headers(), method, body)
+    var hdrs := _headers()
+    if method == HTTPClient.METHOD_GET:
+        hdrs = PackedStringArray(["apikey: " + _key, "Authorization: Bearer " + _key,
+            "Content-Type: application/json", "User-Agent: " + USER_AGENT, "Prefer: count=exact"])   # FX-45: the poll also asks for the queue length
+    var err := _http.request(url + path, hdrs, method, body)
     if err != OK:
         _busy = false
 
@@ -130,6 +136,12 @@ func _on_done(res: int, code: int, _h: PackedStringArray, body: PackedByteArray)
     if closed:
         closed = false
         print("HUB ACTIONS: the order desk is open")
+    for hd in _h:                    # FX-45: "content-range: 0-4/137" on the poll answer = 137 queued
+        var low := String(hd).to_lower()
+        if low.begins_with("content-range:") and low.contains("/"):
+            var tail := low.get_slice("/", 1).strip_edges()
+            if tail.is_valid_int():
+                backlog = int(tail)
     var txt := body.get_string_from_utf8()
     if txt.strip_edges() == "":
         return                       # S181: a PATCH answer (return=minimal) is empty - parsing it logged an ERROR per row
@@ -147,6 +159,12 @@ func _on_done(res: int, code: int, _h: PackedStringArray, body: PackedByteArray)
             continue
         _out.append(["/rest/v1/hub_actions?id=eq.%d&status=eq.queued" % id,
             JSON.stringify({"status": v["status"], "result": v["result"], "updated_at": _now_iso()})])
+
+## FX-45: what the snapshot publishes - the queue length, so the hub can warn when the desk falls behind.
+func backlog_data() -> Dictionary:
+    if backlog < 0:
+        return {}
+    return {"hub_backlog": backlog}
 
 func _now_iso() -> String:
     return Time.get_datetime_string_from_system(true) + "Z"

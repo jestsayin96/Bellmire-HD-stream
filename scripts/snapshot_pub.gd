@@ -246,6 +246,11 @@ func build_payload() -> Dictionary:
     # FX-26: festival / rally / raid in one list for the hub Events tab (top-level key, like the other town feeds)
     if town and town.get("events_pub") != null and town.events_pub.has_method("snapshot_data"):
         out.merge(town.events_pub.snapshot_data())
+    # FX-45: how many hub requests are queued on the order desk, so the hub can warn when it backs up
+    if town:
+        var desk: Node = town.get_node_or_null("HubActions")
+        if desk != null and desk.has_method("backlog_data"):
+            out.merge(desk.backlog_data())
     # FX-37/38: town-wide top standing per guild and spend per category
     if town and town.get("reputation") != null and town.reputation.has_method("snapshot_data"):
         out.merge(town.reputation.snapshot_data())

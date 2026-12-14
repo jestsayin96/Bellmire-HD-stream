@@ -9540,7 +9540,7 @@ function finderOpen(r) {
     const openCard = el("div", "bets-open");
     openCard.append(el("h4", "room-h", BETS_TEXT.open || "Open bets"));
     if (openBets.length === 0) {
-      openCard.append(el("p", "note", BETS_TEXT.open_empty || "No bets are open."));
+      openCard.append(el("p", "note", BETS_TEXT.open_empty || "No bets are open right now. Bets appear when a band enters the scar — follow the Live tab to see when."));
     } else {
       const ul = el("ul", "room-list bets-list");
       openBets.slice(0, 20).forEach(function(bet) {
@@ -10184,19 +10184,19 @@ function finderOpen(r) {
     if (!eventsRoot) return;
     eventsRoot.replaceChildren();
     if (authOn === null && !session) { eventsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
-    if (!session) {
-      eventsRoot.append(el("p", "", EVENTS_TEXT.sign_in || "Sign in to take part"));
-      if (authOn === false) { eventsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      eventsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
-      return;
+    // B-20: the town feed is public - signed-out viewers read it too (read-only); only the signed-in header needs a hero.
+    const readOnly = !session;
+    if (readOnly) {
+      eventsRoot.append(el("p", "note quiet", "You are reading this as a visitor. Use Sign In at the top right to take part."));
+    } else {
+      const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+      eventsRoot.append(top);
     }
-    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
-    eventsRoot.append(top);
-    const h = myHeroRow();
+    const h = readOnly ? null : myHeroRow();
     const card = el("div", "events-card");
     card.append(el("h3", "room-h", EVENTS_TEXT.title || "Town Events"));
     card.append(el("p", "note", EVENTS_TEXT.subtitle || "What is happening in town, and what has passed."));
-    if (!h) {
+    if (!readOnly && !h) {
       card.append(el("p", "note", EVENTS_TEXT.unpublished || "The town crier has not reported in yet."));
       eventsRoot.append(card);
       return;

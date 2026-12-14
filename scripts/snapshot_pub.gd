@@ -1015,6 +1015,18 @@ func _satchel(h: Dictionary) -> Dictionary:
             continue
         add.call(String(it.get("name", key)), "trinket", 1, v)
 
+    # B-01/B-04: plain shelf goods the hero bought
+    for gk in (h.get("goods", {}) as Dictionary):
+        var gi: Variant = (Economy.items_data().get("shop_stock", {}) as Dictionary).get(String(gk))
+        if not (gi is Dictionary):
+            for tk2 in ((Economy.items_data().get("trade_stock", {}) as Dictionary).get("trades", {}) as Dictionary):
+                var og: Variant = (((Economy.items_data()["trade_stock"]["trades"][tk2]) as Dictionary).get("own_goods", {}) as Dictionary).get(String(gk))
+                if og is Dictionary:
+                    gi = og
+                    break
+        if gi is Dictionary:
+            add.call(String(gi.get("name", gk)), "loot", int(h["goods"][gk]), maxi(1, int(floorf(float(gi.get("cost", 0)) * SELL_BACK))))
+
     # the stated total is everything the counter would take: the rows above plus the
     # worn pieces that never got a row of their own.
     var total := purse

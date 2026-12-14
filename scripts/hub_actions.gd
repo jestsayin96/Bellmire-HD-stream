@@ -201,7 +201,8 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             var col := clean(args.get("colour", ""))
             return {"line": "!dye " + col} if col != "" else {"refuse": "Name a colour."}
         "sell":
-            return {"refuse": "Selling from the inn is not open yet - the counter buys on stream."}
+            var sw := clean(args.get("item", args.get("name", "")))
+            return {"sell": sw} if sw != "" else {"refuse": "Name what to sell."}
         "buy":
             var ctr := clean(args.get("counter", ""))
             if ctr == "" or ctr == "auto":
@@ -620,6 +621,12 @@ func decide(row: Dictionary) -> Dictionary:
         if String(bres.get("err", "")) == "no_hero":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done" if bool(bres.get("ok", false)) else "refused", String(bres.get("msg", "")))
+    # B-04: sell one thing from the satchel at the counter's rate.
+    if tr.has("sell"):
+        var smsg: String = (town.get("roster") as Roster).sell(uid, String(tr["sell"]))
+        if smsg == "no hero":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("refused" if smsg.find(" carries no ") >= 0 or smsg.find("can't be sold") >= 0 or smsg.begins_with("Say what") else "done", smsg)
     # B-01: a plain shelf good - bought by name into the hero's goods.
     if tr.has("goods"):
         var gmsg: String = (town.get("roster") as Roster).buy_goods(uid, String(tr["goods"]))

@@ -401,9 +401,9 @@ const NO_PATRONS := [
 ## !festival, !bestiary) returned a single static string. Now each picks from a small pool
 ## so repeat askers get slightly different phrasing. Same core info, same plain voice.
 const SATCHEL_LINES := [
-    "The counter pays two fifths of shop cost for anything you own and are not wearing.",
-    "Sell what you carry at two in five of its price. The counter takes anything but what you wear.",
-    "The satchel buys at forty of a hundred. Bring what you do not need.",
+    "The counter pays two fifths of shop cost for anything you own and are not wearing. Try !sell <item name>.",
+    "Anything you carry sells for 40% of its shop cost. Your equipped gear can't be sold - unequip first. Try !sell <item name>.",
+    "The satchel buys at 40% of shop cost. Bring what you do not need, then !sell <item name>.",
 ]
 const CARAVAN_LINES := [
     "A caravan comes up the west road with a wagon and stands at the market. It sells the town what the town is short of, buys up the surplus, and takes the road back out. A festival brings one sooner.",
@@ -758,7 +758,10 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout", "rally", "train", "shadow", "bets", "craft", "recipes":
                     out = _hub_route(verb)
         "satchel", "sell", "prices":
-                    out = _satchel_line()
+                    if verb == "sell" and rest.strip_edges() != "":
+                        out = _needs(user_id, func(): return _with_hub(roster.sell(user_id, rest)))
+                    else:
+                        out = _satchel_line()
         "caravan", "trader", "cargo":
                     out = _caravan_line()
         "festival", "feast":

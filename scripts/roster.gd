@@ -763,6 +763,63 @@ func buy_goods(user_id: String, item_name: String, n := 1) -> String:
     changed.emit(user_id)
     return "%s buys %s for %d gold.%s" % [h["name"], String(g["name"]), price, last_haggle]
 
+## B-04: !sell <what> / the hub's Sell button - the counter pays SELL_BACK (40%) of shop cost for one
+## spare accessory/cosmetic, one draught, one flask of oil or one shelf good. Worn pieces are refused.
+func sell(user_id: String, what: String) -> String:
+    var h := get_hero(user_id)
+    if h.is_empty(): return "no hero"
+    var w := what.strip_edges().to_lower().replace("'", "").replace("\u2019", "")
+    if w == "":
+        return "Say what to sell - for example: !sell Willow Bark Tea. Your Bags tab on the hub lists everything the counter will buy."
+    var rate := float(SnapshotPublisher.SELL_BACK)
+    var worn := {}
+    for slot in (h.get("acc", {}) as Dictionary):
+        worn[String(h["acc"][slot])] = true
+    for kind in (h.get("cos", {}) as Dictionary):
+        if String(kind) != "dye":
+            worn[String(h["cos"][kind])] = true
+    # spare gear (accessory / cosmetic)
+    for key in (h.get("owned", []) as Array):
+        var it := item(String(key))
+        var nm := String(it.get("name", key))
+        if nm.to_lower().replace("'", "").replace("\u2019", "") == w or String(key) == w:
+            if worn.has(String(key)):
+                return "Your equipped gear can't be sold - unequip first."
+            var v := int(floorf(float(it.get("cost", 0)) * rate))
+            (h["owned"] as Array).erase(key)
+            h["gold"] = int(h["gold"]) + v
+            changed.emit(user_id)
+            return "%s sells %s for %d gold." % [h["name"], nm, v]
+    # a draught
+    var pk := potion_key(w)
+    if pk != "" and brew_count(h, pk) > 0:
+        var pot := potion(pk) if pk != "mending" else {"name": "Mending draught", "cost": POTION_COST}
+        var pv := int(floorf(float(pot.get("cost", 0)) * rate))
+        add_brew(h, pk, -1)
+        h["gold"] = int(h["gold"]) + pv
+        changed.emit(user_id)
+        return "%s sells a %s for %d gold." % [h["name"], String(pot.get("name", pk)), pv]
+    # lamp oil
+    if (w == "oil" or w == "flask of oil" or w == "flask of lamp oil" or w == "lamp oil") and int(h.get("oil", 0)) > 0:
+        var ov := int(floorf(float(OIL_COST) * rate))
+        h["oil"] = int(h["oil"]) - 1
+        h["gold"] = int(h["gold"]) + ov
+        changed.emit(user_id)
+        return "%s sells a flask of lamp oil for %d gold." % [h["name"], ov]
+    # a plain shelf good
+    var g := goods_lookup(w)
+    if not g.is_empty():
+        var gd: Dictionary = h.get("goods", {})
+        if int(gd.get(String(g["key"]), 0)) > 0:
+            var gv := maxi(1, int(floorf(float(g["cost"]) * rate)))
+            gd[String(g["key"])] = int(gd[String(g["key"])]) - 1
+            if int(gd[String(g["key"])]) <= 0:
+                gd.erase(String(g["key"]))
+            h["gold"] = int(h["gold"]) + gv
+            changed.emit(user_id)
+            return "%s sells %s for %d gold." % [h["name"], String(g["name"]), gv]
+    return "%s carries no \"%s\" the counter will buy." % [h["name"], what.strip_edges().left(40)]
+
 func buy_oil(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"

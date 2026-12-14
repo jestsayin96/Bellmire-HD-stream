@@ -10296,6 +10296,19 @@ func _selftest_goods() -> void:
             print("[SELFTEST] GOODS ", item, " -> ", JSON.stringify(desk.decide({"id": n, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "buy", "args": {"counter": "auto", "item": item}})))
         for item2 in ["Willow Bark Tea", "Flask of Oil", "Tallow Dip", "Iron steel", "Leather armour", "Mending", "Moon Cheese"]:
             print("[SELFTEST] GOODS route ", item2, " -> ", JSON.stringify(load("res://scripts/hub_actions.gd").translate("buy", {"counter": "auto", "item": item2})))
+        roster.add_brew(h, "mending", 1)
+        h["oil"] = 1
+        var g0: int = int(h["gold"])
+        for sw in ["Oat Cake", "Mending", "Flask of Oil", "Oat Cake", "Moon Cheese", ""]:
+            n += 1
+            print("[SELFTEST] SELL ", sw, " -> ", JSON.stringify(desk.decide({"id": n, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "sell", "args": {"item": sw}})), " gold ", int(h["gold"]))
+        var accs: Dictionary = Roster.items().get("accessories", {})
+        var ak: String = String(accs.keys()[0])
+        h["owned"] = [ak]
+        h["acc"] = {"amulet": ak}
+        print("[SELFTEST] SELL worn -> ", roster.sell("5801", String(accs[ak]["name"])))
+        h["acc"] = {}
+        print("[SELFTEST] SELL spare -> ", roster.sell("5801", String(accs[ak]["name"])), " owned=", h["owned"])
         print("[SELFTEST] GOODS carried=", JSON.stringify(h.get("goods", {})), " gold=", int(h["gold"]))
         desk.free())
 

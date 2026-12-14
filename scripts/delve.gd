@@ -3055,7 +3055,9 @@ func _loot(alive: Array) -> void:
 	# clearing a floor is the unit of progress: everyone standing learns from it
 	for m in alive:
 		roster.award(String(m["uid"]), 0, floor_no * 5, 0, floor_no)
-		_grant_haul_materials(String(m["uid"]))      # FX-55: ore and timber, at content's drops.json chances
+	# FX-55b (Coordinator 05:07): ONE shared party roll a floor, 50/50 ore or timber, to the seeker who searched it -
+	# a 4-member party clearing 10 floors gets 10 drops, not 40
+	_grant_haul_materials(String(seeker["uid"]))
 
 func _haul_line() -> String:
 	var bits: Array = ["%d gold" % _gold]
@@ -3760,7 +3762,7 @@ const TEMPER_PACE := {"swagger": 0.92, "cautious": 0.85, "scared": 0.95, "confid
 func _temper(m: Dictionary) -> String:
 	return String(TEMPERS[absi(String(m["uid"]).hash()) % TEMPERS.size()])
 
-static var betray_chance := 0.08      # test hook: the selftest raises it to see one
+static var betray_chance := 0.03      # FX-16: 3% a floor (Coordinator 05:07); a test hook, the selftest raises it to see one
 var _spot_floor := -1
 var spot_reactions := 0               # tests read these
 var betrayals := 0
@@ -3794,7 +3796,7 @@ func _spot_reaction() -> void:
 	spot_reactions += 1
 	_say("%s freezes at the sight of %s." % [pick["h"]["name"], String(foe.def.get("name", "the creature"))])
 
-## a Shadow-leaning delver (morality -20 or lower) may skim the seeker's find: 8% a floor, a fifth of it, capped at 40.
+## a Shadow-leaning delver (morality -20 or lower) may skim the seeker's find: 3% a floor, a fifth of it, capped at 40.
 ## Gold only: nobody dies and nothing else changes hands.
 func _maybe_betray(alive: Array, seeker: Dictionary, found: int) -> void:
 	if alive.size() < 2 or found < 10 or town == null or not town.has_node("Morality"):

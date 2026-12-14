@@ -7480,6 +7480,8 @@ function finderOpen(r) {
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
     { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
+    { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
+    { kind: "shadow_confiscate", group: actGroup("Shadow"), label: actLabel("shadow_confiscate", "Confiscate from a mark"), args: [["target", "Your mark"]] },      // FX-36
   ];
   const STATUS_TXT = { queued: typeof ACT_STATUS.queued === "string" ? cleanName(ACT_STATUS.queued).trim().slice(0, 40) : "Waiting for the town", done: typeof ACT_STATUS.done === "string" ? cleanName(ACT_STATUS.done).trim().slice(0, 20) : "Done", refused: typeof ACT_STATUS.refused === "string" ? cleanName(ACT_STATUS.refused).trim().slice(0, 20) : "Refused", expired: typeof ACT_STATUS.expired === "string" ? cleanName(ACT_STATUS.expired).trim().slice(0, 20) : "Expired" };
   let session = null, authOn = null, desk = "unknown", pollT = 0, lastSend = 0, rows = [], busy = false;
@@ -8757,7 +8759,8 @@ function finderOpen(r) {
     const trainOn = $("train") && $("train").classList.contains("active");      // FX-31
     const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
     const retreatOn = $("retreat") && $("retreat").classList.contains("active");      // FX-35: Cancel files through the desk
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn || retreatOn;
+    const shxOn = $("shadowextras") && $("shadowextras").classList.contains("active");      // FX-36: duel / confiscate forms file through the desk
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn || retreatOn || shxOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -10725,6 +10728,19 @@ function finderOpen(r) {
   // of snapshot shadow-extras data. SHADOW_EXTRAS_TEXT from hub_shadow_extras_text.
   // All DOM through el() — no innerHTML.
   const shxRoot = $("shadowextrasBody"), shxStat = $("shadowextrasStatus");
+  // FX-36: one name box + one button that files `kind` with {target}. Enter in the box presses the button.
+  function shxTargetForm(pfx, kind, lblDef, phDef, btnDef) {
+    var form = el("form", "shx-" + pfx + "-form");
+    var lbl = el("label", "shx-lbl", (SHADOW_EXTRAS_TEXT[pfx + "_target"] || lblDef) + " ");
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.className = "shx-target"; inp.maxLength = 40; inp.autocomplete = "off";
+    inp.placeholder = SHADOW_EXTRAS_TEXT[pfx + "_target_placeholder"] || phDef;
+    inp.setAttribute("aria-label", SHADOW_EXTRAS_TEXT[pfx + "_target_placeholder"] || phDef);
+    var btn = actBtn(SHADOW_EXTRAS_TEXT[pfx + "_submit"] || btnDef, "shx-" + pfx + "-btn", kind, function() { return { target: clean(inp.value, 40).trim() }; });
+    form.addEventListener("submit", function(ev) { ev.preventDefault(); if (!btn.disabled) btn.click(); });
+    form.append(lbl, inp, btn);
+    return form;
+  }
   function paintShadowExtras() {
     if (!shxRoot) return;
     shxRoot.replaceChildren();
@@ -10781,6 +10797,8 @@ function finderOpen(r) {
     } else {
       duelSec.appendChild(el("p", "note", SHADOW_EXTRAS_TEXT.duel_empty || "No duels have been fought."));
     }
+    // FX-36: duel challenge form. The game refuses an empty name in words, which the desk status line shows.
+    if (!held) duelSec.appendChild(shxTargetForm("duel", "shadow_duel", "Challenge:", "Who to challenge", "Challenge"));
     card.appendChild(duelSec);
 
     // --- LIGHT FINGERS section ---
@@ -10793,6 +10811,15 @@ function finderOpen(r) {
     stealSec.appendChild(stealHead);
     stealSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.steal_help || "Lift a purse. A bad hand ends in the cells."));
     card.appendChild(stealSec);
+
+    // --- CONFISCATE section (FX-36) ---
+    var confSec = el("div", "shx-section");
+    var confHead = el("div", "shx-section-head");
+    confHead.appendChild(el("span", "shx-section-title", SHADOW_EXTRAS_TEXT.conf_title || "Confiscate"));
+    confSec.appendChild(confHead);
+    confSec.appendChild(el("p", "shx-help", SHADOW_EXTRAS_TEXT.conf_help || "Name your mark. The hall takes its cut."));
+    if (!held) confSec.appendChild(shxTargetForm("conf", "shadow_confiscate", "Mark:", "Mark to confiscate from", "Confiscate"));
+    card.appendChild(confSec);
 
     // --- PAID WORK section ---
     var jobsSec = el("div", "shx-section");
@@ -12022,5 +12049,7 @@ function finderOpen(r) {
   if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
   if ($("deeds")) new MutationObserver(sync).observe($("deeds"), { attributes: true, attributeFilter: ["class"] });
   if ($("bounty")) new MutationObserver(sync).observe($("bounty"), { attributes: true, attributeFilter: ["class"] });
+  if ($("shadowextras")) new MutationObserver(sync).observe($("shadowextras"), { attributes: true, attributeFilter: ["class"] });      // FX-36
+  if ($("viewershop")) new MutationObserver(sync).observe($("viewershop"), { attributes: true, attributeFilter: ["class"] });      // FX-31 follow-up: the Shops tab was polled only when another observer fired
 
 })();

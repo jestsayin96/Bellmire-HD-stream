@@ -481,6 +481,16 @@ func _vanish_raiders() -> void:
 			(r["node"] as Node).queue_free()
 	raiders.clear()
 
+## FX-26: what the Events tab may say about the raid in flight (the private timers stay private).
+## `left` is seconds until the FX-17 expiry; the host-summoned Jestiny keeps her own, longer clock.
+func current_raid_summary() -> Dictionary:
+	if not _live:
+		return {"active": false}
+	var jest := _bits_summon_active or _jestiny_present
+	var name_ := "Jestiny the Raider-Queen attacks" if jest else "Raid at the gates"
+	var left := -1 if jest else maxi(0, int(RAID_TIMER - (_clock - _raid_t0)))
+	return {"active": true, "name": name_, "phase": ("phase %d" % _jestiny_phase) if jest else "assault", "boss_name": "Jestiny" if jest else "", "left": maxi(left, 0), "raiders": raiders.size()}
+
 func raid(source := "") -> void:
 	# SV-177 e8 (11 Dec): log every call, and let a paid 'bits_summon' bypass
 	# the market-town level gate - viewers paid 1000+ bits for the host, it fires.

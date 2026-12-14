@@ -402,6 +402,7 @@ var shadow_hall: Node  # Shadow Hall extras (System 43)
 var shadow_board: Node  # Dark Guild contract board (FX-6 E), members only
 var reputation: Node  # Guild standing, Bellmire Guild / Dark Guild (FX-37)
 var gold_sinks: Node  # Per-viewer gold-spend tracker (FX-38)
+var events_pub: Node  # Town Events aggregator for the hub (FX-26)
 var _rs_linked := false
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
@@ -473,6 +474,8 @@ const FEED_TAG_MAX := 256
 # folk flee indoors (is_raid_on reads raids._live); a festival gathers them in
 # the market square. Market bustle is D20a's midday errands; the festival is new.
 var festival := false
+var festival_name := ""      # FX-26: what the running festival is called (set at start, cleared at the end)
+const FEST_NAMES := {"market": "Market Day Festival", "raid": "Victory Festival", "level": "Town Level Festival", "hero": "Hero's Feast", "gift": "Gift Festival"}
 var festival_at := Vector3.ZERO
 var _fest_t := randf_range(150.0, 260.0)
 var _fest_census_t := 5.0
@@ -762,6 +765,10 @@ func _ready() -> void:
     gold_sinks.name = "GoldSinks"
     add_child(gold_sinks)
     gold_sinks.call_deferred("setup", self)
+    events_pub = load("res://scripts/events_pub.gd").new()      # FX-26: festival, rally and raid in one list for the hub's Events tab
+    events_pub.name = "EventsPub"
+    add_child(events_pub)
+    events_pub.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -796,6 +803,8 @@ func _ready() -> void:
         call_deferred("_selftest_shop")
     if OS.get_environment("JESTS_SELFTEST").contains("repsink"):
         call_deferred("_selftest_repsink")
+    if OS.get_environment("JESTS_SELFTEST").contains("events"):
+        call_deferred("_selftest_events")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -5746,6 +5755,7 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
             return false
         # a viewer's gift lands on a festival already running: it becomes theirs
         fest_reason = "gift"
+        festival_name = String(FEST_NAMES["gift"])
         fest_buyer = buyer
         fest_who = who.duplicate()
         fest_big = true
@@ -5765,6 +5775,7 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     festival = true
     festival_at = _market_pos
     fest_reason = reason
+    festival_name = String(FEST_NAMES.get(reason, "Town Festival"))
     fest_who = who.duplicate()
     fest_buyer = buyer
     fest_big = paid
@@ -5796,6 +5807,9 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
 
 func _end_festival() -> void:
     festival = false
+    if events_pub != null:      # FX-26: tell the Events feed before the name is cleared
+        events_pub.festival_ended(festival_name)
+    festival_name = ""
     _strike_festival()
     # SV-213-E: stop festival music bed; town ambience returns.
     _music_bed_stop(3.0)
@@ -10130,6 +10144,23 @@ func _selftest_repsink() -> void:
     get_tree().create_timer(20.0, true, false, true).timeout.connect(func() -> void:
         print("[SELFTEST] REP 5201 -> ", JSON.stringify(reputation.hero_snapshot("5201")))
         print("[SELFTEST] SINKS 5201 -> ", JSON.stringify(gold_sinks.hero_snapshot("5201"))))
+
+## FX-26 verification (JESTS_SELFTEST=events + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): a festival, a rally and a raid
+## are started in turn and the aggregator's list is printed at each stage.
+func _selftest_events() -> void:
+    get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] festival start -> ", start_festival("market"))
+        print("[SELFTEST] EVENTS festival -> ", JSON.stringify(events_pub.collect())))
+    get_tree().create_timer(14.0, true, false, true).timeout.connect(func() -> void:
+        rally._begin_rally()
+        print("[SELFTEST] EVENTS +rally -> ", JSON.stringify(events_pub.collect())))
+    get_tree().create_timer(18.0, true, false, true).timeout.connect(func() -> void:
+        economy.town_level = 3      # the raid gate is level 3; a real raid, not a faked one
+        raids.raid())
+    get_tree().create_timer(24.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] EVENTS +raid -> ", JSON.stringify(events_pub.collect())))
+    get_tree().create_timer(95.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] EVENTS later -> ", JSON.stringify(events_pub.collect())))
 
 func viewer_shop_node() -> Node:
     return get_node("ViewerShop")

@@ -243,6 +243,9 @@ func build_payload() -> Dictionary:
     else:
         out["shadow_hall_members"] = 0
         out["shadow_duels_today"] = 0
+    # FX-26: festival / rally / raid in one list for the hub Events tab (top-level key, like the other town feeds)
+    if town and town.get("events_pub") != null and town.events_pub.has_method("snapshot_data"):
+        out.merge(town.events_pub.snapshot_data())
     # FX-37/38: town-wide top standing per guild and spend per category
     if town and town.get("reputation") != null and town.reputation.has_method("snapshot_data"):
         out.merge(town.reputation.snapshot_data())

@@ -134,9 +134,14 @@ func accept(user_id: String, bounty_id: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: narrate bounty acceptance
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s takes the bounty on %s." % [String(h.get("name", user_id)), String(def_dict["name"])], "bounty")
+		var _hname := String(h.get("name", user_id))
+		var _tname := String(def_dict["name"])
+		var _line := LorePool.pick("bounty_lines", "take",
+			{"name": _hname, "target": _tname},
+			"%s takes the bounty on %s." % [_hname, _tname])
+		town.chronicle_line(_line, "bounty")
 	return "Bounty accepted: %s — %s" % [def_dict["name"], def_dict["desc"]]
 
 # ── check progress ────────────────────────────────────────
@@ -193,9 +198,14 @@ func claim(user_id: String) -> String:
 	if town and town.reputation != null:
 		town.reputation.shift(user_id, "bellmire", 3)   # FX-37
 	_clear_bounty(h, user_id)
-	# FX-25 followup: narrate bounty completion
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s collects the bounty on %s (+%d gold)." % [String(h.get("name", user_id)), String(def_dict["name"]), gold], "bounty")
+		var _hname := String(h.get("name", user_id))
+		var _tname := String(def_dict["name"])
+		var _line := LorePool.pick("bounty_lines", "complete",
+			{"name": _hname, "target": _tname, "gold": gold},
+			"%s collects the bounty on %s (+%d gold)." % [_hname, _tname, gold])
+		town.chronicle_line(_line, "bounty")
 	# S300: notification_lines wiring
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "bounty_done", {"name": h.get("name", ""), "item": def_dict["name"], "gold": str(gold)})
@@ -212,9 +222,13 @@ func abandon(user_id: String) -> String:
 		return "No bounty to abandon."
 	var name := _name_for(active)
 	_clear_bounty(h, user_id)
-	# FX-25 followup: narrate bounty abandonment
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s abandons the bounty on %s." % [String(h.get("name", user_id)), name], "bounty")
+		var _hname := String(h.get("name", user_id))
+		var _line := LorePool.pick("bounty_lines", "abandon",
+			{"name": _hname, "target": name},
+			"%s abandons the bounty on %s." % [_hname, name])
+		town.chronicle_line(_line, "bounty")
 	# S300: notification_lines wiring
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "bounty_failed", {"name": h.get("name", ""), "item": name})

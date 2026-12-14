@@ -69,4 +69,8 @@ func _wager(bt: Node) -> void:
 		_placed.append(uid)
 		var nm := String(r.get_hero(uid).get("name", ""))
 		print("[BET-NPC] uid=%s name=%s option=%s amount=%dg round=%d" % [uid, nm, opt, amt, int(bt.active["id"])])
-		town.chronicle_line("%s puts %dg on \"%s\"." % [nm, amt, opt], "town", [nm])
+		# FX-40 wire: route through LorePool for variant Chronicle lines
+		var _line := LorePool.pick("bet_lines", "npc_placed",
+			{"name": nm, "amount": amt, "option": opt},
+			"%s puts %dg on \"%s\"." % [nm, amt, opt])
+		town.chronicle_line(_line, "town", [nm])

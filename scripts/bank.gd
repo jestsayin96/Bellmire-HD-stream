@@ -114,9 +114,13 @@ func _tick_interest(h: Dictionary) -> void:
 	var earned := mini(int(float(banked) * INTEREST_RATE * days), INTEREST_CAP)
 	if earned > 0:
 		h["bank"] = banked + earned
-		# FX-25 followup: narrate interest payment so viewers see the perk
+		# FX-40 wire: route through LorePool for variant Chronicle lines
 		if town and town.has_method("chronicle_line"):
-			town.chronicle_line("The bank pays %s %d gold in interest (now holds %d)." % [String(h.get("name", "a depositor")), earned, int(h["bank"])], "bank")
+			var _hname := String(h.get("name", "a depositor"))
+			var _line := LorePool.pick("bank_lines", "interest",
+				{"name": _hname, "amount": earned},
+				"The bank pays %s %d gold in interest." % [_hname, earned])
+			town.chronicle_line(_line, "bank")
 	h["bank_at"] = now
 
 

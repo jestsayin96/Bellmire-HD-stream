@@ -27695,7 +27695,14 @@
     "lost_alt3": ["Wrong side. {gold} gold gone.", "The book took your {gold} gold.", "Better luck next book. {gold} gold lost."],
     "house_alt3": ["The book gives the town {gold} gold.", "{gold} gold stays with the town."],
     "no_winner_alt3": ["{option} had no backers. The town keeps the pot.", "Nobody bet on {option}. The pot stays with the town."],
-    "timeout_alt3": ["The round ran out. Stakes are returned.", "No result. The clerk hands back your gold.", "The book lapsed. Your stake comes back."]
+    "timeout_alt3": ["The round ran out. Stakes are returned.", "No result. The clerk hands back your gold.", "The book lapsed. Your stake comes back."],
+    "npc_placed": [
+      "{name} puts {amount}g on \"{option}\".",
+      "{name} stakes {amount}g on \"{option}\".",
+      "The clerk marks {name} for {amount}g on \"{option}\".",
+      "{name} slides {amount}g across for \"{option}\".",
+      "{name} backs \"{option}\" with {amount}g."
+    ]
   },
   "_note_c361": "C-361 (4 Dec 2026, CT): the WORK_PLAN content row (hub_shadow_text, hub_viewershop_text) was stale: both were staged long ago. Every town prop has words and C-358/C-359/C-360 covered bounty, notifications, training and rally. So this took the next gap: S285 bets.gd (System 31) shipped with only bare error codes and no crier text. New top-level block bet_lines = {_note, open, placed, closing, result, payout, lost, house, no_winner, timeout, replies{...}}. Tokens {topic} {option} {amount} {gold} {total} {n} {min} {max}. Reply keys match bets.gd error codes exactly. Plain short declaratives, no invented figures, no floor count. READ BY: nothing yet. Dead until wired, on purpose (+1 dead data). Additive; no existing key touched. No new data file.",
   "retreat_lines": {
@@ -28216,6 +28223,12 @@
       "{name} tries to deposit, but the pockets ring empty.",
       "The coinkeep shakes their head — {name} has nothing to bank.",
       "{name} finds their purse already light at the vault door."
+    ],
+    "interest": [
+      "The bank pays {name} {amount} gold in interest.",
+      "{name}'s deposit earns {amount} gold in interest.",
+      "The ledger clerk credits {name} with {amount} gold in interest.",
+      "Interest day: {amount} gold to {name}."
     ]
   },
   "craft_lines": {
@@ -28396,6 +28409,30 @@
       "Day {day} — nothing left in the granary. Hunger has teeth ({streak} days).",
       "Day {day} — the storehouse rings hollow. {streak} days of hunger.",
       "Day {day} — {streak} days without grain. Faces grow sharp."
+    ]
+  },
+  "bounty_lines": {
+    "_note": "bounty.gd take/complete/abandon variants — added FX-40 wiring round 3.",
+    "take": [
+      "{name} takes the bounty on {target}.",
+      "{name} signs on for the bounty on {target}.",
+      "The bounty board loses a sheet — {name} is hunting {target}.",
+      "{name} pockets a bounty writ for {target}.",
+      "{name} takes the chase after {target}."
+    ],
+    "complete": [
+      "{name} collects the bounty on {target} (+{gold} gold).",
+      "The bounty on {target} is paid out to {name} — {gold} gold.",
+      "{name} returns from hunting {target} and claims {gold} gold.",
+      "The clerk counts out {gold} gold to {name} for {target}.",
+      "{name} marks the bounty on {target} done — {gold} gold the richer."
+    ],
+    "abandon": [
+      "{name} abandons the bounty on {target}.",
+      "{name} tears up the writ on {target} and walks away.",
+      "The bounty on {target} goes back to the board — {name} is out.",
+      "{name} gives up on {target}.",
+      "{name} drops the chase on {target}."
     ]
   }
 }

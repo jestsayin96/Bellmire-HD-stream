@@ -1356,6 +1356,24 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["training_l_potion"] = false
         row["training_l_gear"] = false
         row["training_l_party"] = false
+    # FX bug fix: Inn panel (H102) was reading h.room_tier/room_cap/room_used/
+    # room_items/room_cost but inn.gd never had a hero_snapshot. Every viewer
+    # saw "The inn has not reported in yet." permanently. inn.gd now publishes
+    # the fields paintBody's innSection expects.
+    var _inn: Node = town.get_node("Inn") if town and town.has_node("Inn") else null
+    if _inn and _inn.has_method("hero_snapshot"):
+        var _id: Dictionary = _inn.hero_snapshot(id)
+        row["room_tier"] = _id.get("room_tier", 0)
+        row["room_cap"] = _id.get("room_cap", 0)
+        row["room_used"] = _id.get("room_used", 0)
+        row["room_items"] = _id.get("room_items", [])
+        row["room_cost"] = _id.get("room_cost", 0)
+    else:
+        row["room_tier"] = 0
+        row["room_cap"] = 0
+        row["room_used"] = 0
+        row["room_items"] = []
+        row["room_cost"] = 0
     var m: Dictionary = _mem.get(id, {})
     if String(m.get("seen", "")) != "":
         row["last_seen"] = String(m["seen"])

@@ -162,3 +162,43 @@ func take_item(user_id: String, item: String, amount: int) -> String:
 		r.changed.emit(user_id)
 	return "%s takes %d %s from the room. Pack: %d %s, room: %d / %d." \
 		% [h["name"], qty, item, int(h[item]), item, _used(h), _capacity(h)]
+
+# ---------------------------------------------------------------- snapshot
+
+## Hub paintBody's innSection() reads:
+##   h.room_tier         — int 0-4 (null means unpublished; 0 means no room)
+##   h.room_cap          — int, max storage slots
+##   h.room_used         — int, current usage
+##   h.room_items        — array of item-name strings held in the room
+##   h.room_cost         — int, cost to upgrade one tier
+## Without this emit the Inn panel always showed "unpublished".
+func hero_snapshot(user_id: String) -> Dictionary:
+	var h := _hero(user_id)
+	if h.is_empty():
+		return {}
+	var tier := _tier_of(h)
+	var cap := _capacity(h)
+	var used := _used(h)
+	# Build room_items as a flat list: one entry per stored unit of each STORABLE.
+	var items: Array = []
+	for storable in STORABLE:
+		var count := int(h.get("room_" + storable, 0))
+		for _i in count:
+			items.append(String(storable))
+	# Upgrade cost: delta between next tier and current tier, or 0 at top.
+	var upgrade_cost := 0
+	if tier > 0 and tier < TIER_NAMES.size() - 1:
+		var next_tier_name := TIER_NAMES[tier + 1]
+		var full_cost := int(TIERS[next_tier_name]["cost"])
+		var current_cost := int(TIERS[TIER_NAMES[tier]]["cost"])
+		upgrade_cost = full_cost - current_cost
+	elif tier == 0:
+		# From no-room to bunk is the full bunk cost.
+		upgrade_cost = int(TIERS["bunk"]["cost"])
+	return {
+		"room_tier": tier,
+		"room_cap": cap,
+		"room_used": used,
+		"room_items": items,
+		"room_cost": upgrade_cost,
+	}

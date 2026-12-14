@@ -1923,7 +1923,7 @@
         ]
       },
       "howdice": {
-        "reply": "The Dice tab is a 2d6 table. Stake 5+ gold and throw; 9 or higher pays your stake back doubled, anything less the house keeps. !dice <gold> from chat does the same.",
+        "reply": "The Dice tab is a 2d6 table. Stake 5-100 gold and throw; 8 or more pays your stake back doubled, anything less the house keeps. !dice <gold> from chat does the same.",
         "phrases": [
           "how+dice",
           "what+is+dice",

@@ -1800,7 +1800,7 @@
         ]
       },
       "howshadow": {
-        "reply": "The Shadow Hall (Dark Guild) is for heroes who have gone shady. Right now viewers can't opt in: morality drops with shady deeds, and the hall opens its door to NPCs on its own. Viewer join is coming in a next patch.",
+        "reply": "The Shadow Hall (Dark Guild) is for heroes who have gone shady. Do shady deeds and your morality drops. Once you're in the shady band, type !shadow join to slip inside. !shadow leave walks you back out.",
         "phrases": [
           "how+join+shadow",
           "how+join+dark+guild",

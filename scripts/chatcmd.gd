@@ -759,8 +759,9 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "help":     out = help_line(arg)
         "hub", "site", "guildhall":
                     out = _hub()
-        "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout", "rally", "train", "shadow", "bets", "craft", "recipes":
+        "bank", "room", "store", "take", "upgrade", "checkin", "errand", "daily", "scout", "rally", "train", "bets", "craft", "recipes":
                     out = _hub_route(verb)
+        "shadow":   out = _shadow_verb(user_id, arg)
         "satchel", "sell", "prices":
                     if verb == "sell" and rest.strip_edges() != "":
                         out = _needs(user_id, func(): return _with_hub(roster.sell(user_id, rest)))
@@ -1476,6 +1477,33 @@ const HUB_ROUTE := {
 func _hub_route(verb: String) -> String:
     var body := String(HUB_ROUTE.get(verb, ""))
     return "" if body == "" else _with_hub(body)
+
+## Shadow Hall entry/leave for viewers. Mirrors shadow_hall.gd's own guards so a chat
+## line and the hub's (future) buttons give the same answer. Bare `!shadow` and any
+## unknown sub fall back to the generic hub pointer.
+func _shadow_verb(user_id: String, sub: String) -> String:
+    var t_obj: Variant = town_of.call() if town_of.is_valid() else null
+    if t_obj == null or not (t_obj is Node):
+        return _hub_route("shadow")
+    var t: Node = t_obj
+    var m = t.get("morality")
+    if m == null or not is_instance_valid(m):
+        return _hub_route("shadow")
+    if roster.get_hero(user_id).is_empty():
+        return "You have no hero yet. !enlist first."
+    match sub:
+        "join":
+            if m.is_shadow_member(user_id):
+                return "You are already in the Shadow Hall."
+            if not m.shadow_eligible(user_id):
+                return "The Hall opens only to shady hands. Your morality is too clean for it."
+            return "You slip inside. Welcome to the Shadow Hall." if bool(m.shadow_join(user_id)) else "The door stays shut."
+        "leave":
+            if not m.is_shadow_member(user_id):
+                return "You are not in the Shadow Hall."
+            return "You step back out." if bool(m.shadow_leave(user_id)) else "You cannot leave right now."
+        _:
+            return _hub_route("shadow")
 
 ## a short pointer onto the end of an answer, or nothing if no URL is set
 static func _hub_tail() -> String:

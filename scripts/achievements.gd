@@ -101,6 +101,12 @@ func award(user_id: String, deed_id: String) -> bool:
 	d[deed_id] = Time.get_unix_time_from_system()
 	# auto-record for recent-deeds snapshot
 	_push_recent(h, deed_id)
+	# FX-49: narrate the deed earn to the Chronicle (was silent, viewers
+	# earned titles with no feedback). Pool: deed_lines.earned.
+	if town and town.has_method("chronicle_line"):
+		var deed_name := String(DEEDS[_by_id[deed_id]].get("name", deed_id))
+		var hero_name := String(h.get("name", "Someone"))
+		town.chronicle_line("%s earns the title: %s." % [hero_name, deed_name], "town", [hero_name])
 	var r := _roster()
 	if r: r.changed.emit(user_id)
 	return true

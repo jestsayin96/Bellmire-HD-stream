@@ -28195,5 +28195,157 @@
   "_note_c388": "C-388: dye_flavour._alt extended by 30 swatch lines (hoarfrost through crierred, same keys as dye_flavour, plain voice, no figures, no floor count); shadow_extras_lines _alt4 banks added for duel challenge/win/lose, confiscate ok/caught and jobs smuggling/sabotage/extortion/forgery (3 lines each, same tokens as base pools). READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose.",
-  "_note_c392": "C-392: craft_levels levels_alt4 (10 ranks, same names as levels) and retreat_lines replies_alt (same 10 case keys and tokens as replies). Plain voice. No figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose."
+  "_note_c392": "C-392: craft_levels levels_alt4 (10 ranks, same names as levels) and retreat_lines replies_alt (same 10 case keys and tokens as replies). Plain voice. No figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose.",
+  "bank_lines": {
+    "_note": "bank.gd deposit/withdraw/bankrupt variants — added FX-40",
+    "deposit": [
+      "{name} drops {amount}g into the bank vault.",
+      "{name} salts away {amount}g with the coinkeep.",
+      "The ledger clerk marks {amount}g to {name}'s account.",
+      "{name} trusts {amount}g to the banker's lockbox.",
+      "{name} tucks {amount}g safe before the next delve."
+    ],
+    "withdraw": [
+      "{name} draws {amount}g from the vault.",
+      "{name} pulls {amount}g back out of their account.",
+      "The coinkeep counts out {amount}g for {name}.",
+      "{name} takes {amount}g back from the lockbox.",
+      "{name} walks out of the bank with {amount}g in hand."
+    ],
+    "bankrupt": [
+      "{name} tries to deposit, but the pockets ring empty.",
+      "The coinkeep shakes their head — {name} has nothing to bank.",
+      "{name} finds their purse already light at the vault door."
+    ]
+  },
+  "craft_lines": {
+    "_note": "crafting.gd start/complete/rare variants — added FX-40",
+    "start": [
+      "{name} fires the smithy and begins work on {item}.",
+      "{name} takes hammer to the anvil — {item} in the making.",
+      "The bellows breathe for {name}'s next {item}.",
+      "{name} lays out the pieces for {item}.",
+      "{name} sets to the forge for {item}."
+    ],
+    "complete": [
+      "{name} pulls {item} from the forge.",
+      "{name}'s hammer stills — {item} is finished.",
+      "The forge cools. {name} lifts {item} clear.",
+      "{name} sets down the tools: {item} done.",
+      "The smithy yields {item} to {name}'s hands."
+    ],
+    "rare": [
+      "{name}'s {item} rings true — a rare one, this.",
+      "The forge did better than usual — {name}'s {item} shines.",
+      "A rare pull at the anvil: {name} crafts a fine {item}.",
+      "{name}'s hammer-work pays off — {item} comes out exceptional."
+    ]
+  },
+  "scout_lines": {
+    "_note": "scout.gd report/empty/danger variants — added FX-40",
+    "report": [
+      "{name} returns from scouting the next floor.",
+      "{name} comes back with word of what's below.",
+      "The scout {name} reports in from the forward chambers.",
+      "{name} ghosts back from the deep and brings news.",
+      "{name} finishes the scout and shares the layout."
+    ],
+    "empty": [
+      "{name} scouts ahead — the chambers lie quiet.",
+      "{name} finds nothing stirring on the next floor.",
+      "The scout comes back empty: {name} saw no trouble.",
+      "{name} reports the way ahead is clear."
+    ],
+    "danger": [
+      "{name}'s scout brings warning — a miniboss stirs below.",
+      "{name} comes back pale: something big waits on the next floor.",
+      "The scout spots trouble — {name} warns the party.",
+      "{name}'s report is grim. The way forward is not quiet."
+    ]
+  },
+  "train_lines": {
+    "_note": "training.gd begin/done/tier_up variants — added FX-40",
+    "begin": [
+      "{name} begins a training session at the yard.",
+      "The drillmaster sets {name} to work.",
+      "{name} steps into the training circle.",
+      "{name} takes up the practice weapon.",
+      "The trainer squares off with {name}."
+    ],
+    "done": [
+      "{name} finishes the training session, breathing hard.",
+      "The drillmaster nods — {name}'s session is done.",
+      "{name} wipes sweat and leaves the yard.",
+      "{name} racks the practice gear, session over.",
+      "The training ends. {name} is sharper for it."
+    ],
+    "tier_up": [
+      "{name}'s {stat} has sharpened from the training.",
+      "The drillmaster marks {name}'s progress — {stat} is up.",
+      "{name} crosses a training tier: {stat} climbs.",
+      "{name} feels the gain: {stat} grows stronger."
+    ]
+  },
+  "fish_lines": {
+    "_note": "fishing variants — added FX-40 (angler.gd already narrates catches; these are optional extra variety)",
+    "catch": [
+      "{name} pulls in a {item}.",
+      "{name}'s line jerks — a {item} on the hook.",
+      "{name} lands a {item} from the shallows.",
+      "The fishmonger will want to see {name}'s {item}.",
+      "{name} nets a {item}."
+    ],
+    "rare": [
+      "{name} pulls in something rare: a {item}.",
+      "A rare catch for {name} — the {item} is uncommon in these waters.",
+      "{name}'s line goes taut — a {item}, not often seen.",
+      "{name} hauls up a prize: a {item}."
+    ],
+    "nothing": [
+      "{name} sits with the rod. Nothing bites.",
+      "The water stays quiet for {name}.",
+      "{name} reels in slack line — no catch this time.",
+      "Nothing for {name} at the water's edge."
+    ],
+    "snag": [
+      "{name}'s line snags on something below.",
+      "{name} loses a hook to the deep.",
+      "The line breaks — {name} curses the depths.",
+      "{name}'s rod bends to a snag, then springs back empty."
+    ]
+  },
+  "growth_lines": {
+    "_note": "growth.gd per-stat tier-up variants — added FX-40",
+    "tier_up": [
+      "{name}'s {stat} crosses a new tier.",
+      "{name} grows stronger — {stat} tiers up.",
+      "The whetstone of experience: {name}'s {stat} climbs a step.",
+      "{name} feels it settle in — {stat} is sharper.",
+      "A new tier of {stat} for {name}."
+    ]
+  },
+  "deed_lines": {
+    "_note": "achievements.gd award variants — added FX-49",
+    "earned": [
+      "{name} earns the title: {deed}.",
+      "The chronicler marks a new deed for {name}: {deed}.",
+      "{name} is henceforth known as a {deed}.",
+      "{name} stakes their claim to {deed}.",
+      "A new title for {name}: {deed}."
+    ]
+  },
+  "season_lines": {
+    "_note": "season.gd prestige + tier_up variants — added FX-49",
+    "prestige": [
+      "{name} ascends — prestige {n} begins.",
+      "A new season for {name}: prestige {n}.",
+      "{name} crosses into prestige {n}.",
+      "The chronicler opens a fresh page for {name}: prestige {n}."
+    ],
+    "tier_up": [
+      "{name} reaches the {tier} tier this season.",
+      "{name}'s season climbs to {tier}.",
+      "The season carries {name} to the {tier} tier."
+    ]
+  }
 }

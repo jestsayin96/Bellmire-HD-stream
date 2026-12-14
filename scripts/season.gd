@@ -73,11 +73,21 @@ func _ensure_current(h: Dictionary) -> void:
 	if hn == sn:
 		return
 	var old_xp: int = int(h.get("season_xp", 0))
+	var tier_before: String = prestige_tier(int(h.get("prestige", 0)))
 	if old_xp > 0:
 		var earned: int = maxi(old_xp / DIVISOR, 1)
-		h["prestige"] = int(h.get("prestige", 0)) + earned
+		var new_prestige: int = int(h.get("prestige", 0)) + earned
+		h["prestige"] = new_prestige
 		if old_xp > int(h.get("season_best_xp", 0)):
 			h["season_best_xp"] = old_xp
+		# FX-49: narrate prestige milestone + any tier crossing (was silent).
+		# Pool: season_lines.prestige, season_lines.tier_up.
+		if town and town.has_method("chronicle_line"):
+			var hero_name := String(h.get("name", "Someone"))
+			town.chronicle_line("%s ascends — prestige %d begins." % [hero_name, new_prestige], "town", [hero_name])
+			var tier_after: String = prestige_tier(new_prestige)
+			if tier_after != tier_before:
+				town.chronicle_line("%s reaches the %s tier this season." % [hero_name, tier_after], "town", [hero_name])
 	h["season_xp"] = 0
 	h["season_num"] = sn
 

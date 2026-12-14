@@ -11870,6 +11870,12 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintBets(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintViewershop(); } catch (e) { /* never break the page */ } });
+  // FX-27: the per-hero tabs repaint when the snapshot lands, not only when sign-in finishes
+  document.addEventListener("hub:snapshot", function() { try { paintBank(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintNotices(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintDeeds(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintStarter(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

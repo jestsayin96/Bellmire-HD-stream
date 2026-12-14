@@ -82,6 +82,7 @@ var enabled := false
 var url := ""
 var _key := ""
 var _hb_bytes := 0
+var dry := false                    # FX-19: test runs - build the payload, publish locally, send nothing
 var _commands: Dictionary = {}
 var _t := FIRST
 var _busy := false
@@ -1376,6 +1377,9 @@ func publish() -> bool:
         "Prefer: resolution=merge-duplicates,return=minimal",
         "User-Agent: " + USER_AGENT,
     ])
+    if dry:
+        _on_done(HTTPRequest.RESULT_SUCCESS, 200, PackedStringArray(), PackedByteArray())
+        return true
     var err := _http.request(url + TABLE_PATH, hd, HTTPClient.METHOD_POST, body)
     if err != OK:
         failed += 1
@@ -1391,9 +1395,9 @@ func _on_done(result: int, code: int, _headers: PackedStringArray, body: PackedB
         sent += 1
         last_note = "ok"
         if sent == 1:
-            print("SNAPSHOT: first publish ok (%d, %d bytes)" % [code, last_bytes])
+            print("SNAPSHOT: first publish ok (%d, %d bytes)%s" % [code, last_bytes, " [DRY-RUN: not sent]" if dry else ""])
         elif sent % 10 == 0:                        # FX-19 J: a heartbeat every 10th publish, with the size delta
-            print("SNAPSHOT: publish #%d ok (%d, %d bytes, delta %+d)" % [sent, code, last_bytes, last_bytes - _hb_bytes])
+            print("SNAPSHOT: publish #%d ok (%d, %d bytes, delta %+d)%s" % [sent, code, last_bytes, last_bytes - _hb_bytes, " [DRY-RUN: not sent]" if dry else ""])
             _hb_bytes = last_bytes
         if sent == 1:
             _hb_bytes = last_bytes
@@ -1407,6 +1411,26 @@ func _on_done(result: int, code: int, _headers: PackedStringArray, body: PackedB
         else:
             _note("fail%d" % code, "SNAPSHOT: publish failed - " + last_note)
     published.emit(code)
+
+## FX-19 F: audit row for a channel-point reclaim (service key, so RLS does not apply). Fire and forget.
+func post_reclaim_audit(viewer_id: String, bag_ref: String, ok: bool, cost: int) -> void:
+    if not enabled or _key == "":
+        print("[RECLAIM-AUDIT] snapshot publisher off - row not written")
+        return
+    var row := {"viewer_id": viewer_id, "bag_id": null, "bag_ref": (bag_ref if bag_ref != "" else null),
+            "status": "completed" if ok else "refunded", "channel_points_cost": cost}
+    var h := HTTPRequest.new()
+    h.use_threads = true
+    h.timeout = TIMEOUT
+    add_child(h)
+    h.request_completed.connect(func(result: int, code: int, _hd: PackedStringArray, body: PackedByteArray) -> void:
+        print("[RECLAIM-AUDIT] status=", row["status"], " bag_ref=", row["bag_ref"], " http=", code, " ", body.get_string_from_utf8().left(120))
+        h.queue_free())
+    var hd := PackedStringArray(["apikey: " + _key, "Authorization: Bearer " + _key,
+            "Content-Type: application/json", "Prefer: return=minimal", "User-Agent: " + USER_AGENT])
+    var err := h.request(url + "/rest/v1/reclaim_requests", hd, HTTPClient.METHOD_POST, JSON.stringify(row))
+    if err != OK:
+        print("[RECLAIM-AUDIT] request did not start (", err, ")")
 
 ## a warning printed once per kind, so a dead network does not flood the log
 func _note(kind: String, text: String) -> void:

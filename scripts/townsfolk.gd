@@ -839,11 +839,11 @@ func _maybe_errand() -> bool:
 			_mkt_done = true
 		else:
 			_tav_done = true
-		if _routine_logged < 60:
+		if _routine_logged < 900:
 			_routine_logged += 1
 			print("[ROUTINE] picked=stay role=%s pool=%s sched=%s" % [role, ",".join(PackedStringArray(pool)), dest_key])
 		return false
-	if _routine_logged < 60:
+	if _routine_logged < 900:
 		_routine_logged += 1
 		print("[ROUTINE] picked=%s role=%s pool=%s sched=%s" % [picked, role, ",".join(PackedStringArray(pool)), dest_key])
 	var centre: Vector3

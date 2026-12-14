@@ -195,18 +195,21 @@ static func _tunic_shader() -> Shader:
     if _tunic_sh == null:
         _tunic_sh = Shader.new()
         _tunic_sh.code = """shader_type spatial;
-uniform vec3 top;
-uniform vec3 bottom;
-uniform vec3 belt;
+uniform vec4 top : source_color;
+uniform vec4 bottom : source_color;
+uniform vec4 belt : source_color;
+uniform vec4 skin : source_color;
+uniform vec4 hat : source_color;
 uniform float y0;
 uniform float hh;
 varying float ny;
 void vertex() { ny = (VERTEX.y - y0) / hh; }
 void fragment() {
-    vec3 c = top;
-    if (ny < 0.46) { c = bottom; }
-    if (ny > 0.42 && ny < 0.50) { c = belt; }
-    if (ny > 0.93) { c = top * 0.8; }
+    vec3 c = top.rgb;
+    if (ny < 0.40) { c = bottom.rgb; }
+    if (ny >= 0.40 && ny < 0.46) { c = belt.rgb; }
+    if (ny >= 0.60) { c = skin.rgb; }
+    if (ny >= 0.77) { c = hat.rgb; }
     ALBEDO = c;
     ROUGHNESS = 0.85;
 }"""
@@ -490,11 +493,15 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         var _pants := [Color(0.27, 0.20, 0.13), Color(0.24, 0.25, 0.27), Color(0.20, 0.23, 0.16), Color(0.33, 0.27, 0.20)]
                         var _belts := [Color(0.80, 0.66, 0.30), Color(0.72, 0.72, 0.68), Color(0.55, 0.14, 0.12), Color(0.85, 0.80, 0.62)]
                         var _hid := int(root.get_instance_id())
-                        _sm.set_shader_parameter("top", Vector3(_fb_tint.r, _fb_tint.g, _fb_tint.b))
+                        _sm.set_shader_parameter("top", _fb_tint)
                         var _pc: Color = _pants[(_hid / 7) % _pants.size()]
                         var _bc: Color = _belts[(_hid / 3) % _belts.size()]
-                        _sm.set_shader_parameter("bottom", Vector3(_pc.r, _pc.g, _pc.b))
-                        _sm.set_shader_parameter("belt", Vector3(_bc.r, _bc.g, _bc.b))
+                        _sm.set_shader_parameter("bottom", _pc)
+                        _sm.set_shader_parameter("belt", _bc)
+                        var _skins := [Color(0.80, 0.62, 0.48), Color(0.66, 0.48, 0.34), Color(0.88, 0.72, 0.58), Color(0.50, 0.34, 0.24)]
+                        var _hats := [Color(0.20, 0.14, 0.10), Color(0.30, 0.20, 0.12), Color(0.16, 0.18, 0.20), Color(0.42, 0.30, 0.16), Color(0.45, 0.42, 0.38)]
+                        _sm.set_shader_parameter("skin", _skins[(_hid / 11) % _skins.size()])
+                        _sm.set_shader_parameter("hat", _hats[(_hid / 5) % _hats.size()])
                         _sm.set_shader_parameter("y0", _bb.position.y)
                         _sm.set_shader_parameter("hh", maxf(_bb.size.y, 0.01))
                         mi.set_surface_override_material(i, _sm)

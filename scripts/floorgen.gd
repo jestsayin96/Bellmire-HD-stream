@@ -258,6 +258,14 @@ const CLUSTERS := {
 # square dungeon grid without needing to line up with anything.
 const HEXGL := "res://addons/hexkit/Assets/gltf/"
 
+static var _put_worst_us := 0
+static var _put_worst_what := ""
+static func _note_put(what: String, asset: String, t0: int) -> void:
+    var d := Time.get_ticks_usec() - t0
+    if d > _put_worst_us:
+        _put_worst_us = d
+        _put_worst_what = what + ":" + asset
+
 static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
                  sc := 1.0, tint := Color(1, 1, 1)) -> Node3D:
     var path := ""
@@ -274,9 +282,12 @@ static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
     if not ResourceLoader.exists(path):
         push_warning("floorgen: no asset " + asset)
         return null
+    var _p0 := Time.get_ticks_usec()
     var ps: PackedScene = load(path)
     if ps == null:
         return null
+    _note_put("load", asset, _p0)
+    _p0 = Time.get_ticks_usec()
     var n: Node3D = ps.instantiate()
     n.position = pos
     n.rotation = Vector3(0, deg_to_rad(rz), 0)
@@ -286,6 +297,8 @@ static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
     var k: float = sc * (2.5 if asset.begins_with("hex:") else 1.0)
     n.scale = Vector3(k, k, k)
     parent.add_child(n)
+    _note_put("inst", asset, _p0)
+    _p0 = Time.get_ticks_usec()
     # L25: what this piece is, for the placement rules and the overlap probe
     n.set_meta("fg_kind", _tag)
     n.set_meta("fg_grp", _grp)
@@ -307,6 +320,8 @@ static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
         _boxes.append(bx)
     elif _tag in SOLID_KINDS:
         _boxes.append(_box_of(n, asset))
+    _note_put("fit", asset, _p0)
+    _p0 = Time.get_ticks_usec()
     # Tint is what turns one kit into many worlds - the same trick that made
     # five creature strains out of eight models.
     # L28a: dungeon-kit pieces get the shared kit surface (tint included); the hex kit keeps
@@ -316,6 +331,7 @@ static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
             Rig.tint(n, tint)
     else:
         _skin(n, asset, tint)
+    _note_put("skin", asset, _p0)
     return n
 
 ## ---------------------------------------------------------------- L28a: the kit surface
@@ -703,6 +719,17 @@ static func _free_at(at: Vector3, r: float) -> bool:
     return true
 
 ## L25: a cluster is placed only if its first (anchor) piece fits; the rest go where they fit
+## FX-19 D: a cluster is 2-8 props, each a load() + instantiate + overlap probe with up to 6 retries; one cluster
+## measured 108-127 ms in a single slice. Yield between put attempts once the 10 ms slice is spent.
+static func _yield_if_due(parent: Node3D, tag: String) -> void:
+    if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 8000:
+        var _sl := Time.get_ticks_usec() - _bt0
+        if _sl > _slice_max_us:
+            _slice_max_us = _sl
+            _slice_tag = tag
+        await parent.get_tree().process_frame
+        _bt0 = Time.get_ticks_usec()
+
 static func _cluster(root: Node3D, key: String, at: Vector3, facing: float) -> bool:
     if not CLUSTERS.has(key):
         return false
@@ -718,6 +745,9 @@ static func _cluster(root: Node3D, key: String, at: Vector3, facing: float) -> b
             for mir in ([1.0] if first else [1.0, -1.0]):
                 var dx: float = float(item[1]) * f * mir
                 var dz: float = float(item[2]) * f
+                await _yield_if_due(root, "cluster_put")
+                if not is_instance_valid(root):
+                    return false
                 got = _put(root, String(item[0]),
                      at + Vector3(dx * c - dz * s, 0, dx * s + dz * c),
                      facing + float(item[3]) * mir, float(item[4]))
@@ -1054,10 +1084,16 @@ static func _bag_for(block: int) -> Array:
 
 # Builds one floor under `parent` at `origin`. Returns entry / exit / spawn points.
 static var _bt0 := 0
+static var _slice_max_us := 0
+static var _slice_tag := ""
 
 static func build(parent: Node3D, floor_no: int, origin: Vector3,
                   party_size: int = 4) -> Dictionary:
     _bt0 = Time.get_ticks_usec()
+    _slice_max_us = 0
+    _slice_tag = ""
+    _put_worst_us = 0
+    _put_worst_what = ""
     var boss: bool = Bestiary.is_boss_floor(floor_no)
     var rng := RandomNumberGenerator.new()
     rng.seed = hash("floor:%d" % floor_no)
@@ -1168,6 +1204,10 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var layout := rng.randi() % 3
     for c: Vector2i in cells:
         if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            var _sl := Time.get_ticks_usec() - _bt0    # FX-19 D: slice length at the yield (budget 10 ms + one iteration)
+            if _sl > _slice_max_us:
+                _slice_max_us = _sl
+                _slice_tag = "floor"
             await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
             _bt0 = Time.get_ticks_usec()
             if not is_instance_valid(parent):
@@ -1229,6 +1269,10 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     _tag = "wall"
     for c: Vector2i in cells:
         if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            var _sl := Time.get_ticks_usec() - _bt0    # FX-19 D: slice length at the yield (budget 10 ms + one iteration)
+            if _sl > _slice_max_us:
+                _slice_max_us = _sl
+                _slice_tag = "wall"
             await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
             _bt0 = Time.get_ticks_usec()
             if not is_instance_valid(parent):
@@ -1318,8 +1362,14 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var lit: Color = T["light"]
     var LK := look(theme_key)
     var flames: Array = []          # L28c: every flame on the floor (floor-local), for the embers
+    await _yield_if_due(parent, "torch")
+    if not is_instance_valid(parent):
+        return {}
     _tag = "torch"
     for t in torch_spots:
+        await _yield_if_due(parent, "torch_i")
+        if not is_instance_valid(parent):
+            return {}
         _put(root, "torch_mounted", Vector3(t.x, t.y, t.z))
         var l := OmniLight3D.new()
         l.light_color = lit
@@ -1356,6 +1406,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var nx: int = clampi(int(half_w / 11.0) + 1, 1, 3)
     var nz: int = clampi(int(half_h / 11.0) + 1, 1, 3)
     for gx in range(nx):
+        await _yield_if_due(parent, "fill_gx")
+        if not is_instance_valid(parent):
+            return {}
         for gz in range(nz):
             var fx: float = 0.0 if nx == 1 else lerpf(-half_w * 0.55, half_w * 0.55,
                                                       float(gx) / float(nx - 1))
@@ -1381,6 +1434,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     bounce.omni_attenuation = 1.0
     bounce.shadow_enabled = false
     root.add_child(bounce)
+    await _yield_if_due(parent, "key")
+    if not is_instance_valid(parent):
+        return {}
     # L28c: the KEY. One shadowed spot from under the lid, raking across the lamp-stand's room
     # from a corner so walls, pillars and furniture throw long shadows over the fighting floor -
     # the one light on a floor that casts them (torches and fills stay unshadowed for cost).
@@ -1404,6 +1460,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     if kit_look:
         _motes(root, String(look(theme_key).get("motes", "dust")), half_w, half_h)
 
+    await _yield_if_due(parent, "struct")
+    if not is_instance_valid(parent):
+        return {}
     # ---- interior structure. "pillared" earns a full colonnade; the others
     # get something lighter so they don't fight the room's own shape.
     # PILLARS BELONG IN ROOMS, NEVER IN A CORRIDOR. A pillar dropped in a
@@ -1430,6 +1489,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
             _put(root, "column" if rng.randf() < 0.5 else "pillar",
                  cell_pos.call(c.x, c.y))
 
+    await _yield_if_due(parent, "lava")
+    if not is_instance_valid(parent):
+        return {}
     # ---- lava pools, for biomes that declare them
     # A pool REPLACES its floor tile and sits below floor level, so it reads
     # as a hole with something molten in it rather than a glowing rug. The
@@ -1461,6 +1523,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
                 for k in 3:      # embers lift off the molten face too (same shared emitter)
                     flames.append(at + Vector3(rng.randf_range(-1.2, 1.2), -0.3, rng.randf_range(-1.2, 1.2)))
 
+    await _yield_if_due(parent, "lamp")
+    if not is_instance_valid(parent):
+        return {}
     # ---- THE LAMP-STAND, dead centre of every floor.
     #
     # The RTS idea (a Xel'Naga tower: one central thing that PULLS the whole
@@ -1476,7 +1541,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     # curve. It sits in the middle because that is where a party has to fight
     # its way to, not somewhere safe.
     var lamp: Vector3 = cell_pos.call(lamp_cell.x, lamp_cell.y)
-    _cluster(root, "lampstand", lamp, float(rng.randi() % 4) * 90.0)
+    await _cluster(root, "lampstand", lamp, float(rng.randi() % 4) * 90.0)
 
     # ---- entry and exit must be cells that EXIST. On an L-room or a cross the
     # old fixed coordinates landed in empty space outside the floor.
@@ -1488,6 +1553,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     # 3 m deep, 3.8 m up, under the 4 m wall top), its high end flush on the INNER face of the
     # wall it backs onto (walls reach 0.5 m into the cell), its foot on the floor of the room.
     # The entry is the most southerly cell (a wall on its +z side), the exit the most northerly.
+    await _yield_if_due(parent, "stairs")
+    if not is_instance_valid(parent):
+        return {}
     _tag = "stairs"
     var wall_face := G * 0.5 - WALL_IN
     _put(root, STAIRS, entry + Vector3(0, 0, wall_face), 180.0, STAIRS_K)
@@ -1509,6 +1577,15 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
         var j := rng.randi_range(0, i)
         var tmp = edge_cells[i]; edge_cells[i] = edge_cells[j]; edge_cells[j] = tmp
     var cl: Array = T["clusters"]
+    # FX-19 D: start the cluster assets loading on worker threads now, so load() inside the slice finds them ready
+    for ck in cl:
+        for it: Array in (CLUSTERS.get(String(ck), []) as Array):
+            var a := String(it[0])
+            var ap := GL + a + ".gltf.glb"
+            if not ResourceLoader.exists(ap):
+                ap = GL + a + ".glb"
+            if ResourceLoader.exists(ap):
+                ResourceLoader.load_threaded_request(ap)
     # Scale the dressing to the ROOM, not a flat 4-6. A fixed count left a big
     # hall with a handful of props lost in it, which is what made the floors
     # look untried however good the individual clusters were.
@@ -1517,6 +1594,10 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var placed := 0
     for i in range(edge_cells.size()):
         if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            var _sl := Time.get_ticks_usec() - _bt0    # FX-19 D: slice length at the yield (budget 10 ms + one iteration)
+            if _sl > _slice_max_us:
+                _slice_max_us = _sl
+                _slice_tag = "cluster"
             await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
             _bt0 = Time.get_ticks_usec()
             if not is_instance_valid(parent):
@@ -1543,7 +1624,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
         var done := false
         for nudge in [0.0, 0.6, 1.2]:
             for turn in [0.0, 90.0, -90.0]:
-                if _cluster(root, key, at - pull * nudge, facing + turn):
+                if await _cluster(root, key, at - pull * nudge, facing + turn):
                     done = true
                     break
             if done:
@@ -1558,6 +1639,10 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var inner := []
     for c: Vector2i in cells:
         if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
+            var _sl := Time.get_ticks_usec() - _bt0    # FX-19 D: slice length at the yield (budget 10 ms + one iteration)
+            if _sl > _slice_max_us:
+                _slice_max_us = _sl
+                _slice_tag = "scatter"
             await parent.get_tree().process_frame    # FX-17 / FX-13 B: <=10 ms of floor build per frame
             _bt0 = Time.get_ticks_usec()
             if not is_instance_valid(parent):
@@ -1593,7 +1678,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
         _put(root, String(bn[rng.randi() % bn.size()]),
              exit_p + Vector3(float(sx) * G, 0, -G * 0.45))
     if boss:
-        _cluster(root, "hoard", exit_p + Vector3(0, 0, G * 1.2), 0.0)
+        await _cluster(root, "hoard", exit_p + Vector3(0, 0, G * 1.2), 0.0)
 
     # ---- what is actually IN the hidden chambers
     # A hidden room with nothing in it is just a wrong turn. Each one gets a
@@ -1601,7 +1686,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     # explore the plan rather than walk the shortest line to the stairs.
     for hr: Rect2i in hidden_rooms:
         var c: Vector2i = hr.get_center()
-        _cluster(root, "hoard" if rng.randf() < 0.5 else "strongbox",
+        await _cluster(root, "hoard" if rng.randf() < 0.5 else "strongbox",
                  cell_pos.call(c.x, c.y), float(rng.randi() % 4) * 90.0)
 
     # ---- monsters wait in cells that exist, away from where the party enters

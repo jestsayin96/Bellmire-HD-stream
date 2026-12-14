@@ -73,6 +73,8 @@ var disasters_survived := 0
 ## scales the sun arc, the day counter, and all DIS_*_DAYS cooldowns together,
 ## so disasters stay at the SAME in-game cadence they were tuned for.
 const DAY_SECONDS := 1200.0
+## FX-19 verification only: JESTS_CLOCK_SPEED=N runs the day clock N x faster (default 1.0 = unchanged).
+var _dbg_clock_mul: float = maxf(float(OS.get_environment("JESTS_CLOCK_SPEED")), 1.0) if OS.get_environment("JESTS_CLOCK_SPEED") != "" else 1.0
 ## D32: TWELVE earned tiers. The town was levelling far too fast - it FOUNDED at
 ## level 3 of 6 (score ~153) and auto-climbed to 5 on settlers alone. Names and
 ## crier lines are the content writer's (data/lore_lines.json "growth_tiers").
@@ -402,7 +404,7 @@ func _process(delta: float) -> void:
     if not _founded and town.get("people").size() > 0:
         _founded = true
         check_town_level(true)
-    clock = fmod(clock + delta / DAY_SECONDS, 1.0)
+    clock = fmod(clock + delta * _dbg_clock_mul / DAY_SECONDS, 1.0)
     if clock < 0.0 or is_nan(clock):
         print("[ECO-DIAG] FX-13 C clock went invalid (", clock, ") - reset to 0")
         clock = 0.0

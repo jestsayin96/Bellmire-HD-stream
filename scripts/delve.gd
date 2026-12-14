@@ -4542,7 +4542,7 @@ func _tags_tick(delta: float) -> void:
 		var lb = _tags.get(uid)
 		if lb != null and not is_instance_valid(lb):
 			lb = null          # freed with the last floor
-		if sts.is_empty() or not is_instance_valid(b) or dun == null:
+		if sts.is_empty() or not is_instance_valid(b) or dun == null or not dun.info.has("root"):
 			if lb and is_instance_valid(lb):
 				lb.visible = false
 			continue

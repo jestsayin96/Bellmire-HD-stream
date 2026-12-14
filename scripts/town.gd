@@ -757,17 +757,23 @@ func _ready() -> void:
         sfx.name = "Sfx"
         add_child(sfx)
         sfx.setup(self)
-    if OS.get_environment("JESTS_SELFTEST") == "delve":
+    if OS.get_environment("JESTS_SELFTEST").contains("delve"):
         call_deferred("_selftest_delve")
     if OS.get_environment("JESTS_AUDIT") == "mayo":
         get_tree().create_timer(15.0, true, false, true).timeout.connect(_audit_mayo)
     if OS.get_environment("JESTS_SELFTEST") == "festival":
         get_tree().create_timer(12.0, true, false, true).timeout.connect(func(): print("[SELFTEST] start_festival -> ", start_festival("gift", ["Tester"], "Tester")))
+    if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
+        get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
+    if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
+        get_tree().create_timer(70.0, true, false, true).timeout.connect(_selftest_lineup)
+    if OS.get_environment("JESTS_SELFTEST").contains("dump"):
+        get_tree().create_timer(60.0, true, false, true).timeout.connect(_selftest_dump)
     if OS.get_environment("JESTS_WEATHER") != "":
         get_tree().create_timer(8.0, true, false, true).timeout.connect(func(): _weather_state(OS.get_environment("JESTS_WEATHER"), 0.9))
     var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here
     if _shot_dir != "":
-        for _st in [25.0, 50.0, 80.0]:
+        for _st in [25.0, 50.0, 80.0, 200.0, 400.0, 700.0]:
             get_tree().create_timer(_st, true, false, true).timeout.connect(_save_shot.bind(_shot_dir, int(_st)))
     # the player's own eye (only when the game is played, not under a test tool)
     if not OS.get_cmdline_args().has("--script"):
@@ -803,6 +809,14 @@ func _ready() -> void:
             desk.call_deferred("setup", self)
         else:
             print("JESTS_NO_TWITCH set - Twitch chat, EventSub and the hub snapshot NOT started")
+            if OS.get_environment("JESTS_SNAPSHOT_DRY") != "":
+                # FX-19: the live hub row is single-row (id = 1), so a test run must never POST. Dry mode builds the
+                # real payload every beat and feeds the publish bookkeeping a local 200 - nothing leaves the machine.
+                var dsnap := SnapshotPublisher.new()
+                dsnap.name = "SnapshotPublisher"
+                dsnap.dry = true
+                add_child(dsnap)
+                dsnap.call_deferred("setup", self)
         var board := LeaderboardPanel.new()
         add_child(board)
         board.call_deferred("setup", roster)
@@ -6461,6 +6475,76 @@ var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
 
 ## FX-18 D: which townsfolk still render pale? Every body's surfaces AFTER the mayo fallback ran: role, model, mesh,
 ## texture or not, albedo. Prints one [MAYO-AUDIT] line per pale-looking untextured surface plus a per-model summary.
+## FX-19: a bogus-hero reclaim redemption through the real handler (no socket, no Helix: offline), and the J dump on a merchant
+func _selftest_reclaim() -> void:
+    var es := TwitchEventSub.new()
+    es.name = "SelftestEventSub"
+    add_child(es)
+    es.town = self
+    es.offline = true
+    es.reward_ids = {"reclaim": "selftest-rid"}
+    es.handle_event("channel.channel_points_custom_reward_redemption.add", {"user_id": "fx19-selftest", "user_name": "FX19Tester", "user_login": "",
+            "user_input": "Nobody The Bogus", "reward": {"id": "selftest-rid", "title": "Bellmire: Reclaim My Hero's Bag", "cost": 500}, "id": ""})
+    print("[SELFTEST] bogus reclaim sent")
+
+## FX-19 B: three civilians stood in a row, photographed SIDE-ON by a throwaway camera (the panes are top-down)
+func _selftest_lineup() -> void:
+    var folks: Array = []
+    for c in get_children():
+        if c is Townsfolk and (c as Townsfolk).rank < 0 and (c as Townsfolk).visible and not (c as Townsfolk).inside:
+            if String((c as Townsfolk).role) == "merchant":
+                folks.push_front(c)
+            else:
+                folks.append(c)
+    if folks.size() < 3:
+        print("[SELFTEST] lineup: only ", folks.size(), " civilians")
+        return
+    var base: Vector3 = _market_pos + Vector3(14.0, 0.0, 10.0)
+    base = call("keep_walkable", base)
+    var shown: Array = []
+    for i in range(3):
+        var f: Townsfolk = folks[i]
+        f.process_mode = Node.PROCESS_MODE_DISABLED
+        f.global_position = Vector3(base.x + (i - 1) * 1.7, height_at(base.x, base.z), base.z)
+        f.rotation.y = 0.0
+        shown.append("%s(%s)" % [f.name, f.role])
+    var vp := SubViewport.new()
+    vp.size = Vector2i(1200, 500)
+    vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+    add_child(vp)
+    var cam := Camera3D.new()
+    cam.fov = 38.0
+    vp.add_child(cam)
+    cam.global_position = Vector3(base.x, height_at(base.x, base.z) + 1.15, base.z + 5.2)
+    cam.look_at(Vector3(base.x, height_at(base.x, base.z) + 0.9, base.z))
+    cam.make_current()
+    await get_tree().create_timer(0.6, true, false, true).timeout
+    var img := vp.get_texture().get_image()
+    var dir := OS.get_environment("JESTS_SHOT")
+    if dir == "":
+        dir = "user://"
+    DirAccess.make_dir_recursive_absolute(dir)
+    var path := dir + "/side_on_three_civilians.png"
+    print("[SELFTEST] lineup ", shown, " saved=", img.save_png(path), " ", path)
+    vp.queue_free()
+
+func _selftest_dump() -> void:
+    var eye: Node = null
+    for c in get_children():
+        if c is RtsCamera:
+            eye = c
+    var pick: Node3D = null
+    for c in get_children():
+        if c is Townsfolk and String((c as Townsfolk).role) == "merchant" and (c as Townsfolk).visible:
+            pick = c
+            break
+    if eye == null or pick == null:
+        print("[SELFTEST] dump: no camera/merchant (eye=", eye != null, " merchant=", pick != null, ")")
+        return
+    eye.selected = pick
+    print("[SELFTEST] J on merchant ", pick.name)
+    eye._dump_mesh_color()
+
 func _save_shot(dir: String, secs: int) -> void:
     var img := get_viewport().get_texture().get_image()
     if img == null:

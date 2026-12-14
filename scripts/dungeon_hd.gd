@@ -157,9 +157,19 @@ func _mk(nm: String) -> Node3D:
 
 ## FX-19 D: the worst single frame while this floor generates (the Coordinator's bar: none over 50 ms)
 var _gen_max_ms := 0.0
+var _gen_geo_slice_ms := 0.0
+var _gen_geo_slice_tag := ""
+var _gen_stage := "pre"
+var _gen_t0 := 0
+var _gen_max_stage := ""
 func _process(delta: float) -> void:
     if not floor_ready and _gen_since > 0:
-        _gen_max_ms = maxf(_gen_max_ms, delta * 1000.0 / maxf(Engine.time_scale, 0.001))
+        var _fm: float = delta * 1000.0 / maxf(Engine.time_scale, 0.001)
+        if _fm > 50.0:
+            print("[FRAME-SPIKE] floor=", floor_no, " stage=", _gen_stage, " ms=", snappedf(_fm, 0.1), " t_since_build=", Time.get_ticks_msec() - _gen_t0, " draw_calls=", int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)), " nodes=", int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), " process_ms=", snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, 0.1), " physics_ms=", snappedf(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, 0.1), " npc_ct=", get_tree().get_nodes_in_group("npc").size())
+        if _fm > _gen_max_ms:
+            _gen_max_ms = _fm
+            _gen_max_stage = _gen_stage
 
 func _ready() -> void:
     # SV-176 e9: ROOT CAUSE of the floor-freeze regression. _ready fired
@@ -252,12 +262,18 @@ func build(n: int) -> void:
     # land across separate frames on retest. Pre-SV-211 the whole regen
     # fit in one frame despite the yields between stages, because _atmos
     # and _decals were themselves monolithic single-frame functions.
+    _gen_stage = "geometry"
     print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
     floor_ready = false                  # FX-18 A: true only after the last stage; guards crowd settle etc.
     var _t0 := Time.get_ticks_msec()
+    _gen_max_ms = 0.0                    # FX-19 D: per-floor, not cumulative
+    _gen_t0 = Time.get_ticks_msec()
     info = await FloorGen.build(self, n, Vector3.ZERO)
+    _gen_geo_slice_ms = FloorGen._slice_max_us / 1000.0
+    _gen_geo_slice_tag = FloorGen._slice_tag
     var _t_geo := Time.get_ticks_msec() - _t0
     _t0 = Time.get_ticks_msec()
+    _gen_stage = "cells"
     print("[FLOOR-DEFER] stage=cells floor=", floor_no, " cells=", (info.get("cells", {}) as Dictionary).size())
     await get_tree().process_frame
     await _dress()
@@ -268,6 +284,7 @@ func build(n: int) -> void:
     # packs), so build must await it. Without this await delve resumes
     # before _people finishes - its monsters would be spawning while
     # delve is already reading dun.monsters for HP scaling.
+    _gen_stage = "creatures"
     print("[FLOOR-DEFER] stage=creatures floor=", floor_no)
     await _people()
     var _t_people := Time.get_ticks_msec() - _t0
@@ -276,6 +293,7 @@ func build(n: int) -> void:
     # SV-211-A: _atmos is now a coroutine that yields between the heavy
     # lord-light + embers block and the flame-embers block, so the
     # Grubmother-floor spike doesn't recur.
+    _gen_stage = "emitters"
     print("[FLOOR-DEFER] stage=emitters floor=", floor_no)
     await _atmos()
     var _t_atmos := Time.get_ticks_msec() - _t0
@@ -284,6 +302,7 @@ func build(n: int) -> void:
     # SV-211-A: _decals is now a coroutine that yields every 6 decals
     # (DECAL_CAP = 24 -> 4 yields) so the per-floor regen stall is split
     # across ~5 frames instead of landing in one.
+    _gen_stage = "decals"
     print("[FLOOR-DEFER] stage=decals floor=", floor_no)
     await _decals()
     var _t_decals := Time.get_ticks_msec() - _t0
@@ -298,7 +317,8 @@ func build(n: int) -> void:
             if _swept % 2 == 0:
                 await get_tree().process_frame           # FX-19 D: the sweep no longer lands in one frame
     print("[MAYO-SWEEP] stage=done floor=", floor_no, " monsters=", _swept)
-    print("[FLOOR-GEN] floor=", floor_no, " geometry_ms=", _t_geo, " dress_ms=", _t_dress, " people_ms=", _t_people, " atmos_ms=", _t_atmos, " decals_ms=", _t_decals, " sweep_ms=", Time.get_ticks_msec() - _t0, " max_frame_ms=", snappedf(_gen_max_ms, 0.1))
+    print("[FLOOR-GEN] floor=", floor_no, " geometry_ms=", _t_geo, " dress_ms=", _t_dress, " people_ms=", _t_people, " atmos_ms=", _t_atmos, " decals_ms=", _t_decals, " sweep_ms=", Time.get_ticks_msec() - _t0, " max_frame_ms=", snappedf(_gen_max_ms, 0.1), " worst_geo_slice_ms=", snappedf(_gen_geo_slice_ms, 0.1), "@", _gen_geo_slice_tag, " max_frame_in_stage=", _gen_max_stage, " worst_put_ms=", snappedf(FloorGen._put_worst_us / 1000.0, 0.1), "@", FloorGen._put_worst_what)
+    _gen_stage = "done"
     print("[FLOOR-DEFER] stage=done floor=", floor_no)
     floor_ready = true
     print("[FLOOR-DEFER] stage=ready floor=", floor_no)

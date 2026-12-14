@@ -551,6 +551,14 @@ func _reclaim_for(uid: String, q: String) -> Dictionary:
             return r.reclaim_bag(uid, String(bag.get("id", "")))
     return {}
 
+## FX-19 F: one reclaim_requests row per redemption (non-blocking; the game never waits on it)
+func _audit_reclaim(uid: String, bag_ref: String, ok: bool) -> void:
+    var sp = town.get_node_or_null("SnapshotPublisher") if town else null
+    if sp != null and sp.has_method("post_reclaim_audit"):
+        sp.call("post_reclaim_audit", uid, bag_ref, ok, int(REWARDS["reclaim"].get("cost", 500)))
+    else:
+        print("[RECLAIM-AUDIT] no SnapshotPublisher - row not written")
+
 func reward_key(reward_id: String) -> String:
     for key in reward_ids:
         if String(reward_ids[key]) == reward_id:
@@ -979,8 +987,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
                     _feed_line("%s tries to reclaim a fallen hero's bag, but none matches. Points returned." % who)
                     if login != "":
                         _on_twitch_reply(login, "no dropped bag of yours matches '%s' (or it has expired). Your points were returned." % _rq.substr(0, 40))
+                    _audit_reclaim(uid, "", false)
                     _settle(String(e.get("id", "")), rid, false)
                 else:
+                    _audit_reclaim(uid, String(_got.get("id", "")), true)
                     _feed_line("%s reclaims their fallen hero's bag: %dg, %d potion(s)." % [who, int(_got.get("gold", 0)), int(_got.get("potions", 0))])
                     if login != "":
                         _on_twitch_reply(login, "your bag is back with your hero: %dg, %d potion(s), %d oil." % [int(_got.get("gold", 0)), int(_got.get("potions", 0)), int(_got.get("oil", 0))])

@@ -97,6 +97,19 @@ func craft(user_id: String, counter: String) -> Dictionary:
 			if ok:
 				_bump(user_id, "craft_repair")
 
+	# FX-25 followup: narrate successful craft so viewers see the economic activity
+	if ok and town and town.has_method("chronicle_line"):
+		var _hn: String = String(hero.get("name", user_id))
+		var _msg: String = ""
+		match counter:
+			"forge": _msg = "%s commissions a new blade from the smithy." % _hn
+			"armoury": _msg = "%s has new armour fitted at the armoury." % _hn
+			"brew": _msg = "%s picks up a fresh potion at the brewery." % _hn
+			"oil": _msg = "%s stocks up on lamp oil." % _hn
+			"repair": _msg = "%s brings their gear to the smith for repair." % _hn
+		if _msg != "":
+			town.chronicle_line(_msg, "craft")
+
 	return {"ok": ok, "counter": counter, "user_id": user_id}
 
 # ── snapshot output ────────────────────────────────────────

@@ -2840,7 +2840,18 @@ func _loot(alive: Array) -> void:
 			"Slain on floor %d by %s." % [floor_no, _names_of(_party_uids(alive))], dun.lord.def.get("aura", Color(1, 0.8, 0.4)))
 		if rare_lord:
 			_say("A hoard that size does not come off an ordinary %s." % String(dun.lord.def.get("lord_title", "lord")))
-		_say("The hoard is split %d ways - %d gold each to %s." % [took.size(), share, ", ".join(took)])
+		# FX-25: NPC name pool is small (11 female, 11 male first names) so two
+		# fake viewers can roll the same first+last name. Listing 'Maela Rivers,
+		# Maela Rivers, ...' reads like a bug even though both heroes exist and
+		# each gets their own share. Dedupe for display, keep the split count.
+		var _took_unique: Array = []
+		for _n in took:
+			if not _took_unique.has(_n):
+				_took_unique.append(_n)
+		var _names_str: String = ", ".join(_took_unique)
+		if _took_unique.size() < took.size():
+			_names_str += " (some share a name)"
+		_say("The hoard is split %d ways - %d gold each to %s." % [took.size(), share, _names_str])
 	else:
 		var f: Dictionary = seeker
 		roster.award(String(f["uid"]), found, 0, 0, floor_no)

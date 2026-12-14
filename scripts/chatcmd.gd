@@ -106,7 +106,7 @@ const QUEUE_MAX := 10
 ## to parse the alias arrives verbatim and the till is reached ungated. Keeping it costs one
 ## string and removes that path. The guard below only asks that every counter KEY is present, so
 ## an alias sitting in this list is not a fault.
-const AWAY_COUNTERS := ["fish", "forge", "armoury", "armory", "brew", "oil", "wear", "dye"]
+const AWAY_COUNTERS := ["fish", "forge", "armoury", "armory", "brew", "oil", "wear", "dye", "buy"]
 
 const C_OK := Color(0.72, 0.95, 0.76)
 const C_INFO := Color(0.80, 0.88, 1.00)
@@ -4830,7 +4830,8 @@ static func commands() -> Dictionary:
         # `kit_up_after_delve` mentions haggle() in a COMMENT and must not be collected - the
         # scan drops everything after a `#`, which is why it reads the code and not the prose.
         var ca_map := {"buy_weapon": "forge", "buy_armour": "armoury", "buy_potion": "brew",
-                       "buy_brew": "brew", "buy_oil": "oil", "wear": "wear", "dye": "dye"}
+                       "buy_brew": "brew", "buy_oil": "oil", "wear": "wear", "dye": "dye",
+                       "buy_goods": "buy"}
         var ca_f := FileAccess.open("res://scripts/roster.gd", FileAccess.READ)
         if ca_f == null:
             _guard_faults.append("COUNTER AWAY ANCHOR")

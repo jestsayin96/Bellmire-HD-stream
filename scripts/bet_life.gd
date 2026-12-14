@@ -19,6 +19,8 @@ func setup(t: Node) -> void:
 	print("BET LIFE on: town adventurers wager on live rounds (speed x%.1f)" % _speed)
 
 func _process(delta: float) -> void:
+	if not Adventurers.NPC_ADVENTURERS:      # FX-56: viewers are the only adventurers; nobody here to drift, wager or stall
+		return
 	if town == null or not town.has_node("Bets"):
 		return
 	_scan_t -= delta

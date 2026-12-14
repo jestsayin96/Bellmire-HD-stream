@@ -155,6 +155,9 @@ func _tick_npc() -> void:
 			_npc_done += 1
 			if _npc_done + _npc.size() + _npc_due.size() < NPC_MAX_PER_ROTATION:
 				_npc_due.append(now + randf_range(15.0, 45.0))
+	# FX-56: viewers are the only adventurers - no phantom "npc:N" claimers take jobs off the board
+	if not Adventurers.NPC_ADVENTURERS:
+		_npc_due.clear()
 	# claim
 	for i in range(_npc_due.size() - 1, -1, -1):
 		if now < float(_npc_due[i]):

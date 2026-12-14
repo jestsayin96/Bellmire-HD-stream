@@ -48,6 +48,8 @@ func _members() -> Array:
 	return out
 
 func _process(delta: float) -> void:
+	if not Adventurers.NPC_ADVENTURERS:      # FX-56: viewers are the only adventurers; nobody here to drift, wager or stall
+		return
 	if town == null or town.morality == null or town.shadow_board == null:
 		return
 	var d := delta * _speed

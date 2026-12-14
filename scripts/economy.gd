@@ -141,7 +141,7 @@ var _founded := false
 ## The old valley's souls are its ROSTER trades (30 at the founding). The HD
 ## town's extra street life (washers, children, the watch, carters...) is set
 ## dressing and is not counted - otherwise Bellmire would be founded a free city.
-const SOULS := ["adventurer", "chief", "guard", "farmer", "lumberjack", "miner", "smith", "healer",
+const SOULS := ["chief", "guard", "farmer", "lumberjack", "miner", "smith", "healer",
                 "merchant", "trader", "miller", "fletcher", "innkeeper"]
 
 func population() -> int:
@@ -537,7 +537,7 @@ func growth(delta: float) -> void:
         if not _dis_no_growth:
             _settlers()
         # FX-5: while the town is under its target the drip is ~5 settlers per 2 in-game days
-        _settler_t = (2.0 * DAY_SECONDS / 5.0) if population() < _pop_target() else 60.0
+        _settler_t = (DAY_SECONDS / 5.0) if population() < _pop_target() else 60.0
     _hunger_t -= delta
     if _hunger_t <= 0.0:
         _hunger_t = 20.0
@@ -546,8 +546,8 @@ func growth(delta: float) -> void:
 ## FX-5: population target = the founding population + 5 per town level above 1, never past POP_CAP.
 ## Replaces the housing x3 / food / treasury gate (which let a settler in every ~60 s). A death opens a
 ## slot the same way - a NEW settler fills it; nobody respawns as themselves.
-const POP_CAP := 100
-const SETTLERS_PER_LEVEL := 15
+const POP_CAP := 200
+const SETTLERS_PER_LEVEL := 20
 var _base_pop := -1
 func _pop_target() -> int:
     if _base_pop < 0:
@@ -557,14 +557,7 @@ func _pop_target() -> int:
 func _settlers() -> void:
     if population() >= _pop_target():
         return
-    var adv: Adventurers = town.get("adventurers")
-    if adv and renown >= 3 and adv.count() < 6 and randf() < 0.55:
-        var b := adv.make("", true)
-        var h := adv.npcs.get_hero(b.user_id)
-        (town.get("feed") as Array).append("%s the %s arrives at the tavern, drawn by tales of the deep." % [b.person_name, h["class"]])
-        _tag("arrival", [b.person_name])
-        renown -= 1
-        return
+    # FX-56 (Mr E, Dec 14): viewers are the ONLY adventurers. Settlers are trades and townsfolk, never sellswords.
     town.call("arrive", TRADES[randi() % TRADES.size()], "%s settles in Bellmire, looking for work.")
 
 func _chief_spends() -> void:
@@ -578,15 +571,7 @@ func _chief_spends() -> void:
         treasury -= 180
         town.call("arrive", "guard", "%s is sworn into the watch.")
         return
-    # a bounty draws sellswords when the dungeon has eaten the last party
-    var adv: Adventurers = town.get("adventurers")
-    if adv and adv.count() < 3 and treasury >= 240:
-        treasury -= 240
-        var b := adv.make("" if adv.has_healer() else "sage", true)
-        var h := adv.npcs.get_hero(b.user_id)
-        feed.append("A bounty is posted — %s the %s answers it." % [b.person_name, h["class"]])
-        _tag("arrival", [b.person_name])
-        return
+    # FX-56: no sellswords answer bounties any more - the bounty board is for the viewers.
     # commission gear when the rack is bare
     if stock.get("gear", 0.0) < 4.0 and treasury >= 150:
         treasury -= 150

@@ -47,13 +47,18 @@ func _tavern() -> Vector3:
         return town.get("_market_pos")
     return fr[0]
 
+## FX-56 (Mr E, Dec 14): VIEWERS ARE THE ONLY ADVENTURERS. Nobody in the town's own band exists any more: no
+## founding party, no gate arrivals, no autonomous delves. The module stays so callers that ask count() / npcs /
+## bodies / has_healer() keep working and always find it empty.
+const NPC_ADVENTURERS := false
+
 func found() -> void:
-    make("sage")
-    for i in range(7):
-        make()
+    pass
 
 ## a new adventurer at the tavern (or walking in from the west gate)
 func make(cls := "", from_gate := false) -> HeroBody:
+    if not NPC_ADVENTURERS:
+        return null
     _n += 1
     var id := "npc:%d" % _n
     var nm: String = town.call("npc_name")
@@ -109,7 +114,7 @@ func _idle() -> Array:
     return out
 
 func _process(delta: float) -> void:
-    if town == null:
+    if town == null or not NPC_ADVENTURERS:
         return
     _party_t -= delta
     if _party_t <= 0.0:

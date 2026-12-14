@@ -819,6 +819,8 @@ func _ready() -> void:
         call_deferred("_selftest_bounty")
     if OS.get_environment("JESTS_SELFTEST").contains("ency"):
         call_deferred("_selftest_ency")
+    if OS.get_environment("JESTS_SELFTEST").contains("ghost"):
+        call_deferred("_selftest_ghost")
     if OS.get_environment("JESTS_SELFTEST").contains("dice"):
         call_deferred("_selftest_dice")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
@@ -7148,12 +7150,15 @@ func _home_for(rng: RandomNumberGenerator) -> Dictionary:
 ## up to POP_CAP. Spawning stays as-is and this trims the surplus right after, so every spawn-time
 ## side effect (stalls, gate posts, shop yards) is still assigned to the FIRST bodies and kept.
 ## Roles not listed are left alone.
-const L1_ROLE_MAX := {"peasant": 2, "farmer": 2, "lumberjack": 1, "miner": 1, "merchant": 2,
+## FX-56 (Mr E, Dec 14): the town's own band of adventurers is gone (viewers are the only adventurers), so the
+## founding seed is raised to keep ~24 souls on Day 1: chief 1, guards 5, farmers 3, lumberjacks 2, miners 2,
+## smiths 2, healers 2, merchants 3, miller 1, fletchers 2, innkeeper 1.
+const L1_ROLE_MAX := {"peasant": 2, "farmer": 3, "lumberjack": 2, "miner": 2, "merchant": 3,
     "child": 1, "washer": 1, "trader": 0, "carter": 0, "crier": 0, "watch": 0, "fisher": 0,
-    "innkeeper": 0, "baker": 1, "smith": 1, "fletcher": 1, "miller": 1, "healer": 1, "priest": 1,
+    "innkeeper": 1, "baker": 1, "smith": 2, "fletcher": 2, "miller": 1, "healer": 2, "priest": 1,
     "chief": 1}
-const L1_GATEGUARDS := 2
-const L1_LOOKOUTS := 1
+const L1_GATEGUARDS := 3
+const L1_LOOKOUTS := 2
 
 func _apply_l1_population() -> void:
     var seen := {}
@@ -10239,6 +10244,25 @@ func _selftest_ency() -> void:
         var s5: Dictionary = encyclopedia.hero_snapshot("5501")
         print("[SELFTEST] ENCY after 5 each: ", JSON.stringify((s5["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_drops"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_recipes"] as Array).filter(func(x): return x["known"])))
         print("[SELFTEST] ENCY snapshot bytes per hero: ", JSON.stringify(s0).length()))
+
+## FX-56 verification (JESTS_SELFTEST=ghost, no viewers): who lives in the town at 20 s, 150 s, 300 s, 450 s?
+func _selftest_ghost() -> void:
+    for t in [20.0, 150.0, 300.0, 450.0]:
+        get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void:
+            var roles := {}
+            var npc_heroes := 0
+            var hero_bodies := 0
+            for p in people:
+                if not is_instance_valid(p):
+                    continue
+                if p is HeroBody:
+                    hero_bodies += 1
+                    if (p as HeroBody).npc:
+                        npc_heroes += 1
+                    continue
+                var r := String((p as Townsfolk).role)
+                roles[r] = int(roles.get(r, 0)) + 1
+            print("[SELFTEST] GHOST t=%ds population=%d target=%d lvl=%d herobodies=%d npc_heroes=%d npcs_roster=%d adv_count=%d roles=%s" % [int(t), economy.population(), economy._pop_target(), economy.town_level, hero_bodies, npc_heroes, adventurers.npcs.heroes.size(), adventurers.count(), JSON.stringify(roles)]))
 
 func _selftest_events() -> void:
     get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:

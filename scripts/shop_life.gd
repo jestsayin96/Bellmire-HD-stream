@@ -26,6 +26,8 @@ func _npcs() -> Roster:
 	return town.adventurers.npcs if town and town.adventurers != null else null
 
 func _process(delta: float) -> void:
+	if not Adventurers.NPC_ADVENTURERS:      # FX-56: viewers are the only adventurers; nobody here to drift, wager or stall
+		return
 	var vs := _vs()
 	if vs == null or _npcs() == null:
 		return

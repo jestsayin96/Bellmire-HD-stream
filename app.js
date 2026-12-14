@@ -7546,7 +7546,7 @@ function finderOpen(r) {
   const actGroup = (g) => typeof ACT_GROUPS[g] === "string" ? cleanName(ACT_GROUPS[g]).trim().slice(0, 20) : g;
   const ACTIONS = [
     { kind: "wear",        group: actGroup("Gear"),   label: actLabel("wear", "Wear / swap an item"),    args: [["item", "Item name"]] },
-    { kind: "dye",         group: actGroup("Gear"),   label: actLabel("dye", "Dye an item"),             args: [["item", "Item name"], ["colour", "Colour"]] },
+    { kind: "dye",         group: actGroup("Gear"),   label: "Dye your armour and cloak", args: [["colour", "Colour"]] },      // the dyer colours the whole outfit; the old `item` field was thrown away by the game
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
@@ -7585,6 +7585,7 @@ function finderOpen(r) {
     { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
+    { kind: "checkin",      group: actGroup("Daily"),   label: actLabel("checkin", "Check in for the day"), args: [] },      // FX-51
     { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
     { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
     { kind: "shadow_confiscate", group: actGroup("Shadow"), label: actLabel("shadow_confiscate", "Confiscate from a mark"), args: [["target", "Your mark"]] },      // FX-36
@@ -7819,7 +7820,7 @@ function finderOpen(r) {
         inputs[k] = i; l.append(i); slot.append(l);
         // wear / dye: the item box is bound to ONE persistent datalist of THIS viewer's own satchel names
         // (a suggestion, not a rule - the engine still decides). Names are snapshot strings: option.value, never markup.
-        if (k === "item" && (a.kind === "wear" || a.kind === "dye")) i.setAttribute("list", "roomItems");
+        if (k === "item" && a.kind === "wear") i.setAttribute("list", "roomItems");
       });
     };
     const dl = el("datalist"); dl.id = "roomItems";
@@ -8222,7 +8223,7 @@ function finderOpen(r) {
         const acts = el("span", "rinv-acts");
         [["wear", "Wear"], ["dye", "Dye"]].forEach(([k, lab]) => {
           const b = el("button", "linkbtn rinv-btn", lab); b.type = "button";
-          b.setAttribute("aria-label", lab + " " + r.name);
+          b.setAttribute("aria-label", k === "dye" ? "Dye your armour and cloak" : lab + " " + r.name);
           b.addEventListener("click", () => { if (formNode) formNode.fill(k, r.name); });
           acts.append(b);
         });
@@ -8966,6 +8967,10 @@ function finderOpen(r) {
         card.append(el("p", "daily-ready", DAILY_TEXT.ready || "You have not checked in today."));
       }
     }
+    // FX-51: the check-in button itself. The game's Daily unit decides (UTC day, streak, gold) and answers in `result`.
+    const ciBtn = actBtn(DAILY_TEXT.checkin_btn || "Check in", "daily-checkin-btn", "checkin", {}, function(ok) { if (ok) { ciBtn.disabled = true; ciBtn.textContent = DAILY_TEXT.checkin_done_btn || "Checked in today"; } });
+    if (doneToday) { ciBtn.disabled = true; ciBtn.title = "Already checked in today."; ciBtn.textContent = DAILY_TEXT.checkin_done_btn || "Checked in today"; }
+    card.append(ciBtn);
     dailyRoot.append(card);
     // ---- recent check-in history ----
     const hCard = el("div", "daily-card");
@@ -9054,7 +9059,7 @@ function finderOpen(r) {
     scoutRoot.append(card);
     const hCard = el("div", "scout-card");
     hCard.append(el("h3", "room-h", SCOUT_TEXT.history || "Recent reports"));
-    const scoutRows = rows.filter((r) => r && r.kind === "scout_check");
+    const scoutRows = rows.filter((r) => r && r.kind === "scout");      // FX-50: the game kind is `scout`
     if (!scoutRows.length) {
       hCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : (SCOUT_TEXT.history_empty || "No reports yet.")));
     } else {
@@ -10646,7 +10651,7 @@ function finderOpen(r) {
     card.append(bonusDiv);
 
     // --- SEASON ---
-    var t = last;
+    var t = last && last.payload ? last.payload : null;      // FX-52: `last` is the row wrapper; the season lives in its payload
     var sSeason = (t && t.season && typeof t.season === "object") ? t.season : null;
     var sDiv = el("div", "pres-season");
     sDiv.append(el("h4", "room-h", PRES_TEXT.season_title || "This season"));

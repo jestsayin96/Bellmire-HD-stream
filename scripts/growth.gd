@@ -1170,12 +1170,18 @@ func _raise_scaffold_at(origin: Vector3, yaw: float, extent: Vector2, top: float
     for sz in [-1.0, 1.0]:
         var br := _box(nd, Vector3(hx * 1.4, 0.08, 0.18), Vector3(0.0, h * 0.5, sz * hz), _wood)
         br.rotation.z = 0.35 * sz
-    # a crosspole at the top with a little pennant so Mr. E can see it at a glance
-    _cyl(nd, 0.06, 0.06, 1.4, Vector3(0.0, h + 0.7, 0.0), _wood, 6)
+    # FX-22-parallel (Dec 13): previously this placed a 0.6x0.35 cloth pennant
+    # floating 1.1m above the scaffold top (about where a roof should be),
+    # which read as a "mystery floating thing" above unfinished plots on
+    # Mr E's stream test. Now the crosspole is half-height and sits ON the
+    # scaffold rather than above it, and the pennant is a quarter of its
+    # former size and tucked against the crosspole. Still visible at a glance
+    # for "there's construction here" but no longer floating in roof-space.
+    _cyl(nd, 0.05, 0.05, 0.5, Vector3(0.0, h + 0.25, 0.0), _wood, 6)
     var cloth := StandardMaterial3D.new()
     cloth.albedo_color = Color(0.85, 0.70, 0.22)
     cloth.roughness = 0.9
-    _box(nd, Vector3(0.6, 0.35, 0.03), Vector3(0.3, h + 1.1, 0.0), cloth)
+    _box(nd, Vector3(0.28, 0.16, 0.03), Vector3(0.15, h + 0.4, 0.0), cloth)
     # a stack of planks on the ground (the builder's pile)
     for i in range(3):
         _box(nd, Vector3(1.6, 0.08, 0.26), Vector3(hx * 0.6, 0.06 + 0.1 * i, hz * 0.4), _wood)

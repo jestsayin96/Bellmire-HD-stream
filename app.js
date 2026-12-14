@@ -7476,6 +7476,7 @@ function finderOpen(r) {
     { kind: "train_graduate", group: actGroup("Training"), label: actLabel("train_graduate", "Graduate"),     args: [] },
     { kind: "train_leave",  group: actGroup("Training"), label: actLabel("train_leave", "Leave the yard"),   args: [] },
     { kind: "train_skip",   group: actGroup("Training"), label: actLabel("train_skip", "Skip training"),     args: [] },
+    { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
@@ -8751,9 +8752,10 @@ function finderOpen(r) {
     const rallyOn = $("rally") && $("rally").classList.contains("active");
     const betsOn = $("bets") && $("bets").classList.contains("active");      // FX-30: the wager form files through the desk, so the desk must be polled here too
     const shopsOn = $("viewershop") && $("viewershop").classList.contains("active");      // FX-31
+    const noticesOn = $("notices") && $("notices").classList.contains("active");      // FX-31
     const trainOn = $("train") && $("train").classList.contains("active");      // FX-31
     const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn;
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -9199,6 +9201,8 @@ function finderOpen(r) {
     } else {
       card.append(el("p", "notice-unread", (NOT_TEXT.unread_n || "{n} unread notices").replace("{n}", String(unread))));
     }
+    // FX-31: the game's notify_read clears the WHOLE list (it takes no id), so one button, not one per notice
+    if (unread > 0) card.append(actBtn("Mark all read", "notice-readall", "notify_read", {}));
     if (notices.length === 0) {
       card.append(el("p", "note", NOT_TEXT.empty || "No notices yet."));
       noticesRoot.append(card);

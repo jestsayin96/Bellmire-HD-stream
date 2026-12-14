@@ -5716,6 +5716,7 @@ function satViewer() {                          // the signed-in login, or "" - 
 // Set by the My Room module (H33): files a `wear` REQUEST in the hub queue and resolves to true when the inn took it.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open - the chat line is then the fallback.
 let satQueueWear = null;
+let satQueueSell = null;   // B-04/B-05
 // Set by the My Room module (H33): files a `quest_accept` REQUEST in the hub queue.
 // Returns false at once when the viewer has no hub session or the desk is not open.
 let questQueueAccept = null;
@@ -5748,6 +5749,7 @@ function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
   if (satIsMock()) { satSay("Mock - would send: " + cmd, ""); return true; }
+  if (verb === "sell" && satQueueSell && satQueueSell(satArg(name))) return true;   // B-05: hub desk first
   if (verb === "wear" && satQueueWear && satQueueWear(satArg(name))) return true;   // hub first, chat is the fallback (sup-nov27-2340)
   if (!(twToken && twLogin)) { satSay("The page cannot type into Twitch chat for you yet. Type this in chat instead: " + cmd, "warn"); return false; }
   if (!chatWS || chatWS.readyState !== 1) {
@@ -7567,6 +7569,7 @@ function finderOpen(r) {
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
+    { kind: "sell",        group: actGroup("Shop"),   label: actLabel("sell", "Sell one item"),          args: [["item", "Item name"]] },   // B-04: the engine now sells
     { kind: "buy",         group: actGroup("Shop"),   label: actLabel("buy", "Buy at a counter"),        args: [["counter", "Counter", COUNTERS], ["item", "Item name"]] },
     { kind: "respec",      group: actGroup("Hero"),   label: actLabel("respec", "Respec (change calling)"), args: [["calling", "New calling", CALLINGS]] },
     { kind: "reroll",      group: actGroup("Hero"),   label: actLabel("reroll", "Reroll"),               args: [] },
@@ -7750,6 +7753,16 @@ function finderOpen(r) {
     if (!session || desk !== "open" || !item || !counter) return false;
     const a = ACTIONS.find((x) => x.kind === "buy"); if (!a) return false;
     send(a, { counter: counter, item: item });
+    return true;
+  };
+  // B-05: the Bags tab's Sell button files kind "sell" {item}; the game sells one at 40% (or says why not).
+  satQueueSell = (name) => {
+    if (!session || desk !== "open" || !name) return false;
+    const a = ACTIONS.find((x) => x.kind === "sell"); if (!a) return false;
+    send(a, { item: name }).then((ok) => {
+      if (ok) satSay("Sale filed - the counter answers in a moment; your gold updates on the next snapshot.", "ok");
+      else satSay(clean(stat.textContent, 160) || "The counter did not take that request.", "warn");
+    });
     return true;
   };
   // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:

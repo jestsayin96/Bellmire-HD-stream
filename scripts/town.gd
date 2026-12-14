@@ -473,6 +473,9 @@ var festival := false
 var festival_at := Vector3.ZERO
 var _fest_t := randf_range(150.0, 260.0)
 var _fest_census_t := 5.0
+var _bury_fixed := 0
+var _bury_max := 0.0
+var _bury_total := 0
 var _fest_left := 0.0
 static var fests := 0            # tools/_d20b_test.gd
 ## D29: the working town has a VOICE. D42 gave footfalls and folk their voices;
@@ -1571,7 +1574,21 @@ func _build() -> void:
             shape = String(_scene.keys()[0])
         var h: Node3D = _scene[shape].instantiate()
         var hp: Vector3 = plot["pos"]
-        hp.y += height_at(hp.x, hp.z)
+        var _hc := height_at(hp.x, hp.z)
+        # FX-18 G: houses were seated at the height under their CENTRE, so on a slope the uphill side sat
+        # buried. Sample the footprint and seat the origin at the highest ground under it (capped lift).
+        var _hmax := _hc
+        var _hd: float = float(HOUSES.get(shape, {"depth": 9.0}).get("depth", 9.0)) * 0.5
+        var _yaw: float = float(plot["yaw"])
+        for _so in [Vector2(3.0, 0.0), Vector2(-3.0, 0.0), Vector2(0.0, _hd), Vector2(0.0, -_hd), Vector2(3.0, _hd), Vector2(-3.0, _hd), Vector2(3.0, -_hd), Vector2(-3.0, -_hd)]:
+            var _w := Vector2(_so.x * cos(_yaw) + _so.y * sin(_yaw), -_so.x * sin(_yaw) + _so.y * cos(_yaw))
+            _hmax = maxf(_hmax, height_at(hp.x + _w.x, hp.z + _w.y))
+        var _lift := clampf(_hmax - _hc - 0.15, 0.0, 1.6)
+        if _lift > 0.05:
+            _bury_fixed += 1
+            _bury_max = maxf(_bury_max, _lift)
+        _bury_total += 1
+        hp.y += _hc + _lift
         h.position = hp
         h.rotation.y = plot["yaw"]
         # cheap variety from one model. NOT a 180 yaw flip - that would turn
@@ -1591,6 +1608,7 @@ func _build() -> void:
         add_child(h)
         var lv: String = String(livery_of.get(plot["district"], "red"))
         _dress(h, lv)
+    print("[BURIAL] houses=", _bury_total, " lifted=", _bury_fixed, " max_lift=", snappedf(_bury_max, 0.01))
 
     _dress_square()
     _dress_landmarks()

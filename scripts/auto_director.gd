@@ -174,7 +174,7 @@ func banner_text(n: Node) -> String:
     var h := (n as HeroBody).roster.get_hero((n as HeroBody).user_id)
     if h.is_empty():
         return ""
-    return "Now watching: %s the %s %s" % [HeroBody.clamp_name(String(h.get("name", "?"))), String(h.get("species", "")).capitalize(), String(h.get("class", "")).capitalize()]
+    return "Now watching: %s" % HeroBody.clamp_name(String(h.get("name", "?")))
 
 func _banner_tick() -> void:
     if eye == null or eye._layer == null:

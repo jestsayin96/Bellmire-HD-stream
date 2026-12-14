@@ -1472,8 +1472,9 @@ func _hero_label(h: Dictionary, uid: String) -> String:
 	var sp := String(h.get("species", "")).capitalize()
 	var cl := String(h.get("class", "")).capitalize()
 	var who := nm
-	if sp != "" and cl != "":
-		who = "%s the %s %s" % [nm, sp, cl]
+	# Mr. E ruling Dec 14 05:32 CT: "Now watching" shows just the name/handle, no "the <species> <class>".
+	# var _sp := sp  # retained for future use by other code paths
+	# var _cl := cl
 	# U304: System 30 - the hero's prestige tier rides the card ("Veteran"); newcomers (no prestige yet) stay bare.
 	var pv := int(h.get("prestige", 0))
 	if pv > 0:

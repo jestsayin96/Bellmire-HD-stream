@@ -7467,6 +7467,10 @@ function finderOpen(r) {
     { kind: "shop_unstock", group: actGroup("Stalls"), label: actLabel("shop_unstock", "Take an item off"), args: [["slot", "Slot"]] },
     { kind: "shop_buy",     group: actGroup("Stalls"), label: actLabel("shop_buy", "Buy from a stall"),    args: [["seller", "Seller"], ["slot", "Slot"], ["qty", "Quantity"]] },
     { kind: "shop_browse",  group: actGroup("Stalls"), label: actLabel("shop_browse", "Look at the stalls"), args: [] },
+    { kind: "bounty",       group: actGroup("Bounties"), label: actLabel("bounty", "Take a bounty"),       args: [["bounty", "Bounty"]] },
+    { kind: "bounty_check", group: actGroup("Bounties"), label: actLabel("bounty_check", "Check your bounty"), args: [] },
+    { kind: "bounty_claim", group: actGroup("Bounties"), label: actLabel("bounty_claim", "Claim your reward"), args: [] },
+    { kind: "bounty_abandon", group: actGroup("Bounties"), label: actLabel("bounty_abandon", "Give up your bounty"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
@@ -8742,7 +8746,8 @@ function finderOpen(r) {
     const rallyOn = $("rally") && $("rally").classList.contains("active");
     const betsOn = $("bets") && $("bets").classList.contains("active");      // FX-30: the wager form files through the desk, so the desk must be polled here too
     const shopsOn = $("viewershop") && $("viewershop").classList.contains("active");      // FX-31
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn;
+    const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -9659,9 +9664,25 @@ function finderOpen(r) {
       return;
     }
     // Open bounties from town snapshot
-    const t = last;
-    const board = (t && t.bounty_board && typeof t.bounty_board === "object") ? t.bounty_board : null;
-    const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
+    const t = last && last.payload;      // FX-31: the snapshot is the row's payload
+    // The game publishes bounty_board as an ARRAY of {id, name, desc, gold, tier}; an older {posted: []} shape is still read.
+    const board = t ? t.bounty_board : null;
+    const posted = Array.isArray(board) ? board : ((board && Array.isArray(board.posted)) ? board.posted : []);
+    // FX-31: your active bounty - check / claim / abandon
+    const activeId = h.bounty_active ? clean(String(h.bounty_active), 40) : "";
+    if (activeId) {
+      const mine = el("div", "bounty-mine");
+      mine.append(el("h4", "room-h", "Your bounty"));
+      const prog = +h.bounty_progress || 0, need = +h.bounty_target || 0;
+      mine.append(el("p", "bounty-mine-line", clean(String(h.bounty_name || activeId), 60) + (need ? " \u2014 " + prog + " of " + need : "")));
+      const ready = !!h.bounty_done || (need > 0 && prog >= need);
+      const row = el("p", "bounty-actions");
+      row.append(actBtn("Check progress", "bounty-check", "bounty_check", {}));
+      if (ready) row.append(actBtn("Claim reward", "bounty-claim primary", "bounty_claim", {}));
+      row.append(actBtn("Abandon bounty", "bounty-abandon quiet", "bounty_abandon", {}));
+      mine.append(row);
+      card.append(mine);
+    }
     const openCard = el("div", "bounty-open");
     openCard.append(el("h4", "room-h", BOUNTY_TEXT.open || "Open bounties"));
     if (posted.length === 0) {
@@ -9670,9 +9691,9 @@ function finderOpen(r) {
       const ul = el("ul", "room-list bounty-list");
       posted.slice(0, 15).forEach(function(bounty) {
         if (!bounty || typeof bounty !== "object") return;
-        const target = bounty.target ? clean(String(bounty.target), 40) : "???";
+        const target = (bounty.target || bounty.name) ? clean(String(bounty.target || bounty.name), 40) : "???";
         const where = bounty.where ? clean(String(bounty.where), 40) : "";
-        const reward = bounty.reward != null ? clean(String(bounty.reward), 20) : "";
+        const reward = (bounty.reward != null || bounty.gold != null) ? clean(String(bounty.reward != null ? bounty.reward : bounty.gold), 20) : "";
         const poster = bounty.posted_by ? clean(String(bounty.posted_by), 40) : "";
         const expires = bounty.expires ? clean(String(bounty.expires), 30) : "";
         const status = bounty.status ? clean(String(bounty.status), 20) : "open";
@@ -9685,6 +9706,8 @@ function finderOpen(r) {
         if (reward) li.append(el("span", "bounty-reward", " " + (BOUNTY_TEXT.reward || "Reward: {gold} gold").replace("{gold}", reward)));
         if (poster) li.append(el("span", "bounty-poster note", " " + (BOUNTY_TEXT.posted_by || "Posted by {name}").replace("{name}", poster)));
         if (expires) li.append(el("span", "bounty-expires note", " " + (BOUNTY_TEXT.expires || "Stands for {time}.").replace("{time}", expires)));
+        if (bounty.desc) li.append(el("span", "bounty-desc note", " " + clean(String(bounty.desc), 90)));      // FX-31
+        if (bounty.id && !activeId) li.append(actBtn("Take", "bounty-take", "bounty", { bounty: String(bounty.id) }));
         // Status badge
         const statusKey = "status_" + status;
         const statusLabel = BOUNTY_TEXT[statusKey] || status;

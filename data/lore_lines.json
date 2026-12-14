@@ -27522,12 +27522,20 @@
       "The wagering is open: {topic}.",
       "Place your bets. {topic}.",
       "The clerk takes wagers on {topic}.",
-      "Bets are open. {topic}."
+      "Bets are open. {topic}.",
+      "The book is up: {topic}. Gold on the counter.",
+      "A new round, a new book: {topic}.",
+      "The clerk writes it on the slate: {topic}. Wagers?",
+      "{topic}. The town will hold the stake.",
+      "The crier calls the book: {topic}."
     ],
     "placed": [
       "{amount} gold on {option}. Noted.",
       "The clerk takes {amount} gold. You are on {option}.",
-      "{amount} gold held. {option}."
+      "{amount} gold held. {option}.",
+      "The clerk writes you down for {amount} gold on {option}.",
+      "{amount} on {option}. The chit goes in the box.",
+      "The clerk marks {amount} against {option}. Keep your chit."
     ],
     "closing": [
       "The clerk will close the book soon.",
@@ -27537,7 +27545,12 @@
     "result": [
       "The book is closed. {option} wins.",
       "{option} it was. The pot is {total} gold.",
-      "{option} takes it. Winners, see the clerk."
+      "{option} takes it. Winners, see the clerk.",
+      "{option}. The pot was {total} and it has new owners.",
+      "The clerk rings the bell. {option} wins.",
+      "{option}. Backers to the counter. {total} gold to split.",
+      "That was {option}. The town paid the book out.",
+      "{option} carries the round. The clerk is counting."
     ],
     "payout": [
       "You won {gold} gold.",
@@ -27560,7 +27573,10 @@
     "timeout": [
       "The book lapsed. Every stake is returned.",
       "No result came. The clerk returns your gold.",
-      "The wagering timed out. Stakes go back."
+      "The wagering timed out. Stakes go back.",
+      "The clerk closes the book with no result. Gold goes back.",
+      "Nothing settled. The chits are torn up.",
+      "The round ran dry. Everyone back to their purse."
     ],
     "replies": {
       "place_ok": "Bet placed: {amount} gold on {option}.",

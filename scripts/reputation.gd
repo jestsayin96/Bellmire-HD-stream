@@ -112,4 +112,11 @@ func load_all() -> void:
 		return
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	if parsed is Dictionary:
-		_standings = parsed as Dictionary
+		var clean: Dictionary = {}
+		for uid in parsed:
+			if typeof(parsed[uid]) != TYPE_DICTIONARY:
+				continue
+			clean[String(uid)] = {}
+			for fac in parsed[uid]:
+				clean[String(uid)][String(fac)] = int(parsed[uid][fac])
+		_standings = clean

@@ -41,11 +41,14 @@ func spend(user_id: String, category: String, amount: int) -> void:
 ## Per-hero snapshot for the hub paintGoldSinks() tab.
 ## Returns {category: int_total, ...}.
 func hero_snapshot(user_id: String) -> Dictionary:
-	var raw: Dictionary = _sinks.get(user_id, {}).duplicate()
-	# Also add a "total" key so the hub doesn't have to sum
+	var raw: Dictionary = {}
+	# Also add a "total" key so the hub doesn't have to sum. FX-37/38 persistence test: JSON gives numbers back
+	# as floats after a load, so every value is cast to int here - the hub never sees "70.0".
 	var total := 0
-	for v in raw.values():
-		total += int(v)
+	var src: Dictionary = _sinks.get(user_id, {})
+	for k in src:
+		raw[k] = int(src[k])
+		total += int(src[k])
 	raw["total"] = total
 	return raw
 
@@ -72,4 +75,11 @@ func load_all() -> void:
 		return
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	if parsed is Dictionary:
-		_sinks = parsed as Dictionary
+		var clean: Dictionary = {}
+		for uid in parsed:
+			if typeof(parsed[uid]) != TYPE_DICTIONARY:
+				continue
+			clean[String(uid)] = {}
+			for cat in parsed[uid]:
+				clean[String(uid)][String(cat)] = int(parsed[uid][cat])
+		_sinks = clean

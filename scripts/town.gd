@@ -6693,8 +6693,12 @@ func _selftest_delve() -> void:
         get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: chat_line(V[i][0], V[i][1], "!enlist " + V[i][2]))
         t += 1.5
     for i in V.size():
-        get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: chat_line(V[i][0], V[i][1], "!delve"))
+        get_tree().create_timer(t, true, false, true).timeout.connect(func() -> void: _on_delve(V[i][0]))      # FX-16: !delve now costs points; a redemption lands here
         t += 1.5
+    get_tree().create_timer(5.0, true, false, true).timeout.connect(func() -> void:
+        Delve.betray_chance = 1.0      # FX-16: see a betrayal in one run
+        for u in ["1004", "1005"]:
+            get_node("Morality").shift(u, -30, "selftest"))
     print("[SELFTEST] delve queued, 6 viewers, time_scale=4")
 
 ## FX-18 C: every 15 s, how bunched is the town? Nearest-neighbour distance over the bodies out of doors, and the

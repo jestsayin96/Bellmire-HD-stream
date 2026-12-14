@@ -1406,6 +1406,8 @@ func _process(delta: float) -> void:
 			_bags_tick()
 			_setpieces_tick()           # L29c: a seeker walking to a chest can trip an ambush
 			_search_tick(delta)
+		"explore":
+			_explore_tick(delta)
 		"descend":
 			# L46: traps were only ever checked inside _fight(), so the whole walk to the stairs
 			# - where most of the floor is actually crossed - was trap-free. Measured: 6 of 6
@@ -1902,9 +1904,128 @@ func _floor_decision(alive: Array) -> void:
 			# a breather: clerics and sages mend between floors
 			for m in alive:
 				m["hp"] = minf(float(m["max"]), float(m["hp"]) + float(m["max"]) * 0.25)
-			state = "descend"
+			_explore_begin()      # FX-16: look for the way down before taking it - no beeline for the stairs
 			_t = 0.0
 			_nav_reset()
+
+## ---------------------------------------------------------------- FX-16: exploring for the way down
+## Mr E: "they walk around like they know where they're going." The party used to go from a cleared floor
+## straight to the stairs, as if it had the map. Now, after the breather, it goes looking: it walks to one or two
+## far corners of the floor, stops, and its sharpest eye searches (Investigation, d20 + INT vs a DC that rises with
+## depth). A good roll finds the way down early; the last stop always does, so nobody wanders forever.
+const EXPLORE_LOOK_S := 1.8           # how long the seeker spends searching at a stop
+const EXPLORE_LEG_S := 30.0           # a leg that takes longer than this is abandoned (stuck guard)
+const EXPLORE_MIN_FROM_EXIT := 9.0    # a stop must be this far from the stairs down, or it is no search at all
+var _ex_legs: Array = []              # world points still to visit
+var _ex_phase := "walk"
+var _ex_t := 0.0
+var _ex_leg_t := 0.0
+var explored_stops := 0               # tests read these three
+var explored_found := 0
+var explored_abandoned := 0
+
+func _explore_begin() -> void:
+	_ex_legs = _explore_pick()
+	_ex_phase = "walk"
+	_ex_t = 0.0
+	_ex_leg_t = 0.0
+	state = "explore"
+	if not _ex_legs.is_empty():
+		var s := _seeker(_alive())
+		_say("%s don't know where the stairs are - %s goes looking." % [_names(), String(s["h"]["name"])])
+
+## one stop on a floor-1 walk, two from floor 2 down; far from the stairs and from each other, reachable
+func _explore_pick() -> Array:
+	var out: Array = []
+	var alive := _alive()
+	if alive.is_empty() or dun == null or not dun.info.has("cells"):
+		return out
+	var want := 1 if floor_no <= 1 else 2
+	var exit_w: Vector3 = dun.info["exit"] + dun.global_position
+	var from: Node3D = alive[0]["body"]
+	var cells: Array = (dun.info["cells"] as Dictionary).keys()
+	if cells.is_empty():
+		return out
+	for _try in 60:
+		if out.size() >= want:
+			break
+		var c: Vector2i = cells[_rng.randi() % cells.size()]
+		if _blocked_cells().has(c):
+			continue
+		var w := _cell_world(c)
+		if _flat(w, exit_w) < EXPLORE_MIN_FROM_EXIT or _flat(w, from.global_position) < 6.0:
+			continue
+		var apart := true
+		for o in out:
+			if _flat(w, o) < 8.0:
+				apart = false
+		if not apart or _route_len(from, w) == 0:
+			continue
+		out.append(w)
+	return out
+
+func _explore_tick(delta: float) -> void:
+	_traps_tick()
+	_bags_tick()
+	_setpieces_tick()
+	var alive := _alive()
+	if alive.is_empty():
+		return
+	if _ex_legs.is_empty():
+		state = "descend"
+		_t = 0.0
+		_nav_reset()
+		return
+	var goal: Vector3 = _ex_legs[0]
+	if _ex_phase == "walk":
+		_ex_leg_t += delta
+		var all_there := true
+		for m in alive:
+			var b: HeroBody = m["body"]
+			if not _go_file(m, goal, 4.2 * float(TEMPER_PACE.get(_temper(m), 1.0)), delta, 1.2):
+				all_there = false
+				if int(travel.get(b, -1)) == Engine.get_process_frames():
+					Rig.play(b._anim, "Walking_A")
+				else:
+					Rig.play(b._anim, "Idle")
+		var jammed := false
+		for m in alive:
+			if stuck_on(m["body"], 3.0):
+				jammed = true
+		if all_there or jammed or _ex_leg_t > EXPLORE_LEG_S:
+			if not all_there:
+				explored_abandoned += 1
+			_ex_phase = "look"
+			_ex_t = 0.0
+		return
+	# look: the sharpest eye searches; the rest stand watch
+	var seeker := _seeker(alive)
+	for m in alive:
+		var mb: HeroBody = m["body"]
+		travel.erase(mb)
+		Rig.play(mb._anim, "Use_Item" if m == seeker else "Idle")
+	_ex_t += delta
+	if _ex_t < EXPLORE_LOOK_S:
+		return
+	explored_stops += 1
+	var h: Dictionary = seeker["h"]
+	var dc := 9 + int(floor_no / 2)
+	var d20 := _rng.randi_range(1, 20)
+	var roll := d20 + _search_bonus(h)
+	_ex_legs.pop_front()
+	var last := _ex_legs.is_empty()
+	if roll >= dc or d20 == 20 or last:
+		explored_found += 1
+		_say("%s searches (Investigation %d vs DC %d) and %s the way down." % [h["name"], roll, dc, "finds" if roll >= dc or d20 == 20 else "works out at last"])
+		_ex_legs.clear()
+		state = "descend"
+		_t = 0.0
+		_nav_reset()
+	else:
+		_say("%s searches (Investigation %d vs DC %d) and turns up nothing. On to the next corner." % [h["name"], roll, dc])
+		_ex_phase = "walk"
+		_ex_leg_t = 0.0
+		_nav_reset()
 
 func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 	# venom keeps working after the bite (spider, snake, adder, wasp)
@@ -2888,6 +3009,7 @@ func _loot(alive: Array) -> void:
 		_gold += found
 		oil = maxf(0.0, oil - 0.5)
 		_say("%s searches (Investigation %d) and turns up %d gold on floor %d." % [f["h"]["name"], st, found, floor_no])
+		_maybe_betray(alive, f, found)      # FX-16
 		_say(_fmt_line(_pick_line("cleared", "Floor %d cleared."), [floor_no]))
 	# renown (old rule): a floor cleared +1, a lord slain +6
 	var eco = town.get("economy") if town else null
@@ -3629,6 +3751,71 @@ func _initiative() -> void:
 			(mon as Monster)._swing = 0.15 + float(maxi(0, 21 - _rng.randi_range(1, 20))) * 0.06
 	if dun.lord and is_instance_valid(dun.lord):
 		dun.lord._swing = 0.15 + float(maxi(0, 19 - _rng.randi_range(1, 20))) * 0.06
+	_spot_reaction()
+
+## ---------------------------------------------------------------- FX-16: temper, fear, greed, betrayal
+## A delver's temper is fixed by who they are (the viewer's id), so the same hero reads the same way every run.
+const TEMPERS := ["swagger", "cautious", "scared", "confident", "methodical"]
+const TEMPER_PACE := {"swagger": 0.92, "cautious": 0.85, "scared": 0.95, "confident": 1.0, "methodical": 0.9}
+func _temper(m: Dictionary) -> String:
+	return String(TEMPERS[absi(String(m["uid"]).hash()) % TEMPERS.size()])
+
+static var betray_chance := 0.08      # test hook: the selftest raises it to see one
+var _spot_floor := -1
+var spot_reactions := 0               # tests read these
+var betrayals := 0
+
+## the first sight of a floor's creatures: one delver freezes (a scared one first, else the nearest to the foe), and
+## loses half a second of the opening round
+func _spot_reaction() -> void:
+	if _spot_floor == floor_no:
+		return
+	var alive := _alive()
+	var foes := _foes()
+	if alive.is_empty() or foes.is_empty():
+		return
+	_spot_floor = floor_no
+	var pick: Dictionary = alive[0]
+	var foe: Monster = foes[0]
+	var best := 1e9
+	for m in alive:
+		var dd := _flat((m["body"] as Node3D).global_position, foe.global_position)
+		if _temper(m) == "scared":
+			dd -= 1000.0
+		if dd < best:
+			best = dd
+			pick = m
+	var t := _temper(pick)
+	if t == "confident" or t == "swagger":
+		_say("%s grins at the sight of %s and draws." % [pick["h"]["name"], String(foe.def.get("name", "the creature"))])
+		spot_reactions += 1
+		return
+	pick["swing"] = float(pick.get("swing", 0.3)) + 0.5
+	spot_reactions += 1
+	_say("%s freezes at the sight of %s." % [pick["h"]["name"], String(foe.def.get("name", "the creature"))])
+
+## a Shadow-leaning delver (morality -20 or lower) may skim the seeker's find: 8% a floor, a fifth of it, capped at 40.
+## Gold only: nobody dies and nothing else changes hands.
+func _maybe_betray(alive: Array, seeker: Dictionary, found: int) -> void:
+	if alive.size() < 2 or found < 10 or town == null or not town.has_node("Morality"):
+		return
+	var mor: Node = town.get_node("Morality")
+	for m in alive:
+		if m == seeker or not mor.shadow_eligible(String(m["uid"])):
+			continue
+		if _rng.randf() >= betray_chance:
+			continue
+		var cut := mini(40, maxi(1, int(float(found) * 0.2)))
+		var sh: Dictionary = seeker["h"]
+		cut = mini(cut, int(sh.get("gold", 0)))
+		if cut <= 0:
+			return
+		sh["gold"] = int(sh["gold"]) - cut
+		(m["h"] as Dictionary)["gold"] = int((m["h"] as Dictionary).get("gold", 0)) + cut
+		mor.shift(String(m["uid"]), -3, "betrayal")
+		betrayals += 1
+		_say("%s palms %d gold out of %s's find while the party is looking the other way." % [m["h"]["name"], cut, sh["name"]])
+		return
 
 ## a creature's save against a delver's spell: d20 + floor/3 (+2 for a lord) vs
 ## the caster's spell DC (8 + proficiency + casting mod)
@@ -4187,7 +4374,7 @@ func _admit(mon: Monster) -> void:
 	mon.ground_fn = Callable(self, "_floor_y")
 	if not (dun.monsters as Array).has(mon):
 		(dun.monsters as Array).append(mon)
-	if state in ["search", "descend"]:
+	if state in ["search", "descend", "explore"]:
 		rejoined += 1
 		_back_to = state if _back_to == "" else _back_to
 		state = "fight"

@@ -313,6 +313,21 @@ function jailTick1(node) {
   node.textContent = left > 0 ? String(node.dataset.jailTpl || "Held for {time}.").replace("{time}", fmtClock(left))
     : "Your term is served. The guard is opening the door.";
 }
+// FX-48: the guard's price. One button for both cells panels: files `bail`; the game answers on the next poll.
+var bailNote = "";
+function bailBlock(h) {
+  const box = el("div", "bail-box");
+  const cost = Number(h.jail_bail_cost) || 0;
+  if (!cost) return box;
+  const pen = Number(h.jail_bail_rep) || 0;
+  const msg = el("p", "note bail-msg", bailNote);
+  const btn = actBtn("Pay bail (" + cost + " gold)", "bail-btn", "bail", {}, function(ok) {
+    bailNote = ok ? "The guard has your gold - the door opens within a few seconds." : "The guard could not take that just now.";
+    msg.textContent = bailNote;
+  });
+  box.append(btn, el("p", "note", "Paying early costs " + cost + " gold and " + pen + " Guild standing. The price drops as your term runs down."), msg);
+  return box;
+}
 function jailClockLine(h, cls, tpl) {
   const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
   const base = (p && Date.parse(p.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
@@ -7585,7 +7600,9 @@ function finderOpen(r) {
     { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
+    { kind: "bail",         group: actGroup("Cells"),   label: actLabel("bail", "Pay bail"), args: [] },      // FX-48
     { kind: "dice_throw",   group: actGroup("Dice"),    label: actLabel("dice_throw", "Throw the dice"), args: [["stake", "Stake"]] },      // FX-39
+    { kind: "craft",        group: actGroup("Craft"),    label: actLabel("craft", "Craft a piece"), args: [["recipe", "Recipe"]] },      // FX-55
     { kind: "checkin",      group: actGroup("Daily"),   label: actLabel("checkin", "Check in for the day"), args: [] },      // FX-51
     { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
     { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
@@ -9092,6 +9109,7 @@ function finderOpen(r) {
   var MATERIAL_ICONS = { bell_bronze: "web/icons/materials/bell_bronze.png", bellsteel_bar: "web/icons/materials/bellsteel_bar.png", bone_shard: "web/icons/materials/bone_shard.png", dragon_tooth: "web/icons/materials/dragon_tooth.png", ember_coal: "web/icons/materials/ember_coal.png", guild_steel_ingot: "web/icons/materials/guild_steel_ingot.png", hazel_heartwood: "web/icons/materials/hazel_heartwood.png", iron_ore: "web/icons/materials/iron_ore.png", lamp_glass: "web/icons/materials/lamp_glass.png", linen_thread: "web/icons/materials/linen_thread.png", reed_bundle: "web/icons/materials/reed_bundle.png", rune_slate: "web/icons/materials/rune_slate.png", tanned_hide: "web/icons/materials/tanned_hide.png", timber: "web/icons/materials/timber.png", waxed_cord: "web/icons/materials/waxed_cord.png", wool_cloth: "web/icons/materials/wool_cloth.png", wyrm_scale: "web/icons/materials/wyrm_scale.png" };
   function materialIcon(key) { var src = MATERIAL_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "material-icon"; img.width = 20; img.height = 20; img.loading = "lazy"; return img; }
   const craftRoot = $("craftBody"), craftStat = $("craftStatus");
+  var craftNote = "";      // FX-55: survives the repaint a new snapshot triggers
   function paintCraft() {
     if (!craftRoot) return;
     craftRoot.replaceChildren();
@@ -9150,10 +9168,23 @@ function finderOpen(r) {
           li.append(mUl);
         }
         li.setAttribute("aria-label", (CRAFT_TEXT.aria_recipe || "Recipe for {item}").replace("{item}", rName));
+        if (r.id) {      // FX-55: files craft {recipe}; the game checks level, materials and gold again
+          const cb = actBtn("Craft", "craft-recipe-btn", "craft", { recipe: String(r.id) }, function(ok) { craftNote = ok ? "The smith has your order - the piece lands on your shelf within a few seconds." : "The smithy could not take that order just now."; const n = craftRoot.querySelector(".craft-note"); if (n) n.textContent = craftNote; });
+          if (!r.can) { cb.disabled = true; cb.title = "You lack the materials, the gold or the smithy level."; }
+          li.append(cb);
+        }
         ul.append(li);
       });
       card.append(ul);
     }
+    // FX-55: what the hero carries, and what has come off the anvil
+    const stashRows = Array.isArray(h.craft_stash) ? h.craft_stash : [];
+    card.append(el("h4", "room-h", "Your materials"));
+    if (!stashRows.length) card.append(el("p", "note", "You carry no materials yet. Ore and timber come from clearing delve floors; bone and reed from lords and the river."));
+    else { const sul = el("ul", "room-list"); stashRows.slice(0, 30).forEach(function(m) { if (!m || typeof m !== "object") return; const li = el("li", "room-row"); const mk = String(m.id || ""); const mi = materialIcon(mk); if (mi) li.append(mi); li.append(el("b", "", clean(String(m.name || mk), 40)), el("span", "", " x" + (Number(m.n) || 0))); sul.append(li); }); card.append(sul); }
+    const forgedRows = Array.isArray(h.craft_forged) ? h.craft_forged : [];
+    if (forgedRows.length) { card.append(el("h4", "room-h", "Forged by you")); card.append(el("p", "note", forgedRows.slice(-20).map(function(x) { return clean(String(x), 40); }).join(", "))); }
+    card.append(el("p", "note craft-note", craftNote));
     if (CRAFT_TEXT.found_note) card.append(el("p", "note craft-found", CRAFT_TEXT.found_note));
     craftRoot.append(card);
   }
@@ -10011,6 +10042,7 @@ function finderOpen(r) {
       } else {
         jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
       }
+      jailSection.append(bailBlock(h));      // FX-48
     } else {
       jailSection.append(el("p", "morality-jail-line", MORALITY_TEXT.jail_free || "You are free."));
     }
@@ -10858,6 +10890,7 @@ function finderOpen(r) {
       } else {
         jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
       }
+      jailDiv.append(bailBlock(h));      // FX-48
     } else {
       jailDiv.append(el("p", "shadow-jail-line", SHADOW_TEXT.jail_out || "You are free."));
     }

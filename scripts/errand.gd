@@ -17,6 +17,18 @@ var _posted: Array = []         # current board (BOARD_SIZE jobs)
 var _day := -1                  # economy.day when board was built
 var _loaded := false
 
+## FX-21: the board is alive between real viewers. Town folk ("npc:N") take 2-3 jobs a rotation and finish
+## them 60-90 s later so the Chronicle has a steady trickle. A real viewer who takes a job an NPC holds wins.
+const NPC_FIRST_CLAIMS := 3
+const NPC_MAX_PER_ROTATION := 6
+const NPC_DUR_MIN := 60.0
+const NPC_DUR_MAX := 90.0
+var _npc: Dictionary = {}       # job id -> {npc, name, title, giver, pay, end_at}
+var _npc_due: Array = []        # [{at: unix, }] claims still to happen this rotation
+var _npc_done := 0              # NPC jobs finished this rotation
+var _npc_seq := 0
+var _tick_t := 0.0
+
 func setup(t: Node) -> void:
 	town = t
 	print("ERRAND on: System 15 (town jobs board, %d-slot rotation)" % BOARD_SIZE)
@@ -67,6 +79,103 @@ func rotate() -> void:
 		shuffled[i] = shuffled[j]
 		shuffled[j] = tmp
 	_posted = shuffled.slice(0, mini(BOARD_SIZE, shuffled.size()))
+	print("[ERRAND-ROTATE] day=%d count=%d" % [day, _posted.size()])
+	_npc.clear()
+	_npc_due.clear()
+	_npc_done = 0
+	var now := Time.get_unix_time_from_system()
+	for i in mini(NPC_FIRST_CLAIMS, _posted.size()):
+		_npc_due.append(now + 8.0 + float(i) * rng.randf_range(12.0, 28.0))
+
+func _process(delta: float) -> void:
+	_tick_t += delta
+	if _tick_t < 1.0:
+		return
+	_tick_t = 0.0
+	if town == null or town.get("economy") == null:
+		return
+	if int(town.economy.day) != _day or _posted.is_empty():
+		rotate()
+	_tick_npc()
+	_tick_heroes()
+
+## Real heroes' errands finish on the clock, not only when somebody next opens the board or a snapshot builds.
+func _tick_heroes() -> void:
+	var r := _roster()
+	if r == null:
+		return
+	for uid in r.heroes.keys():
+		var h: Dictionary = r.heroes[uid]
+		if String(h.get("errand", "")) != "":
+			_check_complete(h, String(uid))
+
+func _npc_name() -> String:
+	var folk: Array = []
+	for p in town.get("people"):
+		if p != null and is_instance_valid(p) and String(p.get("person_name")) != "":
+			folk.append(String(p.get("person_name")))
+	if folk.is_empty():
+		return "A townsperson"
+	return String(folk[randi() % folk.size()])
+
+func _job_taken(job_id: String, title: String) -> bool:
+	if _npc.has(job_id):
+		return true
+	var r := _roster()
+	if r != null:
+		for uid in r.heroes.keys():
+			if String((r.heroes[uid] as Dictionary).get("errand", "")) == title:
+				return true
+	return false
+
+## Who holds this job right now ("" = open). The hub reads it from the board block.
+func taken_by(j: Dictionary) -> String:
+	var id := String(j.get("id", ""))
+	if _npc.has(id):
+		return String((_npc[id] as Dictionary).get("name", ""))
+	var r := _roster()
+	if r != null:
+		var t := String(j.get("title", id))
+		for uid in r.heroes.keys():
+			var h: Dictionary = r.heroes[uid]
+			if String(h.get("errand", "")) == t:
+				return String(h.get("name", ""))
+	return ""
+
+func _tick_npc() -> void:
+	var now := Time.get_unix_time_from_system()
+	# finish
+	for jid in _npc.keys():
+		var c: Dictionary = _npc[jid]
+		if now >= float(c["end_at"]):
+			print("[ERRAND-COMPLETE] viewer=%s pay=%dg" % [c["npc"], int(c["pay"])])
+			if town:
+				town.chronicle_line("%s finishes the \"%s\" errand and pockets %dg." % [c["name"], c["title"], int(c["pay"])], "town", [String(c["name"])])
+			_npc.erase(jid)
+			_npc_done += 1
+			if _npc_done + _npc.size() + _npc_due.size() < NPC_MAX_PER_ROTATION:
+				_npc_due.append(now + randf_range(15.0, 45.0))
+	# claim
+	for i in range(_npc_due.size() - 1, -1, -1):
+		if now < float(_npc_due[i]):
+			continue
+		_npc_due.remove_at(i)
+		var open: Array = []
+		for j: Dictionary in _posted:
+			if not _job_taken(String(j.get("id", "")), String(j.get("title", j.get("id", "")))):
+				open.append(j)
+		if open.is_empty():
+			continue
+		var job: Dictionary = open[randi() % open.size()]
+		_npc_seq += 1
+		var nid := "npc:%d" % (1 + (_npc_seq - 1) % 6)
+		var nm := _npc_name()
+		var pay := _pay(int(job.get("pay_band", 1)))
+		_npc[String(job.get("id", ""))] = {"npc": nid, "name": nm, "title": String(job.get("title", "")),
+			"giver": String(job.get("giver", "")), "pay": pay, "end_at": now + randf_range(NPC_DUR_MIN, NPC_DUR_MAX)}
+		print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [nid, nm, String(job.get("id", "")), pay])
+		if town:
+			town.chronicle_line("%s takes the \"%s\" errand from %s (pays %dg)." % [nm, String(job.get("title", "")), String(job.get("giver", "")), pay], "town", [nm])
 
 ## The jobs on today's board. Snapshot_pub reads this.
 func posted() -> Array:
@@ -113,12 +222,19 @@ func accept(user_id: String, errand_id: String) -> String:
 	if job.is_empty():
 		return "That job is not on the board."
 	var pay := _pay(int(job.get("pay_band", 1)))
+	var jid := String(job.get("id", ""))
+	if _npc.has(jid):
+		print("[ERRAND-REAL-WINS] npc=%s job=%s viewer=%s" % [String((_npc[jid] as Dictionary).get("npc", "")), jid, user_id])
+		_npc.erase(jid)
 	h["errand"] = String(job.get("title", job.get("id", "")))
 	h["errand_kind"] = String(job.get("kind", ""))
 	h["errand_giver"] = String(job.get("giver", ""))
 	h["errand_pay"] = pay
 	h["errand_at"] = Time.get_unix_time_from_system()
 	r.changed.emit(user_id)
+	print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [user_id, String(h.get("name", "")), jid, pay])
+	if town:
+		town.chronicle_line("%s takes the \"%s\" errand from %s (pays %dg)." % [String(h.get("name", "")), String(h["errand"]), String(h["errand_giver"]), pay], "town", [String(h.get("name", ""))])
 	return "Job taken: %s for %s. Pay: %d gold." \
 		% [String(h["errand"]), String(h["errand_giver"]), pay]
 
@@ -144,6 +260,9 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	h["errand_total"] = int(h.get("errand_total", 0)) + 1
 	# S300: notification_lines wiring (capture errand name before _clear resets it)
 	var _ename := String(h.get("errand", ""))
+	print("[ERRAND-COMPLETE] viewer=%s pay=%dg" % [user_id, pay])
+	if town:
+		town.chronicle_line("%s finishes the \"%s\" errand and pockets %dg." % [String(h.get("name", "")), _ename, pay], "town", [String(h.get("name", ""))])
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "errand_done", {"name": h.get("name", ""), "item": _ename, "gold": str(pay)})
 	if town and town.morality != null:

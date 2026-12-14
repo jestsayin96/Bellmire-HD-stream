@@ -763,6 +763,8 @@ func _ready() -> void:
         get_tree().create_timer(15.0, true, false, true).timeout.connect(_audit_mayo)
     if OS.get_environment("JESTS_SELFTEST") == "festival":
         get_tree().create_timer(12.0, true, false, true).timeout.connect(func(): print("[SELFTEST] start_festival -> ", start_festival("gift", ["Tester"], "Tester")))
+    if OS.get_environment("JESTS_SELFTEST").contains("errand"):
+        call_deferred("_selftest_errand")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -6475,6 +6477,17 @@ var _keepers_posted := 0   # FX-17 #12: shopkeepers set at their counters
 
 ## FX-18 D: which townsfolk still render pale? Every body's surfaces AFTER the mayo fallback ran: role, model, mesh,
 ## texture or not, albedo. Prints one [MAYO-AUDIT] line per pale-looking untextured surface plus a per-model summary.
+## FX-21: one fake viewer enlists and takes the first posted job through the real Errand.accept path (what the hub's
+## order desk calls), so the per-hero errand block and the claim/complete lines are exercised. Offline, saves nothing.
+func _selftest_errand() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void: chat_line("2001", "ErrandTester", "!enlist knight"))
+    get_tree().create_timer(15.0, true, false, true).timeout.connect(func() -> void:
+        var board: Array = errand.posted()
+        if board.is_empty():
+            print("[SELFTEST] errand: board empty")
+            return
+        print("[SELFTEST] errand accept -> ", errand.accept("2001", String((board[0] as Dictionary).get("id", "")))))
+
 ## FX-19: a bogus-hero reclaim redemption through the real handler (no socket, no Helix: offline), and the J dump on a merchant
 func _selftest_reclaim() -> void:
     var es := TwitchEventSub.new()

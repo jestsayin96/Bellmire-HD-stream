@@ -305,6 +305,8 @@ func _errand_board_block() -> Dictionary:
             "desc": String(j.get("desc", "")),
             "offer": String(j.get("offer", "")),
             "pay_band": int(j.get("pay_band", 1)),
+            "taken_by": clean_name(str(er.taken_by(j))),      # FX-21: "" = open, else who holds it
+            "status": "taken" if str(er.taken_by(j)) != "" else "open",
         })
     # hub_errand_text from lore_lines.json (pre-staged C-342)
     # D-SV167: C-342 never shipped _text_dicts on town.gd. Use town.get() to
@@ -1378,6 +1380,12 @@ func publish() -> bool:
         "User-Agent: " + USER_AGENT,
     ])
     if dry:
+        var dump_to := OS.get_environment("JESTS_SNAPSHOT_DUMP")      # FX-21 verification: the last payload, to a file
+        if dump_to != "":
+            var df := FileAccess.open(dump_to, FileAccess.WRITE)
+            if df != null:
+                df.store_string(body)
+                df.close()
         _on_done(HTTPRequest.RESULT_SUCCESS, 200, PackedStringArray(), PackedByteArray())
         return true
     var err := _http.request(url + TABLE_PATH, hd, HTTPClient.METHOD_POST, body)

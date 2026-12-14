@@ -109,7 +109,7 @@ func accept(uid: String, cid: String) -> String:
 	_emit(uid)
 	var cn := String(CATALOGUE[_by_id[cid]]["name"])
 	print("[SHADOW-CLAIM] npc=%s contract=%s name=%s" % [uid, cid, String(h.get("name", ""))])
-	_feed("%s takes a contract from the Dark Guild: %s." % [String(h.get("name", "Someone")), cn], String(h.get("name", "")))
+	_feed(_shadow_line("dark_contract_accept", {"name": String(h.get("name", "Someone")), "contract": cn}, "%s takes a contract from the Dark Guild: %s." % [String(h.get("name", "Someone")), cn]), String(h.get("name", "")))
 	return "Contract taken: %s. Come back in %d seconds to claim it." % [String(CATALOGUE[_by_id[cid]]["name"]), int(DURATION)]
 
 func claim(uid: String) -> String:
@@ -138,7 +138,7 @@ func claim(uid: String) -> String:
 			town.morality.shift(uid, -int(c["moral"]), "contract_" + String(c["kind"]))
 		line = "%s: %s is done. +%dg, +%d rank (%s)." % [c["name"], name_, int(c["gold"]), int(c["rank"]), rank_title(int(h["shadow_rank_pts"]))]
 		print("[SHADOW-COMPLETE] npc=%s contract=%s result=ok gold=%d" % [uid, cid, int(c["gold"])])
-		_feed("%s finishes \"%s\" and pockets %dg in Dark Guild coin." % [name_, c["name"], int(c["gold"])], name_)
+		_feed(_shadow_line("dark_contract_done", {"name": name_, "contract": String(c["name"]), "gold": str(int(c["gold"]))}, "%s finishes \"%s\" and pockets %dg in Dark Guild coin." % [name_, c["name"], int(c["gold"])]), name_)
 		match String(c["kind"]):
 			"assassinate": line += _kill_one()
 			"steal": line += _skim_treasury(int(c["gold"]))
@@ -147,7 +147,7 @@ func claim(uid: String) -> String:
 			town.morality.jail(uid, 1.0)
 		line = "%s: %s is caught and thrown in jail." % [c["name"], name_]
 		print("[SHADOW-COMPLETE] npc=%s contract=%s result=caught" % [uid, cid])
-		_feed("%s is caught running \"%s\" and dragged to the town cells." % [name_, c["name"]], name_)
+		_feed(_shadow_line("dark_contract_caught", {"name": name_, "contract": String(c["name"])}, "%s is caught running \"%s\" and dragged to the town cells." % [name_, c["name"]]), name_)
 	_emit(uid)
 	return line
 
@@ -228,3 +228,31 @@ static func _dark_kill_pool() -> Array:
 			if v is Array:
 				_dark_kill_cache = v as Array
 	return _dark_kill_cache
+
+
+# FX-25 followup: lore variant picker for the 3 dark contract Chronicle beats
+# (accept/done/caught) and the hall job beat. Loads lore_lines.json once per
+# session; falls back to the caller's hardcoded wording if pool missing.
+static var _shadow_lore_cache: Dictionary = {}
+static var _shadow_lore_loaded: bool = false
+
+static func _shadow_line(key: String, tokens: Dictionary, fallback: String) -> String:
+	if not _shadow_lore_loaded:
+		_shadow_lore_loaded = true
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				var sh: Variant = (parsed as Dictionary).get("shadow_hall", {})
+				if sh is Dictionary:
+					for k in ["dark_contract_accept", "dark_contract_done", "dark_contract_caught", "dark_hall_job"]:
+						var v: Variant = (sh as Dictionary).get(k, [])
+						if v is Array and not (v as Array).is_empty():
+							_shadow_lore_cache[k] = v as Array
+	var pool: Array = _shadow_lore_cache.get(key, [])
+	if pool.is_empty():
+		return fallback
+	var tmpl: String = String(pool[randi() % pool.size()])
+	for tk in tokens:
+		tmpl = tmpl.replace("{" + String(tk) + "}", String(tokens[tk]))
+	return tmpl

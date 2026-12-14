@@ -20,6 +20,11 @@ const DRIFT_LINES := [
 	"%s drinks late with folk the watch does not like.",
 	"%s keeps one hand on a purse that is not theirs.",
 	"%s lingers by the river after dark, and nobody asks why.",
+	"%s is seen at the cellar door of the Hall again.",
+	"The guard has been asked about %s twice this week.",
+	"%s walks a little quieter than they used to.",
+	"%s turned up with coin that had no honest story.",
+	"%s was seen slipping a chit to someone who never pays for drinks.",
 ]
 
 func setup(t: Node) -> void:

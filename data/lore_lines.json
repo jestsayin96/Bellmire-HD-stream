@@ -23151,6 +23151,33 @@
       "{name} was warm at midnight and cold at dawn. The street whispers one name.",
       "They pulled {name} from the Ford. The blow was clean, the water was quiet.",
       "{name} is dead. The guard will ask around. The guard knows the answer."
+    ],
+    "dark_contract_accept": [
+      "{name} takes a contract from the Dark Guild: {contract}.",
+      "{name} picks up a Dark Guild chit. The work is {contract}.",
+      "The Dark Guild's clerk hands {name} an envelope. The job: {contract}.",
+      "{name} is seen leaving the cellar door with instructions. {contract}.",
+      "A quiet handshake in the back room. {name} has taken {contract}."
+    ],
+    "dark_contract_done": [
+      "{name} finishes \"{contract}\" and pockets {gold}g in Dark Guild coin.",
+      "The Dark Guild pays {name} {gold}g. The work was \"{contract}\" and it is done.",
+      "{name} brings in \"{contract}\" clean. The purse is {gold}g.",
+      "The cellar door opens briefly for {name}. {gold}g for \"{contract}\".",
+      "The ledger reads \"{contract}\" done, {gold}g paid out. {name} did it."
+    ],
+    "dark_contract_caught": [
+      "{name} is caught running \"{contract}\" and dragged to the town cells.",
+      "The watch caught {name} mid-\"{contract}\". The cells are opening.",
+      "{name} tried \"{contract}\" and the guard was waiting. Off to the cells.",
+      "A whistle, a scuffle, and {name} was down. \"{contract}\" was the job.",
+      "{name} fell short on \"{contract}\". The guard has them now."
+    ],
+    "dark_hall_job": [
+      "{name} runs a {job} job for the Dark Guild and comes back with {gold}g.",
+      "The Hall sends {name} on {job}. {gold}g on return.",
+      "{name} finishes a {job} job quiet. The Hall pays {gold}g.",
+      "{job}. {name} takes the pay — {gold}g — and does not say more."
     ]
   },
   "economy_lines": {

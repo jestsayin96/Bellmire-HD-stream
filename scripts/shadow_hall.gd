@@ -204,7 +204,7 @@ func job(uid: String) -> String:
 	if town.morality != null:
 		town.morality.shift(uid, JOB_SHIFT, "shadow_job")
 	print("[SHADOW-JOB] npc=%s job=%s pay=%d" % [uid, job_type, pay])
-	town.chronicle_line("%s runs a %s job for the Dark Guild and comes back with %dg." % [String(h.get("name", "Someone")), job_type, pay], "town", [String(h.get("name", ""))])
+	town.chronicle_line(ShadowBoard._shadow_line("dark_hall_job", {"name": String(h.get("name", "Someone")), "job": job_type, "gold": str(pay)}, "%s runs a %s job for the Dark Guild and comes back with %dg." % [String(h.get("name", "Someone")), job_type, pay]), "town", [String(h.get("name", ""))])
 	return "%s completes a %s job. Earned %dg." % [String(h.get("name", "Someone")), job_type, pay]
 
 

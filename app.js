@@ -9301,7 +9301,7 @@ function finderOpen(r) {
       return;
     }
     // Open bets from town snapshot
-    const t = last;
+    const t = last && last.payload;      // FX-23: the book lives in the payload, not on the row
     const openBets = (t && Array.isArray(t.bets_open)) ? t.bets_open : [];
     const openCard = el("div", "bets-open");
     openCard.append(el("h4", "room-h", BETS_TEXT.open || "Open bets"));
@@ -9320,6 +9320,10 @@ function finderOpen(r) {
         if (bet.pool != null) li.append(el("span", "bets-pool", " " + (BETS_TEXT.pool || "In the pot: {gold} gold").replace("{gold}", String(bet.pool))));
         if (bet.closes) li.append(el("span", "bets-closes", " " + (BETS_TEXT.closes || "Bets close in {time}.").replace("{time}", clean(String(bet.closes), 30))));
         if (bet.closed) li.append(el("span", "bets-closed-now", " " + (BETS_TEXT.closed_now || "Bets are closed.")));
+        if (Array.isArray(bet.options) && bet.options.length) {      // FX-23: each side's live pot
+          const ol = el("span", "bets-options note", " \u00b7 " + bet.options.slice(0, 6).map(function(o) { return o && typeof o === "object" ? cleanName(String(o.name || "")).slice(0, 20) + " " + (+o.pool || 0) + "g" : ""; }).filter(Boolean).join(" / "));
+          li.append(ol);
+        }
         ul.append(li);
       });
       openCard.append(ul);
@@ -9349,8 +9353,9 @@ function finderOpen(r) {
         const li = el("li", "room-row bets-row bets-done");
         var sIco = betIcon(sb.result === "won" ? "won" : sb.result === "lost" ? "lost" : sb.result === "push" ? "push" : "closed");
         if (sIco) li.append(sIco);
-        const subj = sb.name ? clean(String(sb.name), 40) : "?";
+        const subj = sb.name ? clean(String(sb.name), 60) : "?";
         li.append(el("b", "bets-subj", (BETS_TEXT.subject || "On: {name}").replace("{name}", subj)));
+        if (sb.result == null && sb.pool != null) li.append(el("span", "note", " \u00b7 " + (+sb.pool || 0) + "g in the pot"));
         if (sb.result === "won") li.append(el("span", "bets-won", " " + (BETS_TEXT.won || "You won {gold} gold.").replace("{gold}", String(sb.gold || 0))));
         else if (sb.result === "lost") li.append(el("span", "bets-lost", " " + (BETS_TEXT.lost || "You lost {gold} gold.").replace("{gold}", String(sb.gold || 0))));
         else if (sb.result === "push") li.append(el("span", "bets-push", " " + (BETS_TEXT.push || "No result. Your stake is returned.")));
@@ -11856,6 +11861,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintBets(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

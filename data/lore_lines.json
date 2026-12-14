@@ -23141,7 +23141,17 @@
       "shadow_card": "Shadow Hall: {name}",
       "not_member": "You are not a member. The Hall will not talk to you.",
       "banished": "Banished. The Hall will have you. Nothing else will."
-    }
+    },
+    "dark_kill": [
+      "{name} is found dead. The Dark Guild's work.",
+      "{name} did not wake. The Dark Guild's work, the town murmurs.",
+      "A child found {name} cold in the alley. The guard knows the hand.",
+      "{name} is in the churchyard before noon. Nobody says the Dark Guild, so everybody thinks it.",
+      "The baker's dog turned up {name}. The Dark Guild left no sign but the silence.",
+      "{name} was warm at midnight and cold at dawn. The street whispers one name.",
+      "They pulled {name} from the Ford. The blow was clean, the water was quiet.",
+      "{name} is dead. The guard will ask around. The guard knows the answer."
+    ]
   },
   "_note_c255": "C-255: shadow_hall is the System 44 word set (Shadow Hall tiers, town standing, 24 criminal jobs, crime Chronicle, jail, NPC refusals, detection, guild switching, PvP bounty lines, hub text). Nothing reads it yet; the game build wires the engine half and the hub lane reads hub_text. No new data file.",
   "_note_c256": "C-256: thickens the thin phase-2 pools (sell, stone, vault) in phase2_words and phase2_words_alt. Additive; same tokens as the pools they extend. phase2_words_alt2 is untouched and stays dead on purpose.",

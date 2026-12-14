@@ -163,7 +163,13 @@ func _kill_one() -> String:
 		return " (no one in town is fit to be a mark)"
 	var mark: Townsfolk = cands[randi() % cands.size()]
 	var nm := String(mark.person_name)
-	town.bury(mark, "%s is found dead. The Dark Guild's work." % nm)
+	# FX-25 followup: pick from shadow_hall.dark_kill variants so repeat
+	# assassinations don't read the same line every time. Falls back to the
+	# original wording if the lore pool is missing or empty.
+	var _pool: Array = _dark_kill_pool()
+	var _tmpl: String = ("%s is found dead. The Dark Guild's work."
+		if _pool.is_empty() else String(_pool[randi() % _pool.size()]))
+	town.bury(mark, _tmpl.replace("{name}", nm) if "{name}" in _tmpl else (_tmpl % nm))
 	return " %s is dead." % nm
 
 func _skim_treasury(g: int) -> String:
@@ -201,3 +207,24 @@ func hero_snapshot(uid: String) -> Dictionary:
 	if String(h.get("contract_active", "")) != "":
 		out["ready_in"] = maxi(0, int(ceil(DURATION - (Time.get_unix_time_from_system() - float(h.get("contract_at", 0.0))))))
 	return out
+
+
+## FX-25 followup: static cache of shadow_hall.dark_kill lines from
+## lore_lines.json so assassination deaths read a different variant each
+## time. Loaded once per session; empty list falls back to the hardcoded
+## line in _hit().
+static var _dark_kill_cache: Array = []
+static var _dark_kill_loaded: bool = false
+
+static func _dark_kill_pool() -> Array:
+	if _dark_kill_loaded:
+		return _dark_kill_cache
+	_dark_kill_loaded = true
+	var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+	if f:
+		var parsed: Variant = JSON.parse_string(f.get_as_text())
+		if parsed is Dictionary:
+			var v: Variant = (parsed as Dictionary).get("shadow_hall", {}).get("dark_kill", [])
+			if v is Array:
+				_dark_kill_cache = v as Array
+	return _dark_kill_cache

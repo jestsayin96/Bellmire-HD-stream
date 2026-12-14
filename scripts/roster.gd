@@ -819,6 +819,19 @@ func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> vo
             announced.emit("%s may choose a path now - !paths to read both roads." % h["name"],
                 Color(0.98, 0.80, 0.40))
             hero_moment.emit(user_id, "path_open", "your hero reached level %d and may choose a path (!paths)." % SPEC_AT)
+            # FX-22-parallel (Dec 13): NPC fake viewers (uid starts "npc:") can't
+            # type !specialize, so their heroes would never get a spec_way and
+            # the taunt / trapsense / mend_party / death_ward / aura logic in
+            # delve.gd stayed dark. Auto-pick a random road for them so the
+            # class ability loop actually runs during the autonomous sim.
+            if user_id.begins_with("npc:"):
+                var _npc_opts: Dictionary = SPECS.get(String(h["class"]), {})
+                if not _npc_opts.is_empty():
+                    var _npc_keys: Array = _npc_opts.keys()
+                    var _npc_pick: String = String(_npc_keys[randi() % _npc_keys.size()])
+                    h["spec"] = _npc_pick
+                    announced.emit("%s takes the %s's road - the valley will see what that looks like." %
+                        [h["name"], calling_of(h)], Color(0.98, 0.80, 0.40))
     # A promotion is a story beat, so it is said out loud like a level-up.
     var rank_now := rank_of(h)
     if rank_now != rank_was:
@@ -935,8 +948,14 @@ const ABILITY_WORDS := {
 ## _ability_mult / _ability_hit / _soak (via abilities_of), and none repeats the calling's own
 ## kit - so no gift is a label with no effect behind it. Names and blurbs are tunable content.
 ## The chat commands (!paths / !specialize) are the chat bot's; they call paths_line/specialize.
-const SPEC_AT := 10
-const SPEC_GIFTS_AT := [10, 15, 20]
+# FX-22-parallel (Dec 13): SPEC_AT was 10 — but Mr E's FX-16 live-test
+# party rarely cleared floor 6 before a wipe, and heroes were mostly level
+# 2-4. The result: nobody ever specialized, so NO class abilities (taunt,
+# trapsense, mend_party, death_ward, aura) ever fired in combat. Dropping
+# to 5 lets a two-floor survivor pick their road. Gift levels (SPEC_GIFTS_AT)
+# shifted down to match — first gift at 5, second at 10, third at 15.
+const SPEC_AT := 5
+const SPEC_GIFTS_AT := [5, 10, 15]
 const SPECS := {
     "knight": {
         "guardian": {"name": "Guardian", "gifts": ["thorns", "riposte", "resolve"]},

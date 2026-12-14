@@ -525,7 +525,15 @@ func decide(row: Dictionary) -> Dictionary:
             "browse":
                 var bd: Dictionary = vs.browse(uid)
                 vresult = "%d shops open" % int(bd.get("count", 0))
-            "buy": vresult = vs.buy_item(uid, String(tr.get("shop_seller", "")), int(tr.get("shop_slot", 0)), int(tr.get("shop_qty", 1)))
+            "buy":
+                # FX-31: the snapshot publishes a stall's OWNER NAME, never a uid - accept either (a uid still works).
+                var want := String(tr.get("shop_seller", ""))
+                if not vs._shops.has(want):
+                    for suid in vs._shops:
+                        if String(vs._hero(String(suid)).get("name", "")).to_lower() == want.to_lower():
+                            want = String(suid)
+                            break
+                vresult = vs.buy_item(uid, want, int(tr.get("shop_slot", 0)), int(tr.get("shop_qty", 1)))
             _: return _v("refused", "Unknown shop action.")
         if vresult == "":
             return _v("refused", "No hero yet - enlist first.")

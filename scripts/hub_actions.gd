@@ -402,6 +402,15 @@ func decide(row: Dictionary) -> Dictionary:
             return _v("refused", "The bank is not open yet.")
         var bk: Node = town.get_node("Bank")
         var br := ""
+        var bw := {}
+        var br_h: Dictionary = (town.get("roster") as Roster).get_hero(uid)
+        if not br_h.is_empty() and not (String(tr["bank"]) == "deposit" and int(br_h.get("gold", 0)) < int(tr["amount"])):
+            var bop: String = String(tr["bank"])
+            var bamt: int = int(tr["amount"])
+            bw = _walk_then(uid, "square", "the bank", func() -> String:
+                return String(bk.deposit(uid, bamt) if bop == "deposit" else bk.withdraw(uid, bamt)))
+        if not bw.is_empty():
+            return bw
         if String(tr["bank"]) == "deposit":
             br = bk.deposit(uid, int(tr["amount"]))
         elif String(tr["bank"]) == "withdraw":
@@ -437,6 +446,10 @@ func decide(row: Dictionary) -> Dictionary:
         if not town.has_node("Errand"):
             return _v("refused", "The job board is not open yet.")
         var er: Node = town.get_node("Errand")
+        var ew := _walk_then(uid, "well", "the job board", func() -> String:
+            return String(er.accept(uid, String(tr["errand"]))))
+        if not ew.is_empty():
+            return ew
         var eresult: String = er.accept(uid, String(tr["errand"]))
         if eresult == "":
             return _v("refused", "No hero yet - enlist first.")
@@ -445,6 +458,12 @@ func decide(row: Dictionary) -> Dictionary:
     if tr.has("craft_recipe"):
         if not town.has_node("Crafting"):
             return _v("refused", "The workshop is not open yet.")
+        var ck2: Node = town.get_node("Crafting")
+        var cw := _walk_then(uid, "forge", "the forge", func() -> String:
+            var cres: Dictionary = ck2.craft_recipe(uid, String(tr["craft_recipe"]))
+            return String(cres.get("msg", "")))
+        if not cw.is_empty():
+            return cw
         var crr: Dictionary = town.get_node("Crafting").craft_recipe(uid, String(tr["craft_recipe"]))
         if String(crr.get("err", "")) == "no_hero":
             return _v("refused", "No hero yet - enlist first.")
@@ -504,6 +523,11 @@ func decide(row: Dictionary) -> Dictionary:
             return _v("refused", "The training yard is not open yet.")
         var tg: Node = town.get_node("TrainingGround")
         var tresult := ""
+        if String(tr["train"]) == "enter":
+            var tw := _walk_then(uid, "well", "the training yard", func() -> String:
+                return String(tg.enter(uid)))
+            if not tw.is_empty():
+                return tw
         match String(tr["train"]):
             "enter": tresult = tg.enter(uid)
             "leave": tresult = tg.leave(uid)
@@ -647,6 +671,16 @@ func decide(row: Dictionary) -> Dictionary:
     if out.strip_edges() == "":
         return {}
     return _v("done", out)
+
+## B-03: walk first, work on arrival. Returns {} when the hero cannot walk (the caller acts now).
+func _walk_then(uid: String, place: String, label: String, work: Callable) -> Dictionary:
+    if town == null or not town.has_method("hub_walk_then"):
+        return {}
+    if not bool(town.hub_walk_then(uid, place, work)):
+        return {}
+    var r: Roster = town.get("roster")
+    var hn := String(r.get_hero(uid).get("name", "Your hero")) if r else "Your hero"
+    return _v("done", "%s sets off for %s - it is done on arrival." % [hn, label])
 
 static func _v(status: String, result: String) -> Dictionary:
     return {"status": status, "result": result.strip_edges().substr(0, RESULT_MAX)}

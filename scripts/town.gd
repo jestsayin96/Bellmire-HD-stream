@@ -7843,6 +7843,34 @@ func _on_shop(uid: String, kind: String) -> void:
                 b.refresh())
             return
 
+## B-03: a hub action that needs a place walks the viewer's hero THERE first and does the work on arrival
+## (or after a 75 s guard if the walk sticks). Returns false when the hero cannot walk (not in town, already
+## on an errand) - the caller then acts at once. `work` returns the result line, which goes to the Chronicle.
+func hub_walk_then(uid: String, place: String, work: Callable) -> bool:
+    if not heroes.has(uid):
+        return false
+    var b: HeroBody = heroes[uid]
+    if b.errand != "":
+        return false
+    var dest: Vector3 = director_pos(place)
+    var slot := float(heroes.keys().find(uid) % 4) - 1.5
+    dest += Vector3(slot * 1.6, 0.0, 3.5)
+    var fired := [false]
+    var run := func() -> void:
+        if fired[0]:
+            return
+        fired[0] = true
+        var line := String(work.call())
+        if line.strip_edges() != "":
+            feed.append(line)
+            var hn := String(roster.get_hero(uid).get("name", ""))
+            if hn != "":
+                tag_feed("find", [hn])
+    b.go(dest, "hub_" + place, func() -> void:
+        run.call())
+    get_tree().create_timer(75.0).timeout.connect(run)
+    return true
+
 func _note_order(uid: String, kind: String, before: Array) -> void:
     var h := roster.get_hero(uid)
     if h.is_empty() or not heroes.has(uid) or (heroes[uid] as HeroBody).errand != kind:
@@ -10309,6 +10337,11 @@ func _selftest_goods() -> void:
         print("[SELFTEST] SELL worn -> ", roster.sell("5801", String(accs[ak]["name"])))
         h["acc"] = {}
         print("[SELFTEST] SELL spare -> ", roster.sell("5801", String(accs[ak]["name"])), " owned=", h["owned"])
+        Engine.time_scale = 4.0
+        var bg0: int = int(h["gold"])
+        print("[SELFTEST] WALK bank deposit -> ", JSON.stringify(desk.decide({"id": 90, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "bank_deposit", "args": {"amount": 100}})), " gold now ", int(h["gold"]), " (was ", bg0, ")")
+        get_tree().create_timer(30.0, true, false, true).timeout.connect(func() -> void:
+            print("[SELFTEST] WALK after: gold ", int(h["gold"]), " feed tail: ", feed.back() if not feed.is_empty() else "-"))
         print("[SELFTEST] GOODS carried=", JSON.stringify(h.get("goods", {})), " gold=", int(h["gold"]))
         desk.free())
 

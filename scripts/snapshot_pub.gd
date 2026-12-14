@@ -1386,6 +1386,17 @@ func publish() -> bool:
             if df != null:
                 df.store_string(body)
                 df.close()
+            var rx := RegEx.create_from_string("\"errand\":\"[^\"]")
+            if rx.search(body) != null:        # a hero row with an errand in progress
+                var hf := FileAccess.open(dump_to.replace(".json", "_hero.json"), FileAccess.WRITE)
+                if hf != null:
+                    hf.store_string(body)
+                    hf.close()
+            if body.contains("\"status\":\"taken\""):      # keep the last snapshot with a job in progress
+                var bf := FileAccess.open(dump_to.replace(".json", "_busy.json"), FileAccess.WRITE)
+                if bf != null:
+                    bf.store_string(body)
+                    bf.close()
         _on_done(HTTPRequest.RESULT_SUCCESS, 200, PackedStringArray(), PackedByteArray())
         return true
     var err := _http.request(url + TABLE_PATH, hd, HTTPClient.METHOD_POST, body)

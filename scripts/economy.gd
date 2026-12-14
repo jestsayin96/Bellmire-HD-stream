@@ -408,7 +408,7 @@ func _process(delta: float) -> void:
     if clock < 0.0 or is_nan(clock):
         print("[ECO-DIAG] FX-13 C clock went invalid (", clock, ") - reset to 0")
         clock = 0.0
-    _day_t -= delta
+    _day_t -= delta * _dbg_clock_mul          # FX-21: JESTS_CLOCK_SPEED moves the day counter with the sun (default x1)
     if _day_t <= 0.0:
         _day_t = DAY_SECONDS
         day += 1

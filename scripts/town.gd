@@ -6487,6 +6487,9 @@ func _selftest_errand() -> void:
             print("[SELFTEST] errand: board empty")
             return
         print("[SELFTEST] errand accept -> ", errand.accept("2001", String((board[0] as Dictionary).get("id", "")))))
+    # real viewer wins: a second hero takes a job an NPC already holds (NPC claims land from ~8 s on)
+    get_tree().create_timer(21.0, true, false, true).timeout.connect(func() -> void: chat_line("2002", "ErrandRival", "!enlist knight"))
+    _errand_rival_poll(0)
 
 ## FX-19: a bogus-hero reclaim redemption through the real handler (no socket, no Helix: offline), and the J dump on a merchant
 func _selftest_reclaim() -> void:
@@ -9966,3 +9969,14 @@ func _weather_flash_now() -> void:
                     (oa as Node).queue_free())
     print("[WEATHER] thunder flash")
 
+
+func _errand_rival_poll(tries: int) -> void:
+    # wait until an NPC holds a job, then have a real viewer accept that same job
+    var held: Array = errand._npc.keys()
+    if held.is_empty():
+        if tries > 60:
+            print("[SELFTEST] errand rival: no NPC job to take")
+            return
+        get_tree().create_timer(3.0, true, false, true).timeout.connect(func() -> void: _errand_rival_poll(tries + 1))
+        return
+    print("[SELFTEST] errand rival accept -> ", errand.accept("2002", String(held[0])))

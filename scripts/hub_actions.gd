@@ -204,6 +204,22 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"refuse": "Selling from the inn is not open yet - the counter buys on stream."}
         "buy":
             var ctr := clean(args.get("counter", ""))
+            if ctr == "" or ctr == "auto":
+                # B-01: no vendor guess from the hub - the item's own NAME decides the counter.
+                var bn := clean(args.get("item", ""))
+                var bl := bn.to_lower()
+                if bn == "":
+                    return {"refuse": "Name what to buy."}
+                if bl.ends_with(" steel"):
+                    return {"line": "!forge"}
+                if bl.ends_with(" armour") or bl.ends_with(" armor"):
+                    return {"line": "!armoury"}
+                var pk := Roster.potion_key(bn)
+                if pk != "":
+                    return {"line": "!brew " + pk}
+                if bl == "flask of oil" or bl == "flask of lamp oil":
+                    return {"line": "!oil"}
+                return {"goods": bn}
             if not COUNTERS.has(ctr):
                 return {"refuse": "No such counter. Try forge, armoury, brew, repair or oil."}
             var c: Array = COUNTERS[ctr]
@@ -604,6 +620,12 @@ func decide(row: Dictionary) -> Dictionary:
         if String(bres.get("err", "")) == "no_hero":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done" if bool(bres.get("ok", false)) else "refused", String(bres.get("msg", "")))
+    # B-01: a plain shelf good - bought by name into the hero's goods.
+    if tr.has("goods"):
+        var gmsg: String = (town.get("roster") as Roster).buy_goods(uid, String(tr["goods"]))
+        if gmsg == "no hero":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("refused" if gmsg.find("Nobody in Bellmire") >= 0 or gmsg.find(" needs ") >= 0 or gmsg.find("jail") >= 0 else "done", gmsg)
     # FX-39: dice table throw - the table decides directly.
     if tr.has("dice"):
         var dtab: Node = town.get("dice_table") if town.get("dice_table") != null else null

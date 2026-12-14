@@ -821,6 +821,8 @@ func _ready() -> void:
         call_deferred("_selftest_ency")
     if OS.get_environment("JESTS_SELFTEST").contains("bail"):
         call_deferred("_selftest_bail")
+    if OS.get_environment("JESTS_SELFTEST").contains("goods"):
+        call_deferred("_selftest_goods")
     if OS.get_environment("JESTS_SELFTEST").contains("recipe"):
         call_deferred("_selftest_recipe")
     if OS.get_environment("JESTS_SELFTEST").contains("ghost"):
@@ -10278,6 +10280,23 @@ func _selftest_bail() -> void:
         print("[SELFTEST] BAIL paid -> ", JSON.stringify(desk.decide({"id": 2, "twitch_id": "5701", "viewer_login": "Cellmate", "kind": "bail", "args": {}})))
         print("[SELFTEST] BAIL after: jailed=%s gold=%d rep %d -> %d fines_sink=%s" % [str(mor.is_jailed("5701")), int(h["gold"]), rep0, reputation.standing("5701", "bellmire"), JSON.stringify(gold_sinks.hero_snapshot("5701")) if gold_sinks != null and gold_sinks.has_method("hero_snapshot") else "-"])
         print("[SELFTEST] BAIL not jailed -> ", JSON.stringify(desk.decide({"id": 3, "twitch_id": "5701", "viewer_login": "Cellmate", "kind": "bail", "args": {}})))
+        desk.free())
+
+## B-01 verification (JESTS_SELFTEST=goods): hub `buy` with no counter routes by the item's own name.
+func _selftest_goods() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5801", "Shopper", "!enlist knight")
+        var h: Dictionary = roster.get_hero("5801")
+        h["gold"] = 2000
+        var desk = load("res://scripts/hub_actions.gd").new()
+        desk.town = self
+        var n := 0
+        for item in ["Bundle of Kindling", "Rush Light", "Oat Cake", "Willow Bark Tea", "Flask of Oil", "Tallow Dip", "Iron steel", "Leather armour", "Mending", "Lamp-Etched Dagger", "Moon Cheese"]:
+            n += 1
+            print("[SELFTEST] GOODS ", item, " -> ", JSON.stringify(desk.decide({"id": n, "twitch_id": "5801", "viewer_login": "Shopper", "kind": "buy", "args": {"counter": "auto", "item": item}})))
+        for item2 in ["Willow Bark Tea", "Flask of Oil", "Tallow Dip", "Iron steel", "Leather armour", "Mending", "Moon Cheese"]:
+            print("[SELFTEST] GOODS route ", item2, " -> ", JSON.stringify(load("res://scripts/hub_actions.gd").translate("buy", {"counter": "auto", "item": item2})))
+        print("[SELFTEST] GOODS carried=", JSON.stringify(h.get("goods", {})), " gold=", int(h["gold"]))
         desk.free())
 
 ## FX-55 verification (JESTS_SELFTEST=recipe): drops into the stash, a refused craft, a made piece through the hub path.

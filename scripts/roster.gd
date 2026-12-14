@@ -727,6 +727,42 @@ func buy_potion(user_id: String, n := 1) -> String:
 # Lamp oil. A flask is one floor of good light; what a hero carries is pooled
 # with the rest of the party at the mouth, so the miser and the spendthrift
 # descend into the same darkness.
+## B-01: a shop-shelf good (items.json shop_stock + each trade's own_goods) found by its display
+## name - {key, name, cost} or {}. These are plain goods: bought into h["goods"], sold back at 40%.
+static func goods_lookup(item_name: String) -> Dictionary:
+    var w := item_name.strip_edges().to_lower()
+    if w == "":
+        return {}
+    var it := Economy.items_data()
+    var ss: Dictionary = it.get("shop_stock", {})
+    for k in ss:
+        if ss[k] is Dictionary and String((ss[k] as Dictionary).get("name", "")).to_lower() == w:
+            return {"key": String(k), "name": String(ss[k]["name"]), "cost": maxi(1, int(ss[k].get("cost", 1)))}
+    var trades: Dictionary = (it.get("trade_stock", {}) as Dictionary).get("trades", {})
+    for tk in trades:
+        var own: Dictionary = (trades[tk] as Dictionary).get("own_goods", {})
+        for k2 in own:
+            if own[k2] is Dictionary and String((own[k2] as Dictionary).get("name", "")).to_lower() == w:
+                return {"key": String(k2), "name": String(own[k2]["name"]), "cost": maxi(1, int(own[k2].get("cost", 1)))}
+    return {}
+
+func buy_goods(user_id: String, item_name: String, n := 1) -> String:
+    var h := get_hero(user_id)
+    if h.is_empty(): return "no hero"
+    if float(h.get("jail_until", 0.0)) > Time.get_unix_time_from_system(): return "%s is in jail and cannot shop." % String(h.get("name", "Someone"))
+    var g := goods_lookup(item_name)
+    if g.is_empty():
+        return "Nobody in Bellmire sells \"%s\"." % item_name.left(40)
+    var price := haggle(h, cost_for(h, int(g["cost"]) * n))
+    if not spend(h, price, "shop", user_id):
+        return "%s needs %d gold for %s - you have %d." % [h["name"], price, String(g["name"]), int(h["gold"])]
+    if not h.has("goods"):
+        h["goods"] = {}
+    var gd: Dictionary = h["goods"]
+    gd[String(g["key"])] = int(gd.get(String(g["key"]), 0)) + n
+    changed.emit(user_id)
+    return "%s buys %s for %d gold.%s" % [h["name"], String(g["name"]), price, last_haggle]
+
 func buy_oil(user_id: String, n := 1) -> String:
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"

@@ -28219,26 +28219,38 @@
     ]
   },
   "craft_lines": {
-    "_note": "crafting.gd start/complete/rare variants — added FX-40",
-    "start": [
-      "{name} fires the smithy and begins work on {item}.",
-      "{name} takes hammer to the anvil — {item} in the making.",
-      "The bellows breathe for {name}'s next {item}.",
-      "{name} lays out the pieces for {item}.",
-      "{name} sets to the forge for {item}."
+    "_note": "crafting.gd counter variants (forge/armoury/brew/oil/repair). Rewritten FX-40 wiring.",
+    "forge": [
+      "{name} commissions a new blade from the smithy.",
+      "The smith takes {name}'s coin and begins a new blade.",
+      "{name} orders a blade at the forge.",
+      "A new blade is on the forge-tongs for {name}.",
+      "{name} walks out of the smithy with a fresh blade."
     ],
-    "complete": [
-      "{name} pulls {item} from the forge.",
-      "{name}'s hammer stills — {item} is finished.",
-      "The forge cools. {name} lifts {item} clear.",
-      "{name} sets down the tools: {item} done.",
-      "The smithy yields {item} to {name}'s hands."
+    "armoury": [
+      "{name} has new armour fitted at the armoury.",
+      "{name} leaves the armoury with their fit adjusted.",
+      "The armourer squares away a new piece for {name}.",
+      "{name} tightens straps on fresh armour from the armoury.",
+      "New plate, new buckles — {name} is fitted."
     ],
-    "rare": [
-      "{name}'s {item} rings true — a rare one, this.",
-      "The forge did better than usual — {name}'s {item} shines.",
-      "A rare pull at the anvil: {name} crafts a fine {item}.",
-      "{name}'s hammer-work pays off — {item} comes out exceptional."
+    "brew": [
+      "{name} picks up a fresh potion at the brewery.",
+      "The brewer hands {name} a stoppered vial.",
+      "{name} walks out of the brewery with a potion in hand.",
+      "A fresh potion for {name} from the brewery."
+    ],
+    "oil": [
+      "{name} stocks up on lamp oil.",
+      "{name} tops off their lamp at the oilman's.",
+      "A fresh flask of lamp oil joins {name}'s kit.",
+      "{name} leaves the oilman's shop with a full lamp."
+    ],
+    "repair": [
+      "{name} brings their gear to the smith for repair.",
+      "The smith hammers out the dents on {name}'s kit.",
+      "{name} drops gear at the smithy for mending.",
+      "{name}'s gear comes back from the smith patched and sound."
     ]
   },
   "scout_lines": {
@@ -28364,6 +28376,26 @@
       "{name} tucks {item} away in their room.",
       "The innkeep locks away {item} for {name}.",
       "{name} leaves {item} in the Inn's safekeeping."
+    ]
+  },
+  "shadow_join_lines": {
+    "_note": "morality.gd shadow guild join variants — added FX-40.",
+    "join": [
+      "{name} slips into the Dark Guild's door and does not come back out the same.",
+      "{name} crosses the Shadow Hall's threshold. The town pretends not to notice.",
+      "The Dark Guild claims {name} tonight.",
+      "{name} signs the Shadow Hall ledger in ink that never dries.",
+      "The door at the end of the alley closes behind {name}."
+    ]
+  },
+  "hunger_lines": {
+    "_note": "economy.gd starvation variants (when granary runs empty) — added FX-40. Tokens: {day}, {streak}.",
+    "biting": [
+      "Day {day} — the granary is empty. Hunger bites ({streak} days).",
+      "Day {day} — bellies run thin; the granary stands empty ({streak} days running).",
+      "Day {day} — nothing left in the granary. Hunger has teeth ({streak} days).",
+      "Day {day} — the storehouse rings hollow. {streak} days of hunger.",
+      "Day {day} — {streak} days without grain. Faces grow sharp."
     ]
   }
 }

@@ -103,7 +103,12 @@ func shadow_join(user_id: String) -> bool:
 	if r: r.changed.emit(user_id)
 	print("[SHADOW-JOIN] npc=%s name=%s morality=%d" % [user_id, String(h.get("name", "")), int(h.get("morality", 0))])
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s slips into the Dark Guild's door and does not come back out the same." % String(h.get("name", "Someone")), "town", [String(h.get("name", ""))])
+		# FX-40 wire: route through LorePool for variant Chronicle lines
+		var _hname := String(h.get("name", "Someone"))
+		var _line := LorePool.pick("shadow_join_lines", "join",
+			{"name": _hname},
+			"%s slips into the Dark Guild's door and does not come back out the same." % _hname)
+		town.chronicle_line(_line, "town", [_hname])
 	return true
 
 func shadow_leave(user_id: String) -> bool:

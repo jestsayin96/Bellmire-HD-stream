@@ -475,7 +475,11 @@ func _end_of_day() -> void:
         stock["food"] = 0.0
         starving += 1
         if town and town.has_method("chronicle_line"):
-            town.chronicle_line("Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving], "hunger")
+            # FX-40 wire: route through LorePool for variant Chronicle lines
+            var _line := LorePool.pick("hunger_lines", "biting",
+                {"day": day, "streak": starving},
+                "Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving])
+            town.chronicle_line(_line, "hunger")
         else:
             feed.append("Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving])
             _tag("hunger")

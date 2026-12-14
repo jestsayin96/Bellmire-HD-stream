@@ -7471,6 +7471,11 @@ function finderOpen(r) {
     { kind: "bounty_check", group: actGroup("Bounties"), label: actLabel("bounty_check", "Check your bounty"), args: [] },
     { kind: "bounty_claim", group: actGroup("Bounties"), label: actLabel("bounty_claim", "Claim your reward"), args: [] },
     { kind: "bounty_abandon", group: actGroup("Bounties"), label: actLabel("bounty_abandon", "Give up your bounty"), args: [] },
+    { kind: "train",        group: actGroup("Training"), label: actLabel("train", "Enter the training yard"), args: [] },
+    { kind: "train_lesson", group: actGroup("Training"), label: actLabel("train_lesson", "Take a lesson"),    args: [["lesson", "Lesson"]] },
+    { kind: "train_graduate", group: actGroup("Training"), label: actLabel("train_graduate", "Graduate"),     args: [] },
+    { kind: "train_leave",  group: actGroup("Training"), label: actLabel("train_leave", "Leave the yard"),   args: [] },
+    { kind: "train_skip",   group: actGroup("Training"), label: actLabel("train_skip", "Skip training"),     args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
@@ -8746,8 +8751,9 @@ function finderOpen(r) {
     const rallyOn = $("rally") && $("rally").classList.contains("active");
     const betsOn = $("bets") && $("bets").classList.contains("active");      // FX-30: the wager form files through the desk, so the desk must be polled here too
     const shopsOn = $("viewershop") && $("viewershop").classList.contains("active");      // FX-31
+    const trainOn = $("train") && $("train").classList.contains("active");      // FX-31
     const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn;
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -9254,11 +9260,22 @@ function finderOpen(r) {
       return;
     }
     // Training status: in/out
+    // FX-31: the game publishes training_in / training_graduated / training_l_<lesson>; the older names are still read.
     const tStatus = h.training_status ? clean(String(h.training_status), 20) : null;
-    if (tStatus === "here" || tStatus === "in") {
+    const graduated = !!h.training_graduated;
+    const inYard = !!h.training_in || tStatus === "here" || tStatus === "in";
+    if (graduated) {
+      card.append(el("p", "train-graduate", TRAIN_TEXT.graduate || "You have graduated from the yard."));
+    } else if (inYard) {
       card.append(el("p", "train-here", TRAIN_TEXT.here || "You are in the training yard."));
     } else {
       card.append(el("p", "train-away", TRAIN_TEXT.away || "You are not in the training yard."));
+    }
+    if (!graduated) {
+      const tc = el("p", "train-actions");
+      if (inYard) tc.append(actBtn("Leave the yard", "train-leave quiet", "train_leave", {}));
+      else { tc.append(actBtn("Enter the yard", "train-enter", "train", {})); tc.append(actBtn("Skip training", "train-skip quiet", "train_skip", {})); }
+      card.append(tc);
     }
     // Lessons checklist
     const lessons = [
@@ -9269,7 +9286,8 @@ function finderOpen(r) {
       { key: "gear", label: TRAIN_TEXT.lesson_gear || "Gear" },
       { key: "party", label: TRAIN_TEXT.lesson_party || "Parties" }
     ];
-    const doneLessons = (h.training_done && typeof h.training_done === "object") ? h.training_done : {};
+    const doneLessons = Object.assign({}, (h.training_done && typeof h.training_done === "object") ? h.training_done : {},
+      { move: !!h.training_l_move, strike: !!h.training_l_strike, guard: !!h.training_l_guard, potion: !!h.training_l_potion, gear: !!h.training_l_gear, party: !!h.training_l_party });
     const lessCard = el("div", "train-lessons");
     lessCard.append(el("h4", "room-h", TRAIN_TEXT.lesson_title || "Lessons"));
     const totalDone = lessons.filter(function(l) { return !!doneLessons[l.key]; }).length;
@@ -9280,6 +9298,7 @@ function finderOpen(r) {
       const li = el("li", done ? "room-row train-done" : "room-row train-todo");
       var tLIco = trainIcon(done ? "lesson" : "skipped"); if (tLIco) li.append(tLIco);
       li.append(el("span", "", (done ? "✓ " : "○ ") + l.label));
+      if (!done && inYard && !graduated) li.append(actBtn("Take lesson", "train-lesson", "train_lesson", { lesson: l.key }));      // FX-31
       ul.append(li);
     });
     lessCard.append(ul);
@@ -9299,6 +9318,7 @@ function finderOpen(r) {
     if (totalDone >= lessons.length) {
       var gradIco = trainIcon("graduated"); if (gradIco) card.append(gradIco);
       card.append(el("p", "train-graduate", TRAIN_TEXT.graduate || "You have completed all lessons!"));
+      if (!graduated) card.append(actBtn("Graduate", "train-grad primary", "train_graduate", {}));      // FX-31
       if (TRAIN_TEXT.graduate_hint) card.append(el("p", "note train-grad-hint", TRAIN_TEXT.graduate_hint));
     }
     // Pending state

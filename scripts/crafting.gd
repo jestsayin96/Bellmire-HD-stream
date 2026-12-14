@@ -32,6 +32,7 @@ func _ensure(user_id: String) -> Dictionary:
 			"craft_oil": 0,
 			"craft_repair": 0,
 			"craft_level": 0,
+			"craft_made": 0,
 		}
 	return stats[user_id]
 
@@ -125,6 +126,7 @@ func hero_snapshot(user_id: String) -> Dictionary:
 		"craft_oil": s["craft_oil"],
 		"craft_repair": s["craft_repair"],
 		"craft_level": s["craft_level"],
+		"craft_made": int(s.get("craft_made", 0)),
 	}
 
 # ── available crafts for a hero ────────────────────────────
@@ -160,3 +162,125 @@ func available(user_id: String) -> Array:
 	if hp < hp_max and gold >= 10:
 		out.append({"counter": "repair", "cost": 10})
 	return out
+
+
+# ══ FX-55 / System 41: materials, recipes, crafting ═══════════════════════════════════════════════════════════════
+## Content owns data/recipes.json, materials.json and drops.json; Economy holds the static readers and the one
+## refusal rule (craft_refusal). This is the hero's side: a stash of materials (h["materials"]), recipe discovery by
+## smithy level, and execution. A made piece goes into h["forged"] (the satchel's forged shelf). It does NOT
+## change the hero's weapon or armour tier: whether a forged piece should equip is Mr E's call (see FX-55 report).
+## Hero dicts save with the roster, so the stash and shelf persist for free.
+
+func smithy_level() -> int:
+	var eco: Variant = town.get("economy") if town else null
+	return int(eco.shop_level("smithy")) if eco != null else 1
+
+func stash(user_id: String) -> Dictionary:
+	var h: Dictionary = roster.get_hero(user_id) if roster else {}
+	var m: Variant = h.get("materials", {})
+	return m if m is Dictionary else {}
+
+## Put materials in a hero's stash. src is the encyclopedia drop prefix ("mb:tanner", "fish:old_bone", "haul"), or "".
+## Returns "name x2, name x1" for a line of narration, or "" when nothing was added.
+func grant(user_id: String, mats: Dictionary, src: String = "") -> String:
+	var h: Dictionary = roster.get_hero(user_id) if roster else {}
+	if h.is_empty() or mats.is_empty():
+		return ""
+	var st: Dictionary = h.get("materials", {})
+	var bits: Array = []
+	var ency: Variant = town.get("encyclopedia") if town else null
+	for mk in mats:
+		var n := int(mats[mk])
+		if n <= 0:
+			continue
+		st[String(mk)] = int(st.get(String(mk), 0)) + n
+		bits.append("%s x%d" % [String(Economy.materials().get(String(mk), {}).get("name", mk)), n])
+		if ency != null:
+			ency.note(user_id, "materials", String(mk))
+			if src != "":
+				ency.note(user_id, "drops", "%s:%s" % [src, String(mk)])
+	h["materials"] = st
+	return ", ".join(bits)
+
+## recipes a hero can see: the smithy has reached the level the pattern needs. Glimpsing a recipe for the first time
+## names it in the Ledger.
+func recipes_for(user_id: String) -> Array:
+	var h: Dictionary = roster.get_hero(user_id) if roster else {}
+	var lv := smithy_level()
+	var st := stash(user_id)
+	var gold := int(h.get("gold", 0))
+	var ency: Variant = town.get("encyclopedia") if town else null
+	var out: Array = []
+	var all: Dictionary = Economy.recipes()
+	for rk in all:
+		var r: Dictionary = all[rk]
+		if int(r.get("smithy_level", 1)) > lv:
+			continue
+		if ency != null and ency.seen(h, "recipes", String(rk)) == 0:
+			ency.note(user_id, "recipes", String(rk))
+		var need: Dictionary = r.get("materials", {})
+		var needs: Array = []
+		for mk in need:
+			needs.append({"id": String(mk), "name": String(Economy.materials().get(String(mk), {}).get("name", mk)),
+				"need": int(need[mk]), "have": int(st.get(String(mk), 0))})
+		# keys match the hub's paintCraft: output / tier / cost / needs_level / materials[{name, have, need}]
+		out.append({"id": String(rk), "output": String(Encyclopedia_names().get(String(r.get("output", rk)), rk)),
+			"tier": int(r.get("tier", 1)), "cost": int(r.get("gold", 0)), "needs_level": int(r.get("smithy_level", 1)),
+			"materials": needs, "can": Economy.craft_refusal(String(rk), st, gold, lv) == ""})
+	return out
+
+func Encyclopedia_names() -> Dictionary:
+	return preload("res://scripts/encyclopedia.gd")._gear()
+
+## Make one piece. Returns {ok, msg}. Nothing is spent unless the piece is made.
+func craft_recipe(user_id: String, key: String) -> Dictionary:
+	var h: Dictionary = roster.get_hero(user_id) if roster else {}
+	if h.is_empty():
+		return {"ok": false, "err": "no_hero", "msg": ""}
+	var r: Dictionary = Economy.recipes().get(key, {})
+	if r.is_empty():
+		return {"ok": false, "msg": "The smith has no pattern called that."}
+	var st := stash(user_id)
+	var why := Economy.craft_refusal(key, st, int(h.get("gold", 0)), smithy_level())
+	if why != "":
+		return {"ok": false, "msg": why}
+	var gold := int(r.get("gold", 0))
+	if gold > 0 and not roster.spend(h, gold, "craft", user_id):
+		return {"ok": false, "msg": "The smith wants %d gold for the work." % gold}
+	var need: Dictionary = r.get("materials", {})
+	for mk in need:
+		st[String(mk)] = int(st.get(String(mk), 0)) - int(need[mk])
+		if int(st[String(mk)]) <= 0:
+			st.erase(String(mk))
+	h["materials"] = st
+	var out_id := String(r.get("output", key))
+	var shelf: Array = h.get("forged", [])
+	shelf.append(out_id)
+	h["forged"] = shelf
+	_bump(user_id, "craft_made")
+	var piece := String(Encyclopedia_names().get(out_id, out_id))
+	var ency: Variant = town.get("encyclopedia") if town else null
+	if ency != null:
+		ency.note(user_id, "recipes", key)
+	if town and town.has_method("chronicle_line"):
+		var hn := String(h.get("name", user_id))
+		town.chronicle_line(LorePool.pick("craft_lines", "recipe", {"name": hn, "item": piece},
+			"%s works at the smithy and turns out %s." % [hn, piece]), "craft", [hn])
+	if roster:
+		roster.changed.emit(user_id)
+	return {"ok": true, "msg": "You make %s." % piece, "item": out_id}
+
+## the hero's side of the hub panel: stash, forged shelf, smithy level and the recipes at that level
+func panel_snapshot(user_id: String) -> Dictionary:
+	var h: Dictionary = roster.get_hero(user_id) if roster else {}
+	var names: Dictionary = {}
+	var st := stash(user_id)
+	for mk in st:
+		names[String(mk)] = String(Economy.materials().get(String(mk), {}).get("name", mk))
+	var shelf: Array = []
+	for it in (h.get("forged", []) as Array):
+		shelf.append(String(Encyclopedia_names().get(String(it), it)))
+	var stash_out: Array = []
+	for mk in st:
+		stash_out.append({"id": String(mk), "name": names[String(mk)], "n": int(st[mk])})
+	return {"smithy_level": smithy_level(), "stash": stash_out, "forged": shelf.slice(-20), "recipes": recipes_for(user_id)}

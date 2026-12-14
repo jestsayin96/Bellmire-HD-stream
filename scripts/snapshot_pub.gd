@@ -1228,6 +1228,11 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     if _cr:
         var _cd: Dictionary = _cr.hero_snapshot(id)
         row["craft_total"] = _cd.get("craft_total", 0)
+        var _cp: Dictionary = _cr.panel_snapshot(id)      # FX-55: recipes at the smithy's level, stash, forged shelf
+        row["craft_recipes"] = _cp["recipes"]
+        row["smithy_level"] = _cp["smithy_level"]
+        row["craft_stash"] = _cp["stash"]
+        row["craft_forged"] = _cp["forged"]
         row["craft_forge"] = _cd.get("craft_forge", 0)
         row["craft_armour"] = _cd.get("craft_armour", 0)
         row["craft_brew"] = _cd.get("craft_brew", 0)

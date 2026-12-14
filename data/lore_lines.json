@@ -28249,6 +28249,13 @@
     ]
   },
   "craft_lines": {
+    "recipe": [
+      "{name} hammers at the smithy and turns out {item}.",
+      "The forge rings for {name}: {item}, made to a real pattern.",
+      "{name} leaves the smithy with {item} still warm.",
+      "A new piece comes off the anvil for {name} - {item}.",
+      "{name} wipes soot off their hands. {item} is done."
+    ],
     "_note": "crafting.gd counter variants (forge/armoury/brew/oil/repair). Rewritten FX-40 wiring.",
     "forge": [
       "{name} commissions a new blade from the smithy.",

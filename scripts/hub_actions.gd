@@ -256,6 +256,9 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             var eid := clean(args.get("errand", ""))
             return {"errand": eid} if eid != "" else {"refuse": "Name the job to take."}
         "craft":
+            var _crec := clean(args.get("recipe", ""))      # FX-55: a System 41 recipe id; "counter" is the old forge/armoury/... route
+            if _crec != "":
+                return {"craft_recipe": _crec}
             var cc := clean(args.get("counter", ""))
             return {"craft": cc} if cc != "" else {"refuse": "Name what to craft (forge, armoury, brew, oil, repair)."}
         "scout":
@@ -419,6 +422,14 @@ func decide(row: Dictionary) -> Dictionary:
         if eresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", eresult)
+    # FX-55: a real recipe - materials and gold in, a piece on the forged shelf out.
+    if tr.has("craft_recipe"):
+        if not town.has_node("Crafting"):
+            return _v("refused", "The workshop is not open yet.")
+        var crr: Dictionary = town.get_node("Crafting").craft_recipe(uid, String(tr["craft_recipe"]))
+        if String(crr.get("err", "")) == "no_hero":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done" if bool(crr.get("ok", false)) else "refused", String(crr.get("msg", "")))
     # S279: crafting - bypasses chat_line, the crafting unit decides directly.
     if tr.has("craft"):
         if not town.has_node("Crafting"):

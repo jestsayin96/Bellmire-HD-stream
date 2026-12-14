@@ -819,6 +819,8 @@ func _ready() -> void:
         call_deferred("_selftest_bounty")
     if OS.get_environment("JESTS_SELFTEST").contains("ency"):
         call_deferred("_selftest_ency")
+    if OS.get_environment("JESTS_SELFTEST").contains("recipe"):
+        call_deferred("_selftest_recipe")
     if OS.get_environment("JESTS_SELFTEST").contains("ghost"):
         call_deferred("_selftest_ghost")
     if OS.get_environment("JESTS_SELFTEST").contains("dice"):
@@ -5143,6 +5145,7 @@ func _on_caught(item: Dictionary, who: String) -> void:
 
 ## Chat / hero entry point (!fish): roll a cast with the hero's luck and lure,
 ## and if a dock is free play it out there so the stream sees the catch.
+var _fish_rng := RandomNumberGenerator.new()      # FX-55: the roll for bone shards and reeds
 func go_fish(hero_name: String, luck := 0, lure := 0, hook_bonus := Fishing.DOCK_HAND) -> Dictionary:
     var rng := RandomNumberGenerator.new()
     rng.randomize()
@@ -7878,6 +7881,9 @@ func _on_fish(uid: String) -> void:
                 var rh: Dictionary = roster.get_hero(uid) if roster else {}
                 if not rh.is_empty():
                     Roster.rep_add(rh, "fishmonger")
+                    var _fm := Economy.fishing_drops(String(item.get("id", "")), _fish_rng)     # FX-55: bone shards, reeds
+                    if not _fm.is_empty() and has_node("Crafting"):
+                        get_node("Crafting").grant(uid, _fm, "fish:%s" % String(item.get("id", "")))
             if int(item.get("strike", 0)) == 20:
                 feed.append("%s rolls a 20 on the strike - a perfect hook!" % who)
                 tag_feed("find", [who])
@@ -10244,6 +10250,36 @@ func _selftest_ency() -> void:
         var s5: Dictionary = encyclopedia.hero_snapshot("5501")
         print("[SELFTEST] ENCY after 5 each: ", JSON.stringify((s5["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_drops"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_recipes"] as Array).filter(func(x): return x["known"])))
         print("[SELFTEST] ENCY snapshot bytes per hero: ", JSON.stringify(s0).length()))
+
+## FX-55 verification (JESTS_SELFTEST=recipe): drops into the stash, a refused craft, a made piece through the hub path.
+func _selftest_recipe() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5601", "Smithy", "!enlist knight")
+        var h: Dictionary = roster.get_hero("5601")
+        h["gold"] = 200
+        var cr: Node = get_node("Crafting")
+        var rng := RandomNumberGenerator.new()
+        rng.seed = 7
+        var ore := 0
+        var wood := 0
+        for _i in 20:
+            var g := Economy.haul_drops({"ore": 1.0, "wood": 1.0}, rng)
+            ore += int(g.get("iron_ore", 0))
+            wood += int(g.get("timber", 0))
+        print("[SELFTEST] RECIPE 20 floors of haul rolls: iron_ore=%d timber=%d" % [ore, wood])
+        var desk = load("res://scripts/hub_actions.gd").new()
+        desk.town = self
+        var rows: Array = cr.recipes_for("5601")
+        print("[SELFTEST] RECIPE smithy level %d lists %d recipes; first=%s" % [cr.smithy_level(), rows.size(), JSON.stringify(rows[0]) if rows.size() > 0 else "-"])
+        print("[SELFTEST] RECIPE no materials -> ", JSON.stringify(desk.decide({"id": 1, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "w_blade_ironmonger"}})))
+        print("[SELFTEST] RECIPE grant -> ", cr.grant("5601", {"iron_ore": 3, "timber": 1}, "haul"))
+        print("[SELFTEST] RECIPE craft -> ", JSON.stringify(desk.decide({"id": 2, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "w_blade_ironmonger"}})))
+        print("[SELFTEST] RECIPE after: gold=%d stash=%s forged=%s craft_made=%d" % [int(h["gold"]), JSON.stringify(h.get("materials", {})), JSON.stringify(h.get("forged", [])), int(cr.hero_snapshot("5601")["craft_made"])])
+        print("[SELFTEST] RECIPE unknown id -> ", JSON.stringify(desk.decide({"id": 3, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"recipe": "nope"}})))
+        print("[SELFTEST] RECIPE old counter route still -> ", JSON.stringify(desk.decide({"id": 4, "twitch_id": "5601", "viewer_login": "Smithy", "kind": "craft", "args": {"counter": "brew"}})))
+        var ency: Dictionary = encyclopedia.hero_snapshot("5601")
+        print("[SELFTEST] RECIPE ledger: ", JSON.stringify((ency["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((ency["encyclopedia_recipes"] as Array).filter(func(x): return x["known"]).size()), " recipes named")
+        desk.free())
 
 ## FX-56 verification (JESTS_SELFTEST=ghost, no viewers): who lives in the town at 20 s, 150 s, 300 s, 450 s?
 func _selftest_ghost() -> void:

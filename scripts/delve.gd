@@ -2286,11 +2286,13 @@ func _on_kill(tgt: Monster, by: Dictionary = {}) -> void:
 			alive = []
 		if not alive.is_empty():
 			var share := maxi(1, purse / alive.size())
+			var mbk := String(tgt.get_meta("mb_key", ""))
 			for m in alive:
 				roster.award(String(m["uid"]), share, 0, 0, floor_no)
 				_float_text(m, "+%d" % share, Color(1.0, 0.85, 0.35))
+				if mbk != "":
+					_grant_mb_materials(String(m["uid"]), mbk)      # FX-55
 			_gold += share * alive.size()
-			var mbk := String(tgt.get_meta("mb_key", ""))
 			if mbk != "":
 				# the content writer's fall line says it is down; the purse line follows plainly
 				_say(_miniboss_say(mbk, "fall"))
@@ -2301,6 +2303,25 @@ func _on_kill(tgt: Monster, by: Dictionary = {}) -> void:
 					% [String(tgt.def.get("name", "elite")), purse, share, alive.size()])
 			Delve.setpieces_fired["miniboss_down"] = int(Delve.setpieces_fired.get("miniboss_down", 0)) + 1
 			Sfx.play("coin", -4.0)
+
+## FX-55: System 41 drops, rolled with the content writer's chances (data/drops.json) and put in the hero's stash.
+func _grant_haul_materials(uid: String) -> void:
+	var cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
+	if cr == null:
+		return
+	var got := Economy.haul_drops({"ore": 1.0, "wood": 1.0}, _rng)
+	if not got.is_empty():
+		cr.grant(uid, got, "haul")
+
+func _grant_mb_materials(uid: String, mb_key: String) -> void:
+	var cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
+	if cr == null:
+		return
+	var d: Dictionary = Economy.s41().get("drops", {}).get("miniboss", {})
+	for e in d.get(mb_key, []):
+		var got := Economy.roll_drops([e], _rng)
+		if not got.is_empty():
+			cr.grant(uid, got, "mb:%s" % mb_key)
 
 func _raise_tick(mon: Monster, most: int, delta: float) -> void:
 	_call_tick(mon, {"type": "minion", "strain": "hollowed", "name": "risen dead", "every": 9.0, "most": most,
@@ -2910,6 +2931,7 @@ func _loot(alive: Array) -> void:
 	# clearing a floor is the unit of progress: everyone standing learns from it
 	for m in alive:
 		roster.award(String(m["uid"]), 0, floor_no * 5, 0, floor_no)
+		_grant_haul_materials(String(m["uid"]))      # FX-55: ore and timber, at content's drops.json chances
 
 func _haul_line() -> String:
 	var bits: Array = ["%d gold" % _gold]

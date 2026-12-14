@@ -757,7 +757,7 @@ func _toggle_names() -> void:
 				var named: bool = (n as Townsfolk).notable_title != ""
 				(c as Label3D).visible = Townsfolk.show_names or named
 				(c as Label3D).visibility_range_end = 60.0 if Townsfolk.show_names else (14.0 if named else 9.0)
-	_say_local("Names %s." % ("shown" if Townsfolk.show_names else "hidden"))
+	print("[DIR] Names %s." % ("shown" if Townsfolk.show_names else "hidden"))  # B-26: dev furniture, not Chronicle
 
 ## Toggle the selection-ring glow on every selectable body.
 ## Rings help the director click precisely, but on stream they read as
@@ -774,7 +774,7 @@ func _toggle_rings() -> void:
 		var r: Node = (n as Node).get_node_or_null("SelectRing")
 		if r is MeshInstance3D:
 			(r as MeshInstance3D).visible = _rings_visible
-	_say_local("Selection rings %s." % ("shown" if _rings_visible else "hidden"))
+	print("[DIR] Selection rings %s." % ("shown" if _rings_visible else "hidden"))  # B-26: dev furniture, not Chronicle
 
 ## ================================================= follow camera fixes
 ## No physics bodies in this game, so the "raycast" marches the line from the
@@ -1125,7 +1125,7 @@ func restyle() -> void:
 
 func _say_scale(s: float) -> void:
 	if town and town.get("feed") != null:
-		(town.get("feed") as Array).append("Interface at %d%% (F11)." % int(round(s * 100.0)))
+		print("[DIR] Interface at %d%% (F11)." % int(round(s * 100.0)))  # B-26: dev furniture, not Chronicle
 
 ## ---- L16: the key help, the speed and the chat box on parchment chips, ink text,
 ## the teal as the chat box's focus edge - the same house as every panel

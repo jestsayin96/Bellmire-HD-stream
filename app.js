@@ -10061,7 +10061,14 @@ function finderOpen(r) {
 
       const dt = last.dice_table;
       if (!dt || typeof dt !== "object") {
-        card.appendChild(el("p", DICE_TEXT.unpublished || "Unpublished"));
+        // FX-29: dice table deferred to post-launch — dress the empty state as
+        // "coming soon" so viewers see intent rather than "Unpublished" which
+        // reads as broken. When a real dice table system ships, the fall
+        // through goes away.
+        const stub = el("div", "dice-stub");
+        stub.appendChild(el("h4", "room-h", DICE_TEXT.coming_soon_title || "The table is being set up."));
+        stub.appendChild(el("p", "note", DICE_TEXT.coming_soon_body || "Bring your gold once the dealer finds his dice. This is coming soon."));
+        card.appendChild(stub);
         diceTableRoot.appendChild(card);
         return;
       }
@@ -11863,6 +11870,12 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintBets(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintViewershop(); } catch (e) { /* never break the page */ } });
+  // FX-27: the per-hero tabs repaint when the snapshot lands, not only when sign-in finishes
+  document.addEventListener("hub:snapshot", function() { try { paintBank(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintNotices(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintDeeds(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintStarter(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

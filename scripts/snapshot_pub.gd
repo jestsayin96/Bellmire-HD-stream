@@ -899,6 +899,18 @@ func _shelves(e: Economy) -> Array:
             "sells_to": e.shop_sells_to("smithy"), "stock": _smith_gear(e)})
     return out
 
+static var _plain_cache: Dictionary = {}
+static func _plain(item_name: String) -> String:
+    if _plain_cache.is_empty():
+        var f := FileAccess.open("res://data/item_plain.json", FileAccess.READ)
+        if f:
+            var d: Variant = JSON.parse_string(f.get_as_text())
+            if d is Dictionary:
+                _plain_cache = (d as Dictionary).get("plain", {})
+        if _plain_cache.is_empty():
+            _plain_cache = {"_": ""}
+    return clean_name(String(_plain_cache.get(item_name, "")))
+
 ## D99: stock_by_tier gates it too - a key the content writer listed at a later growth tier is
 ## not on the shelf yet, whatever its own tier says ("a crossing must not sell glass").
 static func _shelf_add(goods: Array, g: Dictionary, opens: int, tier: int, last: int, key := "") -> void:
@@ -907,7 +919,11 @@ static func _shelf_add(goods: Array, g: Dictionary, opens: int, tier: int, last:
     var first := maxi(maxi(int(g.get("tier", 1)), opens), Economy.stock_first_tier(key))
     if first > tier or tier > last:
         return
-    goods.append({"name": clean_name(String(g.get("name", "?"))), "cost": maxi(0, int(g.get("cost", 0))), "_t": first})
+    var row := {"name": clean_name(String(g.get("name", "?"))), "cost": maxi(0, int(g.get("cost", 0))), "_t": first}
+    var pl := _plain(String(g.get("name", "")))
+    if pl != "":
+        row["plain"] = pl           # B-10: what it actually IS, in plain English
+    goods.append(row)
 
 ## what the counter will forge at the smithy's level, at list price (a hero's haggle can
 ## only lower it). Found-only tiers are never on a shelf.

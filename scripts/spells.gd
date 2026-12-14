@@ -45,8 +45,13 @@ const SOUND := {"bolt": "lightning", "chain": "lightning", "fire": "fireball", "
 ## D30: the human word for each spell, in the game's voice, FLOATED over the
 ## caster in town so a viewer can tell a Bolt from a Frost from a Smite. This is
 ## the town mirror of L52, which named the dungeon's casts; the town had none.
-const WORD := {"bolt": "Bolt", "heal": "Heal", "ward": "Ward", "mend": "Mend",
-               "chain": "Chain", "fire": "Fire", "frost": "Frost", "smite": "Smite", "renew": "Renew"}
+# FX-22-parallel (Dec 13): evocative names so town-floated spell labels and
+# dungeon Chronicle lines match: "Fireball" / "Lightning Bolt" / "Chain
+# Lightning" / "Divine Smite" / "Frostbite" are the fantasy words viewers
+# expect to read. Spell CODE kind ("bolt"/"fire"/etc) is unchanged.
+const WORD := {"bolt": "Lightning Bolt", "heal": "Heal", "ward": "Ward", "mend": "Mend",
+               "chain": "Chain Lightning", "fire": "Fireball", "frost": "Frostbite",
+               "smite": "Divine Smite", "renew": "Renew"}
 ## D30: the in-flight SILHOUETTE each thrown spell wears, so colour is not the
 ## only thing separating them. frost already flew as a prism shard; bolt, chain
 ## and fire were all the same round orb (a blue, a pale-blue and an orange ball).

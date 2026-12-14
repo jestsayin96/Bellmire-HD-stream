@@ -3211,9 +3211,16 @@ const MENDERS := {"sage": "renew", "cleric": "ward", "paladin": "heal"}
 ## Chronicle names it in words.
 ## A scar misfire is the most readable moment in the game and was completely silent before: when the
 ## scar turns one spell into another, it is now called out by name, both ways.
+# FX-22-parallel (Dec 13): evocative spell names in Chronicle lines. The code
+# kind stays as "bolt"/"fire"/"chain" (Spells.cast dispatches on those). This
+# dict only controls the text Chronicle writes: "X casts Fireball at Y" reads
+# more magical than "X casts Fire at Y". Mr E's FX-16 audit observation that
+# "spells feel generic" was partly a naming issue — these are the fantasy
+# words viewers expect to see named in the feed.
 const SPELL_WORDS := {
-	"bolt": "Bolt", "heal": "Heal", "ward": "Ward", "mend": "Mend", "chain": "Chain Bolt",
-	"fire": "Fire", "frost": "Frost", "smite": "Smite", "renew": "Renew",
+	"bolt": "Lightning Bolt", "heal": "Heal", "ward": "Ward", "mend": "Mend",
+	"chain": "Chain Lightning", "fire": "Fireball", "frost": "Frostbite",
+	"smite": "Divine Smite", "renew": "Renew",
 }
 const SPELL_SAY_EVERY := 2.5        # s between one caster's Chronicle lines (the float is every cast)
 var spells_cast := {}               # kind -> count, for the L52 test and a census

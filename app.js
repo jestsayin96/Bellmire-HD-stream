@@ -10029,7 +10029,7 @@ function finderOpen(r) {
       return;
     }
     // Town events from snapshot
-    const t = last;
+    const t = (last && last.payload) ? last.payload : last;      // FX-26: the snapshot row nests the town feeds under payload
     const evArr = (t && Array.isArray(t.town_events)) ? t.town_events : [];
     // Split into now (status open/active), soon (status pending/scheduled), past (status over/ended)
     const now = [], soon = [], past = [];
@@ -12071,6 +12071,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintStarter(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintReputation(); paintGoldSinks(); } catch (e) { /* never break the page */ } });      // FX-37/38
+  document.addEventListener("hub:snapshot", function() { try { paintEvents(); } catch (e) { /* never break the page */ } });      // FX-26
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

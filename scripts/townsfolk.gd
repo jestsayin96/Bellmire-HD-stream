@@ -473,6 +473,13 @@ func _ready() -> void:
 	_wait = randf_range(0.0, 5.0)
 	if stay:
 		rotation.y = face_yaw
+	# FX-25 followup: load trade-specific bark lines so regular villagers
+	# (farmer, smith, baker, etc.) chatter above their heads like the crier
+	# does. Lore pool is static; _ensure_trade_barks() caches per role.
+	if shout_lines.is_empty():
+		var _barks: Array = Townsfolk._trade_bark_for(role)
+		if not _barks.is_empty():
+			shout_lines = _barks
 
 ## who casts in town, and what (healers mend the neighbourhood, the chief
 ## wards the hall, apothecaries test their brews on the air)
@@ -2280,3 +2287,27 @@ func _soft_separation_pass() -> void:
 		my_pos = newp
 		moved_any = true
 	_sep_moved_this_tick = moved_any
+
+
+## FX-25 followup: shared cache for trade bark lines. Loaded from
+## data/lore_lines.json → townsfolk.trades.<role>.bark once per role,
+## then reused for every subsequent Townsfolk with that role. Returns
+## an empty array if the role has no matching trade entry (then the
+## Townsfolk stays silent, same as before this change).
+static var _trade_bark_cache: Dictionary = {}
+static var _trade_bark_loaded: bool = false
+
+static func _trade_bark_for(role: String) -> Array:
+	if not _trade_bark_loaded:
+		_trade_bark_loaded = true
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				var tr: Variant = (parsed as Dictionary).get("townsfolk", {}).get("trades", {})
+				if tr is Dictionary:
+					for k in (tr as Dictionary).keys():
+						var td = (tr as Dictionary)[k]
+						if td is Dictionary and td.get("bark") is Array:
+							_trade_bark_cache[String(k)] = (td["bark"] as Array).duplicate()
+	return _trade_bark_cache.get(role, [])

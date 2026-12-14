@@ -7569,6 +7569,11 @@ function finderOpen(r) {
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
+    { kind: "guild_found",   group: actGroup("Guild"), label: "Found a guild",     args: [["name", "Guild name"]] },    // B-08
+    { kind: "guild_join",    group: actGroup("Guild"), label: "Join a guild",      args: [["name", "Guild name"]] },
+    { kind: "guild_leave",   group: actGroup("Guild"), label: "Leave your guild",  args: [] },
+    { kind: "guild_deposit", group: actGroup("Guild"), label: "Deposit to vault",  args: [["amount", "Gold"]] },
+    { kind: "guild_withdraw",group: actGroup("Guild"), label: "Withdraw from vault", args: [["amount", "Gold"]] },
     { kind: "sell",        group: actGroup("Shop"),   label: actLabel("sell", "Sell one item"),          args: [["item", "Item name"]] },   // B-04: the engine now sells
     { kind: "buy",         group: actGroup("Shop"),   label: actLabel("buy", "Buy at a counter"),        args: [["counter", "Counter", COUNTERS], ["item", "Item name"]] },
     { kind: "respec",      group: actGroup("Hero"),   label: actLabel("respec", "Respec (change calling)"), args: [["calling", "New calling", CALLINGS]] },
@@ -10492,7 +10497,8 @@ function finderOpen(r) {
     }
     // Town-level guilds from snapshot
     var t = last;
-    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : null;
+    // B-08: the game publishes guilds inside the town block; read either place.
+    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : ((t && t.payload && t.payload.town && t.payload.town.guilds && typeof t.payload.town.guilds === "object") ? t.payload.town.guilds : ((t && t.payload && t.payload.guilds && typeof t.payload.guilds === "object") ? t.payload.guilds : null));
     var allGuilds = (guildData && Array.isArray(guildData.list)) ? guildData.list : [];
 
     // Viewer's own guild (from hero row)
@@ -10606,6 +10612,34 @@ function finderOpen(r) {
       listDiv.append(gul);
     }
     card.append(listDiv);
+
+    // B-08: found / join / vault. The same rules run from chat (!guild found <name>) - the game decides either way.
+    if (typeof session !== "undefined" && session && typeof myHeroRow === "function" && myHeroRow() && typeof hubDo === "function" && hubDo) {
+      var mgDiv = el("div", "guild-manage");
+      var inGuild = !!(myGuild && myGuild.name && myGuild.name !== "Bellmire Guild");
+      var feeN = Number.isFinite(+myHeroRow().guild_found_fee) ? +myHeroRow().guild_found_fee : 500;
+      mgDiv.append(el("h4", "room-h", inGuild ? "Your guild's vault" : "Found a guild"));
+      mgDiv.append(el("p", "note", "The shared vault is a gold pool the guild owns: members put gold in and take it out. Found a guild to open one (" + feeN + " gold), or join one from the list above."));
+      var mgMsg = el("p", "note guild-act-msg", "Chat works too: !guild found <name> · !guild join <name> · !guild deposit <gold>.");
+      var nameIn = document.createElement("input"); nameIn.type = "text"; nameIn.maxLength = 24; nameIn.placeholder = "Guild name"; nameIn.setAttribute("aria-label", "Guild name");
+      var amtIn = document.createElement("input"); amtIn.type = "number"; amtIn.min = "1"; amtIn.step = "10"; amtIn.value = "50"; amtIn.setAttribute("aria-label", "Gold");
+      var done = function(ok) { mgMsg.textContent = ok ? "Sent - the guild clerk answers on the next snapshot." : "The clerk could not take that just now. You can type the chat command instead."; };
+      var row = el("div", "guild-manage-row");
+      if (!inGuild) {
+        row.append(nameIn,
+          actBtn("Found (" + feeN + " gold)", "guild-found-btn", "guild_found", function() { return { name: nameIn.value.trim().slice(0, 24) }; }, done),
+          actBtn("Join", "guild-join-btn", "guild_join", function() { return { name: nameIn.value.trim().slice(0, 24) }; }, done));
+      } else {
+        row.append(amtIn,
+          actBtn("Deposit", "guild-dep-btn", "guild_deposit", function() { return { amount: Math.max(1, Math.round(+amtIn.value) || 1) }; }, done),
+          actBtn("Withdraw", "guild-wd-btn", "guild_withdraw", function() { return { amount: Math.max(1, Math.round(+amtIn.value) || 1) }; }, done),
+          actBtn("Leave guild", "guild-leave-btn", "guild_leave", {}, done));
+      }
+      mgDiv.append(row, mgMsg);
+      card.append(mgDiv);
+    } else {
+      card.append(el("p", "note", "Sign in (top right) to found or join a guild. A guild's shared vault is a gold pool its members can add to and draw from."));
+    }
 
     // Pending note
     card.append(el("p", "note guild-pending-note", GUILD_TEXT.pending || "Sent. The guild clerk will answer when the game next checks in."));

@@ -567,17 +567,17 @@ func _track(real: float) -> void:
 func _build_frame() -> void:
 	_frame = PanelContainer.new()
 	var sb := UiTheme.parchment()      # L16: the house parchment
-	sb.content_margin_left = UiTheme.px(16)
-	sb.content_margin_right = 14
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 10
+	sb.content_margin_left = UiTheme.px(10)
+	sb.content_margin_right = 10
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 6
 	_frame.add_theme_stylebox_override("panel", sb)
 	# L16 phone test: bottom-right, clear of the Chronicle (above the chat box line)
 	_frame.anchor_left = 1.0
 	_frame.anchor_right = 1.0
 	_frame.anchor_top = 1.0
 	_frame.anchor_bottom = 1.0
-	_frame.offset_left = -UiTheme.px(618)
+	_frame.offset_left = -UiTheme.px(400)
 	_frame.offset_right = -UiTheme.px(18)
 	_frame.offset_bottom = -UiTheme.px(86)
 	_frame.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -586,15 +586,15 @@ func _build_frame() -> void:
 	v.add_theme_constant_override("separation", 3)
 	_frame.add_child(v)
 	_f_name = Label.new()
-	_f_name.add_theme_font_size_override("font_size", UiTheme.px(32))
+	_f_name.add_theme_font_size_override("font_size", UiTheme.px(20))
 	_f_name.add_theme_color_override("font_color", UiTheme.VIEWER)
 	v.add_child(_f_name)
 	_f_sub = Label.new()
-	_f_sub.add_theme_font_size_override("font_size", UiTheme.px(24))
+	_f_sub.add_theme_font_size_override("font_size", UiTheme.px(14))
 	_f_sub.add_theme_color_override("font_color", UiTheme.INK_SOFT)
 	v.add_child(_f_sub)
 	var hpbox := Control.new()
-	hpbox.custom_minimum_size = Vector2(UiTheme.px(560), UiTheme.px(26))
+	hpbox.custom_minimum_size = Vector2(UiTheme.px(340), UiTheme.px(18))
 	v.add_child(hpbox)
 	_f_hp = ProgressBar.new()
 	_f_hp.show_percentage = false
@@ -609,16 +609,16 @@ func _build_frame() -> void:
 	_f_hp_lb = Label.new()
 	_f_hp_lb.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_f_hp_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_f_hp_lb.add_theme_font_size_override("font_size", UiTheme.px(20))
+	_f_hp_lb.add_theme_font_size_override("font_size", UiTheme.px(12))
 	_f_hp_lb.add_theme_color_override("font_color", Color(1, 1, 1))
 	_f_hp_lb.add_theme_color_override("font_outline_color", Color(0, 0, 0))
-	_f_hp_lb.add_theme_constant_override("outline_size", UiTheme.px(5))
+	_f_hp_lb.add_theme_constant_override("outline_size", UiTheme.px(3))
 	hpbox.add_child(_f_hp_lb)
 	_f_body = Label.new()
-	_f_body.add_theme_font_size_override("font_size", UiTheme.px(24))
+	_f_body.add_theme_font_size_override("font_size", UiTheme.px(14))
 	_f_body.add_theme_color_override("font_color", UiTheme.INK)
 	_f_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_f_body.custom_minimum_size = Vector2(UiTheme.px(560), 0)
+	_f_body.custom_minimum_size = Vector2(UiTheme.px(340), 0)
 	v.add_child(_f_body)
 
 func _fill_frame() -> void:

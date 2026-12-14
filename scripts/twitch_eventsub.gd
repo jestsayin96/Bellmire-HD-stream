@@ -19,7 +19,7 @@ extends Node
 signal spotlight_wanted(uid: String, lane: String, seconds: float, reason: String)
 signal log_line(text: String)
 
-const WS_URL := "wss://eventsub.wss.twitch.tv/ws"
+const WS_URL := "wss://eventsub.wss.twitch.tv/ws?keepalive_timeout_seconds=60"  # FIX-KEEPALIVE: longer tolerance for brief network hiccups
 const HELIX := "https://api.twitch.tv/helix"
 const TOKEN_URL := "https://id.twitch.tv/oauth2/token"
 const VALIDATE_URL := "https://id.twitch.tv/oauth2/validate"
@@ -638,7 +638,7 @@ func _process(delta: float) -> void:
             while _ws.get_available_packet_count() > 0:
                 on_message(_ws.get_packet().get_string_from_utf8())
             _quiet += delta
-            if session_id != "" and _quiet > _keepalive + 10.0:
+            if session_id != "" and _quiet > _keepalive + 30.0:     # FIX-KEEPALIVE: tolerate brief hiccups before reconnecting
                 _say_log("TWITCH_EVENTSUB no keepalive for %.0f s - reconnecting" % _quiet)
                 _ws.close()
         WebSocketPeer.STATE_CLOSED:
@@ -655,7 +655,7 @@ func link_data() -> Dictionary:
         st = "off"
     elif _token_dead["broadcaster"]:
         st = "token"
-    elif session_id != "" and _quiet <= _keepalive + 10.0:
+    elif session_id != "" and _quiet <= _keepalive + 30.0:     # FIX-KEEPALIVE: link_data matches reconnect threshold
         st = "up"
     var d := {"state": st}
     if last_ping_unix > 0:

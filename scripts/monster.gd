@@ -229,6 +229,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
         "beast":         tint = Color(0.52, 0.42, 0.26)
         "wyrm":          tint = Color(0.58, 0.44, 0.22)
         "pantheon":      tint = Color(0.78, 0.22, 0.26)
+        "ooze":          tint = Color(0.35, 0.60, 0.30)
         "building_roof": tint = Color(0.45, 0.30, 0.20)
         "building_wall": tint = Color(0.85, 0.75, 0.60)
         _:               tint = Color(0.75, 0.60, 0.40)
@@ -264,12 +265,31 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         _skip = true
                         break
                     _anc = _anc.get_parent()
-            for _bad in ["eq_", "Eye", "Lantern", "Light", "Glow", "Skeleton_", "Slime", \
-                        "Bat", "Sheep", "Cow", "Pig", "Chicken", "Rat", "Frog", "Snake", \
-                        "Wasp", "Spider"]:
+            # FX-22-parallel (Dec 13): the monster-name entries in this skip list
+            # (Slime/Bat/Rat/Spider/Frog/Snake/Wasp/Skeleton_) used to bail out on
+            # EVERY mesh with that name, including the GLB root meshes of vanilla
+            # monsters that still needed family tint. Now the monster-name skips
+            # only apply when the mesh ALREADY has a material with a texture
+            # (meaning it's a textured kaykit kit that should stay as-is). Vanilla
+            # untextured meshes fall through to mayo analysis so slimes/bats/etc.
+            # get their family color. "eq_"/"Eye"/"Lantern"/"Light"/"Glow" stay
+            # unconditional because those are equipment / light sources that
+            # should always keep their own look.
+            var _has_tex := false
+            if _is_mesh and (n as MeshInstance3D).mesh.get_surface_count() > 0:
+                var _m0: Material = (n as MeshInstance3D).get_active_material(0)
+                if _m0 is StandardMaterial3D and (_m0 as StandardMaterial3D).albedo_texture != null:
+                    _has_tex = true
+            for _bad in ["eq_", "Eye", "Lantern", "Light", "Glow"]:
                 if _nm.contains(_bad):
                     _skip = true
                     break
+            if not _skip and _has_tex:
+                for _bad in ["Skeleton_", "Slime", "Bat", "Sheep", "Cow", "Pig", \
+                            "Chicken", "Rat", "Frog", "Snake", "Wasp", "Spider"]:
+                    if _nm.contains(_bad):
+                        _skip = true
+                        break
         if _is_mesh and not _skip:
             var mi: MeshInstance3D = n
             var cnt := mi.mesh.get_surface_count()

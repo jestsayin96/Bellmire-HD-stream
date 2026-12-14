@@ -11527,6 +11527,35 @@ function finderOpen(r) {
     }
     card.append(standSection);
 
+    // --- Guild standing (FX-37): the game publishes h.rep = {bellmire|dark_guild: {standing, tier, label}} ---
+    var guildRep = h.rep;
+    if (guildRep && typeof guildRep === "object") {
+      var gList = el("ul", "room-list rep-npc-list rep-guild-list");
+      ["bellmire", "dark_guild"].forEach(function(fk) {
+        var g = guildRep[fk];
+        if (!g || typeof g !== "object") return;
+        if (fk === "dark_guild" && !h.shadow_hall && !(+g.standing > 0)) return;      // the hall's business stays out of sight for everyone else
+        var gTier = clean(String(g.tier || "stranger"), 20);
+        var gKey = { friend: "friendly", esteemed: "trusted", legend: "valued" }[gTier] || gTier;
+        var gli = el("li", "room-row rep-npc-row rep-guild-row");
+        var gIcon = el("img", "rep-icon", "");
+        gIcon.src = REP_ICONS[gKey] || REP_ICONS.stranger; gIcon.alt = ""; gIcon.width = 28; gIcon.height = 28; gIcon.loading = "lazy";
+        gli.append(gIcon);
+        var gInfo = el("span", "rep-npc-info");
+        gInfo.append(el("span", "rep-npc-name", clean(String(g.label || fk), 30)));
+        gInfo.append(el("span", "rep-state rep-state-" + gKey, REP_TEXT["state_" + gTier] || (gTier.charAt(0).toUpperCase() + gTier.slice(1))));
+        gInfo.append(el("span", "rep-pts note", (REP_TEXT.points_line || "{n} points").replace("{n}", String(+g.standing || 0))));
+        gli.append(gInfo);
+        gList.append(gli);
+      });
+      if (gList.children.length) {
+        var gSec = el("div", "rep-standings rep-guilds");
+        gSec.append(el("h4", "room-h", REP_TEXT.guilds || "Guild standing"));
+        gSec.append(gList);
+        card.append(gSec);
+      }
+    }
+
     // --- How standing moves ---
     var howSection = el("div", "rep-how");
     howSection.append(el("h4", "room-h", REP_TEXT.how_title || "How standing moves"));
@@ -11623,23 +11652,29 @@ function finderOpen(r) {
     } else {
       var hasCost = false;
       var costList = el("ul", "room-list gs-cost-list");
-      for (var ci = 0; ci < GS_CATS.length; ci++) {
-        var cat = GS_CATS[ci];
+      // FX-38: the hub's known categories first, then whatever else the game tallies (shop, potion, gear, retreat, ...)
+      var catList = GS_CATS.slice();
+      Object.keys(sinks).sort().forEach(function(k) { if (k !== "total" && k !== "spent" && catList.indexOf(k) < 0) catList.push(k); });
+      for (var ci = 0; ci < catList.length; ci++) {
+        var cat = catList[ci];
         var catData = sinks[cat];
         if (catData == null) continue;
         hasCost = true;
         var gold = typeof catData === "object" ? (+catData.gold || 0) : (+catData || 0);
         var item = typeof catData === "object" && catData.item ? String(catData.item) : null;
-        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || cat.charAt(0).toUpperCase() + cat.slice(1);
+        var catTitle = GOLDSINKS_TEXT[cat + "_title"] || (cat.charAt(0).toUpperCase() + cat.slice(1)).replace(/_/g, " ");
         var lineKey = cat + "_line";
         var lineTpl = GOLDSINKS_TEXT[lineKey] || "{gold} gold";
         var lineText = lineTpl.replace("{gold}", String(gold));
         if (item) lineText = lineText.replace("{item}", clean(item, 40));
         var li = el("li", "room-row gs-row");
-        var icon = el("img", "gs-icon", "");
-        icon.src = GS_ICONS[cat] || "";
-        icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
-        li.append(icon);
+        var gsSrc = GS_ICONS[cat] || (cat === "shop_tax" ? GS_ICONS.tax : "");
+        if (gsSrc) {
+          var icon = el("img", "gs-icon", "");
+          icon.src = gsSrc;
+          icon.alt = ""; icon.width = 32; icon.height = 32; icon.loading = "lazy";
+          li.append(icon);
+        }
         var info = el("span", "gs-info");
         info.append(el("span", "gs-cat-name", catTitle));
         info.append(el("span", "gs-cat-line", lineText));
@@ -11653,7 +11688,7 @@ function finderOpen(r) {
         costsSection.append(costList);
       }
       // Tax note
-      if (sinks.tax != null && GOLDSINKS_TEXT.tax_note) {
+      if ((sinks.tax != null || sinks.shop_tax != null) && GOLDSINKS_TEXT.tax_note) {
         costsSection.append(el("p", "note gs-tax-note", GOLDSINKS_TEXT.tax_note));
       }
     }
@@ -11662,8 +11697,8 @@ function finderOpen(r) {
     // --- Spent so far ---
     var spentSection = el("div", "gs-spent");
     spentSection.append(el("h4", "room-h", GOLDSINKS_TEXT.spent_title || "Spent so far"));
-    if (sinks && typeof sinks === "object" && sinks.spent != null) {
-      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent))));
+    if (sinks && typeof sinks === "object" && (sinks.spent != null || sinks.total != null)) {
+      spentSection.append(el("p", "gs-spent-line", (GOLDSINKS_TEXT.spent_line || "{gold} gold spent").replace("{gold}", String(sinks.spent != null ? sinks.spent : sinks.total))));
     } else {
       spentSection.append(el("p", "note", GOLDSINKS_TEXT.spent_none || "You have spent nothing yet."));
     }
@@ -12035,6 +12070,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintDeeds(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintStarter(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintReputation(); paintGoldSinks(); } catch (e) { /* never break the page */ } });      // FX-37/38
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

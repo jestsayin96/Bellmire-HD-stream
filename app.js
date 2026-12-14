@@ -299,6 +299,34 @@ function showStatus() {
   try { paintLink(); } catch (e) { /* the banner must never break the status line */ }
 }
 
+// FX-48: the cells show a live countdown. The snapshot gives `jail_remaining` (real seconds left when it was built);
+// each line stores the moment the sentence ends and one page-wide timer re-prints every line once a second.
+// A line that reaches zero says the term is served; the next snapshot is what actually frees the hero.
+function fmtClock(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), r = sec % 60;
+  return h > 0 ? h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0") : m + ":" + String(r).padStart(2, "0");
+}
+function jailTick1(node) {
+  const until = Number(node.dataset.jailUntil);
+  const left = Math.ceil((until - Date.now()) / 1000);
+  node.textContent = left > 0 ? String(node.dataset.jailTpl || "Held for {time}.").replace("{time}", fmtClock(left))
+    : "Your term is served. The guard is opening the door.";
+}
+function jailClockLine(h, cls, tpl) {
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const base = (p && Date.parse(p.generated_at)) || (last && Date.parse(last.updated_at)) || Date.now();
+  const left = Math.max(0, Number(h.jail_remaining) || 0);
+  const line = el("p", cls, "");
+  line.dataset.jailUntil = String(base + left * 1000);
+  line.dataset.jailTpl = tpl;
+  jailTick1(line);
+  return line;
+}
+setInterval(function() {
+  try { document.querySelectorAll("[data-jail-until]").forEach(jailTick1); } catch (e) { /* a clock must never break the page */ }
+}, 1000);
+
 // FX-46: the game publishes stream.link {state: up|reconnecting|token|off, last_ping_at, retry_in}. When Twitch is
 // not reaching the game, say so under the status line with the last word received and a button that re-reads the
 // snapshot at once. The game retries its own socket on a backoff; this button cannot force that, only refresh the page.
@@ -9944,8 +9972,8 @@ function finderOpen(r) {
     const jailed = !!h.jailed;
     if (jailed) {
       const jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
-      if (jailTime) {
-        jailSection.append(el("p", "morality-jail-line morality-jail-held", (MORALITY_TEXT.jail_held || "You are held for {time}.").replace("{time}", jailTime)));
+      if (jailTime && Number(h.jail_remaining) > 0) {
+        jailSection.append(jailClockLine(h, "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held for {time}."));    // FX-48: live countdown
       } else {
         jailSection.append(el("p", "morality-jail-line morality-jail-held", MORALITY_TEXT.jail_held || "You are held."));
       }
@@ -10761,8 +10789,8 @@ function finderOpen(r) {
     var jailed = !!h.jailed;
     if (jailed) {
       var jailTime = h.jail_remaining != null ? clean(String(h.jail_remaining), 30) : "";
-      if (jailTime) {
-        jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", (SHADOW_TEXT.jail_in || "You are held for {time}.").replace("{time}", jailTime)));
+      if (jailTime && Number(h.jail_remaining) > 0) {
+        jailDiv.append(jailClockLine(h, "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held for {time}."));    // FX-48: live countdown
       } else {
         jailDiv.append(el("p", "shadow-jail-line shadow-jail-held", SHADOW_TEXT.jail_in || "You are held."));
       }

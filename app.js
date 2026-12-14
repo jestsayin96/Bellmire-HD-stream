@@ -10978,7 +10978,7 @@ function finderOpen(r) {
     }
 
     // --- Browse stalls from town snapshot ---
-    const t = last;
+    const t = last && last.payload;      // FX-24: the hub keeps the whole row in `last`; the snapshot is its payload
     const stalls = (t && Array.isArray(t.viewer_stalls)) ? t.viewer_stalls : [];
     const browseCard = el("div", "vs-browse");
     browseCard.append(el("h4", "room-h", SHOP_VS_TEXT.browse || "Stalls in the street"));
@@ -11862,6 +11862,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintBets(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintViewershop(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

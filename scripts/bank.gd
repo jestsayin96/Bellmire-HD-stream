@@ -57,9 +57,12 @@ func deposit(user_id: String, amount: int) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: narrate deposit so viewers see the bank in use
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s deposits %d gold at the bank (now holds %d)." % [h["name"], amount, int(h["bank"])], "bank")
+		var _line := LorePool.pick("bank_lines", "deposit",
+			{"name": h["name"], "amount": amount},
+			"%s deposits %d gold at the bank." % [h["name"], amount])
+		town.chronicle_line(_line, "bank")
 	return "%s deposits %d gold. Bank: %d, purse: %d." \
 		% [h["name"], amount, int(h["bank"]), int(h["gold"])]
 
@@ -81,9 +84,12 @@ func withdraw(user_id: String, amount: int) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: narrate withdrawal
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s withdraws %d gold from the bank (now holds %d)." % [h["name"], amount, int(h["bank"])], "bank")
+		var _line := LorePool.pick("bank_lines", "withdraw",
+			{"name": h["name"], "amount": amount},
+			"%s withdraws %d gold from the bank." % [h["name"], amount])
+		town.chronicle_line(_line, "bank")
 	return "%s withdraws %d gold. Bank: %d, purse: %d." \
 		% [h["name"], amount, int(h["bank"]), int(h["gold"])]
 

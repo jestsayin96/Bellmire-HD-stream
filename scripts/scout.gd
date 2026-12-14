@@ -103,9 +103,14 @@ func scout(user_id: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: narrate scout dispatch so viewers see the activity
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s sends a scout toward %s." % [String(h.get("name", user_id)), String(region["name"])], "scout")
+		var _hname := String(h.get("name", user_id))
+		var _rname := String(region["name"])
+		var _line := LorePool.pick("scout_lines", "dispatch",
+			{"name": _hname, "region": _rname},
+			"%s sends a scout toward %s." % [_hname, _rname])
+		town.chronicle_line(_line, "scout")
 	return "Scout sent to %s. Back in %d min." % [String(region["name"]), ceili(DURATION / 60.0)]
 
 # ── report ─────────────────────────────────────────────────
@@ -132,9 +137,13 @@ func report(user_id: String) -> String:
 	parts.append("Scout report from %s." % region_name)
 	if lost:
 		parts.append("The scout did not come back.")
-		# FX-25 followup: narrate scout lost
+		# FX-40 wire: route through LorePool for variant Chronicle lines
 		if town and town.has_method("chronicle_line"):
-			town.chronicle_line("%s's scout was lost in %s." % [String(h.get("name", user_id)), region_name], "scout")
+			var _hname := String(h.get("name", user_id))
+			var _line := LorePool.pick("scout_lines", "lost",
+				{"name": _hname, "region": region_name},
+				"%s's scout was lost in %s." % [_hname, region_name])
+			town.chronicle_line(_line, "scout")
 		_finalise(h, user_id, 0, true)
 		return " ".join(parts)
 	# danger colour
@@ -166,9 +175,13 @@ func report(user_id: String) -> String:
 	var gold := int(GOLD.get(danger, 5)) + rng.randi_range(0, int(GOLD_BONUS.get(danger, 3)))
 	h["gold"] = int(h.get("gold", 0)) + gold
 	parts.append("+%d gold." % gold)
-	# FX-25 followup: narrate successful return
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s's scout returns from %s with %d gold." % [String(h.get("name", user_id)), region_name, gold], "scout")
+		var _hname := String(h.get("name", user_id))
+		var _line := LorePool.pick("scout_lines", "return",
+			{"name": _hname, "region": region_name, "gold": gold},
+			"%s's scout returns from %s with %d gold." % [_hname, region_name, gold])
+		town.chronicle_line(_line, "scout")
 	_finalise(h, user_id, gold, false)
 	return " ".join(parts)
 

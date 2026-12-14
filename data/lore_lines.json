@@ -28242,48 +28242,44 @@
     ]
   },
   "scout_lines": {
-    "_note": "scout.gd report/empty/danger variants — added FX-40",
-    "report": [
-      "{name} returns from scouting the next floor.",
-      "{name} comes back with word of what's below.",
-      "The scout {name} reports in from the forward chambers.",
-      "{name} ghosts back from the deep and brings news.",
-      "{name} finishes the scout and shares the layout."
+    "_note": "scout.gd region-scout variants — dispatch/lost/return. Rewritten FX-40 wiring.",
+    "dispatch": [
+      "{name} sends a scout toward {region}.",
+      "{name} dispatches a scout into {region}.",
+      "A scout rides for {region} on {name}'s coin.",
+      "{name}'s scout slips away toward {region}.",
+      "{name} sets a scout on the trail to {region}."
     ],
-    "empty": [
-      "{name} scouts ahead — the chambers lie quiet.",
-      "{name} finds nothing stirring on the next floor.",
-      "The scout comes back empty: {name} saw no trouble.",
-      "{name} reports the way ahead is clear."
+    "lost": [
+      "{name}'s scout was lost in {region}.",
+      "No word from {name}'s scout in {region} — presumed lost.",
+      "The scout {name} sent to {region} did not return.",
+      "{region} swallows {name}'s scout whole.",
+      "{name}'s scout vanishes into {region}."
     ],
-    "danger": [
-      "{name}'s scout brings warning — a miniboss stirs below.",
-      "{name} comes back pale: something big waits on the next floor.",
-      "The scout spots trouble — {name} warns the party.",
-      "{name}'s report is grim. The way forward is not quiet."
+    "return": [
+      "{name}'s scout returns from {region} with {gold} gold.",
+      "{name}'s scout comes back from {region}, {gold} gold the richer.",
+      "Word from {region}: {name}'s scout is back with {gold} gold.",
+      "{name} greets a returning scout from {region} — {gold} gold.",
+      "A scout rides back from {region} to {name} with {gold} gold."
     ]
   },
   "train_lines": {
-    "_note": "training.gd begin/done/tier_up variants — added FX-40",
-    "begin": [
-      "{name} begins a training session at the yard.",
-      "The drillmaster sets {name} to work.",
-      "{name} steps into the training circle.",
-      "{name} takes up the practice weapon.",
-      "The trainer squares off with {name}."
+    "_note": "training_ground.gd graduate/skip variants — Rewritten FX-40 wiring.",
+    "graduate": [
+      "{name} graduates from the training yard — the scar is open to them.",
+      "The drillmaster signs {name} off — the scar awaits.",
+      "{name} walks the training yard one last time; the scar is theirs to enter.",
+      "{name} finishes the lessons. The scar beckons.",
+      "{name} earns their mark at the training yard."
     ],
-    "done": [
-      "{name} finishes the training session, breathing hard.",
-      "The drillmaster nods — {name}'s session is done.",
-      "{name} wipes sweat and leaves the yard.",
-      "{name} racks the practice gear, session over.",
-      "The training ends. {name} is sharper for it."
-    ],
-    "tier_up": [
-      "{name}'s {stat} has sharpened from the training.",
-      "The drillmaster marks {name}'s progress — {stat} is up.",
-      "{name} crosses a training tier: {stat} climbs.",
-      "{name} feels the gain: {stat} grows stronger."
+    "skip": [
+      "{name} skips training and heads straight for the scar.",
+      "{name} waves off the drillmaster and walks for the scar.",
+      "The training yard loses {name} to the scar.",
+      "{name} shoulders past the lessons and makes for the scar.",
+      "{name} trusts their blade over the drillmaster's words."
     ]
   },
   "fish_lines": {
@@ -28346,6 +28342,28 @@
       "{name} reaches the {tier} tier this season.",
       "{name}'s season climbs to {tier}.",
       "The season carries {name} to the {tier} tier."
+    ]
+  },
+  "inn_lines": {
+    "_note": "inn.gd room/upgrade/store variants — added FX-49.",
+    "rent": [
+      "{name} takes a {tier} at the Inn.",
+      "The innkeep writes {name} into the {tier} ledger.",
+      "{name} settles into a {tier} at the Inn.",
+      "A key for {name}: {tier}.",
+      "{name} signs the Inn ledger for a {tier}."
+    ],
+    "upgrade": [
+      "{name} upgrades to a {tier}.",
+      "{name} moves up to a {tier} at the Inn.",
+      "The innkeep clears a {tier} for {name}.",
+      "{name} trades up — a {tier} now at the Inn."
+    ],
+    "store": [
+      "{name} stores {item} at the Inn.",
+      "{name} tucks {item} away in their room.",
+      "The innkeep locks away {item} for {name}.",
+      "{name} leaves {item} in the Inn's safekeeping."
     ]
   }
 }

@@ -74,6 +74,17 @@ func rent(user_id: String, tier_name: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
+	# FX-49: narrate the room purchase/upgrade to Chronicle (was silent).
+	# Covers both initial rent and upgrade() (which routes through rent).
+	if town and town.has_method("chronicle_line"):
+		var _is_upgrade := current > 0
+		var _key := "upgrade" if _is_upgrade else "rent"
+		var _fb := ("%s upgrades to a %s." % [h["name"], tier_name]) if _is_upgrade \
+			else ("%s takes a %s at the Inn." % [h["name"], tier_name])
+		var _line := LorePool.pick("inn_lines", _key,
+			{"name": h["name"], "tier": tier_name},
+			_fb)
+		town.chronicle_line(_line, "town")
 	return "%s rents a %s at the inn (%d storage slots). Gold: %d." \
 		% [h["name"], tier_name, int(t["slots"]), int(h["gold"])]
 
@@ -117,6 +128,13 @@ func store_item(user_id: String, item: String, amount: int) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
+	# FX-49: narrate the storage event (was silent)
+	if town and town.has_method("chronicle_line"):
+		var _item_phrase := ("%d %s" % [qty, item]) if qty > 1 else String(item)
+		var _line := LorePool.pick("inn_lines", "store",
+			{"name": h["name"], "item": _item_phrase},
+			"%s stores %s at the Inn." % [h["name"], _item_phrase])
+		town.chronicle_line(_line, "town")
 	return "%s stores %d %s. Room: %d / %d, pack: %d %s left." \
 		% [h["name"], qty, item, _used(h), cap, int(h[item]), item]
 

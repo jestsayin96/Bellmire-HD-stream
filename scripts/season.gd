@@ -80,14 +80,19 @@ func _ensure_current(h: Dictionary) -> void:
 		h["prestige"] = new_prestige
 		if old_xp > int(h.get("season_best_xp", 0)):
 			h["season_best_xp"] = old_xp
-		# FX-49: narrate prestige milestone + any tier crossing (was silent).
-		# Pool: season_lines.prestige, season_lines.tier_up.
+		# FX-49: narrate prestige + tier crossing. FX-40 wire: route through LorePool.
 		if town and town.has_method("chronicle_line"):
 			var hero_name := String(h.get("name", "Someone"))
-			town.chronicle_line("%s ascends — prestige %d begins." % [hero_name, new_prestige], "town", [hero_name])
+			var _p_line := LorePool.pick("season_lines", "prestige",
+				{"name": hero_name, "n": new_prestige},
+				"%s ascends — prestige %d begins." % [hero_name, new_prestige])
+			town.chronicle_line(_p_line, "town", [hero_name])
 			var tier_after: String = prestige_tier(new_prestige)
 			if tier_after != tier_before:
-				town.chronicle_line("%s reaches the %s tier this season." % [hero_name, tier_after], "town", [hero_name])
+				var _t_line := LorePool.pick("season_lines", "tier_up",
+					{"name": hero_name, "tier": tier_after},
+					"%s reaches the %s tier this season." % [hero_name, tier_after])
+				town.chronicle_line(_t_line, "town", [hero_name])
 	h["season_xp"] = 0
 	h["season_num"] = sn
 

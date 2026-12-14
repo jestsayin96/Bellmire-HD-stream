@@ -146,10 +146,13 @@ func graduate(user_id: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: graduation is a story beat; narrate it so viewers see
-	# who is now scar-ready without having to watch the training tab
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s graduates from the training yard — the scar is open to them." % String(h.get("name", user_id)), "train")
+		var _hname := String(h.get("name", user_id))
+		var _line := LorePool.pick("train_lines", "graduate",
+			{"name": _hname},
+			"%s graduates from the training yard — the scar is open to them." % _hname)
+		town.chronicle_line(_line, "train")
 	return "Godric nods. Training done. +%dg. The scar is open to you." % GRADUATE_GOLD
 
 # ── skip ───────────────────────────────────────────────────
@@ -166,9 +169,13 @@ func skip(user_id: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	# FX-25 followup: skipping is also a story beat (hero skipped the lessons)
+	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
-		town.chronicle_line("%s skips training and heads straight for the scar." % String(h.get("name", user_id)), "train")
+		var _hname := String(h.get("name", user_id))
+		var _line := LorePool.pick("train_lines", "skip",
+			{"name": _hname},
+			"%s skips training and heads straight for the scar." % _hname)
+		town.chronicle_line(_line, "train")
 	return "Training skipped. The scar is open whenever you are ready."
 
 # ── snapshot output ────────────────────────────────────────

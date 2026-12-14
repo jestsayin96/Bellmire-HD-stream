@@ -25456,7 +25456,7 @@
     "sign_in": "Sign in to place a bet",
     "intro": "Wager gold on how a band fares. The town holds the stake until the outcome is known.",
     "open": "Open bets",
-    "open_empty": "No bets are open.",
+    "open_empty": "No bets are open right now. Bets appear when a band enters the scar \u2014 follow the Live tab to see when.",
     "closed": "Settled bets",
     "closed_empty": "No bets have been settled.",
     "subject": "On: {name}",

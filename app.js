@@ -296,6 +296,36 @@ function showStatus() {
   if (r) r.onclick = () => { r.disabled = true; r.textContent = "Asking…"; load(); };
   try { paintWelcome(); } catch (e) { /* the welcome must never break the status line */ }
   try { paintBacklog(); } catch (e) { /* the banner must never break the status line */ }
+  try { paintLink(); } catch (e) { /* the banner must never break the status line */ }
+}
+
+// FX-46: the game publishes stream.link {state: up|reconnecting|token|off, last_ping_at, retry_in}. When Twitch is
+// not reaching the game, say so under the status line with the last word received and a button that re-reads the
+// snapshot at once. The game retries its own socket on a backoff; this button cannot force that, only refresh the page.
+function paintLink() {
+  const st = $("status");
+  if (!st) return;
+  let b = $("linkBanner");
+  if (!b) {
+    b = el("div", "status bad hide");
+    b.id = "linkBanner";
+    b.setAttribute("role", "status");
+    st.insertAdjacentElement("afterend", b);
+  }
+  const p = last && last.payload && typeof last.payload === "object" ? last.payload : null;
+  const lk = p && p.stream && typeof p.stream.link === "object" && p.stream.link ? p.stream.link : null;
+  const state = lk && typeof lk.state === "string" ? lk.state : "";
+  if (state !== "reconnecting" && state !== "token") { b.classList.add("hide"); b.replaceChildren(); return; }
+  const a = lk.last_ping_at ? ago(lk.last_ping_at) : null;
+  const pingTxt = a ? "Last word from Twitch " + a.text + " (" + when(lk.last_ping_at) + ")." : "No word from Twitch yet this session.";
+  const head = state === "token"
+    ? "Twitch link is down: the game's Twitch sign-in needs renewing."
+    : "Offline \u2014 reconnecting. The game lost its Twitch link and is retrying on its own.";
+  b.classList.remove("hide");
+  const btn = el("button", "", "Try now");
+  btn.type = "button";
+  btn.onclick = function() { btn.disabled = true; btn.textContent = "Asking\u2026"; load(); };
+  b.replaceChildren(el("span", "", head + " " + pingTxt + " Chat commands and channel-point rewards may not arrive until it is back."), btn);
 }
 
 // FX-45: the game counts the queued hub_actions rows and publishes `hub_backlog`; above BACKLOG_WARN the

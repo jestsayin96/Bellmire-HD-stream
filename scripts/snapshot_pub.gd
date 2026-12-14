@@ -29,6 +29,9 @@ const FALLEN_MAX := 50
 ## stamps: a line's "at" is when the publisher first saw it (scanned every second;
 ## lines already in the feed at start share the start time).
 const CHRON_MAX := 50
+# FX bug fix: prestige tier order used by the nested h.prestige object
+# (hub paintPrestige expects an object with rank/rank_name/next_name).
+const PRESTIGE_TIER_ORDER: Array[String] = ["newcomer", "proven", "veteran", "elite", "legend"]
 const WHO_MAX := 4                  # D60: heroes named on one Chronicle row
 const LINE_MAX := 200
 const CHRON_TYPES := ["death", "raid", "loot", "delve", "town", "lore", "fight"]
@@ -1121,8 +1124,34 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     var _sn: Node = town.get_node("Season") if town and town.has_node("Season") else null
     row["season_num"] = _sn.current_season() if _sn else 0
     row["season_xp"] = _sn.season_xp(id) if _sn else 0
-    row["prestige"] = _sn.prestige(id) if _sn else 0
-    row["prestige_tier"] = _sn.tier(id) if _sn else "newcomer"
+    # FX bug fix: paintPrestige expects h.prestige as an OBJECT with
+    # count/rank/rank_name/next_name/total/level_need/ready/bonuses/keeps/loses.
+    # The flat int row["prestige"] = 5 was failing paintPrestige's
+    # typeof === "object" check so pData stayed null; every viewer saw
+    # "No mark yet" permanently.
+    var _prestige_count: int = _sn.prestige(id) if _sn else 0
+    var _prestige_tier: String = _sn.tier(id) if _sn else "newcomer"
+    var _rank: int = PRESTIGE_TIER_ORDER.find(_prestige_tier)
+    if _rank < 0:
+        _rank = 0
+    var _next_name: String = ""
+    if _rank < PRESTIGE_TIER_ORDER.size() - 1:
+        _next_name = PRESTIGE_TIER_ORDER[_rank + 1]
+    row["prestige"] = {
+        "count": _prestige_count,
+        "rank": _rank,
+        "rank_name": _prestige_tier,
+        "next_name": _next_name,
+        "total": PRESTIGE_TIER_ORDER.size() - 1,  # 4 climbable ranks above newcomer
+        "level_need": 0,                   # prestige mechanic not yet gated by level
+        "ready": false,                    # no prestige action wired yet
+        "bonuses": [],
+        "keeps": [],
+        "loses": [],
+    }
+    # Keep the flat tier string so other consumers that look at
+    # row.prestige_tier still work.
+    row["prestige_tier"] = _prestige_tier
     row["season_days_left"] = _sn.days_remaining() if _sn else 0
     # S278 (additive): deeds & title fields for the hub Deeds panel.
     var _ach: Node = town.get_node("Achievements") if town and town.has_node("Achievements") else null

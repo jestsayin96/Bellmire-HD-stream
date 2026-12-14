@@ -1184,6 +1184,31 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["scout_time_left"] = _sd.get("scout_time_left", 0)
         row["scout_done"] = _sd.get("scout_done", false)
         row["scout_cooldown"] = _sd.get("scout_cooldown", 0)
+        # FX bug fix: derive the fields the hub Scout tab actually reads.
+        # paintScout() expects:
+        #   scout_status: "ready" | "away" | "back" | null
+        #   scout_return_in: human-readable time-until-return
+        # Without these, every viewer saw "The scouts have not reported in yet"
+        # regardless of real scout state.
+        var _tleft: int = int(_sd.get("scout_time_left", 0))
+        var _out_id: String = String(_sd.get("scout_out", ""))
+        var _done: bool = bool(_sd.get("scout_done", false))
+        if _out_id == "":
+            if _tleft == 0 and int(_sd.get("scout_total", 0)) > 0:
+                row["scout_status"] = "ready"
+            else:
+                row["scout_status"] = null
+            row["scout_return_in"] = ""
+        else:
+            if _done:
+                row["scout_status"] = "back"
+                row["scout_return_in"] = ""
+            else:
+                row["scout_status"] = "away"
+                if _tleft >= 60:
+                    row["scout_return_in"] = "%d min" % ((_tleft + 30) / 60)
+                else:
+                    row["scout_return_in"] = "%d sec" % _tleft
     else:
         row["scout_total"] = 0
         row["scout_out"] = ""
@@ -1191,6 +1216,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["scout_time_left"] = 0
         row["scout_done"] = false
         row["scout_cooldown"] = 0
+        row["scout_status"] = null
+        row["scout_return_in"] = ""
     # S281 (additive): bounty stats for the hub Bounty panel.
     var _bn: Node = town.get_node("Bounty") if town and town.has_node("Bounty") else null
     if _bn:
@@ -1308,12 +1335,16 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["training_graduated"] = _td.get("training_graduated", false)
         row["training_visits"] = _td.get("training_visits", 0)
         row["training_lessons_done"] = _td.get("training_lessons_done", 0)
-        row["training_l_move"] = _td.get("training_l_move", false)
-        row["training_l_strike"] = _td.get("training_l_strike", false)
-        row["training_l_guard"] = _td.get("training_l_guard", false)
-        row["training_l_potion"] = _td.get("training_l_potion", false)
-        row["training_l_gear"] = _td.get("training_l_gear", false)
-        row["training_l_party"] = _td.get("training_l_party", false)
+        # FX bug fix: snapshot_pub was reading training_l_* from _td, but
+        # TrainingGround.hero_snapshot() publishes training_lesson_* keys.
+        # The .get(..., false) fallback was firing every time, so every
+        # viewer saw all lessons as "not done" regardless of real state.
+        row["training_l_move"] = _td.get("training_lesson_move", false)
+        row["training_l_strike"] = _td.get("training_lesson_strike", false)
+        row["training_l_guard"] = _td.get("training_lesson_guard", false)
+        row["training_l_potion"] = _td.get("training_lesson_potion", false)
+        row["training_l_gear"] = _td.get("training_lesson_gear", false)
+        row["training_l_party"] = _td.get("training_lesson_party", false)
     else:
         row["training_in"] = false
         row["training_graduated"] = false

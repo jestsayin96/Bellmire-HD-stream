@@ -54,6 +54,7 @@ func start(uids: Array) -> void:
 	_rng.randomize()
 	_sense_floor = -1              # S156: the paths' once-a-floor ways start fresh each delve
 	_mend_floor = -1
+	_taunt_floor = -1             # FX-22-parallel: taunt narration resets per delve too
 	for uid in uids:
 		var h: Dictionary = roster.get_hero(uid)
 		if h.is_empty() or not bool(h["alive"]):
@@ -2082,6 +2083,13 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				near = tn
 				nd = _flat((near["body"] as Node3D).global_position, mon.global_position)
 				spec_log["taunt"] += 1
+				# FX-22-parallel (Dec 13): narrate first taunt per floor so
+				# viewers see the Guardian/Bastion/Oathkeeper doing their job.
+				# Throttled like _trapsense / _mend_party to avoid feed noise.
+				if _taunt_floor != floor_no:
+					_taunt_floor = floor_no
+					_say("%s steps in front of %s and takes the blow meant for the party." %
+						[String(near["h"]["name"]), String(mon.def.get("name", "it"))])
 		var r := REACH + mon._height() * 0.2
 		var shots := float(ways.get("ranged", 0.0))
 		if shots > 0.0:
@@ -3591,6 +3599,7 @@ const AURA_MULT := 1.10       # while a Chieftain or Skald stands, every blow la
 var spec_log := {"taunt": 0, "trapsense": 0, "mend_party": 0, "death_ward": 0}
 var _sense_floor := -1
 var _mend_floor := -1
+var _taunt_floor := -1          # FX-22-parallel (Dec 13): first taunt per floor narrates
 
 func _way_holders(way: String) -> Array:
 	var out: Array = []

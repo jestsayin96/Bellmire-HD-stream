@@ -186,11 +186,14 @@ func hero_snapshot(user_id: String) -> Dictionary:
 		for _i in count:
 			items.append(String(storable))
 	# Upgrade cost: delta between next tier and current tier, or 0 at top.
+	# TIER_NAMES is a bare const Array without a typed annotation, so GDScript
+	# cannot infer the element type with `:=` — use explicit String casts.
 	var upgrade_cost := 0
 	if tier > 0 and tier < TIER_NAMES.size() - 1:
-		var next_tier_name := TIER_NAMES[tier + 1]
+		var next_tier_name: String = String(TIER_NAMES[tier + 1])
+		var current_tier_name: String = String(TIER_NAMES[tier])
 		var full_cost := int(TIERS[next_tier_name]["cost"])
-		var current_cost := int(TIERS[TIER_NAMES[tier]]["cost"])
+		var current_cost := int(TIERS[current_tier_name]["cost"])
 		upgrade_cost = full_cost - current_cost
 	elif tier == 0:
 		# From no-room to bunk is the full bunk cost.

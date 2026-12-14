@@ -5606,6 +5606,17 @@ let errandQueueAccept = null;
 let hubRallyJoin = null;
 // FX-30: files a `bet_place` REQUEST (option + amount) from the Bets panel form. Returns a promise of true/false, or false at once without a session / open desk.
 let hubBetPlace = null;
+// FX-31: files ANY desk action by kind ({arg: value}); resolves true when the request was filed. Set by the order desk module.
+let hubDo = null;
+// FX-31: a button that files one desk action. Feedback goes through the desk's own status line.
+function actBtn(label, cls, kind, vals, after) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "act-btn " + (cls || ""); b.textContent = label;
+  b.addEventListener("click", function() {
+    if (!hubDo) return; b.disabled = true;
+    hubDo(kind, typeof vals === "function" ? vals() : (vals || {})).then(function(ok) { b.disabled = false; if (after) after(ok); });
+  });
+  return b;
+}
 let hubRallyLeave = null;
 // SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open.
@@ -7450,6 +7461,12 @@ function finderOpen(r) {
     { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
     { kind: "errand_accept", group: actGroup("Jobs"), label: actLabel("errand_accept", "Take a town job"), args: [["errand", "Job name"]] },
     { kind: "bet_place",    group: actGroup("Bets"),  label: actLabel("bet_place", "Place a wager"),       args: [["option", "Option"], ["amount", "Amount"]] },
+    { kind: "shop_open",    group: actGroup("Stalls"), label: actLabel("shop_open", "Open your stall"),    args: [] },
+    { kind: "shop_close",   group: actGroup("Stalls"), label: actLabel("shop_close", "Close your stall"),  args: [] },
+    { kind: "shop_stock",   group: actGroup("Stalls"), label: actLabel("shop_stock", "Stock your stall"),  args: [["item", "Item"], ["qty", "Quantity"], ["ask", "Price"]] },
+    { kind: "shop_unstock", group: actGroup("Stalls"), label: actLabel("shop_unstock", "Take an item off"), args: [["slot", "Slot"]] },
+    { kind: "shop_buy",     group: actGroup("Stalls"), label: actLabel("shop_buy", "Buy from a stall"),    args: [["seller", "Seller"], ["slot", "Slot"], ["qty", "Quantity"]] },
+    { kind: "shop_browse",  group: actGroup("Stalls"), label: actLabel("shop_browse", "Look at the stalls"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
@@ -7628,6 +7645,12 @@ function finderOpen(r) {
     if (!session || desk !== "open" || !option || !(amount >= 5)) return Promise.resolve(false);
     const a = ACTIONS.find((x) => x.kind === "bet_place"); if (!a) return Promise.resolve(false);
     return send(a, { option: String(option), amount: String(amount) }).then((ok) => !!ok);
+  };
+  // FX-31: generic desk action for the panels' buttons (the engine and RLS still decide).
+  hubDo = (kind, vals) => {
+    if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
+    const a = ACTIONS.find((x) => x.kind === kind); if (!a) return Promise.resolve(false);
+    return send(a, vals || {}).then((ok) => !!ok);
   };
   // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
   hubRallyJoin = () => {
@@ -8718,7 +8741,8 @@ function finderOpen(r) {
     const craftOn = $("craft") && $("craft").classList.contains("active");
     const rallyOn = $("rally") && $("rally").classList.contains("active");
     const betsOn = $("bets") && $("bets").classList.contains("active");      // FX-30: the wager form files through the desk, so the desk must be polled here too
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn;
+    const shopsOn = $("viewershop") && $("viewershop").classList.contains("active");      // FX-31
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -11024,6 +11048,7 @@ function finderOpen(r) {
     const stalls = (t && Array.isArray(t.viewer_stalls)) ? t.viewer_stalls : [];
     const browseCard = el("div", "vs-browse");
     browseCard.append(el("h4", "room-h", SHOP_VS_TEXT.browse || "Stalls in the street"));
+    browseCard.append(actBtn("Refresh", "vs-refresh quiet", "shop_browse", {}));
     if (stalls.length === 0) {
       browseCard.append(el("p", "note", SHOP_VS_TEXT.browse_empty || "No stalls are open."));
     } else {
@@ -11049,7 +11074,7 @@ function finderOpen(r) {
         // Shelf items (if stall has stock array)
         if (stall.open && Array.isArray(stall.stock) && stall.stock.length > 0) {
           const shelf = el("ul", "room-list vs-shelf");
-          stall.stock.slice(0, 10).forEach(function(item) {
+          stall.stock.slice(0, 10).forEach(function(item, slotIx) {
             if (!item || typeof item !== "object") return;
             const sli = el("li", "room-row vs-shelf-item");
             const iName = item.name ? clean(String(item.name), 40) : "?";
@@ -11063,6 +11088,7 @@ function finderOpen(r) {
             if (item.sold) { var slIco = shopIcon("sold"); if (slIco) sli.append(slIco);
               sli.append(el("span", "vs-sold-tag", " " + (SHOP_VS_TEXT.sold || "Sold")));
             }
+            if (!isYours && !(item.qty <= 0)) sli.append(actBtn("Buy 1", "vs-buy", "shop_buy", { seller: ownerName, slot: String(slotIx), qty: "1" }));      // FX-31
             shelf.append(sli);
           });
           li.append(shelf);
@@ -11079,6 +11105,7 @@ function finderOpen(r) {
     const hasStall = !!h.stall_name;
     if (!hasStall) {
       myStall.append(el("p", "note", SHOP_VS_TEXT.stall_none || "You have no stall."));
+      myStall.append(actBtn("Open my stall", "vs-open-btn", "shop_open", {}));      // FX-31
     } else {
       const sName = clean(String(h.stall_name), 40);
       myStall.append(el("p", "vs-mystall-name", (SHOP_VS_TEXT.stall_name || "Stall name") + ": " + sName));
@@ -11086,6 +11113,7 @@ function finderOpen(r) {
       const myOpen = !!h.stall_open;
       myStall.append(el("span", "vs-status" + (myOpen ? " vs-open" : " vs-closed"),
         myOpen ? (SHOP_VS_TEXT.status_open || "Open") : (SHOP_VS_TEXT.status_closed || "Closed")));
+      myStall.append(myOpen ? actBtn("Close stall", "vs-close-btn quiet", "shop_close", {}) : actBtn("Open my stall", "vs-open-btn", "shop_open", {}));      // FX-31
       // Shelf
       const myShelf = (h.stall_stock && Array.isArray(h.stall_stock)) ? h.stall_stock : [];
       const shelfDiv = el("div", "vs-my-shelf");
@@ -11094,18 +11122,36 @@ function finderOpen(r) {
         shelfDiv.append(el("p", "note", SHOP_VS_TEXT.shelf_empty || "The shelf is empty."));
       } else {
         const sul = el("ul", "room-list vs-shelf");
-        myShelf.slice(0, 20).forEach(function(item) {
+        myShelf.slice(0, 20).forEach(function(item, myIx) {
           if (!item || typeof item !== "object") return;
           const sli = el("li", "room-row vs-shelf-item");
           const iName = item.name ? clean(String(item.name), 40) : "?";
           sli.append(el("span", "vs-item-name", iName));
           if (item.price != null) sli.append(el("span", "vs-price", " " + (SHOP_VS_TEXT.price_each || "{gold} gold each").replace("{gold}", String(item.price))));
           if (item.qty != null && item.qty > 1) sli.append(el("span", "vs-qty", " \u00d7" + String(item.qty)));
+          sli.append(actBtn("Remove", "vs-remove quiet", "shop_unstock", { slot: String(myIx) }));      // FX-31
           sul.append(sli);
         });
         shelfDiv.append(sul);
       }
       myStall.append(shelfDiv);
+      if (myOpen) {      // FX-31: stock form - potions or oil, quantity, ask price
+        const sf = el("form", "vs-stock-form");
+        sf.append(el("h5", "room-h", "Stock an item"));
+        const selI = document.createElement("select"); selI.className = "vs-stock-item"; selI.setAttribute("aria-label", "Item");
+        ["potions", "oil"].forEach(function(o) { const op = document.createElement("option"); op.value = o; op.textContent = o; selI.appendChild(op); });
+        const qI = document.createElement("input"); qI.type = "number"; qI.min = "1"; qI.max = "99"; qI.value = "1"; qI.className = "vs-stock-qty"; qI.setAttribute("aria-label", "Quantity");
+        const aI = document.createElement("input"); aI.type = "number"; aI.min = "1"; aI.max = "9999"; aI.value = "10"; aI.className = "vs-stock-ask"; aI.setAttribute("aria-label", "Price each");
+        const lb = document.createElement("button"); lb.type = "submit"; lb.className = "vs-stock-go"; lb.textContent = "List";
+        sf.append(el("label", "bets-lbl", "Item: "), selI, el("label", "bets-lbl", " Qty: "), qI, el("label", "bets-lbl", " Price each: "), aI, el("span", "", "g "), lb);
+        sf.addEventListener("submit", function(ev) {
+          ev.preventDefault(); if (!hubDo) return;
+          const qty = Math.max(1, Math.min(99, parseInt(qI.value || "1", 10) || 1)), ask = Math.max(1, Math.min(9999, parseInt(aI.value || "0", 10) || 0));
+          lb.disabled = true;
+          hubDo("shop_stock", { item: selI.value, qty: String(qty), ask: String(ask) }).then(function() { lb.disabled = false; });
+        });
+        myStall.append(sf);
+      }
       // Earnings
       if (h.stall_earned != null && h.stall_earned > 0) {
         myStall.append(el("p", "vs-earned", (SHOP_VS_TEXT.earned || "Waiting for you: {gold} gold").replace("{gold}", String(h.stall_earned))));

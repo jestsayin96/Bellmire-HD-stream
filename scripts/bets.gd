@@ -91,6 +91,7 @@ func open_round(topic: String, options: Array) -> Dictionary:
 	var line := _bl_pick("open", {"topic": topic})
 	if line != "":
 		_say(line)
+	print("[BETS-OPEN] round=%d topic=%s options=%s" % [round_id, topic, str(options)])
 	return {"ok": true, "round_id": round_id}
 
 func place_bet(user_id: String, option: String, amount: int) -> Dictionary:
@@ -151,6 +152,7 @@ func resolve(winner: String) -> Dictionary:
 		var nwline := _bl_pick("no_winner", {"option": winner})
 		if nwline != "":
 			_say(nwline)
+	print("[BETS-RESULT] round=%d winner=%s total=%d house=%d bets=%d paid=%d" % [int(result["round_id"]), winner, total, house, int(result["bet_count"]), payouts.size()])
 	active = {}
 	last_end = Time.get_unix_time_from_system()
 	return result
@@ -165,14 +167,18 @@ func check_bets(user_id: String) -> Dictionary:
 
 func hero_snapshot(user_id: String) -> Dictionary:
 	var my: Dictionary = active["bets"].get(user_id, {}) if active.size() > 0 else {}
+	var mine: Array = []
+	if not my.is_empty():
+		mine.append({"name": String(active.get("topic", "")), "pick": String(my.get("option", "")), "gold": int(my.get("amount", 0)), "amount": int(my.get("amount", 0))})
 	return {"bet_active": not my.is_empty(),
 		"bet_option": my.get("option", ""),
-		"bet_amount": my.get("amount", 0)}
+		"bet_amount": my.get("amount", 0),
+		"bets": mine}
 
 func snapshot_data() -> Dictionary:
 	if active.size() == 0:
-		return {"bet_round": false}
-	return {"bet_round": true, "bet_topic": active.get("topic", ""),
+		return {"bet_round": false, "bets_open": [], "bets_settled": bets_settled()}
+	return {"bet_round": true, "bets_open": bets_open(), "bets_settled": bets_settled(), "bet_topic": active.get("topic", ""),
 		"bet_options": active.get("options", []),
 		"bet_pool": active["pool"].duplicate(),
 		"bet_count": active["bets"].size()}
@@ -185,6 +191,7 @@ func _process(_delta: float) -> void:
 		_timeout()
 
 func _timeout() -> void:
+	print("[BETS-TIMEOUT] round=%d stakes_refunded=%d bets=%d" % [int(active.get("id", 0)), _staked(), (active["bets"] as Dictionary).size()])
 	# E2: crier announcement
 	var line := _bl_pick("timeout")
 	if line != "":
@@ -197,9 +204,39 @@ func _timeout() -> void:
 	active = {}
 	last_end = Time.get_unix_time_from_system()
 
+func _staked() -> int:
+	var n := 0
+	for uid in active.get("bets", {}):
+		n += int(active["bets"][uid]["amount"])
+	return n
+
+## the hub's Bets tab: the open book (one round at a time), with each option's live pool
+func bets_open() -> Array:
+	if active.size() == 0:
+		return []
+	var total := 0
+	var opts: Array = []
+	for o in active["options"]:
+		var p := int(active["pool"].get(o, 0))
+		total += p
+		opts.append({"name": String(o), "pool": p})
+	var left := maxi(0, int(ROUND_TIMEOUT - (Time.get_unix_time_from_system() - float(active["started"]))))
+	return [{"id": int(active["id"]), "name": String(active["topic"]), "pool": total, "options": opts, "closes": "%d:%02d" % [left / 60, left % 60]}]
+
+func bets_settled() -> Array:
+	var out: Array = []
+	for i in range(history.size() - 1, maxi(-1, history.size() - 6), -1):
+		var r: Dictionary = history[i]
+		out.append({"name": "%s - %s" % [String(r["topic"]), String(r["winner"])], "pool": int(r["total"])})
+	return out
+
 func _hero(user_id: String) -> Dictionary:
 	if not town or not town.roster:
 		return {}
+	# FX-23: the town's own adventurers ("npc:N") live on Adventurers.npcs, not the viewers' roster
+	if user_id.begins_with("npc:") and town.morality != null:
+		var nr: Roster = town.morality.roster_for(user_id)
+		return nr.get_hero(user_id) if nr else {}
 	return town.roster.heroes.get(user_id, {})
 
 func _say(line: String) -> void:

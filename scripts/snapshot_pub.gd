@@ -1109,6 +1109,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bet_active"] = _bd.get("bet_active", false)
         row["bet_option"] = _bd.get("bet_option", "")
         row["bet_amount"] = _bd.get("bet_amount", 0)
+        row["bets"] = _bd.get("bets", [])      # FX-23: the hub's "your bets" rows
     else:
         row["bet_active"] = false
         row["bet_option"] = ""
@@ -1398,6 +1399,11 @@ func publish() -> bool:
                 if hf != null:
                     hf.store_string(body)
                     hf.close()
+            if body.contains("\"bet_round\":true") and body.contains("\"bet_active\":true"):      # FX-23: a live round with a viewer's wager on it
+                var tf := FileAccess.open(dump_to.replace(".json", "_bets.json"), FileAccess.WRITE)
+                if tf != null:
+                    tf.store_string(body)
+                    tf.close()
             if body.contains("\"shadow_hall\":true"):      # FX-22: keep the last snapshot with a Dark Guild member
                 var sf := FileAccess.open(dump_to.replace(".json", "_shadow.json"), FileAccess.WRITE)
                 if sf != null:

@@ -7546,7 +7546,7 @@ function finderOpen(r) {
   const actGroup = (g) => typeof ACT_GROUPS[g] === "string" ? cleanName(ACT_GROUPS[g]).trim().slice(0, 20) : g;
   const ACTIONS = [
     { kind: "wear",        group: actGroup("Gear"),   label: actLabel("wear", "Wear / swap an item"),    args: [["item", "Item name"]] },
-    { kind: "dye",         group: actGroup("Gear"),   label: actLabel("dye", "Dye an item"),             args: [["item", "Item name"], ["colour", "Colour"]] },
+    { kind: "dye",         group: actGroup("Gear"),   label: "Dye your armour and cloak", args: [["colour", "Colour"]] },      // the dyer colours the whole outfit; the old `item` field was thrown away by the game
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
@@ -7585,6 +7585,8 @@ function finderOpen(r) {
     { kind: "notify_read",  group: actGroup("Notices"), label: actLabel("notify_read", "Mark your notices read"), args: [] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
+    { kind: "dice_throw",   group: actGroup("Dice"),    label: actLabel("dice_throw", "Throw the dice"), args: [["stake", "Stake"]] },      // FX-39
+    { kind: "checkin",      group: actGroup("Daily"),   label: actLabel("checkin", "Check in for the day"), args: [] },      // FX-51
     { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
     { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
     { kind: "shadow_confiscate", group: actGroup("Shadow"), label: actLabel("shadow_confiscate", "Confiscate from a mark"), args: [["target", "Your mark"]] },      // FX-36
@@ -7819,7 +7821,7 @@ function finderOpen(r) {
         inputs[k] = i; l.append(i); slot.append(l);
         // wear / dye: the item box is bound to ONE persistent datalist of THIS viewer's own satchel names
         // (a suggestion, not a rule - the engine still decides). Names are snapshot strings: option.value, never markup.
-        if (k === "item" && (a.kind === "wear" || a.kind === "dye")) i.setAttribute("list", "roomItems");
+        if (k === "item" && a.kind === "wear") i.setAttribute("list", "roomItems");
       });
     };
     const dl = el("datalist"); dl.id = "roomItems";
@@ -8222,7 +8224,7 @@ function finderOpen(r) {
         const acts = el("span", "rinv-acts");
         [["wear", "Wear"], ["dye", "Dye"]].forEach(([k, lab]) => {
           const b = el("button", "linkbtn rinv-btn", lab); b.type = "button";
-          b.setAttribute("aria-label", lab + " " + r.name);
+          b.setAttribute("aria-label", k === "dye" ? "Dye your armour and cloak" : lab + " " + r.name);
           b.addEventListener("click", () => { if (formNode) formNode.fill(k, r.name); });
           acts.append(b);
         });
@@ -8865,8 +8867,9 @@ function finderOpen(r) {
     const trainOn = $("train") && $("train").classList.contains("active");      // FX-31
     const bountyOn = $("bounty") && $("bounty").classList.contains("active");      // FX-31
     const retreatOn = $("retreat") && $("retreat").classList.contains("active");      // FX-35: Cancel files through the desk
+    const diceOn = $("dice") && $("dice").classList.contains("active");      // FX-39: Throw files through the desk
     const shxOn = $("shadowextras") && $("shadowextras").classList.contains("active");      // FX-36: duel / confiscate forms file through the desk
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn || retreatOn || shxOn;
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn || shopsOn || bountyOn || trainOn || noticesOn || retreatOn || shxOn || diceOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -8966,6 +8969,10 @@ function finderOpen(r) {
         card.append(el("p", "daily-ready", DAILY_TEXT.ready || "You have not checked in today."));
       }
     }
+    // FX-51: the check-in button itself. The game's Daily unit decides (UTC day, streak, gold) and answers in `result`.
+    const ciBtn = actBtn(DAILY_TEXT.checkin_btn || "Check in", "daily-checkin-btn", "checkin", {}, function(ok) { if (ok) { ciBtn.disabled = true; ciBtn.textContent = DAILY_TEXT.checkin_done_btn || "Checked in today"; } });
+    if (doneToday) { ciBtn.disabled = true; ciBtn.title = "Already checked in today."; ciBtn.textContent = DAILY_TEXT.checkin_done_btn || "Checked in today"; }
+    card.append(ciBtn);
     dailyRoot.append(card);
     // ---- recent check-in history ----
     const hCard = el("div", "daily-card");
@@ -9054,7 +9061,7 @@ function finderOpen(r) {
     scoutRoot.append(card);
     const hCard = el("div", "scout-card");
     hCard.append(el("h3", "room-h", SCOUT_TEXT.history || "Recent reports"));
-    const scoutRows = rows.filter((r) => r && r.kind === "scout_check");
+    const scoutRows = rows.filter((r) => r && r.kind === "scout");      // FX-50: the game kind is `scout`
     if (!scoutRows.length) {
       hCard.append(el("p", "note", desk === "closed" ? (typeof ACT_TEXT.game_off === "string" ? cleanName(ACT_TEXT.game_off).trim().slice(0, 120) : "The order desk is not open yet.") : (SCOUT_TEXT.history_empty || "No reports yet.")));
     } else {
@@ -10263,6 +10270,8 @@ function finderOpen(r) {
     var DICE_ICONS = { lose: "web/icons/dice/dice_lose.png", stake: "web/icons/dice/dice_stake.png", tie: "web/icons/dice/dice_tie.png", win: "web/icons/dice/dice_win.png" };
     function diceIcon(key) { var src = DICE_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dice-icon"; img.width = 20; img.height = 20; return img; }
     const diceTableRoot = $("diceTableBody"), diceTableStat = $("diceTableStatus");
+    var diceNote = "";      // FX-39: survives the repaint a new snapshot triggers
+    const elt = function(tag, text) { return el(tag, "", text); };      // FX-39: the old stub passed text as the class argument, so nothing printed
     function paintDiceTable() {
       if (!diceTableRoot) return;
       diceTableRoot.textContent = "";
@@ -10280,8 +10289,8 @@ function finderOpen(r) {
       // Title row
       const hdr = document.createElement("div");
       hdr.className = "hub-card-header";
-      hdr.appendChild(el("h3", DICE_TEXT.title || "The Dice Table"));
-      hdr.appendChild(el("p", DICE_TEXT.subtitle || ""));
+      hdr.appendChild(elt("h3", DICE_TEXT.title || "The Dice Table"));
+      hdr.appendChild(elt("p", DICE_TEXT.subtitle || ""));
       card.appendChild(hdr);
 
       const dt = last.dice_table;
@@ -10290,7 +10299,7 @@ function finderOpen(r) {
         // "coming soon" so viewers see intent rather than "Unpublished" which
         // reads as broken. When a real dice table system ships, the fall
         // through goes away.
-        const stub = el("div", "dice-stub");
+        const stub = elt("div", "dice-stub");
         stub.appendChild(el("h4", "room-h", DICE_TEXT.coming_soon_title || "The table is being set up."));
         stub.appendChild(el("p", "note", DICE_TEXT.coming_soon_body || "Bring your gold once the dealer finds his dice. This is coming soon."));
         card.appendChild(stub);
@@ -10302,23 +10311,45 @@ function finderOpen(r) {
       const limitsDiv = document.createElement("div");
       limitsDiv.className = "dice-table-limits";
       var dsIco2 = diceIcon("stake"); if (dsIco2) limitsDiv.appendChild(dsIco2);
-      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
-      limitsDiv.appendChild(el("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
+      limitsDiv.appendChild(elt("span", (DICE_TEXT.stake_min || "Min") + ": " + clean(String(dt.stake_min ?? "?"), 20)));
+      limitsDiv.appendChild(elt("span", (DICE_TEXT.stake_max || "Max") + ": " + clean(String(dt.stake_max ?? "?"), 20)));
       card.appendChild(limitsDiv);
+
+      // FX-39: the throw form. Files dice_throw {stake}; the game answers on the next poll, the table repaints on the next snapshot.
+      const myH = (typeof myHeroRow === "function") ? myHeroRow() : null;
+      const diceMe = myH && myH.dice && typeof myH.dice === "object" ? myH.dice : null;
+      const sMin = Number.isFinite(+dt.stake_min) ? +dt.stake_min : 5, sMax = Number.isFinite(+dt.stake_max) ? +dt.stake_max : 100;
+      if (Number.isFinite(+dt.win_at)) {
+        card.appendChild(el("p", "note", "Roll " + (+dt.win_at) + " or more on two dice and the house pays your stake back doubled. Anything less and it keeps the stake."));
+      }
+      const form = el("div", "dice-throw-form");
+      const stakeIn = document.createElement("input");
+      stakeIn.type = "number"; stakeIn.min = String(sMin); stakeIn.max = String(sMax); stakeIn.step = "5"; stakeIn.value = "10";
+      stakeIn.id = "diceStake"; stakeIn.setAttribute("aria-label", "Stake in gold");
+      const stakeLab = el("label", "", "Stake (gold) "); stakeLab.setAttribute("for", "diceStake");
+      const throwMsg = el("p", "note dice-throw-msg", diceNote);
+      const throwBtn = actBtn("Throw the dice", "dice-throw-btn", "dice_throw", function() {
+        let n = Math.round(+stakeIn.value); if (!Number.isFinite(n)) n = sMin;
+        n = Math.max(sMin, Math.min(sMax, n)); stakeIn.value = String(n);
+        return { stake: n };
+      }, function(ok) { diceNote = ok ? "The dealer has your stake - the throw lands in the list below within a few seconds." : "The table could not take that throw just now."; throwMsg.textContent = diceNote; });
+      if (!myH) { throwBtn.disabled = true; throwMsg.textContent = "Enlist in the game to sit at the table."; }
+      form.append(stakeLab, stakeIn, throwBtn);
+      card.appendChild(form); card.appendChild(throwMsg);
 
       // Table — who is playing
       const tableDiv = document.createElement("div");
       tableDiv.className = "dice-table-players";
-      tableDiv.appendChild(el("h4", DICE_TEXT.table || "At the Table"));
+      tableDiv.appendChild(elt("h4", DICE_TEXT.table || "At the Table"));
       const players = Array.isArray(dt.players) ? dt.players.slice(0, 20) : [];
       if (players.length === 0) {
-        tableDiv.appendChild(el("p", DICE_TEXT.table_empty || "No one is playing"));
+        tableDiv.appendChild(elt("p", DICE_TEXT.table_empty || "No one is playing"));
       } else {
         const ul = document.createElement("ul");
         for (const p of players) {
           const li = document.createElement("li");
-          li.appendChild(el("span", clean(String(p.name ?? "?"), 40)));
-          if (p.stake != null) { li.appendChild(el("span", " " + (DICE_TEXT.stake_label || "stake") + ": " + clean(String(p.stake), 20))); }
+          li.appendChild(elt("span", clean(String(p.name ?? "?"), 40)));
+          if (p.stake != null) { li.appendChild(elt("span", " " + (DICE_TEXT.stake_label || "stake") + ": " + clean(String(p.stake), 20))); }
           ul.appendChild(li);
         }
         tableDiv.appendChild(ul);
@@ -10328,17 +10359,17 @@ function finderOpen(r) {
       // Last throws
       const throwsDiv = document.createElement("div");
       throwsDiv.className = "dice-table-throws";
-      throwsDiv.appendChild(el("h4", DICE_TEXT.last_title || "Last Throws"));
+      throwsDiv.appendChild(elt("h4", DICE_TEXT.last_title || "Last Throws"));
       const throws = Array.isArray(dt.last_throws) ? dt.last_throws.slice(0, 15) : [];
       if (throws.length === 0) {
-        throwsDiv.appendChild(el("p", DICE_TEXT.last_empty || "No throws yet"));
+        throwsDiv.appendChild(elt("p", DICE_TEXT.last_empty || "No throws yet"));
       } else {
         const ul = document.createElement("ul");
         for (const t of throws) {
           const li = document.createElement("li");
-          li.appendChild(el("span", clean(String(t.name ?? "?"), 40)));
+          li.appendChild(elt("span", clean(String(t.name ?? "?"), 40)));
           var dKey = String(t.result ?? "").toLowerCase(); if (dKey === "win" || dKey === "lose" || dKey === "tie") { var dtIco = diceIcon(dKey); if (dtIco) li.appendChild(dtIco); }
-          li.appendChild(el("span", " " + clean(String(t.result ?? "?"), 60)));
+          li.appendChild(elt("span", " " + clean(String(t.result ?? "?"), 60)));
           ul.appendChild(li);
         }
         throwsDiv.appendChild(ul);
@@ -10348,25 +10379,25 @@ function finderOpen(r) {
       // Viewer own section
       const ownDiv = document.createElement("div");
       ownDiv.className = "dice-table-own";
-      ownDiv.appendChild(el("h4", DICE_TEXT.yours || "Your Play"));
-      const own = (typeof dt.viewer === "object" && dt.viewer) ? dt.viewer : null;
+      ownDiv.appendChild(elt("h4", DICE_TEXT.yours || "Your Play"));
+      const own = (diceMe && (diceMe.wins || diceMe.losses)) ? { record: diceMe.wins + " won, " + diceMe.losses + " lost", net: (diceMe.net > 0 ? "+" : "") + diceMe.net + " gold", streak: diceMe.streak } : null;   // FX-39: from h.dice
       if (!own) {
-        ownDiv.appendChild(el("p", DICE_TEXT.yours_none || "You have not played"));
+        ownDiv.appendChild(elt("p", DICE_TEXT.yours_none || "You have not played"));
       } else {
-        if (own.pending) { ownDiv.appendChild(el("p", DICE_TEXT.pending || "Waiting for dealer...")); }
-        if (own.last_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
-        if (own.stake_line != null) { ownDiv.appendChild(el("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
-        if (own.dealer_throw != null) { ownDiv.appendChild(el("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
-        if (own.outcome === "win") { var dwIco = diceIcon("win"); if (dwIco) ownDiv.appendChild(dwIco); ownDiv.appendChild(el("p", DICE_TEXT.win_line || "You won!")); }
-        else if (own.outcome === "lose") { var dlIco = diceIcon("lose"); if (dlIco) ownDiv.appendChild(dlIco); ownDiv.appendChild(el("p", DICE_TEXT.lose_line || "You lost")); }
-        else if (own.outcome === "tie") { var dtiIco = diceIcon("tie"); if (dtiIco) ownDiv.appendChild(dtiIco); ownDiv.appendChild(el("p", DICE_TEXT.tie_line || "A tie")); }
+        if (own.pending) { ownDiv.appendChild(elt("p", DICE_TEXT.pending || "Waiting for dealer...")); }
+        if (own.last_throw != null) { ownDiv.appendChild(elt("p", (DICE_TEXT.throw || "Throw") + ": " + clean(String(own.last_throw), 40))); }
+        if (own.stake_line != null) { ownDiv.appendChild(elt("p", (DICE_TEXT.stake_line || "Stake") + ": " + clean(String(own.stake_line), 40))); }
+        if (own.dealer_throw != null) { ownDiv.appendChild(elt("p", (DICE_TEXT.dealer_throw || "Dealer") + ": " + clean(String(own.dealer_throw), 40))); }
+        if (own.outcome === "win") { var dwIco = diceIcon("win"); if (dwIco) ownDiv.appendChild(dwIco); ownDiv.appendChild(elt("p", DICE_TEXT.win_line || "You won!")); }
+        else if (own.outcome === "lose") { var dlIco = diceIcon("lose"); if (dlIco) ownDiv.appendChild(dlIco); ownDiv.appendChild(elt("p", DICE_TEXT.lose_line || "You lost")); }
+        else if (own.outcome === "tie") { var dtiIco = diceIcon("tie"); if (dtiIco) ownDiv.appendChild(dtiIco); ownDiv.appendChild(elt("p", DICE_TEXT.tie_line || "A tie")); }
         // Record
         const recDiv = document.createElement("div");
         recDiv.className = "dice-table-record";
-        recDiv.appendChild(el("h5", DICE_TEXT.record_title || "Record"));
-        if (own.record != null) { recDiv.appendChild(el("p", (DICE_TEXT.record_line || "W/L") + ": " + clean(String(own.record), 60))); }
-        if (own.net != null) { recDiv.appendChild(el("p", (DICE_TEXT.net_line || "Net") + ": " + clean(String(own.net), 40))); }
-        if (own.streak != null) { recDiv.appendChild(el("p", (DICE_TEXT.streak_line || "Streak") + ": " + clean(String(own.streak), 40))); }
+        recDiv.appendChild(elt("h5", DICE_TEXT.record_title || "Record"));
+        if (own.record != null) { recDiv.appendChild(elt("p", (DICE_TEXT.record_line || "W/L") + ": " + clean(String(own.record), 60))); }
+        if (own.net != null) { recDiv.appendChild(elt("p", (DICE_TEXT.net_line || "Net") + ": " + clean(String(own.net), 40))); }
+        if (own.streak != null) { recDiv.appendChild(elt("p", (DICE_TEXT.streak_line || "Streak") + ": " + clean(String(own.streak), 40))); }
         ownDiv.appendChild(recDiv);
       }
       card.appendChild(ownDiv);
@@ -10646,7 +10677,7 @@ function finderOpen(r) {
     card.append(bonusDiv);
 
     // --- SEASON ---
-    var t = last;
+    var t = last && last.payload ? last.payload : null;      // FX-52: `last` is the row wrapper; the season lives in its payload
     var sSeason = (t && t.season && typeof t.season === "object") ? t.season : null;
     var sDiv = el("div", "pres-season");
     sDiv.append(el("h4", "room-h", PRES_TEXT.season_title || "This season"));
@@ -12174,6 +12205,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintDiceTable(); } catch (e) { /* never break the page */ } });   // FX-39
   document.addEventListener("hub:snapshot", function() { try { paintBets(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintViewershop(); } catch (e) { /* never break the page */ } });
   // FX-27: the per-hero tabs repaint when the snapshot lands, not only when sign-in finishes
@@ -12194,6 +12226,7 @@ function finderOpen(r) {
   if ($("notices")) new MutationObserver(sync).observe($("notices"), { attributes: true, attributeFilter: ["class"] });
   if ($("train")) new MutationObserver(sync).observe($("train"), { attributes: true, attributeFilter: ["class"] });
   if ($("bets")) new MutationObserver(sync).observe($("bets"), { attributes: true, attributeFilter: ["class"] });
+  if ($("dice")) new MutationObserver(sync).observe($("dice"), { attributes: true, attributeFilter: ["class"] });      // FX-39
   if ($("retreat")) new MutationObserver(sync).observe($("retreat"), { attributes: true, attributeFilter: ["class"] });
   if ($("errand")) new MutationObserver(sync).observe($("errand"), { attributes: true, attributeFilter: ["class"] });
   if ($("deeds")) new MutationObserver(sync).observe($("deeds"), { attributes: true, attributeFilter: ["class"] });

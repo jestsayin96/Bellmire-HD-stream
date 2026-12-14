@@ -2268,6 +2268,8 @@ function renderMap(t) {
 
   // ---- subtitle
   if (mt && mt.subtitle) box.append(el("p", "map-subtitle", mt.subtitle));
+  // B-11: the map art is a growth-stage illustration, not the literal town layout — say so plainly so viewers do not look for streets and buildings here.
+  box.append(el("p", "note map-disclaimer", "This picture shows what size Bellmire has grown to, not where every building sits. The real town is on the stream."));
 
   // ---- main map image
   const fig = document.createElement("figure");

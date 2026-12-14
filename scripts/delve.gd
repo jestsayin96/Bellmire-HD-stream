@@ -21,6 +21,7 @@ var state := "enter"
 var _t := 0.0
 var _kills := 0
 var _gold := 0
+var _bet_rid := 0                  # FX-23: the Bets round this delve opened on its lord (0 = none)
 var kit_bonus := 0.0      # gear drawn from the town rack at the muster
 ## ---- light (ported from the old expedition.gd). Burn is PER FLOOR, never per
 ## second: a floor is a floor on any machine. Each hero empties their own
@@ -220,6 +221,11 @@ func _next_floor() -> void:
 		var uniq := bool(dun.lord.def.get("unique", false))
 		_say(("%s is down here. %s" if uniq else "%s rises. %s") % [dun.lord.def.get("name", "A lord"), note])
 		_e3po("lord_sighted")   # D37: a lord has risen - the Commander calls it out
+		# FX-23: the crier opens a book on the lord; it is settled when the lord falls or the party comes home
+		if town and town.has_node("Bets") and not party.is_empty() and _bet_rid == 0:
+			var _bo: Dictionary = town.get_node("Bets").open_round("Will the party slay %s?" % String(dun.lord.def.get("name", "the lord")), ["yes", "no"])
+			if _bo.has("ok"):
+				_bet_rid = int(_bo["round_id"])
 		# L29b: the guild knows this lord. It does not know THIS one.
 		if bool(dun.lord.def.get("lord_unique", false)):
 			_say("The guild has put down %s before. Not this one." % String(dun.lord.def.get("lord_title", "its like")))
@@ -2836,6 +2842,7 @@ func _loot(alive: Array) -> void:
 		_gold += share * alive.size()
 		_say("%s is slain on floor %d!" % [dun.lord.def.get("name", "The lord"), floor_no])
 		_e3po("lord_cleared")   # D37: a lord is down - the Commander marks the beat
+		_resolve_book("yes")
 		FeedHUD.card_on(town, String(dun.lord.def.get("name", "The lord")),
 			"Slain on floor %d by %s." % [floor_no, _names_of(_party_uids(alive))], dun.lord.def.get("aura", Color(1, 0.8, 0.4)))
 		if rare_lord:
@@ -3100,7 +3107,17 @@ func _climb_tick(delta: float) -> void:
 		_say("The gate. The daylight. The count of fingers.")
 		_finish_now()
 
+## FX-23: settle this delve's book on the lord (only if the open round is still the one this delve opened)
+func _resolve_book(winner: String) -> void:
+	if _bet_rid == 0 or town == null or not town.has_node("Bets"):
+		return
+	var bt: Node = town.get_node("Bets")
+	if int(bt.active.get("id", -1)) == _bet_rid:
+		bt.resolve(winner)
+	_bet_rid = 0
+
 func _finish_now() -> void:
+	_resolve_book("no")
 	for m in party:
 		var bb = m["body"]
 		if is_instance_valid(bb) and bb.has_method("compact"):

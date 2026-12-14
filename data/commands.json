@@ -617,6 +617,7 @@
     "gap_s": 45.0,
     "max_len": 140,
     "order": [
+      "howjoinguild",
       "howhub_tabs",
       "mention_bot",
       "howkill_count",
@@ -2020,6 +2021,15 @@
           "what+hub+for",
           "hub+tabs",
           "where+find+on+hub"
+        ]
+      },
+      "howjoinguild": {
+        "reply": "To join an existing guild: open the Guilds tab on the hub and pick a guild from the list, or type !guild join <name> in chat. 500 gold starts your own instead.",
+        "phrases": [
+          "join+a+guild",
+          "how+join+a+guild",
+          "join+existing+guild",
+          "how+to+join+guild"
         ]
       }
     }

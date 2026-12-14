@@ -568,7 +568,7 @@
     },
     "shadow": {
       "aliases": [],
-      "args": "join / leave",
+      "args": "[join / leave]",
       "cost": "free",
       "needs_hero": false,
       "short": "The Shadow Hall. !shadow join slips in; !shadow leave walks out. Hub tab for status.",

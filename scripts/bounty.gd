@@ -134,6 +134,9 @@ func accept(user_id: String, bounty_id: String) -> String:
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
+	# FX-25 followup: narrate bounty acceptance
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line("%s takes the bounty on %s." % [String(h.get("name", user_id)), String(def_dict["name"])], "bounty")
 	return "Bounty accepted: %s — %s" % [def_dict["name"], def_dict["desc"]]
 
 # ── check progress ────────────────────────────────────────
@@ -188,6 +191,9 @@ func claim(user_id: String) -> String:
 	if town and town.morality != null:
 		town.morality.shift(user_id, 1, "bounty_claim")   # FX-6 G
 	_clear_bounty(h, user_id)
+	# FX-25 followup: narrate bounty completion
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line("%s collects the bounty on %s (+%d gold)." % [String(h.get("name", user_id)), String(def_dict["name"]), gold], "bounty")
 	# S300: notification_lines wiring
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "bounty_done", {"name": h.get("name", ""), "item": def_dict["name"], "gold": str(gold)})
@@ -204,6 +210,9 @@ func abandon(user_id: String) -> String:
 		return "No bounty to abandon."
 	var name := _name_for(active)
 	_clear_bounty(h, user_id)
+	# FX-25 followup: narrate bounty abandonment
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line("%s abandons the bounty on %s." % [String(h.get("name", user_id)), name], "bounty")
 	# S300: notification_lines wiring
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "bounty_failed", {"name": h.get("name", ""), "item": name})

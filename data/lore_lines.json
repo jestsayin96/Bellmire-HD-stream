@@ -23201,6 +23201,25 @@
       "Scaffolding spans a roof in Bellmire. The masons whistle."
     ]
   },
+  "errand_lines": {
+    "_note": "FX-25 followup: variants for the two hardcoded errand Chronicle beats (take, done). Fires every errand accept/complete, both NPC and viewer. Tokens: {name}, {title}, {giver}, {pay}.",
+    "take": [
+      "{name} takes the \"{title}\" errand from {giver} (pays {pay}g).",
+      "{giver} hands {name} the \"{title}\" chit — {pay}g on return.",
+      "{name} picks up the \"{title}\" errand. {giver}'s job, {pay}g.",
+      "The errand board thins by one: {name} signed for \"{title}\" ({pay}g from {giver}).",
+      "{name} tells {giver} they'll handle \"{title}\" for {pay}g.",
+      "{giver} nods as {name} takes the \"{title}\" job. {pay}g on the slate."
+    ],
+    "done": [
+      "{name} finishes the \"{title}\" errand and pockets {pay}g.",
+      "The \"{title}\" errand is marked done. {name} gets {pay}g.",
+      "{name} brings in \"{title}\" clean and collects {pay}g.",
+      "{pay}g to {name} — \"{title}\" is finished, chit back to the board.",
+      "The clerk crosses \"{title}\" off the board. {name} walks away with {pay}g.",
+      "{name} closes out \"{title}\" and pockets {pay}g. The givers are pleased."
+    ]
+  },
   "_note_c255": "C-255: shadow_hall is the System 44 word set (Shadow Hall tiers, town standing, 24 criminal jobs, crime Chronicle, jail, NPC refusals, detection, guild switching, PvP bounty lines, hub text). Nothing reads it yet; the game build wires the engine half and the hub lane reads hub_text. No new data file.",
   "_note_c256": "C-256: thickens the thin phase-2 pools (sell, stone, vault) in phase2_words and phase2_words_alt. Additive; same tokens as the pools they extend. phase2_words_alt2 is untouched and stays dead on purpose.",
   "onramp": {

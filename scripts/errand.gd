@@ -150,7 +150,7 @@ func _tick_npc() -> void:
 		if now >= float(c["end_at"]):
 			print("[ERRAND-COMPLETE] viewer=%s pay=%dg" % [c["npc"], int(c["pay"])])
 			if town:
-				town.chronicle_line("%s finishes the \"%s\" errand and pockets %dg." % [c["name"], c["title"], int(c["pay"])], "town", [String(c["name"])])
+				town.chronicle_line(_errand_line("done", {"name": String(c["name"]), "title": String(c["title"]), "pay": str(int(c["pay"]))}, "%s finishes the \"%s\" errand and pockets %dg." % [c["name"], c["title"], int(c["pay"])]), "town", [String(c["name"])])
 			_npc.erase(jid)
 			_npc_done += 1
 			if _npc_done + _npc.size() + _npc_due.size() < NPC_MAX_PER_ROTATION:
@@ -175,7 +175,7 @@ func _tick_npc() -> void:
 			"giver": String(job.get("giver", "")), "pay": pay, "end_at": now + randf_range(NPC_DUR_MIN, NPC_DUR_MAX)}
 		print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [nid, nm, String(job.get("id", "")), pay])
 		if town:
-			town.chronicle_line("%s takes the \"%s\" errand from %s (pays %dg)." % [nm, String(job.get("title", "")), String(job.get("giver", "")), pay], "town", [nm])
+			town.chronicle_line(_errand_line("take", {"name": nm, "title": String(job.get("title", "")), "giver": String(job.get("giver", "")), "pay": str(pay)}, "%s takes the \"%s\" errand from %s (pays %dg)." % [nm, String(job.get("title", "")), String(job.get("giver", "")), pay]), "town", [nm])
 
 ## The jobs on today's board. Snapshot_pub reads this.
 func posted() -> Array:
@@ -234,7 +234,7 @@ func accept(user_id: String, errand_id: String) -> String:
 	r.changed.emit(user_id)
 	print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [user_id, String(h.get("name", "")), jid, pay])
 	if town:
-		town.chronicle_line("%s takes the \"%s\" errand from %s (pays %dg)." % [String(h.get("name", "")), String(h["errand"]), String(h["errand_giver"]), pay], "town", [String(h.get("name", ""))])
+		town.chronicle_line(_errand_line("take", {"name": String(h.get("name", "")), "title": String(h["errand"]), "giver": String(h["errand_giver"]), "pay": str(pay)}, "%s takes the \"%s\" errand from %s (pays %dg)." % [String(h.get("name", "")), String(h["errand"]), String(h["errand_giver"]), pay]), "town", [String(h.get("name", ""))])
 	return "Job taken: %s for %s. Pay: %d gold." \
 		% [String(h["errand"]), String(h["errand_giver"]), pay]
 
@@ -262,7 +262,7 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	var _ename := String(h.get("errand", ""))
 	print("[ERRAND-COMPLETE] viewer=%s pay=%dg" % [user_id, pay])
 	if town:
-		town.chronicle_line("%s finishes the \"%s\" errand and pockets %dg." % [String(h.get("name", "")), _ename, pay], "town", [String(h.get("name", ""))])
+		town.chronicle_line(_errand_line("done", {"name": String(h.get("name", "")), "title": _ename, "pay": str(pay)}, "%s finishes the \"%s\" errand and pockets %dg." % [String(h.get("name", "")), _ename, pay]), "town", [String(h.get("name", ""))])
 	if town and town.has_node("Notifications"):
 		town.notifications.push_line(h, "errand_done", {"name": h.get("name", ""), "item": _ename, "gold": str(pay)})
 	if town and town.morality != null:
@@ -283,3 +283,29 @@ func _clear(h: Dictionary, user_id: String) -> void:
 ## the snapshot should reflect the latest state, so we tick before reading).
 func tick_for_snapshot(h: Dictionary, user_id: String) -> void:
 	_check_complete(h, user_id)
+
+
+# FX-25 followup: variant picker for errand_lines pool in lore_lines.json.
+# Loaded once per session; falls back to the caller's hardcoded wording.
+var _errand_lore_cache: Dictionary = {}
+var _errand_lore_loaded := false
+func _errand_line(key: String, tokens: Dictionary, fallback: String) -> String:
+	if not _errand_lore_loaded:
+		_errand_lore_loaded = true
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				var el: Variant = (parsed as Dictionary).get("errand_lines", {})
+				if el is Dictionary:
+					for k in ["take", "done"]:
+						var v: Variant = (el as Dictionary).get(k, [])
+						if v is Array and not (v as Array).is_empty():
+							_errand_lore_cache[k] = v as Array
+	var pool: Array = _errand_lore_cache.get(key, [])
+	if pool.is_empty():
+		return fallback
+	var tmpl: String = String(pool[randi() % pool.size()])
+	for tk in tokens:
+		tmpl = tmpl.replace("{" + String(tk) + "}", String(tokens[tk]))
+	return tmpl

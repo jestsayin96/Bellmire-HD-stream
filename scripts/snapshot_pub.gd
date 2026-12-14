@@ -734,6 +734,43 @@ func _tier_rows(lvl: int) -> Array:
                 add.call(sub_id, works_key + "/" + sub_id, String(sl[sk - 1].get("name", "")), st, sl.size())
     return rows.slice(0, 40)
 
+## FX-27: the hub Fishing tab's h.fishing - river state, this angler's catch count and best, record lines, top-5 ladder.
+## Everything comes off town.fishing_log (every catch: who, name, rarity ...); no per-hero fishing state exists beyond that.
+var _fish_ladder_n := -1
+var _fish_ladder: Array = []
+func _fishing_row(who: String) -> Dictionary:
+    var log: Array = town.fishing_log if town != null and "fishing_log" in town else []
+    if log.size() != _fish_ladder_n:
+        _fish_ladder_n = log.size()
+        var counts := {}
+        for e in log:
+            counts[String(e.get("who", ""))] = int(counts.get(String(e.get("who", "")), 0)) + 1
+        var names: Array = counts.keys()
+        names.sort_custom(func(a, b): return int(counts[a]) > int(counts[b]))
+        _fish_ladder = []
+        for i in mini(5, names.size()):
+            _fish_ladder.append({"rank": i + 1, "name": clean_line(String(names[i]), 24), "score": int(counts[names[i]])})
+    var order := ["junk", "common", "uncommon", "rare", "very rare", "epic", "legendary"]
+    var mine: Array = []
+    for e in log:
+        if String(e.get("who", "")) == who:
+            mine.append(e)
+    var best := ""
+    var best_r := -1
+    var records: Array = []
+    for e in mine:
+        var r := order.find(String(e.get("rarity", "")).to_lower())
+        if r > best_r:
+            best_r = r
+            best = String(e.get("name", ""))
+    var shown := 0
+    for i in range(mine.size() - 1, -1, -1):
+        if shown >= 5:
+            break
+        records.append(clean_line("%s (%s)" % [String(mine[i].get("name", "?")), String(mine[i].get("rarity", ""))], 60))
+        shown += 1
+    return {"river": "still", "count": mine.size(), "best": clean_line(best, 30), "records": records, "ladder": _fish_ladder}
+
 ## S210: district_life — the 8 districts' ambient flavour lines for the CURRENT tier,
 ## so the hub can read them from the snapshot instead of LORE_FROZEN.  C-289 wrote the
 ## data (8 districts × 3 tiers × 3 lines = 72); hub H47 renders them in the State tab.
@@ -1085,6 +1122,22 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["deeds_total"] = 0
         row["title"] = ""
         row["deeds_recent"] = []
+    # FX-27: the full deed list in the shape the hub Deeds tab reads (h.deeds[]), alongside the S278 counters
+    if _ach and _ach.has_method("deed_progress"):
+        var _dl: Array = []
+        for dd in _ach.deed_progress(id):
+            var _earned: bool = bool(dd.get("earned", false))
+            var _row := {"name": String(dd.get("name", "")), "earned": _earned, "hidden": bool(dd.get("hidden", false)),
+                    "how": String(dd.get("desc", "")), "n": int(dd.get("progress", 0)), "total": int(dd.get("threshold", 0))}
+            if _earned and float(dd.get("earned_at", 0.0)) > 0.0:
+                _row["earned_on"] = Time.get_date_string_from_unix_time(int(dd.get("earned_at", 0.0)))
+            _dl.append(_row)
+        row["deeds"] = _dl
+    # FX-27: bank balance (bank.gd hero_snapshot) and the starter-kit flag (starter_kit.gd sets h.kit_given)
+    var _bk: Node = town.get_node("Bank") if town and town.has_node("Bank") else null
+    row["bank_balance"] = int(_bk.hero_snapshot(id).get("bank_balance", 0)) if _bk and _bk.has_method("hero_snapshot") else 0
+    row["kit_given"] = bool(h.get("kit_given", false))
+    row["fishing"] = _fishing_row(String(h.get("name", "")))
     # S279 (additive): crafting stats for the hub Crafting panel.
     var _cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
     if _cr:
@@ -1222,6 +1275,14 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["notify_unread"] = 0
         row["notify_total"] = 0
         row["notify_recent"] = []
+    # FX-27: the hub Notices tab reads h.notices[] ({kind, notify_type, text, read, ago}); built from the same stored notes
+    var _nlist: Array = []
+    for nt in row["notify_recent"]:
+        var _age := maxi(0, int(Time.get_unix_time_from_system()) - int(nt.get("at", 0)))
+        var _ago := "just now" if _age < 60 else ("%d min ago" % (_age / 60) if _age < 3600 else ("%d h ago" % (_age / 3600) if _age < 86400 else "%d d ago" % (_age / 86400)))
+        _nlist.append({"kind": "hero", "notify_type": String(nt.get("type", "general")), "text": String(nt.get("text", "")),
+                "read": bool(nt.get("read", false)), "ago": _ago})
+    row["notices"] = _nlist
     # S283 (additive): training ground stats for the hub.
     var _tg: Node = town.get_node("TrainingGround") if town and town.has_node("TrainingGround") else null
     if _tg:

@@ -9509,7 +9509,7 @@ function finderOpen(r) {
       card.append(el("p", "note", ERRAND_TEXT.current_none || "You have no job."));
     }
     // Job board from town snapshot
-    const t = last;
+    const t = last && last.payload;     // FX-21: the board is in the payload, not on the row
     const board = (t && t.errand_board && typeof t.errand_board === "object") ? t.errand_board : null;
     const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
     { const nb = $("nJobs"); if (nb) nb.textContent = posted.length ? posted.length : ""; }
@@ -9536,8 +9536,10 @@ function finderOpen(r) {
           const kindLabel = ERRAND_TEXT[kindKey] || kind;
           li.append(el("span", "errand-kind tag", kindLabel));
         }
-        // Accept button (only if hero has no current errand)
-        if (!curName) {
+        const takenBy = job.taken_by ? clean(String(job.taken_by), 40) : "";
+        if (takenBy) li.append(el("span", "errand-taken note", " \u2014 in progress: " + takenBy));
+        // Accept button (only if hero has no current errand and nobody holds the job)
+        if (!curName && !takenBy) {
           const aBtn = el("button", "chip on errand-take", ERRAND_TEXT.accept || "Take the job"); aBtn.type = "button";
           aBtn.addEventListener("click", () => {
             if (errandQueueAccept && errandQueueAccept(title)) {
@@ -10472,6 +10474,25 @@ function finderOpen(r) {
       memDiv.append(el("p", "shadow-member-line", SHADOW_TEXT.member_none || "You are not in the Shadow Hall."));
     }
     card.append(memDiv);
+
+    // --- FX-22: the hall's known hands (payload.shadow_guild: the town's own band and viewers who have joined) ---
+    var gl = (last && last.payload && Array.isArray(last.payload.shadow_guild)) ? last.payload.shadow_guild : [];
+    var guildDiv = el("div", "shadow-guild");
+    guildDiv.append(el("h4", "room-h", "Known hands"));
+    if (gl.length === 0) {
+      guildDiv.append(el("p", "note", "No one is known to wear the Guild's colours yet."));
+    } else {
+      var gUl = el("ul", "room-list");
+      gl.slice(0, 12).forEach(function(m) {
+        if (!m || typeof m !== "object") return;
+        var gli = el("li", "room-row");
+        gli.append(el("b", "", cleanName(String(m.name || "")).slice(0, 40)));
+        gli.append(el("span", "note", " \u00b7 " + cleanName(String(m.rank || "Cutpurse")).slice(0, 30) + (m.jailed ? " \u00b7 in the cells" : (m.contract ? " \u00b7 on a contract" : "")) + (+m.contracts_done > 0 ? " \u00b7 " + (+m.contracts_done) + " contracts" : "")));
+        gUl.append(gli);
+      });
+      guildDiv.append(gUl);
+    }
+    card.append(guildDiv);
 
     // --- WHERE YOU STAND section ---
     var standDiv = el("div", "shadow-standing");
@@ -11833,6 +11854,8 @@ function finderOpen(r) {
   session = loadSession();
   paint();
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

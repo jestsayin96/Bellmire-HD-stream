@@ -366,6 +366,11 @@ func _hero(user_id: String) -> Dictionary:
 	return r.get_hero(user_id)
 
 func _say(line: String) -> void:
-	if town and town.has_method("feed_line"):
+	# FX-25 followup: route through chronicle_line so rally events ring the
+	# Chronicle chime, get the kind tag, and log as "FEED" for headless grep.
+	# Falls back to feed_line if chronicle_line is missing.
+	if town and town.has_method("chronicle_line"):
+		town.chronicle_line(line, "rally")
+	elif town and town.has_method("feed_line"):
 		town.feed_line(line)
 	print("RALLY: " + line)

@@ -81,7 +81,7 @@ func _pack_up(vs: Node) -> void:
 			if vs._shops.has(uid) and bool(vs._shops[uid].get("open", false)):
 				vs.close_shop(uid)
 				var nm := String(_npcs().get_hero(String(uid)).get("name", "Someone"))
-				town.chronicle_line("%s packs up their stall and heads home." % nm, "town", [nm])
+				town.chronicle_line(town.viewer_shop._shop_line("close", {"name": nm}, "%s packs up their stall and heads home." % nm) if town and town.get("viewer_shop") != null else "%s packs up their stall and heads home." % nm, "town", [nm])
 			_close_at.erase(uid)
 
 ## one idle adventurer (no stall of their own) with a 20% chance each tick browses and buys one thing

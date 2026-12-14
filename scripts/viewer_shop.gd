@@ -38,7 +38,7 @@ func open_shop(user_id: String) -> String:
 	s["open"] = true
 	s["last_open"] = now
 	print("[STALL-OPEN] npc=%s name=%s" % [user_id, _name(user_id)])
-	_feed("%s opens a market stall." % _name(user_id), _name(user_id))
+	_feed(_shop_line("open", {"name": _name(user_id)}, "%s opens a market stall." % _name(user_id)), _name(user_id))
 	return "You open your market stall."
 
 func close_shop(user_id: String) -> String:
@@ -56,7 +56,7 @@ func close_shop(user_id: String) -> String:
 		h[key] = int(h.get(key, 0)) + qty
 	s["listings"] = []
 	print("[STALL-CLOSE] npc=%s name=%s" % [user_id, _name(user_id)])
-	_feed("%s closes their stall." % _name(user_id), _name(user_id))
+	_feed(_shop_line("close", {"name": _name(user_id)}, "%s closes their stall." % _name(user_id)), _name(user_id))
 	return "You close your stall. Unsold stock returned."
 
 # ---------------------------------------------------------------- stock / unstock
@@ -84,7 +84,7 @@ func stock_item(user_id: String, item: String, qty: int, ask: int) -> String:
 	s["listings"].append({"item": item, "qty": qty, "ask": ask})
 	s["last_stock"] = now
 	print("[STALL-STOCK] npc=%s item=%s qty=%d ask=%dg" % [user_id, item, qty, ask])
-	_feed("%s stocks %d %s at %dg each." % [_name(user_id), qty, TRADEABLE[item]["units"], ask], _name(user_id))
+	_feed(_shop_line("stock", {"name": _name(user_id), "qty": str(qty), "units": String(TRADEABLE[item]["units"]), "ask": str(ask)}, "%s stocks %d %s at %dg each." % [_name(user_id), qty, TRADEABLE[item]["units"], ask]), _name(user_id))
 	return "Listed %d %s at %dg each." % [qty, TRADEABLE[item]["units"], ask]
 
 func unstock_item(user_id: String, slot: int) -> String:
@@ -163,7 +163,7 @@ func buy_item(buyer_id: String, seller_id: String, slot: int, qty: int) -> Strin
 	hist.push_front({"item": String(TRADEABLE[listing["item"]]["unit"]), "buyer": String(bh.get("name", "")), "gold": seller_gets})
 	sh["history"] = hist.slice(0, 10)
 	print("[STALL-BUY] buyer=%s seller=%s item=%s qty=%d total=%dg" % [buyer_id, seller_id, listing["item"], qty, total_cost])
-	_feed("%s buys %d %s from %s's stall for %dg." % [String(bh.get("name", "Someone")), qty, unit, _name(seller_id), total_cost], String(bh.get("name", "")))
+	_feed(_shop_line("buy", {"name": String(bh.get("name", "Someone")), "qty": str(qty), "unit": unit, "seller": _name(seller_id), "total": str(total_cost)}, "%s buys %d %s from %s's stall for %dg." % [String(bh.get("name", "Someone")), qty, unit, _name(seller_id), total_cost]), String(bh.get("name", "")))
 	return "Bought %d %s for %dg (tax %dg)." % [qty, unit, total_cost, tax]
 
 # ---------------------------------------------------------------- snapshot
@@ -235,3 +235,29 @@ func _name(user_id: String) -> String:
 func _feed(text: String, who: String) -> void:
 	if town and town.has_method("chronicle_line"):
 		town.chronicle_line(text, "town", [who])
+
+
+# FX-25 followup: variant picker for shop_lines pool in lore_lines.json.
+# Loaded once per session; falls back to the caller's hardcoded wording.
+var _shop_lore_cache: Dictionary = {}
+var _shop_lore_loaded := false
+func _shop_line(key: String, tokens: Dictionary, fallback: String) -> String:
+	if not _shop_lore_loaded:
+		_shop_lore_loaded = true
+		var f := FileAccess.open("res://data/lore_lines.json", FileAccess.READ)
+		if f:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				var sl: Variant = (parsed as Dictionary).get("shop_lines", {})
+				if sl is Dictionary:
+					for k in ["open", "close", "stock", "buy"]:
+						var v: Variant = (sl as Dictionary).get(k, [])
+						if v is Array and not (v as Array).is_empty():
+							_shop_lore_cache[k] = v as Array
+	var pool: Array = _shop_lore_cache.get(key, [])
+	if pool.is_empty():
+		return fallback
+	var tmpl: String = String(pool[randi() % pool.size()])
+	for tk in tokens:
+		tmpl = tmpl.replace("{" + String(tk) + "}", String(tokens[tk]))
+	return tmpl

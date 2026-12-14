@@ -23201,6 +23201,35 @@
       "Scaffolding spans a roof in Bellmire. The masons whistle."
     ]
   },
+  "shop_lines": {
+    "_note": "FX-25 followup: variants for the 5 hardcoded viewer-shop/shop_life Chronicle beats. Fires on NPC + viewer stall activity. Tokens: {name}, {qty}, {item}, {units}, {ask}, {total}, {seller}, {unit}.",
+    "open": [
+      "{name} opens a market stall.",
+      "{name} sets up a stall in the market.",
+      "{name} throws a cloth over a trestle and opens for business.",
+      "A new stall goes up: {name}'s.",
+      "{name} claims a corner of the market and lays out their wares."
+    ],
+    "close": [
+      "{name} closes their stall.",
+      "{name} packs up their stall and heads home.",
+      "{name} takes down the awning. Trading's done for today.",
+      "The stall is bare — {name} is done for the day.",
+      "{name} folds the cloth and leaves the market."
+    ],
+    "stock": [
+      "{name} stocks {qty} {units} at {ask}g each.",
+      "{name} lays out {qty} {units} at {ask}g apiece.",
+      "{name}'s stall now has {qty} {units} on offer — {ask}g each.",
+      "The stall adds {qty} {units} at {ask}g. {name} is open."
+    ],
+    "buy": [
+      "{name} buys {qty} {unit} from {seller}'s stall for {total}g.",
+      "{name} picks up {qty} {unit} off {seller}'s stall. {total}g changes hands.",
+      "{seller} sells {qty} {unit} to {name} for {total}g.",
+      "The clerk at {seller}'s stall takes {total}g from {name} for {qty} {unit}."
+    ]
+  },
   "errand_lines": {
     "_note": "FX-25 followup: variants for the two hardcoded errand Chronicle beats (take, done). Fires every errand accept/complete, both NPC and viewer. Tokens: {name}, {title}, {giver}, {pay}.",
     "take": [

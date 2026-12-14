@@ -5482,6 +5482,10 @@ function shopCard(g, passing, shopName, myOrder) {
   li.tabIndex = 0;
   li.append(itemPic(nm));
   li.append(el("span", "gc-name", nm));
+  // B-10: what the good actually is, under its flavour name (written by the game, cleaned here).
+  if (g && g.plain) li.append(el("span", "gc-plain", ctrlStrip(g.plain).slice(0, 60)));
+  // B-01: say which shop the good is sold at.
+  if (shopName && !passing) li.append(el("span", "gc-vendor", "At " + ctrlStrip(shopName).slice(0, 40)));
   const foot = el("span", "gc-foot");
   if (rar) foot.append(el("span", "gc-pill", rar));
   const price = el("span", "gcost");
@@ -5496,15 +5500,15 @@ function shopCard(g, passing, shopName, myOrder) {
     const fireOrder = (ev) => {
       if (ev) { ev.preventDefault(); ev.stopPropagation(); }
       if (orderBtn.disabled) return;
-      const ctr = chosenCounter || inferCounterForShop(shopName, nm);
+      const ctr = chosenCounter || "auto"; // B-01: the engine routes by item name; no vendor guessing here
       const ok = (typeof shopQueueBuy === "function" && shopQueueBuy) ? shopQueueBuy(ctr, nm) : false;
       if (ok) {
         orderBtn.disabled = true;
-        orderBtn.textContent = "Ordered - " + ctr;
+        orderBtn.textContent = "Ordered";
         setTimeout(() => { if (orderBtn && orderBtn.isConnected) { orderBtn.disabled = false; orderBtn.textContent = "Order"; } }, 2600);
       } else {
         const rs = document.getElementById("roomStatus");
-        if (rs) { rs.textContent = "Sign in on the Room tab first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+        if (rs) { rs.textContent = "Sign in at the top right first, then click Order again."; rs.className = "chatstatus bad"; try { rs.scrollIntoView({ block: "nearest" }); } catch (e) {} }
         orderBtn.textContent = "Sign in first";
         setTimeout(() => { if (orderBtn && orderBtn.isConnected) orderBtn.textContent = "Order"; }, 2600);
       }
@@ -5520,7 +5524,7 @@ function shopCard(g, passing, shopName, myOrder) {
     sel.title = "Pick which counter handles this buy. Default is the inferred counter for this shop + item.";
     const autoOpt = document.createElement("option");
     autoOpt.value = "";
-    autoOpt.textContent = "auto \u00b7 " + _inferred;
+    autoOpt.textContent = "auto";
     sel.append(autoOpt);
     for (const c of _COUNTERS) {
       const o = document.createElement("option");
@@ -5714,6 +5718,7 @@ function satViewer() {                          // the signed-in login, or "" - 
 // Set by the My Room module (H33): files a `wear` REQUEST in the hub queue and resolves to true when the inn took it.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open - the chat line is then the fallback.
 let satQueueWear = null;
+let satQueueSell = null;   // B-04/B-05
 // Set by the My Room module (H33): files a `quest_accept` REQUEST in the hub queue.
 // Returns false at once when the viewer has no hub session or the desk is not open.
 let questQueueAccept = null;
@@ -5746,6 +5751,7 @@ function satSend(verb, name) {
   const cmd = satCommand(verb, name);
   if (!cmd) { satSay("That item has no name the game could be told.", "warn"); return false; }
   if (satIsMock()) { satSay("Mock - would send: " + cmd, ""); return true; }
+  if (verb === "sell" && satQueueSell && satQueueSell(satArg(name))) return true;   // B-05: hub desk first
   if (verb === "wear" && satQueueWear && satQueueWear(satArg(name))) return true;   // hub first, chat is the fallback (sup-nov27-2340)
   if (!(twToken && twLogin)) { satSay("The page cannot type into Twitch chat for you yet. Type this in chat instead: " + cmd, "warn"); return false; }
   if (!chatWS || chatWS.readyState !== 1) {
@@ -7565,6 +7571,12 @@ function finderOpen(r) {
     // "sell" is deliberately NOT offered: the engine refuses it in words ("Selling from the inn is not open yet",
     // hub_actions.gd), so a viewer would only ever be handed a refusal. The schema still allows the kind; restore the
     // row here when the engine grows a sell verb.
+    { kind: "guild_found",   group: actGroup("Guild"), label: "Found a guild",     args: [["name", "Guild name"]] },    // B-08
+    { kind: "guild_join",    group: actGroup("Guild"), label: "Join a guild",      args: [["name", "Guild name"]] },
+    { kind: "guild_leave",   group: actGroup("Guild"), label: "Leave your guild",  args: [] },
+    { kind: "guild_deposit", group: actGroup("Guild"), label: "Deposit to vault",  args: [["amount", "Gold"]] },
+    { kind: "guild_withdraw",group: actGroup("Guild"), label: "Withdraw from vault", args: [["amount", "Gold"]] },
+    { kind: "sell",        group: actGroup("Shop"),   label: actLabel("sell", "Sell one item"),          args: [["item", "Item name"]] },   // B-04: the engine now sells
     { kind: "buy",         group: actGroup("Shop"),   label: actLabel("buy", "Buy at a counter"),        args: [["counter", "Counter", COUNTERS], ["item", "Item name"]] },
     { kind: "respec",      group: actGroup("Hero"),   label: actLabel("respec", "Respec (change calling)"), args: [["calling", "New calling", CALLINGS]] },
     { kind: "reroll",      group: actGroup("Hero"),   label: actLabel("reroll", "Reroll"),               args: [] },
@@ -7748,6 +7760,16 @@ function finderOpen(r) {
     if (!session || desk !== "open" || !item || !counter) return false;
     const a = ACTIONS.find((x) => x.kind === "buy"); if (!a) return false;
     send(a, { counter: counter, item: item });
+    return true;
+  };
+  // B-05: the Bags tab's Sell button files kind "sell" {item}; the game sells one at 40% (or says why not).
+  satQueueSell = (name) => {
+    if (!session || desk !== "open" || !name) return false;
+    const a = ACTIONS.find((x) => x.kind === "sell"); if (!a) return false;
+    send(a, { item: name }).then((ok) => {
+      if (ok) satSay("Sale filed - the counter answers in a moment; your gold updates on the next snapshot.", "ok");
+      else satSay(clean(stat.textContent, 160) || "The counter did not take that request.", "warn");
+    });
     return true;
   };
   // H82: quest accept from the quest board (Town tab). Same pattern as satQueueWear:
@@ -9518,7 +9540,7 @@ function finderOpen(r) {
     const openCard = el("div", "bets-open");
     openCard.append(el("h4", "room-h", BETS_TEXT.open || "Open bets"));
     if (openBets.length === 0) {
-      openCard.append(el("p", "note", BETS_TEXT.open_empty || "No bets are open."));
+      openCard.append(el("p", "note", BETS_TEXT.open_empty || "No bets are open right now. Bets appear when a band enters the scar — follow the Live tab to see when."));
     } else {
       const ul = el("ul", "room-list bets-list");
       openBets.slice(0, 20).forEach(function(bet) {
@@ -10162,19 +10184,19 @@ function finderOpen(r) {
     if (!eventsRoot) return;
     eventsRoot.replaceChildren();
     if (authOn === null && !session) { eventsRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
-    if (!session) {
-      eventsRoot.append(el("p", "", EVENTS_TEXT.sign_in || "Sign in to take part"));
-      if (authOn === false) { eventsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      eventsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
-      return;
+    // B-20: the town feed is public - signed-out viewers read it too (read-only); only the signed-in header needs a hero.
+    const readOnly = !session;
+    if (readOnly) {
+      eventsRoot.append(el("p", "note quiet", "You are reading this as a visitor. Use Sign In at the top right to take part."));
+    } else {
+      const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+      eventsRoot.append(top);
     }
-    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
-    eventsRoot.append(top);
-    const h = myHeroRow();
+    const h = readOnly ? null : myHeroRow();
     const card = el("div", "events-card");
     card.append(el("h3", "room-h", EVENTS_TEXT.title || "Town Events"));
     card.append(el("p", "note", EVENTS_TEXT.subtitle || "What is happening in town, and what has passed."));
-    if (!h) {
+    if (!readOnly && !h) {
       card.append(el("p", "note", EVENTS_TEXT.unpublished || "The town crier has not reported in yet."));
       eventsRoot.append(card);
       return;
@@ -10354,15 +10376,23 @@ function finderOpen(r) {
       if (Number.isFinite(+dt.win_at)) {
         card.appendChild(el("p", "note", "Roll " + (+dt.win_at) + " or more on two dice and the house pays your stake back doubled. Anything less and it keeps the stake."));
       }
+      // B-09: show the purse right above the stake box.
+      if (myH && Number.isFinite(+myH.gold)) card.appendChild(el("p", "note dice-purse", "You have " + num(myH.gold) + " gold."));
       const form = el("div", "dice-throw-form");
       const stakeIn = document.createElement("input");
-      stakeIn.type = "number"; stakeIn.min = String(sMin); stakeIn.max = String(sMax); stakeIn.step = "5"; stakeIn.value = "10";
+      stakeIn.type = "number"; stakeIn.min = String(sMin); stakeIn.max = String(sMax); stakeIn.step = "5";
+      // B-02: the table repaints on every snapshot and rebuilt this box at "10", swallowing what the viewer typed.
+      // Keep the stake in a page-level variable, restore it on every repaint, and re-read the box at click time.
+      if (typeof window.__diceStake !== "number" || !Number.isFinite(window.__diceStake)) window.__diceStake = 10;
+      stakeIn.value = String(Math.max(sMin, Math.min(sMax, window.__diceStake)));
+      stakeIn.addEventListener("input", function() { const v = Math.round(+stakeIn.value); if (Number.isFinite(v)) window.__diceStake = v; });
       stakeIn.id = "diceStake"; stakeIn.setAttribute("aria-label", "Stake in gold");
       const stakeLab = el("label", "", "Stake (gold) "); stakeLab.setAttribute("for", "diceStake");
       const throwMsg = el("p", "note dice-throw-msg", diceNote);
       const throwBtn = actBtn("Throw the dice", "dice-throw-btn", "dice_throw", function() {
-        let n = Math.round(+stakeIn.value); if (!Number.isFinite(n)) n = sMin;
-        n = Math.max(sMin, Math.min(sMax, n)); stakeIn.value = String(n);
+        const live = document.getElementById("diceStake") || stakeIn;
+        let n = Math.round(+live.value); if (!Number.isFinite(n)) n = sMin;
+        n = Math.max(sMin, Math.min(sMax, n)); live.value = String(n); window.__diceStake = n;
         return { stake: n };
       }, function(ok) { diceNote = ok ? "The dealer has your stake - the throw lands in the list below within a few seconds." : "The table could not take that throw just now."; throwMsg.textContent = diceNote; });
       if (!myH) { throwBtn.disabled = true; throwMsg.textContent = "Enlist in the game to sit at the table."; }
@@ -10469,7 +10499,8 @@ function finderOpen(r) {
     }
     // Town-level guilds from snapshot
     var t = last;
-    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : null;
+    // B-08: the game publishes guilds inside the town block; read either place.
+    var guildData = (t && t.guilds && typeof t.guilds === "object") ? t.guilds : ((t && t.payload && t.payload.town && t.payload.town.guilds && typeof t.payload.town.guilds === "object") ? t.payload.town.guilds : ((t && t.payload && t.payload.guilds && typeof t.payload.guilds === "object") ? t.payload.guilds : null));
     var allGuilds = (guildData && Array.isArray(guildData.list)) ? guildData.list : [];
 
     // Viewer's own guild (from hero row)
@@ -10583,6 +10614,34 @@ function finderOpen(r) {
       listDiv.append(gul);
     }
     card.append(listDiv);
+
+    // B-08: found / join / vault. The same rules run from chat (!guild found <name>) - the game decides either way.
+    if (typeof session !== "undefined" && session && typeof myHeroRow === "function" && myHeroRow() && typeof hubDo === "function" && hubDo) {
+      var mgDiv = el("div", "guild-manage");
+      var inGuild = !!(myGuild && myGuild.name && myGuild.name !== "Bellmire Guild");
+      var feeN = Number.isFinite(+myHeroRow().guild_found_fee) ? +myHeroRow().guild_found_fee : 500;
+      mgDiv.append(el("h4", "room-h", inGuild ? "Your guild's vault" : "Found a guild"));
+      mgDiv.append(el("p", "note", "The shared vault is a gold pool the guild owns: members put gold in and take it out. Found a guild to open one (" + feeN + " gold), or join one from the list above."));
+      var mgMsg = el("p", "note guild-act-msg", "Chat works too: !guild found <name> · !guild join <name> · !guild deposit <gold>.");
+      var nameIn = document.createElement("input"); nameIn.type = "text"; nameIn.maxLength = 24; nameIn.placeholder = "Guild name"; nameIn.setAttribute("aria-label", "Guild name");
+      var amtIn = document.createElement("input"); amtIn.type = "number"; amtIn.min = "1"; amtIn.step = "10"; amtIn.value = "50"; amtIn.setAttribute("aria-label", "Gold");
+      var done = function(ok) { mgMsg.textContent = ok ? "Sent - the guild clerk answers on the next snapshot." : "The clerk could not take that just now. You can type the chat command instead."; };
+      var row = el("div", "guild-manage-row");
+      if (!inGuild) {
+        row.append(nameIn,
+          actBtn("Found (" + feeN + " gold)", "guild-found-btn", "guild_found", function() { return { name: nameIn.value.trim().slice(0, 24) }; }, done),
+          actBtn("Join", "guild-join-btn", "guild_join", function() { return { name: nameIn.value.trim().slice(0, 24) }; }, done));
+      } else {
+        row.append(amtIn,
+          actBtn("Deposit", "guild-dep-btn", "guild_deposit", function() { return { amount: Math.max(1, Math.round(+amtIn.value) || 1) }; }, done),
+          actBtn("Withdraw", "guild-wd-btn", "guild_withdraw", function() { return { amount: Math.max(1, Math.round(+amtIn.value) || 1) }; }, done),
+          actBtn("Leave guild", "guild-leave-btn", "guild_leave", {}, done));
+      }
+      mgDiv.append(row, mgMsg);
+      card.append(mgDiv);
+    } else {
+      card.append(el("p", "note", "Sign in (top right) to found or join a guild. A guild's shared vault is a gold pool its members can add to and draw from."));
+    }
 
     // Pending note
     card.append(el("p", "note guild-pending-note", GUILD_TEXT.pending || "Sent. The guild clerk will answer when the game next checks in."));

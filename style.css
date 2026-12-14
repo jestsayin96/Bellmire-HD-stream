@@ -3630,3 +3630,9 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .dropbag-expired { opacity: .6; }
 .dropbag-expired .dropbag-owner, .dropbag-expired .dropbag-contents { text-decoration: line-through; }
 .dropbag-expired .reclaimbtn { cursor: not-allowed; }
+
+.gc-vendor { display:block; text-align:center; font-size:.68rem; opacity:.7; margin-top:-.15rem; }
+.gc-plain { display:block; text-align:center; font-size:.7rem; font-style:italic; opacity:.8; }
+
+/* B-12: the bounty status badge is a label, not a control */
+.bounty-status { cursor: default; pointer-events: none; user-select: none; background: none; border: 0; padding: 0; opacity: .75; font-style: italic; }

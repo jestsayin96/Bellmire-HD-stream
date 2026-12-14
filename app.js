@@ -10475,6 +10475,25 @@ function finderOpen(r) {
     }
     card.append(memDiv);
 
+    // --- FX-22: the hall's known hands (payload.shadow_guild: the town's own band and viewers who have joined) ---
+    var gl = (last && last.payload && Array.isArray(last.payload.shadow_guild)) ? last.payload.shadow_guild : [];
+    var guildDiv = el("div", "shadow-guild");
+    guildDiv.append(el("h4", "room-h", "Known hands"));
+    if (gl.length === 0) {
+      guildDiv.append(el("p", "note", "No one is known to wear the Guild's colours yet."));
+    } else {
+      var gUl = el("ul", "room-list");
+      gl.slice(0, 12).forEach(function(m) {
+        if (!m || typeof m !== "object") return;
+        var gli = el("li", "room-row");
+        gli.append(el("b", "", cleanName(String(m.name || "")).slice(0, 40)));
+        gli.append(el("span", "note", " \u00b7 " + cleanName(String(m.rank || "Cutpurse")).slice(0, 30) + (m.jailed ? " \u00b7 in the cells" : (m.contract ? " \u00b7 on a contract" : "")) + (+m.contracts_done > 0 ? " \u00b7 " + (+m.contracts_done) + " contracts" : "")));
+        gUl.append(gli);
+      });
+      guildDiv.append(gUl);
+    }
+    card.append(guildDiv);
+
     // --- WHERE YOU STAND section ---
     var standDiv = el("div", "shadow-standing");
     standDiv.append(el("h4", "room-h", SHADOW_TEXT.standing_title || "Where you stand"));
@@ -11836,6 +11855,7 @@ function finderOpen(r) {
   paint();
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintShadow(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

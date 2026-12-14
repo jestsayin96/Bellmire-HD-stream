@@ -71,11 +71,11 @@ const REWARDS := {
         "background_color": "#7D3C98"},
     # FX-17 #10: the viewer pays channel points to get a fallen hero's dropped bag back. The viewer types
     # the bag id or the hero's name; no match (or not theirs / expired) = settled false = refunded.
-    "reclaim": {"title": "Bellmire: Reclaim My Hero's Bag", "cost": 500, "action": "reclaim",
+    "reclaim": {"title": "Bellmire: Reclaim my hero's bag", "cost": 500, "action": "reclaim",
         "prompt": "Type your fallen hero's name (or bag ID). Your dropped gear comes straight back to your hero.",
         "background_color": "#C9A227", "user_input": true},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)
-    "roll": {"title": "Roll for Bellmire", "cost": 750, "action": "roll",
+    "roll": {"title": "Bellmire: Roll for me", "cost": 750, "action": "roll",
         "prompt": "A d20 for the town. Type build, festival, or a law by name - anything else and fate picks. 20 is a triumph; 1 backfires.",
         "background_color": "#C9A227", "user_input": true},
 }

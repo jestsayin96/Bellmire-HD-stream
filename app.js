@@ -5604,6 +5604,8 @@ let hubQueueEnlist = null;
 let errandQueueAccept = null;
 // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
 let hubRallyJoin = null;
+// FX-30: files a `bet_place` REQUEST (option + amount) from the Bets panel form. Returns a promise of true/false, or false at once without a session / open desk.
+let hubBetPlace = null;
 let hubRallyLeave = null;
 // SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open.
@@ -7447,6 +7449,7 @@ function finderOpen(r) {
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
     { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
     { kind: "errand_accept", group: actGroup("Jobs"), label: actLabel("errand_accept", "Take a town job"), args: [["errand", "Job name"]] },
+    { kind: "bet_place",    group: actGroup("Bets"),  label: actLabel("bet_place", "Place a wager"),       args: [["option", "Option"], ["amount", "Amount"]] },
     { kind: "rally_join",   group: actGroup("Rally"), label: actLabel("rally_join", "Join the rally"),    args: [] },
     { kind: "rally_leave",  group: actGroup("Rally"), label: actLabel("rally_leave", "Leave the rally"),  args: [] },
   ];
@@ -7619,6 +7622,12 @@ function finderOpen(r) {
       if (ok) say(ACT_KINDS.errand_accept && typeof ACT_KINDS.errand_accept.queued === "string" ? cleanName(ACT_KINDS.errand_accept.queued).trim().slice(0, 120) : "Job request filed.");
     });
     return true;
+  };
+  // FX-30: bet placement from the Bets panel (the same queue as every other action; the engine and RLS still decide).
+  hubBetPlace = (option, amount) => {
+    if (!session || desk !== "open" || !option || !(amount >= 5)) return Promise.resolve(false);
+    const a = ACTIONS.find((x) => x.kind === "bet_place"); if (!a) return Promise.resolve(false);
+    return send(a, { option: String(option), amount: String(amount) }).then((ok) => !!ok);
   };
   // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
   hubRallyJoin = () => {
@@ -8708,7 +8717,8 @@ function finderOpen(r) {
     const scoutOn = $("scout") && $("scout").classList.contains("active");
     const craftOn = $("craft") && $("craft").classList.contains("active");
     const rallyOn = $("rally") && $("rally").classList.contains("active");
-    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn;
+    const betsOn = $("bets") && $("bets").classList.contains("active");      // FX-30: the wager form files through the desk, so the desk must be polled here too
+    const on = roomOn || bankOn || dailyOn || scoutOn || craftOn || rallyOn || betsOn;
     if (on && session && !pollT) { pull(); pollT = setInterval(pull, POLL_MS); }
     if ((!on || !session) && pollT) { clearInterval(pollT); pollT = 0; }
   }
@@ -9327,6 +9337,31 @@ function finderOpen(r) {
         ul.append(li);
       });
       openCard.append(ul);
+      // FX-30: the wager form, under the first round that is still taking bets
+      const live = openBets.find(function(b) { return b && typeof b === "object" && !b.closed; });
+      if (live) {
+        const names = (Array.isArray(live.options) ? live.options : []).map(function(o) { return cleanName(String(o && typeof o === "object" ? o.name : o)).trim().slice(0, 40); }).filter(Boolean);
+        const form = el("form", "bets-form");
+        form.append(el("h4", "room-h", BETS_TEXT.your_wager || "Your wager"));
+        const optSel = document.createElement("select"); optSel.className = "bets-option"; optSel.setAttribute("aria-label", BETS_TEXT.option || "Option");
+        (names.length ? names : ["yes", "no"]).forEach(function(o) { const op = document.createElement("option"); op.value = o; op.textContent = o; optSel.appendChild(op); });
+        const amt = document.createElement("input"); amt.type = "number"; amt.className = "bets-amount"; amt.min = "5"; amt.max = "500"; amt.step = "5"; amt.value = "20"; amt.setAttribute("aria-label", BETS_TEXT.amount || "Amount");
+        const btn = document.createElement("button"); btn.type = "submit"; btn.className = "bets-submit"; btn.textContent = BETS_TEXT.place_wager || "Place wager";
+        const msg = el("p", "note bets-msg", "");
+        form.append(el("label", "bets-lbl", (BETS_TEXT.option || "Option") + ": "), optSel, el("label", "bets-lbl", " " + (BETS_TEXT.amount || "Amount") + ": "), amt, el("span", "bets-unit", "g "), btn, msg);
+        form.addEventListener("submit", function(ev) {
+          ev.preventDefault();
+          const amount = Math.max(5, Math.min(500, parseInt(amt.value || "0", 10) || 0));
+          if (!optSel.value || amount < 5) { msg.textContent = "Pick a side and stake at least 5 gold."; return; }
+          if (!hubBetPlace) return;
+          btn.disabled = true; btn.textContent = BETS_TEXT.placing || "Placing\u2026";
+          hubBetPlace(optSel.value, amount).then(function(ok) {
+            btn.disabled = false; btn.textContent = BETS_TEXT.place_wager || "Place wager";
+            msg.textContent = ok ? "Wager filed: " + amount + " gold on " + optSel.value + "." : "The wager was not filed.";
+          });
+        });
+        openCard.append(form);
+      }
     }
     card.append(openCard);
     // Your active bet

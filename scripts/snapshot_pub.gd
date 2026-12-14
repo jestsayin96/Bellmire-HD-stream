@@ -602,6 +602,25 @@ func _town_block(e: Economy) -> Dictionary:
     var dlife := _district_life(int(e.town_level))
     if not dlife.is_empty():
         out["district_life"] = dlife
+        # FX-25 A: the hub's pre-resolved shape - one line per district, rotating once a minute
+        # (stable between refreshes so the State tab does not flicker). Source: lore_lines district_life, current tier.
+        var whispers: Array = []
+        var slot := int(Time.get_unix_time_from_system() / 60.0)
+        for did in dlife:
+            var pool: Array = dlife[did]
+            if pool.is_empty():
+                continue
+            whispers.append({"id": String(did), "line": String(pool[(slot + String(did).hash()) % pool.size()])})
+        if not whispers.is_empty():
+            out["district_whispers"] = whispers
+    # FX-25 B: the full tier/slot crier table, so the hub looks up the current hour's cries itself
+    if town != null and town.has_method("_hour_cries_ready") and town._hour_cries_ready():
+        var hc := {}
+        for tk in town._hour_cries:
+            if not String(tk).begins_with("_"):
+                hc[String(tk)] = town._hour_cries[tk]
+        if not hc.is_empty():
+            out["hour_cries"] = hc
     return out
 
 ## S204: the town's per-part tiers, read off the SAME reader the crier and the meshes use

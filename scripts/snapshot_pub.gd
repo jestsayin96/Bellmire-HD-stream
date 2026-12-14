@@ -1216,6 +1216,10 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     # FX-38: per-category spend totals plus "total" (hub reads h.gold_sinks)
     var _gs: Node = town.gold_sinks if town and town.get("gold_sinks") != null else null
     row["gold_sinks"] = _gs.hero_snapshot(id) if _gs and _gs.has_method("hero_snapshot") else {}
+    # FX-54: the Ledger of Things - three arrays of {known, ...} for the hub Encyclopedia panel
+    var _en: Node = town.encyclopedia if town and town.get("encyclopedia") != null else null
+    if _en and _en.has_method("hero_snapshot"):
+        row.merge(_en.hero_snapshot(id))
     # FX-39: this hero's dice record and whether they can sit down (hub reads h.dice)
     var _dt: Node = town.dice_table if town and town.get("dice_table") != null else null
     row["dice"] = _dt.hero_snapshot(id) if _dt and _dt.has_method("hero_snapshot") else {}

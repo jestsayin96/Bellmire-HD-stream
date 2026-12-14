@@ -404,6 +404,7 @@ var reputation: Node  # Guild standing, Bellmire Guild / Dark Guild (FX-37)
 var gold_sinks: Node  # Per-viewer gold-spend tracker (FX-38)
 var events_pub: Node  # Town Events aggregator for the hub (FX-26)
 var dice_table: Node  # The Dice Table, viewer vs house 2d6 (FX-39)
+var encyclopedia: Node  # System 41 Encyclopedia tracker (FX-54)
 var _rs_linked := false
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
@@ -774,6 +775,10 @@ func _ready() -> void:
     dice_table.name = "DiceTable"
     add_child(dice_table)
     dice_table.call_deferred("setup", self)
+    encyclopedia = load("res://scripts/encyclopedia.gd").new()      # FX-54: the Ledger of Things
+    encyclopedia.name = "Encyclopedia"
+    add_child(encyclopedia)
+    encyclopedia.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -812,6 +817,8 @@ func _ready() -> void:
         call_deferred("_selftest_events")
     if OS.get_environment("JESTS_SELFTEST").contains("bounty"):
         call_deferred("_selftest_bounty")
+    if OS.get_environment("JESTS_SELFTEST").contains("ency"):
+        call_deferred("_selftest_ency")
     if OS.get_environment("JESTS_SELFTEST").contains("dice"):
         call_deferred("_selftest_dice")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
@@ -10213,6 +10220,25 @@ func _selftest_bounty() -> void:
             bounty.claim("5401")
         var hs: Array = bounty.history_snapshot("5401")
         print("[SELFTEST] BOUNTY after 15 more: size=%d newest=%s oldest=%s" % [hs.size(), JSON.stringify(hs[0]), JSON.stringify(hs[hs.size() - 1])]))
+
+## FX-54 verification (JESTS_SELFTEST=ency): silhouettes, then 1 and 5 encounters of a drop, a material and a recipe.
+func _selftest_ency() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5501", "LedgerTester", "!enlist knight")
+        var s0: Dictionary = encyclopedia.hero_snapshot("5501")
+        print("[SELFTEST] ENCY sizes: drops=%d materials=%d recipes=%d, known now: %d/%d/%d" % [s0["encyclopedia_drops"].size(), s0["encyclopedia_materials"].size(), s0["encyclopedia_recipes"].size(), (s0["encyclopedia_drops"] as Array).filter(func(x): return x["known"]).size(), (s0["encyclopedia_materials"] as Array).filter(func(x): return x["known"]).size(), (s0["encyclopedia_recipes"] as Array).filter(func(x): return x["known"]).size()])
+        encyclopedia.note("5501", "materials", "iron_ore")
+        encyclopedia.note("5501", "drops", "mb:tanner:tanned_hide")
+        encyclopedia.note("5501", "recipes", "w_blade_ironmonger")
+        var s1: Dictionary = encyclopedia.hero_snapshot("5501")
+        print("[SELFTEST] ENCY after 1 each: ", JSON.stringify((s1["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((s1["encyclopedia_drops"] as Array).filter(func(x): return x["known"])), JSON.stringify((s1["encyclopedia_recipes"] as Array).filter(func(x): return x["known"])))
+        for _i in 4:
+            encyclopedia.note("5501", "materials", "iron_ore")
+            encyclopedia.note("5501", "drops", "mb:tanner:tanned_hide")
+            encyclopedia.note("5501", "recipes", "w_blade_ironmonger")
+        var s5: Dictionary = encyclopedia.hero_snapshot("5501")
+        print("[SELFTEST] ENCY after 5 each: ", JSON.stringify((s5["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_drops"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_recipes"] as Array).filter(func(x): return x["known"])))
+        print("[SELFTEST] ENCY snapshot bytes per hero: ", JSON.stringify(s0).length()))
 
 func _selftest_events() -> void:
     get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:

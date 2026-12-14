@@ -2297,6 +2297,58 @@ func _soft_separation_pass() -> void:
 static var _trade_bark_cache: Dictionary = {}
 static var _trade_bark_loaded: bool = false
 
+## FX-25 followup: map in-game roles to lore trades so every common role
+## has bark content from the existing pool. Direct-match roles (farmer,
+## smith, miller, innkeeper, apothecary) just return their own trade's
+## barks; others fall back to the closest trade semantically.
+## Hostile roles (bandit) and notable-handled roles (chief) stay empty.
+const _ROLE_TO_TRADE := {
+	"peasant": "farmer",         # common villager — farmer barks fit
+	"lumberjack": "mason",       # hard outdoor physical labor
+	"miner": "mason",            # stone / underground labor
+	"fisher": "fishwife",        # direct semantic match
+	"fishwife": "fishwife",
+	"ferryman": "ferryman",
+	"merchant": "guild_clerk",   # both commerce / ledgers
+	"trader": "carter",          # moves goods
+	"caravan": "carter",         # moves goods
+	"guard": "guardsman",        # direct semantic match
+	"gateguard": "guardsman",    # guard at the gate
+	"lookout": "guardsman",      # guard on the wall
+	"watch": "guardsman",        # night watch
+	"blacksmith": "smith",       # direct synonym
+	"healer": "apothecary",      # close vibe
+	"fletcher": "cooper",        # both craftwork at a bench
+	"guild_clerk": "guild_clerk",
+	"baker": "baker",
+	"brewer": "brewer",
+	"chandler": "chandler",
+	"weaver": "weaver",
+	"chapel_keeper": "chapel_keeper",
+	"gravedigger": "gravedigger",
+	"apothecary": "apothecary",
+	"mason": "mason",
+	"cooper": "cooper",
+	"tanner": "tanner",
+	"stabler": "stabler",
+	"scribe": "scribe",
+	"glassblower": "glassblower",
+	"wallwright": "wallwright",
+	"bellkeeper": "bellkeeper",
+	"herder": "herder",
+	"well_keeper": "well_keeper",
+	"reed_cutter": "reed_cutter",
+	"farmer": "farmer",
+	"smith": "smith",
+	"miller": "miller",
+	"innkeeper": "innkeeper",
+	"carter": "carter",
+	# intentionally empty — handled elsewhere or should stay silent:
+	#   chief → notables (E3PO)
+	#   bandit → hostile, shouldn't chatter
+	#   crier → notables.gd _news loop
+}
+
 static func _trade_bark_for(role: String) -> Array:
 	if not _trade_bark_loaded:
 		_trade_bark_loaded = true
@@ -2310,4 +2362,8 @@ static func _trade_bark_for(role: String) -> Array:
 						var td = (tr as Dictionary)[k]
 						if td is Dictionary and td.get("bark") is Array:
 							_trade_bark_cache[String(k)] = (td["bark"] as Array).duplicate()
-	return _trade_bark_cache.get(role, [])
+	# FX-25 followup: map the role through _ROLE_TO_TRADE first; fall back
+	# to a direct role lookup (covers any new trade added to lore but not
+	# yet in the map); empty array means this role stays silent.
+	var _trade: String = String(_ROLE_TO_TRADE.get(role, role))
+	return _trade_bark_cache.get(_trade, [])

@@ -394,7 +394,7 @@ function render(p) {
   renderRoll(arr(p.guild_roll));
   renderFallen(arr(p.fallen));
   try { renderBags(p.bags); } catch (e) { /* the bag map must never break the rest of the page */ }
-  try { renderDeathBags(p.death_bags); } catch (e) { /* FX-17: reclaim list must never break the page */ }
+  try { document.dispatchEvent(new Event("hub:snapshot")); } catch (e) { /* FX-20: the Bags tab repaints on every snapshot */ }
   renderCommands(p.commands);
   renderRolls(p.rolls);
   renderLore();
@@ -2298,36 +2298,6 @@ function renderBags(raw) {
 // The viewer redeems "Bellmire: Reclaim Loot Bag" (500 pts) on Twitch and types the bag id or the
 // hero's name; the game checks the owner and refunds on no match. All text goes through textContent.
 const RECLAIM_POINTS = 500;
-function renderDeathBags(raw) {
-  const box = $("bagsBox");
-  if (!box || !Array.isArray(raw) || !raw.length) return;
-  const sec = el("div", "reclaimbox");
-  sec.append(el("h3", "st-h", "Dropped Loot Bags \u2014 reclaim with channel points"));
-  const ul = el("ul", "reclaimlist");
-  for (const b of raw.slice(0, 40)) {
-    if (b == null || typeof b !== "object") continue;
-    const id = ctrlStrip(String(b.id || "")).slice(0, 80);
-    if (!id) continue;
-    const c = (b.contents && typeof b.contents === "object") ? b.contents : {};
-    const li = el("li", "reclaimrow");
-    li.append(el("b", null, ctrlStrip(String(b.hero_name || "Someone")).slice(0, 40)));
-    li.append(el("span", null, " \u00b7 floor " + num(pickNum(b.floor) || 0) + " \u00b7 " + num(pickNum(c.gold) || 0) + " gold, " +
-      num(pickNum(c.potions) || 0) + " potions \u00b7 " + bagLeft(pickNum(b.expires_in_s)) + " left"));
-    const code = el("code", "bagid", id);
-    li.append(el("span", null, " "), code);
-    const btn = el("button", "reclaimbtn", "Copy bag ID \u2014 Reclaim (" + RECLAIM_POINTS + " pts)");
-    btn.type = "button";
-    btn.addEventListener("click", () => {
-      try { navigator.clipboard.writeText(id); } catch (e) { /* fallback: the id is shown beside the button */ }
-      window.open("https://www.twitch.tv/jestsayin96", "_blank", "noopener");
-      btn.textContent = "Copied \u2014 paste it into the Reclaim Loot Bag redemption";
-    });
-    li.append(el("span", null, " "), btn);
-    ul.append(li);
-  }
-  sec.append(ul);
-  box.append(sec);
-}
 // H147: fallen memorial icons — src from page-owned FALLEN_ICONS, safe for img.src (security invariant #2)
 var FALLEN_ICONS = { empty: "web/icons/fallen/fallen_empty.png", stone: "web/icons/fallen/fallen_stone.png" };
 function fallenIcon(key) { var src = FALLEN_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "fallen-icon"; img.width = 22; img.height = 22; return img; }
@@ -9646,106 +9616,92 @@ function finderOpen(r) {
   const dropbagRoot = $("dropbagBody"), dropbagStat = $("dropbagStatus");
   const DROPBAG_ICONS = { fresh: "web/icons/places/dropbag_fresh.png", open: "web/icons/places/dropbag_open.png", gone: "web/icons/places/dropbag_gone.png", fading: "web/icons/places/dropbag_fading.png", gold: "web/icons/places/dropbag_gold.png", oil: "web/icons/places/dropbag_oil.png", potions: "web/icons/places/dropbag_potions.png" };
   function dropbagIcon(key) { var src = DROPBAG_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "dropbag-icon"; img.width = 22; img.height = 22; return img; }
+  // FX-20: the Bags tab reads the payload's `death_bags` (the one list the game writes, snapshot_pub.gd
+  // death_bags_block): { id, owner_viewer_id, hero_name, floor, contents:{gold,potions,oil}, expires_in_s, cost }.
+  // The old `t.dropbags` / `h.dropbag` keys were never written by the game. Text via el()/textContent only.
+  function dropbagRows() {
+    const p = last && last.payload;
+    if (!p || !Array.isArray(p.death_bags)) return null;
+    const out = [];
+    for (const b of p.death_bags.slice(0, 40)) {
+      if (b == null || typeof b !== "object") continue;
+      const id = ctrlStrip(String(b.id || "")).slice(0, 80);
+      if (!id) continue;
+      const c = (b.contents && typeof b.contents === "object") ? b.contents : {};
+      out.push({ id: id, owner: ctrlStrip(String(b.owner_viewer_id || "")).slice(0, 80), name: ctrlStrip(String(b.hero_name || "")).slice(0, 40),
+        floor: pickNum(b.floor), gold: pickNum(c.gold) || 0, potions: pickNum(c.potions) || 0, oil: pickNum(c.oil) || 0,
+        left: pickNum(b.expires_in_s), cost: pickNum(b.cost) || RECLAIM_POINTS });
+    }
+    return out;
+  }
+  function myViewerIds() {
+    const u = session && session.user, m = (u && u.user_metadata) || {}, ids = [];
+    [m.provider_id, m.sub, u && u.id].forEach(function(v) { if (v != null && String(v)) ids.push(String(v)); });
+    arr(u && u.identities).forEach(function(i) { if (i && i.id != null) ids.push(String(i.id)); if (i && i.identity_data && i.identity_data.provider_id != null) ids.push(String(i.identity_data.provider_id)); });
+    return ids;
+  }
+  function dropbagLine(b, li) {
+    li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", b.name || "?")));
+    li.append(el("span", "dropbag-floor-n", " " + (b.floor != null ? (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", String(Math.round(b.floor))) : (DROPBAG_TEXT.floor_unknown || "Place unknown"))));
+    const inside = [];
+    if (b.gold > 0) inside.push((DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(Math.round(b.gold))));
+    if (b.potions > 0) inside.push(b.potions === 1 ? "1 potion" : Math.round(b.potions) + " potions");
+    if (b.oil > 0) inside.push(Math.round(b.oil) + " oil");
+    li.append(el("span", "dropbag-contents", " \u00b7 " + (inside.length ? inside.join(", ") : (DROPBAG_TEXT.empty_line || "Nothing inside."))));
+    li.append(el("span", "dropbag-window-brief", " \u00b7 " + (b.left != null ? "reclaimable for " + (b.left >= 172800 ? Math.floor(b.left / 86400) + " days" : bagLeft(b.left)) + " more" : "reclaim window unknown")));
+    const btn = el("button", "reclaimbtn", "Copy bag ID \u2014 Reclaim (" + b.cost + " pts)");
+    btn.type = "button";
+    btn.addEventListener("click", () => {
+      try { navigator.clipboard.writeText(b.id); } catch (e) { /* the id is shown beside the button */ }
+      window.open("https://www.twitch.tv/jestsayin96", "_blank", "noopener");
+      btn.textContent = "Copied \u2014 paste it into the Reclaim redemption";
+      try { if (window.JESTS_DEV) (window._fx20_clicks = window._fx20_clicks || []).push({ id: b.id, t: Date.now() }); } catch (e) { /* dev log only */ }
+    });
+    li.append(el("span", "", " "), el("code", "bagid", b.id), el("span", "", " "), btn);
+  }
   function paintDropbag() {
     if (!dropbagRoot) return;
     dropbagRoot.replaceChildren();
     if (authOn === null && !session) { dropbagRoot.append(el("p", "note", "Checking whether sign-in is open\u2026")); return; }
-    if (!session) {
-      dropbagRoot.append(el("p", "", DROPBAG_TEXT.sign_in || "Sign in to see your bag"));
-      if (authOn === false) { dropbagRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      dropbagRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
-      return;
+    if (session) {
+      const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
+      dropbagRoot.append(top);
     }
-    const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
-    dropbagRoot.append(top);
-    const h = myHeroRow();
+    const rows = dropbagRows();
     const card = el("div", "dropbag-card");
     card.append(el("h3", "room-h", DROPBAG_TEXT.title || "Dropped Bags"));
     card.append(el("p", "note", DROPBAG_TEXT.intro || "When a hero falls, what they carried stays where they fell. The owner may fetch it first."));
-    if (!h) {
-      card.append(el("p", "note", DROPBAG_TEXT.unpublished || "The bag ledger has not reported in yet."));
+    if (rows === null) {
+      const msg = DROPBAG_TEXT.unpublished || "The bag ledger has not reported in yet.";
+      card.append(el("p", "note", msg));
+      if (dropbagStat) dropbagStat.textContent = msg;
       dropbagRoot.append(card);
       return;
     }
-    // Your bag section
+    // Your bag: rows whose owner is this signed-in viewer (Twitch id), else whose hero carries their name
     const yourSection = el("div", "dropbag-yours");
     yourSection.append(el("h4", "room-h", DROPBAG_TEXT.yours || "Your bag"));
-    const myBag = h.dropbag && typeof h.dropbag === "object" ? h.dropbag : null;
-    if (!myBag) {
-      yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
+    if (!session) {
+      yourSection.append(el("p", "", DROPBAG_TEXT.sign_in || "Sign in to see your bag"));
+      yourSection.append(authOn === false ? el("p", "note", "Sign-in is not switched on yet.") : el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
     } else {
-      const bagInfo = el("div", "dropbag-info");
-      var dbSt = myBag.gone ? "gone" : myBag.window_open ? "open" : "fresh"; var dbIc = dropbagIcon(dbSt); if (dbIc) bagInfo.append(dbIc);
-      // Where it lies
-      const floorN = myBag.floor != null ? String(myBag.floor) : "";
-      if (floorN) {
-        bagInfo.append(el("p", "dropbag-where", (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", floorN)));
-      } else {
-        bagInfo.append(el("p", "dropbag-where", DROPBAG_TEXT.floor_unknown || "Place unknown"));
-      }
-      // Contents
-      const contentsDiv = el("div", "dropbag-contents");
-      contentsDiv.append(el("span", "dropbag-contents-label", DROPBAG_TEXT.contents || "Inside"));
-      const goldVal = myBag.gold != null ? myBag.gold : 0;
-      const itemsVal = myBag.items != null ? myBag.items : 0;
-      if (+goldVal > 0 || +itemsVal > 0) {
-        if (+goldVal > 0) contentsDiv.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(goldVal))));
-        if (+itemsVal > 0) contentsDiv.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(itemsVal))));
-      } else {
-        contentsDiv.append(el("span", "dropbag-empty", " " + (DROPBAG_TEXT.empty_line || "Nothing inside.")));
-      }
-      bagInfo.append(contentsDiv);
-      // Owner window
-      const windowDiv = el("div", "dropbag-window");
-      windowDiv.append(el("span", "dropbag-window-label", DROPBAG_TEXT.window_title || "Owner's time"));
-      if (myBag.window_left) {
-        const wt = clean(String(myBag.window_left), 30);
-        const wLine = el("p", "dropbag-window-line", (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", wt));
-        wLine.setAttribute("aria-label", (DROPBAG_TEXT.aria_window || "Owner's time left: {time}").replace("{time}", wt));
-        windowDiv.append(wLine);
-      } else if (myBag.window_open) {
-        windowDiv.append(el("p", "dropbag-window-line dropbag-window-open", DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it."));
-      } else if (myBag.gone) {
-        windowDiv.append(el("p", "dropbag-window-line dropbag-window-gone", DROPBAG_TEXT.window_gone || "The bag is gone."));
-      }
-      bagInfo.append(windowDiv);
-      yourSection.append(bagInfo);
-      if (DROPBAG_TEXT.repair_note) yourSection.append(el("p", "note dropbag-repair", DROPBAG_TEXT.repair_note));
+      const ids = myViewerIds(), nm = who().toLowerCase();
+      const mine = rows.filter(function(b) { return (b.owner && ids.indexOf(b.owner) >= 0) || (b.name && b.name.toLowerCase() === nm); })
+        .sort(function(a, b) { return (a.floor == null ? 1e9 : a.floor) - (b.floor == null ? 1e9 : b.floor); });
+      if (!mine.length) yourSection.append(el("p", "note", DROPBAG_TEXT.yours_none || "You have no bag waiting."));
+      else { const li = el("div", "dropbag-info"); dropbagLine(mine[0], li); yourSection.append(li); }
     }
     card.append(yourSection);
-    // Bags on the floor from town snapshot
-    const t = last;
-    const floorBags = (t && Array.isArray(t.dropbags)) ? t.dropbags : [];
     const floorSection = el("div", "dropbag-floor");
     floorSection.append(el("h4", "room-h", DROPBAG_TEXT.list || "Bags on the floor"));
-    if (floorBags.length === 0) {
+    if (!rows.length) {
       floorSection.append(el("p", "note", DROPBAG_TEXT.list_empty || "No bags are waiting."));
+      if (dropbagStat) dropbagStat.textContent = "No bags are waiting.";
     } else {
       const ul = el("ul", "room-list dropbag-list");
-      floorBags.slice(0, 20).forEach(function(bag) {
-        if (!bag || typeof bag !== "object") return;
-        const li = el("li", "room-row dropbag-row");
-        var fbSt = bag.window_open ? "open" : "fresh"; var fbIc = dropbagIcon(fbSt); if (fbIc) li.append(fbIc);
-        const owner = bag.name ? clean(String(bag.name), 40) : "?";
-        li.append(el("b", "dropbag-owner", (DROPBAG_TEXT.owner_line || "Bag of {name}").replace("{name}", owner)));
-        // Floor
-        const fn = bag.floor != null ? String(bag.floor) : "";
-        if (fn) li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_line || "Floor {n}").replace("{n}", fn)));
-        else li.append(el("span", "dropbag-floor-n", " " + (DROPBAG_TEXT.floor_unknown || "Place unknown")));
-        // Contents summary
-        const bg = bag.gold != null ? +bag.gold : 0;
-        const bi = bag.items != null ? +bag.items : 0;
-        if (bg > 0) li.append(el("span", "dropbag-gold", " " + (DROPBAG_TEXT.gold_line || "{gold} gold").replace("{gold}", String(bg))));
-        if (bi > 0) li.append(el("span", "dropbag-items", " " + (DROPBAG_TEXT.items_line || "{n} items").replace("{n}", String(bi))));
-        // Window status
-        if (bag.window_left) {
-          li.append(el("span", "dropbag-window-brief", " " + (DROPBAG_TEXT.window_left || "Only the owner may take it for {time} more.").replace("{time}", clean(String(bag.window_left), 30))));
-        } else if (bag.window_open) {
-          li.append(el("span", "dropbag-window-brief dropbag-open", " " + (DROPBAG_TEXT.window_open || "The owner's time has passed. Anyone may take it.")));
-        }
-        ul.append(li);
-      });
+      rows.slice(0, 20).forEach(function(b) { const li = el("li", "room-row dropbag-row"); dropbagLine(b, li); ul.append(li); });
       floorSection.append(ul);
+      if (dropbagStat) dropbagStat.textContent = rows.length + (rows.length === 1 ? " bag on the floor." : " bags on the floor.");
     }
     card.append(floorSection);
     dropbagRoot.append(card);
@@ -11700,6 +11656,7 @@ function finderOpen(r) {
   // All panel const <x>Root declarations are above this point now.
   session = loadSession();
   paint();
+  document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

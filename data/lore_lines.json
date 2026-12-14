@@ -28248,6 +28248,14 @@
       "Interest day: {amount} gold to {name}."
     ]
   },
+  "bail_lines": {
+    "release": [
+      "{name} presses coin into the guard's palm and the cell door swings open.",
+      "The guard counts the gold twice, then finds that the key still turns. {name} walks.",
+      "{name} buys out the rest of the sentence. The Guild notes who pays to leave.",
+      "Coin changes hands at the cell door. {name} is out early, and the watch will remember it."
+    ]
+  },
   "craft_lines": {
     "recipe": [
       "{name} hammers at the smithy and turns out {item}.",

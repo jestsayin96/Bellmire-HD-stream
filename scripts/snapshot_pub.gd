@@ -1128,6 +1128,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["contracts"] = town.get_node("ShadowBoard").hero_snapshot(id)   # FX-6 E: members only
     row["jailed"] = town.get_node("Morality").is_jailed(id) if town and town.has_node("Morality") else false
     if row["jailed"]:
+        row["jail_bail_cost"] = int(town.get_node("Morality").bail_cost(id))       # FX-48: what the guard wants to open the door
+        row["jail_bail_rep"] = int(town.get_node("Morality").bail_rep_penalty(id))
         row["jail_remaining"] = int(ceil(town.get_node("Morality").jail_remaining(id)))      # FX-22: the hub's "held for {time}"
     if bool(h.get("shadow_hall", false)) and town and town.has_node("ShadowBoard"):
         var _sb: Node = town.get_node("ShadowBoard")

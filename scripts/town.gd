@@ -819,6 +819,8 @@ func _ready() -> void:
         call_deferred("_selftest_bounty")
     if OS.get_environment("JESTS_SELFTEST").contains("ency"):
         call_deferred("_selftest_ency")
+    if OS.get_environment("JESTS_SELFTEST").contains("bail"):
+        call_deferred("_selftest_bail")
     if OS.get_environment("JESTS_SELFTEST").contains("recipe"):
         call_deferred("_selftest_recipe")
     if OS.get_environment("JESTS_SELFTEST").contains("ghost"):
@@ -10250,6 +10252,29 @@ func _selftest_ency() -> void:
         var s5: Dictionary = encyclopedia.hero_snapshot("5501")
         print("[SELFTEST] ENCY after 5 each: ", JSON.stringify((s5["encyclopedia_materials"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_drops"] as Array).filter(func(x): return x["known"])), JSON.stringify((s5["encyclopedia_recipes"] as Array).filter(func(x): return x["known"])))
         print("[SELFTEST] ENCY snapshot bytes per hero: ", JSON.stringify(s0).length()))
+
+## FX-48 verification (JESTS_SELFTEST=bail): jail at two severities, bail refused when short, paid, rep penalty, hub path.
+func _selftest_bail() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5701", "Cellmate", "!enlist knight")
+        var h: Dictionary = roster.get_hero("5701")
+        var mor: Node = get_node("Morality")
+        var desk = load("res://scripts/hub_actions.gd").new()
+        desk.town = self
+        reputation.shift("5701", "bellmire", 20)
+        mor.jail("5701", 1.0)
+        var c1: int = mor.bail_cost("5701")
+        mor.jail("5701", 3.0)
+        var c3: int = mor.bail_cost("5701")
+        print("[SELFTEST] BAIL cost severity 1.0 = %d, severity 3.0 = %d (rep penalty %d)" % [c1, c3, mor.bail_rep_penalty("5701")])
+        h["gold"] = 5
+        print("[SELFTEST] BAIL short purse -> ", JSON.stringify(desk.decide({"id": 1, "twitch_id": "5701", "viewer_login": "Cellmate", "kind": "bail", "args": {}})), " still jailed=", mor.is_jailed("5701"))
+        h["gold"] = 500
+        var rep0: int = reputation.standing("5701", "bellmire")
+        print("[SELFTEST] BAIL paid -> ", JSON.stringify(desk.decide({"id": 2, "twitch_id": "5701", "viewer_login": "Cellmate", "kind": "bail", "args": {}})))
+        print("[SELFTEST] BAIL after: jailed=%s gold=%d rep %d -> %d fines_sink=%s" % [str(mor.is_jailed("5701")), int(h["gold"]), rep0, reputation.standing("5701", "bellmire"), JSON.stringify(gold_sinks.hero_snapshot("5701")) if gold_sinks != null and gold_sinks.has_method("hero_snapshot") else "-"])
+        print("[SELFTEST] BAIL not jailed -> ", JSON.stringify(desk.decide({"id": 3, "twitch_id": "5701", "viewer_login": "Cellmate", "kind": "bail", "args": {}})))
+        desk.free())
 
 ## FX-55 verification (JESTS_SELFTEST=recipe): drops into the stash, a refused craft, a made piece through the hub path.
 func _selftest_recipe() -> void:

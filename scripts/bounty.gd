@@ -179,6 +179,7 @@ func claim(user_id: String) -> String:
 	if active == "":
 		return "No bounty to claim."
 	if not _by_id.has(active):
+		_log_history(h, active, 0, "lapsed")
 		_clear_bounty(h, user_id)
 		return "Your bounty expired. Visit the board for a new one."
 	var def_dict: Dictionary = CATALOGUE[_by_id[active]]
@@ -193,6 +194,7 @@ func claim(user_id: String) -> String:
 	h["gold"] = int(h.get("gold", 0)) + gold
 	h["bounty_total"] = int(h.get("bounty_total", 0)) + 1
 	h["bounty_last_claim"] = Time.get_unix_time_from_system()
+	_log_history(h, active, gold, "claimed")
 	if town and town.morality != null:
 		town.morality.shift(user_id, 1, "bounty_claim")   # FX-6 G
 	if town and town.reputation != null:
@@ -221,6 +223,7 @@ func abandon(user_id: String) -> String:
 	if active == "":
 		return "No bounty to abandon."
 	var name := _name_for(active)
+	_log_history(h, active, 0, "lapsed")
 	_clear_bounty(h, user_id)
 	# FX-40 wire: route through LorePool for variant Chronicle lines
 	if town and town.has_method("chronicle_line"):
@@ -235,6 +238,26 @@ func abandon(user_id: String) -> String:
 	return "Bounty abandoned: %s." % name
 
 # ── internals ─────────────────────────────────────────────
+
+## FX-53: the hero's bounty history, newest first, capped. Lives on the hero dict, so it saves with the roster.
+const HISTORY_CAP := 12
+
+func _log_history(h: Dictionary, bounty_id: String, reward: int, status: String) -> void:
+	var hist: Array = h.get("bounty_history", [])
+	hist.push_front({"target": _name_for(bounty_id), "reward": reward, "status": status, "at": int(Time.get_unix_time_from_system())})
+	if hist.size() > HISTORY_CAP:
+		hist.resize(HISTORY_CAP)
+	h["bounty_history"] = hist
+
+func history_snapshot(user_id: String) -> Array:
+	var out: Array = []
+	var hist: Variant = _hero(user_id).get("bounty_history", [])
+	if hist is Array:
+		for e in hist:
+			if e is Dictionary:
+				out.append({"target": String(e.get("target", "")), "reward": int(e.get("reward", 0)),
+					"status": String(e.get("status", "lapsed")), "at": int(e.get("at", 0))})
+	return out
 
 func _clear_bounty(h: Dictionary, user_id: String) -> void:
 	h["bounty_active"] = ""

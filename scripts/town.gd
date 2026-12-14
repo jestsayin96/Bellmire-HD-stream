@@ -810,6 +810,8 @@ func _ready() -> void:
         call_deferred("_selftest_repsink")
     if OS.get_environment("JESTS_SELFTEST").contains("events"):
         call_deferred("_selftest_events")
+    if OS.get_environment("JESTS_SELFTEST").contains("bounty"):
+        call_deferred("_selftest_bounty")
     if OS.get_environment("JESTS_SELFTEST").contains("dice"):
         call_deferred("_selftest_dice")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
@@ -10192,6 +10194,25 @@ func _selftest_dice() -> void:
         print("[SELFTEST] DICE snapshot -> ", JSON.stringify(snap))
         print("[SELFTEST] DICE viewer record -> ", JSON.stringify(dice_table.hero_snapshot("5311")))
         print("[SELFTEST] DICE sinks for the viewer -> ", JSON.stringify(gold_sinks.hero_snapshot("5311"))))
+
+## FX-53 verification (JESTS_SELFTEST=bounty): claim, abandon, a lapsed id, then 15 claims to prove the cap.
+func _selftest_bounty() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("5401", "BountyTester", "!enlist knight")
+        var h: Dictionary = roster.get_hero("5401")
+        print("[SELFTEST] BOUNTY empty -> ", JSON.stringify(bounty.history_snapshot("5401")))
+        h["bounty_active"] = "slay_ten"; h["bounty_base"] = 0; h["kills"] = 20
+        print("[SELFTEST] BOUNTY claim -> ", bounty.claim("5401"))
+        h["bounty_active"] = "clear_three"; h["bounty_base"] = 0
+        print("[SELFTEST] BOUNTY abandon -> ", bounty.abandon("5401"))
+        h["bounty_active"] = "no_such_bounty"
+        print("[SELFTEST] BOUNTY lapse -> ", bounty.claim("5401"))
+        print("[SELFTEST] BOUNTY history x3 -> ", JSON.stringify(bounty.history_snapshot("5401")))
+        for _i in 15:
+            h["bounty_active"] = "slay_ten"; h["bounty_base"] = 0; h["kills"] = 20
+            bounty.claim("5401")
+        var hs: Array = bounty.history_snapshot("5401")
+        print("[SELFTEST] BOUNTY after 15 more: size=%d newest=%s oldest=%s" % [hs.size(), JSON.stringify(hs[0]), JSON.stringify(hs[hs.size() - 1])]))
 
 func _selftest_events() -> void:
     get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:

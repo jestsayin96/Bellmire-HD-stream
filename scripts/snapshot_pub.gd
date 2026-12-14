@@ -1292,6 +1292,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bounty_progress"] = _bd.get("bounty_progress", 0)
         row["bounty_target"] = _bd.get("bounty_target", 0)
         row["bounty_done"] = _bd.get("bounty_done", false)
+        row["bounties"] = _bn.history_snapshot(id)      # FX-53: hub History card reads h.bounties (last 12, newest first)
     else:
         row["bounty_total"] = 0
         row["bounty_active"] = ""
@@ -1299,6 +1300,7 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["bounty_progress"] = 0
         row["bounty_target"] = 0
         row["bounty_done"] = false
+        row["bounties"] = []
     # S284 (additive): rally stats for the hub Rally panel.
     var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
     if _rl and _rl.has_method("hero_snapshot"):

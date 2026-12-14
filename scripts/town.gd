@@ -743,6 +743,10 @@ func _ready() -> void:
     _shadow_life.name = "ShadowLife"
     add_child(_shadow_life)
     _shadow_life.call_deferred("setup", self)
+    var _bet_life: Node = load("res://scripts/bet_life.gd").new()      # FX-23: town adventurers wager on live rounds
+    _bet_life.name = "BetLife"
+    add_child(_bet_life)
+    _bet_life.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -771,6 +775,8 @@ func _ready() -> void:
         call_deferred("_selftest_errand")
     if OS.get_environment("JESTS_SELFTEST").contains("shadow"):
         call_deferred("_selftest_shadow")
+    if OS.get_environment("JESTS_SELFTEST").contains("bets"):
+        call_deferred("_selftest_bets")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -10001,3 +10007,21 @@ func _selftest_shadow() -> void:
         h["contract_at"] = float(h.get("contract_at", 0.0)) - shadow_board.DURATION)
     get_tree().create_timer(18.0, true, false, true).timeout.connect(func() -> void:
         print("[SELFTEST] shadow claim -> ", shadow_board.claim("3001")))
+
+
+## FX-23 verification: a real viewer bets on a round; the first round is settled, the second left to time out
+func _selftest_bets() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        chat_line("4001", "BetTester", "!enlist knight")
+        (roster.get_hero("4001") as Dictionary)["gold"] = 300)
+    get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] bets open -> ", bets.open_round("Selftest: will the tester win?", ["yes", "no"])))
+    get_tree().create_timer(20.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] bets place -> ", bets.place_bet("4001", "yes", 50)))
+    get_tree().create_timer(110.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] bets resolve -> ", bets.resolve("yes").get("winner", "none"))
+        print("[SELFTEST] tester gold ", (roster.get_hero("4001") as Dictionary).get("gold", -1)))
+    get_tree().create_timer(160.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] bets open2 -> ", bets.open_round("Selftest: a round left to expire", ["yes", "no"])))
+    get_tree().create_timer(175.0, true, false, true).timeout.connect(func() -> void:
+        print("[SELFTEST] bets place2 -> ", bets.place_bet("4001", "no", 40)))

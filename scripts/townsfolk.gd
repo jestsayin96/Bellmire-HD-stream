@@ -613,11 +613,27 @@ func _voice(delta: float) -> void:
 	voices[k] = int(voices.get(k, 0)) + 1
 	Sfx.at(k, global_position + Vector3(0, 1.6 * size_k, 0), -9.0)
 
+var _blk_n := 0
+var _blk_last_ms := 0
+var _slot_i := 0
+var _slot_t := 0.0
 func _follow(delta: float) -> void:
 	if not is_instance_valid(leader):
 		return
-	var side: Vector3 = leader.global_transform.basis.x * 1.3
-	var tgt: Vector3 = leader.global_position + side - leader.global_transform.basis.z * 0.4
+	# FX-19 A: every follower used to aim at the SAME point beside the leader, so a party walked as a
+	# stack. Each follower gets its own slot: 0.6 m further back per slot, lateral +/-0.3 m alternating.
+	_slot_t -= delta
+	if _slot_t <= 0.0 or _slot_i < 1:
+		_slot_t = 1.0
+		var _mine: Array = []
+		for _c in town.get_children():
+			if _c is Townsfolk and (_c as Townsfolk).leader == leader:
+				_mine.append(_c.get_instance_id())
+		_mine.sort()
+		_slot_i = maxi(1, _mine.find(get_instance_id()) + 1)
+	var _back := 0.6 * float(_slot_i)
+	var _lat := 0.3 if (_slot_i % 2 == 1) else -0.3
+	var tgt: Vector3 = leader.global_position + leader.global_transform.basis.x * _lat + leader.global_transform.basis.z * _back
 	var to := tgt - global_position
 	to.y = 0.0
 	if to.length() > 0.35:
@@ -817,7 +833,7 @@ func _maybe_errand() -> bool:
 	# FX-15 C / FX-17 #13: not everyone converges on the one spot. Each body draws from a pool that
 	# depends on its trade; a body that draws "stay" keeps to its own yard this round (errand done).
 	var pool: Array = ["market", "tavern", "stay"] if role in ["farmer", "lumberjack", "miner", "peasant"] else ["market", "tavern", "stay", "stay"]
-	var picked: String = dest_key if randf() < 0.55 else String(pool[randi() % pool.size()])
+	var picked: String = String(pool[randi() % pool.size()])     # FX-19 E: pure pool draw - the old 55% "keep the scheduled stop" bias made fletchers 89% tavern
 	if picked == "stay":
 		if dest_key == "market":
 			_mkt_done = true
@@ -825,11 +841,11 @@ func _maybe_errand() -> bool:
 			_tav_done = true
 		if _routine_logged < 60:
 			_routine_logged += 1
-			print("[ROUTINE] picked=stay role=%s pool=%s" % [role, ",".join(PackedStringArray(pool))])
+			print("[ROUTINE] picked=stay role=%s pool=%s sched=%s" % [role, ",".join(PackedStringArray(pool)), dest_key])
 		return false
 	if _routine_logged < 60:
 		_routine_logged += 1
-		print("[ROUTINE] picked=%s role=%s pool=%s" % [dest_key, role, ",".join(PackedStringArray(pool))])
+		print("[ROUTINE] picked=%s role=%s pool=%s sched=%s" % [picked, role, ",".join(PackedStringArray(pool)), dest_key])
 	var centre: Vector3
 	if dest_key == "market":
 		var mk = town.get("_market_pos")
@@ -2240,8 +2256,24 @@ func _soft_separation_pass() -> void:
 						break
 		if newp.distance_to(my_pos) < 0.01:
 			_SEP_PUSHES_BLOCKED += 1          # every direction was solid
+			# FX-19 C: "n" above is a GLOBAL counter (every body shares it), so n=200 never meant one stuck NPC.
+			# Count per body; a body blocked 50 times inside a 12 s window abandons its route and picks again.
+			var _nowms := Time.get_ticks_msec()
+			if _nowms - _blk_last_ms > 12000:
+				_blk_n = 0
+			_blk_last_ms = _nowms
+			_blk_n += 1
+			if _blk_n >= 50:
+				var _tgt: Vector3 = _route[_route.size() - 1] if not _route.is_empty() else Vector3.INF
+				print("[PATH-ABANDON] npc=", name, " target=", _tgt, " reason=unreachable blocked=", _blk_n, " role=", role)
+				_route.clear()
+				_enter_at = Vector3.ZERO
+				_blk_n = 0
+				_wait = randf_range(2.0, 5.0)
+				_best_d = INF
+				_prog_t = 0.0
 			if _SEP_PUSHES_BLOCKED <= 5 or _SEP_PUSHES_BLOCKED % 200 == 0:
-				print("[COLLISION-BLOCKED] ", name, " sep=soft reason=keep_walkable n=", _SEP_PUSHES_BLOCKED)
+				print("[COLLISION-BLOCKED] ", name, " sep=soft reason=keep_walkable total=", _SEP_PUSHES_BLOCKED, " this_body=", _blk_n)
 			continue
 		_SEP_PUSHES_APPLIED += 1
 		global_position = newp

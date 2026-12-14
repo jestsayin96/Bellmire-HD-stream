@@ -72,7 +72,7 @@ const REWARDS := {
     # FX-17 #10: the viewer pays channel points to get a fallen hero's dropped bag back. The viewer types
     # the bag id or the hero's name; no match (or not theirs / expired) = settled false = refunded.
     "reclaim": {"title": "Bellmire: Reclaim My Hero's Bag", "cost": 500, "action": "reclaim",
-        "prompt": "Type the bag id (or your fallen hero's name). Your dropped gear comes straight back to your hero.",
+        "prompt": "Type your fallen hero's name (or bag ID). Your dropped gear comes straight back to your hero.",
         "background_color": "#C9A227", "user_input": true},
     # T5: the viewer's roll - a d20 for the town, resolved in the game (see viewer_roll)
     "roll": {"title": "Roll for Bellmire", "cost": 750, "action": "roll",
@@ -976,7 +976,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 var _rq := String(e.get("user_input", "")).strip_edges() if e.get("user_input") != null else ""
                 var _got := _reclaim_for(uid, _rq)
                 if _got.is_empty():
-                    _feed_line("%s tries to reclaim a loot bag, but none matches. Points returned." % who)
+                    _feed_line("%s tries to reclaim a fallen hero's bag, but none matches. Points returned." % who)
                     if login != "":
                         _on_twitch_reply(login, "no dropped bag of yours matches '%s' (or it has expired). Your points were returned." % _rq.substr(0, 40))
                     _settle(String(e.get("id", "")), rid, false)

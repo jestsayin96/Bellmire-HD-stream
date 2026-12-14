@@ -81,6 +81,7 @@ var key_file := KEY_FILE            # tests point this elsewhere
 var enabled := false
 var url := ""
 var _key := ""
+var _hb_bytes := 0
 var _commands: Dictionary = {}
 var _t := FIRST
 var _busy := false
@@ -1391,10 +1392,16 @@ func _on_done(result: int, code: int, _headers: PackedStringArray, body: PackedB
         last_note = "ok"
         if sent == 1:
             print("SNAPSHOT: first publish ok (%d, %d bytes)" % [code, last_bytes])
+        elif sent % 10 == 0:                        # FX-19 J: a heartbeat every 10th publish, with the size delta
+            print("SNAPSHOT: publish #%d ok (%d, %d bytes, delta %+d)" % [sent, code, last_bytes, last_bytes - _hb_bytes])
+            _hb_bytes = last_bytes
+        if sent == 1:
+            _hb_bytes = last_bytes
     else:
         failed += 1
         var txt := body.get_string_from_utf8().left(300)
         last_note = "result %d code %d %s" % [result, code, txt]
+        print("SNAPSHOT: publish #%d FAILED (%d, %s)" % [sent + failed, code, txt.left(80)])   # FX-19 J: every failure is logged
         if code == 403 and txt.findn("browser") >= 0:
             _note("403b", "SNAPSHOT: 403 'secret key in browser' - the User-Agent is browser-like; it must stay " + USER_AGENT)
         else:

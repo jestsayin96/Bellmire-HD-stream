@@ -190,6 +190,28 @@ static func _is_garment_name(nm: String) -> bool:
             return true
     return false
 
+static var _tunic_sh: Shader = null
+static func _tunic_shader() -> Shader:
+    if _tunic_sh == null:
+        _tunic_sh = Shader.new()
+        _tunic_sh.code = """shader_type spatial;
+uniform vec3 top;
+uniform vec3 bottom;
+uniform vec3 belt;
+uniform float y0;
+uniform float hh;
+varying float ny;
+void vertex() { ny = (VERTEX.y - y0) / hh; }
+void fragment() {
+    vec3 c = top;
+    if (ny < 0.46) { c = bottom; }
+    if (ny > 0.42 && ny < 0.50) { c = belt; }
+    if (ny > 0.93) { c = top * 0.8; }
+    ALBEDO = c;
+    ROUGHNESS = 0.85;
+}"""
+    return _tunic_sh
+
 static func apply_mayo_fallback(root: Node, kind: String) -> void:
     if root == null:
         return
@@ -430,6 +452,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     # tint instead of the generic building_wall stone colour.
                     # Mesh name matching is case-insensitive via String.to_lower.
                     var _fb_tint := tint
+                    var _tunic_body := false
                     if kind == "building_wall" or kind == "building_roof":
                         var _nm_lo := String((n as MeshInstance3D).name).to_lower()
                         if _nm_lo.contains("thatch"):
@@ -448,6 +471,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                                 Color(0.45, 0.32, 0.18), Color(0.50, 0.42, 0.20), Color(0.38, 0.26, 0.40),
                                 Color(0.30, 0.34, 0.36), Color(0.60, 0.36, 0.16)]
                         _fb_tint = _tunics[int(root.get_instance_id()) % _tunics.size()]
+                        _tunic_body = true
                     fb.albedo_color = _fb_tint
                     fb.roughness = 0.75
                     # Walls and roofs get a slight triplanar tile to break up
@@ -457,6 +481,23 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         fb.uv1_triplanar = true
                         fb.uv1_scale = Vector3(0.35, 0.35, 0.35)
                     mi.set_surface_override_material(i, fb)
+                    if _tunic_body and mi.mesh != null:
+                        # FX-19 B: three colour regions on one mesh (tunic / belt / trousers), banded by height
+                        var _bb := mi.mesh.get_aabb()
+                        var _sh := _tunic_shader()
+                        var _sm := ShaderMaterial.new()
+                        _sm.shader = _sh
+                        var _pants := [Color(0.27, 0.20, 0.13), Color(0.24, 0.25, 0.27), Color(0.20, 0.23, 0.16), Color(0.33, 0.27, 0.20)]
+                        var _belts := [Color(0.80, 0.66, 0.30), Color(0.72, 0.72, 0.68), Color(0.55, 0.14, 0.12), Color(0.85, 0.80, 0.62)]
+                        var _hid := int(root.get_instance_id())
+                        _sm.set_shader_parameter("top", Vector3(_fb_tint.r, _fb_tint.g, _fb_tint.b))
+                        var _pc: Color = _pants[(_hid / 7) % _pants.size()]
+                        var _bc: Color = _belts[(_hid / 3) % _belts.size()]
+                        _sm.set_shader_parameter("bottom", Vector3(_pc.r, _pc.g, _pc.b))
+                        _sm.set_shader_parameter("belt", Vector3(_bc.r, _bc.g, _bc.b))
+                        _sm.set_shader_parameter("y0", _bb.position.y)
+                        _sm.set_shader_parameter("hh", maxf(_bb.size.y, 0.01))
+                        mi.set_surface_override_material(i, _sm)
                     var key := String(mi.name) + "|" + kind
                     if not _mayo_logged.has(key):
                         _mayo_logged[key] = true

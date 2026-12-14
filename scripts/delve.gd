@@ -1089,9 +1089,15 @@ func _go_file(m: Dictionary, goal: Vector3, spd: float, delta: float, stop: floa
 				travel.erase(b)
 				_prog.erase(b)
 				return false
-			_go(b, ahead.global_position, minf(spd, spd * (dd / (FILE_GAP * 2.0)) + 0.5), delta, FILE_GAP)
+			# FX-19 A: a staggered snake, not a stack - aim 0.3 m to alternating sides of the one ahead
+			var _dir := (ahead.global_position - b.global_position)
+			_dir.y = 0.0
+			_dir = _dir.normalized() if _dir.length() > 0.01 else Vector3.FORWARD
+			var _aim := ahead.global_position + Vector3(-_dir.z, 0.0, _dir.x) * (0.3 if i % 2 == 1 else -0.3)
+			_go(b, _aim, minf(spd, spd * (dd / (FILE_GAP * 2.0)) + 0.5), delta, FILE_GAP)
 			return false
-	return _go(b, goal, spd, delta, stop)
+	# FX-19 A: the last follower stops further back - the party arrives as a staggered line, not on one tile
+	return _go(b, goal, spd, delta, stop + minf(float(maxi(i, 0)) * 0.7, 3.5))
 
 func _flat(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()

@@ -736,7 +736,7 @@ func _dump_mesh_color() -> void:
 				_hs = " tex_hsv=(%.2f,%.2f,%.2f)" % [cc.h, cc.s, cc.v]
 			print("[MAYO-POST-SHIP] ", selected.name, " mesh=", m3.name, " surf=", i, " has_texture=", tex_s != "null",
 				" albedo_hsv=(%.2f,%.2f,%.2f)" % [_hc.h, _hc.s, _hc.v], _hs,
-				" override=", m3.material_override != null, " is_mat=", mat != null and mat.get_class(), " kind=", selected.get_class())
+				" override=", (m3.material_override != null and not String(m3.name).to_lower().contains("selectring")), (" source=exempt_list" if String(m3.name).to_lower().contains("selectring") else ""), " is_mat=", mat != null and mat.get_class(), " kind=", selected.get_class())
 			n_out += 1
 	_say_local("J: dumped %d surfaces to the console." % n_out)
 

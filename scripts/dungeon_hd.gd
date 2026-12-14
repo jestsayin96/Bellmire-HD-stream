@@ -155,6 +155,12 @@ func _mk(nm: String) -> Node3D:
         n.add_child(l)
     return n
 
+## FX-19 D: the worst single frame while this floor generates (the Coordinator's bar: none over 50 ms)
+var _gen_max_ms := 0.0
+func _process(delta: float) -> void:
+    if not floor_ready and _gen_since > 0:
+        _gen_max_ms = maxf(_gen_max_ms, delta * 1000.0 / maxf(Engine.time_scale, 0.001))
+
 func _ready() -> void:
     # SV-176 e9: ROOT CAUSE of the floor-freeze regression. _ready fired
     # build(floor_no) on add_child, fire-and-forget. build() is a
@@ -248,10 +254,15 @@ func build(n: int) -> void:
     # and _decals were themselves monolithic single-frame functions.
     print("[FLOOR-DEFER] stage=geometry floor=", floor_no)
     floor_ready = false                  # FX-18 A: true only after the last stage; guards crowd settle etc.
+    var _t0 := Time.get_ticks_msec()
     info = await FloorGen.build(self, n, Vector3.ZERO)
+    var _t_geo := Time.get_ticks_msec() - _t0
+    _t0 = Time.get_ticks_msec()
     print("[FLOOR-DEFER] stage=cells floor=", floor_no, " cells=", (info.get("cells", {}) as Dictionary).size())
     await get_tree().process_frame
     await _dress()
+    var _t_dress := Time.get_ticks_msec() - _t0
+    _t0 = Time.get_ticks_msec()
     await get_tree().process_frame
     # SV-176 e11: _people is itself a coroutine (yields between monster
     # packs), so build must await it. Without this await delve resumes
@@ -259,18 +270,24 @@ func build(n: int) -> void:
     # delve is already reading dun.monsters for HP scaling.
     print("[FLOOR-DEFER] stage=creatures floor=", floor_no)
     await _people()
+    var _t_people := Time.get_ticks_msec() - _t0
+    _t0 = Time.get_ticks_msec()
     await get_tree().process_frame
     # SV-211-A: _atmos is now a coroutine that yields between the heavy
     # lord-light + embers block and the flame-embers block, so the
     # Grubmother-floor spike doesn't recur.
     print("[FLOOR-DEFER] stage=emitters floor=", floor_no)
     await _atmos()
+    var _t_atmos := Time.get_ticks_msec() - _t0
+    _t0 = Time.get_ticks_msec()
     await get_tree().process_frame
     # SV-211-A: _decals is now a coroutine that yields every 6 decals
     # (DECAL_CAP = 24 -> 4 yields) so the per-floor regen stall is split
     # across ~5 frames instead of landing in one.
     print("[FLOOR-DEFER] stage=decals floor=", floor_no)
     await _decals()
+    var _t_decals := Time.get_ticks_msec() - _t0
+    _t0 = Time.get_ticks_msec()
     # FX-9 A / FX-17: the mayo hook rides the end of floor generation, so every monster the floor spawned is
     # swept once more after the whole floor stands (late spawns can no longer miss the boot sweep).
     var _swept := 0
@@ -278,7 +295,10 @@ func build(n: int) -> void:
         if _c is Monster and not (_c as Monster).def.is_empty():
             Monster.apply_mayo_fallback(_c, String((_c as Monster).def.get("family", "")))
             _swept += 1
+            if _swept % 2 == 0:
+                await get_tree().process_frame           # FX-19 D: the sweep no longer lands in one frame
     print("[MAYO-SWEEP] stage=done floor=", floor_no, " monsters=", _swept)
+    print("[FLOOR-GEN] floor=", floor_no, " geometry_ms=", _t_geo, " dress_ms=", _t_dress, " people_ms=", _t_people, " atmos_ms=", _t_atmos, " decals_ms=", _t_decals, " sweep_ms=", Time.get_ticks_msec() - _t0, " max_frame_ms=", snappedf(_gen_max_ms, 0.1))
     print("[FLOOR-DEFER] stage=done floor=", floor_no)
     floor_ready = true
     print("[FLOOR-DEFER] stage=ready floor=", floor_no)

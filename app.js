@@ -9509,7 +9509,7 @@ function finderOpen(r) {
       card.append(el("p", "note", ERRAND_TEXT.current_none || "You have no job."));
     }
     // Job board from town snapshot
-    const t = last;
+    const t = last && last.payload;     // FX-21: the board is in the payload, not on the row
     const board = (t && t.errand_board && typeof t.errand_board === "object") ? t.errand_board : null;
     const posted = (board && Array.isArray(board.posted)) ? board.posted : [];
     { const nb = $("nJobs"); if (nb) nb.textContent = posted.length ? posted.length : ""; }
@@ -9536,8 +9536,10 @@ function finderOpen(r) {
           const kindLabel = ERRAND_TEXT[kindKey] || kind;
           li.append(el("span", "errand-kind tag", kindLabel));
         }
-        // Accept button (only if hero has no current errand)
-        if (!curName) {
+        const takenBy = job.taken_by ? clean(String(job.taken_by), 40) : "";
+        if (takenBy) li.append(el("span", "errand-taken note", " \u2014 in progress: " + takenBy));
+        // Accept button (only if hero has no current errand and nobody holds the job)
+        if (!curName && !takenBy) {
           const aBtn = el("button", "chip on errand-take", ERRAND_TEXT.accept || "Take the job"); aBtn.type = "button";
           aBtn.addEventListener("click", () => {
             if (errandQueueAccept && errandQueueAccept(title)) {
@@ -11833,6 +11835,7 @@ function finderOpen(r) {
   session = loadSession();
   paint();
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
+  document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

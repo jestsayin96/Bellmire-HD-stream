@@ -273,6 +273,9 @@ func build_payload() -> Dictionary:
     # FX-26: festival / rally / raid in one list for the hub Events tab (top-level key, like the other town feeds)
     if town and town.get("events_pub") != null and town.events_pub.has_method("snapshot_data"):
         out.merge(town.events_pub.snapshot_data())
+    # FX-39: the Dice Table - stake limits, odds, last throws, who is at the table
+    if town and town.get("dice_table") != null and town.dice_table.has_method("snapshot_data"):
+        out.merge(town.dice_table.snapshot_data())
     # FX-45: how many hub requests are queued on the order desk, so the hub can warn when it backs up
     if town:
         var desk: Node = town.get_node_or_null("HubActions")
@@ -1213,6 +1216,9 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
     # FX-38: per-category spend totals plus "total" (hub reads h.gold_sinks)
     var _gs: Node = town.gold_sinks if town and town.get("gold_sinks") != null else null
     row["gold_sinks"] = _gs.hero_snapshot(id) if _gs and _gs.has_method("hero_snapshot") else {}
+    # FX-39: this hero's dice record and whether they can sit down (hub reads h.dice)
+    var _dt: Node = town.dice_table if town and town.get("dice_table") != null else null
+    row["dice"] = _dt.hero_snapshot(id) if _dt and _dt.has_method("hero_snapshot") else {}
     # S279 (additive): crafting stats for the hub Crafting panel.
     var _cr: Node = town.get_node("Crafting") if town and town.has_node("Crafting") else null
     if _cr:

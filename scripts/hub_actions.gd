@@ -36,7 +36,7 @@ const ARG_MAX := 40
 const USER_AGENT := "BellmireHD/1.0"
 const KINDS := ["enlist", "hero", "wear", "dye", "sell", "buy", "respec", "reroll", "specialize",
     "party_invite", "party_join", "party_leave", "quest_accept", "bank_deposit", "bank_withdraw",
-    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy", "shadow_duel", "shadow_confiscate", "shadow_job", "shadow_status"]
+    "room_rent", "room_store", "room_take", "room_upgrade", "checkin", "errand_accept", "craft", "scout", "bounty", "bounty_check", "bounty_claim", "bounty_abandon", "notify_read", "train", "train_leave", "train_lesson", "train_graduate", "train_skip", "rally_join", "rally_leave", "bet_place", "bet_check", "retreat", "retreat_cancel", "retreat_status", "shop_open", "shop_close", "shop_stock", "shop_unstock", "shop_browse", "shop_buy", "shadow_duel", "shadow_confiscate", "shadow_job", "shadow_status", "dice_throw"]
 ## hub counter word -> chat verb (and whether the item word rides along)
 const COUNTERS := {"forge": ["forge", true], "armoury": ["armoury", false], "armory": ["armoury", false],
     "brew": ["brew", true], "repair": ["repair", false], "oil": ["oil", true]}
@@ -338,6 +338,11 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"shadow": "job"}
         "shadow_status":
             return {"shadow": "status"}
+        "dice_throw":
+            var _dst := int(args.get("stake", 0))      # FX-39: the Dice Table; the table clamps the top end
+            if _dst < 5:
+                return {"refuse": "Stake at least 5 gold."}
+            return {"dice": "throw", "dice_stake": _dst}
     return {"refuse": "The town does not know that request."}
 
 ## One row -> {status, result}, or {} to leave it queued (the viewer's chat cooldown).
@@ -577,6 +582,16 @@ func decide(row: Dictionary) -> Dictionary:
         if sresult == "":
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", sresult)
+    # FX-39: dice table throw - the table decides directly.
+    if tr.has("dice"):
+        var dtab: Node = town.get("dice_table") if town.get("dice_table") != null else null
+        if dtab == null:
+            return _v("refused", "The dice table is not open yet.")
+        var dres: Dictionary = dtab.throw_dice(uid, int(tr.get("dice_stake", 0)))
+        var dsay: String = dtab.say(uid, dres)
+        if dsay == "":
+            return _v("refused", "No hero yet - enlist first.")
+        return _v("done" if bool(dres.get("ok", false)) else "refused", dsay)
     var out := String(town.chat_line(uid, display, String(tr["line"])))
     if out.strip_edges() == "":
         return {}

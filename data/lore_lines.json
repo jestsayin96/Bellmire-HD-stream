@@ -28203,6 +28203,23 @@
   "_note_c390": "C-390: scout_regions sent_alt3 and back_alt3, 3 lines each for all 8 regions. Plain scout-report voice, same shape as _alt2. READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c391": "C-391: scout_regions sent_alt4 and back_alt4 (3 lines each, all 8 regions) and craft_levels levels_alt3 (10 ranks, same names as levels). Plain voice, same shape as _alt3. READ BY: nothing yet. Dead until wired, on purpose.",
   "_note_c392": "C-392: craft_levels levels_alt4 (10 ranks, same names as levels) and retreat_lines replies_alt (same 10 case keys and tokens as replies). Plain voice. No figures, no floor count stated. READ BY: nothing yet. Dead until wired, on purpose.",
+  "dice_lines": {
+    "_note": "dice_table.gd throw results - added FX-39. Tokens: name d1 d2 total stake payout",
+    "won": [
+      "{name} rolls {d1} and {d2} ({total}) at the dice table and wins {payout}g.",
+      "The dice favor {name}: {d1}+{d2}={total}. {payout}g to the purse.",
+      "{name} walks away {payout}g richer - {d1} and {d2}.",
+      "A {total} for {name}! The dealer slides {payout}g across the barrel-head.",
+      "{name}'s dice come up {d1} and {d2}. The house pays {payout}g and does not enjoy it."
+    ],
+    "lost": [
+      "{name} rolls {d1} and {d2} ({total}) - the house takes {stake}g.",
+      "No luck for {name}: {d1}+{d2}={total}. {stake}g gone.",
+      "{name} throws a {total} and watches {stake}g slide the wrong way.",
+      "The dice are cold to {name}: {d1} and {d2}. {stake}g to the house.",
+      "{d1} and {d2}. {name} stares at the table and {stake}g stays on it."
+    ]
+  },
   "bank_lines": {
     "_note": "bank.gd deposit/withdraw/bankrupt variants — added FX-40",
     "deposit": [

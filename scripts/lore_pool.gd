@@ -48,5 +48,5 @@ static func pick(pool_key: String, variant_key: String, tokens: Dictionary, fall
 
 static func _interpolate(line: String, tokens: Dictionary) -> String:
 	for k in tokens.keys():
-		line = line.replace("{" + String(k) + "}", String(tokens[k]))
+		line = line.replace("{" + str(k) + "}", str(tokens[k]))
 	return line

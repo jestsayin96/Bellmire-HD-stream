@@ -403,6 +403,7 @@ var shadow_board: Node  # Dark Guild contract board (FX-6 E), members only
 var reputation: Node  # Guild standing, Bellmire Guild / Dark Guild (FX-37)
 var gold_sinks: Node  # Per-viewer gold-spend tracker (FX-38)
 var events_pub: Node  # Town Events aggregator for the hub (FX-26)
+var dice_table: Node  # The Dice Table, viewer vs house 2d6 (FX-39)
 var _rs_linked := false
 var heroes := {}             # user_id -> HeroBody
 var feed: Array = []
@@ -769,6 +770,10 @@ func _ready() -> void:
     events_pub.name = "EventsPub"
     add_child(events_pub)
     events_pub.call_deferred("setup", self)
+    dice_table = load("res://scripts/dice_table.gd").new()      # FX-39: the Dice Table (hub action dice_throw)
+    dice_table.name = "DiceTable"
+    add_child(dice_table)
+    dice_table.call_deferred("setup", self)
     raids = Raids.new()
     raids.town = self
     raids.economy = economy
@@ -805,6 +810,8 @@ func _ready() -> void:
         call_deferred("_selftest_repsink")
     if OS.get_environment("JESTS_SELFTEST").contains("events"):
         call_deferred("_selftest_events")
+    if OS.get_environment("JESTS_SELFTEST").contains("dice"):
+        call_deferred("_selftest_dice")
     if OS.get_environment("JESTS_SELFTEST").contains("reclaim"):
         get_tree().create_timer(40.0, true, false, true).timeout.connect(_selftest_reclaim)
     if OS.get_environment("JESTS_SELFTEST").contains("lineup"):
@@ -10091,12 +10098,16 @@ func _link_rep_sinks() -> void:
     if persist:
         reputation.load_all()
         gold_sinks.load_all()
+        if dice_table != null:
+            dice_table.load_all()       # FX-39: the last throws survive a restart
 
 func _save_rep_sinks() -> void:
     if reputation and reputation.has_method("save_all"):
         reputation.save_all()
     if gold_sinks and gold_sinks.has_method("save_all"):
         gold_sinks.save_all()
+    if dice_table and dice_table.has_method("save_all"):
+        dice_table.save_all()       # FX-39
 
 ## FX-37/38 verification (JESTS_SELFTEST=repsink + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): two real viewers drive the real
 ## code paths (smithy, chandler, reroll, a stall sale, an errand, a bounty, a Dark Guild contract) and the totals are printed.
@@ -10147,6 +10158,41 @@ func _selftest_repsink() -> void:
 
 ## FX-26 verification (JESTS_SELFTEST=events + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): a festival, a rally and a raid
 ## are started in turn and the aggregator's list is printed at each stage.
+## FX-39 verification (JESTS_SELFTEST=dice + JESTS_NO_PERSIST=1 + JESTS_NO_TWITCH=1): ten NPC heroes throw at the table,
+## then one viewer throws through the real hub_actions path (dice_throw), plus the refusals.
+func _selftest_dice() -> void:
+    get_tree().create_timer(6.0, true, false, true).timeout.connect(func() -> void:
+        var wins := 0
+        for a in range(1, 7):
+            for b in range(1, 7):
+                if a + b >= dice_table.WIN_AT:
+                    wins += 1
+        print("[SELFTEST] DICE odds: %d of 36 combinations win at %d+ (%.1f%%); a win returns x%d, so the player's expected return is %.3f per gold staked" % [wins, dice_table.WIN_AT, wins * 100.0 / 36.0, dice_table.PAYOUT_MULT, wins * dice_table.PAYOUT_MULT / 36.0])
+        for i in range(1, 11):
+            var uid := str(5300 + i)
+            chat_line(uid, "Patron%d" % i, "!enlist knight")
+            var h: Dictionary = roster.get_hero(uid)
+            h["gold"] = 500
+            var res: Dictionary = dice_table.throw_dice(uid, 10 + i * 5)
+            print("[SELFTEST] DICE npc %s -> %s" % [uid, JSON.stringify(res)])
+        chat_line("5311", "DiceViewer", "!enlist knight")
+        roster.get_hero("5311")["gold"] = 300
+        var desk = load("res://scripts/hub_actions.gd").new()
+        desk.town = self
+        print("[SELFTEST] DICE viewer -> ", JSON.stringify(desk.decide({"id": 1, "twitch_id": "5311", "viewer_login": "DiceViewer", "kind": "dice_throw", "args": {"stake": 20}})))
+        print("[SELFTEST] DICE viewer again at once -> ", JSON.stringify(desk.decide({"id": 2, "twitch_id": "5311", "viewer_login": "DiceViewer", "kind": "dice_throw", "args": {"stake": 20}})))
+        print("[SELFTEST] DICE low stake -> ", JSON.stringify(desk.decide({"id": 3, "twitch_id": "5311", "viewer_login": "DiceViewer", "kind": "dice_throw", "args": {"stake": 2}})))
+        roster.get_hero("5312")
+        chat_line("5312", "Broke", "!enlist knight")
+        roster.get_hero("5312")["gold"] = 6
+        print("[SELFTEST] DICE broke viewer -> ", JSON.stringify(desk.decide({"id": 4, "twitch_id": "5312", "viewer_login": "Broke", "kind": "dice_throw", "args": {"stake": 50}})))
+        print("[SELFTEST] DICE no hero -> ", JSON.stringify(desk.decide({"id": 5, "twitch_id": "9999", "viewer_login": "Nobody", "kind": "dice_throw", "args": {"stake": 20}})))
+        desk.free()
+        var snap: Dictionary = dice_table.snapshot_data()
+        print("[SELFTEST] DICE snapshot -> ", JSON.stringify(snap))
+        print("[SELFTEST] DICE viewer record -> ", JSON.stringify(dice_table.hero_snapshot("5311")))
+        print("[SELFTEST] DICE sinks for the viewer -> ", JSON.stringify(gold_sinks.hero_snapshot("5311"))))
+
 func _selftest_events() -> void:
     get_tree().create_timer(10.0, true, false, true).timeout.connect(func() -> void:
         print("[SELFTEST] festival start -> ", start_festival("market"))

@@ -1318,6 +1318,11 @@ func _party(user_id: String, sub: String, who: String) -> String:
         if uid == "":
             return _pick(NO_NAMED_HERO) % safe_word(who)      # D70.4: their own word, capped
         if sub == "invite":
+            # FIX-PARTY: !party invite <name> auto-creates a party when the inviter has none yet.
+            # Natural flow: a viewer wants to invite someone, they should not have to type !party
+            # first. roster.party_create returns "" and stays silent when they already lead one.
+            if roster.party_of(user_id) == "":
+                roster.party_create(user_id)
             return _with_hub(roster.party_invite(user_id, uid))
         if sub == "join":
             return _with_hub(roster.party_join(user_id, uid))

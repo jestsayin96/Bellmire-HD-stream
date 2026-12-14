@@ -3235,7 +3235,8 @@ function renderCommands(c) {
   const isFallback = !(c && c.commands && Object.keys(c.commands).length);
   const src = isFallback ? FALLBACK_CMDS : c;
   const cs = src.commands;
-  const order = arr(src.order).filter((k) => cs[k]).concat(Object.keys(cs).filter((k) => !arr(src.order).includes(k)));
+  // FIX-HIDDEN: commands with hidden:true (e.g. retired !delve) are kept in commands.json so L14 harvest still works but never listed on the hub.
+  const order = arr(src.order).filter((k) => cs[k] && !cs[k].hidden).concat(Object.keys(cs).filter((k) => !arr(src.order).includes(k) && !cs[k].hidden));
   const box = $("cmdList");
   box.replaceChildren();
   // Intro line

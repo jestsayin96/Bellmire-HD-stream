@@ -230,13 +230,21 @@ func check_town_level(founding := false) -> int:
         town.call("show_level", town_level, founding)
     var feed: Array = town.get("feed")
     if founding:
-        feed.append("%d souls live here." % population())
-        var cf := _crier_for(town_level)
-        if cf != "":
-            feed.append(cf)
+        if town and town.has_method("chronicle_line"):
+            town.chronicle_line("%d souls live here." % population(), "growth")
+            var cf := _crier_for(town_level)
+            if cf != "":
+                town.chronicle_line(cf, "growth")
+            else:
+                town.chronicle_line("Bellmire stands as %s.  (town level %d)" % [town_name, town_level], "growth")
         else:
-            feed.append("Bellmire stands as %s.  (town level %d)" % [town_name, town_level])
-        _tag("growth")
+            feed.append("%d souls live here." % population())
+            var cf := _crier_for(town_level)
+            if cf != "":
+                feed.append(cf)
+            else:
+                feed.append("Bellmire stands as %s.  (town level %d)" % [town_name, town_level])
+            _tag("growth")
     elif want > was:
         # D32: cry the content writer's line for each tier crossed on the way up
         for l in range(was + 1, town_level + 1):
@@ -466,8 +474,11 @@ func _end_of_day() -> void:
     if not take("food", eaten):
         stock["food"] = 0.0
         starving += 1
-        feed.append("Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving])
-        _tag("hunger")
+        if town and town.has_method("chronicle_line"):
+            town.chronicle_line("Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving], "hunger")
+        else:
+            feed.append("Day %d  —  the granary is empty. Hunger bites (%d days)." % [day, starving])
+            _tag("hunger")
     else:
         starving = 0
     for g in GOODS:
@@ -477,14 +488,20 @@ func _end_of_day() -> void:
     treasury += tax - wages
     if treasury < 0:
         treasury = 0
-        feed.append("The coffer is empty — wages go unpaid.")
-        _tag("treasury")
+        if town and town.has_method("chronicle_line"):
+            town.chronicle_line("The coffer is empty — wages go unpaid.", "treasury")
+        else:
+            feed.append("The coffer is empty — wages go unpaid.")
+            _tag("treasury")
     check_town_level()
     _counter_watch()
     var nxt := next_level_at()
     var standing := ("standing %d/%d" % [town_score(), nxt]) if nxt > 0 else ("standing %d, at its height" % town_score())
-    feed.append("Day %d begins  —  %d souls, %d gold, %s (lvl %d, %s)" % [day, pop, treasury, town_name, town_level, standing])
-    _tag("day")
+    if town and town.has_method("chronicle_line"):
+        town.chronicle_line("Day %d begins  —  %d souls, %d gold, %s (lvl %d, %s)" % [day, pop, treasury, town_name, town_level, standing], "day")
+    else:
+        feed.append("Day %d begins  —  %d souls, %d gold, %s (lvl %d, %s)" % [day, pop, treasury, town_name, town_level, standing])
+        _tag("day")
 
 ## --------------------------------------------------- growth and hardship
 ## old town._peril_pass timers: rebuild 22 s (Raids), chief spends 40 s,

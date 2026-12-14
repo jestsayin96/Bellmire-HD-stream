@@ -926,7 +926,11 @@ func _dress() -> void:
 func _people() -> void:
     var spawns: Array = info.get("spawns", [])
     var root: Node3D = info["root"]
-    var count := clampi(3 + floor_no / 2, 3, 9)
+    # FX-21-parallel (Dec 13): old formula `3 + floor_no / 2` capped at 9 gave a
+    # 6-8 hero party only 3-4 mobs on early floors (Mr E observation). New
+    # formula `4 + floor_no` capped at 14 scales encounters to actually test the
+    # party: floor 1 = 5 mobs, floor 5 = 9, floor 10 = 14.
+    var count := clampi(4 + floor_no, 4, 14)
     # Everything here is in the floor's OWN space (FloorGen spawns, cells and
     # entry are all floor-local). Mixing in the root's world offset cancelled
     # out for a floor at x = 0 and threw every monster 700 m away in a side lane.

@@ -3636,7 +3636,11 @@ func _aura_mult() -> float:
 var trap_log := {"spotted": 0, "disarmed": 0, "sprung": 0, "saved": 0, "damage": 0.0}
 
 func trap_dc() -> int:
-	return mini(20, 10 + floor_no / 2)
+	# FX-21-parallel (Dec 13): old formula `10 + floor_no / 2` capped at DC 13 by
+	# floor 6, which let every 8-hero party trivially spot every trap. New formula
+	# ramps DC 12 -> 22 over floors 1-11 so some traps actually trigger on average
+	# rolls, and deep floors become genuinely dangerous to non-rogue heroes.
+	return mini(22, 11 + floor_no)
 
 func _traps_tick() -> void:
 	if dun == null or not dun.info.has("traps"):

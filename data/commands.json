@@ -754,6 +754,12 @@
       "whatfestivals",
       "whatlaws",
       "howtownlevel",
+      "whatriver",
+      "whatinscar",
+      "whatmountain",
+      "whatnewweapons",
+      "whatarmour",
+      "whatresources",
       "whatscar",
       "whatseason",
       "whatsmithy",
@@ -2224,6 +2230,80 @@
           "weapon+racks",
           "where+are+the+weapon+racks",
           "where+do+heroes+train"
+        ]
+      },
+      "whatriver": {
+        "reply": "The river has clownfish, crabs on the shore, and giant turtles in the shallows. A shark and a sea turtle swim at the river mouth. The shark is scenery only and never attacks. See hub > Live > Map and hub > World > Bestiary.",
+        "phrases": [
+          "what+lives+river",
+          "what+lives+in+the+river",
+          "what+is+in+the+river",
+          "what+fish+river",
+          "what+is+a+shark",
+          "are+there+sharks",
+          "shark",
+          "clownfish",
+          "sea+turtle"
+        ]
+      },
+      "whatinscar": {
+        "reply": "The dungeon scar holds centipedes, oozes, giant leeches, hydras and spider broodmothers with their spiderlings, as well as the older delve monsters. They are listed under hub > World > Bestiary.",
+        "phrases": [
+          "what+lives+scar",
+          "what+is+in+the+scar",
+          "what+is+in+the+dungeon",
+          "what+monsters+dungeon",
+          "centipede",
+          "hydra",
+          "broodmother",
+          "giant+leech",
+          "what+is+an+ooze",
+          "what+is+a+hydra"
+        ]
+      },
+      "whatmountain": {
+        "reply": "Golden eagles circle the mountain and mountain goats climb its rock. Neither attacks. The eagle and the owl cannot be hunted. See hub > World > Bestiary.",
+        "phrases": [
+          "what+lives+mountain",
+          "what+lives+on+the+mountain",
+          "what+is+on+the+mountain",
+          "golden+eagle",
+          "mountain+goat",
+          "what+is+an+eagle",
+          "what+is+an+owl",
+          "owl"
+        ]
+      },
+      "whatnewweapons": {
+        "reply": "Dragontooth and scarforged weapons now have new shapes: Moon, Golden, Sun and Orb staffs, Long Sword, Great Sword, Push Dagger, Glaive, Black-and-Gold Axe, Great Axe, Jeweled Warhammer and Warhammer. Item names do not change. See hub > World > Encyclopedia.",
+        "phrases": [
+          "what+are+the+new+weapons",
+          "new+weapons",
+          "what+do+weapons+look+like",
+          "moon+staff",
+          "sun+staff",
+          "great+sword"
+        ]
+      },
+      "whatarmour": {
+        "reply": "Chest plates change with tier: leather, then metal, metal 2, golden and black. Casters keep their robes. See hub > World > Encyclopedia.",
+        "phrases": [
+          "what+are+the+new+armour",
+          "what+armour+looks",
+          "new+armour",
+          "armor+plates",
+          "what+do+armour+look+like"
+        ]
+      },
+      "whatresources": {
+        "reply": "Resources include copper bars, iron bars, silver, gold and iron nuggets, stone chunks, wood logs, wood planks and pallets. They show at the sawmill, the mine and the market stalls, and in hub > My Hero > Satchel and World > Encyclopedia.",
+        "phrases": [
+          "what+resources",
+          "what+are+nuggets",
+          "what+are+planks",
+          "resource+names",
+          "what+is+a+pallet",
+          "copper+bars"
         ]
       },
       "whatwolves": {

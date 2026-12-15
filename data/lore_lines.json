@@ -28978,6 +28978,57 @@
       ],
       "unicorn": [
         "The unicorn is said to drink at the Greenwood pools. It cannot be hunted."
+      ],
+      "eagle": [
+        "The golden eagle rides the wind over the mountain. It is not huntable and never attacks."
+      ],
+      "goat": [
+        "Mountain goats pick their way along the high rock. They are harmless and keep to the heights."
+      ],
+      "hen": [
+        "Hens scratch about the steadings and the town yards. They are harmless and everyone's breakfast, eventually."
+      ],
+      "turtle": [
+        "The giant turtle sits in the shallows and the reeds. It is slow, peaceful and very old."
+      ],
+      "cat": [
+        "Cats keep the town's granaries and prowl its alleys. They answer to no one."
+      ],
+      "fox_kit": [
+        "Fox kits tumble about near their dens in the woods. They are shy and harmless."
+      ],
+      "owl": [
+        "The owl hunts the woods after dark. It is not huntable and never attacks."
+      ],
+      "crab": [
+        "Crabs scuttle along the river shore. They are harmless scenery."
+      ],
+      "clownfish": [
+        "Clownfish flash orange in the river shallows. They are scenery only."
+      ],
+      "seaturtle": [
+        "A sea turtle drifts in the river mouth, where the water runs wide toward the sea. Scenery only."
+      ],
+      "shark": [
+        "A shark cruises the river mouth. It is scenery only: it never attacks anyone."
+      ]
+    },
+    "monster_lore": {
+      "_note": "Dungeon monsters, one line each (new, CC0 models).",
+      "centipede": [
+        "The centipede is a long, many-legged biter of the upper dungeon floors. It is fast and hits what it reaches."
+      ],
+      "ooze": [
+        "The ooze is a slow green mass that swallows what it touches. It turns up in the damp middle floors."
+      ],
+      "hydra": [
+        "The hydra has several heads and grows back what is cut. It is met in the deeper flooded floors."
+      ],
+      "broodmother": [
+        "The broodmother is a great spider that fills a floor with spiderlings. Kill her and the swarm thins."
+      ],
+      "leech": [
+        "The giant leech clings and drains. It lives in the wet floors where the water stands."
       ]
     }
 }

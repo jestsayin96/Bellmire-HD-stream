@@ -1,0 +1,65 @@
+{
+  "_note": "Proposals from the Fixer Upper (data lane). Game lane wires stats; nothing here changes monsters.json. Floors are suggestions on the 1-99 ladder.",
+  "monsters": [
+    {
+      "id": "centipede",
+      "name": "Centipede",
+      "family": "vermin",
+      "floors": [
+        3,
+        15
+      ],
+      "ability": "Fast skittering strikes that poison the front hero for a few turns."
+    },
+    {
+      "id": "ooze",
+      "name": "Ooze",
+      "family": "slime",
+      "floors": [
+        8,
+        25
+      ],
+      "ability": "Splits into two smaller oozes when struck by a blade; fire and spells do not split it."
+    },
+    {
+      "id": "leech",
+      "name": "Giant Leech",
+      "family": "vermin",
+      "floors": [
+        10,
+        30
+      ],
+      "ability": "Clings to one hero and drains health each turn until it is killed."
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "family": "beast",
+      "floors": [
+        25,
+        60
+      ],
+      "ability": "Regrows a head each round; killing the heads in one round stops the regrowth."
+    },
+    {
+      "id": "broodmother",
+      "name": "Broodmother",
+      "family": "spider",
+      "floors": [
+        20,
+        50
+      ],
+      "ability": "Calls spiderlings every few rounds; the swarm ends when she falls."
+    },
+    {
+      "id": "spiderling",
+      "name": "Spiderling",
+      "family": "spider",
+      "floors": [
+        20,
+        50
+      ],
+      "ability": "Weak, fast, appears only with a broodmother."
+    }
+  ]
+}

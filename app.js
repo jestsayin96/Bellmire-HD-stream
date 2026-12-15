@@ -2259,7 +2259,9 @@ const WORLD_SITES = [
   { kind: "camp", name: "Bandit camp 3", x: 272, z: -125, note: "far north-east; raids march from here" },
   { kind: "camp", name: "Bandit camp 4", x: 240, z: 175, note: "far south-east; raids march from here" },
   { kind: "mire", name: "The Mire", x: -235, z: 205, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
-  { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" }
+  { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" },
+  { kind: "dungeon", name: "The Scar (dungeon)", x: 25, z: -297, note: "the dungeon mouth, at the foot of the mountain" },
+  { kind: "ruin", name: "Old Footing ruin", x: -96, z: -198, note: "shadow hounds haunt it" }
 ];
 function worldSites(t) {
   const out = WORLD_SITES.map((s) => Object.assign({}, s));
@@ -2326,6 +2328,14 @@ function renderMap(t, pl) {
     const ul = el("ul", "map-sites-list");
     sites.forEach((st) => { ul.append(el("li", "", st.name + " (" + st.x + ", " + st.z + ") - " + st.note)); });
     sec.append(ul);
+    sec.append(el("h3", "room-h", "Wild animals outside the walls"));
+    const wl = el("ul", "map-sites-list");
+    [
+      "Hostile (they hunt heroes, and pay gold and xp when beaten): wolf packs and dire wolves and bears in the woods, bog boars and bog brutes in the Mire, shadow hounds at the Old Footing ruin.",
+      "Shy: deer, stags and foxes.",
+      "Strange: a unicorn in the Greenwood, a spirit stag in the Eastwood."
+    ].forEach((x) => wl.append(el("li", "", x)));
+    sec.append(wl);
     box.append(sec);
   } catch (e) { /* never break the map */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;

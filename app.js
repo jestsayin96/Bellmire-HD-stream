@@ -511,7 +511,7 @@ function render(p) {
   renderBands(p.parties != null ? p.parties : p.bands);
   renderChronicle(p.chronicle, { auto: true });
   try { renderState(t, p); } catch (e) { /* the new tab must never break the rest of the page */ }
-  try { renderMap(t); } catch (e) { /* the Map tab must never break the rest of the page */ }
+  try { renderMap(t, p); } catch (e) { /* the Map tab must never break the rest of the page */ }
   renderRoll(arr(p.guild_roll));
   renderFallen(arr(p.fallen));
   try { renderBags(p.bags); } catch (e) { /* the bag map must never break the rest of the page */ }
@@ -2277,11 +2277,11 @@ function renderLiveMap(box, t) {
   fig.append(wrap, el("p", "note quiet", "Live: gold pins are places, white dots are heroes, updated with the town."));
   box.append(fig);
 }
-function renderMap(t) {
+function renderMap(t, pl) {
   const box = $("mapBody");
   if (!box) return;
   box.replaceChildren();
-  try { renderLiveMap(box, t); } catch (e) { /* the old picture below still shows */ }
+  try { renderLiveMap(box, pl || {}); } catch (e) { /* the old picture below still shows */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;
   const lvl = t && t.level != null ? +t.level : NaN;
   const ti = mapTierIndex(lvl);

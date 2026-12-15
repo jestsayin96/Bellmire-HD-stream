@@ -651,6 +651,7 @@
       "wherebandits",
       "whatmining",
       "whereforest",
+      "wheredungeon",
       "whererange",
       "wheremire",
       "wherewalls",
@@ -2112,7 +2113,7 @@
         ]
       },
       "whatwolves": {
-        "reply": "Wolves and a bear live in the Ashwood, and deer graze by the Old Footing. Watch the board for hunting jobs: a wolf cull, a bear pelt, a deer hunt.",
+        "reply": "Wolf packs, dire wolves and bears prowl the woods, bog boars and bog brutes live in the Mire, and shadow hounds haunt the Old Footing ruin. They hunt heroes and pay gold and xp when beaten. Deer, stags and foxes are shy.",
         "phrases": [
           "what+are+the+wolves",
           "what+are+wolves",
@@ -2531,6 +2532,12 @@
           "where+is+the+forge",
           "where+is+the+workshop",
           "where+is+the+windmill"
+        ]
+      },
+      "wheredungeon": {
+        "reply": "The dungeon scar is far north of the town, at the foot of the mountain. Heroes go down it with !delve. Strays sometimes crawl out and the gate guards cut them down.",
+        "phrases": [
+          "where+is+the+dungeon","where+is+the+scar","where+is+dungeon","where+is+the+delve","where+is+the+mouth","where+do+i+delve","where+is+the+mountain"
         ]
       },
       "whereinn": {

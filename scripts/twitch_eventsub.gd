@@ -1196,7 +1196,32 @@ func handle_event(kind: String, e: Dictionary) -> void:
 ## hero so viewers watch what they paid for (the points pane then rests on them).
 func _do_reward(uid: String, want: Dictionary, title: String, login: String = "") -> void:
     match String(want.get("action", "spotlight")):
-        "delve":
+        "delve", "join":
+            # FIX-PARTYDELVE (Dec 14): ONLY the party leader's redeem takes the whole party down;
+            # it counts for every member. A member's own redeem is just their own delve.
+            var _pr = town.get("roster") if town else null
+            if _pr != null and _pr.has_method("party_members") and _pr.has_method("party_of") \
+                    and String(_pr.call("party_of", uid)) == uid:
+                var _mem: Array = _pr.call("party_members", uid)
+                if _mem.size() > 1 and town.has_method("_on_delve"):
+                    var _sent := 0
+                    for m in _mem:
+                        var mid := String(m)
+                        if _pr.has_method("is_alive") and not bool(_pr.call("is_alive", mid)):
+                            continue
+                        town.call("_on_delve", mid)
+                        _sent += 1
+                    _spot(uid, "points", 15.0, "sent the whole party delving")
+                    if login != "":
+                        _on_twitch_reply(login, "your party of %d musters for the scar - leader's call counts for everyone." % _sent)
+                    return
+            if String(want.get("action", "")) == "join":
+                if town and town.has_method("_on_delve"):
+                    town.call("_on_delve", uid)
+                _spot(uid, "points", 15.0, "joined the delve party")
+                if login != "":
+                    _on_twitch_reply(login, "your hero joins the delve party.")
+                return
             # SV-180-F-B: 'delve' now routes to town._on_solo (hero goes alone);
             # 'join' keeps calling town._on_delve (joins the open party muster).
             # _on_solo returns "" on success or the one-line reason it cannot;
@@ -1210,12 +1235,6 @@ func _do_reward(uid: String, want: Dictionary, title: String, login: String = ""
                     _on_twitch_reply(login, solo_why)
                 else:
                     _on_twitch_reply(login, "your hero sets out alone into the scar.")
-        "join":
-            if town and town.has_method("_on_delve"):
-                town.call("_on_delve", uid)
-            _spot(uid, "points", 15.0, "joined the delve party")
-            if login != "":
-                _on_twitch_reply(login, "your hero joins the delve party.")
         "fish":
             if town and town.has_method("_on_fish"):
                 town.call("_on_fish", uid)

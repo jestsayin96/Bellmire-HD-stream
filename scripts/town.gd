@@ -2820,9 +2820,11 @@ func _bake_nav() -> void:
     var band: Array = []
     var x := -extent
     while x < extent:
-        var x2 := x + 3.0
-        # the bridge and (D12) the ford stay open
-        if absf(x) > 6.0 and absf(x2) > 6.0 and absf((x + x2) * 0.5 - FORD_X) > 3.0:
+        # v3: 1 m pieces so the opening is exactly the bridge deck (+-3.2 m) - the old 3 m pieces left 9 m open, and
+        # heroes waded in the water beside the bridge. The ford (D12) stays open too.
+        var x2 := x + 1.0
+        var mid := (x + x2) * 0.5
+        if absf(mid) > 3.1 and absf(mid - FORD_X) > 3.0:
             band.append([Vector3(x, 0, river_z_fast(x)), Vector3(x2, 0, river_z_fast(x2)), RIVER_W + 0.5])
         x = x2
     nav = TownNav.new()

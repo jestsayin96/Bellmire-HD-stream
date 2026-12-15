@@ -2270,9 +2270,11 @@ func _soft_separation_pass() -> void:
 	# `people` on town is the authoritative list of Townsfolk (incl. HeroBody).
 	# Fetching the group each tick would be free, but town.get("people")
 	# pointer is already walked in off_wagons - mirror that.
-	var people_arr: Array = town.get("people") if town.has_method("get") else []
-	if typeof(people_arr) != TYPE_ARRAY or people_arr.is_empty():
+	# a hero below ground has the Delve node as `town`, which keeps no `people` list: read it untyped and bail
+	var _pa = town.get("people")
+	if typeof(_pa) != TYPE_ARRAY or (_pa as Array).is_empty():
 		return
+	var people_arr: Array = _pa
 	var my_pos := global_position
 	var moved_any := false
 	for other_any in people_arr:

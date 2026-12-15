@@ -273,8 +273,10 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
         "starter_claim":
             return {"kit": "claim"}
         "room_rent":
-            var rt := clean(args.get("tier", ""))
-            return {"inn": "rent", "tier": rt} if rt != "" else {"refuse": "Name the room tier (bunk, room, suite or loft)."}
+            var rt := clean(args.get("tier", "")).to_lower()
+            if rt == "":
+                rt = "bunk"      # a bare "rent a room" takes the cheapest bed
+            return {"inn": "rent", "tier": rt}
         "room_store":
             var ri := clean(args.get("item", ""))
             var ra := int(args.get("amount", 1))   # FIX-ROOMTIER: hub sends no amount -> 1

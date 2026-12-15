@@ -7659,6 +7659,8 @@ function finderOpen(r) {
     { kind: "craft",        group: actGroup("Craft"),    label: actLabel("craft", "Craft a piece"), args: [["recipe", "Recipe"]] },      // FX-55
     { kind: "checkin",      group: actGroup("Daily"),   label: actLabel("checkin", "Check in for the day"), args: [] },      // FX-51
     { kind: "retreat_cancel", group: actGroup("Retreat"), label: actLabel("retreat_cancel", "Cancel your retreat"), args: [] },      // FX-35
+    { kind: "shadow_join",  group: actGroup("Shadow"), label: "Join the Shadow Hall", args: [] },
+    { kind: "shadow_leave", group: actGroup("Shadow"), label: "Leave the Shadow Hall", args: [], confirm: true },
     { kind: "shadow_duel",  group: actGroup("Shadow"), label: actLabel("shadow_duel", "Challenge to a duel"), args: [["target", "Who to challenge"]] },      // FX-36
     { kind: "shadow_confiscate", group: actGroup("Shadow"), label: actLabel("shadow_confiscate", "Confiscate from a mark"), args: [["target", "Your mark"]] },      // FX-36
   ];
@@ -10893,6 +10895,7 @@ function finderOpen(r) {
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
     shadowRoot.append(top);
     shadowRoot.append(el("p", "note quiet", "How to join: the Hall only opens to shady hands. Your morality has to drift low enough (see the Name tab), then type !shadow join in chat."));   // FIX-HINT
+    shadowRoot.append(actBtn("Join the Shadow Hall", "shadow-join", "shadow_join", {}));   // FIX-SHADOW-BTN (the game refuses if you are not shady enough)
     var h = myHeroRow();
     var card = el("div", "shadow-card hub-card");
     card.append(el("h3", "room-h", SHADOW_TEXT.title || "The Shadow Hall"));

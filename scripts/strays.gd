@@ -59,7 +59,9 @@ func _process(delta: float) -> void:
     if _live.size() > 0:
         var feed = town.get("feed")
         if feed != null:
-            (feed as Array).append("%s crawl out of the scar and onto the guild road. The gate guards shout the alarm." % ("A creature" if _live.size() == 1 else "Two creatures"))
+            var fb := "%s crawl out of the scar and onto the guild road. The gate guards shout the alarm." % ("A creature" if _live.size() == 1 else "Two creatures")
+            var nm := String(((_live[0]["node"] as Monster).def).get("name", "creature")).to_lower()
+            (feed as Array).append(LorePool.pick("stray_lines", "emerge" if _live.size() == 1 else "spotted", {"name": nm, "place": "the guild road"}, fb))
         print("[STRAYS] ", _live.size(), " out of the scar")
 
 func _guard_near(p: Vector3):
@@ -91,6 +93,6 @@ func _tick_live(delta: float) -> void:
             felled += 1
             var feed = town.get("feed")
             if feed != null:
-                (feed as Array).append("The gate guards cut down a stray %s on the guild road." % String(m.def.get("name", "creature")))
+                (feed as Array).append(LorePool.pick("stray_lines", "slain", {"name": String(m.def.get("name", "creature")).to_lower()}, "The gate guards cut down a stray %s on the guild road." % String(m.def.get("name", "creature"))))
             m.queue_free()
             _live.erase(e)

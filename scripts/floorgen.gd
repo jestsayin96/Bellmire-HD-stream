@@ -1230,7 +1230,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
             _put(root, tile, pos, float(rng.randi() % 4) * 90.0, 1.0, floor_tint)
         if rng.randf() < 0.16 and acc.size() > 0 and tile == main:
             _put(root, String(acc[rng.randi() % acc.size()]),
-                 pos + Vector3(rng.randf_range(-1.1, 1.1), 0.02, rng.randf_range(-1.1, 1.1)),
+                 pos + Vector3(rng.randf_range(-1.1, 1.1), 0.045, rng.randf_range(-1.1, 1.1)),
                  float(rng.randi() % 4) * 90.0, 1.0, floor_tint)
 
     # ---- the biome's own growth, scattered over the floor. This is what
@@ -1663,7 +1663,8 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
         var ak := String(ac[rng.randi() % ac.size()])
         _tag = "floor" if ak.begins_with("floor_") else "prop"
         _grp += 1
-        _put(root, ak, ip)
+        # Mr E 15 Dec: a floor accent dropped at exactly the floor's height z-fought with the tile under it
+        _put(root, ak, ip + (Vector3(0, 0.04, 0) if ak.begins_with("floor_") else Vector3.ZERO))
         # (HD: no furniture clusters dropped in the middle - the party fights there)
 
     # banners near the far end

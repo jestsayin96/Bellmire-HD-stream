@@ -5607,7 +5607,7 @@ function shopCard(g, passing, shopName, myOrder) {
       ev.stopPropagation();
       chosenCounter = String(sel.value || "");
     });
-    foot.append(sel);
+    // v91: the engine routes a buy by item name (B-01), so the five-counter dropdown on every card was noise; "auto" is always used.
     foot.append(orderBtn);
     // SV-177 e10: per-card ack badge. When the viewer's `buy` row for this item exists in
     // p.orders, flash the live status beside Order so they don't need to tab over to Room.
@@ -10344,8 +10344,7 @@ function finderOpen(r) {
     }
     const h = readOnly ? null : myHeroRow();
     const card = el("div", "events-card");
-    card.append(el("h3", "room-h", EVENTS_TEXT.title || "Town Events"));
-    card.append(el("p", "note", EVENTS_TEXT.subtitle || "What is happening in town, and what has passed."));
+    // v91: the panel already has the "Town Events" h2 + eyebrow, so the card does not repeat them
     if (!readOnly && !h) {
       card.append(el("p", "note", EVENTS_TEXT.unpublished || "The town crier has not reported in yet."));
       eventsRoot.append(card);

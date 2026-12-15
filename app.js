@@ -9417,6 +9417,12 @@ function finderOpen(r) {
     // Participant count
     const rallied = town.rally_participants != null ? Number(town.rally_participants) : null; // H143: rally_count → rally_participants
     if (rallied != null) card.append(el("p", "rally-count", (RALLY_TEXT.rallied || "{n} standing in the rally").replace("{n}", String(rallied))));
+    // v92: arena rules (world rework A). rally_arena = {x, z} is optional in the snapshot; tolerate its absence.
+    card.append(el("p", "note rally-arena", RALLY_TEXT.arena_note || "Your hero walks out to the arena and must stand inside it to strike. The rally lasts 20 minutes or until the beast falls."));
+    { const ar = town.rally_arena;
+      if (ar && typeof ar === "object" && isFinite(Number(ar.x)) && isFinite(Number(ar.z))) {
+        card.append(el("p", "note rally-arena-at", (RALLY_TEXT.arena_at || "The arena stands at {x}, {z}.").replace("{x}", String(Math.round(Number(ar.x)))).replace("{z}", String(Math.round(Number(ar.z))))));
+      } }
     // Viewer's own status
     const h = myHeroRow();
     if (h) {

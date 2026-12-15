@@ -8580,13 +8580,16 @@ function finderOpen(r) {
       noCard.append(el("p", "note", INN_TEXT.unpublished || "The inn has not reported in yet."));
       // Offer rent action if desk is open
       if (desk === "open") {
-        const rentBtn = el("button", "chip on", INN_TEXT.no_room || "You have no room yet. Ask the innkeeper for one.");
-        rentBtn.type = "button";
-        rentBtn.addEventListener("click", () => {
-          const a = ACTIONS.find((x) => x.kind === "room_rent");
-          if (a) send(a, {}).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+        // FIX-ROOMTIER: the game needs the tier; the old button sent {} and was refused.
+        [["bunk", 25], ["room", 75], ["suite", 200], ["loft", 500]].forEach(([tn, tc]) => {
+          const rentBtn = el("button", "chip on", "Rent a " + tn + " (" + tc + "g)");
+          rentBtn.type = "button";
+          rentBtn.addEventListener("click", () => {
+            const a = ACTIONS.find((x) => x.kind === "room_rent");
+            if (a) send(a, { tier: tn }).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+          });
+          noCard.append(rentBtn);
         });
-        noCard.append(rentBtn);
       }
       wrap.append(noCard);
       return wrap;
@@ -8597,13 +8600,16 @@ function finderOpen(r) {
       const noCard = el("div", "inn-card");
       noCard.append(el("p", "", INN_TEXT.no_room || "You have no room yet. Ask the innkeeper for one."));
       if (desk === "open") {
-        const rentBtn = el("button", "chip on", actLabel("room_rent", "Rent a room"));
-        rentBtn.type = "button";
-        rentBtn.addEventListener("click", () => {
-          const a = ACTIONS.find((x) => x.kind === "room_rent");
-          if (a) send(a, {}).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+        // FIX-ROOMTIER: the game needs the tier; the old button sent {} and was refused.
+        [["bunk", 25], ["room", 75], ["suite", 200], ["loft", 500]].forEach(([tn, tc]) => {
+          const rentBtn = el("button", "chip on", "Rent a " + tn + " (" + tc + "g)");
+          rentBtn.type = "button";
+          rentBtn.addEventListener("click", () => {
+            const a = ACTIONS.find((x) => x.kind === "room_rent");
+            if (a) send(a, { tier: tn }).then((ok) => { if (ok) say(INN_TEXT.pending || "Sent. The innkeeper will see to it when the game next checks in."); });
+          });
+          noCard.append(rentBtn);
         });
-        noCard.append(rentBtn);
       }
       wrap.append(noCard);
       return wrap;

@@ -255,6 +255,12 @@ func build_payload() -> Dictionary:
         out.merge(_rl.snapshot_data())
     else:
         out["rally_active"] = false
+    # Mr E 15 Dec: the hub's Rally panel reads snapshot.town.rally_* (app.js), not the top level - so a live
+    # rally showed "has not reported in yet" and nobody could join. Mirror the rally keys into the town block too.
+    if out.get("town") is Dictionary:
+        for _rk in ["rally_active", "rally_boss", "rally_hp", "rally_hp_max", "rally_time", "rally_participants", "rally_top", "rally_arena"]:
+            if out.has(_rk):
+                (out["town"] as Dictionary)[_rk] = out[_rk]
     # S285: spectator bets snapshot
     var _bt: Node = town.get_node("Bets") if town and town.has_node("Bets") else null
     if _bt and _bt.has_method("snapshot_data"):

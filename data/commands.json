@@ -13,6 +13,7 @@
     "armour",
     "muster",
     "party",
+    "delve",
     "retreat",
     "fish",
     "forge",
@@ -289,7 +290,7 @@
       ],
       "args": "",
       "cost": "free",
-      "needs_hero": false,
+      "needs_hero": true,
       "short": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
       "what": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
       "example": "!guild"
@@ -384,7 +385,7 @@
       ],
       "args": "",
       "cost": "free",
-      "needs_hero": false,
+      "needs_hero": true,
       "short": "What the counter would pay for what you carry: two fifths of shop cost. On the hub too, under Satchel.",
       "what": "What the counter would pay for what your hero carries. Anything you own and are not wearing is priced at two fifths of its shop cost, per item. Your own Satchel, priced row by row, is on the hub.",
       "example": "!satchel"
@@ -609,8 +610,8 @@
       "needs_hero": true,
       "hidden": true,
       "short": "Delving is a channel-points reward now - spend \"Send my hero delving\" (400 pts).",
-      "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward (400 pts) to send your hero down; ride along with !party once someone else is heading down.",
-      "example": "(channel-points reward)"
+      "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward (400 pts) to send your hero down; ride along with !party once someone else is heading down. Flasks of oil are pooled at the mouth between everyone going down.",
+      "example": "!delve"
     },
     "retreat": {
       "aliases": [

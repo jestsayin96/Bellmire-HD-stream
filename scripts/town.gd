@@ -7361,6 +7361,10 @@ func _apply_l1_population() -> void:
     for v in people.duplicate():
         if not is_instance_valid(v) or v is HeroBody:
             continue
+        # Mr E: E3PO (a guard with no gate post), the crier, Tove and Dunn were trimmed away here at town level 1 -
+        # named people are never part of the level-1 headcount
+        if String(v.notable_title) != "":
+            continue
         var role := String(v.role)
         var drop := false
         if role == "guard":

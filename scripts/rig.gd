@@ -201,6 +201,32 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
         sc = clampf(vn / float(GAIT_MPS[want]), 0.7, 2.6 if want == "Running_A" else 2.0)
     ap.speed_scale = lerpf(ap.speed_scale, sc, minf(delta * 8.0, 1.0))
 
+## Mr E 14 Dec: crate vegetables (carrot tops, apples...) came out pale lavender, no colour.
+## Those prop meshes keep their colour in the vertex colours (material MI_Trim_*_Vertex); make
+## sure the material actually uses them. One shared fixed copy per original material.
+static var _vcol_cache := {}
+static func fix_vcol(root: Node) -> void:
+    if root == null:
+        return
+    var st: Array = [root]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is MeshInstance3D:
+            var mi: MeshInstance3D = c
+            if mi.mesh != null:
+                for i in range(mi.mesh.get_surface_count()):
+                    var m := mi.get_active_material(i)
+                    if m is StandardMaterial3D and String(m.resource_name).contains("Vertex") \
+                            and not (m as StandardMaterial3D).vertex_color_use_as_albedo:
+                        var k := m.get_instance_id()
+                        if not _vcol_cache.has(k):
+                            var d := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
+                            d.vertex_color_use_as_albedo = true
+                            _vcol_cache[k] = d
+                        mi.set_surface_override_material(i, _vcol_cache[k])
+        for g in c.get_children():
+            st.append(g)
+
 ## FX-2: per-request substitutes, tried in order, for clips some rigs (Worker_Male,
 ## Barbarian, ...) don't ship. Falls to the rig's idle only if none exist.
 const SUBSTITUTES := {

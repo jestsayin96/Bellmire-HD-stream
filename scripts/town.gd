@@ -2495,6 +2495,7 @@ func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
     if scale_f != 1.0:
         n.scale = Vector3.ONE * scale_f
     add_child(n)
+    Rig.fix_vcol(n)
     if name.begins_with("Banner"):
         _rest_on_ground(n)
     _solid_of(n)
@@ -4008,6 +4009,7 @@ func _spawn_raw(dir_path: String, nm: String, pos: Vector3, yaw: float, sc: floa
     n.rotation.y = yaw
     n.scale = Vector3.ONE * sc
     add_child(n)
+    Rig.fix_vcol(n)
     if dir_path == MKPROPS:
         _dress(n, "red")
     if solid:
@@ -6563,6 +6565,7 @@ func _yard(nm: String, y: Vector3, side: Vector3, f: Vector3, x: float, z: float
     n.position = Vector3(p.x, height_at(p.x, p.z), p.z)
     n.rotation.y = yaw
     add_child(n)
+    Rig.fix_vcol(n)
     if nm.begins_with("Banner"):
         _rest_on_ground(n)
     if dir == MKPROPS:
@@ -6619,6 +6622,7 @@ func _on_top(nm: String, table: Node3D, dx: float, dz: float, yaw: float = 0.0) 
     n.position = Vector3(p.x, _top(table) - 0.02, p.z)
     n.rotation.y = table.rotation.y + yaw
     add_child(n)
+    Rig.fix_vcol(n)
     _props_made += 1
 
 ## Mr E 14 Dec: the cart stalls had no merchandise. Counter height = the highest wide, flat
@@ -6661,6 +6665,7 @@ func _stock_stall(n: Node3D, seed_v: int) -> void:
         g.position = Vector3(p.x, cy - 0.02, p.z)
         g.rotation.y = n.rotation.y + r.randf_range(-0.4, 0.4)
         add_child(g)
+        Rig.fix_vcol(g)
         _props_made += 1
 
 func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:

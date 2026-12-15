@@ -335,6 +335,7 @@ func _prop(parent: Node3D, dir_path: String, nm: String, pos: Vector3, yaw: floa
     nd.rotation.y = yaw
     nd.scale = Vector3.ONE * sc
     parent.add_child(nd)
+    Rig.fix_vcol(nd)
     if dir_path == MKPROPS:
         town._dress(nd, "red")
     return nd

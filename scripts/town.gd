@@ -496,6 +496,7 @@ var work_plays := 0              # tools/_d29_test.gd (smith + market work sound
 ## D6: Bellmire's named people and their days (scripts/notables.gd)
 var notables: Notables
 var harbinger_node = null
+var strays_node = null
 ## the valley's stock (Economy: a port of the old Sim). Delves bring ore,
 ## stone, salvaged gear and potions home into it.
 var economy: Economy
@@ -7545,6 +7546,11 @@ func _spawn_people() -> void:
     add_child(harbinger)
     harbinger.setup(self)
     harbinger_node = harbinger
+    var strays = load("res://scripts/strays.gd").new()
+    strays.name = "Strays"
+    add_child(strays)
+    strays.setup(self)
+    strays_node = strays
     # plain townsfolk: home -> market and back, so the streets are never empty
     for k in range(14):
         var v := Townsfolk.new()

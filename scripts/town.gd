@@ -7366,6 +7366,8 @@ func _apply_l1_population() -> void:
         # named people are never part of the level-1 headcount
         if String(v.notable_title) != "":
             continue
+        if v.has_meta("scar_guard"):
+            continue
         var role := String(v.role)
         var drop := false
         if role == "guard":
@@ -7897,6 +7899,20 @@ func _spawn_garrison() -> void:
         _put_folk(c, stable + Vector3(float(k) * 1.8 - 2.7, 0.0, 0.0))
         cavalry.append(c)
         garrison.append([c, int(RIDERS_FROM[k])])
+    # 4. the guild post on the road to the scar ("KEEP THE DOOR"): a guard each side of the bar
+    if not _scar_info.is_empty():
+        var sp2: Vector3 = _scar_info["post"]
+        var sf2: Vector3 = _scar_info["fwd"]
+        var sd2 := Vector3(-sf2.z, 0.0, sf2.x)
+        for sgn2 in [-1.0, 1.0]:
+            var sg := _folk("guard", "Knight.glb", Color(0.74, 0.82, 1.00), rng)
+            sg.stay = true
+            sg.gear_role = "gateguard"
+            sg.livery = blue
+            sg.face_yaw = atan2(sf2.x, sf2.z)
+            sg.set_meta("scar_guard", true)
+            _put_folk(sg, sp2 + sd2 * (3.9 * float(sgn2)) + sf2 * 0.8)
+            garrison.append([sg, 1])
     _show_garrison(int(growth.level) if growth != null and int(growth.level) > 0 else 1, true)
 
 ## who of the garrison stands in Bellmire at this level; the rest wait unseen

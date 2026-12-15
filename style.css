@@ -3652,3 +3652,28 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .livemap-pin i{display:block;width:10px;height:10px;margin:0 auto;border-radius:50%;background:#e8b84a;border:2px solid #1b1206}
 .livemap-pin b{display:block;margin-top:2px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;font:600 11px/1.2 system-ui,sans-serif;white-space:nowrap}
 .livemap-dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #000}
+
+/* ===========================================================================
+   Phone layout (Mr. E, 15 Dec: "a mobile version for people who open the hub on their phone").
+   At phone and small-tablet widths the PAGE scrolls like any site instead of three nested scroll
+   regions under a fixed bar; the header sticks, the town stats become one swipeable row, tap
+   targets grow, and nothing is allowed to push the page wider than the screen. Desktop (> 900px),
+   the OBS overlay and Night watch are untouched.
+   =========================================================================== */
+@media (max-width: 900px) {
+  html:not(.overlay):not(.watch), html:not(.overlay):not(.watch) body { height: auto; overflow: visible; overflow-x: hidden; }
+  html:not(.overlay):not(.watch) .app { height: auto; min-height: 100vh; min-height: 100dvh; display: block; }
+  html:not(.overlay):not(.watch) .topbar { position: sticky; top: 0; z-index: 40; }
+  html:not(.overlay):not(.watch) .shell { display: block; }
+  html:not(.overlay):not(.watch) .stagecol { display: block; }
+  html:not(.overlay):not(.watch) .stage-scroll { overflow: visible; padding: 10px 12px 32px; }
+  html:not(.overlay):not(.watch) .stage-top ul#town { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 0 0 6px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  html:not(.overlay):not(.watch) .stage-top ul#town::-webkit-scrollbar { display: none; }
+  html:not(.overlay):not(.watch) .stage-top ul#town > li { flex: none; white-space: nowrap; font-size: .8rem; padding: 4px 10px; }
+  html:not(.overlay):not(.watch) .stage-top nav { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html:not(.overlay):not(.watch) .stage-top nav a, html:not(.overlay):not(.watch) .stage-top nav button { min-height: 40px; }
+  html:not(.overlay):not(.watch) .stage-scroll img, html:not(.overlay):not(.watch) .stage-scroll svg, html:not(.overlay):not(.watch) .stage-scroll canvas { max-width: 100%; height: auto; }
+  html:not(.overlay):not(.watch) .stage-scroll table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  html:not(.overlay):not(.watch) .stage-scroll pre, html:not(.overlay):not(.watch) .stage-scroll code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

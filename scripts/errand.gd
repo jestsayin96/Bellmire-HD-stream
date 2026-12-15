@@ -236,10 +236,81 @@ func accept(user_id: String, errand_id: String) -> String:
 	h["errand_at"] = Time.get_unix_time_from_system()
 	r.changed.emit(user_id)
 	print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [user_id, String(h.get("name", "")), jid, pay])
+	_walk_to_work(user_id, String(job.get("kind", "")))
 	if town:
 		town.chronicle_line(_errand_line("take", {"name": String(h.get("name", "")), "title": String(h["errand"]), "giver": String(h["errand_giver"]), "pay": str(pay)}, "%s takes the \"%s\" errand from %s (pays %dg)." % [String(h.get("name", "")), String(h["errand"]), String(h["errand_giver"]), pay]), "town", [String(h.get("name", ""))])
 	return "Job taken: %s for %s. Pay: %d gold." \
 		% [String(h["errand"]), String(h["errand_giver"]), pay]
+
+# ---------------------------------------------------------------- the work itself
+## Mr E 15 Dec: a mine / wood / camp / hunt job is no longer a timer alone - the hero's body walks to the place
+## (an ore rock, a grove, the nearest bandit camp, the Ashwood edge), works there with the trade's swing, and
+## the usual pay arrives when the timer is up. Display jobs of other kinds are untouched.
+func _work_spot(kind: String, from: Vector3) -> Vector3:
+	var v = town.get("valley") if town else null
+	if v == null:
+		return Vector3.ZERO
+	var best := Vector3.ZERO
+	var bd := 1e9
+	var cands: Array = []
+	match kind:
+		"mine":
+			for o in (v.get("ore") as Array):
+				cands.append(((o as Dictionary)["pos"] as Vector3))
+		"wood":
+			cands = (v.get("groves") as Array).duplicate()
+		"camp":
+			cands = (v.get("camps") as Array).duplicate()
+		"hunt":
+			var sd: Dictionary = v.get("sites")
+			if sd.has("the Ashwood"):
+				cands.append((sd["the Ashwood"] as Dictionary)["pos"])
+		_:
+			return Vector3.ZERO
+	for c in cands:
+		var d := Vector2((c as Vector3).x - from.x, (c as Vector3).z - from.z).length()
+		if d < bd:
+			bd = d
+			best = c
+	return best
+
+func _walk_to_work(user_id: String, kind: String) -> void:
+	if town == null or not (kind in ["mine", "wood", "camp", "hunt"]):
+		return
+	var hs = town.get("heroes")
+	if not (hs is Dictionary) or not (hs as Dictionary).has(user_id):
+		return
+	var b = (hs as Dictionary)[user_id]
+	if not is_instance_valid(b) or String(b.errand) != "":
+		return
+	var spot := _work_spot(kind, (b as Node3D).global_position)
+	if spot == Vector3.ZERO:
+		return
+	# stand a few metres off the rock / camp edge, on the town side
+	var away := Vector3(-spot.x, 0.0, -spot.z).normalized()
+	var dest := spot + away * (3.0 if kind != "camp" else 15.0)
+	dest.y = float(town.call("height_at", dest.x, dest.z))
+	b.go(dest, "errand_" + kind, func() -> void:
+		_work_loop(user_id, kind, spot))
+
+func _work_loop(user_id: String, kind: String, spot: Vector3) -> void:
+	var hs = town.get("heroes") if town else null
+	if not (hs is Dictionary) or not (hs as Dictionary).has(user_id):
+		return
+	var b = (hs as Dictionary)[user_id]
+	var h := _roster().get_hero(user_id) if _roster() else {}
+	if not is_instance_valid(b) or h.is_empty() or String(h.get("errand", "")) == "" or String(h.get("errand_kind", "")) != kind:
+		return                       # the job is done or dropped: the hero is free again
+	var to: Vector3 = spot - (b as Node3D).global_position
+	(b as Node3D).rotation.y = atan2(to.x, to.z)
+	if kind == "hunt":
+		Rig.play(b._anim, "1H_Melee_Attack_Chop")
+	elif kind == "camp":
+		Rig.play(b._anim, "1H_Melee_Attack_Chop")
+	else:
+		Rig.play(b._anim, "2H_Melee_Attack_Chop")
+	town.get_tree().create_timer(3.2).timeout.connect(func() -> void:
+		_work_loop(user_id, kind, spot))
 
 # ---------------------------------------------------------------- completion
 

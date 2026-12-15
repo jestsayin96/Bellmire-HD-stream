@@ -413,9 +413,13 @@ func set_lod(l: int) -> void:
 				else POSE_MODE
 
 ## FX-13 A: every body carries one yellow ground ring ("SelectRing") so any unit can be seen and clicked.
+## G toggles this; a ring made after the toggle (a new monster, a new body) starts in the same state.
+static var rings_visible := true
+
 static func make_ring(radius: float, col: Color) -> MeshInstance3D:
 	var ring := MeshInstance3D.new()
 	ring.name = "SelectRing"
+	ring.visible = rings_visible
 	var tm := TorusMesh.new()
 	tm.inner_radius = radius * 0.8
 	tm.outer_radius = radius

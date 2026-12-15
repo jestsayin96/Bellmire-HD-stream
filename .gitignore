@@ -43,3 +43,6 @@ renders/art/minibosses/_p6sweep/
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# restricted packs (no redistribution): used on this PC only, never committed
+assets/local_only/

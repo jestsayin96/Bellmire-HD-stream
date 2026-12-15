@@ -1973,6 +1973,7 @@ func _build() -> void:
     _build_outworks()
     _build_docks()
     _dress_shops()
+    _dress_local()
     _dress_doors()
     _build_towers()
     _street_furniture()
@@ -7290,6 +7291,107 @@ func _bunching_pass(delta: float) -> void:
         if nn < 99.0:
             sum_nn += nn
     print("[BUNCHING] n=%d avg_nn=%.2f pairs_lt_0.8_outside_gathering=%d %s" % [n, sum_nn / maxf(1.0, float(n)), close, ("worst=" + worst) if worst != "" else ""])
+
+## ---- Dec 15: the bigger prop packs. assets/local_only/ holds the Tavern & Guild MegaPack and the
+## Natan demo packs: their licences forbid redistribution, so that folder is git-ignored and lives on
+## this PC only. Every call here quietly does nothing when a model is missing, so a fresh clone still
+## runs (just barer). KayKit Weapons Bits (CC0) are committed under assets/props/kw/.
+const LOCAL_TAV := "res://assets/local_only/tavern/"
+const LOCAL_DEMO := "res://assets/local_only/demo/"
+const KW := "res://assets/props/kw/"
+
+func _lput(dir: String, nm: String, p: Vector3, yaw: float, sc := 1.5, solid := true) -> Node3D:
+    if not (ResourceLoader.exists(dir + nm + ".glb") or ResourceLoader.exists(dir + nm + ".gltf")):
+        return null
+    return _spawn_raw(dir, nm, Vector3(p.x, height_at(p.x, p.z), p.z), yaw, sc, solid)
+
+## a spot in a shop yard's own frame (x along the street, z toward it)
+func _lyard(kind: String, nm: String, x: float, z: float, yaw_off := 0.0, sc := 1.5, v := "_V1", dir := LOCAL_TAV) -> Node3D:
+    if not _shop_frame.has(kind):
+        return null
+    var fr: Array = _shop_frame[kind]
+    var y: Vector3 = fr[0]
+    var side: Vector3 = fr[1]
+    var f: Vector3 = fr[2]
+    var p := y + side * x + f * z
+    return _lput(dir, nm + v, p, atan2(f.x, f.z) + yaw_off, sc)
+
+func _dress_local() -> void:
+    # the inn's yard: a keg, a hitching post, a cart, logs for the fire, a bench
+    _lyard("tavern", "Giant_Ale_Keg", 3.5, -3.1, 0.3)
+    _lyard("tavern", "Standing_Barrel", 3.8, -1.7)
+    _lyard("tavern", "Firewood_Log_Pile", -3.5, -3.3)
+    _lyard("tavern", "Wooden_Bench", 1.9, 3.0, PI)
+    _lyard("tavern", "Merchant_Hand_Cart", 3.6, 3.0, 0.4)
+    _lyard("tavern", "Horse_Hitching_Post", -1.2, 4.6, PI * 0.5)
+    _lyard("tavern", "Table_Candelabra", -0.6, 0.0, 0.0, 1.2)
+    _lyard("tavern", "Tavern_Hanging_Sign", -3.9, 3.4, 0.0)
+    # smithy and armoury: a display rack and an armour stand each
+    _lyard("blacksmith", "Weapon_Display_Rack", 2.6, 0.8, PI, 1.5, "_V2")
+    _lyard("blacksmith", "Knight_Armor_Stand", 3.4, -1.0, PI, 1.5, "_V2")
+    _lyard("blacksmith", "blacksmith_anvil_01", -3.0, 1.2, 0.5, 1.6, "", LOCAL_DEMO)
+    _lyard("blacksmith", "hammer_and_tongs_01", -3.0, 2.6, 0.2, 1.6, "", LOCAL_DEMO)
+    _lyard("armorer", "Knight_Armor_Stand", 2.6, 0.6, PI, 1.5, "_V2")
+    _lyard("armorer", "Weapon_Display_Rack", 3.0, -1.6, PI, 1.5, "_V2")
+    # the general store and the apothecary
+    _lyard("store", "Flour_Grain_Sacks", -3.4, 1.8)
+    _lyard("store", "Wine_Barrel_Rack", 3.5, -2.0)
+    _lyard("store", "Merchant_Hand_Cart", 3.6, 2.4, 0.3)
+    _lyard("apothecary", "Wooden_Storage_Crate", 3.2, 0.2)
+    _lyard("apothecary", "candle_bottle_stall_01", -3.2, 2.4, 0.0, 1.4, "", LOCAL_DEMO)
+    _dress_plaza_stage()
+    _dress_guild_corner()
+
+## a bard's stage on the square, on the side furthest from the roads, facing the market
+func _dress_plaza_stage() -> void:
+    if _market_pos == Vector3.ZERO:
+        return
+    var best := 0.0
+    var best_a := -1.0
+    for i in range(24):
+        var ang := float(i) * TAU / 24.0
+        var q := _market_pos + Vector3(cos(ang), 0, sin(ang)) * 15.0
+        var rd := road_dist(q)
+        if rd > best:
+            best = rd
+            best_a = ang
+    if best_a < 0.0:
+        return
+    var dir := Vector3(cos(best_a), 0, sin(best_a))
+    var at := _market_pos + dir * 15.0
+    var yaw := atan2(-dir.x, -dir.z)                      # the stage faces the market
+    var tang := Vector3(-dir.z, 0, dir.x)
+    _lput(LOCAL_TAV, "Bard_Wooden_Stage_V1", at, yaw, 1.8)
+    _lput(LOCAL_TAV, "Lute_On_Stand_V1", at + tang * 1.2, yaw, 1.5, false)
+    _lput(LOCAL_TAV, "Tavern_War_Drum_V1", at - tang * 1.4, yaw, 1.5)
+    _lput(LOCAL_TAV, "Dice_Card_Table_V1", at - dir * 6.0 + tang * 5.0, yaw, 1.5)
+    _lput(LOCAL_TAV, "Quest_Notice_Board_V2", _market_pos + dir.rotated(Vector3.UP, 1.1) * 11.0, yaw + 1.1, 1.6)
+    _lput(LOCAL_TAV, "Guild_Banner_Wall_V2", _market_pos + dir.rotated(Vector3.UP, -1.1) * 11.0, yaw - 1.1, 1.6)
+    _lput(LOCAL_DEMO, "armored_knight_statue_01", _market_pos + dir.rotated(Vector3.UP, PI) * 12.0, yaw + PI, 1.8)
+    _lput(LOCAL_DEMO, "crystal_water_fountain_01", _market_pos + dir.rotated(Vector3.UP, PI * 0.5) * 12.0, 0.0, 1.8)
+
+## the guild's corner beside the shooting range: racks, armour, the war-map table, a chest, and
+## CC0 weapons planted blade-up in the sand like a muster ground
+func _dress_guild_corner() -> void:
+    var ge := _gate(1.0)
+    var o := ge + Vector3(14.0, 0, 24.0)
+    var side := Vector3(0, 0, 1)
+    var f := Vector3(1, 0, 0)
+    var yaw := atan2(f.x, f.z)
+    var base := o + side * 13.0 + f * 4.0
+    _lput(LOCAL_TAV, "War_Map_Table_V2", base, yaw + PI * 0.5, 1.6)
+    _lput(LOCAL_TAV, "Weapon_Display_Rack_V2", base + side * 4.0, yaw + PI * 0.5, 1.5)
+    _lput(LOCAL_TAV, "Weapon_Display_Rack_V2", base + side * 4.0 + f * 5.0, yaw + PI * 0.5, 1.5)
+    _lput(LOCAL_TAV, "Knight_Armor_Stand_V2", base - side * 3.0 + f * 1.5, yaw + PI, 1.5)
+    _lput(LOCAL_TAV, "Knight_Armor_Stand_V2", base - side * 3.0 + f * 4.5, yaw + PI, 1.5)
+    _lput(LOCAL_TAV, "Treasure_Chest_Gold_V2", base + side * 1.6 - f * 3.5, yaw, 1.4)
+    _lput(LOCAL_TAV, "Quest_Notice_Board_V2", base - side * 6.5, yaw, 1.6)
+    var planted := ["sword_A", "sword_C", "axe_A", "hammer_A", "spear_A", "halberd", "shield_B", "sword_E"]
+    for i in range(planted.size()):
+        var wp := base + f * (7.0 + float(i) * 1.3) + side * (-1.5 + float(i % 3) * 1.1)
+        var n := _lput(KW, String(planted[i]), wp, float(i) * 0.9, 1.9, false)
+        if n != null:
+            n.rotation.z = (-0.12 if i % 2 == 0 else 0.1)
 
 func _dress_shops() -> void:
     var wood: StandardMaterial3D = (_mat.get("MI_WoodTrim") as StandardMaterial3D).duplicate()

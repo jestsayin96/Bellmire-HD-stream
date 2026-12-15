@@ -498,6 +498,7 @@ var notables: Notables
 var harbinger_node = null
 var strays_node = null
 var chatter_node = null
+var wildlife_node = null
 ## the valley's stock (Economy: a port of the old Sim). Delves bring ore,
 ## stone, salvaged gear and potions home into it.
 var economy: Economy
@@ -7579,6 +7580,11 @@ func _spawn_people() -> void:
     add_child(chatter)
     chatter.setup(self)
     chatter_node = chatter
+    var wild = load("res://scripts/wildlife.gd").new()
+    wild.name = "Wildlife"
+    add_child(wild)
+    wild.setup(self)
+    wildlife_node = wild
     # plain townsfolk: home -> market and back, so the streets are never empty
     for k in range(14):
         var v := Townsfolk.new()

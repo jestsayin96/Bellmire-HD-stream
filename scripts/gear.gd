@@ -361,7 +361,7 @@ static func dress_armour(model_root: Node, tier: int, piece := "") -> void:
     if sk == null:
         return
     for slot in ["eq_boot_l", "eq_boot_r", "eq_pauldron_l", "eq_pauldron_r", "eq_helm",
-                 "eq_bracer_l", "eq_bracer_r", "eq_robe"]:
+                 "eq_bracer_l", "eq_bracer_r", "eq_robe", "eq_plate"]:
         var old := sk.get_node_or_null(NodePath(slot))
         if old:
             old.free()
@@ -393,7 +393,10 @@ static func dress_armour(model_root: Node, tier: int, piece := "") -> void:
     trim_m.albedo_color = (look["col"] as Color).darkened(0.35)
     trim_m.metallic = minf(1.0, float(look["metal"]) + 0.2)
     trim_m.roughness = 0.5
-    if bool(look.get("pauldrons", false)):
+    var plated := false
+    if tier >= 1 and not bool(look.get("robe", false)):
+        plated = _chest_plate(sk, tier)
+    if bool(look.get("pauldrons", false)) and not plated:
         var small := bool(look.get("small_pauldrons", false))
         for s in ["l", "r"]:
             var p := _piece(sk, "upperarm." + s, "eq_pauldron_" + s, m)
@@ -460,6 +463,39 @@ static func dress_armour(model_root: Node, tier: int, piece := "") -> void:
                 _part(hm, _cyl(0.0, 0.10, 0.55, 6), trim_m, Vector3(0, 0.88, -0.10), Vector3(-0.35, 0, 0))
             else:               # D94: a nasal bar and no crest
                 _part(hm, _box(0.10, 0.36, 0.08), trim_m, Vector3(0, 0.0, 0.66))
+
+## Mr E's armour GLBs (CC0 kit, one rigid chest-and-shoulders shell each) worn over the torso, one per tier. Fit MEASURED by
+## tools/_plate_probe.gd against the body mesh, not guessed: PLATE_SCALES / PLATE_POS are in the chest bone's rest-aligned frame.
+const PLATE_PATHS := ["", "res://assets/gear/armour/armor_leather.glb", "res://assets/gear/armour/armor_metal.glb",
+    "res://assets/gear/armour/armor_metal2.glb", "res://assets/gear/armour/armor_golden.glb", "res://assets/gear/armour/armor_black.glb"]
+## per tier: each shell is a different raw size; scaled to ~1.05x the torso width measured on the knight (leather .64 wide at .55 -> .82)
+const PLATE_SCALES := [0.0, 0.82, 0.65, 0.61, 0.61, 0.61]
+const PLATE_POS := Vector3(0, 0, 0)
+static func _chest_plate(sk: Skeleton3D, tier: int) -> bool:
+    var path: String = PLATE_PATHS[clampi(tier, 0, PLATE_PATHS.size() - 1)]
+    if path == "" or sk.find_bone("chest") < 0 or not ResourceLoader.exists(path):
+        return false
+    if not _cache.has(path):
+        _cache[path] = load(path)
+    var ps := _cache[path] as PackedScene
+    if ps == null:
+        _cache.erase(path)
+        return false
+    var att := BoneAttachment3D.new()
+    att.name = "eq_plate"
+    att.bone_name = "chest"
+    sk.add_child(att)
+    var holder := Node3D.new()
+    att.add_child(holder)
+    _align(holder, sk, "chest")
+    var m := ps.instantiate() as Node3D
+    if m == null:
+        att.free()
+        return false
+    m.scale = Vector3.ONE * float(PLATE_SCALES[clampi(tier, 0, PLATE_SCALES.size() - 1)])
+    m.position = PLATE_POS
+    holder.add_child(m)
+    return true
 
 static func _piece(sk: Skeleton3D, bone: String, slot: String, m: Material) -> MeshInstance3D:
     if sk.find_bone(bone) < 0:

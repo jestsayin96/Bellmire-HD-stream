@@ -651,6 +651,9 @@
       "wherebandits",
       "whatmining",
       "whereforest",
+      "whererange",
+      "wheremire",
+      "wherewalls",
       "wh_signin",
       "wh_guildchat",
       "wh_fallen",
@@ -2141,7 +2144,7 @@
         ]
       },
       "whatarena": {
-        "reply": "The arena is a walled ring outside the town where a rally boss is fought. Your hero walks out and has to stand inside it to strike. The beast cannot leave it.",
+        "reply": "The arena is a walled ring in the valley north-east of the town, where a rally boss is fought. Your hero walks out and has to stand inside it to strike. The beast cannot leave it.",
         "phrases": [
           "what+is+the+arena",
           "what+is+arena",
@@ -2153,7 +2156,7 @@
         ]
       },
       "wherebandits": {
-        "reply": "Bandits keep camps out in the valley: tents, fires and a banner. Raids start from the nearest camp. The board may post a bounty to clear one.",
+        "reply": "Four bandit camps sit far out in the valley: far west, far north-west, far north-east and far south-east. Raids march from them. The board may post a bounty to clear one.",
         "phrases": [
           "where+are+the+bandits",
           "where+are+bandits",
@@ -2167,7 +2170,7 @@
         ]
       },
       "whatmining": {
-        "reply": "Miners dig ore from visible nodes at the mine yard and inside the mine floors: copper, iron, silver and gold. Watch the board for mining jobs.",
+        "reply": "Miners dig copper, iron, silver and gold from the Ore Rocks at the mine, out east of the town, and inside the mine floors. Watch hub > Work > Jobs for mining jobs.",
         "phrases": [
           "what+is+mining",
           "how+does+mining+work",
@@ -2180,7 +2183,7 @@
         ]
       },
       "whereforest": {
-        "reply": "The woodcutters work the forest belt just outside the town walls, and the old Ashwood forest lies far south across the river. Watch the board for lumber jobs.",
+        "reply": "Woodcutters work the Greenwood (west), Northwood (north-west) and Eastwood (east), with a south wood far down. The old Ashwood lies south across the river. Watch hub > Work > Jobs for lumber jobs.",
         "phrases": [
           "where+is+the+forest",
           "where+is+forest",
@@ -2300,7 +2303,7 @@
         ]
       },
       "wh_shadow": {
-        "reply": "Hub > Guild > Shadow is the Shadow Guild, and Guild > Hall Business is its extras. Join from the Shadow tab.",
+        "reply": "In the valley, the Shadow Guild quarter lies south across the river. On the hub: Guild > Shadow, and Guild > Hall Business for its extras. Join from the Shadow tab.",
         "phrases": [
           "where+shadow",
           "where+is+the+shadow",
@@ -2481,6 +2484,53 @@
           "where+who+is+online",
           "where+boards",
           "where+is+the+boards"
+        ]
+      },
+      "whererange": {
+        "reply": "The archery range is outside the east gate of the town.",
+        "phrases": [
+          "where+is+the+range",
+          "where+is+the+archery",
+          "where+archery",
+          "where+is+the+archery+range",
+          "what+is+the+range",
+          "where+do+i+shoot"
+        ]
+      },
+      "wheremire": {
+        "reply": "The Mire is a swamp far to the south-west of the town. Bog boars and bog brutes live there, and will-o'-wisps drift over the water. Heroes are hunted there.",
+        "phrases": [
+          "where+is+the+mire",
+          "what+is+the+mire",
+          "where+is+the+swamp",
+          "what+is+the+swamp",
+          "where+swamp",
+          "where+bog",
+          "where+are+the+bog",
+          "what+are+bog+boars",
+          "what+are+wisps",
+          "what+are+will"
+        ]
+      },
+      "wherewalls": {
+        "reply": "Bellmire has four gates: west and east on High Street, north and south on King's Way. The Town Square sits at the centre with the well. The Chief's Hall is north of it, the Chapel east, the Barracks west, the forge south-west.",
+        "phrases": [
+          "where+are+the+gates",
+          "where+is+the+gate",
+          "where+is+the+north+gate",
+          "where+is+the+east+gate",
+          "where+is+the+west+gate",
+          "where+is+the+south+gate",
+          "how+many+gates",
+          "where+is+the+square",
+          "where+is+the+town+square",
+          "where+is+the+well",
+          "where+is+the+hall",
+          "where+is+the+chapel",
+          "where+is+the+barracks",
+          "where+is+the+forge",
+          "where+is+the+workshop",
+          "where+is+the+windmill"
         ]
       },
       "whereinn": {

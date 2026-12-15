@@ -28859,5 +28859,44 @@
         "The ring holds the beast. Do not leave it with the beast awake.",
         "Twenty minutes on the bell. Make them count."
       ]
+    },
+    "world_sites": {
+      "_note": "One-line descriptions of valley sites (world v3). Read by id: LorePool.pick('world_sites', id, ...).",
+      "mire": [
+        "The Mire is a stinking swamp. Bog boars root in it and will-o'-wisps lead the unwary off the path."
+      ],
+      "northwood": [
+        "The Northwood is dark and old. Woodcutters work its edge and leave before dusk."
+      ],
+      "eastwood": [
+        "The Eastwood is quiet. Woodcutters say a pale stag walks it at dawn, and none of them has hit it."
+      ],
+      "greenwood": [
+        "The Greenwood is the town's own timber. Sawyers fell it by the cartload and say a unicorn drinks at its pools."
+      ],
+      "camp1": [
+        "The western camp is the farthest, past the Greenwood. Its banner is black and its fire never goes out."
+      ],
+      "camp2": [
+        "The north-western camp hides among the Northwood trees. Raiders from here come down the old road."
+      ],
+      "camp3": [
+        "The north-eastern camp sits on high ground. Its lookouts see the town's lanterns."
+      ],
+      "camp4": [
+        "The south-eastern camp lies beyond Bramble End. Travellers on the south road avoid it."
+      ],
+      "shadow_quarter": [
+        "The Shadow Guild keeps to the south bank, across the river and out of the watch's sight."
+      ],
+      "arena": [
+        "The arena is a ring of stone in the valley. When a great beast comes, the town sends its heroes out to it."
+      ],
+      "ore_rocks": [
+        "The Ore Rocks lie east of the walls, by the mine: copper, iron, silver and gold, for those who will swing."
+      ],
+      "range": [
+        "The archery range stands outside the east gate. Mind the targets, and mind the archers."
+      ]
     }
 }

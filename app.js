@@ -2247,14 +2247,19 @@ const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
 // v93: sites outside the walls. Page-owned constants (metres, x and z on the ground plane), never snapshot text.
 // The arena position is replaced by snapshot town.rally_arena while a rally is active.
 const WORLD_SITES = [
-  { kind: "arena", name: "The Arena", x: 70, z: -160, note: "walled ring where a rally boss is fought" },
-  { kind: "ore", name: "The Ore Rocks", x: 75, z: -182, note: "copper, iron, silver and gold rocks by the mine" },
-  { kind: "forest", name: "Greenwood west", x: -224, z: 78, note: "woodcutters' grove" },
-  { kind: "forest", name: "Greenwood east", x: 220, z: 75, note: "woodcutters' grove" },
-  { kind: "forest", name: "Greenwood north-east", x: 168, z: -178, note: "woodcutters' grove" },
-  { kind: "camp", name: "Bandit camp 1", x: -236, z: -62, note: "raids march from here" },
-  { kind: "camp", name: "Bandit camp 2", x: -150, z: -222, note: "raids march from here" },
-  { kind: "camp", name: "Bandit camp 3", x: 232, z: -128, note: "raids march from here" }
+  { kind: "arena", name: "The Arena", x: 88, z: -158, note: "walled ring outside the north side where a rally boss is fought" },
+  { kind: "ore", name: "The Ore Rocks", x: 247, z: -58, note: "the mine, with copper, iron, silver and gold rocks" },
+  { kind: "range", name: "Archery Range", x: 190, z: 19, note: "outside the east gate" },
+  { kind: "forest", name: "Greenwood", x: -242, z: 14, note: "woodcutters' wood, west of the town (a unicorn is said to live here)" },
+  { kind: "forest", name: "Northwood", x: -200, z: -224, note: "woodcutters' wood, north-west" },
+  { kind: "forest", name: "Eastwood", x: 245, z: -23, note: "woodcutters' wood, east (a spirit stag is said to walk here)" },
+  { kind: "forest", name: "South wood", x: 150, z: 235, note: "woodcutters' wood, far south" },
+  { kind: "camp", name: "Bandit camp 1", x: -284, z: -78, note: "far west; raids march from here" },
+  { kind: "camp", name: "Bandit camp 2", x: -226, z: -204, note: "far north-west; raids march from here" },
+  { kind: "camp", name: "Bandit camp 3", x: 272, z: -125, note: "far north-east; raids march from here" },
+  { kind: "camp", name: "Bandit camp 4", x: 240, z: 175, note: "far south-east; raids march from here" },
+  { kind: "mire", name: "The Mire", x: -235, z: 205, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
+  { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" }
 ];
 function worldSites(t) {
   const out = WORLD_SITES.map((s) => Object.assign({}, s));

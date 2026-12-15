@@ -1,86 +1,200 @@
 extends Node
-## Wild animals of the valley: wolf packs and a bear around the Ashwood, deer by the
-## Old Footing. They wander their own ground, never into the river, the roads' middle
-## or the town. (Mr E, Dec 15: "do we have wild bears, wild wolves?" - hunting jobs
-## for them live in the town jobs board data.) Models: the UAA animal pack.
+## Wild animals of the valley (Mr E, Dec 15: "wolves and bears are supposed to be hostile enemies ... as many animals as
+## you can add ... fantasy animals on the top layer, not in the town"). Everything here lives OUTSIDE the walls, in the
+## woods, the Mire and out on the meadow:
+##   hostile: wolf packs, dire wolves, bears, bog boars, bog brutes, shadow hounds - they hunt any hero who walks
+##            within their reach, fight him, and a hero who beats one is paid for it (gold, xp, a kill);
+##   shy:     deer, stags, foxes, and the fantasy kind (a unicorn, a spirit stag) - they bolt when a hero comes near.
+## The town itself is off-limits to all of them. Models: the UAA animal pack and the farm animals.
 
 const UAA := "res://assets/animals/uaa/"
-# kind -> [file, scale, speed, count, home site, roam, tint]
+const FARM := "res://assets/animals/"
+## kind -> {file, scale, speed, run, hp, atk, hostile, tint, glow, aggro, roam, name, anim:{idle,walk,run,attack,death}, pay}
 const KINDS := {
-    "wolf": ["Wolf.gltf", 0.27, 2.4, 4, "the Ashwood", 18.0, Color(0.62, 0.62, 0.66)],
-    "bear": ["Bull.gltf", 0.27, 1.7, 1, "the Ashwood", 22.0, Color(0.30, 0.20, 0.14)],
-    "deer": ["Deer.gltf", 0.34, 1.9, 4, "the Old Footing", 20.0, Color(0.85, 0.72, 0.55)],
+    "wolf": {"file": UAA + "Wolf.gltf", "scale": 0.27, "speed": 2.3, "run": 5.4, "hp": 46.0, "hostile": true, "aggro": 15.0, "roam": 20.0,
+        "tint": Color(0.62, 0.62, 0.66), "name": "wolf", "pay": [10, 24], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
+    "dire": {"file": UAA + "Wolf.gltf", "scale": 0.37, "speed": 2.2, "run": 5.6, "hp": 120.0, "hostile": true, "aggro": 18.0, "roam": 22.0,
+        "tint": Color(0.26, 0.24, 0.26), "name": "dire wolf", "pay": [30, 60], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
+    "bear": {"file": UAA + "Bull.gltf", "scale": 0.34, "speed": 1.7, "run": 4.4, "hp": 180.0, "hostile": true, "aggro": 13.0, "roam": 22.0,
+        "tint": Color(0.30, 0.20, 0.14), "name": "bear", "pay": [40, 80], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack_Headbutt"}},
+    "boar": {"file": FARM + "Pig.glb", "scale": 0.16, "speed": 1.9, "run": 5.0, "hp": 62.0, "hostile": true, "aggro": 12.0, "roam": 18.0,
+        "tint": Color(0.38, 0.30, 0.24), "name": "bog boar", "pay": [14, 30], "anim": {"walk": "Walk", "run": "Run", "attack": "Jump"}},
+    "brute": {"file": UAA + "Bull.gltf", "scale": 0.46, "speed": 1.5, "run": 3.9, "hp": 300.0, "hostile": true, "aggro": 16.0, "roam": 20.0,
+        "tint": Color(0.30, 0.46, 0.28), "glow": Color(0.25, 0.6, 0.3), "name": "bog brute", "pay": [70, 130], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack_Headbutt"}},
+    "hound": {"file": UAA + "Husky.gltf", "scale": 0.34, "speed": 2.4, "run": 5.8, "hp": 85.0, "hostile": true, "aggro": 17.0, "roam": 22.0,
+        "tint": Color(0.10, 0.08, 0.12), "glow": Color(0.7, 0.05, 0.1), "name": "shadow hound", "pay": [35, 70], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
+    "deer": {"file": UAA + "Deer.gltf", "scale": 0.34, "speed": 1.9, "run": 6.0, "hp": 30.0, "hostile": false, "flee": 12.0, "roam": 22.0,
+        "tint": Color(0.85, 0.72, 0.55), "name": "deer", "anim": {"walk": "Walk", "run": "Gallop"}},
+    "stag": {"file": UAA + "Stag.gltf", "scale": 0.38, "speed": 1.8, "run": 6.2, "hp": 40.0, "hostile": false, "flee": 14.0, "roam": 22.0,
+        "tint": Color(0.80, 0.66, 0.50), "name": "stag", "anim": {"walk": "Walk", "run": "Gallop"}},
+    "fox": {"file": UAA + "Fox.gltf", "scale": 0.17, "speed": 2.2, "run": 6.4, "hp": 18.0, "hostile": false, "flee": 10.0, "roam": 20.0,
+        "tint": Color(1.0, 0.82, 0.62), "name": "fox", "anim": {"walk": "Walk", "run": "Gallop"}},
+    "unicorn": {"file": FARM + "Horse.glb", "scale": 0.24, "speed": 1.8, "run": 7.0, "hp": 60.0, "hostile": false, "flee": 16.0, "roam": 26.0,
+        "tint": Color(1.6, 1.6, 1.8), "glow": Color(0.55, 0.5, 0.9), "name": "unicorn", "anim": {"walk": "Walk", "run": "Run"}},
+    "spirit": {"file": UAA + "Stag.gltf", "scale": 0.44, "speed": 1.7, "run": 6.6, "hp": 60.0, "hostile": false, "flee": 16.0, "roam": 26.0,
+        "tint": Color(0.5, 0.8, 1.6), "glow": Color(0.2, 0.55, 1.0), "name": "spirit stag", "anim": {"walk": "Walk", "run": "Gallop"}},
 }
+## [kind, biome, count]
+const PLAN := [
+    ["wolf", "greenwood", 4], ["wolf", "northwood", 4], ["wolf", "eastwood", 3], ["wolf", "southwood", 2],
+    ["dire", "greenwood", 1], ["dire", "northwood", 1], ["dire", "eastwood", 1],
+    ["bear", "greenwood", 2], ["bear", "northwood", 2], ["bear", "southwood", 1],
+    ["boar", "swamp", 4], ["brute", "swamp", 2], ["hound", "footing", 3],
+    ["deer", "greenwood", 3], ["deer", "northwood", 3], ["deer", "eastwood", 2], ["deer", "southwood", 2],
+    ["stag", "northwood", 2], ["stag", "eastwood", 1], ["stag", "greenwood", 1],
+    ["fox", "greenwood", 2], ["fox", "northwood", 2], ["fox", "eastwood", 2], ["fox", "southwood", 2],
+    ["unicorn", "greenwood", 1], ["spirit", "eastwood", 1],
+]
 var town: Node3D
 var rng := RandomNumberGenerator.new()
-var animals: Array = []      # [{node, ap, home, roam, goal, speed, kind, wait}]
+var animals: Array = []      # one dict per animal (see _make)
+var kills := 0
 var _built := false
 var _t := 6.0
+var _tick := 0.0
+var _hunt_t := 80.0
+var _respawn: Array = []     # [seconds left, plan entry index]
 
 func setup(t: Node3D) -> void:
     town = t
     rng.seed = 8642
 
-func _tint(n: Node, col: Color) -> void:
+func _tint(n: Node, col: Color, glow: Color) -> void:
     if n is MeshInstance3D:
         var mi: MeshInstance3D = n
         var m := mi.get_active_material(0)
         if m is StandardMaterial3D:
             var d: StandardMaterial3D = (m as StandardMaterial3D).duplicate()
             d.albedo_color = d.albedo_color * col
+            if glow.a > 0.0:
+                d.emission_enabled = true
+                d.emission = glow
+                d.emission_energy_multiplier = 0.8
             mi.material_override = d
     for c in n.get_children():
-        _tint(c, col)
+        _tint(c, col, glow)
 
-func _spot_ok(p: Vector3) -> bool:
-    if town.call("river_dist", p.x, p.z) < 7.0:
+## inside (or hard against) the wall: nothing wild goes there
+func _in_town(p: Vector3) -> bool:
+    var wi: Dictionary = town.get("_wall_info")
+    if wi == null or not wi.has("ax"):
         return false
-    if float(town.call("road_dist", p)) < 3.0:
+    var ax := float(wi["ax"]) + 12.0
+    var az := float(wi["az"]) + 12.0
+    return pow(absf(p.x) / ax, 4.0) + pow(absf(p.z) / az, 4.0) < 1.0
+
+## where an animal may stand while chasing: dry ground outside the town
+func _walk_ok(p: Vector3) -> bool:
+    if _in_town(p):
+        return false
+    if town.call("river_dist", p.x, p.z) < 5.5:
         return false
     if bool(town.call("in_scar", p)):
         return false
     return true
 
-func _build() -> void:
+## where it may wander to: ... and not across a road
+func _spot_ok(p: Vector3) -> bool:
+    return _walk_ok(p) and float(town.call("road_dist", p)) > 3.0
+
+func _biome_centre(name: String) -> Array:
     var v = town.get("valley")
     if v == null:
+        return []
+    if name == "footing":
+        var sites: Dictionary = v.get("sites")
+        if sites.has("the Old Footing"):
+            return [(sites["the Old Footing"] as Dictionary)["pos"], 26.0]
+        return []
+    var b: Dictionary = v.get("biomes")
+    if b != null and b.has(name):
+        return b[name]
+    return []
+
+func _make(plan_i: int) -> void:
+    var pe: Array = PLAN[plan_i]
+    var k: String = pe[0]
+    var d: Dictionary = KINDS[k]
+    var bc := _biome_centre(String(pe[1]))
+    if bc.is_empty():
         return
-    var sites: Dictionary = v.get("sites")
-    for k in KINDS:
-        var d: Array = KINDS[k]
-        if not sites.has(String(d[4])):
-            continue
-        var home: Vector3 = (sites[String(d[4])] as Dictionary)["pos"]
-        # the Ashwood camp is the woodcutters' - keep the beasts a way off in the trees
-        for i in range(int(d[3])):
-            var p := Vector3.ZERO
-            var ok := false
-            for tries in range(30):
-                var a := rng.randf() * TAU
-                var r := rng.randf_range(10.0, float(d[5]))
-                p = home + Vector3(cos(a) * r, 0, sin(a) * r)
-                if _spot_ok(p):
-                    ok = true
-                    break
-            if not ok:
-                continue
-            var sc: PackedScene = load(UAA + String(d[0]))
-            if sc == null:
-                continue
-            var n: Node3D = sc.instantiate()
-            n.scale = Vector3.ONE * float(d[1])
-            p.y = float(town.call("height_at", p.x, p.z))
-            n.position = p
-            n.name = "Wild_%s_%d" % [k, i]
-            town.add_child(n)
-            _tint(n, d[6])
-            var ap: AnimationPlayer = Rig.find(n)
-            if ap:
-                Rig.play(ap, "Idle")
-            animals.append({"node": n, "ap": ap, "home": home, "roam": float(d[5]), "goal": p, "speed": float(d[2]),
-                "kind": k, "wait": rng.randf_range(0.0, 6.0), "moving": false})
+    var home: Vector3 = bc[0]
+    var rad: float = float(bc[1])
+    var p := Vector3.ZERO
+    var ok := false
+    for tries in range(40):
+        var a := rng.randf() * TAU
+        var r := sqrt(rng.randf()) * rad
+        p = home + Vector3(cos(a) * r, 0, sin(a) * r)
+        if _spot_ok(p):
+            ok = true
+            break
+    if not ok:
+        return
+    var sc: PackedScene = load(String(d["file"]))
+    if sc == null:
+        return
+    var n: Node3D = sc.instantiate()
+    n.scale = Vector3.ONE * float(d["scale"])
+    p.y = float(town.call("height_at", p.x, p.z))
+    n.position = p
+    n.name = "Wild_%s_%d" % [k, animals.size()]
+    town.add_child(n)
+    _tint(n, d["tint"], d.get("glow", Color(0, 0, 0, 0)))
+    var ap: AnimationPlayer = Rig.find(n)
+    if ap:
+        Rig.play(ap, "Idle")
+    animals.append({"node": n, "ap": ap, "home": home, "roam": minf(float(d["roam"]), rad + 10.0), "goal": p, "speed": float(d["speed"]),
+        "kind": k, "wait": rng.randf_range(0.0, 6.0), "moving": false, "state": "wander", "hp": float(d["hp"]), "max": float(d["hp"]),
+        "target": null, "swing": 0.0, "plan": plan_i, "pace": "", "flee_t": 0.0})
+
+func _build() -> void:
+    if town.get("valley") == null:
+        return
+    for i in range(PLAN.size()):
+        for j in range(int((PLAN[i] as Array)[2])):
+            _make(i)
     _built = true
-    print("[WILDLIFE] ", animals.size(), " animals in the valley")
+    var hostile := 0
+    for a in animals:
+        if bool(KINDS[a["kind"]]["hostile"]):
+            hostile += 1
+    print("[WILDLIFE] ", animals.size(), " animals in the valley (", hostile, " hostile)")
+
+func _play(a: Dictionary, which: String) -> void:
+    var ap: AnimationPlayer = a["ap"]
+    if ap == null or a["pace"] == which:
+        return
+    a["pace"] = which
+    var an: Dictionary = KINDS[a["kind"]]["anim"]
+    var clip := "Idle"
+    if which == "walk":
+        clip = String(an.get("walk", "Walk"))
+    elif which == "run":
+        clip = String(an.get("run", "Run"))
+    elif which == "attack":
+        clip = String(an.get("attack", "Idle"))
+    elif which == "death":
+        clip = "Death"
+    Rig.play(ap, clip)
+
+func _heroes() -> Array:
+    var out: Array = []
+    var hs = town.get("heroes")
+    if hs == null:
+        return out
+    for uid in (hs as Dictionary):
+        var h = (hs as Dictionary)[uid]
+        if is_instance_valid(h) and not bool(h.get("npc")):
+            out.append(h)
+    return out
+
+func _hero_level(h) -> int:
+    var r = h.get("roster")
+    if r == null:
+        return 1
+    var hd: Dictionary = r.get_hero(String(h.get("user_id")))
+    return maxi(1, int(hd.get("level", 1)))
 
 func _process(delta: float) -> void:
     if town == null:
@@ -89,46 +203,193 @@ func _process(delta: float) -> void:
         _t -= delta
         if _t <= 0.0:
             _t = 3.0
-            if town.get("valley") != null and (town.get("valley").get("sites") as Dictionary).has("the Old Footing"):
+            var v = town.get("valley")
+            if v != null and (v.get("sites") as Dictionary).has("the Old Footing") and not (v.get("biomes") as Dictionary).is_empty():
                 _build()
         return
+    # respawns
+    for r in _respawn.duplicate():
+        r[0] = float(r[0]) - delta
+        if float(r[0]) <= 0.0:
+            _respawn.erase(r)
+            _make(int(r[1]))
+    _tick -= delta
+    var heroes := _heroes()
+    var look := _tick <= 0.0
+    if look:
+        _tick = 0.45
+    for a in animals.duplicate():
+        var n: Node3D = a["node"]
+        if not is_instance_valid(n):
+            animals.erase(a)
+            continue
+        var d: Dictionary = KINDS[a["kind"]]
+        if a["state"] == "dead":
+            a["wait"] = float(a["wait"]) - delta
+            if float(a["wait"]) <= 0.0:
+                n.queue_free()
+                animals.erase(a)
+            continue
+        if bool(d["hostile"]):
+            _hostile(a, n, d, delta, heroes, look)
+        else:
+            _shy(a, n, d, delta, heroes, look)
+    _hunt_t -= delta
+    if _hunt_t <= 0.0:
+        _hunt_t = rng.randf_range(70.0, 130.0)
+        _send_hunter(heroes)
+
+## ------------------------------------------------------------------ the hunters
+func _hostile(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Array, look: bool) -> void:
+    var pos := n.global_position
+    if look:
+        var tgt = a["target"]
+        if tgt != null and (not is_instance_valid(tgt) or _in_town(tgt.global_position)
+                or tgt.global_position.distance_to(a["home"]) > float(a["roam"]) + float(d["aggro"]) + 12.0):
+            a["target"] = null
+            a["state"] = "wander"
+        if a["target"] == null:
+            var best := float(d["aggro"])
+            for h in heroes:
+                var hp3: Vector3 = h.global_position
+                if _in_town(hp3):
+                    continue
+                var dd := Vector2(hp3.x - pos.x, hp3.z - pos.z).length()
+                if dd < best:
+                    best = dd
+                    a["target"] = h
+                    a["state"] = "chase"
+    if a["state"] == "chase" and is_instance_valid(a["target"]):
+        var tp3: Vector3 = (a["target"] as Node3D).global_position
+        var to := Vector3(tp3.x - pos.x, 0.0, tp3.z - pos.z)
+        var dist := to.length()
+        n.rotation.y = lerp_angle(n.rotation.y, atan2(to.x, to.z), clampf(delta * 8.0, 0.0, 1.0))
+        if dist > 2.0:
+            _play(a, "run")
+            var np := pos + to.normalized() * float(d["run"]) * delta
+            if _walk_ok(np):
+                np.y = float(town.call("height_at", np.x, np.z))
+                n.global_position = np
+        else:
+            _play(a, "attack")
+            a["swing"] = float(a["swing"]) - delta
+            if float(a["swing"]) <= 0.0:
+                a["swing"] = 1.5
+                _exchange(a, n, d, a["target"])
+        return
+    _wander(a, n, d, delta)
+
+## one round of the fight: the hero hits back for what a hero of his level hits for
+func _exchange(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
+    var lvl := _hero_level(h)
+    a["hp"] = float(a["hp"]) - (7.0 + float(lvl) * 1.6 + rng.randf_range(0.0, 6.0))
+    if rng.randf() < 0.14:
+        town.call("chronicle_line", "A %s savages %s on the road." % [String(d["name"]), String(h.get("person_name"))], "town")
+    if float(a["hp"]) <= 0.0:
+        _die(a, n, d, h)
+
+func _die(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
+    a["state"] = "dead"
+    a["wait"] = 5.0
+    a["target"] = null
+    a["pace"] = ""
+    _play(a, "death")
+    kills += 1
+    var pay: Array = d.get("pay", [5, 12])
+    var gold := rng.randi_range(int(pay[0]), int(pay[1]))
+    var r = h.get("roster")
+    if r != null:
+        r.award(String(h.get("user_id")), gold, gold, 1)
+    town.call("chronicle_line", "%s slew a %s and took %d gold off the carcass." % [String(h.get("person_name")), String(d["name"]), gold], "town")
+    var pl: int = int(a["plan"])
+    _respawn.append([rng.randf_range(150.0, 260.0), pl])
+
+## ------------------------------------------------------------------ the shy ones
+func _shy(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Array, look: bool) -> void:
+    var pos := n.global_position
+    if look and float(a["flee_t"]) <= 0.0:
+        for h in heroes:
+            var hp3: Vector3 = h.global_position
+            if Vector2(hp3.x - pos.x, hp3.z - pos.z).length() < float(d["flee"]) and not _in_town(pos):
+                a["flee_t"] = 3.5
+                var away := Vector3(pos.x - hp3.x, 0.0, pos.z - hp3.z).normalized()
+                var g := pos + away * 22.0
+                if _walk_ok(g) and Vector2(g.x - (a["home"] as Vector3).x, g.z - (a["home"] as Vector3).z).length() < float(a["roam"]) + 18.0:
+                    a["goal"] = g
+                else:
+                    a["goal"] = (a["home"] as Vector3)
+                break
+    if float(a["flee_t"]) > 0.0:
+        a["flee_t"] = float(a["flee_t"]) - delta
+        var to: Vector3 = (a["goal"] as Vector3) - pos
+        to.y = 0.0
+        if to.length() > 1.0:
+            _play(a, "run")
+            var np := pos + to.normalized() * float(d["run"]) * delta
+            if _walk_ok(np):
+                np.y = float(town.call("height_at", np.x, np.z))
+                n.global_position = np
+                n.rotation.y = lerp_angle(n.rotation.y, atan2(to.x, to.z), clampf(delta * 8.0, 0.0, 1.0))
+            return
+    _wander(a, n, d, delta)
+
+func _wander(a: Dictionary, n: Node3D, d: Dictionary, delta: float) -> void:
+    a["wait"] = float(a["wait"]) - delta
+    var pos := n.global_position
+    var to: Vector3 = (a["goal"] as Vector3) - pos
+    to.y = 0.0
+    if float(a["wait"]) > 0.0:
+        _play(a, "idle")
+        return
+    if to.length() < 0.8:
+        a["wait"] = rng.randf_range(4.0, 12.0)
+        for tries in range(12):
+            var ang := rng.randf() * TAU
+            var rr := rng.randf_range(3.0, float(a["roam"]))
+            var g := (a["home"] as Vector3) + Vector3(cos(ang) * rr, 0, sin(ang) * rr)
+            if _spot_ok(g):
+                a["goal"] = g
+                break
+        return
+    _play(a, "walk")
+    var dir := to.normalized()
+    var np := pos + dir * float(a["speed"]) * delta
+    if not _spot_ok(np):
+        a["goal"] = pos
+        return
+    np.y = float(town.call("height_at", np.x, np.z))
+    n.global_position = np
+    n.rotation.y = lerp_angle(n.rotation.y, atan2(dir.x, dir.z), clampf(delta * 5.0, 0.0, 1.0))
+
+## now and then an idle hero goes out after the nearest pack he can reach (not mid-raid, not mid-rally)
+func _send_hunter(heroes: Array) -> void:
+    var rd = town.get("raids")
+    if rd != null and not (rd.get("raiders") as Array).is_empty():
+        return
+    var ry = town.get("rally")
+    if ry != null and bool(ry.get("active")):
+        return
+    var best_a = null
+    var best_d := 1e9
+    var mk: Vector3 = town.get("_market_pos")
     for a in animals:
+        if a["state"] == "dead" or not bool(KINDS[a["kind"]]["hostile"]):
+            continue
         var n: Node3D = a["node"]
         if not is_instance_valid(n):
             continue
-        if n.global_position.distance_to(town.get("_market_pos")) > 250.0 and false:
+        var dd := Vector2(n.global_position.x - mk.x, n.global_position.z - mk.z).length()
+        if dd < best_d and dd < 330.0:
+            best_d = dd
+            best_a = a
+    if best_a == null:
+        return
+    for h in heroes:
+        if String(h.get("errand")) != "" or _in_town(h.global_position) == false:
             continue
-        a["wait"] -= delta
-        var pos := n.global_position
-        var to: Vector3 = (a["goal"] as Vector3) - pos
-        to.y = 0.0
-        if a["wait"] > 0.0:
-            if a["moving"]:
-                a["moving"] = false
-                if a["ap"]:
-                    Rig.play(a["ap"], "Idle")
-            continue
-        if to.length() < 0.8:
-            # pick the next place to go: somewhere on its own ground
-            a["wait"] = rng.randf_range(4.0, 12.0)
-            var g := Vector3.ZERO
-            for tries in range(12):
-                var ang := rng.randf() * TAU
-                var rr := rng.randf_range(3.0, float(a["roam"]))
-                g = (a["home"] as Vector3) + Vector3(cos(ang) * rr, 0, sin(ang) * rr)
-                if _spot_ok(g):
-                    a["goal"] = g
-                    break
-            continue
-        if not a["moving"]:
-            a["moving"] = true
-            if a["ap"]:
-                Rig.play(a["ap"], "Walk")
-        var dir := to.normalized()
-        var np := pos + dir * float(a["speed"]) * delta
-        if not _spot_ok(np):
-            a["goal"] = pos
-            continue
-        np.y = float(town.call("height_at", np.x, np.z))
-        n.global_position = np
-        n.rotation.y = lerp_angle(n.rotation.y, atan2(dir.x, dir.z), clampf(delta * 5.0, 0.0, 1.0))
+        var tn: Node3D = best_a["node"]
+        var dest: Vector3 = tn.global_position + (mk - tn.global_position).normalized() * 6.0
+        dest = town.call("keep_walkable", dest) as Vector3
+        h.call("go", dest, "hunt", func(): h.set("errand", ""))
+        town.call("chronicle_line", "%s sets out after the %ss beyond the walls." % [String(h.get("person_name")), String(KINDS[best_a["kind"]]["name"])], "town")
+        return

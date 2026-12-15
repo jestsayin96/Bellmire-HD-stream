@@ -95,10 +95,10 @@ const ROAD_W := 9.0
 ## under the built area and hills rising beyond it. Flat-in-the-middle is not
 ## laziness - it means streets stay walkable and houses never straddle a
 ## slope, without needing a separate flattening pass over road cells.
-const VALLEY_R := 250.0        # radius of the flat floor (Mr E 15 Dec: bigger valley, fewer slopes; was 150)
+const VALLEY_R := 300.0        # radius of the flat floor (Mr E 15 Dec: bigger valley, fewer slopes; was 150)
 const HILL_RISE := 26.0        # how high the rim gets
 ## the rally arena's flat plateau (valley.gd _arena builds the ring wall on it)
-const ARENA_C := Vector2(70.0, -160.0)
+const ARENA_C := Vector2(88.0, -158.0)
 const ARENA_R := 21.0
 const ARENA_Y := 0.2
 var _noise: FastNoiseLite
@@ -922,11 +922,14 @@ func _ready() -> void:
     _centre_the_keep()
     _assign_hexes()
     _colour_by_adjacency()
+    _auth_on = _load_authored()      # v3: the authored grid town (data/town/bellmire.json) replaces the hex roads
     _lay_roads()
     _make_square()
     _measure_houses()
     _plant_landmarks()
     _plots_from_roads()
+    if _auth_on:
+        _authored_layout()
     _resolve_overlaps()
     _pick_north_road()
     _clear_gate_lanes()
@@ -1105,7 +1108,143 @@ func _cell_near(w: Vector3) -> Vector2i:
             best = cell
     return best
 
+## ---------------------------------------------------------------- authored town (v3, Dec 15)
+## Mr E: "the roads don't make sense ... make a whole new map". The hex-walk roads (a lattice of
+## diamond ladders no house faced) are replaced by an AUTHORED grid town: tools/gen/gen_town_v3.py
+## writes data/town/bellmire.json (format bellmire-town/1 + a `wall` block); this reads it. Roads, the
+## big cobbled square, the plots (shape, yaw, district, landmark) and the gates all come from the file.
+## With no `wall` block in the file the old hex generator runs unchanged.
+var _auth := {}
+var _auth_on := false
+var _auth_roads: Array = []      # [{pts: Array[Vector3], width, kind}]
+var _square_rect := Rect2()
+const AUTH_PATH := "res://data/town/bellmire.json"
+
+func _load_authored() -> bool:
+    var f := FileAccess.open(AUTH_PATH, FileAccess.READ)
+    if f == null:
+        return false
+    var d = JSON.parse_string(f.get_as_text())
+    if not (d is Dictionary) or not (d as Dictionary).has("wall") or not (d as Dictionary).has("square"):
+        return false
+    _auth = d
+    return true
+
+func _authored_layout() -> void:
+    var sq: Dictionary = _auth["square"]
+    var x0 := 1e9
+    var z0 := 1e9
+    var x1 := -1e9
+    var z1 := -1e9
+    for p in sq["poly"]:
+        x0 = minf(x0, float(p[0]))
+        x1 = maxf(x1, float(p[0]))
+        z0 = minf(z0, float(p[1]))
+        z1 = maxf(z1, float(p[1]))
+    _square_rect = Rect2(x0, z0, x1 - x0, z1 - z0)
+    var sc: Array = sq["centre"]
+    _market_pos = Vector3(float(sc[0]), 0.0, float(sc[1]))
+    for r in _auth["roads"]:
+        var pts: Array = []
+        for p in r["pts"]:
+            pts.append(Vector3(float(p[0]), 0.0, float(p[1])))
+        var w := float(r["width"])
+        _auth_roads.append({"pts": pts, "width": w, "kind": String(r.get("kind", "street"))})
+        for i in range(pts.size() - 1):
+            _road_segs.append([pts[i], pts[i + 1], w * 0.5])
+    for b in _auth["buildings"]:
+        var pa: Array = b["pos"]
+        var pos := Vector3(float(pa[0]), 0.0, float(pa[1]))
+        var yaw := deg_to_rad(float(b["yaw"]))
+        var plot := {"cell": Vector2i(int(floor(pos.x / 14.0)), int(floor(pos.z / 14.0))), "pos": pos, "yaw": yaw,
+                     "district": String(b["district"]), "shape": String(b["shape"])}
+        if b.has("landmark"):
+            plot["landmark"] = String(b["landmark"])
+            landmarks[String(b["landmark"])] = [pos, Vector3(sin(yaw), 0.0, cos(yaw))]
+        plots.append(plot)
+    # hex cells that the authored streets, the square and the houses cover: the lawn scatter skips them
+    var sq_grown := _square_rect.grow(7.0)
+    for cell in Hex.all_cells():
+        var cp := Hex.pos(cell.x, cell.y)
+        var blocked := sq_grown.has_point(Vector2(cp.x, cp.z))
+        if not blocked:
+            for sg in _road_segs:
+                if _seg_dist(cp, sg[0], sg[1]) < float(sg[2]) + 8.0:
+                    blocked = true
+                    break
+        if not blocked:
+            for pl in plots:
+                if (pl["pos"] as Vector3).distance_to(cp) < 11.0:
+                    blocked = true
+                    break
+        if blocked:
+            square[cell] = true
+    var wz := float((_auth["wall"] as Dictionary).get("az", 100.0))
+    _north_from = Vector3(0.0, 0.0, -wz + 2.0)
+    print("[AUTHORED] town v3: ", plots.size(), " plots, ", _auth_roads.size(), " roads, square ", _square_rect)
+
+## the streets (one strip each, following the ground) and the paved square with a kerb
+func _draw_authored_roads() -> void:
+    for r in _auth_roads:
+        var a: Array = r["pts"]
+        var typed: Array[Vector3] = []
+        for p in a:
+            typed.append(p)
+        _road_strip(typed, float(r["width"]), false, false)
+    var rmat = _mat.get("MI_Cobble")
+    if rmat == null:
+        rmat = StandardMaterial3D.new()
+        (rmat as StandardMaterial3D).albedo_color = Color(0.42, 0.40, 0.37)
+    if rmat is StandardMaterial3D:
+        rmat = (rmat as StandardMaterial3D).duplicate()
+        (rmat as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+        (rmat as StandardMaterial3D).albedo_color = Color(0.86, 0.82, 0.76)
+    var step := 4.0
+    var nx := int(ceil(_square_rect.size.x / step))
+    var nz := int(ceil(_square_rect.size.y / step))
+    var verts := PackedVector3Array()
+    var norms := PackedVector3Array()
+    var uvs := PackedVector2Array()
+    var idx := PackedInt32Array()
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            var x := _square_rect.position.x + _square_rect.size.x * float(i) / float(nx)
+            var z := _square_rect.position.y + _square_rect.size.y * float(j) / float(nz)
+            verts.append(Vector3(x, height_at(x, z) + 0.09, z))
+            norms.append(Vector3.UP)
+            uvs.append(Vector2(x * 0.18, z * 0.18))
+    for j in range(nz):
+        for i in range(nx):
+            var a0 := j * (nx + 1) + i
+            idx.append_array([a0, a0 + 1, a0 + nx + 1, a0 + 1, a0 + nx + 2, a0 + nx + 1])
+    var arr := []
+    arr.resize(Mesh.ARRAY_MAX)
+    arr[Mesh.ARRAY_VERTEX] = verts
+    arr[Mesh.ARRAY_NORMAL] = norms
+    arr[Mesh.ARRAY_TEX_UV] = uvs
+    arr[Mesh.ARRAY_INDEX] = idx
+    var m := ArrayMesh.new()
+    m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+    var mi := MeshInstance3D.new()
+    mi.mesh = m
+    mi.material_override = rmat
+    mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(mi)
+    road_parts.append(mi)
+    # a low kerb stone round the square (four bars; the avenues and the ring street meet it, so none is solid)
+    var kerb := _stone()
+    var cx := _square_rect.position.x + _square_rect.size.x * 0.5
+    var cz := _square_rect.position.y + _square_rect.size.y * 0.5
+    for e in [[Vector3(cx, 0.0, _square_rect.position.y), Vector3(_square_rect.size.x + 0.6, 0.24, 0.6)],
+              [Vector3(cx, 0.0, _square_rect.end.y), Vector3(_square_rect.size.x + 0.6, 0.24, 0.6)],
+              [Vector3(_square_rect.position.x, 0.0, cz), Vector3(0.6, 0.24, _square_rect.size.y + 0.6)],
+              [Vector3(_square_rect.end.x, 0.0, cz), Vector3(0.6, 0.24, _square_rect.size.y + 0.6)]]:
+        var ep: Vector3 = e[0]
+        _box(e[1], Vector3(ep.x, height_at(ep.x, ep.z) + 0.12, ep.z), kerb)
+
 func _lay_roads() -> void:
+    if _auth_on:
+        return
     ## A spine alone left the town one frontage deep. Lay a spine, a ring
     ## around the core, cross streets between them, then a branch to each
     ## district centre. Blocks only appear where roads enclose something.
@@ -1136,6 +1275,8 @@ func _lay_roads() -> void:
 ## The market district's heart is cleared and paved. A town needs somewhere
 ## that is neither a street nor a house.
 func _make_square() -> void:
+    if _auth_on:
+        return
     if not centre_of.has("market"):
         return
     var c: Vector2i = centre_of["market"]
@@ -1146,6 +1287,8 @@ func _make_square() -> void:
         square[n] = true
 
 func _plots_from_roads() -> void:
+    if _auth_on:
+        return
     var rng := RandomNumberGenerator.new()
     rng.seed = 7
     ## density per district: dense trades, looser homes, sparse mill
@@ -1226,7 +1369,7 @@ func _init_river() -> void:
     river_pts = PackedVector3Array()
     var x := -700.0
     while x <= 700.0:
-        var z := 125.0 + 9.0 * sin(x * 0.017) + 5.0 * sin(x * 0.045 + 1.3)
+        var z := 134.0 + 9.0 * sin(x * 0.017) + 5.0 * sin(x * 0.045 + 1.3)
         river_pts.append(Vector3(x, 0.0, z))
         x += 15.0
 
@@ -1312,7 +1455,9 @@ func height_at(x: float, z: float) -> float:
     # Lore: "a meadow sits under a mountain." The mountain stands north of
     # Bellmire; the dungeon's scar opens at its foot.
     var md := Vector2(x - MOUNTAIN.x, z - MOUNTAIN.z).length()
-    h += MOUNTAIN.y * exp(-(md * md) / (2.0 * MOUNTAIN_R * MOUNTAIN_R))
+    # Mr E 15 Dec: the north was one long climb (9 m at 180 out, 32 m at the dungeon). The floor stays FLAT out to
+    # VALLEY_R and the mountain only rises beyond it: a meadow under a mountain, the scar at the foot of the wall.
+    h += MOUNTAIN.y * exp(-(md * md) / (2.0 * MOUNTAIN_R * MOUNTAIN_R)) * smoothstep(0.95, 1.2, r)
     var _ad := Vector2(x - ARENA_C.x, z - ARENA_C.y).length()
     if _ad < ARENA_R + 14.0:
         h = lerpf(h, ARENA_Y, 1.0 - smoothstep(ARENA_R + 1.0, ARENA_R + 14.0, _ad))
@@ -1389,7 +1534,7 @@ func _build_bridge() -> void:
     wood.albedo_color = Color(0.62, 0.48, 0.36)
     var road = _mat.get("MI_Cobble")
     # approach roads, both sides
-    var segs := [[74.0, rz - half], [rz + half, rz + half + 34.0]]
+    var segs := [[(100.0 if _auth_on else 74.0), rz - half], [rz + half, rz + half + 34.0]]
     _road_segs.append([Vector3(x0, 0.0, 70.0), Vector3(x0, 0.0, rz + half + 34.0), 3.2])
     for sg in segs:
         var za: float = float(sg[0])
@@ -1651,7 +1796,11 @@ func _build() -> void:
         (rmat as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
     ## A quad per hex paved a 14 m plaza. Draw a ribbon along each road-to-road
     ## link instead, at the real carriageway width.
+    if _auth_on:
+        _draw_authored_roads()
     for cell in square:
+        if _auth_on:
+            break
         var sq := MeshInstance3D.new()
         var sp := Hex.pos(cell.x, cell.y)
         sq.mesh = _road_quad_mesh(Vector3(sp.x, 0.0, sp.z), 0.0, Hex.COL_W * 1.1, Hex.ROW_H * 1.25, 0.06)
@@ -2682,7 +2831,7 @@ func _bake_nav() -> void:
 
 ## river centreline z at x, straight from the meander formula (river_z searches)
 func river_z_fast(x: float) -> float:
-    return 125.0 + 9.0 * sin(x * 0.017) + 5.0 * sin(x * 0.045 + 1.3)
+    return 134.0 + 9.0 * sin(x * 0.017) + 5.0 * sin(x * 0.045 + 1.3)
 
 ## The square is LAID OUT, not scattered: a well in the middle, stalls on a
 ## ring facing it, set between the streets that run into the square so no
@@ -2704,19 +2853,26 @@ func _door_near(p: Vector3, r: float) -> Vector3:
     return best
 
 func _dress_square() -> void:
-    if not centre_of.has("market"):
+    if not _auth_on and not centre_of.has("market"):
         return
-    var cell: Vector2i = centre_of["market"]
+    var cell: Vector2i = centre_of.get("market", Vector2i(0, 0))
     var c := Hex.pos(cell.x, cell.y)
     c.y = 0.0
+    if _auth_on:
+        c = Vector3(_market_pos.x, 0.0, _market_pos.z)     # the middle of the big square
     _market_pos = c
     _build_well(c)
     _objs.append([c, 2.2])
     var angs: Array[float] = []
-    for n in Hex.neighbours(cell):
-        var d := Hex.pos(n.x, n.y) - Hex.pos(cell.x, cell.y)
-        angs.append(atan2(d.z, d.x))
+    if _auth_on:
+        for i in range(12):
+            angs.append(TAU * float(i) / 12.0 + 0.13)
+    else:
+        for n in Hex.neighbours(cell):
+            var d := Hex.pos(n.x, n.y) - Hex.pos(cell.x, cell.y)
+            angs.append(atan2(d.z, d.x))
     angs.sort()
+    var ring_r := 22.0 if _auth_on else 13.5
     var rng := RandomNumberGenerator.new()
     rng.seed = 404
     for i in range(angs.size()):
@@ -2727,7 +2883,7 @@ func _dress_square() -> void:
         var am := (a0 + a1) * 0.5
         var dir := Vector3(cos(am), 0.0, sin(am))
         var side := Vector3(-dir.z, 0.0, dir.x)
-        var sp := c + dir * 13.5
+        var sp := c + dir * ring_r
         var face := atan2(-dir.x, -dir.z)        # front (+Z) toward the well
         var stall := "Stall_Empty" if i % 2 == 0 else "Stall_Cart_Empty"
         var made_stall := _spawn(PROPS, stall, sp, face)
@@ -2760,9 +2916,9 @@ func _dress_square() -> void:
                 continue                              # nowhere clear: the stall keeps one good
             _props_made += int(_spawn(PROPS, g, gp, gyaw))
         if i % 2 == 1:
-            _props_made += int(_spawn(PROPS, "Bench", c + dir * 5.0, atan2(dir.x, dir.z)))
+            _props_made += int(_spawn(PROPS, "Bench", c + dir * (7.0 if _auth_on else 5.0), atan2(dir.x, dir.z)))
         if i % 3 == 0:
-            _props_made += int(_spawn(PROPS, "Banner_1", c + dir * 8.0 + side * 1.5, face))
+            _props_made += int(_spawn(PROPS, "Banner_1", c + dir * (11.0 if _auth_on else 8.0) + side * 1.5, face))
     print("D91F_SQUARE goods moved off a door step: %d" % _square_goods_moved)
 
 func _stone() -> StandardMaterial3D:
@@ -2993,6 +3149,8 @@ func _dress_greens() -> void:
 ## The spine is carried out to the wall later, so nothing may stand on that
 ## line - a house had been built right across the inside of the west gate.
 func _clear_gate_lanes() -> void:
+    if _auth_on:
+        return
     var mid_row := int(Hex.ROWS / 2)
     var kept := []
     for plot in plots:
@@ -3053,7 +3211,7 @@ func _road_quad_mesh(c: Vector3, yaw: float, w: float, l: float, lift: float) ->
 
 ## A road as ONE strip that follows the ground at every vertex. Separate flat
 ## quads left steps and gaps as soon as the road met the rising hills.
-func _road_strip(pts_in: Array[Vector3], w: float, dirt := false) -> void:
+func _road_strip(pts_in: Array[Vector3], w: float, dirt := false, reg := true) -> void:
     if pts_in.size() < 2:
         return
     ## resample every 2 m: a long segment between two waypoints otherwise
@@ -3094,8 +3252,9 @@ func _road_strip(pts_in: Array[Vector3], w: float, dirt := false) -> void:
     arr[Mesh.ARRAY_INDEX] = idx
     var m := ArrayMesh.new()
     m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-    for i in range(pts.size() - 1):
-        _road_segs.append([pts[i], pts[i + 1], w * 0.5])
+    if reg:
+        for i in range(pts.size() - 1):
+            _road_segs.append([pts[i], pts[i + 1], w * 0.5])
     var mi := MeshInstance3D.new()
     mi.mesh = m
     var mkey := "_path_strip" if dirt else "_road_strip"
@@ -3127,6 +3286,9 @@ func _build_wall() -> void:
         m = maxf(m, sqrt(pow(pp.x / ax0, 2.0) + pow(pp.z / az0, 2.0)))
     var ax := ax0 * m + 13.0
     var az := az0 * m + 13.0
+    if _auth_on:
+        ax = float((_auth["wall"] as Dictionary)["ax"])
+        az = float((_auth["wall"] as Dictionary)["az"])
     # every point a road actually runs through
     var road_pts: Array[Vector3] = []
     for cell in road_cells:
@@ -3149,6 +3311,8 @@ func _build_wall() -> void:
     var road = _mat.get("MI_Cobble")
     for side in [-1.0, 1.0]:
         var end := Hex.pos(1 if side < 0.0 else Hex.COLS - 2, mid_row)
+        if _auth_on:
+            end = Vector3(ax * float(side), 0.0, -4.0)
         var x := absf(end.x) - 4.0
         var lane: Array[Vector3] = []
         while x < ax + 2.0:
@@ -3161,9 +3325,33 @@ func _build_wall() -> void:
     var n := int((PI * (3.0 * (ax + az) - sqrt((3.0 * ax + az) * (ax + 3.0 * az)))) / 3.0)
     var pts: Array[Vector3] = []
     var kind: Array[int] = []     # 0 wall, 1 road gap, 2 river gap
+    var _sx_pts: Array[Vector3] = []
+    if _auth_on:
+        # v3: a rounded rectangle (superellipse) so the corners hold houses; resampled to equal arc length
+        var nn := float((_auth["wall"] as Dictionary).get("n", 4.0))
+        var dense: Array[Vector3] = []
+        var tot := 0.0
+        for i in range(3600):
+            var tt := TAU * float(i) / 3600.0
+            var cc := cos(tt)
+            var ss := sin(tt)
+            dense.append(Vector3(ax * signf(cc) * pow(absf(cc), 2.0 / nn), 0.0, az * signf(ss) * pow(absf(ss), 2.0 / nn)))
+        for i in range(dense.size()):
+            tot += dense[i].distance_to(dense[(i + 1) % dense.size()])
+        n = int(tot / 3.0)
+        var acc := 0.0
+        var di := 0
+        for k in range(n):
+            var target := tot * float(k) / float(n)
+            while di < dense.size() - 1 and acc + dense[di].distance_to(dense[di + 1]) < target:
+                acc += dense[di].distance_to(dense[di + 1])
+                di += 1
+            _sx_pts.append(dense[di])
     for i in range(n):
         var t := TAU * float(i) / float(n)
         var p := Vector3(ax * cos(t), 0.0, az * sin(t))
+        if _auth_on:
+            p = _sx_pts[i]
         var k := 0
         if river_dist(p.x, p.z) < RIVER_W + RIVER_BANK + 1.0:
             k = 2
@@ -3177,6 +3365,8 @@ func _build_wall() -> void:
     for i in range(n):
         if kind[i] == 0:
             var tg := Vector3(-ax * sin(TAU * float(i) / float(n)), 0.0, az * cos(TAU * float(i) / float(n))).normalized()
+            if _auth_on:
+                tg = (pts[(i + 1) % n] - pts[(i - 1 + n) % n]).normalized()
             _wall_solid.append([pts[i], tg])
     var stone := _stone()
     var blocks := MultiMesh.new()
@@ -3457,6 +3647,8 @@ func _rects_overlap(a: Array, b: Array) -> bool:
     return true
 
 func _resolve_overlaps() -> void:
+    if _auth_on:
+        return
     var order: Array = []
     for plot in plots:
         if plot.has("landmark"):
@@ -3553,6 +3745,8 @@ func _width_of(shape: String) -> float:
 ## where the branch road ends), facade to that road. Planted before any house
 ## so nothing else can take its ground.
 func _plant_landmarks() -> void:
+    if _auth_on:
+        return
     for id in LANDMARKS:
         if not centre_of.has(id):
             continue
@@ -3887,11 +4081,14 @@ func _watermill_at(x: float) -> Vector3:
 ## woods past the west gate, the Mine cut into the eastern hills, and the
 ## Archery Range by the east road. Each gets a path from its gate road.
 func _gate(side: float) -> Vector3:
+    var best := Vector3(side * 170.0, 0, 0)
+    var bx := -1e9
     for g in _wall_info.get("gates", []):
         var gv: Vector3 = g
-        if signf(gv.x) == signf(side):
-            return gv
-    return Vector3(side * 170.0, 0, 0)
+        if absf(gv.z) < 20.0 and gv.x * side > bx:      # the west and east gates only (the N and S gates are on x = 0)
+            bx = gv.x * side
+            best = gv
+    return best
 
 func _site(key: String, door: Vector3, door_in: Vector3) -> void:
     _sites.append({"landmark": key, "door": door, "door_in": door_in, "pos": door})
@@ -4433,10 +4630,10 @@ func in_scar(p: Vector3) -> bool:
 
 func _find_scar() -> void:
     var dir := Vector3(MOUNTAIN.x, 0, MOUNTAIN.z).normalized()
-    var d := 180.0
+    var d := 200.0
     while d < 460.0:
         var q := dir * d
-        if height_at(q.x, q.z) > 32.0:
+        if height_at(q.x, q.z) > 4.0:
             _scar = q
             break
         d += 2.0
@@ -4445,6 +4642,8 @@ func _find_scar() -> void:
     _scar.y = height_at(_scar.x, _scar.z)
 
 func _pick_north_road() -> void:
+    if _auth_on:
+        return
     var dir := Vector3(_scar.x, 0, _scar.z).normalized()
     var best := 1e9
     for cell in road_cells:
@@ -6441,6 +6640,8 @@ func _lod_pass() -> void:
 ## the wall or the river. A tree in the middle of a road was a bug in every
 ## scatter pass that had its own ad-hoc test; they all use this now.
 func _collect_road_segs() -> void:
+    if _auth_on:
+        return
     var done := {}
     for cell in road_cells:
         for n in Hex.neighbours(cell):
@@ -6607,6 +6808,10 @@ func _pick_shops() -> void:
                 for o in _objs:
                     if (o[0] as Vector3).distance_to(yard) < float(o[1]) + 6.0:
                         clash = true
+                var _yr0 := [Vector2(yard.x, yard.z), Vector2(side.x, side.z), Vector2(f.x, f.z), Vector2(4.6, 4.6)]
+                for other in plots:
+                    if other.has("landmark") and _rects_overlap(_yr0, _rect(other)):
+                        clash = true      # v3: a shop yard never takes a landmark's ground (the Chief's Hall was cleared by one)
                 for other in plots:
                     if other != plot and other.has("shop") and (other["pos"] as Vector3).distance_to(yard) < 12.0:
                         clash = true

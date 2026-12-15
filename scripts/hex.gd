@@ -8,7 +8,7 @@ extends RefCounted
 ## 8 x 10 m) plus yard. ROW_H / COL_W must stay at 0.866 for a regular hex.
 const COL_W := 14.0
 const ROW_H := 12.12
-const COLS := 23
+const COLS := 27
 const ROWS := 19
 
 static func pos(c: int, r: int) -> Vector3:

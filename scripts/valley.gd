@@ -85,7 +85,7 @@ func setup(t) -> void:
     # sites first, then the roads between them, then the trees around the roads
     var ford := _ford()
     var coal := _hamlet("Coalfoot Steading", Vector3(-78.0, 0, bz + 62.0), Vector3(1, 0, 0), "green")
-    var bram := _hamlet("Bramble End", Vector3(ge.x + 48.0, 0, ge.z - 42.0), Vector3(0, 0, 1), "red")
+    var bram := _hamlet("Bramble End", Vector3(ge.x + 34.0, 0, ge.z + 68.0), Vector3(0, 0, 1), "red")   # v3: south-east of the range, clear of the mine
     var ash := _camp(Vector3(28.0, 0, bz + 104.0))
     var ruin := _ruins(Vector3(-88.0, 0, -178.0))
     # the South Road: off the bridge, a fork for Coalfoot, on into the Ashwood
@@ -459,6 +459,7 @@ func _forest(c: Vector3) -> void:
             _rng.randf() * TAU, _rng.randf_range(1.0, 1.7))
         if nd == null:
             continue
+        _far_cull(nd, 230.0)
         town._objs.append([tp, 1.2])
         n += 1
         if _rng.randf() < 0.35:
@@ -585,6 +586,15 @@ func _closest_on(p: Vector3, a: Vector3, b: Vector3) -> Vector3:
 func _process(delta: float) -> void:
     if town == null or town.get("nav") == null:
         return
+    if not wisps.is_empty():
+        var wt := Time.get_ticks_msec() * 0.001
+        for w in wisps:
+            var wn: Node3D = w["node"]
+            if is_instance_valid(wn):
+                var hm: Vector3 = w["home"]
+                var ph: float = w["ph"]
+                var wr: float = w["r"]
+                wn.position = Vector3(hm.x + cos(wt * 0.23 + ph) * wr, 1.3 + sin(wt * 0.9 + ph) * 0.5, hm.z + sin(wt * 0.19 + ph * 1.3) * wr)
     _say_t -= delta
     _trip_t -= delta
     if _trip_t <= 0.0:
@@ -879,6 +889,7 @@ func _copse(center: Vector3, count: int) -> void:
         var nd: Node3D = town._spawn_raw(NATURE, nm, Vector3(tp.x, float(town.height_at(tp.x, tp.z)) - 0.05, tp.z), _rng.randf() * TAU, _rng.randf_range(1.0, 1.6))
         if nd == null:
             continue
+        _far_cull(nd, 230.0)
         town._objs.append([tp, 1.2])
         n += 1
         if _rng.randf() < 0.3:
@@ -940,7 +951,7 @@ func _arena() -> void:
     var R: float = town.ARENA_R
     var c2: Vector2 = town.ARENA_C
     var c := Vector3(c2.x, float(town.ARENA_Y), c2.y)
-    var gn := Vector3(6.9, 0, -128.8)
+    var gn := Vector3(0.0, 0, -100.0)
     for g in (town._wall_info as Dictionary).get("gates", []):
         if (g as Vector3).z < gn.z:
             gn = g
@@ -1084,14 +1095,27 @@ func arena_stand(i: int) -> Vector3:
 ## to the walls give the woodcutters real timber; and three bandit camps ring the town, where raids now start.
 func _frontier() -> void:
     _ore()
-    _grove(Vector3(-228.0, 0, 72.0), 34.0, 70)
-    _grove(Vector3(214.0, 0, 72.0), 32.0, 60)
-    _grove(Vector3(168.0, 0, -178.0), 30.0, 50)
-    var wc := _find(Vector3(-228.0, 0, 72.0), 7.0)
+    # v3 (Mr E 15 Dec: "a much larger forest", "bandit camps are way too close"): four big woods and the camps a
+    # hundred metres and more beyond the walls, at the edge of the flat floor.
+    _grove(Vector3(-250.0, 0, 55.0), 52.0, 260)
+    _grove(Vector3(-170.0, 0, -185.0), 46.0, 190)
+    _grove(Vector3(262.0, 0, 15.0), 34.0, 130)
+    _grove(Vector3(150.0, 0, 235.0), 40.0, 120)
+    var wc := _find(Vector3(-250.0, 0, 55.0), 7.0)
     sites["the Greenwood"] = {"pos": wc, "door": wc + Vector3(6.0, 0, -4.0), "kind": "grove"}
-    _bandit_camp(Vector3(-236.0, 0, -62.0), "Bandit camp 1")
-    _bandit_camp(Vector3(-150.0, 0, -222.0), "Bandit camp 2")
-    _bandit_camp(Vector3(232.0, 0, -128.0), "Bandit camp 3")
+    var nw := _find(Vector3(-170.0, 0, -185.0), 7.0)
+    sites["the Northwood"] = {"pos": nw, "door": nw + Vector3(6.0, 0, -4.0), "kind": "grove"}
+    var ew := _find(Vector3(262.0, 0, 15.0), 7.0)
+    sites["the Eastwood"] = {"pos": ew, "door": ew + Vector3(6.0, 0, -4.0), "kind": "grove"}
+    biomes["greenwood"] = [wc, 52.0]
+    biomes["northwood"] = [nw, 46.0]
+    biomes["eastwood"] = [ew, 34.0]
+    biomes["southwood"] = [Vector3(150.0, 0, 235.0), 40.0]
+    _swamp(Vector3(-235.0, 0, 205.0), 46.0)
+    _bandit_camp(Vector3(-278.0, 0, -75.0), "Bandit camp 1")
+    _bandit_camp(Vector3(-205.0, 0, -205.0), "Bandit camp 2")
+    _bandit_camp(Vector3(272.0, 0, -125.0), "Bandit camp 3")
+    _bandit_camp(Vector3(240.0, 0, 175.0), "Bandit camp 4")
 
 func _tint(n: Node, m: Material) -> void:
     if n is MeshInstance3D:
@@ -1170,6 +1194,7 @@ func _grove(c0: Vector3, rad: float, count: int) -> void:
             _rng.randf() * TAU, _rng.randf_range(1.0, 1.7))
         if nd == null:
             continue
+        _far_cull(nd, 230.0)
         town._objs.append([tp, 1.2])
         n += 1
         if _rng.randf() < 0.3:
@@ -1182,6 +1207,117 @@ func _grove(c0: Vector3, rad: float, count: int) -> void:
     if bool(town.is_clear(sp, 1.0)):
         _resident(sp, Vector3(-1, 0, -1), "lumberjack", "Barbarian.glb", Color(0.78, 0.60, 0.40))
         town._objs.append([sp, 1.0])
+
+## keep a big wood cheap: its meshes fade out beyond `dist`
+func _far_cull(n: Node, dist: float) -> void:
+    if n is GeometryInstance3D:
+        (n as GeometryInstance3D).visibility_range_end = dist
+        (n as GeometryInstance3D).visibility_range_end_margin = 20.0
+        (n as GeometryInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+    for c in n.get_children():
+        _far_cull(c, dist)
+
+var wisps: Array = []
+var biomes := {}          # name -> [centre, radius]; wildlife.gd reads these
+
+## v3 (Mr E 15 Dec: "you can add swamp area"): the Mire, a drowned corner of the valley beyond the river: murky
+## shallows in overlapping pools, dead trees, reeds, lily pads, toadstools, and will-o'-wisps. Bog boars and a bog
+## brute live here (wildlife.gd); the wisps drift over it (animated in _process).
+func _swamp(want: Vector3, rad: float) -> void:
+    var c := _find(want, 16.0)
+    var water := StandardMaterial3D.new()
+    water.albedo_color = Color(0.13, 0.20, 0.14, 0.82)
+    water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    water.roughness = 0.18
+    water.metallic = 0.25
+    var mud := StandardMaterial3D.new()
+    mud.albedo_color = Color(0.20, 0.17, 0.11)
+    mud.roughness = 1.0
+    var n_pools := 0
+    for k in range(9):
+        var a := _rng.randf() * TAU
+        var rr := sqrt(_rng.randf()) * rad * 0.62
+        var pc := c + Vector3(cos(a), 0, sin(a)) * rr
+        var pr := _rng.randf_range(8.0, 15.0)
+        if absf(pc.x) > edge - pr - 4.0 or absf(pc.z) > edge - pr - 4.0 or float(town.call("river_dist", pc.x, pc.z)) < pr + 8.0:
+            continue
+        var mm := MeshInstance3D.new()
+        var cm := CylinderMesh.new()
+        cm.top_radius = pr
+        cm.bottom_radius = pr
+        cm.height = 0.06
+        cm.radial_segments = 20
+        mm.mesh = cm
+        mm.material_override = water
+        mm.position = Vector3(pc.x, 0.42, pc.z)
+        add_child(mm)
+        var mb := MeshInstance3D.new()
+        var bm := CylinderMesh.new()
+        bm.top_radius = pr + 2.5
+        bm.bottom_radius = pr + 3.5
+        bm.height = 0.05
+        bm.radial_segments = 20
+        mb.mesh = bm
+        mb.material_override = mud
+        mb.position = Vector3(pc.x, 0.38, pc.z)
+        add_child(mb)
+        town._objs.append([pc, pr * 0.5])
+        n_pools += 1
+        for l in range(3):
+            var la := _rng.randf() * TAU
+            var lp := pc + Vector3(cos(la), 0, sin(la)) * _rng.randf_range(0.0, pr * 0.85)
+            var lily: Node3D = town._spawn_raw("res://assets/fishing/", "waterlily_A", Vector3(lp.x, 0.47, lp.z), _rng.randf() * TAU, _rng.randf_range(1.2, 2.2))
+            if lily != null:
+                _far_cull(lily, 140.0)
+    var n_dead := 0
+    var tries := 0
+    while n_dead < 34 and tries < 300:
+        tries += 1
+        var a2 := _rng.randf() * TAU
+        var tp := c + Vector3(cos(a2), 0, sin(a2)) * sqrt(_rng.randf()) * rad
+        if not bool(town.is_clear(tp, 1.4)) or float(town.call("river_dist", tp.x, tp.z)) < 9.0:
+            continue
+        var dt: Node3D = town._spawn_raw(NATURE, "DeadTree_%d" % (1 + _rng.randi() % 5), Vector3(tp.x, float(town.height_at(tp.x, tp.z)) - 0.05, tp.z),
+            _rng.randf() * TAU, _rng.randf_range(0.9, 1.6))
+        if dt == null:
+            continue
+        _far_cull(dt, 200.0)
+        town._objs.append([tp, 1.0])
+        n_dead += 1
+    for i in range(110):
+        var a3 := _rng.randf() * TAU
+        var rp := c + Vector3(cos(a3), 0, sin(a3)) * sqrt(_rng.randf()) * (rad + 6.0)
+        if float(town.call("river_dist", rp.x, rp.z)) < 8.0:
+            continue
+        var kind: String = ["Grass_Wispy_Tall", "Grass_Wispy_Tall", "Fern_1", "Mushroom_Common", "Mushroom_Laetiporus", "Bush_Common"][_rng.randi() % 6]
+        var pl: Node3D = town._spawn_raw(NATURE, kind, Vector3(rp.x, float(town.height_at(rp.x, rp.z)), rp.z), _rng.randf() * TAU, _rng.randf_range(0.6, 1.3))
+        if pl != null:
+            _far_cull(pl, 150.0)
+    for i in range(7):
+        var wa := _rng.randf() * TAU
+        var wp := c + Vector3(cos(wa), 0, sin(wa)) * _rng.randf_range(4.0, rad * 0.8)
+        var orb := MeshInstance3D.new()
+        var sm := SphereMesh.new()
+        sm.radius = 0.22
+        sm.height = 0.44
+        orb.mesh = sm
+        var om := StandardMaterial3D.new()
+        om.albedo_color = Color(0.55, 1.0, 0.7)
+        om.emission_enabled = true
+        om.emission = Color(0.35, 1.0, 0.55)
+        om.emission_energy_multiplier = 3.0
+        orb.material_override = om
+        orb.position = Vector3(wp.x, 1.5, wp.z)
+        var wl := OmniLight3D.new()
+        wl.light_color = Color(0.4, 1.0, 0.6)
+        wl.light_energy = 0.9
+        wl.omni_range = 7.0
+        orb.add_child(wl)
+        add_child(orb)
+        wisps.append({"node": orb, "home": wp, "ph": _rng.randf() * TAU, "r": _rng.randf_range(3.0, 9.0)})
+    sites["the Mire"] = {"pos": c, "door": c + Vector3(0, 0, -rad - 4.0), "kind": "swamp"}
+    biomes["swamp"] = [c, rad]
+    print("SWAMP at ", c, " pools=", n_pools, " dead trees=", n_dead)
 
 func _bandit_camp(want: Vector3, nm: String) -> void:
     var c := _find(want, 13.0)

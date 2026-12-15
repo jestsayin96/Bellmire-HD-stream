@@ -909,6 +909,7 @@ func _ready() -> void:
     _find_scar()
     _load_materials()
     _pick_centres()
+    _centre_the_keep()
     _assign_hexes()
     _colour_by_adjacency()
     _lay_roads()
@@ -1001,6 +1002,31 @@ func _pick_centres() -> void:
             if ok or tries > 4000:
                 centre_of[id] = c
                 break
+
+## Mr E 14 Dec: the Chief's Hall belongs in the very middle of Bellmire (it grows into a castle), not out
+## on the east edge by the market. The keep district takes the hex nearest the middle of the town; if
+## another district's centre already sits within 4 hexes of it, those two swap centres instead.
+func _centre_the_keep() -> void:
+    if not centre_of.has("keep"):
+        return
+    var mid := _cell_near(Vector3(0.0, 0.0, -3.0))
+    var near_id := ""
+    var nd := 1e9
+    for id in centre_of:
+        if id == "keep":
+            continue
+        var dd: float = Hex.dist(centre_of[id], mid)
+        if dd < nd:
+            nd = dd
+            near_id = id
+    if near_id == "" or nd >= 4.0:
+        centre_of["keep"] = mid
+    else:
+        var tmp: Vector2i = centre_of["keep"]
+        centre_of["keep"] = centre_of[near_id]
+        centre_of[near_id] = tmp
+    var kp := Hex.pos((centre_of["keep"] as Vector2i).x, (centre_of["keep"] as Vector2i).y)
+    print("[KEEP-CENTRE] keep district centre hex ", centre_of["keep"], " at (", snappedf(kp.x, 0.1), ", ", snappedf(kp.z, 0.1), ") swapped_with=", near_id if nd < 4.0 else "none")
 
 func _assign_hexes() -> void:
     for cell in Hex.all_cells():

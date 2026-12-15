@@ -191,6 +191,18 @@ func _low(c: Vector3, r: float) -> float:
         lo = minf(lo, float(town.height_at(c.x + cos(a) * r, c.z + sin(a) * r)))
     return lo
 
+## highest ground under a footprint (minus a hair), so a house on a slope or a
+## river bank stands ON the ground with its stone footing showing, not sunk in it
+func _seat(c: Vector3, r: float) -> float:
+    var hi: float = town.height_at(c.x, c.z)
+    var lo: float = hi
+    for k in range(12):
+        var a := TAU * float(k) / 12.0
+        var hh := float(town.height_at(c.x + cos(a) * r, c.z + sin(a) * r))
+        hi = maxf(hi, hh)
+        lo = minf(lo, hh)
+    return maxf(hi - 0.08, lo)
+
 ## a cottage facing `face`; returns its door step
 func _cottage(shape: String, at: Vector3, face: Vector3, livery: String, k := 0.92) -> Vector3:
     var path := "res://assets/buildings/mk_house_%s.glb" % shape
@@ -198,7 +210,7 @@ func _cottage(shape: String, at: Vector3, face: Vector3, livery: String, k := 0.
     if not ResourceLoader.exists(path):
         return at + face * (dep * 0.5 + 1.4)
     var h: Node3D = (load(path) as PackedScene).instantiate()
-    h.position = Vector3(at.x, _low(at, dep * 0.45) - 0.1, at.z)
+    h.position = Vector3(at.x, _seat(at, dep * 0.5), at.z)
     h.rotation.y = atan2(face.x, face.z)
     h.scale = Vector3.ONE * k
     town.add_child(h)

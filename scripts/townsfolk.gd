@@ -147,6 +147,7 @@ const LOD_TICKS := [1, 2, 4, 8]
 ## skeleton was solved twice per step it took. Poses now follow the physics tick.
 const POSE_MODE := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS
 var lod := 0
+static var glide_fixed := 0    # glide guard corrections (see _gait_step)
 static var steps := 0          # walker steps taken, all townsfolk (tools/_d7_test.gd)
 ## D21b: a quick white flash + a damage number so a defender hit reads at
 ## stream distance, matching the raider side (Monster._flash/_number).
@@ -221,6 +222,35 @@ func _gait_step(delta: float) -> void:
 			and not Rig.is_gait(String(_anim.current_animation)):
 		Rig.play(_anim, "Walking_A")     # Mr E: moving across the ground in some other loop = gliding
 	Rig.drive(_anim, _vs, size_k, delta)
+	# GLIDE GUARD (Mr E 14 Dec): a body covering ground with feet that are not walking -
+	# an idle, a stopped or frozen player, a stand gait - is made to walk. Logs the cause
+	# (first few only) so the real source can be found from the log.
+	if not jump and _vs > 0.9 * size_k and cart == null and not _dead_body and not bool(_anim.get_meta("rig_dead", false)) \
+			and String(get_script().get_global_name()) != "Cavalry":
+		var _gc := String(_anim.current_animation)
+		var _oneshot := _gc != "" and not Rig.loops(_gc)
+		var _why := ""
+		if _oneshot:
+			_why = ""
+		elif not _anim.is_playing():
+			_why = "stopped"
+		elif _anim.speed_scale < 0.25:
+			_why = "frozen"
+		elif _gc == "":
+			_why = "noclip"
+		elif _gc == Rig.idle_of(_anim):
+			_why = "idle"
+		elif Rig.loops(_gc) and not Rig.is_gait(_gc):
+			_why = "otherloop:" + _gc
+		if _why != "":
+			glide_fixed += 1
+			if glide_fixed <= 12:
+				print("[GLIDE-FIX] ", _why, " role=", role, " v=", snappedf(_vs, 0.01), " rig_move=", _anim.get_meta("rig_move", false), " gait=", _anim.get_meta("rig_gait", "-"), " lod=", lod)
+			_anim.speed_scale = 1.0
+			_anim.set_meta("rig_gait", "Walking_A")
+			Rig.play(_anim, "Walking_A")
+			if not _anim.is_playing():
+				_anim.play(String(_anim.get_meta("rig_loop", "Walking_A")))
 	# D50: the LOD throttle in _physics_process (nav logic every 2nd/4th frame)
 	# also advanced the animation in chunks - the stutter Mr. E saw on mid-distance
 	# folk. Advance the clip every frame for the clearly-visible lod-1 band (60-120 m)

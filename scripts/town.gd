@@ -3789,7 +3789,12 @@ func _build_sawmill(wood: Material) -> void:
     var pos := Vector3(gw.x - 42.0, 0.0, gw.z + 24.0)
     var f := Vector3(0, 0, -1)                       # faces the west road
     var h: Node3D = (load(path) as PackedScene).instantiate()
-    h.position = Vector3(pos.x, height_at(pos.x, pos.z), pos.z)
+    # seat on the HIGHEST ground under the shed, not the middle (it stood in a pit on the slope)
+    var _sy := height_at(pos.x, pos.z)
+    var _hw := _width_of("lm_sawmill") * 0.45
+    for _o in [Vector2(_hw, 0), Vector2(-_hw, 0), Vector2(0, dep * 0.45), Vector2(0, -dep * 0.45), Vector2(_hw, dep * 0.45), Vector2(-_hw, dep * 0.45), Vector2(_hw, -dep * 0.45), Vector2(-_hw, -dep * 0.45)]:
+        _sy = maxf(_sy, height_at(pos.x + _o.x, pos.z + _o.y))
+    h.position = Vector3(pos.x, _sy - 0.05, pos.z)
     h.rotation.y = atan2(f.x, f.z)
     add_child(h)
     _dress(h, "green")

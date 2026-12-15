@@ -451,7 +451,7 @@ func _subs_pick() -> void:
 			return
 	# Mr E: with ONE enlisted subscriber the "not the same as last" rule emptied the list and the
 	# pane wandered off to a random NPC. Hold on the subscriber's own hero instead.
-	if last != null and is_instance_valid(last) and not (last is Townsfolk) and (last as Node3D).is_inside_tree() \
+	if last != null and is_instance_valid(last) and not (last is Townsfolk and not (last is HeroBody)) and (last as Node3D).is_inside_tree() \
 			and (last as Node3D).is_visible_in_tree():
 		A["node"] = last
 		A["t"] = SUBS_ROT
@@ -801,7 +801,7 @@ func _amb_pick(l: String) -> void:
 		if e0[1] is HeroBody:
 			_hero_ct += 1
 	var folk := town.find_children("*", "Townsfolk", false, false)
-	if _hero_ct > 0 or (last != null and is_instance_valid(last) and not (last is Townsfolk)):
+	if _hero_ct > 0 or (last != null and is_instance_valid(last) and not (last is Townsfolk and not (last is HeroBody))):
 		folk.clear()
 	folk.shuffle()
 	# SV-176 e20: draw from a wider sample of townspeople and weight them

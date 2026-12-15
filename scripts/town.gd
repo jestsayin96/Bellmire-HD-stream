@@ -647,6 +647,7 @@ var people: Array[Townsfolk] = []
 var _market_pos := Vector3.ZERO
 
 func _ready() -> void:
+    get_tree().node_added.connect(_on_node_added_doors)
     # SV-176 e13 / e14: warm the resource cache AND prime Godot's
     # material / shader / texture pipeline for every Bestiary monster
     # at boot by instantiating a throwaway copy of each .glb once.
@@ -1692,6 +1693,68 @@ func _apply_roof_tier() -> void:
 
 ## Swap the glb's textureless materials for the project's shared ones, by name.
 ## glTF keeps material names, so MI_Brick in Blender arrives as MI_Brick here.
+## Mr E Dec 15: "the door is halfway through the frame and halfway through the wall". In the kit's house
+## models every Door_* mesh sits 0.5 m off its DoorFrame_* (the door's origin is its hinge edge). Slide each door
+## sideways, along its own axis, until its centre is the frame's centre. Needs the model inside the tree.
+var _doors_moved := 0
+var _align_calls := 0
+func _on_node_added_doors(nd: Node) -> void:
+    if nd.scene_file_path.begins_with("res://assets/buildings/") and nd.scene_file_path.ends_with(".glb") and not nd.has_meta("doors_aligned"):
+        call_deferred("_align_doors", nd)
+
+func _align_doors(root_n: Node) -> void:
+    if not is_instance_valid(root_n) or root_n.has_meta("doors_aligned"):
+        return
+    _align_calls += 1
+    if not root_n.is_inside_tree():
+        return
+    root_n.set_meta("doors_aligned", true)
+    var all: Array = []
+    var st: Array = [root_n]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        all.append(c)
+        for g in c.get_children():
+            st.append(g)
+    for d in all:
+        if not (d is Node3D) or not String(d.name).begins_with("Door_") or String(d.name).begins_with("DoorFrame"):
+            continue
+        var dn := d as Node3D
+        var dbox := _mesh_box(dn)
+        if dbox.size == Vector3.ZERO:
+            continue
+        for f in all:
+            if not (f is Node3D) or not String(f.name).begins_with("DoorFrame"):
+                continue
+            if (f as Node3D).global_position.distance_to(dn.global_position) > 0.05:
+                continue
+            var fbox := _mesh_box(f as Node3D)
+            if fbox.size == Vector3.ZERO:
+                continue
+            var delta := fbox.get_center() - dbox.get_center()
+            delta.y = 0.0
+            var ax := dn.global_transform.basis.x.normalized()
+            var dx := delta.dot(ax)
+            if absf(dx) > 0.02 and absf(dx) < 1.0:
+                dn.global_position += ax * dx
+                _doors_moved += 1
+            break
+
+func _mesh_box(n: Node3D) -> AABB:
+    var box := AABB()
+    var first := true
+    var st: Array = [n]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is VisualInstance3D and not (c is Light3D):
+            var ab: AABB = (c as VisualInstance3D).global_transform * (c as VisualInstance3D).get_aabb()
+            if ab.size != Vector3.ZERO:
+                box = ab if first else box.merge(ab)
+                first = false
+        for g in c.get_children():
+            st.append(g)
+    return box
+
 func _dress(node: Node, livery: String) -> void:
     if node is MeshInstance3D:
         var mi := node as MeshInstance3D
@@ -1894,6 +1957,7 @@ func _build() -> void:
             plot["door_in"] = Vector3(dw.x, height_at(dw.x, dw.z), dw.z) - fw * 0.5
             plot["door"] = Vector3(dw.x, height_at(dw.x, dw.z), dw.z) + fw * 1.4
         add_child(h)
+        _align_doors(h)
         var lv: String = String(livery_of.get(plot["district"], "red"))
         _dress(h, lv)
     print("[BURIAL] houses=", _bury_total, " lifted=", _bury_fixed, " max_lift=", snappedf(_bury_max, 0.01))
@@ -3581,6 +3645,7 @@ func _measure_houses() -> void:
             continue
         var n: Node3D = (load(hpath) as PackedScene).instantiate()
         add_child(n)
+        _align_doors(n)
         var box := AABB()
         var first := true
         var st: Array = [n]

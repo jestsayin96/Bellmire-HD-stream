@@ -221,6 +221,7 @@ func _cottage(shape: String, at: Vector3, face: Vector3, livery: String, k := 0.
     h.rotation.y = atan2(face.x, face.z)
     h.scale = Vector3.ONE * k
     town.add_child(h)
+    town._align_doors(h)
     town._dress(h, livery)
     town._solid_of(h)
     town._objs.append([at, dep * 0.6])

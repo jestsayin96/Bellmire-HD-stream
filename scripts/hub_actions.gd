@@ -271,12 +271,12 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"inn": "rent", "tier": rt} if rt != "" else {"refuse": "Name the room tier (bunk, room, suite or loft)."}
         "room_store":
             var ri := clean(args.get("item", ""))
-            var ra := int(args.get("amount", 0))
+            var ra := int(args.get("amount", 1))   # FIX-ROOMTIER: hub sends no amount -> 1
             if ri == "": return {"refuse": "Name what to store (potions or oil)."}
             return {"inn": "store", "item": ri, "amount": ra} if ra > 0 else {"refuse": "Say how many %s to store." % ri}
         "room_take":
             var ti := clean(args.get("item", ""))
-            var ta := int(args.get("amount", 0))
+            var ta := int(args.get("amount", 1))   # FIX-ROOMTIER
             if ti == "": return {"refuse": "Name what to take (potions or oil)."}
             return {"inn": "take", "item": ti, "amount": ta} if ta > 0 else {"refuse": "Say how many %s to take." % ti}
         "room_upgrade":

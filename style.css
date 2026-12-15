@@ -3643,3 +3643,12 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .tabgroup.on{opacity:1;font-weight:700;background:rgba(255,255,255,.12)}
 #tabs button[hidden]{display:none}
 .signin-top{margin:.4rem 0}
+
+/* FIX-MAP live map */
+.livemap{position:relative;display:inline-block;max-width:100%;line-height:0;border:1px solid rgba(255,255,255,.2);border-radius:8px;overflow:hidden}
+.livemap[hidden]{display:none}
+.livemap-img{display:block;width:min(100%,760px);height:auto}
+.livemap-pin{position:absolute;transform:translate(-50%,-50%);line-height:1.1;pointer-events:none;text-align:center}
+.livemap-pin i{display:block;width:10px;height:10px;margin:0 auto;border-radius:50%;background:#e8b84a;border:2px solid #1b1206}
+.livemap-pin b{display:block;margin-top:2px;padding:1px 5px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;font:600 11px/1.2 system-ui,sans-serif;white-space:nowrap}
+.livemap-dot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #000}

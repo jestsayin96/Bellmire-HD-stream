@@ -2240,10 +2240,48 @@ function mapTierIndex(level) {
   const lv = Math.floor(+level);
   return lv < 5 ? 0 : lv < 9 ? 1 : 2;
 }
+// FIX-MAP: the REAL town. The game photographs itself (F7) to icons/map/map_live.png and publishes the same
+// square (t.map.bounds) with landmark pins and live hero dots. Numbers are clamped to the square and only ever
+// reach CSSOM left/top as percentages; every name goes through textContent. No picture on the site -> nothing shown.
+const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
+function renderLiveMap(box, t) {
+  const m = t && t.map, b = m && m.bounds;
+  if (!b || !Number.isFinite(+b.half) || +b.half <= 0) return;
+  const cx = +b.cx || 0, cz = +b.cz || 0, half = +b.half;
+  const pct = (v, c) => Math.max(0, Math.min(100, ((v - (c - half)) / (2 * half)) * 100));
+  const wrap = el("div", "livemap");
+  wrap.hidden = true;                                // stays hidden until the picture really loads
+  const img = document.createElement("img");
+  img.className = "livemap-img"; img.alt = "Top-down view of Bellmire"; img.draggable = false; img.decoding = "async";
+  img.addEventListener("load", () => { wrap.hidden = false; });
+  img.addEventListener("error", () => { wrap.remove(); });
+  img.src = MAP_LIVE_SRC + "?v=" + String(Math.floor(Date.now() / 600000));   // refetched every 10 minutes
+  wrap.append(img);
+  const pins = Array.isArray(m.pins) ? m.pins.slice(0, 20) : [];
+  pins.forEach((p) => {
+    if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
+    const d = el("span", "livemap-pin");
+    d.style.left = pct(+p.x, cx).toFixed(2) + "%"; d.style.top = pct(+p.z, cz).toFixed(2) + "%";
+    d.append(el("i", "", ""), el("b", "", clean(String(p.label || ""), 24)));
+    wrap.append(d);
+  });
+  const dots = Array.isArray(m.heroes) ? m.heroes.slice(0, 60) : [];
+  dots.forEach((p) => {
+    if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
+    const d = el("span", "livemap-dot");
+    d.style.left = pct(+p.x, cx).toFixed(2) + "%"; d.style.top = pct(+p.z, cz).toFixed(2) + "%";
+    d.title = clean(String(p.n || ""), 30);
+    wrap.append(d);
+  });
+  const fig = el("div", "livemap-wrap");
+  fig.append(wrap, el("p", "note quiet", "Live: gold pins are places, white dots are heroes, updated with the town."));
+  box.append(fig);
+}
 function renderMap(t) {
   const box = $("mapBody");
   if (!box) return;
   box.replaceChildren();
+  try { renderLiveMap(box, t); } catch (e) { /* the old picture below still shows */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;
   const lvl = t && t.level != null ? +t.level : NaN;
   const ti = mapTierIndex(lvl);
@@ -2269,7 +2307,7 @@ function renderMap(t) {
   // ---- subtitle
   if (mt && mt.subtitle) box.append(el("p", "map-subtitle", mt.subtitle));
   // B-11: the map art is a growth-stage illustration, not the literal town layout — say so plainly so viewers do not look for streets and buildings here.
-  box.append(el("p", "note map-disclaimer", "This picture shows what size Bellmire has grown to, not where every building sits. The real town is on the stream."));
+  box.append(el("p", "note map-disclaimer", "The picture below shows what size Bellmire has grown to. The live map above (when the game has photographed the town) shows where things actually are."));
 
   // ---- main map image
   const fig = document.createElement("figure");

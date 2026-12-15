@@ -830,7 +830,8 @@ func _dress() -> void:
     var traps := [DungeonParts.spike_trap, DungeonParts.pressure_plate, DungeonParts.fire_trap,
                   DungeonParts.dart_trap, DungeonParts.blade_trap, DungeonParts.pit_trap,
                   DungeonParts.poison_dart, DungeonParts.swarm_trap]
-    for i in range(1 + mini(floor_no / 3, 3)):
+    # Mr E 15 Dec: "traps used to be all over the dungeon and are gone" - more of them, still on the way through
+    for i in range(3 + mini(floor_no / 2, 5)):
         var c: Vector2i = take_route.call()
         if c.x <= -999:
             c = take.call()
@@ -868,6 +869,8 @@ func _dress() -> void:
     await get_tree().process_frame  # FX-6 J: split the _dress stall across frames
     for spec in THEME_PROPS.get(theme, []):
         var c: Vector2i = take.call()
+        if c.x <= -999 and String(spec[0]).begins_with("Bookcase"):
+            continue     # Mr E 15 Dec: bookcases ended up inside and outside the walls - only ever on a proper open cell
         if c.x <= -999:
             # crowded floor (a prison's cells): any open cell with room for it
             # (edge cells too - a stand against a wall is no stranger), never on the stairs

@@ -4064,17 +4064,34 @@ async function pollForToken(deviceCode, intervalS, deadline) {
 async function spotlightMe() {
   try {
     signinSay("Signed in — finding your hero…");
-    const res = await fetch(TW_USERS, { headers: { "Client-Id": TWITCH_CLIENT_ID, Authorization: "Bearer " + twToken } });
-    if (!res.ok) throw new Error("users " + res.status);
-    const j = await res.json();
-    const login = String((j.data && j.data[0] && j.data[0].login) || "").toLowerCase();
-    twLogin = login || null;
-    highlightMyHero(login);
+    let login = "";
+    for (let a = 0; a < 3 && !login; a++) {        // retry: a single hiccup should not fail the sign-in
+      try {
+        const res = await fetch(TW_USERS, { headers: { "Client-Id": TWITCH_CLIENT_ID, Authorization: "Bearer " + twToken } });
+        if (res.ok) {
+          const j = await res.json();
+          login = String((j.data && j.data[0] && j.data[0].login) || "").toLowerCase();
+        }
+      } catch (e) {}
+      if (!login) {
+        // fallback: the OAuth validate endpoint needs no scope and also returns the login
+        try {
+          const vr = await fetch("https://id.twitch.tv/oauth2/validate", { headers: { Authorization: "OAuth " + twToken } });
+          if (vr.ok) { const vj = await vr.json(); login = String(vj.login || "").toLowerCase(); }
+        } catch (e) {}
+      }
+      if (!login) await new Promise((r) => setTimeout(r, 700));
+    }
+    if (!login && typeof twLogin === "string" && twLogin) login = twLogin;   // keep a name we already had
+    if (!login) throw new Error("no login");
+    twLogin = login;
+    // later steps must never be reported as a name-read failure
+    try { highlightMyHero(login); } catch (e) {}
     try { if (lastShopP) renderShops(lastShopP); } catch (e) {}
     try { if (lastSatP) renderSatchel(lastSatP); } catch (e) {}
-    if (chatOpened) chatConnect();                 // reconnect the guild chat with their own voice
+    try { if (chatOpened) chatConnect(); } catch (e) {}   // reconnect the guild chat with their own voice
   } catch (e) {
-    signinSay("Signed in, but couldn't read your Twitch name just now.", "bad");
+    signinSay("Signed in, but couldn't read your Twitch name just now. Tap sign in again.", "bad");
   }
 }
 

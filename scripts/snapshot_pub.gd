@@ -245,6 +245,10 @@ func build_payload() -> Dictionary:
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     out["errand_board"] = _errand_board_block()  # S273: errand board rotation
     out["bounty_board"] = _bounty_board_block()  # S281: bounty board rotation
+    # FIX-MAP: landmark pins + live hero dots for the hub Map tab (same square as the F7 picture)
+    var _ml: Node = town.get_node("MapLive") if town and town.has_node("MapLive") else null
+    if _ml and _ml.has_method("snapshot_block"):
+        out["map"] = _ml.snapshot_block()
     # S284: community boss rally snapshot
     var _rl: Node = town.get_node("Rally") if town and town.has_node("Rally") else null
     if _rl and _rl.has_method("snapshot_data"):

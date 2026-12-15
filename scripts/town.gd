@@ -747,6 +747,10 @@ func _ready() -> void:
     shadow_board.name = "ShadowBoard"
     add_child(shadow_board)
     shadow_board.call_deferred("setup", self)
+    var _map_live: Node = load("res://scripts/map_live.gd").new()      # FIX-MAP: F7 photographs the town for the hub Map tab
+    _map_live.name = "MapLive"
+    add_child(_map_live)
+    _map_live.call_deferred("setup", self)
     var _hero_auto: Node = load("res://scripts/hero_autonomy.gd").new()      # FIX-AUTONOMY: quiet viewer heroes act for themselves
     _hero_auto.name = "HeroAutonomy"
     add_child(_hero_auto)

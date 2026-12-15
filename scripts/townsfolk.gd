@@ -209,13 +209,17 @@ func _gait_step(delta: float) -> void:
 		if v > 15.0:            # a teleport (out of a door, a raid reset)
 			v = _vs
 			jump = true
-		_vs = lerpf(_vs, v, minf(delta * 7.0, 1.0))
+		_vs = lerpf(_vs, v, minf(delta * 12.0, 1.0))   # Mr E: snappier, so the feet start/stop with the body
 	_gp = p
 	# moved along in an idle (a wagon's shove, a pair's shoulder spot, a raid
 	# walking them home) - take the steps, the gait stands them again after
 	if _vs > 0.6 * size_k and not bool(_anim.get_meta("rig_move", false)) \
 			and String(_anim.current_animation) == Rig.idle_of(_anim):
 		Rig.play(_anim, "Walking_A")
+	elif _vs > 1.2 * size_k and not bool(_anim.get_meta("rig_move", false)) \
+			and _anim.current_animation != "" and Rig.loops(String(_anim.current_animation)) \
+			and not Rig.is_gait(String(_anim.current_animation)):
+		Rig.play(_anim, "Walking_A")     # Mr E: moving across the ground in some other loop = gliding
 	Rig.drive(_anim, _vs, size_k, delta)
 	# D50: the LOD throttle in _physics_process (nav logic every 2nd/4th frame)
 	# also advanced the animation in chunks - the stutter Mr. E saw on mid-distance
@@ -342,6 +346,14 @@ static func uacp_variate(root: Node, livery: Color, seed_f: int) -> int:
 			# Skip white-ish Face holdouts and transparent materials.
 			if base.a < 0.05:
 				continue
+			# Mr E (14 Dec): some UACP bodies (the lumberjack Viking "Body") ship a pure-white, untextured
+			# surface, which the HSV jitter cannot colour (saturation 0 stays white). Give those a real cloth
+			# colour from an earth-tone palette, chosen per person. Chef whites are left alone.
+			if base.s < 0.10 and base.v > 0.85 and not String(root.name).contains("Chef") \
+					and (mat as BaseMaterial3D).albedo_texture == null:
+				const CLOTH := [Color(0.42, 0.30, 0.20), Color(0.30, 0.38, 0.26), Color(0.52, 0.22, 0.20),
+					Color(0.26, 0.32, 0.46), Color(0.55, 0.45, 0.28), Color(0.38, 0.26, 0.38), Color(0.34, 0.34, 0.30)]
+				base = CLOTH[rng.randi() % CLOTH.size()]
 			# HSV jitter the base; keep the tint perceptually close.
 			var h := base.h + hue_jit
 			if h < 0.0:

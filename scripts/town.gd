@@ -7812,9 +7812,35 @@ func chat_line(user_id: String, display: String, msg: String) -> String:
     var h := roster.get_hero(user_id)
     if not h.is_empty() and roster.is_alive(user_id) and not heroes.has(user_id):
         _raise(user_id)
+    _reclass_body(user_id)
     if heroes.has(user_id):
         (heroes[user_id] as HeroBody).refresh()
     return out
+
+## Mr E (14 Dec): a hero re-classed to ranger kept the Knight model and armour. When the calling's model no
+## longer matches the body standing in town, raise a fresh body of the right kit at the same spot.
+func _reclass_body(uid: String) -> void:
+    if not heroes.has(uid):
+        return
+    var b = heroes[uid]
+    if not is_instance_valid(b) or (b as Node).get_parent() != self:
+        return                     # on a delve or an errand held elsewhere: leave it be
+    var h := roster.get_hero(uid)
+    if h.is_empty() or not Roster.CLASSES.has(String(h.get("class", ""))):
+        return
+    var want := String((Roster.CLASSES[String(h["class"])] as Dictionary).get("model", ""))
+    if want == "" or String((b as HeroBody).model) == want:
+        return
+    var at: Vector3 = (b as Node3D).global_position
+    var yaw: float = (b as Node3D).rotation.y
+    people.erase(b)
+    heroes.erase(uid)
+    (b as Node).queue_free()
+    _raise(uid)
+    var nb = heroes.get(uid)
+    if nb != null and is_instance_valid(nb):
+        (nb as Node3D).position = at
+        (nb as Node3D).rotation.y = yaw
 
 func _raise(uid: String) -> void:
     var b := HeroBody.new()

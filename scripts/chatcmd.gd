@@ -695,7 +695,21 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
     ## data/commands.json to silence it - that would publish a verb no viewer can call.
     ## Measured at B156 against synthetic lines; no entry in commands.json today is of this origin.
     match verb:
-        "enlist":   out = _enlist(user_id, display, arg, arg2)
+        "enlist":
+                    # Mr E (14 Dec): !enlist <class> <people> [male|female|neutral] - gender words may sit anywhere
+                    var _en: Array = []
+                    var _eg := ""
+                    for _w in parts.slice(1):
+                        var _wl := String(_w).to_lower()
+                        if _wl in ["male", "man", "boy", "he", "m"]:
+                            _eg = "male"
+                        elif _wl in ["female", "woman", "girl", "she", "f"]:
+                            _eg = "female"
+                        elif _wl in ["neutral", "nonbinary", "nb", "they", "enby", "any"]:
+                            _eg = "neutral"
+                        else:
+                            _en.append(_wl)
+                    out = _enlist(user_id, display, String(_en[0]) if _en.size() > 0 else "", String(_en[1]) if _en.size() > 1 else "", _eg)
         "hero":     out = _needs(user_id, func(): return _with_hub(roster.describe(user_id) + _dur_tail(user_id)))
         "inventory", "inv", "bag", "items":
                     out = _needs(user_id, func(): return _with_hub(inventory(user_id)))
@@ -1023,7 +1037,7 @@ func _test_spot(user_id: String, verb: String, arg: String, arg2: String, login:
 ## with a pointer down one path and without it down the other. The memorial arm is deliberately
 ## LEFT BARE - it nudges to `!reroll`, and a line that already carries one instruction does not
 ## want a second.
-func _enlist(user_id: String, display: String, cls: String, species := "") -> String:
+func _enlist(user_id: String, display: String, cls: String, species := "", gender := "") -> String:
     # L5: !enlist <class> <species>, either way round ("!enlist dwarf knight" too)
     if Roster.SPECIES.has(cls) and (species == "" or Roster.CLASSES.has(species)):
         var t := cls
@@ -1039,6 +1053,8 @@ func _enlist(user_id: String, display: String, cls: String, species := "") -> St
     if display == "":
         display = "Stranger"
     var nh := roster.fresh(user_id, display, cls, species)
+    if gender != "":
+        nh["gender"] = gender           # chosen at enlist; "neutral" = they/them
     var sp := Roster.species_of(nh)
     return _with_hub(_pick(ENLIST_OATH) % [nh["name"], "an" if sp in ["elf", "orc"] else "a", sp,
         nh["class"], Roster.SPECIES[sp]["blurb"], Roster.CLASSES[nh["class"]]["blurb"]])

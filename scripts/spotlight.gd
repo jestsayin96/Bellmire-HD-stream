@@ -449,6 +449,13 @@ func _subs_pick() -> void:
 			if (_panes["subs"]["box"] as Control).visible:
 				_snap("subs")
 			return
+	# Mr E: with ONE enlisted subscriber the "not the same as last" rule emptied the list and the
+	# pane wandered off to a random NPC. Hold on the subscriber's own hero instead.
+	if last != null and is_instance_valid(last) and not (last is Townsfolk) and (last as Node3D).is_inside_tree() \
+			and (last as Node3D).is_visible_in_tree():
+		A["node"] = last
+		A["t"] = SUBS_ROT
+		return
 	_amb_pick("subs")
 
 ## SV-182-D: tell a sub with no hero to type !enlist. One tag per uid per
@@ -787,7 +794,15 @@ func _amb_pick(l: String) -> void:
 		for uid in hs:
 			if is_instance_valid(hs[uid]) and (hs[uid] as Node3D).is_visible_in_tree():
 				c.append([2.0, hs[uid]])
+	# Mr E: the subscriber / channel-point / bits panes show VIEWERS' heroes, never NPCs. Townsfolk are
+	# only a last resort when no hero body exists in the town at all (so a fresh stream is not blank).
+	var _hero_ct := 0
+	for e0 in c:
+		if e0[1] is HeroBody:
+			_hero_ct += 1
 	var folk := town.find_children("*", "Townsfolk", false, false)
+	if _hero_ct > 0 or (last != null and is_instance_valid(last) and not (last is Townsfolk)):
+		folk.clear()
 	folk.shuffle()
 	# SV-176 e20: draw from a wider sample of townspeople and weight them
 	# higher so the ambient pane lands on a named villager by default,

@@ -579,6 +579,11 @@ static func species_look(model_root: Node, species: String) -> void:
                     t.position = Vector3(0.15 * s, 0.10, 0.47)
                     att.add_child(t)
             "shard":
+                pass
+            "shard_disabled":
+                # Mr E (14 Dec): this purple prism (0.70, 0.40, 1.0) showed as a slab through the head and chest
+                # on scarkin heroes - its bone-local size/position do not hold across the rigs. Not spawned until
+                # it is re-measured per rig; the scarkin read from their name, skin tint and violet gear glow.
                 var gm := StandardMaterial3D.new()
                 gm.albedo_color = Color(0.70, 0.40, 1.0)
                 gm.emission_enabled = true

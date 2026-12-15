@@ -196,7 +196,9 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
     if want == "Walking_A":
         sc = clampf(vn / GAIT_MPS["Walking_A"], 0.45, WALK_MAX)
     elif want == "Running_B" or want == "Running_A":
-        sc = clampf(vn / float(GAIT_MPS[want]), 0.7, 1.5)
+        # Mr E (14 Dec): heroes / folk now move ~2x faster; the old 1.5x cap let a body outrun its run clip
+        # and glide between steps. Let the clip speed up to match the ground it covers.
+        sc = clampf(vn / float(GAIT_MPS[want]), 0.7, 2.6 if want == "Running_A" else 2.0)
     ap.speed_scale = lerpf(ap.speed_scale, sc, minf(delta * 8.0, 1.0))
 
 ## FX-2: per-request substitutes, tried in order, for clips some rigs (Worker_Male,

@@ -4060,7 +4060,9 @@ function highlightMyHero(login) {
 
 (function () {
   const btn = $("signinBtn");
-  if (btn) btn.addEventListener("click", twitchSignIn);
+  // FIX-SIGNIN: one button. Supabase Twitch sign-in (hero actions) now also asks for the chat scopes, so one
+  // approval does both. The old device-code flow stays as the fallback if the one-step sign-in is not available.
+  if (btn) btn.addEventListener("click", () => { if (typeof window.__bellmireLogin === "function") window.__bellmireLogin(); else twitchSignIn(); });
 })();
 
 // ============================================================ LORE (H12)
@@ -7707,7 +7709,7 @@ function finderOpen(r) {
       const ch = b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
       try { sessionStorage.setItem(VKEY, v); } catch (e) { say("This browser will not let the page remember a sign-in step (private window?). Try a normal window.", true); return; }
       const back = location.origin + location.pathname;
-      location.assign(AUTH + "/authorize?provider=twitch&flow_type=pkce&code_challenge=" + ch + "&code_challenge_method=s256&redirect_to=" + encodeURIComponent(back));
+      location.assign(AUTH + "/authorize?provider=twitch&flow_type=pkce&code_challenge=" + ch + "&code_challenge_method=s256&scopes=" + encodeURIComponent("chat:read chat:edit") + "&redirect_to=" + encodeURIComponent(back));
     } catch (e) { say("Could not start sign-in in this browser.", true); }
   }
   async function finishLogin() {
@@ -7719,9 +7721,18 @@ function finderOpen(r) {
     if (err) { say("Sign-in was not completed: " + clean(err, 120), true); return; }
     let v = ""; try { v = sessionStorage.getItem(VKEY) || ""; sessionStorage.removeItem(VKEY); } catch (e) {}
     if (!v) { say("That sign-in link was not started from this browser. Press the sign-in button again.", true); return; }
-    try { adopt(await authCall("/token?grant_type=pkce", { auth_code: clean(code, 200), code_verifier: v })); say("Signed in."); }
+    try {
+      const _j = await authCall("/token?grant_type=pkce", { auth_code: clean(code, 200), code_verifier: v });
+      adopt(_j); say("Signed in.");
+      // FIX-SIGNIN: the same Twitch sign-in opens guild chat. The Twitch token stays in memory only (adopt() never saves it).
+      if (_j && typeof _j.provider_token === "string" && _j.provider_token) {
+        twToken = _j.provider_token;
+        try { spotlightMe(); } catch (e) {}
+      }
+    }
     catch (e) { say("Sign-in did not finish (" + clean(e.message, 60) + "). Press the button to try again.", true); }
   }
+  window.__bellmireLogin = login;      // FIX-SIGNIN: the top-of-page button runs this single sign-in
   async function logout() {
     const t = session && session.access_token; saveSession(null); rows = []; clearInterval(pollT); pollT = 0;
     if (t) { try { await fetch(AUTH + "/logout", { method: "POST", headers: { apikey: AUTH_KEY, Authorization: "Bearer " + t } }); } catch (e) {} }
@@ -12342,6 +12353,7 @@ function finderOpen(r) {
   // "Cannot access 'dailyRoot' before initialization" in paintDaily.
   // All panel const <x>Root declarations are above this point now.
   session = loadSession();
+  try { const _b = $("signinBtn"); if (_b && session) _b.textContent = "Signed in - click once to turn guild chat on"; } catch (e) {}
   paint();
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });

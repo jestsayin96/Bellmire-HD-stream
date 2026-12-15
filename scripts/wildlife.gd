@@ -293,10 +293,10 @@ func _hostile(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Arr
                     best = dd
                     a["target"] = h
                     a["state"] = "chase"
-            if a["target"] == null and String(a["kind"]) != "boar":
+            if a["target"] == null and String(a["kind"]) != "boar" and Time.get_ticks_msec() >= int(a.get("fed_until", 0)):
                 var pb := float(d["aggro"]) * 0.9
                 for o in animals:
-                    if o == a or o["state"] == "dead" or bool(KINDS[o["kind"]]["hostile"]):
+                    if o == a or o["state"] == "dead" or bool(KINDS[o["kind"]]["hostile"]) or ["unicorn", "spirit", "starhart"].has(String(o["kind"])):
                         continue
                     var on: Node3D = o["node"]
                     if not is_instance_valid(on):
@@ -334,6 +334,7 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
     prey["hp"] = float(prey["hp"]) - 16.0 - rng.randf_range(0.0, 10.0)
     if float(prey["hp"]) <= 0.0 and prey["state"] != "dead":
         prey["state"] = "dead"
+        a["fed_until"] = Time.get_ticks_msec() + 110000
         prey["wait"] = 20.0
         _play(prey, "death")
         a["target"] = null

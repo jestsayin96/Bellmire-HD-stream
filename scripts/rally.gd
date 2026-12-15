@@ -156,6 +156,8 @@ func _draw_boss() -> Dictionary:
 # ── process ───────────────────────────────────────────────
 var _slam_t := 4.0
 var _walk_t := 3.0
+var _slam_n := 0
+var _enraged := false
 
 func _process(delta: float) -> void:
 	if not active:
@@ -196,6 +198,17 @@ func _process(delta: float) -> void:
 		_slam_t = randf_range(5.0, 9.0)
 		var bp: Vector3 = boss_node.global_position
 		Spells.fx(town, "ground_slam", bp + Vector3(0, 0.1, 0), 2.2 if boss_tier >= 2 else 1.6)
+		_slam_n += 1
+		var _ar := _arena_info()
+		if _slam_n % 3 == 0:
+			Spells.fx(town, "boulder", bp + Vector3(randf_range(-7.0, 7.0), 0.1, randf_range(-7.0, 7.0)), 1.4)
+		if boss_tier >= 2 and _slam_n % 4 == 0 and not _ar.is_empty():
+			var _ac: Vector3 = _ar["pos"]
+			var _ca := randf() * TAU
+			Spells.fx(town, "comet", _ac + Vector3(cos(_ca), 0.0, sin(_ca)) * randf_range(4.0, float(_ar["r"]) - 4.0), 1.6)
+		if not _enraged and boss_hp_max > 0 and boss_hp * 10 < boss_hp_max * 3:
+			_enraged = true
+			Spells.fx(town, "black_hole", bp + Vector3(0, 1.6, 0), 1.3, 2.5)
 		if boss_tier >= 2:
 			Spells.fx(town, "stone_spikes", bp + Vector3(0, 0.1, 0), 1.4)
 	# the beast is tethered to the arena: it never leaves the ring
@@ -244,6 +257,8 @@ func _begin_rally() -> void:
 		_spawn_timer = 60.0
 		return
 	boss_name = String(b.get("name", "Unknown Beast"))
+	_enraged = false
+	_slam_n = 0
 	boss_hp_max = int(b.get("hp", 150))
 	boss_hp = boss_hp_max
 	boss_attack = int(b.get("attack", 15))
@@ -371,6 +386,14 @@ func _strike(uid: String, p: Dictionary) -> bool:
 			var to: Vector3 = boss_node.global_position - b.global_position
 			b.rotation.y = atan2(to.x, to.z)
 		Rig.play(b._anim, "1H_Melee_Attack_Chop")
+		var _cls := String(hero.get("class", ""))
+		var _chest: Vector3 = b.global_position + Vector3(0, 1.2, 0)
+		if _cls == "knight" and randf() < 0.35:
+			Spells.fx(town, "shield_block", _chest, 0.8)
+		elif randf() < 0.18:
+			Spells.fx(town, "parry_flash", _chest, 0.8)
+		if _cls == "ranger" and randf() < 0.3:
+			Spells.fx(town, "wind_aura", b.global_position, 0.7, 1.5)
 	# damage = hero attack stat, clamped 1-50
 	var atk := clampi(int(hero.get("attack", 5)), 1, 50)
 	# variance ±20 %

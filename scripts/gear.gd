@@ -8,6 +8,8 @@ extends RefCounted
 
 const ADV := "res://addons/kaykit_character_pack_adventures/Assets/gltf/"
 const KIT := "res://assets/gear/"
+## Mr E's own Blender models (his work, safe in the public repo), exported by tools in Dec 2026. Built along +Y with the grip near the origin, metre-sized.
+const CUS := "res://assets/gear/custom/"
 
 ## a class is a body + weapon FAMILY + offhand (old roster CLASSES)
 const FAMILIES := {
@@ -119,6 +121,11 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
     m.scale = Vector3.ONE * scale
     m.rotation_degrees = held_rot(path)
     att.add_child(m)
+    if path.begins_with(CUS) and path.get_file().contains("Staff"):
+        ## roll the crescent / sun / orb head 45 deg about the shaft so it reads from the front AND the side camera
+        for c in m.get_children():
+            if c is Node3D:
+                (c as Node3D).rotation_degrees.y = 45.0
     if path.begins_with(DUN + "staff_"):
         ## S24: the pack staff's grip slides toward the butt, and the inverted fist turns it end for end.
         ## The model's own children move, so deco_piece measures the moved bounds and the wrap stays in the fist.
@@ -207,24 +214,24 @@ const ART := "res://assets/gear/artifact/"
 ## S80 (System 8 row (b)): the Quaternius Medieval Weapons shields (CC0, LICENSE in the dir), armour tiers 4-5.
 const SHD := "res://assets/gear/shields/"
 const KINDS := {
-    "sword":      {"family": "blade", "noun": "sword", "kit": [DUN + "sword_common.glb", DUN + "sword_uncommon.glb", DUN + "sword_rare.glb", KIT + "sword_C.gltf", ART + "sword_golden.glb"]},
-    "greatsword": {"family": "blade", "noun": "greatsword", "kit": [ADV + "sword_2handed.gltf", ADV + "sword_2handed.gltf", ADV + "sword_2handed_color.gltf", KIT + "sword_D.gltf", ART + "sword_big_golden.glb"]},
-    "dagger":     {"family": "blade", "noun": "dagger", "kit": [DUN + "dagger_common.glb", DUN + "dagger_uncommon.glb", DUN + "dagger_rare.glb", ADV + "dagger.gltf", ART + "dagger_golden.glb"]},
-    "spear":      {"family": "blade", "noun": "spear", "kit": [KIT + "spear_A.gltf", KIT + "spear_A.gltf", KIT + "halberd.gltf", KIT + "halberd.gltf", ART + "spear_golden.glb"]},   # S198: tier 5 wears the _Golden spear (was dead on disk)
-    "axe":        {"family": "axe", "noun": "axe", "kit": [DUN + "axe_common.glb", DUN + "axe_uncommon.glb", DUN + "axe_rare.glb", KIT + "axe_B.gltf", ART + "axe_small_golden.glb"]},
-    "mace":       {"family": "axe", "noun": "mace", "kit": [DUN + "hammer_common.glb", DUN + "hammer_uncommon.glb", DUN + "hammer_rare.glb", KIT + "hammer_B.gltf", ART + "hammer_double_golden.glb"]},
+    "sword":      {"family": "blade", "noun": "sword", "kit": [DUN + "sword_common.glb", DUN + "sword_uncommon.glb", DUN + "sword_rare.glb", CUS + "LongSwordModel.glb", ART + "sword_golden.glb"]},
+    "greatsword": {"family": "blade", "noun": "greatsword", "kit": [ADV + "sword_2handed.gltf", ADV + "sword_2handed.gltf", ADV + "sword_2handed_color.gltf", CUS + "GreatSword.glb", ART + "sword_big_golden.glb"]},
+    "dagger":     {"family": "blade", "noun": "dagger", "kit": [DUN + "dagger_common.glb", DUN + "dagger_uncommon.glb", DUN + "dagger_rare.glb", CUS + "PushDagger.glb", ART + "dagger_golden.glb"]},
+    "spear":      {"family": "blade", "noun": "spear", "kit": [KIT + "spear_A.gltf", KIT + "spear_A.gltf", KIT + "halberd.gltf", CUS + "GlaiveWIP.glb", ART + "spear_golden.glb"]},   # S198: tier 5 wears the _Golden spear (was dead on disk)
+    "axe":        {"family": "axe", "noun": "axe", "kit": [DUN + "axe_common.glb", DUN + "axe_uncommon.glb", DUN + "axe_rare.glb", CUS + "BlackAndGoldAxe.glb", ART + "axe_small_golden.glb"]},
+    "mace":       {"family": "axe", "noun": "mace", "kit": [DUN + "hammer_common.glb", DUN + "hammer_uncommon.glb", DUN + "hammer_rare.glb", CUS + "Jeweled_Warhammer.glb", ART + "hammer_double_golden.glb"]},
     # S20 (System 2 engine half, art's SYSTEM2_WEAPONS (b)): a GREATAXE is double-headed, not a hatchet. Tiers 1-3
     # take the pack's axeDouble_*; 4-5 keep the axe kit until a heavier model exists. "Bearded Greataxe" (t2) and
     # "Ash-Maul Greataxe" (t4) reach it through D94_KIND_WORDS. Added AFTER "mace" so kinds_of("axe")[0] stays "axe".
-    "greataxe":   {"family": "axe", "noun": "greataxe", "kit": [DUN + "axeDouble_common.glb", DUN + "axeDouble_uncommon.glb", DUN + "axeDouble_rare.glb", KIT + "axe_B.gltf", ART + "axe_double_golden.glb"]},
-    "staff":      {"family": "arcane", "noun": "staff", "kit": [DUN + "staff_common.glb", DUN + "staff_uncommon.glb", DUN + "staff_rare.glb", KIT + "staff_B.gltf", SKA + "Skeleton_Staff.gltf"]},
+    "greataxe":   {"family": "axe", "noun": "greataxe", "kit": [DUN + "axeDouble_common.glb", DUN + "axeDouble_uncommon.glb", DUN + "axeDouble_rare.glb", CUS + "AxeModel.glb", ART + "axe_double_golden.glb"]},
+    "staff":      {"family": "arcane", "noun": "staff", "kit": [DUN + "staff_common.glb", DUN + "staff_uncommon.glb", DUN + "staff_rare.glb", CUS + "MoonStaff.glb", CUS + "GoldenStaff.glb"]},
     # D94b: an arcane MACE ("Parish Iron Mace") had no kind and fell back to a staff
-    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", KIT + "hammer_B.gltf", KIT + "hammer_B.gltf", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
-    "wand":       {"family": "arcane", "noun": "wand", "kit": [ADV + "wand.gltf", KIT + "wand_A.gltf", ADV + "wand.gltf", KIT + "wand_A.gltf", KIT + "wand_A.gltf"]},
+    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", KIT + "hammer_B.gltf", CUS + "WarhammerModel.glb", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
+    "wand":       {"family": "arcane", "noun": "wand", "kit": [ADV + "wand.gltf", KIT + "wand_A.gltf", ADV + "wand.gltf", CUS + "SunStaff.glb", CUS + "OrbStaff.glb"]},
     "crossbow":   {"family": "ranged", "noun": "crossbow", "kit": [DUN + "crossbow_common.glb", DUN + "crossbow_uncommon.glb", DUN + "crossbow_rare.glb", ADV + "crossbow_2handed.gltf", SKA + "Skeleton_Crossbow.gltf"]},
     "bow":        {"family": "ranged", "noun": "bow", "kit": [KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", ART + "bow_golden.glb"]},
     # L4: the monk's open hand - a quarterstaff, or bare wrapped fists (no mesh)
-    "quarterstaff": {"family": "open", "noun": "quarterstaff", "kit": [ADV + "staff.gltf", ADV + "staff.gltf", ADV + "staff.gltf", KIT + "staff_B.gltf", SKA + "Skeleton_Staff.gltf"]},
+    "quarterstaff": {"family": "open", "noun": "quarterstaff", "kit": [ADV + "staff.gltf", ADV + "staff.gltf", ADV + "staff.gltf", CUS + "SunStaff.glb", CUS + "OrbStaff.glb"]},
     "wraps":      {"family": "open", "noun": "hand wraps", "bare": true, "kit": ["", "", "", "", ""]},
 }
 
@@ -250,6 +257,15 @@ static func kind_path(kind: String, tier: int) -> String:
 static func held_rot(path: String) -> Vector3:
     if path.begins_with(DUN + "staff_"):
         return Vector3(0, 0, 90)
+    ## Mr E's Blender models: Y-long like the _Golden set. Staffs stand the shaft UP (same +90 about Z as the pack staff);
+    ## guard/head-bearing blades and hammers turn 90 about Y so the wide face shows to the side camera; the axes and the
+    ## long sword already carry their width along the mesh's X, which is the slot's world-down, so they stay plain.
+    if path.begins_with(CUS):
+        var f := path.get_file()
+        if f.contains("Staff"):
+            return Vector3(0, 0, 90)
+        if f.begins_with("GreatSword") or f.contains("Warhammer") or f.begins_with("PushDagger"):
+            return Vector3(0, 90, 0)
     ## S45: the _Golden bow is built along +Y (limbs) with its belly toward +X; held plain it lay FLAT along the
     ## forearm (s45_side, first run). The staff's +90 about Z stands the limbs UP and turns the belly forward.
     if path == ART + "bow_golden.glb":
@@ -293,6 +309,11 @@ const SHD_SCALE := {"shield_heater_2.fbx": 0.43, "shield_round_2.fbx": 0.54, "sh
 ## the KayKit weapon bits are modelled ~1.6x a KayKit hand
 ## D94b: except the bow - at x0.62 the KayKit bow was a toy in the fist and a "Greatbow" read small
 static func hand_scale(path: String) -> float:
+    if path.begins_with(CUS):
+        ## exported at metre size; the wand slot borrows the short staffs at about half length, the push dagger is blown up to a knife
+        if path.get_file() in ["PushDagger.glb"]:
+            return 1.5
+        return 1.0
     if path.ends_with("bow_A_withString.gltf"):
         return 0.92
     ## S19: the S18 staff was not lying wrong, it was SMALL. The Adventurers' own staff.gltf - which reads

@@ -46,3 +46,4 @@ __pycache__/
 
 # restricted packs (no redistribution): used on this PC only, never committed
 assets/local_only/
+_bm_in/

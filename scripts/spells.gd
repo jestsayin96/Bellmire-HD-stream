@@ -423,6 +423,7 @@ static func _heal(root: Node, p: Vector3, col: Color) -> void:
     _free_after(up, 2.2)
     _ground_ring(root, p, col, 1.4, 1.4, 0.55)
     _flash(root, p + Vector3(0, 1, 0), col, 1.0)
+    fx(root, "tidal_nova", p, 0.5)             # a soft ring of water washes outward
 
 ## a shimmering shell that pops up, holds, and fades
 static func _ward(root: Node, p: Vector3, col: Color) -> void:
@@ -480,6 +481,7 @@ static func _mend(root: Node, from: Vector3, to: Vector3, col: Color) -> void:
     root.add_child(glow)
     glow.global_position = to
     _free_after(glow, 1.8)
+    fx(root, "water_impact", to, 0.6)
 
 ## a jagged crackle of light between two points, gone in a blink
 static func _arc_line(root: Node, a: Vector3, b: Vector3, col: Color) -> void:
@@ -563,6 +565,7 @@ static func _frost(root: Node, from: Vector3, to: Vector3, ground: Vector3, col:
         _burst(root, to, col, 0.8)
         fx(root, "ice_impact", to, 0.9)
         fx(root, "ice_spikes", ground, 0.8)
+        fx(root, "slowed", ground, 0.8, 2.5)      # the frost drags at whoever it hits
         var snow := _particles(Color(0.92, 0.97, 1.0), 60, 1.6, 1.0, Vector2(0.1, 0.4), Vector3(0, -0.8, 0), Vector2(0.5, 1.0))
         root.add_child(snow)
         snow.global_position = ground + Vector3(0, 2.0, 0)
@@ -618,3 +621,4 @@ static func _crackle(root: Node, p: Vector3) -> void:
     c.global_position = p
     _free_after(c, 1.0)
     _flash(root, p, SCAR, 0.6)
+    fx(root, "time_cast", p, 0.7)                  # wild magic: time stutters

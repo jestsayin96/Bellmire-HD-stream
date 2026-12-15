@@ -651,6 +651,28 @@
       "wherebandits",
       "whatmining",
       "whereforest",
+      "wh_signin",
+      "wh_guildchat",
+      "wh_fallen",
+      "wh_chronicle",
+      "wh_map",
+      "wh_lore",
+      "wh_commands",
+      "wh_bands",
+      "wh_shadow",
+      "wh_viewershops",
+      "wh_ford",
+      "wh_notices",
+      "wh_gold",
+      "wh_satchel",
+      "wh_roll",
+      "wh_work",
+      "wh_train",
+      "wh_bet",
+      "wh_rally",
+      "wh_bank",
+      "wh_town",
+      "wh_hero",
       "howjoinguild",
       "howhub_tabs",
       "mention_bot",
@@ -860,7 +882,7 @@
         ]
       },
       "gear": {
-        "reply": "Gold buys it in town: !forge for a weapon, !armoury for armour, !wear for rings, cloaks and the like. On the hub too, under Shops. The best steel is only found below.",
+        "reply": "Gold buys it in town: !forge for a weapon, !armoury for armour, !wear for rings and cloaks. On the hub: Town > Shops. The best steel is only found below.",
         "phrases": [
           "how do i get gear",
           "how do i buy",
@@ -875,7 +897,7 @@
         ]
       },
       "gold": {
-        "reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter also pays two fifths of shop cost for anything you own and are not wearing - !satchel. On the hub too, under Satchel.",
+        "reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter pays two fifths of shop cost for anything you own and are not wearing. On the hub: My Hero > Satchel.",
         "phrases": [
           "how do i get gold",
           "how+get+gold",
@@ -929,7 +951,7 @@
         ]
       },
       "bug": {
-        "reply": "If you found a bug, head to the guild hall and use the Suggestion Box - !hub to get there. The builders read every one.",
+        "reply": "If you found a bug, use the Suggestion Box: the button at the top of the hub, or the link at the bottom of the page. !hub gets you there. The builders read every one.",
         "phrases": [
           "bug",
           "broken",
@@ -941,7 +963,7 @@
         ]
       },
       "suggest": {
-        "reply": "Got an idea for Bellmire? The guild hall has a Suggestion Box - !hub and look for it. Every suggestion gets read.",
+        "reply": "Got an idea for Bellmire? Hub > Suggestion Box, the button in the top bar (also in the page footer). Every suggestion gets read.",
         "phrases": [
           "suggestion",
           "feature request",
@@ -1000,7 +1022,7 @@
         ]
       },
       "standing": {
-        "reply": "Standing is your place on the guild roll - earned by gold, kills and surviving. The deeper you go, the faster it climbs. !guild shows the ranks. On the hub too, under Guild Roll.",
+        "reply": "Standing is your place on the guild roll, earned by gold, kills and surviving. On the hub: Guild > Guild Roll for the roll, My Hero > Standing for yours. !guild shows the ranks.",
         "phrases": [
           "what is standing",
           "what does standing do",
@@ -1374,7 +1396,7 @@
         ]
       },
       "whatguildhall": {
-        "reply": "The Guild Hall carries every hero's name on the roll, every rank, and the Suggestion Box. !hub takes you to it in your browser.",
+        "reply": "The Guild Hall is the hub itself: every hero's name on Guild > Guild Roll, every rank, and the Suggestion Box in the top bar. !hub takes you there in your browser.",
         "phrases": [
           "what+is+guild+hall",
           "guild+hall+bellmire",
@@ -1397,7 +1419,7 @@
         ]
       },
       "howhero": {
-        "reply": "!hero shows your hero's sheet - class, level, AC, HP, weapon, gold, kills. The hub has the full sheet under My Room.",
+        "reply": "!hero shows your hero's sheet in chat: class, level, AC, HP, weapon, gold, kills. The full sheet is on the hub: My Hero > Heroes, pick your name.",
         "phrases": [
           "what+does+hero+command",
           "how+hero+work",
@@ -1587,7 +1609,7 @@
         ]
       },
       "howinventory": {
-        "reply": "!inventory shows what your hero is carrying - weapon, armour, potions, oil, gold. The hub has the full sheet with every piece named.",
+        "reply": "!inventory shows what your hero carries in chat. The hub has every piece named: My Hero > Satchel for items, My Hero > My Room for what you wear.",
         "phrases": [
           "how+inventory",
           "what+is+inventory",
@@ -1785,7 +1807,7 @@
         ]
       },
       "howsignin": {
-        "reply": "Open !hub, Sign in with Twitch on the Room tab. It does not touch your password - you approve through Twitch, then your hero shows up.",
+        "reply": "Press Sign in with Twitch, the button at the top right of the hub. You approve through Twitch, your password is never touched, and it also turns on guild chat. Then your hero appears.",
         "phrases": [
           "how+sign+in",
           "how+do+i+sign+in",
@@ -1815,7 +1837,7 @@
         ]
       },
       "whathub_extended": {
-        "reply": "The hub is the Guild Hall in your browser. Hero sheets, shops, parties, Chronicle, Suggestion Box. !hub takes you there.",
+        "reply": "The hub is the Guild Hall in your browser. Top tabs: Live, Town, My Hero, Work, Delve, Guild, World, Commands. !hub takes you there. Ask me where to find any one thing.",
         "phrases": [
           "what+can+hub+do",
           "hub+features",
@@ -1851,7 +1873,7 @@
         ]
       },
       "howsell": {
-        "reply": "Sell things one of two ways: type !sell <item> in chat, or open the Bags tab on the hub and hit Sell on a row. Price is 40% of the item's gold value. Worn gear is refused - !wear off <slot> or use My Room to take it off first.",
+        "reply": "Sell with !sell <item> in chat, or hub > My Hero > Satchel and press Sell on a row. The counter pays 40% of shop cost. Worn gear is refused: !wear off <slot> or take it off in My Hero > My Room first.",
         "phrases": [
           "how+sell",
           "how+do+i+sell",
@@ -1864,7 +1886,7 @@
         ]
       },
       "howbet": {
-        "reply": "The Bets tab is on the hub. When a band is in the scar you can wager gold on whether they make it back. The town holds the stake until the outcome. !bet <viewer> <gold> does the same thing in chat.",
+        "reply": "Bets are placed on the hub in My Hero > My Room, in the More block (group Bets), or with !bet <viewer> <gold> in chat. While a band is in the scar you wager on whether they make it back.",
         "phrases": [
           "how+bet",
           "how+do+i+bet",
@@ -1874,7 +1896,7 @@
         ]
       },
       "howcraft": {
-        "reply": "Crafting is on the hub's Craft tab. Drops from delves and fishing give you materials; recipes unlock as the smithy levels. !craft list shows what you can make right now; !craft <recipe> builds one.",
+        "reply": "Hub > Work > Smithy is crafting. Delves and fishing give materials; recipes unlock as the smithy levels. !craft list shows what you can make now; !craft <recipe> builds one.",
         "phrases": [
           "how+craft",
           "what+is+crafting",
@@ -1885,7 +1907,7 @@
         ]
       },
       "howtrain": {
-        "reply": "The Training yard is on the hub's Training tab. Your hero walks over and takes a lesson that raises a stat; each one costs gold. !train enter starts them, !train leave sends them home.",
+        "reply": "Hub > My Hero > Training is the yard. Your hero walks over and takes a lesson that raises a stat; each costs gold. !train enter starts them, !train leave sends them home.",
         "phrases": [
           "how+train",
           "how+do+i+train",
@@ -1896,7 +1918,7 @@
         ]
       },
       "howscout": {
-        "reply": "Scout tab on the hub. Pick an area and your hero sends word out for intel on what lives there and how deep the trouble runs. Cheap; one scout at a time per hero.",
+        "reply": "Hub > Work > Scout. Pick an area and your hero sends word out for intel on what lives there. Cheap; one scout at a time per hero.",
         "phrases": [
           "how+scout",
           "what+is+scout",
@@ -1905,7 +1927,7 @@
         ]
       },
       "howrally2": {
-        "reply": "A town rally is called when a big beast shows up. Join on the hub Rally tab or with !rally join. Your hero then walks to the arena outside town and must stay inside it to fight. It lasts 20 minutes or until the beast falls.",
+        "reply": "A rally is called when a big beast shows up. Join at hub > Delve > Rally (the Join button shows while one is on) or with !rally join. Your hero walks to the arena outside town and must stay inside to fight. 20 minutes or until the beast falls.",
         "phrases": [
           "how+rally",
           "how+do+i+rally",
@@ -1915,7 +1937,7 @@
         ]
       },
       "howerrand": {
-        "reply": "Townsfolk post small jobs on the Jobs board (hub tab, or !errand). Take one and your hero walks to the giver; a short while later the job pays out. Finish before the deadline or it rolls off.",
+        "reply": "Hub > Work > Jobs (or !errand) is the board for small jobs. Take one and your hero walks to the giver; a short while later it pays. Finish before the deadline or it rolls off.",
         "phrases": [
           "how+take+job",
           "how+take+errand",
@@ -1927,7 +1949,7 @@
         ]
       },
       "howbounty": {
-        "reply": "The Bounty board (hub tab) rotates a few quarry each day. Take one and your hero's kills of that kind count toward it. !bounty claim finishes it. Your standing with Bellmire goes up on a claim.",
+        "reply": "Hub > Work > Bounties rotates a few quarry each day. Take one and your hero's kills of that kind count. !bounty claim finishes it and lifts your standing.",
         "phrases": [
           "how+bounty",
           "how+take+bounty",
@@ -1939,7 +1961,7 @@
         ]
       },
       "howdaily": {
-        "reply": "The Daily tab on the hub rolls a d100 once a day for you. Low rolls pay a little gold; high rolls pay a brew or a drop. A streak grows the tier of the reward.",
+        "reply": "Hub > My Hero > Daily rolls a d100 once a day. Low rolls pay a little gold; high rolls pay a brew or a drop. A streak raises the reward tier.",
         "phrases": [
           "how+daily",
           "what+is+daily",
@@ -1950,7 +1972,7 @@
         ]
       },
       "howbank": {
-        "reply": "The Bank tab on the hub keeps your gold safe past a fall. !bank deposit <gold> puts it in, !bank withdraw <gold> takes it out. Your hero walks to the bank for both.",
+        "reply": "Hub > My Hero > Bank keeps your gold safe past a fall. !bank deposit <gold> puts it in, !bank withdraw <gold> takes it out. Your hero walks to the bank for both.",
         "phrases": [
           "how+bank",
           "what+is+bank",
@@ -1962,7 +1984,7 @@
         ]
       },
       "howshopbuy": {
-        "reply": "Shops tab on the hub lists every counter and what they stock. Click Order on a row or type !buy <item>. The engine routes to the right counter - smithy for weapons, armoury for armour, apothecary for brews, general goods for the rest.",
+        "reply": "Hub > Town > Shops lists every counter and what it stocks. Press Order on a row, or type !buy <item>. The engine picks the counter: smithy for weapons, armoury for armour, apothecary for brews.",
         "phrases": [
           "how+buy",
           "how+shop",
@@ -1974,7 +1996,7 @@
         ]
       },
       "howdice": {
-        "reply": "The Dice tab is a 2d6 table. Stake 5-100 gold and throw; 8 or more pays your stake back doubled, anything less the house keeps. !dice <gold> from chat does the same.",
+        "reply": "Hub > Town > The die is a 2d6 table. Stake 5-100 gold and throw; 8 or more pays double, anything less the house keeps. !dice <gold> from chat does the same.",
         "phrases": [
           "how+dice",
           "what+is+dice",
@@ -1984,7 +2006,7 @@
         ]
       },
       "howprestige": {
-        "reply": "When a hero reaches level 10 they can prestige at the Prestige tab - start over with a mark that carries forward. Prestiged heroes earn more and press into harder floors.",
+        "reply": "At level 10 a hero can prestige: hub > My Hero > Prestige. You start over with a mark that carries forward, earn more and press into harder floors.",
         "phrases": [
           "how+prestige",
           "what+is+prestige",
@@ -1994,7 +2016,7 @@
         ]
       },
       "howretreat": {
-        "reply": "The Retreat tab (or !retreat) calls your hero home from the scar. They keep what they carry. A short cooldown before you can delve again.",
+        "reply": "Hub > Delve > Retreat, or !retreat in chat, calls your hero home from the scar. They keep what they carry. A short cooldown before you can delve again.",
         "phrases": [
           "how+retreat",
           "what+is+retreat",
@@ -2005,7 +2027,7 @@
         ]
       },
       "howmyroom": {
-        "reply": "My Room on the hub is where you kit up: wear items, dye your gear, sort your satchel, check your purse. Rent an inn room there too, a safe place between delves. !room points you to it.",
+        "reply": "Hub > My Hero > My Room is where you wear gear, dye it, check your purse and rent an inn room (bunk, room, suite, loft). Extra requests sit in its More block. !room points you there.",
         "phrases": [
           "what+is+my+room",
           "how+rent+room",
@@ -2015,7 +2037,7 @@
         ]
       },
       "howfounda_guild": {
-        "reply": "The Guilds tab on the hub has a Found-a-guild button - 500 gold and you have one of your own. Members put gold in the shared vault and draw from it. From chat: !guild found <name>, !guild join <name>, !guild deposit <gold>.",
+        "reply": "Hub > Guild > Guilds has the Found a guild button: 500 gold and it is yours. Members pool gold in the vault. From chat: !guild found <name>, !guild join <name>, !guild deposit <gold>.",
         "phrases": [
           "how+found+guild",
           "how+make+guild",
@@ -2048,7 +2070,7 @@
         ]
       },
       "howhub_tabs": {
-        "reply": "The hub has a tab for every system: Shops, Bank, Satchel, Daily, Jobs, Bounties, Bets, Dice, Craft, Guilds, Shadow, Rally, Training, Scout, Retreat, Prestige, My Room, plus Live, Boards, Map, Heroes, Bands, Chronicle, Lore and Bestiary for watching.",
+        "reply": "The hub has eight top tabs: Live, Town, My Hero, Work, Delve, Guild, World, Commands. Each opens a row of sub-tabs, e.g. Delve > Bands, The Fallen, Rally, Retreat. Ask me where one thing is.",
         "phrases": [
           "what+tabs+hub",
           "what+can+hub+do",
@@ -2058,7 +2080,7 @@
         ]
       },
       "howjoinguild": {
-        "reply": "To join an existing guild: open the Guilds tab on the hub and pick a guild from the list, or type !guild join <name> in chat. 500 gold starts your own instead.",
+        "reply": "To join a guild: hub > Guild > Guilds, pick one from the list and press Join. Or type !guild join <name> in chat. Founding your own costs 500 gold.",
         "phrases": [
           "join+a+guild",
           "how+join+a+guild",
@@ -2170,8 +2192,299 @@
           "where+are+the+trees"
         ]
       },
+      "wh_signin": {
+        "reply": "Sign in with Twitch is the button at the top right of the hub. One step: it gives you your hero and turns on guild chat. On a phone, the Guild chat button sits beside it.",
+        "phrases": [
+          "where+sign+in",
+          "where+do+i+sign",
+          "where+is+sign+in",
+          "where+is+login",
+          "where+login",
+          "where+log+in",
+          "where+do+i+log+in",
+          "sign+in+button",
+          "where+is+the+sign+in"
+        ]
+      },
+      "wh_guildchat": {
+        "reply": "Guild chat opens from the top bar of the hub. Sign in with Twitch first (top right); that turns it on. On a phone, press the Guild chat button.",
+        "phrases": [
+          "where+guild+chat",
+          "where+is+the+guild+chat",
+          "where+is+the+chat",
+          "where+chat+button",
+          "how+turn+on+chat",
+          "how+do+i+turn+on+chat",
+          "how+open+chat",
+          "where+do+i+chat"
+        ]
+      },
+      "wh_fallen": {
+        "reply": "Hub > Delve > The Fallen lists heroes lost in the scar. To get a lost bag back, see My Hero > Bags.",
+        "phrases": [
+          "where+fallen",
+          "where+is+the+fallen",
+          "where+can+i+see+the+fallen",
+          "where+do+i+find+the+fallen",
+          "where+see+dead",
+          "where+do+dead+heroes+go",
+          "where+is+the+graveyard"
+        ]
+      },
+      "wh_chronicle": {
+        "reply": "Hub > Live > Chronicle is the town's running record: delves, falls, raids, festivals, Harbinger. Hub > Live > Events lists what is current and coming.",
+        "phrases": [
+          "where+chronicle",
+          "where+is+the+chronicle",
+          "where+see+what+happened",
+          "where+is+the+feed",
+          "where+is+the+log",
+          "where+town+news"
+        ]
+      },
+      "wh_map": {
+        "reply": "Hub > Live > Map shows the town and the valley around it.",
+        "phrases": [
+          "where+map",
+          "where+is+the+map",
+          "where+is+the+world+map",
+          "where+world+sites",
+          "where+are+the+world+sites",
+          "where+is+the+arena+on",
+          "where+see+the+town+map",
+          "show+map"
+        ]
+      },
+      "wh_lore": {
+        "reply": "Hub > World has three tabs: Lore (the town's stories, the crier, the dark lords), Bestiary (the monsters) and Encyclopedia (items and terms).",
+        "phrases": [
+          "where+lore",
+          "where+is+the+lore",
+          "where+is+the+bestiary",
+          "where+bestiary",
+          "where+see+the+monsters",
+          "where+monster+list",
+          "where+encyclopedia",
+          "where+is+the+encyclopedia",
+          "where+read+the+lore",
+          "where+is+the+wiki"
+        ]
+      },
+      "wh_commands": {
+        "reply": "Hub > Commands lists every chat command with its arguments. !help in chat shows a short list.",
+        "phrases": [
+          "where+commands",
+          "where+is+the+commands",
+          "where+all+commands",
+          "where+do+i+see+all+commands",
+          "where+command+list",
+          "where+is+the+command+list",
+          "where+see+commands"
+        ]
+      },
+      "wh_bands": {
+        "reply": "Hub > Delve > Bands lists the bands in the scar. To join or start a party, use hub > My Hero > My Room, More block, group Party. In chat, !muster.",
+        "phrases": [
+          "where+band",
+          "where+is+the+band",
+          "where+join+a+band",
+          "where+do+i+join+a+band",
+          "where+start+a+band",
+          "where+do+i+start+a+band",
+          "where+party",
+          "where+join+a+party",
+          "where+do+i+join+a+party",
+          "where+start+a+party",
+          "how+do+i+start+a+party",
+          "how+do+i+start+a+band"
+        ]
+      },
+      "wh_shadow": {
+        "reply": "Hub > Guild > Shadow is the Shadow Guild, and Guild > Hall Business is its extras. Join from the Shadow tab.",
+        "phrases": [
+          "where+shadow",
+          "where+is+the+shadow",
+          "where+is+shadow+guild",
+          "where+find+the+shadow+guild",
+          "where+hall+business",
+          "where+is+the+hall+business"
+        ]
+      },
+      "wh_viewershops": {
+        "reply": "Hub > Town > Viewer Shops lists the stalls viewers run. To open or stock your own, use My Hero > My Room, More block, group Stalls.",
+        "phrases": [
+          "where+viewer+shops",
+          "where+are+the+viewer+shops",
+          "where+stalls",
+          "where+are+the+stalls",
+          "where+open+a+stall",
+          "where+do+i+open+a+shop",
+          "where+player+shops"
+        ]
+      },
+      "wh_ford": {
+        "reply": "Hub > Town > The Ford is the fishing spot's page. In chat, !fish sends your hero to the docks.",
+        "phrases": [
+          "where+the+ford",
+          "where+is+the+ford",
+          "where+fishing",
+          "where+do+i+fish",
+          "where+fish+on+the+hub",
+          "where+fishing+on+the+hub"
+        ]
+      },
+      "wh_notices": {
+        "reply": "Hub > Live has Notices (your messages), Events (what is current and coming) and Season.",
+        "phrases": [
+          "where+notices",
+          "where+are+my+notices",
+          "where+is+notices",
+          "where+my+messages",
+          "where+events",
+          "where+are+the+events",
+          "where+is+the+season",
+          "where+season",
+          "what+is+the+season+tab"
+        ]
+      },
+      "wh_gold": {
+        "reply": "Your gold shows on hub > My Hero > My Room and in your hero's card on My Hero > Heroes. !hero shows it in chat.",
+        "phrases": [
+          "where+my+gold",
+          "where+do+i+see+my+gold",
+          "where+is+my+purse",
+          "where+my+purse",
+          "where+see+my+gold",
+          "where+is+my+money"
+        ]
+      },
+      "wh_satchel": {
+        "reply": "Hub > My Hero > Satchel holds what you carry and what the counter would pay. What you wear is in My Hero > My Room.",
+        "phrases": [
+          "where+satchel",
+          "where+is+my+satchel",
+          "where+is+the+satchel",
+          "where+my+items",
+          "where+my+inventory",
+          "where+do+i+see+my+items",
+          "where+my+gear",
+          "where+is+my+gear"
+        ]
+      },
+      "wh_roll": {
+        "reply": "Hub > Guild > Guild Roll lists every hero by rank. Your own standing is under My Hero > Standing.",
+        "phrases": [
+          "where+guild+roll",
+          "where+is+the+guild+roll",
+          "where+leaderboard",
+          "where+is+the+leaderboard",
+          "where+do+i+see+the+leaderboard",
+          "where+ranking",
+          "where+see+the+ranks",
+          "where+is+the+roll"
+        ]
+      },
+      "wh_work": {
+        "reply": "Hub > Work holds four boards: Bounties (quarry), Jobs (errands), Smithy (crafting) and Scout (intel).",
+        "phrases": [
+          "where+bounties",
+          "where+are+the+bounties",
+          "where+bounty+board",
+          "where+jobs",
+          "where+are+the+jobs",
+          "where+job+board",
+          "where+errands",
+          "where+are+the+errands",
+          "where+smithy",
+          "where+is+the+smithy",
+          "where+craft",
+          "where+do+i+craft",
+          "where+scout",
+          "where+do+i+scout"
+        ]
+      },
+      "wh_train": {
+        "reply": "Hub > My Hero > Training is the yard. !train enter starts a lesson from chat.",
+        "phrases": [
+          "where+train",
+          "where+do+i+train",
+          "where+is+training",
+          "where+training+yard"
+        ]
+      },
+      "wh_bet": {
+        "reply": "There is no Bets tab any more. Place a bet from hub > My Hero > My Room (More block, group Bets) or with !bet <viewer> <gold> in chat.",
+        "phrases": [
+          "where+bet",
+          "where+do+i+bet",
+          "where+do+i+place+a+bet",
+          "where+place+a+bet",
+          "where+bets",
+          "where+is+betting",
+          "where+wager"
+        ]
+      },
+      "wh_rally": {
+        "reply": "Hub > Delve > Rally. The Join button shows while a rally is active. It also shows the arena rules and how much of the beast is left.",
+        "phrases": [
+          "where+rally",
+          "where+is+the+rally",
+          "where+do+i+find+the+rally",
+          "where+join+the+rally",
+          "where+do+i+join+the+rally"
+        ]
+      },
+      "wh_bank": {
+        "reply": "All under hub > My Hero: Bank, Daily, Prestige, Starter Kit, Gold Sinks, Deeds, Standing and Paths. Pick the sub-tab by name.",
+        "phrases": [
+          "where+bank",
+          "where+is+the+bank",
+          "where+daily",
+          "where+is+the+daily",
+          "where+prestige",
+          "where+do+i+prestige",
+          "where+starter+kit",
+          "where+is+the+starter+kit",
+          "where+gold+sinks",
+          "where+deeds",
+          "where+are+the+deeds",
+          "where+is+my+standing",
+          "where+my+standing",
+          "where+paths",
+          "where+do+i+pick+a+path"
+        ]
+      },
+      "wh_town": {
+        "reply": "Hub > Town holds the Town overview, The die (dice table), Shops, Viewer Shops and The Ford.",
+        "phrases": [
+          "where+dice",
+          "where+is+the+dice",
+          "where+is+the+die",
+          "where+shops",
+          "where+are+the+shops",
+          "where+is+the+shop",
+          "where+is+the+town+tab",
+          "where+is+the+town"
+        ]
+      },
+      "wh_hero": {
+        "reply": "Hub > My Hero > Heroes lists every hero; pick yours for the full sheet. Hub > Live > Live and Boards show who is delving right now.",
+        "phrases": [
+          "where+my+hero",
+          "where+do+i+find+my+hero",
+          "where+is+my+hero",
+          "where+heroes",
+          "where+see+my+hero",
+          "where+my+stats",
+          "where+my+sheet",
+          "where+see+who+is+online",
+          "where+who+is+online",
+          "where+boards",
+          "where+is+the+boards"
+        ]
+      },
       "whereinn": {
-        "reply": "The inn is at the tavern, and the clerk there lets rooms: bunk, room, suite or loft. Book one on the hub under My Room. !room points you to it.",
+        "reply": "The inn is at the tavern, and the clerk there lets rooms: bunk, room, suite or loft. Book one on the hub: My Hero > My Room, then pick a tier. !room points you there.",
         "phrases": [
           "where+is+the+inn",
           "where+is+inn",

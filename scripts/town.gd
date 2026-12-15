@@ -9400,6 +9400,10 @@ func _dress_doors() -> void:
         var lan := _yard("Lantern_Wall", d, side, f, 1.15 * hand, -0.45, PI)
         if lan:
             lan.position.y += 2.15
+            # Mr E 14 Dec: wall lanterns floated wherever the wall was not (a tier mesh with a
+            # different front, a dropped house). Hang each from its own iron post so it never floats.
+            var _lg := float(height_at(lan.position.x, lan.position.z))
+            _box(Vector3(0.09, lan.position.y - _lg, 0.09), Vector3(lan.position.x, _lg + (lan.position.y - _lg) * 0.5, lan.position.z), _iron())
         if rng.randf() < 0.75:
             var nm: String = DOOR_BITS[rng.randi() % DOOR_BITS.size()]
             var yo := 0.0 if nm == "Bench" else rng.randf_range(-0.6, 0.6)

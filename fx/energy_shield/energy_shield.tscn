@@ -1,0 +1,673 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/fx_stop.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/energy_shield/sfx/energy_shield_loop.wav" id="loop"]
+[ext_resource type="Shader" path="res://fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://fx/shared/glitch.gdshader" id="sh_glitch"]
+[ext_resource type="Shader" path="res://fx/shared/hex_dome.gdshader" id="sh_hex_dome"]
+[ext_resource type="Shader" path="res://fx/shared/pulse_ring.gdshader" id="sh_pulse_ring"]
+[ext_resource type="AudioStream" path="res://fx/energy_shield/sfx/energy_shield_start_01.wav" id="start1"]
+[ext_resource type="AudioStream" path="res://fx/energy_shield/sfx/energy_shield_start_02.wav" id="start2"]
+[ext_resource type="AudioStream" path="res://fx/energy_shield/sfx/energy_shield_stop_01.wav" id="stop1"]
+[ext_resource type="AudioStream" path="res://fx/energy_shield/sfx/energy_shield_stop_02.wav" id="stop2"]
+
+[sub_resource type="ShaderMaterial" id="mat_dome"]
+render_priority = 0
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = null
+shader_parameter/band_width = null
+shader_parameter/show = null
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_dome"]
+material = SubResource("mat_dome")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_base"]
+render_priority = 1
+shader = ExtResource("sh_pulse_ring")
+shader_parameter/soft_distance = 0.02
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/radius_from = 0.867
+shader_parameter/radius_to = 0.867
+shader_parameter/tube = 0.03
+shader_parameter/ease = null
+shader_parameter/steps = null
+shader_parameter/pulse = null
+shader_parameter/pulse_peak = null
+shader_parameter/travel = null
+shader_parameter/along_from = null
+shader_parameter/along_to = null
+shader_parameter/thin = 0.0
+shader_parameter/delay = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = 1.0
+shader_parameter/fade_steps = null
+shader_parameter/blink = null
+shader_parameter/forward = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="TorusMesh" id="mesh_base"]
+material = SubResource("mat_base")
+inner_radius = 0.9
+rings = 48
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="mat_ripple1"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.0833
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple1"]
+material = SubResource("mat_ripple1")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_ripple2"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.25
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple2"]
+material = SubResource("mat_ripple2")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_ripple3"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.4167
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple3"]
+material = SubResource("mat_ripple3")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_ripple4"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.5833
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple4"]
+material = SubResource("mat_ripple4")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_ripple5"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.75
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple5"]
+material = SubResource("mat_ripple5")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_ripple6"]
+render_priority = 1
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = 0.9167
+shader_parameter/band_width = 0.1667
+shader_parameter/show = 0.05
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_ripple6"]
+material = SubResource("mat_ripple6")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_on"]
+render_priority = 0
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = 1.0
+shader_parameter/strobe = 3.0
+shader_parameter/band = null
+shader_parameter/band_width = null
+shader_parameter/show = null
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = null
+shader_parameter/drop_steps = null
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_on"]
+material = SubResource("mat_on")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_boot"]
+render_priority = 2
+shader = ExtResource("sh_glitch")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/deep = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/cells = 9.0
+shader_parameter/density = 0.3
+shader_parameter/bars = 3.0
+shader_parameter/step_rate = 30.0
+shader_parameter/burst_times = PackedFloat32Array(0, 0.0833, 0.1667, 99, 99, 99, 99, 99)
+shader_parameter/burst_count = 3
+shader_parameter/burst_length = 0.04
+shader_parameter/life = 0.2499
+shader_parameter/jump = null
+shader_parameter/bar_height = null
+shader_parameter/decay = null
+shader_parameter/collapse = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_boot"]
+material = SubResource("mat_boot")
+size = Vector2(1.9, 2.2)
+
+[sub_resource type="ShaderMaterial" id="mat_open"]
+render_priority = 1
+shader = ExtResource("sh_pulse_ring")
+shader_parameter/soft_distance = 0.02
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/radius_from = 0.2
+shader_parameter/radius_to = 0.867
+shader_parameter/tube = 0.03
+shader_parameter/ease = 1.0
+shader_parameter/steps = 3.0
+shader_parameter/pulse = null
+shader_parameter/pulse_peak = null
+shader_parameter/travel = null
+shader_parameter/along_from = null
+shader_parameter/along_to = null
+shader_parameter/thin = null
+shader_parameter/delay = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/fade_steps = null
+shader_parameter/blink = null
+shader_parameter/forward = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="TorusMesh" id="mesh_open"]
+material = SubResource("mat_open")
+inner_radius = 0.9
+rings = 48
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="mat_flash"]
+render_priority = -2
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.22, 0.45, 1, 0.6)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.4
+
+[sub_resource type="QuadMesh" id="mesh_flash"]
+material = SubResource("mat_flash")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="ShaderMaterial" id="mat_off"]
+render_priority = 0
+shader = ExtResource("sh_hex_dome")
+shader_parameter/soft_distance = 0.08
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/radius = 1.25
+shader_parameter/centre = 0.72
+shader_parameter/cells = 4.0
+shader_parameter/line_width = null
+shader_parameter/fill = null
+shader_parameter/edge = null
+shader_parameter/silhouette = null
+shader_parameter/back = null
+shader_parameter/rise = null
+shader_parameter/strobe = null
+shader_parameter/band = null
+shader_parameter/band_width = null
+shader_parameter/show = null
+shader_parameter/grow_from = null
+shader_parameter/grow_time = null
+shader_parameter/drop_from = 0.0
+shader_parameter/drop_steps = 3.0
+shader_parameter/opacity = null
+
+[sub_resource type="SphereMesh" id="mesh_off"]
+material = SubResource("mat_off")
+radius = 1.0
+height = 2.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="mat_shut"]
+render_priority = 1
+shader = ExtResource("sh_pulse_ring")
+shader_parameter/soft_distance = 0.02
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/radius_from = 0.867
+shader_parameter/radius_to = 0.15
+shader_parameter/tube = 0.03
+shader_parameter/ease = 1.0
+shader_parameter/steps = 3.0
+shader_parameter/pulse = null
+shader_parameter/pulse_peak = null
+shader_parameter/travel = null
+shader_parameter/along_from = null
+shader_parameter/along_to = null
+shader_parameter/thin = null
+shader_parameter/delay = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/fade_steps = null
+shader_parameter/blink = null
+shader_parameter/forward = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="TorusMesh" id="mesh_shut"]
+material = SubResource("mat_shut")
+inner_radius = 0.9
+rings = 48
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="mat_crash"]
+render_priority = 2
+shader = ExtResource("sh_glitch")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/deep = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/cells = 9.0
+shader_parameter/density = 0.2
+shader_parameter/bars = 3.0
+shader_parameter/step_rate = 30.0
+shader_parameter/burst_times = PackedFloat32Array(0, 0.0833, 0.1667, 99, 99, 99, 99, 99)
+shader_parameter/burst_count = 3
+shader_parameter/burst_length = 0.035
+shader_parameter/life = 0.25
+shader_parameter/jump = null
+shader_parameter/bar_height = null
+shader_parameter/decay = null
+shader_parameter/collapse = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_crash"]
+material = SubResource("mat_crash")
+size = Vector2(1.9, 2.2)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("start1")
+stream_1/stream = ExtResource("start2")
+
+[sub_resource type="AudioStreamRandomizer" id="snd_stop"]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("stop1")
+stream_1/stream = ExtResource("stop2")
+
+[node name="EnergyShield" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_height = 0.0
+metadata/stage_distance = 4.5
+
+[node name="Dome" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.1
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_dome")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.2499
+
+[node name="Base" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+emitting = false
+amount = 1
+lifetime = 0.1
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_base")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.2499
+
+[node name="Ripple1" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple1")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.5
+
+[node name="Ripple2" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple2")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.6
+
+[node name="Ripple3" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple3")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.7
+
+[node name="Ripple4" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple4")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.8
+
+[node name="Ripple5" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple5")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.9
+
+[node name="Ripple6" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ripple6")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 1.0
+
+[node name="On" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.2499
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_on")
+gravity = Vector3(0, 0, 0)
+
+[node name="Boot" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+emitting = false
+amount = 1
+lifetime = 0.2499
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_boot")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Open" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+emitting = false
+amount = 1
+lifetime = 0.2499
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_open")
+gravity = Vector3(0, 0, 0)
+
+[node name="Flash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flash")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Off" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.25
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_off")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.0
+
+[node name="Shut" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+emitting = false
+amount = 1
+lifetime = 0.25
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_shut")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.0
+
+[node name="Crash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+emitting = false
+amount = 1
+lifetime = 0.25
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_crash")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/on_stop = 0.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")
+volume_db = -10.0
+
+[node name="Loop" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("loop")
+volume_db = -14.0
+
+[node name="Stop" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd_stop")
+volume_db = -10.0

@@ -154,6 +154,8 @@ func _draw_boss() -> Dictionary:
 		return _greater_bag.pop_back()
 
 # ── process ───────────────────────────────────────────────
+var _slam_t := 4.0
+
 func _process(delta: float) -> void:
 	if not active:
 		_spawn_timer -= delta
@@ -173,6 +175,14 @@ func _process(delta: float) -> void:
 		if p["cd"] <= 0.0:
 			if _strike(uid, p):
 				p["cd"] = STRIKE_CD
+	# the beast stamps the sand now and then - a dust ring and a thump the whole valley can see
+	_slam_t -= delta
+	if _slam_t <= 0.0 and is_instance_valid(boss_node) and not participants.is_empty():
+		_slam_t = randf_range(5.0, 9.0)
+		var bp: Vector3 = boss_node.global_position
+		Spells.fx(town, "ground_slam", bp + Vector3(0, 0.1, 0), 2.2 if boss_tier >= 2 else 1.6)
+		if boss_tier >= 2:
+			Spells.fx(town, "stone_spikes", bp + Vector3(0, 0.1, 0), 1.4)
 	# the beast is tethered to the arena: it never leaves the ring
 	if is_instance_valid(boss_node):
 		var a := _arena_info()
@@ -265,6 +275,8 @@ func _show_boss() -> void:
 	m.scale = Vector3.ONE * (3.2 if boss_tier >= 2 else 2.3)
 	m.set_meta("rally_boss", true)
 	boss_node = m
+	Spells.fx(town, "implosion", at + Vector3(0, 2.0, 0), 2.0)
+	Spells.fx(town, "lightning_strike", at, 2.0)
 
 ## the arena ring (valley.gd _arena): pos, r, toward, mouth - empty before the valley is built
 func _arena_info() -> Dictionary:
@@ -314,6 +326,8 @@ func _release(uid: String) -> void:
 func _hide_boss(felled: bool) -> void:
 	if boss_node != null and is_instance_valid(boss_node):
 		if felled and boss_node.has_method("die"):
+			Spells.fx(town, "implosion", boss_node.global_position + Vector3(0, 2.0, 0), 2.5)
+			Spells.fx(town, "orbital_strike", boss_node.global_position, 1.5)
 			boss_node.call("die")
 		else:
 			boss_node.queue_free()
@@ -348,6 +362,9 @@ func _strike(uid: String, p: Dictionary) -> bool:
 	p["damage"] = p.get("damage", 0) + dmg
 	if is_instance_valid(boss_node) and boss_node.has_method("_number"):
 		boss_node.call("_number", float(dmg), false)
+	if is_instance_valid(boss_node):
+		var big := dmg >= 20
+		Spells.fx(town, "critical_hit" if big else "energy_hit", boss_node.global_position + Vector3(randf_range(-0.8, 0.8), randf_range(1.2, 3.0), randf_range(-0.8, 0.8)), 1.3 if big else 1.0)
 	if boss_hp <= 0:
 		boss_hp = 0
 		_end_rally("won")

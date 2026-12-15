@@ -1,0 +1,278 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/scale_follow.gd" id="follow"]
+[ext_resource type="Script" path="res://fx/shared/fx_stop.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/comet/sfx/comet_loop.wav" id="loop"]
+[ext_resource type="Shader" path="res://fx/shared/astral_lines.gdshader" id="sh_astral_lines"]
+[ext_resource type="Shader" path="res://fx/shared/astral_tail.gdshader" id="sh_astral_tail"]
+[ext_resource type="Shader" path="res://fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="AudioStream" path="res://fx/comet/sfx/comet_start_01.wav" id="start1"]
+[ext_resource type="AudioStream" path="res://fx/comet/sfx/comet_start_02.wav" id="start2"]
+[ext_resource type="AudioStream" path="res://fx/comet/sfx/comet_stop_01.wav" id="stop1"]
+[ext_resource type="AudioStream" path="res://fx/comet/sfx/comet_stop_02.wav" id="stop2"]
+
+[sub_resource type="ShaderMaterial" id="mat_tail"]
+render_priority = -1
+shader = ExtResource("sh_astral_tail")
+shader_parameter/soft_distance = null
+shader_parameter/pink = Color(1, 0.42, 0.74, 1)
+shader_parameter/blue = Color(0.2, 0.3, 1, 1)
+shader_parameter/star = Color(1, 0.96, 0.86, 1)
+shader_parameter/head = 0.0
+shader_parameter/tail_width = 1.0
+shader_parameter/taper = null
+shader_parameter/breaks = 0.8
+shader_parameter/grow = null
+shader_parameter/by_age = 1.0
+shader_parameter/tint = null
+shader_parameter/wink = null
+shader_parameter/wink_first = null
+shader_parameter/wink_groups = null
+shader_parameter/shaft = null
+shader_parameter/swell = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_tail"]
+material = SubResource("mat_tail")
+size = Vector2(0.26, 0.5)
+
+[sub_resource type="ShaderMaterial" id="mat_dust"]
+render_priority = 1
+shader = ExtResource("sh_astral_tail")
+shader_parameter/soft_distance = null
+shader_parameter/pink = Color(1, 0.42, 0.74, 1)
+shader_parameter/blue = Color(0.2, 0.3, 1, 1)
+shader_parameter/star = Color(1, 0.96, 0.86, 1)
+shader_parameter/head = 0.0
+shader_parameter/tail_width = 1.0
+shader_parameter/taper = null
+shader_parameter/breaks = 0.0
+shader_parameter/grow = null
+shader_parameter/by_age = 1.0
+shader_parameter/tint = 1.0
+shader_parameter/wink = null
+shader_parameter/wink_first = null
+shader_parameter/wink_groups = null
+shader_parameter/shaft = null
+shader_parameter/swell = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_dust"]
+material = SubResource("mat_dust")
+size = Vector2(0.05, 0.15)
+
+[sub_resource type="ShaderMaterial" id="mat_glow"]
+render_priority = -3
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 0.5, 0.8, 0.6)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.45
+
+[sub_resource type="QuadMesh" id="mesh_glow"]
+material = SubResource("mat_glow")
+size = Vector2(0.7, 0.7)
+
+[sub_resource type="ShaderMaterial" id="mat_head"]
+render_priority = 2
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 0.9, 0.95, 1)
+shader_parameter/ray_count = 2.0
+shader_parameter/core_size = 0.42
+
+[sub_resource type="QuadMesh" id="mesh_head"]
+material = SubResource("mat_head")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="mat_spawn"]
+render_priority = 3
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 0.8, 0.92, 1)
+shader_parameter/ray_count = 2.0
+shader_parameter/core_size = 0.3
+
+[sub_resource type="QuadMesh" id="mesh_spawn"]
+material = SubResource("mat_spawn")
+size = Vector2(1.4, 1.4)
+
+[sub_resource type="ShaderMaterial" id="mat_burst"]
+render_priority = 3
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 0.8, 0.92, 1)
+shader_parameter/ray_count = 2.0
+shader_parameter/core_size = 0.3
+
+[sub_resource type="QuadMesh" id="mesh_burst"]
+material = SubResource("mat_burst")
+size = Vector2(1.1, 1.1)
+
+[sub_resource type="ShaderMaterial" id="mat_points"]
+render_priority = 2
+shader = ExtResource("sh_astral_lines")
+shader_parameter/soft_distance = null
+shader_parameter/points = PackedVector2Array(0.4698, 0.171, -0.3217, 0.27, -0.0479, -0.5479, 0.1035, 0.3864, -0.4886, -0.1779, 0.3447, -0.2893, 0, 0, 0, 0)
+shader_parameter/count = 6
+shader_parameter/pink = Color(1, 0.42, 0.74, 1)
+shader_parameter/blue = Color(0.2, 0.3, 1, 1)
+shader_parameter/star = Color(1, 0.96, 0.86, 1)
+shader_parameter/life = 0.27
+shader_parameter/billboard = null
+shader_parameter/ring = null
+shader_parameter/place = null
+shader_parameter/closed = null
+shader_parameter/hub = null
+shader_parameter/line_width = 0.0
+shader_parameter/star_size = 0.09
+shader_parameter/pop_at = null
+shader_parameter/pop_gap = null
+shader_parameter/draw_at = null
+shader_parameter/draw_gap = null
+shader_parameter/erase_at = null
+shader_parameter/erase_gap = null
+shader_parameter/erase_time = null
+shader_parameter/wink_at = 0.11
+shader_parameter/wink_gap = 0.11
+shader_parameter/wink_group = 3
+shader_parameter/wink_time = null
+shader_parameter/fly_from = 0.1
+shader_parameter/fly_at = null
+shader_parameter/fly_time = 0.2
+shader_parameter/run_time = null
+shader_parameter/spin = null
+shader_parameter/turn = null
+shader_parameter/steps = null
+shader_parameter/twinkle = null
+shader_parameter/streak = null
+shader_parameter/fade_from = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_points"]
+material = SubResource("mat_points")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("start1")
+stream_1/stream = ExtResource("start2")
+
+[sub_resource type="AudioStreamRandomizer" id="snd_stop"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("stop1")
+stream_1/stream = ExtResource("stop2")
+
+[node name="Comet" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_move = Vector3(2.5, 0, 0)
+
+[node name="ScaleFollow" type="Node" parent="."]
+script = ExtResource("follow")
+
+[node name="Tail" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.5
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_tail")
+particle_flag_align_y = true
+direction = Vector3(0, 0, 1)
+spread = 3.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 0.8
+angle_max = 360.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.7
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_dust")
+emission_shape = 1
+emission_sphere_radius = 0.06
+particle_flag_align_y = true
+direction = Vector3(0, 0, 1)
+spread = 35.0
+gravity = Vector3(0, -0.4, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 1.0
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+
+[node name="Glow" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 3
+lifetime = 0.3
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_glow")
+gravity = Vector3(0, 0, 0)
+
+[node name="Head" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 3
+lifetime = 0.25
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_head")
+gravity = Vector3(0, 0, 0)
+
+[node name="Spawn" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_spawn")
+gravity = Vector3(0, 0, 0)
+
+[node name="Burst" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.1
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_burst")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.0
+
+[node name="Points" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.27
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_points")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")
+volume_db = -6.0
+
+[node name="Loop" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("loop")
+volume_db = -10.0
+
+[node name="Stop" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd_stop")
+volume_db = -7.0

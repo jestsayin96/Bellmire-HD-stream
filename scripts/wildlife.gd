@@ -330,7 +330,18 @@ func _hostile(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Arr
     _wander(a, n, d, delta)
 
 ## a predator brings down a deer, stag, fox or unicorn
+var _fx_t := 0.0
+## a claw-swipe flash where a blow lands - at most one every 0.35 s so a pack fight stays light
+func _claw_fx(at: Vector3) -> void:
+    var now := Time.get_ticks_msec() / 1000.0
+    if now - _fx_t < 0.35:
+        return
+    _fx_t = now
+    Spells.fx(town as Node, "claw_swipe", at + Vector3(0, 0.9, 0), 0.7)
+
 func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
+    if prey.has("node") and is_instance_valid(prey["node"]):
+        _claw_fx((prey["node"] as Node3D).global_position)
     prey["hp"] = float(prey["hp"]) - 16.0 - rng.randf_range(0.0, 10.0)
     if float(prey["hp"]) <= 0.0 and prey["state"] != "dead":
         prey["state"] = "dead"
@@ -345,6 +356,7 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
 
 ## one round of the fight: the hero hits back for what a hero of his level hits for
 func _exchange(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
+    _claw_fx(n.global_position)
     var lvl := _hero_level(h)
     a["hp"] = float(a["hp"]) - (7.0 + float(lvl) * 1.6 + rng.randf_range(0.0, 6.0))
     if rng.randf() < 0.14:

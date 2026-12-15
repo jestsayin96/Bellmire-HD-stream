@@ -145,6 +145,8 @@ static func cast(kind: String, caster: Node3D, target, in_scar := false, more: A
     Sfx.at(String(SOUND.get(actual, "mana_charge")), hand, -2.0)
     if in_scar:
         Sfx.at("curse", hand, -4.0)
+    if actual == "bolt" or actual == "chain":
+        fx(root, "lightning_cast", hand, 0.8)
     match actual:
         "bolt": _bolt(root, hand, aim, col)
         "heal": _heal(root, ground, col)
@@ -251,6 +253,39 @@ static func _particles(col: Color, amount: int, life: float, radius: float, vel:
 static func _free_after(n: Node, t: float) -> void:
     n.get_tree().create_timer(t).timeout.connect(n.queue_free)
 
+## the real CC0 spell effects (res://fx/<name>/<name>.tscn). They play on spawn and free
+## themselves; a looping one is stopped after `hold` seconds. Returns null if the effect
+## is not in the project, so every call site keeps its hand-made fallback.
+static var _fx_cache := {}
+static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face = null) -> Node3D:
+    var path := "res://fx/%s/%s.tscn" % [nm, nm]
+    if not _fx_cache.has(nm):
+        _fx_cache[nm] = load(path) if ResourceLoader.exists(path) else null
+    var ps = _fx_cache[nm]
+    if ps == null or root == null or not is_instance_valid(root):
+        return null
+    var n := (ps as PackedScene).instantiate() as Node3D
+    if n == null:
+        return null
+    if face is Vector3 and not (face as Vector3).is_equal_approx(at):
+        n.set("play_on_ready", false)
+    root.add_child(n)
+    n.global_position = at
+    n.scale = Vector3.ONE * sc
+    if face is Vector3 and not (face as Vector3).is_equal_approx(at):
+        var d: Vector3 = (face as Vector3) - at
+        if absf(d.normalized().dot(Vector3.UP)) < 0.99:
+            n.look_at(face, Vector3.UP)
+        if n.has_method("play"):
+            n.call("play")
+    if hold > 0.0 and n.has_method("stop"):
+        var tw := n.create_tween()
+        tw.tween_interval(hold)
+        tw.tween_callback(func() -> void:
+            if is_instance_valid(n):
+                n.call("stop"))
+    return n
+
 static func _flash(root: Node, p: Vector3, col: Color, t: float, energy := 3.0, rng := 4.0) -> void:
     var l := OmniLight3D.new()
     l.light_color = col
@@ -335,7 +370,10 @@ static func _fly(n: Node3D, from: Vector3, to: Vector3, on_hit: Callable, orient
 ## a glowing orb that streaks to the target, trailing sparks, and bursts
 static func _bolt(root: Node, from: Vector3, to: Vector3, col: Color) -> void:
     var orb := _orb(root, from, col, 0.22, "lance")
-    _fly(orb, from, to, func() -> void: _burst(root, to, col), true)
+    var landed := func() -> void:
+        _burst(root, to, col)
+        fx(root, "lightning_strike", to - Vector3(0, 0.9, 0), 0.7)
+    _fly(orb, from, to, landed, true)
 
 static func _burst(root: Node, p: Vector3, col: Color, k := 1.0) -> void:
     var b := _particles(col, int(70 * k), 0.7, 0.2, Vector2(2.0, 5.0) * k, Vector3(0, -3, 0), Vector2(0.6, 1.4))
@@ -388,6 +426,7 @@ static func _heal(root: Node, p: Vector3, col: Color) -> void:
 
 ## a shimmering shell that pops up, holds, and fades
 static func _ward(root: Node, p: Vector3, col: Color) -> void:
+    fx(root, "energy_shield", p, 0.8, 3.0)
     var sh := MeshInstance3D.new()
     var sm := SphereMesh.new()
     sm.radius = 1.3
@@ -487,9 +526,12 @@ static func _chain(root: Node, from: Vector3, hops: Array, col: Color) -> void:
 
 ## an ember that flies, bursts in flame and scorches the ground round its mark
 static func _fire(root: Node, from: Vector3, to: Vector3, ground: Vector3, col: Color) -> void:
-    var orb := _orb(root, from, col, 0.26, "ember")
+    var orb: Node3D = fx(root, "fireball", from, 0.8, 0.0, to)
+    if orb == null:
+        orb = _orb(root, from, col, 0.26, "ember")
     _fly(orb, from, to, func() -> void:
         _burst(root, to, col, 1.3)
+        fx(root, "fire_aura", ground, 1.0, 2.2)
         var flame := _particles(Color(1.0, 0.6, 0.15), 110, 0.9, 1.1, Vector2(1.0, 3.0), Vector3(0, 2.5, 0), Vector2(0.9, 1.8))
         root.add_child(flame)
         flame.global_position = ground + Vector3(0, 0.3, 0)
@@ -519,6 +561,8 @@ static func _frost(root: Node, from: Vector3, to: Vector3, ground: Vector3, col:
         shard.look_at_from_position(from, to, Vector3.UP)
     _fly(shard, from, to, func() -> void:
         _burst(root, to, col, 0.8)
+        fx(root, "ice_impact", to, 0.9)
+        fx(root, "ice_spikes", ground, 0.8)
         var snow := _particles(Color(0.92, 0.97, 1.0), 60, 1.6, 1.0, Vector2(0.1, 0.4), Vector3(0, -0.8, 0), Vector2(0.5, 1.0))
         root.add_child(snow)
         snow.global_position = ground + Vector3(0, 2.0, 0)
@@ -547,6 +591,7 @@ static func _smite(root: Node, p: Vector3, col: Color) -> void:
     tw.tween_property(m, "albedo_color:a", 0.0, 0.45)
     _free_after(beam, 0.85)
     _flash(root, p + Vector3(0, 2.0, 0), col, 0.8, 5.0, 6.0)
+    fx(root, "moonbeam", p, 0.8, 1.2)
 
 ## RENEW: a mending that keeps working - motes cling to the one it was laid on
 ## for a few seconds (they follow a body), a slow green ring at their feet

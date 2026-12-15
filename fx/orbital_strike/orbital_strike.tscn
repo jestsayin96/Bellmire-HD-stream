@@ -1,0 +1,392 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/orbital_strike/sfx/orbital_strike_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://fx/orbital_strike/sfx/orbital_strike_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://fx/orbital_strike/sfx/orbital_strike_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://fx/orbital_strike/sfx/orbital_strike_04.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://fx/orbital_strike/sfx/orbital_strike_05.wav" id="s5"]
+[ext_resource type="Shader" path="res://fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://fx/shared/glint.gdshader" id="sh_glint"]
+[ext_resource type="Shader" path="res://fx/shared/holy_halo.gdshader" id="sh_holy_halo"]
+[ext_resource type="Shader" path="res://fx/shared/laser_core.gdshader" id="sh_laser_core"]
+[ext_resource type="Shader" path="res://fx/shared/ripple_ring.gdshader" id="sh_ripple_ring"]
+[ext_resource type="Shader" path="res://fx/shared/spark.gdshader" id="sh_spark"]
+
+[sub_resource type="ShaderMaterial" id="mat_reticle1"]
+render_priority = -3
+shader = ExtResource("sh_holy_halo")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/radius = 0.8
+shader_parameter/thickness = 0.05
+shader_parameter/tilt = null
+shader_parameter/draw = null
+shader_parameter/ticks = 4.0
+shader_parameter/tick_len = 0.1
+shader_parameter/beads = null
+shader_parameter/spin = null
+shader_parameter/fade = null
+shader_parameter/fade_from = null
+shader_parameter/billboard = false
+
+[sub_resource type="PlaneMesh" id="mesh_reticle1"]
+material = SubResource("mat_reticle1")
+
+[sub_resource type="ShaderMaterial" id="mat_reticle2"]
+render_priority = -3
+shader = ExtResource("sh_holy_halo")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/radius = 0.62
+shader_parameter/thickness = 0.05
+shader_parameter/tilt = null
+shader_parameter/draw = null
+shader_parameter/ticks = 4.0
+shader_parameter/tick_len = 0.1
+shader_parameter/beads = null
+shader_parameter/spin = null
+shader_parameter/fade = null
+shader_parameter/fade_from = null
+shader_parameter/billboard = false
+
+[sub_resource type="PlaneMesh" id="mesh_reticle2"]
+material = SubResource("mat_reticle2")
+
+[sub_resource type="ShaderMaterial" id="mat_reticle3"]
+render_priority = -3
+shader = ExtResource("sh_holy_halo")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/radius = 0.44
+shader_parameter/thickness = 0.05
+shader_parameter/tilt = null
+shader_parameter/draw = null
+shader_parameter/ticks = 4.0
+shader_parameter/tick_len = 0.1
+shader_parameter/beads = null
+shader_parameter/spin = null
+shader_parameter/fade = null
+shader_parameter/fade_from = null
+shader_parameter/billboard = false
+
+[sub_resource type="PlaneMesh" id="mesh_reticle3"]
+material = SubResource("mat_reticle3")
+
+[sub_resource type="ShaderMaterial" id="mat_aim"]
+render_priority = 1
+shader = ExtResource("sh_laser_core")
+shader_parameter/soft_distance = 0.1
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/core_width = 0.3
+shader_parameter/body_width = 0.7
+shader_parameter/flicker = 0.4
+shader_parameter/pulse_speed = null
+shader_parameter/pulse_spacing = null
+shader_parameter/pulse_length = null
+shader_parameter/pulse_strength = null
+shader_parameter/pulse_curve = null
+shader_parameter/pulse_clock = null
+shader_parameter/taper = null
+shader_parameter/erupt = null
+shader_parameter/head_start = null
+shader_parameter/thin = null
+shader_parameter/thin_from = null
+shader_parameter/base_fade = 0.35
+shader_parameter/fade = null
+shader_parameter/opacity = null
+shader_parameter/wave = null
+shader_parameter/wave_length = null
+shader_parameter/wave_speed = null
+shader_parameter/tube = null
+
+[sub_resource type="QuadMesh" id="mesh_aim"]
+material = SubResource("mat_aim")
+size = Vector2(0.09, 3.2)
+
+[sub_resource type="ShaderMaterial" id="mat_scorch"]
+render_priority = -3
+shader = ExtResource("sh_ripple_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/trough = Color(0.04, 0.012, 0.012, 0.7)
+shader_parameter/thickness = 0.85
+shader_parameter/start_radius = 0.85
+shader_parameter/reach = 0.85
+shader_parameter/delay = null
+shader_parameter/pop = 0.0
+shader_parameter/ease = null
+shader_parameter/ticks = null
+
+[sub_resource type="PlaneMesh" id="mesh_scorch"]
+material = SubResource("mat_scorch")
+size = Vector2(1.5, 1.5)
+
+[sub_resource type="ShaderMaterial" id="mat_ring"]
+render_priority = -2
+shader = ExtResource("sh_ripple_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/trough = Color(0.04, 0.012, 0.012, 0.7)
+shader_parameter/thickness = 0.2
+shader_parameter/start_radius = 0.2
+shader_parameter/reach = null
+shader_parameter/delay = null
+shader_parameter/pop = null
+shader_parameter/ease = null
+shader_parameter/ticks = null
+
+[sub_resource type="PlaneMesh" id="mesh_ring"]
+material = SubResource("mat_ring")
+size = Vector2(3.6, 3.6)
+
+[sub_resource type="ShaderMaterial" id="mat_beam"]
+render_priority = 1
+shader = ExtResource("sh_laser_core")
+shader_parameter/soft_distance = 0.1
+shader_parameter/core = Color(1, 0.97, 0.92, 1)
+shader_parameter/body = Color(1, 0.22, 0.14, 1)
+shader_parameter/rim = Color(0.75, 0.04, 0.06, 1)
+shader_parameter/core_width = 0.3
+shader_parameter/body_width = 0.55
+shader_parameter/flicker = 0.6
+shader_parameter/pulse_speed = 14.0
+shader_parameter/pulse_spacing = 0.9
+shader_parameter/pulse_length = 0.4
+shader_parameter/pulse_strength = 0.5
+shader_parameter/pulse_curve = null
+shader_parameter/pulse_clock = null
+shader_parameter/taper = null
+shader_parameter/erupt = 0.07
+shader_parameter/head_start = 0.4
+shader_parameter/thin = 1.0
+shader_parameter/thin_from = 0.35
+shader_parameter/base_fade = 0.3
+shader_parameter/fade = null
+shader_parameter/opacity = null
+shader_parameter/wave = null
+shader_parameter/wave_length = null
+shader_parameter/wave_speed = null
+shader_parameter/tube = null
+
+[sub_resource type="QuadMesh" id="mesh_beam"]
+material = SubResource("mat_beam")
+size = Vector2(1.1, 3.2)
+
+[sub_resource type="ShaderMaterial" id="mat_sparks"]
+render_priority = 3
+shader = ExtResource("sh_spark")
+shader_parameter/soft_distance = 0.08
+shader_parameter/hot = Color(1, 0.92, 0.85, 1)
+shader_parameter/cool = Color(1, 0.15, 0.05, 1)
+shader_parameter/appear_at = null
+
+[sub_resource type="QuadMesh" id="mesh_sparks"]
+material = SubResource("mat_sparks")
+size = Vector2(0.03, 0.35)
+
+[sub_resource type="ShaderMaterial" id="mat_flash"]
+render_priority = 3
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(1, 0.2, 0.12, 0.9)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.42
+
+[sub_resource type="QuadMesh" id="mesh_flash"]
+material = SubResource("mat_flash")
+size = Vector2(3.6, 3.6)
+
+[sub_resource type="ShaderMaterial" id="mat_star"]
+render_priority = 4
+shader = ExtResource("sh_glint")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(1, 0.2, 0.12, 1)
+shader_parameter/delay = null
+shader_parameter/pinch = 0.4
+
+[sub_resource type="QuadMesh" id="mesh_star"]
+material = SubResource("mat_star")
+size = Vector2(2.6, 2.6)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+stream_4/stream = ExtResource("s5")
+
+[node name="OrbitalStrike" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_height = 0.0
+metadata/stage_distance = 7.5
+
+[node name="Reticle1" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 1
+lifetime = 0.09
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_reticle1")
+gravity = Vector3(0, 0, 0)
+
+[node name="Reticle2" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 1
+lifetime = 0.09
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_reticle2")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.12
+
+[node name="Reticle3" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 1
+lifetime = 0.09
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_reticle3")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.24
+
+[node name="Aim" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 3.2, 0)
+emitting = false
+amount = 1
+lifetime = 0.35
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_aim")
+gravity = Vector3(0, 0, 0)
+
+[node name="Scorch" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.025, 0)
+emitting = false
+amount = 1
+lifetime = 0.85
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_scorch")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.35
+
+[node name="Ring" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 1
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_ring")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.35
+
+[node name="Beam" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 3.2, 0)
+emitting = false
+amount = 1
+lifetime = 0.55
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_beam")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.35
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+emitting = false
+amount = 22
+lifetime = 0.6
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+lifetime_randomness = 0.4
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_sparks")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.35
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 40.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 9.0
+damping_min = 1.0
+damping_max = 2.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+metadata/delay = 0.35
+
+[node name="Flash" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flash")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.35
+
+[node name="Star" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+emitting = false
+amount = 1
+lifetime = 0.2
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_star")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 0.35
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")

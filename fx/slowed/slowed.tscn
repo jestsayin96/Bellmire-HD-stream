@@ -1,0 +1,331 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/scale_follow.gd" id="follow"]
+[ext_resource type="Script" path="res://fx/shared/fx_stop.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/slowed/sfx/slowed_loop.wav" id="loop"]
+[ext_resource type="Shader" path="res://fx/shared/clock_dial.gdshader" id="sh_clock_dial"]
+[ext_resource type="Shader" path="res://fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://fx/shared/shard.gdshader" id="sh_shard"]
+[ext_resource type="Shader" path="res://fx/shared/time_echo.gdshader" id="sh_time_echo"]
+[ext_resource type="AudioStream" path="res://fx/slowed/sfx/slowed_start_01.wav" id="start1"]
+[ext_resource type="AudioStream" path="res://fx/slowed/sfx/slowed_start_02.wav" id="start2"]
+[ext_resource type="AudioStream" path="res://fx/slowed/sfx/slowed_stop_01.wav" id="stop1"]
+[ext_resource type="AudioStream" path="res://fx/slowed/sfx/slowed_stop_02.wav" id="stop2"]
+
+[sub_resource type="ShaderMaterial" id="mat_dial"]
+render_priority = 1
+shader = ExtResource("sh_clock_dial")
+shader_parameter/soft_distance = null
+shader_parameter/core = null
+shader_parameter/body = null
+shader_parameter/rim = null
+shader_parameter/face = null
+shader_parameter/line = 0.045
+shader_parameter/hands = null
+shader_parameter/turns = null
+shader_parameter/steps = 4.0
+shader_parameter/step_ease = 0.3
+shader_parameter/start = null
+shader_parameter/short_start = null
+shader_parameter/short_turns = null
+shader_parameter/wind = null
+shader_parameter/hold_from = null
+shader_parameter/hold_to = null
+shader_parameter/relay = 16.0
+shader_parameter/sweep = null
+shader_parameter/sweep_keep = null
+shader_parameter/size_from = null
+shader_parameter/size_to = null
+shader_parameter/grow = null
+shader_parameter/grow_steps = null
+shader_parameter/shut = null
+shader_parameter/fade_from = 1.0
+shader_parameter/fade_steps = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_dial"]
+material = SubResource("mat_dial")
+size = Vector2(0.479, 0.479)
+
+[sub_resource type="ShaderMaterial" id="mat_sand"]
+render_priority = 2
+shader = ExtResource("sh_shard")
+shader_parameter/soft_distance = null
+shader_parameter/light = Color(1, 0.9, 0.55, 1)
+shader_parameter/dark = Color(0.72, 0.45, 0.1, 1)
+
+[sub_resource type="QuadMesh" id="mesh_sand"]
+material = SubResource("mat_sand")
+size = Vector2(0.055, 0.055)
+
+[sub_resource type="ShaderMaterial" id="mat_drag"]
+render_priority = 0
+shader = ExtResource("sh_time_echo")
+shader_parameter/soft_distance = null
+shader_parameter/core = null
+shader_parameter/body = null
+shader_parameter/rim = null
+shader_parameter/shape = null
+shader_parameter/radius_from = 1.0
+shader_parameter/radius_to = 1.0
+shader_parameter/grow = null
+shader_parameter/ease = 1.0
+shader_parameter/steps = 6.0
+shader_parameter/line = 0.05
+shader_parameter/ticks = null
+shader_parameter/travel = -0.9
+shader_parameter/span = 0.45
+shader_parameter/show_from = null
+shader_parameter/fade_from = 0.5
+shader_parameter/fade_steps = null
+shader_parameter/billboard = false
+shader_parameter/opacity = 0.75
+
+[sub_resource type="PlaneMesh" id="mesh_drag"]
+material = SubResource("mat_drag")
+size = Vector2(1.25, 1.25)
+
+[sub_resource type="ShaderMaterial" id="mat_sink"]
+render_priority = 1
+shader = ExtResource("sh_time_echo")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(0.8, 0.95, 0.93, 1)
+shader_parameter/body = Color(0.45, 0.72, 0.7, 1)
+shader_parameter/rim = Color(0.16, 0.36, 0.38, 1)
+shader_parameter/shape = null
+shader_parameter/radius_from = 1.0
+shader_parameter/radius_to = 1.0
+shader_parameter/grow = 0.8333
+shader_parameter/ease = 1.0
+shader_parameter/steps = 6.0
+shader_parameter/line = 0.05
+shader_parameter/ticks = null
+shader_parameter/travel = -1.8
+shader_parameter/span = null
+shader_parameter/show_from = null
+shader_parameter/fade_from = 0.8333
+shader_parameter/fade_steps = null
+shader_parameter/billboard = false
+shader_parameter/opacity = 0.9
+
+[sub_resource type="PlaneMesh" id="mesh_sink"]
+material = SubResource("mat_sink")
+size = Vector2(1.35, 1.35)
+
+[sub_resource type="ShaderMaterial" id="mat_whirl"]
+render_priority = 2
+shader = ExtResource("sh_clock_dial")
+shader_parameter/soft_distance = null
+shader_parameter/core = null
+shader_parameter/body = null
+shader_parameter/rim = null
+shader_parameter/face = null
+shader_parameter/line = 0.045
+shader_parameter/hands = null
+shader_parameter/turns = 3.0
+shader_parameter/steps = 0.0
+shader_parameter/step_ease = null
+shader_parameter/start = null
+shader_parameter/short_start = null
+shader_parameter/short_turns = null
+shader_parameter/wind = null
+shader_parameter/hold_from = null
+shader_parameter/hold_to = null
+shader_parameter/relay = null
+shader_parameter/sweep = null
+shader_parameter/sweep_keep = null
+shader_parameter/size_from = null
+shader_parameter/size_to = null
+shader_parameter/grow = null
+shader_parameter/grow_steps = null
+shader_parameter/shut = null
+shader_parameter/fade_from = 1.0
+shader_parameter/fade_steps = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_whirl"]
+material = SubResource("mat_whirl")
+size = Vector2(0.479, 0.479)
+
+[sub_resource type="ShaderMaterial" id="mat_pop"]
+render_priority = 2
+shader = ExtResource("sh_clock_dial")
+shader_parameter/soft_distance = null
+shader_parameter/core = null
+shader_parameter/body = null
+shader_parameter/rim = null
+shader_parameter/face = 0.0
+shader_parameter/line = null
+shader_parameter/hands = false
+shader_parameter/turns = null
+shader_parameter/steps = null
+shader_parameter/step_ease = null
+shader_parameter/start = null
+shader_parameter/short_start = null
+shader_parameter/short_turns = null
+shader_parameter/wind = null
+shader_parameter/hold_from = null
+shader_parameter/hold_to = null
+shader_parameter/relay = null
+shader_parameter/sweep = null
+shader_parameter/sweep_keep = null
+shader_parameter/size_from = 0.4
+shader_parameter/size_to = null
+shader_parameter/grow = 0.45
+shader_parameter/grow_steps = 3.0
+shader_parameter/shut = null
+shader_parameter/fade_from = 0.5
+shader_parameter/fade_steps = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_pop"]
+material = SubResource("mat_pop")
+size = Vector2(0.851, 0.851)
+
+[sub_resource type="ShaderMaterial" id="mat_blink"]
+render_priority = -1
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 0.84, 0.45, 0.8)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.4
+
+[sub_resource type="QuadMesh" id="mesh_blink"]
+material = SubResource("mat_blink")
+size = Vector2(0.8, 0.8)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("start1")
+stream_1/stream = ExtResource("start2")
+
+[sub_resource type="AudioStreamRandomizer" id="snd_stop"]
+random_pitch = 1.05
+random_volume_offset_db = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("stop1")
+stream_1/stream = ExtResource("stop2")
+
+[node name="Slowed" type="Node3D"]
+script = ExtResource("fx")
+
+[node name="ScaleFollow" type="Node" parent="."]
+script = ExtResource("follow")
+
+[node name="Dial" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+emitting = false
+amount = 16
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_dial")
+gravity = Vector3(0, 0, 0)
+
+[node name="Sand" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+emitting = false
+amount = 16
+lifetime = 1.6
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_sand")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.02
+emission_ring_radius = 0.5
+emission_ring_inner_radius = 0.3
+emission_ring_cone_angle = 90.0
+particle_flag_align_y = true
+direction = Vector3(0, -1, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.5
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+
+[node name="Drag" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 4
+lifetime = 2.0
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_drag")
+gravity = Vector3(0, 0, 0)
+
+[node name="Sink" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_sink")
+gravity = Vector3(0, 0, 0)
+
+[node name="Whirl" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+emitting = false
+amount = 1
+lifetime = 0.2
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_whirl")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.0
+
+[node name="Pop" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_pop")
+gravity = Vector3(0, 0, 0)
+metadata/on_stop = 0.2
+
+[node name="Blink" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+emitting = false
+amount = 1
+lifetime = 0.1
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_blink")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/on_stop = 0.2
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")
+volume_db = -10.0
+
+[node name="Loop" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("loop")
+volume_db = -10.0
+
+[node name="Stop" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd_stop")
+volume_db = -9.0

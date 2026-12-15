@@ -1,0 +1,257 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/pulse_impact/sfx/pulse_impact_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://fx/pulse_impact/sfx/pulse_impact_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://fx/pulse_impact/sfx/pulse_impact_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://fx/pulse_impact/sfx/pulse_impact_04.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://fx/pulse_impact/sfx/pulse_impact_05.wav" id="s5"]
+[ext_resource type="Shader" path="res://fx/shared/flash.gdshader" id="sh_flash"]
+[ext_resource type="Shader" path="res://fx/shared/glitch.gdshader" id="sh_glitch"]
+[ext_resource type="Shader" path="res://fx/shared/pulse_plate.gdshader" id="sh_pulse_plate"]
+[ext_resource type="Shader" path="res://fx/shared/pulse_ring.gdshader" id="sh_pulse_ring"]
+
+[sub_resource type="ShaderMaterial" id="mat_flash"]
+render_priority = -2
+shader = ExtResource("sh_flash")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.22, 0.45, 1, 0.9)
+shader_parameter/ray_count = 0.0
+shader_parameter/core_size = 0.4
+
+[sub_resource type="QuadMesh" id="mesh_flash"]
+material = SubResource("mat_flash")
+size = Vector2(3.4, 3.4)
+
+[sub_resource type="ShaderMaterial" id="mat_plate"]
+render_priority = 2
+shader = ExtResource("sh_pulse_plate")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/sides = null
+shader_parameter/size_from = 0.5
+shader_parameter/size_to = null
+shader_parameter/steps = null
+shader_parameter/core_part = null
+shader_parameter/rim_part = null
+shader_parameter/hollow_from = 0.45
+shader_parameter/hollow_steps = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_plate"]
+material = SubResource("mat_plate")
+size = Vector2(2.2, 2.2)
+
+[sub_resource type="ShaderMaterial" id="mat_ring"]
+render_priority = 1
+shader = ExtResource("sh_pulse_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/radius_from = 0.45
+shader_parameter/radius_to = 1.25
+shader_parameter/tube = 0.045
+shader_parameter/ease = 2.0
+shader_parameter/steps = 5.0
+shader_parameter/pulse = null
+shader_parameter/pulse_peak = null
+shader_parameter/travel = null
+shader_parameter/along_from = null
+shader_parameter/along_to = null
+shader_parameter/thin = null
+shader_parameter/delay = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/fade_steps = null
+shader_parameter/blink = null
+shader_parameter/forward = null
+shader_parameter/billboard = true
+shader_parameter/opacity = null
+
+[sub_resource type="TorusMesh" id="mesh_ring"]
+material = SubResource("mat_ring")
+inner_radius = 0.9
+rings = 48
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="mat_hex"]
+render_priority = 1
+shader = ExtResource("sh_pulse_ring")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/radius_from = 0.3
+shader_parameter/radius_to = 0.9
+shader_parameter/tube = 0.035
+shader_parameter/ease = 2.0
+shader_parameter/steps = 4.0
+shader_parameter/pulse = null
+shader_parameter/pulse_peak = null
+shader_parameter/travel = null
+shader_parameter/along_from = null
+shader_parameter/along_to = null
+shader_parameter/thin = null
+shader_parameter/delay = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/fade_steps = null
+shader_parameter/blink = null
+shader_parameter/forward = null
+shader_parameter/billboard = true
+shader_parameter/opacity = null
+
+[sub_resource type="TorusMesh" id="mesh_hex"]
+material = SubResource("mat_hex")
+inner_radius = 0.9
+rings = 6
+ring_segments = 6
+
+[sub_resource type="ShaderMaterial" id="mat_blocks"]
+render_priority = 2
+shader = ExtResource("sh_glitch")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(0.22, 0.45, 1, 1)
+shader_parameter/hot = Color(1, 1, 1, 1)
+shader_parameter/deep = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/cells = 8.0
+shader_parameter/density = 0.55
+shader_parameter/bars = 3.0
+shader_parameter/step_rate = 30.0
+shader_parameter/burst_times = PackedFloat32Array(0.08, 0.2, 0.32, 99, 99, 99, 99, 99)
+shader_parameter/burst_count = 3
+shader_parameter/burst_length = 0.05
+shader_parameter/life = 0.4
+shader_parameter/jump = null
+shader_parameter/bar_height = null
+shader_parameter/decay = null
+shader_parameter/collapse = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_blocks"]
+material = SubResource("mat_blocks")
+size = Vector2(2.1, 2.1)
+
+[sub_resource type="ShaderMaterial" id="mat_shards"]
+render_priority = 3
+shader = ExtResource("sh_pulse_plate")
+shader_parameter/soft_distance = null
+shader_parameter/core = Color(1, 1, 1, 1)
+shader_parameter/body = Color(0.22, 0.45, 1, 1)
+shader_parameter/rim = Color(0.08, 0.12, 0.7, 1)
+shader_parameter/sides = null
+shader_parameter/size_from = 1.0
+shader_parameter/size_to = 0.35
+shader_parameter/steps = null
+shader_parameter/core_part = 0.5
+shader_parameter/rim_part = 0.22
+shader_parameter/hollow_from = 1.0
+shader_parameter/hollow_steps = null
+shader_parameter/billboard = null
+shader_parameter/opacity = null
+
+[sub_resource type="QuadMesh" id="mesh_shards"]
+material = SubResource("mat_shards")
+size = Vector2(0.16, 0.16)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.06
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+stream_4/stream = ExtResource("s5")
+
+[node name="PulseImpact" type="Node3D"]
+script = ExtResource("fx")
+
+[node name="Flash" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.12
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_flash")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Plate" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.14
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_plate")
+gravity = Vector3(0, 0, 0)
+
+[node name="Ring" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.24
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_ring")
+gravity = Vector3(0, 0, 0)
+
+[node name="Hex" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.3
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_hex")
+gravity = Vector3(0, 0, 0)
+angle_min = 30.0
+angle_max = 30.0
+
+[node name="Blocks" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 1
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_blocks")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Shards" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.4
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+lifetime_randomness = 0.3
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_shards")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 6.5
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0
+damping_min = 3.0
+damping_max = 6.0
+angle_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")

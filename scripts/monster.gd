@@ -1283,6 +1283,11 @@ func hurt(amount: float, crit := false, kind := "") -> void:
             _enter_phase()
     Sfx.at("hit", global_position, HIT_DB + (3.0 if crit else 0.0))     # S3: under the weapon's own clash / impact
     show_result("crit" if crit else (kind if kind != "" else "hit"), amount)
+    var fxroot := get_tree().current_scene if get_tree().current_scene else get_parent()
+    if crit:
+        Spells.fx(fxroot, "critical_hit", global_position + Vector3(0, _height() * 0.55, 0), 0.9)
+    elif randf() < 0.3:
+        Spells.fx(fxroot, "energy_hit", global_position + Vector3(0, _height() * 0.55, 0), 0.6)
     _flash()
     if hp <= 0.0:
         die()

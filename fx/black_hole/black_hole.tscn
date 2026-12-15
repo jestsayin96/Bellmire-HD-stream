@@ -1,0 +1,409 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fx/shared/scale_follow.gd" id="follow"]
+[ext_resource type="Script" path="res://fx/shared/fx.gd" id="fx"]
+[ext_resource type="AudioStream" path="res://fx/black_hole/sfx/black_hole_01.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://fx/black_hole/sfx/black_hole_02.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://fx/black_hole/sfx/black_hole_03.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://fx/black_hole/sfx/black_hole_04.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://fx/black_hole/sfx/black_hole_05.wav" id="s5"]
+[ext_resource type="Shader" path="res://fx/shared/void_disc.gdshader" id="sh_void_disc"]
+[ext_resource type="Shader" path="res://fx/shared/void_hole.gdshader" id="sh_void_hole"]
+[ext_resource type="Shader" path="res://fx/shared/void_infall.gdshader" id="sh_void_infall"]
+[ext_resource type="Shader" path="res://fx/shared/void_motes.gdshader" id="sh_void_motes"]
+[ext_resource type="Shader" path="res://fx/shared/void_ring.gdshader" id="sh_void_ring"]
+
+[sub_resource type="ShaderMaterial" id="mat_hole"]
+render_priority = 0
+shader = ExtResource("sh_void_hole")
+shader_parameter/soft_distance = 0.1
+shader_parameter/body = null
+shader_parameter/rim = null
+shader_parameter/size = null
+shader_parameter/ball = 0.9
+shader_parameter/rim_width = 0.14
+shader_parameter/fringe = null
+shader_parameter/edge = null
+shader_parameter/grow = 0.1418
+shader_parameter/shrink = 0.078
+shader_parameter/ease = null
+shader_parameter/rim_wobble = null
+shader_parameter/wobble_speed = null
+shader_parameter/flicker = 0.6
+shader_parameter/done = 0.9658
+
+[sub_resource type="QuadMesh" id="mesh_hole"]
+material = SubResource("mat_hole")
+size = Vector2(0.617, 0.617)
+
+[sub_resource type="ShaderMaterial" id="mat_disc"]
+render_priority = 1
+shader = ExtResource("sh_void_disc")
+shader_parameter/soft_distance = null
+shader_parameter/color = null
+shader_parameter/hot = null
+shader_parameter/dark = null
+shader_parameter/arms = null
+shader_parameter/twist = null
+shader_parameter/spin = null
+shader_parameter/inner = 0.3
+shader_parameter/grow = 0.2
+shader_parameter/shrink = 0.14
+shader_parameter/fade = null
+shader_parameter/hole = 0.25
+shader_parameter/opacity = null
+shader_parameter/done = 0.96
+
+[sub_resource type="PlaneMesh" id="mesh_disc"]
+material = SubResource("mat_disc")
+size = Vector2(1.6, 1.6)
+
+[sub_resource type="ShaderMaterial" id="mat_lines1"]
+render_priority = -1
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/tail = Color(0, 0, 0, 0.85)
+shader_parameter/edge = null
+shader_parameter/outline = null
+shader_parameter/width = 0.035
+shader_parameter/radius_from = null
+shader_parameter/radius_to = null
+shader_parameter/scatter = null
+shader_parameter/ease = null
+shader_parameter/trail = 0.2
+shader_parameter/swirl = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = null
+shader_parameter/done = null
+
+[sub_resource type="QuadMesh" id="mesh_lines1"]
+material = SubResource("mat_lines1")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_drag1"]
+render_priority = -2
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/tail = Color(0, 0, 0, 0.85)
+shader_parameter/edge = null
+shader_parameter/outline = null
+shader_parameter/width = 0.04
+shader_parameter/radius_from = null
+shader_parameter/radius_to = 0.06
+shader_parameter/scatter = null
+shader_parameter/ease = null
+shader_parameter/trail = 0.2
+shader_parameter/swirl = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = false
+shader_parameter/done = null
+
+[sub_resource type="PlaneMesh" id="mesh_drag1"]
+material = SubResource("mat_drag1")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_dust1"]
+render_priority = -1
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/tail = null
+shader_parameter/edge = null
+shader_parameter/outline = 0.2
+shader_parameter/width = 0.07
+shader_parameter/radius_from = null
+shader_parameter/radius_to = null
+shader_parameter/scatter = 0.6
+shader_parameter/ease = 2.0
+shader_parameter/trail = 0.0
+shader_parameter/swirl = 1.2
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = null
+shader_parameter/done = null
+
+[sub_resource type="QuadMesh" id="mesh_dust1"]
+material = SubResource("mat_dust1")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_lines2"]
+render_priority = -1
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/tail = Color(0, 0, 0, 0.85)
+shader_parameter/edge = null
+shader_parameter/outline = null
+shader_parameter/width = 0.035
+shader_parameter/radius_from = null
+shader_parameter/radius_to = null
+shader_parameter/scatter = null
+shader_parameter/ease = null
+shader_parameter/trail = 0.2
+shader_parameter/swirl = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = null
+shader_parameter/done = null
+
+[sub_resource type="QuadMesh" id="mesh_lines2"]
+material = SubResource("mat_lines2")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_drag2"]
+render_priority = -2
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = null
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/tail = Color(0, 0, 0, 0.85)
+shader_parameter/edge = null
+shader_parameter/outline = null
+shader_parameter/width = 0.04
+shader_parameter/radius_from = null
+shader_parameter/radius_to = 0.06
+shader_parameter/scatter = null
+shader_parameter/ease = null
+shader_parameter/trail = 0.2
+shader_parameter/swirl = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = false
+shader_parameter/done = null
+
+[sub_resource type="PlaneMesh" id="mesh_drag2"]
+material = SubResource("mat_drag2")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_dust2"]
+render_priority = -1
+shader = ExtResource("sh_void_infall")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/tail = null
+shader_parameter/edge = null
+shader_parameter/outline = 0.2
+shader_parameter/width = 0.07
+shader_parameter/radius_from = null
+shader_parameter/radius_to = null
+shader_parameter/scatter = 0.6
+shader_parameter/ease = 2.0
+shader_parameter/trail = 0.0
+shader_parameter/swirl = 1.2
+shader_parameter/fade_in = null
+shader_parameter/fade_from = null
+shader_parameter/slots = null
+shader_parameter/billboard = null
+shader_parameter/done = null
+
+[sub_resource type="QuadMesh" id="mesh_dust2"]
+material = SubResource("mat_dust2")
+size = Vector2(5, 5)
+
+[sub_resource type="ShaderMaterial" id="mat_pop"]
+render_priority = 2
+shader = ExtResource("sh_void_ring")
+shader_parameter/soft_distance = 0.1
+shader_parameter/color = null
+shader_parameter/radius_from = 0.04
+shader_parameter/radius_to = 0.95
+shader_parameter/ease = 0.45
+shader_parameter/thickness = 0.07
+shader_parameter/outline = null
+shader_parameter/fringe = null
+shader_parameter/shade = null
+shader_parameter/fade_in = null
+shader_parameter/fade_from = 0.6
+shader_parameter/billboard = null
+shader_parameter/done = 0.8571
+
+[sub_resource type="QuadMesh" id="mesh_pop"]
+material = SubResource("mat_pop")
+size = Vector2(1.2, 1.2)
+
+[sub_resource type="ShaderMaterial" id="mat_float"]
+render_priority = 3
+shader = ExtResource("sh_void_motes")
+shader_parameter/soft_distance = 0.05
+shader_parameter/color = Color(0.55, 0.57, 0.62, 1)
+shader_parameter/rim = null
+shader_parameter/rim_from = null
+shader_parameter/size = 0.09
+shader_parameter/spread = Vector3(0.9, 0.4, 0.9)
+shader_parameter/field = null
+shader_parameter/lift = null
+shader_parameter/drift = -0.3
+shader_parameter/drop = null
+shader_parameter/floor_y = null
+shader_parameter/bob = null
+shader_parameter/bob_speed = null
+shader_parameter/fade_in = 0.15
+shader_parameter/fade_from = 0.4
+shader_parameter/done = 0.9
+
+[sub_resource type="QuadMesh" id="mesh_float"]
+material = SubResource("mat_float")
+size = Vector2(1.8, 1.8)
+
+[sub_resource type="AudioStreamRandomizer" id="snd"]
+random_pitch = 1.01
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s1")
+stream_1/stream = ExtResource("s2")
+stream_2/stream = ExtResource("s3")
+stream_3/stream = ExtResource("s4")
+stream_4/stream = ExtResource("s5")
+
+[node name="BlackHole" type="Node3D"]
+script = ExtResource("fx")
+metadata/stage_height = 0.0
+metadata/stage_distance = 5.0
+
+[node name="ScaleFollow" type="Node" parent="."]
+script = ExtResource("follow")
+
+[node name="Hole" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 1
+lifetime = 1.46
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_hole")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+
+[node name="Disc" type="CPUParticles3D" parent="."]
+transform = Transform3D(0.99452, -0.10294, -0.01815, 0.10453, 0.97941, 0.1727, 0, -0.17365, 0.98481, 0, 0.6, 0)
+emitting = false
+amount = 1
+lifetime = 1.25
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_disc")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.12
+
+[node name="Lines1" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 30
+lifetime = 0.55
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_lines1")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.2
+
+[node name="Drag1" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 14
+lifetime = 0.55
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_drag1")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.2
+
+[node name="Dust1" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 30
+lifetime = 0.55
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_dust1")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.2
+
+[node name="Lines2" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 30
+lifetime = 0.275
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_lines2")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.75
+
+[node name="Drag2" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+emitting = false
+amount = 14
+lifetime = 0.275
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+local_coords = true
+mesh = SubResource("mesh_drag2")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.75
+
+[node name="Dust2" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 30
+lifetime = 0.275
+one_shot = true
+preprocess = 0.016666666666666666
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_dust2")
+gravity = Vector3(0, 0, 0)
+angle_max = 360.0
+metadata/delay = 0.75
+
+[node name="Pop" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 1
+lifetime = 0.35
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_pop")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 1.45
+
+[node name="Float" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+emitting = false
+amount = 18
+lifetime = 0.5
+one_shot = true
+preprocess = 0.016666666666666666
+explosiveness = 1.0
+visibility_aabb = AABB(-4, -4, -4, 8, 8, 8)
+mesh = SubResource("mesh_float")
+gravity = Vector3(0, 0, 0)
+metadata/delay = 1.45
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("snd")

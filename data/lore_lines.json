@@ -28466,5 +28466,197 @@
       "{name} gives up on {target}.",
       "{name} drops the chase on {target}."
     ]
+  },
+  "harbinger_lines": {
+    "_note": "FU Dec 15 (work split, FU lane content). Harbinger the Third, the Shadow Guild's villain (scripts/harbinger.gd). Tokens: {name} is Harbinger's name, {victim} a townsperson, {who} a townsperson speaking. Pools: prank, theft, jail, escape, found (a townsperson is found dead; kept quiet, no gore), sighting (what the guard or crier says), rumour (what townsfolk say about him). Read with LorePool.pick(\"harbinger_lines\", \"prank\", {\"name\": ...}, fallback). The code's own const lists stay as fallback.",
+    "prank": [
+      "{name} ties the baker's shoelaces together. The baker is not amused.",
+      "{name} swaps every sign on the market row. Nobody finds the smithy until noon.",
+      "{name} fills the well bucket with frogs. The frogs seem content.",
+      "{name} paints a moustache on the Chief's banner. It suits it.",
+      "{name} rings the chapel bell at the wrong hour. Three dogs and a priest come running.",
+      "{name} hides every left boot in Bellmire. The right ones are left out to mock the owners.",
+      "{name} sells a bucket of rain to a gullible pedlar and is gone before it drains.",
+      "{name} sets a goat loose in the market. The goat takes the day off.",
+      "{name} whistles once in the square and every dog in town answers.",
+      "{name} leaves a dead fish in the tavern rafters. It will be found by smell, on a warm day.",
+      "{name} chalks a crooked grin on every door on the east lane.",
+      "{name} puts a rooster in the guard's helmet rack. Dawn comes early at the barracks."
+    ],
+    "theft": [
+      "{name} lifts a purse in the market. The owner never notices.",
+      "{name} makes off with a wheel of cheese and a good deal of dignity.",
+      "{name} pockets a stallholder's takings and melts into the crowd.",
+      "{name} steals the innkeeper's good spoons. The soup is now a puzzle.",
+      "{name} walks off with a guard's helmet and the guard is the last to know.",
+      "{name} cuts a lantern from its hook at the gate and leaves the flame burning in the dark.",
+      "{name} takes a loaf off the baker's sill, then the sill's cat, then the loaf again.",
+      "{name} borrows a ladder, a rope and three good apples. None of it comes back."
+    ],
+    "jail": [
+      "{name} is seized by the guard and thrown into the cells.",
+      "{name} is caught red-handed and marched to the barracks.",
+      "A guard finally has {name} by the collar. The cells beside the barracks take him in.",
+      "{name} is dragged through the square, grinning, and locked behind iron.",
+      "The guard nods, the key turns, and {name} sits on the cold bench. Two days, says the sergeant.",
+      "{name} is in the cells at last. The whole row is quietly delighted."
+    ],
+    "escape": [
+      "{name} has slipped his chains and left the cells empty. Bellmire's guard are livid.",
+      "{name} is gone from the cells. The lock was picked from the inside.",
+      "The cell door stands open, the bench is warm, and {name} is somewhere in town laughing.",
+      "{name} walks out of the cells as if he had paid for the night. The guard counts the keys twice.",
+      "Two days in the cells and {name} is out again. Nobody saw how. The sergeant is not speaking.",
+      "{name} is free. A hairpin lies on the cell floor and a cheerful note beside it."
+    ],
+    "found": [
+      "{victim} is found at first light. The guard walks the lane twice and says nothing.",
+      "The bell tolls once. {victim} will not be at their work today.",
+      "{victim} is gone, and a hooded shape was seen on the roofs the night before.",
+      "{victim} is missed at dawn. The street is quiet in a way it was not yesterday.",
+      "Word runs the lane: {victim} is dead. Doors are barred early tonight."
+    ],
+    "sighting": [
+      "A hooded shape on the east roofs, there and gone. The guard doubles the watch.",
+      "Somebody saw Harbinger the Third by the well at dusk. Somebody always does.",
+      "The crier warns the square: keep your purses close and your doors closer.",
+      "The guard has a name for tonight's trouble, and it is the same name as last week's.",
+      "Chalk marks on the doors again. The watch reads them and sighs."
+    ],
+    "rumour": [
+      "They say Harbinger the Third answers to no guild at all, not even the Shadow Hall's.",
+      "My cousin swears he picked a lock from the wrong side. Twice.",
+      "Never look for him. He looks for you.",
+      "The guard cages him and the cage opens. Pay attention to that.",
+      "He pranks by day and worse by night. Count your neighbours.",
+      "I lock the door and he leaves a frog on the step. Which is worse, I ask you.",
+      "Hooded, quick, and fond of a joke. Two of those I could forgive.",
+      "The Shadow Hall pays him, they say. Or fears him. Either way, nobody asks.",
+      "If you see the hood, say nothing and walk the other way.",
+      "Three days he stays quiet. The fourth day somebody does not wake."
+    ]
+  },
+  "npc_smalltalk": {
+    "_note": "FU Dec 15 (work split, FU lane content). Small-talk pools for the town's ordinary roles, 8 lines each, short enough for a head bubble. Keyed by the role names in scripts/town.gd L1_ROLE_MAX plus guard and clerk. These sit BESIDE townsfolk.trades barks (the code's _ROLE_TO_TRADE maps several roles onto another trade's barks; these pools are for the game lane to read per role when it wants distinct talk). Read with LorePool.pick(\"npc_smalltalk\", role, {}, fallback). Never names a hero, never a floor count.",
+    "peasant": [
+      "Barley's up a finger this year. Don't tell the crows.",
+      "The well tastes of iron again. Or it's my teeth.",
+      "Another bell, another bucket. The day does not carry itself.",
+      "My boots have outlived two husbands' worth of promises.",
+      "Mind the mud by the market. It has opinions.",
+      "A quiet day is a good day. I say it every day and it never listens.",
+      "If it rains, I'm a farmer. If it shines, I'm a farmer. Either way, I'm tired.",
+      "The Chief says keep the door. I keep two."
+    ],
+    "lumberjack": [
+      "A good axe sings. Mine mostly mutters.",
+      "The big oak by the river leans. I leave it alone. It leans for a reason.",
+      "Split it once, stack it twice, thank it never.",
+      "Fresh pine today. The mason wants the beams by Friday, whatever Friday means.",
+      "Timber falls where it likes. I only argue a little.",
+      "Bellmire eats wood the way the scar eats heroes.",
+      "Sawdust in my tea. Again. I blame the wind.",
+      "Trees don't ask for gold. That's why I like them."
+    ],
+    "miner": [
+      "Cold in the ground, warm in the pocket. That's the trade.",
+      "Heard a knock behind the wall today. Wasn't me.",
+      "Good seam this week. Bad hip. Fair trade.",
+      "Ore doesn't lie, but the lamp does. Bring two.",
+      "My granddad said never mine on a quiet day. Quiet days are all we get.",
+      "Dust in the lungs, silver in the heart. Mostly dust.",
+      "The scar breathes cold from the lower shafts. I've stopped counting.",
+      "Iron for the smithy, stone for the wall. Somebody has to dig it."
+    ],
+    "merchant": [
+      "Fair weights, fair prices. The guild stamps say so, and I say so louder.",
+      "Buy today. Tomorrow the cart is on the road.",
+      "Cheese from the north, salt from the coast, rumours from everywhere.",
+      "A coin is a promise. Mine keep better than most.",
+      "The market remembers a cheat longer than a king.",
+      "Prices are up. The wolves are hungry. Coincidence, I assure you.",
+      "I've sold lanterns to the blind. They were very polite about it.",
+      "Count it twice, bite it once, smile always."
+    ],
+    "healer": [
+      "Clean hands, clean cloth, clean conscience. Two out of three is a good day.",
+      "Hold still. It's only going to hurt a little more than it already does.",
+      "Drink the bitter tea. The sweet kind only works on the sweet-tempered.",
+      "Heroes come back in pieces. The pieces are the easy part.",
+      "A bandage never asks how it happened. I only ask where it hurts.",
+      "Willow bark for the head, honey for the cough, rest for everything else.",
+      "The worst wound I ever stitched was a boast.",
+      "Send them to me before the fever, not after."
+    ],
+    "fletcher": [
+      "A straight arrow is a patient arrow.",
+      "Goose feathers. Always goose. Gulls lie.",
+      "Bowstrings sing in the cold and snap in the heat. I plan for both.",
+      "Ash for the shaft, iron for the head, luck for the rest.",
+      "Whittled one hundred today. The ninety-ninth is the one that matters.",
+      "My bow has never missed. I just choose where the target is.",
+      "Count your arrows before the dark, not after.",
+      "You can tell a good archer by how little they brag. The brag is for the bad ones."
+    ],
+    "guard": [
+      "Halt. Name. Business. In that order.",
+      "Another quiet night. I'll believe it at sunrise.",
+      "Keep to the lamps. The dark has no manners.",
+      "The gate stays shut after the bell. I don't write the rules, I just lean on them.",
+      "If you see a hood on the roofs, shout first, wonder later.",
+      "The sergeant says I'm the best guard in the barracks. The barracks is small.",
+      "My feet hurt. My duty doesn't. One of those is unreasonable.",
+      "Walk the wall twice, count the torches, trust no one with a smile."
+    ],
+    "priest": [
+      "The bell has no clapper, and yet the town listens. There's a sermon in that.",
+      "Light a candle. The dark will do the rest on its own.",
+      "Bring me your worry, and I'll bring you a bench.",
+      "The fallen are remembered here. Not all of them are famous. All of them are counted.",
+      "Be kind to the tired. Everyone here is tired.",
+      "Prayers are cheap and heavy. Pay what you can.",
+      "I bury more than I'd like and bless more than I can keep up with.",
+      "The chapel door is never locked. A fact I repeat to the guard every month."
+    ],
+    "child": [
+      "Race you to the well! No, wait, I'm not allowed. Race you to near the well!",
+      "I saw a frog the size of a loaf. Honest.",
+      "I'm going to be a hero and a baker, in that order.",
+      "Mum says don't follow the soldiers. The soldiers don't say anything.",
+      "If I find a coin, I'm buying all the plums.",
+      "The scar is scary. I only go to the edge, which is not near.",
+      "Look! I made a sword out of a stick. It's very sharp, if you don't touch it.",
+      "Did you know bells don't ring by themselves? I asked."
+    ],
+    "washer": [
+      "Wet hands, wet sleeves, wet opinions. That's the washing line.",
+      "The river sends back what the town sends in. Mostly soap.",
+      "Blood on a sleeve is worse than wine. Both are worse than gossip.",
+      "Hang it high, the wind will do the work.",
+      "I know every shirt in Bellmire. I don't know whose, but I know every shirt.",
+      "The hero's laundry is the true measure of the hero.",
+      "Lye, lard, elbow. Those are the three secrets and I've told you all three.",
+      "Cold water, warm heart, wrung-out arms."
+    ],
+    "trader": [
+      "Roads were bad. Prices are worse. Pay the difference or wait for spring.",
+      "Cart's heavy, wallet's light. We'll balance it by evening.",
+      "I carry what the town wants and sell what it needs. They're not always the same.",
+      "Salt, spice, and spare wheels. Ask for any.",
+      "A wolf on the road costs me more than a wolf on a plate.",
+      "Last town paid in eggs. I'm still looking for a buyer.",
+      "Bellmire's honest, mostly. I check the scales anyway.",
+      "If you find a hole in my story, mend it before you tell anyone."
+    ],
+    "clerk": [
+      "The inn keeps rooms: a bunk, a room, a suite, a loft. Mind the prices on the board.",
+      "Your room is yours until the lease runs out. After that, it's the cold floor and the guard.",
+      "Sign the ledger. Everyone signs the ledger.",
+      "Keys are numbered. Lose one and I charge you for a door.",
+      "A hot bed, a warm fire, a lock you can trust. That's the whole sales pitch.",
+      "Store your spare potions in the chest. I'll swear on the ledger nobody touches them.",
+      "Rent first, rest after. The bunks do not wait.",
+      "The loft is the best of the lot. It is also the most expensive. Funny how that works."
+    ]
   }
 }

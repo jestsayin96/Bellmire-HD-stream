@@ -642,6 +642,8 @@
     "gap_s": 45.0,
     "max_len": 140,
     "order": [
+      "whoharbinger",
+      "whereinn",
       "howjoinguild",
       "howhub_tabs",
       "mention_bot",
@@ -1996,7 +1998,7 @@
         ]
       },
       "howmyroom": {
-        "reply": "My Room on the hub is where you kit up: wear items, dye your gear, sort your satchel, check your purse. !room rent books an inn room as a safe place between delves.",
+        "reply": "My Room on the hub is where you kit up: wear items, dye your gear, sort your satchel, check your purse. Rent an inn room there too, a safe place between delves. !room points you to it.",
         "phrases": [
           "what+is+my+room",
           "how+rent+room",
@@ -2055,6 +2057,34 @@
           "how+join+a+guild",
           "join+existing+guild",
           "how+to+join+guild"
+        ]
+      },
+      "whoharbinger": {
+        "reply": "Harbinger the Third is the Shadow Guild's villain, a hooded rogue. He pranks the town, picks pockets, and kills one townsperson every few days. The guard cages him; he breaks out.",
+        "phrases": [
+          "harbinger",
+          "who+hooded+rogue",
+          "who+is+the+hooded+man"
+        ]
+      },
+      "whereinn": {
+        "reply": "The inn is at the tavern, and the clerk there lets rooms: bunk, room, suite or loft. Book one on the hub under My Room. !room points you to it.",
+        "phrases": [
+          "where+is+the+inn",
+          "where+is+inn",
+          "where+inn",
+          "where+is+the+clerk",
+          "where+clerk",
+          "who+is+the+clerk",
+          "who+is+the+innkeeper",
+          "where+is+the+innkeeper",
+          "where+do+i+sleep",
+          "where+can+i+sleep",
+          "where+rent+room",
+          "where+book+room",
+          "where+is+tavern",
+          "where+is+the+tavern",
+          "where+tavern"
         ]
       }
     }

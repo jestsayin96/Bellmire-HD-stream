@@ -747,6 +747,10 @@ func _ready() -> void:
     shadow_board.name = "ShadowBoard"
     add_child(shadow_board)
     shadow_board.call_deferred("setup", self)
+    var _hero_auto: Node = load("res://scripts/hero_autonomy.gd").new()      # FIX-AUTONOMY: quiet viewer heroes act for themselves
+    _hero_auto.name = "HeroAutonomy"
+    add_child(_hero_auto)
+    _hero_auto.call_deferred("setup", self)
     var _shadow_life: Node = load("res://scripts/shadow_life.gd").new()      # FX-22: town adventurers drift, join and work for the Dark Guild
     _shadow_life.name = "ShadowLife"
     add_child(_shadow_life)

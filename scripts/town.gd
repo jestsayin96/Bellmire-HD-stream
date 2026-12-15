@@ -3393,6 +3393,22 @@ func _measure_houses() -> void:
             var c2: Node = st2.pop_back()
             if c2 is Node3D and String(c2.name).begins_with("Door_"):
                 var dp: Vector3 = (c2 as Node3D).global_position
+                # Mr E 15 Dec: the node's origin sits at the door's edge (whole-metre grid), up to 0.5 m beside the
+                # door itself. Aim at the middle of the door's own meshes instead.
+                var dbox := AABB()
+                var dfirst := true
+                var dst: Array = [c2]
+                while not dst.is_empty():
+                    var dn: Node = dst.pop_back()
+                    if dn is MeshInstance3D:
+                        var dab: AABB = (dn as MeshInstance3D).global_transform * (dn as MeshInstance3D).get_aabb()
+                        dbox = dab if dfirst else dbox.merge(dab)
+                        dfirst = false
+                    for dg in dn.get_children():
+                        dst.append(dg)
+                if not dfirst:
+                    var dcen := dbox.get_center()
+                    dp = Vector3(dcen.x, dp.y, dcen.z)
                 if not found or dp.z > best.z:
                     best = dp
                     found = true

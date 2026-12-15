@@ -7629,6 +7629,7 @@ function finderOpen(r) {
     { kind: "quest_accept",group: actGroup("Quests"), label: actLabel("quest_accept", "Accept a quest from the board"), args: [["quest", "Quest name"]] },
     { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },
     { kind: "bank_withdraw",group: actGroup("Bank"),  label: actLabel("bank_withdraw", "Withdraw gold"),   args: [["amount", "Amount"]] },
+    { kind: "starter_claim", group: actGroup("Hero"), label: "Claim the guild starter kit", args: [] },
     { kind: "room_rent",    group: actGroup("Inn"),   label: actLabel("room_rent", "Rent a room"),          args: [] },
     { kind: "room_store",   group: actGroup("Inn"),   label: actLabel("room_store", "Store an item"),       args: [["item", "Item name"]] },
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
@@ -11598,6 +11599,8 @@ function finderOpen(r) {
     } else {
       kitSection.append(el("p", "note", STARTER_TEXT.kit_none || "No kit has been handed to you yet."));
     }
+    // FIX-KIT: one claim, tops up only (the game says if it was already claimed)
+    kitSection.append(actBtn("Claim my guild starter kit", "starter-claim primary", "starter_claim", {}));
 
     // Kit items list (weapon, armour, gold, potions, oil from hero sheet)
     var kitList = el("ul", "room-list starter-items");

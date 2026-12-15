@@ -60,7 +60,8 @@ func tier_of(e: Dictionary, lvl: int) -> int:
             t = i + 1
     # Mr E (14 Dec): the tier-1 houses are bare dark-daub hovels that read as dirt walls. Plain houses
     # start at tier 2 (plaster and timber) and still rise to 3. ONE LINE: set HOUSE_MIN_TIER to 1 to undo.
-    if String(e.get("family", "")).begins_with("house_") or (String(e.get("family", "")) == "" and String(e.get("landmark", "")) == ""):
+    var _fam := family_of(e)
+    if _fam.begins_with("house_") or _fam in ["smithy", "workshop", "apothecary", "stables", "sawmill"]:
         t = maxi(t, HOUSE_MIN_TIER)
     return t
 

@@ -456,6 +456,16 @@ func _subs_pick() -> void:
 		A["node"] = last
 		A["t"] = SUBS_ROT
 		return
+	# Mr E: the subscriber pane stays on a SUBSCRIBER. If the only one is busy in another pane (or was
+	# the last pick) hold them anyway; the ambient pick (any hero, a bot) is only for no subscriber at all.
+	for uid2 in _subs_seen:
+		if have_filter and not _subs_current.has(String(uid2)):
+			continue
+		var b2 := body_of(String(uid2))
+		if b2 != null and is_instance_valid(b2) and b2.is_inside_tree() and b2.is_visible_in_tree():
+			A["node"] = b2
+			A["t"] = SUBS_ROT
+			return
 	_amb_pick("subs")
 
 ## SV-182-D: tell a sub with no hero to type !enlist. One tag per uid per
@@ -1537,6 +1547,13 @@ func _target(k: String) -> Node3D:
 		# L32a: the lane is idle - its camera follows the ambient subject
 		var an = (_amb.get(k, {}) as Dictionary).get("node")
 		if an != null and is_instance_valid(an) and (an as Node3D).is_inside_tree():
+			# Mr E: a hero who walks into the dungeon left the pane parked on the town body at the
+			# mouth until the timer ran out. Follow the hero's CURRENT body (below ground in a delve).
+			if an is HeroBody and String((an as HeroBody).user_id) != "":
+				var cur_b := body_of(String((an as HeroBody).user_id))
+				if cur_b != null and cur_b != an and cur_b.is_inside_tree():
+					(_amb[k] as Dictionary)["node"] = cur_b
+					return cur_b
 			return an
 	return null
 

@@ -4,7 +4,7 @@ extends Node
 ## They NEVER sell. Any chat activity from the viewer (h["last_seen_at"]) hands control straight back.
 ## Calls roster/unit methods directly so nothing is spammed into Twitch chat.
 
-const IDLE_AFTER := 600.0       # seconds of silence before a hero acts on its own
+const IDLE_AFTER := 300.0       # seconds of silence before a hero acts on its own
 const TICK := 20.0              # one hero acts per tick
 const SPEND_FRAC := 0.5         # never spend more than half the purse in one purchase
 const DELVE_CHANCE := 0.45

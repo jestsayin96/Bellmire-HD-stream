@@ -2244,25 +2244,58 @@ function mapTierIndex(level) {
 // square (t.map.bounds) with landmark pins and live hero dots. Numbers are clamped to the square and only ever
 // reach CSSOM left/top as percentages; every name goes through textContent. No picture on the site -> nothing shown.
 const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
+// v97: wild animals (world v3 / asset packs). Page-owned text; nothing from the snapshot reaches markup.
+const WILDLIFE = [
+  { kind: "hostile", name: "Wolf", home: "the woods", line: "Hunts in packs and goes for deer, foxes and any hero it can reach." },
+  { kind: "hostile", name: "Warg", home: "the woods", line: "A larger, meaner wolf that leads the packs." },
+  { kind: "hostile", name: "Bear", home: "the woods", line: "Slow to anger and very hard to stop once it is." },
+  { kind: "hostile", name: "Ghoul wolf", home: "the Old Footing ruin", line: "A dead-eyed wolf that haunts the ruin; the shadow hounds." },
+  { kind: "hostile", name: "Giant spider", home: "the Mire", line: "Waits in the swamp for anything that wades in." },
+  { kind: "hostile", name: "Woolly rhino", home: "the Eastwood", line: "Charges what it does not like, which is most things." },
+  { kind: "hostile", name: "Woolly mammoth", home: "the Northwood", line: "A walking hill. Leave it alone." },
+  { kind: "hostile", name: "Frost bear", home: "the Northwood", line: "A white bear from the cold north, quicker than it looks." },
+  { kind: "shy", name: "Deer", home: "the woods and the Old Footing", line: "Runs from everything. Wolves hunt it." },
+  { kind: "shy", name: "Reindeer", home: "the Northwood", line: "Keeps to the snow edge of the wood." },
+  { kind: "shy", name: "Fox", home: "the woods", line: "Quick and quiet. Gone before you see it." },
+  { kind: "strange", name: "Starhart", home: "the Greenwood", line: "A rare pale stag that glows faintly at dusk." },
+  { kind: "strange", name: "Unicorn", home: "the Greenwood", line: "Said to drink at the Greenwood pools." },
+  { kind: "strange", name: "Spirit stag", home: "the Eastwood", line: "Seen at dawn, never caught." }
+];
+function renderWildlife(box) {
+  if (!box) return;
+  const sec = el("div", "wildlife");
+  sec.append(el("h3", "room-h", "Wild animals outside the walls"));
+  sec.append(el("p", "note", "Hostile ones hunt heroes and pay gold and xp when beaten. Shy ones run. Strange ones are rare."));
+  const ul = el("ul", "map-sites-list");
+  const label = { hostile: "Hostile", shy: "Shy", strange: "Strange" };
+  WILDLIFE.forEach((w) => { ul.append(el("li", "wild-" + w.kind, label[w.kind] + " - " + w.name + " (" + w.home + "): " + w.line)); });
+  sec.append(ul);
+  box.append(sec);
+}
 // v93: sites outside the walls. Page-owned constants (metres, x and z on the ground plane), never snapshot text.
 // The arena position is replaced by snapshot town.rally_arena while a rally is active.
 const WORLD_SITES = [
   { kind: "arena", name: "The Arena", x: 88, z: -158, note: "walled ring outside the north side where a rally boss is fought" },
-  { kind: "ore", name: "The Ore Rocks", x: 245, z: -57, note: "the mine, with copper, iron, silver and gold rocks" },
+  { kind: "ore", name: "The Ore Rocks", x: 245, z: -49, note: "the mine, with copper, iron, silver and gold rocks" },
   { kind: "sawmill", name: "Sawmill", x: -200, z: 108, note: "on the river bank, door facing the town" },
   { kind: "range", name: "Archery Range", x: 190, z: 19, note: "outside the east gate" },
-  { kind: "forest", name: "Greenwood", x: -242, z: 14, note: "woodcutters' wood, west of the town (a unicorn is said to live here)" },
-  { kind: "forest", name: "Northwood", x: -200, z: -224, note: "woodcutters' wood, north-west" },
-  { kind: "forest", name: "Eastwood", x: 245, z: -23, note: "woodcutters' wood, east (a spirit stag is said to walk here)" },
+  { kind: "forest", name: "Greenwood", x: -244, z: 51, note: "woodcutters' wood, west of the town (a unicorn is said to live here)" },
+  { kind: "forest", name: "Northwood", x: -210, z: -173, note: "woodcutters' wood, north-west" },
+  { kind: "forest", name: "Eastwood", x: 251, z: -27, note: "woodcutters' wood, east (a spirit stag is said to walk here)" },
   { kind: "forest", name: "South wood", x: 150, z: 235, note: "woodcutters' wood, far south" },
   { kind: "camp", name: "Bandit camp 1", x: -271, z: -77, note: "far west; raids march from here" },
   { kind: "camp", name: "Bandit camp 2", x: -226, z: -204, note: "far north-west; raids march from here" },
   { kind: "camp", name: "Bandit camp 3", x: 246, z: -150, note: "north-east; raids march from here" },
   { kind: "camp", name: "Bandit camp 4", x: 240, z: 175, note: "far south-east; raids march from here" },
-  { kind: "mire", name: "The Mire", x: -235, z: 205, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
+  { kind: "mire", name: "The Mire", x: -235, z: 155, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
   { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" },
-  { kind: "dungeon", name: "The Scar (dungeon)", x: 24, z: -285, note: "the dungeon mouth, on flat ground at the foot of the north wall" },
-  { kind: "ruin", name: "Old Footing ruin", x: -96, z: -198, note: "shadow hounds haunt it" }
+  { kind: "dungeon", name: "The Scar (dungeon)", x: 21, z: -249, note: "the dungeon scar, far north of the town" },
+  { kind: "steading", name: "Coalfoot", x: -75, z: 200, note: "a steading in the south-west" },
+  { kind: "steading", name: "Bramble End", x: 212, z: 66, note: "a steading in the east" },
+  { kind: "steading", name: "The Ashwood", x: 26, z: 239, note: "a steading far to the south" },
+  { kind: "steading", name: "Ford Mill", x: -128, z: 149, note: "the mill by the ford" },
+  { kind: "ford", name: "The ford", x: -150, z: 150, note: "where the river can be crossed on foot" },
+  { kind: "ruin", name: "Old Footing ruin", x: -97, z: -175, note: "shadow hounds haunt it" }
 ];
 function worldSites(t) {
   const out = WORLD_SITES.map((s) => Object.assign({}, s));
@@ -2329,15 +2362,8 @@ function renderMap(t, pl) {
     const ul = el("ul", "map-sites-list");
     sites.forEach((st) => { ul.append(el("li", "", st.name + " (" + st.x + ", " + st.z + ") - " + st.note)); });
     sec.append(ul);
-    sec.append(el("h3", "room-h", "Wild animals outside the walls"));
-    const wl = el("ul", "map-sites-list");
-    [
-      "Hostile (they hunt heroes, and pay gold and xp when beaten): wolf packs and dire wolves and bears in the woods, bog boars and bog brutes in the Mire, shadow hounds at the Old Footing ruin.",
-      "Shy: deer, stags and foxes.",
-      "Strange: a unicorn in the Greenwood, a spirit stag in the Eastwood."
-    ].forEach((x) => wl.append(el("li", "", x)));
-    sec.append(wl);
     box.append(sec);
+    renderWildlife(box);
   } catch (e) { /* never break the map */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;
   const lvl = t && t.level != null ? +t.level : NaN;
@@ -4799,6 +4825,7 @@ function renderBestiary(p) {
     try { const bc = o.b.kind === "deep" ? deepBeastCard(o.b, p, rows, statOf(o.b.mb)) : beastCard(o.b, rows, statOf(o.b.key)); bc.dataset.bi = String(beasts.indexOf(o.b)); grid.append(bc); } catch (e) { /* one bad entry never blanks the book */ }
   }
   box.append(grid);
+  try { renderWildlife(box); } catch (e) { /* wildlife list is optional */ }
 }
 let lastBeastPayload = null;
 

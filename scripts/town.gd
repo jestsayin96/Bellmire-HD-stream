@@ -1607,16 +1607,17 @@ func _build() -> void:
         rmat = StandardMaterial3D.new()
         rmat.albedo_color = Color(0.37, 0.36, 0.34)
         rmat.roughness = 0.95
+    if rmat is StandardMaterial3D:
+        rmat = (rmat as StandardMaterial3D).duplicate()
+        (rmat as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
     ## A quad per hex paved a 14 m plaza. Draw a ribbon along each road-to-road
     ## link instead, at the real carriageway width.
     for cell in square:
         var sq := MeshInstance3D.new()
-        var sqm := PlaneMesh.new()
-        sqm.size = Vector2(Hex.COL_W * 1.1, Hex.ROW_H * 1.25)
-        sq.mesh = sqm
-        sq.material_override = rmat
         var sp := Hex.pos(cell.x, cell.y)
-        sq.position = Vector3(sp.x, height_at(sp.x, sp.z) + 0.05, sp.z)
+        sq.mesh = _road_quad_mesh(Vector3(sp.x, 0.0, sp.z), 0.0, Hex.COL_W * 1.1, Hex.ROW_H * 1.25, 0.06)
+        sq.material_override = rmat
+        sq.position = Vector3(sp.x, 0.0, sp.z)
         add_child(sq)
 
     var done := {}
@@ -1639,13 +1640,12 @@ func _build() -> void:
             if L < 0.01:
                 continue
             var q := MeshInstance3D.new()
-            var qm := PlaneMesh.new()
-            qm.size = Vector2(ROAD_W, L + ROAD_W * 0.6)
-            q.mesh = qm
-            q.material_override = rmat
             var mid3 := (a + b) * 0.5
-            q.position = Vector3(mid3.x, height_at(mid3.x, mid3.z) + 0.06, mid3.z)
-            q.rotation.y = atan2(d.x, d.z)
+            var qyaw := atan2(d.x, d.z)
+            q.mesh = _road_quad_mesh(Vector3(mid3.x, 0.0, mid3.z), qyaw, ROAD_W, L + ROAD_W * 0.6, 0.07)
+            q.material_override = rmat
+            q.position = Vector3(mid3.x, 0.0, mid3.z)
+            q.rotation.y = qyaw
             add_child(q)
 
     for k in HOUSES:
@@ -2495,6 +2495,8 @@ func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
     if scale_f != 1.0:
         n.scale = Vector3.ONE * scale_f
     add_child(n)
+    if name.begins_with("Banner"):
+        _rest_on_ground(n)
     _solid_of(n)
     return true
 
@@ -2948,6 +2950,48 @@ func _clear_gate_lanes() -> void:
         if not lane:
             kept.append(plot)
     plots = kept
+
+## Mr E 14 Dec: the roads were flat PlaneMesh quads laid at the ground height of their
+## MIDPOINT, so on any slope the dirt showed through half of each one ("half dirt, half
+## road"). A road quad is now a grid whose every vertex follows the terrain. The node sits
+## at (c.x, 0, c.z) and turns by yaw; vertex y is absolute.
+func _road_quad_mesh(c: Vector3, yaw: float, w: float, l: float, lift: float) -> ArrayMesh:
+    var nx := maxi(2, int(ceil(w / 1.5)))
+    var nz := maxi(1, int(ceil(l / 1.5)))
+    var cy := cos(yaw)
+    var sy := sin(yaw)
+    var verts := PackedVector3Array()
+    var norms := PackedVector3Array()
+    var uvs := PackedVector2Array()
+    for iz in range(nz + 1):
+        var lz := (float(iz) / float(nz) - 0.5) * l
+        for ix in range(nx + 1):
+            var lx := (float(ix) / float(nx) - 0.5) * w
+            var wx := c.x + lx * cy + lz * sy
+            var wz := c.z - lx * sy + lz * cy
+            var hh := float(height_at(wx, wz))
+            var slope := absf(float(height_at(wx + 1.0, wz)) - hh) + absf(float(height_at(wx, wz + 1.0)) - hh)
+            verts.append(Vector3(lx, hh + lift + slope * 0.25, lz))
+            norms.append(Vector3.UP)
+            uvs.append(Vector2(wx, wz) * 0.25)
+    var idx := PackedInt32Array()
+    var row := nx + 1
+    for iz in range(nz):
+        for ix in range(nx):
+            var i00 := iz * row + ix
+            var i10 := i00 + 1
+            var i01 := i00 + row
+            var i11 := i01 + 1
+            idx.append_array([i00, i10, i01, i10, i11, i01])
+    var arr := []
+    arr.resize(Mesh.ARRAY_MAX)
+    arr[Mesh.ARRAY_VERTEX] = verts
+    arr[Mesh.ARRAY_NORMAL] = norms
+    arr[Mesh.ARRAY_TEX_UV] = uvs
+    arr[Mesh.ARRAY_INDEX] = idx
+    var m := ArrayMesh.new()
+    m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+    return m
 
 ## A road as ONE strip that follows the ground at every vertex. Separate flat
 ## quads left steps and gaps as soon as the road met the rising hills.
@@ -6517,11 +6561,32 @@ func _yard(nm: String, y: Vector3, side: Vector3, f: Vector3, x: float, z: float
     n.position = Vector3(p.x, height_at(p.x, p.z), p.z)
     n.rotation.y = yaw
     add_child(n)
+    if nm.begins_with("Banner"):
+        _rest_on_ground(n)
     if dir == MKPROPS:
         _dress(n, "red")
     _props_made += 1
     _solid_of(n)
     return n
+
+## Mr E 14 Dec: banner stands stood half through the ground. Lift a placed prop so
+## the lowest point of its meshes rests on the terrain under it (never lowers it).
+func _rest_on_ground(n: Node3D) -> void:
+    var low := 1e9
+    var st: Array = [n]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is MeshInstance3D:
+            var mi: MeshInstance3D = c
+            var ab: AABB = mi.global_transform * mi.get_aabb()
+            low = minf(low, ab.position.y)
+        for g in c.get_children():
+            st.append(g)
+    if low > 1e8:
+        return
+    var gy := float(height_at(n.global_position.x, n.global_position.z))
+    if low < gy - 0.03:
+        n.position.y += gy - low
 
 ## top of a placed model, so things can sit ON a table instead of in it
 func _top(n: Node3D) -> float:

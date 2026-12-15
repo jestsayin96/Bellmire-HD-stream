@@ -815,7 +815,7 @@ static func dress_cosmetics(model_root: Node, h: Dictionary) -> void:
             var pole := BoxMesh.new()
             pole.size = Vector3(0.06, 2.0, 0.06)
             bn.mesh = pole
-            bn.position = Vector3(0.25, 0.6, -0.45)
+            bn.position = Vector3(0.25, 0.6, -0.62)
             var cloth := MeshInstance3D.new()
             var cb := BoxMesh.new()
             cb.size = Vector3(0.55, 0.75, 0.03)
@@ -1583,22 +1583,22 @@ static func _build_cloak(root: MeshInstance3D, c: Dictionary) -> void:
     _part(clasp, _sph(0.045, 0.06), _m_gem(c), Vector3(0, 0, 0.03))
     match v:
         0:      # a hood thrown back, lying between the shoulders behind the head
-            _part(root, _sph(0.28, 0.40), cm, Vector3(0, 0.24, -0.50), Vector3(0.4, 0, 0), Vector3(1.0, 0.7, 0.8))
+            _part(root, _sph(0.28, 0.40), cm, Vector3(0, 0.24, -0.56), Vector3(0.4, 0, 0), Vector3(1.0, 0.7, 0.8))
         1:      # a short mantle over both shoulders, under the overhang of the head
             _part(root, _cyl(0.40, 0.56, 0.18, 14), cm, Vector3(0, 0.12, -0.02))
         2:      # a long sweep: a second fold over the cape, down to the heels
-            _part(root, _box(0.84, 1.10, 0.05), cm, Vector3(0, -0.30, -0.45), Vector3(-0.04, 0, 0))
+            _part(root, _box(0.84, 1.10, 0.05), cm, Vector3(0, -0.30, -0.54), Vector3(-0.04, 0, 0))
         3:      # a fur collar round the neck
             _part(root, _tor(0.30, 0.46), dm, Vector3(0, 0.22, -0.03), Vector3.ZERO, Vector3(1.0, 1.4, 1.0))
         _:      # tattered: rags hanging below the cape's hem
             for k in range(4):
-                _part(root, _box(0.16, 0.30 + 0.08 * (k % 2), 0.035), dm, Vector3(-0.30 + 0.20 * k, -0.78, -0.40), Vector3(0.0, 0, 0.08 * (k - 1.5)))
+                _part(root, _box(0.16, 0.30 + 0.08 * (k % 2), 0.035), dm, Vector3(-0.30 + 0.20 * k, -0.78, -0.49), Vector3(0.0, 0, 0.08 * (k - 1.5)))
     if orn > 0.55:
         for k in range(4):
             _part(clasp, _sph(0.018), mm, Vector3(-0.12 + 0.08 * k, -0.04, 0.02))
     match int(c.get("form", 0)):
         1:  # a pale border band across the back of the cape near the hem
-            _part(root, _box(0.82, 0.08, 0.04), _m_cloth((c["cloth"] as Color).lightened(0.40), 0.85), Vector3(0, -0.56, -0.46))
+            _part(root, _box(0.82, 0.08, 0.04), _m_cloth((c["cloth"] as Color).lightened(0.40), 0.85), Vector3(0, -0.56, -0.55))
         2:  # metal rondels on both shoulders
             for s in [-1.0, 1.0]:
                 _part(root, _cyl(0.075, 0.075, 0.025, 12), mm, Vector3(0.34 * s, 0.13, 0.20), Vector3(PI * 0.5, 0, 0))

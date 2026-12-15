@@ -33,6 +33,7 @@ var boss_tier := 1                # 1 = lesser, 2 = greater
 var time_left := 0.0
 var participants: Dictionary = {} # user_id -> {blows, last_strike, display}
 var outcome := ""                 # "", "won", "lost", "lapsed"
+var boss_node: Node3D = null      # Mr E 15 Dec: the beast is SEEN - a big figure in the market square
 
 # ── boss bags (two-bag rotation) ──────────────────────────
 var _lesser: Array = []
@@ -185,6 +186,7 @@ func abort_active_rally(reason: String) -> void:
 	if town != null and "feed" in town:
 		(town.get("feed") as Array).append("The Host arrives. The hunt for %s is called off." % boss_name)
 	active = false
+	_hide_boss(false)
 	boss_hp = 0
 	participants.clear()
 	outcome = "aborted"
@@ -218,6 +220,39 @@ func _begin_rally() -> void:
 	if line == "":
 		line = "%s rises against the town. Rally to fight it!" % boss_name
 	_say(line)
+	_show_boss()
+
+func _show_boss() -> void:
+	_hide_boss(false)
+	if town == null:
+		return
+	var mp = town.get("_market_pos")
+	if typeof(mp) != TYPE_VECTOR3:
+		return
+	var m := Monster.new()
+	m.def = Bestiary.make("hewer")
+	if m.def.is_empty():
+		m.free()
+		return
+	m.state = Monster.S.IDLE
+	m.ground_fn = Callable(town, "height_at")
+	m.max_hp = 9999.0
+	m.hp = 9999.0
+	var at: Vector3 = (mp as Vector3) + Vector3(0.0, 0.0, 9.0)
+	at.y = float(town.call("height_at", at.x, at.z))
+	m.position = at
+	town.add_child(m)
+	m.scale = Vector3.ONE * (3.2 if boss_tier >= 2 else 2.3)
+	m.set_meta("rally_boss", true)
+	boss_node = m
+
+func _hide_boss(felled: bool) -> void:
+	if boss_node != null and is_instance_valid(boss_node):
+		if felled and boss_node.has_method("die"):
+			boss_node.call("die")
+		else:
+			boss_node.queue_free()
+	boss_node = null
 
 func _strike(uid: String, p: Dictionary) -> void:
 	if boss_hp <= 0:
@@ -242,6 +277,7 @@ func _end_rally(result: String) -> void:
 	outcome = result
 	active = false
 	_spawn_timer = randf_range(SPAWN_MIN, SPAWN_MAX)
+	_hide_boss(result == "won")
 	match result:
 		"won":
 			var line := _rl_pick("fallen", {"name": boss_name})

@@ -271,6 +271,9 @@ func _process(delta: float) -> void:
     elif String(best["key"]).begins_with("lord_") and not String(_cur["key"]).begins_with("lord_"):
         cut = true                              # a lord has risen: go now
         why = "lord_rises"
+    elif String(best["key"]) == "rally" and String(_cur.get("key", "")) != "rally":
+        cut = true                              # the rally beast has risen: pan to it at once
+        why = "rally_rises"
     elif String(best["key"]) == "raid" and String(_cur.get("key", "")) != "raid":
         # SV-182-F: a raid starts - cut right away. Without this, a
         # follow_welcome at pri 110 (SV-182-A) would hold the camera
@@ -383,7 +386,7 @@ func _beat_open(s: Dictionary) -> bool:
     if s.is_empty():
         return false
     var k := String(s.get("key", ""))
-    if k == "raid" or k.begins_with("lord_") or k.begins_with("fight_"):
+    if k == "raid" or k == "rally" or k.begins_with("lord_") or k.begins_with("fight_"):
         return _shot_alive(s)
     return false
 
@@ -764,6 +767,12 @@ func _best(avoid: String = "") -> Dictionary:
         if not rn.is_empty():
             # a different raider each cut, so a raid is covered from more than one spot
             c.append({"key": "raid", "shot": "shoulder", "pri": 95.0, "node": rn[_raid_i % rn.size()], "dist": 30.0, "pitch": -40.0, "note": "raid live"})
+    # 1b. the town rally: the beast stands in the market square - go and look (Mr E 15 Dec)
+    var ry = town.get("rally")
+    if ry and bool(ry.get("active")):
+        var bn = ry.get("boss_node")
+        if bn and is_instance_valid(bn):
+            c.append({"key": "rally", "shot": "shoulder", "pri": 93.0, "node": bn, "dist": 26.0, "pitch": -35.0, "note": "rally boss"})
     # 2-3. delves below: fights first, then the walk between them
     for d in town.get_children():
         if not (d is Delve) or (d as Delve).dun == null or not is_instance_valid((d as Delve).dun):

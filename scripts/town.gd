@@ -1673,10 +1673,10 @@ func _build() -> void:
         var _hmax := _hc
         var _hd: float = float(HOUSES.get(shape, {"depth": 9.0}).get("depth", 9.0)) * 0.5
         var _yaw: float = float(plot["yaw"])
-        for _so in [Vector2(3.0, 0.0), Vector2(-3.0, 0.0), Vector2(0.0, _hd), Vector2(0.0, -_hd), Vector2(3.0, _hd), Vector2(-3.0, _hd), Vector2(3.0, -_hd), Vector2(-3.0, -_hd)]:
+        for _so in [Vector2(4.2, 0.0), Vector2(-4.2, 0.0), Vector2(0.0, _hd + 0.6), Vector2(0.0, -_hd - 0.6), Vector2(4.2, _hd + 0.6), Vector2(-4.2, _hd + 0.6), Vector2(4.2, -_hd - 0.6), Vector2(-4.2, -_hd - 0.6)]:
             var _w := Vector2(_so.x * cos(_yaw) + _so.y * sin(_yaw), -_so.x * sin(_yaw) + _so.y * cos(_yaw))
             _hmax = maxf(_hmax, height_at(hp.x + _w.x, hp.z + _w.y))
-        var _lift := clampf(_hmax - _hc - 0.15, 0.0, 1.6)
+        var _lift := clampf(_hmax - _hc - 0.04, 0.0, 1.6)   # Mr E: buildings looked fused with the ground - sample wider, seat higher
         if _lift > 0.05:
             _bury_fixed += 1
             _bury_max = maxf(_bury_max, _lift)

@@ -535,6 +535,11 @@ func raid(source := "") -> void:
 		from_dungeon = false
 		var gw: Vector3 = town.call("_gate", -1.0)
 		spawn = gw + Vector3(gw.x, 0, gw.z).normalized() * 40.0
+		var _vl = town.get("valley")      # Mr E 15 Dec: raids start from a bandit camp, not thin air
+		if _vl != null and _vl.has_method("raid_spawn"):
+			var _cs: Vector3 = _vl.call("raid_spawn")
+			if _cs != Vector3.ZERO:
+				spawn = _cs
 	# SV-190-C: for bits_summon, build the Host as a shuffled mix (15 bandits +
 	# 7 monsters + 3 mini-bosses). For every other raid source the original
 	# single-body loop is unchanged.
@@ -2024,6 +2029,11 @@ func _jestiny_announce(line: String) -> void:
 func spawn_hint() -> Vector3:
 	if town == null:
 		return Vector3.ZERO
+	var _vl = town.get("valley")
+	if _vl != null and _vl.has_method("raid_spawn"):
+		var _cs: Vector3 = _vl.call("raid_spawn")
+		if _cs != Vector3.ZERO:
+			return _cs
 	var gw: Vector3 = town.call("_gate", -1.0)
 	return gw + Vector3(gw.x, 0, gw.z).normalized() * 40.0
 

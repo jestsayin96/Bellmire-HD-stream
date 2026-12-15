@@ -43,6 +43,9 @@ var town                        # town.gd (untyped: its fields are read by name)
 var sites := {}                 # name -> {"pos": Vector3, "door": Vector3, "kind": String}
 var ends := {}                  # trip end name -> Vector3 (walkable spot)
 var tour: Array = []            # [pos, dist, pitch] - auto_director's slow tour
+var camps: Array = []            # bandit camp centres (raids march from these)
+var ore: Array = []              # {pos, kind} - the visible ore rocks round the mine and in the hills
+var groves: Array = []           # forest belts on the town side
 var arena := {}                 # the rally arena: pos, r, toward, mouth (outside the gate), gate_in (just inside)
 var travellers: Array = []      # {v, cart, a, b, phase, t, life}
 var made := {"houses": 0, "trees": 0, "walls": 0, "stones": 0, "folk": 0, "roads": 0}
@@ -105,6 +108,7 @@ func setup(t) -> void:
     _road([ruin["join"], ruin["gate"]])
     _shadow_quarter(fork)
     _arena()
+    _frontier()
     _forest(ash["pos"])
     _ruin_growth(ruin["pos"])
     _dress_valley(coal, bram, ash)
@@ -115,7 +119,7 @@ func setup(t) -> void:
         ends["the sawmill"] = lm["lm_sawmill"][0]
     for k in sites:
         ends[k] = sites[k]["door"]
-    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End", "the Shadow Guild", "the Arena"]:
+    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End", "the Shadow Guild", "the Arena", "the Greenwood", "Bandit camp 1", "Bandit camp 2"]:
         if sites.has(k):
             var tp: Vector3 = sites[k]["pos"]
             tour.append([Vector3(tp.x, float(town.height_at(tp.x, tp.z)), tp.z), 46.0, -36.0])
@@ -1073,3 +1077,214 @@ func arena_stand(i: int) -> Vector3:
     var p := c + Vector3(cos(a), 0, sin(a)) * ring
     p.y = float(town.height_at(p.x, p.z))
     return p
+
+## ---------------------------------------------------------------- frontier: ore, forest, bandit camps
+## Mr E 15 Dec: there was no mineable anything, no forest on the town side, and no bandit camps. Rocks of copper,
+## iron, silver and gold stand round the mine with a couple of miners swinging picks at them; three groves close
+## to the walls give the woodcutters real timber; and three bandit camps ring the town, where raids now start.
+func _frontier() -> void:
+    _ore()
+    _grove(Vector3(-228.0, 0, 72.0), 34.0, 70)
+    _grove(Vector3(214.0, 0, 72.0), 32.0, 60)
+    _grove(Vector3(168.0, 0, -178.0), 30.0, 50)
+    var wc := _find(Vector3(-228.0, 0, 72.0), 7.0)
+    sites["the Greenwood"] = {"pos": wc, "door": wc + Vector3(6.0, 0, -4.0), "kind": "grove"}
+    _bandit_camp(Vector3(-236.0, 0, -62.0), "Bandit camp 1")
+    _bandit_camp(Vector3(-150.0, 0, -222.0), "Bandit camp 2")
+    _bandit_camp(Vector3(232.0, 0, -128.0), "Bandit camp 3")
+
+func _tint(n: Node, m: Material) -> void:
+    if n is MeshInstance3D:
+        (n as MeshInstance3D).material_override = m
+    for c in n.get_children():
+        _tint(c, m)
+
+func _ore() -> void:
+    var lm: Dictionary = town.landmarks
+    var mp := Vector3(100.7, 0, -202.1)
+    for k in ["mine", "lm_mine"]:
+        if lm.has(k):
+            mp = (lm[k] as Array)[0]
+    var kinds := [["copper", Color(0.72, 0.42, 0.22)], ["iron", Color(0.42, 0.44, 0.50)],
+                  ["silver", Color(0.80, 0.82, 0.88)], ["gold", Color(0.95, 0.76, 0.20)]]
+    var n := 0
+    var tries := 0
+    while n < 12 and tries < 200:
+        tries += 1
+        var a := _rng.randf() * TAU
+        var r := _rng.randf_range(11.0, 26.0)
+        var q := mp + Vector3(cos(a), 0, sin(a)) * r
+        if not bool(town.is_clear(q, 2.4)):
+            continue
+        var kd: Array = kinds[n % kinds.size()]
+        var m := StandardMaterial3D.new()
+        m.albedo_color = (kd[1] as Color).darkened(0.25)
+        m.metallic = 0.65 if String(kd[0]) in ["silver", "gold"] else 0.35
+        m.roughness = 0.45
+        m.emission_enabled = String(kd[0]) in ["silver", "gold"]
+        m.emission = (kd[1] as Color) * 0.18
+        var y: float = town.height_at(q.x, q.z)
+        var rk: Node3D = town._spawn_raw(NATURE, "Rock_Medium_%d" % (1 + _rng.randi() % 3), Vector3(q.x, y - 0.1, q.z),
+            _rng.randf() * TAU, _rng.randf_range(0.9, 1.5), true)
+        if rk == null:
+            continue
+        _tint(rk, m)
+        # glinting flecks: a few small ore chunks at its foot
+        for f in range(3):
+            var fq := q + Vector3(_rng.randf_range(-1.6, 1.6), 0, _rng.randf_range(-1.6, 1.6))
+            var ch := MeshInstance3D.new()
+            var bm := BoxMesh.new()
+            bm.size = Vector3(0.28, 0.2, 0.24)
+            ch.mesh = bm
+            ch.material_override = m
+            ch.position = Vector3(fq.x, float(town.height_at(fq.x, fq.z)) + 0.1, fq.z)
+            ch.rotation = Vector3(_rng.randf(), _rng.randf() * TAU, _rng.randf())
+            add_child(ch)
+        town._objs.append([q, 1.8])
+        ore.append({"pos": q, "kind": String(kd[0])})
+        # two of them are being worked: a miner at the rock, pick in hand
+        if n == 0 or n == 5:
+            var face := (mp - q)
+            face.y = 0.0
+            var st := q + face.normalized() * 2.4
+            _resident(st, -face.normalized(), "miner", "Barbarian.glb", Color(0.55, 0.50, 0.46))
+        n += 1
+    sites["the Ore Rocks"] = {"pos": mp, "door": mp + Vector3(0, 0, 8.0), "kind": "ore"}
+    print("ORE nodes ", n)
+
+func _grove(c0: Vector3, rad: float, count: int) -> void:
+    var c := _find(c0, 8.0)
+    groves.append(c)
+    var tries := 0
+    var n := 0
+    while n < count and tries < count * 14:
+        tries += 1
+        var a := _rng.randf() * TAU
+        var r := sqrt(_rng.randf()) * rad
+        var tp := c + Vector3(cos(a), 0, sin(a)) * r
+        if not bool(town.is_clear(tp, 1.5)) or bool(town._in_field(tp, 2.0)):
+            continue
+        var pine := _rng.randf() < 0.55
+        var nm: String = ("Pine_%d" % (1 + _rng.randi() % 5)) if pine else ("CommonTree_%d" % (1 + _rng.randi() % 5))
+        var nd: Node3D = town._spawn_raw(NATURE, nm, Vector3(tp.x, float(town.height_at(tp.x, tp.z)) - 0.05, tp.z),
+            _rng.randf() * TAU, _rng.randf_range(1.0, 1.7))
+        if nd == null:
+            continue
+        town._objs.append([tp, 1.2])
+        n += 1
+        if _rng.randf() < 0.3:
+            var fp := tp + Vector3(_rng.randf_range(-2.5, 2.5), 0, _rng.randf_range(-2.5, 2.5))
+            var un: String = ["Fern_1", "Mushroom_Common", "Bush_Common"][_rng.randi() % 3]
+            town._spawn_raw(NATURE, un, Vector3(fp.x, float(town.height_at(fp.x, fp.z)), fp.z), _rng.randf() * TAU, 1.0, un.begins_with("Bush"))
+    made["trees"] += n
+    # a woodcutter at a stump with the axe, so the grove is worked
+    var sp := c + Vector3(3.0, 0, 3.0)
+    if bool(town.is_clear(sp, 1.0)):
+        _resident(sp, Vector3(-1, 0, -1), "lumberjack", "Barbarian.glb", Color(0.78, 0.60, 0.40))
+        town._objs.append([sp, 1.0])
+
+func _bandit_camp(want: Vector3, nm: String) -> void:
+    var c := _find(want, 13.0)
+    var toward := Vector3(-c.x, 0, -c.z).normalized()           # faces the town
+    var side := Vector3(-toward.z, 0, toward.x)
+    var cloth := StandardMaterial3D.new()
+    cloth.albedo_color = Color(0.36, 0.30, 0.22)
+    cloth.roughness = 1.0
+    cloth.cull_mode = BaseMaterial3D.CULL_DISABLED
+    var flagm := StandardMaterial3D.new()
+    flagm.albedo_color = Color(0.12, 0.10, 0.10)
+    flagm.cull_mode = BaseMaterial3D.CULL_DISABLED
+    var gy: float = town.height_at(c.x, c.z)
+    # three tents in an arc behind the fire
+    for k in range(3):
+        var tp := c - toward * 6.5 + side * (float(k - 1) * 6.0)
+        var y: float = town.height_at(tp.x, tp.z)
+        var tent := MeshInstance3D.new()
+        var pm := PrismMesh.new()
+        pm.size = Vector3(4.2, 2.8, 4.8)
+        tent.mesh = pm
+        tent.material_override = cloth
+        var yaw := atan2(toward.x, toward.z)
+        tent.position = Vector3(tp.x, y + 1.4, tp.z)
+        tent.rotation.y = yaw
+        add_child(tent)
+        _solid(tp, yaw, Vector2(2.1, 2.4))
+        town._objs.append([tp, 2.8])
+    # fire pit with a flame and a light
+    var fp := c + toward * 1.0
+    for k in range(8):
+        var a := TAU * float(k) / 8.0
+        town._spawn_raw(NATURE, "Pebble_Round_3", Vector3(fp.x + cos(a) * 1.0, gy, fp.z + sin(a) * 1.0), a, 1.6)
+    var flame := MeshInstance3D.new()
+    var fm := CylinderMesh.new()
+    fm.top_radius = 0.02
+    fm.bottom_radius = 0.45
+    fm.height = 0.9
+    flame.mesh = fm
+    var fmat := StandardMaterial3D.new()
+    fmat.albedo_color = Color(1.0, 0.5, 0.12)
+    fmat.emission_enabled = true
+    fmat.emission = Color(1.0, 0.4, 0.08)
+    fmat.emission_energy_multiplier = 3.0
+    flame.material_override = fmat
+    flame.position = Vector3(fp.x, gy + 0.45, fp.z)
+    add_child(flame)
+    var lt := OmniLight3D.new()
+    lt.light_color = Color(1.0, 0.55, 0.25)
+    lt.light_energy = 1.5
+    lt.omni_range = 9.0
+    lt.position = Vector3(fp.x, gy + 1.3, fp.z)
+    add_child(lt)
+    town._objs.append([fp, 1.4])
+    _solid(fp, 0.0, Vector2(1.1, 1.1))
+    # a black banner on a pole, crates, barrels and a stake line facing the road
+    var bp := c + toward * 9.0 + side * 5.0
+    var pole := MeshInstance3D.new()
+    var pc := CylinderMesh.new()
+    pc.top_radius = 0.07
+    pc.bottom_radius = 0.1
+    pc.height = 5.4
+    pole.mesh = pc
+    pole.material_override = _wood
+    pole.position = Vector3(bp.x, float(town.height_at(bp.x, bp.z)) + 2.7, bp.z)
+    add_child(pole)
+    var flag := MeshInstance3D.new()
+    var fb := BoxMesh.new()
+    fb.size = Vector3(0.06, 1.8, 1.3)
+    flag.mesh = fb
+    flag.material_override = flagm
+    flag.position = Vector3(bp.x, float(town.height_at(bp.x, bp.z)) + 4.4, bp.z)
+    flag.rotation.y = atan2(toward.x, toward.z)
+    add_child(flag)
+    town._objs.append([bp, 0.8])
+    for k in range(4):
+        var cp := c - toward * 2.0 + side * (7.5 + float(k % 2) * 1.4) + toward * float(k / 2) * 1.5
+        var nmx: String = ["Crate_Wooden", "Barrel", "Crate_Wooden", "Barrel"][k]
+        town._spawn_raw(PROPS, nmx, Vector3(cp.x, float(town.height_at(cp.x, cp.z)), cp.z), _rng.randf() * TAU, 1.0, true)
+        town._objs.append([cp, 0.8])
+    for k in range(9):
+        var sp := c + toward * 11.0 + side * (float(k - 4) * 2.0)
+        var stk := MeshInstance3D.new()
+        var sc2 := CylinderMesh.new()
+        sc2.top_radius = 0.02
+        sc2.bottom_radius = 0.12
+        sc2.height = 2.2
+        stk.mesh = sc2
+        stk.material_override = _wood
+        stk.position = Vector3(sp.x, float(town.height_at(sp.x, sp.z)) + 1.0, sp.z)
+        stk.rotation = Vector3(0.0, 0.0, 0.0)
+        add_child(stk)
+        town._objs.append([sp, 0.4])
+    for k in range(4):
+        var bq := c + side * (float(k) * 2.2 - 3.3) + toward * (3.5 + float(k % 2))
+        _resident(bq, toward if k % 2 == 0 else -side, "bandit", "Rogue_Hooded.glb", Color(0.35, 0.30, 0.28))
+    camps.append(c)
+    sites[nm] = {"pos": c, "door": c + toward * 12.5, "kind": "bandit"}
+    print("CAMP ", nm, " at ", c)
+
+## where a raid marches from: one of the bandit camps (random), or the old west-gate point if none stands
+func raid_spawn() -> Vector3:
+    if camps.is_empty():
+        return Vector3.ZERO
+    var c: Vector3 = camps[_rng.randi() % camps.size()]
+    return Vector3(c.x, float(town.height_at(c.x, c.z)), c.z)

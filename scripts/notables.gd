@@ -469,7 +469,7 @@ func _process(delta: float) -> void:
         if not is_instance_valid(c["who"]):
             continue
         var who: Townsfolk = c["who"]
-        if who == _e3po and _e3po_state == "withdrawn":
+        if who == _e3po and (_e3po_state == "withdrawn" or _e3po_state == "down"):
             continue   # the E3PO controller holds him in the barracks while he mends
         if c.has("kit_due"):
             _kit(c)
@@ -690,7 +690,28 @@ func _e3po_felled(killer := "") -> void:
     var feed = town.get("feed")
     if feed != null:
         (feed as Array).append("%s falls, but the Commander cannot die - his guard drag him to the barracks to mend. He will return." % _e3po.person_name)
-    _e3po_withdraw(900.0)             # says the "withdraw" line; 15 minutes to full health -> _e3po_return()
+    # Mr E: he never dies - he passes out where he stands, the medics come, then they carry him to the barracks
+    _e3po_state = "down"
+    _e3po_heal_t = 7.0
+    _e3po.stay = true
+    _e3po.stops = []
+    _e3po.shout_lines = []
+    Rig.play(_e3po._anim, "Death_A")
+    var meds := 0
+    for p in town.get("people"):
+        if meds >= 2:
+            break
+        if is_instance_valid(p) and p is Townsfolk and not (p is HeroBody) and String((p as Townsfolk).role) == "healer" \
+                and not (p as Townsfolk).inside:
+            var hm: Townsfolk = p
+            hm.stay = false
+            hm.stops = [[_ground(_e3po.global_position + Vector3(1.1 + float(meds), 0, 0.8)), Vector3.ZERO, 12.0]]
+            hm._stop_i = 0
+            hm._route = []
+            hm._wait = 0.0
+            meds += 1
+    if feed != null:
+        (feed as Array).append("%s medics run to the fallen Commander." % ("Two" if meds >= 2 else "The"))
 
 func _e3po_withdraw(secs := -1.0) -> void:
     if not is_instance_valid(_e3po):
@@ -724,7 +745,12 @@ func _e3po_tick(delta: float, eco, raids, raid_on: bool, h: float) -> void:
         _e3po_intro_t -= delta
         if _e3po_intro_t <= 0.0:
             _e3po_say("intro")
-    if _e3po_state == "withdrawn":
+    if _e3po_state == "down":
+        _e3po_heal_t -= delta
+        if _e3po_heal_t <= 0.0:
+            Rig.play(_e3po._anim, "Idle")
+            _e3po_withdraw(900.0)     # the medics carry him to the barracks to mend
+    elif _e3po_state == "withdrawn":
         _e3po_heal_t -= delta
         if _e3po_heal_t <= 0.0:
             _e3po_return()

@@ -17,6 +17,7 @@ const TIERS := 3
 var tb: Dictionary = {}               # lore_lines.json town_buildings
 var layout: Dictionary = {}           # bellmire.json
 var tier_levels := [1, 5, 9]          # fallback only; the data's tier_levels wins
+const HOUSE_MIN_TIER := 2
 var _mesh_ok: Dictionary = {}         # path -> bool (exists AND has an .import sibling)
 
 func setup(lore_path: String = LORE, layout_path: String = LAYOUT) -> bool:
@@ -57,6 +58,10 @@ func tier_of(e: Dictionary, lvl: int) -> int:
     for i in range(1, TIERS):
         if lvl >= int(clock[i]):
             t = i + 1
+    # Mr E (14 Dec): the tier-1 houses are bare dark-daub hovels that read as dirt walls. Plain houses
+    # start at tier 2 (plaster and timber) and still rise to 3. ONE LINE: set HOUSE_MIN_TIER to 1 to undo.
+    if String(e.get("family", "")).begins_with("house_") or (String(e.get("family", "")) == "" and String(e.get("landmark", "")) == ""):
+        t = maxi(t, HOUSE_MIN_TIER)
     return t
 
 ## ---- families and meshes ----

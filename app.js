@@ -2248,19 +2248,20 @@ const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
 // The arena position is replaced by snapshot town.rally_arena while a rally is active.
 const WORLD_SITES = [
   { kind: "arena", name: "The Arena", x: 88, z: -158, note: "walled ring outside the north side where a rally boss is fought" },
-  { kind: "ore", name: "The Ore Rocks", x: 247, z: -58, note: "the mine, with copper, iron, silver and gold rocks" },
+  { kind: "ore", name: "The Ore Rocks", x: 245, z: -57, note: "the mine, with copper, iron, silver and gold rocks" },
+  { kind: "sawmill", name: "Sawmill", x: -200, z: 108, note: "on the river bank, door facing the town" },
   { kind: "range", name: "Archery Range", x: 190, z: 19, note: "outside the east gate" },
   { kind: "forest", name: "Greenwood", x: -242, z: 14, note: "woodcutters' wood, west of the town (a unicorn is said to live here)" },
   { kind: "forest", name: "Northwood", x: -200, z: -224, note: "woodcutters' wood, north-west" },
   { kind: "forest", name: "Eastwood", x: 245, z: -23, note: "woodcutters' wood, east (a spirit stag is said to walk here)" },
   { kind: "forest", name: "South wood", x: 150, z: 235, note: "woodcutters' wood, far south" },
-  { kind: "camp", name: "Bandit camp 1", x: -284, z: -78, note: "far west; raids march from here" },
+  { kind: "camp", name: "Bandit camp 1", x: -271, z: -77, note: "far west; raids march from here" },
   { kind: "camp", name: "Bandit camp 2", x: -226, z: -204, note: "far north-west; raids march from here" },
-  { kind: "camp", name: "Bandit camp 3", x: 272, z: -125, note: "far north-east; raids march from here" },
+  { kind: "camp", name: "Bandit camp 3", x: 246, z: -150, note: "north-east; raids march from here" },
   { kind: "camp", name: "Bandit camp 4", x: 240, z: 175, note: "far south-east; raids march from here" },
   { kind: "mire", name: "The Mire", x: -235, z: 205, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
   { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" },
-  { kind: "dungeon", name: "The Scar (dungeon)", x: 25, z: -297, note: "the dungeon mouth, at the foot of the mountain" },
+  { kind: "dungeon", name: "The Scar (dungeon)", x: 24, z: -285, note: "the dungeon mouth, on flat ground at the foot of the north wall" },
   { kind: "ruin", name: "Old Footing ruin", x: -96, z: -198, note: "shadow hounds haunt it" }
 ];
 function worldSites(t) {
@@ -9423,7 +9424,9 @@ function finderOpen(r) {
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
     rallyRoot.append(top);
-    const town = typeof snapshot === "object" && snapshot && snapshot.town ? snapshot.town : {};
+    // v96: `snapshot` is not a global in this file (the last payload is latestSnap()), so this was always {} and the rally never showed.
+    const _rs = latestSnap();
+    const town = _rs && _rs.town ? _rs.town : {};
     const card = el("div", "rally-card");
     card.append(el("h3", "room-h", RALLY_TEXT.title || "Rally"));
     card.append(el("p", "note", RALLY_TEXT.intro || "When a great beast comes for the town, everyone stands together."));
@@ -12521,6 +12524,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintReputation(); paintGoldSinks(); } catch (e) { /* never break the page */ } });      // FX-37/38
   document.addEventListener("hub:snapshot", function() { try { paintEvents(); } catch (e) { /* never break the page */ } });      // FX-26
+  document.addEventListener("hub:snapshot", function() { try { paintRally(); } catch (e) { /* never break the page */ } });      // v96: repaint the rally on every snapshot
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

@@ -13,6 +13,7 @@
     "armour",
     "muster",
     "party",
+    "retreat",
     "fish",
     "forge",
     "armoury",
@@ -610,6 +611,17 @@
       "short": "Delving is a channel-points reward now - spend \"Send my hero delving\" (400 pts).",
       "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward (400 pts) to send your hero down; ride along with !party once someone else is heading down.",
       "example": "(channel-points reward)"
+    },
+    "retreat": {
+      "aliases": [
+        "retreats"
+      ],
+      "args": "[cancel / status]",
+      "cost": "5g per floor descended (floor 2 = 10g, floor 6 = 30g)",
+      "needs_hero": true,
+      "short": "Turn the party back after the current floor. Costs gold per floor, 5-minute cooldown.",
+      "what": "Your hero signals the party to retreat after this floor finishes. Costs 5g per floor descended, with a 5 minute cooldown between requests. !retreat cancel withdraws, !retreat status reads the cost and cooldown.",
+      "example": "!retreat"
     }
   },
   "ask": {

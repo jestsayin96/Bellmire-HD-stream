@@ -720,6 +720,20 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _solo(user_id)
         "rank", "ranked", "ladder":
                     out = _needs(user_id, func(): return _with_hub(_rank(user_id)))
+        "retreat", "retreats":
+                    # FIX-RETREAT (Dec 14 live): !retreat asks the Retreat node to turn the party around.
+                    # !retreat alone requests, "cancel" withdraws, "status" reads. Cost + cooldown are
+                    # enforced by retreat.gd; this is a thin verb that forwards to that node.
+                    out = _needs(user_id, func():
+                        var tnode = roster.get_parent() if roster else null
+                        var rnode = tnode.get_node_or_null("Retreat") if tnode else null
+                        if rnode == null:
+                            return "Retreat is not wired up right now."
+                        if arg in ["cancel", "stop", "no"]:
+                            return _with_hub(rnode.cancel(user_id))
+                        if arg in ["status", "check", "?"]:
+                            return _with_hub(rnode.status(user_id))
+                        return _with_hub(rnode.request(user_id)))
         "fish":     out = _needs(user_id, func():
                         wants_fish.emit(user_id)
                         return _pick(FISH_OUT) % roster.get_hero(user_id)["name"])

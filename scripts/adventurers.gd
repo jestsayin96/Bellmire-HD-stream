@@ -50,7 +50,10 @@ func _tavern() -> Vector3:
 ## FX-56 (Mr E, Dec 14): VIEWERS ARE THE ONLY ADVENTURERS. Nobody in the town's own band exists any more: no
 ## founding party, no gate arrivals, no autonomous delves. The module stays so callers that ask count() / npcs /
 ## bodies / has_healer() keep working and always find it empty.
-const NPC_ADVENTURERS := false
+## RE-ENABLE (Dec 14 PM, live stream): Mr E reversed the call. The town needs to feel alive even without
+## viewers, so NPC adventurers walk the streets and auto-delve on their own. Viewer heroes still outrank
+## them in every lane; this just puts bodies in the town between real players.
+const NPC_ADVENTURERS := true
 
 func found() -> void:
     pass

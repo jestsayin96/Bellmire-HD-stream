@@ -1926,6 +1926,11 @@ func load_all() -> void:
     for h: Dictionary in heroes.values():
         if not h.has("oil"):
             h["oil"] = 2
+        # FIX-STARTER (Dec 14 live): heroes enlisted before starter_kit existed never got the
+        # kit_given flag. Mark them on load so the hub's Starter card isn't stuck empty.
+        # Flag only: equip() would overwrite gold/gear a veteran hero has already earned.
+        if not bool(h.get("kit_given", false)):
+            h["kit_given"] = true
     fallen = d.get("fallen", [])
     bags = d.get("bags", [])
     patrons = d.get("patrons", {})

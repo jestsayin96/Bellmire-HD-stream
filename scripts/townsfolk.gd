@@ -70,7 +70,7 @@ var role := "peasant"
 var person_name := "Villager"
 var model := "Rogue.glb"
 var tint := Color(1, 1, 1)
-var speed := 8.4  # FIX-SPEED: 2x townsfolk cruise - viewer feedback (big map)
+var speed := 6.2  # FIX-SPEED: ~2.5 m/s = clean Running_B jog band (>=6.0 skips the stroll factor; 8.4 tripled speed and the gait glided)
 var town: Node3D
 var home := Vector3.ZERO
 var work := Vector3.ZERO

@@ -3443,6 +3443,10 @@ func _final_road_sweep() -> void:
             if is_instance_valid(h):
                 (h as Node3D).queue_free()
             pl.erase("node")
+            for _dn in pl.get("dress", []):
+                if is_instance_valid(_dn):
+                    (_dn as Node).queue_free()
+            pl.erase("dress")
             dropped += 1
         else:
             kept.append(pl)
@@ -9397,17 +9401,21 @@ func _dress_doors() -> void:
         var rng := RandomNumberGenerator.new()
         rng.seed = hash("door:%d:%d" % [int(d.x * 10.0), int(d.z * 10.0)])
         var hand := 1.0 if rng.randf() < 0.5 else -1.0
-        var lan := _yard("Lantern_Wall", d, side, f, 1.15 * hand, -0.45, PI)
+        var dress: Array = []
+        # Mr E 14 Dec: lanterns floated ~1 m off the wall, faced INTO the house (the model's arm runs +z,
+        # the old yaw added PI) and stayed on lots whose house is still unbuilt. Back plate 0.1 m off the
+        # door wall, arm pointing out, and the plot remembers its dressing so growth can hide it with the house.
+        var lan := _yard("Lantern_Wall", d, side, f, 1.15 * hand, -1.3, 0.0)
         if lan:
-            lan.position.y += 2.15
-            # Mr E 14 Dec: wall lanterns floated wherever the wall was not (a tier mesh with a
-            # different front, a dropped house). Hang each from its own iron post so it never floats.
-            var _lg := float(height_at(lan.position.x, lan.position.z))
-            _box(Vector3(0.09, lan.position.y - _lg, 0.09), Vector3(lan.position.x, _lg + (lan.position.y - _lg) * 0.5, lan.position.z), _iron())
+            lan.position.y += 0.85
+            dress.append(lan)
         if rng.randf() < 0.75:
             var nm: String = DOOR_BITS[rng.randi() % DOOR_BITS.size()]
             var yo := 0.0 if nm == "Bench" else rng.randf_range(-0.6, 0.6)
-            _yard(nm, d, side, f, -1.9 * hand, 0.15, yo + (PI * 0.5 if nm == "Bench" else 0.0))
+            var bit := _yard(nm, d, side, f, -1.9 * hand, 0.15, yo + (PI * 0.5 if nm == "Bench" else 0.0))
+            if bit:
+                dress.append(bit)
+        plot["dress"] = dress
         _doors_dressed += 1
 
 ## ---------------------------------------------------------------- SV-211-F: cheer visuals

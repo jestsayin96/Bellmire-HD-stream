@@ -148,6 +148,9 @@ func show_level(lv: int, quiet := false) -> void:
             continue
         h.visible = up
         h.scale.y = float(plot["base_sy"]) * (1.2 if lv >= 5 else 1.0)
+        for _dn in plot.get("dress", []):
+            if is_instance_valid(_dn):
+                (_dn as Node3D).visible = up
     for e in _lots:
         if is_instance_valid(e[1]):
             (e[1] as Node3D).visible = lv < int((e[0] as Dictionary)["grow"])
@@ -168,6 +171,9 @@ func show_level(lv: int, quiet := false) -> void:
                 h.scale.y = float(plot["base_sy"]) * 1.32
         elif on:
             h.visible = false
+            for _dn in plot.get("dress", []):
+                if is_instance_valid(_dn):
+                    (_dn as Node3D).visible = false
     var wm: Material = town._stone() if lv >= 4 else _palisade
     for w in town.wall_parts:
         if is_instance_valid(w):

@@ -144,9 +144,13 @@ func _make(plan_i: int) -> void:
     var ap: AnimationPlayer = Rig.find(n)
     if ap:
         Rig.play(ap, "Idle")
-    animals.append({"node": n, "ap": ap, "home": home, "roam": minf(float(d["roam"]), rad + 10.0), "goal": p, "speed": float(d["speed"]),
+    n.set_meta("wild_kind", String(d["name"]))
+    n.set_meta("wild_note", ("Hostile. " if bool(d["hostile"]) else "Shy. ") + String(d.get("note", "")))
+    var ent := {"node": n, "ap": ap, "home": home, "roam": minf(float(d["roam"]), rad + 10.0), "goal": p, "speed": float(d["speed"]),
         "kind": k, "wait": rng.randf_range(0.0, 6.0), "moving": false, "state": "wander", "hp": float(d["hp"]), "max": float(d["hp"]),
-        "target": null, "swing": 0.0, "plan": plan_i, "pace": "", "flee_t": 0.0})
+        "target": null, "swing": 0.0, "plan": plan_i, "pace": "", "flee_t": 0.0}
+    n.set_meta("wild", ent)
+    animals.append(ent)
 
 func _build() -> void:
     if town.get("valley") == null:
@@ -185,7 +189,7 @@ func _heroes() -> Array:
         return out
     for uid in (hs as Dictionary):
         var h = (hs as Dictionary)[uid]
-        if is_instance_valid(h) and not bool(h.get("npc")):
+        if is_instance_valid(h):
             out.append(h)
     return out
 
@@ -259,6 +263,19 @@ func _hostile(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Arr
                     best = dd
                     a["target"] = h
                     a["state"] = "chase"
+            if a["target"] == null and String(a["kind"]) != "boar":
+                var pb := float(d["aggro"]) * 0.9
+                for o in animals:
+                    if o == a or o["state"] == "dead" or bool(KINDS[o["kind"]]["hostile"]):
+                        continue
+                    var on: Node3D = o["node"]
+                    if not is_instance_valid(on):
+                        continue
+                    var od := Vector2(on.global_position.x - pos.x, on.global_position.z - pos.z).length()
+                    if od < pb:
+                        pb = od
+                        a["target"] = on
+                        a["state"] = "chase"
     if a["state"] == "chase" and is_instance_valid(a["target"]):
         var tp3: Vector3 = (a["target"] as Node3D).global_position
         var to := Vector3(tp3.x - pos.x, 0.0, tp3.z - pos.z)
@@ -275,9 +292,25 @@ func _hostile(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Arr
             a["swing"] = float(a["swing"]) - delta
             if float(a["swing"]) <= 0.0:
                 a["swing"] = 1.5
-                _exchange(a, n, d, a["target"])
+                if (a["target"] as Node).has_meta("wild"):
+                    _maul(a, d, (a["target"] as Node).get_meta("wild"))
+                else:
+                    _exchange(a, n, d, a["target"])
         return
     _wander(a, n, d, delta)
+
+## a predator brings down a deer, stag, fox or unicorn
+func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
+    prey["hp"] = float(prey["hp"]) - 16.0 - rng.randf_range(0.0, 10.0)
+    if float(prey["hp"]) <= 0.0 and prey["state"] != "dead":
+        prey["state"] = "dead"
+        prey["wait"] = 20.0
+        _play(prey, "death")
+        a["target"] = null
+        a["state"] = "wander"
+        if rng.randf() < 0.5:
+            town.call("chronicle_line", "A %s brings down a %s in the wild." % [String(d["name"]), String(KINDS[prey["kind"]]["name"])], "town")
+        _respawn.append([rng.randf_range(120.0, 220.0), int(prey["plan"])])
 
 ## one round of the fight: the hero hits back for what a hero of his level hits for
 func _exchange(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:

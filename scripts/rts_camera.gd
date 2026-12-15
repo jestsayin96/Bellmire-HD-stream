@@ -417,6 +417,12 @@ func _candidates() -> Array:
 		out.append(n)
 	for n in town.find_children("*", "Monster", true, false):
 		out.append(n)
+	var wl = town.get("wildlife_node")
+	if wl != null:
+		for a in (wl.get("animals") as Array):
+			var wn = a["node"]
+			if is_instance_valid(wn) and a["state"] != "dead":
+				out.append(wn)
 	return out
 
 func _pick(at: Vector2) -> void:
@@ -658,6 +664,13 @@ func _fill_frame() -> void:
 		_f_name.text = String(mo.def.get("name", "creature")).capitalize() + follow
 		_f_sub.text = ("Lord of the scar" if mo.def.get("boss", false) else String(mo.def.get("family", "creature")).capitalize())
 		_f_body.text = String(mo.def.get("note", ""))
+	elif selected.has_meta("wild"):
+		var wa: Dictionary = selected.get_meta("wild")
+		hp = float(wa["hp"])
+		mx = float(wa["max"])
+		_f_name.text = String(selected.get_meta("wild_kind", "creature")).capitalize() + follow
+		_f_sub.text = "Wildlife of the valley"
+		_f_body.text = String(selected.get_meta("wild_note", ""))
 	elif selected is Townsfolk:
 		var tf: Townsfolk = selected
 		var role := String(tf.gear_role if tf.gear_role != "" else tf.role)

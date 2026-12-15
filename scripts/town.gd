@@ -1458,6 +1458,13 @@ func height_at(x: float, z: float) -> float:
     # Mr E 15 Dec: the north was one long climb (9 m at 180 out, 32 m at the dungeon). The floor stays FLAT out to
     # VALLEY_R and the mountain only rises beyond it: a meadow under a mountain, the scar at the foot of the wall.
     h += MOUNTAIN.y * exp(-(md * md) / (2.0 * MOUNTAIN_R * MOUNTAIN_R)) * smoothstep(0.95, 1.2, r)
+    var _sp := Vector2(x - SCAR_PAD.x, z - SCAR_PAD.y).length()
+    if _sp < 80.0:
+        h = lerpf(h, 0.0, 1.0 - smoothstep(26.0, 80.0, _sp))
+    # Mr E Dec 15: the mine was a black cube on flat grass. A rocky hill stands behind it now.
+    var _mh := Vector2(x - 275.0, z + 75.0).length()
+    if _mh < 90.0:
+        h += 24.0 * exp(-(_mh * _mh) / (2.0 * 16.0 * 16.0)) + 9.0 * exp(-((x - 262.0) * (x - 262.0) + (z + 92.0) * (z + 92.0)) / (2.0 * 11.0 * 11.0))
     var _ad := Vector2(x - ARENA_C.x, z - ARENA_C.y).length()
     if _ad < ARENA_R + 14.0:
         h = lerpf(h, ARENA_Y, 1.0 - smoothstep(ARENA_R + 1.0, ARENA_R + 14.0, _ad))
@@ -4113,8 +4120,11 @@ func _build_sawmill(wood: Material) -> void:
         return
     var gw := _gate(-1.0)
     var dep := _depth_of("lm_sawmill")
-    var pos := Vector3(gw.x - 42.0, 0.0, gw.z + 24.0)
-    var f := Vector3(0, 0, -1)                       # faces the west road
+    # Mr E Dec 15: a water-powered sawmill stood in a meadow. It now stands on the river bank west of the ford,
+    # door toward the town, the shed and its wheel behind it over the water.
+    var _sx := gw.x - 22.0
+    var pos := Vector3(_sx, 0.0, river_z_fast(_sx) - RIVER_W - RIVER_BANK - dep * 0.5 - 1.0)
+    var f := Vector3(0, 0, -1)                       # faces the town
     var h: Node3D = (load(path) as PackedScene).instantiate()
     # seat on the HIGHEST ground under the shed, not the middle (it stood in a pit on the slope)
     var _sy := height_at(pos.x, pos.z)
@@ -4131,8 +4141,8 @@ func _build_sawmill(wood: Material) -> void:
     var dw := h.transform * dl
     _site("lm_sawmill", Vector3(dw.x, 0, dw.z) + f * 1.4, Vector3(dw.x, 0, dw.z) - f * 0.5)
     # path from the west road to the yard
-    var a := Vector3(pos.x, 0, gw.z)
-    _road_strip([a, a.lerp(dw + f * 3.0, 0.5), dw + f * 3.0], 3.2, true)
+    var a := Vector3(gw.x - 4.0, 0, gw.z)
+    _road_strip([a, Vector3(pos.x, 0, gw.z + 6.0), Vector3(pos.x, 0, (gw.z + dw.z) * 0.5), dw + f * 3.0], 3.2, true)
     # log piles, stumps and a chopping block in the yard beside the shed
     var side := Vector3(-f.z, 0, f.x)
     var yard := pos + side * (_width_of("lm_sawmill") * 0.5 + 5.0)
@@ -4160,8 +4170,8 @@ func _build_sawmill(wood: Material) -> void:
     _yard("Axe_Bronze", yard + side * 4.0, side, f, 0.0, 0.0, 0.6)
     # the woods the lumberjacks work: a dense stand of pines behind the mill
     for i in range(40):
-        var tp := pos + Vector3(rng.randf_range(-40, 10), 0, rng.randf_range(12, 48))
-        if is_clear(tp, 1.6):
+        var tp := pos + Vector3(rng.randf_range(-48, -14), 0, rng.randf_range(-40, 6))
+        if is_clear(tp, 1.6) and river_dist(tp.x, tp.z) > RIVER_W + RIVER_BANK:
             var nm: String = ["Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5"][rng.randi() % 5]
             if _spawn(NATURE, nm, tp, rng.randf_range(0, TAU), rng.randf_range(1.0, 1.6)):
                 _objs.append([tp, 1.6])
@@ -4204,7 +4214,7 @@ func _build_mine(wood: Material) -> void:
     while d < 200.0:
         var q := ge + dir * d
         # a mine wants a real slope: high ground, and rising behind the mouth
-        if height_at(q.x, q.z) > 12.0 and height_at(q.x + dir.x * 8.0, q.z + dir.z * 8.0) > height_at(q.x, q.z) + 2.0:
+        if height_at(q.x, q.z) > 3.0 and height_at(q.x + dir.x * 8.0, q.z + dir.z * 8.0) > height_at(q.x, q.z) + 2.0:
             best = q
             break
         d += 2.0
@@ -4626,21 +4636,17 @@ func _meadow() -> void:
 ## town; the Delvers' Road runs to it from a north gate. Whether Jests made it by
 ## accident or on purpose is NOT answered here - nothing on screen says.
 const SCAR_R := 30.0
+const SCAR_D := 250.0
+const SCAR_PAD := Vector2(24.25, -284.97)   # the mouth, on the flat; the wall rises behind it
 
 func in_scar(p: Vector3) -> bool:
     return _scar != Vector3.ZERO and Vector2(p.x - _scar.x, p.z - _scar.z).length() < SCAR_R
 
 func _find_scar() -> void:
+    # Mr E Dec 15: the scar sat on a steep slope, heroes climbed it on their faces. The scar now sits on the
+    # flat floor (SCAR_D out), the mouth at the foot of the wall, and height_at flattens a pad there.
     var dir := Vector3(MOUNTAIN.x, 0, MOUNTAIN.z).normalized()
-    var d := 200.0
-    while d < 460.0:
-        var q := dir * d
-        if height_at(q.x, q.z) > 4.0:
-            _scar = q
-            break
-        d += 2.0
-    if _scar == Vector3.ZERO:
-        _scar = dir * 300.0
+    _scar = dir * SCAR_D
     _scar.y = height_at(_scar.x, _scar.z)
 
 func _pick_north_road() -> void:

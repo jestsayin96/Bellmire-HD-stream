@@ -1114,7 +1114,7 @@ func _frontier() -> void:
     _swamp(Vector3(-235.0, 0, 205.0), 46.0)
     _bandit_camp(Vector3(-278.0, 0, -75.0), "Bandit camp 1")
     _bandit_camp(Vector3(-205.0, 0, -205.0), "Bandit camp 2")
-    _bandit_camp(Vector3(272.0, 0, -125.0), "Bandit camp 3")
+    _bandit_camp(Vector3(246.0, 0, -150.0), "Bandit camp 3")
     _bandit_camp(Vector3(240.0, 0, 175.0), "Bandit camp 4")
 
 func _tint(n: Node, m: Material) -> void:

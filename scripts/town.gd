@@ -2352,6 +2352,20 @@ func _show_house_d_tier(lv: int) -> void:
 ## S191/S192: put `path` on every plain plot of `shape` (no landmark, not the inn's tavern) as a
 ## child of the house at its own origin, or restore the base mesh when path is "". Returns the
 ## number of plots that wear it, or -1 (nothing touched) when the path does not load.
+## Mr E 14 Dec: every tier-2 house wore its roof ~0.8 m too high - the roof's lowest edge sat exactly on
+## the wall top, so a dark slit ran along the eaves (the tier-3 and base meshes tuck the roof ~0.8 m below it).
+## Drop the roof pieces (and the chimney that rides on them) by a per-shape amount measured from the glbs.
+const T2_ROOF_DROP := {"a": 0.78, "b": 0.55, "c": 0.65, "d": 0.78}
+func _lower_roof(root: Node, drop: float) -> void:
+    var st: Array = [root]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is Node3D and c != root and (String(c.name).begins_with("Roof") or String(c.name).begins_with("Chimney")):
+            (c as Node3D).position.y -= drop
+            continue
+        for g in c.get_children():
+            st.append(g)
+
 func _swap_house_shape(shape: String, path: String) -> int:
     var ps = load(path) if path != "" else null
     if path != "" and not (ps is PackedScene):
@@ -2376,6 +2390,8 @@ func _swap_house_shape(shape: String, path: String) -> int:
             continue
         var m: Node3D = (ps as PackedScene).instantiate()
         (house as Node3D).add_child(m)
+        if path.ends_with("_t2.glb"):
+            _lower_roof(m, float(T2_ROOF_DROP.get(shape, 0.7)))
         _dress(m, String(livery_of.get(pl.get("district", ""), "red")))
         pl["tier_mesh"] = m
         n += 1

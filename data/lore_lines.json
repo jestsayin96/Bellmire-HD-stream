@@ -28910,5 +28910,74 @@
       "guild_corner": [
         "The guild corner sits by the archery range, with weapon racks along its wall for anyone who trains there."
       ]
+    },
+    "weapon_looks": {
+      "_note": "Display text for the tier 4/5 weapon looks (Blender models). Item names are unchanged.",
+      "moon_staff": [
+        "The Moon Staff: a pale crescent on a long shaft, carried by staff-bearers who reach the dragontooth tier."
+      ],
+      "golden_staff": [
+        "The Golden Staff: gilt from foot to crown, the scarforged staff a hero carries once the old powers answer."
+      ],
+      "sun_staff": [
+        "The Sun Staff: a bright disc set on a straight rod, borne by quarterstaff and wand wielders at the dragontooth tier."
+      ],
+      "orb_staff": [
+        "The Orb Staff: a glass orb caught in a gold claw, the scarforged look for quarterstaves and wands."
+      ],
+      "long_sword": [
+        "The Long Sword: a straight blade with a long reach, the dragontooth look for a sword."
+      ],
+      "great_sword": [
+        "The Great Sword: broad, heavy and two-handed, the dragontooth look for a greatsword."
+      ],
+      "push_dagger": [
+        "The Push Dagger: a short blade set across the fist, the dragontooth look for a dagger."
+      ],
+      "glaive": [
+        "The Glaive: a long cutting blade on a pole, the dragontooth look for a spear."
+      ],
+      "black_gold_axe": [
+        "The Black-and-Gold Axe: dark iron banded in gold, the dragontooth look for an axe."
+      ],
+      "great_axe": [
+        "The Great Axe: a wide double-handed head, the dragontooth look for a greataxe."
+      ],
+      "jeweled_warhammer": [
+        "The Jeweled Warhammer: a set stone in a heavy head, the dragontooth look for a mace."
+      ],
+      "warhammer": [
+        "The Warhammer: plain, square and made to break things, the dragontooth look for a sceptre."
+      ]
+    },
+    "wildlife_lore": {
+      "_note": "One-line blurbs for the animals outside the walls.",
+      "bear": [
+        "The bear is slow to anger and very hard to stop once it is. It keeps to the woods and takes what it likes."
+      ],
+      "wolf": [
+        "Wolves hunt in packs and go for deer, foxes and any hero they can reach. After a kill they rest a while."
+      ],
+      "warg": [
+        "The warg is a larger, meaner wolf that leads the packs. It does not run from a hero."
+      ],
+      "rhino": [
+        "The woolly rhino roams the Eastwood and charges whatever annoys it, which is most things."
+      ],
+      "mammoth": [
+        "The woolly mammoth is a walking hill in the Northwood. Leave it alone."
+      ],
+      "frost_bear": [
+        "The frost bear is a white bear from the cold north of the Northwood, quicker than it looks."
+      ],
+      "reindeer": [
+        "Reindeer keep to the snow edge of the Northwood. They run from hunters and wolves."
+      ],
+      "stag": [
+        "The spirit stag is seen in the Eastwood at dawn and never caught. It cannot be hunted."
+      ],
+      "unicorn": [
+        "The unicorn is said to drink at the Greenwood pools. It cannot be hunted."
+      ]
     }
 }

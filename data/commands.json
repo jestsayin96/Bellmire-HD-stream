@@ -645,6 +645,15 @@
       "whoharbinger",
       "whereinn",
       "whatcells",
+      "whatfrostbear",
+      "whatrhino",
+      "whatspider",
+      "whatghoulwolf",
+      "whatdeer",
+      "whereyard",
+      "wherestage",
+      "whereboard",
+      "whereguildcorner",
       "whatwolves",
       "whystrays",
       "whatarena",
@@ -1931,7 +1940,7 @@
         ]
       },
       "howrally2": {
-        "reply": "A rally is called when a big beast shows up. Join at hub > Delve > Rally (the Join button shows while one is on) or with !rally join. Your hero walks to the arena outside town and must stay inside to fight. 20 minutes or until the beast falls.",
+        "reply": "A rally is called when a big beast shows up. Join at hub > Delve > Rally (the Join button shows while one is on) or with !rally join. Your hero gets up, walks to the arena outside town and must stay inside to fight. A rally lasts 20 minutes or until the beast falls.",
         "phrases": [
           "how+rally",
           "how+do+i+rally",
@@ -2112,6 +2121,111 @@
           "where+is+harbinger+jailed"
         ]
       },
+      "whatfrostbear": {
+        "reply": "Frost bears and woolly mammoths live in the Northwood, in the cold north-west. Both are hostile. The mammoth is a walking hill, the frost bear is faster than it looks.",
+        "phrases": [
+          "what+is+a+frost+bear",
+          "what+are+frost+bears",
+          "where+are+frost+bears",
+          "where+is+the+frost+bear",
+          "frost+bear",
+          "what+is+a+mammoth",
+          "what+are+mammoths",
+          "woolly+mammoth",
+          "where+are+the+mammoths",
+          "where+is+the+mammoth"
+        ]
+      },
+      "whatrhino": {
+        "reply": "Woolly rhinos roam the Eastwood and charge whatever annoys them. A pale spirit stag is said to walk the same wood at dawn. The rhino is hostile, the stag is not.",
+        "phrases": [
+          "what+is+a+rhino",
+          "what+are+rhinos",
+          "woolly+rhino",
+          "where+are+the+rhinos",
+          "where+is+the+rhino",
+          "what+is+a+spirit+stag",
+          "spirit+stag"
+        ]
+      },
+      "whatspider": {
+        "reply": "Giant spiders wait in the Mire, the swamp to the south-west. They are hostile to anything that wades in.",
+        "phrases": [
+          "what+is+a+spider",
+          "what+are+spiders",
+          "giant+spider",
+          "where+are+the+spiders",
+          "where+is+the+spider"
+        ]
+      },
+      "whatghoulwolf": {
+        "reply": "Wargs lead the wolf packs in the woods. Ghoul wolves, the shadow hounds, haunt the Old Footing ruin. All are hostile and hunt heroes.",
+        "phrases": [
+          "what+is+a+ghoul+wolf",
+          "ghoul+wolf",
+          "what+are+ghoul+wolves",
+          "what+are+shadow+hounds",
+          "shadow+hound",
+          "shadow+hounds",
+          "what+is+a+warg",
+          "what+are+wargs",
+          "where+are+the+wargs",
+          "warg"
+        ]
+      },
+      "whatdeer": {
+        "reply": "Deer and stags are shy and run from wolves. Reindeer keep to the Northwood snow edge. A starhart, a rare pale stag, and a unicorn are said to live in the Greenwood. None of these attack.",
+        "phrases": [
+          "what+is+a+starhart",
+          "starhart",
+          "what+is+a+reindeer",
+          "what+are+reindeer",
+          "where+are+the+reindeer",
+          "what+is+a+unicorn",
+          "where+is+the+unicorn",
+          "are+there+unicorns",
+          "are+there+deer",
+          "what+are+the+deer",
+          "where+are+the+deer"
+        ]
+      },
+      "whereyard": {
+        "reply": "The tavern yard is the open ground at the Inn where heroes gather at night, with benches and a fire. The Inn is on the hub map under Live > Map.",
+        "phrases": [
+          "where+is+the+tavern+yard",
+          "tavern+yard",
+          "where+is+the+yard",
+          "inn+yard"
+        ]
+      },
+      "wherestage": {
+        "reply": "The bard's stage stands on the Town Square plaza. Songs and bard news are heard there, and hub > Live > Chronicle records them.",
+        "phrases": [
+          "where+is+the+bard",
+          "bard+stage",
+          "where+is+the+stage",
+          "where+does+the+bard+sing",
+          "plaza+stage"
+        ]
+      },
+      "whereboard": {
+        "reply": "The notice board stands on the Town Square plaza. Its postings are on the hub at Live > Notices, and the town jobs are at Work > Jobs.",
+        "phrases": [
+          "notice+board",
+          "where+is+the+notice+board",
+          "where+are+jobs+posted",
+          "where+is+the+board"
+        ]
+      },
+      "whereguildcorner": {
+        "reply": "The guild corner is beside the archery range, outside the east gate, with weapon racks along its wall. Guild business is on the hub under Guild.",
+        "phrases": [
+          "guild+corner",
+          "weapon+racks",
+          "where+are+the+weapon+racks",
+          "where+do+heroes+train"
+        ]
+      },
       "whatwolves": {
         "reply": "Wolf packs, dire wolves and bears prowl the woods, bog boars and bog brutes live in the Mire, and shadow hounds haunt the Old Footing ruin. They hunt heroes and pay gold and xp when beaten. Deer, stags and foxes are shy.",
         "phrases": [
@@ -2145,7 +2259,7 @@
         ]
       },
       "whatarena": {
-        "reply": "The arena is a walled ring in the valley north-east of the town, where a rally boss is fought. Your hero walks out and has to stand inside it to strike. The beast cannot leave it.",
+        "reply": "The arena is a walled ring north-east of the town, where a rally boss is fought. Join at hub > Delve > Rally: your hero rises, walks out to it, and has to stand inside the ring to strike. The beast cannot leave it.",
         "phrases": [
           "what+is+the+arena",
           "what+is+arena",
@@ -2157,7 +2271,7 @@
         ]
       },
       "wherebandits": {
-        "reply": "Four bandit camps sit far out in the valley: far west, far north-west, far north-east and far south-east. Raids march from them. The board may post a bounty to clear one.",
+        "reply": "Four bandit camps sit out in the valley: far west, far north-west, north-east and far south-east. Raids march from them. Hub > Live > Map shows all four, and the board may post a bounty to clear one.",
         "phrases": [
           "where+are+the+bandits",
           "where+are+bandits",
@@ -2171,7 +2285,7 @@
         ]
       },
       "whatmining": {
-        "reply": "Miners dig copper, iron, silver and gold from the Ore Rocks at the mine, out east of the town, and inside the mine floors. Watch hub > Work > Jobs for mining jobs.",
+        "reply": "Miners dig copper, iron, silver and gold from the Ore Rocks at the mine, east of the town, and inside the mine floors. Hub > Live > Map shows the mine pin; hub > Work > Jobs lists mining jobs.",
         "phrases": [
           "what+is+mining",
           "how+does+mining+work",
@@ -2184,7 +2298,7 @@
         ]
       },
       "whereforest": {
-        "reply": "Woodcutters work the Greenwood (west), Northwood (north-west) and Eastwood (east), with a south wood far down. The old Ashwood lies south across the river. Watch hub > Work > Jobs for lumber jobs.",
+        "reply": "Woodcutters work the Greenwood (west), Northwood (north-west) and Eastwood (east), with a south wood far down. The Ashwood steading lies south across the river. Hub > Live > Map shows each wood; hub > Work > Jobs lists lumber jobs.",
         "phrases": [
           "where+is+the+forest",
           "where+is+forest",
@@ -2429,7 +2543,7 @@
         ]
       },
       "wh_rally": {
-        "reply": "Hub > Delve > Rally. The Join button shows while a rally is active. It also shows the arena rules and how much of the beast is left.",
+        "reply": "Hub > Delve > Rally. The Join button shows while a rally is active. It also shows the arena rules and how much of the beast is left. Joining raises your hero and walks them to the arena.",
         "phrases": [
           "where+rally",
           "where+is+the+rally",
@@ -2488,7 +2602,7 @@
         ]
       },
       "whererange": {
-        "reply": "The archery range is outside the east gate of the town.",
+        "reply": "The archery range is outside the east gate of the town. The guild corner beside it has weapon racks along the wall. Hub > Live > Map shows the range.",
         "phrases": [
           "where+is+the+range",
           "where+is+the+archery",
@@ -2499,7 +2613,7 @@
         ]
       },
       "wheremire": {
-        "reply": "The Mire is a swamp far to the south-west of the town. Bog boars and bog brutes live there, and will-o'-wisps drift over the water. Heroes are hunted there.",
+        "reply": "The Mire is a swamp south-west of the town, past the Greenwood. Bog boars, bog brutes and giant spiders live there and will-o'-wisps drift over the water. Heroes are hunted there. Hub > Live > Map shows it.",
         "phrases": [
           "where+is+the+mire",
           "what+is+the+mire",
@@ -2535,7 +2649,7 @@
         ]
       },
       "wheredungeon": {
-        "reply": "The dungeon scar is far north of the town, at the foot of the mountain. Heroes go down it with !delve. Strays sometimes crawl out and the gate guards cut them down.",
+        "reply": "The dungeon scar is far north of the town, about a day's walk past the north wall. Heroes go down it with !delve. Strays sometimes crawl out and the gate guards cut them down. Hub > Live > Map shows its pin.",
         "phrases": [
           "where+is+the+dungeon","where+is+the+scar","where+is+dungeon","where+is+the+delve","where+is+the+mouth","where+do+i+delve","where+is+the+mountain"
         ]

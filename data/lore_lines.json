@@ -28897,6 +28897,18 @@
       ],
       "range": [
         "The archery range stands outside the east gate. Mind the targets, and mind the archers."
+      ],
+      "tavern_yard": [
+        "The tavern yard is where the Inn spills out at night: benches, a fire, and every story in Bellmire told twice."
+      ],
+      "bard_stage": [
+        "The bard's stage stands on the plaza. When the town has a song to hear, this is where it is sung."
+      ],
+      "notice_board": [
+        "The notice board on the plaza carries the town's jobs, warnings and news. Read it before you set out."
+      ],
+      "guild_corner": [
+        "The guild corner sits by the archery range, with weapon racks along its wall for anyone who trains there."
       ]
     }
 }

@@ -102,6 +102,7 @@ func setup(t) -> void:
     _road([bram["north"], Vector3(bram["north"].x, 0, ge.z - 4.0)])
     # the Old Footing: a track off the Delvers' Road
     _road([ruin["join"], ruin["gate"]])
+    _shadow_quarter(fork)
     _forest(ash["pos"])
     _ruin_growth(ruin["pos"])
     _dress_valley(coal, bram, ash)
@@ -112,7 +113,7 @@ func setup(t) -> void:
         ends["the sawmill"] = lm["lm_sawmill"][0]
     for k in sites:
         ends[k] = sites[k]["door"]
-    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End"]:
+    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End", "the Shadow Guild"]:
         if sites.has(k):
             var tp: Vector3 = sites[k]["pos"]
             tour.append([Vector3(tp.x, float(town.height_at(tp.x, tp.z)), tp.z), 46.0, -36.0])
@@ -264,6 +265,72 @@ func _hamlet(nm: String, want: Vector3, lane: Vector3, livery: String) -> Dictio
     sites[nm] = {"pos": c, "door": c + lane * 3.0, "kind": "steading"}
     return {"pos": c, "east": c + lane * 24.0, "west": c - lane * 24.0,
             "north": c + lane * 24.0 if lane.z > 0.0 else c - lane * 24.0}
+
+## ---------------------------------------------------------------- the Shadow Guild
+## Mr E 14 Dec: the Dark Guild's own little town stands across the river - a lane off the south road, the
+## guild hall on one side, three cottages facing it, a contract board by the hall door, violet lamps.
+func _shadow_quarter(fork: Vector3) -> void:
+    var bz: float = town._bridge_z
+    var c := _find(Vector3(88.0, 0, bz + 58.0), 24.0)
+    var lane := Vector3(1, 0, 0)
+    var side := Vector3(0, 0, 1)
+    var violet := Color(0.62, 0.40, 0.95)
+    _road([fork, fork.lerp(c - lane * 26.0, 0.5) + Vector3(0, 0, 4.0), c - lane * 26.0])
+    _road([c - lane * 26.0, c + lane * 26.0])
+    # the guild hall: south side of the lane, door to the north
+    var hall_k := 1.3
+    var hall_at: Vector3 = c + side * (4.9 * hall_k + LANE_W * 0.5 + 2.6)
+    var hall_face := -side
+    var hall_door: Vector3 = hall_at + hall_face * (4.3 * hall_k + 1.4)
+    var hp := "res://assets/buildings/town_guild_t2.glb"
+    if ResourceLoader.exists(hp):
+        var h: Node3D = (load(hp) as PackedScene).instantiate()
+        h.position = Vector3(hall_at.x, _seat(hall_at, 4.5 * hall_k), hall_at.z)
+        h.rotation.y = atan2(hall_face.x, hall_face.z)
+        h.scale = Vector3.ONE * hall_k
+        town.add_child(h)
+        town._dress(h, "blue")
+        town._solid_of(h)
+        town._objs.append([hall_at, 6.5])
+        made["houses"] += 1
+    # three cottages on the north side, doors to the south
+    var doors: Array = []
+    for row in [["d", -14.0], ["a", 0.0], ["b", 14.0]]:
+        var shape: String = row[0]
+        var dep: float = town._depth_of(shape)
+        var at: Vector3 = c + lane * float(row[1]) - side * (dep * 0.5 + LANE_W * 0.5 + 2.6)
+        var door := _cottage(shape, at, side, "blue")
+        doors.append(door)
+        town._yard("Barrel", door, lane, side, 2.0, -0.9)
+        town._yard("Crate_Wooden", door, lane, side, -2.2, -0.9)
+    # the contract board beside the hall door, facing the lane
+    var bp: Vector3 = hall_door + lane * 4.2 + hall_face * 0.4
+    var by: float = town.height_at(bp.x, bp.z)
+    var byaw := atan2(hall_face.x, hall_face.z)
+    town._box(Vector3(0.18, 2.6, 0.18), Vector3(bp.x - lane.x * 1.25, by + 1.3, bp.z), _wood, byaw)
+    town._box(Vector3(0.18, 2.6, 0.18), Vector3(bp.x + lane.x * 1.25, by + 1.3, bp.z), _wood, byaw)
+    town._box(Vector3(2.8, 1.6, 0.1), Vector3(bp.x, by + 1.75, bp.z), _plank, byaw)
+    var paper := StandardMaterial3D.new()
+    paper.albedo_color = Color(0.86, 0.80, 0.62)
+    paper.roughness = 0.95
+    for i in range(6):
+        var px: float = -1.0 + float(i % 3) * 1.0
+        var py: float = 1.45 + floorf(float(i) / 3.0) * 0.62
+        town._box(Vector3(0.52, 0.38, 0.02), Vector3(bp.x + lane.x * px, by + py, bp.z + hall_face.z * 0.07), paper, byaw + (float(i) - 2.5) * 0.04)
+    # violet lamps either side of the hall door, and one at each end of the lane
+    for sg in [-1.0, 1.0]:
+        var lp: Vector3 = hall_door + lane * float(sg) * 2.0
+        town._glow(Vector3(lp.x, float(town.height_at(lp.x, lp.z)) + 2.6, lp.z), violet, 0.9, 6.0)
+    for e in [-20.0, 20.0]:
+        var ep: Vector3 = c + lane * float(e)
+        town._glow(Vector3(ep.x, float(town.height_at(ep.x, ep.z)) + 3.0, ep.z), violet, 0.6, 7.0)
+    town._signpost(c - lane * 24.0 + side * 3.2, lane, "SHADOW GUILD", _wood, Color(0.80, 0.70, 0.95))
+    # the guild's own, standing about
+    _resident(hall_door + lane * 1.2, hall_face, "peasant", "Rogue_Hooded.glb", Color(0.45, 0.38, 0.62))
+    _resident(doors[1] + lane * 1.5, side, "peasant", "Rogue_Hooded.glb", Color(0.38, 0.34, 0.52))
+    _resident(doors[2], side, "peasant", "Rogue.glb", Color(0.50, 0.42, 0.66))
+    sites["the Shadow Guild"] = {"pos": c, "door": hall_door, "kind": "guild"}
+    print("[SHADOW-QUARTER] built at (", snappedf(c.x, 0.1), ", ", snappedf(c.z, 0.1), ") bridge_z=", snappedf(bz, 0.1))
 
 ## ---------------------------------------------------------------- the ford
 ## the gravel bar (town.height_at raises it, town._bake_nav leaves it open),

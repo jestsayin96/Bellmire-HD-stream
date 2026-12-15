@@ -4586,7 +4586,7 @@ func _build_scar() -> void:
     var stripe := StandardMaterial3D.new()
     stripe.albedo_color = Color(0.70, 0.16, 0.12)
     bar.material_override = stripe
-    bar.position = Vector3(post.x, pg + 1.2, post.z)
+    bar.position = Vector3(post.x, pg + 2.55, post.z)     # Mr E: at 1.2 m everyone walked THROUGH the pole; raised so they pass under it
     bar.rotation.y = face
     add_child(bar)
     var sign := Label3D.new()
@@ -9455,6 +9455,24 @@ func _dress_doors() -> void:
         if lan:
             lan.position.y += 0.85
             dress.append(lan)
+            # the lamp itself: only this glows (lit at night by _town_lantern_state). The cage hangs at the end of the arm.
+            var _fm := MeshInstance3D.new()
+            var _fs := SphereMesh.new()
+            _fs.radius = 0.1
+            _fs.height = 0.2
+            _fm.mesh = _fs
+            var _fmat := StandardMaterial3D.new()
+            _fmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+            _fmat.albedo_color = Color(1.0, 0.82, 0.45)
+            _fmat.emission_enabled = true
+            _fmat.emission = Color(1.0, 0.72, 0.3)
+            _fmat.emission_energy_multiplier = 3.0
+            _fm.material_override = _fmat
+            _fm.name = "LampFlame"
+            _fm.position = Vector3(0.0, 0.38, 1.1)
+            _fm.visible = _lantern_state
+            _fm.add_to_group("lamp_flame")
+            lan.add_child(_fm)
         if rng.randf() < 0.75:
             var nm: String = DOOR_BITS[rng.randi() % DOOR_BITS.size()]
             var yo := 0.0 if nm == "Bench" else rng.randf_range(-0.6, 0.6)
@@ -9942,7 +9960,9 @@ func _collect_lanterns() -> void:
         var n: Node = st.pop_back()
         if n is MeshInstance3D:
             var nm := String(n.name)
-            if nm.contains("Lantern") or nm.contains("lantern"):
+            # Mr E: the wall lantern is ONE metal mesh (bracket, chain and cage) - lighting its material lit all of it;
+            # it gets a small flame inside the cage instead (_dress_doors)
+            if (nm.contains("Lantern") or nm.contains("lantern")) and not nm.begins_with("Lantern_Wall"):
                 _lantern_hits.append(n)
         for c in n.get_children():
             st.append(c)
@@ -9970,6 +9990,8 @@ func _town_lantern_state(is_night: bool) -> void:
             else:
                 sm.emission_energy_multiplier = 0.0
             _applied += 1
+    for _fl in get_tree().get_nodes_in_group("lamp_flame"):
+        (_fl as Node3D).visible = is_night
     print("[LANTERN-NIGHT] night=", is_night, " lanterns=", _lantern_hits.size(), " applied=", _applied)
 
 ## ---------------------------------------------------------------- SV-212-E: promotion burst

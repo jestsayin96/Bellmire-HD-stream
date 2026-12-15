@@ -231,7 +231,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
         "pantheon":      tint = Color(0.78, 0.22, 0.26)
         "ooze":          tint = Color(0.35, 0.60, 0.30)
         "building_roof": tint = Color(0.45, 0.30, 0.20)
-        "building_wall": tint = Color(0.85, 0.75, 0.60)
+        "building_wall": tint = Color(0.93, 0.89, 0.79)   # Mr E: flat khaki read as dirt; lime-plaster instead
         _:               tint = Color(0.75, 0.60, 0.40)
     # SV-211-B: per-building-part tints applied only when the surface
     # belongs to a roof / shingle / thatch / tile / door / shutter sub-

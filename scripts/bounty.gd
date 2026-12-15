@@ -119,8 +119,8 @@ func accept(user_id: String, bounty_id: String) -> String:
 			return "You already have that bounty. Check your progress."
 		return "You already have a bounty (%s). Finish or abandon it first." % _name_for(active)
 	# on the board today?
-	if bounty_id not in board_ids():
-		return "That bounty is not on today's board."
+	# FIX-BOUNTY (Dec 14 live): the hub's snapshot can be a few seconds older than the
+	# board (day rollover / reload), so any real catalogue bounty is accepted.
 	if not _by_id.has(bounty_id):
 		return "Unknown bounty."
 	var def_dict: Dictionary = CATALOGUE[_by_id[bounty_id]]

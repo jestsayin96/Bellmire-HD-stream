@@ -17,7 +17,7 @@ var town: Node
 # ── constants ──────────────────────────────────────────────
 const SPAWN_MIN := 900.0          # 15 min between rallies
 const SPAWN_MAX := 1500.0         # 25 min
-const DURATION := 300.0           # 5 min to kill the boss
+const DURATION := 1200.0          # Mr E 15 Dec: 20 min (was 5) - time to click Rally on the hub AND walk out to the arena
 const STRIKE_CD := 10.0           # one blow every 10 s per hero
 const REWARD_BASE := 20           # gold per participant (scales with tier)
 const REWARD_TOP := 10            # bonus for top 3 contributors
@@ -171,8 +171,17 @@ func _process(delta: float) -> void:
 		var p: Dictionary = participants[uid]
 		p["cd"] = p.get("cd", 0.0) - delta
 		if p["cd"] <= 0.0:
-			_strike(uid, p)
-			p["cd"] = STRIKE_CD
+			if _strike(uid, p):
+				p["cd"] = STRIKE_CD
+	# the beast is tethered to the arena: it never leaves the ring
+	if is_instance_valid(boss_node):
+		var a := _arena_info()
+		if not a.is_empty():
+			var ac: Vector3 = a["pos"]
+			var off := Vector2(boss_node.position.x - ac.x, boss_node.position.z - ac.z)
+			if off.length() > float(a["r"]) - 5.0:
+				off = off.normalized() * (float(a["r"]) - 5.0)
+				boss_node.position = Vector3(ac.x + off.x, boss_node.position.y, ac.z + off.y)
 
 ## SV-205-H: abort any in-progress rally when a bits_summon raid takes over.
 ## Live verify saw a rally boss (Grubmother) that spawned BEFORE a Jestiny
@@ -187,6 +196,8 @@ func abort_active_rally(reason: String) -> void:
 		(town.get("feed") as Array).append("The Host arrives. The hunt for %s is called off." % boss_name)
 	active = false
 	_hide_boss(false)
+	for _u in participants:
+		_release(String(_u))
 	boss_hp = 0
 	participants.clear()
 	outcome = "aborted"
@@ -220,15 +231,22 @@ func _begin_rally() -> void:
 	if line == "":
 		line = "%s rises against the town. Rally to fight it!" % boss_name
 	_say(line)
+	_say("%s waits in the arena beyond the north gate. Heroes who join walk out to fight it - there are %d minutes." % [boss_name, int(DURATION / 60.0)])
 	_show_boss()
 
 func _show_boss() -> void:
 	_hide_boss(false)
 	if town == null:
 		return
-	var mp = town.get("_market_pos")
-	if typeof(mp) != TYPE_VECTOR3:
-		return
+	var a := _arena_info()
+	var at: Vector3
+	if a.is_empty():
+		var mp = town.get("_market_pos")
+		if typeof(mp) != TYPE_VECTOR3:
+			return
+		at = (mp as Vector3) + Vector3(0.0, 0.0, 9.0)
+	else:
+		at = a["pos"]
 	var m := Monster.new()
 	m.def = Bestiary.make("hewer")
 	if m.def.is_empty():
@@ -238,13 +256,60 @@ func _show_boss() -> void:
 	m.ground_fn = Callable(town, "height_at")
 	m.max_hp = 9999.0
 	m.hp = 9999.0
-	var at: Vector3 = (mp as Vector3) + Vector3(0.0, 0.0, 9.0)
 	at.y = float(town.call("height_at", at.x, at.z))
 	m.position = at
 	town.add_child(m)
+	if not a.is_empty():
+		var tw: Vector3 = a["toward"]
+		m.rotation.y = atan2(tw.x, tw.z)
 	m.scale = Vector3.ONE * (3.2 if boss_tier >= 2 else 2.3)
 	m.set_meta("rally_boss", true)
 	boss_node = m
+
+## the arena ring (valley.gd _arena): pos, r, toward, mouth - empty before the valley is built
+func _arena_info() -> Dictionary:
+	if town == null:
+		return {}
+	var v = town.get("valley")
+	if v == null:
+		return {}
+	var a = v.get("arena")
+	return a if a is Dictionary else {}
+
+## the viewer's hero body in the world, or null (not in town / no body yet)
+func _body(uid: String):
+	if town == null:
+		return null
+	var hs = town.get("heroes")
+	if hs is Dictionary and (hs as Dictionary).has(uid):
+		var b = (hs as Dictionary)[uid]
+		if is_instance_valid(b):
+			return b
+	return null
+
+## a joined hero walks out to its own spot on the arena sand
+func _send_to_arena(uid: String, idx: int) -> void:
+	var a := _arena_info()
+	var b = _body(uid)
+	if a.is_empty() or b == null:
+		return
+	var v = town.get("valley")
+	var dest: Vector3 = v.call("arena_stand", idx)
+	b.go(dest, "rally", func() -> void:
+		if is_instance_valid(b) and is_instance_valid(boss_node):
+			var to: Vector3 = boss_node.global_position - b.global_position
+			b.rotation.y = atan2(to.x, to.z))
+
+## a fighter whose rally is over (won, lapsed, aborted, or stepped back) walks home to the square
+func _release(uid: String) -> void:
+	var b = _body(uid)
+	if b == null or town == null:
+		return
+	var mp = town.get("_market_pos")
+	if typeof(mp) != TYPE_VECTOR3:
+		return
+	var an := randf() * TAU
+	b.go((mp as Vector3) + Vector3(cos(an), 0.0, sin(an)) * 6.0, "home")
 
 func _hide_boss(felled: bool) -> void:
 	if boss_node != null and is_instance_valid(boss_node):
@@ -254,12 +319,24 @@ func _hide_boss(felled: bool) -> void:
 			boss_node.queue_free()
 	boss_node = null
 
-func _strike(uid: String, p: Dictionary) -> void:
+func _strike(uid: String, p: Dictionary) -> bool:
 	if boss_hp <= 0:
-		return
+		return false
 	var hero := _hero(uid)
 	if hero.is_empty():
-		return
+		return false
+	# the hero's body must be ON the arena sand to land a blow (one with no body in the world still counts)
+	var b = _body(uid)
+	var a := _arena_info()
+	if b != null and not a.is_empty():
+		var ac: Vector3 = a["pos"]
+		var d := Vector2(b.global_position.x - ac.x, b.global_position.z - ac.z).length()
+		if d > float(a["r"]) - 1.0:
+			return false
+		if is_instance_valid(boss_node):
+			var to: Vector3 = boss_node.global_position - b.global_position
+			b.rotation.y = atan2(to.x, to.z)
+		Rig.play(b._anim, "1H_Melee_Attack_Chop")
 	# damage = hero attack stat, clamped 1-50
 	var atk := clampi(int(hero.get("attack", 5)), 1, 50)
 	# variance ±20 %
@@ -269,15 +346,20 @@ func _strike(uid: String, p: Dictionary) -> void:
 	boss_hp -= dmg
 	p["blows"] = p.get("blows", 0) + 1
 	p["damage"] = p.get("damage", 0) + dmg
+	if is_instance_valid(boss_node) and boss_node.has_method("_number"):
+		boss_node.call("_number", float(dmg), false)
 	if boss_hp <= 0:
 		boss_hp = 0
 		_end_rally("won")
+	return true
 
 func _end_rally(result: String) -> void:
 	outcome = result
 	active = false
 	_spawn_timer = randf_range(SPAWN_MIN, SPAWN_MAX)
 	_hide_boss(result == "won")
+	for _u in participants:
+		_release(String(_u))
 	match result:
 		"won":
 			var line := _rl_pick("fallen", {"name": boss_name})
@@ -344,6 +426,7 @@ func join(user_id: String) -> String:
 		return line if line != "" else "You cannot join while you are in the scar."
 	participants[user_id] = {"blows": 0, "damage": 0, "cd": 0.0,
 		"display": String(hero.get("name", ""))}
+	_send_to_arena(user_id, participants.size() - 1)
 	var line := _rl_reply("join_ok", {"name": boss_name})
 	return line if line != "" else "You joined the rally against %s." % boss_name
 
@@ -355,6 +438,7 @@ func leave(user_id: String) -> String:
 		var line := _rl_reply("err_not_in")
 		return line if line != "" else "You are not in the rally."
 	participants.erase(user_id)
+	_release(user_id)
 	var line := _rl_reply("leave_ok")
 	return line if line != "" else "You stepped back from the rally."
 
@@ -378,7 +462,15 @@ func snapshot_data() -> Dictionary:
 		"rally_time": int(time_left),
 		"rally_participants": participants.size(),
 		"rally_top": top,
+		"rally_arena": _arena_snap(),
 	}
+
+func _arena_snap() -> Dictionary:
+	var a := _arena_info()
+	if a.is_empty():
+		return {}
+	var c: Vector3 = a["pos"]
+	return {"x": snappedf(c.x, 0.1), "z": snappedf(c.z, 0.1), "r": a["r"]}
 
 ## Per-hero snapshot fields (called per hero row in snapshot_pub.gd).
 func hero_snapshot(user_id: String) -> Dictionary:

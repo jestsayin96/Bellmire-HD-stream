@@ -95,8 +95,12 @@ const ROAD_W := 9.0
 ## under the built area and hills rising beyond it. Flat-in-the-middle is not
 ## laziness - it means streets stay walkable and houses never straddle a
 ## slope, without needing a separate flattening pass over road cells.
-const VALLEY_R := 150.0        # radius of the flat floor
+const VALLEY_R := 250.0        # radius of the flat floor (Mr E 15 Dec: bigger valley, fewer slopes; was 150)
 const HILL_RISE := 26.0        # how high the rim gets
+## the rally arena's flat plateau (valley.gd _arena builds the ring wall on it)
+const ARENA_C := Vector2(70.0, -160.0)
+const ARENA_R := 21.0
+const ARENA_Y := 0.2
 var _noise: FastNoiseLite
 var _ridges: FastNoiseLite
 const MOUNTAIN := Vector3(40.0, 175.0, -470.0)   # x, peak height, z
@@ -1309,6 +1313,9 @@ func height_at(x: float, z: float) -> float:
     # Bellmire; the dungeon's scar opens at its foot.
     var md := Vector2(x - MOUNTAIN.x, z - MOUNTAIN.z).length()
     h += MOUNTAIN.y * exp(-(md * md) / (2.0 * MOUNTAIN_R * MOUNTAIN_R))
+    var _ad := Vector2(x - ARENA_C.x, z - ARENA_C.y).length()
+    if _ad < ARENA_R + 14.0:
+        h = lerpf(h, ARENA_Y, 1.0 - smoothstep(ARENA_R + 1.0, ARENA_R + 14.0, _ad))
     if river_pts.size() > 1:
         var d := river_dist(x, z)
         if d < RIVER_W + RIVER_BANK:

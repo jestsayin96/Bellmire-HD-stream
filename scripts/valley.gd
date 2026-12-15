@@ -43,6 +43,7 @@ var town                        # town.gd (untyped: its fields are read by name)
 var sites := {}                 # name -> {"pos": Vector3, "door": Vector3, "kind": String}
 var ends := {}                  # trip end name -> Vector3 (walkable spot)
 var tour: Array = []            # [pos, dist, pitch] - auto_director's slow tour
+var arena := {}                 # the rally arena: pos, r, toward, mouth (outside the gate), gate_in (just inside)
 var travellers: Array = []      # {v, cart, a, b, phase, t, life}
 var made := {"houses": 0, "trees": 0, "walls": 0, "stones": 0, "folk": 0, "roads": 0}
 var trips_sent := 0
@@ -103,6 +104,7 @@ func setup(t) -> void:
     # the Old Footing: a track off the Delvers' Road
     _road([ruin["join"], ruin["gate"]])
     _shadow_quarter(fork)
+    _arena()
     _forest(ash["pos"])
     _ruin_growth(ruin["pos"])
     _dress_valley(coal, bram, ash)
@@ -113,7 +115,7 @@ func setup(t) -> void:
         ends["the sawmill"] = lm["lm_sawmill"][0]
     for k in sites:
         ends[k] = sites[k]["door"]
-    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End", "the Shadow Guild"]:
+    for k in ["Coalfoot Steading", "the Ashwood", "the Ford Mill", "the Old Footing", "Bramble End", "the Shadow Guild", "the Arena"]:
         if sites.has(k):
             var tp: Vector3 = sites[k]["pos"]
             tour.append([Vector3(tp.x, float(town.height_at(tp.x, tp.z)), tp.z), 46.0, -36.0])
@@ -925,3 +927,149 @@ func _find_open(want: Vector3, r: float) -> Vector3:
                     and float(town.road_dist(q)) > r + 1.5 and float(town.river_dist(q.x, q.z)) > r + 6.0:
                 return q
     return Vector3.INF
+
+## ---------------------------------------------------------------- the Arena
+## Mr E 15 Dec: the rally boss does not stand in the market square. It fights in a walled ring OUTSIDE the
+## town, one gate toward the north road; the boss is tethered inside, and the heroes who join the rally walk
+## out and fight from the sand. The floor is a flat plateau cut into the terrain (town.ARENA_*).
+func _arena() -> void:
+    var R: float = town.ARENA_R
+    var c2: Vector2 = town.ARENA_C
+    var c := Vector3(c2.x, float(town.ARENA_Y), c2.y)
+    var gn := Vector3(6.9, 0, -128.8)
+    for g in (town._wall_info as Dictionary).get("gates", []):
+        if (g as Vector3).z < gn.z:
+            gn = g
+    var toward := Vector3(gn.x - c.x, 0, gn.z - c.z).normalized()
+    var side := Vector3(-toward.z, 0, toward.x)
+    var gate_a := atan2(toward.z, toward.x)
+    var half_gap := 3.5 / R
+    var stone := StandardMaterial3D.new()
+    stone.albedo_color = Color(0.50, 0.47, 0.42)
+    stone.roughness = 0.95
+    var sand := StandardMaterial3D.new()
+    sand.albedo_color = Color(0.74, 0.64, 0.44)
+    sand.roughness = 1.0
+    var cloth := StandardMaterial3D.new()
+    cloth.albedo_color = Color(0.58, 0.10, 0.10)
+    cloth.roughness = 0.9
+    town._objs.append([c, R + 3.0])
+    # the sand floor, a hair above the plateau
+    var fl := MeshInstance3D.new()
+    var cyl := CylinderMesh.new()
+    cyl.top_radius = R - 0.3
+    cyl.bottom_radius = R - 0.3
+    cyl.height = 0.12
+    fl.mesh = cyl
+    fl.material_override = sand
+    fl.position = Vector3(c.x, c.y + 0.03, c.z)
+    add_child(fl)
+    # the ring: 44 wall blocks, a tall pillar every fourth, a gap where the gate is
+    var n := 44
+    var posts := 0
+    for i in range(n):
+        var a := TAU * (float(i) + 0.5) / float(n)
+        if absf(angle_difference(a, gate_a)) < half_gap:
+            continue
+        var p := c + Vector3(cos(a), 0, sin(a)) * R
+        var yaw := atan2(-cos(a), -sin(a))
+        var wall := MeshInstance3D.new()
+        var bm := BoxMesh.new()
+        bm.size = Vector3(3.4, 3.4, 1.2)
+        wall.mesh = bm
+        wall.material_override = stone
+        wall.position = Vector3(p.x, c.y + 1.5, p.z)
+        wall.rotation.y = yaw
+        add_child(wall)
+        _solid(p, yaw, Vector2(1.7, 0.6))
+        if i % 2 == 0:
+            var cr := MeshInstance3D.new()
+            var cm := BoxMesh.new()
+            cm.size = Vector3(1.3, 0.8, 1.3)
+            cr.mesh = cm
+            cr.material_override = stone
+            cr.position = Vector3(p.x, c.y + 3.6, p.z)
+            cr.rotation.y = yaw
+            add_child(cr)
+        if i % 4 == 0:
+            posts += 1
+            var pl := MeshInstance3D.new()
+            var pm := BoxMesh.new()
+            pm.size = Vector3(1.7, 5.0, 1.7)
+            pl.mesh = pm
+            pl.material_override = stone
+            pl.position = Vector3(p.x, c.y + 2.3, p.z)
+            pl.rotation.y = yaw
+            add_child(pl)
+    # the gate: two tall posts with a banner and a torch each
+    for sgn in [-1.0, 1.0]:
+        var ga := gate_a + float(sgn) * (half_gap + 0.06)
+        var gp := c + Vector3(cos(ga), 0, sin(ga)) * R
+        var gm := MeshInstance3D.new()
+        var gb := BoxMesh.new()
+        gb.size = Vector3(2.0, 6.0, 2.0)
+        gm.mesh = gb
+        gm.material_override = stone
+        gm.position = Vector3(gp.x, c.y + 2.8, gp.z)
+        gm.rotation.y = atan2(-cos(ga), -sin(ga))
+        add_child(gm)
+        _solid(gp, atan2(-cos(ga), -sin(ga)), Vector2(1.0, 1.0))
+        var inward := (c - gp)
+        inward.y = 0.0
+        inward = inward.normalized()
+        var bp := gp + inward * 1.2
+        var pole := MeshInstance3D.new()
+        var pcm := CylinderMesh.new()
+        pcm.top_radius = 0.06
+        pcm.bottom_radius = 0.08
+        pcm.height = 5.2
+        pole.mesh = pcm
+        pole.material_override = _wood
+        pole.position = Vector3(bp.x, c.y + 2.6, bp.z)
+        add_child(pole)
+        var flag := MeshInstance3D.new()
+        var fb := BoxMesh.new()
+        fb.size = Vector3(0.08, 2.0, 1.2)
+        flag.mesh = fb
+        flag.material_override = cloth
+        flag.position = Vector3(bp.x, c.y + 3.9, bp.z)
+        flag.rotation.y = atan2(-cos(ga), -sin(ga))
+        add_child(flag)
+        var flame := MeshInstance3D.new()
+        var fm := CylinderMesh.new()
+        fm.top_radius = 0.02
+        fm.bottom_radius = 0.28
+        fm.height = 0.7
+        flame.mesh = fm
+        var fmat := StandardMaterial3D.new()
+        fmat.albedo_color = Color(1.0, 0.55, 0.15)
+        fmat.emission_enabled = true
+        fmat.emission = Color(1.0, 0.45, 0.10)
+        fmat.emission_energy_multiplier = 3.0
+        flame.material_override = fmat
+        flame.position = Vector3(gp.x, c.y + 6.4, gp.z)
+        add_child(flame)
+        var lt := OmniLight3D.new()
+        lt.light_color = Color(1.0, 0.62, 0.30)
+        lt.light_energy = 1.6
+        lt.omni_range = 11.0
+        lt.position = Vector3(gp.x, c.y + 6.8, gp.z)
+        add_child(lt)
+    var mouth := c + toward * (R + 3.0)
+    var gate_in := c + toward * (R - 3.0)
+    # the road from the north gate's road to the arena mouth
+    var r0 := Vector3(gn.x, 0, gn.z - 7.0)
+    _road([r0, r0.lerp(mouth, 0.5), mouth])
+    town._signpost(mouth + side * 6.0 - toward * 1.0, toward, "THE ARENA", _wood, Color(0.95, 0.88, 0.70))
+    arena = {"pos": c, "r": R, "toward": toward, "mouth": mouth, "gate_in": gate_in, "posts": posts}
+    sites["the Arena"] = {"pos": c, "door": mouth, "kind": "arena"}
+    print("ARENA built at ", c, " r=", R, " gate toward ", toward, " pillars=", posts)
+
+## a spot on the sand for the i-th fighter (golden-angle spread round the boss, three rings)
+func arena_stand(i: int) -> Vector3:
+    var c: Vector3 = arena.get("pos", Vector3.ZERO)
+    var ring := 6.5 + float(i % 3) * 3.4
+    var a := float(i) * 2.399963
+    var p := c + Vector3(cos(a), 0, sin(a)) * ring
+    p.y = float(town.height_at(p.x, p.z))
+    return p

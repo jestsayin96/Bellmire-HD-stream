@@ -1700,7 +1700,12 @@ var _doors_moved := 0
 var _align_calls := 0
 func _on_node_added_doors(nd: Node) -> void:
     if nd.scene_file_path.begins_with("res://assets/buildings/") and nd.scene_file_path.ends_with(".glb") and not nd.has_meta("doors_aligned"):
-        call_deferred("_align_doors", nd)
+        call_deferred("_align_doors_id", nd.get_instance_id())
+
+func _align_doors_id(iid: int) -> void:
+    var o := instance_from_id(iid)
+    if o != null and o is Node:
+        _align_doors(o as Node)
 
 func _align_doors(root_n: Node) -> void:
     if not is_instance_valid(root_n) or root_n.has_meta("doors_aligned"):

@@ -9,22 +9,37 @@ extends Node
 
 const UAA := "res://assets/animals/uaa/"
 const FARM := "res://assets/animals/"
+const CR := "res://assets/animals/cr/"
 ## kind -> {file, scale, speed, run, hp, atk, hostile, tint, glow, aggro, roam, name, anim:{idle,walk,run,attack,death}, pay}
 const KINDS := {
-    "wolf": {"file": UAA + "Wolf.gltf", "scale": 0.27, "speed": 2.3, "run": 5.4, "hp": 46.0, "hostile": true, "aggro": 15.0, "roam": 20.0,
-        "tint": Color(0.62, 0.62, 0.66), "name": "wolf", "pay": [10, 24], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
-    "dire": {"file": UAA + "Wolf.gltf", "scale": 0.37, "speed": 2.2, "run": 5.6, "hp": 120.0, "hostile": true, "aggro": 18.0, "roam": 22.0,
-        "tint": Color(0.26, 0.24, 0.26), "name": "dire wolf", "pay": [30, 60], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
-    "bear": {"file": UAA + "Bull.gltf", "scale": 0.34, "speed": 1.7, "run": 4.4, "hp": 180.0, "hostile": true, "aggro": 13.0, "roam": 22.0,
-        "tint": Color(0.30, 0.20, 0.14), "name": "bear", "pay": [40, 80], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack_Headbutt"}},
+    "wolf": {"file": CR + "Wolf.glb", "scale": 0.95, "speed": 2.3, "run": 5.4, "hp": 46.0, "hostile": true, "aggro": 15.0, "roam": 20.0,
+        "tex": [CR + "T_Wolf.png", CR + "T_Wolf_Black.png", CR + "T_Wolf_White.png"], "tint": Color(1, 1, 1), "name": "wolf", "pay": [10, 24], "anim": {"walk": "Walk", "run": "Run", "attack": "Bite"}},
+    "dire": {"file": CR + "Warg.glb", "scale": 1.15, "speed": 2.2, "run": 5.6, "hp": 120.0, "hostile": true, "aggro": 18.0, "roam": 22.0,
+        "tex": [CR + "T_Warg.png", CR + "T_Warg_Ash.png", CR + "T_Warg_Black.png"], "tint": Color(1, 1, 1), "name": "warg", "pay": [30, 60], "anim": {"walk": "Walk", "run": "Run", "attack": "Lunge"}},
+    "bear": {"file": CR + "Bear.glb", "scale": 1.0, "speed": 1.7, "run": 4.4, "hp": 180.0, "hostile": true, "aggro": 13.0, "roam": 22.0,
+        "tex": [CR + "T_Bear.png", CR + "T_Bear_Old.png"], "tint": Color(1, 1, 1), "name": "bear", "pay": [40, 80], "anim": {"walk": "Walk", "run": "Run", "attack": "Swipe"}},
+    "frostbear": {"file": FARM + "PolarBear.glb", "scale": 2.6, "speed": 1.6, "run": 4.8, "hp": 320.0, "hostile": true, "aggro": 15.0, "roam": 22.0,
+        "tint": Color(0.75, 0.9, 1.3), "glow": Color(0.3, 0.55, 1.0), "name": "frost bear", "pay": [90, 160], "anim": {"walk": "Walk", "run": "Walk", "attack": "Idle"}},
+    "reindeer": {"file": FARM + "Reindeer.glb", "scale": 1.0, "speed": 1.8, "run": 6.0, "hp": 45.0, "hostile": false, "flee": 14.0, "roam": 24.0,
+        "tint": Color(1.0, 1.0, 1.0), "name": "reindeer", "anim": {"walk": "Walk", "run": "Walk"}},
+    "starhart": {"file": FARM + "Reindeer.glb", "scale": 1.3, "speed": 1.7, "run": 6.4, "hp": 70.0, "hostile": false, "flee": 16.0, "roam": 26.0,
+        "tint": Color(0.7, 1.3, 1.6), "glow": Color(0.3, 0.9, 0.8), "name": "starhart", "anim": {"walk": "Walk", "run": "Walk"}},
+    "ghoulwolf": {"file": CR + "ZombieWolf.glb", "scale": 1.0, "speed": 2.2, "run": 5.2, "hp": 90.0, "hostile": true, "aggro": 17.0, "roam": 22.0,
+        "tex": [CR + "T_ZombieWolf.png", CR + "T_ZombieWolf_Dark.png", CR + "T_ZombieWolf_Pale.png"], "tint": Color(1, 1, 1), "glow": Color(0.15, 0.4, 0.15), "name": "ghoul wolf", "pay": [35, 70], "anim": {"walk": "Walk", "run": "Run", "attack": "Bite"}},
+    "rhino": {"file": CR + "Rhino.glb", "scale": 1.0, "speed": 1.8, "run": 5.4, "hp": 260.0, "hostile": true, "aggro": 14.0, "roam": 22.0,
+        "tex": [CR + "T_Rhino.png"], "tint": Color(1, 1, 1), "name": "woolly rhino", "pay": [80, 140], "anim": {"walk": "Walk", "run": "Charge", "attack": "Gore"}},
+    "mammoth": {"file": CR + "Mammoth.glb", "scale": 0.95, "speed": 1.5, "run": 3.8, "hp": 700.0, "hostile": true, "aggro": 15.0, "roam": 22.0,
+        "tex": [CR + "T_Mammoth.png", CR + "T_Mammoth_Dark.png"], "tint": Color(1, 1, 1), "name": "woolly mammoth", "pay": [150, 260], "anim": {"walk": "Walk", "run": "Run", "attack": "TuskSwipe"}},
+    "spider": {"file": CR + "Spider.glb", "scale": 1.0, "speed": 1.9, "run": 4.8, "hp": 140.0, "hostile": true, "aggro": 14.0, "roam": 18.0,
+        "tex": [CR + "T_Spider.png", CR + "T_Spider_Pale.png"], "tint": Color(1, 1, 1), "name": "giant spider", "pay": [50, 100], "anim": {"walk": "Walk", "run": "Run", "attack": "Bite"}},
     "boar": {"file": FARM + "Pig.glb", "scale": 0.16, "speed": 1.9, "run": 5.0, "hp": 62.0, "hostile": true, "aggro": 12.0, "roam": 18.0,
         "tint": Color(0.38, 0.30, 0.24), "name": "bog boar", "pay": [14, 30], "anim": {"walk": "Walk", "run": "Run", "attack": "Jump"}},
     "brute": {"file": UAA + "Bull.gltf", "scale": 0.46, "speed": 1.5, "run": 3.9, "hp": 300.0, "hostile": true, "aggro": 16.0, "roam": 20.0,
         "tint": Color(0.30, 0.46, 0.28), "glow": Color(0.25, 0.6, 0.3), "name": "bog brute", "pay": [70, 130], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack_Headbutt"}},
     "hound": {"file": UAA + "Husky.gltf", "scale": 0.34, "speed": 2.4, "run": 5.8, "hp": 85.0, "hostile": true, "aggro": 17.0, "roam": 22.0,
         "tint": Color(0.10, 0.08, 0.12), "glow": Color(0.7, 0.05, 0.1), "name": "shadow hound", "pay": [35, 70], "anim": {"walk": "Walk", "run": "Gallop", "attack": "Attack"}},
-    "deer": {"file": UAA + "Deer.gltf", "scale": 0.34, "speed": 1.9, "run": 6.0, "hp": 30.0, "hostile": false, "flee": 12.0, "roam": 22.0,
-        "tint": Color(0.85, 0.72, 0.55), "name": "deer", "anim": {"walk": "Walk", "run": "Gallop"}},
+    "deer": {"file": CR + "Deer.glb", "scale": 1.0, "speed": 1.9, "run": 6.0, "hp": 30.0, "hostile": false, "flee": 12.0, "roam": 22.0,
+        "tex": [CR + "T_Deer.png"], "tint": Color(1, 1, 1), "name": "deer", "anim": {"walk": "Walk", "run": "Run"}},
     "stag": {"file": UAA + "Stag.gltf", "scale": 0.38, "speed": 1.8, "run": 6.2, "hp": 40.0, "hostile": false, "flee": 14.0, "roam": 22.0,
         "tint": Color(0.80, 0.66, 0.50), "name": "stag", "anim": {"walk": "Walk", "run": "Gallop"}},
     "fox": {"file": UAA + "Fox.gltf", "scale": 0.17, "speed": 2.2, "run": 6.4, "hp": 18.0, "hostile": false, "flee": 10.0, "roam": 20.0,
@@ -40,10 +55,12 @@ const PLAN := [
     ["dire", "greenwood", 1], ["dire", "northwood", 1], ["dire", "eastwood", 1],
     ["bear", "greenwood", 2], ["bear", "northwood", 2], ["bear", "southwood", 1],
     ["boar", "swamp", 4], ["brute", "swamp", 2], ["hound", "footing", 3],
+    ["spider", "swamp", 3], ["ghoulwolf", "footing", 2], ["rhino", "eastwood", 1], ["mammoth", "northwood", 1],
     ["deer", "greenwood", 3], ["deer", "northwood", 3], ["deer", "eastwood", 2], ["deer", "southwood", 2],
     ["stag", "northwood", 2], ["stag", "eastwood", 1], ["stag", "greenwood", 1],
     ["fox", "greenwood", 2], ["fox", "northwood", 2], ["fox", "eastwood", 2], ["fox", "southwood", 2],
     ["unicorn", "greenwood", 1], ["spirit", "eastwood", 1],
+    ["frostbear", "northwood", 1], ["reindeer", "northwood", 3], ["reindeer", "eastwood", 2], ["starhart", "greenwood", 1],
 ]
 var town: Node3D
 var rng := RandomNumberGenerator.new()
@@ -58,6 +75,16 @@ var _respawn: Array = []     # [seconds left, plan entry index]
 func setup(t: Node3D) -> void:
     town = t
     rng.seed = 8642
+
+## Creatures pack: the GLBs carry no texture, so lay the coat PNG over each body mesh
+func _skin(n: Node, tex: Texture2D) -> void:
+    if n is MeshInstance3D and tex != null and String(n.name).ends_with("Body"):
+        var m := StandardMaterial3D.new()
+        m.albedo_texture = tex
+        m.roughness = 0.9
+        (n as MeshInstance3D).material_override = m
+    for c in n.get_children():
+        _skin(c, tex)
 
 func _tint(n: Node, col: Color, glow: Color) -> void:
     if n is MeshInstance3D:
@@ -140,6 +167,9 @@ func _make(plan_i: int) -> void:
     n.position = p
     n.name = "Wild_%s_%d" % [k, animals.size()]
     town.add_child(n)
+    if d.has("tex"):
+        var tl: Array = d["tex"]
+        _skin(n, load(String(tl[rng.randi() % tl.size()])))
     _tint(n, d["tint"], d.get("glow", Color(0, 0, 0, 0)))
     var ap: AnimationPlayer = Rig.find(n)
     if ap:

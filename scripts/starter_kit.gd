@@ -24,3 +24,30 @@ static func equip(h: Dictionary) -> void:
     # tab can distinguish 'kit received' from 'hero exists but never got one'
     # (lets the hub paintStarter() render a filled card instead of "unpublished").
     h["kit_given"] = true
+
+## FIX-KIT (Dec 14): a hero who never got the kit (enlisted before it existed, or a kit that was lost) claims it
+## ONCE with !kit / the hub Starter tab. It only TOPS UP: nothing is ever taken away or lowered.
+static func claim(h: Dictionary) -> String:
+    if bool(h.get("kit_claimed", false)):
+        return "%s has already claimed the guild starter kit." % String(h.get("name", "Your hero"))
+    var gave: Array[String] = []
+    if int(h.get("weapon", 0)) < WEAPON:
+        h["weapon"] = WEAPON
+        gave.append("a steel weapon")
+    if int(h.get("armour", 0)) < ARMOUR:
+        h["armour"] = ARMOUR
+        gave.append("leather armour")
+    if int(h.get("gold", 0)) < GOLD:
+        gave.append("%d gold" % (GOLD - int(h.get("gold", 0))))
+        h["gold"] = GOLD
+    if int(h.get("potions", 0)) < POTIONS:
+        h["potions"] = POTIONS
+        gave.append("a healing potion")
+    if int(h.get("oil", 0)) < OIL:
+        gave.append("%d lamp oil" % (OIL - int(h.get("oil", 0))))
+        h["oil"] = OIL
+    h["kit_claimed"] = true
+    h["kit_given"] = true
+    if gave.is_empty():
+        return "%s already carries everything in the guild starter kit." % String(h.get("name", "Your hero"))
+    return "%s claims the guild starter kit: %s." % [String(h.get("name", "Your hero")), ", ".join(gave)]

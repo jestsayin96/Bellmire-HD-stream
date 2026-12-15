@@ -5,6 +5,7 @@
   "twitch_cooldown_s": 3.0,
   "order": [
     "enlist",
+    "kit",
     "hero",
     "rank",
     "catchup",
@@ -623,6 +624,17 @@
       "short": "Turn the party back after the current floor. Costs gold per floor, 5-minute cooldown.",
       "what": "Your hero signals the party to retreat after this floor finishes. Costs 5g per floor descended, with a 5 minute cooldown between requests. !retreat cancel withdraws, !retreat status reads the cost and cooldown.",
       "example": "!retreat"
+    },
+    "kit": {
+      "aliases": [
+        "starterkit"
+      ],
+      "args": "",
+      "cost": "free, once",
+      "needs_hero": true,
+      "short": "Claim the guild starter kit once: steel weapon, leather armour, a potion, 2 oil and 50 gold. Tops up only, takes nothing away.",
+      "what": "Claim the guild starter kit once. It tops your hero up to a steel weapon, leather armour, a healing potion, 2 flasks of lamp oil and 50 gold, and never takes anything away. New heroes get it automatically at enlist.",
+      "example": "!kit"
     }
   },
   "ask": {

@@ -838,6 +838,15 @@ func _fetch_subs() -> void:
             # last fetch. Refreshed every SUBS_REFRESH (10 min).
             if spot.has_method("set_subs_current"):
                 spot.set_subs_current(all_uids)
+            # FIX-SUBS-DIAG (Dec 14): say how many of those subs actually have a hero in the valley,
+            # so "the subscriber pane is empty" is answerable from the log.
+            var _with_hero := 0
+            var _r = town.get("roster")
+            if _r != null:
+                for _u in all_uids:
+                    if not _r.get_hero(String(_u)).is_empty():
+                        _with_hero += 1
+            _say_log("TWITCH_EVENTSUB subs pane: %d subscriber(s), %d with a hero (the rest are asked once to !enlist)" % [all_uids.size(), _with_hero])
     _subs_refresh_t = SUBS_REFRESH
 
 func _tick_subs_refresh(delta: float) -> void:

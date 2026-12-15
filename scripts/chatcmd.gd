@@ -720,6 +720,12 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                     out = _solo(user_id)
         "rank", "ranked", "ladder":
                     out = _needs(user_id, func(): return _with_hub(_rank(user_id)))
+        "kit", "starterkit":
+                    out = _needs(user_id, func():
+                        var kh: Dictionary = roster.get_hero(user_id)
+                        var kmsg: String = StarterKit.claim(kh)
+                        roster.changed.emit(user_id)
+                        return _with_hub(kmsg))
         "retreat", "retreats":
                     # FIX-RETREAT (Dec 14 live): !retreat asks the Retreat node to turn the party around.
                     # !retreat alone requests, "cancel" withdraws, "status" reads. Cost + cooldown are

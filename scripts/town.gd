@@ -6527,8 +6527,8 @@ const SHOP_PLAN := [
     ["apothecary", "market", "Potions & Remedies"],
     ["store", "market", "General Store"],
     ["store", "homes_s", "General Store"],
-    ["tavern", "market", "Tavern"],
-    ["tavern", "homes_w", "Tavern"],
+    ["tavern", "market", "Tavern & Inn"],
+    ["tavern", "homes_w", "Tavern & Inn"],
 ]
 const SHOP_TINT := {"blacksmith": Color(0.95, 0.55, 0.25), "armorer": Color(0.75, 0.80, 0.90),
     "apothecary": Color(0.55, 0.95, 0.55), "store": Color(0.95, 0.85, 0.55), "tavern": Color(0.95, 0.70, 0.45)}

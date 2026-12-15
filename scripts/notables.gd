@@ -94,6 +94,12 @@ const PEOPLE := [
      "lines": {"tavern": ["%s is turned out of the tavern. Again.", "%s challenges the innkeeper to an arm-wrestle and loses."],
                "stagger": ["%s sings at the moon outside the tavern.", "%s argues with a rain barrel. The barrel wins.",
                            "%s weaves home the long way round."]}},
+    {"key": "clerk", "role": "peasant", "home": "tavern", "name": "Pell Ledgerby", "title": "Clerk of the Inn",
+     "model": "Mage.glb", "tint": Color(0.86, 0.80, 0.66), "size": 0.98, "speed": 4.2,
+     "act": ["Interact", "Idle_B"],
+     "day": [[6, 22, "clerk_desk", "desk"], [22, 6, "home+in", "night"]],
+     "lines": {"desk": ["%s rules a fresh line in the inn's ledger.", "%s rents out the last bunk and pockets the coin.",
+                        "%s calls for the next guest: bunk, room, suite or loft?"]}},
     {"key": "e3po", "role": "guard", "gear": "guard", "near": "garrison",
      "name": "E3PO", "title": "Commander of the Guards",
      "model": "Knight.glb", "tint": Color(0.80, 0.82, 0.92), "size": 1.14,
@@ -391,6 +397,9 @@ func _stops(place: String, c: Dictionary) -> Array:
             return [[_spot(Vector3(-11.0, 0, -4.0)), Vector3.ZERO, 999.0]]
         "gate":
             return [[_gate(), Vector3.ZERO, 999.0]]
+        "clerk_desk":
+            var cd: Array = _door_of("tavern")
+            return [[_ground((cd[0] as Vector3) + Vector3(1.6, 0.0, 1.6)), Vector3.ZERO, 999.0]]
         "e3po_post":
             var gd: Array = _garrison_door()
             return [[_ground((gd[0] as Vector3) + Vector3(2.0, 0.0, 2.0)), Vector3.ZERO, 999.0]]

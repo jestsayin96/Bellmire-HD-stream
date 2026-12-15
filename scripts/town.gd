@@ -850,6 +850,8 @@ func _ready() -> void:
     if OS.get_environment("JESTS_WEATHER") != "":
         get_tree().create_timer(8.0, true, false, true).timeout.connect(func(): _weather_state(OS.get_environment("JESTS_WEATHER"), 0.9))
     var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here
+    if _shot_dir == "" and FileAccess.file_exists("user://shots.on"):
+        _shot_dir = ProjectSettings.globalize_path("user://shots")     # flag file: no env var needed from the editor
     if _shot_dir != "":
         for _st in [25.0, 50.0, 80.0, 200.0, 400.0, 700.0]:
             get_tree().create_timer(_st, true, false, true).timeout.connect(_save_shot.bind(_shot_dir, int(_st)))

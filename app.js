@@ -2258,11 +2258,14 @@ function renderLiveMap(box, t) {
   img.src = MAP_LIVE_SRC + "?v=" + String(Math.floor(Date.now() / 600000));   // refetched every 10 minutes
   wrap.append(img);
   const pins = Array.isArray(m.pins) ? m.pins.slice(0, 20) : [];
+  const placed = [];
   pins.forEach((p) => {
     if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
+    if (placed.some((q) => Math.hypot(q.x - +p.x, q.z - +p.z) < 10)) return;   // same spot: keep the first label only
+    placed.push({ x: +p.x, z: +p.z });
     const d = el("span", "livemap-pin");
     d.style.left = pct(+p.x, cx).toFixed(2) + "%"; d.style.top = pct(+p.z, cz).toFixed(2) + "%";
-    d.append(el("i", "", ""), el("b", "", clean(String(p.label || ""), 24)));
+    d.append(el("i", "", ""), el("b", "", cleanName(String(p.label || "")).slice(0, 24)));
     wrap.append(d);
   });
   const dots = Array.isArray(m.heroes) ? m.heroes.slice(0, 60) : [];
@@ -2270,7 +2273,7 @@ function renderLiveMap(box, t) {
     if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
     const d = el("span", "livemap-dot");
     d.style.left = pct(+p.x, cx).toFixed(2) + "%"; d.style.top = pct(+p.z, cz).toFixed(2) + "%";
-    d.title = clean(String(p.n || ""), 30);
+    d.title = cleanName(String(p.n || "")).slice(0, 30);
     wrap.append(d);
   });
   const fig = el("div", "livemap-wrap");

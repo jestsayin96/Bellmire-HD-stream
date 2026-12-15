@@ -4452,6 +4452,8 @@ func _build_scar() -> void:
         var a := rng.randf() * TAU
         var r := pow(rng.randf(), 0.7) * (SCAR_R - 2.0)
         var cp := _scar + Vector3(cos(a), 0, sin(a)) * r
+        if road_dist(cp) < 6.0:      # Mr E: the big solid pillars stood IN the dirt road to the dungeon and adventurers jammed on them
+            continue
         var n := _spawn_raw("res://assets/fishing/", "detail_crystal", Vector3(cp.x, height_at(cp.x, cp.z) - 0.4, cp.z),
                             rng.randf() * TAU, rng.randf_range(5.0, 16.0) * (1.4 - r / SCAR_R * 0.6))
         if n == null:

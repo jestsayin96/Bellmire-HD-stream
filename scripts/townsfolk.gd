@@ -1240,7 +1240,9 @@ func _physics_process(delta: float) -> void:
 	# FX-3: only pure idlers get separated. A body that is routing or posted (stay) was being
 	# shoved every pass inside crowds and fighting its own route (watchdog re-routes, nobody leaving
 	# the square). Walkers still push idlers off THEIR path because the idler runs the pass.
-	if visible and not _dead_body and lod <= 1 and not stay and _route.is_empty() and not inside \
+	# Mr E 15 Dec: two heroes walked through each other (one coming out of the dungeon). Heroes are pushed apart
+	# even while routing or standing a post - the nudge is small and only at < 0.9 m.
+	if visible and not _dead_body and lod <= 1 and ((not stay and _route.is_empty()) or self is HeroBody) and not inside \
 			and (_phys_n + (get_instance_id() & 3)) % SOFT_SEP_EVERY == 0 and town != null:
 		_soft_separation_pass()
 	# SV-206-P: non-combatant townsfolk flee to the market square under a

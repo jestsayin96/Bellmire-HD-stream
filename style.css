@@ -3636,3 +3636,10 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 
 /* B-12: the bounty status badge is a label, not a control */
 .bounty-status { cursor: default; pointer-events: none; user-select: none; background: none; border: 0; padding: 0; opacity: .75; font-style: italic; }
+
+/* FIX-GROUPS / FIX-SIGNIN */
+.tabgroups{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .25rem}
+.tabgroup{cursor:pointer;padding:.35rem .8rem;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;opacity:.75}
+.tabgroup.on{opacity:1;font-weight:700;background:rgba(255,255,255,.12)}
+#tabs button[hidden]{display:none}
+.signin-top{margin:.4rem 0}

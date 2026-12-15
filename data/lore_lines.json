@@ -23520,6 +23520,45 @@
           "offer": "Ink for the clerk. It spills if you hurry. It spills if you do not. Go carefully.",
           "done": "The clerk wrote one line, blotted it, and thanked you without looking.",
           "pay_band": 2
+        },
+        {
+          "id": "j17",
+          "title": "Thin the Wolf Pack",
+          "giver": "Osric Hale",
+          "giver_id": "osric_gate",
+          "kind": "hunt",
+          "hunt_target": "wolf",
+          "hunt_count": 3,
+          "desc": "Wolves have taken to the Ashwood edge. Bring down three of them and the herders can sleep.",
+          "offer": "Three wolves out of the Ashwood, no more. A pack that is thinned moves on. A pack that is wiped out is replaced.",
+          "done": "The herders counted the howls that night and found three fewer. Osric nodded once.",
+          "pay_band": 2
+        },
+        {
+          "id": "j18",
+          "title": "A Bear Pelt for the Tanner",
+          "giver": "Wulf Tanner",
+          "giver_id": "wulf_tanner",
+          "kind": "hunt",
+          "hunt_target": "bear",
+          "hunt_count": 1,
+          "desc": "The Ashwood bear is old, big and bad-tempered. The tannery wants the pelt and the town wants the bear gone.",
+          "offer": "One bear, one pelt. Do not go alone and do not go hungry. Bears notice both.",
+          "done": "The pelt was bigger than the door. The tanner asked for help carrying it and then refused to share the credit.",
+          "pay_band": 2
+        },
+        {
+          "id": "j19",
+          "title": "Venison for the Cask",
+          "giver": "Agnes Cask",
+          "giver_id": "agnes_innkeeper",
+          "kind": "hunt",
+          "hunt_target": "deer",
+          "hunt_count": 2,
+          "desc": "The Old Footing deer are fat this season. The tavern kitchen is short of meat and long on hungry guests.",
+          "offer": "Two deer from the Old Footing. Quiet feet, a clean shot, and the kitchen will do the rest.",
+          "done": "The cook hung the haunches, tasted the broth, and for once said nothing rude.",
+          "pay_band": 1
         }
       ]
     },
@@ -28657,6 +28696,36 @@
       "Store your spare potions in the chest. I'll swear on the ledger nobody touches them.",
       "Rent first, rest after. The bunks do not wait.",
       "The loft is the best of the lot. It is also the most expensive. Funny how that works."
+    ]
+  },
+  "stray_lines": {
+    "_note": "Lines for stray creatures that slip out of the dungeon scar (scripts/strays.gd). Token: {name} = creature name, {place} = where. Read with LorePool.pick('stray_lines', variant, tokens, fallback).",
+    "emerge": [
+      "A {name} crawled out of the scar. Nobody invited it.",
+      "Something moved at the mouth of the scar. A {name}, blinking at daylight.",
+      "A {name} has wandered up from the dungeon. The gate heard it before it saw it.",
+      "The scar coughed up a {name}. The guards have been told.",
+      "A stray {name} is on the guild road. It looks as lost as the rest of us.",
+      "A {name} found the way out. It will not find the way back."
+    ],
+    "spotted": [
+      "Guards at the gate: {name} on the road, keep the children inside.",
+      "Crier's word: a stray {name} near {place}. Stay clear of the road.",
+      "Someone shouted 'monster' and then, to be fair, 'a small one'.",
+      "A {name} is loose near {place}. Nobody panic. Panic a little less loudly."
+    ],
+    "slain": [
+      "The gate guards cut down a stray {name}. The road is clear.",
+      "A {name} met the gate guards. It did not meet anyone else.",
+      "Stray {name} down on the guild road. The guards are asking for a break and a biscuit.",
+      "The guards put the {name} down and went back to their posts, as guards do.",
+      "One stray {name}, dealt with. The scar will send another, but not today."
+    ],
+    "crowd": [
+      "Is that a monster? Out here? Before breakfast?",
+      "The guards have it. The guards always have it. Mostly.",
+      "I came for the fish, not the fight. The fish was better.",
+      "They say the scar is waking. They have said that for years."
     ]
   }
 }

@@ -644,6 +644,9 @@
     "order": [
       "whoharbinger",
       "whereinn",
+      "whatcells",
+      "whatwolves",
+      "whystrays",
       "howjoinguild",
       "howhub_tabs",
       "mention_bot",
@@ -2065,6 +2068,50 @@
           "harbinger",
           "who+hooded+rogue",
           "who+is+the+hooded+man"
+        ]
+      },
+      "whatcells": {
+        "reply": "The cells are beside the barracks. The guards cage whoever they catch, Harbinger the Third included, for a couple of days. He tends to break out.",
+        "phrases": [
+          "what+are+the+cells",
+          "what+is+the+jail",
+          "where+is+the+jail",
+          "where+is+the+cells",
+          "where+do+prisoners+go",
+          "what+are+the+cages",
+          "where+is+harbinger+jailed"
+        ]
+      },
+      "whatwolves": {
+        "reply": "Wolves and a bear live in the Ashwood, and deer graze by the Old Footing. Watch the board for hunting jobs: a wolf cull, a bear pelt, a deer hunt.",
+        "phrases": [
+          "what+are+the+wolves",
+          "what+are+wolves",
+          "are+there+wolves",
+          "where+are+the+wolves",
+          "what+is+the+bear",
+          "are+there+bears",
+          "where+is+the+bear",
+          "are+there+deer",
+          "where+are+the+deer",
+          "what+lives+in+the+ashwood",
+          "hunting+job",
+          "hunting+jobs"
+        ]
+      },
+      "whystrays": {
+        "reply": "Creatures slip out of the scar now and then. The gate guards cut them down after a short fight, so you will see it on the feed. It is not a raid.",
+        "phrases": [
+          "why+do+creatures+come+out",
+          "why+do+monsters+come+out",
+          "why+are+monsters+leaving",
+          "why+do+monsters+leave",
+          "why+are+creatures+in+town",
+          "why+are+there+monsters+in+town",
+          "monsters+leaving+dungeon",
+          "creatures+leaving+dungeon",
+          "what+are+the+strays",
+          "what+are+strays"
         ]
       },
       "whereinn": {

@@ -81,8 +81,10 @@ func _process(delta: float) -> void:
         var line := ""
         if step == 0:
             line = _line(OPENERS[mood], listener.person_name.get_slice(" ", 0))
-        elif step == 1 and TRADE.has(String(speaker.role)) and rng.randf() < 0.5:
-            line = _line(TRADE[String(speaker.role)], "")
+        elif step == 1 and rng.randf() < 0.5 and (TRADE.has(String(speaker.role)) or LorePool.pick("npc_smalltalk", String(speaker.role), {}, "") != ""):
+            line = LorePool.pick("npc_smalltalk", String(speaker.role), {}, "")
+            if line == "":
+                line = _line(TRADE[String(speaker.role)], "")
         else:
             line = _line(REPLIES[mood], listener.person_name.get_slice(" ", 0))
         speaker.say_once(line)

@@ -198,11 +198,15 @@ func _jail() -> void:
     who.stay = false
     who.shout_lines = []
     _go(_cell, 9999.0)
-    _say_feed(JAIL_LINES[rng.randi() % JAIL_LINES.size()] % who.person_name)
+    _say_feed(_lore("jail", JAIL_LINES[rng.randi() % JAIL_LINES.size()] % who.person_name))
     print("[HARBINGER] jailed (#", jailings, ")")
 
+## the Fixer's lore pool (data/lore_lines.json "harbinger_lines") first, the built-in line as fallback
+func _lore(variant: String, fallback: String) -> String:
+    return LorePool.pick("harbinger_lines", variant, {"name": who.person_name}, fallback)
+
 func _escape() -> void:
-    _say_feed(ESCAPE_LINES[rng.randi() % ESCAPE_LINES.size()] % who.person_name)
+    _say_feed(_lore("escape", ESCAPE_LINES[rng.randi() % ESCAPE_LINES.size()] % who.person_name))
     var door := _shadow_door()
     _go(door, 30.0)
     _state = "idle"
@@ -244,7 +248,7 @@ func _process(delta: float) -> void:
             var near_stop: bool = who.stops.size() > 0 and who.global_position.distance_to((who.stops[0] as Array)[0]) < 3.0
             if near_stop or _act_t > 90.0:
                 var pool: Array = THEFTS if _theft else PRANKS
-                _say_feed(String(pool[rng.randi() % pool.size()]) % who.person_name)
+                _say_feed(_lore("theft" if _theft else "prank", String(pool[rng.randi() % pool.size()]) % who.person_name))
                 pranks += 1
                 _next_prank = now + _hour_s() * PRANK_HOURS
                 if _near_guard(10.0) and rng.randf() < (0.35 if _theft else 0.15):

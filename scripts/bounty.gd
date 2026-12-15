@@ -163,6 +163,12 @@ func check(user_id: String) -> String:
 	var progress := maxi(0, current - base)
 	var target := int(def_dict["target"])
 	h["bounty_progress"] = mini(progress, target)
+	# FIX-B14: a bounty stands for 3 in-game days (3 x 1200 s). Finished work still pays; unfinished work lapses.
+	if progress < target and float(h.get("bounty_at", 0.0)) > 0.0 \
+			and Time.get_unix_time_from_system() - float(h.get("bounty_at", 0.0)) > 3600.0:
+		_log_history(h, active, 0, "lapsed")
+		_clear_bounty(h, user_id)
+		return "Your bounty ran out its three days. Visit the board for a new one."
 	if progress >= target:
 		return "%s — COMPLETE. Claim your reward." % def_dict["name"]
 	return "%s — %d / %d %s." % [def_dict["name"], progress, target, def_dict["stat"]]

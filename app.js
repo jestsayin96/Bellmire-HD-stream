@@ -3832,7 +3832,7 @@ function chatInputState() {
   const up = chatWS && chatWS.readyState === 1;
   inp.disabled = btn.disabled = !(authed && up);
   inp.placeholder = authed ? (up ? "Say something to the town…" : "Connecting…")
-                           : "Sign in with Twitch (under Heroes) to talk — reading needs nothing.";
+                           : "Sign in with Twitch (button at the top) to talk — reading needs nothing.";
 }
 function chatConnect() {
   if (MOCK === "chat") return;                       // the mock feeds chatHandle directly
@@ -3848,7 +3848,7 @@ function chatConnect() {
     if (authed) { ws.send("PASS oauth:" + twToken); ws.send("NICK " + twLogin); }
     else ws.send("NICK justinfan" + (10000 + Math.floor(Math.random() * 80000)));
     ws.send("JOIN #" + TWITCH_CHANNEL);
-    chatStatus(authed ? "In the hall as " + twLogin + "." : "Reading the channel's chat. Sign in under Heroes to talk.", authed ? "ok" : "");
+    chatStatus(authed ? "In the hall as " + twLogin + "." : "Reading the channel's chat. Sign in at the top of the page to talk.", authed ? "ok" : "");
     chatInputState();
   };
   ws.onmessage = (ev) => { for (const line of String(ev.data).split("\r\n")) if (line) chatHandle(line); };
@@ -3865,7 +3865,7 @@ function chatSend() {
   const inp = $("chatInput"); if (!inp) return;
   const text = ctrlStrip(inp.value).slice(0, 450);   // CR/LF stripped: no IRC command smuggling
   if (!text) return;
-  if (!(twToken && twLogin)) { chatStatus("Sign in with Twitch (under Heroes) to talk here.", "warn"); return; }
+  if (!(twToken && twLogin)) { chatStatus("Sign in with Twitch (button at the top of the page) to talk here.", "warn"); return; }
   if (!chatWS || chatWS.readyState !== 1) { chatStatus("Not connected just now — one moment.", "warn"); return; }
   const now = Date.now();
   if (now - chatLastSend < 1200) { chatStatus("Easy — one message a breath.", "warn"); return; }
@@ -6583,7 +6583,31 @@ function getStoredTab() {
 function storeTab(id) {
   try { if (TABS.indexOf(id) >= 0) localStorage.setItem(TAB_KEY, id); } catch (e) {}
 }
+// FIX-GROUPS: 43 tabs folded into a few groups. Every tab id stays in TABS (panels/keys unchanged);
+// the group bar only decides which tab buttons are visible. Bets was a signpost to other tabs: gone.
+const TAB_GROUPS = [
+  ["Live", ["watch","boards","chronicle","map","notices","events","season"]],
+  ["Town", ["state","dice","shops","viewershop","fishing"]],
+  ["My Hero", ["heroes","satchel","room","starter","bank","reputation","goldsinks","specialize","train","deeds","dropbag","morality","prestige","daily"]],
+  ["Work", ["bounty","errand","scout","craft"]],
+  ["Delve", ["rally","retreat","bands","fallen"]],
+  ["Guild", ["guild","roll","shadow","shadowextras"]],
+  ["World", ["lore","bestiary","ency"]],
+  ["Commands", ["commands"]]
+];
+function groupOfTab(id) {
+  for (let i = 0; i < TAB_GROUPS.length; i++) if (TAB_GROUPS[i][1].indexOf(id) >= 0) return i;
+  return 0;
+}
+function applyTabGroup(id) {
+  const gi = groupOfTab(id);
+  const members = TAB_GROUPS[gi][1];
+  for (const t of TABS) { const b = $("tab-" + t); if (b) b.hidden = members.indexOf(t) < 0; }
+  const bar = $("tabGroups");
+  if (bar) bar.querySelectorAll("button").forEach((b, i) => { b.setAttribute("aria-pressed", i === gi ? "true" : "false"); b.classList.toggle("on", i === gi); });
+}
 function setActiveTab(id) {
+  if (id === "bets") id = "state";     // FIX-GROUPS: the Bets tab is retired
   if (TABS.indexOf(id) < 0) id = TABS[0];
   for (const t of TABS) {
     const tab = $("tab-" + t);
@@ -6593,6 +6617,7 @@ function setActiveTab(id) {
     if (panel) { if (on) panel.classList.add("active"); else panel.classList.remove("active"); }
   }
   storeTab(id);
+  applyTabGroup(id);
   // H32 pass 5: keep the chosen tab inside the (horizontally scrolling) section bar
   const cur = $("tab-" + id);
   if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
@@ -6600,6 +6625,15 @@ function setActiveTab(id) {
 (function wireTabs() {
   const navEl = $("tabs");
   if (!navEl) return;
+  const gbar = document.createElement("div");
+  gbar.id = "tabGroups"; gbar.className = "tabgroups"; gbar.setAttribute("role", "group"); gbar.setAttribute("aria-label", "Hub sections");
+  TAB_GROUPS.forEach((g, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tabgroup"; b.textContent = g[0];
+    b.addEventListener("click", () => setActiveTab(g[1][0]));
+    gbar.appendChild(b);
+  });
+  navEl.parentNode.insertBefore(gbar, navEl);
   navEl.addEventListener("click", (e) => {
     const b = e.target && e.target.closest ? e.target.closest("button[role='tab']") : null;
     if (!b || !navEl.contains(b)) return;
@@ -6610,17 +6644,19 @@ function setActiveTab(id) {
   navEl.addEventListener("keydown", (e) => {
     const cur = e.target;
     if (!cur || cur.getAttribute == null || cur.getAttribute("role") !== "tab") return;
-    const i = TABS.indexOf(cleanTab(cur.getAttribute("data-tab") || ""));
+    const here = cleanTab(cur.getAttribute("data-tab") || "");
+    const VT = TAB_GROUPS[groupOfTab(here)][1];      // FIX-GROUPS: arrows move inside the visible group
+    const i = VT.indexOf(here);
     if (i < 0) return;
     let j = -1;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % TABS.length;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + TABS.length) % TABS.length;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % VT.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + VT.length) % VT.length;
     else if (e.key === "Home") j = 0;
-    else if (e.key === "End") j = TABS.length - 1;
+    else if (e.key === "End") j = VT.length - 1;
     if (j < 0) return;
     e.preventDefault();
-    setActiveTab(TABS[j]);
-    const next = $("tab-" + TABS[j]);
+    setActiveTab(VT[j]);
+    const next = $("tab-" + VT[j]);
     if (next) next.focus();
   });
   // ?open=1 opens the first hero's sheet; land on Heroes so the opened sheet is visible.
@@ -8770,7 +8806,7 @@ function finderOpen(r) {
     if (!session) {
       bankRoot.append(el("p", "", BANK_TEXT.sign_in || "Sign in to see your account"));
       if (authOn === false) { bankRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      bankRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      bankRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     // Signed in
@@ -8868,7 +8904,7 @@ function finderOpen(r) {
     if (!session) {
       root.append(el("p", "", "Sign in with your Twitch account to open your room: your hero, your gear and your requests to the town, all in one place."));
       if (authOn === false) { root.append(el("p", "note", "Sign-in is not switched on yet. When it is, the button will appear here. Chat commands still work as before.")); return; }
-      root.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password. It learns your Twitch name and nothing else, and you can sign out at any time."));
+      root.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password. It learns your Twitch name and nothing else, and you can sign out at any time."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -8893,14 +8929,18 @@ function finderOpen(r) {
     if (h) root.append(innSection(h));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
-    if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); root.append(formNode); }
+    // FIX-ROOMTRIM: My Room is the room. Everything else it used to carry sits in one folded "More" block.
+    const more = el("details", "room-more");
+    more.append(el("summary", "", "More: other requests, party, quests, gear, recent"));
+    if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); more.append(formNode); }
     if (!partyNode) partyNode = partyPanel();
-    partyNode.refresh(); root.append(partyNode);
+    partyNode.refresh(); more.append(partyNode);
     // H89: quest log viewer — after the party card, before equipment
     if (!questLogNode) questLogNode = questLogPanel(); else { const ql2 = questLogPanel(); questLogNode.replaceWith(ql2); questLogNode = ql2; }
-    root.append(questLogNode);
-    if (h) root.append(myEquipment(h), myInventory(h), mySheet(h));
-    root.append(recent());
+    more.append(questLogNode);
+    if (h) more.append(myEquipment(h), myInventory(h), mySheet(h));
+    more.append(recent());
+    root.append(more);
   }
   function sync() {
     const roomOn = $("room") && $("room").classList.contains("active");
@@ -8960,7 +9000,7 @@ function finderOpen(r) {
     if (!session) {
       dailyRoot.append(el("p", "", DAILY_TEXT.sign_in || "Sign in to check in"));
       if (authOn === false) { dailyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      dailyRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      dailyRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     // Signed in
@@ -9059,7 +9099,7 @@ function finderOpen(r) {
     if (!session) {
       scoutRoot.append(el("p", "", SCOUT_TEXT.sign_in || "Sign in to send a scout"));
       if (authOn === false) { scoutRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      scoutRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      scoutRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9148,7 +9188,7 @@ function finderOpen(r) {
     if (!session) {
       craftRoot.append(el("p", "", CRAFT_TEXT.sign_in || "Sign in to see what you can make"));
       if (authOn === false) { craftRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      craftRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      craftRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9241,7 +9281,7 @@ function finderOpen(r) {
     if (!session) {
       rallyRoot.append(el("p", "", RALLY_TEXT.sign_in || "Sign in to join the rally"));
       if (authOn === false) { rallyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      rallyRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      rallyRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9356,7 +9396,7 @@ function finderOpen(r) {
     if (!session) {
       noticesRoot.append(el("p", "", NOT_TEXT.sign_in || "Sign in to see your notices"));
       if (authOn === false) { noticesRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      noticesRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      noticesRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9429,7 +9469,7 @@ function finderOpen(r) {
     if (!session) {
       trainRoot.append(el("p", "", TRAIN_TEXT.sign_in || "Sign in to enter the training yard"));
       if (authOn === false) { trainRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      trainRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      trainRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9529,7 +9569,7 @@ function finderOpen(r) {
     if (!session) {
       betsRoot.append(el("p", "", BETS_TEXT.sign_in || "Sign in to place a bet"));
       if (authOn === false) { betsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      betsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      betsRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9655,7 +9695,7 @@ function finderOpen(r) {
     if (!session) {
       retRoot.append(el("p", "", RET_TEXT.sign_in || "Sign in to call a retreat"));
       if (authOn === false) { retRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      retRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      retRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9732,7 +9772,7 @@ function finderOpen(r) {
     if (!session) {
       errandRoot.append(el("p", "", ERRAND_TEXT.sign_in || "Sign in to take a job"));
       if (authOn === false) { errandRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      errandRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      errandRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9855,7 +9895,7 @@ function finderOpen(r) {
     if (!session) {
       bountyRoot.append(el("p", "", BOUNTY_TEXT.sign_in || "Sign in to read the bounties"));
       if (authOn === false) { bountyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      bountyRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      bountyRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -9979,7 +10019,7 @@ function finderOpen(r) {
     if (!session) {
       moralityRoot.append(el("p", "", MORALITY_TEXT.sign_in || "Sign in to see your name in town"));
       if (authOn === false) { moralityRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      moralityRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      moralityRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -10161,7 +10201,7 @@ function finderOpen(r) {
     yourSection.append(el("h4", "room-h", DROPBAG_TEXT.yours || "Your bag"));
     if (!session) {
       yourSection.append(el("p", "", DROPBAG_TEXT.sign_in || "Sign in to see your bag"));
-      yourSection.append(authOn === false ? el("p", "note", "Sign-in is not switched on yet.") : el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      yourSection.append(authOn === false ? el("p", "note", "Sign-in is not switched on yet.") : el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
     } else {
       const ids = myViewerIds(), nm = who().toLowerCase();
       const mine = rows.filter(function(b) { return (b.owner && ids.indexOf(b.owner) >= 0) || (b.name && b.name.toLowerCase() === nm); })
@@ -10492,7 +10532,7 @@ function finderOpen(r) {
     if (!session) {
       guildRoot.append(el("p", "", GUILD_TEXT.sign_in || "Sign in to see your guild"));
       if (authOn === false) { guildRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      guildRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      guildRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -10673,7 +10713,7 @@ function finderOpen(r) {
     if (!session) {
       presRoot.append(el("p", "", PRES_TEXT.sign_in || "Sign in to see your standing"));
       if (authOn === false) { presRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      presRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      presRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -10818,7 +10858,7 @@ function finderOpen(r) {
     if (!session) {
       shadowRoot.append(el("p", "", SHADOW_TEXT.sign_in || "Sign in to see the hall"));
       if (authOn === false) { shadowRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      shadowRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      shadowRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -10992,7 +11032,7 @@ function finderOpen(r) {
     if (!session) {
       shxRoot.append(el("p", "", SHADOW_EXTRAS_TEXT.sign_in || "Sign in to see the hall\u2019s business"));
       if (authOn === false) { shxRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      shxRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      shxRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11120,7 +11160,7 @@ function finderOpen(r) {
     if (!session) {
       encyRoot.append(el("p", "", ENCY_TEXT.signin_note || "Sign in to see which entries you have found."));
       if (authOn === false) { encyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      encyRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      encyRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11350,7 +11390,7 @@ function finderOpen(r) {
     if (!session) {
       vsRoot.append(el("p", "", SHOP_VS_TEXT.sign_in || "Sign in to run a stall"));
       if (authOn === false) { vsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      vsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      vsRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11523,7 +11563,7 @@ function finderOpen(r) {
     if (!session) {
       starterRoot.append(el("p", "", STARTER_TEXT.sign_in || "Sign in to see your kit"));
       if (authOn === false) { starterRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      starterRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      starterRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11714,7 +11754,7 @@ function finderOpen(r) {
     if (!session) {
       repRoot.append(el("p", "", REP_TEXT.sign_in || "Sign in to see your standing"));
       if (authOn === false) { repRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      repRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      repRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11862,7 +11902,7 @@ function finderOpen(r) {
     if (!session) {
       gsRoot.append(el("p", "", GOLDSINKS_TEXT.sign_in || "Sign in to see your costs"));
       if (authOn === false) { gsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      gsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      gsRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -11980,7 +12020,7 @@ function finderOpen(r) {
     if (!session) {
       fishRoot.append(el("p", "", FISHING_TEXT.sign_in || "Sign in to see the ford"));
       if (authOn === false) { fishRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      fishRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      fishRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -12099,7 +12139,7 @@ function finderOpen(r) {
     if (!session) {
       specRoot.append(el("p", "", T.sign_in || "Sign in to view your hero’s path."));
       if (authOn === false) { specRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      specRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      specRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const h = myHeroRow();
@@ -12182,7 +12222,7 @@ function finderOpen(r) {
     if (!session) {
       deedsRoot.append(el("p", "", DEEDS_TEXT.sign_in || "Sign in to see your deeds"));
       if (authOn === false) { deedsRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
-      deedsRoot.append(el("p", "note quiet", "Use Sign In at the top right. This page never sees your Twitch password."));
+      deedsRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));

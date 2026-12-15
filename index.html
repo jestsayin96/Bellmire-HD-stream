@@ -203,6 +203,11 @@
        layout rework: no new data, no new fetch, no CSP change. Keyboard-navigable
        (ArrowLeft/Right, Home/End move; Enter/Space activate) per the WAI-ARIA tabs
        pattern. Reduced-motion is respected (no new animation here either way). -->
+  <!-- FIX-SIGNIN: one Twitch sign-in for the whole hub. It finds your hero AND opens guild chat. -->
+  <div class="signin signin-top" id="signin">
+    <button type="button" class="signinbtn" id="signinBtn">Sign in with Twitch (one step: your hero + guild chat)</button>
+    <div class="signinstate" id="signinState" role="status" aria-live="polite"></div>
+  </div>
   <nav id="tabs" role="tablist" aria-label="Sections of the hub">
     <button type="button" role="tab" id="tab-watch"     data-tab="watch"     aria-controls="watch"     aria-selected="false" tabindex="-1">Live<span class="n" id="nLive"></span></button>
     <button type="button" role="tab" id="tab-boards"    data-tab="boards"    aria-controls="boards"    aria-selected="false" tabindex="-1">Boards</button>
@@ -225,7 +230,6 @@
     <button type="button" role="tab" id="tab-rally"     data-tab="rally"     aria-controls="rally"     aria-selected="false" tabindex="-1">Rally<span class="n" id="nRally"></span></button>
     <button type="button" role="tab" id="tab-notices"   data-tab="notices"   aria-controls="notices"   aria-selected="false" tabindex="-1">Notices<span class="n" id="nNotices"></span></button>
     <button type="button" role="tab" id="tab-train"     data-tab="train"     aria-controls="train"     aria-selected="false" tabindex="-1">Training</button>
-    <button type="button" role="tab" id="tab-bets"      data-tab="bets"      aria-controls="bets"      aria-selected="false" tabindex="-1">Bets<span class="n" id="nBets"></span></button>
     <button type="button" role="tab" id="tab-retreat"   data-tab="retreat"   aria-controls="retreat"   aria-selected="false" tabindex="-1">Retreat</button>
     <button type="button" role="tab" id="tab-errand"    data-tab="errand"    aria-controls="errand"    aria-selected="false" tabindex="-1">Jobs<span class="n" id="nJobs"></span></button>
     <button type="button" role="tab" id="tab-deeds"     data-tab="deeds"     aria-controls="deeds"     aria-selected="false" tabindex="-1">Deeds<span class="n" id="nDeeds"></span></button>
@@ -343,10 +347,6 @@
         memory only, never sent to our backend, never persisted. Still strictly read-only -
         no viewer write. See docs/HUB_SECURITY.md.
       -->
-      <div class="signin" id="signin">
-        <button type="button" class="signinbtn" id="signinBtn">Sign in with Twitch to spotlight your hero</button>
-        <div class="signinstate" id="signinState" role="status" aria-live="polite"></div>
-      </div>
       <!-- H11: the viewer's pinned hero (set from any hero's sheet, or on sign-in).
            Remembered in this browser only; see docs/HUB_SECURITY.md. -->
       <div class="myhero hide" id="myHero"></div>

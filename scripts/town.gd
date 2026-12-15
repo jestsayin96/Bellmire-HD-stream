@@ -4110,10 +4110,10 @@ func _build_range(wood: Material) -> void:
     var _rng_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
     if _rng_fence_mesh:
         var _rng_fx: Array[Transform3D] = []
-        var _rng_b := Basis(Vector3.UP, PI * 0.5)
-        for k in range(9):
+        var _rng_b := Basis.IDENTITY     # the panel is 2.06 m along local X and the lane runs along X: lay it ALONG the lane (it was turned across it, a scatter of loose fences)
+        for k in range(14):
             for sgn in [-1.0, 1.0]:
-                var fp := line + f * (2.0 + float(k) * 3.0) + side * (7.5 * float(sgn))
+                var fp := line + f * (2.0 + float(k) * 2.06) + side * (7.5 * float(sgn))
                 _rng_fx.append(Transform3D(_rng_b, Vector3(fp.x, height_at(fp.x, fp.z), fp.z)))
         var _rng_mm := MultiMesh.new()
         _rng_mm.transform_format = MultiMesh.TRANSFORM_3D

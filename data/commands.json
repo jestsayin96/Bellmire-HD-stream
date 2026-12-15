@@ -647,6 +647,10 @@
       "whatcells",
       "whatwolves",
       "whystrays",
+      "whatarena",
+      "wherebandits",
+      "whatmining",
+      "whereforest",
       "howjoinguild",
       "howhub_tabs",
       "mention_bot",
@@ -1901,7 +1905,7 @@
         ]
       },
       "howrally2": {
-        "reply": "A town rally is called when a big threat shows up. Rally tab on the hub joins in; !rally join does the same. Everyone at the muster goes together, and a bigger band means a stronger push.",
+        "reply": "A town rally is called when a big beast shows up. Join on the hub Rally tab or with !rally join. Your hero then walks to the arena outside town and must stay inside it to fight. It lasts 20 minutes or until the beast falls.",
         "phrases": [
           "how+rally",
           "how+do+i+rally",
@@ -2112,6 +2116,58 @@
           "creatures+leaving+dungeon",
           "what+are+the+strays",
           "what+are+strays"
+        ]
+      },
+      "whatarena": {
+        "reply": "The arena is a walled ring outside the town where a rally boss is fought. Your hero walks out and has to stand inside it to strike. The beast cannot leave it.",
+        "phrases": [
+          "what+is+the+arena",
+          "what+is+arena",
+          "where+is+the+arena",
+          "where+is+arena",
+          "where+do+rally+fights",
+          "where+is+the+rally+fought",
+          "what+is+the+rally+ring"
+        ]
+      },
+      "wherebandits": {
+        "reply": "Bandits keep camps out in the valley: tents, fires and a banner. Raids start from the nearest camp. The board may post a bounty to clear one.",
+        "phrases": [
+          "where+are+the+bandits",
+          "where+are+bandits",
+          "what+are+the+bandit+camps",
+          "what+are+bandit+camps",
+          "where+are+the+bandit+camps",
+          "where+do+raids+come+from",
+          "where+do+raiders+come+from",
+          "bandit+camp",
+          "bandit+camps"
+        ]
+      },
+      "whatmining": {
+        "reply": "Miners dig ore from visible nodes at the mine yard and inside the mine floors: copper, iron, silver and gold. Watch the board for mining jobs.",
+        "phrases": [
+          "what+is+mining",
+          "how+does+mining+work",
+          "where+is+the+ore",
+          "where+is+ore",
+          "where+do+i+find+ore",
+          "where+do+miners+work",
+          "what+is+ore",
+          "where+is+the+mine"
+        ]
+      },
+      "whereforest": {
+        "reply": "The woodcutters work the forest belt just outside the town walls, and the old Ashwood forest lies far south across the river. Watch the board for lumber jobs.",
+        "phrases": [
+          "where+is+the+forest",
+          "where+is+forest",
+          "where+are+the+woodcutters",
+          "where+do+woodcutters+work",
+          "where+do+i+get+wood",
+          "where+is+the+lumber",
+          "what+are+the+woodcutters",
+          "where+are+the+trees"
         ]
       },
       "whereinn": {

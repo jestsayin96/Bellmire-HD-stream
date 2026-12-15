@@ -23559,6 +23559,68 @@
           "offer": "Two deer from the Old Footing. Quiet feet, a clean shot, and the kitchen will do the rest.",
           "done": "The cook hung the haunches, tasted the broth, and for once said nothing rude.",
           "pay_band": 1
+        },
+        {
+          "id": "j20",
+          "title": "Copper for the Forge",
+          "giver": "Tobyn Ironside",
+          "giver_id": "tobyn_smith",
+          "kind": "mine",
+          "mine_target": "copper",
+          "mine_count": 6,
+          "desc": "The smithy is short of copper. Dig six lumps from the mine yard.",
+          "offer": "Six lumps of copper from the mine yard. Swing true. The rock bites back.",
+          "done": "Tobyn weighed the copper, grunted, and set it by the fire with great care.",
+          "pay_band": 1
+        },
+        {
+          "id": "j21",
+          "title": "Iron Ore for the Armoury",
+          "giver": "Tobyn Ironside",
+          "giver_id": "tobyn_smith",
+          "kind": "mine",
+          "mine_target": "iron",
+          "mine_count": 5,
+          "desc": "The armoury needs iron. Dig five lumps from the deeper mine floors.",
+          "offer": "Iron, five lumps, from the mine floors. It is heavy. Complain on your own time.",
+          "done": "The iron rang when dropped. The armourer smiled. That is rare.",
+          "pay_band": 2
+        },
+        {
+          "id": "j22",
+          "title": "Logs for the Sawmill",
+          "giver": "Wat Sawyer",
+          "giver_id": "wat_sawyer",
+          "kind": "wood",
+          "wood_count": 8,
+          "desc": "Fell and haul eight logs from the forest belt outside the walls to the sawmill.",
+          "offer": "Eight logs, forest to sawmill. Mind the bees. Mind the foreman more.",
+          "done": "The saw sang all afternoon. The foreman thanked you in his own way, by not complaining.",
+          "pay_band": 1
+        },
+        {
+          "id": "j23",
+          "title": "Firewood for the Hall",
+          "giver": "Hob Reed",
+          "giver_id": "hob_reed",
+          "kind": "wood",
+          "wood_count": 5,
+          "desc": "Chop five bundles of firewood from the forest belt for the chief's hall.",
+          "offer": "Five bundles for the hall hearth. Dry wood, not green. The hall smokes enough.",
+          "done": "The hall fire burned clean for once. Nobody knew why. You did.",
+          "pay_band": 1
+        },
+        {
+          "id": "j24",
+          "title": "Break the Bandit Camp",
+          "giver": "Osric Hale",
+          "giver_id": "osric_gate",
+          "kind": "camp",
+          "camp_target": "nearest",
+          "desc": "Clear the bandit camp nearest the road. Put out the fire and take down the banner.",
+          "offer": "One camp, the nearest. Fire out, banner down. Do not go alone.",
+          "done": "The banner came back to the gate in a sack. Osric hung it upside down and said nothing.",
+          "pay_band": 2
         }
       ]
     },
@@ -25560,8 +25622,10 @@
   },
   "hub_rally_text": {
     "title": "Rally",
+    "arena_note": "Your hero walks out to the arena and must stand inside it to strike. The rally lasts 20 minutes or until the beast falls.",
+    "arena_at": "The arena stands at {x}, {z}.",
     "sign_in": "Sign in to join the rally",
-    "intro": "When a great beast comes for the town, everyone stands together. Each blow counts toward the same fight.",
+    "intro": "When a great beast comes for the town, a ring is set outside the walls. Your hero walks out and fights inside it. Each blow counts toward the same fight.",
     "none": "No beast threatens the town.",
     "active": "The town is rallying against {name}.",
     "boss": "The beast: {name}",
@@ -25581,9 +25645,9 @@
     "status_won": "The beast fell",
     "status_lost": "The beast won",
     "status_lapsed": "The beast withdrew",
-    "won_line": "{name} has fallen. The town holds.",
+    "won_line": "{name} has fallen in the arena. The town holds.",
     "lost_line": "{name} won the day. The town will rebuild.",
-    "join_ok": "You joined the rally against {name}.",
+    "join_ok": "You joined the rally against {name}. Your hero walks to the arena outside town. Stay inside it to fight.",
     "leave_ok": "You stepped back from the rally.",
     "err_none": "There is no rally to join.",
     "err_already": "You are already in the rally.",
@@ -27526,22 +27590,22 @@
     "halfway_alt4": ["{name} is bleeding. Keep striking.", "Half the beast is gone. Do not ease off.", "{name} has slowed. Press the advantage."],
     "last_minute_alt4": ["The bell is nearly done. One more push.", "Time is short. Hit {name} now.", "The beast will turn soon. Strike."],
     "fallen_alt4": ["{name} is down. The gate holds.", "The beast is dead. The rally did it.", "{name} will not rise again. Well fought."],
-    "lapsed_alt4": ["{name} slipped away. The rally ends.", "The beast got clear of the wall. It will be back.", "Time ran out. {name} lives."],
+    "lapsed_alt4": ["The arena clock is done. {name} stands.", "{name} stands unbroken. The rally is over.", "The last blow came too late. {name} lives."],
     "strike_alt4": ["{hero} cuts into {name}.", "{hero} hits hard and holds the line.", "{hero} lands a heavy blow.", "{hero} strikes and steps back."],
     "top_alt4": ["{hero} struck the most.", "{hero} did the most harm to the beast.", "Most of the damage was {hero}'s."],
     "reward_alt4": ["The town pays out {gold} gold to the rally.", "{gold} gold, split among the fighters.", "{gold} gold for the beast. Divide it fairly."],
     "call": {
       "1": [
         "{name} comes out of the dark. Rally.",
-        "{name} is at the gate. Stand together.",
+        "{name} is in the arena beyond the gate. Walk out and stand together.",
         "{name} has been seen near the walls. Take up arms.",
-        "The bell rings. {name} is coming."
+        "The bell rings. {name} waits in the arena. Walk out and fight."
       ],
       "2": [
         "{name} rises against the town. All hands.",
         "{name} is no common beast. Rally now.",
-        "The whole town is called. {name} is here.",
-        "{name} walks toward the gate. Stand and fight."
+        "The whole town is called to the arena. {name} is there.",
+        "{name} holds the arena. Walk out and fight. Twenty minutes."
       ]
     },
     "halfway": [
@@ -27555,16 +27619,16 @@
       "The rally is almost out of time."
     ],
     "fallen": [
-      "{name} has fallen. The town holds.",
+      "{name} has fallen in the arena. The town holds.",
       "{name} is down. The gate stands.",
       "The beast is dead. Well fought.",
       "{name} falls. Count your spoils."
     ],
     "lapsed": [
-      "{name} withdrew, unbroken. The rally is over.",
-      "{name} slipped away. It will be back.",
-      "The beast left the field. No one won.",
-      "{name} is gone into the dark, still standing."
+      "Twenty minutes ran out. {name} still stands in the arena.",
+      "The rally's time is spent. {name} was not beaten.",
+      "{name} outlasted the rally. The arena gate is closed.",
+      "Time. {name} is still alive and the arena is empty."
     ],
     "no_one": [
       "{name} came and no one stood. It left.",
@@ -27588,7 +27652,7 @@
       "{gold} gold for your part."
     ],
     "replies": {
-      "join_ok": "You joined the rally against {name}.",
+      "join_ok": "You joined the rally against {name}. Your hero walks to the arena outside town. Stay inside it to fight.",
       "leave_ok": "You stepped back from the rally.",
       "err_none_join": "There is no rally to join.",
       "err_none_leave": "There is no rally to leave.",
@@ -27601,7 +27665,7 @@
     "halfway_alt": ["{name} is hurt. Press on.", "The beast is half spent. Keep it up.", "{name} staggers. One more push."],
     "last_minute_alt": ["Little time is left. Strike while you can.", "The beast tires of waiting. Hurry.", "The bell is almost silent. Now or never."],
     "fallen_alt": ["{name} is dead. The wall held.", "{name} falls at the gate. Good work.", "The beast is down. Share the spoils."],
-    "lapsed_alt": ["{name} turned and left. Nothing was settled.", "{name} is gone, and still whole.", "The beast withdrew. The rally is spent."],
+    "lapsed_alt": ["The twenty minutes are gone. {name} is still on its feet.", "{name} held the arena. The rally ends.", "Not enough blows landed. {name} lives."],
     "no_one_alt": ["The bell rang and no one came. {name} left.", "{name} found an empty gate and went away."],
     "no_one_alt2": ["The gate stood empty. {name} went back into the dark.", "No one came to the bell. {name} left.", "{name} waited at the wall. Nobody stood. It turned away."],
     "strike_alt": ["{hero} swings at {name}.", "{hero} drives a blow home.", "{hero} holds the line and cuts.", "{hero} lands a clean hit on {name}."],
@@ -27610,7 +27674,7 @@
     "halfway_alt2": ["{name} is down to half. Keep it up.", "Half the beast is spent. Hold the line.", "{name} slows. Strike while it does."],
     "last_minute_alt2": ["The hour is nearly gone. Strike now.", "Little time is left. Do not stop.", "The beast will leave soon. Hit it now."],
     "fallen_alt2": ["{name} is dead. The town is safe.", "The gate held. {name} is down.", "{name} falls. Well done, all of you.", "The beast lies still. Count the spoils."],
-    "lapsed_alt2": ["{name} left the field alive. Nothing is settled.", "The beast turned and went. It is not finished.", "{name} slipped off into the dark. The rally ends."],
+    "lapsed_alt2": ["The arena bell rang out. {name} was not beaten.", "Twenty minutes, and {name} still stands. The rally ends.", "The rally ran out of time. {name} lives."],
     "strike_alt2": ["{hero} strikes {name}.", "{hero} lands a hit.", "{hero} gives no ground and cuts.", "{hero} puts a blow into {name}."],
     "top_alt2": ["{hero} led the blows.", "{hero} struck most of all.", "Top striker: {hero}."],
     "reward_alt2": ["{gold} gold is paid out for the fight.", "Everyone who struck gets {gold} gold.", "The town pays {gold} gold. Take it."],
@@ -27619,7 +27683,7 @@
     "halfway_alt3": ["{name} is slowing. Press on.", "The beast is half done. Keep at it.", "Half down. {name} still stands."],
     "last_minute_alt3": ["Little time left. Strike while you can.", "The beast is nearly out of reach. Hurry.", "The bell will not ring much longer."],
     "fallen_alt3": ["{name} is dead. Bar the gate and rest.", "The rally has won. {name} is down.", "{name} fell at the gate. Well done."],
-    "lapsed_alt3": ["{name} walked off, unbeaten. The rally ends.", "The beast is gone back to the dark. It will return.", "{name} outlasted the rally."],
+    "lapsed_alt3": ["{name} outlasted the rally. Nothing was won.", "The arena goes quiet. {name} stands unbeaten.", "Out of time. {name} is still in the arena."],
     "no_one_alt3": ["The bell rang and no one came. {name} went on its way.", "{name} found the gate empty and left."],
     "strike_alt3": ["{hero} drives a blow into {name}.", "{hero} swings at {name} and connects.", "{hero} will not give ground.", "{hero} lands a clean hit."],
     "top_alt3": ["{hero} dealt the most.", "The most blows were {hero}'s.", "{hero} fought hardest."],
@@ -28727,5 +28791,73 @@
       "I came for the fish, not the fight. The fish was better.",
       "They say the scar is waking. They have said that for years."
     ]
-  }
+  },
+    "miner_lines": {
+      "_note": "Barks for a miner swinging a pickaxe at an ore node. Token: {ore} (copper, iron, silver, gold). Read with LorePool.pick('miner_lines', 'swing', ...).",
+      "swing": [
+        "Another swing and the {ore} comes loose.",
+        "The {ore} is stubborn today.",
+        "My arms ache. The {ore} does not care.",
+        "There is a seam of {ore} here if the rock lets go.",
+        "Strike, strike, and the {ore} shows.",
+        "Good rock. Good {ore}. Bad back.",
+        "Mind the sparks. Mind the roof.",
+        "One more load of {ore} and I eat."
+      ]
+    },
+    "woodcutter_lines": {
+      "_note": "Barks for a woodcutter at a tree. Token: {tree} optional. Read with LorePool.pick('woodcutter_lines', 'chop', ...).",
+      "chop": [
+        "Timber! Mind your heads.",
+        "The grain runs straight. This one will make a beam.",
+        "Chop, rest, chop. The tree always loses.",
+        "That oak has stood two hundred years. It will stand one more swing.",
+        "The sawmill wants planks and the planks want trees.",
+        "Swing from the hip, not the shoulder.",
+        "Wood for the walls, wood for the fire.",
+        "A good axe sings. Mine mostly coughs."
+      ]
+    },
+    "bandit_camp_lines": {
+      "_note": "Camp events. Tokens: {camp} (camp name), {hero} optional. Variants: scouted, raided, quiet.",
+      "scouted": [
+        "A scout saw smoke at {camp}. Tents, a banner, and men who do not like being watched.",
+        "{camp} has a watch fire and three lookouts. They have not seen us yet.",
+        "The scouts say {camp} is bigger than it looks from the road.",
+        "Someone counted the tents at {camp}. They stopped counting at nine."
+      ],
+      "raided": [
+        "{camp} has been broken. The banner is down and the fire is out.",
+        "The camp at {camp} was cleared. The road is safer tonight.",
+        "Bandits scattered from {camp}. Some of them left their boots.",
+        "{camp} burned. The valley breathes a little easier."
+      ],
+      "quiet": [
+        "{camp} is quiet. Quiet is how it looks before a raid.",
+        "Nobody stirred at {camp} today. That is worse than noise.",
+        "The fire at {camp} is low. The men are waiting for something.",
+        "{camp} sleeps with one eye open."
+      ]
+    },
+    "arena_lines": {
+      "_note": "Rally arena. Tokens: {name} boss name. Variants: roar (boss), cheer (crowd at the gate), gate (crier).",
+      "roar": [
+        "{name} roars and the walls of the arena shake.",
+        "{name} rakes the ground. Dust rolls out over the ring.",
+        "{name} bellows. No one is leaving.",
+        "{name} stamps and the whole arena shudders."
+      ],
+      "cheer": [
+        "The crowd at the gate is shouting itself hoarse.",
+        "Someone on the wall is already selling bread to the crowd.",
+        "A cheer goes up every time a blow lands.",
+        "The gate crowd leans in. Nobody blinks."
+      ],
+      "gate": [
+        "The arena gate is open. Walk out and stand inside the ring.",
+        "Stay inside the ring. Outside it, your blows do nothing.",
+        "The ring holds the beast. Do not leave it with the beast awake.",
+        "Twenty minutes on the bell. Make them count."
+      ]
+    }
 }

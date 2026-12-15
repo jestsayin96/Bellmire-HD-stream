@@ -766,6 +766,12 @@ func _toggle_names() -> void:
 var _rings_visible := true
 func _toggle_rings() -> void:
 	_rings_visible = not _rings_visible
+	Townsfolk.rings_visible = _rings_visible
+	# monsters (town raids and the dungeon) carry the same ring and were skipped before
+	for n in get_tree().root.find_children("*", "Monster", true, false):
+		var r: Node = (n as Node).get_node_or_null("SelectRing")
+		if r is MeshInstance3D:
+			(r as MeshInstance3D).visible = _rings_visible
 	for n in town.find_children("*", "Townsfolk", true, false):
 		var r: Node = (n as Node).get_node_or_null("SelectRing")
 		if r is MeshInstance3D:

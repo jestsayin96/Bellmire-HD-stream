@@ -490,9 +490,10 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                     # bare-mannequin townsfolk Mr E sees (Coalfoots, Stonehands...). Give it a muted tunic colour
                     # picked per person; Head/Arm/Leg keep the skin tint.
                     if _body_hit and kind == "villager" and String(mi.name).begins_with("Body"):
-                        var _tunics := [Color(0.55, 0.20, 0.18), Color(0.22, 0.38, 0.24), Color(0.22, 0.30, 0.50),
-                                Color(0.45, 0.32, 0.18), Color(0.50, 0.42, 0.20), Color(0.38, 0.26, 0.40),
-                                Color(0.30, 0.34, 0.36), Color(0.60, 0.36, 0.16)]
+                        # FIX-COLORS (Dec 14 live): muted undyed-wool earth tones only; the old set had bright red/orange/purple
+                        var _tunics := [Color(0.40, 0.30, 0.20), Color(0.33, 0.33, 0.25), Color(0.36, 0.30, 0.26),
+                                Color(0.42, 0.37, 0.28), Color(0.30, 0.30, 0.30), Color(0.34, 0.27, 0.22),
+                                Color(0.38, 0.35, 0.30), Color(0.31, 0.34, 0.28)]
                         _fb_tint = _tunics[int(root.get_instance_id()) % _tunics.size()]
                         _tunic_body = true
                     fb.albedo_color = _fb_tint
@@ -511,7 +512,7 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         var _sm := ShaderMaterial.new()
                         _sm.shader = _sh
                         var _pants := [Color(0.27, 0.20, 0.13), Color(0.24, 0.25, 0.27), Color(0.20, 0.23, 0.16), Color(0.33, 0.27, 0.20)]
-                        var _belts := [Color(0.80, 0.66, 0.30), Color(0.72, 0.72, 0.68), Color(0.55, 0.14, 0.12), Color(0.85, 0.80, 0.62)]
+                        var _belts := [Color(0.22, 0.15, 0.09), Color(0.28, 0.20, 0.12), Color(0.18, 0.13, 0.08), Color(0.30, 0.24, 0.16)]   # dark leather
                         var _hid := int(root.get_instance_id())
                         _sm.set_shader_parameter("top", _fb_tint)
                         var _pc: Color = _pants[(_hid / 7) % _pants.size()]

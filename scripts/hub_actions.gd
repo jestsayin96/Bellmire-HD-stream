@@ -405,6 +405,11 @@ func decide(row: Dictionary) -> Dictionary:
     var r: Roster = town.get("roster") if town else null
     if kind != "enlist" and (r == null or r.get_hero(uid).is_empty()):
         return _v("refused", "No hero yet - enlist first.")
+    # 15 Dec: a hero is only raised into the world by a chat line or at startup; a hub press arrived with no body, so the
+    # rally join said "walks to the arena" and nothing walked. Raise the body first, as chat does.
+    if town != null and town.get("heroes") is Dictionary and not (town.get("heroes") as Dictionary).has(uid) \
+            and r != null and r.is_alive(uid) and town.has_method("_raise"):
+        town.call("_raise", uid)
     var display := clean(row.get("viewer_login", ""))
     if display == "" and r != null and not r.get_hero(uid).is_empty():
         display = String(r.get_hero(uid).get("name", ""))

@@ -155,6 +155,7 @@ func _draw_boss() -> Dictionary:
 
 # ── process ───────────────────────────────────────────────
 var _slam_t := 4.0
+var _walk_t := 3.0
 
 func _process(delta: float) -> void:
 	if not active:
@@ -175,6 +176,20 @@ func _process(delta: float) -> void:
 		if p["cd"] <= 0.0:
 			if _strike(uid, p):
 				p["cd"] = STRIKE_CD
+	# a joined hero whose body was diverted (another errand, a muster, a fresh spawn) is sent out again
+	_walk_t -= delta
+	if _walk_t <= 0.0:
+		_walk_t = 4.0
+		var _ai := _arena_info()
+		if not _ai.is_empty():
+			var _idx := 0
+			for _uid in participants:
+				var _b = _body(_uid)
+				if _b != null and String(_b.get("errand")) != "rally":
+					var _ac: Vector3 = _ai["pos"]
+					if Vector2(_b.global_position.x - _ac.x, _b.global_position.z - _ac.z).length() > float(_ai["r"]) - 1.0:
+						_send_to_arena(_uid, _idx)
+				_idx += 1
 	# the beast stamps the sand now and then - a dust ring and a thump the whole valley can see
 	_slam_t -= delta
 	if _slam_t <= 0.0 and is_instance_valid(boss_node) and not participants.is_empty():
@@ -303,8 +318,13 @@ func _body(uid: String):
 func _send_to_arena(uid: String, idx: int) -> void:
 	var a := _arena_info()
 	var b = _body(uid)
+	if b == null and town != null and town.has_method("_raise") and _roster() != null and _roster().is_alive(uid):
+		town.call("_raise", uid)      # a hub press can arrive before the hero has any body in the world
+		b = _body(uid)
 	if a.is_empty() or b == null:
+		print("[RALLY] cannot send ", uid, " to the arena: arena=", not a.is_empty(), " body=", b != null)
 		return
+	print("[RALLY] ", uid, " walks to the arena (slot ", idx, ")")
 	var v = town.get("valley")
 	var dest: Vector3 = v.call("arena_stand", idx)
 	b.go(dest, "rally", func() -> void:

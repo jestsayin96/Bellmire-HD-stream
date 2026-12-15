@@ -286,6 +286,29 @@ func _idle_wander() -> void:
         dist = randf_range(4.5, 10.0)
         if Vector2(global_position.x - centre.x, global_position.z - centre.z).length() > 14.0:
             fest_joins += 1
+    # Mr E 15 Dec: heroes stood in the square all day. Now and then an idle hero takes itself off to another
+    # corner of the town (the inn, the forge, the gate, the well, the quiet far end of the square) and lingers there,
+    # so the crowd thins and the town looks lived in. Not during a festival, and not for the NPC bodies.
+    if not npc and not _in_festival() and town.has_method("director_pos") and randf() < 0.3:
+        var spots := ["inn", "forge", "well", "square", "square", "square", "gate"]
+        var pick: String = spots[randi() % spots.size()]
+        var base: Vector3 = town.call("director_pos", pick)
+        var mkt: Vector3 = town.call("director_pos", "square")
+        # only haunts within a short stroll of the square: no marches to the far gate
+        if base != Vector3.ZERO and Vector2(base.x - mkt.x, base.z - mkt.z).length() < 75.0:
+            var ang2 := randf() * TAU
+            var off := 3.0 + randf() * 3.5
+            var far := base + Vector3(cos(ang2), 0.0, sin(ang2)) * off
+            far = town.call("keep_walkable", far) as Vector3
+            var r2: Array = town.call("route", global_position, far)
+            if not r2.is_empty():
+                _idle_home = far            # hang about there: the next strolls centre on the new spot
+                _idle_t = randf_range(20.0, 45.0)
+                stay = false
+                _route = r2
+                _enter_at = Vector3.ZERO
+                _route_done = Callable()
+                return
     var dest := centre + Vector3(cos(angle), 0.0, sin(angle)) * dist
     dest = town.call("keep_walkable", dest) as Vector3
     var r: Array = town.call("route", global_position, dest)

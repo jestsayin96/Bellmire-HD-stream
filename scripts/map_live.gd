@@ -79,10 +79,35 @@ func capture() -> void:
 	cam.global_position = Vector3(float(bd["cx"]), 250.0, float(bd["cz"]))
 	cam.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
 	cam.current = true
+	# Clean photo: hide speech bubbles / name plates (Label3D) and any cloud layer, fog off.
+	var hidden: Array = []
+	var stack: Array = [get_tree().root]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		for c in n.get_children():
+			if c == vp:
+				continue
+			stack.append(c)
+		if n is Label3D or (n is Node3D and String(n.name).to_lower().contains("cloud")):
+			if (n as Node3D).visible:
+				(n as Node3D).visible = false
+				hidden.append(n)
+	var env_src: Environment = null
+	for w in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+		env_src = (w as WorldEnvironment).environment
+		break
+	if env_src != null:
+		var e2: Environment = env_src.duplicate()
+		e2.fog_enabled = false
+		e2.volumetric_fog_enabled = false
+		cam.environment = e2
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var img := vp.get_texture().get_image()
+	for h in hidden:
+		if is_instance_valid(h):
+			(h as Node3D).visible = true
 	var dir := ProjectSettings.globalize_path("res://")
 	var err := img.save_png(dir + "map_live.png")
 	var f := FileAccess.open(dir + "map_live.json", FileAccess.WRITE)

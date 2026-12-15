@@ -2244,6 +2244,26 @@ function mapTierIndex(level) {
 // square (t.map.bounds) with landmark pins and live hero dots. Numbers are clamped to the square and only ever
 // reach CSSOM left/top as percentages; every name goes through textContent. No picture on the site -> nothing shown.
 const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
+// v93: sites outside the walls. Page-owned constants (metres, x and z on the ground plane), never snapshot text.
+// The arena position is replaced by snapshot town.rally_arena while a rally is active.
+const WORLD_SITES = [
+  { kind: "arena", name: "The Arena", x: 70, z: -160, note: "walled ring where a rally boss is fought" },
+  { kind: "ore", name: "The Ore Rocks", x: 75, z: -182, note: "copper, iron, silver and gold rocks by the mine" },
+  { kind: "forest", name: "Greenwood west", x: -224, z: 78, note: "woodcutters' grove" },
+  { kind: "forest", name: "Greenwood east", x: 220, z: 75, note: "woodcutters' grove" },
+  { kind: "forest", name: "Greenwood north-east", x: 168, z: -178, note: "woodcutters' grove" },
+  { kind: "camp", name: "Bandit camp 1", x: -236, z: -62, note: "raids march from here" },
+  { kind: "camp", name: "Bandit camp 2", x: -150, z: -222, note: "raids march from here" },
+  { kind: "camp", name: "Bandit camp 3", x: 232, z: -128, note: "raids march from here" }
+];
+function worldSites(t) {
+  const out = WORLD_SITES.map((s) => Object.assign({}, s));
+  const ar = t && t.rally_arena;
+  if (ar && typeof ar === "object" && Number.isFinite(+ar.x) && Number.isFinite(+ar.z)) {
+    const a = out.find((s) => s.kind === "arena"); if (a) { a.x = +ar.x; a.z = +ar.z; }
+  }
+  return out;
+}
 function renderLiveMap(box, t) {
   const m = t && t.map, b = m && m.bounds;
   if (!b || !Number.isFinite(+b.half) || +b.half <= 0) return;
@@ -2268,6 +2288,15 @@ function renderLiveMap(box, t) {
     d.append(el("i", "", ""), el("b", "", cleanName(String(p.label || "")).slice(0, 24)));
     wrap.append(d);
   });
+  // v93 (world rework E): page-owned markers for the sites outside the walls (coordinates from the game lane, 15 Dec).
+  // Only those inside the photographed square get a pin; all of them are listed in text below the map.
+  worldSites(t).forEach((st) => {
+    if (Math.abs(st.x - cx) > half || Math.abs(st.z - cz) > half) return;
+    const d = el("span", "livemap-pin livemap-site livemap-site-" + st.kind);
+    d.style.left = pct(st.x, cx).toFixed(2) + "%"; d.style.top = pct(st.z, cz).toFixed(2) + "%";
+    d.append(el("i", "", ""), el("b", "", st.name));
+    wrap.append(d);
+  });
   const dots = Array.isArray(m.heroes) ? m.heroes.slice(0, 60) : [];
   dots.forEach((p) => {
     if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
@@ -2285,6 +2314,15 @@ function renderMap(t, pl) {
   if (!box) return;
   box.replaceChildren();
   try { renderLiveMap(box, pl || {}); } catch (e) { /* the old picture below still shows */ }
+  try {
+    const sites = worldSites((pl && pl.town) || pl || {});
+    const sec = el("div", "map-sites");
+    sec.append(el("h3", "room-h", "Outside the walls"));
+    const ul = el("ul", "map-sites-list");
+    sites.forEach((st) => { ul.append(el("li", "", st.name + " (" + st.x + ", " + st.z + ") - " + st.note)); });
+    sec.append(ul);
+    box.append(sec);
+  } catch (e) { /* never break the map */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;
   const lvl = t && t.level != null ? +t.level : NaN;
   const ti = mapTierIndex(lvl);

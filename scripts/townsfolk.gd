@@ -23,7 +23,7 @@ const UACP_SKIN := Color(246.0 / 255.0, 195.0 / 255.0, 159.0 / 255.0, 1.0)
 ## Per-role UACP bodies for the ROSTER walkers (town.gd asks body_for at spawn). Roles whose look IS their held
 ## gear (guard, fletcher) or their cast (chief, healer - UACP has no Spellcasting clip) stay KayKit until gear is
 ## remapped onto Fist.L/Fist.R. UACP_ON false puts every role back on its KayKit row in one line.
-const UACP_ON := true
+const UACP_ON := false   # Mr E 14 Dec: UACP bodies are flat-colour with blank faces; back to the textured KayKit bodies. true = undo
 const UACP_ROLE := {
 	"farmer": ["Worker_Male", "Worker_Female"],
 	"lumberjack": ["Viking_Male", "Viking_Female"],

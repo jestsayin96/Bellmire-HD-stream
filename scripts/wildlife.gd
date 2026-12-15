@@ -10,6 +10,7 @@ extends Node
 const UAA := "res://assets/animals/uaa/"
 const FARM := "res://assets/animals/"
 const CR := "res://assets/animals/cr/"
+const CP := "res://assets/animals/cp/"
 ## kind -> {file, scale, speed, run, hp, atk, hostile, tint, glow, aggro, roam, name, anim:{idle,walk,run,attack,death}, pay}
 const KINDS := {
     "wolf": {"file": CR + "Wolf.glb", "scale": 0.95, "speed": 2.3, "run": 5.4, "hp": 46.0, "hostile": true, "aggro": 15.0, "roam": 20.0,
@@ -44,6 +45,20 @@ const KINDS := {
         "tint": Color(0.80, 0.66, 0.50), "name": "stag", "anim": {"walk": "Walk", "run": "Gallop"}},
     "fox": {"file": UAA + "Fox.gltf", "scale": 0.17, "speed": 2.2, "run": 6.4, "hp": 18.0, "hostile": false, "flee": 10.0, "roam": 20.0,
         "tint": Color(1.0, 0.82, 0.62), "name": "fox", "anim": {"walk": "Walk", "run": "Gallop"}},
+    "eagle": {"file": CR + "Eagle.glb", "scale": 0.9, "speed": 1.2, "run": 7.5, "hp": 22.0, "hostile": false, "flee": 22.0, "roam": 30.0, "lift": 1.6,
+        "tex": [CR + "T_Eagle.png", CR + "T_Eagle_Bald.png"], "tint": Color(1, 1, 1), "name": "golden eagle", "note": "Takes to the air when a hero comes near.", "anim": {"walk": "Walk", "run": "Fly"}},
+    "goat": {"file": CR + "Goat.glb", "scale": 1.0, "speed": 1.6, "run": 6.4, "hp": 28.0, "hostile": false, "flee": 11.0, "roam": 20.0,
+        "tex": [CR + "T_Goat.png", CR + "T_Goat_Pied.png", CR + "T_Goat_White.png"], "tint": Color(1, 1, 1), "name": "mountain goat", "anim": {"walk": "Walk", "run": "Run"}},
+    "hen": {"file": CR + "Chicken.glb", "scale": 1.4, "speed": 1.2, "run": 4.6, "hp": 8.0, "hostile": false, "flee": 6.0, "roam": 12.0,
+        "tex": [CR + "T_Chicken.png", CR + "T_Chicken_Black.png", CR + "T_Chicken_White.png"], "tint": Color(1, 1, 1), "name": "hen", "anim": {"walk": "Walk", "run": "Run"}},
+    "turtle": {"file": CR + "Turtle.glb", "scale": 0.45, "speed": 0.7, "run": 1.6, "hp": 90.0, "hostile": false, "flee": 5.0, "roam": 10.0,
+        "tex": [CR + "T_Turtle.png"], "tint": Color(1, 1, 1), "name": "giant turtle", "note": "Slow, armoured, harmless.", "anim": {"walk": "Walk", "run": "Walk"}},
+    "cat": {"file": CP + "animal_cat.glb", "scale": 1.0, "speed": 1.3, "run": 5.6, "hp": 10.0, "hostile": false, "flee": 8.0, "roam": 14.0,
+        "tint": Color(1, 1, 1), "name": "wild cat", "anim": {"idle": "idle", "walk": "walk", "run": "run", "death": "death"}},
+    "kit": {"file": CP + "animal_fox.glb", "scale": 0.6, "speed": 1.5, "run": 5.8, "hp": 10.0, "hostile": false, "flee": 8.0, "roam": 14.0,
+        "tint": Color(1.0, 0.9, 0.78), "name": "fox kit", "anim": {"idle": "idle", "walk": "walk", "run": "run", "death": "death"}},
+    "owl": {"file": CP + "animal_owl.glb", "scale": 0.9, "speed": 1.0, "run": 4.6, "hp": 10.0, "hostile": false, "flee": 9.0, "roam": 14.0,
+        "tint": Color(1, 1, 1), "name": "owl", "anim": {"idle": "idle", "walk": "walk", "run": "walk", "death": "death"}},
     "unicorn": {"file": FARM + "Horse.glb", "scale": 0.24, "speed": 1.8, "run": 7.0, "hp": 60.0, "hostile": false, "flee": 16.0, "roam": 26.0,
         "tint": Color(1.6, 1.6, 1.8), "glow": Color(0.55, 0.5, 0.9), "name": "unicorn", "anim": {"walk": "Walk", "run": "Run"}},
     "spirit": {"file": UAA + "Stag.gltf", "scale": 0.44, "speed": 1.7, "run": 6.6, "hp": 60.0, "hostile": false, "flee": 16.0, "roam": 26.0,
@@ -61,6 +76,9 @@ const PLAN := [
     ["stag", "northwood", 2], ["stag", "eastwood", 1], ["stag", "greenwood", 1],
     ["fox", "greenwood", 2], ["fox", "northwood", 2], ["fox", "eastwood", 2], ["fox", "southwood", 2],
     ["unicorn", "greenwood", 1], ["spirit", "eastwood", 1],
+    ["eagle", "northwood", 1], ["eagle", "eastwood", 1], ["goat", "northwood", 3], ["goat", "eastwood", 2], ["hen", "greenwood", 3],
+    ["turtle", "swamp", 2], ["cat", "southwood", 1], ["cat", "greenwood", 1], ["kit", "greenwood", 2], ["kit", "southwood", 1],
+    ["owl", "greenwood", 1], ["owl", "northwood", 1], ["owl", "southwood", 1],
     ["frostbear", "northwood", 1], ["reindeer", "northwood", 3], ["reindeer", "eastwood", 2], ["starhart", "greenwood", 1],
 ]
 var town: Node3D
@@ -174,7 +192,7 @@ func _make(plan_i: int) -> void:
     _tint(n, d["tint"], d.get("glow", Color(0, 0, 0, 0)))
     var ap: AnimationPlayer = Rig.find(n)
     if ap:
-        Rig.play(ap, "Idle")
+        Rig.play(ap, String((d["anim"] as Dictionary).get("idle", "Idle")))
     n.set_meta("wild_kind", String(d["name"]))
     n.set_meta("wild_note", ("Hostile. " if bool(d["hostile"]) else "Shy. ") + String(d.get("note", "")))
     var ent := {"node": n, "ap": ap, "home": home, "roam": minf(float(d["roam"]), rad + 10.0), "goal": p, "speed": float(d["speed"]),
@@ -202,7 +220,7 @@ func _play(a: Dictionary, which: String) -> void:
         return
     a["pace"] = which
     var an: Dictionary = KINDS[a["kind"]]["anim"]
-    var clip := "Idle"
+    var clip := String(an.get("idle", "Idle"))
     if which == "walk":
         clip = String(an.get("walk", "Walk"))
     elif which == "run":
@@ -210,7 +228,7 @@ func _play(a: Dictionary, which: String) -> void:
     elif which == "attack":
         clip = String(an.get("attack", "Idle"))
     elif which == "death":
-        clip = "Death"
+        clip = String(an.get("death", "Death"))
     Rig.play(ap, clip)
 
 func _heroes() -> Array:
@@ -415,7 +433,7 @@ func _shy(a: Dictionary, n: Node3D, d: Dictionary, delta: float, heroes: Array, 
             _play(a, "run")
             var np := pos + to.normalized() * float(d["run"]) * delta
             if _walk_ok(np):
-                np.y = float(town.call("height_at", np.x, np.z))
+                np.y = float(town.call("height_at", np.x, np.z)) + float(d.get("lift", 0.0))
                 n.global_position = np
                 n.rotation.y = lerp_angle(n.rotation.y, atan2(to.x, to.z), clampf(delta * 8.0, 0.0, 1.0))
             return

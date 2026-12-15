@@ -3688,3 +3688,18 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 }
 /* M-02: long command argument lists (Commands tab) wrap instead of running off the screen */
 .cargs { white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+
+/* v93: world sites on the map (arena, ore, forest, bandit camps) */
+.livemap-site i{background:#7fb6e8}
+.livemap-site-arena i{background:#e86a4a}
+.livemap-site-ore i{background:#b9b9c8}
+.livemap-site-forest i{background:#5fae5a}
+.livemap-site-camp i{background:#2a2a2a;border-color:#e8b84a}
+.map-sites{margin:12px 0}
+.map-sites-list{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5}
+.livemap-site-range i{background:#e8d84a}
+.livemap-site-mire i{background:#7a6a9a}
+.livemap-site-shadow i{background:#8a2a8a}
+.livemap-site-dungeon i{background:#c0392b;border-color:#fff}
+.livemap-site-ruin i{background:#9a9a7a}
+.livemap-site-sawmill i{background:#c98f4a}

@@ -2244,6 +2244,34 @@ function mapTierIndex(level) {
 // square (t.map.bounds) with landmark pins and live hero dots. Numbers are clamped to the square and only ever
 // reach CSSOM left/top as percentages; every name goes through textContent. No picture on the site -> nothing shown.
 const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
+// v93: sites outside the walls. Page-owned constants (metres, x and z on the ground plane), never snapshot text.
+// The arena position is replaced by snapshot town.rally_arena while a rally is active.
+const WORLD_SITES = [
+  { kind: "arena", name: "The Arena", x: 88, z: -158, note: "walled ring outside the north side where a rally boss is fought" },
+  { kind: "ore", name: "The Ore Rocks", x: 245, z: -57, note: "the mine, with copper, iron, silver and gold rocks" },
+  { kind: "sawmill", name: "Sawmill", x: -200, z: 108, note: "on the river bank, door facing the town" },
+  { kind: "range", name: "Archery Range", x: 190, z: 19, note: "outside the east gate" },
+  { kind: "forest", name: "Greenwood", x: -242, z: 14, note: "woodcutters' wood, west of the town (a unicorn is said to live here)" },
+  { kind: "forest", name: "Northwood", x: -200, z: -224, note: "woodcutters' wood, north-west" },
+  { kind: "forest", name: "Eastwood", x: 245, z: -23, note: "woodcutters' wood, east (a spirit stag is said to walk here)" },
+  { kind: "forest", name: "South wood", x: 150, z: 235, note: "woodcutters' wood, far south" },
+  { kind: "camp", name: "Bandit camp 1", x: -271, z: -77, note: "far west; raids march from here" },
+  { kind: "camp", name: "Bandit camp 2", x: -226, z: -204, note: "far north-west; raids march from here" },
+  { kind: "camp", name: "Bandit camp 3", x: 246, z: -150, note: "north-east; raids march from here" },
+  { kind: "camp", name: "Bandit camp 4", x: 240, z: 175, note: "far south-east; raids march from here" },
+  { kind: "mire", name: "The Mire", x: -235, z: 205, note: "swamp with bog boars, bog brutes and will-o'-wisps" },
+  { kind: "shadow", name: "Shadow Guild quarter", x: 88, z: 196, note: "south across the river" },
+  { kind: "dungeon", name: "The Scar (dungeon)", x: 24, z: -285, note: "the dungeon mouth, on flat ground at the foot of the north wall" },
+  { kind: "ruin", name: "Old Footing ruin", x: -96, z: -198, note: "shadow hounds haunt it" }
+];
+function worldSites(t) {
+  const out = WORLD_SITES.map((s) => Object.assign({}, s));
+  const ar = t && t.rally_arena;
+  if (ar && typeof ar === "object" && Number.isFinite(+ar.x) && Number.isFinite(+ar.z)) {
+    const a = out.find((s) => s.kind === "arena"); if (a) { a.x = +ar.x; a.z = +ar.z; }
+  }
+  return out;
+}
 function renderLiveMap(box, t) {
   const m = t && t.map, b = m && m.bounds;
   if (!b || !Number.isFinite(+b.half) || +b.half <= 0) return;
@@ -2268,6 +2296,15 @@ function renderLiveMap(box, t) {
     d.append(el("i", "", ""), el("b", "", cleanName(String(p.label || "")).slice(0, 24)));
     wrap.append(d);
   });
+  // v93 (world rework E): page-owned markers for the sites outside the walls (coordinates from the game lane, 15 Dec).
+  // Only those inside the photographed square get a pin; all of them are listed in text below the map.
+  worldSites(t).forEach((st) => {
+    if (Math.abs(st.x - cx) > half || Math.abs(st.z - cz) > half) return;
+    const d = el("span", "livemap-pin livemap-site livemap-site-" + st.kind);
+    d.style.left = pct(st.x, cx).toFixed(2) + "%"; d.style.top = pct(st.z, cz).toFixed(2) + "%";
+    d.append(el("i", "", ""), el("b", "", st.name));
+    wrap.append(d);
+  });
   const dots = Array.isArray(m.heroes) ? m.heroes.slice(0, 60) : [];
   dots.forEach((p) => {
     if (!p || !Number.isFinite(+p.x) || !Number.isFinite(+p.z)) return;
@@ -2285,6 +2322,23 @@ function renderMap(t, pl) {
   if (!box) return;
   box.replaceChildren();
   try { renderLiveMap(box, pl || {}); } catch (e) { /* the old picture below still shows */ }
+  try {
+    const sites = worldSites((pl && pl.town) || pl || {});
+    const sec = el("div", "map-sites");
+    sec.append(el("h3", "room-h", "Outside the walls"));
+    const ul = el("ul", "map-sites-list");
+    sites.forEach((st) => { ul.append(el("li", "", st.name + " (" + st.x + ", " + st.z + ") - " + st.note)); });
+    sec.append(ul);
+    sec.append(el("h3", "room-h", "Wild animals outside the walls"));
+    const wl = el("ul", "map-sites-list");
+    [
+      "Hostile (they hunt heroes, and pay gold and xp when beaten): wolf packs and dire wolves and bears in the woods, bog boars and bog brutes in the Mire, shadow hounds at the Old Footing ruin.",
+      "Shy: deer, stags and foxes.",
+      "Strange: a unicorn in the Greenwood, a spirit stag in the Eastwood."
+    ].forEach((x) => wl.append(el("li", "", x)));
+    sec.append(wl);
+    box.append(sec);
+  } catch (e) { /* never break the map */ }
   const mt = LORE_FROZEN && LORE_FROZEN.hub_map_text;
   const lvl = t && t.level != null ? +t.level : NaN;
   const ti = mapTierIndex(lvl);
@@ -9370,7 +9424,9 @@ function finderOpen(r) {
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
     rallyRoot.append(top);
-    const town = typeof snapshot === "object" && snapshot && snapshot.town ? snapshot.town : {};
+    // v96: `snapshot` is not a global in this file (the last payload is latestSnap()), so this was always {} and the rally never showed.
+    const _rs = latestSnap();
+    const town = _rs && _rs.town ? _rs.town : {};
     const card = el("div", "rally-card");
     card.append(el("h3", "room-h", RALLY_TEXT.title || "Rally"));
     card.append(el("p", "note", RALLY_TEXT.intro || "When a great beast comes for the town, everyone stands together."));
@@ -9417,6 +9473,12 @@ function finderOpen(r) {
     // Participant count
     const rallied = town.rally_participants != null ? Number(town.rally_participants) : null; // H143: rally_count → rally_participants
     if (rallied != null) card.append(el("p", "rally-count", (RALLY_TEXT.rallied || "{n} standing in the rally").replace("{n}", String(rallied))));
+    // v92: arena rules (world rework A). rally_arena = {x, z} is optional in the snapshot; tolerate its absence.
+    card.append(el("p", "note rally-arena", RALLY_TEXT.arena_note || "Your hero walks out to the arena and must stand inside it to strike. The rally lasts 20 minutes or until the beast falls."));
+    { const ar = town.rally_arena;
+      if (ar && typeof ar === "object" && isFinite(Number(ar.x)) && isFinite(Number(ar.z))) {
+        card.append(el("p", "note rally-arena-at", (RALLY_TEXT.arena_at || "The arena stands at {x}, {z}.").replace("{x}", String(Math.round(Number(ar.x)))).replace("{z}", String(Math.round(Number(ar.z))))));
+      } }
     // Viewer's own status
     const h = myHeroRow();
     if (h) {
@@ -12462,6 +12524,7 @@ function finderOpen(r) {
   document.addEventListener("hub:snapshot", function() { try { paintFishing(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintReputation(); paintGoldSinks(); } catch (e) { /* never break the page */ } });      // FX-37/38
   document.addEventListener("hub:snapshot", function() { try { paintEvents(); } catch (e) { /* never break the page */ } });      // FX-26
+  document.addEventListener("hub:snapshot", function() { try { paintRally(); } catch (e) { /* never break the page */ } });      // v96: repaint the rally on every snapshot
   Promise.all([probeAuth(), finishLogin()]).then(() => { paint(); sync(); bridgeLogin(); });
   new MutationObserver(sync).observe($("room"), { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(sync).observe($("bank"), { attributes: true, attributeFilter: ["class"] });

@@ -3798,16 +3798,22 @@ func _watermill_at(x: float) -> Vector3:
     if road_dist(pos) < dep:
         return Vector3.ZERO
     var h: Node3D = (load(path) as PackedScene).instantiate()
-    h.position = Vector3(pos.x, 0.15, pos.z)
+    # Mr E 15 Dec: the Ford Mill still sat in the ground. Stand it on the highest bank under its footprint.
+    var mill_y := 0.15
+    var hw := _width_of("lm_watermill") * 0.5
+    for ix in range(-2, 3):
+        for iz in range(-2, 3):
+            mill_y = maxf(mill_y, height_at(pos.x + float(ix) * hw * 0.5, pos.z + float(iz) * dep * 0.25) - 0.08)
+    h.position = Vector3(pos.x, mill_y, pos.z)
     add_child(h)
     _solid_of(h)            # D12: the mill is solid ground for the navmesh
     _dress(h, "green")
     # stone plinth: the bank falls away under the back of the mill
-    _box(Vector3(_width_of("lm_watermill") + 0.6, 3.2, dep + 0.6), Vector3(pos.x, -1.45, pos.z), _stone())
+    _box(Vector3(_width_of("lm_watermill") + 0.6, mill_y + 3.05, dep + 0.6), Vector3(pos.x, (mill_y - 3.05) * 0.5, pos.z), _stone())
     # the wheel, axle along X, dipping into the water on the river side
     var wheel := Node3D.new()
     # wheel on the river side of the house, axle into the back wall
-    wheel.position = Vector3(pos.x, 0.5, pos.z - dep * 0.5 - 2.9)
+    wheel.position = Vector3(pos.x, 0.5 + (mill_y - 0.15), pos.z - dep * 0.5 - 2.9)
     ## wheel plane must hold the river's flow (along X): axle along Z
     wheel.rotation.y = PI * 0.5
     add_child(wheel)

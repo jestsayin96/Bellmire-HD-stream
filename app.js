@@ -7629,6 +7629,7 @@ function finderOpen(r) {
     { kind: "quest_accept",group: actGroup("Quests"), label: actLabel("quest_accept", "Accept a quest from the board"), args: [["quest", "Quest name"]] },
     { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },
     { kind: "bank_withdraw",group: actGroup("Bank"),  label: actLabel("bank_withdraw", "Withdraw gold"),   args: [["amount", "Amount"]] },
+    { kind: "starter_claim", group: actGroup("Hero"), label: "Claim the guild starter kit", args: [] },
     { kind: "room_rent",    group: actGroup("Inn"),   label: actLabel("room_rent", "Rent a room"),          args: [] },
     { kind: "room_store",   group: actGroup("Inn"),   label: actLabel("room_store", "Store an item"),       args: [["item", "Item name"]] },
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
@@ -7768,7 +7769,7 @@ function finderOpen(r) {
     try {
       const r = await rest("/hub_actions?select=id,kind,args,status,result,created_at&order=created_at.desc&limit=30");
       if (r.status === 404 || r.status === 400) { desk = "closed"; rows = []; }
-      else if (r.status === 401) { saveSession(null); }
+      else if (r.status === 401) { saveSession(null); try { say("Your sign-in timed out \u2014 sign in again to act.", true); } catch (e) {} }
       else if (!r.ok) { desk = "error"; }
       else { const j = await r.json(); rows = Array.isArray(j) ? j : []; desk = "open"; }
     } catch (e) { if (desk !== "closed") desk = "error"; }
@@ -9907,6 +9908,23 @@ function finderOpen(r) {
       bountyRoot.append(el("p", "", BOUNTY_TEXT.sign_in || "Sign in to read the bounties"));
       if (authOn === false) { bountyRoot.append(el("p", "note", "Sign-in is not switched on yet.")); return; }
       bountyRoot.append(el("p", "note quiet", "Use the Sign in with Twitch button at the top of the page. This page never sees your Twitch password."));
+      // FIX-READONLY: today's board is public information; signed-out viewers can read it.
+      try {
+        const _t = last && last.payload, _b = _t ? _t.bounty_board : null;
+        const _p = Array.isArray(_b) ? _b : ((_b && Array.isArray(_b.posted)) ? _b.posted : []);
+        if (_p.length) {
+          const _ul = el("ul", "room-list bounty-list");
+          _p.slice(0, 15).forEach(function (b) {
+            if (!b || typeof b !== "object") return;
+            const li = el("li", "room-row bounty-row");
+            li.append(el("b", "bounty-target", clean(String(b.name || b.target || "Bounty"), 40)));
+            if (b.gold != null || b.reward != null) li.append(el("span", "bounty-reward", " " + clean(String(b.reward != null ? b.reward : b.gold), 20) + " gold"));
+            if (b.desc) li.append(el("span", "bounty-desc note", " " + clean(String(b.desc), 90)));
+            _ul.append(li);
+          });
+          bountyRoot.append(el("h4", "room-h", "Today's board"), _ul);
+        }
+      } catch (e) { /* read-only extra: never break the page */ }
       return;
     }
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
@@ -10874,6 +10892,7 @@ function finderOpen(r) {
     }
     var top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
     shadowRoot.append(top);
+    shadowRoot.append(el("p", "note quiet", "How to join: the Hall only opens to shady hands. Your morality has to drift low enough (see the Name tab), then type !shadow join in chat."));   // FIX-HINT
     var h = myHeroRow();
     var card = el("div", "shadow-card hub-card");
     card.append(el("h3", "room-h", SHADOW_TEXT.title || "The Shadow Hall"));
@@ -11598,6 +11617,8 @@ function finderOpen(r) {
     } else {
       kitSection.append(el("p", "note", STARTER_TEXT.kit_none || "No kit has been handed to you yet."));
     }
+    // FIX-KIT: one claim, tops up only (the game says if it was already claimed)
+    kitSection.append(actBtn("Claim my guild starter kit", "starter-claim primary", "starter_claim", {}));
 
     // Kit items list (weapon, armour, gold, potions, oil from hero sheet)
     var kitList = el("ul", "room-list starter-items");

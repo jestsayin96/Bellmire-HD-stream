@@ -6461,6 +6461,7 @@ function railPick(idx) {
   setActiveTab("watch");
   try { renderStage(); } catch (e) {}
   const st = $("stageScroll"); if (st) st.scrollTop = 0;
+  try { if (window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0, 0); } catch (e) {}   // phone layout: the page itself scrolls
 }
 // ---- the stage: what the rail selected, with an info row beneath it the way Twitch puts the
 // title, the streamer and the tags under the player. Reuses the sheet and band card the page

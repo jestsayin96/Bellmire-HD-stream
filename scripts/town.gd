@@ -2677,6 +2677,8 @@ func _dress_square() -> void:
         var made_stall := _spawn(PROPS, stall, sp, face)
         _props_made += int(made_stall)
         _stall_nodes.append(get_child(get_child_count() - 1) if made_stall else null)
+        if made_stall:
+            _stock_stall(_stall_nodes[_stall_nodes.size() - 1], i)
         _stalls.append([sp, face])
         _objs.append([sp, 2.6])
         var goods := ["Barrel_Apples", "FarmCrate_Apple", "FarmCrate_Carrot", "Crate_Wooden", "Barrel"]
@@ -6619,6 +6621,48 @@ func _on_top(nm: String, table: Node3D, dx: float, dz: float, yaw: float = 0.0) 
     add_child(n)
     _props_made += 1
 
+## Mr E 14 Dec: the cart stalls had no merchandise. Counter height = the highest wide, flat
+## piece of the stall that sits well under its awning/posts (fallback: a metre up).
+func _counter_y(n: Node3D) -> float:
+    var gy := float(height_at(n.global_position.x, n.global_position.z))
+    var top := _top(n)
+    var best := -1e9
+    var st: Array = [n]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is MeshInstance3D:
+            var mi: MeshInstance3D = c
+            var ab: AABB = mi.global_transform * mi.get_aabb()
+            if ab.size.y < 0.45 and maxf(ab.size.x, ab.size.z) > 0.9 and ab.end.y > gy + 0.5 and ab.end.y < gy + (top - gy) * 0.7:
+                best = maxf(best, ab.end.y)
+        for g in c.get_children():
+            st.append(g)
+    return best if best > -1e8 else gy + 1.0
+
+const STALL_GOODS := ["FarmCrate_Apple", "FarmCrate_Carrot", "Bag", "Potion_1", "Potion_2", "SmallBottles_1", "Bucket_Wooden_1", "Mug"]
+
+func _stock_stall(n: Node3D, seed_v: int) -> void:
+    if n == null or not is_instance_valid(n):
+        return
+    var r := RandomNumberGenerator.new()
+    r.seed = 7000 + seed_v
+    var cy := _counter_y(n)
+    var b := n.global_transform.basis
+    for i in range(3):
+        var nm: String = STALL_GOODS[r.randi() % STALL_GOODS.size()]
+        var path := PROPS + nm + ".gltf"
+        if not ResourceLoader.exists(path):
+            continue
+        if not _scene.has(path):
+            _scene[path] = load(path)
+        var g: Node3D = _scene[path].instantiate()
+        g.scale = Vector3.ONE * PROP_SCALE * 0.85
+        var p := n.global_position + b.x.normalized() * (float(i - 1) * 0.85)
+        g.position = Vector3(p.x, cy - 0.02, p.z)
+        g.rotation.y = n.rotation.y + r.randf_range(-0.4, 0.4)
+        add_child(g)
+        _props_made += 1
+
 func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:
     var l := OmniLight3D.new()
     l.light_color = col
@@ -6952,7 +6996,7 @@ func _dress_shops() -> void:
                 _yard("Vase_2", y, side, f, 2.8, 1.8)
                 _yard("Pot_1", y, side, f, 3.0, -2.8)
             "store":
-                _yard("Stall_Cart_Empty", y, side, f, 0.0, 0.6)
+                _stock_stall(_yard("Stall_Cart_Empty", y, side, f, 0.0, 0.6), 99)
                 _yard("Barrel_Apples", y, side, f, -2.6, -2.4)
                 _yard("FarmCrate_Apple", y, side, f, -1.0, -3.0)
                 _yard("FarmCrate_Carrot", y, side, f, 0.6, -3.1, 0.2)

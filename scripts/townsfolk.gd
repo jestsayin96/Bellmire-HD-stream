@@ -2321,6 +2321,17 @@ func _soft_separation_pass() -> void:
 				_wait = randf_range(2.0, 5.0)
 				_best_d = INF
 				_prog_t = 0.0
+				# Mr E 14 Dec: the same few bodies were boxed into a pocket between stalls/props and stood
+				# there forever. Step out to the nearest free walkable spot 4-10 m off.
+				if role != "hero" and town != null and town.has_method("keep_walkable"):
+					for _try in range(10):
+						var _a := randf() * TAU
+						var _cand: Vector3 = my_pos + Vector3(cos(_a), 0.0, sin(_a)) * randf_range(4.0, 10.0)
+						var _w: Vector3 = town.call("keep_walkable", _cand)
+						if _w.distance_to(_cand) < 0.5 and _w.distance_to(my_pos) > 2.0:
+							global_position = Vector3(_w.x, float(town.call("height_at", _w.x, _w.z)), _w.z)
+							my_pos = global_position
+							break
 			if _SEP_PUSHES_BLOCKED <= 5 or _SEP_PUSHES_BLOCKED % 200 == 0:
 				print("[COLLISION-BLOCKED] ", name, " sep=soft reason=keep_walkable total=", _SEP_PUSHES_BLOCKED, " this_body=", _blk_n)
 			continue

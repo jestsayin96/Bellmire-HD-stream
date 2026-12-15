@@ -7689,7 +7689,7 @@ function finderOpen(r) {
     { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },
     { kind: "bank_withdraw",group: actGroup("Bank"),  label: actLabel("bank_withdraw", "Withdraw gold"),   args: [["amount", "Amount"]] },
     { kind: "starter_claim", group: actGroup("Hero"), label: "Claim the guild starter kit", args: [] },
-    { kind: "room_rent",    group: actGroup("Inn"),   label: actLabel("room_rent", "Rent a room"),          args: [] },
+    { kind: "room_rent",    group: actGroup("Inn"),   label: actLabel("room_rent", "Rent a room"),          args: [["tier", "Room (bunk, room, suite or loft)"]] },
     { kind: "room_store",   group: actGroup("Inn"),   label: actLabel("room_store", "Store an item"),       args: [["item", "Item name"]] },
     { kind: "room_take",    group: actGroup("Inn"),   label: actLabel("room_take", "Take from chest"),      args: [["item", "Item name"]] },
     { kind: "room_upgrade", group: actGroup("Inn"),   label: actLabel("room_upgrade", "Upgrade your room"), args: [], confirm: true },
@@ -8668,6 +8668,7 @@ function finderOpen(r) {
   // innerHTML, URL, src, href, selector or style. INN_TEXT from hub_inn_text (C-340).
   // Actions: room_rent, room_store, room_take, room_upgrade (all CHECK-constrained).
   let innNode = null, innOpen = true;
+  let moreOpen = false;
   function innSection(h) {
     // Returns a DOM node for the inn section to be appended inside paintBody().
     const wrap = el("div", "inn-wrap");
@@ -9003,7 +9004,8 @@ function finderOpen(r) {
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     // FIX-ROOMTRIM: My Room is the room. Everything else it used to carry sits in one folded "More" block.
-    const more = el("details", "room-more");
+    const more = el("details", "room-more"); more.open = moreOpen;
+    more.addEventListener("toggle", () => { moreOpen = more.open; });
     more.append(el("summary", "", "More: other requests, party, quests, gear, recent"));
     if (desk !== "closed") { if (!formNode) formNode = actionForm(); else formNode.refreshItems(); more.append(formNode); }
     if (!partyNode) partyNode = partyPanel();

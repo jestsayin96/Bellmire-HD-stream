@@ -2246,30 +2246,83 @@ function mapTierIndex(level) {
 const MAP_LIVE_SRC = "icons/map/map_live.png";      // page-owned constant
 // v97: wild animals (world v3 / asset packs). Page-owned text; nothing from the snapshot reaches markup.
 const WILDLIFE = [
-  { kind: "hostile", name: "Wolf", home: "the woods", line: "Hunts in packs and goes for deer, foxes and any hero it can reach." },
-  { kind: "hostile", name: "Warg", home: "the woods", line: "A larger, meaner wolf that leads the packs." },
+  { kind: "hostile", name: "Wolf", home: "the woods", line: "Hunts in packs and goes for deer, foxes and any hero it can reach. Rests a while after a kill." },
+  { kind: "hostile", name: "Warg", home: "the woods", line: "A larger, meaner wolf that leads the packs. It does not run from a hero." },
   { kind: "hostile", name: "Bear", home: "the woods", line: "Slow to anger and very hard to stop once it is." },
   { kind: "hostile", name: "Ghoul wolf", home: "the Old Footing ruin", line: "A dead-eyed wolf that haunts the ruin; the shadow hounds." },
   { kind: "hostile", name: "Giant spider", home: "the Mire", line: "Waits in the swamp for anything that wades in." },
   { kind: "hostile", name: "Woolly rhino", home: "the Eastwood", line: "Charges what it does not like, which is most things." },
-  { kind: "hostile", name: "Woolly mammoth", home: "the Northwood", line: "A walking hill. Leave it alone." },
+  { kind: "hostile", name: "Woolly mammoth", home: "the Northwood", line: "A walking hill in the Northwood. Leave it alone." },
   { kind: "hostile", name: "Frost bear", home: "the Northwood", line: "A white bear from the cold north, quicker than it looks." },
   { kind: "shy", name: "Deer", home: "the woods and the Old Footing", line: "Runs from everything. Wolves hunt it." },
-  { kind: "shy", name: "Reindeer", home: "the Northwood", line: "Keeps to the snow edge of the wood." },
+  { kind: "shy", name: "Reindeer", home: "the Northwood", line: "Keeps to the snow edge of the Northwood. Runs from hunters and wolves." },
   { kind: "shy", name: "Fox", home: "the woods", line: "Quick and quiet. Gone before you see it." },
-  { kind: "strange", name: "Starhart", home: "the Greenwood", line: "A rare pale stag that glows faintly at dusk." },
-  { kind: "strange", name: "Unicorn", home: "the Greenwood", line: "Said to drink at the Greenwood pools." },
-  { kind: "strange", name: "Spirit stag", home: "the Eastwood", line: "Seen at dawn, never caught." }
+  { kind: "strange", name: "Starhart", home: "the Greenwood", line: "A rare pale stag that glows faintly at dusk. It cannot be hunted." },
+  { kind: "strange", name: "Unicorn", home: "the Greenwood", line: "Said to drink at the Greenwood pools. It cannot be hunted." },
+  { kind: "passive", name: "Golden eagle", home: "the mountain", line: "Circles the heights. Not huntable, never attacks." },
+  { kind: "passive", name: "Mountain goat", home: "the mountain", line: "Climbs the high rock. Harmless." },
+  { kind: "passive", name: "Owl", home: "the woods at night", line: "Not huntable, never attacks." },
+  { kind: "passive", name: "Fox kit", home: "the woods", line: "Tumbles about near the dens. Shy and harmless." },
+  { kind: "passive", name: "Hen", home: "the steadings and town yards", line: "Scratches about. Harmless." },
+  { kind: "passive", name: "Cat", home: "the town", line: "Keeps the granaries. Answers to no one." },
+  { kind: "passive", name: "Giant turtle", home: "the river shallows", line: "Slow, peaceful and very old." },
+  { kind: "passive", name: "Crab", home: "the river shore", line: "Scuttles along the bank. Scenery." },
+  { kind: "passive", name: "Clownfish", home: "the river", line: "Flashes orange in the shallows. Scenery." },
+  { kind: "passive", name: "Sea turtle", home: "the river mouth", line: "Drifts where the water runs wide. Scenery." },
+  { kind: "passive", name: "Shark", home: "the river mouth", line: "Scenery only. It never attacks anyone." },
+  { kind: "strange", name: "Spirit stag", home: "the Eastwood", line: "Seen at dawn, never caught. It cannot be hunted." }
 ];
-function renderWildlife(box) {
+// v98: the tier 4/5 weapon looks (Mr E's Blender models). Names of items are unchanged; this lists the looks.
+const WEAPON_LOOKS = [
+  ["Moon Staff", "staff, dragontooth", "A pale crescent on a long shaft."],
+  ["Golden Staff", "staff, scarforged", "Gilt from foot to crown."],
+  ["Sun Staff", "quarterstaff and wand, dragontooth", "A bright disc set on a straight rod."],
+  ["Orb Staff", "quarterstaff and wand, scarforged", "A glass orb caught in a gold claw."],
+  ["Long Sword", "sword, dragontooth", "A straight blade with a long reach."],
+  ["Great Sword", "greatsword, dragontooth", "Broad, heavy and two-handed."],
+  ["Push Dagger", "dagger, dragontooth", "A short blade set across the fist."],
+  ["Glaive", "spear, dragontooth", "A long cutting blade on a pole."],
+  ["Black-and-Gold Axe", "axe, dragontooth", "Dark iron banded in gold."],
+  ["Great Axe", "greataxe, dragontooth", "A wide double-handed head."],
+  ["Jeweled Warhammer", "mace, dragontooth", "A set stone in a heavy head."],
+  ["Warhammer", "sceptre, dragontooth", "Plain, square and made to break things."]
+];
+function renderWeaponLooks() {
+  const box = $("weaponLooks");
+  if (!box || box.firstChild) return;
+  box.append(el("h3", "room-h", "New weapon looks"));
+  box.append(el("p", "note", "Dragontooth and scarforged weapons now show these shapes in the world. The item names in your satchel do not change."));
+  const ul = el("ul", "map-sites-list");
+  WEAPON_LOOKS.forEach((w) => ul.append(el("li", null, w[0] + " (" + w[1] + "): " + w[2])));
+  box.append(ul);
+  box.append(el("h3", "room-h", "Resource names"));
+  box.append(el("p", "note", RESOURCE_NAMES.join(", ") + "."));
+}
+document.addEventListener("DOMContentLoaded", function() { try { renderWeaponLooks(); } catch (e) {} });
+if (document.readyState !== "loading") { try { renderWeaponLooks(); } catch (e) {} }
+const DUNGEON_MONSTERS = [
+  ["Centipede", "upper floors", "A fast, many-legged biter."],
+  ["Ooze", "middle floors", "A slow green mass that swallows what it touches."],
+  ["Giant leech", "wet floors", "Clings and drains."],
+  ["Hydra", "deeper flooded floors", "Several heads, and it grows back what is cut."],
+  ["Broodmother", "deeper floors", "A great spider that fills the floor with spiderlings."]
+];
+const RESOURCE_NAMES = ["Copper bars", "Iron bars", "Iron nuggets", "Silver nuggets", "Gold nuggets", "Stone chunks", "Wood logs", "Wood planks", "Pallets"];
+function renderWildlife(box, withMonsters) {
   if (!box) return;
   const sec = el("div", "wildlife");
   sec.append(el("h3", "room-h", "Wild animals outside the walls"));
-  sec.append(el("p", "note", "Hostile ones hunt heroes and pay gold and xp when beaten. Shy ones run. Strange ones are rare."));
+  sec.append(el("p", "note", "Hostile ones hunt heroes and pay gold and xp when beaten. Shy ones run. Harmless ones are scenery. Strange ones are rare."));
   const ul = el("ul", "map-sites-list");
-  const label = { hostile: "Hostile", shy: "Shy", strange: "Strange" };
+  const label = { hostile: "Hostile", shy: "Shy", strange: "Strange", passive: "Harmless" };
   WILDLIFE.forEach((w) => { ul.append(el("li", "wild-" + w.kind, label[w.kind] + " - " + w.name + " (" + w.home + "): " + w.line)); });
   sec.append(ul);
+  if (withMonsters) {
+    sec.append(el("h3", "room-h", "New in the scar"));
+    const ml = el("ul", "map-sites-list");
+    DUNGEON_MONSTERS.forEach((m) => ml.append(el("li", "wild-hostile", m[0] + " (" + m[1] + "): " + m[2])));
+    sec.append(ml);
+  }
   box.append(sec);
 }
 // v93: sites outside the walls. Page-owned constants (metres, x and z on the ground plane), never snapshot text.
@@ -4825,7 +4878,7 @@ function renderBestiary(p) {
     try { const bc = o.b.kind === "deep" ? deepBeastCard(o.b, p, rows, statOf(o.b.mb)) : beastCard(o.b, rows, statOf(o.b.key)); bc.dataset.bi = String(beasts.indexOf(o.b)); grid.append(bc); } catch (e) { /* one bad entry never blanks the book */ }
   }
   box.append(grid);
-  try { renderWildlife(box); } catch (e) { /* wildlife list is optional */ }
+  try { renderWildlife(box, true); } catch (e) { /* wildlife list is optional */ }
 }
 let lastBeastPayload = null;
 

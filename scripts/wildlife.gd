@@ -50,6 +50,7 @@ const KINDS := {
         "tint": Color(0.5, 0.8, 1.6), "glow": Color(0.2, 0.55, 1.0), "name": "spirit stag", "anim": {"walk": "Walk", "run": "Gallop"}},
 }
 ## [kind, biome, count]
+const LOD_FAR := 85.0              # metres from the camera past which an animal is not drawn or animated
 const PLAN := [
     ["wolf", "greenwood", 4], ["wolf", "northwood", 4], ["wolf", "eastwood", 3], ["wolf", "southwood", 2],
     ["dire", "greenwood", 1], ["dire", "northwood", 1], ["dire", "eastwood", 1],
@@ -252,11 +253,22 @@ func _process(delta: float) -> void:
     var look := _tick <= 0.0
     if look:
         _tick = 0.45
+    var cam: Camera3D = get_viewport().get_camera_3d() if look else null
     for a in animals.duplicate():
         var n: Node3D = a["node"]
         if not is_instance_valid(n):
             animals.erase(a)
             continue
+        # Dec 15 perf: 68 skinned animals cost ~10+ ms of script time. An animal far from the camera is
+        # hidden and its animation switched off (it still walks and hunts - only the drawing stops).
+        if cam != null and a["state"] != "dead":
+            var far := cam.global_position.distance_to(n.global_position) > LOD_FAR
+            if far != bool(a.get("far", false)):
+                a["far"] = far
+                n.visible = not far
+                var lap = Rig.find(n)
+                if lap != null:
+                    (lap as AnimationPlayer).active = not far
         var d: Dictionary = KINDS[a["kind"]]
         if a["state"] == "dead":
             a["wait"] = float(a["wait"]) - delta

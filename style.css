@@ -3677,3 +3677,14 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
   html:not(.overlay):not(.watch) .stage-scroll table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   html:not(.overlay):not(.watch) .stage-scroll pre, html:not(.overlay):not(.watch) .stage-scroll code { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+/* M-01 (mobile redo): on a phone the top bar's first column would not shrink and pushed the "Guild chat" button off the
+   right edge, so the chat looked gone. The title now shrinks, the finder drops to its own row, and the watch buttons wrap. */
+@media (max-width: 900px) {
+  html:not(.overlay):not(.watch) .topbar { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+  html:not(.overlay):not(.watch) .topbar .hero { min-width: 0; }
+  html:not(.overlay):not(.watch) .topbar .finder { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  html:not(.overlay):not(.watch) .topbar .watchbar { flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+}
+/* M-02: long command argument lists (Commands tab) wrap instead of running off the screen */
+.cargs { white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }

@@ -3931,6 +3931,7 @@ function openGuildChat() {
     return;
   }
   chatConnect();
+  try { const _nb = $("chatNarrowBtn"); if (_nb) _nb.textContent = "Guild chat \u2022 on"; } catch (e) {}   // M-01: a phone shows the chat is running
 }
 (function () {
   const btn = $("chatLoad"); if (btn) btn.addEventListener("click", openGuildChat);
@@ -4120,7 +4121,11 @@ function highlightMyHero(login) {
   const btn = $("signinBtn");
   // FIX-SIGNIN: one button. Supabase Twitch sign-in (hero actions) now also asks for the chat scopes, so one
   // approval does both. The old device-code flow stays as the fallback if the one-step sign-in is not available.
-  if (btn) btn.addEventListener("click", () => { if (typeof window.__bellmireLogin === "function") window.__bellmireLogin(); else twitchSignIn(); });
+  if (btn) btn.addEventListener("click", () => {
+    // M-01: already signed in with a chat token -> just open the chat (on a phone, the full-screen chat); no second redirect
+    if (twToken && twLogin) { if (!chatOpened) openGuildChat(); if (NARROW && NARROW.matches && typeof chatNarrowOpen === "function") chatNarrowOpen(true); return; }
+    if (typeof window.__bellmireLogin === "function") window.__bellmireLogin(); else twitchSignIn();
+  });
 })();
 
 // ============================================================ LORE (H12)
@@ -7770,6 +7775,8 @@ function finderOpen(r) {
       const v = b64u(crypto.getRandomValues(new Uint8Array(48)));
       const ch = b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v)));
       try { sessionStorage.setItem(VKEY, v); } catch (e) { say("This browser will not let the page remember a sign-in step (private window?). Try a normal window.", true); return; }
+      // M-01: sign-in is a full-page redirect, so the chat column resets. Remember it was open so it comes back.
+      try { const _a = $("app"); sessionStorage.setItem("bellmire.chatwas", (chatOpened || (_a && _a.getAttribute("data-chatopen") === "1")) ? "1" : ""); } catch (e) {}
       const back = location.origin + location.pathname;
       location.assign(AUTH + "/authorize?provider=twitch&flow_type=pkce&code_challenge=" + ch + "&code_challenge_method=s256&scopes=" + encodeURIComponent("chat:read chat:edit") + "&redirect_to=" + encodeURIComponent(back));
     } catch (e) { say("Could not start sign-in in this browser.", true); }
@@ -7789,7 +7796,9 @@ function finderOpen(r) {
       // FIX-SIGNIN: the same Twitch sign-in opens guild chat. The Twitch token stays in memory only (adopt() never saves it).
       if (_j && typeof _j.provider_token === "string" && _j.provider_token) {
         twToken = _j.provider_token;
-        try { spotlightMe(); } catch (e) {}
+        let _was = ""; try { _was = sessionStorage.getItem("bellmire.chatwas") || ""; sessionStorage.removeItem("bellmire.chatwas"); } catch (e) {}
+        // M-01: spotlightMe finds the login, THEN chat opens with their own voice (it used to wait for a click that a phone cannot reach)
+        try { Promise.resolve(spotlightMe()).then(() => { try { if (!chatOpened) openGuildChat(); else chatConnect(); if (_was && typeof chatNarrowOpen === "function") chatNarrowOpen(true); } catch (e) {} }); } catch (e) {}
       }
     }
     catch (e) { say("Sign-in did not finish (" + clean(e.message, 60) + "). Press the button to try again.", true); }
@@ -12438,7 +12447,7 @@ function finderOpen(r) {
   // "Cannot access 'dailyRoot' before initialization" in paintDaily.
   // All panel const <x>Root declarations are above this point now.
   session = loadSession();
-  try { const _b = $("signinBtn"); if (_b && session) _b.textContent = "Signed in - click once to turn guild chat on"; } catch (e) {}
+  try { const _b = $("signinBtn"); if (_b && session) _b.textContent = "Signed in - tap once to turn guild chat on"; } catch (e) {}
   paint();
   document.addEventListener("hub:snapshot", function() { try { paintDropbag(); } catch (e) { /* never break the page */ } });
   document.addEventListener("hub:snapshot", function() { try { paintErrand(); } catch (e) { /* never break the page */ } });

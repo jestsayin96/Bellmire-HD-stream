@@ -66,7 +66,9 @@ func _act(uid: String) -> void:
 			ek.accept(uid, String(job.get("id", "")))
 	# 3) delve: join the party's muster, or go alone
 	if randf() < DELVE_CHANCE and town.has_method("solo_refusal") and String(town.call("solo_refusal", uid)) == "":
-		if r.party_of(uid) != "" and town.has_method("_on_delve"):
+		# Mr E 15 Dec: "nobody parties up on their own, everybody goes diving by themselves". Quiet heroes now walk to
+		# the muster (where the delve starts together) 85% of the time; only the odd loner goes down alone.
+		if (r.party_of(uid) != "" or randf() < 0.85) and town.has_method("_on_delve"):
 			town.call("_on_delve", uid)
 		elif town.has_method("_on_solo"):
 			town.call("_on_solo", uid)

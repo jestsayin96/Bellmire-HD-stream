@@ -120,6 +120,7 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         return null
     m.scale = Vector3.ONE * scale
     m.rotation_degrees = held_rot(path)
+    m.position = held_pos(path, scale)
     att.add_child(m)
     if path.begins_with(CUS) and path.get_file().contains("Staff"):
         ## roll the crescent / sun / orb head 45 deg about the shaft so it reads from the front AND the side camera
@@ -254,7 +255,22 @@ static func kind_path(kind: String, tier: int) -> String:
 ## A staff wants its shaft UP. MEASURED, not guessed (tools/_s19_hand.gd AXIS lines, posed idle): the
 ## slot's +Y is world-forward and its +X is world-DOWN (-0.99), so +90 about Z turns the mesh's +Y onto
 ## the slot's -X = world UP. (A first guess, -90 about X, laid it sideways across the body.)
+## Mr E 15 Dec: "holding a lantern like a piece of bread", "drinking but not from the handle". Both meshes are built
+## origin-at-the-middle/base, so held plain they lay along the forearm gripped by the wrong place. Stand them upright
+## (the same +90 about Z the staff uses) and slide the mesh so the HANDLE sits in the fist: the lantern hangs from its
+## top ring, the mug (handle on mesh +X, x 0.2..0.34) is gripped by its handle with the cup out in front.
+static func held_pos(path: String, scale: float) -> Vector3:
+    var f := path.get_file()
+    if f == "lantern.gltf":
+        return Vector3(0.9 * scale, 0, 0)
+    if f.begins_with("mug_"):
+        return Vector3(0, -0.27 * scale, 0)
+    return Vector3.ZERO
+
 static func held_rot(path: String) -> Vector3:
+    var hf := path.get_file()
+    if hf == "lantern.gltf" or hf.begins_with("mug_"):
+        return Vector3(0, 0, 90)
     if path.begins_with(DUN + "staff_"):
         return Vector3(0, 0, 90)
     ## Mr E's Blender models: Y-long like the _Golden set. Staffs stand the shaft UP (same +90 about Z as the pack staff);

@@ -28872,19 +28872,19 @@
         "The Eastwood is quiet. Woodcutters say a pale stag walks it at dawn, and none of them has hit it."
       ],
       "greenwood": [
-        "The Greenwood is the town's own timber. Sawyers fell it by the cartload and say a unicorn drinks at its pools."
+        "The Greenwood is the town's own timber, far out to the west. Sawyers fell it by the cartload and say a unicorn drinks at its pools."
       ],
       "camp1": [
-        "The western camp is the farthest, past the Greenwood. Its banner is black and its fire never goes out."
+        "The first camp sits in the far west corner of the valley. Its banner is black and its fire never goes out."
       ],
       "camp2": [
-        "The north-western camp hides among the Northwood trees. Raiders from here come down the old road."
+        "The second camp hides in the far north-west corner, beyond the Northwood. Raiders from here come down the old road."
       ],
       "camp3": [
-        "The north-eastern camp sits on high ground. Its lookouts see the town's lanterns."
+        "The third camp sits in the north-east corner on high ground. Its lookouts see the town's lanterns."
       ],
       "camp4": [
-        "The south-eastern camp lies beyond Bramble End. Travellers on the south road avoid it."
+        "The fourth camp lies in the far south-east corner, well beyond Bramble End. Travellers on the south road avoid it."
       ],
       "shadow_quarter": [
         "The Shadow Guild keeps to the south bank, across the river and out of the watch's sight."
@@ -28896,7 +28896,7 @@
         "The Ore Rocks lie east of the walls, by the mine: copper, iron, silver and gold, for those who will swing."
       ],
       "range": [
-        "The archery range stands outside the east gate. Mind the targets, and mind the archers."
+        "The archery range stands inside the west wall, with its targets to the north. Mind the targets, and mind the archers."
       ],
       "tavern_yard": [
         "The tavern yard is where the Inn spills out at night: benches, a fire, and every story in Bellmire told twice."
@@ -29040,7 +29040,7 @@
         "The Logistics Hub is the merchants' yard outside the walls. Wagons unload there so they no longer crowd the square."
       ],
       "gaol": [
-        "The Gaol is a stone building where the guards lock up evildoers. It is no longer a single cell."
+        "The Gaol is a stone building against the east wall. It has a guard room and three barred cells, and the guards lock up evildoers there."
       ],
       "watermill": [
         "The watermill stands outside the walls, on the river."

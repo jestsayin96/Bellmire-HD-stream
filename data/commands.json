@@ -2116,7 +2116,7 @@
         ]
       },
       "whatcells": {
-        "reply": "The cells are beside the barracks. The guards cage whoever they catch, Harbinger the Third included, for a couple of days. He tends to break out.",
+        "reply": "The Gaol is one stone building against the east wall of the town, with three barred cells at the back and a guard room by the door. The guards lock up whoever they catch there, Harbinger the Third included, for a couple of days. He tends to break out. Hub > Live > Map shows it.",
         "phrases": [
           "what+are+the+cells",
           "what+is+the+jail",
@@ -2124,7 +2124,12 @@
           "where+is+the+cells",
           "where+do+prisoners+go",
           "what+are+the+cages",
-          "where+is+harbinger+jailed"
+          "where+is+harbinger+jailed",
+          "what+is+the+gaol",
+          "where+is+the+gaol",
+          "where+do+evildoers+go",
+          "what+is+a+gaol",
+          "gaol"
         ]
       },
       "whatfrostbear": {
@@ -2351,7 +2356,7 @@
         ]
       },
       "wherebandits": {
-        "reply": "Four bandit camps sit out in the valley: far west, far north-west, north-east and far south-east. Raids march from them. Hub > Live > Map shows all four, and the board may post a bounty to clear one.",
+        "reply": "Four bandit camps sit in the outer corners of the valley: far west, far north-west, north-east and far south-east. None is near a house or farm. Raids march from them. Hub > Live > Map shows all four, and the board may post a bounty to clear one.",
         "phrases": [
           "where+are+the+bandits",
           "where+are+bandits",
@@ -2378,7 +2383,7 @@
         ]
       },
       "whereforest": {
-        "reply": "Woodcutters work the Greenwood (west), Northwood (north-west) and Eastwood (east), with a south wood far down. The Ashwood steading lies south across the river. Hub > Live > Map shows each wood; hub > Work > Jobs lists lumber jobs.",
+        "reply": "Woodcutters work the Greenwood (far west), Northwood (far north-west), Eastwood (far east) and Southwood (far south), all well away from the walls. The sawmill stands outside the walls on the river. Hub > Live > Map shows each wood; hub > Work > Jobs lists lumber jobs.",
         "phrases": [
           "where+is+the+forest",
           "where+is+forest",
@@ -2682,7 +2687,7 @@
         ]
       },
       "whererange": {
-        "reply": "The archery range is outside the east gate of the town. The guild corner beside it has weapon racks along the wall. Hub > Live > Map shows the range.",
+        "reply": "The archery range is inside the town walls, in the west strip, with the firing line facing north. The guild corner beside it has weapon racks along the wall. Hub > Live > Map shows the range.",
         "phrases": [
           "where+is+the+range",
           "where+is+the+archery",

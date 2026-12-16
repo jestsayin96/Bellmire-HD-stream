@@ -204,8 +204,18 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
             want = "Running_B"
     else:
         want = "Walking_A"
+    # Mr E 16 Dec: a change of gait has to hold before it is taken (setting off is immediate)
+    if want != g and g != "stand":
+        var held := float(ap.get_meta("rig_want_t", 0.0)) + delta if String(ap.get_meta("rig_want", "")) == want else delta
+        ap.set_meta("rig_want", want)
+        ap.set_meta("rig_want_t", held)
+        if held < (0.25 if want == "stand" else 0.5):
+            want = g
+    else:
+        ap.set_meta("rig_want", "")
     var clip := idle_of(ap) if want == "stand" else want
     if want != g:
+        ap.set_meta("rig_want", "")
         ap.set_meta("rig_gait", want)
         gait_swaps += 1
     # a one-shot (a swing, a cast) plays out at its own speed; its queued
@@ -216,7 +226,13 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
         return
     if cur != clip and clip != "":
         ap.set_meta("rig_loop", clip)
+        # walk <-> run carries the stride phase over, so the legs do not jump back to the first frame
+        var phase := -1.0
+        if is_gait(cur) and is_gait(clip) and ap.current_animation_length > 0.0:
+            phase = ap.current_animation_position / ap.current_animation_length
         ap.play(clip, GAIT_BLEND)
+        if phase >= 0.0:
+            ap.seek(phase * ap.current_animation_length, false)
     var sc := 1.0
     if want == "Walking_A":
         sc = clampf(vn / GAIT_MPS["Walking_A"], 0.45, WALK_MAX)
@@ -318,7 +334,14 @@ static func play(ap: AnimationPlayer, nm: String, blend := 0.15) -> void:
         if fallback:
             ap.clear_queue()
         plays[nm] = int(plays.get(nm, 0)) + 1
+        # Mr E 16 Dec: a walk broken off for a moment picks the stride up where it was, not at the first frame
+        var cur := String(ap.current_animation)
+        if is_gait(cur) and not is_gait(nm) and ap.current_animation_length > 0.0:
+            ap.set_meta("rig_phase", ap.current_animation_position / ap.current_animation_length)
+            ap.set_meta("rig_phase_at", Time.get_ticks_msec())
         ap.play(nm, blend)
+        if is_gait(nm) and not is_gait(cur) and Time.get_ticks_msec() - int(ap.get_meta("rig_phase_at", -100000)) < 1500:
+            ap.seek(float(ap.get_meta("rig_phase", 0.0)) * ap.current_animation_length, false)
         return
     plays[nm] = int(plays.get(nm, 0)) + 1
     ap.play(nm, blend)

@@ -171,6 +171,10 @@ var _lod_acc := 0.0
 ## steps, the crowd's push, a raid's _step - whoever moved it), smoothed; and a
 ## body walking faces the way it goes, so it never walks backwards in a walk
 var _gp := Vector3.INF
+var _gl := Vector3.INF
+var _gt := 0
+var _vel := Vector2.ZERO
+const GAIT_TICKS := 8
 var _vs := 0.0
 var _phys_n := 0        # T3 FPS: frame counter for rate-limited off_wagons check
 ## D42: footstep sounds - one step per stride of real travel, surface-aware.
@@ -206,20 +210,26 @@ func _gait_step(delta: float) -> void:
 		return
 	if inside or not visible:
 		_gp = Vector3.INF
+		_gl = Vector3.INF
+		_vel = Vector2.ZERO
 		_vs = 0.0
 		_yaw_shown = INF
 		return
 	var p := global_position
-	var vel := Vector2.ZERO
-	var jump := false
-	if _gp != Vector3.INF:
-		vel = Vector2(p.x - _gp.x, p.z - _gp.z) / delta
-		var v := vel.length()
-		if v > 15.0:            # a teleport (out of a door, a raid reset)
-			v = _vs
-			jump = true
-		_vs = lerpf(_vs, v, minf(delta * 12.0, 1.0))   # Mr E: snappier, so the feet start/stop with the body
-	_gp = p
+	var jump := _gl != Vector3.INF and Vector2(p.x - _gl.x, p.z - _gl.z).length() > 1.2   # a teleport (out of a door, a raid reset)
+	_gl = p
+	# Mr E 16 Dec: SPEED IS MEASURED OVER PHYSICS TICKS. Bodies move at 60 Hz but this runs every drawn
+	# frame, so per-frame speed swung 0.8..2.9 on a steady walk and the gait flapped walk/run, restarting the legs.
+	var tick := Engine.get_physics_frames()
+	if _gp == Vector3.INF or jump:
+		_gp = p
+		_gt = tick
+	elif tick - _gt >= GAIT_TICKS:
+		_vel = Vector2(p.x - _gp.x, p.z - _gp.z) * (float(Engine.physics_ticks_per_second) / float(tick - _gt))
+		_gp = p
+		_gt = tick
+	_vs = lerpf(_vs, _vel.length(), minf(delta * 8.0, 1.0))
+	var vel := _vel
 	# moved along in an idle (a wagon's shove, a pair's shoulder spot, a raid
 	# walking them home) - take the steps, the gait stands them again after
 	if _vs > 0.6 * size_k and not bool(_anim.get_meta("rig_move", false)) \

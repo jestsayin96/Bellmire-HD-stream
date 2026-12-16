@@ -150,7 +150,7 @@ static func cast(kind: String, caster: Node3D, target, in_scar := false, more: A
     match actual:
         "bolt": _bolt(root, hand, aim, col)
         "heal": _heal(root, ground, col)
-        "ward": _ward(root, ground, col)
+        "ward": _ward(target as Node3D if target is Node3D else root, ground, col)
         "mend": _mend(root, hand, aim, col)
         "chain":
             var hops: Array = [aim]
@@ -266,13 +266,18 @@ static func fx_bb(root: Node, rel: String, at: Vector3, sc := 1.0, life := 2.0) 
     if n == null:
         return null
     n.set("one_shot", true)
+    _place(n, root, at, sc)
     root.add_child(n)
-    n.global_position = at
-    n.scale = Vector3.ONE * sc
     if n.has_method("play"):
         n.call("play")
     n.get_tree().create_timer(life).timeout.connect(n.queue_free)
     return n
+
+## put an effect where it belongs before it enters the tree
+static func _place(n: Node3D, root: Node, at: Vector3, sc: float) -> void:
+    var parent := root as Node3D
+    n.position = parent.to_local(at) if parent != null and parent.is_inside_tree() else at
+    n.scale = Vector3.ONE * sc
 
 ## [FX] log: the first few plays of each effect (name, where, scale) so a stray white flash can be traced to its call
 static var _fx_logged := {}
@@ -299,9 +304,10 @@ static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face
     _fx_log(nm, at, sc)
     if face is Vector3 and not (face as Vector3).is_equal_approx(at):
         n.set("play_on_ready", false)
+    # Mr E 16 Dec: it used to be moved AFTER add_child. The effect plays from _ready, so its instant
+    # layers burst at the world origin - the white hex flash over the town - and hits showed nothing.
+    _place(n, root, at, sc)
     root.add_child(n)
-    n.global_position = at
-    n.scale = Vector3.ONE * sc
     if face is Vector3 and not (face as Vector3).is_equal_approx(at):
         var d: Vector3 = (face as Vector3) - at
         if absf(d.normalized().dot(Vector3.UP)) < 0.99:

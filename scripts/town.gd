@@ -4185,6 +4185,61 @@ func _build_outworks() -> void:
     _build_mine(wood)
     _build_range(wood)
     _build_gaol()
+    _build_logistics_hub(wood)
+
+## Mr E 15 Dec: merchants "should use a logistics hub area instead of dragging wagons into the town square". The Logistics
+## Hub: a fenced yard just outside the west gate, south edge open to the west road. Wagons park and unload here; the
+## caravan stops at hub_stand instead of walking to the market square. Cargo then "goes in" with the porters.
+var hub_pos := Vector3.ZERO
+var hub_stand := Vector3.ZERO
+
+func _build_logistics_hub(wood: Material) -> void:
+    var cx := -208.0
+    var cz := -26.0
+    var hw := 11.0                         # half width along x
+    var hd := 8.0                          # half depth along z (yard spans z cz-hd .. cz+hd; open side faces +z, the road)
+    var g := height_at(cx, cz)
+    hub_pos = Vector3(cx, g, cz)
+    var dirt := StandardMaterial3D.new()
+    dirt.albedo_color = Color(0.36, 0.29, 0.21)
+    dirt.roughness = 1.0
+    _box(Vector3(hw * 2.0, 0.12, hd * 2.0), Vector3(cx, g + 0.05, cz), dirt)
+    # fence: west, north and east runs of posts + two rails; south side stays open for the road
+    var fence := [
+        [Vector3(0.2, 1.2, hd * 2.0), Vector3(cx - hw, 0.0, cz)],
+        [Vector3(hw * 2.0, 1.2, 0.2), Vector3(cx, 0.0, cz - hd)],
+        [Vector3(0.2, 1.2, hd * 2.0), Vector3(cx + hw, 0.0, cz)]]
+    for f in fence:
+        var sz: Vector3 = f[0]
+        var ps: Vector3 = f[1]
+        var gy := height_at(ps.x, ps.z)
+        _box(Vector3(sz.x, 0.1, sz.z), Vector3(ps.x, gy + 0.55, ps.z), wood)
+        _box(Vector3(sz.x, 0.1, sz.z), Vector3(ps.x, gy + 1.0, ps.z), wood)
+    # a covered loading shed along the north side
+    var shed := Vector3(cx, g, cz - hd + 2.2)
+    _box(Vector3(12.0, 0.25, 4.0), Vector3(shed.x, g + 3.0, shed.z), wood)
+    for ox in [-5.6, 5.6]:
+        for oz in [-1.7, 1.7]:
+            _box(Vector3(0.25, 3.0, 0.25), Vector3(shed.x + ox, g + 1.5, shed.z + oz), wood)
+    # stacked goods under the shed, wagons parked in the yard
+    for k in range(4):
+        var gx := cx - 4.5 + float(k) * 3.0
+        _spawn_raw(MKPROPS, "Crate_Wooden", Vector3(gx, g, shed.z), float(k) * 0.7, 0.9)
+        _spawn_raw(MKPROPS, "Barrel", Vector3(gx + 1.2, g, shed.z + 0.4), 0.0, 0.8)
+    var w1 := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cx - 5.0, g, cz + 1.0), PI * 0.5, 0.8, true)
+    var w2 := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cx + 5.0, g, cz + 1.5), PI * 0.5 + 0.1, 0.8, true)
+    if w1:
+        _load_wagon_cargo(w1, "supply")
+    if w2:
+        _load_wagon_cargo(w2, "trade")
+    var iron := StandardMaterial3D.new()
+    iron.albedo_color = Color(0.2, 0.2, 0.22)
+    _signpost(Vector3(cx + hw + 1.5, g, cz + hd + 1.0), Vector3(0, 0, 1), "LOGISTICS HUB", wood, Color(0.9, 0.85, 0.7))
+    hub_stand = Vector3(cx, g, cz + 3.5)
+    _objs.append([hub_pos, 14.0])
+    _solid_rects.append([Vector2(cx - hw, cz), Vector2(1, 0), Vector2(0, 1), Vector2(0.3, hd)])
+    _solid_rects.append([Vector2(cx, cz - hd), Vector2(1, 0), Vector2(0, 1), Vector2(hw, 0.3)])
+    _solid_rects.append([Vector2(cx + hw, cz), Vector2(1, 0), Vector2(0, 1), Vector2(0.3, hd)])
 
 ## Mr E 15 Dec: "there is only one cell - a real building where they go in and get locked up". The Gaol: a small stone
 ## house against the east wall (the one 12 x 30 m hole left clear of houses and roads in the live layout dump), a door on
@@ -9767,6 +9822,8 @@ func _caravan() -> void:
     # return journey looks empty - traded goods stay in Bellmire.
     _load_wagon_cargo(w, "supply")
     var stand := _market_pos + Vector3(randf_range(-4, 4), 0, randf_range(-4, 4))
+    if hub_stand != Vector3.ZERO:                # the Logistics Hub outside the west gate takes caravans now
+        stand = hub_stand + Vector3(randf_range(-6, 6), 0, randf_range(-1.5, 1.5))
     v._route = route(start, stand)
     v._linger = 99999.0
     # H29.6: which of the content writer's caravans this is (items.json caravan_manifests,

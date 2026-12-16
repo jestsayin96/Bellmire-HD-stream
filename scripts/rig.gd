@@ -90,6 +90,12 @@ static func prep(ap: AnimationPlayer) -> void:
             continue
         var lp: bool = loops(String(nm)) if fallback else nm in LOOPING
         a.loop_mode = Animation.LOOP_LINEAR if lp else Animation.LOOP_NONE
+    # Mr E 16 Dec: the hero rigs (kaykit_adv2) ship a Running_B that is a full run, not the pack's 2.1 m/s
+    # jog - played as one, jogging heroes' feet covered ~1.6x the ground. The tell is the cycle length:
+    # their two runs are the same 0.8 s, the pack's jog is 1.07 s.
+    if ap.has_animation("Running_A") and ap.has_animation("Running_B") \
+            and absf(ap.get_animation("Running_A").length - ap.get_animation("Running_B").length) < 0.05:
+        ap.set_meta("rig_jog_mps", float(GAIT_MPS["Running_A"]))
     # a queued return (attack -> walk) blends instead of snapping
     if fallback:
         ap.playback_default_blend_time = 0.2
@@ -199,7 +205,10 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
     elif want == "Running_B" or want == "Running_A":
         # Mr E (14 Dec): heroes / folk now move ~2x faster; the old 1.5x cap let a body outrun its run clip
         # and glide between steps. Let the clip speed up to match the ground it covers.
-        sc = clampf(vn / float(GAIT_MPS[want]), 0.7, 2.6 if want == "Running_A" else 2.0)
+        var mps := float(GAIT_MPS[want])
+        if want == "Running_B":
+            mps = float(ap.get_meta("rig_jog_mps", mps))
+        sc = clampf(vn / mps, 0.6, 2.6 if want == "Running_A" else 2.0)
     ap.speed_scale = lerpf(ap.speed_scale, sc, minf(delta * 8.0, 1.0))
 
 ## Mr E 14 Dec: crate vegetables (carrot tops, apples...) came out pale lavender, no colour.

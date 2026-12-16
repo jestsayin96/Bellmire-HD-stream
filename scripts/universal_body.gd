@@ -199,7 +199,9 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     for mi: MeshInstance3D in _meshes(part):
         var piece := String(mi.name).trim_prefix("Plate_")
         var mat: Material = null
-        if piece == "Cape" and d.has("cape"):
+        if piece == "Cape":
+            continue            # the cloak that hangs is built below, not cut in Blender
+        elif piece == "Cape" and d.has("cape"):
             mat = _paint(d["cape"])
         elif piece == "Robe" and d.has("robe"):
             mat = _paint(d["robe"])
@@ -217,6 +219,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         for s in mi.mesh.get_surface_count():
             mi.set_surface_override_material(s, mat)
     part.free()
+    _cloak(body, sk, d.get("cape", d["cloth"]), d.has("cape"))
     body.set_meta("female", female)
     if d.has("helm"):
         wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
@@ -351,7 +354,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         dye = Color.html(String((Roster.items().get("dyes", {}) as Dictionary).get(String(cos["dye"]), "ffffff")))
         cloth = dye
     if cloth.a > 0.0 and parts.has("Cape"):
-        _cover(parts["Cape"], _paint(cloth))
+        _cover(parts["Cape"], _cloth_mat(cloth))
     if dye.a > 0.0:
         for mi: MeshInstance3D in meshes:
             var mn := String(mi.name)
@@ -392,6 +395,52 @@ static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
     mi.visible = show
     for s in mi.mesh.get_surface_count():
         mi.set_surface_override_material(s, mat)
+
+## ---- the cloak: a sheet of our own that hangs and clears the legs (cape.gdshader, cape.gd)
+const CAPE_SHADER := "res://assets/shaders/cape.gdshader"
+static var _cape_mesh: ArrayMesh
+
+static func _cloth_mat(col: Color) -> ShaderMaterial:
+    var m := ShaderMaterial.new()
+    m.shader = load(CAPE_SHADER)
+    m.set_shader_parameter("col", col)
+    return m
+
+static func _cloak(body: Node3D, sk: Skeleton3D, col: Color, show: bool) -> void:
+    var y := sk.get_bone_global_rest(sk.find_bone("neck_01")).origin.y
+    if _cape_mesh == null:
+        var st := SurfaceTool.new()
+        st.begin(Mesh.PRIMITIVE_TRIANGLES)
+        var cols := 12
+        var rows := 22
+        for r in rows:
+            for c in cols:
+                st.set_normal(Vector3.BACK)
+                st.add_vertex(Vector3(c / float(cols - 1) * 2.0 - 1.0, 1.1 * r / float(rows - 1), 0.0))
+        for r in rows - 1:
+            for c in cols - 1:
+                var a := r * cols + c
+                for i in [a, a + 1, a + cols, a + 1, a + cols + 1, a + cols]:
+                    st.add_index(i)
+        _cape_mesh = st.commit()
+    var mi := MeshInstance3D.new()
+    mi.name = "Cloak"
+    mi.mesh = _cape_mesh
+    mi.custom_aabb = AABB(Vector3(-1.5, -0.5, -1.8), Vector3(3.0, 3.0, 3.6))
+    mi.set_surface_override_material(0, _cloth_mat(col))
+    mi.set_meta("part", "Cape")
+    mi.visible = show
+    sk.add_child(mi)
+    var drive: Node = preload("res://scripts/cape.gd").new()
+    drive.name = "drive"
+    drive.sk = sk
+    drive.cloak = mi
+    var bone := func(n: String) -> Vector3: return sk.get_bone_global_rest(sk.find_bone(n)).origin
+    # how far behind each bone this body's back is, with a finger of air
+    drive.deep = Vector3((bone.call("neck_01") as Vector3).z - surface_z(body, y - 0.08, false),
+            (bone.call("spine_02") as Vector3).z - surface_z(body, (bone.call("spine_02") as Vector3).y, false),
+            (bone.call("pelvis") as Vector3).z - surface_z(body, (bone.call("pelvis") as Vector3).y, false)) + Vector3(0.065, 0.055, 0.045)
+    mi.add_child(drive)
 
 ## the monk's wide straw cone, our own two primitives, on the stand-in head bone
 static func _straw_hat(body: Node3D, col: Color) -> void:
@@ -648,7 +697,7 @@ static func wear_small(body: Node3D, h: Dictionary) -> void:
     if cos.has("banner"):
         var y := sk.get_bone_global_rest(sk.find_bone("spine_03")).origin.y
         # the pole lies on the back, outside the cape, from the belt to well over the head
-        var z := surface_z(body, y - 0.2, false) - 0.11
+        var z := surface_z(body, y - 0.2, false) - 0.085
         var at := _on_bone(sk, "eq_banner", "spine_03", Vector3(0.05, y, z))
         var pole := CylinderMesh.new()
         pole.top_radius = 0.012
@@ -743,7 +792,7 @@ static func on_back(body: Node3D, att: BoneAttachment3D, m: Node3D) -> void:
     var sk := att.get_parent() as Skeleton3D
     var rest := sk.get_bone_global_rest(sk.find_bone(att.bone_name))
     var y := rest.origin.y - 0.05
-    var at := Vector3(0.03, y, surface_z(body, y, false) - 0.14)
+    var at := Vector3(0.03, y, surface_z(body, y, false) - 0.095)
     m.transform = rest.affine_inverse() * Transform3D(Basis(Vector3.BACK, deg_to_rad(-28.0)).scaled(Vector3.ONE * 0.52), at)
 
 ## KayKit's weapons are sized for chibi fists

@@ -2301,11 +2301,12 @@ function renderWeaponLooks() {
 document.addEventListener("DOMContentLoaded", function() { try { renderWeaponLooks(); } catch (e) {} });
 if (document.readyState !== "loading") { try { renderWeaponLooks(); } catch (e) {} }
 const DUNGEON_MONSTERS = [
-  ["Centipede", "upper floors", "A fast, many-legged biter."],
-  ["Ooze", "middle floors", "A slow green mass that swallows what it touches."],
-  ["Giant leech", "wet floors", "Clings and drains."],
-  ["Hydra", "deeper flooded floors", "Several heads, and it grows back what is cut."],
-  ["Broodmother", "deeper floors", "A great spider that fills the floor with spiderlings."]
+  ["Centipede", "from floor 3", "A fast, many-legged biter."],
+  ["Ooze", "from floor 8", "A slow green mass that swallows what it touches."],
+  ["Blood leech", "from floor 10", "Clings and drains."],
+  ["Hydra", "from floor 25", "Several heads, and it grows back what is cut."],
+  ["Broodmother", "from floor 25", "A great spider that fills the floor with broodlings."],
+  ["Broodling", "with a broodmother", "A small, fast spider that comes only with her."]
 ];
 const RESOURCE_NAMES = ["Copper bars", "Iron bars", "Bar stacks (small, medium, large)", "Iron nuggets", "Silver nuggets", "Gold nuggets", "Stone chunks", "Stone bricks", "Wood logs", "Single logs", "Wood planks", "Single planks", "Pallets", "Fuel barrels", "Jerrycans", "Gear and parts pile", "Textile bolts", "Textile stacks"];
 function renderWildlife(box, withMonsters) {

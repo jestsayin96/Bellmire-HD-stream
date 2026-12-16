@@ -70,6 +70,11 @@ const A_BOW := {"idle": "2H_Ranged_Aiming", "walk": "Walking_D_Skeletons", "run"
                 "die": "Death_C_Skeletons", "hit": "Hit_A", "rise": "Skeletons_Awaken_Floor"}
 const A_GUARD := {"idle": "Blocking", "walk": "Walking_D_Skeletons", "run": "Running_A", "attack": "Block_Attack",
                   "die": "Death_C_Skeletons", "hit": "Block_Hit", "rise": "Skeletons_Awaken_Floor"}
+const CC0M := "res://assets/monsters/cc0/"
+const A_CC_BITE := {"idle": "Idle", "walk": "Walk", "run": "Run", "attack": "Bite", "die": "Death", "hit": "Hit"}
+const A_CC_HYDRA := {"idle": "Idle", "walk": "Walk", "run": "Run", "attack": "Bite", "attack2": "TripleBite", "die": "Death", "hit": "Hit"}
+const A_CC_CRAWL := {"idle": "Idle", "walk": "Crawl", "run": "Crawl", "attack": "Lunge", "die": "Death", "hit": "Hit"}
+const A_CC_OOZE := {"idle": "Idle", "walk": "Crawl", "run": "Crawl", "attack": "Lash", "die": "Death", "hit": "Hit"}
 const NEW_TYPES := {
     "bowman":     {"name": "bone bowman", "path": SKL + "Skeleton_Minion.glb", "anims": A_BOW, "hp": 0.7, "atk": 1.0, "spd": 3.8, "h": 1.6, "lift": 0.0,
                    "hand": SKA + "Skeleton_Crossbow.gltf", "off": "", "family": "undead",
@@ -89,6 +94,21 @@ const NEW_TYPES := {
                    "ways": {"breath": 2.8}, "homes": ["firepit", "crypt", "keep"]},
     "slimeling":  {"name": "slimeling", "path": QUAT + "Slime.glb", "anims": A_SLIME, "hp": 0.35, "atk": 0.5, "spd": 3.6, "h": 0.5, "lift": 0.0,
                    "family": "ooze", "homes": []},
+    # ---- Dec 15 CC0 batch (Creatures_Godot, Daniel Gruginski, CC0): rigged + animated bodies, coat PNG laid on by Monster ("skin")
+    "centipede":  {"name": "giant centipede", "path": CC0M + "Centipede.glb", "anims": A_CC_BITE, "hp": 0.9, "atk": 1.3, "spd": 5.4, "h": 0.32, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Centipede.png"}, "family": "beast", "ways": {"venom": 5.0}, "homes": ["wood", "grassland", "fogbound"]},
+    "ooze":       {"name": "dungeon ooze", "path": CC0M + "Ooze.glb", "anims": A_CC_OOZE, "hp": 1.6, "atk": 0.9, "spd": 2.2, "h": 1.2, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Ooze.png", "Contents": CC0M + "T_OozeContents.png"}, "family": "ooze", "ways": {"splits": 2}, "homes": ["flooded", "mess"]},
+    "bloodleech": {"name": "giant leech", "path": CC0M + "Leech.glb", "anims": A_CC_CRAWL, "hp": 1.0, "atk": 1.1, "spd": 3.0, "h": 0.14, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Leech.png"}, "family": "beast", "ways": {"venom": 4.0}, "homes": ["flooded", "fogbound"]},
+    "hydra":      {"name": "hydra", "path": CC0M + "Hydra.glb", "anims": A_CC_HYDRA, "hp": 2.2, "atk": 1.5, "spd": 3.4, "h": 2.6, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Hydra.png", "Fins": CC0M + "T_HydraFins.png"}, "family": "wyrm", "ways": {"guard": 1}, "homes": ["flooded", "firepit"]},
+    "broodmother":{"name": "broodmother", "path": CC0M + "Broodmother.glb", "anims": A_CC_BITE, "hp": 1.8, "atk": 1.3, "spd": 3.2, "h": 1.8, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Broodmother.png"}, "family": "beast",
+                   "ways": {"venom": 4.0, "summon": {"type": "broodling", "every": 12.0, "most": 3, "line": "Spiderlings pour out from under the broodmother."}},
+                   "homes": ["wood", "fogbound"]},
+    "broodling":  {"name": "spiderling", "path": CC0M + "Spiderling.glb", "anims": A_CC_BITE, "hp": 0.3, "atk": 0.5, "spd": 5.4, "h": 0.35, "lift": 0.0,
+                   "skin": {"Body": CC0M + "T_Spiderling.png"}, "family": "beast", "homes": []},
     # ---- L27a: the roster widened from the same owned CC0 bodies (KayKit Skeletons
     # + its weapon set, KayKit Adventurers, Quaternius, assets/monsters). Variants
     # earn their place with a different silhouette (height/weapons), a tint/glow the
@@ -528,11 +548,12 @@ const DEPTHS := [
     # innocent of pitwyrm/silkmother/ashwight/cutthroat, and that fodder is summon-only, is
     # untouched and still enforced by _l27a_test.
     [1, 2,  ["slime", "bat", "minion", "rat", "frog", "puglin", "spider"]],
-    [3, 4,  ["minion", "bones", "bat", "slime", "rat", "spider", "puglin", "bowman"]],
+    [3, 4,  ["minion", "bones", "bat", "slime", "rat", "spider", "puglin", "bowman", "centipede"]],
     [5, 5,  ["warrior", "bones", "warlock", "spider", "bowman", "sentinel"]],
-    [6, 7,  ["warrior", "cutpurse", "bones", "snake", "wasp", "puglin", "bowman", "sentinel", "gravecaller", "hewer", "scarrat", "lurker"]],
-    [8, 9,  ["warrior", "warlock", "bones", "bat", "adder", "imp", "sentinel", "gravecaller", "lost", "cutthroat", "ashwight", "gloombat", "silkmother", "scarrat"]],
-    [10, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat"]],
+    [6, 7,  ["warrior", "cutpurse", "bones", "snake", "wasp", "puglin", "bowman", "sentinel", "gravecaller", "hewer", "scarrat", "lurker", "centipede"]],
+    [8, 9,  ["warrior", "warlock", "bones", "bat", "adder", "imp", "sentinel", "gravecaller", "lost", "cutthroat", "ashwight", "gloombat", "silkmother", "scarrat", "centipede", "ooze"]],
+    [10, 24,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "centipede", "ooze", "bloodleech"]],
+    [25, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "ooze", "bloodleech", "hydra", "broodmother"]],
 ]
 
 static func pool(floor_no: int) -> Array:

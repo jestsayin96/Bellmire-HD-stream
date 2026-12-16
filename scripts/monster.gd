@@ -53,6 +53,8 @@ func _ready() -> void:
         return
     _body = ps.instantiate()
     add_child(_body)
+    if not (def.get("skin", {}) as Dictionary).is_empty():
+        _apply_skin(_body, def["skin"])
     # SV-176 e15: spread per-monster _ready cost across frames so the
     # first spawn of each type doesn't stack everything into one frame.
     # instantiate + add_child fires _ready on the body's whole
@@ -608,6 +610,19 @@ static func _ual_bone_hits(sk: Skeleton3D) -> int:
         if sk.find_bone(String(b)) >= 0:
             hits_alt += 1
     return maxi(hits, hits_alt)
+
+## Dec 15 CC0 creatures: the GLBs carry no texture, so lay each coat PNG over the mesh whose name ends with its key
+func _apply_skin(n: Node, skin: Dictionary) -> void:
+    if n is MeshInstance3D:
+        for key in skin:
+            if String(n.name).ends_with(String(key)) and ResourceLoader.exists(String(skin[key])):
+                var m := StandardMaterial3D.new()
+                m.albedo_texture = load(String(skin[key]))
+                m.roughness = 0.9
+                (n as MeshInstance3D).material_override = m
+                break
+    for c in n.get_children():
+        _apply_skin(c, skin)
 
 func _graft_ual() -> void:
     # SV-207-C: skip the graft entirely when the target rig cannot resolve

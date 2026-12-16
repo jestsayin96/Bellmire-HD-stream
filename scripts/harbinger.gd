@@ -119,6 +119,12 @@ func _spawn() -> void:
 func _build_jail() -> void:
     if _jail_built:
         return
+    # Mr E 15 Dec: a real Gaol building now exists (town._build_gaol); lock him in its first cell
+    var gcs: Variant = town.get("gaol_cells")
+    if gcs is Array and (gcs as Array).size() > 0:
+        _cell = (gcs as Array)[0]
+        _jail_built = true
+        return
     var gd := _garrison_door()
     var base: Vector3 = town.call("keep_walkable", gd + Vector3(5.0, 0, 4.0))
     base.y = float(town.call("height_at", base.x, base.z))

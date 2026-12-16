@@ -4184,6 +4184,70 @@ func _build_outworks() -> void:
     _build_sawmill(wood)
     _build_mine(wood)
     _build_range(wood)
+    _build_gaol()
+
+## Mr E 15 Dec: "there is only one cell - a real building where they go in and get locked up". The Gaol: a small stone
+## house against the east wall (the one 12 x 30 m hole left clear of houses and roads in the live layout dump), a door on
+## its west face, a guard room just inside, and three barred cells at the back. Harbinger (and later any jailed hero)
+## is walked to gaol_cells[i]; gaol_door is where the guards stand.
+var gaol_cells: Array = []
+var gaol_door := Vector3.ZERO
+
+func _build_gaol() -> void:
+    var cx := 162.5
+    var cz := 26.0
+    var g := height_at(cx, cz)
+    var st := _stone()
+    var H := 3.2
+    # walls: north, south, east, and the west face with a 2 m door gap at z = 26
+    var parts := [
+        [Vector3(9.0, H, 0.5), Vector3(cx, 0.0, cz - 3.75)],
+        [Vector3(9.0, H, 0.5), Vector3(cx, 0.0, cz + 3.75)],
+        [Vector3(0.5, H, 8.0), Vector3(cx + 4.25, 0.0, cz)],
+        [Vector3(0.5, H, 3.0), Vector3(cx - 4.25, 0.0, cz - 2.5)],
+        [Vector3(0.5, H, 3.0), Vector3(cx - 4.25, 0.0, cz + 2.5)]]
+    for pt in parts:
+        var sz: Vector3 = pt[0]
+        var ps: Vector3 = pt[1]
+        _box(sz, Vector3(ps.x, g + H * 0.5, ps.z), st)
+        _solid_rects.append([Vector2(ps.x, ps.z), Vector2(1, 0), Vector2(0, 1), Vector2(sz.x * 0.5 + 0.1, sz.z * 0.5 + 0.1)])
+    _box(Vector3(0.5, 0.8, 2.0), Vector3(cx - 4.25, g + H - 0.4, cz), st)            # lintel over the door
+    _box(Vector3(10.0, 0.4, 9.0), Vector3(cx, g + H + 0.2, cz), st)                  # flat roof
+    var iron := StandardMaterial3D.new()
+    iron.albedo_color = Color(0.16, 0.16, 0.18)
+    iron.metallic = 0.7
+    iron.roughness = 0.5
+    var root := Node3D.new()
+    root.name = "Gaol"
+    add_child(root)
+    # barred partitions: two lines across the back half (x = cx + 0.5 .. cx + 4) split it into three cells
+    for zline in [cz - 1.3, cz + 1.3]:
+        for k in range(8):
+            var bar := MeshInstance3D.new()
+            var cm := CylinderMesh.new()
+            cm.top_radius = 0.035
+            cm.bottom_radius = 0.035
+            cm.height = H - 0.2
+            bar.mesh = cm
+            bar.material_override = iron
+            bar.position = Vector3(cx + 0.6 + float(k) * 0.5, g + H * 0.5, zline)
+            root.add_child(bar)
+    # the bars across the front of the cells (a cell door each is the gap in the middle bar of each line)
+    for zc in [cz - 2.6, cz, cz + 2.6]:
+        for k in range(3):
+            var bar2 := MeshInstance3D.new()
+            var cm2 := CylinderMesh.new()
+            cm2.top_radius = 0.035
+            cm2.bottom_radius = 0.035
+            cm2.height = H - 0.2
+            bar2.mesh = cm2
+            bar2.material_override = iron
+            bar2.position = Vector3(cx + 0.6, g + H * 0.5, zc + (float(k) - 1.0) * 0.45)
+            root.add_child(bar2)
+    gaol_cells = [Vector3(cx + 2.6, g, cz - 2.6), Vector3(cx + 2.6, g, cz), Vector3(cx + 2.6, g, cz + 2.6)]
+    gaol_door = Vector3(cx - 5.4, g, cz)
+    _signpost(Vector3(cx - 6.5, g, cz + 2.4), Vector3(-1, 0, 0), "GAOL", iron, Color(0.9, 0.85, 0.7))
+    _objs.append([Vector3(cx, 0.0, cz), 8.0])
 
 func _build_sawmill(wood: Material) -> void:
     var path := "res://assets/buildings/lm_sawmill.glb"

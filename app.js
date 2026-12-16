@@ -2307,7 +2307,7 @@ const DUNGEON_MONSTERS = [
   ["Hydra", "deeper flooded floors", "Several heads, and it grows back what is cut."],
   ["Broodmother", "deeper floors", "A great spider that fills the floor with spiderlings."]
 ];
-const RESOURCE_NAMES = ["Copper bars", "Iron bars", "Iron nuggets", "Silver nuggets", "Gold nuggets", "Stone chunks", "Wood logs", "Wood planks", "Pallets"];
+const RESOURCE_NAMES = ["Copper bars", "Iron bars", "Bar stacks (small, medium, large)", "Iron nuggets", "Silver nuggets", "Gold nuggets", "Stone chunks", "Stone bricks", "Wood logs", "Single logs", "Wood planks", "Single planks", "Pallets", "Fuel barrels", "Jerrycans", "Gear and parts pile", "Textile bolts", "Textile stacks"];
 function renderWildlife(box, withMonsters) {
   if (!box) return;
   const sec = el("div", "wildlife");
@@ -2403,6 +2403,48 @@ function renderLiveMap(box, t) {
   fig.append(wrap, el("p", "note quiet", "Live: gold pins are places, white dots are heroes, updated with the town."));
   box.append(fig);
 }
+// v100: plan view of the valley drawn from page-owned numbers (town wall, gates, square, High Street and King's Way
+// from data/town/bellmire.json, plus the WORLD_SITES). Schematic only: it never reads the snapshot for geometry.
+const TOWN_OUTLINE = { ax: 178, az: 100, gates: [[-178, -4], [178, -4], [0, -100], [0, 100]],
+  square: [-40, -36, 80, 64],
+  roads: [[-178, -4, -47, -4], [47, -4, 178, -4], [0, -100, 0, -43], [0, 35, 0, 100]] };
+function renderOutline(box, sites) {
+  const R = 300, S = 480;
+  const px = (v) => ((v + R) / (2 * R)) * S;
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("class", "outline-map"); svg.setAttribute("viewBox", "0 0 " + S + " " + S);
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Plan of Bellmire and the valley around it");
+  const add = (tag, attrs, text) => { const n = document.createElementNS(SVGNS, tag); for (const k in attrs) n.setAttribute(k, String(attrs[k])); if (text) n.textContent = text; svg.append(n); return n; };
+  add("rect", { x: 0, y: 0, width: S, height: S, class: "om-bg" });
+  const o = TOWN_OUTLINE;
+  add("rect", { x: px(-o.ax), y: px(-o.az), width: px(o.ax) - px(-o.ax), height: px(o.az) - px(-o.az), class: "om-wall" });
+  o.roads.forEach((r) => add("line", { x1: px(r[0]), y1: px(r[1]), x2: px(r[2]), y2: px(r[3]), class: "om-road" }));
+  add("rect", { x: px(o.square[0]), y: px(o.square[1]), width: o.square[2] / (2 * R) * S, height: o.square[3] / (2 * R) * S, class: "om-square" });
+  o.gates.forEach((g) => add("circle", { cx: px(g[0]), cy: px(g[1]), r: 3, class: "om-gate" }));
+  (sites || []).forEach((st) => {
+    const k = /^[a-z]+$/.test(st.kind) ? st.kind : "x";
+    add("circle", { cx: px(+st.x), cy: px(+st.z), r: 4, class: "om-site om-" + k });
+    add("text", { x: px(+st.x) + 6, y: px(+st.z) + 3, class: "om-label" }, st.name);
+  });
+  add("text", { x: px(0), y: px(-8), class: "om-label om-mid", "text-anchor": "middle" }, "Bellmire");
+  const fig = el("div", "outline-wrap");
+  fig.append(svg, el("p", "note", "Schematic plan. North is up. The wall, gates, square and main roads come from the town's plan; places outside are drawn where the game puts them."));
+  box.append(fig);
+}
+// v100: a one-line town news strip for the Notices tab (newest Harbinger or jail line in the live chronicle).
+const NEWS_RX = /harbinger|jail|gaol|dungeon cell|locked up|arrest/i;
+function paintTownNews() {
+  const box = $("townNews");
+  if (!box) return;
+  const p = sheetPayload();
+  const rows = p ? chronEntries(p.chronicle) : [];
+  const hit = rows.find((e) => NEWS_RX.test(e.s));
+  box.replaceChildren();
+  if (!hit) { box.hidden = true; return; }
+  box.hidden = false;
+  box.append(el("strong", null, "Town news: "), document.createTextNode(hit.s));
+}
+document.addEventListener("hub:snapshot", function() { try { paintTownNews(); } catch (e) {} });
 function renderMap(t, pl) {
   const box = $("mapBody");
   if (!box) return;
@@ -2415,6 +2457,7 @@ function renderMap(t, pl) {
     const ul = el("ul", "map-sites-list");
     sites.forEach((st) => { ul.append(el("li", "", st.name + " (" + st.x + ", " + st.z + ") - " + st.note)); });
     sec.append(ul);
+    renderOutline(box, sites);
     box.append(sec);
     renderWildlife(box);
   } catch (e) { /* never break the map */ }

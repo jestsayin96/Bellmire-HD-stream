@@ -3705,3 +3705,17 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .livemap-site-steading i{background:#d8c8a0}
 .livemap-site-ford i{background:#4a8ad8}
 .livemap-site-sawmill i{background:#c98f4a}
+
+.outline-wrap{margin:12px 0}
+.outline-map{width:100%;max-width:520px;height:auto;display:block;border:1px solid #5a4a30;border-radius:6px}
+.om-bg{fill:#2a2418}
+.om-wall{fill:none;stroke:#c6922f;stroke-width:2}
+.om-road{stroke:#8a7a5a;stroke-width:3}
+.om-square{fill:#4a3f2a;stroke:#8a7a5a}
+.om-gate{fill:#e8d84a}
+.om-site{fill:#d8c8a0;stroke:#2a2418}
+.om-arena{fill:#e86a4a}.om-ore{fill:#b9b9c8}.om-forest{fill:#5fae5a}.om-camp{fill:#2a2a2a;stroke:#e8b84a}
+.om-mire{fill:#7a6a9a}.om-shadow{fill:#8a2a8a}.om-dungeon{fill:#c0392b}.om-ruin{fill:#9a9a7a}.om-ford{fill:#4a8ad8}
+.om-label{font-size:9px;fill:#e8dcc0}
+.om-mid{font-weight:bold;font-size:11px}
+.townnews{border-left:3px solid #c6922f;padding:4px 8px}

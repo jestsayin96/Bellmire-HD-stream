@@ -2254,6 +2254,8 @@ const WILDLIFE = [
   { kind: "hostile", name: "Woolly rhino", home: "the Eastwood", line: "Charges what it does not like, which is most things." },
   { kind: "hostile", name: "Woolly mammoth", home: "the Northwood", line: "A walking hill in the Northwood. Leave it alone." },
   { kind: "hostile", name: "Frost bear", home: "the Northwood", line: "A white bear from the cold north, quicker than it looks." },
+  { kind: "hostile", name: "Wyrm whelps", home: "the dungeon, floor 10 and below", line: "Ember, frost, bog and ash whelps: small dragons, each with its own breath." },
+  { kind: "hostile", name: "Great wyrms", home: "boss floors, the arena, sometimes the square", line: "Gravewyrm, Mourncoil, Emberdrake, Bog Wyrm, Ashwing, Stormwyrm." },
   { kind: "shy", name: "Deer", home: "the woods and the Old Footing", line: "Runs from everything. Wolves hunt it." },
   { kind: "shy", name: "Reindeer", home: "the Northwood", line: "Keeps to the snow edge of the Northwood. Runs from hunters and wolves." },
   { kind: "shy", name: "Fox", home: "the woods", line: "Quick and quiet. Gone before you see it." },
@@ -6019,6 +6021,9 @@ function actBtn(label, cls, kind, vals, after) {
   return b;
 }
 let hubRallyLeave = null;
+// B4: the Exchange sends its own argument names on the stall kinds ("at": "exchange"); set by the order desk.
+let hubExchange = null;
+let exFilter = "", exText = "";      // the counter's filter survives a repaint
 // SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open.
 let shopQueueBuy = null;
@@ -8139,6 +8144,11 @@ function finderOpen(r) {
     if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
     const a = ACTIONS.find((x) => x.kind === kind); if (!a) return Promise.resolve(false);
     return send(a, vals || {}).then((ok) => !!ok);
+  };
+  hubExchange = (kind, vals) => {
+    if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
+    const full = Object.assign({ at: "exchange" }, vals);
+    return send({ kind: kind, args: Object.keys(full).map((k) => [k]) }, full).then((ok) => !!ok);
   };
   // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
   hubRallyJoin = () => {
@@ -11700,6 +11710,82 @@ function finderOpen(r) {
   var SHOP_ICONS = { closed: "web/icons/shops/shop_closed.png", open: "web/icons/shops/shop_open.png", sold: "web/icons/shops/shop_sold.png", stocked: "web/icons/shops/shop_stocked.png" };
   function shopIcon(key) { var src = SHOP_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "shop-icon"; img.width = 20; img.height = 20; return img; }
   const vsRoot = $("viewershopBody"), vsStat = $("viewershopStatus");
+
+  // B4: the Exchange - the Factor's consignment counter. Snapshot: payload.exchange[], hero row .sellable[].
+  function exBtn(label, cls, kind, vals) {
+    const b = el("button", "act-btn " + (cls || ""), label); b.type = "button";
+    b.addEventListener("click", function() {
+      if (!hubExchange) return; b.disabled = true;
+      hubExchange(kind, typeof vals === "function" ? vals() : vals).then(function() { b.disabled = false; });
+    });
+    return b;
+  }
+  function exName(x) { return clean(String(x.name || "?"), 60) + (+x.qty > 1 ? " \u00d7" + String(+x.qty) : ""); }
+  function exchangeCard(h, t) {
+    const box = el("div", "vs-card hub-card ex-card");
+    box.append(el("h3", "room-h", "The Exchange"));
+    box.append(el("p", "note", "Leave a thing with the Factor to be sold. The buyer gets it at once; your share goes straight to your bank, even while you are away. The market keeps a tenth. Unsold things come back after 7 days."));
+    const rows = (t && Array.isArray(t.exchange)) ? t.exchange : null;
+    if (!rows) { box.append(el("p", "note", "The counter has not reported in yet.")); return box; }
+    const max = (t && +t.exchange_max) || 6;
+    const me = String(h.name || "").toLowerCase();
+    const bar = el("p", "ex-bar");
+    const pick = el("select", "ex-kind"); pick.setAttribute("aria-label", "Show which things");
+    [["", "Everything"], ["weapon", "Weapons"], ["armour", "Armour"], ["wear", "Wearables"], ["material", "Materials"], ["goods", "Goods"]].forEach(function(o) {
+      const op = el("option", "", o[1]); op.value = o[0]; pick.append(op);
+    });
+    pick.value = exFilter;
+    const find = el("input", "ex-find"); find.type = "search"; find.placeholder = "Search the counter"; find.value = exText; find.setAttribute("aria-label", "Search the counter");
+    bar.append(pick, find);
+    const list = el("ul", "room-list ex-list"), mine = el("ul", "room-list ex-list");
+    function paintList() {
+      list.replaceChildren();
+      const want = rows.filter(function(x) {
+        if (!x || typeof x !== "object" || String(x.seller || "").toLowerCase() === me) return false;
+        if (exFilter && x.slot !== exFilter && x.kind !== exFilter) return false;
+        return !exText || String(x.name || "").toLowerCase().indexOf(exText.toLowerCase()) >= 0;
+      });
+      if (!want.length) list.append(el("li", "room-row", "Nothing on the counter that matches."));
+      want.slice(0, 60).forEach(function(x) {
+        const li = el("li", "room-row ex-row " + rarityClass(x.rarity));
+        li.append(el("b", "ex-name", exName(x)), el("span", "ex-meta", " " + String(+x.price) + " gold \u00b7 " + clean(String(x.seller || "?"), 30)));
+        li.append(exBtn("Buy", "vs-buy", "shop_buy", { id: String(+x.id) }));
+        list.append(li);
+      });
+    }
+    pick.addEventListener("change", function() { exFilter = pick.value; paintList(); });
+    find.addEventListener("input", function() { exText = find.value; paintList(); });
+    paintList();
+    box.append(el("h4", "room-h", "On the counter"), bar, list);
+
+    const own = rows.filter(function(x) { return x && String(x.seller || "").toLowerCase() === me; });
+    box.append(el("h4", "room-h", "Your listings (" + own.length + " of " + max + ")"));
+    if (!own.length) mine.append(el("li", "room-row", "You have nothing listed."));
+    own.forEach(function(x) {
+      const li = el("li", "room-row ex-row " + rarityClass(x.rarity));
+      li.append(el("b", "ex-name", exName(x)), el("span", "ex-meta", " " + String(+x.price) + " gold \u00b7 " + String(+x.ends_in_h) + " h left"));
+      li.append(exBtn("Cancel", "quiet", "shop_unstock", { id: String(+x.id) }));
+      mine.append(li);
+    });
+    box.append(mine);
+
+    box.append(el("h4", "room-h", "List something"));
+    const bag = Array.isArray(h.sellable) ? h.sellable : [];
+    if (!bag.length || own.length >= max) {
+      box.append(el("p", "note", own.length >= max ? "The Factor is holding all he will for you. Cancel a listing first." : "You have nothing the Factor will take. Crafted gear, wearables, materials and goods can be listed."));
+      return box;
+    }
+    const form = el("p", "ex-bar");
+    const item = el("select", "ex-item"); item.setAttribute("aria-label", "What to sell");
+    bag.slice(0, 80).forEach(function(x) { const op = el("option", "", exName(x)); op.value = clean(String(x.key || x.name), 60); item.append(op); });
+    const price = el("input", "ex-price"); price.type = "number"; price.min = "1"; price.max = "99999"; price.placeholder = "Price in gold"; price.setAttribute("aria-label", "Price in gold");
+    const qty = el("input", "ex-qty"); qty.type = "number"; qty.min = "1"; qty.value = "1"; qty.setAttribute("aria-label", "How many");
+    form.append(item, price, qty, exBtn("Put it on the counter", "vs-open-btn", "shop_stock", function() {
+      return { item: item.value, price: price.value, qty: qty.value || "1" };
+    }));
+    box.append(form);
+    return box;
+  }
   function paintViewershop() {
     if (!vsRoot) return;
     vsRoot.replaceChildren();
@@ -11713,6 +11799,7 @@ function finderOpen(r) {
     const top = el("p", "mhline"); top.append(el("span", "mhlabel", "Signed in as "), el("b", "mhname", who()));
     vsRoot.append(top);
     const h = myHeroRow();
+    vsRoot.append(exchangeCard(h || {}, last && last.payload));
     const card = el("div", "vs-card hub-card");
     card.append(el("h3", "room-h", SHOP_VS_TEXT.title || "Stalls"));
     card.append(el("p", "note", SHOP_VS_TEXT.intro || "Any hero may set up a stall and sell to the others. The town takes a small cut and keeps the street tidy."));

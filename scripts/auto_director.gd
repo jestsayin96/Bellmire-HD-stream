@@ -182,6 +182,10 @@ func _unhandled_input(ev: InputEvent) -> void:
             _set_on(not on)
             get_viewport().set_input_as_handled()
             return
+        if ev.keycode == KEY_APOSTROPHE:
+            _layout_dump()
+            get_viewport().set_input_as_handled()
+            return
         if ev.keycode == KEY_BACKSLASH:
             _gear_showcase()
             get_viewport().set_input_as_handled()
@@ -933,3 +937,44 @@ func _best(avoid: String = "") -> Dictionary:
         # hand back an empty shot - the caller would freeze on its current subject.
         best = _fallback_shot(avoid)
     return best
+
+## apostrophe key: write every placed thing's footprint and how high it sits above the ground to
+## user://layout_dump.json, so overlaps, floating props and misplaced buildings can be audited from numbers.
+func _layout_dump() -> void:
+    var out: Array = []
+    for c in town.get_children():
+        _dump_node(c, out, 0)
+    var v = town.get("valley")
+    if v != null:
+        for c in (v as Node).get_children():
+            _dump_node(c, out, 0)
+    var f := FileAccess.open("user://layout_dump.json", FileAccess.WRITE)
+    if f:
+        f.store_string(JSON.stringify(out))
+        f.close()
+    print("[LAYOUT] dumped ", out.size(), " nodes to user://layout_dump.json")
+
+func _dump_node(n: Node, out: Array, depth: int) -> void:
+    if not (n is Node3D) or n is Camera3D or n is Light3D or n is CPUParticles3D or n is GPUParticles3D:
+        return
+    var n3 := n as Node3D
+    var box := AABB()
+    var have := false
+    var meshes := 0
+    var st: Array = [n3]
+    while not st.is_empty():
+        var c: Node = st.pop_back()
+        if c is MeshInstance3D and (c as MeshInstance3D).mesh != null and (c as MeshInstance3D).visible:
+            var mi := c as MeshInstance3D
+            var wb: AABB = mi.global_transform * mi.get_aabb()
+            box = wb if not have else box.merge(wb)
+            have = true
+            meshes += 1
+        for g in c.get_children():
+            st.append(g)
+    if not have:
+        return
+    var p := n3.global_position
+    out.append({"n": String(n.name), "cls": n.get_class(), "sc": String(n.scene_file_path), "x": snappedf(p.x, 0.01), "z": snappedf(p.z, 0.01),
+        "y": snappedf(p.y, 0.01), "g": snappedf(float(town.call("height_at", p.x, p.z)), 0.01), "mn": [snappedf(box.position.x, 0.01), snappedf(box.position.y, 0.01), snappedf(box.position.z, 0.01)],
+        "mx": [snappedf(box.end.x, 0.01), snappedf(box.end.y, 0.01), snappedf(box.end.z, 0.01)], "m": meshes, "p": String(n.get_parent().name)})

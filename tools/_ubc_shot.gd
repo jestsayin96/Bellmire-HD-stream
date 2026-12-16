@@ -124,6 +124,10 @@ func _run() -> void:
         await _portraits()
     if only.contains("mannequin"):
         await _mannequin()
+    if only.contains("roles"):
+        await _roles()
+    if only.contains("game"):
+        await _game()
     if only.contains("idles"):
         await _idles()
     if only == "" or only.contains("motion"):
@@ -200,6 +204,91 @@ func _mannequin() -> void:
     src.queue_free()
     v.queue_free()
     await _frames(5)
+
+## every trade, man and woman, standing with their tools
+func _roles() -> void:
+    _quiet = true
+    var names: Array = Universal.TRADES.keys()
+    for female: bool in [false, true]:
+        var made: Array = []
+        for i in names.size():
+            var v: Node3D = Universal.person(names[i], i * 4 + 1, female)
+            _t.add_child(v)
+            v.global_position = _at + Vector3((i % 4 - 1.5) * 1.5, 0, -2.6 * (i / 4))
+            made.append(v)
+        var who := "f" if female else "m"
+        _look(_at + Vector3(0, 3.4, 6.2), _at + Vector3(0, 0.7, -1.2), 40.0)
+        await _save("12_roles_%s" % who)
+        for i in names.size():
+            var v: Node3D = made[i]
+            _look(v.global_position + Vector3(0.9, 1.5, 2.4), v.global_position + Vector3(0, 0.9, 0), 40.0)
+            for n: Node3D in made:
+                n.visible = n == v
+            await _save("12_role_%s_%s" % [who, names[i]])
+        for n: Node3D in made:
+            n.queue_free()
+        await _frames(5)
+
+## the town's own people with the flag forced on (run with UBC_ON=1): who got a new body, how
+## they are animated, and one close look per trade
+func _game() -> void:
+    _quiet = false
+    var people: Array = []
+    for n: Node in _t.find_children("*", "Node3D", true, false):
+        if n.get("person_name") != null and n.get("_mdl") != null and Universal.TRADES.has(n.get("role")) and n.get("_anim") != null:
+            people.append(n)
+    var by := {}
+    for n: Node3D in people:
+        by[n.get("role")] = int(by.get(n.get("role"), 0)) + 1
+    print("[UBC-GAME] universal townsfolk=", people.size(), " ", by)
+    for c in root.find_children("*", "CanvasLayer", true, false):
+        (c as CanvasLayer).visible = false
+    var seen := {}
+    var clips := {}
+    var glide := 0
+    var samples := 0
+    var glide_clips := {}
+    var last := {}
+    for tick in 40:
+        var t0 := Time.get_ticks_msec()
+        while Time.get_ticks_msec() - t0 < 500:
+            await process_frame
+        for n: Node3D in people:
+            if not is_instance_valid(n):
+                continue
+            var ap: AnimationPlayer = n.get("_anim")
+            var c := String(ap.current_animation)
+            clips[c] = int(clips.get(c, 0)) + 1
+            # catch a trade at its work, once each
+            var job := "%s/%s" % [n.get("role"), c]
+            if n.visible and not c.begins_with("Walking") and c != "Idle" and c != "Cheer" and not clips.has(job):
+                clips[job] = 1
+                var at := n.global_position + Vector3(0, 0.9, 0)
+                _look(at + n.global_transform.basis.z.normalized() * 3.2 + Vector3(1.4, 1.6, 0), at, 45.0)
+                await _save("15_work_%s_%s" % [n.get("role"), c])
+            if last.has(n):
+                var moved: float = Vector2(n.global_position.x - last[n].x, n.global_position.z - last[n].z).length()
+                if moved > 0.3 and moved < 2.0 and n.visible:
+                    samples += 1
+                    if not (c.begins_with("Walking") or c.begins_with("Running")):
+                        glide += 1
+                        glide_clips[c] = int(glide_clips.get(c, 0)) + 1
+            last[n] = n.global_position
+    print("[UBC-GAME] clips seen ", clips)
+    print("[UBC-GAME] moving samples=", samples, " moving without a walk or run clip=", glide, " ", glide_clips)
+    for n: Node3D in people:
+        var role: String = n.get("role")
+        if seen.has(role) or not is_instance_valid(n) or not n.visible:
+            continue
+        seen[role] = true
+        var fwd := n.global_transform.basis.z.normalized()
+        for k in 2:
+            var at := n.global_position + Vector3(0, 0.9, 0)
+            _look(at + fwd * 3.6 + Vector3(0, 2.2, 0), at, 45.0)
+            await _frames(1)
+        await _save("13_game_%s" % role)
+    _rts(_at, 26.0)
+    await _save("14_game_square")
 
 ## the standing clips side by side, each at two moments
 func _idles() -> void:

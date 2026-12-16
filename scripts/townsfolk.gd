@@ -24,6 +24,11 @@ const UACP_SKIN := Color(246.0 / 255.0, 195.0 / 255.0, 159.0 / 255.0, 1.0)
 ## gear (guard, fletcher) or their cast (chief, healer - UACP has no Spellcasting clip) stay KayKit until gear is
 ## remapped onto Fist.L/Fist.R. UACP_ON false puts every role back on its KayKit row in one line.
 const UACP_ON := false   # Mr E 14 Dec: UACP bodies are flat-colour with blank faces; back to the textured KayKit bodies. true = undo
+## Realistic townsfolk (Universal base + outfits, scripts/universal_body.gd). KayKit stays the default until Mr E
+## has approved screenshots. To look without flipping it: run with the environment variable UBC_ON=1.
+const UNIVERSAL_TOWNSFOLK := false
+static var universal := UNIVERSAL_TOWNSFOLK or OS.get_environment("UBC_ON") == "1"
+var _stride_k := 1.0                       # Rig.drive's scale for this body's stride
 const UACP_ROLE := {
 	"farmer": ["Worker_Male", "Worker_Female"],
 	"lumberjack": ["Viking_Male", "Viking_Female"],
@@ -221,7 +226,7 @@ func _gait_step(delta: float) -> void:
 			and _anim.current_animation != "" and Rig.loops(String(_anim.current_animation)) \
 			and not Rig.is_gait(String(_anim.current_animation)):
 		Rig.play(_anim, "Walking_A")     # Mr E: moving across the ground in some other loop = gliding
-	Rig.drive(_anim, _vs, size_k, delta)
+	Rig.drive(_anim, _vs, size_k * _stride_k, delta)
 	# GLIDE GUARD (Mr E 14 Dec): a body covering ground with feet that are not walking -
 	# an idle, a stopped or frozen player, a stand gait - is made to walk. Logs the cause
 	# (first few only) so the real source can be found from the log.
@@ -451,7 +456,22 @@ func _ready() -> void:
 		mpath = ADV + "Rogue.glb"
 	elif not uacp and not ResourceLoader.exists(mpath):
 		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " (no such file)")
-	var sc: PackedScene = load(mpath)
+	var human: Node3D = null
+	if universal and UniversalBody.TRADES.has(role) and get_script() == Townsfolk:
+		human = UniversalBody.person(role, hash(person_name), voice_sex() == "female")
+	if human != null:
+		_mdl = human
+		add_child(_mdl)
+		_stride_k = UniversalBody.STRIDE_K
+		_anim = Rig.find(_mdl)
+		Rig.prep(_anim)
+		_anim.callback_mode_process = POSE_MODE
+		Rig.play(_anim, "Idle")
+		_anim.seek(randf() * 2.0, true)
+		if size_k != 1.0:
+			_mdl.scale = Vector3.ONE * size_k
+			body_r *= size_k
+	var sc: PackedScene = load(mpath) if human == null else null
 	if sc:
 		_mdl = sc.instantiate()
 		add_child(_mdl)

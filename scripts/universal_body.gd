@@ -14,8 +14,36 @@ const SKIN_LIGHT_F := ROOT + "base/T_Superhero_Female_Light.png"
 const ANIM := ROOT + "anim/UAL1_Standard.glb"
 const ANIM2 := ROOT + "anim/UAL2_Standard.glb"
 ## our clip name -> UAL clip
-const CLIPS := {"Idle": "Idle_Loop", "Walking_A": "Walk_Loop",
+const CLIPS := {"Idle": "Idle_Loop", "Walking_A": "Walk_Loop", "Walking_B": "Walk_Loop",
+        "Walking_C": "Walk_Carry_Loop", "Running_B": "Jog_Fwd_Loop", "Running_A": "Sprint_Loop",
+        "Idle_B": "Idle_Talking_Loop", "Interact": "Interact", "Use_Item": "Consume", "PickUp": "PickUp_Table",
+        "Cheer": "Yes", "Sit_Chair_Down": "Sitting_Enter", "Sit_Chair_Idle": "Sitting_Idle_Loop",
+        "Sit_Chair_StandUp": "Sitting_Exit", "Chopping": "TreeChopping_Loop", "Pickaxing": "TreeChopping_Loop",
+        "Hammering": "TreeChopping_Loop", "Sawing": "Fixing_Kneeling", "Digging": "Farm_Harvest",
+        "Working_A": "Interact", "Working_B": "Farm_Watering", "Working_C": "Fixing_Kneeling",
+        "Holding_A": "Idle_Lantern_Loop", "Holding_B": "Idle_Talking_Loop", "Holding_C": "Idle_Lantern_Loop",
+        "Hit_A": "Hit_Chest", "Death_A": "Death01", "1H_Melee_Attack_Chop": "Sword_Attack",
         "Idle_Talk": "Idle_Talking_Loop", "Idle_Arms": "Idle_FoldArms_Loop"}
+## Walk_Loop covers 1.02 m/s where the KayKit walk Rig.GAIT_MPS is written for covers 0.8
+const STRIDE_K := 1.28
+const GEAR := "res://assets/gear/"
+const PROPS := "res://assets/props/"
+const MUG := "res://addons/kaykit_character_pack_adventures/Assets/gltf/mug_full.gltf"
+## the trades: outfit, Peasant colourway, cloth tint, right-hand tool, left-hand tool
+const TRADES := {
+    "farmer": ["Peasant", 1, Color.WHITE, GEAR + "shovel.gltf", ""],
+    "miner": ["Peasant", 3, Color(0.78, 0.74, 0.70), GEAR + "pickaxe.gltf", GEAR + "lantern.gltf"],
+    "lumberjack": ["Ranger", 1, Color.WHITE, GEAR + "axe.gltf", ""],
+    "smith": ["Peasant", 3, Color(0.58, 0.46, 0.40), GEAR + "hammer.gltf", GEAR + "tongs.gltf"],
+    "merchant": ["Peasant", 2, Color(1.25, 0.80, 0.70), GEAR + "journal_closed.gltf", ""],
+    "trader": ["Ranger", 1, Color(1.30, 1.00, 0.70), GEAR + "map_rolled.gltf", ""],
+    "miller": ["Peasant", 1, Color(1.28, 1.26, 1.20), PROPS + "Bag.gltf", ""],
+    "innkeeper": ["Peasant", 2, Color(1.05, 0.92, 0.72), MUG, ""],
+}
+const HAIR_M := [["Hair_SimpleParted"], ["Hair_SimpleParted", "Hair_Beard"], ["Hair_Long"]]
+const HAIR_F := [["Hair_Long"], ["Hair_Buns"]]
+const HAIR_TINTS := [Color(0.34, 0.22, 0.13), Color(0.62, 0.30, 0.12), Color(0.12, 0.09, 0.07),
+        Color(0.72, 0.56, 0.30), Color(0.45, 0.43, 0.40)]
 const HAIR_TINT := Color(0.34, 0.22, 0.13)
 ## base-body skin that stays: head, neck, forearms and hands. The outfit replaces the rest.
 const KEEP_BONES := ["Head", "neck_01", "lowerarm_", "hand_", "index_", "middle_", "ring_", "pinky_", "thumb_"]
@@ -27,7 +55,7 @@ static func available() -> bool:
 
 ## colour 1 is the outfit as shipped; 2 and 3 are the pack's other Peasant colourways
 static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light_skin := true,
-        colour := 1, hair_tint := HAIR_TINT) -> Node3D:
+        colour := 1, hair_tint := HAIR_TINT, cloth := Color.WHITE) -> Node3D:
     if not available():
         return null
     var female := outfit.begins_with("Female")
@@ -36,10 +64,18 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
     # shins than the Superhero base, so clothes forced onto the base skeleton stand bow-legged.
     var body := (load(ROOT + "outfits/%s.gltf" % outfit) as PackedScene).instantiate() as Node3D
     var skel := _first(body, "Skeleton3D") as Skeleton3D
+    for mi: MeshInstance3D in _meshes(body):
+        # townsfolk go bare-headed and unarmoured: no ranger hood or pauldron
+        if String(mi.name).contains("Hood") or String(mi.name).contains("Pauldron"):
+            mi.get_parent().remove_child(mi)
+            mi.free()
     var dye := ROOT + "outfits/T_Peasant_%d_BaseColor.png" % colour
     if colour > 1 and outfit.ends_with("Peasant") and ResourceLoader.exists(dye):
         for mi: MeshInstance3D in _meshes(body):
             _reskin(mi, load(dye))
+    if cloth != Color.WHITE:
+        for mi: MeshInstance3D in _meshes(body):
+            _tint(mi, cloth)
     var base := (load(BASE_F if female else BASE) as PackedScene).instantiate()
     for mi: MeshInstance3D in _meshes(base):
         if String(mi.name).to_lower().begins_with("superhero"):
@@ -54,6 +90,59 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
         _wear(skel, ROOT + "hair/%s.gltf" % h, hair_tint)
     _animate(body, skel, outfit)
     return body
+
+## one townsperson of a trade; `seed_i` picks hair and hair colour
+static func person(role: String, seed_i: int, female: bool) -> Node3D:
+    if not TRADES.has(role) or not available():
+        return null
+    var t: Array = TRADES[role]
+    var k := absi(seed_i)
+    var hair: Array = HAIR_F[k % HAIR_F.size()] if female else HAIR_M[k % HAIR_M.size()]
+    var body := build("%s_%s" % ["Female" if female else "Male", t[0]], hair, true, t[1],
+            HAIR_TINTS[(k / 3) % HAIR_TINTS.size()], t[2])
+    if body:
+        hold(body, t[3], "r")
+        hold(body, t[4], "l")
+    return body
+
+## put a tool in a hand. The socket is worked out from the finger bones: the handle runs across the
+## fist, out past the thumb. Mugs, lanterns and bags hang upright instead of turning with the wrist.
+static func hold(body: Node3D, path: String, side: String) -> void:
+    if path == "" or not ResourceLoader.exists(path):
+        return
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var hand := sk.find_bone("hand_" + side)
+    var rest := sk.get_bone_global_rest(hand)
+    var h := rest.origin
+    var m := sk.get_bone_global_rest(sk.find_bone("middle_01_" + side)).origin
+    var thumbward := (sk.get_bone_global_rest(sk.find_bone("index_01_" + side)).origin
+            - sk.get_bone_global_rest(sk.find_bone("pinky_01_" + side)).origin).normalized()
+    var along := (m - h).normalized()
+    var z := (along - thumbward * along.dot(thumbward)).normalized()
+    var x := thumbward.cross(z)
+    var palm := x if x.dot(Vector3(-signf(h.x), -1.0, 0.0)) > 0.0 else -x
+    var socket := Transform3D(Basis(x, thumbward, z), h + (m - h) * 0.85 + palm * 0.025)
+    var att := BoneAttachment3D.new()
+    att.name = "eq_" + side
+    att.bone_name = "hand_" + side
+    sk.add_child(att)
+    var grip := Node3D.new()
+    grip.transform = rest.affine_inverse() * socket
+    att.add_child(grip)
+    var tool := (load(path) as PackedScene).instantiate() as Node3D
+    var f := path.get_file()
+    if f == "lantern.gltf" or f.begins_with("mug_") or f == "Bag.gltf":
+        var up: Node = preload("res://scripts/upright.gd").new()
+        grip.add_child(up)
+        up.add_child(tool)
+        tool.scale = Vector3.ONE * (0.36 if f == "lantern.gltf" else (0.5 if f.begins_with("mug_") else 0.6))
+        tool.position = Vector3(0, -0.18 if f == "lantern.gltf" else (-0.08 if f.begins_with("mug_") else -0.3), 0)
+    else:
+        tool.scale = Vector3.ONE * (0.42 if f == "journal_closed.gltf" else 0.55)
+        # a fist held by the side points a handle level; let the head drop toward the ground
+        if f != "map_rolled.gltf" and f != "journal_closed.gltf":
+            tool.rotation_degrees.x = -122.0 if f == "shovel.gltf" else 58.0      # the shovel model points blade-down
+        grip.add_child(tool)
 
 ## hang a skinned mesh on the villager's skeleton (every part has the same 65 bone names)
 static func _move(mi: MeshInstance3D, skel: Skeleton3D) -> void:

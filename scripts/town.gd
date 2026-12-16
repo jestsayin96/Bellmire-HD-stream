@@ -4223,10 +4223,16 @@ func _dress_landmarks() -> void:
                 ins.modulate = Color(0.92, 0.86, 0.66)
                 ins.outline_size = 14
                 ins.outline_modulate = Color(0.12, 0.08, 0.04)
-                var ip := front + f * 0.12
-                ins.position = Vector3(ip.x, g + 3.35, ip.z)
+                # Mr E 16 Dec: above the wall banners (their tops are at 5.5), on a board of its own so the
+                # beams and shutters behind do not break up the words
+                var ip := front + f * 0.55
+                ins.position = Vector3(ip.x, g + 6.0, ip.z)
                 ins.rotation.y = yaw
                 add_child(ins)
+                var wide := ThemeDB.fallback_font.get_string_size(ins.text, HORIZONTAL_ALIGNMENT_CENTER, -1, ins.font_size).x * ins.pixel_size
+                var plank := StandardMaterial3D.new()
+                plank.albedo_color = Color(0.24, 0.15, 0.08)
+                _box(Vector3(wide + 0.5, 0.62, 0.08), Vector3(ip.x, g + 6.0, ip.z) - f * 0.07, plank, yaw)
                 for sgn in [-1.0, 1.0]:
                     _livery_banner(front + side * (float(sgn) * 3.0) + f * 0.25, yaw, lv, g + 5.5)
                     _glow(front + side * (float(sgn) * 1.6) + f * 0.6 + Vector3(0, g + 2.6, 0), Color(1.0, 0.75, 0.45), 0.8, 7.0)
@@ -4566,7 +4572,7 @@ func _build_logistics_hub(wood: Material) -> void:
     var grass := get_node_or_null("ToonGrass")
     if grass != null and grass.get("material") != null:
         var mat: ShaderMaterial = grass.get("material")
-        var list := PackedVector3Array()
+        var list := PackedVector3Array(hub_grass_holes)
         for zz in [-hd * 0.5, hd * 0.5]:
             for xx in [-hw * 0.66, 0.0, hw * 0.66]:
                 list.append(Vector3(cx + xx, cz + zz, maxf(hd * 0.55, hw * 0.36)))
@@ -4931,6 +4937,16 @@ func _build_range(wood: Material) -> void:
 ## Mr E 15 Dec: a stray tree stood in the archery lane. The country and meadow scatters run after the range is
 ## built, so they can plant into it. Free any tree (a node whose name carries "Tree") inside the lane's box.
 var hub_grass_holes := PackedVector3Array()
+
+## circles (x, z, radius) the toon grass stays out of
+func _keep_grass_out(circles: Array) -> void:
+    for c: Vector3 in circles:
+        hub_grass_holes.append(c)
+    var grass := get_node_or_null("ToonGrass")
+    if grass != null and grass.get("material") != null:
+        var mat: ShaderMaterial = grass.get("material")
+        mat.set_shader_parameter("pools", hub_grass_holes.slice(0, 24))
+        mat.set_shader_parameter("pool_count", mini(hub_grass_holes.size(), 24))
 
 func _clear_range_lane() -> void:
     var n_freed := 0
@@ -5432,6 +5448,8 @@ func _build_scar() -> void:
     _livery_banner(post + side * 2.6 - dir * 0.25, face, String(livery_of.get("garrison", "blue")), pg + 3.0)
     _objs.append([post, 4.0])
     _post_comforts(post, -dir, side, pg)
+    # Mr E 16 Dec: the guards stood knee-deep in meadow - the ground round the post is trodden bare
+    _keep_grass_out([Vector3(post.x, post.z, 7.0)])
     # the Delvers' Road: from the north gate's cobbles on to the guild post, then
     # a worn track the last stretch to the mouth
     var gate := Vector3.ZERO

@@ -83,3 +83,4 @@ Still imperfect: dark slivers can show behind the knee and at the collar; the cr
 | FX-9 B-E, FX-12 B, FX-13 B | names clamp, bunching reads 0 in the log, shops dressed, tiers rendered; miniboss poses fixed; frame rate needs no chunking |
 | FX-11 C-E (loot, personality) | personality done in B3; the loot half was NOT revisited |
 | hub lint | no lint tool in the hub worktree; `node --check app.js` passes |
+| chibi spot-check (flags off, temporarily) | PASS | z_chibi_*: 97 of 97 KayKit, no script errors; flags put back to true |

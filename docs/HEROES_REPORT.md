@@ -48,6 +48,39 @@ watch a whole raid to confirm raiders and runners behave as before.
 - Still there: a robe is rigid, so a hero leaning far over looks like a tipped cone.
 - The dungeon fight (floor 3, 9 kills, no errors) was only partly framed, so judge that one in the game.
 
+## Round 4 (fit, after your live look)
+
+Checked with `tools/_fit.gd`: all 15 classes, man and woman, from front, side, back and top, in the strips under
+`renders/fit/` (`before_*` and `after_*`; the images are local, not committed). Your screenshots did not come
+through, so I worked from your descriptions.
+
+**What was wrong and is fixed**
+- **Crossbow** (`7fe32e32`): now level and pointing where the hero faces, at rest, walking and aiming. Bows are
+  held upright and staffs stand up (staffs still follow the hand in melee swings).
+- **Green blocks by the ears:** the quiver's arrows, hung at chibi size. It is now slung across the back.
+- **Pale tag on the chest** (`cbd52b6b`): the rank sash, a floating box. It is now painted on the clothes and
+  moves with them, as are the amulet chain, gloves and boot cuffs, so they fit both sexes by construction.
+  Ring, pendant, clasp and banner sit on the body; elf ears and orc tusks are head-sized; orcs have green skin
+  (it used to tint the sleeves instead).
+- **Capes** (`661e23bb`): hang from the shoulders, follow the back, fall under their own weight below the hips,
+  stay clear of the legs, lie over robes and sway a little.
+- **Armour tiers** (`ff463b0f`): robe-type armour no longer puts a full skirt on barbarians, rangers, rogues,
+  monks and bards; plate classes have knee plates.
+- **Also found:** casters at weapon tiers 1-2 held a grey mallet (now the gilded sceptre, chibi casters too);
+  mages and warlocks were bald under their hats.
+
+**Still off**
+- The sword is carried pointing forward and up from the hip, as the chibis do. I left it.
+- The crossbow is aimed one-handed and hangs at the hip at rest; there is no two-handed animation.
+- The cape is a single sheet: it can pass through the quiver strap, a banner or a very wide swing of an arm.
+- From the side a walking robe swings open and looks hollow above the boots.
+- The sash edge is ragged where it crosses layered belts.
+- The knight's great helm sits high and reads as a bucket.
+- Checked as posed stills and short strips; watching it live is still yours.
+
+Frame rate is unchanged (95 calm, 72 in a test raid, flags on). The `[BODIES]` count still works: 0 chibi with the
+flags on, all chibi with them off.
+
 ## Decisions for you
 
 1. **Flip the flags?** `UNIVERSAL_HEROES` and `UNIVERSAL_TOWNSFOLK` in `scripts/townsfolk.gd`.

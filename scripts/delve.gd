@@ -3277,7 +3277,7 @@ func _teleport_pad() -> void:
 
 func _finish() -> void:
 	if is_teleport_floor(floor_no) and state != "home" and not _alive().is_empty():
-		_say("%s find the old teleporter on floor %d and step onto it - a flash, and they are home. (It only goes up.)" % [_names(), floor_no])
+		_say("%s %s the old teleporter on floor %d and %s onto it - a flash, and %s home." % [_names(), ("finds" if party.size() == 1 else "find"), floor_no, ("steps" if party.size() == 1 else "step"), ("they are" if party.size() > 1 else "they are")])
 		print("[TELEPORT] floor ", floor_no, " party ", _names())
 		_finish_now()
 		return

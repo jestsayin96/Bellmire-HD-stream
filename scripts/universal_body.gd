@@ -111,6 +111,7 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
         _wear(skel, ROOT + "hair/%s.gltf" % h, hair_tint)
     _animate(body, skel, outfit)
     body.scale = Vector3.ONE * SCALE
+    body.set_meta("universal", true)
     return body
 
 ## ---- heroes. Plate is cut from the Ranger outfit's own surface (tools/blender/make_plate.py).
@@ -248,17 +249,37 @@ const HELD_K := {"WarhammerModel.glb": 0.7, "Skeleton_Crossbow.gltf": 0.7, "cros
 
 ## one townsperson of a trade; `seed_i` picks hair and hair colour
 static func person(role: String, seed_i: int, female: bool) -> Node3D:
-    if not TRADES.has(role) or not available():
+    if not available():
         return null
-    var t: Array = TRADES[role]
     var k := absi(seed_i)
+    # watch, chapel and guild folk dress as the matching calling, with their own role's props
+    if NPC_AS.has(role):
+        var npc := hero(NPC_AS[role], female, k)
+        if npc:
+            Gear.dress_role(npc, role, k)
+            return npc
+    var t: Array = TRADES.get(role, ["Peasant", 1 + k % 3, Color.WHITE, "", ""])
     var hair: Array = HAIR_F[k % HAIR_F.size()] if female else HAIR_M[k % HAIR_M.size()]
     var body := build("%s_%s" % ["Female" if female else "Male", t[0]], hair, true, t[1],
             HAIR_TINTS[(k / 3) % HAIR_TINTS.size()], t[2])
     if body:
-        hold(body, t[3], "r")
-        hold(body, t[4], "l")
+        if TRADES.has(role):
+            hold(body, t[3], "r")
+            hold(body, t[4], "l")
+        else:
+            Gear.dress_role(body, role, k)
     return body
+
+const NPC_AS := {"guard": "warden", "gateguard": "warden", "watch": "warden", "lookout": "ranger", "fletcher": "ranger",
+        "chief": "sage", "healer": "cleric", "priest": "cleric", "apothecary": "sage", "crier": "bard", "bandit": "rogue"}
+
+## the ground ring that tells one calling from another at the game camera
+static func ring_colour(cls: String) -> Color:
+    var d: Dictionary = HEROES.get(cls, {})
+    var c: Color = d.get("cape", d.get("robe", d.get("mantle", d.get("cloth", Color(1.0, 0.82, 0.3)))))
+    if d.has("metal"):
+        c = d["metal"]
+    return Color.from_hsv(c.h, c.s, maxf(c.v, 0.85))
 
 ## put a tool in a hand. The socket is worked out from the finger bones: the handle runs across the
 ## fist, out past the thumb. Mugs, lanterns and bags hang upright instead of turning with the wrist.

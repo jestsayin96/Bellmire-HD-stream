@@ -460,14 +460,18 @@ func _ready() -> void:
 	elif not uacp and not ResourceLoader.exists(mpath):
 		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " (no such file)")
 	var human: Node3D = null
-	if universal and UniversalBody.TRADES.has(role) and get_script() == Townsfolk:
-		human = UniversalBody.person(role, hash(person_name), voice_sex() == "female")
+	if universal and get_script() == Townsfolk:
+		human = UniversalBody.person(gear_role if gear_role != "" else role, hash(person_name), voice_sex() == "female")
 	elif universal_heroes and get("roster") != null and get("user_id") != null:
 		var rost = get("roster")
 		var hd: Dictionary = rost.get_hero(String(get("user_id")))
 		if not hd.is_empty():
 			var fem: bool = String(rost.voice_of(hd)).begins_with("female") if rost.has_method("voice_of") else voice_sex() == "female"
 			human = UniversalBody.hero(String(hd["class"]), fem, hash(person_name))
+			if human != null and get_node_or_null("SelectRing") == null:
+				var ring := make_ring(0.62, UniversalBody.ring_colour(String(hd["class"])))
+				ring.name = "SelectRing"
+				add_child(ring)
 	if human != null:
 		_mdl = human
 		add_child(_mdl)

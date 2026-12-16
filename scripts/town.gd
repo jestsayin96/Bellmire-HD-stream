@@ -4220,7 +4220,7 @@ func _build_sawmill(wood: Material) -> void:
     _timber_stack(yard, atan2(side.x, side.z), wood)
     _timber_stack(yard + f * -5.0, atan2(side.x, side.z), wood)
     # KayKit Resource Bits (CC0): stacked timber, planks and pallets in the yard
-    for kp in [["Wood_Log_Stack", 2.0, 1.0], ["Wood_Planks_Stack_Large", 4.5, -1.5], ["Wood_Planks_Stack_Medium", 6.5, 1.0], ["Pallet_Wood_Covered_A", 8.5, -0.5], ["Wood_Log_A", 3.0, 3.5], ["Wood_Log_A", 5.0, 4.0]]:
+    for kp in [["Wood_Log_Stack", 2.0, 1.0], ["Wood_Planks_Stack_Large", 4.5, -1.5], ["Wood_Planks_Stack_Medium", 6.5, 1.0], ["Pallet_Wood_Covered_A", 8.5, -0.5], ["Wood_Log_A", 3.0, 3.5], ["Wood_Log_A", 5.0, 4.0], ["Wood_Planks_Stack_Small", 7.0, -3.0], ["Wood_Plank_A", 9.5, 2.0], ["Wood_Plank_B", 10.0, 3.2], ["Wood_Log_B", 4.0, -4.0], ["Pallet_Wood", 11.0, 0.5], ["Fuel_A_Barrel", 1.0, -3.5], ["Parts_Pile_Small", 12.0, -1.5]]:
         var kq: Vector3 = yard + side * float(kp[1]) + f * float(kp[2])
         if is_clear(kq, 1.2):
             _spawn_raw("res://assets/props/kk/", String(kp[0]), Vector3(kq.x, height_at(kq.x, kq.z), kq.z), atan2(side.x, side.z) + float(kp[2]) * 0.3, 2.2)
@@ -4355,7 +4355,7 @@ func _build_mine(wood: Material) -> void:
         var pb := best + face * rng.randf_range(4, 9) + side * rng.randf_range(3.0, 6.0)
         _spawn_raw(NATURE, "Pebble_Round_" + str([1, 3][rng.randi() % 2]), Vector3(pb.x, height_at(pb.x, pb.z), pb.z), rng.randf_range(0, TAU), rng.randf_range(3.0, 6.0))
     # KayKit Resource Bits (CC0): ore, nuggets and ingots outside the adit
-    for kp in [["Iron_Nuggets", 3.5, 4.0], ["Gold_Nuggets", -3.5, 4.5], ["Silver_Nuggets", 4.2, 6.0], ["Stone_Chunks_Large", -4.5, 6.5], ["Iron_Bars_Stack_Medium", 5.5, 3.0], ["Copper_Bars_Stack_Small", -5.5, 3.0], ["Pallet_Wood", 0.0, 9.0]]:
+    for kp in [["Iron_Nuggets", 3.5, 4.0], ["Gold_Nuggets", -3.5, 4.5], ["Silver_Nuggets", 4.2, 6.0], ["Stone_Chunks_Large", -4.5, 6.5], ["Iron_Bars_Stack_Medium", 5.5, 3.0], ["Copper_Bars_Stack_Small", -5.5, 3.0], ["Pallet_Wood", 0.0, 9.0], ["Copper_Nuggets", 6.5, 5.0], ["Iron_Bars_Stack_Small", -7.0, 4.0], ["Gold_Bars_Stack_Small", 7.5, 2.0], ["Silver_Bars_Stack_Small", -8.0, 6.0], ["Stone_Chunks_Small", -3.0, 8.0], ["Stone_Bricks_Stack_Medium", 8.0, 7.5], ["Parts_Pile_Medium", -6.0, 9.5], ["Fuel_B_Barrels", 3.0, 10.5], ["Iron_Nugget_Large", -2.0, 3.0]]:
         var kq: Vector3 = best + side * float(kp[1]) + face * float(kp[2])
         _spawn_raw("res://assets/props/kk/", String(kp[0]), Vector3(kq.x, height_at(kq.x, kq.z), kq.z), yaw + float(kp[1]) * 0.4, 2.2)
     _objs.append([best, 9.0])

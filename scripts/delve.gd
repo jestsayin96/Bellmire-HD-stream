@@ -4928,6 +4928,16 @@ func _tags_tick(delta: float) -> void:
 		for s in sts:
 			words.append(String(s[0]))
 		lb.text = " · ".join(words)
+		# Mr E 16 Dec: a tight party printed "frightened" over "frightened" - each neighbour already
+		# tagged pushes this one a line further up
+		var above := 0
+		for o in party:
+			if o == m:
+				break
+			var ol = _tags.get(String(o["uid"]))
+			if ol != null and is_instance_valid(ol) and ol.visible and is_instance_valid(o["body"]) and (o["body"] as Node3D).global_position.distance_to(b.global_position) < 2.2:
+				above += 1
+		lb.offset = Vector2(0, -62 + 44 * above)
 		lb.modulate = sts[0][1]
 		lb.visible = true
 		# anchored where the name is, pushed down in the billboard's own plane: always just under the name
@@ -5090,11 +5100,17 @@ func _bark_any(kind: String) -> void:
 
 ## a bark as a speech bubble - the same parchment plate as the crier's in town
 ## (UiTheme.style_bubble), over the delver's head for three seconds
+var _last_bubble: Label3D = null
+
 func _say_bubble(m: Dictionary, text: String) -> void:
 	var b: Node3D = m["body"]
 	if not is_instance_valid(b) or not b.is_inside_tree() or dun == null:
 		return
+	# Mr E 16 Dec: a party stands shoulder to shoulder, so one bubble at a time - the newest
+	if _last_bubble != null and is_instance_valid(_last_bubble):
+		_last_bubble.queue_free()
 	var lb := Label3D.new()
+	_last_bubble = lb
 	UiTheme.style_bubble(lb)
 	lb.width = 360.0
 	lb.text = text

@@ -1341,6 +1341,8 @@ var results_pooled := 0
 static var results_total := {}      # kind -> count across every creature (survives a corpse being freed)
 
 ## raids.gd still calls the old name; it is the same result now
+static var _near_nums: Array = []      # [label, where, whose] for every number still in the air
+
 func _number(amount: float, crit: bool) -> void:
     show_result("crit" if crit else "hit", amount)
 
@@ -1382,6 +1384,14 @@ func show_result(kind: String, amount := 0.0) -> void:
     var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
     var right := cam.global_basis.x if cam else Vector3.RIGHT      # sideways ON SCREEN, not along the floor
     var p := global_position + right * (side + randf_range(-0.15, 0.15)) + Vector3(0, _height() * 0.8 + 0.3 - 0.5 * lane, 0)
+    # several creatures hit in one beat printed their numbers on top of each other: step up over neighbours'
+    _near_nums = _near_nums.filter(func(e): return is_instance_valid(e[0]))
+    var crowd := 0
+    for e: Array in _near_nums:
+        if (e[1] as Vector3).distance_to(global_position) < 3.0 and e[2] != get_instance_id():
+            crowd += 1
+    p.y += float(look["size"]) * lb.pixel_size * 0.95 * float(mini(crowd, 5))      # one text height each
+    _near_nums.append([lb, global_position, get_instance_id()])
     lb.global_position = p
     var life := 1.3 if kind == "crit" else 0.9
     if kind == "crit":
@@ -1467,6 +1477,11 @@ func die() -> void:
     _dead = true
     _dead_anchor = global_position
     move_dir = Vector3.ZERO
+    # Mr E 16 Dec: the dead keep no name, ring or health bar
+    for part: String in ["name_tag", "SelectRing", "hpbar"]:
+        var p3 := get_node_or_null(NodePath(part)) as Node3D
+        if p3:
+            p3.visible = false
     # SV-199-D: death sfx by family / boss flag
     var _fam := String(def.get("family", ""))
     var _boss := bool(def.get("boss", false))

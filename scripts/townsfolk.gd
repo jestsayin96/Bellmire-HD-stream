@@ -582,6 +582,8 @@ func _cry(delta: float) -> void:
 	if _shout_t > 0.0:
 		return
 	_shout_t = randf_range(9.0, 16.0)
+	if role != "crier" and not _bubble_room():
+		return                       # someone close is already talking, or the square is loud enough
 	_shout_label()
 	_shout.text = "\"" + String(shout_lines[randi() % shout_lines.size()]) + "\""
 	_shout.visible = true
@@ -598,7 +600,7 @@ func _cry(delta: float) -> void:
 ## make them a crier (shout_lines stays empty, so seats and voices are unchanged)
 var said_once := 0
 func say_once(line: String) -> void:
-	if line == "" or not shout_lines.is_empty():
+	if line == "" or not shout_lines.is_empty() or not _bubble_room():
 		return
 	_shout_label()
 	_shout.text = "\"" + line + "\""
@@ -610,6 +612,26 @@ func say_once(line: String) -> void:
 	st.tween_callback(func() -> void:
 		if is_instance_valid(_shout) and shout_lines.is_empty():
 			_shout.visible = false)
+
+## Mr E 16 Dec: up to 39 bubbles were up at once, printed over each other. Now at most BUBBLE_MAX, none
+## within BUBBLE_GAP of another, and none from someone too far off to be worth reading. The crier always may.
+const BUBBLE_MAX := 4
+const BUBBLE_GAP := 14.0
+const BUBBLE_FAR := 75.0
+static var _talking: Array = []
+
+func _bubble_room() -> bool:
+	_talking = _talking.filter(func(v): return is_instance_valid(v) and v._shout != null and v._shout.visible)
+	if _talking.size() >= BUBBLE_MAX:
+		return false
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam != null and cam.global_position.distance_to(global_position) > BUBBLE_FAR:
+		return false
+	for v: Node3D in _talking:
+		if v != self and v.global_position.distance_to(global_position) < BUBBLE_GAP:
+			return false
+	_talking.append(self)
+	return true
 
 func _shout_label() -> void:
 	if _shout == null:

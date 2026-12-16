@@ -178,9 +178,6 @@ func _portraits() -> void:
     await _save("6_hero_game_camera")
     _rts(mid, 11.0)
     await _save("7_hero_zoomed")
-    m.scale = Vector3.ONE * 1.25
-    await _save("7b_hero_zoomed_villager_x125")
-    m.scale = Vector3.ONE
     print("[UBC] head height: villager=", snappedf(_bone(m, "Head").y, 0.01),
             " hero=", snappedf(_bone(hero, "head").y, 0.01),
             " tris: villager=", _tris(m), " female=", _tris(f) if is_instance_valid(f) else -1, " hero=", _tris(hero))

@@ -24,8 +24,10 @@ const CLIPS := {"Idle": "Idle_Loop", "Walking_A": "Walk_Loop", "Walking_B": "Wal
         "Holding_A": "Idle_Lantern_Loop", "Holding_B": "Idle_Talking_Loop", "Holding_C": "Idle_Lantern_Loop",
         "Hit_A": "Hit_Chest", "Death_A": "Death01", "1H_Melee_Attack_Chop": "Sword_Attack",
         "Idle_Talk": "Idle_Talking_Loop", "Idle_Arms": "Idle_FoldArms_Loop"}
-## Walk_Loop covers 1.02 m/s where the KayKit walk Rig.GAIT_MPS is written for covers 0.8
-const STRIDE_K := 1.28
+## Mr E 16 Dec: at true size they read small beside the chibi heroes - 125%
+const SCALE := 1.25
+## Walk_Loop covers 1.02 m/s where the KayKit walk Rig.GAIT_MPS is written for covers 0.8; a bigger body strides further
+const STRIDE_K := 1.28 * SCALE
 const GEAR := "res://assets/gear/"
 const PROPS := "res://assets/props/"
 const MUG := "res://addons/kaykit_character_pack_adventures/Assets/gltf/mug_full.gltf"
@@ -89,6 +91,7 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
     for h: String in hair:
         _wear(skel, ROOT + "hair/%s.gltf" % h, hair_tint)
     _animate(body, skel, outfit)
+    body.scale = Vector3.ONE * SCALE
     return body
 
 ## one townsperson of a trade; `seed_i` picks hair and hair colour

@@ -469,7 +469,7 @@ func _ready() -> void:
 		Rig.play(_anim, "Idle")
 		_anim.seek(randf() * 2.0, true)
 		if size_k != 1.0:
-			_mdl.scale = Vector3.ONE * size_k
+			_mdl.scale *= size_k
 			body_r *= size_k
 	var sc: PackedScene = load(mpath) if human == null else null
 	if sc:

@@ -280,6 +280,9 @@ func _equip_forged(h: Dictionary, key: String, tier: int) -> String:
 	var t := mini(tier, Roster.forged_max(list))
 	if t <= int(h.get(slot, 0)):
 		return " It is no better than what you already carry."
+	var from: Dictionary = h.get("forged_from", {})       # the Exchange gives this rise back if the piece is sold
+	from[slot] = int(h.get(slot, 0))
+	h["forged_from"] = from
 	h[slot] = t
 	if roster:
 		roster._stamp(h)

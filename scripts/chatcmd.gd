@@ -146,6 +146,7 @@ var goal_test_fn: Callable
 ## file is that a subset is never a second source of truth. So while this is unset, !solo
 ## emits the signal and says only what is true whichever way the town goes.
 var solo_ask: Callable
+var exchange_fn: Callable           # (user_id, words) -> the Factor's answer (town sets it)
 ## L18: when each viewer last used a command (Time ticks, ms) - the director favours
 ## the freshest chatters and their name glows for a few seconds (HeroBody.glow)
 static var last_cmd := {}
@@ -713,6 +714,8 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "hero":     out = _needs(user_id, func(): return _with_hub(roster.describe(user_id) + _dur_tail(user_id)))
         "inventory", "inv", "bag", "items":
                     out = _needs(user_id, func(): return _with_hub(inventory(user_id)))
+        "exchange", "market":
+                    out = _needs(user_id, func(): return _with_hub(String(exchange_fn.call(user_id, " ".join(parts.slice(1))))) if exchange_fn.is_valid() else "")
         "weapon":   out = _needs(user_id, func(): return _with_hub(_weapon_line(user_id)))
         "armour":   out = _needs(user_id, func(): return _with_hub(_armour_line(user_id)))
         "delve":

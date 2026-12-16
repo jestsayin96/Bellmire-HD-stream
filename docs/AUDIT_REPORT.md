@@ -67,3 +67,5 @@ Checked with large close-ups (`tools/_fit.gd` sets `head`, `hats`, `body`, `kit`
 
 Still imperfect: dark slivers can show behind the knee and at the collar; the crossbow is one-handed (no two-handed clip).
 | B2 door guards | DONE | b2_post_12/23/relief: three at the post day and night, two braziers and a bench, the warm place rotates every 7 minutes; strays are fought there; delvers are never pulled up |
+| B4 the Exchange | DONE (game) | `scripts/exchange.gd`: Factor's stall (b4_exchange), 6 listings, 7-day return, 10% tax, seller's share to their bank, `!exchange` chat command. `tools/_exchange_test.gd`: 21/21 pass. Gear is only a tier per slot, so a tradeable piece is an entry on `forged`; listing the piece that raised a tier gives the rise back |
+| B4 hub rows | NOTE | the live `hub_actions` table only admits a fixed list of kinds, so the Exchange rides `shop_stock` / `shop_buy` / `shop_unstock` with `"at":"exchange"`; no database change needed |

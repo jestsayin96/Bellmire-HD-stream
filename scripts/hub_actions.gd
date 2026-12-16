@@ -184,6 +184,16 @@ static func clean(v: Variant) -> String:
 
 ## kind + args -> the chat line the viewer could have typed, or {"refuse": why}.
 static func translate(kind: String, args: Dictionary) -> Dictionary:
+    # B4: the Exchange rides the stall kinds (the queue's table only admits those) with "at": "exchange"
+    if String(args.get("at", "")) == "exchange" and kind in ["shop_stock", "shop_buy", "shop_unstock"]:
+        var xi := int(args.get("id", 0))
+        if kind == "shop_stock":
+            var xn := clean(args.get("item", ""))
+            var xp := int(args.get("price", 0))
+            if xn == "" or xp <= 0: return {"refuse": "Name the item and set a price."}
+            return {"exchange": "list", "x_item": xn, "x_price": xp, "x_qty": int(args.get("qty", 1))}
+        if xi <= 0: return {"refuse": "Say which listing."}
+        return {"exchange": "buy" if kind == "shop_buy" else "cancel", "x_id": xi}
     match kind:
         "enlist":
             var c := clean(args.get("calling", args.get("class", "")))
@@ -630,6 +640,15 @@ func decide(row: Dictionary) -> Dictionary:
             return _v("refused", "No hero yet - enlist first.")
         return _v("done", rresult)
     # S287: viewer shops — open/close/stock/unstock/browse/buy bypass.
+    if tr.has("exchange"):
+        if town.get("exchange") == null:
+            return _v("refused", "The Exchange is not open yet.")
+        var xr: Dictionary
+        match String(tr["exchange"]):
+            "list": xr = town.exchange.list_item(uid, String(tr["x_item"]), int(tr["x_price"]), int(tr["x_qty"]))
+            "buy": xr = town.exchange.buy(uid, int(tr["x_id"]))
+            _: xr = town.exchange.cancel(uid, int(tr["x_id"]))
+        return _v("done" if bool(xr.ok) else "refused", String(xr.msg))
     if tr.has("shop"):
         if not town.has_node("ViewerShop"):
             return _v("refused", "The marketplace is not open yet.")

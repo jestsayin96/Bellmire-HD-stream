@@ -297,6 +297,8 @@ func build_payload() -> Dictionary:
         out.merge(town.reputation.snapshot_data())
     if town and town.get("gold_sinks") != null and town.gold_sinks.has_method("snapshot_data"):
         out.merge(town.gold_sinks.snapshot_data())
+    if town and town.get("exchange") != null:       # B4: the counter, for the hub's Exchange panel
+        out.merge(town.exchange.snapshot_data())
     last_build_ms = (Time.get_ticks_usec() - t0) / 1000.0
     return out
 
@@ -1299,6 +1301,8 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         row["craft_recipes"] = _cp["recipes"]
         row["smithy_level"] = _cp["smithy_level"]
         row["craft_stash"] = _cp["stash"]
+        if town.get("exchange") != null:
+            row["sellable"] = town.exchange.sellable(id)
         row["craft_forged"] = _cp["forged"]
         row["craft_forge"] = _cd.get("craft_forge", 0)
         row["craft_armour"] = _cd.get("craft_armour", 0)

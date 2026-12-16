@@ -502,6 +502,10 @@ var notables: Notables
 var harbinger_node = null
 var strays_node = null
 var dragon_event = null
+var exchange = null                 # B4: the consignment stall (scripts/exchange.gd)
+var exchange_spot := Vector3.ZERO
+var _exchange_goods: Node3D = null
+var _exchange_seen := ""
 var chatter_node = null
 var wildlife_node = null
 ## the valley's stock (Economy: a port of the old Sim). Delves bring ore,
@@ -794,6 +798,11 @@ func _ready() -> void:
     add_child(retreat)
     retreat.call_deferred("setup", self)
     var _ViewerShopScript = load("res://scripts/viewer_shop.gd")
+    exchange = preload("res://scripts/exchange.gd").new()
+    exchange.name = "Exchange"
+    add_child(exchange)
+    exchange.call_deferred("setup", self)
+    _build_exchange.call_deferred()
     viewer_shop = _ViewerShopScript.new()
     viewer_shop.name = "ViewerShop"
     add_child(viewer_shop)
@@ -3024,6 +3033,103 @@ func _square_lamps(c: Vector3) -> void:
         if l != null:
             l.omni_range = 13.0
             l.light_energy = 1.1
+
+## the Factor's stall: on the square inside the ring, its sign over it, the newest listings dressed on the counter
+func _build_exchange() -> void:
+    if _market_pos == Vector3.ZERO:
+        return
+    # the clearest patch of the square: furthest from every stall, bench, statue and banner already down
+    var sp := _market_pos
+    var room := -1.0
+    for i in range(48):
+        for rad: float in [15.0, 18.0, 27.0]:
+            var at := _market_pos + Vector3(cos(TAU * i / 48.0), 0.0, sin(TAU * i / 48.0)) * rad
+            if _square_rect.size.x > 0.0 and not _square_rect.grow(-4.0).has_point(Vector2(at.x, at.z)):
+                continue
+            var near := 99.0
+            for o in _objs:
+                near = minf(near, Vector2((o[0] as Vector3).x - at.x, (o[0] as Vector3).z - at.z).length() - float(o[1]))
+            for c in get_children():
+                if c is Node3D and (c as Node3D).scene_file_path.begins_with("res://assets/"):
+                    var q: Vector3 = (c as Node3D).position
+                    near = minf(near, Vector2(q.x - at.x, q.z - at.z).length() - 1.0)
+            if near > room:
+                room = near
+                sp = at
+    var dir := Vector3(sp.x - _market_pos.x, 0.0, sp.z - _market_pos.z).normalized()
+    sp.y = height_at(sp.x, sp.z)
+    var face := atan2(-dir.x, -dir.z)
+    if not _spawn(PROPS, "Stall_Empty", sp, face, 1.15):
+        return
+    var stall := get_child(get_child_count() - 1) as Node3D
+    _objs.append([sp, 2.6])
+    _solid_rects.append([Vector2(sp.x, sp.z), Vector2(cos(face), -sin(face)), Vector2(sin(face), cos(face)), Vector2(1.4, 0.8)])
+    var fwd := Vector3(sin(face), 0.0, cos(face))
+    var sign := Label3D.new()
+    sign.text = "THE EXCHANGE"
+    sign.font_size = 72
+    sign.pixel_size = 0.008
+    sign.modulate = Color(0.95, 0.86, 0.55)
+    sign.outline_size = 16
+    sign.outline_modulate = Color(0.12, 0.07, 0.03)
+    sign.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+    sign.position = sp + Vector3(0, 5.2, 0)
+    add_child(sign)
+    var k := Townsfolk.new()
+    k.role = "merchant"
+    k.model = Townsfolk.body_for("merchant", "Mage.glb", 3)
+    k.tint = Color(0.90, 0.72, 0.36)
+    k.person_name = "Odo Ledger"
+    k.town = self
+    k.stay = true
+    k.face_yaw = face
+    k.make_notable("Odo Ledger", "the Factor")
+    var kp := sp - fwd * 1.5
+    k.position = Vector3(kp.x, height_at(kp.x, kp.z), kp.z)
+    k.set_meta("stall_keeper", true)
+    add_child(k)
+    people.append(k)
+    exchange_spot = sp + fwd * 2.4
+    var counter := _counter_y(stall)
+    var t := Timer.new()
+    t.wait_time = 2.0
+    t.autostart = true
+    t.timeout.connect(_dress_exchange.bind(sp, face, counter))
+    add_child(t)
+
+func _dress_exchange(sp: Vector3, face: float, counter: float) -> void:
+    if exchange == null:
+        return
+    var shown: Array = (exchange.listings as Array).slice(maxi(0, exchange.listings.size() - 6))
+    var key := JSON.stringify(shown.map(func(l): return l.id))
+    if key == _exchange_seen:
+        return
+    _exchange_seen = key
+    if _exchange_goods != null:
+        _exchange_goods.queue_free()
+    _exchange_goods = Node3D.new()
+    add_child(_exchange_goods)
+    var side := Vector3(cos(face), 0.0, -sin(face))
+    for i in range(shown.size()):
+        var l: Dictionary = shown[i]
+        var nm := "Pouch_Large"
+        match String(l.kind):
+            "gear":
+                nm = "Shield_Wooden" if String(l.slot) == "armour" else "Sword_Bronze"
+            "wear":
+                nm = "Chalice"
+            "potion":
+                nm = "Potion_1"
+            "oil":
+                nm = "Bottle_1"
+            "goods":
+                nm = "Pot_1"
+        var p := sp + side * (-0.95 + 0.38 * float(i))
+        var before := get_child_count()
+        _stall_item(nm, Vector3(p.x, counter - 0.02, p.z), face, 0.36)
+        if get_child_count() > before:
+            var g := get_child(get_child_count() - 1)
+            g.reparent(_exchange_goods)
 
 func _dress_square() -> void:
     if not _auth_on and not centre_of.has("market"):
@@ -9030,6 +9136,8 @@ func _start_guild() -> void:
         chat.solo_ask = _on_solo
     chat.wants_fish.connect(_on_fish)
     chat.wants_shop.connect(_on_shop)
+    chat.exchange_fn = func(uid: String, words: String) -> String:
+        return exchange.chat(uid, words) if exchange != null else ""
     chat.catches_of = func(who: String) -> Array:
         var out: Array = []
         for e in fishing_log:

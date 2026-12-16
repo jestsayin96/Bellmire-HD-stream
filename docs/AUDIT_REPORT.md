@@ -69,3 +69,17 @@ Still imperfect: dark slivers can show behind the knee and at the collar; the cr
 | B2 door guards | DONE | b2_post_12/23/relief: three at the post day and night, two braziers and a bench, the warm place rotates every 7 minutes; strays are fought there; delvers are never pulled up |
 | B4 the Exchange | DONE (game) | `scripts/exchange.gd`: Factor's stall (b4_exchange), 6 listings, 7-day return, 10% tax, seller's share to their bank, `!exchange` chat command. `tools/_exchange_test.gd`: 21/21 pass. Gear is only a tier per slot, so a tradeable piece is an entry on `forged`; listing the piece that raised a tier gives the rise back |
 | B4 hub rows | NOTE | the live `hub_actions` table only admits a fixed list of kinds, so the Exchange rides `shop_stock` / `shop_buy` / `shop_unstock` with `"at":"exchange"`; no database change needed |
+
+## B5 (the Fixer Upper's list), checked against git log before doing anything
+
+| item | state |
+|---|---|
+| hub map pins | already done (hub v93-v103) |
+| creatures in hub bestiary and Bellmirebro | done (hub v97-v101); added wyrms (hub v106) and bot answers for wyrms, the dragon attack and the Exchange |
+| location answers, place lore | already done (commits 05438d8f, 39df3546, 01f5e130, 853afc68) |
+| hunting, mining, lumber, camp jobs credit | checked in A4 |
+| hub buttons (stall, bounty, training, notices, retreat, shadow) | all present in hub app.js (not clicked against the live game) |
+| hub phone layout | already done (hub v88, v90) |
+| FX-9 B-E, FX-12 B, FX-13 B | names clamp, bunching reads 0 in the log, shops dressed, tiers rendered; miniboss poses fixed; frame rate needs no chunking |
+| FX-11 C-E (loot, personality) | personality done in B3; the loot half was NOT revisited |
+| hub lint | no lint tool in the hub worktree; `node --check app.js` passes |

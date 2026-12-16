@@ -5441,10 +5441,13 @@ func _build_scar() -> void:
     sign.modulate = Color(0.95, 0.88, 0.68)
     sign.outline_size = 16
     sign.outline_modulate = Color(0.1, 0.06, 0.03)
-    sign.position = Vector3(post.x, pg + 3.35, post.z)
+    # Mr E 16 Dec: the K hid behind the left post - the words fit between the posts and sit proud of them
+    var words := ThemeDB.fallback_font.get_string_size(sign.text, HORIZONTAL_ALIGNMENT_CENTER, -1, sign.font_size).x
+    sign.pixel_size = minf(sign.pixel_size, 4.3 / maxf(words, 1.0))
+    sign.position = Vector3(post.x, pg + 3.35, post.z) - dir * 0.24
     sign.rotation.y = face
     add_child(sign)
-    _box(Vector3(5.6, 0.7, 0.12), Vector3(post.x, pg + 3.35, post.z) + dir * 0.08, wood, face)
+    _box(Vector3(5.6, 0.7, 0.12), Vector3(post.x, pg + 3.35, post.z) - dir * 0.15, wood, face)
     _livery_banner(post + side * 2.6 - dir * 0.25, face, String(livery_of.get("garrison", "blue")), pg + 3.0)
     _objs.append([post, 4.0])
     _post_comforts(post, -dir, side, pg)

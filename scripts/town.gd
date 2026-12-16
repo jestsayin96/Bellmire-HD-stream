@@ -570,6 +570,10 @@ func _build_toon_grass() -> void:
     add_child(g)
     print("[GRASS] toon grass on: radius 32, spacing 0.22")
 
+## the armourer's display rack, in the yard's own frame (x along the street, y toward it). It stood at
+## (3.0, -1.6), inside the tier price rack and behind a training dummy.
+const ARMOR_RACK := Vector2(-2.0, 2.5)
+
 ## The stock you can SEE: an ore heap in the smithy yard, salvaged gear laid
 ## out at the armourer's, potions on the apothecary's shelf. Rebuilt only when
 ## a visible count changes.
@@ -618,18 +622,21 @@ func _pile(good: String, n: int) -> void:
             # Mr E 15 Dec: they lay in the grass beside the armourer's, the racks stood empty. Now they hang ON
             # the armourer's weapon rack (placed in _dress_local at side 3.0, forward -1.6, yaw +PI): two rows of
             # four, blade up / shield upright, centred on the rack's depth so they show from either side.
-            var rack_c: Vector3 = fr[0] + fr[1] * 3.0 + fr[2] * -1.6
+            var rack_c: Vector3 = fr[0] + fr[1] * ARMOR_RACK.x + fr[2] * ARMOR_RACK.y
             var rack_yaw: float = atan2(fr[2].x, fr[2].z) + PI
-            var rack_b := Basis(Vector3.UP, rack_yaw)
-            var rack_x: Vector3 = rack_b * Vector3.RIGHT
+            var rack_x: Vector3 = Basis(Vector3.UP, rack_yaw) * Vector3.RIGHT
+            var street: Vector3 = fr[2]
+            var ground := height_at(rack_c.x, rack_c.z)
+            # Mr E 16 Dec: swords and shields ran through each other and the shields showed the street their
+            # backs. Swords stand blade-up on one half, shields hang two by two on the other, bosses outward.
             for i in n:
-                var col := i % 4
-                var row := i / 4
-                var off: Vector3 = rack_x * (-0.72 + float(col) * 0.48)
-                var q: Vector3 = rack_c + off
-                var gy: float = height_at(rack_c.x, rack_c.z) + 0.45 + float(row) * 0.62
-                var nm := "Sword_Bronze.gltf" if i % 2 == 0 else "Shield_Wooden.gltf"
-                _pile_item(holder, PROPS + nm, Vector3(q.x, gy, q.z), rack_yaw, PROP_SCALE, null)
+                var k := i / 2
+                if i % 2 == 0:
+                    var q: Vector3 = rack_c + rack_x * (-0.75 + float(k) * 0.23) + street * 0.14
+                    _pile_item(holder, PROPS + "Sword_Bronze.gltf", Vector3(q.x, ground + 0.45, q.z), rack_yaw, 0.9, null)
+                else:
+                    var q: Vector3 = rack_c + rack_x * (0.20 + float(k % 2) * 0.50) + street * 0.24
+                    _pile_item(holder, PROPS + "Shield_Wooden.gltf", Vector3(q.x, ground + 0.55 + float(k / 2) * 0.50, q.z), rack_yaw + PI, 0.75, null)
         "potion":
             var sh = _shop_frame.get("apo_shelf")
             if sh == null or not is_instance_valid(sh):
@@ -7586,7 +7593,7 @@ func _dress_local() -> void:
     _lyard("blacksmith", "blacksmith_anvil_01", -3.0, 1.2, 0.5, 1.6, "", LOCAL_DEMO)
     _lyard("blacksmith", "hammer_and_tongs_01", -3.0, 2.6, 0.2, 1.6, "", LOCAL_DEMO)
     _lyard("armorer", "Knight_Armor_Stand", 2.6, 0.6, PI, 1.5, "_V2")
-    _lyard("armorer", "Weapon_Display_Rack", 3.0, -1.6, PI, 1.5, "_V2")
+    _lyard("armorer", "Weapon_Display_Rack", ARMOR_RACK.x, ARMOR_RACK.y, PI, 1.5, "_V2")
     # the general store and the apothecary
     _lyard("store", "Flour_Grain_Sacks", -3.4, 1.8)
     _lyard("store", "Wine_Barrel_Rack", 3.5, -2.0)

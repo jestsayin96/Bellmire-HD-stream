@@ -902,7 +902,11 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> void:
 		var k := n.get_instance_id()
 		var now := Time.get_ticks_msec()
 		var c: Dictionary = _paths.get(k, {})
-		if c.is_empty() or _flat(c["to"], to) > 1.0 or now - int(c["t"]) > 700:
+		# a route costs ~1.5 ms: a moving mark far off needs a new one only when it has moved
+		# far for that distance, and never more than twice a second
+		var moved := 0.0 if c.is_empty() else _flat(c["to"], to)
+		if c.is_empty() or (moved > maxf(1.0, _flat(n.global_position, to) * 0.2) and now - int(c["t"]) > 500) \
+				or now - int(c["t"]) > (1500 if moved <= 1.0 else 700):
 			c = {"to": to, "t": now, "pts": town.call("route", n.global_position, to)}
 			_paths[k] = c
 		var pts: Array = c["pts"]
@@ -2961,6 +2965,9 @@ func _flee() -> void:
 		var f: Townsfolk = p
 		if f.stay or String(f.role) in ["guard", "chief"]:
 			continue
+		# already running from the last look: a new route every frame was a third of a raid's CPU
+		if Time.get_ticks_msec() < int(f.get_meta("fled_until", 0)) and not f._route.is_empty():
+			continue
 		for r in raiders:
 			var hp: Vector3 = (r["node"] as Node3D).global_position
 			if _flat(hp, f.global_position) < 13.0:
@@ -2968,6 +2975,7 @@ func _flee() -> void:
 				f._route = town.call("route", f.global_position, f.global_position + away * 16.0)
 				f._enter_at = Vector3.ZERO
 				f._wait = 3.0
+				f.set_meta("fled_until", Time.get_ticks_msec() + 800)
 				break
 
 ## after the raid, defenders walk back to their posts and take them up again

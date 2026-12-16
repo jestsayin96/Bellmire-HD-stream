@@ -70,7 +70,7 @@ func _ready() -> void:
     # scale to a real height from the body's own bounds, measured in body space
     var hb := _local_bounds(_body)
     if def.has("h") and hb.size.y > 0.01:
-        _body.scale = Vector3.ONE * (float(def["h"]) / hb.size.y)
+        _body.scale = Vector3.ONE * (float(def["h"]) / (hb.size.y * _posed()))
     elif def.has("scale"):
         _body.scale = Vector3.ONE * float(def["scale"])
     if bool((def.get("anims", {}) as Dictionary).get("ual", false)):
@@ -146,6 +146,15 @@ func _ready() -> void:
     setup_complete.emit()
 
 static var _ual: Array = []
+
+## Mr E 16 Dec: the dragon's resting mesh, wings and all, is 1.8x the height of the dragon as it flies, so sizing
+## from it drew every wyrm at just over half its h. Its h is now the height seen on screen.
+const DRAGON_POSED := 0.556
+func _is_dragon() -> bool:
+    return String(def.get("path", "")).ends_with("Dragon.glb")
+
+func _posed() -> float:
+    return DRAGON_POSED if _is_dragon() else 1.0
 
 ## bounds of every visible mesh, in the space of `top` (node transforms only;
 ## does not depend on the tree having resolved globals yet)
@@ -696,6 +705,8 @@ func _tint(n: Node, col: Color, glow: Color) -> void:
             _tint(c, col, glow)
 
 func _height() -> float:
+    if _body and _is_dragon() and def.has("h"):
+        return _body.position.y + float(def["h"])
     if _body:
         var lb := _local_bounds(self)
         if lb.size.y > 0.01:
@@ -737,7 +748,56 @@ func _label() -> void:
     add_child(lb)
     lb.position = Vector3(0, _height() + 0.5, 0)
 
+## a great wyrm reads as dangerous: burning eyes and a crest of spines down neck, back and tail
+func _menace(col: Color) -> void:
+    var eye := StandardMaterial3D.new()
+    eye.albedo_color = col
+    eye.emission_enabled = true
+    eye.emission = col
+    eye.emission_energy_multiplier = 5.0
+    for mi: MeshInstance3D in _body.find_children("*", "MeshInstance3D", true, false):
+        for i in mi.mesh.get_surface_count():
+            var src := mi.mesh.surface_get_material(i)
+            if src != null and src.resource_name == "Eyes":
+                mi.set_surface_override_material(i, eye)
+    var skels := _body.find_children("*", "Skeleton3D", true, false)
+    if skels.is_empty():
+        return
+    var sk := skels[0] as Skeleton3D
+    var bone_white := StandardMaterial3D.new()
+    bone_white.albedo_color = Color(0.93, 0.89, 0.76)
+    bone_white.emission_enabled = true
+    bone_white.emission = col
+    bone_white.emission_energy_multiplier = 0.5
+    var h := float(def.get("h", 9.0))
+    # [bone, spine length, how far above the bone the back is, how far behind it] - all in parts of h
+    for e: Array in [["Head", 0.11, 0.13, 0.03], ["Neck", 0.13, 0.085, 0.07], ["Body", 0.17, 0.12, 0.10],
+            ["Tail1", 0.13, 0.06, 0.02], ["Tail2", 0.10, 0.045, 0.02], ["Tail3", 0.075, 0.035, 0.02]]:
+        if sk.find_bone(String(e[0])) < 0:
+            continue
+        var at := BoneAttachment3D.new()
+        at.bone_name = String(e[0])
+        sk.add_child(at)
+        var cm := CylinderMesh.new()
+        cm.top_radius = 0.0
+        cm.bottom_radius = h * float(e[1]) * 0.28
+        cm.height = h * float(e[1])
+        cm.radial_segments = 5
+        var spine := MeshInstance3D.new()
+        spine.name = "eq_spine"
+        spine.mesh = cm
+        spine.material_override = bone_white
+        at.add_child(spine)
+        var bone_at: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone(String(e[0]))).origin
+        var fwd := global_transform.basis.z.normalized()
+        var up := (Vector3.UP - fwd * 0.45).normalized()                    # raked back
+        var side := up.cross(fwd).normalized()
+        spine.global_transform = Transform3D(Basis(side, up, side.cross(up)),
+                bone_at + Vector3.UP * h * float(e[2]) - fwd * h * float(e[3]))
+
 func _trappings() -> void:
+    if _is_dragon():
+        _menace(def.get("aura", Color(1, 0.8, 0.4)))
     var col: Color = def.get("aura", Color(1, 0.8, 0.4))
     var sc := float(def.get("scale", 1.0))
     var r := clampf(_height() * 0.5, 1.6, 6.0)

@@ -467,7 +467,7 @@ const BOSS_DEFS := {
     "grubmother":   {"title": "The Grubmother", "body": "slime", "h": 4.5, "hp": 230.0, "atk": 10.0, "spd": 1.8, "tint": Color(0.62, 0.95, 0.45), "aura": Color(0.5, 1.0, 0.3), "note": "vast, slow, and patient"},
     "rattling_host":{"title": "The Rattling Host", "body": "warrior", "h": 4.4, "hp": 165.0, "atk": 14.0, "spd": 4.1, "tint": Color(0.92, 0.92, 0.86), "hand": ADV + "axe_2handed.gltf", "off": "", "wscale": 1.2, "glow": 0.6, "aura": Color(0.9, 0.9, 0.8), "note": "a hundred dead men in one harness"},
     "nightwing":    {"title": "Nightwing", "body": "bat", "h": 3.2, "hp": 110.0, "atk": 19.0, "spd": 6.6, "tint": Color(0.52, 0.40, 0.72), "aura": Color(0.5, 0.3, 0.9), "note": "too fast to see coming"},
-    "gravewyrm":    {"title": "The Gravewyrm", "body": "dragon", "h": 9.0, "hp": 260.0, "atk": 22.0, "spd": 3.0, "tint": Color(0.30, 0.85, 0.32), "aura": Color(0.6, 1.0, 0.6), "note": "the thing the dungeon was built to hold"},
+    "gravewyrm":    {"title": "The Gravewyrm", "body": "dragon", "h": 9.0, "hp": 260.0, "atk": 22.0, "spd": 3.0, "tint": Color(0.90, 1.18, 1.95), "aura": Color(0.6, 1.0, 0.6), "note": "the thing the dungeon was built to hold"},
     "ossuary_lord": {"title": "The Ossuary Lord", "body": "bones", "h": 7.0, "hp": 330.0, "atk": 18.0, "spd": 2.5, "tint": Color(0.98, 0.90, 0.60), "hand": ADV + "sword_2handed.gltf", "off": ADV + "shield_spikes.gltf", "wscale": 1.2, "glow": 0.7, "aura": Color(1.0, 0.85, 0.4), "note": "it does not hurry; it does not need to"},
     "pale_duchess": {"title": "The Pale Duchess", "body": "cutpurse", "h": 4.6, "hp": 200.0, "atk": 27.0, "spd": 5.7, "tint": Color(0.80, 0.62, 0.95), "hand": ADV + "dagger.gltf", "off": ADV + "dagger.gltf", "wscale": 1.3, "glow": 0.8, "aura": Color(0.85, 0.5, 1.0), "note": "she opens throats, not doors"},
     "mourncoil":    {"title": "Mourncoil", "body": "dragon", "h": 10.0, "hp": 300.0, "atk": 24.0, "spd": 2.8, "tint": Color(0.85, 1.7, 3.6), "aura": Color(0.5, 0.85, 1.0), "note": "frost comes off it in sheets"},
@@ -789,6 +789,8 @@ static func boss_def(b: Dictionary, floor_no := 0) -> Dictionary:
     out["note"] = b.get("note", "")
     out["aura"] = b.get("aura", Color(1, 0.8, 0.4))
     out["lift"] = float(out.get("lift", 0.0)) * float(out["h"]) / float(boss_body(b)["h"]) * 0.5
+    if String(b.get("body", "")) == "dragon":
+        out["lift"] = 0.0       # the great wyrms stand on the ground; a hero reaches about their ankle
     if b.has("hand"):
         out["hand"] = b["hand"]
         out["off"] = b.get("off", "")

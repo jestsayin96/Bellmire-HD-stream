@@ -274,6 +274,14 @@ static func fx_bb(root: Node, rel: String, at: Vector3, sc := 1.0, life := 2.0) 
     n.get_tree().create_timer(life).timeout.connect(n.queue_free)
     return n
 
+## [FX] log: the first few plays of each effect (name, where, scale) so a stray white flash can be traced to its call
+static var _fx_logged := {}
+static func _fx_log(nm: String, at: Vector3, sc: float) -> void:
+    var c := int(_fx_logged.get(nm, 0))
+    if c < 5 or sc >= 2.5:
+        _fx_logged[nm] = c + 1
+        print("[FX] ", nm, " at ", at, " scale ", snappedf(sc, 0.01), " (#", c + 1, ")")
+
 ## the real CC0 spell effects (res://fx/<name>/<name>.tscn). They play on spawn and free
 ## themselves; a looping one is stopped after `hold` seconds. Returns null if the effect
 ## is not in the project, so every call site keeps its hand-made fallback.
@@ -288,6 +296,7 @@ static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face
     var n := (ps as PackedScene).instantiate() as Node3D
     if n == null:
         return null
+    _fx_log(nm, at, sc)
     if face is Vector3 and not (face as Vector3).is_equal_approx(at):
         n.set("play_on_ready", false)
     root.add_child(n)

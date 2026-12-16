@@ -1507,6 +1507,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
             var sm := ShaderMaterial.new()
             sm.shader = load("res://assets/shaders/lava.gdshader")   # HD: the old root path loaded nothing - a black square where a lava pit should be
             mi.material_override = sm
+            # Reeboo lava_crust (licensed, git-ignored local_only): crust plates on flowing magma. Falls back to lava.gdshader.
+            if ResourceLoader.exists("res://assets/local_only/reeboo_surfaces/materials/fire/lava_basalt.tres"):
+                pm.subdivide_width = 12
+                pm.subdivide_depth = 12
+                mi.material_override = load("res://assets/local_only/reeboo_surfaces/materials/fire/lava_basalt.tres")
             mi.position = at + Vector3(0, -0.38, 0)
             root.add_child(mi)
             _obs.append([at, G * 0.5])      # nobody strolls across molten rock

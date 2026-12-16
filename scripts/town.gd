@@ -5831,7 +5831,23 @@ func _town_center() -> Vector3:
 ## intensity, raised fog. Reverts on `on == false`. Re-finds the WorldEnvironment
 ## node each call rather than caching (Godot can rebuild it on scene reload).
 var _raid_amb_saved: Dictionary = {}
+
+## Reeboo Screen FX (licensed, git-ignored under assets/local_only): a shockwave ring over the whole picture. No-op when
+## the pack is not on this machine, so a fresh clone of the public repo still runs.
+var _fx_stack_node: Node = null
+func _screen_shockwave() -> void:
+    var path := "res://assets/local_only/reeboo_screen_fx/screen_fx_stack.gd"
+    if not ResourceLoader.exists(path):
+        return
+    if _fx_stack_node == null or not is_instance_valid(_fx_stack_node):
+        _fx_stack_node = (load(path) as GDScript).new()
+        add_child(_fx_stack_node)
+    var sz: Vector2 = get_viewport().get_visible_rect().size
+    _fx_stack_node.call("shockwave", sz * 0.5, 1.1)
+
 func _set_raid_ambience(on: bool) -> void:
+    if on:
+        _screen_shockwave()
     var we: WorldEnvironment = null
     for c in get_children():
         if c is WorldEnvironment:
@@ -10364,6 +10380,7 @@ func _cheer_fortune_t3(buyer: String) -> void:
         if o != null and is_instance_valid(o):
             (o as Node).queue_free())
     _cheer_smith_boost(20.0)
+    _screen_shockwave()
     _cheer_banner("@%s   A FESTIVAL OF PLENTY" % (buyer if buyer != "" else "someone"), 5.0, 2.0)
     if _has_audio_bank():
         var _fnf := "res://assets/audio/sfx/events/arcade_fanfare_2.wav"

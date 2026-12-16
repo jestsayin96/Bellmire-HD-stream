@@ -2036,6 +2036,10 @@ func _build() -> void:
     _build_outworks()
     _build_docks()
     _dress_shops()
+    # the grass was masked before the shop yards existed: it grew up through the tavern's tables
+    var tg := get_node_or_null("ToonGrass")
+    if tg != null and tg.get("material") != null:
+        (tg.get("material") as ShaderMaterial).set_shader_parameter("town_mask", _town_mask())
     _dress_local()
     _dress_doors()
     _build_towers()
@@ -10432,6 +10436,13 @@ func _town_mask() -> ImageTexture:
                 var ox := maxf(maxf(sq.position.x - w.x, w.x - sq.end.x), 0.0)
                 var oz := maxf(maxf(sq.position.y - w.z, w.z - sq.end.y), 0.0)
                 return 1.0 - clampf((Vector2(ox, oz).length() - 0.5) / 2.0, 0.0, 1.0))
+    for kind in _shop_frame:
+        if not (_shop_frame[kind] is Array) or not ((_shop_frame[kind] as Array)[0] is Vector3):
+            continue
+        var yard: Vector3 = (_shop_frame[kind] as Array)[0]
+        paint.call(yard.x, yard.z, 8.0,
+            func(w: Vector3) -> float:
+                return 1.0 - clampf((Vector2(w.x - yard.x, w.z - yard.z).length() - 5.5) / 2.0, 0.0, 1.0))
     if _market_pos != Vector3.ZERO:
         paint.call(_market_pos.x, _market_pos.z, 26.0,
             func(w: Vector3) -> float:

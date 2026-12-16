@@ -321,7 +321,7 @@ static func hand_scale(path: String) -> float:
     ## 2.15 long); the pack staff is 0.91/1.12/1.16 long, so at 0.8 it was a 0.7-0.9 m wand. x1.9 puts it
     ## at 1.7/2.1/2.2 m, the Adventurers' length.
     if path.begins_with(DUN + "staff_"):
-        return 1.9
+        return 1.6      # was 1.9: the head poked through witch hats (Mr E 15 Dec)
     ## S19: the pack crossbow is built along +Z exactly like the Adventurers' crossbow_1handed (z -0.28..0.94,
     ## held at x1.0); 0.64-0.76 deep and 0.69-1.04 wide, so it needs no held rotation - only x1.0, not 0.8.
     if path.begins_with(DUN + "crossbow_"):
@@ -730,7 +730,7 @@ static func rank_trim(model_root: Node, rank: int) -> void:
     sk.add_child(att)
     var sash := MeshInstance3D.new()
     var bm := BoxMesh.new()
-    bm.size = Vector3(0.14, 0.62, 0.04)     # was 0.95 tall: it rose through the chin (torso tops out at ~1.30, chin ~1.22)
+    bm.size = Vector3(0.08, 0.50, 0.025)     # was 0.95 tall: it rose through the chin (torso tops out at ~1.30, chin ~1.22)
     sash.mesh = bm
     var m := StandardMaterial3D.new()
     m.albedo_color = RANK_COLOURS[clampi(rank, 0, RANK_COLOURS.size() - 1)]
@@ -738,10 +738,10 @@ static func rank_trim(model_root: Node, rank: int) -> void:
     if rank >= 6:
         m.emission_enabled = true
         m.emission = m.albedo_color
-        m.emission_energy_multiplier = 0.6
+        m.emission_energy_multiplier = 0.25    # Mr E 15 Dec: the glowing violet read as a pink slab
     sash.material_override = m
     sash.rotation.z = deg_to_rad(38.0)
-    sash.position = Vector3(0, -0.04, 0.42)
+    sash.position = Vector3(0, -0.04, 0.39)   # closer to the chest so it reads as worn, not floating
     att.add_child(sash)
 
 ## ---- L13: what a hero wears beyond their kit (data/items.json). Accessories

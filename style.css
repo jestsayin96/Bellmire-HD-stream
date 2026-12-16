@@ -3703,6 +3703,8 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .livemap-site-dungeon i{background:#c0392b;border-color:#fff}
 .livemap-site-ruin i{background:#9a9a7a}
 .livemap-site-steading i{background:#d8c8a0}
+.livemap-site-mill i{background:#c9a86a}
+.livemap-site-gaol i{background:#6a6a7a;border-color:#fff}
 .livemap-site-ford i{background:#4a8ad8}
 .livemap-site-sawmill i{background:#c98f4a}
 
@@ -3719,3 +3721,4 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .om-label{font-size:9px;fill:#e8dcc0}
 .om-mid{font-weight:bold;font-size:11px}
 .townnews{border-left:3px solid #c6922f;padding:4px 8px}
+.om-mill{fill:#c9a86a}.om-gaol{fill:#6a6a7a;stroke:#fff}

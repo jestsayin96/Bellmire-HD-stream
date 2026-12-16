@@ -134,13 +134,15 @@ const HEROES := {
     "warden": {"cloth": Color(0.25, 0.30, 0.24), "plate": true, "skip": ["Cuisse"], "cape": Color(0.16, 0.26, 0.20), "helm": HELM_V, "keep": ["Pauldron"]},
     "paladin": {"cloth": Color(0.90, 0.86, 0.70), "plate": true, "metal": Color(1.0, 0.86, 0.52), "cape": Color(0.96, 0.93, 0.80), "keep": ["Pauldron"], "hair": 2},
     "barbarian": {"cloth": Color(0.44, 0.26, 0.14), "mantle": Color(0.34, 0.24, 0.15), "helm": HELM_V, "keep": ["Pauldron"], "beard": true},
-    "rogue": {"cloth": Color(0.17, 0.17, 0.20), "keep": ["Hood"]},
+    # Mr E 16 Dec: near-black read as a hole at the game camera - slate with a crimson shoulder wrap
+    "rogue": {"cloth": Color(0.42, 0.47, 0.60), "mantle": Color(0.66, 0.11, 0.13), "keep": ["Hood"], "ring": Color(0.62, 0.66, 0.78)},
     "duelist": {"cloth": Color(0.50, 0.08, 0.20), "cape": Color(0.20, 0.03, 0.08), "hair": 2},
     "ranger": {"cloth": Color(0.24, 0.42, 0.16), "cape": Color(0.13, 0.26, 0.09), "keep": ["Hood"]},
     "mage": {"cloth": Color(0.16, 0.24, 0.70), "robe": Color(0.13, 0.20, 0.62), "hat": Color(0.13, 0.18, 0.55)},
     "sage": {"cloth": Color(0.55, 0.80, 0.82), "robe": Color(0.62, 0.88, 0.90), "cape": Color(0.20, 0.52, 0.56), "hair": 0, "white": true},
     "cleric": {"cloth": Color(0.95, 0.93, 0.86), "robe": Color(0.95, 0.93, 0.86), "plate": true, "skip": ["Cuisse", "Greave", "Rerebrace"], "cape": Color(0.85, 0.66, 0.18), "hair": 1},
-    "necromancer": {"cloth": Color(0.10, 0.14, 0.11), "robe": Color(0.07, 0.11, 0.08), "cape": Color(0.05, 0.08, 0.06), "keep": ["Hood"]},
+    "necromancer": {"cloth": Color(0.24, 0.42, 0.32), "robe": Color(0.20, 0.40, 0.31), "cape": Color(0.13, 0.25, 0.19),
+            "mantle": Color(0.86, 0.83, 0.70), "keep": ["Hood"], "ring": Color(0.35, 0.95, 0.55)},      # bone-white shoulders
     "druid": {"cloth": Color(0.34, 0.40, 0.16), "robe": Color(0.28, 0.32, 0.12), "mantle": Color(0.22, 0.42, 0.14), "hair": 2, "beard": true},
     "warlock": {"cloth": Color(0.36, 0.12, 0.50), "robe": Color(0.28, 0.08, 0.40), "hat": Color(0.22, 0.05, 0.32)},
     "monk": {"cloth": Color(0.95, 0.52, 0.10)},
@@ -433,6 +435,7 @@ static func ring_colour(cls: String) -> Color:
     var c: Color = d.get("cape", d.get("robe", d.get("mantle", d.get("cloth", Color(1.0, 0.82, 0.3)))))
     if d.has("metal"):
         c = d["metal"]
+    c = d.get("ring", c)
     return Color.from_hsv(c.h, c.s, maxf(c.v, 0.85))
 
 ## put a tool in a hand. The socket is worked out from the finger bones: the handle runs across the

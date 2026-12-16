@@ -38,3 +38,4 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A10 Gravewyrm, Mourncoil | PASS | a10_wyrms*: both stand, fly and attack. Both are very pale at distance (see B1) |
 | A11 four panes, paid and ambient | FIXED | a11_panes, a11_paid, a11_raid: each "Now watching" chip had grown into a dark slab down a quarter of its pane; a long paid reason is cut with "..." on one line |
 | A9 festival, caravan cargo, tavern, inn | FIXED | a9_festival_*, a9_cargo, a9_tavern: bunting, crowd and wagons read; grass grew through the tavern yard (now masked). The inn is the market tavern; there is no separate inn building |
+| A13 frame rate, 1920x1080, four panes, vsync off | PASS | idle 99 (level 1) / 103 (level 9), rally of 15 heroes 137, festival 91, raid with 25+ raiders 72. 95 bodies at most: the town does not reach 100+ townsfolk at level 9. OBS load was NOT simulated. Single hitches of 170-480 ms when a raid or festival spawns (OPEN) |

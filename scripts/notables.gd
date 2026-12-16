@@ -218,6 +218,9 @@ func _redress(who: Townsfolk) -> void:
     if who._mdl:
         who._mdl.free()
         who._mdl = null
+    # Mr E 16 Dec: this loaded a KayKit model whatever the flags said - the promoted stayed chibi
+    if who.wear_universal() != null:
+        return
     var sc: PackedScene = load(Townsfolk.ADV + who.model)
     if sc == null:
         return

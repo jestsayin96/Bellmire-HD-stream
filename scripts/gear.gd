@@ -746,6 +746,8 @@ static func _cape_meshes(model_root: Node) -> Array:
 
 ## livery: the district's banner colour, worn by anyone without a role cloak
 static func clothe(model_root: Node, role: String, livery: Color, rank: int = -1) -> void:
+    if model_root != null and model_root.has_meta("universal"):
+        return              # its colours are its own; the chibi cape and sash are not fitted to it
     var col: Color = ROLE_CAPE.get(role, livery)
     for m in _cape_meshes(model_root):
         var mi: MeshInstance3D = m

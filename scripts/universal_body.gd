@@ -208,6 +208,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     if d.has("helm"):
         wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
     body.set_meta("universal", true)
+    body.set_meta("class", cls)
     return body
 
 ## a rigid CC0 piece on the head bone, placed in the body's own upright space

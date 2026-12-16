@@ -8830,7 +8830,9 @@ func _reclass_body(uid: String) -> void:
     if h.is_empty() or not Roster.CLASSES.has(String(h.get("class", ""))):
         return
     var want := String((Roster.CLASSES[String(h["class"])] as Dictionary).get("model", ""))
-    if want == "" or String((b as HeroBody).model) == want:
+    var mdl = (b as HeroBody)._mdl
+    var same_look: bool = mdl == null or not (mdl as Node).has_meta("universal") or String((mdl as Node).get_meta("class", "")) == String(h["class"])
+    if want == "" or (String((b as HeroBody).model) == want and same_look):
         return
     var at: Vector3 = (b as Node3D).global_position
     var yaw: float = (b as Node3D).rotation.y

@@ -449,16 +449,9 @@ func ensure_select_ring() -> void:
 	if get_node_or_null("SelectRing") == null:
 		add_child(make_ring(0.62, Color(1.0, 0.82, 0.3)))
 
-func _ready() -> void:
-	call_deferred("ensure_select_ring")
-	var uacp := model.begins_with("uacp/")
-	var mpath := (UACP + model.substr(5)) if uacp else (ADV + model)
-	if uacp and not ResourceLoader.exists(mpath):
-		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " -> Rogue.glb (this is how a whole family ends up with one body)")
-		uacp = false
-		mpath = ADV + "Rogue.glb"
-	elif not uacp and not ResourceLoader.exists(mpath):
-		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " (no such file)")
+## The realistic body for this person, put on as _mdl and animated; null when the flags say chibi (or
+## the files are not here). Every path that builds or re-dresses a person must come through this.
+func wear_universal() -> Node3D:
 	var human: Node3D = null
 	if universal and get_script() == Townsfolk:
 		human = UniversalBody.person(gear_role if gear_role != "" else role, hash(person_name), voice_sex() == "female")
@@ -472,18 +465,33 @@ func _ready() -> void:
 				var ring := make_ring(0.62, UniversalBody.ring_colour(String(hd["class"])))
 				ring.name = "SelectRing"
 				add_child(ring)
-	if human != null:
-		_mdl = human
-		add_child(_mdl)
-		_stride_k = UniversalBody.STRIDE_K
-		_anim = Rig.find(_mdl)
-		Rig.prep(_anim)
-		_anim.callback_mode_process = POSE_MODE
-		Rig.play(_anim, "Idle")
-		_anim.seek(randf() * 2.0, true)
-		if size_k != 1.0:
-			_mdl.scale *= size_k
-			body_r *= size_k
+	if human == null:
+		return null
+	_mdl = human
+	add_child(_mdl)
+	_stride_k = UniversalBody.STRIDE_K
+	_anim = Rig.find(_mdl)
+	Rig.prep(_anim)
+	_anim.callback_mode_process = POSE_MODE
+	Rig.play(_anim, "Idle")
+	_anim.seek(randf() * 2.0, true)
+	if size_k != 1.0:
+		_mdl.scale *= size_k
+	return human
+
+func _ready() -> void:
+	call_deferred("ensure_select_ring")
+	var uacp := model.begins_with("uacp/")
+	var mpath := (UACP + model.substr(5)) if uacp else (ADV + model)
+	if uacp and not ResourceLoader.exists(mpath):
+		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " -> Rogue.glb (this is how a whole family ends up with one body)")
+		uacp = false
+		mpath = ADV + "Rogue.glb"
+	elif not uacp and not ResourceLoader.exists(mpath):
+		print("[IMPORT-MISS] role=", role, " mesh=", mpath, " name=", person_name, " (no such file)")
+	var human := wear_universal()
+	if human != null and size_k != 1.0:
+		body_r *= size_k
 	var sc: PackedScene = load(mpath) if human == null else null
 	if sc:
 		_mdl = sc.instantiate()

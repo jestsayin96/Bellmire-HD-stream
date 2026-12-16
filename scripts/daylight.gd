@@ -181,12 +181,7 @@ func _tick_weather(dt: float) -> void:
         _wx_t = randf_range(70.0, 160.0)
         var w := _pick_weather()
         if w != weather:
-            var was := weather
-            set_weather(w)
-            if w == "rain":
-                (town.get("feed") as Array).append("Rain sets in over Bellmire.")
-            elif was == "rain":
-                (town.get("feed") as Array).append("The rain passes; the clouds break over the valley.")
+            set_weather(w)           # no Chronicle line for weather (Mr E 16 Dec): it is on screen
     var tgt: Dictionary = WEATHERS[weather]
     for k in _wx:
         _wx[k] = move_toward(float(_wx[k]), float(tgt[k]), dt * 0.12)

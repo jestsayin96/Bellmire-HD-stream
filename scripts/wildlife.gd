@@ -404,9 +404,7 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
         _play(prey, "death")
         a["target"] = null
         a["state"] = "wander"
-        if rng.randf() < 0.5:
-            var prey_name := String(KINDS[prey["kind"]]["name"])
-            town.call("chronicle_line", "A %s brings down %s %s in the wild." % [String(d["name"]), "an" if "aeiou".contains(prey_name.left(1).to_lower()) else "a", prey_name], "town")
+        # Mr E 16 Dec: beast against beast stays on screen only - the Chronicle is for Bellmire's people
         _respawn.append([rng.randf_range(120.0, 220.0), int(prey["plan"])])
 
 ## one round of the fight: the hero hits back for what a hero of his level hits for

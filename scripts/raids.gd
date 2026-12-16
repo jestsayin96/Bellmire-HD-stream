@@ -67,6 +67,7 @@ signal bits_summon_ended
 ##  - a hero's first fall in a raid while still green is a grace, once ever:
 ##    knocked senseless, out of the fight, up again when the raid is over.
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const RAIDS_FROM_LEVEL := 3
 const GREEN_BELOW := 3           # heroes under this level hang back
 const HOLD_REACH := 9.0          # a hanging-back hero fights only this close
@@ -973,18 +974,14 @@ func _reel(n: Node3D, missed := false) -> void:
 ## ---------------------------------------------------------------- tick
 func _load_stats() -> void:
 	_stats_loaded = true
-	if not FileAccess.file_exists(STATS_FILE):
-		return
-	var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(STATS_FILE))
+	var j: Variant = SafeFile.read_json(STATS_FILE)
 	if typeof(j) == TYPE_DICTIONARY:
 		raids_turned = int((j as Dictionary).get("raids_turned", 0))
 
 func _save_stats() -> void:
 	if town == null or not bool(town.get("persist")):
 		return
-	var f := FileAccess.open(STATS_FILE, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify({"raids_turned": raids_turned}))
+	SafeFile.write(STATS_FILE, JSON.stringify({"raids_turned": raids_turned}))
 
 func _process(delta: float) -> void:
 	if town == null or economy == null:

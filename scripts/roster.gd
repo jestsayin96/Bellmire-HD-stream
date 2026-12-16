@@ -16,6 +16,7 @@ extends Node
 # No Twitch dependency in here on purpose - this is pure data and rules so it
 # can be driven from a fake chat feed and tested headless.
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const SAVE_PATH := "user://roster.json"
 # Proper D&D abilities. Scores run 3-18 from 4d6-drop-lowest; the MODIFIER is
 # floor((score - 10) / 2), so 10-11 is +0 and 18 is +4. Every derived number
@@ -1904,10 +1905,8 @@ func boon_ability() -> String:
 var showcase_orig := {}
 
 func save_all() -> void:
-    var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-    if f == null:
-        push_warning("roster: cannot write %s" % SAVE_PATH)
-        return
+    if _save_blocked:
+        return                      # the save was unreadable and had no backup: never write over it
     var out_heroes = heroes
     if not showcase_orig.is_empty():
         out_heroes = heroes.duplicate(true)
@@ -1915,26 +1914,26 @@ func save_all() -> void:
             if out_heroes.has(uid):
                 out_heroes[uid]["weapon"] = int((showcase_orig[uid] as Array)[0])
                 out_heroes[uid]["armour"] = int((showcase_orig[uid] as Array)[1])
-    f.store_string(JSON.stringify({"heroes": out_heroes, "fallen": fallen,
+    SafeFile.write(SAVE_PATH, JSON.stringify({"heroes": out_heroes, "fallen": fallen,
         "patrons": patrons, "bags": bags}, "  "))
-    f.close()
+
+var _save_blocked := false
 
 func load_all() -> void:
-    if not FileAccess.file_exists(SAVE_PATH):
-        return
-    var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-    if f == null:
-        return
-    var raw: Variant = JSON.parse_string(f.get_as_text())
-    f.close()
+    var raw: Variant = SafeFile.read_json(SAVE_PATH)
     if typeof(raw) != TYPE_DICTIONARY:
-        push_warning("roster: save file unreadable, starting fresh")
+        if FileAccess.file_exists(SAVE_PATH):
+            _save_blocked = true
+            push_error("roster: the save and its backups are unreadable - nothing will be written over it")
         return
     var d: Dictionary = raw
     heroes = d.get("heroes", {})
     # Saves written before a field existed simply lack it. Fill the gaps once,
     # here, rather than scattering .get() defaults through every call site.
     for h: Dictionary in heroes.values():
+        # a gear tier past the end of the list threw errors every frame it was read
+        h["weapon"] = clampi(int(h.get("weapon", 0)), 0, WEAPONS.size() - 1)
+        h["armour"] = clampi(int(h.get("armour", 0)), 0, ARMOUR.size() - 1)
         if not h.has("oil"):
             h["oil"] = 2
         # FIX-STARTER (Dec 14 live): heroes enlisted before starter_kit existed never got the

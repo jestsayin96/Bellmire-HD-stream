@@ -8,6 +8,7 @@ extends Node
 ## action site and to publish hero_snapshot() into the per-hero snapshot row.
 ## This file is ready to mount under town; call town.reputation.shift(uid, faction, n).
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const FACTIONS := ["bellmire", "dark_guild"]
 
 ## Tier thresholds. standing >= row[0] earns row[1] label.
@@ -102,15 +103,10 @@ func _name(uid: String) -> String:
 const SAVE_PATH := "user://reputation.json"
 
 func save_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(_standings))
+	SafeFile.write(SAVE_PATH, JSON.stringify(_standings))
 
 func load_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not f:
-		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	var parsed: Variant = SafeFile.read_json(SAVE_PATH)
 	if parsed is Dictionary:
 		var clean: Dictionary = {}
 		for uid in parsed:

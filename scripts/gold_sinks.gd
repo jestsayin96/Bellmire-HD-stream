@@ -19,6 +19,7 @@ extends Node
 ## bookkeeping only.
 
 ## Categories the hub expects (free-form; add new ones as FU wires more sites)
+const SafeFile := preload("res://scripts/safe_file.gd")
 const KNOWN_CATEGORIES := ["shop", "shop_tax", "craft", "training", "fines", "dark_tribute", "donation", "repair", "other"]
 
 var town: Node
@@ -65,15 +66,10 @@ func snapshot_data() -> Dictionary:
 const SAVE_PATH := "user://gold_sinks.json"
 
 func save_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(_sinks))
+	SafeFile.write(SAVE_PATH, JSON.stringify(_sinks))
 
 func load_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not f:
-		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	var parsed: Variant = SafeFile.read_json(SAVE_PATH)
 	if parsed is Dictionary:
 		var clean: Dictionary = {}
 		for uid in parsed:

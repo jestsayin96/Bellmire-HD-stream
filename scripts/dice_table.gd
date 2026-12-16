@@ -10,6 +10,7 @@ extends Node
 ## Throw history (last HISTORY_CAP, all viewers) is kept in user://dice_history.json.
 ## No class_name on purpose (headless runs do not register them); town mounts it with load().new().
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const STAKE_MIN := 5
 const STAKE_MAX := 100
 const WIN_AT := 8                # total of both dice that wins; the hub reads it from the snapshot
@@ -117,15 +118,10 @@ func snapshot_data() -> Dictionary:
 		"last_throws": _history.duplicate(true), "players": players, "players_count": players.size()}}
 
 func save_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(_history))
+	SafeFile.write(SAVE_PATH, JSON.stringify(_history))
 
 func load_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not f:
-		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	var parsed: Variant = SafeFile.read_json(SAVE_PATH)
 	if not (parsed is Array):
 		return
 	var out: Array = []

@@ -4,6 +4,7 @@ extends Node
 ## chat subcommands `!guild found|join|leave|deposit|withdraw` both land here, so the rules live once.
 ## Membership is by uid and a guild is keyed by its lower-cased name; a hero belongs to at most one.
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const FOUND_FEE := 500
 const NAME_MIN := 3
 const NAME_MAX := 24
@@ -182,15 +183,10 @@ func hero_row(uid: String) -> Dictionary:
 		"vault": {"gold": int(g["vault"])}, "roll": roll}
 
 func save_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(_guilds))
+	SafeFile.write(SAVE_PATH, JSON.stringify(_guilds))
 
 func load_all() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if not f:
-		return
-	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	var parsed: Variant = SafeFile.read_json(SAVE_PATH)
 	if parsed is Dictionary:
 		for k in parsed:
 			var g: Variant = parsed[k]

@@ -1526,7 +1526,9 @@ func _hub_route(verb: String) -> String:
 ## line and the hub's (future) buttons give the same answer. Bare `!shadow` and any
 ## unknown sub fall back to the generic hub pointer.
 func _shadow_verb(user_id: String, sub: String) -> String:
-    var t_obj: Variant = town_of.call() if town_of.is_valid() else null
+    # launch gate: town_of was never set, so the hub's Join button only ever answered "it is on the hub". The
+    # town is the roster's parent (as _town_state reads it)
+    var t_obj: Variant = roster.get_parent() if roster != null else null
     if t_obj == null or not (t_obj is Node):
         return _hub_route("shadow")
     var t: Node = t_obj

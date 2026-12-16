@@ -136,7 +136,7 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
     if side != "":
         var grip := Node3D.new()
         grip.name = "grip"
-        grip.transform = UniversalBody.hand_slot(sk, side) * Transform3D(Basis.from_scale(Vector3.ONE * UniversalBody.HAND_K * (0.8 if held_file.begins_with("shield_") else 1.0)), Vector3.ZERO)
+        grip.transform = UniversalBody.hand_slot(sk, side) * Transform3D(Basis.from_scale(Vector3.ONE * UniversalBody.HAND_K * float(UniversalBody.HELD_K.get(held_file, 0.8 if held_file.begins_with("shield_") else 1.0))), Vector3.ZERO)
         var held: Node = m.get_parent()
         if held != att:            # a hanging lantern or mug: move its holder
             m = held as Node3D
@@ -589,6 +589,8 @@ static func dress_hero(model_root: Node, family: String, tier: int, offhand := "
 const BODY_PARTS := ["Leg", "Head", "Body", "Arm", "Cape", "Helmet", "Hat", "Mask"]
 
 static func strip_props(model_root: Node) -> void:
+    if model_root != null and model_root.has_meta("universal"):
+        return              # a realistic body: every mesh on it is meant to show
     ## the kit's own props ALSO arrive under BoneAttachment3D nodes, so ours are
     ## told apart by name (every Gear attachment is "eq_*") - never by type
     var st: Array = [model_root]
@@ -765,6 +767,9 @@ const RANK_COLOURS := [Color(0, 0, 0, 0), Color(0.55, 0.40, 0.25), Color(0.62, 0
     Color(0.35, 0.60, 0.85), Color(0.85, 0.85, 0.90), Color(0.95, 0.75, 0.25), Color(0.70, 0.40, 1.0)]
 
 static func rank_trim(model_root: Node, rank: int) -> void:
+    if model_root != null and model_root.has_meta("universal"):
+        _dressing = {}      # the chibi armour, cloak and sash meshes are fitted to KayKit bones
+        return
     # L3: a hero being dressed (stashed by Roster.offhand_bone) gets their armour on
     if not _dressing.is_empty():
         dress_armour(model_root, int(_dressing.get("armour", 0)), armour_id(_dressing))

@@ -3725,3 +3725,8 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .om-mill{fill:#c9a86a}.om-gaol{fill:#6a6a7a;stroke:#fff}
 .om-logistics{fill:#d89a3a}
 .droptable{border-collapse:collapse;margin:8px 0;font-size:.9em}.droptable th,.droptable td{border:1px solid #5a4a30;padding:3px 8px;text-align:right}.droptable th{text-align:center}
+
+/* B4: the Exchange */
+.ex-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .ex-bar select, .ex-bar input { font: inherit; padding: 6px 8px; min-width: 0; } .ex-price { width: 9em; } .ex-qty { width: 5em; }
+.ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-left: 4px solid transparent; padding-left: 8px; } .ex-row .act-btn { margin-left: auto; }
+.ex-row.rar-uncommon { border-left-color: var(--rar-uncommon); } .ex-row.rar-rare { border-left-color: var(--rar-rare); } .ex-row.rar-very-rare { border-left-color: var(--rar-very-rare); } .ex-row.rar-legendary { border-left-color: var(--rar-legendary); } .ex-row.rar-artifact { border-left-color: var(--rar-artifact); }

@@ -405,7 +405,8 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
         a["target"] = null
         a["state"] = "wander"
         if rng.randf() < 0.5:
-            town.call("chronicle_line", "A %s brings down a %s in the wild." % [String(d["name"]), String(KINDS[prey["kind"]]["name"])], "town")
+            var prey_name := String(KINDS[prey["kind"]]["name"])
+            town.call("chronicle_line", "A %s brings down %s %s in the wild." % [String(d["name"]), "an" if "aeiou".contains(prey_name.left(1).to_lower()) else "a", prey_name], "town")
         _respawn.append([rng.randf_range(120.0, 220.0), int(prey["plan"])])
 
 ## one round of the fight: the hero hits back for what a hero of his level hits for

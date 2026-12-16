@@ -1348,7 +1348,6 @@ func _now_watching(k: String) -> void:
 	# at L820-821 are preserved so the chip keeps its padding.
 	lb.clip_text = false
 	lb.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lb.text = txt
 	# L62: paint the lane-kind chip at the brighter paid colour (or the muted ambient edge)
 	if kind_lb:
@@ -1401,6 +1400,8 @@ func _now_watching(k: String) -> void:
 		else:
 			lo = maxf(lo, cbox.end.x - pr.position.x + m)
 	var room := maxf(40.0, hi - lo)
+	if pr.size.x < 100.0:
+		room = maxf(room, 2000.0)          # audit A11: the pane has no size yet; do not wrap into a 40 px column
 	# U248 / SV-168 (10 Dec, Mr. E live): at 150% "Now watching: a townspers..." was ellipsised. Step the
 	# font down (same idea as the kind chip below) until the whole line fits the room, floor px(12)
 	# (was px(16) — launch-night tune: Mr. E saw "JestSayin96 the Skarkin Duelist. Rallies there. HER..."
@@ -1420,11 +1421,18 @@ func _now_watching(k: String) -> void:
 	# the prior unconditional `custom_minimum_size.x = room` stretched
 	# the chip to the full pane width, which Mr E saw as a "huge box".
 	# When the text fits, let the chip size to its content.
+	# audit A11: a wrapping Label asked its height before it had its width answers for a one-word column, and the
+	# chip became a dark slab down the whole pane. Wrap only a line that does not fit, and size it from the font.
 	if want > room:
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lb.custom_minimum_size.x = room
+		lb.size = Vector2(room, 0.0)
+		label_h = lfont.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, room - float(UiTheme.px(26)), lfs).y \
+				+ float(UiTheme.px(8))
 	else:
+		lb.autowrap_mode = TextServer.AUTOWRAP_OFF
 		lb.custom_minimum_size.x = 0
-	label_h = lb.get_combined_minimum_size().y
+		label_h = lfont.get_height(lfs) + float(UiTheme.px(8))     # the min size is a frame stale here
 	lb.size = Vector2(minf(want, room), label_h)
 	# left column flush to the inner edge; right column flush so its right edge meets the outer
 	var x := lo if left_col else maxf(lo, hi - lb.size.x)

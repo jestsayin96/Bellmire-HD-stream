@@ -36,3 +36,4 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A10 dungeon floors and traps | PASS | a10_f10_*, a10_f30_*: themed floors, spikes and plates, the Pale Duchess at the floor-10 stair |
 | A10 minibosses | FIXED | a10_mini_*: 14 spot-checked. `broodglut` and `lastcuff` stood in a T-pose; they now use the shared clips. The other models have no skeleton by design and breathe, lumber and lunge |
 | A10 Gravewyrm, Mourncoil | PASS | a10_wyrms*: both stand, fly and attack. Both are very pale at distance (see B1) |
+| A11 four panes, paid and ambient | FIXED | a11_panes, a11_paid, a11_raid: each "Now watching" chip had grown into a dark slab down a quarter of its pane; a long paid reason is cut with "..." on one line |

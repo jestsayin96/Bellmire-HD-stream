@@ -1357,7 +1357,9 @@ func _swamp(want: Vector3, rad: float) -> void:
     # Mr E 16 Dec: the toon grass (built before the valley) grew up through the pools
     var grass = town.get_node_or_null("ToonGrass")
     if grass != null and grass.get("material") != null:
-        var list := PackedVector3Array(pool_spots.slice(0, 12))
+        var list := PackedVector3Array(town.hub_grass_holes)
+        list.append_array(PackedVector3Array(pool_spots))
+        list = list.slice(0, 24)
         var mat: ShaderMaterial = grass.get("material")
         mat.set_shader_parameter("pools", list)
         mat.set_shader_parameter("pool_count", list.size())

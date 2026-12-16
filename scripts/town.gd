@@ -4288,6 +4288,17 @@ func _build_logistics_hub(wood: Material) -> void:
     iron.albedo_color = Color(0.2, 0.2, 0.22)
     _signpost(Vector3(cx + hw + 1.5, g, cz + hd + 1.0), Vector3(0, 0, 1), "LOGISTICS HUB", wood, Color(0.9, 0.85, 0.7))
     hub_stand = Vector3(cx, g, cz + 3.5)
+    # Mr E 16 Dec: no toon grass growing up through the yard's packed earth (circles the grass shader keeps out of)
+    var grass := get_node_or_null("ToonGrass")
+    if grass != null and grass.get("material") != null:
+        var mat: ShaderMaterial = grass.get("material")
+        var list := PackedVector3Array()
+        for zz in [-hd * 0.5, hd * 0.5]:
+            for xx in [-hw * 0.66, 0.0, hw * 0.66]:
+                list.append(Vector3(cx + xx, cz + zz, maxf(hd * 0.55, hw * 0.36)))
+        hub_grass_holes = list
+        mat.set_shader_parameter("pools", list)
+        mat.set_shader_parameter("pool_count", list.size())
     _objs.append([hub_pos, 14.0])
     _solid_rects.append([Vector2(cx - hw, cz), Vector2(1, 0), Vector2(0, 1), Vector2(0.3, hd)])
     _solid_rects.append([Vector2(cx, cz - hd), Vector2(1, 0), Vector2(0, 1), Vector2(hw, 0.3)])
@@ -4633,6 +4644,8 @@ func _build_range(wood: Material) -> void:
 
 ## Mr E 15 Dec: a stray tree stood in the archery lane. The country and meadow scatters run after the range is
 ## built, so they can plant into it. Free any tree (a node whose name carries "Tree") inside the lane's box.
+var hub_grass_holes := PackedVector3Array()
+
 func _clear_range_lane() -> void:
     var n_freed := 0
     for c in get_children():
@@ -4644,6 +4657,15 @@ func _clear_range_lane() -> void:
             n_freed += 1
     if n_freed > 0:
         print("[RANGE] freed ", n_freed, " tree(s) standing in the archery lane")
+    # Mr E 16 Dec: and any tree standing in a road or track, outside the walls too
+    var n_road := 0
+    for c in get_children():
+        if c is Node3D and String((c as Node).scene_file_path).get_file().contains("Tree") and not c.is_queued_for_deletion() \
+                and road_dist((c as Node3D).position) < -0.3:
+            c.queue_free()
+            n_road += 1
+    if n_road > 0:
+        print("[ROADS] freed ", n_road, " tree(s) standing in a road")
 
 ## ---------------------------------------------------------------- A2 streets
 ## Lamp posts down every street (district banners on every other one), benches

@@ -1,0 +1,6 @@
+Ultimate Monsters (Quaternius), supplied by Mr E from the pack's shared Drive folder.
+The licence file that came with the pack is headed "Ultimate Platformer Pack by @Quaternius" and reads:
+CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+https://www.patreon.com/quaternius
+Files here: Orc, OrcSkull, Fiend, BlueFiend, Tribal, Wraith (renamed copies, unmodified).

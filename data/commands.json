@@ -1021,7 +1021,7 @@
         ]
       },
       "howdelve": {
-        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere. Nothing calls a hero out of the scar, not a festival and not the Host. Free teleporter pads wait on floors 30, 50, 70 and 90.",
+        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere. Nothing calls a hero out of the scar, not a festival and not the Host. Free teleporter pads wait on floors 30, 50, 70 and 90, and every 20 floors after that.",
         "phrases": [
           "how does delving work",
           "what is a delve",
@@ -1622,7 +1622,7 @@
         ]
       },
       "howdeepest": {
-        "reply": "!deepest shows who has reached the deepest floor so far. The scar keeps count. Climb by delving further than anyone else. Free teleporter pads on floors 30, 50, 70 and 90 take a turning-back party home at once.",
+        "reply": "!deepest shows who has reached the deepest floor so far. The scar keeps count. Climb by delving further than anyone else. Free teleporter pads on floors 30, 50, 70 and 90, and every 20 floors after, take a turning-back party home at once.",
         "phrases": [
           "how+deepest",
           "what+is+deepest",
@@ -2315,7 +2315,7 @@
         ]
       },
       "whatteleporters": {
-        "reply": "Free one-way teleporter pads wait on dungeon floors 30, 50, 70 and 90. A party that turns back there is home at once. The pad does not work going down, so the next delve starts again at floor 1. Parties turn back sooner on those floors, at 60% health instead of 35%.",
+        "reply": "Free one-way teleporter pads wait on dungeon floors 30, 50, 70 and 90, and every 20 floors after that. A party that turns back there is home at once. The pad does not work going down, so the next delve starts again at floor 1. Parties turn back sooner on those floors, at 60% health instead of 35%.",
         "phrases": [
           "what+are+teleporters",
           "teleporter",

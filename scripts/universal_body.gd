@@ -219,6 +219,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         for s in mi.mesh.get_surface_count():
             mi.set_surface_override_material(s, mat)
     part.free()
+    body.set_meta("female", female)
     _cloak(body, sk, d.get("cape", d["cloth"]), d.has("cape"))
     if d.get("plate", false) and not (d.get("skip", []) as Array).has("Cuisse"):
         _knees(sk, metal)
@@ -275,6 +276,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         return
     var sk := _first(body, "Skeleton3D") as Skeleton3D
     var d: Dictionary = HEROES.get(String(body.get_meta("class")), {})
+    _clear(sk, "eq_ov_")       # before the meshes are listed: the old overlays are among them
     var parts := {}
     var meshes := _meshes(body)
     for mi: MeshInstance3D in meshes:
@@ -286,7 +288,6 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         mi.visible = bool(mi.get_meta("base_vis"))
         if mi.has_meta("part"):
             parts[String(mi.get_meta("part"))] = mi
-    _clear(sk, "eq_ov_")
     var old := sk.get_node_or_null("eq_helm")
     if old and old.has_meta("tier"):
         old.free()
@@ -447,11 +448,14 @@ static func _cloak(body: Node3D, sk: Skeleton3D, col: Color, show: bool) -> void
     drive.name = "drive"
     drive.sk = sk
     drive.cloak = mi
+    for c in sk.get_children():
+        if c is MeshInstance3D and String(c.get_meta("part", "")) == "Robe":
+            drive.robe = c
     var bone := func(n: String) -> Vector3: return sk.get_bone_global_rest(sk.find_bone(n)).origin
     # how far behind each bone this body's back is, with a finger of air
     drive.deep = Vector3((bone.call("neck_01") as Vector3).z - surface_z(body, y - 0.08, false),
             (bone.call("spine_02") as Vector3).z - surface_z(body, (bone.call("spine_02") as Vector3).y, false),
-            (bone.call("pelvis") as Vector3).z - surface_z(body, (bone.call("pelvis") as Vector3).y, false)) + Vector3(0.065, 0.055, 0.045)
+            (bone.call("pelvis") as Vector3).z - surface_z(body, (bone.call("pelvis") as Vector3).y, false)) + Vector3(0.082, 0.072, 0.052)
     mi.add_child(drive)
 
 ## a dome over each knee, where the thigh and shin plates stop
@@ -524,7 +528,25 @@ static func hand_slot(sk: Skeleton3D, side: String) -> Transform3D:
 ## millimetres off it, on the same bones: nothing floats, and a man's and a woman's fit alike.
 const BAND := "res://assets/shaders/fitted_band.gdshader"
 
+static var _overlay_cache := {}      # source mesh + kind -> the cut-out, built once
 static func _overlay(src: MeshInstance3D, name: String, field: Callable, reach: float, push: float, mat: Material) -> void:
+    var key := "%d_%s" % [src.mesh.get_instance_id(), name]
+    if not _overlay_cache.has(key):
+        _overlay_cache[key] = _cut(src, field, reach, push)
+    var mesh: ArrayMesh = _overlay_cache[key]
+    if mesh == null:
+        return
+    var mi := MeshInstance3D.new()
+    mi.name = name
+    mi.mesh = mesh
+    mi.skin = src.skin
+    for s in mesh.get_surface_count():
+        mi.set_surface_override_material(s, mat)
+    var sk := src.get_parent() as Skeleton3D
+    sk.add_child(mi)
+    mi.skeleton = NodePath("..")
+
+static func _cut(src: MeshInstance3D, field: Callable, reach: float, push: float) -> ArrayMesh:
     var out := ArrayMesh.new()
     var names := PackedStringArray()
     var sk := src.get_parent() as Skeleton3D
@@ -569,15 +591,7 @@ static func _overlay(src: MeshInstance3D, name: String, field: Callable, reach: 
         for c in [Mesh.ARRAY_CUSTOM0, Mesh.ARRAY_CUSTOM1, Mesh.ARRAY_CUSTOM2, Mesh.ARRAY_CUSTOM3]:
             a[c] = null
         out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0)
-        out.surface_set_material(out.get_surface_count() - 1, mat)
-    if out.get_surface_count() == 0:
-        return
-    var mi := MeshInstance3D.new()
-    mi.name = name
-    mi.mesh = out
-    mi.skin = src.skin
-    sk.add_child(mi)
-    mi.skeleton = NodePath("..")
+    return out if out.get_surface_count() > 0 else null
 
 static func _band_mat(col: Color, half: float, metal := 0.0, glow := 0.0) -> ShaderMaterial:
     var m := ShaderMaterial.new()
@@ -802,7 +816,14 @@ static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
     a.add_child(m)
 
 ## the rearmost (or foremost) point of the clothed body at this height, in the body's own space
+static var _surface_cache := {}
 static func surface_z(body: Node3D, y: float, front: bool, x := 0.0) -> float:
+    var key := "%s|%.3f|%s|%.3f" % [body.get_meta("female", false), y, front, x]
+    for mi: MeshInstance3D in _meshes(body):
+        if mi.visible and String(mi.get_meta("part", "")) == "Breast":
+            key += "|plate"
+    if _surface_cache.has(key):
+        return _surface_cache[key]
     var best := 0.0
     for mi: MeshInstance3D in _meshes(body):
         var mn := String(mi.name)
@@ -812,6 +833,7 @@ static func surface_z(body: Node3D, y: float, front: bool, x := 0.0) -> float:
             for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
                 if absf(v.y - y) < 0.05 and absf(v.x - x) < 0.07:
                     best = maxf(best, v.z) if front else minf(best, v.z)
+    _surface_cache[key] = best
     return best
 
 ## the quiver, slung across the back outside the cape

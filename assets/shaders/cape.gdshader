@@ -13,6 +13,7 @@ uniform vec3 legs[20];
 uniform float leg_r = 0.09;
 uniform float length = 1.1;
 uniform float trail = 0.0;
+uniform float slope = 0.14;          // how fast it stands off below the hips (more over a robe)
 
 vec3 spine(float s) {
 	float a = distance(top_at, chest_at);
@@ -24,7 +25,7 @@ vec3 spine(float s) {
 		return mix(chest_at, hip_at, (s - a) / b);
 	}
 	float d = s - a - b;
-	return hip_at + vec3(0.0, -d, 0.0) + flat_back * d * (0.14 + trail);
+	return hip_at + vec3(0.0, -d, 0.0) + flat_back * d * (slope + trail);
 }
 
 vec3 place(float u, float s) {
@@ -52,14 +53,12 @@ void vertex() {
 	float u = VERTEX.x;
 	float s = VERTEX.y;
 	vec3 p = place(u, s);
-	NORMAL = normalize(cross(place(u + 0.08, s) - p, place(u, s + 0.05) - p));
+	// the front face of this winding is the one seen from behind the wearer
+	NORMAL = normalize(cross(place(u, s + 0.05) - p, place(u + 0.08, s) - p));
 	VERTEX = p;
 }
 
 void fragment() {
 	ALBEDO = col.rgb;
 	ROUGHNESS = 0.9;
-	if (!FRONT_FACING) {
-		NORMAL = -NORMAL;
-	}
 }

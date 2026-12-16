@@ -55,7 +55,12 @@ func _run() -> void:
         G.rank_trim(b, 0)
         await process_frame
         var node: String = {"ring": "eq_ring", "amulet": "eq_amulet", "gloves": "eq_glove_l", "boots": "eq_cboot_l", "cloak": "eq_cloak"}[slot]
-        var ok := _sk(b).get_node_or_null(node) != null and _any_mesh(_sk(b).get_node(node))
+        var ok := false
+        if slot == "gloves" or slot == "boots":      # fitted overlays on the body's own mesh
+            var tag := "eq_ov_acc_glove" if slot == "gloves" else "eq_ov_acc_cuff"
+            ok = _sk(b).get_children().any(func(c): return String(c.name).begins_with(tag))
+        else:
+            ok = _sk(b).get_node_or_null(node) != null and _any_mesh(_sk(b).get_node(node))
         if slot == "cloak":
             ok = ok and _part(b, "Cape") != null and _part(b, "Cape").visible
         done[slot] = int(done.get(slot, 0)) + 1

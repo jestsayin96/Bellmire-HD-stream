@@ -3,6 +3,7 @@ extends Node
 
 var sk: Skeleton3D
 var cloak: MeshInstance3D
+var robe: MeshInstance3D           # a skirt the cloak has to lie over, when it is showing
 var deep := Vector3(0.11, 0.14, 0.14)      # how far behind the neck, chest and hip bones the back is
 var _last := Vector3.INF
 var _trail := 0.0
@@ -41,7 +42,9 @@ func _process(delta: float) -> void:
     _last = cloak.global_position
     m.set_shader_parameter("top_at", (at[0] as Vector3) + back * deep.x + Vector3(0, -0.03, 0))
     m.set_shader_parameter("chest_at", (at[1] as Vector3) + back * deep.y)
-    m.set_shader_parameter("hip_at", (at[2] as Vector3) + back * deep.z)
+    var skirted := robe != null and robe.visible
+    m.set_shader_parameter("hip_at", (at[2] as Vector3) + back * (maxf(deep.z, 0.225) if skirted else deep.z))
+    m.set_shader_parameter("slope", 0.27 if skirted else 0.14)
     m.set_shader_parameter("back_dir", back)
     m.set_shader_parameter("flat_back", flat)
     m.set_shader_parameter("legs", legs)

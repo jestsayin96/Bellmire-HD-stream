@@ -128,11 +128,19 @@ func _run() -> void:
         await _roles()
     if only.contains("game"):
         await _game()
+    if only.contains("count"):
+        var switched := 0
+        for n: Node in _t.find_children("*", "Node3D", true, false):
+            if n.get("_stride_k") != null and float(n.get("_stride_k")) > 1.0:
+                switched += 1
+        print("[UBC-COUNT] townsfolk with realistic bodies=", switched, " UBC_ON=", OS.get_environment("UBC_ON"))
+    if only.contains("townfps"):
+        await _town_fps()
     if only.contains("idles"):
         await _idles()
     if only == "" or only.contains("motion"):
         await _motion()
-    if only == "" or only.contains("fps"):
+    if only == "" or only.split(" ").has("fps"):
         await _frame_rate()
     quit()
 
@@ -170,6 +178,9 @@ func _portraits() -> void:
     await _save("6_hero_game_camera")
     _rts(mid, 11.0)
     await _save("7_hero_zoomed")
+    m.scale = Vector3.ONE * 1.25
+    await _save("7b_hero_zoomed_villager_x125")
+    m.scale = Vector3.ONE
     print("[UBC] head height: villager=", snappedf(_bone(m, "Head").y, 0.01),
             " hero=", snappedf(_bone(hero, "head").y, 0.01),
             " tris: villager=", _tris(m), " female=", _tris(f) if is_instance_valid(f) else -1, " hero=", _tris(hero))
@@ -290,6 +301,21 @@ func _game() -> void:
     _rts(_at, 26.0)
     await _save("14_game_square")
 
+## the real town at the game camera over the square, as it stands (UBC_ON picks the bodies)
+func _town_fps() -> void:
+    _rts(_at + Vector3(0, 0.5, -10.0), 42.0)
+    await _frames(300)
+    var on := OS.get_environment("UBC_ON") == "1"
+    print("[UBC-PHASE] town ", "new" if on else "kaykit")
+    var t0 := Time.get_ticks_usec()
+    var f0 := Engine.get_process_frames()
+    while Time.get_ticks_usec() - t0 < 60000000:
+        await process_frame
+    print("[UBC-FPS] town ", "new" if on else "kaykit", " fps=",
+            snappedf((Engine.get_process_frames() - f0) / ((Time.get_ticks_usec() - t0) / 1e6), 0.1),
+            " drawcalls=", Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+            " prims=", Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME))
+
 ## the standing clips side by side, each at two moments
 func _idles() -> void:
     _quiet = true
@@ -402,10 +428,11 @@ func _frame_rate() -> void:
     for n: Node in _t.find_children("*", "Node3D", true, false):
         if n.get("person_name") != null:
             (n as Node3D).visible = true
-    _rts(_at + Vector3(0, 0.5, -4.5), 22.0)
+    _rts(_at + Vector3(0, 0.5, -10.0), 32.0)
     # out and back, so town drift over the run can be seen
-    var plan := [["none", 0], ["universal", 10], ["kaykit", 10], ["universal", 40], ["kaykit", 40],
-            ["kaykit", 40], ["universal", 40], ["kaykit", 10], ["universal", 10], ["none", 0]]
+    var plan := [["none", 0], ["universal", 10], ["kaykit", 10], ["universal", 130], ["kaykit", 130],
+            ["kaykit", 130], ["universal", 130], ["kaykit", 10], ["universal", 10], ["none", 0]]
+    var trades: Array = Universal.TRADES.keys()
     var made: Array = []
     for ph: Array in plan:
         for n: Node in made:
@@ -414,9 +441,11 @@ func _frame_rate() -> void:
         for i in int(ph[1]):
             var n: Node3D
             if ph[0] == "universal":
-                n = _villager(i % 2 == 1, 1 + i % 3)
+                n = Universal.person(trades[i % trades.size()], i, i % 2 == 1)
+                _t.add_child(n)
             else:
                 n = _kaykit("Rogue.glb")
+                Gear.dress_role(n, trades[i % trades.size()], i)
             n.global_position = _at + Vector3((i % 10 - 4.5) * 1.3, 0, -2.0 - (i / 10) * 1.6)
             var ap := _player(n)
             Rig.play(ap, "Walking_A")

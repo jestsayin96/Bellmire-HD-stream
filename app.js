@@ -2333,6 +2333,7 @@ const WORLD_SITES = [
   { kind: "ore", name: "The Ore Rocks", x: 245, z: -49, note: "the mine, with copper, iron, silver and gold rocks" },
   { kind: "sawmill", name: "Sawmill", x: -201, z: 107, note: "outside the walls, on the river bank, door facing the town" },
   { kind: "range", name: "Archery Range", x: -157, z: -43, note: "inside the west wall; the firing line faces north, targets 22 m away" },
+  { kind: "logistics", name: "Logistics Hub", x: -208, z: -26, note: "the merchants' fenced yard just outside the west gate; caravans stop here" },
   { kind: "gaol", name: "The Gaol", x: 162, z: 26, note: "inside the east wall: three barred cells, door on the west face" },
   { kind: "forest", name: "Greenwood", x: -258, z: 45, note: "woodcutters' wood, far west of the walls (a unicorn is said to live here)" },
   { kind: "forest", name: "Northwood", x: -175, z: -205, note: "woodcutters' wood, far north-west of the walls" },

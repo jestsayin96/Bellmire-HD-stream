@@ -612,11 +612,15 @@ static func _frost(root: Node, from: Vector3, to: Vector3, ground: Vector3, col:
 static func _smite(root: Node, p: Vector3, col: Color) -> void:
     var beam := MeshInstance3D.new()
     var cm := CylinderMesh.new()
-    cm.top_radius = 0.5
-    cm.bottom_radius = 0.5
+    cm.top_radius = 0.10
+    cm.bottom_radius = 0.34
     cm.height = 7.0
+    cm.cap_top = false
+    cm.cap_bottom = false
     beam.mesh = cm
-    var m := _mat(col, 4.0, 0.7)
+    # audit A8: five of these read as solid beige pipes; a thin additive shaft reads as light
+    var m := _mat(col, 2.5, 0.35)
+    m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
     beam.material_override = m
     beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     root.add_child(beam)

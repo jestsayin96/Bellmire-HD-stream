@@ -2995,6 +2995,31 @@ func _door_near(p: Vector3, r: float) -> Vector3:
             best = d
     return best
 
+## audit A12: after dark the big square was nearly black and its people invisible on stream. Eight posts round the
+## rim and four by the well.
+func _square_lamps(c: Vector3) -> void:
+    if _square_rect.size.x <= 0.0:
+        return
+    var sq := _square_rect.grow(-1.6)
+    var mid := sq.get_center()
+    var spots: Array = []
+    for x in [sq.position.x, mid.x, sq.end.x]:
+        for z in [sq.position.y, mid.y, sq.end.y]:
+            if x != mid.x or z != mid.y:
+                spots.append(Vector3(x, 0.0, z))
+    for a in range(4):
+        var ang := PI * 0.25 + PI * 0.5 * float(a)
+        spots.append(c + Vector3(cos(ang), 0.0, sin(ang)) * 11.0)
+    for sp: Vector3 in spots:
+        if _door_near(sp, 2.0) != Vector3.INF:
+            continue
+        var to := Vector3(c.x - sp.x, 0.0, c.z - sp.z).normalized()
+        _lamp_post(sp, to, "red", false)
+        var l := get_child(get_child_count() - 1) as OmniLight3D
+        if l != null:
+            l.omni_range = 13.0
+            l.light_energy = 1.1
+
 func _dress_square() -> void:
     if not _auth_on and not centre_of.has("market"):
         return
@@ -3063,6 +3088,7 @@ func _dress_square() -> void:
         if i % 3 == 0:
             _props_made += int(_spawn(PROPS, "Banner_1", c + dir * (11.0 if _auth_on else 8.0) + side * 1.5, face))
     print("D91F_SQUARE goods moved off a door step: %d" % _square_goods_moved)
+    _square_lamps(c)
 
 func _stone() -> StandardMaterial3D:
     if _mat.has("_stone_tp"):

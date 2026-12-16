@@ -27,3 +27,8 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A6 E3PO falls and is carried | FIXED | a6_e3po_down*, a6_e3po_carry*: he drops; two bearers carry him to a gaol cell (before: he got up and walked off) |
 | A6 gaol and Harbinger | FIXED | a6_jail: a solid roof hid the cells; the cells are now barred overhead and the prisoner shows |
 | A6 script error in a raid | FIXED | "cast a freed object" in `raids._musters` |
+| A7 crowd, trades, raid, delve, rally | PASS | a7_crowd*, a7_trade_*, a7_raid*, a10_delve*: realistic bodies throughout, no chibis among people |
+| A7 live cosmetic purchase | PASS | a7_cos_before/after/back: hat, cloak, banner, pet, gloves all appear once the body refreshes (as a chat or hub buy does) |
+| A8 spells and slams | FIXED | a8_*: all nine spells and eight slam effects draw; Divine Smite read as solid beige pipes, now a thin shaft of light |
+| A8 white hex at the origin | PASS | a8_origin*: none |
+| A12 day, night, rain, snow, storm, river | FIXED | a12_*: weather and water read; the square was nearly black at night, now lamped |

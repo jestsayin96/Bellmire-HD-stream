@@ -266,7 +266,7 @@ const KINDS := {
     "greataxe":   {"family": "axe", "noun": "greataxe", "kit": [DUN + "axeDouble_common.glb", DUN + "axeDouble_uncommon.glb", DUN + "axeDouble_rare.glb", CUS + "AxeModel.glb", ART + "axe_double_golden.glb"]},
     "staff":      {"family": "arcane", "noun": "staff", "kit": [DUN + "staff_common.glb", DUN + "staff_uncommon.glb", DUN + "staff_rare.glb", CUS + "MoonStaff.glb", CUS + "GoldenStaff.glb"]},
     # D94b: an arcane MACE ("Parish Iron Mace") had no kind and fell back to a staff
-    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", KIT + "hammer_B.gltf", CUS + "WarhammerModel.glb", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
+    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
     "wand":       {"family": "arcane", "noun": "wand", "kit": [ADV + "wand.gltf", KIT + "wand_A.gltf", ADV + "wand.gltf", CUS + "SunStaff.glb", CUS + "OrbStaff.glb"]},
     "crossbow":   {"family": "ranged", "noun": "crossbow", "kit": [DUN + "crossbow_common.glb", DUN + "crossbow_uncommon.glb", DUN + "crossbow_rare.glb", ADV + "crossbow_2handed.gltf", SKA + "Skeleton_Crossbow.gltf"]},
     "bow":        {"family": "ranged", "noun": "bow", "kit": [KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", ART + "bow_golden.glb"]},

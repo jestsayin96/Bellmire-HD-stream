@@ -145,7 +145,8 @@ const HEROES := {
             "mantle": Color(0.86, 0.83, 0.70), "keep": ["Hood"], "ring": Color(0.35, 0.95, 0.55)},      # bone-white shoulders
     "druid": {"cloth": Color(0.34, 0.40, 0.16), "robe": Color(0.28, 0.32, 0.12), "mantle": Color(0.22, 0.42, 0.14), "hair": 2, "beard": true},
     "warlock": {"cloth": Color(0.36, 0.12, 0.50), "robe": Color(0.28, 0.08, 0.40), "hat": Color(0.22, 0.05, 0.32)},
-    "monk": {"cloth": Color(0.95, 0.52, 0.10)},
+    "monk": {"cloth": Color(0.95, 0.52, 0.10), "cape": Color(0.58, 0.14, 0.08), "straw": Color(0.86, 0.72, 0.38),
+            "ring": Color(0.95, 0.52, 0.10)},
     "bard": {"cloth": Color(0.80, 0.14, 0.14), "cape": Color(0.92, 0.70, 0.14), "hair": 2},
 }
 
@@ -219,6 +220,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     body.set_meta("female", female)
     if d.has("helm"):
         wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
+    if d.has("straw"):
+        _straw_hat(body, d["straw"])
     body.set_meta("universal", true)
     body.set_meta("class", cls)
     for mi: MeshInstance3D in _meshes(body):
@@ -278,7 +281,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         old.free()
     var cos: Dictionary = h.get("cos", {})
     var acc: Dictionary = h.get("acc", {})
-    var headwear: bool = d.has("helm") or d.has("hat") or (d.get("keep", []) as Array).has("Hood")
+    var headwear: bool = d.has("helm") or d.has("hat") or d.has("straw") or (d.get("keep", []) as Array).has("Hood")
     # ---- armour tier
     var tier := int(h.get("armour", 0))
     var piece := Gear.armour_id(h)
@@ -365,6 +368,26 @@ static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
     mi.visible = show
     for s in mi.mesh.get_surface_count():
         mi.set_surface_override_material(s, mat)
+
+## the monk's wide straw cone, our own two primitives, on the stand-in head bone
+static func _straw_hat(body: Node3D, col: Color) -> void:
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var att := BoneAttachment3D.new()
+    att.name = "eq_helm"
+    att.bone_name = "Head"
+    sk.add_child(att)
+    var f := frame(sk, "head")
+    att.add_child(f)
+    for part in [[0.04, 1.15, 0.42, 0.98, col], [1.15, 1.15, 0.03, 0.76, col.darkened(0.3)]]:
+        var cm := CylinderMesh.new()
+        cm.top_radius = part[0]
+        cm.bottom_radius = part[1]
+        cm.height = part[2]
+        var mi := MeshInstance3D.new()
+        mi.mesh = cm
+        mi.material_override = _paint(part[4])
+        mi.position = Vector3(0, part[3], 0)
+        f.add_child(mi)
 
 ## a rigid CC0 piece on the head bone, placed in the body's own upright space
 static func wear_on_head(body: Node3D, path: String, scale: float, offset: Vector3) -> void:

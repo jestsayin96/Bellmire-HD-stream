@@ -668,6 +668,8 @@ func _shout_label() -> void:
 		_shout.position = Vector3(0, 3.1 if notable_title == "" else 3.75, 0)
 		add_child(_shout)
 		UiTheme.style_bubble(_shout)       # laptop L16 phone test (Mr. E): ink on a parchment plate, ~28 px at 1080p
+		# audit: bubbles hold one size on screen, so from far up they buried the town
+		_shout.visibility_range_end = BUBBLE_FAR + 20.0
 
 func _cry_voice_and_hide() -> void:
 	var now := Time.get_ticks_msec()

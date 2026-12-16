@@ -426,4 +426,5 @@ static func fit_plate(lb: Label3D) -> void:
 	var sz := font.get_multiline_string_size(lb.text, HORIZONTAL_ALIGNMENT_CENTER, lb.width, lb.font_size)
 	var pad := Vector2(28, 16)
 	(plate.mesh as QuadMesh).size = (sz + pad) * lb.pixel_size
+	plate.visibility_range_end = lb.visibility_range_end
 	plate.visible = lb.visible and lb.text != ""

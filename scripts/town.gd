@@ -910,6 +910,8 @@ func _ready() -> void:
     get_tree().create_timer(9.0, true, false, true).timeout.connect(func(): load("res://scripts/body_census.gd").run(self))
     if OS.get_environment("JESTS_FPS") != "":
         add_child(load("res://tools/_fps.gd").new())          # frame-cost measurement, then quits
+    if OS.get_environment("JESTS_CAP") != "":
+        add_child(load("res://tools/_audit.gd").new())        # audit screenshots on demand
     if OS.get_environment("JESTS_WEATHER") != "":
         get_tree().create_timer(8.0, true, false, true).timeout.connect(func(): _weather_state(OS.get_environment("JESTS_WEATHER"), 0.9))
     var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here
@@ -995,7 +997,13 @@ func _ready() -> void:
     # house is left standing on any of them
     # (the south road to the bridge is laid later, in _build: count it now)
     _road_segs.append([Vector3(0, 0, 60.0), Vector3(0, 0, river_z_fast(0.0)), 3.4])
+    var nudged := 0
+    for pl in plots:
+        if not pl.has("landmark") and _rect_on_road(_rect(pl)) and _nudge_off_road(pl):
+            nudged += 1
+    var before := plots.size()
     plots = plots.filter(func(pl) -> bool: return pl.has("landmark") or not _rect_on_road(_rect(pl)))
+    print("HOUSES_ON_ROAD shifted=%d dropped=%d" % [nudged, before - plots.size()])
     _road_segs.pop_back()
     _pick_shops()
     _pick_towers()
@@ -3824,6 +3832,35 @@ func _resolve_overlaps() -> void:
     _road_segs.clear()      # rebuilt for real once the gate lanes are cut
 
 var _road_dropped := 0
+
+## audit: 16 of the 141 authored houses were deleted for reaching a road by a metre or so, leaving bare lots.
+## Step such a house back instead: the shortest move (up to 3.5 m) that clears the road and its neighbours.
+func _nudge_off_road(pl: Dictionary) -> bool:
+    var p0: Vector3 = pl["pos"]
+    var others: Array = []
+    for o in plots:
+        if o != pl and (o["pos"] as Vector3).distance_to(p0) < 25.0:
+            var ro := _rect(o)
+            ro[3] = (ro[3] as Vector2) - Vector2(0.6, 0.6)      # eaves may touch; walls may not
+            others.append(ro)
+    for step in range(1, 8):
+        for dir: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.BACK, Vector3.FORWARD]:
+            var move := dir * (0.5 * step)
+            pl["pos"] = p0 + move
+            var r := _rect(pl)
+            if _rect_on_road(r):
+                continue
+            var mine := [r[0], r[1], r[2], (r[3] as Vector2) - Vector2(0.6, 0.6)]
+            if others.any(func(o): return _rects_overlap(mine, o)):
+                continue
+            for k in ["door", "door_in"]:
+                if pl.has(k):
+                    pl[k] = (pl[k] as Vector3) + move
+            if is_instance_valid(pl.get("node")):
+                (pl["node"] as Node3D).position += move
+            return true
+    pl["pos"] = p0
+    return false
 
 ## D25: final sweep after ALL roads (gate lanes, scar, south, valley) are laid.
 ## Any already-built house whose footprint now sits on a road is removed, exactly
@@ -7299,6 +7336,9 @@ func _on_top(nm: String, table: Node3D, dx: float, dz: float, yaw: float = 0.0) 
 ## piece of the stall that sits well under its awning/posts (fallback: a metre up).
 func _counter_y(n: Node3D) -> float:
     var gy := float(height_at(n.global_position.x, n.global_position.z))
+    var flat := _flat_top(n, gy + 0.6, gy + 1.7)
+    if flat > -1e8:
+        return flat
     var top := _top(n)
     var best := -1e9
     var st: Array = [n]
@@ -7313,7 +7353,49 @@ func _counter_y(n: Node3D) -> float:
             st.append(g)
     return best if best > -1e8 else gy + 1.0
 
-const STALL_GOODS := ["FarmCrate_Apple", "FarmCrate_Carrot", "Bag", "Potion_1", "Potion_2", "SmallBottles_1", "Bucket_Wooden_1", "Mug"]
+## Mr E 13 Dec / audit: a counter held one to three small things and the stalls read as empty. Each trade now
+## fills its counter end to end and stands a crate or a barrel at its front corners.
+## the height between lo and hi that carries the most upward-facing surface: a counter or a table top, even when
+## the whole stall is one mesh
+func _flat_top(n: Node3D, lo: float, hi: float) -> float:
+    var area := {}
+    var all: Array = n.find_children("*", "MeshInstance3D", true, false)
+    if n is MeshInstance3D:
+        all.append(n)
+    for mi: MeshInstance3D in all:
+        if mi.mesh == null:
+            continue
+        var f := mi.mesh.get_faces()
+        for i in range(0, f.size() - 2, 3):
+            var a: Vector3 = mi.global_transform * f[i]
+            var b: Vector3 = mi.global_transform * f[i + 1]
+            var c: Vector3 = mi.global_transform * f[i + 2]
+            var cr := (b - a).cross(c - a)
+            var sz := cr.length()
+            if sz < 0.0001 or absf(cr.y) < sz * 0.9 or a.y < lo or a.y > hi:
+                continue
+            var k := roundi(a.y * 20.0)
+            area[k] = float(area.get(k, 0.0)) + sz * 0.5
+    var best := -1e9
+    var most := 0.25                    # a rail or a peg is not a counter
+    for k in area:
+        var total: float = float(area[k])
+        # tops and undersides weigh the same here (either winding), so take the higher face of a board
+        if total > most or (total > most * 0.8 and float(k) / 20.0 > best):
+            most = maxf(most, total)
+            best = float(k) / 20.0
+    return best
+
+const STALL_WARES := [
+    ["FarmCrate_Apple", "FarmCrate_Carrot", "Bag", "FarmCrate_Apple", "Bucket_Wooden_1"],   # greengrocer
+    ["Potion_1", "SmallBottles_1", "Potion_2", "Potion_4", "SmallBottles_1"],               # apothecary
+    ["Pot_1", "Mug", "Vase_2", "Vase_4", "Bag"],                                            # potter
+    ["CandleStick_Triple", "Coin_Pile", "Chalice", "Book_Stack_1", "Scroll_1"],             # curios
+    ["Pouch_Large", "Rope_1", "Bucket_Metal", "Bag", "Chain_Coil"],                         # chandler
+    ["Carrot", "FarmCrate_Carrot", "Mug", "Bottle_1", "FarmCrate_Apple"],                   # farm table
+]
+const STALL_FRONT := [["FarmCrate_Apple", "FarmCrate_Carrot"], ["Barrel", "Crate_Wooden"], ["Pot_1", "Barrel"],
+    ["Crate_Wooden", "Chest_Wood"], ["Barrel", "Bag"], ["Barrel_Apples", "FarmCrate_Carrot"]]
 
 func _stock_stall(n: Node3D, seed_v: int) -> void:
     if n == null or not is_instance_valid(n):
@@ -7321,22 +7403,44 @@ func _stock_stall(n: Node3D, seed_v: int) -> void:
     var r := RandomNumberGenerator.new()
     r.seed = 7000 + seed_v
     var cy := _counter_y(n)
-    var b := n.global_transform.basis
-    for i in range(3):
-        var nm: String = STALL_GOODS[r.randi() % STALL_GOODS.size()]
-        var path := PROPS + nm + ".gltf"
-        if not ResourceLoader.exists(path):
-            continue
-        if not _scene.has(path):
-            _scene[path] = load(path)
-        var g: Node3D = _scene[path].instantiate()
-        g.scale = Vector3.ONE * PROP_SCALE * 0.85
-        var p := n.global_position + b.x.normalized() * (float(i - 1) * 0.85)
-        g.position = Vector3(p.x, cy - 0.02, p.z)
-        g.rotation.y = n.rotation.y + r.randf_range(-0.4, 0.4)
-        add_child(g)
-        Rig.fix_vcol(g)
-        _props_made += 1
+    var bx := n.global_transform.basis.x.normalized()
+    var bz := n.global_transform.basis.z.normalized()
+    var wares: Array = STALL_WARES[seed_v % STALL_WARES.size()]
+    for i in range(wares.size()):
+        var x := (float(i) - 2.0) * 0.38
+        var p := n.global_position + bx * x + bz * r.randf_range(-0.04, 0.10)
+        _stall_item(String(wares[i]), Vector3(p.x, cy - 0.02, p.z), n.rotation.y + r.randf_range(-0.4, 0.4), 0.38)
+    var front: Array = STALL_FRONT[seed_v % STALL_FRONT.size()]
+    for k in range(2):
+        var q := n.global_position + bx * (1.35 if k == 0 else -1.35) + bz * 0.75
+        _stall_item(String(front[k]), Vector3(q.x, height_at(q.x, q.z), q.z), n.rotation.y + r.randf_range(-0.5, 0.5), 0.8)
+
+## one prop, shrunk to at most `wide` metres across and set with its foot at `at`
+func _stall_item(nm: String, at: Vector3, yaw: float, wide: float) -> void:
+    var path := PROPS + nm + ".gltf"
+    if not ResourceLoader.exists(path):
+        return
+    if not _scene.has(path):
+        _scene[path] = load(path)
+    var g: Node3D = _scene[path].instantiate()
+    add_child(g)
+    var box := AABB()
+    var first := true
+    var all: Array = g.find_children("*", "MeshInstance3D", true, false)
+    if g is MeshInstance3D:
+        all.append(g)
+    for m: MeshInstance3D in all:
+        var ab: AABB = g.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
+        box = ab if first else box.merge(ab)
+        first = false
+    var k := PROP_SCALE * 0.85
+    if not first:
+        k = minf(k, wide / maxf(maxf(box.size.x, box.size.z), 0.05))
+    g.scale = Vector3.ONE * k
+    g.position = at - Vector3(0, box.position.y * k, 0)
+    g.rotation.y = yaw
+    Rig.fix_vcol(g)
+    _props_made += 1
 
 func _glow(pos: Vector3, col: Color, energy: float, rng_m: float) -> void:
     var l := OmniLight3D.new()
@@ -8159,7 +8263,7 @@ func _apply_l1_population() -> void:
         # named people are never part of the level-1 headcount
         if String(v.notable_title) != "":
             continue
-        if v.has_meta("scar_guard"):
+        if v.has_meta("scar_guard") or v.has_meta("stall_keeper"):
             continue
         var role := String(v.role)
         var drop := false
@@ -8303,6 +8407,23 @@ func _spawn_people() -> void:
         people.append(v2)
         _keepers_posted += 1
     print("[SHOP] dressed=%d shopkeepers_posted=%d lantern=on counters=outdoor" % [shops.size(), _keepers_posted])
+    # and one behind every market counter the roster's merchants did not reach (audit: 9 of 12 stood unmanned)
+    for si in range(mini(stall_i, int(L1_ROLE_MAX["merchant"])), _stalls.size()):
+        if si == _market_slot:
+            continue                      # the market row stands on this one
+        var mk := Townsfolk.new()
+        mk.role = "merchant"
+        mk.model = Townsfolk.body_for("merchant", "Rogue_Hooded.glb" if si % 2 == 0 else "Mage.glb", si)
+        mk.tint = [Color(0.96, 0.80, 0.44), Color(0.68, 0.85, 0.95), Color(0.90, 0.62, 0.58), Color(0.72, 0.90, 0.60)][si % 4]
+        mk.person_name = "%s %s" % [FIRST[rng.randi() % FIRST.size()], LAST[rng.randi() % LAST.size()]]
+        mk.town = self
+        mk.stay = true
+        mk.set_meta("stall_keeper", true)
+        mk.face_yaw = float(_stalls[si][1])
+        var mp: Vector3 = _stalls[si][0] - Vector3(sin(mk.face_yaw), 0.0, cos(mk.face_yaw)) * 1.3
+        mk.position = Vector3(mp.x, height_at(mp.x, mp.z), mp.z)
+        add_child(mk)
+        people.append(mk)
     # a fisher at the end of every dock
     for di in range(docks.size()):
         var dk: Array = docks[di]
@@ -10264,6 +10385,15 @@ func _town_mask() -> ImageTexture:
                 var ox := maxf(absf(d.dot(ax)) - he.x, 0.0)
                 var oz := maxf(absf(d.dot(az)) - he.y, 0.0)
                 return 1.0 - clampf(Vector2(ox, oz).length() / 2.5, 0.0, 1.0))
+    # the big cobbled square: its stones were far wider than the old market circle and grass grew through them
+    if _square_rect.size.x > 0.0:
+        var sq := _square_rect
+        var mid := sq.get_center()
+        paint.call(mid.x, mid.y, sq.size.length() * 0.5 + 3.0,
+            func(w: Vector3) -> float:
+                var ox := maxf(maxf(sq.position.x - w.x, w.x - sq.end.x), 0.0)
+                var oz := maxf(maxf(sq.position.y - w.z, w.z - sq.end.y), 0.0)
+                return 1.0 - clampf((Vector2(ox, oz).length() - 0.5) / 2.0, 0.0, 1.0))
     if _market_pos != Vector3.ZERO:
         paint.call(_market_pos.x, _market_pos.z, 26.0,
             func(w: Vector3) -> float:

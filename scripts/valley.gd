@@ -1255,12 +1255,25 @@ func _swamp(want: Vector3, rad: float) -> void:
     mud.albedo_color = Color(0.20, 0.17, 0.11)
     mud.roughness = 1.0
     var n_pools := 0
-    for k in range(9):
+    for k in range(40):
+        if n_pools >= 9:
+            break
         var a := _rng.randf() * TAU
         var rr := sqrt(_rng.randf()) * rad * 0.62
         var pc := c + Vector3(cos(a), 0, sin(a)) * rr
         var pr := _rng.randf_range(8.0, 15.0)
         if absf(pc.x) > edge - pr - 4.0 or absf(pc.z) > edge - pr - 4.0 or float(town.call("river_dist", pc.x, pc.z)) < pr + 8.0:
+            continue
+        # Mr E 15 Dec: half a pond hung above the ground and half sank under the grass on a slope. A pool goes only on
+        # near-level ground, and its surface sits just over the highest ground under it.
+        var h_lo := 1e9
+        var h_hi := -1e9
+        for pk in range(9):
+            var pa := TAU * float(pk) / 8.0
+            var ph: float = town.height_at(pc.x + cos(pa) * (pr + 2.5) * (0.0 if pk == 8 else 1.0), pc.z + sin(pa) * (pr + 2.5) * (0.0 if pk == 8 else 1.0))
+            h_lo = minf(h_lo, ph)
+            h_hi = maxf(h_hi, ph)
+        if h_hi - h_lo > 0.35:
             continue
         var mm := MeshInstance3D.new()
         var cm := CylinderMesh.new()
@@ -1270,7 +1283,7 @@ func _swamp(want: Vector3, rad: float) -> void:
         cm.radial_segments = 20
         mm.mesh = cm
         mm.material_override = water
-        mm.position = Vector3(pc.x, 0.42, pc.z)
+        mm.position = Vector3(pc.x, h_hi + 0.06, pc.z)
         add_child(mm)
         var mb := MeshInstance3D.new()
         var bm := CylinderMesh.new()
@@ -1280,14 +1293,14 @@ func _swamp(want: Vector3, rad: float) -> void:
         bm.radial_segments = 20
         mb.mesh = bm
         mb.material_override = mud
-        mb.position = Vector3(pc.x, 0.38, pc.z)
+        mb.position = Vector3(pc.x, h_hi + 0.02, pc.z)
         add_child(mb)
         town._objs.append([pc, pr * 0.5])
         n_pools += 1
         for l in range(3):
             var la := _rng.randf() * TAU
             var lp := pc + Vector3(cos(la), 0, sin(la)) * _rng.randf_range(0.0, pr * 0.85)
-            var lily: Node3D = town._spawn_raw("res://assets/fishing/", "waterlily_A", Vector3(lp.x, 0.47, lp.z), _rng.randf() * TAU, _rng.randf_range(1.2, 2.2))
+            var lily: Node3D = town._spawn_raw("res://assets/fishing/", "waterlily_A", Vector3(lp.x, h_hi + 0.11, lp.z), _rng.randf() * TAU, _rng.randf_range(1.2, 2.2))
             if lily != null:
                 _far_cull(lily, 140.0)
     var n_dead := 0

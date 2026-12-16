@@ -3286,10 +3286,14 @@ func _dress_square() -> void:
             if _door_near(gp, MARKET_DOOR_CLEAR) != Vector3.INF:
                 continue                              # nowhere clear: the stall keeps one good
             _props_made += int(_spawn(PROPS, g, gp, gyaw))
-        if i % 2 == 1:
-            _props_made += int(_spawn(PROPS, "Bench", c + dir * (7.0 if _auth_on else 5.0), atan2(dir.x, dir.z)))
         if i % 3 == 0:
             _props_made += int(_spawn(PROPS, "Banner_1", c + dir * (11.0 if _auth_on else 8.0) + side * 1.5, face))
+    # Mr E 16 Dec: benches in two places only, square to what they face - four round the well here, the rest
+    # along the square's edges (_street_furniture). The old rings at odd angles read as dropped planks.
+    for k in 4:
+        var wd := Vector3(cos(TAU * k / 4.0), 0.0, sin(TAU * k / 4.0))
+        _bench(c + wd * 5.0, -wd)
+        _props_made += 1
     print("D91F_SQUARE goods moved off a door step: %d" % _square_goods_moved)
     _square_lamps(c)
 
@@ -5109,18 +5113,23 @@ func _street_furniture() -> void:
             var lv: String = String(livery_of.get(district_of.get(c, ""), "red"))
             _lamp_post(lp, -n * sd, lv, k % 4 < 2)
             lamps += 1
-    # benches: round the edge of the square, facing the well
-    if _market_pos != Vector3.ZERO:
-        for i in range(10):
-            var ang := TAU * float(i) / 10.0 + 0.3
-            var bp := _market_pos + Vector3(cos(ang), 0, sin(ang)) * 19.0
-            var ok := road_dist(bp) > 0.4 and not _in_house(bp, 1.0)
-            for o in _objs:
-                if Vector2(bp.x - (o[0] as Vector3).x, bp.z - (o[0] as Vector3).z).length() < float(o[1]) + 1.2:
-                    ok = false
-            if ok:
-                _bench(bp, _market_pos - bp)
-                benches += 1
+    # benches: two along each edge of the square, backs to the street, facing in
+    if _square_rect.size.x > 0.0:
+        var lo := _square_rect.position + Vector2(2.2, 2.2)
+        var hi := _square_rect.end - Vector2(2.2, 2.2)
+        for f: float in [0.3, 0.7]:
+            var x := lerpf(lo.x, hi.x, f)
+            var z := lerpf(lo.y, hi.y, f)
+            for spot: Array in [[Vector3(x, 0, lo.y), Vector3(0, 0, 1)], [Vector3(x, 0, hi.y), Vector3(0, 0, -1)],
+                    [Vector3(lo.x, 0, z), Vector3(1, 0, 0)], [Vector3(hi.x, 0, z), Vector3(-1, 0, 0)]]:
+                var bp: Vector3 = spot[0]
+                var ok := not _in_house(bp, 1.0)
+                for o in _objs:
+                    if Vector2(bp.x - (o[0] as Vector3).x, bp.z - (o[0] as Vector3).z).length() < float(o[1]) + 1.2:
+                        ok = false
+                if ok:
+                    _bench(bp, spot[1])
+                    benches += 1
     # planters beside front doors of street-facing houses
     var rng := RandomNumberGenerator.new()
     rng.seed = 2121

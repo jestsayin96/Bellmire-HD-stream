@@ -24,12 +24,12 @@ const UACP_SKIN := Color(246.0 / 255.0, 195.0 / 255.0, 159.0 / 255.0, 1.0)
 ## gear (guard, fletcher) or their cast (chief, healer - UACP has no Spellcasting clip) stay KayKit until gear is
 ## remapped onto Fist.L/Fist.R. UACP_ON false puts every role back on its KayKit row in one line.
 const UACP_ON := false   # Mr E 14 Dec: UACP bodies are flat-colour with blank faces; back to the textured KayKit bodies. true = undo
-## Realistic townsfolk (Universal base + outfits, scripts/universal_body.gd). KayKit stays the default until Mr E
-## has approved screenshots. To look without flipping it: run with the environment variable UBC_ON=1.
-const UNIVERSAL_TOWNSFOLK := false
+## Realistic townsfolk (Universal base + outfits, scripts/universal_body.gd). Mr E 16 Dec: realistic bodies are the
+## default. false = the KayKit chibis again; they also stand in when the pack in assets/local_only is missing.
+const UNIVERSAL_TOWNSFOLK := true
 static var universal := UNIVERSAL_TOWNSFOLK or OS.get_environment("UBC_ON") == "1"
-## the same for heroes (scripts/universal_body.gd HEROES); UBH_ON=1 previews without flipping it
-const UNIVERSAL_HEROES := false
+## the same for heroes (scripts/universal_body.gd HEROES)
+const UNIVERSAL_HEROES := true
 static var universal_heroes := UNIVERSAL_HEROES or OS.get_environment("UBH_ON") == "1"
 var _stride_k := 1.0                       # Rig.drive's scale for this body's stride
 const UACP_ROLE := {

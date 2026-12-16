@@ -1235,7 +1235,7 @@
         ]
       },
       "whatxp": {
-        "reply": "XP is earned by delving, fighting, searching and surviving. Every hero levels up at 20, 50, 100 - and the higher you climb, the longer the climb.",
+        "reply": "XP is earned by delving, fighting, searching and surviving. Each level asks for more than the last: about 172 xp to next at level 1, 700 at level 5, 1900 at level 10 and 3700 at level 15. Your exact number is on your hero card on the hub.",
         "phrases": [
           "what+is+xp",
           "what+does+xp",
@@ -2247,7 +2247,7 @@
         ]
       },
       "whatinscar": {
-        "reply": "The dungeon scar holds centipedes, oozes, giant leeches, hydras and spider broodmothers with their spiderlings, as well as the older delve monsters. They are listed under hub > World > Bestiary.",
+        "reply": "The dungeon scar holds centipedes from floor 3, oozes from floor 8, blood leeches from floor 10, and hydras and spider broodmothers (with their broodlings) from floor 25, as well as the older delve monsters. They are listed under hub > World > Bestiary.",
         "phrases": [
           "what+lives+scar",
           "what+is+in+the+scar",
@@ -2307,7 +2307,7 @@
         ]
       },
       "whatwolves": {
-        "reply": "Wolf packs, dire wolves and bears prowl the woods, bog boars and bog brutes live in the Mire, and shadow hounds haunt the Old Footing ruin. They hunt heroes and pay gold and xp when beaten. Deer, stags and foxes are shy.",
+        "reply": "Wolf packs, dire wolves and bears prowl the woods, bog boars and bog brutes live in the Mire, and shadow hounds haunt the Old Footing ruin. They hunt heroes and pay a little gold and xp when beaten. Deer, stags and foxes are shy.",
         "phrases": [
           "what+are+the+wolves",
           "what+are+wolves",

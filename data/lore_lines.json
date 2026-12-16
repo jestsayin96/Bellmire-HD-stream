@@ -29016,19 +29016,49 @@
     "monster_lore": {
       "_note": "Dungeon monsters, one line each (new, CC0 models).",
       "centipede": [
-        "The centipede is a long, many-legged biter of the upper dungeon floors. It is fast and hits what it reaches."
+        "The centipede is a long, many-legged biter, met from floor 3. It is fast and hits what it reaches."
       ],
       "ooze": [
-        "The ooze is a slow green mass that swallows what it touches. It turns up in the damp middle floors."
+        "The ooze is a slow green mass that swallows what it touches. It turns up from floor 8."
       ],
       "hydra": [
-        "The hydra has several heads and grows back what is cut. It is met in the deeper flooded floors."
+        "The hydra has several heads and grows back what is cut. It is met from floor 25."
       ],
       "broodmother": [
-        "The broodmother is a great spider that fills a floor with spiderlings. Kill her and the swarm thins."
+        "The broodmother is a great spider met from floor 25. She fills a floor with broodlings; kill her and the swarm thins."
       ],
       "leech": [
-        "The giant leech clings and drains. It lives in the wet floors where the water stands."
+        "The blood leech clings and drains. It is met from floor 10, where the water stands."
+      ],
+      "broodling": [
+        "The broodling is a small, fast spider that comes only with a broodmother."
+      ]
+    },
+    "world_buildings": {
+      "_note": "DRAFT: Logistics Hub and Gaol are not built yet; positions come from the game lane.",
+      "logistics_hub": [
+        "The Logistics Hub is the merchants' yard outside the walls. Wagons unload there so they no longer crowd the square."
+      ],
+      "gaol": [
+        "The Gaol is a stone building where the guards lock up evildoers. It is no longer a single cell."
+      ],
+      "watermill": [
+        "The watermill stands outside the walls, on the river."
+      ],
+      "sawmill": [
+        "The sawmill stands outside the walls, by the woods where the timber is cut."
+      ]
+    },
+    "world_rules": {
+      "_note": "Layout rules restated by Mr E (Dec 15).",
+      "outside_walls": [
+        "Only the watermill, the sawmill and the farms stand outside the town walls. The Shadow Guild's village will be outside too. Everything else is inside."
+      ],
+      "forests": [
+        "The forests are big and far from town."
+      ],
+      "shadow_village": [
+        "The Shadow Guild's village is attacked by monsters and bandits like anyone else's."
       ]
     }
 }

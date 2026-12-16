@@ -2298,6 +2298,32 @@ function renderWeaponLooks() {
   box.append(el("h3", "room-h", "Resource names"));
   box.append(el("p", "note", RESOURCE_NAMES.join(", ") + "."));
 }
+// v104: gold and XP per floor, from the game's formulas (delve.gd). CURRENT VALUES: they may be re-balanced.
+function dropRow(f) {
+  return [f, 3 + f, 6 + 2 * f, 5 * f, 9 * f, 11 * f];
+}
+function xpNeed(L) { return 100 + 60 * L + 12 * L * L; }
+function renderDropTable() {
+  const box = $("dropTable");
+  if (!box || box.firstChild) return;
+  box.append(el("h3", "room-h", "Gold and XP per floor"));
+  box.append(el("p", "note", "Current values. They may change when the town is re-balanced. Every living hero gets the kill gold and kill XP in full (not split). A boss hoard is split across the party."));
+  const tbl = el("table", "droptable");
+  const head = el("tr");
+  ["Floor", "Gold per kill", "XP per kill", "XP for clearing the floor", "Chest gold (+4 to 18)", "Floor hoard (seeker)"].forEach((h) => head.append(el("th", null, h)));
+  tbl.append(head);
+  [1, 3, 5, 10, 20, 30, 50, 70, 90, 99].forEach((f) => {
+    const tr = el("tr");
+    dropRow(f).forEach((v) => tr.append(el("td", null, String(v))));
+    tbl.append(tr);
+  });
+  box.append(tbl);
+  box.append(el("p", "note", "A natural 20 on a chest pays 1.6 times the chest gold. A boss floor's hoard is also multiplied by the boss's loot bonus."));
+  box.append(el("h3", "room-h", "XP to the next level"));
+  box.append(el("p", "note", [1, 2, 3, 5, 10, 15, 20].map((L) => "Level " + L + ": " + xpNeed(L)).join("; ") + "."));
+}
+document.addEventListener("DOMContentLoaded", function() { try { renderDropTable(); } catch (e) {} });
+if (document.readyState !== "loading") { try { renderDropTable(); } catch (e) {} }
 document.addEventListener("DOMContentLoaded", function() { try { renderWeaponLooks(); } catch (e) {} });
 if (document.readyState !== "loading") { try { renderWeaponLooks(); } catch (e) {} }
 const DUNGEON_MONSTERS = [

@@ -2890,10 +2890,25 @@ func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
         n.scale = Vector3.ONE * scale_f
     add_child(n)
     Rig.fix_vcol(n)
+    if name == "Stall_Empty":
+        _hide_stall_beam(n)
     if name.begins_with("Banner"):
         _rest_on_ground(n)
     _solid_of(n)
     return true
+
+## Mr E 16 Dec: the plain stall model carries a grey metal trough under its counter. Its metal surface is all of it.
+var _unseen: StandardMaterial3D
+func _hide_stall_beam(n: Node) -> void:
+    if _unseen == null:
+        _unseen = StandardMaterial3D.new()
+        _unseen.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+        _unseen.albedo_color = Color(0, 0, 0, 0)
+    for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+        for i in mi.mesh.get_surface_count():
+            var m := mi.get_active_material(i)
+            if m != null and m.resource_name == "MI_Trim_Metal":
+                mi.set_surface_override_material(i, _unseen)
 
 ## ---- HD walking: every solid piece of furniture leaves a footprint that the
 ## navigation mesh carves out, so nobody walks through tables, stalls, benches
@@ -3104,16 +3119,7 @@ func _build_exchange() -> void:
     _objs.append([sp, 2.6])
     _solid_rects.append([Vector2(sp.x, sp.z), Vector2(cos(face), -sin(face)), Vector2(sin(face), cos(face)), Vector2(1.4, 0.8)])
     var fwd := Vector3(sin(face), 0.0, cos(face))
-    var sign := Label3D.new()
-    sign.text = "THE EXCHANGE"
-    sign.font_size = 72
-    sign.pixel_size = 0.008
-    sign.modulate = Color(0.95, 0.86, 0.55)
-    sign.outline_size = 16
-    sign.outline_modulate = Color(0.12, 0.07, 0.03)
-    sign.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
-    sign.position = sp + Vector3(0, 5.2, 0)
-    add_child(sign)
+    _dress_exchange_stall(stall, sp, face)
     var k := Townsfolk.new()
     k.role = "merchant"
     k.model = Townsfolk.body_for("merchant", "Mage.glb", 3)
@@ -3128,6 +3134,10 @@ func _build_exchange() -> void:
     k.set_meta("stall_keeper", true)
     add_child(k)
     people.append(k)
+    if k._tag != null:
+        k._tag.no_depth_test = true          # read through the stall's posts and awning, not clipped by them
+        k._tag.render_priority = 4
+        k._tag.outline_render_priority = 3
     exchange_spot = sp + fwd * 2.4
     var counter := _counter_y(stall)
     var t := Timer.new()
@@ -3135,6 +3145,49 @@ func _build_exchange() -> void:
     t.autostart = true
     t.timeout.connect(_dress_exchange.bind(sp, face, counter))
     add_child(t)
+
+## the Exchange reads apart from the market stalls: a blue awning, a signboard on the roof, chests and crates
+func _dress_exchange_stall(stall: Node3D, sp: Vector3, face: float) -> void:
+    var fwd := Vector3(sin(face), 0.0, cos(face))
+    var side := Vector3(cos(face), 0.0, -sin(face))
+    var blue := StandardMaterial3D.new()
+    blue.albedo_color = Color(0.10, 0.22, 0.55)
+    blue.cull_mode = BaseMaterial3D.CULL_DISABLED
+    for mi: MeshInstance3D in stall.find_children("*", "MeshInstance3D", true, false):
+        for i in mi.mesh.get_surface_count():
+            var m := mi.get_active_material(i)
+            if m != null and m.resource_name == "MI_Banner":
+                mi.set_surface_override_material(i, blue)
+    var wood := StandardMaterial3D.new()
+    wood.albedo_color = Color(0.30, 0.19, 0.10)
+    var gold := StandardMaterial3D.new()
+    gold.albedo_color = Color(0.80, 0.62, 0.22)
+    var at := Vector3(sp.x, _top(stall) + 0.42, sp.z) + fwd * 0.3
+    _box(Vector3(3.5, 0.86, 0.10), at, gold, face)
+    _box(Vector3(3.34, 0.70, 0.14), at, wood, face)
+    for turn: float in [0.0, PI]:
+        var sign := Label3D.new()
+        sign.text = "THE EXCHANGE"
+        sign.font_size = 96
+        sign.pixel_size = 0.0044
+        sign.modulate = Color(1.0, 0.90, 0.55)
+        sign.outline_size = 14
+        sign.outline_modulate = Color(0.10, 0.05, 0.02)
+        sign.position = at + fwd * (0.09 if turn == 0.0 else -0.09)
+        sign.rotation.y = face + turn
+        add_child(sign)
+    var gy := float(height_at(sp.x, sp.z))
+    var counter := _counter_y(stall)
+    for s: float in [-1.0, 1.0]:
+        var a := sp + side * (s * 1.75) + fwd * 0.35
+        _spawn_raw(PROPS, "Chest_Wood", Vector3(a.x, gy, a.z), face, PROP_SCALE, true)
+        var b := sp + side * (s * 1.85) - fwd * 0.65
+        _spawn_raw(PROPS, "Crate_Wooden", Vector3(b.x, gy, b.z), face + 0.2 * s, PROP_SCALE, true)
+        _spawn_raw(PROPS, "Crate_Wooden", Vector3(b.x, gy + 0.75, b.z), face - 0.3 * s, PROP_SCALE * 0.75)
+        var c := sp + side * (s * 0.74) + fwd * 0.22
+        _spawn_raw(PROPS, "Chest_Wood", Vector3(c.x, counter, c.z), face, 0.42)
+    var coin := sp + fwd * 0.4
+    _spawn_raw(PROPS, "Coin_Pile", Vector3(coin.x, counter, coin.z), face, 0.9)
 
 func _dress_exchange(sp: Vector3, face: float, counter: float) -> void:
     if exchange == null:
@@ -3163,7 +3216,7 @@ func _dress_exchange(sp: Vector3, face: float, counter: float) -> void:
                 nm = "Bottle_1"
             "goods":
                 nm = "Pot_1"
-        var p := sp + side * (-0.95 + 0.38 * float(i))
+        var p := sp + side * (-0.45 + 0.18 * float(i))
         var before := get_child_count()
         _stall_item(nm, Vector3(p.x, counter - 0.02, p.z), face, 0.36)
         if get_child_count() > before:

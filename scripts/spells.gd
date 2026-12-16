@@ -253,6 +253,27 @@ static func _particles(col: Color, amount: int, life: float, radius: float, vel:
 static func _free_after(n: Node, t: float) -> void:
     n.get_tree().create_timer(t).timeout.connect(n.queue_free)
 
+## Binbun stylised hit / electric effects (CC0), by path under assets/BinbunVFX_Vol2/. One shot: plays at once, freed after `life` seconds.
+static var _bb_cache := {}
+static func fx_bb(root: Node, rel: String, at: Vector3, sc := 1.0, life := 2.0) -> Node3D:
+    var path := "res://assets/BinbunVFX_Vol2/" + rel
+    if not _bb_cache.has(rel):
+        _bb_cache[rel] = load(path) if ResourceLoader.exists(path) else null
+    var ps = _bb_cache[rel]
+    if ps == null or root == null or not is_instance_valid(root):
+        return null
+    var n := (ps as PackedScene).instantiate() as Node3D
+    if n == null:
+        return null
+    n.set("one_shot", true)
+    root.add_child(n)
+    n.global_position = at
+    n.scale = Vector3.ONE * sc
+    if n.has_method("play"):
+        n.call("play")
+    n.get_tree().create_timer(life).timeout.connect(n.queue_free)
+    return n
+
 ## the real CC0 spell effects (res://fx/<name>/<name>.tscn). They play on spawn and free
 ## themselves; a looping one is stopped after `hold` seconds. Returns null if the effect
 ## is not in the project, so every call site keeps its hand-made fallback.

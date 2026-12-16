@@ -1301,8 +1301,11 @@ func hurt(amount: float, crit := false, kind := "") -> void:
     var fxroot := get_tree().current_scene if get_tree().current_scene else get_parent()
     if crit:
         Spells.fx(fxroot, "critical_hit", global_position + Vector3(0, _height() * 0.55, 0), 0.9)
+        Spells.fx_bb(fxroot, "StylizedHitFX/effects/big_impact/vfx_big_impact_01.tscn", global_position + Vector3(0, _height() * 0.55, 0), 0.7)
     elif randf() < 0.3:
         Spells.fx(fxroot, "energy_hit", global_position + Vector3(0, _height() * 0.55, 0), 0.6)
+    elif randf() < 0.35:
+        Spells.fx_bb(fxroot, "StylizedHitFX/effects/hit/vfx_hit_01.tscn", global_position + Vector3(0, _height() * 0.55, 0), 0.5)
     _flash()
     if hp <= 0.0:
         die()

@@ -372,6 +372,68 @@ func _ford() -> Dictionary:
 
 ## ---------------------------------------------------------------- the Ashwood
 ## the woodcutters' camp in its clearing; the trees go in after the roads
+## A ridge tent, its open front toward +z: sagging canvas in sewn strips, two door flaps tied back over a dark
+## inside, poles through the ridge and pegs at the hem. (Audit: the camps' tents were plain brown prisms.)
+func _tent(cloth: StandardMaterial3D, seed_v: int) -> Node3D:
+    var root := Node3D.new()
+    var w := 2.1
+    var h := 2.4
+    var half := 2.3
+    var base: Color = [Color(0.56, 0.47, 0.32), Color(0.47, 0.42, 0.31), Color(0.55, 0.40, 0.28)][seed_v % 3]
+    var st := SurfaceTool.new()
+    st.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var tri := func(a: Vector3, b: Vector3, c: Vector3, col: Color) -> void:
+        var n := (c - a).cross(b - a).normalized()
+        for p in [a, b, c]:
+            st.set_color(col)
+            st.set_normal(n)
+            st.add_vertex(p)
+    var quad := func(a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color) -> void:
+        tri.call(a, b, c, col)
+        tri.call(a, c, d, col)
+    const N := 6
+    for sx in [-1.0, 1.0]:
+        for i in range(N):
+            var z0 := lerpf(-half, half, float(i) / N)
+            var z1 := lerpf(-half, half, float(i + 1) / N)
+            var y0 := h - 0.16 * sin(PI * float(i) / N)          # the ridge sags between the poles
+            var y1 := h - 0.16 * sin(PI * float(i + 1) / N)
+            var col := base.darkened(0.10) if i % 2 == 0 else base
+            var m0 := Vector3(sx * w * 0.56, y0 * 0.45, z0)      # a belly halfway down
+            var m1 := Vector3(sx * w * 0.56, y1 * 0.45, z1)
+            quad.call(Vector3(0, y0, z0), Vector3(0, y1, z1), m1, m0, col)
+            quad.call(m0, m1, Vector3(sx * w, 0.04, z1), Vector3(sx * w, 0.04, z0), col.darkened(0.06))
+        # a door flap, drawn back
+        tri.call(Vector3(0, h, half), Vector3(sx * w, 0.04, half), Vector3(sx * w * 0.55, 0.04, half + 0.45), base.lightened(0.08))
+    tri.call(Vector3(0, h, -half), Vector3(w, 0.04, -half), Vector3(-w, 0.04, -half), base.darkened(0.18))
+    tri.call(Vector3(0, h - 0.05, half - 0.9), Vector3(-w * 0.8, 0.04, half - 0.9), Vector3(w * 0.8, 0.04, half - 0.9), Color(0.07, 0.05, 0.04))
+    var mi := MeshInstance3D.new()
+    mi.mesh = st.commit()
+    mi.material_override = cloth
+    root.add_child(mi)
+    var pole := func(a: Vector3, b: Vector3, r: float) -> void:
+        var cm := CylinderMesh.new()
+        cm.top_radius = r
+        cm.bottom_radius = r
+        cm.height = a.distance_to(b)
+        cm.radial_segments = 6
+        var p := MeshInstance3D.new()
+        p.mesh = cm
+        p.material_override = _bark
+        p.position = (a + b) * 0.5
+        var d := (b - a).normalized()
+        if absf(d.y) < 0.999:
+            p.basis = Basis(Vector3.UP.cross(d).normalized(), Vector3.UP.angle_to(d))
+        root.add_child(p)
+    for z in [-half - 0.05, half + 0.05]:
+        pole.call(Vector3(0, 0, z), Vector3(0, h + 0.28, z), 0.06)
+    pole.call(Vector3(0, h + 0.03, -half - 0.3), Vector3(0, h + 0.03, half + 0.3), 0.035)
+    for sx in [-1.0, 1.0]:
+        for z in [-half, 0.0, half]:
+            pole.call(Vector3(sx * (w + 0.28), 0.0, z), Vector3(sx * (w + 0.22), 0.28, z), 0.045)
+            pole.call(Vector3(sx * (w + 0.22), 0.24, z), Vector3(sx * w, 0.08, z), 0.012)
+    return root
+
 func _camp(want: Vector3) -> Dictionary:
     var c := _find(want, 14.0)
     var bz: float = town._bridge_z
@@ -1358,6 +1420,7 @@ func _swamp(want: Vector3, rad: float) -> void:
     var grass = town.get_node_or_null("ToonGrass")
     if grass != null and grass.get("material") != null:
         var list := PackedVector3Array(town.hub_grass_holes)
+        list.append(Vector3(town.ARENA_C.x, town.ARENA_C.y, town.ARENA_R))      # the arena's sand, not meadow
         list.append_array(PackedVector3Array(pool_spots))
         list = list.slice(0, 24)
         var mat: ShaderMaterial = grass.get("material")
@@ -1377,17 +1440,16 @@ func _bandit_camp(want: Vector3, nm: String) -> void:
     flagm.albedo_color = Color(0.12, 0.10, 0.10)
     flagm.cull_mode = BaseMaterial3D.CULL_DISABLED
     var gy: float = town.height_at(c.x, c.z)
+    cloth.vertex_color_use_as_albedo = true
+    cloth.vertex_color_is_srgb = true
+    cloth.albedo_color = Color(1, 1, 1)
     # three tents in an arc behind the fire
     for k in range(3):
         var tp := c - toward * 6.5 + side * (float(k - 1) * 6.0)
         var y: float = town.height_at(tp.x, tp.z)
-        var tent := MeshInstance3D.new()
-        var pm := PrismMesh.new()
-        pm.size = Vector3(4.2, 2.8, 4.8)
-        tent.mesh = pm
-        tent.material_override = cloth
         var yaw := atan2(toward.x, toward.z)
-        tent.position = Vector3(tp.x, y + 1.4, tp.z)
+        var tent := _tent(cloth, k)
+        tent.position = Vector3(tp.x, y, tp.z)
         tent.rotation.y = yaw
         add_child(tent)
         _solid(tp, yaw, Vector2(2.1, 2.4))

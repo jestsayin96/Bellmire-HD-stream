@@ -308,8 +308,18 @@ func _show_boss() -> void:
 	else:
 		at = a["pos"]
 	var m := Monster.new()
-	m.def = Bestiary.make("hewer")
-	if m.def.is_empty():
+	# audit: every rally beast stood as a skeleton tagged "marrow hewer". The catalogue's names are the dungeon
+	# lords, so the lord's own body stands in the ring under its own name.
+	var key := boss_name.to_snake_case().replace(" ", "_")
+	var lord: bool = Bestiary.BOSS_DEFS.has(key)
+	if lord:
+		var b: Dictionary = (Bestiary.BOSS_DEFS[key] as Dictionary).duplicate()
+		b["id"] = key
+		m.def = Bestiary.boss_def(b)
+	else:
+		m.def = Bestiary.make("hewer")
+	m.def["name"] = boss_name
+	if not m.def.has("h"):
 		m.free()
 		return
 	m.state = Monster.S.IDLE
@@ -322,7 +332,7 @@ func _show_boss() -> void:
 	if not a.is_empty():
 		var tw: Vector3 = a["toward"]
 		m.rotation.y = atan2(tw.x, tw.z)
-	m.scale = Vector3.ONE * (3.2 if boss_tier >= 2 else 2.3)
+	m.scale = Vector3.ONE * (1.0 if lord else (3.2 if boss_tier >= 2 else 2.3))
 	m.set_meta("rally_boss", true)
 	boss_node = m
 	Spells.fx(town, "implosion", at + Vector3(0, 2.0, 0), 2.0)

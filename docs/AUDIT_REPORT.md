@@ -14,3 +14,8 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A2 grass through the square | FIXED | toon grass grew through the cobbles (mask only covered the old circle) |
 | A2 NPC stalls opening/closing | N/A | `shop_life.gd` returns early: `NPC_ADVENTURERS` is false (FX-56, viewers are the only adventurers) |
 | bubbles from far up | FIXED | a1_aerial_*: full-size bubbles buried the town; they now end at 95 m |
+| A3 arena and rally | FIXED | a3_rally_*: 15 heroes on the sand, the beast holds the ring. Grass grew across the sand; every rally beast was a skeleton tagged "marrow hewer" (now the named lord's body) |
+| A3 ore rocks, groves, camp work | PASS | a3_ore*, a3_job_*: miners and woodcutters swing, hunters and camp fighters strike. Heroes mine and chop with their own weapon, not a pick or axe |
+| A3 bandit camps | FIXED | a3_campclose*: tents were flat brown prisms; now canvas tents with flaps, poles and pegs |
+| A3 raid from a camp | PASS | a3_raid_march*: bandits run from the camp toward town |
+| A3 Mire, woods, Old Footing, Shadow Guild, bridge, ford | PASS | a3_the_*, a3_bridge, a3_ford: all built, seated on the ground, roads meet them |

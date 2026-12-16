@@ -23,7 +23,8 @@ const CLIPS := {"Idle": "Idle_Loop", "Walking_A": "Walk_Loop", "Walking_B": "Wal
         "Working_A": "Interact", "Working_B": "Farm_Watering", "Working_C": "Fixing_Kneeling",
         "Holding_A": "Idle_Lantern_Loop", "Holding_B": "Idle_Talking_Loop", "Holding_C": "Idle_Lantern_Loop",
         "Hit_A": "Hit_Chest", "Death_A": "Death01", "1H_Melee_Attack_Chop": "Sword_Attack",
-        "Idle_Talk": "Idle_Talking_Loop", "Idle_Arms": "Idle_FoldArms_Loop"}
+        "Idle_Talk": "Idle_Talking_Loop", "Idle_Arms": "Idle_FoldArms_Loop",
+        "2H_Melee_Idle": "Sword_Idle"}
 ## Mr E 16 Dec: at true size they read small beside the chibi heroes - 125%
 const SCALE := 1.25
 ## Walk_Loop covers 1.02 m/s where the KayKit walk Rig.GAIT_MPS is written for covers 0.8; a bigger body strides further
@@ -57,7 +58,7 @@ static func available() -> bool:
 
 ## colour 1 is the outfit as shipped; 2 and 3 are the pack's other Peasant colourways
 static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light_skin := true,
-        colour := 1, hair_tint := HAIR_TINT, cloth := Color.WHITE) -> Node3D:
+        colour := 1, hair_tint := HAIR_TINT, cloth := Color.WHITE, keep: Array = []) -> Node3D:
     if not available():
         return null
     var female := outfit.begins_with("Female")
@@ -68,7 +69,8 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
     var skel := _first(body, "Skeleton3D") as Skeleton3D
     for mi: MeshInstance3D in _meshes(body):
         # townsfolk go bare-headed and unarmoured: no ranger hood or pauldron
-        if String(mi.name).contains("Hood") or String(mi.name).contains("Pauldron"):
+        var drop := String(mi.name).contains("Hood") or String(mi.name).contains("Pauldron")
+        if drop and not keep.any(func(k): return String(mi.name).contains(k)):
             mi.get_parent().remove_child(mi)
             mi.free()
     var dye := ROOT + "outfits/T_Peasant_%d_BaseColor.png" % colour
@@ -93,6 +95,70 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
     _animate(body, skel, outfit)
     body.scale = Vector3.ONE * SCALE
     return body
+
+## ---- heroes. Plate is cut from the Ranger outfit's own surface (tools/blender/make_plate.py).
+const PLATE := ROOT + "armour/%s_Plate.glb"
+const HELM := GEAR + "grab3d/great-helm.glb"
+
+static func steel() -> StandardMaterial3D:
+    var m := StandardMaterial3D.new()
+    m.albedo_color = Color(0.66, 0.69, 0.74)
+    m.metallic = 0.75
+    m.roughness = 0.38
+    return m
+
+static func knight(female: bool) -> Node3D:
+    var sex := "Female" if female else "Male"
+    if not available() or not ResourceLoader.exists(PLATE % sex):
+        return null
+    var body := build(sex + "_Ranger", [], true, 1, HAIR_TINT, Color(0.42, 0.40, 0.40), ["Pauldron"])
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var metal := steel()
+    for mi: MeshInstance3D in _meshes(body):
+        var nm := String(mi.name)
+        if nm.contains("Pauldron") or nm.contains("Bracer") or nm.contains("KneePads") or nm.contains("Boots"):
+            for s in mi.mesh.get_surface_count():
+                mi.set_surface_override_material(s, metal)
+    var part := (load(PLATE % sex) as PackedScene).instantiate()
+    for mi: MeshInstance3D in _meshes(part):
+        _move(mi, sk)
+    part.free()
+    wear_on_head(body, HELM, 1.0, Vector3(0, -0.07, 0.005))
+    return body
+
+## a rigid CC0 piece on the head bone, placed in the body's own upright space
+static func wear_on_head(body: Node3D, path: String, scale: float, offset: Vector3) -> void:
+    if not ResourceLoader.exists(path):
+        return
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var rest := sk.get_bone_global_rest(sk.find_bone("Head"))
+    var att := BoneAttachment3D.new()
+    att.name = "eq_helm"
+    att.bone_name = "Head"
+    sk.add_child(att)
+    var piece := (load(path) as PackedScene).instantiate() as Node3D
+    piece.transform = rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3.ONE * scale), rest.origin + offset)
+    att.add_child(piece)
+
+## The fist as KayKit's "handslot" bone has it (+Y out past the thumb, i.e. forward when the arm hangs;
+## +X down in the right hand, up in the left), in the hand bone's own space. Every held_rot and held_pos
+## tuned for the chibi heroes then means the same thing here.
+static func hand_slot(sk: Skeleton3D, side: String) -> Transform3D:
+    var hand := sk.find_bone("hand_" + side)
+    var rest := sk.get_bone_global_rest(hand)
+    var h := rest.origin
+    var m := sk.get_bone_global_rest(sk.find_bone("middle_01_" + side)).origin
+    var thumb := (sk.get_bone_global_rest(sk.find_bone("index_01_" + side)).origin
+            - sk.get_bone_global_rest(sk.find_bone("pinky_01_" + side)).origin).normalized()
+    var along := (m - h).normalized()
+    var y := (thumb - along * thumb.dot(along)).normalized()
+    var x := along if side == "r" else -along
+    var z := x.cross(y)
+    var palm := z if z.dot(Vector3(-signf(h.x), -1.0, 0.0)) > 0.0 else -z
+    return rest.affine_inverse() * Transform3D(Basis(x, y, z), h + (m - h) * 0.85 + palm * 0.025)
+
+## KayKit's weapons are sized for chibi fists
+const HAND_K := 0.62
 
 ## one townsperson of a trade; `seed_i` picks hair and hair colour
 static func person(role: String, seed_i: int, female: bool) -> Node3D:

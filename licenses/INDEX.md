@@ -41,3 +41,4 @@ One copy of every licence file found next to an asset pack, taken Dec 15 2026. F
 | assets/props/kw/LICENSE_KayKit_Weapons.txt | licenses/assets__props__kw__LICENSE_KayKit_Weapons.txt |
 | assets/toon_grass/LICENSE.txt | licenses/assets__toon_grass__LICENSE.txt |
 | fx/LICENSE_SquigglyFish_CC0.txt | licenses/fx__LICENSE_SquigglyFish_CC0.txt |
+| assets/gear/grab3d/LICENSE.txt (Grab3D basket zip, CC0) | licenses/assets__gear__grab3d__LICENSE.txt |

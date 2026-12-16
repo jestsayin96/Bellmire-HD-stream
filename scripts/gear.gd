@@ -100,7 +100,14 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
     var old := sk.get_node_or_null(NodePath("eq_" + slot))
     if old:
         old.free()
-    if path == "" or sk.find_bone(bone) < 0 or not ResourceLoader.exists(path):
+    # the realistic bodies have no handslot bones: a socket on the hand stands in for one
+    var side := ""
+    if sk.find_bone(bone) < 0 and sk.find_bone("hand_r") >= 0:
+        if bone.begins_with("handslot."):
+            side = bone.trim_prefix("handslot.")
+        elif bone == "chest":
+            bone = "spine_03"
+    if path == "" or (side == "" and sk.find_bone(bone) < 0) or not ResourceLoader.exists(path):
         return null
     if not _cache.has(path):
         _cache[path] = load(path)
@@ -112,7 +119,7 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         return null
     var att := BoneAttachment3D.new()
     att.name = "eq_" + slot
-    att.bone_name = bone
+    att.bone_name = "hand_" + side if side != "" else bone
     sk.add_child(att)
     var m := ps.instantiate() as Node3D
     if m == null:
@@ -126,6 +133,16 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         _hang(att, m, model_root, held_file, scale)
     else:
         att.add_child(m)
+    if side != "":
+        var grip := Node3D.new()
+        grip.name = "grip"
+        grip.transform = UniversalBody.hand_slot(sk, side) * Transform3D(Basis.from_scale(Vector3.ONE * UniversalBody.HAND_K * (0.8 if held_file.begins_with("shield_") else 1.0)), Vector3.ZERO)
+        var held: Node = m.get_parent()
+        if held != att:            # a hanging lantern or mug: move its holder
+            m = held as Node3D
+        att.remove_child(m)
+        att.add_child(grip)
+        grip.add_child(m)
     if path.begins_with(CUS) and path.get_file().contains("Staff"):
         ## roll the crescent / sun / orb head 45 deg about the shaft so it reads from the front AND the side camera
         for c in m.get_children():

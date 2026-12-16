@@ -2036,6 +2036,7 @@ func _build() -> void:
     _final_road_sweep()
     _scatter_country()
     _meadow()
+    _clear_range_lane()
     # D3: the town grows with its level - lots, upgrades, new buildings, the wall
     growth = preload("res://scripts/growth.gd").new()
     add_child(growth)
@@ -4622,6 +4623,20 @@ func _build_range(wood: Material) -> void:
         add_child(_rng_mmi)
     _objs.append([line + f * 11.0, 14.0])
     _site("range", line - f * 2.0, line - f * 0.5)
+
+## Mr E 15 Dec: a stray tree stood in the archery lane. The country and meadow scatters run after the range is
+## built, so they can plant into it. Free any tree (a node whose name carries "Tree") inside the lane's box.
+func _clear_range_lane() -> void:
+    var n_freed := 0
+    for c in get_children():
+        if not (c is Node3D) or String(c.name).find("Tree") < 0:
+            continue
+        var q: Vector3 = (c as Node3D).position
+        if q.x > -166.0 and q.x < -148.0 and q.z > -70.0 and q.z < -40.0:
+            c.queue_free()
+            n_freed += 1
+    if n_freed > 0:
+        print("[RANGE] freed ", n_freed, " tree(s) standing in the archery lane")
 
 ## ---------------------------------------------------------------- A2 streets
 ## Lamp posts down every street (district banners on every other one), benches

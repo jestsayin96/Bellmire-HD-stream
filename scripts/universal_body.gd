@@ -24,7 +24,24 @@ const CLIPS := {"Idle": "Idle_Loop", "Walking_A": "Walk_Loop", "Walking_B": "Wal
         "Holding_A": "Idle_Lantern_Loop", "Holding_B": "Idle_Talking_Loop", "Holding_C": "Idle_Lantern_Loop",
         "Hit_A": "Hit_Chest", "Death_A": "Death01", "1H_Melee_Attack_Chop": "Sword_Attack",
         "Idle_Talk": "Idle_Talking_Loop", "Idle_Arms": "Idle_FoldArms_Loop",
-        "2H_Melee_Idle": "Sword_Idle"}
+        "2H_Melee_Idle": "Sword_Idle",
+        # heroes (item 5). No bow or two-handed-axe clip exists in UAL: the nearest stand in.
+        "Hit_B": "Hit_Head", "Death_B": "Death01",
+        "1H_Melee_Attack_Slice_Diagonal": "Sword_Regular_A", "1H_Melee_Attack_Slice_Horizontal": "Sword_Regular_B",
+        "1H_Melee_Attack_Stab": "Sword_Regular_C", "2H_Melee_Attack_Chop": "Sword_Heavy_Combo",
+        "2H_Melee_Attack_Slice": "Sword_Regular_Combo", "2H_Melee_Attack_Stab": "Sword_Dash",
+        "2H_Melee_Attack_Spin": "Sword_Regular_Combo", "1H_Ranged_Shoot": "Pistol_Shoot",
+        "2H_Ranged_Shoot": "Pistol_Shoot", "1H_Ranged_Aiming": "Pistol_Aim_Neutral",
+        "2H_Ranged_Aiming": "Pistol_Aim_Neutral", "2H_Ranged_Reload": "Pistol_Reload", "1H_Ranged_Reload": "Pistol_Reload",
+        "Spellcast_Shoot": "Spell_Simple_Shoot", "Spellcast_Raise": "Spell_Simple_Enter",
+        "Spellcast_Long": "Spell_Simple_Idle_Loop", "Spellcasting": "Spell_Simple_Idle_Loop",
+        "Block": "Sword_Block", "Blocking": "Idle_Shield_Loop", "Block_Attack": "Shield_OneShot",
+        "Jump_Full_Short": "Jump_Start", "Unarmed_Idle": "Idle_Loop",
+        "Unarmed_Melee_Attack_Punch_A": "Punch_Jab", "Unarmed_Melee_Attack_Kick": "Melee_Hook",
+        "Block_Hit": "Sword_Block", "Idle_Combat": "Sword_Idle", "Running_C": "Sprint_Loop",
+        "Sit_Floor_Idle": "Sitting_Idle_Loop", "Lie_Idle": "Sitting_Idle_Loop", "Chop": "TreeChopping_Loop",
+        "Hammer": "TreeChopping_Loop", "Pickaxe": "TreeChopping_Loop", "Dig": "Farm_Harvest",
+        "Work_B": "Farm_Watering", "Work_C": "Fixing_Kneeling"}
 ## Mr E 16 Dec: at true size they read small beside the chibi heroes - 125%
 const SCALE := 1.25
 ## Walk_Loop covers 1.02 m/s where the KayKit walk Rig.GAIT_MPS is written for covers 0.8; a bigger body strides further
@@ -107,23 +124,89 @@ static func steel() -> StandardMaterial3D:
     m.roughness = 0.38
     return m
 
-static func knight(female: bool) -> Node3D:
+## the callings. cloth = dye for the Ranger cloth; pieces = our plate_*/robe/mantle/hat meshes, each with
+## its colour (null = steel); keep = outfit parts townsfolk drop; helm = a CC0 helmet; metal = steel tint
+const FULL := {"Breast": null, "Fauld": null, "Cuisse": null, "Greave": null, "Rerebrace": null}
+const HELM_V := GEAR + "grab3d/viking-helmet.glb"
+const HEROES := {
+    "knight": {"cloth": Color(0.22, 0.21, 0.22), "plate": true, "cape": Color(0.62, 0.05, 0.06), "helm": HELM, "keep": ["Pauldron"]},
+    "warden": {"cloth": Color(0.25, 0.30, 0.24), "plate": true, "skip": ["Cuisse"], "cape": Color(0.16, 0.26, 0.20), "helm": HELM_V, "keep": ["Pauldron"]},
+    "paladin": {"cloth": Color(0.90, 0.86, 0.70), "plate": true, "metal": Color(1.0, 0.86, 0.52), "cape": Color(0.96, 0.93, 0.80), "keep": ["Pauldron"], "hair": 2},
+    "barbarian": {"cloth": Color(0.44, 0.26, 0.14), "mantle": Color(0.34, 0.24, 0.15), "helm": HELM_V, "keep": ["Pauldron"], "beard": true},
+    "rogue": {"cloth": Color(0.17, 0.17, 0.20), "keep": ["Hood"]},
+    "duelist": {"cloth": Color(0.50, 0.08, 0.20), "cape": Color(0.20, 0.03, 0.08), "hair": 2},
+    "ranger": {"cloth": Color(0.24, 0.42, 0.16), "cape": Color(0.13, 0.26, 0.09), "keep": ["Hood"]},
+    "mage": {"cloth": Color(0.16, 0.24, 0.70), "robe": Color(0.13, 0.20, 0.62), "hat": Color(0.13, 0.18, 0.55)},
+    "sage": {"cloth": Color(0.55, 0.80, 0.82), "robe": Color(0.62, 0.88, 0.90), "cape": Color(0.20, 0.52, 0.56), "hair": 0, "white": true},
+    "cleric": {"cloth": Color(0.95, 0.93, 0.86), "robe": Color(0.95, 0.93, 0.86), "plate": true, "skip": ["Cuisse", "Greave", "Rerebrace"], "cape": Color(0.85, 0.66, 0.18), "hair": 1},
+    "necromancer": {"cloth": Color(0.10, 0.14, 0.11), "robe": Color(0.07, 0.11, 0.08), "cape": Color(0.05, 0.08, 0.06), "keep": ["Hood"]},
+    "druid": {"cloth": Color(0.34, 0.40, 0.16), "robe": Color(0.28, 0.32, 0.12), "mantle": Color(0.22, 0.42, 0.14), "hair": 2, "beard": true},
+    "warlock": {"cloth": Color(0.36, 0.12, 0.50), "robe": Color(0.28, 0.08, 0.40), "hat": Color(0.22, 0.05, 0.32)},
+    "monk": {"cloth": Color(0.95, 0.52, 0.10)},
+    "bard": {"cloth": Color(0.80, 0.14, 0.14), "cape": Color(0.92, 0.70, 0.14), "hair": 2},
+}
+
+static func _paint(col: Color, rough := 0.9) -> StandardMaterial3D:
+    var m := StandardMaterial3D.new()
+    m.albedo_color = col
+    m.roughness = rough
+    m.cull_mode = BaseMaterial3D.CULL_DISABLED
+    return m
+
+static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     var sex := "Female" if female else "Male"
-    if not available() or not ResourceLoader.exists(PLATE % sex):
+    if not available() or not HEROES.has(cls) or not ResourceLoader.exists(PLATE % sex):
         return null
-    var body := build(sex + "_Ranger", [], true, 1, HAIR_TINT, Color(0.42, 0.40, 0.40), ["Pauldron"])
+    var d: Dictionary = HEROES[cls]
+    var keep: Array = d.get("keep", [])
+    var hair: Array = []
+    if d.has("hair"):
+        hair = (HAIR_F if female else HAIR_M)[int(d["hair"]) % (HAIR_F if female else HAIR_M).size()].duplicate()
+    elif not d.has("helm") and not d.has("hat") and not keep.has("Hood"):
+        hair = (HAIR_F if female else HAIR_M)[absi(seed_i) % (HAIR_F if female else HAIR_M).size()].duplicate()
+    if d.get("beard", false) and not female and not hair.has("Hair_Beard"):
+        hair.append("Hair_Beard")
+    var tint: Color = Color(0.80, 0.80, 0.78) if d.get("white", false) else HAIR_TINTS[(absi(seed_i) / 3) % HAIR_TINTS.size()]
+    var body := build(sex + "_Ranger", hair, true, 1, tint, Color.WHITE, keep)
     var sk := _first(body, "Skeleton3D") as Skeleton3D
     var metal := steel()
+    if d.has("metal"):
+        metal.albedo_color = d["metal"]
+    var cloth: Color = d["cloth"]
+    var grey := ROOT + "outfits/T_Ranger_Grey.png"
     for mi: MeshInstance3D in _meshes(body):
         var nm := String(mi.name)
-        if nm.contains("Pauldron") or nm.contains("Bracer") or nm.contains("KneePads") or nm.contains("Boots"):
+        if not nm.contains("Ranger"):
+            continue
+        if d.get("plate", false) and (nm.contains("Pauldron") or nm.contains("Bracer") or nm.contains("KneePads") or nm.contains("Boots")):
             for s in mi.mesh.get_surface_count():
                 mi.set_surface_override_material(s, metal)
+        elif not nm.contains("Boots") and ResourceLoader.exists(grey):
+            _reskin(mi, load(grey))
+            _tint(mi, cloth)
     var part := (load(PLATE % sex) as PackedScene).instantiate()
     for mi: MeshInstance3D in _meshes(part):
+        var piece := String(mi.name).trim_prefix("Plate_")
+        var mat: Material = null
+        if piece == "Cape" and d.has("cape"):
+            mat = _paint(d["cape"])
+        elif piece == "Robe" and d.has("robe"):
+            mat = _paint(d["robe"])
+        elif piece == "Mantle" and d.has("mantle"):
+            mat = _paint(d["mantle"], 1.0)
+        elif piece == "Hat" and d.has("hat"):
+            mat = _paint(d["hat"])
+        elif FULL.has(piece) and d.get("plate", false) and not (d.get("skip", []) as Array).has(piece):
+            mat = metal
+        if mat == null:
+            continue
         _move(mi, sk)
+        for s in mi.mesh.get_surface_count():
+            mi.set_surface_override_material(s, mat)
     part.free()
-    wear_on_head(body, HELM, 1.0, Vector3(0, -0.07, 0.005))
+    if d.has("helm"):
+        wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
+    body.set_meta("universal", true)
     return body
 
 ## a rigid CC0 piece on the head bone, placed in the body's own upright space
@@ -159,6 +242,9 @@ static func hand_slot(sk: Skeleton3D, side: String) -> Transform3D:
 
 ## KayKit's weapons are sized for chibi fists
 const HAND_K := 0.62
+## pieces still too big for a realistic fist after HAND_K
+const HELD_K := {"WarhammerModel.glb": 0.7, "Skeleton_Crossbow.gltf": 0.7, "crossbow_2handed.gltf": 0.8, "AxeModel.glb": 0.85,
+        "shield_square.gltf": 0.8}
 
 ## one townsperson of a trade; `seed_i` picks hair and hair colour
 static func person(role: String, seed_i: int, female: bool) -> Node3D:

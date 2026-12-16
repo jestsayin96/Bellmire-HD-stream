@@ -1,7 +1,7 @@
 # Plate armour for the realistic heroes, cut from the outfit's own surface so it keeps its bone weights.
 #   blender -b --factory-startup --python make_plate.py -- <outfit.gltf> <out.glb>
 # The output is derived from a Quaternius mesh, so it stays in assets/local_only/ (git-ignored).
-import bpy, bmesh, sys
+import bpy, bmesh, sys, math
 from mathutils import Vector
 
 src, out = sys.argv[sys.argv.index("--") + 1:][:2]
@@ -121,6 +121,64 @@ for i, v in enumerate(me.vertices):
 cape.parent = arm
 cape.modifiers.new("arm", "ARMATURE").object = arm
 parts.append(cape)
+
+# ---- the other callings' own pieces: white, so the game dyes them
+white = material("Dyed", (0.8, 0.8, 0.8), 0.0, 0.9)
+
+def add(name, verts, faces, weigh):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    obj = bpy.data.objects.new("Plate_" + name, me)
+    bpy.context.collection.objects.link(obj)
+    me.materials.append(white)
+    for f in me.polygons:
+        f.use_smooth = True
+    made = {}
+    for i, v in enumerate(me.vertices):
+        for bone, w in weigh(v.co):
+            if bone not in made:
+                made[bone] = obj.vertex_groups.new(name=bone)
+            made[bone].add([i], w, "REPLACE")
+    obj.parent = arm
+    obj.modifiers.new("arm", "ARMATURE").object = arm
+    print("PIECE", name, len(verts))
+
+def rings(levels, sides=20):
+    """a tube of rings: levels = [(z, half width, half depth, y centre)]"""
+    verts, faces = [], []
+    for z, rx, ry, cy in levels:
+        for i in range(sides):
+            a = 2 * math.pi * i / sides
+            verts.append((math.cos(a) * rx, cy + math.sin(a) * ry, z))
+    for r in range(len(levels) - 1):
+        for i in range(sides):
+            a, b = r * sides + i, r * sides + (i + 1) % sides
+            faces.append((a, a + sides, b + sides, b))
+    return verts, faces
+
+# a long robe skirt: hangs from the hips, each side following its own leg more the lower it goes
+waist, hem = pelvis + 0.12, ankle + 0.10
+v, f = rings([(waist + (hem - waist) * t, 0.20 + 0.15 * t, 0.175 + 0.16 * t, 0.0) for t in (0, 0.18, 0.36, 0.55, 0.75, 1.0)])
+def robe_w(co):
+    t = max(0.0, min(1.0, (pelvis - co.z) / (pelvis - hem)))
+    leg = min(0.85, t * 1.6) * min(1.0, abs(co.x) / 0.10)
+    side = "l" if co.x > 0 else "r"
+    low = max(0.0, (knee - co.z) / (knee - hem))
+    return [("pelvis", 1.0 - leg), ("thigh_" + side, leg * (1.0 - 0.6 * low)), ("calf_" + side, leg * 0.6 * low)]
+add("Robe", v, f, robe_w)
+
+# a fur mantle over the shoulders
+v, f = rings([(neck + 0.02, 0.09, 0.09, 0.02), (neck - 0.05, 0.22, 0.17, 0.02), (neck - 0.14, 0.28, 0.20, 0.02)], 24)
+import random
+random.seed(7)
+v = [(x * random.uniform(0.94, 1.08), y * random.uniform(0.94, 1.08), z + random.uniform(-0.025, 0.02)) for x, y, z in v]
+add("Mantle", v, f, lambda co: [("spine_03", 1.0)])
+
+# a pointed hat with a brim
+brow = bone_pos("Head").z + 0.155
+v, f = rings([(brow, 0.25, 0.26, 0.0), (brow + 0.015, 0.125, 0.14, 0.0), (brow + 0.13, 0.085, 0.095, 0.01),
+              (brow + 0.25, 0.045, 0.05, 0.05), (brow + 0.34, 0.004, 0.004, 0.11)], 24)
+add("Hat", v, f, lambda co: [("Head", 1.0)])
 
 for o in meshes:
     bpy.data.objects.remove(o, do_unlink=True)

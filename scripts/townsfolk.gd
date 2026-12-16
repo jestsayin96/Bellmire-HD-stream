@@ -1233,6 +1233,11 @@ func _physics_process(delta: float) -> void:
 	# CharacterBody3D) so there is no physics collider - Mr E's retest
 	# showed figures walking inside each other. A full CharacterBody3D
 	# re-architecture is too big a swing pre-launch, so this is a cheap
+	if _sep_vel.length_squared() > 0.0004 and not _dead_body:
+		if _sep_vel.length() > 2.2:
+			_sep_vel = _sep_vel.normalized() * 2.2
+		global_position += _sep_vel * delta
+		_sep_vel = _sep_vel.move_toward(Vector3.ZERO, 9.0 * delta)
 	# separation pass: every 20 physics ticks (~3 Hz), for anyone within
 	# SOFT_SEP_RADIUS and visible, apply a horizontal nudge of 1/3 the
 	# overlap. Camera-distance gated so it runs only in the near band
@@ -2254,6 +2259,7 @@ static var _SEP_OVERLAPS_SEEN := 0
 static var _SEP_PUSHES_APPLIED := 0
 static var _SEP_PUSHES_BLOCKED := 0
 var _sep_moved_this_tick := false
+var _sep_vel := Vector3.ZERO           # the glide a separation nudge turns into
 
 static func print_collision_summary() -> void:
 	print("[COLLISION-SUMMARY] overlaps_seen=", _SEP_OVERLAPS_SEEN, " pushes_applied=", _SEP_PUSHES_APPLIED,
@@ -2344,8 +2350,10 @@ func _soft_separation_pass() -> void:
 				print("[COLLISION-BLOCKED] ", name, " sep=soft reason=keep_walkable total=", _SEP_PUSHES_BLOCKED, " this_body=", _blk_n)
 			continue
 		_SEP_PUSHES_APPLIED += 1
-		global_position = newp
-		my_pos = newp
+		# Mr E 15 Dec: walking and idling people stuttered. The nudge used to be a teleport every pass; it is now a short
+		# glide (a velocity that decays), so a crowd eases apart instead of jittering.
+		_sep_vel += (newp - my_pos) * 7.0
+		_sep_vel.y = 0.0
 		moved_any = true
 	_sep_moved_this_tick = moved_any
 

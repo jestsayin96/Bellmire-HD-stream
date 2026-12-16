@@ -6538,6 +6538,7 @@ func _lay_sound_beds() -> void:
 
 func _process(delta: float) -> void:
     _bunching_pass(delta)
+    _lookout_shifts(delta)
     _roof_tier_clock += delta
     if _roof_tier_clock >= 2.0:
         _roof_tier_clock = 0.0
@@ -7679,6 +7680,78 @@ func _build_towers() -> void:
             break
     for t in towers:
         _guard_tower(t)
+
+## Mr E 15 Dec: the tower lookouts never came down. Now, every few minutes (never during a raid), one climbs down the
+## tower face, walks a beat to the square, and later walks back and climbs up to relieve the post.
+var _shift_t := 120.0
+var _shifts := {}           # Townsfolk -> {"ph": "down"|"off"|"up"|"climb", "t": float, "tower": Vector3}
+
+func _lookout_shifts(delta: float) -> void:
+    _shift_t -= delta
+    if _shift_t <= 0.0:
+        _shift_t = randf_range(150.0, 260.0)
+        if not is_raid_on() and towers.size() > 0:
+            var cands: Array = []
+            for pv in people:
+                if is_instance_valid(pv) and pv is Townsfolk and String((pv as Townsfolk).gear_role) == "lookout" and (pv as Townsfolk).stay \
+                        and not _shifts.has(pv):
+                    var nt := Vector3.ZERO
+                    var bd := 1e9
+                    for tt in towers:
+                        var dd := Vector2((tt as Vector3).x - (pv as Node3D).position.x, (tt as Vector3).z - (pv as Node3D).position.z).length()
+                        if dd < bd:
+                            bd = dd
+                            nt = tt
+                    if bd < 4.0 and (pv as Node3D).position.y > height_at(nt.x, nt.z) + TOWER_H * 0.5:
+                        cands.append([pv, nt])
+            if not cands.is_empty():
+                var pick: Array = cands[randi() % cands.size()]
+                var lk: Townsfolk = pick[0]
+                var tv: Vector3 = pick[1]
+                var door := Vector3(tv.x, 0.0, tv.z + 3.3)
+                door.y = height_at(door.x, door.z)
+                var tw := create_tween()
+                tw.tween_property(lk, "position", door, 3.5)
+                _shifts[lk] = {"ph": "down", "t": 3.6, "tower": tv, "door": door}
+                Rig.play(lk._anim, "Walking_A")
+    for k in _shifts.keys():
+        if not is_instance_valid(k):
+            _shifts.erase(k)
+            continue
+        var st: Dictionary = _shifts[k]
+        var lk2: Townsfolk = k
+        st["t"] = float(st["t"]) - delta
+        match String(st["ph"]):
+            "down":
+                if float(st["t"]) <= 0.0:
+                    lk2.stay = false
+                    var dest: Vector3 = _market_pos + Vector3(randf_range(-8.0, 8.0), 0.0, randf_range(-8.0, 8.0))
+                    lk2._route = route(lk2.global_position, dest)
+                    st["ph"] = "off"
+                    st["t"] = randf_range(70.0, 110.0)
+            "off":
+                if float(st["t"]) <= 0.0 and (is_raid_on() or true):
+                    var back: Vector3 = st["door"]
+                    lk2.stay = false
+                    lk2._route = route(lk2.global_position, back)
+                    st["ph"] = "up"
+                    st["t"] = 90.0
+            "up":
+                var near := Vector2(lk2.global_position.x - float((st["door"] as Vector3).x), lk2.global_position.z - float((st["door"] as Vector3).z)).length()
+                if (near < 1.6 and lk2._route.is_empty()) or float(st["t"]) <= 0.0 or is_raid_on():
+                    var tv2: Vector3 = st["tower"]
+                    var top := Vector3(tv2.x, height_at(tv2.x, tv2.z) + TOWER_H + 0.7, tv2.z)
+                    lk2.stay = true
+                    lk2._route = []
+                    var tw2 := create_tween()
+                    tw2.tween_property(lk2, "position", top, 3.5)
+                    st["ph"] = "climb"
+                    st["t"] = 3.6
+                    Rig.play(lk2._anim, "Walking_A")
+            "climb":
+                if float(st["t"]) <= 0.0:
+                    Rig.play(lk2._anim, "Idle")
+                    _shifts.erase(k)
 
 const TOWER_H := 11.0
 func _guard_tower(p: Vector3) -> void:

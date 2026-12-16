@@ -7302,6 +7302,7 @@ func _selftest_lineup() -> void:
     vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
     add_child(vp)
     var cam := Camera3D.new()
+    cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF   # cameras move in _process; bodies are interpolated
     cam.fov = 38.0
     vp.add_child(cam)
     cam.global_position = Vector3(base.x, height_at(base.x, base.z) + 1.15, base.z + 5.2)

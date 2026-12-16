@@ -986,6 +986,7 @@ func _make_pane(k: String) -> Dictionary:
 		vp.mesh_lod_threshold = 1.0   # Mr E: 8.0 dropped the eyes and mouth (small face polygons) in the BITS/SUBS/POINTS panes; the director pane runs the default
 	svc.add_child(vp)
 	var cam := Camera3D.new()
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF   # cameras move in _process; bodies are interpolated
 	cam.fov = 50.0
 	cam.far = 1500.0 if k in ["director", "wide"] else 150.0
 	vp.add_child(cam)

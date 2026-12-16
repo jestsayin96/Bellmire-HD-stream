@@ -70,6 +70,7 @@ func capture() -> void:
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	vp.transparent_bg = false
 	var cam := Camera3D.new()
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF   # cameras move in _process; bodies are interpolated
 	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	cam.size = float(bd["half"]) * 2.0
 	cam.near = 1.0

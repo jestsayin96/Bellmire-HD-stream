@@ -39,6 +39,8 @@ func setup(t: Node3D) -> void:
 	town = t
 	get_tree().create_timer(20.0).timeout.connect(selectable_audit)   # FX-13 A boot dump
 	cam = Camera3D.new()
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF   # cameras move in _process; bodies are interpolated
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	cam.fov = 55.0
 	cam.far = 2000.0
 	add_child(cam)

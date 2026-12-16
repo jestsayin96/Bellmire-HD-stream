@@ -160,6 +160,16 @@ for i, p in enumerate(plots):
          "door": [round(p["centre"][0] + f[0] * (hz + 0.8), 2), round(p["centre"][1] + f[1] * (hz + 0.8), 2)], "level": p["level"]}
     if p["lm"]: b["landmark"] = p["shape"]
     out["buildings"].append(b)
+# Layout audit (Dec 16 2026, docs/LAYOUT_AUDIT_FOR_FIXER.md): at their largest tier these two houses would overlap road_006
+# (ends at x=+-50.5, width 7, round end cap). Nudge each directly away from the road end, i.e. along its own axis (b031 east, b035 west),
+# yaw unchanged; the door moves with the house. Sideways (+-z) does not clear the end cap; a radial move clears it but pushes b031's
+# door 2.2 m from the kerb (D93 DOOR_TOL is 2.0). Along the axis both clear the road and keep the doors 1.65 m / 0.47 m from the kerb.
+NUDGE = {"b031": (1.7, 0.0), "b035": (-1.8, 0.0)}
+for b in out["buildings"]:
+    if b["id"] in NUDGE:
+        dx, dz = NUDGE[b["id"]]
+        b["pos"] = [round(b["pos"][0] + dx, 2), round(b["pos"][1] + dz, 2)]
+        b["door"] = [round(b["door"][0] + dx, 2), round(b["door"][1] + dz, 2)]
 path = os.path.join(os.path.dirname(__file__), "..", "..", "data", "town", "bellmire.json")
 json.dump(out, open(path, "w"), indent=1)
 import collections

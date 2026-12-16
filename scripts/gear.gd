@@ -1031,6 +1031,15 @@ static func _hat(model_root: Node, sk: Skeleton3D, key: String) -> void:
             if not String(g.name).begins_with("eq_"):
                 st.append(g)
     var col := Color.html(String(it.get("colour", "553322")))
+    if model_root.has_meta("universal"):
+        var shape_u := key
+        if not HAT_SHAPES.has(key):
+            for k: String in HAT_BY_WORD:
+                if key.contains(k):
+                    shape_u = HAT_BY_WORD[k]
+                    break
+        UniversalBody.HeadwearScript.wear(model_root as Node3D, sk, shape_u, col, "eq_hat")
+        return
     var hat := _piece(sk, "head", "eq_hat", _mat_c(col, 0.0))
     if hat == null:
         return

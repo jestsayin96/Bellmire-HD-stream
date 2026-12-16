@@ -62,6 +62,7 @@ const TRADES := {
 }
 const HAIR_M := [["Hair_SimpleParted"], ["Hair_SimpleParted", "Hair_Beard"], ["Hair_Long"]]
 const HAIR_F := [["Hair_Long"], ["Hair_Buns"]]
+const HeadwearScript := preload("res://scripts/headwear.gd")
 const HAIR_TINTS := [Color(0.34, 0.22, 0.13), Color(0.62, 0.30, 0.12), Color(0.12, 0.09, 0.07),
         Color(0.72, 0.56, 0.30), Color(0.45, 0.43, 0.40)]
 const HAIR_TINT := Color(0.34, 0.22, 0.13)
@@ -164,7 +165,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     var d: Dictionary = HEROES[cls]
     var keep: Array = d.get("keep", [])
     # hair even under a helm or hood: a bought hat takes the headgear off (dress)
-    var cuts: Array = HAIR_F if female else HAIR_M
+    var cuts: Array = [HAIR_F[0]] if female else HAIR_M          # buns stood out through every hat
     var hair: Array = cuts[(int(d["hair"]) if d.has("hair") else absi(seed_i)) % cuts.size()].duplicate()
     if d.get("beard", false) and not female and not hair.has("Hair_Beard"):
         hair.append("Hair_Beard")
@@ -204,7 +205,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         elif piece == "Cape" and d.has("cape"):
             mat = _paint(d["cape"])
         elif piece == "Robe" and d.has("robe"):
-            mat = _paint(d["robe"])
+            mat = _paint((d["robe"] as Color).darkened(0.28))       # it read a shade paler than the tunic, a loose cone
         elif piece == "Mantle" and d.has("mantle"):
             mat = _paint(d["mantle"], 1.0)
         elif piece == "Hat" and d.has("hat"):
@@ -225,9 +226,33 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         _knees(sk, metal)
     body.set_meta("female", female)
     if d.has("helm"):
-        wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
+        var closed: bool = d["helm"] == HELM
+        HeadwearScript.wear(body, sk, "great_helm" if closed else "horned_helm", Color(0.62, 0.65, 0.70), "eq_helm")
+        for mi: MeshInstance3D in _meshes(body):
+            var mn := String(mi.name)
+            if mn.contains("Beard") and closed:
+                mi.visible = false
+            elif mn.contains("Hair") and not mn.contains("Beard") and not mn.contains("brow"):
+                mi.visible = not closed                  # short hair shows under an open helm: no bald nape
     if d.has("straw"):
-        _straw_hat(body, d["straw"])
+        HeadwearScript.wear(body, sk, "straw_hat", d["straw"], "eq_helm")
+    if d.has("hat"):
+        for mi: MeshInstance3D in _meshes(body):
+            if String(mi.get_meta("part", "")) == "Hat":
+                mi.visible = false
+                mi.set_meta("part", "OldHat")            # the baked cone floated and let hair through
+        HeadwearScript.wear(body, sk, "wizard_hat", d["hat"], "eq_wizard")
+    # the pack's hood lets the crown of the head through: stand it out a finger
+    for mi: MeshInstance3D in _meshes(body):
+        if String(mi.name).contains("Hood"):
+            for s in mi.mesh.get_surface_count():
+                var src := mi.get_active_material(s) as BaseMaterial3D
+                if src:
+                    var gm := src.duplicate() as BaseMaterial3D
+                    gm.grow = true
+                    gm.grow_amount = 0.014
+                    gm.cull_mode = BaseMaterial3D.CULL_DISABLED
+                    mi.set_surface_override_material(s, gm)
     body.set_meta("universal", true)
     body.set_meta("class", cls)
     var named := {}
@@ -332,7 +357,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                                 mi.set_surface_override_material(s, tm)
             elif parts.has("Robe"):
                 # the calling keeps its colour; the armour's stuff only tints it
-                var rm := _paint((d.get("robe", d["cloth"]) as Color).lerp(look["col"], 0.25))
+                var rm := _paint((d.get("robe", d["cloth"]) as Color).lerp(look["col"], 0.25).darkened(0.28))
                 if look.has("glow"):
                     rm.emission_enabled = true
                     rm.emission = look["glow"]
@@ -348,16 +373,16 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                 if parts.has(p) and not (d.get("skip", []) as Array).has(p):
                     _cover(parts[p], m)
         if bool(look.get("helm", false)) and not headwear:
-            wear_on_head(body, HELM, 1.0, Vector3(0, -0.07, 0.005))
+            HeadwearScript.wear(body, sk, "great_helm", Color(0.62, 0.65, 0.70), "eq_helm")
             var hm := sk.get_node_or_null("eq_helm")
             if hm:
                 hm.set_meta("tier", true)
                 for mi: MeshInstance3D in hm.find_children("*", "MeshInstance3D", true, false):
                     mi.material_override = m
-                if parts.is_empty() == false:
-                    for mi: MeshInstance3D in meshes:
-                        if String(mi.get_meta("part", "")) == "hair":
-                            mi.visible = false
+                for mi: MeshInstance3D in meshes:
+                    var mn := String(mi.name)
+                    if mn.contains("Beard") or (mn.contains("Hair") and not mn.contains("brow")):
+                        mi.visible = false
     # ---- cloak and dye: the cape is the cloth everyone can see
     var cloth := Color(0, 0, 0, 0)
     if acc.has("cloak") and not Gear.acc_ctx(String(acc["cloak"])).is_empty():
@@ -385,6 +410,9 @@ static func dress(body: Node3D, h: Dictionary) -> void:
     var helm := sk.get_node_or_null("eq_helm") as Node3D
     if helm:
         helm.visible = not cos.has("hat")
+    var wizard := sk.get_node_or_null("eq_wizard") as Node3D
+    if wizard:
+        wizard.visible = not cos.has("hat")
     if cos.has("hat"):
         for mi: MeshInstance3D in meshes:
             if String(mi.name).contains("Hood") or String(mi.get_meta("part", "")) == "Hat":
@@ -392,6 +420,47 @@ static func dress(body: Node3D, h: Dictionary) -> void:
             elif String(mi.get_meta("part", "")) == "hair":
                 mi.visible = true
     _skirted(meshes, parts)
+    _waist(body, sk, d, look, tier, parts, dye)
+
+## Mr E 16 Dec: plate left black under-cloth showing from the ribs to the knees' thighs, and a robe's skirt
+## started in mid-air. Armoured callings wear a tasset round the hips; robed ones are belted over the join.
+static func _waist(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary, tier: int, parts: Dictionary,
+        dye := Color(0, 0, 0, 0)) -> void:
+    _clear(sk, "eq_ov_waist")
+    var hips := sk.get_bone_global_rest(sk.find_bone("pelvis")).origin.y
+    var robed: bool = parts.has("Robe") and (parts["Robe"] as MeshInstance3D).visible
+    var plate := bool(d.get("plate", false))
+    if not robed and not plate:
+        return
+    var mid := hips + (0.09 if robed else -0.02)
+    var half := 0.04 if robed else 0.13
+    var col := Color(0.20, 0.13, 0.08)
+    var metal := 0.0
+    if not robed:
+        col = (d["metal"] as Color) if d.has("metal") else Color(0.55, 0.57, 0.62)
+        if not look.is_empty() and tier > 0:
+            col = (look["col"] as Color).darkened(0.30)
+        metal = 0.7
+        if dye.a > 0.0:
+            col = dye.lerp(col, 0.25)          # as the rest of the armour takes a dye
+    var mat := _band_mat(col, half, metal)
+    for src: MeshInstance3D in _meshes(body):
+        var mn := String(src.name)
+        if src.skin == null or not src.visible or not mn.contains("Ranger") or mn.contains("Boots") or mn.contains("Arm"):
+            continue
+        _overlay(src, "eq_ov_waist_%s_%d" % [mn, 1 if robed else 0], func(v: Vector3, w: Dictionary) -> Vector2:
+            return Vector2(v.y - mid, 1.0 if _arm(w) or absf(v.x) > 0.24 else 0.0), half + 0.03, 0.016 if robed else 0.013, mat)
+    if robed or (d.get("skip", []) as Array).has("Cuisse"):
+        return
+    # and over the knees, where thigh plate and greave did not meet
+    var knee := sk.get_bone_global_rest(sk.find_bone("calf_l")).origin.y + 0.02
+    var kmat := _band_mat(col, 0.09, metal)
+    for src: MeshInstance3D in _meshes(body):
+        var mn := String(src.name)
+        if src.skin == null or not src.visible or not mn.contains("Ranger") or mn.contains("Arm"):
+            continue
+        _overlay(src, "eq_ov_waist_knee_" + mn, func(v: Vector3, w: Dictionary) -> Vector2:
+            return Vector2(v.y - knee, 1.0 if _arm(w) else 0.0), 0.12, 0.011, kmat)
 
 ## legs under a robe punched through it on every stride: under a skirt there are none
 static func _skirted(meshes: Array, parts: Dictionary) -> void:
@@ -791,15 +860,26 @@ static func _gem(at: Node3D, variant: int, metal: Color, gem: Color) -> void:
 static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
     var f := path.get_file().to_lower()
     var aim := Vector3.ZERO
+    var shift := Vector3.ZERO           # in the hero's own space: -x is its right side, +x its left
     var loose: Array = ["Death"]
-    if f.contains("crossbow"):
+    if f.begins_with("shield"):
+        aim = Vector3(0, 52, 0)          # face turned out to the front-left, on the forearm side, clear of the hips
+        shift = Vector3(0.10, 0.03, -0.03)
+        loose.append("Block")
+    elif f.contains("sword") or f.contains("axe") or f.contains("dagger") or f.contains("mace") or f.contains("hammer") \
+            or f.contains("blade") or f.contains("knife") or f.contains("club"):
+        aim = Vector3(152, 0, 6)         # point down and a little forward, the way an idle arm lets it hang
+        shift = Vector3(-0.03, 0, 0)
+        loose.append_array(["Melee", "Attack", "Spell", "Hit", "Block"])
+    elif f.contains("crossbow"):
         aim = Vector3.ZERO
     elif f.begins_with("bow_golden"):
         aim = Vector3(0, -90, 0)
     elif f.begins_with("bow_"):
         aim = Vector3(0, 0, 90)
-    elif f.contains("staff"):
-        aim = Vector3(12, 0, 0)          # leaning a little forward, clear of a hat brim
+    elif f.contains("staff") or f.contains("sceptre"):
+        aim = Vector3(6, 0, 12)          # upright beside the body, the head leaning out, clear of face and brim
+        shift = Vector3(-0.09, 0, 0.03)
         loose.append("Melee")
     else:
         return
@@ -809,6 +889,8 @@ static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
     a.anim = body.get_node_or_null("AnimationPlayer") as AnimationPlayer
     a.held = m
     a.aim = aim
+    a.shift = shift
+    a.in_pos = m.position
     a.in_hand = m.rotation_degrees
     a.loose = loose
     grip.remove_child(m)

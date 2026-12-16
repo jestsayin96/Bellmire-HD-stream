@@ -8,7 +8,7 @@ var G: GDScript
 var R: GDScript
 var roster
 var cam: Camera3D
-const CELL := Vector2i(300, 360)
+var CELL := Vector2i(300, 360)
 
 func _initialize() -> void:
     _run()
@@ -64,6 +64,64 @@ func cell(b: Node3D, view: String) -> Image:
     img.convert(Image.FORMAT_RGB8)
     return img.get_region(Rect2i((img.get_width() - CELL.x) / 2, (img.get_height() - CELL.y) / 2, CELL.x, CELL.y))
 
+func _look(at: Vector3, size: float, yaw: float, up := 0.12) -> Image:
+    cam.size = size
+    cam.position = at + Vector3(sin(yaw), up, cos(yaw)) * 6.0
+    cam.look_at(at, Vector3.UP)
+    for i in 6:
+        await process_frame
+    await RenderingServer.frame_post_draw
+    var img := root.get_texture().get_image()
+    img.convert(Image.FORMAT_RGB8)
+    var px := Vector2i(int(CELL.x * 720.0 / CELL.y), 720)
+    img = img.get_region(Rect2i((img.get_width() - px.x) / 2, 0, px.x, px.y))
+    img.resize(CELL.x, CELL.y, Image.INTERPOLATE_LANCZOS)
+    return img
+
+func _close(set_name: String, classes: Array, tag: String) -> void:
+    var hats := ["wide_hat", "straw_hat", "feather_cap", "crown_of_ash", "guild_hood", "bell_coif", "watch_helm",
+            "miller_cap", "ford_circlet", "guard_helm", "plumed_helm"]
+    var sexes := [false, true]
+    for female in sexes:
+        var rows: Array = []
+        if set_name == "hats":
+            for k in hats:
+                rows.append([String(classes[0]), {"cos": {"hat": k}}, k])
+        else:
+            for c in classes:
+                rows.append([String(c), {}, c])
+        var per := 6 if set_name != "body" else 4
+        for page in ceili(rows.size() / float(per)):
+            var part: Array = rows.slice(page * per, page * per + per)
+            var ncol := 6 if set_name != "hats" else 4
+            var sheet := Image.create(CELL.x * ncol, CELL.y * part.size(), false, Image.FORMAT_RGB8)
+            for r in part.size():
+                for c in ncol:
+                    var extra: Dictionary = (part[r][1] as Dictionary).duplicate()
+                    var yaw := [0.0, PI * 0.5, PI, 0.7][c % 4] as float
+                    if set_name == "head":
+                        extra = [{}, {}, {}, {"armour": 4}, {"armour": 4}, {"armour": 5}][c]
+                        yaw = [0.0, PI * 0.5, PI, 0.5, PI * 0.5, 0.5][c]
+                    elif set_name == "body":
+                        extra = {"armour": [1, 2, 3, 4, 5, 5][c], "rank": 0}
+                        yaw = 0.35 if c < 5 else PI - 0.35
+                    var b := dress(String(part[r][0]), female, extra)
+                    var ap: AnimationPlayer = b.get_node("AnimationPlayer")
+                    ap.play("Idle")
+                    ap.seek(0.5, true)
+                    ap.pause()
+                    await process_frame
+                    var sk: Skeleton3D = G.skeleton(b)
+                    var head: Vector3 = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("Head"))).origin
+                    var img: Image
+                    if set_name == "body":
+                        img = await _look(Vector3(0, 1.08, 0), 2.45, yaw, 0.08)
+                    else:
+                        img = await _look(head + Vector3(0, 0.08, 0), 0.72, yaw)
+                    sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(c * CELL.x, r * CELL.y))
+                    b.free()
+            sheet.save_png(ProjectSettings.globalize_path("res://renders/fit/%s_%s_%s_%d.png" % [tag, set_name, "f" if female else "m", page]))
+
 func _run() -> void:
     await process_frame
     Body = load("res://scripts/universal_body.gd")
@@ -98,6 +156,15 @@ func _run() -> void:
     if set_name == "walk":
         views = ["front", "side", "back", "top"]
     DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://renders/fit"))
+    # big close-ups. "head": every class's head from four sides, bare kit and armour 4 and 5.
+    # "hats": every hat shape. "body": the six armour tiers large, front and back.
+    if set_name in ["head", "hats", "body"]:
+        CELL = Vector2i(360, 360) if set_name != "body" else Vector2i(360, 620)
+        root.size = Vector2i(1280, 720)
+        await _close(set_name, classes, tag)
+        print("[FIT] done ", set_name, " ", classes.size())
+        quit()
+        return
     var per := 5
     for female in [false, true]:
         for page in ceili(classes.size() / float(per)):

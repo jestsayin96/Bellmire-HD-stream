@@ -48,3 +48,21 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | B1 big wyrms | DONE | Emberdrake, Bog Wyrm, Ashwing, Stormwyrm: greater lords and rally beasts, each with its own breath / nova / summon (b1_big, b1_big_far). No `Dragon_Evolved` in the pack: one body |
 | B1 dragon attack event | DONE | `scripts/dragon_event.gd` (b1_attack_*): every 45-70 min from town level 3, about 90 s, 40g each; delvers and the scar pair stay; nobody can die. `JESTS_DRAGON=1` calls one at boot |
 | B3 chat bubbles | DONE | stable mood, quirk, like and dislike from the name; friends greet, rivals snipe, gossips repeat a real Chronicle line, nervous folk react to strays, the Harbinger and wyrms; heroes answer in a class voice; 535 lines in `lore_lines.json` "chat_bubbles" (b3_talk*) |
+
+## Fit pass (Mr E, Dec 16: "armour, headwear, hats not covering; weapons badly placed")
+
+Checked with large close-ups (`tools/_fit.gd` sets `head`, `hats`, `body`, `kit`, `walk`, `attack`, `cos` in `renders/fit/`).
+
+| what was wrong | now |
+|---|---|
+| all 11 hat shapes floated; hair stood through; circlets were halos | `scripts/headwear.gd` measures each head with its hair and turns every hat to it |
+| great helm rode high; horned helm perched with a bald nape | closed helm brow-to-chin with sight and breaths; horned helm covers skull and nape |
+| hoods let the scalp and long hair through | hoods stood out 14 mm; hair hidden under shop hoods and coifs; heroes no longer get buns |
+| mage/warlock cone floated | replaced by the fitted wizard hat |
+| plate showed black under-cloth at hips, thighs and knees | hip tassets and knee wraps in the armour's metal (dye follows) |
+| robe skirts read as a loose pale cone | darker skirt, belted at the waist |
+| swords, axes, daggers jutted forward from the hip | hang point-down at the side; follow the hand in attacks |
+| staffs and sceptres cut across the body | upright beside it |
+| shields floated over the groin | out on the left side, face turned front-left |
+
+Still imperfect: dark slivers can show behind the knee and at the collar; the crossbow is one-handed (no two-handed clip).

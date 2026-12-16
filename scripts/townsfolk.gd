@@ -201,9 +201,26 @@ func _process(delta: float) -> void:
 		delta = _gait_acc
 	_gait_n = 0
 	_gait_acc = 0.0
+	_lift_tag()
 	_gait_step(delta)
 	if cart != null:
 		_tow_cart(fd)               # D90: after the facing is settled for this frame
+
+## Mr E 16 Dec: a bubble and the name under it ran into each other - while one shows, the name stands above it.
+## The bubble holds one size on screen, so its height in the world grows with the camera's depth.
+func _lift_tag() -> void:
+	if _tag == null:
+		return
+	var y := 2.45
+	if _shout != null and _shout.visible:
+		var cam := get_viewport().get_camera_3d()
+		var plate := _shout.get_node_or_null("plate") as MeshInstance3D
+		if cam != null and plate != null:
+			var depth := -(cam.global_transform.affine_inverse() * _shout.global_position).z
+			if depth > 0.0 and depth < BUBBLE_FAR + 20.0:
+				var half: float = (plate.mesh as QuadMesh).size.y * 0.5 * depth / maxf(scale.y, 0.1)
+				y = maxf(y, _shout.position.y + half + _tag.pixel_size * _tag.font_size * 1.35 + 0.1)
+	_tag.position.y = y
 
 func _gait_step(delta: float) -> void:
 	if _anim == null or delta <= 0.0 or not Rig.gait:

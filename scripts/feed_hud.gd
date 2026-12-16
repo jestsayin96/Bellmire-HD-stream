@@ -5,7 +5,7 @@ class_name FeedHUD
 ## so the town, the delve and any test harness all share one feed.
 ## Lines age out gently; nothing is ever posted anywhere.
 
-const SHOW := 5
+const SHOW := 2          # Mr E 16 Dec: the two newest lines only
 ## L15: a Chronicle line is 28 px at 1080p (phone-readable); the panel is this wide at 1080p
 const WIDTH := 760
 var source: Array = []
@@ -491,7 +491,7 @@ func _process(delta: float) -> void:
 func _cap() -> int:
     var show := SHOW - int(round((UiTheme.scale - 1.0) * 4.0))
     if _chrome:
-        show = mini(_chrome_lines(), 5) + (2 if card_showing() else 0)   # L71: fewer, whole entries; height-fit trims further
+        show = mini(_chrome_lines(), SHOW) + (2 if card_showing() else 0)   # L71: fewer, whole entries; height-fit trims further
     return maxi(1, show - 2 if card_showing() else show)
 
 ## L74: which shown line the height/cap trim takes - lowest priority, oldest within it. U230: the newest line
@@ -516,7 +516,7 @@ func _rebuild() -> void:
     # its place; the newest is trimmed only if strictly lower than all the rest (U230).
     var ents: Array = _shown.duplicate()
     while ents.size() > _cap():
-        ents.remove_at(_trim_index(ents))
+        ents.remove_at(0)                # newest lines win
     for e in ents:
         lines.append(_text_of(e))
     var fs := UiTheme.px(CHRON_PX if _chrome else 28)

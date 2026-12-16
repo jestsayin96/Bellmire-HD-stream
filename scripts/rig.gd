@@ -235,7 +235,7 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
             ap.seek(phase * ap.current_animation_length, false)
     var sc := 1.0
     if want == "Walking_A":
-        sc = clampf(vn / GAIT_MPS["Walking_A"], 0.45, WALK_MAX)
+        sc = clampf(vn / (GAIT_MPS["Walking_A"] * float(ap.get_meta("rig_walk_gain", 1.0))), 0.45, WALK_MAX)
     elif want == "Running_B" or want == "Running_A":
         # Mr E (14 Dec): heroes / folk now move ~2x faster; the old 1.5x cap let a body outrun its run clip
         # and glide between steps. Let the clip speed up to match the ground it covers.

@@ -760,6 +760,8 @@
       "whatnewweapons",
       "whatarmour",
       "whatresources",
+      "whatteleporters",
+      "whatlogistics",
       "whatscar",
       "whatseason",
       "whatsmithy",
@@ -1018,7 +1020,7 @@
         ]
       },
       "howdelve": {
-        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere.",
+        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere. Nothing calls a hero out of the scar, not a festival and not the Host. Free teleporter pads wait on floors 30, 50, 70 and 90.",
         "phrases": [
           "how does delving work",
           "what is a delve",
@@ -1216,7 +1218,7 @@
         ]
       },
       "whatbits_tier3": {
-        "reply": "Festival of Plenty fires at 500 to 999 bits. Music, caravans, and a white-hot forge. A gold festival starts in your name, dressed bigger and longer.",
+        "reply": "Festival of Plenty fires at 500 to 999 bits. Music, caravans, and a white-hot forge, and every hero out in town is called to the market square. Heroes in the scar, at the delve muster or in a rally are not called. A gold festival starts in your name, dressed bigger and longer.",
         "phrases": [
           "what+is+festival+of+plenty",
           "festival+plenty+tier",
@@ -1225,7 +1227,7 @@
         ]
       },
       "whatbits_tier4": {
-        "reply": "Summon the Host fires at 1000 or more bits. A hostile force marches on Bellmire - every hero to the walls. Weapons and armour maxed for the buyer.",
+        "reply": "Summon the Host fires at 1000 or more bits. A hostile force marches on Bellmire and every hero on the surface is called to the walls. Heroes below ground in the scar are not called. Weapons and armour maxed for the buyer.",
         "phrases": [
           "what+is+summon+the+host",
           "summon+host+tier",
@@ -1320,7 +1322,7 @@
         ]
       },
       "whatfestivals": {
-        "reply": "A festival dresses the square, fills the market, and calls a caravan. Bought with bits or sparked by a hero home from the scar. !festival tells where.",
+        "reply": "A festival dresses the square, fills the market, and calls a caravan. Every hero out in town is called to the square; heroes in the scar, at the muster or in a rally are not. Bought with bits or sparked by a hero home from the scar. !festival tells where.",
         "phrases": [
           "what+are+festivals",
           "festival+bellmire",
@@ -1619,7 +1621,7 @@
         ]
       },
       "howdeepest": {
-        "reply": "!deepest shows who has reached the deepest floor so far. The scar keeps count. Climb by delving further than anyone else.",
+        "reply": "!deepest shows who has reached the deepest floor so far. The scar keeps count. Climb by delving further than anyone else. Free teleporter pads on floors 30, 50, 70 and 90 take a turning-back party home at once.",
         "phrases": [
           "how+deepest",
           "what+is+deepest",
@@ -2309,6 +2311,34 @@
           "resource+names",
           "what+is+a+pallet",
           "copper+bars"
+        ]
+      },
+      "whatteleporters": {
+        "reply": "Free one-way teleporter pads wait on dungeon floors 30, 50, 70 and 90. A party that turns back there is home at once. The pad does not work going down, so the next delve starts again at floor 1. Parties turn back sooner on those floors, at 60% health instead of 35%.",
+        "phrases": [
+          "what+are+teleporters",
+          "teleporter",
+          "teleporter+pad",
+          "teleporter+pads",
+          "how+deep+can+i+go",
+          "where+are+the+teleporters",
+          "can+i+teleport+home",
+          "floor+30",
+          "floors+30"
+        ]
+      },
+      "whatlogistics": {
+        "reply": "The Logistics Hub is the merchants' fenced yard just outside the west gate, with a loading shed and parked wagons. Trade caravans stop there instead of the market square. Hub > Live > Map shows it.",
+        "phrases": [
+          "where+do+merchants+unload",
+          "where+do+caravans+go",
+          "where+do+caravans+stop",
+          "where+are+the+wagons",
+          "logistics+hub",
+          "what+is+the+logistics+hub",
+          "where+is+the+logistics+hub",
+          "merchant+yard",
+          "where+do+traders+go"
         ]
       },
       "whatwolves": {

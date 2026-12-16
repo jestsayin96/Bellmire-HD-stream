@@ -29037,7 +29037,7 @@
     "world_buildings": {
       "_note": "DRAFT: Logistics Hub and Gaol are not built yet; positions come from the game lane.",
       "logistics_hub": [
-        "The Logistics Hub is the merchants' yard outside the walls. Wagons unload there so they no longer crowd the square."
+        "The Logistics Hub is a fenced merchants' yard just outside the west gate, with a loading shed. Caravans unload there so they no longer crowd the square."
       ],
       "gaol": [
         "The Gaol is a stone building against the east wall. It has a guard room and three barred cells, and the guards lock up evildoers there."
@@ -29059,6 +29059,15 @@
       ],
       "shadow_village": [
         "The Shadow Guild's village is attacked by monsters and bandits like anyone else's."
+      ]
+    },
+    "dungeon_notes": {
+      "_note": "Dec 15: teleporters, who is called out by festivals and the Host.",
+      "teleporters": [
+        "On floors 30, 50, 70 and 90 a free teleporter pad stands in the dark. It only goes up: a party that turns back there is home at once."
+      ],
+      "called_out": [
+        "Festivals and the Host call only the heroes on the surface. Nothing pulls a hero out of the scar."
       ]
     }
 }

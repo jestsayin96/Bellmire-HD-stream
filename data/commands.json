@@ -742,6 +742,7 @@
       "whatbits_tier2",
       "whatbits_tier3",
       "whatbits_tier4",
+      "whatdrops",
       "whatxp",
       "whathp",
       "whatpotions",
@@ -2339,6 +2340,22 @@
           "where+is+the+logistics+hub",
           "merchant+yard",
           "where+do+traders+go"
+        ]
+      },
+      "whatdrops": {
+        "reply": "Current values, which may change: each living hero gets 3 + floor gold and 6 + 2 x floor XP for every kill, in full. Clearing a floor pays 5 x floor XP. A chest pays 9 x floor gold plus 4 to 18, and 1.6 times that on a natural 20. The floor hoard is 11 x floor gold for the seeker. Example, floor 10: 13 gold and 26 XP per kill, 50 XP for the clear, 90 gold per chest. XP to the next level is 172 at level 1, 700 at level 5, 1900 at level 10 and 3700 at level 15. The full table is on hub > World > Encyclopedia.",
+        "phrases": [
+          "how+much+gold+per+floor",
+          "how+much+xp+per+floor",
+          "how+much+gold+does+a+kill+give",
+          "how+much+xp+does+a+kill+give",
+          "gold+per+kill",
+          "xp+per+kill",
+          "what+do+floors+pay",
+          "what+drops",
+          "how+much+do+chests+pay",
+          "what+does+a+chest+give",
+          "how+much+xp+to+level"
         ]
       },
       "whatwolves": {

@@ -501,6 +501,7 @@ var work_plays := 0              # tools/_d29_test.gd (smith + market work sound
 var notables: Notables
 var harbinger_node = null
 var strays_node = null
+var dragon_event = null
 var chatter_node = null
 var wildlife_node = null
 ## the valley's stock (Economy: a port of the old Sim). Delves bring ore,
@@ -8501,6 +8502,9 @@ func _spawn_people() -> void:
     add_child(harbinger)
     harbinger.setup(self)
     harbinger_node = harbinger
+    dragon_event = load("res://scripts/dragon_event.gd").new()
+    add_child(dragon_event)
+    dragon_event.call_deferred("setup", self)
     var strays = load("res://scripts/strays.gd").new()
     strays.name = "Strays"
     add_child(strays)

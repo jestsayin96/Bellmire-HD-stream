@@ -95,6 +95,18 @@ const NEW_TYPES := {
     "whelp":      {"name": "grave-whelp", "path": QUAT + "Dragon.glb", "anims": A_DRAGON, "hp": 1.0, "atk": 1.3, "spd": 4.6, "h": 2.3, "lift": 1.0,
                    "family": "wyrm", "tint": Color(0.86, 1.0, 0.86),
                    "ways": {"breath": 2.8}, "homes": ["firepit", "crypt", "keep"]},
+    "emberwhelp": {"name": "ember whelp", "path": QUAT + "Dragon.glb", "anims": A_DRAGON, "hp": 0.9, "atk": 1.5, "spd": 4.8, "h": 2.2, "lift": 1.0,
+                   "family": "wyrm", "tint": Color(1.0, 0.36, 0.20), "glow": Color(0.55, 0.12, 0.02),
+                   "ways": {"breath": 2.6, "breath_st": "burning", "breath_el": "fire"}, "homes": ["firepit", "keep"]},
+    "frostwhelp": {"name": "frost whelp", "path": QUAT + "Dragon.glb", "anims": A_DRAGON, "hp": 1.2, "atk": 1.1, "spd": 4.0, "h": 2.4, "lift": 1.0,
+                   "family": "wyrm", "tint": Color(0.42, 0.74, 1.0), "glow": Color(0.06, 0.24, 0.55),
+                   "ways": {"breath": 2.6, "breath_st": "slowed", "breath_el": "frost"}, "homes": ["crypt", "flooded"]},
+    "bogwhelp": {"name": "bog whelp", "path": QUAT + "Dragon.glb", "anims": A_DRAGON, "hp": 1.4, "atk": 1.0, "spd": 3.6, "h": 2.5, "lift": 1.0,
+                   "family": "wyrm", "tint": Color(0.40, 0.78, 0.18), "glow": Color(0.10, 0.28, 0.02),
+                   "ways": {"breath": 2.8, "breath_st": "slowed", "breath_el": ""}, "homes": ["flooded", "grassland"]},
+    "ashwhelp": {"name": "ash whelp", "path": QUAT + "Dragon.glb", "anims": A_DRAGON, "hp": 0.8, "atk": 1.2, "spd": 5.4, "h": 2.0, "lift": 1.0,
+                   "family": "wyrm", "tint": Color(0.30, 0.29, 0.31), "glow": Color(0.30, 0.10, 0.05),
+                   "ways": {"breath": 3.0, "breath_st": "blinded", "breath_el": ""}, "homes": ["prison", "workshop"]},
     "slimeling":  {"name": "slimeling", "path": QUAT + "Slime.glb", "anims": A_SLIME, "hp": 0.35, "atk": 0.5, "spd": 3.6, "h": 0.5, "lift": 0.0,
                    "family": "ooze", "homes": []},
     # ---- Dec 15 CC0 batch (Creatures_Godot, Daniel Gruginski, CC0): rigged + animated bodies, coat PNG laid on by Monster ("skin")
@@ -459,9 +471,13 @@ const BOSS_DEFS := {
     "ossuary_lord": {"title": "The Ossuary Lord", "body": "bones", "h": 7.0, "hp": 330.0, "atk": 18.0, "spd": 2.5, "tint": Color(0.98, 0.90, 0.60), "hand": ADV + "sword_2handed.gltf", "off": ADV + "shield_spikes.gltf", "wscale": 1.2, "glow": 0.7, "aura": Color(1.0, 0.85, 0.4), "note": "it does not hurry; it does not need to"},
     "pale_duchess": {"title": "The Pale Duchess", "body": "cutpurse", "h": 4.6, "hp": 200.0, "atk": 27.0, "spd": 5.7, "tint": Color(0.80, 0.62, 0.95), "hand": ADV + "dagger.gltf", "off": ADV + "dagger.gltf", "wscale": 1.3, "glow": 0.8, "aura": Color(0.85, 0.5, 1.0), "note": "she opens throats, not doors"},
     "mourncoil":    {"title": "Mourncoil", "body": "dragon", "h": 10.0, "hp": 300.0, "atk": 24.0, "spd": 2.8, "tint": Color(0.62, 0.84, 1.0), "aura": Color(0.5, 0.85, 1.0), "note": "frost comes off it in sheets"},
+    "emberdrake":    {"title": "The Emberdrake", "body": "dragon", "h": 9.0, "hp": 280.0, "atk": 26.0, "spd": 3.2, "tint": Color(1.0, 0.24, 0.12), "glow": 0.8, "aura": Color(1.0, 0.35, 0.05), "note": "the floor is warm a corridor before it"},
+    "bog_wyrm":      {"title": "The Bog Wyrm", "body": "dragon", "h": 9.6, "hp": 340.0, "atk": 19.0, "spd": 2.4, "tint": Color(0.32, 0.66, 0.12), "glow": 0.8, "aura": Color(0.55, 0.9, 0.1), "note": "it has been under the water a long time"},
+    "ashwing":       {"title": "Ashwing", "body": "dragon", "h": 8.4, "hp": 240.0, "atk": 23.0, "spd": 3.8, "tint": Color(0.26, 0.25, 0.28), "glow": 0.8, "aura": Color(1.0, 0.55, 0.2), "note": "what is left of whatever it was"},
+    "stormwyrm":     {"title": "The Stormwyrm", "body": "dragon", "h": 9.4, "hp": 290.0, "atk": 25.0, "spd": 3.4, "tint": Color(0.48, 0.28, 1.0), "glow": 0.8, "aura": Color(0.85, 0.75, 1.0), "note": "the air tastes of metal"},
 }
 const LESSER := ["hollow_king", "grubmother", "rattling_host", "nightwing"]
-const GREATER := ["gravewyrm", "ossuary_lord", "pale_duchess", "mourncoil"]
+const GREATER := ["gravewyrm", "ossuary_lord", "pale_duchess", "mourncoil", "emberdrake", "bog_wyrm", "ashwing", "stormwyrm"]
 ## a lord stands this much taller than its canon height: a floor lord is an event
 const LORD_SCALE := 1.2
 static var _spent: Array = []
@@ -527,6 +543,10 @@ const LORD_WAYS := {
     "ossuary_lord": {"summon": {"type": "bones", "every": 12.0, "most": 2, "rise": true, "line": "The Ossuary Lord calls its bones up out of the floor."}, "ward": 0.5},
     "pale_duchess": {"venom": 4.0, "grudge": true, "enrage": {"at": 0.35, "swing": 0.55, "atk": 1.25}},
     "mourncoil":    {"breath": 3.0, "nova": {"every": 8.0, "r": 7.0, "dmg": 0.5, "slow": 3.0, "line": "Frost comes off Mourncoil in sheets."}},
+    "emberdrake":   {"breath": 4.0, "breath_st": "burning", "breath_el": "fire", "enrage": {"at": 0.35, "swing": 0.6, "atk": 1.3}},
+    "bog_wyrm":     {"breath": 3.5, "breath_st": "slowed", "breath_el": "", "venom": 5.0, "summon": {"type": "bogwhelp", "every": 16.0, "most": 2, "line": "Bog whelps haul themselves out of the Wyrm's wallow."}},
+    "ashwing":      {"breath": 4.5, "breath_st": "blinded", "breath_el": "", "swoop": {"every": 8.0, "mult": 1.5}},
+    "stormwyrm":    {"breath": 3.0, "breath_st": "slowed", "breath_el": "", "nova": {"every": 7.0, "r": 7.0, "dmg": 0.55, "line": "The Stormwyrm's hide cracks with lightning."}},
 }
 
 ## ---- L2: rare uniques. Not lords and never on a lord's floor: a named thing
@@ -631,8 +651,8 @@ const DEPTHS := [
     [5, 5,  ["warrior", "bones", "warlock", "spider", "bowman", "sentinel"]],
     [6, 7,  ["warrior", "cutpurse", "bones", "snake", "wasp", "puglin", "bowman", "sentinel", "gravecaller", "hewer", "scarrat", "lurker", "centipede", "orc", "tribal", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub"]],
     [8, 9,  ["warrior", "warlock", "bones", "bat", "adder", "imp", "sentinel", "gravecaller", "lost", "cutthroat", "ashwight", "gloombat", "silkmother", "scarrat", "centipede", "ooze", "orc", "tribal", "skullorc", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub", "q_alien", "q_monkroose", "q_ninja", "q_mushnub2", "q_wizard", "q_ghost", "q_hywirl", "q_goleling", "q_squidle"]],
-    [10, 24,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "centipede", "ooze", "bloodleech", "orc", "tribal", "skullorc", "fiend", "wraith", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub", "q_alien", "q_monkroose", "q_ninja", "q_mushnub2", "q_wizard", "q_ghost", "q_hywirl", "q_goleling", "q_squidle", "q_dino", "q_mushking", "q_yeti", "q_alpaking", "q_armabee2", "q_glub2"]],
-    [25, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "ooze", "bloodleech", "hydra", "broodmother", "orc", "skullorc", "fiend", "bluefiend", "wraith", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub", "q_alien", "q_monkroose", "q_ninja", "q_mushnub2", "q_wizard", "q_ghost", "q_hywirl", "q_goleling", "q_squidle", "q_dino", "q_mushking", "q_yeti", "q_alpaking", "q_armabee2", "q_glub2", "q_alpaking2", "q_goleling2"]],
+    [10, 24,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "emberwhelp", "frostwhelp", "bogwhelp", "ashwhelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "centipede", "ooze", "bloodleech", "orc", "tribal", "skullorc", "fiend", "wraith", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub", "q_alien", "q_monkroose", "q_ninja", "q_mushnub2", "q_wizard", "q_ghost", "q_hywirl", "q_goleling", "q_squidle", "q_dino", "q_mushking", "q_yeti", "q_alpaking", "q_armabee2", "q_glub2"]],
+    [25, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "emberwhelp", "frostwhelp", "bogwhelp", "ashwhelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "ooze", "bloodleech", "hydra", "broodmother", "orc", "skullorc", "fiend", "bluefiend", "wraith", "q_birb", "q_bunny", "q_cat", "q_dog", "q_chicken", "q_pigeon", "q_gelg", "q_gelp", "q_mushnub", "q_cactoro", "q_fish", "q_frog", "q_gels", "q_armabee", "q_glub", "q_alien", "q_monkroose", "q_ninja", "q_mushnub2", "q_wizard", "q_ghost", "q_hywirl", "q_goleling", "q_squidle", "q_dino", "q_mushking", "q_yeti", "q_alpaking", "q_armabee2", "q_glub2", "q_alpaking2", "q_goleling2"]],
 ]
 
 static func pool(floor_no: int) -> Array:
@@ -980,7 +1000,7 @@ static func apply_lord_unique(out: Dictionary, b: Dictionary, uq: Dictionary, fl
 ## spawn, on death and - for a lord - on arrival. Matched on what the creature IS (its type,
 ## its body, its name, its model), most specific first; its family is the fallback.
 const VOICES := [
-    ["dragon", "dragon_roar"], ["wyrm", "dragon_roar"], ["whelp", "dragon_roar"],
+    ["dragon", "dragon_roar"], ["wyrm", "dragon_roar"], ["whelp", "dragon_roar"], ["drake", "dragon_roar"], ["ashwing", "dragon_roar"],
     ["minotaur", "minotaur_bellow"], ["troll", "troll_roar"], ["giant_", "giant_footstep"], ["ogre", "giant_footstep"],
     ["orc", "orc_roar"], ["goblin", "goblin_screech"], ["puglin", "goblin_screech"],
     ["demon", "demon_growl"], ["imp", "demon_growl"],

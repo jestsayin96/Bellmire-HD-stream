@@ -1,4 +1,5 @@
 {
+  "dragon_lines": {"arrive": ["A shadow crosses the square: {name} comes down on Bellmire! Heroes and watch, to arms!", "The bell will not stop. {name} is on the cobbles!", "Wings over the roofs - {name} has found the town."], "slain": ["{name} crashes onto the cobbles and does not get up. Bellmire stands!", "The wyrm is down. {name} will trouble no one else."], "leaves": ["{name} beats its wings and is gone over the wall. The square breathes again.", "{name} has had enough of us. It climbs away, scorched and sulking."]},
   "_source": "L19 (work plan 2). More of the original's voice, never contradicting it and never a floor count. Built on its own phrases: the Chief's Hall inscription (MEASURE THE GRAIN. COUNT THE FLASKS. KEEP THE DOOR.), the architect and his toys, the bell with no clapper, the scar that misfires every spell, the dungeon still being built. Budget (origins.json): one 'tell' per delve, on its first floor.",
   "tells": {
     "tomb": [
@@ -1984,6 +1985,10 @@
     "Floor %d holds its breath. So do they."
   ],
   "lord_intros": {
+    "emberdrake": "The stone ahead is too warm to lean on.",
+    "bog_wyrm": "Something breathes under the standing water.",
+    "ashwing": "Grey flakes are falling where there is no sky.",
+    "stormwyrm": "Every hair stands up at once.",
     "hollow_king": "The braziers in the hall burn blue, and then burn cold.",
     "grubmother": "The floor is wet, and getting wetter.",
     "rattling_host": "Somewhere ahead, something counts its own bones out loud.",
@@ -29014,6 +29019,10 @@
       ]
     },
     "monster_lore": {
+      "emberwhelp": ["An ember whelp uncurls from the hot ash, spitting sparks.", "Small, red, and already on fire: an ember whelp."],
+      "frostwhelp": ["A frost whelp skitters out, leaving rime where it steps.", "The air turns white: a frost whelp."],
+      "bogwhelp": ["A bog whelp drips up out of the muck.", "Something green and foul-smelling hops the channel: a bog whelp."],
+      "ashwhelp": ["An ash whelp shakes itself and the corridor goes grey.", "Cinder-skinned and quick: an ash whelp."],
       "_note": "Dungeon monsters, one line each (new, CC0 models).",
       "centipede": [
         "The centipede is a long, many-legged biter, met from floor 3. It is fast and hits what it reaches."

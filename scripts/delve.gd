@@ -2337,14 +2337,18 @@ func _mon_blow(mon: Monster, near: Dictionary, fury: float, shots: float, ways: 
 			if ways.has("venom") and float(near["hp"]) > 0.0:
 				near["venom"] = float(ways["venom"])
 				near["venom_dps"] = base * 0.12
+			# what the breath leaves behind: each wyrm names its own; Mourncoil's is cold, the rest burn
+			var cold := String(mon.def.get("id", "")) == "mourncoil"
+			var breath_st := String(ways.get("breath_st", "slowed" if cold else "burning"))
+			var breath_el := String(ways.get("breath_el", "frost" if cold else "fire"))
 			if ways.has("breath") and float(near["hp"]) > 0.0:
-				_give(near, "slowed" if String(mon.def.get("id", "")) == "mourncoil" else "burning", 3.0)
+				_give(near, breath_st, 3.0)
 			# the breath splashes whoever stands beside the mark
 			if ways.has("breath"):
 				for o in alive:
 					if o != near and float(o["hp"]) > 0.0 and _flat((o["body"] as Node3D).global_position, nb.global_position) < float(ways["breath"]):
-						o["hp"] = float(o["hp"]) - _soak(o, dmg * 0.5 * _resist(o, "frost" if String(mon.def.get("id", "")) == "mourncoil" else "fire"))
-						_give(o, "slowed" if String(mon.def.get("id", "")) == "mourncoil" else "burning", 3.0)
+						o["hp"] = float(o["hp"]) - _soak(o, dmg * 0.5 * _resist(o, breath_el))
+						_give(o, breath_st, 3.0)
 						_hero_hit(o)
 		elif _has_shield(near["h"]) and shots <= 0.0 and not ways.has("breath"):
 			_snd("block", (near["body"] as Node3D).global_position + Vector3(0, 1.2, 0))     # S2: a miss rings off the shield
@@ -4441,7 +4445,13 @@ var rejoined := 0                   # the D83 test counts these
 func _floor_y(_x: float, _z: float) -> float:
 	return dun.global_position.y if dun != null and is_instance_valid(dun) else DELVE_Y
 
+var _whelps_said := {}          # recoloured whelp kinds already written up this delve
+
 func _admit(mon: Monster) -> void:
+	var kind := String(mon.def.get("type", ""))
+	if kind.ends_with("whelp") and kind != "whelp" and not _whelps_said.has(kind):
+		_whelps_said[kind] = true
+		_say(LorePool.pick("monster_lore", kind, {}, "A %s stirs in the dark." % String(mon.def.get("name", "whelp"))))
 	mon.ground_fn = Callable(self, "_floor_y")
 	if not (dun.monsters as Array).has(mon):
 		(dun.monsters as Array).append(mon)

@@ -120,6 +120,9 @@ func collect() -> Array:
 	var rd := _rally()
 	if bool(rd.get("rally_active", false)):
 		out.append({"name": "Rally: " + String(rd.get("rally_boss", "the gate")), "kind": "dragon", "status": "open", "day": _day(), "ends_in": _mmss(int(rd.get("rally_time", 0)))})
+	var dg = town.get("dragon_event")
+	if dg != null and bool(dg.get("active")):
+		out.append({"name": "Dragon attack: " + String(dg.get("dragon_name")), "kind": "dragon", "status": "open", "day": _day(), "ends_in": _mmss(int(dg.get("time_left")))})
 	var rs := _raid()
 	if bool(rs.get("active", false)):
 		out.append({"name": String(rs.get("name", "Raid")), "kind": "raid", "status": "open", "day": _day(), "ends_in": _mmss(int(rs.get("left", 0)))})

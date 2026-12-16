@@ -59,6 +59,34 @@
       "speed": 2.8,
       "attack": 24,
       "shape": "frost in sheets, and slow to cross a room"
+    },
+    {
+      "name": "Emberdrake",
+      "hp": 280,
+      "speed": 3.2,
+      "attack": 26,
+      "shape": "fire over everyone who stands together - spread or burn"
+    },
+    {
+      "name": "Bog Wyrm",
+      "hp": 340,
+      "speed": 2.4,
+      "attack": 19,
+      "shape": "slow, poisonous, and its young crawl out to help"
+    },
+    {
+      "name": "Ashwing",
+      "hp": 240,
+      "speed": 3.8,
+      "attack": 23,
+      "shape": "blinds with ash, then drops on the weakest"
+    },
+    {
+      "name": "Stormwyrm",
+      "hp": 290,
+      "speed": 3.4,
+      "attack": 25,
+      "shape": "lightning off its hide in a ring, again and again"
     }
   ],
   "rule": "Bosses are deliberately different SHAPES, not bigger numbers. Each carries a note that prints when it rises.",

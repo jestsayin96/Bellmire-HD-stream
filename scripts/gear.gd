@@ -650,10 +650,10 @@ static func species_look(model_root: Node, species: String) -> void:
         var c: Node = st.pop_back()
         if c is MeshInstance3D and not String(c.name).begins_with("eq_"):
             var nm := String(c.name)
-            if nm.ends_with("_Head") or nm.contains("Arm"):
+            if (nm.to_lower().begins_with("superhero") if real else nm.ends_with("_Head") or nm.contains("Arm")):
                 var mi: MeshInstance3D = c
                 for i in range(mi.mesh.get_surface_count()):
-                    var base: Material = mi.mesh.surface_get_material(i)
+                    var base: Material = mi.get_active_material(i) if real else mi.mesh.surface_get_material(i)
                     if base is StandardMaterial3D:
                         var d: StandardMaterial3D = (base as StandardMaterial3D).duplicate()
                         d.albedo_color = d.albedo_color * skin
@@ -669,6 +669,9 @@ static func species_look(model_root: Node, species: String) -> void:
         old.free()
     var parts: Array = sp.get("parts", [])
     if parts.is_empty() or (sk.find_bone("head") < 0 and not UniversalBody.framed(sk, "head")):
+        return
+    if real:
+        UniversalBody.species_parts(model_root as Node3D, parts, Color(0.93, 0.74, 0.62) * skin)
         return
     var holder := _piece(sk, "head", "eq_species", null)
     var att: Node3D = holder
@@ -808,6 +811,10 @@ static func rank_trim(model_root: Node, rank: int) -> void:
     var old := sk.get_node_or_null("eq_rank")
     if old:
         old.free()
+    if model_root.has_meta("universal"):
+        var rc: Color = RANK_COLOURS[clampi(rank, 0, RANK_COLOURS.size() - 1)]
+        UniversalBody.sash(model_root as Node3D, rc.darkened(0.15), 0.2 if rank >= 6 else 0.0)
+        return
     var sash := _piece(sk, "chest", "eq_rank", null)
     if sash == null:
         return
@@ -843,6 +850,10 @@ static func dress_cosmetics(model_root: Node, h: Dictionary) -> void:
             old.free()
     var acc: Dictionary = h.get("acc", {})
     var cos: Dictionary = h.get("cos", {})
+    var real := model_root.has_meta("universal")
+    if real:
+        UniversalBody.wear_small(model_root as Node3D, h)
+        acc = {}
     var has_dye := cos.has("dye")
     var dye_col := Color.html(String((Roster.items().get("dyes", {}) as Dictionary).get(String(cos.get("dye", "")), "ffffff")))
     # the cape: dye first, then a worn cloak's own colour (the calling's colour stays otherwise)
@@ -948,7 +959,7 @@ static func dress_cosmetics(model_root: Node, h: Dictionary) -> void:
               " skip=", _skip)
         if not _skip:
             _hat(model_root, sk, _hk)
-    if cos.has("banner"):
+    if cos.has("banner") and not real:
         var it := Roster.item(String(cos["banner"]))
         var bn := _piece(sk, "chest", "eq_banner", _mat_c(Color(0.35, 0.25, 0.15), 0.0))
         if bn:

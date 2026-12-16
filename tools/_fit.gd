@@ -31,6 +31,23 @@ func dress(cls: String, female: bool, extra := {}) -> Node3D:
     return b
 
 func cell(b: Node3D, view: String) -> Image:
+    if view.begins_with("close"):
+        # chest for the amulet, the left hand for ring and glove, the head for the peoples
+        var sk: Skeleton3D = G.skeleton(b)
+        var k := int(view.substr(5))
+        var bone := "spine_03" if k == 0 else ("hand_l" if k == 1 else "Head")
+        b.rotation.y = -0.35
+        await process_frame
+        var at: Vector3 = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone(bone))).origin + Vector3(0, 0.05, 0)
+        cam.size = 0.75 if k != 1 else 0.45
+        cam.position = at + Vector3(0, 0.3, 4)
+        cam.look_at(at, Vector3.UP)
+        for i in 8:
+            await process_frame
+        await RenderingServer.frame_post_draw
+        var shot := root.get_texture().get_image()
+        shot.convert(Image.FORMAT_RGB8)
+        return shot.get_region(Rect2i((shot.get_width() - CELL.x) / 2, (shot.get_height() - CELL.y) / 2, CELL.x, CELL.y))
     b.rotation.y = {"front": 0.0, "side": PI * 0.5, "back": PI, "top": 0.0}[view]
     if view == "top":
         cam.size = 2.9
@@ -85,7 +102,7 @@ func _run() -> void:
     for female in [false, true]:
         for page in ceili(classes.size() / float(per)):
             var rows: Array = classes.slice(page * per, page * per + per)
-            var ncol := 6 if set_name == "tiers" else views.size()
+            var ncol := 6 if set_name == "tiers" else (5 if set_name == "close" else views.size())
             var sheet := Image.create(CELL.x * ncol, CELL.y * rows.size(), false, Image.FORMAT_RGB8)
             for r in rows.size():
                 var cls := String(rows[r])
@@ -93,6 +110,9 @@ func _run() -> void:
                     var b: Node3D
                     if set_name == "tiers":
                         b = dress(cls, female, {"armour": c, "rank": 0})
+                    elif set_name == "close":
+                        b = dress(cls, female, [{"acc": {"amulet": "hearth_amulet"}}, {"acc": {"ring": "nightwatch_ring", "gloves": "smith_gloves"}},
+                                {"species": "elf"}, {"species": "orc"}, {"species": "dwarf"}][c])
                     else:
                         b = dress(cls, female, cos if set_name == "cos" else {})
                     var ap: AnimationPlayer = b.get_node("AnimationPlayer")
@@ -110,7 +130,7 @@ func _run() -> void:
                     ap.play(clip)
                     ap.seek(at, true)
                     ap.pause()
-                    var img := await cell(b, "front" if set_name == "tiers" else views[c])
+                    var img := await cell(b, "front" if set_name == "tiers" else ("close%d" % c if set_name == "close" else views[c]))
                     sheet.blit_rect(img, Rect2i(Vector2i.ZERO, CELL), Vector2i(c * CELL.x, r * CELL.y))
                     b.free()
             sheet.save_png(ProjectSettings.globalize_path("res://renders/fit/%s_%s_%s_%d.png" % [tag, set_name, "f" if female else "m", page]))

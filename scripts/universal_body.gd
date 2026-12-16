@@ -175,7 +175,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         var mn := String(mi.name)
         if mn.contains("Hair") and not mn.contains("Beard"):
             mi.set_meta("part", "hair")
-            mi.visible = d.has("hair") or not (d.has("helm") or d.has("hat") or keep.has("Hood"))
+            mi.visible = d.has("hair") or d.has("hat") or not (d.has("helm") or keep.has("Hood"))
         elif mn.contains("Hood"):
             mi.visible = keep.has("Hood")
         elif mn.contains("Pauldron"):
@@ -281,6 +281,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         mi.visible = bool(mi.get_meta("base_vis"))
         if mi.has_meta("part"):
             parts[String(mi.get_meta("part"))] = mi
+    _clear(sk, "eq_ov_")
     var old := sk.get_node_or_null("eq_helm")
     if old and old.has_meta("tier"):
         old.free()
@@ -442,6 +443,258 @@ static func hand_slot(sk: Skeleton3D, side: String) -> Transform3D:
     var z := x.cross(y)
     var palm := z if z.dot(Vector3(-signf(h.x), -1.0, 0.0)) > 0.0 else -z
     return rest.affine_inverse() * Transform3D(Basis(x, y, z), h + (m - h) * 0.85 + palm * 0.025)
+
+## ---- small wearables, fitted to the wearer. A copy of part of the body's own mesh, stood a few
+## millimetres off it, on the same bones: nothing floats, and a man's and a woman's fit alike.
+const BAND := "res://assets/shaders/fitted_band.gdshader"
+
+static func _overlay(src: MeshInstance3D, name: String, field: Callable, reach: float, push: float, mat: Material) -> void:
+    var out := ArrayMesh.new()
+    var names := PackedStringArray()
+    var sk := src.get_parent() as Skeleton3D
+    for i in src.skin.get_bind_count():
+        var n := String(src.skin.get_bind_name(i))
+        names.append(n if n != "" else sk.get_bone_name(src.skin.get_bind_bone(i)))
+    for s in src.mesh.get_surface_count():
+        var a := src.mesh.surface_get_arrays(s)
+        var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+        var normals: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+        var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
+        var weights: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+        var per := bones.size() / verts.size()
+        var uv2 := PackedVector2Array()
+        uv2.resize(verts.size())
+        var moved := verts.duplicate()
+        for v in verts.size():
+            var w := {}
+            for k in per:
+                var bn := names[bones[v * per + k]]
+                w[bn] = float(w.get(bn, 0.0)) + weights[v * per + k]
+            uv2[v] = field.call(verts[v], w)
+            moved[v] = verts[v] + normals[v] * push
+        var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+        var cut := PackedInt32Array()
+        for t in range(0, idx.size(), 3):
+            var lo := INF
+            var hi := -INF
+            var off := 0
+            for c in 3:
+                var d := uv2[idx[t + c]]
+                lo = minf(lo, d.x)
+                hi = maxf(hi, d.x)
+                off += 1 if d.y > 0.5 else 0
+            if off < 3 and lo <= reach and hi >= -reach:
+                cut.append_array(PackedInt32Array([idx[t], idx[t + 1], idx[t + 2]]))
+        if cut.is_empty():
+            continue
+        a[Mesh.ARRAY_VERTEX] = moved
+        a[Mesh.ARRAY_TEX_UV2] = uv2
+        a[Mesh.ARRAY_INDEX] = cut
+        for c in [Mesh.ARRAY_CUSTOM0, Mesh.ARRAY_CUSTOM1, Mesh.ARRAY_CUSTOM2, Mesh.ARRAY_CUSTOM3]:
+            a[c] = null
+        out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0)
+        out.surface_set_material(out.get_surface_count() - 1, mat)
+    if out.get_surface_count() == 0:
+        return
+    var mi := MeshInstance3D.new()
+    mi.name = name
+    mi.mesh = out
+    mi.skin = src.skin
+    sk.add_child(mi)
+    mi.skeleton = NodePath("..")
+
+static func _band_mat(col: Color, half: float, metal := 0.0, glow := 0.0) -> ShaderMaterial:
+    var m := ShaderMaterial.new()
+    m.shader = load(BAND)
+    m.set_shader_parameter("col", col)
+    m.set_shader_parameter("half_width", half)
+    m.set_shader_parameter("metal", metal)
+    m.set_shader_parameter("rough", 0.4 if metal > 0.5 else 0.8)
+    m.set_shader_parameter("glow", glow)
+    return m
+
+static func _clear(sk: Skeleton3D, prefix: String) -> void:
+    for c in sk.get_children():
+        if String(c.name).begins_with(prefix):
+            sk.remove_child(c)
+            c.free()
+
+## the clothes on the trunk that are showing just now (cloth, or the breastplate over it)
+static func _trunk(body: Node3D) -> Array:
+    return _meshes(body).filter(func(mi: MeshInstance3D) -> bool:
+        return mi.visible and mi.skin != null and (String(mi.name).contains("Ranger_Body") or String(mi.get_meta("part", "")) == "Breast"))
+
+static func _arm(w: Dictionary) -> bool:
+    var t := 0.0
+    for b: String in w:
+        if b.begins_with("upperarm") or b.begins_with("lowerarm") or b.begins_with("hand"):
+            t += float(w[b])
+    return t > 0.5
+
+## guild rank: a sash from the right shoulder to the left hip, lying on the chest and back
+static func sash(body: Node3D, col: Color, glow := 0.0) -> void:
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    _clear(sk, "eq_ov_sash")
+    var mid := sk.get_bone_global_rest(sk.find_bone("spine_02")).origin.y + 0.05
+    for src: MeshInstance3D in _trunk(body):
+        _overlay(src, "eq_ov_sash_" + String(src.name), func(v: Vector3, w: Dictionary) -> Vector2:
+            return Vector2((v.y - mid) + v.x * 1.15, 1.0 if _arm(w) or absf(v.x) > 0.19 else 0.0), 0.09, 0.012,
+            _band_mat(col, 0.038, 0.35, glow))
+
+## elf ears, orc tusks, a dwarf's beard, sized to a real head
+static func species_parts(body: Node3D, parts: Array, flesh: Color) -> void:
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var head := sk.get_bone_global_rest(sk.find_bone("Head")).origin
+    var at := _on_bone(sk, "eq_species", "Head", head)
+    for p in parts:
+        for s in [-1.0, 1.0]:
+            if String(p) == "ears":
+                var ear := CylinderMesh.new()
+                ear.top_radius = 0.001
+                ear.bottom_radius = 0.018
+                ear.height = 0.085
+                _solid(at, ear, flesh, Vector3(0.092 * s, 0.10, -0.01), 0.0)
+                (at.get_child(at.get_child_count() - 1) as Node3D).rotation = Vector3(-0.5, 0, -0.55 * s)
+            elif String(p) == "tusks":
+                var tusk := CylinderMesh.new()
+                tusk.top_radius = 0.001
+                tusk.bottom_radius = 0.007
+                tusk.height = 0.028
+                _solid(at, tusk, Color(0.95, 0.92, 0.82), Vector3(0.022 * s, 0.035, 0.099), 0.0)
+    if parts.has("beard") and _meshes(body).all(func(m: MeshInstance3D) -> bool: return not String(m.name).contains("Beard")):
+        _wear(sk, ROOT + "hair/Hair_Beard.gltf", HAIR_TINT)
+
+## everything bought that is worn close: amulet, ring, gloves, boots, cloak trim, banner
+static func wear_small(body: Node3D, h: Dictionary) -> void:
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    _clear(sk, "eq_ov_acc")
+    var acc: Dictionary = h.get("acc", {})
+    var cos: Dictionary = h.get("cos", {})
+    var dye := Color(0, 0, 0, 0)
+    if cos.has("dye"):
+        dye = Color.html(String((Roster.items().get("dyes", {}) as Dictionary).get(String(cos["dye"]), "ffffff")))
+    var neck := sk.get_bone_global_rest(sk.find_bone("neck_01")).origin
+    var meshes := _meshes(body)
+    if acc.has("amulet"):
+        var c := Gear.acc_ctx(String(acc["amulet"]))
+        if not c.is_empty():
+            var y := neck.y - 0.17
+            for src: MeshInstance3D in _trunk(body):
+                _overlay(src, "eq_ov_acc_chain_" + String(src.name), func(v: Vector3, w: Dictionary) -> Vector2:
+                    return Vector2(absf(v.x) - (v.y - y) * 0.48, 1.0 if v.z < 0.0 or v.y < y or _arm(w) else 0.0), 0.03, 0.012,
+                    _band_mat(c["metal"], 0.006, 0.8, 0.25))
+            var at := _on_bone(sk, "eq_amulet", "spine_03", Vector3(0, y - 0.015, surface_z(body, y, true) + 0.016))
+            _gem(at, int(c["variant"]), c["metal"], Gear.D94_STAT_GEM.get(String(c.get("stat", "")), (c["metal"] as Color).lightened(0.4)))
+    if acc.has("ring"):
+        var c := Gear.acc_ctx(String(acc["ring"]))
+        var b := sk.find_bone("ring_01_l")
+        if not c.is_empty() and b >= 0:
+            var from := sk.get_bone_global_rest(b).origin
+            var to := sk.get_bone_global_rest(sk.find_bone("ring_02_l")).origin
+            var up := (to - from).normalized()
+            var side := up.cross(Vector3.FORWARD).normalized()
+            var at := _on_bone(sk, "eq_ring", "ring_01_l", from.lerp(to, 0.45), Basis(side, up, side.cross(up)))
+            var band := TorusMesh.new()
+            band.inner_radius = 0.010
+            band.outer_radius = 0.015
+            _solid(at, band, c["metal"], Vector3.ZERO, 0.8)
+            var stone := SphereMesh.new()
+            stone.radius = 0.007
+            stone.height = 0.012
+            _solid(at, stone, (c["metal"] as Color).lightened(0.5), Vector3(signf(from.x) * 0.014, 0, 0), 0.8)
+    if acc.has("gloves"):
+        var c := Gear.acc_ctx(String(acc["gloves"]))
+        if not c.is_empty():
+            var cloth: Color = dye if dye.a > 0.0 else c["cloth"]
+            for src: MeshInstance3D in meshes:
+                if src.visible and src.skin != null and String(src.name).to_lower().begins_with("superhero"):
+                    _overlay(src, "eq_ov_acc_glove", func(_v: Vector3, w: Dictionary) -> Vector2:
+                        var hand := 0.0
+                        for bn: String in w:
+                            if bn.begins_with("hand") or bn.begins_with("index") or bn.begins_with("middle") \
+                                    or bn.begins_with("ring") or bn.begins_with("pinky") or bn.begins_with("thumb"):
+                                hand += float(w[bn])
+                        return Vector2(0.0 if hand > 0.5 else 1.0, 0.0), 0.5, 0.011, _band_mat(cloth.darkened(0.2), 0.5))
+    if acc.has("boots"):
+        var c := Gear.acc_ctx(String(acc["boots"]))
+        if not c.is_empty():
+            var cloth: Color = dye if dye.a > 0.0 else c["cloth"]
+            for src: MeshInstance3D in meshes:
+                if src.visible and src.skin != null and String(src.name).contains("Boots"):
+                    _cover(src, _paint(cloth, 0.7))
+                    var top := sk.get_bone_global_rest(sk.find_bone("calf_l")).origin.y * 0.72
+                    _overlay(src, "eq_ov_acc_cuff_" + String(src.name), func(v: Vector3, _w: Dictionary) -> Vector2:
+                        return Vector2(v.y - top, 0.0), 0.06, 0.006, _band_mat(c["metal"], 0.022, 0.7))
+    if acc.has("cloak"):
+        var c := Gear.acc_ctx(String(acc["cloak"]))
+        if not c.is_empty():
+            var cloth: Color = dye if dye.a > 0.0 else c["cloth"]
+            var d: Dictionary = HEROES.get(String(body.get_meta("class", "")), {})
+            for mi: MeshInstance3D in meshes:
+                var part := String(mi.get_meta("part", ""))
+                if part == "Mantle" and (int(c["variant"]) in [1, 3] or d.has("mantle")) and not d.has("mantle"):
+                    _cover(mi, _paint(cloth.darkened(0.3), 1.0))
+                elif String(mi.name).contains("Hood") and int(c["variant"]) == 0 and not cos.has("hat") \
+                        and not d.has("helm") and not d.has("hat") and not d.has("straw"):
+                    _cover(mi, _paint(cloth))
+                elif part == "hair" and int(c["variant"]) == 0 and not cos.has("hat") \
+                        and not d.has("helm") and not d.has("hat") and not d.has("straw"):
+                    mi.visible = false
+            var y := neck.y - 0.05
+            var at := _on_bone(sk, "eq_cloak", "spine_03", Vector3(0, y, surface_z(body, y, true) + 0.012))
+            var clasp := BoxMesh.new()
+            clasp.size = Vector3(0.09, 0.022, 0.014)
+            _solid(at, clasp, c["metal"], Vector3.ZERO, 0.8)
+    if cos.has("banner"):
+        var y := sk.get_bone_global_rest(sk.find_bone("spine_03")).origin.y
+        # the pole lies on the back, outside the cape, from the belt to well over the head
+        var z := surface_z(body, y - 0.2, false) - 0.11
+        var at := _on_bone(sk, "eq_banner", "spine_03", Vector3(0.05, y, z))
+        var pole := CylinderMesh.new()
+        pole.top_radius = 0.012
+        pole.bottom_radius = 0.012
+        pole.height = 1.25
+        _solid(at, pole, Color(0.35, 0.25, 0.15), Vector3(0, 0.27, 0), 0.0)
+        var cloth := BoxMesh.new()
+        cloth.size = Vector3(0.24, 0.34, 0.012)
+        _solid(at, cloth, Color.html(String(Roster.item(String(cos["banner"])).get("colour", "aa2222"))), Vector3(-0.13, 0.72, 0), 0.0)
+        var strap := BoxMesh.new()
+        strap.size = Vector3(0.06, 0.05, 0.11)
+        _solid(at, strap, Color(0.24, 0.17, 0.10), Vector3(-0.01, -0.02, 0.055), 0.0)
+
+## an upright holder on a bone, at a place in the body's own space
+static func _on_bone(sk: Skeleton3D, name: String, bone: String, at: Vector3, basis := Basis.IDENTITY) -> Node3D:
+    var att := BoneAttachment3D.new()
+    att.name = name
+    att.bone_name = bone
+    sk.add_child(att)
+    var n := Node3D.new()
+    n.transform = sk.get_bone_global_rest(sk.find_bone(bone)).affine_inverse() * Transform3D(basis, at)
+    att.add_child(n)
+    return n
+
+static func _solid(at: Node3D, mesh: Mesh, col: Color, pos: Vector3, metal: float) -> void:
+    var mi := MeshInstance3D.new()
+    mi.mesh = mesh
+    var m := _paint(col, 0.4 if metal > 0.5 else 0.8)
+    m.metallic = metal
+    mi.material_override = m
+    mi.position = pos
+    at.add_child(mi)
+
+static func _gem(at: Node3D, variant: int, metal: Color, gem: Color) -> void:
+    var back := CylinderMesh.new()
+    back.top_radius = 0.022
+    back.bottom_radius = 0.022
+    back.height = 0.008
+    var disc := Node3D.new()
+    disc.rotation.x = PI * 0.5
+    at.add_child(disc)
+    _solid(disc, back, metal, Vector3.ZERO, 0.8)
+    var stone := SphereMesh.new()
+    stone.radius = 0.009 + 0.002 * (variant % 3)
+    stone.height = stone.radius * (1.4 + 0.5 * (variant % 2))
+    _solid(at, stone, gem, Vector3(0, 0, 0.007), 0.3)
 
 ## bows level with their limbs upright, crossbows level and pointing ahead, staffs stood up: in the
 ## hand slot alone they pointed wherever the wrist did (a crossbow stuck up like a sword)

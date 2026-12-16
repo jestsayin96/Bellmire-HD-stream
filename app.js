@@ -2254,6 +2254,8 @@ const WILDLIFE = [
   { kind: "hostile", name: "Woolly rhino", home: "the Eastwood", line: "Charges what it does not like, which is most things." },
   { kind: "hostile", name: "Woolly mammoth", home: "the Northwood", line: "A walking hill in the Northwood. Leave it alone." },
   { kind: "hostile", name: "Frost bear", home: "the Northwood", line: "A white bear from the cold north, quicker than it looks." },
+  { kind: "hostile", name: "Wyrm whelps", home: "the dungeon, floor 10 and below", line: "Ember, frost, bog and ash whelps: small dragons, each with its own breath." },
+  { kind: "hostile", name: "Great wyrms", home: "boss floors, the arena, sometimes the square", line: "Gravewyrm, Mourncoil, Emberdrake, Bog Wyrm, Ashwing, Stormwyrm." },
   { kind: "shy", name: "Deer", home: "the woods and the Old Footing", line: "Runs from everything. Wolves hunt it." },
   { kind: "shy", name: "Reindeer", home: "the Northwood", line: "Keeps to the snow edge of the Northwood. Runs from hunters and wolves." },
   { kind: "shy", name: "Fox", home: "the woods", line: "Quick and quiet. Gone before you see it." },

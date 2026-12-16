@@ -130,10 +130,60 @@ func setup(e: RtsCamera, t: Node3D) -> void:
     if on and eye:
         eye.quiet = true
 
+## F9: a LOOK-ONLY gear showcase for screenshots. Each press: every hero is dressed in tier 4 gear, then tier 5, then
+## put back exactly as saved. The showcase gear is never meant to be kept: press F9 until the log says "restored".
+var _showcase_step := 0
+var _showcase_saved := {}        # uid -> [weapon, armour]
+func _gear_showcase() -> void:
+    var r = town.get("roster")
+    var hs = town.get("heroes")
+    if r == null or hs == null:
+        return
+    if _showcase_step == 0:
+        _showcase_saved.clear()
+        for uid in (hs as Dictionary):
+            var h: Dictionary = r.get_hero(String(uid))
+            if not h.is_empty():
+                _showcase_saved[String(uid)] = [int(h.get("weapon", 0)), int(h.get("armour", 0))]
+    r.set("showcase_orig", _showcase_saved)
+    var tier := 4 if _showcase_step == 0 else (5 if _showcase_step == 1 else -1)
+    for uid in _showcase_saved:
+        var h2: Dictionary = r.get_hero(String(uid))
+        if h2.is_empty():
+            continue
+        var sv: Array = _showcase_saved[uid]
+        h2["weapon"] = int(sv[0]) if tier < 0 else tier
+        h2["armour"] = int(sv[1]) if tier < 0 else mini(tier, 5)
+        var body = (hs as Dictionary).get(uid)
+        if body != null and is_instance_valid(body):
+            body.call("refresh")
+    if tier < 0:
+        print("[SHOWCASE] restored every hero's own gear")
+        r.set("showcase_orig", {})
+        _showcase_saved.clear()
+        _showcase_step = 0
+    else:
+        print("[SHOWCASE] tier ", tier, " gear on ", _showcase_saved.size(), " heroes (F9 again for the next step; the third press restores)")
+        _showcase_step += 1
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST and _showcase_step != 0:
+        var r = town.get("roster") if town else null
+        if r != null:
+            for uid in _showcase_saved:
+                var h: Dictionary = r.get_hero(String(uid))
+                if not h.is_empty():
+                    h["weapon"] = int((_showcase_saved[uid] as Array)[0])
+                    h["armour"] = int((_showcase_saved[uid] as Array)[1])
+
 func _unhandled_input(ev: InputEvent) -> void:
     if ev is InputEventKey and ev.pressed and not ev.echo:
         if ev.keycode == KEY_V:
             _set_on(not on)
+            get_viewport().set_input_as_handled()
+            return
+        if ev.keycode == KEY_F9:
+            _gear_showcase()
             get_viewport().set_input_as_handled()
             return
         if ev.keycode == KEY_F10:

@@ -1899,12 +1899,23 @@ func boon_ability() -> String:
             h["stats"][stat] = int(h["stats"][stat]) + 1
     return String(STAT_FULL[stat])
 
+## F9 gear showcase (AutoDirector): uid -> [weapon, armour] the heroes REALLY own while look-only gear is on them.
+## save_all writes these, never the showcase tiers, so a live save can never keep showcase gear.
+var showcase_orig := {}
+
 func save_all() -> void:
     var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if f == null:
         push_warning("roster: cannot write %s" % SAVE_PATH)
         return
-    f.store_string(JSON.stringify({"heroes": heroes, "fallen": fallen,
+    var out_heroes = heroes
+    if not showcase_orig.is_empty():
+        out_heroes = heroes.duplicate(true)
+        for uid in showcase_orig:
+            if out_heroes.has(uid):
+                out_heroes[uid]["weapon"] = int((showcase_orig[uid] as Array)[0])
+                out_heroes[uid]["armour"] = int((showcase_orig[uid] as Array)[1])
+    f.store_string(JSON.stringify({"heroes": out_heroes, "fallen": fallen,
         "patrons": patrons, "bags": bags}, "  "))
     f.close()
 

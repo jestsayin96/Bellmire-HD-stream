@@ -401,7 +401,10 @@ static func apply_mayo_fallback(root: Node, kind: String) -> void:
                         # a null-texture albedo. Only sample once per material
                         # (cache on meta of the SM itself keyed by resource id)
                         # to avoid a GPU readback storm every frame.
+                        # Mr E 16 Dec: a palette atlas is not a flat fill - its centre pixel says nothing
+                        # about the body. The Quaternius monsters lost all their colours to this.
                         if not mayo and sm.albedo_texture != null \
+                                and not String(sm.albedo_texture.resource_path).contains("Atlas") \
                                 and (_is_character_kind or _is_building_mesh) \
                                 and not sm.emission_enabled:
                             var _tex := sm.albedo_texture

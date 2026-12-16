@@ -535,6 +535,41 @@ var _save_t := 30.0
 var _shop_frame := {}          # kind -> [yard, side, fwd]
 var _piles := {}               # good -> [count, Node3D holder]
 
+## Toon Grass (Francisco Cidade, CC0): blades laid around the camera in one MultiMesh. The free shader grows on flat
+## ground only, so assets/toon_grass/toon_grass.gdshader was extended: it reads a baked height texture and keeps
+## blades off the town's dirt, the scar and the water, using the same rules as ground.gdshader.
+func _build_toon_grass() -> void:
+    var gp := "res://assets/toon_grass/toon_grass.gd"
+    var mp := "res://assets/toon_grass/toon_grass_material.tres"
+    if not ResourceLoader.exists(gp) or not ResourceLoader.exists(mp):
+        return
+    var half := 380.0
+    var n := 384
+    var img := Image.create(n, n, false, Image.FORMAT_RF)
+    for j in range(n):
+        var z := (float(j) + 0.5) / float(n) * half * 2.0 - half
+        for i in range(n):
+            var x := (float(i) + 0.5) / float(n) * half * 2.0 - half
+            img.set_pixel(i, j, Color(height_at(x, z), 0.0, 0.0, 1.0))
+    var mat := (load(mp) as ShaderMaterial).duplicate() as ShaderMaterial
+    mat.set_shader_parameter("use_height", true)
+    mat.set_shader_parameter("height_tex", ImageTexture.create_from_image(img))
+    mat.set_shader_parameter("height_half", half)
+    mat.set_shader_parameter("town_mask", _town_mask())
+    mat.set_shader_parameter("mask_half", MASK_HALF)
+    mat.set_shader_parameter("water_y", WATER_Y)
+    mat.set_shader_parameter("scar_c", _scar)
+    mat.set_shader_parameter("scar_r", SCAR_R)
+    var g: Node3D = (load(gp) as GDScript).new()
+    g.name = "ToonGrass"
+    g.set("material", mat)
+    g.set("radius", 32.0)
+    g.set("fade_width", 10.0)
+    g.set("spacing", 0.22)
+    g.set("height_range", Vector2(-5.0, 150.0))
+    add_child(g)
+    print("[GRASS] toon grass on: radius 32, spacing 0.22")
+
 ## The stock you can SEE: an ore heap in the smithy yard, salvaged gear laid
 ## out at the armourer's, potions on the apothecary's shelf. Rebuilt only when
 ## a visible count changes.
@@ -580,13 +615,21 @@ func _pile(good: String, n: int) -> void:
             if not _shop_frame.has("armorer"):
                 return
             var fr: Array = _shop_frame["armorer"]
-            # laid out in a neat row along the fence: blade, shield, blade ...
+            # Mr E 15 Dec: they lay in the grass beside the armourer's, the racks stood empty. Now they hang ON
+            # the armourer's weapon rack (placed in _dress_local at side 3.0, forward -1.6, yaw +PI): two rows of
+            # four, blade up / shield upright, centred on the rack's depth so they show from either side.
+            var rack_c: Vector3 = fr[0] + fr[1] * 3.0 + fr[2] * -1.6
+            var rack_yaw: float = atan2(fr[2].x, fr[2].z) + PI
+            var rack_b := Basis(Vector3.UP, rack_yaw)
+            var rack_x: Vector3 = rack_b * Vector3.RIGHT
             for i in n:
-                var q: Vector3 = fr[0] + fr[1] * (-3.1 + float(i % 4) * 0.55) + fr[2] * (-1.0 - float(i / 4) * 0.9)
+                var col := i % 4
+                var row := i / 4
+                var off: Vector3 = rack_x * (-0.72 + float(col) * 0.48)
+                var q: Vector3 = rack_c + off
+                var gy: float = height_at(rack_c.x, rack_c.z) + 0.45 + float(row) * 0.62
                 var nm := "Sword_Bronze.gltf" if i % 2 == 0 else "Shield_Wooden.gltf"
-                var it := _pile_item(holder, PROPS + nm, Vector3(q.x, height_at(q.x, q.z) + 0.04, q.z), atan2(fr[2].x, fr[2].z), PROP_SCALE, null)
-                if it:
-                    it.rotation.x = -PI * 0.5      # lying flat on the ground
+                _pile_item(holder, PROPS + nm, Vector3(q.x, gy, q.z), rack_yaw, PROP_SCALE, null)
         "potion":
             var sh = _shop_frame.get("apo_shelf")
             if sh == null or not is_instance_valid(sh):
@@ -1859,6 +1902,7 @@ func _build() -> void:
     gsm.set_shader_parameter("water_y", WATER_Y)
     gnd.material_override = gsm
     add_child(gnd)
+    _build_toon_grass()
 
     # road surface: one quad per road cell, overlapping into a ribbon
     var rmat = _mat.get("MI_Cobble")
